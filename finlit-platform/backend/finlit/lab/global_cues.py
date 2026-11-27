@@ -13,6 +13,8 @@ One screen of what moved outside India that Indian markets react to, from source
   * From Yahoo Finance's public chart endpoint (founder, 26 Nov 2026: the Lab is internal and invite-only, so all data is used; see
     docs/GLOBAL-MARKETS.md): world indices (US, Europe, Asia, emerging), US index futures, the US VIX, gold, silver and copper. Read when the
     page asks, about 20 small calls together, kept for five minutes for everyone.
+  * GIFT Nifty (27 Nov 2026): the Nifty 50 futures at NSE IX in GIFT City, from NSE IX's own public market-watch answer (JSON, no key, no script
+    or cookie needed, an honest User-Agent), NSE's market-status answer as the second source; one call when the page asks, kept for a minute.
 
 Facts only: "US 10-year yield up 0.08 points", never what it means for a share. The daily series are loaded by the `global-cues` job
 (command refresh-global-cues) after the US close and again in the evening; the ETF quotes are read when the page asks, one shared Dhan call
@@ -167,6 +169,112 @@ async def _yahoo(app) -> Tuple[List[dict], List[str]]:
     return items, missing
 
 
+# GIFT Nifty (docs/GLOBAL-MARKETS.md, "GIFT Nifty: the sources tried"): the Nifty 50 futures that trade at NSE IX in GIFT City, read from NSE IX's own
+# public market-watch answer (JSON, no key, no script, no cookie); NSE's market-status answer, which carries the same contract, is the second source.
+NSEIX_WATCH = "https://www.nseix.com/api/streamer-market-watch/"
+NSE_STATUS = "https://www.nseindia.com/api/marketStatus"
+GIFT_KEY, GIFT_TTL = "lab:global:gift", 60
+GIFT_LIVE_MIN = 20                      # a last trade older than this is shown as the last trade, not as live
+GIFT_WHAT = ("Nifty 50 futures traded at NSE IX in GIFT City (Gujarat) in two sessions, 06:30 to 15:40 and 16:35 to 02:45 IST, so they trade "
+             "before and after NSE's own hours; the nearest monthly contract is shown, against its previous settlement price.")
+
+
+def _ist(stamp: Optional[str]) -> Optional[datetime]:
+    """"27-Nov-2026 08:21:46" (NSE IX and NSE write IST) as an IST datetime."""
+    for fmt in ("%d-%b-%Y %H:%M:%S", "%d-%b-%Y %H:%M"):
+        try:
+            return datetime.strptime((stamp or "").strip(), fmt).replace(tzinfo=IST)
+        except ValueError:
+            continue
+    return None
+
+
+def _f(v: Any) -> Optional[float]:
+    try:
+        return float(str(v).replace(",", ""))
+    except (TypeError, ValueError):
+        return None
+
+
+def gift_cue(near: dict, source: str, url: str, now: datetime) -> Optional[dict]:
+    """One GIFT Nifty contract ({LASTPRICE, CHANGE, PERCHANGE, CLOSE, HIGH, LOW, EXPIRYDATE, LTT ...}) as a cue; None without a price."""
+    price = _f(near.get("LASTPRICE"))
+    if not price or price <= 0:
+        return None
+    ch = _f(near.get("CHANGE") if "CHANGE" in near else near.get("DAYCHANGE"))
+    prev = _f(near.get("CLOSE"))
+    if prev is None and ch is not None:
+        prev = round(price - ch, 2)
+    at = _ist(near.get("LTT") or near.get("TIMESTMP"))
+    exp = (near.get("EXPIRYDATE") or "").strip()
+    live = at is not None and timedelta(0) <= now - at <= timedelta(minutes=GIFT_LIVE_MIN)
+    out = {"key": "giftnifty", "label": "GIFT Nifty", "unit": "pts", "group": "india", "symbol": "NIFTY " + exp if exp else "NIFTY",
+           "exchange": "NSE IX", "what": GIFT_WHAT + (f" This contract expires on {exp}." if exp else ""), "source": source, "sourceUrl": url,
+           "value": price, "prev": prev, "change": ch, "changePct": _f(near.get("PERCHANGE")),
+           "dayLow": _f(near.get("LOW")), "dayHigh": _f(near.get("HIGH")), "volume": _f(near.get("VOLUME") or near.get("CONTRACTSTRADED")),
+           "asOf": at.isoformat(timespec="seconds") if at else None, "date": at.date().isoformat() if at else None, "live": live,
+           "delay": (f"Last trade {at:%H:%M:%S} IST, {max(0, int((now - at).total_seconds() // 60))} min before this read (the exchange's own time stamp)"
+                     if at else "The exchange gave no trade time")}
+    if out["changePct"] is None and ch is not None and prev:
+        out["changePct"] = round(ch / prev * 100, 2)
+    return out
+
+
+def parse_nseix(body: dict, now: datetime) -> Optional[dict]:
+    """NSE IX's market watch: the Nifty index futures; the nearest expiry is the one shown."""
+    rows = []
+    for tok in (body or {}).get("MBP_data_Market_Watch") or []:
+        for x in tok.get("token_data") or []:
+            if (x.get("SYMBOL") or "").upper() == "NIFTY" and (x.get("INSTRUMENTTYPE") or "").upper() == "FUTIDX":
+                try:
+                    rows.append((datetime.strptime(x["EXPIRYDATE"].strip(), "%d-%b-%Y").date(), x))
+                except (KeyError, ValueError):
+                    continue
+    rows = [r for r in rows if r[0] >= now.astimezone(IST).date()]
+    if not rows:
+        return None
+    return gift_cue(min(rows, key=lambda r: r[0])[1], "NSE IX (market watch)", "https://www.nseix.com/", now)
+
+
+def parse_nse_status(body: dict, now: datetime) -> Optional[dict]:
+    """NSE's market status: its `giftnifty` block (the same contract, a few minutes old)."""
+    g = (body or {}).get("giftnifty")
+    if not isinstance(g, dict):
+        return None
+    return gift_cue(g, "NSE (market status, GIFT Nifty block)", "https://www.nseindia.com/", now)
+
+
+async def gift_nifty(client: httpx.AsyncClient, now: Optional[datetime] = None) -> Optional[dict]:
+    now = now or datetime.now(timezone.utc)
+    for url, parse in ((NSEIX_WATCH, parse_nseix), (NSE_STATUS, parse_nse_status)):
+        try:
+            r = await client.get(url)
+            c = parse(r.json(), now) if r.status_code == 200 else None
+        except (httpx.HTTPError, ValueError):
+            c = None
+        if c:
+            return c
+    return None
+
+
+async def _gift(app) -> Optional[dict]:
+    redis = app.state.store.redis
+    try:
+        raw = await redis.get(GIFT_KEY)
+        if raw:
+            return orjson.loads(raw).get("cue")
+    except Exception as e:                  # Redis down: read NSE IX directly
+        log.info("global cues: GIFT Nifty cache unreadable (%s)", type(e).__name__)
+    async with httpx.AsyncClient(timeout=10, follow_redirects=True, headers={"User-Agent": "FinLit (finlitventures.com) market data",
+                                                                          "Accept": "application/json"}) as c:
+        cue_ = await gift_nifty(c)
+    try:
+        await redis.set(GIFT_KEY, orjson.dumps({"cue": cue_}), ex=GIFT_TTL if cue_ else 30)
+    except Exception as e:                  # not kept: the next page view reads it again
+        log.info("global cues: GIFT Nifty not cached (%s)", type(e).__name__)
+    return cue_
+
+
 def parse_csv(text: str) -> Dict[date, float]:
     """FRED's csv (observation_date,ID): a blank day is '.' or empty, skipped and never filled in."""
     pts: Dict[date, float] = {}
@@ -306,13 +414,14 @@ async def global_cues(request: Request, _ctx: Ctx = Depends(lab_ctx)):
         daily = await daily_cues(conn)
         live, note = await _live(request.app, conn)
     world, missing = await _yahoo(request.app)
+    gift = await _gift(request.app)
     # the FRED Brent and WTI stay (daily official prices); the rest of the world comes from Yahoo
-    items = live + world + daily
+    items = live + ([gift] if gift else []) + world + daily
     body = {"groups": [{"key": k, "name": n, "items": [i for i in items if i["group"] == k]} for k, n in GROUPS],
             "asOf": datetime.now(timezone.utc).astimezone(IST).isoformat(timespec="seconds"), "notes": [note] if note else []}
     if not daily:
         body["notes"].append("The daily global series load after the US close each day; none is stored yet.")
-    if missing:
-        body["notes"].append("Not answering right now: " + ", ".join(missing) + ". They come back by themselves.")
+    if missing or not gift:
+        body["notes"].append("Not answering right now: " + ", ".join(missing + ([] if gift else ["GIFT Nifty (NSE IX)"])) + ". They come back by themselves.")
     body["groups"] = [g for g in body["groups"] if g["items"]]
     return Response(content=orjson.dumps(body), media_type="application/json", headers={"Cache-Control": "no-store"})

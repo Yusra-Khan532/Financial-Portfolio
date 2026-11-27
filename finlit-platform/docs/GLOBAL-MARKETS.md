@@ -25,7 +25,7 @@ FinLit shows data to its members on a commercial website. A source is usable onl
 | IMF data (DOTS, WEO) | IMF SDMX API | yes | commercial reuse needs IMF permission (copyright@imf.org) | Out until permission |
 | Global company financials (JPMorgan, Apple, ...) | SEC EDGAR companyfacts (data.sec.gov, no key, 10 requests/s, a User-Agent naming FinLit) | yes | yes: US government, public domain | **Use** |
 | Global index levels (S&P 500, Dow, Nasdaq, Nikkei, FTSE, DAX, Hang Seng) and US share prices | Yahoo, Twelve Data free, Alpha Vantage free, FMP free, Stooq | free to call | **no**: personal or internal use only; index levels are licensed by the index owners (S&P, Nasdaq, FTSE Russell, Nikkei) | Out; paid option below |
-| GIFT Nifty | NSE IX | delayed data is a paid NSE product per medium | no free display right | Paid option below |
+| GIFT Nifty | NSE IX | delayed data is a paid NSE product per medium; NSE IX's own public market watch answers JSON (found 27 Nov 2026) | no free display right (founder's internal-use decision covers the Lab) | **Built** in Global cues (Lab only), see "GIFT Nifty: the sources tried" |
 | News tone, India and world | FinLit's own FinBERT score on every news item and filing (task #365); GDELT (free, "unlimited and unrestricted use") | yes | yes | **Use**: market mood from our own scores; GDELT for world news tone |
 | X (Twitter) | X API | pay per use (about $0.005 a post read); free tier closed | under X's terms | Paid option below |
 | Reddit | Reddit Data API | free only for approved non-commercial use; commercial needs a written agreement; new access reportedly closed 31 Oct 2026 | no without an agreement | Out |
@@ -92,12 +92,12 @@ Checked live from the build machine on 26 Nov 2026 (FinLit User-Agent):
 | Google News RSS (`news.google.com/rss/search`) | Headlines for any query (Nifty, Fed, crude, a company), scored by FinLit's own FinBERT model | Market mood |
 | SEC EDGAR, World Bank, IMF, WTO, FRED, ECB, US Treasury, TradeStat | as above | as above |
 
-Not found free: GIFT Nifty live (NSE IX's pages load their numbers by script; no open feed found yet), posts from X, LinkedIn posts. Reddit
+Not found free: posts from X, LinkedIn posts (GIFT Nifty was found on 27 Nov 2026: NSE IX's own public market-watch JSON, below). Reddit
 gives a free API to an app the team registers (non-commercial tier); public JSON scraping is not used.
 
 ### What a paid plan would add beyond the free path
 1. **X (Twitter) posts** for social mood (pay per post read). No free route exists.
-2. **GIFT Nifty** live from NSE IX (NSE's paid delayed-data product), unless a free feed turns up.
+2. **GIFT Nifty**: no longer needed for the Lab: NSE IX's own public market watch gives it (27 Nov 2026); a paid feed would add a contract.
 3. **A contract**: the free endpoints above are unofficial and can change, slow down or stop without notice; a paid vendor promises uptime and
    support. The pages are built so that a source that stops answering says so and the rest keeps working.
 Everything else the founder asked for is covered by the free path.
@@ -106,3 +106,31 @@ Everything else the founder asked for is covered by the free path.
 1. Global cues (adds world indices, US futures, US VIX, gold via Yahoo to the FRED rates and the NSE ETFs). 2. Market mood. 3. Global flow
 board (US whole market from the Nasdaq screener + the world's largest companies via Yahoo). 4. Global trade. 5. Emerging markets.
 6. Global company financials (SEC). One PR each.
+
+## GIFT Nifty: the sources tried (27 Nov 2026, from the build machine, User-Agent `FinLit (finlitventures.com) market data`)
+
+The founder's rules for this search: free only, honest requests, no browser impersonation, no getting round a bot check (a 403 or a bot wall
+means another source). Each source, what it returned, and the decision:
+
+| # | Source | What it returned | Usable? |
+|---|---|---|---|
+| 1 | NSE IX home and derivatives pages (`www.nseix.com/`, `/markets/derivatives`) | 200, a 5 KB HTML shell; the numbers are filled in by the page's script | Not as a page (no figures in the HTML) |
+| 2 | NSE IX's script bundle (`/static/js/main.*.chunk.js`, public) | names the endpoints the page itself calls: `/api/streamer-market-watch/`, `/api/streamer-latest-timestamp`, `/api/streamer-filters` | Pointer only |
+| 3 | **NSE IX market watch** `https://www.nseix.com/api/streamer-market-watch/` | **200 JSON**, no key, no cookie, no script, `Cache-Control: no-store`: the Nifty index futures (near month 29-Dec-2026 and next month 25-Jan-2027) with LASTPRICE, CHANGE, PERCHANGE, OPEN, HIGH, LOW, CLOSE (previous settlement), VOLUME, VALUE, best bid and ask, and LTT (last trade time, IST). At 08:21 IST the last trade was 08:21:46: live | **Yes, the source used** |
+| 4 | NSE IX `/api/streamer-latest-timestamp` | 200 JSON, the time of the latest update (`[["27-Nov-2026 08:21:21"]]`) | Not needed (the market watch carries LTT) |
+| 5 | NSE market status `https://www.nseindia.com/api/marketStatus` | 301 to `www.nseindia.in/api/marketStatus`, then **200 JSON** without cookies: a `giftnifty` block (the same near-month contract: LASTPRICE 25956.5, DAYCHANGE −39, PERCHANGE −0.15, TIMESTMP 27-Nov-2026 08:17), plus `indicativenifty50` and `niftyusd` | **Yes, the second source** when NSE IX does not answer (a few minutes older) |
+| 6 | NSE's paid delayed-data product; third-party GIFT Nifty pages (news and quote sites) | the product is paid; the third-party pages were not tried, since the exchange's own JSON (3) was found first | Not used (paid, or not the exchange's own data) |
+
+**Built:** a GIFT Nifty tile in Trading Lab > Order Flow > Global cues, group India (`lab/global_cues.py` `gift_nifty`, `/api/lab/global`): the nearest
+monthly contract, its change against the previous settlement, the day's range, contracts traded, and the delay said plainly: "Last trade 08:21:46 IST,
+3 min before this read (the exchange's own time stamp)". Shown as live only when the last trade is at most 20 minutes old; otherwise the tile says
+the time of its last trade. One call when the page asks, kept for a minute for everyone; NSE's market status if NSE IX fails; if both fail the tile is
+left out and the notes say "Not answering right now: GIFT Nifty (NSE IX)". GIFT Nifty trades in two sessions, 06:30 to 15:40 and 16:35 to 02:45 IST.
+Display rights: NSE IX's data is for the Lab under the founder's internal-use decision; anything moved to a public page needs the licence check again.
+
+## The world's largest companies on the Global flow board (27 Nov 2026)
+
+Built as `lab/world_flow.py` (job `global-flow-world`): 118 of the largest companies by market value outside the US at their home exchanges
+(Asia-Pacific 48, Europe 54, Middle East 8, Canada 8), from Yahoo Finance's public chart endpoint, beside the US 500 with a region filter. Details,
+sources and coverage: docs/TRADING-LAB.md "Order Flow > Global > the world's largest companies". Not covered: the Abu Dhabi listings
+(International Holding Company, First Abu Dhabi Bank), for which Yahoo's chart data answered "no data found"; Latin America (no region in the filter yet).

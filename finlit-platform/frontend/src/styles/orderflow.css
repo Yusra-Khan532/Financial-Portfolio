@@ -724,3 +724,34 @@ a.oflow-tab:hover:not([aria-current]) { background: color-mix(in srgb, var(--gol
   .usco-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .usco-kpi { padding: 8px 10px; } .usco-kpi dd { font-size: var(--fs-18); }
   .usco-bs li { grid-template-columns: minmax(0, 1fr) 84px; row-gap: 3px; } .usco-bs .b { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* Order Flow > Global: the region filter, each market's session, and closed markets on the board (lab/world_flow.py) */
+.oflow-region { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.oflow-region-b { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--ui-r-pill);
+  background: var(--s1); color: var(--text); font-size: var(--fs-14); font-weight: 600; text-decoration: none; }
+.oflow-region-b:hover { border-color: color-mix(in srgb, var(--gold) 45%, var(--border)); }
+.oflow-region-b b { min-width: 24px; padding: 0 6px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); text-align: center; background: var(--s2); color: var(--muted); }
+.oflow-region-b[aria-pressed="true"] { background: var(--ui-on-bg); color: var(--ui-on-fg); border-color: transparent; }
+.oflow-region-b[aria-pressed="true"] b { background: color-mix(in srgb, var(--ui-on-fg) 18%, transparent); color: var(--ui-on-fg); }
+.oflow-mstrip { margin: 0 0 12px; }
+.oflow-mstrip > p { margin: 0 0 6px; font-size: var(--fs-13); }
+.oflow-mstrip ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.oflow-mchip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--ui-r-pill);
+  background: var(--s1); font-size: var(--fs-13); }
+.oflow-mchip i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); opacity: 0.6; flex: none; }
+.oflow-mchip small { color: var(--muted); font-size: var(--fs-12); }
+.oflow-mchip.open { border-color: color-mix(in srgb, var(--gain) 45%, var(--border)); }
+.oflow-mchip.open i { background: var(--gain); opacity: 1; }
+.oflow-mchip.open small { color: var(--gain); }
+.oflow-mchip.break i { background: var(--gold); opacity: 1; }
+.oflow-mchip.closed { border-style: dashed; }
+.oflow-mstrip .oflow-more { margin-top: 6px; }
+.oflow-pill.oflow-sess { font-weight: 600; color: var(--muted); }
+.oflow-pill.oflow-sess.open { color: var(--gain); border-color: color-mix(in srgb, var(--gain) 45%, var(--border)); }
+.oflow-pill.oflow-sess.closed { border-style: dashed; }
+.oflow-tile.closed .oflow-tile-bg { stroke-dasharray: 5 3; stroke: color-mix(in srgb, var(--text) 45%, transparent); }
+.oflow-legend .sw.oflow-sw-closed { background: transparent; border: 1px dashed var(--muted); }
+@media (max-width: 560px) {
+  .oflow-region { gap: 5px; } .oflow-region-b { padding: 5px 10px; font-size: var(--fs-13); }
+  .oflow-mchip { padding: 3px 8px; font-size: var(--fs-12); }
+}

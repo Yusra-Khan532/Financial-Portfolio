@@ -120,10 +120,26 @@ async def test_the_route_is_for_lab_members_and_shows_the_stored_series(app, mon
     async def no_yahoo(_app):
         return [], ["S&P 500"]
     monkeypatch.setattr(G, "_yahoo", no_yahoo)
+    import json as _json
+    from datetime import datetime, timezone
+    from pathlib import Path
+    watch = _json.loads((Path(__file__).parent / "fixtures/global/nseix_market_watch.json").read_text())   # NSE IX, 27 Nov 2026 08:21 IST
+
+    async def gift(_app):
+        return G.parse_nseix(watch, datetime(2026, 11, 27, 2, 55, tzinfo=timezone.utc))
+    monkeypatch.setattr(G, "_gift", gift)
     admin = await admin_with_mfa(app, "global-boss@example.com")
     body = (await admin.get("/api/lab/global")).json()
     groups = {g["key"]: {i["key"]: i for i in g["items"]} for g in body["groups"]}
     assert groups["rates"]["us10y"]["change"] == -0.08 and groups["rates"]["spread"]["value"] == 0.43
     assert groups["india"]["usdinr"]["value"] == 84.3
+    assert groups["india"]["giftnifty"]["value"] == 25952.5 and groups["india"]["giftnifty"]["source"] == "NSE IX (market watch)"
     assert "etf" not in groups and body["notes"] == ["Live ETF prices could not be read right now; they come back by themselves.",
                                                      "Not answering right now: S&P 500. They come back by themselves."]
+
+    async def no_gift(_app):
+        return None
+    monkeypatch.setattr(G, "_gift", no_gift)
+    body = (await admin.get("/api/lab/global")).json()
+    assert "giftnifty" not in {i["key"] for g in body["groups"] for i in g["items"]}
+    assert body["notes"][-1] == "Not answering right now: S&P 500, GIFT Nifty (NSE IX). They come back by themselves."

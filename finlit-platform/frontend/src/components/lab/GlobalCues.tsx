@@ -11,6 +11,8 @@ export type Cue = {
   key: string; label: string; unit: string; group: string; what: string; source: string; sourceUrl: string; value: number; prev: number | null;
   change: number | null; changePct: number | null; date?: string; prevDate?: string | null; asOf?: string | null; live?: boolean; symbol?: string;
   yearLow?: number; yearHigh?: number; dayLow?: number | null; dayHigh?: number | null; spark?: [string, number][];
+  /** GIFT Nifty: the exchange (NSE IX), the contracts traded today, and how old the last trade is by the exchange's own time stamp. */
+  exchange?: string; volume?: number | null; delay?: string;
 };
 export type GlobalCuesAnswer = { groups: { key: string; name: string; items: Cue[] }[]; asOf: string; notes: string[] };
 
@@ -32,23 +34,25 @@ const day = (iso?: string | null) => (iso ? new Date(iso.slice(0, 10) + "T00:00:
 export function cuesLine(a: GlobalCuesAnswer): string {
   const all = Object.fromEntries(a.groups.flatMap((g) => g.items).map((c) => [c.key, c]));
   const part = (k: string, name: string) => (all[k] ? `${name} ${valueText(all[k])} (${changeText(all[k])})` : null);
-  return [part("us10y", "US 10-year"), part("dxy", "dollar index"), part("brent", "Brent"), part("esf", "S&P 500 futures"), part("mon100", "Nasdaq 100 ETF"), part("indiavix", "India VIX")]
+  return [part("us10y", "US 10-year"), part("dxy", "dollar index"), part("brent", "Brent"), part("esf", "S&P 500 futures"), part("mon100", "Nasdaq 100 ETF"), part("giftnifty", "GIFT Nifty"), part("indiavix", "India VIX")]
     .filter(Boolean).join(" · ");
 }
 
 function CuePop({ c }: { c: Cue }) {
   return (
     <>
-      <header className="oflow-pop-h"><div><b>{c.label}</b><small>{c.live ? `Live · ${c.asOf ? c.asOf.slice(11, 16) + " IST" : "today"}` : `${day(c.date)} close`}</small></div>
+      <header className="oflow-pop-h"><div><b>{c.label}</b><small>{c.live ? `Live · ${c.asOf ? c.asOf.slice(11, 16) + " IST" : "today"}` : c.delay && c.asOf ? `Last trade ${day(c.date)}, ${c.asOf.slice(11, 16)} IST` : `${day(c.date)} close`}</small></div>
         <div className="r"><small>{c.unit === "₹" || isRate(c) ? "" : c.unit}</small><b className={tone(c)}>{valueText(c)}</b></div></header>
       <dl className="oflow-pop-t">
         <div><dt>Change</dt><dd className={tone(c)}>{changeText(c)}</dd></div>
-        <div><dt>{c.live ? "Previous close" : day(c.prevDate) || "Previous"}</dt><dd>{c.prev == null ? "—" : valueText(c, c.prev)}</dd></div>
+        <div><dt>{c.key === "giftnifty" ? "Previous settlement" : c.live ? "Previous close" : day(c.prevDate) || "Previous"}</dt><dd>{c.prev == null ? "—" : valueText(c, c.prev)}</dd></div>
         {c.yearLow != null && <div><dt>1-year low</dt><dd>{valueText(c, c.yearLow)}</dd></div>}
         {c.yearHigh != null && <div><dt>1-year high</dt><dd>{valueText(c, c.yearHigh)}</dd></div>}
         {c.dayLow != null && <div><dt>Day low</dt><dd>{valueText(c, c.dayLow)}</dd></div>}
         {c.dayHigh != null && <div><dt>Day high</dt><dd>{valueText(c, c.dayHigh)}</dd></div>}
+        {c.volume != null && <div><dt>Contracts today</dt><dd>{c.volume.toLocaleString("en-IN")}</dd></div>}
       </dl>
+      {c.delay && <p className="muted gcue-pop-note">{c.delay}.</p>}
       <p className="muted gcue-pop-note">{c.what} Source: {c.source}.</p>
     </>
   );
@@ -82,7 +86,8 @@ export function Spark({ c }: { c: Cue }) {
 
 function Tile({ c }: { c: Cue }) {
   const tip = useTip();
-  const lo = c.live ? c.dayLow : c.yearLow, hi = c.live ? c.dayHigh : c.yearHigh;
+  const today = c.live || c.yearLow == null;   // live tiles, and GIFT Nifty between its sessions, show the day's range
+  const lo = today ? c.dayLow : c.yearLow, hi = today ? c.dayHigh : c.yearHigh;
   const at = lo != null && hi != null && hi > lo ? Math.max(0, Math.min(1, (c.value - lo) / (hi - lo))) : null;
   return (
     <article className={`gcue ${tone(c)}`} onPointerMove={(e) => { if (!(e.target as Element).closest?.(".gcue-spark")) tip.show(e, <CuePop c={c} />); }}
@@ -90,9 +95,9 @@ function Tile({ c }: { c: Cue }) {
       <header><b>{c.label}</b>{c.live && <span className="gcue-live"><i aria-hidden="true" />live</span>}</header>
       <div className="gcue-v"><span>{valueText(c)}</span><small className={tone(c)}>{changeText(c)}</small></div>
       {c.spark && c.spark.length > 1 ? <Spark c={c} /> : null}
-      {at != null && <div className="gcue-range" title={c.live ? "Today's range" : "1-year range"}><i style={{ left: `${at * 100}%` }} />
-        <small>{valueText(c, lo as number)}</small><small>{c.live ? "today" : "1 year"}</small><small>{valueText(c, hi as number)}</small></div>}
-      <footer className="muted">{c.live ? (c.symbol ? `${c.symbol} · NSE` : "NSE") : `${day(c.date)} · ${c.source}`}</footer>
+      {at != null && <div className="gcue-range" title={today ? "Today's range" : "1-year range"}><i style={{ left: `${at * 100}%` }} />
+        <small>{valueText(c, lo as number)}</small><small>{today ? "today" : "1 year"}</small><small>{valueText(c, hi as number)}</small></div>}
+      <footer className="muted">{c.live ? (c.symbol ? `${c.symbol} · ${c.exchange ?? "NSE"}` : c.exchange ?? "NSE") : c.delay && c.asOf ? `last trade ${c.asOf.slice(11, 16)} IST · ${c.exchange ?? c.source}` : `${day(c.date)} · ${c.source}`}</footer>
     </article>
   );
 }
@@ -112,7 +117,7 @@ export function GlobalCues() {
         </section>
       ))}
       {a && a.notes.map((n) => <p key={n} className="muted oflow-note">{n}</p>)}
-      <details className="oflow-how"><summary>How it is worked out</summary><p className="muted oflow-method">World indices, US futures, the US VIX, metals and natural gas are from Yahoo Finance, compared with the previous session's close; futures trade almost round the clock, so they show how the US is set to open. The international ETFs are funds listed on NSE that hold foreign shares; their prices are in rupees, live in Indian market hours, so they move with their markets and with the rupee and can trade above or below the value of what they hold. US yields and the Fed funds rate (Federal Reserve H.15), the dollar index and the euro, yen and yuan (Federal Reserve H.10), and WTI and Brent crude (U.S. EIA) are daily values from FRED; the latest is usually the last US business day. A rate's change is in percentage points. USD/INR is the FBIL reference rate. These describe what moved; they are not a forecast.</p></details>
+      <details className="oflow-how"><summary>How it is worked out</summary><p className="muted oflow-method">World indices, US futures, the US VIX, metals and natural gas are from Yahoo Finance, compared with the previous session's close; futures trade almost round the clock, so they show how the US is set to open. The international ETFs are funds listed on NSE that hold foreign shares; their prices are in rupees, live in Indian market hours, so they move with their markets and with the rupee and can trade above or below the value of what they hold. US yields and the Fed funds rate (Federal Reserve H.15), the dollar index and the euro, yen and yuan (Federal Reserve H.10), and WTI and Brent crude (U.S. EIA) are daily values from FRED; the latest is usually the last US business day. A rate's change is in percentage points. USD/INR is the FBIL reference rate. GIFT Nifty is the nearest monthly Nifty 50 futures contract at NSE IX in GIFT City, read from NSE IX's own public market watch (NSE's market-status answer if NSE IX does not answer), kept for a minute; its card says the time of its last trade by the exchange's own stamp, so its delay is shown, not assumed. These describe what moved; they are not a forecast.</p></details>
     </section>
   );
 }

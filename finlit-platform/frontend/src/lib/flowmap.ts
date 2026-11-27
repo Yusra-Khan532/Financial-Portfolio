@@ -98,6 +98,16 @@ export function flowMap(stocks: FlowStock[], lines: FlowLines, opts: { W?: numbe
     split: PAD + upH + SPLIT / 2, more: { up: up.length - tUp.length, down: down.length - tDown.length } };
 }
 
+/** How many points make a bar of about 15 minutes when the points are `times` apart (the usual step; past midnight IST counts on), and the
+ *  bar's real length in minutes: 5-minute points give 3 a bar (15 minutes), 10-minute points 2 (20 minutes). */
+export function barEvery(times: string[]): { every: number; minutes: number } {
+  const m = times.map((t) => { const [h, mm] = t.split(":").map(Number); return h * 60 + mm; });
+  const steps = m.slice(1).map((v, i) => { const d = v - m[i]; return d < 0 ? d + 1440 : d; }).filter((d) => d > 0).sort((a, b) => a - b);
+  const step = steps.length ? steps[Math.floor(steps.length / 2)] : 5;
+  const every = Math.max(1, Math.round(15 / step));
+  return { every, minutes: every * step };
+}
+
 /** 15-minute bars from the 3-minute snapshots of one stock, in rupees: open, high, low, close of the snapshots inside each 15 minutes.
  *  The snapshots are samples, so a bar's high and low are those of its snapshots, not every trade (the card says so). */
 export function bars(change: (number | null)[] | undefined, times: string[], previousClose: number | null, every = 5): { o: number; h: number; l: number; c: number; t: string }[] {

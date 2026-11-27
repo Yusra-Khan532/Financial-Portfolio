@@ -2,9 +2,12 @@
 // page follows the pointer and shows the full detail of the stock, sector or build-up under it; it never takes the pointer (pointer-events: none),
 // so the parts below stay clickable. Mouse and pen only: on touch, tapping already opens the list of stocks.
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { BUILDUP, FACTS, ZONE, inr, isUS, pct, tone, type FlowLines, type FlowStock } from "../../lib/flow";
+import { BUILDUP, FACTS, ZONE, flowScope, inr, isUS, pct, tone, universe, usdShort, type FlowLines, type FlowStock } from "../../lib/flow";
 import type { Bucket } from "../../lib/flowboard";
-import { bars } from "../../lib/flowmap";
+import { barEvery, bars } from "../../lib/flowmap";
+
+/** Points a bar holds: 5 India snapshots (3 min) or 3 US ones (5 min) make 15 minutes; with the world's markets on one IST clock, worked out from the step. */
+const every = (times: string[]) => (isUS() && flowScope() === "world" ? barEvery(times) : { every: isUS() ? 3 : 5, minutes: 15 });
 
 type Tip = { x: number; y: number; body: ReactNode } | null;
 const Ctx = createContext<{ show: (e: { clientX: number; clientY: number; pointerType?: string }, body: ReactNode) => void; hide: () => void }>({ show: () => {}, hide: () => {} });
@@ -55,7 +58,8 @@ function Path({ values, up }: { values: (number | null)[] | undefined; up: boole
 /** 15-minute candles from the day's 3-minute snapshots, with the pivot levels (S2 to R2) and VWAP drawn across, and the last price marked.
  *  Used in the hover card and on the Flow board's feature cards. */
 export function Candles({ s, lines, h = 132, levels = true, at }: { s: FlowStock; lines: FlowLines; h?: number; levels?: boolean; at?: { x: number; y: number; w: number; h: number } }) {
-  const b = bars(lines.change[s.symbol], lines.times, s.previousClose, isUS() ? 3 : 5);   // 15-minute bars: 5 India snapshots (3 min) or 3 US ones (5 min)
+  const per = every(lines.times);
+  const b = bars(lines.change[s.symbol], lines.times, s.previousClose, per.every);
   if (b.length < 2) return <Path values={lines.change[s.symbol]} up={(s.changePct ?? 0) >= 0} />;
   const W = 300, PADR = 66, PADY = 8, pv = s.pivots;
   // only the levels near the day's prices are drawn (within half the day's range beyond it), so the candles fill the chart; the card lists them all
@@ -66,7 +70,7 @@ export function Candles({ s, lines, h = 132, levels = true, at }: { s: FlowStock
   const y = (v: number) => PADY + ((hi - v) / sp) * (h - 2 * PADY - 12);
   const bw = (W - PADR) / b.length;
   return (
-    <svg className="oflow-candles" viewBox={`0 0 ${W} ${h}`} {...(at ? { x: at.x, y: at.y, width: at.w, height: at.h, preserveAspectRatio: "xMidYMid meet" } : {})} role="img" aria-label={`${s.symbol}: ${b.length} bars of 15 minutes from ${b[0].t} to ${b[b.length - 1].t}${pv ? `, pivots S2 ${inr(pv.s2)} to R2 ${inr(pv.r2)}` : ""}`}>
+    <svg className="oflow-candles" viewBox={`0 0 ${W} ${h}`} {...(at ? { x: at.x, y: at.y, width: at.w, height: at.h, preserveAspectRatio: "xMidYMid meet" } : {})} role="img" aria-label={`${s.symbol}: ${b.length} bars of ${per.minutes} minutes from ${b[0].t} to ${b[b.length - 1].t}${pv ? `, pivots S2 ${inr(pv.s2)} to R2 ${inr(pv.r2)}` : ""}`}>
       {(() => {   // the zone the price sits in: shaded between the nearest level below and above it
         const all = pv ? ([["S2", pv.s2], ["S1", pv.s1], ["P", pv.p], ["R1", pv.r1], ["R2", pv.r2]] as [string, number][]) : [];
         const below = all.filter(([, v]) => v <= s.price).pop(), above = all.find(([, v]) => v > s.price);
@@ -90,14 +94,17 @@ const big = (n: number | null) => (n == null ? "—" : Math.abs(n) >= 1e7 ? `${(
 export function StockPop({ s, lines, rank }: { s: FlowStock; lines: FlowLines; rank?: string }) {
   const b = s.buildup ? BUILDUP[s.buildup] : null;
   const up = s.direction >= 0, pv = s.pivots, n2 = (v: number) => v.toLocaleString("en-IN", { maximumFractionDigits: v >= 1000 ? 0 : 1 });
-  const usd = (n: number | null | undefined) => (n == null ? "—" : n >= 1e12 ? `$${(n / 1e12).toFixed(2)} tn` : n >= 1e9 ? `$${(n / 1e9).toFixed(1)} bn` : `$${(n / 1e6).toFixed(0)} mn`);
-  const us = isUS();
+  const us = isUS(), world = us && !!s.region && s.region !== "us";
+  const per = every(lines.times);
   const rows: [string, React.ReactNode][] = us ? [
     ["Rank", rank ?? "—"],
-    ["Market value", usd((s as FlowStock & { marketCap?: number }).marketCap)],
+    ["Market value", s.marketCap == null ? <span title={s.notes[0] ?? ""}>not known yet</span> : usdShort(s.marketCap)],
+    ...(world ? [["Value traded", s.turnoverUsd == null ? "—" : usdShort(s.turnoverUsd)] as [string, React.ReactNode]] : []),
     ["Volume", s.volume == null ? "—" : s.volume.toLocaleString("en-US")],
-    ["Previous close", inr(s.previousClose)],
-    ["Industry", s.industry ?? "—"],
+    ["Previous close", inr(s.previousClose, s.currency)],
+    world ? ["Exchange", `${s.exchangeName ?? s.exchange ?? "—"} · ${s.country ?? ""}`] : ["Industry", s.industry ?? "—"],
+    ...(s.session ? [["Session", <span className={s.session.state === "open" ? "gain" : ""}>{s.session.label}</span>] as [string, React.ReactNode]] : []),
+    ...(world && s.fxUsd ? [["US$ rate", `1 ${s.currency} = $${s.fxUsd < 0.01 ? s.fxUsd.toPrecision(3) : s.fxUsd.toFixed(4)}`] as [string, React.ReactNode]] : []),
   ] : [
     ["Rank", rank ?? "—"],
     ["OI", <>{pct(s.oiChangePct, 1)} · {b ? b.name : "no build-up"}</>],
@@ -114,11 +121,12 @@ export function StockPop({ s, lines, rank }: { s: FlowStock; lines: FlowLines; r
     <>
       <header className="oflow-pop-h">
         <div><b>{s.symbol}</b><small>{s.name}{s.sector ? ` · ${s.sector}` : ""}</small></div>
-        <div className="r"><b>{inr(s.price)}</b><span className={tone(s.changePct)}>{pct(s.changePct)} · {s.change == null ? "" : `${s.change > 0 ? "+" : ""}${s.change.toFixed(2)}`}</span></div>
+        <div className="r"><b>{inr(s.price, s.currency)}</b><span className={tone(s.changePct)}>{pct(s.changePct)} · {s.change == null ? "" : `${s.change > 0 ? "+" : ""}${s.change.toFixed(2)}`}</span></div>
       </header>
       <dl className="oflow-pop-t">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <Candles s={s} lines={lines} h={170} />
-      <p className="oflow-pop-na">{us ? "15-minute bars from the 5-minute snapshots of the US session (times IST)" : <>15-minute bars from the 3-minute snapshots · dashed: pivot levels · shaded: the zone the price is in · gold: VWAP{pv ? ` · pivots from ${s.pivotsFrom}` : ""}</>}</p>
+      <p className="oflow-pop-na">{world ? `${per.minutes}-minute bars from Yahoo Finance's 5-minute bars of the ${s.session?.city ?? ""} session (times IST)${s.session && s.session.state !== "open" ? "; the market is closed: its last session" : ""}`
+        : us ? `${per.minutes}-minute bars from the 5-minute snapshots of the US session (times IST)` : <>15-minute bars from the 3-minute snapshots · dashed: pivot levels · shaded: the zone the price is in · gold: VWAP{pv ? ` · pivots from ${s.pivotsFrom}` : ""}</>}</p>
       {!us && <div className="oflow-pop-facts">
         <ul>{FACTS.map((f) => { const v = s.agreement.facts[f.key]; return <li key={f.key} className={v ? (up ? "y gain" : "y loss") : v == null ? "u" : "n"}><i aria-hidden="true">{v ? "✓" : v == null ? "?" : "✕"}</i>{up ? f.up : f.down}</li>; })}</ul>
       </div>}
@@ -134,7 +142,7 @@ export function SectorPop({ sector, stocks }: { sector: string; stocks: FlowStoc
   const kinds = (["long_buildup", "short_covering", "short_buildup", "long_unwinding"] as const).map((k) => ({ k, n: g.filter((s) => s.buildup === k).length }));
   return (
     <>
-      <header className="oflow-pop-h"><div><b>{sector}</b><small>{g.length} F&O stocks</small></div><div className="r"><span className={tone(avg)}>{pct(avg)}</span><small>average</small></div></header>
+      <header className="oflow-pop-h"><div><b>{sector}</b><small>{g.length} {universe()}</small></div><div className="r"><span className={tone(avg)}>{pct(avg)}</span><small>average</small></div></header>
       <div className="oflow-pop-split"><i className="gain" style={{ flex: ch.filter((c) => c > 0).length || 0.0001 }} /><i className="loss" style={{ flex: ch.filter((c) => c < 0).length || 0.0001 }} /></div>
       <p className="oflow-pop-row"><span className="gain">{ch.filter((c) => c > 0).length} rising</span><span className="loss">{ch.filter((c) => c < 0).length} falling</span></p>
       <ul className="oflow-pop-kinds">{kinds.map(({ k, n }) => <li key={k}><span className={`sw ${BUILDUP[k].tone}`} />{BUILDUP[k].name}<b>{n}</b></li>)}</ul>

@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 import httpx
 import orjson
 from fastapi import APIRouter, Depends, Request
+from fastapi.responses import Response
 
 from ..auth.service import Ctx
 from ..dhan import IST
@@ -126,28 +127,94 @@ async def refresh(store, client: Optional[httpx.AsyncClient] = None, now: Option
     return {"status": "ok", "stocks": len(rows), "tradeDay": day.isoformat(), "at": stamp}
 
 
-@router.get("/api/lab/flow/global")
-async def global_flow(request: Request, ctx: Ctx = Depends(lab_ctx)) -> Dict[str, Any]:
-    redis = request.app.state.store.redis
+REGION_NAMES = ("all", "us", "europe", "asia", "me", "americas")
+
+
+def _json(body: dict) -> Response:
+    return Response(content=orjson.dumps(body), media_type="application/json", headers={"Cache-Control": "no-store"})
+
+
+async def _gather(redis, region: str, now: datetime):
+    """The US snapshot and its day's points, the world companies (lab/world_flow.py), combined for one region filter."""
+    from . import world_flow as W
     raw = await redis.get(LATEST_KEY)
-    if not raw:
-        return {"ready": False, "reason": "The first US snapshot is taken in the next US session (every five minutes, about 20:00 to 02:30 IST, weekdays)."}
-    snap = orjson.loads(raw)
-    pts = [orjson.loads(p) for p in await redis.lrange(SERIES_KEY + snap["tradeDay"], 0, -1)]
-    return {"ready": True, **snap, "lines": lines(pts)}
+    us = orjson.loads(raw) if raw else None
+    us_points = [orjson.loads(p) for p in await redis.lrange(SERIES_KEY + us["tradeDay"], 0, -1)] if us else []
+    world, shares, fxs = None, {}, {}
+    if region != "us":
+        try:
+            wraw, sraw, fraw = await redis.get(W.LATEST_KEY), await redis.get(W.SHARES_KEY), await redis.get(W.FX_KEY)
+            world = orjson.loads(wraw) if wraw else None
+            shares = orjson.loads(sraw) if sraw else {}
+            fxs = orjson.loads(fraw) if fraw else {}
+        except Exception:                 # the world part never stops the US board
+            world = None
+    rows, points, markets, notes, counts = W.combine(us, us_points, world, shares, fxs, region, now)
+    return us, rows, points, markets, notes, counts
+
+
+def _region(region: Optional[str]) -> str:
+    return region if region in REGION_NAMES else "all"
+
+
+def flow_body(us: Optional[dict], rows: List[dict], points: List[list], markets: List[dict], notes: List[str], counts: Dict[str, int],
+              region: str, now: datetime) -> dict:
+    """The answer of /api/lab/flow/global for one region (pure: the route and the tests build it the same way)."""
+    from .world_flow import REGIONS
+    if not rows:
+        reason = ("The first US snapshot is taken in the next US session (every five minutes, about 20:00 to 02:30 IST, weekdays)." if region == "us" else
+                  "No company of this region has been read yet; the world list is read every ten minutes while its markets are open.")
+        return {"ready": False, "reason": reason, "region": region, "regions": counts}
+    any_world = any(r["region"] != "us" for r in rows)
+    reads = [datetime.fromisoformat(r["readAt"]) for r in rows if r.get("readAt")] + ([datetime.fromisoformat(us["takenAt"])] if us and region in ("us", "all") else [])
+    taken = max(reads).astimezone(IST).isoformat(timespec="seconds") if reads else now.astimezone(IST).isoformat(timespec="seconds")
+    trade_day = us["tradeDay"] if us and region in ("us", "all") else max((r["session"]["sessionDate"] or "") for r in rows) or None
+    body = {"ready": True, "market": "us" if not any_world else "world", "currency": "USD", "region": region, "regionName": REGIONS.get(region, "All"),
+            "regions": counts, "tradeDay": trade_day, "takenAt": taken,
+            "live": any(m["state"] == "open" for m in markets), "markets": markets, "summary": summarize(rows), "stocks": rows,
+            "notes": ([NOTE] if any(r["region"] == "us" for r in rows) else []) + notes, "lines": lines(points)}
+    if us is None and region == "all":
+        body["notes"].append("The US 500 joins after the first US snapshot (every five minutes in the US session, about 20:00 to 02:30 IST).")
+    return body
+
+
+def money_body(us: Optional[dict], rows: List[dict], points: List[list], markets: List[dict], notes: List[str], counts: Dict[str, int],
+               region: str, now: datetime) -> dict:
+    """The answer of /api/lab/flow/global/money for one region (pure)."""
+    if not rows:
+        return {"ready": False, "region": region, "regions": counts,
+                "reason": "Money Flow needs two US snapshots; the first is taken in the next US session." if region == "us" else
+                "Money Flow needs the 5-minute bars of this region's companies; none has been read yet."}
+    sector_of = {s["symbol"]: s["sector"] for s in rows}
+    m = money(points, sector_of, unit=MILLION)
+    if m["steps"] < 1 or not m["stocks"]:
+        return {"ready": False, "region": region, "regions": counts,
+                "reason": "Money Flow needs two snapshots with traded volume; it fills in within the next few minutes of the session."}
+    where = {r["symbol"]: r["session"] for r in rows}
+    for st in m["stocks"]:                  # the sector lists hold the same rows
+        s = where.get(st["symbol"])
+        if s:
+            st["market"], st["open"] = s["city"], s["state"] == "open"
+    trade_day = us["tradeDay"] if us and region in ("us", "all") else max((r["session"]["sessionDate"] or "") for r in rows) or None
+    return {"ready": True, "market": "us" if all(r["region"] == "us" for r in rows) else "world", "currency": "USD", "unit": "US$ million",
+            "region": region, "regions": counts, "markets": markets, "notes": notes, "tradeDay": trade_day,
+            "takenAt": (us or {}).get("takenAt") or now.astimezone(IST).isoformat(timespec="seconds"), **m}
+
+
+@router.get("/api/lab/flow/global")
+async def global_flow(request: Request, region: Optional[str] = None, ctx: Ctx = Depends(lab_ctx)):
+    """The US 500 and the world's largest companies outside the US, for one region filter (`region`: all by default, us, europe, asia, me, americas)."""
+    region = _region(region)
+    now = datetime.now(timezone.utc)
+    us, *parts = await _gather(request.app.state.store.redis, region, now)
+    return _json(flow_body(us, *parts, region, now))
 
 
 @router.get("/api/lab/flow/global/money")
-async def global_money(request: Request, ctx: Ctx = Depends(lab_ctx)) -> Dict[str, Any]:
-    """Money Flow for the US: the same tick rule as India, in US$ million."""
-    redis = request.app.state.store.redis
-    raw = await redis.get(LATEST_KEY)
-    if not raw:
-        return {"ready": False, "reason": "Money Flow needs two US snapshots; the first is taken in the next US session."}
-    snap = orjson.loads(raw)
-    pts = [orjson.loads(p) for p in await redis.lrange(SERIES_KEY + snap["tradeDay"], 0, -1)]
-    sector_of = {s["symbol"]: s["sector"] for s in snap["stocks"]}
-    m = money(pts, sector_of, unit=MILLION)
-    if m["steps"] < 1 or not m["stocks"]:
-        return {"ready": False, "reason": "Money Flow needs two US snapshots with traded volume; it fills in within the next few minutes of the US session."}
-    return {"ready": True, "market": "us", "currency": "USD", "unit": "US$ million", "tradeDay": snap["tradeDay"], "takenAt": snap["takenAt"], **m}
+async def global_money(request: Request, region: Optional[str] = None, ctx: Ctx = Depends(lab_ctx)):
+    """Money Flow for the US and the world: the same tick rule as India, on the US 5-minute snapshots and each world company's 5-minute bars, in US$
+    million (world companies at the day's exchange rate)."""
+    region = _region(region)
+    now = datetime.now(timezone.utc)
+    us, *parts = await _gather(request.app.state.store.redis, region, now)
+    return _json(money_body(us, *parts, region, now))

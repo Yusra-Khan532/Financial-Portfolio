@@ -1247,6 +1247,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("refresh-global-trade", help="daily: the Trading Lab's Global trade, India's exports and imports by partner and product from UN Comtrade (lab/trade.py)")
     p_gf = sub.add_parser("refresh-global-flow", help="every 5 minutes: the Trading Lab's Global Order Flow snapshot of the largest US companies while the US session is open (lab/global_flow.py)")
     p_gf.add_argument("--force", action="store_true", help="take a snapshot even when the US market is closed (the last session's numbers)")
+    p_gw = sub.add_parser("refresh-global-flow-world", help="every 10 minutes: the Trading Lab's Global Order Flow companies outside the US, each market while it is open and once after its close (lab/world_flow.py)")
+    p_gw.add_argument("--max-minutes", type=float, default=4.0, help="start no new batch of Yahoo calls after this long; the rest are read next run")
+    p_gw.add_argument("--force", action="store_true", help="read every company now, open market or not")
     sub.add_parser("refresh-market-mood", help="every 30 minutes in the day: the Trading Lab's Market mood world headlines from Google News, scored by the sentiment model (lab/mood.py)")
     sub.add_parser("refresh-global-cues", help="twice a day: the Trading Lab's Global cues series from FRED's public download (US yields, Fed funds, dollar index, EUR/JPY/CNY, WTI and Brent; lab/global_cues.py)")
     p_cm = sub.add_parser("refresh-commodities", help="commodity prices: MCX futures from Dhan and international prices from metals.dev / MetalpriceAPI into Redis (--loop: keeps running)")
@@ -1547,6 +1550,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] == "ok" else 1
+        if args.cmd == "refresh-global-flow-world":
+            from .lab import world_flow
+            from .mf import record_run
+            result = await world_flow.refresh(store, max_minutes=args.max_minutes, force=args.force)
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] in ("ok", "partial") else 1
         if args.cmd == "refresh-market-mood":
             from .lab import mood
             from .mf import record_run

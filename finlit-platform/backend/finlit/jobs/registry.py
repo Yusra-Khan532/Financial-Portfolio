@@ -217,6 +217,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "global-companies": "deadline: no new company after --max-minutes 10 (limit 15); one SEC call at a time with a 0.2 s pause (at most five a second, the SEC allows ten), about 17 calls a company (measured: 39 companies, 663 calls, 197 s); the companies read longest ago go first, so a stopped run continues next time",
     "global-trade": "fixed: about 6 UN Comtrade calls on a normal day (new months and the latest two again), 4 s apart; the first load about 32 calls, 3 minutes",
     "global-flow": "fixed: one Nasdaq screener call (every US-listed share); skips itself in a few milliseconds outside the US session",
+    "global-flow-world": "deadline: no new batch of Yahoo calls after --max-minutes 4 (limit 8); five calls at a time with a 1 s pause between batches and one retry after a 429; only the companies of the markets open now, plus one final read of each market after its close (about 50 calls a run in Asian or European hours, about 150 on the first load: 118 companies, 17 exchange rates, 12 share counts); skips itself in milliseconds when nothing is due",
     "market-mood": "fixed: sixteen Google News topics (eight for India and the world, eight US sectors), about 200 new headlines scored by the sentiment model; measured about 45 s",
     "global-cues": "fixed: nine small FRED downloads (one series each); measured about 10 s",
     "lab-flow": "fixed: one Dhan quote call for every F&O stock and its two futures contracts; missing previous-session open interest is filled for at most 90 s a run, the rest next run (limit 4)",
@@ -402,6 +403,11 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             interval_min=5, catchup=False,
             what="Trading Lab Order Flow, Global: the 500 largest US companies (price, change, volume, sector) and the day's path of each, every five "
                  "minutes in the US session (about 20:00 to 02:30 IST); outside it the run skips itself (lab/global_flow.py)"),
+        Job("global-flow-world", ("refresh-global-flow-world", "--max-minutes", "4"), priority=8, max_runtime_min=8, weight_mb=60, honours_pause=False,
+            stall_min=7, interval_min=10, catchup=False,
+            what="Trading Lab Order Flow, Global: about a hundred of the largest companies outside the US at their home exchanges (Asia-Pacific, Europe, "
+                 "the Middle East, Canada) from Yahoo Finance's public chart data, every ten minutes round the clock: only the markets open now and one "
+                 "final read of each market after its close; market value and value traded in US$ at the day's exchange rate (lab/world_flow.py)"),
         Job("market-mood", ("refresh-market-mood",), priority=30, max_runtime_min=10, weight_mb=350, stall_min=10,
             interval_min=30, active_hours=(6, 23), sla=Sla("active", 2.0), catchup=False,
             what="Trading Lab Market mood: world headlines from Google News for eight topics that move Indian markets (the Fed, crude, the rupee, "

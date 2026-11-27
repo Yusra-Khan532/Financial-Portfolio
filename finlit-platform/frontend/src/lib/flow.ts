@@ -16,14 +16,23 @@ export type FlowStock = {
   pivots: Pivots | null; pivotsFrom: string | null; zone: Zone | null;
   agreement: { score: number; of: number; facts: Partial<Record<FactKey, boolean | null>> };
   asOf: string | null; notes: string[];
+  // Global only (backend lab/global_flow.py and lab/world_flow.py): where the company trades and its market's own session
+  region?: FlowRegion; country?: string; exchange?: string; exchangeName?: string; currency?: string; marketCap?: number | null;
+  fxUsd?: number | null; fxAsOf?: string | null; turnoverUsd?: number | null; shares?: number | null; sharesAsOf?: string | null; session?: MarketSession;
+};
+/** A market's state by its own exchange hours: open, lunch break or closed (then the date of its last session). */
+export type MarketSession = {
+  code: string; exchange: string; city: string; state: "open" | "break" | "closed"; reason: string | null; sessionDate: string | null; label: string;
+  hours: string; region: FlowRegion; companies?: number;
 };
 export type FlowSector = { sector: string; stocks: number; up: number; down: number; avgChangePct: number | null; buildups: Record<Buildup, number>; oiChange: number | null; symbols: string[] };
 export type FlowBand = { from: number | null; to: number | null; count: number };
 export type FlowSummary = { stocks: number; up: number; down: number; flat: number; medianChangePct: number | null; buildups: Record<Buildup, number>; distribution: FlowBand[]; sectors: FlowSector[] };
 export type FlowLines = { times: string[]; change: Record<string, (number | null)[]> };
 export type FlowSnapshot =
-  | { ready: false; reason: string }
-  | { ready: true; tradeDay: string; takenAt: string; summary: FlowSummary; stocks: FlowStock[]; notes: string[]; lines: FlowLines };
+  | { ready: false; reason: string; region?: FlowRegion; regions?: Partial<Record<FlowRegion, number>> }
+  | { ready: true; tradeDay: string; takenAt: string; summary: FlowSummary; stocks: FlowStock[]; notes: string[]; lines: FlowLines;
+      region?: FlowRegion; regions?: Partial<Record<FlowRegion, number>>; live?: boolean; markets?: MarketSession[] };
 
 /** India (NSE F&O, the default) or Global (the largest US companies; backend lab/global_flow.py). Set by the page before it draws, so prices,
  *  money and labels read in the market's own currency and words. */
@@ -32,10 +41,28 @@ let MARKET: FlowMarket = "india";
 export const setFlowMarket = (m: FlowMarket) => { MARKET = m; };
 export const flowMarket = (): FlowMarket => MARKET;
 export const isUS = () => MARKET === "global";
-/** "F&O stocks" in India, "US companies" in Global. */
-export const universe = () => (MARKET === "global" ? "US companies" : "F&O stocks");
+/** Global's region filter: the US 500, the world's largest companies outside the US by region, or all of them together. */
+export type FlowRegion = "all" | "us" | "europe" | "asia" | "me" | "americas";
+export const REGIONS: { id: FlowRegion; name: string; what: string }[] = [
+  { id: "all", name: "All", what: "The US 500 and the largest companies outside the US together; a company listed both at home and in the US counts once, at home." },
+  { id: "us", name: "US", what: "The 500 largest US-listed shares by market value, from Nasdaq's public screener (a few are foreign companies' US listings)." },
+  { id: "europe", name: "Europe", what: "The largest European companies at their home exchanges: London, Frankfurt, Paris, Amsterdam, Zurich, Madrid, Milan, Copenhagen, Stockholm, Oslo, Brussels." },
+  { id: "asia", name: "Asia-Pacific", what: "The largest companies of Japan, China and Hong Kong, Taiwan, Korea, India, Australia and Singapore at their home exchanges." },
+  { id: "me", name: "Middle East", what: "The largest companies of Saudi Arabia and Qatar, whose markets trade Sunday to Thursday." },
+  { id: "americas", name: "Canada", what: "The largest Canadian companies on the Toronto Stock Exchange." },
+];
+/** "us" while every company shown is from the US 500 (the words stay "US companies"), "world" once companies outside the US are in. */
+let SCOPE: "us" | "world" = "us";
+export const setFlowScope = (s: "us" | "world") => { SCOPE = s; };
+export const flowScope = () => SCOPE;
+/** "F&O stocks" in India, "US companies" in Global (or "companies" once the world's are in). */
+export const universe = () => (MARKET === "global" ? (SCOPE === "world" ? "companies" : "US companies") : "F&O stocks");
 
-export const flowSnapshot = (m: FlowMarket = "india") => apiGet<FlowSnapshot>(m === "global" ? "/api/lab/flow/global" : "/api/lab/flow");
+export const flowSnapshot = (m: FlowMarket = "india", region: FlowRegion = "all") =>
+  apiGet<FlowSnapshot>(m === "global" ? `/api/lab/flow/global${region !== "all" ? `?region=${region}` : ""}` : "/api/lab/flow");
+/** A market's session in a few words: "Tokyo open", "Tokyo closed · last session Fri 27 Nov". */
+export const sessionText = (s: FlowStock) => s.session?.label ?? "";
+export const isClosed = (s: FlowStock) => !!s.session && s.session.state !== "open";
 
 /** Plain names and one-line meanings of the four build-ups (what moved, never what to do). */
 export const BUILDUP: Record<Buildup, { name: string; short: string; what: string; tone: "gain" | "loss" }> = {
@@ -75,5 +102,18 @@ export function marketLive(now = new Date()): boolean {
 
 export const pct = (v: number | null | undefined, digits = 2) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(digits)}%`);
 const fmt2 = (v: number, loc: string) => v.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-export const inr = (v: number | null | undefined) => (v == null ? "—" : MARKET === "global" ? "$" + fmt2(v, "en-US") : "₹" + fmt2(v, "en-IN"));
+/** A price in its market's own money: rupees (India), US dollars (Global), or a world company's own currency (yen, euro, pound ...). */
+export const inr = (v: number | null | undefined, currency?: string | null) => {
+  if (v == null) return "—";
+  if (MARKET === "global" && currency && currency !== "USD") {
+    try {
+      return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: Math.abs(v) >= 1000 ? 0 : 2 }).format(v);
+    } catch {
+      return `${fmt2(v, "en-US")} ${currency}`;
+    }
+  }
+  return MARKET === "global" ? "$" + fmt2(v, "en-US") : "₹" + fmt2(v, "en-IN");
+};
+/** US dollars in short: $4.42 tn, $182.4 bn, $256 mn. */
+export const usdShort = (n: number | null | undefined) => (n == null ? "—" : n >= 1e12 ? `$${(n / 1e12).toFixed(2)} tn` : n >= 1e9 ? `$${(n / 1e9).toFixed(1)} bn` : `$${Math.max(0, n / 1e6).toFixed(0)} mn`);
 export const tone = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "gain" : "loss");

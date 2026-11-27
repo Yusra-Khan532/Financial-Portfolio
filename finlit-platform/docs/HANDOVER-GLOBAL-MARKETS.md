@@ -36,6 +36,7 @@ LIVE: #961 access, #962 engine, #964 Market depth + Flow board, #965 Money Flow,
 | 6 | Global trade (UN Comtrade preview, job `global-trade`) | `lab-global-trade` | built + tested (real Aug 2026 data) |
 | 7 | Emerging markets (World Bank + Yahoo, job `global-em`) | `lab-global-em` | built + tested |
 | 8 | US companies (SEC XBRL, job `global-companies`) | `lab-global-companies` | **built + tested** (27 Nov): route `/api/lab/companies`, job `global-companies` (weekly, MORNING, `--max-minutes 10`, limit 15) + worker `refresh-global-companies`, tab `companies` (Global only), backend and frontend tests, 4-view screenshots; real load 39/39 companies (docs/TRADING-LAB.md "US companies") |
+| 9 | World companies on the Global board (118 largest outside the US, Yahoo chart data, job `global-flow-world` every 10 min, region filter) + GIFT Nifty on Global cues (NSE IX public market watch) | `lab-global-nonus` | built + tested (27 Nov), docs/TRADING-LAB.md "the world's largest companies" and docs/GLOBAL-MARKETS.md "GIFT Nifty: the sources tried" |
 
 The branches are STACKED in this order (each on top of the previous). After each merge: `git rebase --onto origin/main <previous branch's old
 head> <next branch>` (or merge main in), resolve conflicts by keeping BOTH sides (OrderFlow.tsx tabs/imports/Flow routing, orderflow.css,
@@ -54,10 +55,10 @@ net-income line, last 9 quarters, balance sheet (assets, liabilities — "derive
 cash, long-term debt). Banks have no operating income (show "—"). `/api/lab/companies` returns `companies` (summaries) + `details`.
 
 ## Upgrades worth doing after (founder wants "more good quality")
-- Global flow board: add the world's largest non-US companies (Yahoo: 7203.T, 2330.TW, 005930.KS, ASML.AS, 0700.HK, NESN.SW, SHEL.L ...).
+- Global flow board: add the world's largest non-US companies — built on `lab-global-nonus` (task 9). Next: Latin America, Abu Dhabi from another free source.
 - Global trade: a world map of partners; product-by-partner drill-down; WTO world trade totals (free key in /opt/finlit/.env.aws).
 - Market mood: GDELT world tone (free); Reddit only via an official free app the team registers (no scraping).
-- Global cues: GIFT Nifty if a free feed is found (NSE IX pages are script-loaded; none yet).
+- Global cues: GIFT Nifty — found free (NSE IX's own public market-watch JSON) and built on `lab-global-nonus` (task 9).
 - Founder, 27 Nov 2026: the Lab and the Markets page are internal only and will not be made public; the licence flag is CLOSED (no action).
 - Founder, 27 Nov 2026 (explicit): "we want everything ... ignore the copyright things for now". Copyright notes and "personal use"
   terms do NOT stop any data being used anywhere in the Lab or the internal Markets page (e.g. S&P 500, Dow, Nasdaq, Nikkei from FRED or

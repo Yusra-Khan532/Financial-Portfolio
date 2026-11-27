@@ -9,7 +9,8 @@ import { Icon } from "../lib/icons";
 import { labAccess } from "../lib/lab";
 import { useDocTitle } from "../lib/title";
 import {
-  BUILDUP, BUILDUP_ORDER, FACTS, ZONE, flowSnapshot, inr, isUS, marketLive, pct, setFlowMarket, tone, universe, usLive, type FlowMarket,
+  BUILDUP, BUILDUP_ORDER, FACTS, REGIONS, ZONE, flowScope, flowSnapshot, inr, isClosed, isUS, marketLive, pct, sessionText, setFlowMarket, setFlowScope,
+  tone, universe, usdShort, usLive, type FlowMarket, type FlowRegion, type MarketSession,
   type FlowBand, type FlowLines, type FlowSector, type FlowSnapshot, type FlowStock, type FlowSummary,
 } from "../lib/flow";
 import { BUCKETS, bucketOf, layout, type Bucket } from "../lib/flowboard";
@@ -48,6 +49,71 @@ export const GLOBAL_TABS = ["depth", "board", "money", "options", "global", "tra
 export const GLOBAL_ONLY = ["trade", "em", "companies"];
 
 const DISCLAIMER = "Order Flow describes how F&O stocks are moving from exchange prices and futures open interest, worked out by fixed formulas and shown with a delay of a few minutes. It does not tell anyone to buy, sell or hold, it never places an order, and a build-up or a count of facts is not a forecast. Intraday and F&O trading carry a high risk of loss; most people who trade them lose money. Information only, not investment advice.";
+
+// ------------------------------------------------------------------------------------------------------------------ world companies
+
+/** A company outside the US (Global): shown by its name, since "7203.T" means little; the US 500 and India keep their tickers. */
+const isWorld = (s: FlowStock) => isUS() && !!s.region && s.region !== "us";
+const shown = (s: FlowStock) => (isWorld(s) ? s.name : s.symbol);
+/** The company's FinLit page where there is one: every India stock, the US shares as before, and an NSE-listed world company (Reliance, TCS ...). */
+const stockHref = (s: { symbol: string; exchange?: string; region?: string }) =>
+  !isUS() || !s.region || s.region === "us" ? `/stocks/${encodeURIComponent(s.symbol)}` : s.exchange === "NSE" ? `/stocks/${encodeURIComponent(s.symbol.replace(/\.NS$/, ""))}` : null;
+function StockName({ s, text }: { s: FlowStock; text?: string }) {
+  const href = stockHref(s);
+  return href ? <Link to={href}>{text ?? shown(s)}</Link> : <>{text ?? shown(s)}</>;
+}
+const shortDay = (iso: string | null) => (iso ? new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }) : "");
+const STATE_WORD: Record<MarketSession["state"], string> = { open: "open", break: "lunch break", closed: "closed" };
+
+function MarketPop({ m }: { m: MarketSession }) {
+  return (
+    <>
+      <header className="oflow-pop-h"><div><b>{m.exchange}</b><small>{m.city}</small></div><div className="r"><b className={m.state === "open" ? "gain" : ""}>{STATE_WORD[m.state]}</b></div></header>
+      <dl className="oflow-pop-t">
+        <div><dt>Hours</dt><dd>{m.hours}</dd></div>
+        <div><dt>{m.state === "open" ? "Session" : "Last session"}</dt><dd>{m.sessionDate ? shortDay(m.sessionDate) : "not read yet"}</dd></div>
+        {m.companies != null && <div><dt>Companies here</dt><dd>{m.companies}</dd></div>}
+        {m.reason && <div><dt>Why closed</dt><dd>{m.reason}</dd></div>}
+      </dl>
+      <p className="oflow-pop-what">{m.state === "open" ? "Its figures are from today's session, read every few minutes." : "Closed: its figures are from its last session, on the date above."}</p>
+    </>
+  );
+}
+
+/** Every market on the board with its own session state; a closed market shows the date of the session its figures are from. */
+export function MarketStrip({ markets }: { markets: MarketSession[] }) {
+  const tip = useTip();
+  const [all, setAll] = useState(false);
+  if (!markets.length) return null;
+  const open = markets.filter((m) => m.state === "open").length, LIMIT = 15;
+  return (
+    <section className="oflow-mstrip" aria-label="Markets and their sessions">
+      <p className="muted"><b>{open}</b> of {markets.length} market{markets.length === 1 ? "" : "s"} open now · times are each market's own; a closed market shows its last session</p>
+      <ul>{(all ? markets : markets.slice(0, LIMIT)).map((m) => (
+        <li key={m.code} className={`oflow-mchip ${m.state}`} aria-label={`${m.label}${m.companies != null ? `, ${m.companies} companies` : ""}`}
+          onPointerMove={(e) => tip.show(e, <MarketPop m={m} />)} onPointerLeave={() => tip.hide()}>
+          <i aria-hidden="true" /><b>{m.city}</b><small>{m.state === "closed" && m.sessionDate ? `closed · ${shortDay(m.sessionDate)}` : STATE_WORD[m.state]}</small>
+        </li>))}</ul>
+      {markets.length > LIMIT && <button type="button" className="chip oflow-more" onClick={() => setAll((v) => !v)}>{all ? "Show fewer" : `Show ${markets.length - LIMIT} more`}</button>}
+    </section>
+  );
+}
+
+/** Global's region filter: All, US, Europe, Asia-Pacific, Middle East, Canada, with how many companies each has. */
+export function RegionBar({ region, counts, to }: { region: FlowRegion; counts?: Partial<Record<FlowRegion, number>>; to: (r: FlowRegion) => string }) {
+  const tip = useTip();
+  return (
+    <div className="oflow-region" role="group" aria-label="Region">
+      {REGIONS.map((r) => {
+        const n = counts?.[r.id];
+        return (
+          <Link key={r.id} to={to(r.id)} className="oflow-region-b" aria-pressed={region === r.id} aria-label={`${r.name}${n != null ? `: ${n} companies` : ""}`}
+            onPointerMove={(e) => tip.show(e, <><header className="oflow-pop-h"><div><b>{r.name}</b><small>{n != null ? `${n} companies` : "not read yet"}</small></div></header><p className="oflow-pop-what">{r.what}</p></>)}
+            onPointerLeave={() => tip.hide()}>{r.name}{n != null && <b>{n}</b>}</Link>);
+      })}
+    </div>
+  );
+}
 
 // ------------------------------------------------------------------------------------------------------------------ charts
 
@@ -184,19 +250,24 @@ export function StockCard({ s, lines }: { s: FlowStock; lines: FlowLines }) {
       onPointerMove={(e) => { tilt.onPointerMove(e); tip.show(e, <StockPop s={s} lines={lines} />); }}
       onPointerLeave={(e) => { tilt.onPointerLeave(e); tip.hide(); }}>
       <header>
-        <div><h3 id={`oflow-c-${s.symbol}`}><Link to={`/stocks/${encodeURIComponent(s.symbol)}`}>{s.symbol}</Link></h3><small className="muted">{s.name}{s.sector ? ` · ${s.sector}` : ""}</small></div>
-        <div className="oflow-px"><b>{inr(s.price)}</b><span className={`oflow-chg ${tone(s.changePct)}`}>{pct(s.changePct)}</span></div>
+        <div><h3 id={`oflow-c-${s.symbol}`}><StockName s={s} /></h3><small className="muted">{isWorld(s) ? `${s.symbol} · ${s.country ?? ""}` : s.name}{s.sector ? ` · ${s.sector}` : ""}</small></div>
+        <div className="oflow-px"><b>{inr(s.price, s.currency)}</b><span className={`oflow-chg ${tone(s.changePct)}`}>{pct(s.changePct)}</span></div>
       </header>
       <Spark values={lines.change[s.symbol]} positive={(s.changePct ?? 0) >= 0} />
       <div className="oflow-tags">
         {b ? <span className={`oflow-pill ${b.tone}`} title={b.what}>{b.short}</span> : isUS() ? null : <span className="oflow-pill" title={s.notes.find((n) => n.startsWith("oi:"))?.slice(4) ?? "Open interest and price did not both move"}>No build-up</span>}
+        {isUS() && s.session && <span className={`oflow-pill oflow-sess ${s.session.state}`} title={s.session.hours}>{s.session.label}</span>}
         <Dots s={s} />
       </div>
-      <dl className="oflow-facts">
+      {isUS() ? <dl className="oflow-facts">
+        <div><dt>Market value</dt><dd>{usdShort(s.marketCap)}</dd></div>
+        {isWorld(s) ? <div><dt>Value traded</dt><dd>{usdShort(s.turnoverUsd)}</dd></div> : <div><dt>Volume</dt><dd>{s.volume == null ? "—" : s.volume.toLocaleString("en-US")}</dd></div>}
+        <div><dt>Prev close</dt><dd>{inr(s.previousClose, s.currency)}</dd></div>
+      </dl> : <dl className="oflow-facts">
         <div><dt>OI change</dt><dd title="Open interest change against the previous close: more or fewer open positions, not a direction">{pct(s.oiChangePct)}</dd></div>
         <div><dt>vs VWAP</dt><dd className={tone(s.vwapGapPct)}>{s.vwap == null ? "—" : `${pct(s.vwapGapPct)}`}</dd></div>
         <div><dt>Zone</dt><dd>{s.zone ? ZONE[s.zone] : "—"}</dd></div>
-      </dl>
+      </dl>}
     </article>
   );
 }
@@ -289,22 +360,27 @@ function FeatureCard({ s, lines, onHot }: { s: FlowStock; lines: FlowLines; onHo
       onPointerMove={(e) => { tilt.onPointerMove(e); onHot(s.symbol); tip.show(e, <StockPop s={s} lines={lines} />); }}
       onPointerLeave={(e) => { tilt.onPointerLeave(e); onHot(null); tip.hide(); }}>
       <header>
-        <div><h4 id={`oflow-f-${s.symbol}`}><Link to={`/stocks/${encodeURIComponent(s.symbol)}`}>{s.symbol}</Link></h4><small className="muted">{s.sector ?? s.name}</small></div>
+        <div><h4 id={`oflow-f-${s.symbol}`}><StockName s={s} /></h4><small className="muted">{s.sector ?? s.name}</small></div>
         {!isUS() && <svg className={`oflow-fring ${up ? "gain" : "loss"}`} viewBox="0 0 40 40" role="img" aria-label={`${s.agreement.score} of ${s.agreement.of} facts agree`}>
           <circle cx="20" cy="20" r={r} className="oflow-ring-bg" /><circle cx="20" cy="20" r={r} className="oflow-ring-fg" strokeDasharray={`${(share * c).toFixed(1)} ${c.toFixed(1)}`} transform="rotate(-90 20 20)" />
           <text x="20" y="24" textAnchor="middle" className="oflow-ring-t">{s.agreement.score}/{s.agreement.of}</text></svg>}
       </header>
       <div className="oflow-feat-m">
         <div>{!isUS() && <span className={`oflow-pill ${b?.tone ?? ""}`}>{b ? b.name : "No build-up"}</span>}
-          <b className={`oflow-feat-p ${tone(s.changePct)}`}>{pct(s.changePct)}</b><small>{inr(s.price)} <span className={tone(s.change)}>{s.change == null ? "" : `${s.change > 0 ? "+" : ""}${s.change.toFixed(2)}`}</span></small></div>
+          <b className={`oflow-feat-p ${tone(s.changePct)}`}>{pct(s.changePct)}</b><small>{inr(s.price, s.currency)} <span className={tone(s.change)}>{s.change == null ? "" : `${s.change > 0 ? "+" : ""}${s.change.toFixed(2)}`}</span></small></div>
         <Candles s={s} lines={lines} h={96} levels />
       </div>
-      <dl className="oflow-feat-l">
+      {isUS() ? <dl className="oflow-feat-l">
+        <div><dt>Market</dt><dd>{s.session?.city ?? "—"}</dd></div>
+        <div><dt>Session</dt><dd>{s.session ? (s.session.state === "closed" && s.session.sessionDate ? shortDay(s.session.sessionDate) : STATE_WORD[s.session.state]) : "—"}</dd></div>
+        <div><dt>Value</dt><dd>{usdShort(s.marketCap)}</dd></div>
+        <div><dt>Volume</dt><dd>{s.volume == null ? "—" : Intl.NumberFormat("en-US", { notation: "compact" }).format(s.volume)}</dd></div>
+      </dl> : <dl className="oflow-feat-l">
         <div><dt>S1</dt><dd>{pv ? pv.s1.toLocaleString("en-IN", { maximumFractionDigits: 2 }) : "—"}</dd></div>
         <div><dt>Zone</dt><dd>{s.zone ? ZONE[s.zone].replace("Between ", "").replace(" and ", "–") : "—"}</dd></div>
         <div><dt>R1</dt><dd>{pv ? pv.r1.toLocaleString("en-IN", { maximumFractionDigits: 2 }) : "—"}</dd></div>
         <div><dt>OI</dt><dd>{pct(s.oiChangePct, 1)}</dd></div>
-      </dl>
+      </dl>}
     </article>
   );
 }
@@ -393,7 +469,7 @@ export function FlowBoard({ d }: { d: Ready }) {
       </defs>
       <g className="oflow-gridg" aria-hidden="true">
         {M.grid.map((t) => <g key={t.label}><line x1={50} x2={M.W * 0.34} y1={t.y} y2={t.y} className={t.label === "0%" || t.label === "0.0%" ? "oflow-zero" : "oflow-grid"} /><text x={8} y={t.y + 4} className="oflow-t">{t.label}</text></g>)}
-        {M.times.map((t) => <g key={t.label}><line x1={t.x} x2={t.x} y1={14} y2={M.H - 18} className="oflow-grid v" /><text x={t.x} y={M.H - 3} className="oflow-t" textAnchor="middle">{t.label}</text></g>)}
+        {M.times.map((t, i) => <g key={t.label}><line x1={t.x} x2={t.x} y1={14} y2={M.H - 18} className="oflow-grid v" /><text x={i === M.times.length - 1 && i > 0 ? t.x - 30 : t.x} y={M.H - 3} className="oflow-t" textAnchor={i === M.times.length - 1 && i > 0 ? "end" : "middle"}>{t.label}</text></g>)}
       </g>
       <rect x={M.tower.x} y={M.tower.top} width={M.tower.w} height={M.tower.mid - M.tower.top} fill="url(#oflow-tower-gain)" className="oflow-tower" />
       <rect x={M.tower.x} y={M.split + 17} width={M.tower.w} height={M.tower.bottom - M.split - 17} fill="url(#oflow-tower-loss)" className="oflow-tower" />
@@ -407,27 +483,29 @@ export function FlowBoard({ d }: { d: Ready }) {
       <line x1={M.tower.x - 6} x2={M.W - 14} y1={M.split} y2={M.split} className="oflow-zero" />
       <g className="oflow-tiles">{M.tiles.map((t) => {
         const s = bySym.get(t.symbol)!, b = s.buildup ? BUILDUP[s.buildup] : null, pv = s.pivots;
-        const go = () => window.location.assign(`/stocks/${encodeURIComponent(t.symbol)}`);
-        const short = b ? ({ long_buildup: "Long BU", short_buildup: "Short BU", short_covering: "Covering", long_unwinding: "Unwinding" } as Record<string, string>)[s.buildup as string] : "—";
-        const sym = (max: number) => (t.symbol.length > max ? t.symbol.slice(0, max - 1) + "…" : t.symbol);
+        const href = stockHref(s);
+        const go = () => { if (href) window.location.assign(href); };
+        const short = b ? ({ long_buildup: "Long BU", short_buildup: "Short BU", short_covering: "Covering", long_unwinding: "Unwinding" } as Record<string, string>)[s.buildup as string] : isUS() && s.session ? s.session.city : "—";
+        const tag = shown(s);
+        const sym = (max: number) => (tag.length > max ? tag.slice(0, max - 1) + "…" : tag);
         const fitChars = Math.max(3, Math.floor((t.w - 14) / 8.5));
         const r = 13, c = 2 * Math.PI * r, share = s.agreement.of ? s.agreement.score / s.agreement.of : 0;
         return (
-          <g key={t.symbol} className={`oflow-tile ${t.up ? "gain" : "loss"}${t.big ? " big" : ""}${state(t.symbol)}`} role="link" tabIndex={0}
-            aria-label={isUS() ? `${t.symbol} ${pct(s.changePct)}, ${s.name}` : `${t.symbol} ${pct(s.changePct)}, ${b ? b.name : "no build-up"}, ${s.agreement.score} of ${s.agreement.of} facts`}
+          <g key={t.symbol} className={`oflow-tile ${t.up ? "gain" : "loss"}${t.big ? " big" : ""}${isClosed(s) && flowScope() === "world" ? " closed" : ""}${state(t.symbol)}`} role={href ? "link" : "img"} tabIndex={0}
+            aria-label={isUS() ? `${shown(s)} ${pct(s.changePct)}, ${isWorld(s) ? s.symbol : s.name}${s.session ? `, ${s.session.label}` : ""}` : `${t.symbol} ${pct(s.changePct)}, ${b ? b.name : "no build-up"}, ${s.agreement.score} of ${s.agreement.of} facts`}
             onClick={go} onKeyDown={(e) => { if (e.key === "Enter") go(); }} {...stockHover(t.symbol)} onFocus={() => setHotSym(t.symbol)} onBlur={() => setHotSym(null)}>
             <rect x={t.x} y={t.y} width={t.w} height={t.h} rx={t.big ? 10 : 5} fill={`url(#oflow-tile-${t.up ? "gain" : "loss"}${t.big ? "-big" : ""})`} className="oflow-tile-bg" />
             <rect x={t.x} y={t.y} width={t.big ? 4 : 3} height={t.h} className="oflow-tile-edge" />
             {t.big ? <>
-              <text x={t.x + 14} y={t.y + 24} className="oflow-big-s">{sym(12)}</text>
+              <text x={t.x + 14} y={t.y + 24} className="oflow-big-s">{sym(isWorld(s) ? 20 : 12)}</text>
               <text x={t.x + 14} y={t.y + 40} className="oflow-big-sec">{(s.sector ?? "").slice(0, 22)}</text>
               {!isUS() && <g transform={`translate(${t.x + t.w - 22},${t.y + 22})`} className={`oflow-tring ${t.up ? "gain" : "loss"}`}><circle r={r} className="oflow-ring-bg" /><circle r={r} className="oflow-ring-fg" strokeDasharray={`${(share * c).toFixed(1)} ${c.toFixed(1)}`} transform="rotate(-90)" />
                 <text y="4" textAnchor="middle" className="oflow-ring-t">{s.agreement.score}/{s.agreement.of}</text></g>}
               <text x={t.x + 14} y={t.y + 76} className={`oflow-big-p ${tone(s.changePct)}`}>{pct(s.changePct)}</text>
-              <text x={t.x + 14} y={t.y + 96} className="oflow-big-px">{inr(s.price)} {s.change == null ? "" : `${s.change > 0 ? "+" : ""}${s.change.toFixed(2)}`}</text>
-              <text x={t.x + 14} y={t.y + 114} className="oflow-big-bu">{isUS() ? (s.industry ?? "").slice(0, 34) : `${b ? b.name : "No build-up"} · OI ${pct(s.oiChangePct, 1)}`}</text>
+              <text x={t.x + 14} y={t.y + 96} className="oflow-big-px">{inr(s.price, s.currency)} {s.change == null ? "" : `${s.change > 0 ? "+" : ""}${s.change.toFixed(2)}`}</text>
+              <text x={t.x + 14} y={t.y + 114} className="oflow-big-bu">{isUS() ? (isWorld(s) ? `${s.symbol} · ${s.country ?? ""}` : s.industry ?? "").slice(0, 34) : `${b ? b.name : "No build-up"} · OI ${pct(s.oiChangePct, 1)}`}</text>
               {t.h >= 196 ? <Candles s={s} lines={d.lines} h={140} at={{ x: t.x + 8, y: t.y + 122, w: t.w - 16, h: t.h - 150 }} /> : <Candles s={s} lines={d.lines} h={150} at={{ x: t.x + t.w * 0.54, y: t.y + 42, w: t.w * 0.46 - 8, h: t.h - 66 }} />}
-              <text x={t.x + 14} y={t.y + t.h - 10} className="oflow-big-l">{pv ? `S1 ${pv.s1.toLocaleString("en-IN", { maximumFractionDigits: 1 })}   ·   R1 ${pv.r1.toLocaleString("en-IN", { maximumFractionDigits: 1 })}   ·   ${s.zone ? ZONE[s.zone] : ""}` : "Pivots not available"}</text>
+              <text x={t.x + 14} y={t.y + t.h - 10} className="oflow-big-l">{pv ? `S1 ${pv.s1.toLocaleString("en-IN", { maximumFractionDigits: 1 })}   ·   R1 ${pv.r1.toLocaleString("en-IN", { maximumFractionDigits: 1 })}   ·   ${s.zone ? ZONE[s.zone] : ""}` : isUS() && s.session ? sessionText(s) : "Pivots not available"}</text>
             </> : t.h >= 42 && t.w >= 66 ? <>
               <text x={t.x + 7} y={t.y + 14} className="oflow-tile-s">{sym(fitChars)}</text>
               <text x={t.x + t.w - 5} y={t.y + 13} textAnchor="end" className="oflow-tile-r">{t.w >= 110 && t.symbol.length <= 8 ? String(t.rank).padStart(2, "0") : ""}</text>
@@ -473,7 +551,8 @@ export function FlowBoard({ d }: { d: Ready }) {
 </>}
       <div className="oflow-legend muted">
         <span><i className="sw gain" />Rising</span><span><i className="sw loss" />Falling</span>
-        <span>{isUS() ? "Tiles: change and price; the largest moves are the largest boxes" : "Tiles: change, build-up, and a dot for each of five facts that agree with the move; the number is its rank by facts lined up"}</span>
+        {isUS() && flowScope() === "world" && <span><i className="sw oflow-sw-closed" />Dashed: the market is closed; the tile shows its last session</span>}
+        <span>{isUS() ? "Tiles: change and price; the largest moves are the largest boxes" :"Tiles: change, build-up, and a dot for each of five facts that agree with the move; the number is its rank by facts lined up"}</span>
       </div>
       <div className="oflow-pick" aria-live="polite">
         {pick ? <>
@@ -493,7 +572,7 @@ function MoneyPop({ s }: { s: MoneyStock }) {
   const tot = s.in + s.out || 1;
   return (
     <>
-      <header className="oflow-pop-h"><div><b>{s.symbol}</b><small>{s.sector}</small></div><div className="r"><b className={tone(s.net)}>{cr(s.net, true)}</b><small>net today</small></div></header>
+      <header className="oflow-pop-h"><div><b>{s.symbol}</b><small>{s.sector}{s.market ? ` · ${s.market} ${s.open ? "open" : "closed, last session"}` : ""}</small></div><div className="r"><b className={tone(s.net)}>{cr(s.net, true)}</b><small>{s.open === false ? "net, last session" : "net today"}</small></div></header>
       <div className="oflow-pop-split"><i className="gain" style={{ flex: s.in || 0.0001 }} /><i className="loss" style={{ flex: s.out || 0.0001 }} /></div>
       <dl className="oflow-pop-t">
         <div><dt>In</dt><dd className="gain">{cr(s.in)}</dd></div><div><dt>Out</dt><dd className="loss">{cr(s.out)}</dd></div>
@@ -519,10 +598,10 @@ function SectorMoneyPop({ g }: { g: MoneySector }) {
 }
 
 /** Where money went today: each sector's net ₹ crore, the flow from the sectors into the day's inflow and outflow, and the stocks in each. */
-export function MoneyFlowView({ market = "india" }: { market?: FlowMarket }) {
-  const live = market === "global" ? usLive() : marketLive();
+export function MoneyFlowView({ market = "india", region = "all", live: open }: { market?: FlowMarket; region?: FlowRegion; live?: boolean }) {
+  const live = open ?? (market === "global" ? usLive() : marketLive());
   const tip = useTip();
-  const q = useQuery({ queryKey: ["lab-money", market], queryFn: () => moneyFlow(market), refetchInterval: live ? 60_000 : false, retry: false });
+  const q = useQuery({ queryKey: ["lab-money", market, region], queryFn: () => moneyFlow(market, region), refetchInterval: live ? 60_000 : false, retry: false });
   const [hot, setHot] = useState<string | null>(null);
   if (q.isPending) return <div className="skeleton" style={{ height: 420 }} aria-label="Loading Money Flow" />;
   if (q.isError) return <div className="formerr" role="alert">Money Flow could not be loaded right now. It refreshes by itself; reload in a minute.</div>;
@@ -551,7 +630,7 @@ export function MoneyFlowView({ market = "india" }: { market?: FlowMarket }) {
     <section className="card oflow-board oflow-money" aria-labelledby="oflow-money-h">
       <div className="oflow-hero-h">
         <div><h2 id="oflow-money-h">Money Flow</h2><p className="oflow-money-line">{headline(m)}</p>
-          {m.surge && <p className={`oflow-surge ${tone(m.surge.surge)}`} {...hv(() => <MoneyPop s={m.surge!} />)}><span aria-hidden="true">⚡</span> Fastest now: <b>{m.surge.symbol}</b> {cr(m.surge.surge, true)} a minute over the latest {m.stepMinutes ?? 3} minutes</p>}</div>
+          {m.surge && <p className={`oflow-surge ${tone(m.surge.surge)}`} {...hv(() => <MoneyPop s={m.surge!} />)}><span aria-hidden="true">⚡</span> {m.markets && !live ? "Fastest in the last step of the session" : "Fastest now"}: <b>{m.surge.symbol}</b> {cr(m.surge.surge, true)} a minute over the latest {m.stepMinutes ?? 3} minutes</p>}</div>
         <div className="oflow-count" aria-label={`In ${cr(m.in)}, out ${cr(m.out)}`}>
           <span className="gain"><b>{cr(m.in)}</b>in</span><span className="loss"><b>{cr(m.out)}</b>out</span>
         </div>
@@ -589,13 +668,14 @@ export function MoneyFlowView({ market = "india" }: { market?: FlowMarket }) {
             <div key={h}><h3 className={`oflow-side ${up ? "gain" : "loss"}`}><Icon name={up ? "growth" : "decline"} /> {h}</h3>
               <ol className="oflow-mlist" aria-label={h}>{list.map((x) => (
                 <li key={x.symbol} {...hv(() => <MoneyPop s={x} />, x.sector)}>
-                  <Link to={`/stocks/${encodeURIComponent(x.symbol)}`}>{x.symbol}</Link>
+                  {(() => { const href = stockHref({ symbol: x.symbol, region: x.market && x.market !== "New York" ? "world" : "us", exchange: x.symbol.endsWith(".NS") ? "NSE" : undefined }); return href ? <Link to={href}>{x.symbol}</Link> : <span>{x.symbol}</span>; })()}
                   <span className="bar" aria-hidden="true"><i className={up ? "gain" : "loss"} style={{ width: `${(Math.abs(x.net) / maxStock) * 100}%` }} /></span>
                   <span className={`v ${tone(x.net)}`}>{cr(x.net, true)}</span>
                 </li>))}{!list.length && <li className="muted">None yet.</li>}</ol></div>))}
         </div>
       </div>
-      <details className="oflow-how"><summary>How Money Flow is worked out</summary><p className="muted oflow-method">Between two snapshots (every {isUS() ? 5 : 3} minutes), the value a stock traded (new volume × the average of the two prices) counts as money in when its price rose and money out when it fell; a step with no move counts as neither. Summed over the day, in {isUS() ? "US$ million" : "₹ crore"}. Every trade has a buyer and a seller: this describes where traded value went with the moves, not who bought or sold. Source: {isUS() ? "Nasdaq's public screener" : "exchange quotes through Dhan"}.</p></details>
+      <details className="oflow-how"><summary>How Money Flow is worked out</summary><p className="muted oflow-method">Between two snapshots (every {isUS() ? 5 : 3} minutes), the value a stock traded (new volume × the average of the two prices) counts as money in when its price rose and money out when it fell; a step with no move counts as neither. Summed over the day, in {isUS() ? "US$ million" : "₹ crore"}. Every trade has a buyer and a seller: this describes where traded value went with the moves, not who bought or sold. Source: {isUS() ? "Nasdaq's public screener" : "exchange quotes through Dhan"}.{isUS() && flowScope() === "world" ? " Outside the US the steps are Yahoo Finance's 5-minute bars of each company's latest session (a bar's volume at about the average of its close and the close before), turned into US dollars at the day's exchange rate; a closed market counts its last session." : ""}</p></details>
+      {(m.notes ?? []).map((n) => <p key={n} className="oflow-note muted">{n}</p>)}
     </section>
   );
 }
@@ -612,7 +692,7 @@ function Depth({ d }: { d: Ready }) {
     <>
       <section className="card oflow-hero" aria-labelledby="oflow-depth-h">
         <div className="oflow-hero-h">
-          <div><h2 id="oflow-depth-h">Market depth</h2><p className="muted">Where every {isUS() ? "one of the largest US companies" : "F&O stock"} stands against its previous close.</p></div>
+          <div><h2 id="oflow-depth-h">Market depth</h2><p className="muted">Where every {isUS() ? (flowScope() === "world" ? "one of these large companies" : "one of the largest US companies") : "F&O stock"} stands against its previous close{isUS() && flowScope() === "world" ? ", each in its own market's latest session" : ""}.</p></div>
           <div className="oflow-count" aria-label={`${sum.up} rising, ${sum.down} falling`}>
             <span className="gain"><b>{sum.up}</b>rising</span><span className="loss"><b>{sum.down}</b>falling</span>
           </div>
@@ -637,7 +717,7 @@ function Depth({ d }: { d: Ready }) {
         </section>
         <section aria-labelledby="oflow-top-h" className="oflow-top">
           <div className="oflow-top-h"><h2 id="oflow-top-h" className="oflow-h">{isUS() ? "Biggest moves" : "Most facts lined up"}</h2>{sector && <button type="button" className="chip" onClick={() => setSector(null)}>{sector} ✕</button>}</div>
-          <p className="muted oflow-sub">{isUS() ? "The largest US companies ordered by the size of today's move." : "Ordered by how many of five facts point the same way as the move, then by the size of the open interest change. A count of facts, not a forecast."}</p>
+          <p className="muted oflow-sub">{isUS() ? `The ${flowScope() === "world" ? "companies" : "largest US companies"} ordered by the size of ${flowScope() === "world" ? "the move of their latest session" : "today's move"}.` : "Ordered by how many of five facts point the same way as the move, then by the size of the open interest change. A count of facts, not a forecast."}</p>
           <h3 className="oflow-side gain"><Icon name="growth" /> Rising</h3>
           <div className="oflow-cards">{rising.length ? rising.map((s) => <StockCard key={s.symbol} s={s} lines={d.lines} />) : <p className="muted">No rising stock{sector ? " in this sector" : ""}.</p>}</div>
           <h3 className="oflow-side loss"><Icon name="decline" /> Falling</h3>
@@ -650,37 +730,49 @@ function Depth({ d }: { d: Ready }) {
 
 // ------------------------------------------------------------------------------------------------------------------ page
 
-function Flow({ view, market }: { view: string; market: FlowMarket }) {
+function Flow({ view, market, region, to }: { view: string; market: FlowMarket; region: FlowRegion; to: (r: FlowRegion) => string }) {
   if (view === "options") return <TipLayer><OptionPulse key={market} market={market} /></TipLayer>;   // its own data (the option chain), not the Order Flow snapshot
   if (view === "global") return <TipLayer><GlobalCues /></TipLayer>;      // its own data (FRED series and the international ETFs on NSE)
   if (view === "em") return <TipLayer><EmergingMarkets /></TipLayer>;       // its own data (World Bank, Yahoo)
   if (view === "trade") return <TipLayer><GlobalTrade /></TipLayer>;        // its own data (UN Comtrade)
   if (view === "companies") return <TipLayer><UsCompanies /></TipLayer>;    // its own data (SEC filings)
   if (view === "mood") return <TipLayer>{market === "global" ? <GlobalMarketMood /> : <MarketMood />}</TipLayer>;        // its own data (scored news and headlines)
-  return <FlowSnapshotView view={view} market={market} />;
+  return <FlowSnapshotView view={view} market={market} region={market === "global" ? region : "all"} to={to} />;
 }
 
-function FlowSnapshotView({ view, market }: { view: string; market: FlowMarket }) {
+const WORLD_METHOD = "Outside the US: about a hundred of the largest companies by market value at their home exchanges (Tokyo, Seoul, Taipei, Hong Kong, Shanghai, Shenzhen, Mumbai, Sydney, Singapore, London, Frankfurt, Paris, Amsterdam, Zurich, Madrid, Milan, Copenhagen, Stockholm, Oslo, Brussels, Riyadh, Doha, Toronto), from Yahoo Finance's public chart data: the latest session's 5-minute bars, read every ten minutes while each market is open and once more after it closes. Prices are in each market's own currency; market value (price × the latest share count Yahoo reports) and value traded (each bar's volume × its close) are in US dollars at the day's exchange rate (Yahoo). Each market keeps its own hours, lunch breaks and weekend (Riyadh and Doha trade Sunday to Thursday); a market closed now shows its last session, with its date. The lines put every market's latest session on one IST clock. The list of companies is FinLit's choice of the largest; their order on the board comes from the data.";
+
+function FlowSnapshotView({ view, market, region, to }: { view: string; market: FlowMarket; region: FlowRegion; to: (r: FlowRegion) => string }) {
   setFlowMarket(market);   // before anything below draws: prices, money and labels in this market's own currency and words
-  const live = market === "global" ? usLive() : marketLive();
-  const q = useQuery({ queryKey: ["lab-flow", market], queryFn: () => flowSnapshot(market), refetchInterval: live ? 60_000 : false, retry: false });
-  if (q.isPending) return <div className="skeleton" style={{ height: 420 }} aria-label="Loading the latest snapshot" />;
-  if (q.isError) return <div className="formerr" role="alert">The snapshot could not be loaded right now. It refreshes by itself; reload in a minute.</div>;
+  const q = useQuery({ queryKey: ["lab-flow", market, region], queryFn: () => flowSnapshot(market, region), retry: false,
+    refetchInterval: (qq) => { const d = qq.state.data; return (d?.ready && d.live) || (market === "global" ? usLive() : marketLive()) ? 60_000 : false; } });
+  const bar = market === "global" ? <RegionBar region={region} counts={q.data?.regions} to={to} /> : null;
+  if (q.isPending) return <TipLayer>{bar}<div className="skeleton" style={{ height: 420 }} aria-label="Loading the latest snapshot" /></TipLayer>;
+  if (q.isError) return <TipLayer>{bar}<div className="formerr" role="alert">The snapshot could not be loaded right now. It refreshes by itself; reload in a minute.</div></TipLayer>;
   const d = q.data;
-  if (!d.ready) return <div className="card oflow-wait" role="status"><span className="tlab-ic" aria-hidden="true"><Icon name="activity" /></span><div><h2>No snapshot yet</h2><p className="muted">{d.reason}</p></div></div>;
+  if (!d.ready) return <TipLayer>{bar}<div className="card oflow-wait" role="status"><span className="tlab-ic" aria-hidden="true"><Icon name="activity" /></span><div><h2>No snapshot yet</h2><p className="muted">{d.reason}</p></div></div></TipLayer>;
+  const world = market === "global" && d.stocks.some((x) => x.region && x.region !== "us");
+  setFlowScope(world ? "world" : "us");   // "companies" once the world's are in, "US companies" while only the US 500 is shown
   const taken = new Date(d.takenAt);
   const today = market === "global" ? new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date())
     : new Date(Date.now() + (330 + new Date().getTimezoneOffset()) * 60_000).toISOString().slice(0, 10);
   const day = new Date(d.tradeDay + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  const markets = d.markets ?? [];
+  const openN = markets.filter((x) => x.state === "open").length;
+  const live = world ? openN > 0 : (market === "global" ? usLive() : marketLive()) && d.tradeDay === today;
+  const liveText = world ? (live ? `Live · ${openN} of ${markets.length} markets open` : "Every market closed · last sessions")
+    : live ? `Live · every ${market === "global" ? 5 : 3} minutes` : market === "global" ? "Last US session" : "Last session";
   return (
     <TipLayer>
+      {bar}
       <div className="oflow-stamp" role="status">
-        <span className={`oflow-live ${live && d.tradeDay === today ? "on" : ""}`}><i aria-hidden="true" />{live && d.tradeDay === today ? `Live · every ${market === "global" ? 5 : 3} minutes` : market === "global" ? "Last US session" : "Last session"}</span>
-        <span className="muted">{day} · snapshot at {taken.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST · {d.summary.stocks} {universe()}</span>
+        <span className={`oflow-live ${live ? "on" : ""}`}><i aria-hidden="true" />{liveText}</span>
+        <span className="muted">{world ? "read" : day + " · snapshot"} at {taken.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST · {d.summary.stocks} {universe()}</span>
       </div>
+      {world && <MarketStrip markets={markets} />}
       {d.notes.map((n) => <p key={n} className="oflow-note muted">{n}</p>)}
-      {view === "board" ? <FlowBoard d={d} /> : view === "money" ? <MoneyFlowView market={market} /> : <Depth d={d} />}
-      <details className="oflow-how"><summary>How it is worked out</summary>{market === "global" ? <p className="muted oflow-method">The 500 largest US-listed companies by market value, from Nasdaq's public screener every five minutes in the US session (09:30 to 16:00 New York time, about 20:00 to 02:30 IST in winter): price in US dollars, change against the previous close, volume, sector and industry. Single US shares have no futures open interest in this feed, so there is no build-up; the feed has no previous-day high and low, so no pivots. Times are IST.</p> : <p className="muted oflow-method">Change against the previous close; open interest summed over the current and next futures contract against their previous close; VWAP is the day's average traded price; pivots are the classic floor pivots from the previous session's high, low and close. Facts: open interest rose with the move, price on the move's side of VWAP, price beyond R1 or S1, open interest changed 5% or more, price in the top or bottom quarter of the day's range. Source: exchange prices and open interest through Dhan, FinLit's daily prices.</p>}</details>
+      {view === "board" ? <FlowBoard d={d} /> : view === "money" ? <MoneyFlowView market={market} region={region} live={world ? live : undefined} /> : <Depth d={d} />}
+      <details className="oflow-how"><summary>How it is worked out</summary>{market === "global" ? <><p className="muted oflow-method">The 500 largest US-listed companies by market value, from Nasdaq's public screener every five minutes in the US session (09:30 to 16:00 New York time, about 20:00 to 02:30 IST in winter): price in US dollars, change against the previous close, volume, sector and industry. Single US shares have no futures open interest in this feed, so there is no build-up; the feed has no previous-day high and low, so no pivots. Times are IST.</p>{world && <p className="muted oflow-method">{WORLD_METHOD}</p>}</> : <p className="muted oflow-method">Change against the previous close; open interest summed over the current and next futures contract against their previous close; VWAP is the day's average traded price; pivots are the classic floor pivots from the previous session's high, low and close. Facts: open interest rose with the move, price on the move's side of VWAP, price beyond R1 or S1, open interest changed 5% or more, price in the top or bottom quarter of the day's range. Source: exchange prices and open interest through Dhan, FinLit's daily prices.</p>}</details>
     </TipLayer>
   );
 }
@@ -693,15 +785,19 @@ export function OrderFlowPage() {
   const market: FlowMarket = params.get("m") === "global" ? "global" : "india";
   const tabs = FLOW_TABS.filter((t) => t.ready && (market === "india" ? !GLOBAL_ONLY.includes(t.id) : GLOBAL_TABS.includes(t.id)));
   const view = tabs.find((t) => t.id === params.get("view"))?.id ?? "depth";
+  const region: FlowRegion = REGIONS.find((r) => r.id === params.get("r"))?.id ?? "all";
   setFlowMarket(market);
-  const href = (m: FlowMarket, v: string) => { const q = new URLSearchParams(); if (v !== "depth") q.set("view", v); if (m === "global") q.set("m", "global"); const t = q.toString(); return t ? `/lab/flow?${t}` : "/lab/flow"; };
+  const href = (m: FlowMarket, v: string, r: FlowRegion = region) => {
+    const q = new URLSearchParams(); if (v !== "depth") q.set("view", v); if (m === "global") q.set("m", "global"); if (m === "global" && r !== "all") q.set("r", r);
+    const t = q.toString(); return t ? `/lab/flow?${t}` : "/lab/flow";
+  };
   const a = q.data;
   return (
     <>
       <section className="pagehead"><div className="aurora" style={{ opacity: 0.6 }} /><div className="wrap">
         <div className="eyebrow"><Link to="/lab">Trading Lab</Link></div>
         <h1 className="ui-title">Order Flow</h1>
-        <p>{market === "global" ? "The largest US companies and the world's markets, live in the US session." : "Every NSE F&O stock, live in market hours."}</p></div></section>
+        <p>{market === "global" ? "The largest companies in the US and around the world, each in its own market's session, and the world's markets." : "Every NSE F&O stock, live in market hours."}</p></div></section>
       <section className="sec" style={{ paddingTop: 16 }}><div className="wrap tlab oflow">
         {(!ready || q.isPending) && <div className="skeleton" style={{ height: 160 }} aria-label="Checking your access" />}
         {q.isError && <div className="formerr" role="alert">Your access could not be checked right now. Reload the page in a moment.</div>}
@@ -714,7 +810,7 @@ export function OrderFlowPage() {
             <nav className="oflow-tabs" aria-label="Order Flow views">{tabs.map((t) =>
               <Link key={t.id} to={href(market, t.id)} className="oflow-tab" aria-current={view === t.id ? "page" : undefined}>{t.name}</Link>)}</nav>
           </div>
-          <Flow key={market} view={view} market={market} />
+          <Flow key={market} view={view} market={market} region={region} to={(r) => href(market, view, r)} />
         </>}
         <div className="pdisc tlab-disc" role="note" aria-labelledby="oflow-disc-h"><h2 id="oflow-disc-h">Disclaimer</h2><p>{DISCLAIMER}</p></div>
       </div></section>

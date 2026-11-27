@@ -150,3 +150,62 @@ describe-only (calls such as "likely cap", "what's next" or strangle picks stay 
   on tiles, sector heads, KPIs, bars and balance rows. US dollars as the Global pages write them ($182.4 bn, $256 mn, $4.42 tn).
 - **Tests:** `backend/tests/test_lab_global_companies.py` (real SEC answers for JPMorgan and Walmart, a trimmed real load of five companies in
   `tests/fixtures/global/`), `frontend/src/components/lab/usCompanies.test.tsx`, `pages/orderFlowGlobal.test.tsx`.
+
+## Order Flow > Global > the world's largest companies (27 Nov 2026; HANDOVER-GLOBAL-MARKETS.md "Upgrades worth doing after")
+
+`/lab/flow?m=global` (Market depth, Flow board, Money Flow), with a region filter `&r=` (all by default, `us`, `europe`, `asia`, `me`, `americas`)
+that every Global snapshot view keeps. The US 500 (Nasdaq's screener, job `global-flow`, unchanged) and 118 of the largest companies outside the US
+at their home exchanges, together or by region.
+
+- **The list** (`backend/finlit/lab/world_flow.py` `COMPANIES`): curated in code on 27 Nov 2026 from the largest companies by market value outside
+  the US, each with its Yahoo symbol at the HOME listing (Toyota 7203.T, TSMC 2330.TW, Samsung 005930.KS, ASML ASML.AS, Tencent 0700.HK, Nestlé NESN.SW,
+  Shell SHEL.L, LVMH MC.PA, Novo Nordisk NOVO-B.CO, SAP SAP.DE, Roche ROP.SW, Aramco 2222.SR, Reliance RELIANCE.NS ...), its exchange, country, the
+  currency the exchange quotes in, a sector in the Nasdaq screener's own words (so "All" groups the US and the world by the same sectors), and the
+  same company's US-listed share where it is in the US 500 (TSM, ASML, TM, SHEL, NVO, SAP ...). Asia-Pacific 48, Europe 54, Middle East 8, Canada 8.
+  The list only chooses who is shown: the board's order and sizes come from the data. Not covered: Abu Dhabi (Yahoo's chart data has no IHC.AD or
+  FAB.AD data), Latin America (no region yet).
+- **Data:** Yahoo Finance's public chart endpoint (`query1.finance.yahoo.com/v8/finance/chart/<symbol>?range=1d&interval=5m`, the way Global cues
+  already reads it; User-Agent `FinLit (finlitventures.com) market data`): price and previous close (pence become pounds), the day's high, low and
+  volume, and the latest session's 5-minute bars (the day's path, on the IST clock). Market value = price × the latest ordinary share count Yahoo's
+  public fundamentals series reports (quarterly or annual, its date in the hover card; read once a week). Value traded = the sum of each 5-minute
+  bar's volume × its close. Both in US dollars at the day's rate from Yahoo's currency quotes (`JPY=X`: yen for one dollar, inverted; the `JPYUSD=X`
+  form is rounded to four decimals, which would be a large error for yen or won), read at most every 30 minutes. A company Yahoo does not answer is
+  named in the notes and keeps its last good read; nothing is filled in. A company with two share lines counts the line Yahoo reports for that
+  symbol (Roche ROP.SW: its non-voting certificates, about 797 million; Samsung: its ordinary shares), so its market value can be below that of all
+  its shares together; the hover card names the share count and its date.
+- **Real read of 27 Nov 2026** (08:30 to 08:55 IST, from the build machine): first through the job itself, 115 of 118 companies, 254 calls (17
+  rates, 118 charts, 118 share counts), 646 s at a 2.5 s pace, no 429; Roche's old symbol ROG.SW and the two Abu Dhabi symbols had no data (fixed:
+  ROP.SW; Abu Dhabi dropped, Saudi SABIC and Ma'aden added). Then with the final list: 118 of 118 companies, 17 of 17 rates, 142 calls of which 4
+  answered 429 and were retried. Largest by the data: TSMC $1.70 tn, Saudi Aramco $1.70 tn, Samsung Electronics $858 bn, SK hynix $568 bn, China
+  Construction Bank $495 bn, ASML $495 bn. Yahoo often answers 429 to this build machine (it shares its address); the job's own pace and retry is
+  for the server.
+- **Each market's clock** (`EXCHANGES`): regular hours in local time, lunch breaks (Tokyo, Hong Kong, Shanghai, Shenzhen, Singapore), the trading
+  week (Riyadh and Doha: Sunday to Thursday), the full-day holidays known here (25 Dec 2026, 1 Jan 2027 where the exchange closes); any other
+  holiday is seen from the data (open by the clock, but no bar of today 30 minutes after the open: "closed · no trades reported today"). The page
+  says each market's state: open, lunch break, or closed with the date of its last session ("London closed · last session Thu 26 Nov").
+- **Job:** `global-flow-world` (`refresh-global-flow-world --max-minutes 4`, every 10 minutes round the clock, limit 8; docs/JOBS.md): reads only the
+  companies of the markets open now, plus one final read of each market after its close; five calls at a time with a 1 s pause, one retry after a
+  429; no new batch after 4 minutes. Snapshot in Redis `lab:wflow:latest` (kept 10 days), share counts `lab:wflow:shares`, rates `lab:wflow:fx`.
+- **Routes:** `GET /api/lab/flow/global?region=` and `/api/lab/flow/global/money?region=` (`lab_ctx`: 401 signed out, 403 without access;
+  `Cache-Control: no-store`; orjson). `all` joins the US 500 and the world, leaving out the US-listed shares of companies shown at home so no company
+  counts twice (the notes name them); `us` is exactly the old answer. The answer adds `region`, `regions` (companies per region), `markets` (each
+  market's session), `live` (any market open). Each world row carries `region`, `country`, `exchange`, `currency`, `marketCap` (US$), `turnoverUsd`,
+  `fxUsd`, `shares` and `sharesAsOf`, `session`. Lines: every market's latest session on one IST clock (minutes from 04:00 IST: Sydney and Tokyo
+  first, New York last), thinned to 130 times; hover candles are worked out from that step (5-minute points: 15-minute bars; 10-minute points:
+  20-minute bars, said in the card). Money Flow: the same tick rule on the US snapshots and the world's 5-minute bars, in US$ million.
+- **Page** (`pages/OrderFlow.tsx`): the region filter (buttons with their counts, `aria-pressed`, a hover card saying what each holds), a strip of
+  every market with its state (hover: its hours in local time and IST, the last session, the companies there, why it is closed; the first 15, then
+  "Show N more"), world companies named (Toyota Motor, not 7203.T) and priced in their own currency (¥3,397, £36.24); tiles sized and coloured as the
+  board does, a closed market's tile dashed; hover cards with market value, value traded, volume, previous close, exchange, session and the US$
+  rate. A US share and an NSE company (Reliance, TCS ...) link to their page; other world companies have no FinLit page, so no link.
+- **Tests:** `backend/tests/test_lab_world_flow.py` (the list, five real Yahoo answers of 27 Nov 2026, a real `JPY=X` quote and Toyota's real share
+  count in `tests/fixtures/global/`, US$ conversion, each market's session, the job's pacing, deadline and registration, the region filter, routes,
+  wording), `frontend/src/pages/orderFlowWorld.test.tsx` (region filter, market strip, tiles, hover cards, closed-market labels, Money Flow, phone).
+
+### Global cues: GIFT Nifty (27 Nov 2026)
+
+A GIFT Nifty tile in Global cues, group India: the nearest monthly Nifty 50 futures contract at NSE IX (GIFT City), from NSE IX's own public market
+watch (`www.nseix.com/api/streamer-market-watch/`, JSON, no key, no cookie; NSE's `api/marketStatus` `giftnifty` block if NSE IX does not answer),
+one call when the page asks, kept a minute. Its change is against the previous settlement price; the card says the time of the last trade by the
+exchange's own stamp and how old it is, and the tile shows "live" only when that trade is at most 20 minutes old. The search (every source tried and
+what it returned) is in docs/GLOBAL-MARKETS.md "GIFT Nifty: the sources tried".
