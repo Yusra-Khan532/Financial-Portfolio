@@ -22,7 +22,8 @@ import {
 } from "../lib/mfScreen";
 import { SORTS } from "../lib/mfScreenDefs";
 import "../styles/task356.css";   // task #356: the preset rows
-import { FlowBars, RiskReturn } from "../mf/screen/Graphics";
+import { FlowBars, RISK_RETURN_HELP, RiskReturn, flowHelp } from "../mf/screen/Graphics";
+import { Info } from "../components/Info";
 import { Panel } from "../mf/screen/Panel";
 import "../styles/task357.css";   // task #357: hidden filters, the vertical Show filters (its rules start at .mfs-page, so load order does not matter)
 import "../styles/task363.css";   // task #363: the folded Show filters fits its words
@@ -177,8 +178,9 @@ export function MfScreenerPage() {
             </div>
             {glance && (
               <div className="mfs-glance" id="mfs-glance">
-                <div><h3>Return against risk</h3><RiskReturn data={fac?.scatter} /></div>
-                <div><h3>Where the money is moving</h3><p className="faint">Net flow of the categories in the result, last six months (AMFI). Industry figures, not just these funds.</p><FlowBars flows={fac?.flows} /></div>
+                {/* task #450: each picture's reading note behind the (i) on its heading */}
+                <div><div className="mfs-gl-hd"><h3>Return against risk</h3>{(fac?.scatter?.points.length ?? 0) >= 3 && <Info g={RISK_RETURN_HELP} />}</div><RiskReturn data={fac?.scatter} /></div>
+                <div><div className="mfs-gl-hd"><h3>Where the money is moving</h3><Info g={flowHelp(fac?.flows)} /></div><p className="faint">Net flow of the categories in the result, last six months (AMFI). Industry figures, not just these funds.</p><FlowBars flows={fac?.flows} /></div>
               </div>)}
           </section>
 

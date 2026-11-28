@@ -258,3 +258,9 @@
 .mfs-main > .mfs-pages { margin: 16px 0 0; }
 .mfs-main > .mfs-fine { margin-top: 16px; }
 .mfs-main > .mfs-glance-wrap > :last-child { margin-bottom: 0; }   /* its 18px margin collapsed through the 16px gap */
+
+/* task #450 (team, 28 Nov 2026): the reading notes sit behind an (i) on each heading of Result at a glance, and the flow rows fill the card's height
+   beside the scatter so the two halves end level (the team's yellow box). On a phone each half is its own height, so nothing stretches there. */
+.mfs-gl-hd { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; } .mfs-glance .mfs-gl-hd h3 { margin: 0; }
+.mfs-glance > div { display: flex; flex-direction: column; }
+.mfs-glance .mfs-flows { flex: 1 1 auto; align-content: space-between; }
