@@ -11,9 +11,9 @@ export const MIN_ROWS = 6;
 export const TOP_BARS = "header.top, .ma-hub, .secnav";
 /** Where the bars stuck at the top end right now: the lowest bottom edge among them; 0 when none is stuck. A bar that has not reached the top yet
  *  (the section bar before the page scrolls past the company's header) starts lower down, so it does not count. */
-export function stickyTop(doc: Document = document): number {
+export function stickyTop(doc: Document = document, bars: string = TOP_BARS): number {
   let top = 0;
-  for (const el of doc.querySelectorAll<HTMLElement>(TOP_BARS)) {
+  for (const el of doc.querySelectorAll<HTMLElement>(bars)) {
     const cs = getComputedStyle(el);
     if ((cs.position !== "sticky" && cs.position !== "fixed") || cs.visibility === "hidden") continue;
     const r = el.getBoundingClientRect();
@@ -37,7 +37,8 @@ function bgOf(el: Element | null): string {
 }
 
 /** Starts the moving headers for the tables inside `root`; returns the function that stops them and puts every header back. */
-export function installStickyHeads(root: HTMLElement, selector = "section.block table"): () => void {
+/** `bars` (task #449): the page's own stuck bars; Sector Rotation adds its step bar and the box tab bar. */
+export function installStickyHeads(root: HTMLElement, selector = "section.block table", bars: string = TOP_BARS): () => void {
   const moved = new Map<HTMLTableElement, HTMLElement[]>();   // a table whose header has moved, and the cells given position: relative for it
   let raf = 0;
   const reset = (t: HTMLTableElement) => {
@@ -47,7 +48,7 @@ export function installStickyHeads(root: HTMLElement, selector = "section.block 
   };
   const frame = () => {
     raf = 0;
-    const top = stickyTop(root.ownerDocument), vh = root.ownerDocument.defaultView?.innerHeight ?? 0;
+    const top = stickyTop(root.ownerDocument, bars), vh = root.ownerDocument.defaultView?.innerHeight ?? 0;
     const plan: [HTMLTableElement, number][] = [];
     for (const t of root.querySelectorAll<HTMLTableElement>(selector)) {
       const body = t.tBodies[0], head = t.tHead;

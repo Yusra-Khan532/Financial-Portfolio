@@ -30,6 +30,7 @@ import { FundScoreCard } from "../mf/ScoreCard";
 import { MF_METHOD_URL, MF_SCORE_COMPLIANCE } from "../lib/mfScore";
 import { ScoreCompare } from "../mf/ScoreCompare";
 import { FundHeadToHead } from "./FundHeadToHead";
+import { SimilarFunds } from "../mf/SimilarFunds";
 import "../styles/mf.css";
 import "../styles/task354.css";   // task #354: the Hide filters outline
 import "../styles/prism-card.css";   // the (i) beside Volatility (task #311)
@@ -55,7 +56,7 @@ const GOLD_LEAD = (
   </>
 );
 const HEAD = (title: string, lead: string, stats?: PageHeaderProps["stats"], gold = false) => (
-  <PageHeader wrap plan="free" title={title} description={lead} stats={stats} art="funds" links={[{ to: "/fund-score-screener", primary: true }, "/funds/compare", "/etfs"]}
+  <PageHeader wrap plan="free" title={title} description={lead} stats={stats} art="funds" links={[{ to: "/fund-score-screener", primary: true }, "/funds/compare", "/etfs", "/xirr-calculator"]}
     lead={gold ? GOLD_LEAD : undefined}
     actions={gold ? undefined : <Link className="btn" to="/mf-portfolio?tab=import">Import my funds <span aria-hidden="true">→</span></Link>} />
 );
@@ -98,7 +99,7 @@ function Legend({ stopped, facts }: { stopped: number | null; facts?: { source?:
           <NoteCard title="Returns" short={<>1 year is the total change in NAV; 3 and 5 years are yearly rates. SIP returns assume the same amount invested at each month-end.</>}>
           <p><b>1 year</b> is the total change in NAV over the year; <b>3 years</b> and <b>5 years</b> are yearly rates (<GTerm id="cagr-compound-annual-growth-rate">CAGR</GTerm>), not totals.
             <b> SIP returns</b> are the yearly rate (XIRR) of putting the same amount in every month for the last 3 or 5 years: one instalment at the last NAV of each month, everything valued at the latest NAV. A scheme without a month-end NAV for every one of those months shows a dash.
-            Returns are worked out for <GTerm id="growth-option">Growth</GTerm> options only (<GTerm id="idcw-income-distribution-cum-capital-withdrawal">IDCW</GTerm> payouts change the NAV); an IDCW row shows its same-plan Growth option's return <i>in italics with a dotted underline</i>, named on hover or tap. Compare <GTerm id="direct-plan">Direct</GTerm> with Direct and <GTerm id="regular-plan">Regular</GTerm> with Regular.</p>
+            Returns are worked out for <GTerm id="growth-option">Growth</GTerm> options only (<GTerm id="idcw-income-distribution-cum-capital-withdrawal">IDCW</GTerm> payouts change the NAV); an IDCW row shows its same-plan Growth option's return with a small <b>G</b> after it, named on hover or tap. Compare <GTerm id="direct-plan">Direct</GTerm> with Direct and <GTerm id="regular-plan">Regular</GTerm> with Regular.</p>
         </NoteCard>
           <NoteCard title="Return and cost bands" short="Hover or tap a return or an expense ratio to see its band. Compare a fund with its own category.">
           <p><b>Return and cost bands.</b> The table shows figures only; hover or tap a return to see its band: for 1 year, Negative, 0–8%, 8–15% or Above 15%; for 3 and 5 years (yearly rates), Below 8%, 8–12%, 12–15% or Above 15%. For an expense ratio the band is Low, Moderate or High against the median of the same category and plan (20% or more under or over it).
@@ -432,7 +433,7 @@ export function FundDetailPage() {
         </div>
       </header>
       <FundGlance d={d} facts={facts.data} factsLoading={facts.isLoading} />
-      <FundSectionNav present={["fd-returns", "fd-score", "fd-chart", "fd-facts", "fd-risk", "fd-holdings", ...(d.family.length ? ["fd-plans"] : []), "fd-about"]} />
+      <FundSectionNav present={["fd-returns", "fd-score", "fd-chart", "fd-facts", "fd-risk", "fd-holdings", "fd-plans", "fd-about"]} />
 
       {!d.active && <p className="mf-note warn" role="note"><Icon name="alert" /><span>This scheme has stopped publishing NAVs{d.navDate ? `; its last NAV is dated ${dateIN(d.navDate)}` : ""}. Matured, merged and closed schemes stay in AMFI's file.</span></p>}
       {d.history.source === "mirror" && <p className="mf-note" role="note"><Icon name="info" /><span>{d.history.note}. AMFI's own history for this scheme is not loaded yet; the mirror's newest NAV was checked against AMFI's.</span></p>}
@@ -450,20 +451,8 @@ export function FundDetailPage() {
       </div>
       <div id="fd-holdings" className="fd-anchor"><HoldingsSection portfolio={portfolio.data} title="What it invests in" unit="fund" layout="bars" fundPage /></div>
 
-      {d.family.length > 0 && (
-        <div className="card mf-card fd-anchor" id="fd-plans">
-          <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>Other plans and options of this fund</h3></div>
-          <div className="tw"><table className="mf-fam">
-            <thead><tr><th scope="col">Plan and option</th><th scope="col">NAV</th><th scope="col">NAV date</th><th scope="col"><span className="sr-only">Compare</span></th></tr></thead>
-            <tbody>{d.family.map((f) => (
-              <tr key={f.code}>
-                <th scope="row"><Link to={`/funds/${f.code}`}>{f.name}</Link><small><PlanChip plan={f.plan} option={f.option} category={d.category} />{!f.active && <span className="chip ghost">Stopped publishing</span>}</small></th>
-                <td className="num">{navText(f.nav)}</td><td className="num">{f.navDate ? dateIN(f.navDate) : "—"}</td>
-                <td className="num"><Link className="mf-linkbtn" to={compareUrl([d.code, f.code])}>Compare with this</Link></td>
-              </tr>))}</tbody>
-          </table></div>
-          <p className="faint mf-fine">Plans of one fund hold the same investments but charge different costs, so their NAVs and returns differ. Compare Direct with Direct and Regular with Regular.</p>
-        </div>)}
+      {/* task #473: other plans of this fund (Same AMC) and comparable funds of other houses (Different AMC), five rows and a link to the full list */}
+      <SimilarFunds d={d} />
 
       <div className="mf-grid">
         <div className="card mf-card fd-anchor" id="fd-about">

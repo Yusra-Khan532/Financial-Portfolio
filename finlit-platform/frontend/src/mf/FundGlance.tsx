@@ -10,7 +10,7 @@ import { bandVar } from "../lib/scoreBands";
 
 export const FUND_SECTIONS = [
   ["fd-returns", "Returns"], ["fd-score", "Mutual Fund Score"], ["fd-chart", "NAV chart"], ["fd-facts", "Fund facts"], ["fd-risk", "Risk"],
-  ["fd-holdings", "What it invests in"], ["fd-plans", "Other plans"], ["fd-about", "About the data"],
+  ["fd-holdings", "What it invests in"], ["fd-plans", "Plans and similar funds"], ["fd-about", "About the data"],
 ] as const;
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

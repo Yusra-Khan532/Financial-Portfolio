@@ -68,6 +68,7 @@ Written 17 Nov 2026 from a full read of the repository, the team workspace and t
   | Community | `forum.py`, `page_feedback.py` |
   | MCP server | `mcp/` (21 tools; `get_bulk_block_deals` also feeds Ask FinLit AI) |
   | Bulk & block deals | `deals.py` (NSE files, the `deals` job, the duplicate rule, follow notifications), `dealsapi.py` (`/api/deals*`, `/api/me/deal-follows`); page `/ipo?view=deals` (`pages/Deals.tsx`, `lib/deals.ts`); docs/DEALS.md |
+  | Sentiment of news and filings | `sentiment.py`, `filing_text.py` (jobs `news-sentiment`, `filing-text`); docs/SENTIMENT-MODEL.md (v1.0 and v1.1) |
   | Other tools | `stress/`, `outlook/`, `earnings/`, `company_brief/` |
   | Trading Lab (admin-granted access, `docs/TRADING-LAB.md`) | `lab/` (access: `user_grants`, Console > Trading Lab access, `/lab`) |
 - **Jobs:**
@@ -78,10 +79,11 @@ Written 17 Nov 2026 from a full read of the repository, the team workspace and t
     - `supervisor.py`, `runner.py`: run each job and kill it by process group.
   - Time windows (IST): night 23:00–05:00, morning 05:00–08:00, after close 18:30–21:30.
   - Watchlists (task #408, the founder's 27 Nov pack): the page reads `meta[SYM].addedPrice` (filled once for older entries by the probe-driven job `watchlist-prices`, `finlit/watchprices.py`), list alerts on the list (`alerts: {target, peer, filings}`; a list never saved through Alerts for this list gets no target or peer-label alert, an older `labelAlert` still counts; target alerts in `finlit/targetalerts.py`, run by the market-hours `check-alerts`; peer labels in `finlit/labelalerts.py`; filings are the list's `discover_filing` alert) `GET /api/screener/membership` (Gold and Platinum), and Needs a look card 4 from the weekly record (`changed`, `weekEnd` on /leadership and /leadership/list, `recordWeek` on the list). Page: `pages/Watchlist.tsx`, `watchlist/`, `lib/watchlistPack.ts`, `lib/watchlistData.ts`.
+  - MCX commodities (task #460): every MCX commodity in Dhan's instrument file has a card (`finlit/commodity_specs.py`: name, group, quote unit); live prices through the always-on `commodities` loop into Redis (`/api/commodity-prices`, grouped), daily history through the probe-driven bulk job `commodity-history` (`finlit/commodity_history.py`, table `commodity_daily`, migration 154) read by `/api/commodity-prices/history`; shown in the Commodities tab of Market events & index (`pages/marketsMcx.tsx`).
   - Nightly scores export (task #326, `docs/SCORES-EXPORT.md`): job `scores-export` after presets writes one file per market day to the `scores_export` volume; the owner's Mac reads `/internal/export/scores` with `X-Export-Key` (`EXPORT_KEY` in `/opt/finlit/.env.aws`).
   - Monitoring (owner, 24 Nov 2026, `docs/MONITORING.md`): the `gatus` container checks the public site every minute and emails on failure and recovery through Resend's SMTP (`RESEND_API_KEY`, `ALERT_EMAIL_TO` in `.env.aws`); GitHub Actions `platform-uptime.yml` (outside check, every 5 min) and `platform-load.yml` (k6, nightly and Sunday night); optional `uptime-kuma` (`COMPOSE_PROFILES=kuma`). Public `/status`, admin Console → Monitoring (`backend/finlit/monitoring.py`).
 - **Database:**
-  - `finlit/migrations/NNN_*.sql` are applied in filename order. The latest is `150_mail_plain.sql` (28 Nov 2026, Console > Email: each mail's format and From name), so the next one is `151_`: always the highest number plus one (`ls backend/finlit/migrations | tail -1`). Numbers have gaps (20, 22–26, 29–31, 36, 66–69, 75, 89); never fill one, as it would sort before migrations already applied. Each file is recorded in `schema_migrations` by its full name.
+  - `finlit/migrations/NNN_*.sql` are applied in filename order. The latest is `153_sentiment_v11.sql` (28 Nov 2026, task #469: the sentiment model's v1.1 fields and the routine category table, after #365's `152_filing_text.sql`), so the next one is `154_`: always the highest number plus one (`ls backend/finlit/migrations | tail -1`). Numbers have gaps (20, 22–26, 29–31, 36, 66–69, 75, 89); never fill one, as it would sort before migrations already applied. Each file is recorded in `schema_migrations` by its full name.
   - Migrations only go forward: a rollback does not undo them.
   - A one-time data change that needs Python runs from `Store.migrate()` after the SQL files and records its own version in `schema_migrations`
     (it never raises, so it cannot stop a deploy or a job). The first is task #283 PR D's `finlit/iq_retire.py` (`123_iq_to_prism`): members' saved
@@ -186,6 +188,7 @@ Memory is the recurring fault (`docs/ops/MEMORY-AND-503.md`).
 4. A failed deploy rolls back to `previous`, and its SHA is never retried.
 
 **Fragile points:**
+- **GitHub account move (planned for about April–May 2027):** the deploy path is tied to `Yusra-Khan532/Financial-Portfolio` and `ghcr.io/yusra-khan532/finlit-app`. Every place to change, and the order, is in `docs/ops/GITHUB-ACCOUNT-MOVE.md`. Until then the account is on GitHub Pro (decided 28 Nov 2026) for more Actions jobs at once.
 - ~~Nothing waits for CI~~: since 25 Nov 2026 a commit is deployed only once its checks are green (above). The server picks the gate up after the first deploy that carries it (the installed `auto-deploy.sh` replaces itself after a successful deploy).
 - A commit outside `finlit-platform/` gets no image, so the 2 GB server builds the image itself.
 - `tsc` runs only in the frontend workflow.

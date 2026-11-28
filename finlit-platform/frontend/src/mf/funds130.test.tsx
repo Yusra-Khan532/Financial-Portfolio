@@ -30,7 +30,7 @@ beforeEach(() => { st.plan = "gold"; st.routes = { "/api/mf/scores/categories": 
 afterEach(cleanup);
 
 describe("frequently visited funds (task #344; the C-1 to C-4 card content behind the (i))", () => {
-  const openInfo = () => fireEvent.click(screen.getByRole("button", { name: "What these funds are" }));
+  const openInfo = () => fireEvent.click(screen.getByRole("button", { name: "What are these?" }));   // task #446: the labelled info button by the heading
   it("one row of the six names; a name hands its category to the page and shows pressed when it is the one shown", () => {
     const onPick = vi.fn();
     wrap(<FrequentFunds q={{ ...q, cats: ["flexi-cap"] } as typeof q} onPick={onPick} onScore={() => {}} />);
