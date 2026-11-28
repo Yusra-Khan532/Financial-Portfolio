@@ -343,6 +343,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             prerequisites=("candles",), probe="price-sections", min_gap_min=30,
             windows=(W("AFTER_CLOSE", 0), W("MORNING", 0)), sla=Sla("session", 12), owns=("price_sections",),
             deploy_hold_exempt=True, what="the price charts (1M to MAX, and 3Y on daily candles) of every stored report from daily_candles, after the candles job: every chart ends on the latest close, no part-day candle; no provider calls"),
+        # task #460: the daily history of every MCX commodity (Dhan's near-month futures candles) into commodity_daily. A few dozen calls a night, one every
+        # 1.5 s; three years on first sight, then only new sessions. Probe: a commodity not brought up to date in the job day (05:00 to 05:00 IST, after
+        # MCX's late close); resumable (a run that stops at its time box, or with a refused call, exits partial and those commodities go first next time)
+        Job("commodity-history", ("refresh-commodity-history", "--max-minutes", "12"), cls="bulk", priority=14, max_runtime_min=20, weight_mb=80, stall_min=10,
+            resumable=True, probe="commodity-history", min_gap_min=60, windows=(W("MORNING", 12),), sla=Sla("hours", 30),
+            gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
+            what="daily candles of every MCX commodity on the site (Dhan, near-month futures, three years) into commodity_daily, with the contract of each day; the commodity charts read them (task #460)"),
         # weekend nights only, at the lowest bulk priority (owner, 18 Nov 2026; docs/JOBS.md "The sector job on weekend nights"): one full build a week on the
         # week's data up to Friday's close; every daily and weekly job of the night goes first; never on a weekday night
         Job("sectors", ("refresh-sectors",), cls="bulk", priority=95, max_runtime_min=90, weight_mb=SECTORS_WEIGHT_MB, stall_min=45, prerequisites=("technicals",), resumable=True,
