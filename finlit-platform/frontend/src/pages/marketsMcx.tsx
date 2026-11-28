@@ -80,8 +80,10 @@ export function McxCommodities() {
       {q.isError ? <p className="pm-meta">MCX prices are not available right now. Please try again in a moment.</p>
         : !d ? <div aria-busy="true" className="mcx-load"><LogoLoader size="lg" label="Loading" /></div>
         : <>
-          <p className="pm-meta"><b>{d.sources.mcx.label}</b> · near-month contract · {mk?.open ? `MCX open until ${mk.closes} IST` : `MCX closed${mk?.why === "weekend" ? " for the weekend" : mk?.why === "holiday" ? " for a holiday" : ""}, opens ${mk?.opens} IST`}
-            {!mk?.hoursConfirmed ? " (hours not yet confirmed by an MCX circular)" : ""} · as of {istStamp(d.asOf)} IST</p>
+          {/* task #460 re-check (founder's check, 29 Nov): .pm-meta is a flex row, so the label and the line are two items with a gap between them;
+              a "·" between them started the second line with a stray "· " when it wrapped */}
+          <p className="pm-meta"><b>{d.sources.mcx.label}</b><span>near-month contract · {mk?.open ? `MCX open until ${mk.closes} IST` : `MCX closed${mk?.why === "weekend" ? " for the weekend" : mk?.why === "holiday" ? " for a holiday" : ""}, opens ${mk?.opens} IST`}
+            {!mk?.hoursConfirmed ? " (hours not yet confirmed by an MCX circular)" : ""} · as of {istStamp(d.asOf)} IST</span></p>
           {!d.sources.mcx.connected ? <div className="pm-empty">MCX prices are not connected yet.</div>
             : !groups.length ? <div className="pm-empty">Waiting for the first MCX prices.</div>
             : groups.map((g) => (
