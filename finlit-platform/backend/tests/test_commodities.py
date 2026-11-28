@@ -532,7 +532,7 @@ async def test_worker_pass_writes_redis_and_the_page_builds_from_it(store):
         assert (await w.tick(NOW + timedelta(seconds=5))) == {}                                  # nothing is due again after 5 seconds
         assert len((await w.tick(NOW + timedelta(seconds=11))).keys() & {"mcx"}) == 1             # MCX again after 10 seconds, vendors not yet
     asked = fake.asked[0]
-    assert ("MCX_COMM", ids["GOLD DEC FUT"]) in asked and ("MCX_COMM", ids["GOLD FEB FUT"]) in asked and len(asked) == len(set(asked)) == 12   # six symbols, two contracts each
+    assert ("MCX_COMM", ids["GOLD DEC FUT"]) in asked and ("MCX_COMM", ids["GOLD FEB FUT"]) in asked and len(asked) == len(set(asked)) == 14   # seven symbols of the file (task #460: KAPAS too), two contracts each; GOLDM is a variant, not asked
     assert all(seg == "MCX_COMM" for seg, _ in asked)
     raw = {k: json.loads(await store.redis.get(k)) for k in (cm.K_MCX, cm.K_INTL, cm.K_CFG)}
     assert raw[cm.K_MCX]["items"]["GOLD"]["name"] == "GOLD DEC FUT" and D(raw[cm.K_INTL]["quotes"]["gold"]["usd"]) == D("4032.30")

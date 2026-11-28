@@ -18,8 +18,14 @@ import { cr, headline, moneyFlow, type MoneyFlow, type MoneySector, type MoneySt
 import { LabGate } from "./TradingLab";
 import { ChartZoom } from "../components/ChartZoom";
 import { OptionPulse } from "../components/lab/OptionPulse";
+import { GlobalCues } from "../components/lab/GlobalCues";
 import { StockZones } from "../components/lab/StockZones";
 import { StrategyBacktest } from "../components/lab/StrategyBacktest";
+import { RsiHeatmap } from "../components/lab/RsiHeatmap";
+import { RiskReadout } from "../components/lab/RiskReadout";
+import { StockRadar } from "../components/lab/StockRadar";
+import { TradingJournal } from "../components/lab/TradingJournal";
+import { MarketMood } from "../components/lab/MarketMood";
 import { SetupScanner } from "../components/lab/SetupScanner";
 import { BucketPop, Candles, DirectionPop, SectorPop, StockPop, TipLayer, tiltHandlers, useTip } from "../components/lab/FlowTips";
 import "../styles/portfolio-disc.css";
@@ -31,10 +37,15 @@ export const FLOW_TABS = [
   { id: "board", name: "Flow board", ready: true },
   { id: "money", name: "Money Flow", ready: true },
   { id: "options", name: "Option Pulse", ready: true },
+  { id: "global", name: "Global cues", ready: true },
+  { id: "mood", name: "Market mood", ready: true },
   { id: "zones", name: "Stock zones", ready: true },
   { id: "backtest", name: "Strategy backtest", ready: true },
   { id: "scanner", name: "Setup scanner", ready: true },
-  { id: "journal", name: "Trading journal", ready: false },
+  { id: "rsi", name: "RSI heatmap", ready: true },
+  { id: "risk", name: "Risk read-out", ready: true },
+  { id: "radar", name: "Stock radar", ready: true },
+  { id: "journal", name: "Trading journal", ready: true },
 ];
 
 const DISCLAIMER = "Order Flow describes how F&O stocks are moving from exchange prices and futures open interest, worked out by fixed formulas and shown with a delay of a few minutes. It does not tell anyone to buy, sell or hold, it never places an order, and a build-up or a count of facts is not a forecast. Intraday and F&O trading carry a high risk of loss; most people who trade them lose money. Information only, not investment advice.";
@@ -641,9 +652,14 @@ function Depth({ d }: { d: Ready }) {
 
 function Flow({ view }: { view: string }) {
   if (view === "options") return <TipLayer><OptionPulse /></TipLayer>;   // its own data (the option chain), not the Order Flow snapshot
+  if (view === "global") return <TipLayer><GlobalCues /></TipLayer>;      // its own data (FRED series and the international ETFs on NSE)
   if (view === "zones") return <TipLayer><StockZones /></TipLayer>;       // its own data (5-minute candles of one stock)
   if (view === "backtest") return <TipLayer><StrategyBacktest /></TipLayer>;   // its own data (one stock's stored daily prices)
   if (view === "scanner") return <TipLayer><SetupScanner /></TipLayer>;        // its own data (the evening scan of every NSE stock's latest daily bar)
+  if (view === "rsi") return <TipLayer><RsiHeatmap /></TipLayer>;         // its own data (the RSI grid of lab-rsi)
+  if (view === "risk") return <TipLayer><RiskReadout /></TipLayer>;       // its own data (stored daily closes of one stock and the Nifty 50)
+  if (view === "journal") return <TipLayer><TradingJournal /></TipLayer>; // the member's own trades
+  if (view === "mood") return <TipLayer><MarketMood /></TipLayer>;        // its own data (scored news and headlines)
   return <FlowSnapshotView view={view} />;
 }
 
@@ -664,7 +680,7 @@ function FlowSnapshotView({ view }: { view: string }) {
         <span className="muted">{day} · snapshot at {taken.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST · {d.summary.stocks} F&O stocks</span>
       </div>
       {d.notes.map((n) => <p key={n} className="oflow-note muted">{n}</p>)}
-      {view === "board" ? <FlowBoard d={d} /> : view === "money" ? <MoneyFlowView /> : <Depth d={d} />}
+      {view === "board" ? <FlowBoard d={d} /> : view === "money" ? <MoneyFlowView /> : view === "radar" ? <StockRadar stocks={d.stocks} lines={d.lines} /> : <Depth d={d} />}
       <details className="oflow-how"><summary>How it is worked out</summary><p className="muted oflow-method">Change against the previous close; open interest summed over the current and next futures contract against their previous close; VWAP is the day's average traded price; pivots are the classic floor pivots from the previous session's high, low and close. Facts: open interest rose with the move, price on the move's side of VWAP, price beyond R1 or S1, open interest changed 5% or more, price in the top or bottom quarter of the day's range. Source: exchange prices and open interest through Dhan, FinLit's daily prices.</p></details>
     </TipLayer>
   );

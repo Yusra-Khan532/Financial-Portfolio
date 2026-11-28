@@ -23,7 +23,8 @@ describe("task #372: the score filter on top, headings in proportion, a crown", 
     const title = /\.mfs-panel \.fgx-g \.fgx-t \{ font-size: var\((--fs-\d+)\)/.exec(fgx)![1];
     const r = px[sec] / px[title];
     expect(r).toBeGreaterThanOrEqual(1.2); expect(r).toBeLessThanOrEqual(1.4);
-    expect(css).toMatch(/\.mfs-panel \.mfs-sec \{[^}]*text-transform: none;[^}]*color: var\(--text\)/);
+    // task #455 turns these headings green with a heavier rule (task455.css); #372's own rule keeps the case and the base colour
+    expect(css).toMatch(/\.mfs-panel \.mfs-sec \{[^}]*text-transform: none;/);
   });
   it("the score group has a gold crown and no green edge", () => {
     expect(panel).toMatch(/<FilterGroup id="score" icon="crown"/);

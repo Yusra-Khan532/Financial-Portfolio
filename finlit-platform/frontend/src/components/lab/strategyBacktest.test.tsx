@@ -10,7 +10,7 @@ import { TipLayer } from "./FlowTips";
 import { StrategyBacktest } from "./StrategyBacktest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { LIST_ORDER, NOTE, equity, sortRules, type Backtest, type Figures, type Rule, type Trade } from "../../lib/backtest";
+import { LIST_ORDER, NOTE, equity, pc, rr, sortRules, tone, type Backtest, type Figures, type Rule, type Trade } from "../../lib/backtest";
 
 const NAMES = ["20-day breakout", "55-day breakout (Turtle)", "52-week high + volume", "Pullback to 20 EMA", "Pullback to 50 SMA", "RSI(2) dip",
   "3 down days in uptrend", "Close under lower Bollinger", "Volatility squeeze break", "NR7 breakout", "Inside-day breakout", "Bull flag",
@@ -75,6 +75,14 @@ describe("Strategy backtest, the helpers", () => {
     expect(e[0].r).toBe(0);
     expect(e[e.length - 1].r).toBeCloseTo(BT.rules[1].gross.totalR, 2);
   });
+  it("a value that reads 0.00 has no sign and no colour (never a red '−0.00 R')", () => {
+    expect(rr(-0.004)).toBe("0.00 R");
+    expect(tone(-0.004)).toBe("");
+    expect(pc(0.003)).toBe("0.00%");
+    expect(rr(-0.006)).toBe("−0.01 R");
+    expect(tone(-0.006)).toBe("loss");
+    expect(rr(0.25)).toBe("+0.25 R");
+  });
 });
 
 describe("Strategy backtest, the tab", () => {
@@ -86,6 +94,11 @@ describe("Strategy backtest, the tab", () => {
     expect(screen.getByText(NOTE)).toBeTruthy();
     expect(screen.getByRole("columnheader", { name: /#/ }).getAttribute("aria-sort")).toBe("ascending");
     expect(screen.getAllByText(/2\.3 years of daily prices/).length).toBeGreaterThan(0);
+  });
+  it("offers to enlarge the rules table as well as both charts", async () => {
+    wrap(); await settle();
+    expect(screen.getByRole("button", { name: "Enlarge table: All 23 rules" })).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: /^Enlarge chart:/ })).toHaveLength(2);
   });
   it("flags fewer than 30 trades plainly and shows an untested rule's reason", async () => {
     wrap(); await settle();
@@ -157,12 +170,15 @@ describe("Strategy backtest, the tab", () => {
     await settle();
     expect(screen.getByRole("alert").textContent).toBe("FinLit has no stored daily prices for NOPE.");
   });
-  it("on a phone shows a card per rule instead of the table, still in list order", async () => {
+  it("on a phone shows a card per rule instead of the table, still in list order: 15, then \"Show 8 more\"", async () => {
     phone = true;
     wrap(); await settle();
     expect(document.querySelector(".bt-table")).toBeNull();
+    expect(screen.getAllByRole("article")).toHaveLength(15);
+    fireEvent.click(screen.getByRole("button", { name: "Show 8 more" }));
     const cards = screen.getAllByRole("article");
     expect(cards).toHaveLength(23);
+    expect(screen.queryByRole("button", { name: /^Show \d+ more$/ })).toBeNull();
     expect(cards.map((c) => c.getAttribute("aria-label"))).toEqual(NAMES);
     expect(within(cards[2]).getByText("32")).toBeTruthy();
     fireEvent.change(screen.getByRole("combobox", { name: "Order of the rules" }), { target: { value: "trades:desc" } });

@@ -68,15 +68,10 @@ describe("4 · Key takeaways and risks: closed rows with the count and first lin
 });
 
 describe("C · the overbought trigger and the style scale", () => {
-  const s3 = src("./Sections3.tsx");
-  it("Heavy recent buying has its own two lines, not the heavy-selling ones, and no advice words", () => {
-    expect(s3).toMatch(/rsi14_high: \["Heavy recent buying has lifted the price fast/);
-    expect(s3).toMatch(/n\.key === "rsi14" && \/buying\|overbought\/i\.test/);
-    const line = s3.slice(s3.indexOf("rsi14_high"), s3.indexOf("\n", s3.indexOf("rsi14_high")));
-    expect(line).not.toMatch(/\b(buy now|sell|hold|target|accumulate|avoid)\b/i);
-  });
-  it("the style scale reads 'Between the value and growth groups', never cheap or expensive", () => {
-    expect(s3).toContain('"Between the value and growth groups"');
+  it("went with Gold insights, the section that drew them (developer file 41: the founder removed section 15)", () => {
+    const s3 = src("./Sections3.tsx");
+    expect(s3).not.toMatch(/rsi14_high:/);
+    expect(s3).not.toContain("Between the value and growth groups");
     expect(s3).not.toContain("Neither cheap nor expensive");
   });
 });
@@ -98,7 +93,11 @@ describe("the pack's rules are on the page", () => {
     const page = src("./StockPage.tsx");
     expect(page.indexOf('import "../styles/company-report-layout.css"')).toBeGreaterThan(page.indexOf('import "../styles/report216.css"'));
     for (const sel of [".pcx-sec.tech .dk-cta", ".mo-gl>.mo-panel:first-child>.mo-grp", ".aiq-tabs button[aria-selected=true]", ".kq2 summary", ".vh .vh-side",
-      ".dp-drv li", ".dp-roe .dp-roe-g", ".nf-card .nf-r.nf-hid", ".nf-card.all .nf-list{max-height:560px", ".fs-kp>summary"]) expect(css).toContain(sel);
+      ".dp-drv li", ".dp-roe .dp-roe-g"]) expect(css).toContain(sel);
+    // task #470: rules 7 and 8 (the filings and the filing scores) moved with their components to the Company timeline, so they load there too
+    for (const sel of [".nf-card .nf-r.nf-hid", ".nf-card.all .nf-list{max-height:560px"]) expect(src("../styles/news-filings.css")).toContain(sel);
+    expect(src("../styles/filing-scores.css")).toContain(".fs-kp>summary");
+    expect(css).not.toContain(".nf-card .nf-r{");
   });
   it("1 · the date and the report button close the technical panel", () => {
     const pc = src("./PrismCompare.tsx");
