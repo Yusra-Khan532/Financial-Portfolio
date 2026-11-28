@@ -69,6 +69,7 @@ describe("task #400: no old FinLit logo anywhere on the site", () => {
     for (const [s] of Object.values(REC)) expect(starts).toContain(s);         // every tool preview starts on a section
     const total = LEN.reduce((a, b) => a + b, 0) - (LEN.length - 1) * FADE;
     for (const t of ["light", "dark"]) expect(mp4Seconds(resolve(FE, `public/landing/finlit-tour-${t}-720p.mp4`))).toBeCloseTo(total, 1);
-    expect(rec).toContain("finlit-ventures-logo-on-' + theme + '.png");          // the end card shows the new logo in either theme
+    expect(rec).toContain("finlit-ventures-logo-' + theme + '.png");             // the end card shows the owner's final logo (28 Nov 2026: no background) in either theme
+    expect(rec).not.toContain("finlit-ventures-logo-on-");                       // never the earlier version
   });
 });
