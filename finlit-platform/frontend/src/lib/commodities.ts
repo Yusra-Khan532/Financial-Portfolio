@@ -19,17 +19,44 @@ export type CommodityEia = {
   state: "ok" | "stale" | "none"; usd: string | null; unit: string; date: string | null; prevDate: string | null; changePct: string | null; source: string; lag: string; note: string | null;
   inr: { value: string; unit: string; usdinr: string; usdinrDate: string; priceDate: string; label: string } | null;
 };
+/** Task #460: precious metals, energy, base metals, agri (the server sends each group's label and its commodities, in order). */
+export type CommodityGroup = "precious" | "energy" | "base" | "agri";
 export type CommodityItem = {
-  code: string; name: string; group: "precious" | "energy" | "industrial"; mcx: CommodityMcx | null; intl: CommodityIntl[]; parity: CommodityParity | null; notes: string[]; eia?: CommodityEia;
+  code: string; name: string; group: CommodityGroup; mcx: CommodityMcx | null; intl: CommodityIntl[]; parity: CommodityParity | null; notes: string[]; eia?: CommodityEia;
 };
 export type Commodities = {
   asOf: string; status: "ok" | "waiting";
   market: { mcx: { open: boolean; opens: string; closes: string; hoursConfirmed: boolean; why: string | null }; global: { open: boolean } };
-  sources: { mcx: { connected: boolean; label: string; error: string | null }; intl: { connected: boolean; metals: string | null; energy: string | null; errors: Record<string, string> } };
+  sources: { mcx: { connected: boolean; label: string; error: string | null; unmapped?: string[] }; intl: { connected: boolean; metals: string | null; energy: string | null; errors: Record<string, string> } };
   fx: { state: "fresh" | "stale" | "closed" | "unavailable" | "none" | "off"; usdinr: string | null; asOf: string | null; vendor: string | null };
   assumptions: { k22: string; mcxGoldFineness: string; fineFineness: string; parity: string };
   ratio: { goldSilver: string | null }; items: CommodityItem[]; worker: { ageSeconds: number | null };
+  /** task #460: the groups in display order, each with its commodities' codes (an older server sends none: the items are grouped by `group`) */
+  groups?: { key: CommodityGroup; label: string; codes: string[] }[];
 };
+
+const GROUP_LABEL: Record<CommodityGroup, string> = { precious: "Precious metals", energy: "Energy", base: "Base metals", agri: "Agri" };
+/** The items in their groups, in the server's order; empty groups are left out. */
+export function grouped(d: Commodities | undefined): { key: CommodityGroup; label: string; items: CommodityItem[] }[] {
+  if (!d) return [];
+  const byCode = new Map(d.items.map((i) => [i.code, i]));
+  const groups = d.groups ?? (Object.keys(GROUP_LABEL) as CommodityGroup[]).map((key) => ({ key, label: GROUP_LABEL[key], codes: d.items.filter((i) => i.group === key).map((i) => i.code) }));
+  return groups.map((g) => ({ key: g.key, label: g.label, items: g.codes.map((c) => byCode.get(c)).filter((i): i is CommodityItem => !!i) })).filter((g) => g.items.length);
+}
+
+/** Task #460: the stored daily candles of one MCX commodity (GET /api/commodity-prices/history). Prices are text in the displayed unit, already rounded.
+ *  source "dhan:continuous" marks a day whose contract is not recorded (Dhan joins contracts at each expiry); `roll` the first day of a new contract. */
+export type HistoryRange = "1M" | "6M" | "1Y" | "3Y";
+export const HISTORY_RANGES: readonly HistoryRange[] = ["1M", "6M", "1Y", "3Y"];
+export type CommodityCandle = { day: string; open: string | null; high: string | null; low: string | null; close: string; volume: number | null; oi: number | null;
+  contract: string | null; source: "dhan:near-month" | "dhan:continuous"; roll: boolean };
+export type CommodityHistory = { code: string; name: string; group: CommodityGroup; range: HistoryRange; unit: string; quoteUnit: string; source: string; series: string;
+  candles: CommodityCandle[]; rolls: { day: string; from: string | null; to: string | null }[]; continuousDays: number; from: string | null; to: string | null; notes: string[] };
+export const useCommodityHistory = (code: string | null, range: HistoryRange) =>
+  useQuery<CommodityHistory, ApiError>({
+    queryKey: ["commodity-history", code, range], enabled: !!code, staleTime: 300_000, retry: 1,
+    queryFn: () => apiGet(`/api/commodity-prices/history?code=${encodeURIComponent(code ?? "")}&range=${range}`),
+  });
 
 /** Every 15 seconds while MCX trades (only while the tab is visible), every 5 minutes otherwise. */
 export const useCommodities = () =>
