@@ -501,7 +501,9 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         """Always-cheap liveness check: touches no database, so platform health checks and keep-alive pings cannot keep a metered (serverless) database awake."""
         return JSONResponse({"ok": True}, headers={"Cache-Control": "no-store"})
 
-    health_cache = {"t": 0.0, "postgres": True}
+    # "t" starts as "never checked" (-inf), not 0: time.monotonic() counts from the machine's boot, so with 0 a machine up for less than 10 minutes
+    # (a fresh CI runner, the server right after a restart) took the first answer as fresh and never asked Postgres, even with a visitor on the site
+    health_cache = {"t": float("-inf"), "postgres": True}
 
     async def health_status() -> dict:
         """Redis is checked every time. Postgres only when it matters: a monitor polling this URL must not keep the metered database awake, so the last
