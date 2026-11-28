@@ -172,7 +172,7 @@ async def test_head_requests_are_answered_like_get(site):
 def test_static_pages_carry_real_text_and_many_links_without_scripts():
     """Audit tools that do not run scripts judge the page by this block: enough words, section headings and internal links."""
     import re
-    for path in ("", "screener", "sip-calculator"):
+    for path in ("", "screener", "sip-calculator", "xirr-calculator"):
         body = seo.render_static(BASE, path).body
         words = len(re.sub(r"<[^>]+>", " ", body).split())
         assert words >= 450 and body.count("<h2") >= 3 and body.count("<a ") >= 30, (path, words)
@@ -228,6 +228,18 @@ def test_the_organization_names_its_founder_and_linkedin_and_never_a_made_up_pho
     assert "telephone" not in json.dumps(org) and "0000000" not in json.dumps(org)
 
 
+def test_the_company_timeline_is_a_public_page_and_each_company_timeline_is_known():
+    """Task #470: the Company timeline (/timeline) holds the filings, news and presentations with their filters and the Sentiment analysis that left the
+    company report; /timeline/<SYMBOL> is one company's. Both must be known, or the server answers 404, and neither is private."""
+    assert seo.is_known("timeline") is True and seo.is_known("timeline/RELIANCE") is True
+    assert seo.is_known("timeline/RELIANCE/extra") is False
+    assert not seo.is_private("timeline") and not seo.is_private("timeline/TCS")
+    page = seo.inject(INDEX, seo.render_static(BASE, "timeline"))
+    assert f'<link rel="canonical" href="{BASE}/timeline">' in page and "<h1>Company timeline</h1>" in page
+    assert 'path="timeline"' in APP_TSX and 'path="timeline/:symbol"' in APP_TSX
+    assert seo.render_generic(BASE, "timeline/TCS").status == 200
+
+
 def test_a_long_fund_name_is_cut_at_a_whole_word_in_the_title():
     import datetime
     row = {"name": "Aditya Birla Sun Life Banking & PSU Debt Fund", "amc": "A", "category": "Debt - Banking", "plan": "Direct", "option_class": "Growth", "nav": 1.0, "nav_date": datetime.date(2026, 11, 9), "active": True}
@@ -243,3 +255,13 @@ async def test_the_retired_addresses_answer_301_with_the_query_dropped(site):
         for r in (await site.get(path), await site.head(path)):
             assert r.status_code == 301 and r.headers["location"] == to, path
     assert (await site.get("/advanced-score-screener")).status_code == 200
+
+
+def test_task_439_the_xirr_calculator_is_a_public_indexed_page_in_the_sitemap():
+    """Task #439: /xirr-calculator is a real address (not a 404 to crawlers), with its own head and listed in the sitemap beside the SIP calculator."""
+    assert seo.is_known("xirr-calculator") is True and not seo.is_private("xirr-calculator")
+    r = seo.render_static(BASE, "xirr-calculator")
+    assert r.status == 200 and "<title>XIRR Calculator: SIP and Mutual Fund Returns by Date | FinLit</title>" in r.head and "noindex" not in r.head
+    assert "<h1>XIRR calculator</h1>" in r.body
+    from datetime import date as _d
+    assert f"<loc>{BASE}/xirr-calculator</loc>" in seo.sitemap_xml(BASE, [], _d(2026, 11, 28))

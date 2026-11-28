@@ -292,7 +292,7 @@ export const FUND_TEXT: Record<string, Written> = {
   Q1386: { text: "• **About the data** on a fund page shows how much NAV history is on file and its date range.\n• It also shows where the history came from (AMFI or a third-party mirror) and that the latest NAV is from AMFI's NAV file.", link: FUNDS },
   Q1387: { text: "• Open a fund from the funds list; the **risk card** is on its page below the returns.\n• The section links near the top of the fund page jump straight to it.", link: FUNDS },
   Q1388: { text: "• Open a fund from the funds list and go to **What it invests in** on its page.\n• Holdings appear where the fund house publishes a monthly portfolio file; FinLit reads **39** fund houses.", link: FUNDS },
-  Q1389: { text: "• Open a fund's page and go to **Other plans and options of this fund**.\n• It lists the Direct, Regular, Growth and IDCW versions with their own figures.", link: FUNDS },
+  Q1389: { text: "• Open a fund's page and go to **Other plans and similar funds**.\n• It lists the Direct, Regular, Growth and IDCW versions (Same AMC) and comparable funds of other fund houses (Different AMC), with NAVs; **View all plans and similar funds** opens the full list with filters.", link: FUNDS },
   Q1390: { text: "• Open the **Compare** page and add the three funds one by one with its search box.\n• It takes up to **4** funds at once.", link: COMPARE },
   Q1391: { text: "• Copy the fund page's address from your browser's address bar and share it.\n• The link opens the same fund page for anyone.", link: FUNDS },
 };
