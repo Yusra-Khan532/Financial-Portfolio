@@ -73,6 +73,7 @@
 - [ ] /dcf-calculator (301 from /dcf) upgraded
 - [ ] SIP upgraded; CAGR; XIRR; lumpsum; SWP; PE/PEG; reverse DCF; WACC; Graham; dividend yield; ROE/ROCE; EMI; retirement; goal SIP
 - [ ] Per-company DCF link: legal OK from founder? ____
+  - Sharpe and Sortino ratio calculators (task #474, 28 Nov 2026): `/sharpe-ratio-calculator` and `/sortino-ratio-calculator` are live with the calculator, a definition, the formula, the method note's worked example (Sharpe 0.4755, Sortino 0.7464), the choices that change the answer, limits and pitfalls ("How it works" tab), a 6-question FAQ each, their own heads in `backend/finlit/seo.py` `PUBLIC` (in the sitemap) and a line in `public/llms.txt`. Still open for these: the `WebApplication` JSON-LD, which waits for the shared tool page template.
 ## Phase 3 trust
 - [ ] About / Team / Editorial / Corrections / Sources / Contact + Organization sameAs (needs founder's facts)
 ## Phase 4 speed
