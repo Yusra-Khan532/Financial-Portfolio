@@ -8,6 +8,7 @@ import { Icon } from "../lib/icons";
 import type { Glossary } from "../lib/api";
 import "../styles/section-nav.css";
 import { SECTION_BAR_MIN } from "../lib/nav";
+import { activeSection } from "../lib/scrollSpy";
 
 export type SectionItem = { id: string; label: string; /** an icon before the label (optional: the DCF bar has none so all eight fit on one row) */ icon?: string; about: string; /** null when the section is there; else why it is not */ off?: string | null };
 const HEADER = 64;   // the site header's height: the bar sticks just under it
@@ -21,15 +22,15 @@ export function SectionNav({ items, scope, label = "Sections of this page" }: { 
   const [edge, setEdge] = useState({ l: false, r: false });
   const offset = () => HEADER + (bar.current?.offsetHeight ?? 52) + 12;
   const key = items.map((n) => n.id + (n.off ? "0" : "1")).join();
-  // the marked section: the last one whose top has passed under the bar (the last one when the page is scrolled to the end)
+  // the marked section: the one in view under the bar (lib/scrollSpy; the last one when the page is scrolled to the end)
   useEffect(() => {
     let raf = 0;
     const spy = () => {
       raf = 0; if (Date.now() < lock.current) return;
       const live = items.filter((n) => !n.off).map((n) => ({ n, el: target(scope, n.id) })).filter((x) => x.el);
       if (!live.length) { setOn(null); return; }
-      let cur: string | null = null;
-      for (const x of live) if (x.el!.getBoundingClientRect().top <= offset() + 8) cur = x.n.id;
+      // task #398 re-check: the section in view, past a reading line a little below the bar (lib/scrollSpy), not the one whose top reached the bar
+      let cur = activeSection(live.map((x) => ({ id: x.n.id, top: x.el!.getBoundingClientRect().top })), offset(), window.innerHeight);
       if (cur && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = live[live.length - 1].n.id;
       setOn(cur);
     };
