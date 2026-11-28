@@ -53,8 +53,11 @@
 *{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{position:fixed;inset:0;pointer-events:none;z-index:2147483647;color:var(--ink);--bg:#fff;--ink:#10231a;--mut:#56685e;--line:#dce8e0;--g:#0f6b45;--gd:#0b4d33;--tint:#eaf5ee;--tint2:#f4f9f6;--bar:#dbe8e0;--warn:#8a5a00;--warnbg:#fff4dc}
 @media (prefers-color-scheme:dark){.wrap{--bg:#10201a;--ink:#e8f3ec;--mut:#9db3a7;--line:#25382f;--g:#3fbf85;--gd:#1d7a52;--tint:#173125;--tint2:#13271e;--bar:#27402f;--warn:#f0c36a;--warnbg:#3a2f12}}
-.bubble{position:fixed;pointer-events:auto;width:30px;height:30px;border-radius:8px;border:0;background:#0c1f15;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;overflow:hidden;animation:pop .14s ease-out}
-.bubble.on{display:flex}.bubble:hover{filter:brightness(1.18)}.bubble .mk{width:30px;height:30px;border-radius:0}.mk{display:block;border-radius:5px}.bubble:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.bubble{position:fixed;pointer-events:auto;height:30px;padding:0 6px;border-radius:9px;border:1px solid #d9e2dc;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer;display:none;align-items:center;justify-content:center;animation:pop .14s ease-out}
+.bubble.on{display:flex}.bubble:hover{border-color:var(--g);box-shadow:0 5px 16px rgba(0,0,0,.28)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hd .hl{flex:1;display:flex;align-items:center}
+.lg{display:inline-flex;align-items:center;line-height:0}.lg .lg-light{display:block}.lg .lg-dark{display:none}
+@media (prefers-color-scheme:dark){.panel .lg .lg-light{display:none}.panel .lg .lg-dark{display:block}}.bubble:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 .panel{position:fixed;pointer-events:auto;width:380px;max-width:calc(100vw - 24px);max-height:min(88vh,660px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.28);display:none;animation:pop .16s ease-out;font-size:14px;line-height:1.45}
 .panel.on{display:block}
 @keyframes pop{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
@@ -112,14 +115,19 @@
     else if (kind === "lock") { p("M7 11V8a5 5 0 0 1 10 0v3"); p("M5 11h14v9H5z"); }
     return s;
   }
-  /** The FinLit Ventures mark (task #400's icon, icons/icon48.png), served from the extension itself: Chrome lets an extension's own files through a page's
-   *  image rules. If a page still refuses it, the picture is dropped and the button or heading stays usable. */
-  function mark(size) {
-    const i = document.createElement("img");
-    i.className = "mk"; i.alt = ""; i.width = size; i.height = size; i.setAttribute("aria-hidden", "true");
-    i.addEventListener("error", () => i.remove(), { once: true });
-    try { i.src = chrome.runtime.getURL("icons/icon48.png"); } catch { /* extension reloaded */ }
-    return i;
+  /** The FinLit Ventures logo (owner, 28 Nov 2026: no background, never on a green or black box, never without VENTURES): the light version (black Fin) on
+   *  light, the dark version (white Fin) in dark mode, served from the extension itself, which Chrome lets through a page's image rules. If a page still
+   *  refuses a picture, it is dropped and the button or heading keeps working. */
+  function logo(height) {
+    const s = document.createElement("span"); s.className = "lg";
+    for (const v of ["light", "dark"]) {
+      const i = document.createElement("img");
+      i.className = "lg-" + v; i.alt = ""; i.height = height; i.width = Math.round(height * 1758 / 1065); i.setAttribute("aria-hidden", "true");
+      i.addEventListener("error", () => i.remove(), { once: true });
+      try { i.src = chrome.runtime.getURL(`icons/logo-${v}.png`); } catch { /* extension reloaded */ }
+      s.appendChild(i);
+    }
+    return s;
   }
   function el(tag, cls, text, attrs) {
     const e = document.createElement(tag);
@@ -138,7 +146,7 @@
     catch { const st = document.createElement("style"); st.textContent = CSS; root.appendChild(st); }
     const wrap = el("div", "wrap");
     bubble = el("button", "bubble", null, { type: "button", "aria-label": "Look up on FinLit", title: "Look up on FinLit" });
-    bubble.appendChild(mark(30));
+    bubble.appendChild(logo(20));
     bubble.addEventListener("mousedown", (e) => e.preventDefault());       // keep the person's selection
     bubble.addEventListener("click", () => { if (bubble._sel) openPanel(bubble._sel.text, bubble._sel.rect); });
     panel = el("div", "panel", null, { role: "dialog", "aria-label": "FinLit Ventures" });
@@ -174,14 +182,14 @@
   function frame(title) {
     panel.replaceChildren();
     const hd = el("div", "hd");
-    const lg = el("span", null, null); lg.appendChild(mark(20));
+    const lg = el("span", "hl", null); lg.appendChild(logo(24));
     const pin = el("button", "ib", null, { type: "button", "aria-label": "Keep this card open", "aria-pressed": String(pinned), title: "Keep open" });
     pin.appendChild(icon("pin", 16));
     pin.addEventListener("click", () => { pinned = !pinned; pin.setAttribute("aria-pressed", String(pinned)); });
     const x = el("button", "ib", null, { type: "button", "aria-label": "Close", title: "Close (Esc)" });
     x.appendChild(icon("close", 16));
     x.addEventListener("click", closePanel);
-    hd.append(lg, el("span", "t", title || "FinLit Ventures"), pin, x);
+    hd.append(lg, el("span", "t vh", title || "FinLit Ventures"), pin, x);   // the logo shows the name; the words stay for screen readers
     const body = el("div", "body");
     const ft = el("div", "ft", "Describes; not a recommendation. Information only, not investment advice.");
     panel.append(hd, body, ft);

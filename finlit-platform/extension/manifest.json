@@ -69,7 +69,8 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "icons/icon48.png"
+        "icons/logo-light.png",
+        "icons/logo-dark.png"
       ],
       "matches": [
         "http://*/*",
