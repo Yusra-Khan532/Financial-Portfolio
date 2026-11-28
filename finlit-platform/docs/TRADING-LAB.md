@@ -282,7 +282,7 @@ Redis read, no compute). Job `lab-scanner`, worker command `refresh-lab-scanner 
 * **What it lists.** Per rule (all 23, in their list order, 0 shown as 0), the NSE stocks whose latest daily bar matches the rule's conditions:
   the rule's trigger fires on that bar. Rows go in rule order, then by symbol; nothing is ranked by a result. "Stocks whose latest daily bar matches
   each fixed rule's conditions; not a recommendation."
-* **Reuse.** The rules, the indicators and the data join are the Strategy backtest's own functions (`backtest.features`, `SIGNALS`, `join`; no
+* **Reuse.** The rules, the indicators and the data join are the Strategy backtest's own functions (`backtest.features`, each rule's trigger function, `join`; no
   rule logic is copied). Each match carries the rule's lower exit level and its distance under the close, volume against the 50-session average
   (`vavg`), sector, the last 40 closes, and **that rule's past results on that stock** (`backtest.trades` + `stats` with the backtest's default
   exit, trailing 3 ATR, net of the 0.341% round trip): the same trades, win rate and average R the backtest tab shows for that stock (checked

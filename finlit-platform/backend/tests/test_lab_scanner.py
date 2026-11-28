@@ -253,11 +253,13 @@ DAY = T[-1]
 
 async def _seed(app, n_stocks=60):  # noqa: F811
     """60 NSE stocks (the candle store counts a session from 50 companies): SC000-SC004 F&O; every 10th stock 300 sessions only; SC007 with no
-    candle on the latest session; SC013 a BSE-only stock (not in the universe); SC020 with the report's older series as well."""
+    candle on the latest session; SC013 a BSE-only stock (not in the universe); SC020 with the report's older series as well. Starts from a
+    known state whatever other test files left (the CI runs the backend in shards, in another order): the candle store holds only these."""
     recs, comps = [], []
     async with app.state.store.pool.acquire() as conn:
         await conn.execute("DELETE FROM daily_candles")
         await conn.execute("DELETE FROM dhan_instruments WHERE symbol LIKE 'SC0%'")
+        await conn.execute("DELETE FROM snapshots WHERE symbol LIKE 'SC0%' AND section = 'price'")
         for k in range(n_stocks):
             sym = f"SC{k:03d}"
             o, h, l, c, v = _walk(len(T), k)  # noqa: E741
@@ -267,7 +269,7 @@ async def _seed(app, n_stocks=60):  # noqa: F811
                 recs.append((sym, date.fromisoformat(T[i]), float(o[i]), float(h[i]), float(l[i]), float(c[i]), int(v[i]), "BSE" if k == 13 else "NSE"))
             comps.append((sym, f"{sym} Ltd", sym, ["Financial Services", "Metals & Mining", None][k % 3], "Industry"))
         await conn.copy_records_to_table("daily_candles", records=recs, columns=["symbol", "day", "open", "high", "low", "close", "volume", "exch"])
-        await conn.executemany("INSERT INTO companies (symbol, name, nse_code, sector, industry) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (symbol) DO NOTHING", comps)
+        await conn.executemany("INSERT INTO companies (symbol, name, nse_code, sector, industry) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (symbol) DO UPDATE SET name = EXCLUDED.name, nse_code = EXCLUDED.nse_code, sector = EXCLUDED.sector, industry = EXCLUDED.industry", comps)
         await conn.executemany("INSERT INTO dhan_instruments (exch, security_id, symbol, fno, lot_size) VALUES ('NSE', $1, $2, true, 100) ON CONFLICT DO NOTHING",
                                [(str(900 + k), f"SC{k:03d}") for k in range(5)])
         old = days_to(300, end=date.fromisoformat(T[0]) - timedelta(days=40))
@@ -279,9 +281,26 @@ async def _seed(app, n_stocks=60):  # noqa: F811
     await app.state.store.redis.delete(S.LATEST_KEY, S.HISTORY_KEY)
 
 
-@pg
-async def test_the_scan_reads_in_batches_skips_and_counts_and_matches_the_backtest(app, monkeypatch):  # noqa: F811
+@pytest.fixture
+async def seeded(app):  # noqa: F811
+    """The candle store set aside, the 60 test stocks seeded (_seed), and afterwards the rows other tests had put back as they were."""
+    store = app.state.store
+    async with store.pool.acquire() as conn:
+        kept = await conn.fetch("SELECT * FROM daily_candles")
     await _seed(app)
+    yield app
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM daily_candles")
+        await conn.execute("DELETE FROM dhan_instruments WHERE symbol LIKE 'SC0%'")
+        await conn.execute("DELETE FROM snapshots WHERE symbol LIKE 'SC0%' AND section = 'price'")
+        if kept:
+            await conn.copy_records_to_table("daily_candles", records=[tuple(x) for x in kept], columns=list(kept[0].keys()))
+    await store.redis.delete(S.LATEST_KEY, S.HISTORY_KEY)
+
+
+@pg
+async def test_the_scan_reads_in_batches_skips_and_counts_and_matches_the_backtest(seeded, monkeypatch):
+    app = seeded
     store = app.state.store
     sizes = []
     real = S.load_batch
@@ -315,8 +334,8 @@ async def test_the_scan_reads_in_batches_skips_and_counts_and_matches_the_backte
 
 
 @pg
-async def test_a_scan_that_reaches_its_deadline_keeps_what_it_checked_and_says_so(app):  # noqa: F811
-    await _seed(app)
+async def test_a_scan_that_reaches_its_deadline_keeps_what_it_checked_and_says_so(seeded):
+    app = seeded
     ticks = iter(range(0, 10_000, 60))                                       # each look at the clock: one more minute
     res = await S.scan(app.state.store, None, max_minutes=2.5, batch=10, clock=lambda: next(ticks))
     assert res["stoppedEarly"] and res["status"] == "partial"
@@ -328,8 +347,8 @@ async def test_a_scan_that_reaches_its_deadline_keeps_what_it_checked_and_says_s
 
 
 @pg
-async def test_the_route_is_for_lab_members_and_serves_the_stored_scan_with_new_today(app):  # noqa: F811
-    await _seed(app)
+async def test_the_route_is_for_lab_members_and_serves_the_stored_scan_with_new_today(seeded):
+    app = seeded
     store = app.state.store
     async with new_client(app) as anon:
         assert (await anon.get("/api/lab/scanner")).status_code == 401
