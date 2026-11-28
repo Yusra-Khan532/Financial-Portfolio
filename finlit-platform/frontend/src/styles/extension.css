@@ -27,6 +27,7 @@
 .ext-faq details:first-of-type { border-top: 0; }
 .ext-faq summary { cursor: pointer; font-weight: 600; }
 .ext-faq p { margin: 8px 0 0; }
+.ext-faq .pfq-pts { margin-top: 8px; padding-bottom: 0; }   /* task #445: answers as points, as in every Questions box */
 .ext-fine { font-size: var(--fs-12); color: var(--muted); }
 
 /* the preview card */

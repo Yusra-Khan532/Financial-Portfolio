@@ -546,3 +546,6 @@ h2.mf-h4 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-ser
    lighter tint (--ui-heat-scale), so in dark the tinted cell's figure takes --text and its band word --muted; the tint stays the signal. */
 :root[data-theme="dark"] .mf-table td.mf-tinted :is(.pos, .neg) { color: var(--text); }
 :root[data-theme="dark"] .mf-table td.mf-tinted .mf-band { color: var(--muted); }
+
+/* Task #445: the method page's questions show their answers as points, as every Questions box does (components/PageFaqs FaqAnswer). */
+.mfu-faq .pfq-pts { margin-top: 8px; padding-bottom: 4px; } .mfu-faq .pfq-p1 { margin: 8px 0 4px; padding: 0; max-width: none; color: var(--muted); }
