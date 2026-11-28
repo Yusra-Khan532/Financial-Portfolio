@@ -151,17 +151,26 @@ async def test_the_run_stops_starting_calls_at_its_deadline(store, monkeypatch):
 
 
 @pg
-async def test_rows_older_than_100_days_are_deleted_on_plain_postgres(store, monkeypatch):  # noqa: F811
+async def test_rows_older_than_100_days_go_on_either_database(store, monkeypatch):  # noqa: F811
+    """Plain PostgreSQL (a laptop): the job deletes rows older than 100 days itself. TimescaleDB (CI and the server): candles_5m is a
+    hypertable whose retention policy drops whole chunks after 100 days, so the job deletes nothing and says so (pruned is None)."""
     await setup(store, 1)
     old, keep = NOW - timedelta(days=101), NOW - timedelta(days=99)
     async with store.pool.acquire() as conn:
-        assert not await C._is_hypertable(conn)                                         # TimescaleDB is not installed here
+        hyper = await C._is_hypertable(conn)
         await conn.executemany("INSERT INTO candles_5m (security_id, at, open, high, low, close) VALUES ('500', $1, 1, 1, 1, 1)", [(old,), (keep,)])
     monkeypatch.setattr(intraday, "slot", slots("budget"))
     out = await C.refresh(store, FakeClient(), now=NOW, clock=lambda: 0)
-    assert out["pruned"] == 1 and out["stopped"] == "budget"
+    assert out["stopped"] == "budget"
     async with store.pool.acquire() as conn:
-        assert [r["at"] for r in await conn.fetch("SELECT at FROM candles_5m")] == [keep]
+        stored = sorted(r["at"] for r in await conn.fetch("SELECT at FROM candles_5m"))
+        if hyper:
+            assert out["pruned"] is None and stored == [old, keep]                          # left to the retention policy
+            job = await conn.fetchval("SELECT config::text FROM timescaledb_information.jobs "
+                                      "WHERE hypertable_name = 'candles_5m' AND proc_name = 'policy_retention'")
+            assert job and f"{C.KEEP_DAYS} days" in job
+        else:
+            assert out["pruned"] == 1 and stored == [keep]
 
 
 @pg
