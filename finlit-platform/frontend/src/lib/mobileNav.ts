@@ -25,7 +25,7 @@ export const HUBS: Record<Exclude<TabId, "home">, Chip[]> = {
     { to: "/discover", label: "Themes" },
     { to: "/funds", label: "Mutual funds", also: ["/fund-score-screener", "/methodology/mf-score"] },
     { to: "/etfs", label: "ETFs" },
-    { to: "/tools", label: "All tools", also: ["/research", "/stocks", "/prism", "/outlook", "/compare", "/graphs", "/eps-calculator", "/dcf", "/reverse-valuation", "/sip-calculator", "/premium/report", "/premium"] },
+    { to: "/tools", label: "All tools", also: ["/research", "/stocks", "/prism", "/outlook", "/compare", "/graphs", "/eps-calculator", "/dcf", "/reverse-valuation", "/sip-calculator", "/xirr-calculator", "/premium/report", "/premium"] },
   ],
   folio: [
     { to: "/watchlist", label: "Watchlist" },
@@ -100,6 +100,7 @@ export function toolsForPage(path: string): { to: string; label: string; icon: s
   }
   if (/^\/funds\/[^/]+$/.test(path) && !/^\/funds\/(screener|compare|insights)$/.test(path)) return [
     { to: "/sip-calculator", label: "SIP calculator", icon: "spark" },
+    { to: "/xirr-calculator", label: "XIRR calculator", icon: "percent" },   // task #439
     { to: "/funds/compare", label: "Compare funds", icon: "compare" },
     { to: "/funds/screener", label: "Mutual fund screener", icon: "layers" },
   ];
@@ -107,6 +108,13 @@ export function toolsForPage(path: string): { to: string; label: string; icon: s
     { to: "/etfs/compare", label: "Compare ETFs", icon: "compare" },
     { to: "/etfs/compare-index-funds", label: "ETF against an index fund", icon: "layers" },
   ];
+  // task #439: the two mutual fund calculators point at each other, then the funds
+  if (under(path, "/sip-calculator") || under(path, "/xirr-calculator")) return [
+    { to: "/xirr-calculator", label: "XIRR calculator", icon: "percent" },
+    { to: "/sip-calculator", label: "SIP calculator", icon: "spark" },
+    { to: "/funds", label: "Mutual funds", icon: "pie" },
+    { to: "/mf-portfolio", label: "MF portfolio", icon: "pie" },
+  ].filter((t) => t.to !== path.split(/[?#]/)[0].replace(/\/+$/, ""));
   if (under(path, "/sectors")) return [
     { to: "/learn/sector-signals", label: "How to read Sector Pulse", icon: "book" },
     { to: "/learn/sector-rotation", label: "How to read Sector Rotation", icon: "book" },
