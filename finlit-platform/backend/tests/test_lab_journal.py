@@ -231,7 +231,12 @@ async def test_the_journal_list_carries_each_closed_trades_reflection_and_only_t
     b = await signed_in(app, "refl-b@example.com", plan="gold")
     for who in ("refl-a@example.com", "refl-b@example.com"):
         assert (await admin.put("/api/admin/lab/grants", json={"email": who})).status_code == 200
+    # this test owns Nifty 50's closes from 1 Mar to 15 Apr 2025: other tests sharing the database may have stored some there (the ITC trade
+    # below needs none on or after 20 Mar), so they are put aside here and put back at the end
+    window = ("DELETE FROM flows_index WHERE code = 'NIF50' AND d BETWEEN '2025-03-01' AND '2025-04-15'")
     async with app.state.store.pool.acquire() as conn:
+        kept = await conn.fetch("SELECT d, close FROM flows_index WHERE code = 'NIF50' AND d BETWEEN '2025-03-01' AND '2025-04-15'")
+        await conn.execute(window)
         await conn.executemany("INSERT INTO flows_index (code, d, close) VALUES ('NIF50', $1, $2) ON CONFLICT (code, d) DO UPDATE SET close = EXCLUDED.close",
                                [(date(2025, 3, d), c) for d, c in ((3, 22000.0), (4, 22100.0), (5, 22220.0), (6, 22330.0))])
     try:
@@ -265,4 +270,5 @@ async def test_the_journal_list_carries_each_closed_trades_reflection_and_only_t
         assert other["trades"] == [] and "TCS" not in str(other)
     finally:
         async with app.state.store.pool.acquire() as conn:
-            await conn.execute("DELETE FROM flows_index WHERE code = 'NIF50' AND d BETWEEN '2025-03-01' AND '2025-03-31'")
+            await conn.execute(window)
+            await conn.executemany("INSERT INTO flows_index (code, d, close) VALUES ('NIF50', $1, $2)", [(r["d"], r["close"]) for r in kept])
