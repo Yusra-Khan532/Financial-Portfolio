@@ -100,11 +100,11 @@ export function BrowserExtensionPage() {
 
         <section className="ext-card ext-faq" aria-labelledby="ext-faq">
           <h2 id="ext-faq">Questions</h2>
-          <details><summary>Is it free?</summary><p>Yes. The company score follows your FinLit plan, exactly as on the website: FinLit Prism, on a plan that has it (Gold). Sign in to FinLit in the same browser to see it. Terms are free for everyone.</p></details>
-          <details><summary>Why does it ask to run on all websites?</summary><p>So the green button can appear beside text you select on any site. It does nothing until you select something, and it never reads the rest of the page. You can turn it off for one site or everywhere from the toolbar icon.</p></details>
-          <details><summary>What does it send to FinLit?</summary><p>Your selected words are never sent. When it recognises a listed company and you open its card, it asks FinLit for that one company by its stock symbol. If you are signed in to FinLit in the same browser, the request carries your session so the card shows what your plan allows.</p></details>
+          <details><summary>Is it free?</summary><ul className="pfq-pts"><li>Yes. The company score follows your FinLit plan, exactly as on the website: FinLit Prism, on a plan that has it (Gold).</li><li>Sign in to FinLit in the same browser to see it.</li><li>Terms are free for everyone.</li></ul></details>
+          <details><summary>Why does it ask to run on all websites?</summary><ul className="pfq-pts"><li>So the green button can appear beside text you select on any site.</li><li>It does nothing until you select something, and it never reads the rest of the page.</li><li>You can turn it off for one site or everywhere from the toolbar icon.</li></ul></details>
+          <details><summary>What does it send to FinLit?</summary><ul className="pfq-pts"><li>Your selected words are never sent.</li><li>When it recognises a listed company and you open its card, it asks FinLit for that one company by its stock symbol.</li><li>If you are signed in to FinLit in the same browser, the request carries your session so the card shows what your plan allows.</li></ul></details>
           <details><summary>How do I remove it?</summary><p>Right-click the FinLit icon in the toolbar and choose <b>Remove from Chrome</b>, or open <span className="ext-code">chrome://extensions</span>, find FinLit Ventures and press Remove.</p></details>
-          <details><summary>Is this advice?</summary><p>No. The card describes a company's financial health from its filings and prices. Information only, not investment advice.</p></details>
+          <details><summary>Is this advice?</summary><ul className="pfq-pts"><li>No. The card describes a company's financial health from its filings and prices.</li><li>Information only, not investment advice.</li></ul></details>
         </section>
         <section className="ext-card" id="privacy" aria-labelledby="ext-priv">
           <h2 id="ext-priv">Privacy of the FinLit browser extension</h2>
