@@ -39,6 +39,12 @@ describe("Sections ▾ in the row inside the table", () => {
   it("lists the sections with numbers, You are here, Hidden · opens it, and ends with All sections", () => {
     setHidden("pack.eq-trend", true);
     const onAll = vi.fn();
+    // choosing a section jumps to it on a timer (120 ms for a hidden one, then one 80 ms retry while it mounts): the test runs those timers
+    // itself, so none is left to fire after the test's page is gone (it did: "window is not defined" in PageTop's jumpTo)
+    vi.useFakeTimers();
+    const jumps: string[] = [];
+    const onJump = (e: Event) => jumps.push((e as CustomEvent<string>).detail);
+    window.addEventListener("eq-jump", onJump);
     render(<SectionsMenu secs={SECS.portfolio.secs} here="pf-shares" isHidden={(id) => isHidden("pack." + id)} show={(id) => setHidden("pack." + id, false)} onAll={onAll} />);
     fireEvent.click(screen.getByRole("button", { name: /Sections/ }));
     const items = screen.getAllByRole("menuitem").map((b) => b.textContent);
@@ -46,6 +52,11 @@ describe("Sections ▾ in the row inside the table", () => {
     expect(items).toEqual(["1Your sharesYou are here", "2Key figures", "3TrendsHidden · opens it", "All sections"]);
     fireEvent.click(screen.getByRole("menuitem", { name: /Trends/ }));
     expect(isHidden("pack.eq-trend")).toBe(false);   // choosing a hidden one shows it
+    vi.runAllTimers();
+    expect(jumps).toEqual(["eq-trend"]);              // and then asks the page to go to it, once
+    expect(vi.getTimerCount()).toBe(0);                // nothing left to fire after the test
+    window.removeEventListener("eq-jump", onJump);
+    vi.useRealTimers();
     fireEvent.click(screen.getByRole("button", { name: /Sections/ })); fireEvent.click(screen.getByRole("menuitem", { name: "All sections" }));
     expect(onAll).toHaveBeenCalled();
   });

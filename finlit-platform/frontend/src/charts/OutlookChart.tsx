@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { useWidth } from "../components/prism/PrismCharts";
 import { axisUnit, buildSeries, chartDomain, changeVs, chartCsv, chartSummary, fmtChange, fmtCr, labelIndices, tableRows, tooltipText, type Series } from "../lib/outlookChart";
 import { KIND_LABEL, type Kind } from "../lib/outlook";
@@ -13,7 +13,8 @@ const ALT = "var(--c4)";
 /** One line chart for one metric: reported years as a solid line with filled dots, estimate years as a dashed line with hollow dots, joined at the last reported year.
  *  `who` names whose estimate the dashed line is ("Your assumptions" / "FinLit model"); a second dashed line (the model's) is drawn when the series carries one.
  *  Annual figures only: the model works on financial years. Hover, touch or arrow keys read a year; "Show as table" opens the same numbers. */
-export function OutlookChart({ kind, symbol, series, who, horizonLabel }: { kind: Kind; symbol: string; series: Series; who: string; horizonLabel: string }) {
+/** `title` / `sub` / `titleId` (task #395): the card's heading drawn here, beside the controls, so the controls sit at the card's top right and go with the chart when it is enlarged. */
+export function OutlookChart({ kind, symbol, series, who, horizonLabel, title, sub, titleId }: { kind: Kind; symbol: string; series: Series; who: string; horizonLabel: string; title?: ReactNode; sub?: ReactNode; titleId?: string }) {
   const uid = useId().replace(/:/g, "");
   const [ref, width] = useWidth<HTMLDivElement>(640);
   const [active, setActive] = useState<number | null>(null);
@@ -59,11 +60,11 @@ export function OutlookChart({ kind, symbol, series, who, horizonLabel }: { kind
   return (
     <ChartZoom label={name} className="cz-r">
     <div className="ol-chart" ref={ref}>
-      <div className="ol-chart-top">
-        <h3 style={{ color }}>{name}</h3>
+      <div className={"ol-chart-top" + (title ? " has-title" : "")}>
+        {title ? <div className="ol-cc-t"><i className="ol-cc-ac" style={{ background: color }} aria-hidden="true" /><div><h2 id={titleId} className="ol-cc-h">{title}</h2>{sub && <p className="ol-cc-sub" style={{ ["--ol-k" as string]: color }}>{sub}</p>}</div></div> : <h3 style={{ color }}>{name}</h3>}
         <div className="ol-chart-acts">
-          <button type="button" className="ol-link" aria-expanded={table} onClick={() => setTable((v) => !v)}>{table ? "Hide table" : "Show as table"}</button>
-          <button type="button" className="ol-link" onClick={() => saveFile(`FinLit-${symbol}-${kind}-estimate.csv`, chartCsv(kind, symbol, series, who, horizonLabel), "text/csv;charset=utf-8")}>Download CSV</button>
+          <button type="button" className={title ? "ol-cbtn" : "ol-link"} aria-expanded={table} onClick={() => setTable((v) => !v)}>{table ? "Hide table" : "Show as table"}</button>
+          <button type="button" className={title ? "ol-cbtn" : "ol-link"} onClick={() => saveFile(`FinLit-${symbol}-${kind}-estimate.csv`, chartCsv(kind, symbol, series, who, horizonLabel), "text/csv;charset=utf-8")}>Download CSV</button>
         </div>
       </div>
       <div className="ol-plot" ref={plot} tabIndex={0} role="group" aria-label={`${name} chart. Use the left and right arrow keys to read one year at a time.`} aria-describedby={`${uid}-sum`}
@@ -71,11 +72,11 @@ export function OutlookChart({ kind, symbol, series, who, horizonLabel }: { kind
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={summary}>
           <text x={4} y={14} textAnchor="start" className="ol-ax" fill="var(--faint)">{unit.name}</text>
           {dom.ticks.map((t) => (
-            <g key={t}><line x1={pl} x2={W - pr} y1={Y(t)} y2={Y(t)} stroke={t === 0 && crossesZero ? "var(--border-strong)" : "var(--border)"} strokeWidth={t === 0 && crossesZero ? 1.6 : 1} strokeDasharray={t === 0 && crossesZero ? undefined : "3 5"} />
+            <g key={t}><line x1={pl} x2={W - pr} y1={Y(t)} y2={Y(t)} stroke={t === 0 && crossesZero ? "var(--border-strong)" : "var(--border)"} strokeWidth={t === 0 && crossesZero ? 1.6 : 1} />
               <text x={pl - 8} y={Y(t) + 4} textAnchor="end" className="ol-ax mono" fill={t === 0 && crossesZero ? "var(--text)" : "var(--faint)"}>{unit.fmt(t)}</text></g>))}
           {est.length > 0 && divX != null && (
-            <g><rect x={divX} y={pt} width={W - pr - divX} height={H - pt - pb} fill={color} opacity=".05" />
-              <line x1={divX} x2={divX} y1={pt - 6} y2={H - pb} stroke="var(--border-strong)" strokeWidth="1.2" />
+            <g className="ol-fc"><rect x={divX} y={pt} width={W - pr - divX} height={H - pt - pb} fill={color} opacity=".09" />
+              <line x1={divX} x2={divX} y1={pt - 6} y2={H - pb} stroke="var(--muted)" strokeWidth="1.2" strokeDasharray="4 4" />
               <text x={divX + (divX > W * 0.62 ? -6 : 6)} y={pt - 11} textAnchor={divX > W * 0.62 ? "end" : "start"} className="ol-ax" fontWeight="600" fill="var(--muted)">Forecast starts {pts[est[0]].period}</text></g>)}
           {pts.map((p, i) => showLabel(i) && <text key={i} x={X(i)} y={H - 9} textAnchor="middle" className="ol-ax" fill={p.status === "estimate" ? "var(--muted)" : "var(--faint)"}>{p.period}</text>)}
           {active != null && <line x1={X(active)} x2={X(active)} y1={pt} y2={H - pb} stroke="var(--border-strong)" />}

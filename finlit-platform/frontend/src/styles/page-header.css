@@ -77,3 +77,14 @@ section.ph.card { padding: 14px 18px 16px; }
 .ph-lk.ph-gold { border-color: color-mix(in srgb, var(--gold) 60%, transparent); background: color-mix(in srgb, var(--gold) 10%, transparent); }   /* task #350: a subtle gold tint and border (Gold features) */
 .ph-lk.ph-gold:hover { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 18%, transparent); }
 .ph-lk .ph-crown { width: 15px; height: 15px; flex: none; color: var(--gold); }
+
+/* .ph-compact (first used by the Profit and revenue forecasting page, task #395): a tighter intro card. Padding 20px 22px, the title at the 28px step
+   (24px on a phone), a 14px description, a small plan badge, and quick links all the same height. */
+.ph.ph-compact { padding: 20px 22px; margin: 8px 0 16px; border-radius: var(--r-ctl); }
+.ph.ph-compact { --fs-page-title: var(--fs-28); }   /* the title keeps the site's title role (ui-title); only its step changes */
+.ph-compact .ph-desc { font-size: var(--fs-14); }
+.ph-compact .ph-plan { height: 20px; padding: 0 8px; font-size: var(--fs-12); }
+.ph-compact .ph-row { gap: 8px; }
+.ph-compact .ph-row :is(a, button) { min-height: 36px; height: 36px; padding: 0 12px; border-radius: var(--r-ctl); font-size: var(--fs-12); }
+@media (max-width: 720px) { .ph.ph-compact { padding: 16px; } .ph.ph-compact { --fs-page-title: var(--fs-24); } .ph-compact .ph-row :is(a, button) { min-height: 40px; height: 40px; } }
+
