@@ -206,7 +206,8 @@ describe("Order Flow, the Risk read-out tab", () => {
     await settle();
     const tabs = within(screen.getByRole("navigation", { name: "Order Flow views" })).getAllByRole("link").map((a) => a.textContent);
     expect(tabs).toEqual(FLOW_TABS.filter((t) => t.ready).map((t) => t.name));   // every ready view, in order (other tabs come and go)
-    expect(tabs.indexOf("Risk read-out")).toBe(tabs.indexOf("Stock zones") + 1);
+    expect(tabs.indexOf("Risk read-out")).toBeGreaterThan(tabs.indexOf("Stock zones"));   // after Stock zones, before Trading journal
+    expect(tabs.indexOf("Risk read-out")).toBeLessThan(tabs.indexOf("Trading journal"));    // (other Lab tabs may sit between)
     expect(screen.getByRole("link", { name: "Risk read-out" }).getAttribute("aria-current")).toBe("page");
     expect(screen.getByRole("link", { name: "Risk read-out" }).getAttribute("href")).toBe("/lab/flow?view=risk");
     expect(screen.getByRole("heading", { name: "Risk read-out" })).toBeTruthy();
