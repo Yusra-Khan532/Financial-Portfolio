@@ -88,7 +88,9 @@ jobs:
 
   backend:
     needs: backend-shard
-    if: always()
+    # !cancelled(), not always(): an always() job still runs after the run is cancelled, so a cancelled run (a newer push to the PR)
+    # stayed "queued" until this job got a runner, and the newer run waited behind it in the PR's concurrency group.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - name: All backend shards passed
