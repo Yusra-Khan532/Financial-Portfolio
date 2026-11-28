@@ -2,6 +2,8 @@
 // Trading Lab > Order Flow > Stock radar: the Flow board's five facts of one stock as a radar. Each axis's 0-1 strength comes from the number
 // behind the fact (lib/radar.ts), its label carries the engine's ✓ / ✕ / ?, a stock can be chosen by chip or search, up to two more laid over
 // it, every axis opens a hover card with the fact and its number, the small radars list the stocks with the most facts each way, facts only.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
@@ -161,6 +163,16 @@ describe("Stock radar, the tab", () => {
     point(document.querySelector('.srad-hit[data-axis="pastLevel"]')!);
     text += screen.getByRole("tooltip").textContent;
     expect(text.match(BANNED)).toBeNull();
+  });
+  it("describes, never advises: no advice word in the words written in its source (lib/radar.ts and this component), class names aside", () => {
+    for (const f of [join(__dirname, "StockRadar.tsx"), join(__dirname, "../../lib/radar.ts")]) {
+      const src = readFileSync(f, "utf8").replace(/className=(\{`[^`]*`\}|"[^"]*")/g, "").replace(/^\s*\/\/.*$/gm, "").replace(/\/\*\*?[\s\S]*?\*\//g, "");
+      const strings = [...src.matchAll(/"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g)].map((m) => m[0]);
+      const jsxText = [...src.matchAll(/[>}]([^<>{}]+)(?=[<{])/g)].map((m) => m[1])   // text between tags and {expressions}, code left out
+        .filter((t) => /[A-Za-z]{2,} [A-Za-z]/.test(t) && !/=|&&|\|\||\b(function|export|const|return)\b/.test(t));
+      expect(strings.length + jsxText.length, f).toBeGreaterThan(50);
+      expect([...strings, ...jsxText].filter((w) => BANNED.test(w) || /\b(likely|will (rise|fall)|top pick)\b/i.test(w)), f).toEqual([]);
+    }
   });
   it("with no stocks in the snapshot it says so instead of drawing an empty chart", () => {
     wrap([]);
