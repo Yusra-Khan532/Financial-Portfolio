@@ -1,0 +1,85 @@
+/* Sharpe and Sortino ratio calculators (task #474). Scoped to .rrc-*; colours, corners, sizes and weights come only from the theme tokens
+   (ui-tokens.css, typescale.css, calm.css), so light, dark and the palettes all work. The disclaimer drop-down is the SIP calculator's (.sip-dsc in sip.css). */
+.rrc-page { padding-bottom: 48px; }
+.rrc-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.page-tabs.rrc-sibs { margin: 14px 0 0; }
+
+/* the calculator: inputs | the result card */
+.rrc-main { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(300px, .95fr); gap: 28px; align-items: start; }
+.rrc-in { display: grid; gap: 20px; min-width: 0; }
+.rrc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; align-items: start; }
+.rrc-f { display: grid; gap: 8px; min-width: 0; align-content: start; }
+.rrc-f > label, .rrc-lbl { font: var(--ui-fw-medium) var(--fs-14) var(--font-sans); color: var(--muted); }
+.rrc-page .rrc-text { width: 100%; box-sizing: border-box; min-height: 132px; padding: 10px 12px; border-radius: var(--r-ctl); border: 1px solid var(--ui-field-line); background: var(--bg); color: var(--text);
+  font: var(--ui-fw-regular) var(--fs-16)/1.5 var(--mono); resize: vertical; }
+.rrc-page .rrc-text:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.rrc-box { display: flex; align-items: center; gap: 6px; padding: 0 12px; min-height: var(--ui-ctl-h); border-radius: var(--r-ctl); border: 1px solid var(--ui-field-line); background: var(--bg); }
+.rrc-box:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+.rrc-box.bad { border-color: var(--loss); }
+.rrc-box i { font: var(--ui-fw-medium) var(--fs-14) var(--font-sans); font-style: normal; color: var(--faint); }
+.rrc-page .rrc-box input { flex: 1 1 auto; min-width: 0; width: 100%; padding: 0; min-height: 0; height: auto; text-align: right; color: var(--text); font: var(--ui-fw-bold) var(--fs-16) var(--mono); outline: none; }
+/* the input sits inside its own bordered box: no second box or focus ring from the site-wide input rules (as calm.css does for the other boxed inputs) */
+.rrc-page .rrc-box input, .rrc-page .rrc-box input:focus, .rrc-page .rrc-box input:focus-visible { border: 0 !important; background: none !important; box-shadow: none !important; outline: 0 !important; }
+.rrc-freq { flex-wrap: wrap; justify-content: flex-start; }
+.rrc-err { margin: 0; font-size: var(--fs-13); line-height: 1.45; color: var(--loss); }
+.rrc-hint { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--faint); }
+.rrc-ok { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); }
+.rrc-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* the result card */
+.rrc-res { display: grid; gap: 14px; padding: 22px; border-radius: var(--r-card); background: var(--s2); border: 1px solid var(--border); min-width: 0; }
+.rrc-kv.main { display: grid; gap: 4px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.rrc-res-n { font: var(--ui-fw-semibold) var(--fs-20)/1.25 var(--font-serif); color: var(--text); }
+.rrc-val { font: var(--ui-fw-bold) var(--fs-32)/1.1 var(--mono); letter-spacing: -.01em; color: var(--text); overflow-wrap: anywhere; }
+.rrc-val.neg { color: var(--loss); }
+.rrc-val.none { color: var(--faint); }
+.rrc-kv.main small { font-size: var(--fs-13); color: var(--muted); }
+.rrc-why { margin: 0; padding: 12px 14px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s1); font-size: var(--fs-14); line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+.rrc-conv { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); }
+.rrc-conv b { color: var(--text); font-weight: var(--ui-fw-semibold); }
+.rrc-sum { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.rrc-sum > div { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--r-ctl); background: var(--s1); border: 1px solid var(--border); min-width: 0; }
+.rrc-sum dt { font-size: var(--fs-12); color: var(--faint); }
+.rrc-sum dd { margin: 0; font: var(--ui-fw-semibold) var(--fs-16) var(--mono); color: var(--text); overflow-wrap: anywhere; }
+.rrc-sum dd.neg { color: var(--loss); }
+.rrc-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--r-ctl); border: 1px solid var(--border); overflow: hidden; }
+.rrc-band-s { display: grid; gap: 1px; padding: 8px 10px; background: var(--s1); text-align: center; }
+.rrc-band-s + .rrc-band-s { border-left: 1px solid var(--border); }
+.rrc-band-s b { font: var(--ui-fw-semibold) var(--fs-13) var(--mono); color: var(--muted); }
+.rrc-band-s small { font-size: var(--fs-12); color: var(--faint); }
+.rrc-band-s.on { background: var(--ui-on-bg); }
+.rrc-band-s.on b, .rrc-band-s.on small { color: var(--ui-on-fg); }
+.rrc-note { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); max-width: 90ch; }
+.rrc-other { margin: 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: var(--fs-14); line-height: 1.55; color: var(--muted); }
+.rrc-other b { font-family: var(--mono); color: var(--text); }
+.rrc-foot { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
+
+/* the tabs under the calculator */
+.rrc-tabs { padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+.rrc-tpane { display: grid; gap: 12px; min-width: 0; }
+.rrc-tw { overflow: auto; max-height: 480px; border-radius: var(--r-ctl); border: 1px solid var(--border); }
+.rrc-t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--fs-14); }
+.rrc-t th { position: sticky; top: 0; z-index: 1; background: var(--s2); text-align: right; padding: 10px 14px; font: var(--ui-fw-semibold) var(--fs-12) var(--font-sans); color: var(--muted); white-space: nowrap; }
+.rrc-t td { padding: 9px 14px; text-align: right; border-top: 1px solid var(--border); font-family: var(--mono); white-space: nowrap; }
+.rrc-t th:first-child, .rrc-t td:first-child { text-align: left; }
+.rrc-t td.neg { color: var(--loss); }
+.rrc-t tfoot th, .rrc-t tfoot td { position: static; border-top: 1px solid var(--border-strong); background: var(--s2); font-weight: var(--ui-fw-semibold); }
+.rrc-t tfoot th { text-align: left; font-size: var(--fs-14); color: var(--text); }
+.rrc-page .rrc-t td:first-child { background: var(--s1); }
+.rrc-page .rrc-t thead th:first-child, .rrc-page .rrc-t tfoot th:first-child { background: var(--s2); z-index: 2; }
+.rrc-about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.rrc-about > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.rrc-about h3 { margin: 6px 0 0; font: var(--ui-fw-semibold) var(--ui-fs-h3)/var(--lh-24) var(--font-serif); color: var(--text); }
+.rrc-about p, .rrc-about li { margin: 0; font-size: var(--fs-14); line-height: 1.6; color: var(--muted); }
+.rrc-about ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.rrc-ex { justify-self: start; }
+.rrc-page .rrc-about p.rrc-formula { padding: 12px 14px; border-radius: var(--r-ctl); background: var(--s2); border: 1px solid var(--border); font: var(--ui-fw-medium) var(--fs-14)/1.6 var(--mono); color: var(--text); overflow-x: auto; }
+.rrc-more { margin: 0; font-size: var(--fs-14); line-height: 1.6; color: var(--muted); }
+
+@media (max-width: 1080px) { .rrc-main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .rrc-grid, .rrc-about { grid-template-columns: minmax(0, 1fr); }
+  .rrc-res { padding: 16px; }
+  .rrc-val { font-size: var(--fs-28); }
+  .rrc-t th, .rrc-t td { padding: 8px 10px; }
+}

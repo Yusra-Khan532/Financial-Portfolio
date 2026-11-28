@@ -58,6 +58,8 @@ const MacroPage = lazy(() => import("./pages/Macro").then((m) => ({ default: m.M
 const FiiDiiPage = lazy(() => import("./pages/FiiDii").then((m) => ({ default: m.FiiDiiPage })));
 const SipCalculator = lazy(() => import("./pages/SipCalculator").then((m) => ({ default: m.SipCalculator })));
 const XirrCalculator = lazy(() => import("./pages/XirrCalculator").then((m) => ({ default: m.XirrCalculator })));   // task #439
+const SharpeRatioCalculator = lazy(() => import("./pages/RiskRatioCalculators").then((m) => ({ default: m.SharpeRatioCalculator })));     // task #474
+const SortinoRatioCalculator = lazy(() => import("./pages/RiskRatioCalculators").then((m) => ({ default: m.SortinoRatioCalculator })));   // task #474
 const StressLabPage = lazy(() => import("./pages/StressLab").then((m) => ({ default: m.StressLabPage })));
 const SuperinvestorsPage = lazy(() => import("./pages/Superinvestors").then((m) => ({ default: m.SuperinvestorsPage })));
 const DiscoveryPage = lazy(() => import("./pages/Discovery").then((m) => ({ default: m.DiscoveryPage })));   // task #241
@@ -169,6 +171,8 @@ export default function App() {
             <Route path="eps-calculator" element={<EpsCalculatorPage />} />
             <Route path="sip-calculator" element={<SipCalculator />} />
             <Route path="xirr-calculator" element={<XirrCalculator />} />
+            <Route path="sharpe-ratio-calculator" element={<SharpeRatioCalculator />} />
+            <Route path="sortino-ratio-calculator" element={<SortinoRatioCalculator />} />
             <Route path="my-investments" element={<MyInvestmentsPage />} />
             <Route path="holdings" element={<HoldingsPage />} />
             <Route path="mf-portfolio" element={<MfPortfolioPage />} />

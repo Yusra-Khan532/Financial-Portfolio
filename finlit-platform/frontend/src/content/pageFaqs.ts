@@ -468,6 +468,76 @@ export const PAGE_FAQS: PageFaq[] = [
   ]
  },
  {
+  "id": "sharpe-ratio-calculator",
+  "title": "Sharpe ratio calculator",
+  "section": "Investment calculators",
+  "routes": [
+   "/sharpe-ratio-calculator"
+  ],
+  "plan": "Free, no sign-in",
+  "items": [
+   {
+    "q": "What does the Sharpe ratio calculator work out?",
+    "a": "The return a series earned above the risk-free rate for each unit of volatility, made yearly: the mean excess return divided by the standard deviation of the excess returns, times the square root of the periods in a year. Higher means more return for the same swing; it is a plain number with no unit."
+   },
+   {
+    "q": "What do I enter?",
+    "a": "Returns in per cent, one per period and oldest first (1.5 means 1.5%), or prices and NAVs, which are turned into simple returns. Then how often they are (monthly, weekly or daily), and the risk-free rate a year, which is turned into a rate for each period before it is taken off."
+   },
+   {
+    "q": "Which risk-free rate should I use?",
+    "a": "A short-term government bill yield in your market for the same period as the returns, such as India's 91-day Treasury bill. FinLit's fund pages use 6% a year. A higher rate lowers the ratio."
+   },
+   {
+    "q": "Why can my answer differ from a fund factsheet?",
+    "a": "The ratio changes with the frequency of the returns, the period, the risk-free rate and whether the standard deviation divides by n − 1 or n. The result card states all of them, so two ratios can be compared only when they match."
+   },
+   {
+    "q": "Why do I see no Sharpe ratio?",
+    "a": "It needs at least two returns that are not all the same. When every return is equal, the standard deviation is zero and the ratio is undefined, not infinite; the result card says why instead of showing a number, as it does for an entry it cannot read."
+   },
+   {
+    "q": "How is the number usually read?",
+    "a": "A common rule of thumb calls a ratio below 1 weak, 1 to 2 decent and above 2 strong. These are conventions, not standards, and a ratio from fewer than about 30 returns is very noisy."
+   }
+  ]
+ },
+ {
+  "id": "sortino-ratio-calculator",
+  "title": "Sortino ratio calculator",
+  "section": "Investment calculators",
+  "routes": [
+   "/sortino-ratio-calculator"
+  ],
+  "plan": "Free, no sign-in",
+  "items": [
+   {
+    "q": "What does the Sortino ratio calculator work out?",
+    "a": "The return a series earned above a minimum acceptable return (MAR) for each unit of downside, made yearly. Only returns below the MAR count as risk, so upward swings are not penalised."
+   },
+   {
+    "q": "How is the downside deviation worked out?",
+    "a": "Each return less the MAR; every shortfall is squared and the periods above the MAR count as zero; the sum is divided by all n periods, the standard, and square-rooted. You can choose to divide by only the periods below the MAR, which gives a larger downside deviation and a lower ratio."
+   },
+   {
+    "q": "What minimum acceptable return (MAR) should I use?",
+    "a": "0, the risk-free rate, or a return you require. A higher MAR raises the downside deviation and lowers the ratio, and a Sortino ratio means little unless its MAR is stated, so the result card states it."
+   },
+   {
+    "q": "Why is the Sortino ratio higher than the Sharpe ratio for the same returns?",
+    "a": "When part of the swing is upward, Sortino does not count it as risk while Sharpe does. The result card shows the Sharpe ratio on the same returns beside it."
+   },
+   {
+    "q": "Why do I see no Sortino ratio?",
+    "a": "It needs at least two returns and at least one below the MAR. With no return below the MAR the downside deviation is zero and the ratio is undefined, not infinite; the result card says why instead of showing a number."
+   },
+   {
+    "q": "Can I use prices or NAVs instead of returns?",
+    "a": "Yes. Choose Prices or NAVs and enter them oldest first, one per line, or paste a date column and a price column from a spreadsheet. They are turned into simple returns: each price divided by the one before, less 1."
+   }
+  ]
+ },
+ {
   "id": "sip-calculator",
   "title": "SIP calculator",
   "section": "Investment calculators",
@@ -486,7 +556,7 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "Can I raise my SIP every year or add a lump sum?",
-    "a": "Yes. Under More options, raise the SIP each year by a percentage or a fixed amount, and add a one-time amount on day one."
+    "a": "Yes. Choose Step-up SIP at the top of the calculator to raise the SIP each year by a percentage or a fixed amount; the box above the calculator says what the Normal SIP and the Step-up SIP each do. Add a one-time amount on day one under More options."
    },
    {
     "q": "What does “In today's money” mean?",
