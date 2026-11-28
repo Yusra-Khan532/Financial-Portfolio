@@ -96,10 +96,32 @@ async def test_the_presentation_frame_says_why_and_links_the_exchange_when_the_f
     import hashlib
     style = re.search(r"<style>(.*?)</style>", r.text).group(1)        # the one inline style is the one the policy's hash allows
     assert f"'sha256-{base64.b64encode(hashlib.sha256(style.encode()).digest()).decode()}'" in csp and "unsafe-inline" not in csp
-    assert "did not give this file to FinLit just now (HTTP 404)" in r.text
+    from html import unescape
+    assert "did not give this file to FinLit just now (the exchange's site says the file is not there)" in unescape(r.text) and "HTTP 404" not in r.text
     assert f'href="{LINK}" target="_blank" rel="noopener noreferrer"' in r.text and "<script" not in r.text
 
 
 def test_the_frame_page_escapes_what_it_shows():
     page = A._not_given_page('https://nsearchives.nseindia.com/x.pdf?a="><script>', "<b>bad</b>")
     assert "<script" not in page and "&lt;b&gt;bad&lt;/b&gt;" in page and "&quot;&gt;&lt;script&gt;" in page
+
+
+def test_the_frame_page_reason_is_finlits_own_words_never_the_fetchers_message():
+    """CodeQL 133: the fetcher's message (a network error's class, a host, a robots.txt path, a status line) stays in the server log only."""
+    from finlit.earnings import transcripts as T
+    cases = {
+        T.Blocked("nsearchives.nseindia.com refused the request (403)"): "the exchange's site turned the request away",
+        T.Blocked("robots.txt disallows /corporate/secret.pdf"): "the exchange's site turned the request away",
+        T.FetchFailed("HTTP 404"): "the exchange's site says the file is not there",
+        T.FetchFailed("HTTP 502"): "the exchange's site answered with an error",
+        T.FetchFailed("not a PDF"): "the exchange's site sent a page instead of the PDF",
+        T.FetchFailed("the file is larger than the cap"): "the file is larger than FinLit opens",
+        T.FetchFailed("network: ConnectTimeout"): "the exchange's site did not answer",
+        T.FetchFailed("host is not an exchange archive"): "the exchange's site did not answer",
+    }
+    for exc, want in cases.items():
+        got = A._plain_reason(exc)
+        assert got == want, (exc, got)
+        page = A._not_given_page("https://nsearchives.nseindia.com/x.pdf", got)
+        for leak in ("ConnectTimeout", "robots.txt", "refused the request", "HTTP 502", "nseindia.com refused", "/corporate/"):
+            assert leak not in page

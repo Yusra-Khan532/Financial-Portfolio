@@ -235,6 +235,23 @@ def _not_given_page(link: str, why: str) -> str:
             f"<a href=\"{escape(link, quote=True)}\" target=\"_blank\" rel=\"noopener noreferrer\">open it from the exchange</a>.</p></body></html>")
 
 
+def _plain_reason(e: Exception) -> str:
+    """FinLit's own words for why the exchange did not give a file. The fetcher's message (a status line, a host, a robots.txt path, a network
+    error's class name) stays in the server log only: the reader sees one of these fixed sentences, never text that came from the exception."""
+    from ..earnings.transcripts import Blocked
+    if isinstance(e, Blocked):
+        return "the exchange's site turned the request away"
+    msg = str(e)
+    if msg == "HTTP 404":
+        return "the exchange's site says the file is not there"
+    if msg.startswith("HTTP "):
+        return "the exchange's site answered with an error"
+    if msg == "not a PDF":
+        return "the exchange's site sent a page instead of the PDF"
+    if "larger than the cap" in msg:
+        return "the file is larger than FinLit opens"
+    return "the exchange's site did not answer"
+
 @router.get("/file")
 async def file(request: Request, link: str = Query(..., max_length=600)):
     from ..earnings.transcripts import DOC_PDF_BYTES, Blocked, FetchFailed, Fetcher
@@ -245,8 +262,8 @@ async def file(request: Request, link: str = Query(..., max_length=600)):
         pdf = await f.pdf(link, DOC_PDF_BYTES)
     except (Blocked, FetchFailed) as e:
         # Shown inside the page's frame, so a short page that says why and links the exchange's own copy (never Cloudflare's 502 page, see AGAIN).
-        log.info("concall file not given for %s: %s", link[-60:], e)
-        return Response(content=_not_given_page(link, str(e)), status_code=AGAIN, media_type="text/html; charset=utf-8", headers={
+        log.info("concall file not given for %r: %r", link[-60:], str(e)[:200])
+        return Response(content=_not_given_page(link, _plain_reason(e)), status_code=AGAIN, media_type="text/html; charset=utf-8", headers={
             **NO_STORE, "Retry-After": RETRY_AFTER, "X-Frame-Options": "SAMEORIGIN", "Content-Security-Policy": FRAME_CSP})
     finally:
         await f.aclose()
@@ -506,7 +523,7 @@ async def summary(request: Request, body: SummaryIn, ctx: Ctx = Depends(secure_c
             pages, _ = await _read_pages(store, {"link": body.link, "title": row["title"], "date": row["filed"]}, row["symbol"],
                                          "Call transcript" if row["kind"] == "transcript" else "Investor presentation")
         except (DamagedFile, ToolError, TimeoutError) as e:
-            log.info("concall summary: file not given for %s: %s", body.link[-60:], e)
+            log.info("concall summary: file not given for %r: %r", body.link[-60:], str(e)[:200])
             raise _again("not_given", "The exchange did not give the file to FinLit just now, so no summary was written and none of your summaries "
                          "was used. Try again in a few minutes.") from None
     if not any(p.strip() for p in pages or []):
