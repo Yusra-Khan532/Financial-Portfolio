@@ -21,7 +21,9 @@ const ZOOM = [
   "components/lab/OptionPulse.tsx",   // Trading Lab > Order Flow > Option Pulse: the OI ladder and the max pain curve
   "components/lab/GlobalCues.tsx",    // Trading Lab > Order Flow > Global cues: a small line per cue
   "components/lab/StockZones.tsx",    // Trading Lab > Order Flow > Stock zones: the candles with their zones and levels
+  "components/lab/StockRadar.tsx",    // Trading Lab > Order Flow > Stock radar: one stock's five facts as a radar (with up to two compared) and the small radars
   "components/lab/TradingJournal.tsx", // Trading Lab > Order Flow > Trading journal: the cumulative P&L curve and the daily P&L calendar
+  "components/lab/OIFlow.tsx",   // Trading Lab > Option Pulse > OI Flow: OI change by strike and the strike-by-time heat map
   // company page
   "charts/MiniBars.tsx", "charts/PriceChart.tsx", "charts/IntradayChart.tsx", "charts/FinChart.tsx", "charts/LineChart.tsx", "charts/RoeLines.tsx", "charts/Waterfall.tsx", "charts/Radar.tsx", "charts/OutlookChart.tsx",
   "stock/Sections.tsx", "stock/Sections2.tsx", "stock/Sections3.tsx", "stock/MoreCharts.tsx", "stock/SegmentMix.tsx", "stock/ProfitReality.tsx", "stock/RevenueCash.tsx",
