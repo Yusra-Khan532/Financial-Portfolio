@@ -19,7 +19,7 @@ import re
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
-from typing import List, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence
 
 MODEL_DIR = Path(os.environ.get("SENTIMENT_MODEL_DIR", "/app/models/sentiment"))
 MAX_TOKENS = 128
@@ -54,9 +54,12 @@ _SPACE = re.compile(r"\s+")
 _FRAME = re.compile(r"^(?:[A-Z][\w &/-]{0,40}:\s*)?.{0,120}?\bhas informed the Exchange (?:about|regarding|that)\s*(?:a |an |the )?", re.I)
 
 
-def text_of(title: Optional[str], summary: Optional[str] = None) -> str:
+def text_of(title: Optional[str], summary: Optional[str] = None, filing: bool = False) -> str:
     """The headline without the exchange's "X has informed the Exchange regarding" frame, plus the start of the summary when it adds something
-    (the tokenizer cuts the rest at 128 tokens)."""
+    (the tokenizer cuts the rest at 128 tokens). Task #469 (v1.1 Section 4, L2): for an exchange filing (`filing`), the subject line is only ever a
+    header to real content, so with no summary there is no text at all ("") and the item is Not scored."""
+    if filing and not _SPACE.sub(" ", summary or "").strip():
+        return ""
     t = _SPACE.sub(" ", (title or "")).strip()
     t = _FRAME.sub("", t).strip(" '\"") or t
     s = _SPACE.sub(" ", (summary or "")).strip()
@@ -114,40 +117,448 @@ def model() -> Optional[Model]:
     return Model(MODEL_DIR)
 
 
+# ------------------------------------------------------------------ routine filings (task #365 re-check, 28 Nov 2026)
+# Filings that carry no news by nature: the model would only ever read their legal wording, so they are not scored and not averaged; the page shows
+# "Routine filing". Kept to a short, explicit list built from the categories and subjects the exchanges really use (seen on the live feed of 15 large
+# companies, 28 Nov 2026). Order wins, credit ratings, results, board outcomes, acquisitions, dividends and appointments are NOT routine.
+_R = lambda p: re.compile(p, re.I)  # noqa: E731
+ROUTINE = (
+    ("esop", _R(r"^esop|^esos|^esps|\ballot\w*\b.{0,120}\b(?:esops?|esos|esps|employee stock|employees? stock|stock options?)\b"
+                r"|\b(?:esops?|esos|esps)\b.{0,60}\ballot|\bgrant of (?:restricted stock units?|rsus?|(?:employee )?stock options)\b")),
+    ("trading window", _R(r"trading window")),
+    ("meet schedule", _R(r"\bschedule of (?:the )?(?:analysts?|investors?|institutional|con\.? ?call|\W)*meet|\bintimation of (?:analysts?|investors?|institutional)[\w /]*meet"
+                         r"|\b(?:interaction|meetings?|meet)s? with (?:the )?(?:institutional |prospective )?(?:investors|analysts)\b.{0,60}\b(?:arranged|organi[sz]ed|hosted|scheduled)\b")),
+    ("reg 74(5) certificate", _R(r"regulation\s*74\s*\(\s*5\s*\)|\breg\.?\s*74\s*\(\s*5\s*\)|certificate under sebi \(depositories and participants\)")),
+    ("loss of share certificate", _R(r"loss of (?:share )?certificates?|duplicate share certificates?|issue of duplicate (?:share )?certificates?")),
+    ("newspaper copy", _R(r"newspaper (?:publication|advertisement|ad)s?|copy of newspaper|publication of newspaper|newspaper cuttings?")),
+    ("compliance certificate", _R(r"compliance certificate|certificate under reg(?:ulation)?\.?\s*(?:7\s*\(\s*3\s*\)|40\s*\(\s*9\s*\))")),
+)
+# Words that keep a filing out of the "meet schedule" kind whatever else it says (an outcome of a meet, a transcript or a recording is not its schedule).
+_NOT_SCHEDULE = _R(r"\boutcome\b|\btranscript|\brecording\b|\bpresentation\b")
+
+
+# Task #469 (v1.1 Section 4A): the list is a configuration table (sentiment_routine, migration 153) owned by the team and reviewed monthly. Each job run
+# reads it (load_routine); ROUTINE above is only the fallback while the table has not been read or cannot be read, so a database fault never stops a job.
+_RULES: Optional[List[tuple]] = None          # (name, pattern, unless) from the table, or None: the built-in list
+ROUTINE_REVIEW_DAYS = 31                     # the team reviews the list monthly; older than this, the job's status says the review is due
+
+
+async def load_routine(store) -> Dict[str, Any]:
+    """Reads the active routine categories from sentiment_routine into the module (used by routine_reason). Never raises: on a fault, or an empty
+    table, the built-in list stays in use and the result says so."""
+    global _RULES
+    try:
+        async with store.pool.acquire() as conn:
+            rows = await conn.fetch("SELECT name, pattern, unless, reviewed_on FROM sentiment_routine WHERE active ORDER BY name")
+        rules = [(r["name"], _R(r["pattern"]), _R(r["unless"]) if r["unless"] else None) for r in rows]
+    except Exception as e:                       # a missing table or a bad pattern: the built-in list, reported
+        _RULES = None
+        return {"source": "built-in", "why": type(e).__name__}
+    if not rules:
+        _RULES = None
+        return {"source": "built-in", "why": "the table has no active category"}
+    _RULES = rules
+    from datetime import date
+    oldest = min(r["reviewed_on"] for r in rows)
+    due = (date.today() - oldest).days > ROUTINE_REVIEW_DAYS
+    return {"source": "table", "categories": len(rules), "reviewedOn": oldest.isoformat(), **({"reviewDue": True} if due else {})}
+
+
+def _rules() -> List[tuple]:
+    if _RULES is not None:
+        return _RULES
+    return [(name, rx, _NOT_SCHEDULE if name == "meet schedule" else None) for name, rx in ROUTINE]
+
+
+def routine_reason(kind: Optional[str], category: Optional[str], title: Optional[str]) -> Optional[str]:
+    """Which routine kind a filing is (the sentiment_routine table, else ROUTINE), or None when it may carry news. Read from its exchange category and
+    its subject only."""
+    cat = _SPACE.sub(" ", category or "").strip().lower()
+    t = _FRAME.sub("", _SPACE.sub(" ", title or "").strip()).lower()
+    for name, rx, unless in _rules():
+        if rx.search(cat) or rx.search(t):
+            if unless is not None and unless.search(t):
+                continue
+            return name
+    return None
+
+
+def is_routine(kind: Optional[str], category: Optional[str], title: Optional[str]) -> bool:
+    return routine_reason(kind, category, title) is not None
+
+
+def scoring_text(title: Optional[str], summary: Optional[str] = None, lead: Optional[str] = None, filing: bool = False) -> str:
+    """What the model reads: the headline and the start of the item's own text: the administrator's summary, else the filing's lead (its words, from the
+    exchange's description or its PDF: finlit/filing_text.py). When the lead is the full text the cut title was taken from, the lead alone. For a filing
+    with neither, nothing (text_of's v1.1 refusal)."""
+    s, ld = (summary or "").strip(), (lead or "").strip()
+    if not s and ld:
+        head = _SPACE.sub(" ", title or "").strip()
+        head = re.sub(r"^[^:]{1,80}:\s+", "", head)
+        if head and _SPACE.sub(" ", ld).lower().startswith(head.lower()[:120]):
+            return text_of(ld)
+    return text_of(title, s or ld, filing=filing)
+
+
+# ------------------------------------------------------------------ v1.1 L0b: the content gate (task #469, 28 Nov 2026)
+# An exchange filing is scored only when we hold its content: the exchange's own description, or text from the first pages of its PDF. A subject line or
+# category label alone ("... has informed the Exchange about Credit Rating") is never content, and content shorter than MIN_CONTENT_CHARS is not
+# enough to call a direction: both are Not scored (state 'empty'), with no score and no chip, and are read again only when new content arrives.
+MIN_CONTENT_CHARS = 80        # decision 9 (docs/SENTIMENT-MODEL.md): about one full sentence; the longest bare subjects seen live are about 60
+PARSER_VERSION = "intake-1"   # the content intake and gate (this section and finlit/filing_text.lead_of): stored beside the model version
+_QUOTES = re.compile(r"^[\s'\"‘’“”.:;-]+|[\s'\"‘’“”.:;-]+$")
+
+
+def _norm_label(s: Optional[str]) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+
+def subject_text(title: Optional[str], category: Optional[str] = None) -> str:
+    """The stored title without the exchange's frame and without a leading "Category: " (the cut-title form), as the words it really carries."""
+    t = _FRAME.sub("", _SPACE.sub(" ", title or "").strip())
+    cat = _SPACE.sub(" ", category or "").strip()
+    if cat and t.lower().startswith(cat.lower() + ":"):
+        t = t[len(cat) + 1:]
+    return _QUOTES.sub("", t)
+
+
+def label_only(text: Optional[str], category: Optional[str] = None) -> bool:
+    """True when the words are only a subject line or a category label: shorter than the minimum, or the category itself."""
+    t = _QUOTES.sub("", _SPACE.sub(" ", text or "").strip())
+    if len(t) < MIN_CONTENT_CHARS:
+        return True
+    n, c = _norm_label(t), _norm_label(category)
+    return bool(c) and (n == c or n in c)
+
+
+def content_of(auto: bool, category: Optional[str], title: Optional[str], summary: Optional[str], lead: Optional[str],
+               lead_src: Optional[str]) -> tuple:
+    """(content_source, content) by v1.1 Section 4A's order: an administrator's own item reads its headline and summary ('text'); a filing reads the
+    exchange's description (a long one kept as the lead, else the stored title when it is the description itself and not a label), then its PDF
+    lead; with neither, ('none', '')."""
+    s = _SPACE.sub(" ", summary or "").strip()
+    if not auto:
+        return "text", s or _SPACE.sub(" ", title or "").strip()
+    if s:
+        return "description", s
+    ld = _SPACE.sub(" ", lead or "").strip()
+    if ld:
+        return ("pdf" if lead_src == "pdf" else "description"), ld
+    d = subject_text(title, category)
+    if not label_only(d, category):
+        return "description", d
+    return "none", ""
+
+
+def gate(auto: bool, category: Optional[str], title: Optional[str], summary: Optional[str], lead: Optional[str], lead_src: Optional[str]) -> Dict[str, Any]:
+    """L0b for one item that is not routine: {"source", "chars", "text"}; "text" is "" when the item is Not scored (the model never sees it)."""
+    src, content = content_of(auto, category, title, summary, lead, lead_src)
+    chars = len(content)
+    if auto and (src == "none" or label_only(content, category)):
+        return {"source": src, "chars": chars, "text": ""}
+    if not auto:
+        text = text_of(title, summary)
+    elif (lead or "").strip() or (summary or "").strip():
+        text = scoring_text(title, summary, lead, filing=True)
+    else:
+        text = text_of(title, content, filing=True)      # the stored title is the description: the subject is its header, never its only words
+    return {"source": src, "chars": chars, "text": text}
+
+
+# ------------------------------------------------------------------ v1.1 L1: the event facts a subject line hides (task #469)
+_NUM = r"(\d[\d,]*(?:\.\d+)?)"
+_MONEY = re.compile(r"(?:rs\.?|inr|₹|usd|us\$|\$)\s*" + _NUM + r"\s*(crores?|cr\.?|lakhs?|lacs?|millions?|mn|billions?|bn)\b", re.I)
+_TO_CRORE = {"cr": 1.0, "crore": 1.0, "lakh": 0.01, "lac": 0.01, "million": 0.1, "mn": 0.1, "billion": 100.0, "bn": 100.0}
+_ORDER_CLASS = re.compile(r"\(\s*(significant|large|major|mega|ultra[- ]mega)\s*\*?\s*\)", re.I)
+_CLIENT = re.compile(r"\b(?:orders?|contracts?|loa|letter of (?:award|intent))\s+(?:worth [^.]{0,40}?\s+)?(?:from|by|with)\s+(?:the\s+)?"
+                     r"([A-Z][\w&.'()-]*(?:\s+(?:of\s+|and\s+|&\s+)?[A-Z][\w&.'()-]*){0,7})")
+_AGENCY = re.compile(r"\b(crisil|icra|care ratings|care edge|careedge|\bcare\b|india ratings|ind-?ra|fitch|moody'?s|s&p|standard & poor'?s|brickwork|"
+                     r"acuit[eé]|infomerics)\b", re.I)
+_AGENCY_NAME = {"crisil": "CRISIL", "icra": "ICRA", "care": "CARE Ratings", "careratings": "CARE Ratings", "careedge": "CARE Ratings",
+                "indiaratings": "India Ratings", "indra": "India Ratings", "fitch": "Fitch", "moodys": "Moody's", "s&p": "S&P",
+                "standard&poors": "S&P", "brickwork": "Brickwork", "acuite": "Acuite", "acuit": "Acuite", "infomerics": "Infomerics"}
+_RATING_ACTION = (("upgrade", re.compile(r"\bupgrad\w*", re.I)), ("downgrade", re.compile(r"\bdowngrad\w*", re.I)),
+                  ("reaffirmation", re.compile(r"\bre-?affirm\w*|\bretain\w*|\bmaintain\w*", re.I)),
+                  ("watch", re.compile(r"\b(?:rating )?watch\b", re.I)), ("assigned", re.compile(r"\bassign\w*", re.I)),
+                  ("withdrawn", re.compile(r"\bwithdr[ae]w\w*", re.I)))
+_OUTLOOK = re.compile(r"\boutlook\b[^.]{0,30}?\b(positive|stable|negative|developing)\b|\b(positive|stable|negative|developing)\s+outlook\b", re.I)
+_ALLOT = re.compile(r"\ballot\w*\s+(?:of\s+)?" + _NUM + r"\s*(?:\([^)]{0,80}\)\s*)?(?:fully paid[- ]up\s+)?(equity shares|shares|securities|warrants|"
+                    r"non-convertible debentures|debentures|ncds|units)", re.I)
+_ALLOT_KIND = (("esop", re.compile(r"\besops?\b|\besos\b|\besps\b|employee stock|stock options?", re.I)),
+               ("preferential", re.compile(r"preferential", re.I)), ("qip", re.compile(r"\bqip\b|qualified institution", re.I)),
+               ("rights", re.compile(r"rights issue", re.I)), ("bonus", re.compile(r"\bbonus\b", re.I)),
+               ("debt", re.compile(r"debentures?|\bncds?\b|commercial paper|bonds?\b", re.I)))
+_PRICE = re.compile(r"(?:at|issue price of|price of)\s+(?:rs\.?|inr|₹)\s*" + _NUM + r"\s*(?:per|each|/-)", re.I)
+_BOARD = (("results approved", re.compile(r"(?:approved|considered and approved|took on record)[^.]{0,80}\b(?:financial )?results\b", re.I)),
+          ("dividend", re.compile(r"\b(?:interim|final|special)?\s*dividend\b", re.I)), ("buyback", re.compile(r"\bbuy-?back\b", re.I)),
+          ("fund raising", re.compile(r"\bfund ?rais|\braise (?:of )?(?:funds|capital)\b|\bissue of (?:securities|shares|ncds|debentures)\b", re.I)),
+          ("bonus", re.compile(r"\bbonus (?:issue|shares)\b", re.I)), ("split", re.compile(r"\b(?:stock )?split\b|sub-?division", re.I)),
+          ("appointment", re.compile(r"\bappoint\w*", re.I)), ("resignation", re.compile(r"\bresign\w*|\bcessation\b", re.I)),
+          ("acquisition", re.compile(r"\bacqui(?:re|red|sition)\b|\bmerger\b|\bamalgamation\b", re.I)))
+_BOARD_CTX = re.compile(r"\bboard\b|\boutcome of\b", re.I)
+
+
+def _crore(num: str, unit: str) -> Optional[float]:
+    try:
+        v = float(num.replace(",", ""))
+    except ValueError:
+        return None
+    u = unit.lower().rstrip(".").rstrip("s")
+    return round(v * _TO_CRORE.get(u, _TO_CRORE.get(u[:2], 1.0)), 2)
+
+
+def event_facts(text: Optional[str], category: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """v1.1 L1: the facts of an order, a rating, an allotment or a board meeting read from the filing's content, as numbers and flags (None when
+    there are none). Facts only, never a judgement: they are stored beside the score (feed_sentiment.facts) and survive when the prose is short."""
+    t = _SPACE.sub(" ", text or "").strip()
+    if not t:
+        return None
+    low = f"{category or ''} {t}".lower()
+    out: Dict[str, Any] = {}
+    if re.search(r"\border|\bcontract|\bletter of (?:award|intent)|\bloa\b", low):
+        m = _MONEY.search(t)
+        if m:
+            out["order_value_cr"] = _crore(m.group(1), m.group(2))
+        c = _ORDER_CLASS.search(t)
+        if c:
+            out["order_class"] = c.group(1).lower()
+        cl = _CLIENT.search(t)
+        if cl:
+            out["order_client"] = cl.group(1).strip(" .,")[:80]
+    if "rating" in low:
+        a = _AGENCY.search(t)
+        if a:
+            out["rating_agency"] = _AGENCY_NAME.get(re.sub(r"[^a-z&]", "", a.group(1).lower()), a.group(1))
+        acts = [name for name, rx in _RATING_ACTION if rx.search(t)]
+        if acts:
+            out["rating_action"] = acts[0] if len(acts) == 1 else acts
+        o = _OUTLOOK.search(t)
+        if o:
+            out["rating_outlook"] = (o.group(1) or o.group(2)).lower()
+    m = _ALLOT.search(t)
+    if m:
+        try:
+            out["allotment_count"] = int(float(m.group(1).replace(",", "")))
+        except ValueError:
+            pass
+        out["allotment_of"] = m.group(2).lower()
+        kinds = [name for name, rx in _ALLOT_KIND if rx.search(low)]
+        if kinds:
+            out["allotment_kind"] = kinds[0]
+        p = _PRICE.search(t)
+        if p:
+            out["allotment_price"] = float(p.group(1).replace(",", ""))
+    if _BOARD_CTX.search(low):
+        decisions = [name for name, rx in _BOARD if rx.search(t)]
+        if decisions:
+            out["board_decisions"] = decisions
+    return out or None
+
+
+def document_block(r: Any) -> Dict[str, Any]:
+    """v1.1 Section 11: one document's block: status ('scored', 'routine', 'not_scored'), content_source, and label, probs ([negative, neutral,
+    positive]) and confidence, which are null unless the status is 'scored'; plus score and band as before (score to two decimals, never -0.00)."""
+    keys = set(r.keys()) if hasattr(r, "keys") else set()      # a set: an asyncpg Record's keys() is a one-pass iterator
+    g = (lambda k: r[k] if k in keys else None)
+    state = g("s_state")
+    status = {"read": "scored", "routine": "routine", "empty": "not_scored"}.get(state or ("read" if g("s_score") is not None else "empty"), "not_scored")
+    blk: Dict[str, Any] = {"status": status, "content_source": g("s_source"), "score": None, "band": None, "label": None, "probs": None, "confidence": None}
+    if status == "routine":
+        blk["band"] = "routine"
+    if status == "scored" and g("s_score") is not None:
+        v = round(float(g("s_score")), 2) + 0.0
+        blk.update(score=v, band=band(v))
+        probs = [g("s_neg"), g("s_neu"), g("s_pos")]
+        if all(p is not None for p in probs):
+            probs = [round(float(p), 2) for p in probs]
+            i = max(range(3), key=lambda k: probs[k])
+            blk.update(label=("negative", "neutral", "positive")[i], probs=probs, confidence=probs[i])
+    facts = g("s_facts")
+    if facts:
+        blk["facts"] = json.loads(facts) if isinstance(facts, str) else facts
+    return blk
+
+
+def aggregate(blocks: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """v1.1 Section 11 aggregation: the mean over Scored documents only, with n_scored and n_total; null when none was scored."""
+    xs = [b["score"] for b in blocks if b.get("status") == "scored" and b.get("score") is not None]
+    mean = round(sum(xs) / len(xs), 2) + 0.0 if xs else None
+    counts: Dict[str, int] = {}
+    for b in blocks:
+        counts[b.get("status") or "not_scored"] = counts.get(b.get("status") or "not_scored", 0) + 1
+    return {"score": mean, "band": band(mean) if mean is not None else None, "n_scored": len(xs), "n_total": len(blocks),
+            "n_routine": counts.get("routine", 0), "n_not_scored": counts.get("not_scored", 0)}
+
+
+TEXT_RULES = "v1.1"    # changes when what is read changes (scoring_text, the gate, the routine list): every item is read again, gradually, by the
+                       # nightly job. Task #469: raised from "lead1" for the v1.1 gate, so the job re-scores the last 730 days under v1.1.
+# The text an item is scored from, as a hash the database computes, so an item whose text changes (its lead arrives) is scored again.
+# $1 the text rules, $2 the model version, $3 the oldest day; the same item list in both queries (written out in full: no SQL is built from parts).
 PENDING_SQL = """
-SELECT f.id, f.title, f.summary FROM feed_items f LEFT JOIN feed_sentiment s ON s.feed_id = f.id
-WHERE f.kind IN ('news', 'result', 'document') AND (s.feed_id IS NULL OR s.model <> $1) AND f.item_date >= $2
-ORDER BY f.item_date DESC, f.id DESC LIMIT $3"""
+SELECT * FROM (
+  SELECT f.id, f.kind, f.category, f.title, f.summary, f.lead, f.lead_src, f.auto, f.item_date, s.feed_id AS sid, s.model AS smodel, s.text_hash AS shash,
+    md5($1::text || chr(31) || coalesce(f.kind, '') || chr(31) || coalesce(f.category, '') || chr(31) || coalesce(f.title, '') || chr(31)
+        || coalesce(f.summary, '') || chr(31) || coalesce(f.lead, '')) AS h
+  FROM feed_items f LEFT JOIN feed_sentiment s ON s.feed_id = f.id
+  WHERE f.kind IN ('news', 'result', 'document') AND f.item_date >= $3) x
+WHERE x.sid IS NULL OR x.smodel <> $2 OR x.shash IS DISTINCT FROM x.h ORDER BY x.item_date DESC, x.id DESC LIMIT $4"""
+LEFT_SQL = """
+SELECT count(*) FROM (
+  SELECT s.feed_id AS sid, s.model AS smodel, s.text_hash AS shash,
+    md5($1::text || chr(31) || coalesce(f.kind, '') || chr(31) || coalesce(f.category, '') || chr(31) || coalesce(f.title, '') || chr(31)
+        || coalesce(f.summary, '') || chr(31) || coalesce(f.lead, '')) AS h
+  FROM feed_items f LEFT JOIN feed_sentiment s ON s.feed_id = f.id
+  WHERE f.kind IN ('news', 'result', 'document') AND f.item_date >= $3) x
+WHERE x.sid IS NULL OR x.smodel <> $2 OR x.shash IS DISTINCT FROM x.h"""
 UPSERT_SQL = """
-INSERT INTO feed_sentiment (feed_id, score, pos, neu, neg, model, scored_at) VALUES ($1, $2, $3, $4, $5, $6, now())
+INSERT INTO feed_sentiment (feed_id, score, pos, neu, neg, model, scored_at, state, text_hash, content_source, content_chars, parser_version, facts)
+VALUES ($1, $2, $3, $4, $5, $6, now(), $7, $8, $9, $10, $11, $12::jsonb)
 ON CONFLICT (feed_id) DO UPDATE SET score = EXCLUDED.score, pos = EXCLUDED.pos, neu = EXCLUDED.neu, neg = EXCLUDED.neg, model = EXCLUDED.model,
-  scored_at = EXCLUDED.scored_at"""
+  scored_at = EXCLUDED.scored_at, state = EXCLUDED.state, text_hash = EXCLUDED.text_hash, content_source = EXCLUDED.content_source,
+  content_chars = EXCLUDED.content_chars, parser_version = EXCLUDED.parser_version, facts = EXCLUDED.facts"""
 LOOKBACK_DAYS = 730
+NEUTRAL_WARN_SHARE = 0.90   # more of a kind than this reading neutral in one run: the job's status carries a warning (the fault of 28 Nov 2026)
+NEUTRAL_WARN_MIN = 50       # only judged on at least this many scored items of the kind
+FILINGS_SQL = "SELECT status, count(*) AS n FROM filing_reads GROUP BY status"
+
+
+def sentiment_json(score: Any, state: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """An item's sentiment as the APIs give it: {"score", "band"}; a routine filing {"score": None, "band": "routine"};
+    None while it is not scored, or when it had no words to read (never a made-up 0)."""
+    if state == "routine":
+        return {"score": None, "band": "routine"}
+    if score is None or state == "empty":
+        return None
+    v = round(float(score), 2) + 0.0          # + 0.0: never "-0.0"
+    return {"score": v, "band": band(v)}
+
+
+def neutral_warning(by_kind: Dict[str, Dict[str, int]]) -> Optional[str]:
+    """The warning for the job's status when more than 90% of a kind read in one run is neutral (at least 50 of that kind), else None."""
+    hot = [f"{k} {round(100 * v['neutral'] / v['read'])}% neutral of {v['read']}" for k, v in sorted(by_kind.items())
+           if v["read"] >= NEUTRAL_WARN_MIN and v["neutral"] / v["read"] > NEUTRAL_WARN_SHARE]
+    if not hot:
+        return None
+    return ("most items read neutral (" + ", ".join(hot) + "): the model may be reading subject lines without the filing's own words; "
+            "check the filing-text job and feed_items.lead")
+
+
+REMEASURE = ("RELIANCE", "TCS", "HDFCBANK", "INFY", "SBIN", "ITC", "LT", "BHARTIARTL", "AXISBANK", "MARUTI", "SUNPHARMA", "TMPV", "WIPRO",
+             "ADANIENT", "NTPC")    # v1.1 Section 9: the 15 companies of the 28 Nov 2026 measure (Tata Motors trades as TMPV since its demerger)
+ZERO_WARN_SHARE = 0.90      # v1.1 Section 9: more than this share of a kind's Scored items at exactly 0.00 in one run: the job's status warns
+COVERAGE_SQL = """
+SELECT s.state, coalesce(s.content_source, 'unknown') AS src, count(*) AS n FROM feed_items f JOIN feed_sentiment s ON s.feed_id = f.id
+WHERE f.auto AND f.item_date >= $1 GROUP BY 1, 2"""
+GATE_SQL = "SELECT count(*) FROM feed_sentiment WHERE score IS NOT NULL AND (content_source = 'none' OR state <> 'read')"
+REMEASURE_SQL = """
+SELECT count(*) AS total, count(*) FILTER (WHERE s.state = 'read') AS scored,
+       count(*) FILTER (WHERE s.score IS NOT NULL AND abs(s.score) < 0.005) AS zero
+FROM feed_items f JOIN feed_sentiment s ON s.feed_id = f.id WHERE f.auto AND f.symbol = ANY($1::text[]) AND f.item_date >= $2"""
+
+
+def zero_warning(by_kind: Dict[str, Dict[str, int]]) -> Optional[str]:
+    """v1.1 Section 9 "Neutral share by kind": the warning when more than 90% of a kind's Scored items in one run sit at exactly 0.00 (at least 50)."""
+    hot = [f"{k} {round(100 * v['zero'] / v['read'])}% at exactly 0.00 of {v['read']}" for k, v in sorted(by_kind.items())
+           if v["read"] >= NEUTRAL_WARN_MIN and v.get("zero", 0) / v["read"] > ZERO_WARN_SHARE]
+    return ("most scored items sit at exactly 0.00 (" + ", ".join(hot) + "): check the content gate and the filing-text job") if hot else None
+
+
+async def measures(store, since) -> Dict[str, Any]:
+    """v1.1 Section 9, reported every run: coverage of filings (Scored, Routine, Not scored, by content source), gate integrity (scored rows with no
+    content: must be zero) and the 15-company re-measure (share of their filings at exactly 0.00). Never raises: a fault is reported, not fatal."""
+    out: Dict[str, Any] = {}
+    try:
+        async with store.pool.acquire() as conn:
+            cov: Dict[str, Dict[str, int]] = {}
+            for r in await conn.fetch(COVERAGE_SQL, since):
+                st = {"read": "scored", "routine": "routine", "empty": "not_scored"}.get(r["state"], r["state"])
+                cov.setdefault(st, {})[r["src"]] = int(r["n"])
+            out["coverage"] = {k: {"n": sum(v.values()), "bySource": dict(sorted(v.items()))} for k, v in sorted(cov.items())}
+            out["gateIntegrity"] = int(await conn.fetchval(GATE_SQL) or 0)
+            rm = await conn.fetchrow(REMEASURE_SQL, list(REMEASURE), since)
+        total = int(rm["total"] or 0)
+        out["remeasure15"] = {"filings": total, "scored": int(rm["scored"] or 0), "atZero": int(rm["zero"] or 0),
+                              "atZeroShare": round(int(rm["zero"] or 0) / total, 3) if total else None, "before": "497 of 514 (97%) on 28 Nov 2026"}
+    except Exception as e:
+        out["measuresError"] = type(e).__name__
+    return out
 
 
 async def score_pending(store, limit: int = 40000, max_minutes: float = 30.0) -> dict:
-    """The nightly job: scores the items not scored yet (or scored by an older model), newest first, in rounds of 512, until none is left, `limit`
-    is reached or `max_minutes` have passed; the next run continues. Database only, no download."""
+    """The nightly job: scores the items not scored yet, scored by an older model, or whose text changed since (a lead arrived), newest first, in rounds
+    of 512, until none is left, `limit` is reached or `max_minutes` have passed; the next run continues. Database only, no download.
+    v1.1 (task #469): every item gets a status first. Routine filings (the sentiment_routine table) are stored as 'routine' with no score; a filing with
+    no content of its own, or content shorter than MIN_CONTENT_CHARS, is Not scored ('empty', no score: the model never reads a bare subject line) and is
+    read again only when new content arrives (its text hash changes). Each row keeps its content source, its length, the parser version and the event
+    facts. The result reports, by kind, how many were read, how many read neutral and how many sit at exactly 0.00, with a warning (status 'partial',
+    never a failure) above 90%, plus coverage, gate integrity and the 15-company re-measure."""
     import time
     from datetime import date, timedelta
 
     m = model()
     if m is None:
         return {"ok": True, "skipped": "no model in this image", "scored": 0}
+    version = f"{m.version}+{TEXT_RULES}"
     start, done = time.monotonic(), 0
     since = date.today() - timedelta(days=LOOKBACK_DAYS)
+    routine_list = await load_routine(store)
+    by_kind: Dict[str, Dict[str, int]] = {}
+    routine = empty = with_text = 0
+    gated: Dict[str, int] = {}
     while done < limit and time.monotonic() - start < max_minutes * 60:
         async with store.pool.acquire() as conn:
-            rows = await conn.fetch(PENDING_SQL, m.version, since, min(512, limit - done))
+            rows = await conn.fetch(PENDING_SQL, TEXT_RULES, version, since, min(512, limit - done))
         if not rows:
             break
-        scores = m.score([text_of(r["title"], r["summary"]) for r in rows])
-        vals = [(r["id"], s.score, s.pos, s.neu, s.neg, m.version) for r, s in zip(rows, scores) if s is not None]
-        empty = [(r["id"], 0.0, 0.0, 1.0, 0.0, m.version) for r, s in zip(rows, scores) if s is None]   # no words to read: neutral, never re-read
+        vals: List[tuple] = []
+        todo = []
+        for r in rows:
+            auto = bool(r["auto"])
+            g = gate(auto, r["category"], r["title"], r["summary"], r["lead"], r["lead_src"])
+            facts = event_facts(f"{subject_text(r['title'], r['category'])}. {g['text'] or ''}", r["category"]) if g["source"] != "none" else None
+            fj = json.dumps(facts) if facts else None
+            if is_routine(r["kind"], r["category"], r["title"]):
+                vals.append((r["id"], None, None, None, None, version, "routine", r["h"], g["source"], g["chars"], PARSER_VERSION, fj))
+                routine += 1
+            elif not g["text"]:                              # v1.1 gate: no content, or too little: Not scored, never shown or averaged as neutral
+                vals.append((r["id"], None, None, None, None, version, "empty", r["h"], g["source"], g["chars"], PARSER_VERSION, fj))
+                empty += 1
+                why = "no content" if g["source"] == "none" else "too short"
+                gated[why] = gated.get(why, 0) + 1
+            else:
+                todo.append((r, g, fj))
+        scores = m.score([g["text"] for _, g, _ in todo]) if todo else []
+        for (r, g, fj), s in zip(todo, scores):
+            if s is None:                                   # no words to read: stored as empty, no score, read again only when its text changes
+                vals.append((r["id"], None, None, None, None, version, "empty", r["h"], g["source"], g["chars"], PARSER_VERSION, fj))
+                empty += 1
+                continue
+            vals.append((r["id"], s.score, s.pos, s.neu, s.neg, version, "read", r["h"], g["source"], g["chars"], PARSER_VERSION, fj))
+            k = by_kind.setdefault(r["kind"], {"read": 0, "neutral": 0, "zero": 0})
+            k["read"] += 1
+            k["neutral"] += int(band(s.score) == "neutral")
+            k["zero"] += int(abs(s.score) < 0.005)
+            with_text += int(bool((r["lead"] or "").strip() or (r["summary"] or "").strip()))
         async with store.pool.acquire() as conn:
-            await conn.executemany(UPSERT_SQL, vals + empty)
+            await conn.executemany(UPSERT_SQL, vals)
         done += len(rows)
     async with store.pool.acquire() as conn:
-        left = await conn.fetchval("SELECT count(*) FROM feed_items f LEFT JOIN feed_sentiment s ON s.feed_id = f.id "
-                                   "WHERE (s.feed_id IS NULL OR s.model <> $1) AND f.item_date >= $2", m.version, since)
-    return {"ok": True, "model": m.version, "scored": done, "left": int(left or 0), "minutes": round((time.monotonic() - start) / 60, 1)}
+        left = await conn.fetchval(LEFT_SQL, TEXT_RULES, version, since)
+        filings = {r["status"]: int(r["n"]) for r in await conn.fetch(FILINGS_SQL)}
+    res: Dict[str, Any] = {
+        "ok": True, "status": "ok", "model": version, "parser": PARSER_VERSION, "scored": done, "left": int(left or 0),
+        "minutes": round((time.monotonic() - start) / 60, 1), "routine": routine, "empty": empty, "notScored": gated, "withText": with_text,
+        "byKind": {k: {**v, "neutralShare": round(v["neutral"] / v["read"], 3) if v["read"] else None,
+                       "zeroShare": round(v["zero"] / v["read"], 3) if v["read"] else None} for k, v in sorted(by_kind.items())},
+        "filings": {"pdfRead": filings.get("ok", 0), "pdfFailed": filings.get("failed", 0), "noText": filings.get("no_text", 0), "tooLarge": filings.get("too_large", 0)},
+        "routineList": routine_list,
+        **(await measures(store, since)),
+    }
+    warns = [w for w in (neutral_warning(by_kind), zero_warning(by_kind)) if w]
+    if res.get("gateIntegrity"):
+        warns.append(f"{res['gateIntegrity']} scored rows have no content of their own (gate integrity must be zero)")
+    if routine_list.get("reviewDue"):
+        warns.append(f"the routine category list was last reviewed on {routine_list['reviewedOn']}: the monthly review is due")
+    if warns:
+        res.update(status="partial", why="; ".join(warns), warnings=warns)
+    return res

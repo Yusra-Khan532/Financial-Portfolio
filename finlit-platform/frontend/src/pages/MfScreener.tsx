@@ -12,7 +12,7 @@ import { SortMenu, Toolbar } from "../components/screener/PageParts";
 import { Icon } from "../lib/icons";
 import { nf, dateIN } from "../lib/format";
 import { loadUi, saveUi, isBool } from "../lib/persist";
-import { DISCLAIMER, compareUrl, useTray } from "../lib/mf";
+import { DISCLAIMER, compareToast, compareUrl, useTray } from "../lib/mf";
 import { useScores } from "../lib/mfScore";
 import { DEMO } from "../lib/demo";
 import { useDocTitle } from "../lib/title";
@@ -21,8 +21,10 @@ import {
   DEFAULTS, PAGE_SIZE, PRESETS, PRESET_GROUPS, chipsFor, isDefault, loadSaved, parseQuery, presetOn, queryToParams, statusSplit, storeSaved, useScreenFacets, useScreenList, type Saved, type SQ,
 } from "../lib/mfScreen";
 import { SORTS } from "../lib/mfScreenDefs";
+import { keyLabel } from "../lib/mfCategories";
 import "../styles/task356.css";   // task #356: the preset rows
-import { FlowBars, RiskReturn } from "../mf/screen/Graphics";
+import { FlowBars, RISK_RETURN_HELP, RiskReturn, flowHelp } from "../mf/screen/Graphics";
+import { Info } from "../components/Info";
 import { Panel } from "../mf/screen/Panel";
 import "../styles/task357.css";   // task #357: hidden filters, the vertical Show filters (its rules start at .mfs-page, so load order does not matter)
 import "../styles/task363.css";   // task #363: the folded Show filters fits its words
@@ -31,7 +33,8 @@ import "../styles/fgx.css";
 import "../styles/mf.css";
 import "../styles/mfscreen.css";
 import "../styles/task354.css";   // task #354: the Hide filters outline
-import "../styles/task373.css";   // task #373: the disclaimer drop-down under the table
+import "../styles/task373.css";
+import "../styles/task458.css";   // task #458: the no-fund state's chips and the empty histograms   // task #373: the disclaimer drop-down under the table
 import "../styles/tools.css";
 import { SIDE, SplitDivider, useSideWidth } from "../components/SplitDivider";
 
@@ -63,7 +66,18 @@ export function MfScreenerPage() {
   const scores = useScores(rows.map((r) => r.code), gold);
   const scoreMap = useMemo(() => new Map((scores.data?.items ?? []).filter((s) => s.code != null).map((s) => [s.code as number, s])), [scores.data]);
   const [names, setNames] = useState<Record<number, string>>({});
-  const pick = (code: number) => { const r = rows.find((x) => x.code === code); if (r) setNames((m) => ({ ...m, [code]: r.name })); if (!toggleTray(code)) toast("You can compare up to 4 funds at a time."); };
+  // task #452: ticking or unticking a fund (or × on its chip) says so in a small message that goes by itself (the app's toast, read out politely)
+  const pick = (code: number) => {
+    // task #452: the plan and option name a fund apart from its siblings (a fund's Direct, Regular, Growth and IDCW rows share one name), in the
+    // message and on its chip in the compare bar
+    const r = rows.find((x) => x.code === code);
+    const kind = r ? [r.plan !== "Unspecified" && r.plan, r.option].filter(Boolean).join(", ") : "";
+    const label = r ? (kind ? `${r.name} (${kind})` : r.name) : names[code];
+    if (r) setNames((m) => ({ ...m, [code]: label ?? r.name }));
+    const had = tray.includes(code);
+    if (!toggleTray(code)) { toast("You can compare up to 4 funds at a time."); return; }
+    toast(compareToast(!had, label, had ? tray.length - 1 : tray.length + 1));
+  };
   const total = list.data?.total ?? 0, pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const title = "Mutual Fund Screener";
   useDocTitle(title, "Screen every Indian mutual fund and ETF by type, category, fund house, plan, size, returns, cost, risk, portfolio and what its category is doing. Free. Information only.");
@@ -73,7 +87,7 @@ export function MfScreenerPage() {
   useEffect(() => { if (text.trim() === q.q) return; const t = window.setTimeout(() => set((s) => ({ ...s, q: text.trim(), page: 1 })), 350); return () => window.clearTimeout(t); }, [text]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setText(q.q); }, [q.q]);
 
-  const subLabel = (k: string) => fac?.subs.find((s) => s.key === k)?.label ?? k.replace(/-/g, " ");
+  const subLabel = (k: string) => fac?.subs.find((s) => s.key === k)?.label ?? keyLabel(k);   // #458: the name, not "fixed term", when no fund of it is left in the result
   const tagLabel = (k: string) => fac?.tags.find((t) => t.tag === k)?.label ?? k;
   const chips = chipsFor(q, subLabel, tagLabel);
   const shown = chips.length;
@@ -166,15 +180,16 @@ export function MfScreenerPage() {
             </div>
             {glance && (
               <div className="mfs-glance" id="mfs-glance">
-                <div><h3>Return against risk</h3><RiskReturn data={fac?.scatter} /></div>
-                <div><h3>Where the money is moving</h3><p className="faint">Net flow of the categories in the result, last six months (AMFI). Industry figures, not just these funds.</p><FlowBars flows={fac?.flows} /></div>
+                {/* task #450: each picture's reading note behind the (i) on its heading */}
+                <div><div className="mfs-gl-hd"><h3>Return against risk</h3>{(fac?.scatter?.points.length ?? 0) >= 3 && <Info g={RISK_RETURN_HELP} />}</div><RiskReturn data={fac?.scatter} /></div>
+                <div><div className="mfs-gl-hd"><h3>Where the money is moving</h3><Info g={flowHelp(fac?.flows)} /></div><p className="faint">Net flow of the categories in the result, last six months (AMFI). Industry figures, not just these funds.</p><FlowBars flows={fac?.flows} /></div>
               </div>)}
           </section>
 
           {list.isError ? <div className="state" role="alert"><h2>Could not load the funds</h2><p>The fund data did not answer. <button className="btn" onClick={() => list.refetch()}>Try again</button></p></div>
             : noMatch ? <div className="mfs-empty" role="status"><h2>No fund passes all these filters</h2>
               <p>{chips.length ? "Remove a filter to widen the result:" : "There are no funds to show."}</p>
-              <div>{chips.slice(0, 8).map((c) => <button key={c.id} type="button" className="fchip" onClick={() => set((s) => c.clear(s))}>{c.label} <span aria-hidden="true">×</span></button>)}</div>
+              <div className="mfs-empty-chips">{chips.slice(0, 8).map((c) => <button key={c.id} type="button" className="fchip" onClick={() => set((s) => c.clear(s))}>{c.label} <span aria-hidden="true">×</span></button>)}</div>
               <button type="button" className="btn" onClick={reset}>Reset all filters</button></div>
               : <ResultTable rows={rows} q={q} onSort={onSort} loading={list.isFetching} score={{ gold, items: scoreMap, loading: scores.isFetching }} pick={{ picked: tray, onPick: pick }} />}
 
@@ -182,7 +197,7 @@ export function MfScreenerPage() {
             <div className="mfs-tray" role="region" aria-label="Funds chosen to compare">
               <b>Compare</b>
               <span className="mfs-tray-l">{tray.map((c) => <span key={c} className="mfs-tray-c">{names[c] ?? rows.find((r) => r.code === c)?.name ?? `Scheme ${c}`}
-                <button type="button" aria-label={`Remove ${names[c] ?? rows.find((r) => r.code === c)?.name ?? `scheme ${c}`} from compare`} onClick={() => toggleTray(c)}>×</button></span>)}</span>
+                <button type="button" aria-label={`Remove ${names[c] ?? rows.find((r) => r.code === c)?.name ?? `scheme ${c}`} from compare`} onClick={() => pick(c)}>×</button></span>)}</span>
               <span className="mfs-tray-b">{tray.length < 2 && <small>Tick one more fund to compare.</small>}
                 <button type="button" className="btn" onClick={clearTray}>Clear</button>
                 <button type="button" className="btn primary" disabled={tray.length < 2} onClick={() => nav(compareUrl(tray))}>Compare {tray.length} fund{tray.length === 1 ? "" : "s"} <Icon name="arrow" /></button></span>

@@ -11,7 +11,7 @@ import { Link } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { CoLogo } from "../components/CoLogo";
 import { Chips, Dd, Ico, OptList, Sw, type Opt } from "../discovery/Toolbar";
-import { FEED_TOPICS, dayLabel, useFeedCounts, useFeedPages, type FeedItem, type FeedTopic } from "../lib/feed";
+import { FEED_TOPICS, dayLabel, headline, isoMinus, shortName, todayIST, useFeedCounts, useFeedPages, type FeedItem, type FeedTopic } from "../lib/feed";
 import { useDocTitle } from "../lib/title";
 import { useWatchlist } from "../lib/watchlist";
 import { usePortfolio } from "../lib/portfolio";
@@ -23,27 +23,10 @@ const KIND = "news,result" as const;
 const PAGE = 60;
 const TL: Record<string, string> = Object.fromEntries(FEED_TOPICS);
 const WIN: Record<string, string> = { 7: "Last 7 days", 30: "Last 30 days" };
-const DAY = 86_400_000;
-/** The Indian market day today, as YYYY-MM-DD. */
-export const todayIST = (now = new Date()) => now.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-export const isoMinus = (iso: string, days: number) => new Date(Date.parse(iso + "T00:00:00Z") - days * DAY).toISOString().slice(0, 10);
+// task #470: the date and headline helpers moved to lib/feed.ts, which the Company timeline shares; re-exported here for the page's tests
+export { headline, isoMinus, shortName, todayIST };
 const nf = (n: number) => n.toLocaleString("en-IN");
 const md = (iso: string, year = true) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: year ? "numeric" : undefined });
-
-/** The headline as the company filed it, without the repeated parts: a leading "Category:" and "X Limited has informed the Exchange about/that". */
-export function headline(e: Pick<FeedItem, "title" | "category">): string {
-  let t = String(e.title || "").trim();
-  if (e.category && t.toLowerCase().startsWith(e.category.toLowerCase() + ":")) t = t.slice(e.category.length + 1).trim();
-  const m = t.match(/^(.{2,120}?)\s+(?:Limited|Ltd\.?|LIMITED)\s+has\s+(?:informed|submitted to)\s+the\s+Exchange\s*(?:,\s*)?(?:regarding|about|that|of)?\s*/i);
-  if (m) t = t.slice(m[0].length);
-  return t ? t.charAt(0).toUpperCase() + t.slice(1) : e.title;
-}
-/** A company name as the row writes it: title case for names filed in capitals, without "Limited". */
-export const shortName = (s: string | null) => {
-  const x = String(s || "");
-  const tc = /[a-z]/.test(x) ? x : x.toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase()).replace(/\b(Of|And|The|For|In|On)\b/g, (w) => w.toLowerCase()).replace(/^./, (c) => c.toUpperCase());
-  return tc.replace(/\s+(Limited|Ltd\.?)$/i, "");
-};
 
 type F = { q: string; topic: FeedTopic | ""; cat: string; win: "7" | "30"; day: string; mine: boolean };
 const START: F = { q: "", topic: "", cat: "", win: "7", day: "", mine: false };
