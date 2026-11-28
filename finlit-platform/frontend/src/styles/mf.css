@@ -548,4 +548,4 @@ h2.mf-h4 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-ser
 :root[data-theme="dark"] .mf-table td.mf-tinted .mf-band { color: var(--muted); }
 
 /* Task #445: the method page's questions show their answers as points, as every Questions box does (components/PageFaqs FaqAnswer). */
-.mfu-faq .pfq-pts { margin-top: 8px; padding-bottom: 4px; } .mfu-faq .pfq-p1 { margin: 8px 0 4px; padding: 0; max-width: none; color: var(--muted); }
+.mfu-faq .pfq-pts { margin-top: 8px; padding-bottom: 4px; } .mfs-method .mfu-faq .pfq-p1 { margin: 8px 0 4px; padding: 0; max-width: none; color: var(--muted); }   /* outranks ".mfs-method .card p" (80ch) */

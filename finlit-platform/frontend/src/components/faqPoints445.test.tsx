@@ -9,6 +9,11 @@ import { MemoryRouter } from "react-router";
 import { PAGE_FAQS } from "../content/pageFaqs";
 import { DISCOVER_FAQ } from "../content/discoverFaqs";
 import { MI_FAQ } from "../pages/MyInvestments";
+import { MF_PORTFOLIO_FAQ } from "../content/mfPortfolioFaqs";
+import { MY_PORTFOLIO_FAQ } from "../content/myPortfolioFaqs";
+import { GLOSSARY_FAQ } from "../content/glossaryFaqs";
+import { ETF_PORTFOLIO_FAQ, setEtfLimit } from "../content/etfPortfolioFaqs";
+import { PRISM_Q } from "../content/reportFaqPlan";
 import { faqPoints, sentencesOf } from "../lib/faqPoints";
 import { FaqAccordion } from "./PageFaqs";
 
@@ -29,15 +34,23 @@ describe("an answer as points (task #445)", () => {
     expect(faqPoints("A full first point here. Gold only.")).toEqual(["A full first point here. Gold only."]);   // a short last one joins the point before
   });
   it("never rewords, adds or drops anything: the points of every answer on the site, joined, are the answer as written", () => {
-    const sets = [...PAGE_FAQS, DISCOVER_FAQ, MI_FAQ];
-    let multi = 0;
-    for (const f of sets) for (const it of f.items) {
+    const sets = [...PAGE_FAQS, DISCOVER_FAQ, MI_FAQ, MF_PORTFOLIO_FAQ, MY_PORTFOLIO_FAQ, GLOSSARY_FAQ, ETF_PORTFOLIO_FAQ, { items: [PRISM_Q] }];
+    // the method page's own questions, read from its source (it keeps them as [question, answer] pairs)
+    const mfs = [...read("pages/MfScoreMethod.tsx").matchAll(/\["([^"]+\?)", "((?:[^"\\]|\\.)+)"\]/g)].map((m) => ({ q: m[1], a: JSON.parse(`"${m[2]}"`) as string }));
+    expect(mfs.length).toBeGreaterThan(2);
+    let multi = 0, all = 0;
+    for (const items of [...sets.map((f) => f.items), mfs]) for (const it of items) {
+      all++;
       const p = faqPoints(it.a);
       expect(p.join(" "), it.q).toBe(it.a.replace(/\s+/g, " ").trim());
       for (const x of p) expect(x, it.q).toMatch(/^[^a-z]/);              // no point starts mid-sentence
       if (p.length > 1) multi++;
     }
+    expect(all).toBeGreaterThan(240);
     expect(multi).toBeGreaterThan(140);                                     // most answers have two or more sentences
+    setEtfLimit(15);                                                        // the ETF answer read with a member's own limit splits the same way
+    expect(faqPoints(ETF_PORTFOLIO_FAQ.items[0].a).at(-1)).toBe("Your plan holds up to 15 ETFs.");
+    setEtfLimit(null);
   });
   it("the accordion shows a list of points for a multi-sentence answer and a plain line for a one-sentence one", () => {
     const faq = { id: "t445", title: "Test", section: "Tools", routes: ["/t"], items: [
@@ -57,9 +70,17 @@ describe("an answer as points (task #445)", () => {
     expect(rule(".pfq-a p")).not.toMatch(/max-width/);
     expect(rule(".pfq-pts")).toMatch(/list-style: disc/);
     expect(rule(".pfq-pts")).not.toMatch(/max-width/);
+    // on a phone the folded card is the only frame: the box inside it keeps no border, background or side gutter of its own
+    const phone = css.match(/@media \(max-width: 860px\) \{ \.pfq-fold\.pfq-card \.pfq-in \{([^}]*)\}/);
+    expect(phone, "phone rule for the box inside the folded card").not.toBeNull();
+    expect(phone![1]).toMatch(/width: auto/);
+    expect(phone![1]).toMatch(/padding: 0 0 16px/);
+    expect(phone![1]).toMatch(/border: 0/);
   });
   it("the two pages with their own Questions lists show points too (the Mutual Fund Score method and the browser extension)", () => {
     expect(read("pages/MfScoreMethod.tsx")).toMatch(/<FaqAnswer text=\{a\} \/>/);
+    // its one-line answer outranks the page's 80ch paragraph cap (".mfs-method .card p"), so it too runs the card's full width
+    expect(read("styles/mf.css")).toMatch(/\.mfs-method \.mfu-faq \.pfq-p1 \{[^}]*max-width: none/);
     const ext = read("pages/BrowserExtension.tsx");
     expect(ext.match(/<details><summary>[^<]+<\/summary><ul className="pfq-pts">/g)).toHaveLength(4);   // the fifth answer is one sentence
   });
