@@ -58,12 +58,15 @@ export const MENU: MenuGroup[] = [
     i("/graphs", "Chart builder", "Combine metrics in side-by-side charts", "bars", { end: true }),
     i("/graphs/advanced", "Correlation charts", "How two measures move together, with tested trend lines", "spark"),
   ] },
-  { id: "calc", title: "Valuation & SIP calculators", line: "Fair value, P/E, DCF, SIP growth and XIRR returns", short: "Calculators", icon: "gauge", items: [
+  { id: "calc", title: "Valuation & SIP calculators", line: "Fair value, P/E, DCF, SIP growth, XIRR, Sharpe and Sortino", short: "Calculators", icon: "gauge", items: [
     i("/eps-calculator", "P/E, EPS & PEG calculator", "Estimate earnings per share and explore P/E and PEG.", "gauge"),
     i("/dcf", "DCF valuation calculator", "Estimate intrinsic value using projected future cash flows.", "rupee", { gold: true }),
     i("/reverse-valuation", "Reverse valuation", "Solve for the growth, margin, exit multiple or return today's price assumes.", "gauge", { gold: true }),
     i("/sip-calculator", "SIP calculator", "Project potential wealth creation through monthly investments.", "spark"),
     i("/xirr-calculator", "XIRR calculator", "The yearly return on SIPs, lump sums and withdrawals made on different dates.", "percent", { newUntil: "2026-12-28" }),   // task #439
+    // task #474: two calculators from the team's method note, free like the SIP calculator
+    i("/sharpe-ratio-calculator", "Sharpe ratio calculator", "Return above the risk-free rate for each unit of volatility, from your returns or prices.", "balance", { newUntil: "2026-12-28" }),
+    i("/sortino-ratio-calculator", "Sortino ratio calculator", "Return above a minimum acceptable return for each unit of downside, counting only the falls.", "shield", { newUntil: "2026-12-28" }),
   ] },
   { id: "markets", title: "Markets & economy", line: "Sectors, FII and DII money, the economy, commodities", short: "Markets", icon: "activity", items: [
     // task #411 (bug 2): Sector Rotation (/sectors/rotation) has its own item, so Sector Pulse is not marked there; its industry pages stay under it
@@ -154,10 +157,12 @@ export const showsTape = (path: string) => TAPE_PAGES.some((it) => isHere(path, 
 
 /** Sibling pages shown as page tabs (ui-tabs) directly under the title: the two sector pages and the three portfolios (the screeners have ScreenerHead). */
 export type Sibling = { to: string; label: string };
-export const SIBLINGS: Record<"sectors" | "portfolios" | "fundCalcs", { label: string; items: Sibling[] }> = {
+export const SIBLINGS: Record<"sectors" | "portfolios" | "fundCalcs" | "riskRatios", { label: string; items: Sibling[] }> = {
   sectors: { label: "Sector pages", items: [{ to: "/sectors", label: "Sector Pulse" }, { to: "/sectors/rotation", label: "Sector Rotation" }] },
   portfolios: { label: "Portfolios", items: [{ to: "/holdings", label: "Equity portfolio" }, { to: "/mf-portfolio", label: "MF portfolio" }, { to: "/etf-portfolio", label: "ETF portfolio" }] },
   fundCalcs: { label: "Mutual fund calculators", items: [{ to: "/sip-calculator", label: "SIP calculator" }, { to: "/xirr-calculator", label: "XIRR calculator" }] },   // task #439
+  // task #474: the two risk-adjusted return calculators as page tabs under the title (the tabs carry the same returns across)
+  riskRatios: { label: "Risk-adjusted return calculators", items: [{ to: "/sharpe-ratio-calculator", label: "Sharpe ratio" }, { to: "/sortino-ratio-calculator", label: "Sortino ratio" }] },
 };
 
 /** A section bar shows only when the page has this many sections or more. */

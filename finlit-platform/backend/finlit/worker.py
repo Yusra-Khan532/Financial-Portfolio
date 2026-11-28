@@ -1263,6 +1263,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_di.add_argument("--max-age-hours", type=float, default=None, help="skip when this ran fine in the last N hours")
     p_lf = sub.add_parser("refresh-lab-flow", help="every 3 minutes in market hours: the Trading Lab's Order Flow snapshot of every F&O stock (one Dhan quote call; lab/flow.py)")
     p_lf.add_argument("--history-seconds", type=float, default=90.0, help="at most this long filling missing previous-session open interest from Dhan's daily history")
+    p_lr = sub.add_parser("refresh-lab-rsi", help="every 15 minutes in market hours: the Trading Lab's RSI heatmap of every F&O stock (5-minute candles from Dhan, daily closes from price_daily; lab/rsi.py)")
+    p_lr.add_argument("--max-minutes", type=float, default=6.0, help="stop starting Dhan calls after this long; stocks not reached keep their stored candles")
     sub.add_parser("refresh-market-mood", help="every 30 minutes in the day: the Trading Lab's Market mood world headlines from Google News, scored by the sentiment model (lab/mood.py)")
     sub.add_parser("refresh-global-cues", help="twice a day: the Trading Lab's Global cues series from FRED's public download (US yields, Fed funds, dollar index, EUR/JPY/CNY, WTI and Brent; lab/global_cues.py)")
     sub.add_parser("refresh-lab-oi-flow", help="every 3 minutes in market hours: the Trading Lab's OI Flow snapshot of each index's nearest-expiry option chain (site-wide chain turns; lab/oiflow.py)")
@@ -1529,6 +1531,21 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                     return 1
                 try:
                     result = await lab_flow.refresh(store, dc, history_seconds=args.history_seconds)
+                except DhanError as e:
+                    result = {"status": "failed", "error": str(e)}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] == "ok" else 1
+        if args.cmd == "refresh-lab-rsi":
+            from .dhan import DhanClient, DhanError
+            from .lab import rsi as lab_rsi
+            from .mf import record_run
+            async with DhanClient(settings, store.redis) as dc:
+                if not dc.configured:
+                    print({"status": "failed", "error": "Dhan is not set up (DHAN_CLIENT_ID empty)"})
+                    return 1
+                try:
+                    result = await lab_rsi.refresh(store, dc, max_minutes=args.max_minutes)
                 except DhanError as e:
                     result = {"status": "failed", "error": str(e)}
             await record_run(store, args.cmd, result)

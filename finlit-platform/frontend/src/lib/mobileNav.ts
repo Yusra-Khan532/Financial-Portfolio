@@ -25,7 +25,7 @@ export const HUBS: Record<Exclude<TabId, "home">, Chip[]> = {
     { to: "/discover", label: "Themes" },
     { to: "/funds", label: "Mutual funds", also: ["/fund-score-screener", "/methodology/mf-score"] },
     { to: "/etfs", label: "ETFs" },
-    { to: "/tools", label: "All tools", also: ["/research", "/stocks", "/timeline", "/prism", "/outlook", "/compare", "/graphs", "/eps-calculator", "/dcf", "/reverse-valuation", "/sip-calculator", "/xirr-calculator", "/premium/report", "/premium"] },
+    { to: "/tools", label: "All tools", also: ["/research", "/stocks", "/timeline", "/prism", "/outlook", "/compare", "/graphs", "/eps-calculator", "/dcf", "/reverse-valuation", "/sip-calculator", "/xirr-calculator", "/sharpe-ratio-calculator", "/sortino-ratio-calculator", "/premium/report", "/premium"] },
   ],
   folio: [
     { to: "/watchlist", label: "Watchlist" },
@@ -114,6 +114,13 @@ export function toolsForPage(path: string): { to: string; label: string; icon: s
     { to: "/sip-calculator", label: "SIP calculator", icon: "spark" },
     { to: "/funds", label: "Mutual funds", icon: "pie" },
     { to: "/mf-portfolio", label: "MF portfolio", icon: "pie" },
+  ].filter((t) => t.to !== path.split(/[?#]/)[0].replace(/\/+$/, ""));
+  // task #474: the two ratio calculators point at each other, then where funds' own ratios are
+  if (under(path, "/sharpe-ratio-calculator") || under(path, "/sortino-ratio-calculator")) return [
+    { to: "/sharpe-ratio-calculator", label: "Sharpe ratio calculator", icon: "balance" },
+    { to: "/sortino-ratio-calculator", label: "Sortino ratio calculator", icon: "shield" },
+    { to: "/funds/compare", label: "Compare funds", icon: "compare" },
+    { to: "/sip-calculator", label: "SIP calculator", icon: "spark" },
   ].filter((t) => t.to !== path.split(/[?#]/)[0].replace(/\/+$/, ""));
   if (under(path, "/sectors")) return [
     { to: "/learn/sector-signals", label: "How to read Sector Pulse", icon: "book" },
