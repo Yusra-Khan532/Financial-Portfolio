@@ -111,3 +111,18 @@ describe("live check 28 Nov: header label, sort arrow and i on one line", () => 
   });
 });
 
+
+describe("founder's signed-in check, 29 Nov", () => {
+  it("the i keeps its circle in a sortable header; the first header cell matches its row; the old 900 px minimum is lifted; the card grid fits its card", async () => {
+    const { readFileSync } = await import("node:fs");
+    const css = readFileSync("src/styles/pulse448.css", "utf8");
+    expect(css).toContain(".sx-sorth .sx-thw > button:not(.sp-i) { all: unset;");                       // the sort-button reset no longer strips the i button
+    expect(css).not.toMatch(/\.sx-sorth > button \{ all: unset;/);
+    expect(css).toContain(".sx-new .sx-sorth .sp-i { text-transform: none;");
+    expect(css).toContain(":root:not([data-theme=\"light\"]) .sx-new .sp-tb > thead > tr > th:first-child");
+    expect(css).toContain(".sx-new .sx-thw { display: inline-flex;");
+    expect(css).toContain(".sx-new table.sx-t { min-width: 0; }");
+    expect(css).toContain("grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.4fr);");
+    expect(css).toContain(".sx-new .sx-ft > tbody > tr.sp-gh > td { white-space: normal; min-width: 0; }");
+  });
+});

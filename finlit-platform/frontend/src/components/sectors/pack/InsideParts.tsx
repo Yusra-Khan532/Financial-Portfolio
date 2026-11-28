@@ -13,7 +13,7 @@ export function TechChip({ t, term }: { t: TechScore | null | undefined; term: "
   if (!t || t.score == null || !Number.isFinite(t.score)) return <>–</>;
   const tone = scoreBand(t.score) as Exclude<TrendTone, "na">, word = ratingWord(t.word, t.score).word, s = fmtScore(t.score);
   const tip = `${term} term technical score ${s} on a scale from minus 100 to plus 100: ${BAND_WORD[tone]}. It describes past prices only.`;
-  return <span className={"sx-tech sx-tech-" + tone} title={tip} role="img" aria-label={`${word} ${s}. ${tip}`}><span aria-hidden="true">{MARK[tone]} </span>{word} {s}</span>;
+  return <span className={"sx-tech sx-tech-" + tone} title={tip} role="img" aria-label={`${word} ${s}. ${tip}`}><span aria-hidden="true">{MARK[tone]} </span><span className="sx-tech-w">{word} </span>{s}</span>;
 }
 
 /** "Rising on both": short-term and long-term scores both +20 or more (the site's own rule). */

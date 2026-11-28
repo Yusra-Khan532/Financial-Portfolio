@@ -20,7 +20,7 @@ import type { Board, IndustryPage } from "../../../lib/sectors";
 import type { SectorHistory, StateKey } from "../../../lib/sectorHistory";
 import { BOX, COLOUR, MEANING, ORDER, meansForYou, risingOf, short } from "../../../lib/pulsePack";
 import { byPeer, forYou, pct, shares, stayLine, timeInState, typicalWeeks, valueOf, yourGroups, yourLead, type HeldShare, type NextRow, type PeerWord, type YourGroup } from "../../../lib/yourSectors";
-import { BoxChip, StateChip, Tip } from "./Common";
+import { BoxChip, StateChip, Tip, Wallet } from "./Common";
 
 // ------------------------------------------------------------------------------------------------ the drawn bell (07 M8: one bell icon everywhere)
 export const BellIcon = () => <svg className="sx-bell" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>;
@@ -111,7 +111,7 @@ export function ForYouCard({ b, h, held, labels, labelOf }: { b: Board; h: Secto
         <thead><tr><th scope="col">{noun === "sector" ? "Sector" : "Industry"}</th><th scope="col">This week</th><th scope="col">Your shares</th>
           <th scope="col" className="r">Of your portfolio<Tip label="About “Of your portfolio”" text={`How much of your portfolio's value sits in this ${noun}. Each share counts as quantity × its last close, so a big holding counts more than a small one.`} /></th></tr></thead>
         <tbody>{f.changed.map((g) => (
-          <tr key={g.row.slug}><td><Link className="sp-ind" to={gl(g.row.slug)}>{short(g.row.name)}</Link></td>
+          <tr key={g.row.slug}><td><Link className="sp-ind" to={gl(g.row.slug)}>{short(g.row.name)}</Link>{"\u2060"}<Wallet /></td>
             <td><StateChip k={g.key} /><small className="sx-was">was {labelOf(g.was!)}</small>
               {g.row.rotation?.corner && g.row.rotation.corner !== "middle" && <small className="sx-was">On Sector Rotation: <b>{BOX[g.row.rotation.corner].word}</b></small>}</td>
             <td><PeerPills syms={g.shares.map((s) => ({ symbol: s.symbol }))} labels={labels} groupName={short(g.row.name)} /></td>
@@ -194,7 +194,7 @@ export function YourShort({ b, h, held, by, labels, labelOf, wlSet }: { b: Board
               <div key={m}>{!one && <p className="sx-yr-mean">{m}</p>}
                 {list.map((g) => { const st = stayLine(timeInState(h, g.row.slug), usual[g.key]), up = risingOf(g.row); return (
                   <div key={g.row.slug} className="sx-yr-row">
-                    <span><Link className="sp-ind" to={gl(g.row.slug)}>{short(g.row.name)}</Link>{st && <small>{st.text}{st.long && <i className="sx-long" role="img" title="Longer than its usual stay" aria-label="longer than its usual stay" />}</small>}</span>
+                    <span><span><Link className="sp-ind" to={gl(g.row.slug)}>{short(g.row.name)}</Link>{"\u2060"}<Wallet /></span>{st && <small>{st.text}{st.long && <i className="sx-long" role="img" title="Longer than its usual stay" aria-label="longer than its usual stay" />}</small>}</span>
                     <span><BoxChip corner={g.row.rotation?.corner} />{g.row.rotation?.rank != null && <small className="sp-rank">rank {g.row.rotation.rank} of {g.row.rotation.ranked}</small>}</span>
                     <span><b>{up ?? "–"} of {g.row.stocks_counted} rising</b>{by === "value" && total > 0 && <small>{pct((g.value / total) * 100)} of your portfolio</small>}</span>
                     <span><PeerPills syms={g.shares.map((s) => ({ symbol: s.symbol, wl: wlSet.has(s.symbol) }))} labels={labels} groupName={short(g.row.name)} /></span>

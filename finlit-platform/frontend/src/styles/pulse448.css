@@ -211,7 +211,7 @@ a.sx-pl:hover { text-decoration: underline; }
 .sx-peerline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; font-size: var(--fs-14); }
 .sx-peernote { flex-basis: 100%; color: var(--sp-ink); }
 .sx-stabs .sx-dot { display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; }
-.sx-yr-hd, .sx-yr-row { display: grid; grid-template-columns: minmax(210px, 1.3fr) minmax(200px, 1fr) minmax(170px, .9fr) minmax(220px, 1.4fr); gap: 12px 24px; align-items: center; }
+.sx-yr-hd, .sx-yr-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1.4fr);   /* founder check 29 Nov: fixed minimums made the row wider than its card at ~1150px and cut the last pill off */ gap: 12px 24px; align-items: center; }
 .sx-yr-hd { margin: 8px 0 8px; padding: 10px 16px; border-radius: var(--r-ctl); background: var(--s2); font: 700 var(--fs-12)/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--sp-mute); }
 .sx-longkey { margin-left: 8px; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .sx-long { display: inline-block; width: 8px; height: 8px; margin-left: 8px; border-radius: 50%; background: var(--gold); vertical-align: middle; }
@@ -340,8 +340,8 @@ a.sx-pl:hover { text-decoration: underline; }
 }
 
 /* 03 §5 Standout stocks: every column sorts; a faint ↕ (40%, 12 px+) becomes ▲ / ▼; one short "Sorted by" line; a "Sort by" select on phones */
-.sx-sorth > button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; }
-.sx-sorth > button:focus-visible { outline: 2px solid var(--focus, var(--gold)); outline-offset: 2px; border-radius: var(--ui-r-mark); }
+.sx-sorth .sx-thw > button:not(.sp-i) { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; }
+.sx-sorth .sx-thw > button:not(.sp-i):focus-visible { outline: 2px solid var(--focus, var(--gold)); outline-offset: 2px; border-radius: var(--ui-r-mark); }
 .sx-arr { font-size: var(--fs-12); opacity: .4; }
 .sx-sorth[aria-sort="ascending"] .sx-arr, .sx-sorth[aria-sort="descending"] .sx-arr { opacity: 1; }
 .sx-so-line { margin: 6px 0 8px; font: 400 var(--fs-14)/1.4 var(--sans); color: var(--text); }
@@ -388,8 +388,9 @@ a.sx-pl:hover { text-decoration: underline; }
   .sx-new .sx-mx .sp-mx-cell::before { content: attr(data-label); display: block; margin-bottom: 4px; color: var(--muted); font: 500 var(--fs-12)/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
 }
 /* 07 M2: an i beside a sort arrow sits 10 px clear of it, both 24 px targets */
-.sx-new .sx-sorth > button + .sp-i { margin-left: 10px; }
-.sx-new .sx-sorth > button { min-height: 24px; }
+.sx-new .sx-thw > button + .sp-i { margin-left: 10px; }
+.sx-new .sx-sorth .sx-thw > button:not(.sp-i) { min-height: 24px; }
+.sx-new .sx-sorth .sp-i { text-transform: none; letter-spacing: 0; }   /* founder check 29 Nov: the i kept its circle and stays a lower-case i inside capital headers */
 @media (max-width: 620px) {
   .sx-new table.sx-incards tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sx-new table.sx-incards.sx-cards1 tbody tr { grid-template-columns: minmax(0, 1fr); }   /* wide state chips: one value per line */
@@ -399,7 +400,7 @@ a.sx-pl:hover { text-decoration: underline; }
 /* 07 M1: every capital-letter label uses the same 0.06em letter spacing */
 .sx-new .sp-tb th, .sx-new .sp-eyebrow, .sx-new .sp-cap, .sx-new .sx-why summary, .sx-new .sx-new-b { letter-spacing: .06em; }
 /* 07 M2: the i beside a sort arrow keeps its full 18 px button (it was squeezed to 4 px) */
-.sx-new .sx-sorth .sp-i { flex: none; display: inline-flex; width: 18px; min-width: 18px; height: 18px; vertical-align: middle; }
+.sx-new .sx-sorth .sp-i { flex: none; vertical-align: middle; }   /* the site's own i (its circle and size); only kept from shrinking */
 @media (max-width: 620px) {
   .sx-new .sp-i, .sx-new .sx-sorth .sp-i { width: 24px; min-width: 24px; height: 24px; }      /* the site's i buttons are 24 px on phones */
   /* 07 B3: Today's squares wrap into rows of about 28 px squares instead of one row of 13 px squares */
@@ -423,6 +424,8 @@ a.sx-pl:hover { text-decoration: underline; }
 .sx-new table.sx-tight > thead > tr > th:not(.sx-nb) { white-space: normal; }
 /* live check 28 Nov: a header's label, sort arrow and i stay together on one line; in a tight table only plain headers wrap, so an i never drops under its label and lifts it */
 .sx-new table.sx-tight > thead > tr > th.sx-sorth, .sx-new table.sx-tight > thead > tr > th:has(> .sp-i) { white-space: nowrap; }
+/* founder check 29 Nov: in a tight table the label itself may take two lines, but its arrow and i stay beside its last line */
+.sx-new table.sx-tight > thead > tr > th.sx-sorth .sx-thw > button:not(.sp-i) { white-space: normal; text-align: inherit; }
 
 /* 07 M2 control sizes: filters and toggles 32 px (40 on phones); buttons and in-step tabs 40 px (44); text buttons a 32 px touch area (44) */
 .sx-new .sx-fl button, .sx-new .sp-fbtn, .sx-new .rp-tg, .sx-new .sx-colset button, .sx-new .sx-whyb { min-height: 32px; }
@@ -433,3 +436,27 @@ a.sx-pl:hover { text-decoration: underline; }
   .sx-new .sx-bar [role="tab"], .sx-new .sx-stepgo button, .sx-new .sx-ab, .sx-new .sx-ma-b { min-height: 44px; }
   .sx-new .sx-tlink, .sx-new .sp-showall, .sx-new .sp-morebtn { min-height: 44px; }
 }
+
+/* founder check 29 Nov (about 1150 px with the side menu open, a box of about 770 px) */
+/* the first header cell and the pinned Alert header take their row's colour (the site's sticky first column used the panel colour, a patch in dark) */
+:root:not([data-theme="light"]) .sx-new .sp-tb > thead > tr > th:first-child, :root:not([data-theme="light"]) .sx-new .sx-ft > thead > tr > th.sx-alh { background: color-mix(in srgb, var(--s2) 70%, var(--s1)); }
+/* a tight full table: a narrower six-month line and names down to 150 px, so Key figures fits a laptop box */
+.sx-new .sx-ft.sx-tight > tbody > tr > td:nth-child(2) svg { width: 110px; height: auto; }
+.sx-new .sx-ft.sx-tight > tbody > tr > td.sx-ftn { min-width: 150px; }
+.sx-new table.sx-incards.sx-tight > tbody > tr > td:first-child { min-width: 150px; }
+/* when a table still scrolls sideways, the pinned Alert column shows its edge, so it reads as pinned, not as covering a column */
+.sx-new .sx-ft.sx-scrolls .sx-alh, .sx-new .sx-ft.sx-scrolls .sx-alc { box-shadow: -8px 0 12px -10px color-mix(in srgb, var(--text) 45%, transparent); border-left: 1px solid var(--border-strong); }
+/* Inside a sector in a 621-900 px box: each technical chip keeps its mark and signed score; the word stays in its title and spoken label */
+.sx-new .sp-scroll { container-type: inline-size; }
+@container (min-width: 621px) and (max-width: 900px) { .sx-new .sx-tech .sx-tech-w { display: none; } }
+
+/* the older sectors.css gives every .sx-t table a fixed 900 px minimum; Sector Pulse's tables size from their content (03 §1) */
+.sx-new table.sx-t { min-width: 0; }
+/* the full table's group rows: the state's meaning wraps, so a long sentence never widens the table (it held Key figures at about 1050 px) */
+.sx-new .sx-ft > tbody > tr.sp-gh > td { white-space: normal; min-width: 0; }
+.sx-new .sx-ft > tbody > tr.sp-gh > td > span { white-space: normal; }
+/* founder check 29 Nov: a header's label (with its arrow) and its i sit in one flex row, so the label wraps and the i always keeps its room in the cell */
+.sx-new .sx-thw { display: inline-flex; align-items: flex-end; max-width: 100%; vertical-align: bottom; }
+.sx-new .sx-thw > button:not(.sp-i) { flex: 0 1 auto; min-width: 0; }
+.sx-new .sx-thw > .sp-i { flex: none; }
+
