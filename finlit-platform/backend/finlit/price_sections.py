@@ -151,6 +151,11 @@ def build(stored: Dict[str, dict], rows: Dict[str, Any], meta: dict) -> Dict[str
     return out
 
 
+# task #394 re-check (29 Nov 2026): the version of the rules a chart is written by. When it changes (here: a chart drawn from the provider's own
+# series is never current, src1), the probe runs the job again at its next window, without waiting for new candles
+RULES = "src1"
+
+
 def is_current(stored: Dict[str, dict], last_candle: str) -> bool:
     """The report's charts already end on its newest candle, written by this job or by a rebuild of today's code (resumable runs skip it)."""
     one = stored.get("price-1M") or {}
@@ -269,8 +274,10 @@ async def has_work(store) -> bool:
     async with store.pool.acquire() as conn:
         recs = {r["key"]: r["at"] for r in await conn.fetch("SELECT key, value->>'at' AS at FROM mf_meta WHERE key = ANY($1::text[])",
                                                              ["run:refresh-candles", "run:refresh-price-sections"])}
+        rules = await conn.fetchval("SELECT value->>'rules' FROM mf_meta WHERE key = 'run:refresh-price-sections'")
     loaded, drawn = recs.get("run:refresh-candles"), recs.get("run:refresh-price-sections")
-    return bool(loaded) and (not drawn or loaded > drawn)
+    # a run under older rules (or none recorded) left charts the new rules would write again
+    return bool(loaded) and (not drawn or loaded > drawn or rules != RULES)
 
 
 async def _reports(store, symbols: Optional[List[str]]) -> List[Tuple[str, str]]:
@@ -310,7 +317,7 @@ async def refresh(store, symbols: Optional[List[str]] = None, chunk: int = CHUNK
         newest = await conn.fetchval("SELECT max(day) FROM daily_candles")
     newest_iso = newest.isoformat() if newest else None
     out = {"companies": len(pairs), "written": 0, "current": 0, "no_candles": 0, "behind": 0, "skipped_adjust": 0, "failed": 0, "left": 0,
-           "newestSession": newest_iso, "adjustSymbols": [], "failedSymbols": []}
+           "newestSession": newest_iso, "rules": RULES, "adjustSymbols": [], "failedSymbols": []}
     by_symbol: Dict[str, List[str]] = {}
     for sym, st in pairs:
         by_symbol.setdefault(sym, []).append(st)
