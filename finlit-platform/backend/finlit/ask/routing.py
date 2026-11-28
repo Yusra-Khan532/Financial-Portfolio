@@ -144,6 +144,10 @@ def off_company(question: str) -> bool:
     if _POINTS_AT.search(q):
         return False
     kinds = classify(q)
+    # founder check 29 Nov: "How was the last quarter's CPI inflation?" is about the economy; "quarter" alone made it look like a company's results.
+    # A question that names no company (the caller checks), does not point at one, and carries an economy word is a field question.
+    if "economy" in kinds and _ECONOMY_WORDS.search(q):
+        return True
     if "financials" in kinds or "company" in kinds:
         return False
     return bool(_FIELDS & set(kinds)) or any(k.startswith("sector:") for k in kinds) or bool(_MARKET_Q.search(q) or _ECONOMY_WORDS.search(q))

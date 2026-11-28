@@ -304,3 +304,19 @@ def test_the_note_ranks_by_the_size_of_the_move_whatever_the_order_kept():
     assert "the 2 biggest are listed one by one, the other 2 on the last line" in out
     assert "- The other 2 (latest prices of " in out and "smaller moves: AAA +1.0%" in out and "price unchanged: CCC" in out
     assert set(figs["companies"]) == {"AAA", "BBB", "SAMBHV", "CCC"}                          # every latest price is kept for the next time
+
+
+def test_the_note_says_when_the_start_dates_differ_and_never_one_period_for_all():
+    # founder check 29 Nov (#349 A): some companies were compared from 11 Nov (an earlier question), others from 20 Nov (the last 7 days), and the
+    # answer called them all "over the last week"
+    def co(s, since):
+        return {"symbol": s, "how": "list", "link": "on your Equity portfolio, no quantity saved", "since": since, "row": None,
+                "before": (100, d(20)), "now": (105, d(1)), "items": []}
+    a, b = datetime.now(timezone.utc) - timedelta(days=17), datetime.now(timezone.utc) - timedelta(days=7)
+    entries, _ = whatsnew.build({"companies": [co("AAA", a), co("BBB", b)]}, [], "gold")
+    out = whatsnew.note(entries, top=2)
+    head = out.split("\n")[1]
+    assert "The start dates differ by company, from " in head and ": each line gives its own." in head
+    assert 'never sum them up as one period such as "over the last week"' in out
+    same, _ = whatsnew.build({"companies": [co("AAA", b), co("BBB", b)]}, [], "gold")
+    assert "start dates differ" not in whatsnew.note(same, top=2).split("\n")[1]

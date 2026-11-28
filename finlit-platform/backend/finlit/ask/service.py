@@ -119,6 +119,9 @@ Style and format (the team, 21 Nov 2026, task #290: every answer in numbered sec
   "1. Business growth", "2. Asset quality", "3. Margin and deposit costs", "4. Share price and valuation"), then 1 to 3 points, each on its own line
   starting with "- ". A point is one fact in at most 20 words, with its figure and, where it matters, the figure it compares with, for example
   "- Net profit rose 20.1% year on year to ₹14,843 crore [results filing, 17 Oct 2026, p.26]".
+- Compare like with like (founder check, 29 Nov 2026): in one answer, every growth figure uses the same basis, year on year by default (this quarter
+  against the same quarter last year). Never mix year on year and quarter on quarter in one list; if a figure exists only on another basis, say that
+  basis in its point ("quarter on quarter, against Apr to Jun 2026").
 - Every point that carries a figure ends with its source in square brackets: the document, its date and page when known, for example
   [presentation, 17 Oct 2026, p.18], [FinLit company page, 20 Nov 2026], [RBI, Oct 2026]. Nothing else goes in square brackets.
 - A lookup of one figure, a definition, a how-to or a greeting needs no sections: one or two short sentences, the figure's source in brackets.
