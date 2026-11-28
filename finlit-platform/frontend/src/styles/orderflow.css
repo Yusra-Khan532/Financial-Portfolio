@@ -659,8 +659,8 @@ a.oflow-tab:hover:not([aria-current]) { background: color-mix(in srgb, var(--gol
 .jr-table th { text-align: left; font-size: var(--fs-12); font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .jr-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .jr-table tr:last-child td { border-bottom: 0; } .jr-table tbody tr:hover { background: color-mix(in srgb, var(--gold) 6%, transparent); }
-.jr-table .n { text-align: right; } .jr-note { display: block; max-width: 220px; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-12); }
-.jr-row-a { display: flex; gap: 6px; justify-content: flex-end; }
+.jr-table .n { text-align: right; } .jr-note { display: block; max-width: 150px; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-12); }
+.jr-row-a { text-align: right; } .jr-row-a .btn + .btn { margin-left: 6px; }   /* a table cell, not a flex box: a taller row (the Reflection button) keeps one bottom line */
 @media (max-width: 1100px) { .jr-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .jr-form { grid-template-columns: repeat(3, minmax(0, 1fr)); } .jr-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .jr-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .jr-tiles dd { font-size: var(--fs-16); }
   .jr-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .jr-form label.wide, .jr-form-a { grid-column: 1 / -1; } }
@@ -672,7 +672,8 @@ a.oflow-tab:hover:not([aria-current]) { background: color-mix(in srgb, var(--gol
 .jr-refl-btn:hover, .jr-refl-btn[aria-expanded="true"] { color: var(--text); border-color: color-mix(in srgb, var(--gold) 55%, var(--border)); }
 .jr-refl-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .jr-table tr.jr-refl-row td { white-space: normal; background: color-mix(in srgb, var(--gold) 5%, var(--s1)); }
-.jr-refl-txt { position: sticky; left: 10px; max-width: min(820px, calc(100vw - 72px)); margin: 0; font-size: var(--fs-13); line-height: 1.5; }
+/* the row's own selector outweighs the site-wide `.card p { max-width: 68ch }`, which would otherwise run the text past the scroll box on a phone */
+.jr-table tr.jr-refl-row p.jr-refl-txt { position: sticky; left: 10px; max-width: min(820px, calc(100vw - 72px)); margin: 0; font-size: var(--fs-13); line-height: 1.5; }
 .jr-pop-refl { display: flex; flex-direction: column; gap: 6px; } .jr-pop-refl b { font-size: var(--fs-12); color: var(--muted); font-weight: 600; }
 .jr-pop-refl p { margin: 0; font-size: var(--fs-13); line-height: 1.45; }
 .jr-refls { margin-top: 18px; }
@@ -683,4 +684,4 @@ a.oflow-tab:hover:not([aria-current]) { background: color-mix(in srgb, var(--gol
 .jr-refls-h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: var(--fs-13); }
 .jr-refls-h span { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
 .jr-refls li p { margin: 6px 0 0; font-size: var(--fs-13); line-height: 1.5; overflow-wrap: anywhere; }
-@media (max-width: 560px) { .jr-refls-h span { margin-left: 0; } .jr-refl-txt { max-width: calc(100vw - 64px); } }
+@media (max-width: 560px) { .jr-refls-h span { margin-left: 0; } .jr-table tr.jr-refl-row p.jr-refl-txt { max-width: calc(100vw - 84px); } }

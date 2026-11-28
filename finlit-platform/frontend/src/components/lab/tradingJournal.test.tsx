@@ -3,6 +3,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TipLayer } from "./FlowTips";
 import { TradingJournal } from "./TradingJournal";
@@ -155,6 +156,16 @@ describe("Trading journal, reflections", () => {
     expect(items[1].textContent).toContain("RELIANCE"); expect(items[1].textContent).toContain("+₹300.00");
     expect(screen.getByRole("heading", { name: "Reflections" }).tagName).toBe("H3");
     expect(latestReflections(J.trades).map((t) => t.id)).toEqual([2, 1]);
+  });
+  it("the opened reflection stays inside the table's scroll box on a phone; the actions cell stays a table cell", () => {
+    // seen in the browser check: the site-wide `.card p { max-width: 68ch }` (specificity 0,2,1) outweighed `.jr-refl-txt`, so on a 390px phone
+    // the text ran 560px wide past the scroll box; and a `display: flex` actions cell broke the row's bottom line once rows grew taller.
+    const css = readFileSync("src/styles/orderflow.css", "utf8");
+    const rule = /\.jr-table tr\.jr-refl-row p\.jr-refl-txt \{[^}]*max-width: min\(820px, calc\(100vw - 72px\)\)/;
+    expect(css).toMatch(rule);
+    expect(css).toMatch(/@media \(max-width: 560px\) \{[^\n]*\.jr-table tr\.jr-refl-row p\.jr-refl-txt \{ max-width: calc\(100vw - 84px\); \}/);
+    expect(css).not.toMatch(/(^|[\s}])\.jr-refl-txt \{/);
+    expect(css).not.toMatch(/\.jr-row-a \{[^}]*display: flex/);
   });
   it("shows no reflections list when no trade is closed", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => json({ ...J, trades: [J.trades[0]] })));

@@ -221,7 +221,7 @@ export function TradingJournal({ today = new Date().toISOString().slice(0, 10) }
               const extra: ReactNode = isOpen ? <tr className="jr-refl-row" id={`jr-refl-${t.id}`}><td colSpan={11}><p className="jr-refl-txt">{r.text}</p></td></tr> : null;
               return <Fragment key={t.id}>
               <tr className={r ? "jr-closed" : undefined} onPointerMove={r ? (e) => tip.show(e, <ReflectionPop t={t} />) : () => tip.hide()}>
-                <td><b>{t.symbol}</b>{t.notes && <small className="muted jr-note">{t.notes}</small>}
+                <td><b>{t.symbol}</b>{t.notes && <small className="muted jr-note" title={t.notes}>{t.notes}</small>}
                   {r && <button type="button" className="jr-refl-btn" aria-expanded={isOpen} aria-controls={`jr-refl-${t.id}`} onClick={() => toggle(t.id)}>Reflection</button>}</td><td>{sideWord(t)}</td>
                 <td className="n">{t.qty.toLocaleString("en-IN")}</td><td className="n">{money(t.entryPrice, false)}</td><td className="n">{t.exitPrice == null ? <span className="muted">open</span> : money(t.exitPrice, false)}</td>
                 <td>{dmy(t.entryAt)} {t.entryAt.slice(11, 16)}</td><td>{t.exitAt ? `${dmy(t.exitAt)} ${t.exitAt.slice(11, 16)}` : "—"}</td>
