@@ -61,7 +61,7 @@ describe("task #407: the markup", () => {
   it("one h1, the pack's sections in order, the disclaimer, and the tour with its poster and label", () => {
     const { container } = render(<GoLiveMarkup tour={TOUR} />);
     expect(container.querySelectorAll("h1")).toHaveLength(1);
-    expect(container.querySelector("h1")!.textContent).toBe("Research deeper.Invest with clarity.");
+    expect(container.querySelector("h1")!.textContent).toBe("Research deeperInvest with clarity");   // 29 Nov pack, change 3: no full stops
     const tops = [...container.querySelectorAll("section")].filter((s) => !s.parentElement!.closest("section")).map((s) => s.id || [...s.classList].pop());
     expect(tops).toEqual(["hh-top", "platform", "scores", "begin", "compare", "lp-cta"]);
     expect([...container.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(expect.arrayContaining(["Six areas. 40 tools. One score underneath.", "Where would you like to begin?", "Start free. Add Prism when you need it."]));

@@ -43,8 +43,8 @@ var PLAY='<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><pa
 function tileH(x){var hl=x[0].charAt(0)==='*',n=hl?x[0].slice(1):x[0];return '<li class="lp-tl"><span class="lp-tl-i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(ICO[x[2]]||ICO.spark)+'"/></svg></span><span class="lp-tl-t"><b>'+esc(n)+'</b>'+(x[1]?'<small>'+esc(x[1]).replace(/\n/g,'<br>')+'</small>':'')+'</span></li>'}
 function exDetail(t){var free=t[2]==='Free';return '<header><h3>'+esc(t[1])+(t[8]?CROWN:'')+'</h3>'+tag(t[2])+'</header><p class="lp-ex-l">'+esc(t[3])+'</p>'+(t[9]?'<ul class="lp-tls">'+t[9].map(tileH).join('')+'</ul>':'<ul>'+t[4].map(function(p){var hl=p.charAt(0)==='*';if(hl)p=p.slice(1);var c=p.indexOf(': ');return '<li>'+CHK+'<span>'+(hl&&c>0?'<b>'+esc(p.slice(0,c))+'</b>'+esc(p.slice(c+1)):esc(p))+'</span></li>'}).join('')+'</ul>')+(t[5]?'<p class="lp-ex-s">'+esc(t[5])+'</p>':'')+'<a class="lp-ex-go" href="'+(free?t[6]:'/plans')+'">'+(free?'Open '+esc(t[1]):'See what '+esc(t[2])+' includes')+' →</a>'}
 function ex(){var h=document.getElementById('lp-ex');if(!h)return;var sm=exSmall(),b=B[EX.a],t=b.tools[EX.t];h.classList.toggle('lp-ex-sm',sm);
- h.querySelector('.lp-ex-a').innerHTML=B.map(function(x,i){return '<button type="button" role="tab" data-area="'+i+'" aria-selected="'+(i===EX.a)+'"><span><b>'+esc(x.name)+'</b>'+(i===EX.a&&!sm?'<small>'+esc(x.line)+'</small>':'')+'</span><i>'+x.tools.length+'</i></button>'}).join('');
- h.querySelector('.lp-ex-t').innerHTML='<p class="lp-ex-k"><span>'+(sm?esc(b.line):esc(b.name)+' · '+b.tools.length+' tools')+'</span>'+'<span class="lp-ex-st">'+'<span>'+CROWN+'FinLit\u2019s own model</span></span>'+'</p>'+b.tools.map(function(x,i){var on=i===EX.t&&(!sm||EX.open);return '<button type="button" data-tool="'+i+'" aria-pressed="'+on+'"'+(sm?' aria-expanded="'+on+'"':'')+'>'+'<span>'+esc(x[1])+(x[7]?' <u class="lp-new">New</u>':'')+(x[8]?CROWN:'')+'</span>'+iBtn(x[1])+'</button>'+(sm&&on?'<div class="lp-ex-di">'+exDetail(x)+'</div>':'')}).join('');
+ h.querySelector('.lp-ex-a').innerHTML=B.map(function(x,i){return '<button type="button" role="tab" data-area="'+i+'" aria-selected="'+(i===EX.a)+'"><span><b>'+esc(x.name)+'</b>'+''+'</span><i>'+x.tools.length+'</i></button>'}).join('');
+ h.querySelector('.lp-ex-t').innerHTML='<p class="lp-ex-k"><span>'+(sm?esc(b.line):esc(b.name)+' · '+b.tools.length+' tools')+'</span>'+'<span class="lp-ex-st">'+'<span>'+CROWN+'FinLit\u2019s own model</span></span>'+'</p>'+(sm?'':'<p class="lp-ex-line">'+esc(b.line)+'</p>')+b.tools.map(function(x,i){var on=i===EX.t&&(!sm||EX.open);return '<button type="button" data-tool="'+i+'" aria-pressed="'+on+'"'+(sm?' aria-expanded="'+on+'"':'')+'>'+'<span>'+esc(x[1])+(x[7]?' <u class="lp-new">New</u>':'')+(x[8]?CROWN:'')+'</span>'+iBtn(x[1])+'</button>'+(sm&&on?'<div class="lp-ex-di">'+exDetail(x)+'</div>':'')}).join('');
  h.querySelector('.lp-ex-d').innerHTML=sm?'':exDetail(t);if(window.recWarmOK)recWarm(b.tools.map(function(x){return x[1]}))}
 ex();
 /* plans: areas down the side, plans across the top; an area opens into its tools, a tool into its parts; add-ons are the last group */
@@ -97,7 +97,7 @@ function cqTable(cols){var wd=innerWidth>=1100,tpl=(wd?'minmax(360px,3fr) ':'min
 /* phone: one plan at a time, picked from a row that stays in view; the same groups underneath */
 function cqPhone(){var k=CS.plan==null?0:CS.plan,p=CQ.P[k],base=k===4?3:0,d=CQ.cnt[k]-CQ.cnt[base];
  var h='<div class="lp-pp" role="tablist" aria-label="Choose a plan to see">'+COLS.map(function(x){return '<button type="button" role="tab" class="lp-pp-b" data-cqp="'+x+'" aria-selected="'+(x===k)+'">'+esc(SHORT[x]||CQ.P[x][0])+'</button>'}).join('')+'</div>';
- h+='<div class="lq-pv'+(CS.hl===k?' lq-pv-hl':'')+'" style="--pc:'+p[2]+'">'+(CS.hl===k?'<em class="lq-fit">Fits you</em>':'')+'<div class="lq-pv-t"><b><i></i>'+esc(p[0])+'</b>'+cqPrice(k,' lq-pr-ph')+'</div><p class="lq-pv-w">'+CQ_WHO[k]+'</p><span class="lq-m" role="img" aria-label="'+CQ.cnt[k]+' of '+CQ.n+' tools"><i style="width:'+Math.round(CQ.cnt[k]/CQ.n*100)+'%"></i></span><p><b>'+CQ.cnt[k]+' of '+CQ.n+' tools.</b> '+CQ_SAY[k].replace('{n}',CQ.cnt[k]).replace('{d}',d)+'</p><a class="btn lg '+(k===0?'hh-go':'hh-ghost')+'" href="/login?mode=signup">'+(k===0?'Create free account':'Tell me when '+esc(p[0])+' opens')+'</a></div><div class="lq-pa">';
+ h+='<div class="lq-pv'+(CS.hl===k?' lq-pv-hl':'')+'" style="--pc:'+p[2]+'">'+(CS.hl===k?'<em class="lq-fit">Fits you</em>':'')+'<div class="lq-pv-t"><b><i></i>'+esc(p[0])+'</b>'+cqPrice(k,' lq-pr-ph')+'</div><p class="lq-pv-w">'+CQ_WHO[k]+'</p><span class="lq-m" role="img" aria-label="'+CQ.cnt[k]+' of '+CQ.n+' tools"><i style="width:'+Math.round(CQ.cnt[k]/CQ.n*100)+'%"></i></span><p><b>'+CQ.cnt[k]+' of '+CQ.n+' tools.</b> '+CQ_SAY[k].replace('{n}',CQ.cnt[k]).replace('{d}',d)+'</p><a class="btn lg '+(k===0?'hh-go':'hh-ghost')+'" href="/login?mode=signup">'+(k===0?'Start free':'Tell me when '+esc(p[0])+' opens')+'</a></div><div class="lq-pa">';
  CQ.G.forEach(function(g){var open=!!CS.open[g.id],n=cqN(g,k),t=g.rows.length;
   h+='<section class="lq-g'+(open?' on':'')+(g.addon?' lq-ao':'')+'"><button type="button" class="lq-pb" data-cqg="'+g.id+'" aria-expanded="'+open+'"><span class="lq-ch">'+CHEV+'</span><span class="lq-pb-n"><b>'+esc(g.name)+'</b>'+(g.addon?'<small>'+(t-n?(t-n)+' you can add to '+esc(p[0]):'All in '+esc(p[0]))+'</small>':'<span class="lq-m" aria-hidden="true"><i style="width:'+Math.round(n/t*100)+'%"></i></span>')+'</span>'+(g.addon?'':'<em><b>'+n+'</b> of '+t+'</em>')+'</button>';
   if(open){h+='<ul class="lq-pl">'+g.rows.map(function(r){var v=r.v[k],dd=!!CS.det[r.n];return '<li class="'+(v==='N'?'no':'')+(dd?' on':'')+'"><button type="button" data-cqd="'+esc(r.n)+'" aria-expanded="'+dd+'"><span class="lq-n"><b>'+esc(r.n)+(r.usp?CROWN:'')+(r.new?'<em class="lq-new">New</em>':'')+'</b></span>'+(v==='N'?(r.ao?cqVal(v,r.ao):'<small>in '+esc(cqLow(r))+'</small>'):cqVal(v))+'</button>'+(dd?'<div class="lq-pd"><p>'+esc(r.line)+'</p>'+(r.subs.length?'<ul>'+r.subs.map(function(s){return '<li class="'+(s.v[k]==='N'?'no':'')+'"><span>'+esc(s.n)+'</span>'+cqVal(s.v[k],s.ao)+'</li>'}).join('')+'</ul>':'')+'</div>':'')+'</li>'}).join('')+'</ul>'+(g.addon?'<p class="lq-aon">If your add-ons would cost more than the next plan, we offer you the plan instead.</p>':'')}
@@ -135,7 +135,7 @@ cq();var cqM=cqMode();
  gos.forEach(function(b){var k=+b.dataset.goplan,p=CQ.P[k],q=p[4],lb=b.querySelector('b');if(!lb||!p)return;
   b.style.setProperty('--pc',p[2]);
   var x=document.createElement('span');x.className='lp-go-x';lb.parentNode.insertBefore(x,lb);x.appendChild(lb);
-  x.insertAdjacentHTML('beforeend','<span class="lp-go-s"><span class="lp-go-q" aria-hidden="true">See the plan that fits</span><span class="lp-go-p"><i></i><span>'+esc(p[0])+'</span>'+(LIVE?(q?'<em>'+inr(q.y/12)+'/month</em>':''):(q?'<em>Price coming soon</em>':'<em>Free</em>'))+'</span></span>');
+  x.insertAdjacentHTML('beforeend','<span class="lp-go-s"><span class="lp-go-q" aria-hidden="true">See the plan that fits</span><span class="lp-go-p"><i></i><span>'+esc(p[0])+'</span>'+(LIVE?(q?'<em>'+inr(q.y/12)+'/month</em>':''):(q?'':'<em>Free</em>'))+'</span></span>');
   function on(){if(!fine.matches)return;clearTimeout(tm);if(!saved){keep=CS.hl;saved=true}if(CS.hl!==k){CS.hl=k;cq()}}
   function off(){clearTimeout(tm);tm=setTimeout(function(){if(saved){saved=false;if(CS.hl!==keep){CS.hl=keep;cq()}}},90)}
   b.addEventListener('mouseenter',on);b.addEventListener('mouseleave',off);
@@ -241,7 +241,7 @@ if(canHover){on(document,'mouseover',function(e){var i=e.target.closest&&e.targe
 /* full window */
 var plat=document.getElementById('platform');if(plat){var warmOnce=function(){window.recWarmOK=true;recWarm(B[EX.a].tools.map(function(x){return x[1]}));plat.removeEventListener('pointerenter',warmOnce);plat.removeEventListener('focusin',warmOnce)};plat.addEventListener('pointerenter',warmOnce);plat.addEventListener('focusin',warmOnce)}
 var dlg=document.createElement('div');dlg.className='lp-rec';dlg.hidden=true;dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-label','Recording from the live site');
-dlg.innerHTML='<div class="lp-rec-b"><header><div><p class="lp-rec-k">On the live site</p><h3></h3><p class="lp-rec-l"></p></div><button type="button" class="lp-rec-x" aria-label="Close">×</button></header><div class="lp-rec-v"></div><button type="button" class="lp-rec-fs" hidden>See it full screen</button><footer><a class="btn hh-go"></a><span></span></footer></div>';
+dlg.innerHTML='<div class="lp-rec-b"><header><div><p class="lp-rec-k">On the live site</p><h3>Short video</h3><p class="lp-rec-l"></p></div><button type="button" class="lp-rec-x" aria-label="Close">×</button></header><div class="lp-rec-v"></div><button type="button" class="lp-rec-fs" hidden>See it full screen</button><footer><a class="btn hh-go" href="/login?mode=signup">Start free →</a><span></span></footer></div>';
 document.body.appendChild(dlg);added.push(dlg);var rv=null,last=null;
 function open(n){var t=tool(n);if(!t)return;popHide();last=document.activeElement;var r=recOf(n),free=t[2]==='Free';
  dlg.querySelector('h3').innerHTML=esc(t[1])+' '+tag(t[2]);dlg.querySelector('.lp-rec-l').textContent=t[3];
@@ -252,7 +252,7 @@ function open(n){var t=tool(n);if(!t)return;popHide();last=document.activeElemen
  fsBtn(); dlg.hidden=false;document.documentElement.classList.add('lp-rec-on');dlg.querySelector('.lp-rec-x').focus();var hv=document.querySelector('#lp-vid video');if(hv)hv.pause()}
 function openTour(){popHide();last=document.activeElement;dlg.querySelector('h3').textContent='FinLit in 40 seconds';dlg.querySelector('.lp-rec-l').textContent='Screener, company report, FinLit Prism, sector pages, Mutual Fund Score and portfolio.';
  var box=dlg.querySelector('.lp-rec-v');box.classList.remove('zoom');box.style.backgroundImage='url("'+G+'tour-poster.jpg")';box.innerHTML='<video src="'+TOUR+'" poster="'+G+'tour-poster.jpg" muted playsinline controls preload="auto" aria-label="A tour of FinLit"></video>';rv=box.querySelector('video');var p=rv.play();if(p&&p.catch)p.catch(function(){});
- dlg.querySelector('footer span').textContent='Screen recording from the live site.';var a=dlg.querySelector('footer a');a.href='/login?mode=signup';a.textContent='Create free account →';fsBtn();dlg.hidden=false;document.documentElement.classList.add('lp-rec-on');dlg.querySelector('.lp-rec-x').focus()}
+ dlg.querySelector('footer span').textContent='Screen recording from the live site.';var a=dlg.querySelector('footer a');a.href='/login?mode=signup';a.textContent='Start free →';fsBtn();dlg.hidden=false;document.documentElement.classList.add('lp-rec-on');dlg.querySelector('.lp-rec-x').focus()}
 function fsBtn(){var f=dlg.querySelector('.lp-rec-fs');if(f)f.hidden=!(rv&&(rv.requestFullscreen||rv.webkitEnterFullscreen))}
 function close(){if(dlg.hidden)return;dlg.hidden=true;if(rv)rv.pause();dlg.querySelector('.lp-rec-v').innerHTML='';document.documentElement.classList.remove('lp-rec-on');if(last&&last.focus)last.focus()}
 on(document,'click',function(e){if(e.target.closest&&e.target.closest('[data-tour]')){e.preventDefault();openTour();return}if(e.target.closest&&e.target.closest('.lp-rec-fs')&&rv){try{var q=rv.requestFullscreen?rv.requestFullscreen():rv.webkitEnterFullscreen();if(q&&q.catch)q.catch(function(){})}catch(err){}return}var i=e.target.closest&&e.target.closest('[data-rec]');if(i){e.preventDefault();e.stopPropagation();open(i.dataset.rec);return}if(!dlg.hidden&&(e.target===dlg||e.target.closest('.lp-rec-x'))){e.stopPropagation();close()}},true);
@@ -288,8 +288,14 @@ function lit(feat,on){var sec=feat.closest('.hpz');var cb=sec.querySelector('[da
  function wire(sec,map){if(!sec)return;var feats=[].slice.call(sec.querySelectorAll('.hpz-feats .hpz-feat'));
   feats.forEach(function(f,i){var tg=map(i);if(!tg)return;f.tabIndex=0;
    function on(x){f.classList.toggle('lit',x);[].concat(tg()).forEach(function(t){if(t)t.classList.toggle('lit',x)})}
-   f.addEventListener('mouseenter',function(){on(true)});f.addEventListener('mouseleave',function(){on(false)});
-   f.addEventListener('focus',function(){on(true)});f.addEventListener('blur',function(){on(false)})})}
+   /* 29 Nov pack, change 7: a click, tap, Enter or Space pins the highlight; another box moves the pin; the pinned box again unpins it */
+   f._on=on;f.setAttribute('aria-pressed','false');
+   f.addEventListener('mouseenter',function(){on(true)});f.addEventListener('mouseleave',function(){if(!f.classList.contains('pin'))on(false)});
+   f.addEventListener('focus',function(){on(true)});f.addEventListener('blur',function(){if(!f.classList.contains('pin'))on(false)});
+   function pin(){var p=!f.classList.contains('pin');feats.forEach(function(o){if(o!==f&&o.classList.contains('pin')){o.classList.remove('pin');o.setAttribute('aria-pressed','false');o._on&&o._on(false)}});
+    f.classList.toggle('pin',p);f.setAttribute('aria-pressed',String(p));on(p)}
+   f.addEventListener('click',pin);
+   f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pin()}})})}
  var pz=document.getElementById('prism');
  wire(pz,function(i){return function(){return i===0?pz.querySelector('.nx-fund'):pz.querySelector('.nx-tech')}});
  var mf=document.getElementById('mf-score'),keys=['performance','risk','cost','quality'];
@@ -308,7 +314,7 @@ var root=document.documentElement,home=fig.parentNode,next=fig.nextSibling,mq=ma
 if(still){v.removeAttribute('autoplay');v.pause()}
 function go(){if(still||fig.hidden||root.classList.contains('lp-rec-on'))return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
 function place(){
- if(mq.matches&&!slow){if(fig.previousElementSibling!==lede){lede.parentNode.insertBefore(fig,lede.nextSibling)}root.classList.add('lp-vph')}
+ if(mq.matches&&!slow){var aft=document.querySelector('.hh-top .cta-row')||lede;if(fig.previousElementSibling!==aft){aft.parentNode.insertBefore(fig,aft.nextSibling)}root.classList.add('lp-vph')}
  else{if(fig.parentNode!==home){home.insertBefore(fig,next)}root.classList.remove('lp-vph')}
  go()}
 place();if(mq.addEventListener)on(mq,'change',place);else if(mq.addListener)mq.addListener(place);
@@ -317,6 +323,32 @@ var ours=false;
 if('IntersectionObserver' in window){track(new IntersectionObserver(function(es){es.forEach(function(e){
  if(e.isIntersecting){if(ours||!v.played.length){ours=false;go()}}
  else if(!v.paused){ours=true;v.pause()}})},{threshold:.3})).observe(v)}
+/* 29 Nov pack, change 5: our own small controls under the picture instead of the browser's */
+var vc=fig.querySelector('.lp-vc'),pb=vc&&vc.querySelector('.lp-vc-p'),fb=vc&&vc.querySelector('.lp-vc-f');
+function sync(){var on=!v.paused;if(pb){pb.setAttribute('aria-label',on?'Pause the tour':'Play the tour');pb.classList.toggle('is-on',on)}fig.classList.toggle('is-paused',!on)}
+['play','playing','pause'].forEach(function(e){v.addEventListener(e,sync)});sync();
+function toggle(){ours=false;if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
+if(pb)pb.addEventListener('click',function(e){e.stopPropagation();toggle()});
+v.addEventListener('click',toggle);
+if(fb)fb.addEventListener('click',function(e){e.stopPropagation();var r=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(!r)return;v.controls=true;try{var x=r.call(v);if(x&&x.catch)x.catch(function(){v.controls=false})}catch(_){v.controls=false}});
+on(document,'fullscreenchange',function(){if(!document.fullscreenElement)v.controls=false});
+v.addEventListener('webkitendfullscreen',function(){v.controls=false});
+})();
+/* 29 Nov pack, change 9: on phones the two technical views (FinLit Prism) and the comparison facts (Mutual Fund Score) fold behind a button */
+(function(){
+ function add(box,sel,label){var nx=document.querySelector(box);if(!nx)return;var part=nx.querySelector(sel);if(!part||nx.querySelector('.nx-more'))return;
+  if(!part.id)part.id=sel.replace('.','')+'-'+box.replace(/[^a-z]/g,'');
+  var b=document.createElement('button');b.type='button';b.className='nx-more';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',part.id);
+  b.innerHTML='<span>'+label+'</span><i aria-hidden="true"></i>';part.parentNode.insertBefore(b,part);nx.classList.add('nx-folded');added.push(b);
+  b.addEventListener('click',function(){var shut=nx.classList.toggle('nx-folded');b.setAttribute('aria-expanded',String(!shut));b.querySelector('span').textContent=shut?label:'Show less'})}
+ add('#prism .nx','.nx-tech','Show the two technical views');
+ add('#mf-score .nx','.nx-facts','Show how it compares with its group');
+})();
+/* 29 Nov pack, change 11: on screens with a mouse, pointing at an area opens it (after a short pause, so passing over does not switch) */
+(function(){var a=document.querySelector('#lp-ex .lp-ex-a');if(!a||!window.matchMedia)return;var fine=matchMedia('(hover:hover) and (pointer:fine)'),tmr=null;
+ a.addEventListener('mouseover',function(e){if(!fine.matches)return;var b=e.target.closest&&e.target.closest('button[data-area]');if(!b||b.getAttribute('aria-selected')==='true')return;
+  clearTimeout(tmr);var i=b.getAttribute('data-area');tmr=setTimeout(function(){var nb=a.querySelector('button[data-area="'+i+'"]');if(nb&&nb.matches(':hover')&&nb.getAttribute('aria-selected')!=='true')nb.click()},140)});
+ a.addEventListener('mouseleave',function(){clearTimeout(tmr)});
 })();
 
 return function cleanup(){
