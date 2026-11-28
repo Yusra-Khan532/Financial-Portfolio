@@ -250,7 +250,7 @@ function Past({ r, phone }: { r: TmResult; phone: boolean }) {
             <div className="tm-card-h"><b>{day(row.date)}</b><span className={`tm-tag o-${row.outcome}`}>{OUTCOME_SHORT[row.outcome]}</span></div>
             <p className="muted">{row.touchAt ? `at ${row.touchAt} · ` : ""}open {px(row.start)} · at {r.plan.flatBy} <b className={row.changePct > 0 ? "gain" : row.changePct < 0 ? "loss" : ""}>{pc(row.changePct)}</b></p>
           </li>))}</ul>
-        : <table className="tm-table">
+        : <table className="tm-table" aria-label="Every past session">
           <thead><tr><th scope="col">Session</th><th scope="col">Open at {r.plan.start}</th><th scope="col">Lower</th><th scope="col">Upper</th><th scope="col">First reached</th><th scope="col">At</th><th scope="col">Change at {r.plan.flatBy}</th></tr></thead>
           <tbody>{rows.map((row) => (
             <tr key={row.date} {...hover(row)}>

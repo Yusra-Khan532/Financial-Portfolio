@@ -262,7 +262,7 @@ class Store:
         return True
 
     async def _candles_5m_hypertable(self, conn) -> None:
-        """The Trading Lab's 5-minute candles (migration 153, lab/candles5m.py) as a hypertable: 7-day chunks, compressed after 7 days (one segment per
+        """The Trading Lab's 5-minute candles (migration 155, lab/candles5m.py) as a hypertable: 7-day chunks, compressed after 7 days (one segment per
         share, newest bar first), chunks older than 100 days dropped by TimescaleDB's retention job. Idempotent. A failure is logged and the table stays
         a plain one: the fill job then deletes rows older than 100 days itself (it checks which it is on every run)."""
         try:

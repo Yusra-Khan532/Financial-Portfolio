@@ -731,6 +731,7 @@ a.oflow-tab:hover:not([aria-current]) { background: color-mix(in srgb, var(--gol
 .tm-table th:first-child, .tm-table td:nth-child(5) { text-align: left; }
 .tm-table thead th { color: var(--muted); font-weight: 600; }
 .tm-table tbody tr:hover { background: color-mix(in srgb, var(--gold) 10%, transparent); }
+.tm .tm-table tbody th { position: static; background: transparent; text-transform: none; letter-spacing: normal; font-size: var(--fs-13); font-weight: 600; color: var(--text); border-bottom: 1px solid var(--border); border-radius: 0; } .tm .tm-table tbody tr:last-child > * { border-bottom: 0; }   /* the date column reads like the other cells, not like the site-wide header cell */
 .tm-tag { display: inline-block; padding: 2px 8px; border-radius: var(--ui-r-pill); color: var(--text); font-size: var(--fs-12); font-weight: 600; }
 .tm-cards { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
 .tm-card { padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-ctl); }

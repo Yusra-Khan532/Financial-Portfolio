@@ -1,6 +1,6 @@
 """Trading Lab, the 5-minute candle store behind the Time Machine (docs/TRADING-LAB.md "Time Machine").
 
-Table candles_5m (migration 153): every NSE F&O share's 5-minute bars of the continuous session (bar starts 09:15 to 15:25 IST), about 100
+Table candles_5m (migration 155): every NSE F&O share's 5-minute bars of the continuous session (bar starts 09:15 to 15:25 IST), about 100
 calendar days. With TimescaleDB it is a hypertable (store._candles_5m_hypertable: 7-day chunks, compressed after 7 days, chunks older than 100
 days dropped by TimescaleDB); on plain PostgreSQL this job deletes rows older than 100 days at the end of every run.
 
