@@ -1,5 +1,5 @@
 // The Mutual Fund Screener's result table. Plain numbers in one ink colour: the screener describes figures, it does not grade them. Task #454 (team,
-// 28 Nov 2026: "colour coding is missing. make proper colour coding", red box on Volatility 3 yrs, Biggest fall, Rank 3 yrs): only those columns carry
+// 28 Nov 2026: "colour coding is missing. make proper colour coding", red box on Volatility 3 yrs, Biggest fall, Rank 3 yrs): only those three columns carry
 // a colour, and only where it describes where the figure sits against its own category; the key printed under the table says so in words.
 // Every dash has a reason in its tooltip. Columns follow the filters: a range set on a measure that has no column yet adds one, so you can see what you filtered by.
 // Task #131: a tick box before each fund to compare up to 4 (the tray of /funds), a Mutual Fund Score column after the fund (Gold, the founder kept the plan;
@@ -26,6 +26,14 @@ export function volTone(rel: number | null | undefined): ToneNote {
   if (rel > 1.1) return { t: "neg", note: `Red: higher volatility than most funds of its category and plan (${nf(rel, 2)}x the category median)` };
   return { t: "", note: `Plain: close to the category median (${nf(rel, 2)}x)` };
 }
+/** Biggest fall against the median fall of the same category and plan (x_fall_rel, depth over median depth): below 0.9x a shallower fall
+ *  than most peers, above 1.1x a deeper one. Plain until the nightly job has worked the figure out. */
+export function fallTone(rel: number | null | undefined): ToneNote {
+  if (rel == null) return { t: "", note: "Plain: no category median to compare with (needs three funds of the same category and plan with a figure)" };
+  if (rel < 0.9) return { t: "pos", note: `Green: a smaller biggest fall than most funds of its category and plan (${nf(rel, 2)}x the category median fall)` };
+  if (rel > 1.1) return { t: "neg", note: `Red: a deeper biggest fall than most funds of its category and plan (${nf(rel, 2)}x the category median fall)` };
+  return { t: "", note: `Plain: close to the category median fall (${nf(rel, 2)}x)` };
+}
 /** Rank in category: the top third green, the bottom third red, the middle plain. Needs at least three funds. */
 export function rankTone(k: { rank: number; of: number } | null | undefined): ToneNote {
   if (!k || k.of < 3) return { t: "", note: "" };
@@ -45,7 +53,7 @@ export const BASE_COLS: Col[] = [
   { id: "ter", label: "Expense", sort: "ter", field: "ter", hint: "Total expense ratio of this plan, percent a year", cell: (r) => (r.ter == null ? "" : terText(r.ter)), why: () => "This plan is not in AMFI's latest expense-ratio file." },
   { id: "aum", label: "Size", sort: "aum", field: "aum", hint: "Fund size (AUM), all plans together", cell: (r) => (r.aum == null ? "" : aumText(r.aum)), why: () => "No fund size from AMFI or the fund house's portfolio file." },
   { id: "vol3", label: "Volatility 3 yrs", sort: "vol", field: "vol3", hint: "How much returns moved from month to month over 3 years, shown as a yearly figure", cell: (r) => (r.x?.risk.vol3 == null ? "" : nf(r.x.risk.vol3, 1) + "%"), why: () => noRisk, tone: (r) => volTone(r.x?.risk.volRel) },
-  { id: "fall", label: "Biggest fall", sort: "fall", field: "fall", hint: "Largest drop between month-end NAVs in the last 36 months", cell: (r) => (r.fall3y == null ? "" : pctText(r.fall3y, 1, false)), why: () => noRisk },   // plain: the data has no category figure for the fall to sit against (COLOUR_KEY says so)
+  { id: "fall", label: "Biggest fall", sort: "fall", field: "fall", hint: "Largest drop between month-end NAVs in the last 36 months", cell: (r) => (r.fall3y == null ? "" : pctText(r.fall3y, 1, false)), why: () => noRisk, tone: (r) => fallTone(r.x?.risk.fallRel) },
   { id: "rank3", label: "Rank 3 yrs", sort: "rank3y", hint: "Rank of the 3-year return among funds of the same category and plan (1 = highest)", cell: (r) => (r.x?.rank["3y"] ? `${r.x.rank["3y"]!.rank} of ${r.x.rank["3y"]!.of}` : ""), why: () => "Needs at least three funds of the same category and plan with a 3-year return.", tone: (r) => rankTone(r.x?.rank["3y"]) },
 ];
 const BASE_FIELDS = new Set(BASE_COLS.map((c) => c.field).filter(Boolean) as string[]);
@@ -64,7 +72,7 @@ export function columnsFor(q: SQ): Col[] {
 export type ScoreProps = { gold: boolean; items: Map<number, ScoreItem>; loading: boolean };
 export type PickProps = { picked: number[]; onPick: (code: number) => void };
 const NO_SCORE = "This plan has no Mutual Fund Score yet (funds younger than a year and some categories are not scored; an IDCW option shows its same-plan Growth option's score when there is one).";
-export const COLOUR_KEY = "Colours describe where a figure sits against its category and plan: Volatility 3 yrs green below 0.9x and red above 1.1x the category median; Rank 3 yrs green in the top third and red in the bottom third by 3-year return. Biggest fall is plain: there is no category figure to compare it with. They are not a rating or a recommendation.";
+export const COLOUR_KEY = "Colours describe where a figure sits against its category and plan: Volatility 3 yrs and Biggest fall green below 0.9x and red above 1.1x the category median; Rank 3 yrs green in the top third and red in the bottom third by 3-year return. They are not a rating or a recommendation.";
 const RET_IDS = new Set(["r1y", "r3y", "r5y"]);
 
 /** Task #281: an IDCW row's empty return shows its same-plan Growth option's figure, labelled as that option's (before payouts), never as its own. */

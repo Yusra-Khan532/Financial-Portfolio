@@ -32,7 +32,7 @@ COLS: Tuple[str, ...] = (
     "x_ex1y", "x_ex3y", "x_ex5y", "x_rk1", "x_rn1", "x_rk3", "x_rn3", "x_rk5", "x_rn5", "x_consist", "x_n_months",
     "x_ter_rel", "x_ter_gap", "x_fee_share", "x_exit_pct", "x_exit_days", "x_exit_state",
     "x_vol1", "x_vol3", "x_worst_loss", "x_worst12_loss", "x_neg_share", "x_below_high", "x_down_cap", "x_sharpe", "x_worst_less",
-    "x_up_month", "x_down_dev", "x_vol_rel", "x_cy1", "x_cy2", "x_cy3",
+    "x_up_month", "x_down_dev", "x_vol_rel", "x_fall_rel", "x_cy1", "x_cy2", "x_cy3",
     "x_port_asof", "x_eq_pct", "x_debt_pct", "x_cash_pct", "x_other_pct", "x_n_hold", "x_top10", "x_max_hold", "x_top_sector", "x_top_sector_pct", "x_sectors",
     "x_cf_month", "x_cf_flow", "x_cf_streak", "x_cf_aum_mom", "x_cf_aum_yoy", "x_cf_folio_mom", "x_cf_share",
 )
@@ -199,6 +199,9 @@ def build_rows(schemes: Sequence[dict], monthly: Dict[int, Tuple[Sequence[date],
         med12 = calc.median(w12) if len(w12) >= PEER_MIN else None
         v3 = [fig[m["code"]]["vol3"] for m in members if m["code"] in fig and fig[m["code"]].get("vol3") is not None]
         medv = calc.median(v3) if len(v3) >= PEER_MIN else None
+        # task #454: the 3-year biggest fall (mf_schemes.mdd3y_m, 0 or negative) as a depth against the median depth of the same category and plan
+        d3 = [-m["mdd3y_m"] for m in members if m.get("mdd3y_m") is not None]
+        medd = calc.median(d3) if len(d3) >= PEER_MIN else None
         own = [rets36[m["code"]] for m in members if m["code"] in rets36]
         pm = calc.peer_median_months(own) if len(own) >= PEER_MIN else {}
         for m in members:
@@ -207,6 +210,8 @@ def build_rows(schemes: Sequence[dict], monthly: Dict[int, Tuple[Sequence[date],
                 gfig[c]["worst_less"] = fig[c]["worst12"] < med12
             if medv and medv > 0 and c in fig and fig[c].get("vol3") is not None:
                 gfig[c]["vol_rel"] = fig[c]["vol3"] / medv
+            if medd and medd > 0 and m.get("mdd3y_m") is not None:
+                gfig[c]["fall_rel"] = -m["mdd3y_m"] / medd
             if c in rets36 and pm:
                 gfig[c]["down_cap"] = calc.down_capture(rets36[c], pm)
                 gfig[c]["consist"] = calc.consistency(rets36[c], pm)
@@ -275,7 +280,7 @@ def build_rows(schemes: Sequence[dict], monthly: Dict[int, Tuple[Sequence[date],
             "x_exit_pct": r2(ex_pct), "x_exit_days": ex_days, "x_exit_state": ex_state,
             "x_vol1": r2(f.get("vol1")), "x_vol3": r2(f.get("vol3")), "x_worst_loss": r2(f.get("worst")), "x_worst12_loss": r2(f.get("worst12")), "x_neg_share": r2(f.get("neg")),
             "x_below_high": r2(f.get("below")), "x_down_cap": r2(g.get("down_cap")), "x_sharpe": r2(f.get("sharpe")), "x_worst_less": g.get("worst_less"),
-            "x_up_month": r2(f.get("up")), "x_down_dev": r2(f.get("down_dev")), "x_vol_rel": r2(g.get("vol_rel")),
+            "x_up_month": r2(f.get("up")), "x_down_dev": r2(f.get("down_dev")), "x_vol_rel": r2(g.get("vol_rel")), "x_fall_rel": r2(g.get("fall_rel")),
             "x_cy1": r2(f.get("cy1")), "x_cy2": r2(f.get("cy2")), "x_cy3": r2(f.get("cy3")),
             "x_port_asof": pf["asof"] if pf else None, "x_eq_pct": r2(pf["eq"]) if pf else None, "x_debt_pct": r2(pf["debt"]) if pf else None, "x_cash_pct": r2(pf["cash"]) if pf else None,
             "x_other_pct": r2(pf["other"]) if pf else None, "x_n_hold": pf["n"] if pf else None, "x_top10": r2(pf["top10"]) if pf else None, "x_max_hold": r2(pf["max"]) if pf else None,
@@ -297,7 +302,7 @@ def build_rows(schemes: Sequence[dict], monthly: Dict[int, Tuple[Sequence[date],
 
 # ====================================================================================== database parts
 
-SCHEME_SQL = """SELECT code, name, amc, category, plan, option_class, family, isin, isin_reinvest, nav, nav_date, prev_nav, active, r1y, r3y, r5y, ter, aum_lakh, scheme_type
+SCHEME_SQL = """SELECT code, name, amc, category, plan, option_class, family, isin, isin_reinvest, nav, nav_date, prev_nav, active, r1y, r3y, r5y, ter, aum_lakh, scheme_type, mdd3y_m
                 FROM mf_schemes"""
 
 

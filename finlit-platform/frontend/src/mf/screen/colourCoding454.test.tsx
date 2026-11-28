@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { COLOUR_KEY, ResultTable, rankTone, volTone } from "./Results";
+import { COLOUR_KEY, ResultTable, fallTone, rankTone, volTone } from "./Results";
 import { DEFAULTS, type ScreenRow } from "../../lib/mfScreen";
 
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
@@ -31,10 +31,17 @@ describe("task #454: the screener's colour rule", () => {
     expect(at("Volatility 3 yrs").querySelector(".mfs-t-pos")!.getAttribute("title")).toMatch(/lower volatility than most funds of its category and plan \(0\.80x/);
     expect(at("Rank 3 yrs").querySelector(".mfs-t-pos")!.textContent).toBe("3 of 33");
   });
-  it("biggest fall stays plain: there is no category figure to set it against, so every row is not painted red (review fix)", () => {
-    const at = cells(row({}));
-    expect(at("Biggest fall").textContent).toBe("−10.1%");
-    expect(at("Biggest fall").querySelector("[class^='mfs-t-']")).toBeNull();
+  it("biggest fall is coloured against its category's median fall (x_fall_rel), not painted red on every row", () => {
+    const deep = cells(row({}, { risk: { vol3: 10.1, volRel: 0.8, fallRel: 1.4 } }));
+    expect(deep("Biggest fall").textContent).toBe("−10.1%");
+    expect(deep("Biggest fall").querySelector(".mfs-t-neg")!.getAttribute("title")).toMatch(/deeper biggest fall than most funds of its category and plan \(1\.40x/);
+    cleanup();
+    const shallow = cells(row({}, { risk: { vol3: 10.1, volRel: 0.8, fallRel: 0.5 } }));
+    expect(shallow("Biggest fall").querySelector(".mfs-t-pos")).not.toBeNull();
+    cleanup();
+    const before = cells(row({}));   // the nightly job has not worked the figure out yet: plain, never red by default
+    expect(before("Biggest fall").querySelector(".mfs-t-pos, .mfs-t-neg")).toBeNull();
+    expect(before("Biggest fall").querySelector(".mfs-t-plain")!.getAttribute("title")).toMatch(/no category median to compare with/);
   });
   it("returns, expense and size stay plain: only the boxed columns carry a colour (review fix: returns were out of scope)", () => {
     const at = cells(row({}));
@@ -53,6 +60,7 @@ describe("task #454: the screener's colour rule", () => {
     expect([volTone(0.89).t, volTone(0.9).t, volTone(1.1).t, volTone(1.11).t, volTone(null).t]).toEqual(["pos", "", "", "neg", ""]);
     expect([rankTone({ rank: 11, of: 33 }).t, rankTone({ rank: 12, of: 33 }).t, rankTone({ rank: 22, of: 33 }).t, rankTone({ rank: 23, of: 33 }).t]).toEqual(["pos", "", "", "neg"]);
     expect(rankTone({ rank: 1, of: 2 }).t).toBe("");
+    expect([fallTone(0.89).t, fallTone(0.9).t, fallTone(1.1).t, fallTone(1.11).t, fallTone(null).t, fallTone(undefined).t]).toEqual(["pos", "", "", "neg", "", ""]);
   });
   it("the rule is printed under the table, outside the sideways-scrolling box, in describing words only", () => {
     cells(row({}));
@@ -61,7 +69,8 @@ describe("task #454: the screener's colour rule", () => {
     expect(key.closest(".mfs-table")).toBeNull();
     expect(key.closest(".mfs-tw")).toBeNull();   // HScroll's foot: outside the sideways-scrolling box (.tw.mfs-tw), so it never scrolls away
     expect(COLOUR_KEY).toMatch(/not a rating or a recommendation/);
-    expect(COLOUR_KEY).toMatch(/Biggest fall is plain/);
+    expect(COLOUR_KEY).toMatch(/Volatility 3 yrs and Biggest fall green below 0\.9x and red above 1\.1x the category median/);
+    expect(COLOUR_KEY).not.toMatch(/Biggest fall is plain/);
     expect(COLOUR_KEY).not.toMatch(/\b(buy|sell|hold|avoid|best|target)\b/i);
   });
   it("uses the site's gain and loss colours, scoped to the screener table", () => {

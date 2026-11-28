@@ -119,7 +119,7 @@ export type ExtraFigs = {
   age: number | null; launch: string | null; ckey: string | null; tags: string[]; isEtf: boolean; r1m: number | null; r6m: number | null;
   ex: Record<"1y" | "3y" | "5y", number | null>; rank: Record<"1y" | "3y" | "5y", { rank: number; of: number } | null>; aumRank: { rank: number; of: number } | null; aumShare: number | null; naChg: number | null;
   houseAum: number | null; terRel: number | null; terGap: number | null; feeShare: number | null; exit: { state: string | null; pct: number | null; days: number | null };
-  risk: { vol1: number | null; vol3: number | null; worstMonth: number | null; worstYear: number | null; negShare: number | null; belowHigh: number | null; downCapture: number | null; sharpe: number | null; consistency: number | null; upMonth?: number | null; downDev?: number | null; volRel?: number | null };
+  risk: { vol1: number | null; vol3: number | null; worstMonth: number | null; worstYear: number | null; negShare: number | null; belowHigh: number | null; downCapture: number | null; sharpe: number | null; consistency: number | null; upMonth?: number | null; downDev?: number | null; volRel?: number | null; fallRel?: number | null };
   /** Calendar-year returns: "1" is the year before the screener's run year, "2" and "3" the years before that. */
   calYears?: { "1": number | null; "2": number | null; "3": number | null };
   portfolio: { asOf: string; equity: number | null; debt: number | null; cash: number | null; other: number | null; holdings: number | null; top10: number | null; largest: number | null; sector: string | null; sectorPct: number | null } | null;
