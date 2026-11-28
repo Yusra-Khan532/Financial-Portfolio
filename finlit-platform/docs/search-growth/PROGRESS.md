@@ -72,6 +72,7 @@
 - [ ] Tool page template (definition, formula, worked example, FAQ, WebApplication)
 - [ ] /dcf-calculator (301 from /dcf) upgraded
 - [ ] SIP upgraded; CAGR; XIRR; lumpsum; SWP; PE/PEG; reverse DCF; WACC; Graham; dividend yield; ROE/ROCE; EMI; retirement; goal SIP
+  - XIRR (task #439, 28 Nov 2026): `/xirr-calculator` is live with the calculator, a two-sentence definition, the formula, a worked example (Excel's own), limits and common mistakes ("About XIRR" tab), an 8-question FAQ, its own head in `backend/finlit/seo.py` `PUBLIC` (in the sitemap) and a line in `public/llms.txt`. Still open for this item: the `WebApplication` JSON-LD, which waits for the shared tool page template above.
 - [ ] Per-company DCF link: legal OK from founder? ____
 ## Phase 3 trust
 - [ ] About / Team / Editorial / Corrections / Sources / Contact + Organization sameAs (needs founder's facts)

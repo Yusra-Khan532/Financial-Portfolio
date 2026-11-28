@@ -3,6 +3,7 @@
 // an equity capital-gains estimate, a fund's real past return as the assumption, and a link that reopens the same plan.
 // All arithmetic lives in lib/sip.ts (pure and tested); this page only collects inputs and draws. Information only, not advice.
 import { PageHeader } from "../components/PageHeader";
+import { PageTabs } from "../components/PageTabs";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
@@ -258,7 +259,9 @@ export function SipCalculator() {
   return (
     <div className="sip-page">
       <PageHeader wrap plan="free" title="SIP calculator" art="calculator" links={["/mf-portfolio", "/funds", "/eps-calculator"]}
-        description="What a monthly investment could grow to, year by year, with goals, delay and tax." />
+        description="What a monthly investment could grow to, year by year, with goals, delay and tax.">
+        <PageTabs set="fundCalcs" className="fc-sibs" />{/* task #439: the two mutual fund calculators as page tabs under the title */}
+      </PageHeader>
 
       <div className="wrap sip-wrap">
         <section className="sip-card sip-main" aria-label="Calculator">
