@@ -1,0 +1,13 @@
+/* Task #446 (team, 28 Nov 2026: "doesnt look like a infromation box please correct this. like by seeing i dont know i need to click it to see about
+   frequently visited funds"). The lone round (i) after the "Corporate Bonds" name read as one more chip. The heading now has a labelled info button
+   beside it, "(i) What are these?", in the look of the page's other info buttons ("(i) Learn more" in the header): a pill with the icon and words, so
+   it says what it opens before it is pressed. It opens the same box as before. Scoped to .mf-freq-head. */
+.mf-list .mf-freq-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-bottom: 10px; }
+.mf-list .mf-freq-head .mf-freq-k { margin-right: 0; }
+.mf-list .mf-freq-about { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px 0 9px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill);
+  background: var(--s1); color: var(--text); font: 600 var(--fs-12)/1 var(--sans); letter-spacing: 0; text-transform: none; cursor: pointer; white-space: nowrap; }
+.mf-list .mf-freq-about svg { width: 15px; height: 15px; flex: none; color: var(--gain); }
+.mf-list .mf-freq-about:hover { border-color: var(--gold); }
+.mf-list .mf-freq-about[aria-expanded="true"] { border-color: var(--gold); background: var(--s2); }
+.mf-list .mf-freq-about:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 760px) { .mf-list .mf-freq-about { min-height: 36px; } }
