@@ -18,6 +18,7 @@ import { InsideSector, PriceVsResults, WhatNext } from "../components/sectors/pa
 import { MoodWeeks, SectorMap } from "../components/sectors/pack/PulseMap";
 import { useAuth } from "../lib/auth";
 import { usePortfolio } from "../lib/portfolio";
+import { sharesBody } from "../lib/myInvest";
 import { failureText, useSectorBoard } from "../lib/sectors";
 import { useSectorHistory } from "../lib/sectorHistory";
 import { useIndustryMap } from "../lib/sectorExtra";
@@ -56,17 +57,19 @@ export function SectorPulsePage() {
   const q = useSectorBoard(show, ready), hq = useSectorHistory(show, ready), mq = useIndustryMap(show, ready);
   const { user } = useAuth();
   const held = usePortfolio().holdings;
-  const symbols = useMemo(() => [...new Set(held.filter((x) => x.owned !== false).map((x) => x.symbol.toUpperCase()))], [held]);   // task #448 (06): shares the member holds
+  // task #448 (06): shares the member holds (owned not false), less any sold in full; the Gold check of 29 Nov 2026: each quantity exactly as /my-investments
+  // reads it (lib/myInvest sharesBody): what is left of its buys; none for a name added without a quantity (kept as 1 share, not owned; never valued as 1 share)
+  const book = useMemo(() => sharesBody(held).shares, [held]);
+  const symbols = useMemo(() => { const left = new Set(book.map((x) => x.symbol)); return [...new Set(held.filter((x) => x.owned !== false).map((x) => x.symbol.toUpperCase()))].filter((s) => left.has(s)); }, [held, book]);
   const key = [...symbols].sort().join(",");
   const mem = useQuery<{ groups: Record<string, { slug: string }> }, ApiError>({ queryKey: ["sectors", "membership", key, show], queryFn: () => apiGet(`/api/sectors/membership?symbols=${encodeURIComponent(key)}` + showQuery(show, false)), enabled: symbols.length > 0, staleTime: 3_600_000, retry: false });
   const mine = useMemo(() => new Set(Object.values(mem.data?.groups ?? {}).map((g) => g.slug)), [mem.data]);
   // task #448 (06): each held share once, with its quantity across lots, its last close (quantity × last close is its value) and its group (none: no NSE sector)
   const quotes = useSearchQuotes(symbols.length > 0);
   const heldShares: HeldShare[] = useMemo(() => {
-    const qm = quoteMap(quotes.data), qty = new Map<string, number>();
-    for (const x of held) if (x.owned !== false && x.side !== "sell") qty.set(x.symbol.toUpperCase(), (qty.get(x.symbol.toUpperCase()) ?? 0) + (x.qty || 0));
+    const qm = quoteMap(quotes.data), qty = new Map(book.map((x) => [x.symbol, x.qty ?? 0]));
     return symbols.map((sym) => ({ symbol: sym, qty: qty.get(sym) ?? 0, price: qm.get(sym)?.price ?? null, slug: mem.data?.groups[sym]?.slug ?? null }));
-  }, [symbols, held, quotes.data, mem.data]);
+  }, [symbols, book, quotes.data, mem.data]);
   const peerLabels = usePeerLabels([...mine]);
   const b = q.data, h = hq.data;
   const tax = useTaxonomyIndex();

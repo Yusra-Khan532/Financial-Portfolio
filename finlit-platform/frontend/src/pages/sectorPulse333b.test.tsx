@@ -15,7 +15,7 @@ vi.mock("../lib/sectors", async (orig) => ({ ...(await orig<typeof import("../li
 vi.mock("../lib/sectorHistory", async (orig) => ({ ...(await orig<typeof import("../lib/sectorHistory")>()), useSectorHistory: () => ({ data: history }) }));
 vi.mock("../lib/sectorExtra", async (orig) => ({ ...(await orig<typeof import("../lib/sectorExtra")>()), useIndustryMap: () => ({ data: undefined }) }));
 vi.mock("../lib/auth", () => ({ useAuth: () => ({ user: { id: "u" } }) }));
-vi.mock("../lib/portfolio", () => ({ usePortfolio: () => ({ holdings: st.holdings }) }));
+vi.mock("../lib/portfolio", async (orig) => ({ ...(await orig<typeof import("../lib/portfolio")>()), usePortfolio: () => ({ holdings: st.holdings }) }));
 vi.mock("../lib/watchlist", () => ({ useWatchlist: () => ({ lists: [{ id: "main", name: "My watchlist", symbols: st.watch }], meta: {} }) }));
 vi.mock("../lib/prefs", async (orig) => ({ ...(await orig<typeof import("../lib/prefs")>()), usePrefs: () => st.prefs, prefs: { set: (p: unknown) => { st.set(p); Object.assign(st.prefs, p); } } }));
 const GROUP: Record<string, { slug: string; name: string }> = {
