@@ -85,7 +85,59 @@ def parse(body: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             if price and lakh is not None:
                 demand.append({"price": price, "lakhShares": round(lakh, 3)})
     meta = body.get("metaInfo") or {}
-    return {"total": round(total, 2), "categories": cats, "demand": demand, "symbol": meta.get("symbol"), "listingDate": meta.get("listingDate")}
+    return {"total": round(total, 2), "categories": cats, "demand": demand, "symbol": meta.get("symbol"), "listingDate": meta.get("listingDate"), "source": "NSE"}
+
+
+# ------------------------------------------------------------------------------------------------ InvestorGain, when NSE does not answer
+# 28 Nov 2026: NSE's Akamai refuses the AWS server and FinLit's Cloudflare relay for its API, so the book stopped arriving (Crystal Crop Protection and
+# Mahanadi Coalfields listed without one). InvestorGain, already the source of every IPO record here, publishes the times subscribed by category on its
+# subscription page as structured data (schema.org "variableMeasured": "QIB Subscription", "NII Subscription", ...). That is read in the same shape as
+# NSE's book, with InvestorGain named as its source and no bids or price-wise demand (it publishes neither).
+IG_NAMES = {"qib subscription": "qib", "nii subscription": "nii", "bnii subscription": "bnii", "snii subscription": "snii", "rii subscription": "retail",
+            "retail subscription": "retail", "employee subscription": "employee", "emp subscription": "employee", "shareholder subscription": "shareholder",
+            "policyholder subscription": "policyholder", "others subscription": "other", "other subscription": "other"}
+
+
+def ig_subscription_url(page_url: Optional[str]) -> Optional[str]:
+    """The subscription page of an InvestorGain IPO page: /gmp/<slug>/<id>/ (or /ipo/...) -> /subscription/<slug>/<id>/."""
+    m = re.match(r"^(https://www\.investorgain\.com)/(?:gmp|ipo)/([a-z0-9-]+)/(\d+)/?", page_url or "")
+    return f"{m.group(1)}/subscription/{m.group(2)}/{m.group(3)}/" if m else None
+
+
+def parse_ig_subscription(html: str) -> Optional[Dict[str, Any]]:
+    """{total, categories: [{key, label, offered: None, bid: None, times}], demand: [], source: 'InvestorGain', asOf} from InvestorGain's subscription
+    page, or None when it gives no category figures (an issue still to open, a page without the data). Big and small NII both given: the NII total stays
+    too, as NSE's book does. Figures of 'NA' are left out, never read as zero."""
+    import json
+    if not html:
+        return None
+    by: Dict[str, float] = {}
+    total = None
+    as_of = None
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, flags=re.S):
+        try:
+            data = json.loads(block)
+        except ValueError:
+            continue
+        for node in (data if isinstance(data, list) else [data]):
+            vm = node.get("variableMeasured") if isinstance(node, dict) else None
+            if not isinstance(vm, list):
+                continue
+            as_of = as_of or node.get("dateModified") or node.get("temporalCoverage")
+            for v in vm:
+                if not isinstance(v, dict):
+                    continue
+                name, val = str(v.get("name") or "").strip().lower(), _f(v.get("value"))
+                if val is None:
+                    continue
+                if name == "total subscription":
+                    total = val
+                elif name in IG_NAMES and IG_NAMES[name] not in by:
+                    by[IG_NAMES[name]] = val
+    if not by or not total or total <= 0:
+        return None
+    cats = [{"key": k, "label": lab, "offered": None, "bid": None, "times": round(by[k], 2)} for k, lab, _ in CATEGORIES if k in by]
+    return {"total": round(total, 2), "categories": cats, "demand": [], "source": "InvestorGain", "asOf": str(as_of) if as_of else None}
 
 
 class Nse:

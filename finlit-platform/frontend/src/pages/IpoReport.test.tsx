@@ -131,6 +131,20 @@ describe("the all-IPOs view of the IPOs page (task #329)", () => {
   });
 });
 
+describe("subscription by category from InvestorGain when NSE could not be read (28 Nov 2026)", () => {
+  it("names InvestorGain as the source, shows no NSE wording and no bids at each price", () => {
+    st.rec = { ...rec, nseBook: { total: 1.52, demand: [], source: "InvestorGain", asOf: "19th Nov 2026 17:56/23rd Nov 2026 17:56",
+      categories: [{ key: "qib", label: "Qualified institutions", offered: null, bid: null, times: 4.95 }, { key: "retail", label: "Retail investors", offered: null, bid: null, times: 0.48 }] } };
+    at("/ipo/1849");
+    const t = document.body.textContent ?? "";
+    expect(t).toContain("Source: InvestorGain's subscription figures by investor category (23rd Nov 2026 17:56)");
+    expect(t).toContain("subscription by category from InvestorGain (NSE's book could not be read)");
+    expect(t).not.toContain("Overall, NSE book");
+    expect(t).not.toContain("Bids at each price");
+    expect(t).toContain("4.95x");
+  });
+});
+
 describe("Deals since listing on the IPO report (bulk & block deals)", () => {
   const D = (o: Partial<import("../lib/deals").Deal>): import("../lib/deals").Deal => ({ id: 1, exchange: "NSE", kind: "block", day: "2026-12-01", symbol: "BLSPOLY", name: "BLS Polymers", client: "PINE OAK GLOBAL FUND",
     clientKey: "PINE OAK GLOBAL FUND", side: "sell", qty: 600000, price: 230, valueCr: 13.8, remarks: null, alsoBlock: false, alsoBulk: false, source: "nse-archive", pctEquity: 0.97, dayClose: 231,
