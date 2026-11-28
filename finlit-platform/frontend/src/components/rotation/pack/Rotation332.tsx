@@ -117,8 +117,8 @@ export function YourNew({ m, ms, pulse, signedIn, whyOpen, sectors, peers, share
         <p>{rw("Add the shares you own, or build a watchlist, and this box shows which of your industries are rising, falling, leading or lagging.")}</p>
         <p>{signedIn ? <><Link className="sx-go" to="/portfolio">Add my shares</Link><Link className="sx-go2" to="/watchlists">Open my watchlist</Link></> : <><Link className="sx-go" to="/login?next=/sectors/rotation">Sign in to add my shares</Link></>}</p></div> : <>
         <div className="sx-src" role="group" aria-label="Which shares"><span>{rw("Industries of")}</span>
-          <button type="button" aria-pressed={src === "portfolio"} onClick={() => setSrc("portfolio")}>My portfolio <small>{nHeld} {nHeld === 1 ? "share" : "shares"}</small></button>
-          <button type="button" aria-pressed={src === "watchlist"} onClick={() => setSrc("watchlist")}>My watchlist <small>{nWatch} {nWatch === 1 ? "share" : "shares"}</small></button>
+          <button type="button" aria-pressed={src === "portfolio"} onClick={() => setSrc("portfolio")}>My portfolio <small>{total.held} {total.held === 1 ? "share" : "shares"}</small></button>{/* every share, as the line above counts them (the Gold check of 29 Nov 2026) */}
+          <button type="button" aria-pressed={src === "watchlist"} onClick={() => setSrc("watchlist")}>My watchlist <small>{total.watched} {total.watched === 1 ? "share" : "shares"}</small></button>
           <button type="button" aria-pressed={src === "both"} onClick={() => setSrc("both")}>Both</button></div>
         <Why open={whyOpen} text={rw("A share in a leading industry has the wind behind it; a share in a lagging one is swimming against the current. This shows which of your shares have which.")} />
         {src === "portfolio" && <TtkPill items={rwCards(yourRotationCards(rows, ms.held, plain, pulse).slice(0, 2))} />}
@@ -169,13 +169,14 @@ export function hoverCard(m: RotationMap, pulse: Map<string, GroupRow>, mine: Se
 type QInd = { quarter?: { fiscal?: string }; industries?: ResultsGroup[]; locked?: boolean | string[] | null; plan?: string };
 export function PriceResults({ m, mine, sectors, wal = mine }: { m: RotationMap; mine: Set<string>; sectors: boolean; wal?: Set<string> }) {
   const q = useQuery<QInd, ApiError>({ queryKey: ["quarter-results", "view=industries"], queryFn: () => apiGet<QInd>("/api/results/quarter?view=industries&limit=1"), staleTime: 300_000, retry: false });
-  const [f, setF] = useState<ResFilter>("all"), [all, setAll] = useState(false);
+  const [f, setF0] = useState<ResFilter>("all"), [all, setAll] = useState(false);
+  const setF = (k: ResFilter) => { setF0(k); setAll(false); };   // the Gold check of 29 Nov 2026: one fold rule for every filter, each starts folded
   const groups = q.data?.industries ?? [];
   const locked = groups.length > 0 && groups.every((g) => g.vsMarket == null && g.medianRevenueYoY == null);
   const rows = useMemo(() => m.rows.map((r) => { const lines = resultsFor(r, groups, sectors); return { r, lines, key: readTogether(r.corner, lines.map((l) => l.g.vsMarket)) }; })
     .sort((a, b) => Number(mine.has(b.r.slug)) - Number(mine.has(a.r.slug)) || (a.r.rank ?? 999) - (b.r.rank ?? 999)), [m, groups, sectors, mine]);
   const hit = rows.filter((x) => inResFilter(f, x.key, mine.has(x.r.slug)));
-  const shown = f !== "all" || all ? hit : hit.slice(0, 6);
+  const shown = all ? hit : hit.slice(0, 6);
   const mk = groups.find((g) => g.market)?.market;
   const sig = (v: number | null | undefined) => (v == null ? "–" : `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}%`);
   const one = sectors ? "Sector" : "Industry";
@@ -201,7 +202,7 @@ export function PriceResults({ m, mine, sectors, wal = mine }: { m: RotationMap;
                 <td className="r49-div" data-l="Read together"><span className={"sx-rd " + READ_TONE[key]}>{READ_SENTENCE[key]}</span></td>
               </tr>))}</tbody>
           </table></Scroll>
-          {f === "all" && hit.length > 6 && <button type="button" className="sp-showall" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : `Show all ${hit.length} ▾`}</button>}
+          {hit.length > 6 && <button type="button" className="sp-showall" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : `Show all ${hit.length} ▾`}</button>}
           <p className="sp-note">{rw("Your industries come first.")} {sectors ? "Each sector shows up to three of its industries, largest first; “Other …” groups its smaller ones" : "Each group shows its results group from the Results page"}. Ahead / In line / Behind compares their typical growth with the market's.</p>
         </>}
     </section>
@@ -234,13 +235,16 @@ export function WhatNextCards({ m, sectors }: { m: RotationMap; sectors: boolean
 }
 
 // ------------------------------------------------------------------------------------------------ Inside a sector
+/** Inside a sector: rows shown before "Show all N", the same for every filter. */
+export const INSIDE_FOLD = 5;
 export function Inside({ m, held, watched, pulse, sectors, syms }: { m: RotationMap; held: string[]; watched: string[]; pulse: Map<string, GroupRow>; sectors: boolean; syms: Set<string> }) {
   const start = insideStart(m.rows, held, watched);
   // the member's first sector once their shares are known; their own pick after that
   const [picked, setSlug] = useState<string | null>(null);
   const slug = picked && m.rows.some((r) => r.slug === picked) ? picked : start;
   const [f, setF0] = useState<InsideFilter>("all"), [all, setAll] = useState(false), [tech, setTech] = useState(false);
-  const setF = (k: InsideFilter) => { setF0(k); setTech(false); };   // task #449 (04 §3): any of the site's own pills turns "Technical: rising on both" off
+  // task #449 (04 §3): any of the site's own pills turns "Technical: rising on both" off; each filter starts folded (the Gold check of 29 Nov 2026)
+  const setF = (k: InsideFilter) => { setF0(k); setTech(false); setAll(false); };
   const gold = useGold();
   const q = useQuery<IndustryPage, ApiError>({ queryKey: ["sector", slug, sectors ? "sectors" : "industries"], queryFn: () => apiGet<IndustryPage>(`/api/sectors/${encodeURIComponent(slug!)}` + sq()), enabled: !!slug, staleTime: 300_000, retry: false });
   const stocks = (q.data?.stocks as RankedStock[] | null) ?? [];
@@ -252,7 +256,8 @@ export function Inside({ m, held, watched, pulse, sectors, syms }: { m: Rotation
   const both = (sym: string) => { const p = prism[sym]; return !!p && p !== "error" && risingOnBoth(p.shortTerm?.score, p.longTerm?.score); };
   const nBoth = t.top.filter((s) => both(s.symbol)).length;
   const hit = t.top.filter((s) => inInside(f, s.peer_label, label(s.symbol)) && (!tech || both(s.symbol)));
-  const shown = f !== "all" || all ? hit : hit.slice(0, 5);
+  // the Gold check of 29 Nov 2026: one fold rule for every filter (All, Leaders, Prism, Technical): the first 5 rows, then "Show all N"
+  const shown = all ? hit : hit.slice(0, INSIDE_FOLD);
   return (
     <section className="sp-sec sx-add" aria-labelledby="sx-inside-h" id="sx-inside">
       <div className="sp-sec-h"><div><h2 id="sx-inside-h">{sectors ? "Inside a sector" : "Inside an industry"}: its strongest stocks, with FinLit Prism<span className="sx-new-b">New</span></h2>
@@ -270,7 +275,7 @@ export function Inside({ m, held, watched, pulse, sectors, syms }: { m: Rotation
           <div className="sx-fl" role="group" aria-label="Filter"><span>Show</span>
             {([["all", `All ${t.top.length}`], ["leaders", "Leaders"], ["prism", "Prism: Healthy or Strong"]] as [InsideFilter, string][]).filter(([k]) => k === "all" || gold).map(([k, l]) =>
               <button key={k} type="button" aria-pressed={!tech && f === k} onClick={() => setF(k)}>{l}</button>)}
-            {gold && <button type="button" aria-pressed={tech} aria-disabled={nBoth === 0 || undefined} onClick={() => { if (nBoth === 0) return; if (tech) { setTech(false); setAll(false); } else { setF0("all"); setAll(true); setTech(true); } }}><b>Technical: rising on both</b><span className="r49-n"> {nBoth}</span></button>}</div>
+            {gold && <button type="button" aria-pressed={tech} aria-disabled={nBoth === 0 || undefined} onClick={() => { if (nBoth === 0) return; setAll(false); if (tech) setTech(false); else { setF0("all"); setTech(true); } }}><b>Technical: rising on both</b><span className="r49-n"> {nBoth}</span></button>}</div>
           <Scroll label={`the strongest stocks of this ${one}`}><table className="sp-tb sx-t">
             <thead><tr><th scope="col">Stock</th><th scope="col" className="num">6-month return</th><th scope="col">Against its peers</th><th scope="col">FinLit Prism</th><th scope="col">Short-term technical</th><th scope="col">Long-term technical</th></tr></thead>
             <tbody>{shown.map((s) => { const p = prism[s.symbol], ps = p && p !== "error" ? p : null; return (
@@ -284,7 +289,7 @@ export function Inside({ m, held, watched, pulse, sectors, syms }: { m: Rotation
                 <td>{!gold ? <span className="sp-nil">Gold</span> : <TechChip score={ps?.longTerm?.score} which="Long" />}</td>
               </tr>); })}</tbody>
           </table></Scroll>
-          {f === "all" && !tech && hit.length > 5 && <button type="button" className="sp-showall" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : `Show all ${hit.length} ▾`}</button>}
+          {hit.length > INSIDE_FOLD && <button type="button" className="sp-showall" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : `Show all ${hit.length} ▾`}</button>}
           {(f !== "all" || tech) && !hit.length && <p className="sp-empty">No stock of these {t.top.length} matches this filter.</p>}
           <p className="sp-note">{`Strongest ${t.top.length} of its counted stocks by 6-month return. Leader / In line / Laggard compares a stock with its peers. Open a stock for its full report.`}</p>
         </>}

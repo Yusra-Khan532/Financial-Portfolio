@@ -258,6 +258,8 @@ th[aria-sort] .r49-sa { opacity: 1; }
 /* Count by, the lead's stacked bar and the peer line (02 §2) */
 .r49 .r49-cb { margin: 10px 0 6px; }
 .r49 .r49-cb button[disabled] { opacity: .55; cursor: not-allowed; }
+.r49 p.r49-cbwhy { margin: -4px 0 10px; }
+.r49 .r49-cbwhy .r49-lnk { min-height: 0; padding: 0; font-size: inherit; }
 .r49-stack { display: flex; height: 10px; margin: 6px 0 10px; border-radius: var(--ui-r-pill); overflow: hidden; gap: 2px; }
 .r49-stack i { display: block; min-width: 3px; }
 .r49-peerline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-size: var(--fs-14); }
