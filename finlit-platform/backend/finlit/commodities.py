@@ -122,6 +122,11 @@ def choose(cands: List[dict], raw: Dict[str, dict], sticky: Optional[str]) -> Op
         return cands[0]
     if sticky == cands[1]["security_id"]:
         return cands[1]
+    # Task #460 re-check (founder's check, 29 Nov): a near-month contract nobody traded (STEELREBAR, COTTON, KAPAS, COTTONOIL, SUNOIL NOV in the
+    # last days before expiry) showed only its reference close; the next contract, which did trade, is the price people see on the exchange
+    traded = lambda c: _trade_time((raw.get(c["security_id"]) or {}).get("last_trade_time")) is not None   # noqa: E731
+    if not traded(cands[0]) and traded(cands[1]):
+        return cands[1]
     vol = lambda c: dec((raw.get(c["security_id"]) or {}).get("volume")) or D(0)   # noqa: E731
     return cands[1] if vol(cands[1]) > vol(cands[0]) else cands[0]
 
@@ -523,12 +528,14 @@ def build(settings, now: datetime, mcx: Optional[dict], intl: Optional[dict], cf
                                   {"label": "18K, per gram", "value": q(calc.k18(per_unit), 2), "unit": "₹"}]
                 elif card["code"] == "silver":
                     m["extra"] = [{"label": "Exchange quote, per kg", "value": q(raw, 0), "unit": "₹"}]
-                if st == "closed":
+                if r.get("noTrade"):
+                    # a reading with no trade behind it is the contract's previous close from the exchange, never called a traded price (29 Nov)
+                    m["note"] = ("MCX is closed" + (" today" if sess["why"] in ("holiday", "weekend") else "") + ". " if st == "closed" else "") + \
+                        "No trade is recorded in this contract: the exchange's previous close is shown."
+                elif st == "closed":
                     m["note"] = "MCX is closed" + (" today" if sess["why"] in ("holiday", "weekend") else "") + ": the last traded price is shown."
                 elif st == "delayed":
                     m["note"] = "Delayed: the last trade is more than 15 minutes old, or the feed is not updating. The day change is hidden."
-                elif r.get("noTrade"):
-                    m["note"] = "No trades yet today: the previous close is shown."
                 prev = dec(r.get("prev"))
                 if st in ("live", "recent", "closed") and not r.get("noTrade") and prev is not None and r.get("rolledOn") != today.isoformat():
                     c = calc.day_change(raw, prev)

@@ -1,7 +1,8 @@
 // Task #183 part 2 (MF portfolio, pack 02 §2 "Your funds"): the fund type strip, three things to know, the band filter (the API's label), and one table with
 // four views: Overview (Mutual Fund Score, a divider, the four Score parts in the server's words with the number under each, status with the category rank),
 // Returns & costs, Risk (each fund against its own benchmark) and By fund type (groups that fold). Every heading sorts both ways. Describes; never advice.
-// Task #389 (developer file 32, Your funds 2–6): two-decimal NAVs, "Strong = lower risk" / "Strong = cheaper" under Risk and Cost, words sort by rank
+// Task #389 (developer file 32, Your funds 2–6): two-decimal NAVs, a line under each Score part (task #403 rework, 29 Nov 2026: the same
+// "Higher is better: …" line as the fund page's Score card, from lib/mfScore partLine; was "Strong = lower risk" / "Strong = cheaper"), words sort by rank
 // (Poor < Weak < Average/Fair < Healthy/Strong; the beta ranges in their order), a dash last both ways, the heading row pinned under the section bar, and
 // above 27 funds 25 rows then "Show all N funds ▾". The score is the Mutual Fund Score; its four parts the Score parts.
 import { FilterRow, applyFilters, type Facet, type Picks } from "../../portfolio/kit/FilterRow";
@@ -16,9 +17,11 @@ import { fundName, type FundRisk, type MfRisk } from "../../lib/mfPack";
 import { GroupBand, HoldingHeads, HoldingRowCells, LotRows, LotToggle, TotalRow, holdingFigs, type LotsProps } from "../../portfolio/HoldingCells";
 import { keyOf } from "../../lib/mfBook";
 import { betaRangeWord } from "../../portfolio/shared/words";   // task #389: the range names by their key (file 32, Risk 1)
+import { partLine } from "../../lib/mfScore";   // task #403: one wording for the Score parts everywhere
+import "./task403.css";
 
 export type FundsView = "overview" | "returns" | "risk" | "type";
-type Col = { k: string; label: string; help?: [string, string]; num?: boolean; get: (h: Holding, f?: FundRisk) => number | string | null; /** a line under the heading */ hint?: string };
+type Col = { k: string; label: string; help?: [string, string]; num?: boolean; get: (h: Holding, f?: FundRisk) => number | string | null; /** a line under the heading */ hint?: string; /** task #403: the line wraps inside the column (the Score parts' "Higher is better: …") */ wrapHint?: boolean };
 /** Task #389 (Your funds 6): above 27 funds, 25 rows show (a list is capped at K only above K + 2, so the button never hides one or two rows). */
 export const CAP_FUNDS: CapRule = { over: 27, keep: 25 };
 /** Words that rank (Your funds 4): a score's band, then its figure, so Poor < Weak < Average/Fair < Healthy/Strong and ties keep their figure order. */
@@ -101,7 +104,7 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
   const COLS: Record<FundsView, Col[]> = {
     overview: [{ k: "name", label: "Fund", get: (h) => fundName(h.name) }, { k: "type", label: "Category · type", get: (h) => catName(h.categoryLabel) },
       { k: "nav", label: "NAV", num: true, get: (h) => h.nav }, { k: "score", label: "Score", num: true, get: (h) => rankKey(h.score.label, h.score.final) },
-      ...PARTS.map(([k, l]) => ({ k, label: l, num: true, hint: k === "risk" ? "Strong = lower risk" : k === "cost" ? "Strong = cheaper" : undefined, get: (h: Holding) => rankKey(h.score.words?.[k], h.score.parts?.[k]) })),
+      ...PARTS.map(([k, l]) => ({ k, label: l, num: true, hint: partLine(k) ?? undefined, wrapHint: true, get: (h: Holding) => rankKey(h.score.words?.[k], h.score.parts?.[k]) })),
       { k: "status", label: "Status", num: true, get: (h) => (h.score.rank ? 1 - h.score.rank.rank / h.score.rank.of : null) }],
     returns: [{ k: "name", label: "Fund", get: (h) => fundName(h.name) }, { k: "type", label: "Category · type", get: (h) => catName(h.categoryLabel) },
       { k: "r1y", label: "1 year", num: true, get: (h) => h.returns.r1y }, { k: "r3y", label: "3 years, a year", num: true, get: (h) => h.returns.r3y }, { k: "r5y", label: "5 years, a year", num: true, get: (h) => h.returns.r5y },
@@ -134,7 +137,7 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
     const on = sort.k === c.k;
     return <th key={c.k} scope="col" className={(c.num ? "r " : "") + extraCls} aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
       <button type="button" className="mff-sort" onClick={() => setSort({ k: c.k, dir: on && sort.dir === 1 ? -1 : 1 })}>{c.label}{on ? (sort.dir === 1 ? " ▲" : " ▼") : ""}</button>
-      {c.help && <Tip text={c.help[0]} how={c.help[1]} label={`About “${c.label}”`} />}{c.hint && <span className="px-hint">{c.hint}</span>}</th>;
+      {c.help && <Tip text={c.help[0]} how={c.help[1]} label={`About “${c.label}”`} />}{c.hint && <span className={"px-hint" + (c.wrapHint ? " mff-pl403" : "")}>{c.hint}</span>}</th>;
   };
   // task #389 (Your funds 5): the heading row stays under the section bar (or the table's own filter row, which takes the bar's place inside the table)
   const more = capped.capped ? <ShowAll n={rows.length} noun="fund" open={capOpen} onToggle={() => setCapOpen(!capOpen)} className="mff-more" /> : null;
@@ -171,7 +174,7 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
       {/* task #389 (developer file 40 v4, M2 / SHARED.md F4): every column group has its line, as Score parts has: Mutual Fund Score and Score had none
           (check-tables.js "lines"); the group heading, the column heading and the body column each carry mff-div */}
       {view === "overview" && <Frame label="your funds"><table className={"sp-tb mff-t kit-grid" + (lots ? " x-grp" : "")}>
-        <thead><tr className="mff-groups">{lots ? <><th colSpan={2} /><GroupBand mf /></> : <th colSpan={3} />}<th className="mff-gh mff-div">Mutual Fund Score</th><th colSpan={4} className="mff-gh mff-div">Score parts<Tip text="Each part of the Mutual Fund Score against funds in the same category: performance, risk, cost and quality." how="Strong, Fair or Weak, with the part's number under it. A strong Risk part means lower risk; a strong Cost part means cheaper." label="About “Score parts”" /></th><th className="mff-gh mff-div">Score</th><th /></tr>
+        <thead><tr className="mff-groups">{lots ? <><th colSpan={2} /><GroupBand mf /></> : <th colSpan={3} />}<th className="mff-gh mff-div">Mutual Fund Score</th><th colSpan={4} className="mff-gh mff-div">Score parts<Tip text="Each part of the Mutual Fund Score against funds in the same category: performance, risk, cost and quality." how="Strong, Fair or Weak, with the part's number under it. Higher is better on all four: a strong Risk part means a calmer ride, smaller falls; a strong Cost part means lower costs." label="About “Score parts”" /></th><th className="mff-gh mff-div">Score</th><th /></tr>
           {lots ? <tr>{cols.slice(0, 2).map((c) => th(c))}<HoldingHeads mf sortHead={(id, _l, cls) => th(cols.find((c) => c.k === id)!, cls)} />{th(cols[9], "mff-sc mff-div")}{cols.slice(10, 14).map((c, i) => th(c, "c" + (i === 0 ? " mff-div" : "")))}{th(cols[14], "mff-div")}</tr>
             : <tr>{cols.slice(0, 3).map((c) => th(c))}{th(cols[3], "mff-sc mff-div")}{cols.slice(4, 8).map((c, i) => th(c, "c" + (i === 0 ? " mff-div" : "")))}{th(cols[8], "mff-div")}</tr>}</thead>
         <tbody>{shownRows.map(overviewRow)}</tbody>
@@ -202,7 +205,7 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
       {view !== "type" && more}
       </div>
       {after}
-      <p className="sp-note">Score parts: Strong, Fair or Weak against funds in the same category. A strong Risk part means lower risk; a strong Cost part means cheaper. "Provisional": under 3 years of NAVs, so the score is trusted in proportion.</p>
+      <p className="sp-note">Score parts: Strong, Fair or Weak against funds in the same category. Higher is better on all four: a strong Risk part means a calmer ride, smaller falls; a strong Cost part means lower costs. "Provisional": under 3 years of NAVs, so the score is trusted in proportion.</p>
       {hs.some((h) => h.score.inherited) && <p className="sp-note">IDCW options carry the score of the Growth plan of the same fund.</p>}
       {view === "returns" && hs.some(isIdcw) && <p className="sp-note mfp-idcw" role="note">IDCW options show no 1, 3 or 5 year return: each payout lowers the NAV, so the change in NAV would understate what was earned. The fund's Growth plan shows the full return.</p>}
     </Section>
