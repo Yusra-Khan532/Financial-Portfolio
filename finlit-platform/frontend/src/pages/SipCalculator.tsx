@@ -222,11 +222,101 @@ function Disclaimer() {
   );
 }
 
+// ------------------------------------------------------------------------------------------------------------- Normal SIP and Step-up SIP
+// Task #475: one calculator, two kinds of SIP, and a box that says what each one does. The figures in the box are worked out by the same
+// project() the calculator uses, from the team's note "Step-up SIP Calculator: How It Works and How to Implement It" (28 Nov 2026);
+// sip475.test.ts holds them to the note's numbers.
+export const SIP_EXAMPLE = { monthly: 10_000, years: 10, months: 0, annualReturn: 12, stepKind: "pct", stepValue: 10 } as const satisfies Partial<SipState>;
+
+function ModeSwitch({ step, onChange, onRead }: { step: boolean; onChange: (step: boolean) => void; onRead: () => void }) {
+  const opts: [boolean, string, string][] = [[false, "Normal SIP", "The same amount every month"], [true, "Step-up SIP", "The amount rises once a year"]];
+  return (
+    <div className="sip-mode-w">
+      <div className="sip-mode" role="radiogroup" aria-label="Calculator">
+        {opts.map(([v, t, d]) => (
+          <button key={t} type="button" role="radio" aria-checked={step === v} className={step === v ? "on" : ""} onClick={() => onChange(v)}><b>{t}</b><small>{d}</small></button>
+        ))}
+      </div>
+      <button type="button" className="sip-link" aria-controls="sipAbout" onClick={onRead}>What each calculator does</button>
+    </div>
+  );
+}
+
+/** Step-up SIP only: how far the monthly amount rises, and the same start without a step-up beside it. */
+function StepCompare({ s, r }: { s: SipState; r: ReturnType<typeof project> }) {
+  const flat = useMemo(() => project({ ...toInput(s), stepUp: { kind: "none", value: 0 } }), [s]);
+  const last = r.years[r.years.length - 1];
+  if (!last) return null;
+  return (
+    <div className="sip-cmp">
+      <p>The SIP rises from <b>{rupees(s.monthly)}</b> to <b>{rupees(last.sip)}</b> a month by year {Math.ceil(last.year)}.</p>
+      <p>A Normal SIP of {rupees(s.monthly)} a month comes to <b title={rupees(flat.value)}>{money(flat.value)}</b>. The step-up adds <b className="up">{money(r.value - flat.value)}</b> to the value, on {money(r.invested - flat.invested)} more put in.</p>
+    </div>
+  );
+}
+
+function About({ open, set, onExample }: { open: boolean; set: (v: boolean) => void; onExample: () => void }) {
+  const ex = { monthly: SIP_EXAMPLE.monthly, years: SIP_EXAMPLE.years, annualReturn: SIP_EXAMPLE.annualReturn };
+  const rows = ([["monthly", "end"], ["monthly", "start"], ["effective", "end"], ["effective", "start"]] as const).map(([c, t]) => ({
+    c, t, step: project({ ...ex, compounding: c, timing: t, stepUp: { kind: "pct", value: SIP_EXAMPLE.stepValue } }), flat: project({ ...ex, compounding: c, timing: t }),
+  }));
+  const yrs = rows[0].step.years;
+  return (
+    <details className="sip-about" id="sipAbout" open={open} onToggle={(e) => { const v = (e.currentTarget as HTMLDetailsElement).open; if (v !== open) set(v); }}>
+      <summary>
+        <h2 className="sip-about-t">Normal SIP and Step-up SIP: what each calculator does</h2>
+        <span className="sip-about-l">A Normal SIP puts in the same amount every month; a Step-up SIP raises the monthly amount once a year.</span>
+        <span className="sip-about-tg" aria-hidden="true">{open ? "Hide" : "Read"}<span className={"sip-dsc-chev" + (open ? " up" : "")} /></span>
+      </summary>
+      <div className="sip-about-b">
+        <div className="sip-about-g">
+          <section>
+            <h3>Normal SIP</h3>
+            <p>Puts the same amount in every month for the whole period and shows what it could grow to at the return you enter: the expected amount, the total put in, the gain and a year-by-year table.</p>
+            <p className="sip-about-f">Value = P × ((1 + i)<sup>n</sup> − 1) ÷ i</p>
+            <p>P is the monthly amount, i the monthly rate and n the number of months. Paid at the start of each month, every instalment earns one month more, so the value is multiplied by (1 + i).</p>
+          </section>
+          <section>
+            <h3>Step-up SIP</h3>
+            <p>Raises the monthly amount once a year by a fixed percentage (or a fixed rupee amount), so the contributions grow over the years. The raise applies from the first month of each new year. It takes the starting monthly amount, the annual step-up, the expected annual return and the period.</p>
+            <p className="sip-about-f">Monthly amount in year y = starting amount × (1 + step-up)<sup>y − 1</sup></p>
+            <p>Each month the instalment is added and the whole balance grows by one month's return; the result is the final value, the total put in, the gain and a year-by-year table. A Normal SIP is the same calculation with a 0% step-up.</p>
+          </section>
+        </div>
+        <h3>Example: ₹10,000 a month, 10% step-up, 12% a year, 10 years</h3>
+        <p>The monthly amount rises from {rupees(yrs[0].sip)} in year 1 to {rupees(yrs[yrs.length - 1].sip)} in year 10, and {rupees(rows[0].step.invested)} is put in ({rupees(rows[0].flat.invested)} without the step-up).
+          Two settings change the final value, so the calculator states both next to its result:</p>
+        <div className="sip-about-tw">
+          <table className="sip-about-tb">
+            <thead><tr><th>Monthly rate, instalment paid</th><th>Step-up SIP</th><th>Normal SIP</th></tr></thead>
+            <tbody>{rows.map((x) => (
+              <tr key={x.c + x.t}><td>{x.c === "monthly" ? "Annual ÷ 12" : "Effective annual"}, {x.t === "end" ? "end of month" : "start of month"}</td><td>{rupees(x.step.value)}</td><td>{rupees(x.flat.value)}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+        <button type="button" className="sip-link" onClick={onExample}>Load this example into the calculator</button>
+        <ul className="sip-about-n">
+          <li>Annual ÷ 12: 12% a year is 1% a month. Effective annual: the monthly rate that compounds to exactly 12% over a year (about 0.9489% a month). The calculator starts with annual ÷ 12 and the end of the month, as in the formula sheet; both can be changed under More options.</li>
+          <li>When comparing with another calculator, match its monthly rate and instalment timing; that alone explains most differences.</li>
+          <li>The return is an assumption held the same every month, not a forecast; real fund returns go up and down. Expense ratios, exit loads and taxes are not in the value (the After tax tab estimates equity capital-gains tax); a return net of the fund's expense ratio gives a closer figure.</li>
+        </ul>
+      </div>
+    </details>
+  );
+}
+
 export function SipCalculator() {
   useDocTitle("SIP calculator", "SIP calculator: the future value of a monthly investment, with step-up, lump sum, inflation, a goal planner, the cost of waiting and an after-tax estimate. Every step shown.");
   const [sp, setSp] = useSearchParams();
   const [s, setS] = useState<SipState>(() => fromQuery(sp));
-  const [more, setMore] = useState(() => s.stepKind !== "none" || s.lumpSum > 0 || s.timing !== "end" || s.compounding !== "monthly");
+  const [more, setMore] = useState(() => s.lumpSum > 0 || s.timing !== "end" || s.compounding !== "monthly");
+  // task #475: Normal SIP or Step-up SIP. The step-up kind is the switch (none = Normal), so a shared link reopens the same calculator;
+  // the last kind chosen (% or ₹) and its value are kept when switching back and forth.
+  const step = s.stepKind !== "none";
+  const lastKind = useRef<"pct" | "amount">(s.stepKind === "amount" ? "amount" : "pct");
+  const setMode = (v: boolean) => set("stepKind", v ? lastKind.current : "none");
+  const member = useAuthMaybe()?.user?.id ?? null;
+  const about = useOpenPref("finlit.sip.about", member);
   const [tab, setTab] = useState<TabKey>("table");
   const [showBand, setShowBand] = useState(true);
   const { toast } = useUI();
@@ -247,7 +337,7 @@ export function SipCalculator() {
 
   const copyLink = async () => { try { await navigator.clipboard.writeText(location.href); toast("Link copied: it opens the calculator with this exact plan."); } catch { toast("Copy the address from the browser bar."); } };
   const csv = () => {
-    const rows = [["FinLit SIP calculator", new Date().toISOString().slice(0, 10)], [], ["Monthly SIP", s.monthly], ["Years", s.years + s.months / 12], ["Expected annual return %", s.annualReturn],
+    const rows = [["FinLit SIP calculator", new Date().toISOString().slice(0, 10)], [], ["Calculator", step ? "Step-up SIP" : "Normal SIP"], ["Monthly SIP", s.monthly], ["Years", s.years + s.months / 12], ["Expected annual return %", s.annualReturn],
       ["Instalments", s.timing === "end" ? "end of each month" : "start of each month"], ["Compounding", s.compounding === "monthly" ? "monthly rate = annual / 12" : "effective annual"],
       ["Step-up", s.stepKind === "none" ? "none" : s.stepKind === "pct" ? `${s.stepValue}% a year` : `Rs ${s.stepValue} a year`], ["One-time amount", s.lumpSum], [],
       ["Year", "Monthly SIP that year", "Put in that year", "Total put in", "Value at year end", "Gained"],
@@ -264,22 +354,26 @@ export function SipCalculator() {
       </PageHeader>
 
       <div className="wrap sip-wrap">
+        <About open={about.open} set={about.set} onExample={() => { lastKind.current = "pct"; setS((x) => ({ ...x, ...SIP_EXAMPLE })); }} />
         <section className="sip-card sip-main" aria-label="Calculator">
           <div className="sip-in">
-            <Field label="Monthly investment" value={s.monthly} onChange={(v) => set("monthly", v)} min={LIMITS.monthlyMin} max={LIMITS.monthlyMax} prefix="₹" />
+            <ModeSwitch step={step} onChange={setMode} onRead={() => { about.set(true); document.getElementById("sipAbout")?.scrollIntoView?.({ block: "nearest" }); }} />
+            <Field label={step ? "Starting monthly investment" : "Monthly investment"} value={s.monthly} onChange={(v) => set("monthly", v)} min={LIMITS.monthlyMin} max={LIMITS.monthlyMax} prefix="₹"
+              hint={step ? "The amount in the first year; it rises by the step-up at the start of every new year." : undefined} />
+            {step && (
+              <div className="sip-opt sip-step">
+                <Field label={s.stepKind === "pct" ? "Annual step-up" : "Annual step-up amount"} value={s.stepValue} onChange={(v) => set("stepValue", v)} min={0} max={s.stepKind === "pct" ? LIMITS.stepPctMax : LIMITS.stepAmountMax}
+                  prefix={s.stepKind === "amount" ? "₹" : undefined} suffix={s.stepKind === "pct" ? "%" : undefined} />
+                <Seg label="Step-up by" value={s.stepKind as "pct" | "amount"} onChange={(v) => { lastKind.current = v; set("stepKind", v); }} options={[["pct", "By %"], ["amount", "By ₹"]]} />
+              </div>
+            )}
             <Field label="Investment period" value={s.years} onChange={(v) => set("years", Math.round(v))} min={1} max={LIMITS.yearsMax} suffix="years" />
             <Field label="Expected annual return" value={s.annualReturn} onChange={(v) => set("annualReturn", v)} min={LIMITS.returnMin} max={LIMITS.returnMax} suffix="%" digits={2}
               hint="Not a promise: markets do not grow by the same amount every year." />
             <FundPicker onPick={(rate, label) => { set("annualReturn", Math.round(rate * 100) / 100); toast(`Using ${label}`); }} />
-            <button type="button" className="sip-more" aria-expanded={more} onClick={() => setMore((v) => !v)}>{more ? "Fewer options" : "More options: step-up, one-time amount, timing"} <span aria-hidden="true">{more ? "−" : "+"}</span></button>
+            <button type="button" className="sip-more" aria-expanded={more} onClick={() => setMore((v) => !v)}>{more ? "Fewer options" : "More options: one-time amount, timing"} <span aria-hidden="true">{more ? "−" : "+"}</span></button>
             {more && (
-              <div className="sip-opts">
-                <div className="sip-opt">
-                  <span className="sip-ol">Raise the SIP every year</span>
-                  <Seg label="Step-up" value={s.stepKind} onChange={(v) => set("stepKind", v)} options={[["none", "No"], ["pct", "By %"], ["amount", "By ₹"]]} />
-                  {s.stepKind !== "none" && <Field label={s.stepKind === "pct" ? "Yearly step-up" : "Yearly step-up amount"} value={s.stepValue} onChange={(v) => set("stepValue", v)} min={0} max={s.stepKind === "pct" ? LIMITS.stepPctMax : LIMITS.stepAmountMax}
-                    prefix={s.stepKind === "amount" ? "₹" : undefined} suffix={s.stepKind === "pct" ? "%" : undefined} />}
-                </div>
+              <div className="sip-opts" id="sipOpts">
                 <Field label="One-time amount at the start" value={s.lumpSum} onChange={(v) => set("lumpSum", v)} min={0} max={LIMITS.lumpMax} prefix="₹" hint="Optional: money you already have to invest on day one." />
                 <div className="sip-opt"><span className="sip-ol">Each instalment is paid</span>
                   <Seg label="Instalment timing" value={s.timing} onChange={(v) => set("timing", v)} options={[["end", "End of month"], ["start", "Start of month"]]} />
@@ -298,6 +392,9 @@ export function SipCalculator() {
             <div className="sip-kv"><span>Invested amount</span><b title={rupees(invested)}>{money(invested)}</b></div>
             <div className="sip-kv gain"><span>Wealth gained</span><b title={rupees(gain)}>{money(gain)}</b></div>
             <div className="sip-big"><span>Expected amount</span><b title={rupees(value)}>{money(value)}</b><small>after {duration(r.n)}{s.lumpSum ? `, including ${money(r.lumpValue)} from the one-time amount` : ""}</small></div>
+            {step && <StepCompare s={s} r={r} />}
+            <p className="sip-basis">A projection at a constant {s.annualReturn.toLocaleString("en-IN", { maximumFractionDigits: 2 })}% a year, not a forecast: {s.compounding === "monthly" ? "annual return ÷ 12 as the monthly rate" : "the effective monthly rate"}, each instalment paid at the {s.timing === "end" ? "end" : "start"} of the month.{" "}
+              <button type="button" className="sip-link" aria-controls="sipOpts" onClick={() => setMore(true)}>Change</button></p>
             <div className="sip-real">
               <div><span>In today's money</span><b title={rupees(real)}>{money(real)}</b></div>
               <label>at <input type="number" min={0} max={LIMITS.inflationMax} step={0.5} value={s.inflation} onChange={(e) => { const v = Number(e.target.value); if (e.target.value !== "" && Number.isFinite(v) && v >= 0 && v <= LIMITS.inflationMax) set("inflation", v); }} aria-label={`Inflation a year in per cent, 0 to ${LIMITS.inflationMax}`} />% inflation a year</label>
