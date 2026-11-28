@@ -23,6 +23,7 @@ const ZOOM = [
   "components/lab/StockZones.tsx",    // Trading Lab > Order Flow > Stock zones: the candles with their zones and levels
   "components/lab/TradingJournal.tsx", // Trading Lab > Order Flow > Trading journal: the cumulative P&L curve and the daily P&L calendar
   "components/lab/MarketMood.tsx",    // Trading Lab > Order Flow > Market mood: the 30-day tone chart
+  "components/lab/OIFlow.tsx",   // Trading Lab > Option Pulse > OI Flow: OI change by strike and the strike-by-time heat map
   // company page
   "charts/MiniBars.tsx", "charts/PriceChart.tsx", "charts/IntradayChart.tsx", "charts/FinChart.tsx", "charts/LineChart.tsx", "charts/RoeLines.tsx", "charts/Waterfall.tsx", "charts/Radar.tsx", "charts/OutlookChart.tsx",
   "stock/Sections.tsx", "stock/Sections2.tsx", "stock/Sections3.tsx", "stock/MoreCharts.tsx", "stock/SegmentMix.tsx", "stock/ProfitReality.tsx", "stock/RevenueCash.tsx",
@@ -44,6 +45,7 @@ const OWN: { file: string; needle: RegExp; why: string }[] = [
 
 /** Drawings with nothing to enlarge: sparklines, gauges and rings that show one figure, decorative art, icons, tiny inline bars. */
 const EXEMPT: Record<string, string> = {
+  "components/sectors/pack/YourSectors.tsx": "icons only: the drawn bell of the alert buttons (task #448, 07 M8); no chart",
   "myinvest/sort438.tsx": "icons only: the sort arrows on All my investments' table headings (task #438); no chart",
   "stock/ProfitCharts.tsx": "Financials' profit and loss walk and ₹100 chart (developer file 42): drawn inside stock/MoreCharts.tsx's Card, whose ChartZoom carries the enlarge arrow",
   "components/lab/FlowTips.tsx": "the small day's path inside an Order Flow hover card (founder, 26 Nov 2026); the card follows the pointer, so it cannot hold an arrow, and the full chart is on the page",

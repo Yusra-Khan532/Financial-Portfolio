@@ -132,6 +132,19 @@ async def _record_failure(store: Store, symbol: str, statement: str, status: str
         pass
 
 
+async def _exchange_candles(store: Store, bundle: dict, symbol: str) -> None:
+    """The exchange's own daily candles (NSE first) in place of the provider's daily series, when they are stored (candles.apply). Every build that
+    writes a report's charts goes through here: the full load (ingest_one) and, since 28 Nov 2026 (task #394 re-check), the on-demand first paint
+    (ingest_essential) and its rest (ingest_rest). Before, a report rebuilt because somebody opened it drew its 1M-MAX charts from the provider's
+    series (BSE-sized volume, a different close: Hikal 231.85 and 27,834 shares on 27 Nov against the exchange's 230.86 and 3,31,721), while the
+    lists and the 3Y daily chart read the candles."""
+    try:
+        from . import candles
+        await candles.apply(store, bundle, symbol)
+    except Exception:
+        log.exception("exchange candles skipped for %s", symbol)
+
+
 async def ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement: str = "consolidated", slim: bool = False, low: bool = False) -> dict:
     """Load one company. `slim` keeps only its score and screener figures (about 5 KB) and not its report or prices (about 100 KB): how the bulk
     scoring covers every listed company inside a small database. The report is built in full when somebody opens the company."""
@@ -141,11 +154,7 @@ async def ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement
     try:
         bundle = await client.fetch_bundle(symbol, statement, low=low)
         if not slim:   # task #325 (file 26, 5.5): the exchange's own daily candles (NSE first) in place of the provider's series, when they are stored: see candles.py
-            try:
-                from . import candles
-                await candles.apply(store, bundle, symbol)
-            except Exception:
-                log.exception("exchange candles skipped for %s", symbol)
+            await _exchange_candles(store, bundle, symbol)
         sections = await _build_sections(client, store, symbol, bundle, company, slim=slim)
         checks = sections["summary"]["dataQuality"]["checks"]
         row = snapshot.score_row(sections)
@@ -206,6 +215,7 @@ async def ingest_essential(client: FinEdgeClient, store: Store, symbol: str, sta
         except Exception:   # nosec B110
             pass
         bundle = await client.fetch_bundle(symbol, statement, only=ESSENTIAL_KEYS, on_part=on_part)
+        await _exchange_candles(store, bundle, symbol)
         sections = await _build_sections(client, store, symbol, bundle, company)
         checks = sections["summary"]["dataQuality"]["checks"]
         meta = sections["summary"]["meta"]
@@ -244,6 +254,7 @@ async def ingest_rest(client: FinEdgeClient, store: Store, symbol: str, statemen
     company = await store.company(symbol)
     try:
         await client.fetch_rest(bundle)
+        await _exchange_candles(store, bundle, symbol)      # the rest may bring the provider's daily series back: the candles go over it again
         sections = await _build_sections(client, store, symbol, bundle, company, supplement=False)
         checks = sections["summary"]["dataQuality"]["checks"]
         await store.save_snapshot(symbol, statement, sections, snapshot.score_row(sections), sections["price"]["daily"])
@@ -1168,6 +1179,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_ss = sub.add_parser("score-sentiment", help="nightly: the sentiment score of every news item and filing not scored yet (task #365; finlit/sentiment.py)")
     p_ss.add_argument("--limit", type=int, default=40000, help="items scored in this run")
     p_ss.add_argument("--max-minutes", type=float, default=30.0, help="stop after this many minutes; the next run continues")
+    p_rf = sub.add_parser("read-filings", help="nightly: the opening words of exchange filings that have none, from the first two pages of their PDFs, for the sentiment score (task #365; finlit/filing_text.py)")
+    p_rf.add_argument("--limit", type=int, default=300, help="PDFs read in this run")
+    p_rf.add_argument("--max-minutes", type=float, default=20.0, help="start no new PDF after this many minutes; the next run continues")
     p_dc = sub.add_parser("refresh-discovery", help="nightly: read each company's newest investor presentation (Documents) and put it in the Discovery themes (docs/DISCOVERY.md)")
     p_dc.add_argument("--limit", type=int, default=300, help="presentations read in this run")
     p_dc.add_argument("--max-minutes", type=float, default=40.0, help="start no new presentation after this many minutes")
@@ -1251,6 +1265,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_lf.add_argument("--history-seconds", type=float, default=90.0, help="at most this long filling missing previous-session open interest from Dhan's daily history")
     sub.add_parser("refresh-market-mood", help="every 30 minutes in the day: the Trading Lab's Market mood world headlines from Google News, scored by the sentiment model (lab/mood.py)")
     sub.add_parser("refresh-global-cues", help="twice a day: the Trading Lab's Global cues series from FRED's public download (US yields, Fed funds, dollar index, EUR/JPY/CNY, WTI and Brent; lab/global_cues.py)")
+    sub.add_parser("refresh-lab-oi-flow", help="every 3 minutes in market hours: the Trading Lab's OI Flow snapshot of each index's nearest-expiry option chain (site-wide chain turns; lab/oiflow.py)")
     p_cm = sub.add_parser("refresh-commodities", help="commodity prices: MCX futures from Dhan and international prices from metals.dev / MetalpriceAPI into Redis (--loop: keeps running)")
     p_cm.add_argument("--loop", action="store_true")
     p_hp = sub.add_parser("history-probe", help="how many yearly statements each source holds for a few old companies (recorded at /api/mf/status, run:history-probe)")
@@ -1529,6 +1544,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] == "ok" else 1
+        if args.cmd == "refresh-lab-oi-flow":
+            from .lab import oiflow as lab_oiflow
+            from .mf import record_run
+            if not settings.dhan_client_id:
+                print({"status": "failed", "error": "Dhan is not set up (DHAN_CLIENT_ID empty)"})
+                return 1
+            result = await lab_oiflow.refresh(store, settings)
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] == "ok" else 1
         if args.cmd == "refresh-instruments":
             from . import dhan
             from .mf import last_run_age_hours, record_run
@@ -1785,6 +1810,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from . import sentiment as sentiment_mod
             from .mf import record_run
             res = await sentiment_mod.score_pending(store, limit=args.limit, max_minutes=args.max_minutes)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            if res.get("status") == "partial":     # the scores are stored; most of a kind read neutral: shown as degraded with the reason, never a failure
+                from .jobs.reasons import PARTIAL_EXIT
+                log.warning("score-sentiment: %s", res.get("why"))
+                return PARTIAL_EXIT
+            return 0
+        if args.cmd == "read-filings":
+            from . import filing_text
+            from .mf import record_run
+            res = await filing_text.read_pending(store, limit=args.limit, max_minutes=args.max_minutes)
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0
