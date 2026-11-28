@@ -35,6 +35,10 @@ async def markets(app, monkeypatch):  # noqa: F811
     await indices.warm(app)
     assert (await macro.refresh(store, transport=macro_sites(), today=D(2026, 10, 23), full=True))["status"] in ("ok", "partial")
     assert (await flows.refresh(store, transport=flows_sites()[0], today=D(2026, 10, 23), nifty=flows_nifty))["status"] == "ok"
+    # As test_mf's own fixture does: start from empty fund tables. Funds another test file stored earlier would make the recorded AMFI file look
+    # far smaller than what is stored, and the refresh would (rightly) refuse it, so the result depended on which files ran before this one.
+    async with store.pool.acquire() as conn:
+        await conn.execute("TRUNCATE mf_history, mf_backfill, mf_meta, mf_schemes CASCADE")
     async with amfi_client() as c:
         assert (await mf.refresh(store, None, client=c))["status"] == "ok"
     s = Settings(upstox_access_token="placeholder", database_url=make_settings().database_url, redis_url=make_settings().redis_url)
