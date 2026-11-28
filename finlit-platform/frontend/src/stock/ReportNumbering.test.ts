@@ -45,7 +45,9 @@ describe("company report order: from the company out to its industry, its sector
   it("text that names a section number takes it from the order: Dividends' pointer to News and filings, the earnings checks, the filing scores", () => {
     expect(read("Sections2.tsx")).toContain('<a href="#news">{sectionNo("news")} News and filings</a>');
     expect(read("EarningsCash.tsx")).toContain('`Section ${sectionNo("earnings")} looks at this in step 3');
-    expect(read("FilingScores.tsx")).toContain('in Section {sectionNo("news")} or in');
+    // task #470: the filing scores sit under the filings list on the Company timeline, not in a numbered section, so they name the list instead
+    expect(read("FilingScores.tsx")).toContain("in the filings list above or in");
+    expect(read("FilingScores.tsx")).not.toContain("sectionNo(");
   });
 });
 

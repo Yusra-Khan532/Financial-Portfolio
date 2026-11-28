@@ -35,7 +35,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router";
 import raw from "../lib/__fixtures__/events-TDPOWERSYS-19nov.json";
 import type { Events } from "../lib/api";
-import { NewsSection } from "../stock/NewsSection";
+import { CompanyFilings as NewsSection } from "../stock/NewsSection";   // task #470: the filings moved to the Company timeline (CompanyFilings)
 
 describe("task #365: section 18 shows each filing's score and each tab's average", () => {
   it("matches filings by link (else date and title) and averages every group tab", () => {

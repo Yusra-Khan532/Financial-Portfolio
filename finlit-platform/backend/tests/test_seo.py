@@ -172,7 +172,7 @@ async def test_head_requests_are_answered_like_get(site):
 def test_static_pages_carry_real_text_and_many_links_without_scripts():
     """Audit tools that do not run scripts judge the page by this block: enough words, section headings and internal links."""
     import re
-    for path in ("", "screener", "sip-calculator"):
+    for path in ("", "screener", "sip-calculator", "xirr-calculator", "sharpe-ratio-calculator", "sortino-ratio-calculator"):   # task #474: the two ratio calculators too
         body = seo.render_static(BASE, path).body
         words = len(re.sub(r"<[^>]+>", " ", body).split())
         assert words >= 450 and body.count("<h2") >= 3 and body.count("<a ") >= 30, (path, words)
@@ -228,11 +228,42 @@ def test_the_organization_names_its_founder_and_linkedin_and_never_a_made_up_pho
     assert "telephone" not in json.dumps(org) and "0000000" not in json.dumps(org)
 
 
+def test_the_company_timeline_is_a_public_page_and_each_company_timeline_is_known():
+    """Task #470: the Company timeline (/timeline) holds the filings, news and presentations with their filters and the Sentiment analysis that left the
+    company report; /timeline/<SYMBOL> is one company's. Both must be known, or the server answers 404, and neither is private."""
+    assert seo.is_known("timeline") is True and seo.is_known("timeline/RELIANCE") is True
+    assert seo.is_known("timeline/RELIANCE/extra") is False
+    assert not seo.is_private("timeline") and not seo.is_private("timeline/TCS")
+    page = seo.inject(INDEX, seo.render_static(BASE, "timeline"))
+    assert f'<link rel="canonical" href="{BASE}/timeline">' in page and "<h1>Company timeline</h1>" in page
+    assert 'path="timeline"' in APP_TSX and 'path="timeline/:symbol"' in APP_TSX
+    assert seo.render_generic(BASE, "timeline/TCS").status == 200
+
+
 def test_a_long_fund_name_is_cut_at_a_whole_word_in_the_title():
     import datetime
     row = {"name": "Aditya Birla Sun Life Banking & PSU Debt Fund", "amc": "A", "category": "Debt - Banking", "plan": "Direct", "option_class": "Growth", "nav": 1.0, "nav_date": datetime.date(2026, 11, 9), "active": True}
     t = seo.render_fund(BASE, 1, row).title
     assert len(t) <= 70 and "Debt NAV and Returns" in t and "Fun " not in t
+
+
+def test_task_474_the_sharpe_and_sortino_calculators_are_public_indexed_pages_in_the_sitemap():
+    """Task #474: /sharpe-ratio-calculator and /sortino-ratio-calculator are real addresses (not a 404 to crawlers), each with its own head, and both in the sitemap."""
+    from datetime import date as _d
+    sitemap = seo.sitemap_xml(BASE, [], _d(2026, 11, 28))
+    for path, title, h1 in (("sharpe-ratio-calculator", "Sharpe Ratio Calculator: Return per Unit of Risk | FinLit", "Sharpe ratio calculator"),
+                            ("sortino-ratio-calculator", "Sortino Ratio Calculator: Return per Unit of Downside | FinLit", "Sortino ratio calculator")):
+        assert seo.is_known(path) is True and not seo.is_private(path)
+        r = seo.render_static(BASE, path)
+        assert r.status == 200 and f"<title>{title}</title>" in r.head and "noindex" not in r.head and f'<link rel="canonical" href="{BASE}/{path}"' in r.head
+        assert f"<h1>{h1}</h1>" in r.body
+        assert f"<loc>{BASE}/{path}</loc>" in sitemap
+
+
+async def test_task_474_the_server_answers_200_for_both_calculators(site):
+    """The React routes exist; without the PUBLIC entries the server would answer 404 to the same addresses."""
+    for path in ("/sharpe-ratio-calculator", "/sortino-ratio-calculator"):
+        assert (await site.get(path)).status_code == 200, path
 
 
 async def test_the_retired_addresses_answer_301_with_the_query_dropped(site):
@@ -243,3 +274,13 @@ async def test_the_retired_addresses_answer_301_with_the_query_dropped(site):
         for r in (await site.get(path), await site.head(path)):
             assert r.status_code == 301 and r.headers["location"] == to, path
     assert (await site.get("/advanced-score-screener")).status_code == 200
+
+
+def test_task_439_the_xirr_calculator_is_a_public_indexed_page_in_the_sitemap():
+    """Task #439: /xirr-calculator is a real address (not a 404 to crawlers), with its own head and listed in the sitemap beside the SIP calculator."""
+    assert seo.is_known("xirr-calculator") is True and not seo.is_private("xirr-calculator")
+    r = seo.render_static(BASE, "xirr-calculator")
+    assert r.status == 200 and "<title>XIRR Calculator: SIP and Mutual Fund Returns by Date | FinLit</title>" in r.head and "noindex" not in r.head
+    assert "<h1>XIRR calculator</h1>" in r.body
+    from datetime import date as _d
+    assert f"<loc>{BASE}/xirr-calculator</loc>" in seo.sitemap_xml(BASE, [], _d(2026, 11, 28))

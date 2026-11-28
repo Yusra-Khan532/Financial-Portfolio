@@ -501,7 +501,9 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         """Always-cheap liveness check: touches no database, so platform health checks and keep-alive pings cannot keep a metered (serverless) database awake."""
         return JSONResponse({"ok": True}, headers={"Cache-Control": "no-store"})
 
-    health_cache = {"t": 0.0, "postgres": True}
+    # "t" starts as "never checked" (-inf), not 0: time.monotonic() counts from the machine's boot, so with 0 a machine up for less than 10 minutes
+    # (a fresh CI runner, the server right after a restart) took the first answer as fresh and never asked Postgres, even with a visitor on the site
+    health_cache = {"t": float("-inf"), "postgres": True}
 
     async def health_status() -> dict:
         """Redis is checked every time. Postgres only when it matters: a monitor polling this URL must not keep the metered database awake, so the last
@@ -889,9 +891,12 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.lab.global_cues", fromlist=["router"]).router)  # /api/lab/global: Trading Lab > Global cues (docs/GLOBAL-MARKETS.md)
     app.include_router(__import__("finlit.lab.zones", fromlist=["router"]).router)  # /api/lab/zones/{symbol}: Trading Lab > Stock zones (docs/TRADING-LAB.md)
     app.include_router(__import__("finlit.lab.rsi", fromlist=["router"]).router)    # /api/lab/rsi: Trading Lab > RSI heatmap (docs/TRADING-LAB.md)
+    app.include_router(__import__("finlit.lab.walls", fromlist=["router"]).router)  # /api/lab/zones/{symbol}/walls: Stock zones > Liquidity map (option walls)
     app.include_router(__import__("finlit.lab.timemachine", fromlist=["router"]).router)   # POST /api/lab/timemachine: Trading Lab > Time Machine (docs/TRADING-LAB.md)
     app.include_router(__import__("finlit.lab.journal", fromlist=["router"]).router)  # /api/lab/journal: Trading Lab > Trading journal, private to each member
+    app.include_router(__import__("finlit.lab.mood", fromlist=["router"]).router)  # /api/lab/mood: Trading Lab > Market mood (docs/GLOBAL-MARKETS.md)
     app.include_router(__import__("finlit.lab.oiflow", fromlist=["router"]).router)   # /api/lab/oiflow/{u}: OI Flow, Lab members only
+    app.include_router(__import__("finlit.lab.risk", fromlist=["router"]).router)   # /api/lab/risk/{symbol}: Trading Lab > Risk read-out (docs/TRADING-LAB.md)
     app.include_router(__import__("finlit.jobs.status", fromlist=["router"]).router)   # GET /api/jobs/status: public, read-only (every job, every dataset's freshness, the pause)
     app.include_router(__import__("finlit.dbusage", fromlist=["admin"]).admin)   # /api/admin/db-usage: top statements by rows returned
     app.include_router(__import__("finlit.storage", fromlist=["admin"]).admin)   # /api/admin/storage: disk, database by table, backups, growth

@@ -1,36 +1,44 @@
-// Sector Rotation (/sectors/rotation), developer file 31 (task #332, 23 Nov 2026): the shorter page with six additions. Simple view: the header, How to read (one
-// line), the section bar, Today in one minute, Your sectors, three boxes with a switch (All N · What changed · Ranking checks), Inside a sector and Words. Full
-// table view: two callouts and one box (Ranking · Six months of ranks · 12-week change · May change next week). ?show=sectors|industries, ?view=full and &tab= (box
-// 1's open tab); each box remembers its tab for the member. Every figure is the server's (GET /api/rotation, /api/sectors, /api/sectors/membership,
-// /api/results/quarter?view=industries, /api/sectors/<slug>, /api/prism/scores). Describes how industries have done against the average group; never advice.
-import { useEffect, useMemo, useState } from "react";
+// Sector Rotation (/sectors/rotation), developer file 31 (task #332, 23 Nov 2026), made simpler by developer file 43 (task #449, 28 Nov 2026). Simple view: the header
+// (the yardstick as one line, the wallet key, the ⋯ menu with How to read, What the labels mean and Words on this page), the step bar (1 Today → 2 Your sectors ·
+// GO DEEPER · 3 All sectors → 4 What changed → 5 Ranking checks → 6 Inside a sector; one section at a time, or All sections), each step ending with its previous
+// and next row. Full table view: one box (1 Ranking · 2 Six months of ranks · 3 12-week change · 4 May change next week). ?show=sectors|industries, ?view=full and
+// &tab= (box 1's open tab); each box remembers its tab for the member. Every figure is the server's (GET /api/rotation, /api/sectors, /api/sectors/membership,
+// /api/search/quotes, /api/results/quarter?view=industries, /api/sectors/<slug>, /api/prism/scores). Describes how groups have done against the average group;
+// never advice.
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { useDocTitle } from "../lib/title";
 import { useAuth } from "../lib/auth";
 import { usePortfolio } from "../lib/portfolio";
 import { useWatchlist } from "../lib/watchlist";
-import { ApiError, apiGet } from "../lib/api";
+import { ApiError, apiGet, useQuotesFor } from "../lib/api";
 import { failureText, useRotationMap } from "../lib/rotation";
-import { useSectorBoard, type GroupRow } from "../lib/sectors";
-import { NSE_SECTOR_COUNT, allSectors, short } from "../lib/pulsePack";   // task #448 (05 §1): "22 NSE sectors, 3 too small to rank", never "19 sectors"
+import { useSectorBoard, type GroupRow, type IndustryPage } from "../lib/sectors";
+import { sectorsIn, short } from "../lib/pulsePack";
 import { fullCards, gw, mayMoveRows, movedRows } from "../lib/rotationPack";
 import { BOX_TABS, firstVisit, mineOf, openTab, readTab, saveTab, type BoxId, type MemberShares } from "../lib/rotation332";
+import { forYou, newSteps, sectorsFact, seenFromPrefs, seenKey, stepsFor, withSeen, type StepId } from "../lib/rotation449";
+import { prefs, usePrefs } from "../lib/prefs";
+import { installEvenGaps } from "../lib/rotationGaps";
+import { TOP_BARS, installStickyHeads } from "../lib/stickyHeads";
 import { TabGroup } from "../components/TabGroup";
 import { AlertBell } from "../components/sectors/pack/SectorAlert";
 import { Blank } from "../components/sectors/Parts";
-import { Cards, Tip } from "../components/sectors/pack/Common";
+import { Tip } from "../components/sectors/pack/Common";
 import { PackHead, type View } from "../components/sectors/pack/PulseHead";
 import { RotationGuide } from "../components/sectors/pack/Guide";
-import { Words } from "../components/sectors/pack/PulseSimple";
 import { AheadRot, ChangedRot, FourBoxes, MapRot, MayMoveRot, RankMovesRot, ROT_WORDS } from "../components/rotation/pack/RotationSimple";
 import { RankingRot, SixMonthRanks, TwelveWeeks } from "../components/rotation/pack/RotationTable";
-import { Inside, PriceResults, RotNav, TodayNew, WhatNextCards, YourNew, hoverCard } from "../components/rotation/pack/Rotation332";
+import { Inside, PriceResults, TodayNew, WhatNextCards, YourNew, hoverCard } from "../components/rotation/pack/Rotation332";
+import { AllAlert, ForYouCard, LabelsCard, MoreMenu, NewHere, NoShares, StepBar, StepFoot, TtkPill, Wallet, type ShareInfo } from "../components/rotation/pack/Rotation449";
+import type { Step as StepT } from "../lib/rotation449";
 import "../styles/sectors.css";
 import "../styles/sectors-pack.css";
 import "../styles/rotation-pack.css";
 import "../styles/sector-pages.css";
 import "../styles/rotation-332.css";
+import "../styles/rotation-449.css";
 import { showQuery, type Show } from "../lib/sectors";
 import { tw, useShow, useShowWords } from "../lib/groupWords";
 import { rw, rwCards } from "../lib/rotationWords";
@@ -40,23 +48,13 @@ const DESC = ("Money moves from one industry to another over months. This page s
 const HEAD_DESC = ("Which industries lead the market, which lag, and which are changing places over the months.");   // the header's one line (founder, 22 Nov 2026)
 const WEEKDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-/** The yardstick (fault 2, confirmed in the code): both views measure against the Industries view's average group (finlit_technicals/batch.py write_level_files passes
- *  the industry rotation's benchmark to the Sectors view), so the box and the guide both say "all N industry groups counted equally". */
-function Yardstick({ n, show, groups }: { n: number; show: Show; groups: number | null }) {
-  if (show === "sectors") return (
-    <aside className="sp-side rp-yard" aria-label="The yardstick">
-      <p className="sp-side-k">The yardstick<Tip text="The yardstick. The same as in the Industries view: the average group, all the industry groups counted equally. Each sector is measured against it, so a sector's figures and an industry's figures can be compared directly." /></p>
-      <p className="rp-yard-t">The average group</p>
-      <p className="sp-side-x">{groups != null ? `All ${groups} industry groups counted equally, as in the Industries view.` : "The industry groups counted equally, as in the Industries view."} Every figure on this page says how far a sector is ahead of (+) or behind (−) this average.</p>
-    </aside>
-  );
-  return (
-    <aside className="sp-side rp-yard" aria-label="The yardstick">
-      <p className="sp-side-k">The yardstick<Tip text="The yardstick. Every group (an NSE industry, or a sector group of small industries) is measured against the average group: all the groups counted equally, so a large one does not count for more than a small one." /></p>
-      <p className="rp-yard-t">The average group</p>
-      <p className="sp-side-x">All {n} groups counted equally. Every figure on this page says how far an industry is ahead of (+) or behind (−) this average.</p>
-    </aside>
-  );
+/** The yardstick (fault 2, confirmed in the code): both views measure against the Industries view's average group. Task #449 (01 §2): the side box is one line
+ *  under the page's facts; its i keeps the side box's own explanation. */
+function YardLine({ n, show, groups }: { n: number; show: Show; groups: number | null }) {
+  const text = show === "sectors"
+    ? `The yardstick: the average group. The same as in the Industries view: ${groups != null ? `all ${groups} industry groups counted equally` : "the industry groups counted equally"}. Each sector is measured against it, so a sector's figures and an industry's figures can be compared directly. Every figure on this page says how far a sector is ahead of (+) or behind (−) this average.`
+    : `The yardstick: the average group. Every group (an NSE industry, or a sector group of small industries) is measured against it: all ${n} groups counted equally, so a large one does not count for more than a small one. Every figure on this page says how far an industry is ahead of (+) or behind (−) this average.`;
+  return <p className="r49-ml"><b>The yardstick:</b> The average group<Tip text={text} label="About “The yardstick”" /></p>;
 }
 
 /** One box's open tab: the address for box 1 (&tab=), the member's last tab for each box, tab 1 on a first visit. */
@@ -68,6 +66,13 @@ function useBoxTab(box: BoxId, params: URLSearchParams, setParams: (p: URLSearch
   };
   return [tab, pick] as const;
 }
+
+/** One step of the Simple view: shown alone (one section at a time) or with the others (All sections); its previous and next row at the end. */
+function Step({ id, all, cur, steps, go, children }: { id: StepId; all: boolean; cur: StepId; steps: StepT[]; go: (s: StepId) => void; children: ReactNode }) {
+  return <div className="r49-step" data-r49-step={id} id={`r49-${id}`} hidden={!all && cur !== id}>{children}{!all && <StepFoot steps={steps} id={id} onGo={go} />}</div>;
+}
+
+const ss = { get: (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch { /* private mode */ } } };
 
 export function SectorRotationPage() {
   useDocTitle(TITLE, rw(DESC));
@@ -81,7 +86,8 @@ export function SectorRotationPage() {
   const indRot = useRotationMap("industries", ready && sectors);      // the yardstick's own count of industry groups
   const { user } = useAuth();
   const held = usePortfolio().holdings, wl = useWatchlist();
-  const heldSyms = useMemo(() => [...new Set(held.map((x) => x.symbol.toUpperCase()))].sort(), [held]);
+  const owned = useMemo(() => held.filter((x) => x.owned !== false), [held]);
+  const heldSyms = useMemo(() => [...new Set(owned.map((x) => x.symbol.toUpperCase()))].sort(), [owned]);
   const watchSyms = useMemo(() => [...new Set(wl.lists.flatMap((l) => l.symbols.map((s) => s.toUpperCase())))].sort(), [wl]);
   const key = [...new Set([...heldSyms, ...watchSyms])].sort().join(",");
   const mem = useQuery<{ groups: Record<string, { slug: string }> }, ApiError>({ queryKey: ["sectors", "membership", key, show], queryFn: () => apiGet(`/api/sectors/membership?symbols=${encodeURIComponent(key)}` + showQuery(show, false)), enabled: key.length > 0, staleTime: 3_600_000, retry: false });
@@ -92,71 +98,148 @@ export function SectorRotationPage() {
     return { held: hm, watched: wm };
   }, [mem.data, heldSyms, watchSyms]);
   const mine = useMemo(() => mineOf(ms), [ms]);
+  const wal = useMemo(() => new Set(ms.held.keys()), [ms]);           // task #449 (04 §1): the wallet marks only the groups the member holds shares in
   const watchedOnly = useMemo(() => new Set([...ms.watched.keys()].filter((s) => !ms.held.has(s))), [ms]);
   const pulse = useMemo(() => new Map<string, GroupRow>((bq.data?.rows ?? []).map((r) => [r.slug, r])), [bq.data]);
+  // 06: each share counts as quantity × last close
+  const quotes = useQuotesFor(heldSyms);
+  const value = useMemo(() => {
+    const price = new Map((quotes.data?.rows ?? []).map((r) => [String(r[0]).toUpperCase(), r[1]]));
+    const qty = new Map<string, number>();
+    owned.forEach((h) => { const s = h.symbol.toUpperCase(); qty.set(s, (qty.get(s) ?? 0) + (h.side === "sell" ? -h.qty : h.qty)); });
+    const out = new Map<string, number>();
+    for (const [slug, syms] of ms.held) out.set(slug, syms.reduce((a, s) => a + Math.max(0, qty.get(s) ?? 0) * (price.get(s) ?? 0), 0));
+    // the shares with no NSE sector / industry (Count by's grey part)
+    const inGroup = new Set([...ms.held.values()].flat()), loose = mem.data ? heldSyms.filter((s) => !inGroup.has(s)) : [];
+    const none = { value: loose.reduce((a, s) => a + Math.max(0, qty.get(s) ?? 0) * (price.get(s) ?? 0), 0), count: loose.length };
+    return Object.assign(out, { none });
+  }, [quotes.data, owned, ms, mem.data, heldSyms]);
+  // 04 §2: the member's shares' peer labels, from each of their groups' stock lists (the same answers Inside a sector reads)
+  const slugs = useMemo(() => [...mine].sort(), [mine]);
+  const pages = useQueries({ queries: slugs.map((s) => ({ queryKey: ["sector", s, sectors ? "sectors" : "industries"], queryFn: () => apiGet<IndustryPage>(`/api/sectors/${encodeURIComponent(s)}` + showQuery(show)), staleTime: 300_000, retry: false })) });
+  const peerSig = pages.map((p) => p.dataUpdatedAt).join(",");
+  const peers = useMemo(() => {
+    const out = new Map<string, string | null>();
+    pages.forEach((p) => (p.data?.stocks ?? []).forEach((s) => out.set(s.symbol.toUpperCase(), s.peer_label ?? null)));
+    return out;
+  }, [peerSig]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const shareInfo = useMemo(() => new Map([...ms.held].map(([k, v]) => [k, v.map((sym): ShareInfo => ({ sym, peer: peers.get(sym) ?? null }))])), [ms, peers]);
   const [whyOpen] = useState(firstVisit);
   const [allTab, setAllTab] = useBoxTab("all", params, setParams), [chgTab, setChgTab] = useBoxTab("chg", params, setParams);
   const [chkTab, setChkTab] = useBoxTab("chk", params, setParams), [fullTab, setFullTab] = useBoxTab("full", params, setParams);
   const m = q.data;
   useEffect(() => { document.documentElement.style.setProperty("--pzn-stick", "70px"); }, []);
+  // task #449 (03 §1, §4): every table keeps even gaps between its columns, and a long table's header row stays in view under the bars stuck at the top
+  // (the site header, the step bar and a box's tab bar), with the company report's mechanism (lib/stickyHeads.ts)
+  const pageRef = useRef<HTMLDivElement>(null);
+  const ready449 = !!q.data;
+  useEffect(() => (ready449 && pageRef.current ? installEvenGaps(pageRef.current, "table:not(.r49-yt)") : undefined), [ready449]);
+  useEffect(() => (ready449 && pageRef.current ? installStickyHeads(pageRef.current, "table", `${TOP_BARS}, .r49-barslot, .sx-bar-stick`) : undefined), [ready449]);
   const d = m?.date ? new Date(m.date + "T00:00:00Z") : null;
   const unranked = m?.rows.filter((r) => r.rank == null).map((r) => short(r.name)) ?? [];
   const nRanked = m?.rows.filter((r) => r.rank != null).length ?? 0;
-  // fault 3 (37 ranked, 38 in boxes): the data is right to give such a group a box (its 6-month and 1-month readings exist) and no rank (a rank compares a full year,
-  // which it does not have yet), so the header says why it has a box and no rank
-  const meta = m ? <>Updated after the weekly close, {d ? `${WEEKDAY[d.getUTCDay()]} ${m.date_label ?? m.date}` : m.date} · {sectors ? `${NSE_SECTOR_COUNT} NSE sectors, ${NSE_SECTOR_COUNT - nRanked} too small to rank` : `${gw(nRanked)} ranked`}<Tip text={rw("Each week every industry with a full year of readings is ranked, 1 the strongest. One with less has a box (it has the 6-month and 1-month readings) but no rank yet.")} />
-    {unranked.length > 0 && <> · {unranked.join(", ")} {unranked.length === 1 ? "has" : "have"} a box but no rank yet: a rank needs a full year of readings</>}</> : null;
+  const nShares = heldSyms.length + watchSyms.length;
+  const [ask, setAsk] = useState<string | null>(null);
+  // the facts: a fact that comes after an i button starts its own line (01 §2); "22 NSE sectors, 3 too small to rank" from the feed (05 §1)
+  const meta = m ? <>
+    <p className="r49-ml">Updated after the weekly close, {d ? `${WEEKDAY[d.getUTCDay()]} ${m.date_label ?? m.date}` : m.date} · {sectors ? sectorsFact(nRanked, Math.max(0, sectorsIn(bq.data) - nRanked)) : `${gw(nRanked)} ranked`}<Tip label="About “ranked”" text={rw("Each week every industry with a full year of readings is ranked, 1 the strongest. One with less has a box (it has the 6-month and 1-month readings) but no rank yet.") + (sectors ? " NSE has 22 sectors; the ones with too few actively traded stocks for a steady reading are too small to rank." : "")} /></p>
+    {unranked.length > 0 && <p className="r49-ml">{unranked.join(", ")} {unranked.length === 1 ? "has" : "have"} a box but no rank yet: a rank needs a full year of readings.</p>}
+    <YardLine n={m.rows.length} show={show} groups={indRot.data?.rows.length ?? null} />
+    {wal.size > 0 && <p className="r49-ml r49-key"><Wallet spoken /> marks {sectors ? "a sector" : "a group"} or a stock you hold shares in</p>}
+  </> : null;
   const disclaimer = m ? tw(`Describes past prices of NSE industry groups against the average group; not a forecast and not a recommendation to buy, sell or hold any security. NSE daily data, equal-weighted industry groups, the same counted stocks as Sector Pulse. Data as of ${d ? `${WEEKDAY[d.getUTCDay()]} ${m.date_label ?? m.date}` : m.date}, after the close.`) : "";
-  const allName = m ? (sectors ? allSectors(m.rows.length) : `All ${m.rows.length} groups`) : "All";   // task #436: "19 of the 22 sectors"
+  const allName = sectors ? "All sectors" : "All groups";                  // 05 §1: never "19 sectors" for NSE's sectors
   const hover = m ? hoverCard(m, pulse, mine, watchedOnly) : undefined;
   const bell = (r: { slug: string; name: string }) => <AlertBell slug={r.slug} name={short(r.name)} compact />;
+  const more = m ? <MoreMenu ask={ask} onAsked={() => setAsk(null)} items={[
+    { key: "guide", label: "How to read and use this page", content: <RotationGuide inPanel ranked={nRanked} yardstick={sectors ? indRot.data?.rows.length ?? null : m.rows.length} sectors={sectors} /> },
+    { key: "labels", label: "What the labels mean", content: <LabelsCard sectors={sectors} /> },
+    { key: "words", label: "Words on this page", content: <dl className="sp-words">{ROT_WORDS.map(([t, x]) => <div key={t}><dt>{rw(t)}.</dt><dd>{rw(x)}</dd></div>)}</dl> },
+  ]} /> : null;
+
+  // ---------------------------------------------------------------------------------------------- the steps (01 §1)
+  const steps = stepsFor(sectors, nShares > 0);
+  const stepKey = `rp449:step:${show}`, allKey = `rp449:all:${show}`;
+  const [curRaw, setCur] = useState<StepId>(() => (ss.get(stepKey) as StepId) || "today");
+  const [all, setAll] = useState(() => ss.get(allKey) === "1");
+  useEffect(() => { setCur((ss.get(stepKey) as StepId) || "today"); setAll(ss.get(allKey) === "1"); }, [show]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const cur: StepId = steps.some((s) => s.id === curRaw) ? curRaw : "today";
+  // 01 §1, saving it: a member's seen steps are kept in prefs.viewsSeen (their account); a visitor's for the browser session
+  const sk = m ? seenKey(sectors, m.date) : "";
+  const viewsSeen = usePrefs().viewsSeen;
+  const [visitorSeen, setVisitorSeen] = useState<Set<StepId>>(new Set());
+  useEffect(() => { setVisitorSeen(new Set(JSON.parse(ss.get(sk) || "[]") as StepId[])); }, [sk]);
+  const seen = user && m ? seenFromPrefs(viewsSeen, sectors, m.date) : visitorSeen;
+  const markSeen = (ids: StepId[]) => {
+    if (!sk || !m) return;
+    if (user) { const next = withSeen(prefs.get().viewsSeen, sectors, m.date, ids); if (next.length !== prefs.get().viewsSeen.length || next.some((x, i) => x !== prefs.get().viewsSeen[i])) prefs.set({ viewsSeen: next }); return; }
+    const n = new Set([...visitorSeen, ...ids]); setVisitorSeen(n); ss.set(sk, JSON.stringify([...n]));
+  };
+  const fresh = m ? newSteps(m, wal) : new Set<StepId>();
+  const dots = new Set([...fresh].filter((x) => !seen.has(x) && !(x === cur && !all) && steps.some((s) => s.id === x)));
+  useEffect(() => { if (m && view === "simple") markSeen(all ? steps.map((s) => s.id) : [cur]); }, [cur, all, sk, view]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const bar = useRef<HTMLDivElement>(null);
+  const go = (id: StepId) => {
+    setCur(id); ss.set(stepKey, id);
+    requestAnimationFrame(() => {
+      if (all) { document.querySelector(`[data-r49-step="${id}"]`)?.scrollIntoView({ block: "start" }); return; }
+      const b = bar.current; if (b && b.getBoundingClientRect().top < 0) b.scrollIntoView({ block: "start" });   // back to the bar when the page was below it
+    });
+  };
+  const flipAll = () => { const v = !all; setAll(v); ss.set(allKey, v ? "1" : "0"); };
+  const sp = { all, cur, steps, go };
+
+  const f = m ? forYou(m, wal, value) : null;
+  const top = m ? <>
+    <NewHere sectors={sectors} onLabels={() => setAsk("labels")} />
+    {wal.size > 0 && f ? <ForYouCard f={f} m={m} pulse={pulse} shares={shareInfo} nShares={heldSyms.length} sectors={sectors} onAll={() => go("yours")}
+      alert={<AllAlert slugs={[...wal].sort()} signedIn={!!user} sectors={sectors} />} />
+      : nShares === 0 ? <NoShares signedIn={!!user} sectors={sectors} /> : null}
+  </> : null;
+
   return (
-    <div className="wrap sx sp rp sx-new" data-testid="sector-rotation">
-      <PackHead page="rotation" title={TITLE} desc={rw(HEAD_DESC)} meta={meta} view={view} onView={setView} industries={m?.rows ?? []} show={show} onShow={setShow} findHint={sectors ? "A sector, e.g. Healthcare" : "An industry, e.g. Banks"} side={m ? <Yardstick n={m.rows.length} show={show} groups={indRot.data?.rows.length ?? null} /> : null} />
+    <div ref={pageRef} className="wrap sx sp rp sx-new r49" data-testid="sector-rotation">
+      <PackHead page="rotation" title={TITLE} desc={rw(HEAD_DESC)} meta={meta} view={view} onView={setView} industries={m?.rows ?? []} show={show} onShow={setShow} findHint={sectors ? "A sector, e.g. Healthcare" : "An industry, e.g. Banks"} side={null} more={more} />
       {pending && show === "industries" && <p className="sp-note sp-pending">{pending}</p>}
       {(q.isLoading || !ready) && <div className="sx-skel sp-sec" role="status" aria-label="Loading the rotation readings" />}
       {q.isError && <div className="sp-sec"><Blank title={sectors ? "The Sectors view is not available right now" : "Sector Rotation is not available right now"} reason={failureText(q.error)}>
         <button type="button" className="btn" onClick={() => q.refetch()}>Try again</button>{sectors && <button type="button" className="btn" onClick={() => setShow("industries")}>Show industries</button>}</Blank></div>}
-      {m && <RotationGuide ranked={nRanked} yardstick={sectors ? indRot.data?.rows.length ?? null : m.rows.length} sectors={sectors} />}
       {m && view === "simple" && <>
-        <RotNav items={[{ id: "sx-today", label: "Today" }, { id: "sx-yours", label: sectors ? "Your sectors" : "Your groups" }, { id: "sx-all", label: allName }, { id: "sx-chg", label: "What changed" },
-          { id: "sx-chk", label: "Ranking checks" }, { id: "sx-inside", label: sectors ? "Inside a sector" : "Inside an industry" }, { id: "sx-words", label: "Words explained" }]} />
-        <TodayNew m={m} mine={mine} pulse={pulse} />
-        <YourNew m={m} ms={ms} pulse={pulse} signedIn={!!user} sectors={sectors} whyOpen={whyOpen} />
-        <div className="sx-box" data-box="all" id="sx-all">
+        <div ref={bar} className="r49-barslot"><StepBar steps={steps} cur={cur} all={all} dots={dots} onGo={go} onAll={flipAll} /></div>
+        <Step {...sp} id="today"><TodayNew m={m} mine={mine} pulse={pulse} top={top} sectors={sectors} /></Step>
+        {nShares > 0 && <Step {...sp} id="yours"><YourNew m={m} ms={ms} pulse={pulse} signedIn={!!user} sectors={sectors} whyOpen={whyOpen} peers={peers} share={f?.share ?? new Map()} total={{ held: heldSyms.length, watched: watchSyms.length }} count={{ value, held: ms.held, none: value.none, peers }} /></Step>}
+        <Step {...sp} id="all"><div className="sx-box" data-box="all" id="sx-all">
           <TabGroup className="sx-bar" title={allName} noun="ways to look" hint="press one" label={allName} next={false} value={allTab} onChange={setAllTab} views={[
-            { key: "four", label: "Four boxes", content: <FourBoxes m={m} mine={mine} /> },
+            { key: "four", label: "Four boxes", content: <FourBoxes m={m} mine={mine} wal={wal} /> },
             { key: "map", label: "Map", content: <MapRot m={m} mine={mine} pulse={pulse} watched={watchedOnly} cards={1} hover={hover} /> },
-            { key: "ahead", label: "Who is ahead", content: <AheadRot m={m} cards={2} /> },
-            { key: "moves", label: "Rank moves", content: <RankMovesRot m={m} mine={mine} cards={1} /> },
+            { key: "ahead", label: "Who is ahead", content: <AheadRot m={m} cards={2} wal={wal} /> },
+            { key: "moves", label: "Rank moves", content: <RankMovesRot m={m} mine={mine} cards={1} wal={wal} /> },
           ]} />
-        </div>
-        <div className="sx-box" data-box="chg" id="sx-chg">
+        </div></Step>
+        <Step {...sp} id="chg"><div className="sx-box" data-box="chg" id="sx-chg">
           <TabGroup className="sx-bar" title="What changed" noun="tabs" hint="this week and next · press one" label="What changed" next={false} value={chgTab} onChange={setChgTab} views={[
-            { key: "changed", label: "Changed this week", note: String(movedRows(m).length), content: <ChangedRot m={m} mine={mine} pulse={pulse} /> },
-            { key: "next", label: "May change next week", note: String(mayMoveRows(m).length), content: <MayMoveRot m={m} mine={mine} pulse={pulse} why={false} /> },
+            { key: "changed", label: "Changed this week", note: String(movedRows(m).length), content: <ChangedRot m={m} mine={mine} pulse={pulse} wal={wal} sectors={sectors} /> },
+            { key: "next", label: "May change next week", note: String(mayMoveRows(m).length), content: <MayMoveRot m={m} mine={mine} pulse={pulse} why={false} wal={wal} sectors={sectors} /> },
           ]} />
-        </div>
-        <div className="sx-box" data-box="chk" id="sx-chk">
+        </div></Step>
+        <Step {...sp} id="chk"><div className="sx-box" data-box="chk" id="sx-chk">
           <TabGroup className="sx-bar" title="Two checks on the ranking" noun="checks" hint="press one" label="Two checks on the ranking" next={false} value={chkTab} onChange={setChkTab} views={[
-            { key: "results", label: "Against results", chip: "new", content: <PriceResults m={m} mine={mine} sectors={sectors} /> },
-            { key: "next", label: "What happened next", chip: "new", content: <WhatNextCards m={m} sectors={sectors} /> },
+            { key: "results", label: "Against results", content: <PriceResults m={m} mine={mine} sectors={sectors} wal={wal} /> },
+            { key: "next", label: "What happened next", content: <WhatNextCards m={m} sectors={sectors} /> },
           ]} />
-        </div>
-        <Inside m={m} held={[...ms.held.keys()]} watched={[...ms.watched.keys()]} mine={mine} pulse={pulse} sectors={sectors} syms={new Set(heldSyms)} />
-        <div id="sx-words"><Words items={ROT_WORDS.map(([t, d]) => [rw(t), rw(d)] as [string, string])} /></div>
+        </div></Step>
+        <Step {...sp} id="inside"><Inside m={m} held={[...ms.held.keys()]} watched={[...ms.watched.keys()]} pulse={pulse} sectors={sectors} syms={new Set(heldSyms)} /></Step>
       </>}
       {m && view === "full" && <>
-        <Cards items={rwCards(fullCards(m).slice(0, 2))} />
+        <div className="r49-fullttk"><TtkPill items={rwCards(fullCards(m).slice(0, 2))} /></div>
         <div className="sx-box sx-box-full" data-box="full" id="sx-full">
-          <TabGroup className="sx-bar sx-bar-stick" title={sectors ? `${allSectors(m.rows.length)}, every number` : `All ${m.rows.length} groups, every number`} noun="tables" hint="press one" label="Full table" next={false} value={fullTab} onChange={setFullTab} views={[
-            { key: "ranking", label: "Ranking", content: <RankingRot m={m} mine={mine} pulse={pulse} bell={bell} /> },
+          <TabGroup className="sx-bar sx-bar-stick" title={sectors ? "Every ranked sector, every number" : `All ${m.rows.length} groups, every number`} noun="tables" hint="press one" label="Full table" next={false} value={fullTab} onChange={setFullTab} views={[
+            { key: "ranking", label: "Ranking", content: <RankingRot m={m} mine={mine} pulse={pulse} bell={bell} wal={wal} /> },
             { key: "six", label: "Six months of ranks", content: <SixMonthRanks m={m} /> },
-            { key: "twelve", label: "12-week change", content: <TwelveWeeks m={m} mine={mine} /> },
-            { key: "next", label: "May change next week", note: String(mayMoveRows(m).length), content: <MayMoveRot m={m} mine={mine} pulse={pulse} sub="Its newest weekly reading already sits in another box. If next week agrees, it moves." why={false} /> },
+            { key: "twelve", label: "12-week change", content: <TwelveWeeks m={m} mine={mine} wal={wal} /> },
+            { key: "next", label: "May change next week", note: `(${mayMoveRows(m).length})`, content: <MayMoveRot m={m} mine={mine} pulse={pulse} wal={wal} sectors={sectors} why={false} /> },
           ]} />
         </div>
-        <div id="sx-words"><Words items={ROT_WORDS.map(([t, d]) => [rw(t), rw(d)] as [string, string])} /></div>
       </>}
       {m && <p className="sp-disclaimer">{disclaimer}</p>}
     </div>

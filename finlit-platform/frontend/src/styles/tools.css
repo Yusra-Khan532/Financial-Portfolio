@@ -117,7 +117,7 @@
 .mb-tip em { white-space: nowrap; }
 
 /* ---- header Tools menu ---- */
-.dd { position: relative; display: inline-flex; } .ddb { display: inline-flex; gap: 6px; align-items: center; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 0; opacity: .85; } .ddb:hover, .ddb.hl { opacity: 1; color: var(--gold); } .ddb svg { width: 11px; height: 11px; transform: rotate(90deg); }
+.dd { position: relative; display: inline-flex; } .ddb { display: inline-flex; gap: 6px; align-items: center; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 0; opacity: .85; } .ddb:hover, .ddb.hl { opacity: 1; color: var(--gold); }
 .ddm { position: absolute; top: calc(100% + 14px); left: -12px; z-index: 70; width: 290px; display: none; gap: 2px; padding: 8px; border-radius: var(--r-card); border: 1px solid var(--border-strong); background: var(--s1); box-shadow: var(--lift); } .ddm.open, .dd:hover .ddm, .dd:focus-within .ddm { display: grid; }
 .ddm a { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: var(--r-ctl); color: var(--text); text-decoration: none; } .ddm a:hover { background: var(--gold-soft); } .ddi { width: 34px; height: 34px; flex: none; border-radius: var(--r-ctl); display: grid; place-items: center; color: var(--gold); background: var(--gold-soft); } .ddi svg { width: 16px; height: 16px; } .ddm b { display: block; font-size: var(--fs-14); } .ddm small { display: block; font-size: var(--fs-12); color: var(--faint); }
 
