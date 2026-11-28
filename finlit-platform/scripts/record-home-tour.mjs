@@ -208,7 +208,7 @@ const SECTIONS = [
   }],
   ["/sectors/rotation", "Sector Rotation", "Which industries are pulling ahead of the average, and which are falling behind", async (p) => async () => {
     await sleep(250); await hover(p, p.getByText("The average group").first(), 650); await sleep(400);
-    await click(p, p.locator("a.sp-secbar-c").filter({ hasText: /All \d+ sectors|Map/ }).first(), 650); await sleep(700);   // the page's own section bar
+    await click(p, p.locator("a.sp-secbar-c").filter({ hasText: /All \d+ sectors|\d+ of the \d+ sectors|Map/ }).first(), 650); await sleep(700);   // the page's own section bar
     await moveTo(p, 820, 470, 600); await sleep(300);
   }],
   ["/funds/122639", "Mutual Fund Score", "Every mutual fund scored 0 to 100, with the reasons", async (p) => async () => {
@@ -240,7 +240,7 @@ async function record() {
   }
   // the end card: the site's own logo, title and main button, on the page background
   await page.evaluate((theme) => { const d = document.createElement("div"); d.id = "tour-end"; document.getElementById("tour-cap")?.remove();
-    d.innerHTML = '<img src="/brand/finlit-ventures-logo-on-' + theme + '.png" alt=""><h2 class="ui-title ui-title--marketing">Research deeper.<br><em>Invest with clarity.</em></h2><p>Every listed Indian company, scored and explained.</p><a class="ui-btn ui-btn--primary">Start free at finlitventures.com</a>';
+    d.innerHTML = '<img src="/brand/finlit-ventures-logo-' + theme + '.png" alt=""><h2 class="ui-title ui-title--marketing">Research deeper.<br><em>Invest with clarity.</em></h2><p>Every listed Indian company, scored and explained.</p><a class="ui-btn ui-btn--primary">Start free at finlitventures.com</a>';
     document.body.appendChild(d); }, THEME);
   await sleep(300); const e0 = at(); await moveTo(page, 1500, 1000, 10); await sleep(3400); cuts.push({ url: "end", title: "End", from: e0, to: at() });
   const video = page.video(); await ctx.close(); const raw = await video.path(); await browser.close();
@@ -251,8 +251,11 @@ async function record() {
 function encode({ raw, cuts }, out) {
   const FADE = 0.4, vf = `crop=${W}:${CROP_H}:0:0,scale=1280:720:flags=lanczos,fps=30,format=yuv420p,setsar=1`;
   if (cuts.length !== LEN.length) throw new Error(`expected ${LEN.length} parts, recorded ${cuts.length}`);
-  // each part cut to its fixed length: what played longer is cut short, what played shorter holds its last frame
-  const parts = cuts.map((c, i) => { const end = Math.min(c.to, c.from + LEN[i]), pad = Math.max(0, LEN[i] - (end - c.from));
+  // each part cut to its fixed length: what played longer is cut short, what played shorter holds a frame from just INSIDE it (TAIL before its end): the
+  // very last recorded frame can already be the next page starting to draw, which held for a second shows as a blank screen (seen 28 Nov 2026)
+  const TAIL = 0.35;
+  const parts = cuts.map((c, i) => { const got = c.to - c.from, usable = got < LEN[i] ? Math.max(0.5, got - TAIL) : got;
+    const end = Math.min(c.from + usable, c.from + LEN[i]), pad = Math.max(0, LEN[i] - (end - c.from));
     return `[0:v]trim=start=${c.from.toFixed(3)}:end=${end.toFixed(3)},setpts=PTS-STARTPTS,${vf},tpad=stop_mode=clone:stop_duration=${(pad + 0.1).toFixed(3)},trim=duration=${LEN[i].toFixed(3)},setpts=PTS-STARTPTS[s${i}]`; });
   let last = "s0", off = 0;
   for (let i = 1; i < cuts.length; i++) { off += LEN[i - 1] - FADE; parts.push(`[${last}][s${i}]xfade=transition=fade:duration=${FADE}:offset=${off.toFixed(3)}[x${i}]`); last = `x${i}`; }
