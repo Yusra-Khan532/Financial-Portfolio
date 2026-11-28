@@ -54,7 +54,7 @@ export function DcfIntro({ open: given, onOpenChange }: { open?: boolean; onOpen
         </div>
       </div>
       <h3 className="dcf-get-h">What you get</h3>
-      <ul className="dcf-get">{GET.map((g) => <li key={g}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span>{g}</span></li>)}</ul>
+      <ul className="dcf-get">{GET.map((g) => <li key={g}><span>{g}</span></li>)}</ul>
       <p className="dcf-intro-note">Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice.</p>
     </details>
   );
