@@ -1,0 +1,123 @@
+/* XIRR calculator (task #439). Scoped to .xir-*; colours, corners, sizes and weights come only from the theme tokens (ui-tokens.css,
+   typescale.css), so light, dark and the palettes all work. The disclaimer drop-down is the SIP calculator's (.sip-dsc in sip.css). */
+.xir-page { padding-bottom: 48px; }
+.xir-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+
+/* the calculator: inputs | the result card, as in the reference (a name, the XIRR, the value, the weighted average days) */
+.xir-main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .9fr); gap: 28px; align-items: start; }
+.xir-in { display: grid; gap: 20px; min-width: 0; }
+.xir-pane { min-width: 0; }
+.xir-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; align-items: start; }
+.xir-sp { display: block; }
+.xir-f { display: grid; gap: 8px; min-width: 0; }
+.xir-f > label { font: var(--ui-fw-medium) var(--fs-14) var(--font-sans); color: var(--muted); }
+.xir-box { display: flex; align-items: center; gap: 6px; padding: 0 12px; min-height: var(--ui-ctl-h); border-radius: var(--r-ctl); border: 1px solid var(--ui-field-line); background: var(--bg); }
+.xir-box:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+.xir-box.bad { border-color: var(--loss); }
+.xir-box i { font: var(--ui-fw-medium) var(--fs-14) var(--font-sans); font-style: normal; color: var(--faint); }
+.xir-page .xir-box input { flex: 1 1 auto; min-width: 0; width: 100%; border: 0; background: none; box-shadow: none; padding: 0; min-height: 0; height: auto; text-align: right; color: var(--text); font: var(--ui-fw-bold) var(--fs-16) var(--mono); outline: none; }
+.xir-page .xir-date { width: 100%; min-width: 0; box-sizing: border-box; min-height: var(--ui-ctl-h); padding: 0 12px; border-radius: var(--r-ctl); border: 1px solid var(--ui-field-line); background: var(--bg); color: var(--text); font: var(--ui-fw-semibold) var(--fs-16) var(--mono); color-scheme: light dark; }
+.xir-page .xir-date:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.xir-err { margin: 0; font-size: var(--fs-13); line-height: 1.45; color: var(--loss); }
+.xir-hint { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--faint); }
+.xir-now { display: grid; gap: 16px; padding: 16px; border-radius: var(--r-card); background: var(--s2); border: 1px solid var(--border); }
+.xir-name-in { width: 100%; box-sizing: border-box; }
+.xir-acts, .xir-row-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* any cash flows: one row each */
+.xir-flows { display: grid; gap: 12px; min-width: 0; }
+.xir-tw { overflow: auto; border-radius: var(--r-ctl); border: 1px solid var(--border); max-height: 420px; }
+.xir-tw-tall { max-height: 480px; }
+.xir-ft { width: 100%; border-collapse: collapse; font-size: var(--fs-14); }
+.xir-ft th { position: sticky; top: 0; z-index: 1; background: var(--s2); text-align: left; padding: 10px 10px; font: var(--ui-fw-semibold) var(--fs-12) var(--font-sans); color: var(--muted); white-space: nowrap; }
+.xir-ft td { padding: 8px 10px; border-top: 1px solid var(--border); vertical-align: top; }
+.xir-ft td:first-child { min-width: 150px; }
+.xir-ft td:nth-child(3) { min-width: 140px; }
+.xir-cell { display: grid; gap: 4px; }
+.xir-page .xir-kind { width: 100%; min-width: 150px; min-height: var(--ui-ctl-h); padding: 0 10px; border-radius: var(--r-ctl); border: 1px solid var(--ui-field-line); background: var(--bg); color: var(--text); font: var(--ui-fw-regular) var(--fs-14) var(--font-sans); }
+.xir-x { width: 40px; height: 40px; border-radius: var(--r-ctl); border: 1px solid transparent; background: none; color: var(--muted); font: var(--ui-fw-medium) var(--fs-20)/1 var(--font-sans); cursor: pointer; }
+.xir-x:hover { border-color: var(--border-strong); color: var(--loss); }
+.xir-x:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.xir-empty { color: var(--faint); font-size: var(--fs-13); text-align: center; padding: 18px 10px; }
+.xir-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.xir-paste { display: grid; gap: 8px; padding: 12px; border-radius: var(--r-ctl); border: 1px solid var(--border); background: var(--s2); }
+.xir-paste label { font-size: var(--fs-13); color: var(--muted); }
+.xir-page .xir-paste textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: var(--r-ctl); border: 1px solid var(--ui-field-line); background: var(--bg); color: var(--text); font: var(--ui-fw-regular) var(--fs-14)/1.5 var(--mono); resize: vertical; }
+
+/* the result card */
+.xir-res { display: grid; gap: 16px; padding: 22px; border-radius: var(--r-card); background: var(--s2); border: 1px solid var(--border); min-width: 0; }
+.xir-res-h { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.xir-res-h > div { display: grid; gap: 2px; min-width: 0; }
+.xir-res-n { font: var(--ui-fw-semibold) var(--fs-20)/1.25 var(--font-serif); color: var(--text); overflow-wrap: anywhere; }
+.xir-res-h small { font-size: var(--fs-13); color: var(--faint); }
+.xir-ini { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--s1); border: 1px solid var(--border-strong); color: var(--text); font: var(--ui-fw-semibold) var(--fs-16) var(--font-sans); }
+.xir-kvs { margin: 0; display: grid; gap: 8px; }
+.xir-kv { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; }
+.xir-kv dt { font-size: var(--fs-14); color: var(--muted); }
+.xir-kv dd { margin: 0; font: var(--ui-fw-semibold) var(--fs-18) var(--mono); color: var(--text); text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.xir-kv.main { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.xir-kv.main dt { font: var(--ui-fw-semibold) var(--fs-16) var(--font-sans); color: var(--text); }
+.xir-rate { display: inline-flex; align-items: center; gap: 6px; font: var(--ui-fw-bold) var(--fs-32)/1.1 var(--mono); letter-spacing: -.01em; }
+.xir-rate small { font: var(--ui-fw-medium) var(--fs-13) var(--font-sans); color: var(--muted); letter-spacing: 0; }
+.xir-rate.pos, .xir-kv dd.pos, .xir-sum dd.pos { color: var(--gain); }
+.xir-rate.neg, .xir-sum dd.neg { color: var(--loss); }
+.xir-rate.none { color: var(--faint); }
+.xir-arr { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.xir-why-inline { font: var(--ui-fw-regular) var(--fs-13) var(--font-sans); color: var(--muted); }
+.xir-why { margin: 0; padding: 12px 14px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s1); font-size: var(--fs-14); line-height: 1.5; color: var(--text); }
+.xir-sum { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.xir-sum > div { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--r-ctl); background: var(--s1); border: 1px solid var(--border); min-width: 0; }
+.xir-sum dt { font-size: var(--fs-12); color: var(--faint); }
+.xir-sum dd { margin: 0; font: var(--ui-fw-semibold) var(--fs-16) var(--mono); color: var(--text); overflow-wrap: anywhere; }
+.xir-note { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); max-width: 90ch; }
+.xir-foot { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
+
+/* the tabs under the calculator */
+.xir-tabs { padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+.xir-tpane { display: grid; gap: 12px; min-width: 0; }
+.xir-t { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--fs-14); }
+.xir-t th { position: sticky; top: 0; z-index: 1; background: var(--s2); text-align: right; padding: 10px 14px; font: var(--ui-fw-semibold) var(--fs-12) var(--font-sans); color: var(--muted); white-space: nowrap; }
+.xir-t td { padding: 9px 14px; text-align: right; border-top: 1px solid var(--border); font-family: var(--mono); white-space: nowrap; }
+.xir-t th:first-child, .xir-t td:first-child { text-align: left; }
+.xir-t td.pos { color: var(--gain); } .xir-t td.neg { color: var(--loss); }
+.xir-t tfoot th, .xir-t tfoot td { position: static; border-top: 1px solid var(--border-strong); background: var(--s2); font-weight: var(--ui-fw-semibold); }
+.xir-t tfoot th { text-align: left; font-size: var(--fs-14); color: var(--text); }
+.xir-about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.xir-about > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.xir-about h3 { margin: 6px 0 0; font: var(--ui-fw-semibold) var(--ui-fs-h3)/var(--lh-24) var(--font-serif); color: var(--text); }
+.xir-about p, .xir-about li { margin: 0; font-size: var(--fs-14); line-height: 1.6; color: var(--muted); }
+.xir-about ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.xir-ex { justify-self: start; }
+.xir-formula { padding: 12px 14px; border-radius: var(--r-ctl); background: var(--s2); border: 1px solid var(--border); font: var(--ui-fw-medium) var(--fs-16) var(--mono); color: var(--text); overflow-x: auto; }
+.xir-page .xir-about p.xir-formula { color: var(--text); }
+.xir-more { margin: 0; font-size: var(--fs-14); line-height: 1.6; color: var(--muted); }
+
+@media (max-width: 1080px) { .xir-main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .xir-grid, .xir-about, .xir-sum { grid-template-columns: minmax(0, 1fr); }
+  .xir-sp { display: none; }
+  .xir-res { padding: 16px; }
+  .xir-rate { font-size: var(--fs-28); }
+  .xir-now { padding: 14px; }
+  .xir-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* a cash-flow row stacks into a small card: the date, what happened and the amount one under another (each wide enough to read), remove beside them */
+  .xir-ft thead { display: none; }
+  .xir-ft, .xir-ft tbody { display: block; }
+  .xir-ft tr { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; padding: 10px; border-top: 1px solid var(--border); }
+  .xir-ft tr:first-child { border-top: 0; }
+  .xir-ft td { display: block; padding: 0; border: 0; min-width: 0; }
+  .xir-ft td:first-child, .xir-ft td:nth-child(3) { min-width: 0; }
+  .xir-ft td:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .xir-ft td:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .xir-ft td:nth-child(3) { grid-column: 1; grid-row: 3; }
+  .xir-ft td:nth-child(4) { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+  .xir-ft td.xir-empty { grid-column: 1 / -1; }
+  .xir-page .xir-kind { min-width: 0; }
+  .xir-x { width: 44px; height: 44px; }
+  .xir-flows .xir-tw { max-height: 70vh; }   /* a stacked row is taller: show more of the list before it scrolls */
+}
+/* the site's tables keep their first column in place when they scroll sideways (finlit.css); here it takes the card's own surface, so the dates stay
+   readable over the figures in light and dark, and the cash-flow rows (inputs, not figures) do not stick at all */
+.xir-page .xir-t td:first-child { background: var(--s1); }
+.xir-page .xir-t thead th:first-child, .xir-page .xir-t tfoot th:first-child { background: var(--s2); z-index: 2; }
+.xir-page .xir-ft td:first-child { position: static; background: none; }

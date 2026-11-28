@@ -376,8 +376,6 @@ h2.mf-h4 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-ser
 .mfs-why li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: var(--fs-14); line-height: 1.5; color: var(--muted); } .mfs-why li b { color: var(--text); }
 .mfs-why.good svg { color: var(--band-hi-ink); width: 16px; height: 16px; margin-top: 2px; } .mfs-why.watch svg { color: var(--band-mid-ink); width: 16px; height: 16px; margin-top: 2px; }
 .mfs-gaps { margin: 12px 0 4px; font-size: var(--fs-13); color: var(--muted); } .mfs-gaps summary { cursor: pointer; font-weight: 600; } .mfs-gaps ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
-.mfs-scale { display: flex; margin-top: 16px; border-radius: var(--ui-r-mark); overflow: hidden; font-size: var(--fs-12); text-align: center; }
-.mfs-scale span { padding: 3px 0; color: var(--muted); background: var(--s2); border-left: 1px solid var(--bg); }
 .mfs-cell { display: inline-flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.2; }   /* task #378: centred (the score, its word and P R C Q on one axis; was flex-end, which pushed the score right of the parts) */ .mfs-cell small { font-size: var(--fs-12); color: var(--muted); }
 .mfs-metrics td, .mfs-metrics th { font-size: var(--fs-13); }
 .mfs-list { padding-left: 18px; display: grid; gap: 8px; line-height: 1.55; } .mfs-method .card p { line-height: 1.6; max-width: 80ch; }

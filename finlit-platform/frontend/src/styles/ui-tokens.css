@@ -118,6 +118,28 @@
   --ui-crown-ink: #1c1a15;
 }
 
+/* Task #449 (Sector Rotation, developer file 43, 04 and 07): the wallet mark (the side menu's Portfolio icon, #6b4e08 in light, #f1cd6b in dark), the peer-label
+   pills, the technical chips, the filter-count ink (#5e5a50 / #c9c3b4), the watch ink and the "new" dot. Used only by styles/rotation-449.css (r49-). */
+:root, :root[data-theme="light"] {
+  --ui-r49-wal-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b4e08' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4'/%3E%3Cpath d='M21 11h-5a2 2 0 0 0 0 4h5z'/%3E%3C/svg%3E");
+  --ui-r49-wal-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4'/%3E%3Cpath d='M21 11h-5a2 2 0 0 0 0 4h5z'/%3E%3C/svg%3E");
+  --ui-r49-count: #5e5a50;
+  --ui-r49-lead-bg: #cdeeda; --ui-r49-lead-ink: #0c4f2b; --ui-r49-line-bg: #ece6d6; --ui-r49-line-ink: #3a362c; --ui-r49-lag-bg: #f8d0d2; --ui-r49-lag-ink: #70111b;
+  --ui-r49-up2-bg: rgba(31, 138, 76, .22); --ui-r49-up-bg: rgba(31, 138, 76, .12); --ui-r49-dn-bg: rgba(192, 57, 43, .12); --ui-r49-dn2-bg: rgba(192, 57, 43, .22);
+  --ui-r49-up2-ink: #0c4f2b; --ui-r49-up-ink: #145c35; --ui-r49-dn-ink: #8a2a22; --ui-r49-dn2-ink: #70111b;
+  --ui-r49-ink-light: #ffffff; --ui-r49-ink-dark: #132226;   /* heat-map figures, the same in both themes (the cell is the background) */
+  --ui-r49-good: #1f8a4c; --ui-r49-bad: #c0392b; --ui-r49-watch: #b7791f; --ui-r49-info: #2f5a9e; --ui-r49-watch-ink: #7f5507; --ui-r49-new: #d0342c;
+  --ui-r49-hl-bad: #fbeeee; --ui-r49-hl-watch: #fdf3dc; --ui-r49-hl-good: #e8f5ec;
+}
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --ui-r49-wal-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1cd6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4'/%3E%3Cpath d='M21 11h-5a2 2 0 0 0 0 4h5z'/%3E%3C/svg%3E");
+  --ui-r49-count: #c9c3b4;
+  --ui-r49-up2-ink: #9fe0b8; --ui-r49-up-ink: #9fe0b8; --ui-r49-dn-ink: #f4a9a2; --ui-r49-dn2-ink: #f4a9a2;
+  --ui-r49-watch-ink: #e3b55c;
+  --ui-r49-hl-bad: rgba(192, 57, 43, .16); --ui-r49-hl-watch: rgba(183, 121, 31, .16); --ui-r49-hl-good: rgba(31, 138, 76, .16);
+}
+
 /* Task #390 (ETF portfolio, developer file 34): the cost card's teal (its tint and its bars) and the dark ink on the gold and silver badges (Update 25 Nov
    row 7b). Used only by styles/etfportfolio.css. */
 :root, :root[data-theme="light"] { --ui-etf-cost: #1f6f78; --ui-etf-badge-ink: #1c1a15; }
@@ -193,4 +215,27 @@
 :root:not([data-theme="light"]) {
   --ui-sort-accent: #e0bd6e;
   --ui-sort-ink: #e0bd6e;
+}
+
+/* Task #448 (Sector Pulse, developer file 42, 04 §1, 07 Dark mode): the wallet mark for "in your portfolio" (the side menu's Portfolio icon, 13 px, on a 20 px
+   gold circle; icon #6b4e08 in light, #f1cd6b in dark), the peer-label and technical chip colours, and the filter-count ink (#5e5a50 / #c9c3b4).
+   Used only by styles/sectors-pack.css (sp-wal, sp-peer, sp-tech, sx-fl counts). */
+:root, :root[data-theme="light"] {
+  --ui-wal-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b4e08' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4'/%3E%3Cpath d='M21 11h-5a2 2 0 0 0 0 4h5z'/%3E%3C/svg%3E");
+  --ui-wal-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4'/%3E%3Cpath d='M21 11h-5a2 2 0 0 0 0 4h5z'/%3E%3C/svg%3E");
+  --ui-wal-bg: color-mix(in srgb, var(--gold) 30%, transparent);
+  --ui-count-ink: #5e5a50;
+  --ui-peer-lead-bg: #cdeeda; --ui-peer-lead-ink: #0c4f2b;
+  --ui-peer-line-bg: #ece6d6; --ui-peer-line-ink: #3a362c;
+  --ui-peer-lag-bg: #f8d0d2; --ui-peer-lag-ink: #70111b;
+  --ui-tech-up2-ink: #0c4f2b; --ui-tech-up-ink: #145c35; --ui-tech-dn-ink: #8a2a22; --ui-tech-dn2-ink: #70111b;
+  --ui-tech-green: #1f8a4c; --ui-tech-red: #c0392b;
+  --ui-watch-ink: #7f5507;
+}
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --ui-wal-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1cd6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4'/%3E%3Cpath d='M21 11h-5a2 2 0 0 0 0 4h5z'/%3E%3C/svg%3E");
+  --ui-count-ink: #c9c3b4;
+  --ui-tech-up2-ink: #9fe0b8; --ui-tech-up-ink: #9fe0b8; --ui-tech-dn-ink: #f4a9a2; --ui-tech-dn2-ink: #f4a9a2;
+  --ui-watch-ink: #e3b55c;
 }

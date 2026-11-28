@@ -21,7 +21,9 @@ vi.mock("../lib/title", () => ({ useDocTitle: () => undefined }));
 import { SectorRotationPage } from "./SectorRotation";
 
 const M = rot as unknown as RotationMap;
-beforeEach(() => { localStorage.clear(); vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} }); st.map = M; });
+// task #449: the Simple view opens one step at a time; these tests read every step at once ("All sections", remembered for the session)
+beforeEach(() => { localStorage.clear(); sessionStorage.clear(); sessionStorage.setItem("rp449:all:industries", "1"); sessionStorage.setItem("rp449:all:sectors", "1"); vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} }); st.map = M; });
+const openMore = (item: string) => { fireEvent.click(screen.getByRole("button", { name: /^More on this page/ })); fireEvent.click(screen.getByRole("menuitem", { name: item })); };
 afterEach(cleanup);
 const at = (path = "/sectors/rotation") => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[path]}><SectorRotationPage /></MemoryRouter></QueryClientProvider>);
 const h2 = () => screen.getAllByRole("heading", { level: 2 }).map((h) => (h.textContent ?? "").replace(/i$/, ""));
@@ -42,14 +44,16 @@ describe("Sector Rotation, the header (developer file 31)", () => {
     expect(document.body.textContent).toContain("Updated after the weekly close, Fri 6 Nov 2026 · 37 groups ranked");
     expect(document.body.textContent).toContain("Oil has a box but no rank yet: a rank needs a full year of readings");
     expect(document.body.textContent).not.toContain("too small to rank");
-    expect(screen.getByLabelText("The yardstick").textContent).toContain("All 38 groups counted equally.");
+    expect(document.querySelector(".sp-meta")?.textContent).toContain("The yardstick: The average group");   // task #449 (01 §2): the side box is one line
+    expect(document.querySelector("aside.sp-side")).toBeNull();
+    expect(screen.getByRole("button", { name: "About “The yardstick”" })).toBeTruthy();
     expect(within(screen.getByRole("navigation", { name: "Sector pages" })).getByRole("link", { name: "Sector Rotation" }).getAttribute("aria-current")).toBe("page");
     expect(document.querySelector(".sp-disclaimer")?.textContent).toBe("Describes past prices of NSE industry groups against the average group; not a forecast and not a recommendation to buy, sell or hold any security. NSE daily data, equal-weighted industry groups, the same counted stocks as Sector Pulse. Data as of Fri 6 Nov 2026, after the close.");
   });
   it("the guide names the same yardstick as the box and no scoring rule (fault 2, error 6)", () => {
     at();
-    fireEvent.click(screen.getByRole("button", { name: /How to read and use this page/ }));
-    const g = document.querySelector(".sp-guide")?.textContent ?? "";
+    openMore("How to read and use this page");                                       // task #449 (01 §3): the guide is in the ⋯ menu
+    const g = document.querySelector(".r49-panel .sp-guide")?.textContent ?? "";
     expect(g).toContain("measures each of the 37 ranked groups against one yardstick, the average group (all 38 industry groups counted equally)");
     expect(document.body.textContent).not.toMatch(/50-day|\b\d+-day average/);
     expect(document.body.textContent).toContain("above their medium-term trend");
@@ -57,17 +61,19 @@ describe("Sector Rotation, the header (developer file 31)", () => {
 });
 
 describe("Sector Rotation, Simple view (developer file 31)", () => {
-  it("the section bar has the final short names, one per part, in order; the old 8-step strip is gone", () => {
+  it("task #449: the step bar replaces On this page; with no shares the Your step is left out; Go deeper before step 3", () => {
     at();
-    const nav = screen.getByRole("navigation", { name: "On this page" });
-    expect(nav.classList.contains("sp-secbar") && nav.classList.contains("sx-nav")).toBe(true);
-    expect(within(nav).getAllByRole("link").map((a) => (a.textContent ?? "").replace(/^\d/, ""))).toEqual(["Today", "Your groups", "All 38 groups", "What changed", "Ranking checks", "Inside an industry", "Words explained"]);
-    expect(document.querySelectorAll("nav.sp-secbar").length).toBe(1);
-    for (const id of ["sx-today", "sx-yours", "sx-all", "sx-chg", "sx-chk", "sx-inside", "sx-words"]) expect(document.getElementById(id)).toBeTruthy();
+    expect(screen.queryByRole("navigation", { name: "On this page" })).toBeNull();
+    const nav = screen.getByRole("navigation", { name: "Steps on this page" });
+    expect([...nav.querySelectorAll(".r49-st")].map((b) => b.getAttribute("aria-label")?.replace(/, new since your last visit$/, ""))).toEqual(["1 Today", "2 All groups", "3 What changed", "4 Ranking checks", "5 Inside an industry"]);
+    expect(nav.querySelectorAll('[aria-current="step"]').length).toBe(1);
+    expect(nav.textContent).toContain("Go deeper");
+    for (const id of ["sx-today", "sx-all", "sx-chg", "sx-chk", "sx-inside"]) expect(document.getElementById(id)).toBeTruthy();
+    expect(document.getElementById("sx-words")).toBeNull();                               // Words on this page moved to the ⋯ menu
   });
   it("orders the parts: Today, Your sectors, the three boxes, Inside, Words; never advises", () => {
     at();
-    const want = ["Today in one minute", "How your groups compare", "The four boxes, in the order groups usually move", "Changed box this week · 8", "Price against results"];
+    const want = ["Today in one minute", "The four boxes, in the order groups usually move", "Changed box this week: 8 groups", "Price against results"];
     const got = h2(), idx = want.map((t) => got.findIndex((x) => x.startsWith(t)));
     expect(idx.every((v, i) => v >= 0 && (i === 0 || v > idx[i - 1])), JSON.stringify(got)).toBe(true);
     expect(got.at(-1)).toMatch(/^Inside an industry: its strongest stocks, with FinLit Prism/);
@@ -79,27 +85,27 @@ describe("Sector Rotation, Simple view (developer file 31)", () => {
     expect(chip?.textContent).toBe("Leadership is shifting.");
     expect(chip?.className).toMatch(/sx-hl-(bad|watch|good)/);
     expect(document.querySelectorAll("#sx-today .sx-tile").length).toBe(4);
-    expect(document.querySelectorAll("#sx-today .sp-card").length).toBeLessThanOrEqual(2);
-    expect(document.querySelector("#sx-today table")).toBeNull();
+    expect(document.querySelectorAll("#sx-today .r49-ql-r").length).toBeLessThanOrEqual(2);   // task #449: things to know as one quiet list
+    expect(document.querySelector("#sx-today .sp-cards")).toBeNull();
   });
   it("the three boxes use the views bar with numbered tabs, and box 1 opens on tab 1", () => {
     at();
-    expect(tabsOf("All 38 groups")).toEqual(["Four boxes", "Map", "Who is ahead", "Rank moves"]);
+    expect(tabsOf("All groups")).toEqual(["Four boxes", "Map", "Who is ahead", "Rank moves"]);
     expect(tabsOf("What changed")).toEqual(["Changed this week8", "May change next week7"]);
-    expect(tabsOf("Two checks on the ranking")).toEqual(["Against resultsnew", "What happened nextnew"]);
-    expect(within(screen.getByRole("tablist", { name: "All 38 groups" })).getByRole("tab", { name: /Four boxes/ }).getAttribute("aria-selected")).toBe("true");
+    expect(tabsOf("Two checks on the ranking")).toEqual(["Against results", "What happened next"]);
+    expect(within(screen.getByRole("tablist", { name: "All groups" })).getByRole("tab", { name: /Four boxes/ }).getAttribute("aria-selected")).toBe("true");
     expect(document.querySelector("#sx-all .ctabs.sx-bar")).toBeTruthy();
   });
   it("&tab=map opens box 1 on the Map, and the box remembers its tab for the member", () => {
     at("/sectors/rotation?tab=map");
-    expect(within(screen.getByRole("tablist", { name: "All 38 groups" })).getByRole("tab", { name: /Map/ }).getAttribute("aria-selected")).toBe("true");
+    expect(within(screen.getByRole("tablist", { name: "All groups" })).getByRole("tab", { name: /Map/ }).getAttribute("aria-selected")).toBe("true");
     cleanup();
     at();
-    fireEvent.click(within(screen.getByRole("tablist", { name: "All 38 groups" })).getByRole("tab", { name: /Rank moves/ }));
+    fireEvent.click(within(screen.getByRole("tablist", { name: "All groups" })).getByRole("tab", { name: /Rank moves/ }));
     expect(localStorage.getItem("finlit-rotation-tab-all")).toBe("moves");
     cleanup();
     at();
-    expect(within(screen.getByRole("tablist", { name: "All 38 groups" })).getByRole("tab", { name: /Rank moves/ }).getAttribute("aria-selected")).toBe("true");
+    expect(within(screen.getByRole("tablist", { name: "All groups" })).getByRole("tab", { name: /Rank moves/ }).getAttribute("aria-selected")).toBe("true");
   });
   it("the four box cards show at most six names each, with Show all N under a longer list, and the real rank count", () => {
     at();
@@ -113,7 +119,7 @@ describe("Sector Rotation, Simple view (developer file 31)", () => {
     at("/sectors/rotation?tab=map");
     const dots = () => document.querySelectorAll(".rp-map .rp-hit").length;
     expect(dots()).toBe(37);
-    fireEvent.click(screen.getByRole("button", { name: "Ahead but slowing · 9" }));
+    fireEvent.click(screen.getByRole("button", { name: "Ahead but slowing 9" }));   // task #449 (03 §7): a plain count
     expect(dots()).toBe(28);
     const slider = screen.getByRole("slider") as HTMLInputElement;
     expect([slider.min, slider.max, slider.value]).toEqual(["0", "7", "7"]);
@@ -139,9 +145,10 @@ describe("Sector Rotation, Simple view (developer file 31)", () => {
   });
   it("with no shares and no watchlist: the prompt shows and nothing is tinted gold or tagged Yours", () => {
     at();
-    expect(document.querySelector("#sx-yours .sx-empty")?.textContent).toContain("Your groups will show here");
+    expect(document.querySelector(".r49-noshares")?.textContent).toContain("See where your own groups stand");   // task #449 (fix 9): the no-shares row on Today
+    expect(document.getElementById("sx-yours")).toBeNull();
     expect(document.querySelectorAll("tr.sx-mine").length).toBe(0);
-    expect(document.querySelectorAll(".sp-yours, .rp-yours").length).toBe(0);
+    expect(document.querySelectorAll(".sp-yours, .rp-yours, .r49-wal, .r49-key").length).toBe(0);           // no wallets, no key line
   });
   it("What happened next: cards from the server's count, the window and the not-a-forecast line, '1 week' singular", () => {
     st.map = { ...M, what_next: WN };
@@ -149,15 +156,19 @@ describe("Sector Rotation, Simple view (developer file 31)", () => {
     fireEvent.click(within(screen.getByRole("tablist", { name: "Two checks on the ranking" })).getByRole("tab", { name: /What happened next/ }));
     const cap = document.querySelector("#sx-chk .ctab-panel:not([hidden]) .sx-cap")?.textContent ?? "";
     expect(cap).toContain("15 May 2026 to 6 Nov 2026");
-    expect(cap).toContain("38 groups");
+    expect(cap).toContain("every group with a reading");   // task #449 (05 §1)
     expect(cap).toContain("It shows what did happen, not what will.");
-    const cards = document.querySelectorAll(".sx-nxc");
-    expect(cards.length).toBe(2);
+    // task #449 (02 §5): one box at a time, with its sentence
+    let cards = document.querySelectorAll(".sx-nxc");
+    expect(cards.length).toBe(1);
     expect(cards[0].classList.contains("sx-nxnow") && cards[0].textContent!.includes("4 in it now")).toBe(true);
-    expect(cards[1].classList.contains("sx-nxnow")).toBe(false);
-    expect(cards[1].textContent).toContain("1 week");
-    expect(cards[1].textContent).not.toContain("1 weeks");
-    expect(document.getElementById("sx-chk")!.textContent).not.toMatch(/chance|likely|will move|%/);
+    expect(document.querySelector(".r49-nx-s")?.textContent).toBe("Behind but gaining: a group moved into it 19 times over this period. It usually stayed about 3 weeks. Of the 15 that left, it went to Behind and slipping 9 times and Ahead and gaining 6 times.");
+    fireEvent.click(screen.getByRole("tab", { name: "Ahead and gaining" }));
+    cards = document.querySelectorAll(".sx-nxc");
+    expect(cards[0].classList.contains("sx-nxnow")).toBe(false);
+    expect(cards[0].textContent).toContain("about 1 week");
+    expect(cards[0].textContent).not.toContain("1 weeks");
+    expect(document.getElementById("sx-chk")!.textContent).not.toMatch(/chance|likely|will move|~|wks/);
   });
   it("What happened next says why it is blank when the feed has no count", () => {
     at();
@@ -175,9 +186,8 @@ describe("Sector Rotation, Simple view (developer file 31)", () => {
 describe("Sector Rotation, Full table view (developer file 31)", () => {
   it("one box with a switch, the ranking first; two callouts; no Download CSV", () => {
     at("/sectors/rotation?view=full");
-    expect(tabsOf("Full table")).toEqual(["Ranking", "Six months of ranks", "12-week change", "May change next week7"]);
-    expect(document.querySelectorAll(".sx-box-full ~ .sp-cards, .sp-cards").length).toBeGreaterThan(0);
-    expect(document.querySelector(".sx-new > .sp-cards")?.querySelectorAll(".sp-card").length).toBeLessThanOrEqual(2);
+    expect(tabsOf("Full table")).toEqual(["Ranking", "Six months of ranks", "12-week change", "May change next week(7)"]);
+    expect(document.querySelector(".r49-fullttk .r49-ttk-b")?.textContent).toMatch(/^(1 thing|2 things) to know$/);   // task #449 (01 §4): a pill
     expect(screen.queryByText("Download CSV")).toBeNull();
     expect(document.querySelectorAll("nav.sp-secbar").length).toBe(0);              // the 4-step section strip is removed
   });
@@ -185,8 +195,8 @@ describe("Sector Rotation, Full table view (developer file 31)", () => {
     at("/sectors/rotation?view=full");
     const t = document.querySelector("table.sx-ft")!;
     expect(t.classList.contains("sx-key")).toBe(true);
-    const heads = [...t.querySelectorAll("thead tr:last-child th")].filter((th) => !th.classList.contains("sx-cx")).map((th) => (th.textContent ?? "").replace(/i$/, ""));
-    expect(heads).toEqual(["Now", "1W / 4W", "Industry", "Box now", "1 month", "6 months", "Taking part", "Sector Pulse", "Alert"]);
+    const heads = [...t.querySelectorAll("thead tr:last-child th")].filter((th) => !th.classList.contains("sx-cx")).map((th) => (th.textContent ?? "").replace(/i$/, "").replace(/[↕▲▼]$/, ""));
+    expect(heads).toEqual(["Now", "1W / 4W", "Group", "Box now", "1 month", "6 months", "Taking part", "Sector Pulse", "Alert"]);
     fireEvent.click(screen.getByRole("button", { name: "All columns" }));
     expect(t.classList.contains("sx-key")).toBe(false);
     expect(t.textContent).toMatch(/best \d+ · worst \d+/);
@@ -198,7 +208,7 @@ describe("Sector Rotation, Full table view (developer file 31)", () => {
   it("the other tabs draw six months of ranks and the 12-week change", () => {
     at("/sectors/rotation?view=full");
     fireEvent.click(within(screen.getByRole("tablist", { name: "Full table" })).getByRole("tab", { name: /Six months of ranks/ }));
-    expect(screen.getByRole("img", { name: /Ranks of 37 groups at 26 weekly closes/ })).toBeTruthy();
+    expect(screen.getByRole("img", { name: /Ranks of every ranked group at 26 weekly closes/ })).toBeTruthy();
   });
 });
 
@@ -214,9 +224,8 @@ function pluralIndustries(): string[] {
 describe("Industries view: 'groups' for the 38, never 'industries' (three levels)", () => {
   it("Simple view, every tab, the guide and the words", () => {
     at("/sectors/rotation?show=industries");
-    fireEvent.click(screen.getByRole("button", { name: /How to read and use this page/ }));
+    openMore("How to read and use this page");
     expect(pluralIndustries()).toEqual([]);
-    expect(document.body.textContent).toContain("How your groups compare");
     expect(document.body.textContent).toContain("The four boxes, in the order groups usually move");
   });
   it("Full table view, every tab", () => {
