@@ -54,7 +54,13 @@ describe("Fund Market Overview (task #468)", () => {
     expect(css).toMatch(/\.mf-ov468-row \{ display: grid; grid-template-columns: repeat\(6, minmax\(0, 1fr\)\)/);
     expect(css).toMatch(/\.mf-ov468-cell \{[^}]*border-left: 1px solid var\(--border\)/);
     expect(css).toMatch(/container-type: inline-size/);
-    expect(css).toMatch(/@container \(max-width: 779px\)[\s\S]*repeat\(3, minmax\(0, 1fr\)\)/);
+    expect(css).toMatch(/@container \(max-width: 719px\)[\s\S]*repeat\(3, minmax\(0, 1fr\)\)/);
+    // review fix: six across holds at 1280 with the filters open (a 792px panel); the figure scales with the panel so the widest one fits its cell
+    expect(css).toMatch(/--fs-ov468: clamp\(var\(--fs-14\), calc\(100cqi \/ 39 - 3\.4px\), var\(--fs-20\)\)/);
+    expect(css).toMatch(/\.mf-ov468-v \{[^}]*font-size: var\(--fs-ov468\)/);
+    // the site's H2 role (serif) and token radii: task #227 / #310 guard tests
+    expect(css).toMatch(/\.mf-ov468-head h2 \{[^}]*var\(--ui-fs-h2\)[^}]*var\(--font-serif\)/);
+    expect(css).not.toMatch(/border-radius: \d+px/);
     expect(css).toMatch(/@container \(max-width: 520px\)[\s\S]*repeat\(2, minmax\(0, 1fr\)\)/);
     expect(css).not.toMatch(/\.mf-ov468-v \{[^}]*text-overflow: ellipsis/);   // a figure is never cut short
     expect(css).toMatch(/\.mf-count\.mf-count468 \{ position: absolute; width: 1px; height: 1px;/);
