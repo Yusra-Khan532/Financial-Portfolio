@@ -66,7 +66,7 @@ export const weakestPart: Cand = ({ hs }) => {
     q: "Which part is weakest?", big: `${Math.round(low.v)} of 100`, ans: hs.length === 1 ? `${low.w}, the lowest of its four parts` : `${low.w}, ${short(low.h)}'s lowest of four`,
     lead: `${low.w}: ${Math.round(low.v)} of 100`, rest: hs.length === 1 ? ", the lowest of its four parts." : `, ${short(low.h)}'s lowest of four.`,
     rows: parts.map((x) => ({ label: x.w, value: x.v, max: 100, text: String(Math.round(x.v)), neg: x.v < 40 })),
-    note: "Each part is read against funds of the same category; a strong risk part means lower risk.", from: "the four Score parts", go: go("See the four parts", "jump", "mfp-funds") };
+    note: "Each part is read against funds of the same category, and higher is better on all four: a strong Risk part means a calmer ride, smaller falls.", from: "the four Score parts", go: go("See the four parts", "jump", "mfp-funds") };
 };
 /** What your money buys: shares, debt and money market, gold and other, and what is not loaded, from the fund files; companies inside and the top sector. */
 export const whatMoneyBuys: Cand = ({ sp }) => {
