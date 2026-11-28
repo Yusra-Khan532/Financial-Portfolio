@@ -1263,10 +1263,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_di.add_argument("--max-age-hours", type=float, default=None, help="skip when this ran fine in the last N hours")
     p_lf = sub.add_parser("refresh-lab-flow", help="every 3 minutes in market hours: the Trading Lab's Order Flow snapshot of every F&O stock (one Dhan quote call; lab/flow.py)")
     p_lf.add_argument("--history-seconds", type=float, default=90.0, help="at most this long filling missing previous-session open interest from Dhan's daily history")
+    p_lr = sub.add_parser("refresh-lab-rsi", help="every 15 minutes in market hours: the Trading Lab's RSI heatmap of every F&O stock (5-minute candles from Dhan, daily closes from price_daily; lab/rsi.py)")
+    p_lr.add_argument("--max-minutes", type=float, default=6.0, help="stop starting Dhan calls after this long; stocks not reached keep their stored candles")
+    sub.add_parser("refresh-market-mood", help="every 30 minutes in the day: the Trading Lab's Market mood world headlines from Google News, scored by the sentiment model (lab/mood.py)")
     sub.add_parser("refresh-global-cues", help="twice a day: the Trading Lab's Global cues series from FRED's public download (US yields, Fed funds, dollar index, EUR/JPY/CNY, WTI and Brent; lab/global_cues.py)")
     sub.add_parser("refresh-lab-oi-flow", help="every 3 minutes in market hours: the Trading Lab's OI Flow snapshot of each index's nearest-expiry option chain (site-wide chain turns; lab/oiflow.py)")
     p_cm = sub.add_parser("refresh-commodities", help="commodity prices: MCX futures from Dhan and international prices from metals.dev / MetalpriceAPI into Redis (--loop: keeps running)")
     p_cm.add_argument("--loop", action="store_true")
+    p_ch = sub.add_parser("refresh-commodity-history", help="nightly: daily candles of every MCX commodity on the site from Dhan's historical endpoint (near-month futures) into commodity_daily; three years on first sight, then only new sessions; resumable (finlit/commodity_history.py, task #460)")
+    p_ch.add_argument("codes", nargs="*", help="only these commodity codes (default: every commodity with an MCX contract)")
+    p_ch.add_argument("--days", type=int, default=1100, help="history to load for a commodity seen for the first time")
+    p_ch.add_argument("--max-minutes", type=float, default=12.0, help="no new call after this long; the commodities left are first in line on the next try (recorded as partial)")
     p_hp = sub.add_parser("history-probe", help="how many yearly statements each source holds for a few old companies (recorded at /api/mf/status, run:history-probe)")
     p_hp.add_argument("symbols", nargs="*", default=None)
     sub.add_parser("dhan-check", help="prove the Dhan credentials work: token, instrument file, RELIANCE's last price and candles (prints no secret)")
@@ -1529,6 +1536,28 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] == "ok" else 1
+        if args.cmd == "refresh-lab-rsi":
+            from .dhan import DhanClient, DhanError
+            from .lab import rsi as lab_rsi
+            from .mf import record_run
+            async with DhanClient(settings, store.redis) as dc:
+                if not dc.configured:
+                    print({"status": "failed", "error": "Dhan is not set up (DHAN_CLIENT_ID empty)"})
+                    return 1
+                try:
+                    result = await lab_rsi.refresh(store, dc, max_minutes=args.max_minutes)
+                except DhanError as e:
+                    result = {"status": "failed", "error": str(e)}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] == "ok" else 1
+        if args.cmd == "refresh-market-mood":
+            from .lab import mood
+            from .mf import record_run
+            result = await mood.refresh_world(store)
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] in ("ok", "skipped") else 1
         if args.cmd == "refresh-global-cues":
             from .lab import global_cues
             from .mf import record_run
@@ -1589,7 +1618,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 result["stock_futures_error"] = str(e)
             try:                                  # likewise the MCX futures: the commodity page keeps the stored contracts if the list is short
                 result["commodities"] = await dhan.save_commodity_contracts(store, mcx)
-                await store.redis.delete("cmd:contracts")
+                await store.redis.delete("cmd:contracts:all")
             except dhan.DhanError as e:
                 result["commodities"] = str(e)
             await record_run(store, args.cmd, result)
@@ -1981,6 +2010,22 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                     await record_run(store, args.cmd, {"status": "partial", "why": why, "expectedSession": expected, **res})
                     return PARTIAL_EXIT
                 await record_run(store, args.cmd, {"status": "ok", "expectedSession": expected, **res})
+            elif args.cmd == "refresh-commodity-history":
+                from . import commodity_history
+                from .dhan import DhanClient
+                from .jobs.reasons import PARTIAL_EXIT
+                from .mf import record_run
+                async with DhanClient(settings, store.redis) as dc:
+                    res = await commodity_history.refresh(store, dc, codes=[c.lower() for c in args.codes] or None, days=args.days, max_minutes=args.max_minutes)
+                print(json.dumps(res, default=str)[:3000])
+                # a commodity left at the time box or a refused call is not "done": recorded as partial, the supervisor tries again (those go first)
+                if res["left"] or res["failed"]:
+                    why = "; ".join(x for x in (f"{res['left']} commodities left at the {args.max_minutes:g}-minute time box" if res["left"] else "",
+                                                f"Dhan did not answer for {', '.join(res['failed'])}" if res["failed"] else "") if x)
+                    log.warning("refresh-commodity-history: %s; tried again on the next run", why)
+                    await record_run(store, args.cmd, {"status": "partial", "why": why, **res})
+                    return PARTIAL_EXIT
+                await record_run(store, args.cmd, {"status": "ok", **res})
             elif args.cmd == "refresh-price-sections":
                 from . import price_sections
                 from .mf import record_run

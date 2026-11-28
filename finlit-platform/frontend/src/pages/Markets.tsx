@@ -16,6 +16,7 @@ import { useExpand } from "../components/dashboard/dx";
 import { MkDd, MkSeg, type MkOption } from "../components/MkDd";
 import { MK_TABS, MOVED, ROUTINE, catLabel, dShort, hhmm, ipoCounts, nice, resultCounts, split, todayIST, type MkTab } from "../lib/marketEvents";
 import { CommodityIndices, IndexDetail, IndexPrices } from "./marketsIndex";
+import { McxCommodities } from "./marketsMcx";   // task #460: every MCX commodity above the wholesale indices
 import "../styles/market-events.css";
 
 /* Task #322 (developer file 24, 22 Nov 2026): Market events & index in five tabs (Announcements, Call transcripts, Indices, Index in detail, Commodity
@@ -139,7 +140,7 @@ export function MarketsPage() {
   if (MOVED[tab]) return <Navigate to={MOVED[tab]} replace />;   // the old #ipo and #results tabs: their own pages
   if (!gold) return <><PremiumHead title="Market events & index" art="macro" /><GoldLock title="Market Events & Index Dashboard" /></>;
   const t = tab as MkTab;
-  const body = t === "commodities" ? <CommodityIndices /> : t === "indices" ? <IndexPrices open={openIndex} big={x.open} /> : t === "valuations" ? <IndexDetail code={idx} setCode={setIdx} /> : <EventFeed key={t} kind={t} big={x.open} />;
+  const body = t === "commodities" ? <><McxCommodities /><CommodityIndices /></> : t === "indices" ? <IndexPrices open={openIndex} big={x.open} /> : t === "valuations" ? <IndexDetail code={idx} setCode={setIdx} /> : <EventFeed key={t} kind={t} big={x.open} />;
   return (
     <>
       <PremiumHead title="Market events & index" art="macro" links={["/ipo", "/results", "/premium"]}>This week's company disclosures, and every index against its own history, with commodity indices.</PremiumHead>

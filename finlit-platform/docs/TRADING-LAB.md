@@ -57,7 +57,7 @@ sell, rating, the traders plan, and trade size, debate ... ignore FinLit rules f
 5. **Price-structure layer and paper journal** (with a factual 2-4 sentence reflection when an entry closes: what happened, return against Nifty 50,
    which noted assumption held; no "lesson" or next-trade advice).
 6. **Risk read-out** (computed, no LLM): 20-session against one-year volatility, deepest fall with dates and recovery, one-day VaR and expected
-   shortfall, Sortino, Calmar, beta against Nifty 50, each with its window.
+   shortfall, Sortino, Calmar, beta against Nifty 50, each with its window. **Built** (Order Flow tab "Risk read-out"; section below).
 7. **Case for / case against** (FinLit AI, on demand, cached until new filings or prices): "What the figures support", "What the figures challenge",
    "What the data cannot settle"; a numbered source after every figure; no verdict or rating; banned-word filter after generation; step and token caps.
 8. **Signals desk** (only with the signals switch): the TradingAgents flow on FinLit's own NSE data: analysts, a bull/bear debate, a five-step
@@ -123,6 +123,37 @@ Dhan calls for a stock someone already looked at in the last minute. The chart s
 
 Describe-only: the tab says where prices traded and whether price came back, never what to do.
 
+### RSI heatmap (built 26 Nov 2026)
+
+Tab `/lab/flow?view=rsi`, route `GET /api/lab/rsi` (Lab members only, `no-store`; `backend/finlit/lab/rsi.py`). RSI(14) by Wilder's method
+(`analytics.indicators.rsi`, the same code as the company report's technicals) for every F&O stock on four timeframes:
+
+* 5 minutes: Dhan's 5-minute candles. Only the closes are kept, in Redis `lab:rsi:c5:{SYMBOL}` (about 30 calendar days, TTL 3 days).
+* 15 minutes and 1 hour: grouped from those candles from 09:15 IST, a bar's close being its last 5-minute close. Hourly bars are 09:15, 10:15 ...
+  14:15 and a short last bar 15:15 to 15:30.
+* 1 day: FinLit's daily closes (`price_daily`), with today's latest price as today's close until today's daily row is stored (never twice). No Dhan call.
+
+A value is shown from 50 bars; with fewer it is null with the reason. Bands are names only: 30 or less "oversold band", above 30 and below 40
+"weak", 40 to 60 "middle", above 60 and below 70 "strong", 70 or more "overbought band". The page says "RSI is a fixed formula on past closes; it is
+not a forecast." The grid (`lab:rsi:latest`, TTL 7 days) holds per stock the four values, the value one bar before, the band, the bar count, whether
+the latest bar is still forming and the bar times; per sector the average of each timeframe; per timeframe the count of stocks in each band. The
+route adds `asOf` and `stale` (older than 30 minutes in market hours, or 80 hours outside them).
+
+The page: under the heading, when the grid was worked out, the number of stocks and the sources (5-minute bars from Dhan, daily closes
+from FinLit); band-count bars per timeframe (choosing a part filters the list to it), then the stocks by sector (each sector closes and opens, with its
+average row), cells 5m | 15m | 1h | 1D coloured by band; sort by name or by a timeframe's value, band, sector and search filters; a hover card on every
+cell (name, sector, price, the four values and bands, the value before and the change, the bar times, "includes the bar still forming"). On a
+phone (560px or less): a timeframe chooser and compact tiles, no sideways scroll. "How it is worked out" gives the formula.
+
+Job `lab-rsi` (`refresh-lab-rsi --max-minutes 6`, limit 9 minutes): every 15 minutes in market hours plus a closing pass at 15:45 on weekdays, only
+when Dhan is set up. The first fill of a stock asks 30 calendar days of 5-minute candles in one call; later runs ask only from the last stored bar
+and merge (no duplicates, trimmed to 30 days); a stock whose stored candles already end with the session's last bar, fetched after the close, is not
+asked again before the next session opens. Stocks fetched longest ago go first. Every call takes a slot of the shared Dhan Data API pacer
+(`intraday.slot(..., share=True)`: a second's slot only when no other call used that second, so the job makes at most one call a second and
+visitors keep the rest of the allowance) and counts against the 90,000-a-day cap. At its deadline the run stops starting calls and builds the grid
+from what is stored; stocks not reached keep their candles and go first next run. Budget: about 27 runs a weekday × 210 stocks ≈ 5,700 calls a
+day, about 6% of the cap. To check live: the 60-minute grouping is ours (from 5-minute bars), so it does not depend on how Dhan aligns its own
+60-minute candles; compare a stock's hourly value with a charting site that anchors hourly bars at 09:15.
 ### Stock radar (built 26 Nov 2026)
 
 Tab `/lab/flow?view=radar` (`components/lab/StockRadar.tsx`, formulas in `lib/radar.ts`). It reads the same snapshot as the Flow board
@@ -150,6 +181,57 @@ Up to 5,000 trades a member, 2,000 rows per CSV; a bad CSV line is listed with i
 factor, expectancy, average and largest win and loss, deepest drawdown from the running peak, best and worst day (exit date, Indian time), runs,
 P&L by the member's own setup tag, the cumulative P&L curve and a daily P&L calendar. A record of the member's own trades: it suggests none.
 
+### Journal reflection (built 26 Nov 2026)
+
+Build order item 5's reflection. Every closed trade (exit price and exit time) in `GET /api/lab/journal` carries `reflection`: three plain
+sentences worked out on read by `reflection(trade, nifty)` in `backend/finlit/lab/journal.py`. No model, no provider call, nothing stored (so no
+migration); PUT and POST answer with the trade's reflection too. Open trades have `reflection: null`.
+
+1. **What happened:** side, symbol, quantity, entry and exit price, time held ("45 minutes", "1 hour 30 minutes", "2 days 4 hours"), the net
+   gain or loss in ₹ after the fees entered (or "with no fees entered"), and the return on the position: net P&L ÷ (entry price × quantity).
+2. **Nifty 50 over the same period**, from the Nifty 50 daily closes in `flows_index` (code `NIF50`; the flows job's `nifty` step keeps five
+   years and adds each session after the close; read with one query per request covering every closed trade). The window is the last close at
+   or before the entry to the first close at or after the exit (a day's close counts from 15:30 Indian time), and the sentence names both
+   dates. A long is set against the index's move; a short against the index's move with its sign turned (a short gains when prices fall), in
+   percentage points above or below. When either close is not stored within a week of the trade (for example the exit was today and the flows
+   job has not added today's close yet), it says "Nifty 50 data for that window is not stored". A trade opened and closed on the same day says
+   the same, with the reason: the site keeps Nifty 50's daily closes, not its prices inside a session (the 5-minute store, `intraday.py`, holds
+   stocks only), so a day's close-to-close move is never passed off as the trade's window.
+3. **The noted level:** only a simple, explicit case is read: a number written after "expected", "expecting", "target", "tgt", "aim" or
+   "looking for" in the setup or notes (at most 40 characters of words between, no percentage, not after "stop" or "SL", and between half and
+   twice the entry price). The direction is the one written ("above", "below", ...) or else the trade's side (long: above, short: below). The
+   sentence says whether the exit price reached it, and that prices between entry and exit are not checked. Two different levels: "no single
+   noted level is checked". Nothing written: "No assumption was noted to check." Nothing else is inferred from the text.
+
+Describe-only: a test runs every combination (long and short, win, loss and flat, fees, intraday, multi-day, Nifty missing, each kind of note)
+through a banned-word guard (lesson, should, next time, better, mistake, good, bad, best, buy, sell, hold, target, will, likely, forecast,
+expect ...). Page: a "Reflection" expander (`aria-expanded`) under each closed trade's row, the reflection in the row's hover card (`.oflow-pop`),
+and a "Reflections" list of the five latest closed trades above the table.
+### Risk read-out (built 27 Nov 2026; Build order item 6)
+
+Tab `/lab/flow?view=risk`, route `GET /api/lab/risk/{symbol}` (Lab members only, `lab_ctx`; `Cache-Control: no-store`; at most 40 a minute per
+member; one Redis copy per stock for 30 minutes; worked out in a worker thread, two at a time; `backend/finlit/lab/risk.py`, formulas in its
+docstring). Computed, no LLM and no Dhan call: it reads only stored daily closes.
+
+* **Data.** The stock: `daily_candles` (exchange daily candles through Dhan, NSE first; about 1,150 days, refreshed every evening and from the
+  exchanges' end-of-day files) or `price_daily` (500 days). The store whose newest day is within a week of the newer one and that holds more
+  closes is used, so normally `daily_candles`; the answer names it with its first and last day and count. The Nifty 50: `flows_index`, code
+  `NIF50` (the flows job's five years of closes). Any stock with stored closes works; the picker lists the F&O stocks and takes any typed symbol.
+* **Figures** (one year = 252 sessions, three years = 756; "Stored history" when fewer than 756 are stored; each figure shows its window, its
+  count of daily returns and a one-line explanation; a 1- or 3-year figure from fewer than 200 returns is marked "Short"):
+  volatility over the last 20 and 252 sessions (sample deviation of daily log returns × √252) and their ratio; the deepest fall over 1 year and over
+  3 years with the high, the low and the day back at the high, or "not recovered yet" with the sessions and days since the high; one-day historical
+  VaR and expected shortfall at 95% and 99% from the last 252 simple returns (k = n × 5% or 1%, rounded up: the k-th worst loss and the average of
+  the k worst), in % and in rupees per ₹1 lakh held; Sortino (MAR 0, downside deviation) and Calmar (compounded yearly return ÷ deepest fall) over
+  1 and 3 years; beta and correlation with the Nifty 50 on the days both have a close in the stock's 1-year window (the aligned days and the days
+  only one side has are counted, never filled in). The same figures for the Nifty 50 sit beside each one as the reference.
+* **Charts** (each in `ChartZoom`, each with hover cards): the fall below the running closing high ("underwater") with the deepest fall marked,
+  the 20-session volatility of each day of the last year against the 1-year level, the last year's one-day returns as a histogram with the VaR and
+  expected-shortfall lines, and each day's stock return against the Nifty 50's with the fitted line (its slope is the beta).
+* **Honest numbers.** A one-day move of 30% or more is named with its day (a split or bonus the stored prices may not adjust for would overstate
+  the swings); prices are never changed. A Nifty 50 that ends earlier than the stock is said. The page says: "Measures of how the stock moved in
+  the past; not a forecast or a recommendation."
+
 ## Ideas from the MarketPulse video (founder, 26 Nov 2026)
 
 The founder shared a second reference video (a "MarketPulse" dashboard). What fits FinLit, built one at a time after the Order Flow pages,
@@ -162,6 +244,19 @@ describe-only (calls such as "likely cap", "what's next" or strangle picks stay 
 5. **Stock radar**: the five facts drawn as a radar (built 26 Nov 2026: "Stock radar" above).
 6. **F&O Academy**: lessons with quizzes, inside Learn.
 
+## Liquidity map (built: inside Stock zones, MarketPulse idea 4)
+
+An F&O stock's **option walls** are drawn on its Stock zones chart. A wall is simply a strike where open interest is concentrated: the three strikes with the most put OI, and the three with the most call OI, in the stock's nearest unexpired expiry.
+
+- **Data:** `GET /api/lab/zones/{symbol}/walls` (`backend/finlit/lab/walls.py`, Lab members only). It reads the site's own option chain through `options.cached` with key `oc:chain:<symbol>:<expiry>`, so it shares Option Pulse's cache and Dhan pacing. It adds no new Dhan caller and no job.
+  - Each wall carries its OI, today's change in that OI, and its distance from the last price. The PCR (OI) of the expiry is shown too.
+  - Answers: busy gives 503 with Retry-After; Dhan down gives 502; a stock without options gives 404 `not_fno`. In every one of these cases the zones still show.
+- **Chart:**
+  - A wall inside the drawn price range is a dashed line: green for put walls, red for call walls.
+  - Its label sits above the candles, so it can always be hovered; the line itself stays behind them.
+  - Every wall, near or far, is listed in the side panel's "Option walls".
+  - The "Option walls" button switches them off.
+- **Wording:** the hover card says where open positions sit, "not a level the price is bound to respect". There is no support or resistance language, and no advice.
 ## OI Flow (built after the Trading journal)
 
 Inside Option Pulse, for the five indices (NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX): how fast call and put open interest changes by strike.

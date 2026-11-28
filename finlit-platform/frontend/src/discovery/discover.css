@@ -794,10 +794,14 @@ tr.dbx-d > td { padding: 2px 16px 20px; background: var(--dsc-teal-b); }
 .dsc-howto-chev { width: 7px; height: 7px; margin: 0 2px 3px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .15s ease; }
 .dsc-howto[open] .dsc-howto-chev { margin-bottom: -3px; transform: rotate(-135deg); }
 .dsc-howto[open] > summary { border-bottom: 1px solid var(--border); }
-.dsc-howto-b { display: grid; gap: 8px; padding: 14px 16px 16px; max-width: 920px; color: var(--text); font-size: var(--fs-14); line-height: 1.55; }
+/* task #431 rework: the full width in two columns (what's inside | each card and how to use it), one column below 900 px */
+.dsc-howto-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 40px; padding: 14px 16px 16px; color: var(--text); font-size: var(--fs-14); line-height: 1.55; }
+.dsc-howto-lead { grid-column: 1 / -1; }
+.dsc-howto-col { display: grid; align-content: start; gap: 8px; min-width: 0; }
 .dsc-howto-b p { margin: 0; }
-.dsc-howto-b h3 { margin: 6px 0 0; font: 700 var(--fs-label)/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.dsc-howto-b h3 { margin: 6px 0 0; font: 700 var(--fs-label)/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--text); }   /* task #431 rework: darker headings, in the text colour */
 .dsc-howto-ways { display: grid; gap: 6px; margin: 0; padding-left: 18px; }
 .dsc-howto-ways b { font-weight: 700; }
+@media (max-width: 900px) { .dsc-howto-b { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .dsc-howto > summary { padding: 10px 14px; } .dsc-howto-b { padding: 12px 14px 14px; } }
 @media (prefers-reduced-motion: reduce) { .dsc-howto-chev { transition: none; } }
