@@ -133,6 +133,6 @@ describe("task #475: Normal SIP and Step-up SIP in the SIP calculator", () => {
     const json = readFileSync(resolve(__dirname, "../../../scripts/data/page-faqs.json"), "utf8");
     expect(json).toContain(a);
     const css = readFileSync(resolve(__dirname, "../styles/sip.css"), "utf8");
-    for (const sel of css.match(/^[^@/{}\s][^{]*\{/gm) || []) for (const part of sel.replace("{", "").split(",")) expect(part.trim()).toMatch(/^(\.sip-|:root\[data-theme="dark"\] \.sip-|from|to|\d)/);
+    for (const sel of css.match(/^[^@/{}\s][^{]*\{/gm) || []) for (const part of sel.slice(0, -1).split(",")) expect(part.trim()).toMatch(/^(\.sip-|:root\[data-theme="dark"\] \.sip-|from|to|\d)/);
   });
 });
