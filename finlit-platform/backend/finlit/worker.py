@@ -132,6 +132,19 @@ async def _record_failure(store: Store, symbol: str, statement: str, status: str
         pass
 
 
+async def _exchange_candles(store: Store, bundle: dict, symbol: str) -> None:
+    """The exchange's own daily candles (NSE first) in place of the provider's daily series, when they are stored (candles.apply). Every build that
+    writes a report's charts goes through here: the full load (ingest_one) and, since 28 Nov 2026 (task #394 re-check), the on-demand first paint
+    (ingest_essential) and its rest (ingest_rest). Before, a report rebuilt because somebody opened it drew its 1M-MAX charts from the provider's
+    series (BSE-sized volume, a different close: Hikal 231.85 and 27,834 shares on 27 Nov against the exchange's 230.86 and 3,31,721), while the
+    lists and the 3Y daily chart read the candles."""
+    try:
+        from . import candles
+        await candles.apply(store, bundle, symbol)
+    except Exception:
+        log.exception("exchange candles skipped for %s", symbol)
+
+
 async def ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement: str = "consolidated", slim: bool = False, low: bool = False) -> dict:
     """Load one company. `slim` keeps only its score and screener figures (about 5 KB) and not its report or prices (about 100 KB): how the bulk
     scoring covers every listed company inside a small database. The report is built in full when somebody opens the company."""
@@ -141,11 +154,7 @@ async def ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement
     try:
         bundle = await client.fetch_bundle(symbol, statement, low=low)
         if not slim:   # task #325 (file 26, 5.5): the exchange's own daily candles (NSE first) in place of the provider's series, when they are stored: see candles.py
-            try:
-                from . import candles
-                await candles.apply(store, bundle, symbol)
-            except Exception:
-                log.exception("exchange candles skipped for %s", symbol)
+            await _exchange_candles(store, bundle, symbol)
         sections = await _build_sections(client, store, symbol, bundle, company, slim=slim)
         checks = sections["summary"]["dataQuality"]["checks"]
         row = snapshot.score_row(sections)
@@ -206,6 +215,7 @@ async def ingest_essential(client: FinEdgeClient, store: Store, symbol: str, sta
         except Exception:   # nosec B110
             pass
         bundle = await client.fetch_bundle(symbol, statement, only=ESSENTIAL_KEYS, on_part=on_part)
+        await _exchange_candles(store, bundle, symbol)
         sections = await _build_sections(client, store, symbol, bundle, company)
         checks = sections["summary"]["dataQuality"]["checks"]
         meta = sections["summary"]["meta"]
@@ -244,6 +254,7 @@ async def ingest_rest(client: FinEdgeClient, store: Store, symbol: str, statemen
     company = await store.company(symbol)
     try:
         await client.fetch_rest(bundle)
+        await _exchange_candles(store, bundle, symbol)      # the rest may bring the provider's daily series back: the candles go over it again
         sections = await _build_sections(client, store, symbol, bundle, company, supplement=False)
         checks = sections["summary"]["dataQuality"]["checks"]
         await store.save_snapshot(symbol, statement, sections, snapshot.score_row(sections), sections["price"]["daily"])
@@ -1142,6 +1153,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_ip = sub.add_parser("refresh-ipo-prices", help="listed IPOs' listing-day prices and latest close from the NSE and BSE daily price files")
     p_ip.add_argument("--max-dates", type=int, default=60, help="listing dates read in this run")
     p_ip.add_argument("--max-minutes", type=float, default=10.0, help="start no new file after this many minutes")
+    p_dl = sub.add_parser("refresh-deals", help="NSE's bulk, block and short-selling deals: today's files, then the history one month further back a run")
+    p_dl.add_argument("--backfill-months", type=int, default=1, help="months of history read further back in this run (until two years are held)")
+    p_dl.add_argument("--max-minutes", type=float, default=8.0, help="start no new request after this many minutes")
     p_ig = sub.add_parser("refresh-ipo-gmp", help="each IPO's record and GMP from InvestorGain's IPO pages (one page at a time), then NSE's subscription by category")
     p_ig.add_argument("--limit", type=int, default=100, help="pages read in this run")
     p_ig.add_argument("--nse-limit", type=int, default=40, help="listed mainboard issues whose NSE book is asked for in this run")
@@ -1165,6 +1179,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_ss = sub.add_parser("score-sentiment", help="nightly: the sentiment score of every news item and filing not scored yet (task #365; finlit/sentiment.py)")
     p_ss.add_argument("--limit", type=int, default=40000, help="items scored in this run")
     p_ss.add_argument("--max-minutes", type=float, default=30.0, help="stop after this many minutes; the next run continues")
+    p_rf = sub.add_parser("read-filings", help="nightly: the opening words of exchange filings that have none, from the first two pages of their PDFs, for the sentiment score (task #365; finlit/filing_text.py)")
+    p_rf.add_argument("--limit", type=int, default=300, help="PDFs read in this run")
+    p_rf.add_argument("--max-minutes", type=float, default=20.0, help="start no new PDF after this many minutes; the next run continues")
     p_dc = sub.add_parser("refresh-discovery", help="nightly: read each company's newest investor presentation (Documents) and put it in the Discovery themes (docs/DISCOVERY.md)")
     p_dc.add_argument("--limit", type=int, default=300, help="presentations read in this run")
     p_dc.add_argument("--max-minutes", type=float, default=40.0, help="start no new presentation after this many minutes")
@@ -1185,6 +1202,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_ld.add_argument("--backfill-from", default=None, help="YYYY-MM-DD: also compute every 4th Friday back to this date, so the rank-history chart starts with points")
     p_ld.add_argument("--as-of", default=None, help="YYYY-MM-DD: the Friday to compute (default: the latest)")
     p_ld.add_argument("--if-stale", action="store_true", help="skip when the latest Friday is already done (a redeploy must not repeat the weekly run)")
+    sub.add_parser("backfill-watchlist-prices", help="task #408: fill the added price of watchlist entries saved without one, from the stored daily closes (idempotent)")
+    sub.add_parser("rebuild-peer-labels", help="one time (task #409): build the weekly peer-label record from the stored weekly readings with the two-run rule; does nothing once it has rows")
     p_sl = sub.add_parser("refresh-scores-live", help="within minutes of a company's results being stored: recalculate its FinLit Prism rating (queued by refresh-results), one at a time, bounded (docs/REALTIME-SCORES.md)")
     p_sl.add_argument("--limit", type=int, default=0, help="companies per run (default RT_PRISM_PER_RUN, 20)")
     p_sl.add_argument("--max-minutes", type=float, default=12.0)
@@ -1244,8 +1263,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_di.add_argument("--max-age-hours", type=float, default=None, help="skip when this ran fine in the last N hours")
     p_lf = sub.add_parser("refresh-lab-flow", help="every 3 minutes in market hours: the Trading Lab's Order Flow snapshot of every F&O stock (one Dhan quote call; lab/flow.py)")
     p_lf.add_argument("--history-seconds", type=float, default=90.0, help="at most this long filling missing previous-session open interest from Dhan's daily history")
+    p_lr = sub.add_parser("refresh-lab-rsi", help="every 15 minutes in market hours: the Trading Lab's RSI heatmap of every F&O stock (5-minute candles from Dhan, daily closes from price_daily; lab/rsi.py)")
+    p_lr.add_argument("--max-minutes", type=float, default=6.0, help="stop starting Dhan calls after this long; stocks not reached keep their stored candles")
+    sub.add_parser("refresh-market-mood", help="every 30 minutes in the day: the Trading Lab's Market mood world headlines from Google News, scored by the sentiment model (lab/mood.py)")
+    sub.add_parser("refresh-global-cues", help="twice a day: the Trading Lab's Global cues series from FRED's public download (US yields, Fed funds, dollar index, EUR/JPY/CNY, WTI and Brent; lab/global_cues.py)")
+    sub.add_parser("refresh-lab-oi-flow", help="every 3 minutes in market hours: the Trading Lab's OI Flow snapshot of each index's nearest-expiry option chain (site-wide chain turns; lab/oiflow.py)")
     p_cm = sub.add_parser("refresh-commodities", help="commodity prices: MCX futures from Dhan and international prices from metals.dev / MetalpriceAPI into Redis (--loop: keeps running)")
     p_cm.add_argument("--loop", action="store_true")
+    p_ch = sub.add_parser("refresh-commodity-history", help="nightly: daily candles of every MCX commodity on the site from Dhan's historical endpoint (near-month futures) into commodity_daily; three years on first sight, then only new sessions; resumable (finlit/commodity_history.py, task #460)")
+    p_ch.add_argument("codes", nargs="*", help="only these commodity codes (default: every commodity with an MCX contract)")
+    p_ch.add_argument("--days", type=int, default=1100, help="history to load for a commodity seen for the first time")
+    p_ch.add_argument("--max-minutes", type=float, default=12.0, help="no new call after this long; the commodities left are first in line on the next try (recorded as partial)")
     p_hp = sub.add_parser("history-probe", help="how many yearly statements each source holds for a few old companies (recorded at /api/mf/status, run:history-probe)")
     p_hp.add_argument("symbols", nargs="*", default=None)
     sub.add_parser("dhan-check", help="prove the Dhan credentials work: token, instrument file, RELIANCE's last price and candles (prints no secret)")
@@ -1508,6 +1536,45 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] == "ok" else 1
+        if args.cmd == "refresh-lab-rsi":
+            from .dhan import DhanClient, DhanError
+            from .lab import rsi as lab_rsi
+            from .mf import record_run
+            async with DhanClient(settings, store.redis) as dc:
+                if not dc.configured:
+                    print({"status": "failed", "error": "Dhan is not set up (DHAN_CLIENT_ID empty)"})
+                    return 1
+                try:
+                    result = await lab_rsi.refresh(store, dc, max_minutes=args.max_minutes)
+                except DhanError as e:
+                    result = {"status": "failed", "error": str(e)}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] == "ok" else 1
+        if args.cmd == "refresh-market-mood":
+            from .lab import mood
+            from .mf import record_run
+            result = await mood.refresh_world(store)
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] in ("ok", "skipped") else 1
+        if args.cmd == "refresh-global-cues":
+            from .lab import global_cues
+            from .mf import record_run
+            result = await global_cues.refresh(store)
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] == "ok" else 1
+        if args.cmd == "refresh-lab-oi-flow":
+            from .lab import oiflow as lab_oiflow
+            from .mf import record_run
+            if not settings.dhan_client_id:
+                print({"status": "failed", "error": "Dhan is not set up (DHAN_CLIENT_ID empty)"})
+                return 1
+            result = await lab_oiflow.refresh(store, settings)
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] == "ok" else 1
         if args.cmd == "refresh-instruments":
             from . import dhan
             from .mf import last_run_age_hours, record_run
@@ -1551,7 +1618,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 result["stock_futures_error"] = str(e)
             try:                                  # likewise the MCX futures: the commodity page keeps the stored contracts if the list is short
                 result["commodities"] = await dhan.save_commodity_contracts(store, mcx)
-                await store.redis.delete("cmd:contracts")
+                await store.redis.delete("cmd:contracts:all")
             except dhan.DhanError as e:
                 result["commodities"] = str(e)
             await record_run(store, args.cmd, result)
@@ -1708,6 +1775,14 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 shard = (int(part), int(of))
             print(await prism.precompute(store, settings, limit=args.limit, max_minutes=args.max_minutes, days=args.days, shard=shard, stale_not_rated=args.stale_not_rated))
             return 0
+        if args.cmd == "backfill-watchlist-prices":
+            from . import watchprices
+            print(json.dumps(await watchprices.backfill(store)))
+            return 0
+        if args.cmd == "rebuild-peer-labels":
+            from . import peerlabels
+            print(json.dumps(await peerlabels.rebuild(store), default=str))
+            return 0
         if args.cmd in ("refresh-leadership", "backtest-leadership"):
             from datetime import date as _date
             from . import leadership
@@ -1756,6 +1831,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from . import sentiment as sentiment_mod
             from .mf import record_run
             res = await sentiment_mod.score_pending(store, limit=args.limit, max_minutes=args.max_minutes)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            if res.get("status") == "partial":     # the scores are stored; most of a kind read neutral: shown as degraded with the reason, never a failure
+                from .jobs.reasons import PARTIAL_EXIT
+                log.warning("score-sentiment: %s", res.get("why"))
+                return PARTIAL_EXIT
+            return 0
+        if args.cmd == "read-filings":
+            from . import filing_text
+            from .mf import record_run
+            res = await filing_text.read_pending(store, limit=args.limit, max_minutes=args.max_minutes)
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0
@@ -1864,6 +1950,9 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             elif args.cmd == "refresh-ipo-prices":
                 from .ipobhav import refresh as refresh_ipo_prices
                 print(await refresh_ipo_prices(store, max_dates=args.max_dates, max_minutes=args.max_minutes))
+            elif args.cmd == "refresh-deals":
+                from .deals import refresh as refresh_deals
+                print(await refresh_deals(store, backfill_months=args.backfill_months, max_minutes=args.max_minutes))
             elif args.cmd == "refresh-ipo-gmp":
                 from .ipogmp import refresh as refresh_ipo_gmp
                 print(await refresh_ipo_gmp(store, limit=args.limit, max_minutes=args.max_minutes, nse_limit=args.nse_limit, pause_s=max(0.5, args.pause)))
@@ -1882,10 +1971,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 from . import eod_bhav
                 from .jobs.reasons import PARTIAL_EXIT
                 from .mf import record_run
-                day = _date.fromisoformat(args.date) if args.date else _dt.now(eod_bhav.IST).date()
-                res = await eod_bhav.load(store, day, only=[args.exchange] if args.exchange else None)
+                if args.date:
+                    runs = [await eod_bhav.load(store, _date.fromisoformat(args.date), only=[args.exchange] if args.exchange else None)]
+                else:      # 27 Nov 2026: the previous weekday too, when its files are missing (an evening the job missed), then today's in its hours
+                    runs = await eod_bhav.catch_up(store)
+                res = {"days": runs, "written": sum(r.get("written", 0) for r in runs)}
                 print(res)
-                failed = [x for x in ("NSE", "BSE") if (res.get(x) or {}).get("status") == "failed"]
+                failed = [f"{r['day']} {x}" for r in runs for x in ("NSE", "BSE") if (r.get(x) or {}).get("status") == "failed"]
                 # a file not published yet is the normal evening wait (the job asks again in 10 minutes; the "Closing prices" freshness line says when it is
                 # late); a refusal or a broken file is a fault: recorded partial, so the supervisor shows it degraded and the admins are told
                 await record_run(store, args.cmd, {"status": "partial" if failed else "ok", **({"why": f"{', '.join(failed)} file failed"} if failed else {}), **res})
@@ -1918,6 +2010,22 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                     await record_run(store, args.cmd, {"status": "partial", "why": why, "expectedSession": expected, **res})
                     return PARTIAL_EXIT
                 await record_run(store, args.cmd, {"status": "ok", "expectedSession": expected, **res})
+            elif args.cmd == "refresh-commodity-history":
+                from . import commodity_history
+                from .dhan import DhanClient
+                from .jobs.reasons import PARTIAL_EXIT
+                from .mf import record_run
+                async with DhanClient(settings, store.redis) as dc:
+                    res = await commodity_history.refresh(store, dc, codes=[c.lower() for c in args.codes] or None, days=args.days, max_minutes=args.max_minutes)
+                print(json.dumps(res, default=str)[:3000])
+                # a commodity left at the time box or a refused call is not "done": recorded as partial, the supervisor tries again (those go first)
+                if res["left"] or res["failed"]:
+                    why = "; ".join(x for x in (f"{res['left']} commodities left at the {args.max_minutes:g}-minute time box" if res["left"] else "",
+                                                f"Dhan did not answer for {', '.join(res['failed'])}" if res["failed"] else "") if x)
+                    log.warning("refresh-commodity-history: %s; tried again on the next run", why)
+                    await record_run(store, args.cmd, {"status": "partial", "why": why, **res})
+                    return PARTIAL_EXIT
+                await record_run(store, args.cmd, {"status": "ok", **res})
             elif args.cmd == "refresh-price-sections":
                 from . import price_sections
                 from .mf import record_run

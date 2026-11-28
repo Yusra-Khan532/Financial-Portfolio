@@ -30,6 +30,7 @@ import { FundScoreCard } from "../mf/ScoreCard";
 import { MF_METHOD_URL, MF_SCORE_COMPLIANCE } from "../lib/mfScore";
 import { ScoreCompare } from "../mf/ScoreCompare";
 import { FundHeadToHead } from "./FundHeadToHead";
+import { SimilarFunds } from "../mf/SimilarFunds";
 import "../styles/mf.css";
 import "../styles/task354.css";   // task #354: the Hide filters outline
 import "../styles/prism-card.css";   // the (i) beside Volatility (task #311)
@@ -43,6 +44,7 @@ import "../styles/task376.css";   // task #376: How to read this table as a drop
 import { ChartZoom } from "../components/ChartZoom";
 import { useFundWishlist, useWishRows, WISH_MAX } from "../lib/fundWishlist";   // task #375: the Wishlist tab and the star on each scheme
 import "../styles/task375.css";
+import "../styles/task468.css";   // task #468: the six figures as one Fund Market Overview panel
 /** Task #311 (developer file 21, fund page row 1): the formula is off the page; one plain sentence behind the (i). */
 const VOL_TIP = "How much the NAV moves from day to day, shown as a yearly figure.";
 
@@ -55,7 +57,7 @@ const GOLD_LEAD = (
   </>
 );
 const HEAD = (title: string, lead: string, stats?: PageHeaderProps["stats"], gold = false) => (
-  <PageHeader wrap plan="free" title={title} description={lead} stats={stats} art="funds" links={[{ to: "/fund-score-screener", primary: true }, "/funds/compare", "/etfs"]}
+  <PageHeader wrap plan="free" title={title} description={lead} stats={stats} art="funds" links={[{ to: "/fund-score-screener", primary: true }, "/funds/compare", "/etfs", "/xirr-calculator"]}
     lead={gold ? GOLD_LEAD : undefined}
     actions={gold ? undefined : <Link className="btn" to="/mf-portfolio?tab=import">Import my funds <span aria-hidden="true">→</span></Link>} />
 );
@@ -98,11 +100,11 @@ function Legend({ stopped, facts }: { stopped: number | null; facts?: { source?:
           <NoteCard title="Returns" short={<>1 year is the total change in NAV; 3 and 5 years are yearly rates. SIP returns assume the same amount invested at each month-end.</>}>
           <p><b>1 year</b> is the total change in NAV over the year; <b>3 years</b> and <b>5 years</b> are yearly rates (<GTerm id="cagr-compound-annual-growth-rate">CAGR</GTerm>), not totals.
             <b> SIP returns</b> are the yearly rate (XIRR) of putting the same amount in every month for the last 3 or 5 years: one instalment at the last NAV of each month, everything valued at the latest NAV. A scheme without a month-end NAV for every one of those months shows a dash.
-            Returns are worked out for <GTerm id="growth-option">Growth</GTerm> options only (<GTerm id="idcw-income-distribution-cum-capital-withdrawal">IDCW</GTerm> payouts change the NAV). Compare <GTerm id="direct-plan">Direct</GTerm> with Direct and <GTerm id="regular-plan">Regular</GTerm> with Regular.</p>
+            Returns are worked out for <GTerm id="growth-option">Growth</GTerm> options only (<GTerm id="idcw-income-distribution-cum-capital-withdrawal">IDCW</GTerm> payouts change the NAV); an IDCW row shows its same-plan Growth option's return with a small <b>G</b> after it, named on hover or tap. Compare <GTerm id="direct-plan">Direct</GTerm> with Direct and <GTerm id="regular-plan">Regular</GTerm> with Regular.</p>
         </NoteCard>
-          <NoteCard title="Return and cost bands" short="The small word under a return or an expense ratio places it in a band. Compare a fund with its own category.">
-          <p><b>Return and cost bands.</b> The small word under a return places it in a band: for 1 year, Negative, 0–8%, 8–15% or Above 15%; for 3 and 5 years (yearly rates), Below 8%, 8–12%, 12–15% or Above 15%. Under an expense ratio it says Low, Moderate or High against the median of the same category and plan (20% or more under or over it).
-            These are screening bands, not performance standards: equity, debt and hybrid funds need different yardsticks, so compare a fund with its own category. Funds younger than the period show <b>Insufficient history</b> rather than being left out. A fund's benchmark return is not shown yet because AMFI does not put it in the NAV files.</p>
+          <NoteCard title="Return and cost bands" short="Hover or tap a return or an expense ratio to see its band. Compare a fund with its own category.">
+          <p><b>Return and cost bands.</b> The table shows figures only; hover or tap a return to see its band: for 1 year, Negative, 0–8%, 8–15% or Above 15%; for 3 and 5 years (yearly rates), Below 8%, 8–12%, 12–15% or Above 15%. For an expense ratio the band is Low, Moderate or High against the median of the same category and plan (20% or more under or over it).
+            These are screening bands, not performance standards: equity, debt and hybrid funds need different yardsticks, so compare a fund with its own category. Funds younger than the period show a dash (hover or tap it: <b>Insufficient history</b>) rather than being left out. A fund's benchmark return is not shown yet because AMFI does not put it in the NAV files.</p>
         </NoteCard>
           <NoteCard title="ELSS" short="ELSS units are locked in for three years. The 80C tax deduction applies under the old tax regime only.">
           <p>ELSS: up to ₹1.5 lakh a year put into ELSS can be deducted under Section 80C in the old tax regime; at the 30% slab plus 4% cess that saves up to ₹46,800 of tax. The new tax regime has no 80C deduction. ELSS units are locked in for three years.</p>
@@ -113,14 +115,14 @@ function Legend({ stopped, facts }: { stopped: number | null; facts?: { source?:
           <NoteCard title="Mutual Fund Score" short="The fund's score, 0 to 100, from its NAV history, costs and holdings. It describes the past; it is not a forecast.">
           <p><b>Mutual Fund Score</b> (Gold) rates each fund from 0 to 100, with its label. {MF_SCORE_COMPLIANCE} <Link to={MF_METHOD_URL}>What the score means</Link>.</p>
         </NoteCard>
-          <NoteCard title="The 5-check checklist" short="Five plain checks against funds of the same category and plan. Each filled mark is one check passed.">
+          <NoteCard title="The 5-check checklist" short="Five plain checks against funds of the same category and plan. Hover or tap the figure to see each check.">
           <p>Five plain checks, each against the active Growth options of the same category and plan:</p>
           <ol>{CHECKS.map((c) => <li key={c.key}><b>{c.label}</b>: {c.rule}.</li>)}</ol>
           <p>“3/5” means three checks passed out of five that could be worked out. A check counts only when the scheme has the figure and at least 3 schemes of its category have it too. It sums up past figures; it is not a rating, a ranking or a recommendation, and no star ratings are shown. A dash (—) anywhere means no figure; hover or tap it for the reason.</p>
         </NoteCard>
           <NoteCard title="Fund size bands" short="Very large, Large, Medium, Small and Very small, by assets under management. Size is not a measure of quality.">
           <div className="mf-bands">
-            <p>The word under the fund size is only a way to read scale: a very small fund can be young or niche, a very large one is harder to move quickly. Size is not a measure of quality.</p>
+            <p>The size band (hover or tap a fund size) is only a way to read scale: a very small fund can be young or niche, a very large one is harder to move quickly. Size is not a measure of quality.</p>
             <table><caption className="sr-only">Fund size bands in rupees crore</caption>
               <thead><tr><th scope="col">Fund size</th><th scope="col">Label</th></tr></thead>
               <tbody>{AUM_BUCKETS.map((b, i) => <tr key={b.label}><td>{b.range}</td><td><span className={"mf-size s" + (i + 1)}><i aria-hidden="true" />{b.label}</span></td></tr>)}</tbody></table>
@@ -230,6 +232,16 @@ export function FundListPage() {
   }, [wishRows.data, q.sort, q.dir]);
   const facts = (ready ? hot.data : wishing ? wishRows.data : d) || filt.data;
   const t = filt.data?.totals;
+  // Task #468: the "Fund Market Overview" panel carries the count line on its right ("14,010 schemes • NAVs up to …"); the publishing / stopped split
+  // and the Status filter note move into its (i), so nothing the old line said is lost.
+  const overview = !ready && !wishing && !none && !!d && d.total > 0 && summarise(d.items).n > 0;
+  const ovMeta = d ? <>{d.total.toLocaleString("en-IN")} scheme{d.total === 1 ? "" : "s"}{q.tab === "all" ? (q.plan === "" && q.option === "All" ? ", every plan and option" : "") : " in the chosen categories"}
+    {facts?.dataDate && <> • NAVs up to {dateIN(facts.dataDate)}</>}</> : null;
+  const ovAbout = [
+    d && t && q.tab === "all" && !q.status && d.total === t.schemes ? `Of the ${t.schemes.toLocaleString("en-IN")} schemes, ${t.active.toLocaleString("en-IN")} are still publishing a NAV and ${(t.schemes - t.active).toLocaleString("en-IN")} have stopped.` : "",
+    t && q.tab === "all" && q.status === "active" ? `${(t.schemes - t.active).toLocaleString("en-IN")} schemes that stopped publishing are left out by the Status filter.` : "",
+    facts?.dataDate ? `NAVs are AMFI's, up to ${dateIN(facts.dataDate)}.` : "",
+  ].filter(Boolean).join(" ");
 
   return (
     <>
@@ -267,7 +279,7 @@ export function FundListPage() {
             <button aria-pressed={ready} onClick={() => set({ view: "ready" })}>Ready list ({hot.data?.items.length ?? 100})</button>
             <button aria-pressed={wishing} onClick={() => set({ view: "wish" })}><svg className="mf-wish-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" /></svg>Wishlist{wish.signedIn ? ` (${wish.codes.length})` : ""}</button>
           </div>
-          <p className="mf-count" role="status" aria-live="polite">
+          <p className={"mf-count" + (overview ? " mf-count468" : "")} role="status" aria-live="polite">{/* task #468: while the overview panel shows, its header carries this line; it stays here for screen readers */}
             {wishing ? (!wish.signedIn ? "Your wishlist: the mutual funds and ETFs you keep, for a signed-in member." : wish.loading ? "Loading your wishlist…"
               : <>Your wishlist: <b>{wish.codes.length}</b> scheme{wish.codes.length === 1 ? "" : "s"} you keep (mutual funds and ETFs), newest first. Press the star on any scheme to add or remove it.</>)
               : ready ? (hot.data ? <>The <b>{hot.data.items.length}</b> schemes kept ready for instant opening, from every category.</> : "Loading…")
@@ -314,7 +326,7 @@ export function FundListPage() {
             <button className="btn" onClick={() => { setText(""); setSp(new URLSearchParams(), { replace: true }); }}>Clear search and filters</button></div>
         ) : (
           <>
-          <SummaryCards items={d.items} total={d.total} plan={q.plan} scope={q.tab === "all" ? "across all categories" : "in the chosen categories"} />
+          <SummaryCards items={d.items} total={d.total} plan={q.plan} scope={q.tab === "all" ? "across all categories" : "in the chosen categories"} meta={ovMeta} about={ovAbout} />
           {summarise(d.items).extrasLoading && <LoadingNotice />}
           {historyLoading(d.items) && <p className="mf-note" role="status"><Icon name="info" /><span><b>Return history is still loading.</b> None of the funds on this page has its 1, 3 or 5 year return yet because the NAV history from AMFI is loaded one fund house at a time. The figures appear as each house finishes; nothing here is missing for good.</span></p>}
           <SortPills q={eq} onSort={(sort, dir) => set({ sort: sort as SortKey, dir })} />
@@ -432,7 +444,7 @@ export function FundDetailPage() {
         </div>
       </header>
       <FundGlance d={d} facts={facts.data} factsLoading={facts.isLoading} />
-      <FundSectionNav present={["fd-returns", "fd-score", "fd-chart", "fd-facts", "fd-risk", "fd-holdings", ...(d.family.length ? ["fd-plans"] : []), "fd-about"]} />
+      <FundSectionNav present={["fd-returns", "fd-score", "fd-chart", "fd-facts", "fd-risk", "fd-holdings", "fd-plans", "fd-about"]} />
 
       {!d.active && <p className="mf-note warn" role="note"><Icon name="alert" /><span>This scheme has stopped publishing NAVs{d.navDate ? `; its last NAV is dated ${dateIN(d.navDate)}` : ""}. Matured, merged and closed schemes stay in AMFI's file.</span></p>}
       {d.history.source === "mirror" && <p className="mf-note" role="note"><Icon name="info" /><span>{d.history.note}. AMFI's own history for this scheme is not loaded yet; the mirror's newest NAV was checked against AMFI's.</span></p>}
@@ -450,20 +462,8 @@ export function FundDetailPage() {
       </div>
       <div id="fd-holdings" className="fd-anchor"><HoldingsSection portfolio={portfolio.data} title="What it invests in" unit="fund" layout="bars" fundPage /></div>
 
-      {d.family.length > 0 && (
-        <div className="card mf-card fd-anchor" id="fd-plans">
-          <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>Other plans and options of this fund</h3></div>
-          <div className="tw"><table className="mf-fam">
-            <thead><tr><th scope="col">Plan and option</th><th scope="col">NAV</th><th scope="col">NAV date</th><th scope="col"><span className="sr-only">Compare</span></th></tr></thead>
-            <tbody>{d.family.map((f) => (
-              <tr key={f.code}>
-                <th scope="row"><Link to={`/funds/${f.code}`}>{f.name}</Link><small><PlanChip plan={f.plan} option={f.option} category={d.category} />{!f.active && <span className="chip ghost">Stopped publishing</span>}</small></th>
-                <td className="num">{navText(f.nav)}</td><td className="num">{f.navDate ? dateIN(f.navDate) : "—"}</td>
-                <td className="num"><Link className="mf-linkbtn" to={compareUrl([d.code, f.code])}>Compare with this</Link></td>
-              </tr>))}</tbody>
-          </table></div>
-          <p className="faint mf-fine">Plans of one fund hold the same investments but charge different costs, so their NAVs and returns differ. Compare Direct with Direct and Regular with Regular.</p>
-        </div>)}
+      {/* task #473: other plans of this fund (Same AMC) and comparable funds of other houses (Different AMC), five rows and a link to the full list */}
+      <SimilarFunds d={d} />
 
       <div className="mf-grid">
         <div className="card mf-card fd-anchor" id="fd-about">

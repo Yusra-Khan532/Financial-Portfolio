@@ -3,7 +3,7 @@
 // snapshot it says when one comes; with a snapshot it shows rising/falling, the depth curve, the bands, the four build-ups, sectors (one can be
 // chosen to filter the cards) and the stocks with the most facts lined up, each card with its facts; every number says what it is; no advice words.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { marketLive, pct } from "../lib/flow";
@@ -11,13 +11,13 @@ import { marketLive, pct } from "../lib/flow";
 const auth = { ready: true, user: { id: "u1", email: "m@example.com", role: "investor" } as unknown, features: ["trading_lab"] as string[] };
 vi.mock("../lib/auth", () => ({ useAuth: () => auth }));
 import { OrderFlowPage } from "./OrderFlow";
+import { settle } from "../testing/settle";
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 let access: unknown, flow: unknown;
 beforeEach(() => { vi.stubGlobal("fetch", vi.fn(async (url: string) => json(200, String(url).includes("/api/lab/access") ? access : flow))); });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 const wrap = (path = "/lab/flow") => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={[path]}><OrderFlowPage /></MemoryRouter></QueryClientProvider>);
-const settle = async () => { await act(async () => { await new Promise((r) => setTimeout(r, 20)); }); };
 
 const stock = (symbol: string, changePct: number, sector: string, buildup: string | null, score: number, extra: object = {}) => ({
   symbol, name: `${symbol} Ltd`, sector, industry: null, lot: 100, price: 100 + changePct, previousClose: 100, change: changePct, changePct,
@@ -139,6 +139,22 @@ describe("Order Flow > Flow board", () => {
   });
 });
 
+describe("Order Flow > Strategy backtest tab", () => {
+  beforeEach(() => { access = { access: true, reason: "granted", expiresAt: null, signals: false }; flow = SNAP; });
+  afterEach(() => { vi.unstubAllGlobals(); });
+  it("is listed after Stock zones, before Trading journal, and opens the backtest of one stock", async () => {
+    wrap("/lab/flow?view=backtest"); await settle();
+    const tabs = within(screen.getByRole("navigation", { name: "Order Flow views" })).getAllByRole("link").map((a) => a.textContent);
+    expect(tabs[0]).toBe("Market depth");   // other Lab tabs may sit anywhere between; this tab's own place is checked
+    expect(tabs.indexOf("Strategy backtest")).toBeGreaterThan(tabs.indexOf("Stock zones")); expect(tabs.indexOf("Strategy backtest")).toBeLessThan(tabs.indexOf("Trading journal"));
+    const tab = screen.getByRole("link", { name: "Strategy backtest" });
+    expect(tab.getAttribute("href")).toBe("/lab/flow?view=backtest");
+    expect(tab.getAttribute("aria-current")).toBe("page");
+    expect(screen.getByRole("heading", { name: "Strategy backtest" })).toBeTruthy();
+    expect((fetch as unknown as { mock: { calls: string[][] } }).mock.calls.some((c) => String(c[0]).includes("/api/lab/backtest/RELIANCE?exit=trail3"))).toBe(true);
+  });
+});
+
 describe("helpers", () => {
   it("formats changes with a real minus sign and a dash for unknown", () => {
     expect(pct(6.481)).toBe("+6.48%");
@@ -151,5 +167,30 @@ describe("helpers", () => {
     expect(marketLive(new Date("2026-11-25T10:10:00Z"))).toBe(true);    // 15:40 IST
     expect(marketLive(new Date("2026-11-25T10:11:00Z"))).toBe(false);
     expect(marketLive(new Date("2026-11-29T05:00:00Z"))).toBe(false);   // Sunday
+  });
+});
+
+describe("Order Flow > Stock radar", () => {
+  beforeEach(() => { access = { access: true, reason: "granted", expiresAt: null, signals: false }; flow = SNAP; });
+  it("is a tab after Stock zones (before Trading journal), and draws the stock with the most facts from the board's own snapshot", async () => {
+    wrap("/lab/flow?view=radar"); await settle();
+    const tabs = within(screen.getByRole("navigation", { name: "Order Flow views" })).getAllByRole("link").map((a) => a.textContent);
+    expect(tabs[0]).toBe("Market depth");   // other Lab tabs may sit anywhere between; this tab's own place is checked
+    expect(tabs.indexOf("Stock radar")).toBeGreaterThan(tabs.indexOf("Stock zones")); expect(tabs.indexOf("Stock radar")).toBeLessThan(tabs.indexOf("Trading journal"));
+    expect(screen.getByRole("link", { name: "Stock radar" }).getAttribute("aria-current")).toBe("page");
+    expect(screen.getByRole("heading", { name: "Stock radar" })).toBeTruthy();
+    expect(document.querySelector(".srad-main .srad-svg")!.getAttribute("aria-label")).toMatch(/^Stock radar\. POLICYBZR \(rising, 5 of 5 facts\)/);
+    expect((fetch as unknown as { mock: { calls: string[][] } }).mock.calls.every((c) => /\/api\/lab\/(access|flow)$/.test(String(c[0])))).toBe(true);   // no route of its own
+  });
+  it("its own method is named for the radar, so it does not read as a second copy of the page's \"How it is worked out\"", async () => {
+    wrap("/lab/flow?view=radar"); await settle();
+    const summaries = [...document.querySelectorAll("details.oflow-how summary")].map((s) => s.textContent);
+    expect(summaries).toEqual(["How the radar is worked out", "How it is worked out"]);
+  });
+  it("before the first snapshot it says when one comes", async () => {
+    flow = { ready: false, reason: "The first snapshot is taken in the next market session (every few minutes, 09:15 to 15:30 IST, weekdays)." };
+    wrap("/lab/flow?view=radar"); await settle();
+    expect(screen.getByRole("heading", { name: "No snapshot yet" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Stock radar" })).toBeNull();
   });
 });

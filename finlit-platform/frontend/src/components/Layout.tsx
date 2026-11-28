@@ -32,14 +32,17 @@ import { SheetTools } from "./SheetTools";
 import { HubChips, MobileMenu, MobileTabs, PhoneFootLinks, ToolsButton } from "./mobile/MobileApp";
 import { desktopSiteOn, setDesktopSite } from "../lib/mobileNav";
 import { hasLab } from "../lib/lab";
+import { memberPlanName } from "../lib/planNames";
+const PREVIEW_NAME = { basic: "Free", silver: "Paid", gold: "Gold" } as const;   // task #410: the demo preview's tiers, in the new plan words
 
-/** One header dropdown, built from lib/nav.ts. */
-function Menu({ m, open, setOpen, path, extra }: { m: NavSection; open: boolean; setOpen: (v: string | null) => void; path: string; extra?: React.ReactNode }) {
+/** One header dropdown, built from lib/nav.ts. Task #471 (the team, 28 Nov 2026: "remove these arrows from the header in home page"): the button is the
+ *  menu's name only, with no down arrow; it still opens its menu on a click, a tap, Enter or Space, and says so with aria-haspopup and aria-expanded. */
+export function Menu({ m, open, setOpen, path, extra }: { m: NavSection; open: boolean; setOpen: (v: string | null) => void; path: string; extra?: React.ReactNode }) {
   const here = sectionHere(path, m);
   return (
     <div className="dd" onMouseLeave={() => open && setOpen(null)}>
       <button className={"ddb" + (here ? " hl" : "")} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(open ? null : m.id)} onKeyDown={(e) => e.key === "Escape" && setOpen(null)}
-        onBlur={(e) => { if (!e.currentTarget.parentElement?.contains(e.relatedTarget as Node)) setOpen(null); }}>{m.label}<Icon name="arrow" /></button>
+        onBlur={(e) => { if (!e.currentTarget.parentElement?.contains(e.relatedTarget as Node)) setOpen(null); }}>{m.label}</button>
       <div className={"ddm" + (open ? " open" : "") + (m.wide ? " wide" : "") + (m.id === "more" ? " right" : "") + (m.groups.length === 1 && !m.groups[0].title ? " solo" : "")} role="menu">
         {m.groups.map((g, gi) => (
           <div className="ddg" key={gi}>{g.title && <span className="ddt">{g.title}</span>}{gi === 0 && extra}
@@ -64,7 +67,7 @@ function Header({ onSearch }: { onSearch: () => void }) {
   const { theme, toggleTheme, plan, setPlan } = useUI();
   const gold = useIsGold();
   const sections = useMemo(() => forPlan(SECTIONS, gold), [gold]);   // task #100: pages not offered to Gold (none since task #283)
-  const { user, ready, isAdmin, signOut, features } = useAuth();
+  const { user, ready, isAdmin, signOut, features, planKey } = useAuth();
   const nav = useNavigate();
   const [acct, setAcct] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -100,7 +103,7 @@ function Header({ onSearch }: { onSearch: () => void }) {
           <div className="seg planseg" role="group" aria-label="Preview plan">
             <span className="lbl">Preview</span>
             {(["basic", "silver", "gold"] as const).map((p) => (
-              <button key={p} aria-pressed={plan === p} style={{ "--tc": `var(--t-${p})` } as React.CSSProperties} onClick={() => setPlan(p)}><i />{p[0].toUpperCase() + p.slice(1)}</button>
+              <button key={p} aria-pressed={plan === p} style={{ "--tc": `var(--t-${p})` } as React.CSSProperties} onClick={() => setPlan(p)}><i />{PREVIEW_NAME[p]}</button>
             ))}
           </div>
         )}
@@ -114,7 +117,7 @@ function Header({ onSearch }: { onSearch: () => void }) {
         {user ? (
           <div className="dd acct-dd">
             <button className="av-btn" aria-haspopup="true" aria-expanded={acct} aria-label={`Account menu for ${user.email}`} onClick={() => setAcct(!acct)} onBlur={(e) => { if (!e.currentTarget.parentElement?.contains(e.relatedTarget as Node)) setAcct(false); }}>
-              <span className="av sm" aria-hidden="true">{(user.name || user.email)[0].toUpperCase()}</span><span className={"tier " + plan}>{plan[0].toUpperCase() + plan.slice(1)}</span>
+              <span className="av sm" aria-hidden="true">{(user.name || user.email)[0].toUpperCase()}</span><span className={"tier " + plan}>{memberPlanName(planKey, plan)}</span>
             </button>
             <div className={"ddm right" + (acct ? " open" : "")} role="menu">
               <div className="acct-who"><b>{user.name || "Signed in"}</b><small>{user.email}</small></div>
@@ -132,7 +135,7 @@ function Header({ onSearch }: { onSearch: () => void }) {
             </div>
           </div>
         ) : ready || DEMO ? (
-          <><Link className="btn hide-sm signin-ghost" to="/login">Sign in</Link><Link className="btn primary hide-sm signin" to={DEMO ? "/login" : "/login?mode=signup"}>{DEMO ? "Sign in" : "Create account"}</Link></>
+          <><Link className="btn hide-sm signin-ghost" to="/login">Sign in</Link><Link className="btn primary hide-sm signin" to={DEMO ? "/login" : "/login?mode=signup"}>{DEMO ? "Sign in" : "Start free"}</Link></>
         ) : <span className="signin-ph" aria-hidden="true" />}
         {user ? (onDash ? null : <Link className="btn primary mob-only mob-cta" to="/dashboard">Dashboard</Link>) : (ready || DEMO) ? <Link className="btn primary mob-only mob-cta" to="/login">Sign in</Link> : null}
         <button className="icon-btn burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>

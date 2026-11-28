@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import raw from "../lib/__fixtures__/events-TDPOWERSYS-19nov.json";
 import type { Events } from "../lib/api";
 import type { PrismInput } from "../lib/scoreBands";
-import { NewsSection } from "./NewsSection";
+import { CompanyFilings, NewsSection } from "./NewsSection";
 import { TechRows } from "./Hero";
 import { IndustryList } from "./pack/WhereStands";
 
@@ -21,16 +21,25 @@ const months = (c: HTMLElement) => [...c.querySelectorAll(".nf-mo")].filter((m) 
 const css = (f: string) => readFileSync(join(__dirname, "..", "styles", f), "utf8");
 
 describe("18 News and filings (S1)", () => {
-  it("the head, the simple words, 4 tiles that open their PDF in a new tab, the chips with counts and 6 rows first", () => {
-    const { container: c } = render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><NewsSection e={EV} name="TD Power Systems Ltd" /></MemoryRouter></QueryClientProvider>);
-    expect(c.querySelector("#news h2")!.textContent).toBe("What the company has told the exchange");
-    expect(c.querySelector("#news .no")!.textContent).toContain("News and filings");
+  it("task #470: the report keeps the head and #announcements, with what is held and a button to the Company timeline of the same company", () => {
+    const { container: c } = render(<MemoryRouter><NewsSection e={EV} name="TD Power Systems Ltd" symbol="TDPOWERSYS" /></MemoryRouter>);
+    expect(c.querySelector("#news h2")!.textContent).toBe("Exchange filings and news");   // developer file 48: the heading says what it shows
+    expect(c.querySelector("#news .sh-desc")!.textContent).toBe("Now on the Company timeline page, under Analyse a company.");
+    expect(c.querySelector("#announcements")).not.toBeNull();                 // old links still land on the card
+    expect(c.querySelector("#announcements h3")!.textContent).toBe("TD Power Systems: filings, news & sentiment");
+    expect(c.querySelector("#announcements")!.textContent).toContain("25 filings with NSE in the feed (1 routine), the newest on 16 Nov 2026.");
+    const go = screen.getByRole("link", { name: /^Open filings, news & sentiment/ });
+    expect(go.getAttribute("href")).toBe("/timeline/TDPOWERSYS"); expect(go.className).toContain("ui-btn--primary");
+    expect(c.querySelector(".nf-r, .nf-f, #filing-scores")).toBeNull();      // the list, its chips and the Sentiment analysis are not on the report any more
+  });
+  it("the simple words, 4 tiles that open their PDF in a new tab, the chips with counts and 6 rows first (CompanyFilings, on the Company timeline)", () => {
+    const { container: c } = render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><CompanyFilings e={EV} name="TD Power Systems Ltd" /></MemoryRouter></QueryClientProvider>);
     expect(c.querySelector(".plain")!.textContent).toContain("TD Power Systems has made 24 filings with NSE since 11 Aug 2026, the latest on 16 Nov.");
     const tiles = [...c.querySelectorAll("a.nf-h")];
     expect(tiles.length).toBe(4); expect(tiles.every((t) => t.getAttribute("target") === "_blank" && /^https:/.test(t.getAttribute("href")!))).toBe(true);
     expect([...c.querySelectorAll(".nf-f .chip-b")].map((b) => b.textContent)).toEqual(["All 24", "Results & board meetings 2", "Dividends & corporate actions 4", "Investor calls & presentations 7", "Orders & agreements 2", "Shares & fund raising 9"]);
     expect(rows(c).length).toBe(6);
-    expect(c.querySelector("#announcements")).not.toBeNull();                 // old links still land on the filings card
+    expect(c.querySelector("#filings")).not.toBeNull();
     expect(rows(c)[0].querySelector(".nf-k")!.textContent).toBe("NSE category: General Updates");
     expect(rows(c)[0].querySelector(".nf-d small")!.textContent).toBe("17:24");
     expect(rows(c)[0].querySelector(".nf-go")!.textContent).toBe("PDF ↗");
@@ -42,7 +51,7 @@ describe("18 News and filings (S1)", () => {
     expect(rows(c)[1].classList.contains("open")).toBe(false);
   });
   it("Show all 24 / Show fewer, a chip shows only its group (no empty months), and the routine filing on request (dashed)", () => {
-    const { container: c } = render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><NewsSection e={EV} name="TD Power Systems Ltd" /></MemoryRouter></QueryClientProvider>);
+    const { container: c } = render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><CompanyFilings e={EV} name="TD Power Systems Ltd" /></MemoryRouter></QueryClientProvider>);
     fireEvent.click(screen.getByText("Show all 24"));
     expect(rows(c).length).toBe(24);
     expect(months(c)).toEqual(["November 2026", "October 2026", "September 2026", "August 2026"]);

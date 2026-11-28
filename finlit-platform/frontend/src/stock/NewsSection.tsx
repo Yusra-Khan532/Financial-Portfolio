@@ -1,32 +1,74 @@
 // Section 18 "News and filings" (task #222, 19 Nov pack S1): what was the third tab of 17 ("Exchange announcements", the latest 6) grown into its own
 // section: every NSE filing in the feed, "In simple words", the latest filing in each group, group chips with counts, the list under month headings
 // (8 rows first, then "Show all"), and routine filings hidden until asked for (dashed). Rules and words: lib/filings.ts. Basic, as the tab was.
-// The section head is #news; the filings card keeps #announcements so old links still land. Every word describes; nothing advises.
+// Task #470 (28 Nov 2026): the filings, their filters and the Sentiment analysis moved to their own page under Analyse a company, the Company timeline
+// (pages/CompanyTimeline.tsx, /timeline/<SYMBOL>), which draws CompanyFilings below. The report keeps its section heading (#news) and the card
+// #announcements, so old links still land, with a button that opens the timeline for the same company. Every word describes; nothing advises.
 import { useMemo, useRef, useState } from "react";
+import { Link } from "react-router";
 import type { Events } from "../lib/api";
 import { Icon } from "../lib/icons";
 import { Plain } from "../components/Plain";
 import { ChartHelp } from "../components/ChartHelp";
 import { SectionHead } from "./Sections";
+import { buttonClass } from "../components/ui/Button";
 import { FilingScores } from "./FilingScores";
 import "../styles/news-filings.css";
 import { SentimentChip } from "../components/SentimentChip";
-import { meanSentiment, useSymbolSentiment } from "../lib/sentiment";
-import { GROUP, GROUPS, dayNum, filingsPlain, highlights, monShort, monthHead, sortFilings, type Filing, type GroupKey } from "../lib/filings";
+import { meanSentiment, useSymbolSentiment, type Sentiment } from "../lib/sentiment";
+import { GROUP, GROUPS, dayMon, dayNum, filingsPlain, highlights, monShort, monthHead, sortFilings, type Filing, type GroupKey } from "../lib/filings";
 
 const FIRST = 6;   // task #328 (developer file 27, change 7): six shown first (was eight)
 const safe = (link: string | null) => (link && /^https?:\/\//.test(link) ? link : null);
 const shortName = (n: string) => n.replace(/\s+(Ltd\.?|Limited)$/i, "").trim();
 
-export function NewsSection({ e, name, symbol }: { e?: Events; name: string; /** task #266: the three filings scored */ symbol?: string }) {
-  const [g, setG] = useState<GroupKey | "all">("all");
+/** The Company timeline's address for a company (task #470). */
+export const timelineHref = (symbol: string) => `/timeline/${encodeURIComponent(symbol.toUpperCase())}`;
+
+/** Task #470: the report's News and filings section is now a pointer: how many filings are held and the newest one's date, and a button that opens the
+ *  Company timeline for the same company, where the filings, their filters, the presentations and the Sentiment analysis are. */
+export function NewsSection({ e, name, symbol }: { e?: Events; name: string; symbol: string }) {
+  const fs = useMemo(() => sortFilings(e?.announcements ?? []), [e]);
+  const co = shortName(name);
+  const nRoutine = fs.filter((f) => f.routine).length;
+  return (
+    <section className="block nf-block nf-moved">
+      <SectionHead id="news" no="News & filings" icon="notes" tier="basic" sub="Now on the Company timeline page, under Analyse a company." />
+      <div className="card nf-go-card" id="announcements">
+        <div className="nf-go-t">
+          <span className="ci" aria-hidden="true"><Icon name="notes" /></span>
+          <div><h3>{co}: filings, news &amp; sentiment</h3>
+            <p className="muted">{e ? (fs.length ? <>{fs.length} filing{fs.length === 1 ? "" : "s"} with NSE in the feed{nRoutine > 0 ? ` (${nRoutine} routine)` : ""}, the newest on {dayMon(fs[0].date)}. </> : "No filings in the feed for this company yet. ") : null}
+              The list with its filters, the investor presentations and the Sentiment analysis are on one page.</p></div>
+        </div>
+        <Link className={buttonClass("primary", "md", "nf-go-btn")} to={timelineHref(symbol)}>Open filings, news &amp; sentiment<span aria-hidden="true"> →</span></Link>
+      </div>
+    </section>
+  );
+}
+
+/** The Company timeline's filters, applied to one company's filings (task #470): the first day shown (none: every filing held) and the sentiment kept. */
+export type FilingFilter = { from?: string; keep?: (s: Sentiment | null) => boolean };
+
+/** The filings of one company with every feature the report's section had (tasks #222, #266, #328, #365): "In simple words", the latest in each group,
+ *  the group chips with counts and average sentiment, routine filings on request, "Show all", and the Sentiment analysis. `filter` (the timeline's date
+ *  and sentiment filters) narrows the tiles, the chips and the list; `group` with `onGroup` lets the page's Announcement type drive the chips. */
+export function CompanyFilings({ e, name, symbol, filter, group, onGroup }: { e?: Events; name: string; /** task #266: the three filings scored */ symbol?: string;
+  filter?: FilingFilter; group?: GroupKey | "all"; onGroup?: (g: GroupKey | "all") => void }) {
+  const [gOwn, setGOwn] = useState<GroupKey | "all">("all");
+  const g = group ?? gOwn;
+  const setG = (x: GroupKey | "all") => { setGOwn(x); onGroup?.(x); };
   const [all, setAll] = useState(false);
   const [routine, setRoutine] = useState(false);
   const [open, setOpen] = useState<Set<string>>(() => new Set());   // the filings whose whole text is open
   const card = useRef<HTMLDivElement>(null);
   const sentOf = useSymbolSentiment(symbol);   // task #365: each filing's sentiment score, matched by its link, else its date and title
-  const fs = useMemo(() => sortFilings(e?.announcements ?? []), [e]);
+  const held = useMemo(() => sortFilings(e?.announcements ?? []), [e]);
   if (!e) return null;
+  // the timeline's filters first; `i` (the first six) is counted again over what is left, so "Show all" opens the rest of the narrowed list
+  let k = 0;
+  const fs: Filing[] = !filter?.from && !filter?.keep ? held
+    : held.filter((f) => (!filter.from || f.date >= filter.from) && (!filter.keep || filter.keep(sentOf(f)))).map((f) => ({ ...f, i: f.routine ? -1 : k++ }));
   const live = fs.filter((f) => !f.routine), nRoutine = fs.length - live.length;
   const counts = Object.fromEntries(GROUPS.map((x) => [x.key, live.filter((f) => f.group === x.key).length])) as Record<GroupKey, number>;
   // task #328 (developer file 27, change 7): one line a filing, six first; "Show all" opens the rest (rendered, marked nf-hid) inside a box that scrolls at 560 px
@@ -37,7 +79,7 @@ export function NewsSection({ e, name, symbol }: { e?: Events; name: string; /**
   const months = [...new Set(rowsAll.map((f) => f.date.slice(0, 7)))];
   const keyOf = (f: Filing) => f.date + (f.time || "") + f.description.slice(0, 40);
   const flip = (k: string) => setOpen((o) => { const n = new Set(o); if (n.has(k)) n.delete(k); else n.add(k); return n; });
-  const plain = filingsPlain(shortName(name), fs, e.actions);
+  const plain = filingsPlain(shortName(name), held, e.actions);   // the summary describes every filing held, whatever the filters
   const tiles = highlights(fs, e.actions);
   const nInView = rows.length;   // as the pack: the filings on screen now ("8 filings" before Show all, "9" for Shares & fund raising)
   const toggleAll = () => {
@@ -45,8 +87,7 @@ export function NewsSection({ e, name, symbol }: { e?: Events; name: string; /**
     if (!on && card.current && card.current.getBoundingClientRect().top < 0) card.current.scrollIntoView({ block: "start" });   // collapsing from below: back to the card
   };
   return (
-    <section className="block nf-block" style={{ "--sc": "var(--k1)" } as React.CSSProperties}>
-      <SectionHead id="news" no="18 · News and filings" icon="notes" tier="basic" title="What the company has told the exchange" sub="Filings to NSE, newest first. Each one opens the company's own document on the NSE website." color="--k1" />
+    <div className="nf-block nf-body">
       {plain && <Plain>{plain}</Plain>}
       {tiles.length > 0 && <>
         <p className="nf-cap label">Latest in each group</p>
@@ -56,12 +97,12 @@ export function NewsSection({ e, name, symbol }: { e?: Events; name: string; /**
             <span className="nf-hk">{GROUP[h.group].label}</span><b>{h.title}</b><SentimentChip s={sentOf(h.filing)} /><span className="nf-hd">{dayNum(h.filing.date)} {monShort(h.filing.date)} {h.filing.date.slice(0, 4)}{link ? <> · PDF <i aria-hidden="true">↗</i></> : null}</span></Tag>;
         })}</div>
       </>}
-      <div className={"card acc nf-card" + (routine ? " rt" : "") + (all ? " all" : "")} id="announcements" ref={card} style={{ "--ac": "var(--k1)" } as React.CSSProperties}>
+      <div className={"card acc nf-card" + (routine ? " rt" : "") + (all ? " all" : "")} id="filings" ref={card}>
         <div className="card-h"><h3><span className="ci"><Icon name="notes" /></span>All filings<ChartHelp id="news-filings" label="About these filings" /></h3>
           <span className="s nf-s"><span className="nf-n">{g === "all" && nInView < live.length ? `${nInView} of ${live.length} filings shown` : `${nInView} filing${nInView === 1 ? "" : "s"}`}</span>{nRoutine > 0 && <> · <button type="button" className="nf-rtb" aria-pressed={routine} onClick={() => setRoutine(!routine)}>{routine ? "Hide routine filings" : `Show ${nRoutine} routine filing${nRoutine === 1 ? "" : "s"}`}</button></>}</span></div>
         {live.length > 0 && <div className="fchips nf-f" role="group" aria-label="Show filings by group">
           <button type="button" className={"chip-b" + (g === "all" ? " on" : "")} aria-pressed={g === "all"} onClick={() => setG("all")}>All <span>{live.length}</span><SentimentChip s={meanSentiment(live.map(sentOf))} word={false} avg /></button>
-          {GROUPS.filter((x) => counts[x.key] > 0).map((x) => <button key={x.key} type="button" className={"chip-b" + (g === x.key ? " on" : "")} aria-pressed={g === x.key} style={{ "--gc": x.colour } as React.CSSProperties} onClick={() => setG(x.key)}><i aria-hidden="true" />{x.label} <span>{counts[x.key]}</span><SentimentChip s={meanSentiment(live.filter((f) => f.group === x.key).map(sentOf))} word={false} avg /></button>)}
+          {GROUPS.filter((x) => counts[x.key] > 0 || g === x.key).map((x) => <button key={x.key} type="button" className={"chip-b" + (g === x.key ? " on" : "")} aria-pressed={g === x.key} style={{ "--gc": x.colour } as React.CSSProperties} onClick={() => setG(x.key)}><i aria-hidden="true" />{x.label} <span>{counts[x.key]}</span><SentimentChip s={meanSentiment(live.filter((f) => f.group === x.key).map(sentOf))} word={false} avg /></button>)}
         </div>}
         <div className="nf-list">
           {months.map((m) => { const inMonth = rowsAll.filter((f) => f.date.startsWith(m)), hidMonth = inMonth.every((f) => later(f));
@@ -74,12 +115,13 @@ export function NewsSection({ e, name, symbol }: { e?: Events; name: string; /**
               </Tag>
               <button type="button" className="nf-exp" aria-expanded={isOpen} aria-label={isOpen ? "Show one line" : "Show the whole text"} onClick={() => flip(k)}>▾</button></li>;
           })}</ol></div>; })}
-          {!fs.length && <p className="muted">No filings in the feed for this company yet.</p>}
+          {!held.length && <p className="muted">No filings in the feed for this company yet.</p>}
+          {held.length > 0 && !rowsAll.length && <p className="muted nf-none">No filing of this company matches these filters. Widen the dates, the sentiment or the type{nRoutine > 0 && !routine ? ", or show the routine filings" : ""}.</p>}
         </div>
         {g === "all" && live.length > FIRST && <button type="button" className="nf-all" aria-expanded={all} onClick={toggleAll}>{all ? "Show fewer" : `Show all ${live.length}`}</button>}
         <p className="faint nf-foot">Source: NSE corporate announcements, as filed by the company. FinLit sorts them into groups; the exchange's own category is under each title. Times are IST.</p>
       </div>
       {symbol && <FilingScores symbol={symbol} name={shortName(name)} />}
-    </section>
+    </div>
   );
 }

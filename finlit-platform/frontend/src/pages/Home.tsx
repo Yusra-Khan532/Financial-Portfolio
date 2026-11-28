@@ -35,7 +35,7 @@ type QuoteRows = { fields: string[]; rows: (string | number | null)[][] };
  *  tour, "Six areas. 40 tools.", FinLit Scores (Prism and Mutual Fund Score), "Where would you like to begin?", the plans and the closing line. The
  *  markup is in landing/GoLiveMarkup.tsx; its interactive parts are run by landing/golive.js on the site's own data. */
 export function Home() {
-  useDocTitle("Research deeper. Invest with clarity.", "Explore statistical scoring models, customizable analytical tools, comprehensive company reports, sector insights and much more for every listed Indian company, all in one platform. Information only, not investment advice.");
+  useDocTitle("Research deeper, invest with clarity", "Explore statistical scoring models, customizable analytical tools, comprehensive company reports, sector insights and much more for every listed Indian company, all in one platform. Information only, not investment advice.");
   const navigate = useNavigate();
   const qc = useQueryClient();
   // the tour for the theme the page opens in, so only one recording loads (the pack: the dark recording on the light page, the light one on the dark)
