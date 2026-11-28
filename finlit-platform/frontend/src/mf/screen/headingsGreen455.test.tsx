@@ -9,7 +9,7 @@ const css = (f: string) => readFileSync(resolve(__dirname, "../../styles", f), "
 
 describe("task #455: filter section headings in green", () => {
   it("the MF screener section headings take var(--gain)", () => {
-    expect(css("task455.css")).toMatch(/\.mfs-panel \.mfs-sec\s*\{\s*color:\s*var\(--gain\);\s*\}/);
+    expect(css("task455.css")).toMatch(/\.mfs-panel \.mfs-sec\.mfs-sec\s*\{\s*color:\s*var\(--gain\);\s*\}/);
   });
 
   it("is the same green as the other filter panels' group headings", () => {
@@ -17,11 +17,13 @@ describe("task #455: filter section headings in green", () => {
     expect(css("task364.css")).toMatch(/\.srt-grp[^{]*\{[^}]*color:\s*var\(--gain\)/);
   });
 
-  it("the Panel loads task455.css after task372.css, so the green wins over the text colour", () => {
+  it("the green outranks task #372's text colour by weight, not by load order", () => {
     const panel = readFileSync(resolve(__dirname, "Panel.tsx"), "utf8");
-    const a = panel.indexOf("task372.css"), b = panel.indexOf("task455.css");
-    expect(a).toBeGreaterThan(-1);
-    expect(b).toBeGreaterThan(a);
+    expect(panel).toContain("task455.css");
+    // task372: `.mfs-panel .mfs-sec` = 2 classes; task455: `.mfs-panel .mfs-sec.mfs-sec` = 3 classes
+    const classes = (sel: string) => (sel.match(/\./g) ?? []).length;
+    const green = /([^{}]*)\{\s*color:\s*var\(--gain\)/.exec(css("task455.css"))![1].trim();
+    expect(classes(green)).toBeGreaterThan(classes(".mfs-panel .mfs-sec"));
   });
 
   it("only the section headings change: the filter titles under them are not recoloured", () => {
