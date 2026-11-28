@@ -519,6 +519,50 @@
   ]
  },
  {
+  "declared": 8,
+  "id": "xirr-calculator",
+  "title": "XIRR calculator",
+  "section": "Investment calculators",
+  "routes": [
+   "/xirr-calculator"
+  ],
+  "plan": "Free, no sign-in",
+  "items": [
+   {
+    "q": "What does the XIRR calculator work out?",
+    "a": "The one yearly rate of return that explains money put in and taken out on different dates: SIP instalments, lump sums, top-ups, withdrawals and what the investment is worth now. It is the rate at which every cash flow, brought back to the first date, adds up to zero."
+   },
+   {
+    "q": "How do I enter a SIP?",
+    "a": "Choose Monthly SIP and enter the instalment and the dates of the first and last instalments; each instalment falls on the same day of the month (the month's last day when it is shorter). Then enter the value now and its date."
+   },
+   {
+    "q": "How do I add a top-up or a withdrawal?",
+    "a": "Choose Any cash flows, or select Add a top-up or a withdrawal under a SIP or a lump sum to turn it into one row per cash flow. Each row has a date, whether money was put in or taken out, and the amount. You can also paste dates and amounts from a spreadsheet."
+   },
+   {
+    "q": "Why is XIRR different from the absolute return?",
+    "a": "The absolute return is the gain divided by what was put in, however long it took. XIRR is a yearly rate that counts how long each rupee was invested, so money put in last month weighs less than money put in five years ago."
+   },
+   {
+    "q": "Will it match Excel or Google Sheets?",
+    "a": "Yes. It uses the same convention: calendar days divided by 365, money put in as negative, and Newton's method from a starting guess of 10%. Download CSV gives the cash flows with an =XIRR() formula to check it in a spreadsheet."
+   },
+   {
+    "q": "What does Weighted average days mean?",
+    "a": "The average number of days the money put in has been invested up to the value date, with each instalment weighted by its amount."
+   },
+   {
+    "q": "Why do I see no XIRR?",
+    "a": "XIRR needs at least one amount put in and one taken out or still held, on real dates. When every cash flow goes the same way, or no rate balances them, the result card says why instead of showing a number."
+   },
+   {
+    "q": "Why does a short period show a very high or very low XIRR?",
+    "a": "Under a year, XIRR scales the return up to a yearly rate, so a small move looks large. The absolute return beside it is what actually happened over the period."
+   }
+  ]
+ },
+ {
   "declared": 6,
   "id": "chart-builder",
   "title": "Chart builder",

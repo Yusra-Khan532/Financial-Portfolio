@@ -22,8 +22,10 @@ const ZOOM = [
   "components/lab/GlobalCues.tsx",    // Trading Lab > Order Flow > Global cues: a small line per cue
   "components/lab/StockZones.tsx",    // Trading Lab > Order Flow > Stock zones: the candles with their zones and levels
   "components/lab/StrategyBacktest.tsx",   // Trading Lab > Order Flow > Strategy backtest: the running total in R, the daily chart with past triggers, the rules table
+  "components/lab/RiskReadout.tsx",   // Trading Lab > Order Flow > Risk read-out: underwater, rolling volatility, return histogram, beta scatter
   "components/lab/StockRadar.tsx",    // Trading Lab > Order Flow > Stock radar: one stock's five facts as a radar (with up to two compared) and the small radars
   "components/lab/TradingJournal.tsx", // Trading Lab > Order Flow > Trading journal: the cumulative P&L curve and the daily P&L calendar
+  "components/lab/MarketMood.tsx",    // Trading Lab > Order Flow > Market mood: the 30-day tone chart
   "components/lab/OIFlow.tsx",   // Trading Lab > Option Pulse > OI Flow: OI change by strike and the strike-by-time heat map
   // company page
   "charts/MiniBars.tsx", "charts/PriceChart.tsx", "charts/IntradayChart.tsx", "charts/FinChart.tsx", "charts/LineChart.tsx", "charts/RoeLines.tsx", "charts/Waterfall.tsx", "charts/Radar.tsx", "charts/OutlookChart.tsx",
@@ -47,6 +49,7 @@ const OWN: { file: string; needle: RegExp; why: string }[] = [
 /** Drawings with nothing to enlarge: sparklines, gauges and rings that show one figure, decorative art, icons, tiny inline bars. */
 const EXEMPT: Record<string, string> = {
   "components/sectors/pack/YourSectors.tsx": "icons only: the drawn bell of the alert buttons (task #448, 07 M8); no chart",
+  "pages/XirrCalculator.tsx": "icons only: the up or down arrow beside the XIRR on the result card (task #439); no chart",
   "myinvest/sort438.tsx": "icons only: the sort arrows on All my investments' table headings (task #438); no chart",
   "stock/ProfitCharts.tsx": "Financials' profit and loss walk and ₹100 chart (developer file 42): drawn inside stock/MoreCharts.tsx's Card, whose ChartZoom carries the enlarge arrow",
   "components/lab/FlowTips.tsx": "the small day's path inside an Order Flow hover card (founder, 26 Nov 2026); the card follows the pointer, so it cannot hold an arrow, and the full chart is on the page",
@@ -83,6 +86,7 @@ const EXEMPT: Record<string, string> = {
   "components/sectors/pack/PulseSimple.tsx": "Sector Pulse as the final pages pack draws it (docs/design/finlit-final-pages/05): its mood chart and industry map have Hide, not an enlarge arrow, and each has the same figures as a table or list beside it",
   "components/sectors/pack/PulseMap.tsx": "Sector Pulse map and mood chart, moved here by task #333 (file 30): the map has filters, playback and a list of every group beside it; the mood chart is a row of columns, each opening its counts in a line under it",
   "components/rotation/pack/RotationSimple.tsx": "Sector Rotation as the final pages pack draws it (08): the map has box toggles, rings and paths and scrolls sideways on a phone; its bars and rank lines sit in rows; no enlarge arrow in the pack",
+  "components/rotation/pack/Rotation449.tsx": "Sector Rotation, developer file 43 (task #449): no chart; its only drawing is the small bell icon of the one alert for all your sectors",
   "components/rotation/pack/RotationTable.tsx": "the Full table view as the final pages pack draws it (09): rank lines inside table rows and Six months of ranks, which scrolls sideways on a phone; no enlarge arrow in the pack",
   "components/sectors/pack/IndustryPack.tsx": "an industry page as the final pages pack draws it (07): A year of <industry> scrolls sideways on a phone and has Hide, its numbers are in the story and a dropdown table, and the rank line is small; no enlarge arrow in the pack",
   "stock/pack/WhereStands.tsx": "Where the company stands as the final pages pack draws it (17): the breadth sparkline, the 6-month bars, the 12-month price line and the group-leader lines sit inside their tab with every figure written beside them; the pack has no enlarge arrow on them",
