@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { COLOUR_KEY, ResultTable, rankTone, signTone, volTone } from "./Results";
+import { COLOUR_KEY, ResultTable, rankTone, volTone } from "./Results";
 import { DEFAULTS, type ScreenRow } from "../../lib/mfScreen";
 
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
@@ -26,16 +26,19 @@ function cells(r: ScreenRow) {
 }
 
 describe("task #454: the screener's colour rule", () => {
-  it("the three columns in the red box are coloured, with the reason on hover", () => {
+  it("volatility and rank are coloured against their category, with the reason as an extra title", () => {
     const at = cells(row({}));
-    expect(at("Volatility 3 yrs").querySelector(".mfs-t-pos")!.getAttribute("title")).toMatch(/moved less than most funds of its category \(0\.80x/);
-    expect(at("Biggest fall").querySelector(".mfs-t-neg")!.textContent).toBe("−10.1%");
+    expect(at("Volatility 3 yrs").querySelector(".mfs-t-pos")!.getAttribute("title")).toMatch(/lower volatility than most funds of its category and plan \(0\.80x/);
     expect(at("Rank 3 yrs").querySelector(".mfs-t-pos")!.textContent).toBe("3 of 33");
   });
-  it("returns follow the same rule (green gain, red loss); expense and size stay plain", () => {
+  it("biggest fall stays plain: there is no category figure to set it against, so every row is not painted red (review fix)", () => {
     const at = cells(row({}));
-    expect(at("1 year").querySelector(".mfs-t-pos")).toBeTruthy();
-    expect(at("3 yrs a year").querySelector(".mfs-t-neg")).toBeTruthy();
+    expect(at("Biggest fall").textContent).toBe("−10.1%");
+    expect(at("Biggest fall").querySelector("[class^='mfs-t-']")).toBeNull();
+  });
+  it("returns, expense and size stay plain: only the boxed columns carry a colour (review fix: returns were out of scope)", () => {
+    const at = cells(row({}));
+    for (const l of ["1 year", "3 yrs a year", "5 yrs a year"]) expect(at(l).querySelector("[class^='mfs-t-']")).toBeNull();
     expect(at("Expense").querySelector("[class^='mfs-t-']")).toBeNull();
     expect(at("Size").querySelector("[class^='mfs-t-']")).toBeNull();
   });
@@ -46,16 +49,19 @@ describe("task #454: the screener's colour rule", () => {
       expect(at(l).querySelector("[class^='mfs-t-']")).toBeNull();
     }
   });
-  it("the thresholds: volatility 0.9x / 1.1x of the category median, rank by thirds, returns by sign", () => {
+  it("the thresholds: volatility 0.9x / 1.1x of the category median, rank by thirds", () => {
     expect([volTone(0.89).t, volTone(0.9).t, volTone(1.1).t, volTone(1.11).t, volTone(null).t]).toEqual(["pos", "", "", "neg", ""]);
     expect([rankTone({ rank: 11, of: 33 }).t, rankTone({ rank: 12, of: 33 }).t, rankTone({ rank: 22, of: 33 }).t, rankTone({ rank: 23, of: 33 }).t]).toEqual(["pos", "", "", "neg"]);
     expect(rankTone({ rank: 1, of: 2 }).t).toBe("");
-    expect([signTone(0.1).t, signTone(-0.1).t, signTone(0).t, signTone(null).t]).toEqual(["pos", "neg", "", ""]);
   });
-  it("the rule is printed under the table, in describing words only", () => {
+  it("the rule is printed under the table, outside the sideways-scrolling box, in describing words only", () => {
     cells(row({}));
-    expect(document.querySelector("[data-testid=colour-key]")!.textContent).toBe(COLOUR_KEY);
-    expect(COLOUR_KEY).toMatch(/do not rate the fund/);
+    const key = document.querySelector("[data-testid=colour-key]")!;
+    expect(key.textContent).toBe(COLOUR_KEY);
+    expect(key.closest(".mfs-table")).toBeNull();
+    expect(key.closest(".mfs-tw")).toBeNull();   // HScroll's foot: outside the sideways-scrolling box (.tw.mfs-tw), so it never scrolls away
+    expect(COLOUR_KEY).toMatch(/not a rating or a recommendation/);
+    expect(COLOUR_KEY).toMatch(/Biggest fall is plain/);
     expect(COLOUR_KEY).not.toMatch(/\b(buy|sell|hold|avoid|best|target)\b/i);
   });
   it("uses the site's gain and loss colours, scoped to the screener table", () => {

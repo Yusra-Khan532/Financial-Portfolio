@@ -1,6 +1,6 @@
-// The Mutual Fund Screener's result table. Task #454 (team, 28 Nov 2026: "colour coding is missing. make proper colour coding"): one colour rule for the
-// whole table, which describes each figure and never grades the fund: green for a gain, red for a loss or a fall; volatility against the median of its
-// category and plan (below 0.9x calmer, above 1.1x more volatile); rank by third of its category. Expense and size stay plain. The rule is printed under the table.
+// The Mutual Fund Screener's result table. Plain numbers in one ink colour: the screener describes figures, it does not grade them. Task #454 (team,
+// 28 Nov 2026: "colour coding is missing. make proper colour coding", red box on Volatility 3 yrs, Biggest fall, Rank 3 yrs): only those columns carry
+// a colour, and only where it describes where the figure sits against its own category; the key printed under the table says so in words.
 // Every dash has a reason in its tooltip. Columns follow the filters: a range set on a measure that has no column yet adds one, so you can see what you filtered by.
 // Task #131: a tick box before each fund to compare up to 4 (the tray of /funds), a Mutual Fund Score column after the fund (Gold, the founder kept the plan;
 // below Gold a lock, never a value), and the Fund column frozen while the table scrolls sideways.
@@ -19,22 +19,19 @@ type Tone = "pos" | "neg" | "";
 type ToneNote = { t: Tone; note: string };
 type Col = { id: string; label: string; sort?: string; field?: string; hint: string; cell: (r: ScreenRow) => string; why?: (r: ScreenRow) => string;
   tone?: (r: ScreenRow) => ToneNote };
-/** A return: green a gain, red a loss, plain at zero. */
-export const signTone = (v: number | null | undefined): ToneNote =>
-  (v == null || v === 0 ? { t: "", note: "" } : v > 0 ? { t: "pos", note: "Green: a gain" } : { t: "neg", note: "Red: a loss" });
 /** Volatility against the median of the same category and plan (x_vol_rel): below 0.9x moved less than most peers, above 1.1x more. */
 export function volTone(rel: number | null | undefined): ToneNote {
   if (rel == null) return { t: "", note: "Plain: no category median to compare with (needs three funds of the same category and plan with a figure)" };
-  if (rel < 0.9) return { t: "pos", note: `Green: moved less than most funds of its category (${nf(rel, 2)}x the category median)` };
-  if (rel > 1.1) return { t: "neg", note: `Red: moved more than most funds of its category (${nf(rel, 2)}x the category median)` };
+  if (rel < 0.9) return { t: "pos", note: `Green: lower volatility than most funds of its category and plan (${nf(rel, 2)}x the category median)` };
+  if (rel > 1.1) return { t: "neg", note: `Red: higher volatility than most funds of its category and plan (${nf(rel, 2)}x the category median)` };
   return { t: "", note: `Plain: close to the category median (${nf(rel, 2)}x)` };
 }
 /** Rank in category: the top third green, the bottom third red, the middle plain. Needs at least three funds. */
 export function rankTone(k: { rank: number; of: number } | null | undefined): ToneNote {
   if (!k || k.of < 3) return { t: "", note: "" };
   const third = Math.ceil(k.of / 3);
-  if (k.rank <= third) return { t: "pos", note: "Green: in the top third of its category over 3 years" };
-  if (k.rank > k.of - third) return { t: "neg", note: "Red: in the bottom third of its category over 3 years" };
+  if (k.rank <= third) return { t: "pos", note: "Green: its 3-year return is in the top third of its category and plan" };
+  if (k.rank > k.of - third) return { t: "neg", note: "Red: its 3-year return is in the bottom third of its category and plan" };
   return { t: "", note: "Plain: in the middle third of its category" };
 }
 const noRet = (r: ScreenRow) => noReturnsText(r.noReturns) || "Not enough NAV history for this period.";
@@ -42,14 +39,13 @@ const noRisk = "Needs 37 consecutive month-end NAVs and a Growth option; younger
 const pct = (v: number | null | undefined, d = 1) => (v == null ? "" : pctText(v, d, false));
 
 export const BASE_COLS: Col[] = [
-  { id: "r1y", label: "1 year", sort: "r1y", field: "r1y", hint: "Total change in NAV over one year", cell: (r) => pct(r.r1y), why: noRet, tone: (r) => signTone(r.r1y) },
-  { id: "r3y", label: "3 yrs a year", sort: "r3y", field: "r3y", hint: "Yearly rate (CAGR) over three years", cell: (r) => pct(r.r3y), why: noRet, tone: (r) => signTone(r.r3y) },
-  { id: "r5y", label: "5 yrs a year", sort: "r5y", field: "r5y", hint: "Yearly rate (CAGR) over five years", cell: (r) => pct(r.r5y), why: noRet, tone: (r) => signTone(r.r5y) },
+  { id: "r1y", label: "1 year", sort: "r1y", field: "r1y", hint: "Total change in NAV over one year", cell: (r) => pct(r.r1y), why: noRet },
+  { id: "r3y", label: "3 yrs a year", sort: "r3y", field: "r3y", hint: "Yearly rate (CAGR) over three years", cell: (r) => pct(r.r3y), why: noRet },
+  { id: "r5y", label: "5 yrs a year", sort: "r5y", field: "r5y", hint: "Yearly rate (CAGR) over five years", cell: (r) => pct(r.r5y), why: noRet },
   { id: "ter", label: "Expense", sort: "ter", field: "ter", hint: "Total expense ratio of this plan, percent a year", cell: (r) => (r.ter == null ? "" : terText(r.ter)), why: () => "This plan is not in AMFI's latest expense-ratio file." },
   { id: "aum", label: "Size", sort: "aum", field: "aum", hint: "Fund size (AUM), all plans together", cell: (r) => (r.aum == null ? "" : aumText(r.aum)), why: () => "No fund size from AMFI or the fund house's portfolio file." },
   { id: "vol3", label: "Volatility 3 yrs", sort: "vol", field: "vol3", hint: "How much returns moved from month to month over 3 years, shown as a yearly figure", cell: (r) => (r.x?.risk.vol3 == null ? "" : nf(r.x.risk.vol3, 1) + "%"), why: () => noRisk, tone: (r) => volTone(r.x?.risk.volRel) },
-  { id: "fall", label: "Biggest fall", sort: "fall", field: "fall", hint: "Largest drop between month-end NAVs in the last 36 months", cell: (r) => (r.fall3y == null ? "" : pctText(r.fall3y, 1, false)), why: () => noRisk,
-    tone: (r) => (r.fall3y != null && r.fall3y < 0 ? { t: "neg", note: "Red: a fall" } : { t: "", note: "" }) },
+  { id: "fall", label: "Biggest fall", sort: "fall", field: "fall", hint: "Largest drop between month-end NAVs in the last 36 months", cell: (r) => (r.fall3y == null ? "" : pctText(r.fall3y, 1, false)), why: () => noRisk },   // plain: the data has no category figure for the fall to sit against (COLOUR_KEY says so)
   { id: "rank3", label: "Rank 3 yrs", sort: "rank3y", hint: "Rank of the 3-year return among funds of the same category and plan (1 = highest)", cell: (r) => (r.x?.rank["3y"] ? `${r.x.rank["3y"]!.rank} of ${r.x.rank["3y"]!.of}` : ""), why: () => "Needs at least three funds of the same category and plan with a 3-year return.", tone: (r) => rankTone(r.x?.rank["3y"]) },
 ];
 const BASE_FIELDS = new Set(BASE_COLS.map((c) => c.field).filter(Boolean) as string[]);
@@ -68,14 +64,14 @@ export function columnsFor(q: SQ): Col[] {
 export type ScoreProps = { gold: boolean; items: Map<number, ScoreItem>; loading: boolean };
 export type PickProps = { picked: number[]; onPick: (code: number) => void };
 const NO_SCORE = "This plan has no Mutual Fund Score yet (funds younger than a year and some categories are not scored; an IDCW option shows its same-plan Growth option's score when there is one).";
-export const COLOUR_KEY = "Colours describe the figure; they do not rate the fund. Returns: green a gain, red a loss. Biggest fall: red. Volatility 3 yrs: green below 0.9x, red above 1.1x the median of the same category and plan. Rank 3 yrs: green the top third, red the bottom third of its category. Expense and size are plain.";
+export const COLOUR_KEY = "Colours describe where a figure sits against its category and plan: Volatility 3 yrs green below 0.9x and red above 1.1x the category median; Rank 3 yrs green in the top third and red in the bottom third by 3-year return. Biggest fall is plain: there is no category figure to compare it with. They are not a rating or a recommendation.";
 const RET_IDS = new Set(["r1y", "r3y", "r5y"]);
 
 /** Task #281: an IDCW row's empty return shows its same-plan Growth option's figure, labelled as that option's (before payouts), never as its own. */
 function GrowthRet({ r, id }: { r: ScreenRow; id: "r1y" | "r3y" | "r5y" }) {
   const g = growthFigure(r, id);
   if (g == null || !r.growthReturns) return null;
-  return <span className={"mf-grf mfs-t-" + (signTone(g).t || "plain")} title={`${GROWTH_RETURNS_LABEL}: ${r.growthReturns.name} (${r.plan}, Growth). This option's own NAV change is not shown because payouts would make it wrong.`}>
+  return <span className="mf-grf" title={`${GROWTH_RETURNS_LABEL}: ${r.growthReturns.name} (${r.plan}, Growth). This option's own NAV change is not shown because payouts would make it wrong.`}>
     {pctText(g, 1, false).replace("-", MINUS)}<small className="mf-gr">{GROWTH_RETURNS_LABEL}</small></span>;
 }
 
@@ -83,7 +79,8 @@ export function ResultTable({ rows, q, onSort, loading, score, pick }: { rows: S
   const cols = columnsFor(q);
   const sorted = (k?: string) => (k && q.sort === k ? (q.dir === "asc" ? "ascending" : "descending") : k ? "none" : undefined);
   return (
-    <HScroll className="mfs-tw" label="funds table" tall>
+    <HScroll className="mfs-tw" label="funds table" tall
+      foot={<p className="mf-plannote mfs-key454" data-testid="colour-key">{COLOUR_KEY}</p>}>
       <table className={"mfs-table" + (loading ? " is-loading" : "")}>
         <caption className="sr-only">Mutual funds that match the filters. Use the column buttons to sort.</caption>
         <thead>
@@ -113,7 +110,6 @@ export function ResultTable({ rows, q, onSort, loading, score, pick }: { rows: S
             </tr>))}
         </tbody>
       </table>
-      <p className="mf-plannote mfs-key454" data-testid="colour-key">{COLOUR_KEY}</p>
       <p className="mf-plannote" data-testid="plan-note">{PLAN_SCORE_NOTE}</p>
     </HScroll>
   );
