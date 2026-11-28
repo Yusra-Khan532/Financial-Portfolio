@@ -33,7 +33,7 @@ vi.mock("../../lib/api", async (orig) => ({
 }));
 vi.mock("../../lib/ui", () => ({ useUI: () => ({ has: (p: string) => (p === "gold" ? st.gold : true), upgrade: vi.fn(), toast: vi.fn() }), TIER: {} }));
 import { MfScreenerPage } from "../../pages/MfScreener";
-import { flowRows, axisPct } from "./Graphics";
+import { flowRows, axisPct, flowHelp, RISK_RETURN_HELP } from "./Graphics";
 import { GROUPS, findGroup, planOn } from "./Panel";
 import { DEFAULTS } from "../../lib/mfScreen";
 import { SORTS } from "../../lib/mfScreenDefs";
@@ -145,7 +145,10 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
     fireEvent.focus(fig.querySelectorAll("a")[0]);
     expect(within(fig as HTMLElement).getByRole("status").textContent).toMatch(/Alpha Mid Cap Fund.*Return, 3 years a year: \+10\.0%.*Volatility, 3 years: 12\.0%/);
     expect(fig.textContent).toMatch(/the 400 largest of the 1,137 that have both figures/);
-    expect(fig.textContent).toMatch(/does not rank it/);
+    // task #450: the reading note is kept behind the (i) on the heading, not printed under the picture
+    expect(fig.querySelector("figcaption")).toBeNull(); expect(fig.textContent).not.toMatch(/does not rank it/);
+    expect(screen.getByRole("button", { name: "What is Return against risk?" })).toBeTruthy();
+    expect(RISK_RETURN_HELP.what! + " " + RISK_RETURN_HELP.read!).toMatch(/Across: volatility, 3 years · Up: return, 3 years a year\. .*does not rank it/);
   });
   it("C-8 flow bars diverge from a centre line on one scale, largest first; a category far above the rest is drawn to the edge and marked 'bar cut'", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
@@ -153,7 +156,12 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
     expect([...list.querySelectorAll(".mfs-fl-n")].map((x) => x.textContent)).toEqual(["Liquid", "Flexi Cap", "FoF Overseas"]);
     expect([...list.querySelectorAll(".mfs-fl-v")].map((x) => x.textContent)).toEqual(["+₹70,534 Cr", "+₹4,980 Cr", "−₹370 Cr"]);
     expect(list.querySelectorAll("em")).toHaveLength(1); expect(list.querySelector("em")!.textContent).toBe("bar cut");
-    expect(document.body.textContent).toMatch(/Money in on the right, money out on the left\. Each bar is the category's latest month \(Oct 2026\)\. Liquid funds take in far more than any other category, so its bar is cut\./);
+    // task #450: the note is behind the (i) on "Where the money is moving", not printed under the bars
+    expect(document.querySelector(".mfs-fl-note")).toBeNull(); expect(document.body.textContent).not.toMatch(/Money in on the right/);
+    expect(screen.getByRole("button", { name: "What is Where the money is moving?" })).toBeTruthy();
+    const help = flowHelp([{ key: "liquid", label: "Liquid", months: ["2026-09", "2026-10"], net: [-95743, 70534] }, { key: "flexi", label: "Flexi Cap", months: ["2026-09", "2026-10"], net: [6702, 4980] }])!;
+    expect(`${help.what} ${help.note}`).toBe("Money in on the right, money out on the left. Each bar is the category's latest month (Oct 2026). Liquid funds take in far more than any other category, so its bar is cut.");
+    expect(flowHelp([])).toBeNull(); expect(flowHelp(undefined)).toBeNull();
     const rows = flowRows([{ key: "a", label: "A", months: ["2026-10"], net: [100] }, { key: "b", label: "B", months: ["2026-09", "2026-10"], net: [50, null] }, { key: "c", label: "C", months: ["2026-10"], net: [null] }]);
     expect(rows.map((r) => [r.key, r.month, r.cut, r.width])).toEqual([["a", "2026-10", false, 1], ["b", "2026-09", false, 0.5]]);   // the latest month with a figure; none at all: dropped
   });
