@@ -20,6 +20,7 @@ import "../styles/task354.css";   // task #354: the Hide filters outline
 import "../styles/task360.css";   // task #360: the toolbar stays in place; hidden filters leave a slim Show filters column
 import "../styles/task363.css";   // task #363: the folded Show filters fits its words
 import "../styles/task465.css";   // task #465: the Filters header fits the panel, nothing cut off
+import "../styles/task461.css";   // task #461: each Ranges label inside its box, above the from / to inputs
 import "../styles/etfvs.css";
 
 const COLS_KEY = "etf-cols";   // versioned by lib/persist: a different version or unknown column ids fall back to the default

@@ -117,12 +117,14 @@ export function IpoReportPage() {
         <ol className="ir-steps">{steps.map((s) => <li key={s.k} className={s.at <= today ? "done" : ""}><b>{s.l}</b><span>{dateIn(s.at)}</span></li>)}</ol></section>}
 
       <section className="card ir-sec" aria-labelledby="ir-sub"><h2 id="ir-sub">Subscription</h2>
-        {r.nseBook ? <>
-          <p className="ir-lead">Subscribed <b>{times(r.subscription ?? r.nseBook.total)}</b> overall.{r.subscription != null && Math.abs(r.subscription - r.nseBook.total) >= 0.01 && <> NSE's consolidated book, which also counts {extra(r.nseBook.categories)}, gives <b>{times(r.nseBook.total)}</b>.</>} The thin mark on each bar is NSE's overall figure.</p>
-          <BookBars cats={r.nseBook.categories} total={r.nseBook.total} />
+        {r.nseBook ? (() => { const fromIg = r.nseBook.source === "InvestorGain"; return <>
+          <p className="ir-lead">Subscribed <b>{times(r.subscription ?? r.nseBook.total)}</b> overall.{!fromIg && r.subscription != null && Math.abs(r.subscription - r.nseBook.total) >= 0.01 && <> NSE's consolidated book, which also counts {extra(r.nseBook.categories)}, gives <b>{times(r.nseBook.total)}</b>.</>} The thin mark on each bar is {fromIg ? "the overall figure" : "NSE's overall figure"}.</p>
+          <BookBars cats={r.nseBook.categories} total={r.nseBook.total} source={fromIg ? "InvestorGain" : "NSE"} />
           {r.nseBook.demand.length > 1 && <><h3>Bids at each price</h3><p className="muted ir-small">Shares bid for at each price in the band (in lakh), as NSE published the book; cut-off bids take whatever price is set.</p><DemandBars demand={r.nseBook.demand} /></>}
-          <p className="muted ir-small">Source: NSE, the consolidated book (bids on NSE and BSE together).</p>
-        </> : r.subscription != null ? <p className="ir-lead">Subscribed <b>{times(r.subscription)}</b> overall. {r.board === "sme" ? "The exchange does not publish the split by investor category for SME issues in a form we read." : "The split by investor category is added once the exchange's book is read."}</p>
+          <p className="muted ir-small">{fromIg
+            ? <>Source: InvestorGain's subscription figures by investor category{r.nseBook.asOf ? ` (${r.nseBook.asOf.split("/").pop()})` : ""}. NSE's own book could not be read for this issue, so bids at each price are not shown.</>
+            : "Source: NSE, the consolidated book (bids on NSE and BSE together)."}</p>
+        </>; })() : r.subscription != null ? <p className="ir-lead">Subscribed <b>{times(r.subscription)}</b> overall. {r.board === "sme" ? "The exchange does not publish the split by investor category for SME issues in a form we read." : "The split by investor category is added once the exchange's book is read."}</p>
           : <p className="muted">No subscription figures yet.</p>}
       </section>
 
@@ -175,7 +177,7 @@ export function IpoReportPage() {
       {r.status === "listed" && r.nse && r.listingDate && <DealsSinceListing symbol={r.nse} listingDate={r.listingDate} timetable={d?.timetable} />}
 
       <p className="muted ir-foot">
-        Sources: issue details, overall subscription, GMP and offer-document figures from <a href={r.url} target="_blank" rel="noopener noreferrer">InvestorGain</a>{r.nseBook ? "; subscription by category and bids at each price from NSE" : ""}{r.day1 ? `; listing-day open, range and close from ${r.day1.source ?? "the exchange"}'s daily price file` : ""}{r.status === "listed" ? "; the latest close from the exchange's daily prices" : ""}.
+        Sources: issue details, overall subscription, GMP and offer-document figures from <a href={r.url} target="_blank" rel="noopener noreferrer">InvestorGain</a>{r.nseBook ? (r.nseBook.source === "InvestorGain" ? "; subscription by category from InvestorGain (NSE's book could not be read)" : "; subscription by category and bids at each price from NSE") : ""}{r.day1 ? `; listing-day open, range and close from ${r.day1.source ?? "the exchange"}'s daily price file` : ""}{r.status === "listed" ? "; the latest close from the exchange's daily prices" : ""}.
         {r.updatedAt ? ` Last read ${dateIn(r.updatedAt.slice(0, 10))}.` : ""} For information only; it describes the issue and is not advice.
       </p>
     </div>

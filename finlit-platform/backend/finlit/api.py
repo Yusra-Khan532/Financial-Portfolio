@@ -890,6 +890,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.lab.flow", fromlist=["router"]).router)
     app.include_router(__import__("finlit.lab.global_cues", fromlist=["router"]).router)  # /api/lab/global: Trading Lab > Global cues (docs/GLOBAL-MARKETS.md)
     app.include_router(__import__("finlit.lab.zones", fromlist=["router"]).router)  # /api/lab/zones/{symbol}: Trading Lab > Stock zones (docs/TRADING-LAB.md)
+    app.include_router(__import__("finlit.lab.backtest", fromlist=["router"]).router)  # /api/lab/backtest/{symbol}: Trading Lab > Strategy backtest (docs/TRADING-LAB.md)
     app.include_router(__import__("finlit.lab.rsi", fromlist=["router"]).router)    # /api/lab/rsi: Trading Lab > RSI heatmap (docs/TRADING-LAB.md)
     app.include_router(__import__("finlit.lab.walls", fromlist=["router"]).router)  # /api/lab/zones/{symbol}/walls: Stock zones > Liquidity map (option walls)
     app.include_router(__import__("finlit.lab.journal", fromlist=["router"]).router)  # /api/lab/journal: Trading Lab > Trading journal, private to each member
