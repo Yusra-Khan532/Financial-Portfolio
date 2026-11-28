@@ -132,6 +132,19 @@ async def _record_failure(store: Store, symbol: str, statement: str, status: str
         pass
 
 
+async def _exchange_candles(store: Store, bundle: dict, symbol: str) -> None:
+    """The exchange's own daily candles (NSE first) in place of the provider's daily series, when they are stored (candles.apply). Every build that
+    writes a report's charts goes through here: the full load (ingest_one) and, since 28 Nov 2026 (task #394 re-check), the on-demand first paint
+    (ingest_essential) and its rest (ingest_rest). Before, a report rebuilt because somebody opened it drew its 1M-MAX charts from the provider's
+    series (BSE-sized volume, a different close: Hikal 231.85 and 27,834 shares on 27 Nov against the exchange's 230.86 and 3,31,721), while the
+    lists and the 3Y daily chart read the candles."""
+    try:
+        from . import candles
+        await candles.apply(store, bundle, symbol)
+    except Exception:
+        log.exception("exchange candles skipped for %s", symbol)
+
+
 async def ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement: str = "consolidated", slim: bool = False, low: bool = False) -> dict:
     """Load one company. `slim` keeps only its score and screener figures (about 5 KB) and not its report or prices (about 100 KB): how the bulk
     scoring covers every listed company inside a small database. The report is built in full when somebody opens the company."""
@@ -141,11 +154,7 @@ async def ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement
     try:
         bundle = await client.fetch_bundle(symbol, statement, low=low)
         if not slim:   # task #325 (file 26, 5.5): the exchange's own daily candles (NSE first) in place of the provider's series, when they are stored: see candles.py
-            try:
-                from . import candles
-                await candles.apply(store, bundle, symbol)
-            except Exception:
-                log.exception("exchange candles skipped for %s", symbol)
+            await _exchange_candles(store, bundle, symbol)
         sections = await _build_sections(client, store, symbol, bundle, company, slim=slim)
         checks = sections["summary"]["dataQuality"]["checks"]
         row = snapshot.score_row(sections)
@@ -206,6 +215,7 @@ async def ingest_essential(client: FinEdgeClient, store: Store, symbol: str, sta
         except Exception:   # nosec B110
             pass
         bundle = await client.fetch_bundle(symbol, statement, only=ESSENTIAL_KEYS, on_part=on_part)
+        await _exchange_candles(store, bundle, symbol)
         sections = await _build_sections(client, store, symbol, bundle, company)
         checks = sections["summary"]["dataQuality"]["checks"]
         meta = sections["summary"]["meta"]
@@ -244,6 +254,7 @@ async def ingest_rest(client: FinEdgeClient, store: Store, symbol: str, statemen
     company = await store.company(symbol)
     try:
         await client.fetch_rest(bundle)
+        await _exchange_candles(store, bundle, symbol)      # the rest may bring the provider's daily series back: the candles go over it again
         sections = await _build_sections(client, store, symbol, bundle, company, supplement=False)
         checks = sections["summary"]["dataQuality"]["checks"]
         await store.save_snapshot(symbol, statement, sections, snapshot.score_row(sections), sections["price"]["daily"])
@@ -1257,6 +1268,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_lc = sub.add_parser("refresh-lab-candles", help="weekdays 15:55 and 19:30 IST: the Trading Lab's 5-minute candle store of every F&O share for the Time Machine (candles_5m, about 100 days; lab/candles5m.py)")
     p_lc.add_argument("--max-minutes", type=float, default=6.0, help="stop starting Dhan calls after this long; shares not reached go first next run")
     sub.add_parser("refresh-global-cues", help="twice a day: the Trading Lab's Global cues series from FRED's public download (US yields, Fed funds, dollar index, EUR/JPY/CNY, WTI and Brent; lab/global_cues.py)")
+    sub.add_parser("refresh-lab-oi-flow", help="every 3 minutes in market hours: the Trading Lab's OI Flow snapshot of each index's nearest-expiry option chain (site-wide chain turns; lab/oiflow.py)")
     p_cm = sub.add_parser("refresh-commodities", help="commodity prices: MCX futures from Dhan and international prices from metals.dev / MetalpriceAPI into Redis (--loop: keeps running)")
     p_cm.add_argument("--loop", action="store_true")
     p_hp = sub.add_parser("history-probe", help="how many yearly statements each source holds for a few old companies (recorded at /api/mf/status, run:history-probe)")
@@ -1555,6 +1567,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .lab import global_cues
             from .mf import record_run
             result = await global_cues.refresh(store)
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] == "ok" else 1
+        if args.cmd == "refresh-lab-oi-flow":
+            from .lab import oiflow as lab_oiflow
+            from .mf import record_run
+            if not settings.dhan_client_id:
+                print({"status": "failed", "error": "Dhan is not set up (DHAN_CLIENT_ID empty)"})
+                return 1
+            result = await lab_oiflow.refresh(store, settings)
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] == "ok" else 1
