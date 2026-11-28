@@ -93,7 +93,11 @@ describe("the pack's rules are on the page", () => {
     const page = src("./StockPage.tsx");
     expect(page.indexOf('import "../styles/company-report-layout.css"')).toBeGreaterThan(page.indexOf('import "../styles/report216.css"'));
     for (const sel of [".pcx-sec.tech .dk-cta", ".mo-gl>.mo-panel:first-child>.mo-grp", ".aiq-tabs button[aria-selected=true]", ".kq2 summary", ".vh .vh-side",
-      ".dp-drv li", ".dp-roe .dp-roe-g", ".nf-card .nf-r.nf-hid", ".nf-card.all .nf-list{max-height:560px", ".fs-kp>summary"]) expect(css).toContain(sel);
+      ".dp-drv li", ".dp-roe .dp-roe-g"]) expect(css).toContain(sel);
+    // task #470: rules 7 and 8 (the filings and the filing scores) moved with their components to the Company timeline, so they load there too
+    for (const sel of [".nf-card .nf-r.nf-hid", ".nf-card.all .nf-list{max-height:560px"]) expect(src("../styles/news-filings.css")).toContain(sel);
+    expect(src("../styles/filing-scores.css")).toContain(".fs-kp>summary");
+    expect(css).not.toContain(".nf-card .nf-r{");
   });
   it("1 · the date and the report button close the technical panel", () => {
     const pc = src("./PrismCompare.tsx");

@@ -41,7 +41,7 @@ describe("formatting in one place (task #322)", () => {
 
 describe("the page (task #322)", () => {
   it("five tabs, opening on Announcements; the two calendars' old tabs lead to their pages", () => {
-    expect(MK_TABS.map((t) => t.label)).toEqual(["Announcements", "Call transcripts", "Indices", "Index in detail", "Commodity indices"]);
+    expect(MK_TABS.map((t) => t.label)).toEqual(["Announcements", "Call transcripts", "Indices", "Index in detail", "Commodities"]);
     expect(MOVED).toEqual({ ipo: "/ipo", results: "/results" });
     expect(page).toContain('?? "announcements"');
     expect(page).toContain("if (MOVED[tab]) return <Navigate to={MOVED[tab]} replace />;");

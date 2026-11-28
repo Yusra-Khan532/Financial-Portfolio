@@ -11,7 +11,7 @@ import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Call, CallList } from "../lib/concalls";
 
-const st = vi.hoisted(() => ({ asked: [] as string[], summary: [] as string[], user: null as unknown, plan: "basic", text: "", pdf: [] as Record<string, unknown>[] }));
+const st = vi.hoisted(() => ({ asked: [] as string[], summary: [] as string[], user: null as unknown, plan: "basic", text: "", pdf: [] as Record<string, unknown>[], fail: [] as Response[] }));
 vi.mock("../lib/summaryPdf", () => ({ downloadSummaryPdf: async (x: Record<string, unknown>) => { st.pdf.push(x); } }));
 vi.mock("../lib/title", () => ({ useDocTitle: () => undefined }));
 vi.mock("../components/PageHeader", () => ({ PageHeader: ({ title, description }: { title: string; description: string }) => <header><h1>{title}</h1><p>{description}</p></header> }));
@@ -33,12 +33,12 @@ const list = (items: Call[], o: Partial<CallList> = {}): CallList => ({ items, t
   scopeNote: null, signIn: false, ...o });
 
 beforeEach(() => {
-  st.asked = []; st.summary = []; st.user = null; st.plan = "basic"; st.text = ""; st.pdf = [];
+  st.asked = []; st.summary = []; st.user = null; st.plan = "basic"; st.text = ""; st.pdf = []; st.fail = [];
   vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
     const u = String(url);
     st.asked.push(u);
     if (u.includes("/api/concalls/transcript")) return new Response(JSON.stringify({ symbol: "ACME", link: "x", filed: "2026-11-21", pages: ["Moderator: welcome to the call.", "CFO: revenue grew 12%."] }));
-    if (u.includes("/api/concalls/summary")) { st.summary.push(String(init?.body)); return new Response(JSON.stringify({ text: st.text || "**What the quarter looked like**\n- Revenue grew **12%** (p. 2)", source: "transcript", link: "x", written: null, cached: false, limit: 10, used: 1, left: 9, resets: "2026-12-01", disclaimer: "Not advice." })); }
+    if (u.includes("/api/concalls/summary")) { st.summary.push(String(init?.body)); if (st.fail.length) return st.fail.shift()!; return new Response(JSON.stringify({ text: st.text || "**What the quarter looked like**\n- Revenue grew **12%** (p. 2)", source: "transcript", link: "x", written: null, cached: false, limit: 10, used: 1, left: 9, resets: "2026-12-01", disclaimer: "Not advice." })); }
     if (u.includes("scope=portfolio")) return new Response(JSON.stringify(list([], { scope: "portfolio", signIn: true, scopeNote: "Sign in to see the calls of the companies in your equity portfolio." })));
     if (u.includes("tab=upcoming")) return new Response(JSON.stringify(list([mk({ id: "UPC|2026-11-24", symbol: "UPC", name: "Upcoming Co", date: "2026-11-24", upcoming: true, listen: { why: "The call is on 24 Nov 2026." } })], { tab: "upcoming" })));
     return new Response(JSON.stringify(list([mk({}), BETA])));
@@ -122,6 +122,36 @@ describe("Concall Monitor", () => {
     expect(card("Acme Ltd").querySelector(".ccm-li b")!.textContent).toBe("12%");
     expect(st.summary).toEqual([JSON.stringify({ link: "https://nsearchives.nseindia.com/t.pdf" })]);
     expect(card("Acme Ltd").textContent).toContain("1 of 10 AI summaries used this month");
+  });
+
+  it("task #466: a 502 that Cloudflare wrote is never shown word for word; the member reads FinLit's sentence, can try again and can open the PDF", async () => {
+    st.user = { id: "u" }; st.plan = "gold";
+    // The answer the owner saw (28 Nov 2026): Cloudflare's own JSON error in place of the server's reply, then its plain-text form.
+    const cf = { type: "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/", title: "Error 502: Bad gateway", status: 502,
+      detail: "The origin web server returned an invalid or incomplete response to Cloudflare. This typically indicates the origin is overloaded or misconfigured.", ray_id: "a61a752dff71cc1a" };
+    st.fail = [new Response(JSON.stringify(cf), { status: 502, headers: { "Content-Type": "application/json" } }), new Response("error code: 502", { status: 502, headers: { "Content-Type": "text/plain" } })];
+    open();
+    await screen.findByText("Acme Ltd");
+    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI Summary" }));
+    await waitFor(() => expect(card("Acme Ltd").textContent).toContain("FinLit's server did not answer this just now"));
+    expect(card("Acme Ltd").textContent).not.toMatch(/Cloudflare|origin web server/);
+    expect(within(card("Acme Ltd")).getByRole("link", { name: /Open the transcript PDF/ }).getAttribute("href")).toBe("https://nsearchives.nseindia.com/t.pdf");
+    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(st.summary).toHaveLength(2));
+    await waitFor(() => expect(card("Acme Ltd").textContent).toContain("FinLit's server did not answer this just now"));   // the plain-text form reads the same
+    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(card("Acme Ltd").textContent).toContain("What the quarter looked like"));
+    expect(st.summary).toHaveLength(3);
+  });
+
+  it("task #466: the server's own reason is shown as it is, and a final refusal (no summaries left) is not offered again", async () => {
+    st.user = { id: "u" }; st.plan = "silver";
+    st.fail = [new Response(JSON.stringify({ detail: { status: "quota_used", detail: "You have used all 10 AI summaries of this month." } }), { status: 429 })];
+    open();
+    await screen.findByText("Acme Ltd");
+    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI Summary" }));
+    await waitFor(() => expect(card("Acme Ltd").textContent).toContain("You have used all 10 AI summaries of this month."));
+    expect(within(card("Acme Ltd")).queryByRole("button", { name: "Try again" })).toBeNull();
   });
 
   it("task #432: headings and subheadings the AI chose, page references as chips, and a Download AI Summary button right under the summary", async () => {
