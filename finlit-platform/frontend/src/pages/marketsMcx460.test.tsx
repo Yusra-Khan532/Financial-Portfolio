@@ -115,4 +115,10 @@ describe("task #460: every MCX commodity on the markets page", () => {
     expect(dayLabel("2026-11-27")).toBe("27 Nov 26");
     expect(dayLabel("2024-01-02")).toBe("2 Jan 24");
   });
+  it("the source line has no stray separator: the label and the status are two items, the status starts with its own words", async () => {
+    view();
+    const meta = await screen.findByText(/near-month contract/);
+    expect(meta.textContent!.startsWith("near-month contract")).toBe(true);
+    expect(meta.closest(".pm-meta")!.textContent!).not.toMatch(/\)\s*·\s*near-month/);
+  });
 });

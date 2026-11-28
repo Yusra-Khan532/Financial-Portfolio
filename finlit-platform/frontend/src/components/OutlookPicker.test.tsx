@@ -48,3 +48,45 @@ describe("outlook company picker", () => {
     expect(within(screen.getByRole("list", { name: "Last searched" })).getAllByRole("link")).toHaveLength(1);
   });
 });
+
+const mountSplit = (current = "RELIANCE") => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={["/outlook"]}><Routes><Route path="*" element={<><OutlookPicker current={current} layout="split" /><Where /></>} /></Routes></MemoryRouter></QueryClientProvider>);
+describe("outlook company picker, the forecasting page's layout (task #395)", () => {
+  it("names the selected company in its own card with the NSE symbol and a Selected mark, beside the search", () => {
+    mountSplit();
+    const sel = screen.getByLabelText("Selected company: Reliance Industries Ltd");
+    expect(sel.textContent).toContain("NSE: RELIANCE · Snapshot"); expect(sel.textContent).toContain("Selected");
+    expect((screen.getByRole("searchbox") as HTMLInputElement).placeholder).toBe("Change company: name or NSE symbol");
+  });
+  it("shows the five figures as one strip, each with what it is, and a dash (never a zero) when a figure is missing", () => {
+    pushRecent("TCS");
+    mountSplit("TCS");
+    const kpi = screen.getByLabelText(/at a glance/);
+    expect(kpi.className).toContain("olp-kpis");
+    expect(kpi.textContent).toContain("per share"); expect(kpi.textContent).toContain("vs previous close"); expect(kpi.textContent).toContain("large cap");
+    expect(kpi.textContent).toContain("over 12 months"); expect(within(kpi).getByText("P/E").nextSibling?.textContent).toBe("−price to earnings");
+  });
+  it("keeps Quick picks and Last searched as two labelled rows", () => {
+    pushRecent("TCS");
+    mountSplit();
+    expect(screen.getByRole("list", { name: "Quick picks" })).toBeTruthy(); expect(screen.getByRole("list", { name: "Last searched" })).toBeTruthy();
+    expect(document.querySelectorAll(".olp-split .olp-row").length).toBe(2);
+  });
+  it("moves through the suggestions with the arrow keys, opens the highlighted one on Enter, and closes the list with Escape", () => {
+    mountSplit("TCS");
+    const box = screen.getByRole("searchbox");
+    fireEvent.change(box, { target: { value: "rel" } });
+    fireEvent.keyDown(box, { key: "ArrowDown" });
+    expect(box.getAttribute("aria-activedescendant")).toMatch(/-0$/);
+    expect(document.querySelector(".ol-hits a.is-hi")?.textContent).toContain("Reliance Industries Ltd");
+    fireEvent.keyDown(box, { key: "Escape" });
+    expect((box as HTMLInputElement).value).toBe(""); expect(document.querySelector(".ol-hits")).toBeNull();
+    fireEvent.change(box, { target: { value: "rel" } }); fireEvent.keyDown(box, { key: "ArrowDown" }); fireEvent.keyDown(box, { key: "Enter" });
+    expect(screen.getByTestId("loc").textContent).toBe("/outlook/RELIANCE");
+  });
+  it("marks the company already open in the suggestions", () => {
+    mountSplit("RELIANCE");
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "rel" } });
+    const hit = screen.getByRole("link", { name: /Reliance Industries Ltd/ });
+    expect(hit.getAttribute("aria-current")).toBe("page"); expect(hit.textContent).toContain("Selected");
+  });
+});
