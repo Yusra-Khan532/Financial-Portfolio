@@ -117,10 +117,8 @@
 .mf-list .mf-freq-b { min-height: 34px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); background: var(--s1); color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer; }
 .mf-list .mf-freq-b:hover { border-color: var(--gold); }
 .mf-list .mf-freq-b[aria-pressed="true"] { background: var(--ui-on-bg); color: var(--ui-on-fg); border-color: var(--ui-on-bg); }
-.mf-list .mf-freq-b:focus-visible, .mf-list .mf-freq-i:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.mf-list .mf-freq-i { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 1px solid var(--border-strong); border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
-.mf-list .mf-freq-i[aria-expanded="true"] { color: var(--text); border-color: var(--gold); }
-.mf-list .mf-freq-i svg { width: 16px; height: 16px; }
+.mf-list .mf-freq-b:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* task #446: the round (i) after the last name is now "(i) What are these?" beside the heading (styles/task446.css) */
 .mf-list .mf-freq-info { margin-top: 12px; }
 .mf-list .mf-freq-info ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .mf-list .mf-freq-info li { display: grid; gap: 4px; align-content: start; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); }
