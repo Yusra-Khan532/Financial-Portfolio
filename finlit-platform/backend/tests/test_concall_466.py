@@ -125,3 +125,24 @@ def test_the_frame_page_reason_is_finlits_own_words_never_the_fetchers_message()
         page = A._not_given_page("https://nsearchives.nseindia.com/x.pdf", got)
         for leak in ("ConnectTimeout", "robots.txt", "refused the request", "HTTP 502", "nseindia.com refused", "/corporate/"):
             assert leak not in page
+
+
+@pytest.mark.integration
+async def test_a_newline_in_the_link_cannot_forge_a_log_line(app, monkeypatch, caplog):
+    """CodeQL 134-137: the link and the fetcher's message are logged with their line breaks taken out, so a crafted link writes one line."""
+    import logging
+
+    from finlit.earnings import transcripts as T
+
+    async def doc_row(request, link, kinds):
+        return {"link": link}
+
+    async def pdf(self, url, cap=None):
+        raise T.FetchFailed("HTTP 404\nFORGED fetcher line")
+    monkeypatch.setattr(A, "_doc_row", doc_row)
+    monkeypatch.setattr(T.Fetcher, "pdf", pdf)
+    caplog.set_level(logging.INFO, logger=A.log.name)
+    r = await new_client(app).get("/api/concalls/file", params={"link": "https://nsearchives.nseindia.com/x.pdf\nFORGED link line"})
+    assert r.status_code == 503
+    lines = [rec.getMessage() for rec in caplog.records if "not given for" in rec.getMessage()]
+    assert lines and all("\n" not in m and "\r" not in m for m in lines)

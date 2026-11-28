@@ -262,7 +262,7 @@ async def file(request: Request, link: str = Query(..., max_length=600)):
         pdf = await f.pdf(link, DOC_PDF_BYTES)
     except (Blocked, FetchFailed) as e:
         # Shown inside the page's frame, so a short page that says why and links the exchange's own copy (never Cloudflare's 502 page, see AGAIN).
-        log.info("concall file not given for %r: %r", link[-60:], str(e)[:200])
+        log.info("concall file not given for %s: %s", link[-60:].replace("\r", " ").replace("\n", " "), str(e)[:200].replace("\r", " ").replace("\n", " "))
         return Response(content=_not_given_page(link, _plain_reason(e)), status_code=AGAIN, media_type="text/html; charset=utf-8", headers={
             **NO_STORE, "Retry-After": RETRY_AFTER, "X-Frame-Options": "SAMEORIGIN", "Content-Security-Policy": FRAME_CSP})
     finally:
@@ -523,7 +523,8 @@ async def summary(request: Request, body: SummaryIn, ctx: Ctx = Depends(secure_c
             pages, _ = await _read_pages(store, {"link": body.link, "title": row["title"], "date": row["filed"]}, row["symbol"],
                                          "Call transcript" if row["kind"] == "transcript" else "Investor presentation")
         except (DamagedFile, ToolError, TimeoutError) as e:
-            log.info("concall summary: file not given for %r: %r", body.link[-60:], str(e)[:200])
+            log.info("concall summary: file not given for %s: %s", body.link[-60:].replace("\r", " ").replace("\n", " "),
+                     str(e)[:200].replace("\r", " ").replace("\n", " "))
             raise _again("not_given", "The exchange did not give the file to FinLit just now, so no summary was written and none of your summaries "
                          "was used. Try again in a few minutes.") from None
     if not any(p.strip() for p in pages or []):
