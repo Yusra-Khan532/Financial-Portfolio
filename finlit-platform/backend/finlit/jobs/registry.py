@@ -216,8 +216,10 @@ LIMIT_POLICY: Dict[str, str] = {
     "ipo-gmp": "deadline: no new page or NSE request after --max-minutes 10, at most --limit 300 pages and --nse-limit 80 NSE books a run, one a second (limit 14)",
     "quotes": "deadline: no new slice after --max-minutes 7 (each slice followed up inside it), Dhan phase 90 s, a company 30 s (limit 10)",
     "alerts-live": "fixed: members' own alerts only; measured about 3 s",
+    "market-mood": "fixed: eight Google News topics, about 100 new headlines scored by the sentiment model; measured about 30 s",
     "global-cues": "fixed: nine small FRED downloads (one series each); measured about 10 s",
     "lab-flow": "fixed: one Dhan quote call for every F&O stock and its two futures contracts; missing previous-session open interest is filled for at most 90 s a run, the rest next run (limit 4)",
+    "lab-oi-flow": "fixed: at most five option-chain calls (one per index), each in the site-wide chain turn of 3.1 s, an index whose turn is more than 15 s away skipped until the next run; about 20 s (limit 4)",
     "listing": "fixed: two provider calls for the whole market list; measured about 13 s",
     "alerts-flag": "fixed: one flag in Redis; measured about 4 s",
     "alerts-daily": "fixed: members' own alerts only; measured about 4 s",
@@ -306,6 +308,10 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             interval_min=3, interval_market=True, daily_at=(15, 40), day_rule=_weekdays, catchup=False,
             gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
             what="Trading Lab Order Flow: change, futures open interest and build-up, VWAP and pivot zone of every F&O stock, every 3 minutes in market hours plus the closing snapshot (docs/TRADING-LAB.md)"),
+        Job("lab-oi-flow", ("refresh-lab-oi-flow",), priority=6, max_runtime_min=4, weight_mb=80, honours_pause=False, stall_min=4,
+            interval_min=3, interval_market=True, day_rule=_weekdays, catchup=False,
+            gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
+            what="Trading Lab OI Flow: call and put open interest by strike of each index's nearest expiry, every 3 minutes in market hours (docs/TRADING-LAB.md)"),
         Job("listing", ("refresh-listing", "--force"), priority=6, max_runtime_min=15, weight_mb=100, honours_pause=False, stall_min=10,
             interval_min=30, interval_market=True, daily_at=(15, 50), windows=(W("AFTER_CLOSE", 2), W("MORNING", 6)),
             sla=Sla("hours", 6), owns=("quotes", "ticker"), what="price, market cap and 52-week range of every listed company (two provider calls); final prices after the close"),
@@ -342,6 +348,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             prerequisites=("candles",), probe="price-sections", min_gap_min=30,
             windows=(W("AFTER_CLOSE", 0), W("MORNING", 0)), sla=Sla("session", 12), owns=("price_sections",),
             deploy_hold_exempt=True, what="the price charts (1M to MAX, and 3Y on daily candles) of every stored report from daily_candles, after the candles job: every chart ends on the latest close, no part-day candle; no provider calls"),
+        # task #460: the daily history of every MCX commodity (Dhan's near-month futures candles) into commodity_daily. A few dozen calls a night, one every
+        # 1.5 s; three years on first sight, then only new sessions. Probe: a commodity not brought up to date in the job day (05:00 to 05:00 IST, after
+        # MCX's late close); resumable (a run that stops at its time box, or with a refused call, exits partial and those commodities go first next time)
+        Job("commodity-history", ("refresh-commodity-history", "--max-minutes", "12"), cls="bulk", priority=14, max_runtime_min=20, weight_mb=80, stall_min=10,
+            resumable=True, probe="commodity-history", min_gap_min=60, windows=(W("MORNING", 12),), sla=Sla("hours", 30),
+            gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
+            what="daily candles of every MCX commodity on the site (Dhan, near-month futures, three years) into commodity_daily, with the contract of each day; the commodity charts read them (task #460)"),
         # weekend nights only, at the lowest bulk priority (owner, 18 Nov 2026; docs/JOBS.md "The sector job on weekend nights"): one full build a week on the
         # week's data up to Friday's close; every daily and weekly job of the night goes first; never on a weekday night
         Job("sectors", ("refresh-sectors",), cls="bulk", priority=95, max_runtime_min=90, weight_mb=SECTORS_WEIGHT_MB, stall_min=45, prerequisites=("technicals",), resumable=True,
@@ -396,6 +409,10 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="News sentiment (task #365): scores every news item and exchange filing not scored yet with the financial-news language model "
                  "(finlit/sentiment.py: an int8 ONNX DistilRoBERTa, one thread, about 300 MB), newest first, up to 40,000 a run; the score is "
                  "P(positive) - P(negative) from -1 to +1. Database only; continues where it stopped"),
+        Job("market-mood", ("refresh-market-mood",), priority=30, max_runtime_min=10, weight_mb=350, stall_min=10,
+            interval_min=30, active_hours=(6, 23), sla=Sla("active", 2.0), catchup=False,
+            what="Trading Lab Market mood: world headlines from Google News for eight topics that move Indian markets (the Fed, crude, the rupee, "
+                 "US and Chinese markets, foreign investors, ...), each scored by the news-sentiment model; the last 48 hours kept (lab/mood.py)"),
         # task #365 re-check (28 Nov 2026): the filings' own words for the sentiment job, which until then read only the exchange's subject line. Light
         # (network-bound, one small PDF at a time, about 120 MB), its own lane beside the bulk jobs; resumable: every outcome is kept, the next run continues.
         Job("filing-text", ("read-filings", "--max-minutes", "20", "--limit", "300"), priority=45, max_runtime_min=30, weight_mb=150, stall_min=20,

@@ -9,6 +9,13 @@ on:
 permissions:
   contents: read
 
+
+# A PR's older run is cancelled when a newer commit is pushed to it, so the shared runners are not kept busy on outdated work.
+# Runs on main are never cancelled: the server's deploy gate (deploy/aws/auto-deploy.sh) needs every main commit's checks, and counts "cancelled" as red.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   dependencies:
     name: Dependency vulnerabilities (pip-audit)

@@ -93,7 +93,8 @@ describe("Sector Pulse and Sector Rotation, Sectors view (task #448: never '19 s
   it("Sector Rotation says '22 NSE sectors, N too small to rank'", () => {
     at(<SectorRotationPage />, "/sectors/rotation?show=sectors");
     const t = text();
-    expect(t).toMatch(/22 NSE sectors, \d+ too small to rank/);
+    // task #449 (developer file 43, 05 §1): worked out from the feed (sectors read + too small), never written into the code: the fixture has T
+    expect(t).toContain(`${T} NSE sectors, ${T - SM.rows.filter((r) => r.rank != null).length} too small to rank`);
     expect(t).toContain("All sectors by box");
     expect(t).not.toMatch(bare(N));
     expect(labels().filter((l) => bare(N).test(l))).toEqual([]);

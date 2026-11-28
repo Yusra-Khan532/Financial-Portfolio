@@ -25,7 +25,7 @@ export const NAV: NavItem[] = [
   ["sector", "Industry", "activity", "Its industry against the others, and where the company ranks inside it"],   // developer file 47: the peers are 13's; no Risk tab
   ["macro", "Macro", "globe", "Is the economy helping its sector? The reading, its drivers and indicators"],
   // what it has filed, and what members say
-  ["news", "News & filings", "notes", "Everything the company has filed with NSE, by group; routine filings hidden"],
+  ["news", "News & filings", "notes", "Filings, news and their sentiment, on the Company timeline page"],   // task #470: the section is a button to /timeline
   ["community", "Discussions", "users", "What members are discussing about this company: read, reply or start one"],
 ];
 

@@ -421,6 +421,8 @@ a.sx-pl:hover { text-decoration: underline; }
 .sx-new table.sx-even th.sx-nb { white-space: nowrap; }
 @media (max-width: 620px) { .sx-new table.sx-tight > tbody > tr > td:first-child { min-width: 150px; } }
 .sx-new table.sx-tight > thead > tr > th:not(.sx-nb) { white-space: normal; }
+/* live check 28 Nov: a header's label, sort arrow and i stay together on one line; in a tight table only plain headers wrap, so an i never drops under its label and lifts it */
+.sx-new table.sx-tight > thead > tr > th.sx-sorth, .sx-new table.sx-tight > thead > tr > th:has(> .sp-i) { white-space: nowrap; }
 
 /* 07 M2 control sizes: filters and toggles 32 px (40 on phones); buttons and in-step tabs 40 px (44); text buttons a 32 px touch area (44) */
 .sx-new .sx-fl button, .sx-new .sp-fbtn, .sx-new .rp-tg, .sx-new .sx-colset button, .sx-new .sx-whyb { min-height: 32px; }
