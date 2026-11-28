@@ -112,6 +112,10 @@ PRIVATE = ("account", "dashboard", "console", "admin", "login", "verify-email", 
 # Addresses that carry a value in the last part and are answered with a generic head (their content is checked in the app).
 PARAM_PREFIXES = ("ipo", "funds", "etfs", "prism", "sectors", "blog", "legal", "outlook", "premium/report", "graphs/advanced", "account", "forum", "research/stress-lab", "superinvestors", "superinvestors/name")   # superinvestors/name: one filed name as written (task #289)
 
+# Task #473: a fund's full list of its plans and similar funds (/funds/<code>/similar). A real address, kept out of search results: it is a list made from
+# the fund's own page and the scheme list, not content of its own.
+FUND_SIMILAR = re.compile(r"^funds/[^/]{1,40}/similar$")   # the app checks the code itself, as for /funds/<code>
+
 
 # Addresses that moved for good: answered with a 301 to the new address before anything else (web.py), and never listed in the sitemap. The query string is
 # dropped: an old link's parameters belonged to the page that is gone. Task #283 (21 Nov 2026): FinLit IQ is retired and FinLit Prism is FinLit's only company
@@ -165,6 +169,8 @@ def is_known(path: str) -> Optional[bool]:
         return None
     if p.startswith("funds/") and p.count("/") == 1 and p.split("/")[1].isdigit():
         return None
+    if FUND_SIMILAR.match(p):
+        return True
     if p.startswith("companies/"):
         return None if p.count("/") == 1 and p.split("/")[1] in DIR_LETTERS else False
     if p.startswith("discover/") and 1 <= p.count("/") <= 3:     # task #260: /discover/themes/<slug>, /discover/sectors/<macro>/<sector> ...
@@ -292,6 +298,9 @@ def render_private(base: str, path: str) -> Rendered:
 def render_generic(base: str, path: str) -> Rendered:
     """An address with a value in it whose content is checked inside the app (a fund, a blog post, a legal document): a real head from the section, no content block."""
     p = clean(path)
+    if FUND_SIMILAR.match(p):   # task #473: a real page, never indexed
+        title = f"All plans and similar funds | {BRAND}"
+        return Rendered(200, _head(base, p, title, "Every plan and option of a mutual fund and comparable funds of other fund houses, with NAVs. Information only.", False, []), "", "noindex", title)
     section = p.split("/")[0]
     parent = PUBLIC.get(section) or PUBLIC.get(p.rsplit("/", 1)[0])
     if p.startswith("legal/") and p in PUBLIC:

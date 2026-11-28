@@ -94,6 +94,7 @@ const EtfComparePage = lazy(() => import("./pages/Etfs").then((m) => ({ default:
 const EtfVsIndexPage = lazy(() => import("./pages/Etfs").then((m) => ({ default: m.EtfVsIndexPage })));
 const FundListPage = lazy(() => import("./pages/Funds").then((m) => ({ default: m.FundListPage })));
 const FundDetailPage = lazy(() => import("./pages/Funds").then((m) => ({ default: m.FundDetailPage })));
+const FundSimilarPage = lazy(() => import("./pages/FundSimilar").then((m) => ({ default: m.FundSimilarPage })));   // task #473
 const FundComparePage = lazy(() => import("./pages/Funds").then((m) => ({ default: m.FundComparePage })));
 const FundInsightsPage = lazy(() => import("./pages/FundInsights").then((m) => ({ default: m.FundInsightsPage })));
 const Admin = lazy(() => import("./pages/Admin").then((m) => ({ default: m.Admin })));
@@ -151,6 +152,7 @@ export default function App() {
             <Route path="funds/compare" element={<FundComparePage />} />
             <Route path="funds/insights" element={<FundInsightsPage />} />
             <Route path="funds/:id" element={<FundDetailPage />} />
+            <Route path="funds/:id/similar" element={<FundSimilarPage />} />
             <Route path="watchlist" element={<WatchlistPage />} />
             <Route path="dcf" element={<DcfPage />} />
             <Route path="reverse-valuation" element={<ReverseValuationPage />} />
