@@ -5,9 +5,15 @@ One screen of what moved outside India that Indian markets react to, from source
   * International ETFs on NSE (Dhan quotes, the same feed as every price on the site): Nasdaq 100, NYSE FANG+, S&P 500 Top 50, Nasdaq Quality 50,
     Hang Seng, Hang Seng Tech. Shown as the ETF's own price in rupees, never as the index (index levels are licensed by their owners).
   * India VIX (Dhan).
-  * From FRED's public download (no key; the same way the macro page reads Brent): US 10-year and 2-year Treasury yields and the effective Fed
-    funds rate (Federal Reserve H.15), the broad US dollar index and EUR, JPY and CNY against the dollar (Federal Reserve H.10), WTI and Brent
-    crude (U.S. EIA). All are US government series without a copyright note, so FRED's terms let them be shown.
+  * The daily series, each from its official publisher's own free, key-less file (US government publications, public domain; the New York
+    Fed's reference rates under its terms of use, with the notice it asks for), FRED's public download only as the fallback for a series whose
+    publisher did not answer (docs/TRADING-LAB.md, "Global cues"):
+      US 10-year and 2-year Treasury yields: the US Treasury's daily par yield curve CSV (home.treasury.gov);
+      the effective Fed funds rate (EFFR): the New York Fed's markets API (markets.newyorkfed.org);
+      the broad US dollar index and EUR, JPY and CNY against the dollar: the Federal Reserve Board's H.10 data download (federalreserve.gov);
+      WTI and Brent crude spot prices: the U.S. EIA's daily history pages (eia.gov/dnav/pet/hist).
+    Each tile names the source of its latest download (macro_meta "glob.sources"); the stored series keys (macro_points "glob.<FRED id>")
+    stay the FRED ids of the same series, so the history and the page carry on whichever publisher answered.
   * USD/INR: the FBIL reference rate the macro job already stores.
 
   * From Yahoo Finance's public chart endpoint (founder, 26 Nov 2026: the Lab is internal and invite-only, so all data is used; see
@@ -20,9 +26,15 @@ kept for a minute.
 """
 from __future__ import annotations
 
+import asyncio
+import csv
+import io
 import logging
+import math
+import re
+import time
 from datetime import date, datetime, timedelta, timezone
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 import httpx
 import orjson
@@ -39,8 +51,8 @@ router = APIRouter()
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 FRED_PAGE = "https://fred.stlouisfed.org/series/"
 H15, H10, EIA = "Federal Reserve (H.15)", "Federal Reserve (H.10)", "U.S. EIA"
-# key -> (FRED id, label, unit, group, what, source). Every id was checked on FRED for a copyright note: none has one.
-FRED: Dict[str, Tuple[str, str, str, str, str, str]] = {
+# key -> (FRED id, label, unit, group, what, original publisher as FRED names it). Every id was checked on FRED for a copyright note: none has one.
+FRED: dict[str, tuple[str, str, str, str, str, str]] = {
     "us10y": ("DGS10", "US 10-year Treasury yield", "%", "rates", "The yield on US government bonds due in 10 years; the main US long-term rate.", H15),
     "us2y": ("DGS2", "US 2-year Treasury yield", "%", "rates", "The yield on US government bonds due in 2 years; it follows expectations for the Fed's rate.", H15),
     "fedfunds": ("DFF", "Fed funds rate (effective)", "%", "rates", "The overnight rate US banks lend to each other at; the Federal Reserve's policy rate in practice.", H15),
@@ -51,9 +63,41 @@ FRED: Dict[str, Tuple[str, str, str, str, str, str]] = {
     "wti": ("DCOILWTICO", "WTI crude", "US$/bbl", "oil", "US crude oil, West Texas Intermediate, spot price at Cushing, Oklahoma, US dollars a barrel.", EIA),
     "brent": ("DCOILBRENTEU", "Brent crude", "US$/bbl", "oil", "Europe Brent crude, spot price, US dollars a barrel: the benchmark for most of India's oil imports.", EIA),
 }
+
+# ---- the official publishers (all free and key-less; checked from a cloud machine on 28 Nov 2026: each answered in under a second)
+UA = "FinLit (finlitventures.com) market data"
+REQUEST_S = 15.0        # one request, connect to last byte; a publisher that does not answer in time is not asked again this run
+DEADLINE_MIN = 2.0      # the whole run (worker --max-minutes; the job's limit is 5 minutes, tests/test_jobs_limits.py wants 3 of room)
+TSY_CSV = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all"
+TSY_PAGE = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value={year}"
+NYFED_EFFR = "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json"
+NYFED_PAGE = "https://www.newyorkfed.org/markets/reference-rates/effr"
+# The New York Fed's terms of use ask for this notice wherever its reference rate data is shown (newyorkfed.org/privacy/termsofuse, "Reference Rates").
+NYFED_NOTICE = ("The Effective Federal Funds Rate (EFFR) is subject to the Terms of Use posted at newyorkfed.org. The New York Fed is not responsible "
+                "for publication of the EFFR by FinLit, does not sanction or endorse any particular republication, and has no liability for your use.")
+FRB_DDP = "https://www.federalreserve.gov/datadownload/Output.aspx"
+FRB_PAGE = "https://www.federalreserve.gov/releases/h10/current/"
+# The Board's preformatted H.10 packages (Data Download Program, "Choose a package" for H.10, 28 Nov 2026). The Board says it removes the
+# preformatted packages on 31 Mar 2027; from then these series come from FRED (the fallback below) until a new Board file is wired in.
+FRB_PACKAGES = {"daily_indexes": "122e3bcb627e8e53f1bf72a1a09cfb81", "daily_rates": "60f32914ab61dfab590e0e470153e3ae"}
+# A date range the Board has not been asked for lately comes back as an empty page (200, text/html, 0 bytes) for a few seconds while its file
+# is built, then as the CSV (seen 28 Nov 2026: empty, empty, then the file 7 s after the first ask). Asked again up to FRB_TRIES times.
+FRB_TRIES, FRB_RETRY_S = 8, 3.0
+EIA_HIST = "https://www.eia.gov/dnav/pet/hist/{code}d.htm"
+# key -> (publisher, the publisher's own column or series name, the request it comes in)
+OWN: dict[str, tuple[str, str, str]] = {
+    "us10y": ("treasury", "10 Yr", "yield curve"), "us2y": ("treasury", "2 Yr", "yield curve"),
+    "fedfunds": ("nyfed", "EFFR", "effr"),
+    "dxy": ("frb", "JRXWTFB_N.B", "daily_indexes"), "eurusd": ("frb", "RXI$US_N.B.EU", "daily_rates"),
+    "usdjpy": ("frb", "RXI_N.B.JA", "daily_rates"), "usdcny": ("frb", "RXI_N.B.CH", "daily_rates"),
+    "wti": ("eia", "RWTC", "RWTC"), "brent": ("eia", "RBRTE", "RBRTE"),
+}
+PUBLISHER = {"treasury": "U.S. Treasury (daily par yield curve)", "nyfed": "Federal Reserve Bank of New York (EFFR)",
+             "frb": "Federal Reserve Board (H.10)", "eia": "U.S. EIA", "fred": "FRED"}
+SOURCES_META = "glob.sources"
 SERIES = {k: "glob." + v[0].lower() for k, v in FRED.items()}   # "glob." not "g_": an underscore is a LIKE wildcard
 # International ETFs listed on NSE: symbol -> (label, what it holds, fallback Dhan id from the instrument file of 26 Nov 2026)
-ETFS: Dict[str, Tuple[str, str, str]] = {
+ETFS: dict[str, tuple[str, str, str]] = {
     "MON100": ("Nasdaq 100 ETF", "Holds the 100 largest non-financial companies on the US Nasdaq exchange (Motilal Oswal).", "22739"),
     "MAFANG": ("NYSE FANG+ ETF", "Holds ten large US technology and internet companies (Mirae Asset).", "3507"),
     "MASPTOP50": ("S&P 500 Top 50 ETF", "Holds the 50 largest companies of the US S&P 500 (Mirae Asset).", "5782"),
@@ -64,7 +108,7 @@ ETFS: Dict[str, Tuple[str, str, str]] = {
 VIX_ID = "21"
 LIVE_KEY, LIVE_TTL = "lab:global:live", 60
 # Yahoo symbol -> (key, label, group, unit, what)
-YAHOO: Dict[str, Tuple[str, str, str, str, str]] = {
+YAHOO: dict[str, tuple[str, str, str, str, str]] = {
     "^GSPC": ("sp500", "S&P 500", "us", "pts", "The 500 largest US companies, weighted by size."),
     "^IXIC": ("nasdaq", "Nasdaq Composite", "us", "pts", "Every share on the Nasdaq exchange; heavy in technology."),
     "^DJI": ("dow", "Dow Jones", "us", "pts", "30 large US companies, weighted by share price."),
@@ -101,7 +145,7 @@ GROUPS = [("etf", "Global markets on NSE"), ("futures", "US futures (round the c
 SPARK_DAYS = 120
 
 
-def parse_chart(symbol: str, body: dict) -> Optional[dict]:
+def parse_chart(symbol: str, body: dict) -> dict | None:
     """One Yahoo chart answer (range 6mo, interval 1d) as a cue: the latest price, the previous session's close, the day's range, the 52-week
     range and a line of daily closes. None when the answer has no price."""
     try:
@@ -133,12 +177,12 @@ def parse_chart(symbol: str, body: dict) -> Optional[dict]:
             "spark": [[d.isoformat(), c] for d, c in pts[-SPARK_DAYS:]]}
 
 
-async def yahoo_cues(client: httpx.AsyncClient) -> Tuple[List[dict], List[str]]:
+async def yahoo_cues(client: httpx.AsyncClient) -> tuple[list[dict], list[str]]:
     """Every Yahoo symbol, five at a time; a symbol that does not answer is listed by name and left out, never filled in."""
     import asyncio
     sem = asyncio.Semaphore(5)
 
-    async def one(sym: str) -> Tuple[str, Optional[dict]]:
+    async def one(sym: str) -> tuple[str, dict | None]:
         async with sem:
             try:
                 r = await client.get(YAHOO_URL + sym, params={"range": "6mo", "interval": "1d"})
@@ -149,7 +193,7 @@ async def yahoo_cues(client: httpx.AsyncClient) -> Tuple[List[dict], List[str]]:
     return [c for _s, c in got if c], [YAHOO[s][1] for s, c in got if c is None]
 
 
-async def _yahoo(app) -> Tuple[List[dict], List[str]]:
+async def _yahoo(app) -> tuple[list[dict], list[str]]:
     redis = app.state.store.redis
     try:
         raw = await redis.get(YAHOO_KEY)
@@ -167,9 +211,9 @@ async def _yahoo(app) -> Tuple[List[dict], List[str]]:
     return items, missing
 
 
-def parse_csv(text: str) -> Dict[date, float]:
+def parse_csv(text: str) -> dict[date, float]:
     """FRED's csv (observation_date,ID): a blank day is '.' or empty, skipped and never filled in."""
-    pts: Dict[date, float] = {}
+    pts: dict[date, float] = {}
     for line in text.splitlines()[1:]:
         d, _, v = line.partition(",")
         try:
@@ -179,37 +223,338 @@ def parse_csv(text: str) -> Dict[date, float]:
     return pts
 
 
-async def refresh(store, client: Optional[httpx.AsyncClient] = None, today: Optional[date] = None) -> dict:
-    """The `global-cues` job: each FRED series, about 14 months the first time and the last 45 days after; saved in macro_points."""
-    from ..macro import save_points
-    today = today or date.today()
-    own = client is None
-    client = client or httpx.AsyncClient(timeout=60, follow_redirects=True, headers={"User-Agent": "FinLit (finlitventures.com) market data"})
-    out: Dict[str, Any] = {"series": {}, "failed": []}
+def _num(v: str) -> float | None:
     try:
-        async with store.pool.acquire() as conn:
-            for key, (fid, *_rest) in FRED.items():
-                have = await conn.fetchval("SELECT count(*) FROM macro_points WHERE series = $1", SERIES[key])
-                start = today - timedelta(days=45 if have else 430)
-                try:
-                    r = await client.get(FRED_CSV, params={"id": fid, "cosd": start.isoformat()})
-                    pts = parse_csv(r.text) if r.status_code == 200 else {}
-                except httpx.HTTPError:
-                    pts = {}
-                if not pts:
-                    out["failed"].append(fid)
-                    continue
-                out["series"][key] = await save_points(conn, SERIES[key], pts)
-    finally:
-        if own:
-            await client.aclose()
-    out["status"] = "ok" if out["series"] else "failed"
-    if not out["series"]:
-        out["error"] = "FRED did not answer for any series"
+        x = float(v)
+    except (TypeError, ValueError):
+        return None
+    return round(x, 4) if math.isfinite(x) else None
+
+
+def parse_treasury(text: str) -> dict[str, dict[date, float]]:
+    """The Treasury's daily par yield curve CSV (Date,"1 Mo",...,"2 Yr",...,"10 Yr",...; dates MM/DD/YYYY, newest first) as {column: points}.
+    A blank cell is a day the Treasury did not publish that maturity: skipped, never filled in. The columns are read by their names, since the
+    Treasury adds maturities now and then (1.5 Month in 2025)."""
+    rows = list(csv.reader(io.StringIO(text)))
+    if not rows or rows[0][:1] != ["Date"]:
+        return {}
+    cols = [c.strip() for c in rows[0]]
+    out: dict[str, dict[date, float]] = {c: {} for c in cols[1:]}
+    for row in rows[1:]:
+        try:
+            mm, dd, yy = row[0].strip().split("/")
+            d = date(int(yy), int(mm), int(dd))
+        except (ValueError, IndexError):
+            continue
+        for c, v in zip(cols[1:], row[1:]):
+            x = _num(v)
+            if x is not None:
+                out[c][d] = x
     return out
 
 
-def cue(key: str, label: str, unit: str, group: str, what: str, source: str, url: str, pts: Dict[date, float], bp: bool = False) -> Optional[dict]:
+def parse_nyfed(body: Any) -> dict[date, float]:
+    """The New York Fed's /api/rates/unsecured/effr answer ({"refRates": [{"effectiveDate", "type": "EFFR", "percentRate"}, ...]}): one rate a
+    business day (it publishes none for weekends and US holidays, so none is stored for them)."""
+    pts: dict[date, float] = {}
+    for r in (body or {}).get("refRates") or [] if isinstance(body, dict) else []:
+        if not isinstance(r, dict) or r.get("type") != "EFFR":
+            continue
+        try:
+            d = date.fromisoformat(str(r.get("effectiveDate")))
+        except ValueError:
+            continue
+        x = _num(r.get("percentRate"))
+        if x is not None:
+            pts[d] = x
+    return pts
+
+
+def parse_frb(text: str) -> dict[str, dict[date, float]]:
+    """A Federal Reserve Board Data Download CSV (a few label rows, then "Time Period" and the series names, then one row a day) as
+    {series name: points}. "ND" (no data: a holiday) is skipped, never filled in."""
+    rows = list(csv.reader(io.StringIO(text)))
+    head = next((i for i, r in enumerate(rows) if r[:1] == ["Time Period"]), None)
+    if head is None:
+        return {}
+    names = [c.strip() for c in rows[head][1:]]
+    out: dict[str, dict[date, float]] = {n: {} for n in names}
+    for row in rows[head + 1:]:
+        try:
+            d = date.fromisoformat(row[0].strip())
+        except (ValueError, IndexError):
+            continue
+        for n, v in zip(names, row[1:]):
+            x = _num(v)
+            if x is not None:
+                out[n][d] = x
+    return out
+
+
+_EIA_ROW = re.compile(r"<td class='B6'>(?:&nbsp;)*\s*(\d{4}) ([A-Z][a-z]{2})-\s?(\d{1,2}) to [^<]*</td>(.*?)</tr>", re.DOTALL)
+_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+_EIA_CELL = re.compile(r"<td class='B3'>([^<]*)</td>")
+_EIA_RELEASE = re.compile(r"Release Date:\s*(\d{1,2})/(\d{1,2})/(\d{4})")
+
+
+def parse_eia(text: str) -> tuple[dict[date, float], date | None]:
+    """An EIA daily spot price history page (eia.gov/dnav/pet/hist/<code>d.htm): one row a week, "2026 Nov-23 to Nov-27" then the Monday to
+    Friday prices; a blank cell is a day with no price (a holiday), skipped. The week's year is its Monday's ("2025 Dec-29 to Jan- 2" runs into
+    January 2026). Also the page's own release date, which EIA asks to be named with the data."""
+    pts: dict[date, float] = {}
+    for m in _EIA_ROW.finditer(text):
+        try:
+            monday = date(int(m.group(1)), _MONTHS.index(m.group(2)) + 1, int(m.group(3)))
+        except ValueError:
+            continue
+        for i, v in enumerate(_EIA_CELL.findall(m.group(4))[:5]):
+            x = _num(v.strip())
+            if x is not None:
+                pts[monday + timedelta(days=i)] = x
+    r = _EIA_RELEASE.search(text)
+    released = None
+    if r:
+        try:
+            released = date(int(r.group(3)), int(r.group(1)), int(r.group(2)))
+        except ValueError:
+            released = None
+    return pts, released
+
+
+class Unanswered(Exception):
+    """The publisher did not answer (time-out, no connection): the rest of its series are not asked this run."""
+
+
+class BadAnswer(Exception):
+    """The publisher answered, but not with the file expected (an HTTP error, a page instead of data): only that request's series fail."""
+
+
+class Deadline(Unanswered):
+    """The run's own deadline was reached: nothing more is asked, what came is saved."""
+
+
+class _Clock:
+    def __init__(self, seconds: float, request_s: float):
+        self.end, self.request_s = time.monotonic() + seconds, request_s
+
+    def left(self) -> float:
+        return self.end - time.monotonic()
+
+
+async def _get(client: httpx.AsyncClient, clock: _Clock, url: str, params: dict | None = None) -> httpx.Response:
+    left = clock.left()
+    if left < 1:
+        raise Deadline("not asked: the run's deadline was reached")
+    wait = min(clock.request_s, left)
+    try:
+        r = await asyncio.wait_for(client.get(url, params=params), timeout=wait)
+    except (asyncio.TimeoutError, httpx.TimeoutException):
+        raise Unanswered(f"no answer within {wait:.0f} s" if wait >= 1 else f"no answer within {wait:.1f} s") from None
+    except httpx.HTTPError as e:
+        raise Unanswered(f"no connection ({type(e).__name__})") from None
+    if r.status_code != 200:
+        raise BadAnswer(f"answered HTTP {r.status_code}")
+    return r
+
+
+Points = dict[date, float]
+Request_ = tuple[list[str], Any]      # (the series one request brings, an async function returning {key: points})
+
+
+async def _run_source(name: str, requests: list[Request_]) -> tuple[dict[str, Points], dict[str, str]]:
+    """One publisher's requests, one after another. Once it does not answer, its remaining requests are not sent (each would only wait out its
+    own time-out). Returns what came, and a plain reason for each series that did not come in full."""
+    got: dict[str, Points] = {}
+    why: dict[str, str] = {}
+    down: str | None = None
+    for keys, fetch in requests:
+        if down:
+            for k in keys:
+                why.setdefault(k, f"{name}: {down}")
+            continue
+        try:
+            res = await fetch()
+        except Unanswered as e:
+            down = str(e) if isinstance(e, Deadline) else f"not asked, it did not answer an earlier request ({e})"
+            for k in keys:
+                why.setdefault(k, f"{name}: {e}")
+            continue
+        except BadAnswer as e:
+            for k in keys:
+                why.setdefault(k, f"{name}: {e}")
+            continue
+        for k in keys:
+            pts = res.get(k) or {}
+            if pts:
+                got.setdefault(k, {}).update(pts)
+            else:
+                why.setdefault(k, f"{name}: no values in its answer for the days asked")
+    return got, why
+
+
+def _within(pts: Points, start: date, today: date) -> Points:
+    return {d: v for d, v in pts.items() if start <= d <= today}
+
+
+def _publisher_requests(client: httpx.AsyncClient, clock: _Clock, starts: dict[str, date], today: date,
+                        released: dict[str, date]) -> dict[str, list[Request_]]:
+    """Every publisher's requests for the series it publishes, newest first (so a run cut short still has the latest days)."""
+    out: dict[str, list[Request_]] = {}
+    tsy = [k for k, (p, *_r) in OWN.items() if p == "treasury"]
+    start = min(starts[k] for k in tsy)
+    for year in range(today.year, start.year - 1, -1):
+        async def fetch(year=year):
+            r = await _get(client, clock, TSY_CSV.format(year=year), {"type": "daily_treasury_yield_curve", "field_tdr_date_value": year, "page": "", "_format": "csv"})
+            cols = parse_treasury(r.text)
+            if not cols:
+                raise BadAnswer("answered, but not with the yield curve CSV")
+            return {k: _within(cols.get(OWN[k][1], {}), starts[k], today) for k in tsy}
+        out.setdefault("treasury", []).append((tsy, fetch))
+
+    async def effr():
+        r = await _get(client, clock, NYFED_EFFR, {"startDate": starts["fedfunds"].isoformat(), "endDate": today.isoformat()})
+        try:
+            body = r.json()
+        except ValueError:
+            raise BadAnswer("answered, but not with JSON") from None
+        return {"fedfunds": _within(parse_nyfed(body), starts["fedfunds"], today)}
+    out["nyfed"] = [(["fedfunds"], effr)]
+
+    for package in ("daily_indexes", "daily_rates"):
+        keys = [k for k, (p, _c, req) in OWN.items() if p == "frb" and req == package]
+        first = min(starts[k] for k in keys)
+
+        async def fetch(package=package, keys=keys, first=first):
+            for attempt in range(FRB_TRIES):     # a new date range comes back as an empty page while the Board builds the file (28 Nov 2026)
+                r = await _get(client, clock, frb_url(package, first, today))
+                if r.text.strip() or attempt == FRB_TRIES - 1:
+                    break
+                await asyncio.sleep(max(0.0, min(FRB_RETRY_S, clock.left() - 1)))
+            if not r.text.strip():
+                raise BadAnswer(f"answered with an empty file {FRB_TRIES} times")
+            cols = parse_frb(r.text)
+            if not cols:
+                raise BadAnswer("answered, but not with the H.10 CSV")
+            return {k: _within(cols.get(OWN[k][1], {}), starts[k], today) for k in keys}
+        out.setdefault("frb", []).append((keys, fetch))
+
+    for key in ("brent", "wti"):
+        async def fetch(key=key):
+            r = await _get(client, clock, EIA_HIST.format(code=OWN[key][1]))
+            pts, rel = parse_eia(r.text)
+            if not pts:
+                raise BadAnswer("answered, but not with the spot price table")
+            if rel:
+                released[key] = rel
+            return {key: _within(pts, starts[key], today)}
+        out.setdefault("eia", []).append(([key], fetch))
+    return out
+
+
+def frb_url(package: str, first: date, last: date) -> str:
+    """The Board's package URL, written out by hand: its server needs the dates' slashes as they are (an encoded %2F gives an empty file)."""
+    return (f"{FRB_DDP}?rel=H10&series={FRB_PACKAGES[package]}&lastobs=&from={first.strftime('%m/%d/%Y')}&to={last.strftime('%m/%d/%Y')}"
+            "&filetype=csv&label=include&layout=seriescolumn&type=package")
+
+
+def _fred_requests(client: httpx.AsyncClient, clock: _Clock, keys: list[str], starts: dict[str, date], today: date) -> list[Request_]:
+    reqs: list[Request_] = []
+    for key in keys:
+        async def fetch(key=key):
+            r = await _get(client, clock, FRED_CSV, {"id": FRED[key][0], "cosd": starts[key].isoformat()})
+            return {key: _within(parse_csv(r.text), starts[key], today)}
+        reqs.append(([key], fetch))
+    return reqs
+
+
+def _source_of(key: str, via: str, year: int, released: date | None = None) -> dict:
+    """What the page names as the series' source: its publisher and the page a reader can check, or FRED's copy of the same series."""
+    if via == "fred":
+        return {"source": f"{FRED[key][5]} via FRED", "sourceUrl": FRED_PAGE + FRED[key][0], "via": "fred"}
+    url = {"treasury": TSY_PAGE.format(year=year), "nyfed": NYFED_PAGE, "frb": FRB_PAGE,
+           "eia": EIA_HIST.format(code=OWN[key][1])}[via]
+    label = PUBLISHER[via] + (f", release of {released.day} {released.strftime('%b %Y')}" if released else "")
+    return {"source": label, "sourceUrl": url, "via": via}
+
+
+async def collect(client: httpx.AsyncClient, starts: dict[str, date], today: date, max_minutes: float = DEADLINE_MIN,
+                  request_s: float = REQUEST_S) -> tuple[dict[str, Points], dict[str, dict], dict[str, str], dict[str, str]]:
+    """Ask every publisher at once (each one's own requests one after another), then FRED for each series its publisher did not give.
+    Returns (points by series, source by series, failure reason by series, a note by series that came only in part). Nothing is filled in."""
+    clock = _Clock(max_minutes * 60, request_s)
+    released: dict[str, date] = {}
+    plan = _publisher_requests(client, clock, starts, today, released)
+    names = list(plan)
+    results = await asyncio.gather(*(_run_source(PUBLISHER[n], plan[n]) for n in names))
+    pts: dict[str, Points] = {}
+    src: dict[str, dict] = {}
+    why: dict[str, str] = {}
+    partial: dict[str, str] = {}
+    for n, (got, reasons) in zip(names, results):
+        for k, p in got.items():
+            pts[k], src[k] = p, _source_of(k, n, today.year, released.get(k))
+            if k in reasons:
+                partial[k] = reasons[k]
+        for k, r in reasons.items():
+            if k not in got:
+                why[k] = r
+    left = [k for k in FRED if k not in pts]
+    if left:
+        got, reasons = await _run_source("FRED", _fred_requests(client, clock, left, starts, today))
+        for k in left:
+            if got.get(k):
+                pts[k], src[k] = got[k], _source_of(k, "fred", today.year)
+                src[k]["fallbackBecause"] = why.pop(k, "")
+            else:
+                why[k] = "; ".join(r for r in (why.get(k), reasons.get(k)) if r)
+    return pts, src, why, partial
+
+
+async def refresh(store, client: httpx.AsyncClient | None = None, today: date | None = None, max_minutes: float = DEADLINE_MIN,
+                  request_s: float = REQUEST_S) -> dict:
+    """The `global-cues` job (refresh-global-cues --max-minutes 2): each series from its publisher (FRED only as the fallback), about 14 months
+    when a series has less than a year stored, else the last 45 days; saved in macro_points under the same keys as always. Every request has
+    `request_s` seconds and the whole run `max_minutes`, so it ends inside its 5-minute limit whatever does not answer. A run that saved some
+    series is "ok" and lists the others with the reason; one that saved none is "failed". Nothing is ever filled in or guessed."""
+    from ..macro import get_meta, save_points, set_meta
+    t0 = time.monotonic()
+    today = today or date.today()
+    starts: dict[str, date] = {}
+    async with store.pool.acquire() as conn:
+        for key in FRED:
+            row = await conn.fetchrow("SELECT count(*) AS n, min(d) AS first FROM macro_points WHERE series = $1", SERIES[key])
+            full = row and row["n"] and row["first"] and row["first"] <= today - timedelta(days=365)
+            starts[key] = today - timedelta(days=45 if full else 430)
+    own = client is None
+    client = client or httpx.AsyncClient(timeout=httpx.Timeout(request_s), follow_redirects=True, headers={"User-Agent": UA})
+    try:
+        pts, src, why, partial = await collect(client, starts, today, max_minutes, request_s)
+    finally:
+        if own:
+            await client.aclose()
+    out: dict[str, Any] = {"series": {}, "from": {}, "latest": {}, "failed": {}, "partial": partial}
+    async with store.pool.acquire() as conn:
+        for key in FRED:
+            if key not in pts:
+                out["failed"][key] = f"{FRED[key][1]}: {why.get(key) or 'no source answered'}"
+                continue
+            out["series"][key] = await save_points(conn, SERIES[key], pts[key])
+            out["from"][key] = src[key]["source"]
+            out["latest"][key] = max(pts[key]).isoformat()
+        if src:
+            meta = (await get_meta(conn, SOURCES_META)) or {}
+            meta.update({k: {**v, "at": today.isoformat(), "latest": out["latest"][k]} for k, v in src.items()})
+            await set_meta(conn, SOURCES_META, meta)
+    out["seconds"] = round(time.monotonic() - t0, 1)
+    out["status"] = "ok" if out["series"] else "failed"
+    if not out["series"]:
+        out["error"] = "no publisher and not FRED answered for any series: " + "; ".join(out["failed"].values())
+    for k, reason in out["failed"].items():
+        log.warning("global cues: %s not refreshed (%s)", k, reason)
+    return out
+
+
+def cue(key: str, label: str, unit: str, group: str, what: str, source: str, url: str, pts: dict[date, float], bp: bool = False) -> dict | None:
     """The latest value with its previous one and the change; `bp`: the change of a rate in points (0.08), else also in per cent."""
     if not pts:
         return None
@@ -225,19 +570,25 @@ def cue(key: str, label: str, unit: str, group: str, what: str, source: str, url
             "spark": [[d.isoformat(), pts[d]] for d in days if d > last - timedelta(days=SPARK_DAYS)]}
 
 
-async def daily_cues(conn) -> List[dict]:
-    from ..macro import load_points
+async def daily_cues(conn) -> list[dict]:
+    from ..macro import get_meta, load_points
     got = await load_points(conn, "glob.")
+    meta = (await get_meta(conn, SOURCES_META)) or {}     # no row yet (before the first run of this version): the stored series are FRED's copy
     out = []
     for key, (fid, label, unit, group, what, source) in FRED.items():
-        c = cue(key, label, unit, group, what, source, FRED_PAGE + fid, got.get(SERIES[key], {}), bp=unit == "%")
+        m = meta.get(key) or {}
+        c = cue(key, label, unit, group, what, m.get("source") or f"{source} via FRED", m.get("sourceUrl") or FRED_PAGE + fid,
+                got.get(SERIES[key], {}), bp=unit == "%")
         if c:
+            if m.get("via") == "nyfed":
+                c["notice"] = NYFED_NOTICE
             out.append(c)
     a, b = got.get(SERIES["us10y"], {}), got.get(SERIES["us2y"], {})
     spread = {d: round(a[d] - b[d], 4) for d in a if d in b}
+    names = list(dict.fromkeys((meta.get(k) or {}).get("source") or f"{H15} via FRED" for k in ("us10y", "us2y")))
     c = cue("spread", "US 10-year minus 2-year", "% points", "rates",
             "The 10-year yield less the 2-year yield. Below zero, short-term US rates are higher than long-term ones (an inverted curve).",
-            "Derived from Federal Reserve (H.15)", FRED_PAGE + "T10Y2Y", spread, bp=True)
+            "Worked out from " + " and ".join(names), (meta.get("us10y") or {}).get("sourceUrl") or FRED_PAGE + "T10Y2Y", spread, bp=True)
     if c:
         out.append(c)
     fx = (await load_points(conn, "usdinr_d")).get("usdinr_d", {})
@@ -248,13 +599,13 @@ async def daily_cues(conn) -> List[dict]:
     return out
 
 
-async def _etf_ids(conn) -> Dict[str, str]:
+async def _etf_ids(conn) -> dict[str, str]:
     rows = await conn.fetch("SELECT symbol, security_id FROM dhan_instruments WHERE exch = 'NSE' AND symbol = ANY($1::text[])", list(ETFS))
     got = {r["symbol"]: r["security_id"] for r in rows}
     return {s: got.get(s, fallback) for s, (_l, _w, fallback) in ETFS.items()}
 
 
-def live_cues(data: Dict[str, Dict[str, dict]], ids: Dict[str, str]) -> List[dict]:
+def live_cues(data: dict[str, dict[str, dict]], ids: dict[str, str]) -> list[dict]:
     """The ETFs and India VIX from one /marketfeed/quote answer: {segment: {security id: raw}}."""
     out = []
     eq = data.get("NSE_EQ") or {}
@@ -275,7 +626,7 @@ def live_cues(data: Dict[str, Dict[str, dict]], ids: Dict[str, str]) -> List[dic
     return out
 
 
-async def _live(app, conn) -> Tuple[List[dict], Optional[str]]:
+async def _live(app, conn) -> tuple[list[dict], str | None]:
     redis = app.state.store.redis
     try:
         raw = await redis.get(LIVE_KEY)

@@ -53,6 +53,21 @@ describe("Global cues, the tab", () => {
     expect(within(pop).getByText("−0.08 pts")).toBeTruthy(); expect(within(pop).getByText("4.80%")).toBeTruthy();
     expect(pop.textContent).toContain("Source: Federal Reserve (H.15).");
   });
+  it("names each daily series' publisher and shows the New York Fed's notice with the EFFR", async () => {
+    const withFed: GlobalCuesAnswer = { ...A, groups: A.groups.map((g) => g.key !== "rates" ? g : { ...g, items: [...g.items,
+      c({ key: "fedfunds", label: "Fed funds rate (effective)", unit: "%", group: "rates", value: 3.88, prev: 3.88, change: 0, changePct: null,
+        source: "Federal Reserve Bank of New York (EFFR)", notice: "The Effective Federal Funds Rate (EFFR) is subject to the Terms of Use posted at newyorkfed.org." })] }) };
+    vi.stubGlobal("fetch", vi.fn(async () => json(withFed)));
+    wrap(); await settle();
+    const tile = screen.getByRole("article", { name: /Fed funds rate/ });
+    expect(tile.textContent).toContain("Federal Reserve Bank of New York (EFFR)");
+    point(tile);
+    expect(screen.getByRole("tooltip").textContent).toContain("subject to the Terms of Use posted at newyorkfed.org");
+    point(screen.getByRole("article", { name: /US 10-year Treasury yield/ }));
+    expect(screen.getByRole("tooltip").textContent).not.toContain("newyorkfed.org");
+    expect(document.querySelector(".oflow-method")?.textContent).toContain("US Treasury's daily par yield curve");
+    expect(document.querySelector(".oflow-method")?.textContent).toContain("FRED's copy of the same series is used only when a publisher does not answer");
+  });
   it("pointing along a line shows that day's value", async () => {
     wrap(); await settle();
     const svg = document.querySelector(".gcue-spark")!;
