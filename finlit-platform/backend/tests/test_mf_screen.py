@@ -283,6 +283,15 @@ async def test_job_wrote_a_row_per_scheme_and_values_match_a_plain_python_recoun
             assert (vr is None) == (v is None)
             if v is not None:
                 assert vr == pytest.approx(v / medv, abs=1e-3)
+        # biggest fall against the category (task #454): the fund's 3-year fall depth over the median depth of its sub-category and plan
+        fpairs = [tuple(await conn.fetchrow("SELECT s.x_fall_rel, m.mdd3y_m FROM mf_screen s JOIN mf_schemes m ON m.code = s.x_code WHERE s.x_code = $1", f.codes["Direct|Growth"]))
+                  for f in mids]
+        meddep = statistics.median([-d for _, d in fpairs if d is not None])
+        assert sum(1 for _, d in fpairs if d is not None) >= 3 and meddep > 0
+        for fr, d in fpairs:
+            assert (fr is None) == (d is None)
+            if d is not None:
+                assert fr == pytest.approx(-d / meddep, abs=1e-3)
         # IDCW options are never given return-derived figures
         assert await conn.fetchval("SELECT count(*) FROM mf_screen s JOIN mf_schemes m ON m.code = s.x_code WHERE m.option_class = 'IDCW' AND (s.x_vol3 IS NOT NULL OR s.x_ex3y IS NOT NULL)") == 0
         # houses without a portfolio file have NULL, never 0, in every portfolio column
@@ -566,3 +575,18 @@ def test_the_scatter_type_comes_from_amfis_category_heading():   # task #131
     from finlit.mfscreen.facets import fund_type
     assert [fund_type(c) for c in ("Equity Scheme - Mid Cap Fund", "Hybrid Scheme - Balanced Advantage", "Debt Scheme - Liquid Fund",
                                   "Other Scheme - Index Funds", "Solution Oriented Scheme - Retirement Fund", None, "")] == ["equity", "hybrid", "debt", "other", "other", "other", "other"]
+
+
+def test_biggest_fall_against_the_category_median_depth():   # task #454: Biggest fall is coloured against its category, like Volatility 3 yrs
+    def sch(code, mdd, plan="Direct", option="Growth"):
+        return {"code": code, "name": f"Fund {code} Mid Cap", "amc": "Alpha Mutual Fund", "category": "Equity Scheme - Mid Cap Fund", "plan": plan, "option_class": option,
+                "family": f"f{code}", "isin": f"INF{code:09d}", "isin_reinvest": None, "nav": 10.0, "nav_date": date(2026, 11, 27), "prev_nav": 10.0, "active": True,
+                "r1y": None, "r3y": None, "r5y": None, "ter": None, "aum_lakh": None, "scheme_type": "Open Ended", "mdd3y_m": mdd}
+    schemes = [sch(1, -10.0), sch(2, -20.0), sch(3, -30.0), sch(4, None), sch(5, -40.0, plan="Regular"), sch(6, -5.0, option="IDCW")]
+    rows, _, _ = job.build_rows(schemes, {}, {}, {}, {}, {}, {}, {}, set(), [], date(2026, 11, 28))
+    by = {r[job.COLS.index("x_code")]: r[job.COLS.index("x_fall_rel")] for r in rows}
+    # Direct Growth Mid Cap peers: depths 10, 20, 30 -> median 20
+    assert by[1] == pytest.approx(0.5) and by[2] == pytest.approx(1.0) and by[3] == pytest.approx(1.5)
+    assert by[4] is None       # no 3-year fall figure: no comparison, never a guess
+    assert by[5] is None       # Regular Growth has one fund only: fewer than the peer minimum
+    assert by[6] is None       # an IDCW option is not a peer and gets no figure of its own
