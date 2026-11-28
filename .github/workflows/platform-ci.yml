@@ -15,8 +15,16 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  backend:
+  # The backend suite (333 test files) is split into 4 shards that run at the same time, each with its own database and Redis.
+  # A file always lands in the same shard (sorted list, every 4th file), so a failure is easy to rerun locally with the same file list.
+  # The job named "backend" below waits for all shards, so the check name PRs and the deploy gate see is unchanged.
+  backend-shard:
+    name: backend shard ${{ matrix.shard }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     defaults:
       run:
         working-directory: finlit-platform/backend
@@ -60,15 +68,33 @@ jobs:
           for i in $(seq 1 60); do docker exec "${{ job.services.postgres.id }}" pg_isready -U finlit -d finlit_test && break; sleep 1; done
           docker exec "${{ job.services.postgres.id }}" psql -U finlit -d finlit_test -tAc "SHOW timescaledb.max_background_workers"
       # --durations=30 lists the slowest tests in the log, so the next speed-up is chosen from measurements.
-      - run: python -m pytest -q -s --durations=30
+      - name: Backend tests (this shard's files)
+        run: |
+          files=$(ls tests/test_*.py | LC_ALL=C sort | awk -v n=4 -v s=${{ matrix.shard }} '(NR - 1) % n == s')
+          echo "$(echo "$files" | wc -l) test files in shard ${{ matrix.shard }}"
+          python -m pytest -q -s --durations=30 $files
       - name: AWS deployment automation checks
+        if: matrix.shard == 0
         run: bash ../deploy/aws/test-auto-deploy.sh
       - name: Jobs container move checks (deploy.sh jobs)
+        if: matrix.shard == 0
         run: bash ../deploy/aws/test-deploy-jobs.sh
       - name: Prebuilt image checks (deploy.sh pull_prebuilt)
+        if: matrix.shard == 0
         run: bash ../deploy/aws/test-prebuilt-image.sh
       - name: Backup retention checks (backup.sh prune)
+        if: matrix.shard == 0
         run: bash ../deploy/aws/test-backup-prune.sh
+
+  backend:
+    needs: backend-shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: All backend shards passed
+        run: |
+          echo "shards: ${{ needs.backend-shard.result }}"
+          test "${{ needs.backend-shard.result }}" = "success"
 
   site-api:
     runs-on: ubuntu-latest
