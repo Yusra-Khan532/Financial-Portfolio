@@ -6,6 +6,7 @@
 // below Gold a lock, never a value), and the Fund column frozen while the table scrolls sideways.
 import { Link } from "react-router";
 import { HScroll } from "../../components/HScroll";
+import "../../styles/task453.css";   // task #453: the NAV column
 import { dateIN, MINUS, nf } from "../../lib/format";
 import { GROWTH_RETURNS_LABEL, PLAN_SCORE_NOTE, aumText, categoryShort, growthFigure, navText, noReturnsText, pctText, terText } from "../../lib/mf";
 import { figureOf, type ScreenRow, type SQ } from "../../lib/mfScreen";
@@ -13,6 +14,7 @@ import { NUM_BY, unitText } from "../../lib/mfScreenDefs";
 import { PlanChip } from "../Bits";
 import { isEtfCategory, ScoreCell } from "../ScoreCell";
 import type { ScoreItem } from "../../lib/mfScore";
+import "../../styles/task451.css";   // task #451: an IDCW row's Growth-option figures in italics, no words under them
 import "../../styles/task454.css";   // task #454: the table's colour rule
 
 type Tone = "pos" | "neg" | "";
@@ -75,12 +77,26 @@ const NO_SCORE = "This plan has no Mutual Fund Score yet (funds younger than a y
 export const COLOUR_KEY = "Colours describe where a figure sits against its category and plan: Volatility 3 yrs and Biggest fall green below 0.9x and red above 1.1x the category median; Rank 3 yrs green in the top third and red in the bottom third by 3-year return. They are not a rating or a recommendation.";
 const RET_IDS = new Set(["r1y", "r3y", "r5y"]);
 
-/** Task #281: an IDCW row's empty return shows its same-plan Growth option's figure, labelled as that option's (before payouts), never as its own. */
+/** Task #281: an IDCW row's empty return shows its same-plan Growth option's figure, labelled as that option's (before payouts), never as its own.
+ *  Task #451 (team, 28 Nov 2026: "the 3rd image shows what we have to remove from the content"): the words no longer sit under the figure (they made
+ *  IDCW rows about three times as tall as Growth rows); the figure is in italics with a dotted underline, the words are in its hover text and read out
+ *  to screen readers, and IDCW_NOTE under the table says what the italics mean. The same as the Mutual funds list (task #430). */
+// review fix: the italic figures carry only a title (no tap or keyboard tip), so the note no longer tells people to hover or tap them
+export const IDCW_NOTE = "On an IDCW (payout) row, a return or score in italics with a dotted underline is the same plan's Growth option's, before payouts.";
 function GrowthRet({ r, id }: { r: ScreenRow; id: "r1y" | "r3y" | "r5y" }) {
   const g = growthFigure(r, id);
   if (g == null || !r.growthReturns) return null;
-  return <span className="mf-grf" title={`${GROWTH_RETURNS_LABEL}: ${r.growthReturns.name} (${r.plan}, Growth). This option's own NAV change is not shown because payouts would make it wrong.`}>
-    {pctText(g, 1, false).replace("-", MINUS)}<small className="mf-gr">{GROWTH_RETURNS_LABEL}</small></span>;
+  return <span className="mf-grf mfs-grf451" title={`${GROWTH_RETURNS_LABEL}: ${r.growthReturns.name} (${r.plan}, Growth). This option's own NAV change is not shown because payouts would make it wrong.`}>
+    {pctText(g, 1, false).replace("-", MINUS)}<span className="sr-only"> {GROWTH_RETURNS_LABEL}</span></span>;
+}
+
+// Task #453 (team, 28 Nov 2026): "add nav in the columns. 1st column Mutual fund score then nav". The NAV moves out of the fund cell into its own
+// sortable column straight after the score, with the day it is for under it; a plan with no NAV says why.
+const NAV_HINT = "Net asset value of one unit of this plan, in rupees, from AMFI, with the day it is for";
+const NO_NAV = "AMFI has not published a NAV for this plan.";
+function NavCell({ r }: { r: ScreenRow }) {
+  if (r.nav == null) return <span className="mf-na" title={NO_NAV} aria-label={`No figure. ${NO_NAV}`}>—</span>;
+  return <span className="mfs-navv"><span>{navText(r.nav)}</span>{r.navDate && <small>{dateIN(r.navDate, { day: "numeric", month: "short" })}</small>}</span>;
 }
 
 export function ResultTable({ rows, q, onSort, loading, score, pick }: { rows: ScreenRow[]; q: SQ; onSort: (key: string) => void; loading: boolean; score: ScoreProps; pick: PickProps }) {
@@ -88,7 +104,9 @@ export function ResultTable({ rows, q, onSort, loading, score, pick }: { rows: S
   const sorted = (k?: string) => (k && q.sort === k ? (q.dir === "asc" ? "ascending" : "descending") : k ? "none" : undefined);
   return (
     <HScroll className="mfs-tw" label="funds table" tall
-      foot={<p className="mf-plannote mfs-key454" data-testid="colour-key">{COLOUR_KEY}</p>}>
+      // task #451: the notes sit under the sideways-scrolling box (they scrolled with the columns and ran past the card's edge on a phone);
+      // task #454: the colour key sits there too
+      foot={<><p className="mf-plannote" data-testid="plan-note">{PLAN_SCORE_NOTE} {IDCW_NOTE}</p><p className="mf-plannote mfs-key454" data-testid="colour-key">{COLOUR_KEY}</p></>}>
       <table className={"mfs-table" + (loading ? " is-loading" : "")}>
         <caption className="sr-only">Mutual funds that match the filters. Use the column buttons to sort.</caption>
         <thead>
@@ -96,6 +114,8 @@ export function ResultTable({ rows, q, onSort, loading, score, pick }: { rows: S
             <th scope="col" className="mfs-n" aria-sort={sorted("name")}><span className="mfs-nh"><span className="mfs-tick-h" title="Tick up to 4 funds to compare them">Compare</span><button type="button" className="mf-sort" onClick={() => onSort("name")}>Fund{q.sort === "name" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></span></th>
             <th scope="col" className="mfs-hs" title={`The Mutual Fund Score of this plan, 0 to 100, with its band. ${PLAN_SCORE_NOTE}`} aria-sort={score.gold ? sorted("score") : undefined}>
               {score.gold ? <button type="button" className="mf-sort" onClick={() => onSort("score")}>Mutual Fund Score{q.sort === "score" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button> : "Mutual Fund Score"}</th>
+            <th scope="col" className="num mfs-navc" title={NAV_HINT} aria-sort={sorted("nav")}>
+              <button type="button" className="mf-sort" onClick={() => onSort("nav")}>NAV{q.sort === "nav" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>
             {cols.map((c) => (
               <th key={c.id} scope="col" className="num" title={c.hint} aria-sort={sorted(c.sort)}>
                 {c.sort ? <button type="button" className="mf-sort" onClick={() => onSort(c.sort!)}>{c.label}{q.sort === c.sort && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button> : c.label}</th>))}
@@ -109,16 +129,16 @@ export function ResultTable({ rows, q, onSort, loading, score, pick }: { rows: S
                 <span className="mfs-nm"><Link to={`/funds/${r.code}`}>{r.name}</Link>
                 <small><span className="mf-house">{r.amc}</span><PlanChip plan={r.plan} option={r.option} category={r.category} />
                   {!r.active && <span className="chip ghost">Stopped publishing</span>}</small>
-                <small className="mfs-nav"><span className="mfs-cat" title={r.category}>{categoryShort(r.category)}</span>{r.nav != null && <> · NAV <span className="mono">{navText(r.nav)}</span>{r.navDate ? ` on ${dateIN(r.navDate, { day: "numeric", month: "short" })}` : ""}</>}</small></span></span>
+                <small className="mfs-nav"><span className="mfs-cat" title={r.category}>{categoryShort(r.category)}</span></small></span></span>
               </th>
-              <td className="mfs-hs"><ScoreCell item={score.items.get(r.code)} locked={!score.gold} why={NO_SCORE} loading={score.loading} etf={isEtfCategory(r.category)} /></td>
+              <td className="mfs-hs"><ScoreCell item={score.items.get(r.code)} locked={!score.gold} why={NO_SCORE} loading={score.loading} etf={isEtfCategory(r.category)} quietInherited /></td>
+              <td className="num mfs-navc"><NavCell r={r} /></td>
               {cols.map((c) => { const t = c.cell(r); const g = !t && RET_IDS.has(c.id) ? <GrowthRet r={r} id={c.id as "r1y" | "r3y" | "r5y"} /> : null;
                 const tn = t && c.tone ? c.tone(r) : null;
                 return <td key={c.id} className="num">{t ? (tn ? <span className={"mfs-t-" + (tn.t || "plain")} title={tn.note || undefined}>{t.replace("-", MINUS)}</span> : t.replace("-", MINUS)) : growthFigure(r, c.id as "r1y") != null ? g : <span className="mf-na" title={c.why?.(r)} aria-label={`No figure. ${c.why?.(r) ?? ""}`}>—</span>}</td>; })}
             </tr>))}
         </tbody>
       </table>
-      <p className="mf-plannote" data-testid="plan-note">{PLAN_SCORE_NOTE}</p>
     </HScroll>
   );
 }
