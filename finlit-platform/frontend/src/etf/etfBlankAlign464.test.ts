@@ -19,4 +19,10 @@ describe("task #464: a blank's dash lines up with its centred column", () => {
   it("other pages keep their own alignment (the shared rule is unchanged)", () => {
     expect(rule(css("etf.css"), ".etf-blank:has(.etf-bwhy)")).toMatch(/align-items:\s*flex-end/);
   });
+  it("on a phone the wrapped reason's lines are centred under the dash too (review fix)", () => {
+    // etf.css right-aligns .etf-bwhy at <=640px for right-aligned figures elsewhere; the list's centred columns override it
+    const r = rule(css("etf351.css"), ".etf-list .etf-table td.num .etf-bwhy");
+    expect(r).toMatch(/text-align:\s*center/);
+    expect(css("etf351.css")).toContain(".etf-list .etf-table td.etf-c-category .etf-bwhy");
+  });
 });
