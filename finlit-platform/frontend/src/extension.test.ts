@@ -105,7 +105,12 @@ describe("the FinLit Ventures logo in the extension (owner, 28 Nov 2026: no back
   it("shows the logo's light and dark versions in the button, the card and the toolbar menu, never the old bar-chart mark", async () => {
     const content = await read("content.js"), popup = await read("popup.html");
     for (const src of [content, popup]) expect(src).not.toMatch(/M5 20v-5|M12 20V10|M19 20V4|icon48\.png/);
-    expect(content).toContain("chrome.runtime.getURL(`icons/logo-${v}.png`)");
+    expect(content).toContain("i.src = LOGO[v];");
+    for (const v of ["light", "dark"]) {   // the pictures inside the page script are exactly icons/logo-*.png (make-icons.py writes them)
+      const b64 = (await file(`icons/logo-${v}.png`)).toString("base64");
+      expect(content).toContain(`${v}: "data:image/png;base64,${b64}"`);
+    }
+    expect(content).toContain('s.textContent = "FinLit Ventures"');   // a page that refuses the pictures gets the name in words
     expect(content).toMatch(/bubble\.appendChild\(logo\(20\)\)/);
     expect(content).toMatch(/lg\.appendChild\(logo\(24\)\)/);
     expect(content).not.toMatch(/background:#0c1f15/);   // no dark box behind the logo
@@ -119,8 +124,9 @@ describe("the FinLit Ventures logo in the extension (owner, 28 Nov 2026: no back
       expect(c.alpha).toBe(0);
     }
   });
-  it("lets pages load only the two logo files, behind an address that changes (so a page cannot use them to tell the extension is installed)", async () => {
+  it("opens no extension file to pages (so no page can tell the extension is installed)", async () => {
     const manifest = JSON.parse(await read("manifest.json"));
-    expect(manifest.web_accessible_resources).toEqual([{ resources: ["icons/logo-light.png", "icons/logo-dark.png"], matches: ["http://*/*", "https://*/*"], use_dynamic_url: true }]);
+    expect(manifest.web_accessible_resources).toBeUndefined();
+    expect(await read("content.js")).not.toContain("chrome.runtime.getURL");
   });
 });
