@@ -486,7 +486,7 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "Can I raise my SIP every year or add a lump sum?",
-    "a": "Yes. Under More options, raise the SIP each year by a percentage or a fixed amount, and add a one-time amount on day one."
+    "a": "Yes. Choose Step-up SIP at the top of the calculator to raise the SIP each year by a percentage or a fixed amount; the box above the calculator says what the Normal SIP and the Step-up SIP each do. Add a one-time amount on day one under More options."
    },
    {
     "q": "What does “In today's money” mean?",
