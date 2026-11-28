@@ -204,7 +204,6 @@ hr { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var
 .mnav .mt2 { font: 600 var(--fs-12) var(--sans); color: var(--faint); letter-spacing: .08em; text-transform: uppercase; padding: 10px 4px 2px; }
 :root .topnav { gap: 0; margin-left: 10px; flex-wrap: nowrap; }
 :root .topnav > a, :root .topnav .ddb { padding: 8px 10px; font-size: var(--fs-14); white-space: nowrap; }
-:root .topnav .ddb svg { width: 11px; height: 11px; margin-left: 4px; }
 @media (max-width: 1500px) { :root .top .search { flex: 0 0 44px; justify-content: center; padding: 0; } :root .top .search .t, :root .top .search .kbd { display: none; } }
 @media (max-width: 1320px) { :root .topnav > a, :root .topnav .ddb { padding: 8px 8px; font-size: var(--fs-13); } }
 /* menu rows wrap inside their column instead of running into the next one */
