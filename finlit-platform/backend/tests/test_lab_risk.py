@@ -271,3 +271,10 @@ async def test_the_route_is_for_lab_members_and_reads_the_stored_closes(app):  #
     nop = await admin.get("/api/lab/risk/NOPRICE")
     assert nop.status_code == 404 and nop.json()["status"] == "no_prices"
     assert (await admin.get("/api/lab/risk/bad%20sym")).status_code == 400
+
+
+def test_the_symbol_pattern_refuses_a_trailing_newline():
+    """CodeQL 139: the symbol is matched whole, so a newline can never reach the log line."""
+    from finlit.lab import risk as R
+    assert R.SYMBOL.fullmatch("RELIANCE") and R.SYMBOL.fullmatch("M&M")
+    assert not R.SYMBOL.fullmatch("RELIANCE\n") and not R.SYMBOL.fullmatch("A\nB")

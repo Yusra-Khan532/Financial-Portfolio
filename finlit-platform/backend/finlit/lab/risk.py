@@ -400,7 +400,7 @@ def build(symbol: str, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
 async def risk_readout(request: Request, symbol: str, ctx: Ctx = Depends(lab_ctx)):
     from ..auth.routes import limit
     sym = symbol.strip().upper()
-    if not SYMBOL.match(sym):
+    if not SYMBOL.fullmatch(sym):                         # fullmatch: a trailing newline never passes (re "$" would allow one)
         return JSONResponse({"status": "invalid_symbol", "detail": "That is not a stock symbol."}, status_code=400, headers=NO_STORE)
     await limit(request, "lab-risk", ctx.user_id or "?", 40, 60, fail_open=True)
     store = request.app.state.store
@@ -425,5 +425,5 @@ async def risk_readout(request: Request, symbol: str, ctx: Ctx = Depends(lab_ctx
     try:
         await store.redis.set(key, body, ex=CACHE_S)
     except Exception as exc:                              # Redis down: the answer is still sent, only not kept
-        log.debug("risk read-out not cached for %s: %s", sym, exc)
+        log.debug("risk read-out not cached for %s: %s", sym.replace("\r", "").replace("\n", ""), exc)
     return Response(content=body, media_type="application/json", headers=NO_STORE)
