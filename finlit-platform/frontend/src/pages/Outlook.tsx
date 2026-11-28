@@ -253,7 +253,7 @@ export function OutlookPage() {
 
   return (
     <div className="olv">
-      <PageHeader wrap plan="gold" className="ol-ph" title="Profit and revenue forecasting" art="chart" links={[{ to: `/stocks/${encodeURIComponent(sym)}`, label: "Company report" }, "/outlook", "/dcf"]}
+      <PageHeader wrap plan="gold" className="ph-compact" title="Profit and revenue forecasting" art="chart" links={[{ to: `/stocks/${encodeURIComponent(sym)}`, label: "Company report" }, "/outlook", "/dcf"]}
         description={<>{d?.name ? <><b>{d.name}</b> <span className="mono faint">{sym}</span> · </> : <><span className="mono">{sym}</span> · </>}Estimates from the company's own history and its sector.</>} />
       <div className="wrap ol">
         <OutlookPicker current={sym} layout="split" />
