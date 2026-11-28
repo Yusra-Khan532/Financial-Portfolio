@@ -7,7 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "../../lib/api";
 import { matchUnderlyings, type Underlyings } from "../../lib/options";
 import {
-  NOTE, bins, day, fallLine, fit, nearestIndex, num, ordinal, pct, pctU, rs, ticks, volWords, windowLine,
+  NOTE, bins, day, fallLine, fit, levelSpot, nearestIndex, num, ordinal, pct, pctU, rs, ticks, volWords, windowLine, xTicks,
   type Bin, type Drawdown, type Ratio, type Risk, type RiskFigures, type RiskWindow, type Tail,
 } from "../../lib/risk";
 import { useTip } from "./FlowTips";
@@ -40,7 +40,7 @@ type Row = [string, ReactNode];
 function Pop({ title, sub, value, rows, what }: { title: string; sub?: string; value?: ReactNode; rows: Row[]; what?: string }) {
   return (
     <>
-      <header className="oflow-pop-h"><div><b>{title}</b>{sub && <small>{sub}</small>}</div>{value != null && <div className="r"><b>{value}</b></div>}</header>
+      <header className="oflow-pop-h"><div><b>{title}</b>{sub && <small className="rsk-pop-sub">{sub}</small>}</div>{value != null && <div className="r"><b>{value}</b></div>}</header>
       <dl className="oflow-pop-t one">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       {what && <p className="muted rsk-pop-what">{what}</p>}
     </>
@@ -146,14 +146,6 @@ function Tiles({ r }: { r: Risk }) {
 
 // ------------------------------------------------------------------------------------------------------------------ charts
 
-function xTicks(d: string[], count: number): number[] {
-  if (d.length < 2) return [0];
-  const step = Math.max(1, Math.round((d.length - 1) / count));
-  const out: number[] = [];
-  for (let i = 0; i < d.length; i += step) out.push(i);
-  return out;
-}
-
 /** How far below its running closing high the stock was each day, with the deepest fall marked (high, low and back at the high). */
 export function UnderwaterChart({ r, w, h }: { r: Risk; w: number; h: number }) {
   const tip = useTip();
@@ -178,7 +170,7 @@ export function UnderwaterChart({ r, w, h }: { r: Risk; w: number; h: number }) 
     <svg className="rsk-svg" viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img"
       aria-label={`${r.symbol}: fall below the running closing high on ${n} days, deepest ${deep ? pctU(deep.depthPct) : "none"}`} onPointerLeave={() => { setHot(null); tip.hide(); }}>
       {ticks(lo, 0, 4).map((t) => <g key={t} className="rsk-grid"><line x1={L} x2={w - R} y1={y(t)} y2={y(t)} /><text x={L - 6} y={y(t) + 4} textAnchor="end">{tk(t)}</text></g>)}
-      {xTicks(d, w < 520 ? 3 : 6).map((i) => <text key={i} className="rsk-xt" x={x(i)} y={h - 6} textAnchor={i === 0 ? "start" : "middle"}>{mon(d[i])}</text>)}
+      {xTicks(d, w < 520 ? 3 : 6).map((i) => <text key={i} className="rsk-xt" x={x(i)} y={h - 6} textAnchor={x(i) < L + 16 ? "start" : x(i) > w - R - 20 ? "end" : "middle"}>{mon(d[i])}</text>)}
       {pk >= 0 && <rect className="rsk-span" x={x(pk)} y={T} width={Math.max(1, x(rc >= 0 ? rc : n - 1) - x(pk))} height={h - T - B} />}
       {yr > 0 && <g className="rsk-yr"><line x1={x(yr)} x2={x(yr)} y1={T} y2={h - B} /><text x={x(yr) + 4} y={T - 8}>1 year</text></g>}
       <path className="rsk-under" d={area} />
@@ -211,9 +203,11 @@ export function RollingChart({ r, w, h }: { r: Risk; w: number; h: number }) {
     <svg className="rsk-svg" viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img"
       aria-label={`${r.symbol}: 20-session volatility on ${n} days against the 1-year level of ${pctU(level)}`} onPointerLeave={() => { setHot(null); tip.hide(); }}>
       {ticks(0, hi, 4).map((t) => <g key={t} className="rsk-grid"><line x1={L} x2={w - R} y1={y(t)} y2={y(t)} /><text x={L - 6} y={y(t) + 4} textAnchor="end">{tk(t)}</text></g>)}
-      {xTicks(d, w < 520 ? 3 : 6).map((i) => <text key={i} className="rsk-xt" x={x(i)} y={h - 6} textAnchor={i === 0 ? "start" : "middle"}>{mon(d[i])}</text>)}
-      {level != null && <g className="rsk-level"><line x1={L} x2={w - R} y1={y(level)} y2={y(level)} /><text x={w - R} y={y(level) - 6} textAnchor="end">1-year level {pctU(level)}</text></g>}
+      {xTicks(d, w < 520 ? 3 : 6).map((i) => <text key={i} className="rsk-xt" x={x(i)} y={h - 6} textAnchor={x(i) < L + 16 ? "start" : x(i) > w - R - 20 ? "end" : "middle"}>{mon(d[i])}</text>)}
+      {level != null && <g className="rsk-level"><line x1={L} x2={w - R} y1={y(level)} y2={y(level)} /></g>}
       <path className="rsk-roll" d={path} />
+      {level != null && (() => { const lbl = `1-year level ${pctU(level)}`, at = levelSpot(v.flatMap((q, i) => (q == null ? [] : [[x(i), y(q)] as const])), y(level), L, w - R, lbl.length * 7.2);
+        return <g className="rsk-level"><text x={at.x} y={at.y} textAnchor="end">{lbl}</text></g>; })()}   {/* after the line, so its halo keeps it readable where the line must cross */}
       {hot != null && v[hot] != null && <g className="rsk-hot"><line x1={x(hot)} x2={x(hot)} y1={T} y2={h - B} /><circle cx={x(hot)} cy={y(v[hot]!)} r={4} /></g>}
       <rect className="rsk-hit" x={L} y={T} width={w - L - R} height={h - T - B} onPointerMove={show} />
     </svg>

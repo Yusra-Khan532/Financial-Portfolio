@@ -5,16 +5,17 @@
 // and no advice words anywhere.
 import { readFileSync } from "node:fs";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TipLayer } from "./FlowTips";
 import { RiskReadout } from "./RiskReadout";
-import { NOTE, bins, fallLine, fit, ordinal, windowLine, type Fall, type Risk, type RiskFigures, type RiskWindow } from "../../lib/risk";
+import { NOTE, bins, fallLine, fit, levelSpot, ordinal, windowLine, xTicks, type Fall, type Risk, type RiskFigures, type RiskWindow } from "../../lib/risk";
 
 const auth = { ready: true, user: { id: "u1", email: "m@example.com", role: "investor" } as unknown, features: ["trading_lab"] as string[] };
 vi.mock("../../lib/auth", () => ({ useAuth: () => auth }));
-import { OrderFlowPage } from "../../pages/OrderFlow";
+import { FLOW_TABS, OrderFlowPage } from "../../pages/OrderFlow";
+import { settle } from "../../testing/settle";
 
 const W = (label: string, returns: number, wanted: number, from = "2025-12-09", to = "2026-11-26"): RiskWindow =>
   ({ label, from, to, returns, wanted, full: returns >= wanted, short: wanted > 20 ? returns < 200 : returns < 20 });
@@ -75,7 +76,6 @@ beforeEach(() => { urls.length = 0; vi.stubGlobal("fetch", vi.fn(async (url: str
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 const qc = () => new QueryClient({ defaultOptions: { queries: { retry: false } } });
 const wrap = () => render(<QueryClientProvider client={qc()}><MemoryRouter><TipLayer><RiskReadout /></TipLayer></MemoryRouter></QueryClientProvider>);
-const settle = async () => { for (let i = 0; i < 5; i++) await act(async () => { await new Promise((r) => setTimeout(r, 20)); }); };
 const point = (el: Element) => { const e = new MouseEvent("pointermove", { bubbles: true, clientX: 10, clientY: 10 }); Object.defineProperty(e, "pointerType", { value: "mouse" }); fireEvent(el, e); };
 const pop = () => screen.getByRole("tooltip");
 
@@ -97,6 +97,22 @@ describe("Risk read-out, the words", () => {
     expect(fit(x, x.map((v) => 2 * v))!.b).toBeCloseTo(2);
     expect([1, 2, 3, 4, 11, 12, 13, 21, 22, 113].map(ordinal)).toEqual(["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd", "113th"]);
     expect(fit(x, x.map((v) => 0.5 * v + 0.1))).toMatchObject({ b: expect.closeTo(0.5), a: expect.closeTo(0.1) });
+  });
+  it("puts date ticks on month starts evenly spaced in time, and the level label where the line crosses it least", () => {
+    const d: string[] = [];
+    for (let t = Date.UTC(2025, 10, 19); d.length < 260; t += 86400000) { const x = new Date(t); if (x.getUTCDay() % 6) d.push(x.toISOString().slice(0, 10)); }
+    const at = xTicks(d, 6).map((i) => d[i].slice(0, 7));
+    expect(at).toEqual(["2026-01", "2026-03", "2026-05", "2026-07", "2026-09", "2026-11"]);          // every second month, from January
+    expect(xTicks(d, 3).map((i) => d[i].slice(0, 7))).toEqual(["2026-01", "2026-07"]);
+    for (const i of xTicks(d, 6)) expect(d[i - 1].slice(0, 7)).not.toBe(d[i].slice(0, 7));             // the first session of its month
+    const line = Array.from({ length: 100 }, (_, i) => [10 + i * 5, 90] as const);                        // the line just above the level all along
+    expect(levelSpot(line, 100, 10, 510, 120)).toEqual({ x: 510, y: 116, anchor: "end" });              // so the label goes below it
+    const zig = Array.from({ length: 100 }, (_, i) => [10 + i * 5, i < 50 ? 200 : i % 2 ? 90 : 112] as const);   // right half above and below, left clear
+    const z = levelSpot(zig, 100, 10, 510, 120);
+    expect(z.x).toBeLessThan(260); expect(z.x - 120).toBeGreaterThanOrEqual(14);                          // so the label moves left, inside the plot
+    const jump = [[380, 130] as const, [500, 30] as const];                                               // one step from below to far above, through the label
+    expect(levelSpot(jump, 100, 10, 510, 120)).not.toEqual({ x: 510, y: 94, anchor: "end" });
+    expect(levelSpot([], 100, 10, 510, 120)).toEqual({ x: 510, y: 94, anchor: "end" });                // nothing in the way: right, above
   });
 });
 
@@ -189,7 +205,8 @@ describe("Order Flow, the Risk read-out tab", () => {
     render(<QueryClientProvider client={qc()}><MemoryRouter initialEntries={["/lab/flow?view=risk"]}><OrderFlowPage /></MemoryRouter></QueryClientProvider>);
     await settle();
     const tabs = within(screen.getByRole("navigation", { name: "Order Flow views" })).getAllByRole("link").map((a) => a.textContent);
-    expect(tabs).toEqual(["Market depth", "Flow board", "Money Flow", "Option Pulse", "Stock zones", "Risk read-out"]);
+    expect(tabs).toEqual(FLOW_TABS.filter((t) => t.ready).map((t) => t.name));   // every ready view, in order (other tabs come and go)
+    expect(tabs.indexOf("Risk read-out")).toBe(tabs.indexOf("Stock zones") + 1);
     expect(screen.getByRole("link", { name: "Risk read-out" }).getAttribute("aria-current")).toBe("page");
     expect(screen.getByRole("link", { name: "Risk read-out" }).getAttribute("href")).toBe("/lab/flow?view=risk");
     expect(screen.getByRole("heading", { name: "Risk read-out" })).toBeTruthy();

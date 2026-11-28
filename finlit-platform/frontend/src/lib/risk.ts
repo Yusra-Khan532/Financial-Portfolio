@@ -108,3 +108,33 @@ export function volWords(r: number | null | undefined): string {
   if (r < 0.95) return `Recent swings were ${r.toFixed(2)}× the 1-year level: narrower than the year's.`;
   return `Recent swings were about the same as the 1-year level (${r.toFixed(2)}×).`;
 }
+
+/** Date ticks on the first session of a month, every 1, 2, 3, 6 or 12 months (from January), so the labels are evenly spaced in time. */
+export function xTicks(d: string[], count: number): number[] {
+  if (d.length < 2) return [0];
+  const starts: number[] = [];
+  for (let i = 1; i < d.length; i++) if (d[i].slice(0, 7) !== d[i - 1].slice(0, 7)) starts.push(i);
+  for (const every of [1, 2, 3, 6, 12]) {
+    const out = starts.filter((i) => (Number(d[i].slice(5, 7)) - 1) % every === 0);
+    if (out.length <= count) return out.length ? out : [0];
+  }
+  return [0];
+}
+
+/** Where the "1-year level" label sits: above or below the level line, at the place along it that the plotted line (as drawn, day to day)
+ *  crosses least; the right end first, then further left in steps of an eighth of the width. */
+export function levelSpot(pts: (readonly [number, number])[], ly: number, x0: number, x1: number, width: number): { x: number; y: number; anchor: "end" } {
+  const step = Math.max(1, (x1 - x0) / 8), spots: { x: number; y: number; anchor: "end" }[] = [];
+  for (let x = x1; x - width >= x0 + 4 || x === x1; x -= step) for (const y of [ly - 6, ly + 16]) spots.push({ x, y, anchor: "end" });
+  const hits = spots.map((s) => {
+    const a = s.x - width, b = s.x;
+    const inBox = (px: number, py: number) => px >= a - 4 && px <= b + 4 && py >= s.y - 14 && py <= s.y + 4;
+    let n = 0;   // the line between two days counts too (a jump from one day to the next crosses the label), so each step is walked in 8 parts
+    for (let i = 0; i < pts.length; i++) {
+      const [px, py] = pts[i], [qx, qy] = pts[i + 1] ?? pts[i];
+      for (let k = 0; k < 8; k++) if (inBox(px + ((qx - px) * k) / 8, py + ((qy - py) * k) / 8)) { n++; break; }
+    }
+    return n;
+  });
+  return spots[hits.indexOf(Math.min(...hits))];
+}
