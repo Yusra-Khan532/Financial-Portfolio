@@ -21,6 +21,7 @@ import { ApiError } from "../lib/api";
 import { dayLabel, fileUrl, filedDay, shortDay, summaryBlocks, timeText, useCalls, writeSummary,
   type Call, type CallList, type Has, type Scope, type Sort, type Summary, type Tab } from "../lib/concalls";
 import { downloadSummaryPdf } from "../lib/summaryPdf";
+import { PAGE_REF, pageItems } from "../lib/pageRefs";
 import { Chips, Dd, Ico, OptList, Sw, type Opt } from "../discovery/Toolbar";
 import "../styles/concall.css";
 import "../discovery/discover.css";
@@ -119,9 +120,10 @@ function SummaryPanel({ c }: { c: Call }) {
     </div>);
 }
 
-/** Task #432: a point's page reference, "(p. 5)" or "(pp. 5, 7)", as a small chip (the text is already escaped). */
-function pageRefs(html: string) {
-  return html.replace(/\((pp?\.\s*[\d,\s\-–and]+)\)/g, '<span class="ccm-pg">$1</span>');
+/** Task #432: a point's page reference as small chips, one per page (the text is already escaped): "(p. 5)", "(pp. 5, 7)" and, since the rework of
+ *  29 Nov 2026, "(p. 5, p. 10)" and "(p. 10 and p. 47)" too (the founder saw those as plain text). */
+export function pageRefs(html: string) {
+  return html.replace(PAGE_REF, (_m, inner: string) => pageItems(inner).map((t) => `<span class="ccm-pg">${t}</span>`).join(""));
 }
 
 /** **word** -> <b>word</b>, the rest escaped. */

@@ -4,6 +4,7 @@
 // references, and on every page the disclaimer and "page n of m". The standard fonts cannot draw the rupee sign, so "₹" is written "Rs" (as the
 // exchanges' own filings often do); other characters outside the fonts' set are written as their nearest plain form.
 import { summaryBlocks } from "./concalls";
+import { PAGE_REF } from "./pageRefs";
 
 export type PdfSummary = {
   text: string; company: string; symbol: string; kind: string; quarter?: string | null; callDate?: string | null;
@@ -74,8 +75,8 @@ export function wrap(s: string, max: number, size: number, bold = false): string
 }
 
 const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
-/** **bold** marks dropped; a page reference "(p. 13)" held together on one line (\x01 is a space that never breaks). */
-const plain = (s: string) => s.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*\*/g, "").replace(/\((pp?\.)\s+/g, "($1\x01").replace(/,\s+(?=\d[\d,\s\-–and]*\))/g, ",\x01");
+/** **bold** marks dropped; a whole page reference, "(p. 13)" or "(p. 5, p. 10)", held together on one line (\x01 is a space that never breaks). */
+const plain = (s: string) => s.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*\*/g, "").replace(PAGE_REF, (m) => m.replace(/\s+/g, "\x01"));
 
 /** Width and height of a JPEG, read from its frame header; null when the bytes are not a JPEG. */
 export function jpegSize(b: Uint8Array): { width: number; height: number } | null {
