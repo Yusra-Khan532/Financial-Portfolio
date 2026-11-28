@@ -36,7 +36,7 @@ vi.mock("../lib/ui", () => ({ useUI: () => ({ toast: vi.fn(), plan: "gold", upgr
 vi.mock("../lib/title", () => ({ useDocTitle: () => undefined }));
 import { SectorPulsePage } from "./SectorPulse";
 
-const SHARES = [{ id: "1", symbol: "FINA", qty: 10, price: 1 }, { id: "2", symbol: "FINB", qty: 4, price: 1 }, { id: "3", symbol: "PWRA", qty: 5, price: 1 }, { id: "4", symbol: "BNKA", qty: 2, price: 1 }];
+const SHARES = [{ id: "1", symbol: "FINA", qty: 10, price: 1, owned: true }, { id: "2", symbol: "FINB", qty: 4, price: 1, owned: true }, { id: "3", symbol: "PWRA", qty: 5, price: 1, owned: true }, { id: "4", symbol: "BNKA", qty: 2, price: 1, owned: true }];
 beforeEach(() => { localStorage.clear(); sessionStorage.clear(); vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} }); st.holdings = SHARES; st.prefs = { sectorAlerts: [], viewsSeen: [] }; st.set.mockClear(); });
 afterEach(cleanup);
 const at = () => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={["/sectors?show=industries"]}><SectorPulsePage /></MemoryRouter></QueryClientProvider>);
@@ -126,5 +126,24 @@ describe("task #448 part 2: the short Your industries view", () => {
     expect(within(sec).getByRole("button", { name: "Back to the short view ▴" })).toBeTruthy();
     // the end of the quick check
     expect(screen.getByRole("button", { name: "Go deeper: 3 All groups →" })).toBeTruthy();
+  });
+  // task #449, the Gold check of 29 Nov 2026 (the same cause as on Sector Rotation): a name added without a quantity is kept as 1 share, not owned; it is
+  // never valued as 1 share. With no quantity at all, Value is off with its reason; with some, the lead says "the value counted" and how many it counts.
+  it("names without a quantity: Value is off with its reason; with some quantities, it counts those and says so", async () => {
+    st.holdings = SHARES.map(({ owned: _o, qty: _q, ...h }) => ({ ...h, qty: 1 }));
+    let sec = await open();
+    let cb = within(sec).getByRole("group", { name: "Count by" });
+    expect(within(cb).getByRole("button", { name: "Value" }).hasAttribute("disabled")).toBe(true);
+    expect(within(cb).getByRole("button", { name: "Number of shares" }).getAttribute("aria-pressed")).toBe("true");
+    await waitFor(() => expect(sec.textContent).toContain("None of your 4 shares has a quantity yet: add quantities in My portfolio to count by value. Until then each share counts once."));
+    expect(sec.textContent).toContain("2 of your 3 industries are bouncing back after a crash.");
+    expect(sec.textContent).not.toMatch(/portfolio value|of your portfolio/);
+    cleanup();
+    st.holdings = SHARES.map((h) => (h.symbol === "BNKA" ? { ...h, owned: undefined, qty: 1 } : h));
+    sec = await open();
+    cb = within(sec).getByRole("group", { name: "Count by" });
+    expect(within(cb).getByRole("button", { name: "Value" }).getAttribute("aria-pressed")).toBe("true");
+    await waitFor(() => expect(sec.textContent).toContain("100% of the value counted is in industries bouncing back after a crash."));
+    expect(sec.textContent).toContain("Value counts 3 of your 4 shares, the ones with a quantity and a last close. The other 1 has no quantity yet (BNKA), so it is left out.");
   });
 });

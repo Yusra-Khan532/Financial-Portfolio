@@ -23,6 +23,8 @@ export const pct = (p: number): string => (p < 10 ? `${p.toFixed(1)}%` : `${Math
 
 /** A share's value: quantity × last close (0 when there is no price). */
 export const valueOf = (h: HeldShare): number => (h.price != null && h.qty > 0 ? h.qty * h.price : 0);
+/** Every share has a value (a quantity and a last close): only then do the value figures cover "your portfolio" (the Gold check of 29 Nov 2026). */
+export const allValued = (held: HeldShare[]): boolean => held.every((x) => valueOf(x) > 0);
 
 /** The state at the latest weekly close and at the one before, from the history. */
 export function weeklyStates(h: SectorHistory | undefined, slug: string): (StateKey | null)[] {
@@ -82,7 +84,8 @@ export function yourGroups(rows: GroupRow[], held: HeldShare[], h: SectorHistory
 }
 
 /** "For you this week" (02 §1.2): the sentence, the value line, and the groups that changed, largest value first. `noun`: sector / industry. */
-export function forYou(groups: YourGroup[], held: HeldShare[], noun: "sector" | "industry") {
+/** `whole` false when some shares have no quantity or last close (the Gold check of 29 Nov 2026): the value line then says it covers the value counted. */
+export function forYou(groups: YourGroup[], held: HeldShare[], noun: "sector" | "industry", whole = true) {
   const ns = noun === "industry" ? "industries" : "sectors", n = groups.length;
   const changed = groups.filter((g) => g.was != null && g.was !== g.key).sort((a, b) => b.value - a.value);
   const head = changed.length
@@ -100,13 +103,13 @@ export function forYou(groups: YourGroup[], held: HeldShare[], noun: "sector" | 
   if (top && total > 0) {
     state = top[0];
     const p = Math.round((top[1] / total) * 100), w = Math.round(((before.get(top[0]) ?? 0) / total) * 100);
-    value = `${p}% of your portfolio is in ${groupPhrase(top[0], ns)}, against ${w}% a week ago.`;
+    value = `${p}% of ${whole ? "your portfolio" : "the value counted"} is in ${groupPhrase(top[0], ns)}, against ${w}% a week ago.`;
   }
   return { head, value, state, changed, total };
 }
 
 /** The Your-sectors lead (02 §2): by value or by number of sectors. */
-export function yourLead(groups: YourGroup[], held: HeldShare[], by: "value" | "count", noun: "sector" | "industry"): { b: string; rest: string } | null {
+export function yourLead(groups: YourGroup[], held: HeldShare[], by: "value" | "count", noun: "sector" | "industry", whole = true): { b: string; rest: string } | null {
   const ns = noun === "industry" ? "industries" : "sectors";
   if (!groups.length) return null;
   const order: StateKey[] = [];
@@ -127,7 +130,7 @@ export function yourLead(groups: YourGroup[], held: HeldShare[], by: "value" | "
   const list = keys.map((k, i) => [k, p[i]] as const).sort((a, b) => b[1] - a[1]);
   const [k0, p0] = list[0];
   const tail = [...list.slice(1).filter(([, x]) => x > 0).map(([k, x]) => `${pct(x)} ${stateWords(k)}`), ...(p[p.length - 1] > 0 ? [`${pct(p[p.length - 1])} with no NSE ${noun}`] : [])];
-  return { b: `${pct(p0)} of your portfolio value is in ${groupPhrase(k0, ns)}.`, rest: tail.length ? ` The rest: ${join(tail)}.` : "" };
+  return { b: `${pct(p0)} of ${whole ? "your portfolio value" : "the value counted"} is in ${groupPhrase(k0, ns)}.`, rest: tail.length ? ` The rest: ${join(tail)}.` : "" };
 }
 /** "A, B and C". */
 export const join = (xs: string[]): string => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);

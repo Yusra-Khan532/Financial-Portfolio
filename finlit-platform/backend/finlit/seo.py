@@ -140,6 +140,8 @@ REDIRECTS: Dict[str, str] = {
     # task #317 (developer file 23, 22 Nov 2026): two pages taken off the site
     "commodities": "/macro",                 # Commodity prices -> India economy (free; it still shows crude and the rupee)
     "premium/fundamentals": "/research",     # Company financials -> the Company report (its Financials section carries a company's financials)
+    # task #449 Gold check (29 Nov 2026): the stock page's "Open Sector Rotation" link (task #390, PR #963) pointed here; the page is /sectors/rotation
+    "sector-rotation": "/sectors/rotation",
 }
 
 

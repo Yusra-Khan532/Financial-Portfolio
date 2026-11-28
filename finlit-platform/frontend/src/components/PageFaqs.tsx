@@ -4,6 +4,15 @@ import { reportFaqFor } from "../content/reportFaqPlan";
 import { Link, useLocation } from "react-router";
 import type { PageFaq } from "../content/pageFaqs";
 import { faqForPath } from "../lib/pageFaqs";
+import { faqPoints } from "../lib/faqPoints";
+
+/** One answer as points (task #445): its own sentences as a bulleted list across the full width of the box; an answer of one sentence stays one line.
+ *  Every Questions box on the site shows its answers through this. */
+export function FaqAnswer({ text }: { text: string }) {
+  const pts = faqPoints(text);
+  // a space between the points keeps the answer's text exactly as written when it is copied or read out as one (the list ignores it in its layout)
+  return pts.length > 1 ? <ul className="pfq-pts">{pts.flatMap((p, i) => [i ? " " : null, <li key={i}>{p}</li>])}</ul> : <p className="pfq-p1">{pts[0] ?? text}</p>;
+}
 
 /** Stable deep-link id of one question: #faq-<set id>-<number>. */
 export const faqAnchor = (setId: string, i: number) => `faq-${setId}-${i + 1}`;
@@ -50,7 +59,7 @@ export function FaqAccordion({ faq, openFirst = false, level = 3, only, force = 
               <span>{it.q}</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
             </button></H>
-            <div id={pid} role="region" aria-labelledby={bid} className="pfq-a"><div><p>{it.a}</p></div></div>
+            <div id={pid} role="region" aria-labelledby={bid} className="pfq-a"><div><FaqAnswer text={it.a} /></div></div>
           </div>
         );
       })}

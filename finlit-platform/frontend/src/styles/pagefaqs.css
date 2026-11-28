@@ -24,7 +24,10 @@ main:has(.shell.is-collapsed) > .pfq { padding-left: 96px; }
 .pfq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
 .pfq-a > div { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s .25s; }
 .pfq-i.on .pfq-a { grid-template-rows: 1fr; } .pfq-i.on .pfq-a > div { visibility: visible; transition-delay: 0s; }
-.pfq-a p { margin: 0; padding: 0 4px 18px; font: 400 var(--fs-16)/1.7 var(--sans); color: var(--muted); max-width: 72ch; }
+/* Task #445: an answer is its sentences as points across the box's full width (no 72ch cap leaving the right half empty); one sentence stays one line. */
+.pfq-a p { margin: 0; padding: 0 4px 18px; font: 400 var(--fs-16)/1.6 var(--sans); color: var(--muted); }
+.pfq-pts { margin: 0; padding: 0 4px 18px 26px; display: grid; gap: 6px; list-style: disc; font: 400 var(--fs-16)/1.6 var(--sans); color: var(--muted); }
+.pfq-pts li { padding-left: 2px; } .pfq-pts li::marker { color: var(--gold); }
 .pfq-f { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; font: 400 var(--fs-13) var(--sans); color: var(--faint); }
 .pfq-f a { color: var(--gold); font-weight: 600; text-decoration: none; } .pfq-f a:hover { text-decoration: underline; }
 .pfq-bulk { display: flex; justify-content: flex-end; padding: 6px 0 0; }
@@ -45,12 +48,16 @@ main:has(.shell.is-collapsed) > .pfq { padding-left: 96px; }
 .pfq-pgh h3 { margin: 0; font: var(--ui-fw-semibold) var(--ui-fs-h3)/var(--lh-16) var(--font-sans); } .pfq-pgh h3 a { color: var(--text); text-decoration: none; } .pfq-pgh h3 a:hover { color: var(--gold); }
 @media (max-width: 860px) { main:has(.shell) > .pfq { padding-left: 0 !important; } }
 @media (max-width: 760px) { .pfq-in { width: calc(100% - 28px); } }   /* the phone gutter of .wrap */
+/* Task #445: on a phone every page folds its questions into one card (PageFaqs); the box inside it drops its own frame and gutter, as the portfolio pages'
+   page bottom already does (portfolio/shared/shared.css), so the answers use the card's width instead of a second inset box. */
+@media (max-width: 860px) { .pfq-fold.pfq-card .pfq-in { width: auto; margin: 4px 0 0; padding: 0 0 16px; border: 0; border-radius: 0; background: none; box-shadow: none; } }
 @media (max-width: 720px) {
   .pfq { margin-top: 28px; margin-bottom: 24px; }
   .pfq-in { padding: 20px 16px 16px; border-radius: var(--r-card); }
   .pfq-h { flex-direction: column; gap: 8px; }
   .pfq-h h2 small { display: block; margin: 2px 0 0; }
   .pfq-q { padding: 14px 2px; min-height: 48px; }
+  .pfq-pts { padding-left: 20px; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .pfq-a, .pfq-a > div, .pfq-q svg { transition: none !important; } }
 @media print {

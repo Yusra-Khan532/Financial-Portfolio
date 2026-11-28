@@ -154,6 +154,19 @@ describe("Concall Monitor", () => {
     expect(within(card("Acme Ltd")).queryByRole("button", { name: "Try again" })).toBeNull();
   });
 
+  it("task #432 rework: references with a 'p.' for each page, the founder's '(p. 5, p. 10)' and '(p. 10, p. 47)', are chips too, never plain text", async () => {
+    st.user = { id: "u" }; st.plan = "gold";
+    st.text = "## What the quarter looked like\n- PAT was a record ₹29,550 crore, up 33.8% YoY, on a recurring basis (p. 5, p. 10).\n" +
+      "- Oil to Chemicals EBITDA rose 67.9% to ₹25,203 crore (p. 10, p. 47). Retail EBITDA fell 10.2% (p. 24).\n- Jio grew (p. 30 and p. 31)\n- Margins (pp. 40-42)";
+    open();
+    await screen.findByText("Acme Ltd");
+    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI Summary" }));
+    await waitFor(() => expect(card("Acme Ltd").textContent).toContain("What the quarter looked like"));
+    const a = card("Acme Ltd");
+    expect([...a.querySelectorAll(".ccm-pg")].map((x) => x.textContent)).toEqual(["p. 5", "p. 10", "p. 10", "p. 47", "p. 24", "p. 30", "p. 31", "pp. 40–42"]);
+    expect(a.querySelector(".ccm-sum")!.textContent).not.toMatch(/\(p\.|\(pp\./);   // no reference left as plain text in brackets
+  });
+
   it("task #432: headings and subheadings the AI chose, page references as chips, and a Download AI Summary button right under the summary", async () => {
     st.user = { id: "u" }; st.plan = "gold";
     st.text = "## Revenue and margins\n- Revenue rose 12% to 115.79 crore against 103.4 crore a year earlier (p. 5)\n## Orders and capacity\n### Orders\n- Order book of 1,234 crore (pp. 6, 7)\n### Capacity\n- New plant adds 20% (p. 9)";
@@ -164,7 +177,7 @@ describe("Concall Monitor", () => {
     const a = card("Acme Ltd");
     expect([...a.querySelectorAll(".ccm-sum h4")].map((h) => h.textContent)).toEqual(["Revenue and margins", "Orders and capacity"]);
     expect([...a.querySelectorAll(".ccm-sum h5")].map((h) => h.textContent)).toEqual(["Orders", "Capacity"]);
-    expect([...a.querySelectorAll(".ccm-pg")].map((x) => x.textContent)).toEqual(["p. 5", "pp. 6, 7", "p. 9"]);
+    expect([...a.querySelectorAll(".ccm-pg")].map((x) => x.textContent)).toEqual(["p. 5", "p. 6", "p. 7", "p. 9"]);   // rework: one chip per page
     const btn = within(a).getByRole("button", { name: /Download AI Summary/ });
     const lastPoint = [...a.querySelectorAll(".ccm-li")].pop()!;
     expect(lastPoint.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();       // below the summary

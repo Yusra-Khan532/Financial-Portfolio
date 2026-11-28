@@ -26,6 +26,7 @@ const ZOOM = [
   "components/lab/RsiHeatmap.tsx",    // Trading Lab > Order Flow > RSI heatmap: the band counts and the sector heatmap
   "components/lab/RiskReadout.tsx",   // Trading Lab > Order Flow > Risk read-out: underwater, rolling volatility, return histogram, beta scatter
   "components/lab/StockRadar.tsx",    // Trading Lab > Order Flow > Stock radar: one stock's five facts as a radar (with up to two compared) and the small radars
+  "components/lab/TimeMachine.tsx",   // Trading Lab > Order Flow > Time Machine: the fan of replays, the price at the flat-by time, every past session
   "components/lab/TradingJournal.tsx", // Trading Lab > Order Flow > Trading journal: the cumulative P&L curve and the daily P&L calendar
   "components/lab/MarketMood.tsx",    // Trading Lab > Order Flow > Market mood: the 30-day tone chart
   "components/lab/OIFlow.tsx",   // Trading Lab > Option Pulse > OI Flow: OI change by strike and the strike-by-time heat map

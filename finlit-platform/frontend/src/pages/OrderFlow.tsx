@@ -24,6 +24,7 @@ import { StrategyBacktest } from "../components/lab/StrategyBacktest";
 import { RsiHeatmap } from "../components/lab/RsiHeatmap";
 import { RiskReadout } from "../components/lab/RiskReadout";
 import { StockRadar } from "../components/lab/StockRadar";
+import { TimeMachine } from "../components/lab/TimeMachine";
 import { TradingJournal } from "../components/lab/TradingJournal";
 import { MarketMood } from "../components/lab/MarketMood";
 import { SetupScanner } from "../components/lab/SetupScanner";
@@ -45,6 +46,7 @@ export const FLOW_TABS = [
   { id: "rsi", name: "RSI heatmap", ready: true },
   { id: "risk", name: "Risk read-out", ready: true },
   { id: "radar", name: "Stock radar", ready: true },
+  { id: "timemachine", name: "Time Machine", ready: true },
   { id: "journal", name: "Trading journal", ready: true },
 ];
 
@@ -658,6 +660,7 @@ function Flow({ view }: { view: string }) {
   if (view === "scanner") return <TipLayer><SetupScanner /></TipLayer>;        // its own data (the evening scan of every NSE stock's latest daily bar)
   if (view === "rsi") return <TipLayer><RsiHeatmap /></TipLayer>;         // its own data (the RSI grid of lab-rsi)
   if (view === "risk") return <TipLayer><RiskReadout /></TipLayer>;       // its own data (stored daily closes of one stock and the Nifty 50)
+  if (view === "timemachine") return <TipLayer><TimeMachine /></TipLayer>;   // its own data (the member's plan replayed on candles_5m)
   if (view === "journal") return <TipLayer><TradingJournal /></TipLayer>; // the member's own trades
   if (view === "mood") return <TipLayer><MarketMood /></TipLayer>;        // its own data (scored news and headlines)
   return <FlowSnapshotView view={view} />;

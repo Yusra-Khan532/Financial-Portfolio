@@ -19,6 +19,7 @@ import { Info } from "../components/Info";
 import { CoLogo } from "../components/CoLogo";
 import { QUICK_PICKS, pushRvRecent, readRvRecent, type Recent } from "../lib/rvPick";
 import { codeText } from "../lib/companyLabel";
+import { activeSection } from "../lib/scrollSpy";
 
 type Company = { symbol: string; name: string | null; sector: string | null; price: number | null; priceAsOf: string | null; marketCap: number | null; shares: { diluted: number | null; implied: number | null }; netDebt: { value: number | null; period: string | null } };
 const MODES: { id: SolveMode; label: string; field: keyof RvInputs }[] = [
@@ -135,15 +136,16 @@ export function SectionNav({ company, solved, why }: { company: boolean; solved:
   const ok = (n: NavItem) => (n.need === "company" ? company : solved);
   const off = (n: NavItem) => (ok(n) ? null : n.need === "company" || !company ? "Choose a company first." : why);
   const offset = () => NAV_TOP + (bar.current?.offsetHeight ?? 56) + 12;
-  // the marked section: the last one whose top has passed under the bar (the last one when the page is scrolled to the end)
+  // the marked section: the one in view under the bar (lib/scrollSpy; the last one when the page is scrolled to the end)
   useEffect(() => {
     let raf = 0;
     const spy = () => { raf = 0; if (Date.now() < lock.current) return;
       const live = NAV.filter(ok).map((n) => ({ n, el: document.querySelector<HTMLElement>(".rv " + n.sel) })).filter((x) => x.el);
       if (!live.length) { setOn(null); return; }
       const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      let cur: string | null = null;
-      for (const x of live) if (x.el!.getBoundingClientRect().top <= offset() + 8) cur = x.n.id;
+      // task #398 re-check (29 Nov): mark the section the reader is looking at, i.e. the last one whose top has passed a reading line a little below the
+      // bar (lib/scrollSpy), not the last one whose top reached the bar itself (that lagged one section behind)
+      let cur = activeSection(live.map((x) => ({ id: x.n.id, top: x.el!.getBoundingClientRect().top })), offset(), window.innerHeight);
       // task #398: Assumptions and Required Growth sit side by side with the same top; the one the reader chose stays marked while its top is still at the bar
       const ch = chosen.current ? live.find((x) => x.n.id === chosen.current) : undefined;
       if (ch) { const t = ch.el!.getBoundingClientRect().top; if (Math.abs(t - offset()) <= 40) cur = ch.n.id; else chosen.current = null; }

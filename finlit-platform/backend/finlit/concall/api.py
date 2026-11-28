@@ -294,6 +294,10 @@ PROMPT = ("You are reading the {what} of {name} ({symbol}), filed with the excha
           "nothing that is not in the document, and no figure the document does not state; no repetition, no generic lines; name who said a thing "
           "when the page names the speaker. Between 350 and 900 words.")
 SUMMARY_TOKENS = 2600   # task #432: 4-8 headings of points (was 900 tokens for a 220-word summary)
+# Task #432 rework: added to the instructions for the one retry after an answer was cut off by its length (kept at 2,600 tokens: a summary that fits
+# is asked for instead of a bigger allowance, so the cost of a summary does not rise; the retry costs one more call only when a cut happens).
+SHORTER = ("\nYour previous answer was too long and was cut off. Write a shorter summary that fits: 4 or 5 headings, 2 to 4 points under each, "
+           "at most 600 words, every point finished and ending with its page reference.")
 
 
 def is_sectioned(text: str) -> bool:
@@ -315,19 +319,35 @@ async def _write_summary(request: Request, row: Dict[str, Any], pages: List[str]
         sent[i] = t
         used += len(t)
     what = "earnings-call transcript" if row["kind"] == "transcript" else "investor presentation"
-    msg = await client_for(st.anthropic_api_key).messages.create(
-        model=st.ask_model, max_tokens=SUMMARY_TOKENS,
-        system=PROMPT.format(what=what, name=name, symbol=row["symbol"], filed=row["filed"].strftime("%d %b %Y")),
-        messages=[{"role": "user", "content": "\n\n".join(body)}])
-    return clean_summary("".join(getattr(b, "text", "") for b in msg.content), sent)
+    system = PROMPT.format(what=what, name=name, symbol=row["symbol"], filed=row["filed"].strftime("%d %b %Y"))
+
+    async def ask(extra: str = "") -> tuple:
+        msg = await client_for(st.anthropic_api_key).messages.create(
+            model=st.ask_model, max_tokens=SUMMARY_TOKENS, system=system + extra,
+            messages=[{"role": "user", "content": "\n\n".join(body)}])
+        checked = clean_summary("".join(getattr(b, "text", "") for b in msg.content), sent)
+        text = trim_cut(checked)
+        # task #432 rework: an answer stopped by its length ends mid-point ("... costs and SA"); that point is dropped, never stored or shown
+        return text, getattr(msg, "stop_reason", None) == "max_tokens" or text != checked
+
+    text, cut = await ask()
+    if cut:   # the headings after the cut were never written: ask once more for a shorter summary that fits (one extra call, only when this happens)
+        again, cut2 = await ask(SHORTER)
+        if again and (not cut2 or not text):
+            text = again
+    return text
 
 
-PAGE_REF = re.compile(r"\(pp?\.\s*([\d,\s\-–and]+)\)")
+# Task #432 rework (29 Nov 2026): a reference may repeat "p." for each page, "(p. 5, p. 10)" or "(p. 10 and p. 47)"; the old pattern allowed one
+# "p." only, so such a point was treated as having no reference (its figures went unchecked) and the page showed it as plain text. The website's
+# chips and PDF (frontend/src/lib/pageRefs.ts) read the same forms.
+_PITEM = r"(?:pp?\.\s*)?\d+(?:\s*[-–]\s*\d+)?"
+PAGE_REF = re.compile(r"\((pp?\.\s*\d+(?:\s*[-–]\s*\d+)?(?:\s*(?:,|and|&)\s*" + _PITEM + r")*)\)")
 FIGURE = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
 
 def _refs(line: str) -> List[int]:
-    """The pages a point cites: "(p. 5)", "(pp. 5, 7)", "(pp. 5-7)" -> [5], [5, 7], [5, 6, 7]."""
+    """The pages a point cites: "(p. 5)", "(pp. 5, 7)", "(pp. 5-7)", "(p. 5, p. 10)" -> [5], [5, 7], [5, 6, 7], [5, 10]."""
     out: List[int] = []
     for grp in PAGE_REF.findall(line):
         for lo, hi, one in re.findall(r"(\d+)\s*[-–]\s*(\d+)|(\d+)", grp):
@@ -361,6 +381,24 @@ def _cited_ok(line: str, sent: Dict[int, str]) -> bool:
 def _is_heading(ln: str) -> bool:
     s = ln.strip()
     return s.startswith("#") or (s.startswith("**") and s.rstrip(":").endswith("**"))
+
+
+_ENDS = (".", "!", "?", ")", "”", '"', "’", "'", "%")
+
+
+def _complete(ln: str) -> bool:
+    """Task #432 rework: a point is finished when it ends like a sentence or with its page reference. One cut off by the answer's length ends
+    mid-word ("... High logistics costs and SA", the founder's check of 29 Nov 2026) and is never shown."""
+    return ln.rstrip().rstrip("*").rstrip().endswith(_ENDS)
+
+
+def trim_cut(text: str) -> str:
+    """A summary whose last point stops mid-sentence loses that point, and any heading left with no point under it. Used on a fresh answer and on a
+    summary already stored (those written before this check, e.g. RELIANCE Q2 FY27): only the trailing point can be cut, so only it is looked at."""
+    lines = [ln.rstrip() for ln in (text or "").strip().splitlines() if ln.strip()]
+    while lines and not _is_heading(lines[-1]) and not _complete(lines[-1]):
+        lines.pop()
+    return clean_summary("\n".join(lines))
 
 
 def clean_summary(text: str, sent: Optional[Dict[int, str]] = None) -> str:
@@ -507,12 +545,23 @@ async def summary(request: Request, body: SummaryIn, ctx: Ctx = Depends(secure_c
     month = quota.month_of()
     if kept:      # written before: opens free, for everyone on the plan
         n = await quota.used(store.pool, ctx.user_id, month, "summary")
-        if not is_sectioned(kept["text"]) and st.anthropic_api_key:   # task #432: the old short form, rewritten once (guarded, see _rewrite_old)
+        shown, rewrite = kept["text"], not is_sectioned(kept["text"])
+        if not rewrite:   # task #432 rework: one stored with its last point cut off mid-word never shows that point
+            fixed = trim_cut(kept["text"])
+            if fixed != kept["text"]:
+                shown = fixed or kept["text"]
+                # nothing complete left, or one heading only (RELIANCE Q2 FY27 keeps 3 points under one heading): written again once at FinLit's cost,
+                # like an old summary (guarded, see _rewrite_old: one at a time, 24 h back-off after a failure); the trimmed one is shown meanwhile
+                rewrite = sum(ln.startswith("## ") for ln in fixed.splitlines()) < 2
+                if not rewrite:   # trimmed for good, only over the cut text so a newer write is never overwritten
+                    async with store.pool.acquire() as conn:
+                        await conn.execute("UPDATE concall_summaries SET text = $2 WHERE link = $1 AND text = $3", body.link, fixed, kept["text"])
+        if rewrite and st.anthropic_api_key:   # task #432: the old short form (or a cut one too thin to keep), rewritten once (guarded, see _rewrite_old)
             text = await _rewrite_old(request, row, kept, name, ctx.user_id)
             if text:
                 return _json({"text": text, "source": row["kind"], "link": body.link, "written": None, "cached": True, "rewritten": True,
                               **quota.status(cap, n, month), "disclaimer": DISCLAIMER})
-        return _json({"text": kept["text"], "source": kept["source_kind"], "link": body.link, "written": kept["created_at"].isoformat(), "cached": True,
+        return _json({"text": shown, "source": kept["source_kind"], "link": body.link, "written": kept["created_at"].isoformat(), "cached": True,
                       **quota.status(cap, n, month), "disclaimer": DISCLAIMER})
     if not st.anthropic_api_key:
         raise fail(503, "not_enabled", "AI summaries are not switched on yet.")
