@@ -2,7 +2,7 @@
 // Task #472 (the team, 28 Nov 2026: "remove the red box from the mutual fund score section no need of it and it shall be the same everywhere"): the
 // grey Poor / Weak / Average / Healthy / Strong strip under the ring and the parts of the Mutual Fund Score is gone, for a rated fund and for one with
 // no score, and no other place draws it. The score's word, the parts and "Why this score" stay.
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
@@ -41,8 +41,9 @@ describe("task #472: no band strip in the Mutual Fund Score section", () => {
   });
   it("is the same everywhere: no source file draws or styles the strip", () => {
     const hits: string[] = [];
-    const walk = (dir: string) => { for (const f of readdirSync(dir)) { const p = join(dir, f);
-      if (statSync(p).isDirectory()) walk(p); else if (/\.(tsx?|jsx?|css)$/.test(f) && !/\.test\./.test(f) && readFileSync(p, "utf8").includes("mfs-scale")) hits.push(p); } };
+    // withFileTypes: the entry's own type, no separate stat() before the read (no check-then-use on the file).
+    const walk = (dir: string) => { for (const e of readdirSync(dir, { withFileTypes: true })) { const p = join(dir, e.name);
+      if (e.isDirectory()) walk(p); else if (e.isFile() && /\.(tsx?|jsx?|css)$/.test(e.name) && !/\.test\./.test(e.name) && readFileSync(p, "utf8").includes("mfs-scale")) hits.push(p); } };
     walk(join(__dirname, ".."));
     expect(hits).toEqual([]);
   });
