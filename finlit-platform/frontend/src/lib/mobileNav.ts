@@ -25,7 +25,7 @@ export const HUBS: Record<Exclude<TabId, "home">, Chip[]> = {
     { to: "/discover", label: "Themes" },
     { to: "/funds", label: "Mutual funds", also: ["/fund-score-screener", "/methodology/mf-score"] },
     { to: "/etfs", label: "ETFs" },
-    { to: "/tools", label: "All tools", also: ["/research", "/stocks", "/prism", "/outlook", "/compare", "/graphs", "/eps-calculator", "/dcf", "/reverse-valuation", "/sip-calculator", "/premium/report", "/premium"] },
+    { to: "/tools", label: "All tools", also: ["/research", "/stocks", "/timeline", "/prism", "/outlook", "/compare", "/graphs", "/eps-calculator", "/dcf", "/reverse-valuation", "/sip-calculator", "/premium/report", "/premium"] },
   ],
   folio: [
     { to: "/watchlist", label: "Watchlist" },

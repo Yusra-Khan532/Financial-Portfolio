@@ -151,8 +151,11 @@ describe("9 and 11 · 11's four figures and 16's four newest filings, in the rep
     expect(css47()).toContain("section.block .dvk .dk-v { font: var(--ui-fw-semibold) var(--fs-20)/1.2 var(--sans); margin: 2px 0; color: var(--text); background: none;");
   });
   it("the news cards are plain; the group keeps only a dot in its colour", () => {
-    expect(css47()).toContain("section.block .nf-h { gap: 6px; padding: 10px 12px; border: 1px solid var(--border); border-top: 1px solid var(--border); background: var(--s1);");
-    expect(css47()).toContain("section.block .nf-hk::before { content: \"\"; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gc); }");
+    // task #470: the filings moved to the Company timeline, and these rules with them (news-filings.css, scoped to .nf-body)
+    const nf = read("styles/news-filings.css");
+    expect(nf).toContain(".nf-body .nf-h { gap: 6px; padding: 10px 12px; border: 1px solid var(--border); border-top: 1px solid var(--border); background: var(--s1);");
+    expect(nf).toContain(".nf-body .nf-hk::before { content: \"\"; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gc); }");
+    expect(css47()).not.toContain(".nf-h {");
   });
 });
 

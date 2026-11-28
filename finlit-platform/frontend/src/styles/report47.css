@@ -88,15 +88,6 @@ section.block .dvk .dk-dots i.on { background: var(--gold); box-shadow: none; }
   section.block .dvk .dk-v { font-size: var(--fs-18); }
   section.block .dvk .dk .label { display: block; line-height: 1.3; letter-spacing: .04em; } }
 
-/* 11: 16 News & filings' "Latest in each group", four plain cards: the group named in ink with a small dot in its colour (the palette stays where groups
-   must be told apart), the title in two lines (they were four tinted cards, each in its group's colour, with a coloured top edge) */
-section.block .nf-hl { gap: 10px; margin-bottom: 12px; }
-section.block .nf-h { gap: 6px; padding: 10px 12px; border: 1px solid var(--border); border-top: 1px solid var(--border); background: var(--s1); box-shadow: none; }
-section.block a.nf-h:hover { border-color: var(--border-strong); transform: none; }
-section.block .nf-hk { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
-section.block .nf-hk::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gc); }
-section.block .nf-h > b { font-size: var(--fs-13); -webkit-line-clamp: 2; }
-section.block .nf-hd i { color: var(--muted); }
 
 /* 10: "What if you had owned the group leader?" in 13 Peers (moved from 14): the pack's tokens without its page padding; this company's line blue, the
    leader's grey (blue is this company, grey a comparison); the two amounts keep green and red for above or below the ₹1 lakh they started at */

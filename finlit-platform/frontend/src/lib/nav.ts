@@ -46,6 +46,8 @@ export const MENU: MenuGroup[] = [
   ] },
   { id: "company", title: "Analyse a company", line: "One company in depth: report, rating, financials, forecasts", short: "Company", icon: "layers", items: [
     i("/research", "Company report", "A report for every listed company: score, financials, ratios", "search", { not: "/research/stress-lab" }),   // task #411 (bug 2, the same cause): Stress Lab has its own item
+    // task #470: the filings, news and presentations with their filters and the Sentiment analysis, moved here from the company report
+    i("/timeline", "Company timeline", "Filings, news and presentations with filters, and their sentiment", "notes", { newUntil: "2026-12-28" }),
     i("/prism", "FinLit Prism", "A company's financial health rated in four parts", "layers", { gold: true }),
     i("/outlook", "Profit and revenue forecasting", "Revenue and profit estimates from a company's own history and its sector", "activity", { gold: true }),
     i("/research/stress-lab", "Stress Lab", "How a shock to crude, the rupee or rates would move a company's earnings", "gauge"),
@@ -100,6 +102,7 @@ const titled = (id: string): NavGroup => ({ title: G(id).title, items: G(id).ite
 /** Find a page (task #282): a page matches on its name, its one line, its group's heading, and these short aliases (old names and plan words). */
 export const ALIASES: Record<string, string[]> = {
   "/documents": ["documents", "annual report", "presentation"],
+  "/timeline": ["sentiment", "announcements", "exchange filings", "corporate announcements"],   // task #470
   "/advanced-score-screener": ["advanced", "prism screener", "advanced screener"],
   "/mcp": ["mcp", "claude", "chatgpt"],
   "/query-builder": ["my baskets", "saved queries"],   // founder, 25 Nov 2026: My baskets is on the Query builder page ("baskets" is already in its line)
