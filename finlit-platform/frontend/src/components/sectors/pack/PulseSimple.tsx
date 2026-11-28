@@ -19,6 +19,7 @@ import { coTitle, shortLabel } from "../../../lib/companyLabel";
 import { SxFold } from "./PulseLayout";
 import { MySectorsAlert, YourShort, usePeerLabels } from "./YourSectors";
 import type { HeldShare } from "../../../lib/yourSectors";
+import { valueBasis, valueNote } from "../../../lib/rotation449";
 import { AlertBell } from "./SectorAlert";
 import { StandoutTable } from "./StandoutTable";
 import { HoverCard, useHover } from "./PulseMap";
@@ -120,7 +121,11 @@ export function YourIndustries({ b, h, symbols, signedIn, heldShares = [] }: { b
   const empty = !symbols.length && !watchSyms.length;
   // task #448 (02 §2): the short grouped view first, the table one press away; Count by on My portfolio only (Value by default)
   const [by, setBy] = useState<"value" | "count">("value"), [table, setTable] = useState(false), [allRows, setAllRows] = useState(false);
-  const count = cur === "hold" ? by : "count";
+  // the Gold check of 29 Nov 2026: Value only for shares with a real quantity and a last close; with none, Value is off and says why
+  const priced = heldShares.some((x) => x.price != null);
+  const vNote = valueNote(valueBasis(heldShares.map((x) => ({ symbol: x.symbol, qty: x.qty > 0 ? x.qty : null })), heldShares.some((x) => x.slug) ? new Map(heldShares.flatMap((x) => (x.slug ? [[x.symbol, x.slug] as [string, string]] : []))) : null,
+    priced ? new Map(heldShares.flatMap((x) => (x.price != null ? [[x.symbol, x.price] as [string, number]] : []))) : null), wordsShow() === "sectors");
+  const count = cur === "hold" && !vNote?.off ? by : "count";
   const bySym = new Map(heldShares.map((x) => [x.symbol, x]));
   const srcShares: HeldShare[] = pick.map((sym) => ({ symbol: sym, qty: cur === "watch" ? 0 : bySym.get(sym)?.qty ?? 0, price: bySym.get(sym)?.price ?? null, slug: q.data?.groups[sym]?.slug ?? null }));
   const labels = usePeerLabels(mine.map((r) => r.slug));
@@ -145,7 +150,8 @@ export function YourIndustries({ b, h, symbols, signedIn, heldShares = [] }: { b
           <button type="button" aria-pressed={cur === "watch"} onClick={() => setSrc("watch")}>My watchlist <small>{watchSyms.length} {watchSyms.length === 1 ? "share" : "shares"}</small></button>
           <button type="button" aria-pressed={cur === "both"} onClick={() => setSrc("both")}>Both</button>
           {cur === "hold" && <span className="sx-countby" role="group" aria-label="Count by"><span>Count by<Tip label="About “Count by”" text="Value weighs each share by what you hold in it (quantity × last close). Number of shares counts every share once, whatever its size." /></span>
-            <button type="button" aria-pressed={by === "value"} onClick={() => setBy("value")}>Value</button><button type="button" aria-pressed={by === "count"} onClick={() => setBy("count")}>Number of shares</button></span>}</div>
+            <button type="button" aria-pressed={count === "value"} disabled={!!vNote?.off} onClick={() => setBy("value")}>Value</button><button type="button" aria-pressed={count === "count"} onClick={() => setBy("count")}>Number of shares</button></span>}</div>
+        {cur === "hold" && vNote && (vNote.off || count === "value") && <p className="sp-note sx-cbwhy">{vNote.text}{/add quantities|left out/.test(vNote.text) && <> <Link to="/portfolio">Add quantities</Link></>}</p>}
         {q.isLoading ? <div className="sx-skel" style={{ height: 120 }} role="status" aria-label={tw("Loading your industries")} />
           : !pick.length ? <p className="sp-empty">{cur === "hold" ? "Your portfolio has no shares yet." : "Your watchlist has no shares yet."}</p>
           : !mine.length ? <p className="sp-empty">None of these {pick.length} {tw("shares is in an industry with a reading today: NSE has not given them an industry, or their industry has too few counted stocks.")}</p>

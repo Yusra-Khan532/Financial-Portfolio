@@ -18,7 +18,8 @@ import { useSectorBoard, type GroupRow, type IndustryPage } from "../lib/sectors
 import { sectorsIn, short } from "../lib/pulsePack";
 import { fullCards, gw, mayMoveRows, movedRows } from "../lib/rotationPack";
 import { BOX_TABS, firstVisit, mineOf, openTab, readTab, saveTab, type BoxId, type MemberShares } from "../lib/rotation332";
-import { forYou, newSteps, sectorsFact, seenFromPrefs, seenKey, stepsFor, withSeen, type StepId } from "../lib/rotation449";
+import { forYou, newSteps, sectorsFact, seenFromPrefs, seenKey, stepsFor, valueBasis, withSeen, type StepId } from "../lib/rotation449";
+import { sharesBody } from "../lib/myInvest";
 import { prefs, usePrefs } from "../lib/prefs";
 import { installEvenGaps } from "../lib/rotationGaps";
 import { TOP_BARS, installStickyHeads } from "../lib/stickyHeads";
@@ -86,8 +87,10 @@ export function SectorRotationPage() {
   const indRot = useRotationMap("industries", ready && sectors);      // the yardstick's own count of industry groups
   const { user } = useAuth();
   const held = usePortfolio().holdings, wl = useWatchlist();
-  const owned = useMemo(() => held.filter((x) => x.owned !== false), [held]);
-  const heldSyms = useMemo(() => [...new Set(owned.map((x) => x.symbol.toUpperCase()))].sort(), [owned]);
+  // the Gold check of 29 Nov 2026: the member's shares (owned not false, as before), less any sold in full, each with its quantity exactly as /my-investments
+  // reads it (lib/myInvest sharesBody): what is left of its buys, first in, first out; none for a name added without a quantity (kept as 1 share, not owned)
+  const book = useMemo(() => sharesBody(held).shares, [held]);
+  const heldSyms = useMemo(() => { const left = new Set(book.map((x) => x.symbol)); return [...new Set(held.filter((x) => x.owned !== false).map((x) => x.symbol.toUpperCase()))].filter((s) => left.has(s)).sort(); }, [held, book]);
   const watchSyms = useMemo(() => [...new Set(wl.lists.flatMap((l) => l.symbols.map((s) => s.toUpperCase())))].sort(), [wl]);
   const key = [...new Set([...heldSyms, ...watchSyms])].sort().join(",");
   const mem = useQuery<{ groups: Record<string, { slug: string }> }, ApiError>({ queryKey: ["sectors", "membership", key, show], queryFn: () => apiGet(`/api/sectors/membership?symbols=${encodeURIComponent(key)}` + showQuery(show, false)), enabled: key.length > 0, staleTime: 3_600_000, retry: false });
@@ -101,19 +104,15 @@ export function SectorRotationPage() {
   const wal = useMemo(() => new Set(ms.held.keys()), [ms]);           // task #449 (04 §1): the wallet marks only the groups the member holds shares in
   const watchedOnly = useMemo(() => new Set([...ms.watched.keys()].filter((s) => !ms.held.has(s))), [ms]);
   const pulse = useMemo(() => new Map<string, GroupRow>((bq.data?.rows ?? []).map((r) => [r.slug, r])), [bq.data]);
-  // 06: each share counts as quantity × last close
+  // 06: each share counts as quantity × last close, only with a real quantity and a last close (lib/rotation449 valueBasis); never a made-up 1 share
   const quotes = useQuotesFor(heldSyms);
-  const value = useMemo(() => {
-    const price = new Map((quotes.data?.rows ?? []).map((r) => [String(r[0]).toUpperCase(), r[1]]));
-    const qty = new Map<string, number>();
-    owned.forEach((h) => { const s = h.symbol.toUpperCase(); qty.set(s, (qty.get(s) ?? 0) + (h.side === "sell" ? -h.qty : h.qty)); });
-    const out = new Map<string, number>();
-    for (const [slug, syms] of ms.held) out.set(slug, syms.reduce((a, s) => a + Math.max(0, qty.get(s) ?? 0) * (price.get(s) ?? 0), 0));
-    // the shares with no NSE sector / industry (Count by's grey part)
-    const inGroup = new Set([...ms.held.values()].flat()), loose = mem.data ? heldSyms.filter((s) => !inGroup.has(s)) : [];
-    const none = { value: loose.reduce((a, s) => a + Math.max(0, qty.get(s) ?? 0) * (price.get(s) ?? 0), 0), count: loose.length };
-    return Object.assign(out, { none });
-  }, [quotes.data, owned, ms, mem.data, heldSyms]);
+  const basis = useMemo(() => {
+    const price = quotes.data ? new Map((quotes.data.rows ?? []).flatMap((r) => (typeof r[1] === "number" ? [[String(r[0]).toUpperCase(), r[1]] as [string, number]] : []))) : null;
+    const g = mem.data ? new Map(Object.entries(mem.data.groups).flatMap(([s, x]) => (x?.slug ? [[s.toUpperCase(), x.slug] as [string, string]] : []))) : null;
+    const mineSet = new Set(heldSyms);
+    return valueBasis(book.filter((x) => mineSet.has(x.symbol)), g, price);
+  }, [quotes.data, book, heldSyms, mem.data]);
+  const value = basis.value;
   // 04 §2: the member's shares' peer labels, from each of their groups' stock lists (the same answers Inside a sector reads)
   const slugs = useMemo(() => [...mine].sort(), [mine]);
   const pages = useQueries({ queries: slugs.map((s) => ({ queryKey: ["sector", s, sectors ? "sectors" : "industries"], queryFn: () => apiGet<IndustryPage>(`/api/sectors/${encodeURIComponent(s)}` + showQuery(show)), staleTime: 300_000, retry: false })) });
@@ -192,7 +191,7 @@ export function SectorRotationPage() {
   const f = m ? forYou(m, wal, value) : null;
   const top = m ? <>
     <NewHere sectors={sectors} onLabels={() => setAsk("labels")} />
-    {wal.size > 0 && f ? <ForYouCard f={f} m={m} pulse={pulse} shares={shareInfo} nShares={heldSyms.length} sectors={sectors} onAll={() => go("yours")}
+    {wal.size > 0 && f ? <ForYouCard f={f} m={m} pulse={pulse} shares={shareInfo} nShares={heldSyms.length} sectors={sectors} basis={basis} onAll={() => go("yours")}
       alert={<AllAlert slugs={[...wal].sort()} signedIn={!!user} sectors={sectors} />} />
       : nShares === 0 ? <NoShares signedIn={!!user} sectors={sectors} /> : null}
   </> : null;
@@ -207,7 +206,7 @@ export function SectorRotationPage() {
       {m && view === "simple" && <>
         <div ref={bar} className="r49-barslot"><StepBar steps={steps} cur={cur} all={all} dots={dots} onGo={go} onAll={flipAll} /></div>
         <Step {...sp} id="today"><TodayNew m={m} mine={mine} pulse={pulse} top={top} sectors={sectors} /></Step>
-        {nShares > 0 && <Step {...sp} id="yours"><YourNew m={m} ms={ms} pulse={pulse} signedIn={!!user} sectors={sectors} whyOpen={whyOpen} peers={peers} share={f?.share ?? new Map()} total={{ held: heldSyms.length, watched: watchSyms.length }} count={{ value, held: ms.held, none: value.none, peers }} /></Step>}
+        {nShares > 0 && <Step {...sp} id="yours"><YourNew m={m} ms={ms} pulse={pulse} signedIn={!!user} sectors={sectors} whyOpen={whyOpen} peers={peers} share={f?.share ?? new Map()} total={{ held: heldSyms.length, watched: watchSyms.length }} count={{ value, held: ms.held, none: basis.none, peers, basis }} /></Step>}
         <Step {...sp} id="all"><div className="sx-box" data-box="all" id="sx-all">
           <TabGroup className="sx-bar" title={allName} noun="ways to look" hint="press one" label={allName} next={false} value={allTab} onChange={setAllTab} views={[
             { key: "four", label: "Four boxes", content: <FourBoxes m={m} mine={mine} wal={wal} /> },

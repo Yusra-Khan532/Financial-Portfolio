@@ -19,7 +19,7 @@ import { gl, sq, tw, wordsShow } from "../../../lib/groupWords";
 import type { Board, IndustryPage } from "../../../lib/sectors";
 import type { SectorHistory, StateKey } from "../../../lib/sectorHistory";
 import { BOX, COLOUR, MEANING, ORDER, meansForYou, risingOf, short } from "../../../lib/pulsePack";
-import { byPeer, forYou, pct, shares, stayLine, timeInState, typicalWeeks, valueOf, yourGroups, yourLead, type HeldShare, type NextRow, type PeerWord, type YourGroup } from "../../../lib/yourSectors";
+import { allValued, byPeer, forYou, pct, shares, stayLine, timeInState, typicalWeeks, valueOf, yourGroups, yourLead, type HeldShare, type NextRow, type PeerWord, type YourGroup } from "../../../lib/yourSectors";
 import { BoxChip, StateChip, Tip, Wallet } from "./Common";
 
 // ------------------------------------------------------------------------------------------------ the drawn bell (07 M8: one bell icon everywhere)
@@ -98,7 +98,7 @@ export function ForYouCard({ b, h, held, labels, labelOf }: { b: Board; h: Secto
   const noun = wordsShow() === "sectors" ? "sector" : "industry", ns = noun === "sector" ? "sectors" : "industries";
   const groups = useMemo(() => yourGroups(b.rows, held, h), [b.rows, held, h]);
   if (!groups.length) return null;
-  const f = forYou(groups, held, noun);
+  const whole = allValued(held), f = forYou(groups, held, noun, whole);
   const total = f.total, nShares = held.length;
   return (
     <section className="sx-fy" aria-labelledby="sx-fy-t" data-testid="for-you">
@@ -109,7 +109,7 @@ export function ForYouCard({ b, h, held, labels, labelOf }: { b: Board; h: Secto
       {f.state && <p className="sx-fy-mean"><b>{labelOf(f.state)}</b> means {lcFirst(MEANING_PLAIN[f.state](noun))}</p>}
       {f.changed.length > 0 && <div className="sp-scroll" role="region" aria-label={`Your ${ns} that changed this week`} tabIndex={0}><table className="sp-tb sx-fy-t">
         <thead><tr><th scope="col">{noun === "sector" ? "Sector" : "Industry"}</th><th scope="col">This week</th><th scope="col">Your shares</th>
-          <th scope="col" className="r">Of your portfolio<Tip label="About “Of your portfolio”" text={`How much of your portfolio's value sits in this ${noun}. Each share counts as quantity × its last close, so a big holding counts more than a small one.`} /></th></tr></thead>
+          <th scope="col" className="r">{whole ? "Of your portfolio" : "Of the value counted"}<Tip label={`About “${whole ? "Of your portfolio" : "Of the value counted"}”`} text={`How much of your portfolio's value sits in this ${noun}. Each share counts as quantity × its last close, so a big holding counts more than a small one.${whole ? "" : " Shares with no quantity yet are left out."}`} /></th></tr></thead>
         <tbody>{f.changed.map((g) => (
           <tr key={g.row.slug}><td><Link className="sp-ind" to={gl(g.row.slug)}>{short(g.row.name)}</Link>{"\u2060"}<Wallet /></td>
             <td><StateChip k={g.key} /><small className="sx-was">was {labelOf(g.was!)}</small>
@@ -144,7 +144,8 @@ export function YourShort({ b, h, held, by, labels, labelOf, wlSet }: { b: Board
   const usual = useTypicalWeeks();
   const [tab, setTab] = useState<StateKey | "all">("all"), [more, setMore] = useState<Set<StateKey>>(new Set());
   const total = held.reduce((a, x) => a + valueOf(x), 0);
-  const lead = yourLead(groups, held, by, noun);
+  const whole = allValued(held), ofP = whole ? "of your portfolio" : "of the value counted";   // the Gold check of 29 Nov 2026
+  const lead = yourLead(groups, held, by, noun, whole);
   const states = ORDER.filter((k) => groups.some((g) => g.key === k));
   const segs = (() => {   // the stacked bar: one segment per state, sized by value or by count; shares with no group grey
     const vals = states.map((k) => groups.filter((g) => g.key === k).reduce((a, g) => a + (by === "value" ? g.value : 1), 0));
@@ -188,7 +189,7 @@ export function YourShort({ b, h, held, by, labels, labelOf, wlSet }: { b: Board
         const one = means.size === 1;
         return (
           <section key={k} className="sx-yr-card" aria-label={`${labelOf(k)}: ${gs.length} ${gs.length === 1 ? noun : ns}`}>
-            <div className="sx-yr-ch"><StateChip k={k} /><span>{gs.length} {gs.length === 1 ? noun : ns} · {nSh} of your shares{by === "value" && total > 0 ? ` · ${pct((v / total) * 100)} of your portfolio` : ""}</span></div>
+            <div className="sx-yr-ch"><StateChip k={k} /><span>{gs.length} {gs.length === 1 ? noun : ns} · {nSh} of your shares{by === "value" && total > 0 ? ` · ${pct((v / total) * 100)} ${ofP}` : ""}</span></div>
             {one && <p className="sx-yr-mean">{[...means.keys()][0]}</p>}
             {[...means.entries()].map(([m, list]) => (
               <div key={m}>{!one && <p className="sx-yr-mean">{m}</p>}
@@ -196,7 +197,7 @@ export function YourShort({ b, h, held, by, labels, labelOf, wlSet }: { b: Board
                   <div key={g.row.slug} className="sx-yr-row">
                     <span><span><Link className="sp-ind" to={gl(g.row.slug)}>{short(g.row.name)}</Link>{"\u2060"}<Wallet /></span>{st && <small>{st.text}{st.long && <i className="sx-long" role="img" title="Longer than its usual stay" aria-label="longer than its usual stay" />}</small>}</span>
                     <span><BoxChip corner={g.row.rotation?.corner} />{g.row.rotation?.rank != null && <small className="sp-rank">rank {g.row.rotation.rank} of {g.row.rotation.ranked}</small>}</span>
-                    <span><b>{up ?? "–"} of {g.row.stocks_counted} rising</b>{by === "value" && total > 0 && <small>{pct((g.value / total) * 100)} of your portfolio</small>}</span>
+                    <span><b>{up ?? "–"} of {g.row.stocks_counted} rising</b>{by === "value" && total > 0 && <small>{pct((g.value / total) * 100)} {ofP}</small>}</span>
                     <span><PeerPills syms={g.shares.map((s) => ({ symbol: s.symbol, wl: wlSet.has(s.symbol) }))} labels={labels} groupName={short(g.row.name)} /></span>
                   </div>); })}</div>))}
             {cut && <button type="button" className="sx-tlink" aria-expanded={false} onClick={() => setMore((s) => new Set(s).add(k))}>Show the other {gs.length - rows.length} {ns} ▾</button>}
