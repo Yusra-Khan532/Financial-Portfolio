@@ -9,7 +9,7 @@ import { SentimentChip } from "./SentimentChip";
 import { feedTitleOf, fmtScore, meanSentiment, type Sentiment } from "../lib/sentiment";
 import raw from "../lib/__fixtures__/events-TDPOWERSYS-19nov.json";
 import type { Events } from "../lib/api";
-import { NewsSection } from "../stock/NewsSection";
+import { CompanyFilings as NewsSection } from "../stock/NewsSection";   // task #470: the filings moved to the Company timeline (CompanyFilings)
 
 afterEach(cleanup);
 const ROUTINE: Sentiment = { score: null, band: "routine" };

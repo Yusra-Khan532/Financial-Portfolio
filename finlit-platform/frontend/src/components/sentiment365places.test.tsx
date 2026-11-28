@@ -12,7 +12,7 @@ import raw from "../lib/__fixtures__/events-TDPOWERSYS-19nov.json";
 import type { Events } from "../lib/api";
 import type { FeedItem } from "../lib/feed";
 import { rowsOf, type Changes } from "../lib/whatChanged";
-import { NewsSection } from "../stock/NewsSection";
+import { CompanyFilings as NewsSection } from "../stock/NewsSection";   // task #470: the filings moved to the Company timeline (CompanyFilings)
 import { DocumentsPage } from "../pages/Documents";
 import { WhatChanged } from "./changes/WhatChanged";
 

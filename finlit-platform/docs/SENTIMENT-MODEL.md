@@ -1,0 +1,156 @@
+# Sentiment model of news and exchange filings
+
+The score next to every news item and exchange filing on the site: the company report's 16 "Exchange filings and news" (each row, and the average on
+every group tab), the News and filings page, /documents, the dashboard's Filings and news, the search box and the What changed block. It describes the
+wording of what was published, from −1 (clearly negative) to +1 (clearly positive). It is shown as a number and a colour only; it is not a view on
+the share and not advice. The site's disclaimer stays on every page that shows it.
+
+| Part | Where |
+|---|---|
+| Model, gate, routine list, facts, output | `backend/finlit/sentiment.py` |
+| Filing content (PDF lead, exchange description) | `backend/finlit/filing_text.py` (job `filing-text`), `backend/finlit/feed.py` (`save_announcements`) |
+| Nightly scoring job | `news-sentiment` (`score-sentiment --max-minutes 30 --limit 40000`; `docs/JOBS.md`) |
+| Tables | `feed_sentiment` (136, 152, 153), `feed_items.lead` / `lead_src` and `filing_reads` (152), `sentiment_routine` (153) |
+| APIs | `/api/feed` (each item's `sentiment`), `/api/feed/sentiment?symbol=` (document blocks and the aggregate), `/api/discovery/changes` (`snt`) |
+| Page | `frontend/src/lib/sentiment.ts`, `frontend/src/components/SentimentChip.tsx` |
+| Tests | `backend/tests/test_sentiment_365.py`, `test_filing_text_365*.py`, `test_sentiment_v11_469*.py`; `frontend/src/components/sentiment365*.test.tsx` |
+
+## v1.0 (task #365, 24 Nov 2026)
+
+- A financial-news language model (an int8 ONNX file read with onnxruntime, one thread, batches of 32 texts of at most 128 tokens; exported at image
+  build by `scripts/export_sentiment_model.py`) reads each item's headline plus lead and gives P(positive), P(neutral), P(negative).
+- Score = P(positive) − P(negative). Five draft bands: +0.5 and above clearly positive, +0.1 to +0.5 positive, −0.1 to +0.1 neutral, −0.5 to −0.1
+  negative, below −0.5 clearly negative (green, grey, red; the clear bands stronger).
+- The nightly job scores every item of the last 730 days not scored yet or scored by an older model version, newest first, up to 40,000 a run.
+
+**The fault (28 Nov 2026 root-cause report).** For exchange filings the model only ever read the one-line subject ("... has informed the Exchange about
+Credit Rating"), so 497 of 514 filings (97%) scored 0.00 and every row showed "0.00 Neutral". Seen live the same day on the 15 companies of the
+re-measure: 533 of 550 filings (96.9%) at 0.00, every one of LT's 34 at −0.00.
+
+## v1.1 (amendments of 28 Nov 2026, tasks #365 re-check and #469)
+
+The team's "Earnings Document Sentiment Model — v1.1 Amendments (Filings Fix)". A filing is scored only when we hold its actual content, routine
+filings are not scored, and "no reading" is never shown or averaged as neutral. Sections 2, 6, 7, 8, 13 and Appendices A and B are unchanged.
+
+### Sections 1 and 3: status first, then a label
+
+Every document gets a **status** first; a label only when the status is Scored.
+
+| Status | Meaning | Stored (`feed_sentiment.state`) | Page |
+|---|---|---|---|
+| Scored | readable content (a description, or PDF text of enough length) and the model produced a label | `read`, score and probabilities set | the coloured chip |
+| Routine | a category that carries no news by nature (the routine table) | `routine`, no score | "Routine filing", never averaged |
+| Not scored | subject line only, empty extraction, a scan with no text layer, or text shorter than the minimum | `empty`, no score | no chip |
+
+Neutral means the document was read and shows no material change or a balanced mix; it never means "we could not read it".
+
+**Gate rule.** The model never receives text that is only the exchange's subject line or category label. A subject line may be passed as a header to
+real content, never as the content (`sentiment.gate`, `text_of(..., filing=True)` returns nothing when a filing has no content).
+
+### Section 4: architecture
+
+1. **L0a, content acquisition.** For a filing, the text the model reads: the exchange's longer description (kept as `feed_items.lead`,
+   `lead_src = 'exchange'`, or the stored title when it is the description itself and not a label), else the opening paragraphs of the first one or two
+   pages of the filing's PDF, read by the platform's existing PDF reader (`filing_text.lead_of`, job `filing-text`; `lead_src = 'pdf'`). An
+   administrator's own item reads its headline and summary (`text`).
+2. **L0b, routing and gate.** Routine categories get status Routine and stop; items with no usable content, or content below `MIN_CONTENT_CHARS`, get
+   Not scored and stop. Only the rest reach the model.
+3. **L1, event facts** (`sentiment.event_facts`, stored in `feed_sentiment.facts`): order value (₹ crore), order class and client; rating agency,
+   action (upgrade, reaffirmation, downgrade, watch, assigned, withdrawn) and outlook; allotment count, instrument, kind (ESOP, preferential, QIP,
+   rights, bonus, debt) and price; board decisions (results approved, dividend, buyback, fund raising, bonus, split, appointment, resignation,
+   acquisition). Facts only, numbers and flags, kept even when the prose is short.
+4. **L2, text model.** The input is subject plus lead, never the subject alone.
+5. **L3 to L5.** Aggregation uses Scored documents only and reports how many were used (below).
+
+**Production fix on the job.** The version string the job stores is `<model version>+v1.1` (`TEXT_RULES`), with `parser_version = intake-1`: raising
+it makes the nightly job re-score the last 730 days by its own mechanism, newest first, within its unchanged limits (40,000 items and 30 minutes a run,
+40-minute time limit, five attempts). Items that stay Not scored are not retried every night: each row keeps a hash of the text it was judged on and is
+read again only when new content arrives (a lead from the exchange or the PDF).
+
+### Section 4A: filing intake
+
+Content source order: (1) the exchange's longer description; (2) text from the first one or two pages of the PDF; (3) neither (a scan with no text
+layer, a missing attachment, a failed extraction): Not scored.
+
+Routine categories are the **`sentiment_routine` table** (migration 153: name, pattern, an "unless" pattern, example, active, owner, reviewed_on,
+note), owned by the team and reviewed monthly, not hard-coded. Both jobs read it each run; the list in `sentiment.py` is only the fallback when the
+table cannot be read. A category moves out of Routine by setting `active = false`. The job's status says when the list was last reviewed more than
+31 days ago.
+
+| Category | Example | Source |
+|---|---|---|
+| ESOP/ESPS allotments | "allotment of 44116 securities pursuant to ESOP/ESPS" | v1.1 list |
+| Trading-window closures | Notice that the trading window is closed | v1.1 list |
+| Investor-meet schedules | Analyst and investor meet intimations (not their outcome, transcript, recording or presentation) | v1.1 list |
+| Certificates under SEBI regulations | Regulation 74(5) certificate; compliance certificates under 7(3) and 40(9) | v1.1 list |
+| Loss of share certificates; copies of newspaper publications | | added by the #365 re-check, for the team's review |
+
+Not routine, always read: order wins, credit ratings, outcomes of board meetings, fund raising and large allotments, and results.
+
+Stored fields per filing (`feed_sentiment`): `state`, `content_source` (`description`, `pdf`, `text`, `none`), `content_chars`, `score` / `pos` /
+`neu` / `neg` (null unless Scored), `model`, `parser_version`, `facts`, `text_hash`, `scored_at`. The v1.0 fallback that stored 0.0 for empty text is
+gone; the database refuses a score on a row that is not Scored or has no content (`feed_sentiment_gate_check`).
+
+### Sections 5, 10 and 11
+
+| Item | Result filing (v1.1) |
+|---|---|
+| Content source | Exchange description, else PDF pages 1 to 2; never the subject line alone |
+| Routine class | Routine categories are not scored |
+| Common failure | Scoring a category label as if it were text: a bare "Credit Rating" cannot tell an upgrade from a downgrade |
+
+| Failure mode | Mitigation in the code |
+|---|---|
+| Label-only input | the L0b gate; the subject is a header, never the content |
+| Routine filings scored like news | Routine status; excluded from averages |
+| Mean of zeros | averages over Scored items only, with the count; blank when none |
+| "No reading" shown as a reading | chip only for Scored items; never −0.00 |
+| Scanned or missing PDF | Not scored; OCR only if approved (decision 10) |
+| Silent degradation | per-kind warnings in the job's status (Section 9) |
+
+**Output.** `/api/feed/sentiment?symbol=` gives each document as a block:
+
+```
+{"status": "scored", "content_source": "pdf", "score": 0.63, "band": "clearly_positive", "label": "positive", "probs": [0.07, 0.23, 0.70], "confidence": 0.70}
+{"status": "routine", "content_source": "description", "score": null, "band": "routine", "label": null, "probs": null, "confidence": null}
+{"status": "not_scored", "content_source": "none", "score": null, "band": null, "label": null, "probs": null, "confidence": null}
+```
+
+`probs` are [negative, neutral, positive]; `label` and `confidence` are the largest of them; `facts` is added when there are any. The answer also carries
+`aggregate`: `{score, band, n_scored, n_total, n_routine, n_not_scored}`, the mean over Scored documents only, null when none was scored. `/api/feed`
+keeps its compact `sentiment` ({score, band}, a routine mark, or null). The page shows an average as "+0.32 · 4 read", shows nothing when none was read,
+shows "Routine filing" for routine items and no chip for Not scored items; a score is shown to two decimals and −0.00 is shown as 0.00.
+
+### Section 9: evaluation, reported by every run of the job (`/api/mf/status`, `run:score-sentiment`)
+
+| Check | In the run's result | Target |
+|---|---|---|
+| Neutral share by kind | `byKind.<kind>.zeroShare` (Scored items at exactly 0.00) and `neutralShare` (in the neutral band) | warning (status `partial`, never a failure) above 90% for any kind with 50 or more |
+| Coverage | `coverage`: filings Scored, Routine, Not scored, each by content source | reported nightly; no target until measured |
+| 15-company re-measure | `remeasure15`: their filings, how many Scored and how many at exactly 0.00 | well below 97% |
+| Routine handling | ESOP allotments, window closures, meet schedules show "Routine filing" | tests |
+| Gate integrity | `gateIntegrity`: rows with a score and no content | zero (warning otherwise; the database also refuses them) |
+
+The robustness suite has the two v1.1 tests: label-only input returns Not scored, never Neutral; adding the real description to the same subject can
+change the label (`test_sentiment_v11_469.py`).
+
+Spot checks before release (after the deploy and the job's next runs): L&T order wins read positive; a credit-rating upgrade and a downgrade read
+differently; ESOP allotments show "Routine filing"; each category average on the company page names how many filings it covers and is blank when none
+were read; desktop and phone, light and dark.
+
+### Section 12: roadmap
+
+| Phase | Duration | Deliverables | Exit criterion |
+|---|---|---|---|
+| 0a. Filing intake and gating (before Phase 1; can run with Phase 0) | about 1 to 2 weeks | L0a content acquisition, L0b routing and gate, status fields, routine category table, honest display and aggregation, neutral-share alert | the 15-company re-measure and the spot checks above pass |
+
+Built: everything in the deliverables column (tasks #365 re-check and #469). Open: the exit criterion, measured on the live data once the jobs have run.
+
+### Section 14: decisions 8 to 11 (decided by the developer as CLAUDE.md asks, for the team to confirm)
+
+8. **Routine categories:** the four of Section 4A plus the two the #365 re-check added (loss of share certificates, newspaper copies), in the
+   `sentiment_routine` table; owner "Research team" (the `owner` column), reviewed monthly (`reviewed_on`; the job reminds after 31 days).
+9. **PDF page budget and minimum length:** the first two pages; minimum content 80 characters (`MIN_CONTENT_CHARS`, about one full sentence; the longest
+   bare subjects seen live are about 60). A PDF lead also needs 8 words (`filing_text.MIN_WORDS`).
+10. **Scanned PDFs:** they stay Not scored; no OCR for now (cost and memory in the jobs container). Kept as `no_text` in `filing_reads`, never fetched again.
+11. **Retroactive re-score:** yes, the last 730 days, by raising the version string; the job does it within its own limits, newest first.

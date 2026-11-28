@@ -83,6 +83,10 @@ PUBLIC: Dict[str, Page] = {
     "etfs": Page("ETF List India: Compare ETFs and Index Funds | FinLit", "Indian ETFs and index funds with tracking difference, cost and size, and how each compares with its index.", "ETFs", "Indian ETFs with tracking, cost and size.", "ETFs"),
     "news": Page("Market News: Indian Stocks and Economy | FinLit", "Market news for Indian stocks and the economy, collected in one place with links to the original sources.", "Market news", "Market news with links to the sources.", "News"),
     "documents": Page("Company Documents: Annual Reports and Filings | FinLit", "Annual reports, presentations and filings of listed Indian companies, collected in one place.", "Company documents", "Annual reports, presentations and filings.", "Documents"),
+    # task #470 (28 Nov 2026): the filings, news and presentations with their filters and the Sentiment analysis, moved out of the company report;
+    # /timeline/<SYMBOL> is one company's timeline (PARAM_PREFIXES)
+    "timeline": Page("Company Timeline: NSE Filings, News and Sentiment | FinLit", "Exchange filings, news and investor presentations of listed Indian companies, filtered by date, sentiment and type, with each one's sentiment.",
+                     "Company timeline", "Corporate announcements, company updates and NSE filings, newest first, with the sentiment of their wording and of a company's newest presentation, call transcript and results filing. Information only, not investment advice.", "Company timeline"),
     "glossary": Page("Investing Glossary: 450 Terms in Plain English | FinLit", "450 investing and finance terms explained in plain English, each with why it matters, how to use it and the formula where there is one.", "Investing glossary", "443 investing terms in plain English, from A to Z, with formulas.", "Glossary"),
     "blog": Page("Investing Insights and Explainers | FinLit Blog", "Research notes and explainers on Indian stocks, funds and financial ratios, written to inform and not to advise.", "FinLit blog", "Research notes and explainers.", "Blog"),
     "faq": Page("FinLit FAQs: Scores, Data, Plans and Privacy | FinLit", "Answers to common questions about how FinLit scores companies, where the data comes from, plans and how your data is handled.", "Frequently asked questions", "Answers about scores, data, plans and privacy.", "FAQ"),
@@ -110,7 +114,11 @@ PRIVATE = ("account", "dashboard", "console", "admin", "login", "verify-email", 
            "discovery",      # task #260: the old address of Discover, now a redirect to /discover
            "lab", "lab/flow")   # Trading Lab and its Order Flow page: open only to members an administrator names (docs/TRADING-LAB.md), never indexed
 # Addresses that carry a value in the last part and are answered with a generic head (their content is checked in the app).
-PARAM_PREFIXES = ("ipo", "funds", "etfs", "prism", "sectors", "blog", "legal", "outlook", "premium/report", "graphs/advanced", "account", "forum", "research/stress-lab", "superinvestors", "superinvestors/name")   # superinvestors/name: one filed name as written (task #289)
+PARAM_PREFIXES = ("ipo", "funds", "etfs", "prism", "sectors", "blog", "legal", "outlook", "premium/report", "graphs/advanced", "account", "forum", "research/stress-lab", "superinvestors", "superinvestors/name", "timeline")   # timeline: one company's timeline (task #470); superinvestors/name: one filed name as written (task #289)
+
+# Task #473: a fund's full list of its plans and similar funds (/funds/<code>/similar). A real address, kept out of search results: it is a list made from
+# the fund's own page and the scheme list, not content of its own.
+FUND_SIMILAR = re.compile(r"^funds/[^/]{1,40}/similar$")   # the app checks the code itself, as for /funds/<code>
 
 
 # Addresses that moved for good: answered with a 301 to the new address before anything else (web.py), and never listed in the sitemap. The query string is
@@ -165,6 +173,8 @@ def is_known(path: str) -> Optional[bool]:
         return None
     if p.startswith("funds/") and p.count("/") == 1 and p.split("/")[1].isdigit():
         return None
+    if FUND_SIMILAR.match(p):
+        return True
     if p.startswith("companies/"):
         return None if p.count("/") == 1 and p.split("/")[1] in DIR_LETTERS else False
     if p.startswith("discover/") and 1 <= p.count("/") <= 3:     # task #260: /discover/themes/<slug>, /discover/sectors/<macro>/<sector> ...
@@ -292,6 +302,9 @@ def render_private(base: str, path: str) -> Rendered:
 def render_generic(base: str, path: str) -> Rendered:
     """An address with a value in it whose content is checked inside the app (a fund, a blog post, a legal document): a real head from the section, no content block."""
     p = clean(path)
+    if FUND_SIMILAR.match(p):   # task #473: a real page, never indexed
+        title = f"All plans and similar funds | {BRAND}"
+        return Rendered(200, _head(base, p, title, "Every plan and option of a mutual fund and comparable funds of other fund houses, with NAVs. Information only.", False, []), "", "noindex", title)
     section = p.split("/")[0]
     parent = PUBLIC.get(section) or PUBLIC.get(p.rsplit("/", 1)[0])
     if p.startswith("legal/") and p in PUBLIC:

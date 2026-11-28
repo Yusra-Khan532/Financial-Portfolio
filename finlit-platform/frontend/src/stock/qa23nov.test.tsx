@@ -50,7 +50,7 @@ describe("item 11: every filing row's group label fits one line", () => {
     expect(GROUP.inv.short).toBe("Calls & presentations");
   });
   it("the label never wraps: no wrap, ellipsis as a last resort", () => {
-    const css = readFileSync(resolve(__dirname, "../styles/company-report-layout.css"), "utf8");
+    const css = readFileSync(resolve(__dirname, "../styles/news-filings.css"), "utf8");   // task #470: the filings' rules moved with them to the Company timeline
     expect(css).toMatch(/\.nf-card \.nf-cl\{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\}/);
   });
 });
