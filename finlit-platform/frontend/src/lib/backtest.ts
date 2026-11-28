@@ -77,9 +77,11 @@ export const dmy = (iso: string | null | undefined) => {
   const d = new Date(iso.slice(0, 10) + "T00:00:00");
   return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 };
+/** Rounded to the two decimals shown, so a value that reads 0.00 carries no sign and no colour (never "−0.00 R" in red). */
+const r2 = (v: number) => Math.round(v * 100) / 100 || 0;
 export const rr = (v: number | null | undefined, sign = true) =>
-  v == null ? "—" : `${sign && v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)} R`;
-export const pc = (v: number | null | undefined) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)}%`);
-export const tone = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "gain" : "loss");
+  v == null ? "—" : `${sign && r2(v) > 0 ? "+" : r2(v) < 0 ? "−" : ""}${Math.abs(r2(v)).toFixed(2)} R`;
+export const pc = (v: number | null | undefined) => (v == null ? "—" : `${r2(v) > 0 ? "+" : r2(v) < 0 ? "−" : ""}${Math.abs(r2(v)).toFixed(2)}%`);
+export const tone = (v: number | null | undefined) => (v == null || r2(v) === 0 ? "" : v > 0 ? "gain" : "loss");
 export const resultOf = (t: Trade, b: Basis) => (b === "net" ? t.rNet : t.rGross);
 export const pctOf = (t: Trade, b: Basis) => (b === "net" ? t.pctNet : t.pctGross);

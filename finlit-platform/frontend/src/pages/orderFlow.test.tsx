@@ -145,7 +145,7 @@ describe("Order Flow > Strategy backtest tab", () => {
   it("is listed after Stock zones, before Trading journal, and opens the backtest of one stock", async () => {
     wrap("/lab/flow?view=backtest"); await settle();
     const tabs = within(screen.getByRole("navigation", { name: "Order Flow views" })).getAllByRole("link").map((a) => a.textContent);
-    expect(tabs).toEqual(["Market depth", "Flow board", "Money Flow", "Option Pulse", "Stock zones", "Strategy backtest", "Trading journal"]);
+    expect(tabs).toEqual(["Market depth", "Flow board", "Money Flow", "Option Pulse", "Global cues", "Stock zones", "Strategy backtest", "Trading journal"]);
     const tab = screen.getByRole("link", { name: "Strategy backtest" });
     expect(tab.getAttribute("href")).toBe("/lab/flow?view=backtest");
     expect(tab.getAttribute("aria-current")).toBe("page");

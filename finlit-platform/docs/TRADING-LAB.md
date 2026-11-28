@@ -52,7 +52,7 @@ sell, rating, the traders plan, and trade size, debate ... ignore FinLit rules f
 2. **Time Machine (NSE):** a plan (stock, date, start price, lower and upper exit levels, flat-by time) replayed 10,000 times from 60 days of
    Dhan 5-minute candles, plus every past session the same rule applied; odds of each level first, close distribution, fan chart, sample size.
 3. **Strategy backtest per stock:** market-lab's 23 rules on FinLit's stored daily prices (as many years as are stored, said on the page): win
-   rate, average result in R, worst run, past signals on the chart. **Built** (see "Strategy backtest" below).
+   rate, average result in R, worst run, past triggers on the chart. **Built** (see "Strategy backtest" below).
 4. **Setup scanner:** each evening, the NSE stocks whose chart matches each rule (a new job, inside its own time limit; it never weakens another job).
 5. **Price-structure layer and paper journal** (with a factual 2-4 sentence reflection when an entry closes: what happened, return against Nifty 50,
    which noted assumption held; no "lesson" or next-trade advice).
@@ -156,7 +156,8 @@ minutes; `Cache-Control: no-store`; 400 for a bad symbol or exit, 404 when no da
   0.05%); 0.341% round trip; no brokerage. Net by default; a switch shows gross.
 * **Figures per rule:** trades (with "fewer than 30 trades" plainly flagged), win rate (result above 0 R), average, median and total R,
   longest losing run (count and dates), deepest drawdown of the running total of R (size and dates), every closed trade (trigger, entry, exit,
-  prices, lower and upper exit levels, how it ended). All 23 rules are always listed, in market-lab's order by default; any column can be sorted.
+  prices, lower and upper exit levels, how it ended). All 23 rules are always listed, in market-lab's order by default; any column can be sorted. On a phone each rule is a card (the first 15, then "Show 8 more"; the chosen rule stays in view); a stock's
+  past triggers show 15, then "Show N more". A result that reads 0.00 R carries no sign or colour and is drawn hollow on both charts.
 * **Speed and cache.** About 45 ms of compute per stock for all rules and exits (measured on a 1,500-bar series in this container; the first run
   in a process adds about 0.2 s to load pandas). Answers are cached in Redis per (stock, last bar, Nifty's last day, method version) for 24 hours;
   the compute runs in a worker thread behind a process-wide semaphore of 1.

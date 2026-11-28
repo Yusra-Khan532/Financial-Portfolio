@@ -236,7 +236,7 @@ function RuleTable({ rows, all, b, sort, setSort, chosen, choose }: { rows: Rule
   };
   return (
     <ChartZoom label="All 23 rules" kind="table">
-      <div className="bt-tablewrap">
+      <div className="bt-tablewrap" data-chart="bt-rules">
         <table className="bt-table">
           <caption className="sr-only">All 23 rules with their {b === "net" ? "net" : "gross"} results; choose a column to sort, # for the list order</caption>
           <thead><tr>{COLS.map((c) => (
@@ -260,9 +260,13 @@ function RuleTable({ rows, all, b, sort, setSort, chosen, choose }: { rows: Rule
   );
 }
 
+/** On a phone: the first 15 rules as cards, then "Show 8 more" (the chosen rule always stays in view). */
 function RuleCards({ rows, all, b, chosen, choose }: { rows: Rule[]; all: Rule[]; b: Basis; chosen: string; choose: (id: string) => void }) {
+  const [every, setEvery] = useState(false);
+  const shown = every ? rows : rows.filter((r, k) => k < FIRST || r.id === chosen);
   return (
-    <ol className="bt-cards" aria-label="All 23 rules">{rows.map((r) => {
+    <>
+    <ol className="bt-cards" aria-label="All 23 rules">{shown.map((r) => {
       const f = r[b], i = all.indexOf(r);
       return (
         <li key={r.id}><article className="bt-card" aria-label={r.name}>
@@ -281,6 +285,8 @@ function RuleCards({ rows, all, b, chosen, choose }: { rows: Rule[]; all: Rule[]
         </article></li>
       );
     })}</ol>
+    {shown.length < rows.length && <button type="button" className="btn sm bt-more" onClick={() => setEvery(true)}>Show {rows.length - shown.length} more</button>}
+    </>
   );
 }
 
@@ -328,9 +334,9 @@ function Chosen({ d, r, b, phone }: { d: Backtest; r: Rule; b: Basis; phone: boo
       {r.available && r.exitApplies && f.few && <p className="bt-warn" role="note">{f.trades === 0 ? "No trades: this rule did not trigger here with this exit." : `Fewer than 30 trades (${f.trades}): a small sample; one or two trades can swing every figure.`}</p>}
       {r.available && r.exitApplies && <div className="bt-charts">
         <div><h4 className="bt-h4">Running total in R</h4><ChartZoom label={`${r.name}: running total in R`}><EquityChart d={d} r={r} b={b} phone={phone} /></ChartZoom>
-          <p className="muted bt-small"><i className="sw dd" /> shaded: the deepest drawdown{f.drawdown.r > 0 ? `, ${rr(-f.drawdown.r)} from ${dmy(f.drawdown.from)} to ${dmy(f.drawdown.to)}` : ""}.</p></div>
+          <p className="muted bt-small"><i className="sw dot gain" /> a trade with a gain · <i className="sw dot loss" /> with a loss{r.trades.some((t) => !tone(resultOf(t, b))) ? <> · <i className="sw dot flat" /> at 0.00 R</> : null} · <i className="sw dd" /> shaded: the deepest drawdown{f.drawdown.r > 0 ? `, ${rr(-f.drawdown.r)} from ${dmy(f.drawdown.from)} to ${dmy(f.drawdown.to)}` : ""}.</p></div>
         <div><h4 className="bt-h4">Past triggers on the daily chart</h4><ChartZoom label={`${d.symbol}: past ${r.name} triggers`}><PriceChart d={d} r={r} b={b} phone={phone} /></ChartZoom>
-          <p className="muted bt-small"><i className="sw tri" /> entry · <i className="sw dot gain" /> exit with a gain · <i className="sw dot loss" /> exit with a loss · shaded at the start: the warm-up sessions, not tested.</p></div>
+          <p className="muted bt-small"><i className="sw tri" /> entry · <i className="sw dot gain" /> exit with a gain · <i className="sw dot loss" /> exit with a loss{r.trades.some((t) => !tone(resultOf(t, b))) ? <> · <i className="sw dot flat" /> exit at 0.00 R</> : null} · shaded at the start: the warm-up sessions, not tested.</p></div>
       </div>}
       {r.available && r.exitApplies && <Triggers r={r} b={b} />}
     </section>
