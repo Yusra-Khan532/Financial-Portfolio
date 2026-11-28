@@ -1168,6 +1168,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_ss = sub.add_parser("score-sentiment", help="nightly: the sentiment score of every news item and filing not scored yet (task #365; finlit/sentiment.py)")
     p_ss.add_argument("--limit", type=int, default=40000, help="items scored in this run")
     p_ss.add_argument("--max-minutes", type=float, default=30.0, help="stop after this many minutes; the next run continues")
+    p_rf = sub.add_parser("read-filings", help="nightly: the opening words of exchange filings that have none, from the first two pages of their PDFs, for the sentiment score (task #365; finlit/filing_text.py)")
+    p_rf.add_argument("--limit", type=int, default=300, help="PDFs read in this run")
+    p_rf.add_argument("--max-minutes", type=float, default=20.0, help="start no new PDF after this many minutes; the next run continues")
     p_dc = sub.add_parser("refresh-discovery", help="nightly: read each company's newest investor presentation (Documents) and put it in the Discovery themes (docs/DISCOVERY.md)")
     p_dc.add_argument("--limit", type=int, default=300, help="presentations read in this run")
     p_dc.add_argument("--max-minutes", type=float, default=40.0, help="start no new presentation after this many minutes")
@@ -1250,6 +1253,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_lf = sub.add_parser("refresh-lab-flow", help="every 3 minutes in market hours: the Trading Lab's Order Flow snapshot of every F&O stock (one Dhan quote call; lab/flow.py)")
     p_lf.add_argument("--history-seconds", type=float, default=90.0, help="at most this long filling missing previous-session open interest from Dhan's daily history")
     sub.add_parser("refresh-global-cues", help="twice a day: the Trading Lab's Global cues series from FRED's public download (US yields, Fed funds, dollar index, EUR/JPY/CNY, WTI and Brent; lab/global_cues.py)")
+    sub.add_parser("refresh-lab-oi-flow", help="every 3 minutes in market hours: the Trading Lab's OI Flow snapshot of each index's nearest-expiry option chain (site-wide chain turns; lab/oiflow.py)")
     p_cm = sub.add_parser("refresh-commodities", help="commodity prices: MCX futures from Dhan and international prices from metals.dev / MetalpriceAPI into Redis (--loop: keeps running)")
     p_cm.add_argument("--loop", action="store_true")
     p_hp = sub.add_parser("history-probe", help="how many yearly statements each source holds for a few old companies (recorded at /api/mf/status, run:history-probe)")
@@ -1521,6 +1525,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] == "ok" else 1
+        if args.cmd == "refresh-lab-oi-flow":
+            from .lab import oiflow as lab_oiflow
+            from .mf import record_run
+            if not settings.dhan_client_id:
+                print({"status": "failed", "error": "Dhan is not set up (DHAN_CLIENT_ID empty)"})
+                return 1
+            result = await lab_oiflow.refresh(store, settings)
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] == "ok" else 1
         if args.cmd == "refresh-instruments":
             from . import dhan
             from .mf import last_run_age_hours, record_run
@@ -1777,6 +1791,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from . import sentiment as sentiment_mod
             from .mf import record_run
             res = await sentiment_mod.score_pending(store, limit=args.limit, max_minutes=args.max_minutes)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            if res.get("status") == "partial":     # the scores are stored; most of a kind read neutral: shown as degraded with the reason, never a failure
+                from .jobs.reasons import PARTIAL_EXIT
+                log.warning("score-sentiment: %s", res.get("why"))
+                return PARTIAL_EXIT
+            return 0
+        if args.cmd == "read-filings":
+            from . import filing_text
+            from .mf import record_run
+            res = await filing_text.read_pending(store, limit=args.limit, max_minutes=args.max_minutes)
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0
