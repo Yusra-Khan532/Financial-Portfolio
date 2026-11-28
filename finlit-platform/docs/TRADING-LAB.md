@@ -123,6 +123,24 @@ Dhan calls for a stock someone already looked at in the last minute. The chart s
 
 Describe-only: the tab says where prices traded and whether price came back, never what to do.
 
+### Stock radar (built 26 Nov 2026)
+
+Tab `/lab/flow?view=radar` (`components/lab/StockRadar.tsx`, formulas in `lib/radar.ts`). It reads the same snapshot as the Flow board
+(`GET /api/lab/flow`): no new route and no backend change. One stock's five facts are drawn as a radar with five axes; each axis is a 0 to 1
+strength measured from the number behind the fact, along the stock's own move, and the dashed ring at 0.5 is where the fact begins (outside it the
+fact is met). The ✓ / ✕ / ? on each label is the engine's own fact (`agreement.facts`); a number that is not known leaves its axis blank with the
+reason from the engine's `notes`, never drawn as zero.
+
+* New positions: 0.5 + OI change % ÷ 10 (OI −5% at the centre, no change on the ring, +5% at the rim).
+* VWAP side: 0.5 + (direction × gap from VWAP %) ÷ 2 (1% on the other side at the centre, 1% on the move's side at the rim).
+* Beyond R1 / S1: straight lines through the pivots; for a rise S1 = 0, P = 0.25, R1 = 0.5, R2 = 1 (mirrored for a fall: R1, P, S1, S2).
+* OI change 5%+: |OI change %| ÷ 10 (5% on the ring, 10% or more at the rim).
+* Range end: the price's place in the day's range, low to high for a rise (high to low for a fall); 0 to 0.75 maps to 0 to 0.5, 0.75 to 1 maps to 0.5 to 1.
+
+A stock is chosen by search or by chips (the three stocks with the most facts each way); up to two more can be laid over it (each a different
+colour, dash and marker). Pointing at an axis shows each stock's fact, its number and its strength. Below, small radars show the four stocks with
+the most facts lined up each way (choosing one shows it). Describe-only: it says where each stock stands against the five facts, never what to do.
+
 ### Trading journal (built 26 Nov 2026)
 
 Tab `/lab/flow?view=journal`, routes `/api/lab/journal` (GET list and stats, POST add, PUT/DELETE one, POST `/import` CSV), Lab members only, every
@@ -141,5 +159,16 @@ describe-only (calls such as "likely cap", "what's next" or strangle picks stay 
 2. **Option Pulse and OI Flow**: put and call open interest strike by strike, and how fast it changes, from the site's option chain.
 3. **RSI heatmap**: stocks oversold or overbought on 5-minute, 15-minute, hourly and daily bars.
 4. **Liquidity map**: price with option walls, inside Stock zones (Order Flow step 4).
-5. **Stock radar**: the five facts drawn as a radar.
+5. **Stock radar**: the five facts drawn as a radar (built 26 Nov 2026: "Stock radar" above).
 6. **F&O Academy**: lessons with quizzes, inside Learn.
+
+## OI Flow (built after the Trading journal)
+
+Inside Option Pulse, for the five indices (NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX): how fast call and put open interest changes by strike.
+- Job `lab-oi-flow` (every 3 minutes in market hours; `refresh-lab-oi-flow`): for each index the nearest unexpired expiry's chain through the
+  site's own cached fetch (`options.cached`, key `oc:chain:<u>:<expiry>`), so a copy younger than 45 s costs no Dhan call and a new one is
+  asked in the site-wide chain turn (one request in 3.1 s for the whole site). An index whose turn is more than 15 s away is skipped until the
+  next run; nothing waits. Each snapshot keeps call and put OI of the 20 strikes either side of ATM in Redis (`lab:oi:series:<u>:<day>`, 4 days).
+- `GET /api/lab/oiflow/{u}` (Lab members): OI change over 15 minutes and 1 hour (against the latest snapshot at least that long ago; the real gap
+  is shown) and today (against the previous close), the largest additions and closures each side, and the strike-by-time heat map of the change
+  between consecutive snapshots. Every figure is a plain difference of stored OI; nothing is estimated and nothing tells anyone what to do.
