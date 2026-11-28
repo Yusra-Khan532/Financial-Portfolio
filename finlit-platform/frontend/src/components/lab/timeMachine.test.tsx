@@ -91,9 +91,9 @@ describe("Time Machine, the checks (the server's rules)", () => {
 });
 
 describe("Time Machine, the tab", () => {
-  it("is a ready tab after the RSI heatmap and opens from /lab/flow?view=timemachine", async () => {
+  it("is a ready tab after Stock zones (before Trading journal) and opens from /lab/flow?view=timemachine", async () => {
     const ids = FLOW_TABS.map((t) => t.id);
-    expect(ids.indexOf("timemachine")).toBe(ids.indexOf("rsi") + 1);
+    expect(ids.indexOf("timemachine")).toBeGreaterThan(ids.indexOf("zones"));   // other Lab tabs may sit between Stock zones and Trading journal
     expect(ids.indexOf("timemachine")).toBeLessThan(ids.indexOf("journal"));
     expect(FLOW_TABS.find((t) => t.id === "timemachine")).toEqual({ id: "timemachine", name: "Time Machine", ready: true });
     render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={["/lab/flow?view=timemachine"]}><OrderFlowPage /></MemoryRouter></QueryClientProvider>);
@@ -247,7 +247,10 @@ describe("Time Machine, the tab", () => {
 
   it("the styles use tokens, an opaque pop-up, and room for the enlarge button; reduced motion stays the last motion block", () => {
     const css = readFileSync("src/styles/orderflow.css", "utf8");
-    const tm = css.slice(css.indexOf("/* ---- Time Machine"));
+    // the Time Machine section only: it ends at the next "/* ---- " section (other Lab tabs append theirs) or at the end of the file
+    const start = css.indexOf("/* ---- Time Machine");
+    const after = css.slice(start + 8).search(/\/\* ---- /);
+    const tm = css.slice(start, after < 0 ? undefined : start + 8 + after);
     expect(tm.length).toBeGreaterThan(1000);
     expect(tm).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|font-weight: 800|prefers-reduced-motion/i);
     for (const m of tm.matchAll(/border-radius: ([^;]+);/g)) expect(m[1]).toMatch(/^(var\(--(ui-r-mark|r-ctl|r-card|ui-r-pill)\)|0)$/);
