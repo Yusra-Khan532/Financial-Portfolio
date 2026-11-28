@@ -131,6 +131,7 @@ class Job:
     ok_exit: Tuple[int, ...] = (0,)
     gate: Optional[Gate] = None
     visitor_gate: Optional[str] = None              # visitor | alerts | visitor_or_alerts | env:NAME (only when that env var is 1)
+    deploy_hold_exempt: bool = False                # 27 Nov 2026: a short job whose restart costs at most a re-run is never held by a waiting deploy
     catchup: bool = True                            # a job that never succeeded is due at once (first start / boot catch-up); False for jobs that send mail or follow visitors
     boot: bool = False                              # a first-start load: BOOT_LOAD_ENABLED=0 stops it from starting just because it never ran
     external: bool = False
@@ -211,9 +212,11 @@ LIMIT_POLICY: Dict[str, str] = {
     "coverage": "deadline: stops itself after --max-minutes 13 and records what it checked (limit 22)",
     "calendars": "fixed: two provider calendars (IPO and results dates); measured about 9 s",
     "ipo-prices": "deadline: no new file after --max-minutes 10 and at most --max-dates 250 listing dates a run, one file a second (limit 14)",
+    "deals": "deadline: no new request after --max-minutes 8, today's three NSE files plus at most --backfill-months 1 month of history (three requests), one a second, and it stops after 5 refusals (limit 12)",
     "ipo-gmp": "deadline: no new page or NSE request after --max-minutes 10, at most --limit 300 pages and --nse-limit 80 NSE books a run, one a second (limit 14)",
     "quotes": "deadline: no new slice after --max-minutes 7 (each slice followed up inside it), Dhan phase 90 s, a company 30 s (limit 10)",
     "alerts-live": "fixed: members' own alerts only; measured about 3 s",
+    "global-cues": "fixed: nine small FRED downloads (one series each); measured about 10 s",
     "lab-flow": "fixed: one Dhan quote call for every F&O stock and its two futures contracts; missing previous-session open interest is filled for at most 90 s a run, the rest next run (limit 4)",
     "lab-rsi": "deadline: stops starting Dhan calls after --max-minutes 6 (limit 9: the contract wants 3 minutes of room) and builds the grid from what is stored; stocks not reached keep their candles. Budget: about 27 runs a weekday x 210 F&O stocks, about 5,700 candle calls a day (about 6% of the 90,000 daily cap), at most 1 a second through the shared pacer (intraday.slot share=True); the 09:00 run and the runs after the closing pass make no call",
     "lab-candles": "deadline: stops starting Dhan calls after --max-minutes 6 (limit 10) and keeps what it stored; shares not reached go first next run (the fewest stored sessions, then the oldest last bar). Budget: about 210 calls for the first fill (one 89-day call per F&O share), then about 210 a weekday (one per share, the 19:30 run only for shares the 15:55 run missed), at most 1 a second through the shared pacer (intraday.slot share=True), well inside the 90,000 daily cap",
@@ -227,6 +230,8 @@ LIMIT_POLICY: Dict[str, str] = {
     "scores-export": "database: reads stored scores and screen lists only, at most one new day plus 3 back-fill days a run; measured in seconds",
     "presets": "database: builds the prebuilt screens from tables already held and runs the eleven chart-pattern scans on the stored daily candles; screens about 4 s, scans a few minutes (its own guard, so a scan problem never stops the screens)",
     "leadership": "database: weekly labels from stored prices, Saturdays only",
+    "watchlist-prices": "database: reads members' saved watchlists and stored daily closes; writes only the missing added prices; measured in seconds",
+    "peer-labels": "database: one time, builds the weekly peer-label record from the stored weekly readings (task #409)",
     "score-mf": "database: scores from tables already held; measured about 2 s",
     "mf-screen": "database: one transaction over tables already held; measured about 4 s",
     "backtest-leadership": "database: quarterly, stored weekly prices only",
@@ -237,7 +242,6 @@ LIMIT_POLICY: Dict[str, str] = {
     "logos": "measured: about 132 s against a 30-minute limit; the early warning watches it",
     "macro": "measured: about 50 s against a 20-minute limit; the early warning watches it",
     "macro-outlook": "database: scores 35 sectors from tables already held, no provider calls; measured about 5 s",
-    "flows-nse": "fixed: one request for the latest session; measured about 3 s",
     "flows": "measured: about 20 s against a 20-minute limit; the early warning watches it",
     "history-probe": "measured: a read-only count per source; the early warning watches it",
     "dhan-check": "fixed: a handful of calls that prove the credentials; limit 5 minutes",
@@ -283,6 +287,11 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("ipo-prices", ("refresh-ipo-prices", "--max-dates", "250", "--max-minutes", "10"), priority=3, max_runtime_min=14, weight_mb=120, honours_pause=False,
             stall_min=12, interval_min=30, sla=Sla("none"),
             what="Each listed IPO's listing-day open, high, low and close, and its latest close, from the NSE and BSE daily price files (all-IPOs table, IPO report)"),
+        # NSE posts the day's bulk and block files after the close: every 30 minutes from 16:00 to 22:00 IST on weekdays, and once in the morning
+        # (the previous evening's files if the evening runs missed them, and the next month of history). docs/DEALS.md
+        Job("deals", ("refresh-deals", "--backfill-months", "1", "--max-minutes", "8"), priority=3, max_runtime_min=12, weight_mb=60, honours_pause=False,
+            stall_min=10, interval_min=30, active_hours=(16, 21), day_rule=_weekdays, windows=(W("MORNING", 10),), sla=Sla("none"),
+            deploy_hold_exempt=True, what="NSE's bulk, block and short-selling deals (today's files, then two years of history a month a run): Bulk & Block Deals page, IPO report, company report"),
         Job("calendars", ("refresh-calendars",), priority=3, max_runtime_min=10, weight_mb=60, honours_pause=False, stall_min=10,
             interval_min=40, active_hours=(8, 23), windows=(W("MORNING", 4),), sla=Sla("active", 1.0), visitor_gate="env:RESULTS_NEED_VISITOR",
             owns=("results_calendar", "ipo_calendar"), what="IPO and results calendars (board-meeting dates)"),
@@ -342,7 +351,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("price-sections", ("refresh-price-sections", "--max-minutes", "40"), cls="bulk", priority=11, max_runtime_min=50, weight_mb=200, resumable=True,
             prerequisites=("candles",), probe="price-sections", min_gap_min=30,
             windows=(W("AFTER_CLOSE", 0), W("MORNING", 0)), sla=Sla("session", 12), owns=("price_sections",),
-            what="the price charts (1M to MAX, and 3Y on daily candles) of every stored report from daily_candles, after the candles job: every chart ends on the latest close, no part-day candle; no provider calls"),
+            deploy_hold_exempt=True, what="the price charts (1M to MAX, and 3Y on daily candles) of every stored report from daily_candles, after the candles job: every chart ends on the latest close, no part-day candle; no provider calls"),
         # weekend nights only, at the lowest bulk priority (owner, 18 Nov 2026; docs/JOBS.md "The sector job on weekend nights"): one full build a week on the
         # week's data up to Friday's close; every daily and weekly job of the night goes first; never on a weekday night
         Job("sectors", ("refresh-sectors",), cls="bulk", priority=95, max_runtime_min=90, weight_mb=SECTORS_WEIGHT_MB, stall_min=45, prerequisites=("technicals",), resumable=True,
@@ -367,7 +376,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("presets", ("refresh-presets",), cls="bulk", priority=42, max_runtime_min=40, weight_mb=350, windows=(W("NIGHT", 20), W("MORNING", 14)), sla=Sla("hours", 30),
             prerequisites=("prism", "price-sections"), catchup=False,
             probe="presets", min_gap_min=60,   # task #394: candles that arrive after the night's run move the lists the same day, with the charts
-            what="prebuilt screens: momentum and growth scores, industry breadth and theme states, every screen's list into the cache (after the Prism batch; database only)"),
+            deploy_hold_exempt=True, what="prebuilt screens: momentum and growth scores, industry breadth and theme states, every screen's list into the cache (after the Prism batch; database only)"),
         # task #326: one file per market day for the owner's archive, started by the presets job's completion (its probe sees the finished day without a file;
         # presets is its prerequisite, so it never reads while the lists are being rewritten). Stored results only: a few seconds. Back-fill of earlier days,
         # a few a run, only in the night shift. A run with nothing to do is a success (weekends, holidays).
@@ -397,6 +406,14 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="News sentiment (task #365): scores every news item and exchange filing not scored yet with the financial-news language model "
                  "(finlit/sentiment.py: an int8 ONNX DistilRoBERTa, one thread, about 300 MB), newest first, up to 40,000 a run; the score is "
                  "P(positive) - P(negative) from -1 to +1. Database only; continues where it stopped"),
+        # task #365 re-check (28 Nov 2026): the filings' own words for the sentiment job, which until then read only the exchange's subject line. Light
+        # (network-bound, one small PDF at a time, about 120 MB), its own lane beside the bulk jobs; resumable: every outcome is kept, the next run continues.
+        Job("filing-text", ("read-filings", "--max-minutes", "20", "--limit", "300"), priority=45, max_runtime_min=30, weight_mb=150, stall_min=20,
+            windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5,
+            what="Filing text (task #365): the opening paragraphs of exchange filings that have no text beyond their subject line, from the first two pages "
+                 "of their PDFs on the exchange's archive (letterhead, addresses and signatures taken out), for the sentiment score; newest first, 300 a run, "
+                 "none started after 20 min, one request at a time with a pause, robots.txt obeyed; routine filings are not fetched; a file that fails is "
+                 "tried again after 3, 9 and 27 days, a scan with no text is not asked for again (finlit/filing_text.py)"),
         Job("feed-sort", ("feed-sort", "--max-minutes", "20"), priority=45, max_runtime_min=30, weight_mb=120, stall_min=20,
             windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True,
             what="News & filings sorting (task #309): when the feed's sorting rules change (feed.SORT_RULES), re-sorts every stored filing once into result / "
@@ -412,6 +429,14 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("leadership", ("refresh-leadership", "--if-stale", "--backfill-from", "2022-10-01"), cls="bulk", priority=45, max_runtime_min=60, weight_mb=250,
             windows=(W("NIGHT", 144),), day_rule=_saturday, sla=Sla("hours", 192), boot=True, owns=("leadership",),
             what="weekly Leader / In line / Laggard labels (Saturday, after Friday's close)"),
+        # task #408: the price each watchlist entry was added at ("Since added"). While an entry saved before the page stored it has a close to take (probe
+        # "watchlist-prices"), fill it from the stored daily closes. Idempotent: once every entry has its price the probe says no and it does not run.
+        Job("watchlist-prices", ("backfill-watchlist-prices",), priority=46, max_runtime_min=10, weight_mb=80, stall_min=8, probe="watchlist-prices", min_gap_min=60,
+            sla=Sla("none"), catchup=False, owns=(), what="watchlist entries without an added price: the close of the day they were added, from the stored daily prices (task #408)"),
+        # task #409: one time. While the weekly peer-label record is empty and stored weekly readings exist (probe "peer-labels"), build it from them with
+        # the two-run rule, so every page reads one label from the day this ships, not from the next Saturday. Afterwards the probe says no: it never runs again.
+        Job("peer-labels", ("rebuild-peer-labels",), cls="bulk", priority=44, max_runtime_min=20, weight_mb=250, probe="peer-labels", min_gap_min=30,
+            sla=Sla("none"), catchup=False, owns=(), what="one time: the weekly peer-label record from the stored weekly readings (task #409)"),
         Job("portfolios", ("refresh-portfolios",), cls="bulk", priority=50, max_runtime_min=120, weight_mb=200, group="funds", windows=night_morning,
             sla=Sla("hours", 26), resumable=True, gate=FUNDS_GATE, boot=True, what="fund holdings, sector split and exit loads (resumable)"),
         Job("score-mf", ("score-mf",), cls="bulk", priority=55, max_runtime_min=60, weight_mb=250, group="funds", windows=night_morning,
@@ -447,13 +472,16 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("logos", ("refresh-logos",), priority=80, max_runtime_min=30, weight_mb=100, windows=(W("NIGHT", 20),), sla=Sla("hours", 60), what="company and fund-house logos"),
         Job("macro", ("refresh-macro",), priority=20, max_runtime_min=20, weight_mb=100, windows=(W("AFTER_CLOSE", 18, (19, 10)), W("MORNING", 14)),
             sla=Sla("hours", 30), owns=("macro",), what="India macro data (MoSPI, RBI)"),
+        Job("global-cues", ("refresh-global-cues",), priority=21, max_runtime_min=5, weight_mb=60, windows=(W("MORNING", 6), W("AFTER_CLOSE", 6)),
+            sla=Sla("hours", 30), what="Trading Lab Global cues: US yields, Fed funds, dollar index, EUR/JPY/CNY and WTI/Brent crude from FRED's public download (docs/GLOBAL-MARKETS.md)"),
         Job("macro-outlook", ("refresh-macro-outlook",), priority=22, max_runtime_min=10, weight_mb=100, windows=(W("AFTER_CLOSE", 8, (19, 40)), W("MORNING", 8)),
-            interval_min=360, probe="macro-outlook", min_gap_min=20, prerequisites=("macro", "flows-nse", "flows"), sla=Sla("hours", 30), owns=("macro_outlook",),
+            interval_min=360, probe="macro-outlook", min_gap_min=20, prerequisites=("macro", "flows"), sla=Sla("hours", 30), owns=("macro_outlook",),
             what="Macro & Sector Outlook: sector scores from the stored macro, flows and commodity series (database only; also when new data arrives)"),
-        Job("flows-nse", ("refresh-flows", "--only", "nse"), priority=19, max_runtime_min=10, weight_mb=100, windows=(W("AFTER_CLOSE", 1.5, (19, 10)), W("MORNING", 6)),
-            sla=Sla("hours", 30), owns=("flows",), what="the exchange's own FII/DII figures for the latest session"),
+        # flows-nse (the exchange's same-day FII/DII report on its own) was retired by the owner's written decision of 28 Nov 2026: NSE's Akamai refuses
+        # AWS and Cloudflare, so it failed every run. The `flows` job below keeps asking NSE on every run (its `nse` step: the same-day figure whenever
+        # NSE answers) and NSDL gives the official figures every day; a refused NSE step leaves `flows` "partial", which is a success. docs/JOBS.md.
         Job("flows", ("refresh-flows",), priority=21, max_runtime_min=20, weight_mb=100, windows=(W("AFTER_CLOSE", 1.5, (19, 10)), W("MORNING", 6)),
-            sla=Sla("hours", 30), owns=("flows",), what="FII/DII flows (NSDL, NSE archive files)"),
+            sla=Sla("hours", 30), owns=("flows",), what="FII/DII flows: NSDL (official, every day), NSE's same-day report whenever NSE answers, NSE archive files"),
         Job("history-probe", ("history-probe",), priority=85, max_runtime_min=15, weight_mb=100, windows=(W("NIGHT", 144),), sla=Sla("hours", 400),
             what="read-only count of yearly statements per source"),
         Job("dhan-check", ("dhan-check",), priority=85, max_runtime_min=5, weight_mb=60, windows=(W("NIGHT", 144), W("MORNING", 144)), sla=Sla("hours", 400),
