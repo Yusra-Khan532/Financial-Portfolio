@@ -1369,16 +1369,21 @@ async def feed(request: Request, kind: str = Query("news", pattern=FEED_KINDS), 
 @router.get("/feed/sentiment")
 async def feed_sentiment(request: Request, symbol: str = Query(..., max_length=20)):
     """Public. Task #365: the sentiment of one company's scored filings and news of the last two years (date, link, title, score, band, state; a routine
-    filing has no score and the band "routine"; an item with no words to read is left out), so the
+    filing has no score and the band "routine"; a Not scored item has status "not_scored" and no score or band), so the
     company report's News and filings section can show each item's score next to its own announcements (matched by link, else date and title)."""
     sym = symbol.strip().upper()
     if not SYMBOL.match(sym):
         raise fail(400, "invalid_symbol")
     async with request.app.state.store.pool.acquire() as conn:
-        rows = await conn.fetch("SELECT f.item_date, f.link, f.title, s.score AS s_score, s.state AS s_state FROM feed_items f JOIN feed_sentiment s ON s.feed_id = f.id "
-                                "WHERE f.symbol = $1 AND f.item_date >= current_date - 730 AND s.state <> 'empty' ORDER BY f.item_date DESC, f.id DESC LIMIT 1500", sym)
-    items = [{"date": r["item_date"].isoformat(), "link": r["link"], "title": r["title"], **(_sentiment_json(r) or {})} for r in rows]
-    return Response(content=json.dumps({"items": items}), media_type="application/json",
+        rows = await conn.fetch("SELECT f.item_date, f.link, f.title, s.score AS s_score, s.state AS s_state, s.content_source AS s_source, s.pos AS s_pos, "
+                                "s.neu AS s_neu, s.neg AS s_neg, s.facts AS s_facts FROM feed_items f JOIN feed_sentiment s ON s.feed_id = f.id "
+                                "WHERE f.symbol = $1 AND f.item_date >= current_date - 730 ORDER BY f.item_date DESC, f.id DESC LIMIT 1500", sym)
+    # Task #469 (v1.1 Section 11): every item is a document block with its status and content source; label, probs and confidence are null unless
+    # it was Scored; a Not scored item has no score and no band (the page shows no chip). The aggregate counts Scored items only (n_scored, n_total).
+    from ..sentiment import aggregate, document_block
+    blocks = [document_block(r) for r in rows]
+    items = [{"date": r["item_date"].isoformat(), "link": r["link"], "title": r["title"], **b} for r, b in zip(rows, blocks)]
+    return Response(content=json.dumps({"items": items, "aggregate": aggregate(blocks)}), media_type="application/json",
                     headers={"Cache-Control": "public, max-age=300, stale-while-revalidate=900"})
 
 
