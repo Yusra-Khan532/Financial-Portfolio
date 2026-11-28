@@ -84,6 +84,10 @@ export function DiscBlock({ d, name }: { d: PanelDisc; name: string }) {
 }
 
 /** The day of a candle as "20 Nov" (QA 23 Nov: the panel's price had no date, so a chart a close or two behind the list read as a wrong price). */
+/** Task #394 re-check 3 (founder's check, 29 Nov): the chart library keeps at least 0.5 px per candle by default, so a 3Y chart on daily candles
+ *  (about 745) in the panel's narrow plot showed only its newest ~15 months (HIKAL from 13 Jan 2025, SPORTKING from 2 May 2025) although all three
+ *  years were sent. A smaller minimum lets every range fit its whole history; zooming in still works as before. */
+export const MIN_BAR_SPACING = 0.05;
 export const candleDay = (t: string): string => { const d = new Date(`${String(t).slice(0, 10)}T00:00:00Z`); return Number.isNaN(d.getTime()) ? String(t) : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); };
 
 /** Weekly candles from daily bars: first open, highest high, lowest low, last close, the week's volume, dated on the last trading day. */
@@ -206,7 +210,7 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
       layout: { background: { type: ColorType.Solid, color: "transparent" }, textColor: pal.text, attributionLogo: false, panes: { enableResize: true, separatorColor: pal.line, separatorHoverColor: pal.strong } },
       grid: { vertLines: { visible: false }, horzLines: { visible: false } }, crosshair: { mode: CrosshairMode.Normal, vertLine: { color: pal.strong, labelBackgroundColor: pal.strong }, horzLine: { color: pal.strong, labelBackgroundColor: pal.strong } },
       rightPriceScale: { borderColor: pal.line, mode: compareOn ? PriceScaleMode.Percentage : log ? PriceScaleMode.Logarithmic : PriceScaleMode.Normal },
-      timeScale: { borderColor: pal.line, rightOffset: 4, minimumHeight: 28, fixLeftEdge: true, tickMarkFormatter: dayTick },     // C7: no empty slots left of the first candle
+      timeScale: { borderColor: pal.line, rightOffset: 4, minimumHeight: 28, fixLeftEdge: true, minBarSpacing: MIN_BAR_SPACING, tickMarkFormatter: dayTick },     // C7: no empty slots left of the first candle
     });
     chart.current = c;
     const T = (t: string) => t as Time;
