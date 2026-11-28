@@ -181,7 +181,10 @@ describe("RSI heatmap, the words and the look", () => {
   });
   it("the styles use tokens: no raw colour, radius and sizes from the scale, nothing at weight 800", () => {
     const css = readFileSync("src/styles/orderflow.css", "utf8");
-    const rsi = css.slice(css.indexOf("/* ---- RSI heatmap"), css.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
+    // the RSI section only: it ends at the next "/* ---- " section (other Lab tabs append theirs) or at the closing reduced-motion block
+    const start = css.indexOf("/* ---- RSI heatmap");
+    const after = css.slice(start + 8).search(/\/\* ---- |@media \(prefers-reduced-motion: reduce\)/);
+    const rsi = css.slice(start, after < 0 ? undefined : start + 8 + after);
     expect(rsi.length).toBeGreaterThan(500);
     expect(rsi).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|font-weight: 800/i);
     for (const m of rsi.matchAll(/border-radius: ([^;]+);/g)) expect(m[1]).toMatch(/^var\(--(ui-r-mark|r-ctl|r-card|ui-r-pill)\)$/);
