@@ -19,16 +19,17 @@ function stripSize(media: string): number {
 
 describe("landing hero (#121)", () => {
   it("has the picture's heading, paragraph, buttons and ticks", () => {
-    expect(tsx).toContain("<h1 className=\"ui-title ui-title--marketing\" id=\"hh-title\">Research deeper.<br /><em>Invest with clarity.</em></h1>");
+    expect(tsx).toContain("<h1 className=\"ui-title ui-title--marketing\" id=\"hh-title\">Research deeper<br /><em>Invest with clarity</em></h1>");   // 29 Nov pack, change 3
     expect(tsx).toContain("Explore statistical scoring models, customizable analytical tools, comprehensive company reports, sector insights and much more—all in one platform.");
-    expect(tsx).toMatch(/className="btn lg hh-go"[^>]*href="#platform"[^>]*>Explore the platform/);
+    expect(tsx).toMatch(/className="btn lg hh-go"[^>]*href="\/login\?mode=signup"[^>]*>Start free/);   // 29 Nov pack, change 4: one Start free button
+    expect(tsx).not.toContain("Explore the platform");
     expect(tsx).toContain("See a sample company report");
     for (const t of ["Check a company you own", "Updated after every market close"]) expect(tsx).toContain(t);
     expect(tsx).toContain("Information only, not investment advice.");
   });
-  it("drops the #118 pieces the picture does not have, and never says Free", () => {
+  it("drops the #118 pieces the picture does not have; the only 'free' is the 29 Nov pack's Start free button", () => {
     for (const gone of ["hh-feats", "hh-curve", "hh-swoosh", "Research with", "Explore every listed company"]) expect(tsx).not.toContain(gone);
-    expect(tsx).not.toMatch(/\bfree\b/i);
+    expect(tsx.match(/\bfree\b/gi) ?? []).toEqual(["free"]);   // "Start free" (29 Nov pack, change 1); no "Free plan" or "free account" in the hero
   });
   it("makes the Quantify line bigger than before on desktop and phone", () => {
     expect(stripSize("min-width: 1100px")).toBeGreaterThan(24);

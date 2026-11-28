@@ -75,12 +75,13 @@ describe("task #411: the combined plan's data (goliveData.js, one source)", () =
 });
 
 describe("task #411: the markup", () => {
-  it("no figcaption under the hero video: no Product tour label, no jump-to chips", () => {
+  it("no figcaption under the hero video and no jump-to chips; the only label is the 29 Nov control bar's (change 5)", () => {
     const { container } = render(<GoLiveMarkup tour={TOUR} />);
     const fig = container.querySelector("#lp-vid")!;
     expect(fig.querySelector("figcaption")).toBeNull();
-    expect(fig.textContent).not.toMatch(/Product tour/i);
     expect(fig.querySelector(".lp-vid-c")).toBeNull();
+    expect(fig.querySelectorAll("h2, h3")).toHaveLength(0);                       // no "Product tour" heading (28 Nov, change 5)
+    expect(fig.querySelector(".lp-vc-k")!.textContent).toBe("Product tour · 40 sec");
   });
   it("FinLit Prism is built on the page (HTML, no pictures): the ring 57.9, the four parts, the technical views and the caption", () => {
     const { container } = render(<GoLiveMarkup tour={TOUR} />);

@@ -46,9 +46,9 @@ describe("task #436 (10): the strip line above the hero", () => {
   it("three phrases in one colour (no green em) and no full stop", () => {
     const { container, stop } = landing();
     const strip = container.querySelector(".hh-strip")!;
-    expect(strip.textContent).toBe("Quantify the market×Research deeper×Track what matters");
+    expect(strip.textContent).toBe("Quantify the market×Analyse every company×Track what matters");   // 29 Nov pack, change 2
     expect(strip.querySelector("em")).toBeNull();
-    expect([...strip.querySelectorAll("span")].map((s) => s.textContent)).toEqual(["Quantify the market", "Research deeper", "Track what matters"]);
+    expect([...strip.querySelectorAll("span")].map((s) => s.textContent)).toEqual(["Quantify the market", "Analyse every company", "Track what matters"]);
     stop();
   });
 });
@@ -96,9 +96,10 @@ describe("task #436 (11): prices hidden until payments open", () => {
     const t = container.querySelector("#lp-cq")!.textContent!;
     expect(t.split("₹").length - 1).toBe(1);   // one ₹ only: Free's
     expect(container.querySelector(".lq-head .lq-pr.free")!.textContent).toBe("₹0");
-    const go = [...container.querySelectorAll("[data-goplan] .lp-go-p em")].map((e) => e.textContent);
+    // 29 Nov pack, change 14: each card names its plan and has no "Price coming soon" line
+    const go = [...container.querySelectorAll("[data-goplan] .lp-go-p")];
     expect(go.length).toBeGreaterThan(0);
-    for (const e of go) expect(["Price coming soon", "Free"]).toContain(e);
+    for (const e of go) { expect(e.textContent).not.toContain("Price coming soon"); expect(e.textContent!.trim().length).toBeGreaterThan(0); }
     stop();
   });
   it("phone: the plan view reads Coming soon", () => {

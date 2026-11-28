@@ -13,7 +13,7 @@ const rs = (v: number) => "₹" + nf(v, v % 1 === 0 ? 0 : Math.abs(v) < 10 ? 2 :
 const dShort = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
 
 /** Times subscribed per category, on one scale; the overall figure as a line. */
-export function BookBars({ cats, total }: { cats: BookCategory[]; total: number }) {
+export function BookBars({ cats, total, source = "NSE" }: { cats: BookCategory[]; total: number; source?: "NSE" | "InvestorGain" }) {
   const max = Math.max(total, ...cats.map((c) => c.times), 1);
   return (
     <ChartZoom label="Times subscribed by investor category">
@@ -22,7 +22,7 @@ export function BookBars({ cats, total }: { cats: BookCategory[]; total: number 
           <li key={c.key}><span className="ir-bl">{c.label}</span>
             <span className="ir-bt"><i style={{ width: `${Math.max(0.6, (c.times / max) * 100)}%`, background: colourOf(c.key) }} /><em style={{ left: `${(total / max) * 100}%` }} aria-hidden="true" /></span>
             <b>{nf(c.times, 2)}x</b></li>))}
-        <li className="ir-tot"><span className="ir-bl">Overall, NSE book</span><span className="ir-bt"><i style={{ width: `${(total / max) * 100}%` }} /></span><b>{nf(total, 2)}x</b></li>
+        <li className="ir-tot"><span className="ir-bl">{source === "NSE" ? "Overall, NSE book" : "Overall"}</span><span className="ir-bt"><i style={{ width: `${(total / max) * 100}%` }} /></span><b>{nf(total, 2)}x</b></li>
       </ul>
     </ChartZoom>
   );
