@@ -165,6 +165,11 @@ describe("Order Flow > Stock radar", () => {
     expect(document.querySelector(".srad-main .srad-svg")!.getAttribute("aria-label")).toMatch(/^Stock radar\. POLICYBZR \(rising, 5 of 5 facts\)/);
     expect((fetch as unknown as { mock: { calls: string[][] } }).mock.calls.every((c) => /\/api\/lab\/(access|flow)$/.test(String(c[0])))).toBe(true);   // no route of its own
   });
+  it("its own method is named for the radar, so it does not read as a second copy of the page's \"How it is worked out\"", async () => {
+    wrap("/lab/flow?view=radar"); await settle();
+    const summaries = [...document.querySelectorAll("details.oflow-how summary")].map((s) => s.textContent);
+    expect(summaries).toEqual(["How the radar is worked out", "How it is worked out"]);
+  });
   it("before the first snapshot it says when one comes", async () => {
     flow = { ready: false, reason: "The first snapshot is taken in the next market session (every few minutes, 09:15 to 15:30 IST, weekdays)." };
     wrap("/lab/flow?view=radar"); await settle();

@@ -177,7 +177,7 @@ export function StockRadar({ stocks, lines }: { stocks: FlowStock[]; lines: Flow
           </div>))}
       </div></ChartZoom>
       </div>
-      <details className="oflow-how"><summary>How it is worked out</summary><p className="muted oflow-method">
+      <details className="oflow-how"><summary>How the radar is worked out</summary><p className="muted oflow-method">
         Each axis is one of the Flow board's five facts, measured along the stock's own move (up for a rising stock, down for a falling one) on a scale from the centre (0) to the rim (1). The dashed ring at the middle is where the fact begins: outside it the fact is met.
         New positions: 0.5 + OI change ÷ 10 (open interest down 5% at the centre, no change on the ring, up 5% at the rim).
         VWAP side: 0.5 + the gap from VWAP on the move's side ÷ 2 (1% on the other side at the centre, 1% on the move's side at the rim).
