@@ -125,10 +125,28 @@ export class ApiError extends Error {
   }
 }
 
+/** Task #466: what a member reads when the answer came from the network in front of FinLit (Cloudflare), not from FinLit's server. Cloudflare puts its
+ *  own page or JSON in place of any 502/504 the server sends, and answers 520-527 itself when it cannot reach it, so its text ("The origin web server
+ *  returned an invalid or incomplete response to Cloudflare...") was shown word for word on the Concall Monitor's AI Summary. */
+export const GATEWAY_DETAIL = "FinLit's server did not answer this just now. Please try again in a few minutes.";
+const GATEWAY_STATUSES = new Set([502, 504, 520, 521, 522, 523, 524, 525, 526, 527, 530]);
+/** True for an error body Cloudflare wrote (its JSON error carries a ray ID and a type address on cloudflare.com); FinLit's own never does. */
+export function isGatewayBody(raw: unknown): boolean {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return false;
+  const r = raw as { ray_id?: unknown; rayId?: unknown; cloudflare_error?: unknown; type?: unknown };
+  return typeof r.ray_id === "string" || typeof r.rayId === "string" || r.cloudflare_error === true || (typeof r.type === "string" && /cloudflare/i.test(r.type));
+}
+/** The error body for an answer that is not FinLit's own: Cloudflare's JSON, or an empty / non-JSON body with a gateway status. */
+function gatewayOr(status: number, raw: unknown, body: ApiError["body"]): ApiError["body"] {
+  if (isGatewayBody(raw) || (GATEWAY_STATUSES.has(status) && !body.status && !body.detail)) return { status: "gateway", detail: GATEWAY_DETAIL };
+  return body;
+}
+
 /** FastAPI wraps errors as {detail: {status, detail}} (or a list for validation errors); flatten to one shape. */
 export function errorBody(raw: unknown): ApiError["body"] {
   const r = raw as { detail?: unknown; status?: string } | null;
   if (!r) return {};
+  if (isGatewayBody(r)) return { status: "gateway", detail: GATEWAY_DETAIL };
   if (r.detail && typeof r.detail === "object" && !Array.isArray(r.detail)) return r.detail as ApiError["body"];
   if (Array.isArray(r.detail)) return { status: "invalid", detail: "Please check what you entered and try again." };
   return r as ApiError["body"];
@@ -149,7 +167,7 @@ export async function apiSend<T = { status?: string }>(method: "POST" | "PUT" | 
   let data: unknown = null;
   try { data = await res.json(); } catch { /* empty body */ }
   if (!res.ok) {
-    const b = errorBody(data);
+    const b = gatewayOr(res.status, data, errorBody(data));
     b.retryAfter = Number(res.headers.get("Retry-After") || 0) || b.retryAfter;
     throw new ApiError(res.status, b);
   }
@@ -161,6 +179,7 @@ export async function apiGet<T>(path: string, init?: RequestInit): Promise<T> {
   if (res.status === 202 || !res.ok) {
     let body: ApiError["body"] = {};
     try { body = errorBody(await res.json()); } catch { /* not JSON */ }
+    body = gatewayOr(res.status, null, body);
     body.retryAfter = Number(res.headers.get("Retry-After") || 0) || undefined;
     throw new ApiError(res.status, body);
   }
