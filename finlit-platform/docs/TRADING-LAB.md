@@ -214,7 +214,7 @@ colour, dash and marker). Pointing at an axis shows each stock's fact, its numbe
 the most facts lined up each way (choosing one shows it). Describe-only: it says where each stock stands against the five facts, never what to do.
 ### Time Machine (built 26 Nov 2026)
 Tab `/lab/flow?view=timemachine`, route `POST /api/lab/timemachine` (Lab members only, `no-store`; `backend/finlit/lab/timemachine.py`), on the
-5-minute candles stored by the job `lab-candles` (`backend/finlit/lab/candles5m.py`, table `candles_5m`, migration 155).
+5-minute candles stored by the job `lab-candles` (`backend/finlit/lab/candles5m.py`, table `candles_5m`, migration 156).
 * **The plan:** an F&O stock, a date D (a weekday, at most 7 days ahead, with at least 20 full stored sessions before it), a start time t0 (09:15 when
   left out, on a 5-minute bar), a start price P, a lower level L and an upper level U (each 0.1% to 20% from P; all three rounded to the 0.05 price
   step) and a flat-by time F (a multiple of 5 minutes, at least t0 + 5, at most 15:30). A fault answers 422 `{"status": "invalid", "field", "detail"}`;
