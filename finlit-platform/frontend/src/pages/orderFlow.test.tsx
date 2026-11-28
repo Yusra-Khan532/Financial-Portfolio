@@ -145,7 +145,8 @@ describe("Order Flow > Strategy backtest tab", () => {
   it("is listed after Stock zones, before Trading journal, and opens the backtest of one stock", async () => {
     wrap("/lab/flow?view=backtest"); await settle();
     const tabs = within(screen.getByRole("navigation", { name: "Order Flow views" })).getAllByRole("link").map((a) => a.textContent);
-    expect(tabs).toEqual(["Market depth", "Flow board", "Money Flow", "Option Pulse", "Global cues", "Stock zones", "Strategy backtest", "Trading journal"]);
+    expect(tabs.slice(0, 6)).toEqual(["Market depth", "Flow board", "Money Flow", "Option Pulse", "Global cues", "Stock zones"]);   // other Lab tabs may sit between Stock zones and Trading journal
+    expect(tabs.indexOf("Strategy backtest")).toBeGreaterThan(tabs.indexOf("Stock zones")); expect(tabs.indexOf("Strategy backtest")).toBeLessThan(tabs.indexOf("Trading journal"));
     const tab = screen.getByRole("link", { name: "Strategy backtest" });
     expect(tab.getAttribute("href")).toBe("/lab/flow?view=backtest");
     expect(tab.getAttribute("aria-current")).toBe("page");
@@ -174,7 +175,8 @@ describe("Order Flow > Stock radar", () => {
   it("is a tab after Stock zones (before Trading journal), and draws the stock with the most facts from the board's own snapshot", async () => {
     wrap("/lab/flow?view=radar"); await settle();
     const tabs = within(screen.getByRole("navigation", { name: "Order Flow views" })).getAllByRole("link").map((a) => a.textContent);
-    expect(tabs).toEqual(["Market depth", "Flow board", "Money Flow", "Option Pulse", "Global cues", "Stock zones", "Stock radar", "Trading journal"]);
+    expect(tabs.slice(0, 6)).toEqual(["Market depth", "Flow board", "Money Flow", "Option Pulse", "Global cues", "Stock zones"]);   // other Lab tabs may sit between Stock zones and Trading journal
+    expect(tabs.indexOf("Stock radar")).toBeGreaterThan(tabs.indexOf("Stock zones")); expect(tabs.indexOf("Stock radar")).toBeLessThan(tabs.indexOf("Trading journal"));
     expect(screen.getByRole("link", { name: "Stock radar" }).getAttribute("aria-current")).toBe("page");
     expect(screen.getByRole("heading", { name: "Stock radar" })).toBeTruthy();
     expect(document.querySelector(".srad-main .srad-svg")!.getAttribute("aria-label")).toMatch(/^Stock radar\. POLICYBZR \(rising, 5 of 5 facts\)/);
