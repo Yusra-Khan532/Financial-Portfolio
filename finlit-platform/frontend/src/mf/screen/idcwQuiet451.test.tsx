@@ -52,6 +52,8 @@ describe("task #451: no Growth-option words under an IDCW row's figures on the s
   it("the note under the table says what the italics mean", () => {
     const { getByTestId } = table();
     expect(getByTestId("plan-note").textContent).toContain(IDCW_NOTE);
+    // the note must be true on a phone and with a keyboard: the figures have no tap or focus tip, so it does not ask for one
+    expect(IDCW_NOTE).not.toMatch(/hover|tap|click/i);
   });
   it("other pages keep the visible label (the change is the screener's only)", () => {
     const { container } = render(<ScoreCell item={inherited} locked={false} why="" />);
