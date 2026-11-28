@@ -121,6 +121,17 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
   };
   const nr = (fields: string[]) => fields.filter((f) => f in q.rng).length;
   const [fig, setFig] = useUiState<Record<string, string>>("mfscreen.figs", {});
+  /** Task #459 (team, 28 Nov 2026): picking a figure chip (Asset split "Other", Risk "Worst month" …) swaps the slider under the chips, and in a short
+   *  page that slider landed below the filter box's bottom edge with its heading cut in half. Once it has drawn, the box scrolls just enough to show the
+   *  whole slider block ("nearest": nothing moves when it is already in view). */
+  const revealSlider = (chip: HTMLElement) => {
+    const chips = chip.closest(".mfs-chips");
+    window.setTimeout(() => {
+      let el = chips?.nextElementSibling ?? null;
+      while (el && !el.classList.contains("mfs-rf")) el = el.nextElementSibling;
+      el?.scrollIntoView?.({ block: "nearest" });
+    }, 0);
+  };
   /** A group whose chips pick the figure the slider works on, and whose tabs pick the period (spec section 1). */
   const figured = (id: string, figs: Fig[], tabLabel = "Period") => {
     const cur = figs.find((f) => f.label === fig[id]) ?? figs[0];
@@ -130,7 +141,7 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
       <>
         <div className="fgx-chips mfs-chips" role="group" aria-label="Which figure the slider works on">
           {figs.map((f) => { const on = f.label === cur.label, act = fieldsOf([f]).some((x) => x in q.rng); return (
-            <button key={f.label} type="button" className={"fgx-chip" + (on ? " is-on" : "") + (act && !on ? " has-set" : "")} aria-pressed={on} onClick={() => setFig({ ...fig, [id]: f.label })}>{on && <i aria-hidden="true">&#10003;</i>}{f.label}{act && <b className="mfs-dot" aria-label="has a range set" />}</button>); })}
+            <button key={f.label} type="button" className={"fgx-chip" + (on ? " is-on" : "") + (act && !on ? " has-set" : "")} aria-pressed={on} onClick={(e) => { setFig({ ...fig, [id]: f.label }); if (!on) revealSlider(e.currentTarget); }}>{on && <i aria-hidden="true">&#10003;</i>}{f.label}{act && <b className="mfs-dot" aria-label="has a range set" />}</button>); })}
         </div>
         {cur.tabs && <Tabs label={tabLabel} value={tab!.v} items={cur.tabs.map((t) => ({ v: t.v, label: t.label }))} onPick={(v) => setFig({ ...fig, [id + ":t"]: v })} />}
         {rf(field)}

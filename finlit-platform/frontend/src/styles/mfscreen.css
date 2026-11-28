@@ -255,3 +255,8 @@
 .mfs-main > .mfs-pages { margin: 16px 0 0; }
 .mfs-main > .mfs-fine { margin-top: 16px; }
 .mfs-main > .mfs-glance-wrap > :last-child { margin-bottom: 0; }   /* its 18px margin collapsed through the 16px gap */
+
+/* task #459 (team, 28 Nov 2026): a picked figure chip scrolls its slider block into view (Panel.tsx, revealSlider); it stops 12px clear of the filter
+   box's edge, and on a phone clear of the fixed bottom bar (under 860px, --ui-bar-h), so the slider's heading is never cut by either. */
+.mfs-panel .mfs-rf { scroll-margin: 12px 0; }
+@media (max-width: 860px) { .mfs-panel .mfs-rf { scroll-margin-bottom: calc(var(--ui-bar-h) + 12px + env(safe-area-inset-bottom, 0px)); } }
