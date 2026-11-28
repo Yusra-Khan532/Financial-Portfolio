@@ -121,13 +121,15 @@ async def test_routine_filings_are_stored_as_routine_and_a_changed_text_is_score
         meet = await item(conn, "document", "Analysts/Institutional Investor Meet/Con. Call Updates", "Larsen & Toubro Limited has informed the Exchange about Schedule of meet", NSE + "m.pdf", 3)
     res = await S.score_pending(store, limit=100, max_minutes=1)
     assert res["scored"] == 3 and res["routine"] == 2 and res["left"] == 0 and res["model"] == f"fake-1+{S.TEXT_RULES}"
-    assert res["byKind"] == {"news": {"read": 1, "neutral": 1, "neutralShare": 1.0}} and res["status"] == "ok"   # one item is too few to warn about
+    # task #469 (v1.1 gate): the order's bare subject line is Not scored: nothing was read, so no kind has readings and nothing warns
+    assert res["byKind"] == {} and res["empty"] == 1 and res["notScored"] == {"no content": 1} and res["status"] == "ok"
     assert res["filings"] == {"pdfRead": 0, "pdfFailed": 0, "noText": 0, "tooLarge": 0}
     async with store.pool.acquire() as conn:
-        rows = {r["feed_id"]: dict(r) for r in await conn.fetch("SELECT feed_id, score, state, text_hash FROM feed_sentiment")}
+        rows = {r["feed_id"]: dict(r) for r in await conn.fetch("SELECT feed_id, score, state, text_hash, content_source, parser_version FROM feed_sentiment")}
     assert rows[esop]["state"] == "routine" and rows[esop]["score"] is None and rows[meet]["state"] == "routine"
-    assert rows[order]["state"] == "read" and rows[order]["score"] == 0.0 and rows[order]["text_hash"]
-    assert m.seen == ["Bagging/Receiving of orders/contracts"]           # the routine ones were never read by the model
+    assert rows[order]["state"] == "empty" and rows[order]["score"] is None and rows[order]["content_source"] == "none" and rows[order]["text_hash"]
+    assert rows[order]["parser_version"] == S.PARSER_VERSION
+    assert m.seen == []                                                  # the routine ones and the bare subject line were never read by the model
     again = await S.score_pending(store, limit=100, max_minutes=1)
     assert again["scored"] == 0                                           # nothing changed: nothing scored again
     async with store.pool.acquire() as conn:                             # the filing's words arrive (the filing-text job)
@@ -137,7 +139,7 @@ async def test_routine_filings_are_stored_as_routine_and_a_changed_text_is_score
     assert third["scored"] == 1 and third["withText"] == 1
     async with store.pool.acquire() as conn:
         r = await conn.fetchrow("SELECT score, state FROM feed_sentiment WHERE feed_id = $1", order)
-    assert r["state"] == "read" and r["score"] == pytest.approx(0.8)
+    assert r["state"] == "read" and r["score"] == pytest.approx(0.8)     # the content arrived: Scored, from the PDF
     assert m.seen[-1].startswith("Bagging/Receiving of orders/contracts. Two L&T verticals have jointly won an order")
     monkeypatch.setattr(S, "TEXT_RULES", "lead-test")                   # a change of rules reads every item again (gradually, within the job's limits)
     assert (await S.score_pending(store, limit=2, max_minutes=1))["scored"] == 2
@@ -149,13 +151,14 @@ async def test_the_job_warns_but_never_fails_when_most_of_a_kind_reads_neutral(s
     async with store.pool.acquire() as conn:
         await clean(conn)
         for i in range(60):
-            await item(conn, "document", "Updates", f"Larsen & Toubro Limited has informed the Exchange about Intimation {i}", NSE + f"d{i}.pdf", 1)
+            await item(conn, "document", "Updates", f"Larsen & Toubro Limited has informed the Exchange about intimation number {i} under the listing rules, "
+                       "with the company's letter enclosed for the exchange's record", NSE + f"d{i}.pdf", 1)
         for i in range(10):
             await item(conn, "news", "Updates", f"L&T has won an order number {i} worth Rs 500 crore", NSE + f"n{i}.pdf", 1)
     res = await S.score_pending(store, limit=1000, max_minutes=1)
     assert res["ok"] and res["scored"] == 70 and res["status"] == "partial"
-    assert res["byKind"]["document"] == {"read": 60, "neutral": 60, "neutralShare": 1.0}
-    assert "document 100% neutral of 60" in res["why"] and res["warnings"] == [res["why"]]
+    assert res["byKind"]["document"] == {"read": 60, "neutral": 60, "zero": 60, "neutralShare": 1.0, "zeroShare": 1.0}
+    assert "document 100% neutral of 60" in res["why"] and "document 100% at exactly 0.00 of 60" in res["why"] and len(res["warnings"]) == 2   # v1.1 Section 9
     from finlit.jobs.reasons import explain
     assert "document 100% neutral" in explain(res)                        # what the supervisor puts in the job's status (degraded, not failed)
 
@@ -176,4 +179,6 @@ async def test_the_apis_give_routine_filings_as_routine(store):  # noqa: F811
     assert feed[esop] == {"score": None, "band": "routine"} and feed[order] == {"score": 0.62, "band": "clearly_positive"} and feed[empty] is None
     by_link = {i["link"]: i for i in snt}
     assert by_link[NSE + "e.pdf"]["band"] == "routine" and by_link[NSE + "e.pdf"]["score"] is None
-    assert by_link[NSE + "o.pdf"]["score"] == 0.62 and NSE + "x.pdf" not in by_link      # no words to read: left out, never a made-up 0
+    o, x = by_link[NSE + "o.pdf"], by_link[NSE + "x.pdf"]
+    assert o["score"] == 0.62 and o["status"] == "scored" and o["label"] == "positive" and o["probs"] == [0.08, 0.22, 0.7] and o["confidence"] == 0.7
+    assert x["status"] == "not_scored" and x["score"] is None and x["band"] is None and x["label"] is None   # task #469: Not scored, never a made-up 0
