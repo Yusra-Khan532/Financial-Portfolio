@@ -228,6 +228,18 @@ def test_the_organization_names_its_founder_and_linkedin_and_never_a_made_up_pho
     assert "telephone" not in json.dumps(org) and "0000000" not in json.dumps(org)
 
 
+def test_the_company_timeline_is_a_public_page_and_each_company_timeline_is_known():
+    """Task #470: the Company timeline (/timeline) holds the filings, news and presentations with their filters and the Sentiment analysis that left the
+    company report; /timeline/<SYMBOL> is one company's. Both must be known, or the server answers 404, and neither is private."""
+    assert seo.is_known("timeline") is True and seo.is_known("timeline/RELIANCE") is True
+    assert seo.is_known("timeline/RELIANCE/extra") is False
+    assert not seo.is_private("timeline") and not seo.is_private("timeline/TCS")
+    page = seo.inject(INDEX, seo.render_static(BASE, "timeline"))
+    assert f'<link rel="canonical" href="{BASE}/timeline">' in page and "<h1>Company timeline</h1>" in page
+    assert 'path="timeline"' in APP_TSX and 'path="timeline/:symbol"' in APP_TSX
+    assert seo.render_generic(BASE, "timeline/TCS").status == 200
+
+
 def test_a_long_fund_name_is_cut_at_a_whole_word_in_the_title():
     import datetime
     row = {"name": "Aditya Birla Sun Life Banking & PSU Debt Fund", "amc": "A", "category": "Debt - Banking", "plan": "Direct", "option_class": "Growth", "nav": 1.0, "nav_date": datetime.date(2026, 11, 9), "active": True}

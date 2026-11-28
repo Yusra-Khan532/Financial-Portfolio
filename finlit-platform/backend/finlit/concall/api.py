@@ -12,6 +12,7 @@ POST /api/concalls/summary         the AI summary of a call, written once from i
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import logging
@@ -34,6 +35,19 @@ CACHE_SECONDS = 300
 PAGE_MAX = 60
 DISCLAIMER = "Describes what the company said on its call, from its own filings; not a recommendation. Information only, not investment advice."
 SUMMARY_CHARS = 60000
+
+
+# Task #466: Cloudflare, in front of this server, puts its own page in place of any 502 or 504 the server sends ("The origin web server returned an
+# invalid or incomplete response to Cloudflare..."), so a member never read the reason below and the Concall Monitor showed Cloudflare's words. A
+# failure of the moment (the exchange did not give the file, the summary could not be written) is answered 503 with Retry-After, which reaches the page.
+AGAIN = 503
+RETRY_AFTER = "120"
+
+
+def _again(code: str, detail: str) -> Exception:
+    e = fail(AGAIN, code, detail)
+    e.headers = {**NO_STORE, "Retry-After": RETRY_AFTER}
+    return e
 
 
 def _json(body: Any, status: int = 200, headers: Optional[Dict[str, str]] = None) -> Response:
@@ -206,6 +220,38 @@ async def transcript(request: Request, link: str = Query(..., max_length=600)):
                   "source": "The transcript the company filed with NSE"})
 
 
+# The frame page's one style, allowed by its hash in the page's Content-Security-Policy (no other style or script can run there).
+FRAME_STYLE = "body{margin:20px;font:15px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif}a{color:inherit;text-underline-offset:2px}"
+FRAME_CSP = ("default-src 'none'; style-src 'sha256-" + base64.b64encode(hashlib.sha256(FRAME_STYLE.encode()).digest()).decode()
+             + "'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'")
+
+
+def _not_given_page(link: str, why: str) -> str:
+    """The page the presentation's frame shows when the exchange did not give the file: the reason and the exchange's own link (opens in a new tab)."""
+    from html import escape
+    return ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"color-scheme\" content=\"light dark\">"
+            f"<title>File not available just now</title><style>{FRAME_STYLE}</style></head><body><p>The exchange did not give this file to FinLit just now"
+            f"{' (' + escape(why[:160]) + ')' if why else ''}. Try again in a few minutes, or "
+            f"<a href=\"{escape(link, quote=True)}\" target=\"_blank\" rel=\"noopener noreferrer\">open it from the exchange</a>.</p></body></html>")
+
+
+def _plain_reason(e: Exception) -> str:
+    """FinLit's own words for why the exchange did not give a file. The fetcher's message (a status line, a host, a robots.txt path, a network
+    error's class name) stays in the server log only: the reader sees one of these fixed sentences, never text that came from the exception."""
+    from ..earnings.transcripts import Blocked
+    if isinstance(e, Blocked):
+        return "the exchange's site turned the request away"
+    msg = str(e)
+    if msg == "HTTP 404":
+        return "the exchange's site says the file is not there"
+    if msg.startswith("HTTP "):
+        return "the exchange's site answered with an error"
+    if msg == "not a PDF":
+        return "the exchange's site sent a page instead of the PDF"
+    if "larger than the cap" in msg:
+        return "the file is larger than FinLit opens"
+    return "the exchange's site did not answer"
+
 @router.get("/file")
 async def file(request: Request, link: str = Query(..., max_length=600)):
     from ..earnings.transcripts import DOC_PDF_BYTES, Blocked, FetchFailed, Fetcher
@@ -215,7 +261,10 @@ async def file(request: Request, link: str = Query(..., max_length=600)):
     try:
         pdf = await f.pdf(link, DOC_PDF_BYTES)
     except (Blocked, FetchFailed) as e:
-        raise fail(502, "not_given", f"The exchange did not give the file just now ({e}). Open it from the exchange instead.") from None
+        # Shown inside the page's frame, so a short page that says why and links the exchange's own copy (never Cloudflare's 502 page, see AGAIN).
+        log.info("concall file not given for %s: %s", link[-60:].replace("\r", " ").replace("\n", " "), str(e)[:200].replace("\r", " ").replace("\n", " "))
+        return Response(content=_not_given_page(link, _plain_reason(e)), status_code=AGAIN, media_type="text/html; charset=utf-8", headers={
+            **NO_STORE, "Retry-After": RETRY_AFTER, "X-Frame-Options": "SAMEORIGIN", "Content-Security-Policy": FRAME_CSP})
     finally:
         await f.aclose()
     # Shown inside this site's own page only: this response may be framed by the same site (the API's default refuses every frame).
@@ -473,9 +522,11 @@ async def summary(request: Request, body: SummaryIn, ctx: Ctx = Depends(secure_c
         try:
             pages, _ = await _read_pages(store, {"link": body.link, "title": row["title"], "date": row["filed"]}, row["symbol"],
                                          "Call transcript" if row["kind"] == "transcript" else "Investor presentation")
-        except (DamagedFile, ToolError, TimeoutError):
-            raise fail(502, "not_given", "The exchange did not give the file just now, so no summary was written and none of your summaries was used. "
-                       "Try again in a few minutes.") from None
+        except (DamagedFile, ToolError, TimeoutError) as e:
+            log.info("concall summary: file not given for %s: %s", body.link[-60:].replace("\r", " ").replace("\n", " "),
+                     str(e)[:200].replace("\r", " ").replace("\n", " "))
+            raise _again("not_given", "The exchange did not give the file to FinLit just now, so no summary was written and none of your summaries "
+                         "was used. Try again in a few minutes.") from None
     if not any(p.strip() for p in pages or []):
         raise fail(422, "no_text", "The file is a scan with no text, so FinLit cannot summarise it; none of your summaries was used.")
     n = await quota.take(store.pool, ctx.user_id, cap, month, "summary")
@@ -490,7 +541,7 @@ async def summary(request: Request, body: SummaryIn, ctx: Ctx = Depends(secure_c
         text = ""
     if not text:
         await quota.give_back(store.pool, ctx.user_id, month, "summary")
-        raise fail(502, "not_written", "The summary could not be written just now; none of your summaries was used. Try again in a few minutes.")
+        raise _again("not_written", "The summary could not be written just now; none of your summaries was used. Try again in a few minutes.")
     async with store.pool.acquire() as conn:
         await conn.execute("INSERT INTO concall_summaries (link, symbol, source_kind, text, pages, model) VALUES ($1,$2,$3,$4,$5,$6) "
                            "ON CONFLICT (link) DO NOTHING", body.link, row["symbol"], row["kind"], text, len(pages), st.ask_model)

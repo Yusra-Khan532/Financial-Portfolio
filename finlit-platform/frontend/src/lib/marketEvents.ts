@@ -74,7 +74,7 @@ export const todayIST = (now = new Date()) => new Date(now.getTime() + 5.5 * 360
 /** The five sections, in the pack's order; the page opens on Announcements. Old addresses of the two removed calendars lead to their pages. */
 export const MK_TABS = [
   { id: "announcements", label: "Announcements" }, { id: "transcripts", label: "Call transcripts" }, { id: "indices", label: "Indices" },
-  { id: "valuations", label: "Index in detail" }, { id: "commodities", label: "Commodity indices" },
+  { id: "valuations", label: "Index in detail" }, { id: "commodities", label: "Commodities" },
 ] as const;
 export type MkTab = (typeof MK_TABS)[number]["id"];
 export const MOVED: Record<string, string> = { ipo: "/ipo", results: "/results" };

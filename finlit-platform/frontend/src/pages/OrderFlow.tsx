@@ -20,6 +20,7 @@ import { ChartZoom } from "../components/ChartZoom";
 import { OptionPulse } from "../components/lab/OptionPulse";
 import { GlobalCues } from "../components/lab/GlobalCues";
 import { StockZones } from "../components/lab/StockZones";
+import { RiskReadout } from "../components/lab/RiskReadout";
 import { StockRadar } from "../components/lab/StockRadar";
 import { TradingJournal } from "../components/lab/TradingJournal";
 import { MarketMood } from "../components/lab/MarketMood";
@@ -36,6 +37,7 @@ export const FLOW_TABS = [
   { id: "global", name: "Global cues", ready: true },
   { id: "mood", name: "Market mood", ready: true },
   { id: "zones", name: "Stock zones", ready: true },
+  { id: "risk", name: "Risk read-out", ready: true },
   { id: "radar", name: "Stock radar", ready: true },
   { id: "journal", name: "Trading journal", ready: true },
 ];
@@ -646,6 +648,7 @@ function Flow({ view }: { view: string }) {
   if (view === "options") return <TipLayer><OptionPulse /></TipLayer>;   // its own data (the option chain), not the Order Flow snapshot
   if (view === "global") return <TipLayer><GlobalCues /></TipLayer>;      // its own data (FRED series and the international ETFs on NSE)
   if (view === "zones") return <TipLayer><StockZones /></TipLayer>;       // its own data (5-minute candles of one stock)
+  if (view === "risk") return <TipLayer><RiskReadout /></TipLayer>;       // its own data (stored daily closes of one stock and the Nifty 50)
   if (view === "journal") return <TipLayer><TradingJournal /></TipLayer>; // the member's own trades
   if (view === "mood") return <TipLayer><MarketMood /></TipLayer>;        // its own data (scored news and headlines)
   return <FlowSnapshotView view={view} />;

@@ -60,24 +60,30 @@ function Head() {
 /** Task #431 (team, 27 Nov 2026): "What’s Inside & How to Use?" as a drop-down at the start of the page, below the header, closed at first. The team's
  *  text, worded to the page as it is: the six tabs by their real names, what a card shows, and how to narrow the list. It describes; it never points at a pick. */
 export const HOWTO_WAYS: [string, string][] = [
-  ["Themes", "companies grouped by the themes their own investor presentations talk about, such as AI, defence, solar, batteries and data centres."],
-  ["What changed", "recent filings by kind: order wins, new capacity, partnerships, acquisitions, fund raising, credit ratings, management changes and legal or regulatory orders."],
-  ["Sectors", "companies by NSE’s own sector and industry, with where each industry sits in Sector Rotation."],
+  ["Themes", "companies grouped by the themes in their own investor presentations, such as AI, defence, solar and data centres."],
+  ["What changed", "recent filings by kind: order wins, new capacity, acquisitions, fund raising, ratings and management changes."],
+  ["Sectors", "companies by NSE’s sector and industry, with each industry’s place in Sector Rotation."],
   ["All companies", "every company placed in Discover, in one table."],
   ["Earnings calls", "what management says on results calls."],
 ];
+/** Task #431 rework (team, 28 Nov 2026: "darken the headings and reduce the content a bit and why so much space on the right side cover that up"):
+ *  headings in the text colour, shorter lines, and the body across the full width in two columns (what's inside | each card and how to use it). */
 export function HowTo() {
   return <details className="dsc-howto" id="dsc-howto">
     <summary><span className="dsc-howto-tx"><b id="dsc-howto-t">What’s inside &amp; how to use</b><small>The ways to look at companies here, and how to narrow them</small></span>
       <span className="dsc-howto-show" aria-hidden="true"><span className="dsc-howto-s">Show</span><span className="dsc-howto-h">Hide</span><i className="dsc-howto-chev" /></span></summary>
     <div className="dsc-howto-b" aria-labelledby="dsc-howto-t" role="region">
-      <p>Discover places listed companies by what they say they are building, from their own investor presentations and earnings calls, beside NSE’s sectors.</p>
-      <h3>What’s inside</h3>
-      <ul className="dsc-howto-ways">{HOWTO_WAYS.map(([k, v]) => <li key={k}><b>{k}:</b> {v}</li>)}</ul>
-      <h3>What each card shows</h3>
-      <p>A theme card shows how many companies it holds and their stage mix, the median price move over 3 months and 1 year, how many filings they made in the last 90 days, and, on plans with FinLit Prism, how many are in a long-term uptrend and the names with the highest Prism reading.</p>
-      <h3>How to use it</h3>
-      <p>Pick a tab and open a card for its companies. In the company table, use the filters and the sort to narrow the list, and add a company to your watchlist from its row. “Find a company in Discover” jumps straight to one name. Every figure comes from filings and prices; it is not a recommendation.</p>
+      <p className="dsc-howto-lead">Discover places listed companies by what they say they are building, in their own investor presentations and earnings calls.</p>
+      <div className="dsc-howto-col">
+        <h3>What’s inside</h3>
+        <ul className="dsc-howto-ways">{HOWTO_WAYS.map(([k, v]) => <li key={k}><b>{k}:</b> {v}</li>)}</ul>
+      </div>
+      <div className="dsc-howto-col">
+        <h3>What each card shows</h3>
+        <p>A theme card shows how many companies it holds, their stages, the median price move over 3 months and 1 year and their filings in the last 90 days. With FinLit Prism it adds how many are in a long-term uptrend and the names with the highest Prism reading.</p>
+        <h3>How to use it</h3>
+        <p>Pick a tab and open a card. In the company table, use the filters and sort to narrow the list, and add a company to your watchlist from its row. “Find a company in Discover” jumps to one name. Figures come from filings and prices; it is not a recommendation.</p>
+      </div>
     </div>
   </details>;
 }

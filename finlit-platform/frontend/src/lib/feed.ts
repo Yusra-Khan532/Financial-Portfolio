@@ -59,6 +59,25 @@ export const docType = (i: Pick<FeedItem, "category" | "title">): string => {
   return /annual report|integrated report/.test(s) ? "Annual report" : /transcript|concall|earnings call/.test(s) ? "Call transcript" : /presentation/.test(s) ? "Investor presentation" : /prospectus|offer document|\brhp\b|\bdrhp\b/.test(s) ? "Offer document" : /result/.test(s) ? "Results filing" : "Other filing";
 };
 
+/** The Indian market day today, as YYYY-MM-DD. */
+export const todayIST = (now = new Date()) => now.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+export const isoMinus = (iso: string, days: number) => new Date(Date.parse(iso + "T00:00:00Z") - days * 86_400_000).toISOString().slice(0, 10);
+/** The headline as the company filed it, without the repeated parts: a leading "Category:" and "X Limited has informed the Exchange about/that".
+ *  Shared by the News & filings page and the Company timeline (task #470). */
+export function headline(e: Pick<FeedItem, "title" | "category">): string {
+  let t = String(e.title || "").trim();
+  if (e.category && t.toLowerCase().startsWith(e.category.toLowerCase() + ":")) t = t.slice(e.category.length + 1).trim();
+  const m = t.match(/^(.{2,120}?)\s+(?:Limited|Ltd\.?|LIMITED)\s+has\s+(?:informed|submitted to)\s+the\s+Exchange\s*(?:,\s*)?(?:regarding|about|that|of)?\s*/i);
+  if (m) t = t.slice(m[0].length);
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : e.title;
+}
+/** A company name as the row writes it: title case for names filed in capitals, without "Limited". */
+export const shortName = (s: string | null) => {
+  const x = String(s || "");
+  const tc = /[a-z]/.test(x) ? x : x.toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase()).replace(/\b(Of|And|The|For|In|On)\b/g, (w) => w.toLowerCase()).replace(/^./, (c) => c.toUpperCase());
+  return tc.replace(/\s+(Limited|Ltd\.?)$/i, "");
+};
+
 /** What to call a feed row: the ticker, except for BSE-only companies whose "ticker" is a number such as 539984; then the name. */
 export const who = (x: { symbol?: string | null; company?: string | null }) => (x.symbol && !/^\d+$/.test(x.symbol) ? x.symbol : x.company || x.symbol || "");
 

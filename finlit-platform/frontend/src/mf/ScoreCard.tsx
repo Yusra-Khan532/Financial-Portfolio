@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { Gate } from "../components/Gate";
 import { Icon } from "../lib/icons";
 import {
-  FLAG_TEXT, MF_METHOD_URL, MF_SCORE_COMPLIANCE, scoreFootLine, MF_SCORE_NAME, PILLAR_HELP, SCORE_BANDS, bandOf, wordBand, builtOnText, etfMeasures, rankText, scoreSentence, scoreText, useFundScore,
+  FLAG_TEXT, MF_METHOD_URL, MF_SCORE_COMPLIANCE, scoreFootLine, MF_SCORE_NAME, PILLAR_HELP, bandOf, wordBand, builtOnText, etfMeasures, rankText, scoreSentence, scoreText, useFundScore,
   type FundScore, type ScoreLine,
 } from "../lib/mfScore";
 import { BAND_NAME, bandVar } from "../lib/scoreBands";
@@ -121,7 +121,8 @@ export function ScoreBody({ s }: { s: FundScore }) {
       {rated && s.status === "PROVISIONAL" && s.reason && <p className="mfs-conf"><Icon name="info" /><span>{s.reason}.</span></p>}
       {s.cap && <p className="mf-note warn" role="note"><Icon name="alert" /><span>{s.cap} (the uncapped figure was {scoreText(s.rawFinal)}). A high return does not hide weak risk or weak foundations.</span></p>}
       {(s.flags || []).filter((f) => f === "NAV_BREAK" || f === "FROZEN_NAV" || f === "NEAR_IDENTICAL").map((f) => <p key={f} className="mf-note" role="note"><Icon name="info" /><span>{FLAG_TEXT[f]}</span></p>)}
-      <div className="mfs-scale" aria-hidden="true">{SCORE_BANDS.map(([w, a, b]) => <span key={w} style={{ flex: b - a }}>{w}</span>)}</div>
+      {/* Task #472 (the team, 28 Nov 2026: "remove the red box from the mutual fund score section no need of it"): the grey Poor / Weak / Average /
+          Healthy / Strong strip that sat here is gone; the score's own word (beside the ring) and "What the score means" give the bands. */}
       {rated && r && (
         <div className="mfs-reasons">
           <h3 className="mf-h4">Why this score</h3>
