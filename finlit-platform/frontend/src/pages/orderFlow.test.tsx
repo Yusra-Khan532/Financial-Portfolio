@@ -168,3 +168,27 @@ describe("helpers", () => {
     expect(marketLive(new Date("2026-11-29T05:00:00Z"))).toBe(false);   // Sunday
   });
 });
+
+describe("Order Flow > Stock radar", () => {
+  beforeEach(() => { access = { access: true, reason: "granted", expiresAt: null, signals: false }; flow = SNAP; });
+  it("is a tab after Stock zones (before Trading journal), and draws the stock with the most facts from the board's own snapshot", async () => {
+    wrap("/lab/flow?view=radar"); await settle();
+    const tabs = within(screen.getByRole("navigation", { name: "Order Flow views" })).getAllByRole("link").map((a) => a.textContent);
+    expect(tabs).toEqual(["Market depth", "Flow board", "Money Flow", "Option Pulse", "Global cues", "Stock zones", "Stock radar", "Trading journal"]);
+    expect(screen.getByRole("link", { name: "Stock radar" }).getAttribute("aria-current")).toBe("page");
+    expect(screen.getByRole("heading", { name: "Stock radar" })).toBeTruthy();
+    expect(document.querySelector(".srad-main .srad-svg")!.getAttribute("aria-label")).toMatch(/^Stock radar\. POLICYBZR \(rising, 5 of 5 facts\)/);
+    expect((fetch as unknown as { mock: { calls: string[][] } }).mock.calls.every((c) => /\/api\/lab\/(access|flow)$/.test(String(c[0])))).toBe(true);   // no route of its own
+  });
+  it("its own method is named for the radar, so it does not read as a second copy of the page's \"How it is worked out\"", async () => {
+    wrap("/lab/flow?view=radar"); await settle();
+    const summaries = [...document.querySelectorAll("details.oflow-how summary")].map((s) => s.textContent);
+    expect(summaries).toEqual(["How the radar is worked out", "How it is worked out"]);
+  });
+  it("before the first snapshot it says when one comes", async () => {
+    flow = { ready: false, reason: "The first snapshot is taken in the next market session (every few minutes, 09:15 to 15:30 IST, weekdays)." };
+    wrap("/lab/flow?view=radar"); await settle();
+    expect(screen.getByRole("heading", { name: "No snapshot yet" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Stock radar" })).toBeNull();
+  });
+});
