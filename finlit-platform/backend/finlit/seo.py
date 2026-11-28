@@ -83,6 +83,10 @@ PUBLIC: Dict[str, Page] = {
     "etfs": Page("ETF List India: Compare ETFs and Index Funds | FinLit", "Indian ETFs and index funds with tracking difference, cost and size, and how each compares with its index.", "ETFs", "Indian ETFs with tracking, cost and size.", "ETFs"),
     "news": Page("Market News: Indian Stocks and Economy | FinLit", "Market news for Indian stocks and the economy, collected in one place with links to the original sources.", "Market news", "Market news with links to the sources.", "News"),
     "documents": Page("Company Documents: Annual Reports and Filings | FinLit", "Annual reports, presentations and filings of listed Indian companies, collected in one place.", "Company documents", "Annual reports, presentations and filings.", "Documents"),
+    # task #470 (28 Nov 2026): the filings, news and presentations with their filters and the Sentiment analysis, moved out of the company report;
+    # /timeline/<SYMBOL> is one company's timeline (PARAM_PREFIXES)
+    "timeline": Page("Company Timeline: NSE Filings, News and Sentiment | FinLit", "Exchange filings, news and investor presentations of listed Indian companies, filtered by date, sentiment and type, with each one's sentiment.",
+                     "Company timeline", "Corporate announcements, company updates and NSE filings, newest first, with the sentiment of their wording and of a company's newest presentation, call transcript and results filing. Information only, not investment advice.", "Company timeline"),
     "glossary": Page("Investing Glossary: 450 Terms in Plain English | FinLit", "450 investing and finance terms explained in plain English, each with why it matters, how to use it and the formula where there is one.", "Investing glossary", "443 investing terms in plain English, from A to Z, with formulas.", "Glossary"),
     "blog": Page("Investing Insights and Explainers | FinLit Blog", "Research notes and explainers on Indian stocks, funds and financial ratios, written to inform and not to advise.", "FinLit blog", "Research notes and explainers.", "Blog"),
     "faq": Page("FinLit FAQs: Scores, Data, Plans and Privacy | FinLit", "Answers to common questions about how FinLit scores companies, where the data comes from, plans and how your data is handled.", "Frequently asked questions", "Answers about scores, data, plans and privacy.", "FAQ"),
@@ -110,7 +114,7 @@ PRIVATE = ("account", "dashboard", "console", "admin", "login", "verify-email", 
            "discovery",      # task #260: the old address of Discover, now a redirect to /discover
            "lab", "lab/flow")   # Trading Lab and its Order Flow page: open only to members an administrator names (docs/TRADING-LAB.md), never indexed
 # Addresses that carry a value in the last part and are answered with a generic head (their content is checked in the app).
-PARAM_PREFIXES = ("ipo", "funds", "etfs", "prism", "sectors", "blog", "legal", "outlook", "premium/report", "graphs/advanced", "account", "forum", "research/stress-lab", "superinvestors", "superinvestors/name")   # superinvestors/name: one filed name as written (task #289)
+PARAM_PREFIXES = ("ipo", "funds", "etfs", "prism", "sectors", "blog", "legal", "outlook", "premium/report", "graphs/advanced", "account", "forum", "research/stress-lab", "superinvestors", "superinvestors/name", "timeline")   # timeline: one company's timeline (task #470); superinvestors/name: one filed name as written (task #289)
 
 # Task #473: a fund's full list of its plans and similar funds (/funds/<code>/similar). A real address, kept out of search results: it is a list made from
 # the fund's own page and the scheme list, not content of its own.
