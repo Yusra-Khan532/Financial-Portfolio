@@ -1,0 +1,172 @@
+// Sector Rotation, developer file 43 (task #449, 28 Nov 2026): the rules and sentences of the simpler page, worked out from the answers the page already loads
+// (GET /api/rotation, /api/sectors, /api/sectors/membership, /api/search/quotes, /api/prism/scores). Nothing new from the server. Pure functions only, so each
+// rule has a test (lib/rotation449.test.ts). Describes how groups have done against the average group; never advice.
+import type { GroupRow } from "./sectors";
+import type { RotationMap, RotationRow } from "./rotation";
+import { BOX, keyOf, isEarly } from "./pulsePack";
+import { BOXES, LEVEL, lastWeekBox, movedRows, type Box } from "./rotationPack";
+import type { WhatNext } from "./rotation332";
+
+/** The view's noun: sector(s) in the Sectors view, group(s) in the Industries view (Rotation reads its 38 rows as groups). */
+export const noun = (n: number, sectors: boolean) => `${n} ${sectors ? (n === 1 ? "sector" : "sectors") : n === 1 ? "group" : "groups"}`;
+export const nounWord = (sectors: boolean, plural = true) => (sectors ? (plural ? "sectors" : "sector") : plural ? "groups" : "group");
+
+/** 05 §1: "22 NSE sectors, 3 too small to rank", from the feed (read + too small), never written into the code. */
+export function sectorsFact(read: number, tooSmall: number): string {
+  return `${read + tooSmall} NSE sectors, ${tooSmall} too small to rank`;
+}
+
+/** 05 §5: the tiles' change against last week. */
+export const tileDelta = (d: number) => (d > 0 ? `${d} more than last week` : d < 0 ? `${-d} fewer than last week` : "same as last week");
+
+/** 05 §4: a typical stay in whole weeks, at least 1, no "~" and no "wks". */
+export const wholeWeeks = (w: number | null | undefined): number | null => (w == null || !Number.isFinite(w) ? null : Math.max(1, Math.round(w)));
+export const aboutWeeks = (w: number | null | undefined) => { const n = wholeWeeks(w); return n == null ? null : `about ${n} ${n === 1 ? "week" : "weeks"}`; };
+
+/** The usual stay in each box, from the server's "What happened next" counts (06: "usually" is what_next.cards[].typical_weeks on Rotation). */
+export function typicalStay(m: RotationMap): Partial<Record<Box, number>> {
+  const wn = (m as RotationMap & { what_next?: WhatNext | null }).what_next, out: Partial<Record<Box, number>> = {};
+  for (const c of wn?.cards ?? []) { const n = wholeWeeks(c.typical_weeks); if (n != null) out[c.box] = n; }
+  return out;
+}
+
+/** 02 §2 and 06: "3 weeks in this box; usually about 4 weeks". The run covers the whole history it is counted from: "N+ weeks", N the run minus one. A stay
+ *  at least twice the usual one, and at least 4 weeks, is longer than usual (the gold dot). */
+export function timeInBox(r: RotationRow, usual: number | undefined): { text: string; long: boolean } {
+  const hist = r.rank_history.map((p) => p.corner).filter((c) => c != null);
+  const whole = hist.length > 1 && r.weeks_in_corner >= hist.length && hist.every((c) => c === r.corner);
+  const n = r.weeks_in_corner;
+  const run = whole ? `${Math.max(1, hist.length - 1)}+ weeks` : `${n} ${n === 1 ? "week" : "weeks"}`;
+  const text = `${run} in this box` + (usual != null ? `; usually about ${usual} ${usual === 1 ? "week" : "weeks"}` : "");
+  return { text, long: usual != null && n >= 2 * usual && n >= 4 };
+}
+
+/** 05 §6: "Does Sector Pulse agree?" becomes "On Sector Pulse": what Sector Pulse shows, in plain words. `to` is the box it moved (or may move) to. */
+export type OnPulse = { chip: string; tone: "good" | "watch" | "bad"; line: string };
+export function onPulse(from: Box, to: Box, g: GroupRow | undefined): OnPulse | null {
+  if (!g || !g.state_code) return null;
+  const up = LEVEL[to] > LEVEL[from] || (to === "behind_gaining" && from === "behind_slipping");
+  const k = keyOf(g), bounced = k === "crash" || k === "bouncing";
+  if (up) {
+    if (bounced) return { chip: "Pulse also strong", tone: "good", line: "its stocks just bounced" };
+    if (k === "rising") return { chip: "Pulse also strong", tone: "good", line: "most of its stocks are rising" };
+    if (k === "sold_off" && isEarly(g)) return { chip: "Pulse turning up", tone: "watch", line: "most of its stocks are rising, no broad bounce yet" };
+    if (k === "sold_off") return { chip: "Pulse still weak", tone: "bad", line: "its stocks are still sold off" };
+    if (k === "losing") return { chip: "Pulse still weak", tone: "bad", line: "its stocks are losing steam" };
+    return { chip: "Pulse unclear", tone: "watch", line: "no clear signal from its stocks" };
+  }
+  if (bounced) return { chip: "Pulse stronger", tone: "watch", line: "its stocks just bounced" };
+  if (k === "rising") return { chip: "Pulse stronger", tone: "watch", line: "most of its stocks are rising" };
+  return { chip: "Pulse also weak", tone: "bad", line: "most of its stocks are not rising" };
+}
+
+/** Sector Pulse's state word for a group ("On Sector Pulse: Sold off"). */
+export const PULSE_WORD = { crash: "Bouncing back after a crash", bouncing: "Bouncing back", rising: "Rising together", losing: "Losing steam", sold_off: "Sold off", no_signal: "No clear signal" } as const;
+export const pulseWord = (g: GroupRow | undefined) => (g?.state_code ? PULSE_WORD[keyOf(g)] : null);
+
+/** Joins places: "A", "A and B", "A, B and C". */
+export const andList = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+const times = (n: number) => (n === 1 ? "once" : `${n} times`);
+
+/** 05 §7: the Changed box lead. "4 sectors changed box this week, 3 of them yours. 2 moved to Behind and slipping and 2 to Ahead but slowing." */
+export function changedLead(m: RotationMap, mine: Set<string>, sectors: boolean): { lead: string; rest: string } | null {
+  const mv = movedRows(m);
+  if (!mv.length) return null;
+  const yours = mv.filter((x) => mine.has(x.r.slug)).length;
+  const own = !mine.size || !yours ? "" : mv.length === 1 ? ", and it is yours" : yours === mv.length ? ", all of them yours" : `, ${yours} of them yours`;
+  const lead = `${noun(mv.length, sectors)} changed box this week${own}.`;
+  const by = BOXES.map((b) => ({ b, n: mv.filter((x) => x.to === b).length })).filter((x) => x.n).sort((a, b) => b.n - a.n);
+  const rest = mv.length === 1 ? `It moved to ${BOX[by[0].b].word}.` : by.length === 1 ? `All moved to ${BOX[by[0].b].word}.`
+    : `${andList(by.map((x, i) => `${x.n}${i === 0 ? " moved" : ""} to ${BOX[x.b].word}`))}.`;
+  return { lead, rest };
+}
+
+/** 02 §5 and 05 §7: "What happened next", one box at a time. */
+export function nextSentence(c: WhatNext["cards"][number], sectors: boolean): { box: string; text: string } {
+  const who = sectors ? "a sector moved" : "a group moved";
+  const stay = aboutWeeks(c.typical_weeks);
+  const went = c.next.length ? ` Of the ${c.ended} that left, it went to ${andList(c.next.map((x, i) => `${i === 0 ? "**" + x.box_name + "** " : x.box_name + " "}${times(x.n)}`))}.` : c.ended ? "" : " No stay that began in this window has ended yet.";
+  return { box: c.box_name, text: `: ${who} into it **${c.entered}** ${c.entered === 1 ? "time" : "times"} over this period.${stay ? ` It usually stayed **${stay}**.` : ""}${went}` };
+}
+
+/** 06: percentages that add up to 100 (largest remainder); one decimal below 10%, whole numbers above. */
+export function sharesOf(values: number[]): number[] {
+  const tot = values.reduce((a, b) => a + b, 0);
+  if (!(tot > 0)) return values.map(() => 0);
+  const raw = values.map((v) => (v / tot) * 1000), base = raw.map(Math.floor);
+  let left = 1000 - base.reduce((a, b) => a + b, 0);
+  raw.map((v, i) => ({ i, f: v - Math.floor(v) })).sort((a, b) => b.f - a.f).forEach(({ i }) => { if (left > 0) { base[i]++; left--; } });
+  return base.map((x) => x / 10);
+}
+export const pctText = (p: number) => (p < 10 ? `${p.toFixed(1)}%` : `${Math.round(p)}%`);
+
+/** 02 §1: For you this week. `value` is each held group's value (quantity × last close); `null` when no price is known yet. */
+export type ForYou = { n: number; changed: { r: RotationRow; from: Box | null }[]; stayed: number; aheadNow: number | null; aheadWeekAgo: number | null; share: Map<string, number> };
+export function forYou(m: RotationMap, held: Set<string>, value: Map<string, number>): ForYou {
+  const rows = m.rows.filter((r) => held.has(r.slug));
+  const changed = rows.filter((r) => m.moved_this_week.some((x) => x.slug === r.slug)).map((r) => ({ r, from: lastWeekBox(m, r) }));
+  const vals = rows.map((r) => value.get(r.slug) ?? 0), tot = vals.reduce((a, b) => a + b, 0), pct = sharesOf(vals);
+  const share = new Map(rows.map((r, i) => [r.slug, pct[i]]));
+  const ahead = (b: string | null | undefined) => b === "ahead_gaining" || b === "ahead_slowing";
+  const sum = (f: (r: RotationRow) => boolean) => (tot > 0 ? Math.round(rows.reduce((a, r) => a + (f(r) ? value.get(r.slug) ?? 0 : 0), 0) / tot * 100) : null);
+  return { n: rows.length, changed, stayed: rows.length - changed.length, aheadNow: sum((r) => ahead(r.corner)), aheadWeekAgo: sum((r) => ahead(lastWeekBox(m, r))), share };
+}
+export function forYouSentence(f: ForYou, sectors: boolean): { lead: string; rest: string } {
+  const all = noun(f.n, sectors);
+  if (!f.changed.length) return { lead: `None of your ${all} changed box this week.`, rest: "Each is where it was a week ago." };
+  return { lead: `${f.changed.length} of your ${all} changed box this week.`, rest: f.stayed ? `${f.stayed} stayed where ${f.stayed === 1 ? "it was" : "they were"}.` : "" };
+}
+
+/** 04 §3: the technical chip of a score from −100 to +100. Decimals only when rounding would move the score across a band edge. */
+export type Tech = { mark: string; word: string; tone: "up2" | "up" | "flat" | "dn" | "dn2"; score: string };
+export function techBand(score: number | null | undefined): Tech | null {
+  if (score == null || !Number.isFinite(score)) return null;
+  const band = (s: number) => (s >= 50 ? 2 : s >= 20 ? 1 : s > -20 ? 0 : s > -50 ? -1 : -2);
+  const r = Math.round(score), txt = band(r) === band(score) ? String(Math.abs(r)) : Math.abs(score).toFixed(1);
+  const sign = txt === "0" ? "" : score > 0 ? "+" : "−";
+  const b = band(score);
+  const [mark, word, tone] = b === 2 ? ["▲▲", "Strong uptrend", "up2"] : b === 1 ? ["▲", "Uptrend", "up"] : b === 0 ? ["◆", "Sideways", "flat"] : b === -1 ? ["▼", "Downtrend", "dn"] : ["▼▼", "Strong downtrend", "dn2"];
+  return { mark, word, tone: tone as Tech["tone"], score: `${sign}${txt}` };
+}
+/** 06: "Technical: rising on both": short-term and long-term scores both +20 or more. */
+export const risingOnBoth = (s: number | null | undefined, l: number | null | undefined) => s != null && l != null && s >= 20 && l >= 20;
+
+/** 01 §1: the steps of the Simple view. The "Your …" step is left out for a member with no shares and no watchlist. */
+export type StepId = "today" | "yours" | "all" | "chg" | "chk" | "inside";
+export type Step = { id: StepId; label: string; quick: boolean };
+export function stepsFor(sectors: boolean, hasShares: boolean): Step[] {
+  const s: Step[] = [
+    { id: "today", label: "Today", quick: true },
+    { id: "yours", label: sectors ? "Your sectors" : "Your groups", quick: true },
+    { id: "all", label: sectors ? "All sectors" : "All groups", quick: false },
+    { id: "chg", label: "What changed", quick: false },
+    { id: "chk", label: "Ranking checks", quick: false },
+    { id: "inside", label: sectors ? "Inside a sector" : "Inside an industry", quick: false },
+  ];
+  return hasShares ? s : s.filter((x) => x.id !== "yours");
+}
+/** 01 §1, New since your last visit: Today always; "Your …" when one of the member's groups changed box at the latest close; "All …" and "What changed" when any did. */
+export function newSteps(m: RotationMap, mine: Set<string>): Set<StepId> {
+  const out = new Set<StepId>(["today"]);
+  if (m.moved_this_week.length) { out.add("all"); out.add("chg"); }
+  if (m.moved_this_week.some((x) => mine.has(x.slug))) out.add("yours");
+  return out;
+}
+/** The seen list's key: page, view and the reading's date, so a new close brings the dots back. */
+export const seenKey = (sectors: boolean, date: string) => `rp449:seen:${sectors ? "sectors" : "industries"}:${date}`;
+
+/** 07 B4: text on a heat-map cell keeps 4.5:1. White where white passes; else the dark ink (#132226) where that passes; else the cell darkens until white passes.
+ *  `rgb` is the cell's colour; the answer is the cell colour to draw and which ink. */
+const lum = (c: number[]) => { const f = (v: number) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+export const contrast = (a: number[], b: number[]) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+export const INK_DARK = [19, 34, 38], INK_LIGHT = [255, 255, 255];
+export function inkFor(rgb: number[]): { bg: number[]; ink: "light" | "dark" } {
+  if (contrast(rgb, INK_LIGHT) >= 4.5) return { bg: rgb, ink: "light" };
+  if (contrast(rgb, INK_DARK) >= 4.5) return { bg: rgb, ink: "dark" };
+  let c = rgb;
+  for (let i = 0; i < 40 && contrast(c, INK_LIGHT) < 4.5; i++) c = c.map((v) => Math.round(v * 0.94));
+  return { bg: c, ink: "light" };
+}
+
+/** 04 §4: "a" or "an" before the noun. */
+export const article = (w: string) => (/^[aeiou]/i.test(w) ? `an ${w}` : `a ${w}`);

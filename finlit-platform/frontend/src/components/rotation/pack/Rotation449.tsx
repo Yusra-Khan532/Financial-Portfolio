@@ -1,0 +1,431 @@
+// Sector Rotation, developer file 43 (task #449, 28 Nov 2026): the simpler page. The step bar (01 §1), the ⋯ menu and its panel (01 §3), What the labels mean
+// (04 §4), the wallet mark (04 §1), things to know as a quiet list or a pill (01 §4), the first-visit line, For you this week and the no-shares row (02 §1), the
+// short Your sectors view (02 §2), What happened next one box at a time (02 §5), the technical chips and the sector list (04 §3, §5). Rules and sentences:
+// lib/rotation449.ts. Styles: styles/rotation-449.css (r49- prefix, scoped to the page). Describes past prices; never advice.
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as RKE, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { Link } from "react-router";
+import { prefs, usePrefs } from "../../../lib/prefs";
+import { BOX, short, type Card } from "../../../lib/pulsePack";
+import type { RotationMap, RotationRow } from "../../../lib/rotation";
+import type { GroupRow } from "../../../lib/sectors";
+import { BOXES, lastMonth, type Box } from "../../../lib/rotationPack";
+import type { WhatNext } from "../../../lib/rotation332";
+import { gl } from "../../../lib/groupWords";
+import {
+  forYouSentence, nextSentence, noun, pctText, pulseWord, stepsFor, techBand, timeInBox, typicalStay, type ForYou, type Step, type StepId,
+} from "../../../lib/rotation449";
+import { BoxChip, MoreText, Tip } from "../../sectors/pack/Common";
+
+// ------------------------------------------------------------------------------------------------ the wallet mark (04 §1)
+/** "In your portfolio": a 20 px gold circle with the side menu's Portfolio icon, an inline box after the name (it can never sit alone on a line).
+ *  Mid-sentence it is spoken as "The wallet mark". `small`: the 13 px icon before a "My sectors" filter label. */
+export function Wallet({ spoken = false, small = false }: { spoken?: boolean; small?: boolean }) {
+  if (small) return <span className="r49-wal-s" aria-hidden="true" />;
+  return <span className="r49-wal" role="img" aria-label={spoken ? "The wallet mark" : "In your portfolio"} title="In your portfolio" />;
+}
+
+/** "**bold**" markers in a sentence as <b>. */
+export const Bold = ({ text }: { text: string }) => <>{text.split(/\*\*/).map((x, i) => (i % 2 ? <b key={i}>{x}</b> : x))}</>;
+
+// ------------------------------------------------------------------------------------------------ the ⋯ menu and its panel (01 §3)
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+export type MoreItem = { key: string; label: string; content: ReactNode };
+
+function Panel({ title, onClose, children, back }: { title: string; onClose: () => void; children: ReactNode; back: HTMLElement | null }) {
+  const box = useRef<HTMLDivElement>(null), id = "r49-pn-" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";                                      // the page behind does not scroll
+    (box.current?.querySelector<HTMLElement>(FOCUSABLE) ?? box.current)?.focus();
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { e.preventDefault(); onClose(); return; }
+      if (e.key !== "Tab" || !box.current) return;
+      const f = [...box.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
+      if (!f.length) return;
+      const a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    };
+    addEventListener("keydown", key);
+    return () => { removeEventListener("keydown", key); document.body.style.overflow = prev; back?.focus(); };
+  }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  return createPortal(
+    <div className="r49-bg" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div ref={box} className="r49-panel sx sp rp sx-new" role="dialog" aria-modal="true" aria-labelledby={id} tabIndex={-1}>
+        <div className="r49-panel-h"><h2 id={id}>{title}</h2><button type="button" className="r49-x" aria-label="Close" onClick={onClose}>×</button></div>
+        <div className="r49-panel-b">{children}</div>
+      </div>
+    </div>, document.body);
+}
+
+/** The round ⋯ button after Find; `ask` opens an item from elsewhere on the page (the first-visit line opens What the labels mean). */
+export function MoreMenu({ items, ask, onAsked }: { items: MoreItem[]; ask?: string | null; onAsked?: () => void }) {
+  const [menu, setMenu] = useState(false), [cur, setCur] = useState<string | null>(null);
+  const btn = useRef<HTMLButtonElement>(null), list = useRef<HTMLUListElement>(null), back = useRef<HTMLElement | null>(null);
+  const id = "r49-m-" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  useEffect(() => { if (ask && items.some((i) => i.key === ask)) { back.current = document.activeElement as HTMLElement; setCur(ask); onAsked?.(); } }, [ask]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!menu) return;
+    list.current?.querySelector<HTMLElement>("[role=menuitem]")?.focus();
+    const away = (e: MouseEvent) => { const t = e.target as Node; if (!btn.current?.contains(t) && !list.current?.contains(t)) setMenu(false); };
+    addEventListener("mousedown", away);
+    return () => removeEventListener("mousedown", away);
+  }, [menu]);
+  const onKey = (e: RKE) => {
+    const f = [...(list.current?.querySelectorAll<HTMLElement>("[role=menuitem]") ?? [])], i = f.indexOf(document.activeElement as HTMLElement);
+    if (e.key === "Escape") { e.preventDefault(); setMenu(false); btn.current?.focus(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); f[(i + 1) % f.length]?.focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); f[(i - 1 + f.length) % f.length]?.focus(); }
+    else if (e.key === "Home") { e.preventDefault(); f[0]?.focus(); }
+    else if (e.key === "End") { e.preventDefault(); f[f.length - 1]?.focus(); }
+    else if (e.key === "Tab") setMenu(false);
+  };
+  const item = items.find((i) => i.key === cur);
+  return (
+    <div className="r49-more">
+      <button type="button" ref={btn} className="r49-more-b" aria-haspopup="menu" aria-expanded={menu} aria-controls={id}
+        aria-label={`More on this page: ${items.map((i) => i.label).join(", ")}`} title="More on this page" onClick={() => setMenu((v) => !v)}>⋯</button>
+      {menu && <ul ref={list} id={id} className="r49-more-l" role="menu" aria-label="More on this page" onKeyDown={onKey}>
+        {items.map((i) => <li key={i.key} role="none"><button type="button" role="menuitem" onClick={() => { back.current = btn.current; setMenu(false); setCur(i.key); }}>{i.label}</button></li>)}
+      </ul>}
+      {item && <Panel title={item.label} onClose={() => setCur(null)} back={back.current ?? btn.current}>{item.content}</Panel>}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------------------------------------ What the labels mean (04 §4; Rotation's two main parts first)
+export function LabelsCard({ sectors }: { sectors: boolean }) {
+  const n = sectors ? "sector" : "group", ns = sectors ? "sectors" : "groups", an = (w: string) => (/^[aeiou]/i.test(w) ? "an " : "a ") + w;
+  const T = ({ rows }: { rows: [ReactNode, string][] }) => <table className="r49-lt"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead><tbody>{rows.map(([k, v], i) => <tr key={i}><td>{k}</td><td>{v}</td></tr>)}</tbody></table>;
+  return (
+    <div className="r49-labels">
+      <p className="r49-lead">Every label on Sector Pulse and Sector Rotation, in plain words. They describe past prices, not what to buy or sell.</p>
+      <h3 aria-level={3}>Sector Rotation: 6 months and the last month.</h3>
+      <p>Is the {n} ahead of the average group (all {ns} with a reading, counted equally)? Each {n} sits in one of four boxes.</p>
+      <T rows={[
+        [<BoxChip corner="ahead_gaining" />, "Ahead of the average group over 6 months, and still gaining on it over the last month."],
+        [<BoxChip corner="ahead_slowing" />, "Ahead of the average group over 6 months, but behind it over the last month."],
+        [<BoxChip corner="behind_gaining" />, "Behind the average group over 6 months, but ahead of it over the last month."],
+        [<BoxChip corner="behind_slipping" />, "Behind the average group over 6 months, and still losing ground over the last month."],
+        [<b>Most · Some · Few</b>, "Taking part: how many of its stocks are above their medium-term trend. A lead most stocks share is broad."],
+        [<b>+5% / −5%</b>, "How much better (+) or worse (−) than the average group over that time."],
+      ]} />
+      <h3 aria-level={3}>Sector Pulse: the last few weeks.</h3>
+      <p>Are most of {an(n)}'s stocks rising? Each {n} has one of these states.</p>
+      <T rows={[
+        [<b>Rising together</b>, `Most of the ${n}'s stocks are above their short, medium and longer-term price levels. The rise is broad, not carried by a few names.`],
+        [<b>Bouncing back</b>, `After a fall, most of the ${n}'s stocks turned up together within a few days. It is the first sign of a recovery, and it can still fade.`],
+        [<b>Bouncing back after a crash</b>, `The same broad bounce, but after a deep fall in which almost every stock in the ${n} hit a new low.`],
+        [<b>Losing steam</b>, `A bounce or a rise that is losing support: fewer of the ${n}'s stocks are still going up.`],
+        [<b>Sold off</b>, `Most of the ${n}'s stocks have fallen below their usual price level, and they have not turned up together yet.`],
+        [<b>Early sign</b>, "Still Sold off, but most of its stocks are already above their short trend: a bounce may be forming."],
+      ]} />
+      <h3 aria-level={3}>Your shares against their own {n}.</h3>
+      <p>Each share is compared with the other stocks in its own {n} over 6 months.</p>
+      <T rows={[[<span className="r49-peer r49-peer-leader">Leader</span>, "Ahead of most of them."], [<span className="r49-peer r49-peer-inline">In line</span>, "In the middle."],
+        [<span className="r49-peer r49-peer-laggard">Laggard</span>, "Behind most of them."], [<span className="r49-peer r49-peer-none">No label</span>, "Too few comparable stocks to say."]]} />
+      <h3 aria-level={3}>Other labels</h3>
+      <T rows={[
+        [<><Wallet /> In your portfolio</>, `${an(n)[0].toUpperCase() + an(n).slice(1)} or a stock you hold shares in.`],
+        [<b>Strong · Early</b>, `Standout stocks: at a new 1-year high while their ${n} is still well below its own high. Strong: the ${n} is far below its high. Early: a little less far.`],
+        [<b>Results: Ahead · In line · Behind</b>, "How the companies' latest quarter compares with the typical listed company: Ahead when both revenue and profit grew faster, Behind when both grew slower, else In line."],
+        [<b>Prism</b>, "FinLit's rating of a company's business. It is about the business, not the share price."],
+      ]} />
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------------------------------------ things to know (01 §4)
+const KIND: Record<Card["kind"], { dot: string; word: string }> = { good: { dot: "good", word: "Good sign" }, watch: { dot: "watch", word: "Watch out" }, insight: { dot: "info", word: "Insight" }, warning: { dot: "bad", word: "Warning" } };
+/** On Today: one row per card (dot, kind in small capitals, title, ▸); a row opens its text; "Open all" / "Close all" with two or more. */
+export function QuietList({ items, label = "Things to know" }: { items: Card[]; label?: string }) {
+  const [open, setOpen] = useState<Set<number>>(() => new Set());
+  if (!items.length) return null;
+  const all = open.size === items.length;
+  const flip = (i: number) => setOpen((o) => { const n = new Set(o); if (n.has(i)) n.delete(i); else n.add(i); return n; });
+  return (
+    <div className="r49-ql" role="group" aria-label={label}>
+      {items.length > 1 && <div className="r49-ql-top"><button type="button" className="r49-ql-all" onClick={() => setOpen(all ? new Set() : new Set(items.map((_, i) => i)))}>{all ? "Close all" : "Open all"}</button></div>}
+      <ul>{items.map((c, i) => (
+        <li key={c.title} className={"r49-ql-r r49-k-" + KIND[c.kind].dot}>
+          <button type="button" className="r49-ql-b" aria-expanded={open.has(i)} onClick={() => flip(i)}>
+            <i className="r49-dot" aria-hidden="true" /><span className="r49-ql-k">{KIND[c.kind].word}</span><b className="r49-ql-t">{c.title.replace("{more}", "")}</b><span className="r49-ql-ar" aria-hidden="true">{open.has(i) ? "▾" : "▸"}</span>
+          </button>
+          {open.has(i) && <p className="r49-ql-x"><MoreText text={c.text} more={c.more} /></p>}
+        </li>))}</ul>
+    </div>
+  );
+}
+/** Everywhere else: "N things to know" with one dot per card; a small popover with the same list, titled, with a ×. */
+export function TtkPill({ items }: { items: Card[] }) {
+  const [open, setOpen] = useState(false);
+  const btn = useRef<HTMLButtonElement>(null), pop = useRef<HTMLDivElement>(null), id = "r49-t-" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  useEffect(() => {
+    if (!open) return;
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); btn.current?.focus(); } };
+    const away = (e: MouseEvent) => { const t = e.target as Node; if (!btn.current?.contains(t) && !pop.current?.contains(t)) setOpen(false); };
+    addEventListener("keydown", key); addEventListener("mousedown", away);
+    return () => { removeEventListener("keydown", key); removeEventListener("mousedown", away); };
+  }, [open]);
+  if (!items.length) return null;
+  const word = items.length === 1 ? "One thing to know" : `${items.length} things to know`;
+  return (
+    <span className="r49-ttk">
+      <button type="button" ref={btn} className="r49-ttk-b" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}>
+        <span className="r49-ttk-dots" aria-hidden="true">{items.map((c, i) => <i key={i} className={"r49-dot r49-k-" + KIND[c.kind].dot} />)}</span>{items.length === 1 ? "1 thing to know" : word}
+      </button>
+      {open && <div ref={pop} id={id} className="r49-ttk-pop" role="dialog" aria-label={word}>
+        <div className="r49-ttk-h"><b>{word}</b><button type="button" className="r49-x" aria-label="Close" onClick={() => { setOpen(false); btn.current?.focus(); }}>×</button></div>
+        <QuietList items={items} label={word} />
+      </div>}
+    </span>
+  );
+}
+
+// ------------------------------------------------------------------------------------------------ the step bar (01 §1)
+export function StepBar({ steps, cur, all, dots, onGo, onAll }: { steps: Step[]; cur: StepId; all: boolean; dots: Set<StepId>; onGo: (s: StepId) => void; onAll: () => void }) {
+  const ol = useRef<HTMLOListElement>(null);
+  const i = Math.max(0, steps.findIndex((s) => s.id === cur));
+  // phones: the bar scrolls sideways; keep the current step in the middle
+  useEffect(() => { const b = ol.current?.querySelector<HTMLElement>('[aria-current="step"]'); const l = ol.current; if (b && l && l.scrollWidth > l.clientWidth) l.scrollTo({ left: b.offsetLeft - (l.clientWidth - b.offsetWidth) / 2 }); }, [cur]);
+  const key = (e: RKE) => {
+    let n = -1;
+    if (e.key === "ArrowRight") n = Math.min(steps.length - 1, i + 1); else if (e.key === "ArrowLeft") n = Math.max(0, i - 1);
+    else if (e.key === "Home") n = 0; else if (e.key === "End") n = steps.length - 1;
+    if (n < 0) return;
+    e.preventDefault(); onGo(steps[n].id);
+    requestAnimationFrame(() => ol.current?.querySelector<HTMLElement>(`[data-step="${steps[n].id}"]`)?.focus());
+  };
+  const skip = () => { const h = document.querySelector<HTMLElement>(`[data-r49-step="${cur}"] h2`); if (h) { h.tabIndex = -1; h.focus(); } };
+  return (
+    <div className="r49-bar-w">
+      <nav className="r49-bar" aria-label="Steps on this page">
+        <a href={`#r49-${cur}`} className="r49-skip" onClick={(e) => { e.preventDefault(); skip(); }}>Skip to this step</a>
+        <ol ref={ol} className="r49-steps" onKeyDown={key}>
+          {steps.map((s, k) => { const on = s.id === cur, nw = dots.has(s.id), first = k > 0 && !s.quick && steps[k - 1].quick; return (
+            <li key={s.id} className="r49-st-li">
+              {k > 0 && (first ? <span className="r49-deeper" aria-hidden="true">Go deeper</span> : <span className="r49-ar" aria-hidden="true">→</span>)}
+              <button type="button" data-step={s.id} className={"r49-st" + (on ? " on" : "")} aria-current={on ? "step" : undefined} tabIndex={s.id === cur ? 0 : -1}
+                aria-label={`${k + 1} ${s.label}${nw ? ", new since your last visit" : ""}`} title={nw ? "New since your last visit" : undefined} onClick={() => onGo(s.id)}>
+                <span className="r49-st-n" aria-hidden="true">{k + 1}</span><span aria-hidden="true">{s.label}</span>{nw && <i className="r49-new" aria-hidden="true" />}
+              </button></li>); })}
+        </ol>
+        <button type="button" className="r49-allb" aria-pressed={all} onClick={onAll}>{all ? "One section at a time" : "All sections"}</button>
+      </nav>
+      {dots.size > 0 && <p className="r49-legend"><i className="r49-new" aria-hidden="true" /> New since your last visit</p>}
+    </div>
+  );
+}
+/** The previous and next row at the end of a step. */
+export function StepFoot({ steps, id, onGo }: { steps: Step[]; id: StepId; onGo: (s: StepId) => void }) {
+  const k = steps.findIndex((s) => s.id === id);
+  if (k < 0) return null;
+  const prev = steps[k - 1], next = steps[k + 1], lastQuick = steps[k].quick && next && !next.quick;
+  return (
+    <div className="r49-foot">
+      {prev ? <button type="button" className="r49-fb" onClick={() => onGo(prev.id)}>← {k} {prev.label}</button> : <span />}
+      {lastQuick && <p className="r49-quick"><b>That's the quick check.</b> The steps after this cover the whole market, for when you have more time.</p>}
+      {next ? <button type="button" className="r49-fb r49-fb-n" onClick={() => onGo(next.id)}>{lastQuick ? "Go deeper: " : "Next: "}{k + 2} {next.label} →</button>
+        : <button type="button" className="r49-fb r49-fb-n" onClick={() => onGo(steps[0].id)}>Back to 1 {steps[0].label} ↑</button>}
+    </div>
+  );
+}
+export { stepsFor };
+
+// ------------------------------------------------------------------------------------------------ Today: the first-visit line and the no-shares row
+const NEW_KEY = "rp449:newhere";
+export function NewHere({ sectors, onLabels }: { sectors: boolean; onLabels: () => void }) {
+  const [shut, setShut] = useState(() => { try { return localStorage.getItem(NEW_KEY) === "seen"; } catch { return false; } });
+  if (shut) return null;
+  const close = () => { setShut(true); try { localStorage.setItem(NEW_KEY, "seen"); } catch { /* private mode */ } };
+  const a = sectors ? "a sector" : "a group";
+  return (
+    <p className="r49-newhere"><span><b>New here?</b> Sector Rotation covers 6 months; <Link to={"/sectors" + (sectors ? "?show=sectors" : "")}>Sector Pulse</Link> covers the last few weeks. So {a} can read differently on each. <button type="button" className="r49-lnk" onClick={onLabels}>What the labels mean</button></span>
+      <button type="button" className="r49-x" aria-label="Close" onClick={close}>×</button></p>
+  );
+}
+export function NoShares({ signedIn, sectors }: { signedIn: boolean; sectors: boolean }) {
+  return (
+    <div className="r49-noshares"><p><b>See where your own {sectors ? "sectors" : "groups"} stand.</b> Add the shares you own, or build a watchlist, and this page marks your {sectors ? "sectors" : "groups"} and adds a step for them.</p>
+      {signedIn ? <span className="r49-ns-l"><Link className="r49-go" to="/portfolio">Add my shares</Link><Link className="r49-go2" to="/watchlists">Open my watchlist</Link></span>
+        : <Link className="r49-go" to="/login?next=/sectors/rotation">Sign in to add my shares</Link>}</div>
+  );
+}
+
+// ------------------------------------------------------------------------------------------------ share pills with peer labels (04 §2)
+export type ShareInfo = { sym: string; peer: string | null };
+const PEER_ORDER: Record<string, number> = { Leader: 0, "In line": 1, Laggard: 2 };
+export function SharePills({ list, max = 4 }: { list: ShareInfo[]; max?: number }) {
+  const [all, setAll] = useState(false);
+  const sorted = [...list].sort((a, b) => (PEER_ORDER[a.peer ?? ""] ?? 3) - (PEER_ORDER[b.peer ?? ""] ?? 3) || a.sym.localeCompare(b.sym));
+  const shown = all ? sorted : sorted.slice(0, max);
+  const cls = (p: string | null) => "r49-peer r49-peer-" + (p ? p.toLowerCase().replace(" ", "") : "none");
+  return <span className="r49-pills">{shown.map((x) => <Link key={x.sym} to={`/stocks/${x.sym}`} className={cls(x.peer)} title={`${x.sym}: ${x.peer ? `${x.peer} in its sector` : "No label in its sector"}`}>{x.sym}</Link>)}
+    {sorted.length > max && <button type="button" className="r49-pmore" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : `+${sorted.length - max} more ▾`}</button>}</span>;
+}
+
+// ------------------------------------------------------------------------------------------------ the one alert for all your sectors (02 §1)
+/** The one alert for all your sectors (02 §1; file 42 line 86): a small dialog, "One alert for all 16 of your sectors", with two ticked boxes, "When one changes
+ *  state on Sector Pulse" and "When one changes box on Sector Rotation". It is the same single setting as on Sector Pulse: each choice is the group's own alert in
+ *  the member's preferences (prefs.sectorAlerts, `state|box:<view>:<slug>`), which the server sends after the Friday update and counts towards the weekly alert
+ *  limit (finlit/sector_alerts.py). */
+export function AllAlert({ slugs, signedIn, sectors }: { slugs: string[]; signedIn: boolean; sectors: boolean }) {
+  const list = usePrefs().sectorAlerts ?? [], view = sectors ? "sectors" : "industries";
+  const has = (k: "state" | "box") => slugs.length > 0 && slugs.every((s) => list.includes(`${k}:${view}:${s}`));
+  const [open, setOpen] = useState(false), [pick, setPick] = useState({ state: true, box: true });
+  const btn = useRef<HTMLButtonElement>(null), box = useRef<HTMLDivElement>(null), id = "r49-al-" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  useEffect(() => {
+    if (!open) return;
+    box.current?.querySelector<HTMLElement>("input")?.focus();
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); btn.current?.focus(); } };
+    const away = (e: MouseEvent) => { const t = e.target as Node; if (!btn.current?.contains(t) && !box.current?.contains(t)) setOpen(false); };
+    addEventListener("keydown", key); addEventListener("mousedown", away);
+    return () => { removeEventListener("keydown", key); removeEventListener("mousedown", away); };
+  }, [open]);
+  const word = sectors ? "sectors" : "groups", on = has("state") || has("box");
+  if (!signedIn) return <Link className="r49-alert" to="/login?next=/sectors/rotation"><Bell />Sign in to get an alert when your {word} change</Link>;
+  const save = () => {
+    const mine = new Set(slugs.flatMap((s) => [`state:${view}:${s}`, `box:${view}:${s}`]));
+    const keep = list.filter((e) => !mine.has(e));
+    const add = slugs.flatMap((s) => [...(pick.state ? [`state:${view}:${s}`] : []), ...(pick.box ? [`box:${view}:${s}`] : [])]);
+    prefs.set({ sectorAlerts: [...keep, ...add] });
+    setOpen(false); btn.current?.focus();
+  };
+  return (
+    <span className="r49-al">
+      <button type="button" ref={btn} className={"r49-alert" + (on ? " on" : "")} aria-expanded={open} aria-controls={id} disabled={!slugs.length}
+        onClick={() => { setPick({ state: on ? has("state") : true, box: on ? has("box") : true }); setOpen(!open); }}><Bell />{on ? `Alert set for your ${word}` : `Get an alert when your ${word} change`}</button>
+      {open && <div ref={box} id={id} className="r49-al-pop" role="dialog" aria-labelledby={id + "-t"}>
+        <p className="r49-al-t" id={id + "-t"}><b>One alert for all {slugs.length} of your {slugs.length === 1 ? word.slice(0, -1) : word}</b></p>
+        <label><input type="checkbox" checked={pick.state} onChange={(e) => setPick({ ...pick, state: e.target.checked })} /> When one changes state on Sector Pulse</label>
+        <label><input type="checkbox" checked={pick.box} onChange={(e) => setPick({ ...pick, box: e.target.checked })} /> When one changes box on Sector Rotation</label>
+        <p className="r49-sm">Sent after the Friday update. It counts towards your weekly alert limit.</p>
+        <span className="r49-al-b"><button type="button" className="r49-go" onClick={save}>Save</button><button type="button" className="r49-go2" onClick={() => { setOpen(false); btn.current?.focus(); }}>Cancel</button></span>
+      </div>}
+    </span>
+  );
+}
+/** M8: one drawn bell. */
+export const Bell = () => <svg className="r49-bell" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>;
+
+// ------------------------------------------------------------------------------------------------ For you this week (02 §1)
+export function ForYouCard({ f, m, pulse, shares, nShares, alert, sectors, onAll }: { f: ForYou; m: RotationMap; pulse: Map<string, GroupRow>; shares: Map<string, ShareInfo[]>; nShares: number; alert: ReactNode; sectors: boolean; onAll: () => void }) {
+  const s = forYouSentence(f, sectors), one = sectors ? "Sector" : "Group";
+  const rows = f.changed.map((x) => x.r).sort((a, b) => (f.share.get(b.slug) ?? 0) - (f.share.get(a.slug) ?? 0));
+  void m;
+  return (
+    <div className="r49-you">
+      <div className="r49-you-h"><p><b>For you this week</b> <span>Your {nShares} {nShares === 1 ? "share" : "shares"}, in {noun(f.n, sectors)}</span></p>{alert}</div>
+      <p className="r49-you-s"><b>{s.lead}</b> {s.rest}</p>
+      {f.aheadNow != null && <p className="r49-you-v">{f.aheadNow}% of your portfolio is in {sectors ? "sectors" : "groups"} ahead of the average group{f.aheadWeekAgo != null ? `, against ${f.aheadWeekAgo}% a week ago` : ""}.</p>}
+      <p className="r49-you-x"><b>Ahead of the average group</b> means it did better over the last 6 months than the average {sectors ? "sector" : "group"}.</p>
+      {rows.length > 0 && <div className="r49-scroll" role="region" aria-label="your changed boxes" tabIndex={0}><table className="r49-t">
+        <thead><tr><th scope="col">{one}</th><th scope="col">This week</th><th scope="col">Your shares</th><th scope="col" className="num">Of your portfolio<Tip text="Each share counts as its quantity times its last close." label="About “Of your portfolio”" /></th></tr></thead>
+        <tbody>{rows.map((r) => { const x = f.changed.find((c) => c.r.slug === r.slug)!, pw = pulseWord(pulse.get(r.slug)), sh = f.share.get(r.slug); return (
+          <tr key={r.slug}><td><Link to={gl(r.slug)} className="r49-name">{short(r.name)}</Link></td>
+            <td><BoxChip corner={r.corner} />{x.from && <small className="r49-sm">was {BOX[x.from].word}</small>}{pw && <small className="r49-sm">On Sector Pulse: <b>{pw}</b></small>}</td>
+            <td><SharePills list={shares.get(r.slug) ?? []} /></td><td className="num" data-l="Of your portfolio: ">{sh != null && sh > 0 ? pctText(sh) : "–"}</td></tr>); })}</tbody>
+      </table></div>}
+      <button type="button" className="r49-lnk r49-seeall" onClick={onAll}>See all your {sectors ? "sectors" : "groups"} →</button>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------------------------------------ Your sectors, the short view (02 §2)
+export function YourShort({ m, rows, pulse, shares, share, sectors, table }: { m: RotationMap; rows: RotationRow[]; pulse: Map<string, GroupRow>; shares: Map<string, ShareInfo[]>; share: Map<string, number>; sectors: boolean; table: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const usual = useMemo(() => typicalStay(m), [m]);
+  const one = sectors ? "Sector" : "Group";
+  const by = BOXES.map((b) => ({ b, rows: rows.filter((r) => r.corner === b).sort((x, y) => (x.rank ?? 999) - (y.rank ?? 999)) })).filter((g) => g.rows.length);
+  return (
+    <div className="r49-ys">
+      {by.map((g) => (
+        <div key={g.b} className="r49-yc">
+          <p className="r49-yc-h"><BoxChip corner={g.b} help /><span>{noun(g.rows.length, sectors)}</span></p>
+          <div className="r49-scroll" role="region" aria-label={`your ${sectors ? "sectors" : "groups"}: ${BOX[g.b].word}`} tabIndex={0}><table className="r49-t r49-yt">
+            <thead><tr><th scope="col">{one}<Tip label="About “Time in this box”" text={`Time in this box. Weeks the ${sectors ? "sector" : "group"} has spent in the box it is in now, against how long ${sectors ? "sectors" : "groups"} usually stayed in that box over the last year. A dot marks a stay at least twice the usual.`} /></th>
+              <th scope="col">Rank · 4-week move</th>
+              <th scope="col">Last month vs average · % of your portfolio<Tip label="About “Last month vs average”" text="Last month: how much better (+) or worse (−) it did than the average group over the last month. Below it, the share of your portfolio's value in it (quantity times last close)." /></th>
+              <th scope="col">Your shares<Tip label="About “Your shares”" text="Your shares in it, each coloured by its label in its own sector over 6 months: Leader, In line or Laggard." /></th></tr></thead>
+            <tbody>{g.rows.map((r) => { const t = timeInBox(r, usual[g.b]), c = r.rank_change_4w, pw = pulseWord(pulse.get(r.slug)), lm = lastMonth(r), sh = share.get(r.slug); return (
+              <tr key={r.slug}>
+                <td><Link to={gl(r.slug)} className="r49-name">{short(r.name)}</Link><small className="r49-sm">{t.long && <i className="r49-long" role="img" aria-label="Longer than usual" title="Longer than usual" />}{t.text}</small></td>
+                <td><span className="r49-nw">{r.rank != null ? `rank ${r.rank} of ${r.ranked}` : "not ranked yet"}{c ? ` · ${c > 0 ? "▲" : "▼"} ${Math.abs(c)} in 4 weeks` : r.rank != null ? " · same in 4 weeks" : ""}</span>{pw && <small className="r49-sm">On Sector Pulse: <b>{pw}</b></small>}</td>
+                <td><span className="r49-nw">last month <b className={(lm ?? 0) > 0 ? "sp-good" : (lm ?? 0) < 0 ? "sp-red" : ""}>{lm == null ? "–" : `${lm >= 0 ? "+" : "−"}${Math.abs(lm).toFixed(1)}%`}</b></span>{sh != null && sh > 0 && <small className="r49-sm">{pctText(sh)} of your portfolio</small>}</td>
+                <td><SharePills list={shares.get(r.slug) ?? []} /></td></tr>); })}</tbody>
+          </table></div>
+        </div>))}
+      <button type="button" className="r49-lnk r49-tbl" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Hide the table ▴" : "See them as a table ▾"}</button>
+      {open && table}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------------------------------------ What happened next, one box at a time (02 §5)
+export function NextTabs({ m, sectors, value, onChange }: { m: RotationMap; sectors: boolean; value: Box | null; onChange: (b: Box) => void }) {
+  const wn = (m as RotationMap & { what_next?: WhatNext | null }).what_next;
+  const cards = wn?.cards ?? [];
+  const cur = value, setCur = onChange;
+  const c = cards.find((x) => x.box === cur) ?? cards[0];
+  if (!wn || !c) return null;
+  const s = nextSentence(c, sectors);
+  const key = (e: RKE, i: number) => { const n = e.key === "ArrowRight" ? (i + 1) % cards.length : e.key === "ArrowLeft" ? (i - 1 + cards.length) % cards.length : -1; if (n >= 0) { e.preventDefault(); setCur(cards[n].box); (e.currentTarget.parentElement?.children[n] as HTMLElement | undefined)?.focus(); } };
+  return (
+    <div className="r49-nx">
+      <div className="r49-nx-tabs" role="tablist" aria-label="Pick a box">{cards.map((x, i) => <button key={x.box} type="button" role="tab" aria-selected={x.box === c.box} tabIndex={x.box === c.box ? 0 : -1} className={"r49-nx-t" + (x.box === c.box ? " on" : "")} onClick={() => setCur(x.box)} onKeyDown={(e) => key(e, i)}>{x.box_name}</button>)}</div>
+      <p className="r49-nx-s" role="tabpanel"><b>{s.box}</b><Bold text={s.text} /></p>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------------------------------------ technical chips (04 §3)
+export function TechChip({ score, which }: { score: number | null | undefined; which: "Short" | "Long" }) {
+  const t = techBand(score);
+  if (!t) return <span className="sp-nil">–</span>;
+  return <span className={"r49-tech r49-tech-" + t.tone} title={`${which} term technical score ${t.score} on a scale from minus 100 to plus 100: ${t.word.toLowerCase()}. It describes past prices only.`}><b aria-hidden="true">{t.mark}</b> {t.word} {t.score}</span>;
+}
+
+// ------------------------------------------------------------------------------------------------ the sector list (04 §5)
+export function SectorPicker({ label, rows, value, held, onPick }: { label: string; rows: { slug: string; name: string }[]; value: string | null; held: Set<string>; onPick: (slug: string) => void }) {
+  const [open, setOpen] = useState(false), [act, setAct] = useState(0);
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, ""), lab = "r49-pl-" + uid, btnId = "r49-pb-" + uid, lst = "r49-pk-" + uid;
+  const btn = useRef<HTMLButtonElement>(null), list = useRef<HTMLUListElement>(null), typed = useRef({ s: "", t: 0 });
+  const cur = rows.find((r) => r.slug === value);
+  useEffect(() => {
+    if (!open) return;
+    setAct(Math.max(0, rows.findIndex((r) => r.slug === value)));
+    requestAnimationFrame(() => list.current?.focus());
+    const away = (e: MouseEvent) => { const t = e.target as Node; if (!btn.current?.contains(t) && !list.current?.contains(t)) setOpen(false); };
+    addEventListener("mousedown", away);
+    return () => removeEventListener("mousedown", away);
+  }, [open]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { list.current?.querySelector<HTMLElement>(`[data-i="${act}"]`)?.scrollIntoView({ block: "nearest" }); }, [act]);
+  const choose = (i: number) => { const r = rows[i]; if (r) onPick(r.slug); setOpen(false); btn.current?.focus(); };
+  const key = (e: RKE) => {
+    const n = rows.length;
+    const mv: Record<string, number> = { ArrowDown: act + 1, ArrowUp: act - 1, Home: 0, End: n - 1, PageDown: act + 10, PageUp: act - 10 };
+    if (e.key in mv) { e.preventDefault(); setAct(Math.min(n - 1, Math.max(0, mv[e.key]))); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(act); }
+    else if (e.key === "Escape") { e.preventDefault(); setOpen(false); btn.current?.focus(); }
+    else if (e.key === "Tab") setOpen(false);
+    else if (e.key.length === 1 && /\S/.test(e.key)) {
+      const now = Date.now(), t = typed.current; t.s = (now - t.t < 700 ? t.s : "") + e.key.toLowerCase(); t.t = now;
+      const i = rows.findIndex((r) => short(r.name).toLowerCase().startsWith(t.s)); if (i >= 0) setAct(i);
+    }
+  };
+  return (
+    <span className="r49-pick">
+      <span id={lab} className="r49-pick-l">{label}</span>
+      <button type="button" id={btnId} ref={btn} className="r49-pick-b" aria-haspopup="listbox" aria-expanded={open} aria-controls={lst} aria-labelledby={`${lab} ${btnId}`}
+        onClick={() => setOpen(!open)} onKeyDown={(e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); setOpen(true); } }}>
+        <span>{cur ? short(cur.name) : "Pick one"}</span>{cur && held.has(cur.slug) && <> <Wallet /></>}
+      </button>
+      {open && <ul ref={list} id={lst} className="r49-pick-ls" role="listbox" aria-labelledby={lab} tabIndex={-1} aria-activedescendant={`${lst}-${act}`} onKeyDown={key}>
+        {rows.map((r, i) => <li key={r.slug} id={`${lst}-${i}`} data-i={i} role="option" aria-selected={r.slug === value} className={(i === act ? "act" : "") + (r.slug === value ? " on" : "")}
+          onMouseDown={(e) => e.preventDefault()} onClick={() => choose(i)} onMouseMove={() => setAct(i)}>
+          <span className="r49-tick" aria-hidden="true">{r.slug === value ? "✓" : ""}</span>{short(r.name)}{held.has(r.slug) && <Wallet />}</li>)}
+      </ul>}
+    </span>
+  );
+}
