@@ -55,7 +55,7 @@ const GOLD_LEAD = (
   </>
 );
 const HEAD = (title: string, lead: string, stats?: PageHeaderProps["stats"], gold = false) => (
-  <PageHeader wrap plan="free" title={title} description={lead} stats={stats} art="funds" links={[{ to: "/fund-score-screener", primary: true }, "/funds/compare", "/etfs"]}
+  <PageHeader wrap plan="free" title={title} description={lead} stats={stats} art="funds" links={[{ to: "/fund-score-screener", primary: true }, "/funds/compare", "/etfs", "/xirr-calculator"]}
     lead={gold ? GOLD_LEAD : undefined}
     actions={gold ? undefined : <Link className="btn" to="/mf-portfolio?tab=import">Import my funds <span aria-hidden="true">→</span></Link>} />
 );
