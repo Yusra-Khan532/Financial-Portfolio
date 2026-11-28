@@ -52,6 +52,10 @@ describe("ChartPanel", () => {
   it("never draws a grid; a plan without FinLit Prism sees no score badge and no score tiles, and never the retired score (task #283)", () => {
     show();
     expect(opts[0].grid).toEqual({ vertLines: { visible: false }, horzLines: { visible: false } });
+    // task #394 re-check 3: 3Y on daily candles (about 745) must fit the panel's plot whole; the library's default 0.5 px per candle cut off its first year
+    const ts = opts[0].timeScale as { minBarSpacing?: number };
+    expect(ts.minBarSpacing).toBeLessThanOrEqual(0.1);
+    expect(745 * (ts.minBarSpacing as number)).toBeLessThan(300);                 // 745 daily candles fit in under 300 px, the narrowest plot (phone)
     expect(document.querySelector(".plan-chip")).toBeNull();
     expect(document.querySelector(".cp-score")).toBeNull();
     expect(document.body.textContent).not.toMatch(/\bIQ\b/);
