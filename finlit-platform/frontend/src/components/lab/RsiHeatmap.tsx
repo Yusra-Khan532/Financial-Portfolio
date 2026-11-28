@@ -124,7 +124,7 @@ export function RsiHeatmap() {
       {q.isError && <div className="formerr" role="alert">The RSI grid could not be loaded right now. It refreshes by itself; reload in a minute.</div>}
       {q.data && !q.data.ready && <div className="oflow-wait rsi-wait" role="status"><h3 className="rsi-h3">No RSI grid yet</h3><p className="muted">{q.data.reason}</p></div>}
       {d && <>
-        <p className="muted rsi-stamp" role="status">{live ? "Every 15 minutes in market hours" : "Last session"} · worked out {barTime(d.asOf)} · {d.stocks.length} F&O stocks</p>
+        <p className="muted rsi-stamp" role="status">{live ? "Every 15 minutes in market hours" : "Last session"} · worked out {barTime(d.asOf)} · {d.stocks.length} F&O stocks · 5-minute bars from Dhan, daily closes from FinLit</p>
         {d.stale && <p className="oflow-note rsi-stale" role="status">This grid is older than it should be (worked out {barTime(d.asOf)}): the latest refresh has not finished. The values below are from that time.</p>}
         {d.stocks.length === 0 ? <p className="muted">No F&O stock is in the grid yet.</p> : <>
           <ChartZoom label="Stocks by RSI band"><BandBars d={d} tf={tf} band={band} onChoose={(t, b) => { setTf(t); setBand(b); }} /></ChartZoom>

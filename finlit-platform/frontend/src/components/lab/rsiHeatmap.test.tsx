@@ -74,6 +74,7 @@ describe("RSI heatmap, the tab", () => {
     expect(cell.className).toMatch(/forming/);
     expect(screen.getByLabelText("TCS 1 hour: no value").textContent).toBe("—");
     expect(screen.getAllByRole("button", { name: /Enlarge chart/ }).length).toBeGreaterThanOrEqual(1);
+    expect(document.querySelector(".rsi-stamp")?.textContent).toMatch(/worked out .+ · 5-minute bars from Dhan, daily closes from FinLit$/);  // source and time on the page
   });
 
   it("a sector closes and opens again", async () => {

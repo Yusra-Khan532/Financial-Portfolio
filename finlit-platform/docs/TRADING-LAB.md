@@ -139,7 +139,8 @@ not a forecast." The grid (`lab:rsi:latest`, TTL 7 days) holds per stock the fou
 the latest bar is still forming and the bar times; per sector the average of each timeframe; per timeframe the count of stocks in each band. The
 route adds `asOf` and `stale` (older than 30 minutes in market hours, or 80 hours outside them).
 
-The page: band-count bars per timeframe (choosing a part filters the list to it), then the stocks by sector (each sector closes and opens, with its
+The page: under the heading, when the grid was worked out, the number of stocks and the sources (5-minute bars from Dhan, daily closes
+from FinLit); band-count bars per timeframe (choosing a part filters the list to it), then the stocks by sector (each sector closes and opens, with its
 average row), cells 5m | 15m | 1h | 1D coloured by band; sort by name or by a timeframe's value, band, sector and search filters; a hover card on every
 cell (name, sector, price, the four values and bands, the value before and the change, the bar times, "includes the bar still forming"). On a
 phone (560px or less): a timeframe chooser and compact tiles, no sideways scroll. "How it is worked out" gives the formula.
