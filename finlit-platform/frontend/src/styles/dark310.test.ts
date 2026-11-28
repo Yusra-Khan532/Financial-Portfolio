@@ -88,9 +88,8 @@ describe("heat maps and tinted cells run through --ui-heat-scale", () => {
     for (const [l, p] of [["1", 18], ["2", 36], ["3", 58], ["4", 82], ["-1", 18], ["-2", 36], ["-3", 58], ["-4", 82]] as const)
       expect(fl).toContain(`.fl-mg td[data-l="${l}"] { background: color-mix(in srgb, var(${l.startsWith("-") ? "--loss" : "--gain"}) calc(${p}% * var(--ui-heat-scale)), var(--s1)); }`);
   });
-  it("the funds table: in dark a tinted cell's figure takes --text and its band word --muted (the tint is the signal)", () => {
+  it("the funds table: in dark a tinted cell's band word takes --muted (the figure keeps its sign colour since task #443: returnColours443.test.tsx)", () => {
     const mf = noComments(read("styles/mf.css"));
-    expect(mf).toContain(':root[data-theme="dark"] .mf-table td.mf-tinted :is(.pos, .neg) { color: var(--text); }');
     expect(mf).toContain(':root[data-theme="dark"] .mf-table td.mf-tinted .mf-band { color: var(--muted); }');
   });
   it("the funds table's return tint", () => {

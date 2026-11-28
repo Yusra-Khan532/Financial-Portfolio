@@ -543,6 +543,13 @@ h2.mf-h4 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-ser
 .mf-term-out > .chip { max-width: 100%; min-width: 0; }
 @media (max-width: 760px) { .mf-term-out > .chip { white-space: normal; height: auto; min-height: 24px; padding-block: 3px; line-height: 1.35; } }
 /* Task #310 G (08-dark-theme.md, 3): in dark a green figure on its green-tinted cell stays under 4.5:1 on the phone's lighter card even with the
-   lighter tint (--ui-heat-scale), so in dark the tinted cell's figure takes --text and its band word --muted; the tint stays the signal. */
-:root[data-theme="dark"] .mf-table td.mf-tinted :is(.pos, .neg) { color: var(--text); }
+   lighter tint (--ui-heat-scale), so in dark the tinted cell's figure takes --text and its band word --muted; the tint stays the signal.
+   (The figure part is replaced by task #443 below.) */
 :root[data-theme="dark"] .mf-table td.mf-tinted .mf-band { color: var(--muted); }
+/* Task #443 (team, 28 Nov 2026: "colour coding issues it is not uniform accross and is not following a pattern. if red is to be given then it has to be
+   given properly"): a return figure takes its sign colour in every row and both themes, green above zero and red below. Task #310 G's dark rule
+   set a tinted cell's figure to --text, so a fall read white on a faint box while the same fall on an IDCW row (no tint) read red. Measured on
+   28 Nov 2026 on the dark table: --gain and --loss on the strongest tint give 5.0:1 and 6.3:1, so the figure keeps its colour. In light the strongest
+   green tint left --gain at 3.9:1, so there a tinted cell's figure takes its sign colour deepened a quarter toward --text (5.2:1 or better). */
+:root[data-theme="light"] .mf-table td.mf-tinted .pos { color: color-mix(in srgb, var(--gain) 75%, var(--text)); }
+:root[data-theme="light"] .mf-table td.mf-tinted .neg { color: color-mix(in srgb, var(--loss) 75%, var(--text)); }
