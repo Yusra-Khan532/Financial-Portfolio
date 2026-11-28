@@ -49,7 +49,8 @@ export function RangeFilter({ def, hist, lo, hi, nodata, onRange, onNodata, wait
   const edges = hist?.edges ?? [];
   const ok = edges.length >= 3;
   // Task #458: the bars count the funds that pass every OTHER filter. When none of them has this figure (or no fund passes the others), every bar is 0:
-  // say so in one short line instead of leaving a blank gap where the bars go. The boxes and quick ranges stay, so a range can still be typed or cleared.
+  // no blank gap is drawn where the bars go, and the cover line under the boxes (already a polite live region) says why. The boxes and quick ranges
+  // stay, and the slider stays too while a range is set, so its handles still show the chosen range (review fix: one message, no extra live region).
   const drawn = ok && (hist?.bins ?? []).some((c) => c > 0);
   const setLo = lo == null ? 0 : Math.round(toPos(edges, lo) * STEPS), setHi = hi == null ? STEPS : Math.round(toPos(edges, hi) * STEPS);
   const [drag, setDrag] = useState<[number, number] | null>(null);
@@ -63,6 +64,7 @@ export function RangeFilter({ def, hist, lo, hi, nodata, onRange, onNodata, wait
   const dispHi = drag ? (drag[1] >= STEPS ? null : roundTo(fromPos(edges, drag[1] / STEPS), def.dec)) : hi;
   const max = Math.max(1, ...(hist?.bins ?? [0]));
   const n = hist?.n ?? 0, m = hist?.m ?? 0, missing = m - n, active = lo != null || hi != null;
+  const slider = ok && (drawn || active);
   const lab = (v: number) => unitText(def, v);
   const same = (p: { lo?: number; hi?: number }) => (p.lo ?? null) === lo && (p.hi ?? null) === hi;
   const summary = hist ? `Histogram of ${n} funds. ${def.presets.length ? "" : ""}` : "Histogram loading";
@@ -70,13 +72,13 @@ export function RangeFilter({ def, hist, lo, hi, nodata, onRange, onNodata, wait
     <div className={"mfs-rf" + (active ? " is-on" : "")} data-field={def.key}>
       {!hideHead && <div className="mfs-rfh"><b>{def.label}</b>{active && <button type="button" className="fgx-link" onClick={() => onRange("", "")}>Clear</button>}</div>}
       {def.hint && !hideHead && <p className="fgx-note">{def.hint}</p>}
-      {ok && drawn ? (
+      {slider ? (
         <>
-          <div className="mfs-hist" role="img" aria-label={`${summary} Selected range: ${dispLo == null ? "any" : lab(dispLo)} to ${dispHi == null ? "any" : lab(dispHi)}.`}>
+          {drawn && <div className="mfs-hist" role="img" aria-label={`${summary} Selected range: ${dispLo == null ? "any" : lab(dispLo)} to ${dispHi == null ? "any" : lab(dispHi)}.`}>
             {hist!.bins.map((c, i) => (
               <i key={i} className={barIn(edges, i, dispLo, dispHi) ? "in" : ""} style={{ height: c ? `${Math.max(5, (c / max) * 100)}%` : "0" }}
                 title={`${lab(edges[i])} to ${lab(edges[i + 1])}: ${nf(c, 0)} fund${c === 1 ? "" : "s"}`} />))}
-          </div>
+          </div>}
           <div className={"mfs-sl" + (waiting ? " is-wait" : "")}>
             <input type="range" className="mfs-th lo" min={0} max={STEPS} step={1} value={a} aria-label={`Minimum ${def.label}`} aria-valuetext={dispLo == null ? "no minimum" : lab(dispLo)}
               onChange={(e) => move(Math.min(Number(e.target.value), b), b)} onPointerUp={() => drag && commit(drag[0], drag[1])} onBlur={() => drag && commit(drag[0], drag[1])} />
@@ -86,7 +88,7 @@ export function RangeFilter({ def, hist, lo, hi, nodata, onRange, onNodata, wait
           </div>
           <div className="mfs-axis" aria-hidden="true"><span>{lab(edges[0])}</span><span>{lab(edges[Math.floor(edges.length / 2)])}</span><span>{lab(edges[edges.length - 1])}</span></div>
         </>
-      ) : ok && hist ? <p className="mfs-hist-none" role="status">{(hist.m ?? 0) === 0 ? "No bars to draw: no fund passes the other filters you chose." : "No bars to draw: no fund here has this figure."}</p>
+      ) : ok && hist ? null
         : <div className="mfs-hist is-empty" role="status">{waiting ? "Loading the spread of funds…" : "The spread of funds is not available yet."}</div>}
       <div className="mfs-mm" role="group" aria-label={`${def.label}, exact range`}>
         <Box label={`${def.label}, minimum`} value={lo} ph="Min" onCommit={(v) => onRange(v, hi == null ? "" : String(hi))} />
@@ -100,7 +102,8 @@ export function RangeFilter({ def, hist, lo, hi, nodata, onRange, onNodata, wait
             <button key={p.label} type="button" className={"fgx-chip" + (on ? " is-on" : "")} aria-pressed={on} onClick={() => (on ? onRange("", "") : onRange(p.lo == null ? "" : String(p.lo), p.hi == null ? "" : String(p.hi)))}>{on && <i aria-hidden="true">&#10003;</i>}{p.label}</button>); })}
         </div>)}
       <p className="mfs-cover" id={`${uid}-c`} aria-live="polite">
-        {hist ? (n === 0 && m > 0 ? <><b>No fund</b> among the {nf(m, 0)} here has this figure{builtRows === 0 ? " yet: the nightly job has not run" : ""}.</>
+        {hist ? (m === 0 ? <><b>No fund</b> passes the other filters you chose, so there are no bars to draw.</>
+          : n === 0 ? <><b>No fund</b> among the {nf(m, 0)} here has this figure{builtRows === 0 ? " yet: the nightly job has not run" : ""}, so there are no bars to draw.</>
           : <><b>{nf(n, 0)}</b> of <b>{nf(m, 0)}</b> funds have this figure{missing > 0 && active && !nodata ? <span className="mfs-hid"> · {nf(missing, 0)} without it {missing === 1 ? "is" : "are"} left out</span> : null}</>) : "…"}
       </p>
       {missing > 0 && (
