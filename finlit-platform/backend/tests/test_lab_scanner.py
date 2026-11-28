@@ -285,13 +285,18 @@ async def _seed(app, n_stocks=60):  # noqa: F811
 async def seeded(app):  # noqa: F811
     """The candle store set aside, the 60 test stocks seeded (_seed), and afterwards the rows other tests had put back as they were."""
     store = app.state.store
+    ids = [str(900 + k) for k in range(5)]   # the security ids _seed gives SC000-SC004: another test may hold one (test_lab_rsi uses 901)
     async with store.pool.acquire() as conn:
         kept = await conn.fetch("SELECT * FROM daily_candles")
+        held = await conn.fetch("SELECT * FROM dhan_instruments WHERE exch = 'NSE' AND security_id = ANY($1::text[])", ids)
+        await conn.execute("DELETE FROM dhan_instruments WHERE exch = 'NSE' AND security_id = ANY($1::text[])", ids)
     await _seed(app)
     yield app
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM daily_candles")
         await conn.execute("DELETE FROM dhan_instruments WHERE symbol LIKE 'SC0%'")
+        if held:
+            await conn.copy_records_to_table("dhan_instruments", records=[tuple(x) for x in held], columns=list(held[0].keys()))
         await conn.execute("DELETE FROM snapshots WHERE symbol LIKE 'SC0%' AND section = 'price'")
         if kept:
             await conn.copy_records_to_table("daily_candles", records=[tuple(x) for x in kept], columns=list(kept[0].keys()))
