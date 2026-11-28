@@ -203,9 +203,10 @@ async def read_pending(store, limit: int = 300, max_minutes: float = 20.0, fetch
     Every outcome is kept (filing_reads); the next run continues with the next filings. A routine filing is not fetched (it is not scored)."""
     from .earnings import transcripts as T
     from .feed import FILING_SOURCE
-    from .sentiment import is_routine
+    from .sentiment import is_routine, load_routine
 
     t0 = clock()
+    await load_routine(store)      # task #469: the team's routine category table (never raises; the built-in list when it cannot be read)
     since = date.today() - timedelta(days=lookback_days)
     async with store.pool.acquire() as conn:
         rows = await conn.fetch(PENDING_SQL, FILING_SOURCE, since, limit * 3)     # routine ones are skipped below, so a few more are asked for

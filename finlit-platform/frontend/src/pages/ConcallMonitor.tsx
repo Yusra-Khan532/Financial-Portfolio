@@ -11,7 +11,7 @@
 // its reason), and "Show more" that adds the next 30 (it used to ask the server for 90, beyond its cap of 60, and the list disappeared).
 // Styles: styles/concall-compact.css (p4-), discovery/discover.css (dbx-).
 import { AiFeedback } from "../components/AiFeedback";   // task #366
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { CoLogo } from "../components/CoLogo";
@@ -70,22 +70,29 @@ function PptPanel({ c }: { c: Call }) {
 
 function SummaryPanel({ c }: { c: Call }) {
   const { user, plan } = useAuth();
-  const [state, setState] = useState<{ s?: Summary; err?: string; busy?: boolean }>({});
+  const [state, setState] = useState<{ s?: Summary; err?: string; again?: boolean; busy?: boolean }>({});
   const [pdf, setPdf] = useState<"" | "busy" | "failed">("");
   const asked = useRef(false);
   const link = c.summary.link;
   const allowed = !!user && plan !== "basic";
+  const ask = useCallback((l: string) => {
+    setState({ busy: true });
+    // Task #466: a refusal that is final (no plan, no summaries left, a scan with no text) is not offered again; a failure of the moment is.
+    writeSummary(l).then((s) => setState({ s }), (e: ApiError) => setState({ err: e.body?.detail || e.message, again: !(e.status === 403 || e.status === 404 || e.status === 422 || e.status === 429) }));
+  }, []);
   useEffect(() => {
     if (!link || !allowed || asked.current) return;
     asked.current = true;
-    setState({ busy: true });
-    writeSummary(link).then((s) => setState({ s }), (e: ApiError) => setState({ err: e.body?.detail || e.message }));
-  }, [link, allowed]);
+    ask(link);
+  }, [link, allowed, ask]);
   if (!link) return <Why text={c.summary.why || "Nothing to summarise yet."} />;
   if (!user) return <p className="ccm-why">AI summaries are for signed-in members on a paid plan. <Link to="/login">Sign in</Link></p>;
   if (!allowed) return <p className="ccm-why">AI summaries are part of the paid plans (10 a month). <Link to="/plans">See the plans</Link></p>;
   if (state.busy) return <p className="ccm-why">Writing the summary from the {c.summary.source}…</p>;
-  if (state.err) return <Why text={state.err} />;
+  if (state.err) return (
+    <p className="ccm-why" role="note">{state.err}
+      {state.again ? <> <button type="button" className="ccm-link" onClick={() => ask(link)}>Try again</button></> : null}
+      {" · "}<Ext href={link}>Open the {c.summary.source === "transcript" ? "transcript" : "presentation"} PDF</Ext></p>);
   const s = state.s;
   if (!s) return null;
   const download = () => {

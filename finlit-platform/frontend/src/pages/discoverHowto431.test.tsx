@@ -66,4 +66,17 @@ describe("task #431: What's inside & how to use, on Discover", () => {
     expect(block).toMatch(/@media \(max-width: 760px\)/);
     expect(block.replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/#[0-9a-f]{3,6}\b/i);   // only theme tokens, so it follows light and dark
   });
+
+  it("rework (28 Nov): headings in the text colour, a little less to read, and the body across the full width in two columns", () => {
+    const rule = (sel: string) => (css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " \\{([^}]*)\\}")) ?? [])[1] ?? "";
+    expect(rule(".dsc-howto-b h3")).toContain("color: var(--text)");
+    expect(rule(".dsc-howto-b h3")).not.toContain("var(--muted)");
+    expect(rule(".dsc-howto-b")).not.toContain("max-width");
+    expect(rule(".dsc-howto-b")).toContain("grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)");
+    expect(css).toMatch(/@media \(max-width: 900px\) \{ \.dsc-howto-b \{ grid-template-columns: minmax\(0, 1fr\); \} \}/);
+    const { container } = render(<HowTo />);
+    expect([...container.querySelectorAll(".dsc-howto-col")].map((c) => [...c.querySelectorAll("h3")].map((h) => h.textContent))).toEqual([["What’s inside"], ["What each card shows", "How to use it"]]);
+    expect(container.querySelector(".dsc-howto-b")!.textContent!.length).toBeLessThan(1180);   // was about 1,300 characters before the rework
+  });
 });
+

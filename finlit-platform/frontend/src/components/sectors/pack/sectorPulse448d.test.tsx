@@ -101,3 +101,13 @@ describe("03 §4 the header that stays in view", () => {
     expect(pinOffset(-800, 40, 80, 62)).toBe(840);                                                  // stops with the table's last row
   });
 });
+
+describe("live check 28 Nov: header label, sort arrow and i on one line", () => {
+  it("a tight table keeps sortable headers and headers with an i unbroken", async () => {
+    const { readFileSync } = await import("node:fs");
+    const css = readFileSync("src/styles/pulse448.css", "utf8");
+    expect(css).toContain(".sx-new table.sx-tight > thead > tr > th.sx-sorth, .sx-new table.sx-tight > thead > tr > th:has(> .sp-i) { white-space: nowrap; }");
+    expect(css.indexOf("th:has(> .sp-i) { white-space: nowrap; }")).toBeGreaterThan(css.indexOf("th:not(.sx-nb) { white-space: normal; }"));   // comes later, so it wins
+  });
+});
+
