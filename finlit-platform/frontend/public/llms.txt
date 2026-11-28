@@ -13,7 +13,7 @@ FinLit covers listed Indian stocks, mutual funds and ETFs, sectors, macro indica
 - [Sectors](https://finlitventures.com/sectors): sector states, breadth and leaders
 - [Macro indicators](https://finlitventures.com/macro): inflation, growth, rates and reserves from official releases
 - [FII and DII activity](https://finlitventures.com/fii-dii): daily institutional flows
-- [SIP calculator](https://finlitventures.com/sip-calculator), [EPS calculator](https://finlitventures.com/eps-calculator), [DCF calculator](https://finlitventures.com/dcf)
+- [SIP calculator](https://finlitventures.com/sip-calculator), [XIRR calculator](https://finlitventures.com/xirr-calculator), [EPS calculator](https://finlitventures.com/eps-calculator), [DCF calculator](https://finlitventures.com/dcf)
 - [Sharpe ratio calculator](https://finlitventures.com/sharpe-ratio-calculator) and [Sortino ratio calculator](https://finlitventures.com/sortino-ratio-calculator): risk-adjusted return from your own returns or prices, every step shown
 - [Glossary](https://finlitventures.com/glossary): 450 investing terms in plain English, each on its own page
 - [Plans](https://finlitventures.com/plans): what is free, Silver and Gold

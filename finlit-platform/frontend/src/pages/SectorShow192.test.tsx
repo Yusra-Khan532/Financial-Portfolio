@@ -128,9 +128,13 @@ describe("Sector Rotation: the same switch, the same yardstick", () => {
     expect(pressed()).toEqual(["Sectors"]);
     expect(st.asked).toContain("rotation:sectors");
     expect(st.asked).toContain("rotation:industries");                              // the yardstick's count is the industry groups'
-    const yard = screen.getByLabelText("The yardstick").textContent ?? "";
-    expect(yard).toContain(`All ${M.rows.length} industry groups counted equally, as in the Industries view.`);
+    // task #449 (01 §2): the yardstick is one line under the facts; its i keeps the side box's explanation
+    expect(document.querySelector(".sp-meta")?.textContent).toContain("The yardstick: The average group");
+    fireEvent.click(screen.getByRole("button", { name: "About “The yardstick”" }));
+    const yard = document.body.textContent ?? "";
+    expect(yard).toContain(`all ${M.rows.length} industry groups counted equally`);
     expect(yard).toContain("how far a sector is ahead of (+) or behind (−) this average");
+    fireEvent.click(screen.getByRole("button", { name: "About “The yardstick”" }));   // closed again: its text names the industry groups on purpose (fault 2)
     expect(within(screen.getByRole("navigation", { name: "Sector pages" })).getByRole("link", { name: "Sector Pulse" }).getAttribute("href")).toBe("/sectors?show=sectors");
     expect((document.getElementById("sp-find-in") as HTMLInputElement).placeholder).toBe("A sector, e.g. Healthcare");
     expect(industryWords()).toEqual([]);
@@ -138,7 +142,8 @@ describe("Sector Rotation: the same switch, the same yardstick", () => {
   it("Industries brings back the industries' map and its own yardstick", () => {
     at(<SectorRotationPage />, "/sectors/rotation?show=industries");
     expect(pressed()).toEqual(["Industries"]);
-    expect(screen.getByLabelText("The yardstick").textContent).toContain(`All ${M.rows.length} groups counted equally.`);
+    fireEvent.click(screen.getByRole("button", { name: "About “The yardstick”" }));
+    expect(document.body.textContent).toContain(`all ${M.rows.length} groups counted equally`);
   });
 });
 

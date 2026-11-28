@@ -186,6 +186,7 @@ Memory is the recurring fault (`docs/ops/MEMORY-AND-503.md`).
 4. A failed deploy rolls back to `previous`, and its SHA is never retried.
 
 **Fragile points:**
+- **GitHub account move (planned for about April–May 2027):** the deploy path is tied to `Yusra-Khan532/Financial-Portfolio` and `ghcr.io/yusra-khan532/finlit-app`. Every place to change, and the order, is in `docs/ops/GITHUB-ACCOUNT-MOVE.md`. Until then the account is on GitHub Pro (decided 28 Nov 2026) for more Actions jobs at once.
 - ~~Nothing waits for CI~~: since 25 Nov 2026 a commit is deployed only once its checks are green (above). The server picks the gate up after the first deploy that carries it (the installed `auto-deploy.sh` replaces itself after a successful deploy).
 - A commit outside `finlit-platform/` gets no image, so the 2 GB server builds the image itself.
 - `tsc` runs only in the frontend workflow.
