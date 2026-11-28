@@ -187,13 +187,34 @@ class WMeta(BaseModel):
     note: Optional[str] = Field(default=None, max_length=200)
     target: Optional[float] = Field(default=None, ge=0, le=10_000_000)
     added: int = Field(default=0, ge=0)
+    # task #408: the last traded price when the stock was added ("Since added"); filled once on the server for older entries (finlit/watchprices.py)
+    addedPrice: Optional[float] = Field(default=None, gt=0, le=10_000_000)
+    # task #408: "Tell me when the price is within 5% of my target" (Details); absent means on (finlit/targetalerts.py)
+    nearAlert: Optional[bool] = None
+
+
+WATCH_FILING_KINDS = ("order", "capacity", "partnership", "mna", "fundraise", "rating", "management", "legal")   # Discover's eight kinds (filingalerts.KINDS)
+
+
+class WListAlerts(BaseModel):
+    """Task #408, "Alerts for this list": the list's three groups. target: Price near your target (finlit/targetalerts.py); peer: Peer label changes
+    (finlit/labelalerts.py); filings: the kinds of the list's Discover filing alert (the alert itself is a discover_filing row, finlit/filingalerts.py)."""
+    target: bool = True
+    peer: Literal["any", "laggard", "leader", "off"] = "any"
+    filings: List[Literal["order", "capacity", "partnership", "mna", "fundraise", "rating", "management", "legal"]] = Field(default_factory=list, max_length=8)
+
+    @field_validator("filings")
+    @classmethod
+    def filings_once(cls, v: List[str]) -> List[str]:
+        return [k for k in WATCH_FILING_KINDS if k in v]
 
 
 class WList(BaseModel):
     id: str = Field(pattern=r"^[a-z0-9]{1,16}$")
     name: str = Field(min_length=1, max_length=28)
     symbols: List[str] = Field(max_length=1000)
-    labelAlert: Optional[Literal["any", "laggard", "leader"]] = None   # the Watchlists page's "Tell me when a label changes" (finlit/labelalerts.py)
+    labelAlert: Optional[Literal["any", "laggard", "leader"]] = None   # the older "Tell me when a label changes" choice, still read when `alerts` is absent (finlit/labelalerts.py)
+    alerts: Optional[WListAlerts] = None   # task #408: Alerts for this list; absent = the page's defaults (target on, any peer-label change)
 
     @field_validator("symbols")
     @classmethod
@@ -984,9 +1005,17 @@ async def put_watchlist(request: Request, body: WatchlistIn, ctx: Ctx = Depends(
     ids = [lst.id for lst in body.lists]
     if len(set(ids)) != len(ids):
         raise fail(422, "duplicate_list")
-    meta = {k: v.model_dump() for k, v in body.meta.items() if SYMBOL.match(k)}
+    meta = {k: v.model_dump(exclude_none=True) for k, v in body.meta.items() if SYMBOL.match(k)}
     # task #375: the stock lists are saved without touching the fund wishlist kept beside them (watchlist.funds, saved by PUT /me/fund-wishlist)
     async with request.app.state.store.pool.acquire() as conn:
+        # task #408: an added price the server filled in (finlit/watchprices.py) is kept when a browser saves an older copy of the same entry without it
+        held = await conn.fetchval("SELECT watchlist -> 'meta' FROM user_state WHERE user_id = $1", ctx.user_id)
+        held = (json.loads(held) if isinstance(held, str) else held) or {}
+        if isinstance(held, dict):
+            for k, m in meta.items():
+                old = held.get(k)
+                if "addedPrice" not in m and isinstance(old, dict) and old.get("addedPrice") and old.get("added") == m.get("added"):
+                    m["addedPrice"] = old["addedPrice"]
         await conn.execute("INSERT INTO user_state (user_id, watchlist) VALUES ($1, $2::jsonb) ON CONFLICT (user_id) DO UPDATE SET "
                            "watchlist = EXCLUDED.watchlist || jsonb_build_object('funds', COALESCE(user_state.watchlist -> 'funds', '[]'::jsonb)), updated_at = now()",
                            ctx.user_id, json.dumps({"lists": [lst.model_dump(exclude_none=True) for lst in body.lists], "meta": meta}))
@@ -1252,12 +1281,13 @@ def feed_json(r: Any) -> Dict[str, Any]:
 
 
 def _sentiment_json(r: Any) -> Optional[Dict[str, Any]]:
-    """Task #365: the item's sentiment score (-1 .. +1) and band, or None while it is not scored yet."""
-    from ..sentiment import band
+    """Task #365: the item's sentiment score (-1 .. +1) and band; a routine filing's mark ({"score": None, "band": "routine"}); or None while it is
+    not scored yet or had no words to read (sentiment.sentiment_json)."""
+    from ..sentiment import sentiment_json
     keys = r.keys() if hasattr(r, "keys") else ()
-    if "s_score" not in keys or r["s_score"] is None:
+    if "s_score" not in keys:
         return None
-    return {"score": round(float(r["s_score"]), 2), "band": band(float(r["s_score"]))}
+    return sentiment_json(r["s_score"], r["s_state"] if "s_state" in keys else None)
 
 
 FEED_KINDS = r"^(news|result|document)(,(news|result|document)){0,2}$"
@@ -1328,7 +1358,7 @@ async def feed(request: Request, kind: str = Query("news", pattern=FEED_KINDS), 
         where.append(f"item_date < ${len(args)}")
     args.append(limit)
     order = "item_date ASC, id" if upcoming else "item_date DESC, id DESC"
-    sql = ("SELECT feed_items.*, fs.score AS s_score FROM feed_items LEFT JOIN feed_sentiment fs ON fs.feed_id = feed_items.id WHERE "   # nosec B608 - fragments are fixed; values are bound
+    sql = ("SELECT feed_items.*, fs.score AS s_score, fs.state AS s_state FROM feed_items LEFT JOIN feed_sentiment fs ON fs.feed_id = feed_items.id WHERE "   # nosec B608 - fragments are fixed; values are bound
            + " AND ".join(where) + f" ORDER BY {order} LIMIT ${len(args)}")
     async with request.app.state.store.pool.acquire() as conn:
         rows = await conn.fetch(sql, *args)
@@ -1338,14 +1368,15 @@ async def feed(request: Request, kind: str = Query("news", pattern=FEED_KINDS), 
 
 @router.get("/feed/sentiment")
 async def feed_sentiment(request: Request, symbol: str = Query(..., max_length=20)):
-    """Public. Task #365: the sentiment of one company's scored filings and news of the last two years (date, link, title, score, band), so the
+    """Public. Task #365: the sentiment of one company's scored filings and news of the last two years (date, link, title, score, band, state; a routine
+    filing has no score and the band "routine"; an item with no words to read is left out), so the
     company report's News and filings section can show each item's score next to its own announcements (matched by link, else date and title)."""
     sym = symbol.strip().upper()
     if not SYMBOL.match(sym):
         raise fail(400, "invalid_symbol")
     async with request.app.state.store.pool.acquire() as conn:
-        rows = await conn.fetch("SELECT f.item_date, f.link, f.title, s.score AS s_score FROM feed_items f JOIN feed_sentiment s ON s.feed_id = f.id "
-                                "WHERE f.symbol = $1 AND f.item_date >= current_date - 730 ORDER BY f.item_date DESC, f.id DESC LIMIT 1500", sym)
+        rows = await conn.fetch("SELECT f.item_date, f.link, f.title, s.score AS s_score, s.state AS s_state FROM feed_items f JOIN feed_sentiment s ON s.feed_id = f.id "
+                                "WHERE f.symbol = $1 AND f.item_date >= current_date - 730 AND s.state <> 'empty' ORDER BY f.item_date DESC, f.id DESC LIMIT 1500", sym)
     items = [{"date": r["item_date"].isoformat(), "link": r["link"], "title": r["title"], **(_sentiment_json(r) or {})} for r in rows]
     return Response(content=json.dumps({"items": items}), media_type="application/json",
                     headers={"Cache-Control": "public, max-age=300, stale-while-revalidate=900"})
