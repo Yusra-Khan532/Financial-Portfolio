@@ -155,6 +155,45 @@ export function newSteps(m: RotationMap, mine: Set<string>): Set<StepId> {
 /** The seen list's key: page, view and the reading's date, so a new close brings the dots back. */
 export const seenKey = (sectors: boolean, date: string) => `rp449:seen:${sectors ? "sectors" : "industries"}:${date}`;
 
+/** 02 §2 (as on Sector Pulse): Count by, Value or Number of shares, on My portfolio. Each part is one box, or the shares with no NSE sector. */
+export type CountBy = "value" | "number";
+export type YourPart = { key: Box | "none"; n: number; share: number };
+const boxWord = (b: Box) => BOX[b].word.toLowerCase();
+const groupPhrase = (b: Box, sectors: boolean) => `${nounWord(sectors)} that are ${boxWord(b)}`;
+/** The parts of the stacked bar: by value, each box's value (quantity × last close) and the no-sector shares' value; by number, each box's shares and the
+ *  shares with no sector, every share counted once. Shares are % adding up to 100 (largest remainder). */
+export function yourParts(by: CountBy, rows: RotationRow[], value: Map<string, number>, shares: Map<string, number>, none: { value: number; count: number }): YourPart[] {
+  const parts = BOXES.map((b) => { const rs = rows.filter((r) => r.corner === b); return { key: b as Box | "none", n: rs.reduce((a, r) => a + (by === "value" ? value.get(r.slug) ?? 0 : shares.get(r.slug) ?? 0), 0) }; });
+  parts.push({ key: "none", n: by === "value" ? none.value : none.count });
+  const pct = sharesOf(parts.map((p) => p.n));
+  return parts.map((p, i) => ({ ...p, share: pct[i] })).filter((p) => p.n > 0);
+}
+/** The lead: by value, "53% of your portfolio value is in sectors that are ahead and gaining. The rest: …"; by number, "5 of your 14 sectors are ahead and
+ *  gaining. 3 are ahead but slowing and 2 are behind and slipping." */
+export function yourLead(by: CountBy, rows: RotationRow[], parts: YourPart[], sectors: boolean): { lead: string; rest: string } | null {
+  if (by === "value") {
+    const box = parts.filter((p) => p.key !== "none").sort((a, b) => b.n - a.n);
+    if (!box.length) return null;
+    const top = box[0], others = parts.filter((p) => p !== top);
+    const word = (p: YourPart) => `${pctText(p.share)} ${p.key === "none" ? `with no NSE ${sectors ? "sector" : "industry"}` : boxWord(p.key)}`;
+    return { lead: `${pctText(top.share)} of your portfolio value is in ${groupPhrase(top.key as Box, sectors)}.`, rest: others.length ? `The rest: ${andList(others.map(word))}.` : "" };
+  }
+  const by2 = BOXES.map((b) => ({ b, n: rows.filter((r) => r.corner === b).length })).filter((x) => x.n).sort((a, b) => b.n - a.n);
+  if (!by2.length) return null;
+  const [top, ...rest] = by2, is = (n: number) => (n === 1 ? "is" : "are");
+  return { lead: `${top.n} of your ${noun(rows.length, sectors)} ${is(top.n)} ${boxWord(top.b)}.`, rest: rest.length ? `${andList(rest.map((x) => `${x.n} ${is(x.n)} ${boxWord(x.b)}`))}.` : "" };
+}
+/** The peer line: the member's shares by their label in their own group, and a second sentence for the largest box when it holds 3 or more shares. */
+export function peerLine(rows: RotationRow[], held: Map<string, string[]>, peers: Map<string, string | null>, sectors: boolean) {
+  const all = new Set(rows.flatMap((r) => held.get(r.slug) ?? []));
+  const lab = (s: string) => peers.get(s) ?? null;
+  const count = { Leader: 0, "In line": 0, Laggard: 0, none: 0 };
+  all.forEach((s) => { const l = lab(s); if (l === "Leader" || l === "In line" || l === "Laggard") count[l]++; else count.none++; });
+  const by = BOXES.map((b) => { const syms = [...new Set(rows.filter((r) => r.corner === b).flatMap((r) => held.get(r.slug) ?? []))]; return { b, syms }; }).sort((a, b) => b.syms.length - a.syms.length)[0];
+  const lead = by && by.syms.length >= 3 ? by.syms.filter((s) => lab(s) === "Leader").length : null;
+  return { count, more: by && lead != null ? `In ${groupPhrase(by.b, sectors)}, ${lead} of your ${by.syms.length} shares ${lead === 1 ? "is a Leader" : "are Leaders"}.` : "" };
+}
+
 /** 07 B4: text on a heat-map cell keeps 4.5:1. White where white passes; else the dark ink (#132226) where that passes; else the cell darkens until white passes.
  *  `rgb` is the cell's colour; the answer is the cell colour to draw and which ink. */
 const lum = (c: number[]) => { const f = (v: number) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
@@ -166,6 +205,20 @@ export function inkFor(rgb: number[]): { bg: number[]; ink: "light" | "dark" } {
   let c = rgb;
   for (let i = 0; i < 40 && contrast(c, INK_LIGHT) < 4.5; i++) c = c.map((v) => Math.round(v * 0.94));
   return { bg: c, ink: "light" };
+}
+
+/** 01 §1, "Saving it": a member's seen steps live in prefs.viewsSeen (saved to the account), keyed by page and view ("r49s" Sectors, "r49i" Industries) and
+ *  the reading's date, e.g. "r49s:2026-11-20-chg". A new close brings the dots back; older dates of the same view are dropped when a step is marked seen, so
+ *  the list (60 entries at most) never fills up. */
+export const viewsSeenPrefix = (sectors: boolean) => (sectors ? "r49s" : "r49i");
+export function seenFromPrefs(list: readonly string[], sectors: boolean, date: string): Set<StepId> {
+  const p = `${viewsSeenPrefix(sectors)}:${date}-`;
+  return new Set(list.filter((x) => x.startsWith(p)).map((x) => x.slice(p.length) as StepId));
+}
+export function withSeen(list: readonly string[], sectors: boolean, date: string, ids: StepId[]): string[] {
+  const pre = viewsSeenPrefix(sectors) + ":", p = `${pre}${date}-`;
+  const keep = list.filter((x) => !x.startsWith(pre) || x.startsWith(p));
+  return [...new Set([...keep.filter((x) => x.startsWith(p)), ...ids.map((i) => p + i), ...keep.filter((x) => !x.startsWith(p))])];   // ours first: prefs keeps the first 60
 }
 
 /** 04 §4: "a" or "an" before the noun. */

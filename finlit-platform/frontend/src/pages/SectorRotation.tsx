@@ -18,7 +18,10 @@ import { useSectorBoard, type GroupRow, type IndustryPage } from "../lib/sectors
 import { sectorsIn, short } from "../lib/pulsePack";
 import { fullCards, gw, mayMoveRows, movedRows } from "../lib/rotationPack";
 import { BOX_TABS, firstVisit, mineOf, openTab, readTab, saveTab, type BoxId, type MemberShares } from "../lib/rotation332";
-import { forYou, newSteps, sectorsFact, seenKey, stepsFor, type StepId } from "../lib/rotation449";
+import { forYou, newSteps, sectorsFact, seenFromPrefs, seenKey, stepsFor, withSeen, type StepId } from "../lib/rotation449";
+import { prefs, usePrefs } from "../lib/prefs";
+import { installEvenGaps } from "../lib/rotationGaps";
+import { TOP_BARS, installStickyHeads } from "../lib/stickyHeads";
 import { TabGroup } from "../components/TabGroup";
 import { AlertBell } from "../components/sectors/pack/SectorAlert";
 import { Blank } from "../components/sectors/Parts";
@@ -106,8 +109,11 @@ export function SectorRotationPage() {
     owned.forEach((h) => { const s = h.symbol.toUpperCase(); qty.set(s, (qty.get(s) ?? 0) + (h.side === "sell" ? -h.qty : h.qty)); });
     const out = new Map<string, number>();
     for (const [slug, syms] of ms.held) out.set(slug, syms.reduce((a, s) => a + Math.max(0, qty.get(s) ?? 0) * (price.get(s) ?? 0), 0));
-    return out;
-  }, [quotes.data, owned, ms]);
+    // the shares with no NSE sector / industry (Count by's grey part)
+    const inGroup = new Set([...ms.held.values()].flat()), loose = mem.data ? heldSyms.filter((s) => !inGroup.has(s)) : [];
+    const none = { value: loose.reduce((a, s) => a + Math.max(0, qty.get(s) ?? 0) * (price.get(s) ?? 0), 0), count: loose.length };
+    return Object.assign(out, { none });
+  }, [quotes.data, owned, ms, mem.data, heldSyms]);
   // 04 §2: the member's shares' peer labels, from each of their groups' stock lists (the same answers Inside a sector reads)
   const slugs = useMemo(() => [...mine].sort(), [mine]);
   const pages = useQueries({ queries: slugs.map((s) => ({ queryKey: ["sector", s, sectors ? "sectors" : "industries"], queryFn: () => apiGet<IndustryPage>(`/api/sectors/${encodeURIComponent(s)}` + showQuery(show)), staleTime: 300_000, retry: false })) });
@@ -123,6 +129,12 @@ export function SectorRotationPage() {
   const [chkTab, setChkTab] = useBoxTab("chk", params, setParams), [fullTab, setFullTab] = useBoxTab("full", params, setParams);
   const m = q.data;
   useEffect(() => { document.documentElement.style.setProperty("--pzn-stick", "70px"); }, []);
+  // task #449 (03 §1, §4): every table keeps even gaps between its columns, and a long table's header row stays in view under the bars stuck at the top
+  // (the site header, the step bar and a box's tab bar), with the company report's mechanism (lib/stickyHeads.ts)
+  const pageRef = useRef<HTMLDivElement>(null);
+  const ready449 = !!q.data;
+  useEffect(() => (ready449 && pageRef.current ? installEvenGaps(pageRef.current, "table:not(.r49-yt)") : undefined), [ready449]);
+  useEffect(() => (ready449 && pageRef.current ? installStickyHeads(pageRef.current, "table", `${TOP_BARS}, .r49-barslot, .sx-bar-stick`) : undefined), [ready449]);
   const d = m?.date ? new Date(m.date + "T00:00:00Z") : null;
   const unranked = m?.rows.filter((r) => r.rank == null).map((r) => short(r.name)) ?? [];
   const nRanked = m?.rows.filter((r) => r.rank != null).length ?? 0;
@@ -152,10 +164,17 @@ export function SectorRotationPage() {
   const [all, setAll] = useState(() => ss.get(allKey) === "1");
   useEffect(() => { setCur((ss.get(stepKey) as StepId) || "today"); setAll(ss.get(allKey) === "1"); }, [show]);   // eslint-disable-line react-hooks/exhaustive-deps
   const cur: StepId = steps.some((s) => s.id === curRaw) ? curRaw : "today";
+  // 01 §1, saving it: a member's seen steps are kept in prefs.viewsSeen (their account); a visitor's for the browser session
   const sk = m ? seenKey(sectors, m.date) : "";
-  const [seen, setSeen] = useState<Set<StepId>>(new Set());
-  useEffect(() => { setSeen(new Set(JSON.parse(ss.get(sk) || "[]") as StepId[])); }, [sk]);
-  const markSeen = (ids: StepId[]) => { if (!sk) return; const n = new Set([...seen, ...ids]); setSeen(n); ss.set(sk, JSON.stringify([...n])); };
+  const viewsSeen = usePrefs().viewsSeen;
+  const [visitorSeen, setVisitorSeen] = useState<Set<StepId>>(new Set());
+  useEffect(() => { setVisitorSeen(new Set(JSON.parse(ss.get(sk) || "[]") as StepId[])); }, [sk]);
+  const seen = user && m ? seenFromPrefs(viewsSeen, sectors, m.date) : visitorSeen;
+  const markSeen = (ids: StepId[]) => {
+    if (!sk || !m) return;
+    if (user) { const next = withSeen(prefs.get().viewsSeen, sectors, m.date, ids); if (next.length !== prefs.get().viewsSeen.length || next.some((x, i) => x !== prefs.get().viewsSeen[i])) prefs.set({ viewsSeen: next }); return; }
+    const n = new Set([...visitorSeen, ...ids]); setVisitorSeen(n); ss.set(sk, JSON.stringify([...n]));
+  };
   const fresh = m ? newSteps(m, wal) : new Set<StepId>();
   const dots = new Set([...fresh].filter((x) => !seen.has(x) && !(x === cur && !all) && steps.some((s) => s.id === x)));
   useEffect(() => { if (m && view === "simple") markSeen(all ? steps.map((s) => s.id) : [cur]); }, [cur, all, sk, view]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -179,7 +198,7 @@ export function SectorRotationPage() {
   </> : null;
 
   return (
-    <div className="wrap sx sp rp sx-new r49" data-testid="sector-rotation">
+    <div ref={pageRef} className="wrap sx sp rp sx-new r49" data-testid="sector-rotation">
       <PackHead page="rotation" title={TITLE} desc={rw(HEAD_DESC)} meta={meta} view={view} onView={setView} industries={m?.rows ?? []} show={show} onShow={setShow} findHint={sectors ? "A sector, e.g. Healthcare" : "An industry, e.g. Banks"} side={null} more={more} />
       {pending && show === "industries" && <p className="sp-note sp-pending">{pending}</p>}
       {(q.isLoading || !ready) && <div className="sx-skel sp-sec" role="status" aria-label="Loading the rotation readings" />}
@@ -188,7 +207,7 @@ export function SectorRotationPage() {
       {m && view === "simple" && <>
         <div ref={bar} className="r49-barslot"><StepBar steps={steps} cur={cur} all={all} dots={dots} onGo={go} onAll={flipAll} /></div>
         <Step {...sp} id="today"><TodayNew m={m} mine={mine} pulse={pulse} top={top} sectors={sectors} /></Step>
-        {nShares > 0 && <Step {...sp} id="yours"><YourNew m={m} ms={ms} pulse={pulse} signedIn={!!user} sectors={sectors} whyOpen={whyOpen} peers={peers} share={f?.share ?? new Map()} total={{ held: heldSyms.length, watched: watchSyms.length }} /></Step>}
+        {nShares > 0 && <Step {...sp} id="yours"><YourNew m={m} ms={ms} pulse={pulse} signedIn={!!user} sectors={sectors} whyOpen={whyOpen} peers={peers} share={f?.share ?? new Map()} total={{ held: heldSyms.length, watched: watchSyms.length }} count={{ value, held: ms.held, none: value.none, peers }} /></Step>}
         <Step {...sp} id="all"><div className="sx-box" data-box="all" id="sx-all">
           <TabGroup className="sx-bar" title={allName} noun="ways to look" hint="press one" label={allName} next={false} value={allTab} onChange={setAllTab} views={[
             { key: "four", label: "Four boxes", content: <FourBoxes m={m} mine={mine} wal={wal} /> },

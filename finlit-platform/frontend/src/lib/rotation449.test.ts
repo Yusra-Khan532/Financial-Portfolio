@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { RotationMap, RotationRow } from "./rotation";
 import type { GroupRow } from "./sectors";
-import { INK_DARK, INK_LIGHT, aboutWeeks, andList, changedLead, contrast, inkFor, forYou, forYouSentence, newSteps, nextSentence, onPulse, sectorsFact, sharesOf, stepsFor, techBand, tileDelta, timeInBox, typicalStay } from "./rotation449";
+import { INK_DARK, INK_LIGHT, aboutWeeks, andList, changedLead, contrast, inkFor, peerLine, seenFromPrefs, withSeen, yourLead, yourParts, forYou, forYouSentence, newSteps, nextSentence, onPulse, sectorsFact, sharesOf, stepsFor, techBand, tileDelta, timeInBox, typicalStay } from "./rotation449";
 
 const row = (p: Partial<RotationRow>): RotationRow => ({
   name: "X", slug: "x", kind: "sector", sector: null, industries: [], corner: "ahead_gaining", corner_name: "", corner_since: "", weeks_in_corner: 2, previous_corner: null, previous_corner_name: null,
@@ -110,6 +110,40 @@ describe("task #449: technical chips (04 §3)", () => {
   it("a decimal only when rounding would cross a band edge", () => {
     expect(techBand(19.6)?.score).toBe("+19.6");
     expect(techBand(49.7)?.score).toBe("+49.7");
+  });
+});
+
+describe("task #449: Count by, Value or Number of shares (02 §2)", () => {
+  const rows = [row({ slug: "a", corner: "ahead_gaining" }), row({ slug: "b", corner: "ahead_gaining" }), row({ slug: "c", corner: "behind_slipping" })];
+  const value = new Map([["a", 600], ["b", 200], ["c", 150]]), shares = new Map([["a", 3], ["b", 1], ["c", 2]]);
+  it("by value: the largest box leads, the rest in % with the no-sector part, adding up to 100", () => {
+    const parts = yourParts("value", rows, value, shares, { value: 50, count: 1 });
+    expect(parts.reduce((a, p) => a + p.share, 0)).toBeCloseTo(100, 5);
+    expect(yourLead("value", rows, parts, true)).toEqual({ lead: "80% of your portfolio value is in sectors that are ahead and gaining.", rest: "The rest: 15% behind and slipping and 5.0% with no NSE sector." });
+  });
+  it("by number: counts the groups in each box", () => {
+    const parts = yourParts("number", rows, value, shares, { value: 50, count: 1 });
+    expect(parts.map((p) => [p.key, p.n])).toEqual([["ahead_gaining", 4], ["behind_slipping", 2], ["none", 1]]);
+    expect(yourLead("number", rows, parts, false)).toEqual({ lead: "2 of your 3 groups are ahead and gaining.", rest: "1 is behind and slipping." });
+  });
+  it("the peer line counts every share once and names the largest box when it holds 3 or more", () => {
+    const held = new Map([["a", ["X", "Y"]], ["b", ["Z"]], ["c", ["W"]]]), peers = new Map<string, string | null>([["X", "Leader"], ["Y", "Laggard"], ["Z", "Leader"], ["W", null]]);
+    const p = peerLine(rows, held, peers, true);
+    expect(p.count).toEqual({ Leader: 2, "In line": 0, Laggard: 1, none: 1 });
+    expect(p.more).toBe("In sectors that are ahead and gaining, 2 of your 3 shares are Leaders.");
+  });
+});
+
+describe("task #449: new-step dots saved for the member in prefs.viewsSeen (01 §1)", () => {
+  it("keys by page, view and the reading's date; a new close brings the dots back; older dates are dropped", () => {
+    let list = withSeen(["mi:equity"], true, "2026-11-13", ["today", "all"]);
+    expect(list).toEqual(["r49s:2026-11-13-today", "r49s:2026-11-13-all", "mi:equity"]);
+    expect([...seenFromPrefs(list, true, "2026-11-13")]).toEqual(["today", "all"]);
+    expect(seenFromPrefs(list, true, "2026-11-20").size).toBe(0);                    // a new close: every dot is back
+    expect(seenFromPrefs(list, false, "2026-11-13").size).toBe(0);                   // the Industries view keeps its own
+    list = withSeen(list, true, "2026-11-20", ["chg"]);
+    expect(list).toEqual(["r49s:2026-11-20-chg", "mi:equity"]);
+    expect(list.every((x) => /^[a-z0-9]{1,12}:[a-z0-9-]{1,24}$/.test(x))).toBe(true);  // the shape prefs keeps
   });
 });
 

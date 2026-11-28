@@ -13,7 +13,7 @@ import { BOXES, lastMonth, type Box } from "../../../lib/rotationPack";
 import type { WhatNext } from "../../../lib/rotation332";
 import { gl } from "../../../lib/groupWords";
 import {
-  forYouSentence, nextSentence, noun, pctText, pulseWord, stepsFor, techBand, timeInBox, typicalStay, type ForYou, type Step, type StepId,
+  forYouSentence, nextSentence, noun, pctText, peerLine, yourLead, yourParts, type CountBy, pulseWord, stepsFor, techBand, timeInBox, typicalStay, type ForYou, type Step, type StepId,
 } from "../../../lib/rotation449";
 import { BoxChip, MoreText, Tip } from "../../sectors/pack/Common";
 
@@ -333,16 +333,36 @@ export function ForYouCard({ f, m, pulse, shares, nShares, alert, sectors, onAll
 }
 
 // ------------------------------------------------------------------------------------------------ Your sectors, the short view (02 §2)
-export function YourShort({ m, rows, pulse, shares, share, sectors, table }: { m: RotationMap; rows: RotationRow[]; pulse: Map<string, GroupRow>; shares: Map<string, ShareInfo[]>; share: Map<string, number>; sectors: boolean; table: ReactNode }) {
-  const [open, setOpen] = useState(false);
+/** `count` (My portfolio only): Count by Value / Number of shares, the lead, the stacked bar and the peer line (02 §2, as on Sector Pulse). */
+export type CountData = { value: Map<string, number>; held: Map<string, string[]>; none: { value: number; count: number }; peers: Map<string, string | null> };
+export function YourShort({ m, rows, pulse, shares, share, sectors, table, count }: { m: RotationMap; rows: RotationRow[]; pulse: Map<string, GroupRow>; shares: Map<string, ShareInfo[]>; share: Map<string, number>; sectors: boolean; table: ReactNode; count?: CountData }) {
+  const [open, setOpen] = useState(false), [cb, setCb] = useState<CountBy>("value");
   const usual = useMemo(() => typicalStay(m), [m]);
   const one = sectors ? "Sector" : "Group";
   const by = BOXES.map((b) => ({ b, rows: rows.filter((r) => r.corner === b).sort((x, y) => (x.rank ?? 999) - (y.rank ?? 999)) })).filter((g) => g.rows.length);
+  const nShares = useMemo(() => new Map(rows.map((r) => [r.slug, (count?.held.get(r.slug) ?? []).length])), [rows, count]);
+  const priced = !!count && [...count.value.values()].some((v) => v > 0);
+  const mode: CountBy = priced ? cb : "number";
+  const parts = count ? yourParts(mode, rows, count.value, nShares, count.none) : [];
+  const lead = count ? yourLead(mode, rows, parts, sectors) : null;
+  const pl = count ? peerLine(rows, count.held, count.peers, sectors) : null;
+  const colour = (k: Box | "none") => (k === "none" ? "var(--border-strong)" : `var(--ui-r49-${BOX[k].tone})`);
   return (
     <div className="r49-ys">
-      {by.map((g) => (
+      {count && <>
+        <div className="sx-fl r49-fl r49-cb" role="group" aria-label="Count by"><span>Count by<Tip label="About “Count by”" text="Value weighs each share by what you hold in it (quantity × last close). Number of shares counts every share once, whatever its size." /></span>
+          <button type="button" aria-pressed={mode === "value"} disabled={!priced} onClick={() => setCb("value")}>Value</button>
+          <button type="button" aria-pressed={mode === "number"} onClick={() => setCb("number")}>Number of shares</button>
+          {!priced && <span className="r49-sm">Value needs each share's last close; it is not loaded yet.</span>}</div>
+        {lead && <p className="r49-lead"><b>{lead.lead}</b> {lead.rest}</p>}
+        {parts.length > 0 && <div className="r49-stack" role="img" aria-label={parts.map((p) => `${p.key === "none" ? `no NSE ${sectors ? "sector" : "industry"}` : BOX[p.key].word} ${pctText(p.share)}`).join(", ")}>
+          {parts.map((p) => <i key={p.key} style={{ flex: p.share, background: colour(p.key) }} />)}</div>}
+        {pl && <p className="r49-peerline">Your shares against their own {sectors ? "sector" : "group"}<Tip label="About “Against its own sector”" text={`Each share is compared with the other stocks in its own ${sectors ? "sector" : "group"} over 6 months. Leader: ahead of most of them. In line: in the middle. Laggard: behind most of them. No label: too few comparable stocks.`} />:
+          {" "}<span className="r49-peer r49-peer-leader">{pl.count.Leader} Leaders</span> <span className="r49-peer r49-peer-inline">{pl.count["In line"]} In line</span> <span className="r49-peer r49-peer-laggard">{pl.count.Laggard} Laggards</span> <span className="r49-peer r49-peer-none">{pl.count.none} No label</span>{pl.more && <> {pl.more}</>}</p>}
+      </>}
+      {by.map((g) => { const ns = g.rows.reduce((a, r) => a + (nShares.get(r.slug) ?? 0), 0), pv = g.rows.reduce((a, r) => a + (share.get(r.slug) ?? 0), 0); return (
         <div key={g.b} className="r49-yc">
-          <p className="r49-yc-h"><BoxChip corner={g.b} help /><span>{noun(g.rows.length, sectors)}</span></p>
+          <p className="r49-yc-h"><BoxChip corner={g.b} help /><span>{noun(g.rows.length, sectors)}{count && ns > 0 ? ` · ${ns} of your shares` : ""}{count && priced && pv > 0 ? ` · ${pctText(pv)} of your portfolio` : ""}</span></p>
           <div className="r49-scroll" role="region" aria-label={`your ${sectors ? "sectors" : "groups"}: ${BOX[g.b].word}`} tabIndex={0}><table className="r49-t r49-yt">
             <thead><tr><th scope="col">{one}<Tip label="About “Time in this box”" text={`Time in this box. Weeks the ${sectors ? "sector" : "group"} has spent in the box it is in now, against how long ${sectors ? "sectors" : "groups"} usually stayed in that box over the last year. A dot marks a stay at least twice the usual.`} /></th>
               <th scope="col">Rank · 4-week move</th>
@@ -352,10 +372,10 @@ export function YourShort({ m, rows, pulse, shares, share, sectors, table }: { m
               <tr key={r.slug}>
                 <td><Link to={gl(r.slug)} className="r49-name">{short(r.name)}</Link><small className="r49-sm">{t.long && <i className="r49-long" role="img" aria-label="Longer than usual" title="Longer than usual" />}{t.text}</small></td>
                 <td><span className="r49-nw">{r.rank != null ? `rank ${r.rank} of ${r.ranked}` : "not ranked yet"}{c ? ` · ${c > 0 ? "▲" : "▼"} ${Math.abs(c)} in 4 weeks` : r.rank != null ? " · same in 4 weeks" : ""}</span>{pw && <small className="r49-sm">On Sector Pulse: <b>{pw}</b></small>}</td>
-                <td><span className="r49-nw">last month <b className={(lm ?? 0) > 0 ? "sp-good" : (lm ?? 0) < 0 ? "sp-red" : ""}>{lm == null ? "–" : `${lm >= 0 ? "+" : "−"}${Math.abs(lm).toFixed(1)}%`}</b></span>{sh != null && sh > 0 && <small className="r49-sm">{pctText(sh)} of your portfolio</small>}</td>
+                <td><span className="r49-nw">last month <b className={(lm ?? 0) > 0 ? "sp-good" : (lm ?? 0) < 0 ? "sp-red" : ""}>{lm == null ? "–" : `${lm >= 0 ? "+" : "−"}${Math.abs(lm).toFixed(1)}%`}</b></span>{count && mode === "number" ? <small className="r49-sm">{nShares.get(r.slug) ?? 0} of your shares</small> : sh != null && sh > 0 && <small className="r49-sm">{pctText(sh)} of your portfolio</small>}</td>
                 <td><SharePills list={shares.get(r.slug) ?? []} /></td></tr>); })}</tbody>
           </table></div>
-        </div>))}
+        </div>); })}
       <button type="button" className="r49-lnk r49-tbl" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Hide the table ▴" : "See them as a table ▾"}</button>
       {open && table}
     </div>

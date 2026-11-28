@@ -149,7 +149,9 @@
 
 /* filters: plain lighter counts (03 §7), dots before box names */
 .r49 .r49-n { color: var(--ui-r49-count); font-weight: 400; }
-.r49 .sx-fl button[aria-pressed="true"] .r49-n { color: inherit; }
+.r49 .sx-fl button[aria-pressed="true"] .r49-n, .r49 .sp-fbtn.on .r49-n, .r49 .rp-tg .r49-tn { color: inherit; }
+/* 07 B4: inactive map toggles and filter counts in the count ink (#5e5a50 / #c9c3b4), no faded opacity */
+.r49 .rp-tg:not(.on) { color: var(--ui-r49-count); opacity: 1; }
 .r49 .r49-fl { margin: 6px 0 10px; }
 .r49 .r49-fl .r49-dot { margin-right: 6px; }
 .r49 .r49-tn { font-weight: 600; }
@@ -199,6 +201,11 @@
 .r49 .r49-caps .rp-band { color: var(--muted); background: none; }
 .r49 .r49-caps .rp-band > span { display: block; border-bottom: 1px solid var(--border-strong); padding-bottom: 2px; }
 .r49 .sx-ft .rp-name { display: block; white-space: normal; min-width: 150px; }
+/* 03 §1, a tight table: long sentences wrap (the Sector Pulse word, "may move to …"), chips never break */
+.r49 .sx-ft td, .r49 .sx-ft .rp-pulse, .r49 .sx-ft .rp-maymove { white-space: normal; }
+/* then headers take two lines, except one that starts with a number ("1 month", "6 months", "26 weeks"), which keeps its .r49-nw */
+.r49 .sx-ft thead th, .r49 .sx-ft .r49-sort { white-space: normal; }
+.r49 .sx-ft .rp-mv2 { white-space: nowrap; }
 .r49 .sx-ft .rp-name small { display: block; }
 .r49-sort { display: inline-flex; align-items: flex-end; gap: 4px; min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; text-align: inherit; }
 .r49-sa { font-size: var(--fs-12); opacity: .4; }
@@ -241,6 +248,20 @@ th[aria-sort] .r49-sa { opacity: 1; }
   .r49-quick { order: -1; flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .r49 * { scroll-behavior: auto; } }
+/* even gaps (03 §1, lib/rotationGaps.ts): while a table is measured it is drawn at max-content, nothing wrapping and no side padding */
+.r49 .rp-chg td:nth-child(4) { min-width: 0; max-width: none; }   /* the column is a short headline with Why ▾ now, so it takes its natural width */
+.r49 table.r49-gm { width: max-content !important; min-width: 0 !important; table-layout: auto !important; }
+.r49 table.r49-gm :is(th, td) { white-space: nowrap !important; padding-left: 0 !important; padding-right: 0 !important; min-width: 0 !important; }
+/* headers that stay in view (03 §4, lib/stickyHeads.ts): the moving header row, as on the company report */
+.r49 table.th-float thead th, .r49 table.th-float thead td { z-index: 3; transform: translateY(var(--thy, 0px)); box-shadow: inset 0 -1px 0 var(--border-strong); }
+.r49 table.th-float thead :is(th, td), .r49 table.th-float thead .r49-caps .rp-band { background-color: var(--thf-bg, var(--s1)); }   /* the moving rows hide the rows they pass over */
+/* Count by, the lead's stacked bar and the peer line (02 §2) */
+.r49 .r49-cb { margin: 10px 0 6px; }
+.r49 .r49-cb button[disabled] { opacity: .55; cursor: not-allowed; }
+.r49-stack { display: flex; height: 10px; margin: 6px 0 10px; border-radius: var(--ui-r-pill); overflow: hidden; gap: 2px; }
+.r49-stack i { display: block; min-width: 3px; }
+.r49-peerline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-size: var(--fs-14); }
+
 /* the one alert for all your sectors (02 §1): a small dialog under its button */
 .r49-al { position: relative; display: inline-block; }
 .r49-al-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; width: min(340px, 86vw); padding: 12px 14px; background: var(--s1); border: 1px solid var(--border-strong); border-radius: var(--r-ctl); box-shadow: 0 8px 24px color-mix(in srgb, var(--text) 14%, transparent); }

@@ -21,7 +21,7 @@ import { rw, rwCards } from "../../../lib/rotationWords";
 import { BoxChip, Scroll, StateChip, Tip } from "../../sectors/pack/Common";
 import { AlertBell } from "../../sectors/pack/SectorAlert";
 import { BOX_COLOUR, RankLine } from "./RotationSimple";
-import { NextTabs, QuietList, SectorPicker, SharePills, TechChip, TtkPill, Wallet, YourShort } from "./Rotation449";
+import { NextTabs, QuietList, SectorPicker, SharePills, TechChip, TtkPill, Wallet, YourShort, type CountData } from "./Rotation449";
 import { aboutWeeks, noun, risingOnBoth, tileDelta } from "../../../lib/rotation449";
 
 const READ_TONE: Record<ReadKey, string> = { weak_ahead: "sx-rd-info", strong_ahead: "sx-rd-good", weak_behind: "sx-rd-bad", strong_behind: "sx-rd-watch", mixed: "", inline: "", none: "" };
@@ -99,8 +99,8 @@ function holdLine(groups: number, inGroups: number, all: number, watch: boolean,
 }
 /** Task #449 (02 §2): the short grouped view (YourShort) with the table one press away (8 rows, then Show all); the sentence says how many of the member's shares
  *  the groups hold (05 §5); a watchlist-only member opens on My watchlist; peer labels on the share pills; % of the portfolio by value. */
-export function YourNew({ m, ms, pulse, signedIn, whyOpen, sectors, peers, share, total }: { m: RotationMap; ms: MemberShares; pulse: Map<string, GroupRow>; signedIn: boolean; sectors: boolean; whyOpen: boolean;
-  peers: Map<string, string | null>; share: Map<string, number>; total: { held: number; watched: number } }) {
+export function YourNew({ m, ms, pulse, signedIn, whyOpen, sectors, peers, share, total, count }: { m: RotationMap; ms: MemberShares; pulse: Map<string, GroupRow>; signedIn: boolean; sectors: boolean; whyOpen: boolean;
+  peers: Map<string, string | null>; share: Map<string, number>; total: { held: number; watched: number }; count?: CountData }) {
   const [allRows, setAllRows] = useState(false);
   const nHeld = new Set([...ms.held.values()].flat()).size, nWatch = new Set([...ms.watched.values()].flat()).size;
   const [picked, setSrc] = useState<Source | null>(null);
@@ -123,7 +123,7 @@ export function YourNew({ m, ms, pulse, signedIn, whyOpen, sectors, peers, share
         <Why open={whyOpen} text={rw("A share in a leading industry has the wind behind it; a share in a lagging one is swimming against the current. This shows which of your shares have which.")} />
         {src === "portfolio" && <TtkPill items={rwCards(yourRotationCards(rows, ms.held, plain, pulse).slice(0, 2))} />}
         {!rows.length ? <p className="sp-empty">{src === "watchlist" ? rw("None of your watchlist shares is in an industry with a reading.") : rw("None of your shares is in an industry with a reading.")}</p> :
-          <YourShort m={m} rows={rows} pulse={pulse} sectors={sectors} share={src === "watchlist" ? new Map() : share}
+          <YourShort m={m} rows={rows} pulse={pulse} sectors={sectors} share={src === "watchlist" ? new Map() : share} count={src === "portfolio" ? count : undefined}
             shares={new Map([...shares].map(([k, v]) => [k, v.map((x) => ({ sym: x.sym, peer: peers.get(x.sym) ?? null }))]))} table={<>
           <Scroll label={rw("your industries")}><table className="sp-tb rp-yourt">
             <thead><tr><th scope="col">{rw("Industry and your shares")}</th><th scope="col">Its box<Tip label="About “Its box”" text={rw("Its box: how the industry has done against the average group over 6 months and over the last month.")} /></th>
