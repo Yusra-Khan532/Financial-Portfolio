@@ -1,0 +1,4 @@
+/* Task #403 (rework 29 Nov 2026): the Score parts' "Higher is better: …" line under each heading of Your funds wraps inside its column
+   (the shared .px-hint line is a single nowrap line). A minimum width keeps a narrow column (Risk, Cost: short figures) from breaking the
+   line one word per row; a maximum keeps the four columns compact. */
+.mfp .mff-t th .px-hint.mff-pl403 { white-space: normal; min-width: 13ch; max-width: 16ch; margin-left: auto; }
