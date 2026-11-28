@@ -55,7 +55,7 @@ function WidgetFor({ w }: { w: Widget }) {
 }
 
 function Tick({ on }: { on: boolean }) {
-  return <span className={`fa-tick${on ? " on" : ""}`} aria-hidden="true">{on ? "✓" : ""}</span>;
+  return <span className={`fa-tick${on ? " fa-on" : ""}`} aria-hidden="true">{on ? "✓" : ""}</span>;
 }
 
 /** The lessons of one module as a list: done ticks, the quiz score, the current lesson marked aria-current. */
@@ -186,7 +186,7 @@ function LessonView({ id }: { id: string }) {
           <p className="fa-risk" role="note">{RISK_LINE}</p>
           <nav className="fa-pn" aria-label="Lessons">
             {prev ? <Link to={`${BASE}/${prev.lesson.id}`} className="fa-pn-a"><small>Previous</small><span>{prev.lesson.title}</span></Link> : <span />}
-            {next ? <Link to={`${BASE}/${next.lesson.id}`} className="fa-pn-a r"><small>Next</small><span>{next.lesson.title}</span></Link> : <Link to={BASE} className="fa-pn-a r"><small>Finished</small><span>Back to the Academy</span></Link>}
+            {next ? <Link to={`${BASE}/${next.lesson.id}`} className="fa-pn-a fa-r"><small>Next</small><span>{next.lesson.title}</span></Link> : <Link to={BASE} className="fa-pn-a fa-r"><small>Finished</small><span>Back to the Academy</span></Link>}
           </nav>
         </article>
       </div>

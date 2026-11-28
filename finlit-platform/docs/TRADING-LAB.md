@@ -333,6 +333,9 @@ there is no Lab gate. Only module 5's "See it on live data" links (to Option Pul
   bar and "Continue where you left off" on the hub.
 - **Wording:** no buy/sell/hold/target/best/forecast/signal/strategy words anywhere (`content/academy/banned.ts`); the nouns buyer, seller and
   writer name the sides of a contract. Tests scan the content, the source strings and every rendered page.
+- **Quiz access:** every option is a real button (Tab, then Enter or Space); each answer is announced in a polite live region ("Question 1:
+  not right. The right answer is: ..." with the reason) and the score when the quiz ends. State classes are prefixed (`fa-ok`, `fa-no`, `fa-on`,
+  `fa-pos`, `fa-neg`, `fa-s0..2`): the site's global `.no` (stock2.css, opacity 0.5) faded a picked wrong answer before the prefix.
 - **Tests:** `content/academy/academy.test.ts` (schema, sources, wording), `lib/payoff.test.ts`, `lib/blackScholes.test.ts` (Hull's values),
   `lib/fnoCosts.test.ts`, `lib/academy.test.tsx` (save, reload, continue, sign-in merge), `pages/fnoAcademy.test.tsx` (routing, quiz flow,
   hover cards, Lab-only links, phone CSS, rendered wording); backend `test_auth.py` (prefs fields) and `test_seo.py` (public page, lesson

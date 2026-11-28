@@ -35,9 +35,9 @@ function Pop({ i, mode, at, series }: { i: Inputs; mode: "price" | "days"; at: n
     <div className="fa-pop">
       <header><b>{mode === "price" ? `Underlying at ${num(at, 0)}` : `${num(at, 1)} days left`}</b><span>{i.kind === "call" ? "Call" : "Put"} {num(i.strike, 0)}</span></header>
       <table className="fa-pop-t"><thead><tr><th scope="col"></th>{GREEKS.map((k) => <th key={k.key} scope="col">{k.name}</th>)}</tr></thead>
-        <tbody>{series.map((s, n) => { const v = mode === "price" ? g(i, at, s.days!) : g(i, s.spot!, at); return <tr key={s.label}><th scope="row"><i className={`fa-dot s${n}`} aria-hidden="true" />{s.label}</th>{GREEKS.map((k) => <td key={k.key}>{fmtG(k.key, v[k.key])}</td>)}</tr>; })}</tbody>
+        <tbody>{series.map((s, n) => { const v = mode === "price" ? g(i, at, s.days!) : g(i, s.spot!, at); return <tr key={s.label}><th scope="row"><i className={`fa-dot fa-s${n}`} aria-hidden="true" />{s.label}</th>{GREEKS.map((k) => <td key={k.key}>{fmtG(k.key, v[k.key])}</td>)}</tr>; })}</tbody>
       </table>
-      <ul className="fa-pop-l">{series.map((s, n) => { const v = mode === "price" ? g(i, at, s.days!) : g(i, s.spot!, at); return <li key={s.label}><b><i className={`fa-dot s${n}`} aria-hidden="true" />{s.label}</b><span>{GREEKS.map((k) => `${k.name} ${fmtG(k.key, v[k.key])}`).join(" · ")}</span></li>; })}</ul>
+      <ul className="fa-pop-l">{series.map((s, n) => { const v = mode === "price" ? g(i, at, s.days!) : g(i, s.spot!, at); return <li key={s.label}><b><i className={`fa-dot fa-s${n}`} aria-hidden="true" />{s.label}</b><span>{GREEKS.map((k) => `${k.name} ${fmtG(k.key, v[k.key])}`).join(" · ")}</span></li>; })}</ul>
       <small>Black-Scholes model; IV {num(i.iv)}%, rate {num(i.rate)}%, dividend yield {num(i.div)}%.</small>
     </div>
   );
@@ -78,7 +78,7 @@ export function GreeksChart({ i, greek, mode }: { i: Inputs; greek: Exclude<Gree
   const first = hover == null ? null : (mode === "price" ? g(i, hover, series[0].days!) : g(i, series[0].spot!, hover));
   return (
     <div ref={box} className="fa-chartbox">
-      <ul className="fa-legend">{series.map((s, n) => <li key={s.label}><i className={`fa-dot s${n}`} aria-hidden="true" />{s.label}</li>)}</ul>
+      <ul className="fa-legend">{series.map((s, n) => <li key={s.label}><i className={`fa-dot fa-s${n}`} aria-hidden="true" />{s.label}</li>)}</ul>
       <div ref={hRef}>
         <svg className="fa-chart" width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={desc}>
           {yt.map((v) => <g key={"y" + v} className="fa-grid"><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} /><text x={L - 6} y={y(v) + 4} textAnchor="end">{num(v, greek === "gamma" ? 5 : greek === "delta" ? 2 : 0)}</text></g>)}
@@ -86,7 +86,7 @@ export function GreeksChart({ i, greek, mode }: { i: Inputs; greek: Exclude<Gree
           {vlo < 0 && vhi > 0 && <line x1={L} x2={W - R} y1={y(0)} y2={y(0)} className="fa-zero" />}
           {mode === "price" && <g className="fa-strike"><line x1={x(i.strike)} x2={x(i.strike)} y1={T} y2={H - B} /><text x={x(i.strike) + 4} y={T + 10}>strike</text></g>}
           {mode === "price" && i.spot >= lo && i.spot <= hi && <g className="fa-spot"><line x1={x(i.spot)} x2={x(i.spot)} y1={T} y2={H - B} /><text x={x(i.spot) + 4} y={H - B - 6}>now</text></g>}
-          {lines.map((pts, n) => <path key={n} className={`fa-gline s${n}`} d={pts.filter((p) => Number.isFinite(p[1])).map(([a, b], k) => `${k ? "L" : "M"}${x(a).toFixed(1)},${y(b).toFixed(1)}`).join("")} />)}
+          {lines.map((pts, n) => <path key={n} className={`fa-gline fa-s${n}`} d={pts.filter((p) => Number.isFinite(p[1])).map(([a, b], k) => `${k ? "L" : "M"}${x(a).toFixed(1)},${y(b).toFixed(1)}`).join("")} />)}
           {hover != null && <line className="fa-hover-l" x1={x(hover)} x2={x(hover)} y1={T} y2={H - B} />}
           <rect className="fa-hit" x={L} y={T} width={Math.max(0, W - L - R)} height={Math.max(0, H - T - B)} onPointerMove={move} onPointerDown={move} onPointerLeave={() => tip.hide()} />
         </svg>

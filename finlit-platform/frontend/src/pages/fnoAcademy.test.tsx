@@ -85,14 +85,18 @@ describe("F&O Academy: quiz and progress", () => {
     fireEvent.click(q1[0]);
     expect(q1[0].getAttribute("aria-pressed")).toBe("true");
     expect(groups[0].querySelectorAll(".fa-why")).toHaveLength(3);                    // a reason for every option
-    expect(groups[0].querySelector(".fa-opt.ok")!.textContent).toContain("The right to hand over the underlying at the strike");
+    expect(groups[0].querySelector(".fa-opt.fa-ok")!.textContent).toContain("The right to hand over the underlying at the strike");
     expect((q1[2] as HTMLButtonElement).disabled).toBe(true);                         // locked once answered
     fireEvent.click(q1[1]);
     expect(q1[1].getAttribute("aria-pressed")).toBe("false");
     expect(within(quiz).getByText("Answered 1 of 3.")).toBeTruthy();
+    // the answer is announced to screen readers, with the right answer and the reason
+    const status = quiz.querySelector('[role="status"][aria-live="polite"]')!;
+    expect(status.textContent).toMatch(/^Question 1: not right\. The right answer is: The right to hand over the underlying at the strike/);
     // questions 2 and 3: the right options
     fireEvent.click(within(groups[1]).getByRole("button", { name: /The writer \(seller\)/ }));
     fireEvent.click(within(groups[2]).getByRole("button", { name: /\+₹11,700, the premium received/ }));
+    expect(status.textContent).toMatch(/^Question 3: right\./);
     expect(within(quiz).getByText("Your score: 2 of 3.")).toBeTruthy();
     expect(prefs.get().academyQuiz).toContain("calls-and-puts:2:3");
     expect(prefs.get().academyDone).toContain("calls-and-puts");
@@ -123,6 +127,16 @@ describe("F&O Academy: quiz and progress", () => {
     at("/learn/fno-academy/theta");
     const side = screen.getByRole("complementary", { name: "Module 4 lessons" });
     expect(within(side).getByRole("link", { current: "page" }).textContent).toContain("Theta");
+  });
+  it("the quiz works from the keyboard: options are real buttons in the tab order, and the picked one keeps focus", () => {
+    at("/learn/fno-academy/delta");
+    const quiz = screen.getByRole("region", { name: "Check yourself" });
+    const opts = within(within(quiz).getAllByRole("group")[0]).getAllByRole("button");
+    for (const b of opts) { expect(b.tagName).toBe("BUTTON"); expect(b.getAttribute("type")).toBe("button"); expect((b as HTMLButtonElement).tabIndex).toBe(0); }
+    opts[1].focus(); fireEvent.click(opts[1]);   // Enter or Space on a focused button is a click
+    expect(document.activeElement).toBe(opts[1]);
+    expect((opts[1] as HTMLButtonElement).disabled).toBe(false);
+    expect(quiz.querySelector('[role="status"]')!.textContent).toMatch(/^Question 1: (right|not right)\./);
   });
 });
 
@@ -237,5 +251,18 @@ describe("F&O Academy: wording and phone layout", () => {
     expect(css).not.toMatch(/[{;]\s*width: \d{3,}px/);   // no fixed pixel widths (max-widths and media queries aside)
     expect(css).not.toMatch(/font-weight: 800/);
     for (const m of css.matchAll(/([^{}]+)\{/g)) { const sel = m[1].trim(); if (sel.startsWith("@")) continue; for (const one of sel.split(",")) expect(one.trim(), one).toMatch(/^\.fa/); }   // every class is prefixed
+    // state classes too: the site has global .no (stock2.css: opacity .5), .ok, .on, .gain, .r ..., so a bare "no" on a quiz option faded it.
+    // Only the site's own .muted and .ph (PageHeader) are styled inside the Academy.
+    const classes = [...css.matchAll(/([^{}]+)\{/g)].filter((m) => !m[1].trim().startsWith("@")).flatMap((m) => [...m[1].matchAll(/\.([A-Za-z0-9_-]+)/g)].map((c) => c[1]));
+    expect([...new Set(classes.filter((c) => c !== "fa" && !c.startsWith("fa-") && c !== "muted" && c !== "ph"))]).toEqual([]);
+  });
+  it("the quiz, the lesson list and the charts use only prefixed state classes, so the site's global .no / .ok / .on never restyle them", () => {
+    at("/learn/fno-academy/calls-and-puts");
+    const quiz = screen.getByRole("region", { name: "Check yourself" });
+    fireEvent.click(within(within(quiz).getAllByRole("group")[0]).getAllByRole("button")[0]);
+    const bare = /^(ok|no|on|r|gain|loss|s\d)$/;
+    const bad = [...document.querySelectorAll(".fa [class]")].flatMap((e) => (e.getAttribute("class") ?? "").split(/\s+/)).filter((c) => bare.test(c));
+    expect(bad).toEqual([]);
+    expect(quiz.querySelector(".fa-opt.fa-no")).toBeTruthy();
   });
 });

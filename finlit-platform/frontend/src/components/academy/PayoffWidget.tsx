@@ -62,15 +62,15 @@ export function PayoffChart({ legs, lotSize, spot, label }: { legs: Leg[]; lotSi
           </defs>
           {yt.map((v) => <g key={"y" + v} className="fa-grid"><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} /><text x={L - 6} y={y(v) + 4} textAnchor="end">{axisInr(v)}</text></g>)}
           {xt.map((p) => <g key={"x" + p} className="fa-grid"><text x={x(p)} y={H - 12} textAnchor="middle">{num(p, 0)}</text></g>)}
-          <path d={area} className="fa-area gain" clipPath={`url(#${cid}a)`} />
-          <path d={area} className="fa-area loss" clipPath={`url(#${cid}b)`} />
+          <path d={area} className="fa-area fa-pos" clipPath={`url(#${cid}a)`} />
+          <path d={area} className="fa-area fa-neg" clipPath={`url(#${cid}b)`} />
           <line x1={L} x2={W - R} y1={z0} y2={z0} className="fa-zero" />
           {rows.map(({ k, row }) => <g key={"k" + k} className="fa-strike"><line x1={x(k)} x2={x(k)} y1={T - row * 14} y2={H - B} /><text x={x(k)} y={T - 4 - row * 14} textAnchor="middle">{num(k, 0)}</text></g>)}
           {spot >= lo && spot <= hi && <g className="fa-spot"><line x1={x(spot)} x2={x(spot)} y1={T} y2={H - B} /><text x={x(spot) + 4} y={H - B - 6}>now {num(spot, 0)}</text></g>}
-          <path d={d} className="fa-line gain" clipPath={`url(#${cid}a)`} />
-          <path d={d} className="fa-line loss" clipPath={`url(#${cid}b)`} />
+          <path d={d} className="fa-line fa-pos" clipPath={`url(#${cid}a)`} />
+          <path d={d} className="fa-line fa-neg" clipPath={`url(#${cid}b)`} />
           {a.breakevens.filter((b) => b >= lo && b <= hi).map((b) => <g key={"b" + b} className="fa-be"><circle cx={x(b)} cy={z0} r="5" /><text x={x(b)} y={z0 + 18} textAnchor="middle">{num(b)}</text></g>)}
-          {hover != null && hv != null && <g className="fa-hover"><line x1={x(hover)} x2={x(hover)} y1={T} y2={H - B} /><circle cx={x(hover)} cy={y(hv)} r="5" className={hv >= 0 ? "gain" : "loss"} /></g>}
+          {hover != null && hv != null && <g className="fa-hover"><line x1={x(hover)} x2={x(hover)} y1={T} y2={H - B} /><circle cx={x(hover)} cy={y(hv)} r="5" className={hv >= 0 ? "fa-pos" : "fa-neg"} /></g>}
           <rect className="fa-hit" x={L} y={T} width={Math.max(0, W - L - R)} height={Math.max(0, H - T - B)} onPointerMove={move} onPointerDown={move} onPointerLeave={() => { tip.hide(); }} />
         </svg>
       </div>

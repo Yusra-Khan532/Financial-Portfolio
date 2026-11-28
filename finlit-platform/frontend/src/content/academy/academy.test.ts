@@ -113,7 +113,7 @@ describe("F&O Academy curriculum", () => {
   });
 
   it("the source strings of the Academy's own files use no advice words either", () => {
-    const files = [...readdirSync(join(__dirname)).filter((f) => /^m\d\d\.ts$|^types\.ts$|^index\.ts$|^sources\.ts$/.test(f)).map((f) => join(__dirname, f)),
+    const files = [...readdirSync(__dirname, { withFileTypes: true }).filter((e) => e.isFile() && /^m\d\d\.ts$|^types\.ts$|^index\.ts$|^sources\.ts$/.test(e.name)).map((e) => join(__dirname, e.name)),
       ...["components/academy/PayoffWidget.tsx", "components/academy/GreeksExplorer.tsx", "components/academy/CostsCalculator.tsx", "components/academy/Quiz.tsx", "components/academy/chart.tsx",
         "pages/FnoAcademy.tsx", "lib/payoff.ts", "lib/blackScholes.ts", "lib/fnoCosts.ts", "lib/academy.ts"].map((f) => join(__dirname, "../..", f))];
     const bad: string[] = [];
