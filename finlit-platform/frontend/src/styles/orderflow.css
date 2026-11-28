@@ -685,3 +685,19 @@ a.oflow-tab:hover:not([aria-current]) { background: color-mix(in srgb, var(--gol
 .jr-refls-h span { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
 .jr-refls li p { margin: 6px 0 0; font-size: var(--fs-13); line-height: 1.5; overflow-wrap: anywhere; }
 @media (max-width: 560px) { .jr-refls-h span { margin-left: 0; } .jr-table tr.jr-refl-row p.jr-refl-txt { max-width: calc(100vw - 84px); } }
+/* OI Flow (inside Option Pulse): how fast call and put OI changes by strike; put green and call red as in the ladder above it. */
+.oiflw { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+.oiflw-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.oiflw-head h3 { margin: 0; font: var(--ui-fw-medium) var(--ui-fs-h3)/1.3 var(--font-serif); }
+.oiflw-meta { margin: 0; font-size: var(--fs-13); }
+.oiflw-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+.oiflw-side { display: flex; flex-direction: column; gap: 14px; }
+.oiflw-bar rect { stroke-width: 1.2; }
+.oiflw-bar.pe.add rect { fill: var(--gain); } .oiflw-bar.ce.add rect { fill: var(--loss); }
+.oiflw-bar.gone rect { fill: none; stroke-dasharray: 3 2; } .oiflw-bar.pe.gone rect { stroke: var(--gain); } .oiflw-bar.ce.gone rect { stroke: var(--loss); }
+.oiflw-heatbox { display: flex; flex-direction: column; gap: 10px; }
+.oiflw-heat { width: 100%; height: auto; }
+.oiflw-ht { fill: var(--muted); font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
+.oiflw-cell.add { fill: var(--gain); } .oiflw-cell.gone { fill: var(--loss); } .oiflw-cell.na { fill: color-mix(in srgb, var(--text) 6%, transparent); }
+.oiflw-cell:hover { stroke: var(--gold); stroke-width: 1.5; }
+@media (max-width: 1000px) { .oiflw-grid { grid-template-columns: minmax(0, 1fr); } }
