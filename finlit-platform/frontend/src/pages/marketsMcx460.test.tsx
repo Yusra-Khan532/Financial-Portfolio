@@ -43,7 +43,8 @@ vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/ap
   return PRICES;
 } }));
 vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui")>()), useThemeKey: () => "light" }));   // the chart redraws on a theme change
-import { McxCommodities, asPriceRange, dayLabel } from "./marketsMcx";
+import { McxCommodities, asPriceRange, cardVsChart, dayLabel } from "./marketsMcx";
+import type { CommodityCandle } from "../lib/commodities";
 
 afterEach(cleanup);
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });   // jsdom has none; the chart sizes itself with one
@@ -117,8 +118,16 @@ describe("task #460: every MCX commodity on the markets page", () => {
   });
   it("the source line has no stray separator: the label and the status are two items, the status starts with its own words", async () => {
     view();
-    const meta = await screen.findByText(/near-month contract/);
-    expect(meta.textContent!.startsWith("near-month contract")).toBe(true);
-    expect(meta.closest(".pm-meta")!.textContent!).not.toMatch(/\)\s*·\s*near-month/);
+    const meta = await screen.findByText(/nearest contract, or the next one when it trades more/);
+    expect(meta.textContent!.startsWith("nearest contract")).toBe(true);
+    expect(meta.closest(".pm-meta")!.textContent!).not.toMatch(/\)\s*·\s*nearest/);
+  });
+  it("re-check 29 Nov: when the chart's latest close is not the table's price, the chart says which contract each one is", () => {
+    const card = { contract: "GOLD FEB FUT", price: { value: "12748.50" } };
+    const last = (close: string) => ({ ...HIST.candles[2], close }) as CommodityCandle;
+    // the live case: the table's GOLD FEB FUT at 12,748.50, the near-month series at 12,519.80
+    expect(cardVsChart(card, last("12519.80"))).toMatch(/^The price in the table is GOLD FEB FUT \(.*12,748\.50\); this chart follows the near-month series, so its latest close differs\.$/);
+    expect(cardVsChart(card, last("12748.50"))).toBeNull();               // the same close: nothing to explain
+    expect(cardVsChart({ contract: "X", price: null }, last("1"))).toBeNull();   // no price in the table: its own reason is shown there
   });
 });

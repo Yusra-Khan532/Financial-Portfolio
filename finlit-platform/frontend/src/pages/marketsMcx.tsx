@@ -41,7 +41,14 @@ function Row({ i, on, show }: { i: CommodityItem; on: boolean; show: (code: stri
   );
 }
 
-function History({ code, name }: { code: string; name: string }) {
+/** Task #460 re-check (29 Nov 2026): the card reads the chosen contract (the nearer one, or the next when it trades more or the nearer one has no
+ *  trade: backend commodities.choose), the chart Dhan's continuous near-month series; when the two latest closes differ the chart says why. */
+export function cardVsChart(card: { contract: string | null; price: { value: string } | null } | undefined, last: CommodityCandle | undefined): string | null {
+  if (!card?.price || !last || Number(card.price.value) === Number(last.close)) return null;
+  return `The price in the table is ${card.contract ?? "the chosen contract"} (${inr(card.price.value)}); this chart follows the near-month series, so its latest close differs.`;
+}
+
+function History({ code, name, card }: { code: string; name: string; card?: CommodityItem["mcx"] }) {
   const [range, setRange] = useState<HistoryRange>("1Y");
   const [style, setStyle] = useState<"line" | "candles">("line");
   const h = useCommodityHistory(code, range);
@@ -58,6 +65,7 @@ function History({ code, name }: { code: string; name: string }) {
             <PriceChart data={asPriceRange(c, range)} showEma50={false} showEma200={false} showVol={false} candles={style === "candles"} /></div>
           <p className="pm-meta">{h.data!.source}, {h.data!.series}; exchange quote unit {h.data!.quoteUnit}. Latest close {inr(c[c.length - 1].close)} on {dayLabel(c[c.length - 1].day)}
             {c[c.length - 1].contract ? ` (${c[c.length - 1].contract})` : ""}.</p>
+          {cardVsChart(card ?? undefined, c[c.length - 1]) && <p className="pm-meta">{cardVsChart(card ?? undefined, c[c.length - 1])}</p>}
           {h.data!.notes.map((n) => <p key={n} className="pm-meta">{n}</p>)}
           {h.data!.rolls.length > 0 && <p className="pm-meta">Contract changes: {h.data!.rolls.map((r) => `${dayLabel(r.day)} to ${r.to}`).join("; ")}.</p>}
         </>
@@ -82,7 +90,7 @@ export function McxCommodities() {
         : <>
           {/* task #460 re-check (founder's check, 29 Nov): .pm-meta is a flex row, so the label and the line are two items with a gap between them;
               a "·" between them started the second line with a stray "· " when it wrapped */}
-          <p className="pm-meta"><b>{d.sources.mcx.label}</b><span>near-month contract · {mk?.open ? `MCX open until ${mk.closes} IST` : `MCX closed${mk?.why === "weekend" ? " for the weekend" : mk?.why === "holiday" ? " for a holiday" : ""}, opens ${mk?.opens} IST`}
+          <p className="pm-meta"><b>{d.sources.mcx.label}</b><span>nearest contract, or the next one when it trades more · {mk?.open ? `MCX open until ${mk.closes} IST` : `MCX closed${mk?.why === "weekend" ? " for the weekend" : mk?.why === "holiday" ? " for a holiday" : ""}, opens ${mk?.opens} IST`}
             {!mk?.hoursConfirmed ? " (hours not yet confirmed by an MCX circular)" : ""} · as of {istStamp(d.asOf)} IST</span></p>
           {!d.sources.mcx.connected ? <div className="pm-empty">MCX prices are not connected yet.</div>
             : !groups.length ? <div className="pm-empty">Waiting for the first MCX prices.</div>
@@ -93,9 +101,9 @@ export function McxCommodities() {
                   <thead><tr><th scope="col">Commodity</th><th scope="col" className="n">Price</th><th scope="col" className="n">Day change</th><th scope="col">Status</th><th scope="col"><span className="sr-only">Chart</span></th></tr></thead>
                   <tbody>{g.items.map((i) => <Row key={i.code} i={i} on={code === i.code} show={(c) => setCode(c === code ? null : c)} />)}</tbody>
                 </table></div>
-                {open && open.group === g.key && <History key={open.code} code={open.code} name={open.name} />}
+                {open && open.group === g.key && <History key={open.code} code={open.code} name={open.name} card={open.mcx} />}
               </div>))}
-          <p className="pm-meta">Futures prices of the contract nearest to expiry, as traded on MCX; a futures price is not the spot or retail price. Gold and silver are shown per gram (the exchange quotes per 10 g and per kg); every other commodity in the exchange's own quote unit. Information only, not investment advice.</p>
+          <p className="pm-meta">Futures prices as traded on MCX: the contract nearest to expiry, or the next one when it trades more or the nearest has no trade (the table names each contract); a futures price is not the spot or retail price. Gold and silver are shown per gram (the exchange quotes per 10 g and per kg); every other commodity in the exchange's own quote unit. Information only, not investment advice.</p>
         </>}
     </section>
   );
