@@ -168,20 +168,61 @@ export function yourParts(by: CountBy, rows: RotationRow[], value: Map<string, n
   const pct = sharesOf(parts.map((p) => p.n));
   return parts.map((p, i) => ({ ...p, share: pct[i] })).filter((p) => p.n > 0);
 }
-/** The lead: by value, "53% of your portfolio value is in sectors that are ahead and gaining. The rest: …"; by number, "5 of your 14 sectors are ahead and
- *  gaining. 3 are ahead but slowing and 2 are behind and slipping." */
-export function yourLead(by: CountBy, rows: RotationRow[], parts: YourPart[], sectors: boolean): { lead: string; rest: string } | null {
+/** A part's share in the lead: "under 0.1%" for a real value too small to show in tenths, never "0.0%". */
+const partPct = (p: number) => (p > 0 ? pctText(p) : "under 0.1%");
+/** The lead: by value, "53% of your portfolio value is in sectors that are ahead and gaining. The rest: …" (`whole` false, when some shares have no
+ *  quantity: "53% of the value counted is in …"); by number, "5 of your 14 sectors are ahead and gaining. 3 are ahead but slowing and 2 are behind and slipping." */
+export function yourLead(by: CountBy, rows: RotationRow[], parts: YourPart[], sectors: boolean, whole = true): { lead: string; rest: string } | null {
   if (by === "value") {
     const box = parts.filter((p) => p.key !== "none").sort((a, b) => b.n - a.n);
     if (!box.length) return null;
     const top = box[0], others = parts.filter((p) => p !== top);
-    const word = (p: YourPart) => `${pctText(p.share)} ${p.key === "none" ? `with no NSE ${sectors ? "sector" : "industry"}` : boxWord(p.key)}`;
-    return { lead: `${pctText(top.share)} of your portfolio value is in ${groupPhrase(top.key as Box, sectors)}.`, rest: others.length ? `The rest: ${andList(others.map(word))}.` : "" };
+    const word = (p: YourPart) => `${partPct(p.share)} ${p.key === "none" ? `with no NSE ${sectors ? "sector" : "industry"}` : boxWord(p.key)}`;
+    return { lead: `${partPct(top.share)} of ${whole ? "your portfolio value" : "the value counted"} is in ${groupPhrase(top.key as Box, sectors)}.`, rest: others.length ? `The rest: ${andList(others.map(word))}.` : "" };
   }
   const by2 = BOXES.map((b) => ({ b, n: rows.filter((r) => r.corner === b).length })).filter((x) => x.n).sort((a, b) => b.n - a.n);
   if (!by2.length) return null;
   const [top, ...rest] = by2, is = (n: number) => (n === 1 ? "is" : "are");
   return { lead: `${top.n} of your ${noun(rows.length, sectors)} ${is(top.n)} ${boxWord(top.b)}.`, rest: rest.length ? `${andList(rest.map((x) => `${x.n} ${is(x.n)} ${boxWord(x.b)}`))}.` : "" };
+}
+/** Task #449, the Gold check of 29 Nov 2026: what "Count by: Value" can honestly count. A share counts by value only with a real quantity (what is left of
+ *  its buys, first in, first out, exactly as /my-investments reads it: lib/myInvest sharesBody) and a last close. A name added without a quantity is kept in
+ *  the list as 1 share, not owned; it is never valued as 1 share. `groupOf`: each share's group (null until membership has loaded); `price`: last closes
+ *  (null until they have loaded). FinLit never invents a figure: what is left out is listed, so the page can say why. */
+export type ValueBasis = { value: Map<string, number>; none: { value: number; count: number }; of: number; counted: number;
+  /** no quantity yet */ noQty: string[]; /** a quantity, but no last close */ noPrice: string[]; /** shares with no NSE sector that are left out */ looseLeft: string[]; pricesIn: boolean };
+export function valueBasis(shares: { symbol: string; qty: number | null }[], groupOf: ReadonlyMap<string, string> | null, price: ReadonlyMap<string, number> | null): ValueBasis {
+  const value = new Map<string, number>(), none = { value: 0, count: 0 }, noQty: string[] = [], noPrice: string[] = [], looseLeft: string[] = [];
+  let counted = 0;
+  for (const { symbol, qty } of shares) {
+    const slug = groupOf ? groupOf.get(symbol) ?? null : undefined, p = price?.get(symbol);
+    if (slug === null) none.count++;
+    const v = qty != null && qty > 0 && p != null && p > 0 ? qty * p : null;
+    if (v == null) {
+      if (qty == null || !(qty > 0)) noQty.push(symbol); else noPrice.push(symbol);
+      if (slug === null) looseLeft.push(symbol);
+      continue;
+    }
+    counted++;
+    if (slug === null) none.value += v; else if (slug) value.set(slug, (value.get(slug) ?? 0) + v);
+  }
+  return { value, none, of: shares.length, counted, noQty, noPrice, looseLeft, pricesIn: price != null };
+}
+const listSyms = (xs: string[]) => (xs.length <= 3 ? andList(xs) : `${xs.slice(0, 3).join(", ")} and ${xs.length - 3} more`);
+/** Why Value is off (nothing can be counted by value), or how many shares it counts (some can); null when it counts every share. */
+export function valueNote(b: ValueBasis, sectors: boolean): { off: boolean; text: string } | null {
+  if (b.counted === b.of) return null;
+  const one = sectors ? "sector" : "industry";
+  if (!b.counted) {
+    if (b.noQty.length === b.of) return { off: true, text: `${b.of === 1 ? "Your share has no quantity yet" : `None of your ${b.of} shares has a quantity yet`}: add quantities in My portfolio to count by value. Until then each share counts once.` };
+    if (!b.pricesIn) return { off: true, text: "Value needs each share's last close; it is not loaded yet." };
+    return { off: true, text: `Value needs a quantity and a last close. ${b.noQty.length ? `${b.noQty.length} of your ${b.of} shares ${b.noQty.length === 1 ? "has" : "have"} no quantity and ` : ""}${b.noPrice.length} ${b.noPrice.length === 1 ? "has" : "have"} no last close yet. Until then each share counts once.` };
+  }
+  const left = [b.noQty.length ? `${b.noQty.length} ${b.noQty.length === 1 ? "has" : "have"} no quantity yet` : "", b.noPrice.length ? `${b.noPrice.length} ${b.noPrice.length === 1 ? "has" : "have"} no last close yet` : ""].filter(Boolean);
+  const n = b.of - b.counted;
+  const loose = b.looseLeft.length ? ` That includes ${b.looseLeft.length === 1 ? `the share with no NSE ${one}` : `${b.looseLeft.length} shares with no NSE ${one}`} (${listSyms(b.looseLeft)}), so ${b.looseLeft.length === 1 ? "its" : "their"} value is not known.` : "";
+  const why = left.length === 1 ? `The other ${n} ${left[0].replace(/^\d+ /, "")}` : `Of the other ${n}, ${andList(left)}`;
+  return { off: false, text: `Value counts ${b.counted} of your ${b.of} shares, the ones with a quantity and a last close. ${why} (${listSyms([...b.noQty, ...b.noPrice])}), so ${n === 1 ? "it is" : "they are"} left out.${loose}` };
 }
 /** The peer line: the member's shares by their label in their own group, and a second sentence for the largest box when it holds 3 or more shares. */
 export function peerLine(rows: RotationRow[], held: Map<string, string[]>, peers: Map<string, string | null>, sectors: boolean) {

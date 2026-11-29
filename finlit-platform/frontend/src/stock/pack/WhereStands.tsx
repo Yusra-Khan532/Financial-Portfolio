@@ -125,7 +125,7 @@ function IndustryTabs({ name, symbol, sec, locked, page, rot }: { name: string; 
         {row("Last month, against the average", "1 month. How many percentage points better (+) or worse (−) the industry's stocks did than the average industry over the last month.", sp(rot.change_pts, 1, " pts"))}
         {row("Weeks in this box", "Weeks in this box. How long the industry has stayed in its current box. Long stays show a steady trend.", String(rot.weeks_in_corner))}
         {rot.this_week_reading_name && rot.this_week_reading_name !== rot.corner_name && <Cards items={[{ kind: "watch", title: "May change box next week", text: `This week's reading is ${rot.this_week_reading_name}. The box changes only if the next weekly reading agrees.` }]} />}
-        <Link className="sp-link" to="/sector-rotation">Open Sector Rotation →</Link>
+        <Link className="sp-link" to="/sectors/rotation">Open Sector Rotation →</Link>
       </> : <p className="sp-note">{rot?.note ?? "No rotation reading for this industry yet: it has too few counted stocks, or this week's files are not in."}</p>}
     </div>);
   const inside = (
