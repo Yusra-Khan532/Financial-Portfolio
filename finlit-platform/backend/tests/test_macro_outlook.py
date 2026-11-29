@@ -437,8 +437,14 @@ async def _admin(app):
     return a
 
 
+DATA_DAY = D(2026, 10, 23)          # the day load_macro's recorded answers describe
+
+
 @pytest.fixture
-async def seeded(app):  # noqa: F811
+async def seeded(app, monkeypatch):  # noqa: F811
+    # The recorded macro answers are as of DATA_DAY, so the fixture and the routes it serves read "today" as DATA_DAY. With the real date the data
+    # grew one day older every day, and from 30 Nov 2026 the sector reading fell to insufficient_data and these route tests failed on their own.
+    monkeypatch.setattr(ST, "today_ist", lambda: DATA_DAY)
     st = app.state.store
     await st.migrate()
     async with st.pool.acquire() as conn:
@@ -447,8 +453,7 @@ async def seeded(app):  # noqa: F811
         await conn.execute("INSERT INTO companies (symbol, name, sector, industry) VALUES ('ZZBANK', 'Zed Bank Ltd', 'Private Sector Bank', 'Banks'), ('ZZUNK', 'Zed Unknown', 'Quark Holdings', 'Qwerty')")
     await st.redis.flushdb()
     await load_macro(st)
-    today = ST.today_ist()
-    await ST.run(st, "test", today=today, reconstruct_months=3)
+    await ST.run(st, "test", today=DATA_DAY, reconstruct_months=3)
     return app
 
 
