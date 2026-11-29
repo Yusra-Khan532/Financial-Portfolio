@@ -19,10 +19,15 @@
 #   GitHub cannot be asked                                    -> unknown: not deployed.
 # The NEWEST GREEN commit is deployed, not only the branch's newest commit (27 Nov 2026). The backend checks take 70-90 minutes and merges arrive faster than
 # that, so the newest commit was almost never green and nothing was deployed for hours. Now each check looks at the branch's last AUTO_DEPLOY_LOOKBACK commits
-# (default 20, first-parent order, newest first) that are newer than the deployed one, and deploys the first green one; a pending or red commit is passed over
+# (default 20, first-parent order) that are newer than the deployed one, and deploys the newest green one it finds; a pending or red commit is passed over
 # (it never blocks an older green one) and the next check looks again, so the newest commit is deployed as soon as it turns green. Never backwards: nothing at
 # or before the deployed commit is considered, and a commit whose deploy failed is never tried again. A green verdict is final and kept in $STATE/ci_verdicts
-# (a red one is asked again: a re-run can turn it green); GitHub is asked at most CI_ASK_MAX (default 6) times per check, within its limit of 60 an hour.
+# (a red one is asked again: a re-run can turn it green); GitHub is asked at most CI_ASK_MAX (default 12, 29 Nov 2026) times per check: the server asks with
+# its token in $FINLIT_HOME/git-token (5000 an hour; without one GitHub allows 60 an hour, so set CI_ASK_MAX=4 or fewer).
+# The order of asking (29 Nov 2026): the newest commit first, then the others OLDEST FIRST, keeping the newest green one seen. Asked newest first, the budget
+# went on commits whose checks were still running and an older green one was never asked, so nothing was deployed (the live site waited about 90 minutes with
+# 15 commits above it; the limit itself was not kept either, so every commit was asked at every check, past GitHub's 60 an hour). Oldest first, each check
+# finds the older green commits or moves past them: a green verdict is kept, so it costs nothing at the next check, and the budget goes to the next ones up.
 # The image build (CI_IGNORE, default platform-image) is not part of the verdict: deploy.sh waits for the image, or builds it here when it fails.
 # Each change of verdict is logged once (not every tick); a wait longer than CI_WAIT_WARN_MIN minutes (default 90) is logged once as a warning.
 #
@@ -33,7 +38,7 @@
 #
 # Configuration: $FINLIT_HOME/auto-deploy.conf, lines NAME=value (read, never executed): REPO_URL, REPO_BRANCH, REPO_SUBDIR; for the checks: CI_GATE (on/off,
 # default on), CI_REPO (owner/name, default read from a github.com REPO_URL), CI_REQUIRE (comma-separated workflow names that must have run, default
-# "Platform CI,Security"), CI_IGNORE (default "platform-image"), CI_WAIT_WARN_MIN, AUTO_DEPLOY_LOOKBACK (default 20), CI_ASK_MAX (default 6).
+# "Platform CI,Security"), CI_IGNORE (default "platform-image"), CI_WAIT_WARN_MIN, AUTO_DEPLOY_LOOKBACK (default 20), CI_ASK_MAX (default 12).
 # A private repository: put a read-only token alone in $FINLIT_HOME/git-token (chmod 600); it is handed to git for this run only, never printed.
 set -uo pipefail
 
@@ -194,28 +199,59 @@ fi
 
 # The commits newer than the deployed one, newest first (first-parent: the merges on the branch), at most AUTO_DEPLOY_LOOKBACK of them. A small bare copy of
 # the branch's recent history is kept in $STATE/git-cache; it never touches the checkout that runs the site.
+# When it cannot be read, the reason is logged (once, until it changes) and the gate decides on the newest commit alone, as before. Until 29 Nov 2026 git's
+# words were thrown away and a broken copy was never repaired, so on the live server the gate saw only the newest commit for hours and said nothing.
+history_note() {   # history_note TEXT: log TEXT once (the same text is not logged again); an empty TEXT forgets it
+  if [ -z "$1" ]; then [ ! -s "$STATE/history_note" ] || { rm -f "$STATE/history_note"; log "the branch's history can be read again"; }; return 0; fi
+  [ "$1" != "$(cat "$STATE/history_note" 2>/dev/null)" ] || return 0
+  printf '%s\n' "$1" > "$STATE/history_note"; log "$1"
+}
+history_read() {   # history_read CACHE N: fetch the branch's last N commits into CACHE and print them; git's own words go to $STATE/history_err
+  { [ -d "$1" ] || git init -q --bare "$1"; } > "$STATE/history_err" 2>&1 || return 1
+  git -c safe.directory="$1" -C "$1" fetch -q --depth "$2" "$REPO_URL" "refs/heads/$REPO_BRANCH" > "$STATE/history_err" 2>&1 || return 1
+  git -c safe.directory="$1" -C "$1" rev-list --first-parent -n "$2" FETCH_HEAD 2> "$STATE/history_err"
+}
+history_why() { tail -n 2 "$STATE/history_err" 2>/dev/null | tr '\n' ' ' | sed -E 's/[[:space:]]+$//'; }
 candidates() {
-  local cache="$STATE/git-cache" n; n="$(conf AUTO_DEPLOY_LOOKBACK 20)"
-  [ -d "$cache" ] || git init -q --bare "$cache" 2>/dev/null || return 1
-  git -C "$cache" fetch -q --depth "$n" "$REPO_URL" "refs/heads/$REPO_BRANCH" 2>/dev/null || return 1
-  git -C "$cache" rev-list --first-parent -n "$n" FETCH_HEAD 2>/dev/null | while read -r c; do
+  local cache="$STATE/git-cache" n revs c why now last; n="$(conf AUTO_DEPLOY_LOOKBACK 20)"
+  if [ -e "$cache" ] && [ ! -O "$cache" ]; then      # made by another user (a check run by hand with sudo): git will not write to it, so keep one of our own
+    history_note "the history copy $cache belongs to another user, not $(id -un): using $cache-$(id -un) (to tidy up: sudo rm -rf $cache)"
+    cache="$cache-$(id -un)"
+  fi
+  # read the whole list before the loop below: a loop that stopped early on a pipe from git made git fail (SIGPIPE, under pipefail) now and then
+  if ! revs="$(history_read "$cache" "$n")" || [ -z "$revs" ]; then
+    why="$(history_why)"; now="$(date +%s)"; last="$(cat "$STATE/history_rebuilt" 2>/dev/null || echo 0)"
+    if [ $((now - last)) -lt 3600 ]; then           # made again less than an hour ago: do not download it again at every check
+      history_note "the branch's history could not be read (git: ${why:-no message}); deciding on the newest commit alone"; return 1
+    fi
+    echo "$now" > "$STATE/history_rebuilt"          # a broken copy (a fetch cut off, a stale lock, files another user wrote): make it again from nothing
+    rm -rf "$cache" 2>/dev/null; [ ! -e "$cache" ] || { cache="$STATE/git-cache-$(id -un)"; rm -rf "$cache" 2>/dev/null; }
+    if ! revs="$(history_read "$cache" "$n")" || [ -z "$revs" ]; then
+      history_note "the branch's history could not be read (git: ${why:-no message}; made again from nothing, git: $(history_why)); deciding on the newest commit alone"
+      return 1
+    fi
+    log "the history copy could not be read (git: ${why:-no message}): made again from nothing, it reads now"
+  fi
+  history_note ""
+  while read -r c; do
+    [ -n "$c" ] || continue
     [ "$c" = "$deployed" ] && break                  # never backwards: stop at the deployed commit
     printf '%s\n' "$c"
-  done
+  done <<<"$revs"
 }
-# ci_cached SHA: a green verdict seen before, else ask GitHub (at most CI_ASK_MAX times per check) and keep a final answer
-asked=0
+# ci_cached SHA: sets CI_V to a green verdict seen before (free), else asks GitHub (at most CI_ASK_MAX times per check) and keeps a final answer. It is called
+# directly, never in $(...): a subshell would lose the count, and until 29 Nov 2026 it did, so the limit was never kept (every commit was asked, every check).
+asked=0; CI_V=""
 ci_cached() {
-  local v; v="$(grep -m1 "^$1 " "$STATE/ci_verdicts" 2>/dev/null | cut -d' ' -f2-)"
-  if [ -n "$v" ]; then printf '%s\n' "$v"; return; fi
-  if [ "$asked" -ge "$(conf CI_ASK_MAX 6)" ]; then echo "pending: not asked in this check (CI_ASK_MAX)"; return; fi
+  CI_V="$(grep -m1 "^$1 " "$STATE/ci_verdicts" 2>/dev/null | cut -d' ' -f2-)"
+  [ -z "$CI_V" ] || return 0
+  if [ "$asked" -ge "$(conf CI_ASK_MAX 12)" ]; then CI_V="pending: not asked in this check (CI_ASK_MAX)"; return 0; fi
   asked=$((asked + 1))
-  v="$(ci_verdict "$1")"
-  if [ "${v%%:*}" = green ]; then                 # only green is final: a red commit can still turn green on a re-run, so it is asked again
-    printf '%s %s\n' "$1" "$v" >> "$STATE/ci_verdicts"
+  CI_V="$(ci_verdict "$1")"
+  if [ "${CI_V%%:*}" = green ]; then              # only green is final: a red commit can still turn green on a re-run, so it is asked again
+    printf '%s %s\n' "$1" "$CI_V" >> "$STATE/ci_verdicts"
     tail -n 200 "$STATE/ci_verdicts" > "$STATE/ci_verdicts.tmp" && mv -f "$STATE/ci_verdicts.tmp" "$STATE/ci_verdicts"
   fi
-  printf '%s\n' "$v"
 }
 
 # The checks gate: deploy the newest commit whose checks are green (see the header)
@@ -226,16 +262,17 @@ if [ "${1:-check}" = skip-ci ]; then
 elif [ "$(conf CI_GATE on)" != off ]; then
   list="$(candidates)" || list=""
   [ -n "$list" ] || list="$remote"                   # the history could not be read: decide on the newest commit alone, as before
-  target=""; head_verdict=""
-  while read -r c; do
-    [ -n "$c" ] || continue
-    failed_before "$c" && continue                   # a commit whose deploy failed is never tried again
-    v="$(ci_cached "$c")"
-    [ "$c" = "$remote" ] && head_verdict="$v"
-    if [ "${v%%:*}" = green ]; then target="$c"; break; fi
-  done <<<"$list"
-  if [ -z "$head_verdict" ]; then
-    if failed_before "$remote"; then head_verdict="failed: its deploy failed before; it waits for a new commit"; else head_verdict="$(ci_cached "$remote")"; fi
+  target=""
+  # the newest commit first: when it is green, it is the one to deploy
+  if failed_before "$remote"; then head_verdict="failed: its deploy failed before; it waits for a new commit"; else ci_cached "$remote"; head_verdict="$CI_V"; fi
+  [ "${head_verdict%%:*}" = green ] && target="$remote"
+  if [ -z "$target" ]; then                          # then the others, OLDEST first, keeping the newest green one (every one is newer than the deployed one)
+    while read -r c; do
+      [ -n "$c" ] && [ "$c" != "$remote" ] || continue
+      failed_before "$c" && continue                 # a commit whose deploy failed is never tried again
+      ci_cached "$c"                                 # past CI_ASK_MAX only kept greens answer; the rest say pending, and the next check asks them
+      if [ "${CI_V%%:*}" = green ]; then target="$c"; fi
+    done < <(printf '%s\n' "$list" | awk '{ l[NR] = $0 } END { for (i = NR; i > 0; i--) print l[i] }')
   fi
   ci_note "$remote" "$head_verdict" || { [ "${1:-check}" = now ] && echo "checks of $remote: $head_verdict"; }   # a new verdict of the newest commit is logged (and shown)
   if [ "${head_verdict%%:*}" = pending ]; then         # a wait that runs long is said once
