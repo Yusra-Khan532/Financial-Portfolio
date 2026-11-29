@@ -36,13 +36,15 @@ async def admin_status(request: Request, _ctx=Depends(admin_ctx)):
 
 @router.get("/jobs/finedge-capture")
 async def public_status(request: Request):
+    """Counts only (like /api/jobs/status): how far the capture is, how much is stored, whether the re-check matched and the export's counts."""
     m = await _metas(request)
     last = m["last"] or {}
     rep = last.get("report") or {}
     rc, ex = m["recheck"] or {}, m["export"] or {}
-    return _out({"at": last.get("at"), "stop": last.get("stop"), "lastRun": {k: (last.get("run") or {}).get(k) for k in ("calls", "ok", "empty", "failed", "split", "throttled")},
-                 "totals": rep.get("totals"), "tiers": rep.get("tiers"), "storedBytes": rep.get("storedBytes"), "rawBytes": rep.get("rawBytes"),
-                 "etaHours": rep.get("etaHours"), "plan": {k: (m["plan"] or {}).get(k) for k in ("at", "companies", "planned")},
-                 "recheck": {k: rc.get(k) for k in ("at", "picked", "same", "changed")},
+    totals = rep.get("totals") or {}
+    state = "blocked" if (last.get("run") or {}).get("key_refused") else "done" if totals and not totals.get("pending") else "running" if totals else "not started"
+    return _out({"at": last.get("at"), "state": state, "calls": (last.get("run") or {}).get("calls"), "totals": totals, "tiers": rep.get("tiers"),
+                 "storedBytes": rep.get("storedBytes"), "etaHours": rep.get("etaHours"),
+                 "recheck": {k: rc.get(k) for k in ("at", "picked", "same", "changed", "unanswered")},
                  "export": {"created_at": ex.get("created_at"), "countsMatch": ex.get("countsMatch"),
-                            "files": {t: {k: f.get(k) for k in ("lines", "expected", "bytes")} for t, f in (ex.get("files") or {}).items()}}})
+                            "lines": sum(int(f.get("lines") or 0) for f in (ex.get("files") or {}).values())}})

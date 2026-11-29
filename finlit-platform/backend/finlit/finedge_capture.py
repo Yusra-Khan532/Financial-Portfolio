@@ -51,6 +51,8 @@ KEY_QUIET = timedelta(hours=6)
 MAX_SPLIT_DEPTH = 6                         # a refused window is halved at most this many times
 MAX_REFUSALS = 3                            # a chain whose windows are refused this many times in a row stops walking back
 EXPORTS_KEPT = 2
+MAX_THROTTLES = 12                          # a request answered "busy" this many times (3 hours of 15-minute waits) is failed, not waited on for ever
+PART_LINES = 5000                           # an export tier is written in parts of at most this many answers, so a long tier resumes mid-way
 FLOOR_YEAR = 1990
 INTERVAL_S, INTERVAL_MARKET_S = 1.0, 2.0
 THROTTLE_REQUEUE = timedelta(minutes=15)
@@ -423,9 +425,10 @@ async def build_plan(store, client, today: Optional[date] = None) -> Dict[str, A
 async def refresh_volatile(conn) -> int:
     """The weekly refresh: snapshots (quote, ownership, the index feed, commodity lists) and every window that reached up to the day it was fetched
     (this year's announcements, calendars, corporate actions to next year, the newest price windows) are asked again, so nothing after the capture
-    day is missed. Older windows and fixed requests are never asked twice (except by the 1% re-check)."""
+    day is missed. Older windows and fixed requests are never asked twice (except by the 1% re-check). The daily series (tier 5) are not refreshed: each
+    would add a full new copy every week, and the exchange files already carry the newest days."""
     return int(await conn.fetchval(
-        "WITH r AS (UPDATE finedge_plan SET state = 'pending', attempts = 0, next_try_at = now(), recheck = false WHERE state IN ('ok', 'empty') AND volatile "
+        "WITH r AS (UPDATE finedge_plan SET state = 'pending', attempts = 0, next_try_at = now(), recheck = false WHERE state IN ('ok', 'empty') AND volatile AND tier < 5 "
         "AND NOT recheck AND (NOT (meta ? 'to_key') OR (params ->> (meta ->> 'to_key')) >= to_char(done_at, CASE WHEN meta ->> 'fmt' = 'year' THEN 'YYYY' ELSE 'YYYY-MM-DD' END)) "
         "RETURNING 1) SELECT count(*) FROM r") or 0)
 
@@ -460,6 +463,10 @@ async def store_answer(conn, row: Dict[str, Any], status: int, body: bytes, via:
 
 
 # ------------------------------------------------------------------------------------------------ the run
+class PlanUnavailable(Exception):
+    pass
+
+
 class KeyRefused(Exception):
     def __init__(self, status: int):
         super().__init__(f"FinEdge refused the key (HTTP {status})")
@@ -471,10 +478,16 @@ def market_hours(now: Optional[datetime] = None) -> bool:
     return t.weekday() < 5 and (9, 15) <= (t.hour, t.minute) < (15, 30)
 
 
+async def give_up_killed(conn) -> int:
+    """Once a run, before the queue: a request the run was killed in the middle of (out of memory, a stall) MAX_ATTEMPTS times is failed with that
+    reason; a re-check row in the same position simply goes back to ok (its answer is already held)."""
+    await conn.execute("UPDATE finedge_plan SET state = 'ok', recheck = false, attempts = 0 WHERE state = 'pending' AND recheck AND attempts >= $1", MAX_ATTEMPTS)
+    return int(await conn.fetchval(
+        "WITH f AS (UPDATE finedge_plan SET state = 'failed', done_at = now(), reason = $1 WHERE state = 'pending' AND NOT recheck AND attempts >= $2 "
+        "AND next_try_at <= now() RETURNING 1) SELECT count(*) FROM f", f"the run stopped during this request {MAX_ATTEMPTS} times", MAX_ATTEMPTS) or 0)
+
+
 async def _claim(conn) -> Optional[Dict[str, Any]]:
-    # a request the run was killed in the middle of (out of memory, a stall) MAX_ATTEMPTS times: failed with that reason, never claimed again
-    await conn.execute("UPDATE finedge_plan SET state = 'failed', done_at = now(), recheck = false, reason = $1 WHERE state = 'pending' AND attempts >= $2 "
-                       "AND next_try_at <= now()", f"the run stopped during this request {MAX_ATTEMPTS} times", MAX_ATTEMPTS)
     r = await conn.fetchrow(
         "UPDATE finedge_plan SET next_try_at = now() + $1::interval, attempts = attempts + 1 WHERE req_key = ("
         "SELECT req_key FROM finedge_plan WHERE state = 'pending' AND next_try_at <= now() ORDER BY tier, rank, req_key FOR UPDATE SKIP LOCKED LIMIT 1) "
@@ -576,6 +589,21 @@ async def _retry_later(conn, row: Dict[str, Any], reason: str, stats: Dict[str, 
         stats["retry_later"] += 1
 
 
+async def _throttled(conn, row: Dict[str, Any], status: int, stats: Dict[str, Any]) -> None:
+    """A throttle: back in the queue for 15 minutes, not counted as a try. A request answered "busy" MAX_THROTTLES times is failed with that reason
+    (an endpoint that is simply broken must not keep the job busy for ever); a re-check row goes back to ok."""
+    n = int((row.get("meta") or {}).get("throttles", 0)) + 1
+    if n >= MAX_THROTTLES:
+        if row.get("recheck"):
+            await recheck_answer(conn, row, None, b"", stats)
+        else:
+            await _finish(conn, row, "failed", status, f"HTTP {status} (busy) {n} times in a row")
+            stats["failed"] += 1
+        return
+    await conn.execute("UPDATE finedge_plan SET attempts = greatest(attempts - 1, 0), next_try_at = now() + $2::interval, "
+                       "meta = jsonb_set(meta, '{throttles}', to_jsonb($3::int)) WHERE req_key = $1", row["req_key"], THROTTLE_REQUEUE, n)
+
+
 async def _undo_claim(conn, row: Dict[str, Any], later: timedelta) -> None:
     await conn.execute("UPDATE finedge_plan SET attempts = greatest(attempts - 1, 0), next_try_at = now() + $2::interval WHERE req_key = $1",
                        row["req_key"], later)
@@ -665,7 +693,16 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                 at = datetime.fromisoformat(last_plan["at"]) if last_plan and last_plan.get("at") else None
                 if at is None or datetime.now(timezone.utc) - at >= PLAN_EVERY:
                     stats["calls"] += 1
-                    plan_info = await build_plan(store, client, today)
+                    try:
+                        plan_info = await build_plan(store, client, today)
+                    except KeyRefused:
+                        raise
+                    except (FinEdgeError, ValueError, KeyError) as exc:      # the company list did not come: carry on with the plan already held
+                        plan_info = {"error": redact(exc)[:200]}
+                        if at is None:
+                            raise PlanUnavailable(plan_info["error"]) from exc
+                async with store.pool.acquire() as conn:
+                    await give_up_killed(conn)
                 async with store.pool.acquire() as conn:
                     recheck = await start_recheck(conn, datetime.now(timezone.utc))
                 throttles: List[float] = []
@@ -698,7 +735,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                     if status in (429, 503):
                         stats["throttled"] += 1
                         async with store.pool.acquire() as conn:
-                            await _undo_claim(conn, row, THROTTLE_REQUEUE)
+                            await _throttled(conn, row, status, stats)
                         now = clock()
                         throttles = [t for t in throttles if now - t < THROTTLE_WINDOW_S] + [now]
                         if len(throttles) >= THROTTLE_BURST:
@@ -723,6 +760,8 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                         await sleep(wait)
                 else:
                     stop = "time is up; the next run carries on"
+            except PlanUnavailable as exc:
+                stop = f"the company list could not be read, so no plan yet: {exc}"
             except KeyRefused as exc:
                 stop = str(exc)
                 stats["key_refused"] = exc.status
@@ -772,35 +811,47 @@ def _prune_exports(out: Path, keep: int = EXPORTS_KEPT) -> None:
             f.unlink(missing_ok=True)
 
 
-async def _write_tier(conn, tier: int, path: Path) -> int:
-    n, last_id = 0, 0
-    with gzip.open(path, "wt", encoding="utf-8") as fh:
-        while True:
-            batch = await conn.fetch(
-                "SELECT r.id, r.req_key, r.endpoint, r.path, r.params, r.symbol, r.basis, r.fetched_at, r.http_status, r.bytes, r.sha256, r.body_gz, "
-                "r.rows, r.first_period, r.last_period, r.via FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key "
-                "WHERE p.tier = $1 AND r.id > $2 ORDER BY r.id LIMIT 500", tier, last_id)
+def _line(r) -> str:
+    """One exported answer: the request, its metadata, and the answer text exactly as stored (sha256 of body_text in UTF-8 equals the stored sha256;
+    an answer that is not UTF-8 is given as base64 in body_b64 instead)."""
+    raw = gzip.decompress(r["body_gz"])
+    params = json.loads(r["params"]) if isinstance(r["params"], str) else r["params"]
+    out = {"source": "finedge", "req_key": r["req_key"], "endpoint": r["endpoint"], "path": r["path"], "params": params, "symbol": r["symbol"],
+           "basis": r["basis"], "fetched_at": r["fetched_at"].isoformat(), "http_status": r["http_status"], "bytes": r["bytes"], "sha256": r["sha256"],
+           "rows": r["rows"], "first_period": r["first_period"], "last_period": r["last_period"], "via": r["via"]}
+    try:
+        out["body_text"] = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        import base64
+        out["body_b64"] = base64.b64encode(raw).decode("ascii")
+    return json.dumps(out, default=str, ensure_ascii=False) + "\n"
+
+
+SELECT_TIER = ("SELECT r.id, r.req_key, r.endpoint, r.path, r.params, r.symbol, r.basis, r.fetched_at, r.http_status, r.bytes, r.sha256, r.body_gz, "
+               "r.rows, r.first_period, r.last_period, r.via FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key "
+               "WHERE p.tier = $1 AND r.id > $2 AND r.id <= $3 ORDER BY r.id LIMIT 100")
+
+
+async def _write_part(conn, tier: int, after_id: int, max_id: int, path: Path, deadline: Optional[float], clock) -> Tuple[int, int, bool]:
+    """Up to PART_LINES answers of one tier after `after_id` into one gzip file. (lines, last id written, whether the tier is finished)."""
+    n, last = 0, after_id
+    with gzip.open(path, "wt", encoding="utf-8", compresslevel=6) as fh:
+        while n < PART_LINES and not (deadline and clock() >= deadline and n):   # time up: the part ends here, complete, and the tier carries on next run
+            batch = await conn.fetch(SELECT_TIER, tier, last, max_id)
             if not batch:
-                return n
+                return n, last, True
             for r in batch:
-                raw = gzip.decompress(r["body_gz"])
-                try:
-                    body = json.loads(raw)
-                except ValueError:
-                    body = raw.decode("utf-8", "replace")
-                params = json.loads(r["params"]) if isinstance(r["params"], str) else r["params"]
-                fh.write(json.dumps({"source": "finedge", "req_key": r["req_key"], "endpoint": r["endpoint"], "path": r["path"], "params": params,
-                                     "symbol": r["symbol"], "basis": r["basis"], "fetched_at": r["fetched_at"].isoformat(), "http_status": r["http_status"],
-                                     "bytes": r["bytes"], "sha256": r["sha256"], "rows": r["rows"], "first_period": r["first_period"],
-                                     "last_period": r["last_period"], "via": r["via"], "body": body}, default=str) + "\n")
-                n += 1
-            last_id = batch[-1]["id"]
+                fh.write(_line(r))
+            n, last = n + len(batch), batch[-1]["id"]
+    finished = not await conn.fetchval("SELECT EXISTS (" + SELECT_TIER.replace(" ORDER BY r.id LIMIT 100", "") + ")", tier, last, max_id)
+    return n, last, finished
 
 
 async def export(store, out_dir: str, max_minutes: Optional[float] = None, clock=time.monotonic, disk_bytes=_disk_bytes) -> Dict[str, Any]:
-    """One gzipped NDJSON file per tier (every stored answer with its request, the body as JSON) and manifest_<stamp>.json with counts and
-    sha256. Resumable: tiers already written are kept (META_EXPORT_RUN) and the next run carries on; the manifest is written only when every tier
-    is in. Before a tier it checks that the disk stays under 80% with the tier added; keeps the last EXPORTS_KEPT exports."""
+    """The capture as gzipped NDJSON, per tier in parts of at most PART_LINES answers, and manifest_<stamp>.json with every part's lines and sha256.
+    Resumable mid-tier: the parts already written and where the tier stopped are kept in META_EXPORT_RUN, and the next run carries on (only the
+    part being written when the time ran out is written again). Each tier exports the answers held when it started (its `max_id`), so the counts
+    are exact. Before each part the disk must stay under 80% with it added. Keeps the last EXPORTS_KEPT exports."""
     from .flows import get_meta, set_meta
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -812,30 +863,43 @@ async def export(store, out_dir: str, max_minutes: Optional[float] = None, clock
         for part in out.glob("*.part"):
             part.unlink(missing_ok=True)
         tiers = [r["tier"] for r in await conn.fetch("SELECT DISTINCT p.tier FROM finedge_plan p JOIN finedge_raw r ON r.req_key = p.req_key ORDER BY 1")]
-        for tier in tiers:
-            if str(tier) in done and (out / done[str(tier)]["file"]).is_file():
-                continue
-            if deadline and clock() >= deadline:
-                await set_meta(conn, META_EXPORT_RUN, {"stamp": stamp, "done": done})
-                return {"status": "continues", "stamp": stamp, "tiersDone": sorted(done), "tiersLeft": [t for t in tiers if str(t) not in done]}
-            need = int(await conn.fetchval("SELECT coalesce(sum(length(r.body_gz)), 0) FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key "
-                                           "WHERE p.tier = $1", tier) or 0)
-            d = disk_bytes()
-            if d and (d["used"] + need * 1.2) / d["total"] * 100 >= DISK_STOP_PCT:
-                await set_meta(conn, META_EXPORT_RUN, {"stamp": stamp, "done": done})
-                return {"status": "disk", "stamp": stamp, "reason": f"tier {tier} (about {need / 1e9:.1f} GB) would take the disk past {DISK_STOP_PCT:.0f}%"}
-            name = f"finedge_tier{tier}_{stamp}.ndjson.gz"
-            tmp = out / (name + ".part")
-            lines = await _write_tier(conn, tier, tmp)
-            os.replace(tmp, out / name)
-            expected = await conn.fetchval("SELECT count(*) FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1", tier)
-            done[str(tier)] = {"file": name, "lines": lines, "expected": int(expected), "sha256": _sha_file(out / name), "bytes": (out / name).stat().st_size,
-                               "what": TIER_NAMES.get(tier)}
+
+        async def save() -> None:
             await set_meta(conn, META_EXPORT_RUN, {"stamp": stamp, "done": done})
+
+        for tier in tiers:
+            t = done.setdefault(str(tier), {"what": TIER_NAMES.get(tier), "parts": [], "lines": 0, "last_id": 0, "finished": False})
+            if t.get("max_id") is None:
+                t["max_id"] = int(await conn.fetchval("SELECT coalesce(max(r.id), 0) FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1", tier))
+                t["expected"] = int(await conn.fetchval("SELECT count(*) FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id <= $2",
+                                                        tier, t["max_id"]))
+            if t["parts"] and not all((out / x["file"]).is_file() for x in t["parts"]):     # the folder was wiped: write the tier again
+                t.update({"parts": [], "lines": 0, "last_id": 0, "finished": False})
+            while not t["finished"]:
+                if deadline and clock() >= deadline:
+                    await save()
+                    return {"status": "continues", "stamp": stamp, "tiersDone": sorted(k for k, v in done.items() if v["finished"]),
+                            "tiersLeft": [x for x in tiers if not done.get(str(x), {}).get("finished")]}
+                need = int(await conn.fetchval("SELECT coalesce(sum(length(r.body_gz)), 0) FROM (SELECT r.body_gz FROM finedge_raw r JOIN finedge_plan p "
+                                               "ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id > $2 AND r.id <= $3 ORDER BY r.id LIMIT $4) r",
+                                               tier, t["last_id"], t["max_id"], PART_LINES) or 0)
+                d = disk_bytes()
+                if d and (d["used"] + need * 1.2) / d["total"] * 100 >= DISK_STOP_PCT:
+                    await save()
+                    return {"status": "disk", "stamp": stamp, "reason": f"the next part of tier {tier} (about {need / 1e9:.2f} GB) would take the disk past {DISK_STOP_PCT:.0f}%"}
+                name = f"finedge_tier{tier}_p{len(t['parts']) + 1:03d}_{stamp}.ndjson.gz"
+                tmp = out / (name + ".part")
+                lines, last, finished = await _write_part(conn, tier, t["last_id"], t["max_id"], tmp, deadline, clock)
+                os.replace(tmp, out / name)
+                t["parts"].append({"file": name, "lines": lines, "sha256": _sha_file(out / name), "bytes": (out / name).stat().st_size})
+                t["lines"] += lines
+                t["last_id"], t["finished"] = last, finished
+                await save()
         rep = await report(conn)
         manifest = {"source": "FinEdge (finedgeapi.com), raw answers as received; for FinLit's own use only, not for resale",
+                    "format": "gzipped NDJSON, one answer a line; sha256 is of body_text encoded as UTF-8 (or of the bytes in body_b64)",
                     "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stamp": stamp, "files": done, "plan": rep["totals"],
-                    "tiers": rep["tiers"], "countsMatch": bool(done) and all(f["lines"] == f["expected"] for f in done.values())}
+                    "tiers": rep["tiers"], "countsMatch": bool(done) and all(v["lines"] == v["expected"] for v in done.values())}
         (out / f"manifest_{stamp}.json").write_text(json.dumps(manifest, indent=1))
         await set_meta(conn, META_EXPORT, manifest)
         await conn.execute("DELETE FROM flows_meta WHERE key = $1", META_EXPORT_RUN)

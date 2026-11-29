@@ -237,14 +237,16 @@ async def test_the_weekly_recheck_matches_and_the_export_resumes_with_matching_c
     clock = iter([0, 0, 1e9] + [1e9] * 100)
     roomy = lambda: {"total": 10**12, "used": 10**11, "free": 9 * 10**11}   # noqa: E731  (the test machine's own disk may be fuller)
     first = await fc.export(store, str(tmp_path), max_minutes=1, clock=lambda: next(clock), disk_bytes=roomy)
-    assert first["status"] == "continues" and first["tiersDone"] and first["tiersLeft"]
+    assert first["status"] == "continues" and first["tiersLeft"] and list(tmp_path.glob("finedge_tier*_p001_*.ndjson.gz"))   # stopped mid-way, part kept
     (tmp_path / "junk.part").write_text("half")
     done = await fc.export(store, str(tmp_path), max_minutes=40, disk_bytes=roomy)
     assert done["status"] == "done" and done["countsMatch"] is True and not list(tmp_path.glob("*.part"))
     manifest = json.loads(next(tmp_path.glob("manifest_*.json")).read_text())
     assert manifest["countsMatch"] and all(f["lines"] == f["expected"] > 0 for f in manifest["files"].values())
-    first_line = json.loads(gzip.open(tmp_path / manifest["files"]["2"]["file"], "rt").readline())
-    assert first_line["source"] == "finedge" and first_line["sha256"] and "body" in first_line and "token" not in json.dumps(first_line["params"])
+    first_line = json.loads(gzip.open(tmp_path / manifest["files"]["2"]["parts"][0]["file"], "rt").readline())
+    assert first_line["source"] == "finedge" and "token" not in json.dumps(first_line["params"])
+    import hashlib
+    assert hashlib.sha256(first_line["body_text"].encode("utf-8")).hexdigest() == first_line["sha256"]   # the export holds the answer exactly
     assert await fc.export_due(store) is False
     full = await fc.export(store, str(tmp_path / "x"), disk_bytes=lambda: {"total": 10**12, "used": 800 * 10**9, "free": 200 * 10**9})
     assert full["status"] == "disk"                                           # never past 80% of the disk
@@ -269,8 +271,18 @@ async def test_chains_stop_after_two_empty_years_and_snapshots_refresh_weekly(st
         # a killed run: a request claimed MAX_ATTEMPTS times without an answer is failed with its reason
         await conn.execute("UPDATE finedge_plan SET state = 'pending', attempts = $1, next_try_at = now() - interval '1 minute' WHERE params->>'from_date' = '2026-01-01'",
                            fc.MAX_ATTEMPTS)
-        assert await fc._claim(conn) is None
+        assert await fc.give_up_killed(conn) == 1 and await fc._claim(conn) is None
         assert "stopped during this request" in await conn.fetchval("SELECT reason FROM finedge_plan WHERE params->>'from_date' = '2026-01-01'")
+        # a request answered "busy" again and again: back in 15 minutes each time, failed with the reason after MAX_THROTTLES
+        busy = fc._row(3, 1, "dividend", "/dividend/X", {}, "X")
+        await fc.insert_rows(conn, [busy])
+        claimed = {**dict(await conn.fetchrow("SELECT * FROM finedge_plan WHERE req_key = $1", busy["req_key"])), "meta": {}}
+        await fc._throttled(conn, claimed, 503, stats)
+        r = await conn.fetchrow("SELECT state, (meta->>'throttles')::int AS t, next_try_at > now() + interval '14 minutes' AS later FROM finedge_plan WHERE req_key = $1", busy["req_key"])
+        assert (r["state"], r["t"], r["later"]) == ("pending", 1, True)
+        await fc._throttled(conn, {**claimed, "meta": {"throttles": fc.MAX_THROTTLES - 1}}, 503, stats)
+        assert await conn.fetchval("SELECT reason FROM finedge_plan WHERE req_key = $1", busy["req_key"]) == f"HTTP 503 (busy) {fc.MAX_THROTTLES} times in a row"
+        await conn.execute("DELETE FROM finedge_plan WHERE req_key = $1", busy["req_key"])
         # the weekly refresh asks again only what can change: the window reaching its fetch day, not the older year
         await conn.execute("UPDATE finedge_plan SET state = 'empty', done_at = '2026-11-29'")
         assert await fc.refresh_volatile(conn) == 1
@@ -286,5 +298,5 @@ async def test_status_endpoints(store):  # noqa: F811
     app.include_router(finedge_capture_api.router)
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
         pub = (await c.get("/api/jobs/finedge-capture")).json()
-        assert "totals" in pub and "storedBytes" in pub and "byEndpoint" not in json.dumps(pub)
+        assert "totals" in pub and "storedBytes" in pub and "byEndpoint" not in json.dumps(pub) and "stop" not in pub
         assert (await c.get("/api/admin/finedge-capture")).status_code in (401, 403)   # administrators only
