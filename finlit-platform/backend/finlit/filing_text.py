@@ -173,7 +173,7 @@ def _substance(text: str) -> str:
     for s in _sentences(text):
         s = _LEADIN.sub("", s).strip()
         s = _PREAMBLE.sub("", s).strip()
-        s = re.sub(r"^(?:pursuant to|in terms of|in compliance with|in accordance with|as required under|under)(?:\s+|\band\b|\bthe\b|\bread with\b)*[,;:]\s*",
+        s = re.sub(r"^(?:pursuant to|in terms of|in compliance with|in accordance with|as required under|under)(?:\s|and\b|the\b|read with\b)*[,;:]\s*",
                    "", s, flags=re.I).strip()                                  # what _REGULATION and _CIRCULAR leave: "Pursuant to , ..."
         if _PROCEDURAL.search(s):
             t = _TITLED.search(s)
