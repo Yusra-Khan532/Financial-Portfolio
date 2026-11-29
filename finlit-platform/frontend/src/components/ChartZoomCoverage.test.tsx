@@ -22,6 +22,7 @@ const ZOOM = [
   "components/lab/GlobalCues.tsx",    // Trading Lab > Order Flow > Global cues: a small line per cue
   "components/lab/StockZones.tsx",    // Trading Lab > Order Flow > Stock zones: the candles with their zones and levels
   "components/lab/StrategyBacktest.tsx",   // Trading Lab > Order Flow > Strategy backtest: the running total in R, the daily chart with past triggers, the rules table
+  "components/lab/SetupScanner.tsx",       // Trading Lab > Order Flow > Setup scanner: matches per rule, the results table and cards with each row's last 40 closes
   "components/lab/RsiHeatmap.tsx",    // Trading Lab > Order Flow > RSI heatmap: the band counts and the sector heatmap
   "components/lab/RiskReadout.tsx",   // Trading Lab > Order Flow > Risk read-out: underwater, rolling volatility, return histogram, beta scatter
   "components/lab/StockRadar.tsx",    // Trading Lab > Order Flow > Stock radar: one stock's five facts as a radar (with up to two compared) and the small radars

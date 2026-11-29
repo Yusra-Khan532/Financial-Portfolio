@@ -27,6 +27,7 @@ import { StockRadar } from "../components/lab/StockRadar";
 import { TimeMachine } from "../components/lab/TimeMachine";
 import { TradingJournal } from "../components/lab/TradingJournal";
 import { MarketMood } from "../components/lab/MarketMood";
+import { SetupScanner } from "../components/lab/SetupScanner";
 import { BucketPop, Candles, DirectionPop, SectorPop, StockPop, TipLayer, tiltHandlers, useTip } from "../components/lab/FlowTips";
 import "../styles/portfolio-disc.css";
 import "../styles/tradinglab.css";
@@ -41,6 +42,7 @@ export const FLOW_TABS = [
   { id: "mood", name: "Market mood", ready: true },
   { id: "zones", name: "Stock zones", ready: true },
   { id: "backtest", name: "Strategy backtest", ready: true },
+  { id: "scanner", name: "Setup scanner", ready: true },
   { id: "rsi", name: "RSI heatmap", ready: true },
   { id: "risk", name: "Risk read-out", ready: true },
   { id: "radar", name: "Stock radar", ready: true },
@@ -655,6 +657,7 @@ function Flow({ view }: { view: string }) {
   if (view === "global") return <TipLayer><GlobalCues /></TipLayer>;      // its own data (FRED series and the international ETFs on NSE)
   if (view === "zones") return <TipLayer><StockZones /></TipLayer>;       // its own data (5-minute candles of one stock)
   if (view === "backtest") return <TipLayer><StrategyBacktest /></TipLayer>;   // its own data (one stock's stored daily prices)
+  if (view === "scanner") return <TipLayer><SetupScanner /></TipLayer>;        // its own data (the evening scan of every NSE stock's latest daily bar)
   if (view === "rsi") return <TipLayer><RsiHeatmap /></TipLayer>;         // its own data (the RSI grid of lab-rsi)
   if (view === "risk") return <TipLayer><RiskReadout /></TipLayer>;       // its own data (stored daily closes of one stock and the Nifty 50)
   if (view === "timemachine") return <TipLayer><TimeMachine /></TipLayer>;   // its own data (the member's plan replayed on candles_5m)
