@@ -101,6 +101,13 @@ describe("the IPO report", () => {
     expect(document.body.textContent).toContain("The split by investor category is added once the exchange's book is read.");
   });
 
+  it("says why the split is missing once NSE and InvestorGain were both asked", () => {
+    st.rec = { ...rec, nseBook: null, bookAskedAt: "2026-11-28T19:00:00+00:00" };
+    at("/ipo/1849");
+    expect(document.body.textContent).toContain("Neither NSE's book nor InvestorGain's subscription page gives the split by investor category for this issue (last asked 29 Nov 2026).");
+    expect(document.body.textContent).not.toContain("is added once the exchange's book is read");
+  });
+
   it("says so for an IPO not in the records", () => {
     st.rec = undefined;
     at("/ipo/99");

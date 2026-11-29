@@ -178,6 +178,8 @@ export type IpoDetail = {
 export type IpoRecord = IpoRow & {
   url: string; isin: string | null; detail: IpoDetail | null; updatedAt: string | null; sources: IpoHistory["sources"]; note: string;
   /** NSE's consolidated book; `source` "InvestorGain" when NSE could not be read (28 Nov 2026): times by category only, no bids or demand. */
+  /** When NSE, then InvestorGain, were last asked for the split by investor category (null: not asked yet). */
+  bookAskedAt?: string | null;
   nseBook: { total: number; categories: BookCategory[]; demand: { price: string; lakhShares: number }[]; source?: "NSE" | "InvestorGain"; asOf?: string | null } | null;
   gmpHistory: { t: string; gmp: number }[];
 };
