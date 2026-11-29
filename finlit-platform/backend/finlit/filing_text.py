@@ -19,6 +19,7 @@ import re
 import time
 from datetime import date, timedelta
 from typing import Any, Dict, List, Optional, Sequence
+from urllib.parse import urlsplit
 
 log = logging.getLogger("finlit.filing_text")
 
@@ -30,6 +31,10 @@ PDF_CAP = 20 * 1024 * 1024          # a letter is well under 1 MB; a results fil
 BIG_REPORT = re.compile(r"annual report|integrated report|sustainability report|business responsibility|\bbrsr\b|esg report|prospectus|offer document"
                         r"|letter of offer|draft red herring|red herring", re.I)
 RETRY_DAYS = (3, 9, 27)             # a failed file is tried again after these many days; after the last, never
+# Task #469 (29 Nov 2026): refused files in a row on one host before that host is left alone for the rest of the run, as the company brief does
+# (task #328). One refused file used to stop the whole run before anything was recorded, so every run asked the same newest file first, was refused
+# again (NSE's archive refuses some single files even through the relay) and stopped: no filing got its PDF lead, and the job said "up to date".
+HOST_REFUSALS = 3
 
 # ------------------------------------------------------------------ the exchange's longer description
 _SPACE = re.compile(r"\s+")
@@ -226,11 +231,18 @@ async def read_pending(store, limit: int = 300, max_minutes: float = 20.0, fetch
     own = fetcher is None
     f = fetcher or T.Fetcher(budget=limit + 20)
     done = 0
+    refusals: Dict[str, int] = {}            # refused files in a row, per host
+    given_up: Dict[str, str] = {}            # host -> why it is not asked again in this run (robots.txt, or HOST_REFUSALS refusals in a row)
+    counts["refused"] = counts["hostLeft"] = 0
     try:
         for r in todo:
             if (clock() - t0) / 60 >= max_minutes:
                 stop = f"time budget of {max_minutes:g} min used"
                 break
+            host = (urlsplit(T.Fetcher.canonical(r["link"] or "")).hostname or "").lower()
+            if host in given_up:                                    # not recorded: it keeps its place for the next run, newest first
+                counts["hostLeft"] += 1
+                continue
             pages: Optional[List[str]] = None
             try:
                 from .ask import docstore                          # a presentation or transcript another job already read: no new request
@@ -247,13 +259,28 @@ async def read_pending(store, limit: int = 300, max_minutes: float = 20.0, fetch
                 except T.BudgetSpent:
                     stop = "request budget used"
                     break
-                except T.Blocked as e:                              # the host refused: nothing more is asked of it this run; this file is not blamed
-                    stop = f"host refused: {e}"
-                    break
+                except T.Blocked as e:
+                    msg = str(e)
+                    if "robots.txt" in msg:                         # the host's own rules: nothing more is asked of it this run; this file is not blamed
+                        given_up[host] = msg
+                        counts["hostLeft"] += 1
+                        continue
+                    # One file refused (401/403): kept as failed, so it is asked again only after 3, 9 and 27 days and never again takes the first
+                    # place of the next run; the host is asked for the next file, and left for the run only after HOST_REFUSALS refusals in a row.
+                    blocked = getattr(f, "blocked", None)
+                    if isinstance(blocked, dict):
+                        blocked.pop(host, None)
+                    refusals[host] = refusals.get(host, 0) + 1
+                    counts["refused"] += 1
+                    status, reason = "failed", f"refused: {msg}"
+                    if refusals[host] >= HOST_REFUSALS:
+                        given_up[host] = f"{host} refused {HOST_REFUSALS} files in a row ({msg})"
                 except T.FetchFailed as e:
                     status, reason = ("too_large", str(e)) if "larger than the cap" in str(e) else ("failed", str(e))
                 except Exception as e:                              # a broken file never stops the run
                     status, reason = "failed", type(e).__name__
+            if not (reason or "").startswith("refused: "):
+                refusals[host] = 0
             lead = lead_of(pages or []) if status == "ok" else ""
             if status == "ok" and not lead:
                 status, reason = "no_text", "no readable text on the first pages (a scan or a cover page)"
@@ -272,6 +299,13 @@ async def read_pending(store, limit: int = 300, max_minutes: float = 20.0, fetch
     left = max(0, len(todo) - done)
     res: Dict[str, Any] = {"status": "ok", "pending": len(todo), "tried": done, **counts, "left": left, "failures": dict(sorted(reasons.items(), key=lambda x: -x[1])[:5]),
                            "minutes": round((clock() - t0) / 60, 1)}
+    if given_up and not stop:
+        stop = "; ".join(f"host left for this run: {why}" for why in given_up.values())
     if stop:
-        res["stopReason"] = stop + ("; the next run continues" if left else "")
+        res["stopReason"] = stop + ("; the next run continues" if left or counts["hostLeft"] else "")
+    if given_up or (counts["refused"] and not counts["read"]):     # the exchange refused us: degraded with the reason, never "up to date"
+        res["status"] = "partial"
+        res["why"] = (f"{counts['read']} of {len(todo)} filings got their PDF lead; "
+                      + ("; ".join(given_up.values()) if given_up else f"{counts['refused']} files were refused")
+                      + " (a 403 is asked again through the exchange relay when one is set); the next run continues")
     return res

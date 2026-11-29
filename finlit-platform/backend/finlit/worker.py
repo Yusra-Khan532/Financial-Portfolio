@@ -1875,6 +1875,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             res = await filing_text.read_pending(store, limit=args.limit, max_minutes=args.max_minutes)
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
+            if res.get("status") == "partial":     # task #469: the exchange refused files; what was read is stored: degraded with the reason, never a failure
+                from .jobs.reasons import PARTIAL_EXIT
+                log.warning("read-filings: %s", res.get("why"))
+                return PARTIAL_EXIT
             return 0
         if args.cmd == "refresh-discovery":
             from .discovery import service as discovery_service

@@ -13,7 +13,7 @@ the share and not advice. The site's disclaimer stays on every page that shows i
 | Tables | `feed_sentiment` (136, 152, 153), `feed_items.lead` / `lead_src` and `filing_reads` (152), `sentiment_routine` (153) |
 | APIs | `/api/feed` (each item's `sentiment`), `/api/feed/sentiment?symbol=` (document blocks and the aggregate), `/api/discovery/changes` (`snt`) |
 | Page | `frontend/src/lib/sentiment.ts`, `frontend/src/components/SentimentChip.tsx` |
-| Tests | `backend/tests/test_sentiment_365.py`, `test_filing_text_365*.py`, `test_sentiment_v11_469*.py`; `frontend/src/components/sentiment365*.test.tsx` |
+| Tests | `backend/tests/test_sentiment_365.py`, `test_filing_text_365*.py`, `test_filing_text_469_refusals_db.py`, `test_sentiment_v11_469*.py`; `frontend/src/components/sentiment365*.test.tsx` |
 
 ## v1.0 (task #365, 24 Nov 2026)
 
@@ -133,6 +133,18 @@ shows "Routine filing" for routine items and no chip for Not scored items; a sco
 
 The robustness suite has the two v1.1 tests: label-only input returns Not scored, never Neutral; adding the real description to the same subject can
 change the label (`test_sentiment_v11_469.py`).
+
+**First live run, 29 Nov 2026 (03:29 UTC): "100% neutral" was the PDF leads not arriving, not the model.** The job read 10,550 items with the model
+loaded (`fin-distilroberta-int8-v1+v1.1`) and warned that documents (644), results (3,344) and news (6,562) read 94 to 100% neutral. Reproduced offline
+with the same exported model and `sentiment.gate`: the live items' texts score the same 0.00, because what passed the gate was the exchange's own
+procedural sentence ("X has submitted to the Exchange, the financial results for the period ended September 30, 2026"), while the same subjects
+with the filing's own words score +0.999 (an order won, a rating upgrade) and −0.997 (a downgrade). The words are in the PDFs, and the `filing-text`
+job had read none: a single refused file (NSE's archive answers 403 to some files even through the relay) stopped the whole run before it was
+recorded, so every run asked the same newest file first and stopped again ("read 0, tried 0", status ok). Fixed: a refused file is kept as failed
+(asked again after 3, 9, 27 days), the run goes on, a host is left for the run only after `HOST_REFUSALS` (3) refusals in a row (robots.txt at
+once), other hosts are still read, and such a run is `partial` with the reason (`test_filing_text_469_refusals_db.py`). As leads arrive, each
+filing's text hash changes and the nightly job reads it again. The items still at "0.00, no content source" are v1.0 rows the re-score has not
+reached yet (91,627 left after the first run, 40,000 a run, newest first).
 
 Spot checks before release (after the deploy and the job's next runs): L&T order wins read positive; a credit-rating upgrade and a downgrade read
 differently; ESOP allotments show "Routine filing"; each category average on the company page names how many filings it covers and is blank when none
