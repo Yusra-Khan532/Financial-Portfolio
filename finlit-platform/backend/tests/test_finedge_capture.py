@@ -368,8 +368,8 @@ def _gaps(starts):
 async def test_a_single_throttle_drops_the_run_to_one_call_a_second(store, status):  # noqa: F811
     starts, res = await _paced_run(store, status)
     assert res["run"]["throttled"] == 1 and res["run"]["throttledRun"] is True
-    after = _gaps(starts[1:])
-    assert after and min(after) >= 0.95                                      # 1 a second for the rest of the run
+    after = _gaps(starts)
+    assert after and min(after) >= 0.95                                      # 1 a second from the throttle on, the gap right after it included
     starts, res = await _paced_run(store, 200, n_first=0)                    # no throttle: 2 a second
     gaps = _gaps(starts)
     assert res["run"]["throttled"] == 0 and gaps and min(gaps) >= 0.45 and sum(gaps) / len(gaps) < 0.8
@@ -412,3 +412,50 @@ async def test_visitors_still_go_first(store):  # noqa: F811
         client.yield_to = visitor_waiting
         res = await fc.run(store, client, max_minutes=0.05, today=TODAY, interval=0, disk=lambda: 40.0)
     assert res["run"]["calls"] > 1 and asked["n"] >= res["run"]["calls"]     # every request asks whether a visitor is waiting first
+
+
+def _slow(extra_status=None, delay=1.0):
+    """FinEdge answering after `delay` seconds (it takes about 1.8 s live), counting how many requests are in flight at once."""
+    fixtures = fixture_transport()
+    st = {"inflight": 0, "max": 0, "starts": []}
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path.replace("/api/v1", "")
+        if path == "/stock-symbols":
+            return httpx.Response(200, json=[{"symbol": "RELIANCE"}])
+        st["starts"].append(__import__("time").monotonic())
+        st["inflight"] += 1
+        st["max"] = max(st["max"], st["inflight"])
+        try:
+            await asyncio.sleep(delay)
+            return fixtures.handle_request(request)
+        finally:
+            st["inflight"] -= 1
+    return handler, st
+
+
+@pytest.mark.integration
+async def test_slow_answers_overlap_up_to_four_while_starts_stay_paced(store):  # noqa: F811
+    await _reset(store)
+    handler, st = _slow(delay=1.0)
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=0.1, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0))
+    gaps = _gaps(st["starts"])
+    assert 2 <= st["max"] <= fc.MAX_INFLIGHT                                # requests overlap, never more than 4
+    assert min(gaps) >= 0.45 and sum(gaps) / len(gaps) < 0.7                 # 2 starts a second although each answer takes 1 s
+    assert res["run"]["calls"] >= 8
+
+
+@pytest.mark.integration
+async def test_a_run_crossing_16_00_switches_pace_mid_run(store):  # noqa: F811
+    await _reset(store)
+    import time as _t
+    t0 = _t.monotonic()
+    handler, st = _slow(delay=0.05)
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=0.12, today=TODAY, disk=lambda: 40.0,
+                           now_ist=lambda: _ist(2026, 11, 30, 15, 59) + __import__("datetime").timedelta(seconds=57 + (_t.monotonic() - t0)))
+    gaps = _gaps(st["starts"])
+    assert gaps[0] >= 1.95                                                    # 15:59:57 Monday: 1 every 2 seconds
+    assert min(gaps[3:]) >= 0.45 and max(gaps[3:]) < 0.8                     # from 16:00: 2 a second, in the same run
+    assert res["run"]["calls"] >= 8

@@ -706,12 +706,26 @@ async def _fetch(client, row: Dict[str, Any]) -> Tuple[Dict[str, Any], Optional[
     try:
         status, body = await client.get_raw(row["path"], row["params"], timeout=60)
         return row, status, body, None
-    except FinEdgeError as exc:
+    except asyncio.CancelledError:
+        raise
+    except Exception as exc:          # any failure of one request (network, decoding) is that request's problem: asked again later
         return row, None, b"", exc
 
 
 async def _work(store, client, today: date, stats: Dict[str, Any], deadline: float, clock, sleep, interval: Optional[float], disk, inflight: int,
                 now_ist) -> str:
+    tasks: set = set()
+    try:
+        return await _work_loop(store, client, today, stats, deadline, clock, sleep, interval, disk, inflight, now_ist, tasks)
+    finally:                           # never leave a request running after the run ends (an unexpected error, a cancel): cancel and wait for it
+        for t in tasks:
+            t.cancel()
+        if tasks:
+            await asyncio.gather(*tasks, return_exceptions=True)
+
+
+async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline: float, clock, sleep, interval: Optional[float], disk, inflight: int,
+                     now_ist, tasks: set) -> str:
     """The queue, paced: a new request starts no sooner than pace() after the previous start (asked before every start, so a run crossing 09:00 or
     16:00 IST switches), with at most `inflight` requests in flight. Answers are stored one at a time as they come. A single 429/503 caps the pace
     at 1 a second for the rest of the run; 5 in 5 minutes pause it 10 minutes (no new start, the ones in flight finish). A refused key: nothing new
@@ -721,7 +735,6 @@ async def _work(store, client, today: date, stats: Dict[str, Any], deadline: flo
     last_disk, next_start = -1e9, clock()
     claim_more, stop = True, "time is up; the next run carries on"
     drained = False                    # the queue had nothing due: ask again only after an answer in flight is stored (it may plan new requests)
-    tasks: set = set()
     while True:
         now = clock()
         starting = claim_more and refused is None and not pause_due and now < deadline
@@ -730,6 +743,7 @@ async def _work(store, client, today: date, stats: Dict[str, Any], deadline: flo
             if pct is not None and pct >= DISK_STOP_PCT:
                 stop, claim_more, starting = f"disk {pct}% full (stops at {DISK_STOP_PCT:.0f}%)", False, False
         if starting and not drained and len(tasks) < inflight and now >= next_start:
+            await client._yield_to_visitor()           # a visitor waiting goes first; the pace counts from when this request really goes out
             async with store.pool.acquire() as conn:
                 row = await _claim(conn)
             if row is None:
@@ -739,17 +753,19 @@ async def _work(store, client, today: date, stats: Dict[str, Any], deadline: flo
                     claim_more, stop = False, "queue empty"
             else:
                 stats["calls"] += 1
+                sent = clock()
                 tasks.add(asyncio.ensure_future(_fetch(client, row)))
-                next_start = now + (interval if interval is not None else pace(now_ist(), throttled_run))
+                next_start = sent + (interval if interval is not None else pace(now_ist(), throttled_run))   # `interval`: tests only
                 continue
         if not tasks:
+            if refused is not None:
+                stats["throttledRun"] = throttled_run
+                raise KeyRefused(refused)
             if pause_due:                                  # 5 throttles in 5 minutes: the run waits 10 minutes, then carries on
                 pause_due = False
                 await sleep(THROTTLE_PAUSE_S)
                 next_start = clock()
                 continue
-            if refused is not None:
-                raise KeyRefused(refused)
             if not claim_more or now >= deadline:
                 stats["throttledRun"] = throttled_run
                 return stop if not claim_more else "time is up; the next run carries on"
@@ -803,6 +819,8 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
     job (export-finedge-capture), so a long export never eats this run's time box."""
     from .flows import get_meta, set_meta
     install_redaction(client.settings.finedge_api_key or "")
+    from .finedge import PACE_MAX_BOUNDED
+    client.pace_max = min(getattr(client, "pace_max", PACE_MAX_BOUNDED), PACE_MAX_BOUNDED)   # a time-boxed run: a throttle never holds a request past 2 s here
     now_ist = now_ist or (lambda: datetime.now(IST))
     started, deadline = clock(), clock() + max_minutes * 60
     today = today or datetime.now(IST).date()
