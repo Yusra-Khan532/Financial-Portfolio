@@ -496,7 +496,11 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # FinEdge capture (29 Nov 2026, before the FinEdge subscription ends): a raw copy of every FinEdge answer (finlit/finedge_capture.py). The audit
         # lane's last place (priority 90): coverage and integrity, with their 30-hour promise, always go first. About 25 minutes of every 30 while
         # requests are waiting; quiet (the probe says no) once every request is ok, empty or failed, until the weekly plan refresh and 1% re-check.
-        Job("finedge-capture", ("capture-finedge", "--max-minutes", "25"), cls="audit", priority=90, max_runtime_min=30, weight_mb=120, stall_min=25,
+        # Owner, 29 Nov 2026: a run starting 00:00-07:00 IST works 50 minutes instead of 25 (the limit is 55, so the run in hand and its summary fit). The
+        # audit lane runs one job at a time without pre-emption: coverage or integrity, if due meanwhile, waits at most one such run, far inside
+        # their 30-hour promise. stall_min stays 25: the worker's heartbeat (every 20 s) keeps a long run alive.
+        Job("finedge-capture", ("capture-finedge", "--max-minutes", "25", "--night-max-minutes", "50"), cls="audit", priority=90, max_runtime_min=55,
+            weight_mb=120, stall_min=25,
             resumable=True, probe="finedge-capture", min_gap_min=5, sla=Sla("none"),
             what="the raw copy of every FinEdge answer, every company and market-wide endpoint, both bases, the longest history FinEdge gives (finedge_capture.py)"),
         Job("finedge-export", ("export-finedge-capture", "--if-due", "--max-minutes", "40"), cls="audit", priority=91, max_runtime_min=55, weight_mb=150,

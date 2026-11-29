@@ -1,5 +1,6 @@
 """The FinEdge capture (finlit/finedge_capture.py). No test calls the network: answers come from the recorded fixtures (fixture_transport) or from a
 small mock that adds throttles, refusals and an echoed key on purpose. Every test checks the key never reaches a stored row, a summary or a log."""
+import asyncio
 import gzip
 import json
 import logging
@@ -99,11 +100,11 @@ def test_the_job_is_registered_in_the_audit_lane_resumable_with_a_probe():
     assert x.cls == "audit" and x.resumable and x.probe == "finedge-export" and "--if-due" in x.args and "finedge-export" in probes.build(SimpleNamespace())
     j = by_name({})["finedge-capture"]
     assert j.cls == "audit" and j.resumable and limit_policy(j) == "resume" and j.probe == "finedge-capture" and j.priority > 63
-    assert j.args == ("capture-finedge", "--max-minutes", "25") and float(j.args[2]) < j.max_runtime_min
+    assert j.args == ("capture-finedge", "--max-minutes", "25", "--night-max-minutes", "50") and j.max_runtime_min == 55 and j.stall_min == 25
     assert "finedge-capture" in probes.build(SimpleNamespace())
     from pathlib import Path
     doc = (Path(__file__).parents[2] / "docs" / "JOBS.md").read_text(encoding="utf-8")
-    assert "**finedge-capture** (`capture-finedge --max-minutes 25`" in doc
+    assert "**finedge-capture** (`capture-finedge --max-minutes 25 --night-max-minutes 50`" in doc
     backup = (Path(__file__).parents[2] / "deploy" / "aws" / "backup.sh").read_text(encoding="utf-8")
     assert "--exclude-table-data=finedge_raw" in backup
 
@@ -202,7 +203,8 @@ async def test_a_refused_key_stops_at_once_and_marks_nothing_failed(store):  # n
     res = await _run(store, handler)
     async with store.pool.acquire() as conn:
         failed = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'failed'")
-    assert res["run"]["key_refused"] == 401 and "refused the key" in res["stop"] and failed == 0 and calls["n"] == 2
+    # the company list, then at most MAX_INFLIGHT requests already started when the first refusal came back; nothing new after it
+    assert res["run"]["key_refused"] == 401 and "refused the key" in res["stop"] and failed == 0 and 2 <= calls["n"] <= 1 + fc.MAX_INFLIGHT
     assert await fc.has_work(store) is False                                  # quiet for 6 hours, then one more try (not one every few minutes)
 
 
@@ -300,3 +302,113 @@ async def test_status_endpoints(store):  # noqa: F811
         pub = (await c.get("/api/jobs/finedge-capture")).json()
         assert "totals" in pub and "storedBytes" in pub and "byEndpoint" not in json.dumps(pub) and "stop" not in pub
         assert (await c.get("/api/admin/finedge-capture")).status_code in (401, 403)   # administrators only
+
+
+# ------------------------------------------------------------------------------------------------ pace (owner's decision, 29 Nov 2026)
+from datetime import datetime as _dt                                         # noqa: E402
+IST_ = fc.IST
+
+
+def _ist(y, mo, d, h, mi):
+    return _dt(y, mo, d, h, mi, tzinfo=IST_)
+
+
+def test_pace_by_time_of_day():
+    mon = (2026, 11, 30)                                                      # a Monday
+    assert fc.pace(_ist(*mon, 8, 59)) == 0.5                                  # before the market window: 2 a second
+    assert fc.pace(_ist(*mon, 9, 0)) == 2.0                                   # 09:00-16:00 IST: 1 every 2 seconds
+    assert fc.pace(_ist(*mon, 15, 59)) == 2.0
+    assert fc.pace(_ist(*mon, 16, 0)) == 0.5
+    assert fc.pace(_ist(2026, 11, 28, 11, 0)) == 0.5                          # Saturday, market time: still 2 a second
+    assert fc.pace(_ist(2026, 11, 29, 11, 0)) == 0.5                          # Sunday
+    # NSE holidays are not known in advance in this code: a weekday holiday (Christmas, 25 Dec 2026, a Friday) is paced as a market day: slower, never faster
+    assert fc.pace(_ist(2026, 12, 25, 11, 0)) == 2.0 and fc.pace(_ist(2026, 12, 25, 20, 0)) == 0.5
+    # after a throttle in the run: at most 1 a second; market hours stay at 2 seconds
+    assert fc.pace(_ist(*mon, 20, 0), throttled=True) == 1.0 and fc.pace(_ist(*mon, 10, 0), throttled=True) == 2.0
+
+
+def test_night_runs_get_50_minutes_and_day_runs_25():
+    assert fc.run_minutes(_ist(2026, 11, 30, 0, 0)) == 50 and fc.run_minutes(_ist(2026, 11, 30, 6, 59)) == 50
+    assert fc.run_minutes(_ist(2026, 11, 30, 7, 0)) == 25 and fc.run_minutes(_ist(2026, 11, 29, 23, 59)) == 25
+    assert fc.run_minutes(_ist(2026, 11, 30, 3, 0), day=25, night=40) == 40
+    from finlit.worker import build_parser
+    a = build_parser().parse_args(["capture-finedge", "--max-minutes", "25", "--night-max-minutes", "50"])
+    assert (a.max_minutes, a.night_max_minutes) == (25, 50)
+
+
+def test_the_time_left_follows_the_new_pace():
+    # 35 market hours at 0.5 a second, 49 night hours at 2 a second working 50 of 55 minutes, the other 84 hours at 2 a second working 25 of 30
+    per_week = 3600 * (35 * (25 / 30) / 2.0 + 49 * (50 / 55) / 0.5 + 84 * (25 / 30) / 0.5)
+    assert abs(fc.calls_per_hour() - per_week / 168) < 1e-6 and 5000 < fc.calls_per_hour() < 5400
+
+
+async def _paced_run(store, first_status, n_first=1):  # noqa: F811
+    """A run off market hours (Sunday 20:00 IST) whose first `n_first` answers are `first_status`; returns the request start times and the summary."""
+    await _reset(store)
+    starts, seen = [], {"n": 0}
+
+    def extra(request, path):
+        if path == "/stock-symbols":
+            return httpx.Response(200, json=[{"symbol": "RELIANCE"}])
+        starts.append(__import__("time").monotonic())
+        seen["n"] += 1
+        return httpx.Response(first_status, json={"message": "slow down"}) if seen["n"] <= n_first else None
+    handler, _ = _symbols_and_fixtures(extra)
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=0.1, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0))
+    return starts, res
+
+
+def _gaps(starts):
+    return [b - a for a, b in zip(starts, starts[1:])]
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("status", [429, 503])
+async def test_a_single_throttle_drops_the_run_to_one_call_a_second(store, status):  # noqa: F811
+    starts, res = await _paced_run(store, status)
+    assert res["run"]["throttled"] == 1 and res["run"]["throttledRun"] is True
+    after = _gaps(starts[1:])
+    assert after and min(after) >= 0.95                                      # 1 a second for the rest of the run
+    starts, res = await _paced_run(store, 200, n_first=0)                    # no throttle: 2 a second
+    gaps = _gaps(starts)
+    assert res["run"]["throttled"] == 0 and gaps and min(gaps) >= 0.45 and sum(gaps) / len(gaps) < 0.8
+
+
+@pytest.mark.integration
+async def test_five_throttles_in_five_minutes_still_pause_ten_minutes(store):  # noqa: F811
+    await _reset(store)
+    slept, seen = [], {"n": 0}
+
+    async def fake_sleep(s):
+        slept.append(s)
+        await asyncio.sleep(0)
+
+    def extra(request, path):
+        if path == "/stock-symbols":
+            return httpx.Response(200, json=[{"symbol": "RELIANCE"}])
+        seen["n"] += 1
+        return httpx.Response(429, json={"message": "slow down"}) if seen["n"] <= fc.THROTTLE_BURST else None
+    handler, _ = _symbols_and_fixtures(extra)
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=20.0, today=TODAY, interval=0, disk=lambda: 40.0, sleep=fake_sleep, inflight=1)   # room for the pause
+    assert res["run"]["pauses"] == 1 and fc.THROTTLE_PAUSE_S in slept and res["run"]["throttled"] == fc.THROTTLE_BURST
+    async with store.pool.acquire() as conn:                                  # the throttled requests wait 15 minutes, uncounted
+        later = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'pending' AND attempts = 0 AND next_try_at > now() + interval '10 minutes'")   # 15 minutes from when each was throttled
+    assert later == fc.THROTTLE_BURST
+
+
+@pytest.mark.integration
+async def test_visitors_still_go_first(store):  # noqa: F811
+    await _reset(store)
+    asked = {"n": 0}
+
+    async def visitor_waiting():
+        asked["n"] += 1
+        return False
+
+    handler, _ = _symbols_and_fixtures()
+    async with _client(handler) as client:
+        client.yield_to = visitor_waiting
+        res = await fc.run(store, client, max_minutes=0.05, today=TODAY, interval=0, disk=lambda: 40.0)
+    assert res["run"]["calls"] > 1 and asked["n"] >= res["run"]["calls"]     # every request asks whether a visitor is waiting first

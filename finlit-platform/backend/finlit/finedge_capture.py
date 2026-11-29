@@ -54,7 +54,13 @@ EXPORTS_KEPT = 2
 MAX_THROTTLES = 12                          # a request answered "busy" this many times (3 hours of 15-minute waits) is failed, not waited on for ever
 PART_LINES = 5000                           # an export tier is written in parts of at most this many answers, so a long tier resumes mid-way
 FLOOR_YEAR = 1990
-INTERVAL_S, INTERVAL_MARKET_S = 1.0, 2.0
+# Pace (owner's decision, 29 Nov 2026): 2 calls a second outside Indian market hours, 0.5 a second in them (09:00-16:00 IST on weekdays); after
+# a single throttle in a run, at most 1 a second for the rest of it. Evidence for 2 a second: the results-light job's 0.4 s pause ran without 503s
+# (results.py THROUGHPUT note); what drew 503s there was a burst of ~60 requests at once, so starts are paced and at most MAX_INFLIGHT are in flight.
+INTERVAL_S, INTERVAL_THROTTLED_S, INTERVAL_MARKET_S = 0.5, 1.0, 2.0
+MARKET_FROM, MARKET_TO = (9, 0), (16, 0)    # this job's market window (IST, weekdays): wider than the session, so the capture keeps clear of the open and close
+MAX_INFLIGHT = 4                            # FinEdge answers in ~1.8 s, so 2 starts a second need a few requests in flight (the bulk lane has 4 of the client's 8)
+DAY_MINUTES, NIGHT_MINUTES, NIGHT_HOURS = 25.0, 50.0, (0, 7)   # a run starting 00:00-07:00 IST may work 50 minutes
 THROTTLE_REQUEUE = timedelta(minutes=15)
 THROTTLE_BURST, THROTTLE_WINDOW_S, THROTTLE_PAUSE_S = 5, 300, 600
 LEASE = timedelta(minutes=10)               # a claimed row comes back by itself if the run is killed mid-request
@@ -64,8 +70,7 @@ RECHECK_EVERY = timedelta(days=7)
 RECHECK_SHARE = 0.01
 PLAN_EVERY = timedelta(days=7)              # new listings join the plan once a week
 EXPORT_DIR = os.getenv("FINEDGE_CAPTURE_EXPORT_DIR", "/data/exports/finedge_capture")
-DUTY = 25 / 30                              # the job runs about 25 minutes of every 30 (for the time-left estimate)
-AVG_GAP_S = (INTERVAL_S * 123 + INTERVAL_MARKET_S * 45) / 168 + 0.3   # a week: 45 market hours at the slower pace, plus the answer time
+DUTY_DAY, DUTY_NIGHT = 25 / 30, 50 / 55   # minutes working of every run plus its 5-minute gap
 TIER_NAMES = {0: "market-wide", 1: "shareholding", 2: "statements, segments, notes", 3: "ratios, metrics, dividends, corporate actions",
               4: "announcements, profile, peers, quote", 5: "daily quotes and daily price ratios"}
 
@@ -474,8 +479,34 @@ class KeyRefused(Exception):
 
 
 def market_hours(now: Optional[datetime] = None) -> bool:
+    """09:00-16:00 IST on weekdays. NSE trading holidays are not known in advance anywhere in this code (the other jobs learn a holiday only from a
+    session's missing data), so a weekday holiday is paced as a market day: slower, never faster."""
     t = (now or datetime.now(IST)).astimezone(IST)
-    return t.weekday() < 5 and (9, 15) <= (t.hour, t.minute) < (15, 30)
+    return t.weekday() < 5 and MARKET_FROM <= (t.hour, t.minute) < MARKET_TO
+
+
+def pace(now: Optional[datetime] = None, throttled: bool = False) -> float:
+    """Seconds between the starts of two requests, asked before every call: 2.0 in market hours, else 0.5, or 1.0 once FinEdge has throttled this run."""
+    if market_hours(now):
+        return INTERVAL_MARKET_S
+    return INTERVAL_THROTTLED_S if throttled else INTERVAL_S
+
+
+def run_minutes(now: Optional[datetime] = None, day: float = DAY_MINUTES, night: float = NIGHT_MINUTES) -> float:
+    """A run's own time box: `night` minutes when it starts 00:00-07:00 IST, else `day`."""
+    t = (now or datetime.now(IST)).astimezone(IST)
+    return night if NIGHT_HOURS[0] <= t.hour < NIGHT_HOURS[1] else day
+
+
+def calls_per_hour() -> float:
+    """Requests the job makes in an average hour of the week at the planned pace: 35 market hours at 0.5 a second, the rest at 2 a second; runs work
+    25 of every 30 minutes by day and 50 of every 55 at night (00:00-07:00 IST, never market hours). Throttles slow this down; the estimate does not
+    know about them."""
+    market_h = 5 * ((MARKET_TO[0] * 60 + MARKET_TO[1]) - (MARKET_FROM[0] * 60 + MARKET_FROM[1])) / 60
+    night_h = 7 * (NIGHT_HOURS[1] - NIGHT_HOURS[0])
+    off_day_h = 168 - market_h - night_h
+    per_week = 3600 * (market_h * DUTY_DAY / INTERVAL_MARKET_S + night_h * DUTY_NIGHT / INTERVAL_S + off_day_h * DUTY_DAY / INTERVAL_S)
+    return per_week / 168
 
 
 async def give_up_killed(conn) -> int:
@@ -659,7 +690,7 @@ async def report(conn) -> Dict[str, Any]:
     stored = await conn.fetchrow("SELECT count(*) AS answers, coalesce(sum(bytes), 0) AS raw_bytes, pg_total_relation_size('finedge_raw') AS stored_bytes FROM finedge_raw")
     reasons = await conn.fetch("SELECT left(reason, 120) AS reason, count(*) AS n FROM finedge_plan WHERE state = 'failed' GROUP BY 1 ORDER BY 2 DESC LIMIT 8")
     depth = await conn.fetch("SELECT endpoint, min(first_period) AS first, max(last_period) AS last FROM finedge_raw WHERE first_period IS NOT NULL GROUP BY 1 ORDER BY 1")
-    secs = totals["pending"] * AVG_GAP_S / DUTY      # requests planned so far; walking history back adds windows as it goes
+    secs = totals["pending"] * 3600 / calls_per_hour()   # requests planned so far; walking history back adds windows as it goes
     return {"totals": totals, "tiers": {str(k): v for k, v in sorted(tiers.items())}, "byEndpoint": table,
             "answers": stored["answers"], "rawBytes": int(stored["raw_bytes"]), "storedBytes": int(stored["stored_bytes"]),
             "etaHours": round(secs / 3600, 1), "failedReasons": [dict(r) for r in reasons],
@@ -671,13 +702,108 @@ def _disk_pct() -> Optional[float]:
     return disk_percent("/")
 
 
+async def _fetch(client, row: Dict[str, Any]) -> Tuple[Dict[str, Any], Optional[int], bytes, Optional[Exception]]:
+    try:
+        status, body = await client.get_raw(row["path"], row["params"], timeout=60)
+        return row, status, body, None
+    except FinEdgeError as exc:
+        return row, None, b"", exc
+
+
+async def _work(store, client, today: date, stats: Dict[str, Any], deadline: float, clock, sleep, interval: Optional[float], disk, inflight: int,
+                now_ist) -> str:
+    """The queue, paced: a new request starts no sooner than pace() after the previous start (asked before every start, so a run crossing 09:00 or
+    16:00 IST switches), with at most `inflight` requests in flight. Answers are stored one at a time as they come. A single 429/503 caps the pace
+    at 1 a second for the rest of the run; 5 in 5 minutes pause it 10 minutes (no new start, the ones in flight finish). A refused key: nothing new
+    starts, the ones in flight finish, then the run ends."""
+    throttles: List[float] = []
+    throttled_run, pause_due, refused = False, False, None
+    last_disk, next_start = -1e9, clock()
+    claim_more, stop = True, "time is up; the next run carries on"
+    drained = False                    # the queue had nothing due: ask again only after an answer in flight is stored (it may plan new requests)
+    tasks: set = set()
+    while True:
+        now = clock()
+        starting = claim_more and refused is None and not pause_due and now < deadline
+        if starting and now - last_disk >= 60:
+            pct, last_disk = disk(), now
+            if pct is not None and pct >= DISK_STOP_PCT:
+                stop, claim_more, starting = f"disk {pct}% full (stops at {DISK_STOP_PCT:.0f}%)", False, False
+        if starting and not drained and len(tasks) < inflight and now >= next_start:
+            async with store.pool.acquire() as conn:
+                row = await _claim(conn)
+            if row is None:
+                if tasks:
+                    drained = True
+                else:
+                    claim_more, stop = False, "queue empty"
+            else:
+                stats["calls"] += 1
+                tasks.add(asyncio.ensure_future(_fetch(client, row)))
+                next_start = now + (interval if interval is not None else pace(now_ist(), throttled_run))
+                continue
+        if not tasks:
+            if pause_due:                                  # 5 throttles in 5 minutes: the run waits 10 minutes, then carries on
+                pause_due = False
+                await sleep(THROTTLE_PAUSE_S)
+                next_start = clock()
+                continue
+            if refused is not None:
+                raise KeyRefused(refused)
+            if not claim_more or now >= deadline:
+                stats["throttledRun"] = throttled_run
+                return stop if not claim_more else "time is up; the next run carries on"
+            await sleep(max(0.0, next_start - now))
+            continue
+        wait_for = max(0.0, next_start - now) if starting and not drained and len(tasks) < inflight else None
+        done, _ = await asyncio.wait(tasks, timeout=wait_for, return_when=asyncio.FIRST_COMPLETED)
+        drained = drained and not done
+        for t in done:
+            tasks.discard(t)
+            row, status, body, exc = t.result()
+            before = (stats["recheck_same"], stats["recheck_changed"], stats["recheck_unanswered"])
+            if exc is not None:
+                async with store.pool.acquire() as conn:
+                    await _retry_later(conn, row, f"network: {redact(exc)}", stats)
+            elif status in (401, 403):
+                async with store.pool.acquire() as conn:
+                    await _undo_claim(conn, row, timedelta(0))
+                refused = refused or status
+            elif status in (429, 503):
+                stats["throttled"] += 1
+                throttled_run = True
+                next_start = max(next_start, clock() + INTERVAL_THROTTLED_S)
+                async with store.pool.acquire() as conn:
+                    await _throttled(conn, row, status, stats)
+                tnow = clock()
+                throttles = [x for x in throttles if tnow - x < THROTTLE_WINDOW_S] + [tnow]
+                if len(throttles) >= THROTTLE_BURST:
+                    stats["pauses"] += 1
+                    throttles = []
+                    if tnow + THROTTLE_PAUSE_S >= deadline:
+                        stop, claim_more = "FinEdge asked us to slow down 5 times in 5 minutes; the next run carries on", False
+                    else:
+                        pause_due = True
+            elif status >= 500:
+                async with store.pool.acquire() as conn:
+                    await _retry_later(conn, row, f"HTTP {status}", stats)
+            else:
+                async with store.pool.acquire() as conn, conn.transaction():
+                    await handle(conn, row, status, body, today, stats)
+            after = (stats["recheck_same"], stats["recheck_changed"], stats["recheck_unanswered"])
+            if after != before:
+                async with store.pool.acquire() as conn:
+                    await _add_recheck_counts(conn, *(a - b for a, b in zip(after, before)))
+
+
 async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = None, clock=time.monotonic, sleep=asyncio.sleep,
-              interval: Optional[float] = None, disk=_disk_pct) -> Dict[str, Any]:
+              interval: Optional[float] = None, disk=_disk_pct, inflight: Optional[int] = None, now_ist=None) -> Dict[str, Any]:
     """One time-boxed run: build or refresh the plan when due, start the weekly re-check when due, then work the queue until the time is up,
     the queue is empty, the disk is 80% full or the key is refused. Writes the summary to flows_meta (finedge-capture:last). The export is its own
     job (export-finedge-capture), so a long export never eats this run's time box."""
     from .flows import get_meta, set_meta
     install_redaction(client.settings.finedge_api_key or "")
+    now_ist = now_ist or (lambda: datetime.now(IST))
     started, deadline = clock(), clock() + max_minutes * 60
     today = today or datetime.now(IST).date()
     stats = {"calls": 0, "ok": 0, "empty": 0, "failed": 0, "split": 0, "derived": 0, "throttled": 0, "retry_later": 0, "recheck_same": 0,
@@ -705,61 +831,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                     await give_up_killed(conn)
                 async with store.pool.acquire() as conn:
                     recheck = await start_recheck(conn, datetime.now(timezone.utc))
-                throttles: List[float] = []
-                last_disk = -1e9
-                while clock() < deadline:
-                    if clock() - last_disk >= 60:
-                        pct, last_disk = disk(), clock()
-                        if pct is not None and pct >= DISK_STOP_PCT:
-                            stop = f"disk {pct}% full (stops at {DISK_STOP_PCT:.0f}%)"
-                            break
-                    async with store.pool.acquire() as conn:
-                        row = await _claim(conn)
-                    if row is None:
-                        stop = "queue empty"
-                        break
-                    gap = interval if interval is not None else (INTERVAL_MARKET_S if market_hours() else INTERVAL_S)
-                    t0 = clock()
-                    stats["calls"] += 1
-                    before = (stats["recheck_same"], stats["recheck_changed"], stats["recheck_unanswered"])
-                    try:
-                        status, body = await client.get_raw(row["path"], row["params"], timeout=60)
-                    except FinEdgeError as exc:
-                        async with store.pool.acquire() as conn:
-                            await _retry_later(conn, row, f"network: {redact(exc)}", stats)
-                        status, body = None, b""
-                    if status in (401, 403):
-                        async with store.pool.acquire() as conn:
-                            await _undo_claim(conn, row, timedelta(0))
-                        raise KeyRefused(status)
-                    if status in (429, 503):
-                        stats["throttled"] += 1
-                        async with store.pool.acquire() as conn:
-                            await _throttled(conn, row, status, stats)
-                        now = clock()
-                        throttles = [t for t in throttles if now - t < THROTTLE_WINDOW_S] + [now]
-                        if len(throttles) >= THROTTLE_BURST:
-                            stats["pauses"] += 1
-                            throttles = []
-                            if clock() + THROTTLE_PAUSE_S >= deadline:
-                                stop = "FinEdge asked us to slow down 5 times in 5 minutes; the next run carries on"
-                                break
-                            await sleep(THROTTLE_PAUSE_S)
-                    elif status is not None and status >= 500:
-                        async with store.pool.acquire() as conn:
-                            await _retry_later(conn, row, f"HTTP {status}", stats)
-                    elif status is not None:
-                        async with store.pool.acquire() as conn, conn.transaction():
-                            await handle(conn, row, status, body, today, stats)
-                    after = (stats["recheck_same"], stats["recheck_changed"], stats["recheck_unanswered"])
-                    if after != before:
-                        async with store.pool.acquire() as conn:
-                            await _add_recheck_counts(conn, *(a - b for a, b in zip(after, before)))
-                    wait = gap - (clock() - t0)                  # the same gap after every answer, a throttle included
-                    if wait > 0:
-                        await sleep(wait)
-                else:
-                    stop = "time is up; the next run carries on"
+                stop = await _work(store, client, today, stats, deadline, clock, sleep, interval, disk, inflight or MAX_INFLIGHT, now_ist)
             except PlanUnavailable as exc:
                 stop = f"the company list could not be read, so no plan yet: {exc}"
             except KeyRefused as exc:

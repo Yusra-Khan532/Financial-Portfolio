@@ -1155,6 +1155,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_ip.add_argument("--max-minutes", type=float, default=10.0, help="start no new file after this many minutes")
     p_fc = sub.add_parser("capture-finedge", help="the raw copy of every FinEdge answer (finedge_capture.py): work the plan for a time box, larger companies first")
     p_fc.add_argument("--max-minutes", type=float, default=25.0, help="start no new request after this many minutes")
+    p_fc.add_argument("--night-max-minutes", type=float, default=None, help="the time box instead, when the run starts 00:00-07:00 IST")
     p_fx = sub.add_parser("export-finedge-capture", help="write the FinEdge capture as one gzipped NDJSON file per tier plus a manifest")
     p_fx.add_argument("--out", default=None, help="folder to write into (default: FINEDGE_CAPTURE_EXPORT_DIR, /data/exports/finedge_capture)")
     p_fx.add_argument("--max-minutes", type=float, default=None, help="stop after the tier being written at this many minutes; the next run carries on")
@@ -1951,7 +1952,9 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 from .finedge_capture import one_line, run as capture_run
                 from .jobs.reasons import PARTIAL_EXIT
                 from .mf import record_run
-                res = await capture_run(store, client, max_minutes=args.max_minutes)
+                from .finedge_capture import run_minutes
+                minutes = run_minutes(day=args.max_minutes, night=args.night_max_minutes) if args.night_max_minutes else args.max_minutes
+                res = await capture_run(store, client, max_minutes=minutes)
                 line = one_line(res)
                 refused, disk_full = bool((res.get("run") or {}).get("key_refused")), str(res.get("stop") or "").startswith("disk")
                 await record_run(store, args.cmd, {"status": "partial" if refused or disk_full else "ok", "summary": line})
