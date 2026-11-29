@@ -217,6 +217,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "global-companies": "deadline: no new company after --max-minutes 10 (limit 15); one SEC call at a time with a 0.2 s pause (at most five a second, the SEC allows ten), about 17 calls a company (measured: 39 companies, 663 calls, 197 s); the companies read longest ago go first, so a stopped run continues next time",
     "global-trade": "fixed: about 6 UN Comtrade calls on a normal day (new months and the latest two again), 4 s apart; the first load about 32 calls, 3 minutes",
     "global-flow": "fixed: one Nasdaq screener call (every US-listed share); skips itself in a few milliseconds outside the US session",
+    "global-tone": "deadline: no new GDELT call after --max-minutes 12 (limit 16); one call at a time, 7 s apart (GDELT asks for at most one every 5 s), four calls a topic for fourteen topics (56) plus the 3-month history of at most 7 topics (14 more) once a UTC day, so 56 to 70 calls, about 8 to 10 minutes; three refusals in a row stop the run; the topics read longest ago go first, so a stopped run continues next time",
     "market-mood": "fixed: sixteen Google News topics (eight for India and the world, eight US sectors), about 200 new headlines scored by the sentiment model; measured about 45 s",
     "global-cues": "fixed: nine small FRED downloads (one series each); measured about 10 s",
     "lab-flow": "fixed: one Dhan quote call for every F&O stock and its two futures contracts; missing previous-session open interest is filled for at most 90 s a run, the rest next run (limit 4)",
@@ -402,6 +403,11 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             interval_min=5, catchup=False,
             what="Trading Lab Order Flow, Global: the 500 largest US companies (price, change, volume, sector) and the day's path of each, every five "
                  "minutes in the US session (about 20:00 to 02:30 IST); outside it the run skips itself (lab/global_flow.py)"),
+        Job("global-tone", ("refresh-global-tone", "--max-minutes", "12"), priority=31, max_runtime_min=16, weight_mb=60, stall_min=8,
+            interval_min=60, sla=Sla("hours", 4), catchup=True,
+            what="Trading Lab Market mood, Global: world news tone from the GDELT Project (free DOC 2.0 API, English articles) for the world economy, "
+                 "nine market topics and four Indian ones: the hourly tone and article count of the last 7 days, the last day's tone chart and "
+                 "headlines, and once a day the 3-month daily history; paced 7 s a call, stored in Redis (lab/gtone.py)"),
         Job("market-mood", ("refresh-market-mood",), priority=30, max_runtime_min=10, weight_mb=350, stall_min=10,
             interval_min=30, active_hours=(6, 23), sla=Sla("active", 2.0), catchup=False,
             what="Trading Lab Market mood: world headlines from Google News for eight topics that move Indian markets (the Fed, crude, the rupee, "

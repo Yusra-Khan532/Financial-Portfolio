@@ -872,6 +872,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.lab.companies", fromlist=["router"]).router)  # /api/lab/companies: US companies (SEC filings, XBRL)
     app.include_router(__import__("finlit.lab.global_cues", fromlist=["router"]).router)  # /api/lab/global: Trading Lab > Global cues (docs/GLOBAL-MARKETS.md)
     app.include_router(__import__("finlit.lab.mood", fromlist=["router"]).router)  # /api/lab/mood: Trading Lab > Market mood (docs/GLOBAL-MARKETS.md)
+    app.include_router(__import__("finlit.lab.gtone", fromlist=["router"]).router)  # /api/lab/mood/tone: Market mood, Global: world news tone (GDELT)
     app.include_router(__import__("finlit.jobs.status", fromlist=["router"]).router)   # GET /api/jobs/status: public, read-only (every job, every dataset's freshness, the pause)
     app.include_router(__import__("finlit.dbusage", fromlist=["admin"]).admin)   # /api/admin/db-usage: top statements by rows returned
     app.include_router(__import__("finlit.storage", fromlist=["admin"]).admin)   # /api/admin/storage: disk, database by table, backups, growth

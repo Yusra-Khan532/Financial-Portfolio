@@ -1,11 +1,13 @@
 // Trading Lab > Order Flow > Market mood (docs/GLOBAL-MARKETS.md, step 2): the tone of what was published. India: every news item and
 // exchange filing on the site, scored by FinLit's financial-news language model (task #365), by day, by sector, and the most positive and most
 // negative items. World: Google News headlines for eight topics that move Indian markets, scored by the same model (backend lab/mood.py).
+// The Global switch adds the world news tone from GDELT (WorldTone.tsx, backend lab/gtone.py).
 // It describes the tone of the news; it never says where the market will go.
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "../../lib/api";
 import { useTip } from "./FlowTips";
 import { ChartZoom } from "../ChartZoom";
+import { WorldTone } from "./WorldTone";
 
 export type Tally = { pos: number; neg: number; neu: number; total: number; index: number | null };
 export type MoodItem = { id?: number; title: string; kind?: string; company?: string | null; symbol?: string | null; source?: string | null; link?: string | null;
@@ -135,6 +137,7 @@ export function GlobalMarketMood() {
         {m.world && <Topics world={m.world} label="World headlines by topic, last 24 hours" />}
         {m.notes.map((n) => <p key={n} className="muted oflow-note">{n}</p>)}
       </>}
+      <WorldTone />
       <details className="oflow-how"><summary>How it is worked out</summary><p className="muted oflow-method">Google News headlines for eight US sectors (US edition) and eight world topics, read every 30 minutes and kept for 48 hours, each scored from −1 to +1 by FinLit's financial-news language model: +0.1 and above counts as positive, −0.1 and below as negative. The mood index is (positive − negative) ÷ all headlines × 100. This describes the tone of what was published, not where prices will go.</p></details>
     </section>
   );

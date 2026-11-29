@@ -50,7 +50,8 @@ FinLit shows data to its members on a commercial website. A source is usable onl
    ETF or fund holds each company.
 5. **Market mood**: from the sentiment score FinLit already gives every news item and filing: today's share of positive, neutral and negative
    items for the market and each sector, the trend over 30 days, and the most positive and most negative items; plus the world news tone from
-   GDELT. It describes the tone of what was published. It does not say where the market will go (the describe-only rule); a direction call
+   GDELT (**built 27 Nov 2026**: Trading Lab > Order Flow > Global > Market mood > World news tone, `lab/gtone.py`, job `global-tone`; 14 topics'
+   tone against their own 90 days, English articles, docs/TRADING-LAB.md). It describes the tone of what was published. It does not say where the market will go (the describe-only rule); a direction call
    would be a Signals-desk tool, only for members with signals switched on.
 
 ## Needs a decision or a key (not free, or not ours to switch on)

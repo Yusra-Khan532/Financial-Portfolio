@@ -150,3 +150,44 @@ describe-only (calls such as "likely cap", "what's next" or strangle picks stay 
   on tiles, sector heads, KPIs, bars and balance rows. US dollars as the Global pages write them ($182.4 bn, $256 mn, $4.42 tn).
 - **Tests:** `backend/tests/test_lab_global_companies.py` (real SEC answers for JPMorgan and Walmart, a trimmed real load of five companies in
   `tests/fixtures/global/`), `frontend/src/components/lab/usCompanies.test.tsx`, `pages/orderFlowGlobal.test.tsx`.
+
+## Order Flow > Global > Market mood > World news tone (27 Nov 2026; HANDOVER-GLOBAL-MARKETS.md "Upgrades worth doing after")
+
+`/lab/flow?view=mood&m=global`, a section "World news tone" under the Global Market mood (`components/lab/WorldTone.tsx`, inside
+`GlobalMarketMood` in `components/lab/MarketMood.tsx`). It describes how the coverage of each topic was written; it never says what markets do next.
+
+- **Source:** the GDELT Project's free DOC 2.0 API (`https://api.gdeltproject.org/api/v2/doc/doc`, no key; GDELT asks for at most one request
+  every five seconds and answers HTTP 429 with "Please limit requests to one every 5 seconds" beyond that; its search window is the last 3 months).
+  Tone is GDELT's machine score of an article's wording (positive-word share less negative-word share), from -100 to +100, mostly between -10 and +10.
+  English-language articles only (`sourcelang:english`), so the headlines can be read and every figure counts the same articles.
+- **Topics (14, `TOPICS` in `backend/finlit/lab/gtone.py`, each with its GDELT keywords):** world economy; inflation, interest rates and central
+  banks, oil, trade and tariffs, China's economy, US economy, recession, AI and semiconductors, geopolitics and conflict; India's economy, RBI,
+  rupee, Indian markets.
+- **Calls a topic:** every run `timelinetone` + `timelinevolraw` over `7d` (hourly steps), `tonechart` over `24h` (the tone histogram with the
+  most relevant articles of each whole-number tone step) and `artlist` over `24h` (50 most relevant articles, `sort=hybridrel`: title, domain,
+  time seen, country); once a UTC day `timelinetone` + `timelinevolraw` over `3m` (daily steps). 56 calls a run, plus the 3-month history of at
+  most 7 topics (14 calls) on the first two runs of each UTC day: 56 to 70 calls a run.
+- **Figures (worked out on each request by `view()`, nothing estimated):** the last 24 hours' and 7 days' tone = the article-weighted mean of
+  GDELT's hourly tone (the window is the hourly steps that end inside it, shown as from/to UTC); the percentile = where it sits among the topic's
+  own complete daily averages of the last 90 days (days with at least 3 articles; a day read on its own UTC date is partial and left out; at least
+  20 such days, or the comparison is "too few"); the 7-day figure against every 7-day stretch of those days (at least 4 days with articles);
+  article volume = the last 24 hours' count against the median complete day (ratio and percentile); the 90-day daily tone line; the headlines with
+  the tone step the tone chart gives each listed article (an article it does not list shows "—" with the reason). A part that did not load keeps
+  its last good load with its own time, and the card says what is missing.
+- **Job:** `global-tone` (`refresh-global-tone --max-minutes 12`, hourly, limit 16 min; docs/JOBS.md). One call at a time, 7 s apart (GDELT allows
+  one every 5 s); a 429, a dropped connection or a gateway error (502-504) is tried once more after 30 s; three refusals in a row stop the run
+  politely. No new call after its own deadline; the topics read longest ago go first, so a stopped run continues next time (recorded partial).
+  Stored in Redis `lab:gtone` (kept 14 days).
+- **Route:** `GET /api/lab/mood/tone` (`lab_ctx`: 401 signed out, 403 without access; `Cache-Control: no-store`; orjson). It only reads Redis.
+- **Page:** a line counting how many topics read more negative / more positive than usual / within their usual range; a track of every topic's
+  24-hour percentile (0-100, lowest first; in `ChartZoom`); cards per topic grouped World economy / Market topics / India: the 24-hour tone, a
+  sentence ("Articles about oil read more negative than usual: 12th percentile of 88 days"), the 90-day sparkline (in `ChartZoom`, with the
+  median day dashed and a hover card per day), 7-day tone and percentile, the 90-day range, the article count against a usual day, and the
+  headlines (5, then "Show N more", outbound links open in a new tab with `rel="noopener noreferrer"`). Hover cards on the track rows, the card header
+  and figures (every window, count and percentile, the last day's tone histogram), the sparkline and each headline. A method `<details>` says
+  what the tone is and what it is not.
+- **Wording:** percentile 20 or below "read more negative than usual", 80 or above "read more positive than usual", otherwise "within their usual
+  range"; volume 1.5x or more "more articles than on a usual day", 0.67x or less "fewer". Nothing about prices or what comes next.
+- **Not in scope:** Reddit (it needs an official free app the team registers; no scraping), X and LinkedIn (no free route).
+- **Tests:** `backend/tests/test_lab_global_tone.py` (real GDELT answers for oil in `tests/fixtures/global/gdelt_oil.json`, a real store of all
+  topics in `gdelt_stored.json`), `frontend/src/components/lab/worldTone.test.tsx`, `marketMood.test.tsx` (the section in the Global mood).
