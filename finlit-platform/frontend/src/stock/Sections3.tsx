@@ -1,8 +1,6 @@
 import { HScroll } from "../components/HScroll";
 import { scoreView, usePlanModel, usePlanPrism } from "../lib/planScore";
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router";
-import { useQueryClient } from "@tanstack/react-query";
 import { Icon } from "../lib/icons";
 import { Gate, TierChip } from "../components/Gate";
 import { Info } from "../components/Info";
@@ -10,10 +8,10 @@ import { ChartHelp } from "../components/ChartHelp";
 import { Plain } from "../components/Plain";
 import { Spark } from "../charts/Small";
 import { LineChart } from "../charts/LineChart";
-import { MINUS, cr, fmtUnit, nf, num } from "../lib/format";
+import { MINUS, fmtUnit, nf, num } from "../lib/format";
 import { Fragment } from "react";
 import { NotMeaningful, ReadingCell, ReadingFilter, ReadingMobileRow, useRatioReadings } from "./RatioReading";
-import { prefetchStock, type Peers, type Ratios, type Segments, type Summary } from "../lib/api";
+import type { Peers, Ratios, Segments, Summary } from "../lib/api";
 import { metric } from "./derive";
 import { useClassification } from "../lib/taxonomy";
 import { useUI } from "../lib/ui";
@@ -28,8 +26,7 @@ import { LeaderWhatIf } from "./pack/WhereStands";
 import { peerValueCard } from "../lib/standsPack";
 import { useLeadership } from "../lib/leadership";
 import { ChartZoom } from "../components/ChartZoom";
-import { CoLogo } from "../components/CoLogo";
-import { codeText, coTitle } from "../lib/companyLabel";
+import { PeerBoxes } from "./pack/PeerBoxes";
 
 const v = (n: string) => `var(${n})`;
 
@@ -220,74 +217,31 @@ export function RatiosSection({ r, lender = false, sector, industry, labels }: {
 }
 
 /* ================= Peers ================= */
-const HUES = ["#C1B7A1", "#D4B26A", "#E5E2D9", "#E8D29B", "#BAB5A8", "#B8934A", "#AFA48B", "#D7D1C4"];
-const hue = (s: string) => HUES[[...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7) >>> 0 % HUES.length] || HUES[0];
-
 export function PeersSection({ p, self, s }: { p?: Peers; self: string; s: Summary }) {
-  const nav = useNavigate(); const qc = useQueryClient();
   const lead = useLeadership(self).data;
   const cls = useClassification(self).data;
-  const [hv, setHv] = useState<string | null>(null);
   const items = (p?.items || p?.symbols.map((x) => ({ symbol: x, name: null })) || []) as NonNullable<Peers["items"]>;
   const peers = items.filter((i) => i.symbol !== self);
   // task #283: the score is FinLit Prism, for plans that have it; other plans see no score
   const model = usePlanModel();
   const pm = usePlanPrism(useMemo(() => [self, ...items.map((i) => i.symbol)], [self, items]), model);
   const sc = (sym: string) => (model === "prism" ? scoreView(pm[sym]).score : null);
-  const scName = "Prism";
+  const mcap = s.profile.marketCapCr, pe = metric(s, "pe")?.value ?? null, roe = metric(s, "roe")?.value ?? null;
+  const me = useMemo(() => ({ market_cap: mcap ?? null, pe, roe }), [mcap, pe, roe]);
   if (!p || !peers.length) return null;
-  const me = { score: sc(self), mcap: s.profile.marketCapCr, pe: metric(s, "pe")?.value ?? null, roe: metric(s, "roe")?.value ?? null };
-  const hasData = peers.some((i) => sc(i.symbol) != null || i.market_cap != null || i.pe != null);
-  const maxCap = Math.max(me.mcap || 0, ...peers.map((i) => i.market_cap || 0), 1);
-  const rad = (cap: number | null | undefined) => (cap ? 20 + 18 * Math.sqrt(cap / maxCap) : 26);
-  const go = (sym: string) => nav(`/stocks/${sym}`);
-  const hov = hv ? peers.find((i) => i.symbol === hv) : null;
-  const N = peers.length, CX = 190, CY = 190, RR = 128;
+  const N = peers.length, short1 = s.profile.name.split(" ")[0];
   return (
     <section className="block">
       <SectionHead id="peers" no="Peers" icon="layers" tier="basic" sub="Select a company to open its report." />
       {/* developer file 48 (founder, 27 Nov 2026: "in sections 13 and 14, check if we are missing something"): 14's peers tab said where the P/E sits among the
           peers and how the return on equity compares; nothing else on the page did, so it is this section's plain words now (it opened with a general line) */}
-      <Plain>{peerValueCard(s.profile.name.split(" ")[0], { pe: me.pe, roe: me.roe, peers: peers.map((i) => ({ pe: i.pe ?? null, roe: i.roe ?? null })) })?.text ?? "Comparing a company with its closest rivals is the quickest way to tell whether a number is good or just normal for the industry."} {cls?.industry ? `${s.profile.name.split(" ")[0]} is in NSE's ${cls.industry} industry${cls.basic_industry ? ` (basic industry: ${cls.basic_industry})` : ""}; these ${N} are the companies the data provider lists as its peers.` : ""}</Plain>
-      {/* developer file 52 (founder, 27 Nov 2026, 5:22 pm: "in section 13 make tabs, it is getting too long"): two tabs, the closest peers (the map and
-          the list) and the price against them (the 12-month ranking and the group leader what-if); without a ranking, the peers alone, as before */}
+      <Plain>{peerValueCard(s.profile.name.split(" ")[0], { pe: me.pe, roe: me.roe, peers: peers.map((i) => ({ pe: i.pe ?? null, roe: i.roe ?? null })) })?.text ?? "Comparing a company with its closest rivals is the quickest way to tell whether a number is good or just normal for the industry."} {cls?.industry ? `${short1} is in NSE's ${cls.industry} industry${cls.basic_industry ? ` (basic industry: ${cls.basic_industry})` : ""}; these ${N} are the companies the data provider lists as its peers.` : ""}</Plain>
+      {/* developer file 52 (founder, 27 Nov 2026, 5:22 pm: "in section 13 make tabs, it is getting too long"): two tabs, the closest peers and the price
+          against them (the 12-month ranking and the group leader what-if); without a ranking, the peers alone, as before. Developer file 54 (founder, 29 Nov
+          2026: "remove the bubble and see how we can improve the boxes beside it, content wise"): the bubble map is gone; the first tab is the ranks on six
+          measures and one box a company with the same six figures and how each peer differs (stock/pack/PeerBoxes). */}
       {(() => {
-        const closest = (
-      <div className="pr2">
-        <div className="card acc orbit-card">
-          <ChartZoom label="Peer map: companies in the same industry">
-          <svg viewBox="0 0 380 380" role="group" aria-label="Map of companies in the same industry">
-            <defs><radialGradient id="orb" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="var(--gold)" stopOpacity=".22" /><stop offset="1" stopColor="var(--gold)" stopOpacity="0" /></radialGradient>
-              <linearGradient id="orbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--gold-2)" /><stop offset="1" stopColor="var(--gold-deep)" /></linearGradient></defs>
-            <circle cx={CX} cy={CY} r="178" fill="url(#orb)" />
-            <circle cx={CX} cy={CY} r={RR} fill="none" stroke="var(--border-strong)" strokeDasharray="2 7" /><circle cx={CX} cy={CY} r={RR * 0.62} fill="none" stroke="var(--border)" strokeDasharray="2 9" />
-            {peers.map((i, k) => { const a = (k / N) * Math.PI * 2 - Math.PI / 2, x = CX + RR * Math.cos(a), y = CY + RR * Math.sin(a), c = hue(i.symbol), r = rad(i.market_cap), on = hv === i.symbol;
-              return (
-                <g key={i.symbol}>
-                  <line x1={CX} y1={CY} x2={x} y2={y} stroke={c} strokeWidth={on ? 2.4 : 1.2} strokeOpacity={on ? 0.9 : 0.35} strokeDasharray={on ? "" : "4 5"} />
-                  <g className="orb-n" tabIndex={0} role="link" aria-label={`Open ${i.name || i.symbol} (${i.symbol})`} transform={`translate(${x} ${y})`} onMouseEnter={() => { setHv(i.symbol); prefetchStock(qc, i.symbol, 150); }} onMouseLeave={() => setHv(null)} onFocus={() => setHv(i.symbol)} onBlur={() => setHv(null)} onClick={() => go(i.symbol)} onKeyDown={(e) => e.key === "Enter" && go(i.symbol)} style={{ cursor: "pointer" }}>
-                    <circle r={r + 8} fill={c} opacity={on ? 0.28 : 0.12} /><circle r={r} fill={`color-mix(in srgb, ${c} 30%, var(--s1))`} stroke={c} strokeWidth={on ? 3 : 2} />
-                    <text textAnchor="middle" dy=".35em" fontSize={11} fontWeight="700" fontFamily="Inter Variable, Inter, monospace" fill="var(--text)">{i.symbol.length > (r > 28 ? 7 : 5) ? i.symbol.slice(0, r > 28 ? 6 : 4) + "…" : i.symbol}</text>
-                  </g>
-                </g>
-              ); })}
-            <g transform={`translate(${CX} ${CY})`}><circle r="58" fill="var(--gold)" opacity=".16" /><circle r="46" fill="url(#orbg)" /><text textAnchor="middle" dy="-.15em" fontSize="12" fontWeight="700" fill="#2a1c00" fontFamily="Inter Variable, Inter, monospace">{self}</text><text textAnchor="middle" dy="1.5em" fontSize="11" fill="#2a1c00" opacity=".75">THIS COMPANY</text></g>
-          </svg>
-          <p className="orb-cap">{hov ? <><b>{hov.name || hov.symbol}</b> · click to open its report</> : hasData ? "Bubble size shows market value. Hover or click a company." : "Hover or click a company to open its report."}</p>
-          </ChartZoom>
-        </div>
-        <div className="pr-list">
-          <div className="pr-row me"><CoLogo symbol={s.profile.symbol} name={s.profile.name} size={32} /><span className="pr-nm"><b>{s.profile.name}</b><span className="tk">{codeText(self)} · this company</span></span>
-            {model && <span className="pr-st"><span>{scName}</span><b>{me.score ?? "—"}</b></span>}<span className="pr-st"><span>P/E</span><b>{me.pe != null ? nf(me.pe, 1) + "×" : "—"}</b></span><span className="pr-st"><span>ROE</span><b>{me.roe != null ? nf(me.roe, 1) + "%" : "—"}</b></span><span className="pr-st"><span>Cap</span><b>{me.mcap ? "₹" + cr(me.mcap) : "—"}</b></span></div>
-          {peers.map((i) => { const c = hue(i.symbol); return (
-            <a key={i.symbol} className={"pr-row" + (hv === i.symbol ? " hot" : "")} href={`/stocks/${i.symbol}`} style={{ "--pc": c } as React.CSSProperties} onMouseEnter={() => { setHv(i.symbol); prefetchStock(qc, i.symbol, 150); }} onMouseLeave={() => setHv(null)} onClick={(e) => { e.preventDefault(); go(i.symbol); }}>
-              <CoLogo symbol={i.symbol} name={i.name} size={32} />
-              <span className="pr-nm"><b title={coTitle(i)}>{i.name || i.symbol}</b><span className="tk">{codeText(i.symbol)}</span></span>
-              {hasData ? <>{model && <span className="pr-st"><span>{scName}</span><b>{sc(i.symbol) ?? "—"}</b></span>}<span className="pr-st"><span>P/E</span><b>{i.pe != null ? nf(i.pe, 1) + "×" : "—"}</b></span><span className="pr-st"><span>ROE</span><b>{i.roe != null ? nf(i.roe, 1) + "%" : "—"}</b></span><span className="pr-st"><span>Cap</span><b>{i.market_cap ? "₹" + cr(i.market_cap) : "—"}</b></span></> : <span className="pr-go">Open report <Icon name="arrow" /></span>}
-            </a>); })}
-        </div>
-      </div>
-        );
+        const closest = <PeerBoxes self={self} selfName={s.profile.name} short={short1} me={me} peers={peers} score={model === "prism" ? sc : null} />;
         if (!lead?.available) return closest;
         const whatIf = (() => { const top = lead.peers.find((p) => p.rank === 1); return top && top.symbol !== self
         ? <div className="sp ws-wi13"><LeaderWhatIf symbol={self} name={s.profile.name.replace(/\s+(industries|limited|ltd\.?|corporation|corp\.?|company)\b.*$/i, "").trim() || s.profile.name} leader={top.symbol} leaderName={top.name ?? top.symbol} leaderCap={top.marketCap} myCap={lead.peers.find((p) => p.symbol === self)?.marketCap ?? null} /></div> : null; })();

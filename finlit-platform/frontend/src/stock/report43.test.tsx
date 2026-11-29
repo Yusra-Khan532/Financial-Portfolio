@@ -57,7 +57,8 @@ describe("3 · Where it stands: each tab's notes as a ●●● pill, as on the 
     expect(ws).toContain('<Know scope="ws-industry"');   // developer file 47: the peers and risk tabs are gone, so their pills went with them
     expect(ws).toContain('import { KnowButton } from "../../portfolio/pack/Round388";');
     expect(ws).toContain('<div className="ws-know"><KnowButton items={items} scope={scope} inline /></div>');
-    expect(ws.match(/<Cards items=/g)).toHaveLength(2);                          // "May change box next week", "Not a like-for-like swap"
+    // "May change box next week" (developer file 54: in stock/pack/IndustryNow, the tab's two halves) and "Not a like-for-like swap"
+    expect((ws + read("stock/pack/IndustryNow.tsx")).match(/<Cards items=/g)).toHaveLength(2);
     expect(read("stock/pack/stands.css")).toContain(".ws-know { display: flex; justify-content: flex-end; margin: 0 0 10px; }");
   });
 });

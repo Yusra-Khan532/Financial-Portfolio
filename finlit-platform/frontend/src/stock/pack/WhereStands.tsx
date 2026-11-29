@@ -10,8 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import { LockedBlock } from "../../components/sectors/Parts";
 import { BoxChip, Cards, StateChip, Tip } from "../../components/sectors/pack/Common";
-import { STATE_HELP, WORD, keyOf, short } from "../../lib/pulsePack";
-import { BOX_HELP } from "../../lib/rotationPack";
+import { WORD, keyOf, short } from "../../lib/pulsePack";
 import { failureText, useSectorPage, useStockSector, type IndustryPage, type RankedStock } from "../../lib/sectors";
 import { useRotationCard } from "../../lib/rotation";
 import { useLeadershipHistory } from "../../lib/leadership";
@@ -20,7 +19,7 @@ import { trendAlignment } from "../../lib/prismTechnical";
 import { sectionNo } from "../../lib/sectionNav";
 import { revealAndScroll } from "../../components/PhoneFold";
 import { usePlanModel, usePlanPrism } from "../../lib/planScore";
-import { headline, industryCards, ordinal, rotationLine } from "../../lib/standsPack";
+import { headline, industryCards, ordinal } from "../../lib/standsPack";
 import "../../styles/sectors-pack.css";
 import "../../styles/industry-pack.css";
 import { median, shortList, stripDots } from "../../lib/standsList";
@@ -32,6 +31,7 @@ import type { Card } from "../../lib/pulsePack";
 import { SectionHead } from "../Sections";
 import { coTitle, shortLabel } from "../../lib/companyLabel";
 import { IndustryNumbers, sizeReading, useIndustryNumbers } from "./IndustryNumbers";
+import { PulseView, RotationView } from "./IndustryNow";
 import { TabGroup } from "../../components/TabGroup";
 
 const sp = (x: number | null | undefined, dp = 1, unit = "%") => (x == null ? "–" : `${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(dp)}${unit}`);
@@ -94,40 +94,12 @@ function Know({ items, scope }: { items: Card[]; scope: string }) {
 // ------------------------------------------------------------------------------------------------ the four tabs (developer file 52)
 type Sec = NonNullable<ReturnType<typeof useStockSector>["data"]>;
 function IndustryTabs({ name, symbol, sec, locked, page, rot }: { name: string; symbol: string; sec: Sec; locked: boolean; page: IndustryPage | null; rot: ReturnType<typeof useRotationCard>["data"] }) {
-  const g = sec.group!, k = keyOf(g), ind = short(g.name);
-  const f = page ?? g;   // the industry page is open to every plan and carries the breadth figures; the stock's own sector answer leaves them out below Gold
-  const hist = page?.history, ser = hist ? hist.above_20.slice(-126) : [];
-  const W = 420, H = 60, xs = ser.map((_, i) => 4 + (i / Math.max(1, ser.length - 1)) * (W - 8)), y = (v: number) => H - 4 - (v / 100) * (H - 8);
-  const d = ser.map((v, i) => (v == null ? "" : `${i && ser[i - 1] != null ? "L" : "M"}${xs[i].toFixed(1)},${y(v).toFixed(1)}`)).join("");
+  const g = sec.group!, ind = short(g.name);
   const stocks = (page?.stocks ?? null) as RankedStock[] | null, max = stocks ? Math.max(1, ...stocks.map((x) => Math.abs(x.return_6m_pct ?? 0))) : 1;
-  const row = (lab: string, help: string, v: string) => <div className="ws-row"><span>{lab}<Tip text={help} label={`About “${lab}”`} /></span><b>{v}</b></div>;
-  const now = (
-    <div className="sp-sec ws-box ws-wide" id="ws-now">
-      <p className="ws-cap">Sector Pulse · the last few days</p>
-      <p className="ws-chiprow"><StateChip k={k} /><Tip text={STATE_HELP[k]} label="About the industry's state" /></p>
-      {page?.summary && <p className="ws-txt">{page.summary}</p>}
-      {d && <><svg viewBox={`0 0 ${W} ${H}`} className="ws-spark" role="img" aria-label={`Stocks above their medium trend over 6 months, now ${Math.round(ser[ser.length - 1] ?? 0)} of 100`}><line x1="4" x2={W - 4} y1={y(50)} y2={y(50)} className="ws-mid" /><path d={`${d}L${W - 4},${H}L4,${H}Z`} className="ws-area" /><path d={d} className="ws-line" fill="none" /></svg>
-        <small className="ws-small">Stocks above their medium trend, out of 100, last 6 months · dashed line = 50</small></>}
-      {row("Stocks above their short trend", "Short trend. How many of the industry's stocks are above their average price of the last few weeks. It reacts first, so it moves a lot.", f.breadth?.above_9 == null ? "–" : `${Math.round(f.breadth.above_9)} of 100`)}
-      {row("Industry below its 1-year high", "Below its 1-year high. How far the industry (all its stocks averaged equally) is from its highest point of the past year. 0% means it is at the top.", f.index_vs_52w_high == null ? "–" : `${Math.abs(f.index_vs_52w_high).toFixed(1)}%`)}
-      {row("Stocks that held up at the last low", "Held up at the low. When the industry last made a low, how many of its stocks did NOT make a new low with it. A low number means the fall hit almost everyone, which is what a crash looks like.", f.held_up == null ? (f.higher_low_note ? "–" : "No recent low") : `${Math.round(f.held_up)} of 100`)}
-      {row("Stocks counted", "Stocks counted. Only actively traded, established stocks are counted, so a few rarely traded names cannot swing the reading.", f.stocks_counted == null ? "–" : `${f.stocks_counted} of ${f.stocks_listed}`)}
-      <Link className="sp-link" to={`/sectors/${g.slug}`}>Open the {ind} page →</Link>
-    </div>);
-  const vs = (
-    <div className="sp-sec ws-box ws-wide" id="ws-rot">
-      <p className="ws-cap">Sector Rotation · the last few months</p>
-      {rot && rot.corner && rot.corner !== "middle" ? <>
-        <p className="ws-chiprow"><BoxChip corner={rot.corner} /><Tip text={BOX_HELP[rot.corner]} label={`About “${rot.corner_name}”`} /></p>
-        <p className="ws-txt">{rotationLine(ind, rot)}</p>
-        {row("Rank", `Rank. The industry's place among the ${rot.ranked ?? "ranked"} ranked industries this week, by how it has done against the average industry. 1 is the strongest.`, rot.rank == null ? "Not ranked yet" : `${rot.rank} of ${rot.ranked}${rot.rank_change_1w ? ` ${rot.rank_change_1w > 0 ? "▲" : "▼"}${Math.abs(rot.rank_change_1w)}` : ""}`)}
-        {row("6 months, against the average industry", "6 months. How many percentage points better (+) or worse (−) the industry did than the average industry over the last six months.", sp(rot.strength_pts, 1, " pts"))}
-        {row("Last month, against the average", "1 month. How many percentage points better (+) or worse (−) the industry's stocks did than the average industry over the last month.", sp(rot.change_pts, 1, " pts"))}
-        {row("Weeks in this box", "Weeks in this box. How long the industry has stayed in its current box. Long stays show a steady trend.", String(rot.weeks_in_corner))}
-        {rot.this_week_reading_name && rot.this_week_reading_name !== rot.corner_name && <Cards items={[{ kind: "watch", title: "May change box next week", text: `This week's reading is ${rot.this_week_reading_name}. The box changes only if the next weekly reading agrees.` }]} />}
-        <Link className="sp-link" to="/sectors/rotation">Open Sector Rotation →</Link>
-      </> : <p className="sp-note">{rot?.note ?? "No rotation reading for this industry yet: it has too few counted stocks, or this week's files are not in."}</p>}
-    </div>);
+  // developer file 54 (founder, 29 Nov 2026: "the Sector Pulse and Rotation are leaving a lot of black/white space and don't feel impressive"): each of the
+  // first two tabs is two halves now, the reading and, beside it, its picture (stock/pack/IndustryNow)
+  const now = <PulseView g={g} page={page} ind={ind} />;
+  const vs = <RotationView rot={rot} ind={ind} />;
   const inside = (
     <div id="ws-in">
       {locked ? <LockedBlock plan="gold" title="Where the stock ranks inside its industry is part of the Gold plan">Open to everyone: the industry's state, its place against other industries and the industry in numbers. Gold adds this stock's 6-month rank among its industry's counted stocks.</LockedBlock>
