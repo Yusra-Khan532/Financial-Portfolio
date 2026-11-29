@@ -16,7 +16,7 @@ FinLit shows data to its members on a commercial website. A source is usable onl
 |---|---|---|---|---|
 | Global markets during Indian hours | Indian-listed international ETFs on Dhan (MON100 Nasdaq 100, MAFANG NYSE FANG+, MASPTOP50 S&P 500 Top 50, HNGSNGBEES Hang Seng, MAHKTECH Hang Seng Tech, MONQ50) | yes (Dhan, already used) | yes: NSE data we already show | **Use** (labelled as the ETF's price, never as the index) |
 | US interest rates | US Treasury daily yield curve (home.treasury.gov XML, no key) | yes | yes: US government work, public domain | **Use** |
-| Dollar index, Fed funds, Brent and WTI crude | FRED's public CSV download (no key; the macro page already reads Brent this way) | yes | yes for series without a copyright note (Fed and EIA series are public domain); FRED's terms: copyrighted series need the owner's permission | **Use** public-domain series only; each series' notes checked for "Copyright" |
+| Dollar index, Fed funds, Brent and WTI crude | Since 28 Nov 2026 each publisher's own free file (Federal Reserve Board H.10, New York Fed EFFR, EIA spot prices; US Treasury for the yields), FRED's public CSV only as the fallback (docs/TRADING-LAB.md, "Global cues") | yes | yes for series without a copyright note (Fed and EIA series are public domain); FRED's terms: copyrighted series need the owner's permission | **Use** public-domain series only; each series' notes checked for "Copyright" |
 | Currencies | ECB euro reference rates (no key); RBI/FBIL USD/INR (already stored) | yes | yes, with the source named | **Use** |
 | Emerging and world economies | World Bank API (no key): GDP growth, inflation, current account, trade share | yes | yes: CC BY 4.0 | **Use** |
 | India's trade by country and product | Ministry of Commerce TradeStat (DGCI&S) | yes | Government of India data; source named | **Use** (monthly) |
@@ -51,7 +51,7 @@ FinLit shows data to its members on a commercial website. A source is usable onl
 
 ## Needs a decision or a key (not free, or not ours to switch on)
 
-- **No key is needed for Global cues**: FRED's public CSV download needs none (checked live: the macro page's Brent is current). Later, for world
+- **No key is needed for Global cues**: the Treasury, New York Fed, Federal Reserve Board and EIA files and FRED's public CSV (the fallback) need none. Later, for world
   trade, `WTO_API_KEY` (free) goes in /opt/finlit/.env.aws, never in chat or the repo.
 - **Paid, founder's choice:** (a) global index levels and US share prices with display rights (a commercial plan from a data vendor);
   (b) GIFT Nifty from NSE's delayed-data product; (c) X posts at pay-per-use rates. None is built until the founder chooses.

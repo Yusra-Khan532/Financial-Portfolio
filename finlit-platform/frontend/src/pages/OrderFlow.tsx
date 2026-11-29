@@ -654,7 +654,7 @@ function Depth({ d }: { d: Ready }) {
 
 function Flow({ view }: { view: string }) {
   if (view === "options") return <TipLayer><OptionPulse /></TipLayer>;   // its own data (the option chain), not the Order Flow snapshot
-  if (view === "global") return <TipLayer><GlobalCues /></TipLayer>;      // its own data (FRED series and the international ETFs on NSE)
+  if (view === "global") return <TipLayer><GlobalCues /></TipLayer>;      // its own data (the daily US series from their publishers and the international ETFs on NSE)
   if (view === "zones") return <TipLayer><StockZones /></TipLayer>;       // its own data (5-minute candles of one stock)
   if (view === "backtest") return <TipLayer><StrategyBacktest /></TipLayer>;   // its own data (one stock's stored daily prices)
   if (view === "scanner") return <TipLayer><SetupScanner /></TipLayer>;        // its own data (the evening scan of every NSE stock's latest daily bar)

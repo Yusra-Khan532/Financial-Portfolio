@@ -384,6 +384,39 @@ Inside Option Pulse, for the five indices (NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFT
   is shown) and today (against the previous close), the largest additions and closures each side, and the strike-by-time heat map of the change
   between consecutive snapshots. Every figure is a plain difference of stored OI; nothing is estimated and nothing tells anyone what to do.
 
+## Global cues (`/lab/flow?view=global`; `backend/finlit/lab/global_cues.py`)
+
+What moved outside India that Indian markets react to (plan and step list in docs/GLOBAL-MARKETS.md). Live parts are read when the page asks:
+the international ETFs on NSE and India VIX (one shared Dhan quote call, kept a minute) and world indices, US futures, the US VIX and metals
+(Yahoo's chart endpoint, kept five minutes). USD/INR is the FBIL rate the macro job stores. The daily series below are loaded by the job.
+
+**Daily series: each from its official publisher (since 28 Nov 2026).** All free and key-less; checked from a cloud machine on 28 Nov 2026.
+
+| Series (stored as) | Publisher and file | Terms |
+|---|---|---|
+| US 10-year and 2-year yields (`glob.dgs10`, `glob.dgs2`) | US Treasury, daily par yield curve CSV, one file a year (`home.treasury.gov/.../daily-treasury-rates.csv/<year>/all?type=daily_treasury_yield_curve`) | US government work, public domain |
+| Effective Fed funds rate (`glob.dff`) | New York Fed markets API (`markets.newyorkfed.org/api/rates/unsecured/effr/search.json`), one rate a business day | NY Fed Terms of Use: use, copy and share allowed; its reference-rate notice must be shown with the data (the tile's hover card and the "How it is worked out" text carry it) |
+| Broad dollar index, EUR, JPY, CNY (`glob.dtwexbgs`, `glob.dexuseu`, `glob.dexjpus`, `glob.dexchus`) | Federal Reserve Board H.10, Data Download Program preformatted packages "Daily Indexes" and "Daily rates" (CSV); weekly release, Mondays | Board website: public domain unless noted, cite the Board |
+| WTI and Brent spot (`glob.dcoilwtico`, `glob.dcoilbrenteu`) | U.S. EIA daily history pages (`eia.gov/dnav/pet/hist/RWTCd.htm`, `RBRTEd.htm`; the XLS needs a library the site does not have, the HTML table parses cleanly) | public domain; EIA asks for the publication date in the credit, so the source reads "U.S. EIA, release of 25 Nov 2026" |
+
+- **FRED is only the fallback**, per series, when the publisher did not give it. The stored keys stay `glob.<FRED id>` so the history and the page
+  carry on whichever source answered. Each tile names the source of its latest download (stored in `macro_meta` "glob.sources"); a series
+  stored before this change and not refreshed since is named as FRED's copy ("Federal Reserve (H.10) via FRED").
+- **Why (28 Nov 2026):** the owner's notices showed "FinLit job failing: global-cues". FRED stopped answering (from a cloud machine: HTTP/2
+  reset, then no answer within 30 s even for its home page) while the Treasury and the New York Fed answered in about 0.6 s. The old job asked
+  FRED nine times with a 60 s time-out each (about 9 minutes), past its 5-minute limit, so it was killed every run and the page kept older numbers.
+- **Time limits:** each request has 15 s (connect to last byte); a publisher that does not answer is not asked again that run (its other series
+  are reported "not asked"); the run stops asking after `--max-minutes 2` (limit 5) and saves what came. Publishers are asked at the same time,
+  then FRED for what is missing. Measured from a cloud machine on 28 Nov 2026: about 1 s, about 13 s when the Board was still building its file.
+- **The Board's file:** a date range it has not been asked for lately comes back as an empty page for a few seconds while it is built; the job
+  asks again every 3 s, up to 8 times. The dates must keep their slashes (an encoded `%2F` gives an empty file). The Board says it removes the
+  preformatted packages on 31 Mar 2027 (Data Download Program page, 12 Nov 2026 notice); from then the H.10 series come from FRED until a new
+  Board file is wired in.
+- **Result** (`/api/mf/status`, `run:refresh-global-cues`): `series` (points saved), `from` (source by series), `latest` (newest day by series),
+  `failed` (series: plain reason, e.g. "Euro: Federal Reserve Board (H.10): answered HTTP 500; FRED: no answer within 15 s"), `partial`,
+  `seconds`. Some series saved is `ok` with the rest listed; none saved is `failed`. Nothing is filled in or guessed.
+- Tests: `backend/tests/test_lab_global.py` (each parser on a saved real answer, a publisher that hangs, the run's own deadline, a partial
+  answer, FRED only for what is missing, the Board's empty first answer, the stored keys, the route's source names and the NY Fed notice).
 ## F&O Academy (built 27 Nov 2026; MarketPulse ideas, item 6)
 
 `/learn/fno-academy` (Learn menu > F&O Academy; `pages/FnoAcademy.tsx`, content in `frontend/src/content/academy/`, styles `styles/academy.css`).

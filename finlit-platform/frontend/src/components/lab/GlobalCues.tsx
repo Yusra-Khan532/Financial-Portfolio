@@ -11,6 +11,8 @@ export type Cue = {
   key: string; label: string; unit: string; group: string; what: string; source: string; sourceUrl: string; value: number; prev: number | null;
   change: number | null; changePct: number | null; date?: string; prevDate?: string | null; asOf?: string | null; live?: boolean; symbol?: string;
   yearLow?: number; yearHigh?: number; dayLow?: number | null; dayHigh?: number | null; spark?: [string, number][];
+  /** A notice the publisher asks to be shown with its data (the New York Fed's for the EFFR). */
+  notice?: string;
 };
 export type GlobalCuesAnswer = { groups: { key: string; name: string; items: Cue[] }[]; asOf: string; notes: string[] };
 
@@ -50,6 +52,7 @@ function CuePop({ c }: { c: Cue }) {
         {c.dayHigh != null && <div><dt>Day high</dt><dd>{valueText(c, c.dayHigh)}</dd></div>}
       </dl>
       <p className="muted gcue-pop-note">{c.what} Source: {c.source}.</p>
+      {c.notice && <p className="muted gcue-pop-note">{c.notice}</p>}
     </>
   );
 }
@@ -112,7 +115,7 @@ export function GlobalCues() {
         </section>
       ))}
       {a && a.notes.map((n) => <p key={n} className="muted oflow-note">{n}</p>)}
-      <details className="oflow-how"><summary>How it is worked out</summary><p className="muted oflow-method">World indices, US futures, the US VIX, metals and natural gas are from Yahoo Finance, compared with the previous session's close; futures trade almost round the clock, so they show how the US is set to open. The international ETFs are funds listed on NSE that hold foreign shares; their prices are in rupees, live in Indian market hours, so they move with their markets and with the rupee and can trade above or below the value of what they hold. US yields and the Fed funds rate (Federal Reserve H.15), the dollar index and the euro, yen and yuan (Federal Reserve H.10), and WTI and Brent crude (U.S. EIA) are daily values from FRED; the latest is usually the last US business day. A rate's change is in percentage points. USD/INR is the FBIL reference rate. These describe what moved; they are not a forecast.</p></details>
+      <details className="oflow-how"><summary>How it is worked out</summary><p className="muted oflow-method">World indices, US futures, the US VIX, metals and natural gas are from Yahoo Finance, compared with the previous session's close; futures trade almost round the clock, so they show how the US is set to open. The international ETFs are funds listed on NSE that hold foreign shares; their prices are in rupees, live in Indian market hours, so they move with their markets and with the rupee and can trade above or below the value of what they hold. The daily values come from each publisher's own file: US 2-year and 10-year yields from the US Treasury's daily par yield curve, the Fed funds rate from the New York Fed (the EFFR), the dollar index and the euro, yen and yuan from the Federal Reserve Board's H.10, and WTI and Brent crude from the U.S. EIA; FRED's copy of the same series is used only when a publisher does not answer, and each tile names where its latest value came from. The latest is usually the last US business day; the H.10 comes out weekly, on Mondays. The EFFR is subject to the Terms of Use posted at newyorkfed.org; the New York Fed is not responsible for publication of the EFFR by FinLit, does not sanction or endorse any particular republication, and has no liability for your use. A rate's change is in percentage points. USD/INR is the FBIL reference rate. These describe what moved; they are not a forecast.</p></details>
     </section>
   );
 }
