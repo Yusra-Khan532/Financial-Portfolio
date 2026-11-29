@@ -117,8 +117,8 @@ export function PulseTable({ b, h, mine }: { b: Board; h: SectorHistory | undefi
             <tr>{FT_COLS.map((c) => { const only = c.only, tipOf = cols === "key" && (c.key === "medium" || c.key === "below") ? (c.key === "medium" ? "trend" : "fall") : null;
               const label = FT_HEAD[c.key](cols), sorts = c.key !== "spark" && c.key !== "alert";
               return <th key={c.key} scope="col" className={[c.r ? "r" : "", only === "all" ? "sx-cx" : "", c.key === "alert" ? "sx-alh" : "", sorts ? "sx-sorth" : ""].filter(Boolean).join(" ") || undefined} aria-sort={sorts ? ariaSort(c.key) : undefined}>
-                {sorts ? <button type="button" aria-label={`Sort by ${label}`} onClick={() => press(c.key)}>{label}<span className="sx-arr" aria-hidden="true">{sort?.col !== c.key ? "↕" : ariaSort(c.key) === "ascending" ? "▲" : "▼"}</span></button> : label}
-                {tipOf ? <Tip text={CAP[tipOf].tip()} label={`About “${label}”`} /> : c.tip && <Tip text={c.tip()} label={`About “${label}”`} />}</th>; })}</tr>
+                <span className="sx-thw">{sorts ? <button type="button" aria-label={`Sort by ${label}`} onClick={() => press(c.key)}>{label}<span className="sx-arr" aria-hidden="true">{sort?.col !== c.key ? "↕" : ariaSort(c.key) === "ascending" ? "▲" : "▼"}</span></button> : label}
+                {tipOf ? <Tip text={CAP[tipOf].tip()} label={`About “${label}”`} /> : c.tip && <Tip text={c.tip()} label={`About “${label}”`} />}</span></th>; })}</tr>
           </thead>
           <tbody>
             {(sort ? [{ key: "sorted" as const, rows: sorted }] : groups).map((g) => <Fragment key={g.key}>

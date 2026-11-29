@@ -96,12 +96,12 @@ export function readTogether(side: Side, groups: ResultsGroup[]): { text: string
 const keyN = (s: string) => s.toLowerCase().replace(/ and /g, " & ").replace(/[^a-z0-9&]/g, "");
 /** The results groups behind one Sector Pulse row: in the Industries view the one matching group; in the Sectors view each of its industries with its own group,
  *  largest first, and the group of its smaller industries read together under the sector's own name ("Other <sector>"). */
-export function resultsFor(r: GroupRow, all: ResultsGroup[], sectorsView: boolean): { shown: { g: ResultsGroup; label: string }[]; more: number } {
-  if (!sectorsView) { const g = all.find((x) => keyN(x.name) === keyN(r.name)); return { shown: g ? [{ g, label: short(g.name) }] : [], more: 0 }; }
+export function resultsFor(r: GroupRow, all: ResultsGroup[], sectorsView: boolean): { shown: { g: ResultsGroup; label: string }[]; more: number; every: { g: ResultsGroup; label: string }[] } {
+  if (!sectorsView) { const g = all.find((x) => keyN(x.name) === keyN(r.name)); const one = g ? [{ g, label: short(g.name) }] : []; return { shown: one, more: 0, every: one }; }
   const inds = r.industries ?? [], own = all.filter((x) => inds.some((i) => keyN(i) === keyN(x.name)) && keyN(x.name) !== keyN(r.name)).sort((a, b) => b.companies - a.companies);
   const rest = all.find((x) => keyN(x.name) === keyN(r.name)), smaller = inds.filter((i) => !own.some((g) => keyN(g.name) === keyN(i))).length;
   const list = [...own.map((g) => ({ g, label: short(g.name) })), ...(rest ? [{ g: rest, label: `Other ${short(r.name)} (${smaller} smaller ${smaller === 1 ? "industry" : "industries"} together)` }] : [])];
-  return { shown: list.slice(0, 3), more: Math.max(0, list.length - 3) };
+  return { shown: list.slice(0, 3), more: Math.max(0, list.length - 3), every: list };
 }
 type PvFilter = "all" | "mine" | "weak-ahead" | "both-ahead" | "both-behind" | "strong-behind";
 export function PriceVsResults({ b, mine }: { b: Board; mine: Set<string> }) {
@@ -112,7 +112,7 @@ export function PriceVsResults({ b, mine }: { b: Board; mine: Set<string> }) {
     const res = q.data?.industries ?? [];
     return [...b.rows].sort((a, c) => Number(mine.has(c.slug)) - Number(mine.has(a.slug))).map((r) => {
       const g = resultsFor(r, res, sectorsView), side = priceSide(r);
-      return { r, g, side, read: readTogether(side, g.shown.map((x) => x.g)) };
+      return { r, g, side, read: readTogether(side, g.every.map((x) => x.g)) };   // founder check 29 Nov: read over every industry, as the summary counts them
     });
   }, [b.rows, q.data, mine, sectorsView]);
   const pass = (x: (typeof rows)[number]) => f === "all" || (f === "mine" ? mine.has(x.r.slug) : x.read?.key === f);
@@ -134,7 +134,7 @@ export function PriceVsResults({ b, mine }: { b: Board; mine: Set<string> }) {
               <tr key={r.slug} className={mine.has(r.slug) ? "sx-mine" : undefined}>
                 <td><Link className="sp-ind" to={gl(r.slug)}>{short(r.name)}</Link>{mine.has(r.slug) && <>{"\u2060"}<Wallet /></>}</td>
                 <td data-label="Price"><StateChip k={keyOf(r)} /><span className="sx-sm">{Math.round(r.breadth?.above_20 ?? 0)} of 100 stocks rising</span></td>
-                <td className="sx-div" data-label="Results this quarter">{g.shown.length >= 2 ? <ResultsSummary list={g.shown} more={g.more} />
+                <td className="sx-div" data-label="Results this quarter">{g.every.length >= 2 ? <ResultsSummary list={g.every} more={0} />
                   : g.shown.length ? <ul className="sx-inds">{g.shown.map(({ g: x, label }) => <li key={x.name}>{label} {x.vsMarket ? <i className={"sx-vs sx-vs-" + x.vsMarket.toLowerCase().replace(" ", "")}>{x.vsMarket}</i> : <span>no reading yet</span>}
                   {x.medianRevenueYoY != null && <span> · revenue {pct(x.medianRevenueYoY)}, profit {pct(x.medianProfitYoY)}</span>}</li>)}
                   {g.more > 0 && <li className="sx-more">and {g.more} more</li>}</ul> : <span className="sp-nil">No results group</span>}</td>

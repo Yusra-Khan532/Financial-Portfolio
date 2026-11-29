@@ -85,6 +85,17 @@ describe("task #448 part 3: Against results", () => {
     fireEvent.click(btn);
     expect(btn.getAttribute("aria-expanded")).toBe("true");
     expect(document.getElementById(btn.getAttribute("aria-controls")!)!.querySelectorAll("li")).toHaveLength(3);
+    // founder check 29 Nov: a sector with five industries counts and lists all five (no "3 industries" that opens to "and 2 more")
+    cleanup();
+    const five = { ...B.rows[0], industries: ["Banks", "Insurance", "Capital Markets", "Finance", "Fintech"] };
+    const RES5 = [...RESULTS.industries, { name: "Finance", companies: 15, declared: 15, vsMarket: "Behind" }, { name: "Fintech", companies: 9, declared: 9, vsMarket: "Ahead" }];
+    RESULTS.industries.splice(0, RESULTS.industries.length, ...RES5 as typeof RESULTS.industries);
+    wrap(<InSectors><PriceVsResults b={{ ...B, rows: [five] } as Board} mine={new Set()} /></InSectors>);
+    const b5 = await screen.findByRole("button", { name: "5 industries ▾" });
+    fireEvent.click(b5);
+    const items = document.getElementById(b5.getAttribute("aria-controls")!)!.querySelectorAll("li");
+    expect(items).toHaveLength(5);
+    expect([...items].some((li) => li.textContent!.includes("more"))).toBe(false);
     expect([...document.querySelectorAll("thead th")].map((h) => h.classList.contains("sx-div"))).toEqual([false, false, true, true]);
   });
 });

@@ -63,8 +63,8 @@ export function StandoutTable({ b, mine = new Set<string>(), first }: { b: Board
       {!f.length && <p className="sp-empty">No standout stock matches this filter.</p>}
       <Scroll label="standout stocks"><table className="sp-tb sp-stand sx-incards">
         <thead><tr>{COLS.map((c) => <th key={c} scope="col" aria-sort={ariaSort(c)} className="sx-sorth">
-          <button type="button" aria-label={`Sort by ${head(c)}`} onClick={() => press(c)}>{head(c)}<span className="sx-arr" aria-hidden="true">{sort?.col !== c ? "↕" : ariaSort(c) === "ascending" ? "▲" : "▼"}</span></button>
-          {c === "strong" && <Tip label="About “How strong”" text={tw("Strong: the industry is far below its own high, so the stock stands out the most. Early: the industry is a little less far below its high.")} />}</th>)}</tr></thead>
+          <span className="sx-thw"><button type="button" aria-label={`Sort by ${head(c)}`} onClick={() => press(c)}>{head(c)}<span className="sx-arr" aria-hidden="true">{sort?.col !== c ? "↕" : ariaSort(c) === "ascending" ? "▲" : "▼"}</span></button>
+          {c === "strong" && <Tip label="About “How strong”" text={tw("Strong: the industry is far below its own high, so the stock stands out the most. Early: the industry is a little less far below its high.")} />}</span></th>)}</tr></thead>
         <tbody>{shown.map((x) => { const r = rowOf(x), s = howStrong(x); return (
           <tr key={x.symbol + x.group_slug}>
             <td><Link to={`/stocks/${x.symbol}`} className="sp-sym big"><CoLogo symbol={x.symbol} size={26} inline /><b title={coTitle(x)}>{shortLabel(x)}</b></Link></td>
