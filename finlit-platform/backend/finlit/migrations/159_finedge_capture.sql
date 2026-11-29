@@ -45,10 +45,11 @@ CREATE TABLE IF NOT EXISTS finedge_raw (
     UNIQUE (req_key, sha256)
 );
 CREATE INDEX IF NOT EXISTS finedge_raw_req ON finedge_raw (req_key, fetched_at DESC);
+ALTER TABLE finedge_raw ALTER COLUMN body_gz SET STORAGE EXTERNAL;   -- already gzip-compressed: Postgres does not try to compress it again
 
 DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'finlit_api') THEN
-        GRANT SELECT ON finedge_plan, finedge_raw TO finlit_api;
+        GRANT SELECT ON finedge_plan TO finlit_api;
     END IF;
 END $$;

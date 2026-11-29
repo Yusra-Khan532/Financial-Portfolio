@@ -89,4 +89,8 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from .. import finedge_capture as fc   # a FinEdge request is waiting, or the weekly plan refresh or 1% re-check is due
         return await fc.has_work(store)
 
-    return {"finedge-capture": finedge_capture, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner}
+    async def finedge_export() -> Optional[bool]:
+        from .. import finedge_capture as fc   # an export is half-way, or the capture queue is empty with answers newer than the last export
+        return await fc.export_due(store)
+
+    return {"finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner}

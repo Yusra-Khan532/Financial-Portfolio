@@ -95,6 +95,8 @@ def test_redaction_of_text_logs_and_bodies(caplog):
 
 
 def test_the_job_is_registered_in_the_audit_lane_resumable_with_a_probe():
+    x = by_name({})["finedge-export"]
+    assert x.cls == "audit" and x.resumable and x.probe == "finedge-export" and "--if-due" in x.args and "finedge-export" in probes.build(SimpleNamespace())
     j = by_name({})["finedge-capture"]
     assert j.cls == "audit" and j.resumable and limit_policy(j) == "resume" and j.probe == "finedge-capture" and j.priority > 63
     assert j.args == ("capture-finedge", "--max-minutes", "25") and float(j.args[2]) < j.max_runtime_min
@@ -134,6 +136,14 @@ async def _run(store, handler, minutes=0.25, **kw):  # noqa: F811
         return await fc.run(store, client, max_minutes=minutes, today=TODAY, interval=0, disk=lambda: 40.0, **kw)
 
 
+async def _until_empty(store, handler, runs=6):  # noqa: F811
+    for _ in range(runs):                                                      # fixtures answer instantly
+        res = await _run(store, handler, minutes=2.0)
+        if res["stop"] == "queue empty":
+            return res
+    raise AssertionError(res["stop"])
+
+
 async def _reset(store):  # noqa: F811
     async with store.pool.acquire() as conn:
         await conn.execute("TRUNCATE finedge_plan, finedge_raw")
@@ -157,7 +167,7 @@ async def test_a_run_stores_answers_splits_refusals_requeues_throttles_and_never
         return None
     handler, tokens = _symbols_and_fixtures(extra)
     with caplog.at_level(logging.INFO):
-        res = await _run(store, handler, minutes=1.0, export_dir=str(tmp_path))
+        res = await _run(store, handler, minutes=1.0)
     assert set(tokens) == {KEY}                                                 # the key goes to FinEdge in every request...
     async with store.pool.acquire() as conn:
         dump = json.dumps([dict(r) for r in await conn.fetch("SELECT * FROM finedge_plan")], default=str)
@@ -193,6 +203,7 @@ async def test_a_refused_key_stops_at_once_and_marks_nothing_failed(store):  # n
     async with store.pool.acquire() as conn:
         failed = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'failed'")
     assert res["run"]["key_refused"] == 401 and "refused the key" in res["stop"] and failed == 0 and calls["n"] == 2
+    assert await fc.has_work(store) is False                                  # quiet for 6 hours, then one more try (not one every few minutes)
 
 
 @pytest.mark.integration
@@ -205,32 +216,65 @@ async def test_disk_full_stops_new_requests(store):  # noqa: F811
 
 
 @pytest.mark.integration
-async def test_finishing_writes_the_export_and_the_weekly_recheck_matches(store, tmp_path):  # noqa: F811
+async def test_the_weekly_recheck_matches_and_the_export_resumes_with_matching_counts(store, tmp_path):  # noqa: F811
     await _reset(store)
 
     def extra(request, path):
-        if path == "/stock-symbols":
-            return httpx.Response(200, json=[{"symbol": "RELIANCE"}])
-        return None
+        return httpx.Response(200, json=[{"symbol": "RELIANCE"}]) if path == "/stock-symbols" else None
     handler, _ = _symbols_and_fixtures(extra)
-    for _ in range(6):                                                         # until the queue is empty (fixtures answer instantly)
-        res = await _run(store, handler, minutes=2.0, export_dir=str(tmp_path))
-        if res["stop"] == "queue empty":
-            break
-    assert res["stop"] == "queue empty" and res["report"]["totals"]["pending"] == 0
-    assert res["export"] and res["export"]["countsMatch"] is True
-    manifest = json.loads(next(tmp_path.glob("manifest_*.json")).read_text())
-    assert manifest["countsMatch"] and all(f["lines"] == f["expected"] > 0 for f in manifest["files"].values())
-    first = json.loads(gzip.open(tmp_path / manifest["files"]["2"]["file"], "rt").readline())
-    assert first["source"] == "finedge" and first["sha256"] and "body" in first and "token" not in json.dumps(first["params"])
-    # the weekly re-check starts on the next run (once answers exist): ~1% fetched again and compared (the fixtures do not change: all the same)
+    res = await _until_empty(store, handler)
+    assert res["report"]["totals"]["pending"] == 0
+    # the weekly re-check starts once answers exist: ~1% fetched again and compared; the requests keep their state
     assert await fc.has_work(store) is True
-    res = await _run(store, handler, minutes=1.0, export_dir=str(tmp_path))
-    assert res["recheckStarted"] and res["stop"] == "queue empty"
+    res = await _run(store, handler, minutes=1.0)
     async with store.pool.acquire() as conn:
         rc = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = 'finedge-capture:recheck'"))
-    assert rc["picked"] >= 1 and rc["same"] == rc["picked"] and rc["changed"] == 0
+        still = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE recheck OR state = 'pending'")
+    assert rc["picked"] >= 1 and rc["same"] == rc["picked"] and rc["changed"] == 0 and rc["unanswered"] == 0 and still == 0
     assert await fc.has_work(store) is False                                  # quiet until next week
+    # the export: its own job, tier by tier; a stop after the first tier carries on next run, then the manifest
+    assert await fc.export_due(store) is True
+    clock = iter([0, 0, 1e9] + [1e9] * 100)
+    roomy = lambda: {"total": 10**12, "used": 10**11, "free": 9 * 10**11}   # noqa: E731  (the test machine's own disk may be fuller)
+    first = await fc.export(store, str(tmp_path), max_minutes=1, clock=lambda: next(clock), disk_bytes=roomy)
+    assert first["status"] == "continues" and first["tiersDone"] and first["tiersLeft"]
+    (tmp_path / "junk.part").write_text("half")
+    done = await fc.export(store, str(tmp_path), max_minutes=40, disk_bytes=roomy)
+    assert done["status"] == "done" and done["countsMatch"] is True and not list(tmp_path.glob("*.part"))
+    manifest = json.loads(next(tmp_path.glob("manifest_*.json")).read_text())
+    assert manifest["countsMatch"] and all(f["lines"] == f["expected"] > 0 for f in manifest["files"].values())
+    first_line = json.loads(gzip.open(tmp_path / manifest["files"]["2"]["file"], "rt").readline())
+    assert first_line["source"] == "finedge" and first_line["sha256"] and "body" in first_line and "token" not in json.dumps(first_line["params"])
+    assert await fc.export_due(store) is False
+    full = await fc.export(store, str(tmp_path / "x"), disk_bytes=lambda: {"total": 10**12, "used": 800 * 10**9, "free": 200 * 10**9})
+    assert full["status"] == "disk"                                           # never past 80% of the disk
+
+
+@pytest.mark.integration
+async def test_chains_stop_after_two_empty_years_and_snapshots_refresh_weekly(store):  # noqa: F811
+    await _reset(store)
+    ann = next(r for r in fc.company_rows("TCS", 1, TODAY) if r["endpoint"] == "corp-announcements")
+    stats = {k: 0 for k in ("ok", "empty", "failed", "split", "derived", "recheck_same", "recheck_changed", "recheck_unanswered")}
+    async with store.pool.acquire() as conn:
+        await fc.insert_rows(conn, [ann])
+        row, n = ann, 0
+        while row is not None and n < 10:                                     # every year answers with no rows
+            claimed = await fc._claim(conn)
+            await fc.handle(conn, claimed, 200, b"[]", TODAY, stats)
+            row, n = claimed, n + 1
+            if not await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_plan WHERE state = 'pending')"):
+                break
+        years = sorted(r["params"] for r in await conn.fetch("SELECT params->>'from_date' AS params FROM finedge_plan"))
+        assert years == ["2025-01-01", "2026-01-01"]                          # two empty years, then the walk back stops
+        # a killed run: a request claimed MAX_ATTEMPTS times without an answer is failed with its reason
+        await conn.execute("UPDATE finedge_plan SET state = 'pending', attempts = $1, next_try_at = now() - interval '1 minute' WHERE params->>'from_date' = '2026-01-01'",
+                           fc.MAX_ATTEMPTS)
+        assert await fc._claim(conn) is None
+        assert "stopped during this request" in await conn.fetchval("SELECT reason FROM finedge_plan WHERE params->>'from_date' = '2026-01-01'")
+        # the weekly refresh asks again only what can change: the window reaching its fetch day, not the older year
+        await conn.execute("UPDATE finedge_plan SET state = 'empty', done_at = '2026-11-29'")
+        assert await fc.refresh_volatile(conn) == 1
+        assert await conn.fetchval("SELECT params->>'from_date' FROM finedge_plan WHERE state = 'pending'") == "2026-01-01"
 
 
 @pytest.mark.integration
@@ -243,4 +287,4 @@ async def test_status_endpoints(store):  # noqa: F811
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
         pub = (await c.get("/api/jobs/finedge-capture")).json()
         assert "totals" in pub and "storedBytes" in pub and "byEndpoint" not in json.dumps(pub)
-        assert (await c.get("/api/admin/finedge-capture")).status_code != 200          # administrators only
+        assert (await c.get("/api/admin/finedge-capture")).status_code in (401, 403)   # administrators only

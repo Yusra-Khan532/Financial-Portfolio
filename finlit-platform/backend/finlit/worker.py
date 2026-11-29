@@ -1156,7 +1156,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_fc = sub.add_parser("capture-finedge", help="the raw copy of every FinEdge answer (finedge_capture.py): work the plan for a time box, larger companies first")
     p_fc.add_argument("--max-minutes", type=float, default=25.0, help="start no new request after this many minutes")
     p_fx = sub.add_parser("export-finedge-capture", help="write the FinEdge capture as one gzipped NDJSON file per tier plus a manifest")
-    p_fx.add_argument("--out", required=True, help="folder to write into")
+    p_fx.add_argument("--out", default=None, help="folder to write into (default: FINEDGE_CAPTURE_EXPORT_DIR, /data/exports/finedge_capture)")
+    p_fx.add_argument("--max-minutes", type=float, default=None, help="stop after the tier being written at this many minutes; the next run carries on")
+    p_fx.add_argument("--if-due", action="store_true", help="only when the capture queue is empty and there are answers newer than the last export (the job)")
     p_dl = sub.add_parser("refresh-deals", help="NSE's bulk, block and short-selling deals: today's files, then the history one month further back a run")
     p_dl.add_argument("--backfill-months", type=int, default=1, help="months of history read further back in this run (until two years are held)")
     p_dl.add_argument("--max-minutes", type=float, default=8.0, help="start no new request after this many minutes")
@@ -1930,10 +1932,18 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 print(await jobs.refresh_indices(store))
             return 0
         if args.cmd == "export-finedge-capture":
-            from .finedge_capture import export as capture_export
-            manifest = await capture_export(store, args.out)
-            print(json.dumps(manifest, default=str)[:4000])
-            return 0 if manifest.get("countsMatch") else 1
+            from .finedge_capture import EXPORT_DIR, export as capture_export, export_due
+            from .jobs.reasons import PARTIAL_EXIT
+            if args.if_due and not await export_due(store):
+                print("finedge export: nothing new to export")
+                return 0
+            res = await capture_export(store, args.out or EXPORT_DIR, max_minutes=args.max_minutes)
+            print(json.dumps({k: v for k, v in res.items() if k != "files"}, default=str)[:2000])
+            print(f"finedge export: {res.get('status')}" + (f", counts match: {res.get('countsMatch')}" if res.get("status") == "done" else "")
+                  + (f", {res.get('reason')}" if res.get("reason") else ""))
+            if res.get("status") == "disk":
+                return PARTIAL_EXIT
+            return 0 if res.get("status") != "done" or res.get("countsMatch") else 1
         async with FinEdgeClient(settings) as client:
             if args.cmd != "drain-queue":   # every bulk job lets a visitor's report go first on the shared provider limit
                 client.yield_to = lambda: store.redis.exists(store.READER_FLAG)
@@ -1944,9 +1954,9 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 res = await capture_run(store, client, max_minutes=args.max_minutes)
                 line = one_line(res)
                 refused, disk_full = bool((res.get("run") or {}).get("key_refused")), str(res.get("stop") or "").startswith("disk")
-                await record_run(store, args.cmd, {"status": "failed" if refused else "partial" if disk_full else "ok", "summary": line})
+                await record_run(store, args.cmd, {"status": "partial" if refused or disk_full else "ok", "summary": line})
                 print(line)
-                return 1 if refused else PARTIAL_EXIT if disk_full else 0
+                return PARTIAL_EXIT if refused or disk_full else 0   # a refused key or a full disk: degraded (visible, alerted), not a crash
             if args.cmd == "refresh-universe":
                 print(await refresh_universe(client, store), "companies")
             elif args.cmd == "history-probe":
