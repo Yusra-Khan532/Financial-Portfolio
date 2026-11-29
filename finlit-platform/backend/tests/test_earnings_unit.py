@@ -224,7 +224,8 @@ async def test_a_refusal_stops_the_host_and_the_request_budget_ends_the_run():
         await f.pdf("https://nsearchives.nseindia.com/a.pdf")
     with pytest.raises(T.Blocked):                                           # asked once, then left alone for the rest of the run
         await f.pdf("https://nsearchives.nseindia.com/b.pdf")
-    assert f.requests == 2
+    # task #469: the refused file is asked once more at NSE's other archive address (robots.txt, then the file); then both are left alone
+    assert f.requests == 4
     tiny = T.Fetcher(budget=1, transport=httpx.MockTransport(lambda r: httpx.Response(404)), sleep=lambda s: _noop(), pause=0)
     with pytest.raises(T.BudgetSpent):
         await tiny.pdf("https://nsearchives.nseindia.com/a.pdf")

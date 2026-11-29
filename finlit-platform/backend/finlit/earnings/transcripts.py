@@ -34,6 +34,12 @@ NSE_BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, lik
 NSE_HOME = "https://www.nseindia.com/"
 NSE_ANNOUNCEMENTS = "https://www.nseindia.com/api/corporate-announcements"
 HOST_OK = re.compile(r"^(?:[a-z0-9-]+\.)*(?:nseindia\.com|bseindia\.com)$")
+# Task #469 (29 Nov 2026): NSE serves its archive at two addresses, nsearchives.nseindia.com and nsearchives.nseindia.in (the same files: checked 18 Nov
+# 2026, task #221; NSE moved its site and APIs to .in in Nov 2026, deploy/amfi-relay/README.md). Links are read from .com first (Fetcher.canonical);
+# a file .com refuses (401/403, also through the relay) is asked once at the other address, with the same agent, robots.txt, relay and request
+# budget, before it counts as refused. Only this one archive pair; every other host is as before.
+ARCHIVE_MIRROR = {"nsearchives.nseindia.com": "nsearchives.nseindia.in"}
+REFUSED = re.compile(r"refused the request \((?:401|403)\)$")     # the file itself was refused (Fetcher._get), not robots.txt
 PAUSE = 1.0
 MAX_REDIRECTS = 3
 MAX_PAGES = 400
@@ -259,6 +265,7 @@ class Fetcher:
         self._client = httpx.AsyncClient(timeout=httpx.Timeout(45.0, connect=10.0), transport=transport, follow_redirects=False, headers={"User-Agent": USER_AGENT})
         self._robots: Dict[str, Optional[RobotFileParser]] = {}
         self.blocked: Dict[str, str] = {}
+        self.from_mirror = 0          # files read at NSE's other archive address after the first one refused them (task #469)
         self._nse_cookie = False
 
     async def aclose(self) -> None:
@@ -269,7 +276,7 @@ class Fetcher:
         answers 403 and a relay is set is it asked again through the relay (a browser-like request from another address). If the relay cannot help, the host's own
         403 stands, so a real refusal is still a refusal (Blocked)."""
         host = urlsplit(url).hostname or ""
-        relayable = bool(self.relay and HOST_OK.match(host))
+        relayable = bool(self.relay and self.exchange_host(host))
         try:
             r = await self._client.get(url, headers=headers)
         except httpx.TransportError:
@@ -340,9 +347,24 @@ class Fetcher:
         return url
 
     @staticmethod
+    def exchange_host(host: str) -> bool:
+        """An exchange host: nseindia.com or bseindia.com and their subdomains, and NSE's archive mirror nsearchives.nseindia.in (task #469)."""
+        h = (host or "").lower()
+        return bool(HOST_OK.match(h)) or h in ARCHIVE_MIRROR.values()
+
+    @staticmethod
+    def mirror(url: str) -> Optional[str]:
+        """The same file at NSE's other archive address (nsearchives.nseindia.com -> .in), or None for every other address."""
+        p = urlsplit(url)
+        alt = ARCHIVE_MIRROR.get((p.hostname or "").lower())
+        if p.scheme != "https" or not alt or p.port not in (None, 443):
+            return None
+        return p._replace(netloc=alt).geturl()
+
+    @staticmethod
     def host_ok(url: str) -> bool:
         p = urlsplit(url)
-        return p.scheme == "https" and bool(p.hostname) and bool(HOST_OK.match(p.hostname)) and (p.port in (None, 443))
+        return p.scheme == "https" and bool(p.hostname) and Fetcher.exchange_host(p.hostname or "") and (p.port in (None, 443))
 
     async def _allowed(self, url: str, agent: str) -> bool:
         p = urlsplit(url)
@@ -389,9 +411,26 @@ class Fetcher:
     async def pdf(self, url: str, cap: Optional[int] = None) -> bytes:
         """The PDF at an exchange archive link. cap: the most bytes taken (default: a transcript's cap; presentations and annual reports pass a larger one)."""
         url = self.canonical(url)
+        try:
+            return await self._pdf_at(url, cap)
+        except Blocked as e:
+            alt = self.mirror(url)
+            if alt is None or not REFUSED.search(str(e)):
+                raise                                   # robots.txt (the host's own rules), or not NSE's archive: as before
+            # Task #469: NSE's archive refuses some files at .com, also through the relay. The same file is asked once at the other address (its
+            # robots.txt obeyed, the same relay, one more request from the same budget); if that does not give it either, the first refusal stands.
+            try:
+                pdf = await self._pdf_at(alt, cap)
+            except (Blocked, FetchFailed) as e2:
+                why = "refused it too" if REFUSED.search(str(e2)) else "did not give it either"
+                raise Blocked(f"{e}; {urlsplit(alt).hostname} {why}") from None
+            self.from_mirror += 1
+            return pdf
+
+    async def _pdf_at(self, url: str, cap: Optional[int]) -> bytes:
         # NSE's archive drops the connection for a non-browser agent (no answer at all; checked 18 Nov 2026, task #221) and serves a browser one, as its API
         # does (nse_announcements): NSE files are asked for with the browser agent; BSE keeps FinLit's identifying agent. robots.txt is still obeyed.
-        agent = NSE_BROWSER_UA if (urlsplit(url).hostname or "").endswith("nseindia.com") else USER_AGENT
+        agent = NSE_BROWSER_UA if (urlsplit(url).hostname or "").endswith(("nseindia.com", "nseindia.in")) else USER_AGENT
         r = await self._get(url, agent, {"Accept": "application/pdf, */*"}, cap or C.MAX_PDF_BYTES)
         if r.status_code != 200:
             raise FetchFailed(f"HTTP {r.status_code}")

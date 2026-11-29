@@ -58,6 +58,9 @@ and NSE's archive drops the connection with no answer for a non-browser agent. S
 company brief could not read NSE files either. Now: `.in` links are read from `nsearchives.nseindia.com` (the same file), NSE files are asked for with
 the browser agent the NSE API calls already use (robots.txt still read and obeyed), a dropped connection is retried through the exchange relay when one
 is set, and presentations and annual reports have a 40 MB cap (a 16.5 MB presentation was seen; transcripts keep 15 MB).
+Task #469 (29 Nov 2026): a file `nsearchives.nseindia.com` refuses (401/403, also through the relay) is asked once at `nsearchives.nseindia.in`
+(`Fetcher.mirror`; its robots.txt obeyed, the same browser agent, relay and request budget) before it counts as refused. robots.txt is never
+worked around: a file .com's robots.txt disallows is not asked at .in. Once both addresses refused, both are left alone for the run.
 
 ## First night on the live site (18 Nov 2026) and the fix that followed
 
