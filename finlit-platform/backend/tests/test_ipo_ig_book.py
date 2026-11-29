@@ -105,3 +105,45 @@ async def test_neither_answers_the_issue_is_asked_again_next_run(app):  # noqa: 
     assert out["igBooks"] == 0
     async with st.pool.acquire() as conn:
         assert await conn.fetchval("SELECT nse_checked_at FROM ipo_gmp WHERE ig_id = 1849") is None   # not marked checked: asked again next run
+
+
+@pytest.mark.integration
+async def test_investorgain_has_no_figures_the_issue_is_marked_checked(app):  # noqa: F811
+    # InvestorGain answered (no subscription figures, or no page): marked as asked, so it cannot sit at the head of every run's list while NSE refuses
+    full = gmp_page().replace("</body>", record_page()[record_page().index("<script>"):])
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        u = str(req.url)
+        if "sitemap" in u:
+            return httpx.Response(200, text="<loc>https://www.investorgain.com/gmp/bls-polymers-ipo/1849/</loc>")
+        if "/subscription/" in u:
+            return httpx.Response(404, text="not found")
+        return httpx.Response(200, text=full)
+
+    st = app.state.store
+    async with st.pool.acquire() as conn:
+        await conn.execute("DELETE FROM ipo_gmp")
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as http:
+        out = await ipogmp.refresh(st, pause_s=0, http=http, nse=RefusingNse())
+    assert (out["igAsked"], out["igBooks"]) == (1, 0)
+    async with st.pool.acquire() as conn:
+        row = await conn.fetchrow("SELECT nse_book, nse_checked_at FROM ipo_gmp WHERE ig_id = 1849")
+    assert row["nse_book"] is None and row["nse_checked_at"] is not None
+
+
+@pytest.mark.integration
+async def test_a_missing_book_is_asked_again_the_next_day(app):  # noqa: F811
+    # an issue marked as asked with no book (as the code before the InvestorGain fallback did when NSE refused) is asked again a day later, and
+    # migration 157 clears that mark on every listed issue that still has no book
+    import pathlib
+    st = app.state.store
+    async with st.pool.acquire() as conn:
+        await conn.execute("DELETE FROM ipo_gmp")
+        await conn.execute("""INSERT INTO ipo_gmp (ig_id, url, name, issue_price, listed, board, nse, listing_date, nse_checked_at)
+            VALUES (1, 'u1', 'Recent', 100, true, 'mainboard', 'RECENT', current_date - 20, now() - interval '2 days'),
+                   (2, 'u2', 'Old', 100, true, 'mainboard', 'OLD', current_date - 200, now() - interval '2 days'),
+                   (3, 'u3', 'Today', 100, true, 'mainboard', 'TODAY', current_date - 20, now())""")
+        assert [r["nse"] for r in await conn.fetch(ipogmp.NSE_TODO_SQL, 10)] == ["RECENT"]
+        sql = (pathlib.Path(ipogmp.__file__).parent / "migrations" / "157_ipo_book_reask.sql").read_text()
+        await conn.execute(sql)
+        assert sorted(r["nse"] for r in await conn.fetch(ipogmp.NSE_TODO_SQL, 10)) == ["OLD", "RECENT", "TODAY"]
