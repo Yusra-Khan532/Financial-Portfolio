@@ -82,7 +82,8 @@ async def test_nse_refuses_and_the_book_comes_from_investorgain(app):  # noqa: F
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
         row = (await c.get("/api/ipos/history")).json()["items"][0]
         assert (row["subQib"], row["subNii"], row["subRetail"]) == (4.95, 0.66, 0.48)
-        assert (await c.get("/api/ipos/record/1849")).json()["nseBook"]["source"] == "InvestorGain"
+        rec = (await c.get("/api/ipos/record/1849")).json()
+        assert rec["nseBook"]["source"] == "InvestorGain" and rec["bookAskedAt"]                  # when the book was last asked, for the page's note
 
 
 @pytest.mark.integration

@@ -124,7 +124,7 @@ export function IpoReportPage() {
           <p className="muted ir-small">{fromIg
             ? <>Source: InvestorGain's subscription figures by investor category{r.nseBook.asOf ? ` (${r.nseBook.asOf.split("/").pop()})` : ""}. NSE's own book could not be read for this issue, so bids at each price are not shown.</>
             : "Source: NSE, the consolidated book (bids on NSE and BSE together)."}</p>
-        </>; })() : r.subscription != null ? <p className="ir-lead">Subscribed <b>{times(r.subscription)}</b> overall. {r.board === "sme" ? "The exchange does not publish the split by investor category for SME issues in a form we read." : "The split by investor category is added once the exchange's book is read."}</p>
+        </>; })() : r.subscription != null ? <p className="ir-lead">Subscribed <b>{times(r.subscription)}</b> overall. {r.board === "sme" ? "The exchange does not publish the split by investor category for SME issues in a form we read." : r.bookAskedAt ? `Neither NSE's book nor InvestorGain's subscription page gives the split by investor category for this issue (last asked ${dateIn(new Date(r.bookAskedAt).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }))}).` : "The split by investor category is added once the exchange's book is read."}</p>
           : <p className="muted">No subscription figures yet.</p>}
       </section>
 

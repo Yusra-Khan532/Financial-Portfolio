@@ -49,7 +49,7 @@ ROWS_SQL = """SELECT g.ig_id, g.url, g.name, g.nse, g.bse, g.isin, g.board, g.se
     LEFT JOIN listing_quotes q ON q.symbol = g.nse AND g.listed
     WHERE ($1::int IS NULL OR g.ig_id = $1)
     ORDER BY COALESCE(g.open_date, g.listing_date) DESC NULLS LAST, g.ig_id DESC"""
-FULL_SQL = "SELECT detail, nse_book, history FROM ipo_gmp WHERE ig_id = $1"
+FULL_SQL = "SELECT detail, nse_book, nse_checked_at, history FROM ipo_gmp WHERE ig_id = $1"
 
 
 def _f(v: Any) -> Optional[float]:
@@ -201,7 +201,8 @@ async def record(request: Request, ig_id: int = Path(..., ge=1, le=10_000_000)) 
         raise HTTPException(status_code=404, detail="No IPO with that id")
     base = row(dict(r), _today())
     det = _j(full["detail"]) or {}
-    body = {**base, "url": r["url"], "isin": r["isin"], "detail": det or None, "nseBook": _j(full["nse_book"]), "gmpHistory": _j(full["history"]) or [],
+    body = {**base, "url": r["url"], "isin": r["isin"], "detail": det or None, "nseBook": _j(full["nse_book"]),
+            "bookAskedAt": full["nse_checked_at"].isoformat() if full["nse_checked_at"] else None, "gmpHistory": _j(full["history"]) or [],
             "updatedAt": r["fetched_at"].isoformat() if r["fetched_at"] else None, "sources": SOURCES,
             "note": "GMP (grey market premium) is an informal, unofficial grey-market price, as InvestorGain recorded it; it is not an exchange figure."}
     return Response(json.dumps(body, default=str), media_type="application/json", headers={"Cache-Control": "public, max-age=600"})
