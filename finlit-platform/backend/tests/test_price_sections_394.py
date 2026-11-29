@@ -264,7 +264,23 @@ async def test_the_probe_runs_the_job_again_when_candles_were_stored_after_it(st
     assert await price_sections.has_work(store) is False                  # nothing loaded yet
     await record_run(store, "refresh-candles", {"status": "ok"})
     assert await price_sections.has_work(store) is True
-    await record_run(store, "refresh-price-sections", {"status": "ok"})
+    await record_run(store, "refresh-price-sections", {"status": "ok", "rules": price_sections.RULES})
+    assert await price_sections.has_work(store) is False
+    await _clean(store)
+
+
+async def test_the_probe_runs_the_job_again_when_its_rules_changed_without_new_candles(store):  # noqa: F811
+    """The bug of 29 Nov 2026: the provider-series charts (source None) waited for Monday's candles, as the last run was under the old rules."""
+    from finlit.mf import record_run
+    await _clean(store)
+    await record_run(store, "refresh-candles", {"status": "ok"})
+    await record_run(store, "refresh-price-sections", {"status": "ok"})                # written before the rules were recorded
+    assert await price_sections.has_work(store) is True
+    await record_run(store, "refresh-price-sections", {"status": "ok", "rules": "older"})
+    assert await price_sections.has_work(store) is True
+    res = await price_sections.refresh(store, symbols=["ZZNONE"])                        # a run records the rules it wrote by
+    assert res["rules"] == price_sections.RULES
+    await record_run(store, "refresh-price-sections", res)
     assert await price_sections.has_work(store) is False
     await _clean(store)
 
