@@ -13,7 +13,7 @@ the share and not advice. The site's disclaimer stays on every page that shows i
 | Tables | `feed_sentiment` (136, 152, 153), `feed_items.lead` / `lead_src` and `filing_reads` (152), `sentiment_routine` (153) |
 | APIs | `/api/feed` (each item's `sentiment`), `/api/feed/sentiment?symbol=` (document blocks and the aggregate), `/api/discovery/changes` (`snt`) |
 | Page | `frontend/src/lib/sentiment.ts`, `frontend/src/components/SentimentChip.tsx` |
-| Tests | `backend/tests/test_sentiment_365.py`, `test_filing_text_365*.py`, `test_filing_text_469_refusals_db.py`, `test_sentiment_v11_469*.py`; `frontend/src/components/sentiment365*.test.tsx` |
+| Tests | `backend/tests/test_sentiment_365.py`, `test_filing_text_365*.py`, `test_filing_text_469_refusals_db.py`, `test_filing_text_469_leads*.py`, `test_sentiment_v11_469*.py`; `frontend/src/components/sentiment365*.test.tsx` |
 
 ## v1.0 (task #365, 24 Nov 2026)
 
@@ -145,6 +145,37 @@ recorded, so every run asked the same newest file first and stopped again ("read
 once), other hosts are still read, and such a run is `partial` with the reason (`test_filing_text_469_refusals_db.py`). As leads arrive, each
 filing's text hash changes and the nightly job reads it again. The items still at "0.00, no content source" are v1.0 rows the re-score has not
 reached yet (91,627 left after the first run, 40,000 a run, newest first).
+
+**After #1134, 29 Nov 2026 (14:02 UTC): PDF leads arrive, but from one archive address only, and some read 0.00.** `filing-text` read 161 PDF leads
+and was refused 40 times (403 from `nsearchives.nseindia.com`, also through the relay), then left that host after 3 refusals in a row; every Not-scored
+filing of the 15 re-measure companies links to that address. Documents still read 99.7% neutral; the two filings with a PDF lead checked closely (an Axis
+Bank rating, a Bharti filing) read exactly 0.00. Two causes, both fixed:
+1. NSE serves its archive at `nsearchives.nseindia.com` and `nsearchives.nseindia.in` (the same files, task #221), but the shared fetcher only ever asked
+   .com (`Fetcher.canonical`), so a file .com refused counted as refused. Now it is asked once at .in, with its own robots.txt obeyed and the same browser
+   agent, relay, pause and request budget, before it counts as refused (`Fetcher.mirror`, `fromOtherHost` in the run). Once both addresses refused, both
+   are left alone for the run; a file .com's robots.txt disallows is never asked at .in. No limit changed.
+2. The lead could be the cover letter's furniture. The model reads only its first 128 tokens (the lead's first 600 characters after the subject), and
+   when a PDF gives no blank line after the subject, the whole body was kept as "the subject" with its preamble on; a SEBI master-circular reference, a
+   "please find enclosed" after the regulation lead-in, "also available on the website", one-line office addresses and table headers came first. Offline,
+   with the exported model, a three-line subject naming the master circular followed by an annexure pointer and a website line scored an order of
+   Rs 3,100 crore and an ICRA downgrade both 0.00, as live. Now the subject ends where the body begins, the circular and the regulation lead-in come off
+   each sentence, and sentences that only point at an enclosure, the website or the record are left out (a quoted press-release title is kept):
+   the same letters read +0.98 and −1.00 (`filing_text._substance`, `tests/test_filing_text_469_leads.py`). Leads taken with the older rules are read
+   again once (`filing_text.LEAD_RULES = "lead-2"`, `filing_reads.rules`, migration 158), newest first within the job's unchanged limits; a lead the new
+   rules find to be only furniture is removed, so that filing is Not scored, never 0.00. Each new lead changes the text hash, so news-sentiment scores
+   it again by itself.
+
+Offline before and after on the same texts (exported model, `sentiment.gate`; before is `main` at 734de4e):
+
+| Filing | Before | After |
+|---|---|---|
+| L&T order win, 25 Nov 2026 (the real PDF) | +1.00 | +1.00 (unchanged) |
+| L&T CRISIL reaffirmation, 4 Sep 2026 (the real text layer), with and without blank lines | +0.99 | +0.99 (unchanged) |
+| Order of Rs 3,100 crore, long cover letter (master circular, annexure and website lines first) | 0.00 | +0.98 |
+| ICRA downgrade, the same long cover letter | 0.00 | −1.00 |
+| ICRA downgrade, no blank line after the subject | −1.00 | −1.00, lead now opens with "ICRA Limited ... has downgraded" |
+| Press release enclosed after the regulation lead-in, with its page 2 | +1.00 | +1.00, lead now opens with the release's title |
+| S&P rating assigned, SEBI table format | 0.00 | 0.00 (an assignment states no direction; the lead is now the table row) |
 
 Spot checks before release (after the deploy and the job's next runs): L&T order wins read positive; a credit-rating upgrade and a downgrade read
 differently; ESOP allotments show "Routine filing"; each category average on the company page names how many filings it covers and is blank when none
