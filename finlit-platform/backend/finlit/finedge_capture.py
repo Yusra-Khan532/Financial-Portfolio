@@ -1,0 +1,939 @@
+"""A complete raw copy of every FinEdge answer, before the subscription ends (Part 1 of the move to FinLit's own data platform, 29 Nov 2026).
+
+What it is for: the yardstick for checking the new platform's figures company by company, a fallback while that platform is built, and history the
+official sources may not give. For FinLit's own use only: never resold, and every stored answer keeps its source (endpoint, path, params, when).
+
+How it works
+  * finedge_plan holds one row per request (migration 159). The plan is built from FinEdge's own /stock-symbols list: every per-company endpoint the
+    site or the research backend has ever called (finedge.bundle_requests plus the site backend's extra calls), for BOTH bases where an endpoint
+    depends on consolidated vs standalone (FinEdge's consolidated flag is only a hint), plus the market-wide endpoints. Tiers decide the order
+    (0 market-wide .. 5 daily series), and inside a tier the largest companies go first.
+  * History is asked for in the widest windows that work. Yearly and 5-year windows are walked newest first and stop after two empty windows in a
+    row. A window FinEdge refuses (a 4xx other than 404, or an error answer) is split in two and both halves are asked; a split never counts as
+    empty. Every answer records its first and last period, so the report shows how deep each endpoint really goes.
+  * Each answer is stored gzip-compressed with the sha256 of the bytes exactly as received (finedge_raw, unique per request and content).
+    A 404 or an answer without rows is "empty", not a failure.
+  * Polite: one call a second, one every two seconds in market hours (09:15-15:30 IST on weekdays); a visitor's report always goes first
+    (the client's yield_to); a throttled request goes back in the queue for 15 minutes, and after 5 throttles in 5 minutes the run pauses 10
+    minutes. A refused key (401/403) ends the run at once and marks nothing failed. No new request starts when the disk is 80% full.
+  * Every week about 1% of the finished, unchanging requests are fetched again and their sha256 compared (the re-check). When nothing is left
+    to do, the job writes the export by itself (one gzipped NDJSON file per tier and a manifest) to the exports volume.
+The API key is never stored or logged: params never carry it (get_raw adds it to the request only), and every stored reason and summary is redacted.
+"""
+from __future__ import annotations
+
+import asyncio
+import gzip
+import hashlib
+import json
+import logging
+import os
+import re
+import time
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Optional, Tuple
+from urllib.parse import quote as urlquote
+from zoneinfo import ZoneInfo
+
+from .finedge import FinEdgeError, STATEMENT_KEYS, _has_rows   # noqa: F401  (STATEMENT_KEYS: the same basis-dependent set the site uses)
+
+log = logging.getLogger("finlit.finedge_capture")
+IST = ZoneInfo("Asia/Kolkata")
+
+META_LAST = "finedge-capture:last"          # the latest run's summary (flows_meta)
+META_PLAN = "finedge-capture:plan"          # when the plan was last built from /stock-symbols
+META_RECHECK = "finedge-capture:recheck"    # the weekly 1% re-check: when it started and how many came back the same
+META_EXPORT = "finedge-capture:export"      # the last export's manifest
+META_EXPORT_RUN = "finedge-capture:export-run"   # an export in progress (tiers already written), so the export job continues where it stopped
+META_KEY = "finedge-capture:key-refused"   # when FinEdge last refused the key: the job stays quiet for KEY_QUIET, then tries once
+KEY_QUIET = timedelta(hours=6)
+MAX_SPLIT_DEPTH = 6                         # a refused window is halved at most this many times
+MAX_REFUSALS = 3                            # a chain whose windows are refused this many times in a row stops walking back
+EXPORTS_KEPT = 2
+MAX_THROTTLES = 12                          # a request answered "busy" this many times (3 hours of 15-minute waits) is failed, not waited on for ever
+PART_LINES = 5000                           # an export tier is written in parts of at most this many answers, so a long tier resumes mid-way
+FLOOR_YEAR = 1990
+INTERVAL_S, INTERVAL_MARKET_S = 1.0, 2.0
+THROTTLE_REQUEUE = timedelta(minutes=15)
+THROTTLE_BURST, THROTTLE_WINDOW_S, THROTTLE_PAUSE_S = 5, 300, 600
+LEASE = timedelta(minutes=10)               # a claimed row comes back by itself if the run is killed mid-request
+MAX_ATTEMPTS = 5
+DISK_STOP_PCT = 80.0
+RECHECK_EVERY = timedelta(days=7)
+RECHECK_SHARE = 0.01
+PLAN_EVERY = timedelta(days=7)              # new listings join the plan once a week
+EXPORT_DIR = os.getenv("FINEDGE_CAPTURE_EXPORT_DIR", "/data/exports/finedge_capture")
+DUTY = 25 / 30                              # the job runs about 25 minutes of every 30 (for the time-left estimate)
+AVG_GAP_S = (INTERVAL_S * 123 + INTERVAL_MARKET_S * 45) / 168 + 0.3   # a week: 45 market hours at the slower pace, plus the answer time
+TIER_NAMES = {0: "market-wide", 1: "shareholding", 2: "statements, segments, notes", 3: "ratios, metrics, dividends, corporate actions",
+              4: "announcements, profile, peers, quote", 5: "daily quotes and daily price ratios"}
+
+
+# ------------------------------------------------------------------------------------------------ the key never leaves the request
+_TOKEN_RE = re.compile(r"(token=)[^&\s\"'<>]+", re.I)
+_KEY = {"value": ""}       # set by install_redaction (the run) so stored bodies can be cleaned too
+
+
+def redact(text: Any, key: Optional[str] = None) -> str:
+    s = str(text if text is not None else "")
+    key = key if key is not None else (_KEY["value"] or os.environ.get("FINEDGE_API_KEY", ""))
+    if key:
+        s = s.replace(key, "***")
+    return _TOKEN_RE.sub(r"\1***", s)
+
+
+class RedactFilter(logging.Filter):
+    """Installed on the root logger for a capture run: any log line that would carry the key (an echoed URL, an exception text) is redacted."""
+    def __init__(self, key: str):
+        super().__init__()
+        self.key = key
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        try:
+            msg = record.getMessage()
+        except Exception:
+            return True
+        clean = redact(msg, self.key)
+        if clean != msg:
+            record.msg, record.args = clean, ()
+        if record.exc_info:                   # a traceback could carry an exception text with the URL: format it once, cleaned
+            text = logging.Formatter().formatException(record.exc_info)
+            record.exc_info, record.exc_text = None, redact(text, self.key)
+        elif record.exc_text:
+            record.exc_text = redact(record.exc_text, self.key)
+        return True
+
+
+def install_redaction(key: str) -> None:
+    _KEY["value"] = key or ""
+    root = logging.getLogger()
+    if not any(isinstance(f, RedactFilter) for f in root.filters):
+        root.addFilter(RedactFilter(key))
+    for h in root.handlers:
+        if not any(isinstance(f, RedactFilter) for f in h.filters):
+            h.addFilter(RedactFilter(key))
+
+
+# ------------------------------------------------------------------------------------------------ the plan
+def _p(symbol: str) -> str:
+    return urlquote(symbol.strip().upper(), safe="")
+
+
+def req_key(path: str, params: Dict[str, Any]) -> str:
+    """Endpoint path plus its sorted params: stable, unique, readable. Never contains the key."""
+    clean = {k: str(v) for k, v in (params or {}).items() if k.lower() != "token"}
+    return path + "?" + "&".join(f"{k}={clean[k]}" for k in sorted(clean))
+
+
+def _row(tier: int, rank: int, endpoint: str, path: str, params: Optional[Dict[str, Any]] = None, symbol: Optional[str] = None,
+         basis: Optional[str] = None, volatile: bool = False, meta: Optional[Dict[str, Any]] = None, parent: Optional[str] = None) -> Dict[str, Any]:
+    params = {k: str(v) for k, v in (params or {}).items()}
+    assert "token" not in {k.lower() for k in params}, "the key must never be part of a stored request"
+    return {"req_key": req_key(path, params), "tier": tier, "rank": rank, "endpoint": endpoint, "path": path, "params": params, "symbol": symbol,
+            "basis": basis, "volatile": volatile, "meta": meta or {}, "parent": parent}
+
+
+def _year_chain(fmt: str, from_key: str, to_key: str, step: int, first_to: int, floor: int = FLOOR_YEAR, min_days: int = 7) -> Tuple[Dict[str, str], Dict[str, Any]]:
+    """The newest window of a chain walked backwards: years [first_to-step+1 .. first_to], as dates (YYYY-01-01..YYYY-12-31) or as years."""
+    a = max(floor, first_to - step + 1)
+    params = ({from_key: f"{a}-01-01", to_key: f"{first_to}-12-31"} if fmt == "date" else {from_key: str(a), to_key: str(first_to)})
+    return params, {"chain": True, "fmt": fmt, "from_key": from_key, "to_key": to_key, "step": step, "floor": floor, "empties": 0, "min_days": min_days}
+
+
+def company_rows(symbol: str, rank: int, today: date) -> List[Dict[str, Any]]:
+    """Every request for one company (both bases where the endpoint depends on the basis)."""
+    s, S, y = _p(symbol), symbol.strip().upper(), today.year
+    rows: List[Dict[str, Any]] = []
+    add = rows.append
+    # tier 1: shareholding
+    for kind in ("pattern", "summary", "distribution", "declaration"):
+        add(_row(1, rank, f"shareholdings:{kind}", f"/shareholdings/{kind}/{s}", {"period": "quarterly"}, S))
+    add(_row(1, rank, "shareholdings:ownership-current", f"/shareholdings/ownership-current/{s}", {}, S, volatile=True))
+    for b in ("c", "s"):
+        # tier 2: statements, segments, notes
+        for code in ("pl", "bs", "cf"):
+            for period in ("annual", "quarterly"):
+                add(_row(2, rank, f"financials:{code}:{period}", f"/financials/{s}", {"statement_type": b, "statement_code": code, "period": period}, S, b))
+        add(_row(2, rank, "segment-revenue", f"/segment-revenue/{s}", {"statement_type": b, "statement_code": "pl", "period": "annual"}, S, b))
+        for period in ("annual", "quarterly"):
+            add(_row(2, rank, f"notes:{period}", f"/notes/{s}", {"statement_type": b, "period": period}, S, b))
+        # tier 3: ratios, metrics, basic financials, annual price ratios
+        for kind in ("pr", "le", "li", "ef"):
+            add(_row(3, rank, f"ratios:{kind}", f"/ratios/{s}", {"statement_type": b, "ratio_type": kind}, S, b))
+        for kind in ("gr", "cu", "av"):
+            add(_row(3, rank, f"financial-metrics:{kind}", f"/financial-metrics/{s}", {"statement_type": b, "ratio_type": kind}, S, b))
+        add(_row(3, rank, "basic-financials", f"/basic-financials/{s}", {"statement_type": b, "statement_code": "pl"}, S, b))
+        add(_row(3, rank, "annual-price-ratios", f"/annual-price-ratios/{s}", {"statement_type": b}, S, b))
+        # tier 5: daily price ratios, 5-year windows, newest first
+        params, meta = _year_chain("year", "from", "to", 5, y)
+        add(_row(5, rank, "daily-price-ratios", f"/daily-price-ratios/{s}", {"statement_type": b, **params}, S, b, volatile=True, meta=meta))
+    # tier 3: dividends and corporate actions (one wide window; split if refused)
+    add(_row(3, rank, "dividend", f"/dividend/{s}", {}, S))
+    add(_row(3, rank, "corporate-actions", "/corporate-actions/all", {"symbol": S, "from_date": f"{FLOOR_YEAR}-01-01", "to_date": f"{y + 1}-12-31"}, S,
+             volatile=True, meta={"split": True, "fmt": "date", "from_key": "from_date", "to_key": "to_date", "min_days": 31}))
+    # tier 4: announcements (yearly windows, newest first), profile, peers, quote
+    params, meta = _year_chain("date", "from_date", "to_date", 1, y, min_days=90)    # never split a company's year below ~3 months (cost guard)
+    add(_row(4, rank, "corp-announcements", "/corp-announcements", {"symbol": S, **params}, S, volatile=True, meta=meta))
+    add(_row(4, rank, "company-profile", f"/company-profile/{s}", {}, S))
+    add(_row(4, rank, "peers:sector", f"/peers/{s}", {}, S))
+    add(_row(4, rank, "peers:industry", f"/peers/{s}", {"group": "industry"}, S))
+    add(_row(4, rank, "quote", "/quote", {"symbol": S}, S, volatile=True))
+    # tier 5: daily quotes: from 1990 in one request; if refused, 5-year windows newest first
+    add(_row(5, rank, "daily-quotes", f"/daily-quotes/{s}", {"from": str(FLOOR_YEAR), "to": str(y)}, S, volatile=True,
+             meta={"split": True, "fmt": "year", "from_key": "from", "to_key": "to", "fallback_chain": 5}))
+    return rows
+
+
+def market_rows(today: date) -> List[Dict[str, Any]]:
+    y = today.year
+    rows = [_row(0, 0, "stock-symbols", "/stock-symbols", {}, volatile=True),
+            _row(0, 0, "index:daily-feed", "/index/market-price/daily-feed", {}, volatile=True),
+            _row(0, 0, "quote:market", "/quote", {}, volatile=True)]          # no symbol: the whole market in one answer (screener/listing.py)
+    for ep in ("results-calendar", "ipo-calendar"):
+        params, meta = _year_chain("date", "from_date", "to_date", 1, y + 1)     # next year too: calendars look ahead
+        rows.append(_row(0, 0, ep, f"/{ep}", params, volatile=True, meta=meta))
+    params, meta = _year_chain("date", "from_date", "to_date", 1, y)
+    rows.append(_row(0, 0, "investor-call-transcripts", "/investor-call-transcripts", params, volatile=True, meta=meta))
+    for cat in ("monthly_index", "core_infra"):
+        rows.append(_row(0, 0, f"commodity-list:{cat}", "/commodity-list", {"category": cat}, volatile=True))
+    return rows
+
+
+def derived_rows(row: Dict[str, Any], payload: Any, today: date) -> List[Dict[str, Any]]:
+    """Requests that can only be planned once another answer is in: each index's history from the daily feed, each commodity from its list."""
+    out: List[Dict[str, Any]] = []
+    lst = _longest_list(payload) or []
+    if row["endpoint"] == "index:daily-feed":
+        codes = sorted({str(r.get("index_symbol") or "").strip().upper() for r in lst if isinstance(r, dict)} - {""})
+        for code in codes:
+            for ep, path in (("index:valuation-historical", "/index/valuation/historical"), ("index:price-historical", "/index/market-price/historical")):
+                params, meta = _year_chain("date", "from_date", "to_date", 5, today.year)
+                out.append(_row(0, 0, ep, path, {"index_symbol": code, **params}, volatile=True, meta=meta))
+    elif row["endpoint"].startswith("commodity-list:"):
+        codes = sorted({str(r.get("code") or "") for r in lst if isinstance(r, dict)} - {""})
+        for code in codes:
+            if re.fullmatch(r"[0-9]{1,12}", code):
+                out.append(_row(0, 0, "commodity-price", f"/commodity-price/{code}", {}, volatile=True))
+                out.append(_row(0, 0, "commodity-pct-change", f"/commodity-pct-change/{code}", {}, volatile=True))
+    return out
+
+
+def next_window(row: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """The next older window of a chain, or None at the floor."""
+    m, p = row["meta"], dict(row["params"])
+    a = int(str(p[m["from_key"]])[:4])
+    to = a - 1
+    if to < m.get("floor", FLOOR_YEAR):
+        return None
+    params, _ = _year_chain(m["fmt"], m["from_key"], m["to_key"], m["step"], to, m.get("floor", FLOOR_YEAR), m.get("min_days", 7))
+    p.update(params)
+    return _row(row["tier"], row["rank"], row["endpoint"], row["path"], p, row.get("symbol"), row.get("basis"), row.get("volatile", False),
+                {**m, "empties": m.get("empties", 0)})
+
+
+def split_window(row: Dict[str, Any]) -> Optional[List[Dict[str, Any]]]:
+    """Two halves of a refused window, or None when it cannot be split further."""
+    m, p = row["meta"], row["params"]
+    fk, tk = m.get("from_key"), m.get("to_key")
+    if not fk or fk not in p or tk not in p:
+        return None
+    if int(m.get("depth", 0)) >= MAX_SPLIT_DEPTH:
+        return None
+    child_meta = {k: v for k, v in m.items() if k not in ("chain", "fallback_chain", "empties", "refusals")}
+    child_meta["split"], child_meta["depth"] = True, int(m.get("depth", 0)) + 1
+    if m.get("fmt") == "year":
+        a, b = int(p[fk]), int(p[tk])
+        if b <= a:
+            return None
+        mid = (a + b) // 2
+        halves = [(str(a), str(mid)), (str(mid + 1), str(b))]
+    else:
+        a, b = date.fromisoformat(p[fk]), date.fromisoformat(p[tk])
+        if (b - a).days < max(2, 2 * int(m.get("min_days", 7))):
+            return None
+        mid = a + (b - a) / 2
+        halves = [(a.isoformat(), mid.isoformat()), ((mid + timedelta(days=1)).isoformat(), b.isoformat())]
+    return [_row(row["tier"], row["rank"], row["endpoint"], row["path"], {**p, fk: x, tk: z}, row.get("symbol"), row.get("basis"),
+                 row.get("volatile", False), child_meta, parent=row["req_key"]) for x, z in halves]
+
+
+def fallback_chain(row: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """Daily quotes asked from 1990 in one request and refused: 5-year windows, newest first."""
+    m, p = row["meta"], row["params"]
+    step = int(m.get("fallback_chain") or 0)
+    if not step:
+        return None
+    params, meta = _year_chain(m["fmt"], m["from_key"], m["to_key"], step, int(p[m["to_key"]]))
+    return _row(row["tier"], row["rank"], row["endpoint"], row["path"], {**p, **params}, row.get("symbol"), row.get("basis"), row.get("volatile", False),
+                meta, parent=row["req_key"])
+
+
+# ------------------------------------------------------------------------------------------------ reading an answer
+LIST_KEYS = ("financials", "ratios", "price_ratios", "price", "prices", "dividend", "dividends", "segment_revenues", "segments", "notes", "ownerships",
+             "rows", "peers", "data", "results", "items", "ipos", "calendar", "announcements", "transcripts", "quotes")
+
+
+def _longest_list(payload: Any) -> Optional[list]:
+    if isinstance(payload, list):
+        return payload
+    if isinstance(payload, dict):
+        for k in LIST_KEYS:
+            if isinstance(payload.get(k), list):
+                return payload[k]
+        lists = [v for v in payload.values() if isinstance(v, list)]
+        if lists:
+            return max(lists, key=len)
+    return None
+
+
+_MON = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
+
+
+def _period(v: Any) -> Optional[str]:
+    """A period in a sortable form: YYYY-MM-DD, YYYY-MM or YYYY. None for TTM and anything unknown."""
+    if v is None or isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        n = int(v)
+        if 19000101 <= n <= 21001231:
+            return f"{n // 10000:04d}-{n // 100 % 100:02d}-{n % 100:02d}"
+        if 1900 <= n <= 2100:
+            return f"{n:04d}"
+        return None
+    s = str(v).strip()
+    if not s or s.upper() == "TTM":
+        return None
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", s)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    m = re.match(r"^(\d{1,2})[-/ ]([A-Za-z]{3})[A-Za-z]*[-/ ](\d{4})", s)
+    if m and m.group(2).lower() in _MON:
+        return f"{m.group(3)}-{_MON[m.group(2).lower()]:02d}-{int(m.group(1)):02d}"
+    m = re.match(r"^([A-Za-z]{3})[A-Za-z]*[-' ]+(\d{4})$", s)
+    if m and m.group(1).lower() in _MON:
+        return f"{m.group(2)}-{_MON[m.group(1).lower()]:02d}"
+    m = re.match(r"^(\d{8})$", s)
+    if m:
+        return _period(int(s))
+    m = re.match(r"^(\d{4})$", s)
+    return s if m else None
+
+
+PERIOD_KEYS = ("period_end", "result_date", "quote_date", "date", "announcement_date", "tradetime", "ex_date", "record_date", "year", "header", "period")
+
+
+def summarise(payload: Any) -> Tuple[Optional[int], Optional[str], Optional[str]]:
+    """(rows, first period, last period) of an answer, whatever its shape. rows is None when the shape is unknown."""
+    lst = _longest_list(payload)
+    periods: List[str] = []
+    if isinstance(payload, dict) and isinstance(payload.get("columns"), list):      # shareholding pattern: periods are the columns
+        periods += [p for p in (_period(c) for c in payload["columns"]) if p]
+    if lst is None:
+        if isinstance(payload, dict) and _has_rows(payload):
+            for k in PERIOD_KEYS:
+                p = _period(payload.get(k))
+                if p:
+                    periods.append(p)
+            return 1, (min(periods) if periods else None), (max(periods) if periods else None)
+        return (0 if payload in ({}, [], None) else None), None, None
+    for r in lst:
+        if isinstance(r, dict):
+            for k in PERIOD_KEYS:
+                p = _period(r.get(k))
+                if p:
+                    periods.append(p)
+                    break
+    return len(lst), (min(periods) if periods else None), (max(periods) if periods else None)
+
+
+def error_in(payload: Any) -> Optional[str]:
+    """A 200 answer that is really an error: a status other than success, or only a message."""
+    if isinstance(payload, dict):
+        st = payload.get("status")
+        if isinstance(st, str) and st.strip().lower() not in ("success", "ok", "true"):
+            return f"status {st}: {payload.get('message') or payload.get('error') or ''}".strip()
+        if set(payload) and set(payload) <= {"message", "error", "detail", "errors", "status", "code"} and (payload.get("error") or payload.get("message")):
+            return str(payload.get("error") or payload.get("message"))[:200]
+    return None
+
+
+# ------------------------------------------------------------------------------------------------ plan building
+async def _ranks(conn) -> Dict[str, int]:
+    """Larger companies first: by the latest market cap the site holds (Rs crore)."""
+    try:
+        rows = await conn.fetch("SELECT symbol, max(market_cap) AS mc FROM listing_quotes WHERE market_cap IS NOT NULL GROUP BY symbol ORDER BY mc DESC")
+    except Exception:
+        return {}
+    return {r["symbol"].upper(): i + 1 for i, r in enumerate(rows)}
+
+
+async def insert_rows(conn, rows: Iterable[Dict[str, Any]]) -> int:
+    rows = list(rows)
+    if not rows:
+        return 0
+    n = 0
+    for i in range(0, len(rows), 2000):
+        part = rows[i:i + 2000]
+        n += await conn.fetchval(
+            "WITH ins AS (INSERT INTO finedge_plan (req_key, tier, rank, endpoint, path, params, symbol, basis, volatile, meta, parent) "
+            "SELECT * FROM unnest($1::text[], $2::smallint[], $3::int[], $4::text[], $5::text[], $6::jsonb[], $7::text[], $8::text[], $9::bool[], $10::jsonb[], $11::text[]) "
+            "ON CONFLICT (req_key) DO NOTHING RETURNING 1) SELECT count(*) FROM ins",
+            [r["req_key"] for r in part], [r["tier"] for r in part], [r["rank"] for r in part], [r["endpoint"] for r in part], [r["path"] for r in part],
+            [json.dumps(r["params"]) for r in part], [r.get("symbol") for r in part], [r.get("basis") for r in part], [bool(r.get("volatile")) for r in part],
+            [json.dumps(r.get("meta") or {}) for r in part], [r.get("parent") for r in part])
+    return n
+
+
+async def build_plan(store, client, today: Optional[date] = None) -> Dict[str, Any]:
+    """The plan from FinEdge's own company list (the answer is kept as a tier-0 row, so the manifest states the universe)."""
+    today = today or datetime.now(IST).date()
+    status, body = await client.get_raw("/stock-symbols", timeout=60)
+    if status in (401, 403):
+        raise KeyRefused(status)
+    if status != 200:
+        raise FinEdgeError("/stock-symbols", status, redact(body[:200]))
+    payload = json.loads(body)
+    symbols = payload if isinstance(payload, list) else (payload or {}).get("data") or []
+    async with store.pool.acquire() as conn:
+        refreshed = await refresh_volatile(conn) if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_plan)") else 0
+        ranks = await _ranks(conn)
+        big = len(ranks) + 1
+        market = market_rows(today)
+        added = await insert_rows(conn, market)
+        planned, seen, batch = len(market), set(), []
+        for r in sorted(symbols, key=lambda r: (ranks.get(str(r.get("symbol") or "").upper(), big), str(r.get("symbol") or ""))):
+            sym = str(r.get("symbol") or "").strip()
+            if not sym or sym.upper() in seen:
+                continue
+            seen.add(sym.upper())
+            batch += company_rows(sym, ranks.get(sym.upper(), big), today)
+            if len(seen) % 100 == 0:                     # 100 companies at a time: the whole plan never sits in memory
+                added += await insert_rows(conn, batch)
+                planned, batch = planned + len(batch), []
+        added += await insert_rows(conn, batch)
+        planned += len(batch)
+        ss = next(r for r in market if r["endpoint"] == "stock-symbols")
+        await store_answer(conn, ss, 200, body, "capture")
+        await conn.execute("UPDATE finedge_plan SET state = 'ok', done_at = now(), last_status = 200 WHERE req_key = $1", ss["req_key"])
+        from .flows import set_meta
+        await set_meta(conn, META_PLAN, {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "companies": len(seen), "planned": planned,
+                                         "added": added, "refreshed": refreshed})
+    return {"companies": len(seen), "planned": planned, "added": added, "refreshed": refreshed}
+
+
+async def refresh_volatile(conn) -> int:
+    """The weekly refresh: snapshots (quote, ownership, the index feed, commodity lists) and every window that reached up to the day it was fetched
+    (this year's announcements, calendars, corporate actions to next year, the newest price windows) are asked again, so nothing after the capture
+    day is missed. Older windows and fixed requests are never asked twice (except by the 1% re-check). The daily series (tier 5) are not refreshed: each
+    would add a full new copy every week, and the exchange files already carry the newest days."""
+    return int(await conn.fetchval(
+        "WITH r AS (UPDATE finedge_plan SET state = 'pending', attempts = 0, next_try_at = now(), recheck = false WHERE state IN ('ok', 'empty') AND volatile AND tier < 5 "
+        "AND NOT recheck AND (NOT (meta ? 'to_key') OR (params ->> (meta ->> 'to_key')) >= to_char(done_at, CASE WHEN meta ->> 'fmt' = 'year' THEN 'YYYY' ELSE 'YYYY-MM-DD' END)) "
+        "RETURNING 1) SELECT count(*) FROM r") or 0)
+
+
+# ------------------------------------------------------------------------------------------------ storing
+def clean_body(body: bytes) -> bytes:
+    """An answer exactly as received, except that the key (should the provider ever echo a request URL) never reaches the database."""
+    key = _KEY["value"] or os.environ.get("FINEDGE_API_KEY", "")
+    if key and key.encode() in body:
+        body = body.replace(key.encode(), b"***")
+    return _TOKEN_RE.sub(r"\1***", body.decode("latin-1")).encode("latin-1") if b"token=" in body.lower() else body
+
+
+async def store_answer(conn, row: Dict[str, Any], status: int, body: bytes, via: str, payload: Any = None) -> Dict[str, Any]:
+    body = clean_body(body)
+    sha = hashlib.sha256(body).hexdigest()
+    rows = first = last = None
+    if payload is None and status == 200:
+        try:
+            payload = json.loads(body)
+        except ValueError:
+            payload = None
+    if payload is not None:
+        rows, first, last = summarise(payload)
+    prev = await conn.fetchval("SELECT sha256 FROM finedge_raw WHERE req_key = $1 ORDER BY fetched_at DESC LIMIT 1", row["req_key"])
+    await conn.execute(
+        "INSERT INTO finedge_raw (req_key, endpoint, path, params, symbol, basis, http_status, bytes, sha256, body_gz, rows, first_period, last_period, via) "
+        "VALUES ($1, $2, $3, $4::jsonb, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) ON CONFLICT (req_key, sha256) DO NOTHING",
+        row["req_key"], row["endpoint"], row["path"], json.dumps(row["params"]), row.get("symbol"), row.get("basis"), status, len(body), sha,
+        gzip.compress(body, 6), rows, first, last, via)
+    return {"sha": sha, "prev": prev, "rows": rows, "first": first, "last": last}
+
+
+# ------------------------------------------------------------------------------------------------ the run
+class PlanUnavailable(Exception):
+    pass
+
+
+class KeyRefused(Exception):
+    def __init__(self, status: int):
+        super().__init__(f"FinEdge refused the key (HTTP {status})")
+        self.status = status
+
+
+def market_hours(now: Optional[datetime] = None) -> bool:
+    t = (now or datetime.now(IST)).astimezone(IST)
+    return t.weekday() < 5 and (9, 15) <= (t.hour, t.minute) < (15, 30)
+
+
+async def give_up_killed(conn) -> int:
+    """Once a run, before the queue: a request the run was killed in the middle of (out of memory, a stall) MAX_ATTEMPTS times is failed with that
+    reason; a re-check row in the same position simply goes back to ok (its answer is already held)."""
+    await conn.execute("UPDATE finedge_plan SET state = 'ok', recheck = false, attempts = 0 WHERE state = 'pending' AND recheck AND attempts >= $1", MAX_ATTEMPTS)
+    return int(await conn.fetchval(
+        "WITH f AS (UPDATE finedge_plan SET state = 'failed', done_at = now(), reason = $1 WHERE state = 'pending' AND NOT recheck AND attempts >= $2 "
+        "AND next_try_at <= now() RETURNING 1) SELECT count(*) FROM f", f"the run stopped during this request {MAX_ATTEMPTS} times", MAX_ATTEMPTS) or 0)
+
+
+async def _claim(conn) -> Optional[Dict[str, Any]]:
+    r = await conn.fetchrow(
+        "UPDATE finedge_plan SET next_try_at = now() + $1::interval, attempts = attempts + 1 WHERE req_key = ("
+        "SELECT req_key FROM finedge_plan WHERE state = 'pending' AND next_try_at <= now() ORDER BY tier, rank, req_key FOR UPDATE SKIP LOCKED LIMIT 1) "
+        "RETURNING req_key, tier, rank, endpoint, path, params, symbol, basis, volatile, meta, attempts, recheck",
+        LEASE)
+    if not r:
+        return None
+    d = dict(r)
+    d["params"] = json.loads(d["params"]) if isinstance(d["params"], str) else d["params"]
+    d["meta"] = json.loads(d["meta"]) if isinstance(d["meta"], str) else (d["meta"] or {})
+    return d
+
+
+async def _finish(conn, row: Dict[str, Any], state: str, status: Optional[int], reason: Optional[str]) -> None:
+    await conn.execute("UPDATE finedge_plan SET state = $2, last_status = $3, reason = $4, done_at = now(), recheck = false WHERE req_key = $1",
+                       row["req_key"], state, status, (redact(reason)[:300] if reason else None))
+
+
+async def recheck_answer(conn, row: Dict[str, Any], status: Optional[int], body: bytes, stats: Dict[str, Any]) -> str:
+    """The weekly re-check: the answer is stored (as a new version if it changed) and compared; the request keeps its state (ok) whatever comes back."""
+    if status == 200:
+        got = await store_answer(conn, row, status, body, "recheck")
+        result = "recheck_same" if got["prev"] == got["sha"] else "recheck_changed"
+    else:
+        result = "recheck_unanswered"
+    stats[result] += 1
+    await conn.execute("UPDATE finedge_plan SET state = 'ok', recheck = false, attempts = 0 WHERE req_key = $1", row["req_key"])
+    return result
+
+
+async def handle(conn, row: Dict[str, Any], status: int, body: bytes, today: date, stats: Dict[str, Any]) -> str:
+    """Store one answer and decide what happens to its row (and what to ask next). Returns the row's new state."""
+    if row.get("recheck"):
+        return await recheck_answer(conn, row, status, body, stats)
+    via = "capture"
+    payload, err = None, None
+    if status == 200:
+        try:
+            payload = json.loads(body) if body else None
+        except ValueError:
+            err = "the answer was not JSON"
+        err = err or error_in(payload)
+    meta = row["meta"] or {}
+    refused = (400 <= status < 500 and status not in (401, 403, 404, 429)) or (status == 200 and err is not None)
+    if refused and (meta.get("split") or meta.get("chain") or meta.get("fallback_chain")):
+        more = fallback_chain(row) if meta.get("fallback_chain") else None
+        halves = [more] if more else split_window(row)
+        if halves:
+            if status != 200 or body:
+                await store_answer(conn, row, status, body, via)
+            await insert_rows(conn, halves)
+            refusals = int(meta.get("refusals", 0)) + 1
+            if meta.get("chain") and refusals < MAX_REFUSALS:      # a window refused again and again: the endpoint does not take it, stop walking back
+                nxt = next_window({**row, "meta": {**meta, "empties": meta.get("empties", 0), "refusals": refusals}})
+                if nxt:
+                    await insert_rows(conn, [nxt])
+            reason = f"HTTP {status}: {err or redact(body[:160].decode('utf-8', 'replace'))}; asked again in narrower windows"
+            await _finish(conn, row, "split", status, reason)
+            stats["split"] += 1
+            return "split"
+    if status == 404 or (status == 200 and err is None):
+        got = await store_answer(conn, row, status, body, via, payload)
+        empty = status == 404 or not _has_rows(payload) or got["rows"] == 0
+        state = "empty" if empty else "ok"
+        reason = ("404 not found" if status == 404 else "answered with no rows") if empty else None
+        await _finish(conn, row, state, status, reason)
+        stats[state] += 1
+        if meta.get("chain"):
+            empties = meta.get("empties", 0) + 1 if empty else 0
+            if empties < 2:
+                nxt = next_window({**row, "meta": {**meta, "empties": empties, "refusals": 0}})
+                if nxt:
+                    await insert_rows(conn, [nxt])
+        if state == "ok":
+            extra = derived_rows(row, payload, today)
+            if extra:
+                stats["derived"] += await insert_rows(conn, extra)
+        return state
+    # anything else is a failure of this request (a refused fixed request, or an error answer)
+    if status or body:
+        await store_answer(conn, row, status, body, via)
+    reason = f"HTTP {status}: {err or redact(body[:160].decode('utf-8', 'replace'))}"
+    await _finish(conn, row, "failed", status, reason)
+    stats["failed"] += 1
+    return "failed"
+
+
+async def _retry_later(conn, row: Dict[str, Any], reason: str, stats: Dict[str, Any]) -> None:
+    """A network failure or a 5xx: asked again later; failed with its reason after MAX_ATTEMPTS. A re-check is simply counted as unanswered."""
+    if row.get("recheck"):
+        await recheck_answer(conn, row, None, b"", stats)
+        return
+    if row["attempts"] >= MAX_ATTEMPTS:
+        await _finish(conn, row, "failed", None, f"{reason} ({row['attempts']} tries)")
+        stats["failed"] += 1
+    else:
+        await conn.execute("UPDATE finedge_plan SET next_try_at = now() + $2::interval, reason = $3 WHERE req_key = $1",
+                           row["req_key"], timedelta(minutes=10 * row["attempts"]), redact(reason)[:300])
+        stats["retry_later"] += 1
+
+
+async def _throttled(conn, row: Dict[str, Any], status: int, stats: Dict[str, Any]) -> None:
+    """A throttle: back in the queue for 15 minutes, not counted as a try. A request answered "busy" MAX_THROTTLES times is failed with that reason
+    (an endpoint that is simply broken must not keep the job busy for ever); a re-check row goes back to ok."""
+    n = int((row.get("meta") or {}).get("throttles", 0)) + 1
+    if n >= MAX_THROTTLES:
+        if row.get("recheck"):
+            await recheck_answer(conn, row, None, b"", stats)
+        else:
+            await _finish(conn, row, "failed", status, f"HTTP {status} (busy) {n} times in a row")
+            stats["failed"] += 1
+        return
+    await conn.execute("UPDATE finedge_plan SET attempts = greatest(attempts - 1, 0), next_try_at = now() + $2::interval, "
+                       "meta = jsonb_set(meta, '{throttles}', to_jsonb($3::int)) WHERE req_key = $1", row["req_key"], THROTTLE_REQUEUE, n)
+
+
+async def _undo_claim(conn, row: Dict[str, Any], later: timedelta) -> None:
+    await conn.execute("UPDATE finedge_plan SET attempts = greatest(attempts - 1, 0), next_try_at = now() + $2::interval WHERE req_key = $1",
+                       row["req_key"], later)
+
+
+async def start_recheck(conn, now: datetime) -> Optional[int]:
+    """Once a week: about 1% of the finished, unchanging requests go back in the queue to be fetched again and compared."""
+    from .flows import get_meta, set_meta
+    last = await get_meta(conn, META_RECHECK)
+    at = datetime.fromisoformat(last["at"]) if last and last.get("at") else None
+    if at and now - at < RECHECK_EVERY:
+        return None
+    ok = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'ok' AND NOT volatile")
+    if not ok and await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_plan WHERE state = 'pending' AND NOT recheck)"):
+        return None                                   # nothing finished yet: the re-check waits for the first answers
+    n = max(1, int(ok * RECHECK_SHARE)) if ok else 0
+    picked = int(await conn.fetchval(
+        "WITH p AS (SELECT req_key FROM finedge_plan WHERE state = 'ok' AND NOT volatile ORDER BY random() LIMIT $1), "
+        "u AS (UPDATE finedge_plan f SET state = 'pending', recheck = true, attempts = 0, next_try_at = now() FROM p WHERE f.req_key = p.req_key RETURNING 1) "
+        "SELECT count(*) FROM u", n) or 0)
+    previous = {k: last.get(k) for k in ("at", "picked", "same", "changed", "unanswered")} if last else None
+    await set_meta(conn, META_RECHECK, {"at": now.isoformat(timespec="seconds"), "picked": picked, "same": 0, "changed": 0, "unanswered": 0, "previous": previous})
+    return picked
+
+
+async def _add_recheck_counts(conn, same: int, changed: int, unanswered: int = 0) -> None:
+    if not (same or changed or unanswered):
+        return
+    from .flows import get_meta, set_meta
+    m = await get_meta(conn, META_RECHECK) or {}
+    m["same"], m["changed"] = int(m.get("same") or 0) + same, int(m.get("changed") or 0) + changed
+    m["unanswered"] = int(m.get("unanswered") or 0) + unanswered
+    await set_meta(conn, META_RECHECK, m)
+
+
+async def report(conn) -> Dict[str, Any]:
+    """The completeness report: per tier, endpoint and basis, how many requests are planned, ok, empty, failed, split and pending; bytes stored;
+    the time left at the current pace; the main failure reasons; how deep each endpoint goes."""
+    rows = await conn.fetch("SELECT tier, endpoint, coalesce(basis, '-') AS basis, state, count(*) AS n FROM finedge_plan GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3")
+    table: Dict[str, Dict[str, int]] = {}
+    totals = {"planned": 0, "ok": 0, "empty": 0, "failed": 0, "split": 0, "pending": 0}
+    tiers: Dict[int, Dict[str, int]] = {}
+    for r in rows:
+        k = f"{r['tier']}|{r['endpoint']}|{r['basis']}"
+        t = table.setdefault(k, {"planned": 0, "ok": 0, "empty": 0, "failed": 0, "split": 0, "pending": 0})
+        t[r["state"]] += r["n"]
+        t["planned"] += r["n"]
+        totals[r["state"]] += r["n"]
+        totals["planned"] += r["n"]
+        tt = tiers.setdefault(r["tier"], {"planned": 0, "ok": 0, "empty": 0, "failed": 0, "split": 0, "pending": 0})
+        tt[r["state"]] += r["n"]
+        tt["planned"] += r["n"]
+    stored = await conn.fetchrow("SELECT count(*) AS answers, coalesce(sum(bytes), 0) AS raw_bytes, pg_total_relation_size('finedge_raw') AS stored_bytes FROM finedge_raw")
+    reasons = await conn.fetch("SELECT left(reason, 120) AS reason, count(*) AS n FROM finedge_plan WHERE state = 'failed' GROUP BY 1 ORDER BY 2 DESC LIMIT 8")
+    depth = await conn.fetch("SELECT endpoint, min(first_period) AS first, max(last_period) AS last FROM finedge_raw WHERE first_period IS NOT NULL GROUP BY 1 ORDER BY 1")
+    secs = totals["pending"] * AVG_GAP_S / DUTY      # requests planned so far; walking history back adds windows as it goes
+    return {"totals": totals, "tiers": {str(k): v for k, v in sorted(tiers.items())}, "byEndpoint": table,
+            "answers": stored["answers"], "rawBytes": int(stored["raw_bytes"]), "storedBytes": int(stored["stored_bytes"]),
+            "etaHours": round(secs / 3600, 1), "failedReasons": [dict(r) for r in reasons],
+            "depth": {r["endpoint"]: {"first": r["first"], "last": r["last"]} for r in depth}}
+
+
+def _disk_pct() -> Optional[float]:
+    from .jobs.resources import disk_percent
+    return disk_percent("/")
+
+
+async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = None, clock=time.monotonic, sleep=asyncio.sleep,
+              interval: Optional[float] = None, disk=_disk_pct) -> Dict[str, Any]:
+    """One time-boxed run: build or refresh the plan when due, start the weekly re-check when due, then work the queue until the time is up,
+    the queue is empty, the disk is 80% full or the key is refused. Writes the summary to flows_meta (finedge-capture:last). The export is its own
+    job (export-finedge-capture), so a long export never eats this run's time box."""
+    from .flows import get_meta, set_meta
+    install_redaction(client.settings.finedge_api_key or "")
+    started, deadline = clock(), clock() + max_minutes * 60
+    today = today or datetime.now(IST).date()
+    stats = {"calls": 0, "ok": 0, "empty": 0, "failed": 0, "split": 0, "derived": 0, "throttled": 0, "retry_later": 0, "recheck_same": 0,
+             "recheck_changed": 0, "recheck_unanswered": 0, "pauses": 0}
+    stop, plan_info, recheck = "queue empty", None, None
+    async with store.pool.acquire() as lock_conn:
+        if not await lock_conn.fetchval("SELECT pg_try_advisory_lock(hashtext('finedge-capture'))"):
+            return {"status": "busy", "stop": "another capture run holds the lock", "run": stats}
+        try:
+            try:
+                async with store.pool.acquire() as conn:
+                    last_plan = await get_meta(conn, META_PLAN)
+                at = datetime.fromisoformat(last_plan["at"]) if last_plan and last_plan.get("at") else None
+                if at is None or datetime.now(timezone.utc) - at >= PLAN_EVERY:
+                    stats["calls"] += 1
+                    try:
+                        plan_info = await build_plan(store, client, today)
+                    except KeyRefused:
+                        raise
+                    except (FinEdgeError, ValueError, KeyError) as exc:      # the company list did not come: carry on with the plan already held
+                        plan_info = {"error": redact(exc)[:200]}
+                        if at is None:
+                            raise PlanUnavailable(plan_info["error"]) from exc
+                async with store.pool.acquire() as conn:
+                    await give_up_killed(conn)
+                async with store.pool.acquire() as conn:
+                    recheck = await start_recheck(conn, datetime.now(timezone.utc))
+                throttles: List[float] = []
+                last_disk = -1e9
+                while clock() < deadline:
+                    if clock() - last_disk >= 60:
+                        pct, last_disk = disk(), clock()
+                        if pct is not None and pct >= DISK_STOP_PCT:
+                            stop = f"disk {pct}% full (stops at {DISK_STOP_PCT:.0f}%)"
+                            break
+                    async with store.pool.acquire() as conn:
+                        row = await _claim(conn)
+                    if row is None:
+                        stop = "queue empty"
+                        break
+                    gap = interval if interval is not None else (INTERVAL_MARKET_S if market_hours() else INTERVAL_S)
+                    t0 = clock()
+                    stats["calls"] += 1
+                    before = (stats["recheck_same"], stats["recheck_changed"], stats["recheck_unanswered"])
+                    try:
+                        status, body = await client.get_raw(row["path"], row["params"], timeout=60)
+                    except FinEdgeError as exc:
+                        async with store.pool.acquire() as conn:
+                            await _retry_later(conn, row, f"network: {redact(exc)}", stats)
+                        status, body = None, b""
+                    if status in (401, 403):
+                        async with store.pool.acquire() as conn:
+                            await _undo_claim(conn, row, timedelta(0))
+                        raise KeyRefused(status)
+                    if status in (429, 503):
+                        stats["throttled"] += 1
+                        async with store.pool.acquire() as conn:
+                            await _throttled(conn, row, status, stats)
+                        now = clock()
+                        throttles = [t for t in throttles if now - t < THROTTLE_WINDOW_S] + [now]
+                        if len(throttles) >= THROTTLE_BURST:
+                            stats["pauses"] += 1
+                            throttles = []
+                            if clock() + THROTTLE_PAUSE_S >= deadline:
+                                stop = "FinEdge asked us to slow down 5 times in 5 minutes; the next run carries on"
+                                break
+                            await sleep(THROTTLE_PAUSE_S)
+                    elif status is not None and status >= 500:
+                        async with store.pool.acquire() as conn:
+                            await _retry_later(conn, row, f"HTTP {status}", stats)
+                    elif status is not None:
+                        async with store.pool.acquire() as conn, conn.transaction():
+                            await handle(conn, row, status, body, today, stats)
+                    after = (stats["recheck_same"], stats["recheck_changed"], stats["recheck_unanswered"])
+                    if after != before:
+                        async with store.pool.acquire() as conn:
+                            await _add_recheck_counts(conn, *(a - b for a, b in zip(after, before)))
+                    wait = gap - (clock() - t0)                  # the same gap after every answer, a throttle included
+                    if wait > 0:
+                        await sleep(wait)
+                else:
+                    stop = "time is up; the next run carries on"
+            except PlanUnavailable as exc:
+                stop = f"the company list could not be read, so no plan yet: {exc}"
+            except KeyRefused as exc:
+                stop = str(exc)
+                stats["key_refused"] = exc.status
+                async with store.pool.acquire() as conn:
+                    await set_meta(conn, META_KEY, {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "status": exc.status})
+            async with store.pool.acquire() as conn:
+                rep = await report(conn)
+                summary = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stop": redact(stop), "seconds": round(clock() - started),
+                           "run": stats, "plan": plan_info, "recheckStarted": recheck, "disk": disk(), "report": rep,
+                           "recheck": await get_meta(conn, META_RECHECK)}
+                await set_meta(conn, META_LAST, json.loads(redact(json.dumps(summary, default=str))))
+        finally:
+            await lock_conn.execute("SELECT pg_advisory_unlock(hashtext('finedge-capture'))")
+    return summary
+
+
+def one_line(summary: Dict[str, Any]) -> str:
+    """The last line of the job's output, shown as the run's reason on the jobs status page."""
+    t = (summary.get("report") or {}).get("totals") or {}
+    r = summary.get("run") or {}
+    return (f"finedge capture: {r.get('calls', 0)} calls this run; {t.get('ok', 0) + t.get('empty', 0) + t.get('failed', 0) + t.get('split', 0)} of "
+            f"{t.get('planned', 0)} done (ok {t.get('ok', 0)}, empty {t.get('empty', 0)}, failed {t.get('failed', 0)}), {t.get('pending', 0)} left; "
+            f"{(summary.get('report') or {}).get('storedBytes', 0) / 1e6:.0f} MB; stopped: {summary.get('stop')}")
+
+
+# ------------------------------------------------------------------------------------------------ export
+def _disk_bytes() -> Optional[Dict[str, int]]:
+    from .storage import disk as disk_now
+    return disk_now()
+
+
+def _sha_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _prune_exports(out: Path, keep: int = EXPORTS_KEPT) -> None:
+    """Keep the newest `keep` complete exports (a manifest and its files); remove older ones and any half-written file."""
+    for part in out.glob("*.part"):
+        part.unlink(missing_ok=True)
+    stamps = sorted((m.name[len("manifest_"):-len(".json")] for m in out.glob("manifest_*.json")), reverse=True)
+    for old in stamps[keep:]:
+        for f in out.glob(f"*_{old}.*"):
+            f.unlink(missing_ok=True)
+
+
+def _line(r) -> str:
+    """One exported answer: the request, its metadata, and the answer text exactly as stored (sha256 of body_text in UTF-8 equals the stored sha256;
+    an answer that is not UTF-8 is given as base64 in body_b64 instead)."""
+    raw = gzip.decompress(r["body_gz"])
+    params = json.loads(r["params"]) if isinstance(r["params"], str) else r["params"]
+    out = {"source": "finedge", "req_key": r["req_key"], "endpoint": r["endpoint"], "path": r["path"], "params": params, "symbol": r["symbol"],
+           "basis": r["basis"], "fetched_at": r["fetched_at"].isoformat(), "http_status": r["http_status"], "bytes": r["bytes"], "sha256": r["sha256"],
+           "rows": r["rows"], "first_period": r["first_period"], "last_period": r["last_period"], "via": r["via"]}
+    try:
+        out["body_text"] = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        import base64
+        out["body_b64"] = base64.b64encode(raw).decode("ascii")
+    return json.dumps(out, default=str, ensure_ascii=False) + "\n"
+
+
+SELECT_TIER = ("SELECT r.id, r.req_key, r.endpoint, r.path, r.params, r.symbol, r.basis, r.fetched_at, r.http_status, r.bytes, r.sha256, r.body_gz, "
+               "r.rows, r.first_period, r.last_period, r.via FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key "
+               "WHERE p.tier = $1 AND r.id > $2 AND r.id <= $3 ORDER BY r.id LIMIT 100")
+
+
+async def _write_part(conn, tier: int, after_id: int, max_id: int, path: Path, deadline: Optional[float], clock) -> Tuple[int, int, bool]:
+    """Up to PART_LINES answers of one tier after `after_id` into one gzip file. (lines, last id written, whether the tier is finished)."""
+    n, last = 0, after_id
+    with gzip.open(path, "wt", encoding="utf-8", compresslevel=6) as fh:
+        while n < PART_LINES and not (deadline and clock() >= deadline and n):   # time up: the part ends here, complete, and the tier carries on next run
+            batch = await conn.fetch(SELECT_TIER, tier, last, max_id)
+            if not batch:
+                return n, last, True
+            for r in batch:
+                fh.write(_line(r))
+            n, last = n + len(batch), batch[-1]["id"]
+    finished = not await conn.fetchval("SELECT EXISTS (" + SELECT_TIER.replace(" ORDER BY r.id LIMIT 100", "") + ")", tier, last, max_id)
+    return n, last, finished
+
+
+async def export(store, out_dir: str, max_minutes: Optional[float] = None, clock=time.monotonic, disk_bytes=_disk_bytes) -> Dict[str, Any]:
+    """The capture as gzipped NDJSON, per tier in parts of at most PART_LINES answers, and manifest_<stamp>.json with every part's lines and sha256.
+    Resumable mid-tier: the parts already written and where the tier stopped are kept in META_EXPORT_RUN, and the next run carries on (only the
+    part being written when the time ran out is written again). Each tier exports the answers held when it started (its `max_id`), so the counts
+    are exact. Before each part the disk must stay under 80% with it added. Keeps the last EXPORTS_KEPT exports."""
+    from .flows import get_meta, set_meta
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    deadline = clock() + max_minutes * 60 if max_minutes else None
+    async with store.pool.acquire() as conn:
+        state = await get_meta(conn, META_EXPORT_RUN) or {}
+        stamp = state.get("stamp") or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        done: Dict[str, Any] = state.get("done") or {}
+        for part in out.glob("*.part"):
+            part.unlink(missing_ok=True)
+        tiers = [r["tier"] for r in await conn.fetch("SELECT DISTINCT p.tier FROM finedge_plan p JOIN finedge_raw r ON r.req_key = p.req_key ORDER BY 1")]
+
+        async def save() -> None:
+            await set_meta(conn, META_EXPORT_RUN, {"stamp": stamp, "done": done})
+
+        for tier in tiers:
+            t = done.setdefault(str(tier), {"what": TIER_NAMES.get(tier), "parts": [], "lines": 0, "last_id": 0, "finished": False})
+            if t.get("max_id") is None:
+                t["max_id"] = int(await conn.fetchval("SELECT coalesce(max(r.id), 0) FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1", tier))
+                t["expected"] = int(await conn.fetchval("SELECT count(*) FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id <= $2",
+                                                        tier, t["max_id"]))
+            if t["parts"] and not all((out / x["file"]).is_file() for x in t["parts"]):     # the folder was wiped: write the tier again
+                t.update({"parts": [], "lines": 0, "last_id": 0, "finished": False})
+            while not t["finished"]:
+                if deadline and clock() >= deadline:
+                    await save()
+                    return {"status": "continues", "stamp": stamp, "tiersDone": sorted(k for k, v in done.items() if v["finished"]),
+                            "tiersLeft": [x for x in tiers if not done.get(str(x), {}).get("finished")]}
+                need = int(await conn.fetchval("SELECT coalesce(sum(length(r.body_gz)), 0) FROM (SELECT r.body_gz FROM finedge_raw r JOIN finedge_plan p "
+                                               "ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id > $2 AND r.id <= $3 ORDER BY r.id LIMIT $4) r",
+                                               tier, t["last_id"], t["max_id"], PART_LINES) or 0)
+                d = disk_bytes()
+                if d and (d["used"] + need * 1.2) / d["total"] * 100 >= DISK_STOP_PCT:
+                    await save()
+                    return {"status": "disk", "stamp": stamp, "reason": f"the next part of tier {tier} (about {need / 1e9:.2f} GB) would take the disk past {DISK_STOP_PCT:.0f}%"}
+                name = f"finedge_tier{tier}_p{len(t['parts']) + 1:03d}_{stamp}.ndjson.gz"
+                tmp = out / (name + ".part")
+                lines, last, finished = await _write_part(conn, tier, t["last_id"], t["max_id"], tmp, deadline, clock)
+                os.replace(tmp, out / name)
+                t["parts"].append({"file": name, "lines": lines, "sha256": _sha_file(out / name), "bytes": (out / name).stat().st_size})
+                t["lines"] += lines
+                t["last_id"], t["finished"] = last, finished
+                await save()
+        rep = await report(conn)
+        manifest = {"source": "FinEdge (finedgeapi.com), raw answers as received; for FinLit's own use only, not for resale",
+                    "format": "gzipped NDJSON, one answer a line; sha256 is of body_text encoded as UTF-8 (or of the bytes in body_b64)",
+                    "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stamp": stamp, "files": done, "plan": rep["totals"],
+                    "tiers": rep["tiers"], "countsMatch": bool(done) and all(v["lines"] == v["expected"] for v in done.values())}
+        (out / f"manifest_{stamp}.json").write_text(json.dumps(manifest, indent=1))
+        await set_meta(conn, META_EXPORT, manifest)
+        await conn.execute("DELETE FROM flows_meta WHERE key = $1", META_EXPORT_RUN)
+    _prune_exports(out)
+    return {"status": "done", **manifest}
+
+
+async def export_due(store) -> bool:
+    """The export job's probe: an export is half-way, or the capture queue is empty and there are answers newer than the last export (at most daily)."""
+    from .flows import get_meta
+    async with store.pool.acquire() as conn:
+        if await get_meta(conn, META_EXPORT_RUN):
+            return True
+        if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_plan WHERE state = 'pending' AND NOT recheck)"):
+            return False
+        newest = await conn.fetchval("SELECT max(fetched_at) FROM finedge_raw")
+        last = await get_meta(conn, META_EXPORT)
+    at = datetime.fromisoformat(last["created_at"]) if last and last.get("created_at") else None
+    return newest is not None and (at is None or (newest > at and datetime.now(timezone.utc) - at >= timedelta(days=1)))
+
+
+async def has_work(store) -> bool:
+    """The capture job's probe: a request is waiting (now or within 5 minutes), the plan was never built or is a week old, or the re-check is due.
+    Quiet for KEY_QUIET after FinEdge refused the key (one try then, not one every few minutes)."""
+    from .flows import get_meta
+    now = datetime.now(timezone.utc)
+    async with store.pool.acquire() as conn:
+        refused = await get_meta(conn, META_KEY)
+        if refused and now - datetime.fromisoformat(refused["at"]) < KEY_QUIET:
+            return False
+        if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_plan WHERE state = 'pending' AND next_try_at <= now() + interval '5 minutes')"):
+            return True
+        plan = await get_meta(conn, META_PLAN)
+        if not plan or now - datetime.fromisoformat(plan["at"]) >= PLAN_EVERY:
+            return True
+        rc = await get_meta(conn, META_RECHECK)
+        return bool(not rc or now - datetime.fromisoformat(rc["at"]) >= RECHECK_EVERY)

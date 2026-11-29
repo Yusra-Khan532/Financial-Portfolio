@@ -31,7 +31,10 @@ do_backup() {
   stamp="$(date -u '+%Y-%m-%d_%H%M%S')"
   tmp="$DIR/.tmp-$stamp.dump"
   out="$DIR/finlit-$stamp.dump"
-  if pg_dump --format=custom --compress=6 --no-owner --no-privileges --file="$tmp" && pg_restore --list "$tmp" >/dev/null 2>&1; then
+  # finedge_raw (the raw FinEdge capture, finlit/finedge_capture.py) is left out of every backup: its answers are already gzip-compressed, so each of
+  # the many backups kept would carry another full copy of it and fill the shared disk. Its table and the plan are still backed up; the capture's
+  # durable copy is the export the job writes itself (/data/exports/finedge_capture), and the job can always fetch again what is missing.
+  if pg_dump --format=custom --compress=6 --no-owner --no-privileges --exclude-table-data=finedge_raw --file="$tmp" && pg_restore --list "$tmp" >/dev/null 2>&1; then
     mv "$tmp" "$out"
     log "saved $out ($(du -h "$out" | cut -f1))"
     prune
