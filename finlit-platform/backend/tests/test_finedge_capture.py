@@ -1,0 +1,246 @@
+"""The FinEdge capture (finlit/finedge_capture.py). No test calls the network: answers come from the recorded fixtures (fixture_transport) or from a
+small mock that adds throttles, refusals and an echoed key on purpose. Every test checks the key never reaches a stored row, a summary or a log."""
+import gzip
+import json
+import logging
+from datetime import date
+from types import SimpleNamespace
+
+import httpx
+import pytest
+
+from finlit import finedge_capture as fc
+from finlit.finedge import FinEdgeClient, fixture_transport
+from finlit.jobs import probes
+from finlit.jobs.registry import by_name, limit_policy
+from test_integration import make_settings, store  # noqa: F401
+
+KEY = "SECRETKEY-test-123456"
+TODAY = date(2026, 11, 29)
+
+
+def test_plan_covers_both_bases_every_endpoint_and_never_the_key():
+    rows = fc.company_rows("M&M", 1, TODAY)
+    keys = [r["req_key"] for r in rows]
+    assert len(keys) == len(set(keys))                                         # one row per request
+    assert all("token" not in json.dumps(r["params"]).lower() and "token" not in r["req_key"].lower() for r in rows)
+    eps = {(r["endpoint"], r["basis"]) for r in rows}
+    for ep in ("financials:pl:annual", "financials:bs:quarterly", "financials:cf:quarterly", "segment-revenue", "notes:annual", "ratios:pr",
+               "financial-metrics:cu", "financial-metrics:av", "basic-financials", "annual-price-ratios", "daily-price-ratios"):
+        assert (ep, "c") in eps and (ep, "s") in eps, ep
+    for ep in ("shareholdings:pattern", "shareholdings:summary", "shareholdings:distribution", "shareholdings:declaration", "shareholdings:ownership-current",
+               "dividend", "corporate-actions", "corp-announcements", "company-profile", "peers:sector", "peers:industry", "quote", "daily-quotes"):
+        assert (ep, None) in eps, ep
+    assert rows[0]["path"].endswith("/M%26M")                                  # the symbol is encoded in the path as the client does
+    tiers = {r["endpoint"]: r["tier"] for r in rows}
+    assert tiers["shareholdings:pattern"] == 1 and tiers["financials:pl:annual"] == 2 and tiers["ratios:pr"] == 3
+    assert tiers["corp-announcements"] == 4 and tiers["daily-quotes"] == 5 and tiers["daily-price-ratios"] == 5
+    dq = next(r for r in rows if r["endpoint"] == "daily-quotes")
+    assert dq["params"] == {"from": "1990", "to": "2026"}
+    ca = next(r for r in rows if r["endpoint"] == "corporate-actions")
+    assert ca["params"]["from_date"] == "1990-01-01" and ca["params"]["to_date"] == "2027-12-31"
+    assert fc.req_key("/x", {"b": 2, "a": 1, "token": "zzz"}) == "/x?a=1&b=2"
+
+
+def test_market_rows_and_derived_requests():
+    eps = {r["endpoint"] for r in fc.market_rows(TODAY)}
+    assert {"stock-symbols", "index:daily-feed", "results-calendar", "ipo-calendar", "investor-call-transcripts", "commodity-list:monthly_index",
+            "commodity-list:core_infra"} <= eps
+    feed = fc._row(0, 0, "index:daily-feed", "/index/market-price/daily-feed")
+    out = fc.derived_rows(feed, [{"index_symbol": "NIF50"}, {"index_symbol": "nifbank"}], TODAY)
+    assert {(r["endpoint"], r["params"]["index_symbol"]) for r in out} == {(e, c) for e in ("index:valuation-historical", "index:price-historical") for c in ("NIF50", "NIFBANK")}
+    com = fc._row(0, 0, "commodity-list:core_infra", "/commodity-list", {"category": "core_infra"})
+    out = fc.derived_rows(com, [{"code": "123", "name": "Coal"}, {"code": "x;drop", "name": "bad"}], TODAY)
+    assert sorted(r["path"] for r in out) == ["/commodity-pct-change/123", "/commodity-price/123"]
+
+
+def test_windows_walk_back_split_and_fall_back():
+    ann = next(r for r in fc.company_rows("TCS", 1, TODAY) if r["endpoint"] == "corp-announcements")
+    assert (ann["params"]["from_date"], ann["params"]["to_date"]) == ("2026-01-01", "2026-12-31")
+    nxt = fc.next_window(ann)
+    assert (nxt["params"]["from_date"], nxt["params"]["to_date"]) == ("2025-01-01", "2025-12-31") and nxt["meta"]["chain"]
+    old = fc.next_window({**ann, "params": {**ann["params"], "from_date": "1990-01-01", "to_date": "1990-12-31"}})
+    assert old is None                                                         # never before 1990
+    halves = fc.split_window(nxt)
+    assert [(h["params"]["from_date"], h["params"]["to_date"]) for h in halves] == [("2025-01-01", "2025-07-02"), ("2025-07-03", "2025-12-31")]
+    assert all(h["parent"] == nxt["req_key"] and not h["meta"].get("chain") for h in halves)
+    dq = next(r for r in fc.company_rows("TCS", 1, TODAY) if r["endpoint"] == "daily-quotes")
+    chain = fc.fallback_chain(dq)
+    assert chain["params"]["from"] == "2022" and chain["params"]["to"] == "2026" and chain["meta"]["chain"] and chain["meta"]["step"] == 5
+    assert fc.next_window(chain)["params"] == {"from": "2017", "to": "2021"}
+    assert fc.split_window({**dq, "params": {"from": "2026", "to": "2026"}}) is None   # one year cannot be split further
+
+
+def test_summarise_reads_every_shape_in_the_fixtures():
+    from finlit.finedge import _load_fixture
+    rows, first, last = fc.summarise(_load_fixture("financials_reliance_period_annual_statement_code_pl.json"))
+    assert rows and first and last and first <= last
+    rows, first, last = fc.summarise(_load_fixture("shareholdings_pattern_reliance_period_quarterly.json"))
+    assert rows and first and last
+    rows, first, last = fc.summarise(_load_fixture("daily_quotes_reliance.json"))
+    assert rows > 100 and first < last
+    assert fc.summarise([]) == (0, None, None)
+    assert fc._period(20250331) == "2025-03-31" and fc._period("Mar 2026") == "2026-03" and fc._period("05-Jun-2026") == "2026-06-05" and fc._period("TTM") is None
+    assert fc.error_in({"status": "Failed", "message": "Invalid date range"}).startswith("status Failed")
+    assert fc.error_in({"message": "Too many records"}) == "Too many records" and fc.error_in({"status": "Success", "financials": []}) is None
+
+
+def test_redaction_of_text_logs_and_bodies(caplog):
+    fc.install_redaction(KEY)
+    assert fc.redact(f"GET /x?a=1&token={KEY}") == "GET /x?a=1&token=***"
+    assert KEY not in fc.clean_body(f'{{"url": "https://api/x?token={KEY}"}}'.encode()).decode()
+    with caplog.at_level(logging.WARNING):
+        logging.getLogger("finlit.test").warning("echoed %s", f"https://api?token={KEY}")
+    assert KEY not in caplog.text
+
+
+def test_the_job_is_registered_in_the_audit_lane_resumable_with_a_probe():
+    j = by_name({})["finedge-capture"]
+    assert j.cls == "audit" and j.resumable and limit_policy(j) == "resume" and j.probe == "finedge-capture" and j.priority > 63
+    assert j.args == ("capture-finedge", "--max-minutes", "25") and float(j.args[2]) < j.max_runtime_min
+    assert "finedge-capture" in probes.build(SimpleNamespace())
+    from pathlib import Path
+    doc = (Path(__file__).parents[2] / "docs" / "JOBS.md").read_text(encoding="utf-8")
+    assert "**finedge-capture** (`capture-finedge --max-minutes 25`" in doc
+    backup = (Path(__file__).parents[2] / "deploy" / "aws" / "backup.sh").read_text(encoding="utf-8")
+    assert "--exclude-table-data=finedge_raw" in backup
+
+
+def _client(handler):
+    st = make_settings(finedge_api_key=KEY, finedge_mode="live")
+    return FinEdgeClient(st, transport=httpx.MockTransport(handler))
+
+
+def _symbols_and_fixtures(extra=None):
+    """Two companies; everything else from the recorded fixtures, with optional overrides by path."""
+    fixtures = fixture_transport()
+    seen_tokens = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen_tokens.append(request.url.params.get("token"))
+        path = request.url.path.replace("/api/v1", "")
+        if extra:
+            r = extra(request, path)
+            if r is not None:
+                return r
+        if path == "/stock-symbols":
+            return httpx.Response(200, json=[{"symbol": "RELIANCE", "consolidated_ind": True}, {"symbol": "TCS", "consolidated_ind": False}])
+        return fixtures.handle_request(request)
+    return handler, seen_tokens
+
+
+async def _run(store, handler, minutes=0.25, **kw):  # noqa: F811
+    async with _client(handler) as client:
+        return await fc.run(store, client, max_minutes=minutes, today=TODAY, interval=0, disk=lambda: 40.0, **kw)
+
+
+async def _reset(store):  # noqa: F811
+    async with store.pool.acquire() as conn:
+        await conn.execute("TRUNCATE finedge_plan, finedge_raw")
+        await conn.execute("DELETE FROM flows_meta WHERE key LIKE 'finedge-capture:%'")
+
+
+@pytest.mark.integration
+async def test_a_run_stores_answers_splits_refusals_requeues_throttles_and_never_keeps_the_key(store, tmp_path, caplog):  # noqa: F811
+    await _reset(store)
+    throttled = {"n": 0}
+
+    def extra(request, path):
+        p = request.url.params
+        if path == "/corporate-actions/all" and p.get("from_date") == "1990-01-01":
+            return httpx.Response(400, json={"message": f"range too large for {request.url}"})      # refused (and echoes the key): split
+        if path == "/dividend/TCS" and throttled["n"] == 0:
+            throttled["n"] += 1
+            return httpx.Response(429, json={"message": "slow down"})
+        if path == "/company-profile/TCS":
+            return httpx.Response(500, text="boom")
+        return None
+    handler, tokens = _symbols_and_fixtures(extra)
+    with caplog.at_level(logging.INFO):
+        res = await _run(store, handler, minutes=1.0, export_dir=str(tmp_path))
+    assert set(tokens) == {KEY}                                                 # the key goes to FinEdge in every request...
+    async with store.pool.acquire() as conn:
+        dump = json.dumps([dict(r) for r in await conn.fetch("SELECT * FROM finedge_plan")], default=str)
+        raws = await conn.fetch("SELECT req_key, http_status, sha256, body_gz, rows, first_period, last_period, params FROM finedge_raw")
+        meta = json.dumps([dict(r) for r in await conn.fetch("SELECT body FROM flows_meta WHERE key LIKE 'finedge-capture:%'")], default=str)
+        states = dict(await conn.fetch("SELECT state, count(*) FROM finedge_plan GROUP BY 1"))
+        split = await conn.fetch("SELECT req_key, state, reason FROM finedge_plan WHERE endpoint = 'corporate-actions' AND symbol = 'RELIANCE' ORDER BY req_key")
+        tcs_div = await conn.fetchrow("SELECT state, next_try_at > now() + interval '10 minutes' AS later, attempts FROM finedge_plan WHERE path = '/dividend/TCS'")
+        prof = await conn.fetchrow("SELECT state, attempts, reason FROM finedge_plan WHERE path = '/company-profile/TCS'")
+    # ...and nowhere else: not in the plan, a stored answer, a summary or a log line
+    assert KEY not in dump and KEY not in meta and KEY not in caplog.text
+    assert all(KEY.encode() not in gzip.decompress(r["body_gz"]) for r in raws)
+    assert states.get("ok", 0) > 20 and states.get("split", 0) >= 1
+    assert any(s["state"] == "split" and "narrower windows" in s["reason"] for s in split) and len(split) >= 3
+    assert tcs_div["state"] == "pending" and tcs_div["later"] and tcs_div["attempts"] == 0        # throttled: back in 15 minutes, not counted
+    assert prof["state"] == "pending" and prof["attempts"] == 1 and "HTTP 500" in prof["reason"]    # a 5xx: asked again later
+    ok = [r for r in raws if r["http_status"] == 200 and r["rows"]]
+    assert ok and all(len(r["sha256"]) == 64 for r in ok) and any(r["first_period"] for r in ok)
+    assert res["run"]["throttled"] == 1 and res["report"]["totals"]["planned"] >= states.get("ok", 0)
+    assert "finedge capture:" in fc.one_line(res)
+
+
+@pytest.mark.integration
+async def test_a_refused_key_stops_at_once_and_marks_nothing_failed(store):  # noqa: F811
+    await _reset(store)
+    calls = {"n": 0}
+
+    def extra(request, path):
+        calls["n"] += 1
+        return httpx.Response(200, json=[{"symbol": "TCS"}]) if path == "/stock-symbols" else httpx.Response(401, json={"message": "invalid token"})
+    handler, _ = _symbols_and_fixtures(extra)
+    res = await _run(store, handler)
+    async with store.pool.acquire() as conn:
+        failed = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'failed'")
+    assert res["run"]["key_refused"] == 401 and "refused the key" in res["stop"] and failed == 0 and calls["n"] == 2
+
+
+@pytest.mark.integration
+async def test_disk_full_stops_new_requests(store):  # noqa: F811
+    await _reset(store)
+    handler, _ = _symbols_and_fixtures()
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=0.2, today=TODAY, interval=0, disk=lambda: 81.0)
+    assert res["stop"].startswith("disk 81.0% full") and res["run"]["calls"] == 1   # only the company list for the plan
+
+
+@pytest.mark.integration
+async def test_finishing_writes_the_export_and_the_weekly_recheck_matches(store, tmp_path):  # noqa: F811
+    await _reset(store)
+
+    def extra(request, path):
+        if path == "/stock-symbols":
+            return httpx.Response(200, json=[{"symbol": "RELIANCE"}])
+        return None
+    handler, _ = _symbols_and_fixtures(extra)
+    for _ in range(6):                                                         # until the queue is empty (fixtures answer instantly)
+        res = await _run(store, handler, minutes=2.0, export_dir=str(tmp_path))
+        if res["stop"] == "queue empty":
+            break
+    assert res["stop"] == "queue empty" and res["report"]["totals"]["pending"] == 0
+    assert res["export"] and res["export"]["countsMatch"] is True
+    manifest = json.loads(next(tmp_path.glob("manifest_*.json")).read_text())
+    assert manifest["countsMatch"] and all(f["lines"] == f["expected"] > 0 for f in manifest["files"].values())
+    first = json.loads(gzip.open(tmp_path / manifest["files"]["2"]["file"], "rt").readline())
+    assert first["source"] == "finedge" and first["sha256"] and "body" in first and "token" not in json.dumps(first["params"])
+    # the weekly re-check starts on the next run (once answers exist): ~1% fetched again and compared (the fixtures do not change: all the same)
+    assert await fc.has_work(store) is True
+    res = await _run(store, handler, minutes=1.0, export_dir=str(tmp_path))
+    assert res["recheckStarted"] and res["stop"] == "queue empty"
+    async with store.pool.acquire() as conn:
+        rc = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = 'finedge-capture:recheck'"))
+    assert rc["picked"] >= 1 and rc["same"] == rc["picked"] and rc["changed"] == 0
+    assert await fc.has_work(store) is False                                  # quiet until next week
+
+
+@pytest.mark.integration
+async def test_status_endpoints(store):  # noqa: F811
+    from finlit import finedge_capture_api
+    from fastapi import FastAPI
+    app = FastAPI()
+    app.state.store, app.state.settings = store, make_settings()
+    app.include_router(finedge_capture_api.router)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
+        pub = (await c.get("/api/jobs/finedge-capture")).json()
+        assert "totals" in pub and "storedBytes" in pub and "byEndpoint" not in json.dumps(pub)
+        assert (await c.get("/api/admin/finedge-capture")).status_code != 200          # administrators only

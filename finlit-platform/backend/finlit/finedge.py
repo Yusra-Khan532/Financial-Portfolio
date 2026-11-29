@@ -313,6 +313,29 @@ class FinEdgeClient:
             await asyncio.sleep(delay if max_wait is None else min(delay, max_wait))
         raise FinEdgeError(path, None, "exhausted retries")  # pragma: no cover
 
+    async def get_raw(self, path: str, params: Optional[Dict[str, Any]] = None, timeout: float = 30) -> Tuple[int, bytes]:
+        """One try, no retries: (HTTP status, the answer's bytes exactly as received). For the raw FinEdge capture (finedge_capture.py), which keeps
+        every answer as it came and decides itself when to try again. The same pacing, visitor-first hold-back and refused-key report as get(); a
+        throttle (429/503) slows the shared pace as in get(). A network failure raises FinEdgeError. The key goes only into the request, never into
+        what is returned."""
+        query = {**(params or {}), "token": self.settings.finedge_api_key}
+        await self._yield_to_visitor()
+        await self._wait_turn()
+        async with self._low, self._sem:
+            self.calls += 1
+            try:
+                response = await self._client.get(path, params=query, timeout=timeout)
+            except (httpx.TimeoutException, httpx.TransportError) as exc:
+                raise FinEdgeError(path, None, type(exc).__name__) from exc
+        if response.status_code in (401, 403):
+            from .jobs.signals import report_refused
+            await report_refused(self.settings, "finedge", response.status_code)
+        if response.status_code in THROTTLE_STATUS:
+            self._slow_down(parse_retry_after(response.headers.get("retry-after")))
+        elif response.status_code < 400:
+            self._recovered()
+        return response.status_code, response.content
+
     async def _fetch_many(self, requests: Dict[str, Tuple[str, Dict[str, Any], float]], low: bool = False, on_part=None) -> Tuple[Dict[str, Any], Dict[str, str]]:
         async def one(key, spec):
             path, params, timeout = spec

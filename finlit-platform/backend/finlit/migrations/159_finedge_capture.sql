@@ -10,12 +10,15 @@ CREATE TABLE IF NOT EXISTS finedge_plan (
     params       jsonb       NOT NULL DEFAULT '{}'::jsonb,
     symbol       text,
     basis        text,                                        -- c | s for basis-dependent endpoints, else null
-    state        text        NOT NULL DEFAULT 'pending' CHECK (state IN ('pending', 'ok', 'empty', 'failed')),
+    state        text        NOT NULL DEFAULT 'pending' CHECK (state IN ('pending', 'ok', 'empty', 'failed', 'split')),   -- split: answered by narrower windows (its children)
     attempts     smallint    NOT NULL DEFAULT 0,
     next_try_at  timestamptz NOT NULL DEFAULT now(),
     last_status  integer,
     reason       text,                                        -- why it is empty or failed, in words
     parent       text,                                        -- a window split from a wider request that FinEdge refused
+    meta         jsonb       NOT NULL DEFAULT '{}'::jsonb,    -- window chain state (the next older window is planned only while answers keep coming)
+    volatile     boolean     NOT NULL DEFAULT false,          -- a snapshot or a window reaching into the future: its answer changes, so the weekly re-check skips it
+    recheck      boolean     NOT NULL DEFAULT false,          -- picked for the weekly 1% re-check: fetched again and its sha256 compared
     done_at      timestamptz,
     created_at   timestamptz NOT NULL DEFAULT now()
 );

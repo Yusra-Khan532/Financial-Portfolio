@@ -493,6 +493,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="NIFTY index membership"),
         Job("coverage", ("audit-coverage", "--sample", "60", "--max-minutes", "13", "--record"), cls="audit", priority=62, max_runtime_min=22, weight_mb=100, ok_exit=(0, 1), windows=night_morning,
             sla=Sla("hours", 30), what="compares what the provider sends with what the reports show (exit 1 = mismatches found, recorded)"),
+        # FinEdge capture (29 Nov 2026, before the FinEdge subscription ends): a raw copy of every FinEdge answer (finlit/finedge_capture.py). The audit
+        # lane's last place (priority 90): coverage and integrity, with their 30-hour promise, always go first. About 25 minutes of every 30 while
+        # requests are waiting; quiet (the probe says no) once every request is ok, empty or failed, until the weekly plan refresh and 1% re-check.
+        Job("finedge-capture", ("capture-finedge", "--max-minutes", "25"), cls="audit", priority=90, max_runtime_min=30, weight_mb=120, stall_min=25,
+            resumable=True, probe="finedge-capture", min_gap_min=5, sla=Sla("none"),
+            what="the raw copy of every FinEdge answer, every company and market-wide endpoint, both bases, the longest history FinEdge gives (finedge_capture.py)"),
         Job("integrity", ("audit-integrity",), cls="audit", priority=63, max_runtime_min=25, weight_mb=100, ok_exit=(0, 1), windows=night_morning, sla=Sla("hours", 30),
             what="nightly data integrity sample"),
         Job("logos", ("refresh-logos",), priority=80, max_runtime_min=30, weight_mb=100, windows=(W("NIGHT", 20),), sla=Sla("hours", 60), what="company and fund-house logos"),

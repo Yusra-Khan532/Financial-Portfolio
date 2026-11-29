@@ -1153,6 +1153,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_ip = sub.add_parser("refresh-ipo-prices", help="listed IPOs' listing-day prices and latest close from the NSE and BSE daily price files")
     p_ip.add_argument("--max-dates", type=int, default=60, help="listing dates read in this run")
     p_ip.add_argument("--max-minutes", type=float, default=10.0, help="start no new file after this many minutes")
+    p_fc = sub.add_parser("capture-finedge", help="the raw copy of every FinEdge answer (finedge_capture.py): work the plan for a time box, larger companies first")
+    p_fc.add_argument("--max-minutes", type=float, default=25.0, help="start no new request after this many minutes")
+    p_fx = sub.add_parser("export-finedge-capture", help="write the FinEdge capture as one gzipped NDJSON file per tier plus a manifest")
+    p_fx.add_argument("--out", required=True, help="folder to write into")
     p_dl = sub.add_parser("refresh-deals", help="NSE's bulk, block and short-selling deals: today's files, then the history one month further back a run")
     p_dl.add_argument("--backfill-months", type=int, default=1, help="months of history read further back in this run (until two years are held)")
     p_dl.add_argument("--max-minutes", type=float, default=8.0, help="start no new request after this many minutes")
@@ -1925,9 +1929,24 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             else:
                 print(await jobs.refresh_indices(store))
             return 0
+        if args.cmd == "export-finedge-capture":
+            from .finedge_capture import export as capture_export
+            manifest = await capture_export(store, args.out)
+            print(json.dumps(manifest, default=str)[:4000])
+            return 0 if manifest.get("countsMatch") else 1
         async with FinEdgeClient(settings) as client:
             if args.cmd != "drain-queue":   # every bulk job lets a visitor's report go first on the shared provider limit
                 client.yield_to = lambda: store.redis.exists(store.READER_FLAG)
+            if args.cmd == "capture-finedge":
+                from .finedge_capture import one_line, run as capture_run
+                from .jobs.reasons import PARTIAL_EXIT
+                from .mf import record_run
+                res = await capture_run(store, client, max_minutes=args.max_minutes)
+                line = one_line(res)
+                refused, disk_full = bool((res.get("run") or {}).get("key_refused")), str(res.get("stop") or "").startswith("disk")
+                await record_run(store, args.cmd, {"status": "failed" if refused else "partial" if disk_full else "ok", "summary": line})
+                print(line)
+                return 1 if refused else PARTIAL_EXIT if disk_full else 0
             if args.cmd == "refresh-universe":
                 print(await refresh_universe(client, store), "companies")
             elif args.cmd == "history-probe":
