@@ -106,9 +106,11 @@ describe("the Gold check: Inside an industry folds the same way for every filter
 
 describe("the Gold check: /sector-rotation", () => {
   it("the stock page links to /sectors/rotation, and the app sends the old address there", () => {
-    const where = readFileSync(resolve(__dirname, "../stock/pack/WhereStands.tsx"), "utf8"), app = readFileSync(resolve(__dirname, "../App.tsx"), "utf8");
-    expect(where).not.toContain('to="/sector-rotation"');
-    expect(where).toContain('to="/sectors/rotation">Open Sector Rotation');
+    // task #437 (developer file 54): the Rotation tab moved from WhereStands.tsx to IndustryNow.tsx; the link follows it
+    const where = readFileSync(resolve(__dirname, "../stock/pack/WhereStands.tsx"), "utf8"), now = readFileSync(resolve(__dirname, "../stock/pack/IndustryNow.tsx"), "utf8"),
+      app = readFileSync(resolve(__dirname, "../App.tsx"), "utf8");
+    expect(where + now).not.toContain('to="/sector-rotation"');
+    expect(now).toContain('to="/sectors/rotation">Open Sector Rotation');
     expect(app).toContain('<Route path="sector-rotation" element={<Navigate to="/sectors/rotation" replace />} />');
   });
 });
