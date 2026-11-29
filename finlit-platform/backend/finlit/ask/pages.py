@@ -109,8 +109,14 @@ def macro_digest(m: Dict[str, Any]) -> Dict[str, Any]:
         if pts:
             divs.append({"group": d.get("label"), "latest": pts[-1][1], "month": pts[-1][0], "yearBefore": pts[-13][1] if len(pts) >= 13 else None})
     res = (m.get("reserves") or {})
-    cards = [{k: v for k, v in c.items() if k != "spark"} for c in m.get("cards") or []]     # the cards' small charts are long histories; the reading is enough
-    return {"updatedAt": m.get("updatedAt"), "headline": cards, "insights": m.get("insights"), "inflationTarget": target_watch_for_ai(m.get("targetWatch")),
+    # the cards' small charts are long histories; the reading is enough. Founder check 29 Nov (#349): a card's `date` is the END of the period its
+    # figure covers (31 Oct for October CPI), not a release date, and FinLit AI cited it as the date of both October's and September's figure; the
+    # model gets each figure's own period instead, and the note says how to cite them
+    cards = [{k: v for k, v in c.items() if k not in ("spark", "date")} for c in m.get("cards") or []]
+    return {"updatedAt": m.get("updatedAt"),
+            "headlineNote": ("Each headline figure is for its own period: `value` is for `period` and `prev` for `prevPeriod`. Cite each figure with "
+                             "its own period and source (for example \"MoSPI, Oct 2026\" and \"MoSPI, Sep 2026\"); these are not release dates."),
+            "headline": cards, "insights": m.get("insights"), "inflationTarget": target_watch_for_ai(m.get("targetWatch")),
             "policyAndFx": m.get("rates"), "recentRateDecisions": (m.get("decisions") or [])[-4:], "brentCrude": m.get("brent"),
             "reserves": {k: res.get(k) for k in ("reserves", "m3_yoy", "asOf", "week", "link") if k in res},
             "cpiBySpendingGroup": divs, "dataIssues": m.get("issues"), "sources": m.get("sources")}

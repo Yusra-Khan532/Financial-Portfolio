@@ -199,7 +199,8 @@ async def subject_of(gw, body: "AskIn", question: str, kind: str, until: float) 
         other = bool(named)
         if not other:
             other = bool((await within([companies.other_group(gw, question, skip=page)], until))[0])
-        if not other and body.history:          # "and its margins?" after "why is icici low": the company the conversation is about
+        # founder check 29 Nov: a field question asked after a company question (CPI after WAAREERTL) does not inherit that company
+        if not other and body.history and not routing.off_company(question):   # "and its margins?" after "why is icici low": the company the conversation is about
             last = next((t.content for t in reversed(body.history) if t.role == "user"), "")
             before = (await within([companies.named_in(gw, last, 2, skip=page)], until))[0] or []
             if before:
