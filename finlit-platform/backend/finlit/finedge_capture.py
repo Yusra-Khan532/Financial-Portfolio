@@ -69,6 +69,7 @@ MAX_INFLIGHT = 4                            # FinEdge answers in ~1.8 s, so 2 st
 DAY_MINUTES, NIGHT_MINUTES, NIGHT_HOURS = 25.0, 50.0, (0, 7)   # a run starting 00:00-07:00 IST may work 50 minutes
 THROTTLE_REQUEUE = timedelta(minutes=15)
 THROTTLE_BURST, THROTTLE_WINDOW_S, THROTTLE_PAUSE_S = 5, 300, 600
+BACKOFF_MAX_S = 8.0                          # each throttle in the last 5 minutes doubles the gap after the first (1, 2, 4, 8 s): slower than 1 a second
 LEASE = timedelta(minutes=10)               # a claimed row comes back by itself if the run is killed mid-request
 MAX_ATTEMPTS = 5
 DISK_STOP_PCT = 80.0
@@ -527,18 +528,21 @@ def market_hours(now: Optional[datetime] = None) -> bool:
     return t.weekday() < 5 and MARKET_FROM <= (t.hour, t.minute) < MARKET_TO
 
 
-def pace(now: Optional[datetime] = None, throttled: bool = False) -> float:
-    """Seconds between the starts of two requests, asked before every call: 2.0 in market hours, else 0.5, or 1.0 once FinEdge has throttled this run."""
-    if market_hours(now):
-        return INTERVAL_MARKET_S
-    return INTERVAL_THROTTLED_S if throttled else INTERVAL_S
+def pace(now: Optional[datetime] = None, throttled: bool = False, recent: int = 0) -> float:
+    """Seconds between the starts of two requests, asked before every call: 2.0 in market hours, else 0.5, or 1.0 once FinEdge has throttled this run.
+    `recent` throttles in the last 5 minutes back it off further (seen live 30 Nov 2026: 15 throttles in a run at 1 a second while another job also
+    asked FinEdge): 1, 2, 4, then 8 seconds, never faster than the rule above; 5 minutes without one and it is back."""
+    base = INTERVAL_MARKET_S if market_hours(now) else INTERVAL_THROTTLED_S if throttled else INTERVAL_S
+    if recent >= 1:
+        return max(base, min(BACKOFF_MAX_S, INTERVAL_THROTTLED_S * 2 ** (recent - 1)))
+    return base
 
 
-def overlap(now: Optional[datetime] = None, throttled: bool = False, cap: int = MAX_INFLIGHT) -> int:
+def overlap(now: Optional[datetime] = None, throttled: bool = False, cap: int = MAX_INFLIGHT, recent: int = 0) -> int:
     """How many requests may be in flight at once (seen live 30 Nov 2026: 4 at once in market hours drew 17 throttles in one run). In market hours 1
     (one every 2 seconds, each answer about 1.8 s, so one at a time keeps that pace); once FinEdge has throttled the run, 2 (enough for 1 a second);
-    otherwise `cap` (4)."""
-    if market_hours(now):
+    otherwise `cap` (4). Two throttles in the last 5 minutes: 1."""
+    if market_hours(now) or recent >= 2:
         return 1
     return min(2, cap) if throttled else cap
 
@@ -861,7 +865,8 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
     drained = False                    # the queue had nothing due: ask again only after an answer in flight is stored (it may plan new requests)
     while True:
         now = clock()
-        limit = inflight if interval is not None else overlap(now_ist(), throttled_run, inflight)   # `interval`: tests only
+        throttles = [x for x in throttles if now - x < THROTTLE_WINDOW_S]
+        limit = inflight if interval is not None else overlap(now_ist(), throttled_run, inflight, len(throttles))   # `interval`: tests only
         starting = claim_more and refused is None and not pause_due and now < deadline
         if starting and now - last_disk >= 60:
             pct, last_disk = disk(), now
@@ -880,7 +885,7 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
                 stats["calls"] += 1
                 sent = clock()
                 tasks.add(asyncio.ensure_future(_fetch(client, row)))
-                next_start = sent + (interval if interval is not None else pace(now_ist(), throttled_run))   # `interval`: tests only
+                next_start = sent + (interval if interval is not None else pace(now_ist(), throttled_run, len(throttles)))   # `interval`: tests only
                 continue
         if not tasks:
             if refused is not None:
@@ -913,11 +918,11 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
             elif status in (429, 503):
                 stats["throttled"] += 1
                 throttled_run = True
-                next_start = max(next_start, clock() + INTERVAL_THROTTLED_S)
-                async with store.pool.acquire() as conn:
-                    await _throttled(conn, row, status, stats)
                 tnow = clock()
                 throttles = [x for x in throttles if tnow - x < THROTTLE_WINDOW_S] + [tnow]
+                next_start = max(next_start, tnow + (INTERVAL_THROTTLED_S if interval is not None else pace(now_ist(), True, len(throttles))))
+                async with store.pool.acquire() as conn:
+                    await _throttled(conn, row, status, stats)
                 if len(throttles) >= THROTTLE_BURST:
                     stats["pauses"] += 1
                     throttles = []
