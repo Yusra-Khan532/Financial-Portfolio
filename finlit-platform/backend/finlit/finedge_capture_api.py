@@ -2,8 +2,9 @@
 
   GET /api/admin/finedge-capture   administrators: the whole completeness report (per tier, endpoint and basis), failure reasons, history depth per
                                    endpoint, the weekly re-check and the last export's manifest.
-  GET /api/jobs/finedge-capture    public and read-only, like /api/jobs/status: counts only (planned, ok, empty, failed, split, pending, bytes, time
-                                   left, why the last run stopped), never an answer, a company's data or anything about the key.
+  GET /api/jobs/finedge-capture    public and read-only, like /api/jobs/status: counts (planned, ok, empty, failed, split, pending, bytes, time
+                                   left, the last run's calls and throttles) and FinEdge's own refusal texts behind failures (the key hidden), never
+                                   an answer, a company's data or anything about the key.
 """
 from __future__ import annotations
 
@@ -44,7 +45,10 @@ async def public_status(request: Request):
     totals = rep.get("totals") or {}
     state = "blocked" if (last.get("run") or {}).get("key_refused") else "done" if totals and not totals.get("pending") else "running" if totals else "not started"
     return _out({"at": last.get("at"), "state": state, "calls": (last.get("run") or {}).get("calls"), "totals": totals, "tiers": rep.get("tiers"),
-                 "storedBytes": rep.get("storedBytes"), "etaHours": rep.get("etaHours"),
+                 "storedBytes": rep.get("storedBytes"), "etaHours": rep.get("etaHours"), "etaPlannedHours": rep.get("etaPlannedHours"),
+                 "observedPerHour": rep.get("observedPerHour"),
+                 "lastRun": {"seconds": last.get("seconds"), **{k: (last.get("run") or {}).get(k) for k in ("calls", "throttled", "pauses", "throttledRun", "failed", "split")}},
+                 "failedReasons": rep.get("failedReasons"),
                  "recheck": {k: rc.get(k) for k in ("at", "picked", "same", "changed", "unanswered")},
                  "export": {"created_at": ex.get("created_at"), "countsMatch": ex.get("countsMatch"),
                             "lines": sum(int(f.get("lines") or 0) for f in (ex.get("files") or {}).values())}})
