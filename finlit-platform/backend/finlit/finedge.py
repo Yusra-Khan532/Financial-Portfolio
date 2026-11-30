@@ -24,6 +24,7 @@ from .config import Settings, get_settings
 from .normalize.common import parse_date
 
 log = logging.getLogger("finlit.finedge")
+from . import dataplatform as _dp  # noqa: E402  (Part 13: hides the key in httpx's own request logs, at any level)
 
 FIXTURE_DIR = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "finedge"
 RETRY_STATUS = {429, 500, 502, 503, 504}
@@ -197,12 +198,19 @@ class _NoLock:
 
 
 class FinEdgeClient:
-    def __init__(self, settings: Optional[Settings] = None, transport: Optional[httpx.AsyncBaseTransport] = None):
+    def __init__(self, settings: Optional[Settings] = None, transport: Optional[httpx.AsyncBaseTransport] = None, routed: bool = True):
         self.settings = settings or get_settings()
         if transport is None and self.settings.finedge_mode == "fixtures":
             transport = fixture_transport()
-        if transport is None and not self.settings.finedge_api_key:
+        if transport is None and not self.settings.finedge_api_key and not getattr(self.settings, "data_platform_api_key", ""):
             raise RuntimeError("FINEDGE_API_KEY is not set (or use FINEDGE_MODE=fixtures for offline work)")
+        # Part 13: get() follows each dataset's mode (finlit/dataplatform.py). routed=False: always FinEdge itself (the raw capture, the canary, the
+        # integrity and coverage audits, compare-provider: they check FinEdge, so a platform answer must never stand in for it).
+        self.routed = routed
+        _dp.remember_keys(self.settings)
+        self._shadow = None
+        self._platform = None
+        self._platform_sem: Optional[asyncio.Semaphore] = None
         self._client = httpx.AsyncClient(
             base_url=self.settings.finedge_base_url,
             transport=transport,
@@ -275,11 +283,79 @@ class FinEdgeClient:
         await self.aclose()
 
     async def aclose(self):
+        if self._shadow is not None:
+            await self._shadow.aclose()
+        if self._platform is not None:
+            await self._platform.aclose()
         await self._client.aclose()
 
     async def get(self, path: str, params: Optional[Dict[str, Any]] = None, timeout: float = 10, retries: int = 3, low: bool = False, max_wait: Optional[float] = None) -> Any:
         """`max_wait` (seconds) bounds every wait this call makes between tries: a Retry-After longer than it is not waited for, the throttled error is
-        raised at once instead (the caller skips the company and asks again on its next run); a backoff sleep is cut to it."""
+        raised at once instead (the caller skips the company and asks again on its next run); a backoff sleep is cut to it.
+
+        Part 13: the dataset's mode decides the source (finlit/dataplatform.py). On 'finedge' (every dataset until the owner switches) this is
+        exactly the FinEdge call it always was."""
+        if not self.routed:
+            return await self._get_finedge(path, params, timeout, retries, low, max_wait)
+        from . import dataplatform as dp
+        mode, refused = dp.route(path, self.settings)
+        if mode == "finedge" and not refused:
+            try:
+                return await self._get_finedge(path, params, timeout, retries, low, max_wait)
+            except FinEdgeError as exc:
+                if exc.status in (401, 403) and dp.dataset_of(path) and await dp.confirm_refused(self, path, exc.status):
+                    return await self._fallback(path, params, exc)
+                raise
+        if mode == "shadow" and not refused:
+            if self._shadow is None:
+                self._shadow = dp.ShadowLane(self.settings)
+            lane = self._shadow
+            try:
+                return await self._get_finedge(path, params, timeout, retries, low, max_wait, tee=lambda body: lane.offer(path, params, body))
+            except FinEdgeError as exc:
+                if exc.status in (401, 403) and await dp.confirm_refused(self, path, exc.status):
+                    return await self._fallback(path, params, exc)
+                raise
+        if mode == "frozen":
+            got = await dp.frozen(path, params)
+            if got is not None:
+                return got[0]
+            return await self._fallback(path, params, None, stored=False)
+        return await self._fallback(path, params, None)
+
+    async def _fallback(self, path: str, params: Optional[Dict[str, Any]], original: Optional["FinEdgeError"], stored: bool = True) -> Any:
+        """The platform, then FinLit's stored copy. The platform's answer is served as it is, an empty one included (no dividends, no IPO: the
+        same empty answer FinEdge gave); the stored copy only when the platform has nothing (404) or fails. Nothing in either: the platform's
+        'no data' (404, as FinEdge said it), else the original error (callers keep their last good figures, as on any provider failure)."""
+        from . import dataplatform as dp
+        status = None
+        if dp.platform_configured(self.settings):
+            if self._platform is None:
+                self._platform = dp.platform_client(self.settings)
+            if self._platform_sem is None:
+                self._platform_sem = asyncio.Semaphore(dp.PLATFORM_CONCURRENCY)
+            payload = None
+            try:   # at most PLATFORM_WAIT_S for a free slot: a long queue goes to the stored copy instead of keeping a visitor waiting
+                await asyncio.wait_for(self._platform_sem.acquire(), dp.PLATFORM_WAIT_S)
+            except asyncio.TimeoutError:
+                status = None
+            else:
+                try:
+                    status, payload = await dp.ask_platform(self._platform, path, params)
+                finally:
+                    self._platform_sem.release()
+            if status is not None and 200 <= status < 300 and payload is not None and dp.usable(payload):
+                return payload
+        got = await dp.frozen(path, params) if stored else None
+        if got is not None:
+            return got[0]
+        if status == 404:
+            raise FinEdgeError(path, 404, "not found on the FinLit Data platform or in the stored copy")
+        raise original or FinEdgeError(path, 503, "no answer from the FinLit Data platform and no stored copy")
+
+    async def _get_finedge(self, path: str, params: Optional[Dict[str, Any]] = None, timeout: float = 10, retries: int = 3, low: bool = False,
+                           max_wait: Optional[float] = None, tee=None) -> Any:
+        """FinEdge itself (today's get(), unchanged). `tee`: shadow mode only, handed the answer's bytes after it is read (never changes it)."""
         query = {**(params or {}), "token": self.settings.finedge_api_key}
         await self._yield_to_visitor()
         for attempt in range(retries + 1):
@@ -300,6 +376,11 @@ class FinEdgeClient:
                     except ValueError as exc:
                         raise FinEdgeError(path, response.status_code, "non-JSON response") from exc
                     self._recovered()
+                    if tee is not None:
+                        try:
+                            tee(response.content)
+                        except Exception:   # nosec B110 - the shadow sample never affects the answer
+                            pass
                     return body
                 if response.status_code in (401, 403):   # the key is not accepted: remembered for the admin alert (jobs/alerts), the error still goes to the caller
                     from .jobs.signals import report_refused
@@ -308,7 +389,8 @@ class FinEdgeClient:
                 if response.status_code in THROTTLE_STATUS:
                     self._slow_down(retry_after)
                 if response.status_code not in RETRY_STATUS or attempt == retries or (max_wait is not None and retry_after is not None and retry_after > max_wait):
-                    raise FinEdgeError(path, response.status_code, response.text[:200], retry_after)
+                    from .dataplatform import redact_secrets
+                    raise FinEdgeError(path, response.status_code, redact_secrets(response.text[:400], self.settings.finedge_api_key)[:200], retry_after)
             delay = backoff_delay(attempt, retry_after)
             await asyncio.sleep(delay if max_wait is None else min(delay, max_wait))
         raise FinEdgeError(path, None, "exhausted retries")  # pragma: no cover

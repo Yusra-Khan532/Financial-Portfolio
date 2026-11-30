@@ -763,6 +763,13 @@ async def _scheme(conn, code: int, isin: str, family: str, key: str):
 
 
 async def test_the_list_carries_each_etfs_expense_ratio_with_its_date_and_sorts_by_it(api, store):
+    # Every test file of a CI shard shares one database: another file may have left a scheme with the same ISIN (test_ask_holdings makes one for
+    # NIFTYBEES, code 900009), and the expense-ratio lookup takes the active scheme with the lowest code. Those are set aside for this test only.
+    async with store.pool.acquire() as conn:
+        gold_isin = await conn.fetchval("SELECT isin FROM etf_funds WHERE symbol = 'GOLDBEES'")
+        aside = [r["code"] for r in await conn.fetch("UPDATE mf_schemes SET active = false WHERE active AND code NOT IN (913301, 913302) "
+                                                     "AND (isin = ANY($1::text[]) OR isin_reinvest = ANY($1::text[])) RETURNING code",
+                                                     ["INF204KB14I2", gold_isin])]
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM mf_ter WHERE name_key IN ('niftybeestest', 'goldbeestest')")
         await conn.execute("DELETE FROM disclosure_facts WHERE fkey = 'fam-gold-133'")
@@ -791,6 +798,7 @@ async def test_the_list_carries_each_etfs_expense_ratio_with_its_date_and_sorts_
             await conn.execute("DELETE FROM disclosure_facts WHERE fkey = 'fam-gold-133'")
             await conn.execute("DELETE FROM mf_facts WHERE code IN (913301, 913302)")
             await conn.execute("DELETE FROM mf_schemes WHERE code IN (913301, 913302)")
+            await conn.execute("UPDATE mf_schemes SET active = true WHERE code = ANY($1::int[])", aside)
 
 
 async def test_a_resumed_run_brings_amfis_newer_nav_to_the_etfs_it_skips(store):

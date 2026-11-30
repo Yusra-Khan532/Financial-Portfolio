@@ -94,6 +94,7 @@ Written 17 Nov 2026 from a full read of the repository, the team workspace and t
   | Provider | Used for |
   |---|---|
   | FinEdge | Fundamentals (`finedge.py`); FinEdge's own figures win, see `KNOWN-ISSUES.md` fault i |
+  | FinLit Data platform (Part 13) | `data.finlitventures.com/compat/finedge/v1`, the same requests as FinEdge (which ends 20 Dec 2026). Each dataset's source is switched in Console > Data source (`dataplatform.py`, `data_source.py`, migration 161; every dataset starts on FinEdge). A FinEdge key refused twice moves every dataset to the platform, then the stored copy (`finedge_raw`), with one alert. Cut-over steps: `docs/ops/DATA-SOURCE-CUTOVER.md` |
   | Dhan | Prices, intraday, options, indices |
   | Upstox | Second price source |
   | AMFI and mfapi.in | Mutual funds |

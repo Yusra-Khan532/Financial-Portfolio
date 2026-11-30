@@ -263,6 +263,12 @@ async def test_the_weekly_recheck_matches_and_the_export_resumes_with_matching_c
     assert manifest["countsMatch"] and all(f["lines"] == f["expected"] > 0 for f in manifest["files"].values())
     first_line = json.loads(gzip.open(tmp_path / manifest["files"]["2"]["parts"][0]["file"], "rt").readline())
     assert first_line["source"] == "finedge" and "token" not in json.dumps(first_line["params"])
+    from datetime import datetime as _when
+    for f in manifest["files"].values():                                     # Part 13: every record says where and when it was fetched
+        for part in f["parts"]:
+            for line in gzip.open(tmp_path / part["file"], "rt"):
+                rec = json.loads(line)
+                assert rec["source_host"] == "data.finedgeapi.com" and _when.fromisoformat(rec["fetched_at"]).tzinfo is not None
     import hashlib
     assert hashlib.sha256(first_line["body_text"].encode("utf-8")).hexdigest() == first_line["sha256"]   # the export holds the answer exactly
     assert await fc.export_due(store) is False
@@ -317,7 +323,7 @@ async def test_status_endpoints(store):  # noqa: F811
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
         pub = (await c.get("/api/jobs/finedge-capture")).json()
         assert "totals" in pub and "storedBytes" in pub and "byEndpoint" not in json.dumps(pub) and "stop" not in pub
-        assert set(pub["lastRun"]) == {"seconds", "calls", "throttled", "pauses", "throttledRun", "failed", "split", "yielded"}   # each run's throttles, public
+        assert set(pub["lastRun"]) == {"seconds", "calls", "throttled", "pauses", "throttledRun", "failed", "split", "yielded", "skipped", "notFinEdgeHost"}   # each run's throttles, public
         assert {"etaHours", "etaPlannedHours", "observedPerHour", "failedReasons", "lastAnswerAt"} <= set(pub)
         assert (await c.get("/api/admin/finedge-capture")).status_code in (401, 403)   # administrators only
 
@@ -745,3 +751,51 @@ async def test_a_failing_prism_check_never_fails_the_run(store):  # noqa: F811
     async with _client(handler) as client:
         res = await fc.run(store, client, max_minutes=0.05, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0), busy=broken)
     assert res["run"]["calls"] > 1 and "yielded" not in res["run"]
+
+
+
+# ------------------------------------------------------------------------------------------------ Part 13 safety rule: FinEdge's own host only
+@pytest.mark.integration
+async def test_the_capture_takes_nothing_unless_it_asks_finedges_own_host(store):  # noqa: F811
+    await _reset(store)
+    asked = []
+    st = make_settings(finedge_api_key=KEY, finedge_mode="Live", finedge_base_url="https://data.finlitventures.com/compat/finedge/v1")   # any mode but fixtures
+    async with FinEdgeClient(st, transport=httpx.MockTransport(lambda r: (asked.append(r), httpx.Response(200, json=[]))[1])) as client:
+        res = await fc.run(store, client, max_minutes=0.05, today=TODAY, disk=lambda: 40.0)
+    assert res["status"] == "skipped" and asked == []
+    assert res["stop"] == "FINEDGE_BASE_URL points to data.finlitventures.com, not FinEdge's own host (data.finedgeapi.com): nothing captured"
+    async with store.pool.acquire() as conn:
+        last = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = 'finedge-capture:last'"))
+        assert await conn.fetchval("SELECT count(*) FROM finedge_raw") == 0
+    assert last["stop"] == res["stop"] and last["run"]["skippedHost"] == "data.finlitventures.com"   # the reason is recorded
+
+
+@pytest.mark.integration
+async def test_a_dataset_on_the_platform_is_not_captured_and_says_why(store):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM data_source_mode")
+        await conn.execute("INSERT INTO data_source_mode (dataset, mode) VALUES ('dividends', 'platform')")
+        await fc.insert_rows(conn, [r for r in fc.company_rows("TCS", 1, TODAY) if r["endpoint"] in ("dividend", "company-profile")])
+        from finlit.flows import set_meta
+        now_iso = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()
+        await set_meta(conn, fc.META_PLAN, {"at": now_iso})
+        await set_meta(conn, fc.META_RECHECK, {"at": now_iso})                 # the weekly re-check is not due either
+    handler, _ = _symbols_and_fixtures()
+    seen = []
+    async with _client(lambda r: (seen.append(r.url.path), handler(r))[1]) as client:
+        res = await fc.run(store, client, max_minutes=0.1, today=TODAY, disk=lambda: 40.0, interval=0)
+    try:
+        assert seen and not any("/dividend/" in p for p in seen) and any("/company-profile/" in p for p in seen)
+        assert res["run"]["skipped"]["dividends"]["pending"] >= 1 and "platform mode" in res["run"]["skipped"]["dividends"]["why"]
+        async with store.pool.acquire() as conn:
+            assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE endpoint = 'dividend' AND state = 'pending'") >= 1   # kept for later
+            assert await conn.fetchval("SELECT count(*) FROM finedge_raw WHERE path LIKE '/dividend/%'") == 0
+        assert await fc.has_work(store) is False                               # only platform datasets left: the job stays quiet
+        async with store.pool.acquire() as conn:                               # symbols on the platform: the weekly plan (FinEdge's symbols) is not due
+            await conn.execute("INSERT INTO data_source_mode (dataset, mode) VALUES ('symbols', 'platform')")
+            await conn.execute("UPDATE flows_meta SET body = jsonb_set(body, '{at}', '\"2020-01-01T00:00:00+00:00\"') WHERE key = $1", fc.META_PLAN)
+        assert await fc.has_work(store) is False
+    finally:
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM data_source_mode")

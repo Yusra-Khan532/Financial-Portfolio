@@ -283,6 +283,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.store = store or await Store.connect(settings, acquire_timeout=5)
+        from . import dataplatform
+        dataplatform.set_pool(app.state.store.pool)   # Part 13: the stored copy (frozen) and the shadow results use the API's pool
         app.state.limiter = RateLimiter(app.state.store.redis)
         app.state.settings = settings
         if settings.mail_mode == "resend" and settings.resend_api_key:
@@ -900,6 +902,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.lab.risk", fromlist=["router"]).router)   # /api/lab/risk/{symbol}: Trading Lab > Risk read-out (docs/TRADING-LAB.md)
     app.include_router(__import__("finlit.lab.scanner", fromlist=["router"]).router)   # /api/lab/scanner: Trading Lab > Setup scanner (docs/TRADING-LAB.md)
     app.include_router(__import__("finlit.finedge_capture_api", fromlist=["router"]).router)   # /api/admin/finedge-capture and /api/jobs/finedge-capture: the FinEdge capture's progress
+    app.include_router(__import__("finlit.data_source_api", fromlist=["router"]).router)   # /api/admin/data-source: Console > Data source (Part 13)
     app.include_router(__import__("finlit.jobs.status", fromlist=["router"]).router)   # GET /api/jobs/status: public, read-only (every job, every dataset's freshness, the pause)
     app.include_router(__import__("finlit.dbusage", fromlist=["admin"]).admin)   # /api/admin/db-usage: top statements by rows returned
     app.include_router(__import__("finlit.storage", fromlist=["admin"]).admin)   # /api/admin/storage: disk, database by table, backups, growth

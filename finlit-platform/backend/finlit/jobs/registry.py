@@ -506,6 +506,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("finedge-export", ("export-finedge-capture", "--if-due", "--max-minutes", "40"), cls="audit", priority=91, max_runtime_min=55, weight_mb=150,
             stall_min=25, resumable=True, probe="finedge-export", min_gap_min=30, sla=Sla("none"),
             what="writes the FinEdge capture to the exports volume (one gzipped NDJSON file per tier and a manifest) once nothing is left to capture; tier by tier, continuing where it stopped"),
+        # Part 13 (30 Nov 2026): the nightly shadow comparison for the FinEdge -> FinLit Data platform switch. Quiet unless the platform key is set
+        # and a dataset is in shadow mode (Console > Data source); then once a night, 00:00-07:00 IST, ahead of the capture (it asks the platform
+        # only, never FinEdge). Resumable: a night it does not finish in one run continues in the next.
+        Job("data-shadow", ("shadow-compare", "--max-minutes", "45"), cls="audit", priority=89, max_runtime_min=55, weight_mb=120, stall_min=25,
+            resumable=True, probe="data-shadow", min_gap_min=10, sla=Sla("none"),
+            what="compares the FinLit Data platform with FinEdge's stored answers for the datasets in shadow mode (Console > Data source)"),
         Job("integrity", ("audit-integrity",), cls="audit", priority=63, max_runtime_min=25, weight_mb=100, ok_exit=(0, 1), windows=night_morning, sla=Sla("hours", 30),
             what="nightly data integrity sample"),
         Job("logos", ("refresh-logos",), priority=80, max_runtime_min=30, weight_mb=100, windows=(W("NIGHT", 20),), sla=Sla("hours", 60), what="company and fund-house logos"),
