@@ -470,6 +470,19 @@ async def ask_platform(client: httpx.AsyncClient, path: str, params: Optional[Di
     return status, payload
 
 
+_NOTED: Dict[str, Any] = {"at": float("-inf"), "n": 0}
+
+
+def note_cannot_answer(path: str, why: str) -> None:
+    """One warning a minute at most (with how many requests it stands for), so a platform outage during a refresh of thousands of companies does
+    not flood the log."""
+    _NOTED["n"] += 1
+    now = time.monotonic()
+    if now - _NOTED["at"] >= 60:
+        log.warning("platform could not answer %s (%s): FinLit keeps its last good data (%d such requests in the last minute)", log_path(path), why, _NOTED["n"])
+        _NOTED.update(at=now, n=0)
+
+
 def cannot_answer(status: Optional[int]) -> bool:
     """The platform could not answer this request (422: not exactly; any 5xx; a timeout or no connection): FinLit keeps its last good data."""
     return status is None or status == 422 or status >= 500

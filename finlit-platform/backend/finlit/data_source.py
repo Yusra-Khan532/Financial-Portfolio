@@ -425,8 +425,7 @@ async def compare_company(settings, symbol: str, statement: str = "consolidated"
             if pf_client is not None:
                 st, pf, hdr = await dp.ask_platform_full(pf_client, path, params)
                 pf_src = _platform_source(pf) if pf is not None else f"FinLit Data platform (no answer{'' if st is None else ', HTTP ' + str(st)})"
-                if hdr:
-                    pf_src = f"{dp.SOURCE_HEADER}: {dp.redact_secrets(hdr)}; {pf_src}"
+                hdr = dp.redact_secrets(hdr)[:40] if hdr else None
             else:
                 pf_src = "FinLit Data platform (key not set)"
             ds = dp.dataset_of(path) or "unmapped"

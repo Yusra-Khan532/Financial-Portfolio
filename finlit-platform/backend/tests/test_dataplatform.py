@@ -190,7 +190,7 @@ async def test_an_empty_platform_answer_is_a_real_answer_not_a_reason_for_old_da
 
 
 @pytest.mark.integration
-@pytest.mark.parametrize("answer", ["422", "503", "timeout"])
+@pytest.mark.parametrize("answer", ["422", "503", "429", "timeout"])
 async def test_a_platform_that_cannot_answer_keeps_finlits_last_good_data_and_is_logged(clean, caplog, answer):
     await _modes(clean, dividends="platform")
     def handler(request):
@@ -200,13 +200,18 @@ async def test_a_platform_that_cannot_answer_keeps_finlits_last_good_data_and_is
     dp.PLATFORM_INNER["transport"] = httpx.MockTransport(handler)
     await _raw(clean, "/dividend/TCS", {}, {"data": [{"date": "2025-08-01", "amount": 24}]}, "TCS")
     fe = Provider()
-    caplog.set_level(logging.WARNING, logger="finlit.finedge")
+    caplog.set_level(logging.WARNING, logger="finlit.dataplatform")
+    dp._NOTED.update(at=float("-inf"), n=0)                                 # one warning a minute: start this test's minute
     async with FinEdgeClient(_settings(), transport=fe.transport) as c:
         assert await c.get("/dividend/TCS") == {"data": [{"date": "2025-08-01", "amount": 24}]}    # the last good data FinLit holds, no error
         with pytest.raises(FinEdgeError) as e:                                                     # nothing stored: the caller keeps what it shows
             await c.get("/dividend/INFY")
-    assert e.value.status == 503 and "keeps its last good figures" in str(e.value) and fe.seen == []      # never FinEdge, never a visitor error page
+    assert e.value.status == 503 and "keeps its last good figures" in str(e.value) and e.value.keep_last_good and fe.seen == []   # never FinEdge
     assert "platform could not answer /dividend/TCS" in caplog.text and ("no answer" if answer == "timeout" else f"HTTP {answer}") in caplog.text
+    # a report part the platform could not answer: the whole stored report is kept (no section overwritten with nothing)
+    async with FinEdgeClient(_settings(), transport=fe.transport) as c:
+        got, errors = await c._fetch_many({"dividends": ("/dividend/INFY", {}, 5)})
+    assert got == {} and errors == {"dividends": "keep"}
 
 
 @pytest.mark.integration
@@ -413,7 +418,7 @@ async def test_the_console_page_is_for_administrators_only_and_switches_compares
     monkeypatch.setattr(app.state, "settings", dataclasses.replace(app.state.settings, data_platform_api_key=PKEY, data_platform_base_url=BASE))
     c = (await admin.post("/api/admin/data-source/compare", json={"symbol": "reliance"})).json()
     assert c["symbol"] == "RELIANCE" and c["fields"] > 50 and c["off"] > 0 and {p["part"] for p in c["parts"]} >= {"profile", "pl_annual"}
-    assert all(p["fdpSource"] == "finedge-copy" and p["platformSource"].startswith("X-FDP-Source: finedge-copy") for p in c["parts"])
+    assert all(p["fdpSource"] == "finedge-copy" for p in c["parts"])
     assert any(r["off"] and r["platform"] is None for r in c["rows"]) and all(r["finedgeSource"] == "FinEdge (live)" for r in c["rows"])
     csv = await admin.post("/api/admin/data-source/compare", json={"symbol": "RELIANCE", "format": "csv"})
     assert csv.headers["content-type"].startswith("text/csv") and csv.text.startswith("Company,Part,Dataset,Field,FinEdge,FinLit Data platform")
