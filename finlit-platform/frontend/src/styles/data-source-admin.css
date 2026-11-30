@@ -1,20 +1,20 @@
-/* Console > Data source (components/admin/DataSourceAdmin.tsx). */
+/* Console > Data source (components/admin/DataSourceAdmin.tsx). Colours, radii and sizes from the design tokens (src/styles/ui-tokens.css). */
 .ds .ds-main { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 1rem; }
-.ds .ds-big { padding: 0.7rem 1.2rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line, #c9d3cf); background: var(--card, #fff); color: inherit; cursor: pointer; }
-.ds .ds-big[aria-pressed="true"] { background: var(--k-blue, #2c5d8a); border-color: var(--k-blue, #2c5d8a); color: #fff; }
-.ds .ds-tick { display: inline-flex; gap: 0.4rem; align-items: center; font-size: 0.9rem; }
+.ds .ds-big { min-height: var(--ui-ctl-h); padding: 0 1.2rem; font-weight: var(--ui-fw-semibold); border-radius: var(--r-ctl); border: 1px solid var(--border-control); background: var(--bg-surface); color: var(--ink); cursor: pointer; }
+.ds .ds-big[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--bg-surface); }
+.ds .ds-tick { display: inline-flex; gap: 0.4rem; align-items: center; font-size: var(--fs-14); }
 .ds .ds-msg { margin-top: 0.75rem; }
-.ds .ds-alert { margin: 1rem 0; padding: 0.75rem 1rem; border-radius: 8px; background: rgba(183, 121, 31, 0.12); border: 1px solid #b7791f; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-.ds .ds-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-.ds .ds-table th, .ds .ds-table td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--line, #e2e8e5); text-align: left; vertical-align: top; }
-.ds .ds-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line, #c9d3cf); border-radius: 6px; overflow: hidden; }
-.ds .ds-seg button { padding: 0.3rem 0.6rem; border: 0; border-right: 1px solid var(--line, #c9d3cf); background: transparent; color: inherit; cursor: pointer; font-size: 0.85rem; }
+.ds .ds-alert { margin: 1rem 0; padding: 0.75rem 1rem; border-radius: var(--r-ctl); background: var(--warn-soft); border: 1px solid var(--warn); display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.ds .ds-table { width: 100%; border-collapse: collapse; font-size: var(--fs-14); }
+.ds .ds-table th, .ds .ds-table td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+.ds .ds-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border-control); border-radius: var(--ui-r-mark); overflow: hidden; }
+.ds .ds-seg button { min-height: var(--ui-ctl-h-sm); padding: 0 0.6rem; border: 0; border-right: 1px solid var(--border-control); background: transparent; color: var(--ink); cursor: pointer; font-size: var(--fs-13); }
 .ds .ds-seg button:last-child { border-right: 0; }
-.ds .ds-seg button[aria-pressed="true"] { background: var(--k-blue, #2c5d8a); color: #fff; cursor: default; }
-.ds .ds-ok { color: #2f6f55; font-weight: 600; }
+.ds .ds-seg button[aria-pressed="true"] { background: var(--primary); color: var(--bg-surface); cursor: default; }
+.ds .ds-ok { color: var(--ck-solid-ok); font-weight: var(--ui-fw-semibold); }
 .ds .ds-cmp { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin: 0.75rem 0; }
-.ds .ds-cmp label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; }
-.ds .ds-off td { background: rgba(183, 121, 31, 0.14); }
-.ds .ds-field { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; word-break: break-all; }
-.ds .ds-diffs, .ds .ds-parts { margin: 0.5rem 0; padding-left: 1.2rem; font-size: 0.85rem; }
+.ds .ds-cmp label { display: flex; flex-direction: column; gap: 0.25rem; font-size: var(--fs-13); }
+.ds .ds-off td { background: var(--warn-soft); }
+.ds .ds-field { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--fs-12); word-break: break-all; }
+.ds .ds-diffs, .ds .ds-parts { margin: 0.5rem 0; padding-left: 1.2rem; font-size: var(--fs-13); }
 @media (max-width: 640px) { .ds .ds-main { flex-direction: column; align-items: stretch; } }

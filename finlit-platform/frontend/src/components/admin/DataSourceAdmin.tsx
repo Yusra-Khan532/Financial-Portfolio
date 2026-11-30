@@ -211,7 +211,7 @@ function CompareView() {
       {csvErr && <div className="formerr" role="alert">{csvErr}</div>}
       {d && (
         <>
-          <p><b>{d.symbol}</b>: {d.off.toLocaleString("en-IN")} of {d.fields.toLocaleString("en-IN")} figures differ by more than 0.5% (or are missing on one side).</p>
+          <p>{d.symbol}: {d.off.toLocaleString("en-IN")} of {d.fields.toLocaleString("en-IN")} figures differ by more than 0.5% (or are missing on one side).</p>
           <ul className="ds-parts">{d.parts.map((p) => <li key={p.part}>{p.part}: {p.off} of {p.fields} differ. FinEdge: {p.finedgeSource}. Platform: {p.platformSource}.</li>)}</ul>
           <label className="ds-tick"><input type="checkbox" checked={onlyOff} onChange={(e) => setOnlyOff(e.target.checked)} /> only the differences</label>
           <div className="tablewrap">

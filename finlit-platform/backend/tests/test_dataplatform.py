@@ -247,8 +247,8 @@ async def test_one_endpoint_the_plan_lacks_is_not_a_refused_key(clean):
 @pytest.mark.integration
 async def test_no_key_reaches_a_log_a_url_or_a_stored_row(clean, caplog, monkeypatch):
     caplog.set_level(logging.DEBUG)
-    for name in ("httpx", "httpcore", "finlit"):
-        logging.getLogger(name).setLevel(logging.DEBUG)
+    for name in ("httpx", "httpcore", "finlit"):                               # every level, restored afterwards (other tests rely on httpx at WARNING)
+        monkeypatch.setattr(logging.getLogger(name), "level", logging.DEBUG)
     await _modes(clean, dividends="shadow", peers="platform")
     monkeypatch.setattr(dp, "SHADOW_SAMPLE", 1.0)
     fe = Provider({"/ratios/TCS": (500, {"message": f"echo token={FKEY} {FKEY}"})})
