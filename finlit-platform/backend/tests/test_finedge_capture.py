@@ -463,6 +463,48 @@ async def test_slow_answers_overlap_up_to_four_while_starts_stay_paced(store):  
     assert res["run"]["calls"] >= 8
 
 
+def test_one_request_at_a_time_in_market_hours_and_two_once_throttled():
+    mon = (2026, 11, 30)
+    assert fc.overlap(_ist(*mon, 9, 0)) == 1 and fc.overlap(_ist(*mon, 15, 59), True) == 1       # market hours: one at a time
+    assert fc.overlap(_ist(*mon, 16, 0)) == fc.MAX_INFLIGHT == 4 and fc.overlap(_ist(*mon, 16, 0), True) == 2
+    assert fc.overlap(_ist(2026, 11, 28, 11, 0)) == 4                                             # Saturday
+
+
+@pytest.mark.integration
+async def test_market_hours_keep_one_request_in_flight(store):  # noqa: F811
+    await _reset(store)
+    handler, st = _slow(delay=1.0)
+    async with _client(handler) as client:
+        await fc.run(store, client, max_minutes=0.1, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 30, 11, 0))
+    assert st["max"] == 1 and len(st["starts"]) >= 2 and min(_gaps(st["starts"])) >= 1.95   # one at a time, 1 every 2 s at most
+
+
+@pytest.mark.integration
+async def test_after_a_throttle_at_most_two_requests_are_in_flight(store):  # noqa: F811
+    await _reset(store)
+    fixtures = fixture_transport()
+    st = {"n": 0, "inflight": 0, "after": 0, "throttled": False}
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path.replace("/api/v1", "")
+        if path == "/stock-symbols":
+            return httpx.Response(200, json=[{"symbol": "RELIANCE"}])
+        st["n"] += 1
+        if st["n"] == 1:                                    # the first request is throttled at once
+            st["throttled"] = True
+            return httpx.Response(429, json={"message": "Too many requests"})
+        st["inflight"] += 1
+        st["after"] = max(st["after"], st["inflight"])
+        try:
+            await asyncio.sleep(3.0)                        # slow answers: with 4 allowed, 3 would overlap
+            return fixtures.handle_request(request)
+        finally:
+            st["inflight"] -= 1
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=0.15, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0))
+    assert st["throttled"] and res["run"]["throttledRun"] and st["after"] == 2   # never more than 2 at once for the rest of the run
+
+
 @pytest.mark.integration
 async def test_a_run_crossing_16_00_switches_pace_mid_run(store):  # noqa: F811
     await _reset(store)
