@@ -112,6 +112,7 @@ def test_redaction_of_text_logs_and_bodies(caplog):
 
 def test_the_job_is_registered_in_the_audit_lane_resumable_with_a_probe():
     x = by_name({})["finedge-export"]
+    assert x.priority < by_name({})["finedge-capture"].priority             # a finished tier is exported before the always-busy capture takes the lane
     assert x.cls == "audit" and x.resumable and x.probe == "finedge-export" and "--if-due" in x.args and "finedge-export" in probes.build(SimpleNamespace())
     j = by_name({})["finedge-capture"]
     assert j.cls == "audit" and j.resumable and limit_policy(j) == "resume" and j.probe == "finedge-capture" and j.priority > 63
@@ -828,6 +829,7 @@ async def test_each_tier_is_exported_as_soon_as_it_is_finished_with_its_own_mani
     assert (m0["tier"], m0["lines"], m0["expected"], m0["finished"], m0["countsMatch"]) == (0, 3, 3, True, True)
     assert m0["files"][0]["file"].startswith("finedge_tier0_p001_") and m0["files"][0]["sha256"] == fc._sha_file(tmp_path / m0["files"][0]["file"])
     assert m0["sourceHosts"] == {"data.finedgeapi.com": 3} and m0["finedge_mode_left_at"] == "" and m0["finedge_mode_left"] is None
+    assert m0["finedge_served_until"] == ""
     assert not list(tmp_path.glob("manifest_tier1_*.json")) and await fc.export_due(store) is False
     # a dataset leaves finedge mode (Part 13): the next manifest says when; the next tier goes out as soon as it is finished
     from finlit import data_source as dsrc
@@ -843,6 +845,7 @@ async def test_each_tier_is_exported_as_soon_as_it_is_finished_with_its_own_mani
     m1 = json.loads(next(tmp_path.glob(f"manifest_tier{nxt}_*.json")).read_text())
     assert m1["finedge_mode_left_at"] == left.astimezone(__import__("datetime").timezone.utc).isoformat(timespec="seconds")
     assert m1["finedge_mode_left"] == {"dataset": "dividends", "to": "shadow", "via": "dataset"} and m1["countsMatch"]
+    assert m1["finedge_served_until"] == ""                                   # shadow still serves FinEdge's answers
     async with store.pool.acquire() as conn:
         summary = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", fc.META_EXPORT))
         await conn.execute("DELETE FROM data_source_log")
@@ -863,3 +866,19 @@ async def test_a_tier_export_never_fills_the_disk(store, tmp_path):  # noqa: F81
     full = await fc.export(store, str(tmp_path), disk_bytes=lambda: {"total": 10**12, "used": 800 * 10**9, "free": 200 * 10**9})
     assert full["status"] == "disk" and not list(tmp_path.glob("manifest_*"))   # never past 80% of the disk
     assert await fc.export_due(store) is True                                # it carries on when there is room
+
+
+
+@pytest.mark.integration
+async def test_a_tier_whose_requests_all_failed_is_still_exported(store, tmp_path):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key LIKE 'finedge-capture:export%'")
+        await fc.insert_rows(conn, fc.market_rows(TODAY)[:2])
+        for r in await conn.fetch("SELECT * FROM finedge_plan"):
+            await fc.store_answer(conn, {**dict(r), "params": json.loads(r["params"]) if isinstance(r["params"], str) else r["params"]}, 400,
+                                  b'{"message": "not available"}', "capture")
+        await conn.execute("UPDATE finedge_plan SET state = 'failed', reason = 'HTTP 400'")
+    assert await fc.export_due(store) is True                                # nothing pending, refusals held: the tier is finished
+    res = await fc.export(store, str(tmp_path), disk_bytes=lambda: {"total": 10**12, "used": 10**11, "free": 9 * 10**11})
+    assert [w["tier"] for w in res["written"]] == [0] and res["written"][0]["lines"] == 2

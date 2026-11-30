@@ -1142,21 +1142,30 @@ async def tiers_ready(conn) -> List[int]:
     not captured, do not count) and at least one answer held."""
     skip = await _skipped_prefixes(conn)
     rows = await conn.fetch(
-        "SELECT p.tier, count(*) FILTER (WHERE p.state = 'pending' AND NOT p.recheck AND NOT (p.path LIKE ANY($1::text[]))) AS pending, "
-        "count(*) FILTER (WHERE p.state IN ('ok', 'empty')) AS done FROM finedge_plan p GROUP BY p.tier ORDER BY p.tier", skip)
-    return [int(r["tier"]) for r in rows if r["pending"] == 0 and r["done"] > 0]
+        "SELECT p.tier, count(*) FILTER (WHERE p.state = 'pending' AND NOT p.recheck AND NOT (p.path LIKE ANY($1::text[]))) AS pending "
+        "FROM finedge_plan p GROUP BY p.tier ORDER BY p.tier", skip)
+    out = []
+    for r in rows:   # answers held of any kind (ok, empty, and the stored refusals of failed or split requests)
+        if r["pending"] == 0 and await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_raw w JOIN finedge_plan p ON p.req_key = w.req_key WHERE p.tier = $1)",
+                                                     r["tier"]):
+            out.append(int(r["tier"]))
+    return out
 
 
 async def mode_left_at(conn) -> Dict[str, Any]:
-    """Part 13: when a dataset first left 'finedge' mode (a switch in Console > Data source, or the refused-key safety net). Empty until then."""
+    """Part 13: finedge_mode_left_at, when a dataset first left 'finedge' mode (any switch in Console > Data source, shadow included, or the
+    refused-key safety net), empty until then; finedge_mode_left, which dataset, to what and how; finedge_served_until, when a dataset was first
+    served from something other than FinEdge (platform, frozen or the safety net: shadow still serves FinEdge), empty until then."""
+    import asyncpg
     try:
         r = await conn.fetchrow("SELECT at, dataset, to_mode, via FROM data_source_log WHERE from_mode = 'finedge' AND to_mode <> 'finedge' ORDER BY at, id LIMIT 1")
-    except Exception:   # nosec B110 - before migration 161 nothing can have left finedge mode
-        r = None
-    if r is None:
-        return {"finedge_mode_left_at": "", "finedge_mode_left": None}
-    return {"finedge_mode_left_at": r["at"].astimezone(timezone.utc).isoformat(timespec="seconds"),
-            "finedge_mode_left": {"dataset": "all (safety net)" if r["dataset"] == "*" else r["dataset"], "to": r["to_mode"], "via": r["via"]}}
+        served = await conn.fetchval("SELECT min(at) FROM data_source_log WHERE from_mode IN ('finedge', 'shadow') AND to_mode NOT IN ('finedge', 'shadow')")
+    except asyncpg.exceptions.UndefinedTableError:   # before migration 161 nothing can have left finedge mode
+        r, served = None, None
+    iso = lambda t: t.astimezone(timezone.utc).isoformat(timespec="seconds") if t else ""   # noqa: E731
+    return {"finedge_mode_left_at": iso(r["at"]) if r else "",
+            "finedge_mode_left": {"dataset": "all (safety net)" if r["dataset"] == "*" else r["dataset"], "to": r["to_mode"], "via": r["via"]} if r else None,
+            "finedge_served_until": iso(served)}
 
 
 async def _tier_manifest(conn, tier: int, t: Dict[str, Any], stamp: str) -> Dict[str, Any]:
@@ -1198,7 +1207,7 @@ async def export(store, out_dir: str, max_minutes: Optional[float] = None, clock
             summary = {"tiers": {}}
         for part in out.glob("*.part"):
             part.unlink(missing_ok=True)
-        todo = [int(x) for x in run] + [x for x in await _due_tiers(conn, summary) if str(x) not in run]
+        todo = sorted({int(x) for x in run} | set(await _due_tiers(conn, summary)))   # lowest tier first, a half-way one included
         for tier in todo:
             key = str(tier)
             t = run.get(key) or {"what": TIER_NAMES.get(tier), "stamp": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"), "parts": [], "lines": 0,
@@ -1262,9 +1271,10 @@ async def _due_tiers(conn, summary: Dict[str, Any]) -> List[int]:
         if not last:
             out.append(tier)
             continue
-        newer = await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id > $2)",
-                                    tier, int(last.get("max_id") or 0))
-        if newer and datetime.now(timezone.utc) - datetime.fromisoformat(last["created_at"]) >= timedelta(days=1):
+        if datetime.now(timezone.utc) - datetime.fromisoformat(last["created_at"]) < timedelta(days=1):
+            continue
+        if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id > $2)",
+                               tier, int(last.get("max_id") or 0)):
             out.append(tier)
     return out
 
