@@ -326,7 +326,10 @@ class FinEdgeClient:
     async def _fallback(self, path: str, params: Optional[Dict[str, Any]], original: Optional["FinEdgeError"], stored: bool = True) -> Any:
         """The platform, then FinLit's stored copy. The platform's answer is served as it is, an empty one included (no dividends, no IPO: the
         same empty answer FinEdge gave); the stored copy only when the platform has nothing (404) or fails. Nothing in either: the platform's
-        'no data' (404, as FinEdge said it), else the original error (callers keep their last good figures, as on any provider failure)."""
+        'no data' (404, as FinEdge said it), else the original error (callers keep their last good figures, as on any provider failure).
+
+        The platform could not answer (422: not exactly; any 5xx; a timeout): logged, and FinLit keeps its last good data (the stored copy, else
+        the caller keeps the figures it already shows); never a visitor-facing error."""
         from . import dataplatform as dp
         status = None
         if dp.platform_configured(self.settings):
@@ -346,11 +349,16 @@ class FinEdgeClient:
                     self._platform_sem.release()
             if status is not None and 200 <= status < 300 and payload is not None and dp.usable(payload):
                 return payload
+            if dp.cannot_answer(status):
+                log.warning("platform could not answer %s (%s): FinLit keeps its last good data", dp.log_path(path),
+                            "no answer" if status is None else f"HTTP {status}")
         got = await dp.frozen(path, params) if stored else None
         if got is not None:
             return got[0]
         if status == 404:
             raise FinEdgeError(path, 404, "not found on the FinLit Data platform or in the stored copy")
+        if original is None and dp.cannot_answer(status):
+            raise FinEdgeError(path, 503, "the FinLit Data platform could not answer; FinLit keeps its last good figures")
         raise original or FinEdgeError(path, 503, "no answer from the FinLit Data platform and no stored copy")
 
     async def _get_finedge(self, path: str, params: Optional[Dict[str, Any]] = None, timeout: float = 10, retries: int = 3, low: bool = False,

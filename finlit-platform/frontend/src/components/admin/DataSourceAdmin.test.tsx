@@ -14,7 +14,7 @@ vi.mock("../../lib/api", async (orig) => ({
   apiSend: async (_m: string, path: string, body?: unknown) => {
     sent.push({ path, body });
     if (path.endsWith("/compare")) {
-      return { symbol: "TCS", statement: "consolidated", fields: 2, off: 1, parts: [{ part: "profile", dataset: "profile", finedgeSource: "FinEdge (live)", platformSource: "FinLit Data platform", fields: 2, off: 1 }],
+      return { symbol: "TCS", statement: "consolidated", fields: 2, off: 1, parts: [{ part: "profile", dataset: "profile", finedgeSource: "FinEdge (live)", platformSource: "FinLit Data platform", fields: 2, off: 1, fdpSource: "finedge-copy" }],
         rows: [{ part: "profile", dataset: "profile", field: "data.market_cap", finedge: 100, platform: 102, diffPct: 1.961, off: true, finedgeSource: "FinEdge (live)", platformSource: "FinLit Data platform" },
           { part: "profile", dataset: "profile", field: "data.name", finedge: "TCS", platform: "TCS", diffPct: null, off: false, finedgeSource: "FinEdge (live)", platformSource: "FinLit Data platform" }] };
     }
@@ -78,5 +78,6 @@ describe("Console > Data source", () => {
     expect(off).toHaveLength(1);
     expect(off[0].textContent).toBe("profiledata.market_cap1001021.961%");
     expect(screen.getByRole("button", { name: "Download as CSV" })).toBeTruthy();
+    expect(screen.getByTestId("fdp-profile").textContent).toBe("X-FDP-Source: finedge-copy");      // where the platform's answer came from
   });
 });
