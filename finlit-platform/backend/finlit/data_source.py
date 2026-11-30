@@ -53,8 +53,18 @@ def _publish_body(state: Dict[str, Any]) -> Dict[str, Any]:
 
 
 async def publish(conn, redis) -> Dict[str, Any]:
-    """Postgres is the truth (a confirmed refusal is written there first, dataplatform.record_refused); Redis carries it to every process (each
-    reads it once a minute)."""
+    """Postgres is the truth; Redis carries it to every process (each reads it once a minute). A refusal confirmed after the last 'FinEdge
+    answers again' that only Redis holds (Postgres failed when it was confirmed) is written to Postgres here, so it is never erased; an older
+    copy in Redis is not brought back."""
+    try:
+        raw = await redis.get(dp.REDIS_KEY)
+        seen = (json.loads(raw) if raw else {}).get("refused")
+    except Exception:
+        seen = None
+    if seen and seen.get("since"):
+        cleared = await conn.fetchval("SELECT body ->> 'at' FROM data_source_state WHERE key = 'finedge-cleared'")
+        if not cleared or str(seen["since"]) > cleared:
+            await dp.record_refused(seen, conn)
     state = await load(conn)
     body = _publish_body(state)
     try:
@@ -128,12 +138,13 @@ async def undo(pool, redis, actor: str, log_id: int, platform_ok: bool = True) -
         rows = [row]
         if row["via"] == "main" and row["batch"]:
             rows = await conn.fetch("SELECT id, dataset, from_mode, to_mode FROM data_source_log WHERE batch = $1 ORDER BY id", row["batch"])
-        if not platform_ok and any(r["from_mode"] == "platform" for r in rows):
+        current = {r["dataset"]: await conn.fetchval("SELECT mode FROM data_source_mode WHERE dataset = $1", r["dataset"]) or "finedge" for r in rows}
+        todo = [r for r in rows if current[r["dataset"]] == r["to_mode"]]   # only datasets still where that switch put them
+        if not platform_ok and any(r["from_mode"] == "platform" for r in todo):
             raise PermissionError("Set DATA_PLATFORM_API_KEY on the server first: undoing this would put a dataset on the platform.")
         changed = []
-        for r in rows:
-            cur = await conn.fetchval("SELECT mode FROM data_source_mode WHERE dataset = $1", r["dataset"]) or "finedge"
-            if cur == r["to_mode"] and await _set(conn, actor, r["dataset"], r["from_mode"], "undo", r["id"]):
+        for r in todo:
+            if await _set(conn, actor, r["dataset"], r["from_mode"], "undo", r["id"]):
                 changed.append(r["dataset"])
     async with pool.acquire() as conn:
         await publish(conn, redis)
@@ -144,6 +155,8 @@ async def clear_refused(pool, redis, actor: str) -> None:
     """FinEdge answers again (the Console button, or a canary call that went through): datasets on finedge use FinEdge again."""
     async with pool.acquire() as conn:
         had = await conn.fetchval("DELETE FROM data_source_state WHERE key = 'finedge' RETURNING 1")
+        await conn.execute("INSERT INTO data_source_state (key, body) VALUES ('finedge-cleared', $1::jsonb) ON CONFLICT (key) DO UPDATE SET body = EXCLUDED.body, "
+                           "updated_at = now()", json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}))
         if had:
             await conn.execute("INSERT INTO data_source_log (actor, dataset, from_mode, to_mode, via) VALUES ($1, '*', 'platform, then stored copy', 'finedge', "
                                "'safety-net')", actor)
@@ -335,6 +348,9 @@ async def run_night(store, settings, max_minutes: float = 45.0, clock=time.monot
                                                                     [p["id"] for p in picks])}
                     batch = [bodies[p["id"]] for p in picks if p["id"] in bodies]      # in the database's own order, the cursor's
                     keys = {p["id"]: p["k"] for p in picks}
+                if picks and not batch:                    # those answers went between the two reads: carry on after them
+                    after = picks[-1]["k"]
+                    continue
                 if not batch:
                     async with store.pool.acquire() as conn:
                         await conn.execute("INSERT INTO data_source_night (night, dataset, source, done) VALUES ($1, $2, 'night', true) ON CONFLICT (night, dataset, source) "

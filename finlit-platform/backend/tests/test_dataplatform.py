@@ -229,6 +229,8 @@ async def test_a_refused_finedge_key_falls_through_to_the_platform_then_the_stor
     assert (await dsrc.sync(clean.pool, clean.redis))["refused"] is None
     await clean.redis.set(dp.REDIS_KEY, json.dumps({"modes": {}, "refused": {"status": 403}}))     # a stale copy in Redis never brings it back
     assert (await dsrc.sync(clean.pool, clean.redis))["refused"] is None
+    await clean.redis.set(dp.REDIS_KEY, json.dumps({"modes": {}, "refused": {"status": 401, "since": "2999-01-01T00:00:00Z"}}))
+    assert (await dsrc.sync(clean.pool, clean.redis))["refused"]["status"] == 401              # a newer refusal only Redis held is kept
 
 
 @pytest.mark.integration

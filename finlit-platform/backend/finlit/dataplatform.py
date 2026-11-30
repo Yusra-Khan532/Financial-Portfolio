@@ -293,18 +293,28 @@ async def frozen(path: str, params: Optional[Dict[str, Any]]) -> Optional[Tuple[
 
 
 # ------------------------------------------------------------------------------------------------ FinEdge refused the key
-async def record_refused(refused: Dict[str, Any]) -> None:
-    pool = _POOL["pool"]
-    if pool is None:
-        return
+async def record_refused(refused: Dict[str, Any], conn: Any = None) -> bool:
+    """Keeps a confirmed refusal in Postgres (once; one log row). Without a pool, or if Postgres fails, the copy in Redis stands and the next
+    publish (the supervisor's, each minute) writes it here."""
+    async def write(c) -> None:
+        async with c.transaction():
+            if await c.fetchval("INSERT INTO data_source_state (key, body) VALUES ('finedge', $1::jsonb) ON CONFLICT (key) DO NOTHING RETURNING 1",
+                                json.dumps({"refused": refused})):
+                await c.execute("INSERT INTO data_source_log (actor, dataset, from_mode, to_mode, via) VALUES ('safety net', '*', 'finedge', "
+                                "'platform, then stored copy', 'safety-net')")
     try:
-        async with pool.acquire() as conn, conn.transaction():
-            if await conn.fetchval("INSERT INTO data_source_state (key, body) VALUES ('finedge', $1::jsonb) ON CONFLICT (key) DO NOTHING RETURNING 1",
-                                   json.dumps({"refused": refused})):
-                await conn.execute("INSERT INTO data_source_log (actor, dataset, from_mode, to_mode, via) VALUES ('safety net', '*', 'finedge', "
-                                   "'platform, then stored copy', 'safety-net')")
-    except Exception as exc:   # the supervisor copies it from Redis within a minute
+        if conn is not None:
+            await write(conn)
+            return True
+        pool = _POOL["pool"]
+        if pool is None:
+            return False
+        async with pool.acquire() as c:
+            await write(c)
+        return True
+    except Exception as exc:
         log.warning("refused key not recorded in Postgres: %s", type(exc).__name__)
+        return False
 
 
 async def confirm_refused(client: Any, path: str, status: int) -> bool:
@@ -320,9 +330,15 @@ async def confirm_refused(client: Any, path: str, status: int) -> bool:
         import redis.asyncio as aioredis
         r = aioredis.Redis.from_url(settings.redis_url, socket_timeout=2, socket_connect_timeout=2)
     except Exception:
+        _SNAP["checked_at"] = now
         return False
     try:
-        if not await r.set(CONFIRM_LOCK, "1", nx=True, ex=120):
+        try:
+            took = await r.set(CONFIRM_LOCK, "1", nx=True, ex=120)
+        except Exception:
+            _SNAP["checked_at"] = now                      # Redis down: no new connection per refused request, once a minute at most
+            return False
+        if not took:
             raw = await r.get(REDIS_KEY)                   # another process is checking (or has): use its answer, ask again next time
             body = json.loads(raw) if raw else {}
             if body.get("refused"):
@@ -340,7 +356,7 @@ async def confirm_refused(client: Any, path: str, status: int) -> bool:
             await r.delete(CONFIRM_LOCK)                   # not the key: a later refusal is checked again
             return False
         refused = {"since": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "status": int(status), "path": path.split("?")[0][:80]}
-        await record_refused(refused)                      # Postgres first: no admin switch or sync can erase it
+        await record_refused(refused)                      # Postgres first (if it fails, the supervisor's next publish writes it from Redis)
         raw = await r.get(REDIS_KEY)
         body = json.loads(raw) if raw else {"modes": dict(_SNAP["modes"])}
         body["refused"] = refused
