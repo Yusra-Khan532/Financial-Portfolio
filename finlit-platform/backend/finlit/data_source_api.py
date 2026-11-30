@@ -50,7 +50,8 @@ async def _state(request: Request) -> dict:
         s["changedBy"] = r["changed_by"] if r else None
         s["changedAt"] = r["changed_at"].isoformat(timespec="seconds") if r else None
     modes = {s["mode"] for s in summary}
-    live = "FinEdge" if modes == {"finedge"} and not st["refused"] else "FinLit Data platform" if modes == {"platform"} else "mixed"
+    live = ("FinLit Data platform (safety net)" if st["refused"] and modes <= {"finedge", "shadow", "platform"} else
+            "FinEdge" if modes == {"finedge"} else "FinLit Data platform" if modes == {"platform"} else "mixed")
     settings = request.app.state.settings
     from .jobs.registry import build_jobs
     import os
@@ -93,6 +94,8 @@ async def state(request: Request, _ctx=Depends(admin_ctx)):
 async def set_mode(body: ModeIn, request: Request, ctx=Depends(admin_ctx)):
     if body.dataset not in dp.DATASET_NAMES:
         raise HTTPException(status_code=422, detail="unknown dataset")
+    if body.mode == "platform" and not dp.platform_configured(request.app.state.settings):
+        raise HTTPException(status_code=422, detail="Set DATA_PLATFORM_API_KEY on the server first: without it the platform cannot be asked.")
     await limit(request, "data_source", ctx.user_id or "admin", 60, 600)
     store = request.app.state.store
     res = await dsrc.set_mode(store.pool, store.redis, _actor(ctx), body.dataset, body.mode)
@@ -102,6 +105,8 @@ async def set_mode(body: ModeIn, request: Request, ctx=Depends(admin_ctx)):
 
 @router.post("/main")
 async def set_main(body: MainIn, request: Request, ctx=Depends(admin_ctx)):
+    if body.target == "platform" and not dp.platform_configured(request.app.state.settings):
+        raise HTTPException(status_code=422, detail="Set DATA_PLATFORM_API_KEY on the server first: without it the platform cannot be asked.")
     await limit(request, "data_source", ctx.user_id or "admin", 60, 600)
     store = request.app.state.store
     res = await dsrc.set_main(store.pool, store.redis, _actor(ctx), body.target, body.includeNotReady)
@@ -123,6 +128,7 @@ async def undo(body: UndoIn, request: Request, ctx=Depends(admin_ctx)):
 
 @router.post("/finedge-ok")
 async def finedge_ok(request: Request, ctx=Depends(admin_ctx)):
+    await limit(request, "data_source", ctx.user_id or "admin", 60, 600)
     store = request.app.state.store
     await dsrc.clear_refused(store.pool, store.redis, _actor(ctx))
     await audit(store.pool, ctx.user_id, "data_source_finedge_ok", None, ip_of(request))

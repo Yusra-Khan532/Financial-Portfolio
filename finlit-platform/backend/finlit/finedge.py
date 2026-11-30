@@ -319,20 +319,24 @@ class FinEdgeClient:
             got = await dp.frozen(path, params)
             if got is not None:
                 return got[0]
+            return await self._fallback(path, params, None, stored=False)
         return await self._fallback(path, params, None)
 
-    async def _fallback(self, path: str, params: Optional[Dict[str, Any]], original: Optional["FinEdgeError"]) -> Any:
-        """The platform, then FinLit's stored copy. Nothing in either: the platform's 'no data' (404, as FinEdge said it), else the original error
-        (callers keep their last good figures, as on any provider failure)."""
+    async def _fallback(self, path: str, params: Optional[Dict[str, Any]], original: Optional["FinEdgeError"], stored: bool = True) -> Any:
+        """The platform, then FinLit's stored copy. The platform's answer is served as it is, an empty one included (no dividends, no IPO: the
+        same empty answer FinEdge gave); the stored copy only when the platform has nothing (404) or fails. Nothing in either: the platform's
+        'no data' (404, as FinEdge said it), else the original error (callers keep their last good figures, as on any provider failure)."""
         from . import dataplatform as dp
         status = None
         if dp.platform_configured(self.settings):
             if self._platform is None:
                 self._platform = dp.platform_client(self.settings)
-            status, payload = await dp.ask_platform(self._platform, path, params)
-            if payload is not None and dp.has_rows(payload):
+                self._platform_sem = asyncio.Semaphore(dp.PLATFORM_CONCURRENCY)
+            async with self._platform_sem:
+                status, payload = await dp.ask_platform(self._platform, path, params)
+            if status is not None and 200 <= status < 300 and payload is not None and dp.usable(payload):
                 return payload
-        got = await dp.frozen(path, params)
+        got = await dp.frozen(path, params) if stored else None
         if got is not None:
             return got[0]
         if status == 404:

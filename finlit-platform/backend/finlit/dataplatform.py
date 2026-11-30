@@ -84,7 +84,9 @@ CACHE_S = 60.0                 # how old the in-memory modes may be before a bac
 STALE_S = 300.0                # unreadable this long: every dataset is finedge again (the safe side)
 REDIS_KEY = "dataplatform:modes"
 CONFIRM_LOCK = "dataplatform:confirm"
-PLATFORM_TIMEOUT = httpx.Timeout(6.0, connect=2.0)   # a visitor never waits long for the platform
+PLATFORM_TIMEOUT = httpx.Timeout(6.0, connect=2.0, pool=20.0)   # a visitor never waits long for the platform's answer
+PLATFORM_CONCURRENCY = 4      # platform requests in flight per client (its own limit, never FinEdge's)
+CONFIRM_EVERY_S = 60.0        # a process checks a FinEdge 401/403 at most once a minute
 FROZEN_TIMEOUT_MS = 2000
 SHADOW_SAMPLE = 0.05           # share of a shadow dataset's live requests also asked of the platform
 SHADOW_QUEUE, SHADOW_MAX_BYTES, SHADOW_DEDUPE = 50, 512 * 1024, 2000
@@ -196,7 +198,7 @@ def apply_snapshot(body: Optional[dict], now: Optional[float] = None, from_refre
 
 def reset() -> None:
     """Tests: back to 'everything finedge, nothing loaded'."""
-    _SNAP.update(modes={}, refused=None, loaded=float("-inf"), ok=float("-inf"), task=None, confirmed_at=float("-inf"))
+    _SNAP.update(modes={}, refused=None, loaded=float("-inf"), ok=float("-inf"), task=None, confirmed_at=float("-inf"), checked_at=float("-inf"))
 
 
 async def refresh(settings: Any) -> None:
@@ -219,12 +221,16 @@ async def refresh(settings: Any) -> None:
 def _maybe_refresh(settings: Any) -> None:
     if time.monotonic() - _SNAP["loaded"] < CACHE_S:
         return
+    try:
+        loop = asyncio.get_running_loop()
+    except RuntimeError:
+        return
     t = _SNAP.get("task")
-    if t is not None and not t.done():
+    if t is not None and not t.done() and t.get_loop() is loop and not loop.is_closed():
         return
     try:
         _SNAP["loaded"] = time.monotonic()              # one refresh at a time; the next is a minute away
-        _SNAP["task"] = asyncio.get_running_loop().create_task(refresh(settings))
+        _SNAP["task"] = loop.create_task(refresh(settings))
     except RuntimeError:
         pass
 
@@ -253,10 +259,10 @@ def _params_wo_token(params: Optional[Dict[str, Any]]) -> Dict[str, Any]:
     return {k: v for k, v in (params or {}).items() if str(k).lower() != "token"}
 
 
-def has_rows(payload: Any) -> bool:
-    from .finedge import _has_rows
+def usable(payload: Any) -> bool:
+    """A platform answer to serve as it is: anything but an error body (an empty list is a real answer: no dividends, no IPO)."""
     from .finedge_capture import error_in
-    return payload is not None and error_in(payload) is None and _has_rows(payload)
+    return error_in(payload) is None
 
 
 async def frozen(path: str, params: Optional[Dict[str, Any]]) -> Optional[Tuple[Any, str]]:
@@ -286,11 +292,30 @@ async def frozen(path: str, params: Optional[Dict[str, Any]]) -> Optional[Tuple[
 
 
 # ------------------------------------------------------------------------------------------------ FinEdge refused the key
+async def record_refused(refused: Dict[str, Any]) -> None:
+    pool = _POOL["pool"]
+    if pool is None:
+        return
+    try:
+        async with pool.acquire() as conn:
+            if not await conn.fetchval("SELECT 1 FROM data_source_state WHERE key = 'finedge'"):
+                await conn.execute("INSERT INTO data_source_state (key, body) VALUES ('finedge', $1::jsonb) ON CONFLICT (key) DO NOTHING",
+                                   json.dumps({"refused": refused}))
+                await conn.execute("INSERT INTO data_source_log (actor, dataset, from_mode, to_mode, via) VALUES ('safety net', '*', 'finedge', "
+                                   "'platform, then stored copy', 'safety-net')")
+    except Exception as exc:   # the supervisor copies it from Redis within a minute
+        log.warning("refused key not recorded in Postgres: %s", type(exc).__name__)
+
+
 async def confirm_refused(client: Any, path: str, status: int) -> bool:
     """A 401/403 may be one endpoint the plan does not cover: a second, different request must be refused too. One process checks at a time (a
     Redis lock for 5 minutes); confirmed, the flag goes to Redis at once (every process within a minute) and to Postgres by the supervisor."""
     if _SNAP["refused"]:
         return True
+    now = time.monotonic()
+    if now - _SNAP.get("checked_at", float("-inf")) < CONFIRM_EVERY_S:
+        return False                                       # this process checked a minute ago: the error goes to the caller as before
+    _SNAP["checked_at"] = now
     settings = client.settings
     try:
         import redis.asyncio as aioredis
@@ -298,21 +323,24 @@ async def confirm_refused(client: Any, path: str, status: int) -> bool:
     except Exception:
         return False
     try:
-        if not await r.set(CONFIRM_LOCK, "1", nx=True, ex=300):
+        if not await r.set(CONFIRM_LOCK, "1", nx=True, ex=120):
             raw = await r.get(REDIS_KEY)
             body = json.loads(raw) if raw else {}
             return bool(body.get("refused"))
         probe = "/company-profile/TCS" if not path.startswith("/company-profile/TCS") else "/company-profile/INFY"
         try:
-            resp = await client._client.get(probe, params={"token": settings.finedge_api_key}, timeout=8)
+            resp = await client._client.get(probe, params={"token": settings.finedge_api_key}, timeout=4)
             second = resp.status_code
         except Exception:
-            return False                                   # the host did not answer: not a refused key
+            second = None                                  # the host did not answer: not a refused key
         if second not in (401, 403):
+            await r.delete(CONFIRM_LOCK)                   # not the key: a later refusal is checked again
             return False
+        refused = {"since": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "status": int(status), "path": path.split("?")[0][:80]}
+        await record_refused(refused)                      # Postgres first: no admin switch or sync can erase it
         raw = await r.get(REDIS_KEY)
         body = json.loads(raw) if raw else {"modes": dict(_SNAP["modes"])}
-        body["refused"] = {"since": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "status": int(status), "path": path.split("?")[0][:80]}
+        body["refused"] = refused
         await r.set(REDIS_KEY, json.dumps(body))
         apply_snapshot(body)
         _SNAP["confirmed_at"] = time.monotonic()

@@ -40,7 +40,8 @@ export function DataSourceAdmin() {
     onError: (e) => setMsg(errText(e, "The switch did not go through."))});
   const undo = useMutation({ mutationFn: (id: number) => apiSend<DataSourceState>("POST", "/api/admin/data-source/undo", { id }), onSuccess: done,
     onError: (e) => setMsg(errText(e, "Nothing to undo."))});
-  const ok = useMutation({ mutationFn: () => apiSend<DataSourceState>("POST", "/api/admin/data-source/finedge-ok"), onSuccess: (r) => { qc.setQueryData(["admin-data-source"], r); setMsg("FinEdge is used again where datasets are on FinEdge."); } });
+  const ok = useMutation({ mutationFn: () => apiSend<DataSourceState>("POST", "/api/admin/data-source/finedge-ok"), onSuccess: (r) => { qc.setQueryData(["admin-data-source"], r); setMsg("FinEdge is used again where datasets are on FinEdge."); },
+    onError: (e) => setMsg(errText(e, "That did not go through."))});
 
   if (q.isError) return <div className="formerr" role="alert">{(q.error.body?.detail as string) || "The data source settings could not be read."}</div>;
   const r = q.data;
@@ -55,7 +56,7 @@ export function DataSourceAdmin() {
     <>
       <section className="card acct-c ds">
         <h2>Data source</h2>
-        <p className="muted">Where FinLit's company data comes from. FinEdge ends on 20 Dec 2026; the FinLit Data platform answers the same requests. A switch takes effect within a minute, without a deploy.</p>
+        <p className="muted">Where FinLit's company data comes from. FinEdge ends on 20 Dec 2026; the FinLit Data platform answers the same requests. A switch takes effect within a minute, without a deploy, for the site and its jobs. The Prism service (site-api) follows FINEDGE_ROUTE on the server and moves to the platform by itself if FinEdge refuses its key.</p>
         <div className="hstat">
           <div><b data-testid="ds-live">{r.live}</b><span>live now</span></div>
           <div><b>{r.platformKeySet ? "Set" : "Not set"}</b><span>platform key (DATA_PLATFORM_API_KEY)</span></div>
@@ -119,7 +120,9 @@ export function DataSourceAdmin() {
                   <tr key={l.id}>
                     <td>{when(l.at)}</td><td>{l.actor ?? "—"}</td><td>{l.dataset === "*" ? "all (safety net)" : l.dataset}</td>
                     <td>{MODE_LABEL[l.from_mode as Mode] ?? l.from_mode}</td><td>{MODE_LABEL[l.to_mode as Mode] ?? l.to_mode}</td><td>{l.via}</td>
-                    <td>{l.dataset !== "*" && <button type="button" onClick={() => undo.mutate(l.id)} disabled={undo.isPending}>Undo</button>}</td>
+                    <td>{l.dataset !== "*" && <button type="button" disabled={undo.isPending} onClick={() => {
+                      if (l.via !== "main" || window.confirm("Undo the whole main switch (every dataset it moved)?")) undo.mutate(l.id);
+                    }}>Undo</button>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -176,20 +179,21 @@ function CompareView() {
   const [statement, setStatement] = useState<"consolidated" | "standalone">("consolidated");
   const [onlyOff, setOnlyOff] = useState(true);
   const cmp = useMutation<Compare, ApiError, string>({ mutationFn: (s) => apiSend<Compare>("POST", "/api/admin/data-source/compare", { symbol: s, statement }) });
+  const [asked, setAsked] = useState<{ symbol: string; statement: string } | null>(null);
   const [csvErr, setCsvErr] = useState<string | null>(null);
   const csv = async () => {
     setCsvErr(null);
     const headers: Record<string, string> = { "Content-Type": "application/json", Accept: "text/csv" };
     const t = csrfToken();
     if (t) headers["X-CSRF-Token"] = t;
-    const res = await fetch(apiUrl("/api/admin/data-source/compare"), { method: "POST", credentials: "include", headers, body: JSON.stringify({ symbol: symbol.trim(), statement, format: "csv" }) });
+    const res = await fetch(apiUrl("/api/admin/data-source/compare"), { method: "POST", credentials: "include", headers, body: JSON.stringify({ symbol: asked?.symbol ?? symbol.trim().toUpperCase(), statement: asked?.statement ?? statement, format: "csv" }) });
     if (!res.ok) { setCsvErr("The CSV could not be made."); return; }
     const url = URL.createObjectURL(await res.blob());
     const a = document.createElement("a");
     a.href = url;
-    a.download = `finedge-vs-platform-${symbol.trim().toUpperCase()}.csv`;
+    a.download = `finedge-vs-platform-${asked?.symbol ?? symbol.trim().toUpperCase()}.csv`;
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
   };
   const d = cmp.data;
   const rows = d ? (onlyOff ? d.rows.filter((x) => x.off) : d.rows) : [];
@@ -197,7 +201,7 @@ function CompareView() {
     <section className="card acct-c ds">
       <h2>Compare a company</h2>
       <p className="muted">Asks FinEdge and the FinLit Data platform now, whichever is live, and puts every figure side by side. Differences over 0.5% are marked.</p>
-      <form className="ds-cmp" onSubmit={(e) => { e.preventDefault(); if (symbol.trim()) cmp.mutate(symbol.trim().toUpperCase()); }}>
+      <form className="ds-cmp" onSubmit={(e) => { e.preventDefault(); if (symbol.trim()) { setAsked({ symbol: symbol.trim().toUpperCase(), statement }); cmp.mutate(symbol.trim().toUpperCase()); } }}>
         <label>Company symbol <input value={symbol} onChange={(e) => setSymbol(e.target.value)} placeholder="TCS" maxLength={32} required /></label>
         <label>Basis <select value={statement} onChange={(e) => setStatement(e.target.value as "consolidated" | "standalone")}><option value="consolidated">Consolidated</option><option value="standalone">Standalone</option></select></label>
         <button type="submit" disabled={cmp.isPending}>{cmp.isPending ? "Asking both…" : "Compare"}</button>

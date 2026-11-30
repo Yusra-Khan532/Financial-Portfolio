@@ -38,7 +38,7 @@ def calls(monkeypatch):
     monkeypatch.setattr(server.requests, "get", fake_get)
     monkeypatch.setenv("FINEDGE_API_KEY", FKEY)
     monkeypatch.delenv("FINEDGE_ROUTE", raising=False)
-    monkeypatch.setattr(server, "_finedge_refusals", {"paths": {}, "platform": False})
+    monkeypatch.setattr(server, "_finedge_refusals", {"paths": {}, "platform": False, "since": 0.0})
     seen.answer = seen_answer
     return seen
 
@@ -74,12 +74,22 @@ def test_the_platform_gets_its_key_in_the_header_and_never_finedges(calls, monke
 def test_one_refused_endpoint_is_not_a_refused_key_but_three_are(calls, monkeypatch):
     monkeypatch.setenv("DATA_PLATFORM_API_KEY", PKEY)
     calls.answer["finedge"] = (403, {"message": "Invalid token"})  # type: ignore[attr-defined]
-    for i, path in enumerate(("/company-profile/TCS", "/ratios/TCS")):
+    for sym in ("A", "B", "C", "D"):                                                         # one endpoint the plan lacks, four companies
+        with pytest.raises(server.HTTPException):
+            server._finedge_get_once(f"/investor-call-transcripts/{sym}")
+    assert not server._finedge_refusals["platform"]
+    for i, path in enumerate(("/company-profile/TCS",)):
         with pytest.raises(server.HTTPException) as e:
             server._finedge_get_once(path)
         assert e.value.status_code == 403
     assert all(c["url"].startswith(server.FINEDGE_BASE_URL) for c in calls)
-    assert server._finedge_get_once("/peers/TCS") == {"data": [{"source": "platform"}]}     # the third different request: the key, not one endpoint
+    with pytest.raises(server.HTTPException):
+        server._finedge_get_once("/company-profile/INFY")                                    # the same endpoint again: still two
+    assert server._finedge_get_once("/peers/TCS") == {"data": [{"source": "platform"}]}     # the third different endpoint: the key
     assert calls[-1]["url"].endswith("/compat/finedge/v1/peers/TCS") and "token" not in calls[-1]["params"]
     server._finedge_get_once("/dividend/TCS")
     assert calls[-1]["url"].startswith(server.DATA_PLATFORM_BASE_URL)                          # from then on, straight to the platform
+    server._finedge_refusals["since"] -= server.PLATFORM_FALLBACK_HOLD_S + 1                  # an hour later FinEdge is tried again
+    with pytest.raises(server.HTTPException):
+        server._finedge_get_once("/dividend/TCS")
+    assert calls[-1]["url"].startswith(server.FINEDGE_BASE_URL)

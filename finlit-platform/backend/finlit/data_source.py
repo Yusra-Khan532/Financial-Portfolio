@@ -53,7 +53,17 @@ def _publish_body(state: Dict[str, Any]) -> Dict[str, Any]:
 
 
 async def publish(conn, redis) -> Dict[str, Any]:
-    """Postgres is the truth; Redis carries it to every process (each reads it once a minute)."""
+    """Postgres is the truth; Redis carries it to every process (each reads it once a minute). A refusal some process has put in Redis but not
+    yet in Postgres is kept (written to Postgres first), so a switch made in that minute never erases it."""
+    try:
+        raw = await redis.get(dp.REDIS_KEY)
+        seen = (json.loads(raw) if raw else {}).get("refused")
+    except Exception:
+        seen = None
+    if seen and not await conn.fetchval("SELECT 1 FROM data_source_state WHERE key = 'finedge'"):
+        await conn.execute("INSERT INTO data_source_state (key, body) VALUES ('finedge', $1::jsonb) ON CONFLICT (key) DO NOTHING", json.dumps({"refused": seen}))
+        await conn.execute("INSERT INTO data_source_log (actor, dataset, from_mode, to_mode, via) VALUES ('safety net', '*', 'finedge', "
+                           "'platform, then stored copy', 'safety-net')")
     state = await load(conn)
     body = _publish_body(state)
     try:
@@ -68,16 +78,7 @@ async def sync(pool, redis) -> Dict[str, Any]:
     """Each supervisor minute: a refused key found by any process (in Redis) is kept in Postgres; then Postgres is published to Redis again
     (Redis restarted, a write that failed). Never raises."""
     try:
-        raw = await redis.get(dp.REDIS_KEY)
-        body = json.loads(raw) if raw else {}
         async with pool.acquire() as conn:
-            if body.get("refused"):
-                cur = await load(conn)
-                if not cur["refused"]:
-                    await conn.execute("INSERT INTO data_source_state (key, body) VALUES ('finedge', $1::jsonb) ON CONFLICT (key) DO UPDATE SET "
-                                       "body = EXCLUDED.body, updated_at = now()", json.dumps({"refused": body["refused"]}))
-                    await conn.execute("INSERT INTO data_source_log (actor, dataset, from_mode, to_mode, via) VALUES ('safety net', '*', 'finedge', "
-                                       "'platform, then stored copy', 'safety-net')")
             return await publish(conn, redis)
     except Exception as exc:
         log.warning("data source sync failed: %s", type(exc).__name__)
@@ -158,8 +159,10 @@ async def clear_refused(pool, redis, actor: str) -> None:
             body = json.loads(raw) if raw else {}
             body["refused"] = None
             await redis.set(dp.REDIS_KEY, json.dumps(body))
+            await redis.delete(dp.CONFIRM_LOCK)
         except Exception:   # nosec B110 - the supervisor publishes Postgres again within a minute
             pass
+        dp._SNAP.update(confirmed_at=float("-inf"), checked_at=float("-inf"))
         await publish(conn, redis)
 
 
@@ -209,11 +212,15 @@ def fallback_alert(state: Dict[str, Any]):
 
 
 def _clean(r: Dict[str, Any]) -> bool:
-    if not r["done"] or r["compared"] <= 0:
+    """A finished night whose comparisons (the stored answers; for a dataset of live snapshots only, the visitors' sample) reach CLEAN_RATE."""
+    if not r["done"]:
         return False
-    if r["compared"] < MIN_COMPARED and not r.get("all_held"):
-        return False
-    return r["matched"] * 100.0 / r["compared"] >= CLEAN_RATE
+    compared, matched = r["compared"], r["matched"]
+    if compared <= 0:
+        compared, matched = r.get("live_compared") or 0, r.get("live_matched") or 0
+        if compared < MIN_COMPARED:
+            return False
+    return matched * 100.0 / compared >= CLEAN_RATE
 
 
 async def readiness(conn, nights: int = 14) -> List[Dict[str, Any]]:
@@ -221,25 +228,33 @@ async def readiness(conn, nights: int = 14) -> List[Dict[str, Any]]:
     since = night_of() - timedelta(days=nights)
     rows = await conn.fetch("SELECT night, dataset, compared, matched, mismatched, failed, fields, fields_off, done FROM data_source_night "
                             "WHERE source = 'night' AND night >= $1 ORDER BY night DESC", since)
-    live = await conn.fetch("SELECT dataset, sum(compared) AS compared, sum(matched) AS matched FROM data_source_night WHERE source = 'live' AND night >= $1 "
-                            "GROUP BY dataset", since)
-    live_by = {r["dataset"]: dict(r) for r in live}
+    live_rows = await conn.fetch("SELECT night, dataset, compared, matched FROM data_source_night WHERE source = 'live' AND night >= $1", since)
+    live_night = {(r["night"], r["dataset"]): r for r in live_rows}
+    live_by: Dict[str, Dict[str, int]] = {}
+    for r in live_rows:
+        t = live_by.setdefault(r["dataset"], {"compared": 0, "matched": 0})
+        t["compared"] += r["compared"]
+        t["matched"] += r["matched"]
     by: Dict[str, List[dict]] = {}
     for r in rows:
         d = dict(r)
-        d["all_held"] = True
+        lv = live_night.get((r["night"], r["dataset"]))
+        d["live_compared"], d["live_matched"] = (lv["compared"], lv["matched"]) if lv else (0, 0)
         by.setdefault(r["dataset"], []).append(d)
+    tonight = night_of()
     out = []
     for ds, label in dp.DATASETS:
         hist = by.get(ds, [])
-        streak = 0
-        for h in hist:
-            if not h["done"]:
-                continue
-            if _clean(h):
-                streak += 1
-            else:
+        streak, expect = 0, None
+        for h in hist:                                     # newest first: clean nights in a row, one night after another
+            if not h["done"] and h["night"] >= tonight:
+                continue                                   # tonight's comparison is still running
+            if expect is not None and h["night"] != expect:
+                break                                      # a night with no comparison ends the run
+            if not _clean(h):
                 break
+            streak += 1
+            expect = h["night"] - timedelta(days=1)
         last = next((h for h in hist if h["done"]), None)
         rate = round(last["matched"] * 100.0 / last["compared"], 2) if last and last["compared"] else None
         lv = live_by.get(ds)
@@ -316,10 +331,16 @@ async def run_night(store, settings, max_minutes: float = 45.0, clock=time.monot
                     break
                 async with store.pool.acquire() as conn:
                     # one stored answer per company (its newest), then the market-wide answers (no symbol), in a stable order to continue from
-                    batch = await conn.fetch(
-                        "SELECT DISTINCT ON (k) k, req_key, path, params, symbol, body_gz FROM (SELECT coalesce(symbol, '~' || req_key) AS k, req_key, path, params, "
-                        "symbol, body_gz, fetched_at FROM finedge_raw WHERE http_status = 200 AND (rows IS NULL OR rows > 0) AND path LIKE ANY($1::text[])) x "
-                        "WHERE k > $2 ORDER BY k, fetched_at DESC LIMIT 100", _prefixes(ds), after)
+                    # one stored answer per company (a different request each night: md5 of the request and the night), then the market-wide
+                    # answers; live snapshots (finedge_plan.volatile: quotes, today's windows) are left out, they change by the minute
+                    picks = await conn.fetch(
+                        "SELECT DISTINCT ON (k) k, id FROM (SELECT coalesce(r.symbol, '~' || r.req_key) AS k, r.id, r.req_key, r.fetched_at FROM finedge_raw r "
+                        "WHERE r.http_status = 200 AND (r.rows IS NULL OR r.rows > 0) AND r.path LIKE ANY($1::text[]) "
+                        "AND NOT EXISTS (SELECT 1 FROM finedge_plan p WHERE p.req_key = r.req_key AND p.volatile)) x "
+                        "WHERE k > $2 ORDER BY k, md5(req_key || $3), fetched_at DESC LIMIT 100", _prefixes(ds), after, night.isoformat())
+                    batch = sorted(await conn.fetch("SELECT id, req_key, path, params, symbol, body_gz FROM finedge_raw WHERE id = ANY($1::bigint[])",
+                                                    [p["id"] for p in picks]), key=lambda r: next(p["k"] for p in picks if p["id"] == r["id"]))
+                    keys = {p["id"]: p["k"] for p in picks}
                 if not batch:
                     async with store.pool.acquire() as conn:
                         await conn.execute("INSERT INTO data_source_night (night, dataset, source, done) VALUES ($1, $2, 'night', true) ON CONFLICT (night, dataset, source) "
@@ -340,7 +361,7 @@ async def run_night(store, settings, max_minutes: float = 45.0, clock=time.monot
                     stats[key] += 1
                     if key != "matched":
                         per[key] += 1
-                    after = r["k"]
+                    after = keys[r["id"]]
                     if pace:
                         await asyncio.sleep(pace)
                 cursor["after"][ds] = after

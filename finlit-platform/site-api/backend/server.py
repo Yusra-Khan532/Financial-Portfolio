@@ -137,8 +137,10 @@ FINEDGE_BASE_URL = os.environ.get("FINEDGE_BASE_URL", "https://data.finedgeapi.c
 # a URL. Used here only when FINEDGE_ROUTE=platform, when FINEDGE_BASE_URL itself points at the platform, or once FinEdge has refused the key on
 # PLATFORM_FALLBACK_PATHS different requests within 10 minutes (FinEdge ends on 20 Dec 2026); never before.
 DATA_PLATFORM_BASE_URL = os.environ.get("DATA_PLATFORM_BASE_URL", "https://data.finlitventures.com/compat/finedge/v1").strip().rstrip("/")
-PLATFORM_FALLBACK_PATHS = 3
-_finedge_refusals = {"paths": {}, "platform": False}
+PLATFORM_FALLBACK_PATHS = 3          # different endpoints (company-profile, ratios, peers ...), not three companies of one endpoint
+PLATFORM_FALLBACK_HOLD_S = 3600      # then FinEdge is tried again (a refusal that was not the key ends by itself)
+_finedge_refusals = {"paths": {}, "platform": False, "since": 0.0}
+_finedge_refusals_lock = threading.Lock()
 MARKET_TICKER_INDEX_INSTRUMENTS = [
     {"name": "NIFTY 50", "symbol": "NIFTY 50", "instrument_key": "NSE_INDEX|Nifty 50", "category": "Index", "currency": "INR"},
 ]
@@ -1791,21 +1793,27 @@ def _use_platform() -> bool:
     if not _platform_key():
         return False
     host = urlparse(FINEDGE_BASE_URL).hostname or ""
-    return (os.environ.get("FINEDGE_ROUTE", "").strip().lower() == "platform" or host == (urlparse(DATA_PLATFORM_BASE_URL).hostname or "-")
-            or _finedge_refusals["platform"])
+    if os.environ.get("FINEDGE_ROUTE", "").strip().lower() == "platform" or host == (urlparse(DATA_PLATFORM_BASE_URL).hostname or "-"):
+        return True
+    with _finedge_refusals_lock:
+        if _finedge_refusals["platform"] and time() - _finedge_refusals["since"] > PLATFORM_FALLBACK_HOLD_S:
+            _finedge_refusals.update(platform=False, paths={})          # an hour on: ask FinEdge again
+        return _finedge_refusals["platform"]
 
 
 def _note_finedge_refusal(path: str) -> bool:
-    """A FinEdge 401/403: once PLATFORM_FALLBACK_PATHS different requests are refused within 10 minutes (the key, not one endpoint the plan lacks),
-    this process asks the platform from then on. True when that is now the case."""
+    """A FinEdge 401/403: once PLATFORM_FALLBACK_PATHS different endpoints are refused within 10 minutes (the key, not one endpoint the plan
+    lacks, however many companies ask it), this process asks the platform for the next hour. True when that is now the case."""
     now = time()
-    seen = _finedge_refusals["paths"]
-    seen[path.split("?")[0]] = now
-    for k in [k for k, t in seen.items() if now - t > 600]:
-        del seen[k]
-    if len(seen) >= PLATFORM_FALLBACK_PATHS and _platform_key():
-        _finedge_refusals["platform"] = True
-    return _finedge_refusals["platform"]
+    endpoint = "/".join(path.split("?")[0].strip("/").split("/")[:1]) or path   # /company-profile/TCS and /company-profile/INFY: one endpoint
+    with _finedge_refusals_lock:
+        seen = _finedge_refusals["paths"]
+        seen[endpoint] = now
+        for k in [k for k, t in list(seen.items()) if now - t > 600]:
+            del seen[k]
+        if len(seen) >= PLATFORM_FALLBACK_PATHS and _platform_key() and not _finedge_refusals["platform"]:
+            _finedge_refusals.update(platform=True, since=now)
+        return _finedge_refusals["platform"]
 
 
 def _platform_get(path: str, params: Optional[Dict[str, Any]] = None):

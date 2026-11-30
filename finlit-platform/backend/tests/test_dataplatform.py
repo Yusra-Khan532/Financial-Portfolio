@@ -180,6 +180,16 @@ async def test_platform_mode_serves_the_platform_then_the_stored_copy(clean):
 
 
 @pytest.mark.integration
+async def test_an_empty_platform_answer_is_a_real_answer_not_a_reason_for_old_data(clean):
+    await _modes(clean, dividends="platform")
+    pf = Provider(default=(200, {"data": []}))                                   # no dividends: what FinEdge would have said too
+    dp.PLATFORM_INNER["transport"] = pf.transport
+    await _raw(clean, "/dividend/TCS", {}, {"data": [{"date": "2019-08-01", "amount": 5}]}, "TCS")
+    async with FinEdgeClient(_settings(), transport=Provider().transport) as c:
+        assert await c.get("/dividend/TCS") == {"data": []}
+
+
+@pytest.mark.integration
 async def test_frozen_mode_serves_the_stored_copy_even_for_a_different_date_window(clean):
     await _modes(clean, corporate_actions="frozen")
     fe, pf = Provider(), Provider()
@@ -209,7 +219,9 @@ async def test_a_refused_finedge_key_falls_through_to_the_platform_then_the_stor
     assert [r.url.path for r in fe.seen][:2] == ["/api/v1/company-profile/RELIANCE", "/api/v1/company-profile/TCS"]   # confirmed by a second request
     body = json.loads(await clean.redis.get(dp.REDIS_KEY))
     assert body["refused"]["status"] == 403
-    state = await dsrc.sync(clean.pool, clean.redis)                                  # the supervisor keeps it in Postgres
+    await dsrc.set_mode(clean.pool, clean.redis, "owner@example.com", "peers", "shadow")   # an admin switch in the same minute never erases it
+    assert json.loads(await clean.redis.get(dp.REDIS_KEY))["refused"]["status"] == 403 and dp.snapshot()["refused"]
+    state = await dsrc.sync(clean.pool, clean.redis)                                  # kept in Postgres
     assert state["refused"]["status"] == 403
     alert = dsrc.fallback_alert(state)
     assert alert[0] == "finedge:fallback" and "Visitors see no error page" in alert[2]
@@ -272,6 +284,15 @@ async def test_switches_are_logged_and_undone_and_the_main_switch_respects_readi
         await conn.execute("INSERT INTO data_source_night (night, dataset, compared, matched, done) VALUES ($1, 'dividends', 100, 90, true)", dsrc.night_of())
         ready = {x["dataset"]: x for x in await dsrc.readiness(conn)}
     assert ready["profile"]["ready"] and ready["profile"]["cleanNights"] == 4 and not ready["dividends"]["ready"] and ready["dividends"]["matchRate"] == 90.0
+    async with p.acquire() as conn:                                               # a night with no finished comparison ends the run of clean nights
+        await conn.execute("INSERT INTO data_source_night (night, dataset, compared, matched, done) VALUES ($1, 'segments', 100, 100, true), "
+                           "($2, 'segments', 100, 100, true), ($3, 'segments', 100, 100, true), ($4, 'segments', 100, 100, true)",
+                           dsrc.night_of(), dsrc.night_of() - timedelta(days=1), dsrc.night_of() - timedelta(days=3), dsrc.night_of() - timedelta(days=4))
+        await conn.execute("INSERT INTO data_source_night (night, dataset, compared, matched, done) VALUES ($1, 'peers', 10, 10, true), ($2, 'peers', 10, 10, false), "
+                           "($3, 'peers', 10, 10, true), ($4, 'peers', 10, 10, true)", dsrc.night_of(), dsrc.night_of() - timedelta(days=1),
+                           dsrc.night_of() - timedelta(days=2), dsrc.night_of() - timedelta(days=3))
+        ready = {x["dataset"]: x for x in await dsrc.readiness(conn)}
+    assert ready["segments"]["cleanNights"] == 2 and ready["peers"]["cleanNights"] == 1
     res = await dsrc.set_main(p, r, "a@x", "platform")
     assert res["changed"] == ["profile"] and "dividends" in res["skippedNotReady"]
     assert dp.route("/company-profile/TCS", _settings())[0] == "platform" and dp.route("/dividend/TCS", _settings())[0] == "finedge"
@@ -334,6 +355,9 @@ async def test_the_console_page_is_for_administrators_only_and_switches_compares
     assert st["live"] == "FinEdge" and {d["mode"] for d in st["datasets"]} == {"finedge"} and st["platformKeySet"] is False
     assert (await admin.post("/api/admin/data-source/mode", json={"dataset": "nope", "mode": "shadow"})).status_code == 422
     assert (await admin.post("/api/admin/data-source/mode", json={"dataset": "dividends", "mode": "wrong"})).status_code == 422
+    no_key = await admin.post("/api/admin/data-source/mode", json={"dataset": "dividends", "mode": "platform"})
+    assert no_key.status_code == 422 and "DATA_PLATFORM_API_KEY" in no_key.text                    # never the platform without its key
+    assert (await admin.post("/api/admin/data-source/main", json={"target": "platform"})).status_code == 422
     r = (await admin.post("/api/admin/data-source/mode", json={"dataset": "dividends", "mode": "shadow"})).json()
     assert r["changed"] == ["dividends"] and next(d for d in r["datasets"] if d["dataset"] == "dividends")["mode"] == "shadow"
     assert r["log"][0]["actor"] == "boss@example.com" and r["live"] == "mixed"

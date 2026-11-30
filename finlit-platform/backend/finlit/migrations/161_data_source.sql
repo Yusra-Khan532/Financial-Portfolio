@@ -61,13 +61,15 @@ CREATE TABLE IF NOT EXISTS data_source_diff (
 );
 CREATE INDEX IF NOT EXISTS data_source_diff_night ON data_source_diff (night DESC, dataset);
 
--- the stored copy ('frozen'): windowed requests are found by path, then the window
-CREATE INDEX IF NOT EXISTS finedge_raw_path ON finedge_raw (path, fetched_at DESC);
+-- the stored copy ('frozen'): windowed requests are found by path, then the window; the nightly comparison finds a dataset by path prefix
+-- (text_pattern_ops serves LIKE 'prefix%'). finedge_raw has a few hundred thousand narrow rows (the answers are stored out of line): seconds.
+CREATE INDEX IF NOT EXISTS finedge_raw_path ON finedge_raw (path text_pattern_ops, fetched_at DESC);
 
 DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'finlit_api') THEN
-        GRANT SELECT, INSERT, UPDATE ON data_source_mode, data_source_log, data_source_state, data_source_night, data_source_diff TO finlit_api;
+        GRANT SELECT, INSERT, UPDATE, DELETE ON data_source_mode, data_source_log, data_source_state, data_source_night, data_source_diff TO finlit_api;
+        GRANT SELECT ON finedge_plan TO finlit_api;
         GRANT USAGE ON SEQUENCE data_source_log_id_seq, data_source_diff_id_seq TO finlit_api;
         GRANT SELECT ON finedge_raw TO finlit_api;
     END IF;
