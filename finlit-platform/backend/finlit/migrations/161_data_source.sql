@@ -64,8 +64,9 @@ CREATE INDEX IF NOT EXISTS data_source_diff_night ON data_source_diff (night DES
 -- Part 13 safety rule: the capture copies FinEdge's own answers only, from FinEdge's own host; each answer keeps the host it came from (exported
 -- with its fetched time on every record). Every answer stored before this column was taken by the capture from FinEdge (data.finedgeapi.com):
 -- the job had no other source until Part 13.
-ALTER TABLE finedge_raw ADD COLUMN IF NOT EXISTS source_host text;
-UPDATE finedge_raw SET source_host = 'data.finedgeapi.com' WHERE source_host IS NULL;
+-- A default, not an UPDATE: PostgreSQL adds it without rewriting the table (no long lock while the capture runs), and a capture still running the
+-- previous code during the deploy stores the same host too.
+ALTER TABLE finedge_raw ADD COLUMN IF NOT EXISTS source_host text DEFAULT 'data.finedgeapi.com';
 
 -- the stored copy ('frozen'): a windowed request is found by its path (equality), then the window. finedge_raw has a few hundred thousand
 -- narrow rows (the answers are stored out of line), so the index builds in seconds and the nightly comparison's prefix scan is cheap.

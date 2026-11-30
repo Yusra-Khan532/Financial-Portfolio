@@ -323,7 +323,7 @@ async def test_status_endpoints(store):  # noqa: F811
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
         pub = (await c.get("/api/jobs/finedge-capture")).json()
         assert "totals" in pub and "storedBytes" in pub and "byEndpoint" not in json.dumps(pub) and "stop" not in pub
-        assert set(pub["lastRun"]) == {"seconds", "calls", "throttled", "pauses", "throttledRun", "failed", "split", "yielded", "skipped", "skippedHost"}   # each run's throttles, public
+        assert set(pub["lastRun"]) == {"seconds", "calls", "throttled", "pauses", "throttledRun", "failed", "split", "yielded", "skipped", "notFinEdgeHost"}   # each run's throttles, public
         assert {"etaHours", "etaPlannedHours", "observedPerHour", "failedReasons", "lastAnswerAt"} <= set(pub)
         assert (await c.get("/api/admin/finedge-capture")).status_code in (401, 403)   # administrators only
 
@@ -759,7 +759,7 @@ async def test_a_failing_prism_check_never_fails_the_run(store):  # noqa: F811
 async def test_the_capture_takes_nothing_unless_it_asks_finedges_own_host(store):  # noqa: F811
     await _reset(store)
     asked = []
-    st = make_settings(finedge_api_key=KEY, finedge_mode="live", finedge_base_url="https://data.finlitventures.com/compat/finedge/v1")
+    st = make_settings(finedge_api_key=KEY, finedge_mode="Live", finedge_base_url="https://data.finlitventures.com/compat/finedge/v1")   # any mode but fixtures
     async with FinEdgeClient(st, transport=httpx.MockTransport(lambda r: (asked.append(r), httpx.Response(200, json=[]))[1])) as client:
         res = await fc.run(store, client, max_minutes=0.05, today=TODAY, disk=lambda: 40.0)
     assert res["status"] == "skipped" and asked == []
@@ -792,6 +792,10 @@ async def test_a_dataset_on_the_platform_is_not_captured_and_says_why(store):  #
             assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE endpoint = 'dividend' AND state = 'pending'") >= 1   # kept for later
             assert await conn.fetchval("SELECT count(*) FROM finedge_raw WHERE path LIKE '/dividend/%'") == 0
         assert await fc.has_work(store) is False                               # only platform datasets left: the job stays quiet
+        async with store.pool.acquire() as conn:                               # symbols on the platform: the weekly plan (FinEdge's symbols) is not due
+            await conn.execute("INSERT INTO data_source_mode (dataset, mode) VALUES ('symbols', 'platform')")
+            await conn.execute("UPDATE flows_meta SET body = jsonb_set(body, '{at}', '\"2020-01-01T00:00:00+00:00\"') WHERE key = $1", fc.META_PLAN)
+        assert await fc.has_work(store) is False
     finally:
         async with store.pool.acquire() as conn:
             await conn.execute("DELETE FROM data_source_mode")

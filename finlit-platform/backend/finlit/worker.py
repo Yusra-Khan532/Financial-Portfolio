@@ -1970,9 +1970,11 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 res = await capture_run(store, client, max_minutes=minutes)
                 line = one_line(res)
                 refused, disk_full = bool((res.get("run") or {}).get("key_refused")), str(res.get("stop") or "").startswith("disk")
-                await record_run(store, args.cmd, {"status": "partial" if refused or disk_full else "ok", "summary": line})
-                print(line)
-                return PARTIAL_EXIT if refused or disk_full else 0   # a refused key or a full disk: degraded (visible, alerted), not a crash
+                wrong_host = res.get("status") == "skipped"            # Part 13: FINEDGE_BASE_URL is not FinEdge's own host: nothing captured
+                bad = refused or disk_full or wrong_host
+                await record_run(store, args.cmd, {"status": "partial" if bad else "ok", "summary": line if not wrong_host else f"finedge capture: {res.get('stop')}"})
+                print(line if not wrong_host else f"finedge capture: {res.get('stop')}")
+                return PARTIAL_EXIT if bad else 0   # a refused key, a full disk or a wrong host: degraded (visible, alerted), not a crash
             if args.cmd == "refresh-universe":
                 print(await refresh_universe(client, store), "companies")
             elif args.cmd == "history-probe":

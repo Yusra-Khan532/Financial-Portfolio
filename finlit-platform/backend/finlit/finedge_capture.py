@@ -768,9 +768,9 @@ async def start_recheck(conn, now: datetime) -> Optional[int]:
         return None                                   # nothing finished yet: the re-check waits for the first answers
     n = max(1, int(ok * RECHECK_SHARE)) if ok else 0
     picked = int(await conn.fetchval(
-        "WITH p AS (SELECT req_key FROM finedge_plan WHERE state = 'ok' AND NOT volatile ORDER BY random() LIMIT $1), "
+        "WITH p AS (SELECT req_key FROM finedge_plan WHERE state = 'ok' AND NOT volatile AND NOT (path LIKE ANY($2::text[])) ORDER BY random() LIMIT $1), "
         "u AS (UPDATE finedge_plan f SET state = 'pending', recheck = true, attempts = 0, next_try_at = now() FROM p WHERE f.req_key = p.req_key RETURNING 1) "
-        "SELECT count(*) FROM u", n) or 0)
+        "SELECT count(*) FROM u", n, _skip_prefixes(await platform_skips(conn))) or 0)
     previous = {k: last.get(k) for k in ("at", "picked", "same", "changed", "unanswered")} if last else None
     await set_meta(conn, META_RECHECK, {"at": now.isoformat(timespec="seconds"), "picked": picked, "same": 0, "changed": 0, "unanswered": 0, "previous": previous})
     return picked
@@ -887,6 +887,9 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
             pct, last_disk = disk(), now
             if pct is not None and pct >= DISK_STOP_PCT:
                 stop, claim_more, starting = f"disk {pct}% full (stops at {DISK_STOP_PCT:.0f}%)", False, False
+        if starting and skip is not None and now - last_busy >= BUSY_CHECK_S:
+            async with store.pool.acquire() as conn:          # a dataset switched to the platform mid-run is not captured from then on
+                skip[:] = _skip_prefixes(await platform_skips(conn))
         if starting and busy is not None and now - last_busy >= BUSY_CHECK_S:
             last_busy = now
             try:
@@ -985,18 +988,18 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
     stats = {"calls": 0, "ok": 0, "empty": 0, "failed": 0, "split": 0, "derived": 0, "throttled": 0, "retry_later": 0, "recheck_same": 0,
              "recheck_changed": 0, "recheck_unanswered": 0, "pauses": 0}
     stop, plan_info, recheck = "queue empty", None, None
-    if host not in FINEDGE_HOSTS and getattr(client.settings, "finedge_mode", "live") == "live":
+    if host not in FINEDGE_HOSTS and getattr(client.settings, "finedge_mode", "live") != "fixtures":
         # Part 13 safety rule: FINEDGE_BASE_URL points somewhere else (the platform, a proxy): nothing is captured, and the reason is recorded
-        stats["skippedHost"] = host
+        stats["skippedHost"] = host or "none"
         stop = f"FINEDGE_BASE_URL points to {host or 'no host'}, not FinEdge's own host ({', '.join(FINEDGE_HOSTS)}): nothing captured"
         async with store.pool.acquire() as conn:
             prev = await get_meta(conn, META_LAST) or {}
             await set_meta(conn, META_LAST, {**prev, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stop": stop, "seconds": 0, "run": stats})
         return {"status": "skipped", "stop": stop, "run": stats}
-    _SOURCE["host"] = host if host in FINEDGE_HOSTS else (host or "fixtures")
     async with store.pool.acquire() as lock_conn:
         if not await lock_conn.fetchval("SELECT pg_try_advisory_lock(hashtext('finedge-capture'))"):
             return {"status": "busy", "stop": "another capture run holds the lock", "run": stats}
+        _SOURCE["host"] = host if host in FINEDGE_HOSTS else "fixtures"   # what every answer of this run is stored with
         try:
             try:
                 if busy is None:
@@ -1062,7 +1065,8 @@ def one_line(summary: Dict[str, Any]) -> str:
     r = summary.get("run") or {}
     return (f"finedge capture: {r.get('calls', 0)} calls this run; {t.get('ok', 0) + t.get('empty', 0) + t.get('failed', 0) + t.get('split', 0)} of "
             f"{t.get('planned', 0)} done (ok {t.get('ok', 0)}, empty {t.get('empty', 0)}, failed {t.get('failed', 0)}), {t.get('pending', 0)} left; "
-            f"{(summary.get('report') or {}).get('storedBytes', 0) / 1e6:.0f} MB; stopped: {summary.get('stop')}")
+            f"{(summary.get('report') or {}).get('storedBytes', 0) / 1e6:.0f} MB; stopped: {summary.get('stop')}"
+            + (f"; not captured (platform mode): {', '.join(sorted(r['skipped']))}" if r.get("skipped") else ""))
 
 
 # ------------------------------------------------------------------------------------------------ export
@@ -1222,9 +1226,10 @@ async def platform_skips(conn) -> Dict[str, Any]:
     """Datasets in 'platform' mode (Console > Data source): FinLit serves the platform for them, so FinEdge's answers are not captured for them.
     {dataset: [path prefixes]}. Empty before migration 161 or when nothing is on the platform."""
     from .dataplatform import ROUTES
+    import asyncpg
     try:
         rows = await conn.fetch("SELECT dataset FROM data_source_mode WHERE mode = 'platform'")
-    except Exception:   # the table is not there yet
+    except asyncpg.exceptions.UndefinedTableError:   # before migration 161 only
         return {}
     out: Dict[str, Any] = {}
     for r in rows:
@@ -1252,12 +1257,12 @@ async def has_work(store) -> bool:
             return False
         if await conn.fetchval("SELECT 1 FROM data_source_state WHERE key = 'finedge' AND body ? 'refused'"):   # Part 13: FinEdge refused the key
             return False
-        skip = _skip_prefixes(await platform_skips(conn))
+        skips = await platform_skips(conn)
         if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_plan WHERE state = 'pending' AND next_try_at <= now() + interval '5 minutes' "
-                               "AND NOT (path LIKE ANY($1::text[])))", skip):
+                               "AND NOT (path LIKE ANY($1::text[])))", _skip_prefixes(skips)):
             return True
         plan = await get_meta(conn, META_PLAN)
-        if not plan or now - datetime.fromisoformat(plan["at"]) >= PLAN_EVERY:
+        if (not plan or now - datetime.fromisoformat(plan["at"]) >= PLAN_EVERY) and "symbols" not in skips:   # the plan reads FinEdge's symbols
             return True
         rc = await get_meta(conn, META_RECHECK)
         return bool(not rc or now - datetime.fromisoformat(rc["at"]) >= RECHECK_EVERY)
