@@ -16,7 +16,7 @@ export type DataSourceState = { datasets: Dataset[]; live: string; refused: { si
   readyNights: number; readiness: Ready[]; log: LogRow[]; worstDiffs: Record<string, Diff[]>; replaces: { job: string; what: string }[] };
 type CompareRow = { part: string; dataset: string; field: string; finedge: unknown; platform: unknown; diffPct: number | null; off: boolean; finedgeSource: string; platformSource: string };
 type Compare = { symbol: string; statement: string; fields: number; off: number; rows: CompareRow[];
-  parts: { part: string; dataset: string; finedgeSource: string; platformSource: string; fields: number; off: number }[] };
+  parts: { part: string; dataset: string; finedgeSource: string; platformSource: string; fields: number; off: number; fdpSource?: string | null }[] };
 
 export const MODE_LABEL: Record<Mode, string> = { finedge: "FinEdge", shadow: "Shadow", platform: "FinLit Data", frozen: "Frozen" };
 const MODES: Mode[] = ["finedge", "shadow", "platform", "frozen"];
@@ -212,7 +212,8 @@ function CompareView() {
       {d && (
         <>
           <p>{d.symbol}: {d.off.toLocaleString("en-IN")} of {d.fields.toLocaleString("en-IN")} figures differ by more than 0.5% (or are missing on one side).</p>
-          <ul className="ds-parts">{d.parts.map((p) => <li key={p.part}>{p.part}: {p.off} of {p.fields} differ. FinEdge: {p.finedgeSource}. Platform: {p.platformSource}.</li>)}</ul>
+          <ul className="ds-parts">{d.parts.map((p) => <li key={p.part}>{p.part}: {p.off} of {p.fields} differ. FinEdge: {p.finedgeSource}. Platform: {p.platformSource}.
+            {" "}<span className="ds-fdp" data-testid={`fdp-${p.part}`}>X-FDP-Source: {p.fdpSource ?? "not sent"}</span></li>)}</ul>
           <label className="ds-tick"><input type="checkbox" checked={onlyOff} onChange={(e) => setOnlyOff(e.target.checked)} /> only the differences</label>
           <div className="tablewrap">
             <table className="ds-table ds-cmp-table">

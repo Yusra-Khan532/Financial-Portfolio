@@ -83,7 +83,9 @@ async def _build_sections(client: FinEdgeClient, store: Store, symbol: str, bund
             pass
     if not bundle.get("pl_annual") and not bundle.get("daily_quotes"):
         raise FinEdgeError("bundle", 404, "no statements or prices for symbol")
-    failed_core = sorted(k for k, why in (bundle.get("errors") or {}).items() if k in CORE_PARTS and why != "404")
+    # a part the FinLit Data platform could not answer ("keep", Part 13): the stored report is kept whole, whichever part it is, so no section is
+    # overwritten with nothing
+    failed_core = sorted(k for k, why in (bundle.get("errors") or {}).items() if (k in CORE_PARTS and why != "404") or why == "keep")
     if failed_core:   # never store a half-loaded report (price 0, empty sections): keep the last good one and try again later
         raise FinEdgeError("bundle", None, "provider did not answer for " + ", ".join(failed_core))
     sections = snapshot.build(bundle)

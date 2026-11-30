@@ -326,7 +326,10 @@ class FinEdgeClient:
     async def _fallback(self, path: str, params: Optional[Dict[str, Any]], original: Optional["FinEdgeError"], stored: bool = True) -> Any:
         """The platform, then FinLit's stored copy. The platform's answer is served as it is, an empty one included (no dividends, no IPO: the
         same empty answer FinEdge gave); the stored copy only when the platform has nothing (404) or fails. Nothing in either: the platform's
-        'no data' (404, as FinEdge said it), else the original error (callers keep their last good figures, as on any provider failure)."""
+        'no data' (404, as FinEdge said it), else the original error (callers keep their last good figures, as on any provider failure).
+
+        The platform could not answer (422: not exactly; any 5xx; a timeout): logged, and FinLit keeps its last good data (the stored copy, else
+        the caller keeps the figures it already shows); never a visitor-facing error."""
         from . import dataplatform as dp
         status = None
         if dp.platform_configured(self.settings):
@@ -334,11 +337,11 @@ class FinEdgeClient:
                 self._platform = dp.platform_client(self.settings)
             if self._platform_sem is None:
                 self._platform_sem = asyncio.Semaphore(dp.PLATFORM_CONCURRENCY)
-            payload = None
+            payload, waited_out = None, False
             try:   # at most PLATFORM_WAIT_S for a free slot: a long queue goes to the stored copy instead of keeping a visitor waiting
                 await asyncio.wait_for(self._platform_sem.acquire(), dp.PLATFORM_WAIT_S)
             except asyncio.TimeoutError:
-                status = None
+                status, waited_out = None, True
             else:
                 try:
                     status, payload = await dp.ask_platform(self._platform, path, params)
@@ -346,11 +349,17 @@ class FinEdgeClient:
                     self._platform_sem.release()
             if status is not None and 200 <= status < 300 and payload is not None and dp.usable(payload):
                 return payload
+            if dp.cannot_answer(status) or status in (401, 403, 429):
+                dp.note_cannot_answer(path, "no free slot" if waited_out else "no answer" if status is None else f"HTTP {status}")
         got = await dp.frozen(path, params) if stored else None
         if got is not None:
             return got[0]
         if status == 404:
             raise FinEdgeError(path, 404, "not found on the FinLit Data platform or in the stored copy")
+        if original is None and (dp.cannot_answer(status) or status in (401, 403, 429)):
+            err = FinEdgeError(path, 503, "the FinLit Data platform could not answer; FinLit keeps its last good figures")
+            err.keep_last_good = True      # the report keeps its stored version whole (worker: a part marked "keep" counts as a core part not answered)
+            raise err
         raise original or FinEdgeError(path, 503, "no answer from the FinLit Data platform and no stored copy")
 
     async def _get_finedge(self, path: str, params: Optional[Dict[str, Any]] = None, timeout: float = 10, retries: int = 3, low: bool = False,
@@ -426,7 +435,7 @@ class FinEdgeClient:
                 got = await (self.get(path, params, timeout, low=True) if low else self.get(path, params, timeout))
             except FinEdgeError as exc:
                 log.info("finedge %s failed: %s", key, exc)
-                err = str(exc.status or "error")
+                err = "keep" if getattr(exc, "keep_last_good", False) else str(exc.status or "error")
             if on_part is not None:   # a part the provider does not have (404) also counts as done: the progress shown is "parts answered"
                 try:
                     await on_part(key)

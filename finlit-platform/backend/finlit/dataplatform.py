@@ -443,19 +443,49 @@ class ShadowLane:
             await self.client.aclose()
 
 
-async def ask_platform(client: httpx.AsyncClient, path: str, params: Optional[Dict[str, Any]]) -> Tuple[Optional[int], Any]:
-    """(status, payload) from the platform; (None, None) when it did not answer. Never raises."""
+SOURCE_HEADER = "X-FDP-Source"     # the platform says where an answer came from: platform | finedge-copy
+
+
+async def ask_platform_full(client: httpx.AsyncClient, path: str, params: Optional[Dict[str, Any]]) -> Tuple[Optional[int], Any, Optional[str]]:
+    """(status, payload, X-FDP-Source) from the platform; (None, None, None) when it did not answer (a timeout, no connection). Never raises.
+    The platform's compat API (Part 11): 200 with the answer (an empty wrapper when it holds nothing for the request), 404 for an unknown company or
+    path, 422 when it cannot answer exactly."""
     try:
         resp = await client.get(path, params=_params_wo_token(params))
     except Exception as exc:
         log.info("platform did not answer %s: %s", log_path(path), type(exc).__name__)
-        return None, None
+        return None, None, None
+    src = (resp.headers.get(SOURCE_HEADER) or "").strip()[:40] or None
     if resp.status_code >= 400:
-        return resp.status_code, None
+        return resp.status_code, None, src
     try:
-        return resp.status_code, resp.json()
+        return resp.status_code, resp.json(), src
     except ValueError:
-        return resp.status_code, None
+        return resp.status_code, None, src
+
+
+async def ask_platform(client: httpx.AsyncClient, path: str, params: Optional[Dict[str, Any]]) -> Tuple[Optional[int], Any]:
+    """(status, payload) from the platform; (None, None) when it did not answer. Never raises."""
+    status, payload, _ = await ask_platform_full(client, path, params)
+    return status, payload
+
+
+_NOTED: Dict[str, Any] = {"at": float("-inf"), "n": 0}
+
+
+def note_cannot_answer(path: str, why: str) -> None:
+    """One warning a minute at most (with how many requests it stands for), so a platform outage during a refresh of thousands of companies does
+    not flood the log."""
+    _NOTED["n"] += 1
+    now = time.monotonic()
+    if now - _NOTED["at"] >= 60:
+        log.warning("platform could not answer %s (%s): FinLit keeps its last good data (%d such requests in the last minute)", log_path(path), why, _NOTED["n"])
+        _NOTED.update(at=now, n=0)
+
+
+def cannot_answer(status: Optional[int]) -> bool:
+    """The platform could not answer this request (422: not exactly; any 5xx; a timeout or no connection): FinLit keeps its last good data."""
+    return status is None or status == 422 or status >= 500
 
 
 def summary_of(snapshot_body: Dict[str, Any]) -> List[Dict[str, Any]]:

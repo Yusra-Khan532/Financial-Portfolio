@@ -413,7 +413,7 @@ async def compare_company(settings, symbol: str, statement: str = "consolidated"
     parts = []
     try:
         for key, (path, params, timeout) in reqs.items():
-            fe, fe_src, pf, pf_src = None, "FinEdge (live)", None, "FinLit Data platform"
+            fe, fe_src, pf, pf_src, hdr = None, "FinEdge (live)", None, "FinLit Data platform", None
             try:
                 fe = await fe_client.get(path, params, timeout=timeout, retries=0)
             except (FinEdgeError, Exception):
@@ -423,13 +423,15 @@ async def compare_company(settings, symbol: str, statement: str = "consolidated"
                 else:
                     fe_src = "FinEdge (no answer)"
             if pf_client is not None:
-                st, pf = await dp.ask_platform(pf_client, path, params)
+                st, pf, hdr = await dp.ask_platform_full(pf_client, path, params)
                 pf_src = _platform_source(pf) if pf is not None else f"FinLit Data platform (no answer{'' if st is None else ', HTTP ' + str(st)})"
+                hdr = dp.redact_secrets(hdr)[:40] if hdr else None
             else:
                 pf_src = "FinLit Data platform (key not set)"
             ds = dp.dataset_of(path) or "unmapped"
             part = side_by_side(fe, pf)
-            parts.append({"part": key, "dataset": ds, "finedgeSource": fe_src, "platformSource": pf_src, "fields": len(part), "off": sum(1 for r in part if r["off"])})
+            parts.append({"part": key, "dataset": ds, "finedgeSource": fe_src, "platformSource": pf_src, "fields": len(part), "off": sum(1 for r in part if r["off"]),
+                          "fdpSource": hdr if pf_client is not None else None})
             for r in part:
                 rows.append({"part": key, "dataset": ds, **r, "finedgeSource": fe_src, "platformSource": pf_src})
     finally:
