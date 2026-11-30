@@ -226,7 +226,7 @@ def test_the_model_reads_the_news_first():
 
 
 def test_the_lead_rules_version_is_recorded():
-    assert F.LEAD_RULES == "lead-2"
+    assert F.LEAD_RULES == "lead-3"
 
 
 @pytest.mark.skipif(not (S.MODEL_DIR / "model.onnx").exists(), reason="the exported sentiment model is not here (scripts/export_sentiment_model.py)")
