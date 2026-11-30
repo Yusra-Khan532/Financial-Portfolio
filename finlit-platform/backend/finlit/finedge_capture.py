@@ -246,6 +246,15 @@ def week_rows(tier: int, rank: int, endpoint: str, path: str, start: date, end: 
     return out
 
 
+WEEKLY_MARKET = ("corp-announcements", "corp-announcements:market", "investor-call-transcripts")
+WEEKLY_COVERED = "covered by the market-wide calendar weeks of announcements and transcripts (FinEdge serves 7-day windows within the last year only)"
+
+
+def _said(err: Optional[str], body: bytes, n: int) -> str:
+    """What FinEdge said, for a reason (shown publicly in failedReasons): the key is hidden before the text is cut, so a cut never leaves part of it."""
+    return redact(err if err else body[:4096].decode("utf-8", "replace"))[:n]
+
+
 def limit_kind(text: str) -> Optional[str]:
     """Which of FinEdge's window rules a refusal names: 'week' (at most 7 days) or 'year' (only the last year), else None."""
     t = (text or "").lower()
@@ -621,7 +630,13 @@ async def handle(conn, row: Dict[str, Any], status: int, body: bytes, today: dat
         if status != 200 or body:
             await store_answer(conn, row, status, body, via)
         oldest = today - timedelta(days=YEAR_DAYS - 1)
-        if b < oldest:                                                # entirely older than FinEdge keeps: the walk back ends here
+        if rule == "week" and row["endpoint"] in WEEKLY_MARKET and not meta.get("week"):
+            # an older yearly window of announcements or transcripts: the market-wide calendar weeks already cover its last-year part, so weeks
+            # counted from its own dates would only overlap them (and older than a year FinEdge does not serve)
+            await _finish(conn, row, "empty", status, WEEKLY_COVERED)
+            stats["empty"] += 1
+            return "empty"
+        if rule == "year" and b < oldest:                             # entirely older than FinEdge keeps: the walk back ends here
             await _finish(conn, row, "empty", status, "older than FinEdge keeps for this request (it serves the last year only)")
             stats["empty"] += 1
             return "empty"
@@ -629,14 +644,14 @@ async def handle(conn, row: Dict[str, Any], status: int, body: bytes, today: dat
             more, why = [_row(row["tier"], row["rank"], row["endpoint"], row["path"], {**row["params"], fk: oldest.isoformat()}, row.get("symbol"),
                               row.get("basis"), True, {k: v for k, v in meta.items() if k not in ("chain", "empties", "refusals")}, parent=row["req_key"])], \
                 "asked again for its part inside the last year"
-        elif rule == "week" and not meta.get("week"):                 # wider than a week: the same days in 7-day windows (never older than a year)
+        elif rule == "week" and not meta.get("week") and b >= oldest:  # wider than a week: the same days in 7-day windows (never older than a year)
             more, why = week_rows(row["tier"], row["rank"], row["endpoint"], row["path"], max(a, oldest), b,
                                   {k: v for k, v in row["params"].items() if k not in (fk, tk)}, row.get("symbol"), row["req_key"]), "asked again in 7-day windows"
         else:
             more, why = [], None
         if more and why:
             await insert_rows(conn, more)
-            await _finish(conn, row, "split", status, f"FinEdge: {err or redact(body[:120].decode('utf-8', 'replace'))}; {why}")
+            await _finish(conn, row, "split", status, f"FinEdge: {_said(err, body, 120)}; {why}")
             stats["split"] += 1
             return "split"
         # otherwise (a week refused as wider than a week, or a window inside the last year refused as older): the usual handling below
@@ -652,7 +667,7 @@ async def handle(conn, row: Dict[str, Any], status: int, body: bytes, today: dat
                 nxt = next_window({**row, "meta": {**meta, "empties": meta.get("empties", 0), "refusals": refusals}})
                 if nxt:
                     await insert_rows(conn, [nxt])
-            reason = f"HTTP {status}: {err or redact(body[:160].decode('utf-8', 'replace'))}; asked again in narrower windows"
+            reason = f"HTTP {status}: {_said(err, body, 160)}; asked again in narrower windows"
             await _finish(conn, row, "split", status, reason)
             stats["split"] += 1
             return "split"
@@ -677,7 +692,7 @@ async def handle(conn, row: Dict[str, Any], status: int, body: bytes, today: dat
     # anything else is a failure of this request (a refused fixed request, or an error answer)
     if status or body:
         await store_answer(conn, row, status, body, via)
-    reason = f"HTTP {status}: {err or redact(body[:160].decode('utf-8', 'replace'))}"
+    reason = f"HTTP {status}: {_said(err, body, 160)}"
     await _finish(conn, row, "failed", status, reason)
     stats["failed"] += 1
     return "failed"

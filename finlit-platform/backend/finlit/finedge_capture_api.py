@@ -2,8 +2,9 @@
 
   GET /api/admin/finedge-capture   administrators: the whole completeness report (per tier, endpoint and basis), failure reasons, history depth per
                                    endpoint, the weekly re-check and the last export's manifest.
-  GET /api/jobs/finedge-capture    public and read-only, like /api/jobs/status: counts only (planned, ok, empty, failed, split, pending, bytes, time
-                                   left, why the last run stopped), never an answer, a company's data or anything about the key.
+  GET /api/jobs/finedge-capture    public and read-only, like /api/jobs/status: counts (planned, ok, empty, failed, split, pending, bytes, time
+                                   left, the last run's calls and throttles) and FinEdge's own refusal texts behind failures (the key hidden), never
+                                   an answer, a company's data or anything about the key.
 """
 from __future__ import annotations
 

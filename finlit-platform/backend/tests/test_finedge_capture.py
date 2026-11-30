@@ -94,6 +94,11 @@ def test_summarise_reads_every_shape_in_the_fixtures():
 
 def test_a_url_encoded_key_is_hidden_too():
     assert fc.redact("echo: k%2Fy%2Bz and k/y+z", key="k/y+z") == "echo: *** and ***"
+    fc._KEY["value"] = "SECRETKEY123"
+    try:                                                  # hidden before the text is cut, so a cut inside the key leaves none of it
+        assert "SECRET" not in fc._said(None, b"x" * 150 + b"SECRETKEY123", 155)
+    finally:
+        fc._KEY["value"] = ""
 
 
 def test_redaction_of_text_logs_and_bodies(caplog):
@@ -521,12 +526,21 @@ async def test_a_window_wider_than_a_week_is_asked_again_in_weeks_and_one_older_
         assert await fc.handle(conn, c2, 400, b'{"message": "from_date must be within 1 year"}', TODAY, st) == "empty"
         assert await conn.fetchval("SELECT count(*) FROM finedge_plan") == 1
         assert "serves the last year only" in await conn.fetchval("SELECT reason FROM finedge_plan")
-        # the same for a window older than a year refused as wider than a week: no week rows, no halves, no older window (reviewer's point 2)
+        # an old yearly transcripts window refused as wider than a week: covered by the calendar weeks, so closed, not re-asked in overlapping
+        # weeks (second review's point 1)
         await conn.execute("TRUNCATE finedge_plan")
-        await fc.insert_rows(conn, [old])
+        tr = {**row, "endpoint": "investor-call-transcripts", "path": "/investor-call-transcripts", "params": {"from_date": "2026-01-01", "to_date": "2026-12-31"}}
+        tr["req_key"] = fc.req_key(tr["path"], tr["params"])
+        await fc.insert_rows(conn, [tr])
         c2 = await fc._claim(conn)
         assert await fc.handle(conn, c2, 400, b'{"message": "from_date cannot be more than 7 days before to_date"}', TODAY, st) == "empty"
         assert await conn.fetchval("SELECT count(*) FROM finedge_plan") == 1
+        assert await conn.fetchval("SELECT reason FROM finedge_plan") == fc.WEEKLY_COVERED
+        # another endpoint's window older than a year refused only as wider than a week is NOT called too old (second review's point 3)
+        await conn.execute("TRUNCATE finedge_plan")
+        await fc.insert_rows(conn, [old])
+        c5 = await fc._claim(conn)
+        assert await fc.handle(conn, c5, 400, b'{"message": "from_date cannot be more than 7 days before to_date"}', TODAY, st) != "empty"
         # a window inside the last year refused as "within 1 year" is never called too old: the usual halves (reviewer's point 3)
         await conn.execute("TRUNCATE finedge_plan")
         inside = {**row, "params": {**row["params"], "from_date": "2026-01-01", "to_date": "2026-06-30"}}
