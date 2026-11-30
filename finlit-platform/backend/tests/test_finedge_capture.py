@@ -92,6 +92,10 @@ def test_summarise_reads_every_shape_in_the_fixtures():
     assert fc.error_in({"message": "Too many records"}) == "Too many records" and fc.error_in({"status": "Success", "financials": []}) is None
 
 
+def test_a_url_encoded_key_is_hidden_too():
+    assert fc.redact("echo: k%2Fy%2Bz and k/y+z", key="k/y+z") == "echo: *** and ***"
+
+
 def test_redaction_of_text_logs_and_bodies(caplog):
     fc.install_redaction(KEY)
     assert fc.redact(f"GET /x?a=1&token={KEY}") == "GET /x?a=1&token=***"
@@ -473,12 +477,18 @@ async def test_a_run_crossing_16_00_switches_pace_mid_run(store):  # noqa: F811
 # ------------------------------------------------------------------------------------------------ FinEdge's window rules (seen live, 30 Nov 2026)
 def test_market_announcements_and_transcripts_are_planned_week_by_week_for_the_last_year():
     rows = fc.market_rows(TODAY)
+    oldest = TODAY - timedelta(days=fc.YEAR_DAYS - 1)
     for ep in ("corp-announcements:market", "investor-call-transcripts"):
         weeks = sorted((date.fromisoformat(r["params"]["from_date"]), date.fromisoformat(r["params"]["to_date"])) for r in rows if r["endpoint"] == ep)
-        assert 52 <= len(weeks) <= 53 and all((b - a).days <= 6 for a, b in weeks)                    # never more than 7 days apart
-        assert weeks[-1][1] == TODAY and weeks[0][0] == TODAY - timedelta(days=fc.YEAR_DAYS - 1)        # the whole last year, no gap
-        assert all(weeks[i][1] + timedelta(days=1) == weeks[i + 1][0] for i in range(len(weeks) - 1))
+        assert len(weeks) == 52 and all((b - a).days == 6 and a.weekday() == 0 for a, b in weeks)     # calendar weeks, Monday to Sunday
+        assert weeks[-1][0] <= TODAY <= weeks[-1][1] and oldest <= weeks[0][0] < oldest + timedelta(days=7)   # this week back to FinEdge's last year
+        assert all(weeks[i][1] + timedelta(days=1) == weeks[i + 1][0] for i in range(len(weeks) - 1))     # no gap, no overlap
         assert all("symbol" not in r["params"] for r in rows if r["endpoint"] == ep)
+    # the windows stay the same from day to day: a new day adds no request, a new week adds one (the reviewer's point: no daily pile-up)
+    keys = lambda d: {r["req_key"] for r in fc.market_rows(d) if r["endpoint"] == "corp-announcements:market"}   # noqa: E731
+    monday = date(2026, 11, 23)
+    assert all(not keys(monday + timedelta(days=i)) - keys(monday) for i in range(7))   # (the oldest week only drops out once past a year)
+    assert len(keys(monday + timedelta(days=7)) - keys(monday)) == 1
     assert fc.limit_kind('HTTP 400: "from_date cannot be more than 7 days before to_date"') == "week"
     assert fc.limit_kind('"from_date must be within 1 year"') == "year" and fc.limit_kind("Too many records") is None
 
@@ -511,6 +521,20 @@ async def test_a_window_wider_than_a_week_is_asked_again_in_weeks_and_one_older_
         assert await fc.handle(conn, c2, 400, b'{"message": "from_date must be within 1 year"}', TODAY, st) == "empty"
         assert await conn.fetchval("SELECT count(*) FROM finedge_plan") == 1
         assert "serves the last year only" in await conn.fetchval("SELECT reason FROM finedge_plan")
+        # the same for a window older than a year refused as wider than a week: no week rows, no halves, no older window (reviewer's point 2)
+        await conn.execute("TRUNCATE finedge_plan")
+        await fc.insert_rows(conn, [old])
+        c2 = await fc._claim(conn)
+        assert await fc.handle(conn, c2, 400, b'{"message": "from_date cannot be more than 7 days before to_date"}', TODAY, st) == "empty"
+        assert await conn.fetchval("SELECT count(*) FROM finedge_plan") == 1
+        # a window inside the last year refused as "within 1 year" is never called too old: the usual halves (reviewer's point 3)
+        await conn.execute("TRUNCATE finedge_plan")
+        inside = {**row, "params": {**row["params"], "from_date": "2026-01-01", "to_date": "2026-06-30"}}
+        inside["req_key"] = fc.req_key(inside["path"], inside["params"])
+        await fc.insert_rows(conn, [inside])
+        c4 = await fc._claim(conn)
+        assert await fc.handle(conn, c4, 400, b'{"message": "from_date must be within 1 year"}', TODAY, st) == "split"
+        assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE parent = $1", inside["req_key"]) >= 2
         # a window partly inside the last year: asked again for that part only
         part = {**row, "params": {**row["params"], "from_date": "2025-01-01", "to_date": "2025-12-31"}}
         part["req_key"] = fc.req_key(part["path"], part["params"])
@@ -527,11 +551,26 @@ async def test_company_announcements_waiting_are_closed_with_the_reason_and_the_
     async with store.pool.acquire() as conn:
         params, meta = fc._year_chain("date", "from_date", "to_date", 1, TODAY.year)
         old = fc._row(4, 1, "corp-announcements", "/corp-announcements", {"symbol": "TCS", **params}, "TCS", volatile=True, meta=meta)
-        await fc.insert_rows(conn, [old])
-        assert await fc.apply_plan_changes(conn, TODAY) == 1
+        held = fc._row(4, 2, "corp-announcements", "/corp-announcements", {"symbol": "INFY", **params}, "INFY", volatile=True, meta=meta)
+        await fc.insert_rows(conn, [old, held])
+        hc = await conn.fetchrow("SELECT * FROM finedge_plan WHERE req_key = $1", held["req_key"])
+        await fc.store_answer(conn, {**dict(hc), "params": held["params"], "meta": meta}, 200, b'{"data": [{"date": "2026-01-02"}]}', "capture")
+        await conn.execute("UPDATE finedge_plan SET state = 'ok', done_at = now() - interval '8 days' WHERE req_key = $1", held["req_key"])
+        assert await fc.refresh_volatile(conn) == 0                           # the weekly refresh no longer re-opens them (reviewer's point 4)
+        await conn.execute("UPDATE finedge_plan SET state = 'pending' WHERE req_key = $1", held["req_key"])   # as an earlier refresh left it live
+        assert await fc.apply_plan_changes(conn, TODAY) == 1                  # only the never-answered one is closed ...
         assert await conn.fetchval("SELECT state || ': ' || reason FROM finedge_plan WHERE req_key = $1", old["req_key"]) == "empty: " + fc.ANNOUNCEMENTS_RETIRED
-        assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE endpoint = 'corp-announcements:market'") >= 52
+        assert await conn.fetchval("SELECT state FROM finedge_plan WHERE req_key = $1", held["req_key"]) == "ok"   # ... the held answer stays ok
+        assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE endpoint = 'corp-announcements:market'") == 52
         assert await fc.apply_plan_changes(conn, TODAY) == 0                  # once only
+        # requests that failed on the two rules before they were known are asked again once, so the new rules decide (then never again)
+        await conn.execute("UPDATE finedge_plan SET state = 'failed', reason = 'HTTP 400: from_date must be within 1 year; asked again in narrower windows' "
+                           "WHERE endpoint = 'corp-announcements:market'")
+        await fc.apply_plan_changes(conn, TODAY)
+        assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE endpoint = 'corp-announcements:market' AND state = 'pending'") == 52
+        await conn.execute("UPDATE finedge_plan SET state = 'failed' WHERE endpoint = 'corp-announcements:market'")
+        await fc.apply_plan_changes(conn, TODAY)
+        assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE endpoint = 'corp-announcements:market' AND state = 'pending'") == 0
 
 
 @pytest.mark.integration
@@ -542,9 +581,11 @@ async def test_the_time_left_uses_the_pace_the_runs_really_had(store):  # noqa: 
         pending = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'pending'")
         rep = await fc.report(conn)
         assert rep["observedPerHour"] is None and rep["etaHours"] == rep["etaPlannedHours"]             # no run measured yet: the planned pace
-        await fc.record_rate(conn, 600, 1500, _ist(2026, 11, 30, 3, 0))                                # 0.4 a second
+        await fc.record_rate(conn, 600, 1500, _ist(2026, 11, 30, 3, 25), _ist(2026, 11, 30, 3, 0))      # night: 600 of the 3000 the pace allows
         rep = await fc.report(conn)
-        duty = (49 * fc.DUTY_NIGHT + 119 * fc.DUTY_DAY) / 168
-        assert rep["observedPerHour"] == round(0.4 * 3600 * duty) and abs(rep["etaHours"] - round(pending / (0.4 * 3600 * duty), 1)) < 0.2
+        assert rep["observedPerHour"] == round(0.2 * fc.calls_per_hour()) and abs(rep["etaHours"] - round(pending / (0.2 * fc.calls_per_hour()), 1)) < 0.2
+        # a market-hours run at the same share of its (slower) pace gives the same estimate: the time of day no longer swings it (reviewer's point 6)
+        await fc.record_rate(conn, 150, 1500, _ist(2026, 11, 30, 10, 25), _ist(2026, 11, 30, 10, 0))   # 150 of 750
+        assert (await fc.report(conn))["observedPerHour"] == rep["observedPerHour"]
         await fc.record_rate(conn, 5, 30, _ist(2026, 11, 30, 3, 0))                                    # too short to count
-        assert (await fc.report(conn))["rateRuns"] == 1
+        assert (await fc.report(conn))["rateRuns"] == 2
