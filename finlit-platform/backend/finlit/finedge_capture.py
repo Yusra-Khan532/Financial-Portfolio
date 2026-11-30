@@ -517,6 +517,10 @@ class PlanUnavailable(Exception):
     pass
 
 
+class Yielded(Exception):
+    """A job in YIELD_TO_JOBS was already running when the run began: no request at all, not even the weekly plan refresh."""
+
+
 class KeyRefused(Exception):
     def __init__(self, status: int):
         super().__init__(f"FinEdge refused the key (HTTP {status})")
@@ -795,6 +799,7 @@ async def report(conn) -> Dict[str, Any]:
         tt[r["state"]] += r["n"]
         tt["planned"] += r["n"]
     stored = await conn.fetchrow("SELECT count(*) AS answers, coalesce(sum(bytes), 0) AS raw_bytes, pg_total_relation_size('finedge_raw') AS stored_bytes FROM finedge_raw")
+    last_answer = await conn.fetchval("SELECT max(done_at) FROM finedge_plan WHERE state = 'ok'")   # shows it plainly if the capture goes quiet (prism first)
     reasons = await conn.fetch("SELECT left(reason, 120) AS reason, count(*) AS n FROM finedge_plan WHERE state = 'failed' GROUP BY 1 ORDER BY 2 DESC LIMIT 8")
     depth = await conn.fetch("SELECT endpoint, min(first_period) AS first, max(last_period) AS last FROM finedge_raw WHERE first_period IS NOT NULL GROUP BY 1 ORDER BY 1")
     planned_eta = totals["pending"] / calls_per_hour()   # at the planned pace; requests planned so far
@@ -810,6 +815,7 @@ async def report(conn) -> Dict[str, Any]:
             "answers": stored["answers"], "rawBytes": int(stored["raw_bytes"]), "storedBytes": int(stored["stored_bytes"]),
             "etaHours": round(secs / 3600, 1), "etaPlannedHours": round(planned_eta, 1), "observedPerHour": round(observed) if observed else None,
             "rateRuns": len(runs), "failedReasons": [dict(r) for r in reasons],
+            "lastAnswerAt": last_answer.isoformat(timespec="seconds") if last_answer else None,
             "depth": {r["endpoint"]: {"first": r["first"], "last": r["last"]} for r in depth}}
 
 
@@ -878,7 +884,11 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
                 stop, claim_more, starting = f"disk {pct}% full (stops at {DISK_STOP_PCT:.0f}%)", False, False
         if starting and busy is not None and now - last_busy >= BUSY_CHECK_S:
             last_busy = now
-            other = await busy()
+            try:
+                other = await busy()
+            except Exception as exc:                   # the check itself failed (the database blinked): carry on, ask again in 30 s
+                log.warning("could not check whether prism is running: %s", redact(exc)[:200])
+                other = None
             if other:                                  # prism started: nothing new starts, the ones in flight finish, the run ends and frees the lane
                 stop, claim_more, starting = yield_reason(other), False, False
                 stats["yielded"] = other
@@ -973,6 +983,17 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
             return {"status": "busy", "stop": "another capture run holds the lock", "run": stats}
         try:
             try:
+                if busy is None:
+                    async def busy() -> Optional[str]:
+                        async with store.pool.acquire() as c:
+                            return await other_job_running(c)
+                try:
+                    other = await busy()
+                except Exception:                      # the check failed: the loop asks again every 30 s
+                    other = None
+                if other:
+                    stats["yielded"] = other
+                    raise Yielded(yield_reason(other))
                 async with store.pool.acquire() as conn:
                     last_plan = await get_meta(conn, META_PLAN)
                 at = datetime.fromisoformat(last_plan["at"]) if last_plan and last_plan.get("at") else None
@@ -991,11 +1012,9 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                     stats["retired"] = await apply_plan_changes(conn, today)
                 async with store.pool.acquire() as conn:
                     recheck = await start_recheck(conn, datetime.now(timezone.utc))
-                if busy is None:
-                    async def busy() -> Optional[str]:
-                        async with store.pool.acquire() as c:
-                            return await other_job_running(c)
                 stop = await _work(store, client, today, stats, deadline, clock, sleep, interval, disk, inflight or MAX_INFLIGHT, now_ist, busy)
+            except Yielded as exc:
+                stop = str(exc)
             except PlanUnavailable as exc:
                 stop = f"the company list could not be read, so no plan yet: {exc}"
             except KeyRefused as exc:
@@ -1159,9 +1178,9 @@ async def export_due(store) -> bool:
 
 
 async def other_job_running(conn) -> Optional[str]:
-    """The name of a job in YIELD_TO_JOBS that is running now (a run row in job_runs, started within the last 3 hours, so a row left by a crash never
+    """The name of a job in YIELD_TO_JOBS that is running now (a run row in job_runs, started within the last 90 minutes (prism's runs end by 60), so a row left by a crash never
     holds the capture for ever), else None."""
-    return await conn.fetchval("SELECT job FROM job_runs WHERE job = ANY($1::text[]) AND status = 'running' AND started_at > now() - interval '3 hours' "
+    return await conn.fetchval("SELECT job FROM job_runs WHERE job = ANY($1::text[]) AND status = 'running' AND started_at > now() - interval '90 minutes' "
                                "ORDER BY started_at DESC LIMIT 1", list(YIELD_TO_JOBS))
 
 

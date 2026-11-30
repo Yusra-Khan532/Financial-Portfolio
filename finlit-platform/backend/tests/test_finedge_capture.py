@@ -318,7 +318,7 @@ async def test_status_endpoints(store):  # noqa: F811
         pub = (await c.get("/api/jobs/finedge-capture")).json()
         assert "totals" in pub and "storedBytes" in pub and "byEndpoint" not in json.dumps(pub) and "stop" not in pub
         assert set(pub["lastRun"]) == {"seconds", "calls", "throttled", "pauses", "throttledRun", "failed", "split", "yielded"}   # each run's throttles, public
-        assert {"etaHours", "etaPlannedHours", "observedPerHour", "failedReasons"} <= set(pub)
+        assert {"etaHours", "etaPlannedHours", "observedPerHour", "failedReasons", "lastAnswerAt"} <= set(pub)
         assert (await c.get("/api/admin/finedge-capture")).status_code in (401, 403)   # administrators only
 
 
@@ -676,7 +676,7 @@ async def test_the_capture_is_not_started_while_prism_runs_and_starts_again_afte
         assert await fc.has_work(store) is True
         rid = await conn.fetchval("INSERT INTO job_runs (job, status) VALUES ('prism', 'running') RETURNING id")
         assert await fc.other_job_running(conn) == "prism" and await fc.has_work(store) is False      # prism running: the capture is quiet
-        await conn.execute("UPDATE job_runs SET started_at = now() - interval '4 hours' WHERE id = $1", rid)
+        await conn.execute("UPDATE job_runs SET started_at = now() - interval '91 minutes' WHERE id = $1", rid)
         assert await fc.has_work(store) is True                                # a row left by a crash never holds it for ever
         await conn.execute("UPDATE job_runs SET status = 'ok', started_at = now() WHERE id = $1", rid)
         assert await fc.other_job_running(conn) is None and await fc.has_work(store) is True   # prism done: the capture carries on
@@ -723,6 +723,25 @@ async def test_prism_already_running_means_no_request_at_all(store):  # noqa: F8
 
     async def busy():
         return "prism"
-    async with _client(handler) as client:
+    symbols = {"n": 0}
+    real = handler
+
+    async def counting(request):
+        if request.url.path.endswith("/stock-symbols"):
+            symbols["n"] += 1
+        return await real(request)
+    async with _client(counting) as client:                                    # no plan yet: the weekly plan would be due
         res = await fc.run(store, client, max_minutes=0.5, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0), busy=busy)
-    assert st["starts"] == [] and "prism is running" in res["stop"]
+    assert st["starts"] == [] and symbols["n"] == 0 and "prism is running" in res["stop"] and res["run"]["calls"] == 0
+
+
+@pytest.mark.integration
+async def test_a_failing_prism_check_never_fails_the_run(store):  # noqa: F811
+    await _reset(store)
+    handler, st = _slow(delay=0.05)
+
+    async def broken():
+        raise RuntimeError("database blinked")
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=0.05, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0), busy=broken)
+    assert res["run"]["calls"] > 1 and "yielded" not in res["run"]
