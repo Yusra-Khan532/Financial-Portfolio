@@ -113,16 +113,23 @@ def live_until(day: date) -> datetime:
     return datetime.combine(next_weekday(day), OPEN_AT, IST)
 
 
+# The closes of a stored day: the exchange's daily candles (every listed company, loaded each session) first, then the report's own price_daily (written
+# only when a company's report is saved). 1 Dec 2026: price_daily alone held, a day after the session, closes for only some companies, so a day built
+# late (history mode) dropped every company without one (the 25 Nov file: 66 KB instead of about 450 KB).
+CLOSES = ("SELECT symbol, day, close FROM daily_candles WHERE symbol = ANY($1::text[]) AND day BETWEEN $2 AND $3 AND close > 0 "
+          "UNION ALL SELECT symbol, day, close FROM price_daily WHERE symbol = ANY($1::text[]) AND day BETWEEN $2 AND $3 AND close > 0")
+
+
 async def market_days(conn, since: date, until: date) -> List[date]:
     """Days from `since` to `until` (both included) on which the market printed a bar: closes stored for REFERENCE_MIN of the reference companies."""
-    rows = await conn.fetch("SELECT day FROM price_daily WHERE symbol = ANY($1::text[]) AND day BETWEEN $2 AND $3 AND close > 0 GROUP BY day HAVING count(*) >= $4 ORDER BY day",
+    rows = await conn.fetch(f"SELECT day FROM ({CLOSES}) t GROUP BY day HAVING count(DISTINCT symbol) >= $4 ORDER BY day",   # nosec B608 - fixed text, parameters bound
                             list(REFERENCE), since, until, REFERENCE_MIN)
     return [r["day"] for r in rows]
 
 
 async def prev_market_day(conn, day: date) -> date:
-    got = await conn.fetchval("SELECT max(day) FROM (SELECT day FROM price_daily WHERE symbol = ANY($1::text[]) AND day < $2 AND day >= $3 AND close > 0 "
-                              "GROUP BY day HAVING count(*) >= $4) t", list(REFERENCE), day, day - timedelta(days=15), REFERENCE_MIN)
+    got = await conn.fetchval(f"SELECT max(day) FROM (SELECT day FROM ({CLOSES}) c WHERE day < $4 GROUP BY day HAVING count(DISTINCT symbol) >= $5) t",   # nosec B608
+                              list(REFERENCE), day - timedelta(days=15), day, day, REFERENCE_MIN)
     if got:
         return got
     d = day - timedelta(days=1)
@@ -257,7 +264,7 @@ async def live_figures(store) -> Tuple[Dict[str, dict], List[str]]:
 
 async def history_figures(conn, day: date, prev: date, extra_symbols: Iterable[str], seen: Dict[str, dict]) -> Tuple[Dict[str, dict], List[str], Dict[str, Any]]:
     """symbol -> figures as they stood on `day`, from the stored history only. The rating and technical views: the newest prism_history row recorded before the
-    next session opened (consolidated first, as the screener's card). The close: price_daily. Market cap, returns, 52-week high and F&O: only what that day's
+    next session opened (consolidated first, as the screener's card). The close: the exchange's daily candle, else price_daily. Market cap, returns, 52-week high and F&O: only what that day's
     screen rows carry (they are not kept per day for other companies), else null."""
     cutoff = live_until(day)
     prism = await conn.fetch(
@@ -266,8 +273,10 @@ async def history_figures(conn, day: date, prev: date, extra_symbols: Iterable[s
     scored = [r["symbol"] for r in prism]
     symbols = sorted(set(scored) | set(extra_symbols))
     px = {}
-    for r in await conn.fetch("SELECT symbol, day, close FROM price_daily WHERE symbol = ANY($1::text[]) AND day IN ($2, $3) AND close > 0", symbols, day, prev):
-        px.setdefault(r["symbol"], {})[r["day"]] = float(r["close"])
+    for r in await conn.fetch("SELECT DISTINCT ON (symbol, day) symbol, day, close FROM (SELECT symbol, day, close, 0 AS pri FROM daily_candles "
+                              "WHERE symbol = ANY($1::text[]) AND day IN ($2, $3) AND close > 0 UNION ALL SELECT symbol, day, close, 1 FROM price_daily "
+                              "WHERE symbol = ANY($1::text[]) AND day IN ($2, $3) AND close > 0) t ORDER BY symbol, day, pri", symbols, day, prev):
+        px.setdefault(r["symbol"], {})[r["day"]] = float(r["close"])      # the exchange's candle first, the report's own close second (CLOSES)
     chg: Dict[str, Optional[float]] = {}
     for s, by in px.items():
         a, b = by.get(prev), by.get(day)

@@ -22,7 +22,7 @@ TEST_DB = os.getenv("TEST_DATABASE_URL", "postgresql://finlit:finlit@localhost:5
 TEST_REDIS = os.getenv("TEST_REDIS_URL", "redis://localhost:6379/15")
 IST = timezone(timedelta(hours=5, minutes=30))
 KEY = "k" * 48
-WIPE = ("companies", "company_classification", "disclosure_isin", "price_daily", "prism_history", "screen_runs", "screen_snapshots", "screen_spells", "gainers",
+WIPE = ("companies", "company_classification", "disclosure_isin", "price_daily", "daily_candles", "prism_history", "screen_runs", "screen_snapshots", "screen_spells", "gainers",
         "preset_meta", "leadership_history", "snapshots")
 N = 240                      # the checker wants "hundreds" of companies
 D1, D2, HOL, D3 = date(2026, 11, 18), date(2026, 11, 19), date(2026, 11, 20), date(2026, 11, 23)     # Wed, Thu, a (made-up) holiday Fri, Mon
@@ -242,6 +242,25 @@ async def test_a_day_from_stored_history_passes_the_owners_checker(store, tmp_pa
     assert sc["strong-results"]["rows"] == []                            # stored, with no company that day
     assert sc["gainers-day"]["rows"][0]["isin"] == by["CO006"]["isin"] and sc["gainers-day"]["rows"][0]["extra"].get("since") == 9.1 and sc["gainers-week"]["rows"] == []
     assert "rating-upgrades" in notes["screensNotStored"] and "rating-upgrades" not in sc    # not stored that day: named, never shown as empty
+
+
+async def test_a_day_built_late_takes_its_closes_from_the_exchange_candles(store, tmp_path):
+    """1 Dec 2026: the 25 Nov file was 66 KB instead of about 450 KB. Built a day late (history mode), it read closes from price_daily alone, which by then held
+    them for only some companies (it is written when a company's report is saved), and every company without one was left out."""
+    await seed(store)
+    async with store.pool.acquire() as conn:
+        keep = set(X.REFERENCE) | {"CO002", "CO005"}
+        moved = await conn.fetch("DELETE FROM price_daily WHERE NOT (symbol = ANY($1::text[])) RETURNING symbol, day, close", list(keep))
+        await conn.executemany("INSERT INTO daily_candles (symbol, day, open, high, low, close, exch) VALUES ($1, $2, $3, $3, $3, $3, 'NSE')",
+                               [(r["symbol"], r["day"], r["close"]) for r in moved])
+    doc, notes = await X.build_day(store, D2, live=False, now=datetime(2026, 11, 23, 1, 0, tzinfo=IST))
+    assert validate(doc) == [] and notes["mode"] == "history"
+    assert len(doc["companies"]) == N - 1 and not notes.get("companiesNoClose")      # every company, not only those with a saved report
+    by = {c["symbol"]: c for c in doc["companies"]}
+    assert by["CO010"]["close"] == 102.0 and by["CO010"]["chg_1d_pct"] == 2.0       # from the exchange's candles
+    assert by["CO002"]["close"] == 102.0 and by["CO005"]["chg_1d_pct"] is None       # price_daily still counts; the split guard still holds
+    async with store.pool.acquire() as conn:                                         # the market days count the candles too
+        assert D2 in await X.market_days(conn, D1, D3) and await X.prev_market_day(conn, D2) == D1
 
 
 async def test_the_job_writes_the_finished_day_once_and_back_fills_only_at_night(store, tmp_path):
