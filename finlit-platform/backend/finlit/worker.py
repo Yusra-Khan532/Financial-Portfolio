@@ -1951,12 +1951,12 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 print("finedge export: nothing new to export")
                 return 0
             res = await capture_export(store, args.out or EXPORT_DIR, max_minutes=args.max_minutes)
-            print(json.dumps({k: v for k, v in res.items() if k != "files"}, default=str)[:2000])
-            print(f"finedge export: {res.get('status')}" + (f", counts match: {res.get('countsMatch')}" if res.get("status") == "done" else "")
-                  + (f", {res.get('reason')}" if res.get("reason") else ""))
+            print(json.dumps(res, default=str)[:2000])
+            tiers = ", ".join(f"tier {w['tier']} ({w['lines']} of {w['expected']} lines, counts match: {w['countsMatch']})" for w in res.get("written") or [])
+            print(f"finedge export: {res.get('status')}" + (f": {tiers}" if tiers else "") + (f", {res.get('reason')}" if res.get("reason") else ""))
             if res.get("status") == "disk":
                 return PARTIAL_EXIT
-            return 0 if res.get("status") != "done" or res.get("countsMatch") else 1
+            return 0 if all(w["countsMatch"] for w in res.get("written") or []) else 1
         # Part 13: these check or copy FinEdge itself, so they never follow the data source modes (a platform answer must not stand in for FinEdge's)
         async with FinEdgeClient(settings, routed=args.cmd not in ("capture-finedge", "audit-integrity", "compare-provider", "history-probe")) as client:
             if args.cmd != "drain-queue":   # every bulk job lets a visitor's report go first on the shared provider limit

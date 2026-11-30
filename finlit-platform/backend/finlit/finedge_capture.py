@@ -1084,13 +1084,17 @@ def _sha_file(path: Path) -> str:
 
 
 def _prune_exports(out: Path, keep: int = EXPORTS_KEPT) -> None:
-    """Keep the newest `keep` complete exports (a manifest and its files); remove older ones and any half-written file."""
+    """Per tier, keep the newest `keep` complete exports (a tier manifest and its files); remove older ones and any half-written file."""
     for part in out.glob("*.part"):
         part.unlink(missing_ok=True)
-    stamps = sorted((m.name[len("manifest_"):-len(".json")] for m in out.glob("manifest_*.json")), reverse=True)
-    for old in stamps[keep:]:
-        for f in out.glob(f"*_{old}.*"):
-            f.unlink(missing_ok=True)
+    by_tier: Dict[str, List[str]] = {}
+    for m in out.glob("manifest_tier*_*.json"):
+        tier, _, stamp = m.name[len("manifest_tier"):-len(".json")].partition("_")
+        by_tier.setdefault(tier, []).append(stamp)
+    for tier, stamps in by_tier.items():
+        for old in sorted(stamps, reverse=True)[keep:]:
+            for f in list(out.glob(f"finedge_tier{tier}_p*_{old}.ndjson.gz")) + [out / f"manifest_tier{tier}_{old}.json"]:
+                f.unlink(missing_ok=True)
 
 
 def _line(r) -> str:
@@ -1129,46 +1133,100 @@ async def _write_part(conn, tier: int, after_id: int, max_id: int, path: Path, d
     return n, last, finished
 
 
+async def _skipped_prefixes(conn) -> List[str]:
+    return _skip_prefixes(await platform_skips(conn))
+
+
+async def tiers_ready(conn) -> List[int]:
+    """Tiers with nothing left to capture: no pending request (the weekly re-check's own re-fetches and the datasets in platform mode, which are
+    not captured, do not count) and at least one answer held."""
+    skip = await _skipped_prefixes(conn)
+    rows = await conn.fetch(
+        "SELECT p.tier, count(*) FILTER (WHERE p.state = 'pending' AND NOT p.recheck AND NOT (p.path LIKE ANY($1::text[]))) AS pending, "
+        "count(*) FILTER (WHERE p.state IN ('ok', 'empty')) AS done FROM finedge_plan p GROUP BY p.tier ORDER BY p.tier", skip)
+    return [int(r["tier"]) for r in rows if r["pending"] == 0 and r["done"] > 0]
+
+
+async def mode_left_at(conn) -> Dict[str, Any]:
+    """Part 13: when a dataset first left 'finedge' mode (a switch in Console > Data source, or the refused-key safety net). Empty until then."""
+    try:
+        r = await conn.fetchrow("SELECT at, dataset, to_mode, via FROM data_source_log WHERE from_mode = 'finedge' AND to_mode <> 'finedge' ORDER BY at, id LIMIT 1")
+    except Exception:   # nosec B110 - before migration 161 nothing can have left finedge mode
+        r = None
+    if r is None:
+        return {"finedge_mode_left_at": "", "finedge_mode_left": None}
+    return {"finedge_mode_left_at": r["at"].astimezone(timezone.utc).isoformat(timespec="seconds"),
+            "finedge_mode_left": {"dataset": "all (safety net)" if r["dataset"] == "*" else r["dataset"], "to": r["to_mode"], "via": r["via"]}}
+
+
+async def _tier_manifest(conn, tier: int, t: Dict[str, Any], stamp: str) -> Dict[str, Any]:
+    stats = await conn.fetchrow("SELECT min(r.fetched_at) AS first, max(r.fetched_at) AS last FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key "
+                                "WHERE p.tier = $1 AND r.id <= $2", tier, t["max_id"])
+    hosts = {r["h"] or "unknown": int(r["n"]) for r in await conn.fetch(
+        "SELECT r.source_host AS h, count(*) AS n FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id <= $2 GROUP BY 1",
+        tier, t["max_id"])}
+    plan = {r["state"]: int(r["n"]) for r in await conn.fetch("SELECT state, count(*) AS n FROM finedge_plan WHERE tier = $1 GROUP BY state", tier)}
+    skip = await _skipped_prefixes(conn)
+    not_captured = int(await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE tier = $1 AND state = 'pending' AND path LIKE ANY($2::text[])", tier, skip) or 0)
+    return {"source": "FinEdge (finedgeapi.com), raw answers as received; for FinLit's own use only, not for resale",
+            "format": "gzipped NDJSON, one answer a line; each line has source_host and fetched_at; sha256 is of body_text encoded as UTF-8 (or of the bytes in body_b64)",
+            "tier": tier, "what": TIER_NAMES.get(tier), "stamp": stamp, "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "files": [{"file": x["file"], "lines": x["lines"], "sha256": x["sha256"], "bytes": x["bytes"]} for x in t["parts"]],
+            "lines": t["lines"], "expected": t["expected"], "finished": t["finished"], "countsMatch": t["finished"] and t["lines"] == t["expected"],
+            "sourceHosts": hosts, "fetchedFrom": stats["first"].isoformat() if stats["first"] else None,
+            "fetchedTo": stats["last"].isoformat() if stats["last"] else None, "plan": plan,
+            "notCapturedPlatformMode": not_captured, **await mode_left_at(conn)}
+
+
 async def export(store, out_dir: str, max_minutes: Optional[float] = None, clock=time.monotonic, disk_bytes=_disk_bytes) -> Dict[str, Any]:
-    """The capture as gzipped NDJSON, per tier in parts of at most PART_LINES answers, and manifest_<stamp>.json with every part's lines and sha256.
-    Resumable mid-tier: the parts already written and where the tier stopped are kept in META_EXPORT_RUN, and the next run carries on (only the
-    part being written when the time ran out is written again). Each tier exports the answers held when it started (its `max_id`), so the counts
-    are exact. Before each part the disk must stay under 80% with it added. Keeps the last EXPORTS_KEPT exports."""
+    """Each tier as soon as it has nothing left to capture (tiers_ready), on its own: its gzipped NDJSON parts (at most PART_LINES answers each)
+    and manifest_tier<t>_<stamp>.json (files with lines and sha256, lines, expected, finished, countsMatch, source hosts, fetched times,
+    finedge_mode_left_at). Lowest tier first. A tier is exported again when it holds answers newer than its last export (at most daily).
+    Resumable mid-tier (META_EXPORT_RUN); each tier exports the answers held when it started (its `max_id`), so the counts are exact. Before
+    each part the disk must stay under 80% with it added. Keeps the last EXPORTS_KEPT exports of each tier."""
     from .flows import get_meta, set_meta
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     deadline = clock() + max_minutes * 60 if max_minutes else None
+    written: List[Dict[str, Any]] = []
     async with store.pool.acquire() as conn:
-        state = await get_meta(conn, META_EXPORT_RUN) or {}
-        stamp = state.get("stamp") or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        done: Dict[str, Any] = state.get("done") or {}
+        run = await get_meta(conn, META_EXPORT_RUN) or {}
+        if "done" in run or "stamp" in run:                   # an unfinished export of the earlier whole-capture format: started again per tier
+            run = {}
+        summary = await get_meta(conn, META_EXPORT) or {}
+        if "tiers" not in summary:
+            summary = {"tiers": {}}
         for part in out.glob("*.part"):
             part.unlink(missing_ok=True)
-        tiers = [r["tier"] for r in await conn.fetch("SELECT DISTINCT p.tier FROM finedge_plan p JOIN finedge_raw r ON r.req_key = p.req_key ORDER BY 1")]
-
-        async def save() -> None:
-            await set_meta(conn, META_EXPORT_RUN, {"stamp": stamp, "done": done})
-
-        for tier in tiers:
-            t = done.setdefault(str(tier), {"what": TIER_NAMES.get(tier), "parts": [], "lines": 0, "last_id": 0, "finished": False})
+        todo = [int(x) for x in run] + [x for x in await _due_tiers(conn, summary) if str(x) not in run]
+        for tier in todo:
+            key = str(tier)
+            t = run.get(key) or {"what": TIER_NAMES.get(tier), "stamp": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"), "parts": [], "lines": 0,
+                                 "last_id": 0, "finished": False}
+            stamp = t["stamp"]
             if t.get("max_id") is None:
                 t["max_id"] = int(await conn.fetchval("SELECT coalesce(max(r.id), 0) FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1", tier))
                 t["expected"] = int(await conn.fetchval("SELECT count(*) FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id <= $2",
                                                         tier, t["max_id"]))
             if t["parts"] and not all((out / x["file"]).is_file() for x in t["parts"]):     # the folder was wiped: write the tier again
                 t.update({"parts": [], "lines": 0, "last_id": 0, "finished": False})
+
+            async def save() -> None:
+                run[key] = t
+                await set_meta(conn, META_EXPORT_RUN, run)
+
             while not t["finished"]:
                 if deadline and clock() >= deadline:
                     await save()
-                    return {"status": "continues", "stamp": stamp, "tiersDone": sorted(k for k, v in done.items() if v["finished"]),
-                            "tiersLeft": [x for x in tiers if not done.get(str(x), {}).get("finished")]}
+                    return {"status": "continues", "tier": tier, "written": written}
                 need = int(await conn.fetchval("SELECT coalesce(sum(length(r.body_gz)), 0) FROM (SELECT r.body_gz FROM finedge_raw r JOIN finedge_plan p "
                                                "ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id > $2 AND r.id <= $3 ORDER BY r.id LIMIT $4) r",
                                                tier, t["last_id"], t["max_id"], PART_LINES) or 0)
                 d = disk_bytes()
                 if d and (d["used"] + need * 1.2) / d["total"] * 100 >= DISK_STOP_PCT:
                     await save()
-                    return {"status": "disk", "stamp": stamp, "reason": f"the next part of tier {tier} (about {need / 1e9:.2f} GB) would take the disk past {DISK_STOP_PCT:.0f}%"}
+                    return {"status": "disk", "tier": tier, "written": written,
+                            "reason": f"the next part of tier {tier} (about {need / 1e9:.2f} GB) would take the disk past {DISK_STOP_PCT:.0f}%"}
                 name = f"finedge_tier{tier}_p{len(t['parts']) + 1:03d}_{stamp}.ndjson.gz"
                 tmp = out / (name + ".part")
                 lines, last, finished = await _write_part(conn, tier, t["last_id"], t["max_id"], tmp, deadline, clock)
@@ -1177,30 +1235,50 @@ async def export(store, out_dir: str, max_minutes: Optional[float] = None, clock
                 t["lines"] += lines
                 t["last_id"], t["finished"] = last, finished
                 await save()
-        rep = await report(conn)
-        manifest = {"source": "FinEdge (finedgeapi.com), raw answers as received; for FinLit's own use only, not for resale",
-                    "format": "gzipped NDJSON, one answer a line; sha256 is of body_text encoded as UTF-8 (or of the bytes in body_b64)",
-                    "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stamp": stamp, "files": done, "plan": rep["totals"],
-                    "tiers": rep["tiers"], "countsMatch": bool(done) and all(v["lines"] == v["expected"] for v in done.values())}
-        (out / f"manifest_{stamp}.json").write_text(json.dumps(manifest, indent=1))
-        await set_meta(conn, META_EXPORT, manifest)
-        await conn.execute("DELETE FROM flows_meta WHERE key = $1", META_EXPORT_RUN)
+            manifest = await _tier_manifest(conn, tier, t, stamp)
+            mname = f"manifest_tier{tier}_{stamp}.json"
+            (out / (mname + ".part")).write_text(json.dumps(manifest, indent=1))
+            os.replace(out / (mname + ".part"), out / mname)
+            summary["tiers"][key] = {"manifest": mname, "created_at": manifest["created_at"], "lines": manifest["lines"], "expected": manifest["expected"],
+                                     "countsMatch": manifest["countsMatch"], "max_id": t["max_id"], "files": [x["file"] for x in manifest["files"]],
+                                     "finedge_mode_left_at": manifest["finedge_mode_left_at"]}
+            summary.update(created_at=manifest["created_at"], countsMatch=all(v["countsMatch"] for v in summary["tiers"].values()))
+            await set_meta(conn, META_EXPORT, summary)
+            run.pop(key, None)
+            if run:
+                await set_meta(conn, META_EXPORT_RUN, run)
+            else:
+                await conn.execute("DELETE FROM flows_meta WHERE key = $1", META_EXPORT_RUN)
+            written.append({"tier": tier, "manifest": mname, **{k: manifest[k] for k in ("lines", "expected", "countsMatch", "finedge_mode_left_at")}})
     _prune_exports(out)
-    return {"status": "done", **manifest}
+    return {"status": "done" if written else "nothing due", "written": written}
+
+
+async def _due_tiers(conn, summary: Dict[str, Any]) -> List[int]:
+    """Ready tiers never exported, or holding answers newer than their last export that is at least a day old."""
+    out = []
+    for tier in await tiers_ready(conn):
+        last = (summary.get("tiers") or {}).get(str(tier))
+        if not last:
+            out.append(tier)
+            continue
+        newer = await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id > $2)",
+                                    tier, int(last.get("max_id") or 0))
+        if newer and datetime.now(timezone.utc) - datetime.fromisoformat(last["created_at"]) >= timedelta(days=1):
+            out.append(tier)
+    return out
 
 
 async def export_due(store) -> bool:
-    """The export job's probe: an export is half-way, or the capture queue is empty and there are answers newer than the last export (at most daily)."""
+    """The export job's probe: a tier export is half-way, or a tier has nothing left to capture and is not exported yet (or holds newer answers than
+    its export of at least a day ago)."""
     from .flows import get_meta
     async with store.pool.acquire() as conn:
-        if await get_meta(conn, META_EXPORT_RUN):
+        run = await get_meta(conn, META_EXPORT_RUN) or {}
+        if run and "done" not in run and "stamp" not in run:
             return True
-        if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_plan WHERE state = 'pending' AND NOT recheck)"):
-            return False
-        newest = await conn.fetchval("SELECT max(fetched_at) FROM finedge_raw")
-        last = await get_meta(conn, META_EXPORT)
-    at = datetime.fromisoformat(last["created_at"]) if last and last.get("created_at") else None
-    return newest is not None and (at is None or (newest > at and datetime.now(timezone.utc) - at >= timedelta(days=1)))
+        summary = await get_meta(conn, META_EXPORT) or {}
+        return bool(await _due_tiers(conn, summary if "tiers" in summary else {"tiers": {}}))
 
 
 async def other_job_running(conn) -> Optional[str]:

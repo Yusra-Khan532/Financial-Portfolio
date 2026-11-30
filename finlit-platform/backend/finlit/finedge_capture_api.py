@@ -52,4 +52,6 @@ async def public_status(request: Request):
                  "failedReasons": rep.get("failedReasons"), "lastAnswerAt": rep.get("lastAnswerAt"),
                  "recheck": {k: rc.get(k) for k in ("at", "picked", "same", "changed", "unanswered")},
                  "export": {"created_at": ex.get("created_at"), "countsMatch": ex.get("countsMatch"),
-                            "lines": sum(int(f.get("lines") or 0) for f in (ex.get("files") or {}).values())}})
+                            "lines": sum(int(v.get("lines") or 0) for v in (ex.get("tiers") or {}).values()),
+                            "tiers": {k: {x: v.get(x) for x in ("created_at", "manifest", "files", "lines", "expected", "countsMatch", "finedge_mode_left_at")}
+                                      for k, v in sorted((ex.get("tiers") or {}).items())}}})
