@@ -51,6 +51,12 @@ KEY_QUIET = timedelta(hours=6)
 MAX_SPLIT_DEPTH = 6                         # a refused window is halved at most this many times
 MAX_REFUSALS = 3                            # a chain whose windows are refused this many times in a row stops walking back
 EXPORTS_KEPT = 2
+META_RATE = "finedge-capture:rate"          # the measured pace of the latest runs (calls and seconds), for a true time-left estimate
+RATE_RUNS = 12
+WEEK_DAYS = 7                               # FinEdge: "from_date cannot be more than 7 days before to_date" (announcements, transcripts)
+YEAR_DAYS = 365                             # FinEdge: "from_date must be within 1 year" (it keeps one year for those endpoints)
+ANNOUNCEMENTS_RETIRED = ("FinEdge serves announcements in 7-day windows within the last year only, so they are copied market-wide week by week "
+                         "(about 52 requests for every company) instead of company by company (about 300,000)")
 MAX_THROTTLES = 12                          # a request answered "busy" this many times (3 hours of 15-minute waits) is failed, not waited on for ever
 PART_LINES = 5000                           # an export tier is written in parts of at most this many answers, so a long tier resumes mid-way
 FLOOR_YEAR = 1990
@@ -177,9 +183,7 @@ def company_rows(symbol: str, rank: int, today: date) -> List[Dict[str, Any]]:
     add(_row(3, rank, "dividend", f"/dividend/{s}", {}, S))
     add(_row(3, rank, "corporate-actions", "/corporate-actions/all", {"symbol": S, "from_date": f"{FLOOR_YEAR}-01-01", "to_date": f"{y + 1}-12-31"}, S,
              volatile=True, meta={"split": True, "fmt": "date", "from_key": "from_date", "to_key": "to_date", "min_days": 31}))
-    # tier 4: announcements (yearly windows, newest first), profile, peers, quote
-    params, meta = _year_chain("date", "from_date", "to_date", 1, y, min_days=90)    # never split a company's year below ~3 months (cost guard)
-    add(_row(4, rank, "corp-announcements", "/corp-announcements", {"symbol": S, **params}, S, volatile=True, meta=meta))
+    # tier 4: profile, peers, quote (announcements are copied market-wide, week by week: see market_rows and ANNOUNCEMENTS_RETIRED)
     add(_row(4, rank, "company-profile", f"/company-profile/{s}", {}, S))
     add(_row(4, rank, "peers:sector", f"/peers/{s}", {}, S))
     add(_row(4, rank, "peers:industry", f"/peers/{s}", {"group": "industry"}, S))
@@ -198,8 +202,8 @@ def market_rows(today: date) -> List[Dict[str, Any]]:
     for ep in ("results-calendar", "ipo-calendar"):
         params, meta = _year_chain("date", "from_date", "to_date", 1, y + 1)     # next year too: calendars look ahead
         rows.append(_row(0, 0, ep, f"/{ep}", params, volatile=True, meta=meta))
-    params, meta = _year_chain("date", "from_date", "to_date", 1, y)
-    rows.append(_row(0, 0, "investor-call-transcripts", "/investor-call-transcripts", params, volatile=True, meta=meta))
+    for ep, path in (("investor-call-transcripts", "/investor-call-transcripts"), ("corp-announcements:market", "/corp-announcements")):
+        rows += week_rows(0, 0, ep, path, today - timedelta(days=YEAR_DAYS - 1), today)
     for cat in ("monthly_index", "core_infra"):
         rows.append(_row(0, 0, f"commodity-list:{cat}", "/commodity-list", {"category": cat}, volatile=True))
     return rows
@@ -222,6 +226,29 @@ def derived_rows(row: Dict[str, Any], payload: Any, today: date) -> List[Dict[st
                 out.append(_row(0, 0, "commodity-price", f"/commodity-price/{code}", {}, volatile=True))
                 out.append(_row(0, 0, "commodity-pct-change", f"/commodity-pct-change/{code}", {}, volatile=True))
     return out
+
+
+def week_rows(tier: int, rank: int, endpoint: str, path: str, start: date, end: date, extra: Optional[Dict[str, Any]] = None,
+              symbol: Optional[str] = None, parent: Optional[str] = None) -> List[Dict[str, Any]]:
+    """7-day windows (from_date..to_date at most 6 days apart) covering start..end, newest first: what FinEdge accepts for announcements and
+    transcripts. No chain and no splitting: a week is the narrowest window."""
+    out, b = [], end
+    while b >= start:
+        a = max(start, b - timedelta(days=WEEK_DAYS - 1))
+        out.append(_row(tier, rank, endpoint, path, {**(extra or {}), "from_date": a.isoformat(), "to_date": b.isoformat()}, symbol, volatile=True,
+                        meta={"fmt": "date", "from_key": "from_date", "to_key": "to_date", "week": True}, parent=parent))
+        b = a - timedelta(days=1)
+    return out
+
+
+def limit_kind(text: str) -> Optional[str]:
+    """Which of FinEdge's window rules a refusal names: 'week' (at most 7 days) or 'year' (only the last year), else None."""
+    t = (text or "").lower()
+    if "more than 7 days" in t:
+        return "week"
+    if "within 1 year" in t:
+        return "year"
+    return None
 
 
 def next_window(row: Dict[str, Any]) -> Optional[Dict[str, Any]]:
@@ -509,6 +536,16 @@ def calls_per_hour() -> float:
     return per_week / 168
 
 
+async def apply_plan_changes(conn, today: date) -> int:
+    """Once a run: the plan follows what FinEdge accepts. Company-by-company announcement requests still waiting are closed (empty, with the reason),
+    because the market-wide weekly requests below cover every company; the market-wide rows of today's plan are added if missing."""
+    retired = int(await conn.fetchval(
+        "WITH r AS (UPDATE finedge_plan SET state = 'empty', done_at = now(), reason = $1 WHERE tier = 4 AND endpoint = 'corp-announcements' "
+        "AND symbol IS NOT NULL AND state = 'pending' RETURNING 1) SELECT count(*) FROM r", ANNOUNCEMENTS_RETIRED) or 0)
+    await insert_rows(conn, market_rows(today))
+    return retired
+
+
 async def give_up_killed(conn) -> int:
     """Once a run, before the queue: a request the run was killed in the middle of (out of memory, a stall) MAX_ATTEMPTS times is failed with that
     reason; a re-check row in the same position simply goes back to ok (its answer is already held)."""
@@ -563,6 +600,31 @@ async def handle(conn, row: Dict[str, Any], status: int, body: bytes, today: dat
         err = err or error_in(payload)
     meta = row["meta"] or {}
     refused = (400 <= status < 500 and status not in (401, 403, 404, 429)) or (status == 200 and err is not None)
+    rule = limit_kind(err or body[:300].decode("utf-8", "replace")) if refused else None
+    fk, tk = meta.get("from_key"), meta.get("to_key")
+    if rule and meta.get("fmt") == "date" and fk in row["params"] and tk in row["params"]:
+        a, b = date.fromisoformat(row["params"][fk][:10]), date.fromisoformat(row["params"][tk][:10])
+        if status != 200 or body:
+            await store_answer(conn, row, status, body, via)
+        oldest = today - timedelta(days=YEAR_DAYS - 1)
+        if rule == "year" and b >= oldest and a < oldest:            # partly inside the last year: ask for that part only
+            more, why = [_row(row["tier"], row["rank"], row["endpoint"], row["path"], {**row["params"], fk: oldest.isoformat()}, row.get("symbol"),
+                              row.get("basis"), True, {k: v for k, v in meta.items() if k not in ("chain", "empties", "refusals")}, parent=row["req_key"])], \
+                "asked again for its part inside the last year"
+        elif rule == "week" and not meta.get("week"):                 # wider than a week: the same days in 7-day windows (never older than a year)
+            more, why = week_rows(row["tier"], row["rank"], row["endpoint"], row["path"], max(a, oldest), b,
+                                  {k: v for k, v in row["params"].items() if k not in (fk, tk)}, row.get("symbol"), row["req_key"]), "asked again in 7-day windows"
+        else:
+            more, why = [], None
+        if more and why:
+            await insert_rows(conn, more)
+            await _finish(conn, row, "split", status, f"FinEdge: {err or redact(body[:120].decode('utf-8', 'replace'))}; {why}")
+            stats["split"] += 1
+            return "split"
+        if rule == "year":                                            # entirely older than FinEdge keeps: the walk back ends here
+            await _finish(conn, row, "empty", status, "older than FinEdge keeps for this request (it serves the last year only)")
+            stats["empty"] += 1
+            return "empty"
     if refused and (meta.get("split") or meta.get("chain") or meta.get("fallback_chain")):
         more = fallback_chain(row) if meta.get("fallback_chain") else None
         halves = [more] if more else split_window(row)
@@ -690,11 +752,28 @@ async def report(conn) -> Dict[str, Any]:
     stored = await conn.fetchrow("SELECT count(*) AS answers, coalesce(sum(bytes), 0) AS raw_bytes, pg_total_relation_size('finedge_raw') AS stored_bytes FROM finedge_raw")
     reasons = await conn.fetch("SELECT left(reason, 120) AS reason, count(*) AS n FROM finedge_plan WHERE state = 'failed' GROUP BY 1 ORDER BY 2 DESC LIMIT 8")
     depth = await conn.fetch("SELECT endpoint, min(first_period) AS first, max(last_period) AS last FROM finedge_raw WHERE first_period IS NOT NULL GROUP BY 1 ORDER BY 1")
-    secs = totals["pending"] * 3600 / calls_per_hour()   # requests planned so far; walking history back adds windows as it goes
+    planned_eta = totals["pending"] / calls_per_hour()   # at the planned pace; requests planned so far
+    from .flows import get_meta
+    runs = ((await get_meta(conn, META_RATE)) or {}).get("runs") or []
+    calls, seconds = sum(r["calls"] for r in runs), sum(r["seconds"] for r in runs)
+    duty = (7 * (NIGHT_HOURS[1] - NIGHT_HOURS[0]) * DUTY_NIGHT + (168 - 7 * (NIGHT_HOURS[1] - NIGHT_HOURS[0])) * DUTY_DAY) / 168
+    observed = calls / seconds * 3600 * duty if seconds else None          # requests an hour, as the latest runs really went (throttles included)
+    secs = (totals["pending"] / observed if observed else planned_eta) * 3600
     return {"totals": totals, "tiers": {str(k): v for k, v in sorted(tiers.items())}, "byEndpoint": table,
             "answers": stored["answers"], "rawBytes": int(stored["raw_bytes"]), "storedBytes": int(stored["stored_bytes"]),
-            "etaHours": round(secs / 3600, 1), "failedReasons": [dict(r) for r in reasons],
+            "etaHours": round(secs / 3600, 1), "etaPlannedHours": round(planned_eta, 1), "observedPerHour": round(observed) if observed else None,
+            "rateRuns": len(runs), "failedReasons": [dict(r) for r in reasons],
             "depth": {r["endpoint"]: {"first": r["first"], "last": r["last"]} for r in depth}}
+
+
+async def record_rate(conn, calls: int, seconds: float, now: datetime) -> None:
+    """Keeps the calls and working seconds of the latest RATE_RUNS runs: the measured pace behind the time-left estimate."""
+    if seconds < 60 or calls <= 0:
+        return
+    from .flows import get_meta, set_meta
+    m = await get_meta(conn, META_RATE) or {}
+    runs = (m.get("runs") or [])[-(RATE_RUNS - 1):] + [{"calls": int(calls), "seconds": round(seconds), "at": now.isoformat(timespec="minutes")}]
+    await set_meta(conn, META_RATE, {"runs": runs})
 
 
 def _disk_pct() -> Optional[float]:
@@ -847,6 +926,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                             raise PlanUnavailable(plan_info["error"]) from exc
                 async with store.pool.acquire() as conn:
                     await give_up_killed(conn)
+                    stats["retired"] = await apply_plan_changes(conn, today)
                 async with store.pool.acquire() as conn:
                     recheck = await start_recheck(conn, datetime.now(timezone.utc))
                 stop = await _work(store, client, today, stats, deadline, clock, sleep, interval, disk, inflight or MAX_INFLIGHT, now_ist)
@@ -858,6 +938,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                 async with store.pool.acquire() as conn:
                     await set_meta(conn, META_KEY, {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "status": exc.status})
             async with store.pool.acquire() as conn:
+                await record_rate(conn, stats.get("calls", 0), clock() - started, now_ist())
                 rep = await report(conn)
                 summary = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stop": redact(stop), "seconds": round(clock() - started),
                            "run": stats, "plan": plan_info, "recheckStarted": recheck, "disk": disk(), "report": rep,

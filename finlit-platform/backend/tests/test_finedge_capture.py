@@ -4,7 +4,7 @@ import asyncio
 import gzip
 import json
 import logging
-from datetime import date
+from datetime import date, timedelta
 from types import SimpleNamespace
 
 import httpx
@@ -30,12 +30,13 @@ def test_plan_covers_both_bases_every_endpoint_and_never_the_key():
                "financial-metrics:cu", "financial-metrics:av", "basic-financials", "annual-price-ratios", "daily-price-ratios"):
         assert (ep, "c") in eps and (ep, "s") in eps, ep
     for ep in ("shareholdings:pattern", "shareholdings:summary", "shareholdings:distribution", "shareholdings:declaration", "shareholdings:ownership-current",
-               "dividend", "corporate-actions", "corp-announcements", "company-profile", "peers:sector", "peers:industry", "quote", "daily-quotes"):
+               "dividend", "corporate-actions", "company-profile", "peers:sector", "peers:industry", "quote", "daily-quotes"):
         assert (ep, None) in eps, ep
     assert rows[0]["path"].endswith("/M%26M")                                  # the symbol is encoded in the path as the client does
     tiers = {r["endpoint"]: r["tier"] for r in rows}
     assert tiers["shareholdings:pattern"] == 1 and tiers["financials:pl:annual"] == 2 and tiers["ratios:pr"] == 3
-    assert tiers["corp-announcements"] == 4 and tiers["daily-quotes"] == 5 and tiers["daily-price-ratios"] == 5
+    assert "corp-announcements" not in tiers                                  # copied market-wide week by week (FinEdge's window rules)
+    assert tiers["company-profile"] == 4 and tiers["daily-quotes"] == 5 and tiers["daily-price-ratios"] == 5
     dq = next(r for r in rows if r["endpoint"] == "daily-quotes")
     assert dq["params"] == {"from": "1990", "to": "2026"}
     ca = next(r for r in rows if r["endpoint"] == "corporate-actions")
@@ -55,8 +56,13 @@ def test_market_rows_and_derived_requests():
     assert sorted(r["path"] for r in out) == ["/commodity-pct-change/123", "/commodity-price/123"]
 
 
+def _yearly(symbol="TCS"):
+    params, meta = fc._year_chain("date", "from_date", "to_date", 1, TODAY.year)
+    return fc._row(4, 1, "yearly-test", "/yearly-test", {"symbol": symbol, **params}, symbol, volatile=True, meta=meta)
+
+
 def test_windows_walk_back_split_and_fall_back():
-    ann = next(r for r in fc.company_rows("TCS", 1, TODAY) if r["endpoint"] == "corp-announcements")
+    ann = _yearly()
     assert (ann["params"]["from_date"], ann["params"]["to_date"]) == ("2026-01-01", "2026-12-31")
     nxt = fc.next_window(ann)
     assert (nxt["params"]["from_date"], nxt["params"]["to_date"]) == ("2025-01-01", "2025-12-31") and nxt["meta"]["chain"]
@@ -257,7 +263,7 @@ async def test_the_weekly_recheck_matches_and_the_export_resumes_with_matching_c
 @pytest.mark.integration
 async def test_chains_stop_after_two_empty_years_and_snapshots_refresh_weekly(store):  # noqa: F811
     await _reset(store)
-    ann = next(r for r in fc.company_rows("TCS", 1, TODAY) if r["endpoint"] == "corp-announcements")
+    ann = _yearly()
     stats = {k: 0 for k in ("ok", "empty", "failed", "split", "derived", "recheck_same", "recheck_changed", "recheck_unanswered")}
     async with store.pool.acquire() as conn:
         await fc.insert_rows(conn, [ann])
@@ -301,6 +307,8 @@ async def test_status_endpoints(store):  # noqa: F811
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
         pub = (await c.get("/api/jobs/finedge-capture")).json()
         assert "totals" in pub and "storedBytes" in pub and "byEndpoint" not in json.dumps(pub) and "stop" not in pub
+        assert set(pub["lastRun"]) == {"seconds", "calls", "throttled", "pauses", "throttledRun", "failed", "split"}   # each run's throttles, public
+        assert {"etaHours", "etaPlannedHours", "observedPerHour", "failedReasons"} <= set(pub)
         assert (await c.get("/api/admin/finedge-capture")).status_code in (401, 403)   # administrators only
 
 
@@ -459,3 +467,84 @@ async def test_a_run_crossing_16_00_switches_pace_mid_run(store):  # noqa: F811
     assert gaps[0] >= 1.95                                                    # 15:59:57 Monday: 1 every 2 seconds
     assert min(gaps[3:]) >= 0.45 and max(gaps[3:]) < 0.8                     # from 16:00: 2 a second, in the same run
     assert res["run"]["calls"] >= 8
+
+
+
+# ------------------------------------------------------------------------------------------------ FinEdge's window rules (seen live, 30 Nov 2026)
+def test_market_announcements_and_transcripts_are_planned_week_by_week_for_the_last_year():
+    rows = fc.market_rows(TODAY)
+    for ep in ("corp-announcements:market", "investor-call-transcripts"):
+        weeks = sorted((date.fromisoformat(r["params"]["from_date"]), date.fromisoformat(r["params"]["to_date"])) for r in rows if r["endpoint"] == ep)
+        assert 52 <= len(weeks) <= 53 and all((b - a).days <= 6 for a, b in weeks)                    # never more than 7 days apart
+        assert weeks[-1][1] == TODAY and weeks[0][0] == TODAY - timedelta(days=fc.YEAR_DAYS - 1)        # the whole last year, no gap
+        assert all(weeks[i][1] + timedelta(days=1) == weeks[i + 1][0] for i in range(len(weeks) - 1))
+        assert all("symbol" not in r["params"] for r in rows if r["endpoint"] == ep)
+    assert fc.limit_kind('HTTP 400: "from_date cannot be more than 7 days before to_date"') == "week"
+    assert fc.limit_kind('"from_date must be within 1 year"') == "year" and fc.limit_kind("Too many records") is None
+
+
+STATS = lambda: {k: 0 for k in ("ok", "empty", "failed", "split", "derived", "recheck_same", "recheck_changed", "recheck_unanswered")}   # noqa: E731
+
+
+@pytest.mark.integration
+async def test_a_window_wider_than_a_week_is_asked_again_in_weeks_and_one_older_than_a_year_ends_the_walk(store):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        # this year's window, refused as wider than 7 days: the part inside the last year again as weeks, never split in halves
+        row = _yearly()
+        await fc.insert_rows(conn, [row])
+        claimed = await fc._claim(conn)
+        st = STATS()
+        assert await fc.handle(conn, claimed, 400, b'{"message": "from_date cannot be more than 7 days before to_date"}', TODAY, st) == "split"
+        kids = await conn.fetch("SELECT params FROM finedge_plan WHERE parent = $1", row["req_key"])
+        spans = sorted((date.fromisoformat(json.loads(k["params"])["from_date"]), date.fromisoformat(json.loads(k["params"])["to_date"])) for k in kids)
+        assert spans and all((b - a).days <= 6 for a, b in spans) and spans[0][0] == date(2026, 1, 1) and spans[-1][1] == date(2026, 12, 31)
+        # a week refused as wider than a week again: failed with the reason, never split again
+        wk = await fc._claim(conn)
+        assert wk["meta"].get("week") and await fc.handle(conn, wk, 400, b'{"message": "from_date cannot be more than 7 days before to_date"}', TODAY, st) == "failed"
+        # a window entirely older than a year: empty with the reason, and the walk back stops (no older window planned)
+        old = {**row, "params": {**row["params"], "from_date": "2020-01-01", "to_date": "2020-12-31"}}
+        old["req_key"] = fc.req_key(old["path"], old["params"])
+        await conn.execute("TRUNCATE finedge_plan")
+        await fc.insert_rows(conn, [old])
+        c2 = await fc._claim(conn)
+        assert await fc.handle(conn, c2, 400, b'{"message": "from_date must be within 1 year"}', TODAY, st) == "empty"
+        assert await conn.fetchval("SELECT count(*) FROM finedge_plan") == 1
+        assert "serves the last year only" in await conn.fetchval("SELECT reason FROM finedge_plan")
+        # a window partly inside the last year: asked again for that part only
+        part = {**row, "params": {**row["params"], "from_date": "2025-01-01", "to_date": "2025-12-31"}}
+        part["req_key"] = fc.req_key(part["path"], part["params"])
+        await fc.insert_rows(conn, [part])
+        c3 = await fc._claim(conn)
+        assert await fc.handle(conn, c3, 400, b'{"message": "from_date must be within 1 year"}', TODAY, st) == "split"
+        kid = json.loads(await conn.fetchval("SELECT params FROM finedge_plan WHERE parent = $1", part["req_key"]))
+        assert kid["from_date"] == (TODAY - timedelta(days=fc.YEAR_DAYS - 1)).isoformat() and kid["to_date"] == "2025-12-31"
+
+
+@pytest.mark.integration
+async def test_company_announcements_waiting_are_closed_with_the_reason_and_the_weekly_rows_added(store):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        params, meta = fc._year_chain("date", "from_date", "to_date", 1, TODAY.year)
+        old = fc._row(4, 1, "corp-announcements", "/corp-announcements", {"symbol": "TCS", **params}, "TCS", volatile=True, meta=meta)
+        await fc.insert_rows(conn, [old])
+        assert await fc.apply_plan_changes(conn, TODAY) == 1
+        assert await conn.fetchval("SELECT state || ': ' || reason FROM finedge_plan WHERE req_key = $1", old["req_key"]) == "empty: " + fc.ANNOUNCEMENTS_RETIRED
+        assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE endpoint = 'corp-announcements:market'") >= 52
+        assert await fc.apply_plan_changes(conn, TODAY) == 0                  # once only
+
+
+@pytest.mark.integration
+async def test_the_time_left_uses_the_pace_the_runs_really_had(store):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await fc.insert_rows(conn, fc.company_rows("TCS", 1, TODAY))
+        pending = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'pending'")
+        rep = await fc.report(conn)
+        assert rep["observedPerHour"] is None and rep["etaHours"] == rep["etaPlannedHours"]             # no run measured yet: the planned pace
+        await fc.record_rate(conn, 600, 1500, _ist(2026, 11, 30, 3, 0))                                # 0.4 a second
+        rep = await fc.report(conn)
+        duty = (49 * fc.DUTY_NIGHT + 119 * fc.DUTY_DAY) / 168
+        assert rep["observedPerHour"] == round(0.4 * 3600 * duty) and abs(rep["etaHours"] - round(pending / (0.4 * 3600 * duty), 1)) < 0.2
+        await fc.record_rate(conn, 5, 30, _ist(2026, 11, 30, 3, 0))                                    # too short to count
+        assert (await fc.report(conn))["rateRuns"] == 1

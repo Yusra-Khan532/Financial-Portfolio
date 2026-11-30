@@ -44,7 +44,10 @@ async def public_status(request: Request):
     totals = rep.get("totals") or {}
     state = "blocked" if (last.get("run") or {}).get("key_refused") else "done" if totals and not totals.get("pending") else "running" if totals else "not started"
     return _out({"at": last.get("at"), "state": state, "calls": (last.get("run") or {}).get("calls"), "totals": totals, "tiers": rep.get("tiers"),
-                 "storedBytes": rep.get("storedBytes"), "etaHours": rep.get("etaHours"),
+                 "storedBytes": rep.get("storedBytes"), "etaHours": rep.get("etaHours"), "etaPlannedHours": rep.get("etaPlannedHours"),
+                 "observedPerHour": rep.get("observedPerHour"),
+                 "lastRun": {"seconds": last.get("seconds"), **{k: (last.get("run") or {}).get(k) for k in ("calls", "throttled", "pauses", "throttledRun", "failed", "split")}},
+                 "failedReasons": rep.get("failedReasons"),
                  "recheck": {k: rc.get(k) for k in ("at", "picked", "same", "changed", "unanswered")},
                  "export": {"created_at": ex.get("created_at"), "countsMatch": ex.get("countsMatch"),
                             "lines": sum(int(f.get("lines") or 0) for f in (ex.get("files") or {}).values())}})
