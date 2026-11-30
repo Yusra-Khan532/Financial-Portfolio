@@ -40,6 +40,11 @@ FinEdge stops on **20 Dec 2026**. FinLit switches to the FinLit Data Platform (`
    - leave `FINEDGE_API_KEY` in place: the safety net needs it to see the refusal;
    - set `FINEDGE_ROUTE=platform` for site-api once the platform has been live for a day.
 
+## The FinEdge capture during the switch
+- The capture (`finedge-capture`) copies FinEdge's own answers only, from FinEdge's own host. If `FINEDGE_BASE_URL` points anywhere else, it captures nothing and the reason shows on `/api/jobs/finedge-capture` (`lastRun.skippedHost`).
+- A dataset switched to FinLit Data is no longer captured; the reason and the count of requests left show in `lastRun.skipped`. They are captured again if the dataset goes back to FinEdge.
+- Every exported record has `source_host` and `fetched_at`.
+
 ## Undo
 - **One dataset:** its own button back to FinEdge, or "Undo" on its row in the switch log.
 - **The main switch:** "Undo" on any row of that switch puts every dataset it moved back.

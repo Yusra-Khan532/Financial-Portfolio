@@ -69,6 +69,8 @@ MAX_INFLIGHT = 4                            # FinEdge answers in ~1.8 s, so 2 st
 DAY_MINUTES, NIGHT_MINUTES, NIGHT_HOURS = 25.0, 50.0, (0, 7)   # a run starting 00:00-07:00 IST may work 50 minutes
 THROTTLE_REQUEUE = timedelta(minutes=15)
 THROTTLE_BURST, THROTTLE_WINDOW_S, THROTTLE_PAUSE_S = 5, 300, 600
+FINEDGE_HOSTS = ("data.finedgeapi.com",)     # Part 13 safety rule: the capture copies FinEdge's own answers, from FinEdge's own host only
+_SOURCE = {"host": None}                     # the host this run captures from (stored with every answer, exported with every record)
 YIELD_TO_JOBS = ("prism",)                   # owner, 30 Nov 2026: the site's own FinEdge jobs go first; the capture runs in the gaps (same key, same limit)
 BUSY_CHECK_S = 30.0                          # how often a running capture asks whether one of them has started
 BACKOFF_MAX_S = 8.0                          # each throttle in the last 5 minutes doubles the gap after the first (1, 2, 4, 8 s): slower than 1 a second
@@ -505,10 +507,10 @@ async def store_answer(conn, row: Dict[str, Any], status: int, body: bytes, via:
         rows, first, last = summarise(payload)
     prev = await conn.fetchval("SELECT sha256 FROM finedge_raw WHERE req_key = $1 ORDER BY fetched_at DESC LIMIT 1", row["req_key"])
     await conn.execute(
-        "INSERT INTO finedge_raw (req_key, endpoint, path, params, symbol, basis, http_status, bytes, sha256, body_gz, rows, first_period, last_period, via) "
-        "VALUES ($1, $2, $3, $4::jsonb, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) ON CONFLICT (req_key, sha256) DO NOTHING",
+        "INSERT INTO finedge_raw (req_key, endpoint, path, params, symbol, basis, http_status, bytes, sha256, body_gz, rows, first_period, last_period, via, "
+        "source_host) VALUES ($1, $2, $3, $4::jsonb, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15) ON CONFLICT (req_key, sha256) DO NOTHING",
         row["req_key"], row["endpoint"], row["path"], json.dumps(row["params"]), row.get("symbol"), row.get("basis"), status, len(body), sha,
-        gzip.compress(body, 6), rows, first, last, via)
+        gzip.compress(body, 6), rows, first, last, via, _SOURCE["host"])
     return {"sha": sha, "prev": prev, "rows": rows, "first": first, "last": last}
 
 
@@ -597,12 +599,15 @@ async def give_up_killed(conn) -> int:
         "AND next_try_at <= now() RETURNING 1) SELECT count(*) FROM f", f"the run stopped during this request {MAX_ATTEMPTS} times", MAX_ATTEMPTS) or 0)
 
 
-async def _claim(conn) -> Optional[Dict[str, Any]]:
+async def _claim(conn, skip: Optional[List[str]] = None) -> Optional[Dict[str, Any]]:
+    """The next request due. `skip`: path prefixes of datasets in platform mode, never claimed (they stay pending, with the reason in the run's
+    summary, and are captured again if the dataset goes back to FinEdge)."""
     r = await conn.fetchrow(
         "UPDATE finedge_plan SET next_try_at = now() + $1::interval, attempts = attempts + 1 WHERE req_key = ("
-        "SELECT req_key FROM finedge_plan WHERE state = 'pending' AND next_try_at <= now() ORDER BY tier, rank, req_key FOR UPDATE SKIP LOCKED LIMIT 1) "
+        "SELECT req_key FROM finedge_plan WHERE state = 'pending' AND next_try_at <= now() AND NOT (path LIKE ANY($2::text[])) "
+        "ORDER BY tier, rank, req_key FOR UPDATE SKIP LOCKED LIMIT 1) "
         "RETURNING req_key, tier, rank, endpoint, path, params, symbol, basis, volatile, meta, attempts, recheck",
-        LEASE)
+        LEASE, list(skip or []))
     if not r:
         return None
     d = dict(r)
@@ -849,10 +854,10 @@ async def _fetch(client, row: Dict[str, Any]) -> Tuple[Dict[str, Any], Optional[
 
 
 async def _work(store, client, today: date, stats: Dict[str, Any], deadline: float, clock, sleep, interval: Optional[float], disk, inflight: int,
-                now_ist, busy=None) -> str:
+                now_ist, busy=None, skip: Optional[List[str]] = None) -> str:
     tasks: set = set()
     try:
-        return await _work_loop(store, client, today, stats, deadline, clock, sleep, interval, disk, inflight, now_ist, tasks, busy)
+        return await _work_loop(store, client, today, stats, deadline, clock, sleep, interval, disk, inflight, now_ist, tasks, busy, skip)
     finally:                           # never leave a request running after the run ends (an unexpected error, a cancel): cancel and wait for it
         for t in tasks:
             t.cancel()
@@ -861,7 +866,7 @@ async def _work(store, client, today: date, stats: Dict[str, Any], deadline: flo
 
 
 async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline: float, clock, sleep, interval: Optional[float], disk, inflight: int,
-                     now_ist, tasks: set, busy=None) -> str:
+                     now_ist, tasks: set, busy=None, skip: Optional[List[str]] = None) -> str:
     """The queue, paced: a new request starts no sooner than pace() after the previous start (asked before every start, so a run crossing 09:00 or
     16:00 IST switches), with at most overlap() requests in flight (1 in market hours, 2 once throttled, else `inflight`). Answers are stored one
     at a time as they come. A single 429/503 caps the pace at 1 a second for the rest of the run, and each throttle in the last 5 minutes backs it off
@@ -895,7 +900,7 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
         if starting and not drained and len(tasks) < limit and now >= next_start:
             await client._yield_to_visitor()           # a visitor waiting goes first; the pace counts from when this request really goes out
             async with store.pool.acquire() as conn:
-                row = await _claim(conn)
+                row = await _claim(conn, skip)
             if row is None:
                 if tasks:
                     drained = True
@@ -971,6 +976,8 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
     install_redaction(client.settings.finedge_api_key or "")
     from .finedge import PACE_MAX_BOUNDED
     client.pace_max = min(getattr(client, "pace_max", PACE_MAX_BOUNDED), PACE_MAX_BOUNDED)   # a time-boxed run: a throttle never holds a request past 2 s here
+    client.routed = False                       # Part 13: FinEdge itself, never the data source modes
+    host = finedge_host(client)
     now_ist = now_ist or (lambda: datetime.now(IST))
     started, deadline = clock(), clock() + max_minutes * 60
     started_ist = now_ist()
@@ -978,6 +985,15 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
     stats = {"calls": 0, "ok": 0, "empty": 0, "failed": 0, "split": 0, "derived": 0, "throttled": 0, "retry_later": 0, "recheck_same": 0,
              "recheck_changed": 0, "recheck_unanswered": 0, "pauses": 0}
     stop, plan_info, recheck = "queue empty", None, None
+    if host not in FINEDGE_HOSTS and getattr(client.settings, "finedge_mode", "live") == "live":
+        # Part 13 safety rule: FINEDGE_BASE_URL points somewhere else (the platform, a proxy): nothing is captured, and the reason is recorded
+        stats["skippedHost"] = host
+        stop = f"FINEDGE_BASE_URL points to {host or 'no host'}, not FinEdge's own host ({', '.join(FINEDGE_HOSTS)}): nothing captured"
+        async with store.pool.acquire() as conn:
+            prev = await get_meta(conn, META_LAST) or {}
+            await set_meta(conn, META_LAST, {**prev, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stop": stop, "seconds": 0, "run": stats})
+        return {"status": "skipped", "stop": stop, "run": stats}
+    _SOURCE["host"] = host if host in FINEDGE_HOSTS else (host or "fixtures")
     async with store.pool.acquire() as lock_conn:
         if not await lock_conn.fetchval("SELECT pg_try_advisory_lock(hashtext('finedge-capture'))"):
             return {"status": "busy", "stop": "another capture run holds the lock", "run": stats}
@@ -995,9 +1011,14 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                     stats["yielded"] = other
                     raise Yielded(yield_reason(other))
                 async with store.pool.acquire() as conn:
+                    skips = await platform_skips(conn)
+                    if skips:
+                        pending = {ds: int(await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'pending' AND path LIKE ANY($1::text[])", ps))
+                                   for ds, ps in skips.items()}
+                        stats["skipped"] = {ds: {"pending": n, "why": SKIP_REASON} for ds, n in pending.items()}
                     last_plan = await get_meta(conn, META_PLAN)
                 at = datetime.fromisoformat(last_plan["at"]) if last_plan and last_plan.get("at") else None
-                if at is None or datetime.now(timezone.utc) - at >= PLAN_EVERY:
+                if (at is None or datetime.now(timezone.utc) - at >= PLAN_EVERY) and "symbols" not in skips:   # the plan's company list is FinEdge's symbols
                     stats["calls"] += 1
                     try:
                         plan_info = await build_plan(store, client, today)
@@ -1012,7 +1033,8 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                     stats["retired"] = await apply_plan_changes(conn, today)
                 async with store.pool.acquire() as conn:
                     recheck = await start_recheck(conn, datetime.now(timezone.utc))
-                stop = await _work(store, client, today, stats, deadline, clock, sleep, interval, disk, inflight or MAX_INFLIGHT, now_ist, busy)
+                stop = await _work(store, client, today, stats, deadline, clock, sleep, interval, disk, inflight or MAX_INFLIGHT, now_ist, busy,
+                                   _skip_prefixes(skips))
             except Yielded as exc:
                 stop = str(exc)
             except PlanUnavailable as exc:
@@ -1072,8 +1094,8 @@ def _line(r) -> str:
     an answer that is not UTF-8 is given as base64 in body_b64 instead)."""
     raw = gzip.decompress(r["body_gz"])
     params = json.loads(r["params"]) if isinstance(r["params"], str) else r["params"]
-    out = {"source": "finedge", "req_key": r["req_key"], "endpoint": r["endpoint"], "path": r["path"], "params": params, "symbol": r["symbol"],
-           "basis": r["basis"], "fetched_at": r["fetched_at"].isoformat(), "http_status": r["http_status"], "bytes": r["bytes"], "sha256": r["sha256"],
+    out = {"source": "finedge", "source_host": r["source_host"], "req_key": r["req_key"], "endpoint": r["endpoint"], "path": r["path"], "params": params,
+           "symbol": r["symbol"], "basis": r["basis"], "fetched_at": r["fetched_at"].isoformat(), "http_status": r["http_status"], "bytes": r["bytes"], "sha256": r["sha256"],
            "rows": r["rows"], "first_period": r["first_period"], "last_period": r["last_period"], "via": r["via"]}
     try:
         out["body_text"] = raw.decode("utf-8")
@@ -1084,7 +1106,7 @@ def _line(r) -> str:
 
 
 SELECT_TIER = ("SELECT r.id, r.req_key, r.endpoint, r.path, r.params, r.symbol, r.basis, r.fetched_at, r.http_status, r.bytes, r.sha256, r.body_gz, "
-               "r.rows, r.first_period, r.last_period, r.via FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key "
+               "r.rows, r.first_period, r.last_period, r.via, r.source_host FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key "
                "WHERE p.tier = $1 AND r.id > $2 AND r.id <= $3 ORDER BY r.id LIMIT 100")
 
 
@@ -1188,6 +1210,35 @@ def yield_reason(job: str) -> str:
     return f"{job} is running and gets FinEdge first (the site's scores); the next run carries on when it ends"
 
 
+def finedge_host(client) -> Optional[str]:
+    """The host this client really asks (its base URL); the capture runs only when it is FinEdge's own."""
+    try:
+        return (client._client.base_url.host or "").lower() or None
+    except Exception:
+        return None
+
+
+async def platform_skips(conn) -> Dict[str, Any]:
+    """Datasets in 'platform' mode (Console > Data source): FinLit serves the platform for them, so FinEdge's answers are not captured for them.
+    {dataset: [path prefixes]}. Empty before migration 161 or when nothing is on the platform."""
+    from .dataplatform import ROUTES
+    try:
+        rows = await conn.fetch("SELECT dataset FROM data_source_mode WHERE mode = 'platform'")
+    except Exception:   # the table is not there yet
+        return {}
+    out: Dict[str, Any] = {}
+    for r in rows:
+        out[r["dataset"]] = [p + "%" for p, d in ROUTES if d == r["dataset"]]
+    return out
+
+
+def _skip_prefixes(skips: Dict[str, Any]) -> List[str]:
+    return [p for ps in skips.values() for p in ps]
+
+
+SKIP_REASON = "in platform mode (Console > Data source): FinLit serves the FinLit Data platform for it, so FinEdge's answers are not captured"
+
+
 async def has_work(store) -> bool:
     """The capture job's probe: a request is waiting (now or within 5 minutes), the plan was never built or is a week old, or the re-check is due.
     Quiet for KEY_QUIET after FinEdge refused the key (one try then, not one every few minutes)."""
@@ -1201,7 +1252,9 @@ async def has_work(store) -> bool:
             return False
         if await conn.fetchval("SELECT 1 FROM data_source_state WHERE key = 'finedge' AND body ? 'refused'"):   # Part 13: FinEdge refused the key
             return False
-        if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_plan WHERE state = 'pending' AND next_try_at <= now() + interval '5 minutes')"):
+        skip = _skip_prefixes(await platform_skips(conn))
+        if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_plan WHERE state = 'pending' AND next_try_at <= now() + interval '5 minutes' "
+                               "AND NOT (path LIKE ANY($1::text[])))", skip):
             return True
         plan = await get_meta(conn, META_PLAN)
         if not plan or now - datetime.fromisoformat(plan["at"]) >= PLAN_EVERY:
