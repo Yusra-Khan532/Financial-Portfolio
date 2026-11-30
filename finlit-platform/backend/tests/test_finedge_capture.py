@@ -359,7 +359,7 @@ def test_the_time_left_follows_the_new_pace():
     assert abs(fc.calls_per_hour() - per_week / 168) < 1e-6 and 5000 < fc.calls_per_hour() < 5400
 
 
-async def _paced_run(store, first_status, n_first=1):  # noqa: F811
+async def _paced_run(store, first_status, n_first=1, minutes=0.1):  # noqa: F811
     """A run off market hours (Sunday 20:00 IST) whose first `n_first` answers are `first_status`; returns the request start times and the summary."""
     await _reset(store)
     starts, seen = [], {"n": 0}
@@ -372,7 +372,7 @@ async def _paced_run(store, first_status, n_first=1):  # noqa: F811
         return httpx.Response(first_status, json={"message": "slow down"}) if seen["n"] <= n_first else None
     handler, _ = _symbols_and_fixtures(extra)
     async with _client(handler) as client:
-        res = await fc.run(store, client, max_minutes=0.1, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0))
+        res = await fc.run(store, client, max_minutes=minutes, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0))
     return starts, res
 
 
@@ -390,6 +390,23 @@ async def test_a_single_throttle_drops_the_run_to_one_call_a_second(store, statu
     starts, res = await _paced_run(store, 200, n_first=0)                    # no throttle: 2 a second
     gaps = _gaps(starts)
     assert res["run"]["throttled"] == 0 and gaps and min(gaps) >= 0.45 and sum(gaps) / len(gaps) < 0.8
+
+
+def test_throttles_in_a_row_back_off_to_eight_seconds_and_one_at_a_time():
+    sun = _ist(2026, 11, 29, 20, 0)
+    assert [fc.pace(sun, True, n) for n in range(6)] == [1.0, 1.0, 2.0, 4.0, 8.0, 8.0]      # never past 8 s
+    assert fc.pace(_ist(2026, 11, 30, 10, 0), True, 1) == 2.0                                 # market hours: never faster than 1 every 2 s
+    assert fc.pace(sun) == 0.5 and fc.pace(sun, True) == 1.0                                  # the owner's pace when nothing is recent
+    assert fc.overlap(sun, True, 4, 1) == 2 and fc.overlap(sun, True, 4, 2) == 1
+
+
+@pytest.mark.integration
+async def test_throttles_in_a_row_widen_the_gap_each_time(store):  # noqa: F811
+    starts, res = await _paced_run(store, 429, n_first=3, minutes=0.25)
+    gaps = _gaps(starts)
+    assert res["run"]["throttled"] == 3 and len(gaps) >= 3
+    assert gaps[0] >= 0.95 and gaps[1] >= 1.95 and gaps[2] >= 3.9                           # 1, 2, then 4 seconds
+    assert all(g >= 3.9 for g in gaps[3:])                                                    # it stays slow while the throttles are recent
 
 
 @pytest.mark.integration
