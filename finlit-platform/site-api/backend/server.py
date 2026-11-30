@@ -139,7 +139,7 @@ FINEDGE_BASE_URL = os.environ.get("FINEDGE_BASE_URL", "https://data.finedgeapi.c
 DATA_PLATFORM_BASE_URL = os.environ.get("DATA_PLATFORM_BASE_URL", "https://data.finlitventures.com/compat/finedge/v1").strip().rstrip("/")
 PLATFORM_FALLBACK_PATHS = 3          # different endpoints (company-profile, ratios, peers ...), not three companies of one endpoint
 PLATFORM_FALLBACK_HOLD_S = 3600      # then FinEdge is tried again (a refusal that was not the key ends by itself)
-_finedge_refusals = {"paths": {}, "platform": False, "since": 0.0}
+_finedge_refusals = {"paths": {}, "platform": False, "since": 0.0, "recheck": False}
 _finedge_refusals_lock = threading.Lock()
 MARKET_TICKER_INDEX_INSTRUMENTS = [
     {"name": "NIFTY 50", "symbol": "NIFTY 50", "instrument_key": "NSE_INDEX|Nifty 50", "category": "Index", "currency": "INR"},
@@ -1797,7 +1797,7 @@ def _use_platform() -> bool:
         return True
     with _finedge_refusals_lock:
         if _finedge_refusals["platform"] and time() - _finedge_refusals["since"] > PLATFORM_FALLBACK_HOLD_S:
-            _finedge_refusals.update(platform=False, paths={})          # an hour on: ask FinEdge again
+            _finedge_refusals.update(platform=False, recheck=True)      # an hour on: ask FinEdge again; one more refusal goes straight back
         return _finedge_refusals["platform"]
 
 
@@ -1811,9 +1811,16 @@ def _note_finedge_refusal(path: str) -> bool:
         seen[endpoint] = now
         for k in [k for k, t in list(seen.items()) if now - t > 600]:
             del seen[k]
-        if len(seen) >= PLATFORM_FALLBACK_PATHS and _platform_key() and not _finedge_refusals["platform"]:
+        if (len(seen) >= PLATFORM_FALLBACK_PATHS or _finedge_refusals["recheck"]) and _platform_key() and not _finedge_refusals["platform"]:
             _finedge_refusals.update(platform=True, since=now)
         return _finedge_refusals["platform"]
+
+
+def _note_finedge_answer() -> None:
+    """FinEdge answered: whatever was counted against the key is forgotten."""
+    if _finedge_refusals["paths"] or _finedge_refusals["recheck"]:
+        with _finedge_refusals_lock:
+            _finedge_refusals.update(paths={}, recheck=False)
 
 
 def _platform_get(path: str, params: Optional[Dict[str, Any]] = None):
@@ -1841,6 +1848,8 @@ def _finedge_get_once(path: str, params: Optional[Dict[str, Any]] = None):
         )
         if response.status_code in {401, 403} and _note_finedge_refusal(path):
             response = _platform_get(path, params)
+        elif response.status_code < 400:
+            _note_finedge_answer()
     try:
         payload = response.json()
     except ValueError as exc:

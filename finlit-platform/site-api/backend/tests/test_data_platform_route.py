@@ -38,7 +38,7 @@ def calls(monkeypatch):
     monkeypatch.setattr(server.requests, "get", fake_get)
     monkeypatch.setenv("FINEDGE_API_KEY", FKEY)
     monkeypatch.delenv("FINEDGE_ROUTE", raising=False)
-    monkeypatch.setattr(server, "_finedge_refusals", {"paths": {}, "platform": False, "since": 0.0})
+    monkeypatch.setattr(server, "_finedge_refusals", {"paths": {}, "platform": False, "since": 0.0, "recheck": False})
     seen.answer = seen_answer
     return seen
 
@@ -89,7 +89,10 @@ def test_one_refused_endpoint_is_not_a_refused_key_but_three_are(calls, monkeypa
     assert calls[-1]["url"].endswith("/compat/finedge/v1/peers/TCS") and "token" not in calls[-1]["params"]
     server._finedge_get_once("/dividend/TCS")
     assert calls[-1]["url"].startswith(server.DATA_PLATFORM_BASE_URL)                          # from then on, straight to the platform
-    server._finedge_refusals["since"] -= server.PLATFORM_FALLBACK_HOLD_S + 1                  # an hour later FinEdge is tried again
-    with pytest.raises(server.HTTPException):
-        server._finedge_get_once("/dividend/TCS")
-    assert calls[-1]["url"].startswith(server.FINEDGE_BASE_URL)
+    server._finedge_refusals["since"] -= server.PLATFORM_FALLBACK_HOLD_S + 1                  # an hour later FinEdge is tried again ...
+    assert server._finedge_get_once("/dividend/TCS") == {"data": [{"source": "platform"}]}   # ... still refused: straight back, no error
+    assert [c["url"].split("/v1")[0] for c in calls[-2:]] == [server.FINEDGE_BASE_URL.split("/v1")[0], server.DATA_PLATFORM_BASE_URL.split("/v1")[0]]
+    server._finedge_refusals["since"] -= server.PLATFORM_FALLBACK_HOLD_S + 1
+    calls.answer["finedge"] = (200, {"data": [{"source": "finedge"}]})                      # FinEdge answers again: back to FinEdge for good
+    assert server._finedge_get_once("/dividend/TCS") == {"data": [{"source": "finedge"}]}
+    assert server._finedge_refusals == {**server._finedge_refusals, "platform": False, "recheck": False, "paths": {}}

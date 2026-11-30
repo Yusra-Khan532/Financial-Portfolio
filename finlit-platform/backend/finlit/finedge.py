@@ -210,6 +210,7 @@ class FinEdgeClient:
         _dp.remember_keys(self.settings)
         self._shadow = None
         self._platform = None
+        self._platform_sem: Optional[asyncio.Semaphore] = None
         self._client = httpx.AsyncClient(
             base_url=self.settings.finedge_base_url,
             transport=transport,
@@ -331,9 +332,18 @@ class FinEdgeClient:
         if dp.platform_configured(self.settings):
             if self._platform is None:
                 self._platform = dp.platform_client(self.settings)
+            if self._platform_sem is None:
                 self._platform_sem = asyncio.Semaphore(dp.PLATFORM_CONCURRENCY)
-            async with self._platform_sem:
-                status, payload = await dp.ask_platform(self._platform, path, params)
+            payload = None
+            try:   # at most PLATFORM_WAIT_S for a free slot: a long queue goes to the stored copy instead of keeping a visitor waiting
+                await asyncio.wait_for(self._platform_sem.acquire(), dp.PLATFORM_WAIT_S)
+            except asyncio.TimeoutError:
+                status = None
+            else:
+                try:
+                    status, payload = await dp.ask_platform(self._platform, path, params)
+                finally:
+                    self._platform_sem.release()
             if status is not None and 200 <= status < 300 and payload is not None and dp.usable(payload):
                 return payload
         got = await dp.frozen(path, params) if stored else None

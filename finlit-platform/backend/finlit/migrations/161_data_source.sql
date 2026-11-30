@@ -61,8 +61,8 @@ CREATE TABLE IF NOT EXISTS data_source_diff (
 );
 CREATE INDEX IF NOT EXISTS data_source_diff_night ON data_source_diff (night DESC, dataset);
 
--- the stored copy ('frozen'): windowed requests are found by path, then the window; the nightly comparison finds a dataset by path prefix
--- (text_pattern_ops serves LIKE 'prefix%'). finedge_raw has a few hundred thousand narrow rows (the answers are stored out of line): seconds.
+-- the stored copy ('frozen'): a windowed request is found by its path (equality), then the window. finedge_raw has a few hundred thousand
+-- narrow rows (the answers are stored out of line), so the index builds in seconds and the nightly comparison's prefix scan is cheap.
 CREATE INDEX IF NOT EXISTS finedge_raw_path ON finedge_raw (path text_pattern_ops, fetched_at DESC);
 
 DO $$

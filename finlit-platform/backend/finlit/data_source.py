@@ -53,17 +53,8 @@ def _publish_body(state: Dict[str, Any]) -> Dict[str, Any]:
 
 
 async def publish(conn, redis) -> Dict[str, Any]:
-    """Postgres is the truth; Redis carries it to every process (each reads it once a minute). A refusal some process has put in Redis but not
-    yet in Postgres is kept (written to Postgres first), so a switch made in that minute never erases it."""
-    try:
-        raw = await redis.get(dp.REDIS_KEY)
-        seen = (json.loads(raw) if raw else {}).get("refused")
-    except Exception:
-        seen = None
-    if seen and not await conn.fetchval("SELECT 1 FROM data_source_state WHERE key = 'finedge'"):
-        await conn.execute("INSERT INTO data_source_state (key, body) VALUES ('finedge', $1::jsonb) ON CONFLICT (key) DO NOTHING", json.dumps({"refused": seen}))
-        await conn.execute("INSERT INTO data_source_log (actor, dataset, from_mode, to_mode, via) VALUES ('safety net', '*', 'finedge', "
-                           "'platform, then stored copy', 'safety-net')")
+    """Postgres is the truth (a confirmed refusal is written there first, dataplatform.record_refused); Redis carries it to every process (each
+    reads it once a minute)."""
     state = await load(conn)
     body = _publish_body(state)
     try:
@@ -127,7 +118,7 @@ async def set_main(pool, redis, actor: str, target: str, include_not_ready: bool
     return {"changed": changed, "skippedNotReady": skipped}
 
 
-async def undo(pool, redis, actor: str, log_id: int) -> Dict[str, Any]:
+async def undo(pool, redis, actor: str, log_id: int, platform_ok: bool = True) -> Dict[str, Any]:
     """One click: the dataset goes back to the mode it had before that switch (recorded as a new switch). A main-switch row undoes that whole
     main switch (every dataset it moved), and only datasets still in the mode it set."""
     async with pool.acquire() as conn, conn.transaction():
@@ -137,6 +128,8 @@ async def undo(pool, redis, actor: str, log_id: int) -> Dict[str, Any]:
         rows = [row]
         if row["via"] == "main" and row["batch"]:
             rows = await conn.fetch("SELECT id, dataset, from_mode, to_mode FROM data_source_log WHERE batch = $1 ORDER BY id", row["batch"])
+        if not platform_ok and any(r["from_mode"] == "platform" for r in rows):
+            raise PermissionError("Set DATA_PLATFORM_API_KEY on the server first: undoing this would put a dataset on the platform.")
         changed = []
         for r in rows:
             cur = await conn.fetchval("SELECT mode FROM data_source_mode WHERE dataset = $1", r["dataset"]) or "finedge"
@@ -245,12 +238,13 @@ async def readiness(conn, nights: int = 14) -> List[Dict[str, Any]]:
     out = []
     for ds, label in dp.DATASETS:
         hist = by.get(ds, [])
-        streak, expect = 0, None
-        for h in hist:                                     # newest first: clean nights in a row, one night after another
-            if not h["done"] and h["night"] >= tonight:
-                continue                                   # tonight's comparison is still running
-            if expect is not None and h["night"] != expect:
-                break                                      # a night with no comparison ends the run
+        streak, expect = 0, tonight
+        for h in hist:                                     # newest first: clean nights in a row up to tonight (or last night), one after another
+            if h["night"] == tonight and not h["done"]:
+                expect = tonight - timedelta(days=1)       # tonight's comparison is still running
+                continue
+            if h["night"] != expect and not (streak == 0 and expect == tonight and h["night"] == tonight - timedelta(days=1)):
+                break                                      # a night with no comparison (or old nights only) ends the run
             if not _clean(h):
                 break
             streak += 1
@@ -330,7 +324,6 @@ async def run_night(store, settings, max_minutes: float = 45.0, clock=time.monot
                     status = "time"
                     break
                 async with store.pool.acquire() as conn:
-                    # one stored answer per company (its newest), then the market-wide answers (no symbol), in a stable order to continue from
                     # one stored answer per company (a different request each night: md5 of the request and the night), then the market-wide
                     # answers; live snapshots (finedge_plan.volatile: quotes, today's windows) are left out, they change by the minute
                     picks = await conn.fetch(
@@ -338,8 +331,9 @@ async def run_night(store, settings, max_minutes: float = 45.0, clock=time.monot
                         "WHERE r.http_status = 200 AND (r.rows IS NULL OR r.rows > 0) AND r.path LIKE ANY($1::text[]) "
                         "AND NOT EXISTS (SELECT 1 FROM finedge_plan p WHERE p.req_key = r.req_key AND p.volatile)) x "
                         "WHERE k > $2 ORDER BY k, md5(req_key || $3), fetched_at DESC LIMIT 100", _prefixes(ds), after, night.isoformat())
-                    batch = sorted(await conn.fetch("SELECT id, req_key, path, params, symbol, body_gz FROM finedge_raw WHERE id = ANY($1::bigint[])",
-                                                    [p["id"] for p in picks]), key=lambda r: next(p["k"] for p in picks if p["id"] == r["id"]))
+                    bodies = {r["id"]: r for r in await conn.fetch("SELECT id, req_key, path, params, symbol, body_gz FROM finedge_raw WHERE id = ANY($1::bigint[])",
+                                                                    [p["id"] for p in picks])}
+                    batch = [bodies[p["id"]] for p in picks if p["id"] in bodies]      # in the database's own order, the cursor's
                     keys = {p["id"]: p["k"] for p in picks}
                 if not batch:
                     async with store.pool.acquire() as conn:

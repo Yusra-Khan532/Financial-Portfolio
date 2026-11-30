@@ -50,7 +50,7 @@ async def _state(request: Request) -> dict:
         s["changedBy"] = r["changed_by"] if r else None
         s["changedAt"] = r["changed_at"].isoformat(timespec="seconds") if r else None
     modes = {s["mode"] for s in summary}
-    live = ("FinLit Data platform (safety net)" if st["refused"] and modes <= {"finedge", "shadow", "platform"} else
+    live = ("FinLit Data platform (safety net)" if st["refused"] and modes & {"finedge", "shadow"} and modes <= {"finedge", "shadow", "platform"} else
             "FinEdge" if modes == {"finedge"} else "FinLit Data platform" if modes == {"platform"} else "mixed")
     settings = request.app.state.settings
     from .jobs.registry import build_jobs
@@ -119,7 +119,9 @@ async def undo(body: UndoIn, request: Request, ctx=Depends(admin_ctx)):
     await limit(request, "data_source", ctx.user_id or "admin", 60, 600)
     store = request.app.state.store
     try:
-        res = await dsrc.undo(store.pool, store.redis, _actor(ctx), body.id)
+        res = await dsrc.undo(store.pool, store.redis, _actor(ctx), body.id, platform_ok=dp.platform_configured(request.app.state.settings))
+    except PermissionError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     await audit(store.pool, ctx.user_id, "data_source_undo", str(body.id), ip_of(request))

@@ -227,6 +227,8 @@ async def test_a_refused_finedge_key_falls_through_to_the_platform_then_the_stor
     assert alert[0] == "finedge:fallback" and "Visitors see no error page" in alert[2]
     await dsrc.clear_refused(clean.pool, clean.redis, "owner@example.com")
     assert (await dsrc.sync(clean.pool, clean.redis))["refused"] is None
+    await clean.redis.set(dp.REDIS_KEY, json.dumps({"modes": {}, "refused": {"status": 403}}))     # a stale copy in Redis never brings it back
+    assert (await dsrc.sync(clean.pool, clean.redis))["refused"] is None
 
 
 @pytest.mark.integration
@@ -292,7 +294,10 @@ async def test_switches_are_logged_and_undone_and_the_main_switch_respects_readi
                            "($3, 'peers', 10, 10, true), ($4, 'peers', 10, 10, true)", dsrc.night_of(), dsrc.night_of() - timedelta(days=1),
                            dsrc.night_of() - timedelta(days=2), dsrc.night_of() - timedelta(days=3))
         ready = {x["dataset"]: x for x in await dsrc.readiness(conn)}
-    assert ready["segments"]["cleanNights"] == 2 and ready["peers"]["cleanNights"] == 1
+        await conn.execute("INSERT INTO data_source_night (night, dataset, compared, matched, done) SELECT $1::date - g, 'ratios', 100, 100, true "
+                           "FROM generate_series(5, 9) g", dsrc.night_of())          # five clean nights, but a week ago: not ready now
+        ready = {x["dataset"]: x for x in await dsrc.readiness(conn)}
+    assert ready["segments"]["cleanNights"] == 2 and ready["peers"]["cleanNights"] == 1 and ready["ratios"]["cleanNights"] == 0
     res = await dsrc.set_main(p, r, "a@x", "platform")
     assert res["changed"] == ["profile"] and "dividends" in res["skippedNotReady"]
     assert dp.route("/company-profile/TCS", _settings())[0] == "platform" and dp.route("/dividend/TCS", _settings())[0] == "finedge"
@@ -364,6 +369,10 @@ async def test_the_console_page_is_for_administrators_only_and_switches_compares
     assert (await admin.post("/api/admin/data-source/main", json={"target": "finedge"}, headers={"X-CSRF-Token": ""})).status_code == 403
     r = (await admin.post("/api/admin/data-source/undo", json={"id": r["log"][0]["id"]})).json()
     assert r["changed"] == ["dividends"] and r["live"] == "FinEdge"
+    await dsrc.set_mode(store.pool, store.redis, "x@x", "quote", "platform")
+    await dsrc.set_mode(store.pool, store.redis, "x@x", "quote", "finedge")
+    back = (await admin.get("/api/admin/data-source")).json()["log"][0]
+    assert (await admin.post("/api/admin/data-source/undo", json={"id": back["id"]})).status_code == 422       # undo never puts it on the platform without the key
     # compare: FinEdge (the recorded fixtures) and the platform side by side, then as CSV
     pf = Provider(default=(200, {"data": {"name": "Reliance Industries", "market_cap": 1}}))
     dp.PLATFORM_INNER["transport"] = pf.transport

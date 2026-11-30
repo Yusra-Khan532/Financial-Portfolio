@@ -86,6 +86,7 @@ REDIS_KEY = "dataplatform:modes"
 CONFIRM_LOCK = "dataplatform:confirm"
 PLATFORM_TIMEOUT = httpx.Timeout(6.0, connect=2.0, pool=20.0)   # a visitor never waits long for the platform's answer
 PLATFORM_CONCURRENCY = 4      # platform requests in flight per client (its own limit, never FinEdge's)
+PLATFORM_WAIT_S = 3.0         # the longest wait for one of those slots
 CONFIRM_EVERY_S = 60.0        # a process checks a FinEdge 401/403 at most once a minute
 FROZEN_TIMEOUT_MS = 2000
 SHADOW_SAMPLE = 0.05           # share of a shadow dataset's live requests also asked of the platform
@@ -297,10 +298,9 @@ async def record_refused(refused: Dict[str, Any]) -> None:
     if pool is None:
         return
     try:
-        async with pool.acquire() as conn:
-            if not await conn.fetchval("SELECT 1 FROM data_source_state WHERE key = 'finedge'"):
-                await conn.execute("INSERT INTO data_source_state (key, body) VALUES ('finedge', $1::jsonb) ON CONFLICT (key) DO NOTHING",
-                                   json.dumps({"refused": refused}))
+        async with pool.acquire() as conn, conn.transaction():
+            if await conn.fetchval("INSERT INTO data_source_state (key, body) VALUES ('finedge', $1::jsonb) ON CONFLICT (key) DO NOTHING RETURNING 1",
+                                   json.dumps({"refused": refused})):
                 await conn.execute("INSERT INTO data_source_log (actor, dataset, from_mode, to_mode, via) VALUES ('safety net', '*', 'finedge', "
                                    "'platform, then stored copy', 'safety-net')")
     except Exception as exc:   # the supervisor copies it from Redis within a minute
@@ -315,7 +315,6 @@ async def confirm_refused(client: Any, path: str, status: int) -> bool:
     now = time.monotonic()
     if now - _SNAP.get("checked_at", float("-inf")) < CONFIRM_EVERY_S:
         return False                                       # this process checked a minute ago: the error goes to the caller as before
-    _SNAP["checked_at"] = now
     settings = client.settings
     try:
         import redis.asyncio as aioredis
@@ -324,9 +323,13 @@ async def confirm_refused(client: Any, path: str, status: int) -> bool:
         return False
     try:
         if not await r.set(CONFIRM_LOCK, "1", nx=True, ex=120):
-            raw = await r.get(REDIS_KEY)
+            raw = await r.get(REDIS_KEY)                   # another process is checking (or has): use its answer, ask again next time
             body = json.loads(raw) if raw else {}
-            return bool(body.get("refused"))
+            if body.get("refused"):
+                apply_snapshot(body)
+                return True
+            return False
+        _SNAP["checked_at"] = now
         probe = "/company-profile/TCS" if not path.startswith("/company-profile/TCS") else "/company-profile/INFY"
         try:
             resp = await client._client.get(probe, params={"token": settings.finedge_api_key}, timeout=4)
