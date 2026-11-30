@@ -1199,6 +1199,8 @@ async def has_work(store) -> bool:
             return False
         if await other_job_running(conn):              # prism first: the capture is not started while it runs, and starts again once it ends
             return False
+        if await conn.fetchval("SELECT 1 FROM data_source_state WHERE key = 'finedge' AND body ? 'refused'"):   # Part 13: FinEdge refused the key
+            return False
         if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_plan WHERE state = 'pending' AND next_try_at <= now() + interval '5 minutes')"):
             return True
         plan = await get_meta(conn, META_PLAN)

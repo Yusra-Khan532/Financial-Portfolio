@@ -54,7 +54,11 @@ def site_api_url_default(env=None) -> str:
 @dataclass(frozen=True)
 class Settings:
     finedge_base_url: str = field(default_factory=lambda: os.getenv("FINEDGE_BASE_URL", "https://data.finedgeapi.com/api/v1"))
-    finedge_api_key: str = field(default_factory=lambda: os.getenv("FINEDGE_API_KEY", ""))
+    finedge_api_key: str = field(default_factory=lambda: os.getenv("FINEDGE_API_KEY", ""), repr=False)
+    # Part 13 (30 Nov 2026): the FinLit Data Platform's FinEdge-compatible API. The key goes only in the Authorization header (never a URL); it is
+    # set only in the server's /opt/finlit/.env.aws. Empty = the platform is never asked (every dataset stays on FinEdge or the stored copy).
+    data_platform_api_key: str = field(default_factory=lambda: os.getenv("DATA_PLATFORM_API_KEY", "").strip(), repr=False)
+    data_platform_base_url: str = field(default_factory=lambda: os.getenv("DATA_PLATFORM_BASE_URL", "https://data.finlitventures.com/compat/finedge/v1").rstrip("/"))
     # "live" calls FinEdge; "fixtures" serves the recorded payloads in tests/fixtures (offline dev + CI).
     finedge_mode: str = field(default_factory=lambda: os.getenv("FINEDGE_MODE", "live"))
     finedge_concurrency: int = field(default_factory=lambda: int(os.getenv("FINEDGE_CONCURRENCY", "8")))
@@ -172,8 +176,8 @@ class Settings:
         if not self.is_production:
             return []
         problems = []
-        if self.finedge_mode != "live" or not self.finedge_api_key:
-            problems.append("FINEDGE_MODE must be live with FINEDGE_API_KEY set")
+        if self.finedge_mode != "live" or not (self.finedge_api_key or self.data_platform_api_key):
+            problems.append("FINEDGE_MODE must be live with FINEDGE_API_KEY (or, after FinEdge, DATA_PLATFORM_API_KEY) set")
         if "finlit:finlit@" in self.database_url or "change-me" in self.database_url:
             problems.append("DATABASE_URL uses a default password")
         redis_host = self.redis_url.split("://", 1)[-1].split("/", 1)[0].rsplit("@", 1)[-1].split(":", 1)[0]

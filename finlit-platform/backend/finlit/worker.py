@@ -1160,6 +1160,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_fx.add_argument("--out", default=None, help="folder to write into (default: FINEDGE_CAPTURE_EXPORT_DIR, /data/exports/finedge_capture)")
     p_fx.add_argument("--max-minutes", type=float, default=None, help="stop after the tier being written at this many minutes; the next run carries on")
     p_fx.add_argument("--if-due", action="store_true", help="only when the capture queue is empty and there are answers newer than the last export (the job)")
+    p_sc = sub.add_parser("shadow-compare", help="Part 13: each dataset in shadow mode, every company's stored FinEdge answer asked again of the FinLit Data platform and compared (0.5%)")
+    p_sc.add_argument("--max-minutes", type=float, default=45.0, help="start no new comparison after this many minutes; the next run of the same night carries on")
     p_dl = sub.add_parser("refresh-deals", help="NSE's bulk, block and short-selling deals: today's files, then the history one month further back a run")
     p_dl.add_argument("--backfill-months", type=int, default=1, help="months of history read further back in this run (until two years are held)")
     p_dl.add_argument("--max-minutes", type=float, default=8.0, help="start no new request after this many minutes")
@@ -1379,7 +1381,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         return 0
     if args.cmd == "audit-coverage":   # needs the provider only, no database
         import random
-        async with FinEdgeClient(settings) as client:
+        async with FinEdgeClient(settings, routed=False) as client:   # it checks FinEdge itself (Part 13: never the platform)
             names = list(args.symbols) or [r["symbol"] for r in await client.stock_symbols()]
             picks = list(args.symbols) or random.Random(args.seed).sample(names, min(args.sample, len(names)))
             deadline = time.monotonic() + args.max_minutes * 60 if args.max_minutes and args.max_minutes > 0 else None
@@ -1406,6 +1408,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
     # The two never-ending loops (waiting for the Redis flag; prices into Redis) start without a migration and without any query: the first thing they
     # need from Postgres, if anything, wakes it then. Every other command is a job: it connects, works, closes, and tells the wake budget (Redis) when.
     store = await Store.connect(settings, migrate=not looping)
+    from . import dataplatform
+    dataplatform.set_pool(store.pool)        # Part 13: the stored copy (frozen) and the shadow results use this process's pool
     if not looping:
         await wake.mark_start(store.redis, args.cmd)
     beat = _start_job_heartbeat()
@@ -1932,6 +1936,14 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             else:
                 print(await jobs.refresh_indices(store))
             return 0
+        if args.cmd == "shadow-compare":   # Part 13: no FinEdge call at all (the stored answers against the platform)
+            from . import data_source
+            res = await data_source.run_night(store, settings, max_minutes=args.max_minutes)
+            from .mf import record_run
+            await record_run(store, args.cmd, {"status": "ok", "summary": f"night {res['night']}: {res['compared']} compared, {res['mismatched']} differ, "
+                                                                          f"{res['missing']} not on the platform ({res['status']})"})
+            print(json.dumps(res, default=str)[:2000])
+            return 0
         if args.cmd == "export-finedge-capture":
             from .finedge_capture import EXPORT_DIR, export as capture_export, export_due
             from .jobs.reasons import PARTIAL_EXIT
@@ -1945,7 +1957,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             if res.get("status") == "disk":
                 return PARTIAL_EXIT
             return 0 if res.get("status") != "done" or res.get("countsMatch") else 1
-        async with FinEdgeClient(settings) as client:
+        # Part 13: these check or copy FinEdge itself, so they never follow the data source modes (a platform answer must not stand in for FinEdge's)
+        async with FinEdgeClient(settings, routed=args.cmd not in ("capture-finedge", "audit-integrity", "compare-provider", "history-probe")) as client:
             if args.cmd != "drain-queue":   # every bulk job lets a visitor's report go first on the shared provider limit
                 client.yield_to = lambda: store.redis.exists(store.READER_FLAG)
             if args.cmd == "capture-finedge":

@@ -1,0 +1,50 @@
+# FinEdge → FinLit Data Platform: the cut-over (Part 13)
+
+FinEdge stops on **20 Dec 2026**. FinLit switches to the FinLit Data Platform (`data.finlitventures.com/compat/finedge/v1`) around **13–14 Dec**, after the shadow checks. Every dataset starts on **FinEdge** (no change for visitors).
+
+## Where it is
+- **Console > Data source** (admins with the authenticator sign-in): the main switch, each dataset's switch, the ready-to-switch summary, the compare view (CSV) and the switch log with undo.
+- **Code:**
+  - `backend/finlit/dataplatform.py` routes each request by its dataset's mode;
+  - `backend/finlit/data_source.py` holds the tables, the nightly comparison and the compare view;
+  - `backend/finlit/data_source_api.py` is the admin API;
+  - migration 161;
+  - site-api: `FINEDGE_BASE_URL`, `FINEDGE_ROUTE` and `DATA_PLATFORM_API_KEY` in `server.py`.
+- **Key:** `DATA_PLATFORM_API_KEY`, only in `/opt/finlit/.env.aws`. It is sent only in the `Authorization: Bearer` header, and FinEdge's key never goes to the platform.
+
+## Modes (per dataset)
+| Mode | What visitors get |
+|---|---|
+| FinEdge | FinEdge, exactly as before |
+| Shadow | FinEdge. A 5% sample is also asked of the platform in the background and compared, and every night the stored FinEdge answers are compared for every company. |
+| FinLit Data | The platform. Where it has nothing: FinLit's stored copy. |
+| Frozen | FinLit's stored copy (the raw FinEdge capture). Where there is none: the platform. |
+
+**Safety net:** if FinEdge refuses the key on two different requests, every dataset still on FinEdge or Shadow uses the platform, then the stored copy, within a minute in every process.
+- One admin alert goes out (`finedge:fallback`), and no error page is shown.
+- "FinEdge answers again" in the Console, or a successful canary, steps back.
+- site-api moves to the platform by itself after 3 different refused requests, or at once with `FINEDGE_ROUTE=platform`.
+
+## Order of the cut-over
+1. **Now (any day):**
+   - put `DATA_PLATFORM_API_KEY` in `/opt/finlit/.env.aws` and restart the app;
+   - switch **Dividends** to Shadow (small, company-level) for one night;
+   - next morning, check "Ready to switch" and the compare view for 2–3 companies.
+2. **By 8 Dec:** every dataset in Shadow, so 4 clean nights are possible by 12–13 Dec.
+3. **13 Dec, first group** (slow-changing, easy to check): profile, peers, shareholding, dividends, corporate actions, segments, symbols, calendars. Use each dataset's switch → FinLit Data.
+4. **13–14 Dec, second group:** statements, ratios, metrics, price ratios, announcements, transcripts, indices, commodities.
+5. **14 Dec, last:** prices and quote (the most visible).
+   - After a day of checks, press the **FinLit Data platform** main switch. It moves every dataset that is ready; tick "include not-ready datasets" only on purpose.
+6. **Before 20 Dec:**
+   - copy the FinEdge export (`/data/exports/finedge_capture`) off the server;
+   - leave `FINEDGE_API_KEY` in place: the safety net needs it to see the refusal;
+   - set `FINEDGE_ROUTE=platform` for site-api once the platform has been live for a day.
+
+## Undo
+- **One dataset:** its own button back to FinEdge, or "Undo" on its row in the switch log.
+- **The main switch:** "Undo" on any row of that switch puts every dataset it moved back.
+- **Everything:** the **FinEdge data** main switch (before 20 Dec only, while FinEdge still answers).
+- Every switch takes effect within a minute in every process, with no deploy.
+
+## Jobs the platform will replace later (marked only, not stopped)
+`candles`, `eod-candles`, `deals`, `flows`, `macro`, `mf`, `facts` and `ipo-prices`: price files, deals, flows, macro, AMFI and IPO (`dataplatform.PLATFORM_REPLACES`).

@@ -1,0 +1,20 @@
+/* Console > Data source (components/admin/DataSourceAdmin.tsx). */
+.ds .ds-main { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 1rem; }
+.ds .ds-big { padding: 0.7rem 1.2rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line, #c9d3cf); background: var(--card, #fff); color: inherit; cursor: pointer; }
+.ds .ds-big[aria-pressed="true"] { background: var(--k-blue, #2c5d8a); border-color: var(--k-blue, #2c5d8a); color: #fff; }
+.ds .ds-tick { display: inline-flex; gap: 0.4rem; align-items: center; font-size: 0.9rem; }
+.ds .ds-msg { margin-top: 0.75rem; }
+.ds .ds-alert { margin: 1rem 0; padding: 0.75rem 1rem; border-radius: 8px; background: rgba(183, 121, 31, 0.12); border: 1px solid #b7791f; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.ds .ds-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.ds .ds-table th, .ds .ds-table td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--line, #e2e8e5); text-align: left; vertical-align: top; }
+.ds .ds-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line, #c9d3cf); border-radius: 6px; overflow: hidden; }
+.ds .ds-seg button { padding: 0.3rem 0.6rem; border: 0; border-right: 1px solid var(--line, #c9d3cf); background: transparent; color: inherit; cursor: pointer; font-size: 0.85rem; }
+.ds .ds-seg button:last-child { border-right: 0; }
+.ds .ds-seg button[aria-pressed="true"] { background: var(--k-blue, #2c5d8a); color: #fff; cursor: default; }
+.ds .ds-ok { color: #2f6f55; font-weight: 600; }
+.ds .ds-cmp { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin: 0.75rem 0; }
+.ds .ds-cmp label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; }
+.ds .ds-off td { background: rgba(183, 121, 31, 0.14); }
+.ds .ds-field { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; word-break: break-all; }
+.ds .ds-diffs, .ds .ds-parts { margin: 0.5rem 0; padding-left: 1.2rem; font-size: 0.85rem; }
+@media (max-width: 640px) { .ds .ds-main { flex-direction: column; align-items: stretch; } }
