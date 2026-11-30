@@ -164,6 +164,7 @@ async def _reset(store):  # noqa: F811
     async with store.pool.acquire() as conn:
         await conn.execute("TRUNCATE finedge_plan, finedge_raw")
         await conn.execute("DELETE FROM flows_meta WHERE key LIKE 'finedge-capture:%'")
+        await conn.execute("DELETE FROM job_runs WHERE job = ANY($1::text[])", list(fc.YIELD_TO_JOBS))
 
 
 @pytest.mark.integration
@@ -316,7 +317,7 @@ async def test_status_endpoints(store):  # noqa: F811
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
         pub = (await c.get("/api/jobs/finedge-capture")).json()
         assert "totals" in pub and "storedBytes" in pub and "byEndpoint" not in json.dumps(pub) and "stop" not in pub
-        assert set(pub["lastRun"]) == {"seconds", "calls", "throttled", "pauses", "throttledRun", "failed", "split"}   # each run's throttles, public
+        assert set(pub["lastRun"]) == {"seconds", "calls", "throttled", "pauses", "throttledRun", "failed", "split", "yielded"}   # each run's throttles, public
         assert {"etaHours", "etaPlannedHours", "observedPerHour", "failedReasons"} <= set(pub)
         assert (await c.get("/api/admin/finedge-capture")).status_code in (401, 403)   # administrators only
 
@@ -662,3 +663,66 @@ async def test_the_time_left_uses_the_pace_the_runs_really_had(store):  # noqa: 
         assert (await fc.report(conn))["observedPerHour"] == rep["observedPerHour"]
         await fc.record_rate(conn, 5, 30, _ist(2026, 11, 30, 3, 0))                                    # too short to count
         assert (await fc.report(conn))["rateRuns"] == 2
+
+
+
+# ------------------------------------------------------------------------------------------------ prism first (owner, 30 Nov 2026)
+@pytest.mark.integration
+async def test_the_capture_is_not_started_while_prism_runs_and_starts_again_after(store):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await fc.insert_rows(conn, fc.company_rows("TCS", 1, TODAY)[:1])
+        await set_meta_plan(conn)
+        assert await fc.has_work(store) is True
+        rid = await conn.fetchval("INSERT INTO job_runs (job, status) VALUES ('prism', 'running') RETURNING id")
+        assert await fc.other_job_running(conn) == "prism" and await fc.has_work(store) is False      # prism running: the capture is quiet
+        await conn.execute("UPDATE job_runs SET started_at = now() - interval '4 hours' WHERE id = $1", rid)
+        assert await fc.has_work(store) is True                                # a row left by a crash never holds it for ever
+        await conn.execute("UPDATE job_runs SET status = 'ok', started_at = now() WHERE id = $1", rid)
+        assert await fc.other_job_running(conn) is None and await fc.has_work(store) is True   # prism done: the capture carries on
+
+
+async def set_meta_plan(conn):
+    from finlit.flows import set_meta
+    from datetime import timezone as _tz
+    await set_meta(conn, fc.META_PLAN, {"at": __import__("datetime").datetime.now(_tz.utc).isoformat(timespec="seconds")})
+
+
+@pytest.mark.integration
+async def test_a_run_ends_at_once_when_prism_starts_and_the_requests_in_flight_finish(store):  # noqa: F811
+    await _reset(store)
+    handler, st = _slow(delay=1.0)
+    state = {"prism": False}
+
+    async def busy():
+        return "prism" if state["prism"] else None
+
+    async def flip():
+        await asyncio.sleep(2.0)
+        state["prism"] = True
+    t0 = __import__("time").monotonic()
+    async with _client(handler) as client:
+        flipper = asyncio.ensure_future(flip())
+        orig = fc.BUSY_CHECK_S
+        fc.BUSY_CHECK_S = 0.2
+        try:
+            res = await fc.run(store, client, max_minutes=1.0, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0), busy=busy)
+        finally:
+            fc.BUSY_CHECK_S = orig
+            await flipper
+    took = __import__("time").monotonic() - t0
+    assert "prism is running" in res["stop"] and res["run"]["yielded"] == "prism"
+    assert took < 10 and st["inflight"] == 0                                   # ended within seconds, not the minute it had; nothing left running
+    assert all(t - t0 < 2.0 + 0.3 + 0.6 for t in st["starts"])                 # nothing new started after prism did (one check interval of slack)
+
+
+@pytest.mark.integration
+async def test_prism_already_running_means_no_request_at_all(store):  # noqa: F811
+    await _reset(store)
+    handler, st = _slow(delay=0.05)
+
+    async def busy():
+        return "prism"
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=0.5, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0), busy=busy)
+    assert st["starts"] == [] and "prism is running" in res["stop"]

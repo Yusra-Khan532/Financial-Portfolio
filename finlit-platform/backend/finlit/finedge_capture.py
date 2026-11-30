@@ -69,6 +69,8 @@ MAX_INFLIGHT = 4                            # FinEdge answers in ~1.8 s, so 2 st
 DAY_MINUTES, NIGHT_MINUTES, NIGHT_HOURS = 25.0, 50.0, (0, 7)   # a run starting 00:00-07:00 IST may work 50 minutes
 THROTTLE_REQUEUE = timedelta(minutes=15)
 THROTTLE_BURST, THROTTLE_WINDOW_S, THROTTLE_PAUSE_S = 5, 300, 600
+YIELD_TO_JOBS = ("prism",)                   # owner, 30 Nov 2026: the site's own FinEdge jobs go first; the capture runs in the gaps (same key, same limit)
+BUSY_CHECK_S = 30.0                          # how often a running capture asks whether one of them has started
 BACKOFF_MAX_S = 8.0                          # each throttle in the last 5 minutes doubles the gap after the first (1, 2, 4, 8 s): slower than 1 a second
 LEASE = timedelta(minutes=10)               # a claimed row comes back by itself if the run is killed mid-request
 MAX_ATTEMPTS = 5
@@ -841,10 +843,10 @@ async def _fetch(client, row: Dict[str, Any]) -> Tuple[Dict[str, Any], Optional[
 
 
 async def _work(store, client, today: date, stats: Dict[str, Any], deadline: float, clock, sleep, interval: Optional[float], disk, inflight: int,
-                now_ist) -> str:
+                now_ist, busy=None) -> str:
     tasks: set = set()
     try:
-        return await _work_loop(store, client, today, stats, deadline, clock, sleep, interval, disk, inflight, now_ist, tasks)
+        return await _work_loop(store, client, today, stats, deadline, clock, sleep, interval, disk, inflight, now_ist, tasks, busy)
     finally:                           # never leave a request running after the run ends (an unexpected error, a cancel): cancel and wait for it
         for t in tasks:
             t.cancel()
@@ -853,7 +855,7 @@ async def _work(store, client, today: date, stats: Dict[str, Any], deadline: flo
 
 
 async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline: float, clock, sleep, interval: Optional[float], disk, inflight: int,
-                     now_ist, tasks: set) -> str:
+                     now_ist, tasks: set, busy=None) -> str:
     """The queue, paced: a new request starts no sooner than pace() after the previous start (asked before every start, so a run crossing 09:00 or
     16:00 IST switches), with at most overlap() requests in flight (1 in market hours, 2 once throttled, else `inflight`). Answers are stored one
     at a time as they come. A single 429/503 caps the pace at 1 a second for the rest of the run, and each throttle in the last 5 minutes backs it off
@@ -861,7 +863,7 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
     the run carries on at one every 2 seconds or slower, one at a time. A refused key: nothing new starts, the ones in flight finish, then the run ends."""
     throttles: List[float] = []
     throttled_run, pause_due, refused = False, False, None
-    last_disk, next_start = -1e9, clock()
+    last_disk, last_busy, next_start = -1e9, -1e9, clock()
     claim_more, stop = True, "time is up; the next run carries on"
     drained = False                    # the queue had nothing due: ask again only after an answer in flight is stored (it may plan new requests)
     while True:
@@ -874,6 +876,12 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
             pct, last_disk = disk(), now
             if pct is not None and pct >= DISK_STOP_PCT:
                 stop, claim_more, starting = f"disk {pct}% full (stops at {DISK_STOP_PCT:.0f}%)", False, False
+        if starting and busy is not None and now - last_busy >= BUSY_CHECK_S:
+            last_busy = now
+            other = await busy()
+            if other:                                  # prism started: nothing new starts, the ones in flight finish, the run ends and frees the lane
+                stop, claim_more, starting = yield_reason(other), False, False
+                stats["yielded"] = other
         if starting and not drained and len(tasks) < limit and now >= next_start:
             await client._yield_to_visitor()           # a visitor waiting goes first; the pace counts from when this request really goes out
             async with store.pool.acquire() as conn:
@@ -945,7 +953,7 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
 
 
 async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = None, clock=time.monotonic, sleep=asyncio.sleep,
-              interval: Optional[float] = None, disk=_disk_pct, inflight: Optional[int] = None, now_ist=None) -> Dict[str, Any]:
+              interval: Optional[float] = None, disk=_disk_pct, inflight: Optional[int] = None, now_ist=None, busy=None) -> Dict[str, Any]:
     """One time-boxed run: build or refresh the plan when due, start the weekly re-check when due, then work the queue until the time is up,
     the queue is empty, the disk is 80% full or the key is refused. Writes the summary to flows_meta (finedge-capture:last). The export is its own
     job (export-finedge-capture), so a long export never eats this run's time box."""
@@ -983,7 +991,11 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                     stats["retired"] = await apply_plan_changes(conn, today)
                 async with store.pool.acquire() as conn:
                     recheck = await start_recheck(conn, datetime.now(timezone.utc))
-                stop = await _work(store, client, today, stats, deadline, clock, sleep, interval, disk, inflight or MAX_INFLIGHT, now_ist)
+                if busy is None:
+                    async def busy() -> Optional[str]:
+                        async with store.pool.acquire() as c:
+                            return await other_job_running(c)
+                stop = await _work(store, client, today, stats, deadline, clock, sleep, interval, disk, inflight or MAX_INFLIGHT, now_ist, busy)
             except PlanUnavailable as exc:
                 stop = f"the company list could not be read, so no plan yet: {exc}"
             except KeyRefused as exc:
@@ -1146,6 +1158,17 @@ async def export_due(store) -> bool:
     return newest is not None and (at is None or (newest > at and datetime.now(timezone.utc) - at >= timedelta(days=1)))
 
 
+async def other_job_running(conn) -> Optional[str]:
+    """The name of a job in YIELD_TO_JOBS that is running now (a run row in job_runs, started within the last 3 hours, so a row left by a crash never
+    holds the capture for ever), else None."""
+    return await conn.fetchval("SELECT job FROM job_runs WHERE job = ANY($1::text[]) AND status = 'running' AND started_at > now() - interval '3 hours' "
+                               "ORDER BY started_at DESC LIMIT 1", list(YIELD_TO_JOBS))
+
+
+def yield_reason(job: str) -> str:
+    return f"{job} is running and gets FinEdge first (the site's scores); the next run carries on when it ends"
+
+
 async def has_work(store) -> bool:
     """The capture job's probe: a request is waiting (now or within 5 minutes), the plan was never built or is a week old, or the re-check is due.
     Quiet for KEY_QUIET after FinEdge refused the key (one try then, not one every few minutes)."""
@@ -1154,6 +1177,8 @@ async def has_work(store) -> bool:
     async with store.pool.acquire() as conn:
         refused = await get_meta(conn, META_KEY)
         if refused and now - datetime.fromisoformat(refused["at"]) < KEY_QUIET:
+            return False
+        if await other_job_running(conn):              # prism first: the capture is not started while it runs, and starts again once it ends
             return False
         if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_plan WHERE state = 'pending' AND next_try_at <= now() + interval '5 minutes')"):
             return True
