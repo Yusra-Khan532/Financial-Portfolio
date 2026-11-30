@@ -856,8 +856,9 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
                      now_ist, tasks: set) -> str:
     """The queue, paced: a new request starts no sooner than pace() after the previous start (asked before every start, so a run crossing 09:00 or
     16:00 IST switches), with at most overlap() requests in flight (1 in market hours, 2 once throttled, else `inflight`). Answers are stored one
-    at a time as they come. A single 429/503 caps the pace at 1 a second for the rest of the run; 5 in 5 minutes pause it 10 minutes (no new start, the ones in flight finish). A refused key: nothing new
-    starts, the ones in flight finish, then the run ends."""
+    at a time as they come. A single 429/503 caps the pace at 1 a second for the rest of the run, and each throttle in the last 5 minutes backs it off
+    further (1, 2, 4, 8 s; one at a time from the second); 5 in 5 minutes pause it 10 minutes (no new start, the ones in flight finish), after which
+    the run carries on at one every 2 seconds or slower, one at a time. A refused key: nothing new starts, the ones in flight finish, then the run ends."""
     throttles: List[float] = []
     throttled_run, pause_due, refused = False, False, None
     last_disk, next_start = -1e9, clock()
@@ -866,7 +867,8 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
     while True:
         now = clock()
         throttles = [x for x in throttles if now - x < THROTTLE_WINDOW_S]
-        limit = inflight if interval is not None else overlap(now_ist(), throttled_run, inflight, len(throttles))   # `interval`: tests only
+        recent = len(throttles) + (2 if stats["pauses"] else 0)   # after a pause the run never goes back to the pace that drew 5 throttles
+        limit = inflight if interval is not None else overlap(now_ist(), throttled_run, inflight, recent)   # `interval`: tests only
         starting = claim_more and refused is None and not pause_due and now < deadline
         if starting and now - last_disk >= 60:
             pct, last_disk = disk(), now
@@ -885,7 +887,7 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
                 stats["calls"] += 1
                 sent = clock()
                 tasks.add(asyncio.ensure_future(_fetch(client, row)))
-                next_start = sent + (interval if interval is not None else pace(now_ist(), throttled_run, len(throttles)))   # `interval`: tests only
+                next_start = sent + (interval if interval is not None else pace(now_ist(), throttled_run, recent))   # `interval`: tests only
                 continue
         if not tasks:
             if refused is not None:
@@ -920,7 +922,7 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
                 throttled_run = True
                 tnow = clock()
                 throttles = [x for x in throttles if tnow - x < THROTTLE_WINDOW_S] + [tnow]
-                next_start = max(next_start, tnow + (INTERVAL_THROTTLED_S if interval is not None else pace(now_ist(), True, len(throttles))))
+                next_start = max(next_start, tnow + (INTERVAL_THROTTLED_S if interval is not None else pace(now_ist(), True, len(throttles) + (2 if stats["pauses"] else 0))))
                 async with store.pool.acquire() as conn:
                     await _throttled(conn, row, status, stats)
                 if len(throttles) >= THROTTLE_BURST:
