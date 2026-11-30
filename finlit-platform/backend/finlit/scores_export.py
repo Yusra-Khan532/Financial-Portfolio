@@ -7,7 +7,8 @@ What it reads (stored results only; nothing is recomputed, no screen rule is run
   the companies      the day the presets job has just finished ("live"): the screener's in-memory table (close, day change as the site shows it, market cap,
                      returns, 52-week high, F&O) and the newest stored Prism card of each company (score, four parts, label, both technical views), exactly
                      what the Advanced screener shows. An earlier day (back-fill, or a day exported after the next session has opened): prism_history (the
-                     rating and the technical views in force that day), price_daily (the close, and the day change against the previous close), and that day's
+                     rating and the technical views in force that day), the exchange's daily candles, else price_daily (the close, and the day change
+                     against the previous close, both from one table), and that day's
                      screen rows (market cap, returns, F&O for the companies on a screen). Fields that are not kept per day are null, never today's figure.
   every day          ISIN, NSE / BSE code and the three NSE classification levels (company_classification), the company name (companies), the Leader / In line /
                      Laggard tag of the weekly leadership run in force that day (leadership_history).
@@ -273,10 +274,18 @@ async def history_figures(conn, day: date, prev: date, extra_symbols: Iterable[s
     scored = [r["symbol"] for r in prism]
     symbols = sorted(set(scored) | set(extra_symbols))
     px = {}
-    for r in await conn.fetch("SELECT DISTINCT ON (symbol, day) symbol, day, close FROM (SELECT symbol, day, close, 0 AS pri FROM daily_candles "
-                              "WHERE symbol = ANY($1::text[]) AND day IN ($2, $3) AND close > 0 UNION ALL SELECT symbol, day, close, 1 FROM price_daily "
-                              "WHERE symbol = ANY($1::text[]) AND day IN ($2, $3) AND close > 0) t ORDER BY symbol, day, pri", symbols, day, prev):
-        px.setdefault(r["symbol"], {})[r["day"]] = float(r["close"])      # the exchange's candle first, the report's own close second (CLOSES)
+    by_table: Dict[str, Dict[str, Dict[date, float]]] = {"c": {}, "p": {}}
+    for t, table in (("c", "daily_candles"), ("p", "price_daily")):
+        for r in await conn.fetch(f"SELECT symbol, day, close FROM {table} WHERE symbol = ANY($1::text[]) AND day IN ($2, $3) AND close > 0",  # nosec B608 - fixed names
+                                  symbols, day, prev):
+            by_table[t].setdefault(r["symbol"], {})[r["day"]] = float(r["close"])
+    for s in symbols:   # both closes from ONE table (each may adjust for splits on its own schedule): the candles when they hold both days, else price_daily
+        c, p = by_table["c"].get(s, {}), by_table["p"].get(s, {})
+        pair = c if (day in c and prev in c) else p if (day in p and prev in p) else None
+        if pair is not None:
+            px[s] = {day: pair[day], prev: pair[prev]}
+        elif day in c or day in p:
+            px[s] = {day: c.get(day, p.get(day))}                          # the close alone; no day change from two different tables
     chg: Dict[str, Optional[float]] = {}
     for s, by in px.items():
         a, b = by.get(prev), by.get(day)

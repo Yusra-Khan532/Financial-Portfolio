@@ -249,7 +249,7 @@ async def test_a_day_built_late_takes_its_closes_from_the_exchange_candles(store
     them for only some companies (it is written when a company's report is saved), and every company without one was left out."""
     await seed(store)
     async with store.pool.acquire() as conn:
-        keep = set(X.REFERENCE) | {"CO002", "CO005"}
+        keep = (set(X.REFERENCE) - {sorted(X.REFERENCE)[0]}) | {"CO002", "CO005"}     # one reference company moves to the candles too
         moved = await conn.fetch("DELETE FROM price_daily WHERE NOT (symbol = ANY($1::text[])) RETURNING symbol, day, close", list(keep))
         await conn.executemany("INSERT INTO daily_candles (symbol, day, open, high, low, close, exch) VALUES ($1, $2, $3, $3, $3, $3, 'NSE')",
                                [(r["symbol"], r["day"], r["close"]) for r in moved])
@@ -261,6 +261,11 @@ async def test_a_day_built_late_takes_its_closes_from_the_exchange_candles(store
     assert by["CO002"]["close"] == 102.0 and by["CO005"]["chg_1d_pct"] is None       # price_daily still counts; the split guard still holds
     async with store.pool.acquire() as conn:                                         # the market days count the candles too
         assert D2 in await X.market_days(conn, D1, D3) and await X.prev_market_day(conn, D2) == D1
+        await conn.execute("DELETE FROM price_daily WHERE symbol = 'CO002' AND day = $1", D1)   # prev only in the candles, day only in price_daily
+        await conn.execute("INSERT INTO daily_candles (symbol, day, open, high, low, close, exch) VALUES ('CO002', $1, 50, 50, 50, 50, 'NSE')", D1)
+    doc, _ = await X.build_day(store, D2, live=False, now=datetime(2026, 11, 23, 1, 0, tzinfo=IST))
+    co2 = next(c for c in doc["companies"] if c["symbol"] == "CO002")
+    assert co2["close"] == 102.0 and co2["chg_1d_pct"] is None                        # never a change across two tables (no false +104%)
 
 
 async def test_the_job_writes_the_finished_day_once_and_back_fills_only_at_night(store, tmp_path):
