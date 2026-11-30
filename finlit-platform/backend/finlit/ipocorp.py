@@ -30,8 +30,9 @@ YAHOO_COVER_DAYS = 10         # Yahoo's history must start within this many days
 # Yahoo answers 429 to a short or unusual browser string (e.g. "Chrome/124.0"); the standard full form is answered (checked 22 Nov 2026)
 YAHOO_HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
                  "Accept": "application/json"}
-SPLIT_RE = re.compile(r"from\s*(?:rs\.?|re\.?|₹)?\s*(\d+(?:\.\d+)?)\s*/?-?\s*(?:per\s*share)?\s*(?:up)?\s*to\s*(?:rs\.?|re\.?|₹)?\s*(\d+(?:\.\d+)?)", re.I)
-BONUS_RE = re.compile(r"bonus\s*(?:issue)?\s*(\d+)\s*:\s*(\d+)", re.I)
+SPLIT_RE = re.compile(r"(?:from|frm)\s*(?:rs\.?|re\.?|₹)?\s*(\d+(?:\.\d+)?)\s*/?-?\s*(?:per\s*share)?\s*(?:up)?\s*to\s*(?:rs\.?|re\.?|₹)?\s*(\d+(?:\.\d+)?)", re.I)
+# "Bonus 1:1", "Bonus Issue 1:1", "Bonus Issue In The Ratio 1:1" (words between "bonus" and the ratio, never a digit or colon)
+BONUS_RE = re.compile(r"bonus\b[^:\d]{0,40}?(\d+)\s*:\s*(\d+)", re.I)
 
 
 def _day(s: Any) -> Optional[date]:
@@ -48,7 +49,7 @@ def action_factor(subject: str) -> Optional[float]:
     s = (subject or "").lower()
     f = 1.0
     hit = False
-    if "split" in s or "sub-division" in s or "subdivision" in s or "consolidat" in s:
+    if "split" in s or "splt" in s or "sub-division" in s or "subdivision" in s or "consolidat" in s:
         m = SPLIT_RE.search(s)
         if m:
             old, new = float(m.group(1)), float(m.group(2))

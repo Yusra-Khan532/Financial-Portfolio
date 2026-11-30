@@ -11,6 +11,9 @@ def test_each_action_and_its_factor():
     assert f("Bonus 1:1") == 0.5 and f("Bonus 1:2") == 2 / 3 and f("Bonus 3:1") == 0.25
     assert f("Consolidation Of Shares From Re 1/- Per Share To Rs 10/- Per Share") == 10.0
     assert f("Bonus 1:1 And Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 5/- Per Share") == 0.25
+    # NSE's short and long wordings (seen in the exchange's own corporate-action subjects)
+    assert f("FVSPLT FRM RS 10 TO RS 2") == 0.2 and f("FV SPLT FRM RS 10 TO RE 1") == 0.1
+    assert f("Bonus Issue In The Ratio 1:1") == 0.5 and f("BONUS ISSUE 1:2") == 2 / 3
     assert [f(s) for s in ("Dividend - Rs 3 Per Share", "Annual General Meeting", "Rights 1:5 @ Premium Rs 100/-", "")] == [None, None, None, None]
 
 
