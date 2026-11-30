@@ -763,7 +763,7 @@ async def test_the_capture_takes_nothing_unless_it_asks_finedges_own_host(store)
     async with FinEdgeClient(st, transport=httpx.MockTransport(lambda r: (asked.append(r), httpx.Response(200, json=[]))[1])) as client:
         res = await fc.run(store, client, max_minutes=0.05, today=TODAY, disk=lambda: 40.0)
     assert res["status"] == "skipped" and asked == []
-    assert "data.finlitventures.com" in res["stop"] and "not FinEdge's own host" in res["stop"]
+    assert res["stop"] == "FINEDGE_BASE_URL points to data.finlitventures.com, not FinEdge's own host (data.finedgeapi.com): nothing captured"
     async with store.pool.acquire() as conn:
         last = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = 'finedge-capture:last'"))
         assert await conn.fetchval("SELECT count(*) FROM finedge_raw") == 0

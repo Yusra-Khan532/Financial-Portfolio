@@ -94,6 +94,11 @@ SHADOW_QUEUE, SHADOW_MAX_BYTES, SHADOW_DEDUPE = 50, 512 * 1024, 2000
 DATE_KEYS = ("from_date", "to_date", "start_date", "end_date", "from", "to")
 
 
+def log_path(path: Any) -> str:
+    """A request path made safe for a log line: no query (no key), no line breaks (no forged log lines), at most 120 characters."""
+    return str(path or "").split("?")[0].replace("\r", "").replace("\n", "")[:120]
+
+
 def dataset_of(path: str) -> Optional[str]:
     for prefix, ds in ROUTES:
         if prefix == "/quote":
@@ -288,7 +293,7 @@ async def frozen(path: str, params: Optional[Dict[str, Any]]) -> Optional[Tuple[
             return None
         return json.loads(gzip.decompress(row["body_gz"])), row["fetched_at"].isoformat(timespec="seconds")
     except Exception as exc:
-        log.warning("stored copy not read for %s: %s", path, redact_secrets(type(exc).__name__))
+        log.warning("stored copy not read for %s: %s", log_path(path), redact_secrets(type(exc).__name__))
         return None
 
 
@@ -443,7 +448,7 @@ async def ask_platform(client: httpx.AsyncClient, path: str, params: Optional[Di
     try:
         resp = await client.get(path, params=_params_wo_token(params))
     except Exception as exc:
-        log.info("platform did not answer %s: %s", path.split("?")[0], type(exc).__name__)
+        log.info("platform did not answer %s: %s", log_path(path), type(exc).__name__)
         return None, None
     if resp.status_code >= 400:
         return resp.status_code, None
