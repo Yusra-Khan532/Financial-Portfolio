@@ -534,6 +534,15 @@ def pace(now: Optional[datetime] = None, throttled: bool = False) -> float:
     return INTERVAL_THROTTLED_S if throttled else INTERVAL_S
 
 
+def overlap(now: Optional[datetime] = None, throttled: bool = False, cap: int = MAX_INFLIGHT) -> int:
+    """How many requests may be in flight at once (seen live 30 Nov 2026: 4 at once in market hours drew 17 throttles in one run). In market hours 1
+    (one every 2 seconds, each answer about 1.8 s, so one at a time keeps that pace); once FinEdge has throttled the run, 2 (enough for 1 a second);
+    otherwise `cap` (4)."""
+    if market_hours(now):
+        return 1
+    return min(2, cap) if throttled else cap
+
+
 def run_minutes(now: Optional[datetime] = None, day: float = DAY_MINUTES, night: float = NIGHT_MINUTES) -> float:
     """A run's own time box: `night` minutes when it starts 00:00-07:00 IST, else `day`."""
     t = (now or datetime.now(IST)).astimezone(IST)
@@ -842,7 +851,7 @@ async def _work(store, client, today: date, stats: Dict[str, Any], deadline: flo
 async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline: float, clock, sleep, interval: Optional[float], disk, inflight: int,
                      now_ist, tasks: set) -> str:
     """The queue, paced: a new request starts no sooner than pace() after the previous start (asked before every start, so a run crossing 09:00 or
-    16:00 IST switches), with at most `inflight` requests in flight. Answers are stored one at a time as they come. A single 429/503 caps the pace
+    16:00 IST switches), with at most overlap() requests in flight (1 in market hours, 2 once throttled, else `inflight`). Answers are stored one at a time as they come. A single 429/503 caps the pace
     at 1 a second for the rest of the run; 5 in 5 minutes pause it 10 minutes (no new start, the ones in flight finish). A refused key: nothing new
     starts, the ones in flight finish, then the run ends."""
     throttles: List[float] = []
@@ -852,12 +861,13 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
     drained = False                    # the queue had nothing due: ask again only after an answer in flight is stored (it may plan new requests)
     while True:
         now = clock()
+        limit = inflight if interval is not None else overlap(now_ist(), throttled_run, inflight)   # `interval`: tests only
         starting = claim_more and refused is None and not pause_due and now < deadline
         if starting and now - last_disk >= 60:
             pct, last_disk = disk(), now
             if pct is not None and pct >= DISK_STOP_PCT:
                 stop, claim_more, starting = f"disk {pct}% full (stops at {DISK_STOP_PCT:.0f}%)", False, False
-        if starting and not drained and len(tasks) < inflight and now >= next_start:
+        if starting and not drained and len(tasks) < limit and now >= next_start:
             await client._yield_to_visitor()           # a visitor waiting goes first; the pace counts from when this request really goes out
             async with store.pool.acquire() as conn:
                 row = await _claim(conn)
@@ -886,7 +896,7 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
                 return stop if not claim_more else "time is up; the next run carries on"
             await sleep(max(0.0, next_start - now))
             continue
-        wait_for = max(0.0, next_start - now) if starting and not drained and len(tasks) < inflight else None
+        wait_for = max(0.0, next_start - now) if starting and not drained and len(tasks) < limit else None
         done, _ = await asyncio.wait(tasks, timeout=wait_for, return_when=asyncio.FIRST_COMPLETED)
         drained = drained and not done
         for t in done:
