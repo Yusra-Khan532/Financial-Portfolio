@@ -480,6 +480,32 @@ async def test_market_hours_keep_one_request_in_flight(store):  # noqa: F811
 
 
 @pytest.mark.integration
+async def test_after_a_throttle_at_most_two_requests_are_in_flight(store):  # noqa: F811
+    await _reset(store)
+    fixtures = fixture_transport()
+    st = {"n": 0, "inflight": 0, "after": 0, "throttled": False}
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path.replace("/api/v1", "")
+        if path == "/stock-symbols":
+            return httpx.Response(200, json=[{"symbol": "RELIANCE"}])
+        st["n"] += 1
+        if st["n"] == 1:                                    # the first request is throttled at once
+            st["throttled"] = True
+            return httpx.Response(429, json={"message": "Too many requests"})
+        st["inflight"] += 1
+        st["after"] = max(st["after"], st["inflight"])
+        try:
+            await asyncio.sleep(3.0)                        # slow answers: with 4 allowed, 3 would overlap
+            return fixtures.handle_request(request)
+        finally:
+            st["inflight"] -= 1
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=0.15, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0))
+    assert st["throttled"] and res["run"]["throttledRun"] and st["after"] == 2   # never more than 2 at once for the rest of the run
+
+
+@pytest.mark.integration
 async def test_a_run_crossing_16_00_switches_pace_mid_run(store):  # noqa: F811
     await _reset(store)
     import time as _t

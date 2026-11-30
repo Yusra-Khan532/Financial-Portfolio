@@ -851,8 +851,8 @@ async def _work(store, client, today: date, stats: Dict[str, Any], deadline: flo
 async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline: float, clock, sleep, interval: Optional[float], disk, inflight: int,
                      now_ist, tasks: set) -> str:
     """The queue, paced: a new request starts no sooner than pace() after the previous start (asked before every start, so a run crossing 09:00 or
-    16:00 IST switches), with at most overlap() requests in flight (1 in market hours, 2 once throttled, else `inflight`). Answers are stored one at a time as they come. A single 429/503 caps the pace
-    at 1 a second for the rest of the run; 5 in 5 minutes pause it 10 minutes (no new start, the ones in flight finish). A refused key: nothing new
+    16:00 IST switches), with at most overlap() requests in flight (1 in market hours, 2 once throttled, else `inflight`). Answers are stored one
+    at a time as they come. A single 429/503 caps the pace at 1 a second for the rest of the run; 5 in 5 minutes pause it 10 minutes (no new start, the ones in flight finish). A refused key: nothing new
     starts, the ones in flight finish, then the run ends."""
     throttles: List[float] = []
     throttled_run, pause_due, refused = False, False, None
