@@ -47,8 +47,8 @@ async def public_status(request: Request):
     return _out({"at": last.get("at"), "state": state, "calls": (last.get("run") or {}).get("calls"), "totals": totals, "tiers": rep.get("tiers"),
                  "storedBytes": rep.get("storedBytes"), "etaHours": rep.get("etaHours"), "etaPlannedHours": rep.get("etaPlannedHours"),
                  "observedPerHour": rep.get("observedPerHour"),
-                 "lastRun": {"seconds": last.get("seconds"), **{k: (last.get("run") or {}).get(k) for k in ("calls", "throttled", "pauses", "throttledRun", "failed", "split")}},
-                 "failedReasons": rep.get("failedReasons"),
+                 "lastRun": {"seconds": last.get("seconds"), **{k: (last.get("run") or {}).get(k) for k in ("calls", "throttled", "pauses", "throttledRun", "failed", "split", "yielded")}},
+                 "failedReasons": rep.get("failedReasons"), "lastAnswerAt": rep.get("lastAnswerAt"),
                  "recheck": {k: rc.get(k) for k in ("at", "picked", "same", "changed", "unanswered")},
                  "export": {"created_at": ex.get("created_at"), "countsMatch": ex.get("countsMatch"),
                             "lines": sum(int(f.get("lines") or 0) for f in (ex.get("files") or {}).values())}})
