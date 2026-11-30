@@ -177,6 +177,28 @@ Offline before and after on the same texts (exported model, `sentiment.gate`; be
 | Press release enclosed after the regulation lead-in, with its page 2 | +1.00 | +1.00, lead now opens with the release's title |
 | S&P rating assigned, SEBI table format | 0.00 | 0.00 (an assignment states no direction; the lead is now the table row) |
 
+**After #1136, 30 Nov 2026 (06:25 UTC): 1,065 filings scored from PDF leads, documents still 99% at 0.00.** `run:score-sentiment`: documents 137 of 138
+at exactly 0.00, results 101 of 104, news 498 of 573 (86.9%; neutral band 89.2%, under the warning); `remeasure15.atZeroShare` 0.274. Read offline
+(the exported model, `filing_text.lead_of` and `sentiment.gate`) on the live PDFs of 16 large companies:
+1. The `document` kind is not where the filings with a direction are. `feed.classify` puts meet schedules, call recordings, transcripts, investor
+   presentations, annual reports and newspaper copies there; every Scored document item in those companies' feeds was one of these (20 of 20 at
+   0.00, 19 of them from the exchange's own description, not a PDF), and they state no direction. Order wins, ratings and press releases are `news`.
+   Some of those documents are routine by the team's own Section 4A list but slip past the table's patterns ("Company executives will be
+   participating in ..." meet schedules, "newspaper clippings"): for the team's monthly review of `sentiment_routine`, not changed here.
+2. The live PDF leads match offline (Axis 0.00, Bharti 0.00, HDFC 0.00, Infosys 0.00, Sun Pharma 0.00, L&T +1.00, Maruti +0.97, Wipro +1.00): most 0.00s
+   are letters that state no direction (a director re-appointed, a rating assigned, a call recording, a record date). But in about one letter in four
+   the model's 128 tokens still opened with furniture: the wrapped second line of a regulation reference ("REQUIREMENTS) REGULATIONS, 2015 (“SEBI LISTING
+   REGULATIONS”)", every Axis Bank letter), what `_REGULATION` left after a comma (Bharti), the letterhead of a letter with neither a salutation nor a
+   "Sub:" (Sun Pharma), "Madam/ Sir," and a reference code with its date (SBI), "Sincerely yours" / "With warm regards" and the signatory, "We are
+   sending herewith ... titled" (TCS), "This is for information of the Exchanges and the Members" (Tata Motors). Fixed as `LEAD_RULES = "lead-3"`
+   (`tests/test_filing_text_469_lead3.py`); every older PDF lead is read again once within the job's unchanged limits. On 75 live NSE letters:
+   51 of 69 Scored at 0.00 before, 47 of 68 after; e.g. TCS "Industrial Intelligence Foundry" 0.00 to +1.00, "HFS ranks TCS a leader" 0.00 to +0.72.
+   The eight letters of the table above read the same.
+3. 68 of the 76 newest news filings of those companies were still Not scored: their PDFs were refused at .com on 29 Nov, before #1136, and kept with a
+   3-day wait (until about 2 Dec), although .in serves them (all 75 read there offline). Since #1136 a refused NSE file's reason names what .in did, so a
+   reason that ends at the .com refusal can only be from before it: such a file is asked again now, once (`tries = 1`; `REFUSED_BEFORE_MIRROR`,
+   `tests/test_filing_text_469_retry_db.py`). A further failure waits 9 days as before.
+
 Spot checks before release (after the deploy and the job's next runs): L&T order wins read positive; a credit-rating upgrade and a downgrade read
 differently; ESOP allotments show "Routine filing"; each category average on the company page names how many filings it covers and is blank when none
 were read; desktop and phone, light and dark.

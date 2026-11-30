@@ -14,7 +14,10 @@ A scan with no text layer is kept as 'no_text' and never asked for again. Routin
 
 Task #469 (29 Nov 2026): a file NSE's archive refuses at nsearchives.nseindia.com is asked once at nsearchives.nseindia.in (transcripts.Fetcher.pdf).
 The lead skips the cover letter's procedural sentences (_substance), so the model's first 128 tokens are the announcement; a lead taken with older
-rules (filing_reads.rules is not LEAD_RULES) is read again once, and its new text hash makes news-sentiment score it again."""
+rules (filing_reads.rules is not LEAD_RULES) is read again once, and its new text hash makes news-sentiment score it again.
+30 Nov 2026 (lead-3): more of the letter's furniture seen on the live NSE letters is left out (a wrapped regulation reference, a letterhead before a
+regulation line, "Madam/ Sir", reference codes, "Sincerely yours", "sending herewith"), and a file refused at .com before the .in address was asked
+is asked again at once, once (REFUSED_BEFORE_MIRROR)."""
 
 from __future__ import annotations
 
@@ -67,7 +70,10 @@ _DROP_LINE = re.compile(
     r"|encl(?:\.|osure|osures)?\s*[:.]?.*|cc\s*:.*|page \d+ of \d+|an iso \d+.*|digitally signed by.*|date\s*:\s*\d{4}\.\d{2}\.\d{2}.*|place\s*:.*|date\s*:.*)$", re.I)
 _DATE_LINE = re.compile(r"^(?:dated?\s*:?\s*)?(?:\d{1,2}(?:st|nd|rd|th)?[\s.,/-]+)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s.,/-]+(?:\d{1,2}(?:st|nd|rd|th)?,?\s*)?\d{4}$"
                         r"|^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$", re.I)
-_REF_LINE = re.compile(r"^(?:ref(?:erence)?\.?\s*(?:no\.?)?\s*[:.-]|our ref|sec/|lt/s&b/|[a-z]{2,6}/\d{2,4}\s*$)", re.I)
+_REF_LINE = re.compile(r"^(?:ref(?:erence)?\.?\s*(?:no\.?)?\s*[:.-]|our ref|sec/|lt/s&b/|[a-z]{2,6}/\d{2,4}\s*$"
+                       # task #469 (lead-3): a letter's own reference code, alone or with its date ("CC/S&B/SD/2026-27/521  16.11.2026", SBI;
+                       # "AXIS/CO/CS/559/2026-27"; "TCS/PR/SE/36/2026-27"): one word of three or more parts joined by "/", no spaces inside
+                       r"|[a-z][a-z0-9&.:_-]*(?:/[a-z0-9&.:_ -]{0,3}[a-z0-9&.:_-]+){2,}(?:\s+\d{1,2}[./-]\d{1,2}[./-]\d{2,4})?\s*$)", re.I)
 _SUBJECT = re.compile(r"^(?:sub(?:ject)?|re)\s*\.?\s*[:-]\s*", re.I)
 # The regulation the letter is filed under: legal wording, not news ("Disclosure under Regulation 30 of the SEBI (LODR) Regulations, 2015 - Credit Ratings")
 _REGULATION = re.compile(r"(?:(?:intimation|disclosure|submission|information|update)s?\s+(?:under|pursuant to|in terms of)\s+)?(?:the\s+)?(?:regulations?|reg\.?)\s*\d+[\w() ,/&-]{0,40}?"
@@ -97,18 +103,34 @@ def _caps_name(line: str) -> bool:
 
 
 _PIN = re.compile(r"[-–,]?\s*\b\d{3}\s?\d{3}\b\s*[,.]?\s*(?:\(?india\)?)?\.?$", re.I)     # "... Mumbai - 400 001, INDIA": an address line
-_START = re.compile(r"^(?:dear (?:sir|madam|sirs|shareholders?|members?)\b|sir(?:s)?\s*/\s*madam|ladies and gentlemen|(?:sub(?:ject)?|re)\s*\.?\s*[:-])", re.I)
+_START = re.compile(r"^(?:dear (?:sir|madam|sirs|shareholders?|members?)\b|sir(?:s)?\s*/\s*madam|madam\s*/\s*sirs?\b|ladies and gentlemen|(?:sub(?:ject)?|re)\s*\.?\s*[:-]"
+                    # task #469 (lead-3): a letter with neither a salutation nor a "Sub:" label opens its body with the regulation it is filed under
+                    # (Sun Pharma: "Intimation under Regulation 30 of SEBI (...) – International Credit Ratings"); what comes before is the letterhead
+                    r"|(?:intimation|disclosure)s?\s+(?:under|pursuant to|in terms of)\s+(?:the\s+)?reg(?:ulation)?s?\.?\s*\d)", re.I)
 # The first line of a letter's body (case as written: a subject line that runs on starts in lower case or with its own words)
 _BODY = re.compile(r"^(?:Pursuant|PURSUANT|In terms of|In compliance|In accordance|In pursuance|As required|As per|Further to|In continuation|With reference|"
                    r"This is|This has|We |WE |Please |Kindly |The Board|The Company|The Bank|The meeting|At the|On [A-Z0-9])")
-_CLOSE = re.compile(r"^(?:thanking you|thank you|yours (?:faithfully|truly|sincerely)|kindly take|(?:we )?request you to take|please take|for and on behalf of)", re.I)
+_CLOSE = re.compile(r"^(?:thanking you|thank you|yours (?:faithfully|truly|sincerely)|sincerely|(?:with )?(?:warm|kind|best) regards|regards$|kindly take"
+                    r"|(?:we )?request you to take|please take|for and on behalf of)", re.I)
 
 
 # Task #469 (29 Nov 2026): more of the cover letter's own furniture, seen on NSE letters: the exchanges' codes in either order ("BSE Scrip Code: 532215"),
 # the signatory's title, a table's header row, and a long one-line office address (the letterhead's footer: "Axis House, C-2, Wadia International
 # Centre, Pandurang Budhkar Marg, Worli, Mumbai – 400 025.").
 _DROP_MORE = re.compile(r"^(?:(?:bse|nse)\s+)?(?:scrip|stock|security)\s+(?:code|symbol|id)\b.*|^(?:bse|nse)\s+(?:scrip\s+)?(?:code|symbol)\b.*"
-                        r"|^authori[sz]ed signatory\b.*|^(?:encl|enclosure)s?\b.*|^(?:company secretary|cs)\s*(?:&|and)\s*(?:compliance officer|chief compliance)\b.*", re.I)
+                        r"|^authori[sz]ed signatory\b.*|^(?:encl|enclosure)s?\b.*|^(?:company secretary|cs)\s*(?:&|and)\s*(?:compliance officer|chief compliance)\b.*"
+                        # Task #469 (30 Nov 2026, lead-3), seen on the live NSE letters: the salutation written the other way round ("Madam/ Sir,",
+                        # SBI; "Sir/ Ma'am", Bharti), the closings "Sincerely yours" and "With warm regards" (their signatory's name followed them into the
+                        # lead) and a letterhead's "T.: +91-124-...".
+                        r"|^madam\s*/\s*sirs?\b.*|^sirs?\s*/\s*ma['’]?am\b.*|^(?:dear\s+)?sir\s*/\s*madam\b.*|^sincerely(?:\s+yours)?\s*$"
+                        r"|^(?:with\s+)?(?:warm|kind|best)\s+regards\s*$|^regards\s*$|^t\.?\s*:\s*\+?\d.*", re.I)
+# The tail of a regulation reference that a PDF wrapped onto the next line after a dropped "REF.:" line ("REQUIREMENTS) REGULATIONS, 2015 (“SEBI LISTING REGULATIONS”)", Axis Bank's
+# letters) or that _REGULATION left after a comma ("Regulations, 2015 (‘SEBI Listing Regulations’)", Bharti Airtel's): legal wording, never news. It
+# was the first thing the model read on every Axis Bank letter of the live sample (30 Nov 2026). Taken off each paragraph, never as a whole line
+# (a wrapped line inside a subject or a sentence is part of the regulation _REGULATION removes whole).
+_REG_TAIL = re.compile(r"(?:^|(?<=[\s.,;:–—-]))(?:(?:and\s+)?disclosure\s+)?(?:requirements\s*\)\s*,?\s*)?regulations?\s*,?\s*20\d\d\b"
+                       r"(?:\s*\(\s*[\"“”‘’']?\s*(?:sebi\s+)?(?:listing\s+regulations|lodr|sebi\s+lodr|listing\s+obligations[^)]{0,40})\s*[\"“”‘’']?\s*\))?"
+                       r"(?:\s*,?\s*as amended(?: from time to time)?)?\s*[.,;]?", re.I)
 _HEADER_WORDS = frozenset("sr sl s no no. name of the credit rating ratings agency agencies instrument instruments facility facilities type amount rs inr crore "
                           "crores cr in action actions outlook previous revised current existing date particulars details remarks nature sno sr.no "
                           "srno sl.no".split())
@@ -142,6 +164,8 @@ _CIRCULAR = re.compile(r"(?:\s*,?\s*(?:and|read with|along with|including)\s+)?(
 _PROCEDURAL = re.compile(
     r"\bplease find\b|\b(?:we )?(?:are )?(?:hereby )?(?:enclos|attach)(?:e|ing|ed)\b[^.]{0,40}\b(?:herewith|hereto|herein|copy|press release|details|"
     r"intimation|letter|disclosure|presentation|statement|annexure|outcome|newspaper)|\b(?:is|are|has been|have been)\s+(?:enclosed|attached)\b"
+    r"|\b(?:send|submit|forward)(?:ing)?\s+(?:herewith|hereby|herein)\b|\bself[- ]explanatory\b|\bfor (?:the )?(?:kind )?information of (?:the )?(?:exchanges?|members)\b"
+    r"|\b(?:state and declare|hereby (?:declare|confirm))\b[^.]{0,200}\b(?:true|correct|complete)\b"
     r"|\benclosed (?:as|at|herewith|please)\b|\b(?:annexure|annexed)\b[^.]{0,60}\b(?:enclosed|attached|herewith|below|hereto)\b"
     r"|\b(?:website|web-?site|weblink|web link)\b[^.]{0,120}\b(?:available|uploaded|hosted|placed|disseminated|accessed)\b"
     r"|\b(?:available|uploaded|hosted|placed|disseminated)\b[^.]{0,120}\b(?:website|web-?site|weblink)\b"
@@ -170,7 +194,11 @@ def _substance(text: str) -> str:
     """The cleaned text without its procedural sentences, each kept sentence without its regulatory lead-in ("Pursuant to Regulation 30 ..., ")
     and its "we wish to inform that". A sentence that points at an enclosure keeps the title it quotes ('... the press release titled "X"' -> "X.")."""
     kept: List[str] = []
+    titles: List[str] = []                   # task #469 (lead-3): a quoted title kept here is the release's own headline on the next page: said once
     for s in _sentences(text):
+        for t in titles:
+            if s.lower().startswith(t.lower()):
+                s = s[len(t):].lstrip(" .:-–—")
         s = _LEADIN.sub("", s).strip()
         s = _PREAMBLE.sub("", s).strip()
         s = re.sub(r"^(?:pursuant to|in terms of|in compliance with|in accordance with|as required under|under)(?:\s|and\b|the\b|read with\b)*[,;:]\s*",
@@ -179,7 +207,9 @@ def _substance(text: str) -> str:
             t = _TITLED.search(s)
             if not t:
                 continue
-            s = t.group(1).strip(" .,;:") + "."
+            s = t.group(1).strip(" .,;:")
+            titles.append(s)
+            s += "."
         s = s.strip(" ,;")
         if len(re.findall(r"[A-Za-z]{2,}", s)) < 2:
             continue
@@ -223,7 +253,10 @@ def lead_of(pages: Sequence[str]) -> str:
             if paras[-1]:
                 paras.append([])
             continue
-        if signing and re.fullmatch(r"(?:[A-Z][a-zA-Z.'-]*\s?){1,4}", line):   # a name in the signature block ("Subramanian Narayan")
+        # A name in the signature block ("Subramanian Narayan", "(Shima Devi)", "AGM (Company Secretary)"), or the company's name above it ("Tata Motors
+        # Passenger Vehicles Limited (formerly Tata Motors Limited)"; task #469, lead-3).
+        if signing and (re.fullmatch(r"(?:\(?[A-Z][a-zA-Z.'&-]*\)?\s?){1,4}", line)
+                        or re.fullmatch(r"[A-Z][\w&.,()' -]{2,100}?\b(?:limited|ltd\.?)\)?", line, re.I)):
             signing -= 1
             continue
         signing = 0
@@ -247,7 +280,7 @@ def lead_of(pages: Sequence[str]) -> str:
         if not p:
             continue
         if _SUBJECT.match(p):              # the subject line: keep what it says, without the label and the regulation it is filed under
-            p = _CIRCULAR.sub(" ", _REGULATION.sub(" ", _SUBJECT.sub("", p))).strip(" -–—:,.;")
+            p = _REG_TAIL.sub(" ", _CIRCULAR.sub(" ", _REGULATION.sub(" ", _SUBJECT.sub("", p)))).strip(" -–—:,.;")
             p = re.sub(r"^(?:(?:read with|and|along with)\b\s*)+", "", p, flags=re.I).strip(" -–—:,.;")
             p = re.sub(r"^(?:intimation|disclosure|submission|update)s?\s*(?:of|on|regarding|about|-|–|—)?\s*", "", p, flags=re.I).strip(" -–—:,.;")
             if len(p.split()) < 3:
@@ -258,7 +291,7 @@ def lead_of(pages: Sequence[str]) -> str:
             for sj in subjects:            # a press release repeats the letter's subject as its headline: said once
                 if p.lower().startswith(sj.lower()):
                     p = p[len(sj):].lstrip(" .:-–—")
-            p = _PREAMBLE.sub("", _CIRCULAR.sub(" ", _REGULATION.sub(" ", p))).strip()
+            p = _PREAMBLE.sub("", _REG_TAIL.sub(" ", _CIRCULAR.sub(" ", _REGULATION.sub(" ", p)))).strip().lstrip("-–— ")
             p = _ENCLOSE.sub("", p).strip()
             p = _LINK.sub("", p)
         p = _SPACE.sub(" ", _URL.sub("", p)).strip(" ,;")
@@ -274,14 +307,22 @@ def lead_of(pages: Sequence[str]) -> str:
 # ------------------------------------------------------------------ the nightly job
 # Task #469: the version of lead_of's rules. A filing whose PDF lead was taken with other rules is read again (filing_reads.rules, migration 158),
 # so a better lead replaces the cover letter's procedural sentences; the new text's hash makes news-sentiment score it again by itself.
-LEAD_RULES = "lead-2"
+LEAD_RULES = "lead-3"
 PENDING_SQL = """
 SELECT f.id, f.kind, f.title, f.category, f.link, f.lead FROM feed_items f LEFT JOIN filing_reads r ON r.feed_id = f.id
 WHERE f.kind IN ('news', 'result', 'document') AND f.auto AND f.source = $1 AND coalesce(f.summary, '') = ''
   AND (f.lead IS NULL OR (f.lead_src = 'pdf' AND r.rules IS DISTINCT FROM $4))
   AND f.link ~* '^https://([a-z0-9-]+\\.)*(nseindia\\.(com|in)|bseindia\\.com)/' AND f.item_date >= $2
-  AND (r.feed_id IS NULL OR (r.retry_after IS NOT NULL AND r.retry_after <= now()) OR (r.status = 'ok' AND r.rules IS DISTINCT FROM $4))
+  AND (r.feed_id IS NULL OR (r.retry_after IS NOT NULL AND (r.retry_after <= now() OR (r.status = 'failed' AND r.tries = 1 AND r.reason ~ $5)))
+       OR (r.status = 'ok' AND r.rules IS DISTINCT FROM $4))
 ORDER BY f.item_date DESC, f.id DESC LIMIT $3"""
+# Task #469 (30 Nov 2026): a file refused at nsearchives.nseindia.com before the job asked NSE's other address (#1136, 29 Nov 2026) was kept as failed with
+# its 3-day wait, so the newest filings of the largest companies (L&T's order wins among them) had no PDF lead until about 2 Dec. Such a refusal is
+# the only one whose stored reason ends at the .com refusal: since #1136 a refused NSE file is first asked at .in and its reason names what .in did
+# ("...; nsearchives.nseindia.in refused it too"). Those files are asked again now, once, newest first in the same queue: the retry records the new
+# reason (or reads the file) and its second try, so the row never matches again (tries = 1 makes "once" hold whatever the reason), and a
+# further failure waits 9 days as before.
+REFUSED_BEFORE_MIRROR = r"^refused: nsearchives\.nseindia\.com refused the request \((?:401|403)\)$"
 SAVE_LEAD_SQL = "UPDATE feed_items SET lead = $2, lead_src = 'pdf' WHERE id = $1 AND (lead IS NULL OR lead_src = 'pdf')"
 # A lead taken with older rules that the new rules find to be only the letter's furniture: removed, so the filing is Not scored instead of 0.00.
 DROP_LEAD_SQL = "UPDATE feed_items SET lead = NULL, lead_src = NULL WHERE id = $1 AND lead_src = 'pdf'"
@@ -321,7 +362,7 @@ async def read_pending(store, limit: int = 300, max_minutes: float = 20.0, fetch
     await load_routine(store)      # task #469: the team's routine category table (never raises; the built-in list when it cannot be read)
     since = date.today() - timedelta(days=lookback_days)
     async with store.pool.acquire() as conn:
-        rows = await conn.fetch(PENDING_SQL, FILING_SOURCE, since, limit * 3, LEAD_RULES)     # routine ones are skipped below, so a few more are asked for
+        rows = await conn.fetch(PENDING_SQL, FILING_SOURCE, since, limit * 3, LEAD_RULES, REFUSED_BEFORE_MIRROR)     # routine ones are skipped below, so a few more are asked for
     wanted = [r for r in rows if not is_routine(r["kind"], r["category"], r["title"])
               and not BIG_REPORT.search(f"{r['category'] or ''} {r['title'] or ''}")]
     todo = wanted[:limit]

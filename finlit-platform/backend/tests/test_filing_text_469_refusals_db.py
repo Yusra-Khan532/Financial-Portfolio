@@ -40,7 +40,8 @@ class RefusingFetcher:
         self.asked.append(url)
         if url in self.refuse:
             self.blocked[host] = f"{host} refused the request (403)"
-            raise T.Blocked(self.blocked[host])
+            # since #1136 the real fetcher asks an NSE file at nsearchives.nseindia.in before it gives up, and says so (Fetcher.pdf)
+            raise T.Blocked(self.blocked[host] + ("; nsearchives.nseindia.in refused it too" if host in T.ARCHIVE_MIRROR else ""))
         if url not in self.files:
             raise T.FetchFailed("HTTP 404")
         return self.files[url]
