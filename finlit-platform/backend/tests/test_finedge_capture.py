@@ -112,6 +112,7 @@ def test_redaction_of_text_logs_and_bodies(caplog):
 
 def test_the_job_is_registered_in_the_audit_lane_resumable_with_a_probe():
     x = by_name({})["finedge-export"]
+    assert x.priority < by_name({})["finedge-capture"].priority             # a finished tier is exported before the always-busy capture takes the lane
     assert x.cls == "audit" and x.resumable and x.probe == "finedge-export" and "--if-due" in x.args and "finedge-export" in probes.build(SimpleNamespace())
     j = by_name({})["finedge-capture"]
     assert j.cls == "audit" and j.resumable and limit_policy(j) == "resume" and j.probe == "finedge-capture" and j.priority > 63
@@ -165,6 +166,8 @@ async def _reset(store):  # noqa: F811
         await conn.execute("TRUNCATE finedge_plan, finedge_raw")
         await conn.execute("DELETE FROM flows_meta WHERE key LIKE 'finedge-capture:%'")
         await conn.execute("DELETE FROM job_runs WHERE job = ANY($1::text[])", list(fc.YIELD_TO_JOBS))
+        await conn.execute("DELETE FROM data_source_log")          # Part 13 switches left by another test file (one database per CI shard)
+        await conn.execute("DELETE FROM data_source_mode")
 
 
 @pytest.mark.integration
@@ -250,30 +253,31 @@ async def test_the_weekly_recheck_matches_and_the_export_resumes_with_matching_c
         still = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE recheck OR state = 'pending'")
     assert rc["picked"] >= 1 and rc["same"] == rc["picked"] and rc["changed"] == 0 and rc["unanswered"] == 0 and still == 0
     assert await fc.has_work(store) is False                                  # quiet until next week
-    # the export: its own job, tier by tier; a stop after the first tier carries on next run, then the manifest
+    # the export: its own job, tier by tier, each with its own manifest; a stop mid-way carries on next run
     assert await fc.export_due(store) is True
     clock = iter([0, 0, 1e9] + [1e9] * 100)
     roomy = lambda: {"total": 10**12, "used": 10**11, "free": 9 * 10**11}   # noqa: E731  (the test machine's own disk may be fuller)
     first = await fc.export(store, str(tmp_path), max_minutes=1, clock=lambda: next(clock), disk_bytes=roomy)
-    assert first["status"] == "continues" and first["tiersLeft"] and list(tmp_path.glob("finedge_tier*_p001_*.ndjson.gz"))   # stopped mid-way, part kept
+    assert first["status"] == "continues" and list(tmp_path.glob("finedge_tier*_p001_*.ndjson.gz"))   # stopped mid-way, part kept
     (tmp_path / "junk.part").write_text("half")
     done = await fc.export(store, str(tmp_path), max_minutes=40, disk_bytes=roomy)
-    assert done["status"] == "done" and done["countsMatch"] is True and not list(tmp_path.glob("*.part"))
-    manifest = json.loads(next(tmp_path.glob("manifest_*.json")).read_text())
-    assert manifest["countsMatch"] and all(f["lines"] == f["expected"] > 0 for f in manifest["files"].values())
-    first_line = json.loads(gzip.open(tmp_path / manifest["files"]["2"]["parts"][0]["file"], "rt").readline())
-    assert first_line["source"] == "finedge" and "token" not in json.dumps(first_line["params"])
+    assert done["status"] == "done" and all(w["countsMatch"] for w in done["written"]) and not list(tmp_path.glob("*.part"))
+    manifests = {json.loads(m.read_text())["tier"]: json.loads(m.read_text()) for m in tmp_path.glob("manifest_tier*_*.json")}
+    assert set(manifests) >= {2} and all(m["countsMatch"] and m["finished"] and m["lines"] == m["expected"] > 0 for m in manifests.values())
+    two = manifests[2]
+    assert two["sourceHosts"] == {"data.finedgeapi.com": two["lines"]} and two["finedge_mode_left_at"] == "" and two["fetchedFrom"] <= two["fetchedTo"]
     from datetime import datetime as _when
-    for f in manifest["files"].values():                                     # Part 13: every record says where and when it was fetched
-        for part in f["parts"]:
-            for line in gzip.open(tmp_path / part["file"], "rt"):
+    for m in manifests.values():                                              # Part 13: every record says where and when it was fetched
+        for f in m["files"]:
+            assert f["sha256"] == fc._sha_file(tmp_path / f["file"])
+            for line in gzip.open(tmp_path / f["file"], "rt"):
                 rec = json.loads(line)
                 assert rec["source_host"] == "data.finedgeapi.com" and _when.fromisoformat(rec["fetched_at"]).tzinfo is not None
+    first_line = json.loads(gzip.open(tmp_path / two["files"][0]["file"], "rt").readline())
+    assert first_line["source"] == "finedge" and "token" not in json.dumps(first_line["params"])
     import hashlib
     assert hashlib.sha256(first_line["body_text"].encode("utf-8")).hexdigest() == first_line["sha256"]   # the export holds the answer exactly
-    assert await fc.export_due(store) is False
-    full = await fc.export(store, str(tmp_path / "x"), disk_bytes=lambda: {"total": 10**12, "used": 800 * 10**9, "free": 200 * 10**9})
-    assert full["status"] == "disk"                                           # never past 80% of the disk
+    assert await fc.export_due(store) is False                                # every tier exported: nothing due until newer answers
 
 
 @pytest.mark.integration
@@ -799,3 +803,82 @@ async def test_a_dataset_on_the_platform_is_not_captured_and_says_why(store):  #
     finally:
         async with store.pool.acquire() as conn:
             await conn.execute("DELETE FROM data_source_mode")
+
+
+
+# ------------------------------------------------------------------------------------------------ the export, tier by tier (30 Nov 2026, the platform's loader)
+@pytest.mark.integration
+async def test_each_tier_is_exported_as_soon_as_it_is_finished_with_its_own_manifest(store, tmp_path):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM data_source_log")
+        await conn.execute("DELETE FROM data_source_mode")
+        await conn.execute("DELETE FROM flows_meta WHERE key LIKE 'finedge-capture:export%'")
+        await fc.insert_rows(conn, fc.market_rows(TODAY)[:3] + fc.company_rows("TCS", 1, TODAY)[:6])
+        tiers = sorted({r["tier"] for r in await conn.fetch("SELECT DISTINCT tier FROM finedge_plan")})
+        assert 0 in tiers and len(tiers) > 1
+        for r in await conn.fetch("SELECT * FROM finedge_plan WHERE tier = 0"):            # tier 0 answered; the others still waiting
+            await fc.store_answer(conn, {**dict(r), "params": json.loads(r["params"]) if isinstance(r["params"], str) else r["params"]}, 200,
+                                  b'{"data": [{"date": "2026-11-28", "value": 1}]}', "capture")
+        await conn.execute("UPDATE finedge_plan SET state = 'ok', done_at = now() WHERE tier = 0")
+    roomy = lambda: {"total": 10**12, "used": 10**11, "free": 9 * 10**11}   # noqa: E731
+    assert await fc.export_due(store) is True
+    res = await fc.export(store, str(tmp_path), disk_bytes=roomy)
+    assert [w["tier"] for w in res["written"]] == [0]                         # only tier 0: the others still have requests waiting
+    m0 = json.loads(next(tmp_path.glob("manifest_tier0_*.json")).read_text())
+    assert (m0["tier"], m0["lines"], m0["expected"], m0["finished"], m0["countsMatch"]) == (0, 3, 3, True, True)
+    assert m0["files"][0]["file"].startswith("finedge_tier0_p001_") and m0["files"][0]["sha256"] == fc._sha_file(tmp_path / m0["files"][0]["file"])
+    assert m0["sourceHosts"] == {"data.finedgeapi.com": 3} and m0["finedge_mode_left_at"] == "" and m0["finedge_mode_left"] is None
+    assert m0["finedge_served_until"] == ""
+    assert not list(tmp_path.glob("manifest_tier1_*.json")) and await fc.export_due(store) is False
+    # a dataset leaves finedge mode (Part 13): the next manifest says when; the next tier goes out as soon as it is finished
+    from finlit import data_source as dsrc
+    await dsrc.set_mode(store.pool, store.redis, "owner@example.com", "dividends", "shadow")
+    nxt = tiers[1]
+    async with store.pool.acquire() as conn:
+        for r in await conn.fetch("SELECT * FROM finedge_plan WHERE tier = $1", nxt):
+            await fc.store_answer(conn, {**dict(r), "params": json.loads(r["params"]) if isinstance(r["params"], str) else r["params"]}, 200, b'{"data": [1]}', "capture")
+        await conn.execute("UPDATE finedge_plan SET state = 'ok', done_at = now() WHERE tier = $1", nxt)
+        left = await conn.fetchval("SELECT at FROM data_source_log ORDER BY id LIMIT 1")
+    res = await fc.export(store, str(tmp_path), disk_bytes=roomy)
+    assert [w["tier"] for w in res["written"]] == [nxt]
+    m1 = json.loads(next(tmp_path.glob(f"manifest_tier{nxt}_*.json")).read_text())
+    assert m1["finedge_mode_left_at"] == left.astimezone(__import__("datetime").timezone.utc).isoformat(timespec="seconds")
+    assert m1["finedge_mode_left"] == {"dataset": "dividends", "to": "shadow", "via": "dataset"} and m1["countsMatch"]
+    assert m1["finedge_served_until"] == ""                                   # shadow still serves FinEdge's answers
+    async with store.pool.acquire() as conn:
+        summary = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", fc.META_EXPORT))
+        await conn.execute("DELETE FROM data_source_log")
+        await conn.execute("DELETE FROM data_source_mode")
+    assert set(summary["tiers"]) == {"0", str(nxt)} and summary["countsMatch"]
+    await store.redis.delete("dataplatform:modes")
+
+
+@pytest.mark.integration
+async def test_a_tier_export_never_fills_the_disk(store, tmp_path):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key LIKE 'finedge-capture:export%'")
+        await fc.insert_rows(conn, fc.market_rows(TODAY)[:2])
+        for r in await conn.fetch("SELECT * FROM finedge_plan"):
+            await fc.store_answer(conn, {**dict(r), "params": json.loads(r["params"]) if isinstance(r["params"], str) else r["params"]}, 200, b'{"data": [1]}', "capture")
+        await conn.execute("UPDATE finedge_plan SET state = 'ok'")
+    full = await fc.export(store, str(tmp_path), disk_bytes=lambda: {"total": 10**12, "used": 800 * 10**9, "free": 200 * 10**9})
+    assert full["status"] == "disk" and not list(tmp_path.glob("manifest_*"))   # never past 80% of the disk
+    assert await fc.export_due(store) is True                                # it carries on when there is room
+
+
+
+@pytest.mark.integration
+async def test_a_tier_whose_requests_all_failed_is_still_exported(store, tmp_path):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key LIKE 'finedge-capture:export%'")
+        await fc.insert_rows(conn, fc.market_rows(TODAY)[:2])
+        for r in await conn.fetch("SELECT * FROM finedge_plan"):
+            await fc.store_answer(conn, {**dict(r), "params": json.loads(r["params"]) if isinstance(r["params"], str) else r["params"]}, 400,
+                                  b'{"message": "not available"}', "capture")
+        await conn.execute("UPDATE finedge_plan SET state = 'failed', reason = 'HTTP 400'")
+    assert await fc.export_due(store) is True                                # nothing pending, refusals held: the tier is finished
+    res = await fc.export(store, str(tmp_path), disk_bytes=lambda: {"total": 10**12, "used": 10**11, "free": 9 * 10**11})
+    assert [w["tier"] for w in res["written"]] == [0] and res["written"][0]["lines"] == 2

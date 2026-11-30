@@ -2,7 +2,7 @@
 
   GET /api/admin/finedge-capture   administrators: the whole completeness report (per tier, endpoint and basis), failure reasons, history depth per
                                    endpoint, the weekly re-check and the last export's manifest.
-  GET /api/jobs/finedge-capture    public and read-only, like /api/jobs/status: counts (planned, ok, empty, failed, split, pending, bytes, time
+  GET /api/jobs/finedge-capture    public and read-only, like /api/jobs/status: each tier export's file names and counts, and counts (planned, ok, empty, failed, split, pending, bytes, time
                                    left, the last run's calls and throttles) and FinEdge's own refusal texts behind failures (the key hidden), never
                                    an answer, a company's data or anything about the key.
 """
@@ -52,4 +52,6 @@ async def public_status(request: Request):
                  "failedReasons": rep.get("failedReasons"), "lastAnswerAt": rep.get("lastAnswerAt"),
                  "recheck": {k: rc.get(k) for k in ("at", "picked", "same", "changed", "unanswered")},
                  "export": {"created_at": ex.get("created_at"), "countsMatch": ex.get("countsMatch"),
-                            "lines": sum(int(f.get("lines") or 0) for f in (ex.get("files") or {}).values())}})
+                            "lines": sum(int(v.get("lines") or 0) for v in (ex.get("tiers") or {}).values()),
+                            "tiers": {k: {x: v.get(x) for x in ("created_at", "manifest", "files", "lines", "expected", "countsMatch", "finedge_mode_left_at")}
+                                      for k, v in sorted((ex.get("tiers") or {}).items())}}})
