@@ -69,3 +69,6 @@
 .gx-cell .csay-t small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gx-cell .csay-t { min-width: 0; }
 .gx-count { font: 600 13px var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; } .gx-max { font-size: 13px; color: var(--warn); }
+/* Task #124: the chart's pencil sits with its other top-right controls; the badge counts its drawings */
+.gx-cell header .gx-draw { position: relative; } .gx-cell header .gx-draw svg { width: 17px; height: 17px; }
+.gx-cell header .gx-draw.on { color: var(--gold); border-color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--s2)); }
