@@ -1973,7 +1973,12 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 line = one_line(res)
                 refused, disk_full = bool((res.get("run") or {}).get("key_refused")), str(res.get("stop") or "").startswith("disk")
                 wrong_host = res.get("status") == "skipped"            # Part 13: FINEDGE_BASE_URL is not FinEdge's own host: nothing captured
-                bad = refused or disk_full or wrong_host
+                limited = bool((res.get("run") or {}).get("dailyLimit"))   # FinEdge's daily limit (owner, 1 Dec 2026): stopped, alerted
+                if res.get("status") == "limit-wait":                  # already stopped for today: no call, recorded as waiting, not a failure
+                    await record_run(store, args.cmd, {"status": "ok", "summary": f"finedge capture: {res.get('stop')}"})
+                    print(f"finedge capture: {res.get('stop')}")
+                    return 0
+                bad = refused or disk_full or wrong_host or limited
                 await record_run(store, args.cmd, {"status": "partial" if bad else "ok", "summary": line if not wrong_host else f"finedge capture: {res.get('stop')}"})
                 print(line if not wrong_host else f"finedge capture: {res.get('stop')}")
                 return PARTIAL_EXIT if bad else 0   # a refused key, a full disk or a wrong host: degraded (visible, alerted), not a crash

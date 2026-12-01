@@ -15,7 +15,7 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
 
 from .auth.routes import NO_STORE, admin_ctx
-from .finedge_capture import META_EXPORT, META_LAST, META_PLAN, META_RECHECK
+from .finedge_capture import META_DAILY, META_EXPORT, META_LAST, META_LIMIT, META_PLAN, META_RECHECK, daily_report
 
 router = APIRouter(prefix="/api")
 
@@ -27,7 +27,8 @@ def _out(body: Any) -> Response:
 async def _metas(request: Request) -> Dict[str, Any]:
     from .flows import get_meta
     async with request.app.state.store.pool.acquire() as conn:
-        return {k: await get_meta(conn, key) for k, key in (("last", META_LAST), ("plan", META_PLAN), ("recheck", META_RECHECK), ("export", META_EXPORT))}
+        return {k: await get_meta(conn, key) for k, key in (("last", META_LAST), ("plan", META_PLAN), ("recheck", META_RECHECK), ("export", META_EXPORT),
+                                                            ("daily", META_DAILY), ("limit", META_LIMIT))}
 
 
 @router.get("/admin/finedge-capture")
@@ -49,7 +50,9 @@ async def public_status(request: Request):
                  "observedPerHour": rep.get("observedPerHour"),
                  "lastRun": {"seconds": last.get("seconds"), **{k: (last.get("run") or {}).get(k) for k in ("calls", "throttled", "pauses", "throttledRun", "failed", "split", "yielded", "skipped")},
                              "notFinEdgeHost": bool((last.get("run") or {}).get("skippedHost"))},   # the host itself stays on the admin page
-                 "failedReasons": rep.get("failedReasons"), "lastAnswerAt": rep.get("lastAnswerAt"),
+                 "failedReasons": rep.get("failedReasons"),
+                 "daily": daily_report(m.get("daily"))[:7],       # each IST day: real calls and throttles an hour (the morning report)
+                 "dailyLimit": {k: (m.get("limit") or {}).get(k) for k in ("at", "status", "day")} if m.get("limit") else None, "lastAnswerAt": rep.get("lastAnswerAt"),
                  "recheck": {k: rc.get(k) for k in ("at", "picked", "same", "changed", "unanswered")},
                  "export": {"created_at": ex.get("created_at"), "countsMatch": ex.get("countsMatch"),
                             "lines": sum(int(v.get("lines") or 0) for v in (ex.get("tiers") or {}).values()),

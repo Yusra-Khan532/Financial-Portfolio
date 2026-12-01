@@ -47,6 +47,14 @@ META_RECHECK = "finedge-capture:recheck"    # the weekly 1% re-check: when it st
 META_EXPORT = "finedge-capture:export"      # the last export's manifest
 META_EXPORT_RUN = "finedge-capture:export-run"   # an export in progress (tiers already written), so the export job continues where it stopped
 META_KEY = "finedge-capture:key-refused"   # when FinEdge last refused the key: the job stays quiet for KEY_QUIET, then tries once
+META_LIMIT = "finedge-capture:daily-limit" # owner, 1 Dec 2026: FinEdge said its daily limit is reached: the capture stops at once, alerts, and waits for the next IST day
+META_DAILY = "finedge-capture:daily"       # per IST day: calls, throttles, pauses, runs and working seconds (the morning report: real calls and throttles an hour)
+SLOW_FIRST_S, SLOW_MAX_S = 300, 1200       # owner, 1 Dec 2026: after a throttle, 1 a second for 5 minutes; a throttle inside that time doubles it (10, 20 min)
+# a daily (or plan) limit, never a burst: a word for the day AND a word for the limit, on a 429, 402 or 403 only ("API rate limit exceeded" or
+# "Too many requests" is a throttle, handled by the slowdown)
+LIMIT_DAY_RE = re.compile(r"\b(daily|per[\s-]day|today|for\s+the\s+day|24[\s-]?hours?|day's)\b", re.I)
+LIMIT_WORD_RE = re.compile(r"\b(limit|quota|exhausted|exceeded|reached|used\s+up)\b", re.I)
+LIMIT_STATUSES = (402, 403, 429)
 KEY_QUIET = timedelta(hours=6)
 MAX_SPLIT_DEPTH = 6                         # a refused window is halved at most this many times
 MAX_REFUSALS = 3                            # a chain whose windows are refused this many times in a row stops walking back
@@ -556,19 +564,79 @@ def overlap(now: Optional[datetime] = None, throttled: bool = False, cap: int = 
 
 
 def run_minutes(now: Optional[datetime] = None, day: float = DAY_MINUTES, night: float = NIGHT_MINUTES) -> float:
-    """A run's own time box: `night` minutes when it starts 00:00-07:00 IST, else `day`."""
+    """A run's own time box (owner, 1 Dec 2026): `night` (50) minutes whenever it starts outside market hours, at night, in the evening and at weekends,
+    ending by 09:00 IST on a weekday morning; `day` (25) minutes in market hours (09:00-16:00 IST on weekdays)."""
     t = (now or datetime.now(IST)).astimezone(IST)
-    return night if NIGHT_HOURS[0] <= t.hour < NIGHT_HOURS[1] else day
+    if market_hours(t):
+        return day
+    if t.weekday() < 5 and (t.hour, t.minute) < MARKET_FROM:
+        to_open = (MARKET_FROM[0] * 60 + MARKET_FROM[1]) - (t.hour * 60 + t.minute)
+        return max(1.0, min(night, to_open - 1))
+    return night
+
+
+SLOW_SETTLE_S = 10.0    # the requests already in flight when a slowdown starts may come back throttled too: one event, not three
+
+
+def next_slow(now: float, slow_until: float, slow_s: float, slow_started: float = float("-inf")) -> Tuple[float, float, float]:
+    """After a throttle: (slow until, slow period, when it started). The run keeps to at most 1 a second for SLOW_FIRST_S; a throttle that comes back
+    inside that time (after the slowdown has taken effect) doubles it (5, 10, 20 minutes, never more); one after it has passed starts again at 5."""
+    if now < slow_until and slow_s:
+        if now - slow_started < SLOW_SETTLE_S:
+            return slow_until, slow_s, slow_started          # the same event (answers of requests already in flight)
+        s = min(SLOW_MAX_S, slow_s * 2)
+        return now + s, s, now
+    return now + SLOW_FIRST_S, SLOW_FIRST_S, now
+
+
+def limit_message(body: Any, status: Optional[int] = 429) -> Optional[str]:
+    """FinEdge's words when the account's DAILY limit is reached (a day word and a limit word, on a 429, 402 or 403), else None. A per-second
+    throttle ("API rate limit exceeded", "Too many requests") is not one. Never the key: the text is redacted and cut."""
+    if status not in LIMIT_STATUSES:
+        return None
+    try:
+        text = (body.decode("utf-8", "replace") if isinstance(body, (bytes, bytearray)) else str(body or ""))[:2000]
+    except Exception:
+        return None
+    return redact(text[:200]).strip() if LIMIT_DAY_RE.search(text) and LIMIT_WORD_RE.search(text) else None
+
+
+async def site_first(client, deadline: float, clock, sleep) -> float:
+    """Owner, 1 Dec 2026: the capture never delays FinLit's own live FinEdge calls. While a visitor waits on a report (the client's yield_to), no new
+    capture request starts, with no time cap (the shared helper holds a bulk job back at most 12 s in 30); the run's own deadline still ends it.
+    Returns the seconds held."""
+    if getattr(client, "yield_to", None) is None:
+        return 0.0
+    held, t0 = 0.0, clock()
+    while clock() < deadline:
+        try:
+            if not await client.yield_to():
+                break
+        except Exception:   # nosec B110 - cannot tell: the shared helper's rule applies
+            await client._yield_to_visitor()
+            break
+        await sleep(0.25)
+    held = clock() - t0
+    return held
+
+
+def limit_alert(meta: Optional[Dict[str, Any]], now: Optional[datetime] = None) -> Optional[Tuple[str, str, str]]:
+    """The admin alert while FinEdge's daily limit stopped the capture (in the last 24 hours): (key, subject, body), else None."""
+    if not meta or not meta.get("at"):
+        return None
+    if meta.get("day") != (now or datetime.now(timezone.utc)).astimezone(IST).date().isoformat():
+        return None                                           # a new IST day: the capture works again
+    return ("finedge:limit", "FinEdge's daily limit is reached: the FinEdge capture stopped",
+            f"FinEdge answered HTTP {meta.get('status')} with a limit message at {meta['at']} ({meta.get('message', '')[:160]}). The capture stopped at once "
+            "and starts again on the next IST day. Visitors are not affected beyond FinEdge's own limit. /api/jobs/finedge-capture shows each day's calls.")
 
 
 def calls_per_hour() -> float:
-    """Requests the job makes in an average hour of the week at the planned pace: 35 market hours at 0.5 a second, the rest at 2 a second; runs work
-    25 of every 30 minutes by day and 50 of every 55 at night (00:00-07:00 IST, never market hours). Throttles slow this down; the estimate does not
-    know about them."""
+    """Requests the job makes in an average hour of the week at the planned pace: 35 market hours at 0.5 a second working 25 of every 30 minutes, the
+    other 133 hours at 2 a second working 50 of every 55 (owner, 1 Dec 2026). Throttles slow this down; the estimate does not know about them."""
     market_h = 5 * ((MARKET_TO[0] * 60 + MARKET_TO[1]) - (MARKET_FROM[0] * 60 + MARKET_FROM[1])) / 60
-    night_h = 7 * (NIGHT_HOURS[1] - NIGHT_HOURS[0])
-    off_day_h = 168 - market_h - night_h
-    per_week = 3600 * (market_h * DUTY_DAY / INTERVAL_MARKET_S + night_h * DUTY_NIGHT / INTERVAL_S + off_day_h * DUTY_DAY / INTERVAL_S)
+    off_h = 168 - market_h
+    per_week = 3600 * (market_h * DUTY_DAY / INTERVAL_MARKET_S + off_h * DUTY_NIGHT / INTERVAL_S)
     return per_week / 168
 
 
@@ -824,6 +892,41 @@ async def report(conn) -> Dict[str, Any]:
             "depth": {r["endpoint"]: {"first": r["first"], "last": r["last"]} for r in depth}}
 
 
+async def record_day(conn, stats: Dict[str, Any], seconds: float, now: datetime) -> None:
+    """Adds one run to its IST day (META_DAILY, the last 14 days kept): calls, throttles, pauses, runs and working seconds, for the morning report. A
+    run that crossed midnight IST is shared between the two days by its time on each."""
+    from .flows import get_meta, set_meta
+    m = await get_meta(conn, META_DAILY) or {}
+    end = now.astimezone(IST)
+    start = end - timedelta(seconds=max(seconds, 0))
+    parts = [(end.date(), 1.0)]
+    if start.date() != end.date() and seconds > 0:
+        before = (datetime.combine(end.date(), datetime.min.time(), IST) - start).total_seconds() / seconds
+        parts = [(start.date(), before), (end.date(), 1.0 - before)]
+    for day, share in parts:
+        key = day.isoformat()
+        d = m.get(key) or {"calls": 0, "throttled": 0, "pauses": 0, "runs": 0, "seconds": 0, "heldForSite": 0}
+        d.update(calls=d["calls"] + round(int(stats.get("calls", 0)) * share), throttled=d["throttled"] + round(int(stats.get("throttled", 0)) * share),
+                 pauses=d["pauses"] + round(int(stats.get("pauses", 0)) * share), runs=d["runs"] + (1 if day == end.date() else 0),
+                 seconds=d["seconds"] + int(seconds * share), heldForSite=round(d.get("heldForSite", 0) + float(stats.get("heldForSite", 0)) * share, 1))
+        m[key] = d
+    await set_meta(conn, META_DAILY, {k: m[k] for k in sorted(m)[-14:]})
+
+
+def daily_report(m: Optional[Dict[str, Any]], now: Optional[datetime] = None) -> List[Dict[str, Any]]:
+    """Each IST day: real calls and throttles an hour of the clock (24 hours, or the hours so far today) and an hour of work."""
+    now = (now or datetime.now(timezone.utc)).astimezone(IST)
+    out = []
+    for day, d in sorted((m or {}).items(), reverse=True):
+        hours = 24.0 if day != now.date().isoformat() else max(now.hour + now.minute / 60, 0.25)
+        work = d["seconds"] / 3600 or None
+        out.append({"day": day, "calls": d["calls"], "throttles": d["throttled"], "pauses": d["pauses"], "runs": d["runs"],
+                    "callsPerHour": round(d["calls"] / hours), "throttlesPerHour": round(d["throttled"] / hours, 1),
+                    "callsPerWorkingHour": round(d["calls"] / work) if work else None, "workingHours": round(work, 1) if work else 0,
+                    "heldForSiteSeconds": d.get("heldForSite", 0)})
+    return out
+
+
 async def record_rate(conn, calls: int, seconds: float, now: datetime, start: Optional[datetime] = None) -> None:
     """Keeps the calls and working seconds of the latest RATE_RUNS runs, with the calls the planned pace for that time of day would have made
     (`expected`, from the pace at the start and at the end): the measured pace behind the time-left estimate."""
@@ -869,11 +972,13 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
                      now_ist, tasks: set, busy=None, skip: Optional[List[str]] = None) -> str:
     """The queue, paced: a new request starts no sooner than pace() after the previous start (asked before every start, so a run crossing 09:00 or
     16:00 IST switches), with at most overlap() requests in flight (1 in market hours, 2 once throttled, else `inflight`). Answers are stored one
-    at a time as they come. A single 429/503 caps the pace at 1 a second for the rest of the run, and each throttle in the last 5 minutes backs it off
+    at a time as they come. A 429/503 caps the pace at 1 a second for 5 minutes (a throttle inside that time doubles it: 10, then 20 minutes; owner,
+    1 Dec 2026), and each throttle in the last 5 minutes backs it off
     further (1, 2, 4, 8 s; one at a time from the second); 5 in 5 minutes pause it 10 minutes (no new start, the ones in flight finish), after which
     the run carries on at one every 2 seconds or slower, one at a time. A refused key: nothing new starts, the ones in flight finish, then the run ends."""
     throttles: List[float] = []
-    throttled_run, pause_due, refused = False, False, None
+    throttled_run, pause_due, refused, limited = False, False, None, None
+    slow_until, slow_s, slow_started = float("-inf"), 0.0, float("-inf")
     last_disk, last_busy, next_start = -1e9, -1e9, clock()
     claim_more, stop = True, "time is up; the next run carries on"
     drained = False                    # the queue had nothing due: ask again only after an answer in flight is stored (it may plan new requests)
@@ -881,8 +986,9 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
         now = clock()
         throttles = [x for x in throttles if now - x < THROTTLE_WINDOW_S]
         recent = len(throttles) + (2 if stats["pauses"] else 0)   # after a pause the run never goes back to the pace that drew 5 throttles
-        limit = inflight if interval is not None else overlap(now_ist(), throttled_run, inflight, recent)   # `interval`: tests only
-        starting = claim_more and refused is None and not pause_due and now < deadline
+        slow = now < slow_until                                   # after a throttle: 1 a second for the slow period (5, 10, 20 minutes), then the planned pace
+        limit = inflight if interval is not None else overlap(now_ist(), slow, inflight, recent)   # `interval`: tests only
+        starting = claim_more and refused is None and limited is None and not pause_due and now < deadline
         if starting and now - last_disk >= 60:
             pct, last_disk = disk(), now
             if pct is not None and pct >= DISK_STOP_PCT:
@@ -901,7 +1007,11 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
                 stop, claim_more, starting = yield_reason(other), False, False
                 stats["yielded"] = other
         if starting and not drained and len(tasks) < limit and now >= next_start:
-            await client._yield_to_visitor()           # a visitor waiting goes first; the pace counts from when this request really goes out
+            held = await site_first(client, deadline, clock, sleep)   # the site's own FinEdge calls always go first; the pace counts from when this request goes out
+            if held:
+                stats["heldForSite"] = round(stats.get("heldForSite", 0) + held, 1)
+                if clock() >= deadline:
+                    continue
             async with store.pool.acquire() as conn:
                 row = await _claim(conn, skip)
             if row is None:
@@ -913,12 +1023,15 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
                 stats["calls"] += 1
                 sent = clock()
                 tasks.add(asyncio.ensure_future(_fetch(client, row)))
-                next_start = sent + (interval if interval is not None else pace(now_ist(), throttled_run, recent))   # `interval`: tests only
+                next_start = sent + (interval if interval is not None else pace(now_ist(), slow, recent))   # `interval`: tests only
                 continue
         if not tasks:
             if refused is not None:
                 stats["throttledRun"] = throttled_run
                 raise KeyRefused(refused)
+            if limited is not None:
+                stats["throttledRun"] = throttled_run
+                return limited
             if pause_due:                                  # 5 throttles in 5 minutes: the run waits 10 minutes, then carries on
                 pause_due = False
                 await sleep(THROTTLE_PAUSE_S)
@@ -936,9 +1049,20 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
             tasks.discard(t)
             row, status, body, exc = t.result()
             before = (stats["recheck_same"], stats["recheck_changed"], stats["recheck_unanswered"])
+            said = limit_message(body, status) if exc is None and status is not None else None
             if exc is not None:
                 async with store.pool.acquire() as conn:
                     await _retry_later(conn, row, f"network: {redact(exc)}", stats)
+            elif said:                                     # FinEdge's daily limit: stop at once (nothing new starts), alert, wait for the next IST day
+                async with store.pool.acquire() as conn:
+                    await _undo_claim(conn, row, timedelta(0))
+                    from .flows import set_meta
+                    await set_meta(conn, META_LIMIT, {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "status": status, "message": said,
+                                                      "day": datetime.now(IST).date().isoformat()})
+                stats["dailyLimit"] = status
+                if limited is None:
+                    limited = f"FinEdge says its daily limit is reached (HTTP {status}): the capture stopped at once and starts again on the next IST day"
+                    claim_more, stop = False, limited
             elif status in (401, 403):
                 async with store.pool.acquire() as conn:
                     await _undo_claim(conn, row, timedelta(0))
@@ -948,6 +1072,8 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
                 throttled_run = True
                 tnow = clock()
                 throttles = [x for x in throttles if tnow - x < THROTTLE_WINDOW_S] + [tnow]
+                slow_until, slow_s, slow_started = next_slow(tnow, slow_until, slow_s, slow_started)
+                stats["slowMinutes"] = max(stats.get("slowMinutes", 0), round(slow_s / 60))
                 next_start = max(next_start, tnow + (INTERVAL_THROTTLED_S if interval is not None else pace(now_ist(), True, len(throttles) + (2 if stats["pauses"] else 0))))
                 async with store.pool.acquire() as conn:
                     await _throttled(conn, row, status, stats)
@@ -996,6 +1122,10 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
             prev = await get_meta(conn, META_LAST) or {}
             await set_meta(conn, META_LAST, {**prev, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stop": stop, "seconds": 0, "run": stats})
         return {"status": "skipped", "stop": stop, "run": stats}
+    async with store.pool.acquire() as conn:
+        lim = await get_meta(conn, META_LIMIT)
+    if lim and lim.get("day") == now_ist().date().isoformat():
+        return {"status": "limit-wait", "stop": f"FinEdge's daily limit was reached at {lim.get('at')}: the capture waits for the next IST day", "run": stats}
     async with store.pool.acquire() as lock_conn:
         if not await lock_conn.fetchval("SELECT pg_try_advisory_lock(hashtext('finedge-capture'))"):
             return {"status": "busy", "stop": "another capture run holds the lock", "run": stats}
@@ -1049,6 +1179,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                     await set_meta(conn, META_KEY, {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "status": exc.status})
             async with store.pool.acquire() as conn:
                 await record_rate(conn, stats.get("calls", 0), clock() - started, now_ist(), started_ist)
+                await record_day(conn, stats, clock() - started, now_ist())
                 rep = await report(conn)
                 summary = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stop": redact(stop), "seconds": round(clock() - started),
                            "run": stats, "plan": plan_info, "recheckStarted": recheck, "disk": disk(), "report": rep,
@@ -1340,6 +1471,9 @@ async def has_work(store) -> bool:
     async with store.pool.acquire() as conn:
         refused = await get_meta(conn, META_KEY)
         if refused and now - datetime.fromisoformat(refused["at"]) < KEY_QUIET:
+            return False
+        lim = await get_meta(conn, META_LIMIT)
+        if lim and lim.get("day") == datetime.now(IST).date().isoformat():   # FinEdge's daily limit: quiet until the next IST day
             return False
         if await other_job_running(conn):              # prism first: the capture is not started while it runs, and starts again once it ends
             return False
