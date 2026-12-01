@@ -17,6 +17,11 @@ def test_score_all_stops_by_itself_before_the_supervisor_limit():
     assert float(j.args[i + 1]) <= j.max_runtime_min - 15        # its own budget ends well before the watchdog (both were 90: every run was killed as a timeout)
 
 
+def test_prism_starts_at_most_every_two_hours_outside_its_windows():
+    j = {x.name: x for x in build_jobs({})}["prism"]
+    assert j.interval_min == 120 and j.min_gap_min == 120 and j.probe == "prism"     # each start makes the FinEdge capture step aside (1 Dec 2026)
+
+
 def test_names_are_unique_priorities_sane_and_prerequisites_exist():
     jobs = build_jobs(ENV)
     names = [j.name for j in jobs]

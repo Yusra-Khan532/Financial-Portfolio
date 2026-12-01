@@ -19,7 +19,9 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
 
     async def prism() -> Optional[bool]:
         from .. import prism as prism_mod
-        return bool(await prism_mod._pending(store, "consolidated", 7, 1, []))
+        # 1 Dec 2026: the companies left out after a failed calculation are left out here too (it used to pass [], so one company that could not be
+        # rated kept the probe true and the job restarting every few minutes, each time making the FinEdge capture step aside)
+        return bool(await prism_mod._pending(store, "consolidated", 7, 1, await prism_mod.failed_skip(store.redis, "consolidated")))
 
     async def ath() -> Optional[bool]:
         async with store.pool.acquire() as conn:   # a company with a stored report but no stored all-time high
