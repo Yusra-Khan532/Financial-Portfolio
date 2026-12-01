@@ -9,7 +9,9 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .provider_compare import TOLERANCE_PCT
 
-ROW_KEYS = ("date", "period", "year", "fiscal_year", "quarter", "record_date", "ex_date", "announcement_date", "symbol", "code", "index_symbol",
+# 1 Dec 2026 (Part 13R): period_end and header first. Quarterly rows share a year (Reliance's 33 quarterly P&L rows were 9 keys, later quarters
+# overwriting earlier ones) and the TTM and "Mar 2026" ratio rows did too.
+ROW_KEYS = ("period_end", "header", "date", "period", "year", "fiscal_year", "quarter", "record_date", "ex_date", "announcement_date", "symbol", "code", "index_symbol",
             "isin", "name", "category", "type")
 LIST_KEYS = ("data", "results", "items", "financials", "rows", "records", "values", "list")
 MAX_FIELDS = 4000

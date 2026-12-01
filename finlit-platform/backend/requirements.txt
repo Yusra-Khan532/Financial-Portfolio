@@ -28,3 +28,6 @@ anthropic==2.10.0        # Ask FinLit AI (finlit/ask): the official SDK, async s
 # News sentiment (task #365, finlit/sentiment.py): the int8 ONNX model and its tokenizer, read without PyTorch (the model is exported at image build)
 onnxruntime==1.20.1
 tokenizers==0.20.3
+# Part 13R: the company report PDFs for the Console's FinEdge vs FinLit Data platform comparison (finlit/report_pdf.py). Imported only by that job and
+# the Console download, never by a visitor's page. Fonts: DejaVu Sans (finlit/assets/fonts, Bitstream Vera licence) for ₹, − and ▲▼.
+reportlab==4.5.1

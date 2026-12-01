@@ -17,4 +17,7 @@
 .ds .ds-off td { background: var(--warn-soft); }
 .ds .ds-field { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--fs-12); word-break: break-all; }
 .ds .ds-diffs, .ds .ds-parts { margin: 0.5rem 0; padding-left: 1.2rem; font-size: var(--fs-13); }
+.ds .ds-pdfs { margin: 0.25rem 0 0.75rem; font-size: var(--fs-13); }
+.ds .ds-pdfs > button { margin-right: 0.5rem; }
+.ds .ds-lag { margin: 0.75rem 0; padding: 0.6rem 0.9rem; border-radius: var(--r-ctl); background: var(--warn-soft); border: 1px solid var(--warn); font-size: var(--fs-13); }
 @media (max-width: 640px) { .ds .ds-main { flex-direction: column; align-items: stretch; } }

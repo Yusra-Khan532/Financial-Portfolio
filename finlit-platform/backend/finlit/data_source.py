@@ -19,8 +19,10 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 from zoneinfo import ZoneInfo
 
+from . import compare_classify as cc
 from . import dataplatform as dp
 from .dataplatform_compare import compare_payloads, side_by_side
+from .normalize.events import corporate_actions
 
 log = logging.getLogger("finlit.data_source")
 IST = ZoneInfo("Asia/Kolkata")
@@ -388,8 +390,8 @@ async def run_night(store, settings, max_minutes: float = 45.0, clock=time.monot
 
 
 # ------------------------------------------------------------------------------------------------ the Console compare view
-COMPARE_KEYS = ("profile", "quote", "pl_annual", "bs_annual", "pl_quarterly", "ratios_pr", "ratios_le", "basic", "annual_price_ratios", "shareholding",
-                "dividends", "segments", "peers")
+COMPARE_KEYS = ("profile", "quote", "pl_annual", "bs_annual", "cf_annual", "pl_quarterly", "ratios_pr", "ratios_le", "basic", "annual_price_ratios",
+                "shareholding", "dividends", "corporate_actions", "segments", "peers")
 SOURCE_HINTS = ("source", "_source", "filing", "filing_date", "filed_on", "as_of", "asOf", "_meta")
 
 
@@ -401,50 +403,99 @@ def _platform_source(payload: Any) -> str:
     return "FinLit Data platform"
 
 
-async def compare_company(settings, symbol: str, statement: str = "consolidated", fe_client=None, pf_client=None) -> Dict[str, Any]:
+def _ist_today() -> date:
+    return (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).date()
+
+
+async def compare_company(settings, symbol: str, statement: str = "consolidated", fe_client=None, pf_client=None, today: Optional[date] = None,
+                          fe_bundle: Optional[Dict[str, Any]] = None, pf_bundle: Optional[Dict[str, Any]] = None,
+                          pf_answers: Optional[Dict[str, Dict[str, Any]]] = None) -> Dict[str, Any]:
     """Both sources for one company, field by field: FinEdge asked directly (never routed; when FinEdge does not answer, its stored copy), the
-    platform asked directly. Works whichever source is live."""
+    platform asked directly. Works whichever source is live.
+
+    Part 13R: every row also gets its category (same / differs / missing_ours / only_ours / lagging), the reason where one is known, its report
+    section and its period; every part its newest period on each side and their ages; the result a page-1 summary (compare_classify.summarize).
+    The report PDFs pass the bundles they already fetched (fe_bundle, pf_bundle and the platform's status and X-FDP-Source per part in pf_answers),
+    so the comparison asks neither source again."""
     from .finedge import FinEdgeClient, FinEdgeError, bundle_requests
-    reqs = {k: v for k, v in bundle_requests(symbol, statement).items() if k in COMPARE_KEYS}
-    own_fe, own_pf = fe_client is None, pf_client is None
-    fe_client = fe_client or FinEdgeClient(settings, routed=False)
-    pf_client = pf_client or (dp.platform_client(settings) if dp.platform_configured(settings) else None)
-    rows: List[Dict[str, Any]] = []
-    parts = []
+    today = today or _ist_today()
+    basis = (fe_bundle or {}).get("statement") or statement
+    reqs = {k: v for k, v in bundle_requests(symbol, basis).items() if k in COMPARE_KEYS}
+    prefetched = fe_bundle is not None and pf_bundle is not None
+    own_fe, own_pf = fe_client is None and not prefetched, pf_client is None and not prefetched
+    if not prefetched:
+        fe_client = fe_client or FinEdgeClient(settings, routed=False)
+        pf_client = pf_client or (dp.platform_client(settings) if dp.platform_configured(settings) else None)
+    got: List[Dict[str, Any]] = []
     try:
         for key, (path, params, timeout) in reqs.items():
-            fe, fe_src, pf, pf_src, hdr = None, "FinEdge (live)", None, "FinLit Data platform", None
-            try:
-                fe = await fe_client.get(path, params, timeout=timeout, retries=0)
-            except (FinEdgeError, Exception):
-                got = await dp.frozen(path, params)
-                if got:
-                    fe, fe_src = got[0], f"FinEdge (stored {got[1][:10]})"
-                else:
-                    fe_src = "FinEdge (no answer)"
-            if pf_client is not None:
-                st, pf, hdr = await dp.ask_platform_full(pf_client, path, params)
+            fe, fe_src, pf, pf_src, hdr, st = None, "FinEdge (live)", None, "FinLit Data platform", None, None
+            if prefetched:
+                fe = fe_bundle.get(key)
+                fe_src = "FinEdge (live)" if fe is not None else f"FinEdge (no answer{_why(fe_bundle, key)})"
+                ans = (pf_answers or {}).get(key) or {}
+                pf, st, hdr = pf_bundle.get(key), ans.get("status"), ans.get("source")
+                configured = bool(ans) or pf is not None
                 pf_src = _platform_source(pf) if pf is not None else f"FinLit Data platform (no answer{'' if st is None else ', HTTP ' + str(st)})"
-                hdr = dp.redact_secrets(hdr)[:40] if hdr else None
             else:
-                pf_src = "FinLit Data platform (key not set)"
-            ds = dp.dataset_of(path) or "unmapped"
-            part = side_by_side(fe, pf)
-            parts.append({"part": key, "dataset": ds, "finedgeSource": fe_src, "platformSource": pf_src, "fields": len(part), "off": sum(1 for r in part if r["off"]),
-                          "fdpSource": hdr if pf_client is not None else None})
-            for r in part:
-                rows.append({"part": key, "dataset": ds, **r, "finedgeSource": fe_src, "platformSource": pf_src})
+                try:
+                    fe = await fe_client.get(path, params, timeout=timeout, retries=0)
+                except (FinEdgeError, Exception):
+                    stored = await dp.frozen(path, params)
+                    if stored:
+                        fe, fe_src = stored[0], f"FinEdge (stored {stored[1][:10]})"
+                    else:
+                        fe_src = "FinEdge (no answer)"
+                configured = pf_client is not None
+                if configured:
+                    st, pf, hdr = await dp.ask_platform_full(pf_client, path, params)
+                    pf_src = _platform_source(pf) if pf is not None else f"FinLit Data platform (no answer{'' if st is None else ', HTTP ' + str(st)})"
+                else:
+                    pf_src = "FinLit Data platform (key not set)"
+            hdr = dp.redact_secrets(hdr)[:40] if hdr else None
+            got.append({"key": key, "path": path, "fe": fe, "fe_src": fe_src, "pf": pf, "pf_src": pf_src, "hdr": hdr, "configured": configured})
     finally:
-        if own_fe:
+        if own_fe and fe_client is not None:
             await fe_client.aclose()
         if own_pf and pf_client is not None:
             await pf_client.aclose()
+    by_key = {g["key"]: g["fe"] for g in got}
+    try:
+        actions = corporate_actions(by_key.get("dividends"), by_key.get("corporate_actions"))
+    except Exception:   # a malformed answer only costs the per-share reason, never the comparison
+        actions = []
+    rows: List[Dict[str, Any]] = []
+    parts = []
+    blank = 0
+    for g in got:
+        key, fe, pf, hdr = g["key"], g["fe"], g["pf"], g["hdr"]
+        ds = dp.dataset_of(g["path"]) or "unmapped"
+        ctx = cc.part_context(key, fe, pf, hdr, actions, pf_answered=pf is not None)
+        section = cc.PART_SECTION.get(key, "other")
+        every = side_by_side(fe, pf)
+        part = [r for r in every if not (cc._empty(r["finedge"]) and cc._empty(r["platform"]))]   # blank on both sides: not a figure
+        blank += len(every) - len(part)
+        lag = cc.part_lagging(ctx, today)
+        parts.append({"part": key, "dataset": ds, "section": section, "finedgeSource": g["fe_src"], "platformSource": g["pf_src"], "fields": len(part),
+                      "off": sum(1 for r in part if r["off"]), "fdpSource": hdr if g["configured"] else None, **lag})
+        for r in part:
+            cat, code, why, explained = cc.classify(r, ctx)
+            rows.append({"part": key, "dataset": ds, **r, "finedgeSource": g["fe_src"], "platformSource": g["pf_src"], "category": cat,
+                         "reasonCode": code, "reason": why, "explained": explained, "section": section, "period": cc.period_of(r["field"])})
     for r in rows:
         for k in ("finedge", "platform"):
             if isinstance(r[k], str):
                 r[k] = dp.redact_secrets(r[k])
-    return {"symbol": symbol.upper(), "statement": statement, "parts": parts, "rows": rows,
-            "off": sum(1 for r in rows if r["off"]), "fields": len(rows)}
+    summary = cc.summarize(rows, parts)
+    return {"symbol": symbol.upper(), "statement": basis, "parts": parts, "rows": rows,
+            "off": sum(1 for r in rows if r["off"]), "fields": len(rows), "asOf": today.isoformat(), "blankBothSides": blank,
+            "categories": summary["categories"], "sections": summary["sections"], "reasons": summary["reasons"], "top": summary["top"],
+            "lagging": summary["lagging"]}
+
+
+def _why(bundle: Dict[str, Any], key: str) -> str:
+    why = (bundle.get("errors") or {}).get(key)
+    return f", {why}" if why else ""
 
 
 def _cell(v: Any) -> str:
@@ -463,8 +514,11 @@ def _is_number(s: str) -> bool:
 def compare_csv(result: Dict[str, Any]) -> str:
     out = io.StringIO()
     w = csv.writer(out)
-    w.writerow(["Company", "Part", "Dataset", "Field", "FinEdge", "FinLit Data platform", "Difference %", "Over 0.5%", "FinEdge source", "Platform source"])
+    w.writerow(["Company", "Part", "Dataset", "Field", "FinEdge", "FinLit Data platform", "Difference %", "Over 0.5%", "FinEdge source", "Platform source",
+                "Category", "Reason", "Section", "Period"])
     for r in result["rows"]:
         w.writerow([_cell(x) for x in (result["symbol"], r["part"], r["dataset"], r["field"], r["finedge"], r["platform"], r["diffPct"],
-                                        "yes" if r["off"] else "", r["finedgeSource"], r["platformSource"])])
+                                        "yes" if r["off"] else "", r["finedgeSource"], r["platformSource"],
+                                        cc.CATEGORY_LABEL.get(r.get("category") or "", r.get("category") or ""), r.get("reason") or "",
+                                        r.get("section") or "", r.get("period") or "")])
     return out.getvalue()

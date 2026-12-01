@@ -1162,6 +1162,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_fx.add_argument("--out", default=None, help="folder to write into (default: FINEDGE_CAPTURE_EXPORT_DIR, /data/exports/finedge_capture)")
     p_fx.add_argument("--max-minutes", type=float, default=None, help="stop after the tier being written at this many minutes; the next run carries on")
     p_fx.add_argument("--if-due", action="store_true", help="only when the capture queue is empty and there are answers newer than the last export (the job)")
+    p_rp = sub.add_parser("report-pdfs", help="Part 13R: the company report PDFs (FinEdge, FinLit Data Platform, the comparison) for the queued companies, or --symbols")
+    p_rp.add_argument("--symbols", default="", help="comma-separated NSE symbols to make now (the first run: RELIANCE), instead of the Console's queue")
+    p_rp.add_argument("--statement", default="both", choices=("both", "consolidated", "standalone"), help="the accounts' basis (default both)")
+    p_rp.add_argument("--out", default=None, help="folder to write into (default: REPORT_PDF_DIR, /data/exports/reports)")
+    p_rp.add_argument("--max-minutes", type=float, default=20.0, help="start no new company after this many minutes")
     p_sc = sub.add_parser("shadow-compare", help="Part 13: each dataset in shadow mode, every company's stored FinEdge answer asked again of the FinLit Data platform and compared (0.5%)")
     p_sc.add_argument("--max-minutes", type=float, default=45.0, help="start no new comparison after this many minutes; the next run of the same night carries on")
     p_dl = sub.add_parser("refresh-deals", help="NSE's bulk, block and short-selling deals: today's files, then the history one month further back a run")
@@ -1946,6 +1951,19 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                                                                           f"{res['missing']} not on the platform ({res['status']})"})
             print(json.dumps(res, default=str)[:2000])
             return 0
+        if args.cmd == "report-pdfs":   # Part 13R: its own FinEdge client (never routed) and the platform's own; the Console's queue or --symbols
+            from . import report_job
+            syms = [x for x in (args.symbols or "").replace(" ", ",").split(",") if x]
+            res = await report_job.run(store, settings, max_minutes=args.max_minutes, symbols=syms or None, statement=args.statement, out_dir=args.out)
+            for d in res["done"]:
+                print(f"report pdfs {d['symbol']}: " + (f"failed: {d['error']}" if d.get("error") else f"{d['files']} files in {d['dir']}"))
+                for f in d.get("names") or []:
+                    print("  " + f)
+                for n in d.get("notes") or []:
+                    print("  note: " + n)
+            if not res["done"]:
+                print("report pdfs: nothing queued")
+            return 1 if any(d.get("error") for d in res["done"]) else 0
         if args.cmd == "export-finedge-capture":
             from .finedge_capture import EXPORT_DIR, export as capture_export, export_due
             from .jobs.reasons import PARTIAL_EXIT

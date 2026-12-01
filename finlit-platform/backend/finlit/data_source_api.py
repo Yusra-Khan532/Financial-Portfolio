@@ -7,6 +7,9 @@
   POST /api/admin/data-source/undo          {id}: back to the mode before that switch
   POST /api/admin/data-source/finedge-ok    FinEdge answers again: the safety net steps back
   POST /api/admin/data-source/compare       {symbol, statement, format: json | csv}: FinEdge and the platform side by side for one company
+  POST /api/admin/data-source/reports       {symbol, statement}: queue the company report PDFs (Part 13R; the report-pdfs job makes them)
+  GET  /api/admin/data-source/reports/{sym}       their status (queued, running, done, failed) and file names
+  GET  /api/admin/data-source/reports/{sym}/zip   the latest PDFs (FinEdge, FinLit Data Platform, the comparison) and the comparison CSV, one zip
 
 No key is ever in an answer: the platform key is shown only as set / not set."""
 from __future__ import annotations
@@ -85,6 +88,12 @@ class CompareIn(BaseModel):
     format: Literal["json", "csv"] = "json"
 
 
+class ReportsIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    symbol: str = Field(min_length=1, max_length=32)
+    statement: Literal["both", "consolidated", "standalone"] = "both"
+
+
 @router.get("")
 async def state(request: Request, _ctx=Depends(admin_ctx)):
     return _out(await _state(request))
@@ -149,3 +158,49 @@ async def compare(body: CompareIn, request: Request, ctx=Depends(admin_ctx)):
         return Response(content=text, media_type="text/csv; charset=utf-8",
                         headers={**NO_STORE, "Content-Disposition": f'attachment; filename="finedge-vs-platform-{sym}.csv"'})
     return _out(res)
+
+
+# ------------------------------------------------------------------------------------------------ Part 13R: the company report PDFs
+def _report_symbol(symbol: str) -> str:
+    sym = (symbol or "").strip().upper()
+    if not SYMBOL_RE.match(sym):
+        raise HTTPException(status_code=422, detail="unknown symbol")
+    from . import report_job
+    try:
+        return report_job.safe_symbol(sym)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="unknown symbol") from exc
+
+
+@router.post("/reports")
+async def queue_reports(body: ReportsIn, request: Request, ctx=Depends(admin_ctx)):
+    from . import report_job
+    sym = _report_symbol(body.symbol)
+    await limit(request, "data_source_reports", ctx.user_id or "admin", 20, 3600)
+    try:
+        st = await report_job.enqueue(request.app.state.store.pool, sym, body.statement, _actor(ctx))
+    except OverflowError as exc:
+        raise HTTPException(status_code=429, detail=str(exc)) from exc
+    await audit(request.app.state.store.pool, ctx.user_id, "data_source_reports", f"{sym}:{body.statement}", ip_of(request))
+    return _out({**st, "platformKeySet": dp.platform_configured(request.app.state.settings)})
+
+
+@router.get("/reports/{symbol}")
+async def report_status(symbol: str, request: Request, _ctx=Depends(admin_ctx)):
+    from . import report_job
+    sym = _report_symbol(symbol)
+    return _out({**await report_job.status(request.app.state.store.pool, sym), "platformKeySet": dp.platform_configured(request.app.state.settings)})
+
+
+@router.get("/reports/{symbol}/zip")
+async def report_zip(symbol: str, request: Request, ctx=Depends(admin_ctx)):
+    from . import report_job
+    sym = _report_symbol(symbol)
+    st = await report_job.status(request.app.state.store.pool, sym)
+    import asyncio
+    data = await asyncio.to_thread(report_job.zip_latest, sym, st)      # a few MB deflated: off the event loop
+    if data is None:
+        raise HTTPException(status_code=404, detail="No PDFs for this company yet: press Download PDFs and wait until they are made.")
+    await audit(request.app.state.store.pool, ctx.user_id, "data_source_reports_download", sym, ip_of(request))
+    name = f"{report_job._dir_name(sym)}-report-pdfs-{st.get('run')}.zip"
+    return Response(content=data, media_type="application/zip", headers={**NO_STORE, "Content-Disposition": f'attachment; filename="{name}"'})
