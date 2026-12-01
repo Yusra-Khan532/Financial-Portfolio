@@ -891,27 +891,31 @@ async def test_a_tier_whose_requests_all_failed_is_still_exported(store, tmp_pat
 
 # ------------------------------------------------------------------------------------------------ owner, 1 Dec 2026: the slow period, the daily limit, the site first
 def test_the_slow_period_after_a_throttle_doubles_when_throttles_come_back():
-    until, s = fc.next_slow(0, float("-inf"), 0)
-    assert (until, s) == (300, 300)                                            # 5 minutes at 1 a second
-    until, s = fc.next_slow(100, until, s)
+    until, s, st = fc.next_slow(0, float("-inf"), 0)
+    assert (until, s, st) == (300, 300, 0)                                     # 5 minutes at 1 a second
+    assert fc.next_slow(2, until, s, st) == (until, s, st)                     # the other requests already in flight: the same event
+    until, s, st = fc.next_slow(100, until, s, st)
     assert (until, s) == (700, 600)                                            # back inside them: 10 minutes
-    until, s = fc.next_slow(650, until, s)
+    until, s, st = fc.next_slow(650, until, s, st)
     assert (until, s) == (1850, 1200)                                          # 20 minutes ...
-    until, s = fc.next_slow(1800, until, s)
+    until, s, st = fc.next_slow(1800, until, s, st)
     assert s == 1200                                                           # ... never more
-    assert fc.next_slow(5000, until, s) == (5300, 300)                         # a throttle after it ended: 5 minutes again
+    assert fc.next_slow(5000, until, s, st)[:2] == (5300, 300)                 # a throttle after it ended: 5 minutes again
     assert fc.pace(_ist(2026, 11, 29, 20, 0), False, 0) == 0.5                 # once it has passed: the planned pace
 
 
 def test_a_daily_limit_message_is_recognised_and_alerted():
     assert fc.limit_message(b'{"message": "Daily limit exceeded for your plan"}')
-    assert fc.limit_message(b'{"error": "API quota reached"}') and fc.limit_message(b'{"message": "Rate limit reached"}')
-    assert fc.limit_message(b'{"message": "Too many requests"}') is None       # a plain throttle is not the daily limit
+    assert fc.limit_message(b'{"message": "Daily request limit reached"}') and fc.limit_message(b'{"error": "Quota exhausted for today"}', 403)
+    for burst in (b'{"message": "Too many requests"}', b'{"message": "API rate limit exceeded"}', b'{"message": "Limit Exceeded"}',
+                  b'{"message": "Rate limit reached"}'):
+        assert fc.limit_message(burst) is None, burst                          # a throttle, never a whole day's stop
+    assert fc.limit_message(b'{"message": "Daily limit exceeded"}', 500) is None   # only on 429, 402 or 403
     from datetime import datetime as _d, timezone as _tz
     at = _d(2026, 12, 1, 10, 0, tzinfo=_tz.utc)
-    alert = fc.limit_alert({"at": at.isoformat(), "status": 429, "message": "Daily limit exceeded"}, now=at)
+    alert = fc.limit_alert({"at": at.isoformat(), "status": 429, "message": "Daily limit exceeded", "day": "2026-12-01"}, now=at)
     assert alert[0] == "finedge:limit" and "stopped" in alert[1] and fc.limit_alert(None) is None
-    assert fc.limit_alert({"at": at.isoformat(), "status": 429}, now=at + __import__("datetime").timedelta(hours=25)) is None
+    assert fc.limit_alert({"at": at.isoformat(), "status": 429, "day": "2026-12-01"}, now=at + __import__("datetime").timedelta(hours=14)) is None   # next IST day
 
 
 async def test_the_site_always_goes_first_with_no_time_cap():
@@ -950,6 +954,13 @@ async def test_a_daily_limit_stops_the_capture_at_once_and_it_waits_for_the_next
         lim = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", fc.META_LIMIT))
         assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'failed'") == 0      # nothing marked failed
     assert lim["status"] == 429 and "Daily limit" in lim["message"] and await fc.has_work(store) is False   # quiet until the next IST day
+    lim["day"] = __import__("datetime").datetime.now(fc.IST).date().isoformat()
+    async with store.pool.acquire() as conn:
+        await conn.execute("UPDATE flows_meta SET body = $2::jsonb WHERE key = $1", fc.META_LIMIT, json.dumps(lim))
+    asked = []
+    async with _client(lambda r: (asked.append(r), handler(r))[1]) as client:          # a retry the same day: no FinEdge call at all
+        again = await fc.run(store, client, max_minutes=0.2, today=TODAY, disk=lambda: 40.0)
+    assert again["status"] == "limit-wait" and asked == []
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM flows_meta WHERE key = $1", fc.META_LIMIT)
 
@@ -964,6 +975,10 @@ async def test_each_day_keeps_real_calls_and_throttles_an_hour(store):  # noqa: 
         m = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", fc.META_DAILY))
     day = fc.daily_report(m, now=_ist(2026, 12, 1, 8, 0))[0]
     assert (day["day"], day["calls"], day["throttles"], day["runs"]) == ("2026-11-30", 2000, 4, 2)
+    async with store.pool.acquire() as conn:                                    # a run from 23:35 to 00:25 is shared between the two days
+        await fc.record_day(conn, {"calls": 1000, "throttled": 0, "pauses": 0}, 3000, _ist(2026, 12, 1, 0, 25))
+        m2 = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", fc.META_DAILY))
+    assert m2["2026-11-30"]["calls"] == 2000 + 500 and m2["2026-12-01"]["calls"] == 500 and m2["2026-12-01"]["runs"] == 1
     assert day["callsPerHour"] == round(2000 / 24) and day["throttlesPerHour"] == round(4 / 24, 1) and day["callsPerWorkingHour"] == 2400
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM flows_meta WHERE key = $1", fc.META_DAILY)

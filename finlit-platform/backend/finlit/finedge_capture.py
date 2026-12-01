@@ -50,7 +50,11 @@ META_KEY = "finedge-capture:key-refused"   # when FinEdge last refused the key: 
 META_LIMIT = "finedge-capture:daily-limit" # owner, 1 Dec 2026: FinEdge said its daily limit is reached: the capture stops at once, alerts, and waits for the next IST day
 META_DAILY = "finedge-capture:daily"       # per IST day: calls, throttles, pauses, runs and working seconds (the morning report: real calls and throttles an hour)
 SLOW_FIRST_S, SLOW_MAX_S = 300, 1200       # owner, 1 Dec 2026: after a throttle, 1 a second for 5 minutes; a throttle inside that time doubles it (10, 20 min)
-LIMIT_RE = re.compile(r"daily\s+limit|per\s+day|quota|limit\s+(has\s+been\s+)?(exceeded|reached)|exceeded\s+(your|the)\s+\w*\s*limit|calls?\s+left", re.I)
+# a daily (or plan) limit, never a burst: a word for the day AND a word for the limit, on a 429, 402 or 403 only ("API rate limit exceeded" or
+# "Too many requests" is a throttle, handled by the slowdown)
+LIMIT_DAY_RE = re.compile(r"\b(daily|per[\s-]day|today|for\s+the\s+day|24[\s-]?hours?|day's)\b", re.I)
+LIMIT_WORD_RE = re.compile(r"\b(limit|quota|exhausted|exceeded|reached|used\s+up)\b", re.I)
+LIMIT_STATUSES = (402, 403, 429)
 KEY_QUIET = timedelta(hours=6)
 MAX_SPLIT_DEPTH = 6                         # a refused window is halved at most this many times
 MAX_REFUSALS = 3                            # a chain whose windows are refused this many times in a row stops walking back
@@ -571,21 +575,30 @@ def run_minutes(now: Optional[datetime] = None, day: float = DAY_MINUTES, night:
     return night
 
 
-def next_slow(now: float, slow_until: float, slow_s: float) -> Tuple[float, float]:
-    """After a throttle: (slow until, slow period). The run keeps to at most 1 a second for SLOW_FIRST_S; a throttle that comes back inside that time
-    doubles it (5, 10, 20 minutes, never more); one after it has passed starts again at 5 minutes."""
-    s = min(SLOW_MAX_S, slow_s * 2) if now < slow_until and slow_s else SLOW_FIRST_S
-    return now + s, s
+SLOW_SETTLE_S = 10.0    # the requests already in flight when a slowdown starts may come back throttled too: one event, not three
 
 
-def limit_message(body: Any) -> Optional[str]:
-    """FinEdge's words when the account's daily (or plan) limit is reached, else None. Never the key: the text is redacted and cut."""
+def next_slow(now: float, slow_until: float, slow_s: float, slow_started: float = float("-inf")) -> Tuple[float, float, float]:
+    """After a throttle: (slow until, slow period, when it started). The run keeps to at most 1 a second for SLOW_FIRST_S; a throttle that comes back
+    inside that time (after the slowdown has taken effect) doubles it (5, 10, 20 minutes, never more); one after it has passed starts again at 5."""
+    if now < slow_until and slow_s:
+        if now - slow_started < SLOW_SETTLE_S:
+            return slow_until, slow_s, slow_started          # the same event (answers of requests already in flight)
+        s = min(SLOW_MAX_S, slow_s * 2)
+        return now + s, s, now
+    return now + SLOW_FIRST_S, SLOW_FIRST_S, now
+
+
+def limit_message(body: Any, status: Optional[int] = 429) -> Optional[str]:
+    """FinEdge's words when the account's DAILY limit is reached (a day word and a limit word, on a 429, 402 or 403), else None. A per-second
+    throttle ("API rate limit exceeded", "Too many requests") is not one. Never the key: the text is redacted and cut."""
+    if status not in LIMIT_STATUSES:
+        return None
     try:
-        text = body.decode("utf-8", "replace") if isinstance(body, (bytes, bytearray)) else str(body or "")
+        text = (body.decode("utf-8", "replace") if isinstance(body, (bytes, bytearray)) else str(body or ""))[:2000]
     except Exception:
         return None
-    m = LIMIT_RE.search(text[:2000])
-    return redact(text[:200]).strip() if m else None
+    return redact(text[:200]).strip() if LIMIT_DAY_RE.search(text) and LIMIT_WORD_RE.search(text) else None
 
 
 async def site_first(client, deadline: float, clock, sleep) -> float:
@@ -611,9 +624,8 @@ def limit_alert(meta: Optional[Dict[str, Any]], now: Optional[datetime] = None) 
     """The admin alert while FinEdge's daily limit stopped the capture (in the last 24 hours): (key, subject, body), else None."""
     if not meta or not meta.get("at"):
         return None
-    at = datetime.fromisoformat(meta["at"])
-    if (now or datetime.now(timezone.utc)) - at > timedelta(hours=24):
-        return None
+    if meta.get("day") != (now or datetime.now(timezone.utc)).astimezone(IST).date().isoformat():
+        return None                                           # a new IST day: the capture works again
     return ("finedge:limit", "FinEdge's daily limit is reached: the FinEdge capture stopped",
             f"FinEdge answered HTTP {meta.get('status')} with a limit message at {meta['at']} ({meta.get('message', '')[:160]}). The capture stopped at once "
             "and starts again on the next IST day. Visitors are not affected beyond FinEdge's own limit. /api/jobs/finedge-capture shows each day's calls.")
@@ -881,14 +893,23 @@ async def report(conn) -> Dict[str, Any]:
 
 
 async def record_day(conn, stats: Dict[str, Any], seconds: float, now: datetime) -> None:
-    """Adds one run to its IST day (META_DAILY, the last 14 days kept): calls, throttles, pauses, runs and working seconds, for the morning report."""
+    """Adds one run to its IST day (META_DAILY, the last 14 days kept): calls, throttles, pauses, runs and working seconds, for the morning report. A
+    run that crossed midnight IST is shared between the two days by its time on each."""
     from .flows import get_meta, set_meta
     m = await get_meta(conn, META_DAILY) or {}
-    key = now.astimezone(IST).date().isoformat()
-    d = m.get(key) or {"calls": 0, "throttled": 0, "pauses": 0, "runs": 0, "seconds": 0, "heldForSite": 0}
-    d.update(calls=d["calls"] + int(stats.get("calls", 0)), throttled=d["throttled"] + int(stats.get("throttled", 0)), pauses=d["pauses"] + int(stats.get("pauses", 0)),
-             runs=d["runs"] + 1, seconds=d["seconds"] + int(seconds), heldForSite=round(d.get("heldForSite", 0) + float(stats.get("heldForSite", 0)), 1))
-    m[key] = d
+    end = now.astimezone(IST)
+    start = end - timedelta(seconds=max(seconds, 0))
+    parts = [(end.date(), 1.0)]
+    if start.date() != end.date() and seconds > 0:
+        before = (datetime.combine(end.date(), datetime.min.time(), IST) - start).total_seconds() / seconds
+        parts = [(start.date(), before), (end.date(), 1.0 - before)]
+    for day, share in parts:
+        key = day.isoformat()
+        d = m.get(key) or {"calls": 0, "throttled": 0, "pauses": 0, "runs": 0, "seconds": 0, "heldForSite": 0}
+        d.update(calls=d["calls"] + round(int(stats.get("calls", 0)) * share), throttled=d["throttled"] + round(int(stats.get("throttled", 0)) * share),
+                 pauses=d["pauses"] + round(int(stats.get("pauses", 0)) * share), runs=d["runs"] + (1 if day == end.date() else 0),
+                 seconds=d["seconds"] + int(seconds * share), heldForSite=round(d.get("heldForSite", 0) + float(stats.get("heldForSite", 0)) * share, 1))
+        m[key] = d
     await set_meta(conn, META_DAILY, {k: m[k] for k in sorted(m)[-14:]})
 
 
@@ -957,7 +978,7 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
     the run carries on at one every 2 seconds or slower, one at a time. A refused key: nothing new starts, the ones in flight finish, then the run ends."""
     throttles: List[float] = []
     throttled_run, pause_due, refused, limited = False, False, None, None
-    slow_until, slow_s = float("-inf"), 0.0
+    slow_until, slow_s, slow_started = float("-inf"), 0.0, float("-inf")
     last_disk, last_busy, next_start = -1e9, -1e9, clock()
     claim_more, stop = True, "time is up; the next run carries on"
     drained = False                    # the queue had nothing due: ask again only after an answer in flight is stored (it may plan new requests)
@@ -1028,7 +1049,7 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
             tasks.discard(t)
             row, status, body, exc = t.result()
             before = (stats["recheck_same"], stats["recheck_changed"], stats["recheck_unanswered"])
-            said = limit_message(body) if exc is None and status is not None and status >= 400 else None
+            said = limit_message(body, status) if exc is None and status is not None else None
             if exc is not None:
                 async with store.pool.acquire() as conn:
                     await _retry_later(conn, row, f"network: {redact(exc)}", stats)
@@ -1051,7 +1072,7 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
                 throttled_run = True
                 tnow = clock()
                 throttles = [x for x in throttles if tnow - x < THROTTLE_WINDOW_S] + [tnow]
-                slow_until, slow_s = next_slow(tnow, slow_until, slow_s)
+                slow_until, slow_s, slow_started = next_slow(tnow, slow_until, slow_s, slow_started)
                 stats["slowMinutes"] = max(stats.get("slowMinutes", 0), round(slow_s / 60))
                 next_start = max(next_start, tnow + (INTERVAL_THROTTLED_S if interval is not None else pace(now_ist(), True, len(throttles) + (2 if stats["pauses"] else 0))))
                 async with store.pool.acquire() as conn:
@@ -1101,6 +1122,10 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
             prev = await get_meta(conn, META_LAST) or {}
             await set_meta(conn, META_LAST, {**prev, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stop": stop, "seconds": 0, "run": stats})
         return {"status": "skipped", "stop": stop, "run": stats}
+    async with store.pool.acquire() as conn:
+        lim = await get_meta(conn, META_LIMIT)
+    if lim and lim.get("day") == now_ist().date().isoformat():
+        return {"status": "limit-wait", "stop": f"FinEdge's daily limit was reached at {lim.get('at')}: the capture waits for the next IST day", "run": stats}
     async with store.pool.acquire() as lock_conn:
         if not await lock_conn.fetchval("SELECT pg_try_advisory_lock(hashtext('finedge-capture'))"):
             return {"status": "busy", "stop": "another capture run holds the lock", "run": stats}
