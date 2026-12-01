@@ -61,6 +61,15 @@ async def build_supervisor(settings: Any, store: Any, dry_run: bool = False) -> 
             name = {"dhan": "Dhan", "finedge": "FinEdge", "dataplatform": "FinLit Data platform"}.get(p, p)
             key = {"dataplatform": "DATA_PLATFORM_API_KEY"}.get(p, "it")
             out.append((f"cred:{p}", f"The {name} key is not accepted", f"The {name} key is not accepted ({detail}). Update {key} in /opt/finlit/.env.aws and run: docker compose up -d app (see docs/JOBS.md, failure table)."))
+        try:   # owner, 1 Dec 2026: FinEdge's daily limit stopped the capture: an alert at once
+            from .. import finedge_capture as fc
+            from ..flows import get_meta
+            async with store.pool.acquire() as conn:
+                lim = fc.limit_alert(await get_meta(conn, fc.META_LIMIT))
+            if lim:
+                out.append(lim)
+        except Exception:   # nosec B110 - an alert check never stops the supervisor
+            pass
         c = await signals.get_json(CANARY_KEY)
         if c and c.get("ok") is False:
             ms = canary_mod.alert_text(c)

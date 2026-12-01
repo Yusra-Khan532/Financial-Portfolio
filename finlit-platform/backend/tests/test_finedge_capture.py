@@ -355,19 +355,23 @@ def test_pace_by_time_of_day():
     assert fc.pace(_ist(*mon, 20, 0), throttled=True) == 1.0 and fc.pace(_ist(*mon, 10, 0), throttled=True) == 2.0
 
 
-def test_night_runs_get_50_minutes_and_day_runs_25():
-    assert fc.run_minutes(_ist(2026, 11, 30, 0, 0)) == 50 and fc.run_minutes(_ist(2026, 11, 30, 6, 59)) == 50
-    assert fc.run_minutes(_ist(2026, 11, 30, 7, 0)) == 25 and fc.run_minutes(_ist(2026, 11, 29, 23, 59)) == 25
-    assert fc.run_minutes(_ist(2026, 11, 30, 3, 0), day=25, night=40) == 40
+def test_off_market_runs_get_50_minutes_ending_by_9_and_market_runs_25():
+    mon = (2026, 11, 30)
+    assert fc.run_minutes(_ist(*mon, 0, 0)) == 50 and fc.run_minutes(_ist(*mon, 6, 59)) == 50
+    assert fc.run_minutes(_ist(*mon, 7, 0)) == 50 and fc.run_minutes(_ist(*mon, 8, 30)) == 29 and fc.run_minutes(_ist(*mon, 8, 59)) == 1   # ends by 09:00
+    assert fc.run_minutes(_ist(*mon, 9, 0)) == 25 and fc.run_minutes(_ist(*mon, 15, 59)) == 25                                         # market hours
+    assert fc.run_minutes(_ist(*mon, 16, 0)) == 50 and fc.run_minutes(_ist(2026, 11, 29, 23, 59)) == 50                                # evening, Sunday
+    assert fc.run_minutes(_ist(2026, 11, 28, 11, 0)) == 50                                                                              # Saturday, market time
+    assert fc.run_minutes(_ist(*mon, 3, 0), day=25, night=40) == 40
     from finlit.worker import build_parser
     a = build_parser().parse_args(["capture-finedge", "--max-minutes", "25", "--night-max-minutes", "50"])
     assert (a.max_minutes, a.night_max_minutes) == (25, 50)
 
 
 def test_the_time_left_follows_the_new_pace():
-    # 35 market hours at 0.5 a second, 49 night hours at 2 a second working 50 of 55 minutes, the other 84 hours at 2 a second working 25 of 30
-    per_week = 3600 * (35 * (25 / 30) / 2.0 + 49 * (50 / 55) / 0.5 + 84 * (25 / 30) / 0.5)
-    assert abs(fc.calls_per_hour() - per_week / 168) < 1e-6 and 5000 < fc.calls_per_hour() < 5400
+    # 35 market hours at 0.5 a second working 25 of 30 minutes; the other 133 hours at 2 a second working 50 of 55 (owner, 1 Dec 2026)
+    per_week = 3600 * (35 * (25 / 30) / 2.0 + 133 * (50 / 55) / 0.5)
+    assert abs(fc.calls_per_hour() - per_week / 168) < 1e-6 and 5400 < fc.calls_per_hour() < 5600
 
 
 async def _paced_run(store, first_status, n_first=1, minutes=0.1):  # noqa: F811
@@ -882,3 +886,84 @@ async def test_a_tier_whose_requests_all_failed_is_still_exported(store, tmp_pat
     assert await fc.export_due(store) is True                                # nothing pending, refusals held: the tier is finished
     res = await fc.export(store, str(tmp_path), disk_bytes=lambda: {"total": 10**12, "used": 10**11, "free": 9 * 10**11})
     assert [w["tier"] for w in res["written"]] == [0] and res["written"][0]["lines"] == 2
+
+
+
+# ------------------------------------------------------------------------------------------------ owner, 1 Dec 2026: the slow period, the daily limit, the site first
+def test_the_slow_period_after_a_throttle_doubles_when_throttles_come_back():
+    until, s = fc.next_slow(0, float("-inf"), 0)
+    assert (until, s) == (300, 300)                                            # 5 minutes at 1 a second
+    until, s = fc.next_slow(100, until, s)
+    assert (until, s) == (700, 600)                                            # back inside them: 10 minutes
+    until, s = fc.next_slow(650, until, s)
+    assert (until, s) == (1850, 1200)                                          # 20 minutes ...
+    until, s = fc.next_slow(1800, until, s)
+    assert s == 1200                                                           # ... never more
+    assert fc.next_slow(5000, until, s) == (5300, 300)                         # a throttle after it ended: 5 minutes again
+    assert fc.pace(_ist(2026, 11, 29, 20, 0), False, 0) == 0.5                 # once it has passed: the planned pace
+
+
+def test_a_daily_limit_message_is_recognised_and_alerted():
+    assert fc.limit_message(b'{"message": "Daily limit exceeded for your plan"}')
+    assert fc.limit_message(b'{"error": "API quota reached"}') and fc.limit_message(b'{"message": "Rate limit reached"}')
+    assert fc.limit_message(b'{"message": "Too many requests"}') is None       # a plain throttle is not the daily limit
+    from datetime import datetime as _d, timezone as _tz
+    at = _d(2026, 12, 1, 10, 0, tzinfo=_tz.utc)
+    alert = fc.limit_alert({"at": at.isoformat(), "status": 429, "message": "Daily limit exceeded"}, now=at)
+    assert alert[0] == "finedge:limit" and "stopped" in alert[1] and fc.limit_alert(None) is None
+    assert fc.limit_alert({"at": at.isoformat(), "status": 429}, now=at + __import__("datetime").timedelta(hours=25)) is None
+
+
+async def test_the_site_always_goes_first_with_no_time_cap():
+    t = {"now": 0.0}
+    waits = {"n": 0}
+
+    class C:
+        async def yield_to(self):
+            waits["n"] += 1
+            return t["now"] < 60                                                # a visitor waits for a full minute (the shared helper's cap is 12 s)
+
+    async def sleep(x):
+        t["now"] += x
+    held = await fc.site_first(C(), deadline=1000, clock=lambda: t["now"], sleep=sleep)
+    assert held == 60 and waits["n"] > 200
+    t["now"] = 0.0
+    assert await fc.site_first(C(), deadline=10, clock=lambda: t["now"], sleep=sleep) == 10   # the run's own deadline still ends it
+
+
+@pytest.mark.integration
+async def test_a_daily_limit_stops_the_capture_at_once_and_it_waits_for_the_next_day(store):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key = $1", fc.META_LIMIT)
+
+    def extra(request, path):
+        if path == "/stock-symbols":
+            return httpx.Response(200, json=[{"symbol": "RELIANCE"}])
+        return httpx.Response(429, json={"message": "Daily limit exceeded for your plan"})
+    handler, _ = _symbols_and_fixtures(extra)
+    async with _client(handler) as client:
+        res = await fc.run(store, client, max_minutes=0.2, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0))
+    assert "daily limit" in res["stop"] and res["run"]["dailyLimit"] == 429 and res["run"]["calls"] <= 1 + fc.MAX_INFLIGHT
+    assert res["run"]["throttled"] == 0                                         # not counted as a throttle: it stopped
+    async with store.pool.acquire() as conn:
+        lim = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", fc.META_LIMIT))
+        assert await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'failed'") == 0      # nothing marked failed
+    assert lim["status"] == 429 and "Daily limit" in lim["message"] and await fc.has_work(store) is False   # quiet until the next IST day
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key = $1", fc.META_LIMIT)
+
+
+@pytest.mark.integration
+async def test_each_day_keeps_real_calls_and_throttles_an_hour(store):  # noqa: F811
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key = $1", fc.META_DAILY)
+        await fc.record_day(conn, {"calls": 1200, "throttled": 3, "pauses": 0}, 1500, _ist(2026, 11, 30, 2, 0))
+        await fc.record_day(conn, {"calls": 800, "throttled": 1, "pauses": 1}, 1500, _ist(2026, 11, 30, 3, 0))
+        m = json.loads(await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", fc.META_DAILY))
+    day = fc.daily_report(m, now=_ist(2026, 12, 1, 8, 0))[0]
+    assert (day["day"], day["calls"], day["throttles"], day["runs"]) == ("2026-11-30", 2000, 4, 2)
+    assert day["callsPerHour"] == round(2000 / 24) and day["throttlesPerHour"] == round(4 / 24, 1) and day["callsPerWorkingHour"] == 2400
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key = $1", fc.META_DAILY)
