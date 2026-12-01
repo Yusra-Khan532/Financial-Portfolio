@@ -1338,6 +1338,19 @@ STALE_MAX = 300                    # --stale-not-rated recalculates at most this
 STALE_PAUSE = 1.0                  # seconds between two companies of that run, so the data provider is never hammered
 
 
+async def failed_skip(redis, statement: str) -> list:
+    """The companies left out for now because their calculation failed (prism:pre:fail:*: the data cannot rate them until the next night, or an upstream
+    failure retried after PRE_RETRY_SECONDS). The run and the job's probe use the same list, so a company that cannot be rated never keeps the job
+    starting again and again."""
+    skip: list = []
+    try:
+        async for key in redis.scan_iter(match=f"prism:pre:fail:{statement}:*", count=200):
+            skip.append((key.decode() if isinstance(key, bytes) else key).rsplit(":", 1)[1])
+    except Exception:
+        return []
+    return skip
+
+
 async def _pending(store, statement: str, days: int, limit: int, skip: list, stale_only: bool = False) -> list:
     """Companies we hold a full report for (the stored summary) that have no rating or an old one, never-rated first and then the biggest.
     Fresh ones are not listed, so a run that was stopped simply continues where it stopped, and `skip` leaves out what failed tonight."""
@@ -1411,12 +1424,7 @@ async def precompute(store, settings, *, limit: int = 800, max_minutes: float = 
     if not connected(settings):
         return {"status": "skipped", "reason": not_configured_reason(settings) or "not_configured"}
     redis = store.redis
-    skip: list = []
-    try:
-        async for key in redis.scan_iter(match=f"prism:pre:fail:{statement}:*", count=200):
-            skip.append((key.decode() if isinstance(key, bytes) else key).rsplit(":", 1)[1])
-    except Exception:
-        skip = []
+    skip = await failed_skip(redis, statement)
     if stale_not_rated:
         limit = min(limit, STALE_MAX)
     symbols = await _pending(store, statement, days, limit, skip, stale_only=stale_not_rated)

@@ -140,5 +140,15 @@ async def test_nightly_run_takes_stale_ones_first_and_members_do_not_get_the_sto
         for sym in ("BAJAJFINSV", "HHH"):
             await conn.execute("INSERT INTO snapshots (symbol, statement, section, body, etag, generated_at) VALUES ($1, 'consolidated', 'summary', '{}', 'x', now())", sym)
     assert await prism._pending(store, "consolidated", 7, 10, []) == ["BAJAJFINSV"]
+    # 1 Dec 2026: the job's probe leaves out the companies whose calculation failed, as the run does, so one that cannot be rated never keeps it restarting
+    await store.redis.set("prism:pre:fail:consolidated:BAJAJFINSV", "422", ex=60)
+    try:
+        assert await prism.failed_skip(store.redis, "consolidated") == ["BAJAJFINSV"]
+        assert await prism._pending(store, "consolidated", 7, 1, await prism.failed_skip(store.redis, "consolidated")) == []
+        from types import SimpleNamespace
+        from finlit.jobs import probes
+        assert await probes.build(SimpleNamespace(pool=store.pool, redis=store.redis))["prism"]() is False
+    finally:
+        await store.redis.delete("prism:pre:fail:consolidated:BAJAJFINSV")
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM snapshots WHERE symbol IN ('BAJAJFINSV','HHH')")
