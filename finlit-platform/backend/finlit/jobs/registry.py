@@ -518,6 +518,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("data-shadow", ("shadow-compare", "--max-minutes", "45"), cls="audit", priority=89, max_runtime_min=55, weight_mb=120, stall_min=25,
             resumable=True, probe="data-shadow", min_gap_min=10, sla=Sla("none"),
             what="compares the FinLit Data platform with FinEdge's stored answers for the datasets in shadow mode (Console > Data source)"),
+        # Part 13R (1 Dec 2026): the company report PDFs an administrator asked for (Console > Data source > Download PDFs): FinEdge's report, the
+        # FinLit Data platform's and the comparison, one company at a time (about 25 FinEdge calls and 25 platform calls a basis). Quiet unless a
+        # company is queued; resumable (a company stays queued until its PDFs are written). A visitor's report goes first on FinEdge's limit.
+        Job("report-pdfs", ("report-pdfs", "--max-minutes", "20"), cls="light", priority=60, max_runtime_min=30, weight_mb=250, stall_min=15,
+            resumable=True, probe="report-pdfs", min_gap_min=1, catchup=False, sla=Sla("none"),
+            what="the company report PDFs an administrator asked for in Console > Data source: FinEdge, the FinLit Data platform and the comparison (report_job.py)"),
         Job("integrity", ("audit-integrity",), cls="audit", priority=63, max_runtime_min=25, weight_mb=100, ok_exit=(0, 1), windows=night_morning, sla=Sla("hours", 30),
             what="nightly data integrity sample"),
         Job("logos", ("refresh-logos",), priority=80, max_runtime_min=30, weight_mb=100, windows=(W("NIGHT", 20),), sla=Sla("hours", 60), what="company and fund-house logos"),

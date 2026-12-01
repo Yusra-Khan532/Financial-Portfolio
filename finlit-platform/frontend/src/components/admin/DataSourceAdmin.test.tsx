@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // Console > Data source (Part 13): the main switch (with its confirmation), each dataset's own switch, the switch log with undo, the refused-key
-// banner and the compare view (differences over 0.5% marked).
+// banner and the compare view (differences over 0.5% marked). Part 13R: each figure's category and reason, the section grid, the lagging parts, and
+// the "Download PDFs" panel (asks the server's report-pdfs job, follows it, then offers the zip).
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -8,11 +9,29 @@ import type { DataSourceState } from "./DataSourceAdmin";
 
 const sent: { path: string; body: unknown }[] = [];
 let STATE: DataSourceState;
+let CATS = false;
+let REPORT: Record<string, unknown> = { symbol: "TCS", state: "done", run: "20261201-101500", files: ["TCS-consolidated-1-finedge.pdf", "TCS-consolidated-2-finlit-data-platform.pdf", "TCS-consolidated-3-comparison.pdf"], generatedAt: "2026-12-01T10:15:00Z", platformKeySet: true };
+const CAT_ANSWER = {
+  symbol: "TCS", statement: "consolidated", fields: 3, off: 2, asOf: "2026-12-01",
+  parts: [{ part: "pl_annual", dataset: "financials", finedgeSource: "FinEdge (live)", platformSource: "FinLit Data platform", fields: 3, off: 2, fdpSource: "platform" }],
+  rows: [
+    { part: "pl_annual", dataset: "financials", field: "financials[period_end=20160331].eps", finedge: 25, platform: 100, diffPct: 75, off: true, finedgeSource: "FinEdge (live)", platformSource: "FinLit Data platform",
+      category: "differs", reasonCode: "eps_adjusted", reason: "Per-share figure adjusted for a later bonus, split or rights issue, FinEdge's way (×4)", explained: true, section: "financials", period: "2016-03-31" },
+    { part: "pl_annual", dataset: "financials", field: "financials[period_end=20260630].sales", finedge: 5, platform: null, diffPct: null, off: true, finedgeSource: "FinEdge (live)", platformSource: "FinLit Data platform",
+      category: "lagging", reasonCode: "platform_behind", reason: "Newer than the platform's newest period (2026-03-31)", explained: true, section: "financials", period: "2026-06-30" },
+    { part: "pl_annual", dataset: "financials", field: "financials[period_end=20260331].sales", finedge: 5, platform: 5, diffPct: 0, off: false, finedgeSource: "FinEdge (live)", platformSource: "FinLit Data platform",
+      category: "same", reasonCode: null, reason: null, explained: true, section: "financials", period: "2026-03-31" }],
+  categories: { same: 1, differs: 1, missing_ours: 0, only_ours: 0, lagging: 1 },
+  sections: { financials: { fields: 3, same: 1, differs: 1, differsUnexplained: 0, missing_ours: 0, only_ours: 0, lagging: 1 } },
+  lagging: [{ part: "pl_quarterly", finedgeNewest: "2026-06-30", platformNewest: "2026-03-31", finedgeAgeDays: 154, platformAgeDays: 245, behindPeriods: 1 }],
+};
 vi.mock("../../lib/api", async (orig) => ({
   ...(await orig<typeof import("../../lib/api")>()),
-  apiGet: async () => STATE,
+  apiGet: async (path: string) => (path.includes("/reports/") ? REPORT : STATE),
   apiSend: async (_m: string, path: string, body?: unknown) => {
     sent.push({ path, body });
+    if (path.endsWith("/reports")) return { ...REPORT, state: "queued", position: 1 };
+    if (path.endsWith("/compare") && CATS) return CAT_ANSWER;
     if (path.endsWith("/compare")) {
       return { symbol: "TCS", statement: "consolidated", fields: 2, off: 1, parts: [{ part: "profile", dataset: "profile", finedgeSource: "FinEdge (live)", platformSource: "FinLit Data platform", fields: 2, off: 1, fdpSource: "finedge-copy" }],
         rows: [{ part: "profile", dataset: "profile", field: "data.market_cap", finedge: 100, platform: 102, diffPct: 1.961, off: true, finedgeSource: "FinEdge (live)", platformSource: "FinLit Data platform" },
@@ -79,5 +98,30 @@ describe("Console > Data source", () => {
     expect(off[0].textContent).toBe("profiledata.market_cap1001021.961%");
     expect(screen.getByRole("button", { name: "Download as CSV" })).toBeTruthy();
     expect(screen.getByTestId("fdp-profile").textContent).toBe("X-FDP-Source: finedge-copy");      // where the platform's answer came from
+  });
+  it("gives each figure its category and reason, the section grid and the lagging parts, and filters by category", async () => {
+    STATE = base(); CATS = true; open();
+    fireEvent.change(await screen.findByLabelText("Company symbol"), { target: { value: "tcs" } });
+    fireEvent.click(screen.getByRole("button", { name: "Compare" }));
+    await screen.findByText(/1 of 3 figures the same/);
+    expect(screen.getByRole("table", { name: "Figures per section and category" }).textContent).toContain("Financials311 (0)001");
+    expect(screen.getByTestId("lag-pl_quarterly").textContent).toBe("pl_quarterly: FinEdge 2026-06-30 (154 days old), platform 2026-03-31 (245 days old); 1 period behind.");
+    const body = () => [...document.querySelectorAll(".ds-cmp-table tbody tr")].map((r) => r.textContent);
+    expect(body()).toHaveLength(2);                                          // only the differences (off)
+    expect(body()[0]).toContain("Per-share figure adjusted for a later bonus");
+    fireEvent.change(screen.getByLabelText("Category"), { target: { value: "same" } });
+    expect(body()).toEqual(["pl_annualfinancials[period_end=20260331].sales2026-03-31550%Same—"]);
+    fireEvent.change(screen.getByLabelText("Category"), { target: { value: "lagging" } });
+    expect(body()[0]).toContain("Lagging");
+    CATS = false;
+  });
+  it("asks for the report PDFs of the company in the box and offers the zip when they are made", async () => {
+    STATE = base(); open();
+    fireEvent.change(await screen.findByLabelText("Company symbol"), { target: { value: "tcs" } });
+    fireEvent.click(screen.getByRole("button", { name: "Download PDFs" }));
+    await waitFor(() => expect(sent.at(-1)).toEqual({ path: "/api/admin/data-source/reports", body: { symbol: "TCS", statement: "both" } }));
+    expect((await screen.findByTestId("pdf-status")).textContent).toMatch(/^TCS: 3 files made/);
+    expect(screen.getByRole("button", { name: "Save the zip" })).toBeTruthy();
+    REPORT = { symbol: "TCS", state: "failed", error: "FinEdgeError: 503", platformKeySet: false };
   });
 });

@@ -419,6 +419,9 @@ async def test_the_console_page_is_for_administrators_only_and_switches_compares
     c = (await admin.post("/api/admin/data-source/compare", json={"symbol": "reliance"})).json()
     assert c["symbol"] == "RELIANCE" and c["fields"] > 50 and c["off"] > 0 and {p["part"] for p in c["parts"]} >= {"profile", "pl_annual"}
     assert all(p["fdpSource"] == "finedge-copy" for p in c["parts"])
+    # Part 13R: every figure has its category and section; the counts add up; each part has its newest period on both sides
+    assert all(r["category"] in ("same", "differs", "missing_ours", "only_ours", "lagging") and r["section"] for r in c["rows"])
+    assert sum(c["categories"].values()) == c["fields"] and c["asOf"] and all("lagging" in p and "finedgeNewest" in p for p in c["parts"])
     assert any(r["off"] and r["platform"] is None for r in c["rows"]) and all(r["finedgeSource"] == "FinEdge (live)" for r in c["rows"])
     csv = await admin.post("/api/admin/data-source/compare", json={"symbol": "RELIANCE", "format": "csv"})
     assert csv.headers["content-type"].startswith("text/csv") and csv.text.startswith("Company,Part,Dataset,Field,FinEdge,FinLit Data platform")
