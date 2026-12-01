@@ -1320,7 +1320,8 @@ async def _members_busy(redis) -> bool:
         return bool(await redis.exists(MEMBER_ACTIVE_KEY)) or bool(await redis.exists(VISITOR_WAITING_KEY))
     except Exception:
         return True                    # cannot tell: stay out of the members' way
-PRE_RETRY_SECONDS = 45 * 60         # a company whose calculation failed upstream (502) is tried again after this
+PRE_RETRY_SECONDS = 150 * 60        # a company whose calculation failed upstream (502) is tried again after this (1 Dec 2026: longer than the job's
+                                    # 2-hour gap, so one company that keeps failing never starts the job by itself)
 PRE_FAIL_SECONDS = 20 * 3600       # a company the data cannot rate is not tried again until the next night
 PRE_PAUSE_TRIES = 40               # times the nightly job waits for a member's calculation to finish before it gives that company up
 PRE_PROGRESS_KEY = "prism:pre:last"

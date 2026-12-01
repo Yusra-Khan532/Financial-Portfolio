@@ -390,8 +390,10 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("score", ("score-all", "--max-minutes", "70"), cls="bulk", priority=30, max_runtime_min=90, weight_mb=300, windows=night_morning, sla=Sla("hours", 26), resumable=True,
             boot=True, prerequisites=("ingest",), owns=("scores",), what="The retired overall score of every listed company (kept running, not shown, task #283)"),
         Job("prism", ("precompute-prism", "--max-minutes", "55", "--limit", "800"), cls="bulk", priority=40, max_runtime_min=60, weight_mb=250 * prism_workers,
-            # 1 Dec 2026 (owner): at most one start every 2 hours outside its windows (was every 10 minutes while the probe said work was waiting): each
-            # start makes the FinEdge capture step aside, and the weekly re-rating fits easily (about 110 companies a run per worker, 26-hour promise)
+            # 1 Dec 2026 (owner): at most one start every 2 hours, day and night (was every 10-30 minutes while the probe said work was waiting): each start
+            # makes the FinEdge capture step aside. The NIGHT/MORNING windows fire only when the last success is 20/14 hours old, so in practice the
+            # 2-hour gap rules: about 12 runs a day of up to 55 minutes (about 220 companies a run on 2 workers, some 2,600 a day: the weekly re-rating of
+            # about 540 fits easily; a model change that makes every company stale takes a day and a half)
             shards=prism_workers, resumable=True, probe="prism", interval_min=120, min_gap_min=120, windows=(W("NIGHT", 20), W("MORNING", 14)), sla=Sla("hours", 26), boot=True, prerequisites=("ingest", "score"),
             gate=Gate("PRISM_PRECOMPUTE_ENABLED", "Prism pre-compute is switched off: PRISM_PRECOMPUTE_ENABLED is not 1", forced=True), owns=("prism",),
             what="FinLit Prism rating of every company with a full report (resumable, one company at a time per worker)"),
