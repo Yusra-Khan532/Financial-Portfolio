@@ -45,7 +45,7 @@ def _c(field, a, b, **kw):
 
 def test_the_categories():
     f = "financials[period_end=20260331,year=2026].sales"
-    assert _c(f, None, "")[0] == "same"
+    assert _c(f, None, "")[0] == "blank"                                       # blank on both sides: not counted
     assert _c(f, 100.0, 100.4)[:2] == ("same", None)
     assert _c(f, 100.0, 101.0)[:2] == ("differs", None)
     assert _c("profile.name", "Reliance", " Reliance ")[0] == "same"
@@ -59,7 +59,7 @@ def test_the_categories():
 
 def test_zero_fill():
     f = "financials[period_end=20260331,year=2026].exceptionalItems"
-    assert _c(f, 0, None) == ("same", "zero_fill", cc.REASONS["zero_fill"], True)
+    assert _c(f, 0, None) == ("missing_ours", "zero_fill", cc.REASONS["zero_fill"], True)    # explained, but not "the same"
     cat, code, _, explained = _c(f, 0, 12.5)
     assert (cat, code, explained) == ("differs", "zero_fill_figure", False)
 
@@ -67,15 +67,31 @@ def test_zero_fill():
 def test_per_share_figures_adjusted_for_later_bonuses():
     bonus = [{"date": "2024-10-28", "type": "bonus", "ratio": "1:1"}, {"date": "2017-09-07", "type": "bonus", "ratio": "1:1"}]
     assert cc.bonus_factors("1:1") == [2.0] and cc.bonus_factors("1:2") == [1.5, 3.0]
-    assert cc.action_factors(bonus, "2016-03-31") == [4.0] and cc.action_factors(bonus, "2020-03-31") == [2.0] and cc.action_factors(bonus, "2025-03-31") == []
+    assert cc.action_factors(bonus, "2016-03-31") == [2.0, 4.0] and cc.action_factors(bonus, "2020-03-31") == [2.0] and cc.action_factors(bonus, "2025-03-31") == []
     f16, f20 = "financials[period_end=20160331].eps", "financials[period_end=20200331].eps"
     assert _c(f16, 25.0, 100.0, actions=bonus)[:2] == ("differs", "eps_adjusted")
     assert _c(f20, 50.0, 100.0, actions=bonus)[:2] == ("differs", "eps_adjusted")
-    assert _c(f20, 50.0, 100.0)[:2] == ("differs", "eps_adjusted_probable")         # no action on record, but a usual bonus factor
+    probable = _c(f20, 50.0, 100.0)                                                    # no action on record, but a usual bonus factor:
+    assert probable[:2] == ("differs", "eps_adjusted_probable") and probable[3] is False   # a hint, not an explanation (stays in the top list)
+    assert _c(f20, 10.0, 100.0)[:2] == ("differs", "eps_adjusted_probable") and _c(f20, 1.0, 100.0)[:2] == ("differs", None)   # x100: no
+    assert _c(f20, 100.0, 170.0)[:2] == ("differs", None)                              # 1.7 is no usual single factor
     assert _c(f20, 100.0, 137.0, actions=bonus)[:2] == ("differs", None)              # 1.37 is no bonus or split
     assert _c(f20, -50.0, 100.0, actions=bonus)[:2] == ("differs", None)              # signs differ
     assert _c("dividend[date=05-Jun-2019].adj_amount", 3.0, 6.0, actions=bonus)[:2] == ("differs", "eps_adjusted")
     assert _c("financials[period_end=20200331].sales", 50.0, 100.0, actions=bonus)[:2] == ("differs", None)   # not a per-share figure
+
+
+def test_reliances_own_actions_bonus_rights_bonus():
+    """Reliance: bonus 1:1 (Sep 2017), rights 1:15 (May 2020, a factor of about 1.03, not 15), bonus 1:1 (Oct 2024)."""
+    acts = [{"date": "2024-10-28", "type": "bonus", "ratio": "1:1"}, {"date": "2020-05-14", "type": "rights", "ratio": "1:15"},
+            {"date": "2017-09-07", "type": "bonus", "ratio": "1:1"}]
+    assert cc.action_factors(acts, "2019-03-31") == [2.0] and cc.later_rights(acts, "2019-03-31")
+    f19 = "financials[period_end=20190331].eps"
+    assert _c(f19, 32.0, 64.0, actions=acts)[:2] == ("differs", "eps_adjusted")            # the 2024 bonus only
+    rights = _c(f19, 31.0, 64.0, actions=acts)                                             # the bonus and the rights issue (64 / 31 = 2 x 1.032)
+    assert rights[:2] == ("differs", "eps_adjusted_rights") and rights[3] is True
+    assert _c(f19, 25.0, 64.0, actions=acts)[:2] == ("differs", None)                      # 2.56: neither
+    assert _c("financials[period_end=20160331].eps", 16.0, 64.0, actions=acts)[:2] == ("differs", "eps_adjusted")   # both bonuses: x4
 
 
 def test_diluted_shares_balance_sheet_copy_and_periods_not_loaded():
@@ -125,6 +141,7 @@ def test_summarize_counts_add_up_and_the_top_leaves_out_explained_rows():
     assert not any("dilutedOutstandingShares" in f or "20180331" in f for f in top_fields)   # explained ones stay out
     codes = {e["code"]: e for e in s["reasons"]}
     assert codes["zero_fill"]["count"] == 1 and codes["not_loaded"]["example"]["part"] == "pl_annual"
+    assert s["categories"]["same"] == 1 and s["sections"]["financials"]["missingExplained"] >= 2      # only the period id is the same; the zero-fill is explained, not "same"
 
 
 def test_compare_csv_adds_the_category_columns_at_the_end():
@@ -139,3 +156,13 @@ def test_compare_csv_adds_the_category_columns_at_the_end():
 
 def test_every_compare_part_has_a_section():
     assert set(dsrc.COMPARE_KEYS) <= set(cc.PART_SECTION) and {"cf_annual", "corporate_actions"} <= set(dsrc.COMPARE_KEYS)
+
+
+def test_the_row_keys_change_what_the_shadow_comparison_sees():
+    """1 Dec 2026: quarters of one year are compared one by one (before, the later quarter hid the earlier ones and a difference in them was
+    never seen). The shadow job (compare_payloads) now reports it."""
+    from finlit.dataplatform_compare import compare_payloads
+    fe = {"financials": [{"period_end": "20260630", "year": 2026, "sales": 100}, {"period_end": "20260331", "year": 2026, "sales": 90}]}
+    pf = {"financials": [{"period_end": "20260630", "year": 2026, "sales": 100}, {"period_end": "20260331", "year": 2026, "sales": 80}]}
+    res = compare_payloads(fe, pf)
+    assert res["status"] == "mismatch" and [d["field"] for d in res["diffs"]] == ["financials[period_end=20260331,year=2026].sales"]

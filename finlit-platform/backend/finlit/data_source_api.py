@@ -197,7 +197,8 @@ async def report_zip(symbol: str, request: Request, ctx=Depends(admin_ctx)):
     from . import report_job
     sym = _report_symbol(symbol)
     st = await report_job.status(request.app.state.store.pool, sym)
-    data = report_job.zip_latest(sym, st)
+    import asyncio
+    data = await asyncio.to_thread(report_job.zip_latest, sym, st)      # a few MB deflated: off the event loop
     if data is None:
         raise HTTPException(status_code=404, detail="No PDFs for this company yet: press Download PDFs and wait until they are made.")
     await audit(request.app.state.store.pool, ctx.user_id, "data_source_reports_download", sym, ip_of(request))

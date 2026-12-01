@@ -466,12 +466,15 @@ async def compare_company(settings, symbol: str, statement: str = "consolidated"
         actions = []
     rows: List[Dict[str, Any]] = []
     parts = []
+    blank = 0
     for g in got:
         key, fe, pf, hdr = g["key"], g["fe"], g["pf"], g["hdr"]
         ds = dp.dataset_of(g["path"]) or "unmapped"
         ctx = cc.part_context(key, fe, pf, hdr, actions, pf_answered=pf is not None)
         section = cc.PART_SECTION.get(key, "other")
-        part = side_by_side(fe, pf)
+        every = side_by_side(fe, pf)
+        part = [r for r in every if not (cc._empty(r["finedge"]) and cc._empty(r["platform"]))]   # blank on both sides: not a figure
+        blank += len(every) - len(part)
         lag = cc.part_lagging(ctx, today)
         parts.append({"part": key, "dataset": ds, "section": section, "finedgeSource": g["fe_src"], "platformSource": g["pf_src"], "fields": len(part),
                       "off": sum(1 for r in part if r["off"]), "fdpSource": hdr if g["configured"] else None, **lag})
@@ -485,7 +488,7 @@ async def compare_company(settings, symbol: str, statement: str = "consolidated"
                 r[k] = dp.redact_secrets(r[k])
     summary = cc.summarize(rows, parts)
     return {"symbol": symbol.upper(), "statement": basis, "parts": parts, "rows": rows,
-            "off": sum(1 for r in rows if r["off"]), "fields": len(rows), "asOf": today.isoformat(),
+            "off": sum(1 for r in rows if r["off"]), "fields": len(rows), "asOf": today.isoformat(), "blankBothSides": blank,
             "categories": summary["categories"], "sections": summary["sections"], "reasons": summary["reasons"], "top": summary["top"],
             "lagging": summary["lagging"]}
 

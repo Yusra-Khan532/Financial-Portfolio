@@ -54,6 +54,33 @@ class _NoNetwork(httpx.AsyncBaseTransport):
         raise RuntimeError("the platform report never asks FinEdge")
 
 
+class DailyLimit(RuntimeError):
+    """FinEdge said its daily limit is reached: the report run stops at once (the limit is shared with the website's visitors)."""
+
+
+class ReportFinEdgeClient(FinEdgeClient):
+    """FinEdge for the report job: never routed, no retry of its own, waits cut to 20 s, and no request at all once FinEdge says its daily limit is reached
+    (finedge_capture.limit_message, the capture's own rule)."""
+
+    def __init__(self, settings: Any, transport: Optional[httpx.AsyncBaseTransport] = None):
+        super().__init__(settings, transport=transport, routed=False)
+        self.limit_hit: Optional[str] = None
+
+    async def get(self, path: str, params: Optional[Dict[str, Any]] = None, timeout: float = 10, retries: int = 3, low: bool = False,
+                  max_wait: Optional[float] = None) -> Any:
+        if self.limit_hit:
+            raise FinEdgeError(dp.log_path(path), 429, "FinEdge's daily limit was reached in this run")
+        try:
+            # no retry here: fetch_bundle asks once more for the parts that failed, and a daily-limit answer is never asked twice
+            return await super().get(path, params, timeout, retries=0, low=low, max_wait=20.0 if max_wait is None else max_wait)
+        except FinEdgeError as exc:
+            from .finedge_capture import limit_message
+            said = limit_message(str(exc), exc.status)
+            if said:
+                self.limit_hit = said
+            raise
+
+
 class PlatformOnlyClient(FinEdgeClient):
     """fetch_bundle() and everything in it, with each request answered by the FinLit Data platform only. 200: its answer (an empty one included,
     as FinEdge's empty answer); 404: FinEdge's 'no such data'; anything else (422 cannot answer exactly, 5xx, a timeout): a failed part."""
@@ -79,6 +106,20 @@ class PlatformOnlyClient(FinEdgeClient):
         await self._pc.aclose()
         await super().aclose()
 
+    async def fetch_exact(self, symbol: str, statement: str) -> Dict[str, Any]:
+        """The bundle on exactly this basis: no consolidated -> standalone fallback and no stale-basis switch, so the comparison never sets the
+        platform's standalone figures against FinEdge's consolidated ones. A busy platform's dropped parts are asked once more."""
+        symbol = symbol.strip().upper()
+        requests = bundle_requests(symbol, statement)
+        bundle, errors = await self._fetch_many(requests)
+        dropped = [k for k, why in errors.items() if why != "404"]
+        if dropped:
+            again, still = await self._fetch_many({k: requests[k] for k in dropped})
+            bundle.update({k: v for k, v in again.items() if v is not None})
+            errors = {**{k: v for k, v in errors.items() if k not in dropped}, **still}
+        bundle.update(symbol=symbol, statement=statement, requestedStatement=statement, errors=errors)
+        return bundle
+
 
 def part_answers(bundle: Dict[str, Any], answers: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
     """Each bundle part's platform answer (status, X-FDP-Source), on the basis the bundle settled on."""
@@ -101,14 +142,12 @@ def section_sources(parts: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Any
             if not a:
                 continue
             src = a.get("source") if a.get("status") == 200 else "no answer"
-            by.setdefault(src or "unlabelled", []).append(k)
+            by.setdefault(src or "not sent", []).append(k)
         answered = {s for s in by if s != "no answer"}
         if not answered:
             label = "no answer"
-        elif answered == {"platform"}:
-            label = "platform"
-        elif answered == {"finedge-copy"}:
-            label = "finedge-copy"
+        elif len(answered) == 1:                       # platform, finedge-copy, mixed (the platform's own word), or "not sent"
+            label = next(iter(answered))
         else:
             label = "mixed"
         if label != "no answer" and "no answer" in by:
@@ -125,19 +164,22 @@ def data_dates(sections: Dict[str, Any]) -> Dict[str, Optional[str]]:
 
 async def finedge_report(settings: Any, symbol: str, statement: str, now: datetime, client: Optional[FinEdgeClient] = None) -> Dict[str, Any]:
     own = client is None
-    client = client or FinEdgeClient(settings, routed=False)
+    client = client or ReportFinEdgeClient(settings)
     try:
         bundle = await client.fetch_bundle(symbol, statement)
     finally:
         if own:
             await client.aclose()
+    if getattr(client, "limit_hit", None):
+        raise DailyLimit(f"FinEdge's daily limit is reached ({client.limit_hit}); the PDFs are made again after it resets")
     return _built(bundle, now, "FinEdge", None)
 
 
 async def platform_report(settings: Any, symbol: str, statement: str, now: datetime, inner: Optional[httpx.AsyncBaseTransport] = None) -> Dict[str, Any]:
+    """The platform's report on exactly `statement` (the basis FinEdge's report settled on)."""
     client = PlatformOnlyClient(settings, inner)
     try:
-        bundle = await client.fetch_bundle(symbol, statement)
+        bundle = await client.fetch_exact(symbol, statement)
     finally:
         await client.aclose()
     parts = part_answers(bundle, client.answers)

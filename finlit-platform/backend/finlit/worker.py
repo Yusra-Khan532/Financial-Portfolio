@@ -1956,12 +1956,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             syms = [x for x in (args.symbols or "").replace(" ", ",").split(",") if x]
             res = await report_job.run(store, settings, max_minutes=args.max_minutes, symbols=syms or None, statement=args.statement, out_dir=args.out)
             for d in res["done"]:
-                st = await report_job.status(store.pool, d["symbol"])
-                where = os.path.join(args.out or report_job.REPORT_DIR, report_job._dir_name(d["symbol"]), st.get("run") or "")
-                print(f"report pdfs {d['symbol']}: " + (f"failed: {d['error']}" if d.get("error") else f"{d['files']} files in {where}"))
-                for f in st.get("files") or []:
+                print(f"report pdfs {d['symbol']}: " + (f"failed: {d['error']}" if d.get("error") else f"{d['files']} files in {d['dir']}"))
+                for f in d.get("names") or []:
                     print("  " + f)
-                for n in st.get("notes") or []:
+                for n in d.get("notes") or []:
                     print("  note: " + n)
             if not res["done"]:
                 print("report pdfs: nothing queued")

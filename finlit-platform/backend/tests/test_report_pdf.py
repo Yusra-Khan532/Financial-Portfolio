@@ -207,7 +207,7 @@ async def test_download_pdfs_is_for_administrators_only_and_gives_the_zip(app, m
     res = await report_job.run(store, settings, max_minutes=5, platform_inner=platform.transport, today=date(2026, 12, 1))
     assert [d["symbol"] for d in res["done"]] == ["RELIANCE"] and not await report_job.has_work(store)
     st = (await admin.get("/api/admin/data-source/reports/RELIANCE")).json()
-    assert st["state"] == "done" and len(st["files"]) == 4 and "position" not in st
+    assert st["state"] == "done" and len(st["files"]) == 4 and "position" not in st and "dir" not in st
     z = await admin.get("/api/admin/data-source/reports/RELIANCE/zip")
     assert z.status_code == 200 and z.headers["content-type"] == "application/zip" and "attachment" in z.headers["content-disposition"]
     names = zipfile.ZipFile(io.BytesIO(z.content)).namelist()
@@ -216,11 +216,63 @@ async def test_download_pdfs_is_for_administrators_only_and_gives_the_zip(app, m
     async with store.pool.acquire() as conn:
         rows = await conn.fetch("SELECT body::text AS b FROM flows_meta WHERE key LIKE 'report-pdfs:%'")
     assert rows and all(PKEY not in r["b"] for r in rows)
+    # a command-line run into another folder (--out) prints its files and leaves the Console's status and zip as they were
+    other = tmp_path / "elsewhere"
+    res = await report_job.run(store, settings, max_minutes=5, symbols=["RELIANCE"], statement="consolidated", out_dir=str(other),
+                               platform_inner=Platform().transport, today=date(2026, 12, 1))
+    assert res["done"][0]["dir"].startswith(str(other)) and len(res["done"][0]["names"]) == 4
+    assert (await admin.get("/api/admin/data-source/reports/RELIANCE")).json()["run"] == st["run"]
+    # FinEdge's daily limit (the capture's record for today): the job stays quiet, a queued company waits
+    from finlit import finedge_capture as fc
+    await admin.post("/api/admin/data-source/reports", json={"symbol": "TCS"})
+    assert await report_job.has_work(store)
+    async with store.pool.acquire() as conn:
+        await report_job._put(conn, fc.META_LIMIT, {"day": report_job._ist_day(), "at": "now"})
+    assert not await report_job.has_work(store) and await report_job._take(store.pool) is None
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key = $1", fc.META_LIMIT)
+    # a company stopped twice before its PDFs were written is marked failed, not retried forever
+    async with store.pool.acquire() as conn:
+        q = await report_job._meta(conn, report_job.META_QUEUE)
+        q["items"][0].update(attempts=report_job.MAX_ATTEMPTS, takenAt=None)
+        await report_job._put(conn, report_job.META_QUEUE, q)
+    assert await report_job._take(store.pool) is None
+    assert (await admin.get("/api/admin/data-source/reports/TCS")).json()["state"] == "failed"
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key LIKE 'report-pdfs:%'")
 
 
-async def test_a_stopped_run_leaves_the_company_queued_for_the_next(monkeypatch):
-    """The queue keeps a company until its PDFs are written: a run stopped half-way (a restart) is picked up again after STALE_TAKEN_S."""
+def test_a_stopped_run_is_taken_again_and_a_limit_day_waits():
+    """The queue keeps a company until its PDFs are written: a run stopped half-way (a restart) is picked up again after STALE_TAKEN_S; a
+    company held for FinEdge's daily limit waits for the next IST day."""
     now = 1_000_000.0
     assert report_job._free({"symbol": "X"}, now) and not report_job._free({"symbol": "X", "takenAt": now - 60}, now)
     assert report_job._free({"symbol": "X", "takenAt": now - report_job.STALE_TAKEN_S - 1}, now)
-    await asyncio.sleep(0)
+    assert not report_job._free({"symbol": "X", "waitDay": "2026-12-01"}, now, "2026-12-01")
+    assert report_job._free({"symbol": "X", "waitDay": "2026-12-01"}, now, "2026-12-02")
+
+
+async def test_a_symbol_with_an_ampersand_end_to_end(tmp_path, monkeypatch):
+    """M&M: the folder and file names use "and", the zip's names too; the URL path takes the symbol as it is."""
+    monkeypatch.setattr(report_job, "REPORT_DIR", str(tmp_path))
+    s = _settings(data_platform_api_key="")
+    res = await report_job.make_reports(s, "m&m", "consolidated", str(tmp_path), fe_client=FinEdgeClient(s, transport=fixture_transport(), routed=False))
+    assert res["dir"] == str(tmp_path / "MandM" / res["run"]) and res["files"] == ["MandM-consolidated-1-finedge.pdf"]
+    assert not [d for d in os.listdir(tmp_path / "MandM") if d.endswith(".part")]           # written, then renamed: no half folder
+    names = zipfile.ZipFile(io.BytesIO(report_job.zip_latest("M&M", {"run": res["run"], "files": res["files"]}))).namelist()
+    assert names == [f"MandM-{res['run']}/MandM-consolidated-1-finedge.pdf", f"MandM-{res['run']}/README.txt"]
+
+
+async def test_finedges_daily_limit_stops_the_run_and_keeps_the_company_queued(tmp_path, monkeypatch):
+    from finlit.report_sources import DailyLimit, ReportFinEdgeClient
+    s = _settings()
+    said = {"n": 0}
+
+    def limit(request):
+        said["n"] += 1
+        return httpx.Response(429, json={"message": "Daily API limit exceeded for your plan. Try again tomorrow."})
+    client = ReportFinEdgeClient(s, transport=httpx.MockTransport(limit))
+    with pytest.raises(DailyLimit):
+        await report_job.make_reports(s, "RELIANCE", "both", str(tmp_path), fe_client=client)
+    assert client.limit_hit and said["n"] <= 21                         # one bundle's first wave (21 parts at once), then not one more request
+    assert not [d for d in os.listdir(tmp_path / "RELIANCE")]           # nothing half-written is kept

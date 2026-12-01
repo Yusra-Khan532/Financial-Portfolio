@@ -104,7 +104,7 @@ describe("Console > Data source", () => {
     fireEvent.change(await screen.findByLabelText("Company symbol"), { target: { value: "tcs" } });
     fireEvent.click(screen.getByRole("button", { name: "Compare" }));
     await screen.findByText(/1 of 3 figures the same/);
-    expect(screen.getByRole("table", { name: "Figures per section and category" }).textContent).toContain("Financials311 (0)001");
+    expect(screen.getByRole("table", { name: "Figures per section and category" }).textContent).toContain("Financials311 (0)0 (0)01");
     expect(screen.getByTestId("lag-pl_quarterly").textContent).toBe("pl_quarterly: FinEdge 2026-06-30 (154 days old), platform 2026-03-31 (245 days old); 1 period behind.");
     const body = () => [...document.querySelectorAll(".ds-cmp-table tbody tr")].map((r) => r.textContent);
     expect(body()).toHaveLength(2);                                          // only the differences (off)
@@ -122,6 +122,20 @@ describe("Console > Data source", () => {
     await waitFor(() => expect(sent.at(-1)).toEqual({ path: "/api/admin/data-source/reports", body: { symbol: "TCS", statement: "both" } }));
     expect((await screen.findByTestId("pdf-status")).textContent).toMatch(/^TCS: 3 files made/);
     expect(screen.getByRole("button", { name: "Save the zip" })).toBeTruthy();
-    REPORT = { symbol: "TCS", state: "failed", error: "FinEdgeError: 503", platformKeySet: false };
+  });
+  it("shows the PDFs already made for the typed company without asking for new ones, and follows the box, not the last comparison", async () => {
+    STATE = base(); CATS = false; open();
+    const box = await screen.findByLabelText("Company symbol");
+    fireEvent.change(box, { target: { value: "tcs" } });
+    fireEvent.click(screen.getByRole("button", { name: "Compare" }));
+    await screen.findByText(/1 of 2 figures differ/);
+    fireEvent.change(box, { target: { value: "infy" } });
+    REPORT = { symbol: "INFY", state: "none", platformKeySet: false };
+    const before = sent.length;
+    fireEvent.click(screen.getByRole("button", { name: "Latest PDFs" }));
+    expect((await screen.findByTestId("pdf-status")).textContent).toMatch(/^INFY: no PDFs yet\..*platform key is not set/);
+    expect(sent.length).toBe(before);                                       // nothing queued, no source asked
+    fireEvent.click(screen.getByRole("button", { name: "Download PDFs" }));
+    await waitFor(() => expect(sent.at(-1)).toEqual({ path: "/api/admin/data-source/reports", body: { symbol: "INFY", statement: "both" } }));
   });
 });

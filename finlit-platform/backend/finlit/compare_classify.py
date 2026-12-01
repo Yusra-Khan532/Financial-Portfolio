@@ -35,7 +35,8 @@ REASONS = {
     "zero_fill": "FinEdge fills 0 where the filing has no figure",
     "zero_fill_figure": "FinEdge shows 0; the platform has the filing's figure",
     "eps_adjusted": "Per-share figure adjusted for a later bonus, split or rights issue, FinEdge's way",
-    "eps_adjusted_probable": "Per-share figure looks adjusted for a later bonus or split (no matching action on record)",
+    "eps_adjusted_rights": "Per-share figure adjusted for a later bonus or split and a rights issue, FinEdge's way",
+    "eps_adjusted_probable": "Per-share figure: the ratio looks like a bonus or split factor, but no later action on record gives it (check)",
     "diluted_shares": "dilutedOutstandingShares comes from the shareholding filing",
     "bs_finedge_copy": "NSE results files have no balance sheet before Sep 2022; FinEdge copy",
     "not_loaded": "Only some periods are loaded on the platform so far",
@@ -43,7 +44,8 @@ REASONS = {
     "platform_behind": "Newer than the platform's newest period",
     "platform_ahead": "Newer than FinEdge's newest period",
 }
-EXPLAINED = {"zero_fill", "eps_adjusted", "eps_adjusted_probable", "diluted_shares", "bs_finedge_copy", "not_loaded", "platform_behind", "platform_ahead"}
+# eps_adjusted_probable is a hint, not an explanation: a ratio that merely looks like a bonus or split factor stays among the top differences
+EXPLAINED = {"zero_fill", "eps_adjusted", "eps_adjusted_rights", "diluted_shares", "bs_finedge_copy", "not_loaded", "platform_behind", "platform_ahead"}
 
 PER_SHARE = re.compile(r"(?i)(eps$|pershare$|^adj_amount$)")
 DILUTED = ("dilutedOutstandingShares", "dilutedSharesOutstanding")
@@ -129,25 +131,31 @@ def split_factors(ratio: Any) -> List[float]:
 
 
 def action_factors(actions: Iterable[dict], after: str) -> List[float]:
-    """Every product of the bonus, split and rights factors dated after `after` (one per reading of each ratio); [] when there are none."""
+    """The products of the bonus and split factors dated after `after` (one per reading of each ratio), each action also left out (a ratio read
+    wrongly, or an action FinEdge did not adjust for), so a subset matches too; only products above 1. [] when there is no such action.
+    A rights issue is not a share-count factor (its adjustment depends on the issue price, usually a few per cent): see later_rights()."""
     prods = [1.0]
-    any_action = False
     for a in actions or []:
         if not isinstance(a, dict) or str(a.get("date") or "") <= after:
             continue
         kind = a.get("type")
-        fs = bonus_factors(a.get("ratio")) if kind == "bonus" else split_factors(a.get("ratio")) if kind in ("split", "rights") else []
-        if not fs:
-            continue
-        any_action = True
-        prods = [p * f for p in prods for f in fs][:64]
-    return sorted(set(prods)) if any_action else []
+        fs = bonus_factors(a.get("ratio")) if kind == "bonus" else split_factors(a.get("ratio")) if kind == "split" else []
+        if fs:
+            prods = sorted({p * f for p in prods for f in [1.0, *fs]})[:256]
+    return [p for p in prods if p > 1]
+
+
+def later_rights(actions: Iterable[dict], after: str) -> bool:
+    return any(isinstance(a, dict) and a.get("type") == "rights" and str(a.get("date") or "") > after for a in actions or [])
+
+
+RIGHTS_MAX = 1.12      # the most a rights issue's adjustment factor usually reaches (Reliance's 1:15 of May 2020 at a discount: about 1.03)
 
 
 def _usual_factors() -> List[float]:
-    """Factors a bonus or split usually gives: n-for-1 (2 to 10) and bonus a:b with a, b up to 5, and any two of them together."""
-    one = {float(n) for n in range(2, 11)} | {(a + b) / b for a in range(1, 6) for b in range(1, 6)}
-    return sorted(one | {x * y for x in one for y in one if x * y <= 100})
+    """A single factor a bonus or split usually gives: n-for-1 (2, 3, 4, 5, 10) and the common bonuses 1:1, 1:2, 2:1, 3:2, 1:3, 1:4. Not
+    products: with them nearly any ratio found a match."""
+    return sorted({2.0, 3.0, 4.0, 5.0, 10.0, 1.5, 4 / 3, 1.25, 2.5})
 
 
 USUAL = _usual_factors()
@@ -161,9 +169,14 @@ def _per_share_reason(field: str, a: float, b: float, period: Optional[str], act
     r = hi / lo
     slack = 0.01 / lo
     if _dated(period):
-        for p in action_factors(actions, period):
-            if p > 1 and abs(r / p - 1) <= 0.01 + slack:
+        prods = action_factors(actions, period)
+        for p in prods:
+            if abs(r / p - 1) <= 0.01 + slack:
                 return "eps_adjusted", f"{REASONS['eps_adjusted']} (×{p:g})"
+        if later_rights(actions, period):
+            for p in [1.0, *prods]:
+                if 1 - 0.01 - slack <= r / p <= RIGHTS_MAX + slack and r > 1.005:
+                    return "eps_adjusted_rights", f"{REASONS['eps_adjusted_rights']} (×{r:.3f})"
     for p in USUAL:
         if abs(r / p - 1) <= 0.005 + slack:
             return "eps_adjusted_probable", f"{REASONS['eps_adjusted_probable']} (×{r:.2f})"
@@ -182,14 +195,14 @@ def classify(row: Dict[str, Any], ctx: Dict[str, Any]) -> Tuple[str, Optional[st
     def reason(code: str, text: Optional[str] = None) -> Tuple[str, str, bool]:
         return code, text or REASONS[code], code in EXPLAINED
 
-    if ea and eb:
-        return "same", None, None, True
+    if ea and eb:                                                           # blank on both sides: not a figure (left out of the counts)
+        return "blank", None, None, True
     na, nb = _num(a), _num(b)
     if eb:                                                                  # FinEdge has it, the platform does not
         if not ctx.get("pf_answered", True):                                # no answer at all: never "the same", zeros included
             return ("missing_ours",) + reason("no_answer")
-        if na == 0:
-            return ("same",) + reason("zero_fill")
+        if na == 0:                                                         # FinEdge's 0 where the filing has no figure: not "the same"
+            return ("missing_ours",) + reason("zero_fill")
         pf_newest = ctx.get("pf_newest")
         if _dated(period) and pf_newest and period > pf_newest:
             return ("lagging",) + reason("platform_behind", f"{REASONS['platform_behind']} ({pf_newest})")
@@ -258,12 +271,14 @@ def summarize(rows: List[Dict[str, Any]], parts: List[Dict[str, Any]], n: int = 
     for r in rows:
         c = r.get("category") or "differs"
         cats[c] = cats.get(c, 0) + 1
-        s = sections.setdefault(r.get("section") or "other", {"same": 0, "differs": 0, "differsUnexplained": 0, "missing_ours": 0, "only_ours": 0,
-                                                              "lagging": 0, "explained": 0, "fields": 0})
+        s = sections.setdefault(r.get("section") or "other", {"same": 0, "differs": 0, "differsUnexplained": 0, "missing_ours": 0, "missingExplained": 0,
+                                                              "only_ours": 0, "lagging": 0, "explained": 0, "fields": 0})
         s["fields"] += 1
         s[c] = s.get(c, 0) + 1
         if c == "differs" and not r.get("explained"):
             s["differsUnexplained"] += 1
+        if c == "missing_ours" and r.get("explained"):
+            s["missingExplained"] += 1
         if r.get("reasonCode"):
             if r.get("explained") and c != "same":
                 s["explained"] += 1

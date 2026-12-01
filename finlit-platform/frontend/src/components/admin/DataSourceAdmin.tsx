@@ -19,7 +19,7 @@ export type DataSourceState = { datasets: Dataset[]; live: string; refused: { si
 type Category = "same" | "differs" | "missing_ours" | "only_ours" | "lagging";
 type CompareRow = { part: string; dataset: string; field: string; finedge: unknown; platform: unknown; diffPct: number | null; off: boolean; finedgeSource: string; platformSource: string;
   category?: Category; reasonCode?: string | null; reason?: string | null; explained?: boolean; section?: string; period?: string | null };
-type SectionCounts = { fields: number; same: number; differs: number; differsUnexplained: number; missing_ours: number; only_ours: number; lagging: number };
+type SectionCounts = { fields: number; same: number; differs: number; differsUnexplained: number; missing_ours: number; missingExplained?: number; only_ours: number; lagging: number };
 type Lag = { part: string; finedgeNewest: string | null; platformNewest: string | null; finedgeAgeDays: number | null; platformAgeDays: number | null; behindPeriods: number };
 type Compare = { symbol: string; statement: string; fields: number; off: number; rows: CompareRow[];
   parts: { part: string; dataset: string; finedgeSource: string; platformSource: string; fields: number; off: number; fdpSource?: string | null }[];
@@ -223,7 +223,7 @@ function CompareView() {
         <button type="submit" disabled={cmp.isPending}>{cmp.isPending ? "Asking both…" : "Compare"}</button>
         {d && <button type="button" onClick={csv}>Download as CSV</button>}
       </form>
-      <ReportPdfs symbol={(asked?.symbol ?? symbol).trim().toUpperCase()} />
+      <ReportPdfs symbol={symbol.trim().toUpperCase()} />
       {cmp.isError && <div className="formerr" role="alert">{(cmp.error.body?.detail as string) || "The comparison did not go through."}</div>}
       {csvErr && <div className="formerr" role="alert">{csvErr}</div>}
       {d && (
@@ -272,16 +272,17 @@ function SectionGrid({ sections }: { sections: Record<string, SectionCounts> }) 
   return (
     <div className="tablewrap">
       <table className="ds-table" aria-label="Figures per section and category">
-        <thead><tr><th scope="col">Section</th><th scope="col">Figures</th><th scope="col">Same</th><th scope="col">Differs (unexplained)</th><th scope="col">Missing on our side</th><th scope="col">Only on our side</th><th scope="col">Lagging</th></tr></thead>
+        <thead><tr><th scope="col">Section</th><th scope="col">Figures</th><th scope="col">Same</th><th scope="col">Differs (unexplained)</th><th scope="col">Missing on our side (explained)</th><th scope="col">Only on our side</th><th scope="col">Lagging</th></tr></thead>
         <tbody>{keys.map((k) => { const v = sections[k]; return (
-          <tr key={k}><td>{SECTION_LABEL[k] ?? k}</td><td>{v.fields}</td><td>{v.same}</td><td>{v.differs} ({v.differsUnexplained})</td><td>{v.missing_ours}</td><td>{v.only_ours}</td><td>{v.lagging}</td></tr>); })}</tbody>
+          <tr key={k}><td>{SECTION_LABEL[k] ?? k}</td><td>{v.fields}</td><td>{v.same}</td><td>{v.differs} ({v.differsUnexplained})</td><td>{v.missing_ours} ({v.missingExplained ?? 0})</td><td>{v.only_ours}</td><td>{v.lagging}</td></tr>); })}</tbody>
       </table>
     </div>
   );
 }
 
-/** Part 13R: the company report PDFs (FinEdge, the FinLit Data Platform, the comparison) for the company in the box. The server's report-pdfs job makes
- *  them (both bases); this asks for them, follows their progress and downloads them as one zip. Administrators only, like the whole page. */
+/** Part 13R: the company report PDFs (FinEdge, the FinLit Data Platform, the comparison) for the company typed in the box. "Download PDFs" asks the
+ *  server's report-pdfs job for new ones (both bases; it asks FinEdge and the platform again), follows them and offers the zip; "Latest PDFs" only
+ *  shows the ones already made, asking neither source. Administrators only, like the whole page. */
 export function ReportPdfs({ symbol }: { symbol: string }) {
   const [watch, setWatch] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -307,16 +308,17 @@ export function ReportPdfs({ symbol }: { symbol: string }) {
   return (
     <div className="ds-pdfs">
       <button type="button" disabled={!valid || ask.isPending} onClick={() => ask.mutate(symbol)}>{ask.isPending ? "Asking…" : "Download PDFs"}</button>
+      <button type="button" disabled={!valid} onClick={() => { setErr(null); if (watch === symbol) st.refetch(); else setWatch(symbol); }}>Latest PDFs</button>
       <span className="muted"> The FinEdge report, the same report from the FinLit Data Platform and the comparison, both bases, made by the server's report-pdfs job (it starts within about 5 minutes; a company takes 1–3 minutes).</span>
       {ask.isError && <div className="formerr" role="alert">{(ask.error.body?.detail as string) || "The PDFs could not be asked for."}</div>}
       {err && <div className="formerr" role="alert">{err}</div>}
       {s && (
         <p role="status" data-testid="pdf-status">
-          {s.state === "queued" && <>{s.symbol}: waiting for the report-pdfs job{s.position && s.position > 1 ? ` (${s.position - 1} ahead)` : ""}.</>}
+          {s.state === "queued" && <>{s.symbol}: waiting for the report-pdfs job{s.position && s.position > 1 ? ` (${s.position - 1} ahead)` : ""}.{s.error ? ` ${s.error}` : ""}</>}
           {s.state === "running" && <>{s.symbol}: making the PDFs now…</>}
           {s.state === "failed" && <>{s.symbol}: the PDFs could not be made: {s.error}</>}
-          {s.state === "done" && <>{s.symbol}: {s.files?.length ?? 0} files made {s.generatedAt ? when(s.generatedAt) : ""}. <button type="button" onClick={save}>Save the zip</button></>}
-          {s.state === "none" && <>{s.symbol}: no PDFs yet.</>}
+          {s.state === "done" && <>{s.symbol}: {s.files?.length ?? 0} files made {s.generatedAt ? when(s.generatedAt) : ""}. {(s.files?.length ?? 0) > 0 && <button type="button" onClick={save}>Save the zip</button>}</>}
+          {s.state === "none" && <>{s.symbol}: no PDFs yet. Press Download PDFs to have them made.</>}
           {s.notes?.map((n) => <span key={n} className="muted"> {n}</span>)}
           {s.platformKeySet === false && <span className="muted"> The platform key is not set on the server, so only the FinEdge report can be made.</span>}
         </p>

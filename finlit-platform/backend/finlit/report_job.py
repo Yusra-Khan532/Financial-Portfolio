@@ -17,14 +17,13 @@ import re
 import shutil
 import time
 import zipfile
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
-from . import data_source as dsrc
 from . import dataplatform as dp
-from . import report_pdf as rp
-from . import report_sources as rs
-from .finedge import FinEdgeClient
+
+# report_pdf (reportlab), report_sources and data_source are imported where the PDFs are made: the website imports this module for the queue,
+# the status and the zip only, and never loads reportlab.
 
 log = logging.getLogger("finlit.report_job")
 
@@ -32,6 +31,8 @@ REPORT_DIR = os.getenv("REPORT_PDF_DIR", "/data/exports/reports")
 META_QUEUE = "report-pdfs:queue"
 META_STATUS = "report-pdfs:status:"            # + symbol
 KEEP_RUNS = 3
+STARTS_BEFORE_END = 8         # minutes: no new company this close to the run's own deadline (a company takes 1-3 minutes a basis)
+MAX_ATTEMPTS = 2               # a company whose run is stopped twice (killed at the time limit, a restart) is marked failed, never retried forever
 MAX_QUEUE = 20
 SYMBOL_RE = re.compile(r"^[A-Z0-9&-]{1,20}$")
 STATEMENTS = ("both", "consolidated", "standalone")
@@ -94,37 +95,80 @@ async def status(pool, symbol: str) -> Dict[str, Any]:
     if ahead is not None:
         st["position"] = ahead + 1
     st["files"] = [f for f in st.get("files") or [] if os.path.isfile(os.path.join(REPORT_DIR, _dir_name(symbol), st.get("run") or "", f))]
+    st.pop("dir", None)
     return st
 
 
 STALE_TAKEN_S = 40 * 60          # a company taken by a run that was stopped (a restart, the time limit) is taken again after this long
 
 
-def _free(item: Dict[str, Any], now: float) -> bool:
+def _ist_day() -> str:
+    return datetime.now(timezone(timedelta(hours=5, minutes=30))).date().isoformat()
+
+
+def _free(item: Dict[str, Any], now: float, day: Optional[str] = None) -> bool:
+    """Waiting for a run: not taken (or taken by a run that stopped long ago), and not held for FinEdge's daily limit today."""
+    if item.get("waitDay") and item["waitDay"] == (day or _ist_day()):
+        return False
     return not item.get("takenAt") or now - float(item["takenAt"]) > STALE_TAKEN_S
+
+
+async def _limit_today(conn) -> bool:
+    """FinEdge said its daily limit is reached today (the capture's record): the report job waits for the next IST day too."""
+    from .finedge_capture import META_LIMIT
+    lim = await _meta(conn, META_LIMIT)
+    return bool(lim and lim.get("day") == _ist_day())
 
 
 async def has_work(store) -> bool:
     async with store.pool.acquire() as conn:
         q = await _meta(conn, META_QUEUE)
+        if not (q and q.get("items")) or await _limit_today(conn):
+            return False
     now = time.time()
-    return any(_free(i, now) for i in (q or {}).get("items") or [] if isinstance(i, dict))
+    return any(_free(i, now) for i in q.get("items") or [] if isinstance(i, dict))
 
 
 async def _take(pool) -> Optional[Dict[str, Any]]:
-    """The first company no run is working on; it stays in the queue (marked) until it is finished, so a stopped run's company is done again."""
+    """The first company no run is working on; it stays in the queue (marked) until it is finished, so a stopped run's company is done again,
+    at most MAX_ATTEMPTS times (then it is marked failed). None while FinEdge's daily limit holds."""
+    async with pool.acquire() as conn:
+        async with conn.transaction():
+            await conn.execute("SELECT pg_advisory_xact_lock(hashtext('report-pdfs:queue'))")
+            if await _limit_today(conn):
+                return None
+            q = (await _meta(conn, META_QUEUE)) or {"items": []}
+            items = [i for i in q.get("items") or [] if isinstance(i, dict)]
+            now = time.time()
+            while True:
+                item = next((i for i in items if _free(i, now)), None)
+                if item is None:
+                    await _put(conn, META_QUEUE, {"items": items})
+                    return None
+                if int(item.get("attempts") or 0) >= MAX_ATTEMPTS:      # stopped twice before finishing: give up on it, say why
+                    items.remove(item)
+                    st = (await _meta(conn, META_STATUS + item["symbol"])) or {"symbol": item["symbol"]}
+                    await _put(conn, META_STATUS + item["symbol"], {**st, "state": "failed", "failedAt": _now_z(),
+                                                                     "error": f"stopped {MAX_ATTEMPTS} times before the PDFs were written (time limit or restart)"})
+                    continue
+                item["takenAt"] = now
+                item["attempts"] = int(item.get("attempts") or 0) + 1
+                item.pop("waitDay", None)
+                await _put(conn, META_QUEUE, {"items": items})
+                return dict(item)
+
+
+async def _hold_for_limit(pool, symbol: str) -> None:
+    """FinEdge's daily limit: the company stays queued (attempt not counted) and waits for the next IST day."""
     async with pool.acquire() as conn:
         async with conn.transaction():
             await conn.execute("SELECT pg_advisory_xact_lock(hashtext('report-pdfs:queue'))")
             q = (await _meta(conn, META_QUEUE)) or {"items": []}
             items = [i for i in q.get("items") or [] if isinstance(i, dict)]
-            now = time.time()
-            item = next((i for i in items if _free(i, now)), None)
-            if item is None:
-                return None
-            item["takenAt"] = now
+            for i in items:
+                if i.get("symbol") == symbol:
+                    i.update(takenAt=None, waitDay=_ist_day(), attempts=max(0, int(i.get("attempts") or 1) - 1))
             await _put(conn, META_QUEUE, {"items": items})
-            return dict(item)
 
 
 async def _finish(pool, symbol: str) -> None:
@@ -142,14 +186,19 @@ async def _set(pool, symbol: str, **kw: Any) -> None:
 
 
 # ------------------------------------------------------------------------------------------------ making the PDFs
-async def make_reports(settings: Any, symbol: str, statement: str = "both", out_dir: Optional[str] = None, *, fe_client: Optional[FinEdgeClient] = None,
+async def make_reports(settings: Any, symbol: str, statement: str = "both", out_dir: Optional[str] = None, *, fe_client: Any = None,
                        platform_inner: Any = None, today: Optional[date] = None) -> Dict[str, Any]:
-    """The PDFs (and the comparison CSV) for one company, each basis: 1 FinEdge, 2 FinLit Data Platform, 3 the comparison. Writes into
-    out_dir/<SYMBOL>/<run>/ and returns {run, dir, files, bases, notes}."""
+    """The PDFs (and the comparison CSV) for one company, each basis: 1 FinEdge, 2 FinLit Data Platform, 3 the comparison. Written into
+    out_dir/<SYMBOL>/<run>.part/ and renamed to <run>/ only when every file is written, so a stopped run never leaves a half folder that counts
+    as a run. Returns {run, dir, files, bases, notes}. Raises report_sources.DailyLimit when FinEdge says its daily limit is reached."""
+    from . import data_source as dsrc
+    from . import report_pdf as rp
+    from . import report_sources as rs
     symbol = safe_symbol(symbol)
     now = rs.utc_now()
     run = now.strftime("%Y%m%d-%H%M%S")
-    folder = os.path.join(out_dir or REPORT_DIR, _dir_name(symbol), run)
+    final = os.path.join(out_dir or REPORT_DIR, _dir_name(symbol), run)
+    folder = final + ".part"
     os.makedirs(folder, exist_ok=True)
     files: List[str] = []
     notes: List[str] = []
@@ -158,18 +207,22 @@ async def make_reports(settings: Any, symbol: str, statement: str = "both", out_
     if not platform_ok:
         notes.append("DATA_PLATFORM_API_KEY is not set on the server: only the FinEdge report was made (2 and 3 need the platform).")
     own = fe_client is None
-    client = fe_client or FinEdgeClient(settings, routed=False)
+    client = fe_client or rs.ReportFinEdgeClient(settings)
     seen: set = set()
     try:
         for basis in rs.bases(statement):
+            if basis in seen:                                  # consolidated already fell back to standalone: no second fetch of the same set
+                notes.append(f"{basis.capitalize()} accounts: the set above is already {basis}.")
+                continue
             t0 = time.monotonic()
             fe = await rs.finedge_report(settings, symbol, basis, now, client=client)
             used = fe.get("statementUsed") or basis
-            if used in seen:                                   # consolidated fell back to standalone: one set is enough
-                notes.append(f"{basis.capitalize()} accounts: FinEdge has none for {symbol}; the {used} set covers it.")
+            if used in seen:
                 rs.release(fe)
                 continue
             seen.add(used)
+            if used != basis:
+                notes.append(f"{basis.capitalize()} accounts asked for; FinEdge's report settled on {used} (as the website does), and the platform was asked for {used} too.")
             stem = f"{_dir_name(symbol)}-{used}"
             files.append(_write(folder, f"{stem}-1-finedge.pdf", rp.render_report_pdf(fe, generated_at=now)))
             entry: Dict[str, Any] = {"basis": used, "requested": basis, "finedgeErrors": fe.get("errors") or {}}
@@ -187,11 +240,15 @@ async def make_reports(settings: Any, symbol: str, statement: str = "both", out_
                 rs.release(fe)
             entry["seconds"] = round(time.monotonic() - t0, 1)
             bases_done.append(entry)
+    except BaseException:
+        shutil.rmtree(folder, ignore_errors=True)
+        raise
     finally:
         if own:
             await client.aclose()
-    _prune(os.path.dirname(folder))
-    return {"run": run, "dir": folder, "files": files, "bases": bases_done, "notes": notes, "generatedAt": now.isoformat()}
+    os.replace(folder, final)
+    _prune(os.path.dirname(final))
+    return {"run": run, "dir": final, "files": files, "bases": bases_done, "notes": notes, "generatedAt": now.isoformat()}
 
 
 def _write(folder: str, name: str, data: bytes) -> str:
@@ -204,40 +261,65 @@ def _write(folder: str, name: str, data: bytes) -> str:
 
 
 def _prune(company_dir: str) -> None:
-    runs = sorted(d for d in os.listdir(company_dir) if re.fullmatch(r"\d{8}-\d{6}", d))
+    """The last KEEP_RUNS finished runs stay; a half folder (<run>.part) older than a day is a stopped run's and goes."""
+    names = os.listdir(company_dir)
+    runs = sorted(d for d in names if re.fullmatch(r"\d{8}-\d{6}", d))
     for d in runs[:-KEEP_RUNS]:
         shutil.rmtree(os.path.join(company_dir, d), ignore_errors=True)
+    for d in names:
+        p = os.path.join(company_dir, d)
+        if d.endswith(".part") and time.time() - os.path.getmtime(p) > 86400:
+            shutil.rmtree(p, ignore_errors=True)
 
 
 async def run(store, settings, max_minutes: float = 20.0, symbols: Optional[List[str]] = None, statement: str = "both", out_dir: Optional[str] = None,
               **kw: Any) -> Dict[str, Any]:
-    """The job: the queued companies one at a time until the queue is empty or the time box is spent; `symbols` (the command line) first."""
+    """The job: the queued companies one at a time until the queue is empty or the time box is spent; `symbols` (the command line) instead.
+    The Console's status (and its zip) follows the runs written to REPORT_DIR; a command-line run into another folder (--out) leaves it as it was.
+    A second company is not started when less than STARTS_BEFORE_END minutes remain, so a run is not killed at the job's limit half-way."""
+    from .report_sources import DailyLimit, ReportFinEdgeClient
     started = time.monotonic()
     done: List[Dict[str, Any]] = []
     todo = [{"symbol": safe_symbol(s), "statement": statement, "by": "command line"} for s in symbols or []]
+    to_console = out_dir is None or os.path.realpath(out_dir) == os.path.realpath(REPORT_DIR)
     while time.monotonic() - started < max_minutes * 60:
+        if done and time.monotonic() - started > (max_minutes - STARTS_BEFORE_END) * 60:
+            break
         item = todo.pop(0) if todo else (None if symbols else await _take(store.pool))
         if not item:
             break
         sym = item["symbol"]
-        await _set(store.pool, sym, state="running", startedAt=_now_z(), error=None)
+        if to_console:
+            await _set(store.pool, sym, state="running", startedAt=_now_z(), error=None)
         try:
-            client = FinEdgeClient(settings, routed=False)
+            client = ReportFinEdgeClient(settings)
             client.yield_to = lambda: store.redis.exists(store.READER_FLAG)   # a visitor's report goes first on FinEdge's limit
             try:
                 res = await make_reports(settings, sym, item.get("statement") or "both", out_dir, fe_client=client, **kw)
             finally:
                 await client.aclose()
-            await _set(store.pool, sym, state="done", run=res["run"], files=res["files"], bases=res["bases"], notes=res["notes"],
-                       generatedAt=res["generatedAt"], by=item.get("by"))
-            done.append({"symbol": sym, "files": len(res["files"]), "run": res["run"]})
+            if to_console:
+                await _set(store.pool, sym, state="done", run=res["run"], files=res["files"], bases=res["bases"], notes=res["notes"],
+                           generatedAt=res["generatedAt"], by=item.get("by"))
+            done.append({"symbol": sym, "files": len(res["files"]), "run": res["run"], "dir": res["dir"], "names": res["files"], "notes": res["notes"]})
             log.info("report pdfs %s: %d files in %s", sym, len(res["files"]), res["run"])
+        except DailyLimit as exc:     # FinEdge's limit is shared with the visitors: stop the run, keep the company queued for the next IST day
+            why = dp.redact_secrets(str(exc))[:300]
+            log.warning("report pdfs %s: %s", sym, why)
+            if not symbols:
+                await _hold_for_limit(store.pool, sym)
+            if to_console:
+                await _set(store.pool, sym, state="queued" if not symbols else "failed", error=why)
+            done.append({"symbol": sym, "error": why})
+            break
         except Exception as exc:   # one company failing never stops the others; the Console shows why
             why = dp.redact_secrets(f"{type(exc).__name__}: {exc}")[:300]
             log.warning("report pdfs %s failed: %s", sym, why)
-            await _set(store.pool, sym, state="failed", error=why, failedAt=_now_z())
+            if to_console:
+                await _set(store.pool, sym, state="failed", error=why, failedAt=_now_z())
             done.append({"symbol": sym, "error": why})
-        await _finish(store.pool, sym)
+        if not symbols:
+            await _finish(store.pool, sym)
     return {"done": done, "seconds": round(time.monotonic() - started, 1)}
 
 

@@ -184,12 +184,17 @@ class _Doc(BaseDocTemplate):
         w, _h = canvas._pagesize
         canvas.setStrokeColor(LINE)
         canvas.line(12 * mm, 12.5 * mm, w - 12 * mm, 12.5 * mm)
-        canvas.setFont(FONT if _fonts() else "Helvetica", 6.8)
+        f, b = (FONT, BOLD) if _fonts() else ("Helvetica", "Helvetica-Bold")
+        first, _sep, gen = _txt(self.footer).partition(" · Generated ")
+        canvas.setFont(f, 6.8)
         canvas.setFillColor(MUTED)
-        canvas.drawString(12 * mm, 9 * mm, _txt(self.footer)[:200])
-        canvas.setFont(BOLD if _fonts() else "Helvetica-Bold", 6.8)
-        canvas.drawString(12 * mm, 5.6 * mm, FOOT_NOTE)
-        canvas.setFont(FONT if _fonts() else "Helvetica", 6.8)
+        canvas.drawString(12 * mm, 9 * mm, first[:230])                              # the source and the data date
+        canvas.setFont(b, 6.8)
+        canvas.drawString(12 * mm, 5.6 * mm, FOOT_NOTE)                              # line 2: "For internal comparison only", the generated time
+        if gen:
+            canvas.setFont(f, 6.8)
+            canvas.drawString(12 * mm + pdfmetrics.stringWidth(FOOT_NOTE, b, 6.8), 5.6 * mm, " · Generated " + gen)
+        canvas.setFont(f, 6.8)
         canvas.drawRightString(w - 12 * mm, 5.6 * mm, f"Page {canvas.getPageNumber()}")
         canvas.restoreState()
 
@@ -797,14 +802,21 @@ def _year_gaps(periods: Sequence[str]) -> List[str]:
     return out
 
 
-def footer_text(source: str, dates: Dict[str, Optional[str]], generated_at: datetime) -> str:
-    bits = [f"Source: {source}"]
+def _dates(dates: Dict[str, Optional[str]]) -> str:
     d = []
     if dates.get("price"):
         d.append("price " + date_in(dates["price"]))
     if dates.get("fundamentals"):
         d.append("statements " + str(dates["fundamentals"]))
-    bits.append("Data: " + (", ".join(d) if d else BLANK))
+    return ", ".join(d) if d else BLANK
+
+
+def footer_text(source: str, dates: Dict[str, Optional[str]], generated_at: datetime, platform_dates: Optional[Dict[str, Optional[str]]] = None) -> str:
+    bits = [f"Source: {source}"]
+    if platform_dates is None:
+        bits.append("Data: " + _dates(dates))
+    else:
+        bits.append(f"Data: FinEdge {_dates(dates)}; platform {_dates(platform_dates)}")
     bits.append("Generated " + _ist(generated_at))
     return " · ".join(bits)       # "For internal comparison only" is the footer's second line, on every page
 
@@ -887,21 +899,24 @@ def render_comparison_pdf(cmp: Dict[str, Any], *, generated_at: datetime, fe: Op
     cats = cmp.get("categories") or {}
     story.append(Spacer(1, 4))
     story.append(_p(f"{nf(cats.get('same', 0), 0)} of {nf(cmp.get('fields', 0), 0)} figures the same", st["big"]))
-    story.append(_p("Same: within 0.5%. Differs: both have it, more than 0.5% apart. Missing on our side: FinEdge has it, the platform does not. "
-                    "Only on our side: the platform only. Lagging: a FinEdge period newer than the platform's newest.", st["tiny"]))
+    story.append(_p("Same: within 0.5%. Differs: both have it, more than 0.5% apart. Missing on our side: FinEdge has it, the platform does not "
+                    "(FinEdge's zero-fills are here, explained). Only on our side: the platform only. Lagging: a FinEdge period newer than the platform's "
+                    f"newest. Fields blank on both sides are not counted ({nf(cmp.get('blankBothSides') or 0, 0)}).", st["tiny"]))
     # the grid: sections x categories
     secs = cmp.get("sections") or {}
-    hdr = ["Section", "Figures", "Same", "Differs (unexplained)", "Differs (explained)", "Missing on our side", "Only on our side", "Lagging"]
+    hdr = ["Section", "Figures", "Same", "Differs (unexplained)", "Differs (explained)", "Missing on our side (explained)", "Only on our side", "Lagging"]
     rows = [hdr]
     for s in CMP_SECTION_ORDER + tuple(k for k in secs if k not in CMP_SECTION_ORDER):
         v = secs.get(s)
         if not v:
             continue
         rows.append([cc.SECTION_LABEL.get(s, s), nf(v["fields"], 0), nf(v["same"], 0), nf(v["differsUnexplained"], 0),
-                     nf(v["differs"] - v["differsUnexplained"], 0), nf(v["missing_ours"], 0), nf(v["only_ours"], 0), nf(v["lagging"], 0)])
+                     nf(v["differs"] - v["differsUnexplained"], 0), f"{nf(v['missing_ours'], 0)} ({nf(v.get('missingExplained', 0), 0)})",
+                     nf(v["only_ours"], 0), nf(v["lagging"], 0)])
     rows.append(["All", nf(cmp.get("fields", 0), 0), nf(cats.get("same", 0), 0),
                  nf(sum(v["differsUnexplained"] for v in secs.values()), 0), nf(cats.get("differs", 0) - sum(v["differsUnexplained"] for v in secs.values()), 0),
-                 nf(cats.get("missing_ours", 0), 0), nf(cats.get("only_ours", 0), 0), nf(cats.get("lagging", 0), 0)])
+                 f"{nf(cats.get('missing_ours', 0), 0)} ({nf(sum(v.get('missingExplained', 0) for v in secs.values()), 0)})",
+                 nf(cats.get("only_ours", 0), 0), nf(cats.get("lagging", 0), 0)])
     story.append(Spacer(1, 4))
     story.append(_table(rows, [34 * mm, 17 * mm, 17 * mm, 26 * mm, 24 * mm, 24 * mm, 22 * mm, 18 * mm], st, bold_rows=[len(rows) - 1]))
     # the headline figures as each report shows them
@@ -983,5 +998,5 @@ def render_comparison_pdf(cmp: Dict[str, Any], *, generated_at: datetime, fe: Op
         rows.append([p.get("part"), p.get("dataset"), p.get("finedgeSource"), _p(p.get("platformSource"), st["cell"]), p.get("fdpSource") or BLANK,
                      nf(p.get("fields") or 0, 0), nf(p.get("off") or 0, 0)])
     story.append(_table(rows, [28 * mm, 30 * mm, 40 * mm, 80 * mm, 28 * mm, 20 * mm, 20 * mm], st, align_right_from=5))
-    dates = (fe or {}).get("dates") or {}
-    return _render(story, footer_text("FinEdge vs FinLit Data Platform", dates, generated_at), f"{name}: FinEdge vs FinLit Data Platform")
+    return _render(story, footer_text("FinEdge vs FinLit Data Platform", (fe or {}).get("dates") or {}, generated_at, (pf or {}).get("dates") or {}),
+                   f"{name}: FinEdge vs FinLit Data Platform")
