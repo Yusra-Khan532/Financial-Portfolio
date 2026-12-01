@@ -53,6 +53,21 @@ def _dir_name(symbol: str) -> str:
     return symbol.replace("&", "and")          # a folder and file name without "&"
 
 
+def _inside(*parts: str) -> Optional[str]:
+    """A path under REPORT_DIR, or None when the parts would lead outside it (the symbol, the run id and the file names are checked by their
+    patterns already; this is the last word on where a read can go)."""
+    base = os.path.realpath(REPORT_DIR)
+    path = os.path.realpath(os.path.join(base, *parts))
+    return path if path.startswith(base + os.sep) else None
+
+
+def _run_file(symbol: str, run_id: str, name: str) -> Optional[str]:
+    if not (re.fullmatch(r"\d{8}-\d{6}", run_id or "") and re.fullmatch(r"[A-Za-z0-9._-]+\.(pdf|csv)", name or "")):
+        return None
+    path = _inside(_dir_name(symbol), run_id, name)
+    return path if path and os.path.isfile(path) else None
+
+
 # ------------------------------------------------------------------------------------------------ the queue and the status (flows_meta)
 async def _meta(conn, key: str) -> Optional[Dict[str, Any]]:
     raw = await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", key)
@@ -94,7 +109,7 @@ async def status(pool, symbol: str) -> Dict[str, Any]:
     ahead = next((i for i, x in enumerate(q.get("items") or []) if x.get("symbol") == symbol), None)
     if ahead is not None:
         st["position"] = ahead + 1
-    st["files"] = [f for f in st.get("files") or [] if os.path.isfile(os.path.join(REPORT_DIR, _dir_name(symbol), st.get("run") or "", f))]
+    st["files"] = [f for f in st.get("files") or [] if _run_file(symbol, str(st.get("run") or ""), str(f))]
     st.pop("dir", None)
     return st
 
@@ -329,14 +344,13 @@ def zip_latest(symbol: str, st: Dict[str, Any]) -> Optional[bytes]:
     run_id = st.get("run") or ""
     if not re.fullmatch(r"\d{8}-\d{6}", run_id):
         return None
-    folder = os.path.join(REPORT_DIR, _dir_name(symbol), run_id)
-    names = [f for f in st.get("files") or [] if re.fullmatch(r"[A-Za-z0-9._-]+\.(pdf|csv)", f) and os.path.isfile(os.path.join(folder, f))]
-    if not names:
+    found = [(f, p) for f in st.get("files") or [] if (p := _run_file(symbol, run_id, str(f)))]
+    if not found:
         return None
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-        for f in names:
-            z.write(os.path.join(folder, f), arcname=f"{_dir_name(symbol)}-{run_id}/{f}")
+        for f, p in found:
+            z.write(p, arcname=f"{_dir_name(symbol)}-{run_id}/{f}")
         z.writestr(f"{_dir_name(symbol)}-{run_id}/README.txt",
                    "FinEdge vs FinLit Data Platform: company report PDFs. For internal comparison only.\n"
                    "1 = the report from FinEdge as finlitventures.com shows it; 2 = the same report from the FinLit Data Platform; 3 = the comparison.\n"

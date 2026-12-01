@@ -276,3 +276,16 @@ async def test_finedges_daily_limit_stops_the_run_and_keeps_the_company_queued(t
         await report_job.make_reports(s, "RELIANCE", "both", str(tmp_path), fe_client=client)
     assert client.limit_hit and said["n"] <= 21                         # one bundle's first wave (21 parts at once), then not one more request
     assert not [d for d in os.listdir(tmp_path / "RELIANCE")]           # nothing half-written is kept
+
+
+def test_a_report_file_is_only_ever_read_from_inside_the_reports_folder(tmp_path, monkeypatch):
+    monkeypatch.setattr(report_job, "REPORT_DIR", str(tmp_path / "reports"))
+    (tmp_path / "reports" / "TCS" / "20261201-101500").mkdir(parents=True)
+    (tmp_path / "reports" / "TCS" / "20261201-101500" / "a.pdf").write_bytes(b"%PDF")
+    (tmp_path / "secret.pdf").write_bytes(b"x")
+    assert report_job._inside("..", "secret.pdf") is None and report_job._inside("TCS", "20261201-101500", "a.pdf")
+    assert report_job._run_file("TCS", "20261201-101500", "a.pdf") and report_job._run_file("TCS", "20261201-101500", "../../../secret.pdf") is None
+    assert report_job._run_file("TCS", "../..", "secret.pdf") is None
+    assert report_job.zip_latest("TCS", {"run": "20261201-101500", "files": ["../../../secret.pdf", "a.pdf"]}) is not None
+    names = zipfile.ZipFile(io.BytesIO(report_job.zip_latest("TCS", {"run": "20261201-101500", "files": ["../../../secret.pdf", "a.pdf"]}))).namelist()
+    assert names == ["TCS-20261201-101500/a.pdf", "TCS-20261201-101500/README.txt"]
