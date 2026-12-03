@@ -153,22 +153,21 @@ describe("task #439: state, links and flows", () => {
   });
 });
 
-describe("task #439: where the calculator is", () => {
-  it("in the Valuation & SIP calculators menu, right after the SIP calculator (desktop menus, Find a page, /tools)", () => {
+describe("task #439: where the calculator is (task #484: off every menu, the page still opens by its address)", () => {
+  it("task #484: not in the Valuation & SIP calculators menu (desktop menus, Find a page, /tools), nor the menu group's line", () => {
     const calc = MENU.find((g) => g.id === "calc")!;
-    const at = calc.items.findIndex((i) => i.to === "/sip-calculator");
-    expect(calc.items[at + 1]).toMatchObject({ to: "/xirr-calculator", label: "XIRR calculator" });
-    expect(calc.items[at + 1].gold).toBeUndefined();
-    expect(TOOL_GROUPS.find((g) => g.title === "Valuation & SIP calculators")!.items.map((i) => i.to)).toContain("/xirr-calculator");
+    expect(calc.items.map((i) => i.to)).not.toContain("/xirr-calculator");
+    expect(calc.line).not.toMatch(/XIRR/);
+    expect(TOOL_GROUPS.find((g) => g.title === "Valuation & SIP calculators")!.items.map((i) => i.to)).not.toContain("/xirr-calculator");
   });
-  it("the two mutual fund calculators are sibling page tabs; the phone's tools list and chips know it; the Mutual funds pages link to it", () => {
+  it("task #484: no phone shortcut, SIP page tab or Mutual funds quick link offers it; its own page keeps its tabs back to the SIP calculator", () => {
+    expect(HUBS.discover.find((c) => c.label === "All tools")!.also).toContain("/xirr-calculator");   // the phone's tab bar still lights "All tools" on the page
+    expect(toolsForPage("/funds/120503").map((t) => t.to)).not.toContain("/xirr-calculator");
+    expect(toolsForPage("/sip-calculator").map((t) => t.to)).not.toContain("/xirr-calculator");
+    expect(toolsForPage("/xirr-calculator").map((t) => t.to)).toEqual(["/sip-calculator", "/funds", "/mf-portfolio"]);
+    expect(src("pages/Funds.tsx")).not.toContain('"/xirr-calculator"');
+    expect(src("pages/SipCalculator.tsx")).not.toMatch(/<PageTabs/);
     expect(SIBLINGS.fundCalcs.items.map((i) => i.to)).toEqual(["/sip-calculator", "/xirr-calculator"]);
-    expect(HUBS.discover.find((c) => c.label === "All tools")!.also).toContain("/xirr-calculator");
-    expect(toolsForPage("/funds/120503").map((t) => t.to)).toContain("/xirr-calculator");
-    expect(toolsForPage("/sip-calculator").map((t) => t.to)[0]).toBe("/xirr-calculator");
-    expect(toolsForPage("/xirr-calculator").map((t) => t.to)).not.toContain("/xirr-calculator");
-    expect(src("pages/Funds.tsx")).toMatch(/"\/etfs", "\/xirr-calculator"\]/);
-    expect(src("pages/SipCalculator.tsx")).toMatch(/<PageTabs set="fundCalcs"/);
     page();
     const tabs = document.querySelector('nav[aria-label="Mutual fund calculators"]')!;
     expect([...tabs.querySelectorAll("a")].map((a) => [a.textContent, a.getAttribute("aria-current")])).toEqual([["SIP calculator", null], ["XIRR calculator", "page"]]);

@@ -36,6 +36,7 @@ import { TopNav } from "./nav/TopNav";
 import { AccountMenu, UpgradeButton } from "./nav/Account";
 import { NavToast, OPEN_SEARCH, TipLayer, openSearch, useNavPosition, type SearchTab } from "./nav/parts";
 import { searchWords, showsChip, useHeaderFit } from "./nav/headerFit";
+import { useRouteTop } from "../lib/keepPlace";
 const PREVIEW_NAME = { basic: "Free", silver: "Paid", gold: "Gold" } as const;   // task #410: the demo preview's tiers, in the new plan words
 
 /** One header dropdown, built from lib/nav.ts. Task #471 (the team, 28 Nov 2026: "remove these arrows from the header in home page"): the button is the
@@ -215,7 +216,7 @@ export function Layout() {
   const [searchTab, setSearchTab] = useState<{ tab: SearchTab; n: number }>({ tab: "all", n: 0 });   // task #499: which tab it opens on (Ctrl / and "Find a page": Pages)
   const loc = useLocation();
   const onAuth = /^\/(login|forgot-password|reset-password|verify-email)(\/|$)/.test(loc.pathname);   // the floating assistant would sit on top of the sign-up form
-  useEffect(() => { if (!loc.hash) window.scrollTo({ top: 0 }); }, [loc.pathname, loc.hash]);
+  useRouteTop();   // a new address opens at the top, unless the page asked to keep its place for it (task #505: Discover's view tabs, lib/keepPlace.ts)
   useEffect(() => initDepth(), []);
   useEffect(() => {
     // soft glow that follows the pointer on cards (one delegated listener)

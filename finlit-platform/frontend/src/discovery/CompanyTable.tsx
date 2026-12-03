@@ -8,10 +8,15 @@
 // two labelled rows of 42 px drop-downs (About the company · Where it sits, NSE, the three NSE levels linked as in SHARED §1), active chips and Clear all;
 // on a phone the views scroll sideways and "Filters ▾" opens the rows. The company panel (row ▸) as a grid of boxes (§10). Members without Gold see Prism,
 // Short term and Long term locked, and the two views that filter on them locked too (the pack's open decision, decided: their counts would reveal the readings).
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
+// Task #505 (the team's pack of 3 Dec 2026, dev-46, D3): the table scrolls with the page as the advanced screener's does: its box only scrolls sideways,
+// its header comes down with the page under the stuck view tabs (lib/pinnedHead.ts moves the real header, so it lines up, sorts and explains as itself),
+// Company stays frozen with a shadow once something is under it, the right edge fades while columns wait there, a sideways bar stays at the bottom of the
+// window while the table's own is below it, and the header leaves with the last row. A theme page has a Stage column; Long term holds only the trend.
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "../lib/api";
+import { usePinnedHead } from "../lib/pinnedHead";
 import { citeUrl, useCompanyBrief } from "../lib/companyBrief";
 import { I, infoText, type InfoKey } from "./Info";
 import { AboutCompany, Chips, Dd, Ico, OptList, PopFoot, Search, Sw, industryItems, pickIndustry, pickSector, sectorItems, sharedChips, sizeItems, stageItems, unsetShared } from "./Toolbar";
@@ -64,21 +69,25 @@ const COLS: Col[] = [{ k: "co", l: "Company", g: "co" }, { k: "cls", l: "Sector 
   { k: "ev", l: "Filings, 90 days", h: "Last 90 days", g: "filed", i: "filings", cls: "w-ev" }, { k: "pr", l: "Prism", g: "read", i: "prism" }, { k: "st", l: "Short-term trend", h: "Short term", g: "read", i: "st", cls: "w-lt" },
   { k: "lt", l: "Long-term trend", h: "Long term", g: "read", i: "lt", cls: "w-lt" }, { k: "r3m", l: "3 months", g: "price", i: "r3m", cls: "r" }, { k: "r1y", l: "1 year", g: "price", i: "r1y", cls: "r" },
   { k: "hi", l: "Below 52-wk high", g: "price", i: "high", cls: "r" }, { k: "mc", l: "Market cap", g: "price", i: "mc", cls: "r" }, { k: "cn", l: "Industry: Rotation · Pulse", h: "Rotation · Pulse", g: "ind", i: "corner", cls: "w-cn" }];
+/** Task #505 (D3): on a theme page the theme is the page's own, so its column is the Stage: after Sector · industry, under "Where it is placed", sorted
+ *  in the stages' order. It shows and hides with "Theme · stage" (the same choice in Columns). */
+const STAGE_COL: Col = { k: "stg", l: "Stage", g: "where", i: "stage", cls: "w-st" };
 /** The groups, in the columns' order. */
 export const COL_GROUPS: Record<string, string> = { co: "", where: "Where it is placed", filed: "Filings", read: "FinLit's reading", price: "Price and size", ind: "Its industry" };
+const groupOf = (k: string) => [...COLS, STAGE_COL].find((x) => x.k === k)?.g ?? k;
 /** The header's group row: one cell a run of shown columns of the same group (a hidden column shortens its group's span; a group with none goes). */
 export function groupSpans(keys: string[]): { g: string; n: number }[] {
   const out: { g: string; n: number }[] = [];
-  for (const k of keys) { const g = COLS.find((x) => x.k === k)?.g ?? k; const last = out[out.length - 1]; if (last && last.g === g) last.n++; else out.push({ g, n: 1 }); }
+  for (const k of keys) { const g = groupOf(k); const last = out[out.length - 1]; if (last && last.g === g) last.n++; else out.push({ g, n: 1 }); }
   return out;
 }
 /** The first shown column of every group but the company's: it draws the group's divider. */
-export const groupStarts = (keys: string[]): Set<string> => { const s = new Set<string>(); let prev = ""; for (const k of keys) { const g = COLS.find((x) => x.k === k)?.g ?? k; if (g !== prev && g !== "co") s.add(k); prev = g; } return s; };
+export const groupStarts = (keys: string[]): Set<string> => { const s = new Set<string>(); let prev = ""; for (const k of keys) { const g = groupOf(k); if (g !== prev && g !== "co") s.add(k); prev = g; } return s; };
 const GOLD_VIEWS = new Set(["uptrend", "prism"]);
 /** Task #303: the Sort dropdown's words; a sort keeps its own default direction (names A–Z, figures high first). */
 const SORT_NAME: Record<string, string> = { pr: "FinLit Prism", ev: "Most filings, 90 days", st: "Short-term trend", lt: "Long-term trend", r3m: "3-month move", r1y: "1-year move",
-  hi: "Nearest its 52-week high", mc: "Largest company", cn: "Sector Rotation box", co: "Company A–Z", cls: "Sector · industry", th: "Theme · stage" };
-const ASC = new Set(["co", "th", "cls"]);
+  hi: "Nearest its 52-week high", mc: "Largest company", cn: "Sector Rotation box", co: "Company A–Z", cls: "Sector · industry", th: "Theme · stage", stg: "Stage" };
+const ASC = new Set(["co", "th", "cls", "stg"]);
 
 /** The table of one page. `base` is the page's own list (a theme, an event, a sector, an industry or every company). */
 export function CompanyTable({ title, base, defaultSort = "pr", event, hideCls }: { title: string; base: DRow[]; defaultSort?: string; event?: string; hideCls?: boolean }) {
@@ -90,7 +99,8 @@ export function CompanyTable({ title, base, defaultSort = "pr", event, hideCls }
   const pages = Math.max(1, Math.ceil(all.length / S.per)), page = Math.min(S.page, pages - 1);
   const vis = all.slice(page * S.per, (page + 1) * S.per);
   const fixed = (k: string) => (hideTh && k === "th") || (hideCls && k === "cls");
-  const cols = COLS.filter((x) => x.k === "co" || (!fixed(x.k) && c.cols.has(x.k)));
+  const pageCols = hideTh ? COLS.map((x) => (x.k === "th" ? STAGE_COL : x)) : COLS;
+  const cols = pageCols.filter((x) => x.k === "co" || (!fixed(x.k) && c.cols.has(x.k === "stg" ? "th" : x.k)));
   const starts = groupStarts(cols.map((x) => x.k));
   useEffect(() => { if (S.page !== page) set({ page }); }); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -109,7 +119,7 @@ export function CompanyTable({ title, base, defaultSort = "pr", event, hideCls }
   const sortKeys = event ? ["ev", "pr", "st", "lt", "r3m", "r1y", "hi", "mc", "cn", "co"] : ["pr", "ev", "st", "lt", "r3m", "r1y", "hi", "mc", "cn", "co"];
   const sName = (k: string) => (k === "ev" && event ? `Most ${(EVW[event] ?? [event, event])[1]}` : SORT_NAME[k] ?? k);
   const sortBy = (k: string) => set(S.sort === k ? { dir: S.dir === -1 ? 1 : -1 } : { sort: k, dir: ASC.has(k) ? 1 : -1 });
-  const shown = COLS.filter((x) => x.k !== "co" && !fixed(x.k));
+  const shown = pageCols.filter((x) => x.k !== "co" && !fixed(x.k));
   return <section className="dsc-tsec dw-list" aria-labelledby="dsc-tbl-h">
     <div className="dsc-secth" id="dsc-tbl-top"><h3 id="dsc-tbl-h">{title}</h3></div>
     <div className="dbx-bar">
@@ -148,16 +158,16 @@ export function CompanyTable({ title, base, defaultSort = "pr", event, hideCls }
           <Dd label={sName(S.sort) + (S.dir === 1 && !ASC.has(S.sort) ? " (low first)" : "")} title="Sort by" right>{(close) => <OptList title="Sort by"
             items={sortKeys.map((k) => ({ v: k, t: sName(k), sel: S.sort === k }))} onPick={(v) => { set({ sort: v, dir: ASC.has(v) ? 1 : -1, page: 0 }); close(); }} />}</Dd></div>
         <Dd label="Columns" icon={Ico.cols} value={cols.length - 1 < shown.length ? String(cols.length) : ""} right>{() => <>
-          {shown.map((x, j) => <Fragment key={x.k}>{(j === 0 || shown[j - 1].g !== x.g) && COL_GROUPS[x.g] ? <p className="dbx-cg">{COL_GROUPS[x.g]}</p> : null}<Sw label={x.l} on={c.cols.has(x.k)} onChange={(v) => c.setCol(x.k, v)} /></Fragment>)}
+          {shown.map((x, j) => { const key = x.k === "stg" ? "th" : x.k; return <Fragment key={x.k}>{(j === 0 || shown[j - 1].g !== x.g) && COL_GROUPS[x.g] ? <p className="dbx-cg">{COL_GROUPS[x.g]}</p> : null}<Sw label={x.l} on={c.cols.has(key)} onChange={(v) => c.setCol(key, v)} /></Fragment>; })}
           <p className="dbx-pn">Company is always shown. Your choice is kept for every Discover list.</p></>}</Dd>
       </div>
     </div>
-    <StickyTable>
+    <StickyTable deps={[page, S.sort, S.dir, S.per, all.length, cols.map((x) => x.k).join(), c.open]}>
       <thead><tr className="dsc-grp">{groupSpans(cols.map((x) => x.k)).map((x, j) => <th key={x.g + j} scope="colgroup" colSpan={x.n} className={x.g === "co" ? "co" : "dsc-gs"}>{COL_GROUPS[x.g] ? <span>{COL_GROUPS[x.g]}</span> : null}</th>)}</tr>
         <tr className="dsc-cols">{cols.map((x) => (
         <th key={x.k} scope="col" className={[x.k === "co" ? "co" : "", x.cls ?? "", starts.has(x.k) ? "dsc-gs" : ""].join(" ").trim() || undefined} aria-sort={S.sort === x.k ? (S.dir < 0 ? "descending" : "ascending") : "none"}>
           <button type="button" className="dsc-sb" title={x.h ? x.l : undefined} onClick={() => sortBy(x.k)}>{x.h ?? x.l}</button>{x.i ? <I k={x.i} /> : null}</th>))}</tr></thead>
-      <tbody>{vis.length ? vis.map((r, i) => <RowGroup key={r.s} r={r} cols={cols.map((x) => x.k)} hideTh={hideTh} starts={starts} odd={i % 2 === 1} />)
+      <tbody>{vis.length ? vis.map((r, i) => <RowGroup key={r.s} r={r} cols={cols.map((x) => x.k)} starts={starts} odd={i % 2 === 1} />)
         : <tr><td colSpan={cols.length} className="dsc-empty">No company matches these filters. Remove one or two above.</td></tr>}</tbody>
     </StickyTable>
     <div className="dsc-pager"><span>{all.length ? `${(page * S.per + 1).toLocaleString("en-IN")}–${Math.min(all.length, (page + 1) * S.per).toLocaleString("en-IN")} of ${all.length.toLocaleString("en-IN")}` : ""}</span>
@@ -179,28 +189,67 @@ export function MyNames({ S, set, mine }: { S: TState; set: (p: Partial<TState>)
       : <p className="dbx-none">None of your names is in this list.</p>}</div>}</>}</Dd>;
 }
 
-/** The table scrolls inside its box; its header row stays at the top and the Company column on the left (SHARED §5). The header's real height is
- *  measured (ResizeObserver) so nothing slides under it. */
-function StickyTable({ children }: { children: ReactNode }) {
-  const box = useStickyHead();
-  return <div className="dsc-tw dsc-stick dw-stick" ref={box}><table className="dsc-tb">{children}</table></div>;
+/** Task #505 (D3): the company table scrolls with the page (it used to scroll up and down inside a box of its own, 804 px under 149 px of bars in a
+ *  900 px window, so its last rows and its sideways bar sat below the window). The box only scrolls sideways (.dsc-pg-scroll: no height limit); the
+ *  real header is moved down under the stuck bars by usePinnedHead (the view tabs carry data-stuck) and stops at the last row, so it leaves with the
+ *  table instead of passing over the pager. The box's sideways position marks the frozen edge (is-x: Company casts a shadow once something is under
+ *  it) and the columns still to the right (is-more-r: the last 36 px of the rows fade); a sideways bar (.dsc-hbar) stays at the bottom of the window
+ *  while the table's own bar is below it, and moves the table. The Company column stays frozen and the group names ride along (discover.css). */
+function StickyTable({ children, deps }: { children: ReactNode; deps: unknown[] }) {
+  const box = useStickyHead(), table = useRef<HTMLTableElement>(null), bar = useRef<HTMLDivElement>(null);
+  usePinnedHead(table, deps);
+  const [x, setX] = useState({ left: false, right: false, bar: false, w: 0 });
+  const lock = useRef(false);
+  const sync = useCallback(() => {
+    const el = box.current, b = bar.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth, r = el.getBoundingClientRect();
+    if (b && !lock.current) { lock.current = true; b.scrollLeft = el.scrollLeft; lock.current = false; }
+    // a group partly under the frozen Company column with too little of it left for its name: the name fades (no cut-off letters)
+    const fr = el.querySelector("thead th.co")?.getBoundingClientRect().right ?? 0;
+    el.querySelectorAll<HTMLElement>("thead tr.dsc-grp th:not(.co) > span").forEach((sp) => {
+      const cell = sp.parentElement!.getBoundingClientRect();
+      sp.classList.toggle("is-cut", el.scrollLeft > 1 && cell.left < fr && cell.right - fr < sp.offsetWidth + 12);
+    });
+    const next = { left: el.scrollLeft > 1, right: max > 1 && el.scrollLeft < max - 1, bar: max > 1 && r.top < window.innerHeight - 80 && r.bottom > window.innerHeight, w: el.scrollWidth };
+    setX((p) => (p.left === next.left && p.right === next.right && p.bar === next.bar && p.w === next.w ? p : next));
+  }, [box]);
+  useEffect(() => {
+    const el = box.current;
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    const ro = el && typeof ResizeObserver !== "undefined" ? new ResizeObserver(sync) : null;
+    if (el) { ro?.observe(el); const t = el.querySelector("table"); if (t) ro?.observe(t); }
+    return () => { window.removeEventListener("scroll", sync); window.removeEventListener("resize", sync); ro?.disconnect(); };
+  }, [sync, box]);
+  const onBar = () => { const el = box.current, b = bar.current; if (!el || !b || lock.current) return; lock.current = true; el.scrollLeft = b.scrollLeft; lock.current = false; sync(); };
+  return <div className="dsc-tblwrap">
+    <div className={"dsc-tw dsc-stick dw-stick dsc-pg-scroll" + (x.left ? " is-x" : "") + (x.right ? " is-more-r" : "")} ref={box} onScroll={sync}><table className="dsc-tb" ref={table}>{children}</table></div>
+    <div className={"dsc-hbar" + (x.bar ? " is-on" : "")} ref={bar} onScroll={onBar} aria-hidden="true"><div style={{ width: x.w }} /></div>
+  </div>;
 }
 /** A sticky table box: measures its first header row (developer file 53: the column groups) as --hr1, so the column names stay pinned under it; its
  *  width as --boxw; and its pinned first column as --c1w, so a group's name stays in view beside it while any of the group's columns is. */
+/** Task #505 (D3): --hr1 is the first row's exact height (offsetHeight rounded it, so a 25.4 px row could leave a slit under it) and is measured
+ *  again once the page's fonts have loaded (a measurement taken before could be a pixel off); discover.css also fills up to 3 px under the row. */
 export function useStickyHead() {
   const box = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = box.current, th = el?.querySelector("thead tr"), c1 = th?.querySelector("th");
     if (!el || !th || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => { el.style.setProperty("--hr1", `${(th as HTMLElement).offsetHeight}px`); el.style.setProperty("--boxw", `${el.clientWidth}px`);
-      if (c1) el.style.setProperty("--c1w", `${(c1 as HTMLElement).offsetWidth}px`); });
+    const put = () => { el.style.setProperty("--hr1", `${(th as HTMLElement).getBoundingClientRect().height}px`); el.style.setProperty("--boxw", `${el.clientWidth}px`);
+      if (c1) el.style.setProperty("--c1w", `${(c1 as HTMLElement).getBoundingClientRect().width}px`); };
+    const ro = new ResizeObserver(put);
     ro.observe(th); ro.observe(el); if (c1) ro.observe(c1);
-    return () => ro.disconnect();
+    let live = true;
+    document.fonts?.ready.then(() => { if (live) put(); }).catch(() => { /* no font loading API: the observer's measurement stands */ });
+    return () => { live = false; ro.disconnect(); };
   }, []);
   return box;
 }
 
-function RowGroup({ r, cols, hideTh, starts, odd }: { r: DRow; cols: string[]; hideTh: boolean; starts: Set<string>; odd: boolean }) {
+function RowGroup({ r, cols, starts, odd }: { r: DRow; cols: string[]; starts: Set<string>; odd: boolean }) {
   const c = useDsc(), o = c.open.has(r.s), theme = c.d.board?.themes.find((t) => t.name === r.th);
   const gc = (k: string, cls = "") => [cls, starts.has(k) ? "dsc-gs" : ""].join(" ").trim() || undefined;   // a group's first column draws its divider
   const cells: Record<string, ReactNode> = {
@@ -208,15 +257,19 @@ function RowGroup({ r, cols, hideTh, starts, odd }: { r: DRow; cols: string[]; h
       <button type="button" className="dsc-cv" aria-expanded={o} aria-label={`Details for ${r.n}`} onClick={() => c.toggleOpen(r.s)}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
       <div><button type="button" className="dsc-nm" onClick={() => c.toggleOpen(r.s)}>{short(r.n)}</button>
-        {c.isHeld(r.s) && <span className="dsc-tag pf">Portfolio</span>}{c.isWatched(r.s) && <span className="dsc-tag wl">Watchlist</span>}
-        <small>{codeOf(r.s)}</small></div></div></td>,
+        {/* task #505 (D3): the tag shares the ticker's line (it took a line of its own between the name and the ticker); a name in both lists has one
+            tag ("Portfolio ★", ★ being Discover's watchlist mark), as two word tags beside a ticker do not fit the column */}
+        <div className="dsc-tkl"><small title={codeOf(r.s)}>{codeOf(r.s)}</small>
+          {c.isHeld(r.s) ? (c.isWatched(r.s) ? <span className="dsc-tag pf" title="In your portfolio and on your watchlist" aria-label="In your portfolio and on your watchlist">Portfolio ★</span>
+            : <span className="dsc-tag pf">Portfolio</span>) : c.isWatched(r.s) ? <span className="dsc-tag wl">Watchlist</span> : null}</div></div></div></td>,
     cls: <td className={gc("cls", "dsc-clsc")} title={[r.mac, r.sct, r.ind].filter(Boolean).join(" › ") || undefined}>{r.sct ? <b>{r.sct}</b> : null}
       {r.ind ? <Link to={industryPath(r.ind)}>{r.ind}</Link> : <span className="dsc-na">Not classified</span>}</td>,
     th: <td className={gc("th", "dsc-thc")}><b>{theme?.short ?? r.th}</b><Stage st={r.st} /></td>,
+    stg: <td className={gc("stg", "dsc-stc")}><Stage st={r.st} /></td>,
     ev: <td className={gc("ev")}><Evs r={r} /></td>,
     pr: <td className={gc("pr")}><Prism r={r} locked={!c.prismOpen && r.pr == null} /></td>,
     st: <td className={gc("st")}><Trend lt={r.st2} locked={!c.prismOpen && !r.st2} /></td>,
-    lt: <td className={gc("lt")}><Trend lt={r.lt} locked={!c.prismOpen && !r.lt} />{hideTh && <><br /><Stage st={r.st} /></>}</td>,
+    lt: <td className={gc("lt")}><Trend lt={r.lt} locked={!c.prismOpen && !r.lt} /></td>,
     r3m: <td className={gc("r3m", "r num " + tone(r.r3m))}>{pct(r.r3m)}</td>,
     r1y: <td className={gc("r1y", "r num " + tone(r.r1y))}>{pct(r.r1y)}</td>,
     hi: <td className={gc("hi", "r num")}>{r.hi == null ? "−" : r.hi <= 0.05 ? "at the high" : r.hi.toFixed(1) + "%"}</td>,

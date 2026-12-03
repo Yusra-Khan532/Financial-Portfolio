@@ -120,6 +120,30 @@
   --ui-crown-ink: #1c1a15;
 }
 
+/* Task #496 (company history timeline, section 01 of the company report): an annual-report look: off-white paper, deep navy ink (#0B192C, the
+   brand navy), a subtle dark teal accent for the line, markers and the selected card. Used only by styles/history-496.css (cht-). */
+:root, :root[data-theme="light"] {
+  --ui-hist-paper: #fbfaf6;
+  --ui-hist-card: #ffffff;
+  --ui-hist-ink: #0b192c;
+  --ui-hist-soft: #4a5566;
+  --ui-hist-teal: #0f5c5c;
+  --ui-hist-teal-soft: rgba(15, 92, 92, .10);
+  --ui-hist-line: #d9d6cc;
+  --ui-hist-shadow: rgba(11, 25, 44, .10);
+}
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --ui-hist-paper: var(--s1);          /* in dark the paper is the site's own dark surface, so the section sits in the page */
+  --ui-hist-card: var(--s2);
+  --ui-hist-ink: #e8edf3;
+  --ui-hist-soft: #a9b4c2;
+  --ui-hist-teal: #4fb3ac;
+  --ui-hist-teal-soft: rgba(79, 179, 172, .14);
+  --ui-hist-line: var(--border);
+  --ui-hist-shadow: rgba(0, 0, 0, .35);
+}
+
 /* Task #504 (Advanced stock screener, developer file 45, S13-S15): an open screen's crown drawn light on the gold badge and in the title's gold medallion
    (the selected "Top rated" tab's colours), and the table's depth cues (the frozen edge and the header, only once something is under them).
    Used only by styles/psx45.css. */
@@ -317,3 +341,8 @@
   --ui-nv-hi: rgba(255, 255, 255, .04); --ui-nv-gold-text: #e8c46a;
   --ui-nv-wod-ink: #5fd09a; --ui-nv-badge-plat-bg: #e9ebee; --ui-nv-badge-plat-fg: #1c1a15;   /* the ink Platinum badge would sink into the dark page: it turns light */
 }
+
+/* Task #502, dev pack 44 Part D (D-style): the company report's edge for a box that sits on the page in light (B1: #CEC1A4, the tiles and lines inside a
+   box keep --border #DDD3BD), the one status edge (B3: 3px on the left) and the corner of a control (B7: 8px). Used only under .co-report (task502d.css). */
+:root { --ui-ds-edge: 3px; --ui-ds-r-ctl: 8px; }
+:root[data-theme="light"] { --ui-ds-box: #CEC1A4; }

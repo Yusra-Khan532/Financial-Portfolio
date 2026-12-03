@@ -107,7 +107,7 @@ export function KeyFindings({ s, f, lender }: { s: Summary; f?: Financials; lend
     <section className="block">
       <SectionHead id="notes" no="Strengths & watch-outs" icon="notes" tier={PLAN_FOR_REPORT_EXTRAS} sub="Plain-language findings from the statements, ratios and price history, in one list." counts={counts} />
       <Gate tier={PLAN_FOR_REPORT_EXTRAS} title="See the full scorecard notes" points={["Red flags, items to watch and strengths together", "Each links to its section", "Updated with every result"]}>
-        <div className="kf-g card acc kf-box">
+        <div className="kf-g card acc acc-key kf-box">
           <FindingsColumn kind="f" tag="Red flag" icon="alert" items={k.flags} empty="No red flags from the profit and loss checks." />
           <FindingsColumn kind="w" tag="Watch" icon="info" items={k.watch} empty="Nothing to watch right now." />
           <FindingsColumn kind="s" tag="Strength" icon="check" items={k.good} empty="Nothing stands out yet." />

@@ -37,7 +37,7 @@ describe("Revenue-to-Cash Intelligence card", () => {
     expect(screen.getByRole("heading", { name: /Revenue turning into cash/ })).toBeTruthy();
     expect(screen.getByText("Understand how efficiently sales convert into cash.")).toBeTruthy();
     expect(container.querySelector("#revenue-cash")).toBeTruthy();
-    expect(container.querySelector(".tier.gold")?.textContent).toBe("Gold");
+    expect(container.querySelector(".tier.gold")).toBeNull();   // task #502 (R8): a plan label only where something is locked; this reader has Gold
   });
   it("shows the headline −6.4% with 'Needs attention' as a shape and a word", () => {
     st.fin = FIN; const { container } = show();

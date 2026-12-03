@@ -12,6 +12,7 @@ import type { Financials } from "../lib/api";
 vi.mock("../lib/auth", () => ({ useAuth: () => ({ showcase: [], user: null }) }));
 vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui")>()), useUI: () => ({ plan: "basic", has: () => true, upgrade: () => undefined, toast: () => undefined }), useThemeKey: () => "light" }));
 import { FinancialsSection } from "./Sections";
+import { resetReportView } from "../lib/reportView";
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 let answer: (url: string) => Promise<Response> | Response;
@@ -19,6 +20,7 @@ let asked: string[];
 
 beforeEach(() => {
   asked = [];
+  resetReportView();   // task #502 (R9): 05 and 06 share one view setting, kept for the session
   vi.stubGlobal("fetch", vi.fn(async (url: string) => { asked.push(String(url)); return answer(String(url)); }));
   // jsdom has no ResizeObserver (the chart and the scrolling table use it)
   globalThis.ResizeObserver = globalThis.ResizeObserver || class { observe() {} unobserve() {} disconnect() {} } as unknown as typeof ResizeObserver;

@@ -2477,7 +2477,26 @@ async def detail_payload(app, row) -> dict:
             "family": [{"code": k["code"], "name": k["name"], "plan": k["plan"], "optionClass": k["option_class"], "option": k["option_label"], "nav": k["nav"],
                         "navDate": iso(k["nav_date"]), "active": k["active"], "isin": k["isin"] or None} for k in kin],   # task #183: each option by its ISIN
             "growthReturns": gsib, "growthReturnsWhy": NO_GROWTH_SIBLING if row["option_class"] != "Growth" and gsib is None else None,   # task #281
+            "sip": sip_block(row),   # task #484: the SIP return (XIRR) on the fund's own page, the same figures as the list and the screener
             "notAvailable": await scheme_not_available(app, row), **facts}
+
+
+SIP_WHY_IDCW = "Not worked out for an IDCW (payout) option: each payout lowers the NAV. See the Growth option of the same fund."
+
+
+def sip_block(row) -> dict:
+    """Task #484: a monthly SIP's yearly rate (XIRR) over 3 and 5 years, as stored by the nightly SIP job (mf_schemes.sip3y / sip5y, see the rules above
+    under "SIP returns"), valued at the scheme's latest NAV. Each blank carries its reason."""
+    def one(key: str, months: int) -> dict:
+        v = row[key]
+        if v is not None:
+            return {"value": rnd(v), "why": None}
+        if row["option_class"] != "Growth":
+            return {"value": None, "why": SIP_WHY_IDCW}
+        if not row["active"]:
+            return {"value": None, "why": "This scheme no longer publishes a NAV."}
+        return {"value": None, "why": f"Needs a month-end NAV for each of the last {months} months; younger schemes, and month-ends not loaded yet, have none."}
+    return {"3y": one("sip3y", 36), "5y": one("sip5y", 60), "asOf": iso(row["nav_date"])}
 
 
 async def _scheme(request: Request, code: int):
