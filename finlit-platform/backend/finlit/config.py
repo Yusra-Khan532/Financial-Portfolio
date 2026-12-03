@@ -132,6 +132,10 @@ class Settings:
     # keeps its instant listed answers. The key lives only in /opt/finlit/.env.aws. ASK_MODEL changes the model (founder's choice: Haiku, for cost).
     anthropic_api_key: str = field(default_factory=lambda: os.getenv("ANTHROPIC_API_KEY", "").strip())
     ask_model: str = field(default_factory=lambda: os.getenv("ASK_MODEL", "").strip() or "claude-haiku-5-5")
+    # FinLit AI on ChatGPT (ask/openai_engine.py, ask/engine.py): OpenAI's key, only in /opt/finlit/.env.aws. Empty = Claude only, whatever the
+    # Console's switch says. ASK_OPENAI_MODEL is the default ChatGPT model (gpt-6-luna: the same price as Haiku); the Console can pick another.
+    openai_api_key: str = field(default_factory=lambda: os.getenv("OPENAI_API_KEY", "").strip())
+    ask_openai_model: str = field(default_factory=lambda: os.getenv("ASK_OPENAI_MODEL", "").strip() or "gpt-6-luna")
     # Task #349: the room for one request's output (the model's thinking, its tool calls and the answer; not the answer's length, which the
     # instructions set). Optional ASK_MAX_TOKENS, kept between 2,000 and 16,000; default 6,000.
     ask_max_tokens: int = field(default_factory=lambda: _ask_max_tokens(os.getenv("ASK_MAX_TOKENS", "")))

@@ -4,7 +4,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { AnswerCheck, verdict, type CheckAnswer, type CheckRun } from "./AnswerCheck";
+import { AnswerCheck, engineLines, verdict, type CheckAnswer, type CheckRun } from "./AnswerCheck";
 
 const sent: unknown[][] = [];
 const run = (id: number, style: "v1" | "v2", score: number, status: CheckRun["status"] = "done"): CheckRun =>
@@ -34,6 +34,17 @@ describe("the verdict", () => {
   });
 });
 
+describe("Claude against ChatGPT", () => {
+  it("compares the latest finished run of each engine, per style", () => {
+    const r = (id: number, style: "v1" | "v2", engine: "claude" | "openai", score: number, status: CheckRun["status"] = "done"): CheckRun =>
+      ({ ...run(id, style, score, status), engine, model: engine === "claude" ? "claude-haiku-5-5" : "gpt-6-luna" });
+    expect(engineLines([r(4, "v2", "openai", 80), r(3, "v2", "claude", 84), r(2, "v1", "claude", 70)]))
+      .toEqual(["v2: Claude 84 (claude-haiku-5-5) against ChatGPT 80 (gpt-6-luna), Claude ahead by 4.0."]);
+    expect(engineLines([r(5, "v2", "openai", 90, "running"), r(3, "v2", "claude", 84)])).toEqual([]);   // a run still going is not compared
+    expect(engineLines([run(1, "v1", 70)])).toEqual([]);                                                // older runs (no engine) count as Claude
+  });
+});
+
 describe("Console > FinLit AI", () => {
   it("shows both styles side by side with the change, and the answers on a click", async () => {
     show();
@@ -47,7 +58,10 @@ describe("Console > FinLit AI", () => {
   it("starts a run and turns the switch", async () => {
     show();
     fireEvent.click(await screen.findByRole("button", { name: "Check the new shape (v2)" }));
-    await waitFor(() => expect(sent).toContainEqual(["POST", "/api/admin/ask-check", { style: "v2" }]));
+    await waitFor(() => expect(sent).toContainEqual(["POST", "/api/admin/ask-check", { style: "v2", engine: "claude" }]));
+    fireEvent.change(screen.getByRole("combobox", { name: "Engine for the check" }), { target: { value: "openai" } });
+    fireEvent.click(screen.getByRole("button", { name: "Check today's answers (v1)" }));
+    await waitFor(() => expect(sent).toContainEqual(["POST", "/api/admin/ask-check", { style: "v1", engine: "openai" }]));
     fireEvent.click(screen.getByRole("button", { name: "Switch members to v2" }));
     await waitFor(() => expect(sent).toContainEqual(["PUT", "/api/admin/features/ask_answer_v2", { enabled: true }]));
   });

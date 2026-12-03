@@ -3,7 +3,8 @@
 .ack-go { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
 .ack-run { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
 .ack-v { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); color: var(--text); }
-.ack-v.ok { border-color: var(--gain); }
+.ack-v.ok { border-color: var(--gain); } .ack-v ul { margin: 6px 0 0; padding-left: 18px; }
+.ack-e { display: inline-flex; align-items: center; gap: 8px; }
 .ack-t td.up { color: var(--gain); font-weight: 600; } .ack-t td.dn { color: var(--loss); font-weight: 600; }
 .ack-q { border: 0; background: none; padding: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; text-decoration: underline dotted; }
 .ack-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
