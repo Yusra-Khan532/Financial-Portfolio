@@ -257,6 +257,38 @@ def judge_weekly(key: str, label: str, jobs: List[str], newest: Any, today: date
     return ds
 
 
+FUND_HOUSE_STALE_DAYS = 10    # a house's month is due by the 10th of the next month (SEBI); HDFC's factsheet comes two to three weeks after the month end
+
+
+def judge_fund_houses(houses: List[Dict[str, Any]], today: date) -> Dataset:
+    """Task #493 (C5): has every fund house's monthly portfolio for the latest month due been loaded? houses: [{title, blocked, latest}] (fund_files.
+    latest_by_house). A month is due by the 10th of the next month; from then a house behind makes the dataset late, and stale ten days later. HDFC and
+    Kotak were missing for October 2026 and nothing said so: their sites refuse the server (the owner's rule: the job never goes around a block), so a
+    person uploads their files (Console > Data health > Fund house files). The job owns the dataset only while a house it can read is behind; a house that
+    only an upload can fill is named with that step instead (forcing the job again would not fetch it)."""
+    from ..fund_files import month_due, month_label
+    due = month_due(today)
+    due_by = (due + timedelta(days=1)).replace(day=10)
+    behind = [h for h in houses if not h.get("latest") or _d(h["latest"]) < due]
+    ds = Dataset("fund_portfolios", "Fund house portfolios", ["portfolios"] if any(not h.get("blocked") for h in behind) else [],
+                 expected=f"{month_label(due)} for every fund house (due by {due_by.day} {month_label(due_by)})",
+                 actual=f"{len(houses) - len(behind)} of {len(houses)} fund houses")
+    if not houses:
+        ds.status, ds.detail = "unknown", "no fund house list"
+        return ds
+    if not behind:
+        ds.lag, ds.lagUnit = 0, "fund houses"
+        return ds
+
+    def word(h: Dict[str, Any]) -> str:
+        have = f"latest {month_label(_d(h['latest']))}" if h.get("latest") else "none loaded"
+        return f"{h['title']} ({have}{'; its site refuses the server, so its file is uploaded on Console > Data health > Fund house files' if h.get('blocked') else ''})"
+    ds.lag, ds.lagUnit = len(behind), "fund houses"
+    ds.status = "late" if (today - due_by).days <= FUND_HOUSE_STALE_DAYS else "stale"
+    ds.detail = f"{month_label(due)} not loaded for: " + "; ".join(word(h) for h in behind) + "."
+    return ds
+
+
 def judge_index(newest_t: Optional[float], now: datetime, visitors: bool) -> Dataset:
     ds = Dataset("index_levels", "Index levels", [], expected="fetched on demand while a visitor is looking")
     if newest_t is None:
@@ -374,6 +406,13 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
         f["sector_board_date"] = sector_data.board_date()
     except Exception:    # the sector pages must never break the freshness report
         f["sector_enabled"], f["sector_board_date"] = False, None
+    try:   # task #493 (C5): the newest month of holdings stored for each fund house
+        from ..fund_files import BLOCKED, latest_by_house
+        async with store.pool.acquire() as conn:
+            f["fund_houses"] = [{"title": h.title, "blocked": h in BLOCKED, "latest": d} for h, d in await latest_by_house(conn)]
+    except Exception as exc:     # the freshness report never breaks on one fact
+        log.warning("fund-house months fact failed: %s", type(exc).__name__)
+        f["fund_houses"] = None
     f["expected"] = expected
     try:
         raw = await store.redis.get("prism:tech:target")
@@ -435,6 +474,8 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     ds.append(judge_nav(f.get("mf_nav"), now))
     ds.append(judge_age("fund_scores", "Fund scores", ["score-mf"], datetime.combine(_d(f["mf_score_run"]), time(12, 0), IST) if f.get("mf_score_run") else None, now, 40.0, 80.0))
     ds.append(judge_session("etf_prices", "ETF prices", ["etf"], f.get("etf_price"), exp, now, 3.0, 16.0))
+    if f.get("fund_houses") is not None:
+        ds.append(judge_fund_houses(f["fund_houses"], today))
     # the day's official closes for (nearly) every company: due by 19:30 IST, an hour after the exchanges' end-of-day files normally appear; stale at 22:30
     ds.append(judge_session("closing_prices", "Closing prices (every company)", ["eod-candles", "candles"], f.get("closes_day"), exp, now, 1.0, 3.0,
                             "the newest day with official closes for at least 90% of companies"))
