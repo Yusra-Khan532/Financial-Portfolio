@@ -28,6 +28,9 @@ import type { PresetRoute } from "./usePresetRoute";
 import { PLAN_FOR_WATCHLIST } from "../../../lib/planGates";
 import "../../../styles/presets.css";
 import "../../../styles/advfx.css";   // task #258: the Advanced screen header fix (.psx3-hfix) and the header-row filters
+import "../../../styles/psx45.css";   // task #504 (developer file 45, S13-S15): rank in the list and chart wall, the screen's header, its table
+import { formatSigned, trendTone } from "../../../lib/trendTone";
+import { useScreenTable } from "./screenTable";
 import { CoLogo } from "../../CoLogo";
 import { INFO, INFO_ASON_GAINERS, INFO_BAND_DISCOVER, INFO_BAND_LIST, INFO_BAND_SCREEN, INFO_BAND_SECTOR, PsxInfo } from "./PsxInfo";
 import { isFeatured, Shine } from "./ScreensStrip";
@@ -65,16 +68,18 @@ export function CellValue({ v, f, k }: { v: unknown; f: ColFormat; k?: string })
 /** A score as a High, Middle or Low pill: 78 and above High (green), 45 up to 78 Middle (amber), under 45 Low (red), with a 3 px bar for its level (pack P5.5).
  *  A technical view runs from -100 to +100: +20 or more High, -20 or less Low. */
 export function ScorePill({ v, signed: sg = false }: { v: number; signed?: boolean }) {
-  const cls = sg ? (v >= 20 ? "hi" : v <= -20 ? "lo" : "mid") : v >= 78 ? "hi" : v >= 45 ? "mid" : "lo";
+  // task #504 (S15 i, S2/S4): a technical view takes its view's colour (Sideways neutral) and the one signed formatter (no "−0")
+  const cls = sg ? trendTone(v) ?? "flat" : v >= 78 ? "hi" : v >= 45 ? "mid" : "lo";
   const level = sg ? (v + 100) / 2 : v;
-  return <span className={"sc " + cls} title={cls === "hi" ? "High" : cls === "mid" ? "Middle" : "Low"}>{v < 0 ? MINUS : sg && v > 0 ? "+" : ""}{nf(Math.abs(Math.round(v)), 0)}
+  return <span className={"sc " + cls} title={sg ? trendWord(v) ?? undefined : cls === "hi" ? "High" : cls === "mid" ? "Middle" : "Low"}>{sg ? formatSigned(v) : <>{v < 0 ? MINUS : ""}{nf(Math.abs(Math.round(v)), 0)}</>}
     {!sg && <i className="psx3-lvl" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, level))}%` }} /></i>}</span>;
 }
 
 /** A technical pillar (pack P5.5, v3): ▲ ► ▼ with the number, then the site's word for it (Strong uptrend, Uptrend, Sideways, Downtrend, Strong downtrend). */
+/** Task #504 (S15 i): the colour follows the view's word (Sideways neutral, as in the main table) and the number the S2/S4 formatter (-0.3 reads 0). */
 export function TechPill({ v }: { v: number }) {
-  const cls = v >= 20 ? "hi" : v <= -20 ? "lo" : "mid", arrow = v >= 20 ? "▲" : v <= -20 ? "▼" : "►";
-  return <span className={"psx3-tp " + cls}><span className="psx3-tpn"><span aria-hidden="true">{arrow}</span> {v < 0 ? MINUS : v > 0 ? "+" : ""}{nf(Math.abs(Math.round(v)), 0)}</span><small>{trendWord(v)}</small></span>;
+  const cls = trendTone(v) ?? "flat", arrow = cls === "hi" ? "▲" : cls === "lo" ? "▼" : "►";
+  return <span className={"psx3-tp " + cls}><span className="psx3-tpn"><span aria-hidden="true">{arrow}</span> {formatSigned(v)}</span><small>{trendWord(v)}</small></span>;
 }
 
 const alignOf = (c: PresetColumn) => c.align ?? (c.format === "text" || c.format === "label" || c.format === "badge" ? "left" : "right");
@@ -159,6 +164,7 @@ type TableProps = { d: PresetDetail; cols: PresetColumn[]; rows: PresetRow[]; so
 function Table({ d, cols, rows, sort, setSort, onDay, latest, picked, setPicked, openChart, chartOn, first, newDay, empty, spark }: TableProps) {
   const syms = rows.map((r) => r.symbol), allOn = syms.length > 0 && syms.every((x) => picked.includes(x)), someOn = !allOn && syms.some((x) => picked.includes(x));
   const groups = runs(cols, (c) => groupOf(c)), kinds = runs(cols, (c) => (groupOf(c) === "score" ? kindOf(c)! : "x" + groupOf(c)));
+  const sparkInPrice = groups[0]?.k === "price";
   const head = (key: string, label: string, align: string, firstDir: 1 | -1 = -1, cls = "", extra?: ReactNode) => {
     const on = sort?.key === key;
     return (
@@ -190,6 +196,7 @@ function Table({ d, cols, rows, sort, setSort, onDay, latest, picked, setPicked,
       <small>{[typeof r.sr_above50 === "number" ? `${nf(r.sr_above50, 0)}% above 50-day` : null, typeof r.sr_rebound === "string" ? `last broad bounce ${r.sr_rebound}` : null].filter(Boolean).join(" · ")}</small></td>;
     if (c.key === "sr_peer" && typeof v === "string") return <td key={c.key} className="psx-a-left"><span className={"psx3-peer is-" + v.toLowerCase().replace(/\s+/g, "-")}>{v}</span></td>;
     if (c.key === "sr_tailwinds" && typeof v === "number") return <td key={c.key} className="psx-a-right"><span className={"psx3-twn is-" + Math.round(v)} title={`${nf(v, 0)} of the 4 facts line up`}>{nf(v, 0)}<small> of 4</small></span></td>;
+    if (c.key === "joined" && typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v)) return <td key={c.key} className={"psx-a-left" + hatch}>{day(v)}</td>;   // task #504 (S14): "1 Dec", as the Added column
     if (c.key === "added_on") return <td key={c.key} className="psx-a-left">{typeof v === "string" ? day(v) : <CellValue v={v} f="text" />}{r.added_baseline === true && <small className="psx3-sub">first saved list</small>}</td>;
     return <td key={c.key} className={"psx-a-" + alignOf(c) + hatch}><CellValue v={v} f={c.format} k={c.key} /></td>;
   };
@@ -197,14 +204,19 @@ function Table({ d, cols, rows, sort, setSort, onDay, latest, picked, setPicked,
     <table className="scr-t psx-t psx3-t psx3-hfix">
       <caption className="sr">{d.name}: {rows.length} {rows.length === 1 ? "company" : "companies"} shown{first ? `, from number ${first + 1}` : ""}. Select a column heading to sort the shown rows.</caption>
       <thead>
+        {/* task #504 (S15 a): the Company group spans the three frozen columns only, and "3 months" joins the price group (a separate cell when the
+            first group is not the price); each group's name rides along beside the frozen columns (span.psx3-gl) */}
         <tr className="psx3-g">
-          <th scope="colgroup" colSpan={4} className="psx3-stk psx3-gc">Company</th>
-          {groups.map((g, i) => <th key={g.k + i} scope="colgroup" colSpan={g.n} className={"psx3-g-" + g.k}>{groupLabel(g.k as Group, onDay, latest, day(d.dataDates?.sectors ?? null))}
-            {g.k === "list" && <PsxInfo text={INFO_BAND_LIST} label="On this list" />}{g.k === "sector" && <PsxInfo text={INFO_BAND_SECTOR} label="Sector reading" />}{g.k === "screen" && <PsxInfo text={INFO_BAND_SCREEN} label="This screen" />}{g.k === "discover" && <PsxInfo text={INFO_BAND_DISCOVER} label="From Discover" />}</th>)}
+          <th scope="colgroup" colSpan={3} className="psx3-stk psx3-gc">Company</th>
+          {!sparkInPrice && <th scope="colgroup" aria-label="3 months" />}
+          {groups.map((g, i) => <th key={g.k + i} scope="colgroup" colSpan={g.n + (sparkInPrice && i === 0 ? 1 : 0)} className={"psx3-g-" + g.k}><span className="psx3-gl">{groupLabel(g.k as Group, onDay, latest, day(d.dataDates?.sectors ?? null))}
+            {g.k === "list" && <PsxInfo text={INFO_BAND_LIST} label="On this list" />}{g.k === "sector" && <PsxInfo text={INFO_BAND_SECTOR} label="Sector reading" />}{g.k === "screen" && <PsxInfo text={INFO_BAND_SCREEN} label="This screen" />}{g.k === "discover" && <PsxInfo text={INFO_BAND_DISCOVER} label="From Discover" />}</span></th>)}
           <th scope="colgroup" aria-label="Chart and report" /></tr>
         <tr className="psx3-k">
-          <th colSpan={4} className="psx3-stk" aria-hidden="true" />
-          {kinds.map((k, i) => k.k.startsWith("x") ? <th key={i} colSpan={k.n} aria-hidden="true" /> : <th key={i} colSpan={k.n} scope="colgroup" className={"psx3-k-" + k.k}>{kindLabel(k.k as Kind, k.n)}</th>)}
+          <th colSpan={3} className="psx3-stk" aria-hidden="true" />
+          {!sparkInPrice && <th aria-hidden="true" />}
+          {kinds.map((k, i) => { const n = k.n + (sparkInPrice && i === 0 ? 1 : 0);
+            return k.k.startsWith("x") ? <th key={i} colSpan={n} aria-hidden="true" /> : <th key={i} colSpan={n} scope="colgroup" className={"psx3-k-" + k.k}><span className="psx3-gl">{kindLabel(k.k as Kind, k.n)}</span></th>; })}
           <th aria-hidden="true" /></tr>
         <tr className="psx3-c">
           <th scope="col" className="psx3-stk psx-sel"><input type="checkbox" checked={allOn} ref={(el) => { if (el) el.indeterminate = someOn; }}
@@ -236,6 +248,13 @@ function Table({ d, cols, rows, sort, setSort, onDay, latest, picked, setPicked,
     </table>);
 }
 
+/** Task #504 (S15): the table's scroll box, with the depth cues, the long headings marked and the frozen width for the group names (screenTable.ts). */
+function TableBox({ children }: { children: ReactNode }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  useScreenTable(wrap, ".psx3-tw");
+  return <div ref={wrap} className="psx45-tw"><HScroll className="scr-tw psx3-tw" label="results table" tall controls={false}>{children}</HScroll></div>;
+}
+
 /** Previous / next 25 (pack P7): "Showing 26–50 of 145", with "(of 150 on the list)" when filters narrow it. */
 function Pager({ d, range, busy, goTo }: { d: PresetDetail; range: { from: number; to: number; of: number }; busy: boolean; goTo: (offset: number) => void }) {
   const size = d.pageSize ?? PAGE_SIZE, off = d.offset ?? 0, avail = d.available ?? d.count;
@@ -264,17 +283,19 @@ function Misses({ d }: { d: PresetDetail }) {
 }
 
 /** P2: the header. The eyebrow names the page and the group; a screen in a featured group has the shining crown before its name. */
-function Frame({ route, name, cardText, children, how, tools }: { route: PresetRoute; name: string; cardText?: string; children: ReactNode; how?: string[]; /** task #325: the view switch, in the screen header */ tools?: ReactNode }) {
+function Frame({ route, name, cardText, children, how, tools, meta, ason }: { route: PresetRoute; name: string; cardText?: string; children: ReactNode; how?: string[]; /** task #325: the view switch, in the screen header */ tools?: ReactNode;
+  /** task #504 (S14): the "List as on" line under the title, given the eyebrow to start it */ meta?: (eyebrow: ReactNode) => ReactNode; /** task #504 (S14): Top gainers' "As on" note, in the title's i */ ason?: string }) {
   const group = route.groups.find((g) => g.presets.some((p) => p.id === route.id));
-  const eyebrow = `Advanced · ${group?.name ?? "Prebuilt screen"}`;
   const card = group?.presets.find((p) => p.id === route.id);
-  const note = !!(cardText || card?.about || how?.length);
+  const eyebrow = <span className="psx-eyebrow">{`Advanced · ${group?.name ?? "Prebuilt screen"}`}{card?.isNew && <span className="psx3-new">NEW</span>}</span>;
+  const note = !!(cardText || card?.about || how?.length || ason);
   return (
     <section className="psx-screen card" aria-label={`Prebuilt screen: ${name}`}>
       <header className="psx-top psx3-top">
-        <div className="psx-tt"><span className="psx-eyebrow">{eyebrow}{card?.isNew && <span className="psx3-new">NEW</span>}</span>
+        <div className="psx-tt">{!meta && eyebrow}
           {/* task #325 (file 25, section 1 row 8): the description and "How this screen works" sit behind the i beside the name: one line less in every header */}
-          <h2>{group && isFeatured(group) && <Shine size={26} />}{name}{note && <PsxInfo label={name} text={<ScreenNote text={cardText} about={card?.about ?? null} how={how ?? []} />} />}</h2></div>
+          <h2>{group && isFeatured(group) && <Shine size={26} />}{name}{note && <PsxInfo label={name} text={<ScreenNote text={cardText} about={card?.about ?? null} how={how ?? []} ason={ason} />} />}</h2>
+          {meta?.(eyebrow)}</div>
         <div className="psx-act">{tools}<button type="button" className="btn" onClick={route.clear}>Clear screen ✕</button></div>
       </header>
       {children}
@@ -301,12 +322,13 @@ export function ScreenOptions({ chips, on, toggle, counts }: { chips: PresetChip
 }
 
 /** Task #325 (file 25, section 1 row 8): the i beside a screen's name: what the screen lists, what a new screen shows and how to use it, and how it works. */
-export function ScreenNote({ text, about, how }: { text?: string; about: ScreenAbout | null; how: string[] }) {
+export function ScreenNote({ text, about, how, ason }: { text?: string; about: ScreenAbout | null; how: string[]; ason?: string }) {
   return (
     <span className="psx3-about">
       {text && <><b>What it lists</b><span>{text}</span></>}
       {about && <><b>What it shows</b><span>{about.shows}</span><b>How to use it</b><span role="list">{about.use.map((u) => <span role="listitem" key={u}>{u}</span>)}</span></>}
       {how.length > 0 && <><b>How this screen works</b><span role="list">{how.map((h) => <span role="listitem" key={h}>{h}</span>)}</span></>}
+      {ason && <><b>As on</b><span>{ason}</span></>}
     </span>);
 }
 /** Task #243 (pack v4, i notes): what a new screen shows, then three points on how to use it. Spans only: it sits inside the heading's popover. */
@@ -416,23 +438,26 @@ export function ScreenView({ route }: { route: PresetRoute }) {
   const onDay = day(d?.list?.date ?? d?.asOn ?? d?.asOf ?? null), latestDay = day(d?.list?.latest ?? null);
   const newDay = d?.list?.prev ? d.list.date : null;
   const sessions = hist.data?.sessions ?? [];
+  const dated = !gainers && sessions.length > 0;           // a screen with saved lists: "List as on" under the title (task #504, S14)
   const emptyNames = shown.filter((c) => empty.has(c.key)).map((c) => c.label);
   const fullCols = shownColumns(allCols, { cap: true, fund: true, tech: true, returns: true, latest: past, sector: true }, past);
   const dates = d?.dataDates, sectorsScreen = groupId === "sectors";
   const nOn = barCount(bar);
   const tableProps = { d: d!, sort, setSort, onDay, latest: latestDay, picked, setPicked, openChart: (r: PresetRow) => setChart(openRow(r)), chartOn: chart?.symbol, newDay, empty } as const;
   return (
-    <Frame route={route} name={name} cardText={d?.cardText ?? preset?.cardText} how={how}
+    <Frame route={route} name={name} cardText={d?.cardText ?? preset?.cardText} how={how} ason={gainers && sessions.length > 0 ? INFO_ASON_GAINERS : undefined}
+      meta={dated ? (eyebrow) => <DateBar sessions={sessions} asOn={asOn} setAsOn={setAsOn} list={d?.list ?? null} eyebrow={eyebrow} /> : undefined}
       tools={banded ? <span className="psx3-seg2 psx-views" role="group" aria-label="View">{([["table", "Table"], ["list", "List + chart"], ["charts", "Charts"]] as const).map(([v, l]) =>
         <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{l}</button>)}</span> : undefined}>
-      {!gainers && sessions.length > 0 && <DateBar sessions={sessions} asOn={asOn} setAsOn={setAsOn} list={d?.list ?? null} summary={d?.summary} />}
-      {(gainers || sessions.length === 0) && (d || preset) && (      /* no saved list to pick from yet: the screen's own count and date */
-        <p className="psx-meta">{d ? <><b>{d.topCount ? `${nf(d.count, 0)} pass · the top ${d.topCount} first` : d.listText || `${nf(d.count, 0)} match`}</b>
-          {!d.listText && !d.topCount && !paged && d.shown !== d.count && <span>showing {nf(d.shown, 0)}</span>}{d.asOf && <span>as of {dateIN(d.asOf)}</span>}{d.priceDay && d.asOf && d.priceDay > d.asOf.slice(0, 10) && <span>price and day change: latest, {dateIN(d.priceDay)}</span>}</>
+      {!dated && (d || preset) && (      /* no saved list to pick from yet: the screen's own count and date */
+        <p className="psx-meta">{d ? <><b>{gainers ? `${nf(d.count, 0)} ${d.count === 1 ? "company" : "companies"}` : d.topCount ? `${nf(d.count, 0)} pass · the top ${d.topCount} first` : d.listText || `${nf(d.count, 0)} match`}</b>
+          {!gainers && !d.listText && !d.topCount && !paged && d.shown !== d.count && <span>showing {nf(d.shown, 0)}</span>}
+          {d.asOf && <span>{gainers ? `as of the ${day(d.asOf)} close` : `as of ${dateIN(d.asOf)}`}</span>}{d.priceDay && d.asOf && d.priceDay > d.asOf.slice(0, 10) && <span>price and day change: latest, {dateIN(d.priceDay)}</span>}</>
           : preset?.count != null ? <><b>{preset.listText || `${nf(preset.count, 0)} match`}</b>{preset.asOf && <span>as of {dateIN(preset.asOf)}</span>}</> : null}</p>)}
-      {(gainers || sessions.length === 0) && <SummaryLine s={d?.summary} />}
-      {gainers && (hist.data?.sessions?.length ?? 0) > 0 && <p className="psx-notes"><PsxInfo text={INFO_ASON_GAINERS} label="As on" /> Top gainers as they stood after the {onDay} close.</p>}
-      {!!preset?.chips.length && <ScreenOptions chips={preset.chips} on={chips} toggle={route.toggleChip} counts={d?.subCounts} />}
+      {/* task #504 (S14): one strip under the header: the "in brief" facts, and the screen's options at its right end */}
+      {(!!d?.summary?.count || !!preset?.chips.length) && <div className="psx3-strip">
+        <SummaryLine s={d?.summary} />
+        {!!preset?.chips.length && <ScreenOptions chips={preset.chips} on={chips} toggle={route.toggleChip} counts={d?.subCounts} />}</div>}
       {d && (banded || d.facets) && (
         <div className="psx3-tools" role="toolbar" aria-label="Filter and view this screen">
           <input className="psx3-q" type="search" value={bar.q} onChange={(e) => setBar({ ...bar, q: e.target.value })} placeholder="Search company or sector" aria-label="Search this screen" />
@@ -475,14 +500,14 @@ export function ScreenView({ route }: { route: PresetRoute }) {
                 <span className="psx3-seg2" role="group" aria-label="Period">{(["3M", "6M"] as const).map((x) => <button key={x} type="button" aria-pressed={period === x} onClick={() => setPeriod(x)}>{x === "3M" ? "3 months" : "6 months"}</button>)}</span>
                 <span className="psx-wallc">{nf(cardPage * CARDS + 1, 0)}–{nf(Math.min(rows.length, cardPage * CARDS + CARDS), 0)} of {nf(rows.length, 0)}</span></div>
               <ChartCards perRow={perRow} series={prices.data} loading={prices.isLoading} onOpen={(r) => setChart(r)}
-                rows={wallRows.map((r) => ({ ...openRow(r), change: typeof r.ret_1d === "number" ? r.ret_1d : null, prism: typeof r.prism_final === "number" ? r.prism_final : null,
+                rows={wallRows.map((r, i) => ({ ...openRow(r), rank: typeof r.rank === "number" ? r.rank : (d.offset ?? 0) + cardPage * CARDS + i + 1, top: r.top === true, change: typeof r.ret_1d === "number" ? r.ret_1d : null, prism: typeof r.prism_final === "number" ? r.prism_final : null,
                   ret3m: typeof r.ret_3m === "number" ? r.ret_3m : null, lt: trendWord(typeof r.prism_lt_score === "number" ? r.prism_lt_score : null),
                   figure: ownCol && r[ownCol.key] != null ? [ownCol.label, <CellValue key="f" v={r[ownCol.key]} f={ownCol.format} k={ownCol.key} />] : null }))} />
               {rows.length > CARDS && <div className="pm-pager psx-wallpg"><button type="button" className="btn" disabled={cardPage === 0} onClick={() => setCardPage((p) => p - 1)}>Previous</button>
                 <span>Page {cardPage + 1} of {Math.ceil(rows.length / CARDS)}</span><button type="button" className="btn" disabled={(cardPage + 1) * CARDS >= rows.length} onClick={() => setCardPage((p) => p + 1)}>Next</button></div>}</>
-              : view === "list" && banded ? <ListChart rows={rows} pick={pick} onPick={setPick} toPanel={openRow} listDay={d.asOf ? String(d.asOf).slice(0, 10) : null}
+              : view === "list" && banded ? <ListChart rows={rows} pick={pick} onPick={setPick} toPanel={openRow} listDay={d.asOf ? String(d.asOf).slice(0, 10) : null} first={d.offset ?? 0} count={d.count} topCount={d.topCount}
                   figure={ownCol ? { label: ownCol.label, show: (r) => <CellValue v={r[ownCol.key]} f={ownCol.format} k={ownCol.key} /> } : null} />
-              : <HScroll className="scr-tw psx3-tw" label="results table" tall controls={false}><Table {...tableProps} cols={shown} rows={rows} first={d.offset ?? 0} spark={prices.data} /></HScroll>}
+              : <TableBox><Table {...tableProps} cols={shown} rows={rows} first={d.offset ?? 0} spark={prices.data} /></TableBox>}
             <SelectionBar n={picked.length} maxCompare={maxCompare} onCompare={() => nav(`/compare?c=${picked.join(",")}`)} onWatch={addPicked} onClear={() => setPicked([])} />
             {paged && range && <Pager d={d} range={range} busy={q.isFetching} goTo={goTo} />}
           </>}

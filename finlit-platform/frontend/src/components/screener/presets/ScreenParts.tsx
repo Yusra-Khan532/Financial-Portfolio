@@ -16,6 +16,7 @@ import { Shine } from "./ScreensStrip";
 import { AdvScreenMenus, advChips } from "./AdvScreenFilters";
 import { pulseWord } from "../../../lib/pulseWords";
 import "../../../styles/screens243.css";
+import { useScreenTable } from "./screenTable";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** "16 Nov" from "2026-11-16". */
@@ -50,7 +51,9 @@ export function SummaryLine({ s }: { s: ListSummary | undefined }) {
     </div>);
 }
 
-export function DateBar({ sessions, asOn, setAsOn, list, summary }: { sessions: HistorySession[]; asOn: string | null; setAsOn: (d: string | null) => void; list: PresetDetail["list"]; summary?: ListSummary }) {
+/** Task #504 (developer file 45, S14): the bar sits under the screen's title as one line with no box (`psx3-meta`), the eyebrow at its start; the facts
+ *  ("in brief") moved to the strip under the header. For the latest list a green dot sits in the date button and the pill is hidden by CSS. */
+export function DateBar({ sessions, asOn, setAsOn, list, eyebrow }: { sessions: HistorySession[]; asOn: string | null; setAsOn: (d: string | null) => void; list: PresetDetail["list"]; eyebrow?: ReactNode }) {
   const [open, setOpen] = useState(false), [act, setAct] = useState(0);
   const btn = useRef<HTMLButtonElement>(null), box = useRef<HTMLUListElement>(null), lid = useId();
   const latest = sessions.find((s) => s.status === "latest" || s.saved !== false) ?? sessions[0];
@@ -79,7 +82,8 @@ export function DateBar({ sessions, asOn, setAsOn, list, summary }: { sessions: 
   const curS = sessions.find((s) => s.date === cur);
   const figs = list && list.date === cur ? list : null;
   return (
-    <div className={"psx3-date" + (past ? " is-past" : "")} role="group" aria-label="List as on">
+    <div className={"psx3-date" + (eyebrow ? " psx3-meta" : "") + (past ? " is-past" : "")} role="group" aria-label="List as on">
+      {eyebrow}
       <span className="psx3-dk">List as on</span>
       <span className="psx3-dw">
         <button ref={btn} type="button" className="psx3-db" aria-haspopup="listbox" aria-expanded={open} aria-controls={lid} onClick={() => setOpen((v) => !v)}>
@@ -100,7 +104,6 @@ export function DateBar({ sessions, asOn, setAsOn, list, summary }: { sessions: 
           : figs.prev ? <> · <span className="psx3-j">+{nf(figs.joined ?? 0, 0)} joined</span> · {nf(figs.left ?? 0, 0)} left since {day(figs.prev)}</> : <> · first saved list</>}</span>}
       <PsxInfo text={INFO_PAST} label="List as on" />
       {past && <button type="button" className="fgx-link psx3-back" onClick={() => setAsOn(null)}>Back to the latest list</button>}
-      <SummaryLine s={summary} />
     </div>);
 }
 
@@ -227,7 +230,8 @@ export function SelectionBar({ n, maxCompare, onCompare, onWatch, onClear }: { n
 
 /** P10: the whole list, every column, over the full window. Esc, the bar's button or the toolbar button close it; the page scroll is held while it is open. */
 export function ExpandLayer({ title, crown, line, onClose, children }: { title: string; crown: boolean; line: string; onClose: () => void; children: ReactNode }) {
-  const close = useRef<HTMLButtonElement>(null);
+  const close = useRef<HTMLButtonElement>(null), body = useRef<HTMLDivElement>(null);
+  useScreenTable(body, ".psx3-xbody");          // task #504 (S15): the same depth cues and long headings as the page's table box
   useEffect(() => {
     const prev = document.body.style.overflow; document.body.style.overflow = "hidden";
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -238,7 +242,7 @@ export function ExpandLayer({ title, crown, line, onClose, children }: { title: 
     <div className="psx3-x" role="dialog" aria-modal="true" aria-label={`${title}: full table`}>
       <div className="psx3-xbar"><b>{crown && <Shine size={18} />}{title}</b><span>{line}</span>
         <button ref={close} type="button" className="btn" onClick={onClose}>Close full table ✕</button></div>
-      <div className="psx3-xbody">{children}</div>
+      <div ref={body} className="psx3-xbody">{children}</div>
     </div>);
 }
 
