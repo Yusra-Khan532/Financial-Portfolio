@@ -309,11 +309,11 @@ describe("task #487 section 6: the period-wise breakdown", () => {
 });
 
 describe("task #487 sections 9 and 10: methodology, disclaimer and questions", () => {
-  it("the methodology is cards that open, the formula first and open, with the method note's formula unchanged", () => {
+  it("the methodology is cards that open, the formula first, with the method note's formula unchanged", () => {
     page("sortino");
     const cards = [...document.querySelectorAll('[data-snav="method"] details.rrc-mc')] as HTMLDetailsElement[];
     expect(cards.map((c) => c.querySelector("summary b")!.textContent)).toEqual(["Sortino ratio formula", "Excess return", "Downside deviation", "MAR, annualisation and periodic returns", "A worked example", "Things to know"]);
-    expect(cards.map((c) => c.open)).toEqual([true, false, false, false, false, false]);
+    expect(cards.map((c) => c.open)).toEqual([false, false, false, false, false, false]);   // all closed: a short page; "Learn the formula" opens the first
     expect(cards[0].textContent).toMatch(/Sortino = \(x̄ ÷ DD\) × √m,\s+DD = √\( Σ min\(0, xt\)² ÷ n \)/);
   });
   it("the disclaimer stays, then the page's questions directly under it; the layout does not add a second copy", () => {

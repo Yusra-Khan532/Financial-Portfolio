@@ -155,6 +155,8 @@
 .rrc-t tfoot th, .rrc-t tfoot td { position: sticky; bottom: 0; z-index: 1; border-top: 1px solid var(--border-strong); border-bottom: 0; background: var(--s2); font-weight: var(--ui-fw-semibold); padding: 8px 14px; }
 .rrc-t tfoot th { text-align: left; font-size: var(--fs-13); letter-spacing: 0; text-transform: none; color: var(--text); }
 .rrc-empty { padding: 4px 0; }
+/* the header and the sum row are one band each, whatever the site's first-column table rules say */
+.rrc-page .rrc-t thead th, .rrc-page .rrc-t tfoot th, .rrc-page .rrc-t tfoot td { background: var(--s2); }
 
 /* methodology: cards that open */
 .rrc-method { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }

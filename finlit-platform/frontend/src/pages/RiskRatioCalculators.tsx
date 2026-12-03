@@ -384,11 +384,9 @@ function MCard({ id, icon, title, lead, open = false, children }: { id: string; 
 
 function Methodology({ kind, onExample }: { kind: Kind; onExample: () => void }) {
   const sharpe = kind === "sharpe";
-  // the formula card is open beside the wide layout; on a tablet or phone every card starts closed, so the page is shorter ("Learn the formula" opens it)
-  const wide = !(typeof matchMedia === "function" && matchMedia("(max-width: 1100px)").matches);
   return (
     <div className="rrc-method">
-      <MCard id="rrc-m-formula" icon="spark" open={wide} title={sharpe ? "Sharpe ratio formula" : "Sortino ratio formula"} lead={sharpe ? "Mean excess return divided by the standard deviation, made yearly." : "Mean excess return divided by the downside deviation, made yearly."}>
+      <MCard id="rrc-m-formula" icon="spark" title={sharpe ? "Sharpe ratio formula" : "Sortino ratio formula"} lead={sharpe ? "Mean excess return divided by the standard deviation, made yearly." : "Mean excess return divided by the downside deviation, made yearly."}>
         {sharpe
           ? <p>The Sharpe ratio is the return earned above the risk-free rate for each unit of risk, where risk is the standard deviation of all returns. Every swing around the average counts, upward ones too. Higher means more return for the same swing; it is a plain number with no unit.</p>
           : <p>The Sortino ratio is the return earned above a minimum acceptable return (MAR) for each unit of downside. Only returns below the MAR count as risk, so a fund that jumps upward is not penalised. Higher means more return for the same shortfalls; it is a plain number with no unit.</p>}
