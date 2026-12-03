@@ -118,6 +118,30 @@
   --ui-crown-ink: #1c1a15;
 }
 
+/* Task #496 (company history timeline, section 01 of the company report): an annual-report look: off-white paper, deep navy ink (#0B192C, the
+   brand navy), a subtle dark teal accent for the line, markers and the selected card. Used only by styles/history-496.css (cht-). */
+:root, :root[data-theme="light"] {
+  --ui-hist-paper: #fbfaf6;
+  --ui-hist-card: #ffffff;
+  --ui-hist-ink: #0b192c;
+  --ui-hist-soft: #4a5566;
+  --ui-hist-teal: #0f5c5c;
+  --ui-hist-teal-soft: rgba(15, 92, 92, .10);
+  --ui-hist-line: #d9d6cc;
+  --ui-hist-shadow: rgba(11, 25, 44, .10);
+}
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --ui-hist-paper: var(--s1);          /* in dark the paper is the site's own dark surface, so the section sits in the page */
+  --ui-hist-card: var(--s2);
+  --ui-hist-ink: #e8edf3;
+  --ui-hist-soft: #a9b4c2;
+  --ui-hist-teal: #4fb3ac;
+  --ui-hist-teal-soft: rgba(79, 179, 172, .14);
+  --ui-hist-line: var(--border);
+  --ui-hist-shadow: rgba(0, 0, 0, .35);
+}
+
 /* Task #449 (Sector Rotation, developer file 43, 04 and 07): the wallet mark (the side menu's Portfolio icon, #6b4e08 in light, #f1cd6b in dark), the peer-label
    pills, the technical chips, the filter-count ink (#5e5a50 / #c9c3b4), the watch ink and the "new" dot. Used only by styles/rotation-449.css (r49-). */
 :root, :root[data-theme="light"] {

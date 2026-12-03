@@ -67,3 +67,30 @@ marker on one horizontal teal line, the years 1945, 1972, 1998 below the markers
 - Same cause elsewhere: none (no other page draws a company history).
 - Neighbours the change touches: `BusinessSection` (Sections2.tsx), the report's section navigation (no new section: the timeline sits inside 01),
   the Console (a new tab), the research API (new routes before the generic `/api/stocks/{symbol}/{section}` route).
+
+## Step 2: plan (decided, recorded here as the work order asks)
+
+- A table `company_milestones` (migration 163) with every field point 26 lists, `display_order` and `published`; rules in `finlit/milestones.py`:
+  publish only with at least one source with an https address, a 20 to 35 word summary, https links only, no future year, no advice wording.
+- Public: the light card list with the section, and one milestone's full report only when selected, only the parts with content, in point 22's order.
+- Console > Company history: add, edit, order, publish, take down and remove (admin + MFA, CSRF, audited). No hard-coded cards, no model writing.
+- Page: `stock/HistoryTimeline.tsx` + `styles/history-496.css` (every class `cht-`), colours as `--ui-hist-*` tokens in `ui-tokens.css` (light and dark).
+- Heading: "{Company}'s Journey Through the Years" rather than the screenshot's "Our ...": the page is FinLit's, not the company's, so "Our"
+  would speak as the company. The rest of the screenshot's wording is kept.
+- No real milestones are loaded by this change (point 24): the live timeline shows its reason until the team publishes milestones with sources.
+
+## Step 4: evidence
+
+Screenshots in `docs/tasks/496-shots/` (the local build with the live site's data; the milestone answers are layout sample data marked
+"Sample text for the layout check", because the live table is empty until the team publishes): desktop and phone, light and dark, the hover,
+the selected card, the panel at its top and end, and section 01 with its neighbours (the description above, "What it is building" below).
+Tests: `frontend/src/stock/HistoryTimeline.test.tsx` (8), `frontend/src/components/admin/MilestonesAdmin.test.tsx` (4),
+`backend/tests/test_milestones_496.py` (3).
+
+## Step 5: upgrades beyond the brief
+
+- Previous / next milestone links at the end of the panel; "View full history →" opens every milestone in one list.
+- The report parts are numbered in the order shown, so numbers never skip when a part has no content.
+- A milestone taken down while a reader opens it says so ("This milestone is no longer published."), with no retry wait.
+- Console: a live word count for the summary, the server's reasons listed when publishing is refused, a link to the company page.
+- Keyboard: focus kept inside the panel, Escape closes it, focus goes back to the card; reduced motion turns the animations off.
