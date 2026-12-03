@@ -394,12 +394,22 @@ the international ETFs on NSE and India VIX (one shared Dhan quote call, kept a 
 
 | Series (stored as) | Publisher and file | Terms |
 |---|---|---|
-| US 10-year and 2-year yields (`glob.dgs10`, `glob.dgs2`) | US Treasury, daily par yield curve CSV, one file a year (`home.treasury.gov/.../daily-treasury-rates.csv/<year>/all?type=daily_treasury_yield_curve`) | US government work, public domain |
+| US 10-year and 2-year yields (`glob.dgs10`, `glob.dgs2`) | Federal Reserve Board H.15 (since 3 Dec 2026), Data Download Program preformatted package "Treasury Constant Maturities" (id `bf17364827e38702b42a58cf8eaa3f78`, daily, business days; columns `RIFLGFCY10_N.B` and `RIFLGFCY02_N.B`). Only when the Board does not give them: the US Treasury's own par yield curve, one CSV a year (`home.treasury.gov/.../daily-treasury-rate-archives/par-yield-curve-rates-<year>.csv`) | Board website: public domain unless noted, cite the Board; the Treasury's file: US government work, public domain |
 | Effective Fed funds rate (`glob.dff`) | New York Fed markets API (`markets.newyorkfed.org/api/rates/unsecured/effr/search.json`), one rate a business day | NY Fed Terms of Use: use, copy and share allowed; its reference-rate notice must be shown with the data (the tile's hover card and the "How it is worked out" text carry it) |
 | Broad dollar index, EUR, JPY, CNY (`glob.dtwexbgs`, `glob.dexuseu`, `glob.dexjpus`, `glob.dexchus`) | Federal Reserve Board H.10, Data Download Program preformatted packages "Daily Indexes" and "Daily rates" (CSV); weekly release, Mondays | Board website: public domain unless noted, cite the Board |
 | WTI and Brent spot (`glob.dcoilwtico`, `glob.dcoilbrenteu`) | U.S. EIA daily history pages (`eia.gov/dnav/pet/hist/RWTCd.htm`, `RBRTEd.htm`; the XLS needs a library the site does not have, the HTML table parses cleanly) | public domain; EIA asks for the publication date in the credit, so the source reads "U.S. EIA, release of 25 Nov 2026" |
 
-- **FRED is only the fallback**, per series, when the publisher did not give it. The stored keys stay `glob.<FRED id>` so the history and the page
+- **The yields since 3 Dec 2026 (H.15 first).** The live run of 3 Dec 2026 13:00 UTC saved 7 of 9 series: the Treasury's yield curve CSV
+  (`daily-treasury-rates.csv/<year>/all?type=daily_treasury_yield_curve`) and its XML feed (`pages/xml?data=daily_treasury_yield_curve`)
+  both answer HTTP 404, its TextView page now fills its table with JavaScript (no rows in the HTML), and FRED still does not answer. The
+  yields now come from the Board's H.15 through the same Data Download path as H.10 (`frb_url` takes the release from `FRB_PACKAGES`), and
+  the tile reads "Federal Reserve Board (H.15)". FRED's DGS10 and DGS2 are themselves copies of these H.15 series (Treasury constant
+  maturities, the Treasury's par yields), so the stored history carries on unchanged. The TextView page reads one public CSV a year
+  (listed in its manifest, `home.treasury.gov/api/rates/manifest.json`) with the same columns as the old download; the job asks for it only
+  when the Board did not give the yields (2 Yr and 10 Yr matched H.15 on all 296 days both files had, checked 3 Dec 2026), then FRED last.
+  H.15 is published each US business day in the afternoon (New York time) for the business day before, so its latest yield is one US
+  business day older than the Treasury's own same-day file.
+- **FRED is only the last fallback**, per series, when no publisher gave it. The stored keys stay `glob.<FRED id>` so the history and the page
   carry on whichever source answered. Each tile names the source of its latest download (stored in `macro_meta` "glob.sources"); a series
   stored before this change and not refreshed since is named as FRED's copy ("Federal Reserve (H.10) via FRED").
 - **Why (28 Nov 2026):** the owner's notices showed "FinLit job failing: global-cues". FRED stopped answering (from a cloud machine: HTTP/2
@@ -407,16 +417,21 @@ the international ETFs on NSE and India VIX (one shared Dhan quote call, kept a 
   FRED nine times with a 60 s time-out each (about 9 minutes), past its 5-minute limit, so it was killed every run and the page kept older numbers.
 - **Time limits:** each request has 15 s (connect to last byte); a publisher that does not answer is not asked again that run (its other series
   are reported "not asked"); the run stops asking after `--max-minutes 2` (limit 5) and saves what came. Publishers are asked at the same time,
-  then FRED for what is missing. Measured from a cloud machine on 28 Nov 2026: about 1 s, about 13 s when the Board was still building its file.
+  then the Treasury for the yields if the Board did not give them, then FRED for what is still missing. Measured from a cloud machine on
+  28 Nov 2026: about 1 s, about 13 s when the Board was still building its file.
 - **The Board's file:** a date range it has not been asked for lately comes back as an empty page for a few seconds while it is built; the job
-  asks again every 3 s, up to 8 times. The dates must keep their slashes (an encoded `%2F` gives an empty file). The Board says it removes the
-  preformatted packages on 31 Mar 2027 (Data Download Program page, 12 Nov 2026 notice); from then the H.10 series come from FRED until a new
-  Board file is wired in.
+  asks again every 3 s, up to 8 times (H.15 does the same: empty, empty, then the file, 3 Dec 2026). The dates must keep their slashes (an
+  encoded `%2F` gives an empty file). The Board says it removes the preformatted packages on 31 Mar 2027 and the Data Download pages on
+  1 Jul 2027 (12 Nov 2026 notice, on the H.10 and the H.15 "Choose a package" pages alike); from then the yields come from the Treasury's
+  file (then FRED) and the H.10 series from FRED until a new Board file is wired in.
 - **Result** (`/api/mf/status`, `run:refresh-global-cues`): `series` (points saved), `from` (source by series), `latest` (newest day by series),
-  `failed` (series: plain reason, e.g. "Euro: Federal Reserve Board (H.10): answered HTTP 500; FRED: no answer within 15 s"), `partial`,
+  `failed` (series: plain reason, e.g. "Euro: Federal Reserve Board (H.10): answered HTTP 500; FRED: no answer within 15 s"; for a yield
+  each of H.15, the Treasury and FRED is named), `partial`,
   `seconds`. Some series saved is `ok` with the rest listed; none saved is `failed`. Nothing is filled in or guessed.
-- Tests: `backend/tests/test_lab_global.py` (each parser on a saved real answer, a publisher that hangs, the run's own deadline, a partial
-  answer, FRED only for what is missing, the Board's empty first answer, the stored keys, the route's source names and the NY Fed notice).
+- Tests: `backend/tests/test_lab_global.py` (each parser on a saved real answer, H.15 included; each package URL with its own release; the
+  yields from H.15 with the Treasury and FRED not asked; the Treasury only when the Board did not give them; FRED for the yields only when
+  neither did; a publisher that hangs, the run's own deadline, a partial answer, the Board's empty first answer, the stored keys, the
+  route's source names and the NY Fed notice).
 ## F&O Academy (built 27 Nov 2026; MarketPulse ideas, item 6)
 
 `/learn/fno-academy` (Learn menu > F&O Academy; `pages/FnoAcademy.tsx`, content in `frontend/src/content/academy/`, styles `styles/academy.css`).

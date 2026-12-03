@@ -197,3 +197,19 @@ describe("#480 the page is called News sentiments", () => {
     expect(readFileSync(join(__dirname, "CompanyTimeline.tsx"), "utf8")).toMatch(/useDocTitle\(one \? `\$\{co\}: filings, news & sentiment` : "News sentiments",/);
   });
 });
+
+describe("#498 no count after a day heading of the Timeline", () => {
+  it("each day heading is the date alone (it read \"Today · Tue, 1 Dec3\"); the bar above still says how many items are shown", async () => {
+    st.items = [st.items[0], { ...(st.items[0] as FeedItem), id: 10, title: "Second filing today" }, st.items[1]];
+    await page();
+    await screen.findByText(/Second filing today/);
+    const heads = [...document.querySelectorAll(".ctl-day h3")];
+    const { dayLabel } = await import("../lib/feed");
+    expect(heads.map((h) => h.textContent)).toEqual([dayLabel(today), dayLabel(isoMinus(today, 3))]);
+    expect(document.querySelectorAll(".ctl-day h3 span, .ctl-day h3 b").length).toBe(0);
+    expect(document.querySelector(".ctl-bar")!.textContent).toMatch(/^3 items shown/);
+  });
+  it("the page's stylesheet no longer styles a count in the day heading", () => {
+    expect(readFileSync(join(__dirname, "..", "styles/company-timeline.css"), "utf8")).not.toContain(".ctl-day h3 span");
+  });
+});

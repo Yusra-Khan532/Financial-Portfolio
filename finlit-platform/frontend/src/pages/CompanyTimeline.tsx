@@ -223,7 +223,7 @@ function EveryCompany({ cat, held, watched, from, d, keep, topic }: { cat: Set<C
       {!list.isLoading && !list.isError && !rows.length && <div className="card ctl-empty"><b>Nothing matches these filters{more ? " in what is loaded" : ""}</b>
         <p>{more ? "Load older items below, or widen the dates, the sentiment or the type." : d === "0" ? "No filing yet today. Try Last 7 days." : "Widen the dates, the sentiment or the type."}</p></div>}
       {groups.map((g) => (
-        <section key={g.d} className="ctl-day"><h3>{dayLabel(g.d)}<span>{nf(g.r.length)}</span></h3>
+        <section key={g.d} className="ctl-day"><h3>{dayLabel(g.d)}</h3>   {/* task #498: no count after the day; the bar above says how many items are shown */}
           <ul className="card ctl-list">{g.r.map((i) => <Row key={i.id} i={i} />)}</ul></section>))}
       {more && <button type="button" className={buttonClass("secondary", "md", "ctl-more")} disabled={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>
         {list.isFetchingNextPage ? "Loading…" : "Load older items"}</button>}
