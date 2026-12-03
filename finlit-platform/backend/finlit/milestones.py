@@ -1,6 +1,6 @@
 """The company history timeline (task #496, Chinmay Jain, 1 Dec 2026): section 01 "Company description" of the company report.
 
-Structured milestone data (table company_milestones, migration 163), managed by the team in the Console; never hard-coded cards and never written by a
+Structured milestone data (table company_milestones, migration 164), managed by the team in the Console; never hard-coded cards and never written by a
 model. The task's rule is "Never fabricate historical events, dates or achievements", so:
   * a milestone is shown only once a person publishes it, and it can be published only with at least one source that has an address;
   * the card's summary is 20 to 35 words (the task's own limit); the report shows only the parts that have content ("Only display sections for which

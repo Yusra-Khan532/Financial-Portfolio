@@ -70,7 +70,7 @@ marker on one horizontal teal line, the years 1945, 1972, 1998 below the markers
 
 ## Step 2: plan (decided, recorded here as the work order asks)
 
-- A table `company_milestones` (migration 163) with every field point 26 lists, `display_order` and `published`; rules in `finlit/milestones.py`:
+- A table `company_milestones` (migration 164) with every field point 26 lists, `display_order` and `published`; rules in `finlit/milestones.py`:
   publish only with at least one source with an https address, a 20 to 35 word summary, https links only, no future year, no advice wording.
 - Public: the light card list with the section, and one milestone's full report only when selected, only the parts with content, in point 22's order.
 - Console > Company history: add, edit, order, publish, take down and remove (admin + MFA, CSRF, audited). No hard-coded cards, no model writing.
