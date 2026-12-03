@@ -90,10 +90,10 @@ def test_the_sections_follow_the_website_order_numbers_and_headings():
     ts = NAV_TS.read_text()
     nav = re.findall(r'^\s*\["(\w+)", "[^"]*", "[^"]*", "[^"]*"\]', ts.split("export const NAV")[1].split("];")[0], re.M)
     heading = dict(re.findall(r'^\s*(\w+): "([^"]+)"', ts.split("export const HEADING")[1].split("};")[0], re.M))
-    numbered = [i for i in nav if i != "prism"]
-    assert [s[0] for s in rp.REPORT_SECTIONS] == numbered                                   # every section, in the website's order
+    listed = [i for i in nav if i != "prism"]                                                 # Scores (prism) is FinLit's own score: not drawn (NOT_DRAWN)
+    assert [s[0] for s in rp.REPORT_SECTIONS] == listed                                     # every section, in the website's order
     for sid, no, head, _drawn in rp.REPORT_SECTIONS:
-        assert no == f"{numbered.index(sid) + 1:02d}" and head == heading[sid], sid
+        assert no == f"{nav.index(sid) + 1:02d}" and head == heading[sid], sid            # the website's number (task #502 R2: Scores is numbered)
     assert {s for s, *_x, d in rp.REPORT_SECTIONS if not d} <= set(rp.NOT_DRAWN)            # each section left out says why
 
 
