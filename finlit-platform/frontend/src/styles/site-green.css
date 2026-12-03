@@ -20,6 +20,7 @@
   --text: #F3EEE2; --muted: #C3D0C7; --faint: #A6B8AD;
   --text-primary: #F3EEE2; --text-body: #DCE4DE; --text-secondary: #C3D0C7; --text-muted: #A6B8AD; --text-disabled: #7E9187;
   --rep-a: #12241C; --rep-b: #0D1B15; --rep-border: #254135; --band-a: #14281F; --band-b: #0D1B15; --foot-a: #12241C; --foot-b: #0A1510; --pop-bg: #152820; --tape-bg: #0A1510;
+  --thead-deep: #07100C;   /* task #489: a table heading row one clear step darker than the rows (#0D1B15), so it reads as the column headings */
   --glow: radial-gradient(110% 120% at 80% 0%, rgba(93, 153, 127, .30), rgba(23, 49, 37, 0) 72%);
   --page-glow: var(--glow);
   /* task #502 (dev pack 44, C1 and C7), used by the company report only (styles/task502a.css):
