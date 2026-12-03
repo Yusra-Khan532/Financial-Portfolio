@@ -77,7 +77,7 @@ export function CompanyTimelinePage() {
   const sum = useSummary(symbol, one);
   const name = sum.data?.profile.name ?? idx.data?.rows.find((r) => r[0].toUpperCase() === symbol)?.[1] ?? symbol;
   const co = shortName(name);
-  useDocTitle(one ? `${co}: filings, news & sentiment` : "Company timeline",
+  useDocTitle(one ? `${co}: filings, news & sentiment` : "News sentiments",   // task #480 (team, 29 Nov 2026): "rename this as news sentiments"
     one ? `${name}'s exchange filings, news and investor presentations, with filters, and the sentiment of the newest presentation, transcript and results filing.`
       : "Exchange filings, news and investor presentations of listed companies, with filters by date, sentiment and type, and each one's sentiment.");
 
@@ -90,7 +90,7 @@ export function CompanyTimelinePage() {
 
   return (
     <div className="wrap ctl">
-      <PageHeader plan="free" title="Company timeline" art="news" links={["/research", "/news", "/documents", "/concalls"]}
+      <PageHeader plan="free" title="News sentiments" art="news" links={["/research", "/news", "/documents", "/concalls"]}
         description="Exchange filings, news and investor presentations, with filters by date, sentiment and type, and the sentiment analysis of a company's newest filings." />
       <div className="ctl-grid">
         <button type="button" className={buttonClass("secondary", "md", "ctl-ftog")} aria-expanded={open} aria-controls="ctl-filters" onClick={() => setOpen(!open)}>

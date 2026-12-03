@@ -181,3 +181,19 @@ describe("#470 CompanyFilings with the timeline's filters", () => {
     expect([fromOf("0", "2026-11-28"), fromOf("7", "2026-11-28"), fromOf("90", "2026-11-28"), fromOf("all", "2026-11-28")]).toEqual(["2026-11-28", "2026-11-21", "2026-08-30", undefined]);
   });
 });
+
+describe("#480 the page is called News sentiments", () => {
+  it("the menu entry under Analyse a company reads News sentiments (it read Company timeline); the address stays /timeline and the old name still finds it", async () => {
+    const company = MENU.find((g) => g.id === "company")!;
+    const it480 = company.items.find((x) => x.to === "/timeline")!;
+    expect(it480.label ?? (it480 as unknown as { name: string }).name).toBe("News sentiments");
+    expect(JSON.stringify(company)).not.toContain("Company timeline");
+    const { ALIASES } = await import("../lib/nav");
+    expect(ALIASES["/timeline"]).toContain("company timeline");
+  });
+  it("the page's heading and the browser tab say News sentiments", async () => {
+    await page();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("News sentiments");
+    expect(readFileSync(join(__dirname, "CompanyTimeline.tsx"), "utf8")).toMatch(/useDocTitle\(one \? `\$\{co\}: filings, news & sentiment` : "News sentiments",/);
+  });
+});

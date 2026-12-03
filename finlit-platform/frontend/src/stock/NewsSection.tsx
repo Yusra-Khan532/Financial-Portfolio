@@ -33,7 +33,7 @@ export function NewsSection({ e, name, symbol }: { e?: Events; name: string; sym
   const nRoutine = fs.filter((f) => f.routine).length;
   return (
     <section className="block nf-block nf-moved">
-      <SectionHead id="news" no="News & filings" icon="notes" tier="basic" sub="Now on the Company timeline page, under Analyse a company." />
+      <SectionHead id="news" no="News & filings" icon="notes" tier="basic" sub="Now on the News sentiments page, under Analyse a company." />
       <div className="card nf-go-card" id="announcements">
         <div className="nf-go-t">
           <span className="ci" aria-hidden="true"><Icon name="notes" /></span>
