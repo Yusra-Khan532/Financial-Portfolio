@@ -27,6 +27,7 @@ const MODES: { id: SolveMode; label: string; field: keyof RvInputs }[] = [
 ];
 const num = (s: string) => { const t = s.replace(/[,\s%x]/g, ""); return t === "" ? NaN : Number(t); };
 const f1 = (v: number | null | undefined, d = 1) => (v == null || !Number.isFinite(v) ? "—" : (v < 0 ? "−" : "") + nf(Math.abs(v), d));
+const dayText = (iso: string) => { const d = new Date(iso.slice(0, 10) + "T00:00:00Z"); return Number.isNaN(d.getTime()) ? iso.slice(0, 10) : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
 const rs = (v: number | null | undefined, d = 0) => (v == null || !Number.isFinite(v) ? "—" : (v < 0 ? "−₹" : "₹") + nf(Math.abs(v), d));
 const cagr = (a: number, b: number, n: number) => (a > 0 && b > 0 && n > 0 ? (Math.pow(b / a, 1 / n) - 1) * 100 : null);
 const last = (xs: (number | null)[]) => { for (let i = xs.length - 1; i >= 0; i--) if (xs[i] != null) return i; return -1; };
@@ -194,6 +195,11 @@ export function ReverseValuationPage() {
   const { has } = useUI();
   const [sp, setSp] = useSearchParams();
   const [sym, setSym] = useState<string | null>(sp.get("sym"));
+  // task #398 rework (29 Nov: "no changes are done till now"): the page opened empty, a search box and a greyed section bar, so none of the redesigned
+  // sections showed until a company was chosen. A Gold reader now lands on the company last opened here, else the first quick pick (Reliance), as the
+  // forecasting page does; a link with ?sym= still opens that company. Waits for the plan, so a visitor's page asks for nothing.
+  const gold = has("gold"), landed = useRef(false);
+  useEffect(() => { if (landed.current || !gold) return; landed.current = true; if (!sym) setSym(readRvRecent()[0]?.symbol ?? QUICK_PICKS[0].symbol); }, [gold, sym]);
   const [q, setQ] = useState("");
   const sf = useIndexFilter(true), hits = useMemo(() => sf.search(q, 8), [sf.search, q]);
   const co = useQuery<Company, ApiError>({ queryKey: ["dcf-company", sym], queryFn: () => apiGet(`/api/dcf/company/${encodeURIComponent(sym as string)}`), enabled: !!sym && has("gold"), retry: false, staleTime: 300_000 });
@@ -282,7 +288,8 @@ export function ReverseValuationPage() {
         <nav className="rv-tools" aria-label="Valuation tools"><span>Valuation tools</span><Link to="/dcf">DCF valuation</Link><Link to="/reverse-valuation" aria-current="page" className="on">Reverse valuation</Link><Link to="/compare">Compare companies</Link></nav>
         <Gate tier="gold" title="Reverse valuation" points={["Solve for the growth, margin, exit multiple or return a price assumes", "Miss scenarios and a growth × margin grid", "Every assumption on screen"]}>
           <SectionNav company={!!(inputs && hist)} solved={!!solvedInputs} why={out?.why ?? (problems.length ? "Fix the assumptions to see this section." : "Shown once today's price can be solved.")} />
-          <section className="card rv-co" aria-label="Choose a company">
+          <section className={"card rv-co" + (c ? " has-co" : "")} aria-label="Choose a company">
+            <div className="rv-co-l">
             <label className="dcf-search"><Icon name="search" /><span className="sr-only">Search a company</span>
               <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Company name or NSE symbol" autoComplete="off" spellCheck={false} maxLength={60} onKeyDown={(e) => { if (e.key === "Enter" && hits[0]) { e.preventDefault(); setSym(hits[0][0]); setQ(""); } }} /></label>
             <SearchFilters variant="panel" facets={sf.facets} value={sf.filter} onChange={sf.setFilter} count={sf.count} />
@@ -299,8 +306,15 @@ export function ReverseValuationPage() {
             {!sym && <p className="muted rv-empty">Choose a listed company to start. Its price, market value, net debt, shares and the last years of revenue and operating profit are loaded for you; every field stays editable.</p>}
             {(co.isFetching || fin.isFetching) && <p className="muted" aria-live="polite">Loading {sym}…</p>}
             {co.isError && <p className="formerr" role="alert">{(co.error?.body?.detail as string) || "Could not load this company's figures."}</p>}
-            {c && <div className="rv-head"><div><b>{c.name ?? c.symbol}</b> <span className="mono faint">{codeText(c.symbol)}</span>{c.sector && <small>{c.sector}</small>}</div><div className="rv-px"><b>{rs(c.price, 2)}</b><small>Mkt cap {rs(c.marketCap)} Cr · EV {rs(inputs ? marketEv(inputs) : null)} Cr{c.priceAsOf ? ` · ${c.priceAsOf.slice(0, 10)}` : ""}</small></div></div>}
             {c && !fin.isFetching && !hist && <p className="formerr" role="alert">This company has no yearly revenue and operating profit in our data, so a reverse valuation cannot be built. Banks, insurers and companies without a profit history need other models.</p>}
+            </div>
+            {/* task #398 rework: the company card beside the search, as in the brief's page (name, sector, the share price large with its date, market value
+                and enterprise value); it was a one-line strip under the quick picks */}
+            {c && <aside className="rv-cc" aria-label={`${c.name ?? c.symbol}: price and value`}>
+              <div className="rv-cc-n"><CoLogo symbol={c.symbol} name={c.name ?? c.symbol} size={28} inline /><div><b>{c.name ?? c.symbol}</b> <span className="mono faint">{codeText(c.symbol)}</span>{c.sector && <small>{c.sector}</small>}</div></div>
+              <p className="rv-cc-p"><b>{rs(c.price, 2)}</b><small>Share price{c.priceAsOf ? ` · ${dayText(c.priceAsOf)}` : ""}</small></p>
+              <dl className="rv-cc-d"><div><dt>Market cap</dt><dd>{rs(c.marketCap)} Cr</dd></div><div><dt>Enterprise value<Tip k="ev" /></dt><dd>{rs(inputs ? marketEv(inputs) : null)} Cr</dd></div></dl>
+            </aside>}
           </section>
 
           {inputs && hist && (
