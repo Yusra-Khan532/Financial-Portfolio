@@ -982,3 +982,36 @@ async def test_each_day_keeps_real_calls_and_throttles_an_hour(store):  # noqa: 
     assert day["callsPerHour"] == round(2000 / 24) and day["throttlesPerHour"] == round(4 / 24, 1) and day["callsPerWorkingHour"] == 2400
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM flows_meta WHERE key = $1", fc.META_DAILY)
+
+
+async def test_the_nifty_500_verification_set_is_asked_first_and_nothing_is_dropped(store):  # noqa: F811
+    """Owner, 3 Dec 2026: ratios, basic financials, metrics (gr), annual price ratios and peers of the NIFTY 500 companies, and the statements of
+    their banks, first; then the tiers in their own order. Every planned request stays planned."""
+    await _reset(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM index_members WHERE index_code IN ('NIFTY500', 'NIFTYBANK')")
+        await conn.execute("INSERT INTO index_members (index_code, symbol) VALUES ('NIFTY500', 'BIGCO'), ('NIFTY500', 'HDFCBANK'), ('NIFTYBANK', 'HDFCBANK')")
+        rows = fc.company_rows("BIGCO", 1, TODAY) + fc.company_rows("HDFCBANK", 2, TODAY) + fc.company_rows("SMALLCO", 3, TODAY)
+        await fc.insert_rows(conn, rows)
+        planned = await conn.fetchval("SELECT count(*) FROM finedge_plan")
+        v = await fc.mark_verification(conn)
+        lane0 = {(r["symbol"], r["endpoint"]) for r in await conn.fetch("SELECT symbol, endpoint FROM finedge_plan WHERE lane = 0")}
+        assert ("BIGCO", "ratios:pr") in lane0 and ("BIGCO", "financial-metrics:gr") in lane0 and ("BIGCO", "peers:industry") in lane0
+        assert ("BIGCO", "annual-price-ratios") in lane0 and ("BIGCO", "basic-financials") in lane0
+        assert ("HDFCBANK", "financials:bs:annual") in lane0 and ("BIGCO", "financials:bs:annual") not in lane0      # a bank's statements only
+        assert ("BIGCO", "financial-metrics:cu") not in lane0 and ("BIGCO", "dividend") not in lane0 and not any(s == "SMALLCO" for s, _ in lane0)
+        keys0 = {r["req_key"] for r in await conn.fetch("SELECT req_key FROM finedge_plan WHERE lane = 0")}
+        assert v["planned"] == len(keys0) == v["pending"] == 2 * len(lane0) - 4 and v["done"] == 0   # both bases (peers have one each)
+        order = []
+        for _ in range(planned):
+            c = await fc._claim(conn)
+            order.append((c["req_key"], c["tier"]))
+            await conn.execute("UPDATE finedge_plan SET state = 'ok' WHERE req_key = $1", c["req_key"])
+        assert {k for k, _t in order[:len(keys0)]} == keys0                                 # the whole set before anything else
+        rest = [t for _k, t in order[len(keys0):]]
+        assert rest == sorted(rest)                                                         # then the tiers in their own order
+        assert len(order) == planned and await conn.fetchval("SELECT count(*) FROM finedge_plan") == planned   # nothing dropped
+        assert (await fc.report(conn))["verification"]["ok"] == len(keys0)
+        await conn.execute("DELETE FROM index_members WHERE index_code IN ('NIFTY500', 'NIFTYBANK')")
+        await conn.execute("UPDATE finedge_plan SET lane = 1")
+        assert (await fc.mark_verification(conn))["planned"] == 0                          # no index list: the tiers' own order
