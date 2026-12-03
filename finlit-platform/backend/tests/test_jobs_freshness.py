@@ -115,9 +115,30 @@ def test_the_overall_verdict_lists_stale_datasets_with_their_owner_jobs():
 def test_every_dataset_has_an_owner_job_that_exists_in_the_registry():
     from finlit.jobs.registry import by_name
     names = set(by_name({"FUND_LOADS_ENABLED": "1"}))
-    f, now = facts()
+    f, now = facts(fund_houses=[{"title": "Axis Mutual Fund", "blocked": False, "latest": date(2026, 8, 31)}])
     for d in fr.evaluate_facts(f, now, [], disk=1.0)["datasets"]:
         assert set(d["jobs"]) <= names, d
+
+
+def test_task_493_every_fund_house_must_have_the_latest_month_loaded():
+    """C5 (seen live, 3 Dec 2026): HDFC and Kotak had no October holdings and nothing said so. A month is due by the 10th of the next month; a house
+    behind makes the dataset late, then stale ten days later, each house named; a house only an upload can fill says so and does not force the job."""
+    def H(title, latest, blocked=False):
+        return {"title": title, "blocked": blocked, "latest": latest}
+    today = date(2026, 12, 3)                                            # October is due (by 10 Nov); November is not due until 10 Dec
+    ok = fr.judge_fund_houses([H("SBI Mutual Fund", date(2026, 10, 31)), H("HDFC Mutual Fund", date(2026, 10, 31), True)], today)
+    assert ok.status == "fresh" and ok.actual == "2 of 2 fund houses" and ok.expected == "October 2026 for every fund house (due by 10 November 2026)"
+    d = fr.judge_fund_houses([H("SBI Mutual Fund", date(2026, 10, 31)), H("HDFC Mutual Fund", None, True), H("Kotak Mahindra Mutual Fund", date(2026, 9, 30), True)], today)
+    assert d.status == "stale" and d.jobs == [] and d.lag == 2 and d.actual == "1 of 3 fund houses"
+    assert d.detail.startswith("October 2026 not loaded for: HDFC Mutual Fund (none loaded; its site refuses the server, so its file is uploaded on Console")
+    assert "Kotak Mahindra Mutual Fund (latest September 2026; its site refuses" in d.detail and "SBI" not in d.detail
+    late = fr.judge_fund_houses([H("Axis Mutual Fund", date(2026, 10, 31))], date(2026, 12, 14))     # November, due by 10 Dec, four days over
+    assert late.status == "late" and late.jobs == ["portfolios"] and late.detail == "November 2026 not loaded for: Axis Mutual Fund (latest October 2026)."
+    assert fr.judge_fund_houses([H("Axis Mutual Fund", date(2026, 10, 31))], date(2026, 12, 21)).status == "stale"
+    f, now = facts(fund_houses=[H("Axis Mutual Fund", date(2026, 8, 31))])
+    rep = fr.evaluate_facts(f, now, [], disk=1.0)
+    assert "fund_portfolios" in rep["stale"]                             # 30 Oct 2026: September was due by 10 Oct
+    assert "fund_portfolios" not in {x["key"] for x in fr.evaluate_facts(facts()[0], now, [], disk=1.0)["datasets"]}   # no fact read: no line
 
 
 # ------------------------------------------------------------------------------------------------ value checks (canary)
@@ -185,6 +206,7 @@ async def test_the_freshness_facts_read_a_real_database_without_error(ingested):
     rep = fr.evaluate_facts(f, now, [], disk=None)
     assert rep["datasets"] and {"checkedAt", "dataFresh", "stale", "late", "system"} <= set(rep)
     assert f["tech_total"] >= 0 and "expected" in f
+    assert f["fund_houses"] is not None and len(f["fund_houses"]) >= 6     # task #493: every fund house, the six blocked ones first
 
 
 async def test_a_refused_provider_key_is_remembered_for_the_alert_and_cleared_when_a_call_works(store):

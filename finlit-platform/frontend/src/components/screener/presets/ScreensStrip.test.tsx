@@ -35,13 +35,13 @@ const mount = (qs = "", past?: { day: string; count: number }) => render(<QueryC
 const tabNames = (el: HTMLElement) => within(el).getAllByRole("tab").map((t) => t.textContent!.replace(/\d+(New)?$/, "").trim());
 
 describe("Ready-made screens strip (task #243, pack R)", () => {
-  it("R1: one header row in the pack's words, with the close it was built on; no crown block", async () => {
+  it("R1: one header row in the pack's words; no crown block and (task #504) no update pill", async () => {
     mount();
     await screen.findAllByRole("tab");
     const strip = screen.getByRole("region", { name: "Ready-made screens" });
     expect(within(strip).getByRole("heading", { name: "Ready-made screens" })).toBeTruthy();
     expect(strip.querySelector(".rms-hd p")!.textContent).toBe("Lists FinLit builds after every close. Pick one to see the companies on it and who joined.");
-    expect(strip.querySelector(".rms-upd")!.textContent).toBe("Updated after the 17 Nov close");
+    expect(strip.querySelector(".rms-upd")).toBeNull();   // task #504 (S9): the close is said once, in the page's status line
     expect(strip.querySelector(".rms-cw")).toBeNull();
   });
 
@@ -63,9 +63,10 @@ describe("Ready-made screens strip (task #243, pack R)", () => {
     mount();
     const top = (await screen.findByText("Top 10 large caps")).closest("button")!;
     expect(top.className).toContain("is-top10"); expect(top.className).toContain("is-feat");
-    expect(top.querySelector(".rms-t .rms-crown")).toBeTruthy();
-    expect(top.querySelector(".rms-tag")!.textContent).toBe("Top 10");
-    expect(top.querySelector(".rms-m")!.textContent).toBe("Top 10 of 131 that pass");
+    expect(top.querySelector(".rms-t .rms-crown")).toBeNull();   // task #504 (S5): the crown moved into the tag, which starts the count line
+    expect(top.querySelector(".rms-m .rms-tag .rms-crown")).toBeTruthy();
+    expect(top.querySelector(".rms-m .rms-tag")!.textContent).toBe("Top 10");
+    expect(top.querySelector(".rms-m")!.textContent).toBe("Top 10131 that pass");
     expect(top.querySelector(".rms-go")!.textContent).toBe("→");
     const both = screen.getByText("Strong on both").closest("button")!;
     expect(both.querySelector(".rms-m")!.textContent).toBe("71 companies");
@@ -105,7 +106,7 @@ describe("Ready-made screens strip (task #243, pack R)", () => {
   it("a list not built yet, and a card below the plan, say why instead of showing numbers", async () => {
     body = { ...LIST, groups: [{ id: "top-rated", name: "Top rated", featured: true, presets: [P("t", "Top 10 large caps", "top-rated", { top10: true, count: null }), P("l", "Strong on both", "top-rated", { locked: true, count: null })] }] };
     mount();
-    expect((await screen.findByText("Top 10 large caps")).closest("button")!.querySelector(".rms-m")!.textContent).toBe("Built after the close");
+    expect((await screen.findByText("Top 10 large caps")).closest("button")!.querySelector(".rms-m")!.textContent).toBe("Top 10Built after the close");   // task #504: the tag starts the line
     expect(screen.getByText("Strong on both").closest("button")!.textContent).toContain("Part of Gold");   // task #283: the screens are on FinLit Prism
   });
 

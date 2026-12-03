@@ -42,6 +42,19 @@ KPI_SECTORS: Dict[str, Tuple[str, ...]] = {
     "Pharma and chemicals metrics": ("Healthcare", "Commodities"),
     "Auto and auto-ancillary metrics": ("Consumer Discretionary", "Industrials"),
     "Metals and commodities metrics": ("Commodities", "Energy"),
+    # task #495: the Extended directory's 12 more sector KPIs
+    "SaaS and software metrics": ("Information Technology",),
+    "Payments and fintech metrics": ("Financial Services", "Information Technology"),
+    "Consumer internet and platform metrics": ("Consumer Discretionary", "Information Technology", "Services"),
+    "Agri-input and fertiliser metrics": ("Commodities",),
+    "Sugar and ethanol metrics": ("Fast Moving Consumer Goods", "Commodities", "Energy"),
+    "Capital goods and electrical equipment metrics": ("Industrials", "Utilities", "Energy"),
+    "Data centre and cloud metrics": ("Information Technology", "Telecommunication", "Industrials", "Utilities"),
+    "EV and battery metrics": ("Consumer Discretionary", "Industrials"),
+    "Defence and aerospace metrics": ("Industrials",),
+    "Electronics and EMS metrics": ("Industrials", "Consumer Discretionary", "Information Technology"),
+    "Telecom infrastructure and fibre metrics": ("Telecommunication",),
+    "Healthcare delivery and diagnostics metrics": ("Healthcare",),
 }
 ORDER_BOOK_SECTORS = ("Industrials", "Utilities", "Energy")
 _ORDER_BOOK_LINE = re.compile(r"\bL1\b|bid-to-win|order book", re.I)

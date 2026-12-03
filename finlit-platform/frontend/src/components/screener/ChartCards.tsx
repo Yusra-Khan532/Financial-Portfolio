@@ -7,11 +7,12 @@ import { CoLogo } from "../CoLogo";
 import type { Draw, PanelRow } from "./ChartPanel";
 import "../../styles/chartpanel.css";
 import { coTitle, subLine, titleOf } from "../../lib/companyLabel";
+import { RankMark } from "./presets/RankMark";
 
 /** The Charts view of a screen (task #325, developer file 25, section 1 row 4): 12 cards a page, 2, 3 or 4 a row, 3 or 6 months, each with price, day change,
  *  Prism, 3-month return, long-term trend and the screen's own figure, and the pattern drawn when the screen found one. The prices of a page come in one
  *  call (useScreenPrices); a company with none says the chart is being prepared. A card opens the same chart panel as a table row. */
-export type CardRow = PanelRow & { price?: number | null; change?: number | null; prism?: number | null; ret3m?: number | null; lt?: string | null; figure?: [string, React.ReactNode] | null };
+export type CardRow = PanelRow & { /** task #504 (S13): the row's rank on the screen, and whether it is one of a Top 10 screen's ten */ rank?: number; top?: boolean; price?: number | null; change?: number | null; prism?: number | null; ret3m?: number | null; lt?: string | null; figure?: [string, React.ReactNode] | null };
 
 const css = (v: string, fb: string) => { try { return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || fb; } catch { return fb; } };
 
@@ -48,8 +49,8 @@ export function ChartCards({ rows, series, loading, onOpen, perRow = 3 }: { rows
         const s = series?.[r.symbol];
         return (
           <li key={r.symbol}>
-            <button type="button" className="cc-card" onClick={() => onOpen(r)} aria-label={`Open the ${r.name || r.symbol} chart`}>
-              <span className="cc-h"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><b title={coTitle(r)}>{titleOf(r)}</b><small>{subLine(r, r.name)}</small></span></span>
+            <button type="button" className="cc-card" onClick={() => onOpen(r)} aria-label={`Open the ${r.name || r.symbol} chart${r.rank != null ? `, rank ${r.rank}` : ""}`}>
+              <span className="cc-h">{r.rank != null && <RankMark rank={r.rank} top={r.top} />}<CoLogo symbol={r.symbol} name={r.name} size={24} /><span><b title={coTitle(r)}>{titleOf(r)}</b><small>{subLine(r, r.name)}</small></span></span>
               <span className="cc-p"><b>{r.price != null ? `₹${nf(r.price, 2)}` : MINUS}</b>{r.change != null && <span className={r.change >= 0 ? "up" : "down"}>{signed(r.change)}</span>}</span>
               {s ? <MiniChart series={s} draw={r.draw} /> : <div className="cc-chart" aria-hidden="true"><small>{loading ? "Loading…" : "Chart is being prepared"}</small></div>}
               <span className="cc-fx">

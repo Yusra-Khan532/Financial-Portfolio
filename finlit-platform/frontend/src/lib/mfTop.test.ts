@@ -23,7 +23,7 @@ const RK = { list: { swing: 9.6 }, bench: { swing: 14.3 }, own: { list: { betaOw
 
 describe("MF portfolio top (M4)", () => {
   it("opens with the list box: count, types (equity first), stocks inside and the weighting", () => {
-    expect(listBox(HS, SP)).toEqual({ n: 5, line: "2 thematic · 1 small cap · 1 multi asset · 1 liquid, with 235 stocks inside them.", weights: "Every fund counts the same until you add units.", valued: false });
+    expect(listBox(HS, SP)).toEqual({ n: 5, line: "2 thematic · 1 small cap · 1 multi asset · 1 liquid, with 235 stocks inside them.", weights: "Every fund counts the same until you add units.", valued: false, left: 0 });
   });
   it("has one tile per tab, as the pack writes them", () => {
     expect(mfTiles(HS, SP, RK).map((t) => [t.id, t.k, t.v, t.sub])).toEqual([

@@ -13,6 +13,7 @@ import { FrozenTable, ShowAll, capRows, rankOf, type CapRule } from "../../portf
 import { Insights } from "../../portfolio/pack/EquityPack";
 import type { Card } from "../../lib/pulsePack";
 import { crores, pct1, rupees, typeOf, type Holding, type MfSpread } from "../../lib/mfPortfolio";
+import { dateIN } from "../../lib/format";
 import { fundName, type FundRisk, type MfRisk } from "../../lib/mfPack";
 import { GroupBand, HoldingHeads, HoldingRowCells, LotRows, LotToggle, TotalRow, holdingFigs, type LotsProps } from "../../portfolio/HoldingCells";
 import { keyOf } from "../../lib/mfBook";
@@ -52,10 +53,16 @@ export function typeStrip(hs: Holding[]) {
 }
 
 /** Three things to know about the funds themselves: a theme held twice, how the scores read, and cost. Exported for tests. */
+/** Task #493 (C4): the scheme codes behind the shared theme. The readings name each scheme by its largest plan (`code`), so every plan, option and folio of
+ *  that scheme (`codes`) carries the theme's tag in the table. */
+export function themeCodes(sp: MfSpread | undefined): Set<number> {
+  return new Set((sp?.readings.theme.funds ?? []).flatMap((c) => sp?.funds.find((f) => f.code === c)?.codes ?? [c]));
+}
+
 export function fundsInsights(hs: Holding[], sp: MfSpread | undefined): Card[] {
   const out: Card[] = [];
-  const th = sp?.readings.theme;
-  if (th?.theme && th.funds.length > 1) out.push({ kind: "watch", title: `${th.funds.length === 2 ? "Two" : th.funds.length} funds share one theme`, text: `${hs.filter((h) => th.funds.includes(h.code)).map((h) => fundName(h.name)).join(" and ")} both follow ${th.theme} companies, so they hold many of the same kind of stocks.` });
+  const th = sp?.readings.theme, inTheme = themeCodes(sp);
+  if (th?.theme && th.funds.length > 1) out.push({ kind: "watch", title: `${th.funds.length === 2 ? "Two" : th.funds.length} funds share one theme`, text: `${[...new Set(hs.filter((h) => inTheme.has(h.code)).map((h) => fundName(h.name)))].join(" and ")} both follow ${th.theme} companies, so they hold many of the same kind of stocks.` });
   const scored = hs.filter((h) => h.score.label);
   const byWord = new Map<string, number>(); scored.forEach((h) => byWord.set(cap(h.score.label), (byWord.get(cap(h.score.label)) ?? 0) + 1));
   const most = [...byWord].sort((a, b) => b[1] - a[1])[0];
@@ -100,7 +107,7 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
   useEffect(() => { const on = (e: Event) => { const d = (e as CustomEvent<{ key: string; v: string }>).detail; if (d?.key) { setPicks({ [d.key]: [d.v] }); setFq(""); setView("overview"); } };
     addEventListener("mff-filter", on); return () => removeEventListener("mff-filter", on); }, []);
   const by = useMemo(() => new Map((rk?.funds ?? []).map((f) => [f.code, f])), [rk]);
-  const theme = sp?.readings.theme, themeTag = (h: Holding) => (theme?.theme && theme.funds.length > 1 && theme.funds.includes(h.code) ? `${theme.theme} ×${theme.funds.length}` : null);
+  const theme = sp?.readings.theme, inTheme = themeCodes(sp), themeTag = (h: Holding) => (theme?.theme && theme.funds.length > 1 && inTheme.has(h.code) ? `${theme.theme} ×${theme.funds.length}` : null);
   const COLS: Record<FundsView, Col[]> = {
     overview: [{ k: "name", label: "Fund", get: (h) => fundName(h.name) }, { k: "type", label: "Category · type", get: (h) => catName(h.categoryLabel) },
       { k: "nav", label: "NAV", num: true, get: (h) => h.nav }, { k: "score", label: "Score", num: true, get: (h) => rankKey(h.score.label, h.score.final) },
@@ -143,7 +150,7 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
   const more = capped.capped ? <ShowAll n={rows.length} noun="fund" open={capOpen} onToggle={() => setCapOpen(!capOpen)} className="mff-more" /> : null;
   const fundCell = (h: Holding, buys = false) => (
     <th scope="row"><Link to={`/funds/${h.code}`} className="mfp-fund">{fundName(h.name) || `Scheme ${h.code}`}</Link>
-      <small className="mfp-sub">{[shortHouse(h.amc), h.plan, optShort(h.option)].filter(Boolean).join(" · ")}{h.folio ? ` · folio ${h.folio}` : ""}</small>
+      <small className="mfp-sub">{[shortHouse(h.amc), h.plan, optShort(h.option)].filter(Boolean).join(" · ")}{h.folio ? ` · folio ${h.folio}` : ""}{h.firstBought ? ` · first bought ${dateIN(h.firstBought)}` : ""}</small>
       <small className="mfp-isin" title={h.isin ? "ISIN: names the exact plan and option" : h.isinWhy ?? undefined}>{h.isin ?? "No ISIN"}{buys && lots && <LotToggle p={lots} symbol={keyOf(h.id)} />}</small>{view === "overview" && actions(h)}</th>);
   // task #275 (change 8): "Category · type": the category, then the fund type under it ("Sectoral / Thematic", "Equity")
   const catCell = (h: Holding, tag = false) => <td>{catName(h.categoryLabel) || "–"}{tag && themeTag(h) && <span className="mff-tag">{themeTag(h)}</span>}{h.category && <small className="mfp-sub mff-type">{typeOf(h.category)}</small>}</td>;

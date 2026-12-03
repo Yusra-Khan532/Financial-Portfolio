@@ -26,7 +26,7 @@ const RULES: [Field, RegExp][] = [
   ["amfi", /\bamfi\b|\b(scheme|sch|fund) code\b/],
   ["folio", /\bfolio\b/],
   ["avgCost", /\b(avg|average)\b|\b(purchase|cost|buy|buying|acquisition)\b.*\b(nav|price|rate)\b|\b(nav|price)\b.*\b(avg|average|cost|purchase)\b|\bcost per unit\b|\bper unit cost\b|\bunit cost\b/],
-  ["date", /^(purchase|transaction|trade|buy|investment|txn|trans|invested|allotment)\b.*\bdate\b|^date( of (purchase|investment|transaction))?$|^date of (purchase|investment|transaction)\b/],
+  ["date", /^(first |initial |earliest )?(purchase|transaction|trade|buy|investment|txn|trans|invested|allotment)\b.*\bdate\b|^date( of (purchase|investment|transaction))?$|^date of (purchase|investment|transaction)\b/],
   ["nav", /^((current|latest|closing|today|todays|market|live|last|cmp)\s+)?nav( per unit)?( as (on|of).*)?$|^nav (rs|inr)$|^price$/],
   ["current", /\b(current|market|present|latest|closing|valuation)\b.*\b(value|amount|valuation)\b|^valuation\b|^value( as (on|of).*)?$|^market value\b|^current$/],
   ["invested", /\b(invested|investment|cost|purchase|buy|total cost)\b( value| amount| cost)?$|^(amount invested|total invested|invested amount|invested value|cost value|purchase value|purchase cost|total cost|cost|invested)$/],
