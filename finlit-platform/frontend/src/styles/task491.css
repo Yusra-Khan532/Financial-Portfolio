@@ -1,0 +1,112 @@
+/* Task #491: Portfolio Overlap & Diversification on /funds/compare (mf/FundOverlap.tsx). Every class starts with mfo- and sits inside .mfo; colours are the
+   site's tokens, so light and dark follow the theme. Bands: low = the gain tint, moderate = the gold tint, high = the loss tint, each with its word written. */
+.mfo .mfo-lead { margin: 0 0 14px; color: var(--muted); font-size: var(--fs-14); max-width: 90ch; }
+.mfo .mfo-b-low { --mfo-c: var(--gain); --mfo-bg: var(--gain-soft); }
+.mfo .mfo-b-moderate { --mfo-c: var(--gold); --mfo-bg: var(--gold-soft); }
+.mfo .mfo-b-high { --mfo-c: var(--loss); --mfo-bg: var(--loss-soft); }
+
+/* A. overview */
+.mfo .mfo-tiles { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 12px; }
+.mfo .mfo-tile { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); min-width: 0; }
+.mfo .mfo-score { border-color: var(--gold); background: var(--gold-soft); }
+.mfo .mfo-k { font-size: var(--fs-13); color: var(--muted); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mfo .mfo-v { font-family: var(--serif); font-size: var(--fs-32); line-height: 1.1; color: var(--text); font-variant-numeric: tabular-nums; }
+.mfo .mfo-score .mfo-v { font-size: var(--fs-40); }
+.mfo .mfo-v small { font-size: var(--fs-16); color: var(--muted); margin-left: 2px; font-family: var(--sans); }
+.mfo .mfo-v.mfo-na { color: var(--muted); }
+.mfo .mfo-s { font-size: var(--fs-12); color: var(--muted); }
+.mfo .mfo-s b { color: var(--text); }
+.mfo .mfo-part { color: var(--text); }
+.mfo .mfo-chip { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 2px 10px; border-radius: var(--ui-r-pill); background: var(--mfo-bg); color: var(--mfo-c); font-size: var(--fs-12); font-weight: 700; }
+.mfo .mfo-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--mfo-c); flex: none; }
+
+.mfo .mfo-meter { margin: 14px 0 0; }
+.mfo .mfo-meter-bar { position: relative; display: flex; height: 10px; border-radius: var(--ui-r-mark); overflow: visible; }
+.mfo .mfo-z { height: 100%; background: var(--mfo-bg); border-top: 2px solid var(--mfo-c); }
+.mfo .mfo-z:first-child { border-radius: var(--ui-r-mark) 0 0 var(--ui-r-mark); } .mfo .mfo-z:nth-child(3) { border-radius: 0 var(--ui-r-mark) var(--ui-r-mark) 0; }
+.mfo .mfo-mark { position: absolute; top: -5px; width: 4px; height: 20px; margin-left: -2px; border-radius: var(--ui-r-mark); background: var(--text); box-shadow: 0 0 0 2px var(--bg, transparent); }
+.mfo .mfo-meter-k { display: flex; font-size: var(--fs-12); color: var(--muted); margin-top: 6px; }
+.mfo .mfo-meter-k span { display: flex; flex-direction: column; } .mfo .mfo-meter-k small { color: var(--faint); }
+.mfo .mfo-meter-k span:nth-child(1) { width: 30%; } .mfo .mfo-meter-k span:nth-child(2) { width: 30%; } .mfo .mfo-meter-k span:nth-child(3) { width: 40%; text-align: right; }
+
+.mfo .mfo-gaps { margin-top: 14px; } .mfo .mfo-gaps ul { margin: 4px 0 0; padding-left: 18px; }
+.mfo .mfo-dates { margin: 14px 0 0; font-size: var(--fs-13); }
+.mfo .mfo-dl { display: block; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.mfo .mfo-dates ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 4px 18px; }
+.mfo .mfo-dates li { display: flex; align-items: baseline; gap: 6px; min-width: 0; flex-wrap: wrap; }
+.mfo .mfo-dn { color: var(--text); font-weight: 600; }
+.mfo .mfo-dd { color: var(--muted); } .mfo .mfo-dd a { color: var(--muted); } .mfo .mfo-miss { color: var(--loss); }
+
+/* blocks */
+.mfo .mfo-block { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+.mfo .mfo-h { margin: 0 0 10px; font-size: var(--fs-16); font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+.mfo .mfo-n { font-size: var(--fs-12); font-weight: 700; padding: 1px 8px; border-radius: var(--ui-r-pill); background: var(--s2); color: var(--muted); }
+.mfo .mfo-hrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.mfo .mfo-hrow .mfo-h { margin: 0; }
+.mfo .mfo-sort { max-width: 100%; overflow-x: auto; }
+.mfo .mfo-scroll { max-width: 100%; overflow-x: auto; }
+.mfo .mfo-fine { font-size: var(--fs-12); margin: 8px 0 0; }
+.mfo .mfo-more { margin-top: 10px; }
+.mfo .mfo-link { border: 0; background: none; padding: 4px 0; color: var(--gold); font-weight: 600; cursor: pointer; font-size: var(--fs-13); }
+
+/* B. matrix */
+.mfo table.mfo-matrix { border-collapse: separate; border-spacing: 4px; min-width: 520px; }
+.mfo .mfo-matrix th { font-size: var(--fs-13); font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--text); text-align: left; white-space: normal; background: none; border: 0; padding: 6px 8px; vertical-align: bottom; }
+.mfo .mfo-matrix tbody th { color: var(--muted); vertical-align: middle; min-width: 140px; }
+.mfo .mfo-cell { text-align: center; border: 1px solid transparent; border-radius: var(--r-ctl); padding: 10px 6px; background: var(--mfo-bg, var(--s1)); min-width: 86px; }
+.mfo .mfo-cell span { display: block; font-size: var(--fs-16); font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.mfo .mfo-cell small { display: block; font-size: var(--fs-12); color: var(--mfo-c); font-weight: 600; }
+.mfo .mfo-cell.mfo-b-high { border-color: var(--loss); }
+.mfo .mfo-cell.mfo-self { background: var(--s2); } .mfo .mfo-cell.mfo-self span { color: var(--muted); font-weight: 500; }
+.mfo .mfo-cell.mfo-nd span { color: var(--muted); }
+.mfo .mfo-legend { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 0; }
+
+/* C. common stocks */
+.mfo table.mfo-common, .mfo table.mfo-data { min-width: 640px; }
+.mfo .mfo-common th, .mfo .mfo-data th { text-transform: none; letter-spacing: 0; font-size: var(--fs-13); white-space: normal; text-align: left; }
+.mfo .mfo-common thead th, .mfo .mfo-data thead th { vertical-align: bottom; }
+.mfo .mfo-common .num, .mfo .mfo-data .num { text-align: right; font-variant-numeric: tabular-nums; }
+.mfo .mfo-common tbody th { font-weight: 600; min-width: 150px; }
+.mfo .mfo-common tbody th a { color: var(--text); text-decoration: none; } .mfo .mfo-common tbody th a:hover { color: var(--gold); }
+.mfo .mfo-common td, .mfo .mfo-data td { font-size: var(--fs-14); }
+.mfo .mfo-zero { color: var(--faint); }
+
+/* D. unique holdings */
+.mfo .mfo-uniq { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.mfo .mfo-ucard { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); min-width: 0; }
+.mfo .mfo-ucard p { margin: 0 0 4px; }
+.mfo .mfo-uh { display: flex; align-items: baseline; gap: 4px; font-size: var(--fs-14); }
+.mfo .mfo-ufig { font-size: var(--fs-14); } .mfo .mfo-ufig b { font-size: var(--fs-18); color: var(--text); }
+.mfo .mfo-ushared { font-size: var(--fs-12); }
+.mfo .mfo-unone { font-size: var(--fs-13); margin-top: 6px !important; }
+.mfo .mfo-ulist { margin: 8px 0 0; padding: 0; list-style: none; font-size: var(--fs-13); }
+.mfo .mfo-ulist li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed var(--border); }
+.mfo .mfo-ulist li a { color: var(--text); text-decoration: none; } .mfo .mfo-ulist li a:hover { color: var(--gold); }
+.mfo .mfo-ulist li span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+
+/* E. insights */
+.mfo .mfo-ins { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: var(--fs-14); max-width: 96ch; }
+
+/* advanced details */
+.mfo .mfo-adv { margin-top: 22px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
+.mfo .mfo-adv > summary { cursor: pointer; padding: 12px 14px; font-weight: 600; font-size: var(--fs-14); display: flex; align-items: center; gap: 8px; }
+.mfo .mfo-adv > summary svg { width: 16px; height: 16px; flex: none; }
+.mfo .mfo-advb { padding: 0 14px 14px; }
+.mfo .mfo-advb h5 { margin: 14px 0 6px; font-size: var(--fs-14); }
+.mfo .mfo-rules { margin: 0; padding-left: 18px; font-size: var(--fs-13); color: var(--muted); display: grid; gap: 4px; max-width: 100ch; }
+.mfo .mfo-pairs { margin: 0; padding-left: 20px; font-size: var(--fs-13); display: grid; gap: 6px; }
+.mfo .mfo-pairs li > b { margin-left: 6px; color: var(--mfo-c); }
+.mfo .mfo-pairs small { display: block; }
+.mfo .mfo-disc { margin-top: 16px; }
+.mfo .mfo-empty ul { text-align: left; display: inline-block; margin: 8px 0 0; }
+.mfo .mfo-wait p { margin: 8px 0 0; }
+
+@media (max-width: 900px) { .mfo .mfo-tiles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  .mfo .mfo-score, .mfo .mfo-tile:nth-child(2) { grid-column: 1 / -1; }
+  .mfo .mfo-tile { padding: 12px; }
+  .mfo .mfo-v { font-size: var(--fs-24); } .mfo .mfo-score .mfo-v { font-size: var(--fs-32); }
+  .mfo .mfo-dates ul { grid-template-columns: 1fr; }
+  .mfo .mfo-sort { flex-wrap: wrap; overflow-x: visible; }
+  .mfo .mfo-sort button { white-space: normal; text-align: left; }
+}
