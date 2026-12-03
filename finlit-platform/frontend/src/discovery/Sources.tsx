@@ -5,6 +5,8 @@
 // Task #303 (developer file 13): a bucket's page is the compact layout: figures in one line, What to verify as a dropdown, the dropdown toolbar and one row
 // per company that opens to its sentences, document, keywords and checks.
 // Describes what companies said and filed; never a pick.
+// Task #505 (the team's pack of 3 Dec 2026, dev-46, D10): eight grey cards in the view's shape while it loads (it can take several seconds), and plainer
+// words: the banner speaks of the content first ("Free for now · What management said on its latest results call, by topic …"), "877 put a figure on it".
 import { Fragment, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { useRotationMap } from "../lib/rotation";
@@ -16,9 +18,10 @@ import { BKEYS, BUCKET_SORTS, BUCKET_VIEWS, FILED, NAMED, bucketRows, filterBuck
 import { SIZES, SOURCES, VIEW_PATH, bucketPath, codeOf, fmtDate, readT, short, useSources, writeT, type Source, type SrcBucket, type TState } from "./model";
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString("en-IN")} ${n === 1 ? one : many}`;
 
-function Status({ q, children }: { q: { isError: boolean; data?: unknown }; children: () => React.ReactNode }) {
+function Status({ q, children, cards }: { q: { isError: boolean; data?: unknown }; children: () => React.ReactNode; cards?: boolean }) {
   if (q.isError) return <p className="dsc-empty" role="alert">This view could not be loaded just now. Please try again in a moment.</p>;
-  if (!q.data) return <p className="dsc-empty" aria-busy="true">Loading…</p>;
+  if (!q.data) return cards ? <div className="dsc-skel" aria-busy="true" aria-label="Loading the earnings-call views">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div>
+    : <p className="dsc-empty" aria-busy="true">Loading…</p>;
   return <>{children()}</>;
 }
 
@@ -26,7 +29,7 @@ function BucketCard({ src, b }: { src: Source; b: SrcBucket }) {
   return <Link className={"dsc-cd" + (b.companies ? "" : " dashed")} to={bucketPath(src, b.name)} data-src-bucket={b.name}>
     <div className="dsc-top"><h3>{b.label}</h3></div>
     <div className="n">{b.companies.toLocaleString("en-IN")}<small>{b.companies === 1 ? "company" : "companies"}</small></div>
-    {b.companies ? <p className="dsc-kd-l">{plural(b.withEvidence, "with a sentence that holds a figure", "with a sentence that holds a figure")}</p>
+    {b.companies ? <p className="dsc-kd-l">{plural(b.withEvidence, "put a figure on it", "put a figure on it")}</p>
       : <p className="dsc-kd-l dsc-kd-why">{b.reason}</p>}
     <div className="dsc-ex">{b.preview?.length ? b.preview.map(short).join(", ") : `${b.keywords.length} keywords in this bucket`}</div>
   </Link>;
@@ -35,12 +38,13 @@ function BucketCard({ src, b }: { src: Source; b: SrcBucket }) {
 /** The Earnings calls or Results filings view: one card per bucket of the directory, in its order. */
 export function SourcesView({ src }: { src: Source }) {
   const q = useSources(src), S = SOURCES[src];
-  return <Status q={q}>{() => {
+  return <Status q={q} cards>{() => {
     const d = q.data!;
     return <>
       {/* task #291 (the team, 21 Nov 2026: "remove this paragraph and add something like plans coming soon"): the method paragraph above the buckets is
-          gone (each empty card still says why); in its place one short line that plans are coming soon and these views are open to everyone for now */}
-      <p className="dsc-soon" role="note"><span className="dsc-flg teal">Coming soon</span> Paid plans are coming soon. For now, every earnings-call view here is open to everyone.</p>
+          gone (each empty card still says why); in its place one short line that plans are coming soon and these views are open to everyone for now.
+          Task #505 (D10): the line speaks of what the view holds first, then of the plans */}
+      <p className="dsc-soon" role="note"><span className="dsc-flg teal">Free for now</span> What management said on its latest results call, by topic. These views will be part of the paid plans.</p>
       <div className="dsc-grid" aria-label={S.label + " buckets"}>{d.buckets.map((b) => <BucketCard key={b.name} src={src} b={b} />)}</div>
     </>;
   }}</Status>;

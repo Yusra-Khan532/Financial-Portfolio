@@ -220,7 +220,7 @@ export function readT(sp: URLSearchParams, sort = "pr"): TState {
   t.lenses = (sp.get("v") ?? "").split(",").filter((x) => LENSES.some((l) => l.k === x));
   if (sp.get("sort")) t.sort = sp.get("sort")!;
   // a sort's own direction when the address names none (writeT leaves it out): names A–Z, figures high first (task #303: "Company A–Z" read Z–A)
-  t.dir = sp.get("dir") ? (sp.get("dir") === "asc" ? 1 : -1) : t.sort === sort ? t.dir : t.sort === "co" || t.sort === "th" || t.sort === "cls" ? 1 : -1;
+  t.dir = sp.get("dir") ? (sp.get("dir") === "asc" ? 1 : -1) : t.sort === sort ? t.dir : t.sort === "co" || t.sort === "th" || t.sort === "cls" || t.sort === "stg" ? 1 : -1;
   const pg = Number(sp.get("page")), per = Number(sp.get("per"));
   t.page = Number.isFinite(pg) && pg > 1 ? Math.floor(pg) - 1 : 0;
   t.per = [25, 50, 100].includes(per) ? per : 25;
@@ -235,7 +235,7 @@ export function writeT(t: TState, sort = "pr"): URLSearchParams {
   if (t.lenses.length) sp.set("v", t.lenses.join(","));
   if (t.cell) sp.set("theme", t.cell);
   if (t.sort !== d.sort) sp.set("sort", t.sort);
-  if (t.dir !== (t.sort === d.sort ? d.dir : t.sort === "co" || t.sort === "th" || t.sort === "cls" ? 1 : -1)) sp.set("dir", t.dir === 1 ? "asc" : "desc");
+  if (t.dir !== (t.sort === d.sort ? d.dir : t.sort === "co" || t.sort === "th" || t.sort === "cls" || t.sort === "stg" ? 1 : -1)) sp.set("dir", t.dir === 1 ? "asc" : "desc");
   if (t.page) sp.set("page", String(t.page + 1));
   if (t.per !== 25) sp.set("per", String(t.per));
   return sp;
@@ -255,6 +255,7 @@ export function sortValue(k: string, r: DRow, event?: string): number | string |
     case "co": return r.n.toLowerCase();
     case "cls": return ((r.sct ?? "~") + " " + (r.ind ?? "")).toLowerCase();
     case "th": return r.th + " " + r.st;
+    case "stg": { const i = (STAGES as readonly string[]).indexOf(r.st); return i < 0 ? STAGES.length : i; }     // task #505: a theme page's Stage column, in the stages' order
     case "ev": return event ? (r.ev[event] || 0) * 1000 + evBiz(r) : evBiz(r) * 1000 + (r.fc || 0);
     case "pr": return r.pr;
     case "lt": return r.lt ? TREND_RANK[r.lt] ?? null : null;

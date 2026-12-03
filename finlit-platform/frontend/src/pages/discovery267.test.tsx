@@ -79,16 +79,16 @@ describe("#267: Earnings calls and Results filings in Discover", () => {
     const capex = cards[1];
     expect(capex.getAttribute("href")).toBe("/discover/calls/capex-capacity-and-execution");
     expect(capex.querySelector(".n")!.textContent).toBe("2companies");
-    expect(capex.textContent).toMatch(/1 with a sentence that holds a figure/);
+    expect(capex.textContent).toMatch(/1 put a figure on it/);                                  // task #505 (D10): "877 put a figure on it"
     expect(capex.querySelector(".dsc-ex")!.textContent).toBe("Acme Industries, Quiet Co");
     expect(cards[2].textContent).toMatch(/None of the 2 call transcripts read names 2 of this bucket's keywords, or one of them 5 times\./);
     expect(document.querySelector(".dsc-toolbar")).toBeNull();                                          // task #291: the method paragraph above the buckets is removed
-    expect(screen.getByRole("note").textContent).toBe("Coming soon Paid plans are coming soon. For now, every earnings-call view here is open to everyone.");
+    expect(screen.getByRole("note").textContent).toBe("Free for now What management said on its latest results call, by topic. These views will be part of the paid plans.");   // task #505 (D10)
     expect(document.body.textContent).not.toMatch(/buckets of FinLit’s keyword directory/);
     const caution = document.querySelector(".dsc-caution")!.textContent!;
-    expect(caution).toMatch(/A keyword mention by itself is not proof of material business exposure/);
-    expect(caution).toMatch(/Information only, not investment advice\./);
-    expect(caution).not.toMatch(/presentation itself/);                                    // the calls view's own caution
+    // task #505 (D11): the calls view's own caution, two sentences, about calls and filings; the disclaimer's last words stay
+    expect(caution.trim()).toBe("A topic on a call is not proof of business: check the figures in the call or filing itself. What the company said, and its financial health from filings and prices: information only, not investment advice.");
+    expect(caution).not.toMatch(/presentation itself|not a recommendation/);
     expect(document.querySelector(".dsc-how p")!.textContent).toMatch(/^Calls method/);
   });
 
@@ -124,7 +124,7 @@ describe("#267: Earnings calls and Results filings in Discover", () => {
     const pop = screen.getByRole("dialog", { name: "What to verify in this bucket" });
     expect(pop.textContent).toMatch(/Track announced versus achieved dates for previous projects\./);   // the bucket's What to verify
     expect(pop.textContent).toMatch(/A keyword mention by itself is not proof of material business exposure\. Check the figures in the filing itself\./);
-    fireEvent.change(screen.getByPlaceholderText("Search a company in this list"), { target: { value: "quiet" } });   // task #296: the Discover filters
+    fireEvent.change(screen.getByPlaceholderText("Filter this list"), { target: { value: "quiet" } });   // task #296: the Discover filters
     expect(document.querySelectorAll("tr[data-src-co]")).toHaveLength(1);
   });
 
