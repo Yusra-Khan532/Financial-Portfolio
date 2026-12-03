@@ -667,13 +667,39 @@ async def give_up_killed(conn) -> int:
         "AND next_try_at <= now() RETURNING 1) SELECT count(*) FROM f", f"the run stopped during this request {MAX_ATTEMPTS} times", MAX_ATTEMPTS) or 0)
 
 
+# ------------------------------------------------------------------------------------------------ the verification set first (owner, 3 Dec 2026)
+VERIFY_INDEX = "NIFTY500"
+VERIFY_ENDPOINTS = ("ratios:pr", "ratios:le", "ratios:li", "ratios:ef", "basic-financials", "financial-metrics:gr", "annual-price-ratios",
+                    "peers:sector", "peers:industry")
+VERIFY_BANK_INDEX = "NIFTYBANK"
+
+
+async def mark_verification(conn) -> Dict[str, int]:
+    """Owner, 3 Dec 2026: the platform's NIFTY 500 verification set is captured first: VERIFY_ENDPOINTS of every NIFTY 500 company (both bases)
+    and the statements (financials:*) of its banks and lenders (FinLit's own isBank, or NIFTY Bank). They get lane 0; every other request lane 1.
+    Nothing is skipped or removed and the tiers stay as they are: only the order in which pending requests are asked changes (lane, then tier,
+    then rank). Without the index list (NSE's file not loaded) nothing is marked and the order is the tiers' own. Returns the set's counts."""
+    banks = await conn.fetch(
+        "SELECT DISTINCT upper(symbol) AS s FROM snapshots WHERE section = 'summary' AND (body::jsonb #>> '{dataQuality,isBank}') = 'true' "
+        "UNION SELECT upper(symbol) FROM index_members WHERE index_code = $1", VERIFY_BANK_INDEX)
+    await conn.execute(
+        "WITH n AS (SELECT upper(symbol) AS s FROM index_members WHERE index_code = $1), "
+        "want AS (SELECT p.req_key, CASE WHEN p.symbol IN (SELECT s FROM n) AND (p.endpoint = ANY($2::text[]) OR "
+        "(p.endpoint LIKE 'financials:%' AND p.symbol = ANY($3::text[]))) THEN 0 ELSE 1 END AS lane FROM finedge_plan p) "
+        "UPDATE finedge_plan p SET lane = w.lane FROM want w WHERE w.req_key = p.req_key AND p.lane IS DISTINCT FROM w.lane",
+        VERIFY_INDEX, list(VERIFY_ENDPOINTS), [r["s"] for r in banks])
+    r = await conn.fetchrow("SELECT count(*) AS planned, count(*) FILTER (WHERE state = 'pending') AS pending, "
+                            "count(*) FILTER (WHERE state IN ('ok', 'empty')) AS done FROM finedge_plan WHERE lane = 0")
+    return {"planned": int(r["planned"]), "pending": int(r["pending"]), "done": int(r["done"])}
+
+
 async def _claim(conn, skip: Optional[List[str]] = None) -> Optional[Dict[str, Any]]:
     """The next request due. `skip`: path prefixes of datasets in platform mode, never claimed (they stay pending, with the reason in the run's
     summary, and are captured again if the dataset goes back to FinEdge)."""
     r = await conn.fetchrow(
         "UPDATE finedge_plan SET next_try_at = now() + $1::interval, attempts = attempts + 1 WHERE req_key = ("
         "SELECT req_key FROM finedge_plan WHERE state = 'pending' AND next_try_at <= now() AND NOT (path LIKE ANY($2::text[])) "
-        "ORDER BY tier, rank, req_key FOR UPDATE SKIP LOCKED LIMIT 1) "
+        "ORDER BY lane, tier, rank, req_key FOR UPDATE SKIP LOCKED LIMIT 1) "
         "RETURNING req_key, tier, rank, endpoint, path, params, symbol, basis, volatile, meta, attempts, recheck",
         LEASE, list(skip or []))
     if not r:
@@ -874,6 +900,14 @@ async def report(conn) -> Dict[str, Any]:
     stored = await conn.fetchrow("SELECT count(*) AS answers, coalesce(sum(bytes), 0) AS raw_bytes, pg_total_relation_size('finedge_raw') AS stored_bytes FROM finedge_raw")
     last_answer = await conn.fetchval("SELECT max(done_at) FROM finedge_plan WHERE state = 'ok'")   # shows it plainly if the capture goes quiet (prism first)
     reasons = await conn.fetch("SELECT left(reason, 120) AS reason, count(*) AS n FROM finedge_plan WHERE state = 'failed' GROUP BY 1 ORDER BY 2 DESC LIMIT 8")
+    vrows = await conn.fetch("SELECT endpoint, state, count(*) AS n FROM finedge_plan WHERE lane = 0 GROUP BY 1, 2")
+    verification = {"planned": 0, "pending": 0, "ok": 0, "empty": 0, "failed": 0, "split": 0, "byEndpoint": {}}
+    for r in vrows:
+        verification["planned"] += r["n"]
+        verification[r["state"]] = verification.get(r["state"], 0) + r["n"]
+        e = verification["byEndpoint"].setdefault(r["endpoint"], {"planned": 0, "pending": 0})
+        e["planned"] += r["n"]
+        e["pending"] += r["n"] if r["state"] == "pending" else 0
     depth = await conn.fetch("SELECT endpoint, min(first_period) AS first, max(last_period) AS last FROM finedge_raw WHERE first_period IS NOT NULL GROUP BY 1 ORDER BY 1")
     planned_eta = totals["pending"] / calls_per_hour()   # at the planned pace; requests planned so far
     from .flows import get_meta
@@ -887,7 +921,7 @@ async def report(conn) -> Dict[str, Any]:
     return {"totals": totals, "tiers": {str(k): v for k, v in sorted(tiers.items())}, "byEndpoint": table,
             "answers": stored["answers"], "rawBytes": int(stored["raw_bytes"]), "storedBytes": int(stored["stored_bytes"]),
             "etaHours": round(secs / 3600, 1), "etaPlannedHours": round(planned_eta, 1), "observedPerHour": round(observed) if observed else None,
-            "rateRuns": len(runs), "failedReasons": [dict(r) for r in reasons],
+            "rateRuns": len(runs), "failedReasons": [dict(r) for r in reasons], "verification": verification,
             "lastAnswerAt": last_answer.isoformat(timespec="seconds") if last_answer else None,
             "depth": {r["endpoint"]: {"first": r["first"], "last": r["last"]} for r in depth}}
 
@@ -1164,6 +1198,10 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
                 async with store.pool.acquire() as conn:
                     await give_up_killed(conn)
                     stats["retired"] = await apply_plan_changes(conn, today)
+                    try:                                  # the verification set first (lane 0); a failure only leaves the tiers' own order
+                        stats["verification"] = await mark_verification(conn)
+                    except Exception as exc:              # nosec B110 - the order is a preference, never a reason to stop the capture
+                        log.warning("finedge capture: verification set not marked: %s", type(exc).__name__)
                 async with store.pool.acquire() as conn:
                     recheck = await start_recheck(conn, datetime.now(timezone.utc))
                 stop = await _work(store, client, today, stats, deadline, clock, sleep, interval, disk, inflight or MAX_INFLIGHT, now_ist, busy,

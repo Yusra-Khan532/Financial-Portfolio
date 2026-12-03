@@ -48,6 +48,7 @@ async def public_status(request: Request):
     return _out({"at": last.get("at"), "state": state, "calls": (last.get("run") or {}).get("calls"), "totals": totals, "tiers": rep.get("tiers"),
                  "storedBytes": rep.get("storedBytes"), "etaHours": rep.get("etaHours"), "etaPlannedHours": rep.get("etaPlannedHours"),
                  "observedPerHour": rep.get("observedPerHour"),
+                 "verification": {k: (rep.get("verification") or {}).get(k) for k in ("planned", "pending", "ok", "empty", "failed", "split")} if rep.get("verification") else None,
                  "lastRun": {"seconds": last.get("seconds"), **{k: (last.get("run") or {}).get(k) for k in ("calls", "throttled", "pauses", "throttledRun", "failed", "split", "yielded", "skipped")},
                              "notFinEdgeHost": bool((last.get("run") or {}).get("skippedHost"))},   # the host itself stays on the admin page
                  "failedReasons": rep.get("failedReasons"),
