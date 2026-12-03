@@ -61,7 +61,7 @@ describe("page titles (task #310)", () => {
 describe("H2 and H3 (task #310)", () => {
   // every rule whose selectors all end in an h2 or h3 element and that sets a size uses the role tokens (the print layout .pp keeps pt sizes)
   const END = /(?:^|[\s>+~(])(h2|h3)(?:[.#:[][^\s>+~]*)?\)?\s*$/;
-  const ROLE = /var\(--ui-fs-h2\)|var\(--ui-fs-h2-marketing\)|var\(--ui-fs-h3\)|var\(--fs-label\)/;
+  const ROLE = /var\(--ui-fs-h2\)|var\(--ui-fs-h2-marketing\)|var\(--ui-fs-h2-compact\)|var\(--ui-fs-h3\)|var\(--fs-label\)/;
   it("every heading rule sizes its h2 / h3 with the role tokens", () => {
     const bad: string[] = [];
     for (const f of walk(SRC, /\.css$/)) {
