@@ -148,7 +148,7 @@ SLA kinds: `hours` a success within N hours; `active` N hours counted only from 
 | indices, coverage, integrity, logos | light | 60-80 | 30 h (logos 60 h) | NIGHT, MORNING |
 | **macro-outlook** (`refresh-macro-outlook`) | light | 22 | 30 h | AFTER_CLOSE from 19:40, MORNING; also every 6 h and as soon as a probe sees changed macro, commodity or company tables; after macro, flows-nse and flows; database only, never calls a source; never switchable off (docs/MACRO-OUTLOOK.md); dataset `macro_outlook` in the status |
 | macro, flows | light | 19-21 | 30 h | AFTER_CLOSE from 19:10; flows twice; MORNING (`flows-nse` retired 28 Nov 2026, see 4c) |
-| global-cues (`refresh-global-cues --max-minutes 2`) | light | 21 | 30 h | MORNING; AFTER_CLOSE; limit 5 min, stops asking at 2; each request 15 s and a publisher that does not answer is not asked again that run; Trading Lab Global cues daily series from their publishers (US Treasury yields, New York Fed EFFR, Federal Reserve Board H.10 dollar index and EUR/JPY/CNY, EIA WTI and Brent), FRED only for a series whose publisher did not answer (docs/TRADING-LAB.md, "Global cues") |
+| global-cues (`refresh-global-cues --max-minutes 2`) | light | 21 | 30 h | MORNING; AFTER_CLOSE; limit 5 min, stops asking at 2; each request 15 s and a publisher that does not answer is not asked again that run; Trading Lab Global cues daily series from their publishers (Federal Reserve Board H.15 US 10-year and 2-year yields, the US Treasury's yearly file only when the Board does not give them; New York Fed EFFR, Federal Reserve Board H.10 dollar index and EUR/JPY/CNY, EIA WTI and Brent), FRED only for a series no publisher gave (docs/TRADING-LAB.md, "Global cues") |
 | macro: Brent step | light | | | Inside the macro job: Brent crude daily from the U.S. EIA (series RBRTE) when `EIA_API_KEY` is set in `/opt/finlit/.env.aws`; without it the dashboard tile says "Brent: source key not set" (nothing is invented). No free public 10-year G-sec feed is wired in yet: that tile shows a dash and its reason. |
 | instruments, mf, facts, industry, etf (funds) | light | 22-26 | 30 h (mf 26, etf 80) | MORNING / AFTER_CLOSE from 21:10 / NIGHT (facts: NIGHT too since #281, so it runs before score-mf); etf weekdays |
 | drain-queue, commodities | ondemand | - | - | always on (scheduler.sh) |
@@ -378,6 +378,15 @@ failure counted) and they start again. The difference is that none of this can n
 - The command takes `--max-minutes` like the other self-stopping jobs (registry: `refresh-quotes --max-minutes 7`), so `test_jobs_limits.py` checks the deadline stays at least 3 minutes inside the limit.
 - Each scheduled run prints a progress line every minute (the hang check reads the log) and a last line with each phase's time, e.g. `quotes: done in 412 s: 3120 updated, 5470 of 5470 companies reached; phases dhan 6.2 s, prices 371.0 s, follow-up 34.9 s`. If it nears the limit again, that line says which phase took the time.
 - Tests: `backend/tests/test_quotes_phase_limits.py` (a Dhan call that never answers, a company that hangs, the progress and phase lines, a manual run without a budget unchanged, the limits).
+
+## 3 Dec 2026: global-cues takes the US yields from the Federal Reserve Board's H.15
+
+- The run of 3 Dec 2026 13:00 UTC was `ok` in 15.9 s with 7 of 9 series; `us2y` and `us10y` failed ("U.S. Treasury (daily par yield
+  curve): answered HTTP 404; FRED: ..."): the Treasury's yield curve CSV and XML feed answer 404 and FRED still does not answer.
+- The two yields now come from the Board's H.15 package "Treasury Constant Maturities" through the same Data Download path as H.10 (one more
+  small request, about 6 in all). The Treasury's own yearly file (the one its TextView page now reads) is asked only when the Board did not
+  give them, then FRED. Stored keys unchanged (`glob.dgs10`, `glob.dgs2`). The Board's preformatted packages go on 31 Mar 2027 for H.15
+  too; from then the Treasury's file carries the yields. Details: docs/TRADING-LAB.md, "Global cues".
 
 ## 28 Nov 2026: global-cues reads each series from its publisher and ends inside its limit
 
