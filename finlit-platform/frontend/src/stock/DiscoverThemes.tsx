@@ -38,7 +38,6 @@ export function businessPassage(ps: DiscoverPassage[] | undefined): DiscoverPass
   return all.find((p) => p.t && !NOT_BUSINESS.test(p.t)) ?? null;
 }
 /** "Tech Mahindra’s", "Apollo Micro Systems’" */
-const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 export const possessive = (n: string) => (/s$/i.test(n) ? `${n}’` : `${n}’s`);
 /** Discover's theme page with this company found: /discover/themes/ai-and-genai?q=Tech+Mahindra */
 export const themeLink = (theme: string, company: string) => `${themePath(theme)}?q=${encodeURIComponent(company).replace(/%20/g, "+")}`;
@@ -121,8 +120,10 @@ export function BuildCard({ symbol, name }: { symbol: string; name: string }) {
   void q;
   return (
     <div className="card dth-card dtc" id="dth-card">
-      <div className="dtc-h"><span className="dth-ck"><Spark />From Discover</span><h3>What it is building</h3>{st && <span title={STAGE[st]?.[0] ? cap(STAGE[st][0]) : undefined}><Stage st={st} /></span>}</div>
-      <p className="dtc-lede"><b>{theme}</b> is the theme {possessive(co)} newest investor presentation talks about most{doc?.date ? <span className="dtc-src"> ({fmtDate(doc.date)}{doc.pages ? `, ${doc.pages} pages` : ""})</span> : null}.
+      {/* task #502 (dev-44 R14, "show each fact once and link the rest"): the header's Discover line names the main theme and its stage and links here;
+          this card no longer repeats them, and says what the presentation adds (its date, its words, what to check) */}
+      <div className="dtc-h"><span className="dth-ck"><Spark />From Discover</span><h3>What it is building</h3></div>
+      <p className="dtc-lede">{possessive(co)} newest investor presentation{doc?.date ? <span className="dtc-src"> ({fmtDate(doc.date)}{doc.pages ? `, ${doc.pages} pages` : ""})</span> : null} talks most about the main theme in the header line above<span className="sr-only">: {theme}{st && STAGE[st]?.[0] ? `, ${STAGE[st][0].replace(/^its own sentences describe it as /, "")}` : ""}</span>.
         {shown.length > 0 && <span className="dtc-words"> Its words: {shown.map((w) => <i key={w}>{w}</i>)}{rest.length > 0 && <i className="dth-more" title={rest.join(", ")}>+{rest.length} more</i>}</span>}</p>
       {/* developer file 47 (founder, 27 Nov 2026: "remove the four boxes from Discover, we are already showing them on the report"): the theme's four
          figures (companies, 3-month and 1-year medians, long-term uptrend) are no longer drawn here; the header row's tooltip still counts the companies */}

@@ -31,6 +31,7 @@ export function NewsSection({ e, name, symbol }: { e?: Events; name: string; sym
   const fs = useMemo(() => sortFilings(e?.announcements ?? []), [e]);
   const co = shortName(name);
   const nRoutine = fs.filter((f) => f.routine).length;
+  const latest = fs.filter((f) => !f.routine).slice(0, 3);
   return (
     <section className="block nf-block nf-moved">
       <SectionHead id="news" no="News & filings" icon="notes" tier="basic" sub="Now on the News sentiments page, under Analyse a company." />
@@ -42,6 +43,17 @@ export function NewsSection({ e, name, symbol }: { e?: Events; name: string; sym
               The list with its filters, the investor presentations and the Sentiment analysis are on one page.</p></div>
         </div>
         <Link className={buttonClass("primary", "md", "nf-go-btn")} to={timelineHref(symbol)}>Open filings, news &amp; sentiment<span aria-hidden="true"> →</span></Link>
+        {/* task #502 (dev-44 R20, "two stubs that point elsewhere"): the three latest filings are shown here, from the feed this section already reads
+            (no extra request), each with its date, its group and a link to the filing on NSE; the full list stays on the Company timeline */}
+        {latest.length > 0 && (
+          <ol className="nf-latest3" aria-label={`The ${latest.length} latest filings of ${co}`}>
+            {latest.map((f) => { const href = safe(f.link); return (
+              <li key={f.date + (f.time || "") + f.description.slice(0, 40)}>
+                <time dateTime={f.date}>{dayMon(f.date)}</time><span className="nf-l3-g">{GROUP[f.group]?.short ?? GROUP[f.group]?.label}</span>
+                <span className="nf-l3-t">{href ? <a href={href} target="_blank" rel="noopener noreferrer" title={`${f.title} (the filing on NSE)`}>{f.title}<span aria-hidden="true"> ↗</span></a> : <span title={f.title}>{f.title}</span>}</span>
+              </li>); })}
+          </ol>)}
+        {latest.length > 0 && <p className="faint nf-l3-src">Source: the company's filings with NSE, newest first; routine filings are left out here.</p>}
       </div>
     </section>
   );

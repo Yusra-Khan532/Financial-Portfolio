@@ -12,22 +12,22 @@ export function fxSourceWords(src?: string | null): string {
 const HOW = (fx: string, basis: string) => `<details class="fold" style="border-top:0;margin-top:0;padding-top:0"><summary style="font:var(--ui-fw-semibold) var(--fs-16)/1.35 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink)">How the model works, and what it leaves out</summary>
 <div class="how" style="margin-top:12px">
 <h3>What it does</h3>
-<p>Stress Lab starts from the company's last four reported quarters. It applies one shock, held for 12 months, and works through what it does to volumes, costs, prices, interest and tax, then to earnings per share, interest cover and an earnings-based value.</p>
+<p>From the last four reported quarters, one shock held for 12 months flows through volumes, costs, prices, interest and tax to EPS, interest cover and an earnings-based value.</p>
 <ul>
-<li><b>Volumes</b> move with demand, scaled by how strongly this company's volumes have followed the economy.</li>
-<li><b>Input costs</b> move with crude in rupees, the rupee for imported materials, metals and farm prices, and wholesale inflation for materials bought in India. Wages and services follow consumer inflation.</li>
-<li><b>Prices</b> recover part of any cost rise within the year. The share is estimated from the company's own past shock years and pulled towards its industry when there are few of them. Export sales earn more when the rupee is weaker.</li>
-<li><b>Interest</b> on floating-rate debt and income on cash move with rates. Tax is at the rate the company paid over the four quarters.</li>
-<li class="vmove"><b>Value</b> discounts earnings at a cost of equity that rises with long-term rates and investor caution. It is a rough guide to how the shock reaches value, not a price estimate.</li>
+<li><b>Volumes</b> follow demand, as strongly as this company's have in the past.</li>
+<li><b>Input costs</b> follow crude, the rupee, metals, farm prices and wholesale inflation; wages and services follow consumer inflation.</li>
+<li><b>Prices</b> recover part of a cost rise within the year, as the company and its industry did before. Exports earn more when the rupee is weaker.</li>
+<li><b>Interest</b> on floating-rate debt and income on cash move with rates. Tax stays at the rate paid.</li>
+<li class="vmove"><b>Value</b> discounts earnings at a cost of equity that rises with rates and investor caution; a rough guide, not a price estimate.</li>
 </ul>
 <h3>Today</h3>
-<p>The company earned its last four quarters under that year's conditions. So the Today shock is the gap between conditions now and their average over the same 12 months, held for a year. "Crude eases" swaps today's crude price for the U.S. EIA outlook.</p>
+<p>Conditions now against their average over the same four quarters, held for a year. "Crude eases" uses the U.S. EIA crude outlook.</p>
 <h3>What it leaves out</h3>
 <ul>
-<li>Competitors' reactions, changes in product mix, hedging, and second-round effects on the whole economy. Demand is an input, not an outcome of the other shocks.</li>
-<li>Timing: costs reach the income statement with a delay, and prices follow later, so a hit tends to show over several quarters.</li>
-<li>The company settings are estimates; each one shows where it came from, and you can try your own.</li>
-<li>Not covered yet: banks, NBFCs and insurers, and companies with fewer than three years of results. Loss-making companies get a score from EBITDA only.</li>
+<li>Competitors, product mix, hedging and knock-on effects on the economy.</li>
+<li>Timing: a hit tends to show over several quarters.</li>
+<li>The company settings are estimates, each with its source.</li>
+<li>Not covered yet: banks, NBFCs, insurers and companies with under three years of results. Loss-makers are scored on EBITDA only.</li>
 </ul>
 <h3>Sources</h3>
 <p>Company figures: reported quarterly and annual results, ${esc(basis)}. Brent crude: U.S. Energy Information Administration. Inflation and GDP: MoSPI and the Office of the Economic Adviser. Repo rate: RBI. Rupee: ${esc(fx)}. Share prices in past shocks: NSE.</p>
@@ -40,7 +40,7 @@ export function skeleton(plan: "silver" | "gold", disclaimer: string, model: str
   const compare = gold ? `<button type="button" data-view="compare" aria-pressed="false">Compare two</button>`
     : `<button type="button" data-locked="compare" aria-disabled="true" aria-describedby="upnote" style="color:var(--muted)">Compare two<span class="gtag">GOLD</span></button>`;
   return `<div class="sl-root"><main class="wrap" id="main">
-<section class="ptop" data-v="both"><p class="lead" style="margin:0">See how a shock to crude, the rupee, inflation, interest rates or demand would move a company's earnings over the next 12 months, under assumptions you can see${gold ? " and change" : ""}.</p>
+<section class="ptop" data-v="both">${/* task #482: no lead line; the page head already says what the page does */ ""}
 <div class="r" data-find="company"><span class="seg" role="group" aria-label="View"><button type="button" data-view="single" aria-pressed="true">One company</button>${compare}</span>
 <label class="find"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg><input type="search" placeholder="Search another company" aria-label="Find a company"></label></div></section>
 <div id="guide"></div><nav class="secbar" id="secbar" aria-label="Steps on this page"></nav>

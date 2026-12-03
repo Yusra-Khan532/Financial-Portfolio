@@ -22,6 +22,7 @@ import { LoadingNotice, SortPills, SummaryCards } from "../mf/Summary";
 import { summarise } from "../lib/mfSummary";
 import { Fig, Foot, GTerm, planLabel } from "../mf/Bits";
 import { FactsCard } from "../mf/Facts";
+import { AumWatchPanel } from "../mf/AumWatch";
 import { FundGlance, FundSectionNav } from "../mf/FundGlance";
 import { ReturnsBlock } from "../mf/Returns";
 import { PageHeader, type PageHeaderProps } from "../components/PageHeader";
@@ -64,7 +65,7 @@ const GOLD_LEAD = (
   </>
 );
 const HEAD = (title: string, lead: string, stats?: PageHeaderProps["stats"], gold = false) => (
-  <PageHeader wrap plan="free" title={title} description={lead} stats={stats} art="funds" links={[{ to: "/fund-score-screener", primary: true }, "/funds/compare", "/etfs", "/xirr-calculator"]}
+  <PageHeader wrap plan="free" title={title} description={lead} stats={stats} art="funds" links={[{ to: "/fund-score-screener", primary: true }, "/funds/compare", "/etfs"]}
     lead={gold ? GOLD_LEAD : undefined}
     actions={gold ? undefined : <Link className="btn" to="/mf-portfolio?tab=import">Import my funds <span aria-hidden="true">→</span></Link>} />
 );
@@ -457,6 +458,7 @@ export function FundDetailPage() {
         </div>
       </header>
       <FundGlance d={d} facts={facts.data} factsLoading={facts.isLoading} />
+      <AumWatchPanel code={d.code} />   {/* task #497: an unusual AUM move is shown directly on the report */}
       <FundSectionNav present={["fd-returns", "fd-score", "fd-chart", "fd-facts", "fd-risk", "fd-holdings", "fd-plans", "fd-about"]} />
 
       {!d.active && <p className="mf-note warn" role="note"><Icon name="alert" /><span>This scheme has stopped publishing NAVs{d.navDate ? `; its last NAV is dated ${dateIN(d.navDate)}` : ""}. Matured, merged and closed schemes stay in AMFI's file.</span></p>}

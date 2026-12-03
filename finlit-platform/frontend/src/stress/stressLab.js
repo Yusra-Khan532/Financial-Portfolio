@@ -373,8 +373,9 @@ export function mountStressLab(root, E, D, opts) {
     }).join('');
     var lessLine = nxt ? ' ' + cap(nxt.d.name) + ' matters less: ' + nxt.d.f(nxt.vals[0]) + ' gives ' + pct(nxt.res[0]) + ', ' + nxt.d.f(nxt.vals[nxt.vals.length - 1]) + ' gives ' + pct(nxt.res[nxt.res.length - 1]) + '.' : '';
     var altLabel = top.res.map(function (v, i) { var p = {}; p[d.k] = top.vals[i]; return E.run(E.withExposure(co, p), sc).label; });
-    return '<div class="sure"><div class="t"><b>How sure is this?</b>' + ib('The company settings are estimates. This shows the one that moves this result most, at a lower and a higher value, so the result reads as a range rather than one exact number.', 'lt', 'About how sure') +
-      ' The setting that moves it most is ' + d.name + ': at ' + d.f(top.vals[0]) + ' EPS moves ' + pct(top.res[0]) + ' (' + altLabel[0] + '), at ' + d.f(top.vals[top.vals.length - 1]) + ' it moves ' + pct(top.res[top.res.length - 1]) + ' (' + altLabel[altLabel.length - 1] + ').' + lessLine +
+    // task #482: one line on the page (the setting and its range); the labels and the next setting move into the (i)
+    return '<div class="sure"><div class="t"><b>How sure is this?</b>' + ib('The company settings are estimates. This shows the one that moves this result most, at a lower and a higher value, so the result reads as a range rather than one exact number. At ' + d.f(top.vals[0]) + ' it reads <b>' + altLabel[0] + '</b>; at ' + d.f(top.vals[top.vals.length - 1]) + ', <b>' + altLabel[altLabel.length - 1] + '</b>.' + lessLine, 'lt', 'About how sure') +
+      ' ' + cap(d.name) + ' moves it most: ' + d.f(top.vals[0]) + ' gives ' + pct(top.res[0]) + ', ' + d.f(top.vals[top.vals.length - 1]) + ' gives ' + pct(top.res[top.res.length - 1]) + '.' +
       (GOLD ? '<div style="margin-top:8px"><span class="seg sm" role="group" aria-label="Try another value">' + btns + '</span></div>' : '<p class="note" style="margin-top:8px">' + LOCKI + ' Trying other values comes with Gold.</p>') + '</div>' +
       '<div class="rangebar" aria-hidden="true"><span class="track"></span><span class="band" style="left:' + X(lo) + ';width:calc(' + X(hi) + ' - ' + X(lo) + ')"></span>' + lines +
       '<span class="mk" style="left:' + X(now) + '" title="This result: ' + pct(now) + '"></span><span class="bl" style="left:' + X(lo) + '">' + pct(lo) + '</span><span class="bl" style="left:' + X(hi) + '">' + pct(hi) + '</span></div></div>';
@@ -400,7 +401,7 @@ export function mountStressLab(root, E, D, opts) {
         if (Math.abs(e - L) <= 2) {
           var alt = sureRows(co, sc)[0], other = null;
           if (alt) alt.vals.forEach(function (v, i) { var p = {}; p[alt.d.k] = v; var l2 = E.run(E.withExposure(co, p), sc).label; if (!other && l2 !== r.label) other = [alt.d, v, l2]; });
-          out.push({ k: 'watch', p: 2, t: 'Close to the ' + (L < 0 ? M : '+') + Math.abs(L) + '% line', d: 'EPS moves ' + pct(e) + ', so a small change in the assumptions changes the label.' + (other ? ' With ' + other[0].name + ' at ' + other[0].f(other[1]) + ' it reads <b>' + other[2] + '</b>.' : '') });
+          out.push({ k: 'watch', p: 2, t: 'Close to the ' + (L < 0 ? M : '+') + Math.abs(L) + '% line', d: 'EPS ' + pct(e) + ', so small changes can flip the label.' + (other ? ' With ' + other[0].name + ' at ' + other[0].f(other[1]) + ' it reads <b>' + other[2] + '</b>.' : '') });
         }
       });
     }
@@ -408,7 +409,7 @@ export function mountStressLab(root, E, D, opts) {
       var top = negs[0], tot = negs.reduce(function (a, d) { return a + d.eps_pct; }, 0);
       var tShare = top.eps_pct / tot, back = poss[0];
       out.push({ k: 'ins', p: 3, t: cap(PHR[top.key]) + verb(top.key, ' is', ' are') + (tShare > 0.5 ? ' the main drag' : ' the biggest drag'),
-                 d: cap(PHR[top.key]) + verb(top.key, ' takes ', ' take ') + Math.abs(top.eps_pct).toFixed(1) + ' points off EPS, out of a total change of ' + sgn(e) + (back && back.eps_pct > 1 ? '; ' + PHR[back.key] + verb(back.key, ' adds', ' add') + ' back ' + back.eps_pct.toFixed(1) + '.' : negs[1] ? '; next ' + verb(negs[1].key, 'is ', 'are ') + PHR[negs[1].key] + ' at ' + Math.abs(negs[1].eps_pct).toFixed(1) + '.' : '.') });
+                 d: cap(PHR[top.key]) + verb(top.key, ' takes ', ' take ') + Math.abs(top.eps_pct).toFixed(1) + ' points off EPS (total ' + sgn(e) + ')' + (back && back.eps_pct > 1 ? '; ' + PHR[back.key] + verb(back.key, ' adds', ' add') + ' back ' + back.eps_pct.toFixed(1) + '.' : negs[1] ? '; next ' + verb(negs[1].key, 'is ', 'are ') + PHR[negs[1].key] + ' at ' + Math.abs(negs[1].eps_pct).toFixed(1) + '.' : '.') });
     }
     if (w.cost_increase_total_rs_cr > 1) {
       // task #196 (bug 3): the pass-through setting applies only to sales priced in India; export and crude-linked sales follow world prices (engine.js
@@ -421,7 +422,7 @@ export function mountStressLab(root, E, D, opts) {
     else if (w.cost_increase_total_rs_cr < -1) out.push({ k: 'good', p: 4, t: 'Costs fall by ' + cr(-w.cost_increase_total_rs_cr), d: 'About ' + share(w.share_recovered) + ' of the saving is passed on to customers as lower prices; the rest stays in profit.' });
     var netCash = co.cash - co.debt;
     if (!hasDebt || (cov !== null && cov >= 8)) out.push({ k: 'good', p: 5, t: 'Debt is not a pressure point', d: !hasDebt ? (co.debt > 0 ? 'It reports no interest cost on its debt of ' + cr(co.debt) + (netCash > 0 ? ', and cash and investments exceed that debt by ' + cr(netCash) : '') + '.' : 'It has no borrowings, so there is no interest to cover' + (co.cash > 0 ? ', and its cash and investments come to ' + cr(co.cash) : '') + '.')
-      : (netCash > 0 ? 'Cash and investments exceed debt by ' + cr(netCash) + ', and o' : 'O') + 'perating profit covers interest ' + xx(cov) + ' after the shock.' });
+      : (netCash > 0 ? 'Net cash ' + cr(netCash) + ', and i' : 'I') + 'nterest covered ' + xx(cov) + ' after the shock.' });
     else if (hasDebt && cov !== null && cov >= 1.5 && cov < 3) out.push({ k: 'watch', p: 2, t: 'Interest cover gets thin: ' + xx(cov), d: 'Operating profit would cover interest ' + xx(cov) + ', from ' + xx(r.base.interest_cover) + '. Under 1.5× it would read <b>Debt cover at risk</b>.' });
     if (poss.length) out.push({ k: 'good', p: 6, t: cap(PHR[poss[0].key]) + verb(poss[0].key, ' helps', ' help'), d: sgn(poss[0].eps_pct) + ' points of EPS' + (poss[0].key === 'interest' && netCash > 0 ? ': with more cash than debt, higher rates add more to interest earned than to interest paid.' : poss[0].key === 'demand' ? ' from higher volumes.' : '.') });
     var o = r.value_other_persistence;
@@ -439,28 +440,28 @@ export function mountStressLab(root, E, D, opts) {
     if (Math.abs(cp.revenue) >= 0.05 || Math.abs(cp.ebitda || 0) >= 0.05) {
       var why = w.volume_change_pct <= -0.5 ? 'volumes fall ' + Math.abs(w.volume_change_pct).toFixed(1) + '%' : w.volume_change_pct >= 0.5 ? 'volumes rise ' + w.volume_change_pct.toFixed(1) + '%' : '';
       var pr = w.recovered_through_prices_rs_cr > 1 ? short(co) + ' raises prices to recover part of higher costs' : w.recovered_through_prices_rs_cr < -1 ? 'it passes part of lower costs on as lower prices' : '';
-      P.push('<b>What changes.</b> Revenue moves ' + pct(cp.revenue) + (why || pr ? ' as ' + [why, pr].filter(Boolean).join(' and ') : '') + '. EBITDA ' + (cp.ebitda !== null ? 'moves ' + pct(cp.ebitda) : 'goes from ' + cr(b.ebitda) + ' to ' + cr(s.ebitda)) + ', so the margin goes from ' + pc(b.ebitda_margin_pct) + ' to ' + pc(s.ebitda_margin_pct) + ' (' + pt(cp.margin_pts) + '). After depreciation, interest and tax, earnings per share ' + (cp.eps !== null ? 'move ' + pct(cp.eps) : 'go from ' + rs(b.eps) + ' to ' + rs(s.eps) + ' (no percentage: the base period was a loss)') + '.');
-    } else P.push('<b>What changes.</b> Revenue and operating profit do not move under this shock; only interest and the value step do.');
+      // task #482: the reason in a few words; the figures themselves are in the tiles and the table beside
+      P.push('<b>What changes.</b> Revenue ' + pct(cp.revenue) + (why || pr ? ' as ' + [why, pr].filter(Boolean).join(' and ') : '') + '; the margin ' + pc(b.ebitda_margin_pct) + ' → ' + pc(s.ebitda_margin_pct) + '; EPS ' + (cp.eps !== null ? pct(cp.eps) : rs(b.eps) + ' → ' + rs(s.eps) + ' (no percentage: the base period was a loss)') + '.');
+    } else P.push('<b>What changes.</b> Revenue and operating profit do not move; only interest and the value do.');
     if (Math.abs(costs) > 1) {
       var parts = ['crude', 'inflation', 'rupee', 'commodities'].map(function (k) { return [k, w.cost_increase_rs_cr[k]]; }).filter(function (x) { return Math.abs(x[1]) >= 1; }).sort(function (a, b) { return Math.abs(b[1]) - Math.abs(a[1]); });
       var nm = { crude: 'crude', inflation: 'wages and general inflation', rupee: 'the rupee', commodities: 'metals and farm prices' };
-      P.push('<b>Where the cost comes from.</b> Input costs ' + (costs > 0 ? 'rise ' : 'fall ') + cr(Math.abs(costs)) + ': ' + parts.map(function (x) { return nm[x[0]] + ' ' + cr(x[1]); }).join(', ') + '. About ' + share(w.share_recovered) + ' of it is recovered through prices within the year' + (co.exposure.export_rev > 0 ? ' (export sales, ' + share(co.exposure.export_rev) + ' of revenue, are priced abroad)' : '') + '.');
+      P.push('<b>Where the cost comes from.</b> Input costs ' + (costs > 0 ? 'rise ' : 'fall ') + cr(Math.abs(costs)) + ' (' + parts.map(function (x) { return nm[x[0]] + ' ' + cr(x[1]); }).join(', ') + '); about ' + share(w.share_recovered) + ' comes back through prices within the year.');
     }
     var dl = [];
     if (co.debt > 0 && co.interest > 0) dl.push('operating profit covers interest ' + xx(s.interest_cover) + ', from ' + xx(b.interest_cover));
     if (co.cash > co.debt) dl.push('cash and investments of ' + cr(co.cash) + ' exceed debt of ' + cr(co.debt));
-    if (SHOWV && r.value) dl.push('the value move under these assumptions is ' + pct(r.value.move_pct) + (r.value_other_persistence ? ' (' + pct(r.value_other_persistence.move_pct) + ' ' + (S.persistence === 'one_year' ? 'if the shock lasts' : 'if it lasts only a year') + ')' : ''));
-    if (dl.length) P.push('<b>' + (SHOWV ? 'Debt and value' : 'Debt') + '.</b> ' + cap(dl.join('; ')) + '.');
+    if (dl.length) P.push('<b>Debt.</b> ' + cap(dl.join('; ')) + '.');   // task #482: the value move is in its own tile above
     var lq = D.backtest.latest_quarter;
     var care = '';
     if (co === A || co.symbol === A.symbol) {
-      var inv = A.inventory_days_fy26 ? ' (' + short(A) + ' held about ' + A.inventory_days_fy26 + ' days of inventory in its latest year)' : '';
+      var inv = A.inventory_days_fy26 ? ' (about ' + A.inventory_days_fy26 + ' days of inventory)' : '';
       var lqs = '';
       if (lq && lq.predicted != null && lq.reported != null && lq.margin_before != null) {
         var dp = lq.predicted - lq.margin_before, dr = lq.reported - lq.margin_before, right = (dp >= 0) === (dr >= 0);
-        lqs = ' In the latest quarter the model put the margin at ' + pc(lq.predicted) + ' and ' + short(A) + ' reported ' + pc(lq.reported) + ' (from ' + pc(lq.margin_before) + '): ' + (right ? 'the right direction' + (Math.abs(dp) > Math.abs(dr) ? ', with the move over-stated' : Math.abs(dp) < Math.abs(dr) ? ', with the move under-stated' : '') : 'the wrong direction') + '.';
+        lqs = ' Latest quarter: margin ' + pc(lq.predicted) + ' by the model, ' + pc(lq.reported) + ' reported (from ' + pc(lq.margin_before) + '), ' + (right ? 'the right direction' + (Math.abs(dp) > Math.abs(dr) ? ', over-stated' : Math.abs(dp) < Math.abs(dr) ? ', under-stated' : '') : 'the wrong direction') + '.';
       }
-      care = '<div class="care"><b>Read with care.</b> Costs reach the income statement with a delay set by how much stock a company holds' + inv + ', and prices follow later still, so a hit like this tends to show over several quarters.' + lqs + '</div>';
+      care = '<div class="care"><b>Read with care.</b> Costs and prices reach results over several quarters' + inv + '.' + lqs + '</div>';
       // a large move that rests on industry-wide settings only (no row of its own from the company's reports): say so, in words, next to the result
       var fsrc = A.field_source || {}, ownRow = Object.keys(fsrc).some(function (k) { return /^This company/.test(String(fsrc[k])); });
       if (r.change_pct.eps !== null && Math.abs(r.change_pct.eps) >= 40 && !ownRow) {
@@ -562,7 +563,7 @@ export function mountStressLab(root, E, D, opts) {
     var netCash = co.cash > co.debt;
     $('sens').innerHTML = '<h2>What moves ' + short(co) + ' most' + ib('Each driver moved by one step on its own, with every other shock at zero, from the last four quarters. Shows which shocks this business is most sensitive to.', 'lt', 'About this chart') + '</h2><p class="sub">EPS change for one step in each driver, alone</p>' +
       barsHtml(items, 'pct') +
-      (top.key !== 'crude' && crude && top.eps_pct < 0 && fin(crude.eps_pct) ? '<p class="note"><b>' + top.name + '</b> cuts EPS ' + Math.abs(top.eps_pct).toFixed(1) + '%, more than crude oil 10% higher (' + pct(crude.eps_pct) + ').</p>' : '') +
+      // task #482: no sentence repeating the two longest bars
       '<h3 style="margin-top:18px">Breaking points' + ib('The size of one shock, on its own, that would halve earnings per share or take interest cover below 1.5×.', 'lt', 'About breaking points') + '</h3>' +
       '<div class="bps">' +
       tile(bp.crude_pct !== null && bp.crude_pct < 0 ? 'Crude fall that halves EPS' : 'Crude rise that halves EPS', bp.crude_pct === null ? 'None found' : pct(bp.crude_pct, 0), bp.crude_pct === null ? 'within the range tested' : fin(baseBrent) ? 'Brent at about US$' + Math.round(baseBrent * (1 + bp.crude_pct / 100)) + ', from US$' + baseBrent.toFixed(2) : 'against the base-window Brent price') +
@@ -596,7 +597,7 @@ export function mountStressLab(root, E, D, opts) {
       return '<tr class="lockrow"><td class="l">' + esc(LOCKED[id]) + '</td><td colspan="' + (SHOWV ? 6 : 5) + '">' + gtag() + ' <small>Included with Gold</small></td></tr>';
     }).join('');
     var worst = ids.map(function (id) { var sc = id === 'custom' ? S.custom : scenOf(id); return [id, E.run(co, sc).change_pct.eps]; }).filter(function (x) { return x[1] !== null; }).sort(function (a, b) { return a[1] - b[1]; })[0];
-    $('every').innerHTML = '<h2>Every scenario at a glance' + ib('The same company under each scenario, with today’s settings. Pick a row to see it in full.', 'lt', 'About this table') + '</h2><p class="sub">Pick a row to open it.' + (worst ? ' The hardest for ' + esc(short(co)) + ' is ' + (worst[0] === 'custom' ? 'your custom shock' : '‘' + esc(SC[worst[0]].name) + '’') + ' (EPS ' + pct(worst[1]) + ').' : '') + '</p>' +
+    $('every').innerHTML = '<h2>Every scenario at a glance' + ib('The same company under each scenario, with today’s settings. Pick a row to see it in full.', 'lt', 'About this table') + '</h2>' + (worst ? '<p class="sub">Hardest: ' + (worst[0] === 'custom' ? 'your custom shock' : '‘' + esc(SC[worst[0]].name) + '’') + ' (EPS ' + pct(worst[1]) + ').</p>' : '') +
       '<div class="tw"><table class="t evt"><colgroup><col class="c-n"><col><col><col>' + (SHOWV ? '<col>' : '') + '<col class="c-s"><col class="c-l"></colgroup><thead><tr><th>Scenario</th><th class="r">EPS change</th><th class="r">EBITDA margin after</th><th class="r">Interest cover after</th>' + (SHOWV ? '<th class="r">Value move</th>' : '') + '<th class="r">Score</th><th>Label</th></tr></thead><tbody>' + body + '</tbody></table></div>';
   }
   function renderHist(cos) {
@@ -669,7 +670,7 @@ export function mountStressLab(root, E, D, opts) {
   var EDITABLE = { pass_through: [0, 100, 1], crude_rm: [0, 95, 1], import_rm: [0, 95, 1], export_rev: [0, 100, 1], demand_beta: [0.2, 2.5, 0.05], floating_debt: [0, 100, 5] };
   function srcText(co, k) {
     var c = co.calibration && co.calibration[k];
-    if (c && c.from_history) return 'Estimated from its own history' + (k === 'pass_through' ? ' of cost shocks' : '') + ' and ' + (co.sector ? 'the ' + co.sector + ' industry' : 'its industry');
+    if (c && c.from_history) return 'Its own history and ' + (co.sector ? 'the ' + co.sector + ' industry' : 'its industry');
     return String((co.field_source || {})[k] || 'Default for all companies').replace('FinLit default for all companies', 'Default for all companies');
   }
   function renderAsm() {
@@ -677,8 +678,8 @@ export function mountStressLab(root, E, D, opts) {
     var line = function (l, v, s) { return '<tr><td class="l">' + l + '</td><td class="r">' + v + '</td><td><small>' + (s || '') + '</small></td></tr>'; };
     var t1 = line('Revenue', cr(co.revenue)) + line('Raw materials', cr(co.rm), pc(co.rm / co.revenue * 100) + ' of revenue') + line('Employee costs', cr(co.emp), pc(co.emp / co.revenue * 100)) + line('Other expenses', cr(co.opex), pc(co.opex / co.revenue * 100)) +
       line('EBITDA', cr(eb), pc(eb / co.revenue * 100) + ' margin') + line('Other income', cr(co.other_income)) + line('Depreciation', cr(co.dep)) + line('Interest', cr(co.interest)) +
-      line('Tax rate', pc(co.tax_rate * 100), 'tax paid over the four quarters') + line('Shares', fin(co.shares) ? co.shares.toFixed(2) + ' Cr' : '–', fin(co.shares) ? '' : 'not on file') + line('Debt', cr(co.debt), 'latest balance sheet') + line('Cash and investments', cr(co.cash), 'latest balance sheet') +
-      line('EPS, model', rs(E.eps(co)), 'what the model starts from') + line('EPS, reported', rs(co.reported_eps), fin(co.reported_eps) ? 'the model leaves out exceptional items and minority interests' : 'not on file for these quarters');
+      line('Tax rate', pc(co.tax_rate * 100), 'four quarters') + line('Shares', fin(co.shares) ? co.shares.toFixed(2) + ' Cr' : '–', fin(co.shares) ? '' : 'not on file') + line('Debt', cr(co.debt), 'latest balance sheet') + line('Cash and investments', cr(co.cash), 'latest balance sheet') +
+      line('EPS, model', rs(E.eps(co)), '') + line('EPS, reported', rs(co.reported_eps), fin(co.reported_eps) ? 'without exceptional items, minority interests' : 'not on file');
     var keys = ['pass_through', 'crude_rm', 'crude_beta', 'import_rm', 'metal_rm', 'agri_rm', 'energy_opex', 'energy_beta', 'var_opex', 'export_rev', 'crude_rev', 'demand_beta', 'floating_debt'];
     var t2 = keys.map(function (k) {
       var F = FIELD[k], v0 = co.exposure[k], v = S.edits[k] !== undefined ? S.edits[k] : v0, ed = EDITABLE[k];
@@ -689,10 +690,10 @@ export function mountStressLab(root, E, D, opts) {
     $('asm').innerHTML = '<h2>The assumptions behind it' + ib('Every number the model uses for ' + short(co) + ', and where it came from. You can try your own value for the six settings with a box; everything on the page updates.', 'lt', 'About the assumptions') + '</h2><p class="sub">' + esc(co.name) + ', ' + basis().toLowerCase() + ', four quarters ' + winWords(D.base_window) + '. Data to ' + dt(D.as_of) + '.</p>' +
       '<div class="asmgrid" style="margin-top:4px"><div><h3 style="margin-top:12px">The base: the last four quarters</h3><div class="tw"><table class="t"><tbody>' + t1 + '</tbody></table></div></div>' +
       '<div><h3 style="margin-top:12px">How the business is exposed</h3><div class="tw"><table class="t"><thead><tr><th>Setting</th><th class="r">Estimate</th><th>Where it comes from</th>' + (GOLD ? '<th class="r">Your value</th>' : '') + '</tr></thead><tbody>' + t2 + '</tbody></table></div>' +
-      (SHOWV ? '<p class="note">The value move also uses the company’s sensitivity to the market (the market average until a measured one is available) and its long-run growth.</p>' : '') + (GOLD ? '' : '<p class="note">' + LOCKI + ' With Gold you can try your own value for six of these settings.</p>') + '</div></div>' +
+      (SHOWV ? '<p class="note">The value move also uses market sensitivity and long-run growth.</p>' : '') + (GOLD ? '' : '<p class="note">' + LOCKI + ' With Gold you can try your own value for six of these settings.</p>') + '</div></div>' +
       '<p class="note">' + (co.calibration && co.calibration.pass_through && co.calibration.pass_through.from_history
-        ? 'The pass-through is estimated from the years when ' + esc(poss(co)) + ' input costs moved most, and pulled towards ' + (co.sector ? 'the ' + esc(co.sector) + ' industry’s' : 'its industry’s') + ' value because there are only a few such years.'
-        : esc(poss(co)) + ' own results have too few years with a large move in input costs to estimate its pass-through, so the value shown comes from the source in the table.') + '</p>';
+        ? 'Pass-through: from ' + esc(poss(co)) + ' biggest cost years, pulled towards ' + (co.sector ? 'the ' + esc(co.sector) + ' industry' : 'its industry') + ' (few such years).'
+        : 'Pass-through: too few big cost years in ' + esc(poss(co)) + ' own results, so it comes from the source in the table.') + '</p>';
   }
 
   /* ------------------------------------------------------------------ compare view */
@@ -838,21 +839,21 @@ export function mountStressLab(root, E, D, opts) {
     var g = $('guide'); if (!g) return;
     var open = guideOpen(), L = E.LABELS || {}, order = ['Gains under this shock', 'Holds up well', 'Takes a clear hit', 'Hit hard', 'Debt cover at risk', 'Not comparable'];
     g.innerHTML = '<section class="guide' + (open ? ' open' : '') + '" aria-labelledby="gd-t">' +
-      '<button type="button" class="gd-h" data-guide="1" aria-expanded="' + open + '" aria-controls="gd-b"><span class="gd-q" aria-hidden="true">?</span><span class="gd-tt"><b id="gd-t">How to read and use this page</b><small>Four steps, what the result means, and what the model leaves out · 2 min read</small></span>' +
+      '<button type="button" class="gd-h" data-guide="1" aria-expanded="' + open + '" aria-controls="gd-b"><span class="gd-q" aria-hidden="true">?</span><span class="gd-tt"><b id="gd-t">How to read and use this page</b><small>2 min read</small></span>' +
       '<span class="gd-ch" aria-hidden="true">' + svg(open ? '<path d="M5 12.5l5-5 5 5"/>' : '<path d="M5 7.5l5 5 5-5"/>', 14) + '</span></button>' +
       '<div class="gd-b" id="gd-b"' + (open ? '' : ' hidden') + '>' +
-      '<p class="gd-intro">Stress Lab asks one question: if crude, the rupee, inflation, interest rates or demand moved, what would happen to this company’s earnings over the next 12 months? It starts from the last four reported quarters and shows every assumption, so you can see why the answer is what it is.</p>' +
+      '<p class="gd-intro">If crude, the rupee, inflation, rates or demand moved, what would happen to this company’s earnings over the next 12 months? Stress Lab starts from the last four quarters and shows every assumption.</p>' +
       '<div class="gd-two"><div><h3 class="gd-k">Use it in four steps</h3><ol class="gd-steps">' +
-      '<li><b>Pick a company.</b> A large or mid cap that is not a bank, NBFC or insurer. Use <em>Compare two</em> to put two side by side.</li>' +
-      '<li><b>Choose a shock.</b> Start from a ready scenario (Today, 2022 commodity and rate shock, 2020 lockdown, Oil spike, Rupee slide, Rates up, Demand slowdown), or pick <em>Custom</em>. Open <em>Adjust these shocks</em> to change any input; type any value in a box, there is no limit.</li>' +
-      '<li><b>Read the result.</b> The score, the label and five figures. The cards under it pick out what stands out.</li>' +
-      '<li><b>See why.</b> <em>Why it moves</em> shows the change line by line and which driver adds or takes away. <em>What moves it most</em> shows the shocks this business is most sensitive to, and <em>Breaking points</em> how big one shock must be to halve earnings.</li></ol></div>' +
-      '<div><h3 class="gd-k">Read the result</h3><p><b>Resilience score, out of 100.</b> Near 100 when earnings barely move; lower the more they fall. It is held low when operating profit would barely cover interest.</p>' +
+      '<li><b>Pick a company.</b> A large or mid cap, not a bank, NBFC or insurer. <em>Compare two</em> puts two side by side.</li>' +
+      '<li><b>Choose a shock.</b> A ready scenario or <em>Custom</em>. <em>Adjust these shocks</em> changes any input, with no limit.</li>' +
+      '<li><b>Read the result.</b> The score, the label and five figures, then what stands out.</li>' +
+      '<li><b>See why.</b> <em>Why it moves</em> goes line by line; <em>What moves it most</em> and <em>Breaking points</em> show the biggest sensitivities.</li></ol></div>' +
+      '<div><h3 class="gd-k">Read the result</h3><p><b>Resilience score, out of 100.</b> Near 100 when earnings barely move; held low when operating profit barely covers interest.</p>' +
       '<table class="gd-t"><thead><tr><th scope="col">Label</th><th scope="col">When</th></tr></thead><tbody>' +
       order.filter(function (l) { return L[l]; }).map(function (l) { return '<tr><td>' + labPill(l) + '</td><td>' + esc(L[l]) + (l === 'Debt cover at risk' ? ', whatever happens to EPS' : '') + '</td></tr>'; }).join('') + '</tbody></table>' +
-      '<p>The five figures: EPS (earnings per share), EBITDA (operating profit), EBITDA margin, interest cover, and value move (how an earnings-based value would change). Each shows before → after.</p></div></div>' +
-      '<div class="gd-two gd-low"><div><h3 class="gd-k">Check it against history</h3><p><em>Every scenario</em> lines up all ready scenarios for this company. <em>What happened in real shocks</em> shows how far the share price actually fell in past episodes (prices, not earnings). <em>How the model did</em> tests the model on the company’s past years, so you can see how far to trust it.</p></div>' +
-      '<div><h3 class="gd-k">Keep in mind</h3><ul class="gd-ul"><li>It is illustrative, not a forecast and not advice.</li><li>Model EPS leaves out exceptional items and minority interests, so it can differ from reported EPS.</li><li>Every number the model uses is under <em>Assumptions</em>; the ones in boxes you can change.</li></ul></div></div>' +
+      '<p>Five figures, before → after: EPS, EBITDA (operating profit), EBITDA margin, interest cover and value move (an earnings-based value).</p></div></div>' +
+      '<div class="gd-two gd-low"><div><h3 class="gd-k">Check it against history</h3><p><em>Every scenario</em> lines them all up. <em>What happened in real shocks</em> shows past share-price falls. <em>How the model did</em> tests the model on past years.</p></div>' +
+      '<div><h3 class="gd-k">Keep in mind</h3><ul class="gd-ul"><li>Illustrative, not a forecast and not advice.</li><li>Model EPS leaves out exceptional items and minority interests.</li><li>Every input is under <em>Assumptions</em>; boxed ones can be changed.</li></ul></div></div>' +
       '</div></section>';
   }
   /** The sticky bar: "All sections" (every sub-section, grouped by step) and one numbered chip per step, arrows between; the step in view is underlined. */

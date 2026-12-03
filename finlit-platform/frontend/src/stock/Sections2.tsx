@@ -33,11 +33,10 @@ export function BusinessSection({ s }: { s: Summary }) {
   const nseUrl = p.nse && /^[A-Z0-9&-]{1,20}$/.test(p.nse) ? `https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(p.nse)}` : null;
   const bseUrl = p.bse && /^\d{6}$/.test(String(p.bse)) ? `https://www.bseindia.com/stock-share-price/x/x/${p.bse}/` : null;
   const long = desc.length > 330;
+  // task #502 (dev-44 R14, "show each fact once and link the rest"): market cap and the NSE and BSE codes are in the header (Market cap, Listed as),
+  // and this card links to both exchanges, so 01 keeps only the fact the header does not show: the number of employees
   const stats: [string, string, string, string][] = [
-    ["cap", "Market cap", p.marketCapCr ? "₹" + cr(p.marketCapCr) + " Cr" : "—", "--gold"],   // developer file 45: the four facts are gold, like every icon of the page's structure
-    ["users", "Employees", p.employees ? nf(p.employees, 0) : "—", "--gold"],
-    ["id", "NSE code", p.nse || "—", "--gold"],
-    ["tag", "BSE code", p.bse || "—", "--gold"],
+    ["users", "Employees", p.employees ? nf(p.employees, 0) : "—", "--gold"],   // developer file 45: the facts are gold, like every icon of the page's structure
   ];
   return (
     <section className="block">
@@ -55,7 +54,7 @@ export function BusinessSection({ s }: { s: Summary }) {
             {bseUrl && <a className="chip" href={bseUrl} target="_blank" rel="noopener noreferrer" title="This company's page on BSE, with its filings and announcements">BSE: {p.bse} ↗</a>}</div>
           {fromUpstox && <p className="faint biz-src">Description from the company profile at Upstox (our second data source).</p>}
         </div>
-        <div className="bstats">{stats.map(([ic, k, val, c], i) => <div className="bs" key={k} style={{ "--bc": v(c), animationDelay: `${i * 80}ms` } as React.CSSProperties}><span className="bs-i"><Icon name={ic} /></span><div className="label">{k}</div><div className="bs-v">{val}</div></div>)}</div>
+        <div className="bstats bstats-one">{stats.map(([ic, k, val, c], i) => <div className="bs" key={k} style={{ "--bc": v(c), animationDelay: `${i * 80}ms` } as React.CSSProperties}><span className="bs-i"><Icon name={ic} /></span><div className="label">{k}</div><div className="bs-v">{val}</div></div>)}</div>
       </div>
       <HistoryTimeline symbol={p.symbol} name={p.name} />{/* task #496: the company history timeline (milestones the team publishes, each with its sources) */}
       <BuildCard symbol={p.symbol} name={p.name} />{/* task #271 (report pack 20 Nov, change 20b): what its presentation says it is building (Discover) */}

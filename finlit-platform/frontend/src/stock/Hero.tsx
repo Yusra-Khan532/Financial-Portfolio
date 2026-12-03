@@ -2,7 +2,7 @@ import { tradeTime } from "../lib/liveQuote";
 import { AlertButton } from "../components/AlertComposer";
 import { DropChev } from "../components/DropChev";
 import { LEVELS, LEVEL_LABEL } from "../lib/taxonomy";
-import { badgeView, marketCapLine, type Plan, type PrismInput } from "../lib/scoreBands";
+import { badgeView, marketCapLine, marketCapText, type Plan, type PrismInput } from "../lib/scoreBands";
 import { priceBand, useTrading } from "../lib/trading";
 import { Link } from "react-router";
 import { Icon } from "../lib/icons";
@@ -73,7 +73,7 @@ export function Hero({ s, ratios, jump, summary }: { s: Summary; ratios?: Ratios
           <div className="hxd-strip">
             <div className="hx-rate"><span className="hx-k">Fundamental rating</span><RatingCell s={s} effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /><TechRows effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /></div>
             <div className="hxpeer"><span className="hx-k">Against peers</span><LeadLine symbol={p.symbol} jump={jump} /></div>
-            <div className="hx-cap"><span className="hx-k">Market cap</span><b>{p.marketCapCr != null ? marketCapLine(p.marketCapCr)?.replace(/^Market cap /, "") : "Not reported"}</b></div>
+            <div className="hx-cap"><span className="hx-k">Market cap</span><b title={marketCapText(p.marketCapCr) ?? undefined}>{p.marketCapCr != null ? marketCapLine(p.marketCapCr)?.replace(/^Market cap /, "") : "Not reported"}</b></div>
             <div className="hx-list"><span className="hx-k">Listed as</span><div className="tags"><span className="tag tk">{p.nse || p.symbol}</span><span className="tag">NSE</span>{p.bse && <span className="tag mono">BSE {p.bse}</span>}</div></div>
           </div>
           <ClassPath symbol={p.symbol} fallback={p.industry} />
@@ -94,8 +94,10 @@ export function Hero({ s, ratios, jump, summary }: { s: Summary; ratios?: Ratios
         {/* task #216: "How the scores have moved" sits under the Prism card (it was in live section 17, which is removed) */}
         <ScoreMovesCard symbol={s.meta.symbol} statement={s.meta.statement} />
 
-        <div className="kpis">
-          {KPI_SPEC.map(([key, label, icon, color]) => {
+        {/* task #502 (dev-44 R14): the market value was here a second time (₹18.08 L Cr, beside the header's ₹18,07,541 Cr); it is shown once, in the
+            header's Market cap with its size word, so this row keeps the seven other figures */}
+        <div className="kpis kpis-7">
+          {KPI_SPEC.filter(([key]) => key !== "market_cap").map(([key, label, icon, color]) => {
             const m = metric(s, key), e = ratios?.latest[key], val = key === "market_cap" ? (s.profile.marketCapCr ?? m?.value ?? e?.value) : (m?.value ?? e?.value), unit = m?.unit ?? e?.unit, period = m?.period ?? e?.period;
             const why = val == null ? blankWhy(key, label, s.dataQuality.isBank, ratios?.blanks) : null;   // task #197: a blank tile says why
             return (

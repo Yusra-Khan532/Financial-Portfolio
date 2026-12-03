@@ -77,8 +77,14 @@ describe("20b: What it is building", () => {
     mount(<BuildCard symbol="TECHM" name="Tech Mahindra Ltd" />, TECHM);
     const card = document.getElementById("dth-card")!;
     expect(card.className).toBe("card dth-card dtc");
-    expect(card.querySelector(".dtc-h")!.textContent).toBe("From DiscoverWhat it is buildingOperating");
-    expect(card.querySelector(".dtc-lede")!.textContent).toBe("AI & GenAI is the theme Tech Mahindra’s newest investor presentation talks about most (15 Oct 2026, 61 pages). Its words: Generative AILarge language modelsArtificial intelligenceab+3 more");
+    // task #502 (dev-44 R14, "show each fact once and link the rest"): the theme's name and stage are in the header line, which links here; the card
+    // does not repeat them on screen (a screen reader still hears both)
+    expect(card.querySelector(".dtc-h")!.textContent).toBe("From DiscoverWhat it is building");
+    const lede = card.querySelector(".dtc-lede")!;
+    expect(lede.textContent).toMatch(/^Tech Mahindra’s newest investor presentation \(15 Oct 2026, 61 pages\) talks most about the main theme in the header line above: AI & GenAI/);
+    expect(lede.textContent).toContain(". Its words: Generative AILarge language modelsArtificial intelligenceab+3 more");
+    expect(lede.querySelector(".sr-only")!.textContent).toMatch(/^: AI & GenAI/);
+    expect(lede.querySelector("b")).toBeNull();
     expect(card.querySelector(".dth-more")!.getAttribute("title")).toBe("c, d, e");
     expect(card.querySelector(".dth-q")).toBeNull();                                               // the passage goes
     expect(card.querySelector(".dth-also")).toBeNull();                                            // "also mentions" is in the header line
