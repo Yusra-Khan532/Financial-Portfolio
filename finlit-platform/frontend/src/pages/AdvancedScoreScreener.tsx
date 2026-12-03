@@ -15,24 +15,26 @@ import { dateIN, MINUS } from "../lib/format";
 import { LABEL_WORD as LEAD_WORD } from "../lib/leadership";
 import { CAPS, CAP_RANGE, TECH_BANDS, industryOf, nsePath, type Item } from "../lib/scoreScreen";
 
-/** SPEC §4: the line under the company name is its NSE industry (one of 59) and its size, with macro sector › sector › industry on hover. A company NSE does not
- *  classify (listed only on the BSE, say) keeps its own sector label, as before. */
-function coLine(r: Item) {
-  const ind = industryOf(r), size = r.cap ? `${r.cap} cap` : null;
-  if (!ind) return <small className="sx-secn">{[r.sector || "Sector not listed", size].filter(Boolean).join(" · ")}</small>;
-  return <small className="sx-secn sx-nse" title={nsePath(r) ?? undefined}>{[ind, size].filter(Boolean).join(" · ")}<span className="sr"> ({nsePath(r)})</span></small>;
+/** SPEC §4 / task #504 (file 45, S6): the company's NSE industry (one of 59) for the second line of its cell ("Name · Industry"), with macro sector › sector ›
+ *  industry on hover. The size is in the Market cap column. A company NSE does not classify (listed only on the BSE, say) keeps its own sector label. */
+function coLine(r: Item): { industry: string; path?: string | null } {
+  const ind = industryOf(r);
+  return ind ? { industry: ind, path: nsePath(r) } : { industry: r.sector || "Sector not listed" };
 }
 import { EXPLAIN, PRISM_PARTS, coverageLine } from "../lib/scorePrism";
 import "../styles/scorescreen.css";
+import "../styles/sx45.css";
 
 /** Advanced stock screener (Gold only): the whole company universe with the FinLit Prism rating, its four parts and its two technical views.
  *  Informational; not a recommendation. Plans below Gold get the upgrade page and never request the universe. */
-/** The header's dates, each with its source. The ready-made screens are built each night after a close, so during the day their lists can be one close
- *  behind the scores and prices (QA 23 Nov: "Updated after the 20 Nov close" beside "prices to 23 Nov"); the line names that close so the two do not read as a fault. */
+/** The page's one status line (task #504, file 45, S9): each date said once, with what it is. The ready-made lists are built each night after a close, so during
+ *  the day they can be one close behind the trend views; then each close is named ("… trend views from the 2 Dec close · ready-made lists from the 1 Dec close"),
+ *  otherwise one ("… trend views and ready-made lists from the 1 Dec close"). The ready-made block no longer repeats its date. */
 export function headerDateLine(prismAsOf: string | null | undefined, techAsOf: string | null | undefined, screensAsOf: string | null | undefined): string | null {
-  const day = closeDay(screensAsOf);
-  return [prismAsOf && `Prism: ${dateIN(prismAsOf)}`, techAsOf && `technical views: prices to ${dateIN(techAsOf)}`,
-    day && `ready-made screens: lists from the ${day} close (built each night after the close)`].filter(Boolean).join(" · ") || null;
+  const tech = closeDay(techAsOf), lists = closeDay(screensAsOf);
+  const closes = tech && lists && tech === lists ? [`trend views and ready-made lists from the ${tech} close`]
+    : [tech && `trend views from the ${tech} close`, lists && `ready-made lists from the ${lists} close`];
+  return [prismAsOf && `Prism scores ${dateIN(prismAsOf)}`, ...closes].filter(Boolean).join(" · ") || null;
 }
 
 export function AdvancedScoreScreener() {
@@ -60,20 +62,23 @@ function Advanced() {
       presets={null} screens={<ScreensStrip route={route} />}
       filters={null} topFilters={<AdvFilterBar s={s} />} coLine={coLine}
       tiles={[]}
-      groupHead={<GroupRow groups={[{ g: "prism", n: 5, label: "FinLit Prism", sub: "0–100, higher is better" }, { g: "tech", n: 2, label: "Technical views", sub: `${MINUS}100 to +100` },
+      groupHead={<GroupRow groups={[
+        // task #504 (file 45, S17): FinLit Prism is the score with its 4 fundamental and 2 technical pillars: one group, its parts named in a second row
+        { g: "prism", n: 7, label: prismAsOf ? `FinLit Prism · ${closeDay(prismAsOf)}` : "FinLit Prism",
+          parts: [{ k: "score", n: 1, label: "Score" }, { k: "fund", n: 4, label: "4 fundamental pillars", sub: "0–100" }, { k: "tech", n: 2, label: "2 technical pillars", sub: `${MINUS}100 to +100` }] },
         ...(priceCols ? [{ g: "range", n: PRICE_COL_COUNT, label: "52 weeks & returns" }] : [])]} />}
       columnHeads={<>
         <SortTh s={s} k="prism_final" label="Prism score" cls="pzs-h" title={EXPLAIN.prism} />
-        {PRISM_PARTS.map((x) => <SortTh key={x.col} s={s} k={x.col} label={x.label} of="Prism" cls="ss-ph" title={"Prism " + x.label + ": " + x.say} />)}
-        <SortTh s={s} k="prism_st_score" label="Short term" of="Technical" cls="ss-ph" title="Prism's short-term price-trend reading" />
+        {PRISM_PARTS.map((x) => <SortTh key={x.col} s={s} k={x.col} label={x.label} short={x.label.split(" & ")[0]} of="Prism" cls="ss-ph" title={"Prism " + x.label + ": " + x.say} />)}
+        <SortTh s={s} k="prism_st_score" label="Short term" of="Technical" cls="ss-ph sxp-tr1" title="Prism's short-term price-trend reading" />
         <SortTh s={s} k="prism_lt_score" label="Long term" of="Technical" cls="ss-ph" title="Prism's long-term price-trend reading" />
         {priceCols && <PriceHeads s={s} />}
       </>}
-      colSpan={13 + (priceCols ? PRICE_COL_COUNT : 0)}
+      colSpan={12 + (priceCols ? PRICE_COL_COUNT : 0)}
       cells={(r) => <>
         <td className="pzs-c"><PrismScore r={r} gold /></td>
         {PRISM_PARTS.map((x) => <td key={x.col} className="ss-pc"><PrismPart r={r} v={r[x.col]} gold /></td>)}
-        <td><PrismTrend r={r} score={r.prism_st_score} gold col="st" /></td><td><PrismTrend r={r} score={r.prism_lt_score} gold col="lt" /></td>
+        <td className="sxp-tr1"><PrismTrend r={r} score={r.prism_st_score} gold col="st" /></td><td><PrismTrend r={r} score={r.prism_lt_score} gold col="lt" /></td>
         {priceCols && <PriceCells r={r} />}
       </>}
       plain="A screen narrows a long list. The Prism rating describes financial health and price trend from filings and prices; it is not a recommendation. Open a company's Prism page to see why a rating looks the way it does."

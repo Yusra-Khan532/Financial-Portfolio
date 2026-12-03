@@ -29,7 +29,7 @@ describe("ready-made screen cards (task #325 C)", () => {
     mount(); await screen.findByText("IPO base");
     const ipo = screen.getByText("IPO base").closest("button")!;
     expect(ipo.className).toContain("is-empty"); expect(line("IPO base")).toBe("None tonight");
-    expect(line("New one")).toBe("10 companies");
+    expect(line("New one")).toBe("10 companiesNEW");   // task #504 (S5): the NEW tag ends the count line
   });
   it("the date list says why a close has no list, and the rule-update note is in words", () => {
     expect(statusLine({ date: "2026-11-12", count: null, rulesUpdated: false, status: "not_saved", saved: false } as never)).toBe("Not saved: the night's run did not store a list for this close");

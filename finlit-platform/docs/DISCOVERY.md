@@ -13,7 +13,8 @@ business exposure. Open on every plan (it quotes what companies filed). FinLit A
 
 ## How a company is placed (`backend/finlit/discovery/keywords.py`, the founder's rules as written)
 
-- 21 themes, 254 keywords, copied from the notes (a test checks them against the notes).
+- 21 themes, 254 keywords, copied from the notes (a test checks them against the notes); since task #495, 35 themes from the Extended directory
+  (below), every term of the notes kept.
 - Whole words only; short all-capital acronyms (5 letters or fewer: EMS, CAM, ESS, UPS ...) in capitals only, so "campaign" or "ems" never count.
   Plurals count ("solar cells", "EVs"): an upgrade, the notes' exact boundary missed every plural.
 - A theme counts when 2 different keywords, or 5 mentions, appear. Score = 2 × different keywords + 0.5 × mentions (up to 20).
@@ -33,7 +34,7 @@ transcript). Read again only when a newer one is filed; a failed read is tried a
 The owner asked for "proper bucketing as mentioned in the PDF", "the same bucketing for all the other companies' news in our documents section",
 "sentimental kind of analysis" and "sectorization, because we have to do further more things into it".
 
-- **The PDF's own structure** (`discovery/directory.json`, read from the PDF's tables): 166 keywords in the 21 buckets, each with its related terms
+- **The PDF's own structure** (`discovery/directory.json`, read from the PDF's tables): 166 keywords in the 21 buckets (413 in 35 since task #495), each with its related terms
   and "what to verify". A keyword and its related terms are one concept, so synonyms count once ("Counter-drone systems", "Anti-drone", "CUAS" are
   one); every term of the founder's notes is matched (merged into the concept that holds it, or its own: 175 concepts, 521 phrases). Each piece of
   text counts for one concept only ("Generative AI" is not also "AI"). A handful of related terms that are ordinary words in any deck ("MW",
@@ -107,11 +108,11 @@ ready-made views that filter on them (the pack's open decision, decided on 20 No
 The team: "in discovery tab we need to add call transcript as well as result filings same way we did and use the keywords mentioned in pdf".
 
 - **Keywords**: Part 2 (Earnings Call Transcript Keywords: 8 "Call: ..." buckets, 87 keywords) and Part 3 (Results Filing Keywords: 7 "Results: ..."
-  buckets, 101 keywords, the sector KPIs included) of the Investor Presentation Keyword Directory v3, each keyword with its related terms (10 or more)
+  buckets, 101 keywords, the sector KPIs included; 113 since task #495) of the Investor Presentation Keyword Directory v3, each keyword with its related terms (10 or more)
   and what to verify, in `discovery/sources.json`, read from the PDF's word positions by `scripts/build_discovery_sources.py` (it stops unless the
   PDF's own counts come out). Part 1 stays in `directory.json` as it was: v3 has the same 166 keywords and "what to verify" lines, but lists 10+
   related terms for each where `directory.json` holds 1 to 6; adding them would re-sort every company's presentation theme, so it is left for its
-  own task.
+  own task (done in task #495, below).
 - **Documents** (`discovery/sources.py`), per company, the newest of the last 400 days: the filing the Documents page calls a "Call transcript"
   whose title or category says "transcript" (a "concall" letter alone is a schedule or recording), and the newest results filing (financial results,
   the outcome of the board meeting that approved them, the results press release; not a results-date notice, a newspaper copy, a call letter or a
@@ -132,3 +133,28 @@ The team: "in discovery tab we need to add call transcript as well as result fil
 - **Page** (25 Nov 2026, the founder: Results filings is no longer shown; `/discover/results` opens Earnings calls; the bar has two labelled groups,
   "From investor presentations" and "From earnings calls"): "Earnings calls" (`/discover/calls`) and "Results filings" (`/discover/results`), in a strip of their own under the four ways; a
   bucket at `/discover/calls/<slug>` (`discovery/Sources.tsx`, styles `dsc-kd-`).
+
+## Task #495 (1 Dec 2026): the Extended keyword directory
+
+The team: "use these keywords as well in discover feature of our website" (attachment: Investor_Presentation_Keyword_Directory_Extended.pdf, 613
+keywords in 50 buckets).
+
+- **One build for both files**: `scripts/build_discovery_sources.py <pdf>` now reads all three parts and stops unless the PDF's own counts come out
+  (35 + 8 + 7 buckets, 413 + 87 + 113 keywords, every keyword with 10+ related terms and a "what to verify").
+- **Presentations** (`directory.json`): 35 themes (14 new: Bioenergy, Recycling & Circular Economy; Blockchain & Digital Assets; Capital Goods &
+  Machinery; Digital Platforms & Consumer Internet; Fintech & Digital Payments; Hydrogen, Carbon & Climate Technology; Immersive Media & XR; IoT &
+  Smart Infrastructure; Power Equipment & Energy Infrastructure; Quantum & Frontier Computing; Robotics, Automation & Industry 4.0; Software, SaaS &
+  IT Services; Specialty Chemicals & Industrial Inputs; Telecom & Network Infrastructure), 422 concepts (the PDF's 413 + 9 of the founder's notes),
+  merged so every earlier concept and alias stays ("as well"; a test proves none is lost).
+- **Decision: related terms are matched.** The PDF's "How to use it": "Search both the primary phrase and its related terms ... a search for any one
+  of them should surface the same theme". Task #267 left this for its own task because it re-sorts the presentations' themes; this is that task.
+  One-word related terms that are everyday words in any deck (tea, pumps, servers, merger, PO, AMC, ERP ...) stay in the directory but are not
+  matched alone (`keywords.TOO_BROAD`); no term matched before is ever filtered (a test checks capex, JV, LoI, M&A).
+- **Speed**: 6,500 terms in one alternation per bucket took 20 s per presentation; each document now scans only the terms whose first run of
+  letters it holds (`keywords.doc_buckets`), 0.3 s, with the same result as the full scan (a test compares both).
+- **Results** (`sources.json`): 12 more sector KPIs (SaaS, payments, consumer internet, agri-inputs, sugar and ethanol, capital goods, data centres,
+  EV and battery, defence, electronics and EMS, telecom infrastructure, healthcare delivery), each read only in its NSE macro sectors (`fit.KPI_SECTORS`).
+  Earnings calls are unchanged (same 87 keywords).
+- **Lenders** (task #273): the 8 new technology themes join `TECH_THEMES`, so a bank's own app or payments is a mention, not its main theme.
+- **Re-read**: `keywords.RULES_VERSION` 3 and `sources.RULES_VERSION` 2: the nightly `discovery` job reads every stored presentation and document
+  again with the new directory, inside its usual limits (300 a run, 40 minutes, night and morning), so the page fills in over about two days.

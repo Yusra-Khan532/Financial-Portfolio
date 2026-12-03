@@ -26,6 +26,7 @@
   --ui-fs-title-marketing: var(--ui-fs-64);  /* home, about, plans, services */
   --ui-fs-h2: var(--fs-24);
   --ui-fs-h2-marketing: var(--fs-40);
+  --ui-fs-h2-compact: var(--fs-20);         /* a block's own title inside a tool page (Ready-made screens, task #504) */
   --ui-fs-h3: var(--fs-16);
   --ui-fw-regular: 400;  --ui-fw-medium: 500;  --ui-fw-semibold: 600;  --ui-fw-bold: 700;   /* no 300, 650, 800, 900 */
 
@@ -54,6 +55,7 @@
   --btn-fg: #FFFDF7;
   --btn-hover: #1F6B49;  /* the site's existing darker step of the same green (light --gain), not a new colour */
   --bg-elevated: var(--s1);   /* was #fff. Light only: in dark it is already --s3 (site-green.css), used for pop-ups */
+  --ui-c1-ink: #1f5fae;          /* task #502 C6: the chart blue (--c1) as small text on a light card; --c1 itself is 3.5:1, this is 6.1:1 */
 }
 :root[data-theme="dark"],
 :root:not([data-theme="light"]) {
@@ -140,6 +142,27 @@
   --ui-hist-teal-soft: rgba(79, 179, 172, .14);
   --ui-hist-line: var(--border);
   --ui-hist-shadow: rgba(0, 0, 0, .35);
+
+/* Task #504 (Advanced stock screener, developer file 45, S13-S15): an open screen's crown drawn light on the gold badge and in the title's gold medallion
+   (the selected "Top rated" tab's colours), and the table's depth cues (the frozen edge and the header, only once something is under them).
+   Used only by styles/psx45.css. */
+:root, :root[data-theme="light"] {
+  --ui-p45-crown-fill: #fffbea;
+  --ui-p45-crown-edge: #7a5a12;
+  --ui-p45-medal-top: #fbe08a;
+  --ui-p45-medal-bot: #eebd45;
+  --ui-p45-medal-ring: #b8891f;
+  --ui-p45-medal-glow: 0 2px 8px rgba(238, 189, 69, .35);
+  --ui-p45-edge-shadow: 10px 0 14px -10px rgba(0, 0, 0, .3);
+  --ui-p45-head-shadow: 0 8px 12px -10px rgba(0, 0, 0, .28);
+}
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --ui-p45-medal-top: #f3d272;
+  --ui-p45-medal-bot: #e3b23c;
+  --ui-p45-medal-ring: #f5c84c;
+  --ui-p45-medal-glow: 0 0 0 transparent;
+  --ui-p45-edge-shadow: 10px 0 14px -10px rgba(0, 0, 0, .7);
 }
 
 /* Task #449 (Sector Rotation, developer file 43, 04 and 07): the wallet mark (the side menu's Portfolio icon, #6b4e08 in light, #f1cd6b in dark), the peer-label
@@ -262,6 +285,27 @@
   --ui-count-ink: #c9c3b4;
   --ui-tech-up2-ink: #9fe0b8; --ui-tech-up-ink: #9fe0b8; --ui-tech-dn-ink: #f4a9a2; --ui-tech-dn2-ink: #f4a9a2;
   --ui-watch-ink: #e3b55c;
+}
+
+/* Task #504 (developer file 45, S16 / S18): the Advanced screener's Ready-made screens. The "Top 10" tag in the bright gold of the selected "Top rated" tab
+   (its gradient, edge and light crown), and the metallic gold frame and soft glow of a featured tab that is not picked. Used only by styles/rms45.css. */
+:root, :root[data-theme="light"] {
+  --ui-rms-tag-ink: rgb(42, 29, 2); --ui-rms-tag-top: rgb(251, 224, 138); --ui-rms-tag-bot: rgb(238, 189, 69);
+  --ui-rms-tag-shadow: inset 0 0 0 1px rgb(184, 137, 31), 0 1px 4px rgba(238, 189, 69, .4);
+  --ui-rms-crown-fill: rgb(255, 251, 234); --ui-rms-crown-line: rgb(122, 90, 18);
+  --ui-rms-frame: linear-gradient(135deg, #e2b84f 0%, #b8891f 42%, #ecc865 64%, #b8891f 100%);
+  --ui-rms-frame-hover: linear-gradient(135deg, #eec65e 0%, #c39531 42%, #f6d77c 64%, #c39531 100%);
+  --ui-rms-glow: 0 2px 10px -6px rgba(184, 137, 31, .6); --ui-rms-glow-hover: 0 4px 16px -6px rgba(184, 137, 31, .75);
+  --ui-rms-count-ink: #7a5a12;
+}
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --ui-rms-tag-ink: rgb(26, 20, 5); --ui-rms-tag-top: rgb(243, 210, 114); --ui-rms-tag-bot: rgb(227, 178, 60);
+  --ui-rms-tag-shadow: inset 0 0 0 1px rgb(245, 200, 76);
+  --ui-rms-frame: linear-gradient(135deg, #f3d272 0%, #9c7419 42%, #f5d98a 64%, #b8891f 100%);
+  --ui-rms-frame-hover: linear-gradient(135deg, #f8e08e 0%, #b8891f 42%, #fbe7a6 64%, #d4ac4c 100%);
+  --ui-rms-glow: 0 3px 14px -8px rgba(245, 200, 76, .5); --ui-rms-glow-hover: 0 4px 18px -6px rgba(245, 200, 76, .6);
+  --ui-rms-count-ink: var(--gold);
 }
 
 /* Task #502 (dev pack 44, C6): the company report's contrast fixes in light, each at 4.5:1 or more on its background (measured on 2 Dec):
