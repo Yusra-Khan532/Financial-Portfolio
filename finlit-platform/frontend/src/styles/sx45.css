@@ -1,0 +1,146 @@
+/* Task #504 (developer file 45, 3 Dec 2026): the Advanced stock screener's main table and page top.
+   Scope: the page wrapper .sx-root (only /advanced-score-screener has it) and, for the table, the enlarged view too: the enlarged view (.cz-modal) is added at
+   the end of <body>, outside .sx-root, so every table rule is written for both, :is(.sx-root .scr-main, .cz-modal:has(table.sx-t)). /screener's table is
+   ssw-t, so nothing here reaches it. S5, S13-S16 and S18 (ready-made block and an open screen) are in rms45.css and psx45.css. */
+
+/* ---------- S1. The column names come down with the page and with the enlarged view; frozen columns hold in both ---------- */
+/* the table box only scrolls sideways; the page (or the enlarged view's .cz-body) scrolls up and down */
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) .tw.scr-tw { max-height: none; overflow-x: auto; overflow-y: hidden; }
+/* the old pin moved <thead> with a transform (HScroll pinBelow); this table no longer uses it */
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.sx-t > thead { transform: none !important; }
+/* the strip (components/screener/HeadStrip.tsx): a copy of the header, sticky under the top bar and the filter bar in the page (--sxp-top, measured), at the
+   top of .cz-body in the enlarged view; it lies over the real header (minus its own height), so at rest nothing moves */
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) .sxp-head { position: sticky; top: var(--sxp-top, 120px); z-index: 25; overflow: hidden; background: var(--s1); margin-bottom: calc(var(--sxp-h, 76px) * -1); }
+/* the enlarged view: must outrank the page rule (the strip carries its inline --sxp-top into the view) */
+.cz-modal:has(table.sx-t) .cz-body .sxp-head { top: 0; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) .sxp-head table.sxp-head-t { table-layout: fixed; min-width: 0; margin: 0; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) .sxp-head table.sxp-head-t thead tr:last-child th { box-shadow: inset 0 -2px 0 var(--border-strong, var(--border)); }
+/* frozen columns, the same in the page and the view: the first column (rank and tick box) fixed at 44 px, the company right after it */
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t :is(th, td).fz1 { position: sticky; left: 0; z-index: 2; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t :is(th, td).fz3 { position: sticky; left: 44px; z-index: 2; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t thead :is(th.fz1, th.fz3) { z-index: 4; background: var(--s1); }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t tbody :is(td.fz1, td.fz3) { background-color: var(--s1); }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t tbody tr:nth-child(2n) :is(td.fz1, td.fz3) { background-color: color-mix(in srgb, var(--s2) 45%, var(--s1)); }
+/* a soft edge on the frozen part */
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t :is(th, td).fz-last { box-shadow: 1px 0 0 var(--border), 6px 0 8px -6px color-mix(in srgb, var(--text) 18%, transparent); }
+
+/* ---------- S2. A trend's colour follows its word: Downtrend red, Sideways neutral, Uptrend green (lib/trendTone.ts) ---------- */
+:is(.sx-root, .cz-modal:has(table.sx-t)) .pzs-tv .pzs-tp.flat { background: var(--s2); color: var(--muted); }
+:is(.sx-root, .cz-modal:has(table.sx-t)) .pzs-tv .pzs-tb i.flat { background: var(--muted); }
+
+/* ---------- S3. The actions cell is an ordinary table cell; three 30 px icon buttons ---------- */
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t :is(td, th).ss-act { display: table-cell; min-width: 0; width: 1%; white-space: nowrap; padding-left: 8px; text-align: right; }
+:is(.sx-root, .cz-modal:has(table.sx-t)) .sxp-act { display: flex; gap: 3px; justify-content: flex-end; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) .sxp-act .btn { min-height: 30px; height: 30px; width: 30px; min-width: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+:is(.sx-root, .cz-modal:has(table.sx-t)) .sxp-act .btn svg { width: 16px; height: 16px; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) .sxp-act .btn[aria-pressed="true"] { background: color-mix(in srgb, var(--gold) 16%, var(--s1)); border-color: color-mix(in srgb, var(--gold) 60%, var(--border-strong, var(--border))); color: var(--gold-deep, var(--gold)); }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) .sxp-act .btn[aria-pressed="true"] svg { fill: currentColor; }
+:root[data-theme="dark"] :is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) .sxp-act .btn[aria-pressed="true"] { color: var(--gold); }
+
+/* ---------- S6. Rows of about 57 px ---------- */
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t tbody td { padding-top: 8px; padding-bottom: 8px; height: 56px; vertical-align: middle; }
+/* company: line 1 the ticker and its peer label, line 2 "Name · Industry" on one line */
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t td.stick .co { display: flex; align-items: center; gap: 10px; min-width: 0; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t td.stick .co > span:last-child { display: grid; gap: 2px; min-width: 0; }
+:is(.sx-root, .cz-modal:has(table.sx-t)) .sxp-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t .sxp-top b { font: 700 14px/1.25 var(--sans); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(.sx-root, .cz-modal:has(table.sx-t)) .sxp-top .sxl-tag { flex: 0 0 auto; font-size: var(--ui-fs-sx45-tag); line-height: 1.35; padding: 0 6px; margin: 0; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t td.stick small.sxp-sub { display: block; max-width: 180px; font: 400 12px/1.3 var(--sans); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Prism score: the number and its word side by side; "Provisional" on a small second line only where it applies */
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t .pzs.pzs-w { display: inline-grid; grid-template-columns: auto auto; align-items: center; justify-items: start; column-gap: 6px; row-gap: 1px; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t .pzs.pzs-w .pzs-st { grid-column: 1 / -1; font-size: var(--ui-fs-sx45-note); line-height: 1.2; color: var(--muted); }
+/* a trend: the value and a 40 px bar on one line, the word under them */
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t .pzs-tv { display: inline-grid; grid-template-columns: auto 1fr; grid-template-areas: "v b" "w w"; justify-items: start; align-items: center; column-gap: 8px; row-gap: 2px; min-width: 0; }
+:is(.sx-root, .cz-modal:has(table.sx-t)) .pzs-tv .pzs-tp { grid-area: v; }
+:is(.sx-root, .cz-modal:has(table.sx-t)) .pzs-tv small { grid-area: w; line-height: 1.2; }
+:is(.sx-root, .cz-modal:has(table.sx-t)) .pzs-tv .pzs-tb { grid-area: b; width: 40px; }
+
+/* ---------- S7. Columns: narrower, one-line headings, the rank in the tick-box column, lines only between groups ---------- */
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t :is(th, td) { padding-left: 9px; padding-right: 9px; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t :is(th, td).stick { min-width: 218px; max-width: 260px; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t .ss-px { min-width: 84px; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t .ss-mc { min-width: 104px; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t td.pzs-c { min-width: 112px; text-align: left; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t td.ss-pc { min-width: 72px; text-align: center; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t :is(td:has(> .ssp), td:has(> .pzs)) { min-width: 0; padding-right: 9px; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t td.pzs-c:has(> .pzs) { min-width: 112px; }
+/* headings on one line; the band above says FinLit Prism */
+:is(.sx-root, .cz-modal:has(table.sx-t)) .sx-t thead th[data-of]::before { content: none; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t th[data-of] { min-width: 0; vertical-align: middle; text-align: center; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t th[data-of] button { white-space: nowrap; max-width: none; text-align: center; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t thead tr:last-child th { padding-top: 9px; padding-bottom: 9px; vertical-align: middle; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t th button { padding-left: 0; padding-right: 0; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t .gh.tg-row th[data-g] { padding-left: 10px; }
+/* the sort arrow only on the sorted column, or on hover and keyboard focus; the sorted heading in full text colour */
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t th[aria-sort="none"] button > span[aria-hidden] { opacity: 0; transition: opacity .12s; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t th[aria-sort="none"]:is(:hover, :focus-within) button > span[aria-hidden] { opacity: 1; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t th[aria-sort]:not([aria-sort="none"]) button { color: var(--text); }
+/* the rank and the tick box share the first column: the rank shows; the box shows on row hover, keyboard focus, a ticked row, and on every row once any is ticked */
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t :is(th, td):first-child { width: 44px; min-width: 44px; max-width: 44px; padding-left: 4px; padding-right: 4px; text-align: center; box-sizing: border-box; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t .gh.tg-row th.fz1 { display: table-cell; }
+:is(.sx-root, .cz-modal:has(table.sx-t)) .sx-t .sxp-n { font: 500 13px var(--mono, var(--sans)); font-variant-numeric: tabular-nums; color: var(--faint, var(--muted)); }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t td.fz1 input { display: none; margin: 0; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t :is(tr:hover td.fz1, td.fz1:has(input:checked), td.fz1:focus-within) input,
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t:has(tbody input:checked) td.fz1 input { display: inline-block; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t :is(tr:hover td.fz1, td.fz1:has(input:checked), td.fz1:focus-within) .sxp-n,
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t:has(tbody input:checked) td.fz1 .sxp-n { display: none; }
+/* lines only between groups: company | price & size || FinLit Prism (score and parts | trends) | 52 weeks | actions */
+:is(.sx-root, .cz-modal:has(table.sx-t)) .sx-t tbody td + td,
+:is(.sx-root, .cz-modal:has(table.sx-t)) .sx-t thead tr:not(.gh) th + th { border-left-color: transparent; }
+:is(.sx-root, .cz-modal:has(table.sx-t)) .sx-t :is(tbody td, thead tr:not(.gh) th):is(.ss-px, .sxp-tr1, .ss-act, .sxp-tr1 + * + *) { border-left: 1px solid var(--col-line, var(--border)); }
+:is(.sx-root, .cz-modal:has(table.sx-t)) .sx-t :is(tbody td.pzs-c, thead tr:not(.gh) th.pzs-h) { border-left: 2px solid color-mix(in srgb, var(--text) 30%, var(--s1)); }
+/* whole-row hover, frozen cells included */
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t tbody tr:hover > td { background-color: color-mix(in srgb, var(--gold) 7%, var(--s1)); }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t tbody tr.sx-sel > td { background-color: var(--gold-soft); }
+
+/* ---------- S8. The page uses the width on large screens ---------- */
+.wrap.scr-wrap.sx-root { max-width: 1640px; }
+
+/* ---------- S9. Page top: the screener switch beside the title; one status line ---------- */
+.sx-root .xsh { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; row-gap: 4px; padding: 16px 22px 12px; }
+.sx-root .xsh > .sp-eyebrow, .sx-root .xsh > .xsh-h1, .sx-root .xsh > .sp-desc { grid-column: 1; margin: 0; }
+.sx-root .xsh > .xsh-nav { grid-column: 2; grid-row: 1 / 4; align-self: center; margin: 0; }
+.sx-root .xsh > .xsh-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 8px; padding-top: 10px; }
+.sx-root .xsh .xsh-date { margin-right: auto; }
+.sx-root .xsh .xsh-h1 h1 { font-size: var(--ui-fs-sx45-title); line-height: 1.15; }
+@media (max-width: 1179px) {   /* "below 1,180 px it goes back under the description" */
+  .sx-root .xsh { grid-template-columns: minmax(0, 1fr); }
+  .sx-root .xsh > .xsh-nav { grid-column: 1; grid-row: auto; margin-top: 8px; }
+}
+
+/* ---------- S10. "No filters" on the count line ---------- */
+.sx-root .hf-none { color: var(--muted); font-weight: 500; }
+
+/* ---------- S11. Dark theme and small screens ---------- */
+:root[data-theme="dark"] :is(.sx-root, .cz-modal:has(table.sx-t)) .pzs-tb { background: color-mix(in srgb, var(--text) 18%, transparent); }
+@media (max-width: 760px) { .sx-root .xsh > .xsh-nav { overflow-x: auto; } }
+@media (max-width: 700px) {
+  :is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t :is(th, td).stick { min-width: 150px; max-width: 168px; }
+  :is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t td.stick small.sxp-sub { max-width: 112px; }
+  :is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t td.stick .co .gs-logo,
+  :is(.sx-root, .cz-modal:has(table.sx-t)) .sx-t .sxp-top .sxl-tag { display: none; }
+}
+
+/* ---------- S17. The header: FinLit Prism is one group (score, 4 fundamental, 2 technical pillars), named in a second row ---------- */
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.sx-t .gh.tg-sub th {
+  height: 24px; padding: 3px 12px; background: var(--s1); border-bottom: 1px solid var(--border); border-left: 0;
+  font: italic 600 var(--fs-12, 12px)/1.2 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); text-align: left; white-space: nowrap; vertical-align: middle;
+}
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.sx-t .gh.tg-sub th[data-k] { border-left: 1px solid var(--border); }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.sx-t .gh.tg-sub th[data-k="score"] { border-left: 0; }
+:is(.sx-root, .cz-modal:has(table.sx-t)) {
+  --sxp-tech: #4B4FC4;
+  --ui-fs-sx45-title: 30px;   /* S9: the page title */
+  --ui-fs-sx45-tag: 11px;     /* S6: the peer label beside the ticker */
+  --ui-fs-sx45-note: 11.5px;  /* S6: "Provisional" under the Prism score */
+}
+:root[data-theme="dark"] :is(.sx-root, .cz-modal:has(table.sx-t)) {
+  --sxp-tech: #A9ACFF;
+}
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.sx-t .gh.tg-sub th[data-k="tech"] { background: color-mix(in srgb, var(--sxp-tech) 8%, var(--s1)); color: var(--sxp-tech); }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.sx-t .gh.tg-sub .gh-lab { position: sticky; left: calc(var(--fz-end, 0px) + 12px); display: inline-block; }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.sx-t .gh.tg-sub .gh-sub { margin-left: 8px; font: normal 500 var(--fs-12, 12px)/1.2 var(--sans); letter-spacing: .02em; text-transform: none; color: var(--faint, var(--muted)); }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.sx-t .gh.tg-sub th.fz1, :is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.sx-t .gh.tg-sub th.fz3 { z-index: 4; }
+/* the scales only where the columns have room for them, so the row never widens the table */
+@media (max-width: 1439px) { :is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.sx-t .gh.tg-sub .gh-sub { display: none; } }
+@media (max-width: 760px) { :is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.sx-t .gh.tg-sub th { padding: 3px 10px; } }

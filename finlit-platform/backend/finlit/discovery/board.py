@@ -27,7 +27,13 @@ BROAD = ("Corporate Catalysts & Growth Signals", "Industrial Manufacturing & Cap
 DISPLAY = {"Corporate Catalysts & Growth Signals": "Corporate developments", "Industrial Manufacturing & Capex": "Industrial manufacturing & capex"}
 SHORT = {"Industrial Manufacturing & Capex": "Manufacturing", "Corporate Catalysts & Growth Signals": "Corporate", "EV & Automotive Technology": "EV & auto",
          "Renewable Energy & Power": "Renewables", "Healthcare & Life Sciences": "Healthcare", "Solar Technology": "Solar", "Battery & Energy Storage": "Batteries",
-         "Mobile & Electronics Manufacturing": "Electronics", "Financial Services & Trading": "Finance & trading", "Defence & Aerospace": "Defence"}
+         "Mobile & Electronics Manufacturing": "Electronics", "Financial Services & Trading": "Finance & trading", "Defence & Aerospace": "Defence",
+         # task #495: the Extended directory's new themes
+         "Bioenergy, Recycling & Circular Economy": "Bioenergy & recycling", "Blockchain & Digital Assets": "Blockchain", "Capital Goods & Machinery": "Capital goods",
+         "Digital Platforms & Consumer Internet": "Consumer internet", "Fintech & Digital Payments": "Fintech", "Hydrogen, Carbon & Climate Technology": "Hydrogen & climate",
+         "Immersive Media & XR": "Media & XR", "IoT & Smart Infrastructure": "IoT", "Power Equipment & Energy Infrastructure": "Power equipment",
+         "Quantum & Frontier Computing": "Quantum", "Robotics, Automation & Industry 4.0": "Robotics", "Software, SaaS & IT Services": "Software & IT",
+         "Specialty Chemicals & Industrial Inputs": "Specialty chemicals", "Telecom & Network Infrastructure": "Telecom"}
 # The events of "What changed" (signals.py sorts every filing into one): the business ones first, as the pack lists them.
 EVENTS = ("order", "capacity", "partnership", "mna", "fundraise", "rating", "management", "legal")
 NEWS_DAYS = 90
