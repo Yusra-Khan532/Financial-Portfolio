@@ -99,7 +99,7 @@ async def _behind(store, asofs) -> List[str]:
     return [f"lists on {d}, candles complete to {newest.isoformat()}" for d in days if d < newest.isoformat()]
 
 
-LAST_RUN_KEYS = ("asOf", "finishedAt", "results", "benchReady", "patternsHeld", "patternCoverage", "patternsChecked", "patternsLeftOut", "patternsSuspended", "patternsError",
+LAST_RUN_KEYS = ("asOf", "patternsAsOf", "finishedAt", "results", "benchReady", "patternsHeld", "patternCoverage", "patternsChecked", "patternsLeftOut", "patternsSuspended", "patternsError",
                  "historyScreens", "spellsOpened", "spellsClosed", "historyError", "closesRepaired")
 
 
