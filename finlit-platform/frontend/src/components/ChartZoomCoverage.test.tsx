@@ -39,7 +39,9 @@ const ZOOM = [
   // markets, flows, macro, sectors
   "pages/marketsIndex.tsx", "components/FlowsCharts.tsx", "pages/Macro.tsx",
   // funds, MF, ETFs
-  "mf/FundChart.tsx", "mf/AumWatch.tsx", "mf/H2HChart.tsx", "mf/Radar.tsx", "mf/ScoreHistory.tsx", "mf/ScoreCompare.tsx", "mf/screen/Graphics.tsx", "pages/FundInsights.tsx", "pages/Funds.tsx", "etf/EtfChart.tsx", "etf/Detail.tsx", "etf/Compare.tsx",
+  "mf/FundChart.tsx", "mf/AumWatch.tsx", "mf/H2HChart.tsx", "mf/Radar.tsx", "mf/ScoreHistory.tsx", "mf/ScoreCompare.tsx", "mf/screen/Graphics.tsx", "pages/FundInsights.tsx", "pages/Funds.tsx",
+  "mf/compare492/Sections.tsx", "mf/compare492/CompareChart.tsx", "mf/compare492/Table.tsx" /* task #492: the Compare page's growth of ₹100 chart and detailed table */,
+  "etf/EtfChart.tsx", "etf/Detail.tsx", "etf/Compare.tsx",
   // portfolio, dashboard, calculators, tools
   "pages/Portfolio.tsx", "holdings/HoldingsSection.tsx", "pages/SipCalculator.tsx", "pages/EpsCalculator.tsx", "pages/Dcf.tsx",
   "pages/OptionChain.tsx", "pages/Ipo.tsx", "pages/QuarterResults.tsx", "components/ipo/GmpRecord.tsx", "components/ipo/ReportCharts.tsx", "stock/own/OwnDeals.tsx", "components/AdvScatter.tsx", "components/TableZoom.tsx",
@@ -77,6 +79,7 @@ const EXEMPT: Record<string, string> = {
   "stock/IndustryCard.tsx": "section 05's Against its industry card (task #222): small bullet bars and table bars read with their printed figures, as the owner's pack draws them; no enlarge arrow in the pack",
   "landing/GoLiveMarkup.tsx": "the landing page from the go-live pack (task #407): pictures of the Prism and Mutual Fund Score cards (rings and part bars, each with its printed figure) and small icons; a sample, not a chart to study",
   "components/MfScoreShowcase.tsx": "the landing page's Mutual Fund Score card (task #239): small score rings and part bars, each read with its printed figure, as the Prism card above it; a sample, not a chart to study",
+  "mf/compare492/Score.tsx": "the Compare page's score rings and part bars (task #492): each shows one printed figure; the radar beside them is mf/Radar.tsx, which carries its own arrow",
   "components/AnswerText.tsx": "a small sketch of a series inside a FinLit AI answer (task #201); every figure is also in the answer's own text, so enlarging adds nothing",
   "components/ExploreTools.tsx": "decorative corner art on the six platform group cards; no data",
   "components/screener/presets/ScreensStrip.tsx": "the Ready-made screens strip's crown and group icons (task #64, N-38); no data",

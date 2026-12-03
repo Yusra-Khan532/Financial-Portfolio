@@ -9,18 +9,18 @@ import { visits } from "../lib/recentVisits";
 import { useDocTitle } from "../lib/title";
 import { dateIN, nf } from "../lib/format";
 import {
-  AUM_BUCKETS, CHECKS, EMPTY_QUERY, PAGE_DEFAULTS, GROWTH_RETURNS_LABEL, RETURN_LABELS, TRAY_MAX, catNames, growthFigure, categoryShort, compareUrl, effectiveQuery, navFull, navText, parseIds, parseQuery, pctText, queryToParams, readCols, rememberName, rowSortValue, subCats, tone, trayName,
+  AUM_BUCKETS, CHECKS, PAGE_DEFAULTS, TRAY_MAX, catNames, categoryShort, compareUrl, effectiveQuery, navFull, navText, parseIds, parseQuery, pctText, queryToParams, readCols, rememberName, rowSortValue, subCats, tone, trayName,
   useFundCompare, useFundDetail, useFundFacts, useFundFilters, useFundList, useFundPortfolio, useHotList, useTray, writeCols,
-  tabDefaults, type ColId, type CompareFund, type FundDetail, type FundRow, type ListQuery, type RangeKey, type SortKey,
+  tabDefaults, type ColId, type FundDetail, type FundRow, type ListQuery, type RangeKey, type SortKey,
 } from "../lib/mf";
 import { keyLabel, selectionTitle, tabLabel } from "../lib/mfCategories";
 import { ColumnPicker, Controls, Pager } from "../mf/Controls";
 import { CategoryPicker, cardOn } from "../mf/Dashboard";
-import { FundChart, SERIES_STYLE } from "../mf/FundChart";
+import { FundChart } from "../mf/FundChart";
 import { FundTable } from "../mf/FundTable";
 import { LoadingNotice, SortPills, SummaryCards } from "../mf/Summary";
 import { summarise } from "../lib/mfSummary";
-import { Fig, Foot, GTerm, PlanChip, planLabel } from "../mf/Bits";
+import { Fig, Foot, GTerm, planLabel } from "../mf/Bits";
 import { FactsCard } from "../mf/Facts";
 import { AumWatchPanel } from "../mf/AumWatch";
 import { FundGlance, FundSectionNav } from "../mf/FundGlance";
@@ -29,7 +29,12 @@ import { PageHeader, type PageHeaderProps } from "../components/PageHeader";
 import { HoldingsSection } from "../holdings";
 import { FundScoreCard } from "../mf/ScoreCard";
 import { MF_METHOD_URL, MF_SCORE_COMPLIANCE } from "../lib/mfScore";
-import { ScoreCompare } from "../mf/ScoreCompare";
+import { useScores } from "../lib/mfScore";
+import { overview } from "../lib/fundCompare492";
+import { ChartCard, Hero, HowTo, Method, Overview, RANGE_BUTTONS, Schemes } from "../mf/compare492/Sections";
+import { ScoreSection } from "../mf/compare492/Score";
+import { DetailTable } from "../mf/compare492/Table";
+import "../styles/fundcompare492.css";   // task #492: the compare page only (every rule under .fcx)
 import { FundHeadToHead } from "./FundHeadToHead";
 import { SimilarFunds } from "../mf/SimilarFunds";
 import { FundOverlap } from "../mf/FundOverlap";   // task #491: Portfolio Overlap & Diversification, under the NAV chart
@@ -70,7 +75,6 @@ const Problem = ({ title, text, retry }: { title: string; text: string; retry?: 
 /** Periods that live in the Risk area of a scheme's page only (never as list or compare columns). */
 const OTHER_PERIODS: { k: "1m" | "6m" | "3y"; label: string }[] = [{ k: "1m", label: "1 month" }, { k: "6m", label: "6 months" }, { k: "3y", label: "3 years, per year" }];
 const axisFmt = (v: number) => nf(v, Math.abs(v) >= 1000 ? 0 : Math.abs(v) >= 100 ? 1 : 2);
-const shortAmc = (a: string) => a.replace(/\s*mutual fund\s*$/i, "");
 
 // ================================================================================================ list
 
@@ -493,135 +497,63 @@ export function FundDetailPage() {
 
 // ================================================================================================ compare
 
-const RANGE_BUTTONS: RangeKey[] = ["1M", "6M", "1Y", "3Y", "5Y", "10Y", "MAX"];
-
-function Picker({ ids, onAdd }: { ids: number[]; onAdd: (code: number) => void }) {
-  const [text, setText] = useState("");
-  const [debounced, setDebounced] = useState("");
-  useEffect(() => { const t = window.setTimeout(() => setDebounced(text.trim()), 300); return () => window.clearTimeout(t); }, [text]);
-  const res = useFundList({ ...EMPTY_QUERY, q: debounced.length >= 2 ? debounced : "", size: 25, option: "Growth", status: "active" });   // the compare picker: Growth options still publishing, as before
-  const show = debounced.length >= 2 ? (res.data?.items || []) : [];
-  return (
-    <div className="mf-picker">
-      <label className="mf-search"><Icon name="search" /><span className="sr-only">Find a scheme to add</span>
-        <input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Add a scheme: type its name, e.g. axis large cap direct" autoComplete="off" disabled={ids.length >= TRAY_MAX} /></label>
-      {ids.length >= TRAY_MAX && <p className="faint">You are comparing the most schemes this page can show ({TRAY_MAX}). Remove one to add another.</p>}
-      {show.length > 0 && (
-        <ul className="mf-results" aria-label="Matching schemes">{show.map((r) => (
-          <li key={r.code}><span><b>{r.name}</b><small>{shortAmc(r.amc)} · <PlanChip plan={r.plan} option={r.option} category={r.category} /></small></span>
-            <button className="btn" disabled={ids.includes(r.code)} onClick={() => { onAdd(r.code); setText(""); }}>{ids.includes(r.code) ? "Added" : "Add"}</button></li>))}</ul>)}
-      {debounced.length >= 2 && !res.isFetching && !show.length && <p className="muted">No Growth-option scheme matches “{debounced}”. Returns are compared for Growth options.</p>}
-    </div>
-  );
-}
-
-/** Task #281: an IDCW option compared shows its same-plan Growth option's return, labelled as that option's (before payouts), never as its own. */
-function GrowthFig({ f, k }: { f: CompareFund; k: "r1y" | "r5y" }) {
-  const g = f.growthReturns;
-  if (!g || g[k] == null) return null;
-  return <span className="mf-grf" title={`${GROWTH_RETURNS_LABEL}: ${g.name} (${f.plan}, Growth). This option's own NAV change is not shown because payouts would make it wrong.`}>
-    <Fig v={g[k]} d={2} /><small className="mf-gr">{GROWTH_RETURNS_LABEL}</small></span>;
-}
-
-function CompareTable({ funds }: { funds: CompareFund[] }) {
-  const notes: string[] = [];
-  const mark = (why: string | null | undefined, who: string) => { if (!why) return null; const text = `${who}: ${why}`; let i = notes.indexOf(text); if (i < 0) { notes.push(text); i = notes.length - 1; } return String.fromCharCode(97 + (i % 26)); };
-  const val = (v: number | null, why: string | null, who: string, o: { d?: number; plain?: boolean; plus?: boolean } = {}) => {
-    if (v != null) return <Fig v={v} d={o.d ?? 2} plain={o.plain} plus={o.plus} />;
-    const m = mark(why, who);
-    return <span className="mf-na" aria-label={`No figure. ${why || ""}`}>—{m && <sup>{m}</sup>}</span>;
-  };
-  const rows: { label: React.ReactNode; cell: (f: CompareFund) => React.ReactNode; head?: boolean }[] = [
-    { label: "Fund house", cell: (f) => shortAmc(f.amc) }, { label: "Category", cell: (f) => categoryShort(f.category) },
-    { label: "Plan and option", cell: (f) => <PlanChip plan={f.plan} option={f.option} category={f.category} /> },
-    { label: <GTerm id="net-asset-value-nav">Latest NAV</GTerm>, cell: (f) => <>{navText(f.nav)}<small className="muted"> {f.navDate ? dateIN(f.navDate, { day: "numeric", month: "short" }) : ""}</small></> },
-    { label: "Returns", head: true, cell: () => null },
-    { label: RETURN_LABELS.d1, cell: (f) => val(f.change?.pct ?? null, f.active ? "The previous NAV is not on file yet." : "Stopped publishing NAVs.", shortName(f) + ", 1 day") },
-    { label: RETURN_LABELS.y1, cell: (f) => f.returns["1y"].value == null && growthFigure(f, "r1y") != null ? <GrowthFig f={f} k="r1y" /> : val(f.returns["1y"].value, f.returns["1y"].why, shortName(f) + ", 1 year") },
-    { label: RETURN_LABELS.y5, cell: (f) => f.returns["5y"].value == null && growthFigure(f, "r5y") != null ? <GrowthFig f={f} k="r5y" /> : val(f.returns["5y"].value, f.returns["5y"].why, shortName(f) + ", 5 year") },
-    { label: "Risk", head: true, cell: () => null },
-    { label: <><GTerm id="volatility">Volatility</GTerm> 1 year</>, cell: (f) => val(f.risk.vol1y.value, f.risk.vol1y.why, shortName(f) + ", volatility 1 year", { plain: true, plus: false }) },
-    { label: <><GTerm id="volatility">Volatility</GTerm> 3 years</>, cell: (f) => val(f.risk.vol3y.value, f.risk.vol3y.why, shortName(f) + ", volatility 3 years", { plain: true, plus: false }) },
-    { label: <><GTerm id="drawdown">Largest fall</GTerm></>, cell: (f) => val(f.risk.maxDrawdown.value, f.risk.maxDrawdown.why, shortName(f) + ", largest fall", { plus: false }) },
-    { label: "NAV history", cell: (f) => (f.history.source === "amfi" ? "AMFI" : f.history.source === "mirror" ? "Mirror of AMFI data" : "Not loaded") },
-  ];
-  const body = rows.map((r, i) => r.head ? <tr key={i} className="mf-grp"><th scope="colgroup" colSpan={funds.length + 1}>{r.label}</th></tr>
-    : <tr key={i}><th scope="row">{r.label}</th>{funds.map((f) => <td key={f.code}>{r.cell(f)}</td>)}</tr>);
-  return (
-    <>
-      <div className="tw"><table className="mf-cmp">
-        <caption className="sr-only">Side-by-side comparison of the chosen schemes</caption>
-        <thead><tr><th scope="col"><span className="sr-only">Measure</span></th>{funds.map((f, i) => (
-          <th scope="col" key={f.code}><i className="mf-sw" style={{ borderColor: SERIES_STYLE[i].color, borderTopStyle: i === 0 ? "solid" : i === 1 ? "dashed" : "dotted" }} aria-hidden="true" /><Link to={`/funds/${f.code}`}>{f.name}</Link></th>))}</tr></thead>
-        <tbody>{body}</tbody>
-      </table></div>
-      <ScoreCompare codes={funds.map((f) => f.code)} names={funds.map(shortName)} />
-      {notes.length > 0 && <ol className="mf-notes faint" aria-label="Why some figures are blank">{notes.map((n, i) => <li key={i} value={i + 1}><sup>{String.fromCharCode(97 + (i % 26))}</sup> {n}</li>)}</ol>}
-    </>
-  );
-}
-const shortName = (f: CompareFund) => (f.name.length > 40 ? f.name.slice(0, 38) + "…" : f.name);
-
 /** /funds/compare: the head-to-head Fund Compare by default; the 2 to 4 scheme compare when the address has ?ids= (also empty, from its link). */
 export function FundComparePage() {
   const [sp] = useSearchParams();
   return sp.has("ids") ? <FundMultiCompare /> : <FundHeadToHead />;
 }
 
+/** Task #492 (the team's redesign brief, 3 Dec 2026): hero, how to use, the schemes, an overview of what stands out, the Mutual Fund Score, the ₹100 chart,
+ *  task #491's portfolio overlap, the grouped table, then methodology and questions. The figures are /api/mf/compare's, /api/mf/scores' and each scheme's
+ *  facts and portfolio, as before; nothing is worked out anew. Styles: styles/fundcompare492.css, all under .fcx (this page only). */
 function FundMultiCompare() {
-  useDocTitle("Compare mutual funds", "Put 2 to 4 mutual fund schemes side by side: NAV, returns, risk, a rebased NAV chart and how much their holdings overlap. Information only.");
-  const { toast } = useUI();
+  useDocTitle("Compare mutual funds", "Put 2 to 4 mutual fund schemes side by side: an overview, the Mutual Fund Score, growth of ₹100, returns, risk, costs and how much their holdings overlap. Information only.");
+  const { toast, has } = useUI();
   const [sp, setSp] = useSearchParams();
   const ids = useMemo(() => parseIds(sp.get("ids")), [sp]);
   const rangeParam = sp.get("range");
   const range: RangeKey = RANGE_BUTTONS.includes(rangeParam as RangeKey) ? (rangeParam as RangeKey) : "1Y";
   const [tray] = useTray();
   const { data, error, isFetching, refetch } = useFundCompare(ids, range);
+  const scoresQ = useScores(ids, ids.length >= 2);
+  const locked = !has("gold") || !!scoresQ.data?.locked;
   const put = (next: number[], r: RangeKey = range) => setSp((() => { const p = new URLSearchParams(); p.set("ids", next.join(",")); if (r !== "1Y") p.set("range", r); return p; })(), { replace: true });
+  const [said, setSaid] = useState("");
+  const tell = (msg: string) => { setSaid(msg); toast(msg); };
+  const funds = (data?.funds.filter((f) => ids.includes(f.code)) ?? []).sort((a, b) => ids.indexOf(a.code) - ids.indexOf(b.code));
+  const names = funds.map((f) => f.name);   // complete names everywhere (the team: "show complete scheme names wherever possible")
+  const runDate = (scoresQ.data as { runDate?: string | null } | undefined)?.runDate ?? null;
+  const items = useMemo(() => overview(funds, names, locked ? null : scoresQ.data?.items ?? null, locked, runDate), [data, scoresQ.data, locked]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const ready = ids.length >= 2 && !!data;
 
   return (
-    <>
-      {HEAD("Mutual funds, side by side.", "Put two to four schemes next to each other: NAV, returns, risk, a chart that starts every fund at 100 and how much their holdings overlap. Information only.")}
-      <div className="wrap mf">
-        <div className="card mf-card mf-setup">
-          <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>Schemes to compare</h3>
-            {ids.length >= 2 && <button className="btn" onClick={() => { navigator.clipboard?.writeText(location.href).then(() => toast("Link to this comparison copied."), () => toast(location.href)); }}><Icon name="spark" />Copy link</button>}</div>
-          {ids.length > 0 && (
-            <ul className="mf-chosen" aria-label="Chosen schemes">{ids.map((c, i) => { const f = data?.funds.find((x) => x.code === c); return (
-              <li key={c}><i className="mf-sw" style={{ borderColor: SERIES_STYLE[i].color, borderTopStyle: i === 0 ? "solid" : i === 1 ? "dashed" : "dotted" }} aria-hidden="true" /><span>{f ? f.name : `Scheme ${c}`}</span>
-                <button className="mf-x" aria-label={`Remove ${f ? f.name : c}`} onClick={() => put(ids.filter((x) => x !== c))}>×</button></li>); })}</ul>)}
-          <Picker ids={ids} onAdd={(c) => put([...ids, c])} />
-          {ids.length < 2 && (
-            <div className="pm-empty mf-empty"><b>Choose at least two schemes.</b>
-              <p>Search above, or tick “compare” boxes on the <Link to="/funds">scheme list</Link> and press Compare.</p>
-              {tray.length >= 2 && <button className="btn primary" onClick={() => put(tray)}>Compare the {tray.length} you chose in the list</button>}
-              <p><Link to="/funds/compare">Or compare two funds of one category head to head</Link>: returns, risk, consistency and costs, against the category average.</p></div>)}
-        </div>
+    <div className="fcx">
+      <Hero />
+      <div className="wrap mf fcx-body">
+        <HowTo />
+        <Schemes ids={ids} funds={data?.funds} tray={tray} onUseTray={() => put(tray)}
+          onAdd={(c, name) => { put([...ids, c]); tell(`Added ${name} to the comparison.`); }}
+          onRemove={(c, name) => { put(ids.filter((x) => x !== c)); tell(`Removed ${name} from the comparison.`); }}
+          onCopy={() => { navigator.clipboard?.writeText(location.href).then(() => toast("Link to this comparison copied."), () => toast(location.href)); }} />
+        <p className="sr-only" aria-live="polite">{said}</p>
 
         {ids.length >= 2 && error && !data && <Problem title="This comparison is unavailable right now" text={(error as { status?: number }).status === 404 ? "One of these schemes could not be found." : "Please try again in a moment."} retry={() => refetch()} />}
         {ids.length >= 2 && !data && !error && <div className="card" aria-busy="true"><div className="skeleton" style={{ height: 360 }} /></div>}
-        {ids.length >= 2 && data && (
+        {ready && (
           <>
-            <div className="card mf-card" aria-busy={isFetching}>
-              <ChartZoom label="NAV, every scheme starting at 100" className="cz-r">
-              <div className="card-h"><h3><span className="ci"><Icon name="line" /></span>NAV, every scheme starting at 100</h3>
-                <div className="seg" role="group" aria-label="Chart range">{RANGE_BUTTONS.map((k) => <button key={k} aria-pressed={k === range} onClick={() => put(ids, k)}>{k === "MAX" ? "Max" : k}</button>)}</div></div>
-              {data.chart ? (
-                <>
-                  <FundChart base={100} format={(v) => nf(v, 1)} label={`NAV of the chosen schemes, rebased to 100 on ${dateIN(data.chart.from)}`}
-                    series={data.chart.series.map((s) => ({ key: String(s.code), label: shortName(data.funds.find((f) => f.code === s.code)!), t: s.t, v: s.v }))} />
-                  <p className="faint mf-fine">Each line starts at 100 on {dateIN(data.chart.from)} (the latest start date among the schemes for this range) and follows that scheme's NAV. It is a picture of past NAVs, not a forecast.</p>
-                </>) : <p className="muted mf-pad">{data.chartNote}</p>}
-              </ChartZoom>
-            </div>
-            <FundOverlap funds={data.funds} />
-            <div className="card mf-card"><div className="card-h"><h3><span className="ci"><Icon name="table" /></span>The numbers</h3></div><CompareTable funds={data.funds} />
-              <p className="faint mf-fine">1 year is the total change in NAV over the year; 5 year is a yearly rate (CAGR), not the five-year total. Only Growth options have returns, because payouts change the NAV of IDCW options. Different plans of one fund differ only by cost. Fund size, costs and the full holdings are on each scheme's own page.</p></div>
-            {data.funds.some((f) => f.history.source === "mirror") && <p className="mf-note" role="note"><Icon name="info" /><span>Some NAV history here comes from a third-party mirror of AMFI data (api.mfapi.in), after its newest NAV was checked against AMFI's.</span></p>}
-            <Foot facts={data} history={data.funds.find((f) => f.history.source === "mirror")?.history} />
+            <Overview items={items} />
+            <ScoreSection codes={funds.map((f) => f.code)} names={names} items={scoresQ.data?.items ?? []} locked={locked} loading={scoresQ.isLoading} runDate={runDate} />
+            <ChartCard data={data} funds={funds} names={names} range={range} onRange={(k) => put(ids, k)} busy={isFetching} />
+            {/* task #491's Portfolio Overlap & Diversification: right under the ₹100 chart and before the detailed table, in the schemes' order (their colours) */}
+            <section className="fcx-sec fcx-mfo" aria-labelledby="fcx-mfo-h" id="fcx-overlap">
+              <div className="fcx-sh"><h2 id="fcx-mfo-h">Portfolio overlap &amp; diversification</h2></div>
+              <FundOverlap funds={funds} />
+            </section>
+            <DetailTable funds={funds} names={names} scores={scoresQ.data?.items ?? []} locked={locked} />
           </>)}
-        {ids.length < 2 && <Foot facts={null} />}
+        <Method facts={data ?? null} mirror={!!data?.funds.some((f) => f.history.source === "mirror")} />
+        {ready ? <Foot facts={data} history={data.funds.find((f) => f.history.source === "mirror")?.history} /> : <Foot facts={null} />}
       </div>
-    </>
+    </div>
   );
 }

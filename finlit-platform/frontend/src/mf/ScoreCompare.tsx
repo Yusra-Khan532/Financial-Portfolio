@@ -20,7 +20,7 @@ const cellOf = (locked: boolean, v: number | null | undefined, why?: string | nu
   locked ? <span className="mf-na" title="Part of the Gold plan"><Icon name="lock" /><span className="sr-only">Locked: Gold plan</span></span>
     : v == null ? <span className="mf-na" title={why || "No score"}>—</span> : <b className={"mfs-pv b-" + bandOf(v)}>{scoreText(v)}</b>;
 
-function Lines({ codes, names }: { codes: number[]; names: string[] }) {
+export function Lines({ codes, names }: { codes: number[]; names: string[] }) {
   const h = useManyHistory(codes);
   const series = codes.map((c) => (h.data?.series?.[`mf:${c}`] || []).filter((p) => p.final != null));
   const all = series.flat();
