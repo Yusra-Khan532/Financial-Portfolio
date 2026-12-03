@@ -169,3 +169,7 @@ export const SIBLINGS: Record<"sectors" | "portfolios" | "fundCalcs" | "riskRati
 
 /** A section bar shows only when the page has this many sections or more. */
 export const SECTION_BAR_MIN = 4;
+
+/** Task #502 (dev pack 44): the company report's own route, /stocks/{symbol} (the only route under /stocks). The shell adds the class
+ *  "co-report" there, which scopes the report's surface, edge and contrast rules (styles/task502a.css). */
+export const isCompanyReport = (pathname: string) => /^\/stocks\/[^/]+\/?$/.test(pathname);

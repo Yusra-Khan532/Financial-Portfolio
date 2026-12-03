@@ -239,3 +239,10 @@
   --ui-tech-up2-ink: #9fe0b8; --ui-tech-up-ink: #9fe0b8; --ui-tech-dn-ink: #f4a9a2; --ui-tech-dn2-ink: #f4a9a2;
   --ui-watch-ink: #e3b55c;
 }
+
+/* Task #502 (dev pack 44, C6): the company report's contrast fixes in light, each at 4.5:1 or more on its background (measured on 2 Dec):
+   the GOLD pill on the Prism card (1.8 -> 5.7), amber "In simple words" and "Macro backdrop" (2.1 / 3.2 -> 5.7), and the Prism component chips Healthy / Strong (3.6 -> 5.5), Average (4.1 -> 5.8) and Poor (3.9 -> 5.6). Used by styles/task502a.css. */
+:root[data-theme="light"] {
+  --ui-cr-ink-gold: #7A5B16; --ui-cr-line-gold: #C9A24E; --ui-cr-ink-amber: #8A5A10;
+  --ui-cr-ink-green: #0B5A39; --ui-cr-ink-ochre: #6F4100; --ui-cr-ink-red: #8F1F25;
+}

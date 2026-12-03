@@ -22,6 +22,11 @@
   --rep-a: #12241C; --rep-b: #0D1B15; --rep-border: #254135; --band-a: #14281F; --band-b: #0D1B15; --foot-a: #12241C; --foot-b: #0A1510; --pop-bg: #152820; --tape-bg: #0A1510;
   --glow: radial-gradient(110% 120% at 80% 0%, rgba(93, 153, 127, .30), rgba(23, 49, 37, 0) 72%);
   --page-glow: var(--glow);
+  /* task #502 (dev pack 44, C1 and C7), used by the company report only (styles/task502a.css):
+     --page-fill is exactly the body's background below (keep the two the same), so the sticky section bar shows the page behind it;
+     --ui-cr-frame is the clear edge of every box that sits on the page (2.7:1 against #173125; #325546 was 1.7:1, #254135 1.3:1) */
+  --page-fill: #173125 radial-gradient(110% 120% at 80% 0%, rgba(93, 153, 127, .30), #173125 72%) fixed;
+  --ui-cr-frame: #4A7563;
 }
 :root[data-theme="dark"] body { background: #173125 radial-gradient(110% 120% at 80% 0%, rgba(93, 153, 127, .30), #173125 72%) fixed; background-color: #173125; }
 /* The few dark blocks with their own colours: the Prism cards (company page and Prism report) and the dashboard's market summary. */
