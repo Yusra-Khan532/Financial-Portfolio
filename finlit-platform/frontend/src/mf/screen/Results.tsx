@@ -16,6 +16,7 @@ import { isEtfCategory, ScoreCell } from "../ScoreCell";
 import type { ScoreItem } from "../../lib/mfScore";
 import "../../styles/task451.css";   // task #451: an IDCW row's Growth-option figures in italics, no words under them
 import "../../styles/task454.css";   // task #454: the table's colour rule
+import "../../styles/task489.css";   // task #489: the heading row a step darker than the rows, so it reads as the column headings
 
 type Tone = "pos" | "neg" | "";
 type ToneNote = { t: Tone; note: string };
