@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 // Task #451 (team, 28 Nov 2026: "when clicking on the check box we can see this UI issue correct it. the 3rd image shows what we have to remove from the
 // content"): on the Mutual Fund Screener an IDCW row's stand-in figures (the same plan's Growth option's returns and score) no longer carry the words
-// "Growth option's returns (before payouts)" / "Growth option's score" under them. The figure is in italics (task #476: no dotted underline); the words stay in
-// the hover text and for screen readers, and the note under the table explains the italics.
+// "Growth option's returns (before payouts)" / "Growth option's score" under them. Task #476: no dotted underline. Founder, 3 Dec 2026 ("why there is two ways
+// of fonts of the numbers ... Put in a uniform way"): no italics either; the figure is upright like every other, with a small "G" after it (as on the Mutual
+// funds list); the words stay in the hover text and for screen readers, and the note under the table says what the G means.
 import { cleanup, render } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -29,7 +30,7 @@ function table() {
 }
 
 describe("task #451: no Growth-option words under an IDCW row's figures on the screener", () => {
-  it("the returns show the figure only, in italics, with the words in the hover text and for screen readers", () => {
+  it("the returns show the figure and a small G only, with the words in the hover text and for screen readers", () => {
     const { container } = table();
     const figs = container.querySelectorAll(".mfs-grf451");
     expect(figs.length).toBe(3);
@@ -37,6 +38,9 @@ describe("task #451: no Growth-option words under an IDCW row's figures on the s
       expect(f.querySelector("small"), f.innerHTML).toBeNull();
       expect(f.getAttribute("title")).toContain(GROWTH_RETURNS_LABEL);
       expect(f.querySelector(".sr-only")!.textContent).toContain(GROWTH_RETURNS_LABEL);
+      const mark = f.querySelector(".mf-gfig .mf-gmark")!;
+      expect(mark.textContent).toBe("G");
+      expect(mark.getAttribute("aria-hidden")).toBe("true");   // screen readers hear the words instead
     }
     expect(container.querySelector(".mf-gr")).toBeNull();
   });
@@ -45,11 +49,12 @@ describe("task #451: no Growth-option words under an IDCW row's figures on the s
     const cell = container.querySelector(".mfs-cell")!;
     expect(cell.querySelector(".mfs-inh")).toBeNull();
     expect(cell.querySelector(".mfs-pv-inh")).toBeTruthy();
+    expect(cell.querySelector(".mfs-pv-inh .mf-gmark")!.textContent).toBe("G");
     expect(cell.getAttribute("title")).toContain(GROWTH_SCORE_LABEL);
     expect(cell.querySelector(".sr-only")!.textContent).toContain(GROWTH_SCORE_LABEL);
     expect(cell.textContent).toContain("Average");
   });
-  it("the note under the table says what the italics mean", () => {
+  it("the note under the table says what the G means", () => {
     const { getByTestId } = table();
     expect(getByTestId("plan-note").textContent).toContain(IDCW_NOTE);
     // the note must be true on a phone and with a keyboard: the figures have no tap or focus tip, so it does not ask for one
@@ -59,8 +64,9 @@ describe("task #451: no Growth-option words under an IDCW row's figures on the s
     const { container } = render(<ScoreCell item={inherited} locked={false} why="" />);
     expect(container.querySelector(".mfs-inh")!.textContent).toBe(GROWTH_SCORE_LABEL);
     expect(container.querySelector(".mfs-pv-inh")).toBeNull();
+    expect(container.querySelector(".mf-gmark")).toBeNull();
   });
-  it("the italics style is scoped to the screener table", () => {
+  it("the style is scoped to the screener table", () => {
     const css = readFileSync(resolve(process.cwd(), "src/styles/task451.css"), "utf8");
     for (const rule of css.split("}").filter((r) => r.includes("{"))) expect(rule.trim().replace(/\/\*[\s\S]*?\*\//g, "").trim()).toMatch(/^\.mfs-table /);
   });
@@ -68,13 +74,24 @@ describe("task #451: no Growth-option words under an IDCW row's figures on the s
 
 describe("#476 no lines under the figures of the Mutual Fund Screener", () => {
   const css = readFileSync(resolve(process.cwd(), "src/styles/task451.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-  it("an IDCW row's Growth-option return and score are in italics, with no underline (the screenshot's dotted lines under 6.3%)", () => {
+  it("an IDCW row's Growth-option return and score have no underline (the screenshot's dotted lines under 6.3%)", () => {
     expect(css).not.toMatch(/text-decoration|underline/);
-    expect(css).toMatch(/\.mfs-table td \.mfs-grf451 \{[^}]*font-style: italic;/);
-    expect(css).toMatch(/\.mfs-table td \.mfs-pv\.mfs-pv-inh \{ font-style: italic; \}/);
+  });
+  it("founder, 3 Dec 2026: one upright font for every figure, no italics; the small G is the only mark", () => {
+    expect(css).not.toMatch(/italic/);
+    expect(css).toMatch(/\.mfs-table td \.mfs-grf451 \{[^}]*font-style: normal;/);
+    expect(css).toMatch(/\.mfs-table td \.mfs-pv\.mfs-pv-inh \{ font-style: normal; \}/);
+    // the same G as the Mutual funds list: size, weight and colour
+    const list = readFileSync(resolve(process.cwd(), "src/styles/mf341.css"), "utf8");
+    const decl = (src: string, sel: string) => new RegExp(sel.replace(/[.]/g, "\\.") + String.raw`\s*\{([^}]*)\}`).exec(src)![1];
+    for (const p of ["font-size: var(--fs-12)", "font-weight: 600", "color: var(--muted)"]) {
+      expect(decl(list, ".mf-list .mf-table td .mf-gmark")).toContain(p);
+      expect(decl(css, ".mfs-table td .mf-gmark")).toContain(p);
+    }
   });
   it("the note under the table no longer speaks of an underline", () => {
-    expect(IDCW_NOTE).toBe("On an IDCW (payout) row, a return or score in italics is the same plan's Growth option's, before payouts.");
+    expect(IDCW_NOTE).toBe("On an IDCW (payout) row, a return or score marked G is the same plan's Growth option's, before payouts.");
+    expect(IDCW_NOTE).not.toMatch(/italic/i);
     expect(IDCW_NOTE).not.toMatch(/underline|dotted|line/i);
   });
 });
