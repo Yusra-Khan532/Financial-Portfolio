@@ -59,12 +59,13 @@ export const MENU: MenuGroup[] = [
     i("/graphs/advanced", "Correlation charts", "How two measures move together, with tested trend lines", "spark"),
   ] },
   // task #499 (developer file 43, data/pages.json): every page's line is the pack's i text, word for word (the calculators lost their full stops)
-  { id: "calc", title: "Valuation & SIP calculators", line: "Fair value, P/E, DCF, SIP growth, XIRR, Sharpe and Sortino", short: "Calculators", icon: "gauge", items: [
+  { id: "calc", title: "Valuation & SIP calculators", line: "Fair value, P/E, DCF, SIP growth, Sharpe and Sortino", short: "Calculators", icon: "gauge", items: [
     i("/eps-calculator", "P/E, EPS & PEG calculator", "Estimate earnings per share and explore P/E and PEG", "gauge"),
     i("/dcf", "DCF valuation calculator", "Estimate intrinsic value using projected future cash flows", "rupee", { gold: true }),
     i("/reverse-valuation", "Reverse valuation", "Solve for the growth, margin, exit multiple or return today's price assumes", "gauge", { gold: true }),
     i("/sip-calculator", "SIP calculator", "Project potential wealth creation through monthly investments", "spark"),
-    i("/xirr-calculator", "XIRR calculator", "The yearly return on SIPs, lump sums and withdrawals made on different dates", "percent", { newUntil: "2026-12-28" }),   // task #439
+    // task #484 (team, 1 Dec 2026: "remove this calculator from here. just add it as a calculated column in mutual fund and mutual fund screener section and also
+    // in reports"): the XIRR calculator is off every menu; the page still opens at /xirr-calculator (founder: menus only). SIP XIRR is a column instead.
     // task #474: two calculators from the team's method note, free like the SIP calculator
     i("/sharpe-ratio-calculator", "Sharpe ratio calculator", "Return above the risk-free rate for each unit of volatility", "balance", { newUntil: "2026-12-28" }),
     i("/sortino-ratio-calculator", "Sortino ratio calculator", "Return above a minimum for each unit of downside, counting only the falls", "shield", { newUntil: "2026-12-28" }),

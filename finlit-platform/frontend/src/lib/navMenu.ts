@@ -63,8 +63,13 @@ export const showsNew = (p: Pick<NavItem, "to" | "newUntil">, now: number = Date
 
 /** Every page with an address, in menu order: the 46 pages of the ten sections (the Pages tab with nothing typed, "46 pages" today). */
 export const PAGES: MenuPage[] = SECTIONS.flatMap((s) => s.pages);
-/** What a typed search looks through: the Dashboard too (the pack's ALL list); Help has no address and is not a page. */
-export const SEARCHABLE: MenuPage[] = [{ ...DASHBOARD, gid: "dash" }, ...PAGES];
+/** Task #484 (team, 1 Dec 2026, red box on the XIRR calculator in the side menu: "remove this calculator from here"): pages that are off every menu
+ *  (side menu, flyouts, All pages, top bar) but still open by their address, so typing their name in search still finds them (founder: menus only). */
+export const UNLISTED: MenuPage[] = [
+  { to: "/xirr-calculator", label: "XIRR calculator", sub: "The yearly return on SIPs, lump sums and withdrawals made on different dates", icon: "percent", gid: "calc" },
+];
+/** What a typed search looks through: the Dashboard too (the pack's ALL list), and the unlisted pages; Help has no address and is not a page. */
+export const SEARCHABLE: MenuPage[] = [{ ...DASHBOARD, gid: "dash" }, ...PAGES, ...UNLISTED];
 /** The All tab's PAGES section with nothing typed (the pack: MF portfolio, Research, Screener, Results). */
 export const SUGGESTED_PAGES: MenuPage[] = ["/mf-portfolio", "/research", "/screener", "/results"].map((to) => PAGES.find((p) => p.to === to)!);
 /** A section's heading by id ("Dashboard" for the Dashboard). */

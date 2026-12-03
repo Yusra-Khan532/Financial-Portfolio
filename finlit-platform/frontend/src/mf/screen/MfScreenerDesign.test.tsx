@@ -202,7 +202,7 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
   it("the table's columns carry the pack's names, and each fund reads 'house · plan · option' then its category (task #453: the NAV has its own column)", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
     const heads = [...document.querySelectorAll(".mfs-table thead th")].map((th) => th.textContent!.replace(/[▲▼]/g, "").trim());
-    expect(heads.slice(1)).toEqual(["Mutual Fund Score", "NAV", "1 year", "3 yrs a year", "5 yrs a year", "Expense", "Size", "Volatility 3 yrs", "Biggest fall", "Rank 3 yrs"]);
+    expect(heads.slice(1)).toEqual(["Mutual Fund Score", "NAV", "1 year", "3 yrs a year", "5 yrs a year", "SIP 3 yrs (XIRR)", "SIP 5 yrs (XIRR)", "Expense", "Size", "Volatility 3 yrs", "Biggest fall", "Rank 3 yrs"]);   // task #484: SIP XIRR columns
     const cell = document.querySelector(".mfs-table tbody th.mfs-n")!;
     expect(cell.querySelectorAll("small")[0].textContent).toMatch(/^Alpha Mutual Fund/);
     expect(cell.querySelector(".mfs-nav")!.textContent).toMatch(/^Mid Cap/);
