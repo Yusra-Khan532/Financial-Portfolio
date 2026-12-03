@@ -67,7 +67,7 @@ describe("the pack's page list (data/pages.json), word for word", () => {
   });
   it("every page: its name, its link, its i text and its order; NEW and the Gold mark where the pack marks them", () => {
     for (const g0 of GROUPS.filter((x) => x.id !== "dash")) {
-      const g = { ...g0, pages: g0.pages.filter((p) => !OFF_MENU.has(p.link)) };   // task #484
+      const g = { ...g0, pages: g0.pages.filter((p) => !OFF_MENU.has(p.link ?? "")) };   // task #484
       const s = RAIL.find((x) => x.id === ID(g.id))!;
       expect(s.pages.map((p) => p.label), g.id).toEqual(g.pages.map((p) => NAME(p.name)));
       expect(s.pages.map((p) => p.sub), g.id).toEqual(g.pages.map((p) => p.info));
