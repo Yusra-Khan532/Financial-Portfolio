@@ -3,7 +3,8 @@
 The job (`refresh-concalls`): every call filing the site already stores (`feed_items`, filled whenever a company's announcements are loaded) becomes a
 row of `concall_docs`; each schedule, recording and transcript letter is then downloaded once from the exchange archive (the same fetcher and relay as
 FinLit AI and the company brief) and read by parse.py. A transcript's text is also kept in `document_pages`, so the Transcript button and the AI summary
-open at once. Bounded per run and resumable: what is not read this run is read on the next one; a file the exchange does not give is tried again
+open at once; each company's newest presentation of the last two weeks has its text kept there too (task #432 rework), so its AI summary does not
+depend on the exchange giving the file at that moment. Bounded per run and resumable: what is not read this run is read on the next one; a file the exchange does not give is tried again
 (three tries), with the reason kept.
 
 The page (`calls`): the rows grouped into one card per call (a company and a call date): the schedule gives the date and time of an upcoming call;
@@ -29,6 +30,8 @@ LOOKBACK_DAYS = 120          # calls shown: the last four months (a full results
 READ_PER_RUN = 160           # letters downloaded and read in one run at most
 MAX_TRIES = 3
 LETTER_PAGES = 3             # a schedule or recording letter is one or two pages; the call's date is on the first
+PPT_DAYS = 14                # task #432 rework: each company's newest presentation filed in the last two weeks has its text kept ahead of a summary
+PPT_PER_RUN = 25             # presentations downloaded and kept in one run at most (about 4 s each)
 SOURCE = "The company's own filings with NSE (Analysts / Institutional Investor Meet / Con. Call Updates, Investor Presentation)"
 
 # Candidate filings: the stored announcements the exchange lists as call updates or presentations, or whose title names a call document.
@@ -43,6 +46,17 @@ WHERE f.link LIKE 'https://%' AND f.symbol IS NOT NULL AND f.item_date >= curren
 
 def today_ist() -> date:
     return datetime.now(IST).date()
+
+
+# Each company's newest presentation of the window, when its text is not kept yet (pages is set once it is) and the exchange has not refused it
+# three times; newest first. Only the newest per company: document_pages keeps one presentation per company (docstore.put_pages).
+PPT_SQL = """
+SELECT link, symbol, title, filed FROM (
+  SELECT DISTINCT ON (symbol) link, symbol, title, filed, pages, tries FROM concall_docs
+  WHERE kind = 'presentation' AND filed >= current_date - $2::int {only}
+  ORDER BY symbol, filed DESC, link) d
+WHERE pages IS NULL AND tries < $1 ORDER BY filed DESC LIMIT $3
+"""
 
 
 async def sync_feed(conn, days: int = LOOKBACK_DAYS) -> int:
@@ -86,6 +100,28 @@ async def read_one(store, row: Dict[str, Any], pages_of=_pages) -> Dict[str, Any
             "quarter": L.quarter, "audio": L.audio, "links": L.links}
 
 
+async def keep_presentation(store, row: Dict[str, Any], pages_of=_pages) -> Dict[str, Any]:
+    """Task #432 rework: a presentation's text downloaded and kept in document_pages before anyone asks for its AI summary, so the summary opens
+    from FinLit's copy and does not depend on the exchange giving the file at that moment (on 29 Nov 2026 it refused DHARARAIL's and HRHNEXT's
+    presentations when the founder pressed AI Summary). Returns the values written to its row: pages (None when the file was not given) and why."""
+    from ..ask import docstore
+    from ..ask.pages import DamagedFile, ToolError
+    kept = await docstore.get_pages(store, row["link"])
+    if kept:                                   # read already (FinLit AI, Discovery or a summary)
+        return {"pages": len(kept), "why": None}
+    try:
+        pages = await pages_of(row["link"])
+    except (DamagedFile, ToolError, asyncio.TimeoutError) as e:
+        return {"pages": None, "why": (str(e) or e.__class__.__name__)[:300]}
+    except Exception as e:  # noqa: BLE001 - one file never stops the run
+        log.info("concall: presentation %s not kept: %s", row["link"][-60:], e)
+        return {"pages": None, "why": f"{e.__class__.__name__}: {str(e)[:200]}"}
+    if not any(p.strip() for p in pages):     # a scan: nothing to keep, and not downloaded again by the job
+        return {"pages": len(pages), "why": "The file is a scan with no text."}
+    await docstore.put_pages(store, row["link"], row["symbol"], "Investor presentation", row.get("title"), row["filed"], pages)
+    return {"pages": len(pages), "why": None}
+
+
 async def run(store, limit: int = READ_PER_RUN, max_minutes: float = 20.0, symbols: Optional[Sequence[str]] = None, pages_of=_pages) -> Dict[str, Any]:
     """The `concalls` job: new filings in, then the unread letters read (newest first), within the run's limits."""
     t0 = time.monotonic()
@@ -107,9 +143,24 @@ async def run(store, limit: int = READ_PER_RUN, max_minutes: float = 20.0, symbo
                 json.dumps(v.get("audio") or []), json.dumps(v.get("links") or []))
         done += v["status"] == "read"
         failed += v["status"] != "read"
+    kept = not_kept = 0
+    if time.monotonic() - t0 <= max_minutes * 60:
+        async with store.pool.acquire() as conn:
+            q = PPT_SQL.format(only="AND symbol = ANY($4::text[])" if symbols else "")  # nosec B608 - a fixed fragment; every value is bound
+            decks = [dict(r) for r in await conn.fetch(q, MAX_TRIES, PPT_DAYS, PPT_PER_RUN, *([list(symbols)] if symbols else []))]
+        for row in decks:
+            if time.monotonic() - t0 > max_minutes * 60:
+                break
+            v = await keep_presentation(store, row, pages_of)
+            async with store.pool.acquire() as conn:   # status stays 'read' (a presentation has no letter to read); a refusal counts a try
+                await conn.execute("UPDATE concall_docs SET pages = COALESCE($2, pages), why = $3, tries = tries + ($2::int IS NULL)::int, read_at = now() "
+                                   "WHERE link = $1", row["link"], v["pages"], v["why"])
+            kept += v["pages"] is not None
+            not_kept += v["pages"] is None
     async with store.pool.acquire() as conn:
         left = await conn.fetchval("SELECT count(*) FROM concall_docs WHERE status IN ('pending', 'failed') AND tries < $1", MAX_TRIES)
-    return {"status": "ok", "added": added, "read": done, "notRead": failed, "left": int(left or 0), "minutes": round((time.monotonic() - t0) / 60, 1)}
+    return {"status": "ok", "added": added, "read": done, "notRead": failed, "left": int(left or 0), "presentationsKept": kept,
+            "presentationsNotKept": not_kept, "minutes": round((time.monotonic() - t0) / 60, 1)}
 
 
 # ------------------------------------------------------------------------------------------------ calls for the page
