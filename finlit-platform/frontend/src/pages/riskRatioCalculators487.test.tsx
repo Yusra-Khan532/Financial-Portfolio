@@ -24,8 +24,8 @@ const page = (kind: "sharpe" | "sortino", q = "") => render(
     <MemoryRouter initialEntries={[(kind === "sharpe" ? SHARPE : SORTINO) + q]}>{kind === "sharpe" ? <SharpeRatioCalculator /> : <SortinoRatioCalculator />}</MemoryRouter>
   </QueryClientProvider>);
 const res = () => document.querySelector(".rrc-res") as HTMLElement;
-const box = () => screen.getByLabelText(/^(Returns, one per period|Prices or NAVs, oldest first)/) as HTMLTextAreaElement;
-const rate = () => screen.getByLabelText(/, a year$/) as HTMLInputElement;
+const box = () => screen.getByLabelText(/^(Returns, one per period|Prices \/ NAVs, oldest first)/) as HTMLTextAreaElement;
+const rate = () => screen.getByLabelText(/\(annual\)$/) as HTMLInputElement;
 const guide = () => document.querySelector(".rrc-guide") as HTMLElement;
 const css = readFileSync(resolve(__dirname, "../styles/risk-ratios.css"), "utf8");
 
@@ -55,7 +55,7 @@ describe("task #487 section 2: Understanding the Sortino Ratio", () => {
       "Enter your investment returns or paste a series of returns (or prices and NAVs).",
       "Select the return frequency: Monthly, Weekly or Daily.",
       "Enter your Minimum Acceptable Return (MAR), as a yearly figure.",
-      "Choose the downside deviation calculation method: all periods, or only the periods below the MAR.",
+      "Choose the downside deviation calculation method: all periods, or only the periods below the MAR (under Advanced options).",
       "Review the Sortino Ratio and the supporting metrics beside it.",
       "Inspect individual periods to understand which returns contribute to downside risk.",
     ]);
@@ -153,23 +153,24 @@ describe("task #487 section 7: the sticky section bar", () => {
   });
 });
 
-describe("task #487 section 4: the inputs", () => {
-  it("Returns (%) / Prices or NAVs and the frequency are segmented controls; the periods read are counted", () => {
+describe("task #487 section 4: the inputs (task #486's input card, kept as the team drew it, with this brief's additions)", () => {
+  it("Returns (%) / Prices or NAVs as one switch, the accepted formats behind the Returns (i), a sample placeholder, and the periods read", () => {
     page("sortino");
-    expect(document.querySelector(".rrc-seg.rrc-modes")).toBeTruthy();
-    expect(within(document.querySelector(".rrc-seg.rrc-freq") as HTMLElement).getAllByRole("button").map((b) => b.textContent)).toEqual(["Monthly", "Weekly", "Daily"]);
+    expect(within(document.querySelector(".rrc-modes") as HTMLElement).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Enter returns (%)", "Enter prices / NAVs"]);
+    expect(box().placeholder).toBe("e.g. 1, -2, 3, 1.5, -0.5, 2 ...");
+    expect(screen.getByRole("button", { name: "What is Returns?" })).toBeTruthy();
     expect(screen.getByText("12 returns read.")).toBeTruthy();
-    expect(box().placeholder).toBe("1, -2, 3, 1.5, -0.5, 2");
-    expect(document.querySelector(".rrc-hint")!.textContent).toMatch(/^Accepted: 1\.5 means 1\.5%/);
+    expect([...(screen.getByRole("combobox", { name: "Frequency" }) as HTMLSelectElement).options].map((o) => o.text)).toEqual(["Monthly", "Weekly", "Daily"]);
+    expect(document.querySelector(".rrc-grid .rrc-f-msg")!.textContent).toBe("12 periods a year: each value is one month's return.");
   });
-  it("Paste from clipboard fills the box, and says why when the browser does not allow it", async () => {
+  it("Paste from the clipboard fills the box and says how many values it read, and says why when the browser does not allow it", async () => {
     page("sortino");
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: { readText: vi.fn().mockResolvedValue("1\n2\n-3"), writeText: vi.fn().mockResolvedValue(undefined) } });
-    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Paste from clipboard" })); });
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Paste returns from the clipboard" })); });
     expect(box().value).toBe("1\n2\n-3");
     expect(toast).toHaveBeenLastCalledWith("Pasted from the clipboard: 3 returns read.");
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: { readText: vi.fn().mockRejectedValue(new Error("denied")) } });
-    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Paste from clipboard" })); });
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Paste returns from the clipboard" })); });
     expect(toast.mock.lastCall![0]).toMatch(/^The browser did not allow reading the clipboard/);
   });
   it("a problem with the series is said under the box as well as in the results; an empty box only asks for returns", () => {
@@ -184,13 +185,13 @@ describe("task #487 section 4: the inputs", () => {
     const s = { ...defaults(), text: "1, 2, 3" };
     expect(seriesProblem(s, work(s, "sortino"), "sortino")).toBeNull();
   });
-  it("the MAR is labelled, has its (i), keeps the 0% and 6% quick values, and shows it is annual and the per-period rate it becomes", () => {
+  it("the MAR is labelled as annual, has its (i), keeps the 0% and 6% quick values, and shows the rate a period it becomes", () => {
     page("sortino");
     expect(rate().value).toBe("5");
-    expect(within(document.querySelector(".rrc-in") as HTMLElement).getAllByRole("button", { name: "What is MAR?" })).toHaveLength(1);
-    expect(within(document.querySelector(".rrc-quick") as HTMLElement).getAllByRole("button").map((b) => b.textContent)).toEqual(["0%", "6%"]);
+    expect(screen.getByRole("button", { name: "What is Minimum acceptable return (MAR) (annual)?" })).toBeTruthy();
+    expect(within(document.querySelector(".rrc-adv .rrc-quick") as HTMLElement).getAllByRole("button").map((b) => b.textContent)).toEqual(["0%", "6%"]);
     expect(document.querySelector(".rrc-conv-line")!.textContent).toBe("An annual figure. Used as 0.4074% a month, as (1 + MAR)1/12 − 1.");
-    fireEvent.click(screen.getByRole("button", { name: "Weekly" }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Frequency" }), { target: { value: "52" } });
     expect(document.querySelector(".rrc-conv-line")!.textContent).toMatch(/Used as 0\.0939% a week, as \(1 \+ MAR\)1\/52 − 1\./);
   });
   it("the two downside methods are explained by their own (i)", () => {
@@ -200,11 +201,13 @@ describe("task #487 section 4: the inputs", () => {
     expect(TIPS.all.what).toMatch(/every period \(n\)/);
     expect(TIPS.belowOnly.what).toMatch(/larger downside deviation and a lower ratio/);
   });
-  it("the secondary actions are quiet buttons, and each works", async () => {
+  it("Calculate is the one main button; the secondary actions are folded under Advanced options; each works", async () => {
     page("sortino");
-    const acts = document.querySelector(".rrc-acts") as HTMLElement;
-    expect(within(acts).getAllByRole("button").map((b) => b.textContent)).toEqual(["Use the worked example", "Clear", "Copy link", "Download CSV"]);
-    for (const b of within(acts).getAllByRole("button")) expect(b.className).toMatch(/ui-btn--quiet/);
+    expect(screen.getByRole("button", { name: /Calculate Sortino ratio/ }).className).toMatch(/ui-btn--primary/);
+    const adv = document.querySelector(".rrc-adv") as HTMLElement;
+    const acts = adv.querySelector(".rrc-acts") as HTMLElement;
+    expect(within(acts).getAllByRole("button").map((b) => b.textContent)).toEqual(["Use the worked example", "Copy link", "Download CSV"]);
+    for (const b of within(acts).getAllByRole("button")) expect(b.className).toMatch(/ui-btn--secondary ui-btn--sm/);
     const url = vi.fn(() => "blob:x"); URL.createObjectURL = url as never; URL.revokeObjectURL = vi.fn() as never;
     fireEvent.click(within(acts).getByRole("button", { name: "Download CSV" }));
     expect(url).toHaveBeenCalled();
@@ -212,10 +215,13 @@ describe("task #487 section 4: the inputs", () => {
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: write } });
     await act(async () => { fireEvent.click(within(acts).getByRole("button", { name: "Copy link" })); });
     expect(write.mock.calls[0][0]).toMatch(/\?k=r&f=12&y=5&d=1%2C-2/);   // the address of the page in the browser, with the inputs
-    fireEvent.click(within(acts).getByRole("button", { name: "Clear" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Clear$/ }));
     expect(box().value).toBe("");
     fireEvent.click(within(acts).getByRole("button", { name: "Use the worked example" }));
     expect(res().querySelector(".rrc-val")!.textContent).toBe("0.7464");
+    fireEvent.click(screen.getByRole("button", { name: /Calculate Sortino ratio/ }));
+    expect(window.scrollTo).toHaveBeenCalled();   // to the results, under the section bar
+    expect(toast).toHaveBeenLastCalledWith("Sortino ratio: 0.7464 a year.");
   });
 });
 
@@ -249,13 +255,12 @@ describe("task #487 sections 4 and 5: the results", () => {
     expect(res().textContent).toContain("These are conventions, not standards");
     expect(within(res()).getByRole("link", { name: /Open the Sharpe ratio calculator/ })).toBeTruthy();
   });
-  it("the result stays next to the inputs when they stack: the input panel shows the ratio and a link to the full results", () => {
+  it("the result stays next to the inputs: beside them on a computer (the input card stays in view), straight under them once they stack", () => {
     page("sortino");
-    const peek = document.querySelector(".rrc-in .rrc-peek") as HTMLElement;
-    expect(peek.querySelector("b")!.textContent).toBe("0.7464");
-    fireEvent.click(within(peek).getByRole("link", { name: /View full results/ }));
-    expect(window.scrollTo).toHaveBeenCalled();
-    expect(css).toMatch(/@media \(max-width: 1100px\) \{[\s\S]*?\.rrc-peek \{ display: flex; \}/);
+    expect(document.querySelector(".rrc-in")!.nextElementSibling).toBe(res());
+    expect(css).toMatch(/\.rrc-main \{ display: grid; grid-template-columns: minmax\(0, 56fr\) minmax\(0, 44fr\);/);
+    expect(css).toMatch(/@media \(min-width: 1101px\) and \(min-height: 700px\) \{ \.rrc-page \.rrc-main > \.rrc-in \{ position: sticky; top: 126px;/);
+    expect(css).toMatch(/@media \(max-width: 1100px\) \{\s*\.rrc-main, \.rrc-method \{ grid-template-columns: minmax\(0, 1fr\); \}/);
   });
 });
 
@@ -269,8 +274,12 @@ describe("task #487 section 8: tooltips in the brief's words", () => {
     expect(TIPS.mar.what).toBe("Minimum Acceptable Return. The benchmark below which returns are treated as downside.");
     expect(TIPS.freq.what).toBe("Defines whether each observation represents a monthly, weekly or daily return.");
     page("sortino");
-    for (const n of ["Sortino ratio", "Minimum acceptable return", "Downside deviation", "Mean return", "Excess return", "MAR", "Return frequency"])
+    for (const n of ["Sortino ratio", "Minimum acceptable return", "Downside deviation", "Mean return", "Excess return", "MAR", "Frequency", "Minimum acceptable return (MAR) (annual)"])
       expect(screen.getAllByRole("button", { name: `What is ${n}?` }).length, n).toBeGreaterThan(0);
+    // task #486's (i) on Frequency and on the rate lead with the brief's words, task #486's explanation under them
+    const page487 = readFileSync(resolve(__dirname, "RiskRatioCalculators.tsx"), "utf8");
+    expect(page487).toContain('label: "Frequency", what: TIPS.freq.what, note:');
+    expect(page487).toContain("what: (kind === \"sharpe\" ? TIPS.rf : TIPS.mar).what, note: RATE_HELP[kind]");
   });
   it("240px wide at most, with a fade-in that respects reduced motion", () => {
     expect(css).toMatch(/:root:has\(\.rrc-page\) \.pop \{ width: min\(240px, calc\(100vw - 32px\)\);/);
@@ -324,7 +333,7 @@ describe("task #487: the Sharpe page, the same way", () => {
     expect(within(guide()).getByRole("heading", { level: 2 }).textContent).toBe("Understanding the Sharpe Ratio");
     const steps = [...guide().querySelectorAll("ol.rrc-steps > li p")].map((p) => p.textContent);
     expect(steps[2]).toBe("Enter the risk-free rate, as a yearly figure.");
-    expect(steps[3]).toBe("Choose the standard deviation method: sample (n − 1) or population (n).");
+    expect(steps[3]).toBe("Choose the standard deviation method: sample (n − 1) or population (n) (under Advanced options).");
     expect(screen.getByRole("button", { name: "What is Sample (n − 1)?" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "What is Population (n)?" })).toBeTruthy();
     expect(res().querySelector(".rrc-val")!.textContent).toBe("0.4755");

@@ -10,7 +10,7 @@
 .rrc-sec { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 140px; }
 .rrc-sec-h { display: grid; gap: 6px; }
 .rrc-sec-h p { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); max-width: 100ch; }
-.rrc-page :is(.rrc-val, .rrc-sum dd, .rrc-t, .rrc-peek b, .rrc-band-s b, .rrc-box input) { font-variant-numeric: tabular-nums; }
+.rrc-page :is(.rrc-val, .rrc-sum dd, .rrc-t, .rrc-band-s b, .rrc-box input) { font-variant-numeric: tabular-nums; }
 
 /* the header: the four related pages as navigation buttons, the page you are on marked */
 .rrc-rel { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -23,7 +23,7 @@
 .rrc-page .rrc-guide { display: grid; gap: 12px; padding: 16px 20px; }
 .rrc-guide-h { display: flex; align-items: center; gap: 12px; }
 .rrc-guide-ic { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: var(--r-ctl); background: var(--gain-soft); color: var(--gain); }
-.rrc-guide-ic svg, .rrc-what-ic svg, .rrc-guide-h3 svg, .rrc-learn svg, .rrc-ok svg, .rrc-grp-t svg, .rrc-acts svg, .rrc-paste svg, .rrc-caution svg, .rrc-mc-ic svg { width: 16px; height: 16px; flex: none; }
+.rrc-guide-ic svg, .rrc-what-ic svg, .rrc-guide-h3 svg, .rrc-learn svg, .rrc-ok svg, .rrc-acts svg, .rrc-caution svg, .rrc-mc-ic svg { width: 16px; height: 16px; flex: none; }
 .rrc-guide-tt { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
 .rrc-guide-title { margin: 0; font: var(--ui-fw-semibold) var(--fs-18)/var(--lh-18) var(--font-serif); color: var(--text); }
 .rrc-page .rrc-guide-tt p { margin: 0; font-size: var(--fs-13); color: var(--muted); }
@@ -52,12 +52,10 @@
 .rrc-chev.up, .rrc-mc[open] > summary .rrc-chev { transform: rotate(-135deg); margin-top: 3px; }
 
 /* the calculator: inputs (56%) | results (44%) */
-.rrc-main { display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); gap: 16px; align-items: stretch; }
+.rrc-main { display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); gap: 16px; align-items: start; }
+/* on a wide, tall screen the input card stays in view beside the longer results panel while it is read (the two start level; the inputs never leave the results) */
+@media (min-width: 1101px) and (min-height: 700px) { .rrc-page .rrc-main > .rrc-in { position: sticky; top: 126px;   /* the site header (64px), the section bar (50px) and a 12px gap */ } }
 .rrc-page .rrc-in { display: flex; flex-direction: column; gap: 16px; padding: 20px; min-width: 0; }   /* a column: the actions row sits at the foot when the results panel is taller */
-.rrc-grp { display: grid; gap: 6px; min-width: 0; }
-.rrc-in > .rrc-grp + .rrc-grp, .rrc-in > .rrc-grid, .rrc-in > .rrc-grid + .rrc-grp { padding-top: 16px; border-top: 1px solid var(--border); }
-.rrc-grp-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 6px; }
-.rrc-grp-t { display: inline-flex; align-items: center; gap: 6px; font: var(--ui-fw-semibold) var(--fs-14)/var(--lh-14) var(--font-sans); color: var(--text); }
 .rrc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; align-items: start; }
 .rrc-f { display: grid; gap: 6px; min-width: 0; align-content: start; }
 .rrc-f > label, .rrc-lbl { display: flex; align-items: center; gap: 6px; font: var(--ui-fw-medium) var(--fs-13)/var(--lh-13) var(--font-sans); color: var(--muted); }
@@ -67,8 +65,6 @@
 .rrc-page .rrc-text:hover { border-color: var(--text); }
 .rrc-page .rrc-text:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .rrc-page .rrc-text.bad { border-color: var(--loss); }
-.rrc-under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
-.rrc-page .rrc-paste { gap: 6px; color: var(--muted); }
 .rrc-box { display: flex; align-items: center; gap: 6px; padding: 0 12px; min-height: var(--ui-ctl-h); border-radius: var(--r-ctl); border: 1px solid var(--ui-field-line); background: var(--bg); transition: border-color 160ms ease, box-shadow 160ms ease; }
 .rrc-box:hover { border-color: var(--text); }
 .rrc-box:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
@@ -78,33 +74,14 @@
 /* the input sits inside its own bordered box: no second box or focus ring from the site-wide input rules (as calm.css does for the other boxed inputs) */
 .rrc-page .rrc-box input, .rrc-page .rrc-box input:focus, .rrc-page .rrc-box input:focus-visible { border: 0 !important; background: none !important; box-shadow: none !important; outline: 0 !important; }
 
-/* segmented controls (input type, frequency): one bordered track, the chosen segment in the site's selected colour */
-.rrc-page .rrc-seg { display: inline-flex; flex-wrap: nowrap; gap: 2px; padding: 3px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); background: var(--s2); max-width: 100%; justify-self: start; }
-.rrc-page .rrc-seg-b { flex: 1 1 auto; justify-content: center; padding: 0 14px; font-size: var(--fs-13); transition: background-color 160ms ease, color 160ms ease; }
-.rrc-page .rrc-seg-b:not([aria-pressed="true"]):not([aria-selected="true"]) { border-color: transparent; background: transparent; color: var(--muted); }
-.rrc-page .rrc-seg-b:not([aria-pressed="true"]):not([aria-selected="true"]):hover { background: var(--s1); color: var(--text); }
 .rrc-quick, .rrc-optrow { flex-wrap: wrap; }
-.rrc-page .rrc-pill { padding: 0 12px; font-size: var(--fs-13); }
 .rrc-opt { display: inline-flex; align-items: center; gap: 4px; }
-.rrc-page .rrc-pill { transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
-@media (min-width: 861px) {
-  .rrc-page .rrc-seg-b, .rrc-page .rrc-pill { min-height: 32px; }
-}
 .rrc-err { margin: 0; font-size: var(--fs-13); line-height: 1.45; color: var(--loss); animation: rrc-in 160ms ease; }
 .rrc-hint { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--faint); }
 .rrc-hint b { color: var(--muted); font-weight: var(--ui-fw-semibold); }
+.rrc-f-msg { display: grid; gap: 4px; align-self: start; min-width: 0; }
 .rrc-ok { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--gain); }
-/* the result beside the inputs once they are stacked (tablet and phone): the ratio stays next to what changes it */
-.rrc-peek { display: none; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 10px 12px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s2); }
-.rrc-peek-l { font-size: var(--fs-13); color: var(--muted); }
-.rrc-peek b { font: var(--ui-fw-semibold) var(--fs-20)/1 var(--mono); color: var(--text); }
-.rrc-peek b.pos { color: var(--gain); } .rrc-peek b.neg { color: var(--loss); } .rrc-peek b.none { color: var(--faint); }
-.rrc-peek-go { margin-left: auto; font: var(--ui-fw-semibold) var(--fs-13)/1.2 var(--font-sans); color: var(--text); text-underline-offset: 3px; }
-/* secondary actions: quieter than the inputs */
-.rrc-acts { display: flex; gap: 4px 8px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--border); margin-top: auto; }
-.rrc-page .rrc-act { gap: 6px; color: var(--muted); transition: background-color 160ms ease, color 160ms ease; }
-.rrc-page .rrc-act:hover:not(:disabled) { color: var(--text); }
-.rrc-page .rrc-act:disabled { opacity: .5; cursor: not-allowed; }
+.rrc-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* the results panel: the focal point */
 .rrc-res { display: grid; gap: 12px; align-content: start; padding: 20px; border-radius: var(--r-card); background: var(--s1); border: 1px solid var(--border-strong); min-width: 0; }
@@ -218,7 +195,6 @@
 }
 @media (max-width: 1100px) {
   .rrc-main, .rrc-method { grid-template-columns: minmax(0, 1fr); }
-  .rrc-peek { display: flex; }
 }
 @media (max-width: 860px) {
   /* the section bar sticks under the phone header (56px), and under the hub chips (51px) when the page has them, so it is never hidden behind them */
@@ -233,14 +209,53 @@
   .rrc-guide-c + .rrc-guide-c { padding: 12px 0 0; margin: 0; border-left: 0; border-top: 1px solid var(--border); }
   .rrc-page .rrc-guide, .rrc-page .rrc-in, .rrc-res, .rrc-page .rrc-tpane { padding: 16px; }
   .rrc-guide-tt p { display: none; }
-  .rrc-page .rrc-seg { display: flex; justify-self: stretch; }
   .rrc-val { font-size: var(--fs-28); line-height: var(--lh-28); }
   .rrc-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rrc-t th, .rrc-t td { padding: 6px 10px; }
-  .rrc-page .rrc-act { flex: 1 1 calc(50% - 8px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .rrc-page *, :root:has(.rrc-page) .pop { animation: none !important; transition: none !important; }
 }
 .rrc-nw { white-space: nowrap; }
 .rrc-conv-line sup { line-height: 0; }
+
+/* Task #486 (the team's picture: "make the calculator input like this"): the inputs as a titled card, the two ways in as one wide switch with icons,
+   compact fields with an icon and an (i) on their label, Frequency as a select, Advanced options folded, then a wide Calculate and a Clear. Tokens only. */
+.rrc-page .rrc-in { gap: 18px; padding: 22px; border-radius: var(--r-card); background: var(--s2); border: 1px solid var(--border); }
+.rrc-page .rrc-h { margin: 0; font: var(--ui-fw-semibold) var(--ui-fs-h2)/1.25 var(--font-serif); }
+.rrc-page .rrc-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s1); }
+.rrc-page .rrc-modes .rrc-mode { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border-radius: var(--r-ctl); font: var(--ui-fw-semibold) var(--fs-14) var(--font-sans); }
+.rrc-page .rrc-modes .rrc-mode svg { width: 18px; height: 18px; flex: none; }
+/* the chosen way of entering is in the Calculate button's colour (mint on the dark site), as in the team's picture */
+.rrc-page .rrc-modes .rrc-mode[aria-selected="true"] { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+/* Frequency and the rate share one row for the labels, one for the boxes and one for a message, so the boxes line up even when the
+   Sortino label ("Minimum acceptable return (MAR) (annual)") takes two lines */
+.rrc-page .rrc-in .rrc-grid { row-gap: 8px; }
+.rrc-page .rrc-in .rrc-grid > .rrc-f { grid-row: span 3; grid-template-rows: subgrid; align-items: end; }
+.rrc-page .rrc-in .rrc-grid > .rrc-f > .rrc-err { align-self: start; }
+.rrc-lh { display: flex; align-items: center; gap: 8px; min-width: 0; font: var(--ui-fw-semibold) var(--fs-14) var(--font-sans); color: var(--text); }
+.rrc-lh > svg { width: 18px; height: 18px; flex: none; color: var(--muted); }
+.rrc-lh label { color: var(--text); }
+.rrc-tbox { position: relative; display: block; }
+.rrc-page .rrc-tbox .rrc-text { min-height: 52px; padding: 13px 52px 13px 14px; resize: vertical; field-sizing: content; max-height: 220px; }
+.rrc-paste { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-ctl); border: 0; background: none; color: var(--muted); cursor: pointer; }
+.rrc-paste:hover, .rrc-paste:focus-visible { color: var(--text); background: var(--s3); } .rrc-paste:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.rrc-paste svg { width: 18px; height: 18px; }
+.rrc-sel { position: relative; display: block; }
+.rrc-page .rrc-sel select { width: 100%; min-height: var(--ui-ctl-h); padding: 0 40px 0 14px; border-radius: var(--r-ctl); border: 1px solid var(--ui-field-line); background: var(--bg); color: var(--text); font: var(--ui-fw-medium) var(--fs-16) var(--font-sans); appearance: none; cursor: pointer; }
+.rrc-sel::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.rrc-page .rrc-sel select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.rrc-page .rrc-box input { text-align: left; font-weight: var(--ui-fw-medium); }
+.rrc-adv { border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s1); }
+.rrc-adv > summary { list-style: none; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; cursor: pointer; font: var(--ui-fw-semibold) var(--fs-14) var(--font-sans); }
+.rrc-adv > summary::-webkit-details-marker { display: none; }
+.rrc-adv > summary > span { flex: 1; }
+.rrc-adv > summary > svg:first-child { width: 18px; height: 18px; color: var(--muted); }
+.rrc-adv > summary > .rrc-chev { width: 8px; height: 8px; margin: 0 5px 4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .16s; } .rrc-adv[open] > summary > .rrc-chev { transform: translateY(4px) rotate(-135deg); }
+.rrc-adv > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-ctl); }
+.rrc-adv-b { display: grid; gap: 16px; padding: 4px 16px 16px; }
+.rrc-go { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 12px; }
+.rrc-page .rrc-go :is(.rrc-calc, .rrc-clear) { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; font: var(--ui-fw-semibold) var(--fs-16) var(--font-sans); }
+.rrc-page .rrc-go svg { width: 18px; height: 18px; }
+@media (max-width: 720px) { .rrc-page .rrc-in { padding: 16px; } .rrc-page .rrc-modes .rrc-mode { font-size: var(--fs-13); gap: 6px; padding-inline: 8px; } .rrc-go { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .rrc-adv > summary > .rrc-chev { transition: none; } }

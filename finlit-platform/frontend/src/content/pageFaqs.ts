@@ -533,7 +533,7 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "Can I use prices or NAVs instead of returns?",
-    "a": "Yes. Choose Prices or NAVs and enter them oldest first, one per line, or paste a date column and a price column from a spreadsheet. They are turned into simple returns: each price divided by the one before, less 1."
+    "a": "Yes. Choose Enter prices / NAVs and enter them oldest first, one per line, or paste a date column and a price column from a spreadsheet. They are turned into simple returns: each price divided by the one before, less 1."
    }
   ]
  },

@@ -23,8 +23,8 @@ const page = (kind: "sharpe" | "sortino", q = "") => render(
   </QueryClientProvider>);
 const card = () => document.querySelector(".rrc-res") as HTMLElement;
 const value = () => card().querySelector(".rrc-val")!.textContent;
-const box = () => screen.getByLabelText(/^(Returns, one per period|Prices or NAVs, oldest first)/) as HTMLTextAreaElement;
-const rate = () => screen.getByLabelText(/, a year$/) as HTMLInputElement;
+const box = () => screen.getByLabelText(/^(Returns, one per period|Prices \/ NAVs, oldest first)/) as HTMLTextAreaElement;   // task #486: the visible label is "Returns" / "Prices / NAVs"
+const rate = () => screen.getByLabelText(/\(annual\)$/) as HTMLInputElement;   // task #486: "Risk-free rate (annual)"
 const src = (p: string) => readFileSync(resolve(__dirname, "..", p), "utf8");
 
 afterEach(() => { cleanup(); localStorage.clear(); });
@@ -64,7 +64,7 @@ describe("task #474: the two calculator pages", () => {
   });
   it("prices or NAVs are turned into simple returns", () => {
     page("sharpe");
-    fireEvent.click(screen.getByRole("tab", { name: "Prices or NAVs" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Enter prices / NAVs" }));
     fireEvent.change(box(), { target: { value: "2025-01-01\t100\n2025-01-02\t101\n2025-01-03\t99\n2025-01-06\t102\n2025-01-07\t104" } });
     expect(screen.getByText("5 prices read, giving 4 returns.")).toBeTruthy();
     const rows = [...document.querySelectorAll(".rrc-t tbody tr")].map((r) => r.children[1].textContent);
@@ -87,7 +87,7 @@ describe("task #474: the two calculator pages", () => {
     fireEvent.change(box(), { target: { value: "100, 101, 99" } });
     expect(document.querySelector(".rrc-warn")!.textContent).toContain('Every value is above 20%, so these may be prices or NAVs');
     fireEvent.change(box(), { target: { value: "1, 2500, 3" } });
-    expect(why()).toContain('Return 2 reads 2500%. Returns are read in per cent (1.5 means 1.5%); if these are prices or NAVs, choose "Prices or NAVs" above.');
+    expect(why()).toContain('Return 2 reads 2500%. Returns are read in per cent (1.5 means 1.5%); if these are prices or NAVs, choose "Enter prices / NAVs" above.');
     fireEvent.change(box(), { target: { value: "1, 2, -1" } });
     fireEvent.change(rate(), { target: { value: "" } });
     expect(why()).toBe("No Sharpe ratio to show. Enter the risk-free rate a year; 0 is allowed.");
@@ -98,7 +98,7 @@ describe("task #474: the two calculator pages", () => {
     page("sortino");
     fireEvent.change(box(), { target: { value: "1, 2, 3, 1.5" } });
     expect(card().querySelector(".rrc-why")!.textContent).toBe("No Sortino ratio to show. No return is below the MAR, so the downside deviation is zero and the Sortino ratio is undefined, not infinite.");
-    fireEvent.click(screen.getByRole("tab", { name: "Prices or NAVs" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Enter prices / NAVs" }));
     fireEvent.change(box(), { target: { value: "100\n0\n101" } });
     expect(card().querySelector(".rrc-why")!.textContent).toContain("Price 2 is 0. A price or NAV has to be above zero");
   });
@@ -110,7 +110,7 @@ describe("task #474: the two calculator pages", () => {
   });
   it("the frequency changes m and the stated period", () => {
     page("sharpe");
-    fireEvent.click(screen.getByRole("button", { name: "Daily" }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Frequency" }), { target: { value: "252" } });   // task #486: a select
     expect(card().querySelector(".rrc-conv")!.textContent).toContain("12 daily returns (m = 252)");
     expect(card().textContent).toContain("Annualised by × √252");
   });
