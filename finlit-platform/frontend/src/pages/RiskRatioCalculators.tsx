@@ -3,16 +3,27 @@
 // risk-free rate or MAR turned into a per-period rate; the annualised ratio with its conventions stated beside it. All arithmetic is in
 // lib/riskRatios.ts (pure, tested against the note's figures). The two pages share their inputs in the address, so the page tabs carry the same returns
 // across. Describes the returns entered; information only, not investment advice.
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+//
+// Task #487 (the team's redesign brief for the Sortino page, "do the same for sharpe calculator too"): a compact header with the four related pages as
+// navigation buttons; an "Understanding the ... ratio" guide (what it is, how to use it in six numbered steps), open the first time and remembered; a
+// sticky section bar (Calculator, Results, Period-wise breakdown, Methodology, FAQ); inputs in labelled groups beside a results panel that leads with
+// the ratio, then what it means, then the key risk figure, then the supporting figures; (i) explanations on the technical terms; the period table as its
+// own section with the periods below the MAR marked; the methodology as cards that open; the page's questions under its disclaimer. The maths is
+// unchanged: every figure still comes from lib/riskRatios.ts.
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
-import { PageTabs } from "../components/PageTabs";
-import { Button, Card, Tab, Tabs } from "../components/ui";
+import { PageFaqs } from "../components/PageFaqs";
+import { SectionNav, type SectionItem } from "../components/SectionNav";
+import { Info } from "../components/Info";
+import { Button, Tab, Tabs, buttonClass } from "../components/ui";
 import { useOpenPref } from "../components/DcfIntro";
 import { useAuthMaybe } from "../lib/auth";
 import { useDocTitle } from "../lib/title";
 import { useUI } from "../lib/ui";
+import { Icon } from "../lib/icons";
 import { csvText, nf, num } from "../lib/format";
+import type { Glossary } from "../lib/api";
 import { band, BAND_WORD, freqOf, FREQS, NOISY_BELOW, NOTE_EXAMPLE, parseSeries, returnsFromPrices, sharpeRatio, sortinoRatio, type Freq, type RatioOk, type RatioResult } from "../lib/riskRatios";
 import "../styles/sip.css";          // the disclaimer drop-down is the SIP calculator's (task #424), the same pattern on every calculator
 import "../styles/risk-ratios.css";
@@ -94,12 +105,21 @@ export function work(s: State, kind: Kind): Worked {
   return { result, problem: result.ok ? null : result.message, returns, rateAnnual: rate.value, count: p.values.length };
 }
 
+/** Task #487: the reason sits under the box it is about. A problem with the series itself (not the rate, and not a fact of the data such as "no return
+ *  is below the MAR") is shown under the returns box as well as in the results panel. Nothing is said under an empty box: the panel says what to enter. */
+export function seriesProblem(s: State, w: Worked, kind: Kind): string | null {
+  if (!w.problem || !s.text.trim() || w.problem === readRate(s.rate, kind).problem) return null;
+  if (w.result && !w.result.ok && w.result.code !== "few") return null;
+  return w.problem;
+}
+
 // ------------------------------------------------------------------------------------------------------------- formatting
 const pc = (x: number, d = 4) => (x < 0 ? "−" : "") + nf(x * 100, d) + "%";
 const ratioText = (x: number) => (x < 0 ? "−" : "") + nf(x, 4);
-const COPY: Record<Kind, { title: string; name: string; rateName: string; rateShort: string; risk: string; other: Kind; path: string }> = {
-  sharpe: { title: "Sharpe ratio calculator", name: "Sharpe ratio", rateName: "Risk-free rate", rateShort: "risk-free rate", risk: "Standard deviation", other: "sortino", path: "/sharpe-ratio-calculator" },
-  sortino: { title: "Sortino ratio calculator", name: "Sortino ratio", rateName: "Minimum acceptable return (MAR)", rateShort: "MAR", risk: "Downside deviation", other: "sharpe", path: "/sortino-ratio-calculator" },
+const plural = (period: string) => period + "s";
+const COPY: Record<Kind, { title: string; heading: string; name: string; Name: string; rateName: string; rateShort: string; risk: string; riskLower: string; other: Kind; path: string }> = {
+  sharpe: { title: "Sharpe ratio calculator", heading: "Sharpe Ratio Calculator", name: "Sharpe ratio", Name: "Sharpe Ratio", rateName: "Risk-free rate", rateShort: "risk-free rate", risk: "Standard deviation", riskLower: "standard deviation", other: "sortino", path: "/sharpe-ratio-calculator" },
+  sortino: { title: "Sortino ratio calculator", heading: "Sortino Ratio Calculator", name: "Sortino ratio", Name: "Sortino Ratio", rateName: "Minimum acceptable return (MAR)", rateShort: "MAR", risk: "Downside deviation", riskLower: "downside deviation", other: "sharpe", path: "/sortino-ratio-calculator" },
 };
 /** The conventions the note asks to state beside every result: the frequency, the rate, and the standard deviation (or downside) convention. */
 export function conventions(kind: Kind, r: RatioOk, s: State, rateAnnual: number): string {
@@ -109,65 +129,197 @@ export function conventions(kind: Kind, r: RatioOk, s: State, rateAnnual: number
   return `${r.n} ${f.label.toLowerCase()} returns (m = ${r.m}) · ${rate} · ${conv} · simple returns`;
 }
 
+/** Task #487 ("Add a short dynamic explanation that tells users what the calculated result means"): the result in words, from the figures already worked
+ *  out (the mean excess return, the ratio and the count below the rate); no new calculation and no new threshold. Describes, never advises. */
+export function meaning(kind: Kind, r: RatioOk): string {
+  const c = COPY[kind], f = freqOf(r.m);
+  const share = `${r.below} of ${r.n} ${plural(f.period)} fell below the ${c.rateShort}${kind === "sortino" ? "; only those add to the downside deviation" : ""}.`;
+  if (r.mean < 0) return `The mean return is below the ${c.rateShort}, so the ratio is negative: over this period the returns did not cover the ${c.rateShort}. On average they fell short of it by ${pc(-r.mean)} a ${f.period}. ${share}`;
+  return `On average the returns beat the ${c.rateShort} by ${pc(r.mean)} a ${f.period}. Annualised, that is about ${nf(r.ratio, 2)} of excess return for every 1.00 of ${c.riskLower}. ${share}`;
+}
+
+// ------------------------------------------------------------------------------------------------------------- the (i) explanations
+/** Task #487 section 8: the brief's own words for each term, shown by the site's (i) popover (hover on a computer, tap on a phone, focus by keyboard). */
+const tip = (key: string, label: string, what: string, note?: string): Glossary => ({ key: "rrc-" + key, label, what, note });
+export const TIPS = {
+  sortino: tip("sortino", "Sortino ratio", "Measures excess return relative to downside deviation.", "Annualised: the mean excess return over the downside deviation for one period, × √m."),
+  sharpe: tip("sharpe", "Sharpe ratio", "Measures excess return relative to the standard deviation of all returns, upward swings included.", "Annualised: the mean excess return over the standard deviation for one period, × √m."),
+  minAcc: tip("minacc", "Minimum acceptable return", "The minimum return considered acceptable for the investment."),
+  mar: tip("mar", "MAR", "Minimum Acceptable Return. The benchmark below which returns are treated as downside.", "Entered as a yearly figure; the page turns it into the rate for one period before using it."),
+  rf: tip("rf", "Risk-free rate", "The return of a short-term government bill for the same period. Returns are measured above it.", "Entered as a yearly figure; the page turns it into the rate for one period before using it."),
+  dd: tip("dd", "Downside deviation", "Measures the variability of returns falling below the selected MAR."),
+  sd: tip("sd", "Standard deviation", "Measures how far the returns spread around their average, in both directions."),
+  mean: tip("mean", "Mean return", "The arithmetic average of the periodic returns."),
+  excess: tip("excess", "Excess return", "The return earned above the selected minimum acceptable return."),
+  excessRf: tip("excessrf", "Excess return", "The return earned above the selected risk-free rate."),
+  freq: tip("freq", "Return frequency", "Defines whether each observation represents a monthly, weekly or daily return."),
+  perPeriod: tip("perperiod", "Ratio per period", "The ratio before it is made yearly: the mean excess return over the risk figure for one period. Multiplied by √m it gives the yearly ratio."),
+  belowMar: tip("belowmar", "Periods below the MAR", "How many periods returned less than the MAR for one period. Only these add to the downside deviation."),
+  belowRf: tip("belowrf", "Periods below the rate", "How many periods returned less than the risk-free rate for one period."),
+  all: tip("all", "All periods", "Divides the sum of squared shortfalls by every period (n). Periods at or above the MAR count as zero but stay in the count. The standard method."),
+  belowOnly: tip("belowonly", "Periods below the MAR", "Divides the sum of squared shortfalls only by the number of periods that fell below the MAR. This gives a larger downside deviation and a lower ratio."),
+  sample: tip("sample", "Sample (n − 1)", "Divides the sum of squared distances by n − 1: the standard for a set of past returns."),
+  population: tip("population", "Population (n)", "Divides by n, every period: a slightly smaller standard deviation and a slightly higher ratio."),
+} satisfies Record<string, Glossary>;
+
+/** A label with its (i) beside it. */
+const Term = ({ children, g }: { children: ReactNode; g: Glossary }) => <span className="rrc-term">{children}<Info g={g} /></span>;
+
+/** Scroll to an element under the site header and the section bar, opening it when it is a closed drop-down. */
+function goTo(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (el instanceof HTMLDetailsElement) el.open = true;
+  const nav = document.querySelector<HTMLElement>(".rrc-wrap > nav");   // the section bar, stuck under the site header (lower on a phone, under the hub chips)
+  const top = nav ? Number.parseFloat(getComputedStyle(nav).top) : NaN;
+  const under = (Number.isFinite(top) && top > 0 ? top : 64) + (nav?.offsetHeight || 52) + 12;
+  const reduce = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try { window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - under), behavior: reduce ? "auto" : "smooth" }); } catch { /* a test page has no scrolling */ }
+}
+
+// ------------------------------------------------------------------------------------------------------------- the guide (task #487 section 2)
+function Guide({ kind }: { kind: Kind }) {
+  const c = COPY[kind], sortino = kind === "sortino";
+  const member = useAuthMaybe()?.user?.id ?? null;
+  const { open, set } = useOpenPref("finlit.ratios.guide", member, true);   // open the first time, then as the member left it
+  const body = useId();
+  const what: [string, string, ReactNode][] = sortino ? [
+    ["gauge", "What it measures.", <>How much return an investment earned above a minimum acceptable return, for each unit of <Term g={TIPS.dd}>downside risk</Term>.</>],
+    ["decline", "Why downside risk matters.", "Losses are what most investors mind. A big up-month is not a risk, so only the periods that fall below the minimum count."],
+    ["compare", "How it differs from the Sharpe Ratio.", <>The <Term g={TIPS.sharpe}>Sharpe Ratio</Term> divides by all volatility, up and down. The Sortino Ratio divides only by the downside part.</>],
+    ["percent", "What the MAR means.", <>The <Term g={TIPS.mar}>Minimum Acceptable Return</Term> is the least return you would accept, for example 5% a year. Any period that earns less counts as downside.</>],
+    ["growth", "Reading the result.", "Higher means more excess return for each unit of downside; near zero or negative means little or none. Compare like with like: the same frequency, period and MAR."],
+  ] : [
+    ["gauge", "What it measures.", <>How much return an investment earned above the <Term g={TIPS.rf}>risk-free rate</Term>, for each unit of volatility.</>],
+    ["activity", "Why total volatility.", <>Every swing around the average counts as risk, upward ones too: the <Term g={TIPS.sd}>standard deviation</Term> of all returns.</>],
+    ["compare", "How it differs from the Sortino Ratio.", <>The <Term g={TIPS.sortino}>Sortino Ratio</Term> counts only the falls below a minimum acceptable return. The Sharpe Ratio counts every swing.</>],
+    ["percent", "What the risk-free rate means.", "The return of a short-term government bill for the same period, such as India's 91-day Treasury bill. Only the return above it counts."],
+    ["growth", "Reading the result.", "Higher means more excess return for each unit of volatility; near zero or negative means little or none. Compare like with like: the same frequency, period and rate."],
+  ];
+  const steps: [string, string][] = [
+    ["Enter your investment returns", " or paste a series of returns (or prices and NAVs)."],
+    ["Select the return frequency:", " Monthly, Weekly or Daily."],
+    sortino ? ["Enter your Minimum Acceptable Return (MAR),", " as a yearly figure."] : ["Enter the risk-free rate,", " as a yearly figure."],
+    sortino ? ["Choose the downside deviation calculation method:", " all periods, or only the periods below the MAR."] : ["Choose the standard deviation method:", " sample (n − 1) or population (n)."],
+    [`Review the ${c.Name}`, " and the supporting metrics beside it."],
+    ["Inspect individual periods", sortino ? " to understand which returns contribute to downside risk." : " to understand which returns add most to the spread."],
+  ];
+  return (
+    <section className={"card rrc-guide" + (open ? " open" : "")} aria-labelledby={body + "t"}>
+      <div className="rrc-guide-h">
+        <span className="rrc-guide-ic" aria-hidden="true"><Icon name="book" /></span>
+        <div className="rrc-guide-tt">
+          <h2 className="rrc-guide-title" id={body + "t"}>Understanding the {c.Name}</h2>
+          <p>What it is and how to use this calculator, in two minutes.</p>
+        </div>
+        <Button size="sm" variant="quiet" className="rrc-guide-tg" aria-expanded={open} aria-controls={body} onClick={() => set(!open)}>
+          {open ? "Hide guide" : "Show guide"}<span className={"rrc-chev" + (open ? " up" : "")} aria-hidden="true" />
+        </Button>
+      </div>
+      {open && (
+        <div id={body} className="rrc-guide-b">
+          <div className="rrc-guide-c">
+            <h3 className="rrc-guide-h3"><Icon name="info" />A. What is it?</h3>
+            <ul className="rrc-what">{what.map(([ic, t, d]) => <li key={t}><span className="rrc-what-ic" aria-hidden="true"><Icon name={ic} /></span><p><b>{t}</b> {d}</p></li>)}</ul>
+          </div>
+          <div className="rrc-guide-c">
+            <h3 className="rrc-guide-h3"><Icon name="list" />B. How to use it</h3>
+            <ol className="rrc-steps">{steps.map(([b, t], i) => <li key={i}><span className="rrc-step-n" aria-hidden="true">{i + 1}</span><p><b>{b}</b>{t}</p></li>)}</ol>
+          </div>
+          <div className="rrc-guide-f">
+            <span>Education only. It describes how a past series behaved, not how it will behave.</span>
+            <a href="#rrc-m-formula" className="rrc-learn" onClick={(e) => { e.preventDefault(); goTo("rrc-m-formula"); }}><Icon name="spark" />Learn the formula</a>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
 // ------------------------------------------------------------------------------------------------------------- inputs
-function RateField({ kind, value, onChange }: { kind: Kind; value: string; onChange: (v: string) => void }) {
+function RateField({ kind, value, onChange, m, rate }: { kind: Kind; value: string; onChange: (v: string) => void; m: Freq; rate: number | null }) {
   const id = useId();
   const { problem } = readRate(value, kind);
+  const f = freqOf(m);
+  const per = rate != null ? (1 + rate) ** (1 / m) - 1 : null;   // shown only: the same conversion lib/riskRatios.ts makes (perPeriodRate)
   return (
-    <div className="rrc-f">
-      <label htmlFor={id}>{COPY[kind].rateName}, a year</label>
+    <div className="rrc-f rrc-grp">
+      <span className="rrc-lbl"><label htmlFor={id}>{COPY[kind].rateName}, a year</label><Info g={kind === "sharpe" ? TIPS.rf : TIPS.mar} /></span>
       <span className={"rrc-box" + (problem ? " bad" : "")}>
         <input id={id} inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={problem ? true : undefined} aria-describedby={id + "h"} />
-        <i aria-hidden="true">%</i>
+        <i aria-hidden="true">% a year</i>
       </span>
-      <Tabs kind="toggle" label={`Quick ${COPY[kind].rateShort} values`} className="rrc-freq">
-        {[["0", "0%"], ["6", "6%"]].map(([v, l]) => <Tab kind="toggle" key={v} selected={value.trim() === v} onClick={() => onChange(v)}>{l}</Tab>)}
+      <Tabs kind="toggle" label={`Quick ${COPY[kind].rateShort} values`} className="rrc-quick">
+        {[["0", "0%"], ["6", "6%"]].map(([v, l]) => <Tab kind="toggle" key={v} className="rrc-pill" selected={value.trim() === v} onClick={() => onChange(v)}>{l}</Tab>)}
       </Tabs>
       {problem && <p className="rrc-err" role="alert">{problem}</p>}
+      <p className="rrc-hint rrc-conv-line">{per != null
+        ? <>An annual figure. Used as <b>{pc(per)} a {f.period}</b>, as <span className="rrc-nw">(1 + {COPY[kind].rateShort})<sup>1/{m}</sup> − 1</span>.</>
+        : "An annual figure, turned into the rate for one period before it is used."}</p>
       <p className="rrc-hint" id={id + "h"}>{kind === "sharpe"
-        ? "A short-term government bill yield for the same period, such as India's 91-day Treasury bill. FinLit's fund pages use 6% a year. It is turned into a rate for each period before it is taken off."
+        ? "A short-term government bill yield for the same period, such as India's 91-day Treasury bill. FinLit's fund pages use 6% a year."
         : "The return each period has to beat to count as a gain: 0, the risk-free rate, or a return you require. Only periods below it count as risk."}</p>
     </div>
   );
 }
 
 // ------------------------------------------------------------------------------------------------------------- the result card
+
+function Metric({ label, g, value, sub, tone = "", wide = false }: { label: string; g: Glossary; value: string; sub?: string; tone?: string; wide?: boolean }) {
+  return (
+    <div className={"rrc-m-card" + (wide ? " key" : "")}>
+      <dt><Term g={g}>{label}</Term></dt>
+      <dd className={tone}>{value}</dd>
+      {sub && <dd className="rrc-m-sub">{sub}</dd>}
+    </div>
+  );
+}
+
 function ResultCard({ kind, s, w, query }: { kind: Kind; s: State; w: Worked; query: string }) {
   const c = COPY[kind];
   const r = w.result?.ok ? w.result : null;
   const other = useMemo(() => (r && w.rateAnnual != null ? (kind === "sharpe" ? sortinoRatio(w.returns, w.rateAnnual, s.m) : sharpeRatio(w.returns, w.rateAnnual, s.m)) : null), [r, w.returns, w.rateAnnual, s.m, kind]);
   const f = freqOf(s.m);
   const b = r ? band(r.ratio) : null;
+  const sign = (x: number) => (x < 0 ? "neg" : x > 0 ? "pos" : "");
   return (
-    <section className="rrc-res" aria-label="Result" aria-live="polite">
-      <div className="rrc-kv main">
-        <span className="rrc-res-n">{c.name}</span>
-        <span className={"rrc-val" + (r ? (r.ratio < 0 ? " neg" : "") : " none")}>{r ? ratioText(r.ratio) : "—"}</span>
+    <section className="rrc-res" aria-label="Result" data-snav="results" id="rrc-results">
+      <div className="rrc-kv main" aria-live="polite">
+        <div className="rrc-res-top">
+          <span className="rrc-res-n"><Term g={kind === "sharpe" ? TIPS.sharpe : TIPS.sortino}>{c.name}</Term></span>
+        </div>
+        <span key={r ? ratioText(r.ratio) : "none"} className={"rrc-val" + (r ? (r.ratio < 0 ? " neg" : " pos") : " none")}>{r ? ratioText(r.ratio) : "—"}</span>
         <small>{r ? `a year, from ${r.n} ${f.label.toLowerCase()} returns` : "No ratio to show yet"}</small>
       </div>
       {w.problem && <p className="rrc-why" role="status"><b>No {c.name} to show.</b> {w.problem}</p>}
-      {r && w.rateAnnual != null && <p className="rrc-conv"><b>Worked out with:</b> {conventions(kind, r, s, w.rateAnnual)}</p>}
-      <dl className="rrc-sum">
-        <div><dt>Mean return a {f.period}</dt><dd>{r ? pc(r.meanReturn) : "—"}</dd></div>
-        <div><dt>{c.rateName} a {f.period}</dt><dd>{r ? pc(r.rate) : "—"}</dd></div>
-        <div><dt>Mean excess return</dt><dd className={r && r.mean < 0 ? "neg" : ""}>{r ? pc(r.mean) : "—"}</dd></div>
-        <div><dt>{c.risk} a {f.period}</dt><dd>{r ? pc(r.risk) : "—"}</dd></div>
-        <div><dt>Ratio a {f.period}</dt><dd>{r ? ratioText(r.perPeriod) : "—"}</dd></div>
-        <div><dt>{kind === "sharpe" ? "Periods below the rate" : "Periods below the MAR"}</dt><dd>{r ? `${r.below} of ${r.n}` : "—"}</dd></div>
-      </dl>
       {r && b && (
         <div className="rrc-band" aria-label="How the number is usually read">
           {(["below 1", "1 to 2", "above 2"] as const).map((k) => <span key={k} className={"rrc-band-s" + (k === b ? " on" : "")} aria-current={k === b ? "true" : undefined}><b>{k}</b><small>{BAND_WORD[k]}</small></span>)}
         </div>
       )}
-      {r && <p className="rrc-note">A common rule of thumb calls a ratio below 1 weak, 1 to 2 decent and above 2 strong. These are conventions, not standards: they depend on the asset class and the period measured.</p>}
-      {r && r.mean < 0 && <p className="rrc-note">The mean return is below the {c.rateShort}, so the ratio is negative: over this period the returns did not cover the {c.rateShort}.</p>}
-      {r && r.n < NOISY_BELOW && <p className="rrc-note">Based on {r.n} returns. A ratio from fewer than about {NOISY_BELOW} returns is very noisy, so small differences between two funds say little.</p>}
+      {r && (
+        <div className="rrc-means">
+          <h3>What this means</h3>
+          <p>{meaning(kind, r)}</p>
+          <p className="rrc-note">A common rule of thumb calls a ratio below 1 weak, 1 to 2 decent and above 2 strong. These are conventions, not standards: they depend on the asset class and the period measured.</p>
+        </div>
+      )}
+      {r && r.n < NOISY_BELOW && <p className="rrc-caution"><Icon name="alert" /><span>Based on {r.n} returns. A ratio from fewer than about {NOISY_BELOW} returns is very noisy, so small differences between two funds say little.</span></p>}
+      <dl className="rrc-sum">
+        <Metric wide label={`${c.risk} a ${f.period}`} g={kind === "sharpe" ? TIPS.sd : TIPS.dd} value={r ? pc(r.risk) : "—"}
+          sub={r ? (kind === "sharpe" ? `The key risk figure · ${s.ddof === 1 ? "sample, n − 1" : "population, n"}` : `The key risk figure · over ${s.denom === "all" ? `all ${r.n} periods` : `the ${r.below} periods below the MAR`}`) : "The key risk figure"} />
+        <Metric label={`Mean return a ${f.period}`} g={TIPS.mean} value={r ? pc(r.meanReturn) : "—"} tone={r ? sign(r.meanReturn) : ""} />
+        <Metric label={`${kind === "sharpe" ? "Risk-free rate" : "MAR"} a ${f.period}`} g={kind === "sharpe" ? TIPS.rf : TIPS.minAcc} value={r ? pc(r.rate) : "—"} sub={r && w.rateAnnual != null ? `${num(w.rateAnnual * 100, 2)}% a year` : undefined} />
+        <Metric label="Mean excess" g={kind === "sharpe" ? TIPS.excessRf : TIPS.excess} value={r ? pc(r.mean) : "—"} tone={r ? sign(r.mean) : ""} sub={r ? `a ${f.period}` : undefined} />
+        <Metric label={`Ratio a ${f.period}`} g={TIPS.perPeriod} value={r ? ratioText(r.perPeriod) : "—"} sub={`before × √${s.m}`} />
+        <Metric label={kind === "sharpe" ? "Below the rate" : "Below the MAR"} g={kind === "sharpe" ? TIPS.belowRf : TIPS.belowMar} value={r ? `${r.below} of ${r.n}` : "—"} tone={r && r.below > 0 ? "warn" : ""} sub={r ? `${nf((r.below / r.n) * 100, 0)}% of the periods` : undefined} />
+      </dl>
+      {r && w.rateAnnual != null && <p className="rrc-conv"><b>Worked out with:</b> {conventions(kind, r, s, w.rateAnnual)}</p>}
       {r && other && (
         <p className="rrc-other">
           {other.ok ? <>{COPY[c.other].name} on the same returns{c.other === "sortino" ? ", with the same rate as the MAR" : ", with the MAR as the risk-free rate"}: <b>{ratioText(other.ratio)}</b>. </>
             : <>{COPY[c.other].name} on the same returns: none. {other.message} </>}
-          <Link to={COPY[c.other].path + query}>Open the {COPY[c.other].title}</Link>
+          <Link to={COPY[c.other].path + query}>Open the {COPY[c.other].title} <span aria-hidden="true">→</span></Link>
         </p>
       )}
       <p className="rrc-foot">Annualised by × √{s.m}, the industry convention. It assumes each period's return is independent of the last, so it overstates the ratio when returns trend.</p>
@@ -175,24 +327,35 @@ function ResultCard({ kind, s, w, query }: { kind: Kind; s: State; w: Worked; qu
   );
 }
 
-// ------------------------------------------------------------------------------------------------------------- tabs under the calculator
+// ------------------------------------------------------------------------------------------------------------- the period table
 function PeriodTable({ kind, w, s }: { kind: Kind; w: Worked; s: State }) {
   const r = w.result?.ok ? w.result : null;
-  if (!r) return <p className="rrc-note">{w.problem ?? "Enter the returns."} The table of each period shows once there is a ratio.</p>;
+  const c = COPY[kind];
+  if (!r) return <p className="rrc-note rrc-empty">{w.problem ?? "Enter the returns."} The table of each period shows once there is a ratio.</p>;
   const f = freqOf(r.m);
   const sq = r.excess.map((x) => (kind === "sharpe" ? (x - r.mean) ** 2 : Math.min(0, x) ** 2));
   const total = sq.reduce((a, x) => a + x, 0);
   const shown = 600;
+  const sign = (x: number) => (x < 0 ? "neg" : x > 0 ? "pos" : "");
   return (
     <>
       <p className="rrc-note">{kind === "sharpe"
         ? `Each return less the risk-free rate of ${pc(r.rate)} a ${f.period}, and its squared distance from the mean excess return of ${pc(r.mean)}. The sum divided by ${r.divisor} (${s.ddof === 1 ? "n − 1" : "n"}), square-rooted, is the standard deviation: ${pc(r.risk)}.`
         : `Each return less the MAR of ${pc(r.rate)} a ${f.period}. Only shortfalls count: each is squared, the rest count as zero. The sum divided by ${r.divisor} (${s.denom === "all" ? "all n periods" : "the periods below the MAR"}), square-rooted, is the downside deviation: ${pc(r.risk)}.`}</p>
-      <div className="rrc-tw">
+      <ul className="rrc-legend" aria-label="Legend">
+        <li><span className="rrc-sw below" aria-hidden="true" />Below the {c.rateShort}{kind === "sortino" ? " (adds to the downside)" : ""}</li>
+        <li><span className="rrc-sw pos" aria-hidden="true" />Positive value</li>
+        <li><span className="rrc-sw neg" aria-hidden="true" />Negative value</li>
+        <li><span aria-hidden="true">▼</span> marks a period below the {c.rateShort}</li>
+      </ul>
+      <div className="rrc-tw" tabIndex={0} role="region" aria-label="Each period">
         <table className="rrc-t">
           <thead><tr><th scope="col">Period</th><th scope="col">Return</th><th scope="col">Excess return</th><th scope="col">{kind === "sharpe" ? "(Excess − mean)²" : "Shortfall²"}</th></tr></thead>
           <tbody>{r.excess.slice(0, shown).map((x, i) => (
-            <tr key={i}><td>{i + 1}</td><td>{pc(x + r.rate, 2)}</td><td className={x < 0 ? "neg" : ""}>{pc(x, 4)}</td><td>{nf(sq[i] * 1e4, 4)}</td></tr>
+            <tr key={i} className={x < 0 ? "below" : undefined}>
+              <td>{i + 1}{x < 0 && <span className="rrc-mark" aria-label={`below the ${c.rateShort}`}> ▼</span>}</td>
+              <td className={sign(x + r.rate)}>{pc(x + r.rate, 2)}</td><td className={sign(x)}>{pc(x, 4)}</td><td>{nf(sq[i] * 1e4, 4)}</td>
+            </tr>
           ))}</tbody>
           <tfoot><tr><th scope="row" colSpan={3}>Sum (in %², as the column)</th><td>{nf(total * 1e4, 4)}</td></tr></tfoot>
         </table>
@@ -202,16 +365,26 @@ function PeriodTable({ kind, w, s }: { kind: Kind; w: Worked; s: State }) {
   );
 }
 
-function About({ kind, onExample }: { kind: Kind; onExample: () => void }) {
-  const sharpe = kind === "sharpe";
+// ------------------------------------------------------------------------------------------------------------- methodology (the earlier "How it works" tab)
+function MCard({ id, icon, title, lead, open = false, children }: { id: string; icon: string; title: string; lead: string; open?: boolean; children: ReactNode }) {
   return (
-    <div className="rrc-about">
-      <div>
-        <h3>What it measures</h3>
+    <details className="rrc-mc" id={id} open={open}>
+      <summary><span className="rrc-mc-ic" aria-hidden="true"><Icon name={icon} /></span><span className="rrc-mc-t"><b>{title}</b><small>{lead}</small></span><span className="rrc-chev" aria-hidden="true" /></summary>
+      <div className="rrc-mc-b">{children}</div>
+    </details>
+  );
+}
+
+function Methodology({ kind, onExample }: { kind: Kind; onExample: () => void }) {
+  const sharpe = kind === "sharpe";
+  // the formula card is open beside the wide layout; on a tablet or phone every card starts closed, so the page is shorter ("Learn the formula" opens it)
+  const wide = !(typeof matchMedia === "function" && matchMedia("(max-width: 1100px)").matches);
+  return (
+    <div className="rrc-method">
+      <MCard id="rrc-m-formula" icon="spark" open={wide} title={sharpe ? "Sharpe ratio formula" : "Sortino ratio formula"} lead={sharpe ? "Mean excess return divided by the standard deviation, made yearly." : "Mean excess return divided by the downside deviation, made yearly."}>
         {sharpe
           ? <p>The Sharpe ratio is the return earned above the risk-free rate for each unit of risk, where risk is the standard deviation of all returns. Every swing around the average counts, upward ones too. Higher means more return for the same swing; it is a plain number with no unit.</p>
           : <p>The Sortino ratio is the return earned above a minimum acceptable return (MAR) for each unit of downside. Only returns below the MAR count as risk, so a fund that jumps upward is not penalised. Higher means more return for the same shortfalls; it is a plain number with no unit.</p>}
-        <h3>The formula</h3>
         {sharpe ? <>
           <p className="rrc-formula">r<sub>f</sub> = (1 + R<sub>f</sub>)<sup>1/m</sup> − 1, &nbsp; x<sub>t</sub> = r<sub>t</sub> − r<sub>f</sub></p>
           <p className="rrc-formula">Sharpe = (x̄ ÷ s) × √m, &nbsp; s = √( Σ (x<sub>t</sub> − x̄)² ÷ (n − 1) )</p>
@@ -221,31 +394,51 @@ function About({ kind, onExample }: { kind: Kind; onExample: () => void }) {
           <p className="rrc-formula">Sortino = (x̄ ÷ DD) × √m, &nbsp; DD = √( Σ min(0, x<sub>t</sub>)² ÷ n )</p>
           <p>MAR is the yearly minimum acceptable return and mar the same rate for one period; r<sub>t</sub> is each period's return, x̄ the mean excess return and n the number of returns; m is the periods in a year: 12 for monthly returns, 52 for weekly, 252 for daily. The sum is divided by all n periods, not only the ones below the MAR.</p>
         </>}
-        <h3>A worked example</h3>
-        <p>Twelve monthly returns of 1%, −2%, 3%, 1.5%, −0.5%, 2%, −1%, 0.5%, 1.2%, −1.5%, 2.5% and 0.8%, with a 5% annual risk-free rate and MAR, give a Sharpe ratio of 0.4755 and a Sortino ratio of 0.7464. Sortino is higher because part of this series' swing is upward, which Sortino does not count as risk.</p>
-        <Button size="sm" className="rrc-ex" onClick={onExample}>Try this example</Button>
-      </div>
-      <div>
-        <h3>Choices that change the answer</h3>
+      </MCard>
+      <MCard id="rrc-m-excess" icon="decline" title="Excess return" lead={sharpe ? "How far each period landed above or below the risk-free rate." : "How far each period landed above or below the MAR."}>
+        <p className="rrc-formula">x<sub>t</sub> = r<sub>t</sub> − {sharpe ? <>r<sub>f</sub></> : "mar"}</p>
+        <p>The mean excess return x̄ is the mean return less the {sharpe ? "risk-free rate" : "MAR"} for one period. A negative value means the series averaged less than the {sharpe ? "risk-free rate" : "MAR"}, and the ratio is then negative.</p>
+      </MCard>
+      <MCard id="rrc-m-risk" icon="activity" title={sharpe ? "Standard deviation" : "Downside deviation"} lead={sharpe ? "Every swing around the mean counts, up and down." : "Only shortfalls below the MAR count; each is squared."}>
+        {sharpe ? <>
+          <p className="rrc-formula">s = √( Σ (x<sub>t</sub> − x̄)² ÷ N )</p>
+          <ul>
+            <li><b>Sample:</b> N = n − 1, the standard for a set of past returns.</li>
+            <li><b>Population:</b> N = n. For the example's first five returns with no risk-free rate, the Sharpe ratio is 1.084 with n − 1 and 1.212 with n.</li>
+          </ul>
+        </> : <>
+          <p className="rrc-formula">DD = √( Σ min(0, x<sub>t</sub>)² ÷ N )</p>
+          <ul>
+            <li><b>All periods:</b> N = n, every period. Periods at or above the MAR add zero but stay in the count. This is the standard.</li>
+            <li><b>Periods below the MAR:</b> N = the number of periods below it. Counting only those gives a larger downside deviation and a lower ratio.</li>
+          </ul>
+          <p>If no period falls below the MAR, the downside deviation is zero and the ratio is undefined, not infinite; the calculator then says so instead of showing a number.</p>
+        </>}
+      </MCard>
+      <MCard id="rrc-m-annual" icon="calendar" title={sharpe ? "Risk-free rate, annualisation and periodic returns" : "MAR, annualisation and periodic returns"} lead="The yearly rate is turned into the rate for your frequency.">
+        <p className="rrc-formula">{sharpe ? <>r<sub>f</sub> = (1 + R<sub>f</sub>)</> : "mar = (1 + MAR)"}<sup>1/m</sup> − 1</p>
         <ul>
-          {sharpe
-            ? <li>Standard deviation: sample (n − 1, the standard) or population (n). For the example's first five returns with no risk-free rate, the Sharpe ratio is 1.084 with n − 1 and 1.212 with n.</li>
-            : <li>Downside denominator: all n periods (the standard) or only the periods below the MAR. Counting only those gives a larger downside deviation and a lower ratio.</li>}
-          <li>Frequency: daily, weekly and monthly returns of the same holding give different annualised ratios, so compare ratios worked out at the same frequency and over the same period.</li>
+          <li>Periods in a year: m = 12 (monthly), 52 (weekly) or 252 (daily, trading days).</li>
+          <li>Annualising by √m assumes returns are independent from one period to the next. It is the convention, but it overstates the ratio when returns trend.</li>
+          <li>Return type: simple returns, p<sub>t</sub> ÷ p<sub>t−1</sub> − 1, the usual convention for these ratios. Prices or NAVs are turned into simple returns, so n prices give n − 1 returns.</li>
           {sharpe ? <li>Risk-free rate: a short-term government bill yield in your market, matched to the return period. A higher rate lowers the ratio.</li>
             : <li>MAR: 0, the risk-free rate, or a return you require. A higher MAR raises the downside deviation and lowers the ratio. A Sortino ratio means little unless its MAR is stated.</li>}
-          <li>Return type: simple returns, p<sub>t</sub> ÷ p<sub>t−1</sub> − 1, the usual convention for these ratios. Prices or NAVs are turned into simple returns.</li>
         </ul>
-        <h3>Things to know</h3>
+      </MCard>
+      <MCard id="rrc-m-example" icon="table" title="A worked example" lead="The method note's twelve monthly returns, with their two ratios.">
+        <p>Twelve monthly returns of 1%, −2%, 3%, 1.5%, −0.5%, 2%, −1%, 0.5%, 1.2%, −1.5%, 2.5% and 0.8%, with a 5% annual risk-free rate and MAR, give a Sharpe ratio of 0.4755 and a Sortino ratio of 0.7464. Sortino is higher because part of this series' swing is upward, which Sortino does not count as risk.</p>
+        <Button size="sm" className="rrc-ex" onClick={onExample}>Try this example</Button>
+      </MCard>
+      <MCard id="rrc-m-know" icon="alert" title="Things to know" lead="Frequency, sample size and what the ratio cannot tell.">
         <ul>
-          <li>Annualising by √m assumes returns are independent from one period to the next. It is the convention, but it overstates the ratio when returns trend.</li>
+          <li>Frequency: daily, weekly and monthly returns of the same holding give different annualised ratios, so compare ratios worked out at the same frequency and over the same period.</li>
           <li>Under about 30 returns the ratio is very noisy: 12 monthly returns give a wide error band.</li>
           {sharpe ? <li>Sharpe does not handle skewed or fat-tailed returns well: a strategy that sells options can show a high Sharpe until a rare large loss. The <Link to="/sortino-ratio-calculator">Sortino ratio</Link> partly addresses that.</li>
             : <li>Sortino ignores upward swings; the <Link to="/sharpe-ratio-calculator">Sharpe ratio</Link> counts every swing. Seeing both shows how much of the swing is upward.</li>}
           <li>If every return is the same{sharpe ? "" : ", or none is below the MAR"}, the risk measure is zero and the ratio is undefined, not infinite; the calculator then says so instead of showing a number.</li>
           <li>The ratio describes the returns entered. It is not a forecast. {sharpe ? <Link to="/glossary/sharpe-ratio">Sharpe ratio in the glossary</Link> : <Link to="/glossary/downside-deviation">Downside deviation in the glossary</Link>}</li>
         </ul>
-      </div>
+      </MCard>
     </div>
   );
 }
@@ -271,8 +464,32 @@ function Disclaimer() {
 }
 
 // ------------------------------------------------------------------------------------------------------------- page
-const TABS = [["periods", "Each period"], ["about", "How it works"]] as const;
-type TabKey = (typeof TABS)[number][0];
+/** Task #487 section 7: the sticky section bar. Results sits beside the inputs on a wide screen (`beside`), so scrolling marks Calculator there. */
+export const SECTIONS = (kind: Kind): SectionItem[] => [
+  { id: "calc", label: "Calculator", icon: "pencil", about: "The returns, their frequency, the " + (kind === "sharpe" ? "risk-free rate" : "MAR") + " and the method." },
+  { id: "results", label: "Results", icon: "gauge", about: `The ${COPY[kind].name}, what it means and the figures behind it.`, beside: "calc" },
+  { id: "periods", label: "Period-wise breakdown", icon: "table", about: kind === "sharpe" ? "Each period's return, excess return and squared distance from the mean." : "Each period's return, excess return and shortfall; the periods below the MAR are marked." },
+  { id: "method", label: "Methodology", icon: "spark", about: "The exact formula this page uses, with the choices that change the answer." },
+  { id: "faq", label: "FAQ", icon: "chat", about: "Questions about this calculator, answered in plain words." },
+];
+
+/** Task #487 section 3: the four related pages as navigation buttons; the page you are on is marked. The two ratio pages carry the inputs across. */
+function RelatedNav({ kind, query }: { kind: Kind; query: string }) {
+  const items: [string, string, string, boolean][] = [
+    ["/sharpe-ratio-calculator", "Sharpe Ratio Calculator", "activity", true],
+    ["/sortino-ratio-calculator", "Sortino Ratio Calculator", "decline", true],
+    ["/funds", "Mutual Funds", "pie", false],
+    ["/sip-calculator", "SIP Calculator", "coins", false],
+  ];
+  return (
+    <nav className="rrc-rel" aria-label="Risk-adjusted return calculators and related pages">
+      {items.map(([to, label, ic, keep]) => {
+        const here = to === COPY[kind].path;
+        return <Link key={to} to={keep ? to + query : to} className={buttonClass("secondary", "sm", "rrc-rel-b" + (here ? " here" : ""))} aria-current={here ? "page" : undefined}><Icon name={ic} />{label}</Link>;
+      })}
+    </nav>
+  );
+}
 
 function RatioPage({ kind }: { kind: Kind }) {
   const c = COPY[kind];
@@ -281,7 +498,6 @@ function RatioPage({ kind }: { kind: Kind }) {
     : "Sortino ratio calculator: the annualised return above a minimum acceptable return for each unit of downside deviation, from monthly, weekly or daily returns or prices, with every step shown.");
   const [sp, setSp] = useSearchParams();
   const [s, setS] = useState<State>(() => fromQuery(sp));
-  const [tab, setTab] = useState<TabKey>("periods");
   const { toast } = useUI();
   const set = <K extends keyof State>(k: K, v: State[K]) => setS((x) => ({ ...x, [k]: v }));
   const textId = useId();
@@ -296,6 +512,7 @@ function RatioPage({ kind }: { kind: Kind }) {
   }, [q, setSp]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const w = useMemo(() => work(s, kind), [s, kind]);
+  const r = w.result?.ok ? w.result : null;
   const parsed = useMemo(() => parseSeries(s.text, s.input === "p"), [s.text, s.input]);
   const noun = s.input === "p" ? "price" : "return";
   const readLine = parsed.values.length && !parsed.bad.length
@@ -303,91 +520,130 @@ function RatioPage({ kind }: { kind: Kind }) {
     : null;
   /** Typed as returns but every value is above 20 (% a period): most likely prices or NAVs. Said, not blocked, since such returns can be real. */
   const looksLikePrices = s.input === "r" && parsed.values.length >= 2 && parsed.values.every((v) => v > 20);
+  const inputProblem = seriesProblem(s, w, kind);
+  const rateValue = readRate(s.rate, kind).value;
 
-  const example = () => { setS((x) => ({ ...x, input: "r", text: exampleText(), m: NOTE_EXAMPLE.m, rate: String(NOTE_EXAMPLE.ratePct), ddof: 1, denom: "all" })); try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch { /* a test page has no scrolling */ } };
+  const example = () => { setS((x) => ({ ...x, input: "r", text: exampleText(), m: NOTE_EXAMPLE.m, rate: String(NOTE_EXAMPLE.ratePct), ddof: 1, denom: "all" })); goTo("rrc-calc"); };
   const copyLink = async () => {
     try { await navigator.clipboard.writeText(location.origin + location.pathname + query); toast(cut ? `Link copied with the settings. The series is over ${URL_MAX_VALUES} values, so it is not in the link: paste it again after opening.` : "Link copied: it opens the calculator with these returns."); }
     catch { toast("Copy the address from the browser bar."); }
   };
+  const paste = async () => {
+    try {
+      const t = await navigator.clipboard.readText();
+      if (!t.trim()) { toast("The clipboard is empty. Copy a column of " + noun + "s first."); return; }
+      set("text", t);
+      const n = parseSeries(t, s.input === "p").values.length;
+      toast(`Pasted from the clipboard: ${nf(n, 0)} ${n === 1 ? noun : noun + "s"} read.`);
+    } catch { toast("The browser did not allow reading the clipboard. Click in the box and paste with Ctrl+V (on a phone, press and hold, then Paste)."); }
+  };
   const csv = () => {
-    const r = w.result?.ok ? w.result : null;
     const rows: (string | number)[][] = [[`FinLit ${c.name.toLowerCase()} calculator`, new Date().toISOString().slice(0, 10)], [],
       ["Period", "Return (decimal)", "Excess return (decimal)"], ...(r ? r.excess.map((x, i) => [i + 1, x + r.rate, x]) : w.returns.map((x, i) => [i + 1, x, ""])), [],
       [c.name + " (a year)", r ? r.ratio.toFixed(6) : `none: ${w.problem ?? ""}`], ["Worked out with", r && w.rateAnnual != null ? conventions(kind, r, s, w.rateAnnual) : ""]];
     const blob = new Blob([rows.map((x) => x.map((v) => `"${csvText(String(v)).replace(/"/g, '""')}"`).join(",")).join("\n")], { type: "text/csv" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `finlit-${kind}-ratio.csv`; a.click(); URL.revokeObjectURL(a.href);
   };
+  const methodLabel = kind === "sharpe" ? "Standard deviation" : "Downside deviation divides by";
 
   return (
     <div className="rrc-page">
-      <PageHeader wrap plan="free" title={c.title} art="calculator" links={[COPY[c.other].path, "/funds", "/sip-calculator"]}
-        description={kind === "sharpe" ? "How much return a series earned above the risk-free rate for each unit of volatility, from its returns or prices."
-          : "How much return a series earned above a minimum acceptable return for each unit of downside, counting only the falls below it."}>
-        <PageTabs set="riskRatios" keep={query} className="rrc-sibs" />
+      <PageHeader wrap plan="free" title={c.heading} art="calculator" learn={false}
+        description={kind === "sharpe" ? "Measure how much return an investment generates above the risk-free rate for each unit of volatility."
+          : "Measure how much return an investment generates for each unit of downside risk."}>
+        <RelatedNav kind={kind} query={query} />
       </PageHeader>
 
       <div className="wrap rrc-wrap">
-        <Card as="section" className="rrc-main" aria-label="Calculator">
-          <div className="rrc-in">
-            <Tabs label="What you have" className="rrc-modes">
-              <Tab selected={s.input === "r"} onClick={() => set("input", "r")}>Returns (%)</Tab>
-              <Tab selected={s.input === "p"} onClick={() => set("input", "p")}>Prices or NAVs</Tab>
-            </Tabs>
-            <div className="rrc-f" role="tabpanel" aria-label={s.input === "r" ? "Returns (%)" : "Prices or NAVs"}>
-              <label htmlFor={textId}>{s.input === "r" ? "Returns, one per period, oldest first, in per cent" : "Prices or NAVs, oldest first"}</label>
-              <textarea id={textId} className="rrc-text" rows={6} spellCheck={false} value={s.text} onChange={(e) => set("text", e.target.value)} aria-describedby={textId + "h"}
-                placeholder={s.input === "r" ? "1, -2, 3, 1.5, -0.5, 2" : "100\n101\n99\n102\n104"} />
-              <p className="rrc-hint" id={textId + "h"}>{s.input === "r"
-                ? "1.5 means 1.5%. Separate them with commas, spaces or new lines, or paste a column from a spreadsheet; a date column beside them is skipped."
-                : "One per line, or paste two columns (date and price) from a spreadsheet. They are turned into simple returns: each price ÷ the one before − 1."}</p>
-              {readLine && <p className="rrc-ok" role="status">{readLine}</p>}
-              {looksLikePrices && <p className="rrc-err rrc-warn">Every value is above 20%, so these may be prices or NAVs. They are read as returns in per cent; for prices, choose "Prices or NAVs" above.</p>}
-            </div>
-            <div className="rrc-grid">
-              <div className="rrc-f">
-                <span className="rrc-lbl">How often the returns are</span>
-                <Tabs kind="toggle" label="How often the returns are" className="rrc-freq">
-                  {FREQS.map((f) => <Tab kind="toggle" key={f.m} selected={s.m === f.m} onClick={() => set("m", f.m)}>{f.label}</Tab>)}
-                </Tabs>
-                <p className="rrc-hint">{s.m} periods a year. Only compare ratios worked out at the same frequency.</p>
+        <SectionNav scope=".rrc-page" items={SECTIONS(kind)} label={`Sections of the ${c.title}`} />
+        <Guide kind={kind} />
+
+        <section className="rrc-sec" data-snav="calc" id="rrc-calc" aria-labelledby="rrc-calc-h">
+          <h2 className="rrc-h2" id="rrc-calc-h">Calculator</h2>
+          <div className="rrc-main">
+            <div className="card rrc-in" aria-label="Inputs">
+              <div className="rrc-grp">
+                <div className="rrc-grp-h">
+                  <span className="rrc-grp-t"><Icon name="pencil" />Return input</span>
+                  <Tabs label="What you have" className="rrc-seg rrc-modes">
+                    <Tab className="rrc-seg-b" selected={s.input === "r"} onClick={() => set("input", "r")}>Returns (%)</Tab>
+                    <Tab className="rrc-seg-b" selected={s.input === "p"} onClick={() => set("input", "p")}>Prices or NAVs</Tab>
+                  </Tabs>
+                </div>
+                <div className="rrc-f" role="tabpanel" aria-label={s.input === "r" ? "Returns (%)" : "Prices or NAVs"}>
+                  <label htmlFor={textId}>{s.input === "r" ? "Returns, one per period, oldest first, in per cent" : "Prices or NAVs, oldest first"}</label>
+                  <textarea id={textId} className={"rrc-text" + (inputProblem ? " bad" : "")} rows={4} spellCheck={false} value={s.text} onChange={(e) => set("text", e.target.value)}
+                    aria-invalid={inputProblem ? true : undefined} aria-describedby={textId + "h" + (inputProblem ? " " + textId + "e" : "")}
+                    placeholder={s.input === "r" ? "1, -2, 3, 1.5, -0.5, 2" : "100\n101\n99\n102\n104"} />
+                  <div className="rrc-under">
+                    {readLine ? <p className="rrc-ok" role="status"><Icon name="check" />{readLine}</p> : <span />}
+                    <Button size="sm" variant="quiet" className="rrc-paste" onClick={paste}><Icon name="clipboard" />Paste from clipboard</Button>
+                  </div>
+                  {inputProblem && <p className="rrc-err" id={textId + "e"}>{inputProblem}</p>}
+                  {looksLikePrices && <p className="rrc-err rrc-warn">Every value is above 20%, so these may be prices or NAVs. They are read as returns in per cent; for prices, choose "Prices or NAVs" above.</p>}
+                  <p className="rrc-hint" id={textId + "h"}>{s.input === "r"
+                    ? "Accepted: 1.5 means 1.5%; 1.5% and −1.5 work too. Separate them with commas, spaces or new lines, or paste a column from a spreadsheet; a date column beside them is skipped."
+                    : "Accepted: one per line, or two columns (date and price) pasted from a spreadsheet; 1,234.50 reads as one number. They are turned into simple returns: each price ÷ the one before − 1."}</p>
+                </div>
               </div>
-              <RateField kind={kind} value={s.rate} onChange={(v) => set("rate", v)} />
+              <div className="rrc-grid">
+                <div className="rrc-f rrc-grp">
+                  <span className="rrc-lbl"><span>Return frequency</span><Info g={TIPS.freq} /></span>
+                  <Tabs kind="toggle" label="How often the returns are" className="rrc-seg rrc-freq">
+                    {FREQS.map((f) => <Tab kind="toggle" key={f.m} className="rrc-seg-b" selected={s.m === f.m} onClick={() => set("m", f.m)}>{f.label}</Tab>)}
+                  </Tabs>
+                  <p className="rrc-hint">How often the returns are: {s.m} periods a year. Only compare ratios worked out at the same frequency.</p>
+                </div>
+                <RateField kind={kind} value={s.rate} onChange={(v) => set("rate", v)} m={s.m} rate={rateValue} />
+              </div>
+              <div className="rrc-f rrc-grp">
+                <span className="rrc-lbl"><span>{methodLabel}</span><Info g={kind === "sharpe" ? TIPS.sd : TIPS.dd} /></span>
+                <Tabs kind="toggle" label={methodLabel} className="rrc-optrow">
+                  {kind === "sharpe" ? <>
+                    <span className="rrc-opt"><Tab kind="toggle" className="rrc-pill" selected={s.ddof === 1} onClick={() => set("ddof", 1)}>Sample (n − 1)</Tab><Info g={TIPS.sample} /></span>
+                    <span className="rrc-opt"><Tab kind="toggle" className="rrc-pill" selected={s.ddof === 0} onClick={() => set("ddof", 0)}>Population (n)</Tab><Info g={TIPS.population} /></span>
+                  </> : <>
+                    <span className="rrc-opt"><Tab kind="toggle" className="rrc-pill" selected={s.denom === "all"} onClick={() => set("denom", "all")}>All periods</Tab><Info g={TIPS.all} /></span>
+                    <span className="rrc-opt"><Tab kind="toggle" className="rrc-pill" selected={s.denom === "below"} onClick={() => set("denom", "below")}>Periods below the MAR</Tab><Info g={TIPS.belowOnly} /></span>
+                  </>}
+                </Tabs>
+                <p className="rrc-hint">{kind === "sharpe" ? "Sample (n − 1) is the standard for a set of past returns; population (n) gives a slightly higher ratio." : "All n periods is the standard; dividing by only the periods below the MAR gives a larger downside deviation and a lower ratio."}</p>
+              </div>
+              <div className="rrc-peek">
+                <span className="rrc-peek-l">{c.name} (a year)</span>
+                <b className={r ? (r.ratio < 0 ? "neg" : "pos") : "none"}>{r ? ratioText(r.ratio) : "—"}</b>
+                <a href="#rrc-results" className="rrc-peek-go" onClick={(e) => { e.preventDefault(); goTo("rrc-results"); }}>View full results <span aria-hidden="true">↓</span></a>
+              </div>
+              <div className="rrc-acts">
+                <Button size="sm" variant="quiet" className="rrc-act" onClick={example}><Icon name="refresh" />Use the worked example</Button>
+                <Button size="sm" variant="quiet" className="rrc-act" onClick={() => set("text", "")} disabled={!s.text}><Icon name="trash" />Clear</Button>
+                <Button size="sm" variant="quiet" className="rrc-act" onClick={copyLink}><Icon name="arrow" />Copy link</Button>
+                <Button size="sm" variant="quiet" className="rrc-act" onClick={csv} disabled={!w.returns.length}><Icon name="download" />Download CSV</Button>
+              </div>
             </div>
-            <div className="rrc-f">
-              <span className="rrc-lbl">{kind === "sharpe" ? "Standard deviation" : "Downside deviation divides by"}</span>
-              <Tabs kind="toggle" label={kind === "sharpe" ? "Standard deviation" : "Downside deviation divides by"} className="rrc-freq">
-                {kind === "sharpe" ? <>
-                  <Tab kind="toggle" selected={s.ddof === 1} onClick={() => set("ddof", 1)}>Sample (n − 1)</Tab>
-                  <Tab kind="toggle" selected={s.ddof === 0} onClick={() => set("ddof", 0)}>Population (n)</Tab>
-                </> : <>
-                  <Tab kind="toggle" selected={s.denom === "all"} onClick={() => set("denom", "all")}>All periods</Tab>
-                  <Tab kind="toggle" selected={s.denom === "below"} onClick={() => set("denom", "below")}>Periods below the MAR</Tab>
-                </>}
-              </Tabs>
-              <p className="rrc-hint">{kind === "sharpe" ? "Sample (n − 1) is the standard for a set of past returns; population (n) gives a slightly higher ratio." : "All n periods is the standard; dividing by only the periods below the MAR gives a larger downside deviation and a lower ratio."}</p>
-            </div>
-            <div className="rrc-acts">
-              <Button size="sm" onClick={example}>Use the worked example</Button>
-              <Button size="sm" onClick={() => set("text", "")} disabled={!s.text}>Clear</Button>
-              <Button size="sm" onClick={copyLink}>Copy link</Button>
-              <Button size="sm" onClick={csv} disabled={!w.returns.length}>Download CSV</Button>
-            </div>
+            <ResultCard kind={kind} s={s} w={w} query={query} />
           </div>
-          <ResultCard kind={kind} s={s} w={w} query={query} />
-        </Card>
+        </section>
 
-        <Card as="section" aria-label={`More about this ${c.name}`}>
-          <Tabs label={`More about this ${c.name}`} className="rrc-tabs">
-            {TABS.map(([k, l]) => <Tab key={k} selected={tab === k} onClick={() => setTab(k)}>{l}</Tab>)}
-          </Tabs>
-          <div role="tabpanel" className="rrc-tpane">
-            {tab === "periods" && <PeriodTable kind={kind} w={w} s={s} />}
-            {tab === "about" && <About kind={kind} onExample={example} />}
+        <section className="rrc-sec" data-snav="periods" id="rrc-periods" aria-labelledby="rrc-periods-h">
+          <div className="rrc-sec-h">
+            <h2 className="rrc-h2" id="rrc-periods-h">Period-wise breakdown</h2>
+            <p>{kind === "sharpe" ? "See how far each return sits from the average. Periods below the risk-free rate are marked." : <>See which individual returns pull the ratio down. Periods that fall short of the MAR are marked; only those add to the <Term g={TIPS.dd}>downside deviation</Term>.</>}</p>
           </div>
-        </Card>
+          <div className="card rrc-tpane"><PeriodTable kind={kind} w={w} s={s} /></div>
+        </section>
 
-        <p className="rrc-more">Two funds' Sharpe ratios side by side, from their NAVs at an assumed 6% risk-free rate, are in <Link to="/funds/compare">Compare funds</Link>; every scheme's returns and risk are in the <Link to="/funds">mutual funds list</Link>. To see what a monthly amount could grow to, use the <Link to="/sip-calculator">SIP calculator</Link>.</p>
+        <section className="rrc-sec" data-snav="method" id="rrc-method" aria-labelledby="rrc-method-h">
+          <div className="rrc-sec-h">
+            <h2 className="rrc-h2" id="rrc-method-h">Methodology</h2>
+            <p>The exact calculation this page uses. Open any card for the maths.</p>
+          </div>
+          <Methodology kind={kind} onExample={example} />
+          <p className="rrc-more">Two funds' Sharpe ratios side by side, from their NAVs at an assumed 6% risk-free rate, are in <Link to="/funds/compare">Compare funds</Link>; every scheme's returns and risk are in the <Link to="/funds">mutual funds list</Link>. To see what a monthly amount could grow to, use the <Link to="/sip-calculator">SIP calculator</Link>.</p>
+        </section>
+
         <Disclaimer />
+        <div className="rrc-faq" data-snav="faq"><PageFaqs inline /></div>
       </div>
     </div>
   );
