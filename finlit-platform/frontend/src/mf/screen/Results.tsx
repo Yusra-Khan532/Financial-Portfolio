@@ -47,11 +47,20 @@ export function rankTone(k: { rank: number; of: number } | null | undefined): To
 const noRet = (r: ScreenRow) => noReturnsText(r.noReturns) || "Not enough NAV history for this period.";
 const noRisk = "Needs 37 consecutive month-end NAVs and a Growth option; younger funds, IDCW options and funds not yet worked out have none.";
 const pct = (v: number | null | undefined, d = 1) => (v == null ? "" : pctText(v, d, false));
+/** task #484: the SIP columns' hover text and blank reasons (the wording of the Mutual funds list's SIP columns) */
+const SIP_HINT = (y: 3 | 5) => `Yearly rate (XIRR) of a monthly SIP of equal amounts over the last ${y} years, valued at the latest NAV`;
+export const noSip = (r: ScreenRow, y: 3 | 5) => r.optionClass && r.optionClass !== "Growth"
+  ? "Not worked out for an IDCW (payout) option: each payout lowers the NAV. See the Growth option of the same fund."
+  : `Needs a month-end NAV for each of the last ${y * 12} months; younger schemes, and month-ends not loaded yet, have none.`;
 
 export const BASE_COLS: Col[] = [
   { id: "r1y", label: "1 year", sort: "r1y", field: "r1y", hint: "Total change in NAV over one year", cell: (r) => pct(r.r1y), why: noRet },
   { id: "r3y", label: "3 yrs a year", sort: "r3y", field: "r3y", hint: "Yearly rate (CAGR) over three years", cell: (r) => pct(r.r3y), why: noRet },
   { id: "r5y", label: "5 yrs a year", sort: "r5y", field: "r5y", hint: "Yearly rate (CAGR) over five years", cell: (r) => pct(r.r5y), why: noRet },
+  // task #484 (team, 1 Dec 2026: "just add it as a calculated column in mutual fund and mutual fund screener section"): the SIP return (XIRR) is a column of
+  // its own, not only a filter. The same figures as the Mutual funds list's "SIP returns (XIRR)" columns (mf_schemes.sip3y / sip5y, the nightly SIP job).
+  { id: "sip3y", label: "SIP 3 yrs (XIRR)", sort: "sip3y", field: "sip3y", hint: SIP_HINT(3), cell: (r) => pct(r.sip3y), why: (r) => noSip(r, 3) },
+  { id: "sip5y", label: "SIP 5 yrs (XIRR)", sort: "sip5y", field: "sip5y", hint: SIP_HINT(5), cell: (r) => pct(r.sip5y), why: (r) => noSip(r, 5) },
   { id: "ter", label: "Expense", sort: "ter", field: "ter", hint: "Total expense ratio of this plan, percent a year", cell: (r) => (r.ter == null ? "" : terText(r.ter)), why: () => "This plan is not in AMFI's latest expense-ratio file." },
   { id: "aum", label: "Size", sort: "aum", field: "aum", hint: "Fund size (AUM), all plans together", cell: (r) => (r.aum == null ? "" : aumText(r.aum)), why: () => "No fund size from AMFI or the fund house's portfolio file." },
   { id: "vol3", label: "Volatility 3 yrs", sort: "vol", field: "vol3", hint: "How much returns moved from month to month over 3 years, shown as a yearly figure", cell: (r) => (r.x?.risk.vol3 == null ? "" : nf(r.x.risk.vol3, 1) + "%"), why: () => noRisk, tone: (r) => volTone(r.x?.risk.volRel) },
