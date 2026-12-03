@@ -119,6 +119,28 @@
   --ui-crown-ink: #1c1a15;
 }
 
+/* Task #504 (Advanced stock screener, developer file 45, S13-S15): an open screen's crown drawn light on the gold badge and in the title's gold medallion
+   (the selected "Top rated" tab's colours), and the table's depth cues (the frozen edge and the header, only once something is under them).
+   Used only by styles/psx45.css. */
+:root, :root[data-theme="light"] {
+  --ui-p45-crown-fill: #fffbea;
+  --ui-p45-crown-edge: #7a5a12;
+  --ui-p45-medal-top: #fbe08a;
+  --ui-p45-medal-bot: #eebd45;
+  --ui-p45-medal-ring: #b8891f;
+  --ui-p45-medal-glow: 0 2px 8px rgba(238, 189, 69, .35);
+  --ui-p45-edge-shadow: 10px 0 14px -10px rgba(0, 0, 0, .3);
+  --ui-p45-head-shadow: 0 8px 12px -10px rgba(0, 0, 0, .28);
+}
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --ui-p45-medal-top: #f3d272;
+  --ui-p45-medal-bot: #e3b23c;
+  --ui-p45-medal-ring: #f5c84c;
+  --ui-p45-medal-glow: 0 0 0 transparent;
+  --ui-p45-edge-shadow: 10px 0 14px -10px rgba(0, 0, 0, .7);
+}
+
 /* Task #449 (Sector Rotation, developer file 43, 04 and 07): the wallet mark (the side menu's Portfolio icon, #6b4e08 in light, #f1cd6b in dark), the peer-label
    pills, the technical chips, the filter-count ink (#5e5a50 / #c9c3b4), the watch ink and the "new" dot. Used only by styles/rotation-449.css (r49-). */
 :root, :root[data-theme="light"] {
