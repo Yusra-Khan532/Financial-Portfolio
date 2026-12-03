@@ -110,7 +110,7 @@ describe("task #474: the two calculator pages", () => {
   });
   it("the frequency changes m and the stated period", () => {
     page("sharpe");
-    fireEvent.change(screen.getByRole("combobox", { name: "Frequency" }), { target: { value: "252" } });   // task #486: a select
+    fireEvent.click(screen.getByRole("radio", { name: "Daily" }));   // the owner's decision of 3 Dec 2026: buttons (task #486 had a select)
     expect(card().querySelector(".rrc-conv")!.textContent).toContain("12 daily returns (m = 252)");
     expect(card().textContent).toContain("Annualised by × √252");
   });

@@ -14,7 +14,7 @@ import { resolve } from "node:path";
 
 const toast = vi.fn();
 vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui")>()), useUI: () => ({ toast }) }));
-import { SECTIONS, SharpeRatioCalculator, SortinoRatioCalculator, TIPS, defaults, meaning, seriesProblem, work } from "./RiskRatioCalculators";
+import { SECTIONS, SharpeRatioCalculator, SortinoRatioCalculator, TIPS, defaults, fromQuery, meaning, seriesProblem, toQuery, work } from "./RiskRatioCalculators";
 import { PageFaqs } from "../components/PageFaqs";
 import { SectionNav } from "../components/SectionNav";
 
@@ -160,7 +160,7 @@ describe("task #487 section 4: the inputs (task #486's input card, kept as the t
     expect(box().placeholder).toBe("e.g. 1, -2, 3, 1.5, -0.5, 2 ...");
     expect(screen.getByRole("button", { name: "What is Returns?" })).toBeTruthy();
     expect(screen.getByText("12 returns read.")).toBeTruthy();
-    expect([...(screen.getByRole("combobox", { name: "Frequency" }) as HTMLSelectElement).options].map((o) => o.text)).toEqual(["Monthly", "Weekly", "Daily"]);
+    expect(within(screen.getByRole("radiogroup", { name: "Frequency" })).getAllByRole("radio").map((o) => o.textContent)).toEqual(["Monthly", "Weekly", "Daily"]);
     expect(document.querySelector(".rrc-grid .rrc-f-msg")!.textContent).toBe("12 periods a year: each value is one month's return.");
   });
   it("Paste from the clipboard fills the box and says how many values it read, and says why when the browser does not allow it", async () => {
@@ -191,7 +191,7 @@ describe("task #487 section 4: the inputs (task #486's input card, kept as the t
     expect(screen.getByRole("button", { name: "What is Minimum acceptable return (MAR) (annual)?" })).toBeTruthy();
     expect(within(document.querySelector(".rrc-adv .rrc-quick") as HTMLElement).getAllByRole("button").map((b) => b.textContent)).toEqual(["0%", "6%"]);
     expect(document.querySelector(".rrc-conv-line")!.textContent).toBe("An annual figure. Used as 0.4074% a month, as (1 + MAR)1/12 − 1.");
-    fireEvent.change(screen.getByRole("combobox", { name: "Frequency" }), { target: { value: "52" } });
+    fireEvent.click(screen.getByRole("radio", { name: "Weekly" }));
     expect(document.querySelector(".rrc-conv-line")!.textContent).toMatch(/Used as 0\.0939% a week, as \(1 \+ MAR\)1\/52 − 1\./);
   });
   it("the two downside methods are explained by their own (i)", () => {
@@ -340,5 +340,95 @@ describe("task #487: the Sharpe page, the same way", () => {
     expect(res().querySelector(".rrc-m-card.key")!.textContent).toContain("Standard deviation a month");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sharpe Ratio Calculator");
     expect(within(screen.getByRole("navigation", { name: "Risk-adjusted return calculators and related pages" })).getAllByRole("link")[0].getAttribute("aria-current")).toBe("page");
+  });
+});
+
+// The owner's decision of 3 Dec 2026 (follow-up to this task): the return frequency is buttons, a segmented control reading Monthly | Weekly | Daily, as the
+// brief's section 4B asks ("Use a visually distinct segmented control"), not task #486's select. Same values, default, address parameter, MAR conversion and maths.
+// Expected figures worked out independently from the method note's 12 returns and a 5% MAR / risk-free rate: (1.05)^(1/m) − 1 a period, ratio × √m.
+const FREQ_CASES = [
+  { label: "Monthly", m: 12, used: "Used as 0.4074% a month, as (1 + MAR)1/12 − 1.", sortino: "0.7464", sharpe: "0.4755", hint: "12 periods a year: each value is one month's return." },
+  { label: "Weekly", m: 52, used: "Used as 0.0939% a week, as (1 + MAR)1/52 − 1.", sortino: "4.5577", sharpe: "2.4161", hint: "52 periods a year: each value is one week's return." },
+  { label: "Daily", m: 252, used: "Used as 0.0194% a trading day, as (1 + MAR)1/252 − 1.", sortino: "12.0059", sharpe: "6.0649", hint: "252 periods a year: each value is one trading day's return." },
+] as const;
+describe("the return frequency as a segmented control (owner, 3 Dec 2026)", () => {
+  const group = () => screen.getByRole("radiogroup", { name: "Frequency" });
+  const radios = () => within(group()).getAllByRole("radio") as HTMLButtonElement[];
+  const checked = () => radios().filter((r) => r.getAttribute("aria-checked") === "true").map((r) => r.textContent);
+  it("is a radio group of three buttons, Monthly | Weekly | Daily, Monthly chosen by default, with no select left", () => {
+    page("sortino");
+    expect(radios().map((r) => [r.tagName, r.type, r.textContent])).toEqual([["BUTTON", "button", "Monthly"], ["BUTTON", "button", "Weekly"], ["BUTTON", "button", "Daily"]]);
+    expect(checked()).toEqual(["Monthly"]);
+    expect(document.querySelector(".rrc-in select")).toBeNull();
+    expect(screen.queryByRole("combobox", { name: "Frequency" })).toBeNull();
+    // the group is described by the line under it, and keeps the brief's (i)
+    expect(document.getElementById(group().getAttribute("aria-describedby")!)!.textContent).toBe(FREQ_CASES[0].hint);
+    expect(screen.getByRole("button", { name: "What is Frequency?" })).toBeTruthy();
+  });
+  for (const kind of ["sortino", "sharpe"] as const) {
+    it(`on the ${kind} page, clicking each option changes the converted rate and the result, exactly as the maths says`, () => {
+      page(kind);
+      for (const c of [FREQ_CASES[1], FREQ_CASES[2], FREQ_CASES[0]]) {   // Weekly, Daily, then back to Monthly
+        fireEvent.click(within(group()).getByRole("radio", { name: c.label }));
+        expect(checked()).toEqual([c.label]);
+        const used = kind === "sortino" ? c.used : c.used.replace("MAR", "risk-free rate");
+        expect(document.querySelector(".rrc-conv-line")!.textContent).toBe("An annual figure. " + used);
+        expect(document.querySelector(".rrc-grid .rrc-f-msg")!.textContent).toBe(c.hint);
+        expect(res().querySelector(".rrc-val")!.textContent).toBe(kind === "sortino" ? c.sortino : c.sharpe);
+        expect(res().querySelector(".rrc-conv")!.textContent).toContain(`12 ${c.label.toLowerCase()} returns (m = ${c.m})`);
+        // the figure shown is the library's own for that frequency
+        const w = work({ ...defaults(), m: c.m }, kind);
+        expect(w.result?.ok && w.result.ratio.toFixed(4)).toBe(kind === "sortino" ? c.sortino : c.sharpe);
+      }
+    });
+  }
+  it("arrow keys move the choice and the focus (wrapping round), Home and End go to the ends, and only the chosen option is a tab stop", () => {
+    page("sortino");
+    const [mo, wk, dy] = radios();
+    expect(radios().map((r) => r.tabIndex)).toEqual([0, -1, -1]);
+    mo.focus();
+    fireEvent.keyDown(mo, { key: "ArrowRight" });
+    expect(checked()).toEqual(["Weekly"]); expect(document.activeElement).toBe(wk);
+    expect(radios().map((r) => r.tabIndex)).toEqual([-1, 0, -1]);
+    expect(document.querySelector(".rrc-conv-line")!.textContent).toContain("Used as 0.0939% a week");
+    fireEvent.keyDown(wk, { key: "ArrowDown" });
+    expect(checked()).toEqual(["Daily"]); expect(document.activeElement).toBe(dy);
+    fireEvent.keyDown(dy, { key: "ArrowRight" });
+    expect(checked()).toEqual(["Monthly"]); expect(document.activeElement).toBe(mo);   // wraps round
+    fireEvent.keyDown(mo, { key: "ArrowLeft" });
+    expect(checked()).toEqual(["Daily"]);
+    fireEvent.keyDown(dy, { key: "ArrowUp" });
+    expect(checked()).toEqual(["Weekly"]);
+    fireEvent.keyDown(wk, { key: "Home" });
+    expect(checked()).toEqual(["Monthly"]);
+    fireEvent.keyDown(mo, { key: "End" });
+    expect(checked()).toEqual(["Daily"]); expect(document.activeElement).toBe(dy);
+    expect(res().querySelector(".rrc-val")!.textContent).toBe("12.0059");
+    fireEvent.keyDown(dy, { key: "a" });   // other keys do nothing
+    expect(checked()).toEqual(["Daily"]);
+  });
+  it("keeps the share link's f parameter: a link opens on its frequency, and an unknown one falls back to Monthly", () => {
+    page("sortino", "?f=52");
+    expect(checked()).toEqual(["Weekly"]);
+    cleanup();
+    page("sharpe", "?f=252");
+    expect(checked()).toEqual(["Daily"]);
+    expect(res().querySelector(".rrc-val")!.textContent).toBe("6.0649");
+    cleanup();
+    page("sortino", "?f=7");
+    expect(checked()).toEqual(["Monthly"]);
+    for (const c of FREQ_CASES) {
+      expect(toQuery({ ...defaults(), m: c.m }).q.f).toBe(String(c.m));
+      expect(fromQuery(new URLSearchParams(toQuery({ ...defaults(), m: c.m }).q)).m).toBe(c.m);
+    }
+  });
+  it("uses site tokens only: 36px options on a computer, 44px on a phone or touch screen, a visible focus ring, the chosen one filled", () => {
+    const block = css.slice(css.indexOf(".rrc-seg {"), css.indexOf("@media (max-width: 860px), (pointer: coarse)") + 120);
+    expect(block).toMatch(/\.rrc-page \.rrc-seg > button \{[^}]*min-height: var\(--ui-ctl-h-sm\);/);
+    expect(block).toMatch(/@media \(max-width: 860px\), \(pointer: coarse\) \{ \.rrc-page \.rrc-seg > button \{ min-height: var\(--ui-ctl-h\); \} \}/);
+    expect(block).toMatch(/\.rrc-page \.rrc-seg > button:focus-visible \{ outline: 2px solid var\(--focus\); outline-offset: 2px; \}/);
+    expect(block).toMatch(/\.rrc-page \.rrc-seg > button\[aria-checked="true"\] \{ background: var\(--btn-bg\); color: var\(--btn-fg\); font-weight: var\(--ui-fw-semibold\);/);
+    expect(block).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/);
+    expect(css).not.toMatch(/\.rrc-sel\b/);
   });
 });
