@@ -32,7 +32,7 @@ afterEach(() => { cleanup(); localStorage.clear(); });
 describe("task #474: the two calculator pages", () => {
   it("the Sharpe page opens on the note's worked example and gives 0.4755, with the conventions stated beside it", () => {
     page("sharpe");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sharpe ratio calculator");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sharpe Ratio Calculator");   // task #487: the title the brief gives
     expect(value()).toBe("0.4755");
     expect(card().textContent).toContain("a year, from 12 monthly returns");
     expect(card().querySelector(".rrc-conv")!.textContent).toBe("Worked out with: 12 monthly returns (m = 12) · risk-free rate 5.00% a year (0.4074% a month) · sample standard deviation (n − 1) · simple returns");
@@ -42,7 +42,7 @@ describe("task #474: the two calculator pages", () => {
   });
   it("the Sortino page gives 0.7464 on the same example, and states its MAR and downside convention", () => {
     page("sortino");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sortino ratio calculator");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sortino Ratio Calculator");
     expect(value()).toBe("0.7464");
     expect(card().querySelector(".rrc-conv")!.textContent).toContain("MAR 5.00% a year (0.4074% a month) · downside deviation over all n periods");
     expect(card().textContent).toContain("Sharpe ratio on the same returns, with the MAR as the risk-free rate: 0.4755");
@@ -67,7 +67,6 @@ describe("task #474: the two calculator pages", () => {
     fireEvent.click(screen.getByRole("tab", { name: "Enter prices / NAVs" }));
     fireEvent.change(box(), { target: { value: "2025-01-01\t100\n2025-01-02\t101\n2025-01-03\t99\n2025-01-06\t102\n2025-01-07\t104" } });
     expect(screen.getByText("5 prices read, giving 4 returns.")).toBeTruthy();
-    fireEvent.click(screen.getByRole("tab", { name: "Each period" }));
     const rows = [...document.querySelectorAll(".rrc-t tbody tr")].map((r) => r.children[1].textContent);
     expect(rows).toEqual(["1.00%", "−1.98%", "3.03%", "1.96%"]);
   });
@@ -127,8 +126,8 @@ describe("task #474: the two calculator pages", () => {
     expect(q).toEqual({ k: "r", f: "52", y: "6", d: "1,-2,3", sd: "n" });
     expect(fromQuery(new URLSearchParams(q))).toMatchObject({ input: "r", text: "1, -2, 3", m: 52, rate: "6", ddof: 0 });
     page("sharpe", "?" + new URLSearchParams(q).toString());
-    const tabs = within(screen.getByRole("navigation", { name: "Risk-adjusted return calculators" })).getAllByRole("link");
-    expect(tabs.map((t) => t.textContent)).toEqual(["Sharpe ratio", "Sortino ratio"]);
+    const tabs = within(screen.getByRole("navigation", { name: "Risk-adjusted return calculators and related pages" })).getAllByRole("link");   // task #487
+    expect(tabs.map((t) => t.textContent)).toEqual(["Sharpe Ratio Calculator", "Sortino Ratio Calculator", "Mutual Funds", "SIP Calculator"]);
     await waitFor(() => expect(tabs[1].getAttribute("href")).toBe("/sortino-ratio-calculator?k=r&f=52&y=6&d=1%2C-2%2C3&sd=n"));
     expect(tabs[0].getAttribute("aria-current")).toBe("page");
   });
@@ -150,7 +149,6 @@ describe("task #474: the two calculator pages", () => {
   it("describes, never advises", () => {
     for (const kind of ["sharpe", "sortino"] as const) {
       page(kind);
-      fireEvent.click(screen.getByRole("tab", { name: "How it works" }));
       const text = document.body.textContent!;
       expect(text).not.toMatch(/\b(buy|sell|hold|reduce|avoid|accumulate|target|best|multibagger|top pick|recommend\w*|you should)\b/i);
       cleanup();

@@ -75,6 +75,7 @@ describe("pickers that use it", () => {
     const t = text(html);
     expect(html.indexOf("gs-tabs")).toBeLessThan(html.indexOf("sf-bar"));
     expect(t).toContain("Sector All"); expect(t).toContain("Market cap All"); expect(t).toContain("3 listed companies");
-    for (const bad of [/\bbuy\b/i, /\bsell\b/i, /\bhold\b/i, /target price/i]) expect(t).not.toMatch(bad);
+    // task #499: the Pages section's lines describe what a member owns ("the mutual funds you hold"): that "hold" is a fact, not a call
+    for (const bad of [/\bbuy\b/i, /\bsell\b/i, /(?<!you )\bhold\b/i, /target price/i]) expect(t).not.toMatch(bad);
   });
 });

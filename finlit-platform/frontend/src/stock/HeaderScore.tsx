@@ -7,7 +7,7 @@ import { Icon } from "../lib/icons";
 import { bandLegend } from "../lib/prismTechnical";
 import "../styles/dash-shared.css";
 import "../styles/headerscore.css";
-import { BAND_NAME, GOLD_DOTS, LEGEND, badgeFor, badgeView, goldDots, marketCapLine, type BadgeView, type Plan, type PrismInput } from "../lib/scoreBands";
+import { BAND_NAME, GOLD_DOTS, PRISM_LEGEND, badgeFor, badgeView, goldDots, marketCapLine, type BadgeView, type Plan, type PrismInput } from "../lib/scoreBands";
 import { LEVELS, LEVEL_LABEL, useClassification, type Classification } from "../lib/taxonomy";
 import type { Profile } from "../lib/api";
 
@@ -31,7 +31,7 @@ function DotsLegend() {
           <p><b>Six dots from FinLit Prism:</b> four financial-health, then (after the gap) two technical.</p>
           <ul className="hs-leg-g">{GOLD_DOTS.map((d) => <li key={d.key}><span className="hs-dot band-na" data-wide={d.letter.length > 1 || undefined} aria-hidden="true">{d.letter}</span><span><b>{d.name}</b>{": "}{d.what}</span></li>)}</ul>
           <p><b>Financial-health dots (0 to 100):</b></p>
-          <ul className="hs-leg-c">{LEGEND.map((l) => <li key={l.band}><span className={"hs-sw band-" + l.band} aria-hidden="true" /><b>{BAND_NAME[l.band][0].toUpperCase() + BAND_NAME[l.band].slice(1)}</b>{": "}{l.rule}</li>)}</ul>
+          <ul className="hs-leg-c">{PRISM_LEGEND.map((l) => <li key={l.band}><span className={"hs-sw band-" + l.band} aria-hidden="true" /><b>{BAND_NAME[l.band][0].toUpperCase() + BAND_NAME[l.band].slice(1)}</b>{": "}{l.rule}</li>)}</ul>
           <p><b>Technical dots (−100 to +100):</b> green is a positive trend, orange neutral, red negative, grey not available. {bandLegend()}</p>
           <p>Higher is better for all four financial-health dots; a high Risk score means lower risk. The technical dots describe recent price behaviour and are not part of the Prism score.</p>
           <p className="hs-leg-n">Research summary, not a recommendation.</p>

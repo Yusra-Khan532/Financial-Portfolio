@@ -1,9 +1,9 @@
 /* "Questions about this page" panel at the bottom of each page, and the All FAQs hub */
 /* The panel lines up with the page's content column: the same left and right edges as a .wrap (max 1260 with a 20px gutter, 14px on a phone), centred.
-   On a page with the workspace sidebar the column starts after the sidebar (280px, 96px when it is collapsed), exactly like the page's own content. */
+   On a page with the side menu the column starts after it (112px; 320px while All pages is open; none with the top bar), exactly like the page's own content. */
 .pfq { margin: 40px auto 64px; padding: 0; max-width: 1640px; box-sizing: border-box; }   /* clear space below: the panel never touches the footer */
-main:has(.shell:not(.is-collapsed)) > .pfq { padding-left: 280px; }
-main:has(.shell.is-collapsed) > .pfq { padding-left: 96px; }
+main:has(.shell.is-side) > .pfq { padding-left: 112px; }   /* task #499: the side menu (92px and its 20px margin), as the page column */
+main:has(.nv-side.is-all) > .pfq { padding-left: 320px; }   /* All pages (300px and its 20px margin); the top bar leaves none */
 .pfq-in { width: min(1220px, calc(100% - 40px)); margin: 0 auto; box-sizing: border-box; padding: 26px 28px 20px; border: 1.5px solid var(--frame); border-radius: var(--r-card); background: var(--s1);
   box-shadow: inset 0 3px 0 var(--gold), var(--lift); }   /* clearer boundary: a thin gold top edge and a soft lift */
 .pfq-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }

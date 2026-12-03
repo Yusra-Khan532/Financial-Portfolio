@@ -11,7 +11,7 @@ import { act, cleanup, render, screen, fireEvent } from "@testing-library/react"
 import { MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("../lib/auth", () => ({ useAuth: () => ({ user: { email: "a@b.c" }, isAdmin: false, plan: "gold" }) }));
+vi.mock("../lib/auth", () => { const auth = () => ({ user: { email: "a@b.c" }, isAdmin: false, plan: "gold" }); return { useAuth: auth, useAuthMaybe: auth }; });
 vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui")>()), useUI: () => ({ plan: "gold" }) }));
 vi.mock("../lib/screens", () => ({ useSavedScreens: () => [] }));
 vi.mock("../lib/watchlist", () => ({ useWatchlist: () => ({ lists: [] }) }));
@@ -38,13 +38,18 @@ describe("top bar", () => {
   // task #315: {wod} is the Word of the Day button, just before Ask FinLit AI
   it("drops the seven menus only when signed in on a page with the left menu; marketing pages and visitors keep them", () => {
     expect(layout).toMatch(/const inShell = useInShell\(\), tool = !!user && inShell;/);
-    expect(layout).toMatch(/\{tool \? <><div className="grow" \/>\{find\}<div className="grow" \/>\{wod\}\{ai\}<\/> : <>\s*<nav className="topnav" aria-label="Site">/);
-    expect(layout).toMatch(/className=\{"top" \+ \(tool \? " top--tool" : ""\)\}/);
-    expect(strip(read("styles/ai-top.css"))).toMatch(/:root \.top\.top--tool \.search \{ flex: 0 1 520px; max-width: 520px;/);   // wider, centred search
+    // task #499 (developer file 43): a tool page's header is the pack's: the top bar only for a member who moved the menu there, then the sized search
+    expect(layout).toContain('{tool ? <>{topMode && <TopNav fold={fit.level >= 1} icons={fit.level >= 5} unread={unread} />}<div className="grow" />{find}{!topMode && <div className="grow" />}');
+    expect(layout).toMatch(/: <>\s*<nav className="topnav" aria-label="Site">/);
+    expect(layout).toMatch(/className=\{"top" \+ \(tool \? " top--tool nv-hd" : ""\)\}/);
+    expect(strip(read("styles/ai-top.css"))).toMatch(/:root \.top\.top--tool \.search \{ flex: 0 1 520px; max-width: 520px;/);   // the older wider search (task #499 sizes it in nav43.css)
   });
-  it("the account menu does not repeat the left menu's pages on a tool page, and carries Help and feedback", () => {
-    expect(layout).toMatch(/\{!inShell && <>\s*<Link to="\/dashboard" role="menuitem">/);
-    expect(layout).toMatch(/<span className="ddt acct-help">Help and feedback<\/span>\s*<HelpActions asMenu/);
+  it("the account menu does not repeat the left menu's pages, and carries Help and feedback (task #499: components/nav/Account.tsx on every signed-in page)", () => {
+    const acct = read("components/nav/Account.tsx");
+    expect(layout).toContain("{user ? <AccountMenu /> : ready || DEMO ? (");
+    expect(acct).not.toMatch(/to="\/dashboard"|to="\/watchlist"/);
+    expect(acct).toContain('<Row icon={UI_ICON.query} label="Raise a Query" onClick={() => { close(); panel.set("query"); }} />');
+    expect(acct).toContain('<Row icon={UI_ICON.feedback} label="Share feedback" onClick={() => { close(); panel.set("feedback"); }} />');
   });
   it("the AppShell says it is on screen, so the header knows (and stops knowing once it is gone)", () => {
     const Probe = () => <i data-testid="p">{String(useInShell())}</i>;
@@ -65,10 +70,10 @@ describe("left menu", () => {
     expect(stock).toBeGreaterThan(open);
     expect(stock).toBeLessThan(close);
   });
-  it("one remembered setting for every page; a rail from 860 to 1100px; a sheet under 860px", () => {
-    expect(shell).toContain('loadUi("side-collapsed", 1, isBool, true)');
-    expect(shell).not.toMatch(/loadUi\("side-collapsed-find"|onFind/);
-    expect(shell).toContain('DESKTOP_Q = "(min-width: 861px)", NARROW_Q = "(max-width: 1099px)"');
+  it("one remembered choice for every page (the menu position, task #499); the menu from 861px; phones keep their own Menu sheet", () => {
+    expect(shell).toContain('DESKTOP_Q = "(min-width: 861px)"');
+    expect(shell).toContain("const side = desktop && pos === \"side\";");
+    expect(shell).not.toMatch(/side-collapsed|NARROW_Q/);
     const css = strip(read("styles/sidebar.css"));
     expect(css).toMatch(/@media \(min-width: 861px\)/);
     expect(css).not.toMatch(/96[01]px/);
@@ -76,39 +81,29 @@ describe("left menu", () => {
       for (const m of strip(read(f)).matchAll(/@media \(max-width: 960px\) \{([^{}]*\{[^{}]*\})/g)) expect(m[1], f).not.toMatch(/\.shell|\.side\b/);
     }
   });
-  it("the current page is aria-current=page on the --s2 fill, in the menu and in the rail", () => {
-    const css = strip(read("styles/sidebar.css"));
-    expect(css).toMatch(/\.side-i\.on \{ background: var\(--s2\);/);
-    expect(css).toMatch(/\.side-rail-g\.on \{ background: var\(--s2\);/);
-    expect(css).not.toMatch(/#EFE8D7|#fff\b/i);
+  it("the current page is aria-current=page (task #499: the gold row of developer file 43), and the current section is marked in the menu", () => {
+    const css = strip(read("styles/nav43.css"));
+    expect(css).toMatch(/\.nv-row\[aria-current="page"\] \{ background: var\(--ui-nv-gold-soft\); box-shadow: inset 2px 0 0 var\(--ui-nv-gold-line\); font-weight: 600; \}/);
+    expect(css).toMatch(/\.nv-ri\.is-here \.nv-rt \{ background: var\(--ui-nv-ink\); color: var\(--ui-nv-ink-fg\);/);
     render(<MemoryRouter initialEntries={["/sectors"]}><Routes><Route element={<AppShell />}><Route path="*" element={<p>page</p>} /></Route></Routes></MemoryRouter>);
-    const cur = document.querySelectorAll('.side-rail [aria-current="page"], .side-rail [aria-current="true"]');
+    const cur = document.querySelectorAll('.nv-rail [aria-current="page"], .nv-rail [aria-current="true"]');
     expect(cur.length).toBe(1);
     expect(cur[0].getAttribute("data-group")).toBe("markets");
     cleanup();
     render(<MemoryRouter initialEntries={["/stocks/RELIANCE"]}><Routes><Route element={<AppShell />}><Route path="*" element={<p>page</p>} /></Route></Routes></MemoryRouter>);
-    expect(document.querySelector('.side-rail [aria-current="true"]')?.getAttribute("data-group")).toBe("company");   // the report is "Company report"
-    cleanup();
-    localStorage.setItem("finlit:ui:side-collapsed", JSON.stringify({ v: 1, data: false }));
-    render(<MemoryRouter initialEntries={["/stocks/RELIANCE"]}><Routes><Route element={<AppShell />}><Route path="*" element={<p>page</p>} /></Route></Routes></MemoryRouter>);
-    const on = [...document.querySelectorAll('.side [aria-current="page"]')];
+    expect(document.querySelector('.nv-rail [aria-current="true"]')?.getAttribute("data-group")).toBe("company");   // the report is "Company report"
+    fireEvent.click(screen.getByRole("button", { name: "Analyse a company" }));
+    const on = [...document.querySelectorAll('.nv-fly [aria-current="page"]')];
     expect(on.map((a) => a.textContent)).toEqual(["Company report"]);
-    expect(on[0].classList.contains("on")).toBe(true);
   });
-  it("Help and feedback at the foot of the rail and of the open menu opens Raise a Query and Share feedback", () => {
-    render(<MemoryRouter initialEntries={["/dashboard"]}><Routes><Route element={<AppShell />}><Route path="*" element={<p>page</p>} /></Route></Routes></MemoryRouter>);
-    fireEvent.click(screen.getByRole("button", { name: "Help and feedback" }));
-    const fly = screen.getByRole("dialog", { name: "Help and feedback" });
-    expect([...fly.querySelectorAll("button")].map((b) => b.textContent)).toEqual(["Raise a Query", "Share feedback"]);
-    cleanup();
-    localStorage.setItem("finlit:ui:side-collapsed", JSON.stringify({ v: 1, data: false }));
+  it("Help and feedback, the side menu's last item, opens Raise a Query and Share feedback", () => {
     render(<MemoryRouter initialEntries={["/dashboard"]}><Routes><Route element={<AppShell />}><Route path="*" element={<p>page</p>} /></Route></Routes></MemoryRouter>);
     const b = screen.getByRole("button", { name: "Help and feedback" });
     expect(b.getAttribute("aria-expanded")).toBe("false");
     act(() => { fireEvent.click(b); });
     expect(b.getAttribute("aria-expanded")).toBe("true");
-    expect(screen.getByRole("button", { name: "Raise a Query" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Share feedback" })).toBeTruthy();
+    const fly = screen.getByRole("group", { name: "Help and feedback" });
+    expect([...fly.querySelectorAll("button.nv-row")].map((x) => x.textContent)).toEqual(["Raise a Query", "Share feedback"]);
   });
 });
 
@@ -158,8 +153,8 @@ describe("ticker strip and floating dock", () => {
   it("nothing floats over content: no .pf-dock anywhere; Raise a Query and Share feedback are in the account menu, the left menu, the phone sheet and the footer", () => {
     for (const p of files(SRC, /\.(css|tsx?)$/)) expect(readFileSync(p, "utf8"), p).not.toMatch(/pf-dock|PageFeedbackDock/);
     const layout = read("components/Layout.tsx");
-    expect(layout.match(/<HelpActions\b/g)?.length).toBe(3);                    // account menu, phone Menu sheet, footer
-    expect(read("components/AppShell.tsx")).toContain('<HelpActions className="side-help-i" />');
-    expect(read("components/SideRail.tsx")).toContain('<HelpActions className="side-fly-i"');
+    expect(layout.match(/<HelpActions\b/g)?.length).toBe(2);                    // the site's Menu sheet and the footer
+    expect(read("components/nav/Account.tsx")).toMatch(/label="Raise a Query"[\s\S]*label="Share feedback"/);   // the account menu (task #499)
+    expect(read("lib/navMenu.ts")).toMatch(/label: "Raise a Query"[\s\S]*label: "Share feedback"/);              // the side menu's and All pages' Help
   });
 });

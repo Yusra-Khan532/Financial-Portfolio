@@ -71,9 +71,9 @@ describe("fixes 1 and 2: the header", () => {
     expect(block).toMatch(/:root \.top \.av-btn \{ height: var\(--ui-ctl-h\);/);
     expect(read("components/Layout.tsx")).toContain('className="icon-btn theme-btn" onClick={toggleTheme}');
   });
-  it("the theme switch and the system controls are in both Menu sheets: the site menu and the left-menu sheet", () => {
+  it("the theme switch and the system controls are in the Menu sheets (task #499: the left menu's drawer, unreachable since the phone app's Menu sheet, is gone)", () => {
     expect(read("components/Layout.tsx")).toMatch(/<HelpActions onPick=\{\(\) => setMenu\(false\)\} \/><\/div>\s*<SheetTools \/>/);
-    expect(read("components/AppShell.tsx")).toContain('<SheetTools className="side-tools" />');
+    expect(read("components/mobile/MobileApp.tsx")).toContain('<Switch on={theme === "dark"} label="Dark theme"');   // the phone app's Menu sheet
     expect(phone).toMatch(/^\.mtabs, \.sheet-tools \{ display: none; \}/m);   // wider screens keep both in the header
     expect(block).toMatch(/\.sheet-tools \{ display: grid;/);
   });
@@ -158,7 +158,7 @@ describe("fix 6: long pages open on tap", () => {
   it("the company report: every section under the header card and the Prism card is folded on a phone, each named from the section bar", () => {
     const page = read("stock/StockPage.tsx");
     const ids = [...page.matchAll(/<PhoneFold page="stock" \{\.\.\.foldOf\("([a-z-]+)"\)\}>/g)].map((m) => m[1]);
-    expect(ids).toEqual(["business", "notes", "price", "quarter", "financials", "trends", "segments", "ratios", "dividends", "ownership", "peers", "sector", "macro", "news", "community"]);   // developer file 41: the funnel order
+    expect(ids).toEqual(["price", "notes", "quarter", "peers", "financials", "trends", "segments", "ratios", "dividends", "ownership", "business", "sector", "macro", "news", "community"]);   // task #502 R3 order (the Summary and the Prism card stay open in the header area)
     expect(page.indexOf("<Hero ")).toBeLessThan(page.indexOf('<PhoneFold page="stock"'));   // the header card and the Prism card stay open
     for (const id of ids) { const [t, line] = foldText(id); expect(t.length, id).toBeGreaterThan(2); expect(line.length, id).toBeGreaterThan(10); }
     expect(foldText("price")).toEqual([NAV.find((n) => n[0] === "price")![1], NAV.find((n) => n[0] === "price")![3]]);
