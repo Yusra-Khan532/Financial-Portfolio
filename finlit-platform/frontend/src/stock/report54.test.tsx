@@ -6,16 +6,15 @@ import { join, resolve } from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import ferrous from "../lib/__fixtures__/sectors/ferrous-metals.json";
 import type { GroupRow, IndustryPage } from "../lib/sectors";
 import type { RotationCard } from "../lib/rotation";
 import type { Row } from "../lib/screener";
 import { againstLine, othersRange, peerTable, rankWord, sizeWords, sortPeers } from "../lib/peerCompare";
 
-const ROWS = vi.hoisted(() => ({ rows: [] as unknown[] }));
 vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/api")>()),
-  apiGet: vi.fn(async (p: string) => { if (p === "/api/screener/universe") return { rows: ROWS.rows, as_of: "2026-11-26" }; throw Object.assign(new Error("not stood in: " + p), { status: 503 }); }) }));
+  apiGet: vi.fn(async (p: string) => { throw Object.assign(new Error("not stood in: " + p), { status: 503 }); }) }));
 import { PeerBoxes } from "./pack/PeerBoxes";
 import { PulseView, RotationView, boxRuns, lastSix, orderNotes, tailGeometry } from "./pack/IndustryNow";
 
@@ -31,7 +30,6 @@ const U: Row[] = [
   row("CHENNPETRO", "Chennai Petroleum Corporation Ltd", { market_cap: 20461, pe: 3.6, roe: 42.0, sales_cagr: 13.4, debt_to_equity: 0.16, return_1y: 53.3 }),
 ];
 const seeds = U.map((r) => ({ symbol: r.symbol, name: r.name }));
-beforeEach(() => { ROWS.rows = U; });
 afterEach(cleanup);
 
 describe("13 · the peers' figures and words (lib/peerCompare)", () => {
@@ -56,29 +54,32 @@ describe("13 · the peers' figures and words (lib/peerCompare)", () => {
   });
 });
 
-const ui = (score: ((s: string) => number | null) | null) => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter>
-  <PeerBoxes self="RELIANCE" selfName="Reliance Industries Ltd" short="Reliance" me={{ market_cap: 1889413, pe: 22.6, roe: 8.7 }} peers={U.slice(1).map((r) => ({ symbol: r.symbol, name: r.name, market_cap: r.market_cap, pe: r.pe, roe: r.roe }))} score={score} />
+// Task #502 (dev pack 44, D1): the figures come with the peers answer (`figures`), not from the screener list.
+const FIGS = Object.fromEntries(U.map((r) => [r.symbol, { market_cap: r.market_cap, pe: r.pe, roe: r.roe, sales_cagr: r.sales_cagr, debt_to_equity: r.debt_to_equity, return_1y: r.return_1y, as_of: "2026-11-26" }]));
+const ui = (showScores: boolean, prism?: Record<string, { prism_final: number | null; prism_label: string | null }>) => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter>
+  <PeerBoxes self="RELIANCE" selfName="Reliance Industries Ltd" short="Reliance" me={{ market_cap: 1889413, pe: 22.6, roe: 8.7 }} peers={U.slice(1).map((r) => ({ symbol: r.symbol, name: r.name, market_cap: r.market_cap, pe: r.pe, roe: r.roe }))}
+    data={{ figures: FIGS, prism: prism ? Object.fromEntries(Object.entries(prism).map(([k, v]) => [k, { prism_status: "RATED", prism_st_score: null, prism_lt_score: null, prism_tech_at: null, scored_at: null, ...v }])) : prism }} showScores={showScores} />
 </MemoryRouter></QueryClientProvider>);
 describe("13 · Its closest peers: no bubble; the ranks and one box a company", () => {
-  it("six rank tiles, then the company and its five peers, each peer with its line against the company; sorting reorders the peers", async () => {
-    ui(null);
+  it("six rank tiles, then the company and its five peers, each peer with its line against the company behind ⌄; sorting reorders the peers", async () => {
+    ui(false);
     await screen.findByText("FinLit's screener figures of 26 Nov 2026");
     const tiles = [...document.querySelectorAll(".pc54-t")];
     expect(tiles.map((t) => t.querySelector(".pc54-r")!.textContent)).toEqual(["Largest of 6", "2nd highest of 6", "2nd lowest of 6", "Fastest of 6", "2nd least debt of 6", "3rd highest of 6"]);
     const rows = [...document.querySelectorAll(".pc54-row")];
     expect(rows).toHaveLength(6);
     expect(rows[0].classList.contains("me")).toBe(true);
-    expect(rows.slice(1).map((r) => r.getAttribute("href"))).toEqual(["/stocks/IOC", "/stocks/BPCL", "/stocks/HINDPETRO", "/stocks/MRPL", "/stocks/CHENNPETRO"]);
-    expect(rows.slice(1).every((r) => /^Against Reliance\S+ is .*\.$/.test(r.querySelector(".pc54-vs")!.textContent ?? ""))).toBe(true);
+    expect([...document.querySelectorAll("a.pc54-go")].map((r) => r.getAttribute("href"))).toEqual(["/stocks/IOC", "/stocks/BPCL", "/stocks/HINDPETRO", "/stocks/MRPL", "/stocks/CHENNPETRO"]);
+    expect([...document.querySelectorAll(".pc54-li:not(.me) .pc54-vs")].every((r) => /^Against Reliance\S+ is .*\.$/.test(r.textContent ?? ""))).toBe(true);
     expect(document.querySelector(".pc54-head")!.textContent).not.toContain("Prism");
     fireEvent.change(screen.getByRole("combobox", { name: /Sort the peers by/ }), { target: { value: "roe" } });
-    expect([...document.querySelectorAll("a.pc54-row")].map((r) => r.getAttribute("href"))[0]).toBe("/stocks/CHENNPETRO");
+    expect([...document.querySelectorAll("a.pc54-go")].map((r) => r.getAttribute("href"))[0]).toBe("/stocks/CHENNPETRO");
   });
-  it("the Prism column only for a plan that has it", async () => {
-    ui((s) => (s === "RELIANCE" ? 57 : 60));
+  it("the Prism column only for a plan that has it, to one decimal", async () => {
+    ui(true, { RELIANCE: { prism_final: 57.3, prism_label: "AVERAGE" }, IOC: { prism_final: 86.4, prism_label: "STRONG" } });
     await screen.findByText("FinLit's screener figures of 26 Nov 2026");
     expect(document.querySelector(".pc54-head")!.textContent).toContain("Prism");
-    expect(within(document.querySelector(".pc54-row.me") as HTMLElement).getByText("57")).toBeTruthy();
+    expect(within(document.querySelector(".pc54-row.me") as HTMLElement).getByText("57.3")).toBeTruthy();
   });
   it("the section draws no bubble map; the class names are the section's own (a bare `sc` is a global class that laid the list out in a row)", () => {
     const s3 = read("stock/Sections3.tsx"), pb = read("stock/pack/PeerBoxes.tsx");

@@ -1,0 +1,87 @@
+/* Task #502 (dev pack 44, C4 and C5, 2 Dec 2026): "Its closest peers" as one 13-column grid shared by the group labels, the header and every row:
+   logo · company · Prism · Short term · Long term · line · market value · P/E · ROE · sales growth · debt/equity · 1 year · ⌄
+   A plan without FinLit Prism (pc54-noz) has no score columns: logo · company · the six figures · ⌄.
+   Values are the pack's (css/report-changes.css, C4), scoped to the component (.pc54) instead of the page, so it works on every company page with or without
+   the page class. The columns shrink with the room the table has (a container query on .pc54): below 1040 px the number columns take their narrow widths,
+   below 860 px each row becomes a small card with its labels shown (5 a line), below 520 px 3 a line. Theme tokens only, both themes follow. */
+.pc54 { container: pc54 / inline-size; }
+.pc54 :is(.pc54-grp, .pc54-head.pc54-h2, .pc54-pz .pc54-row) {
+  display: grid; column-gap: 12px; align-items: center;
+  grid-template-columns: 32px minmax(140px, 1fr) minmax(48px, 54px) minmax(52px, 62px) minmax(52px, 62px) 1px
+                         minmax(90px, 112px) minmax(50px, 60px) minmax(50px, 60px) minmax(56px, 66px) minmax(56px, 66px) minmax(58px, 68px) 32px;
+}
+/* a plain list, not :is(): :is() takes its heaviest branch's weight (4 classes) for the row too, and then outweighs the stacked rows below (3) */
+.pc54 .pc54-head.pc54-h2.pc54-noz, .pc54 .pc54-noz .pc54-row {
+  grid-template-columns: 32px minmax(160px, 1fr) minmax(90px, 112px) minmax(56px, 70px) minmax(56px, 70px) minmax(64px, 78px) minmax(64px, 78px) minmax(64px, 78px) 32px;
+}
+/* group labels: FinLit scores (gold underline) over the three scores, Screener figures over the six figures */
+.pc54 .pc54-grp { padding: 0 11px 0 15px; margin: 4px 0 -8px; font-size: var(--fs-12); line-height: 1; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+.pc54 .pc54-grp span { padding-bottom: 7px; text-align: center; }
+.pc54 .pc54-grp .g-sc { grid-column: 3 / 6; color: var(--gold); border-bottom: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); }
+.pc54 .pc54-grp .g-fig { grid-column: 7 / 13; color: var(--muted); border-bottom: 1px solid var(--border); }
+/* the header: each heading's right edge over its numbers' right edge */
+.pc54 .pc54-head.pc54-h2 { padding: 8px 11px 8px 15px; align-items: end; font-size: var(--fs-12); font-weight: 700; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pc54 .pc54-head.pc54-h2 span { text-wrap: balance; }
+.pc54 .pc54-head.pc54-h2 span:nth-child(n + 3) { text-align: right; }
+.pc54 .pc54-sep { align-self: stretch; width: 1px; background: var(--border-strong); }   /* the line between the FinLit scores and the screener figures */
+.pc54 .pc54-head.pc54-h2 .pc54-sep { margin: -8px 0; }
+/* one box a company: the li carries the edge, the row inside it the grid */
+.pc54 .pc54-pz > li.pc54-li { border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
+.pc54 .pc54-pz > li.pc54-li.me { border-color: color-mix(in srgb, var(--gold) 55%, var(--border)); background: linear-gradient(90deg, var(--gold-soft), var(--s1) 65%); }
+.pc54 .pc54-pz > li.pc54-li:has(.pc54-go:hover) { border-color: var(--border-strong); }
+/* C7, dark: the peers' boxes sit on the page, so they take the page-level frame like every other box on the company report: PR A of task #502
+   (styles/task502a.css) sets --frame to --ui-cr-frame (#4A7563, 2.7:1 against the page) under .co-report and gives the rank tiles (.pc54-t) that
+   edge; it left these rows to this table. Same rule as there; the company's own gold box keeps its edge. */
+:root:root[data-theme="dark"] .co-report .pc54 .pc54-pz > li.pc54-li:not(.me) { border-color: var(--frame); }
+:root:root[data-theme="dark"] .co-report .pc54 .pc54-pz > li.pc54-li:not(.me):has(.pc54-go:hover) { border-color: var(--border-strong); }
+.pc54 .pc54-pz .pc54-row { position: relative; padding: 12px 11px 12px 14px; min-height: 58px; border-radius: inherit; color: var(--text); }
+.pc54 .pc54-pz .pc54-row .pc54-sep { margin: -12px 0; }
+/* the company name is the link and covers the whole row; the ⌄ button sits above it in its own column */
+.pc54 .pc54-go { display: block; color: inherit; text-decoration: none; line-height: 1.3; }
+.pc54 .pc54-go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.pc54 .pc54-go:focus-visible { outline: none; }
+.pc54 .pc54-go:focus-visible::after { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pc54 .pc54-pz .pc54-nm b { font-size: var(--fs-14); line-height: 1.3; }
+.pc54 .pc54-pz .pc54-nm .tk { margin-top: 2px; }
+.pc54 .pc54-pz .pc54-v b { white-space: nowrap; }
+/* score chips: green up, amber sideways, red down; Prism by its word (C5) */
+.pc54 .pc54-tc b.tc { --c: var(--muted); display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 26px; padding: 0 7px;
+  border-radius: var(--ui-r-mark); font-size: var(--fs-13); font-weight: 700; color: var(--c);
+  background: color-mix(in srgb, var(--c) 13%, transparent); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); }
+.pc54 .pc54-tc b.tc.tc-up { --c: var(--gain); }
+.pc54 .pc54-tc b.tc.tc-side { --c: var(--band-mid); }
+.pc54 .pc54-tc b.tc.tc-down { --c: var(--loss); }
+.pc54 .pc54-tc b.tc.tc-none { --c: var(--faint); background: transparent; border-color: transparent; }
+.pc54 .pc54-tc b.tc.tc-sk { --c: var(--faint); min-width: 44px; background: var(--s2); border-color: transparent; animation: pc54-sk 1.2s ease-in-out infinite; }   /* waiting for the score: never a "–" */
+@keyframes pc54-sk { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .pc54 .pc54-tc b.tc.tc-sk { animation: none; } }
+:root[data-theme="light"] .pc54 .pc54-tc b.tc.tc-side { --c: var(--ui-cr-ink-amber); }   /* light: the darker amber #8A5A10, 2.8 → 4.8:1 (C6; ui-tokens.css, PR A) */
+/* the ⌄ button and the sentence it opens */
+.pc54 .pc54-x { position: relative; z-index: 1; width: 32px; height: 32px; padding: 0; border-radius: var(--ui-r-pill); border: 1px solid var(--border);
+  background: var(--s1); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+.pc54 .pc54-x:hover, .pc54 .pc54-x[aria-expanded="true"] { color: var(--text); border-color: var(--border-strong); }
+.pc54 .pc54-x:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pc54 .pc54-chev { width: 7px; height: 7px; margin-top: -3px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .15s; }   /* the ⌄ */
+.pc54 .pc54-x[aria-expanded="true"] .pc54-chev { margin-top: 3px; transform: rotate(225deg); }
+.pc54 .pc54-pz .pc54-vs { margin: 0 14px 12px 58px; padding: 10px 0 0; border-top: 1px dashed var(--border); font-size: var(--fs-13); line-height: 1.5; color: var(--muted); }
+.pc54 .pc54-pz .pc54-vs[hidden] { display: none; }
+@container pc54 (max-width: 1040px) {
+  .pc54 :is(.pc54-grp, .pc54-head.pc54-h2, .pc54-pz .pc54-row) { column-gap: 8px;
+    grid-template-columns: 32px minmax(140px, 1fr) 46px 52px 52px 1px 90px 50px 52px 56px 56px 60px 32px; }
+  .pc54 .pc54-head.pc54-h2.pc54-noz, .pc54 .pc54-noz .pc54-row { grid-template-columns: 32px minmax(140px, 1fr) 90px 56px 56px 64px 64px 64px 32px; }
+}
+@container pc54 (max-width: 860px) {
+  .pc54 :is(.pc54-grp, .pc54-head.pc54-h2) { display: none; }
+  .pc54 .pc54-pz .pc54-row, .pc54 .pc54-noz .pc54-row { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 12px; column-gap: 12px; }
+  .pc54 .pc54-pz .pc54-row > :is(.gs-logo, .pc54-sep) { display: none !important; }
+  .pc54 .pc54-pz .pc54-nm { grid-column: 1 / 5; grid-row: 1; }
+  .pc54 .pc54-pz :is(.pc54-x, .pc54-row > span:last-child) { grid-column: 5; grid-row: 1; justify-self: end; }
+  .pc54 .pc54-pz .pc54-v { align-items: flex-start; }
+  .pc54 .pc54-pz .pc54-l { clip: auto; width: auto; height: auto; position: static; overflow: visible; white-space: normal; font-size: var(--fs-12); color: var(--faint); margin-bottom: 3px; }
+  .pc54 .pc54-pz .pc54-vs { margin-left: 14px; }
+}
+@container pc54 (max-width: 520px) {
+  .pc54 .pc54-pz .pc54-row, .pc54 .pc54-noz .pc54-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pc54 .pc54-pz .pc54-nm { grid-column: 1 / 3; }
+  .pc54 .pc54-pz :is(.pc54-x, .pc54-row > span:last-child) { grid-column: 3; }
+}
