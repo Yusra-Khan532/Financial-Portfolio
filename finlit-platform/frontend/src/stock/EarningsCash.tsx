@@ -4,7 +4,7 @@
 // (lib/profitReality, lib/revenueCash, lib/earningsIntel); it describes, it is not a recommendation. Gold, like the two cards it replaces.
 import { useContext } from "react";
 import { TabGroup } from "../components/TabGroup";
-import { Gate, OpenAccess, TierChip } from "../components/Gate";
+import { Gate, LockTier, OpenAccess } from "../components/Gate";
 import { Icon } from "../lib/icons";
 import { fyLabel, type ProfitReality as PrModel } from "../lib/profitReality";
 import { earningsIntel } from "../lib/earningsIntel";
@@ -85,7 +85,7 @@ export function EarningsCash({ symbol, lender, sector, industry, labels }: { sym
   const { has } = useUI(), open = useContext(OpenAccess);
   const locked = !open && !has("gold");
   const pr = useProfitReality(symbol, lender), rc = useRevenueCashModel(symbol, lender, labels);
-  const head = <div className="ec-h"><TierChip tier="gold" /></div>;
+  const head = <div className="ec-h"><LockTier tier="gold" /></div>;
   if (locked) {
     return (
       <div className="card ec" id="earnings-body">{head}

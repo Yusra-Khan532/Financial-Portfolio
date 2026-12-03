@@ -291,3 +291,8 @@
   --ui-cr-ink-gold: #7A5B16; --ui-cr-line-gold: #C9A24E; --ui-cr-ink-amber: #8A5A10;
   --ui-cr-ink-green: #0B5A39; --ui-cr-ink-ochre: #6F4100; --ui-cr-ink-red: #8F1F25;
 }
+
+/* Task #502, dev pack 44 Part D (D-style): the company report's edge for a box that sits on the page in light (B1: #CEC1A4, the tiles and lines inside a
+   box keep --border #DDD3BD), the one status edge (B3: 3px on the left) and the corner of a control (B7: 8px). Used only under .co-report (task502d.css). */
+:root { --ui-ds-edge: 3px; --ui-ds-r-ctl: 8px; }
+:root[data-theme="light"] { --ui-ds-box: #CEC1A4; }

@@ -68,8 +68,10 @@ describe("the key read (v2)", () => {
   });
   it("a Basic reader gets the counts and the Silver lock; a company without a comparable group says why", () => {
     const { container: c } = draw({ ...read("RELIANCE"), state: "locked" });
-    expect(c.querySelector(".sx-lock")!.textContent).toContain("part of every paid plan");
-    expect(c.querySelector(".sx-lock")!.textContent).toContain("22 of 22 companies in Petroleum Products have declared");
+    // task #502 (dev pack 44, R8): the lock is one line with its link, not a full-row box; the counts stay open
+    expect(c.querySelector(".sx-lock")).toBeNull();
+    expect(c.querySelector(".aiq-lock1")!.textContent).toContain("22 of 22 companies in Petroleum Products have declared");
+    expect(c.querySelector(".aiq-lock1 button.up-line")!.textContent).toContain("comes with every paid plan");
     expect(c.querySelector(".aiq-kp")).toBeNull();
     cleanup();
     const { container: d } = draw({ ...read("RELIANCE"), state: "nogroup", ind: undefined });

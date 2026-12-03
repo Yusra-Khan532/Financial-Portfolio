@@ -20,7 +20,7 @@ describe("the moved cards are gold like every card of the report (developer file
     expect(page).not.toMatch(/color="--p-/);
   });
   it("the price statistics' label shows its plan, as the section headings and the Momentum card do", () => {
-    expect(read("stock/Sections.tsx")).toContain('<p className="label rp-more-h">Price statistics <TierChip tier={PLAN_FOR_REPORT_EXTRAS} /></p>');
+    expect(read("stock/Sections.tsx")).toContain('<p className="label rp-more-h">Price statistics <LockTier tier={PLAN_FOR_REPORT_EXTRAS} /></p>');   // task #502 (R8): shown when locked
   });
   it("the cash bridge (four steps) is drawn at the box's width when each step has room, so a phone sees the whole bridge", () => {
     // developer file 42: the profit steps are rows now (stock/ProfitCharts.tsx ProfitBridge), so only the cash bridge is a waterfall

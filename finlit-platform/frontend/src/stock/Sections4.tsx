@@ -1,6 +1,7 @@
 import { HScroll } from "../components/HScroll";
 import { ChartHelp } from "../components/ChartHelp";
 import { useEffect, useState } from "react";
+import { useReportBasis, useReportPeriod } from "../lib/reportView";
 import { Icon } from "../lib/icons";
 import { MiniBars, type BarSeries } from "../charts/MiniBars";
 import { Plain } from "../components/Plain";
@@ -88,7 +89,7 @@ export function QuarterSection({ f }: { f?: Financials }) {
           <MiniBars labels={q.periods.slice(-8)} series={[{ key: t.k, label: t.k, values: t.v.slice(-8), color: t.c }]} fmt={t.bar} height={116} highlight={7 - (t.v.slice(-8).length < 8 ? 8 - t.v.slice(-8).length : 0)} />
         </div>))}</div>
       <IndustryCard read={ind} />
-      <div className="card acc qtab">
+      <div className="card acc acc-key qtab">
         <div className="card-h"><h3><span className="ci"><Icon name="table" /></span>Profit and loss for the quarter<ChartHelp id="quarter-table" /></h3><span className="s">₹ Crore · latest quarter’s change shown under its figure</span></div>
         <HScroll className="" label="table"><table className="qtt"><thead><tr><th>Line</th>{cols.map((i, j) => <th key={i} className={j === 0 ? "latest" : ""}>{q.periods[i]}{j === 0 ? " (latest)" : j === 1 ? " (last quarter)" : " (year ago)"}</th>)}</tr></thead>
           <tbody>{lines.map(([k, v, b]) => { const qoq = chg(v[last], v[last - 1]), yoyC = yoy >= 0 ? chg(v[last], v[yoy]) : null;
@@ -116,8 +117,6 @@ type Card = { id: string; title: string; hint?: string; annualOnly?: boolean; un
 export const trendMoney = (unit: "cr" | "rs" | "pct" = "cr") => (v: number) => (unit === "rs" ? eps(v) : unit === "pct" ? (v < 0 ? MINUS : "") + nf(v, 1) + "%" : (v < 0 ? MINUS : "") + "₹" + cr(Math.abs(v)) + " Cr");
 const ARROW: Record<Tone, string> = { up: "↑", down: "↓", flat: "→", none: "" };
 
-const MODE_KEY = "finlit.trends.mode";
-const readMode = (): "q" | "a" => { try { return sessionStorage.getItem(MODE_KEY) === "a" ? "a" : "q"; } catch { return "q"; } };
 /** Left/Right/Home/End move focus (and, via click, the choice) between the buttons of a segmented control. */
 const segKeys = (e: React.KeyboardEvent<HTMLElement>) => {
   if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
@@ -136,8 +135,8 @@ export function TrendsSection({ f: pageF, e, r: pageR }: { f?: Financials; e?: E
   // answer for exactly that basis is here (never the previous basis's figures under the new label). Dividend per share is per share: the same on either.
   const sym = pageF?.meta.symbol ?? "";
   const pageBasis = useBasis(sym);
-  const [pick, setPick] = useState<{ sym: string; b: Basis } | null>(null);
-  const chosen: Basis | null = pick && pick.sym === sym ? pick.b : null;
+  // task #502 (R9): the accounts picked here are the report's one setting, shared with 05 Financials (lib/reportView)
+  const [chosen, setChosen] = useReportBasis(sym);
   const wantOther = !!pageF && chosen != null && chosen !== pageF.meta.statement;
   const finQ = useSection<Financials>(sym, "financials", wantOther, chosen ?? undefined);
   const ratQ = useSection<Ratios>(sym, "ratios", wantOther, chosen ?? undefined);
@@ -151,8 +150,7 @@ export function TrendsSection({ f: pageF, e, r: pageR }: { f?: Financials; e?: E
   useEffect(() => { if (finReady && emptyFin(finReady) && chosen && !none.includes(sym + ":" + chosen)) setNone((n) => [...n, sym + ":" + chosen]); }, [finReady, chosen, sym, none]);
   const isNone = (b: Basis) => none.includes(sym + ":" + b) || (b === chosen && !!finReady && emptyFin(finReady));
   const noneFor: Basis | null = chosen && isNone(chosen) ? chosen : null;
-  const [mode, setModeRaw] = useState<"q" | "a">(readMode);
-  const setMode = (m: "q" | "a") => { setModeRaw(m); try { sessionStorage.setItem(MODE_KEY, m); } catch { /* private window */ } };
+  const [mode, setMode] = useReportPeriod();   // task #502 (R9): Quarterly | Annual is the report's one setting, shared with 05
   const [big, setBig] = useState<string | null>(null);
   useEffect(() => {
     if (!big) return;
@@ -168,7 +166,7 @@ export function TrendsSection({ f: pageF, e, r: pageR }: { f?: Financials; e?: E
         const off = isNone(b);
         return <button key={b} type="button" aria-pressed={active === b} disabled={off && active !== b}
           title={(b === "consolidated" ? "The group: the company and its subsidiaries together" : "The parent company alone, without its subsidiaries") + (off ? ". Not available for this company." : "")}
-          onClick={() => setPick(b === pageF.meta.statement ? null : { sym, b })}>{nameOf(b)}</button>;
+          onClick={() => setChosen(b === pageF.meta.statement ? null : b)}>{nameOf(b)}</button>;
       })}
     </div>);
   const head = (b: Basis) => `${nameOf(b)} accounts. Quarter by quarter or year by year. Hover a column for its exact value.`;

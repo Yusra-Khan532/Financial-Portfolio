@@ -1,0 +1,90 @@
+/* Task #502, the team's dev pack 44 of 2 Dec 2026, Part D (design review, "still to build"), the D-style items: R7, R8, R10, R16, R17, R18, B1, B2,
+   B3, B5, B6, B7 (R9 is markup only: lib/reportView). Every rule is limited to .co-report, which the shell puts on <div class="shell-main"> on
+   /stocks/{symbol} only (task #502 PR A, lib/nav.ts isCompanyReport), so no other page changes. Colours, the status edge and the control corner come from
+   tokens (ui-tokens.css --ui-ds-*; the page's own --border, --frame, --gold, --s1, --s2). ":root:root" wins against a theme rule of equal strength, as
+   the site's sheets do. Dark box edges and fills are PR A's (C1, C7); nothing here repeats them. */
+
+/* the box edge for a box that sits on the page: light B1 (#CEC1A4), dark the page frame (#4A7563 with PR A's C7) */
+:root[data-theme="light"] .co-report { --ui-ds-card-edge: var(--ui-ds-box); --frame: var(--ui-ds-box); }   /* B2: light --frame was near-black #1A1915 */
+:root:not([data-theme="light"]) .co-report { --ui-ds-card-edge: var(--frame); }
+
+/* ---------- R7 · One primary button style on dark: gold ----------
+   Cause: 16 "Open filings, news & sentiment" and 17 "Join the discussion" took the site's mint --btn-bg, while the report's other primary buttons are gold. */
+:root[data-theme="dark"] .co-report { --btn-bg: var(--gold); --btn-fg: var(--s1); --btn-hover: color-mix(in srgb, var(--gold) 86%, var(--text)); }
+
+/* ---------- R8 · One upsell per section, as a one-line link ---------- */
+.up-line { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--text); font: 600 var(--fs-13) var(--sans);
+  text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; cursor: pointer; }
+.up-line:hover { text-decoration-thickness: 2px; }
+.up-line:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.up-line svg { width: 14px; height: 14px; flex: none; }
+#aiq .aiq-lock1 { margin: 0; padding: 12px 18px; font-size: var(--fs-14); color: var(--muted); line-height: 1.5; }
+
+/* ---------- R10 / B5 · Plain tabs ----------
+   Cause: the tab bar said its size twice ("⇆ 3 views · See 2 more" over tabs numbered 1 · 2 · 3) and carried a 5px left bar (off-white in dark,
+   near-black in light), the strongest edge on the page. Now: plain tabs, the chosen one marked by its fill and a 2px gold underline. The KEY VIEW badge
+   (08) stays; a view not opened yet keeps its small dot. */
+.co-report :is(.ctabs, .ctabs.ct-highlighted, .own-yr2) { border-left-width: 1.5px; border-left-color: var(--border); }
+.co-report .ctabs.ct-highlighted { border-width: 1.5px; }
+.co-report .ctabs:not(.ct-key) .ctabs-h { display: none; }
+.co-report .ctabs :is(.ctabs-ic, .ctabs-hint, .ct-more, .ct-n) { display: none; }
+.co-report .ctabs .ctabs-h > b:not(.ct-title) { display: none; }
+.co-report .ct-list button { border-color: transparent; background: transparent; color: var(--muted); box-shadow: none; }
+.co-report .ct-list button:hover { border-color: transparent; background: var(--s2); color: var(--text); box-shadow: none; transform: none; }
+:root:root .co-report .ct-list button[aria-selected="true"] { border-color: transparent; background: var(--s2); color: var(--text); box-shadow: inset 0 -2px 0 var(--gold); }
+:root:root .co-report .ctabs [role="tab"][aria-selected="true"] .ct-sc { background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); }
+.co-report .ctabs.nudge .ct-list button.up-next { animation: none; }
+
+/* ---------- R16 · Neutral card, a status pill and a 3px coloured left edge ----------
+   Cause: the Prism card's four component cards, the Six checks rows and the 10 flag rows were filled with strong colour (gradients and tints), so none of
+   it stood out. The status stays in the pill (.pcx-chip, .ei-pill, .ins-tag) and the 3px edge. */
+:root:root .co-report .pcx-card:not(.band-na) { border: 1px solid var(--border); border-left: var(--ui-ds-edge) solid var(--pc); background: color-mix(in srgb, var(--text) 3%, transparent); box-shadow: none; }
+:root:root .co-report .ec-checks > li > details { border: 1px solid var(--border); border-left: var(--ui-ds-edge) solid var(--ic); background: var(--s1); }
+:root:root .co-report .ec .ins.ec-c { border-color: var(--border); border-left: var(--ui-ds-edge) solid var(--ic); background: var(--s1); }
+.co-report .ec .ins.ec-c .ins-tag { padding: 2px 8px; border: 1px solid color-mix(in srgb, var(--ic) 60%, transparent); border-radius: var(--ui-r-pill); }
+
+/* ---------- R17 / B4 · Gold for the one key card per section ----------
+   Cause: 12 cards carried the 2px gold top line, so gold stopped meaning "look here". The key card of each section carries class acc-key (01 the
+   description, 02 the list, 03 the price chart, 04 the quarter table, 05 the statements, 07 the segments, 08 Ratio history, 11 Dividend per share,
+   14 the industry rank, 16 filings); the others keep the box edge on top. */
+:root:root .co-report .card.acc:not(.acc-key) { border-top: 1px solid var(--ui-ds-card-edge) !important; }
+.co-report #aiq { border-top: 1px solid var(--border); }
+
+/* ---------- B1 / B2 · Light: one edge for boxes on the page, one for tiles and lines inside a box ----------
+   Cause: boxes on the page used #DDD3BD (most) or #CEC1A4 (trends, DuPont, filings), and two of 04's quarter cards and the Questions box used the
+   near-black --frame. Boxes on the page now take #CEC1A4; tiles and lines inside a box keep --border #DDD3BD; the highlighted (gold) cards keep gold. */
+:root:root[data-theme="light"] .co-report :is(.card, .bs, .kpi, .hx.hx-d, .qt:not(.hl), #aiq, .pc54-t, .mtr:not(.on), .ow-card, .sp-sec.ws-box, .sp-sec.ws-head,
+  .mo-panel, .fstrip, .dvk, .fo-panel, .rp-plans):not(.card *, .dp-deep *, .payouts *, svg *) { border-color: var(--ui-ds-box); }
+:root:root[data-theme="light"] .co-report .report.dk-card { --dk-border: var(--ui-ds-box); }
+
+/* ---------- B3 · One status edge: 3px on the left, its colour from the status ----------
+   Cause: status edges came in four sizes (3px, 4px, 6px left and 6px top), which read as four kinds of message. */
+.co-report :is(.ins, .fo-strip, .fcst, .dp-qs, .mo-bd, .mtr-say, .dp-insc, .scm216 .scm-lead) { border-left-width: var(--ui-ds-edge); }
+:root:root .co-report .ec-checks > li > details:has(.ei-pill.alert) { border-left-width: var(--ui-ds-edge); }
+.co-report .ec-tile { border-top: 1px solid var(--border); }
+.co-report .ec-tile.s { border-top: 1px solid var(--border); border-left: var(--ui-ds-edge) solid var(--ck-solid-ok); }
+.co-report .ec-tile.w { border-top: 1px solid var(--border); border-left: var(--ui-ds-edge) solid var(--ck-solid-watch); }
+.co-report .ec-tile.f { border-top: 1px solid var(--border); border-left: var(--ui-ds-edge) solid var(--ck-solid-alert); }
+.co-report .kq2 details { border-top: 1px solid var(--border); border-left: var(--ui-ds-edge) solid var(--ac); }
+.co-report .mtr::before { inset: 0 auto 0 0; width: var(--ui-ds-edge); height: auto; }
+
+/* ---------- B6 · One divider colour per theme (#254135 dark, #DDD3BD light) ----------
+   Cause: the card header lines drew --border at 70% over the card, a third divider colour (#1E362B dark, #E7DFCE light). */
+.co-report .card-h { border-bottom-color: var(--border); }
+
+/* ---------- B7 · Corners: 18px boxes on the page, 12px tiles inside a box, 8px controls ----------
+   Cause: the 01 description tiles had 12px corners beside the 18px description card, and controls shared the 12px of tiles. */
+.co-report .bstats .bs { border-radius: var(--r-card); }
+.co-report :is(.ui-btn, .btn, .seg, .seg > button, select, .ct-list button, .ct-next, .ctabs, .own-yr2, input[type="number"], input[type="text"], input[type="search"]) { --r-ctl: var(--ui-ds-r-ctl); border-radius: var(--r-ctl); }
+
+/* ---------- R18 · Meaning on hover or tap of the ratio name, and one "How to read this" a section (05, 08) ---------- */
+.how-read { margin: 0 0 14px; font-size: var(--fs-14); color: var(--muted); }
+.how-read > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; color: var(--text); font-weight: 600;
+  text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.how-read > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--ui-r-mark); }
+.how-read-b { max-width: 72ch; line-height: 1.55; }
+.how-read-b p { margin: 6px 0 0; }
+.info-term { display: inline; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: help;
+  text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--text) 45%, transparent); text-underline-offset: 3px; }
+.info-term:hover { text-decoration-color: var(--text); }
+.info-term:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--ui-r-mark); }
