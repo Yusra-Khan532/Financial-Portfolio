@@ -5,10 +5,11 @@ import { logoFor } from "./logoCdn";
 import { companyRank } from "./companySearch";
 import type { SearchRow } from "./api";
 
-export type Kind = "stock" | "mf" | "etf" | "news";
-export type Tab = "all" | "stocks" | "mf" | "etf" | "news" | "global";
+// task #499 (developer file 43, Part I): pages are found here too, on their own Pages tab (between News and Global) and in the All tab
+export type Kind = "stock" | "mf" | "etf" | "news" | "page";
+export type Tab = "all" | "stocks" | "mf" | "etf" | "news" | "pages" | "global";
 export const TABS: { key: Tab; label: string }[] = [
-  { key: "all", label: "All" }, { key: "stocks", label: "Stocks" }, { key: "mf", label: "Mutual funds" }, { key: "etf", label: "ETFs" }, { key: "news", label: "News" }, { key: "global", label: "Global" },
+  { key: "all", label: "All" }, { key: "stocks", label: "Stocks" }, { key: "mf", label: "Mutual funds" }, { key: "etf", label: "ETFs" }, { key: "news", label: "News" }, { key: "pages", label: "Pages" }, { key: "global", label: "Global" },
 ];
 export type Band = "strong" | "healthy" | "mixed" | "watch" | "insufficient" | "locked" | null;
 /** One row of /api/search/quotes. */
@@ -21,11 +22,12 @@ export type Item = {
   price?: number | null; chg?: number | null; date?: string | null; score?: number | null; band?: Band; logo?: string | null;
   tag?: string; ready?: boolean; mine?: boolean; meta?: string;
   metrics?: { label: string; value: number | null }[];        // funds and ETFs: the returns the row and the preview show
+  gid?: string; desc?: string; grouped?: boolean;              // a page: its section, its one line, and whether it sits under its section's heading (the Pages tab)
 };
 export type Section = { id: string; title: string; items: Item[]; more?: { tab: Tab; label: string } };
 
 export const BAND_LABEL: Record<string, string> = { strong: "Strong", healthy: "Healthy", mixed: "Mixed", watch: "Watch", insufficient: "Not scored", locked: "FinLit Prism" };
-export const KIND_LABEL: Record<Kind, string> = { stock: "Stock", mf: "Fund", etf: "ETF", news: "News" };
+export const KIND_LABEL: Record<Kind, string> = { stock: "Stock", mf: "Fund", etf: "ETF", news: "News", page: "Page" };
 
 export function quoteMap(q: Quotes | undefined): Map<string, Quote> {
   const m = new Map<string, Quote>();

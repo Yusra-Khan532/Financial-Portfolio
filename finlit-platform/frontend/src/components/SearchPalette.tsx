@@ -8,10 +8,11 @@ import { preloadWhenIdle } from "../lib/idle";
 const load = () => import("./search/SearchOverlay").then((m) => ({ default: m.SearchOverlay }));
 const SearchOverlay = lazyPage(load);
 
-export function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
+/** `tab` and `req` (task #499): the tab to open on ("pages" for Ctrl / and All pages' "Find a page"); a new `req` switches to it while the box is open. */
+export function SearchPalette({ open, onClose, tab = "all", req = 0 }: { open: boolean; onClose: () => void; tab?: "all" | "pages"; req?: number }) {
   const [used, setUsed] = useState(open);
   useEffect(() => { if (open) setUsed(true); }, [open]);
   useEffect(() => preloadWhenIdle(load), []);
   if (!used && !open) return null;
-  return <Suspense fallback={null}><SearchOverlay open={open} onClose={onClose} /></Suspense>;
+  return <Suspense fallback={null}><SearchOverlay open={open} onClose={onClose} startTab={tab} req={req} /></Suspense>;
 }

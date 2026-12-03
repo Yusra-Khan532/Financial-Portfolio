@@ -5,7 +5,7 @@
 // readers because every component and horizon carries its numbers and words in its own accessible name. Styles: styles/prism-card.css (classes pcx-*).
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Icon } from "../lib/icons";
-import { BAND_RULE, bandInk, bandVar, partHint, scoreBand, trendBand as toneBand, type ScoreBand } from "../lib/scoreBands";
+import { BAND_RULE, bandInk, bandVar, partHint, prismWordBand, trendBand as toneBand, type ScoreBand } from "../lib/scoreBands";
 import { TECH_NOTE, bandWidths, fmtScore, ratingWord, scalePos, trendAlignment, type TechAssessment, type TechHorizon, type TrendTone, type VerdictTone } from "../lib/prismTechnical";
 import { TICKS, zoneBg } from "../components/prism/shared/PartTile";
 import { LABEL, type PrismLatest } from "./PrismCard";
@@ -95,7 +95,7 @@ export function ScaleBar({ value, ticks = TICKS }: { value: number | null; ticks
 }
 
 function PartCard({ p, index, hot, onHot, last, example }: { p: CardPart; index: number; hot: string | null; onHot: (k: string | null) => void; last: boolean; example: boolean }) {
-  const band = scoreBand(p.value), [word, tone] = partWord(p.value), tip = partTip(p.name, p.value, word), hint = partHint(p.key);
+  const band = prismWordBand(p.value), [word, tone] = partWord(p.value), tip = partTip(p.name, p.value, word), hint = partHint(p.key);
   return (
     <div className={"pcx-card band-" + band + (hot === p.key ? " hot" : "")} role="group" tabIndex={0} aria-label={tip + (hint ? " " + hint.long : "") + (example ? " Example numbers." : "")}
       style={{ "--pc": bandVar(band), "--i": index } as CSSProperties} onMouseEnter={() => onHot(p.key)} onMouseLeave={() => onHot(null)} onFocus={() => onHot(p.key)} onBlur={() => onHot(null)}>
@@ -125,7 +125,7 @@ export function FundamentalSection({ r, parts, example = false, children }: { r:
       </header>
       <div className="pcx-fb">
         <div className="pcx-rc">
-          <SegRing parts={parts} score={rated ? (r.final as number) : null} word={word} tone={rated ? scoreBand(r.final) : "na"} hot={hot} onHot={setHot} example={example} />
+          <SegRing parts={parts} score={rated ? (r.final as number) : null} word={word} tone={rated ? prismWordBand(r.final, r.label) : "na"} hot={hot} onHot={setHot} example={example} />
           <p className="pcx-cap">{techIn ? "Overall Prism score" : "Cumulative fundamental score"}<InfoTip text={`The total of the component scores. Each arc is one component; the coloured part shows its score. ${BAND_RULE}`} /></p>
           <p className="pcx-bo">{basedOn(n, hasRisk)}</p>
         </div>

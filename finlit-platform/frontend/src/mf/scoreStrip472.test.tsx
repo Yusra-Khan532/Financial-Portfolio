@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 // Task #472 (the team, 28 Nov 2026: "remove the red box from the mutual fund score section no need of it and it shall be the same everywhere"): the
 // grey Poor / Weak / Average / Healthy / Strong strip under the ring and the parts of the Mutual Fund Score is gone, for a rated fund and for one with
-// no score, and no other place draws it. The score's word, the parts and "Why this score" stay.
+// no score, and no other place draws it. The score's word, the parts and the reasons ("What lifts it", "What to watch") stay. Task #483 later removed
+// the small "Why this score" label above the two lists (the team, 29 Nov 2026: "remove this"), so this test now asks for the lists, not the label.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, render, screen } from "@testing-library/react";
@@ -25,13 +26,16 @@ const BANDS = "Poor|Weak|Average|Healthy|Strong";
 const strips = (root: ParentNode) => [...root.querySelectorAll("*")].filter((el) => el.children.length === 5 && [...el.children].map((k) => k.textContent!.trim()).join("|") === BANDS);
 
 describe("task #472: no band strip in the Mutual Fund Score section", () => {
-  it("a rated fund shows no strip, and keeps its word, its parts and Why this score", () => {
+  it("a rated fund shows no strip, and keeps its word, its parts and its reasons (What lifts it, What to watch)", () => {
     const { container } = render(<MemoryRouter><ScoreBody s={rated} /></MemoryRouter>);
     expect(strips(container)).toEqual([]);
     expect(container.querySelector(".mfs-scale")).toBeNull();
     expect(container.querySelector(".mfs-label")!.textContent).toBe("Average");
     expect(container.querySelectorAll(".mfs-pillars li")).toHaveLength(4);
-    expect(screen.getByText("Why this score")).toBeTruthy();
+    expect(screen.getByText("What lifts it")).toBeTruthy();
+    expect(screen.getByText("What to watch")).toBeTruthy();
+    expect(container.querySelectorAll(".mfs-why li")).toHaveLength(2);
+    expect(screen.queryByText("Why this score")).toBeNull();   // task #483: the label is gone, the lists stay
   });
   it("a fund with no score shows no strip either", () => {
     const { container } = render(<MemoryRouter><ScoreBody s={unrated} /></MemoryRouter>);

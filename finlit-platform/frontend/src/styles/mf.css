@@ -384,7 +384,7 @@ h2.mf-h4 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-ser
   .mfs-pillars li { grid-template-columns: 1fr auto; gap: 4px 10px; } .mfs-pillars .mfs-bar { grid-column: 1 / -1; grid-row: 2; }
   .mfs-cols { grid-template-columns: 1fr; }
 }
-/* ETF page: the two ETF-only measures under "Why this score" */
+/* ETF page: the two ETF-only measures under "What lifts it" / "What to watch" */
 .mfs-etftag { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); font: 600 var(--fs-12) var(--sans); font-style: normal; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); vertical-align: 1px; white-space: nowrap; }
 .mfs-etf { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
 .mfs-etf h4 { margin: 0 0 8px; font: 700 var(--fs-12) var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
