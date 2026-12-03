@@ -31,6 +31,7 @@ from . import alertapi, commodities, feedback, indices, intraday, leadership_api
 from .aliases import SYMBOL_ALIASES
 from . import results as results_api
 from . import prism_screen
+from . import peer_scores   # task #502: the peers section carries its figures and Prism scores
 from . import isin as isin_mod
 from .screener import api as screener_api
 from .screener import qapi as screener_qapi
@@ -495,6 +496,9 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     from .company_brief import api as _cb
     app.include_router(_cb.router)   # /api/stocks/{symbol}/brief: before the generic section route too
     app.include_router(_cb.admin)   # /api/admin/company-brief/*
+    from . import milestones as _ms
+    app.include_router(_ms.router)   # /api/stocks/{symbol}/milestones: the company history timeline (task #496), before the generic section route too
+    app.include_router(_ms.admin)   # /api/admin/milestones/*
     from .macro_outlook import api as _mo
     app.include_router(_mo.router)   # /api/stocks/{symbol}/macro-outlook: before the generic section route too
 
@@ -788,11 +792,32 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             return hit
         return body, '"' + hashlib.sha1(f"{hit[1]}|noiq".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
 
+    async def peers_with_scores(request: Request, hit, started: float) -> Response:
+        """Task #502 (dev pack 44, Part C D1): the peers section with the six companies' screener figures and FinLit Prism scores (finlit/peer_scores.py),
+        read at request time from the same rows as the Screener and the company page's Prism badge, so the table never shows an older or rounded copy.
+        Prism follows the plan (Gold; the showcase companies for everyone), so the answer is private and never kept. A failed read serves the stored
+        section as before (the page then says the figures could not be loaded)."""
+        ctx = await current(request)
+        try:
+            body = await peer_scores.augment(app.state.store, orjson.loads(hit[0]), has(ctx.plan, "gold") or sees_all(ctx), settings.showcase_symbols)
+            content = orjson.dumps(body)
+        except Exception:
+            logging.getLogger("finlit.api").exception("peers: figures and Prism scores not read")
+            try:      # the stored section as before, saying why its figures and scores are blank
+                content = orjson.dumps({**orjson.loads(hit[0]), "figures": None, "prism": None,
+                                        "scoresError": "The peers' figures and FinLit Prism scores could not be read just now. Try again in a moment."})
+            except (ValueError, TypeError):   # a stored section that is not a JSON object: serve it exactly as stored
+                content = hit[0]
+        timing = f"app;dur={(time.perf_counter() - started) * 1000:.2f}"
+        return Response(content=content, media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie", "Server-Timing": timing})
+
     async def serve_hit(request: Request, symbol: str, statement: str, name: str, hit, started: float) -> Response:
         if name == "summary":
             hit = await with_isin(symbol, hit)        # task #183: the answer carries the company's ISIN (meta.isin)
         if name in RETIRED_SECTIONS:
             hit = without_retired(name, hit)
+        if name == "peers":
+            return await peers_with_scores(request, hit, started)
         if not varies_by_plan(name):
             return cached(request, hit[0], hit[1], CACHE_STOCK, started)
         # Plan-dependent: the showcase company is fully open; everything else is trimmed to the caller's plan on the server.
@@ -931,6 +956,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.portfolio_overview", fromlist=["router"]).router)   # POST /api/portfolio/overview: Equity portfolio page, before the site-backend catch-all
     app.include_router(__import__("finlit.portfolio_page.api", fromlist=["router"]).router)
     app.include_router(__import__("finlit.ask.check", fromlist=["admin"]).admin)   # /api/admin/ask-check: the Answer check (Console > FinLit AI)
+    app.include_router(__import__("finlit.ask.engine", fromlist=["admin"]).admin)   # /api/admin/ask-engine: Claude, ChatGPT or both (Console > FinLit AI)
     app.include_router(__import__("finlit.ask.api", fromlist=["router"]).router)   # /api/ask: Ask FinLit AI, answered from FinLit's data (before the site-backend catch-all)   # POST /api/portfolio/page: the new Equity portfolio page figures (names only)
     app.include_router(__import__("finlit.ask.history", fromlist=["router"]).router)   # /api/ask/history: the member's FinLit AI history (task #349 PR 2)
     app.include_router(__import__("finlit.mailer", fromlist=["router"]).router)   # /api/admin/mail and /api/mail/unsubscribe: mail from contact@ through SES (task #387), before the site-backend catch-all

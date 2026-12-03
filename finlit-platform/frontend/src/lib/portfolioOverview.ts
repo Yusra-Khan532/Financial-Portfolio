@@ -4,7 +4,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { apiSend, type ApiError, busyRetry } from "./api";
 import { MINUS, csvText, nf, capSize } from "./format";
-import { marketCapText, scoreBand, type ScoreBand } from "./scoreBands";
+import { marketCapText, prismWordBand, type ScoreBand } from "./scoreBands";
 import { LABEL_WORD, PRISM_PARTS, type PrismLabel } from "./scorePrism";
 import { sortLabel } from "./companyLabel";
 
@@ -121,7 +121,7 @@ export function scoreOf(h: OverviewHolding | undefined, model: Model): { value: 
   if (!isReady(h)) return { value: null, word: null, band: "na" };
   if (model === "prism") {
     const p = h.prism, v = p && p.state !== "not_rated" ? p.final : null;
-    return { value: v, word: v == null ? null : LABEL_WORD[p!.label as PrismLabel] ?? p!.label, band: scoreBand(v) };
+    return { value: v, word: v == null ? null : LABEL_WORD[p!.label as PrismLabel] ?? p!.label, band: prismWordBand(v, p?.label) };   // task #502 D2: colour by the word
   }
   return { value: null, word: null, band: "na" };   // task #283: no company score on a plan without FinLit Prism
 }
@@ -205,7 +205,7 @@ export function blankWhy(h: Ready, col: string, period: Period): string | null {
 export type Line = { symbol: string; name?: string | null; ov?: OverviewHolding };
 export type BandFilter = ScoreBand | null;
 export const BAND_CHIPS: { band: ScoreBand; label: string; rule: string }[] = [
-  { band: "hi", label: "Green", rule: "70 or more" }, { band: "mid", label: "Orange", rule: "50 to 69" }, { band: "lo", label: "Red", rule: "under 50" }, { band: "na", label: "Not scored", rule: "no score yet" },
+  { band: "hi", label: "Green", rule: "Strong or Healthy, 65 or more" }, { band: "mid", label: "Orange", rule: "Average, 50 to 64" }, { band: "lo", label: "Red", rule: "Weak or Poor, under 50" }, { band: "na", label: "Not scored", rule: "no score yet" },   // task #502 D2: by the Prism word
 ];
 export const bandCounts = (lines: Line[], model: Model): Record<ScoreBand, number> => {
   const out: Record<ScoreBand, number> = { hi: 0, mid: 0, lo: 0, na: 0 };

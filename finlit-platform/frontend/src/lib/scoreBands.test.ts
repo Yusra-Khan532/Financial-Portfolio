@@ -48,9 +48,9 @@ describe("Gold header dots (FinLit Prism)", () => {
     expect(d.map((x) => x.letter).join("")).toBe("G&PVQRSL");
     expect(d.map((x) => x.group)).toEqual(["fund", "fund", "fund", "fund", "tech", "tech"]);
   });
-  it("0-100 dots use the shared band rule and the Prism words", () => {
+  it("0-100 dots are coloured by their Prism word (task #502 D2: a healthy 69 is green, not orange)", () => {
     const d = goldDots(rep())!;
-    expect(d[0]).toMatchObject({ band: "mid", label: "Growth & Profitability 69: orange, healthy" });
+    expect(d[0]).toMatchObject({ band: "hi", label: "Growth & Profitability 69: green, healthy" });
     expect(d[1]).toMatchObject({ band: "lo", label: "Valuation 42: red, weak" });
     expect(d[2]).toMatchObject({ band: "hi", label: "Quality 73: green, healthy" });
     expect(d[3].band).toBe("lo");

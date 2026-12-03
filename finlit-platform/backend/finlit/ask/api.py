@@ -28,6 +28,7 @@ from datetime import datetime
 from typing import Any, AsyncIterator, Awaitable, Dict, List, Literal, Optional, Tuple
 
 import anthropic
+import openai
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -42,6 +43,7 @@ from . import mine     # task #349 PR 4: how the member is linked to the company
 from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's own companies
 from . import followup  # task #349 PR 5: follow-ups keep the figures the earlier answers read
 from . import blueprints, shape, variant   # the answer style v2 (blueprints), the shape check, and its console switch
+from . import engine as engines   # Claude or ChatGPT (Console > FinLit AI > Engine)
 
 log = logging.getLogger("finlit.ask")
 router = APIRouter(prefix="/api/ask", tags=["ask"])
@@ -94,6 +96,8 @@ class AskIn(BaseModel):
     # blueprints), and `check` = a test question: no allowance used, no cache, nothing kept in the question memory.
     variant: Optional[Literal["v1", "v2"]] = None
     check: bool = False
+    # Administrators only (ignored for anyone else): ask one engine on purpose, whatever the Console's switch says (the Answer check does).
+    engine: Optional[Literal["claude", "openai"]] = None
 
     @model_validator(mode="after")
     def by_kind(self) -> "AskIn":
@@ -216,17 +220,17 @@ async def get_quota(request: Request):
     st = request.app.state.settings
     ctx = await current(request)
     if not ctx.authed:
-        return JSONResponse({"enabled": bool(st.anthropic_api_key), "signedIn": False}, headers=NO_STORE)
+        return JSONResponse({"enabled": bool(st.anthropic_api_key or getattr(st, "openai_api_key", "")), "signedIn": False}, headers=NO_STORE)
     m, pool = quota.month_of(), request.app.state.store.pool
     n, ns = await quota.used(pool, ctx.user_id, m), await quota.used(pool, ctx.user_id, m, "summary")
-    return JSONResponse({"enabled": bool(st.anthropic_api_key), "signedIn": True, "plan": ctx.plan, **quota.status(quota.allowance(ctx), n, m),
+    return JSONResponse({"enabled": bool(st.anthropic_api_key or getattr(st, "openai_api_key", "")), "signedIn": True, "plan": ctx.plan, **quota.status(quota.allowance(ctx), n, m),
                          "summary": quota.status(quota.allowance(ctx, "summary"), ns, m)}, headers=NO_STORE)   # task #228: AI summaries, counted apart
 
 
 @router.post("")
 async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   # signed in, Origin + CSRF checked
     st = request.app.state.settings
-    if not st.anthropic_api_key:
+    if not (st.anthropic_api_key or getattr(st, "openai_api_key", "")):
         raise fail(503, "not_enabled", "FinLit AI's written answers are not switched on yet. The listed questions still answer at once.")
     store = request.app.state.store
     kind = body.kind
@@ -235,6 +239,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     is_admin = sees_all(ctx) or getattr(ctx, "role", None) == "admin"
     checking = bool(body.check and is_admin and kind == "question")
     v2 = (body.variant == "v2") if (body.variant and is_admin) else await variant.answer_v2_on(request.app.state.store.pool)
+    # Which engine writes this answer (ask/engine.py): the Console's switch, a member kept on one engine; never one without its key.
+    cfg = await engines.setting(store.pool)
+    eng = engines.choose(st, cfg, ctx.user_id, body.engine if is_admin else None) or "claude"
     if checking:
         body = body.model_copy(update={"fresh": True})          # a test question: the full answer, never "since you last asked"
     if cap <= 0 and kind == "summary":
@@ -274,7 +281,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # A repeated first question (same words, same page, same plan, same day) is answered from the cache, at once and without using the allowance.
     # Not when "since you last asked" applies: that answer is the member's own (task #349 PR 3), like the answers about their own lists; nor when
     # the answer carries the member's own holdings (task #349 PR 4).
-    key = cache_key(st.ask_model + (":v2" if v2 else ""), ctx, body) if not body.history and wn is None and not checking else None
+    key = cache_key((st.ask_model if eng == "claude" else f"openai:{engines.model_of(eng, st, cfg)}") + (":v2" if v2 else ""), ctx, body) if not body.history and wn is None and not checking else None
     hit = None
     if key and not since_on and not rel_on:
         try:
@@ -290,7 +297,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             yield sse("meta", {**quota.status(cap, n, month), "cached": True, **({"subject": subj} if subj else {})})
             yield sse("text", {"text": cached["text"]})
             yield sse("done", {"disclaimer": service.disclaimer_for((subj or {}).get("kind")), "sources": cached.get("tools", []), "pages": cached.get("pages", []),
-                               **({"figures": cached["figures"]} if cached.get("figures") else {})})
+                               "engine": cached.get("engine") or eng, **({"figures": cached["figures"]} if cached.get("figures") else {})})
             mem = cached.get("memory")              # task #349 PR 3: a replay is kept too, with the figures the first answer read
             if kind == "question" and isinstance(mem, dict) and isinstance(mem.get("topic"), list):
                 memory.keep(store.pool, ctx, question=question, result={"text": cached["text"], "stop": "end_turn"}, topic=mem["topic"],
@@ -346,8 +353,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 await emit(event, data)
 
         again = messages + [{"role": "assistant", "content": result["text"]}, {"role": "user", "content": service.stance_retry_note(problems)}]
-        r2 = await service.answer(client_for(st.anthropic_api_key), st.ask_model, gw, again, quiet, None, max_tokens=st.ask_max_tokens,
-                                  effort=st.ask_effort)
+        r2 = await engines.answer(result.get("engine") or eng, st, cfg, gw, again, quiet, None, st.ask_effort, client_for, allow_fallback=False)
         usage = {k: (result.get("usage") or {}).get(k, 0) + (r2.get("usage") or {}).get(k, 0) for k in set(result.get("usage") or {}) | set(r2.get("usage") or {})}
         merged = {**r2, "tools": list(result.get("tools") or []) + list(r2.get("tools") or []), "calls": list(result.get("calls") or []) + list(r2.get("calls") or []),
                   "usage": usage}
@@ -459,8 +465,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             prefetched = [r for r, _ in reads]
             if prefetched:
                 service.with_prefetches(messages, [(n, a, x) for (n, a), x in reads])
-            result = await service.answer(client_for(st.anthropic_api_key), st.ask_model, gw, messages, emit, prefetched, max_tokens=st.ask_max_tokens,
-                                          effort=st.ask_effort_v2 if v2 else st.ask_effort)
+            result = await engines.answer(eng, st, cfg, gw, messages, emit, prefetched, st.ask_effort_v2 if v2 else st.ask_effort, client_for)
             if kind == "summary":
                 result = await stance_checked(result, messages, gw, emit)
             return {"result": result, "want": want, "named": named, "page": page, "kinds": kinds, "messages": messages, "shapeKind": shape_kind,
@@ -487,17 +492,17 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                         yield sse("ping", {})
             done_ = task.result()
             result, want = done_["result"], done_["want"]
-        except anthropic.RateLimitError:
+        except (anthropic.RateLimitError, openai.RateLimitError):
             err = {"code": "busy", "text": "FinLit AI is answering many questions right now. Please try again in a minute."}
-        except anthropic.AuthenticationError:
-            log.error("ask: the Anthropic API key was refused")
+        except (anthropic.AuthenticationError, openai.AuthenticationError):
+            log.error("ask: the %s API key was refused", "OpenAI" if eng == "openai" else "Anthropic")
             err = {"code": "not_configured", "text": "FinLit AI is not set up correctly right now. The team has been told."}
-        except (anthropic.APIConnectionError, anthropic.APITimeoutError):
+        except (anthropic.APIConnectionError, anthropic.APITimeoutError, openai.APIConnectionError, openai.APITimeoutError):
             err = {"code": "unavailable", "text": "FinLit AI could not be reached just now. Please try again."}
-        except anthropic.BadRequestError as e:          # task #349 H: logged with the provider's words, and said plainly
+        except (anthropic.BadRequestError, openai.BadRequestError) as e:          # task #349 H: logged with the provider's words, and said plainly
             log.warning("ask: the provider refused the request (400): %s", str(getattr(e, "message", e))[:300])
             err = {"code": "refused", "text": "FinLit AI could not take this question just now. Please ask it again, or in other words."}
-        except anthropic.APIStatusError as e:
+        except (anthropic.APIStatusError, openai.APIStatusError) as e:
             log.warning("ask: API status %s", e.status_code)
             err = {"code": "unavailable", "text": "FinLit AI could not answer just now. Please try again."}
         except Exception:
@@ -541,7 +546,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         if checking:                         # a test question: the text and its measures, nothing kept, nothing counted
             state["delivered"] = True
             yield sse("done", {"disclaimer": service.disclaimer_for((subject or {}).get("kind")), "sources": sorted(set(result["tools"])), "pages": [],
-                               "check": {"style": "v2" if v2 else "v1", "kind": shape_kind, "measures": m, "problems": shape.problems(m, shape_kind),
+                               "engine": result.get("engine") or eng,
+                               "check": {"style": "v2" if v2 else "v1", "engine": result.get("engine") or eng, "model": result.get("model"), "kind": shape_kind, "measures": m, "problems": shape.problems(m, shape_kind),
                                          "usage": result.get("usage"), "stop": result.get("stop")}})
             return
         await record(store, result)
@@ -559,13 +565,14 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         figs = followup.summary(memory.tool_results_of(done_["messages"], done_["cards"])) if kind == "question" else ""
         if key and result["text"] and result["stop"] in ("end_turn",) and not personal and not since_on and not rel_on:
             try:
-                await store.redis.set(key, json.dumps({"text": result["text"], "tools": result["tools"], "pages": links, "subject": subject, **({"figures": figs} if figs else {}),
+                await store.redis.set(key, json.dumps({"text": result["text"], "tools": result["tools"], "pages": links, "subject": subject, "engine": result.get("engine") or eng, **({"figures": figs} if figs else {}),
                                                        **({"memory": snap} if snap else {})}, default=str),
                                       ex=SUMMARY_CACHE_SECONDS if kind == "summary" else CACHE_SECONDS)
             except Exception:
                 pass
         state["delivered"] = True
-        yield sse("done", {"disclaimer": service.disclaimer_for(subject.get("kind")), "sources": sorted(set(result["tools"])), "pages": links, **({"figures": figs} if figs else {})})
+        yield sse("done", {"disclaimer": service.disclaimer_for(subject.get("kind")), "sources": sorted(set(result["tools"])), "pages": links,
+                           "engine": result.get("engine") or eng, **({"figures": figs} if figs else {})})
 
     state = {"delivered": False, "returned": False}
 
@@ -682,16 +689,20 @@ async def _give_back(store, user_id: str, month, kind: str) -> None:
 
 
 async def record(store, result: Dict[str, Any]) -> None:
-    """Daily totals for the Console (questions, tokens): the cost of FinLit AI can be watched without the provider's dashboard."""
+    """Daily totals for the Console (questions, tokens): the cost of FinLit AI can be watched without the provider's dashboard. Kept in all and per
+    engine (ask:usage:<day>:claude / :openai, with the model that answered), for Console > FinLit AI > Engine."""
     try:
         day = datetime.now(service.IST).date().isoformat()
-        k = f"ask:usage:{day}"
         u = result["usage"]
+        eng = result.get("engine") or "claude"
         async with store.redis.pipeline(transaction=False) as p:
-            p.hincrby(k, "questions", 1)
-            for f in ("input", "output", "cache_read", "cache_write", "web_searches"):
-                p.hincrby(k, f, int(u.get(f, 0)))
-            p.expire(k, 120 * 86400)
+            for k in (f"ask:usage:{day}", f"ask:usage:{day}:{eng}"):
+                p.hincrby(k, "questions", 1)
+                for f in ("input", "output", "cache_read", "cache_write", "web_searches"):
+                    p.hincrby(k, f, int(u.get(f, 0)))
+                p.expire(k, 120 * 86400)
+            if result.get("model"):
+                p.hincrby(f"ask:usage:{day}:{eng}", f"model:{result['model']}", 1)
             await p.execute()
     except Exception:   # nosec B110 - a counter must never break an answer
         pass

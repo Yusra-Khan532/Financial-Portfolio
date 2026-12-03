@@ -70,6 +70,7 @@ Written 17 Nov 2026 from a full read of the repository, the team workspace and t
   | Bulk & block deals | `deals.py` (NSE files, the `deals` job, the duplicate rule, follow notifications), `dealsapi.py` (`/api/deals*`, `/api/me/deal-follows`); page `/ipo?view=deals` (`pages/Deals.tsx`, `lib/deals.ts`); docs/DEALS.md |
   | Sentiment of news and filings | `sentiment.py`, `filing_text.py` (jobs `news-sentiment`, `filing-text`); docs/SENTIMENT-MODEL.md (v1.0 and v1.1) |
   | Other tools | `stress/`, `outlook/`, `earnings/`, `company_brief/` |
+  | Company history timeline (task #496) | `milestones.py` (migration 165): milestones the team adds in Console > Company history; public `/api/stocks/{symbol}/milestones` (published only, each with a source), page `stock/HistoryTimeline.tsx` in section 01 |
   | Trading Lab (admin-granted access, `docs/TRADING-LAB.md`) | `lab/` (access: `user_grants`, Console > Trading Lab access, `/lab`) |
 - **Jobs:**
   - `finlit/worker.py`: about 59 CLI commands.

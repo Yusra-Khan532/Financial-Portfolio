@@ -33,7 +33,7 @@ export function PrismChips({ state }: { state: State }) {
   const { s } = state;
   return (
     <span className="gs-pzs" role="group" aria-label={`${PRISM_NAME}: rating ${s.final == null ? "not available" : Math.round(s.final)} of 100; short-term technical ${techText(s.shortTerm.score)}; long-term technical ${techText(s.longTerm.score)}`}>
-      <Ring fill={s.final ?? 0} color={finalColor(s.final)} text={s.final == null ? MINUS : String(Math.round(s.final))} cap="Prism" tip={`${PRISM_NAME} rating: ${s.final == null ? "not available" : `${Math.round(s.final)} of 100${s.label ? `, ${s.label.toLowerCase()}` : ""}`}. Green 70 or more, orange 50 to 69, red below 50.`} />
+      <Ring fill={s.final ?? 0} color={finalColor(s.final, s.label)} text={s.final == null ? MINUS : String(Math.round(s.final))} cap="Prism" tip={`${PRISM_NAME} rating: ${s.final == null ? "not available" : `${Math.round(s.final)} of 100${s.label ? `, ${s.label.toLowerCase()}` : ""}`}. Coloured by its word: green Strong or Healthy (65 or more), orange Average (50 to 64), red Weak or Poor (below 50).`} />
       {(["shortTerm", "longTerm"] as const).map((h) => {
         const t = s[h];
         return t.score == null
@@ -66,7 +66,7 @@ export function PrismPreviewScores({ state }: { state: State }) {
   const { s } = state;
   return (
     <div className="gs-pre-sc gs-pz-prev">
-      <Ring fill={s.final ?? 0} color={finalColor(s.final)} text={s.final == null ? MINUS : String(Math.round(s.final))} cap={s.label ? s.label[0] + s.label.slice(1).toLowerCase() : "Prism"} tip={`${PRISM_NAME} rating out of 100`} />
+      <Ring fill={s.final ?? 0} color={finalColor(s.final, s.label)} text={s.final == null ? MINUS : String(Math.round(s.final))} cap={s.label ? s.label[0] + s.label.slice(1).toLowerCase() : "Prism"} tip={`${PRISM_NAME} rating out of 100`} />
       <ul className="gs-pil" aria-label={`${PRISM_NAME} scores`}>
         {PRISM_PARTS.map((k) => <Bar key={k} label={PART_LABEL[k]} value={s.parts?.[k] ?? null} />)}
         <TechBar label={TECH_LABEL.shortTerm} t={s.shortTerm} />

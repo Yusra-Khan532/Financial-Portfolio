@@ -3,7 +3,7 @@
 // (GET /api/prism/scores, batched); nothing is calculated here. A company with no stored rating says "Prism: not rated yet", never a made-up number.
 import { usePlanModel, type ScoreModel } from "./planGate";
 import { MINUS } from "./format";
-import { scoreBand, type ScoreBand } from "./scoreBands";
+import { prismWordBand, scoreBand, type ScoreBand } from "./scoreBands";
 import { LABEL_WORD, type PrismLabel } from "./scorePrism";
 import { PART_LABEL, PRISM_PARTS, TECH_LABEL, usePrismScores, type PrismScore, type PrismScoreMap } from "./prismScores";
 import "../styles/planScore.css";
@@ -43,7 +43,7 @@ export function scoreView(prism: PrismScore | null | "error" | undefined): Score
   if (prism === null) return { model, name: "Prism", score: null, word: null, band: "na", why: "FinLit Prism has not rated this company yet.", pending: false };
   if (!prism.rated || prism.final == null) return { model, name: "Prism", score: null, word: "Not rated", band: "na", why: "FinLit Prism could not rate this company: the evidence is too thin.", pending: false };
   const v = Math.round(prism.final);
-  return { model, name: "Prism", score: v, word: prismWord(prism), band: scoreBand(v), why: null, pending: false };
+  return { model, name: "Prism", score: v, word: prismWord(prism), band: prismWordBand(prism.final, prism.label), why: null, pending: false };   // task #502 D2: colour by the word
 }
 
 /** The parts Prism shows on a card: the four Prism parts and the two technical views. */
@@ -85,7 +85,7 @@ export function rowView(r: UniRow): ScoreView {
   if (r.prism_final == null) return { model, name: "Prism", score: null, word: r.prism_status === "NOT RATED" ? "Not rated" : null, band: "na", pending: false,
     why: r.prism_status === "NOT RATED" ? "FinLit Prism could not rate this company: the evidence is too thin." : "FinLit Prism has not rated this company yet." };
   const v = Math.round(r.prism_final);
-  return { model, name: "Prism", score: v, word: r.prism_label ? LABEL_WORD[r.prism_label as PrismLabel] ?? r.prism_label : null, band: scoreBand(v), why: null, pending: false };
+  return { model, name: "Prism", score: v, word: r.prism_label ? LABEL_WORD[r.prism_label as PrismLabel] ?? r.prism_label : null, band: prismWordBand(r.prism_final, r.prism_label), why: null, pending: false };
 }
 /** The number to sort or average by: the Prism score of a universe row, or null. */
 export const rowScore = (r: UniRow): number | null => r.prism_final ?? null;

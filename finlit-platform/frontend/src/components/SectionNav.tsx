@@ -10,17 +10,22 @@ import "../styles/section-nav.css";
 import { SECTION_BAR_MIN } from "../lib/nav";
 import { activeSection } from "../lib/scrollSpy";
 
-export type SectionItem = { id: string; label: string; /** an icon before the label (optional: the DCF bar has none so all eight fit on one row) */ icon?: string; about: string; /** null when the section is there; else why it is not */ off?: string | null };
+export type SectionItem = { id: string; label: string; /** an icon before the label (optional: the DCF bar has none so all eight fit on one row) */ icon?: string; about: string; /** null when the section is there; else why it is not */ off?: string | null;
+  /** task #487: the id of the section this one sits BESIDE on a wide screen (the ratio calculators' results panel beside their inputs). While the two
+   *  start level (tops within 64px), scrolling marks that one and only a click on this button marks this one; stacked (a phone), each is marked as usual. */
+  beside?: string };
 const HEADER = 64;   // the site header's height: the bar sticks just under it
 const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** The element a button scrolls to: the one marked data-snav="<id>" inside `scope`. */
 const target = (scope: string, id: string) => document.querySelector<HTMLElement>(`${scope} [data-snav="${id}"]`);
 
 export function SectionNav({ items, scope, label = "Sections of this page" }: { items: SectionItem[]; scope: string; label?: string }) {
-  const bar = useRef<HTMLElement>(null), row = useRef<HTMLDivElement>(null), lock = useRef(0);
+  const bar = useRef<HTMLElement>(null), row = useRef<HTMLDivElement>(null), lock = useRef(0), clicked = useRef<string | null>(null);
   const [on, setOn] = useState<string | null>(null);
   const [edge, setEdge] = useState({ l: false, r: false });
-  const offset = () => HEADER + (bar.current?.offsetHeight ?? 52) + 12;
+  // task #487: where the bar sticks is read from the bar itself (a page whose phone header is taller, with the hub chips under it, sticks it lower), else 64px
+  const stuck = () => { const t = bar.current ? Number.parseFloat(getComputedStyle(bar.current).top) : NaN; return Number.isFinite(t) && t > 0 ? t : HEADER; };
+  const offset = () => stuck() + (bar.current?.offsetHeight ?? 52) + 12;
   const key = items.map((n) => n.id + (n.off ? "0" : "1")).join();
   // the marked section: the one in view under the bar (lib/scrollSpy; the last one when the page is scrolled to the end)
   useEffect(() => {
@@ -32,6 +37,8 @@ export function SectionNav({ items, scope, label = "Sections of this page" }: { 
       // task #398 re-check: the section in view, past a reading line a little below the bar (lib/scrollSpy), not the one whose top reached the bar
       let cur = activeSection(live.map((x) => ({ id: x.n.id, top: x.el!.getBoundingClientRect().top })), offset(), window.innerHeight);
       if (cur && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = live[live.length - 1].n.id;
+      const hit = live.find((x) => x.n.id === cur), mate = hit?.n.beside ? live.find((x) => x.n.id === hit.n.beside) : undefined;
+      if (hit && mate && clicked.current !== cur && Math.abs(hit.el!.getBoundingClientRect().top - mate.el!.getBoundingClientRect().top) <= 64) cur = mate.n.id;
       setOn(cur);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(spy); };
@@ -55,6 +62,7 @@ export function SectionNav({ items, scope, label = "Sections of this page" }: { 
     const el = target(scope, n.id); if (!el) return;
     if (el instanceof HTMLDetailsElement && !el.open) el.open = true;   // never hidden: a closed group opens
     lock.current = Date.now() + (reduced() ? 100 : 900);
+    clicked.current = n.id;
     setOn(n.id);
     window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset()), behavior: reduced() ? "auto" : "smooth" });
     // charts above the section can grow while the page scrolls (they draw as they come into view), moving the section: once the scroll ends, land on it

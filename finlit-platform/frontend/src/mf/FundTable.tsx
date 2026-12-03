@@ -15,6 +15,7 @@ import { useUI } from "../lib/ui";
 import { useScores, type ScoreItem } from "../lib/mfScore";
 import { isEtfCategory, ScoreCell } from "./ScoreCell";
 import "../styles/fundRows426.css";   // task #426: the frozen Scheme column (full row height, solid, snaps to column edges while the table slides)
+import "../styles/task488.css";   // task #488: the column names stand out (strongest colour, bold, 13px, on a deeper band)
 
 const shortAmc = (a: string) => a.replace(/\s*mutual fund\s*$/i, "");
 const MARK = { pass: "✓", fail: "✗", unknown: "–" } as const;
@@ -141,10 +142,12 @@ function useSnapColumns(tref: React.RefObject<HTMLTableElement | null>, rows: un
   }, [tref, rows, cols]);   // the columns and the rows decide the widths
 }
 
-export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish }: {
+export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, empty }: {
   rows: FundRow[]; cols: ColId[]; q: ListQuery; onSort: (s: SortKey) => void; picked: number[]; onPick: (code: number, name?: string) => void; peers?: Record<string, PeerStats>;
   /** Task #375: the Mutual Funds page's wishlist star on each scheme (left out where the table is drawn elsewhere). */
   wish?: { has: (code: number) => boolean; toggle: (code: number, name: string) => void };
+  /** Task #481: what to say when there are no rows; the table keeps its column names and its card, and the words sit under the head. */
+  empty?: React.ReactNode;
 }) {
   const defs = COLUMNS.filter((c) => cols.includes(c.id));
   const { has } = useUI();
@@ -217,8 +220,9 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish }
             </tr>))}
         </tbody>
       </table>
-      {defs.some((c) => c.id === "score") && <p className="mf-plannote" data-testid="plan-note">{PLAN_SCORE_NOTE}</p>}
+      {rows.length > 0 && defs.some((c) => c.id === "score") && <p className="mf-plannote" data-testid="plan-note">{PLAN_SCORE_NOTE}</p>}{/* task #481: no score note over an empty list */}
     </HScroll>
+    {rows.length === 0 && empty && <div className="mf-emptyin" role="status">{empty}</div>}
     {cut && <button type="button" className="ui-btn ui-btn--secondary mf-showall" onClick={() => setAll(true)}>Show all {rows.length} schemes</button>}
     </>
   );
