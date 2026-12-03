@@ -39,7 +39,7 @@ export function blankWhy(key: string, label: string, lender: boolean | undefined
   return { short: "Not reported", long: `${label}: the data provider sent no figure for this company.` };
 }
 
-export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (id: string) => void }) {
+export function Hero({ s, ratios, jump, summary }: { s: Summary; ratios?: Ratios; jump: (id: string) => void; summary?: React.ReactNode }) {
   const { toast } = useUI();
   const { seesAll, effPlan, prismIn, watch, toggleWatch, has } = useReportHeader(s);
   const q = s.quote, p = s.profile, good = (q.change ?? 0) >= 0, cov = s.dataQuality.coverage;
@@ -82,6 +82,9 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
           <details className="hxd-more xdd"><summary>Trading details · {asOf && !Number.isNaN(+asOf) ? `NSE · ${dateIN(asOf.toISOString(), { day: "numeric", month: "short" })}, ${asOf.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST` : "NSE"}<DropChev /></summary>
             <TradingList s={s} /></details>
         </div>
+
+        {/* Task #502 R1 (developer file 44): the five-line summary comes first, before the FinLit Prism card */}
+        {summary}
 
         {/* Task #283: FinLit Prism is FinLit's only company score. Every plan sees the Prism card full width: the rating on a plan with Prism (and on the
             open example company), a locked Prism teaser on others. */}

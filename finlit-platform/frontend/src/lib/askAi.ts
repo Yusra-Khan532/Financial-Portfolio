@@ -18,7 +18,7 @@ export type AskEvent =
   | { type: "relation"; tags: AskRelationTag[] }
   | { type: "text"; text: string }
   | { type: "replace"; text: string }
-  | { type: "done"; disclaimer: string; sources: string[]; pages?: AskPage[]; figures?: string }
+  | { type: "done"; disclaimer: string; sources: string[]; pages?: AskPage[]; figures?: string; /** who wrote it (Console > FinLit AI > engine) */ engine?: string }
   | { type: "error"; code: string; text: string };
 
 /** A FinLit page an answer read (task #218): shown under the answer as "Read on FinLit" links. */
