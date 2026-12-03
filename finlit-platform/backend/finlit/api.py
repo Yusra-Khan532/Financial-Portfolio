@@ -495,6 +495,9 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     from .company_brief import api as _cb
     app.include_router(_cb.router)   # /api/stocks/{symbol}/brief: before the generic section route too
     app.include_router(_cb.admin)   # /api/admin/company-brief/*
+    from . import milestones as _ms
+    app.include_router(_ms.router)   # /api/stocks/{symbol}/milestones: the company history timeline (task #496), before the generic section route too
+    app.include_router(_ms.admin)   # /api/admin/milestones/*
     from .macro_outlook import api as _mo
     app.include_router(_mo.router)   # /api/stocks/{symbol}/macro-outlook: before the generic section route too
 
