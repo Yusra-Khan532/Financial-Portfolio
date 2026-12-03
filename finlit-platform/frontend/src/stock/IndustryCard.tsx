@@ -5,6 +5,8 @@
 // Developer file 47 (founder, 27 Nov 2026: "the box is too big, way too colourful, and why is The biggest in Petroleum Products not coming"): one plain card in the
 // report's colours (ink, the gold edge, blue only for this company's bar), the eyebrow and the fact icons gone, and a failed list says why with Try again.
 import { useMemo, useState } from "react";
+import { Icon } from "../lib/icons";
+import { TIER, useUI } from "../lib/ui";
 import { Link } from "react-router";
 import { Info } from "../components/Info";
 import { useQuarterResults, type QResp } from "../lib/qresults";
@@ -12,7 +14,6 @@ import type { VRow } from "../lib/resultsPack";
 import { useRotationMap } from "../lib/rotation";
 import { nameKey } from "../lib/taxonomy";
 import { agreeOf, type Ind } from "../components/results/pack/IndustriesView";
-import { LockedBlock } from "../components/sectors/Parts";
 import {
   bulletScale, columnScale, edge, gapChip, keyLine, leadParts, nextDir, shortName, signed, sortPeers, verdictTone, type PeerRow, type SortKey,
 } from "../lib/industryCard";
@@ -160,6 +161,9 @@ function Peers({ r }: { r: IndustryRead }) {
 
 export function IndustryCard({ read: r }: { read: IndustryRead }) {
   const rq = useRotationMap();
+  let upgrade: ReturnType<typeof useUI>["upgrade"] | undefined;
+  // eslint-disable-next-line react-hooks/rules-of-hooks -- called once on every render; the try only catches a missing provider
+  try { upgrade = useUI().upgrade; } catch { upgrade = undefined; }   // a card a test renders on its own
   const [tab, setTab] = useState<0 | 1>(0);
   const tabKey = (e: React.KeyboardEvent<HTMLButtonElement>) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
@@ -171,7 +175,10 @@ export function IndustryCard({ read: r }: { read: IndustryRead }) {
     <section className="aiq" id="aiq" aria-labelledby="aiq-h"><div className="aiq-hd"><Head r={r}><p className="aiq-sub">{row.industry ? `Its industry, ${row.industry}, has too few results this quarter to compare.` : "Its industry is not known for this quarter, so it cannot be compared yet."} The comparison appears here once enough of its companies have declared.</p></Head></div></section>);
   if (r.state === "locked") return (
     <section className="aiq" id="aiq" aria-labelledby="aiq-h"><div className="aiq-hd"><Head r={r} /></div>
-      <div className="aiq-lock"><LockedBlock plan="silver" title="How it did against its industry is part of every paid plan">The counts are open to everyone: {ind!.declared} of {ind!.companies} companies in {ind!.name} have declared. Silver shows its growth against the typical company of its industry and of the market, and the industry's biggest companies.</LockedBlock></div>
+      {/* task #502 (dev pack 44, R8: "one upsell per section, as a one-line link"): the lock is one line with its link, not a full-row box; what is open
+          (the counts) and what is locked are unchanged */}
+      <p className="aiq-lock1" role="note"><span>The counts are open to everyone: {ind!.declared} of {ind!.companies} companies in {ind!.name} have declared.</span>{" "}
+        <button type="button" className="up-line" onClick={() => upgrade?.("silver", `How it did against its industry is part of the ${TIER.silver.n} plan.`)}><Icon name="lock" />Its growth against the industry and the market comes with every paid plan →</button></p>
     </section>);
   const i = ind!, iR = i.medianRevenueYoY ?? null, iP = i.medianProfitYoY ?? null, mR = i.market?.medianRevenueYoY ?? null, mP = i.market?.medianProfitYoY ?? null;
   const rev = r.declared ? row.revenueYoY : null, profit = r.declared ? row.profitYoY : null;

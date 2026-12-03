@@ -73,6 +73,27 @@ export const capFirst = (s: string | null | undefined) => (s ? s.charAt(0).toLoc
 /** Show (or, with null, hide) the shared explanation popover next to any element: for triggers that are not the (i) button, such as a table figure. */
 export const useInfoPop = () => useContext(Ctx);
 
+/** Task #502 (dev pack 44, R18: "Meaning on hover or tap of the ratio name"): the name itself opens the same explanation as the (i) button would, on hover,
+ *  focus or tap, so a table of figures carries no row of i buttons. It is a real button (keyboard and screen reader reach it; its spoken name says that it
+ *  explains the term), with a dotted underline so it reads as something to point at. Without an explanation it is plain text. */
+/** Task #502 (dev pack 44, R18): a section's one "How to read this", in place of an i button on every row. A native disclosure, so the keyboard
+ *  (Tab, then Enter or Space) and a screen reader (a button that says it is collapsed or expanded) reach it with nothing added. */
+export function HowToRead({ children }: { children: ReactNode }) {
+  return (<details className="how-read"><summary>How to read this</summary><div className="how-read-b">{children}</div></details>);
+}
+
+export function InfoTerm({ g, children }: { g?: Glossary | null; children: ReactNode }) {
+  const show = useContext(Ctx);
+  const touch = useRef(false);
+  if (!g || !g.what) return <>{children}</>;
+  return (
+    <button type="button" className="info-term" aria-label={`${typeof children === "string" ? children : g.label}: what it means`} onPointerDown={(e) => { touch.current = e.pointerType === "touch"; }}
+      onMouseEnter={(e) => show(g, e.currentTarget)} onMouseLeave={() => show(null)}
+      onFocus={(e) => show(g, e.currentTarget)} onBlur={() => show(null)}
+      onClick={(e) => { e.stopPropagation(); show(g, e.currentTarget, touch.current); }}>{children}</button>
+  );
+}
+
 export function Info({ g }: { g?: Glossary | null }) {
   const show = useContext(Ctx);
   const touch = useRef(false);   // task #398: the press that led to this click was a finger, so the popover stays open until a tap outside it

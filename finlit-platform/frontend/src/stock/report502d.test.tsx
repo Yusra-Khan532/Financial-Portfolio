@@ -73,7 +73,7 @@ describe("R11, the flags bar sits in 04's header row", () => {
     expect(read("stock/Sections4.tsx")).toContain('aside={<PlfSlot />}');
     const pl = read("stock/PlFlagsLayer.tsx");
     expect(pl).toContain("{slot ? createPortal(barEl, slot) : barEl}");
-    expect(read("styles/task502d.css")).toMatch(/\.sh-r:has\(> \.plf-slot\)/);
+    expect(read("styles/task502dsec.css")).toMatch(/\.sh-r:has\(> \.plf-slot\)/);
   });
   it("the slot is one element with a fixed id", () => {
     const { container } = render(<PlfSlot />);
@@ -105,7 +105,7 @@ describe("R14, show each fact once and link the rest", () => {
 
 describe("R15, 10 Earnings quality: the verdicts are status pills", () => {
   it("both verdict tiles draw the Six checks' pill, solid, with white text at 4.5:1 or more", () => {
-    const src = read("stock/EarningsCash.tsx"), css = read("styles/task502d.css");
+    const src = read("stock/EarningsCash.tsx"), css = read("styles/task502dsec.css");
     expect(src).toContain("<Pill tone={PILL_TONE[verdictTone(pr.verdict)]}>{pr.verdict}</Pill>");
     expect(src).toContain("<Pill tone={PILL_TONE[verdictTone(ok.status)]}>{ok.status}</Pill>");
     expect(css).toContain("--r502-solid-watch: #C2410C;");   // the Six checks' watch colour; the tiles' #EA580C gave white text 3.6:1
@@ -151,7 +151,7 @@ describe("R21, Prism card: the rating status in the card's header", () => {
 
 describe("the new CSS is scoped and uses tokens", () => {
   it("every rule starts with its component's own class", () => {
-    const css = read("styles/task502d.css").replace(/\/\*[\s\S]*?\*\//g, "");
+    const css = read("styles/task502dsec.css").replace(/\/\*[\s\S]*?\*\//g, "");
     for (const sel of css.match(/(^|\n)\s*([^@{}\n][^{}\n]*)\{/g) ?? []) expect(sel.trim()).toMatch(/^(\.mtr|\.qtt-chg|\.ec-tiles|\.biz2|\.kpis\.kpis-7|\.sh-r|\.sh:has|\.plf-slot|\.nf-go-card|\.dp)/);
   });
 });

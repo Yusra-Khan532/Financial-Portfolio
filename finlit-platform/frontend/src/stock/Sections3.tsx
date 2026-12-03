@@ -2,8 +2,8 @@ import { HScroll } from "../components/HScroll";
 import { usePlanModel } from "../lib/planScore";
 import { useMemo, useState } from "react";
 import { Icon } from "../lib/icons";
-import { Gate, TierChip } from "../components/Gate";
-import { Info } from "../components/Info";
+import { Gate, LockTier } from "../components/Gate";
+import { HowToRead, InfoTerm } from "../components/Info";
 import { ChartHelp } from "../components/ChartHelp";
 import { Plain } from "../components/Plain";
 import { Spark } from "../charts/Small";
@@ -63,7 +63,7 @@ export function Meter({ m, r, on, onSel }: { m: (typeof METERS)[number]; r: Rati
   const pill = m.outcome ? m.outcome[zone] : m.words[zone];
   return (
     <div className={"mtr" + (on ? " on" : "")} tabIndex={0} onMouseEnter={onSel} onFocus={onSel} style={{ "--mc": v(tone) } as React.CSSProperties}>
-      <div className="mtr-h"><span className="label"><LabelI text={e.label}><Info g={r.glossary[m.key]} /></LabelI></span><span className="mtr-pill">{pill}</span></div>
+      <div className="mtr-h"><span className="label"><InfoTerm g={r.glossary[m.key]}>{e.label}</InfoTerm></span><span className="mtr-pill">{pill}</span></div>
       {/* task #502 (dev-44 R13): the date ("As of 02 Dec 2026", "TTM") has its own line under the value; beside it, it wrapped into the figure */}
       <div className="mtr-v">{fmtUnit(x, e.unit)}</div>
       {e.period !== "latest" && <div className="mtr-as">{e.period}</div>}
@@ -119,7 +119,7 @@ export function HistoryTable({ r, profile }: { r: Ratios; profile?: unknown }) {
         const sc = good == null ? "var(--c2)" : good ? "var(--gain)" : "var(--loss)";
         return (
           <Fragment key={k}>
-          <tr className={rd?.group === "weak" ? "rr-weak-row" : undefined}><td>{r.glossary[k].label}</td>
+          <tr className={rd?.group === "weak" ? "rr-weak-row" : undefined}><td><InfoTerm g={r.glossary[k]}>{r.glossary[k].label}</InfoTerm></td>
             {vals.map((x, i) => {
               const bad = !!rd?.nm?.[i];
               let t = x == null || bad || hi === lo ? 0.5 : (x - lo) / (hi - lo); if (better === "lower") t = 1 - t;
@@ -174,7 +174,12 @@ export function RatiosSection({ r, lender = false, sector, industry, labels }: {
   return (
     <>
     <section className="block">
-      <SectionHead id="ratios" no="Ratios" icon="gauge" tier="basic" sub="Latest value with its period. Select i for what it means and how to read it." />
+      <SectionHead id="ratios" no="Ratios" icon="gauge" tier="basic" sub="Latest value with its period. Point at or tap a ratio's name for what it means and how to read it." />
+      <HowToRead>
+        <p>Each ratio shows its latest value and the period it comes from. Ratio history lists the same ratios year by year, so a change over time
+          can be read across a row.</p>
+        <p>Point at, tap or move the keyboard focus to a ratio's name to see what it measures and how it is worked out.</p>
+      </HowToRead>
       <Plain>Ratios turn big numbers into fair comparisons. The meters below show where each one sits against common rules of thumb. Zones are a starting point: always compare with companies in the same industry.</Plain>
       <div className="mtr-grid">{meters.map((m) => <Meter key={m.key} m={m} r={r} on={cur?.key === m.key} onSel={() => setSel(m.key)} />)}</div>
       {cur && <p className="mtr-say" aria-live="polite"><b>{r.latest[cur.key].label}</b> {cur.say(r.latest[cur.key].value)}</p>}
@@ -182,8 +187,8 @@ export function RatiosSection({ r, lender = false, sector, industry, labels }: {
       <TabGroup label="Ratios" variant="key" hint="Ratio history shown here" views={[
         { key: "history", label: "Ratio history", content: <>
       <Gate tier="gold" title="Detailed ratio analysis" points={["Every ratio with its history", "Quality, growth, solvency and efficiency", "Full multi-year table"]}>
-        <div className="card acc" style={{ marginTop: 16 } as React.CSSProperties}>
-          <div className="card-h"><h3><span className="ci"><Icon name="table" /></span>Ratio history<ChartHelp id="ratio-history" /></h3><TierChip tier="gold" /></div>
+        <div className="card acc acc-key" style={{ marginTop: 16 } as React.CSSProperties}>
+          <div className="card-h"><h3><span className="ci"><Icon name="table" /></span>Ratio history<ChartHelp id="ratio-history" /></h3><LockTier tier="gold" /></div>
           <HistoryTable r={r} profile={{ sector, industry, subIndustry: labels?.[2] }} />
           <ValuationHistory r={r} />
         </div>
@@ -201,7 +206,7 @@ export function RatiosSection({ r, lender = false, sector, industry, labels }: {
               {rows.map((k) => {
                 const e = r.latest[k], gl = r.glossary[k];
                 return (
-                  <div className="mrow" key={k}><span className="k"><i className={"bttr " + (e.better || "")} title={e.better ? `${e.better === "higher" ? "Higher" : "Lower"} is usually better` : ""}>{e.better === "higher" ? "▲" : e.better === "lower" ? "▼" : "•"}</i>{e.label} <Info g={gl} /></span><span className="v">{fmtUnit(e.value, e.unit)}<span className="unit" style={{ marginLeft: 6, fontSize: "var(--fs-12)" }}>{e.period === "latest" ? "" : e.period}</span></span></div>
+                  <div className="mrow" key={k}><span className="k"><i className={"bttr " + (e.better || "")} title={e.better ? `${e.better === "higher" ? "Higher" : "Lower"} is usually better` : ""}>{e.better === "higher" ? "▲" : e.better === "lower" ? "▼" : "•"}</i><InfoTerm g={gl}>{e.label}</InfoTerm></span><span className="v">{fmtUnit(e.value, e.unit)}<span className="unit" style={{ marginLeft: 6, fontSize: "var(--fs-12)" }}>{e.period === "latest" ? "" : e.period}</span></span></div>
                 );
               })}
               {gold && keys.length > 2 && <div className="more-gold" role="button" tabIndex={0} onClick={() => upgrade("gold", "Detailed ratio analysis is a Gold feature.")} onKeyDown={(e) => e.key === "Enter" && upgrade("gold", "Detailed ratio analysis is a Gold feature.")}><Icon name="crown" /><span><b>+{keys.length - 2} more ratios</b> in detailed ratio analysis · Gold</span></div>}
