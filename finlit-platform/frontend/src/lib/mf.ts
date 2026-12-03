@@ -20,10 +20,14 @@ export type Facts = { dataDate: string | null; updatedAt: string | null; source:
 export type Checklist = { pass: number; of: number; bits: number; mask: number; peer: string };
 /** Category medians a peer group's checklist used ("small-cap|Direct"): returns, expense ratio and month-end fall, with how many schemes had each. */
 export type PeerStats = { r5y: number | null; n5: number; r3y: number | null; n3: number; ter: number | null; nTer: number; fall: number | null; nFall: number; n: number };
+/** Task #497: a fund's AUM alert (finlit/mfaum.py): its AUM moved far more than its own history and similar funds explain. Only flagged rows carry it. */
+export type AumWatch = { dir: "up" | "down"; sinceLabel: string; months: number; changeCrore: number; changePct: number; peerPct: number | null; group: string;
+  band: number; status: "still moving" | "moved, then held"; asOfLabel: string; text: string };
 export type FundRow = {
   code: number; name: string; amc: string; category: string; plan: string; option: string; optionClass: "Growth" | "IDCW" | "Other"; nav: number | null; navDate: string | null;
   change: number | null; changeSince?: string | null; active: boolean; r1y: number | null; r3y?: number | null; r5y: number | null; retDate?: string | null;
   noReturns: "stopped" | "idcw" | "unstated" | "no_history" | "short" | null; rank?: number;
+  /** task #497: the red dot of the AUM watch */ aumWatch?: AumWatch;
   // the category table's figures (an older cached answer may not carry them yet: treated as missing)
   sip3y?: number | null; sip5y?: number | null; fall3y?: number | null; aum?: number | null; aumAsOf?: string | null; aumKind?: "q" | "m" | null;
   ter?: number | null; terDate?: string | null; checklist?: Checklist | null;
