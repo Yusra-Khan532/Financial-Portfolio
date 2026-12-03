@@ -18,29 +18,30 @@ const heads = () => files(__dirname).flatMap((f) => [...readFileSync(f, "utf8").
 
 describe("company report order: from the company out to its industry, its sector and the economy (developer file 41)", () => {
   const ids = NAV.map(([id]) => id);
-  it("the one order: the company first, then peers, where it stands and the economy; News and filings and Discussions last", () => {
-    expect(ids).toEqual(["prism", "business", "notes", "price", "quarter", "financials", "trends", "segments", "ratios", "dupont", "earnings", "dividends", "ownership",
-      "peers", "sector", "macro", "news", "community"]);
+  it("the one order (task #502 R3): Summary, Scores, Price, Strengths, Quarter, Peers, the Financials stage, Dividends, Shareholding, Company, Industry, Macro; News and filings and Discussions last", () => {
+    // task #502 R3 (developer file 44): "Summary → Price → Strengths and weaknesses → Quarter → Peers → Financials (collapsed) → Dividends → Shareholding →
+    // Industry → News and Community → FAQ"; Scores under the summary, the analysis sections in the Financials stage, the Company with Industry and Macro
+    expect(ids).toEqual(["summary", "prism", "price", "notes", "quarter", "peers", "financials", "trends", "segments", "ratios", "dupont", "earnings", "dividends", "ownership",
+      "business", "sector", "macro", "news", "community"]);
   });
   it("the page draws its sections in that order (DuPont and Earnings & cash are inside Ratios)", () => {
-    expect(drawn()).toEqual(ids.filter((id) => !["prism", "dupont", "earnings"].includes(id)));
+    expect(drawn()).toEqual(ids.filter((id) => !["summary", "prism", "dupont", "earnings"].includes(id)));   // Summary and Scores are in the header area
     expect(page).not.toContain('foldOf("company-brief")');   // developer file 44: the Company brief is no longer in the report
   });
-  it("the numbers run 01 to 17 with no gap, in that order; Scores has none", () => {
-    expect(sectionNo("prism")).toBeNull();
-    expect(ids.slice(1).map(sectionNo)).toEqual(Array.from({ length: 17 }, (_, i) => String(i + 1).padStart(2, "0")));
-    expect([sectionNo("business"), sectionNo("quarter"), sectionNo("macro"), sectionNo("news"), sectionNo("community")]).toEqual(["01", "04", "15", "16", "17"]);
+  it("the numbers run 01 to 19 with no gap, in that order; Scores is numbered too (task #502 R2)", () => {
+    expect(ids.map(sectionNo)).toEqual(Array.from({ length: 19 }, (_, i) => String(i + 1).padStart(2, "0")));   // task #502 R2: Scores is numbered too
+    expect([sectionNo("summary"), sectionNo("prism"), sectionNo("quarter"), sectionNo("business"), sectionNo("macro"), sectionNo("news"), sectionNo("community")]).toEqual(["01", "02", "05", "15", "17", "18", "19"]);
   });
   it("every heading takes its number from the order (none is typed in a section's file) and every section has its heading", () => {
     const h = heads().filter(([id]) => ids.includes(id));
     for (const [id, no] of h) expect(no, id).not.toMatch(/^\d/);
-    expect(new Set(h.map(([id]) => id))).toEqual(new Set(ids.filter((id) => id !== "prism")));
+    expect(new Set(h.map(([id]) => id))).toEqual(new Set(ids.filter((id) => id !== "prism")));   // Scores is the Prism card, with its number in its own head
     const name = new Map(h);
     // developer file 47: one plain heading per section, so News & filings and Discussions are the heads' own names (they were a name plus a second title)
     expect([name.get("business"), name.get("macro"), name.get("news"), name.get("community"), name.get("sector")]).toEqual(["Company overview", "Economy and sector", "News & filings", "Discussions", "Industry"]);
   });
   it("the separators of the section bar: price · results · ratios · shareholders · industry, sector and economy · filings and discussions", () => {
-    expect([...GROUP_START]).toEqual(["price", "quarter", "ratios", "dividends", "peers", "news"]);
+    expect([...GROUP_START]).toEqual(["prism", "price", "quarter", "peers", "financials", "dividends", "business", "news"]);   // task #502 R3 stages
   });
   it("text that names a section number takes it from the order: Dividends' pointer to News and filings, the earnings checks, the filing scores", () => {
     expect(read("Sections2.tsx")).toContain('<a href="#news">{sectionNo("news")} News and filings</a>');
@@ -77,13 +78,14 @@ describe("earlier rules that still hold", () => {
     expect(NAV.some(([id]) => id === "history")).toBe(false);
     expect(read("Sections3.tsx")).not.toContain("Margins and returns against their own history");
   });
-  it("Where it stands replaces Sector & peers and Leadership, right after Peers", () => {
+  it("Where it stands replaces Sector & peers and Leadership, right after the Company description (task #502 R3)", () => {
     const ids = NAV.map(([id]) => id);
     expect(ids).not.toContain("leadership");
     expect(NAV.find(([id]) => id === "sector")?.[1]).toBe("Industry");   // developer file 47 (was "Where it stands"; the peers are 13's)
     expect(page).not.toContain("<LeadershipSection"); expect(page).not.toContain("<SectorPeersSection");
-    expect(page.indexOf("<WhereStands")).toBeGreaterThan(page.indexOf("<PeersSection"));
-    expect(ids.indexOf("sector")).toBe(ids.indexOf("peers") + 1);
+    // task #502 R3: Industry follows the Company description (the company, its industry, its sector and the economy); Peers moved up to the results
+    expect(page.indexOf("<WhereStands")).toBeGreaterThan(page.indexOf("<BusinessSection"));
+    expect(ids.indexOf("sector")).toBe(ids.indexOf("business") + 1);
   });
   it("Community discussions is the last section, after News and filings", () => {
     for (const tag of ["<BusinessSection", "<PriceSection", "<DividendsSection", "<MacroOutlookSection", "<NewsSection"]) expect(page.indexOf(tag), tag).toBeLessThan(page.indexOf("<CommunitySection symbol"));

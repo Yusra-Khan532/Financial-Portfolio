@@ -40,9 +40,17 @@ import { earningsIntel } from "../lib/earningsIntel";
 import { GROUP_START, NAV, navFor, sectionNo } from "../lib/sectionNav";
 import { usePlanModel } from "../lib/planScore";
 import { SectionsMenu } from "./SectionsMenu";
-import { PhoneFold, foldAnchor, revealFold } from "../components/PhoneFold";
+import { PhoneFold, foldAnchor, revealFold, useIsPhone } from "../components/PhoneFold";
+import { ReportSummary } from "./ReportSummary";
+import { SectionHead } from "./Sections";
+import { activeSection } from "../lib/scrollSpy";
+import "../styles/task502top.css";
 import { PreparingReport, type PreparingMode } from "./PreparingReport";
 import { coTitle, shortLabel } from "../lib/companyLabel";
+
+/** Task #502 R2: where a click lands a section's top (the site header, the sticky section bar and a gap): `jump` below scrolls the heading here, and the
+ *  bar marks a section once its top passes the reading line a little below it (lib/scrollSpy), never only once the top reaches the bar. */
+export const LAND = 176;
 
 
 /** The dot on the Earnings & cash tab: it needs the section's own models, so it is a small component of its own (drawn only once the report is there). */
@@ -111,16 +119,25 @@ export function StockPage() {
   }, [s]);
   const slide = (d: number) => links.current?.scrollBy({ left: d * links.current.clientWidth * 0.6, behavior: "smooth" });
 
+  const [finOpen, setFinOpen] = useState(false);   // task #502 R3: "Financials (collapsed)" on a desktop
+  const phone = useIsPhone();
   const [openAll, setOpenAll] = useState(false);
   const opened = useRef(false);
   const [shown, setShown] = useState(0);
   useEffect(() => {
     if (!s) return;
-    // task #216 (README 1.8): the chosen chip is the last section whose heading top is above 230 px; a target inside a hidden tab counts by its section's
-    // heading. Read on scroll in one animation frame; nothing here scrolls the page (no scrollIntoView), so the page never jumps back while the reader scrolls.
+    // task #502 R2 (developer file 44: "The highlighted tab lags as you scroll (on DuPont it shows Ratios, on Peers it shows Shareholding), and so does All
+    // sections"): the chosen chip was the last section whose heading top had passed 230 px, so a section filling the screen below that line stayed unmarked
+    // and the previous one was shown. Now it is the last section whose top has passed the reading line of lib/scrollSpy, a little below where a click
+    // lands a heading (LAND). A target inside a hidden tab counts by its section's heading. Read on scroll in one animation frame; nothing here scrolls the
+    // page (no scrollIntoView), so the page never jumps back while the reader scrolls.
     const headOf = (id: string) => { let t = document.getElementById(id); if (t?.closest(".pfold:not(.is-open)")) return foldAnchor(t);   /* a closed phone section: its row */ if (t && (t.closest("[hidden]") || !t.getClientRects().length)) { const sec = t.closest("section.block"); t = (sec?.querySelector<HTMLElement>(".sh") ?? sec as HTMLElement | null); } return t; };
     let tick = 0;
-    const upd = () => { tick = 0; let cur: string | null = null, curH: Element | null = null; for (const [id] of navItems) { const h = headOf(id); if (h && h.getBoundingClientRect().top < 230 && h !== curH) { cur = id; curH = h; } } setActive(cur ?? navItems[0]?.[0] ?? null); };
+    const upd = () => {
+      tick = 0; const tops: { id: string; top: number }[] = [], seen = new Set<Element>();
+      for (const [id] of navItems) { const h = headOf(id); if (h && !seen.has(h)) { seen.add(h); tops.push({ id, top: h.getBoundingClientRect().top }); } }   // two ids on one heading: the first keeps it
+      setActive(activeSection(tops, LAND, innerHeight) ?? navItems[0]?.[0] ?? null);
+    };
     // The bar sticks once the identity row has gone 130 px above the top (also read here: the observer below does not fire on phones), and 200 px more folds it.
     const fold = () => { const h = document.querySelector(".idr"); const bt = h ? h.getBoundingClientRect().bottom : Infinity; setFolded(bt < -70); if (bt < 130) setStuck(true); else if (bt > 200) setStuck(false); };
     const onScroll = () => { fold(); if (!tick) tick = requestAnimationFrame(upd); };
@@ -143,7 +160,7 @@ export function StockPage() {
   }, [active]);
 
   // The Prism section hides itself when there is nothing to show; its links then open the Prism page instead.
-  const jump = (id: string, tries = 0) => { const t = document.getElementById(id); if (t && tries === 0) revealFold(t);   /* a phone: open the closed section first (PhoneFold) */ if (t && t.closest("[hidden]") && tries < 4) { requestAnimationFrame(() => requestAnimationFrame(() => jump(id, tries + 1))); return; }   /* a target inside a tab group's hidden panel (17's "Announcements"): the group opens that panel on the click; scroll once it is drawn */ if (!t && id !== "prism" && !opened.current) { opened.current = true; setOpenAll(true); setTimeout(() => jump(id), 80); setTimeout(() => jump(id), 600); return; } if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 176, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); else if (id === "prism") nav(`/prism/${encodeURIComponent(symbol)}`); };
+  const jump = (id: string, tries = 0) => { if (id === "financials" && !finOpen) setFinOpen(true);   /* task #502 R3: a link to the statements opens them */ const t = document.getElementById(id); if (t && tries === 0) revealFold(t);   /* a phone: open the closed section first (PhoneFold) */ if (t && t.closest("[hidden]") && tries < 4) { requestAnimationFrame(() => requestAnimationFrame(() => jump(id, tries + 1))); return; }   /* a target inside a tab group's hidden panel (17's "Announcements"): the group opens that panel on the click; scroll once it is drawn */ if (!t && id !== "prism" && !opened.current) { opened.current = true; setOpenAll(true); setTimeout(() => jump(id), 80); setTimeout(() => jump(id), 600); return; } if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - LAND, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); else if (id === "prism") nav(`/prism/${encodeURIComponent(symbol)}`); };
   const q = useMemo(() => s?.quote, [s]);
 
   const err = (sum.error ?? sum.failureReason) as ApiError | null;   // while it retries, the last answer is the failure reason (it carries the progress)
@@ -169,7 +186,7 @@ export function StockPage() {
   return (
     <OpenAccess.Provider value={showcase.includes(symbol)}>
     <>
-      <Hero s={s} ratios={ratios} jump={jump} />
+      <Hero s={s} ratios={ratios} jump={jump} summary={<ErrorBoundary section="Summary"><ReportSummary s={s} fin={fin} peers={peers} found={found} jump={jump} /></ErrorBoundary>} />
       <CommunityStrip symbol={symbol} name={s.profile.name} jump={jump} />
       <div className={"secnav" + (stuck ? " stuck" : "")} id="secnav">
         <MiniBar s={s} on={stuck && !folded} />
@@ -188,23 +205,28 @@ export function StockPage() {
       </div>
       <div className="wrap">
         <div ref={idrow} />
-        {/* What the company does comes first: someone who has never heard of it starts here, then the score, then the numbers. */}
-        {/* developer file 41 (founder, 25 Nov 2026): a funnel, from the company out to its industry, its sector and the economy, in the order of lib/sectionNav NAV;
-           News and filings and the Discussions stay last. Chart lab (old 08) is merged into Price, Financials and Dividends; Gold insights (old 15) is gone. */}
-        <PhoneFold page="stock" {...foldOf("business")}><ErrorBoundary section="This section"><BusinessSection s={s} /></ErrorBoundary></PhoneFold>
+        {/* task #502 R3 (developer file 44) replaces developer file 41's funnel order: the five-line summary and the score come first (above), then the price,
+           the strengths and weaknesses, the results and the peers, the financials, and the company with its industry and the economy; News and filings and
+           the Discussions stay last. Chart lab (old 08) is merged into Price, Financials and Dividends; Gold insights (old 15) is gone. */}
         {/* developer file 44 (founder, 27 Nov 2026: "remove company brief"): the Company brief section is no longer drawn here (stock/CompanyBrief.tsx, its
            server answer and its overnight writing job are unchanged; Discover's company table still shows a published brief). */}
-        <PhoneFold page="stock" {...foldOf("notes")}><ErrorBoundary section="This section"><KeyFindings s={s} f={fin} lender={!!s.dataQuality.isBank} /></ErrorBoundary></PhoneFold>
+        {/* task #502 R3: the order of lib/sectionNav NAV (Summary and Scores are in the header area above) */}
         <PhoneFold page="stock" {...foldOf("price")}><ErrorBoundary section="This section"><PriceSection s={s} symbol={symbol} ratios={ratios} /></ErrorBoundary></PhoneFold>
+        <PhoneFold page="stock" {...foldOf("notes")}><ErrorBoundary section="This section"><KeyFindings s={s} f={fin} lender={!!s.dataQuality.isBank} /></ErrorBoundary></PhoneFold>
         <PhoneFold page="stock" {...foldOf("quarter")}><PlFlagsLayer f={fin} lender={!!s.dataQuality.isBank} /><Defer all={openAll} height={usualHeight("quarter")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><QuarterSection f={fin} /></ErrorBoundary></Defer></PhoneFold>
-        <PhoneFold page="stock" {...foldOf("financials")}><Defer all={openAll} height={usualHeight("financials")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><FinancialsSection f={fin} /></ErrorBoundary></Defer></PhoneFold>
+        <PhoneFold page="stock" {...foldOf("peers")}><Defer all={openAll} height={usualHeight("peers")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><PeersSection p={peers} self={symbol} s={s} /></ErrorBoundary></Defer></PhoneFold>
+        {/* task #502 R3: "Financials (collapsed)": on a desktop the statements start closed under their heading; a phone folds every section already */}
+        <PhoneFold page="stock" {...foldOf("financials")}>{finOpen || phone
+          ? <Defer all={openAll} height={usualHeight("financials")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><FinancialsSection f={fin} /></ErrorBoundary></Defer>
+          : <section className="block fin502"><SectionHead id="financials" no="Financials" icon="bars" tier="basic" sub="Profit and loss, balance sheet and cash flow, quarterly and yearly, in tables and charts."
+              aside={<button type="button" className="btn fin502-open" aria-expanded="false" onClick={() => setFinOpen(true)}>Show the statements</button>} /></section>}</PhoneFold>
         <PhoneFold page="stock" {...foldOf("trends")}><Defer all={openAll} height={usualHeight("trends")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><TrendsSection f={fin} e={events} r={ratios} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("segments")}><Defer all={openAll} height={usualHeight("segments")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><SegmentsSection seg={seg} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("ratios")}><Defer all={openAll} height={usualHeight("ratios")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><RatiosSection r={ratios} lender={!!s.dataQuality.isBank} sector={s.profile.sector} industry={s.profile.industry} labels={[s.profile.sector, s.profile.industry, s.profile.subIndustry]} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("dividends")}><Defer all={openAll} height={usualHeight("dividends")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><DividendsSection e={events} price={q?.price} r={ratios} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("ownership")}><Defer all={openAll} height={usualHeight("ownership")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><OwnershipSection o={own} ins={ownIns.data} insWhy={ownInsWhy} symbol={symbol} /></ErrorBoundary></Defer></PhoneFold>
-        {/* its industry, its sector and the economy */}
-        <PhoneFold page="stock" {...foldOf("peers")}><Defer all={openAll} height={usualHeight("peers")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><PeersSection p={peers} self={symbol} s={s} /></ErrorBoundary></Defer></PhoneFold>
+        {/* the company, its industry, its sector and the economy */}
+        <PhoneFold page="stock" {...foldOf("business")}><ErrorBoundary section="This section"><BusinessSection s={s} /></ErrorBoundary></PhoneFold>
         <PhoneFold page="stock" {...foldOf("sector")}><Defer all={openAll} height={usualHeight("sector")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="Industry"><WhereStands symbol={symbol} name={s.profile.name} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("macro")}><Defer all={openAll} height={usualHeight("macro")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="Economy and sector"><MacroOutlookSection symbol={symbol} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("news")}><Defer all={openAll} height={usualHeight("news")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><NewsSection e={events} name={s.profile.name} symbol={symbol} /></ErrorBoundary></Defer></PhoneFold>
