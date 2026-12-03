@@ -13,6 +13,11 @@ Upgrade (owner, 18 Nov 2026: "proper bucketing as in the PDF", "sentiment kind o
 - Tone: positive and negative finance words of the presentation (a small list in the spirit of the Loughran-McDonald finance word lists), as a
   score from -1 to 1 and a plain label. It describes the company's own wording, nothing more.
 
+Task #495 (1 Dec 2026: "use these keywords as well in discover feature of our website"; the Extended directory, 613 keywords in 50 buckets): Part 1
+(35 investor-presentation buckets, 413 keywords) is merged into directory.json by scripts/build_discovery_sources.py, every earlier term kept
+(422 concepts). Each concept is now matched by its keyword, its short form AND its related terms, as the directory says ("Search both the primary
+phrase and its related terms"); a related term that is an ordinary word in any deck (TOO_BROAD) stays in the directory but is not matched alone.
+
 The directory's own caution stays with every result: a keyword mention by itself is not proof of material business exposure."""
 
 from __future__ import annotations
@@ -78,10 +83,43 @@ NUM_RE = re.compile(r"\d")
 MIN_DISTINCT, MIN_TOTAL = 2, 5        # the notes: "Require breadth, or a lot of repetition, to avoid one-word noise"
 MAX_PAGES = 80                        # the notes read the first 80 pages
 SIGNAL_BUCKETS = {"Corporate Catalysts & Growth Signals"}
-RULES_VERSION = 2                     # bump when the scoring changes: every stored presentation is read again with the new rules (job, bounded per night)
+RULES_VERSION = 3                     # 3: task #495, the Extended directory (35 buckets, related terms matched). Bump when the scoring changes: every stored presentation is read again with the new rules (job, bounded per night)
 DIRECTORY = json.loads((Path(__file__).with_name("directory.json")).read_text(encoding="utf-8"))["buckets"]
 # Related terms of the PDF that are ordinary words in any deck (a power plant's "MW", a test's "trials"): kept in the directory, not matched alone.
-TOO_BROAD = {"mw", "trials", "certification", "navigation", "nodes", "payload", "propulsion", "transformers", "hvac"}
+TOO_BROAD = {"mw", "trials", "certification", "navigation", "nodes", "payload", "propulsion", "transformers", "hvac",
+             # task #495: one-word related terms of the Extended directory that any deck uses for its own business (a pump maker's "pumps" is
+             # a keyword; a cement company's "pumps" is not a theme), and short forms that are everyday words in Indian decks (PO, AMC, SOP).
+             # Never a term the directory already matched before (tests: capex, JV, LoI, M&A stay matched)
+             "acquisition", "adapters", "aftermarket", "analytics", "animation", "antennas", "backlog", "belts", "binders", "booster", "capacitors",
+             "cartridges", "checkout", "churn", "clinics", "coaches", "coffee", "collaboration", "columns", "commissioning", "commodities",
+             "conductors", "connectors", "consolidation", "consumables", "conveyors", "dairy", "developers", "diagnostics", "disposables",
+             "eggs", "elevators", "enclosures", "encryption", "exit", "fabrication", "filters", "filtration", "franchise", "gears", "hospitals", "hybrids",
+             "implants", "insulators", "intermediates", "laptops", "livestock", "merger", "modernisation", "monetisation", "notebooks", "occupancy",
+             "partnership", "pepper", "ports", "poultry", "pumps", "reactors", "refrigerators", "relays", "replication", "restructuring", "revamp",              "routers", "scorecard", "sensors", "servers", "shafts", "shells", "simulators", "skids", "speakers", "spectrum", "spices", "streaming",
+             "subsidies", "switches", "tablets", "takeover", "tankers", "tea", "televisions", "valves", "verification", "warehousing", "desktops",
+             "helmets", "interconnects", "localisation", "commercialisation", "upskilling", "self-reliance", "stabilisation", "reorganisation", "co-development",
+             "tie-up", "scale-up", "ramp-up", "sub-assemblies", "mechanicals", "instrumentation", "workstations", "wearables", "booster",
+             "po", "amc", "cod", "sop", "ro", "par", "cac", "arr", "atp", "dam", "var", "stp", "sis", "edu", "cii", "ips", "pil", "pic", "ota", "sov", "tot",
+             "epp", "bec", "csm", "crm", "erp", "ecm", "isp", "pos", "bot", "sam", "esm", "ats", "ecn", "mes", "pms", "oms", "lsp", "rto", "rtm", "dms",
+             "dsr", "cx", "ml", "mou", "co", "it"}
+
+
+def aliases_of(keyword: str, related: List[str]) -> List[str]:
+    """A keyword's own words and its related terms: "Profit before tax (PBT)" -> "Profit before tax", "PBT"; "Debt-free / net cash position" ->
+    "Debt-free", "net cash position"; then each related term. Duplicates (any case) once. Task #495: the presentations' directory is built with it
+    too (the directory's own rule: "Search both the primary phrase and its related terms")."""
+    out: List[str] = []
+    for m in re.finditer(r"\(([^)]+)\)", keyword):
+        if len(m.group(1).split()) <= 3:
+            out.append(m.group(1).strip())
+    main = re.sub(r"\s*\([^)]*\)", "", keyword).strip()
+    out = [p.strip() for p in main.split(" / ") if p.strip()] + out + list(related)
+    seen, uniq = set(), []
+    for a in out:
+        if a.lower() not in seen:
+            seen.add(a.lower())
+            uniq.append(a)
+    return uniq
 
 
 def _pattern(term: str) -> str:
@@ -131,6 +169,55 @@ def compile_buckets(directory: Optional[Dict[str, List[dict]]] = None, broad: Op
 
 
 BUCKET_PATTERNS = compile_buckets()
+
+# Task #495: with every related term matched (6,500 terms), one alternation per bucket scanned at every position of an 80-page presentation took
+# 20 s instead of half a second. A term can only match where its first run of letters (or of digits, when it has no letters) stands in the text as
+# a run of its own, so each document first collects its runs (with a plural ending also taken off) and scans only the terms whose run is there:
+# the same matches, in the same order of preference, a small part of the work.
+_RUN = re.compile(r"[a-z]+|[0-9]+")
+
+
+def _key(term: str) -> str:
+    low = term.lower()
+    letters = re.search(r"[a-z]+", low)
+    return letters.group(0) if letters else (re.search(r"[0-9]+", low) or re.match(r".*", low)).group(0)
+
+
+def _alts(directory: Dict[str, List[dict]], broad: set) -> Dict[str, List[Tuple[str, str, str]]]:
+    """bucket -> [(pattern, concept, key)], longest pattern first: compile_buckets()'s alternatives with the run each needs."""
+    out: Dict[str, List[Tuple[str, str, str]]] = {}
+    for bucket, concepts in directory.items():
+        alts: List[Tuple[str, str, str]] = []
+        for c in concepts:
+            for a in c["aliases"]:
+                if a.lower() in broad:
+                    continue
+                pat = r"(?-i:" + _pattern(a) + ")" if a.isupper() and len(a) <= 5 else _pattern(a)
+                alts.append((pat, c["name"], _key(a)))
+        alts.sort(key=lambda x: -len(x[0]))
+        out[bucket] = alts
+    return out
+
+
+ALTS = _alts(DIRECTORY, TOO_BROAD)
+
+
+def runs_of(text: str) -> set:
+    """The text's runs of letters and of digits, lower case, each also without a plural ending ("evs" -> "ev", "batteries" stays, "boxes" -> "box")."""
+    rs = set(_RUN.findall(text.lower()))
+    rs |= {r[:-1] for r in rs if r.endswith("s")} | {r[:-2] for r in rs if r.endswith("es")}
+    return rs
+
+
+def doc_buckets(text: str, alts: Optional[Dict[str, List[Tuple[str, str, str]]]] = None) -> Dict[str, Tuple[Pattern[str], List[str]]]:
+    """compile_buckets() for one document: each bucket's alternation holds only the terms whose run is in the text (none: the bucket is left out)."""
+    rs = runs_of(text)
+    out: Dict[str, Tuple[Pattern[str], List[str]]] = {}
+    for bucket, items in (ALTS if alts is None else alts).items():
+        here = [(p, n) for p, n, k in items if k in rs]
+        if here:
+            out[bucket] = (re.compile("|".join(f"({p})" for p, _ in here), re.IGNORECASE), [n for _, n in here])
+    return out
 VERIFY = {(b, c["name"]): c["verify"] for b, cs in DIRECTORY.items() for c in cs}
 
 
@@ -140,7 +227,7 @@ def analyse(text: str, pats: Dict[Tuple[str, str], Pattern[str]] = PATTERNS, min
     score = 2 x distinct concepts + 0.5 x mentions (up to 20), as the notes. `buckets` (task #267): another directory's compile_buckets()."""
     hits: Dict[str, Dict[str, int]] = defaultdict(dict)
     if pats is PATTERNS or buckets is not None:
-        for bucket, (rx, names) in (BUCKET_PATTERNS if buckets is None else buckets).items():
+        for bucket, (rx, names) in (doc_buckets(text) if buckets is None else buckets).items():
             for m in rx.finditer(text):
                 term = names[m.lastindex - 1] if m.lastindex else None
                 if term:
@@ -285,7 +372,10 @@ def classify(text: str) -> dict:
 # ICICI Bank ...): their decks name AI for their own operations, which is not an AI business. For a bank, a finance company, a broker or an insurer a
 # technology theme is only a MENTION, unless the sentences that placed it show revenue, orders or a product sold in that theme.
 FIN_INDUSTRIES = frozenset({"Banks", "Finance", "Capital Markets", "Insurance"})
-TECH_THEMES = frozenset({"AI & GenAI", "Cloud & Data Centres", "Cybersecurity & Connectivity", "Semiconductor & Electronics", "Space & Drone Technology"})
+TECH_THEMES = frozenset({"AI & GenAI", "Cloud & Data Centres", "Cybersecurity & Connectivity", "Semiconductor & Electronics", "Space & Drone Technology",
+                         # task #495: the Extended directory's technology themes; a lender's own app, payments or software is not such a business
+                         "Blockchain & Digital Assets", "Digital Platforms & Consumer Internet", "Fintech & Digital Payments", "Immersive Media & XR",
+                         "IoT & Smart Infrastructure", "Quantum & Frontier Computing", "Software, SaaS & IT Services", "Telecom & Network Infrastructure"})
 BUSINESS = re.compile(r"\b(revenues?|income from|order(?:s| book| inflow| backlog)?\b(?! of (?:the|magnitude))|contracts?|licen[cs](?:e|es|ing)|subscriptions?|"
                       r"monetis\w*|monetiz\w*|sold to|sells? to|selling to|(?:products?|platforms?|solutions?|services?) (?:for|to|sold to) "
                       r"(?:clients|customers|enterprises|businesses|banks|insurers|other))\b", re.I)
