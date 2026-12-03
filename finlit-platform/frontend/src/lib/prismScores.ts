@@ -5,7 +5,7 @@ import { QueryClientContext } from "@tanstack/react-query";
 import { useContext } from "react";
 import { apiGet } from "./api";
 import { fmtScore, scoreBand, type TrendTone } from "./prismTechnical";
-import { bandVar, scoreBand as band100 } from "./scoreBands";
+import { bandVar, prismWordBand } from "./scoreBands";
 import { FUND_PART_NAME } from "./prismNames";
 
 export const PRISM_PARTS = ["fundamental", "valuation", "quality", "risk"] as const;
@@ -40,8 +40,8 @@ export function techColor(score: number | null): string {
   const t: TrendTone = scoreBand(score);
   return t === "na" ? "var(--faint)" : t === "strongpos" || t === "pos" ? "var(--gain)" : t === "neutral" ? "var(--warn)" : "var(--loss)";
 }
-/** Colour of a 0-100 score by the shared rule (green 70+, orange 50-69, red below 50, grey when missing). */
-export const finalColor = (v: number | null | undefined) => bandVar(band100(v));
+/** Colour of a Prism score by its word (task #502 D2): Strong / Healthy green (65+), Average orange (50-64), Weak / Poor red (below 50), grey when missing. */
+export const finalColor = (v: number | null | undefined, label?: string | null) => bandVar(prismWordBand(v, label));
 
 /** Fetches the stored scores of the given (visible) symbols, once each, batched, after a pause so scrolling and typing do not storm the server. */
 export function usePrismScores(symbols: readonly string[], enabled: boolean, waitMs = 250): PrismScoreMap {

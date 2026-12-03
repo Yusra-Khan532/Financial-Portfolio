@@ -15,6 +15,18 @@ export const BAND_NAME: Record<ScoreBand, string> = { hi: "green", mid: "orange"
 export const bandVar = (b: ScoreBand) => (b === "na" ? "var(--faint)" : `var(--band-${b})`);
 /** The same colour for TEXT (a word or number on the card), tuned per theme for contrast. */
 export const bandInk = (b: ScoreBand) => (b === "na" ? "var(--faint)" : `var(--band-${b}-ink)`);
+/** Task #502 (dev pack 44, Part C D2): a FinLit Prism score is coloured by its WORD, so a score and its word never disagree (before, "Healthy" 66.7 was
+ *  orange and "Healthy" 71.6 green, because the colour used 70 and the word 65). Strong and Healthy green, Average orange, Weak and Poor red, grey when
+ *  there is no score. The stored label is used when there is one; otherwise the word comes from the score by the model's own edges (PRISM_EDGES). Every
+ *  place that shows a Prism score with its word uses this; other scores keep the shared 70 / 50 rule (scoreBand). */
+export function prismWordBand(v: number | null | undefined, label?: string | null): ScoreBand {
+  const w = prismBandWord(v, label);
+  return w == null || w === "Not rated" ? "na" : w === "Strong" || w === "Healthy" ? "hi" : w === "Average" ? "mid" : "lo";
+}
+/** The colour key of the Prism dots and badges (task #502 D2): by the word. */
+export const PRISM_LEGEND: { band: ScoreBand; rule: string }[] = [
+  { band: "hi", rule: "Strong or Healthy, 65 or more" }, { band: "mid", rule: "Average, 50 to 64" }, { band: "lo", rule: "Weak or Poor, under 50" }, { band: "na", rule: "not enough data" },
+];
 export const LEGEND: { band: ScoreBand; rule: string }[] = [
   { band: "hi", rule: "70 or more" }, { band: "mid", rule: "50 to 69" }, { band: "lo", rule: "under 50" }, { band: "na", rule: "not enough data" },
 ];
@@ -57,7 +69,7 @@ export function badgeView(plan: Plan, admin: boolean, prism: PrismInput): BadgeV
   if (prism.kind === "none") return { kind: "prism-none" };
   if (prism.kind !== "report") return { kind: "none" };
   if (prism.final == null || prism.status === "NOT RATED") return { kind: "prism-none" };
-  return { kind: "prism", score: prism.final, word: prism.word, band: scoreBand(prism.final), provisional: prism.status === "PROVISIONAL" };
+  return { kind: "prism", score: prism.final, word: prism.word, band: prismWordBand(prism.final, prism.word), provisional: prism.status === "PROVISIONAL" };
 }
 
 /** The reading direction of a Prism financial-health part: every one of the four is "higher is better". Risk is the one people misread: a HIGH Risk score means LOW risk. */
@@ -97,7 +109,8 @@ export function goldDots(prism: PrismInput): GoldDot[] | null {
       const v = prism.parts?.[d.key] ?? null;
       if (v == null || !Number.isFinite(v)) return { ...base, value: null, band: "na" as ScoreBand, label: `${d.name}: grey, not available` };
       const word = scoreTone(v);
-      return { ...base, value: v, band: scoreBand(v), label: `${d.name} ${Math.round(v)}: ${BAND_NAME[scoreBand(v)]}, ${word}` };
+      const band = prismWordBand(v);   // task #502 D2: the dot's colour follows its word
+      return { ...base, value: v, band, label: `${d.name} ${Math.round(v)}: ${BAND_NAME[band]}, ${word}` };
     }
     const t = d.key === "shortTerm" ? prism.short : prism.long, v = t?.score ?? null;
     if (v == null || !Number.isFinite(v)) return { ...base, value: null, band: "na" as ScoreBand, label: `${d.name}: grey, not available` };

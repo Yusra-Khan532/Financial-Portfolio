@@ -179,8 +179,11 @@ async def read_stream(resp: httpx.Response) -> Dict[str, Any]:
     return {"text": text, "done": done, "error": error}
 
 
-async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, origin: str, host: str, only: Optional[List[str]] = None) -> None:
-    """One run, question by question, kept as it goes (a run that stops half-way keeps what it answered)."""
+async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, origin: str, host: str, only: Optional[List[str]] = None,
+              engine: str = "claude") -> None:
+    """One run, question by question, kept as it goes (a run that stops half-way keeps what it answered). `engine`: Claude or ChatGPT answers
+    (ask/engine.py); the grade is always by the same Claude model, so both engines are graded alike (a judge may favour its own family's
+    writing a little: read the answers side by side as well)."""
     st, pool = app.state.settings, app.state.store.pool
     client = anthropic.AsyncAnthropic(api_key=st.anthropic_api_key) if st.anthropic_api_key else None
     qs = [q for q in QUESTIONS if not only or q[0] in only]
@@ -192,7 +195,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
             for i, (qid, question, kind_expected, must, avoid) in enumerate(qs):
                 started = time.monotonic()
                 try:
-                    async with http.stream("POST", "/api/ask", json={"question": question, "variant": style, "check": True}) as resp:
+                    async with http.stream("POST", "/api/ask", json={"question": question, "variant": style, "check": True, "engine": engine}) as resp:
                         got = await read_stream(resp) if resp.status_code == 200 else {"text": "", "done": None, "error": f"HTTP {resp.status_code}"}
                 except Exception as e:   # one question that fails is kept as failed; the run goes on
                     got = {"text": "", "done": None, "error": type(e).__name__}
@@ -208,7 +211,8 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                         "INSERT INTO ask_check_answers (run_id, qid, question, kind, answer, score, checks, seconds, tokens_in, tokens_out, error) "
                         "VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11) ON CONFLICT (run_id, qid) DO NOTHING",
                         run_id, qid, question, info.get("kind") or kind_expected, got["text"], score,
-                        json.dumps({"fixed": fixed, "grade": g, "expectedKind": kind_expected, "stop": info.get("stop")}),
+                        json.dumps({"fixed": fixed, "grade": g, "expectedKind": kind_expected, "stop": info.get("stop"), "engine": info.get("engine"),
+                                    "model": info.get("model")}),
                         seconds, usage.get("input"), usage.get("output"), got["error"])
                     await conn.execute("UPDATE ask_check_runs SET done = done + 1 WHERE id = $1", run_id)
                     if await conn.fetchval("SELECT status FROM ask_check_runs WHERE id = $1", run_id) == "stopped":
@@ -229,6 +233,7 @@ class StartIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     style: str = Field(pattern="^(v1|v2)$")
     only: Optional[List[str]] = Field(default=None, max_length=60)
+    engine: str = Field(default="claude", pattern="^(claude|openai)$")
 
 
 def _reply(body: Any, status: int = 200) -> Response:
@@ -238,11 +243,13 @@ def _reply(body: Any, status: int = 200) -> Response:
 @admin.get("")
 async def runs(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
     async with request.app.state.store.pool.acquire() as conn:
-        rows = [dict(r) for r in await conn.fetch("SELECT id, style, started_at, finished_at, started_by, questions, done, score, status, note "
+        rows = [dict(r) for r in await conn.fetch("SELECT id, style, engine, model, started_at, finished_at, started_by, questions, done, score, status, note "
                                                   "FROM ask_check_runs ORDER BY id DESC LIMIT 20")]
     from .variant import answer_v2_on
+    from . import engine as engines
+    st = request.app.state.settings
     return _reply({"runs": rows, "questions": len(QUESTIONS), "styleOn": "v2" if await answer_v2_on(request.app.state.store.pool) else "v1",
-                   "gapSeconds": GAP_SECONDS})
+                   "gapSeconds": GAP_SECONDS, "engines": engines.keys(st)})
 
 
 @admin.get("/{run_id}")
@@ -261,18 +268,22 @@ async def one(request: Request, run_id: int, ctx: Ctx = Depends(admin_ctx)) -> R
 @admin.post("")
 async def start(request: Request, body: StartIn, ctx: Ctx = Depends(admin_ctx)) -> Response:
     app, st = request.app, request.app.state.settings
-    if not st.anthropic_api_key:
-        return _reply({"status": "not_enabled", "detail": "FinLit AI's key is not set on this server."}, 503)
+    from . import engine as engines
+    if not engines.keys(st).get(body.engine):
+        return _reply({"status": "not_enabled", "detail": "ChatGPT's key (OPENAI_API_KEY) is not set on this server." if body.engine == "openai"
+                       else "FinLit AI's key is not set on this server."}, 503)
+    model = engines.model_of(body.engine, st, await engines.setting(app.state.store.pool))
     async with app.state.store.pool.acquire() as conn:
         if await conn.fetchval("SELECT count(*) FROM ask_check_runs WHERE status = 'running' AND started_at > now() - interval '2 hours'"):
             return _reply({"status": "busy", "detail": "A check is already running. Wait for it, or stop it."}, 409)
         n = len([q for q in QUESTIONS if not body.only or q[0] in body.only])
-        run_id = await conn.fetchval("INSERT INTO ask_check_runs (style, started_by, questions) VALUES ($1, $2, $3) RETURNING id", body.style, ctx.email, n)
+        run_id = await conn.fetchval("INSERT INTO ask_check_runs (style, started_by, questions, engine, model) VALUES ($1, $2, $3, $4, $5) RETURNING id",
+                                     body.style, ctx.email, n, body.engine, model)
     from ..auth.service import cookie_name
     name = cookie_name(st)
     cookie = request.cookies.get(name, "")
     spawn(run(app, run_id, body.style, (name, cookie), request.headers.get("x-csrf-token", ""), request.headers.get("origin", ""),
-              request.headers.get("host", "localhost"), body.only))
+              request.headers.get("host", "localhost"), body.only, body.engine))
     return _reply({"id": run_id, "questions": n, "minutes": round(n * GAP_SECONDS / 60, 1)}, 202)
 
 

@@ -344,6 +344,13 @@ async def test_saved_state_and_plan_limits(app):
     for bad in ({"academyDone": ["Futures"]}, {"academyDone": ["a b"]}, {"academyDone": ["x" * 49]}, {"academyDone": [f"l{i}" for i in range(121)]}, {"academyDone": "delta"},
                 {"academyQuiz": ["delta:4"]}, {"academyQuiz": ["delta:10:3"]}, {"academyQuiz": ["delta:1:0"]}, {"academyQuiz": ["Delta:1:3"]}, {"academyLast": "../x"}, {"academyLast": "<b>"}):
         assert (await basic.put("/api/me/prefs", json=bad)).status_code == 422, bad
+    # task #499 (developer file 43, Part G): the menu position is kept with the account (the side menu unless the member chose the top bar)
+    assert (await basic.put("/api/me/prefs", json={"navPosition": "top"})).status_code == 200
+    assert (await basic.get("/api/me/state")).json()["prefs"]["navPosition"] == "top"
+    assert (await basic.put("/api/me/prefs", json={})).status_code == 200
+    assert (await basic.get("/api/me/state")).json()["prefs"]["navPosition"] == "side"
+    for bad in ({"navPosition": "left"}, {"navPosition": "TOP"}, {"navPosition": 1}):
+        assert (await basic.put("/api/me/prefs", json=bad)).status_code == 422, bad
     # one user never sees another's state
     assert (await silver.get("/api/me/state")).json()["prefs"] == {}
     for c in (basic, silver):
