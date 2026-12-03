@@ -5,6 +5,7 @@
 // Task #131: a tick box before each fund to compare up to 4 (the tray of /funds), a Mutual Fund Score column after the fund (Gold, the founder kept the plan;
 // below Gold a lock, never a value), and the Fund column frozen while the table scrolls sideways.
 import { Link } from "react-router";
+import type { ReactNode } from "react";
 import { HScroll } from "../../components/HScroll";
 import "../../styles/task453.css";   // task #453: the NAV column
 import { dateIN, MINUS, nf } from "../../lib/format";
@@ -12,6 +13,7 @@ import { GROWTH_RETURNS_LABEL, PLAN_SCORE_NOTE, aumText, categoryShort, growthFi
 import { figureOf, type ScreenRow, type SQ } from "../../lib/mfScreen";
 import { NUM_BY, unitText } from "../../lib/mfScreenDefs";
 import { PlanChip } from "../Bits";
+import { AumDot } from "../AumWatch";   // task #497: the red dot of the AUM watch
 import { isEtfCategory, ScoreCell } from "../ScoreCell";
 import type { ScoreItem } from "../../lib/mfScore";
 import "../../styles/task451.css";   // task #451: an IDCW row's Growth-option figures with no words under them (a small G, upright like every figure)
@@ -21,6 +23,7 @@ import "../../styles/task489.css";   // task #489: the heading row a step darker
 type Tone = "pos" | "neg" | "";
 type ToneNote = { t: Tone; note: string };
 type Col = { id: string; label: string; sort?: string; field?: string; hint: string; cell: (r: ScreenRow) => string; why?: (r: ScreenRow) => string;
+  /** task #497: drawn right after the figure (the Size column's red dot of the AUM watch) */ after?: (r: ScreenRow) => ReactNode;
   tone?: (r: ScreenRow) => ToneNote };
 /** Volatility against the median of the same category and plan (x_vol_rel): below 0.9x moved less than most peers, above 1.1x more. */
 export function volTone(rel: number | null | undefined): ToneNote {
@@ -63,7 +66,8 @@ export const BASE_COLS: Col[] = [
   { id: "sip3y", label: "SIP 3 yrs (XIRR)", sort: "sip3y", field: "sip3y", hint: SIP_HINT(3), cell: (r) => pct(r.sip3y), why: (r) => noSip(r, 3) },
   { id: "sip5y", label: "SIP 5 yrs (XIRR)", sort: "sip5y", field: "sip5y", hint: SIP_HINT(5), cell: (r) => pct(r.sip5y), why: (r) => noSip(r, 5) },
   { id: "ter", label: "Expense", sort: "ter", field: "ter", hint: "Total expense ratio of this plan, percent a year", cell: (r) => (r.ter == null ? "" : terText(r.ter)), why: () => "This plan is not in AMFI's latest expense-ratio file." },
-  { id: "aum", label: "Size", sort: "aum", field: "aum", hint: "Fund size (AUM), all plans together", cell: (r) => (r.aum == null ? "" : aumText(r.aum)), why: () => "No fund size from AMFI or the fund house's portfolio file." },
+  { id: "aum", label: "Size", sort: "aum", field: "aum", hint: "Fund size (AUM), all plans together", cell: (r) => (r.aum == null ? "" : aumText(r.aum)), why: () => "No fund size from AMFI or the fund house's portfolio file.",
+    after: (r) => (r.aumWatch ? <AumDot w={r.aumWatch} /> : null) },
   { id: "vol3", label: "Volatility 3 yrs", sort: "vol", field: "vol3", hint: "How much returns moved from month to month over 3 years, shown as a yearly figure", cell: (r) => (r.x?.risk.vol3 == null ? "" : nf(r.x.risk.vol3, 1) + "%"), why: () => noRisk, tone: (r) => volTone(r.x?.risk.volRel) },
   { id: "fall", label: "Biggest fall", sort: "fall", field: "fall", hint: "Largest drop between month-end NAVs in the last 36 months", cell: (r) => (r.fall3y == null ? "" : pctText(r.fall3y, 1, false)), why: () => noRisk, tone: (r) => fallTone(r.x?.risk.fallRel) },
   { id: "rank3", label: "Rank 3 yrs", sort: "rank3y", hint: "Rank of the 3-year return among funds of the same category and plan (1 = highest)", cell: (r) => (r.x?.rank["3y"] ? `${r.x.rank["3y"]!.rank} of ${r.x.rank["3y"]!.of}` : ""), why: () => "Needs at least three funds of the same category and plan with a 3-year return.", tone: (r) => rankTone(r.x?.rank["3y"]) },
@@ -146,7 +150,8 @@ export function ResultTable({ rows, q, onSort, loading, score, pick }: { rows: S
               <td className="num mfs-navc"><NavCell r={r} /></td>
               {cols.map((c) => { const t = c.cell(r); const g = !t && RET_IDS.has(c.id) ? <GrowthRet r={r} id={c.id as "r1y" | "r3y" | "r5y"} /> : null;
                 const tn = t && c.tone ? c.tone(r) : null;
-                return <td key={c.id} className="num">{t ? (tn ? <span className={"mfs-t-" + (tn.t || "plain")} title={tn.note || undefined}>{t.replace("-", MINUS)}</span> : t.replace("-", MINUS)) : growthFigure(r, c.id as "r1y") != null ? g : <span className="mf-na" title={c.why?.(r)} aria-label={`No figure. ${c.why?.(r) ?? ""}`}>—</span>}</td>; })}
+                const fig = t ? (tn ? <span className={"mfs-t-" + (tn.t || "plain")} title={tn.note || undefined}>{t.replace("-", MINUS)}</span> : t.replace("-", MINUS)) : null, aft = t && c.after ? c.after(r) : null;
+                return <td key={c.id} className="num">{t ? (aft ? <span className="mf-aw-cell">{fig}{aft}</span> : fig) : growthFigure(r, c.id as "r1y") != null ? g : <span className="mf-na" title={c.why?.(r)} aria-label={`No figure. ${c.why?.(r) ?? ""}`}>—</span>}</td>; })}
             </tr>))}
         </tbody>
       </table>
