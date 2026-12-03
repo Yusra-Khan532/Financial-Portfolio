@@ -123,9 +123,10 @@ export function ScoreBody({ s }: { s: FundScore }) {
       {(s.flags || []).filter((f) => f === "NAV_BREAK" || f === "FROZEN_NAV" || f === "NEAR_IDENTICAL").map((f) => <p key={f} className="mf-note" role="note"><Icon name="info" /><span>{FLAG_TEXT[f]}</span></p>)}
       {/* Task #472 (the team, 28 Nov 2026: "remove the red box from the mutual fund score section no need of it"): the grey Poor / Weak / Average /
           Healthy / Strong strip that sat here is gone; the score's own word (beside the ring) and "What the score means" give the bands. */}
+      {/* Task #483 (the team, 29 Nov 2026: "remove this"): the small uppercase label the team boxed above the two lists is gone; "What lifts it",
+          "What to watch" and "Gaps and notes" stay as they were, each with its own heading. */}
       {rated && r && (
         <div className="mfs-reasons">
-          <h3 className="mf-h4">Why this score</h3>
           <div className="mfs-cols"><Lines title="What lifts it" items={r.strengths} kind="good" /><Lines title="What to watch" items={r.watchouts} kind="watch" /></div>
           {r.strengths.length === 0 && r.watchouts.length === 0 && <p className="faint">No single measure stands out from the typical fund of this group.</p>}
           {(r.gaps.length > 0 || r.notApplicable.length > 0 || r.substitutions.length > 0) && (

@@ -23,6 +23,7 @@ import { VisitorsAdmin } from "../components/admin/VisitorsAdmin";
 import { MailAdmin } from "../components/admin/MailAdmin";
 import { DataSourceAdmin } from "../components/admin/DataSourceAdmin";
 import { AnswerCheck } from "../components/admin/AnswerCheck";
+import { AskEngine } from "../components/admin/AskEngine";
 import { LabAccess } from "../components/admin/LabAccess";
 import { fundJobLine, fundPollMs } from "../lib/fundJobs";
 import { codeText } from "../lib/companyLabel";
@@ -102,7 +103,7 @@ export function Console() {
       {tab === "brief" && <BriefAdmin />}
       {tab === "mail" && <MailAdmin />}
       {tab === "source" && <DataSourceAdmin />}
-      {tab === "ai" && <AnswerCheck />}
+      {tab === "ai" && <><AskEngine /><AnswerCheck /></>}
       {tab === "audit" && <Audit />}
     </div>
   );

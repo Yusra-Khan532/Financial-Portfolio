@@ -397,6 +397,8 @@ class PrefsIn(BaseModel):
     academyDone: List[Annotated[str, StringConstraints(pattern=r"^[a-z0-9][a-z0-9-]{0,47}$")]] = Field(default_factory=list, max_length=120)
     academyQuiz: List[Annotated[str, StringConstraints(pattern=r"^[a-z0-9][a-z0-9-]{0,47}:[0-9]:[1-9]$")]] = Field(default_factory=list, max_length=120)
     academyLast: Optional[Annotated[str, StringConstraints(pattern=r"^(?:[a-z0-9][a-z0-9-]{0,47})?$")]] = None
+    # task #499 (developer file 43, Part G): where the menu sits for this member, the side menu (the default) or the top bar, so it follows them to every device
+    navPosition: Literal["side", "top"] = "side"
 
 
 # ------------------------------------------------------------------ helpers

@@ -7,19 +7,34 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../../lib/api";
 import { useUI } from "../../lib/ui";
 
-export type CheckRun = { id: number; style: "v1" | "v2"; started_at: string; finished_at: string | null; started_by: string | null; questions: number; done: number;
+export type Engine = "claude" | "openai";
+export type CheckRun = { id: number; style: "v1" | "v2"; engine?: Engine; model?: string | null; started_at: string; finished_at: string | null; started_by: string | null; questions: number; done: number;
   score: number | string | null; status: "running" | "done" | "failed" | "stopped"; note: string | null };
 type Fixed = { score: number; notes: string[]; advice: boolean; problems: string[] };
 type Grade = { direct: number; specific: number; clear: number; why: string } | null;
 export type CheckAnswer = { qid: string; question: string; kind: string | null; answer: string | null; score: number | string | null; seconds: number | string | null;
   tokens_in: number | null; tokens_out: number | null; error: string | null; checks: { fixed?: Fixed; grade?: Grade } };
-type Runs = { runs: CheckRun[]; questions: number; styleOn: "v1" | "v2"; gapSeconds: number };
+type Runs = { runs: CheckRun[]; questions: number; styleOn: "v1" | "v2"; gapSeconds: number; engines?: Record<Engine, boolean> };
 type One = { run: CheckRun; answers: CheckAnswer[] };
 
 const num = (v: number | string | null | undefined) => (v == null ? null : Number(v));
 const when = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const msg = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.body.status || "Failed" : "Could not reach the server.");
 const STYLE = { v1: "Today's answers (v1)", v2: "New answer shape (v2)" } as const;
+const ENGINE = { claude: "Claude", openai: "ChatGPT" } as const;
+const engOf = (r: CheckRun): Engine => r.engine ?? "claude";
+const finished = (r: CheckRun) => (r.status === "done" || r.status === "stopped") && r.done > 0;
+
+/** Claude against ChatGPT: the latest finished run of each engine, per answer style (pure: tested on its own). */
+export function engineLines(runs: CheckRun[]): string[] {
+  return (["v1", "v2"] as const).flatMap((s) => {
+    const c = runs.find((r) => r.style === s && engOf(r) === "claude" && finished(r)), o = runs.find((r) => r.style === s && engOf(r) === "openai" && finished(r));
+    if (!c || !o) return [];
+    const sc = num(c.score) ?? 0, so = num(o.score) ?? 0, d = Math.abs(sc - so).toFixed(1);
+    const lead = sc === so ? "level" : `${sc > so ? "Claude" : "ChatGPT"} ahead by ${d}`;
+    return [`${s}: Claude ${sc}${c.model ? ` (${c.model})` : ""} against ChatGPT ${so}${o.model ? ` (${o.model})` : ""}, ${lead}.`];
+  });
+}
 
 /** The latest finished run of each style, and what the comparison says (pure: tested on its own). */
 export function verdict(v1: One | undefined, v2: One | undefined): { line: string; better: boolean } | null {
@@ -43,10 +58,11 @@ export function AnswerCheck() {
     refetchInterval: (q) => (q.state.data?.runs.some((r) => r.status === "running") ? 5000 : false) });
   const runs = list.data?.runs ?? [];
   const running = runs.find((r) => r.status === "running");
-  const last = (s: "v1" | "v2") => runs.find((r) => r.style === s && (r.status === "done" || r.status === "stopped") && r.done > 0);
+  const [eng, setEng] = useState<Engine>("claude");
+  const last = (s: "v1" | "v2") => runs.find((r) => r.style === s && engOf(r) === eng && finished(r));
   const r1 = useRun(last("v1")?.id, false), r2 = useRun(last("v2")?.id, false), rNow = useRun(running?.id, true);
   const start = useMutation({
-    mutationFn: (style: "v1" | "v2") => apiSend<{ id: number; questions: number; minutes: number }>("POST", "/api/admin/ask-check", { style }),
+    mutationFn: (style: "v1" | "v2") => apiSend<{ id: number; questions: number; minutes: number }>("POST", "/api/admin/ask-check", { style, engine: eng }),
     onSuccess: (d) => { qc.invalidateQueries({ queryKey: ["ask-checks"] }); toast(`Started: ${d.questions} questions, about ${Math.ceil(d.minutes)} minutes.`); },
     onError: (e) => toast(msg(e)),
   });
@@ -58,7 +74,7 @@ export function AnswerCheck() {
   });
   const [open, setOpen] = useState<string | null>(null);
   if (list.isError) return <section className="card acct-c"><h2>FinLit AI answer check</h2><p className="muted">{msg(list.error)}</p></section>;
-  const v = verdict(r1.data, r2.data);
+  const v = verdict(r1.data, r2.data), vs = engineLines(runs), have = list.data?.engines;
   const by2 = new Map((r2.data?.answers ?? []).map((a) => [a.qid, a]));
   const rows = (r1.data?.answers ?? r2.data?.answers ?? []).map((a) => ({ qid: a.qid, question: a.question, kind: a.kind, a1: r1.data?.answers.find((x) => x.qid === a.qid), a2: by2.get(a.qid) }));
   return (
@@ -71,12 +87,16 @@ export function AnswerCheck() {
         {list.data && <button className={"btn" + (list.data.styleOn === "v1" && v?.better ? " primary" : "")} disabled={flip.isPending}
           onClick={() => flip.mutate(list.data!.styleOn === "v1")}>{list.data.styleOn === "v1" ? "Switch members to v2" : "Switch members back to v1"}</button>}</p>
       <div className="ack-go">
+        <label className="ack-e">Answered by <select value={eng} onChange={(e) => setEng(e.target.value as Engine)} aria-label="Engine for the check">
+          {(["claude", "openai"] as const).map((e) => <option key={e} value={e}>{ENGINE[e]}{have && !have[e] ? " (key missing)" : ""}</option>)}</select></label>
         <button className="btn" disabled={!!running || start.isPending} onClick={() => start.mutate("v1")}>Check today's answers (v1)</button>
         <button className="btn" disabled={!!running || start.isPending} onClick={() => start.mutate("v2")}>Check the new shape (v2)</button>
-        {running && <span className="ack-run" role="status">Running {running.style}: {rNow.data?.run.done ?? running.done} of {running.questions}
+        {running && <span className="ack-run" role="status">Running {running.style} ({ENGINE[engOf(running)]}): {rNow.data?.run.done ?? running.done} of {running.questions}
           <button className="btn" onClick={() => stop.mutate(running.id)} disabled={stop.isPending}>Stop</button></span>}
       </div>
-      {v && <p className={"ack-v" + (v.better ? " ok" : "")} role="note">{v.line}</p>}
+      {v && <p className={"ack-v" + (v.better ? " ok" : "")} role="note">{ENGINE[eng]}: {v.line}</p>}
+      {vs.length > 0 && <div className="ack-v" role="note"><b>Claude against ChatGPT</b> (latest finished run of each; the grade is always by Claude, so
+        read a few answers side by side too):<ul>{vs.map((l) => <li key={l}>{l}</li>)}</ul></div>}
       {rows.length > 0 && <div className="tw"><table className="acct-t ack-t">
         <thead><tr><th>Question</th><th>Kind</th><th>v1</th><th>v2</th><th>Change</th></tr></thead>
         <tbody>{rows.map((r) => {
@@ -94,7 +114,7 @@ export function AnswerCheck() {
                 <p className="muted">{num(a.seconds)} s · {a.tokens_in ?? "—"} in, {a.tokens_out ?? "—"} out</p></>}
             </div>)}</div></td></tr>];
         })}</tbody></table></div>}
-      {runs.length > 0 && <details className="ack-h"><summary>Earlier runs</summary><ul>{runs.map((r) => <li key={r.id}>{when(r.started_at)} · {r.style} · {r.status} · {r.done} of {r.questions}
+      {runs.length > 0 && <details className="ack-h"><summary>Earlier runs</summary><ul>{runs.map((r) => <li key={r.id}>{when(r.started_at)} · {r.style} · {ENGINE[engOf(r)]}{r.model ? ` (${r.model})` : ""} · {r.status} · {r.done} of {r.questions}
         {num(r.score) != null ? ` · score ${num(r.score)}` : ""}{r.started_by ? ` · ${r.started_by}` : ""}{r.note ? ` · ${r.note}` : ""}</li>)}</ul></details>}
     </section>
   );
