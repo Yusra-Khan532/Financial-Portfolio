@@ -80,10 +80,10 @@ const RET_IDS = new Set(["r1y", "r3y", "r5y"]);
 
 /** Task #281: an IDCW row's empty return shows its same-plan Growth option's figure, labelled as that option's (before payouts), never as its own.
  *  Task #451 (team, 28 Nov 2026: "the 3rd image shows what we have to remove from the content"): the words no longer sit under the figure (they made
- *  IDCW rows about three times as tall as Growth rows); the figure is in italics with a dotted underline, the words are in its hover text and read out
+ *  IDCW rows about three times as tall as Growth rows); the figure is in italics (task #476: no dotted underline), the words are in its hover text and read out
  *  to screen readers, and IDCW_NOTE under the table says what the italics mean. The same as the Mutual funds list (task #430). */
 // review fix: the italic figures carry only a title (no tap or keyboard tip), so the note no longer tells people to hover or tap them
-export const IDCW_NOTE = "On an IDCW (payout) row, a return or score in italics with a dotted underline is the same plan's Growth option's, before payouts.";
+export const IDCW_NOTE = "On an IDCW (payout) row, a return or score in italics is the same plan's Growth option's, before payouts.";
 function GrowthRet({ r, id }: { r: ScreenRow; id: "r1y" | "r3y" | "r5y" }) {
   const g = growthFigure(r, id);
   if (g == null || !r.growthReturns) return null;
