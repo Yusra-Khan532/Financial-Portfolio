@@ -16,4 +16,8 @@ describe("#477 the section bar and the company card of Reverse valuation do not 
   it("the gate's box is a grid with the page's 16 px gap (it had none: block flow, 0 px)", () => {
     expect(css).toMatch(/\.rv \.gate > div:first-child \{ display: grid; gap: 16px; \}/);
   });
+  it("with a company loaded the footnote sits 16 px under the drivers card too (its own margin would make it 28)", () => {
+    expect(css).toMatch(/\.rv \.gate > div:first-child > \.rv-foot \{ margin: 0; \}/);
+    expect(page).toMatch(/<section className="card rv-dr"[\s\S]*<p className="faint rv-foot">/);
+  });
 });

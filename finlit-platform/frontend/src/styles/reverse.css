@@ -57,6 +57,9 @@
 /* Task #477 (team, 29 Nov 2026: "there is a ui issue in reverse valuation", the strip between the section bar and the company card marked): the bar and the
    card sit inside the gate's box, which the page's 16 px grid gap did not reach, so they touched. The gate's box is now a grid with the same gap. */
 .rv .gate > div:first-child { display: grid; gap: 16px; }
+/* With a company loaded the same box also holds the company card, the assumptions and result columns and the drivers card (all 0 px apart before; the
+   company strip on the cards below is task #478's mark), and the footnote, whose own top margin would now add to the gap (28 px): it sits 16 px under too. */
+.rv .gate > div:first-child > .rv-foot { margin: 0; }
 .rv-sn { position: sticky; top: 64px; z-index: 6; padding: 6px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); box-shadow: 0 8px 18px -16px #000; min-width: 0; }
 .rv-sn-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
 .rv-sn-row::-webkit-scrollbar { display: none; }
