@@ -269,7 +269,8 @@ def judge_fund_houses(houses: List[Dict[str, Any]], today: date) -> Dataset:
     from ..fund_files import month_due, month_label
     due = month_due(today)
     due_by = (due + timedelta(days=1)).replace(day=10)
-    behind = [h for h in houses if not h.get("latest") or _d(h["latest"]) < due]
+    # by month, not by day: a house's file is dated its last working day (Franklin and quant: 30 Oct 2026), which is the month due all the same
+    behind = [h for h in houses if not h.get("latest") or (_d(h["latest"]).year, _d(h["latest"]).month) < (due.year, due.month)]
     ds = Dataset("fund_portfolios", "Fund house portfolios", ["portfolios"] if any(not h.get("blocked") for h in behind) else [],
                  expected=f"{month_label(due)} for every fund house (due by {due_by.day} {month_label(due_by)})",
                  actual=f"{len(houses) - len(behind)} of {len(houses)} fund houses")
