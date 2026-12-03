@@ -4,7 +4,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -327,12 +327,40 @@ async def candle_day(store, as_of):
     """The close the chart-pattern scans can be built on: the newest completed session Dhan has, as the technicals job found it (it fetches these candles), never
     later than the screens' own date. 13 Nov 2026: in the evening Dhan's newest session was still 12 Nov, so a scan that demanded the 13 Nov candle found it for
     only 232 of 1275 companies, held every run back and the presets job failed four times in a row; the technicals job was already working to 12 Nov."""
+    days = []
     try:
         from ..prism_technical import current_target
-        return min(await current_target(store.redis), as_of)
+        days.append(await current_target(store.redis))
     except Exception:
         log.warning("the technicals job's session is not readable; the pattern scans use the screens' date", exc_info=True)
-        return as_of
+    # 3 Dec 2026: the scans read the exchange's official closes first (daily_candles, loaded by eod-candles within minutes of NSE's and BSE's end-of-day
+    # files), so the newest day those closes cover for (nearly) every company counts too. On 3 Dec the closes were in at 16:42 IST and the lists were built
+    # on 3 Dec at 17:40, but Dhan's newest session was still 2 Dec, so the 12 chart-pattern screens said 2 Dec beside every other list's 3 Dec.
+    try:
+        closes = await closes_day(store, as_of)
+        if closes is not None:
+            days.append(closes)
+    except Exception:
+        log.warning("the exchange closes' day is not readable; the pattern scans use Dhan's session", exc_info=True)
+    return min(max(days), as_of) if days else as_of
+
+
+CLOSES_SHARE = 0.9      # closes_day: a day counts once this share of the busiest day of the last three weeks has its official close (the scans need 98%)
+
+
+async def closes_day(store, upto: date) -> Optional[date]:
+    """The newest weekday on or before `upto` whose official closes are in daily_candles for at least CLOSES_SHARE of the busiest recent day, or None."""
+    pool = getattr(store, "pool", None)
+    if pool is None:
+        return None
+    async with pool.acquire() as conn:
+        rows = await conn.fetch("SELECT day, count(*) AS n FROM daily_candles WHERE day > $1 AND day <= $2 GROUP BY day", upto - timedelta(days=21), upto)
+    counts = {r["day"]: r["n"] for r in rows}
+    if not counts:
+        return None
+    top = max(counts.values())
+    full = [d for d, n in counts.items() if d.weekday() < 5 and n >= CLOSES_SHARE * top and n >= listday.MIN_COMPANIES]
+    return max(full) if full else None
 
 
 async def refresh_presets(store, settings=None) -> dict:

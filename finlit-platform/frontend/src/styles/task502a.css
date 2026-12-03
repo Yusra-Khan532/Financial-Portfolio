@@ -1,0 +1,60 @@
+/* Task #502 (the team's dev pack 44 of 2 Dec 2026, "updating company report"): C1, C2, C6 and C7 on the company report, /stocks/{symbol}.
+   Every rule is limited to .co-report, which the shell puts on <div class="shell-main"> on that route only (lib/nav.ts isCompanyReport), so
+   nothing else on the site changes, also after a member moves to another page (this sheet stays loaded). Pop-ups that open outside
+   .shell-main (Enlarge table, palette, toasts) are not touched. C3 (score history hover, with its own "FinLit Prism · score history"
+   contrast fix, --ui-c1-ink) and C4/C5 (peers, with the peers amber chip) are built in their own pull requests.
+
+   Colours come from tokens only: the dark surfaces from site-green.css (--s1 #0D1B15 cards, --s2 #14241D inner tiles, --s3 #1C3128,
+   --border-strong #39604F) plus the two task tokens there (--page-fill, --ui-cr-frame), and the light inks from ui-tokens.css (--ui-cr-ink-*).
+   So a member's palette with its own surfaces (graphite, midnight, emerald) keeps its own colours; the #4A7563 edge applies only to the
+   palettes that keep the default surfaces.
+   ":root:root" is the site's way to win against a rule of equal strength, as in the team's file. */
+
+/* The page's own surface steps, read once on .co-report. The hero is a ".band", and .band redefines --s1 / --s2 / --s3 / --border /
+   --border-strong as see-through white for whatever sits inside it (finlit.css), so var(--s1) in the hero is the very colour C1 removes.
+   A custom property inherits its resolved value, so these keep the page's steps everywhere below, in the member's palette. */
+:root[data-theme="dark"] .co-report { --ui-cr-s1: var(--s1); --ui-cr-s2: var(--s2); --ui-cr-s3: var(--s3); --ui-cr-line: var(--border-strong); --ui-cr-inner: var(--border); }
+
+/* ---------- C1 · Dark: one even top area, from the company header down to the section bar ----------
+   Cause: the hero band painted its own near-black gradient (--band-a #14281F to --band-b #0D1B15) that ended at the section bar, and its
+   boxes used see-through white (#ffffff0b) or the Prism card's own palette, unlike the #0D1B15 cards below. */
+:root[data-theme="dark"] .co-report > #hero.band.hero { background: transparent; }   /* the page shows through */
+/* only the boxes in the hero take the card colour; tags, buttons, the Discover strip and the gold chips stay as they are */
+:root:root[data-theme="dark"] .co-report > #hero :is(.kpi, .card) { background: var(--ui-cr-s1); }   /* ratio tiles, score history */
+:root:root[data-theme="dark"] .co-report > #hero .hx.hx-d { background: var(--ui-cr-s1); border-color: var(--frame); }   /* top box: card fill and card edge */
+/* the FinLit Prism card: card colour and card edge, its discs and ticks in the page's own steps */
+:root:root[data-theme="dark"] .co-report .report.dk-card {
+  --dk-a: var(--ui-cr-s1); --dk-b: var(--ui-cr-s1); --dk-border: var(--frame); --dk-sep: var(--ui-cr-s1);
+  --dk-disc-1: var(--ui-cr-s3); --dk-disc-2: var(--ui-cr-s2); --dk-disc-3: var(--ui-cr-s1); --dk-tick-off: var(--ui-cr-line);
+}
+/* every box the same flat fill (the cards had a faint lighter band at the top) */
+:root:root[data-theme="dark"] .co-report :is(.card, .qt, .kpi, .bs, .pay):not(svg *) { background: var(--ui-cr-s1); }
+/* the sticky section bar shows exactly the page behind it: the body's own glow, fixed to the window like the body's */
+:root[data-theme="dark"] .co-report > #secnav.secnav { background: var(--page-fill); }
+
+/* ---------- C2 · Dark: tiles and cards inside a card one shade lighter than the card, never the page colour ----------
+   Cause: the Decoding ROE driver rows and the Macro tiles used var(--bg), the page colour, inside a card; C1's flat fill would also make the
+   DuPont formula cards and the dividend payout cards the same colour as the card they sit in. */
+:root:root[data-theme="dark"] .co-report :is(.dp-drv li, .mo-tile) { background: var(--ui-cr-s2); }
+:root:root[data-theme="dark"] .co-report :is(.dp-deep .card.dp-card, .payouts .pay) { background: var(--ui-cr-s2); }
+
+/* ---------- C7 · Dark: a clear edge on every box that sits on the page ----------
+   Cause: most boxes drew their edge from --frame (#325546, 1.7:1 against the page) and about a dozen kinds of box from the inner-line colour
+   #254135 (1.3:1), so the edges disappeared. Chosen 2 Dec (option C): #4A7563, 2.7:1. Cards inside a card, lines and tiles inside a box and the
+   gold "current / selected" boxes keep their edges; light is unchanged. */
+:root[data-theme="dark"]:is(:not([data-palette]), [data-palette="gold"], [data-palette="champagne"], [data-palette="bronze"]) .co-report { --frame: var(--ui-cr-frame); }
+/* DuPont formula cards and dividend payout cards sit inside a card: they keep today's edge (the site's own --frame formula) */
+:root[data-theme="dark"] .co-report :is(.dp-deep, .payouts) { --frame: color-mix(in srgb, var(--ui-cr-line) 65%, var(--ui-cr-inner)); }
+/* page-level boxes that used the inner-line colour (the peers rows of the new peers table get theirs with that table, C4) */
+:root:root[data-theme="dark"] .co-report :is(.pc54-t, .mtr:not(.on), .ow-card, .sp-sec.ws-box, .sp-sec.ws-head, .mo-panel, .fstrip, .dvk,
+  .fo-panel, .rp-plans) { border-color: var(--frame); }
+
+/* ---------- C6 · Contrast fixes (WCAG AA: 4.5:1 text, 3:1 icons), measured on 2 Dec ----------
+   Cause: these inks were chosen for one theme and kept in the other (white on green in dark; pale gold and bright amber on cream in light). */
+:root[data-theme="dark"] .co-report .dp-qm { color: var(--ui-cr-s1); }                                                /* DuPont ✓ on green: 2.4 -> 7.5 */
+:root:root[data-theme="light"] .co-report .report.dk-card .tier.gold { color: var(--ui-cr-ink-gold); border-color: var(--ui-cr-line-gold); }  /* GOLD pill: 1.8 -> 5.7 */
+:root[data-theme="light"] .co-report .plain.pl-warn > div > b { color: var(--ui-cr-ink-amber); }                  /* "In simple words" (amber): 2.1 -> 5.7 */
+:root[data-theme="light"] .co-report p.mo-bd-k { color: var(--ui-cr-ink-amber); }                                  /* "Macro backdrop" only (the span "Lifting the score" keeps its ink): 3.2 -> 5.7 */
+:root[data-theme="light"] .co-report :is(.pcx-chip.healthy, .pcx-chip.strong) { color: var(--ui-cr-ink-green); }  /* 3.6 -> 5.5 */
+:root[data-theme="light"] .co-report .pcx-chip.mixed { color: var(--ui-cr-ink-ochre); }                            /* 4.1 -> 5.8 */
+:root[data-theme="light"] .co-report .pcx-chip.weak { color: var(--ui-cr-ink-red); }                               /* 3.9 -> 5.6 */
