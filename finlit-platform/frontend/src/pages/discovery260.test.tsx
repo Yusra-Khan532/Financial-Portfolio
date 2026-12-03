@@ -93,7 +93,7 @@ describe("#260: the page and its addresses", () => {
     expect(cards.indexOf("Industrial manufacturing & capex")).toBeGreaterThan(cards.indexOf("Defence & Aerospace"));
     expect(screen.getByRole("heading", { name: "Broad groups" })).toBeTruthy();
     expect(document.body.textContent).toMatch(/“Renewable Power” is shown inside “Renewable Energy & Power”/);
-    expect(document.body.textContent).toMatch(/Corporate developments: no company has it as its main theme yet; 1 mentions it/);
+    expect(document.body.textContent).toMatch(/Corporate developments: no company has it as its main theme yet; 1 company mentions it\./);   // task #505 (D11)
   });
   it("§1 the head: eyebrow, Discover with a New tag, the as-of pill, the two FAQ links, the line of figures", async () => {
     await show();
@@ -190,7 +190,9 @@ describe("#251/#260: your names", () => {
     await show();
     expect(document.querySelector(".dsc-minesum")!.textContent).toBe("1 of your 2 portfolio holdings and 1 of your 1 watchlist names are placed in a theme.");
     const np = document.querySelector(".dsc-np")!;
-    expect(np.querySelector("summary")!.textContent).toMatch(/^Not placed yet \(1\) Not Here/);
+    // task #505 (D1): the line counts the names and no longer writes them into itself; they are in the list that opens under it
+    expect(np.querySelector("summary")!.textContent).toBe("Not placed yet (1)");
+    expect(np.querySelector("li")!.textContent).toMatch(/^Not Here/);
     expect(np.textContent).toMatch(/No theme found in its newest investor presentation, or none read yet\./);
     fireEvent.click(screen.getByRole("tab", { name: /Watchlist/ }));
     expect(document.querySelector(".dsc-mc .t1 b")!.textContent).toBe("Solar X");
@@ -293,7 +295,7 @@ describe("#251/#260: the table", () => {
 describe("#260: the rev 4 filter box, the columns and the company panel", () => {
   it("task #303: the toolbar: search, Theme, Stage, Sector, Industry, Size, More filters, My names; Sector and Industry linked, 'Any industry in Industrials'", async () => {
     await show("/discover/companies");
-    expect((screen.getByRole("searchbox", { name: "Search in this list" }) as HTMLInputElement).placeholder).toBe("Search a company in this list");
+    expect((screen.getByRole("searchbox", { name: "Filter this list by company name or ticker" }) as HTMLInputElement).placeholder).toBe("Filter this list");   // task #505 (D12)
     expect([...screen.getByRole("group", { name: "Filters" }).querySelectorAll(".dbx-ddb .dbx-ddl")].map((b) => b.textContent))
       .toEqual(["Theme", "Stage", "Sector", "Industry", "Size", "More filters", "My names"]);
     expect(within(dd(/^Size/)).getAllByRole("option").map((o) => o.textContent)).toEqual(["Any size5", "Large · above ₹75,000 cr1", "Mid · ₹25,000–75,000 cr1",

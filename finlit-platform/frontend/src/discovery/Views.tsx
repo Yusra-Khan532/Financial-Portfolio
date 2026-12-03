@@ -1,6 +1,8 @@
 // Task #251 (the 19 Nov Discover pack), task #260 (the 20 Nov pack): the views of /discover. Themes (opening) · What changed · Sectors · All companies;
 // each theme, event, macro sector, sector and industry has its own page and path with a breadcrumb, so Back works and a link can be shared (model.ts).
-import { useMemo, useState, type ReactNode } from "react";
+// Task #505 (the team's pack of 3 Dec 2026, dev-46): "Your names" one row, then "Show all" / "Show fewer" (D1); the "i" buttons on the key line under
+// one sentence (D6); the Sectors card key names its colours (D8); "1 company mentions it" (D11). The card rows line up in CSS (D5, discover.css).
+import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { prefs, usePrefs } from "../lib/prefs";
 import { StateChip } from "../components/sectors/Parts";
@@ -27,8 +29,11 @@ function StageBar({ rows, tall }: { rows: DRow[]; tall?: boolean }) {
   rows.forEach((r) => { sg[r.st] = (sg[r.st] || 0) + 1; });
   return <div className={"dsc-bar" + (tall ? " tall" : "")} aria-hidden="true">{STAGES.map((k) => sg[k] ? <i key={k} className={"dsc-s-" + STAGE_CLASS[k]} style={{ flex: sg[k] }} /> : null)}</div>;
 }
+/** Task #505 (D6): the key line under the Themes sentence. The "i" buttons sit here, each with its name, instead of inside the sentence:
+ *  "Stage ⓘ ● Operating … | Median move ⓘ  Long-term uptrend ⓘ". */
 export function StageLegend() {
-  return <div className="dsc-leg">{STAGES.map((k) => <span key={k}><i className={"dsc-s-" + STAGE_CLASS[k]} />{k}</span>)}</div>;
+  return <div className="dsc-leg"><span className="dsc-leg-k">Stage<I k="stage" /></span>{STAGES.map((k) => <span key={k}><i className={"dsc-s-" + STAGE_CLASS[k]} />{k}</span>)}
+    <span className="dsc-leg-sep" aria-hidden="true" /><span className="dsc-leg-k">Median move<I k="median" /></span><span className="dsc-leg-k">Long-term uptrend<I k="uptrend" /></span></div>;
 }
 const Kv = ({ l, v, cls }: { l: ReactNode; v: ReactNode; cls?: string }) => <span>{l} <b className={cls}>{v}</b></span>;
 function Kpi({ l, v, i, small, cls }: { l: string; v: ReactNode; i?: InfoKey; small?: ReactNode; cls?: string }) {
@@ -118,6 +123,8 @@ function FourKpis({ rows }: { rows: DRow[] }) {
 }
 
 // ------------------------------------------------------------------------------------------------ Themes (§4)
+/** Task #505 (D11): "1 company mentions it", "3 companies mention it" (was "1 mentions it"). */
+export const mentionsIt = (n: number) => `${n} ${n === 1 ? "company mentions" : "companies mention"} it`;
 type TSort = "n" | "m3" | "up" | "f";
 function ThemeCard({ t, rows }: { t: BoardTheme; rows: DRow[] }) {
   const c = useDsc(), s = stat(rows), yours = rows.filter((r) => c.onList(r.s)).length, top = highest(rows);
@@ -142,14 +149,14 @@ export function ThemesView() {
   const spec = live.filter((t) => !t.broad), broad = live.filter((t) => t.broad), zero = b.themes.filter((t) => !(byTheme.get(t.name) ?? []).length);
   const merged = b.themes.flatMap((t) => t.merged.map((m) => [m, t.label] as const));
   return <>
-    <div className="dsc-toolbar"><p>{spec.length} themes from the companies’ own investor presentations, then {broad.length} broad groups. Each card shows the stage mix <I k="stage" />, the median move <I k="median" /> and how many are in a long-term uptrend <I k="uptrend" />. Open one for its companies, latest filings and what to check.</p>
+    <div className="dsc-toolbar"><p>{spec.length} themes from the companies’ own investor presentations, then {broad.length} broad groups. Open one for its companies, latest filings and what to check.</p>
       <label>Sort by <select value={sort} onChange={(e) => setSort(e.target.value as TSort)}><option value="n">Most companies</option><option value="m3">3-month median</option>
         <option value="up" disabled={!c.prismOpen}>{c.prismOpen ? "Share in an uptrend" : "Share in an uptrend (Gold)"}</option><option value="f">Most filings, 90 days</option></select></label></div>
     <StageLegend />
     <div className="dsc-grid">{spec.map((t) => <ThemeCard key={t.name} t={t} rows={byTheme.get(t.name)!} />)}</div>
     {broad.length > 0 && <><div className="dsc-secth"><h3>Broad groups</h3><I k="broad" /></div>
       <div className="dsc-grid">{broad.map((t) => <ThemeCard key={t.name} t={t} rows={byTheme.get(t.name)!} />)}</div></>}
-    {(zero.length > 0 || merged.length > 0) && <p className="dsc-foot">{zero.map((t) => `${t.label}: no company has it as its main theme yet; ${t.also} mention${t.also === 1 ? "s" : ""} it. `).join("")}
+    {(zero.length > 0 || merged.length > 0) && <p className="dsc-foot">{zero.map((t) => `${t.label}: no company has it as its main theme yet; ${mentionsIt(t.also)}. `).join("")}
       {merged.map(([m, into]) => `“${m}” is shown inside “${into}”. `).join("")}</p>}
   </>;
 }
@@ -218,8 +225,9 @@ export function EventsView() {
         <div className="dsc-kv"><Kv l="3-month median" v={pct(s.m3)} cls={tone(s.m3)} /><Kv l="In a long-term uptrend" v={c.prismOpen ? `${s.up} of ${s.n}` : <Locked />} /></div>
         <div className="dsc-ex">{yours ? <span className="dsc-yours">{yours} of yours · </span> : null}{ex || "No such filing in this window"}</div></Link>;
     })}</div>
-    {/* task #303 (version 3): the two sections below stay closed until opened; they keep their state while the page redraws */}
-    <details className="dw-acc" data-k="briefs"><summary className="dw-acch"><span className="dw-acct">From company briefs</span><I k="brief" /><span className="dsc-flg teal">From briefs</span>
+    {/* task #303 (version 3): the two sections below stay closed until opened; they keep their state while the page redraws. Task #505 (D9): both are
+        quiet dashed lines in the sans while they are not live; the briefs group no longer says "From briefs" twice (the pill stays on its cards) */}
+    <details className="dw-acc" data-k="briefs"><summary className="dw-acch"><span className="dw-acct">From company briefs</span><I k="brief" />
       <span className="dw-accs">{BRIEF_CARDS.length} groups · no brief published yet</span><i className="dw-accc" aria-hidden="true">▾</i></summary>
     <div className="dw-accb"><div className="dsc-grid">{BRIEF_CARDS.map((x) => <Link key={x.k} className="dsc-cd dashed" to={eventPath(x.k)}><div className="dsc-top"><h3>{x.t}</h3><span className="dsc-flg teal">From briefs</span></div>
       <div className="n">0<small>companies so far</small></div><div className="dsc-ex dsc-wrap">No full company brief with these items is published yet. They appear here, each with its page, as briefs are published.</div></Link>)}</div></div></details>
@@ -271,7 +279,7 @@ function GroupCard({ name, rows, to }: { name: string; rows: DRow[]; to: string 
   return <Link className="dsc-cd" to={to}><h3>{name}</h3>
     <div className="n">{s.n}<small>companies · {nSec ? `${nSec} ${nSec === 1 ? "sector" : "sectors"} · ` : ""}{n} {n === 1 ? "industry" : "industries"}</small></div>
     <div className="dsc-bar mid" aria-hidden="true">{t3.map(([t, k], i) => <i key={t} style={{ flex: k, background: SECTOR_COLORS[i] }} />)}{rest > 0 ? <i style={{ flex: rest, background: "var(--border)" }} /> : null}</div>
-    <div className="dsc-leg">{t3.map(([t, k], i) => <span key={t}><i style={{ background: SECTOR_COLORS[i] }} />{lab(t)} {k}</span>)}</div>
+    <div className="dsc-leg"><span className="dsc-leg-k">Biggest themes</span>{t3.map(([t, k], i) => <span key={t}><i style={{ background: SECTOR_COLORS[i] }} />{lab(t)} {k}</span>)}</div>
     <div className="dsc-kv"><Kv l="3-month median" v={pct(s.m3)} cls={tone(s.m3)} /><Kv l="In a long-term uptrend" v={c.prismOpen ? `${s.up} of ${s.n}` : <Locked />} /></div>
     <div className="dsc-rot"><span>Industries:</span>{(Object.keys(CORNERS) as CornerT[]).filter((k) => cc[k]).map((k) => <span key={k} className={"dsc-rt-" + k}><b aria-hidden="true">{ARROW[k]}</b>{cc[k]} {CORNERS[k].toLowerCase()}</span>)}
       {!Object.keys(cc).length && <span>no Sector Rotation reading</span>}</div></Link>;
@@ -284,11 +292,13 @@ export function SectorsView() {
   const macs = useMemo(() => { const m = new Map<string, DRow[]>(); c.d.rows.forEach((r) => { if (r.mac) m.set(r.mac, [...(m.get(r.mac) ?? []), r]); }); return [...m.entries()].sort((a, x) => x[1].length - a[1].length); }, [c.d.rows]);
   const nSct = c.tree.macroOf.size, nInd = c.industries.length;
   return <>
-    <div className="dsc-toolbar"><p>NSE’s own classification <I k="nse" />: each group with its three biggest themes, how its stocks have moved, and where its industries sit in Sector Rotation <I k="corner" />. Open one for its industries and companies.</p>
+    <div className="dsc-toolbar"><p>NSE’s own classification, with each group’s three biggest themes and where its industries sit in Sector Rotation. Open one for its industries and companies.</p>
       <div className="dsc-seg" role="group" aria-label="Level">
         <button type="button" aria-pressed={lvl === "mac"} onClick={() => setLvl("mac")}>Macro sectors <span className="n">{macs.length}</span></button>
         <button type="button" aria-pressed={lvl === "sct"} onClick={() => setLvl("sct")}>Sectors <span className="n">{nSct}</span></button>
         <button type="button" aria-pressed={lvl === "ind"} onClick={() => setLvl("ind")}>Industries <span className="n">{nInd}</span></button></div></div>
+    {/* task #505 (D6): the "i" buttons of the sentence, on a key line under it */}
+    <div className="dsc-leg"><span className="dsc-leg-k">NSE classification<I k="nse" /></span><span className="dsc-leg-k">Sector Rotation<I k="corner" /></span></div>
     {lvl === "ind" ? <IndustriesTable rows={c.d.rows} /> : <>
       {lvl === "mac" ? <div className="dsc-grid">{macs.map(([m, r]) => <GroupCard key={m} name={m} rows={r} to={macroPath(m)} />)}</div>
         : macs.map(([m, r]) => <section key={m} className="dsc-grp"><h3 className="dsc-grph"><Link to={macroPath(m)}>{m}</Link></h3>
@@ -438,11 +448,25 @@ export function AllView() {
 }
 
 // ------------------------------------------------------------------------------------------------ Your names in Discover (§2)
+/** Task #505 (D1): how many cards one row of "Your names" holds now: the grid's columns (CSS hides the rest, discover.css), three on one column (phones),
+ *  at most four. "Show all" shows when there are more names than that, at every width (it was phones only, and computers listed all 61 cards). */
+function useOneRow(): { ref: (g: HTMLDivElement | null) => void; n: number } {
+  const [n, setN] = useState(3), ro = useRef<ResizeObserver | null>(null);
+  // a callback ref: the grid comes and goes (the data arrives, Portfolio / Watchlist, Hide), and is watched whenever it is there
+  const ref = useCallback((g: HTMLDivElement | null) => {
+    ro.current?.disconnect(); ro.current = null;
+    if (!g || typeof ResizeObserver === "undefined") return;
+    const put = () => { const cols = getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length; setN(cols <= 1 ? 3 : Math.min(cols, 4)); };
+    ro.current = new ResizeObserver(put); ro.current.observe(g); put();
+  }, []);
+  return { ref, n };
+}
 export function YourNames() {
   const c = useDsc();
   const [tab, setTab] = useState<"held" | "watch">("held");
   const [min, setMin] = useState(() => { try { return localStorage.getItem("finlit-dsc-mine-min") === "1"; } catch { return false; } });
   const [all, setAll] = useState(false);
+  const perRow = useOneRow();
   if (!c.signedIn) return <section className="dsc-mine dsc-card" aria-labelledby="dsc-mine-h"><div className="dsc-mineh"><h2 id="dsc-mine-h">Your names in Discover <I k="mine" /></h2></div>
     <p className="dsc-minesum"><Link to="/login?next=%2Fdiscover">Sign in</Link> to see where your portfolio and watchlist names sit in these themes.</p></section>;
   const list = tab === "held" ? c.held : c.watched;
@@ -459,16 +483,16 @@ export function YourNames() {
         <button type="button" className="dsc-btn sm" aria-expanded={!min} onClick={hide}>{min ? "Show ▾" : "Hide ▴"}</button></div></div>
     <p className="dsc-minesum">{pH} of your {c.held.length} portfolio holdings and {pW} of your {c.watched.length} watchlist names are placed in a theme.{tab === "watch" && !min ? " Add any company with ☆ in its details." : ""}</p>
     {!min && <div className="dsc-minebody">
-      {placed.length ? <><div className={"dsc-mg" + (all ? "" : " clip")}>{placed.map((r) => {
+      {placed.length ? <><div className={"dsc-mg" + (all ? "" : " clip")} ref={perRow.ref}>{placed.map((r) => {
         const other = tab === "held" ? (c.isWatched(r.s) ? <span className="dsc-tag wl">Watchlist too</span> : null) : (c.isHeld(r.s) ? <span className="dsc-tag pf">In portfolio</span> : null);
         const t = c.d.board?.themes.find((x) => x.name === r.th);
         return <div key={r.s} className="dsc-mc"><div className="t1"><b title={r.n}>{short(r.n)}</b><small>{/^\d{6}$/.test(r.s) ? "BSE " + r.s : r.s}</small></div>
           <div className="t2"><Link className="dsc-tl" to={themePath(r.th)}>{t?.short ?? r.th}</Link><Stage st={r.st} />{other}</div>
           <div className="t3"><Prism r={r} locked={!c.prismOpen} /><Trend lt={r.lt} locked={!c.prismOpen} /><span className={"num " + tone(r.r3m)}>3M {pct(r.r3m)}</span></div>
           <div className="t4"><Evs r={r} max={3} none="No event filing in 90 days" /><button type="button" className="dsc-mini" onClick={() => open(r)}>Details ▸</button></div></div>;
-      })}</div>{placed.length > 3 && !all && <button type="button" className="dsc-btn dsc-phone" onClick={() => setAll(true)}>Show all {placed.length}</button>}</>
+      })}</div>{placed.length > perRow.n && <button type="button" className="dsc-btn dsc-phone" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${placed.length}`}</button>}</>
         : <p className="dsc-empty">{list.length ? "None of these names is placed in a theme yet." : tab === "held" ? "Your portfolio has no shares yet." : "Your watchlist is empty. Add any company with ☆ in its details."}</p>}
-      {notp.length > 0 && <details className="dsc-np"><summary>Not placed yet ({notp.length}) <span className="dsc-npn">{notp.map((s) => short(c.d.uni.get(s)?.name ?? s)).join(", ")}</span></summary>
+      {notp.length > 0 && <details className="dsc-np"><summary>Not placed yet ({notp.length})</summary>
         <ul>{notp.map((s) => {
           const u = c.d.uni.get(s), pr = u?.prism_final, info = [u?.nse_industry ?? u?.sector, pr != null ? `Prism ${Math.round(pr)} ${u?.prism_label ? u.prism_label.charAt(0) + u.prism_label.slice(1).toLowerCase() : ""}`.trim() : null,
             u?.return_1y != null ? `1 year ${pct(u.return_1y)}` : null].filter(Boolean).join(" · ");
