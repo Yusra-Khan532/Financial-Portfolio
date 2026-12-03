@@ -412,7 +412,7 @@ export function MfPortfolioPage() {
           {d.summary.notes.map((n) => <p key={n} className="sp-note" role="note">{n}</p>)}
           {/* task #389 (developer file 32, Top 2–5): four calm crowned cards (Mutual Fund Score, then the three views), the four Score parts, Since your last visit */}
           <div id="mfp-tabsbox">
-          <MfCards score={{ value: d.summary.score.value, label: d.summary.score.label, why: d.summary.score.why, valued: box.valued, n: all.length }} tiles={tiles} colors={VIEW_COLORS} view={view} onView={(v) => setView(v)}
+          <MfCards score={{ value: d.summary.score.value, label: d.summary.score.label, why: d.summary.score.why, valued: box.valued, n: all.length, left: d.summary.score.leftOut }} tiles={tiles} colors={VIEW_COLORS} view={view} onView={(v) => setView(v)}
             partsOpen={partsOpen} onParts={() => setPartsOpen((o) => !o)} hasParts={all.some((h) => h.score.parts)} />
           <MfParts parts={partsAverage(all)} open={partsOpen} />
           {sp.data && wc.q.data && <MfSince visit={wc.lastVisit ? dayMonth(wc.lastVisit) : null} fresh={wc.newN} onSee={() => openSec("mfp-wc", "funds")} />}

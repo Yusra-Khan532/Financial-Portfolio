@@ -201,6 +201,7 @@ The owner wrote, 28 Nov 2026: "use NSDL as the one source for FII/DII and retire
 | FII/DII flows, ETF prices | the expected session | +3 h / +16 h | flows, etf |
 | Mutual fund NAV | the last business day after 23:30 IST | one business day behind (could be an AMFI holiday) / two | mf |
 | Fund scores | run under 40 h ago | 80 h | score-mf |
+| Fund house portfolios (`fund_portfolios`, task #493) | every fund house has the latest month due (a month is due by the 10th of the next) | from the 10th / 10 days later; each house behind is named | portfolios while a house it reads is behind; none when only houses whose sites refuse the server are (their files are uploaded on Console > Data health > Fund house files) |
 
 Holidays are not guessed: the expected session is `expected_session()` (latest weekday whose session is complete, today from 16:00 IST), lowered to the newest session the technicals job actually found when that is older (a market holiday).
 

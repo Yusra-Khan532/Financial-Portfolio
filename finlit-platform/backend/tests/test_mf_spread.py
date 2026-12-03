@@ -106,3 +106,79 @@ def test_task_183_look_through_grid_adds_up_at_both_levels_and_lists_every_compa
     assert sm["n"] == 1 and abs(sm["w"] - (0.05 + 0.35)) < 1e-12 and sm["stocks"][0]["symbol"] == "SMALLCO"   # one company, held by both funds
     assert "Listed abroad|Unsized" in lt["macro"] and lt["sector"]["Capital Markets|Small"]["n"] == 1 and out["sectorMacro"]["Capital Markets"] == "Financial Services"
     assert out["perFund"]["1"]["macro"] == {"Financial Services": 0.4, "Information Technology": 0.2} and out["perFund"]["2"]["size"] == {"Small": 0.7, "Unsized": 0.3}
+
+
+# ------------------------------------------------------------------------------------------------------------------ task #493 (C3, C4)
+
+def test_task_493_a_fund_with_no_units_is_left_out_of_every_reading_and_named():
+    """C3 (seen live: "basis":"equal" with a followed fund in the list): a fund with no units is left out of the mix, the overlap, "moves like N of M" and
+    the overall word, the funds with units count by value, and the answer says how many were left out and which."""
+    fs = _funds()
+    for f, u in zip(fs, (10, 30, 10, None)):          # Delta Flexi Cap is only followed (no units)
+        f["units"], f["nav"] = u, 1.0
+    out = spread(fs, lambda *_: None)
+    assert out["basis"] == "value" and out["basisWhy"] is None
+    assert out["leftOut"] == {"count": 1, "names": ["Delta Flexi Cap"], "codes": [4]}
+    assert [f["code"] for f in out["_funds"]] == [1, 2, 3] and abs(sum(f["w"] for f in out["_funds"]) - 1) < 1e-12
+    assert 4 not in out["together"]["codes"] and out["readings"]["together"]["of"] == 2             # "moves like N of 2", not of 3
+    assert out["coverage"]["missing"] == [3] and out["coverage"]["funds"] == 3
+    assert abs(out["mix"]["debt"] - 10 / 50) < 1e-9 and out["mix"]["sharesUnknown"] == 0           # by value over the three funds with units
+    assert "_funds" not in public_view(out)
+
+
+def test_task_493_equal_weights_only_when_no_fund_has_units_and_it_says_so():
+    out = spread(_funds(), lambda *_: None)
+    assert out["basis"] == "equal" and out["basisWhy"] == "No fund has units yet, so each fund counts the same."
+    assert out["leftOut"]["count"] == 0 and out["coverage"]["funds"] == 4
+    fs = _funds()                                       # units in two funds, one of them without a NAV: equal over those two, with the reason
+    fs[0].update(units=10, nav=1.0)
+    fs[1].update(units=5, nav=None)
+    out = spread(fs, lambda *_: None)
+    assert out["basis"] == "equal" and out["basisWhy"] == "Beta MNC has no NAV yet, so each fund with units counts the same."
+    assert out["leftOut"]["count"] == 2 and [f["code"] for f in out["_funds"]] == [1, 2]
+
+
+def _hdfc_flexi():
+    """Three plans and options of HDFC Flexi Cap (one family: one portfolio) and one other fund, every one with units."""
+    t = _days(364)
+    v = [100 * (1 + 0.01 * math.sin(i / 3)) for i in range(len(t))]
+    w = [100 * (1 + 0.004 * math.cos(i / 2)) for i in range(len(t))]
+    hold = [{"isin": "INE040A01034", "stockSymbol": "HDFCBANK", "name": "HDFC Bank", "pct": 9.0, "industry": "Banks", "assetClass": "equity"},
+            {"isin": "INE009A01021", "stockSymbol": "INFY", "name": "Infosys", "pct": 6.0, "industry": "IT - Software", "assetClass": "equity"}]
+    fam = "hdfc|Equity Scheme - Flexi Cap Fund|hdfc flexi cap fund"
+    base = {"amc": "HDFC Mutual Fund", "category": "Flexi Cap", "family": fam, "assetSplit": {"equity": 95, "cash": 5}, "series": {"t": t, "v": v}}
+    return [
+        {**base, "code": 101762, "name": "HDFC Flexi Cap Fund - Growth Plan", "plan": "Regular", "option": "Growth", "units": 10.0, "nav": 2000.0, "holdings": [dict(h) for h in hold]},
+        {**base, "code": 118955, "name": "HDFC Flexi Cap Fund - Growth Option - Direct Plan", "plan": "Direct", "option": "Growth", "units": 20.0, "nav": 2200.0, "holdings": [dict(h) for h in hold]},
+        {**base, "code": 118954, "name": "HDFC Flexi Cap Fund - IDCW Option - Direct Plan", "plan": "Direct", "option": "IDCW", "units": 5.0, "nav": 80.0, "holdings": [dict(h) for h in hold]},
+        {"code": 120503, "name": "Axis Small Cap Fund - Direct Plan - Growth", "amc": "Axis Mutual Fund", "category": "Small Cap", "family": "axis|small", "plan": "Direct", "option": "Growth",
+         "units": 100.0, "nav": 100.0, "assetSplit": {"equity": 100}, "series": {"t": t, "v": w},
+         "holdings": [{"isin": "INE040A01034", "stockSymbol": "HDFCBANK", "name": "HDFC Bank", "pct": 2.0, "industry": "Banks", "assetClass": "equity"}]},
+    ]
+
+
+def test_task_493_plans_and_options_of_one_scheme_are_one_row_labelled_with_its_holdings():
+    """C4 (seen live: three "HDFC Flexi Cap" rows and columns in "How your funds move together", reading 1.00 against each other): Regular Growth, Direct
+    Growth and Direct IDCW of HDFC Flexi Cap are one row "HDFC Flexi Cap (3 holdings)", units and value added up, counted once in "moves like N of M"."""
+    out = spread(_hdfc_flexi(), lambda *_: None)
+    rows = out["_funds"]
+    assert [r["label"] for r in rows] == ["HDFC Flexi Cap (3 holdings)", "Axis Small Cap"]
+    hdfc = rows[0]
+    assert hdfc["code"] == 118955 and sorted(hdfc["codes"]) == [101762, 118954, 118955] and hdfc["holdingCount"] == 3   # the largest plan stands for it
+    assert hdfc["units"] == 35.0 and hdfc["value"] == 10 * 2000 + 20 * 2200 + 5 * 80
+    assert abs(hdfc["w"] - 64400 / (64400 + 10000)) < 1e-12
+    assert out["together"]["codes"] == [118955, 120503] and out["readings"]["together"]["of"] == 2    # one scheme counts once
+    assert len(out["together"]["C"]) == 2 and len(out["overlap"]) == 1                                  # no plan set against its own scheme (1.00)
+    assert out["coverage"]["funds"] == 2 and out["holdings"] == 4 and out["readings"]["houses"]["count"] == 1
+    bank = next(s for s in out["topStocks"] if s["symbol"] == "HDFCBANK")
+    assert sorted(bank["funds"]) == [118955, 120503]
+
+
+def test_task_493_folios_of_one_scheme_add_up_and_a_followed_plan_is_named_apart():
+    """The same scheme across folios counts once too; a followed plan of a held scheme is left out by its plan and option ("Direct · IDCW")."""
+    fs = _hdfc_flexi()[:3]
+    fs[0]["holdingCount"] = 2                           # Regular Growth in two folios
+    fs[2]["units"] = None                               # Direct IDCW only followed
+    out = spread(fs, lambda *_: None)
+    assert [r["label"] for r in out["_funds"]] == ["HDFC Flexi Cap (3 holdings)"] and out["_funds"][0]["value"] == 10 * 2000 + 20 * 2200
+    assert out["leftOut"] == {"count": 1, "names": ["HDFC Flexi Cap · Direct · IDCW"], "codes": [118954]}
