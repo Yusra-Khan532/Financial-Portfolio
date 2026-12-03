@@ -291,3 +291,29 @@
   --ui-cr-ink-gold: #7A5B16; --ui-cr-line-gold: #C9A24E; --ui-cr-ink-amber: #8A5A10;
   --ui-cr-ink-green: #0B5A39; --ui-cr-ink-ochre: #6F4100; --ui-cr-ink-red: #8F1F25;
 }
+
+/* Task #499 (developer file 43, 1 Dec 2026: the navigation menus): the pack's new colours (css/finlit-nav-tokens.css, prefixed --ui-nv- so nothing else
+   changes), the plan avatars' and chips' colours (reference/plan-avatar.css) and the badges'. Used only by styles/nav43.css (nv-). */
+:root {
+  --ui-nv-hair: #e9e1cf; --ui-nv-gold-line: #b8892b; --ui-nv-gold-soft: #f6ecd2; --ui-nv-gold-edge: #e3c98a; --ui-nv-ink: #1c1a15; --ui-nv-ink-fg: #f0d58c;
+  --ui-nv-tip-bg: #1c1a15; --ui-nv-tip-fg: #f5f0e4; --ui-nv-new-fg: #17663a; --ui-nv-new-bg: #e3f1e7; --ui-nv-open-bg: #e4dbc6; --ui-nv-scrim: rgba(28, 26, 21, .07);
+  --ui-nv-hi: rgba(255, 255, 255, .8); --ui-nv-gold-text: #7a5b16;
+  --ui-nv-shadow-menu: 0 1px 0 var(--ui-nv-hi) inset, 0 2px 6px rgba(28, 26, 21, .05), 0 22px 50px -12px rgba(28, 26, 21, .28);
+  --ui-nv-shadow-panel: 0 1px 0 var(--ui-nv-hi) inset, 0 10px 30px -18px rgba(28, 26, 21, .35);
+  --ui-nv-ease: cubic-bezier(.2, .8, .2, 1);
+  --ui-nv-dot: #c2412d; --ui-nv-count-bg: #b3261e; --ui-nv-white: #fff; --ui-nv-gold-dot: #c9a24e; --ui-nv-tile-shadow: rgba(28, 26, 21, .35);
+  --ui-nv-green: #2f8a5f; --ui-nv-blue: #2a78d6; --ui-nv-wod-ink: #2f8a5f; --ui-nv-face-ink: #1c1a15; --ui-nv-letter-gold: #f0d58c; --ui-nv-letter-plat: #eef0f3;
+  --ui-nv-badge-gold: #d9b96c; --ui-nv-badge-plat-bg: #1c1a15; --ui-nv-badge-plat-fg: #e9ebee;
+  --ui-nv-ring-split: conic-gradient(#2f8a5f 0 50%, #2a78d6 50% 100%); --ui-nv-badge-split: linear-gradient(135deg, #2f8a5f 50%, #2a78d6 50%);
+  --ui-nv-ring-gold: conic-gradient(from 210deg, #8a6a25, #f0d58c, #b8892b, #f6e3a8, #8a6a25); --ui-nv-ring-plat: conic-gradient(from 210deg, #5f656e, #e9ebee, #8d949d, #f7f8f9, #5f656e);
+  --ui-nv-chip-mf: #1f7a55; --ui-nv-chip-mf-bg: #e3f1e7; --ui-nv-chip-mf-edge: #b9dcc5; --ui-nv-chip-eq: #1f5fae; --ui-nv-chip-eq-bg: #e6eef9; --ui-nv-chip-eq-edge: #b9cdea;
+  --ui-nv-chip-comb: #1c1a15; --ui-nv-chip-comb-bg: #efe8d7; --ui-nv-chip-comb-edge: #bcb093; --ui-nv-chip-gold: #7a5b16; --ui-nv-chip-gold-bg: #fbf3df; --ui-nv-chip-gold-edge: #e3c98a;
+  --ui-nv-chip-plat: #eef0f3; --ui-nv-chip-plat-bg: #1c1a15; --ui-nv-chip-plat-edge: #a9afb7;
+  --ui-nv-up-bg: #e2c272; --ui-nv-up-edge: #8a6a25; --ui-nv-up-fg: #1a1405;
+}
+:root[data-theme="dark"] {
+  --ui-nv-hair: #1f382d; --ui-nv-gold-line: #d9b96c; --ui-nv-gold-soft: rgba(217, 185, 108, .14); --ui-nv-gold-edge: rgba(217, 185, 108, .4); --ui-nv-ink: #d9b96c; --ui-nv-ink-fg: #0d1b15;
+  --ui-nv-tip-bg: #f3eee2; --ui-nv-tip-fg: #0d1b15; --ui-nv-new-fg: #5fd09a; --ui-nv-new-bg: rgba(95, 208, 154, .14); --ui-nv-open-bg: rgba(243, 238, 226, .1); --ui-nv-scrim: rgba(0, 0, 0, .3);
+  --ui-nv-hi: rgba(255, 255, 255, .04); --ui-nv-gold-text: #e8c46a;
+  --ui-nv-wod-ink: #5fd09a; --ui-nv-badge-plat-bg: #e9ebee; --ui-nv-badge-plat-fg: #1c1a15;   /* the ink Platinum badge would sink into the dark page: it turns light */
+}

@@ -1,9 +1,9 @@
 import { AdminViewStrip, AdminViewSwitch } from "./AdminViewSwitch";
 import { ExtensionBanner } from "./ExtensionBanner";
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { initDepth } from "../lib/depth";
 import { ErrorBoundary } from "./ErrorBoundary";
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
+import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { COMPANY } from "../content/site";
 import { useUI } from "../lib/ui";
 import { Icon } from "../lib/icons";
@@ -31,8 +31,11 @@ import { WordOfDayButton, WordOfDayMenuItem, useWodInMenu } from "./WordOfDay";
 import { SheetTools } from "./SheetTools";
 import { HubChips, MobileMenu, MobileTabs, PhoneFootLinks, ToolsButton } from "./mobile/MobileApp";
 import { desktopSiteOn, setDesktopSite } from "../lib/mobileNav";
-import { hasLab } from "../lib/lab";
-import { memberPlanName } from "../lib/planNames";
+import { useNotices } from "../lib/alerts";
+import { TopNav } from "./nav/TopNav";
+import { AccountMenu, UpgradeButton } from "./nav/Account";
+import { NavToast, OPEN_SEARCH, TipLayer, openSearch, useNavPosition, type SearchTab } from "./nav/parts";
+import { searchWords, showsChip, useHeaderFit } from "./nav/headerFit";
 const PREVIEW_NAME = { basic: "Free", silver: "Paid", gold: "Gold" } as const;   // task #410: the demo preview's tiers, in the new plan words
 
 /** One header dropdown, built from lib/nav.ts. Task #471 (the team, 28 Nov 2026: "remove these arrows from the header in home page"): the button is the
@@ -67,29 +70,39 @@ function Header({ onSearch }: { onSearch: () => void }) {
   const { theme, toggleTheme, plan, setPlan } = useUI();
   const gold = useIsGold();
   const sections = useMemo(() => forPlan(SECTIONS, gold), [gold]);   // task #100: pages not offered to Gold (none since task #283)
-  const { user, ready, isAdmin, signOut, features, planKey } = useAuth();
-  const nav = useNavigate();
-  const [acct, setAcct] = useState(false);
+  const { user, ready, isAdmin, planKey } = useAuth();
   const [menu, setMenu] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const loc = useLocation();
   const onStock = loc.pathname.startsWith("/stocks/");
   const onDash = loc.pathname === "/dashboard";
   const onAuth = /^\/(login|forgot-password|reset-password|verify-email)(\/|$)/.test(loc.pathname);   // the sign-in pages carry no assistant
-  useEffect(() => { setMenu(false); setOpen(null); setAcct(false); }, [loc.pathname]);
+  useEffect(() => { setMenu(false); setOpen(null); }, [loc.pathname]);
   useEffect(() => { const o = () => setMenu((m) => !m); addEventListener(OPEN_MENU, o); return () => removeEventListener(OPEN_MENU, o); }, []);
   // Task #310 part D (04-navigation.md, one layer per job): signed in on a page with the left menu, the left menu moves between pages, so the top bar drops
   // its seven menus and keeps the logo, a wider centred search, Ask FinLit AI, theme, notifications and account. Marketing pages and visitors keep the menus.
   const inShell = useInShell(), tool = !!user && inShell;
-  const ai = !onAuth && <button type="button" className={buttonClass("secondary", "md", "ai-top")} onClick={() => dispatchEvent(new Event(OPEN_AI))} aria-label="Ask FinLit AI" aria-haspopup="dialog"><Icon name="spark" /><span>Ask FinLit AI</span></button>;
-  const wod = !onAuth && <WordOfDayButton resetKey={`${user?.id ?? ""}|${tool}|${isAdmin}|${ready}`} />;
+  // Task #499 (developer file 43, Parts C, F and J): signed in on a page with the menu, the header is the pack's: the menu as a top bar when the member moved
+  // it there; the search sized to the room left (headerFit); for Free members an Upgrade button; the Word of the Day as an icon; theme, notifications,
+  // Ask FinLit AI ("Ask AI" in top-bar mode) and the plan avatar with the account menu. Visitors and marketing pages keep their header.
+  const { pos } = useNavPosition();
+  const topMode = tool && pos === "top", free = !!user && planKey === "free";
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const fit = useHeaderFit(wrapRef, tool, topMode ? "top" : "side", free);
+  const { unread } = useNotices();
+  const ai = !onAuth && <button type="button" className={buttonClass("secondary", "md", "ai-top")} onClick={() => dispatchEvent(new Event(OPEN_AI))} aria-label="Ask FinLit AI" aria-haspopup="dialog"><Icon name="spark" /><span>{topMode ? "Ask AI" : "Ask FinLit AI"}</span></button>;
+  const wod = !onAuth && <WordOfDayButton resetKey={`${user?.id ?? ""}|${tool}|${isAdmin}|${ready}`} icon={tool} />;
   const wodInMenu = useWodInMenu();   // task #315: in the band where even the tightened book does not fit, it is the first item of "More"   // task #315: just before Ask FinLit AI, on every page but the sign-in pages
-  const find = <button className="search" onClick={onSearch} aria-label="Search stocks" aria-haspopup="dialog"><Icon name="search" /><span className="t">Search for a company</span></button>;
+  const mode = topMode ? "top" : "side";
+  const find = tool
+    ? <button className="search nv-search" onClick={onSearch} aria-label="Search stocks, mutual funds, ETFs, news and pages" aria-keyshortcuts="Control+K" aria-haspopup="dialog" style={{ "--nv-sw": `${fit.sw}px` } as React.CSSProperties}>
+        <Icon name="search" /><span className="t">{fit.desktop ? searchWords(mode, fit.level, fit.sw) : "Search for a company"}</span>{fit.desktop && showsChip(mode, fit.level, fit.sw) && <kbd className="nv-kbd" aria-hidden="true">Ctrl K</kbd>}</button>
+    : <button className="search" onClick={onSearch} aria-label="Search stocks" aria-haspopup="dialog"><Icon name="search" /><span className="t">Search for a company</span></button>;
   return (
-    <header className={"top" + (tool ? " top--tool" : "")}>
-      <div className="wrap">
+    <header className={"top" + (tool ? " top--tool nv-hd" : "")} data-pos={tool ? mode : undefined} data-fit={tool ? fit.level : undefined}>
+      <div className="wrap" ref={wrapRef}>
         <Link className="logo" to="/" aria-label="FinLit home"><span className="lg-mark" role="img" aria-label="FinLit Ventures" /></Link>
-        {tool ? <><div className="grow" />{find}<div className="grow" />{wod}{ai}</> : <>
+        {tool ? <>{topMode && <TopNav fold={fit.level >= 1} icons={fit.level >= 5} unread={unread} />}<div className="grow" />{find}{!topMode && <div className="grow" />}{free && <UpgradeButton label={topMode ? fit.level < 2 : fit.level === 0} />}{wod}</> : <>
         <nav className="topnav" aria-label="Site">
           {sections.map((m) => <Menu key={m.id} m={m} open={open === m.id} setOpen={setOpen} path={loc.pathname} />)}
           <NavLink to={PRICING.to} className={({ isActive }) => (isActive ? "hl" : "")}>{PRICING.label}</NavLink>
@@ -114,27 +127,8 @@ function Header({ onSearch }: { onSearch: () => void }) {
         {isAdmin && <AdminViewSwitch />}
         {isAdmin && <SystemControl />}
         {user && <NotificationBell />}
-        {user ? (
-          <div className="dd acct-dd">
-            <button className="av-btn" aria-haspopup="true" aria-expanded={acct} aria-label={`Account menu for ${user.email}`} onClick={() => setAcct(!acct)} onBlur={(e) => { if (!e.currentTarget.parentElement?.contains(e.relatedTarget as Node)) setAcct(false); }}>
-              <span className="av sm" aria-hidden="true">{(user.name || user.email)[0].toUpperCase()}</span><span className={"tier " + plan}>{memberPlanName(planKey, plan)}</span>
-            </button>
-            <div className={"ddm right" + (acct ? " open" : "")} role="menu">
-              <div className="acct-who"><b>{user.name || "Signed in"}</b><small>{user.email}</small></div>
-              {/* task #310 part D: on a page with the left menu these pages are in the left menu, so the top bar does not list them a second time */}
-              {!inShell && <>
-              <Link to="/dashboard" role="menuitem"><span className="ddi"><Icon name="table" /></span><span><b>Dashboard</b></span></Link>
-              <Link to="/watchlist" role="menuitem"><span className="ddi"><Icon name="wallet" /></span><span><b>Watchlist</b></span></Link>
-              <Link to="/account" role="menuitem"><span className="ddi"><Icon name="users" /></span><span><b>Account</b></span></Link>
-              <Link to="/account/appearance" role="menuitem"><span className="ddi"><Icon name="spark" /></span><span><b>Appearance</b></span></Link>
-              {hasLab(features) && <Link to="/lab" role="menuitem"><span className="ddi"><Icon name="activity" /></span><span><b>Trading Lab</b></span></Link>}
-              {isAdmin && <Link to="/console" role="menuitem"><span className="ddi"><Icon name="lock" /></span><span><b>Admin console</b></span></Link>}</>}
-              <span className="ddt acct-help">Help and feedback</span>
-              <HelpActions asMenu onPick={() => setAcct(false)} />
-              {!DEMO && <button role="menuitem" onClick={async () => { setAcct(false); await signOut(); nav("/"); }}><span className="ddi"><Icon name="arrow" /></span><span><b>Sign out</b></span></button>}
-            </div>
-          </div>
-        ) : ready || DEMO ? (
+        {tool && ai}
+        {user ? <AccountMenu /> : ready || DEMO ? (
           <><Link className="btn hide-sm signin-ghost" to="/login">Sign in</Link><Link className="btn primary hide-sm signin" to={DEMO ? "/login" : "/login?mode=signup"}>{DEMO ? "Sign in" : "Start free"}</Link></>
         ) : <span className="signin-ph" aria-hidden="true" />}
         {user ? (onDash ? null : <Link className="btn primary mob-only mob-cta" to="/dashboard">Dashboard</Link>) : (ready || DEMO) ? <Link className="btn primary mob-only mob-cta" to="/login">Sign in</Link> : null}
@@ -218,6 +212,7 @@ const OPEN_MENU = "finlit:open-menu";
 export function Layout() {
   useWarmMyCompanies();
   const [search, setSearch] = useState(false);
+  const [searchTab, setSearchTab] = useState<{ tab: SearchTab; n: number }>({ tab: "all", n: 0 });   // task #499: which tab it opens on (Ctrl / and "Find a page": Pages)
   const loc = useLocation();
   const onAuth = /^\/(login|forgot-password|reset-password|verify-email)(\/|$)/.test(loc.pathname);   // the floating assistant would sit on top of the sign-up form
   useEffect(() => { if (!loc.hash) window.scrollTo({ top: 0 }); }, [loc.pathname, loc.hash]);
@@ -231,12 +226,18 @@ export function Layout() {
     document.addEventListener("pointermove", mv, { passive: true });
     return () => document.removeEventListener("pointermove", mv);
   }, []);
-  useEffect(() => { const o = () => setSearch(true); addEventListener("finlit:open-search", o); return () => removeEventListener("finlit:open-search", o); }, []);   // the dashboard's "Find a stock" box
+  // every way in (the header's box, the dashboard's "Find a stock" box, All pages' "Find a page", the shortcuts) is one event, so open menus close too
+  useEffect(() => {
+    const o = (e: Event) => { const tab: SearchTab = (e as CustomEvent<{ tab?: SearchTab }>).detail?.tab === "pages" ? "pages" : "all"; setSearchTab((x) => ({ tab, n: x.n + 1 })); setSearch(true); };
+    addEventListener(OPEN_SEARCH, o); return () => removeEventListener(OPEN_SEARCH, o);
+  }, []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       const typing = /input|textarea|select/i.test((document.activeElement as HTMLElement | null)?.tagName || "");
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearch(true); }
-      else if (e.key === "/" && !typing) { e.preventDefault(); setSearch(true); }
+      // task #499 (developer file 43, Part I): Ctrl K (Cmd K on a Mac) opens search on All, Ctrl / on Pages, wherever the focus is on the page
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch("all"); }
+      else if ((e.ctrlKey || e.metaKey) && (e.key === "/" || e.code === "Slash")) { e.preventDefault(); openSearch("pages"); }
+      else if (e.key === "/" && !typing) { e.preventDefault(); openSearch("all"); }
     };
     addEventListener("keydown", k); return () => removeEventListener("keydown", k);
   }, []);
@@ -247,13 +248,15 @@ export function Layout() {
         <a className="skip" href="#main">Skip to content</a>
         {DEMO && <div className="demo-bar" role="note"><b>Demo preview</b> · saved sample data, no servers. Forms are not sent. The live site loads every stock.</div>}
         {showsTape(loc.pathname) && <Tape />}
-        <Header onSearch={() => setSearch(true)} />
+        <Header onSearch={() => openSearch("all")} />
         {!bare && <ExtensionBanner />}
         <AdminViewStrip />
         <main id="main">{!bare && <HubChips />}{!onAuth && <AccountNotice />}<ErrorBoundary key={loc.pathname}><Outlet /></ErrorBoundary><PageFaqs /></main>
         {!bare && <Footer />}
-        <SearchPalette open={search} onClose={() => setSearch(false)} />
+        <SearchPalette open={search} onClose={() => setSearch(false)} tab={searchTab.tab} req={searchTab.n} />
         <AlertToasts />
+        <NavToast />
+        <TipLayer />
         {!onAuth && <AssistantLauncher />}
         {!bare && <PageFeedbackHost />}
         {!bare && <><MobileTabs /><MobileMenu /><ToolsButton /></>}
