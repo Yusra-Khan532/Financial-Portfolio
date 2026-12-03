@@ -4,14 +4,14 @@ import { Icon } from "../../lib/icons";
 import { MINUS, nf } from "../../lib/format";
 import { asOfText } from "../../lib/scoreBands";
 import { ratingOfScore, trendWord, type Item } from "../../lib/scoreScreen";
-import { scoreBand } from "../../lib/scoreBands";
+import { prismWordBand, scoreBand } from "../../lib/scoreBands";
 import { LABEL_WORD, PRISM_STATUS_WORD, hasPrism, prismCell, prismReason } from "../../lib/scorePrism";
 
 /** The Prism rating: the score with its rating word under it, in the rating's colour (task #258, SPEC §4; the word follows the score: Strong 80+, Healthy 65-79,
  *  Average 50-64, Weak 35-49, Poor below 35); a company without one says why and (Gold) links to its Prism page, which starts the calculation. */
 export const PrismScore = ({ r, gold }: { r: Item; gold: boolean }) => {
   if (hasPrism(r)) {
-    const shown = Math.round(r.prism_final as number), tone = scoreBand(shown), rating = ratingOfScore(shown), word = LABEL_WORD[rating];   // the number, its colour and its word from one value
+    const shown = Math.round(r.prism_final as number), tone = prismWordBand(shown), rating = ratingOfScore(shown), word = LABEL_WORD[rating];   // the number, its colour and its word from one value (task #502 D2: the colour follows the word)
     return (<span className="pzs pzs-w"><span className={"ssp pzs-n " + tone}>{shown}</span><b className={"pzs-bw pzs-bw-" + rating.toLowerCase().replace(" ", "")}>{word}</b>{r.prism_status && r.prism_status !== "RATED" && <small className="pzs-st">{PRISM_STATUS_WORD[r.prism_status] ?? r.prism_status}</small>}</span>);
   }
   const why = prismReason(r, gold), cell = prismCell(r, gold);

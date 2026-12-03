@@ -48,7 +48,8 @@ describe("Overview tab", () => {
   });
   it("has the filter chips and search box, and no download (task #183: no downloads on the portfolio pages)", () => {
     const t = text(table(gold, "prism", "overview"));
-    expect(t).toContain("Green"); expect(t).toContain("Orange"); expect(t).toContain("Not scored"); expect(t).not.toContain("Export CSV");
+    expect(t).toContain("Green"); expect(t).toContain("Not scored"); expect(t).not.toContain("Export CSV");
+    expect(t).not.toContain("Orange");   // task #502 D2: SAMPLEBANK is HEALTHY (64.2), so it is green by its word, no longer orange; no holding here is Average
   });
 });
 

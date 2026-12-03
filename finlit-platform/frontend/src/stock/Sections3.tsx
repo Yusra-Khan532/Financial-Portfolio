@@ -1,5 +1,5 @@
 import { HScroll } from "../components/HScroll";
-import { scoreView, usePlanModel, usePlanPrism } from "../lib/planScore";
+import { usePlanModel } from "../lib/planScore";
 import { useMemo, useState } from "react";
 import { Icon } from "../lib/icons";
 import { Gate, TierChip } from "../components/Gate";
@@ -222,10 +222,9 @@ export function PeersSection({ p, self, s }: { p?: Peers; self: string; s: Summa
   const cls = useClassification(self).data;
   const items = (p?.items || p?.symbols.map((x) => ({ symbol: x, name: null })) || []) as NonNullable<Peers["items"]>;
   const peers = items.filter((i) => i.symbol !== self);
-  // task #283: the score is FinLit Prism, for plans that have it; other plans see no score
+  // task #283: the score is FinLit Prism, for plans that have it; other plans see no score. Task #502 (dev pack 44, D1): the peers' figures and Prism
+  // scores come with the peers answer itself (p.figures, p.prism), so the page no longer loads the screener list or asks /api/prism/scores for them.
   const model = usePlanModel();
-  const pm = usePlanPrism(useMemo(() => [self, ...items.map((i) => i.symbol)], [self, items]), model);
-  const sc = (sym: string) => (model === "prism" ? scoreView(pm[sym]).score : null);
   const mcap = s.profile.marketCapCr, pe = metric(s, "pe")?.value ?? null, roe = metric(s, "roe")?.value ?? null;
   const me = useMemo(() => ({ market_cap: mcap ?? null, pe, roe }), [mcap, pe, roe]);
   if (!p || !peers.length) return null;
@@ -241,7 +240,7 @@ export function PeersSection({ p, self, s }: { p?: Peers; self: string; s: Summa
           2026: "remove the bubble and see how we can improve the boxes beside it, content wise"): the bubble map is gone; the first tab is the ranks on six
           measures and one box a company with the same six figures and how each peer differs (stock/pack/PeerBoxes). */}
       {(() => {
-        const closest = <PeerBoxes self={self} selfName={s.profile.name} short={short1} me={me} peers={peers} score={model === "prism" ? sc : null} />;
+        const closest = <PeerBoxes self={self} selfName={s.profile.name} short={short1} me={me} peers={peers} data={p} showScores={model === "prism"} />;
         if (!lead?.available) return closest;
         const whatIf = (() => { const top = lead.peers.find((p) => p.rank === 1); return top && top.symbol !== self
         ? <div className="sp ws-wi13"><LeaderWhatIf symbol={self} name={s.profile.name.replace(/\s+(industries|limited|ltd\.?|corporation|corp\.?|company)\b.*$/i, "").trim() || s.profile.name} leader={top.symbol} leaderName={top.name ?? top.symbol} leaderCap={top.marketCap} myCap={lead.peers.find((p) => p.symbol === self)?.marketCap ?? null} /></div> : null; })();

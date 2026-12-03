@@ -239,3 +239,5 @@
   --ui-tech-up2-ink: #9fe0b8; --ui-tech-up-ink: #9fe0b8; --ui-tech-dn-ink: #f4a9a2; --ui-tech-dn2-ink: #f4a9a2;
   --ui-watch-ink: #e3b55c;
 }
+/* Task #502 (dev pack 44, C6): the peers table's amber score chip ("sideways", "Average") in light: #8a5a10, 4.8:1 (the shared amber was 2.8:1). */
+:root[data-theme="light"] { --ui-peer-amber-ink: #8a5a10; }
