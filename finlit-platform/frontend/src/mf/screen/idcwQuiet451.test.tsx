@@ -83,7 +83,8 @@ describe("#476 no lines under the figures of the Mutual Fund Screener", () => {
     expect(css).toMatch(/\.mfs-table td \.mfs-pv\.mfs-pv-inh \{ font-style: normal; \}/);
     // the same G as the Mutual funds list: size, weight and colour
     const list = readFileSync(resolve(process.cwd(), "src/styles/mf341.css"), "utf8");
-    const decl = (src: string, sel: string) => new RegExp(sel.replace(/[.]/g, "\\.") + String.raw`\s*\{([^}]*)\}`).exec(src)![1];
+    // the declarations of one rule, found by its selector text (no pattern built from the selector)
+    const decl = (src: string, sel: string) => { const at = src.indexOf(sel + " {"); expect(at, sel).toBeGreaterThanOrEqual(0); return src.slice(at, src.indexOf("}", at)); };
     for (const p of ["font-size: var(--fs-12)", "font-weight: 600", "color: var(--muted)"]) {
       expect(decl(list, ".mf-list .mf-table td .mf-gmark")).toContain(p);
       expect(decl(css, ".mfs-table td .mf-gmark")).toContain(p);
