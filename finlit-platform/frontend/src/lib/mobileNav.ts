@@ -100,7 +100,6 @@ export function toolsForPage(path: string): { to: string; label: string; icon: s
   }
   if (/^\/funds\/[^/]+$/.test(path) && !/^\/funds\/(screener|compare|insights)$/.test(path)) return [
     { to: "/sip-calculator", label: "SIP calculator", icon: "spark" },
-    { to: "/xirr-calculator", label: "XIRR calculator", icon: "percent" },   // task #439
     { to: "/funds/compare", label: "Compare funds", icon: "compare" },
     { to: "/funds/screener", label: "Mutual fund screener", icon: "layers" },
   ];
@@ -108,9 +107,8 @@ export function toolsForPage(path: string): { to: string; label: string; icon: s
     { to: "/etfs/compare", label: "Compare ETFs", icon: "compare" },
     { to: "/etfs/compare-index-funds", label: "ETF against an index fund", icon: "layers" },
   ];
-  // task #439: the two mutual fund calculators point at each other, then the funds
+  // task #439: the mutual fund calculators, then the funds; task #484: the XIRR calculator is offered on no page (off the menus; SIP XIRR is a column)
   if (under(path, "/sip-calculator") || under(path, "/xirr-calculator")) return [
-    { to: "/xirr-calculator", label: "XIRR calculator", icon: "percent" },
     { to: "/sip-calculator", label: "SIP calculator", icon: "spark" },
     { to: "/funds", label: "Mutual funds", icon: "pie" },
     { to: "/mf-portfolio", label: "MF portfolio", icon: "pie" },

@@ -7,6 +7,7 @@ import { cr, dateIN, nf, pct, signed } from "../lib/format";
 import type { Events, Ratios, Segments, Summary } from "../lib/api";
 import { SectionHead } from "./Sections";
 import { BuildCard } from "./DiscoverThemes";
+import { HistoryTimeline } from "./HistoryTimeline";
 import { Plain } from "../components/Plain";
 import { ChartHelp } from "../components/ChartHelp";
 import { SegmentHistory } from "./SegmentMix";
@@ -55,6 +56,7 @@ export function BusinessSection({ s }: { s: Summary }) {
         </div>
         <div className="bstats bstats-one">{stats.map(([ic, k, val, c], i) => <div className="bs" key={k} style={{ "--bc": v(c), animationDelay: `${i * 80}ms` } as React.CSSProperties}><span className="bs-i"><Icon name={ic} /></span><div className="label">{k}</div><div className="bs-v">{val}</div></div>)}</div>
       </div>
+      <HistoryTimeline symbol={p.symbol} name={p.name} />{/* task #496: the company history timeline (milestones the team publishes, each with its sources) */}
       <BuildCard symbol={p.symbol} name={p.name} />{/* task #271 (report pack 20 Nov, change 20b): what its presentation says it is building (Discover) */}
     </section>
   );
