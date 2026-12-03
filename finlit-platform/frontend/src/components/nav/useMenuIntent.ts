@@ -1,0 +1,70 @@
+// Task #499 (developer file 43, Part D, E and F): hover intent for the side menu, All pages and the top bar, after the pack's reference/hover-intent.js.
+// One controller per menu family. Open ids carry where the menu belongs: "rail:find", "top:research", "exp:company" (an All pages preview).
+// - Rest on a trigger: open after 110 ms (top bar 120 ms); a quick sweep opens nothing.
+// - Another trigger while a menu is open: switch at once.
+// - Leave the trigger or the menu: close after 300 ms; coming back cancels it.
+// - Click (or Enter / Space): open and pin; a second click, Esc, a click outside, choosing a page or opening search closes it.
+// - All pages: a closed section previews after the pointer rests 150 ms moving under 5 px; never within 200 ms of a scroll.
+import { useEffect, useMemo, useRef, useState } from "react";
+import { TIMING } from "../../lib/navMenu";
+
+export type MenuState = { open: string | null; pinned: boolean };
+export type MenuIntent = MenuState & {
+  hoverIn: (id: string) => void; keep: () => void; hoverOut: () => void; click: (id: string) => void;
+  restIntent: (id: string, x: number, y: number) => void; leaveRow: () => void; scrolled: () => void;
+  pinOpen: (id: string) => void; closeIf: (id: string) => void; closeAll: () => void;
+};
+
+export function useMenuIntent(timing: typeof TIMING = TIMING): MenuIntent {
+  const [state, setState] = useState<MenuState>({ open: null, pinned: false });
+  const cur = useRef(state);
+  const t = useRef({ open: 0, close: 0, scrollUntil: 0, anchor: null as null | { id: string; x: number; y: number } });
+  const set = (next: Partial<MenuState>) => { cur.current = { ...cur.current, ...next }; setState(cur.current); };
+  const clear = () => { window.clearTimeout(t.current.open); window.clearTimeout(t.current.close); };
+  useEffect(() => () => clear(), []);
+  const api = useMemo(() => {
+    const openNow = (id: string) => { clear(); set({ open: id }); };
+    const hoverOut = () => {
+      window.clearTimeout(t.current.open);
+      if (cur.current.pinned) return;
+      window.clearTimeout(t.current.close);
+      t.current.close = window.setTimeout(() => set({ open: null }), timing.close);
+    };
+    return {
+      hoverIn(id: string) {
+        window.clearTimeout(t.current.close);
+        if (cur.current.pinned || cur.current.open === id) return;
+        if (cur.current.open) { openNow(id); return; }          // a menu is open: switch at once, no second wait
+        window.clearTimeout(t.current.open);
+        t.current.open = window.setTimeout(() => openNow(id), id.startsWith("top:") ? timing.openTop : timing.openSide);
+      },
+      keep() { window.clearTimeout(t.current.close); },
+      hoverOut,
+      click(id: string) {
+        clear();
+        if (cur.current.open === id && cur.current.pinned) set({ open: null, pinned: false });
+        else set({ open: id, pinned: true });
+      },
+      restIntent(id: string, x: number, y: number) {
+        window.clearTimeout(t.current.close);
+        if (cur.current.pinned) return;
+        if (cur.current.open?.startsWith("exp:")) { if (cur.current.open !== id) openNow(id); return; }
+        const a = t.current.anchor;
+        if (a && a.id === id && Math.abs(x - a.x) < timing.restSlop && Math.abs(y - a.y) < timing.restSlop) return;
+        t.current.anchor = { id, x, y };
+        window.clearTimeout(t.current.open);
+        t.current.open = window.setTimeout(() => { if (Date.now() < t.current.scrollUntil) return; openNow(id); }, timing.restPreview);
+      },
+      leaveRow() { t.current.anchor = null; hoverOut(); },
+      scrolled() {
+        t.current.scrollUntil = Date.now() + timing.scrollQuiet;
+        window.clearTimeout(t.current.open);
+        if (!cur.current.pinned && cur.current.open) set({ open: null });
+      },
+      pinOpen(id: string) { clear(); set({ open: id, pinned: true }); },
+      closeIf(id: string) { if (cur.current.open === id) set({ open: null, pinned: false }); },
+      closeAll() { clear(); t.current.anchor = null; if (cur.current.open || cur.current.pinned) set({ open: null, pinned: false }); },
+    };
+  }, [timing]);   // eslint-disable-line react-hooks/exhaustive-deps
+  return { ...state, ...api };
+}

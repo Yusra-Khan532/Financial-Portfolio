@@ -126,7 +126,7 @@
   .dcf-bridge .bar { grid-column: 1 / -1; grid-row: 2; }
 }
 @media print {
-  .side, .dcf-co, .dcf-acts, .dcf-saved, .dcf-adv, header.nav, footer { display: none !important; }
+  .nv-panel, .dcf-co, .dcf-acts, .dcf-saved, .dcf-adv, header.nav, footer { display: none !important; }   /* task #499: the side menu is .nv-panel */
   .dcf .card { break-inside: avoid; }
 }
 

@@ -71,9 +71,9 @@ describe("fixes 1 and 2: the header", () => {
     expect(block).toMatch(/:root \.top \.av-btn \{ height: var\(--ui-ctl-h\);/);
     expect(read("components/Layout.tsx")).toContain('className="icon-btn theme-btn" onClick={toggleTheme}');
   });
-  it("the theme switch and the system controls are in both Menu sheets: the site menu and the left-menu sheet", () => {
+  it("the theme switch and the system controls are in the Menu sheets (task #499: the left menu's drawer, unreachable since the phone app's Menu sheet, is gone)", () => {
     expect(read("components/Layout.tsx")).toMatch(/<HelpActions onPick=\{\(\) => setMenu\(false\)\} \/><\/div>\s*<SheetTools \/>/);
-    expect(read("components/AppShell.tsx")).toContain('<SheetTools className="side-tools" />');
+    expect(read("components/mobile/MobileApp.tsx")).toContain('<Switch on={theme === "dark"} label="Dark theme"');   // the phone app's Menu sheet
     expect(phone).toMatch(/^\.mtabs, \.sheet-tools \{ display: none; \}/m);   // wider screens keep both in the header
     expect(block).toMatch(/\.sheet-tools \{ display: grid;/);
   });
