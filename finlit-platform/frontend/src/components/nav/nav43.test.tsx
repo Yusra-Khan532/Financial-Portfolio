@@ -37,6 +37,8 @@ type PackPage = { order: number; id: string; name: string; link: string | null; 
 type PackGroup = { order: number; id: string; railLabel: string; label: string; description: string; topBar: string; link: string | null; pages: PackPage[] };
 const GROUPS = (pack as { groups: PackGroup[] }).groups;
 const ID = (g: string) => (g === "portfolio" ? "mine" : g);   // the pack's "portfolio" is the site map's "mine" (lib/nav, task #282)
+/** One name changed after the pack (1 Dec): task #480 (merged 3 Dec) renamed the Company timeline "News sentiments"; the later team decision stands. */
+const NAME = (n: string) => (n === "Company timeline" ? "News sentiments" : n);
 
 // jsdom has no PointerEvent: React reads pointerType from the native event
 class PE extends MouseEvent { pointerType: string; constructor(t: string, i: PointerEventInit = {}) { super(t, i); this.pointerType = i.pointerType ?? "mouse"; } }
@@ -63,11 +65,11 @@ describe("the pack's page list (data/pages.json), word for word", () => {
   it("every page: its name, its link, its i text and its order; NEW and the Gold mark where the pack marks them", () => {
     for (const g of GROUPS.filter((x) => x.id !== "dash")) {
       const s = RAIL.find((x) => x.id === ID(g.id))!;
-      expect(s.pages.map((p) => p.label), g.id).toEqual(g.pages.map((p) => p.name));
+      expect(s.pages.map((p) => p.label), g.id).toEqual(g.pages.map((p) => NAME(p.name)));
       expect(s.pages.map((p) => p.sub), g.id).toEqual(g.pages.map((p) => p.info));
       if (g.id !== "help") expect(s.pages.map((p) => p.to), g.id).toEqual(g.pages.map((p) => p.link));
       for (const p of g.pages) {
-        const m = s.pages.find((x) => x.label === p.name)!;
+        const m = s.pages.find((x) => x.label === NAME(p.name))!;
         expect(MENU_NEW.has(m.to), p.name).toBe(p.badge === "new");
         expect(!!m.gold, p.name).toBe(p.badge === "gold");
       }
