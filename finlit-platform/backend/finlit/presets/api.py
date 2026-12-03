@@ -174,6 +174,19 @@ async def _saved_figures(store, p: Preset, active: List[str], rows: List[dict], 
             "left": len(l) if prev else None, "prev": prev.isoformat() if prev else None, "first": sl.days[0].isoformat(), "rulesUpdated": bool(sl.rules_changed.get(day))}
 
 
+def gainers_heading(n: int, session: str, page: str = "Advanced") -> Optional[str]:
+    """Task #504 (developer file 45, S14): the Top gainers note in plain words, the day as the page writes it ("2 Dec"), never the ISO date."""
+    if not n:
+        return None
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(session or ""))
+    when = f"{int(m.group(3))} {_MONTHS[int(m.group(2)) - 1]}" if m else str(session)
+    what = "The biggest rise" if n == 1 else f"The {n} biggest rises"
+    return f"{what} among companies that joined an {page} screen before {when}."
+
+
+_MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
 async def _gainers_body(request: Request, p: Preset) -> dict:
     win = p.id.rsplit("-", 1)[-1]
     got = await history.gainers_for(request.app.state.store, p.tab, win, _as_on(request))
@@ -187,7 +200,7 @@ async def _gainers_body(request: Request, p: Preset) -> dict:
     page = "Advanced"
     return {"id": p.id, "name": p.name, "asOf": got["session"], "count": len(rows), "shown": len(rows), "columns": [{"key": c.key, "label": c.label, "format": c.format, "align": c.align} for c in p.columns],
             "rows": rows, "exportRows": rows, "chips": [], "howItWorks": [], "cardText": p.card_text, "disclaimer": DISCLAIMER, "pageSize": 25,
-            "heading": f"The 20 biggest rises · of the companies that joined a {page} screen at one of the closes before {got['session']}" if rows else None,
+            "heading": gainers_heading(len(rows), got["session"], page),
             "emptyText": "No company that joined a screen in this period has risen yet." if not rows else None}
 
 
