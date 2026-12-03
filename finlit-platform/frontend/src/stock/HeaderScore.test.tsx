@@ -14,7 +14,7 @@ describe("header", () => {
     for (const [label, value] of [["Macro sector", "Energy"], ["Sector", "Oil, Gas &amp; Consumable Fuels"], ["Industry", "Petroleum Products"], ["Basic industry", "Refineries &amp; Marketing"]])
       expect(h).toContain(`<span class="hs-l">${label}</span><div class="hs-c"><span class="hs-t">${value}</span>`);
     expect(h).not.toContain("Petroleum Products · Refineries");   // before: two levels joined under one "Industry" label
-    expect(h).toContain("Market cap"); expect(h).toContain("₹16,02,253 Cr · Large cap");
+    expect(h).toContain("Market cap"); expect(h).toContain("₹16.02 L Cr · Large cap");   // task #502 (dev-44 R14): the report's one format
   });
   it("a blank level says why, once; a company NSE's lists do not place says Not classified with the reason", () => {
     const happy = { symbol: "HAPPY", isin: null, macro_sector: "Industrials", sector: "Capital Goods", industry: "Industrial Manufacturing", basic_industry: null,

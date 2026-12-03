@@ -1,7 +1,7 @@
 // The one colour rule for every company score on the site, as the founder set it: green from 70, orange from 50 to under 70, red under 50,
 // grey when there is no score. Colour only decorates; the model's own word (Strong / Healthy / Average / Weak) and the number carry the meaning,
 // and the model's thresholds and labels are not changed here. Also: the market-cap line, and which score badge a plan may see.
-import { capSize, nf } from "./format";
+import { capSize, cr, nf } from "./format";
 import { scoreTone } from "./prism";
 import { fmtScore, ratingWord, type TrendTone } from "./prismTechnical";
 import { FUND_PART_NAME } from "./prismNames";
@@ -47,9 +47,12 @@ export const badgeFor = (plan: Plan, admin = false): BadgeKind => (planHasPrism(
 
 /** "₹1,23,456 Cr" in Indian grouping; null when the market value is not known. */
 export const marketCapText = (cr: number | null | undefined) => (cr == null || !Number.isFinite(cr) || cr <= 0 ? null : `₹${nf(cr, 0)} Cr`);
-/** "Market cap ₹4,063 Cr · Small cap" (the size word is the site's own capSize rule). */
-export function marketCapLine(cr: number | null | undefined): string | null {
-  const t = marketCapText(cr), size = capSize(cr);
+/** "₹18.08 L Cr" above ₹1,00,000 Cr, "₹4,063 Cr" below: the one format the company report uses for a market value (task #502, dev-44 R14). */
+export const marketCapShort = (v: number | null | undefined) => (marketCapText(v) == null ? null : `₹${cr(v as number)} Cr`);
+/** "Market cap ₹18.08 L Cr · Large cap" (the size word is the site's own capSize rule). Task #502 (dev-44 R14): the company report showed the market
+ *  value in two formats (₹18,52,740 Cr in the header, ₹18.53 L Cr below); the line uses the lakh-crore form of the rest of the page now. */
+export function marketCapLine(v: number | null | undefined): string | null {
+  const t = marketCapShort(v), size = capSize(v);
   return t ? `Market cap ${t}${size ? " · " + size : ""}` : null;
 }
 
