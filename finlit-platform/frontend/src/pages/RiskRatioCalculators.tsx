@@ -250,6 +250,70 @@ function About({ kind, onExample }: { kind: Kind; onExample: () => void }) {
   );
 }
 
+// ------------------------------------------------------------------------------------------------------------- what it is and how to use it
+// Task #485 (the team, 1 Dec 2026): "for this calculator add a box at start what is it and how to use it". The DCF calculator's two-column card
+// (What is it, How to use it) at the top of each ratio page, in this ratio's words. Open the first time; Hide closes it and the choice is remembered per
+// member. It describes the calculation and never advises.
+export const INTRO: Record<Kind, { what: [string, string][]; how: [string, string][] }> = {
+  sharpe: {
+    what: [
+      ["What it measures", "The return a series earned above the risk-free rate for each unit of volatility. Volatility is the standard deviation of the returns."],
+      ["Every swing counts", "Swings up and swings down both count as risk: a large jump upward lowers the ratio just as a fall does."],
+      ["Reading the number", "A plain number with no unit: higher means more return above the rate for the same swing. A negative ratio means the series earned less than the rate."],
+      ["A yearly figure", "It is worked out for one period (a month, a week or a day) and turned into a yearly figure by multiplying by the square root of the periods in a year."],
+      ["Compare like with like", "Two ratios can be compared only when they use the same frequency, the same period and the same risk-free rate."],
+    ],
+    how: [
+      ["Enter the returns", "Type or paste one return per period, oldest first, in per cent (1.5 means 1.5%). Have prices or NAVs instead? Choose \"Prices or NAVs\" and paste them; they are turned into returns."],
+      ["Choose how often", "Monthly, weekly or daily: how often the returns are, so the ratio is turned into a yearly figure the right way."],
+      ["Set the risk-free rate", "A yearly per cent, such as a 91-day Treasury bill yield. 0% and 6% are one tap away; 6% is the rate FinLit's fund pages use."],
+      ["Pick the standard deviation", "Sample (n − 1) is the standard for past returns; Population (n) gives a slightly higher ratio."],
+      ["Read the result", "The ratio a year is on the right with the steps that give it. Each period's working is in the table below; Copy link and Download CSV keep it."],
+    ],
+  },
+  sortino: {
+    what: [
+      ["What it measures", "The return a series earned above a minimum acceptable return (MAR) for each unit of downside deviation."],
+      ["Only shortfalls count", "Only returns below the MAR count as risk, so swings upward do not lower the ratio. The Sharpe ratio counts every swing."],
+      ["Reading the number", "A plain number with no unit: higher means more return above the MAR for the same shortfalls. A negative ratio means the series earned less than the MAR."],
+      ["A yearly figure", "It is worked out for one period (a month, a week or a day) and turned into a yearly figure by multiplying by the square root of the periods in a year."],
+      ["Compare like with like", "Two ratios can be compared only when they use the same frequency, the same period and the same MAR; a Sortino ratio means little unless its MAR is stated."],
+    ],
+    how: [
+      ["Enter the returns", "Type or paste one return per period, oldest first, in per cent (1.5 means 1.5%). Have prices or NAVs instead? Choose \"Prices or NAVs\" and paste them; they are turned into returns."],
+      ["Choose how often", "Monthly, weekly or daily: how often the returns are, so the ratio is turned into a yearly figure the right way."],
+      ["Set the MAR", "The yearly return the series is measured against: 0, the risk-free rate, or a return you require. 0% and 6% are one tap away."],
+      ["Pick the divisor", "All periods is the standard; dividing by only the periods below the MAR gives a larger downside deviation and a lower ratio."],
+      ["Read the result", "The ratio a year is on the right with the steps that give it. Each period's working is in the table below; Copy link and Download CSV keep it."],
+    ],
+  },
+};
+
+function Intro({ kind }: { kind: Kind }) {
+  const member = useAuthMaybe()?.user?.id ?? null;
+  const { open, set } = useOpenPref("finlit.ratios.intro", member, true);
+  const id = useId();
+  const c = COPY[kind], t = INTRO[kind];
+  return (
+    <Card as="section" className="rrc-intro" aria-labelledby={id + "t"}>
+      <div className="rrc-intro-top">
+        <h2 id={id + "t"}>What it is and how to use it</h2>
+        <button type="button" className="rrc-intro-tg" aria-expanded={open} aria-controls={id + "b"} onClick={() => set(!open)}>{open ? "Hide" : "Show"}</button>
+      </div>
+      <div className="rrc-intro-grid" id={id + "b"} hidden={!open}>
+        <div>
+          <h3>What is the {c.name}?</h3>
+          <ol className="rrc-steps">{t.what.map(([h, d]) => <li key={h}><b>{h}</b><span>{d}</span></li>)}</ol>
+        </div>
+        <div>
+          <h3>How to use it</h3>
+          <ol className="rrc-steps">{t.how.map(([h, d]) => <li key={h}><b>{h}</b><span>{d}</span></li>)}</ol>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
 // ------------------------------------------------------------------------------------------------------------- disclaimer
 export const RATIO_DISCLAIMER_LEAD = "Information only, not investment advice.";
 export const RATIO_DISCLAIMER_REST = "The ratio describes the returns you enter over the period they cover; it is not a forecast, and past returns do not guarantee future returns. Compare two ratios only when they use the same frequency, period and rate. Mutual fund investments are subject to market risks; read all scheme-related documents carefully.";
@@ -327,6 +391,7 @@ function RatioPage({ kind }: { kind: Kind }) {
       </PageHeader>
 
       <div className="wrap rrc-wrap">
+        <Intro kind={kind} />
         <Card as="section" className="rrc-main" aria-label="Calculator">
           <div className="rrc-in">
             <Tabs label="What you have" className="rrc-modes">

@@ -83,3 +83,22 @@
   .rrc-val { font-size: var(--fs-28); }
   .rrc-t th, .rrc-t td { padding: 8px 10px; }
 }
+
+/* task #485: "what is it and how to use it", the box at the start of each ratio page (the DCF calculator's two-column card, scoped to .rrc-intro) */
+.rrc-intro { padding: 18px 22px; }
+.rrc-intro-top { display: flex; align-items: center; gap: 12px; }
+.rrc-intro-top h2 { margin: 0; font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); color: var(--text); }
+.rrc-intro-tg { margin-left: auto; flex: none; padding: 5px 14px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong); background: var(--s1); color: var(--text);
+  font: var(--ui-fw-semibold) var(--fs-13) var(--font-sans); cursor: pointer; }
+.rrc-intro-tg:hover { border-color: var(--gold); }
+.rrc-intro-tg:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rrc-intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 36px; margin-top: 4px; }
+.rrc-intro-grid[hidden] { display: none; }
+.rrc-intro h3 { margin: 14px 0 10px; font: var(--ui-fw-bold) var(--fs-label)/var(--lh-12) var(--font-sans); text-transform: uppercase; letter-spacing: .08em; color: var(--text); }
+.rrc-steps { list-style: none; counter-reset: rrcs; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rrc-steps li { counter-increment: rrcs; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; }
+.rrc-steps li::before { content: counter(rrcs); grid-row: 1 / span 2; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold-deep, var(--gold));
+  display: grid; place-items: center; font: var(--ui-fw-semibold) var(--fs-13) var(--font-sans); }
+.rrc-steps b { font: var(--ui-fw-semibold) var(--fs-16) var(--font-sans); color: var(--text); }
+.rrc-steps span { color: var(--muted); font-size: var(--fs-14); line-height: 1.5; overflow-wrap: anywhere; }
+@media (max-width: 820px) { .rrc-intro-grid { grid-template-columns: minmax(0, 1fr); } .rrc-intro { padding: 16px; } }
