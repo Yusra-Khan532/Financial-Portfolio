@@ -31,6 +31,7 @@ import "../styles/company-report-layout.css";   // task #328 (developer file 27)
 import "../styles/report45.css";   // developer file 45: the colour roles (gold, green and red, blue and grey, one palette)
 import "../styles/report47.css";
 import "../styles/report48.css";   // developer file 48: less white space, headings that say what a section shows
+import "../styles/task502a.css";   // task #502 (dev pack 44): dark surfaces, inner tiles, box edges and contrast, under .co-report (after every sheet it adjusts)
 import { installStickyHeads } from "../lib/stickyHeads";   // developer file 47: one plain heading per section, tighter spacing
 import { MiniBar } from "./MiniBar";
 import { useEarningsFindings } from "./EarningsCash";

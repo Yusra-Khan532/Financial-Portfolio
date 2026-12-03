@@ -143,6 +143,24 @@ export function acceptCompletion(text: string, c: Completion, insert: string): {
 }
 
 // ------------------------------------------------------------------------------------------------------------------------------ "Add a condition"
+/** Task #501: the comparisons the "Add condition" builder offers, in plain words; "between" writes the parser's BETWEEN … AND … form. */
+export const BUILDER_OPS = [{ op: ">", say: "Greater than" }, { op: ">=", say: "At least" }, { op: "<", say: "Less than" }, { op: "<=", say: "At most" }, { op: "=", say: "Equal to" }, { op: "!=", say: "Not equal to" }, { op: "between", say: "Between" }];
+/** Task #501: the builder's categories, each a set of the server's ratio groups. "All ratios" keeps every group reachable (size, trading, Prism, events). */
+export const CATEGORIES: { id: string; label: string; groups: string[] | null }[] = [
+  { id: "valuation", label: "Valuation", groups: ["valuation"] },
+  { id: "profitability", label: "Profitability", groups: ["profitability", "returns", "efficiency"] },
+  { id: "growth", label: "Growth", groups: ["growth", "quarterly"] },
+  { id: "health", label: "Financial health", groups: ["health", "solvency", "liquidity", "banks", "flags"] },
+  { id: "ownership", label: "Ownership", groups: ["ownership"] },
+  { id: "all", label: "All ratios", groups: null },
+];
+export const inCategory = (r: Ratio, cat: string) => { const c = CATEGORIES.find((x) => x.id === cat); return !c || !c.groups || c.groups.includes(r.group); };
+/** Task #501: how many conditions a query holds (one per comparison; BETWEEN … AND … is one). Shown on the example cards and the saved baskets. */
+export function conditionCount(q: string): number {
+  const t = q.replace(/\bbetween\b[^\n]*?\band\b/gi, " BETWEEN# ");
+  return (t.match(/>=|<=|!=|<>|BETWEEN#|[<>=]/gi) ?? []).length;
+}
+
 export const OPS = [{ op: ">", say: "is greater than" }, { op: ">=", say: "is at least" }, { op: "<", say: "is less than" }, { op: "<=", say: "is at most" }, { op: "=", say: "is equal to" }, { op: "!=", say: "is not equal to" }];
 
 /** What to put after the number for a ratio, so the text says what is meant: "500 Cr", "15%". Plain for everything else. */
@@ -157,7 +175,7 @@ export function cleanNumber(raw: string): string | null {
   return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? t : null;
 }
 
-export type ConditionDraft = { ratio: Ratio | null; op: string; value: string; yes?: boolean };
+export type ConditionDraft = { ratio: Ratio | null; op: string; value: string; yes?: boolean; /** task #501: the upper end when op is "between" */ value2?: string };
 /** Why the helper cannot add this condition yet, in a sentence; null when it can. */
 export function draftProblem(d: ConditionDraft): string | null {
   if (!d.ratio) return "Pick a ratio first.";
@@ -165,14 +183,25 @@ export function draftProblem(d: ConditionDraft): string | null {
   if (d.value.trim() === "") return `Type a number for ${d.ratio.label}.`;
   if (cleanNumber(d.value) == null) return `“${d.value.trim()}” is not a number. Use digits only, like 15 or 1,000.`;
   if (d.ratio.unit === "%" && /cr|crore/i.test(d.value)) return `${d.ratio.label} is a percentage, so “Cr” does not fit.`;
+  if (d.op === "between") {
+    const v2 = (d.value2 ?? "").trim();
+    if (v2 === "") return `Type the upper number for ${d.ratio.label}.`;
+    const a = cleanNumber(d.value), b = cleanNumber(v2);
+    if (b == null) return `“${v2}” is not a number. Use digits only, like 15 or 1,000.`;
+    if (a != null && b < a) return `The second number must be at least the first (${a}).`;
+  }
   return null;
 }
 /** The query text for the helper's choices: "ROE > 15%", "Market cap > 500 Cr", "Pays a dividend = yes". */
 export function conditionText(d: ConditionDraft): string {
   if (!d.ratio) return "";
   if (d.ratio.unit === "flag") return `${d.ratio.label} = ${d.yes === false ? "no" : "yes"}`;
-  const n = cleanNumber(d.value);
-  return `${d.ratio.label} ${d.op} ${n ?? d.value.trim()}${n != null ? unitSuffix(d.ratio.unit) : ""}`;
+  const n = cleanNumber(d.value), u = unitSuffix(d.ratio.unit);
+  if (d.op === "between") {   // task #501: the parser's own form, "ROE BETWEEN 15 AND 25" (backend/finlit/screener/ql.py)
+    const m = cleanNumber(d.value2 ?? "");
+    return `${d.ratio.label} BETWEEN ${n ?? d.value.trim()}${n != null ? u : ""} AND ${m ?? (d.value2 ?? "").trim()}${m != null ? u : ""}`;
+  }
+  return `${d.ratio.label} ${d.op} ${n ?? d.value.trim()}${n != null ? u : ""}`;
 }
 /** Add a condition to the query: on its own line (all must match), or joined with OR to the last line. */
 export function addCondition(text: string, cond: string, joiner: "AND" | "OR" = "AND"): { text: string; caret: number } {
