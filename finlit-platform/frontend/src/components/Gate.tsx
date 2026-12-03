@@ -40,3 +40,13 @@ export function Gate({ tier, title, points, children }: { tier: PlanGate; title:
 export function TierChip({ tier }: { tier: PlanGate }) {
   return <span className={"tier " + shownTier(tier)}>{TIER[tier]?.n ?? planName(tier)}</span>;
 }
+
+/** Task #502 (dev pack 44, R8: "Show tier labels only where something is locked"): the company report's plan label, drawn only when what it labels is
+ *  locked for this reader, with the same rule as Gate (not the free example company, and a plan the reader does not have). Who sees what is unchanged. */
+export function LockTier({ tier }: { tier: PlanGate }) {
+  let ui: ReturnType<typeof useUI> | null = null;
+  // eslint-disable-next-line react-hooks/rules-of-hooks -- called once on every render; the try only catches a missing provider
+  try { ui = useUI(); } catch { ui = null; }   // a part a test renders on its own has no plan: it reads as a visitor's
+  const open = useContext(OpenAccess);
+  return !open && !ui?.has(tier) ? <TierChip tier={tier} /> : null;
+}
