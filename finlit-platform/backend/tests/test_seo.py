@@ -243,7 +243,7 @@ def test_the_company_timeline_is_a_public_page_and_each_company_timeline_is_know
     assert seo.is_known("timeline/RELIANCE/extra") is False
     assert not seo.is_private("timeline") and not seo.is_private("timeline/TCS")
     page = seo.inject(INDEX, seo.render_static(BASE, "timeline"))
-    assert f'<link rel="canonical" href="{BASE}/timeline">' in page and "<h1>Company timeline</h1>" in page
+    assert f'<link rel="canonical" href="{BASE}/timeline">' in page and "<h1>News sentiments</h1>" in page
     assert 'path="timeline"' in APP_TSX and 'path="timeline/:symbol"' in APP_TSX
     assert seo.render_generic(BASE, "timeline/TCS").status == 200
 

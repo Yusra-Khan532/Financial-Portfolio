@@ -77,6 +77,31 @@ def test_the_treasury_yield_curve_csv_is_read_by_column_name_and_blanks_are_skip
     old = G.parse_treasury(_fix("treasury_yield_curve_2025.csv"))             # 2025: the 1.5 Month column was still blank in January
     assert date(2025, 1, 3) not in old["1.5 Month"] and old["10 Yr"][date(2025, 1, 3)] == 4.60 and old["2 Yr"][date(2025, 12, 31)] == 3.47
     assert G.parse_treasury("<html>not a csv</html>") == {} and G.parse_treasury("") == {}
+    new = G.parse_treasury(_fix("treasury_par_yield_curve_rates_2026.csv"))   # the yearly file its TextView page reads since Dec 2026 (3 Dec 2026)
+    assert new["10 Yr"][date(2026, 12, 2)] == 5.07 and new["2 Yr"][date(2026, 11, 27)] == 4.69 and new["10 Yr"][date(2026, 10, 27)] == 4.99
+
+
+def test_the_board_h15_file_gives_both_yields_and_no_data_days_are_skipped():
+    cols = G.parse_frb(_fix("frb_h15_tcm.csv"))   # H.15 "Treasury Constant Maturities" package, a real answer of 3 Dec 2026, trimmed to a few weeks
+    ten, two = cols[G.OWN["us10y"][1]], cols[G.OWN["us2y"][1]]
+    assert (G.OWN["us10y"][1], G.OWN["us2y"][1]) == ("RIFLGFCY10_N.B", "RIFLGFCY02_N.B")
+    assert ten[date(2026, 12, 1)] == 5.06 and two[date(2026, 12, 1)] == 4.84 and ten[date(2026, 11, 27)] == 4.94 and two[date(2026, 11, 27)] == 4.69
+    assert ten[date(2025, 9, 24)] == 4.16 and two[date(2025, 12, 31)] == 3.47
+    for holiday in (date(2026, 11, 26), date(2026, 11, 11), date(2026, 1, 1), date(2025, 12, 25)):   # "ND": no yield published, none stored
+        assert holiday not in ten and holiday not in two
+    assert all(d.weekday() < 5 for d in ten) and len(cols) == 11                # all eleven maturities, read by series name
+    # the same numbers as the Treasury's own par yield curve on the days both files have (the H.15 yields are the Treasury's)
+    tsy = G.parse_treasury(_fix("treasury_yield_curve_2026.csv"))
+    both = [d for d in tsy["10 Yr"] if d in ten]
+    assert both and all(ten[d] == tsy["10 Yr"][d] and two[d] == tsy["2 Yr"][d] for d in both)
+
+
+def test_the_board_url_carries_each_packages_own_release():
+    first, last = date(2025, 9, 24), date(2026, 11, 28)
+    assert G.frb_url("h15_tcm", first, last) == ("https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=bf17364827e38702b42a58cf8eaa3f78"
+                                                 "&lastobs=&from=09/24/2025&to=11/28/2026&filetype=csv&label=include&layout=seriescolumn&type=package")
+    assert "?rel=H10&series=122e3bcb627e8e53f1bf72a1a09cfb81&" in G.frb_url("h10_indexes", first, last)
+    assert "?rel=H10&series=60f32914ab61dfab590e0e470153e3ae&" in G.frb_url("h10_rates", first, last)
 
 
 def test_the_new_york_fed_effr_answer_is_one_rate_a_business_day():
@@ -148,6 +173,17 @@ TODAY = date(2026, 11, 28)
 FRED_CSV = {fid: f"observation_date,{fid}\n2026-11-24,1.5\n2026-11-25,1.6\n" for fid, *_r in G.FRED.values()}
 
 
+def _frb_answer(req: httpx.Request) -> httpx.Response:
+    """The Board's saved answer for the package asked (by its id in the URL)."""
+    url = str(req.url)
+    name = next(n for n, (_rel, pid) in G.FRB_PACKAGES.items() if pid in url)
+    return httpx.Response(200, text=_fix({"h10_indexes": "frb_h10_indexes.csv", "h10_rates": "frb_h10_rates.csv", "h15_tcm": "frb_h15_tcm.csv"}[name]))
+
+
+def _package(req: httpx.Request, name: str) -> bool:
+    return G.FRB_PACKAGES[name][1] in str(req.url)
+
+
 def _publishers(calls, **override):
     """A handler answering like each real publisher (the saved samples), FRED from FRED_CSV; `override[name]` replaces one publisher."""
     async def h(req: httpx.Request):
@@ -158,11 +194,11 @@ def _publishers(calls, **override):
         if name in override:
             return await override[name](req)
         if name == "treasury":
-            return httpx.Response(200, text=_fix("treasury_yield_curve_2026.csv" if "/2026/" in path else "treasury_yield_curve_2025.csv"))
+            return httpx.Response(200, text=_fix("treasury_par_yield_curve_rates_2026.csv" if path.endswith("-2026.csv") else "treasury_yield_curve_2025.csv"))
         if name == "nyfed":
             return httpx.Response(200, text=_fix("nyfed_effr.json"))
         if name == "frb":
-            return httpx.Response(200, text=_fix("frb_h10_indexes.csv" if G.FRB_PACKAGES["daily_indexes"] in str(req.url) else "frb_h10_rates.csv"))
+            return _frb_answer(req)
         if name == "eia":
             return httpx.Response(200, text=_fix("eia_rbrted.htm"))
         if name == "fred":
@@ -187,36 +223,82 @@ async def test_every_series_comes_from_its_own_publisher_and_fred_is_not_asked()
     st, calls = _Store(), []
     out = await _run(st, calls)
     assert out["status"] == "ok" and out["failed"] == {} and set(out["series"]) == set(G.FRED)
-    assert not [c for c in calls if c[0] == "fred"]
-    assert out["from"]["us10y"] == "U.S. Treasury (daily par yield curve)" and out["from"]["fedfunds"] == "Federal Reserve Bank of New York (EFFR)"
+    assert not [c for c in calls if c[0] in ("fred", "treasury")]              # the Board gave the yields: neither fallback is asked
+    assert out["from"]["us10y"] == out["from"]["us2y"] == "Federal Reserve Board (H.15)"
+    assert out["from"]["fedfunds"] == "Federal Reserve Bank of New York (EFFR)"
     assert out["from"]["dxy"] == "Federal Reserve Board (H.10)" and out["from"]["brent"] == "U.S. EIA, release of 25 Nov 2026"
     pts = st.db["points"]
     assert set(pts) == set(G.SERIES.values())                                  # the same stored keys as before (glob.<FRED id>)
-    assert pts["glob.dgs10"][date(2026, 11, 27)] == 4.94 and pts["glob.dgs2"][date(2025, 12, 31)] == 3.47   # both year files, first run
+    assert pts["glob.dgs10"][date(2026, 11, 27)] == 4.94 and pts["glob.dgs2"][date(2025, 12, 31)] == 3.47   # about 14 months, first run
+    assert date(2026, 11, 26) not in pts["glob.dgs10"] and date(2026, 12, 1) not in pts["glob.dgs10"]     # a holiday; a day after "today"
     assert pts["glob.dff"][date(2026, 11, 25)] == 3.88 and pts["glob.dtwexbgs"][date(2026, 11, 20)] == 123.5978
     assert pts["glob.dexuseu"][date(2026, 11, 20)] == 1.0981 and pts["glob.dcoilbrenteu"][date(2026, 11, 24)] == 91.8
     assert out["latest"]["us10y"] == "2026-11-27"
     meta = st.db["meta"][G.SOURCES_META]
     meta = meta if isinstance(meta, dict) else __import__("json").loads(meta)
-    assert meta["fedfunds"]["via"] == "nyfed" and meta["us10y"]["sourceUrl"].startswith("https://home.treasury.gov/")
+    assert meta["fedfunds"]["via"] == "nyfed" and meta["us10y"]["via"] == "frb_h15" and meta["us10y"]["sourceUrl"] == "https://www.federalreserve.gov/releases/h15/"
+    assert "fallbackBecause" not in meta["us10y"] and meta["dxy"]["sourceUrl"] == "https://www.federalreserve.gov/releases/h10/current/"
     assert meta["brent"]["sourceUrl"] == "https://www.eia.gov/dnav/pet/hist/RBRTEd.htm"
     frb = [u for n, u in calls if n == "frb"]
-    assert len(frb) == 2 and all("from=09/24/2025&to=11/28/2026" in u for u in frb)   # the slashes as they are: an encoded %2F gives an empty file
+    assert len(frb) == 3 and all("from=09/24/2025&to=11/28/2026" in u for u in frb)   # the slashes as they are: an encoded %2F gives an empty file
+    assert sorted(httpx.URL(u).params["rel"] for u in frb) == ["H10", "H10", "H15"]
+
+
+async def test_the_treasury_gives_the_yields_when_the_board_does_not_and_fred_is_not_asked():
+    async def h15_down(req):
+        return httpx.Response(500) if _package(req, "h15_tcm") else _frb_answer(req)
+    st, calls = _Store(), []
+    out = await _run(st, calls, frb=h15_down)
+    assert out["status"] == "ok" and out["failed"] == {} and not [c for c in calls if c[0] == "fred"]
+    assert out["from"]["us10y"] == out["from"]["us2y"] == "U.S. Treasury (daily par yield curve)" and out["from"]["dxy"] == "Federal Reserve Board (H.10)"
+    tsy = [u for n, u in calls if n == "treasury"]
+    assert len(tsy) == 2 and tsy[0].endswith("/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv")   # newest year first
+    assert st.db["points"]["glob.dgs10"][date(2026, 11, 27)] == 4.94 and st.db["points"]["glob.dgs2"][date(2025, 12, 31)] == 3.47
+    meta = st.db["meta"][G.SOURCES_META]
+    meta = meta if isinstance(meta, dict) else __import__("json").loads(meta)
+    assert meta["us10y"]["via"] == "treasury" and meta["us10y"]["sourceUrl"].startswith("https://home.treasury.gov/")
+    assert meta["us10y"]["fallbackBecause"] == "Federal Reserve Board (H.15): answered HTTP 500"
+
+
+async def test_fred_is_asked_for_the_yields_only_when_neither_the_board_nor_the_treasury_gives_them(monkeypatch):
+    monkeypatch.setattr(G, "FRB_RETRY_S", 0.0)
+
+    async def h15_empty(req):     # the Board still building the file at the last try
+        return httpx.Response(200, text="") if _package(req, "h15_tcm") else _frb_answer(req)
+
+    async def gone(_req):         # the Treasury's old CSV and XML on 3 Dec 2026
+        return httpx.Response(404)
+    st, calls = _Store(), []
+    out = await _run(st, calls, frb=h15_empty, treasury=gone)
+    assert out["status"] == "ok" and out["failed"] == {}
+    assert sorted(httpx.URL(u).params["id"] for n, u in calls if n == "fred") == ["DGS10", "DGS2"]   # FRED for the two yields only
+    assert out["from"]["us10y"] == "Federal Reserve (H.15) via FRED" and out["from"]["dxy"] == "Federal Reserve Board (H.10)"
+    assert len([u for n, u in calls if n == "frb" and _package(httpx.Request("GET", u), "h15_tcm")]) == G.FRB_TRIES
+    meta = st.db["meta"][G.SOURCES_META]
+    meta = meta if isinstance(meta, dict) else __import__("json").loads(meta)
+    assert meta["us2y"]["fallbackBecause"] == (f"Federal Reserve Board (H.15): answered with an empty file {G.FRB_TRIES} times; "
+                                              "U.S. Treasury (daily par yield curve): answered HTTP 404")
 
 
 async def test_a_publisher_that_hangs_is_given_up_and_the_run_still_ends_well_inside_its_deadline():
     import time
     st, calls = _Store(), []
     t0 = time.monotonic()
-    out = await _run(st, calls, treasury=_hang, fred=_hang, request_s=0.3, max_minutes=0.2)
+    out = await _run(st, calls, frb=_hang, treasury=_hang, fred=_hang, request_s=0.3, max_minutes=0.2)
     took = time.monotonic() - t0
-    assert took < 2.0, took                                                    # 0.3 s for the Treasury, 0.3 s for FRED; never 4 x 0.3 s
+    assert took < 2.0, took                                                    # 0.3 s a round (Board, Treasury, FRED); never 0.3 s a request
+    assert len([c for c in calls if c[0] == "frb"]) == 2                       # H.15 once, H.10 once: its second package is not asked
     assert len([c for c in calls if c[0] == "treasury"]) == 1                  # its other year file is not asked once it did not answer
-    assert len([c for c in calls if c[0] == "fred"]) == 1                      # FRED: asked for us10y, not again for us2y
-    assert out["status"] == "ok" and set(out["failed"]) == {"us10y", "us2y"} and len(out["series"]) == len(G.FRED) - 2
-    assert out["failed"]["us10y"] == "US 10-year Treasury yield: U.S. Treasury (daily par yield curve): no answer within 0.3 s; FRED: no answer within 0.3 s"
-    assert out["failed"]["us2y"] == ("US 2-year Treasury yield: U.S. Treasury (daily par yield curve): no answer within 0.3 s; "
+    assert len([c for c in calls if c[0] == "fred"]) == 1                      # FRED: asked for us10y, not again for the others
+    board = {"us10y", "us2y", "dxy", "eurusd", "usdjpy", "usdcny"}
+    assert out["status"] == "ok" and set(out["failed"]) == board and len(out["series"]) == len(G.FRED) - len(board)
+    assert out["failed"]["us10y"] == ("US 10-year Treasury yield: Federal Reserve Board (H.15): no answer within 0.3 s; "
+                                      "U.S. Treasury (daily par yield curve): no answer within 0.3 s; FRED: no answer within 0.3 s")
+    assert out["failed"]["us2y"] == ("US 2-year Treasury yield: Federal Reserve Board (H.15): no answer within 0.3 s; "
+                                     "U.S. Treasury (daily par yield curve): no answer within 0.3 s; "
                                      "FRED: not asked, it did not answer an earlier request (no answer within 0.3 s)")
+    assert out["failed"]["eurusd"] == ("Euro: Federal Reserve Board (H.10): not asked, it did not answer an earlier request (no answer within 0.3 s); "
+                                       "FRED: not asked, it did not answer an earlier request (no answer within 0.3 s)")
     assert "glob.dgs10" not in st.db["points"]                              # nothing filled in for what did not come
 
 
@@ -237,9 +319,9 @@ async def test_the_run_stops_asking_at_its_own_deadline_and_saves_what_came():
 
 async def test_a_partial_answer_saves_what_came_and_lists_the_rest_with_the_reason():
     async def rates_down(req):
-        if G.FRB_PACKAGES["daily_rates"] in str(req.url):
+        if _package(req, "h10_rates"):
             return httpx.Response(500)
-        return httpx.Response(200, text=_fix("frb_h10_indexes.csv"))
+        return _frb_answer(req)
 
     async def fred_some(req):
         fid = req.url.params["id"]
@@ -272,10 +354,11 @@ async def test_the_board_is_asked_again_while_it_builds_a_new_file(monkeypatch):
         seen["n"] += 1
         if seen["n"] <= 2:
             return httpx.Response(200, text="", headers={"content-type": "text/html"})
-        return httpx.Response(200, text=_fix("frb_h10_indexes.csv" if G.FRB_PACKAGES["daily_indexes"] in str(req.url) else "frb_h10_rates.csv"))
+        return _frb_answer(req)
     st, calls = _Store(), []
     out = await _run(st, calls, frb=builds)
-    assert out["failed"] == {} and out["from"]["dxy"] == "Federal Reserve Board (H.10)" and not [c for c in calls if c[0] == "fred"]
+    assert out["failed"] == {} and out["from"]["dxy"] == "Federal Reserve Board (H.10)" and out["from"]["us10y"] == "Federal Reserve Board (H.15)"
+    assert not [c for c in calls if c[0] in ("fred", "treasury")]
 
 
 async def test_a_series_with_a_year_stored_asks_only_the_last_45_days():
@@ -283,8 +366,15 @@ async def test_a_series_with_a_year_stored_asks_only_the_last_45_days():
     for s in G.SERIES.values():
         st.db["points"][s] = {date(2025, 6, 2): 1.0, date(2026, 11, 20): 1.0}
     await _run(st, calls)
-    assert [u for n, u in calls if n == "treasury"] and all("/2026/" in u for n, u in calls if n == "treasury")   # one year file, not two
+    assert all("from=10/14/2026&to=11/28/2026" in u for n, u in calls if n == "frb") and not [c for c in calls if c[0] == "treasury"]
     assert any("startDate=2026-10-14" in u for n, u in calls if n == "nyfed")
+
+    async def h15_down(req):
+        return httpx.Response(500) if _package(req, "h15_tcm") else _frb_answer(req)
+    calls = []
+    await _run(st, calls, frb=h15_down)
+    tsy = [u for n, u in calls if n == "treasury"]
+    assert len(tsy) == 1 and tsy[0].endswith("-2026.csv")                     # the Treasury: one year file, not two
 
 
 def test_the_job_has_its_own_deadline_three_minutes_under_its_limit():
@@ -313,7 +403,7 @@ async def test_the_route_is_for_lab_members_and_shows_the_stored_series(app, mon
     async with app.state.store.pool.acquire() as conn:
         await conn.execute("DELETE FROM macro_points WHERE series LIKE 'glob.%' OR series = 'usdinr_d'")   # only this test's rows, whatever ran before
         await conn.execute("DELETE FROM macro_meta WHERE key = $1", G.SOURCES_META)
-        await set_meta(conn, G.SOURCES_META, {"us10y": G._source_of("us10y", "treasury", 2026), "us2y": G._source_of("us2y", "treasury", 2026),
+        await set_meta(conn, G.SOURCES_META, {"us10y": G._source_of("us10y", "frb_h15", 2026), "us2y": G._source_of("us2y", "frb_h15", 2026),
                                               "fedfunds": G._source_of("fedfunds", "nyfed", 2026)})
         await save_points(conn, "glob.dff", {date(2026, 11, 24): 3.88, date(2026, 11, 25): 3.88})
         await save_points(conn, "glob.dexuseu", {date(2026, 11, 19): 1.0981, date(2026, 11, 20): 1.0981})
@@ -335,8 +425,8 @@ async def test_the_route_is_for_lab_members_and_shows_the_stored_series(app, mon
     assert groups["rates"]["us10y"]["change"] == -0.08 and groups["rates"]["spread"]["value"] == 0.43
     assert groups["india"]["usdinr"]["value"] == 84.3
     r = groups["rates"]
-    assert r["us10y"]["source"] == "U.S. Treasury (daily par yield curve)" and r["us10y"]["sourceUrl"].startswith("https://home.treasury.gov/")
-    assert r["spread"]["source"] == "Worked out from U.S. Treasury (daily par yield curve)"
+    assert r["us10y"]["source"] == "Federal Reserve Board (H.15)" and r["us10y"]["sourceUrl"] == "https://www.federalreserve.gov/releases/h15/"
+    assert r["spread"]["source"] == "Worked out from Federal Reserve Board (H.15)" and r["us2y"]["source"] == "Federal Reserve Board (H.15)"
     assert r["fedfunds"]["source"] == "Federal Reserve Bank of New York (EFFR)" and "Terms of Use posted at newyorkfed.org" in r["fedfunds"]["notice"]
     assert "notice" not in r["us10y"]
     eur = groups["fx"]["eurusd"]                                               # no source recorded yet (stored before this version): FRED's copy

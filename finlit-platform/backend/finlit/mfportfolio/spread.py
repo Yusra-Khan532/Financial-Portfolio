@@ -83,17 +83,91 @@ def master_names(funds: List[Dict[str, Any]], names: Dict[str, str]) -> int:
     return n
 
 
+def has_units(f: Dict[str, Any]) -> bool:
+    return (f.get("units") or 0) > 0
+
+
+def plan_words(f: Dict[str, Any]) -> str:
+    """'Direct · IDCW': the plan and option of one scheme code, for a name where the plans of one scheme stay apart."""
+    return " · ".join(x for x in (f.get("plan"), f.get("option")) if x)
+
+
+def distinct_names(funds: List[Dict[str, Any]]) -> Dict[int, str]:
+    """Task #493 (C4): code -> the fund's short name, with its plan and option added ('HDFC Flexi Cap · Direct · IDCW') when another code in `funds` has
+    the same short name, so two plans of one scheme never read as the same name twice."""
+    from .risk import short_name
+    short = {f["code"]: short_name(f.get("name") or "") for f in funds}
+    seen: Dict[str, int] = {}
+    for s in short.values():
+        seen[s] = seen.get(s, 0) + 1
+    return {f["code"]: (f"{short[f['code']]} · {plan_words(f)}" if seen[short[f["code"]]] > 1 and plan_words(f) else short[f["code"]]) for f in funds}
+
+
+def counted(funds: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], str, Optional[str]]:
+    """Task #493 (C3): the funds every reading counts, and how. A fund with no units (only followed, or every line removed) is left out of every reading
+    (mix, overlap, moves together, the overall word) as soon as one fund has units. The funds with units count by their value when each has a NAV; when one
+    has none they count the same, and the reason says which. Only when NO fund has units does every fund count, the same, and the reason says so.
+    Returns (counted, left out, basis 'value' | 'equal', why the basis is equal or None)."""
+    held = [f for f in funds if has_units(f)]
+    if not held:
+        return list(funds), [], "equal", ("No fund has units yet, so each fund counts the same." if funds else None)
+    left = [f for f in funds if not has_units(f)]
+    no_nav = [f for f in held if not (f.get("nav") or 0) > 0]
+    if no_nav:
+        names = distinct_names(funds)
+        who = ", ".join(names[f["code"]] for f in no_nav)
+        return held, left, "equal", f"{who} {'has' if len(no_nav) == 1 else 'have'} no NAV yet, so each fund with units counts the same."
+    return held, left, "value", None
+
+
+def left_out_view(left: List[Dict[str, Any]], every: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """{count, names, codes}: the funds left out of the readings (C3), each named apart from the funds that are counted."""
+    names = distinct_names(every)
+    return {"count": len(left), "names": [names[f["code"]] for f in left], "codes": [f["code"] for f in left]}
+
+
+def value_of(f: Dict[str, Any]) -> Optional[float]:
+    if f.get("value") is not None:
+        return f["value"]
+    return f["units"] * f["nav"] if has_units(f) and (f.get("nav") or 0) > 0 else None
+
+
+def by_scheme(funds: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Task #493 (C4): one row per scheme. The plans and options of one scheme (mf_schemes.family: Regular Growth, Direct Growth, Direct IDCW) and its
+    folios share one portfolio, so they are one fund here: units and value added up, labelled 'HDFC Flexi Cap (3 holdings)', and counted once in every
+    reading. The row keeps the code of its largest member (its portfolio, NAV line and category stand for the scheme) and lists every member code."""
+    from .risk import short_name
+    groups: Dict[str, List[Dict[str, Any]]] = {}
+    for f in funds:
+        groups.setdefault(f.get("family") or f"code:{f['code']}", []).append(f)
+    out: List[Dict[str, Any]] = []
+    for members in groups.values():
+        members = sorted(members, key=lambda f: (-(value_of(f) or 0.0), f["code"]))
+        n = sum(f.get("holdingCount") or 1 for f in members)
+        values = [value_of(f) for f in members]
+        units = sum(f["units"] for f in members if has_units(f))
+        out.append({**members[0], "codes": [f["code"] for f in members], "holdingCount": n, "plans": [plan_words(f) for f in members],
+                    "units": units or None, "value": sum(v for v in values if v is not None) if all(v is not None for v in values) else None,
+                    "label": short_name(members[0].get("name") or "") + (f" ({n} holdings)" if n > 1 else "")})
+    return out
+
+
 def spread(funds: List[Dict[str, Any]], size_of: Callable[[Optional[str], Optional[str]], Optional[str]]) -> Dict[str, Any]:
-    """funds: [{code, name, amc, category, units?, nav?, holdings: [...] | None, assetSplit: {...} | None, series: {t, v} | None}]
-    size_of(isin, symbol) -> 'Large' | 'Mid' | 'Small' | 'Micro' | None"""
+    """funds: [{code, name, amc, category, family?, plan?, option?, holdingCount?, units?, nav?, holdings: [...] | None, assetSplit: {...} | None,
+    series: {t, v} | None}], one per scheme code. size_of(isin, symbol) -> 'Large' | 'Mid' | 'Small' | 'Micro' | None.
+    Task #493: the funds with no units are left out first (counted), then the plans and folios of one scheme become one row (by_scheme); every reading
+    below counts those rows. The rows come back as `_funds` for the route (public_view drops it)."""
+    every = list(funds)
+    kept, left, basis, basis_why = counted(every)
+    funds = by_scheme(kept)
     not_matched = 0
     for f in funds:
         f["holdings"], n = by_isin(f.get("holdings"))
         not_matched += n
-    valued = all((f.get("units") or 0) > 0 and (f.get("nav") or 0) > 0 for f in funds)
-    tot = sum(f["units"] * f["nav"] for f in funds) if valued else len(funds)
+    valued = basis == "value" and all(f["value"] for f in funds)
+    tot = sum(f["value"] for f in funds) if valued else len(funds)
     for f in funds:
-        f["w"] = (f["units"] * f["nav"]) / tot if valued else 1 / len(funds)
+        f["w"] = f["value"] / tot if valued else 1 / len(funds)
 
     disclosed = [f for f in funds if f.get("holdings")]
     stocks: Dict[str, Dict[str, Any]] = {}
@@ -217,7 +291,8 @@ def spread(funds: List[Dict[str, Any]], size_of: Callable[[Optional[str], Option
     overall = "Widely spread" if avg >= 1.5 else "Spread" if avg >= 1.0 else "Partly spread" if avg >= 0.5 else "Concentrated"
 
     return {
-        "basis": "value" if valued else "equal",
+        "basis": "value" if valued else "equal", "basisWhy": None if valued else basis_why,
+        "leftOut": left_out_view(left, every), "holdings": sum(f["holdingCount"] for f in funds), "_funds": funds,
         "coverage": {"funds": len(funds), "disclosed": len(disclosed), "missing": [f["code"] for f in funds if not f.get("holdings")], "notMatched": not_matched},
         "overall": overall, "readings": readings, "mix": mix, "knownShares": known,
         "size": {k: (v / known if known else 0.0) for k, v in size.items()},
@@ -234,4 +309,4 @@ def spread(funds: List[Dict[str, Any]], size_of: Callable[[Optional[str], Option
 def public_view(out: Dict[str, Any]) -> Dict[str, Any]:
     """What the page gets: words and plain figures, no levels and no rule."""
     r = {k: {a: b for a, b in v.items() if a != "level"} for k, v in out["readings"].items()}
-    return {**out, "readings": r}
+    return {**{k: v for k, v in out.items() if not k.startswith("_")}, "readings": r}

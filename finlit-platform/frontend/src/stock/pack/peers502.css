@@ -29,10 +29,11 @@
 .pc54 .pc54-pz > li.pc54-li { border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
 .pc54 .pc54-pz > li.pc54-li.me { border-color: color-mix(in srgb, var(--gold) 55%, var(--border)); background: linear-gradient(90deg, var(--gold-soft), var(--s1) 65%); }
 .pc54 .pc54-pz > li.pc54-li:has(.pc54-go:hover) { border-color: var(--border-strong); }
-/* C7, dark: the rank tiles and the peers' boxes sit on the page, so they take the page-level frame (#4a7563, 2.7:1 against the page) like every other
-   box on the company report; the company's own gold box keeps its edge. --ui-cr-frame is set on .co-report (site-green.css, PR A of task #502). */
-:root:not([data-theme="light"]) .co-report .pc54 :is(.pc54-t, .pc54-pz > li.pc54-li:not(.me)) { border-color: var(--ui-cr-frame); }   /* no fallback needed: .co-report and --ui-cr-frame arrive together (PR A) */
-:root:not([data-theme="light"]) .co-report .pc54 .pc54-pz > li.pc54-li:not(.me):has(.pc54-go:hover) { border-color: var(--border-strong); }
+/* C7, dark: the peers' boxes sit on the page, so they take the page-level frame like every other box on the company report: PR A of task #502
+   (styles/task502a.css) sets --frame to --ui-cr-frame (#4A7563, 2.7:1 against the page) under .co-report and gives the rank tiles (.pc54-t) that
+   edge; it left these rows to this table. Same rule as there; the company's own gold box keeps its edge. */
+:root:root[data-theme="dark"] .co-report .pc54 .pc54-pz > li.pc54-li:not(.me) { border-color: var(--frame); }
+:root:root[data-theme="dark"] .co-report .pc54 .pc54-pz > li.pc54-li:not(.me):has(.pc54-go:hover) { border-color: var(--border-strong); }
 .pc54 .pc54-pz .pc54-row { position: relative; padding: 12px 11px 12px 14px; min-height: 58px; border-radius: inherit; color: var(--text); }
 .pc54 .pc54-pz .pc54-row .pc54-sep { margin: -12px 0; }
 /* the company name is the link and covers the whole row; the ⌄ button sits above it in its own column */
@@ -54,7 +55,7 @@
 .pc54 .pc54-tc b.tc.tc-sk { --c: var(--faint); min-width: 44px; background: var(--s2); border-color: transparent; animation: pc54-sk 1.2s ease-in-out infinite; }   /* waiting for the score: never a "–" */
 @keyframes pc54-sk { 50% { opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { .pc54 .pc54-tc b.tc.tc-sk { animation: none; } }
-:root[data-theme="light"] .pc54 .pc54-tc b.tc.tc-side { --c: var(--ui-peer-amber-ink); }   /* light: the darker amber, 2.8 → 4.8:1 (C6; ui-tokens.css) */
+:root[data-theme="light"] .pc54 .pc54-tc b.tc.tc-side { --c: var(--ui-cr-ink-amber); }   /* light: the darker amber #8A5A10, 2.8 → 4.8:1 (C6; ui-tokens.css, PR A) */
 /* the ⌄ button and the sentence it opens */
 .pc54 .pc54-x { position: relative; z-index: 1; width: 32px; height: 32px; padding: 0; border-radius: var(--ui-r-pill); border: 1px solid var(--border);
   background: var(--s1); color: var(--muted); display: grid; place-items: center; cursor: pointer; }

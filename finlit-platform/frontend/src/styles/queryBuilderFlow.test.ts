@@ -2,25 +2,22 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-// Task #84: Rules for writing a query, then Start from an example, then Your query, with the same space between the three. The rules box carried a 16px bottom margin of its own
-// (34px above the examples, 18px below them), and on a phone nine stacked example cards pushed the query box down a screen and a half.
+// Task #84 set Rules, examples, query. Task #501 (2 Dec 2026) replaces that order with the brief's: guide, examples, Build your query, results,
+// save, My saved baskets, then the rules; on a phone the examples are one column (the brief), no longer a sideways row.
 const css = readFileSync(join(process.cwd(), "src/styles/qbuilder.css"), "utf8");
 const page = readFileSync(join(process.cwd(), "src/pages/QueryBuilder.tsx"), "utf8");
 
-describe("Query builder page flow", () => {
-  it("is Rules, then examples, then Your query", () => {
-    const r = page.indexOf("<QueryRules"), e = page.indexOf('className="qb-examples"'), q = page.indexOf('aria-label="Your query"');
-    expect(r).toBeGreaterThan(-1);
-    expect(e).toBeGreaterThan(r);
-    expect(q).toBeGreaterThan(e);
+describe("Query builder page flow (task #501)", () => {
+  it("is the guide, then the examples, then Build your query, then the save panel, My saved baskets and last the rules", () => {
+    const at = (s: string) => page.indexOf(s);
+    const order = [at("<QbGuide "), at('className="card qb-examples"'), at('className="card qb-ed"'), at('className="card qb-res"'), at('className="card qb-save"'), at("<BasketsView "), at("<QueryRules ")];
+    for (const i of order) expect(i).toBeGreaterThan(0);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
   });
-  it("the page gap is the only space between the sections (the rules box adds none)", () => {
-    expect(css).toMatch(/\.qb > \.qr-box \{ margin-bottom: 0; \}/);
-  });
-  it("on a phone the example cards are one swipeable row, declared after the base card rule so it wins", () => {
-    const base = css.indexOf(".qb-ex { display: grid;"), phone = css.lastIndexOf(".qb-ex { flex: 0 0 78%;");
-    expect(base).toBeGreaterThan(-1);
-    expect(phone).toBeGreaterThan(base);
-    expect(css).toMatch(/\.qb-chips \{ flex-wrap: nowrap; overflow-x: auto;/);
+  it("the examples are a grid: 3 even columns on a desktop (nine strategies, three rows), 2 on a tablet, 1 on a phone; the old sideways row is gone", () => {
+    expect(css).toMatch(/\.qb-exgrid \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); gap: 12px; \}/);
+    expect(css).toMatch(/@media \(max-width: 900px\) \{ \.qb-exgrid \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/);
+    expect(css).toMatch(/@media \(max-width: 640px\) \{[^@]*\.qb-exgrid, [^{]*\{ grid-template-columns: minmax\(0, 1fr\); \}/);
+    expect(css).not.toMatch(/\.qb-ex \{ flex: 0 0 78%;/);
   });
 });

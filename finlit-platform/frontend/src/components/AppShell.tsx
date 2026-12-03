@@ -8,7 +8,7 @@ import { useWatchlist } from "../lib/watchlist";
 import { usePortfolio } from "../lib/portfolio";
 import { DEMO } from "../lib/demo";
 import { useAlerts, useNotices } from "../lib/alerts";
-import { DASHBOARD, MENU, isHere, isNew, menuMatch, offeredTo, type NavItem } from "../lib/nav";
+import { DASHBOARD, MENU, isCompanyReport, isHere, isNew, menuMatch, offeredTo, type NavItem } from "../lib/nav";
 import { useIsGold } from "../lib/planGate";
 import { isBool, loadUi, removeUi, saveUi } from "../lib/persist";
 import { useMarkShell } from "../lib/shellPresence";
@@ -238,7 +238,9 @@ export function AppShell() {
         </>}
       </aside>
       {tip && <div className="side-tip" role="presentation" style={{ top: tip.top, left: tip.left }}>{tip.label}</div>}
-      <div className="shell-main"><Outlet /></div>
+      {/* task #502 (dev pack 44): "co-report" scopes the company report's surface, edge and contrast rules (styles/task502a.css) to
+          /stocks/{symbol}; it goes when the member moves to another page, so the still-loaded rules change nothing elsewhere */}
+      <div className={"shell-main" + (isCompanyReport(pathname) ? " co-report" : "")}><Outlet /></div>
     </div>
   );
 }

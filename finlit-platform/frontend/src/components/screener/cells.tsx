@@ -6,6 +6,7 @@ import { asOfText } from "../../lib/scoreBands";
 import { ratingOfScore, trendWord, type Item } from "../../lib/scoreScreen";
 import { prismWordBand, scoreBand } from "../../lib/scoreBands";
 import { LABEL_WORD, PRISM_STATUS_WORD, hasPrism, prismCell, prismReason } from "../../lib/scorePrism";
+import { formatSigned, trendTone } from "../../lib/trendTone";
 
 /** The Prism rating: the score with its rating word under it, in the rating's colour (task #258, SPEC §4; the word follows the score: Strong 80+, Healthy 65-79,
  *  Average 50-64, Weak 35-49, Poor below 35); a company without one says why and (Gold) links to its Prism page, which starts the calculation. */
@@ -30,9 +31,10 @@ export const PrismPart = ({ r, v, gold }: { r: Item; v: number | null | undefine
 export const PrismTrend = ({ r, score, gold, col }: { r: Item; score: number | null | undefined; gold: boolean; col: "st" | "lt" }) => {
   const word = trendWord(score);
   if (word && score != null) {
-    const sg = score > 0 ? "+" : score < 0 ? MINUS : "", v = Math.max(-100, Math.min(100, score)), tone = scoreBand(score);
-    return (<span className="pzs-tv" title={`${word} (${sg}${nf(Math.abs(score), 0)} on a scale of ${MINUS}100 to +100)${r.prism_tech_at ? `, as of ${asOfText(r.prism_tech_at)}` : ""}`}>
-      <span className={"pzs-tp " + tone}>{sg}{nf(Math.abs(score), 0)}</span>
+    // task #504 (file 45, S2/S4): the colour follows the view's own word on its -100..+100 scale (not the 0-100 Prism bands); round first, then sign (no "−0")
+    const v = Math.max(-100, Math.min(100, score)), tone = trendTone(score) ?? "flat", shown = formatSigned(score);
+    return (<span className="pzs-tv" title={`${word} (${shown} on a scale of ${MINUS}100 to +100)${r.prism_tech_at ? `, as of ${asOfText(r.prism_tech_at)}` : ""}`}>
+      <span className={"pzs-tp " + tone}>{shown}</span>
       <span className="pzs-tb" aria-hidden="true"><i className={tone} style={{ left: `${v < 0 ? 50 + v / 2 : 50}%`, width: `${Math.abs(v) / 2}%` }} /></span>
       <small>{word}</small></span>);
   }

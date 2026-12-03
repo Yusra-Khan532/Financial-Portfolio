@@ -190,9 +190,11 @@ describe("D2 · a Prism score is coloured by its word", () => {
 
 describe("C6 / C7 · the light amber chip and the dark edges (the items PR A left to this table)", () => {
   it("light: the amber chip uses the 4.8:1 token; dark: the rank tiles and peer boxes take the page frame, the company's own gold box keeps its edge", () => {
-    const css = read("stock/pack/peers502.css"), tokens = read("styles/ui-tokens.css");
-    expect(tokens).toContain(':root[data-theme="light"] { --ui-peer-amber-ink: #8a5a10; }');
-    expect(css).toContain(':root[data-theme="light"] .pc54 .pc54-tc b.tc.tc-side { --c: var(--ui-peer-amber-ink); }');
-    expect(css).toContain(':root:not([data-theme="light"]) .co-report .pc54 :is(.pc54-t, .pc54-pz > li.pc54-li:not(.me)) { border-color: var(--ui-cr-frame); }');
+    const css = read("stock/pack/peers502.css"), tokens = read("styles/ui-tokens.css"), prA = read("styles/task502a.css");
+    expect(tokens).toMatch(/:root\[data-theme="light"\] \{[^}]*--ui-cr-ink-amber: #8A5A10;/);                       // PR A's light amber, 4.8:1
+    expect(css).toContain(':root[data-theme="light"] .pc54 .pc54-tc b.tc.tc-side { --c: var(--ui-cr-ink-amber); }');
+    expect(css).toContain(':root:root[data-theme="dark"] .co-report .pc54 .pc54-pz > li.pc54-li:not(.me) { border-color: var(--frame); }');
+    expect(prA).toMatch(/\.co-report \{ --frame: var\(--ui-cr-frame\); \}/);                                         // --frame is the page frame there
+    expect(prA).toMatch(/\.co-report :is\(\.pc54-t,/);                                                                 // and the rank tiles get it from PR A
   });
 });

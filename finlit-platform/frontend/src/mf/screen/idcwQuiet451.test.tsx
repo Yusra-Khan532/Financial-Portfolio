@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Task #451 (team, 28 Nov 2026: "when clicking on the check box we can see this UI issue correct it. the 3rd image shows what we have to remove from the
 // content"): on the Mutual Fund Screener an IDCW row's stand-in figures (the same plan's Growth option's returns and score) no longer carry the words
-// "Growth option's returns (before payouts)" / "Growth option's score" under them. The figure is in italics with a dotted underline; the words stay in
+// "Growth option's returns (before payouts)" / "Growth option's score" under them. The figure is in italics (task #476: no dotted underline); the words stay in
 // the hover text and for screen readers, and the note under the table explains the italics.
 import { cleanup, render } from "@testing-library/react";
 import { readFileSync } from "node:fs";
@@ -63,5 +63,18 @@ describe("task #451: no Growth-option words under an IDCW row's figures on the s
   it("the italics style is scoped to the screener table", () => {
     const css = readFileSync(resolve(process.cwd(), "src/styles/task451.css"), "utf8");
     for (const rule of css.split("}").filter((r) => r.includes("{"))) expect(rule.trim().replace(/\/\*[\s\S]*?\*\//g, "").trim()).toMatch(/^\.mfs-table /);
+  });
+});
+
+describe("#476 no lines under the figures of the Mutual Fund Screener", () => {
+  const css = readFileSync(resolve(process.cwd(), "src/styles/task451.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  it("an IDCW row's Growth-option return and score are in italics, with no underline (the screenshot's dotted lines under 6.3%)", () => {
+    expect(css).not.toMatch(/text-decoration|underline/);
+    expect(css).toMatch(/\.mfs-table td \.mfs-grf451 \{[^}]*font-style: italic;/);
+    expect(css).toMatch(/\.mfs-table td \.mfs-pv\.mfs-pv-inh \{ font-style: italic; \}/);
+  });
+  it("the note under the table no longer speaks of an underline", () => {
+    expect(IDCW_NOTE).toBe("On an IDCW (payout) row, a return or score in italics is the same plan's Growth option's, before payouts.");
+    expect(IDCW_NOTE).not.toMatch(/underline|dotted|line/i);
   });
 });

@@ -50,7 +50,7 @@ const LINES: [string, string][] = [
   ["components/screener/ScreenerHead.tsx", "Filter every listed company by size, valuation, growth, debt, ownership and price trend."],
   ["components/screener/ScreenerHead.tsx", "Every company's Prism score, its four health parts and two trend views: filter, sort, compare."],
   ["pages/Discovery.tsx", "Companies grouped by what they are building, from their newest investor presentations."],
-  ["pages/QueryBuilder.tsx", "</code>; we check it as you type and list every match."],
+  ["pages/QueryBuilder.tsx", "Find companies that match your investment criteria."],   // task #501: the brief's description
   // pages/Baskets.tsx's line went with the page: My baskets is a drop-down on the Query builder page (founder, 25 Nov 2026)
   ["pages/Premium.tsx", "Gold research tools, kept up to date from the same sources our analysts use."],
   ["pages/Markets.tsx", "This week's company disclosures, and every index against its own history, with commodity indices."],

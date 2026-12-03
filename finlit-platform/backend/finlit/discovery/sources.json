@@ -1,5 +1,5 @@
 {
- "source": "Investor Presentation Keyword Directory v3 (task #267 attachment): Part 2, Earnings Call Transcript Keywords (87 keywords in 8 buckets) and Part 3, Results Filing Keywords (101 keywords in 7 buckets), each keyword with its related terms and what to verify, read from the PDF's tables by scripts/build_discovery_sources.py.",
+ "source": "Investor Presentation Keyword Directory (Extended; task #495 attachment, 1 Dec 2026: 613 keywords in 50 buckets): Part 2, Earnings Call Transcript Keywords (87 keywords in 8 buckets) and Part 3, Results Filing Keywords (113 keywords in 7 buckets), each keyword with its related terms and what to verify, read from the PDF's tables by scripts/build_discovery_sources.py.",
  "calls": {
   "buckets": {
    "Call: Management Guidance & Outlook": [
@@ -3801,6 +3801,258 @@
       "commodity spreads"
      ],
      "verify": "Check commodity sensitivity and cost position."
+    },
+    {
+     "keyword": "SaaS and software metrics",
+     "related": [
+      "ARR",
+      "net revenue retention",
+      "gross revenue retention",
+      "customer count",
+      "churn",
+      "annual recurring revenue",
+      "CAC payback",
+      "subscription revenue",
+      "remaining performance obligations",
+      "RPO",
+      "deferred revenue",
+      "rule of 40",
+      "average revenue per customer",
+      "billings",
+      "bookings"
+     ],
+     "verify": "Check ARR quality, net retention and cash burn; separate subscription from one-off services."
+    },
+    {
+     "keyword": "Payments and fintech metrics",
+     "related": [
+      "TPV",
+      "total payment value",
+      "take rate",
+      "GMV",
+      "transaction volumes",
+      "payment success rate",
+      "merchant count",
+      "active users",
+      "disbursements",
+      "credit cost",
+      "contribution margin",
+      "revenue per user",
+      "gross take rate",
+      "net take rate",
+      "monthly transacting users"
+     ],
+     "verify": "Check take-rate trend, credit losses and regulatory constraints on monetisation."
+    },
+    {
+     "keyword": "Consumer internet and platform metrics",
+     "related": [
+      "GOV",
+      "gross order value",
+      "GMV",
+      "monthly active users",
+      "MAU",
+      "average order value",
+      "AOV",
+      "contribution margin",
+      "adjusted EBITDA",
+      "order frequency",
+      "customer acquisition cost",
+      "delivery cost per order",
+      "take rate",
+      "repeat rate",
+      "advertising revenue"
+     ],
+     "verify": "Compare contribution margin with cash burn and check order growth quality."
+    },
+    {
+     "keyword": "Agri-input and fertiliser metrics",
+     "related": [
+      "sales volume",
+      "realisation per tonne",
+      "subsidy receivables",
+      "subsidy income",
+      "gas cost",
+      "plant utilisation",
+      "nutrient-based subsidy rate",
+      "channel inventory",
+      "tonnage sold",
+      "agrochemical volumes",
+      "seed sales",
+      "kharif sales",
+      "rabi sales",
+      "monsoon impact",
+      "stock days"
+     ],
+     "verify": "Check subsidy receivable days, channel inventory and monsoon-linked demand."
+    },
+    {
+     "keyword": "Sugar and ethanol metrics",
+     "related": [
+      "cane crushed",
+      "sugar recovery",
+      "sugar production",
+      "ethanol production",
+      "ethanol realisation",
+      "distillery capacity",
+      "molasses",
+      "bagasse",
+      "cane arrears",
+      "sugar realisation",
+      "FRP",
+      "ethanol sales volume",
+      "inventory of sugar",
+      "power exports",
+      "stock days"
+     ],
+     "verify": "Check cane arrears, ethanol allocation and the share of profit from ethanol."
+    },
+    {
+     "keyword": "Capital goods and electrical equipment metrics",
+     "related": [
+      "order inflow",
+      "order backlog",
+      "book-to-bill",
+      "execution rate",
+      "capacity utilisation",
+      "MVA capacity",
+      "export orders",
+      "order book to sales",
+      "unexecuted orders",
+      "backlog conversion",
+      "raw-material pass-through",
+      "bid pipeline",
+      "L1 position",
+      "projects commissioned",
+      "working capital days"
+     ],
+     "verify": "Separate order inflow from executable backlog and check raw-material pass-through clauses."
+    },
+    {
+     "keyword": "Data centre and cloud metrics",
+     "related": [
+      "contracted MW",
+      "commissioned MW",
+      "utilisation",
+      "rack count",
+      "revenue per MW",
+      "PUE",
+      "occupancy",
+      "power cost pass-through",
+      "customer concentration",
+      "capacity under construction",
+      "take-up",
+      "pre-commitments",
+      "revenue per rack",
+      "IT load",
+      "leased capacity"
+     ],
+     "verify": "Check contracted versus commissioned capacity and customer concentration."
+    },
+    {
+     "keyword": "EV and battery metrics",
+     "related": [
+      "EV volumes",
+      "EV mix",
+      "average selling price",
+      "battery GWh capacity",
+      "cell output",
+      "battery pack volumes",
+      "subsidy dependence",
+      "swap count",
+      "charging points installed",
+      "cost per kWh",
+      "waiting period",
+      "EV registrations",
+      "export volumes",
+      "gross margin per vehicle",
+      "cell yield"
+     ],
+     "verify": "Check subsidy dependence, unit economics and in-house versus bought-in battery content."
+    },
+    {
+     "keyword": "Defence and aerospace metrics",
+     "related": [
+      "order book",
+      "order inflow",
+      "indigenous content",
+      "export share",
+      "defence share of revenue",
+      "delivery schedule",
+      "milestone billing",
+      "unexecuted order book",
+      "qualification status",
+      "DAC approvals",
+      "customer concentration",
+      "advance from customers",
+      "Make in India content",
+      "execution cycle",
+      "offset obligations"
+     ],
+     "verify": "Check binding orders, delivery schedule slippage and dependence on a single customer."
+    },
+    {
+     "keyword": "Electronics and EMS metrics",
+     "related": [
+      "revenue per customer",
+      "customer concentration",
+      "capacity utilisation",
+      "PLI incentive income",
+      "PLI receivable",
+      "export share",
+      "box build share",
+      "component content",
+      "working capital days",
+      "inventory days",
+      "import dependence",
+      "programme wins",
+      "yield",
+      "assembly lines",
+      "OEM schedules"
+     ],
+     "verify": "Check PLI income share of profit, customer concentration and working capital."
+    },
+    {
+     "keyword": "Telecom infrastructure and fibre metrics",
+     "related": [
+      "tower count",
+      "tenancy ratio",
+      "fibre route km",
+      "homes passed",
+      "broadband subscribers",
+      "ARPU",
+      "churn",
+      "capex per home passed",
+      "fibre capacity utilisation",
+      "towers under construction",
+      "operator concentration",
+      "energy cost",
+      "lease rentals",
+      "cost per tenancy",
+      "network uptime"
+     ],
+     "verify": "Check tenancy trend, counterparty credit risk and capex intensity."
+    },
+    {
+     "keyword": "Healthcare delivery and diagnostics metrics",
+     "related": [
+      "ARPOB",
+      "bed occupancy",
+      "ALOS",
+      "beds added",
+      "revenue per patient",
+      "test volumes",
+      "same-lab growth",
+      "payer mix",
+      "international patient revenue",
+      "collection centres",
+      "EBITDA per bed",
+      "doctor retention",
+      "patient footfall",
+      "procedure volumes",
+      "insurance share"
+     ],
+     "verify": "Check bed additions, occupancy and payer mix; separate same-facility growth from new capacity."
     }
    ]
   }

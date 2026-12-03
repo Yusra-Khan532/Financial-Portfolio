@@ -161,13 +161,14 @@ def summarize(rows: List[Dict[str, Any]], score_locked: bool) -> Dict[str, Any]:
         finals = [(r["score"]["final"], dec(r["current"]) if r["current"] is not None else Decimal(1)) for r in rows if r.get("score") and r["score"].get("final") is not None and (r["current"] is not None or not valued)]   # followed funds only: every fund counts the same
         scored = len(finals)
         n_eff = n if not valued else n - followed       # beside funds that have a value, followed ones stay out of the weighted score
+        left = n - n_eff                                 # task #493 (C3): how many funds with no units the score leaves out, said on the page
         if n_eff and scored == n_eff and sum(w for _, w in finals) > 0:
             tot = sum(w for _, w in finals)
             val = round(float(sum(Decimal(str(f)) * w for f, w in finals) / tot), 1)
-            out["score"] = {"locked": False, "value": val, "label": label_of(val), "why": None, "funds": n_eff}
+            out["score"] = {"locked": False, "value": val, "label": label_of(val), "why": None, "funds": n_eff, "leftOut": left}
         else:
             missing = n_eff - scored
-            out["score"] = {"locked": False, "value": None, "label": None, "funds": scored,
+            out["score"] = {"locked": False, "value": None, "label": None, "funds": scored, "leftOut": left,
                             "why": f"{missing} of {n_eff} funds {'has' if missing == 1 else 'have'} no score, so a portfolio score is not shown." if n_eff else None}
     return out
 
