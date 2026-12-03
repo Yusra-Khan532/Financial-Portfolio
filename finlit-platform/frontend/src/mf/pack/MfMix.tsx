@@ -11,7 +11,7 @@ import { WideBox } from "../../portfolio/pack/DivPack";
 import { TrendCard } from "../Spread";
 import type { Card } from "../../lib/pulsePack";
 import type { MfSpread } from "../../lib/mfPortfolio";
-import { shortFund } from "../../lib/mfPack";
+import { basisLine, leftOutLine, mixName } from "../../lib/mfPack";
 import { codeText } from "../../lib/companyLabel";
 import { FitStack } from "./FitStack";
 import { holdingName, holdingShort } from "../../lib/holdingName";
@@ -77,8 +77,15 @@ export function gridCount(rows: { name: string }[], level: Level) {
   return andList([countOf(n, level === "macro" ? "macro sector" : "sector"), ...extra]);
 }
 
+/** Task #493 (C3, C4): how the funds count in every reading here, in words: by value or the same (with the server's reason), the funds with no units left
+ *  out by name, and that the plans and folios of one fund count once. */
+export function countLine(sp: MfSpread): string {
+  const once = sp.holdings && sp.holdings > sp.count ? `Your ${sp.holdings} holdings make ${countOf(sp.count, "fund")}: the plans and folios of one fund count once.` : "";
+  return [basisLine(sp.basis, sp.basisWhy), once, leftOutLine(sp.leftOut)].filter(Boolean).join(" ");
+}
+
 function rest(sp: MfSpread) {
-  const nm = new Map(sp.funds.map((f) => [f.code, shortFund(f.name)]));
+  const nm = new Map(sp.funds.map((f) => [f.code, mixName(f)]));
   const missing = sp.coverage.missing.map((c) => sp.funds.find((f) => f.code === c)).filter(Boolean) as MfSpread["funds"];
   const other = 1 - sp.knownShares - missing.reduce((a, f) => a + f.weight / 100, 0);
   const parts = [other > 0.0005 ? `debt, cash and gold (${p0(other)})` : null, ...missing.map((f) => `${nm.get(f.code)}, not loaded (${Math.round(f.weight)}%)`)].filter(Boolean);
@@ -99,7 +106,7 @@ export function OwnSection({ sp, level, onLevel, readingOf, gold, mfOnly }: { sp
   const cards: Card[] = [];
   if (top) cards.push({ kind: "insight", title: `${top.name} leads underneath`, text: `${p1(top.total)} of your list sits in ${top.name}, through ${top.n} companies across your funds.` });
   cards.push({ kind: small < 0.15 ? "insight" : "watch", title: small < 0.15 ? "Few micro companies underneath" : "Many micro companies underneath", text: `${p0(small)} of the shares sit in micro companies, below ₹10,000 Cr. Fund categories rank companies instead, so a fund's category and these sizes can differ.` });
-  cards.push({ kind: "insight", title: "Weights follow the fund files", text: `From each fund house's latest monthly file, each fund counting ${sp.basis === "value" ? "by the value of your units" : "the same"}.${sp.coverage.notMatched ? ` ${sp.coverage.notMatched} share ${sp.coverage.notMatched === 1 ? "ISIN is" : "ISINs are"} not matched to a listed company: counted as "Not sized".` : ""}` });
+  cards.push({ kind: "insight", title: "Weights follow the fund files", text: `From each fund house's latest monthly file. ${countLine(sp)}${sp.coverage.notMatched ? ` ${sp.coverage.notMatched} share ${sp.coverage.notMatched === 1 ? "ISIN is" : "ISINs are"} not matched to a listed company: counted as "Not sized".` : ""}` });
   return (
     <Section id="mfp-own" hide title="What your funds own: sector and size" help="The shares inside your funds, added up from each fund house's latest monthly file, by NSE sector and company size. Each chip is one company." how="Darker cells hold more of your list. A chip's dot is its reading on your plan; +N more opens the rest of the cell."
       sub={`The shares inside your funds, added up from each fund house's latest monthly file. ${mfOnly || !gold ? "Each chip is one company." : "Each chip is one company; its dot shows its FinLit Prism band."} Darker cells hold more of your list.`}>
@@ -138,7 +145,7 @@ export function SpreadSection({ sp }: { sp: MfSpread }) {
   if (r.theme.theme) cards.push({ kind: "insight", title: r.houses.word === "Leans on one" ? "One theme, two fund houses" : "One theme twice", text: `${r.theme.funds.length} funds follow the ${r.theme.theme} theme; ${r.houses.top} runs ${r.houses.count} of your funds.` });
   return (
     <Section id="mfp-spread" hide title="How spread are your funds?" help="Six readings across your funds, from how their NAVs move to what sits inside them." how="Each card is a word, a figure and one line. Together they say whether the funds are as different as their labels."
-      sub={`Six readings across your ${sp.count} funds, from how their NAVs move to what sits inside them. ${sp.basis === "value" ? "Funds count by the value of your units." : "Each fund counts the same until units are added."}`}>
+      sub={`Six readings across your ${countOf(sp.count, "fund")}, from how their NAVs move to what sits inside them. ${countLine(sp)}`}>
       <div className="mfm-reads">{readingTiles(sp).map((t) => <div key={t.k} className="mfm-read"><p className="sp-cap">{t.label}</p><p className="mfm-rw"><b>{t.word}</b> <span>{t.fig}</span></p><p className="mfm-rl">{t.line}</p></div>)}</div>
       <Insights items={cards} scope="mf.spread" />
     </Section>
@@ -150,14 +157,14 @@ export function SpreadSection({ sp }: { sp: MfSpread }) {
 export const sliceLabel = (v: number) => ({ pct: v >= 0.04, word: v >= 0.14 });
 const MIX: [string, string, string][] = [["shares", "Shares", "s"], ["debt", "Debt and money market", "d"], ["other", "Gold and other", "o"], ["sharesUnknown", "Not loaded", "u"]];
 export function MoneySection({ sp }: { sp: MfSpread }) {
-  const nm = (n: string) => shortFund(n);
+  const nm = (f: MfSpread["funds"][number]) => mixName(f);
   return (
     <Section id="mfp-money" hide title="What your money is in" help="Your list split into shares, debt and money market, and gold and other, from each fund's latest monthly file." how="The top bar is the whole list; one bar per fund below it. Grey stripes: a fund whose file is not loaded."
-      sub={`Each fund's latest monthly file, each fund counting ${sp.basis === "value" ? "by the value of your units" : "the same"}.`}>
+      sub={`Each fund's latest monthly file. ${countLine(sp)}`}>
       <FitStack as="div" className="mfm-stack big" role="img" aria-label={MIX.filter(([k]) => sp.mix[k as keyof MfSpread["mix"]] > 0.0005).map(([k, l]) => `${l} ${p0(sp.mix[k as keyof MfSpread["mix"]])}`).join(", ")}>
         {MIX.map(([k, l, c]) => { const v = sp.mix[k as keyof MfSpread["mix"]], t = sliceLabel(v); return v > 0.0005 ? <i key={k} className={"mfm-" + c} style={{ width: `${v * 100}%` }} title={`${l} ${p0(v)}`}>{t.pct && <b>{p0(v)}</b>}{t.word && <small>{l}</small>}</i> : null; })}</FitStack>
       <div className="mfm-fbars">{sp.funds.map((f) => { const a = f.assetSplit, t = a ? (a.equity ?? 0) + (a.debt ?? 0) + (a.cash ?? 0) + (a.other ?? 0) : 0;
-        return <div key={f.code} className="mfm-fb"><b>{nm(f.name)}</b>{a && t ? <FitStack className="mfm-stack">{[["s", (a.equity ?? 0) / t, "Shares"], ["d", ((a.debt ?? 0) + (a.cash ?? 0)) / t, "Debt"], ["o", (a.other ?? 0) / t, "Gold and other"]].map(([c, v, l]) =>
+        return <div key={f.code} className="mfm-fb"><b>{nm(f)}</b>{a && t ? <FitStack className="mfm-stack">{[["s", (a.equity ?? 0) / t, "Shares"], ["d", ((a.debt ?? 0) + (a.cash ?? 0)) / t, "Debt"], ["o", (a.other ?? 0) / t, "Gold and other"]].map(([c, v, l]) =>
           (v as number) > 0.005 ? <i key={c as string} className={"mfm-" + c} style={{ width: `${(v as number) * 100}%` }} title={`${l} ${p0(v as number)}`}>{(v as number) > 0.12 ? <><span className="mfm-w">{l} </span><span>{p0(v as number)}</span></> : ""}</i> : null)}</FitStack>
           : <span className="mfm-stack"><i className="mfm-u" style={{ width: "100%" }}>Holdings not loaded yet</i></span>}</div>; })}</div>
       <p className="sp-note"><i className="mfm-key mfm-s" /> Shares · <i className="mfm-key mfm-d" /> Debt and money market · <i className="mfm-key mfm-o" /> Gold and other · <i className="mfm-key mfm-u" /> Not loaded</p>
@@ -172,7 +179,7 @@ export function SectorsInside({ sp, level, onLevel }: { sp: MfSpread; level: Lev
   const max = Math.max(0.0001, ...funds.flatMap((f) => Object.values(sp.perFund?.[String(f.code)]?.[level] ?? {})));
   const top = (code: number) => Object.entries(sp.perFund?.[String(code)]?.[level] ?? {}).sort((a, b) => b[1] - a[1])[0];
   const cards: Card[] = [];
-  const leans = funds.map((f) => [shortFund(f.name), top(f.code)] as const).filter(([, t]) => t);
+  const leans = funds.map((f) => [mixName(f), top(f.code)] as const).filter(([, t]) => t);
   if (leans.length) cards.push({ kind: "insight", title: "Each fund has its own lean", text: leans.map(([n, t]) => `${n}: ${t![0]} ${p0(t![1])}`).join("; ") + "." });
   const shared = rows.find((r) => funds.filter((f) => (sp.perFund?.[String(f.code)]?.[level]?.[r.name] ?? 0) > 0.15).length >= 2);
   if (shared) cards.push({ kind: "watch", title: `${shared.name} sits in ${funds.filter((f) => (sp.perFund?.[String(f.code)]?.[level]?.[shared.name] ?? 0) > 0.15).length} funds`, text: `More than 15% of each of those funds is in ${shared.name}.` });
@@ -182,11 +189,11 @@ export function SectorsInside({ sp, level, onLevel }: { sp: MfSpread; level: Lev
       <LevelSwitch level={level} onLevel={onLevel} sp={sp} />
       <WideBox title="Sectors inside each fund"><table className="sp-tb mfm-heat">
         <thead><tr><th scope="col">Fund</th>{rows.map((r) => <th key={r.name} scope="col"><span>{r.name}</span></th>)}</tr></thead>
-        <tbody>{funds.map((f) => <tr key={f.code}><th scope="row">{shortFund(f.name)}</th>{rows.map((r) => { const v = sp.perFund?.[String(f.code)]?.[level]?.[r.name] ?? 0;
+        <tbody>{funds.map((f) => <tr key={f.code}><th scope="row">{mixName(f)}</th>{rows.map((r) => { const v = sp.perFund?.[String(f.code)]?.[level]?.[r.name] ?? 0;
           return <td key={r.name} style={{ ["--mfm-a" as string]: String((v / max) * 0.7) }}>{v >= 0.005 ? p0(v) : v > 0 ? "<1%" : "–"}</td>; })}</tr>)}
           <tr className="mfm-list"><th scope="row">Your list</th>{rows.map((r) => <td key={r.name}>{p0(listRow[r.name])}</td>)}</tr></tbody>
       </table></WideBox>
-      {sp.coverage.missing.length > 0 && <p className="sp-note">Not loaded yet, so not in this grid: {sp.coverage.missing.map((c) => shortFund(sp.funds.find((f) => f.code === c)?.name)).join(", ")}.</p>}
+      {sp.coverage.missing.length > 0 && <p className="sp-note">Not loaded yet, so not in this grid: {sp.coverage.missing.map((c) => mixName(sp.funds.find((f) => f.code === c))).join(", ")}.</p>}
       <Insights items={cards} scope="mf.secin" />
     </Section>
   );
@@ -206,7 +213,7 @@ export function pairRead(sp: MfSpread, a: number, b: number) {
   const same = [fa.category === fb.category ? "the same category" : "different categories", fa.amc === fb.amc ? "the same fund house" : "different fund houses"];
   const shared = !ov ? "One of them has no holdings loaded, so shared stocks are not known." : ov.n === 0 ? "They hold none of the same stocks."
     : `They keep ${ov.pct > 0 && ov.pct < 0.5 ? "less than 1" : Math.round(ov.pct)}% of their money in the same ${countOf(ov.n, "stock")}.`;
-  return { a: shortFund(fa.name), b: shortFund(fb.name), v, fig: corr2(v), words: pairWords(v), more: `${shared} ${cap1(same[0])}, ${same[1]}.` };
+  return { a: mixName(fa), b: mixName(fb), v, fig: corr2(v), words: pairWords(v), more: `${shared} ${cap1(same[0])}, ${same[1]}.` };
 }
 export function pairText(sp: MfSpread, a: number, b: number) {
   const r = pairRead(sp, a, b);
@@ -218,7 +225,7 @@ function Reader({ sp, pick, big }: { sp: MfSpread; pick: [number, number] | null
     {r ? <><p className="mfm-rn">{r.a} <span>and</span> {r.b}</p><p className="mfm-rv"><b>{r.fig}</b> <span className="mfm-cwd">{r.words}</span></p><p className="mfm-rm">{r.more}</p></> : <p>Tap a cell.</p>}</div>;
 }
 export function MoveSection({ sp }: { sp: MfSpread }) {
-  const codes = sp.together.codes, nm = (c: number) => shortFund(sp.funds.find((f) => f.code === c)?.name);
+  const codes = sp.together.codes, nm = (c: number) => mixName(sp.funds.find((f) => f.code === c));
   const [pick, setPick] = useState<[number, number] | null>(codes.length > 1 ? [codes[0], codes[1]] : null), [full, setFull] = useState(false);
   const isOn = (a: number, b: number) => !!pick && ((pick[0] === a && pick[1] === b) || (pick[0] === b && pick[1] === a));
   // task #389 (file 32, Update 25 Nov row 6): open at any list size; Expand ⤢ shows the same grid on its own screen (big cells), with the reader kept beside it
@@ -228,7 +235,7 @@ export function MoveSection({ sp }: { sp: MfSpread }) {
         <button type="button" aria-label={`${nm(a)} and ${nm(b)}: ${corr2(sp.together.C[i][j])}, ${corrWord(Math.round(sp.together.C[i][j] * 100) / 100)} linked`} onClick={() => setPick([a, b])}>{corr2(sp.together.C[i][j])}</button></td>)}</tr>)}</tbody></table>;
   return (
     <Section id="mfp-move" hide title="How your funds move together" help="How closely each pair of your equity-type funds has moved, from weekly NAV changes over the past year. Liquid and overnight funds are left out." how="1.00: in step; near 0: unrelated. Tap a cell to read the pair: its correlation in words, the stocks they share, and whether they are the same category or fund house."
-      sub={`Weekly NAV changes of each fund's Growth option, past year (${sp.together.weeks} weeks). Liquid funds are left out.`}>
+      sub={`Weekly NAV changes of each fund's Growth option, past year (${sp.together.weeks} weeks). Liquid funds are left out.${sp.holdings && sp.holdings > sp.count ? " The plans and folios of one fund are one row." : ""}${leftOutLine(sp.leftOut) ? " " + leftOutLine(sp.leftOut) : ""}`}>
       {codes.length > 1 ? <>
         <div className="mfm-gxrow"><button type="button" className="eqv-gx" aria-haspopup="dialog" aria-expanded={full} onClick={() => setFull(true)}>Expand <span aria-hidden="true">⤢</span></button></div>
         <div className="mfm-pair"><Scroll label="how your funds move together">{grid(false)}</Scroll><Reader sp={sp} pick={pick} /></div>
@@ -249,7 +256,7 @@ export function noneLine(names: string[]) {
   return `${countOf(names.length, "pair")} of funds ${names.length === 1 ? "shares" : "share"} no stocks: ${shown}.`;
 }
 export function SharedSection({ sp }: { sp: MfSpread }) {
-  const nm = (c: number) => shortFund(sp.funds.find((f) => f.code === c)?.name);
+  const nm = (c: number) => mixName(sp.funds.find((f) => f.code === c));
   const { cards, none } = sharedPairs(sp), th = sp.readings.theme, [all, setAll] = useState(false);
   const cap = capRows(cards, CAP_DEFAULT, all);
   const corr = (a: number, b: number) => { const i = sp.together.codes.indexOf(a), j = sp.together.codes.indexOf(b); return i >= 0 && j >= 0 ? sp.together.C[i][j] : null; };
@@ -277,7 +284,7 @@ export function SizesSection({ sp }: { sp: MfSpread }) {
   return (
     <Section id="mfp-sizes" hide title="Large, mid, small and micro" help="The shares inside each fund by company size, on FinLit's ₹ rule: large above ₹75,000 Cr, mid ₹25,000 to 75,000 Cr, small ₹10,000 to 25,000 Cr, micro below ₹10,000 Cr." how="One bar per fund: large, mid, small and micro, then cash, debt and gold in grey. The list's total adds up the shares only."
       sub="One bar per fund; the list's total is for the shares only.">
-      <div className="mfm-fbars">{funds.map((f) => <div key={f.code} className="mfm-fb"><b>{shortFund(f.name)}</b>{row(sp.perFund![String(f.code)].size)}</div>)}
+      <div className="mfm-fbars">{funds.map((f) => <div key={f.code} className="mfm-fb"><b>{mixName(f)}</b>{row(sp.perFund![String(f.code)].size)}</div>)}
         <div className="mfm-fb total"><b>Your list, shares only</b>{row({ Large: sp.size.Large / (tot || 1), Mid: sp.size.Mid / (tot || 1), Small: sp.size.Small / (tot || 1), Micro: micro / (tot || 1) })}</div></div>
       <p className="sp-note"><i className="mfm-key mfm-zL" /> Large · <i className="mfm-key mfm-zM" /> Mid · <i className="mfm-key mfm-zS" /> Small · <i className="mfm-key mfm-zX" /> Micro · <i className="mfm-key mfm-zO" /> Cash, debt and gold.
         Sizes follow FinLit's ₹ rule on the company's market value. SEBI's fund categories rank companies instead (the top 100 large, the next 150 mid), so a fund's category and these sizes can differ.</p>
@@ -324,7 +331,7 @@ export function MixSubTabs({ sp, level, onLevel }: { sp: MfSpread; level: Level;
 // ------------------------------------------------------------------------------------------------ 8 Biggest stocks, 9 Trend
 export type Big = { name: string; symbol: string | null; macro: string | null; size: string | null; w: number; funds: number[] };
 export function BiggestSection({ rows, sp, readingOf, gold, mfOnly }: { rows: Big[]; sp: MfSpread; readingOf: (s: string | null) => Reading; gold: boolean; mfOnly?: boolean }) {
-  const [all, setAll] = useState(false), nm = (c: number) => shortFund(sp.funds.find((f) => f.code === c)?.name);
+  const [all, setAll] = useState(false), nm = (c: number) => mixName(sp.funds.find((f) => f.code === c));
   const shown = all ? rows : rows.slice(0, 5);
   return (
     <Section id="mfp-biggest" hide title="Biggest stocks underneath" help="The largest holdings across your funds: each company's weight inside each fund times the fund's share of your list, added up." how={`"Of your funds" is that share of your list. The reading is the company's FinLit Prism score, on a plan that has it.`}
@@ -345,7 +352,7 @@ export function TrendUnder({ sp, gold }: { sp: MfSpread; gold: boolean }) {
   const rated = sp.trend.all.rated, n = sp.trend.all.n;
   return (
     <section className="sp-sec" aria-labelledby="mfp-trend"><details className="mfm-fold"><summary><span><h2 id="mfp-trend">Short- and long-term trend underneath<span className="mfm-ti" onClick={(e) => e.preventDefault()}><Info about="Short- and long-term trend underneath" text="How the stocks inside your funds are trending, by their share of your funds: the long-term trend over months and the short-term trend over the last few weeks, from FinLit Prism's technical view." how="It describes past prices, not what comes next." /></span></h2><small>{rated} of {n} stocks rated, by share of your funds. From FinLit Prism's technical views.</small></span><span className="sp-show">Show ▾</span></summary>
-      <TrendCard matrix t={sp.trend} nm={(c) => shortFund(sp.funds.find((f) => f.code === c)?.name)} /></details></section>
+      <TrendCard matrix t={sp.trend} nm={(c) => mixName(sp.funds.find((f) => f.code === c))} /></details></section>
   );
 }
 

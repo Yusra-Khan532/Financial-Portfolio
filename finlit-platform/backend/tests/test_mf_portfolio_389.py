@@ -166,7 +166,7 @@ async def test_route_index_fund_against_its_index_and_liquid_falls_taken_blank(a
     await _route_data(app)
     c = await signed_in(app, "r389@example.com", plan="silver")
     for code in (BASE + 1, BASE + 2, BASE + 3):
-        assert (await c.post(URL, json={"code": code, "units": "100"})).status_code == 201
+        assert (await c.post(URL, json={"pf": "main", "code": code, "units": "100"})).status_code == 201
     body = (await c.get(URL + "/risk")).json()
     by = {f["code"]: f for f in body["funds"]}
     ix, liq, flexi = by[BASE + 1], by[BASE + 2], by[BASE + 3]
@@ -187,7 +187,7 @@ async def test_route_index_fund_without_its_index_closes_is_a_stand_in(app, monk
         return None if code == "NIF50" else await real(a, code, *k, **kw)
     monkeypatch.setattr(indices, "_fetch_levels", no_n50)
     c = await signed_in(app, "r389b@example.com", plan="silver")
-    assert (await c.post(URL, json={"code": BASE + 1, "units": "100"})).status_code == 201
+    assert (await c.post(URL, json={"pf": "main", "code": BASE + 1, "units": "100"})).status_code == 201
     ix = (await c.get(URL + "/risk")).json()["funds"][0]
     assert (ix["benchmark"], ix["standIn"]) == ("Nifty 500", True) and "Nifty 50 it tracks has no index closes" in ix["benchWhy"] and ix["betaOwn"] is not None
 
@@ -207,7 +207,7 @@ async def test_route_diversification_names_come_from_the_master(app, monkeypatch
         return held if code == BASE + 3 else None
     monkeypatch.setattr(portfolios, "get_portfolio", get)
     c = await signed_in(app, "r389c@example.com", plan="silver")
-    assert (await c.post(URL, json={"code": BASE + 3, "units": "100"})).status_code == 201
+    assert (await c.post(URL, json={"pf": "main", "code": BASE + 3, "units": "100"})).status_code == 201
     body = (await c.get(URL + "/diversification")).json()
     names = {s["name"] for s in body["topStocks"]}
     assert names == {"Zeta Ports & Special Economic Zone Ltd", "Unmatched Co Ltd"}

@@ -33,7 +33,7 @@ export function FundsGlance({ pf = "all" }: { pf?: string }) {
   const d = q.data;
   const g = useMemo(() => d ? mfGlance(d.holdings.map((h) => ({ code: h.code, name: h.name, weight: h.weight, r1y: h.returns.r1y, score: h.score.final, label: h.score.label, locked: h.score.locked, parts: h.score.parts })),
     { value: d.summary.score.value, label: d.summary.score.label, locked: d.summary.score.locked }) : null, [d]);
-  const nameOf = (code: number) => shortFund(d?.holdings.find((h) => h.code === code)?.name ?? null) || `Scheme ${code}`;
+  const nameOf = (code: number) => sp.data?.funds?.find((f) => f.code === code)?.label || shortFund(d?.holdings.find((h) => h.code === code)?.name ?? null) || `Scheme ${code}`;   // task #493 (C4): one row per scheme
 
   if (!silver) return (
     <Card id="mfglance" title="Your mutual funds at a glance">

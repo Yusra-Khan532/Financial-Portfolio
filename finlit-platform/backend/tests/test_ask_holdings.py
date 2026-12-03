@@ -173,7 +173,7 @@ async def test_etf_and_mutual_fund_look_through_give_the_right_percent_and_date(
     _, uid = await member(app, "hold-3@example.com")
     await isins(app)
     await fund(app, code=880001, name="Parag Parikh Flexi Cap Fund", isin="INF879O01027", family="fam:ppfas-flexi", nav=80.0, pct=4.1)
-    await fund(app, code=880002, name="Other Large Cap Fund", isin="INF000A01011", family="fam:other-large", nav=50.0, pct=7.25)
+    await fund(app, code=880002, name="Other Large Cap Fund", isin="INF000A88002", family="fam:other-large", nav=50.0, pct=7.25)   # its own ISIN: test_mfportfolio_api matches INF000A01011 to one fund
     await hold_fund(app, uid, 880001, units=2000)                            # 2,000 x ₹80 = ₹1,60,000; 4.1% of it = ₹6,560
     await hold_fund(app, uid, 880002, units=300, sold=100)                   # 200 units left
     await etf(app, uid, symbol="NIFTYBEES", isin="INF204KB14I2", family="fam:niftybees", qty=180, price=280.0, pct=9.8)

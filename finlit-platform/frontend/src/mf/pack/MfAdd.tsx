@@ -109,7 +109,7 @@ function Choice({ name, legend, values, value, onChange }: { name: string; legen
 }
 
 /** The small step after a pick: plan, option, and the optional buy. */
-export function PlanOptionDialog({ g, onClose, onDone }: { g: FundGroup; onClose: () => void; onDone: (msg: string) => void }) {
+export function PlanOptionDialog({ g, pf, onClose, onDone }: { g: FundGroup; /** task #493 (A2): the platform the buy goes to */ pf: string; onClose: () => void; onDone: (msg: string) => void }) {
   const w = useMfWrites(), id = useId();
   const [pick, setPick] = useState(() => firstPick(g)), [qty, setQty] = useState(""), [nav, setNav] = useState(""), [on, setOn] = useState(""), [err, setErr] = useState("");
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); }; addEventListener("keydown", k); return () => removeEventListener("keydown", k); }, [onClose]);
@@ -121,7 +121,7 @@ export function PlanOptionDialog({ g, onClose, onDone }: { g: FundGroup; onClose
     const b = buyOf(qty, nav, on);
     if (!b.ok) { setErr(b.why); return; }
     try {
-      const r = await w.add.mutateAsync(b.lot ? { code: v.code, ...b.lot } : { code: v.code, follow: true });
+      const r = await w.add.mutateAsync(b.lot ? { code: v.code, ...b.lot, pf } : { code: v.code, follow: true });
       onDone(r.merged ? "That fund is already in your list." : `${g.name} (${v.plan}, ${v.option}) added.`); onClose();
     } catch (x) { setErr(errText(x)); }
   };
@@ -150,7 +150,7 @@ const blank = (n: number): Row => ({ n, g: null, plan: "", option: "", qty: "" }
 export const SEVERAL_ROWS = 5, SEVERAL_MAX = 20;
 
 /** "Add several": a table, one fund a row, each with its plan, option and optional units; added together, one after another. */
-export function AddSeveralDialog({ onClose, onDone, room }: { onClose: () => void; onDone: (msg: string) => void; room?: number }) {
+export function AddSeveralDialog({ pf, onClose, onDone, room }: { /** task #493 (A2) */ pf: string; onClose: () => void; onDone: (msg: string) => void; room?: number }) {
   const w = useMfWrites(), id = useId(), next = useRef(SEVERAL_ROWS);
   const [rows, setRows] = useState<Row[]>(() => Array.from({ length: SEVERAL_ROWS }, (_, i) => blank(i))), [busy, setBusy] = useState(false), [err, setErr] = useState("");
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Escape" && !busy) onClose(); }; addEventListener("keydown", k); return () => removeEventListener("keydown", k); }, [onClose, busy]);
@@ -166,7 +166,7 @@ export function AddSeveralDialog({ onClose, onDone, room }: { onClose: () => voi
     for (const r of filled) {
       const v = variantOf(r.g!, r.plan, r.option);
       if (!v) { failed.push(`${r.g!.name}: pick a plan and option`); continue; }
-      try { const q = numOf(r.qty); const x = await w.add.mutateAsync(q != null ? { code: v.code, units: String(q) } : { code: v.code, follow: true }); if (x.merged) merged++; else added++; }
+      try { const q = numOf(r.qty); const x = await w.add.mutateAsync(q != null ? { code: v.code, units: String(q), pf } : { code: v.code, follow: true }); if (x.merged) merged++; else added++; }
       catch (e) { failed.push(`${r.g!.name}: ${errText(e)}`); }
     }
     setBusy(false);
