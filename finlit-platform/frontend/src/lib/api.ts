@@ -80,7 +80,14 @@ export type SegmentInsights = {
 };
 export type Segments = { meta: Meta; unit: string; periods: string[]; segments: Record<string, { revenue: Series; ebit: Series }>; latest: Segment[]; insights?: SegmentInsights };
 export type PeerItem = { symbol: string; name: string | null; industry?: string | null; basic_industry?: string | null; overall?: number | null; band?: string | null; price?: number | null; market_cap?: number | null; pe?: number | null; roe?: number | null };
-export type Peers = { meta: Meta; symbols: string[]; items?: PeerItem[] };
+/** Task #502 (dev pack 44, Part C D1): the screener's six figures of the company and each peer, served with the peers (no 900 KB screener list). */
+export type PeerFigures = { market_cap: number | null; pe: number | null; roe: number | null; sales_cagr: number | null; debt_to_equity: number | null; return_1y: number | null; as_of: string | null };
+/** A company's FinLit Prism as the peers table shows it: the figure on its own page (one decimal), its word, the two technical views and when it was scored. */
+export type PeerPrism = { prism_final: number | null; prism_label: string | null; prism_status: string | null; prism_st_score: number | null; prism_lt_score: number | null; prism_tech_at: string | null; scored_at: string | null };
+/** `figures` / `prism` are keyed by symbol, the company first; a missing key (an older answer) is "not read yet", null is "none" (or, for Prism, locked
+ *  to a plan: `prismLocked`). `scoresError` is set when the server could not read them. */
+export type Peers = { meta: Meta; symbols: string[]; items?: PeerItem[]; figures?: Record<string, PeerFigures | null> | null; prism?: Record<string, PeerPrism | null> | null;
+  prismLocked?: string | null; prismAsOf?: string | null; techAsOf?: string | null; scoresError?: string | null };
 export type Technical = {
   price: number; ema20: number | null; ema50: number | null; ema200: number | null; vsEma20Pct: number | null; vsEma50Pct: number | null;
   vsEma200Pct: number | null; rsi14: number | null; rsiZone: "oversold" | "overbought" | "neutral" | null;
