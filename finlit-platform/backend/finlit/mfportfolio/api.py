@@ -302,11 +302,7 @@ async def diversification(request: Request, ctx: Ctx = Depends(member_ctx), pf: 
             return reply({"count": 0, "why": "Add funds to see how spread they are."})
         schemes = {r["code"]: dict(r) for r in await conn.fetch(f"SELECT {SCHEME_COLS} FROM mf_schemes WHERE code = ANY($1::int[])", codes)}  # nosec B608 - fixed column list; codes are bound
         series = await growth_series(conn, [schemes[c] for c in codes if c in schemes])
-    units: Dict[int, Decimal] = defaultdict(Decimal)
-    for h in held:
-        for l in h["lots"]:
-            if l["units"] is not None:
-                units[h["code"]] += Decimal(str(l["units"]))
+    units, rows_of = held_units(held)
     funds: List[Dict[str, Any]] = []
     for c in codes:
         s = schemes.get(c)
@@ -315,24 +311,41 @@ async def diversification(request: Request, ctx: Ctx = Depends(member_ctx), pf: 
         port = await portfolios.get_portfolio(store.pool, c)
         funds.append({"code": c, "name": s["name"], "amc": s["amc"], "category": mf.classify(s["category"])[2] if s["category"] else "", "units": float(units[c]) if units.get(c) else None,
                       "nav": float(s["nav"]) if s.get("nav") is not None else None, "holdings": (port or {}).get("holdings") or None,
-                      "assetSplit": ((port or {}).get("summary") or {}).get("assetSplit"), "series": series.get(c), "asOf": (port or {}).get("asOf")})
+                      "assetSplit": ((port or {}).get("summary") or {}).get("assetSplit"), "series": series.get(c), "asOf": (port or {}).get("asOf"),
+                      # task #493 (C4): the scheme's family groups its plans and options; holdingCount = the member's rows (folios) of this code
+                      "family": s.get("family"), "plan": s.get("plan"), "option": s.get("option_label") or s.get("option_class"), "holdingCount": rows_of.get(c, 1)})
     if not funds:
         return reply({"count": 0, "why": "None of your funds is in the fund list."})
     isins = sorted({h["isin"] for f in funds for h in (f["holdings"] or []) if h.get("isin") and h.get("assetClass") == "equity"})
     async with store.pool.acquire() as conn:
         sizes = await size_ranks(conn, isins)
         master_names(funds, await company_names(conn, isins))   # task #389 (fault 10): the listed-company master's name for every ISIN it knows
-    out = public_view(spread(funds, lambda isin, sym: sizes.get(isin or "")))
-    out["funds"] = [{"code": f["code"], "name": f["name"], "amc": f["amc"], "category": f["category"], "weight": round(f["w"] * 100, 1), "holdingsAsOf": f["asOf"], "assetSplit": f.get("assetSplit"),
-                     "why": None if f["holdings"] else "The fund house's monthly portfolio disclosure is not loaded yet."} for f in funds]
+    full = spread(funds, lambda isin, sym: sizes.get(isin or ""))
+    groups = full["_funds"]          # task #493: one row per scheme, funds with no units left out (unless none has units)
+    out = public_view(full)
+    out["funds"] = [{"code": f["code"], "codes": f["codes"], "name": f["name"], "label": f["label"], "holdingCount": f["holdingCount"], "plans": f["plans"],
+                     "amc": f["amc"], "category": f["category"], "weight": round(f["w"] * 100, 1), "holdingsAsOf": f["asOf"], "assetSplit": f.get("assetSplit"),
+                     "why": None if f["holdings"] else "The fund house's monthly portfolio disclosure is not loaded yet."} for f in groups]
     for t in out["topStocks"]:
         t["w"] = round(t["w"], 6)
     if is_gold(ctx):
-        out.update(await trend_block(request, funds, out["topStocks"]))
+        out.update(await trend_block(request, groups, out["topStocks"]))
     else:
         out["trendLocked"] = True
-    out.update(count=len(funds), disclaimer=DISCLAIMER)
+    out.update(count=len(groups), disclaimer=DISCLAIMER)
     return reply(out)
+
+
+def held_units(held: List[Dict[str, Any]]) -> Tuple[Dict[int, Decimal], Dict[int, int]]:
+    """Units still held per scheme code (open lots, every folio added up) and how many holding rows (folios) each code has."""
+    units: Dict[int, Decimal] = defaultdict(Decimal)
+    rows: Dict[int, int] = defaultdict(int)
+    for h in held:
+        rows[h["code"]] += 1
+        for l in h["lots"]:
+            if l["units"] is not None:
+                units[h["code"]] += Decimal(str(l["units"]))
+    return units, rows
 
 
 def not_compared(f: Dict[str, Any]) -> Dict[str, Any]:
@@ -351,6 +364,7 @@ async def fund_risk(request: Request, ctx: Ctx = Depends(member_ctx), pf: Option
     the NIFTY 500 (Silver and Gold, as the page). Plain figures and words only; the cut-offs behind the level stay in mfportfolio.risk."""
     from .. import indices
     from . import risk
+    from .spread import counted, distinct_names, left_out_view
     store = request.app.state.store
     raw = await indices._cached(request.app, "idx:px:NIF500", 6 * 3600, lambda: indices._fetch_levels(request.app, "NIF500"))
     rows = indices.shape_levels(raw, risk.YEARS + 1)["rows"] if raw else []
@@ -365,18 +379,21 @@ async def fund_risk(request: Request, ctx: Ctx = Depends(member_ctx), pf: Option
             return reply({"count": 0, "why": "Add funds to see their risk figures."})
         schemes = {r["code"]: dict(r) for r in await conn.fetch(f"SELECT {SCHEME_COLS} FROM mf_schemes WHERE code = ANY($1::int[])", codes)}  # nosec B608 - fixed column list; codes are bound
         hist = {c: await nav_history(conn, schemes[c]) for c in codes if c in schemes}
-    units: Dict[int, Decimal] = defaultdict(Decimal)
-    for h in held:
-        for l in h["lots"]:
-            if l["units"] is not None:
-                units[h["code"]] += Decimal(str(l["units"]))
-    valued = all(units.get(c) and schemes[c].get("nav") is not None for c in hist)
+    units, _rows = held_units(held)
+    # task #493 (C3): a fund with no units is left out of every list figure as soon as one fund has units; value weights when every fund with units has a
+    # NAV, equal weights (with the reason) otherwise. Each plan keeps its own row here (its own NAVs and costs), named apart when two share a name (C4).
+    every = [{"code": c, "name": schemes[c]["name"], "plan": schemes[c].get("plan"), "option": schemes[c].get("option_label") or schemes[c].get("option_class"),
+              "units": float(units[c]) if units.get(c) else None, "nav": float(schemes[c]["nav"]) if schemes[c].get("nav") is not None else None} for c in hist]
+    kept, left, basis, basis_why = counted(every)
+    hist = {f["code"]: hist[f["code"]] for f in kept}
+    valued = basis == "value"
+    names = distinct_names(kept)
     funds, parts = [], []
     for c, (days, navs) in hist.items():
         s = schemes[c]
         cat = mf.classify(s["category"])[2] if s["category"] else ""
         fig = risk.fund_figures(days, navs, bench, end)
-        funds.append({"code": c, "name": s["name"], "short": risk.short_name(s["name"]), "category": cat, **fig})
+        funds.append({"code": c, "name": s["name"], "short": names[c], "plan": s.get("plan"), "option": s.get("option_label") or s.get("option_class"), "category": cat, **fig})
         if fig["swing"] is not None:
             parts.append((days, navs, float(units[c] * Decimal(str(s["nav"]))) if valued else 1.0))
     ld, lv = risk.list_series(parts, end)
@@ -391,7 +408,7 @@ async def fund_risk(request: Request, ctx: Ctx = Depends(member_ctx), pf: Option
             f.update(by.get(f["code"], {}))
     for f in funds:
         not_compared(f)
-    return reply({"count": len(funds), "basis": "value" if valued else "equal", "funds": funds, "own": own,
+    return reply({"count": len(funds), "basis": "value" if valued else "equal", "basisWhy": basis_why, "leftOut": left_out_view(left, every), "funds": funds, "own": own,
                   "bench": {"name": "NIFTY 500", "swing": risk.r1(bench_swing), "worstFall": risk.r1(risk.worst_fall(bv)), "from": date.fromordinal(bd[0]).isoformat(), "to": date.fromordinal(bd[-1]).isoformat()},
                   "list": {"swing": risk.r1(list_swing), "worstFall": risk.r1(risk.worst_fall(lv)) if len(lv) >= risk.MIN_DAYS else None,
                            "level": risk.list_level(list_swing, bench_swing, funds),

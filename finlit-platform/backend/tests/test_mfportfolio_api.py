@@ -552,6 +552,50 @@ async def test_diversification_trend_is_gold_and_has_no_cutoffs(app):
     assert "gap" not in g["trend"]["all"] and g["trend"]["all"]["rated"] == 0
 
 
+async def test_task_493_a_followed_fund_is_left_out_and_plans_of_one_scheme_are_one_row(app):
+    """C3: a fund with no units is not weighted (it read "basis":"equal" with every fund weighted the same); the answer names it. C4: the Direct and
+    Regular plans of Alpha Bluechip (one family) are one row "Alpha Bluechip (2 holdings)", counted once."""
+    silver = await signed_in(app, "c493@example.com", plan="silver")
+    assert (await add(silver, BASE + 1, "100")).status_code == 201             # Alpha Bluechip Direct Growth, NAV 150 -> 15,000
+    assert (await add(silver, BASE + 2, "50")).status_code == 201              # Alpha Bluechip Regular Growth, NAV 140 -> 7,000
+    assert (await add(silver, BASE + 5, "50")).status_code == 201              # Delta Small Cap, NAV 60 -> 3,000
+    assert (await silver.post(URL, json={"code": BASE + 3, "follow": True})).status_code == 201   # Beta Flexi Cap: followed, no units
+    body = (await silver.get(URL + "/diversification")).json()
+    assert body["basis"] == "value" and body["basisWhy"] is None
+    assert body["leftOut"] == {"count": 1, "names": ["Beta Flexi Cap"], "codes": [BASE + 3]}
+    assert body["count"] == 2 and body["holdings"] == 3 and body["coverage"]["funds"] == 2
+    by = {f["code"]: f for f in body["funds"]}
+    assert set(by) == {BASE + 1, BASE + 5}
+    alpha = by[BASE + 1]
+    assert alpha["label"] == "Alpha Bluechip (2 holdings)" and sorted(alpha["codes"]) == [BASE + 1, BASE + 2] and alpha["holdingCount"] == 2
+    assert sorted(alpha["plans"]) == ["Direct · Growth", "Regular · Growth"]
+    assert alpha["weight"] == round(22000 / 25000 * 100, 1) and by[BASE + 5]["weight"] == round(3000 / 25000 * 100, 1)
+    # the list itself still shows every holding as its own row (C2), and the score says how many funds it leaves out
+    lst = (await silver.get(URL)).json()
+    assert lst["count"] == 4 and lst["summary"]["score"]["leftOut"] == 1
+    # no fund with units: equal weights over every fund, and the answer says so
+    other = await signed_in(app, "c493b@example.com", plan="silver")
+    for c in (BASE + 1, BASE + 5):
+        assert (await other.post(URL, json={"code": c, "follow": True})).status_code == 201
+    eq = (await other.get(URL + "/diversification")).json()
+    assert eq["basis"] == "equal" and eq["basisWhy"] == "No fund has units yet, so each fund counts the same." and eq["leftOut"]["count"] == 0 and eq["count"] == 2
+
+
+async def test_task_493_risk_leaves_out_a_followed_fund_and_names_plans_apart(app):
+    await _risk_data(app)
+    silver = await signed_in(app, "r493@example.com", plan="silver")
+    assert (await add(silver, BASE + 1, "100")).status_code == 201
+    assert (await add(silver, BASE + 2, "50")).status_code == 201
+    assert (await add(silver, BASE + 5, "50")).status_code == 201
+    assert (await silver.post(URL, json={"code": BASE + 3, "follow": True})).status_code == 201
+    body = (await silver.get(URL + "/risk")).json()
+    assert body["basis"] == "value" and body["leftOut"] == {"count": 1, "names": ["Beta Flexi Cap"], "codes": [BASE + 3]}
+    by = {f["code"]: f for f in body["funds"]}
+    assert set(by) == {BASE + 1, BASE + 2, BASE + 5} and body["count"] == 3
+    assert by[BASE + 1]["short"] == "Alpha Bluechip · Direct · Growth" and by[BASE + 2]["short"] == "Alpha Bluechip · Regular · Growth"
+    assert by[BASE + 5]["short"] == "Delta Small Cap"
+
+
 # ------------------------------------------------------------------------------------------------------------------ risk figures
 
 def _trading_days(n):

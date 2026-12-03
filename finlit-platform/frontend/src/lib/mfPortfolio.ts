@@ -4,6 +4,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiGet, apiSend, type ApiError } from "./api";
 import type { RawRow } from "./mfStatement";
+import type { LeftOut } from "./mfPack";
 
 export const MF_PORTFOLIO_NAME = "MF portfolio";
 export const MF_INFO_ONLY = "Information only, not investment advice.";
@@ -40,7 +41,8 @@ export type SoldFund = { id: string; code: number; folio: string; name: string |
 export type Summary = {
   funds: number; valued: number; withCost: number; gainFunds: number; invested: number | null; current: number | null; gain: number | null; gainPct: number | null;
   navFrom: string | null; navTo: string | null; notes: string[]; xirr: number | null; xirrFunds: number; xirrWhy: string | null;
-  score: { locked: boolean; value: number | null; label: string | null; why: string | null; funds?: number };
+  /** leftOut (task #493, C3): the funds with no units the score leaves out because other funds have units */
+  score: { locked: boolean; value: number | null; label: string | null; why: string | null; funds?: number; leftOut?: number };
 };
 export type Concentration = { level: "concentrated" | "moderate" | "spread" | null; text: string; top1Pct: number | null; top3Pct: number | null; topFund?: string; topAmc?: string; topAmcPct?: number | null };
 export type MfPortfolio = {
@@ -161,6 +163,8 @@ export function shares(hs: Holding[], keyOf: (h: Holding) => string | null): { s
 export type SpreadReading = { word: string } & Record<string, any>;
 export type MfSpread = {
   count: number; why?: string; basis: "value" | "equal"; overall: string; knownShares: number; disclaimer: string;
+  /** task #493: why the funds count the same (C3); the funds with no units left out of every reading (C3); the holdings (folios and plans) behind the rows (C4) */
+  basisWhy?: string | null; leftOut?: LeftOut; holdings?: number;
   readings: { together: SpreadReading & { independent: number; of: number; range: [number, number] | null }; underneath: SpreadReading & { stocks: number; inTwoOrMore: number; inTwoOrMoreShare: number };
     overlap: SpreadReading & { top: { a: number; b: number; pct: number; n: number } | null }; theme: SpreadReading & { theme: string | null; funds: number[] };
     houses: SpreadReading & { top: string; count: number }; assets: SpreadReading & { equityShare: number } };
@@ -179,7 +183,8 @@ export type MfSpread = {
   sectorMacro?: Record<string, string>;
   /** Each fund's split of its own money: by macro sector, by sector and by size (fractions of the fund). */
   perFund?: Record<string, { macro: Record<string, number>; sector: Record<string, number>; size: Record<string, number> }>;
-  funds: { code: number; name: string; amc: string; category: string; weight: number; holdingsAsOf: string | null; why: string | null; assetSplit?: { equity?: number; debt?: number; cash?: number; other?: number } | null }[];
+  /** one row per scheme (task #493, C4): `codes` are its plans and options, `label` "HDFC Flexi Cap (3 holdings)", `plans` "Direct · Growth", … */
+  funds: { code: number; codes?: number[]; label?: string; holdingCount?: number; plans?: string[]; name: string; amc: string; category: string; weight: number; holdingsAsOf: string | null; why: string | null; assetSplit?: { equity?: number; debt?: number; cash?: number; other?: number } | null }[];
 };
 export const useMfSpread = (enabled: boolean, pf = "all") => useQuery<MfSpread, ApiError>({ queryKey: [...KEY, "spread", pf], queryFn: () => apiGet<MfSpread>("/api/me/mf-portfolio/diversification" + pq(pf)), enabled, staleTime: 60_000, retry: (n, e) => e.status >= 500 && n < 2 });
 

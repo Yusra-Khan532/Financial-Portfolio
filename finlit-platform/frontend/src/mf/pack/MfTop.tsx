@@ -29,7 +29,8 @@ export const bandOfWord = (w: string | null | undefined): "hi" | "mid" | "lo" | 
 const wordCase = (w: string | null | undefined) => (w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : null);
 export const SCORE_TIP = "The Mutual Fund Score of each fund, from four parts (performance, risk, cost and quality) read against funds of the same category, from 0 to 100.";
 
-export type MfScoreIn = { value: number | null; label: string | null; why?: string | null; valued: boolean; n: number };
+/** `left` (task #493, C3): the funds with no units the score leaves out because other funds have units. */
+export type MfScoreIn = { value: number | null; label: string | null; why?: string | null; valued: boolean; n: number; left?: number };
 /** The score card and the three view cards. `colors`: each view's accent. */
 export function MfCards({ score, tiles, colors, view, onView, partsOpen, onParts, hasParts }: { score: MfScoreIn; tiles: MfTile[]; colors: Record<MfView, string>; view: MfView; onView: (v: MfView) => void;
   partsOpen: boolean; onParts: () => void; hasParts: boolean }) {
@@ -44,7 +45,7 @@ export function MfCards({ score, tiles, colors, view, onView, partsOpen, onParts
         <div className="px-sb">
           <p className="px-k">Mutual Fund Score<Info about="Mutual Fund Score" text={`${SCORE_TIP} ${score.valued ? "Your funds are averaged by the value of your units." : "Until units are added, every fund counts the same."}`} how="Higher reads healthier. The four Score parts open under the cards; each fund's own score is in the Your funds table." /></p>
           {w ? <span className={"px-pill " + b}>{w}</span> : <span className="px-pill">{v == null ? "Not scored" : "No band"}</span>}
-          <p className="px-x">{v == null ? score.why || "None of your funds has a Mutual Fund Score yet." : score.valued ? "Each fund counts by the value of your units." : "Each fund counts the same until you add units."}</p>
+          <p className="px-x">{v == null ? score.why || "None of your funds has a Mutual Fund Score yet." : `${score.valued ? "Each fund counts by the value of your units." : "Each fund counts the same until you add units."}${score.left ? ` ${score.left === 1 ? "1 fund" : `${score.left} funds`} with no units ${score.left === 1 ? "is" : "are"} left out.` : ""}`}</p>
           {hasParts && <button type="button" className="px-partsb" aria-expanded={partsOpen} aria-controls="px-parts" onClick={onParts}>{partsOpen ? "Hide the four parts" : "See the four parts"} <span aria-hidden="true">{partsOpen ? "▴" : "▾"}</span></button>}
         </div>
       </div>
