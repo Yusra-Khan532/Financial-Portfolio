@@ -1,0 +1,5 @@
+/* Task #481 (team, 29 Nov 2026, Mutual funds page: "the column is missing out here the borders are missing"). When no scheme matches (or no category is
+   ticked, or the wishlist is empty) the list keeps its card (solid edge), its Columns button and its column names; the reason sits under the head. */
+.mf-tableempty .mf-emptyin { padding: 36px 20px 40px; text-align: center; color: var(--muted); font-size: var(--fs-14); line-height: 1.55; }
+.mf-tableempty .mf-emptyin b { display: block; color: var(--text); font-size: var(--fs-16); }
+.mf-tableempty .mf-emptyin p { margin: 8px auto 0; max-width: 60ch; }
