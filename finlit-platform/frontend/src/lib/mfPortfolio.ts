@@ -23,6 +23,7 @@ export type ScoreBlock = {
 export type Holding = {
   id: string; code: number; folio: string; units: number | null; lots: Lot[]; followed?: boolean;
   /** task #235: every buy and sale as stored (platform, side); `lots` is what is left of each buy, first in, first out */ lines?: Line[];
+  /** task #493 (B1): the first purchase date a holdings summary gave; shown, never used for XIRR */ firstBought?: string | null;
   name: string | null; amc: string | null; plan: string | null; option: string | null; category: string | null; categoryLabel: string | null; active: boolean; isin?: string | null; isinWhy?: string | null;
   nav: number | null; navDate: string | null; navStale: boolean; navNote: string | null;
   /** task #389 (fault 8): the change against the previous NAV AMFI gave (the public fund page's own figure), named by that NAV's date; null with its reason */
@@ -53,9 +54,26 @@ export type ReviewStatus = "matched" | "choose" | "not_found" | "ignored" | "inv
 export type ReviewRow = {
   i: number; row: number; name: string; isin: string; amfi?: number | null; folio?: string; units?: number; invested?: number | null; boughtOn?: string | null;
   status: ReviewStatus; via?: string | null; reason: string; warnings: string[]; fund: Fund | null; suggested?: Fund | null; candidates: Fund[]; existing?: boolean;
+  /** Task #493 (C1): the same fund and folio with units in another platform. */
+  elsewhere?: { pf: string; name: string; units: number; note: string }[];
+  /** Task #493 (B4): a row with no folio whose units equal a folio of the same fund held elsewhere. */
+  maybeSame?: { folio: string; pf: string; name: string; note: string } | null;
 };
-export type Preview = { rows: ReviewRow[]; counts: Record<ReviewStatus, number>; total: number; capacity: { limit: number; used: number; room: number }; disclaimer: string };
-export type CommitResult = { status: string; added: number; replaced: number; skipped: number; duplicates: number };
+export type Preview = { /** task #493: the platform the review is for */ pf?: string; pfName?: string; rows: ReviewRow[]; counts: Record<ReviewStatus, number>; total: number; capacity: { limit: number; used: number; room: number }; disclaimer: string };
+export type CommitResult = { status: string; added: number; replaced: number; skipped: number; duplicates: number;
+  /** task #493 (A3): what changed, every time */ pf?: string; moved?: number; linesAdded?: number; linesRemoved?: number;
+  funds?: { added: string[]; replaced: string[]; skipped: string[]; moved: string[] } };
+/** Task #493 (A3): the import's answer in words: funds added, replaced, moved and skipped, and lines removed when above 0. */
+export function commitWords(r: CommitResult, where: string): string {
+  const n = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`;
+  const parts = [`${n(r.added, "fund", "funds")} added to ${where}`];
+  if (r.replaced) parts.push(`${r.replaced} replaced`);
+  if (r.moved) parts.push(`${r.moved} moved here from another platform`);
+  if (r.skipped) parts.push(`${r.skipped} already held (skipped)`);
+  if (r.duplicates) parts.push(`${n(r.duplicates, "repeated line", "repeated lines")} counted once`);
+  if ((r.linesRemoved ?? 0) > 0) parts.push(`${n(r.linesRemoved as number, "earlier line", "earlier lines")} removed`);
+  return `Imported: ${parts.join(", ")}.`;
+}
 
 const KEY = ["mf-portfolio"];
 /** Task #235: `pf` reads one platform ("all": every platform together, as before). */
@@ -72,11 +90,12 @@ export function useMfWrites() {
     remove: useMutation({ mutationFn: (id: string) => apiSend("DELETE", `/api/me/mf-portfolio/${id}`), onSuccess: done }),
     clear: useMutation({ mutationFn: () => apiSend<{ status: string; removed: number; undoSeconds: number }>("POST", "/api/me/mf-portfolio/clear"), onSuccess: done }),   // Clear portfolio (task #183): held 10 s for Undo
     undoClear: useMutation({ mutationFn: () => apiSend<{ status: string; restored: number }>("POST", "/api/me/mf-portfolio/undo-clear"), onSuccess: done }),
-    preview: useMutation({ mutationFn: (rows: RawRow[]) => apiSend<Preview>("POST", "/api/me/mf-portfolio/import-preview", { rows }) }),
-    commit: useMutation({ mutationFn: (b: { items: CommitItem[]; existing: "skip" | "replace" }) => apiSend<CommitResult>("POST", "/api/me/mf-portfolio/import-commit", b), onSuccess: done }),
+    preview: useMutation({ mutationFn: (b: { rows: RawRow[]; pf: string }) => apiSend<Preview>("POST", "/api/me/mf-portfolio/import-preview", b) }),
+    // task #493 (A2): the platform the funds go to is sent with every import; (B1) "buy" dates only from a transaction-level file (a CAS PDF)
+    commit: useMutation({ mutationFn: (b: { items: CommitItem[]; existing: "skip" | "replace"; pf: string; dates: "first" | "buy" }) => apiSend<CommitResult>("POST", "/api/me/mf-portfolio/import-commit", b), onSuccess: done }),
   };
 }
-export type CommitItem = { code: number; folio: string; units: number; invested: number | null; boughtOn: string | null };
+export type CommitItem = { code: number; folio: string; units: number; invested: number | null; boughtOn: string | null; /** task #493 (C1) */ move?: boolean };
 
 /** The fund search of the Funds page, narrowed to what a holding can be: one request per typed query. */
 export const searchFunds = (q: string) => apiGet<{ items: { code: number; name: string; amc: string; plan: string; option: string; active: boolean; navDate: string | null }[] }>(`/api/mf?q=${encodeURIComponent(q)}&option=All&size=8`).then((r) => r.items as Fund[]);
@@ -92,10 +111,13 @@ export function initialDecisions(rows: ReviewRow[]): Record<number, Decision> {
 }
 const importable = (r: ReviewRow) => r.status === "matched" || r.status === "choose" || r.status === "not_found";
 /** The rows that will be imported: ones with a scheme chosen (matched, or picked by the member). Nothing unmatched is ever included. */
-export function commitItems(rows: ReviewRow[], dec: Record<number, Decision>, skip: Set<number> = new Set()): CommitItem[] {
+export function commitItems(rows: ReviewRow[], dec: Record<number, Decision>, skip: Set<number> = new Set(), move: Set<number> = new Set()): CommitItem[] {
   return rows.filter((r) => importable(r) && !skip.has(r.i) && dec[r.i]?.code != null && r.units != null)
-    .map((r) => ({ code: dec[r.i].code as number, folio: r.folio || "", units: r.units as number, invested: r.invested ?? null, boughtOn: r.boughtOn ?? null }));
+    .map((r) => ({ code: dec[r.i].code as number, folio: r.folio || "", units: r.units as number, invested: r.invested ?? null, boughtOn: r.boughtOn ?? null,
+      ...(move.has(r.i) ? { move: true } : {}) }));
 }
+/** Task #493 (C1, B4): rows held in another platform, or maybe the same holding as a folio held elsewhere, start unticked (skipped). */
+export const initialSkips = (rows: ReviewRow[]) => new Set(rows.filter((r) => (r.elsewhere?.length ?? 0) > 0 || !!r.maybeSame).map((r) => r.i));
 export function reviewCounts(rows: ReviewRow[], dec: Record<number, Decision>, skip: Set<number> = new Set()) {
   const open = rows.filter((r) => importable(r) && !skip.has(r.i));
   const ready = open.filter((r) => dec[r.i]?.code != null);

@@ -11,7 +11,7 @@ import { ClearPortfolio } from "../components/ClearPortfolio";
 import { statementFromFile, FIELD_LABEL, type Statement } from "../lib/mfStatement";
 import { PdfPasswordError, isPdf } from "../lib/holdingsPdf";
 import {
-  STATUS_WORD, commitItems, initialDecisions, reviewCounts, rupees, searchFunds, sortHoldings,
+  STATUS_WORD, commitItems, commitWords, initialDecisions, initialSkips, reviewCounts, rupees, searchFunds, sortHoldings,
   useMfPortfolio, useMfSpread, useMfWrites, type Decision, type Fund, type Preview, type ReviewRow,
 } from "../lib/mfPortfolio";
 import { dateIN } from "../lib/format";
@@ -97,22 +97,23 @@ function FundSearch({ onPick, placeholder = "Search a fund by name or ISIN…" }
 }
 
 /* --------------------------------------------------------------- import review */
-function Review({ st, pv, onClose, onDone }: { st: Statement; pv: Preview; onClose: () => void; onDone: (msg: string) => void }) {
+function Review({ st, pv, pf, pfName, pdf, onClose, onDone }: { st: Statement; pv: Preview; pf: string; pfName: string; pdf: boolean; onClose: () => void; onDone: (msg: string, pf: string) => void }) {
   const w = useMfWrites();
   const [dec, setDec] = useState<Record<number, Decision>>(() => initialDecisions(pv.rows));
-  const [skip, setSkip] = useState<Set<number>>(new Set()), [existing, setExisting] = useState<"skip" | "replace">("skip"), [err, setErr] = useState(""), [changing, setChanging] = useState<number | null>(null);
+  const [skip, setSkip] = useState<Set<number>>(() => initialSkips(pv.rows)), [move, setMove] = useState<Set<number>>(new Set()), [existing, setExisting] = useState<"skip" | "replace">("skip"), [err, setErr] = useState(""), [changing, setChanging] = useState<number | null>(null);
   const c = reviewCounts(pv.rows, dec, skip), room = pv.capacity.room;
-  const items = commitItems(pv.rows, dec, skip);
+  const items = commitItems(pv.rows, dec, skip, move);
   const hdr = Object.entries(st.headers).map(([k, v]) => `${v} → ${FIELD_LABEL[k as keyof typeof FIELD_LABEL]}`).join(" · ");
   const pick = (r: ReviewRow, code: number | null, fund: Fund | null) => setDec((d) => ({ ...d, [r.i]: { code, fund } }));
   const go = async () => {
     setErr("");
-    try { const r = await w.commit.mutateAsync({ items, existing }); onDone(`Imported: ${r.added} added${r.replaced ? `, ${r.replaced} replaced` : ""}${r.skipped ? `, ${r.skipped} already held (skipped)` : ""}${r.duplicates ? `, ${r.duplicates} repeated line(s) counted once` : ""}.`); }
+    // task #493 (A2): the platform goes with the import; (B1) a CAS PDF's dates are buy dates, a summary's date is the first purchase only; (A3) what changed
+    try { const r = await w.commit.mutateAsync({ items, existing, pf, dates: pdf ? "buy" : "first" }); onDone(commitWords(r, pfName), r.pf ?? pf); }
     catch (x) { setErr(errText(x)); }
   };
   return (
     <section className="card mp-review" aria-label="Import review">
-      <div className="card-h"><h3>Review before importing</h3><span className="s">{pv.total} rows read</span></div>
+      <div className="card-h"><h3>Review before importing into {pfName}</h3><span className="s">{pv.total} rows read</span></div>
       <p className="muted">Columns read: {hdr}. Nothing is imported until you confirm. Rows that are not matched to a fund, and company shares, are never imported.</p>
       {st.notes?.map((n) => <p key={n} className="faint mp-note" role="note">{n}</p>)}
       <ul className="mp-counts">{(Object.keys(STATUS_WORD) as (keyof typeof STATUS_WORD)[]).filter((k) => pv.counts[k]).map((k) => <li key={k} className={"st-" + k}><b>{pv.counts[k]}</b> {STATUS_WORD[k].toLowerCase()}</li>)}</ul>
@@ -134,11 +135,15 @@ function Review({ st, pv, onClose, onDone }: { st: Statement; pv: Preview; onClo
                 </>)}
                 {!can && <span className="faint">—</span>}
               </td>
-              <td data-label="Notes"><small>{r.reason}{r.existing && d?.code === r.fund?.code ? " Already in your portfolio." : ""}{r.warnings.map((x) => " " + x)}</small></td>
+              <td data-label="Notes"><small>{r.reason}{r.existing && d?.code === r.fund?.code ? ` Already in ${pfName}.` : ""}{r.warnings.map((x) => " " + x)}
+                {d?.code === r.fund?.code && r.elsewhere?.map((x) => <span key={x.pf} className="mp-held"> {x.note}</span>)}
+                {d?.code === r.fund?.code && r.maybeSame && <span className="mp-held"> {r.maybeSame.note}</span>}</small>
+                {d?.code === r.fund?.code && !!r.elsewhere?.length && !skip.has(r.i) && <label className="mp-move"><input type="checkbox" checked={move.has(r.i)}
+                  onChange={(e) => setMove((m) => { const n = new Set(m); if (e.target.checked) n.add(r.i); else n.delete(r.i); return n; })} /> Move it here from {r.elsewhere.map((x) => x.name).join(", ")}</label>}</td>
               <td data-label="Import">{can ? <input type="checkbox" aria-label={`Import line ${r.row || r.i + 1}`} checked={!skip.has(r.i) && d?.code != null} disabled={d?.code == null} onChange={(e) => setSkip((s) => { const n = new Set(s); if (e.target.checked) n.delete(r.i); else n.add(r.i); return n; })} /> : <span className="faint">No</span>}</td>
             </tr>);
         })}</tbody></table></div>
-      {c.existing > 0 && <fieldset className="mp-ex"><legend>{c.existing} fund(s) are already in your portfolio</legend>
+      {c.existing > 0 && <fieldset className="mp-ex"><legend>{c.existing} fund(s) are already in {pfName}</legend>
         <label><input type="radio" checked={existing === "skip"} onChange={() => setExisting("skip")} /> Keep what I have (skip them; nothing is counted twice)</label>
         <label><input type="radio" checked={existing === "replace"} onChange={() => setExisting("replace")} /> Replace their purchases with the file's</label></fieldset>}
       {c.needChoice > 0 && <p className="mp-warn" role="status">{c.needChoice} row(s) still need a fund chosen and will not be imported.</p>}
@@ -149,16 +154,16 @@ function Review({ st, pv, onClose, onDone }: { st: Statement; pv: Preview; onClo
   );
 }
 
-function ImportFile({ onDone }: { onDone: (msg: string) => void }) {
+function ImportFile({ pf, pfName, onDone }: { pf: string; pfName: string; onDone: (msg: string, pf: string) => void }) {
   const w = useMfWrites(), ref = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [rev, setRev] = useState<{ st: Statement; pv: Preview } | null>(null);
+  const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [rev, setRev] = useState<{ st: Statement; pv: Preview; pdf: boolean } | null>(null);
   const [locked, setLocked] = useState<{ file: File; wrong: boolean } | null>(null), [pw, setPw] = useState("");
   const read = async (f: File, password?: string) => {
     setBusy(true); setErr(""); setRev(null);
     try {
       const st = isPdf(f) ? await (await import("../lib/mfCas")).statementFromPdf(f, password) : await statementFromFile(f);
       setLocked(null); setPw("");
-      setRev({ st, pv: await w.preview.mutateAsync(st.rows) });
+      setRev({ st, pv: await w.preview.mutateAsync({ rows: st.rows, pf }), pdf: isPdf(f) });
     } catch (x) {
       if (x instanceof PdfPasswordError) setLocked({ file: f, wrong: x.wrong });
       else { setLocked(null); setErr(errText(x)); }
@@ -173,7 +178,7 @@ function ImportFile({ onDone }: { onDone: (msg: string) => void }) {
         <input type="password" autoComplete="off" value={pw} onChange={(e) => setPw(e.target.value)} autoFocus /></label>
       <button className="btn primary" disabled={!pw || busy}>Open</button><button type="button" className="btn" onClick={() => { setLocked(null); setPw(""); }}>Cancel</button></form>}
     {err && <p className="mp-err" role="alert">{err}</p>}
-    {rev && <Review st={rev.st} pv={rev.pv} onClose={() => setRev(null)} onDone={(m) => { setRev(null); onDone(m); }} />}
+    {rev && <Review st={rev.st} pv={rev.pv} pf={pf} pfName={pfName} pdf={rev.pdf} onClose={() => setRev(null)} onDone={(m, to) => { setRev(null); onDone(m, to); }} />}
   </>);
 }
 
@@ -225,6 +230,14 @@ export function MfPortfolioPage() {
   const dlgPfs = pfList.map((x) => ({ id: x.id, name: x.name }));
   const pfOfFund = (k: string) => (cur !== "all" ? cur : aggOf(book.rows, k, "all")?.pfs[0] ?? goTo);
   const holdingOf = (k: string) => (qAll.data?.holdings ?? []).find((h) => keyOf(h.id) === k);
+  // task #493 (A1, A3): removing a platform moves its funds to another platform or deletes them, as the member chose, and says how many
+  const removePf = async (id: string, then: "move" | "delete", to?: string) => {
+    const name = pfName(id), r = await book.accounts.remove(id, pfList, then, to); if (!r) return;
+    setCur(then === "move" && to ? to : "all");
+    const lines = then === "move" ? r.movedLines : r.deletedLines, fundsN = r.funds.length;
+    toast(!lines ? `${name} removed.` : then === "move" ? `${name} removed. ${fundsN} ${fundsN === 1 ? "fund" : "funds"} (${lines} ${lines === 1 ? "line" : "lines"}) moved to ${pfName(to ?? "")}.`
+      : `${name} removed with ${fundsN} ${fundsN === 1 ? "fund" : "funds"} (${lines} ${lines === 1 ? "line" : "lines"} deleted).`);
+  };
   const removeFund = async (k: string, pf: string) => {
     const h = holdingOf(k); if (!h) return;
     const elsewhere = pfList.length > 1 && book.rows.some((r) => r.symbol === k && r.owned && (r.pf ?? DEFAULT_PF) !== pf);
@@ -375,20 +388,24 @@ export function MfPortfolioPage() {
           {d && d.count > 0 && <TopMoney t={moneyNamed} all={all.map((h) => keyOf(h.id))} noun={["fund", "funds"]} pick={pick} onAddQty={addUnits} onAddPf={() => setAdding(true)} qtyWord="units" addLabel="Add units" todayKnown={today.known}
             onRename={(id, name) => { const m = name.trim(); if (!m) return "Give the platform a name."; if (pfList.some((x) => x.id !== id && x.name.trim().toLowerCase() === m.toLowerCase())) return `You already have a platform called ${m}. Try another name, such as "${m} (joint)".`;
               book.accounts.rename(id, m, pfList); toast("Platform renamed."); return null; }}
-            onRemove={(id) => { const name = pfName(id); book.accounts.remove(id, pfList); setCur("all"); toast(`${name} removed.`); }} />}
+            onRemove={(id) => { void removePf(id, "delete"); }} onRemoveTo={(id, then, to) => { void removePf(id, then, to); }} />}
         </header>
-        {picked && <PlanOptionDialog g={picked} onClose={() => setPicked(null)} onDone={toast} />}
-        {several && <AddSeveralDialog room={d ? Math.max(0, limit - d.count) : undefined} onClose={() => setSeveral(false)} onDone={toast} />}
+        {picked && <PlanOptionDialog g={picked} pf={goTo} onClose={() => setPicked(null)} onDone={toast} />}
+        {several && <AddSeveralDialog pf={goTo} room={d ? Math.max(0, limit - d.count) : undefined} onClose={() => setSeveral(false)} onDone={toast} />}
         {adding && <AddPortfolioDialog taken={pfList.map((x) => x.name)} kinds={PLATFORMS}
           start={[["empty", "An empty platform", "Add funds to it by name, then their buys."], ["file", "An app statement", "Brings each fund with its units; add the buy NAVs after."], ["cas", "A CAS from CAMS, KFintech or NSDL/CDSL", "Lists every folio with units and cost."]]}
           onClose={() => setAdding(false)} onSave={({ name, broker, start }) => { const id = book.accounts.add({ name, broker }, pfList); setAdding(false); setCur(id); setGoTo(id); toast(`${name} added.`); if (start !== "empty") setImporting(true); }} />}
         {book.err && <p className="pfx-warn" role="alert">{book.err}</p>}
-        {importing && <section className="sp-sec mfp-import" aria-label="Import a file"><ImportFile onDone={(m) => { toast(m); setImporting(false); }} /></section>}
+        {/* task #493 (A2, B3): the import goes to the "Add to" platform, and the page then opens that platform with the funds just imported */}
+        {importing && <section className="sp-sec mfp-import" aria-label="Import a file"><ImportFile pf={goTo} pfName={pfName(goTo)} onDone={(m, to) => { toast(m); setImporting(false); setCur(pfList.length > 1 ? to : "all"); }} /></section>}
 
         {q.isPending && silver && <div className="sp-sec" aria-busy="true"><b>Loading your funds…</b></div>}
         {q.isError && <div className="sp-sec" role="alert"><b>Your funds could not be loaded</b><p>{errText(q.error)}</p><button className="btn" onClick={() => q.refetch()}>Try again</button></div>}
-        {d && !d.count && <section className="sp-sec mfp-empty" aria-labelledby="mfp-empty-h"><h2 id="mfp-empty-h">Your MF portfolio is empty</h2>
-          <p className="sp-note">Add a fund by its name or ISIN, or import a statement (CAS PDF, Excel or CSV). {limit} funds fit in your plan.</p>
+        {/* task #493 (B3): an empty platform keeps the portfolio switcher (All accounts and the list), so the member is never stuck on it */}
+        {d && !d.count && <section className="sp-sec mfp-empty" aria-labelledby="mfp-empty-h">
+          {pfList.length > 1 && <div className="mfp-empty-sw"><AccountPicker p={pick} /></div>}
+          <h2 id="mfp-empty-h">{cur !== "all" && pfList.length > 1 ? `${pfName(cur)} has no funds yet` : "Your MF portfolio is empty"}</h2>
+          <p className="sp-note">{cur !== "all" && pfList.length > 1 && (qAll.data?.count ?? 0) > 0 ? `Your other platforms hold ${qAll.data?.count} ${qAll.data?.count === 1 ? "fund" : "funds"}: pick All accounts above to see them. ` : ""}Add a fund by its name or ISIN, or import a statement (CAS PDF, Excel or CSV). {limit} funds fit in your plan.</p>
           <div className="mfp-empty-b"><button type="button" className="btn primary" onClick={() => (document.querySelector(".ptk-input input") as HTMLInputElement | null)?.focus()}>Add a fund</button>
             <button type="button" className="btn" onClick={() => setImporting(true)}>Import a statement</button></div></section>}
         {d && d.count > 0 && <>

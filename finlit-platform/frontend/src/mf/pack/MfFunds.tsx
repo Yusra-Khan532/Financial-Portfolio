@@ -13,6 +13,7 @@ import { FrozenTable, ShowAll, capRows, rankOf, type CapRule } from "../../portf
 import { Insights } from "../../portfolio/pack/EquityPack";
 import type { Card } from "../../lib/pulsePack";
 import { crores, pct1, rupees, typeOf, type Holding, type MfSpread } from "../../lib/mfPortfolio";
+import { dateIN } from "../../lib/format";
 import { fundName, type FundRisk, type MfRisk } from "../../lib/mfPack";
 import { GroupBand, HoldingHeads, HoldingRowCells, LotRows, LotToggle, TotalRow, holdingFigs, type LotsProps } from "../../portfolio/HoldingCells";
 import { keyOf } from "../../lib/mfBook";
@@ -143,7 +144,7 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
   const more = capped.capped ? <ShowAll n={rows.length} noun="fund" open={capOpen} onToggle={() => setCapOpen(!capOpen)} className="mff-more" /> : null;
   const fundCell = (h: Holding, buys = false) => (
     <th scope="row"><Link to={`/funds/${h.code}`} className="mfp-fund">{fundName(h.name) || `Scheme ${h.code}`}</Link>
-      <small className="mfp-sub">{[shortHouse(h.amc), h.plan, optShort(h.option)].filter(Boolean).join(" · ")}{h.folio ? ` · folio ${h.folio}` : ""}</small>
+      <small className="mfp-sub">{[shortHouse(h.amc), h.plan, optShort(h.option)].filter(Boolean).join(" · ")}{h.folio ? ` · folio ${h.folio}` : ""}{h.firstBought ? ` · first bought ${dateIN(h.firstBought)}` : ""}</small>
       <small className="mfp-isin" title={h.isin ? "ISIN: names the exact plan and option" : h.isinWhy ?? undefined}>{h.isin ?? "No ISIN"}{buys && lots && <LotToggle p={lots} symbol={keyOf(h.id)} />}</small>{view === "overview" && actions(h)}</th>);
   // task #275 (change 8): "Category · type": the category, then the fund type under it ("Sectoral / Thematic", "Equity")
   const catCell = (h: Holding, tag = false) => <td>{catName(h.categoryLabel) || "–"}{tag && themeTag(h) && <span className="mff-tag">{themeTag(h)}</span>}{h.category && <small className="mfp-sub mff-type">{typeOf(h.category)}</small>}</td>;

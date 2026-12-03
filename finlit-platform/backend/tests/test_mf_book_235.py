@@ -58,8 +58,8 @@ async def test_platforms_sales_and_one_platform_at_a_time(app):  # noqa: F811
 
 async def test_a_fund_sold_in_full_leaves_the_figures_and_stays_for_the_sold_list(app):  # noqa: F811
     c = await signed_in(app, "s@example.com", plan="silver")
-    hid = (await c.post(URL, json={"code": BASE + 5, "units": "10", "invested": "500", "boughtOn": "2025-01-01"})).json()["id"]
-    await c.post(URL, json={"code": BASE + 1, "units": "1", "invested": "100"})
+    hid = (await c.post(URL, json={"code": BASE + 5, "units": "10", "invested": "500", "boughtOn": "2025-01-01", "pf": "main"})).json()["id"]
+    await c.post(URL, json={"code": BASE + 1, "units": "1", "invested": "100", "pf": "main"})
     assert (await c.put(f"{URL}/{hid}", json={"lots": [{"units": "10", "invested": "500", "boughtOn": "2025-01-01"},
                                                        {"units": "10", "avgCost": "70", "boughtOn": "2025-05-01", "side": "sell"}]})).status_code == 200
     body = (await c.get(URL)).json()
@@ -79,8 +79,12 @@ async def test_platforms_are_checked_a_removed_one_takes_its_lines_and_clear_kee
     assert (await c.post(URL + "/clear")).status_code == 200 and (await c.post(URL + "/undo-clear")).status_code == 200
     h = (await c.get(URL)).json()["holdings"][0]
     assert sorted((l["pf"], l["units"]) for l in h["lines"]) == [("coin", 2.0), ("groww", 5.0)]
+    # task #493 (A1): saving the list never deletes lines; a platform that still holds lines is refused, and removing it says what happens to them
     r = await c.put(URL + "/book", json={"portfolios": PLATS[:1]})
-    assert r.json()["removedLines"] == 1
+    assert r.status_code == 409 and r.json()["detail"]["status"] == "portfolio_not_empty"
+    assert sorted((l["pf"], l["units"]) for l in (await c.get(URL)).json()["holdings"][0]["lines"]) == [("coin", 2.0), ("groww", 5.0)]
+    r = await c.post(URL + "/book/remove", json={"id": "coin", "then": "delete"})
+    assert r.status_code == 200 and r.json()["deletedLines"] == 1
     assert [(l["pf"], l["units"]) for l in (await c.get(URL)).json()["holdings"][0]["lines"]] == [("groww", 5.0)]
     other = await signed_in(app, "o@example.com", plan="silver")
     assert (await other.get(URL + "/book")).json() == {"portfolios": []}

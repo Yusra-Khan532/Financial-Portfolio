@@ -120,6 +120,7 @@ async def test_235_one_account_across_the_three_pages_and_what_was_invested(app)
         from pathlib import Path
         await conn.execute((Path(mi.__file__).parent.parent / "migrations" / "112_etf_book.sql").read_text())
     c = await signed_in(app, "s@example.com", plan="silver")
+    await c.put("/api/me/mf-portfolio/book", json={"portfolios": [{"id": "upstox", "name": "Upstox"}, {"id": "dhan", "name": "Dhan"}]})   # task #493 (A2): lines name a platform in the list
     hid = (await add(c, BASE + 1, "100", invested="10000", boughtOn="2025-01-10", pf="upstox")).json()["id"]
     await c.put(f"/api/me/mf-portfolio/{hid}", json={"lots": [{"units": "100", "invested": "10000", "boughtOn": "2025-01-10", "pf": "upstox"},
                                                             {"units": "40", "avgCost": "120", "boughtOn": "2025-05-10", "pf": "upstox", "side": "sell"}]})
@@ -143,6 +144,7 @@ async def test_391_f1_f2_a_fund_in_two_accounts_and_an_etf_without_a_quantity(ap
     priced lot keeps its buy price (before: invested None, and Invested and Gain dropped the fund). F1: one ETF without a quantity (before: every kind
     1/2, byValue false, "Add quantities"): now the fund and the priced ETF weigh by value, the ETF without a quantity weighs 0 and is named."""
     c = await signed_in(app, "f391@example.com", plan="silver")
+    await c.put("/api/me/mf-portfolio/book", json={"portfolios": [{"id": "upstox", "name": "Upstox"}, {"id": "dhan", "name": "Dhan"}]})   # task #493 (A2): lines name a platform in the list
     hid = (await add(c, BASE + 1, "100", invested="10000", boughtOn="2025-01-10", pf="upstox")).json()["id"]
     r = await c.put(f"/api/me/mf-portfolio/{hid}", json={"lots": [{"units": "100", "invested": "10000", "boughtOn": "2025-01-10", "pf": "upstox"},
                                                                 {"units": "200", "boughtOn": "2025-03-10", "pf": "dhan"}]})
