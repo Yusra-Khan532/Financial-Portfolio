@@ -64,7 +64,7 @@ NOT_DRAWN = {
     "earnings": "its own endpoint, and the browser's checks",
     "sector": "FinLit's industry pages (its database)",
     "macro": "FinLit's macro outlook (its database)",
-    "news": "the Company timeline page",
+    "news": "the News sentiments page",
     "community": "members' discussions",
 }
 NOT_DRAWN_EXTRA = (
