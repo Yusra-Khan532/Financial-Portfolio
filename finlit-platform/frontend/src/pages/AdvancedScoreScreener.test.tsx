@@ -42,7 +42,8 @@ vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect()
 const Where = () => { const l = useLocation(); return <output data-testid="loc">{l.pathname + l.search}</output>; };
 const open = (qs = "") => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={["/advanced-score-screener" + qs]}><Routes><Route path="/advanced-score-screener" element={<AdvancedScoreScreener />} /><Route path="*" element={<div>elsewhere</div>} /></Routes><Where /></MemoryRouter></QueryClientProvider>);
 const loc = () => screen.getByTestId("loc").textContent || "";
-const symbols = () => within(screen.getByRole("table")).getAllByRole("row").slice(2).map((r) => within(r).queryAllByRole("cell")[2]?.querySelector("b")?.textContent).filter(Boolean);
+// task #504: the rank shares the first column with the tick box, and the header has a second band row, so the company is read from its own cell
+const symbols = () => [...screen.getByRole("table").querySelectorAll("tbody tr")].map((r) => r.querySelector("td.stick b")?.textContent).filter(Boolean);
 const rowOf = (s: string) => screen.getByRole("checkbox", { name: `Select ${s}` }).closest("tr")!;
 const heads = () => within(screen.getByRole("table")).getAllByRole("columnheader").map((h) => h.textContent?.replace(/[▲▼▾]/g, "").trim());
 const forbidden = /\b(buy|sell|hold|reduce|avoid|accumulate)\b/;
@@ -55,7 +56,7 @@ describe("Advanced stock screener (Gold)", () => {
     open();
     expect(screen.queryByLabelText("Summary")).toBeNull();                         // the five stat boxes are gone (task #64, V-2)
     const count = () => document.querySelector(".hf-count")!.textContent;   // the shared header-row layout (#257): the count sits on the results card with Columns and Sort
-    expect(count()).toBe("6 companies");
+    expect(count()).toBe("6 companies · no filters applied");   // task #504 (S10): the count line says it; no second line
     fireEvent.click(screen.getByRole("button", { name: "Macro sector" }));
     fireEvent.click(within(screen.getByRole("dialog", { name: /^Macro sector/ })).getByRole("checkbox", { name: /^Financial Services/ }));
     await waitFor(() => expect(symbols()).toEqual(["AAA", "BBB"]));
@@ -65,8 +66,8 @@ describe("Advanced stock screener (Gold)", () => {
     expect(loc()).toContain("macro=Financial+Services");
     expect(screen.getByRole("button", { name: "Remove filter Macro sector: Financial Services" })).toBeTruthy();
     fireEvent.click(within(screen.getByLabelText("Active filters")).getByRole("button", { name: "Clear all" }));
-    await waitFor(() => expect(count()).toBe("6 companies"));
-    expect(document.querySelector(".hf-empty")!.textContent).toBe("No filters yet: every company is listed.");
+    await waitFor(() => expect(count()).toBe("6 companies · no filters applied"));
+    expect(document.querySelector(".hf-empty")).toBeNull();
   });
 
   it("task #258 SPEC §1: no left panel; the filters sit in one header row in the pack's order, and the table takes the full width", () => {
@@ -115,9 +116,11 @@ describe("Advanced stock screener (Gold)", () => {
 
   it("task #258 SPEC §4: the line under the name is the NSE industry and the size, with macro sector › sector › industry on hover", () => {
     open();
-    const line = rowOf("AAA").querySelector(".sx-nse")!;
-    expect(line.firstChild!.textContent).toBe("Banks · Micro cap");   // task #262: below ₹10,000 Cr
-    expect(line.getAttribute("title")).toBe("Financial Services › Financial Services › Banks");
+    // task #504 (file 45, S6): line 2 is "Name · Industry" on one line; the size bucket left this cell; the full path stays on hover and for screen readers
+    const line = rowOf("AAA").querySelector(".sxp-sub")!;
+    expect(line.firstChild!.textContent).toMatch(/ · Banks$/);
+    expect(line.textContent).not.toMatch(/cap/);
+    expect(line.getAttribute("title")).toMatch(/\(Financial Services › Financial Services › Banks\)$/);
     expect(rowOf("AAA").querySelector(".pzs-bw.pzs-bw-strong")!.textContent).toBe("Strong");      // the rating word under the Prism number, in its colour
     expect(rowOf("BBB").querySelector(".pzs-bw.pzs-bw-healthy")!.textContent).toBe("Healthy");
   });
@@ -136,19 +139,20 @@ describe("Advanced stock screener (Gold)", () => {
     open();
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Advanced stock screener");
     const h = heads();
-    expect(h).toEqual(expect.arrayContaining(["Prism score", "Growth & Profitability", "Valuation", "Quality", "Risk", "Short term", "Long term"]));   // task #64, V-7
-    expect(h.join("|").replace("Growth & Profitability", "")).not.toMatch(/Overall|Growth|Profit|Balance|Fundamental|^Technical$|Sector/);
+    expect(h).toEqual(expect.arrayContaining(["Prism score", "Growth", "Valuation", "Quality", "Risk", "Short term", "Long term"]));   // task #64, V-7; #504 S7: one-line headings
+    expect(screen.getByRole("button", { name: /^Sort by Growth & Profitability/ })).toBeTruthy();   // the full name stays the button's name
+    expect(h.join("|").replace(/\bGrowth\b/, "")).not.toMatch(/Overall|Growth|Profit|Balance|Fundamental|^Technical$|Sector/);
     const r = rowOf("AAA").textContent!;
     expect(r).toMatch(/85\s*Strong/); expect(r).toMatch(/\+55\s*Strong uptrend/); expect(r).toMatch(/\+30\s*Uptrend/);       // signed number first, then the word (V-6)
     expect(rowOf("BBB").textContent).toMatch(/\+5\s*Sideways/); expect(rowOf("BBB").textContent).toMatch(/−35\s*Downtrend/);
     expect(rowOf("FFF").textContent).toMatch(/30\s*PoorProvisional/);
     expect(document.body.textContent?.toLowerCase()).not.toMatch(forbidden);   // the model's own "Buy" / "Hold" never reach the screen
     expect(screen.queryByRole("group", { name: "Growth & Profitability score" })).toBeNull();
-    // 14 Nov N-37: Short term and Long term sit under their own "Technical views" band, after the Prism parts (the bands no longer start one column late)
+    // task #504 (file 45, S17): FinLit Prism is one band over the score, the four parts and the two technical views (was a separate "Technical views" band)
     const cols = [...document.querySelectorAll("thead tr:not(.gh) th")];
     const under = (label: string) => { let at = 0; for (const th of document.querySelectorAll(".gh.tg-row th")) { const n = Number(th.getAttribute("colspan") || 1); if (th.textContent?.startsWith(label)) return cols.slice(at, at + n).map((c) => c.textContent?.replace(/[▲▼▾]/g, "").trim()); at += n; } return []; };
-    expect(under("FinLit Prism")).toEqual(["Prism score", "Growth & Profitability", "Valuation", "Quality", "Risk"]);
-    expect(under("Technical views")).toEqual(["Short term", "Long term"]);
+    expect(under("FinLit Prism")).toEqual(["Prism score", "Growth", "Valuation", "Quality", "Risk", "Short term", "Long term"]);
+    expect(under("Technical views")).toEqual([]);
   });
 
   it("no coverage note or bar above the table (V-2): How FinLit Prism works says how many are rated; a company without a rating says why, with a Rate now link", () => {
@@ -250,7 +254,7 @@ describe("Advanced stock screener (Gold)", () => {
   it("ignores FinLit-score parameters in the address", () => {
     open("?f=high&omin=90&sort=overall");
     expect(symbols()).toHaveLength(6);
-    expect(document.querySelector(".hf-empty")).toBeTruthy();   // no filter read from the FinLit-score parameters
+    expect(document.querySelector(".hf-count")!.textContent).toMatch(/· no filters applied$/);   // no filter read from the FinLit-score parameters (#504 S10: said on the count line)
   });
 
   it("selects, compares up to 4 and adds to the watchlist", () => {
