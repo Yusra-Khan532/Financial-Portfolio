@@ -16,7 +16,7 @@ import { OVERALL_RANK, overallOf } from "../../portfolio/pack/risk385";
 import { BETA_RANGE_WORD, MINUS, ShowAll, SortHead, betaRangeWord, capRows, countOf, movesAsMuch, useSort, type CapRule, type SortCol } from "../../portfolio/shared";
 import { RANGE_EDGES, type RangeKey } from "../../lib/eqRisk";
 import type { Card } from "../../lib/pulsePack";
-import type { BetaBand, FundRisk, MfRisk } from "../../lib/mfPack";
+import { leftOutLine, type BetaBand, type FundRisk, type MfRisk } from "../../lib/mfPack";
 import "../../portfolio/pack/risk-pack.css";
 import "./mf-risk389.css";
 
@@ -92,9 +92,11 @@ export function GlanceSection({ rk }: { rk: MfRisk }) {
   const lede = riskLede(rk), to = rk.own?.to ?? rk.bench.to;
   return (
     <Section id="mfp-glance" hide title="Risk at a glance" help="Four figures, each against the Nifty 500: the swing and the worst fall over 3 years of daily NAVs, the 10 worst weeks of the past year, and how much the list moves with its markets, each fund against its own benchmark." how="Each figure sits beside the Nifty 500's; the line under it says whether the list has been calmer or bumpier."
-      sub={`${rk.basis === "value" ? "Funds weighted by the value of your units" : "Each fund counts the same until units are added"} · swing and worst fall from daily NAVs over 3 years; beta and weekly figures from the past year, to ${new Date(to + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}.`}>
+      sub={`${rk.basis === "value" ? "Funds weighted by the value of your units" : "Each fund counts the same until a fund has units"} · swing and worst fall from daily NAVs over 3 years; beta and weekly figures from the past year, to ${new Date(to + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}.`}>
       {lede && <p className="eqr-lede"><b>{lede.lead}</b> {lede.rest}</p>}
       {rk.list.why && <p className="sp-note">{rk.list.why}</p>}
+      {/* task #493 (C3): why the funds count the same when one with units has no NAV, and the funds with no units this tab leaves out, by name */}
+      {(rk.basis === "equal" && rk.basisWhy || leftOutLine(rk.leftOut)) && <p className="sp-note mfr-left">{[rk.basis === "equal" ? rk.basisWhy : null, leftOutLine(rk.leftOut)].filter(Boolean).join(" ")}</p>}
       <div className="eqr-tiles">{glanceTiles(rk).map((t) => <div key={t.k} className="eqr-tile"><p className="sp-cap">{t.k}<Tip text={t.help} how={t.how} label={`About “${t.k}”`} /></p><p className="eqr-v"><b>{t.v}</b><small>{t.vs}</small></p><p className="eqr-sub">{t.sub}</p></div>)}</div>
       <Insights items={glanceCards(rk)} scope="mf.glance" />
     </Section>
@@ -106,7 +108,7 @@ export function GlanceSection({ rk }: { rk: MfRisk }) {
  *  are in" with units in every fund). */
 export function buildSteps(basis: MfRisk["basis"]): [string, string][] {
   return [["Sort by fund type", "Small cap, hybrid, thematic, liquid"], ["Match a benchmark", "Its category's index; an index fund, the index it tracks"], ["Beta for each fund", "Against its own benchmark, weekly, one year"],
-    ["Average by type", "One beta for each type"], ["Weight by the list", basis === "value" ? "By what you hold now" : "Each fund the same until units are in for every fund"]];
+    ["Average by type", "One beta for each type"], ["Weight by the list", basis === "value" ? "By what you hold now" : "Each fund the same until a fund has units"]];   // task #493 (C3): funds with no units are left out once one has units
 }
 type Range = { key: RangeKey; lo: number; hi: number; who: FundRisk[] };
 const rangeText = (x: { key: RangeKey; lo: number; hi: number }) => (x.key === "less" ? `below ${x.hi.toFixed(2)}` : x.key === "very_high" ? `above ${x.lo.toFixed(2)}` : `${x.lo.toFixed(2)} – ${x.hi.toFixed(2)}`);

@@ -25,10 +25,12 @@ export function coverText(t: Money, all: string[], noun: [string, string], qtyWo
   return { full: false, head: `Money figures cover ${t.full} of ${n} ${n === 1 ? noun[0] : noun[1]}.`, rest: `${parts.join("; ")}${parts.length ? `; ${nq.length + np.length === 1 ? "it counts" : "they count"} in every reading but not in the money.` : ""}` };
 }
 
-export function TopMoney({ t, all, noun, pick, onAddQty, onAddPf, onRename, onRemove, qtyWord = "quantity", addLabel = "Add quantities", todayKnown = true }: {
+export function TopMoney({ t, all, noun, pick, onAddQty, onAddPf, onRename, onRemove, onRemoveTo, qtyWord = "quantity", addLabel = "Add quantities", todayKnown = true }: {
   t: Money; all: string[]; noun: [string, string]; pick: Pick; onAddQty: () => void; onAddPf: () => void; /** task #275: "units" and "Add units" for funds */ qtyWord?: string; addLabel?: string;
   /** task #275: false where no change since the previous close is loaded (fund NAVs): Today shows a dash and says why, never a made-up ₹0 */ todayKnown?: boolean;
   onRename: (id: string, name: string) => string | null; onRemove: (id: string) => void;
+  /** Task #493 (developer file 42, A1): when given, removing a portfolio that holds funds asks whether to move them to another portfolio or delete them. */
+  onRemoveTo?: (id: string, then: "move" | "delete", to?: string) => void;
 }) {
   const [more, setMore] = useState(false), [mode, setMode] = useState<"" | "ren" | "rm">(""), [name, setName] = useState(""), [err, setErr] = useState("");
   const c = coverText(t, all, noun, qtyWord), share = t.n ? t.full / t.n : 0;
@@ -68,7 +70,9 @@ export function TopMoney({ t, all, noun, pick, onAddQty, onAddPf, onRename, onRe
         {sel && mode === "ren" && <form className="acc-confirm ren" onSubmit={(e) => { e.preventDefault(); const why = onRename(sel.id, name); if (why) setErr(why); else setMode(""); }}>
           <label htmlFor="ptk-ren">New name</label><input id="ptk-ren" value={name} maxLength={40} onChange={(e) => setName(e.target.value)} autoFocus />
           <button type="submit" className="go">Save</button><button type="button" onClick={() => setMode("")}>Cancel</button>{err && <p className="acc-err" role="alert">{err}</p>}</form>}
-        {sel && mode === "rm" && <div className="acc-confirm" role="alertdialog" aria-label={`Remove ${sel.name}`}>
+        {sel && mode === "rm" && onRemoveTo && <RemoveChoice sel={sel} n={figs(sel.id).n} noun={noun} others={pick.list.filter((p) => p.id !== sel.id)}
+          onDo={(then, to) => { onRemoveTo(sel.id, then, to); setMode(""); }} onCancel={() => setMode("")} />}
+        {sel && mode === "rm" && !onRemoveTo && <div className="acc-confirm" role="alertdialog" aria-label={`Remove ${sel.name}`}>
           <span>Remove {sel.name} and its {figs(sel.id).n} {figs(sel.id).n === 1 ? noun[0] : noun[1]} from FinLit? Nothing changes at your broker. This cannot be undone.</span>
           <button type="button" className="go del" onClick={() => { onRemove(sel.id); setMode(""); }} autoFocus>Remove</button><button type="button" onClick={() => setMode("")}>Cancel</button></div>}
       </div>
@@ -76,3 +80,20 @@ export function TopMoney({ t, all, noun, pick, onAddQty, onAddPf, onRename, onRe
   );
 }
 export type { Pick };
+
+/** Task #493 (A1): removing a portfolio that holds funds says how many, and asks whether to move them to another portfolio or delete them. */
+function RemoveChoice({ sel, n, noun, others, onDo, onCancel }: { sel: { id: string; name: string }; n: number; noun: [string, string]; others: { id: string; name: string }[];
+  onDo: (then: "move" | "delete", to?: string) => void; onCancel: () => void }) {
+  const [to, setTo] = useState(others[0]?.id ?? "");
+  if (!n) return <div className="acc-confirm" role="alertdialog" aria-label={`Remove ${sel.name}`}><span>Remove {sel.name}? It holds no {noun[1]}.</span>
+    <button type="button" className="go del" onClick={() => onDo("delete")} autoFocus>Remove</button><button type="button" onClick={onCancel}>Cancel</button></div>;
+  return (
+    <div className="acc-confirm acc-rm2" role="alertdialog" aria-label={`Remove ${sel.name}`}>
+      <span>{sel.name} holds {n} {n === 1 ? noun[0] : noun[1]}. What should happen to {n === 1 ? "it" : "them"}? Nothing changes at your broker.</span>
+      {others.length > 0 && <label>Move to <select value={to} onChange={(e) => setTo(e.target.value)} aria-label="Portfolio to move them to">{others.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>}
+      {others.length > 0 && <button type="button" className="go" onClick={() => onDo("move", to)} autoFocus>Move {n} {n === 1 ? noun[0] : noun[1]} and remove {sel.name}</button>}
+      <button type="button" className="go del" onClick={() => onDo("delete")}>Delete {n === 1 ? "it" : `all ${n}`} and remove {sel.name}</button>
+      <button type="button" onClick={onCancel}>Cancel</button>
+    </div>
+  );
+}

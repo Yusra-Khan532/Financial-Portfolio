@@ -76,7 +76,7 @@ describe("the box, the plan and option step, Add several", () => {
   });
   it("adds the chosen plan and option; empty boxes follow the fund", async () => {
     const done = vi.fn();
-    wrap(<PlanOptionDialog g={groupFunds(ROWS)[0]} onClose={() => undefined} onDone={done} />);
+    wrap(<PlanOptionDialog g={groupFunds(ROWS)[0]} pf="p1" onClose={() => undefined} onDone={done} />);
     expect(screen.getByRole("heading", { name: "Add Parag Parikh Liquid Fund" })).toBeTruthy();
     expect((screen.getByRole("radio", { name: "Regular" }) as HTMLInputElement).checked).toBe(true);
     expect((screen.getByRole("radio", { name: "Growth" }) as HTMLInputElement).checked).toBe(true);
@@ -87,17 +87,17 @@ describe("the box, the plan and option step, Add several", () => {
     expect(calls.at(-1)).toEqual({ path: "/api/me/mf-portfolio", body: { code: 143265, follow: true } });
   });
   it("sends the quantity and buy NAV when given, and refuses a NAV without a quantity", async () => {
-    wrap(<PlanOptionDialog g={groupFunds(ROWS)[0]} onClose={() => undefined} onDone={() => undefined} />);
+    wrap(<PlanOptionDialog g={groupFunds(ROWS)[0]} pf="p1" onClose={() => undefined} onDone={() => undefined} />);
     fireEvent.change(screen.getByLabelText(/Average buy NAV/), { target: { value: "1450" } });
     fireEvent.click(screen.getByRole("button", { name: "Add fund" }));
     expect(screen.getByRole("alert").textContent).toMatch(/Enter the quantity too/);
     fireEvent.change(screen.getByLabelText(/Quantity/), { target: { value: "12.5" } });
     fireEvent.click(screen.getByRole("button", { name: "Add fund" }));
-    await waitFor(() => expect(calls.at(-1)).toEqual({ path: "/api/me/mf-portfolio", body: { code: 143260, units: "12.5", avgCost: "1450" } }));
+    await waitFor(() => expect(calls.at(-1)).toEqual({ path: "/api/me/mf-portfolio", body: { code: 143260, units: "12.5", avgCost: "1450", pf: "p1" } }));
   });
   it("Add several: a table, one fund a row with plan, option and units, added together", async () => {
     const done = vi.fn();
-    wrap(<AddSeveralDialog onClose={() => undefined} onDone={done} room={10} />);
+    wrap(<AddSeveralDialog pf="p1" onClose={() => undefined} onDone={done} room={10} />);
     expect(screen.getAllByRole("row")).toHaveLength(6);                 // header + 5 rows
     fireEvent.change(screen.getByRole("textbox", { name: "Fund for row 1" }), { target: { value: "parag" } });
     await waitFor(() => expect(within(screen.getByRole("listbox")).getAllByRole("option").length).toBeGreaterThan(0));
@@ -106,10 +106,10 @@ describe("the box, the plan and option step, Add several", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "Units for row 1" }), { target: { value: "40" } });
     fireEvent.click(screen.getByRole("button", { name: "Add 1 fund" }));
     await waitFor(() => expect(done).toHaveBeenCalledWith("1 fund added."));
-    expect(calls.at(-1)).toEqual({ path: "/api/me/mf-portfolio", body: { code: 122639, units: "40" } });
+    expect(calls.at(-1)).toEqual({ path: "/api/me/mf-portfolio", body: { code: 122639, units: "40", pf: "p1" } });
   });
   it("Add several says when the list has no room", async () => {
-    wrap(<AddSeveralDialog onClose={() => undefined} onDone={() => undefined} room={0} />);
+    wrap(<AddSeveralDialog pf="p1" onClose={() => undefined} onDone={() => undefined} room={0} />);
     fireEvent.change(screen.getByRole("textbox", { name: "Fund for row 1" }), { target: { value: "parag" } });
     await waitFor(() => expect(within(screen.getByRole("listbox")).getAllByRole("option").length).toBeGreaterThan(0));
     fireEvent.click(within(screen.getByRole("listbox")).getAllByRole("option")[0].querySelector("button")!);

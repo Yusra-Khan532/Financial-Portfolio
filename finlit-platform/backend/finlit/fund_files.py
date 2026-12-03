@@ -23,7 +23,7 @@ import shutil
 import tempfile
 from dataclasses import dataclass
 from datetime import date, timedelta
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
@@ -209,20 +209,29 @@ async def store_file(pool, house: House, month: date, file_name: str, data: byte
             "kind": kind, "sizeBytes": len(data), "sha256": sha, "again": bool(same), **result}
 
 
+async def latest_by_house(conn) -> List[Tuple[House, Optional[date]]]:
+    """Every fund house (the blocked ones first) with the newest month of holdings stored for its schemes, or None when none is stored. Read by the
+    Console's upload page and by the data-freshness check (task #493: every house must have the latest month)."""
+    import re
+    latest = {r["amc"]: r["latest"] for r in await conn.fetch("SELECT amc, max(as_of) AS latest FROM disclosure_portfolios GROUP BY amc")}
+    out: List[Tuple[House, Optional[date]]] = []
+    for h in houses():
+        rx = re.compile(h.amc, re.I)
+        out.append((h, max((d for amc, d in latest.items() if rx.search(amc or "")), default=None)))
+    return out
+
+
 async def overview(pool, today: Optional[date] = None) -> dict:
     """Each house with the latest month of holdings stored for its schemes, the month due now, and the recent uploads."""
     from . import portfolios as P
     today = today or P._today()
     due = month_due(today)
     async with pool.acquire() as conn:
-        latest = {r["amc"]: r["latest"] for r in await conn.fetch("SELECT amc, max(as_of) AS latest FROM disclosure_portfolios GROUP BY amc")}
+        latest = await latest_by_house(conn)
         ups = await conn.fetch("SELECT id, house, month_end, file_name, kind, size_bytes, uploaded_by, uploaded_at, status, result->>'stored' AS stored "
                                "FROM fund_house_files ORDER BY uploaded_at DESC LIMIT 40")
-    import re
     rows = []
-    for h in houses():
-        rx = re.compile(h.amc, re.I)
-        have = max((d for amc, d in latest.items() if rx.search(amc or "")), default=None)
+    for h, have in latest:
         blocked = h in BLOCKED
         needs = None if have and have >= due else month_label(due)
         rows.append({"key": h.key, "title": h.title, "blocked": blocked, "site": h.site, "page": h.page, "why": h.why, "pdf": h.pdf,

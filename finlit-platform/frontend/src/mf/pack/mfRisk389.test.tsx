@@ -68,7 +68,7 @@ describe("Risk 2 and 3, Update row 5: the tile, the scenario line, step 5 from t
   });
   it("step 5 reads By what you hold now when units are in (fault 5), and says each fund counts the same when they are not", () => {
     expect(buildSteps("value")[4]).toEqual(["Weight by the list", "By what you hold now"]);
-    expect(buildSteps("equal")[4][1]).toBe("Each fund the same until units are in for every fund");
+    expect(buildSteps("equal")[4][1]).toBe("Each fund the same until a fund has units");
     view(<BuildSection rk={RK} />);
     expect(text()).toMatch(/Weight by the listBy what you hold now/);
     expect(text()).not.toMatch(/By count now/);
