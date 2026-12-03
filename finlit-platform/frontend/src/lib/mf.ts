@@ -1,6 +1,6 @@
 // Mutual funds: API types and hooks, the list's URL state, number text, column choices, the compare tray, search and chart geometry.
 // Everything pure lives here so it is tested without the page (mf.test.ts). Data comes from AMFI via /api/mf; see backend/finlit/mf.py.
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { useSyncExternalStore } from "react";
 import { apiGet, type ApiError } from "./api";
 import { DEMO } from "./demo";
@@ -469,6 +469,9 @@ export const useFundList = (q: ListQuery, names?: string[] | null, enabled = tru
 export const useHotList = (enabled: boolean) => useQuery<HotList, ApiError>({ queryKey: ["mf", "hot"], queryFn: () => mfGet<HotList>("/api/mf/hot"), staleTime: STALE, enabled });
 export const useFundFacts = (code: number) => useQuery<FundFacts, ApiError>({ queryKey: ["mf", "facts", code], queryFn: () => mfGet<FundFacts>(`/api/mf/${code}/facts`), staleTime: 3_600_000, retry: 1 });
 export const useFundPortfolio = (code: number) => useQuery<PortfolioResult, ApiError>({ queryKey: ["mf", "portfolio", code], queryFn: () => mfGet<PortfolioResult>(`/api/mf/${code}/portfolio`), staleTime: 3_600_000, retry: 1 });
+/** Task #491: the latest disclosed portfolio of every compared scheme, one request each and the same cache as each scheme's own page (useFundPortfolio). */
+export const useFundPortfolios = (codes: number[]) =>
+  useQueries({ queries: codes.map((code) => ({ queryKey: ["mf", "portfolio", code], queryFn: () => mfGet<PortfolioResult>(`/api/mf/${code}/portfolio`), staleTime: 3_600_000, retry: 1 })) });
 export const useFundFilters = () => useQuery<FundFilters, ApiError>({ queryKey: ["mf", "filters"], queryFn: () => mfGet<FundFilters>("/api/mf/filters"), staleTime: 3_600_000 });
 export const useFundDetail = (code: number) =>
   useQuery<FundDetail, ApiError>({ queryKey: ["mf", "detail", code], queryFn: () => mfGet<FundDetail>(`/api/mf/${code}`), staleTime: STALE, retry: (n, e) => e.status >= 500 && n < 2 });
