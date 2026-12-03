@@ -14,9 +14,12 @@ on:
 permissions:
   contents: read
 
+# A PR's older scan is cancelled when a newer commit is pushed to it. A push to main is never cancelled: each main commit keeps its own group, because the
+# server's deploy gate (deploy/aws/auto-deploy.sh) reads every workflow of a main commit and counts "cancelled" as red, so a cancelled scan on main held
+# that commit back from deploying (seen 3 Dec 2026: four merged commits in a row with codeql "cancelled").
 concurrency:
-  group: codeql-${{ github.ref }}
-  cancel-in-progress: true
+  group: codeql-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   analyze:
