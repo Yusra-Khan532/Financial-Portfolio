@@ -31,8 +31,8 @@ def test_part_2_and_part_3_are_read_with_the_pdfs_own_counts():
     calls, results = S.SOURCE_JSON["calls"]["buckets"], S.SOURCE_JSON["results"]["buckets"]
     assert list(calls) == CALLS and list(results) == RESULTS                          # all 8 and all 7, in the PDF's order
     assert [len(v) for v in calls.values()] == [10, 12, 12, 12, 11, 12, 10, 8] and sum(map(len, calls.values())) == 87
-    assert [len(v) for v in results.values()] == [18, 10, 14, 12, 21, 10, 16] and sum(map(len, results.values())) == 101
-    assert 87 + 101 + 166 == 354                                                      # the PDF: 354 keywords in 36 buckets
+    assert [len(v) for v in results.values()] == [18, 10, 14, 12, 21, 10, 28] and sum(map(len, results.values())) == 113     # task #495: 12 more sector KPIs
+    assert 413 + 87 + 113 == 613                                                      # task #495: the Extended PDF, 613 keywords in 50 buckets
     for part in (calls, results):
         for ks in part.values():
             for k in ks:
@@ -43,8 +43,8 @@ def test_part_2_and_part_3_are_read_with_the_pdfs_own_counts():
     hosp = {k["keyword"]: k for k in results["Results: Sector-Specific KPIs Reported in Filings"]}
     assert "Hospitality and healthcare metrics" in hosp and "ALOS" in hosp["Hospitality and healthcare metrics"]["related"]   # a row over a page break
     assert hosp["Hospitality and healthcare metrics"]["verify"] == "Check occupancy trend and unit economics."
-    # Part 1 (the presentations) is unchanged: 21 themes, 166 keywords with what to verify
-    assert len(K.DIRECTORY) == 21 and sum(1 for cs in K.DIRECTORY.values() for c in cs if c["verify"]) == 166
+    # Part 1 (the presentations): 35 themes, 413 keywords of the PDF with related terms, merged with the earlier directory (task #495)
+    assert len(K.DIRECTORY) == 35 and sum(1 for cs in K.DIRECTORY.values() for c in cs if c.get("related")) == 413
 
 
 def test_the_build_stops_unless_the_counts_match():
@@ -54,6 +54,8 @@ def test_the_build_stops_unless_the_counts_match():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     good = {src: [{"name": b, "keywords": ks} for b, ks in S.SOURCE_JSON[src]["buckets"].items()] for src in ("calls", "results")}
+    good["presentations"] = [{"name": b, "keywords": [{"keyword": c["keyword"], "related": c["related"], "verify": c["verify"]} for c in cs if c.get("related")]}
+                             for b, cs in K.DIRECTORY.items()]
     mod.check(good)
     short = json.loads(json.dumps(good))
     short["calls"][0]["keywords"].pop()
