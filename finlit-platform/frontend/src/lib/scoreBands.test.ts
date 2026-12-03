@@ -29,8 +29,9 @@ describe("plan badge (task #283: FinLit Prism is the only company score)", () =>
   });
 });
 describe("header facts", () => {
-  it("formats market cap in Indian units", () => {
-    expect(marketCapLine(123456)).toBe("Market cap ₹1,23,456 Cr · Large cap");
+  it("formats market cap in Indian units, in the report's one format (task #502, dev-44 R14: lakh crore above ₹1,00,000 Cr)", () => {
+    expect(marketCapLine(123456)).toBe("Market cap ₹1.23 L Cr · Large cap");
+    expect(marketCapLine(4063)).toBe("Market cap ₹4,063 Cr · Micro cap");
     expect(marketCapLine(null)).toBeNull();
   });
   it("says higher is better for the four fundamental parts, Risk explained", () => {

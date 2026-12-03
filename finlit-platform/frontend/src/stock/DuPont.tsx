@@ -45,6 +45,9 @@ export function DuPont({ symbol, lender, head }: { symbol: string; lender: boole
               <p className="faint dp-formula"><Icon name="info" /><span>ROE shows how efficiently a company turns equity into profit: <b>Net profit margin × Asset turnover × Equity multiplier</b></span></p>
             </div>
           </div>
+          {/* task #502 (dev-44 R19: "Dense for most members" → "Open with the one-line read and the formula cards; tables on demand"): the read comes
+              first, then the four formula cards; the year-by-year table and the factor tiles open on a click */}
+          {summary && <p className="dp-sum1 dp-lead"><span className="dp-bulb"><Icon name="spark" /></span><span>{summary}</span></p>}
           {now && (
             <div className="dp-strip" role="group" aria-label={`ROE equals ${lender ? "net profit over total income" : "net profit over revenue"} times asset turnover times equity multiplier, ${fy(now.period)}`}>
               {[
@@ -62,6 +65,7 @@ export function DuPont({ symbol, lender, head }: { symbol: string; lender: boole
               ])}
             </div>
           )}
+          <details className="dp-fold dp-years xdd"><summary><b>The figures by year</b><small>{years.length} years of each factor and the calculated ROE</small><DropChev /></summary>
           <HScroll className="dp-scroll" label="DuPont analysis">
             <table className="dp-t dp-main-t"><caption className="sr-only">DuPont components by year; the latest year is highlighted</caption>
               <thead><tr><th scope="col">Component</th>{years.map((y, i) => <th scope="col" key={y.period} className={i === years.length - 1 ? "cur" : ""}>{fy(y.period)}</th>)}</tr></thead>
@@ -78,6 +82,7 @@ export function DuPont({ symbol, lender, head }: { symbol: string; lender: boole
               </tbody></table>
           </HScroll>
           {canFive && <button type="button" className="alx-link dp-more" aria-pressed={five} onClick={() => setFive(!five)}>{five ? "Show the simple three-factor view" : "Split net margin further (tax, interest, operating)"}</button>}
+          </details>
           {d.factors.length > 0 && (
             <details className="dp-fold xdd"><summary><b>Each factor explained</b><small>{d.factors.length} factors, with the last five years of each</small><DropChev /></summary>
             <div className="dp-tiles" role="list">{d.factors.map((x) => {
@@ -96,7 +101,6 @@ export function DuPont({ symbol, lender, head }: { symbol: string; lender: boole
             })}</div>
             </details>
           )}
-          {summary && <p className="dp-sum1"><span className="dp-bulb"><Icon name="spark" /></span><span>{summary}</span></p>}
           {flagged.map((y) => <p className="dp-find" key={y.period}><Icon name="alert" /><span><b>Unusual year, {fy(y.period)}:</b> {y.flag}</span></p>)}
           {/* founder, 26 Nov 2026: "too much blank space" beside the summary. The summary runs the card's width, and its notes sit side by side under it */}
           <div className="dp-foot2">
