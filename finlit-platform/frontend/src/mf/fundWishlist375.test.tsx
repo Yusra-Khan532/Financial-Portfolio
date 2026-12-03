@@ -57,7 +57,7 @@ describe("task #375: the wishlist", () => {
     expect(seg.indexOf("Chosen categories")).toBeLessThan(seg.indexOf("Ready list"));
     expect(seg.indexOf("Ready list")).toBeLessThan(seg.indexOf("Wishlist"));
     expect(page).toMatch(/wish=\{wishProp\}/g);
-    expect(page.match(/wish=\{wishProp\}/g)).toHaveLength(3);         // the Chosen categories, Ready list and Wishlist tables
+    expect(page.match(/wish=\{wishProp\}/g)).toHaveLength(4);         // the Chosen categories, Ready list and Wishlist tables, and (task #481) the empty table
     expect(page).toMatch(/Sign in to keep a wishlist: it is free/);
     expect(page).toMatch(/Add to wishlist/);                           // the scheme's own page
     expect(page).toMatch(/to=\{`\/login\?next=\$\{encodeURIComponent\("\/funds\?view=wish"\)\}`\}/);
