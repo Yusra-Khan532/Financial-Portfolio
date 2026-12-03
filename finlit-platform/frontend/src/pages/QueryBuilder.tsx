@@ -16,7 +16,7 @@ import { useAuth } from "../lib/auth";
 import { DEMO } from "../lib/demo";
 import { fmtMetric } from "../lib/proscreen";
 import {
-  CONNECTORS, OPS, acceptCompletion, addCondition, applyFix, basketNameProblem, completionAt, conditionText, draftProblem, leftOutLines, nameSet, quarterLabel, rankRatios,
+  BUILDER_OPS, CATEGORIES, CONNECTORS, OPS, acceptCompletion, conditionCount, inCategory, addCondition, applyFix, basketNameProblem, completionAt, conditionText, draftProblem, leftOutLines, nameSet, quarterLabel, rankRatios,
   runQuery, segments, unitHint, useBasket, useBasketActions, useBaskets, useRatios, validateQuery,
   type Basket, type Completion, type Problem, type Ratio, type Reading, type RunBad, type RunBody, type RunOk, type Validation,
 } from "../lib/query";
@@ -30,6 +30,7 @@ import { TIER, useUI, type Plan } from "../lib/ui";
 import { PLAN_FOR_SCREENER } from "../lib/planGates";
 import "../styles/qbuilder.css";
 import { CoLogo } from "../components/CoLogo";
+import { Info } from "../components/Info";
 
 const PAGE = 50;
 const DRAFT = "finlit-qb-draft";
@@ -61,33 +62,81 @@ function RatioPicker({ ratios, onPick, placeholder = "Search a ratio, e.g. ROE o
   );
 }
 
-/** Pick a ratio, a comparison and a value; the page writes the text. */
-function ConditionHelper({ ratios, hasText, onAdd }: { ratios: Ratio[]; hasText: boolean; onAdd: (text: string, joiner: "AND" | "OR") => void }) {
-  const [ratio, setRatio] = useState<Ratio | null>(null), [op, setOp] = useState(">"), [value, setValue] = useState(""), [yes, setYes] = useState(true), [joiner, setJoiner] = useState<"AND" | "OR">("AND"), [touched, setTouched] = useState(false);
-  const draft = { ratio, op, value, yes };
+/** Task #501: "Add condition" is a structured builder: category, ratio, comparison (Greater than … Between), value, a live preview of the line, then Add condition.
+ *  It writes the parser's own text (conditionText), and the line is added to the query without removing anything already there (addCondition). */
+export function ConditionHelper({ ratios, hasText, onAdd, onClose }: { ratios: Ratio[]; hasText: boolean; onAdd: (text: string, joiner: "AND" | "OR") => void; onClose: () => void }) {
+  const [cat, setCat] = useState("valuation"), [ratio, setRatio] = useState<Ratio | null>(null), [op, setOp] = useState(">"), [value, setValue] = useState(""), [value2, setValue2] = useState("");
+  const [yes, setYes] = useState(true), [joiner, setJoiner] = useState<"AND" | "OR">("AND"), [touched, setTouched] = useState(false);
+  const draft = { ratio, op, value, value2, yes };
   const bad = draftProblem(draft), text = conditionText(draft);
-  const add = () => { setTouched(true); if (bad) return; onAdd(text, joiner); setValue(""); setTouched(false); };
+  const inCat = useMemo(() => ratios.filter((r) => inCategory(r, cat)), [ratios, cat]);
+  const add = () => { setTouched(true); if (bad) return; onAdd(text, joiner); setValue(""); setValue2(""); setTouched(false); };
+  const n = (k: number) => <span className="qb-n" aria-hidden="true">{k}</span>;
   return (
-    <div className="qb-help card" role="group" aria-label="Add a condition">
-      <h3>Add a condition</h3>
-      <p className="qb-sub">Pick a ratio, say how it should compare, and we write the line for you.</p>
-      <div className="qb-step"><span className="qb-n">1</span><div>
-        {ratio ? <div className="qb-chosen"><b>{ratio.label}</b><small>{ratio.unitLabel}</small><button className="lnk" onClick={() => setRatio(null)}>Change</button></div> : <RatioPicker ratios={ratios} onPick={(r) => { setRatio(r); setTouched(false); }} />}
-        {ratio && ratio.definition && <small className="qb-def">{ratio.definition}</small>}
-      </div></div>
-      {ratio && ratio.unit !== "flag" && <>
-        <div className="qb-step"><span className="qb-n">2</span><label>Compare<select value={op} onChange={(e) => setOp(e.target.value)} aria-label="How to compare">{OPS.map((o) => <option key={o.op} value={o.op}>{ratio.label} {o.say}</option>)}</select></label></div>
-        <div className="qb-step"><span className="qb-n">3</span><label>Value<input value={value} inputMode="decimal" onChange={(e) => setValue(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} placeholder={ratio.example.replace(/^.*[<>=!]+\s*/, "")} aria-label={`Value for ${ratio.label}`} aria-invalid={touched && !!bad} />
-          <small>{unitHint(ratio)}</small></label></div>
-      </>}
-      {ratio && ratio.unit === "flag" && <div className="qb-step"><span className="qb-n">2</span><div className="seg" role="group" aria-label="Yes or no">{[true, false].map((y) => <button key={String(y)} aria-pressed={yes === y} onClick={() => setYes(y)}>{y ? "Yes" : "No"}</button>)}</div></div>}
-      {hasText && <div className="qb-step"><span className="qb-n">{ratio?.unit === "flag" ? 3 : 4}</span><div className="seg" role="group" aria-label="How it joins the rest">
-        {CONNECTORS.map((c) => <button key={c.op} aria-pressed={joiner === c.op} onClick={() => setJoiner(c.op as "AND" | "OR")}>{c.op === "AND" ? "AND: must also match" : "OR: or this instead"}</button>)}</div></div>}
-      <div className="qb-prev" aria-live="polite">{bad && touched ? <span className="qb-err">{bad}</span> : text ? <><small>This line will be added:</small><code>{text}</code></> : <small>Your line appears here.</small>}</div>
-      <button className="btn primary" onClick={add} disabled={!ratio}>Add to query</button>
+    <div className="qb-help" role="group" aria-label="Add a condition">
+      <div className="qb-help-h"><h3>Add a condition</h3><button type="button" className="btn sm" onClick={onClose}>Close</button></div>
+      <p className="qb-sub">Choose what matters, how it should compare and the number. We write the line and add it to your query; nothing you typed is removed.</p>
+      <div className="qb-help-g">
+        <label className="qb-step">{n(1)}<span>Category<select value={cat} onChange={(e) => { setCat(e.target.value); setRatio(null); }} aria-label="Category">{CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</select></span></label>
+        <div className="qb-step">{n(2)}<span>Ratio
+          {ratio ? <span className="qb-chosen"><b>{ratio.label}</b><small>{ratio.unitLabel}</small><button className="lnk" onClick={() => setRatio(null)}>Change</button></span>
+            : <RatioPicker ratios={inCat} onPick={(r) => { setRatio(r); setTouched(false); }} placeholder={`Search ${CATEGORIES.find((c) => c.id === cat)?.label.toLowerCase()} ratios`} />}</span></div>
+        {ratio && ratio.unit !== "flag" && <>
+          <label className="qb-step">{n(3)}<span>Comparison<select value={op} onChange={(e) => setOp(e.target.value)} aria-label="How to compare">{BUILDER_OPS.map((o) => <option key={o.op} value={o.op}>{o.say}</option>)}</select></span></label>
+          <div className="qb-step">{n(4)}<span>{op === "between" ? "From and to" : "Value"}<span className="qb-vals">
+            <input value={value} inputMode="decimal" onChange={(e) => setValue(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} placeholder={ratio.example.replace(/^.*[<>=!]+\s*/, "")} aria-label={op === "between" ? `Lower value for ${ratio.label}` : `Value for ${ratio.label}`} aria-invalid={touched && !!bad} />
+            {op === "between" && <><span aria-hidden="true">and</span><input value={value2} inputMode="decimal" onChange={(e) => setValue2(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} aria-label={`Upper value for ${ratio.label}`} aria-invalid={touched && !!bad} /></>}
+          </span><small>{unitHint(ratio)}</small></span></div>
+        </>}
+        {ratio && ratio.unit === "flag" && <div className="qb-step">{n(3)}<span>Value<span className="seg" role="group" aria-label="Yes or no">{[true, false].map((y) => <button key={String(y)} aria-pressed={yes === y} onClick={() => setYes(y)}>{y ? "Yes" : "No"}</button>)}</span></span></div>}
+        {hasText && <div className="qb-step">{n(!ratio ? 3 : ratio.unit === "flag" ? 4 : 5)}<span>Join with the rest<span className="seg" role="group" aria-label="How it joins the rest">
+          {CONNECTORS.map((c) => <button key={c.op} aria-pressed={joiner === c.op} onClick={() => setJoiner(c.op as "AND" | "OR")}>{c.op === "AND" ? "AND: must also match" : "OR: or this instead"}</button>)}</span></span></div>}
+      </div>
+      {ratio && ratio.definition && <small className="qb-def">{ratio.definition}</small>}
+      <div className="qb-help-f">
+        <div className="qb-prev" aria-live="polite">{bad && touched ? <span className="qb-err">{bad}</span> : text ? <><small>Preview</small><code>{text}</code></> : <small>Your line appears here as you choose.</small>}</div>
+        <button className="btn qb-add" onClick={add} disabled={!ratio}><Icon name="check" />Add condition</button>
+      </div>
     </div>
   );
 }
+
+const GUIDE = "finlit-qb-guide";
+const guideShown = () => { try { return localStorage.getItem(GUIDE) !== "hidden"; } catch { return true; } };   // first visit: shown; after that, the last choice
+const GUIDE_EXAMPLE = "Market cap > 500 Cr AND P/E < 15 AND ROCE > 22%";
+const STEPS: [string, string, string][] = [
+  ["spark", "Start with an example", "Start with an example or type a financial ratio."],
+  ["list", "Add conditions", "Add conditions such as Market Cap > 500 Cr, P/E < 15 or ROCE > 22%."],
+  ["layers", "Combine them", "Combine conditions using AND / OR."],
+  ["play", "Run the query", "Click Run this query to see matching companies."],
+  ["star", "Save it", "Save your query as a basket to revisit it later."],
+];
+
+/** Task #501: "What is Query Builder & How to use it?", right under the header and above the examples; folds with Hide guide / Show guide, remembered. */
+export function QbGuide({ onTry }: { onTry: (q: string) => void }) {
+  const [open, setOpen] = useState(guideShown);
+  const flip = () => setOpen((o) => { try { localStorage.setItem(GUIDE, o ? "hidden" : "shown"); } catch { /* private mode */ } return !o; });
+  return (
+    <section className="card qb-guide" aria-labelledby="qb-guide-h">
+      <div className="qb-sec-h">
+        <div><h2 id="qb-guide-h">What is Query Builder &amp; How to use it?</h2>{open && <p className="qb-sub">A two-minute guide: combine a few conditions and let FinLit find the matching companies.</p>}</div>
+        <button type="button" className="btn sm qb-guide-t" aria-expanded={open} aria-controls="qb-guide-b" onClick={flip}>{open ? "Hide guide" : "Show guide"}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={open ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} /></svg></button>
+      </div>
+      <div id="qb-guide-b" hidden={!open}>
+        <div className="qb-what">
+          <div className="qb-what-t"><h3>What is it?</h3><p>Query Builder allows you to find stocks by combining multiple financial conditions. Instead of manually checking hundreds of companies, define your requirements and let FinLit identify the matching companies.</p></div>
+          <div className="qb-what-x"><span className="qb-lbl">Example</span><code>{GUIDE_EXAMPLE}</code><button type="button" className="btn sm" onClick={() => onTry(GUIDE_EXAMPLE)}>Try this example</button></div>
+        </div>
+        <h3 className="qb-lbl qb-how-h">How to use it</h3>
+        <ol className="qb-steps">{STEPS.map(([ic, t, d], i) => (
+          <li key={t}><span className="qb-st-ic" aria-hidden="true"><Icon name={ic} /><b>{i + 1}</b></span><span className="qb-st-t"><b><span className="sr-only">Step {i + 1}: </span>{t}</b><small>{d}</small></span></li>))}</ol>
+      </div>
+    </section>
+  );
+}
+
+/** A small mark per strategy, so the nine read as different kinds of screen. */
+const EX_ICON: Record<string, string> = { "large-profitable": "building", quality: "growth", "low-debt-growth": "shield", value: "tag", dividend: "coins", "own-history": "calendar", promoters: "users", "small-clean": "sprout", either: "layers" };
 
 /** Every ratio, searchable, with its meaning, unit and plan. Slides in from the right (full screen on a phone). */
 function RatioDrawer({ ratios, open, onClose, seed, onAdd, onInsert, ask }: { ratios: Ratio[]; open: boolean; onClose: () => void; seed: string; onAdd: (r: Ratio) => void; onInsert: (r: Ratio) => void; ask: (t: Plan, why: string) => void }) {
@@ -145,7 +194,6 @@ export function QueryBuilder() {
   const [res, setRes] = useState<RunOk | null>(null), [bad, setBad] = useState<RunBad | null>(null), [ranText, setRanText] = useState(""), [runErr, setRunErr] = useState("");
   const [caret, setCaret] = useState(0), [hi, setHi] = useState(0), [force, setForce] = useState(false), [closed, setClosed] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false), [hot, setHot] = useState("");
-  const [bksOpen, setBksOpen] = useState(() => params.get("view") === "baskets");   // My baskets: closed at first, open when the page is reached from /baskets
   const [drawer, setDrawer] = useState(false), [seed, setSeed] = useState(""), [helper, setHelper] = useState(false), [colMenu, setColMenu] = useState(false);
   const [saveName, setSaveName] = useState(""), [saveNote, setSaveNote] = useState(""), [saveErr, setSaveErr] = useState("");
   const taRef = useRef<HTMLTextAreaElement>(null), mirrorRef = useRef<HTMLDivElement>(null), seq = useRef(0), loadedFor = useRef<string | null>(null);
@@ -162,19 +210,23 @@ export function QueryBuilder() {
     putBasket(basket);
   }, [basket]);   // eslint-disable-line react-hooks/exhaustive-deps
 
-  // ---- My baskets, on this page: /baskets (and any link with ?view=baskets) opens the drop-down and brings it into view
+  // ---- My saved baskets, on this page below the query (task #501): /baskets (and any link with ?view=baskets) brings it into view
   const bksRef = useRef<HTMLDivElement>(null);
-  const showBaskets = useCallback(() => { setBksOpen(true); requestAnimationFrame(() => bksRef.current?.scrollIntoView?.({ block: "start", behavior: "smooth" })); }, []);
+  const showBaskets = useCallback(() => { requestAnimationFrame(() => bksRef.current?.scrollIntoView?.({ block: "start", behavior: "smooth" })); }, []);
   useEffect(() => {
     if (params.get("view") !== "baskets") return;
     showBaskets();
     const n = new URLSearchParams(params); n.delete("view"); setParams(n, { replace: true });
   }, [params, setParams, showBaskets]);
-  /** Open: the basket's query goes into the box (its saved version, even when it is open already), the drop-down closes and the box comes into view. */
+  /** Edit: the basket's query goes into the box (its saved version, even when it is open already) and the box comes into view. */
   const openBasket = (b: Basket) => {
     if (b.id === basketId) putBasket(b); else setParams({ basket: b.id });
-    setBksOpen(false);
     requestAnimationFrame(() => { const t = taRef.current; if (!t) return; t.scrollIntoView?.({ block: "center", behavior: "smooth" }); t.focus({ preventScroll: true }); });
+  };
+  /** Run again (task #501): the basket goes into the box and runs at once with its own columns, sort and recent setting; the results come into view. */
+  const runBasket = (b: Basket) => {
+    loadedFor.current = b.id; putBasket(b); if (b.id !== basketId) setParams({ basket: b.id }, { replace: true });
+    run(0, b.sort ?? sort, { query: b.query, columns: b.columns, recent: b.recent, ...(b.sort ? { sort: b.sort } : {}) }).then(() => requestAnimationFrame(() => document.getElementById("qb-results")?.scrollIntoView?.({ block: "start", behavior: "smooth" })));
   };
   useEffect(() => { if (!basketId) { loadedFor.current = null; } }, [basketId]);
   useEffect(() => { if (!basketId) keepDraft(text); }, [text, basketId]);
@@ -243,12 +295,14 @@ export function QueryBuilder() {
 
   // ---- running
   const bodyFor = (offset: number, s = sort): RunBody => ({ query: text, sort: s, columns: cols, recent, offset, limit: PAGE });
-  const run = async (offset = 0, s = sort) => {
-    if (!text.trim()) { setRunErr("Type a query first, or pick an example."); return; }
+  const [okFlash, setOkFlash] = useState(false);   // task #501: the Run button's success state, for a moment after a run
+  const run = async (offset = 0, s = sort, over?: Partial<RunBody>) => {
+    const q = over?.query ?? text;
+    if (!q.trim()) { setRunErr("Type a query first, or pick an example."); return; }
     setRunning(true); setRunErr("");
     try {
-      const r = await runQuery(bodyFor(offset, s));
-      if (r.ok) { setRes(r); setBad(null); setRanText(text); setPage(Math.floor(r.offset / PAGE)); } else { setBad(r); setRes(null); setVal((v) => v); }
+      const r = await runQuery({ ...bodyFor(offset, s), ...over });
+      if (r.ok) { setRes(r); setBad(null); setRanText(q); setPage(Math.floor(r.offset / PAGE)); setOkFlash(true); window.setTimeout(() => setOkFlash(false), 1800); } else { setBad(r); setRes(null); setVal((v) => v); }
     } catch (e) { setRunErr(e instanceof ApiError && e.body.detail ? e.body.detail : "We could not run the query just now. Please try again."); }
     finally { setRunning(false); }
   };
@@ -287,7 +341,7 @@ export function QueryBuilder() {
   const saveBlock = !valid ? (text.trim() ? "Fix the problems above before saving." : "Write a query first.") : nameBad;
 
   if (DEMO) return (
-    <PageHeader wrap plan="free" title="Query builder" art="search" links={[{ to: "/screener", primary: true, label: "Open the screener" }]} description="The query builder runs on the live site. It needs the server's data, so it is not part of this offline preview. The Screener works here." />
+    <PageHeader wrap plan="free" title="Query Builder" art="search" links={[{ to: "/screener", primary: true, label: "Open the screener" }]} description="The query builder runs on the live site. It needs the server's data, so it is not part of this offline preview. The Screener works here." />
   );
 
   const underline = segments(text, problems);
@@ -300,47 +354,70 @@ export function QueryBuilder() {
     : errors.length ? `${errors.length} problem${errors.length > 1 ? "s" : ""} to fix${warnings.length ? `, ${warnings.length} thing${warnings.length > 1 ? "s" : ""} to look at` : ""}`
     : `Looks good: ${val.conditions} condition${val.conditions === 1 ? "" : "s"} using ${val.metrics.length} ratio${val.metrics.length === 1 ? "" : "s"}${warnings.length ? `. ${warnings.length} thing${warnings.length > 1 ? "s" : ""} to look at.` : "."}`;
 
+  const runWhy = running ? "" : !text.trim() ? "Add at least one condition to run." : netErr ? "" : checking || !val ? "Checking your query…"
+    : errors.length ? `Fix the ${errors.length === 1 ? "problem" : `${errors.length} problems`} above to run.` : "";
+  const examples = rat.data?.examples ?? [];
+  const nBaskets = baskets.data?.baskets.length ?? 0;
+
   return (
-    <>
-      <PageHeader wrap plan="free" title="Query builder" art="search" links={["/screener", "/advanced-score-screener"]}
-        description={<>Type a rule like <code className="qb-inl">Market cap &gt; 500 AND P/E &lt; 15</code>; we check it as you type and list every match.</>} />
+    <div className="qbv">
+      <PageHeader wrap plan="free" className="ph-compact" title="Query Builder" art="search" links={["/screener", "/advanced-score-screener"]}
+        description="Build custom stock filters using financial ratios, valuation metrics and business fundamentals. Find companies that match your investment criteria." />
       <div className="wrap qb">
         <FindStocksTabs />
-        {/* page flow: the rules, then the examples, then the box (an example fills the box below it) */}
-        <QueryRules open={rulesOpen} onToggle={toggleRules} onInsert={(q) => { loadExample(q); requestAnimationFrame(() => taRef.current?.focus()); }} />
-        <div ref={bksRef} className="qb-bks-wrap"><BasketsView open={bksOpen} onToggle={() => setBksOpen((o) => !o)} onOpen={openBasket} current={basketId} /></div>
-        <section className="qb-examples" aria-label="Examples">
-          <div className="label">Start from an example</div>
-          <div className="qb-chips">{(rat.data?.examples ?? []).map((x) => <button key={x.id} className="qb-ex" onClick={() => pickExample(x.query)} title={x.about}><b>{x.title}</b><small>{x.about}</small>{x.locked && <span className="qb-lk"><Icon name="lock" />{TIER[x.plan].n}</span>}</button>)}
-            {rat.isLoading && <div className="skeleton" style={{ height: 64, width: "100%" }} />}
+        {/* task #501 order: the guide, the examples, your query, the results, save as a basket, my saved baskets, then the rules */}
+        <QbGuide onTry={pickExample} />
+
+        <section className="card qb-examples" aria-labelledby="qb-ex-h">
+          <div className="qb-sec-h"><div><h2 id="qb-ex-h">Start with an example</h2><p className="qb-sub">Not sure what to search for? Choose a predefined strategy and customise it.</p></div></div>
+          <div className="qb-exgrid">{examples.map((x) => { const on = text.trim() === x.query.trim(), n = conditionCount(x.query); return (
+            <button key={x.id} type="button" className={"qb-ex" + (on ? " on" : "")} aria-pressed={on} onClick={() => pickExample(x.query)} aria-label={`${x.title}: ${x.about} Put it in the query box`}>
+              <span className="qb-ex-h"><span className="qb-ex-ic" aria-hidden="true"><Icon name={EX_ICON[x.id] ?? "search"} /></span><b>{x.title}</b>{x.locked && <span className="qb-lk"><Icon name="lock" />{TIER[x.plan].n}</span>}</span>
+              <small>{x.about}</small><span className="qb-ex-n">{n} condition{n === 1 ? "" : "s"}{on ? " · in the query box" : ""}</span></button>); })}
+            {rat.isLoading && <div className="skeleton" style={{ height: 96, gridColumn: "1 / -1" }} />}
             {rat.isError && <p className="qb-err">The list of ratios did not load. <button className="lnk" onClick={() => rat.refetch()}>Try again</button></p>}</div>
         </section>
 
-        <section className="card qb-ed" aria-label="Your query">
-          <div className="qb-bar">
-            <label htmlFor="qb-text" className="qb-lab">Your query</label>
+        <section className="card qb-ed" aria-labelledby="qb-ed-h">
+          <div className="qb-sec-h qb-bar">
+            <div><h2 id="qb-ed-h"><label htmlFor="qb-text">Build your query</label> <Info g={{ key: "qb-build", label: "Build your query", what: "Write one condition per line: a ratio, a comparison and a value, like ROE > 15. Lines must all match (AND); put OR inside brackets for alternatives. We check the query as you type and offer one-click fixes." }} /></h2>
+              <p className="qb-sub">Define the financial conditions a company must meet.</p></div>
             <div className="qb-bar-b">
-              <button className={"btn" + (helper ? " on" : "")} aria-expanded={helper} aria-controls="qb-helper" onClick={() => setHelper(!helper)}>Add a condition</button>
-              <button className="btn" onClick={() => openAll()}><Icon name="table" />Show all ratios</button>
+              <button className={"btn" + (helper ? " on" : "")} aria-expanded={helper} aria-controls="qb-helper" onClick={() => setHelper(!helper)}><Icon name="list" />Add condition</button>
+              <button className="btn" onClick={() => openAll()}><Icon name="table" />Browse all ratios</button>
             </div>
           </div>
 
+          {helper && rat.data && <div id="qb-helper"><ConditionHelper ratios={ratios} hasText={!!text.trim()} onAdd={addLine} onClose={() => setHelper(false)} /></div>}
+
           <div className="qb-box">
-            <div className="qb-mirror" ref={mirrorRef} aria-hidden="true">{underline.map((s, i) => s.problem ? <mark key={i} className={"qb-m " + s.problem.severity + (hot === s.problem.code + s.problem.start ? " hot" : "")}>{s.text}</mark> : <Fragment key={i}>{s.text}</Fragment>)}{"​"}</div>
+            <div className="qb-mirror" ref={mirrorRef} aria-hidden="true">{underline.map((s, i) => s.problem ? <mark key={i} className={"qb-m " + s.problem.severity + (hot === s.problem.code + s.problem.start ? " hot" : "")}>{s.text}</mark> : <Fragment key={i}>{s.text}</Fragment>)}{"\u200b"}</div>
             <textarea id="qb-text" ref={taRef} value={text} rows={4} spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off" maxLength={rat.data?.limits.chars ?? 2000}
-              placeholder={"Market cap > 500 Cr\nP/E < 15\nROCE > 22%"} aria-describedby="qb-status qb-problems" aria-invalid={errors.length > 0}
+              placeholder={"Market Cap > 500 Cr\nP/E < 15\nROCE > 22%"} aria-describedby="qb-status qb-problems qb-syntax" aria-invalid={errors.length > 0}
               onChange={(e) => { setText(e.target.value); setUndo(null); setClosed(false); setForce(false); setCaret(e.target.selectionStart); }}
               onKeyDown={onKey} onKeyUp={(e) => { if (!["ArrowDown", "ArrowUp", "Enter", "Tab", "Escape"].includes(e.key)) setCaret(e.currentTarget.selectionStart); }}
               onClick={(e) => setCaret(e.currentTarget.selectionStart)} onSelect={(e) => setCaret(e.currentTarget.selectionStart)} onScroll={syncScroll} onBlur={() => setTimeout(() => setForce(false), 150)} />
+            <span className="qb-count" aria-label="Characters used">{text.length.toLocaleString("en-IN")} / {(rat.data?.limits.chars ?? 2000).toLocaleString("en-IN")}</span>
           </div>
-          <div className="qb-meta"><span id="qb-status" role="status" aria-live="polite" className={errors.length ? "qb-err" : valid ? "qb-ok" : ""}>{valid && <Icon name="check" />}{statusLine}</span>
-            <span className="qb-count">{text.length.toLocaleString("en-IN")} / {(rat.data?.limits.chars ?? 2000).toLocaleString("en-IN")}</span></div>
+          <div className="qb-meta"><span id="qb-status" role="status" aria-live="polite" className={errors.length ? "qb-err" : valid ? "qb-ok" : ""}>{valid && <Icon name="check" />}{statusLine}</span></div>
 
           {opts.length > 0 && <ul className="qb-sugg" role="listbox" aria-label={comp.kind === "metric" ? "Ratio suggestions" : comp.kind === "operator" ? "Comparison suggestions" : "Joiner suggestions"}>
             {opts.map((o, i) => <li key={o.label} role="option" aria-selected={i === hi}><button className={i === hi ? "on" : ""} onMouseDown={(e) => e.preventDefault()} onClick={() => accept(o)}><b>{o.label}</b><small>{o.sub}</small>{o.locked && <span className="qb-lk"><Icon name="lock" />{TIER[o.locked].n}</span>}</button></li>)}
             <li className="qb-hint" aria-hidden="true"><small>↑ ↓ to choose, Enter or Tab to add, Esc to close</small></li>
           </ul>}
-          {!opts.length && <p className="qb-tip" id="qb-rule-hint">{text.trim() === "" ? <>Tip: start typing a ratio name (like <i>roe</i> or <i>market cap</i>) and we suggest the rest. </> : null}Each line is one condition: a ratio, a comparison and a value, like <code className="qb-inl">ROE &gt; 15</code>. Lines are joined with AND; use OR inside brackets. <button className="lnk" onClick={() => { setRulesOpen(true); requestAnimationFrame(() => document.getElementById("qb-rules")?.scrollIntoView({ block: "nearest", behavior: "smooth" })); }}>All the rules</button></p>}
+          {!opts.length && <div className="qb-syntax" id="qb-syntax">
+            <ul>
+              <li><b>Each line is one condition</b>: a ratio, a comparison and a value, like <code className="qb-inl">ROE &gt; 15</code>.</li>
+              <li><b>AND</b> requires all conditions to match.</li>
+              <li><b>OR</b> allows alternative conditions.</li>
+              <li><b>Use brackets</b> to group conditions, like <code className="qb-inl">(P/E &lt; 12 OR ROCE &gt; 25%)</code>.</li>
+            </ul>
+            <details className="qb-synx"><summary>View syntax examples</summary>
+              <ul>{[["Market Cap > 500 Cr", "A size limit, in crore"], ["ROE BETWEEN 15 AND 25", "A range, both ends included"], ["Debt to equity < 0.5\nSales growth 5 years > 12", "Two lines: both must match"], ["P/E < 15\nAND (ROCE > 20 OR Dividend yield > 2)", "Brackets keep the OR together"]].map(([q, d]) => (
+                <li key={q}><pre>{q}</pre><small>{d}</small><button type="button" className="lnk" onClick={() => { loadExample(q); requestAnimationFrame(() => taRef.current?.focus()); }}>Use this</button></li>))}</ul>
+              <p className="qb-sub">Every rule, with a syntax table and ten examples: <button className="lnk" onClick={() => { setRulesOpen(true); requestAnimationFrame(() => document.getElementById("qb-rules")?.scrollIntoView({ block: "nearest", behavior: "smooth" })); }}>Rules for writing a query</button>.</p>
+            </details>
+          </div>}
 
           <div id="qb-problems">
             {problems.length > 0 && <ul className="qb-probs" aria-label="Problems with the query">
@@ -367,40 +444,22 @@ export function QueryBuilder() {
           {undo != null && <p className="qb-undo">Your earlier query was replaced. <button className="lnk" onClick={() => { setText(undo); setUndo(null); }}>Undo</button></p>}
 
           <div className="qb-opts-row">
-            {rat.data?.recentResults.available && <label className="qb-check"><input type="checkbox" checked={recent} onChange={(e) => setRecent(e.target.checked)} /><span>Show only recent results<small>Only companies that have reported the quarter ended {quarterLabel(rat.data.recentResults.quarterEnd)} ({nf(rat.data.recentResults.companies, 0)} so far)</small></span></label>}
-            <div className="scr-cm"><button className="btn" aria-expanded={colMenu} onClick={() => setColMenu(!colMenu)}>Columns{cols.length ? ` · +${cols.length}` : ""}</button>
-              {colMenu && <div className="qb-colmenu card" role="dialog" aria-label="Add result columns"><p className="qb-sub">The table always shows market cap, price and the ratios in your query. Add more:</p>
-                <RatioPicker ratios={ratios.filter((r) => !r.locked && !cols.includes(r.key))} onPick={(r) => { if (cols.length < 12) setCols([...cols, r.key]); else toast("You can add up to 12 extra columns."); }} placeholder="Search a column to add" label="Search columns" />
-                <div className="qb-chips">{cols.map((k) => <button key={k} className="fchip" onClick={() => setCols(cols.filter((c) => c !== k))} aria-label={`Remove the ${byKey.get(k)?.label ?? k} column`}>{byKey.get(k)?.label ?? k}<span aria-hidden="true"> ✕</span></button>)}</div>
-                <button className="alx-link" onClick={() => setColMenu(false)}>Done</button></div>}</div>
-            <button className="btn primary qb-run" onClick={() => run(0)} disabled={running || !text.trim() || (!!val && !val.ok && !checking)} title={errors.length ? "Fix the problems first" : "Ctrl or Cmd + Enter"}>{running ? "Running…" : "Run this query"}</button>
+            {rat.data?.recentResults.available && <label className="qb-check"><input type="checkbox" checked={recent} onChange={(e) => setRecent(e.target.checked)} /><span>Show only recent results <Info g={{ key: "qb-recent", label: "Show only recent results", what: "Keeps only the companies that have already reported the latest quarter, so every figure in the results is from the same quarter. The others are counted and named as left out." }} /><small>Only companies that have reported the quarter ended {quarterLabel(rat.data.recentResults.quarterEnd)} ({nf(rat.data.recentResults.companies, 0)} so far)</small></span></label>}
+            <div className="qb-run-g">
+              {runWhy && <span className="qb-why" aria-live="polite">{runWhy}</span>}
+              <div className="scr-cm"><button className="btn" aria-expanded={colMenu} onClick={() => setColMenu(!colMenu)}><Icon name="grid" />Columns{cols.length ? ` · +${cols.length}` : ""}</button>
+                {colMenu && <div className="qb-colmenu card" role="dialog" aria-label="Add result columns"><p className="qb-sub">The table always shows market cap, price and the ratios in your query. Add more:</p>
+                  <RatioPicker ratios={ratios.filter((r) => !r.locked && !cols.includes(r.key))} onPick={(r) => { if (cols.length < 12) setCols([...cols, r.key]); else toast("You can add up to 12 extra columns."); }} placeholder="Search a column to add" label="Search columns" />
+                  <div className="qb-chips">{cols.map((k) => <button key={k} className="fchip" onClick={() => setCols(cols.filter((c) => c !== k))} aria-label={`Remove the ${byKey.get(k)?.label ?? k} column`}>{byKey.get(k)?.label ?? k}<span aria-hidden="true"> ✕</span></button>)}</div>
+                  <button className="alx-link" onClick={() => setColMenu(false)}>Done</button></div>}</div>
+              <button className={"qb-run" + (running ? " is-busy" : "") + (okFlash ? " is-ok" : "")} onClick={() => run(0)} disabled={running || !text.trim() || (!!val && !val.ok && !checking)} title={errors.length ? "Fix the problems first" : "Ctrl or Cmd + Enter"} aria-busy={running}>
+                <Icon name={okFlash ? "check" : "play"} />{running ? "Running…" : okFlash ? `${nf(total, 0)} match${total === 1 ? "" : "es"}` : "Run this query"}</button>
+            </div>
           </div>
           {runErr && <p className="qb-err" role="alert">{runErr}</p>}
         </section>
 
-        {helper && rat.data && <div id="qb-helper"><ConditionHelper ratios={ratios} hasText={!!text.trim()} onAdd={addLine} /></div>}
-
-        <section className="card qb-save" aria-label="Save as a basket">
-          <h3>Keep this query as a basket</h3>
-          {basket?.converted?.text && <p className="qb-sub qb-conv" role="note">{basket.converted.text}</p>}
-          {!user ? <p>Baskets are saved to your account so you can come back to them. <Link className="alx-link" to="/login">Sign in</Link> or <Link className="alx-link" to="/login">create a free account</Link> to keep up to 3.</p> : <>
-            <div className="qb-saveform">
-              <label>Name<input value={saveName} maxLength={80} onChange={(e) => setSaveName(e.target.value)} placeholder="e.g. Cheap and profitable" aria-invalid={!!nameBad} /></label>
-              <label>Note (optional)<input value={saveNote} maxLength={300} onChange={(e) => setSaveNote(e.target.value)} placeholder="Why you made it" /></label>
-              <div className="qb-saveb">
-                {basket ? <><button className="btn primary" onClick={update} disabled={!!saveBlock || act.update.isPending || !dirty}>{dirty ? `Update “${basket.name}”` : "Saved"}</button>
-                  <button className="btn" onClick={() => { loadedFor.current = null; setParams({}, { replace: true }); setSaveName(saveName + " copy"); }} title="Start a new basket from this query">Save as new</button></>
-                  : <button className="btn primary" onClick={saveNew} disabled={!!saveBlock || act.create.isPending}>Save as basket</button>}
-                <button type="button" className="btn" onClick={showBaskets}>My baskets{baskets.data ? ` · ${baskets.data.baskets.length}/${baskets.data.max}` : ""}</button>
-              </div>
-            </div>
-            {(saveBlock && (saveName.trim() || text.trim())) ? <p className="qb-sub" aria-live="polite">{saveBlock}</p> : null}
-            {saveErr && <p className="qb-err" role="alert">{saveErr}</p>}
-            {basket && dirty && <p className="qb-sub">You have changes that are not saved yet.</p>}
-          </>}
-        </section>
-
-        {(bad || res) && <section className="card qb-res" aria-label="Results">
+        {(bad || res) && <section className="card qb-res" id="qb-results" aria-label="Results">
           {bad && <div className="state"><h2>The query needs fixing first</h2>{bad.errors.map((e, i) => <p key={i}>{e.message}</p>)}</div>}
           {res && <>
             <div className="scr-top">
@@ -436,11 +495,35 @@ export function QueryBuilder() {
           <Plain>The table lists companies that meet your rules. It does not say what to buy or sell. Open a company's report to see why a number looks the way it does. Figures are as of the last data refresh. General information, not investment advice.</Plain>
         </section>}
 
-        <div className="qb-foot faint"><Icon name="info" /> {rat.data ? `${nf(rat.data.ratios.length, 0)} ratios, ${nf(rat.data.aliases, 0)} accepted names. ` : ""}Ratios we do not calculate give an error instead of being ignored. Your baskets are under <button type="button" className="alx-link" onClick={showBaskets}>My baskets</button>, above the examples.</div>
+        {(res || basket) && <section className="card qb-save" aria-labelledby="qb-save-h">
+          <h3 id="qb-save-h">{basket ? `Basket “${basket.name}”` : "Save this query as a basket"}</h3>
+          {basket?.converted?.text && <p className="qb-sub qb-conv" role="note">{basket.converted.text}</p>}
+          {!user ? <p className="qb-sub">Baskets are saved to your account so you can come back to them. <Link className="alx-link" to="/login">Sign in</Link> or <Link className="alx-link" to="/login">create a free account</Link> to keep up to 3.</p> : <>
+            <div className="qb-saveform">
+              <label>Basket name<input value={saveName} maxLength={80} onChange={(e) => setSaveName(e.target.value)} placeholder="e.g. Cheap and profitable" aria-invalid={!!nameBad} /></label>
+              <label>Note (optional)<input value={saveNote} maxLength={300} onChange={(e) => setSaveNote(e.target.value)} placeholder="Why you made it" /></label>
+              <div className="qb-saveb">
+                {basket ? <><button className="btn" onClick={update} disabled={!!saveBlock || act.update.isPending || !dirty}>{dirty ? `Update “${basket.name}”` : "Saved"}</button>
+                  <button className="btn" onClick={() => { loadedFor.current = null; setParams({}, { replace: true }); setSaveName(saveName + " copy"); }} title="Start a new basket from this query">Save as new</button></>
+                  : <button className="btn" onClick={saveNew} disabled={!!saveBlock || act.create.isPending}><Icon name="star" />Save as basket</button>}
+                <button type="button" className="btn" onClick={showBaskets}>View my baskets{baskets.data ? ` · ${nBaskets}/${baskets.data.max}` : ""}</button>
+              </div>
+            </div>
+            {(saveBlock && (saveName.trim() || text.trim())) ? <p className="qb-sub" aria-live="polite">{saveBlock}</p> : null}
+            {saveErr && <p className="qb-err" role="alert">{saveErr}</p>}
+            {basket && dirty && <p className="qb-sub">You have changes that are not saved yet.</p>}
+          </>}
+        </section>}
+
+        <div ref={bksRef} className="qb-bks-wrap"><BasketsView onOpen={openBasket} onRun={runBasket} onExamples={() => document.getElementById("qb-ex-h")?.scrollIntoView({ block: "start", behavior: "smooth" })} current={basketId} /></div>
+
+        <QueryRules open={rulesOpen} onToggle={toggleRules} onInsert={(q) => { loadExample(q); requestAnimationFrame(() => taRef.current?.focus()); }} />
+
+        <div className="qb-foot faint"><Icon name="info" /> {rat.data ? `${nf(rat.data.ratios.length, 0)} ratios, ${nf(rat.data.aliases, 0)} accepted names. ` : ""}Ratios we do not calculate give an error instead of being ignored.</div>
       </div>
 
       <RatioDrawer ratios={ratios} open={drawer} onClose={() => setDrawer(false)} seed={seed} ask={ask} onInsert={insertName} onAdd={(r) => addLine(r.example)} />
-    </>
+    </div>
   );
 }
 
