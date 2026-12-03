@@ -1,0 +1,57 @@
+/* Task #504 (developer file 45): "Ready-made screens" on the Advanced stock screener. Every rule is under .sx-root (the Advanced page's wrapper), over
+   styles/readyScreens.css. S5 even rows and 54 px cards, S9 no update pill, S11 small screens, S13 / S16 the bright "Top 10" tag on the count line,
+   S18 featured tabs not picked framed in gold. --cols comes from ScreensStrip (balancedCols). */
+
+/* ---------- S5. Header line, tabs and cards ---------- */
+.sx-root .rms { gap: 8px; padding: 12px 16px 14px; }
+.sx-root .rms-hd { flex-wrap: nowrap; gap: 12px; }
+.sx-root .rms-hd > div { flex-wrap: nowrap; gap: 12px; min-width: 0; }
+.sx-root .rms-hd h2 { font-size: var(--ui-fs-h2-compact); line-height: 1.2; white-space: nowrap; }
+.sx-root .rms-hd p { font-size: var(--fs-13); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* category tabs: 30 px, 13 px text; even rows that reach both edges */
+.sx-root .rms-tab { min-height: 30px; padding: 0 10px; gap: 5px; font-size: var(--fs-13); }
+.sx-root .rms-tab b { font-size: var(--fs-12); padding: 0 5px; }
+.sx-root .rms-tab .rms-newtab { padding: 2px 4px; }
+.sx-root .rms-tabs.is-bal { display: flex; flex-wrap: wrap; overflow: visible; gap: 6px; padding: 2px 0 10px; }
+.sx-root .rms-tabs.is-bal .rms-tab { flex: 1 1 calc((100% - (var(--cols, 6) - 1) * 6px) / var(--cols, 6) - .5px); justify-content: center; }
+
+/* cards: 54 px, the name on one line and the count line under it; a name too long for its card wraps (71 px) */
+.sx-root .rms-card { min-height: 0; padding: 8px 10px 8px 12px; row-gap: 2px; column-gap: 14px; }
+.sx-root .rms-t { font-size: var(--fs-14); line-height: 1.25; min-width: 0; }
+.sx-root .rms-m { font-size: var(--fs-13); line-height: 1.25; }
+.sx-root .rms-m .rms-tag { display: inline-flex; align-items: center; gap: 3px; margin: -2px 6px -2px 0; padding: 2px 5px; font-size: var(--fs-12); line-height: 1; vertical-align: middle; }
+.sx-root .rms-m .rms-tag .rms-crown { width: 11px; height: 11px; vertical-align: 0; }
+.sx-root .rms-m .rms-new { padding: 2px 5px; margin-left: 6px; vertical-align: 1px; }
+.sx-root .rms-go { font-size: var(--fs-16); margin-left: 4px; }
+.sx-root .rms-cards.is-bal { display: flex; flex-wrap: wrap; gap: 8px; }
+.sx-root .rms-cards.is-bal .rms-card { flex: 1 1 calc((100% - (var(--cols, 5) - 1) * 8px) / var(--cols, 5) - .5px); }
+
+/* ---------- S16. The "Top 10" tag in the bright gold of the selected "Top rated" tab, with a light crown (colours: ui-tokens.css, both themes) ---------- */
+.sx-root .rms-m .rms-tag { color: var(--ui-rms-tag-ink); background: linear-gradient(var(--ui-rms-tag-top), var(--ui-rms-tag-bot)); box-shadow: var(--ui-rms-tag-shadow); }
+.sx-root .rms-m .rms-tag .rms-crown { fill: var(--ui-rms-crown-fill); stroke: var(--ui-rms-crown-line); }
+
+/* ---------- S11 (A5). Up to 760 px the category row scrolls sideways (fade on the right while more is out of view); up to 700 px one sideways row of cards ---------- */
+.sx-root .rms-tabs.is-scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.sx-root .rms-tabs.is-scroll::-webkit-scrollbar { display: none; }
+.sx-root .rms-tabs.is-scroll .rms-tab { scroll-snap-align: start; }
+.sx-root .rms-tabs.is-scroll.is-ovf { -webkit-mask-image: linear-gradient(90deg, black calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, black calc(100% - 48px), transparent); }
+@media (max-width: 760px) {
+  .sx-root .rms-hd { flex-wrap: wrap; }
+  .sx-root .rms-hd p { display: none; }
+}
+@media (max-width: 700px) {
+  .sx-root .rms-cards { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .sx-root .rms-card { scroll-snap-align: start; }
+}
+
+/* ---------- S18. Featured categories not picked: the page's own background in a metallic gold frame with a soft glow (no yellow fill); colours in ui-tokens.css ---------- */
+.sx-root .rms-tab.is-feat:not(.is-on) {
+  color: var(--text); font-weight: 700; border: 1.5px solid transparent;
+  background: linear-gradient(var(--s1), var(--s1)) padding-box, var(--ui-rms-frame) border-box;
+  box-shadow: var(--ui-rms-glow); transition: box-shadow .15s, transform .15s;
+}
+.sx-root .rms-tab.is-feat:not(.is-on) b { background: var(--s2); color: var(--ui-rms-count-ink); }
+.sx-root .rms-tab.is-feat:not(.is-on):hover { background: linear-gradient(var(--s1), var(--s1)) padding-box, var(--ui-rms-frame-hover) border-box; box-shadow: var(--ui-rms-glow-hover); transform: translateY(-1px); }
+.sx-root .rms-tab.is-feat:not(.is-on):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .sx-root .rms-tab.is-feat:not(.is-on) { transition: none; } .sx-root .rms-tab.is-feat:not(.is-on):hover { transform: none; } }
