@@ -35,7 +35,7 @@ describe("the two charts (rules kept from tasks #126 and #160)", () => {
     expect(panels[0].querySelectorAll(".scm-dot")).toHaveLength(6 * 5);
     expect(panels[0].querySelectorAll(".scm-dot.carried")).toHaveLength(3 * 4);
     expect(panels[1].querySelectorAll(".scm-dot")).toHaveLength(6 * 2);
-    expect([...panels[0].querySelectorAll(".scm-dot.carried title")][0].textContent).toMatch(/on 2 Nov 2026, the rating from 1 Nov 2026 still in force/);
+    expect(panels[0].querySelectorAll(".scm-dot title")).toHaveLength(0);   // task #502 C3: no browser tooltip box over the lines
   });
   it("business scores are steps and the technical views a curve; dashed lines at 50 and at 0", () => {
     const { container } = open();
@@ -50,13 +50,77 @@ describe("the two charts (rules kept from tasks #126 and #160)", () => {
     const { container } = open();
     const svg = container.querySelectorAll(".scm-panel svg")[0] as SVGSVGElement;
     fireEvent.focus(svg);
-    expect(screen.getByRole("status").textContent).toContain("6 Nov 2026");
+    expect(screen.getAllByRole("status")[0].textContent).toContain("6 Nov 2026");
     fireEvent.keyDown(svg, { key: "Home" }); fireEvent.keyDown(svg, { key: "ArrowRight" });
-    const tip = screen.getByRole("status").textContent ?? "";
-    expect(tip).toContain("2 Nov 2026"); expect(tip).toContain("Valuation 83"); expect(tip).toContain("rated 1 Nov");
-    for (const n of ["Growth & Profitability", "Quality", "Risk"]) expect(tip).toContain(n);
+    const said = screen.getAllByRole("status")[0].textContent ?? "";
+    expect(said).toContain("2 Nov 2026"); expect(said).toContain("Valuation 83"); expect(said).toContain("rated 1 Nov");
+    for (const n of ["Growth & Profitability", "Quality", "Risk"]) expect(said).toContain(n);
     fireEvent.blur(svg);
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getAllByRole("status").every((s) => s.textContent === "")).toBe(true);
+  });
+});
+
+// Task #502 C3 (dev pack finlit-dev-44, 2 Dec 2026): "Score history: the hover readout no longer covers the lines"
+describe("task #502 C3: the hover readout sits above the plot and in the legend, never over the lines", () => {
+  const hoverDay = (container: HTMLElement, k: number, panel = 0) => {
+    const svg = container.querySelectorAll(".scm-panel svg")[panel] as SVGSVGElement;
+    fireEvent.focus(svg); fireEvent.keyDown(svg, { key: "Home" });
+    for (let i = 0; i < k; i++) fireEvent.keyDown(svg, { key: "ArrowRight" });
+    return svg;
+  };
+  it("no floating box is drawn over the plot (the bug: .scm-tip sat on the lines) and no dot carries a <title>", () => {
+    const { container } = open();
+    hoverDay(container, 2);
+    expect(container.querySelector(".scm-tip")).toBeNull();
+    expect(container.querySelectorAll(".scm-dot title")).toHaveLength(0);
+    for (const st of screen.getAllByRole("status")) expect(st.className).toBe("scm-sr");   // the day's figures are only for screen readers there
+  });
+  it("a dashed guide marks the hovered day and that day's dots grow from r 4 to 6.5", () => {
+    const { container } = open();
+    hoverDay(container, 1);
+    for (const panel of container.querySelectorAll(".scm-panel")) {
+      const g = panel.querySelector("line.scm-guide")!;
+      expect(g).toBeTruthy();
+      const on = [...panel.querySelectorAll("circle.scm-dot.is-on")];
+      expect(on.length).toBeGreaterThan(0);
+      for (const c of on) { expect(c.getAttribute("r")).toBe("6.5"); expect(c.getAttribute("cx")).toBe(g.getAttribute("x1")); }
+    }
+  });
+  it("the date shows in a pill in BOTH chart headings, and both legends show that day's values with the period change hidden", () => {
+    const { container } = open();
+    hoverDay(container, 1, 1);   // hover the technical chart: the business chart follows the same day
+    const pills = [...container.querySelectorAll(".scm-c h4 .scm-day")].map((p) => p.textContent);
+    expect(pills).toEqual(["2 Nov 2026", "2 Nov 2026"]);
+    const lgds = [...container.querySelectorAll(".scm-lgd")];
+    expect(lgds.every((l) => l.classList.contains("is-day"))).toBe(true);
+    const biz = [...lgds[0].querySelectorAll("li")].map((li) => li.textContent);
+    expect(biz).toContain("Valuation83rated 1 Nov");   // 2 Nov: the rating from 1 Nov in force
+    const tech = [...lgds[1].querySelectorAll("li")].map((li) => li.textContent);
+    expect(tech).toEqual(["Short-term view+16", "Long-term view+19"]);   // 2 Nov readings: 10 + 6, 18 + 1
+    expect(container.querySelectorAll(".scm-lgd em.up, .scm-lgd em.down, .scm-lgd em.zero")).toHaveLength(0);
+  });
+  it("the arrow keys step through the days and leaving or blurring the chart clears the readout", () => {
+    const { container } = open();
+    const svg = hoverDay(container, 0);
+    fireEvent.keyDown(svg, { key: "ArrowRight" }); fireEvent.keyDown(svg, { key: "ArrowRight" });
+    expect(container.querySelector(".scm-day")!.textContent).toBe("3 Nov 2026");
+    fireEvent.keyDown(svg, { key: "ArrowLeft" });
+    expect(container.querySelector(".scm-day")!.textContent).toBe("2 Nov 2026");
+    fireEvent.pointerLeave(svg);
+    expect(container.querySelector(".scm-day")).toBeNull(); expect(container.querySelector(".scm-guide")).toBeNull();
+    hoverDay(container, 3); fireEvent.blur(svg);
+    expect(container.querySelector(".scm-day")).toBeNull();
+    expect(container.querySelectorAll(".scm-lgd.is-day")).toHaveLength(0);
+    expect(container.querySelector(".scm-lgd em")).toBeTruthy();   // the period change is back
+  });
+  it("the styles: pill at the right end of the heading, gold legend values, guide dashed; light eyebrow at 6.1:1; old box rules gone", () => {
+    const css = readFileSync(join(__dirname, "../styles/task502c3.css"), "utf8"), old = readFileSync(join(__dirname, "../styles/scoremoves.css"), "utf8");
+    expect(css).toMatch(/\.scm216 \.scm-day \{ margin-left: auto;/);
+    expect(css).toMatch(/\.scm216 \.scm-lgd\.is-day b \{ color: var\(--gold\); \}/);
+    expect(css).toMatch(/\.scm216 \.scm-guide \{[^}]*stroke-dasharray: 3 3;/);
+    expect(css).toMatch(/:root\[data-theme="light"\] \.scm216-card \.scm-eb \{ color: var\(--ui-c1-ink\); \}/);
+    expect(readFileSync(join(__dirname, "../styles/ui-tokens.css"), "utf8")).toMatch(/--ui-c1-ink: #1f5fae;/);
+    expect(old).not.toMatch(/scm-tip/);
   });
 });
 

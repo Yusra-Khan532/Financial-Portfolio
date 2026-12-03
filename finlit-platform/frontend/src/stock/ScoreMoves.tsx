@@ -1,7 +1,8 @@
 // "How the scores have moved" on the stock page (task #216, company report handover README 2.3): under the Prism card. Range 1 week (on load) · 2 weeks · 1 month;
 // a lead line with the biggest move and the scores that did not move; two charts side by side (stacked under 900 px): the business scores 0 to 100 with a dashed
 // line at 50, and the technical views −100 to +100 with a dashed line at 0; under each, one legend row per line (name, latest value, change over the window).
-// Hover shows the date and every line's value that day. Solid dot: a new rating that day; hollow dot: the earlier rating still holds. The business scores move
+// Hover shows the date and every line's value that day (task #502 C3: the readout sits above the plot and in the legend, never over the lines; both charts follow
+// one hovered day). Solid dot: a new rating that day; hollow dot: the earlier rating still holds. The business scores move
 // in steps, only when Prism re-rates the company; the technical views update every trading evening. Gold, like the report. Describes how the scores moved; it
 // never forecasts and is not a recommendation.
 import { useContext, useMemo, useState } from "react";
@@ -12,6 +13,7 @@ import { OpenAccess } from "../components/Gate";
 import { usePrismHistory, valueOf, type HistPoint, type Series } from "../lib/prismHistory";
 import { BUSINESS, LEGEND_NAME, NAME, RANGES, TECHNICAL, axisIndexes, dotRadius, figureOn, inRange, isTechnical, leadLine, monotonePath, stepPath, windowMoves, type Range, type WindowMove } from "../lib/scoreMoves";
 import "../styles/scoremoves.css";
+import "../styles/task502c3.css";
 import { ChartZoom } from "../components/ChartZoom";
 
 const COLOR: Record<Series, string> = { final: "var(--text)", ["fundamental"]: "var(--p-growth)", valuation: "var(--p-quality)", quality: "var(--p-profit)", risk: "var(--p-balance)", shortTerm: "var(--gold)", longTerm: "var(--info)" };
@@ -19,14 +21,19 @@ const COLOR: Record<Series, string> = { final: "var(--text)", ["fundamental"]: "
  *  long-term view is the slower of the two technical lines. Dashed lines are drawn last, on top. */
 const DASHED = new Set<Series>(["fundamental", "longTerm"]);
 const swatch = (s: Series) => (DASHED.has(s) ? `repeating-linear-gradient(90deg, ${COLOR[s]} 0 5px, transparent 5px 8px)` : COLOR[s]);
-const W = 720, L = 42, R = 16;
+const W = 720, L = 42, R = 16, HOVER_R = 6.5;   // task #502 C3: the hovered day's dots grow to r 6.5
 const fmt = (v: number | null, signed = false) => (v == null ? MINUS : (signed && v > 0 ? "+" : "") + String(Math.round(v * 10) / 10).replace("-", MINUS));
 
-function Panel({ points, history, series, lo, hi, ticks, h, marks, label, signed, mid }: { points: HistPoint[]; history: HistPoint[]; series: Series[]; lo: number; hi: number; ticks: number[]; h: number; marks: string[]; label: string; signed: boolean; mid?: number }) {
+/** The figure a line shows on a day: a technical view's reading that evening; a business score's rating in force that day (with the day it was rated). */
+const figure = (history: HistPoint[], p: HistPoint, s: Series, signed: boolean) => (signed ? (valueOf(p, s) == null ? null : { value: valueOf(p, s)!, day: p.day, exact: true }) : figureOn(history, s, p.day));
+
+function Panel({ points, history, series, lo, hi, ticks, h, marks, label, signed, mid, day, setDay }: { points: HistPoint[]; history: HistPoint[]; series: Series[]; lo: number; hi: number; ticks: number[]; h: number; marks: string[]; label: string; signed: boolean; mid?: number; day: string | null; setDay: (d: string | null) => void }) {
   const T = marks.length ? 24 : 10, B = 22, days = points.map((p) => Date.parse(p.day)), t0 = days[0], t1 = days[days.length - 1];
   const x = (d: string) => L + (t1 === t0 ? (W - L - R) / 2 : ((Date.parse(d) - t0) / (t1 - t0)) * (W - L - R));
   const y = (v: number) => T + (1 - (v - lo) / (hi - lo)) * (h - T - B);
-  const [hover, setHover] = useState<number | null>(null);
+  // task #502 C3: the hovered day is one value for both charts, held by ScoreMoves; this panel only reads and sets it
+  const idx = day == null ? -1 : points.findIndex((p) => p.day === day), hover = idx < 0 ? null : idx;
+  const setHover = (i: number | null | ((c: number | null) => number | null)) => { const v = typeof i === "function" ? i(hover) : i; setDay(v == null ? null : points[v]?.day ?? null); };
   const move = (e: React.PointerEvent<SVGSVGElement>) => {
     const r = e.currentTarget.getBoundingClientRect(), px = ((e.clientX - r.left) / r.width) * W;
     let best = 0, bd = Infinity; points.forEach((p, i) => { const d = Math.abs(x(p.day) - px); if (d < bd) { bd = d; best = i; } }); setHover(best);
@@ -60,21 +67,29 @@ function Panel({ points, history, series, lo, hi, ticks, h, marks, label, signed
           const xy = v.map((d) => [x(d.p.day), y(d.f.value)] as [number, number]);
           // business scores move in steps (flat until the day of a new rating); the technical views, read every evening, as a smooth line through every reading
           return <g key={s} className="scm-line" data-series={s}><path d={signed ? monotonePath(xy) : stepPath(xy)} fill="none" stroke={COLOR[s]} strokeWidth={s === "final" ? 2.8 : 1.8} strokeLinejoin="round" strokeLinecap="round" strokeDasharray={DASHED.has(s) ? "6 4" : undefined} />
-            {v.map((d) => <circle key={d.p.day} className={"scm-dot" + (d.f.exact ? "" : " carried")} cx={x(d.p.day)} cy={y(d.f.value)} r={hp && hp.day === d.p.day ? dr + 2 : dr} fill={d.f.exact ? COLOR[s] : "var(--bg)"} stroke={d.f.exact ? "var(--bg)" : COLOR[s]} strokeWidth={d.f.exact ? 1.3 : 1.8}><title>{`${NAME[s]} ${fmt(d.f.value, signed)} on ${dateIN(d.p.day)}${d.f.exact ? "" : `, the rating from ${dateIN(d.f.day)} still in force`}`}</title></circle>)}
+            {v.map((d) => { const on = !!hp && hp.day === d.p.day;   // task #502 C3: no <title> (the browser drew it as a second box over the lines); the hovered day's dots grow
+              return <circle key={d.p.day} className={"scm-dot" + (d.f.exact ? "" : " carried") + (on ? " is-on" : "")} cx={x(d.p.day)} cy={y(d.f.value)} r={on ? HOVER_R : dr} fill={d.f.exact ? COLOR[s] : "var(--bg)"} stroke={d.f.exact ? "var(--bg)" : COLOR[s]} strokeWidth={d.f.exact ? 1.3 : 1.8} />; })}
             <circle cx={x(end.p.day)} cy={y(end.f.value)} r={dr + 2.4} fill="none" stroke={COLOR[s]} strokeWidth="1.4" /></g>; })}
         {axis.map((i, k) => <text key={points[i].day} x={x(points[i].day)} y={h - 5} textAnchor={axis.length > 1 && k === 0 ? "start" : axis.length > 1 && k === last ? "end" : "middle"} className="scm-ax">{dateIN(points[i].day, { day: "numeric", month: "short" })}</text>)}
-        {hp && <line x1={x(hp.day)} x2={x(hp.day)} y1={T} y2={h - B} stroke="var(--border-strong)" strokeDasharray="3 3" />}
+        {hp && <line className="scm-guide" x1={x(hp.day)} x2={x(hp.day)} y1={T} y2={h - B} />}
       </svg>
-      {hp && hover != null && <div className="scm-tip" role="status"><b>{dateIN(hp.day)}</b>{series.map((s) => {
-        const f = signed ? (valueOf(hp, s) == null ? null : { value: valueOf(hp, s)!, day: hp.day, exact: true }) : figureOn(history, s, hp.day);   // business scores: the figure in force that day
-        return <span key={s}><i style={{ background: swatch(s) }} />{NAME[s]} {f ? fmt(f.value, signed) : "no figure yet"}{f && !f.exact && <small> · rated {dateIN(f.day, { day: "numeric", month: "short" })}</small>}</span>; })}</div>}
+      {/* task #502 C3: no box over the lines. The date shows in the chart's heading and the values in its legend; a screen reader hears the same, here */}
+      <p className="scm-sr" role="status">{hp ? `${dateIN(hp.day)}: ${series.map((s) => { const f = figure(history, hp, s, signed); return `${NAME[s]} ${f ? fmt(f.value, signed) : "no figure yet"}${f && !f.exact ? `, rated ${dateIN(f.day, { day: "numeric", month: "short" })}` : ""}`; }).join("; ")}` : ""}</p>
     </div>);
 }
 
 const one = (v: number) => (v < 0 ? MINUS : "") + String(Math.abs(Math.round(v * 10) / 10));
 /** One legend row per line: its colour (dashed where the line is), name, latest value and the change over the window (▲ green, ▼ red, 0 grey). */
-function Legend({ series, all, moves }: { series: Series[]; all: HistPoint[]; moves: WindowMove[] }) {
+function Legend({ series, all, moves, hp }: { series: Series[]; all: HistPoint[]; moves: WindowMove[]; hp: HistPoint | null }) {
   const latest = all[all.length - 1];
+  // task #502 C3: while a day is hovered, each row shows that day's value (gold) instead of the latest; the change over the period does not apply to one day,
+  // so it is hidden (a business score between ratings says, there, when it was rated)
+  if (hp) return (
+    <ul className="scm-lgd is-day" aria-label={`Values on ${dateIN(hp.day)}`}>
+      {series.map((s) => { const tech = isTechnical(s), f = figure(all, hp, s, tech);
+        return <li key={s}><i style={{ background: swatch(s) }} aria-hidden="true" /><span className="scm-ln">{LEGEND_NAME[s]}</span><b>{f ? fmt(f.value, tech) : MINUS}</b>
+          <em className="scm-rated">{f && !f.exact ? `rated ${dateIN(f.day, { day: "numeric", month: "short" })}` : ""}</em></li>; })}
+    </ul>);
   return (
     <ul className="scm-lgd" aria-label="Latest value and change in this period">
       {series.map((s) => {
@@ -90,6 +105,9 @@ export function ScoreMoves({ points: all, range }: { points: HistPoint[]; range:
   const base = useMemo(() => inRange(all, range).points, [all, range]);
   const moves = useMemo(() => windowMoves(all, base), [all, base]);
   const lead = leadLine(moves), few = base.length < 2;
+  const [day, setDay] = useState<string | null>(null);   // task #502 C3: one hovered day for both charts
+  const hp = day == null ? null : base.find((p) => p.day === day) ?? null;
+  const pill = hp ? <span className="scm-day">{dateIN(hp.day)}</span> : null;
   return (
     <div className="scm scm216">
       <div className="scm-lead" aria-live="polite">
@@ -99,14 +117,14 @@ export function ScoreMoves({ points: all, range }: { points: HistPoint[]; range:
       {few ? <p className="faint scm-empty">Only one recorded day falls in this period, so there is no line to draw yet. Try a longer period.</p> : (
         <ChartZoom label="How the scores have moved" className="cz-r"><div className="scm-two">
           <section className="scm-c" aria-label="Business scores, 0 to 100">
-            <h4>Business scores <small>0 to 100 · higher is better</small></h4>
-            <Panel points={base} history={all} series={BUSINESS} lo={0} hi={100} ticks={[0, 25, 50, 75, 100]} h={250} marks={[]} label="Business scores over time" signed={false} mid={50} />
-            <Legend series={BUSINESS} all={all} moves={moves} />
+            <h4>Business scores <small>0 to 100 · higher is better</small>{pill}</h4>
+            <Panel points={base} history={all} series={BUSINESS} lo={0} hi={100} ticks={[0, 25, 50, 75, 100]} h={250} marks={[]} label="Business scores over time" signed={false} mid={50} day={day} setDay={setDay} />
+            <Legend series={BUSINESS} all={all} moves={moves} hp={hp} />
           </section>
           <section className="scm-c" aria-label="Technical views, −100 to +100">
-            <h4>Technical views <small>−100 to +100 · above 0 leans up</small></h4>
-            <Panel points={base} history={all} series={TECHNICAL} lo={-100} hi={100} ticks={[-100, -50, 0, 50, 100]} h={250} marks={[]} label="Technical views over time" signed mid={0} />
-            <Legend series={TECHNICAL} all={all} moves={moves} />
+            <h4>Technical views <small>−100 to +100 · above 0 leans up</small>{pill}</h4>
+            <Panel points={base} history={all} series={TECHNICAL} lo={-100} hi={100} ticks={[-100, -50, 0, 50, 100]} h={250} marks={[]} label="Technical views over time" signed mid={0} day={day} setDay={setDay} />
+            <Legend series={TECHNICAL} all={all} moves={moves} hp={hp} />
           </section>
         </div></ChartZoom>)}
     </div>);

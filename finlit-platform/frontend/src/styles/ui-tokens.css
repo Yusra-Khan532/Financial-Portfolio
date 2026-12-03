@@ -55,6 +55,7 @@
   --btn-fg: #FFFDF7;
   --btn-hover: #1F6B49;  /* the site's existing darker step of the same green (light --gain), not a new colour */
   --bg-elevated: var(--s1);   /* was #fff. Light only: in dark it is already --s3 (site-green.css), used for pop-ups */
+  --ui-c1-ink: #1f5fae;          /* task #502 C6: the chart blue (--c1) as small text on a light card; --c1 itself is 3.5:1, this is 6.1:1 */
 }
 :root[data-theme="dark"],
 :root:not([data-theme="light"]) {
