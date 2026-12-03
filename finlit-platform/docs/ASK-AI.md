@@ -151,6 +151,8 @@ FinLit AI's summary has no scores.
 | `ANTHROPIC_API_KEY` | The Claude API key. Empty = written answers are off; the panel keeps its listed questions and nobody is told to upgrade for them. |
 | `ASK_MODEL` | Optional. Default `claude-haiku-5-5`. |
 | `ASK_MAX_TOKENS` | Optional. The room for one request's output (thinking, tool calls and the answer), 2,000 to 16,000. Default 6,000. |
+| `OPENAI_API_KEY` | Optional. The OpenAI key for ChatGPT as a second engine (see "Two engines"). Empty = Claude only. |
+| `ASK_OPENAI_MODEL` | Optional. The ChatGPT model when the Console leaves it on the server default. Default `gpt-6-luna`. |
 
 ## Tests
 
@@ -484,3 +486,33 @@ The model, the system prompt and the tool list are unchanged (the founder's choi
   consistent sentence: sold broadly in recent weeks, no broad rebound yet, and how many of every 100 stocks are back above their medium-term trend.
 - Tests: `backend/tests/test_ask_349_fixes.py`, `test_ask_whatsnew.py`, `test_ask_sectors.py`, `test_ask_holdings.py`;
   `frontend/src/components/AskFixes349.test.tsx`, `askMemory349.test.tsx`.
+
+## Two engines: Claude and ChatGPT (the founder, 3 Dec 2026)
+
+The founder asked for a Console button to try ChatGPT (Luna) beside Claude. **Console > FinLit AI > engine** (`components/admin/AskEngine.tsx`,
+`GET/PUT /api/admin/ask-engine`, table `ask_engine`, migration 164) chooses who answers members' questions:
+
+| Choice | What members get |
+|---|---|
+| Claude only (default) | Every answer by Claude (`ASK_MODEL`), as before. |
+| ChatGPT only | Every answer by ChatGPT (the Console's model, else `ASK_OPENAI_MODEL`, else `gpt-6-luna`). |
+| Both | A share of members (0 to 100%, default 50%) on ChatGPT, the rest on Claude. Each member always gets the same engine (a hash of the member id), so their answers stay consistent. |
+
+- **Same rules for both.** ChatGPT gets the same system prompt, the same FinLit tools (company, funds, pages, finance reference, question memory)
+  and the same data; its answer goes through the same no-advice check, the same "cut short" and "stopped early" notes, the same cache and the same
+  allowance. The engine code is `backend/finlit/ask/openai_engine.py` (OpenAI's Responses API, `store=False`: nothing is kept at OpenAI) and the
+  switch is `backend/finlit/ask/engine.py`.
+- **Stand-in.** With "If one engine fails, the other answers" on (default), a provider error before any answer text reaches the member lets the
+  other engine answer ("Answering another way"). An engine without its key is never chosen; without `OPENAI_API_KEY` the Console refuses ChatGPT
+  and Both (409) and says what to set.
+- **Comparing them.** The answer check (Console > FinLit AI) has an "Answered by" choice: the same 48 questions run on either engine, and the card
+  shows Claude against ChatGPT (latest finished run of each, per answer style). The grade is always by Claude, so read a few answers side by side
+  as well. Thumbs votes on Ask answers keep the engine (`ai_feedback.engine`; the admin list returns totals `byEngine`). Today's questions,
+  tokens and estimated cost per engine are on the engine card (Redis `ask:usage:YYYY-MM-DD:claude|openai`, plus `model:<id>` counts).
+- **Administrators** may send `engine` with a question (`/api/ask`) to try one engine; members cannot.
+- **Prices** (per million tokens, input / cached / output, 3 Dec 2026): `claude-haiku-5-5` and `gpt-6-luna` both $0.10 / $0.01 / $0.50;
+  `gpt-5.6-luna` $0.20 / $0.02 / $1.20. A web search is $10 per 1,000 on both. The tables are in `engine.py` (`CLAUDE_MODELS`, `OPENAI_MODELS`).
+- **Before members get ChatGPT:** the privacy policy must name OpenAI as a processor of questions (the team's step), and the landing copy that says
+  answers are by Claude must be changed if ChatGPT answers members.
+- Tests: `backend/tests/test_ask_engine.py`, `frontend/src/components/admin/AskEngine.test.tsx`, `AnswerCheck.test.tsx`,
+  `frontend/src/components/aiFeedbackEngine.test.tsx`.

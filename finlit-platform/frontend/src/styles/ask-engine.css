@@ -1,0 +1,20 @@
+/* Console > FinLit AI: the engine switch (components/admin/AskEngine.tsx). Tokens only. */
+.aeng-keys { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 12px; padding: 0; }
+.aeng-keys li { padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--ui-r-pill); font-size: var(--fs-13); }
+.aeng-keys li.ok { border-color: var(--gain); color: var(--gain); } .aeng-keys li.no { border-color: var(--loss); color: var(--loss); }
+.aeng-warn { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--gold); background: var(--gold-soft); border-radius: var(--r-ctl); color: var(--text); }
+.aeng-warn code { word-break: break-all; }
+.aeng-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; border: 0; padding: 0; margin: 0 0 12px; }
+.aeng-modes legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.aeng-m { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); cursor: pointer; }
+.aeng-m.on { border-color: var(--gold); background: var(--gold-soft); }
+.aeng-m input { margin-top: 3px; } .aeng-m span { display: flex; flex-direction: column; gap: 2px; } .aeng-m small { color: var(--muted); font-size: var(--fs-13); }
+.aeng-m:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+.aeng-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 10px; }
+.aeng-row select { min-width: 220px; max-width: 100%; } .aeng-row input[type="range"] { flex: 1 1 200px; max-width: 320px; }
+.aeng-chk { flex-wrap: nowrap; align-items: flex-start; } .aeng-chk input { margin-top: 4px; flex: none; }
+.aeng-p { margin: 0 0 10px; font-size: var(--fs-13); }
+.aeng-say { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); color: var(--text); }
+.aeng-go { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.aeng-t caption { text-align: left; color: var(--muted); font-size: var(--fs-13); padding-bottom: 6px; }
+@media (max-width: 720px) { .aeng-modes { grid-template-columns: minmax(0, 1fr); } }
