@@ -1,5 +1,6 @@
 /* 13 Comparison with peers, "Its closest peers" (developer file 54; stock/pack/PeerBoxes.tsx). The bubble map's card is gone: the ranks on six measures,
-   then one full-width box a company. Theme tokens only, so both themes follow. */
+   then one full-width box a company. Theme tokens only, so both themes follow. The table's grid (header, group labels, rows, the ⌄ button, the score chips
+   and the stacked layouts) is in peers502.css (task #502, dev pack 44 C4), which replaced this file's earlier .pc54-head / .pc54-row grid rules. */
 .pc54 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }   /* minmax(0, 1fr): an auto column would grow to a peer line's one-line width */
 .pc54-h { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: var(--fs-16); font-weight: 600; color: var(--text); }
 .pc54-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
@@ -12,35 +13,15 @@
 .pc54-sort { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-13); color: var(--muted); }
 .pc54-sort select { min-height: 36px; padding: 0 10px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: inherit; }
 .pc54-src, .pc54-err { font-size: var(--fs-12); color: var(--faint); }
-/* one grid for the header and every box: logo | name | (Prism) | six figures */
-.pc54-head, .pc54-row { display: grid; grid-template-columns: 42px minmax(170px, 1.7fr) repeat(6, minmax(70px, .8fr)); column-gap: 12px; align-items: center; }
-.pc54-list.pc54-pz .pc54-row, .pc54-head:has(span:nth-child(9)) { grid-template-columns: 42px minmax(170px, 1.7fr) 56px repeat(6, minmax(70px, .8fr)); }
-.pc54-head { padding: 0 14px; font-size: var(--fs-12); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.pc54-head span:nth-child(n + 3) { text-align: right; }
 .pc54-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-.pc54-row { row-gap: 6px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); text-decoration: none; }
-a.pc54-row:hover, a.pc54-row:focus-visible { border-color: var(--border-strong); }
-a.pc54-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.pc54-row.me { border-color: color-mix(in srgb, var(--gold) 55%, var(--border)); background: linear-gradient(90deg, var(--gold-soft), var(--s1) 65%); }
 .pc54-row > .gs-logo { width: 32px !important; height: 32px !important; border-radius: var(--r-ctl) !important; }
 .pc54-nm { display: flex; flex-direction: column; min-width: 0; }
 .pc54-nm b { font-size: var(--fs-14); line-height: 1.25; overflow-wrap: anywhere; }
 .pc54-nm .tk { font-size: var(--fs-12); color: var(--faint); }
 .pc54-v { display: flex; flex-direction: column; align-items: flex-end; min-width: 0; font-variant-numeric: tabular-nums; }
 .pc54-v b { font-size: var(--fs-14); font-weight: 600; }
-.pc54-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* the column's name, said by screen readers; shown on a phone */
-.pc54-vs { grid-column: 2 / -1; font-size: var(--fs-13); line-height: 1.45; color: var(--muted); }
+.pc54-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* the column's name, said by screen readers; shown when a row stacks */
 .pc54-vsk { display: inline-block; margin-right: 8px; padding: 0 7px; border-radius: var(--r-ctl); background: var(--s2); color: var(--faint); font-size: var(--fs-12); font-weight: 600; }
 .pc54-foot { margin: 0; }
 @media (max-width: 1100px) { .pc54-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-/* phone and narrow: no header row; each box is the name, the figures in three columns with their names, then the line */
-@media (max-width: 760px) {
-  .pc54-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pc54-head { display: none; }
-  .pc54-row, .pc54-list.pc54-pz .pc54-row { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 10px; }
-  .pc54-row > .gs-logo, .pc54-row > :first-child:not(.pc54-nm) { display: none !important; }
-  .pc54-nm { grid-column: 1 / -1; }
-  .pc54-v { align-items: flex-start; }
-  .pc54-l { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-size: var(--fs-12); color: var(--faint); }
-  .pc54-vs { grid-column: 1 / -1; }
-}
+@media (max-width: 760px) { .pc54-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

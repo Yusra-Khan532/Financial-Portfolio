@@ -67,10 +67,13 @@ describe("the header button (checklist 1)", () => {
     const src = readFileSync(resolve(__dirname, "Layout.tsx"), "utf8");
     expect(src).toContain("extra={wodInMenu && <WordOfDayMenuItem onPick={() => setOpen(null)} />}");
   });
-  it("sits in Header(), just before Ask FinLit AI, on every page but the sign-in pages", () => {
+  it("sits in Header() on every page but the sign-in pages: just before Ask FinLit AI for visitors; signed in on a tool page, an icon in the pack's order", () => {
     const src = readFileSync(resolve(__dirname, "Layout.tsx"), "utf8");
     expect(src).toContain('const wod = !onAuth && <WordOfDayButton resetKey=');
-    expect(src).toContain("{tool ? <><div className=\"grow\" />{find}<div className=\"grow\" />{wod}{ai}</> : <>");   // a tool page (task #310 D)
+    // task #499 (developer file 43, Part C): a tool page's right zone is Upgrade (Free), the Word of the Day as an icon, theme, notifications, Ask FinLit AI, avatar
+    expect(src).toContain("{free && <UpgradeButton label={topMode ? fit.level < 2 : fit.level === 0} />}{wod}</> : <>");
+    expect(src).toContain("icon={tool} />;");
+    expect(src).toMatch(/\{user && <NotificationBell \/>\}\n\s*\{tool && ai\}\n\s*\{user \? <AccountMenu \/>/);
     expect(src).toMatch(/\{wod\}\n\s*\{ai\}\n\s*\{find\}<\/>\}/);                                                      // a page with the seven menus
   });
 });

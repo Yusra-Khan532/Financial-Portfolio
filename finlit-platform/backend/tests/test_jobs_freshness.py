@@ -135,6 +135,9 @@ def test_task_493_every_fund_house_must_have_the_latest_month_loaded():
     late = fr.judge_fund_houses([H("Axis Mutual Fund", date(2026, 10, 31))], date(2026, 12, 14))     # November, due by 10 Dec, four days over
     assert late.status == "late" and late.jobs == ["portfolios"] and late.detail == "November 2026 not loaded for: Axis Mutual Fund (latest October 2026)."
     assert fr.judge_fund_houses([H("Axis Mutual Fund", date(2026, 10, 31))], date(2026, 12, 21)).status == "stale"
+    # a file dated the month's last working day is that month (seen live 3 Dec 2026: Franklin and quant at 30 Oct were named as behind)
+    wd = fr.judge_fund_houses([H("Franklin Templeton Mutual Fund", date(2026, 10, 30)), H("quant Mutual Fund", date(2026, 10, 30)), H("360 ONE Mutual Fund", date(2026, 9, 30))], today)
+    assert wd.lag == 1 and wd.actual == "2 of 3 fund houses" and wd.detail == "October 2026 not loaded for: 360 ONE Mutual Fund (latest September 2026)."
     f, now = facts(fund_houses=[H("Axis Mutual Fund", date(2026, 8, 31))])
     rep = fr.evaluate_facts(f, now, [], disk=1.0)
     assert "fund_portfolios" in rep["stale"]                             # 30 Oct 2026: September was due by 10 Oct

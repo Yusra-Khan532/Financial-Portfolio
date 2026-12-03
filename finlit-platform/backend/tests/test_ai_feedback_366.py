@@ -19,6 +19,7 @@ async def fapp(app):  # noqa: F811
     async with app.state.store.pool.acquire() as conn:
         await conn.execute("DROP TABLE IF EXISTS ai_feedback CASCADE")
         await conn.execute((MIGRATIONS / "137_ai_feedback.sql").read_text())
+        await conn.execute((MIGRATIONS / "164_ask_engine.sql").read_text())     # the engine that wrote an Ask answer (ask/engine.py)
     return app
 
 

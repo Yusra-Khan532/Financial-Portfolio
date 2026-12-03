@@ -23,13 +23,14 @@ const GET = ["Intrinsic value per share", "Price against estimated value", "Bear
 // Task #412: the methodology card below the calculator is a drop-down too, remembered the same way under its own key.
 const KEY = "finlit.dcf.intro";
 const keyOf = (key: string, member: string | null) => `${key}.${member ?? "guest"}`;
-const read = (key: string, member: string | null) => { try { return localStorage.getItem(keyOf(key, member)) === "open"; } catch { return false; } };
+/** `first`: open or closed before the member has chosen (task #487: the ratio calculators' guide starts open for a new visitor). */
+const read = (key: string, member: string | null, first = false) => { try { const v = localStorage.getItem(keyOf(key, member)); return v == null ? first : v === "open"; } catch { return first; } };
 const save = (key: string, member: string | null, open: boolean) => { try { localStorage.setItem(keyOf(key, member), open ? "open" : "closed"); } catch { /* private mode */ } };
 
-/** A card that opens and closes: open or closed as this member left it (closed the first time). */
-export function useOpenPref(key: string, member: string | null) {
-  const [open, setOpen] = useState(() => read(key, member));
-  useEffect(() => { setOpen(read(key, member)); }, [key, member]);
+/** A card that opens and closes: open or closed as this member left it (closed the first time, unless `first` says open). */
+export function useOpenPref(key: string, member: string | null, first = false) {
+  const [open, setOpen] = useState(() => read(key, member, first));
+  useEffect(() => { setOpen(read(key, member, first)); }, [key, member, first]);
   const set = useCallback((v: boolean) => { setOpen(v); save(key, member, v); }, [key, member]);
   return { open, set };
 }

@@ -14,8 +14,9 @@ import { tintOf } from "../lib/mfSummary";
 import { useUI } from "../lib/ui";
 import { useScores, type ScoreItem } from "../lib/mfScore";
 import { isEtfCategory, ScoreCell } from "./ScoreCell";
-import "../styles/fundRows426.css";
-import { AumDot } from "./AumWatch";   // task #497: the AUM watch's red dot   // task #426: the frozen Scheme column (full row height, solid, snaps to column edges while the table slides)
+import "../styles/fundRows426.css";   // task #426: the frozen Scheme column (full row height, solid, snaps to column edges while the table slides)
+import "../styles/task488.css";   // task #488: the column names stand out (strongest colour, bold, 13px, on a deeper band)
+import { AumDot } from "./AumWatch";   // task #497: the AUM watch's red dot
 
 const shortAmc = (a: string) => a.replace(/\s*mutual fund\s*$/i, "");
 const MARK = { pass: "✓", fail: "✗", unknown: "–" } as const;

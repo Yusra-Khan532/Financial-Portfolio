@@ -25,16 +25,24 @@ import { useGold } from "../../lib/premium";
 import { usePrismScores, type PrismScoreMap } from "../../lib/prismScores";
 import { PrismChips, PrismPreviewScores, stateOf } from "./prismParts";
 import { FlagIN, Hl, Logo, PriceChange, Range52, ScoreRing, Spark } from "./parts";
+import { SECTIONS, SUGGESTED_PAGES, findPages, nameHit, sectionTitle, type MenuPage } from "../../lib/navMenu";
+import { isNew } from "../../lib/nav";
+import { SectionIcon } from "../nav/parts";
 import "../../styles/search.css";
 import "../../styles/mfup.css";   // task #287: the score chip's band colours (the chip was drawn unstyled in the search box)
 
 type News = { id: number; title: string; symbol: string | null; company: string | null; source: string | null; link: string | null; date: string; category: string | null; sentiment?: Sentiment | null };
 const PLACEHOLDER: Record<Tab, string> = {
-  all: "Search stocks, mutual funds, ETFs and news", stocks: "Company name, NSE symbol or BSE code", mf: "Fund name or fund house, e.g. flexi cap, SBI",
+  all: "Search stocks, mutual funds, ETFs, news and pages", stocks: "Company name, NSE symbol or BSE code", mf: "Fund name or fund house, e.g. flexi cap, SBI",
+  pages: "Find a page: screener, XIRR, results…",   // task #499 (developer file 43, Part I)
   etf: "ETF name or symbol, e.g. NIFTYBEES, gold", news: "Company or headline (3 letters or more)", global: "Global markets are coming soon",
 };
 
 const PAGE = 40;
+/** Task #499: the Pages tab carries a NEW tag for 30 days from launch (the site's rule for new things, task #136). */
+const PAGES_NEW_UNTIL = "2027-01-03";
+/** A page as a search row: under its section's heading (Pages tab, nothing typed) its line is the second line; elsewhere its section is, with the PAGE tag. */
+const pageItem = (p: MenuPage, grouped = false): Item => ({ kind: "page", key: "page:" + p.to, title: p.label, sub: grouped ? p.sub : sectionTitle(p.gid), href: p.to, gid: p.gid, desc: p.sub, grouped, tag: "Page" });
 /** Every listed company, largest first, those with a price ahead of those without (a preview build holds quotes for only a few). */
 function allStocks(rows: readonly SearchRow[] | undefined, q: Map<string, { price: number | null }>): SearchRow[] {
   const all = (rows || []).filter((r) => !r[0].startsWith("^"));
@@ -91,9 +99,9 @@ const newsItems = (rows: News[] | undefined): Item[] => (rows || []).map((n) => 
   href: n.link || (n.symbol ? `/stocks/${encodeURIComponent(n.symbol)}` : "/news"), external: !!n.link, tag: n.category || "News", meta: n.source || undefined,
 }));
 
-export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { open: boolean; onClose: () => void; startTab?: "all" | "pages"; req?: number }) {
   const [q, setQ] = useState("");
-  const [tab, setTab] = useState<Tab>("all");
+  const [tab, setTab] = useState<Tab>(startTab);
   const [sel, setSel] = useState(0);
   const [filter, setFilter] = useState<StockFilter>(NO_FILTER);   // sector and market-cap choices: they narrow the stock rows of the All and Stocks tabs
   const [menu, setMenu] = useState<"sector" | "cap" | "industry" | null>(null);
@@ -142,17 +150,25 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
   useEffect(() => {
     if (!open) return;
     back.current = document.activeElement as HTMLElement | null;
-    setQ(""); setSel(0); setTab("all"); setFilter(NO_FILTER); setMenu(null);
+    setQ(""); setSel(0); setTab(startTab); setFilter(NO_FILTER); setMenu(null);
     const t = window.setTimeout(() => input.current?.focus(), 20);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => { window.clearTimeout(t); document.body.style.overflow = prev; back.current?.focus?.(); };
-  }, [open]);
+  }, [open]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // Ctrl / (or Ctrl K) while the box is already open: switch to that tab
+  useEffect(() => { if (open && req) { setTab(startTab); input.current?.focus(); } }, [req]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const sections = useMemo<Section[]>(() => {
     const rows = idx.data?.rows;
     const s = q.trim();
     if (tab === "global") return [];
+    // task #499: the Pages tab: every page under its section's heading, or the pages matching what is typed (name, line, section)
+    if (tab === "pages") {
+      if (!s) return SECTIONS.map((g) => ({ id: "pg-" + g.id, title: g.title, items: g.pages.map((pg) => pageItem(pg, true)) }));
+      const hit = findPages(s);
+      return hit.length ? [{ id: "pages", title: "Pages", items: hit.map((pg) => pageItem(pg)) }] : [];
+    }
     const stockHits = (n: number) => searchStocks(rows, s, n, mineSet, keep, idx.data?.isin);
     if (!s && fOn) {          // a filter replaces recent visits and movers: the list is the filtered companies, largest market value first
       const got = filterStocks(idx.data, "", filter, cap, mineSet);
@@ -168,6 +184,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
       if (tab === "all" || tab === "stocks") {
         const movers = moversToday(rows, qmap, today, 6).map((r) => stockItem(r, qmap, mineSet));
         if (movers.length) out.push({ id: "movers", title: "Moving most today · largest 200 companies", items: movers });
+        if (tab === "all") out.push({ id: "pages", title: "Pages", items: SUGGESTED_PAGES.map((pg) => pageItem(pg)), more: { tab: "pages", label: "All pages" } });   // task #499: four suggested pages
         const every = allStocks(rows, qmap);
         out.push({ id: "largest", title: `All listed companies · largest first`, items: every.slice(0, cap).map((r) => stockItem(r, qmap, mineSet)) });
       }
@@ -185,7 +202,12 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
     if (tab === "news") return news.length ? [{ id: "news", title: "News", items: news }] : [];
     const hits = stockHits(8);
     const best = hits[0] && hits[0].rank >= 880 ? stockItem(hits[0].row, qmap, mineSet) : null;
-    return allSections(hits.map((h) => stockItem(h.row, qmap, mineSet)), best, funds, etfs, news);
+    const secs = allSections(hits.map((h) => stockItem(h.row, qmap, mineSet)), best, funds, etfs, news);
+    // task #499: up to 6 matching pages; when a page's own name holds the words and no stock is a clear hit, the pages come first ("xirr" + Enter opens it)
+    const pg = findPages(s).slice(0, 6);
+    if (!pg.length) return secs;
+    const pageSec: Section = { id: "pages", title: "Pages", items: pg.map((x) => pageItem(x)), more: { tab: "pages", label: "All page matches" } };
+    return !best && pg.some((x) => nameHit(s, x)) ? [pageSec, ...secs] : [...secs, pageSec];
   }, [idx.data, q, dq, tab, cap, filter, fOn, keep, qmap, mineSet, recent, bySym, logos, today, mfQ.data, etfQ.data, newsQ.data, hotMf.data, hotEtf.data, latest.data]);
 
   useEffect(() => { setCap(PAGE); }, [q, tab, open, filter]);
@@ -237,12 +259,12 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
   const filteredList = fOn && (tab === "stocks" || !q.trim());
   const status = fOn && filteredList && total > 0 && !waiting ? (more ? `Showing ${Math.min(cap, total).toLocaleString("en-IN")} of ${total.toLocaleString("en-IN")} ${noun}${asked} · keep scrolling` : `Showing all ${total.toLocaleString("en-IN")} ${noun}${asked}`)
     : fOn && !filteredList && n && !waiting && !busy ? `${n} result${n === 1 ? "" : "s"} · stocks limited to ${phrase}`
-    : tab === "global" ? "Global markets are coming soon." : more ? `Showing ${Math.min(cap, total).toLocaleString("en-IN")} of ${total.toLocaleString("en-IN")} companies · keep scrolling` : !q ? "" : waiting || busy ? "Searching…" : n ? `${n} result${n === 1 ? "" : "s"}` : "No matches";
+    : tab === "global" ? "Global markets are coming soon." : tab === "pages" ? `${n} page${n === 1 ? "" : "s"}` : more ? `Showing ${Math.min(cap, total).toLocaleString("en-IN")} of ${total.toLocaleString("en-IN")} companies · keep scrolling` : !q ? "" : waiting || busy ? "Searching…" : n ? `${n} result${n === 1 ? "" : "s"}` : "No matches";
   let i = -1;
   return (
     <>
       <div className="scrim gs-scrim" onClick={onClose} />
-      <div className="gs" role="dialog" aria-modal="true" aria-label="Search stocks, funds, ETFs and news" onKeyDown={(e) => { if (e.key === "Escape" && e.target !== input.current) onClose(); }}>
+      <div className="gs" role="dialog" aria-modal="true" aria-label="Search stocks, funds, ETFs, news and pages" onKeyDown={(e) => { if (e.key === "Escape" && e.target !== input.current) onClose(); }}>
         <div className="gs-top">
           <div className="gs-in">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -258,7 +280,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
               <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} className={tab === t.key ? "on" : ""} tabIndex={-1}
                 onClick={() => { setTab(t.key); input.current?.focus(); }}>
                 {t.key === "global" && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" /></svg>}
-                {t.label}{t.key === "global" && <em>Soon</em>}
+                {t.label}{t.key === "global" && <em>Soon</em>}{t.key === "pages" && isNew({ newUntil: PAGES_NEW_UNTIL }) && <em className="gs-tab-new">New</em>}
               </button>
             ))}
           </div>
@@ -267,9 +289,9 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
         <div className="gs-body">
           <div className="gs-list" id="gsList" role="listbox" aria-label="Results" ref={list} onScroll={grow}>
             {tab === "global" ? <GlobalSoon /> : null}
-            {tab !== "global" && idx.isLoading && <Skeleton />}
-            {tab !== "global" && idx.isError && <p className="gs-empty">Search is unavailable right now. Please try again in a moment.</p>}
-            {tab !== "global" && !idx.isLoading && !n && (
+            {tab !== "global" && tab !== "pages" && idx.isLoading && <Skeleton />}
+            {tab !== "global" && tab !== "pages" && idx.isError && <p className="gs-empty">Search is unavailable right now. Please try again in a moment.</p>}
+            {tab !== "global" && (tab === "pages" || !idx.isLoading) && !n && (
               fOn && !(q && (waiting || busy)) ? <FilterEmpty q={q.trim()} noun={filterNoun(filter, 2)} filter={filter} onFilter={(f) => { setFilter(f); input.current?.focus(); }} />
                 : q ? (waiting || busy ? <Skeleton rows={3} /> : <NoMatch q={q} tab={tab} onTab={setTab} />)
                 : tab === "mf" || tab === "etf" || tab === "news" ? <Skeleton rows={4} /> : <p className="gs-empty">Type a company, fund or ETF name.</p>
@@ -285,11 +307,12 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
               </div>
             ))}
           </div>
-          {cur && tab !== "global" && <Preview it={cur} gold={gold} prism={prism} today={today} onOpen={() => pick(cur)} onClose={onClose} />}
+          {cur && tab !== "global" && cur.kind === "page" && <PagePreview it={cur} onOpen={() => pick(cur)} />}
+          {cur && tab !== "global" && cur.kind !== "page" && <Preview it={cur} gold={gold} prism={prism} today={today} onOpen={() => pick(cur)} onClose={onClose} />}
         </div>
         <div className="gs-foot">
           <span className="gs-keys"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open <kbd>Tab</kbd> switch filter <kbd>Esc</kbd> {q ? "clear" : "close"}</span>
-          <span className="gs-src" role="status" aria-live="polite">{status || (idx.data ? `${idx.data.rows.length.toLocaleString("en-IN")} listed companies · information only, not advice` : "")}</span>
+          <span className="gs-src" role="status" aria-live="polite">{status || (tab === "pages" ? "" : idx.data ? `${idx.data.rows.length.toLocaleString("en-IN")} listed companies · information only, not advice` : "")}</span>
         </div>
       </div>
     </>
@@ -297,6 +320,15 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
 }
 
 function Row({ fs, fsBusy = false, it, gold, prism, q, today, id, active, index, best, onHover, onPick }: { fsBusy?: boolean; it: Item; gold: boolean; prism: PrismScoreMap; q: string; today: string; id: string; active: boolean; index: number; best: boolean; onHover: () => void; onPick: (it: Item, newTab?: boolean) => void; fs?: import("../../lib/mfScore").ScoreItem }) {
+  // task #499: a page: its section's tile, its name and one line (its line under its section's heading, else its section with the PAGE tag)
+  if (it.kind === "page") return (
+    <div id={id} data-i={index} role="option" aria-selected={active} className={`gs-row k-page${it.grouped ? " is-grouped" : ""}${active ? " on" : ""}`} onMouseMove={active ? undefined : onHover}
+      onClick={(e) => onPick(it, e.ctrlKey || e.metaKey)} onAuxClick={(e) => { if (e.button === 1) onPick(it, true); }}>
+      <span className="gs-ptile" aria-hidden="true"><SectionIcon id={it.gid ?? "help"} size={17} /></span>
+      <span className="gs-main"><span className="gs-t"><Hl text={it.title} q={q} /></span><span className="gs-s"><span className="gs-sub">{it.sub}</span></span></span>
+      {!it.grouped && <span className="gs-tag t-page">Page</span>}
+    </div>
+  );
   return (
     <div id={id} data-i={index} data-sym={gold && it.kind === "stock" ? it.sub : undefined} role="option" aria-selected={active} className={`gs-row k-${it.kind}${gold && it.kind === "stock" ? " pz" : ""}${gold && it.kind === "mf" ? " fsc" : ""}${active ? " on" : ""}${best ? " best" : ""}`} onMouseMove={active ? undefined : onHover}
       onClick={(e) => onPick(it, e.ctrlKey || e.metaKey)} onAuxClick={(e) => { if (e.button === 1) onPick(it, true); }}>
@@ -367,6 +399,16 @@ function Preview({ it, gold, prism, today, onOpen, onClose }: { it: Item; gold: 
   );
 }
 
+/** Task #499: a page's preview: its tile, name, section and full line, and the gold "Open {page}" button. */
+function PagePreview({ it, onOpen }: { it: Item; onOpen: () => void }) {
+  return (
+    <aside className="gs-pre gs-pre-page" aria-label="Preview">
+      <div className="gs-pre-h"><span className="gs-ptile is-big" aria-hidden="true"><SectionIcon id={it.gid ?? "help"} size={22} /></span><div><b>{it.title}</b><small>{sectionTitle(it.gid ?? "")}</small></div></div>
+      <p className="gs-pre-desc">{it.desc}</p>
+      <button type="button" className="gs-open" onClick={onOpen}>Open {it.title} <span aria-hidden="true">→</span></button>
+    </aside>
+  );
+}
 function Skeleton({ rows = 5 }: { rows?: number }) {
   return <div className="gs-skel" aria-hidden="true">{Array.from({ length: rows }, (_, k) => <div key={k} className="gs-sk"><i /><span><b /><em /></span><u /></div>)}</div>;
 }

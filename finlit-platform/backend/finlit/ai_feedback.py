@@ -35,6 +35,7 @@ class VoteIn(BaseModel):
     rating: Literal[-1, 0, 1]
     question: Optional[str] = Field(default=None, max_length=2000)
     excerpt: Optional[str] = Field(default=None, max_length=20000)
+    engine: Optional[Literal["claude", "openai"]] = None     # an Ask FinLit AI answer: which engine wrote it (the "done" event says; ask/engine.py)
 
 
 def _out(body: Any, status: int = 200) -> Response:
@@ -64,6 +65,7 @@ async def vote(request: Request, body: VoteIn):
         raise fail(422, "bad_ref", "We could not tell which answer this is about.")
     question = rules.clean_text(body.question or "")[:500] or None if body.surface == "ask" else None
     excerpt = rules.clean_text(body.excerpt or "")[:1500] or None
+    engine = body.engine if body.surface == "ask" else None
     pool = request.app.state.store.pool
     async with pool.acquire() as conn:
         if ctx.authed:
@@ -71,11 +73,12 @@ async def vote(request: Request, body: VoteIn):
                 await conn.execute("DELETE FROM ai_feedback WHERE user_id = $1 AND surface = $2 AND ref = $3", ctx.user_id, body.surface, ref)
                 return _out({"status": "withdrawn"})
             row = await conn.fetchval(
-                """INSERT INTO ai_feedback (surface, ref, rating, question, excerpt, user_id, plan) VALUES ($1, $2, $3, $4, $5, $6, $7)
+                """INSERT INTO ai_feedback (surface, ref, rating, question, excerpt, user_id, plan, engine) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
                    ON CONFLICT (user_id, surface, ref) WHERE user_id IS NOT NULL
                    DO UPDATE SET rating = EXCLUDED.rating, question = coalesce(EXCLUDED.question, ai_feedback.question),
-                                 excerpt = coalesce(EXCLUDED.excerpt, ai_feedback.excerpt), updated_at = now() RETURNING id""",
-                body.surface, ref, body.rating, question, excerpt, ctx.user_id, ctx.plan)
+                                 excerpt = coalesce(EXCLUDED.excerpt, ai_feedback.excerpt), engine = coalesce(EXCLUDED.engine, ai_feedback.engine),
+                                 updated_at = now() RETURNING id""",
+                body.surface, ref, body.rating, question, excerpt, ctx.user_id, ctx.plan, engine)
             return _out({"status": "saved", "id": row}, 201)
         if body.rating == 0:
             return _out({"status": "withdrawn"})
@@ -84,8 +87,8 @@ async def vote(request: Request, body: VoteIn):
         if dup:
             await conn.execute("UPDATE ai_feedback SET rating = $2, updated_at = now() WHERE id = $1", dup, body.rating)
             return _out({"status": "saved", "id": dup}, 201)
-        row = await conn.fetchval("INSERT INTO ai_feedback (surface, ref, rating, question, excerpt, visitor) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id",
-                                  body.surface, ref, body.rating, question, excerpt, who)
+        row = await conn.fetchval("INSERT INTO ai_feedback (surface, ref, rating, question, excerpt, visitor, engine) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id",
+                                  body.surface, ref, body.rating, question, excerpt, who, engine)
     return _out({"status": "saved", "id": row}, 201)
 
 
@@ -105,7 +108,9 @@ async def admin_list(request: Request, ctx=Depends(admin_ctx), surface: str = Qu
                                   "count(*) FILTER (WHERE rating = 1 AND user_id IS NOT NULL) AS up_members, count(*) FILTER (WHERE rating = -1 AND user_id IS NOT NULL) AS down_members, "
                                   "count(*) FILTER (WHERE rating = 1 AND user_id IS NULL) AS up_visitors, count(*) FILTER (WHERE rating = -1 AND user_id IS NULL) AS down_visitors "
                                   f"FROM ai_feedback WHERE {w} GROUP BY surface ORDER BY surface", *args)
+        engines = await conn.fetch(f"SELECT engine, count(*) FILTER (WHERE rating = 1) AS up, count(*) FILTER (WHERE rating = -1) AS down "   # nosec B608 - fixed fragments, bound values
+                                   f"FROM ai_feedback WHERE {w} AND surface = 'ask' AND engine IS NOT NULL GROUP BY engine ORDER BY engine", *args)
         args.append(limit_rows)
-        rows = await conn.fetch(f"SELECT id, surface, ref, rating, question, excerpt, plan, user_id IS NOT NULL AS member, created_at, updated_at "   # nosec B608 - fixed fragments, bound values
+        rows = await conn.fetch(f"SELECT id, surface, ref, rating, question, excerpt, plan, engine, user_id IS NOT NULL AS member, created_at, updated_at "   # nosec B608 - fixed fragments, bound values
                                 f"FROM ai_feedback WHERE {w} ORDER BY rating ASC, updated_at DESC LIMIT ${len(args)}", *args)
-    return _out({"totals": [dict(r) for r in totals], "items": [dict(r) for r in rows]})
+    return _out({"totals": [dict(r) for r in totals], "byEngine": [dict(r) for r in engines], "items": [dict(r) for r in rows]})

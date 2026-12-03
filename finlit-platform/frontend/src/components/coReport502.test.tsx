@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { AppShell } from "./AppShell";
 import { isCompanyReport } from "../lib/nav";
 
-vi.mock("../lib/auth", () => ({ useAuth: () => ({ user: { email: "a@b.c" }, isAdmin: false }) }));
+vi.mock("../lib/auth", () => { const auth = () => ({ user: { email: "a@b.c" }, isAdmin: false }); return { useAuth: auth, useAuthMaybe: auth }; });   // task #499: the menu reads useAuthMaybe
 vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui")>()), useUI: () => ({ plan: "gold" }) }));
 vi.mock("../lib/screens", () => ({ useSavedScreens: () => [] }));
 vi.mock("../lib/watchlist", () => ({ useWatchlist: () => ({ lists: [] }) }));
