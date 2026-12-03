@@ -32,7 +32,7 @@ describe("Dividends (README 3.17; task #222: the filings are their own section; 
     expect(container.querySelector("#announcements")).toBeNull();
     expect([...container.querySelectorAll(".ct-next-k")].map((x) => x.textContent)).toEqual(["Next view · 1 of 3", "Next view · 2 of 3", "Back to the first view · 3 of 3"]);
     const line = container.querySelector(".nf-x")!;
-    expect(line.textContent).toBe("Board decisions, record dates and other dividend notices are listed in 16 News and filings.");   // its number from the report's order
+    expect(line.textContent).toBe("Board decisions, record dates and other dividend notices are listed in 18 News and filings.");   // its number from the report's order
     expect(line.querySelector("a")!.getAttribute("href")).toBe("#news");
   });
   it("the sections bar waits for the hidden panel to open before it scrolls (no jump to the top of a hidden box)", () => {

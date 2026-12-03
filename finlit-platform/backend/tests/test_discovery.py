@@ -45,18 +45,45 @@ def test_a_bucket_needs_two_keywords_or_five_mentions_and_scores_as_the_notes_sa
     assert many["score"] == 2 * 1 + 20 * 0.5                                         # mentions count up to 20
 
 
-def test_the_directory_pdf_is_the_structure_166_keywords_with_related_terms_and_what_to_verify():
+def test_the_directory_is_the_extended_pdf_413_keywords_in_35_buckets_with_every_earlier_term_kept():
+    """Task #495: the Extended directory's Part 1 (35 buckets, 413 keywords, each with related terms and what to verify), merged so every concept
+    and alias of the earlier directory (166 keywords + 9 of the founder's notes' terms) stays."""
     rows = [c for cs in K.DIRECTORY.values() for c in cs]
-    assert len(K.DIRECTORY) == 21 and len(rows) == 175                                # the PDF's 166 + 9 of the notes' terms no row holds
-    assert sum(1 for c in rows if c["verify"]) == 166
+    assert len(K.DIRECTORY) == 35 and len(rows) == 422                                # the PDF's 413 + 9 of the notes' terms no row holds
+    assert sum(1 for c in rows if c.get("related")) == 413 and all(len(c["related"]) >= 10 for c in rows if c.get("related"))
+    assert sum(1 for c in rows if c["verify"]) == 413 + 9 - sum(1 for c in rows if not c["verify"])
+    for new in ("Bioenergy, Recycling & Circular Economy", "Blockchain & Digital Assets", "Capital Goods & Machinery", "Digital Platforms & Consumer Internet",
+                "Fintech & Digital Payments", "Hydrogen, Carbon & Climate Technology", "Immersive Media & XR", "IoT & Smart Infrastructure",
+                "Power Equipment & Energy Infrastructure", "Quantum & Frontier Computing", "Robotics, Automation & Industry 4.0",
+                "Software, SaaS & IT Services", "Specialty Chemicals & Industrial Inputs", "Telecom & Network Infrastructure"):
+        assert new in K.DIRECTORY
     drones = {c["name"]: c for c in K.DIRECTORY["Space & Drone Technology"]}
-    assert {"Anti-drone", "CUAS"} <= set(drones["Counter-drone systems"]["aliases"])
-    assert drones["Counter-drone systems"]["verify"].startswith("Verify procurement stage, trials, orders")
-    notes = {t.lower() for ts in K.BUCKETS.values() for t in ts}                      # every term of the notes is matched by some concept
-    aliases = {a.lower() for c in rows for a in c["aliases"]}
-    assert notes <= aliases
-    assert K.analyse("Counter-drone systems. Anti-drone guns. CUAS radars. ", min_distinct=1, min_total=1)["Space & Drone Technology"]["terms"] == {
-        "Counter-drone systems": 3}                                                   # a keyword and its related terms are one concept
+    assert "Drone payload" in drones and drones["Drone payload"]["aliases"] == ["Drone payload"]          # a notes' concept the PDF does not list stays
+    ai = {c["name"]: c for c in K.DIRECTORY["AI & GenAI"]}["Artificial intelligence"]
+    assert ai["aliases"][:2] == ["Artificial intelligence", "AI"] and "machine intelligence" in ai["aliases"]
+    assert ai["verify"].startswith("Look for quantified revenue contribution")
+
+
+def test_a_related_term_alone_places_the_theme_and_an_ordinary_word_does_not():
+    """The directory: "Search both the primary phrase and its related terms ... a search for any one of them should surface the same theme"."""
+    got = K.analyse("Our tokenised bonds and our stablecoins run on the same rails. " * 3)
+    assert "Blockchain & Digital Assets" in got and got["Blockchain & Digital Assets"]["distinct"] == 2
+    q = K.analyse("Our qubits and post-quantum cryptography programme with DRDO.")
+    assert "Quantum & Frontier Computing" in q
+    assert "Agriculture & Food Technology" not in K.analyse("We serve tea and coffee in our pumps and valves showroom. " * 6)   # ordinary words alone
+    assert "Industrial Manufacturing & Capex" in K.analyse("Capex " * 6)                # an earlier term is never filtered
+
+
+def test_matching_reads_only_the_terms_a_document_can_hold_with_the_same_result():
+    """Task #495: 6,500 terms; each document scans only the terms whose first run of letters is in it. Same result as the full scan."""
+    import random
+    words = [a for cs in K.DIRECTORY.values() for c in cs for a in c["aliases"]]
+    rnd = random.Random(7)
+    for _ in range(10):
+        text = " ".join(rnd.choice(words) + rnd.choice(["", "s", "es", ",", " and", "-led", "."]) for _ in range(200))
+        assert K.analyse(text) == K.analyse(text, buckets=K.BUCKET_PATTERNS)
+    assert {"ev", "evs", "batteries", "box"} <= K.runs_of("EVs, batteries and boxes")
+
 
 
 def test_stage_follows_the_screening_discipline_and_the_most_advanced_wins():

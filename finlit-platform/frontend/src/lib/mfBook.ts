@@ -9,6 +9,8 @@ import { DEFAULT_PF, type Holding, type Portfolio } from "./portfolio";
 import type { Line, MfPortfolio } from "./mfPortfolio";
 
 const BASE = "/api/me/mf-portfolio";
+/** Task #493 (A1, A3): what removing a platform changed. */
+export type RemoveResult = { status: string; movedLines: number; deletedLines: number; removedFunds: number; funds: string[]; to: string | null };
 const KEY = ["mf-portfolio"];
 export const keyOf = (holdingId: string) => holdingId.toUpperCase();
 /** A stored line as a page row: NAV = amount ÷ units. */
@@ -58,7 +60,14 @@ export function useMfBook(on: boolean, all: MfPortfolio | undefined) {
   const accounts = {
     add: (a: { name: string; broker?: string }, list: Portfolio[]) => { const id = "p" + Math.random().toString(36).slice(2, 9); savePfs([...list, { ...a, id, created: new Date().toISOString().slice(0, 10) }]); return id; },
     rename: (id: string, name: string, list: Portfolio[]) => savePfs(list.map((x) => (x.id === id ? { ...x, name } : x))),
-    remove: (id: string, list: Portfolio[]) => { setRows((hs) => hs.filter((h) => (h.pf ?? DEFAULT_PF) !== id)); savePfs(list.filter((x) => x.id !== id)); },
+    // task #493 (developer file 42, A1): the server removes the platform and moves its buys and sales to another platform, or deletes them, as the member
+    // chose; saving the list never deletes a line. The answer says how many lines and which funds.
+    remove: async (id: string, list: Portfolio[], then: "move" | "delete", to?: string): Promise<RemoveResult | null> => {
+      try {
+        const r = await apiSend<RemoveResult>("POST", BASE + "/book/remove", { id, then, ...(then === "move" ? { to } : {}) });
+        setPfs(list.filter((x) => x.id !== id)); setErr(null); qc.invalidateQueries({ queryKey: KEY }); return r;
+      } catch (e) { setErr((e as { body?: { detail?: string } })?.body?.detail ?? "That platform could not be removed. Please try again."); return null; }
+    },
   };
   // a fund only followed (no lines) reads as a name in the first platform, so its row offers "add a buy"
   const first = pfs[0]?.id ?? DEFAULT_PF;

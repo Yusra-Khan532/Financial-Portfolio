@@ -32,6 +32,7 @@ import { MF_METHOD_URL, MF_SCORE_COMPLIANCE } from "../lib/mfScore";
 import { ScoreCompare } from "../mf/ScoreCompare";
 import { FundHeadToHead } from "./FundHeadToHead";
 import { SimilarFunds } from "../mf/SimilarFunds";
+import { FundOverlap } from "../mf/FundOverlap";   // task #491: Portfolio Overlap & Diversification, under the NAV chart
 import "../styles/mf.css";
 import "../styles/task354.css";   // task #354: the Hide filters outline
 import "../styles/prism-card.css";   // the (i) beside Volatility (task #311)
@@ -560,7 +561,7 @@ export function FundComparePage() {
 }
 
 function FundMultiCompare() {
-  useDocTitle("Compare mutual funds", "Put 2 to 4 mutual fund schemes side by side: NAV, returns, risk and a rebased NAV chart. Information only.");
+  useDocTitle("Compare mutual funds", "Put 2 to 4 mutual fund schemes side by side: NAV, returns, risk, a rebased NAV chart and how much their holdings overlap. Information only.");
   const { toast } = useUI();
   const [sp, setSp] = useSearchParams();
   const ids = useMemo(() => parseIds(sp.get("ids")), [sp]);
@@ -572,7 +573,7 @@ function FundMultiCompare() {
 
   return (
     <>
-      {HEAD("Mutual funds, side by side.", "Put two to four schemes next to each other: NAV, returns, risk and a chart that starts every fund at 100. Information only.")}
+      {HEAD("Mutual funds, side by side.", "Put two to four schemes next to each other: NAV, returns, risk, a chart that starts every fund at 100 and how much their holdings overlap. Information only.")}
       <div className="wrap mf">
         <div className="card mf-card mf-setup">
           <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>Schemes to compare</h3>
@@ -605,8 +606,9 @@ function FundMultiCompare() {
                 </>) : <p className="muted mf-pad">{data.chartNote}</p>}
               </ChartZoom>
             </div>
+            <FundOverlap funds={data.funds} />
             <div className="card mf-card"><div className="card-h"><h3><span className="ci"><Icon name="table" /></span>The numbers</h3></div><CompareTable funds={data.funds} />
-              <p className="faint mf-fine">1 year is the total change in NAV over the year; 5 year is a yearly rate (CAGR), not the five-year total. Only Growth options have returns, because payouts change the NAV of IDCW options. Different plans of one fund differ only by cost. Fund size, costs and holdings are on each scheme's own page.</p></div>
+              <p className="faint mf-fine">1 year is the total change in NAV over the year; 5 year is a yearly rate (CAGR), not the five-year total. Only Growth options have returns, because payouts change the NAV of IDCW options. Different plans of one fund differ only by cost. Fund size, costs and the full holdings are on each scheme's own page.</p></div>
             {data.funds.some((f) => f.history.source === "mirror") && <p className="mf-note" role="note"><Icon name="info" /><span>Some NAV history here comes from a third-party mirror of AMFI data (api.mfapi.in), after its newest NAV was checked against AMFI's.</span></p>}
             <Foot facts={data} history={data.funds.find((f) => f.history.source === "mirror")?.history} />
           </>)}

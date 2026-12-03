@@ -181,3 +181,35 @@ describe("#470 CompanyFilings with the timeline's filters", () => {
     expect([fromOf("0", "2026-11-28"), fromOf("7", "2026-11-28"), fromOf("90", "2026-11-28"), fromOf("all", "2026-11-28")]).toEqual(["2026-11-28", "2026-11-21", "2026-08-30", undefined]);
   });
 });
+
+describe("#480 the page is called News sentiments", () => {
+  it("the menu entry under Analyse a company reads News sentiments (it read Company timeline); the address stays /timeline and the old name still finds it", async () => {
+    const company = MENU.find((g) => g.id === "company")!;
+    const it480 = company.items.find((x) => x.to === "/timeline")!;
+    expect(it480.label ?? (it480 as unknown as { name: string }).name).toBe("News sentiments");
+    expect(JSON.stringify(company)).not.toContain("Company timeline");
+    const { ALIASES } = await import("../lib/nav");
+    expect(ALIASES["/timeline"]).toContain("company timeline");
+  });
+  it("the page's heading and the browser tab say News sentiments", async () => {
+    await page();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("News sentiments");
+    expect(readFileSync(join(__dirname, "CompanyTimeline.tsx"), "utf8")).toMatch(/useDocTitle\(one \? `\$\{co\}: filings, news & sentiment` : "News sentiments",/);
+  });
+});
+
+describe("#498 no count after a day heading of the Timeline", () => {
+  it("each day heading is the date alone (it read \"Today · Tue, 1 Dec3\"); the bar above still says how many items are shown", async () => {
+    st.items = [st.items[0], { ...(st.items[0] as FeedItem), id: 10, title: "Second filing today" }, st.items[1]];
+    await page();
+    await screen.findByText(/Second filing today/);
+    const heads = [...document.querySelectorAll(".ctl-day h3")];
+    const { dayLabel } = await import("../lib/feed");
+    expect(heads.map((h) => h.textContent)).toEqual([dayLabel(today), dayLabel(isoMinus(today, 3))]);
+    expect(document.querySelectorAll(".ctl-day h3 span, .ctl-day h3 b").length).toBe(0);
+    expect(document.querySelector(".ctl-bar")!.textContent).toMatch(/^3 items shown/);
+  });
+  it("the page's stylesheet no longer styles a count in the day heading", () => {
+    expect(readFileSync(join(__dirname, "..", "styles/company-timeline.css"), "utf8")).not.toContain(".ctl-day h3 span");
+  });
+});

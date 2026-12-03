@@ -40,6 +40,7 @@ async def schemes(app):  # noqa: F811
         await conn.execute((MIGRATION.parent / "108_mf_holdings_isin.sql").read_text())   # task #183: each holding stored with its ISIN
         await conn.execute("DROP TABLE IF EXISTS mf_books CASCADE")
         await conn.execute((MIGRATION.parent / "113_mf_book.sql").read_text())   # task #235: each line's platform and side
+        await conn.execute((MIGRATION.parent / "163_mf_book_lines.sql").read_text())   # task #493: first purchase date; lines outside the list moved
         await conn.execute("DELETE FROM mf_scores WHERE code >= $1", BASE)
         await conn.execute("DELETE FROM mf_schemes WHERE code >= $1", BASE)
         for c, name, plan, opt, isin, nav, active, cat, r1, r3, r5, ter, aum in SCHEMES:
@@ -60,7 +61,7 @@ async def schemes(app):  # noqa: F811
 
 
 async def add(c, code, units="100", **kw):
-    return await c.post(URL, json={"code": code, "units": units, **kw})
+    return await c.post(URL, json={"code": code, "units": units, "pf": "main", **kw})   # task #493 (A2): units name their platform ("main" while the list is empty)
 
 
 # ------------------------------------------------------------------------------------------------------------------ plan gating
@@ -178,7 +179,7 @@ async def test_one_member_cannot_see_change_or_delete_anothers_holdings(app):
     b = await signed_in(app, "b2@example.com", plan="silver")
     hid = (await add(a, BASE + 1)).json()["id"]
     assert (await b.get(URL)).json()["count"] == 0
-    assert (await b.put(f"{URL}/{hid}", json={"lots": [{"units": "1"}]})).status_code == 404
+    assert (await b.put(f"{URL}/{hid}", json={"lots": [{"pf": "main", "units": "1"}]})).status_code == 404
     assert (await b.delete(f"{URL}/{hid}")).status_code == 404
     assert (await a.get(URL)).json()["holdings"][0]["units"] == 100.0
     assert (await a.delete(f"{URL}/not-a-uuid")).status_code == 404
@@ -209,9 +210,9 @@ async def test_remove_all_needs_a_member(app, anon):   # noqa: F811
 async def test_task_183_clear_portfolio_holds_the_list_for_undo_then_is_final(app):   # COMMON-RULES 10
     a = await signed_in(app, "clr-a@example.com", plan="silver")
     b = await signed_in(app, "clr-b@example.com", plan="silver")
-    assert (await a.post(URL, json={"code": BASE + 1, "folio": "111", "units": "10.5", "invested": "1500", "boughtOn": "2024-01-15"})).status_code == 201
-    assert (await a.post(URL, json={"code": BASE + 1, "folio": "111", "units": "2", "invested": "300", "boughtOn": "2025-02-01"})).status_code == 201
-    assert (await a.post(URL, json={"code": BASE + 5, "follow": True})).status_code == 201
+    assert (await a.post(URL, json={"pf": "main", "code": BASE + 1, "folio": "111", "units": "10.5", "invested": "1500", "boughtOn": "2024-01-15"})).status_code == 201
+    assert (await a.post(URL, json={"pf": "main", "code": BASE + 1, "folio": "111", "units": "2", "invested": "300", "boughtOn": "2025-02-01"})).status_code == 201
+    assert (await a.post(URL, json={"pf": "main", "code": BASE + 5, "follow": True})).status_code == 201
     await add(b, BASE + 1)
     before = sorted(((h["code"], h["folio"], h["isin"], h["units"], h["invested"], len(h["lots"])) for h in (await a.get(URL)).json()["holdings"]), key=str)
     r = await a.post(f"{URL}/clear")
@@ -263,13 +264,13 @@ async def test_origin_and_csrf_are_required_for_writes(app):
 
 
 @pytest.mark.parametrize("bad", [
-    {"units": "0"}, {"units": "-5"}, {"units": ""}, {"units": "abc"}, {"units": None}, {"units": "1", "invested": "-1"}, {"units": "1", "invested": "x"},
-    {"units": "1", "invested": "10", "avgCost": "10"}, {"units": "1", "boughtOn": "2999-01-01"}, {"units": "1", "boughtOn": "garbage"}, {"units": "99999999999"},
-    {"units": "0.00001"}, {"units": "1", "invested": "99999999999999999"},
+    {"units": "0"}, {"pf": "main", "units": "-5"}, {"pf": "main", "units": ""}, {"pf": "main", "units": "abc"}, {"pf": "main", "units": None}, {"pf": "main", "units": "1", "invested": "-1"}, {"pf": "main", "units": "1", "invested": "x"},
+    {"units": "1", "invested": "10", "avgCost": "10"}, {"pf": "main", "units": "1", "boughtOn": "2999-01-01"}, {"pf": "main", "units": "1", "boughtOn": "garbage"}, {"pf": "main", "units": "99999999999"},
+    {"units": "0.00001"}, {"pf": "main", "units": "1", "invested": "99999999999999999"},
 ])
 async def test_bad_numbers_are_refused_with_a_reason(app, bad):
     c = await signed_in(app, "s@example.com", plan="silver")
-    r = await c.post(URL, json={"code": BASE + 1, **bad})
+    r = await c.post(URL, json={"pf": "main", "code": BASE + 1, **bad})
     assert r.status_code == 422 and r.json()["detail"]["status"] == "invalid_holding" and r.json()["detail"]["detail"]
     assert (await c.get(URL)).json()["count"] == 0
 
@@ -306,13 +307,13 @@ async def test_update_replaces_the_purchases_and_guards_the_folio(app):
     c = await signed_in(app, "s@example.com", plan="silver")
     a = (await add(c, BASE + 1, "10", folio="A1")).json()["id"]
     b = (await add(c, BASE + 1, "10", folio="B1")).json()["id"]
-    r = await c.put(f"{URL}/{a}", json={"folio": "b1", "lots": [{"units": "1"}]})
+    r = await c.put(f"{URL}/{a}", json={"folio": "b1", "lots": [{"pf": "main", "units": "1"}]})
     assert r.status_code == 409
-    r = await c.put(f"{URL}/{a}", json={"lots": [{"units": "4", "invested": "400", "boughtOn": "2020-05-05"}, {"units": "6", "avgCost": "100"}]})
+    r = await c.put(f"{URL}/{a}", json={"lots": [{"pf": "main", "units": "4", "invested": "400", "boughtOn": "2020-05-05"}, {"pf": "main", "units": "6", "avgCost": "100"}]})
     assert r.status_code == 200
     h = next(h for h in (await c.get(URL)).json()["holdings"] if h["id"] == a)
     assert h["units"] == 10.0 and h["invested"] == 1000.0 and [l["boughtOn"] for l in h["lots"]] == ["2020-05-05", None]
-    assert (await c.put(f"{URL}/{a}", json={"lots": [{"units": "-1"}]})).status_code == 422
+    assert (await c.put(f"{URL}/{a}", json={"lots": [{"pf": "main", "units": "-1"}]})).status_code == 422
     assert next(h for h in (await c.get(URL)).json()["holdings"] if h["id"] == a)["units"] == 10.0          # a refused update changes nothing
     # task #235: every buy and sale removed leaves the fund followed, with no units (the page's "remove the last buy"); it is not refused
     assert (await c.put(f"{URL}/{a}", json={"lots": []})).status_code == 200
@@ -416,7 +417,7 @@ async def test_cams_style_statement_rows(app):
 
 async def test_preview_limits(app):
     c = await signed_in(app, "s@example.com", plan="silver")
-    assert (await preview(c, [{"units": "1"}] * 2001)).status_code == 422
+    assert (await preview(c, [{"pf": "main", "units": "1"}] * 2001)).status_code == 422
     assert (await preview(c, [{"name": "x" * 301, "units": "1"}])).status_code == 422
     assert (await preview(c, [])).json()["total"] == 0
     big = await preview(c, [{"row": i, "name": "Alpha Bluechip Fund - Direct Plan - Growth", "units": "1", "folio": str(i)} for i in range(2000)])
@@ -433,8 +434,10 @@ async def test_commit_stores_only_what_was_confirmed(app):
              {"code": BASE + 1, "folio": "111", "units": 20, "invested": 2500.0, "boughtOn": "2022-03-15"},
              {"code": BASE + 1, "folio": "111", "units": 20, "invested": 2500.0, "boughtOn": "2022-03-15"},          # the same line twice: once
              {"code": BASE + 5, "folio": "", "units": 10, "invested": None, "boughtOn": None}]
-    r = await c.post(f"{URL}/import-commit", json={"items": items})
-    assert r.status_code == 201 and r.json() == {"status": "saved", "added": 2, "replaced": 0, "skipped": 0, "duplicates": 1}
+    r = await c.post(f"{URL}/import-commit", json={"pf": "main", "items": items})
+    # task #493 (A3): the answer says what changed, every time: funds by name, and lines added and removed
+    assert r.status_code == 201 and r.json() == {"status": "saved", "pf": "main", "added": 2, "replaced": 0, "skipped": 0, "moved": 0, "duplicates": 1,
+                                                 "linesAdded": 3, "linesRemoved": 0, "funds": {"added": ["Alpha Bluechip Fund - Direct Plan - Growth", "Delta Small Cap Fund - Direct Plan - Growth"], "replaced": [], "skipped": [], "moved": []}}
     b = (await c.get(URL)).json()
     assert b["count"] == 2
     h = next(h for h in b["holdings"] if h["code"] == BASE + 1)
@@ -445,12 +448,12 @@ async def test_commit_stores_only_what_was_confirmed(app):
 
 async def test_commit_refuses_rows_without_a_real_scheme_or_with_bad_numbers(app):
     c = await signed_in(app, "s@example.com", plan="silver")
-    r = await c.post(f"{URL}/import-commit", json={"items": [{"code": BASE + 1, "units": 1}, {"code": 4242424, "units": 1}]})
+    r = await c.post(f"{URL}/import-commit", json={"pf": "main", "items": [{"code": BASE + 1, "units": 1}, {"code": 4242424, "units": 1}]})
     assert r.status_code == 422 and r.json()["detail"]["status"] == "unknown_scheme"
-    assert (await c.post(f"{URL}/import-commit", json={"items": [{"units": 1}]})).status_code == 422                       # no scheme chosen: never imported
-    r = await c.post(f"{URL}/import-commit", json={"items": [{"code": BASE + 1, "units": 1}, {"code": BASE + 1, "folio": "2", "units": -3}]})
+    assert (await c.post(f"{URL}/import-commit", json={"pf": "main", "items": [{"pf": "main", "units": 1}]})).status_code == 422                       # no scheme chosen: never imported
+    r = await c.post(f"{URL}/import-commit", json={"pf": "main", "items": [{"code": BASE + 1, "units": 1}, {"code": BASE + 1, "folio": "2", "units": -3}]})
     assert r.status_code == 422 and "Line 2" in r.json()["detail"]["detail"]
-    assert (await c.post(f"{URL}/import-commit", json={"items": []})).status_code == 422
+    assert (await c.post(f"{URL}/import-commit", json={"pf": "main", "items": []})).status_code == 422
     assert (await c.get(URL)).json()["count"] == 0                                                                           # all or nothing
 
 
@@ -458,11 +461,12 @@ async def test_commit_skips_or_replaces_funds_already_held(app):
     c = await signed_in(app, "s@example.com", plan="silver")
     await add(c, BASE + 1, "10", invested="100", folio="111")
     item = {"code": BASE + 1, "folio": "111", "units": 99, "invested": 9900.0}
-    r = await c.post(f"{URL}/import-commit", json={"items": [item, {"code": BASE + 2, "units": 1}]})
-    assert r.json() == {"status": "saved", "added": 1, "replaced": 0, "skipped": 1, "duplicates": 0}
+    r = await c.post(f"{URL}/import-commit", json={"pf": "main", "items": [item, {"code": BASE + 2, "units": 1}]})
+    assert r.json() == {"status": "saved", "pf": "main", "added": 1, "replaced": 0, "skipped": 1, "moved": 0, "duplicates": 0, "linesAdded": 1, "linesRemoved": 0,
+                        "funds": {"added": ["Alpha Bluechip Fund - Regular Plan - Growth"], "replaced": [], "skipped": ["Alpha Bluechip Fund - Direct Plan - Growth"], "moved": []}}
     assert next(h for h in (await c.get(URL)).json()["holdings"] if h["code"] == BASE + 1)["units"] == 10.0              # untouched: a re-import never double counts
-    r = await c.post(f"{URL}/import-commit", json={"items": [item], "existing": "replace"})
-    assert r.json()["replaced"] == 1
+    r = await c.post(f"{URL}/import-commit", json={"pf": "main", "items": [item], "existing": "replace"})
+    assert r.json()["replaced"] == 1 and r.json()["linesRemoved"] == 1 and r.json()["funds"]["replaced"] == ["Alpha Bluechip Fund - Direct Plan - Growth"]
     assert next(h for h in (await c.get(URL)).json()["holdings"] if h["code"] == BASE + 1)["units"] == 99.0
 
 
@@ -470,7 +474,7 @@ async def test_commit_respects_the_plan_limit_all_or_nothing(app, monkeypatch):
     monkeypatch.setitem(mfp.LIMITS["silver"], "mf_holdings", 2)
     c = await signed_in(app, "s@example.com", plan="silver")
     await add(c, BASE + 1)
-    r = await c.post(f"{URL}/import-commit", json={"items": [{"code": BASE + 2, "units": 1}, {"code": BASE + 3, "units": 1}]})
+    r = await c.post(f"{URL}/import-commit", json={"pf": "main", "items": [{"code": BASE + 2, "units": 1}, {"code": BASE + 3, "units": 1}]})
     assert r.status_code == 403 and r.json()["detail"]["status"] == "plan_limit" and "adds 2" in r.json()["detail"]["detail"]
     assert (await c.get(URL)).json()["count"] == 1
 
@@ -485,25 +489,25 @@ async def test_import_rate_limit(app):
 
 async def test_a_fund_can_be_added_with_no_units_and_is_followed_with_its_score_and_returns(app):
     gold = await signed_in(app, "follow@example.com", plan="gold")
-    r = await gold.post(URL, json={"code": BASE + 1, "follow": True})
+    r = await gold.post(URL, json={"pf": "main", "code": BASE + 1, "follow": True})
     assert r.status_code == 201 and r.json()["merged"] is False
-    assert (await gold.post(URL, json={"code": BASE + 1, "follow": True})).json()["merged"] is True               # the same fund again: nothing is added
-    assert (await gold.post(URL, json={"code": BASE + 5, "follow": True})).status_code == 201
+    assert (await gold.post(URL, json={"pf": "main", "code": BASE + 1, "follow": True})).json()["merged"] is True               # the same fund again: nothing is added
+    assert (await gold.post(URL, json={"pf": "main", "code": BASE + 5, "follow": True})).status_code == 201
     body = (await gold.get(URL)).json()
     assert body["count"] == 2 and body["summary"]["valued"] == 0 and body["summary"]["notes"] == []
     h = next(x for x in body["holdings"] if x["code"] == BASE + 1)
     assert h["followed"] is True and h["current"] is None and h["units"] is None and "No units were added" in h["currentWhy"]
     assert h["score"]["final"] == 83.0 and h["score"]["parts"]["quality"] == 77.0 and h["returns"]["r1y"] == 12.5 and h["categoryLabel"]
     assert body["summary"]["score"]["value"] == 67.5            # (83.0 + 52.0) / 2: every followed fund counts the same
-    assert (await gold.post(URL, json={"code": BASE + 2, "units": "10"})).status_code == 201     # a fund with units still works as before
+    assert (await gold.post(URL, json={"pf": "main", "code": BASE + 2, "units": "10"})).status_code == 201     # a fund with units still works as before
     mixed = (await gold.get(URL)).json()
     assert mixed["summary"]["valued"] == 1 and next(x for x in mixed["holdings"] if x["code"] == BASE + 2)["current"] == 1400.0
 
 
 async def test_task_183_each_holding_is_stored_and_read_by_its_isin(app):   # COMMON-RULES 9: added, imported or followed, a holding keeps the scheme's ISIN
     c = await signed_in(app, "isin183@example.com", plan="silver")
-    assert (await c.post(URL, json={"code": BASE + 1, "follow": True})).status_code == 201
-    assert (await c.post(f"{URL}/import-commit", json={"items": [{"code": BASE + 5, "folio": "", "units": 10, "invested": None, "boughtOn": None}]})).status_code == 201
+    assert (await c.post(URL, json={"pf": "main", "code": BASE + 1, "follow": True})).status_code == 201
+    assert (await c.post(f"{URL}/import-commit", json={"pf": "main", "items": [{"code": BASE + 5, "folio": "", "units": 10, "invested": None, "boughtOn": None}]})).status_code == 201
     async with app.state.store.pool.acquire() as conn:
         stored = {r["code"]: r["isin"] for r in await conn.fetch("SELECT code, isin FROM mf_holdings WHERE code = ANY($1::int[])", [BASE + 1, BASE + 5])}
     assert stored == {BASE + 1: "INF000A01011", BASE + 5: "INF000D01013"}
@@ -513,8 +517,8 @@ async def test_task_183_each_holding_is_stored_and_read_by_its_isin(app):   # CO
 
 async def test_a_missing_units_figure_is_still_refused_unless_following_was_asked_for(app):
     c = await signed_in(app, "nofollow@example.com", plan="silver")
-    assert (await c.post(URL, json={"code": BASE + 1})).status_code == 422
-    assert (await c.post(URL, json={"code": BASE + 1, "follow": True, "units": "5"})).status_code == 201     # with units it is an ordinary purchase
+    assert (await c.post(URL, json={"pf": "main", "code": BASE + 1})).status_code == 422
+    assert (await c.post(URL, json={"pf": "main", "code": BASE + 1, "follow": True, "units": "5"})).status_code == 201     # with units it is an ordinary purchase
     assert (await c.get(URL)).json()["holdings"][0].get("followed") is not True
 
 
@@ -550,6 +554,50 @@ async def test_diversification_trend_is_gold_and_has_no_cutoffs(app):
     g = (await gold.get(URL + "/diversification")).json()
     assert "trendLocked" not in g and set(g["trend"]) == {"all", "perFund", "sharedWeakSpots"}
     assert "gap" not in g["trend"]["all"] and g["trend"]["all"]["rated"] == 0
+
+
+async def test_task_493_a_followed_fund_is_left_out_and_plans_of_one_scheme_are_one_row(app):
+    """C3: a fund with no units is not weighted (it read "basis":"equal" with every fund weighted the same); the answer names it. C4: the Direct and
+    Regular plans of Alpha Bluechip (one family) are one row "Alpha Bluechip (2 holdings)", counted once."""
+    silver = await signed_in(app, "c493@example.com", plan="silver")
+    assert (await add(silver, BASE + 1, "100")).status_code == 201             # Alpha Bluechip Direct Growth, NAV 150 -> 15,000
+    assert (await add(silver, BASE + 2, "50")).status_code == 201              # Alpha Bluechip Regular Growth, NAV 140 -> 7,000
+    assert (await add(silver, BASE + 5, "50")).status_code == 201              # Delta Small Cap, NAV 60 -> 3,000
+    assert (await silver.post(URL, json={"code": BASE + 3, "follow": True})).status_code == 201   # Beta Flexi Cap: followed, no units
+    body = (await silver.get(URL + "/diversification")).json()
+    assert body["basis"] == "value" and body["basisWhy"] is None
+    assert body["leftOut"] == {"count": 1, "names": ["Beta Flexi Cap"], "codes": [BASE + 3]}
+    assert body["count"] == 2 and body["holdings"] == 3 and body["coverage"]["funds"] == 2
+    by = {f["code"]: f for f in body["funds"]}
+    assert set(by) == {BASE + 1, BASE + 5}
+    alpha = by[BASE + 1]
+    assert alpha["label"] == "Alpha Bluechip (2 holdings)" and sorted(alpha["codes"]) == [BASE + 1, BASE + 2] and alpha["holdingCount"] == 2
+    assert sorted(alpha["plans"]) == ["Direct · Growth", "Regular · Growth"]
+    assert alpha["weight"] == round(22000 / 25000 * 100, 1) and by[BASE + 5]["weight"] == round(3000 / 25000 * 100, 1)
+    # the list itself still shows every holding as its own row (C2), and the score says how many funds it leaves out
+    lst = (await silver.get(URL)).json()
+    assert lst["count"] == 4 and lst["summary"]["score"]["leftOut"] == 1
+    # no fund with units: equal weights over every fund, and the answer says so
+    other = await signed_in(app, "c493b@example.com", plan="silver")
+    for c in (BASE + 1, BASE + 5):
+        assert (await other.post(URL, json={"code": c, "follow": True})).status_code == 201
+    eq = (await other.get(URL + "/diversification")).json()
+    assert eq["basis"] == "equal" and eq["basisWhy"] == "No fund has units yet, so each fund counts the same." and eq["leftOut"]["count"] == 0 and eq["count"] == 2
+
+
+async def test_task_493_risk_leaves_out_a_followed_fund_and_names_plans_apart(app):
+    await _risk_data(app)
+    silver = await signed_in(app, "r493@example.com", plan="silver")
+    assert (await add(silver, BASE + 1, "100")).status_code == 201
+    assert (await add(silver, BASE + 2, "50")).status_code == 201
+    assert (await add(silver, BASE + 5, "50")).status_code == 201
+    assert (await silver.post(URL, json={"code": BASE + 3, "follow": True})).status_code == 201
+    body = (await silver.get(URL + "/risk")).json()
+    assert body["basis"] == "value" and body["leftOut"] == {"count": 1, "names": ["Beta Flexi Cap"], "codes": [BASE + 3]}
+    by = {f["code"]: f for f in body["funds"]}
+    assert set(by) == {BASE + 1, BASE + 2, BASE + 5} and body["count"] == 3
+    assert by[BASE + 1]["short"] == "Alpha Bluechip · Direct · Growth" and by[BASE + 2]["short"] == "Alpha Bluechip · Regular · Growth"
+    assert by[BASE + 5]["short"] == "Delta Small Cap"
 
 
 # ------------------------------------------------------------------------------------------------------------------ risk figures

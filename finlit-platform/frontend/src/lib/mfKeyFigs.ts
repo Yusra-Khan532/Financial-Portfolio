@@ -183,7 +183,7 @@ export type MfInsideCo = { symbol: string; name: string; w: number; funds: strin
  *  that hold it ("7.2% of your funds · ICICI Prudential FMCG"). The server's "mf" alert list uses the same 0.3% rule. Exported for tests. */
 export function mfInsideCompanies(sp: MfSpread | undefined, min = 0.3): MfInsideCo[] {
   if (!sp?.lookThrough) return [];
-  const nm = new Map((sp.funds ?? []).map((f) => [f.code, (fundName(f.name) || f.name).replace(/ Fund$/, "")]));
+  const nm = new Map((sp.funds ?? []).map((f) => [f.code, f.label || (fundName(f.name) || f.name).replace(/ Fund$/, "")]));   // task #493 (C4): one row per scheme, "HDFC Flexi Cap (3 holdings)"
   const held = new Map((sp.topStocks ?? []).filter((t) => t.symbol).map((t) => [t.symbol as string, t.funds]));
   // a company outside the top list: with one fund, or one fund that holds shares, it is that fund's
   const eq = (sp.funds ?? []).filter((f) => (f.assetSplit?.equity ?? 0) > 0), one = sp.count === 1 && sp.funds?.length ? [sp.funds[0].code] : eq.length === 1 ? [eq[0].code] : [];

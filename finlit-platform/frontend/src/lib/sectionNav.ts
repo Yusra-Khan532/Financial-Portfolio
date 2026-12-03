@@ -6,12 +6,17 @@ export type NavItem = [id: string, label: string, icon: string, hint: string];
  *  filings and the Discussions stay last. Chart lab (old 08) is merged into the sections it repeated and Gold insights (old 15) is gone. This list is the
  *  one order: the page draws its sections in it, and each section's number comes from it (a test holds the page to it). */
 export const NAV: NavItem[] = [
+  // Task #502, Part D R3 (developer file 44, 2 Dec 2026): "Summary → Price → Strengths and weaknesses → Quarter → Peers → Financials (collapsed) →
+  // Dividends → Shareholding → Industry → News and Community → FAQ". The sections R3 does not name sit next to their closest named stage: FinLit Prism
+  // (Scores) under the summary whose rating line it explains; Trends, Segments, Ratios, DuPont and Earnings & cash in the Financials stage; the Company
+  // description with Industry and Macro (the company, its industry, its sector and the economy). The FAQ ("Questions about this page") stays last, under
+  // every section, as the layout draws it on every page.
+  ["summary", "Summary", "notes", "Price, rating, strengths and flags, valuation against peers and the latest quarter, in five lines"],
   ["prism", "Scores", "gauge", "The FinLit Prism score: financial health and the technical view, side by side"],
-  // the company
-  ["business", "Company", "building", "What the company does and how it earns"],
-  ["notes", "Strengths & weaknesses", "notes", "Every red flag, watch item and strength in one list, each linking to its section"],
   ["price", "Price", "line", "Price chart, returns, technical levels and price statistics"],
+  ["notes", "Strengths & weaknesses", "notes", "Every red flag, watch item and strength in one list, each linking to its section"],
   ["quarter", "Quarter", "notes", "The latest quarter against a year ago"],
+  ["peers", "Peers", "layers", "How the company compares with its peers"],
   ["financials", "Financials", "bars", "Profit and loss, balance sheet and cash flow, quarterly and yearly, in tables and charts"],
   ["trends", "Trends", "line", "How sales, profit and cash have moved"],
   ["segments", "Segments", "pie", "Where the revenue comes from"],
@@ -20,12 +25,12 @@ export const NAV: NavItem[] = [
   ["earnings", "Earnings & cash", "coins", "Is the profit real, and is it turning into cash?"],
   ["dividends", "Dividends", "coins", "Dividend history, bonus issues and splits, and what it would pay you"],
   ["ownership", "Shareholding", "pie", "Promoters, institutions and the public"],
-  // its industry, its sector and the economy
-  ["peers", "Peers", "layers", "How the company compares with its peers"],
-  ["sector", "Industry", "activity", "Its industry against the others, and where the company ranks inside it"],   // developer file 47: the peers are 13's; no Risk tab
+  // the company, its industry, its sector and the economy
+  ["business", "Company", "building", "What the company does and how it earns"],
+  ["sector", "Industry", "activity", "Its industry against the others, and where the company ranks inside it"],
   ["macro", "Macro", "globe", "Is the economy helping its sector? The reading, its drivers and indicators"],
   // what it has filed, and what members say
-  ["news", "News & filings", "notes", "Filings, news and their sentiment, on the Company timeline page"],   // task #470: the section is a button to /timeline
+  ["news", "News & filings", "notes", "Filings, news and their sentiment, on the News sentiments page"],   // task #470: the section is a button to /timeline
   ["community", "Discussions", "users", "What members are discussing about this company: read, reply or start one"],
 ];
 
@@ -33,6 +38,7 @@ export const NAV: NavItem[] = [
  *  a reader finds the DuPont analysis or the shareholding pattern by its name. 04 to 07 kept file 48's headings; 10 and 15 were for us to name. The
  *  section bar, the All sections panel and a phone's closed rows use the short names in NAV above, which match these. */
 export const HEADING: Record<string, string> = {
+  summary: "At a glance",   // task #502 R1
   business: "Company description",
   notes: "Strengths and weaknesses",
   price: "Price, technicals and returns",
@@ -54,11 +60,11 @@ export const HEADING: Record<string, string> = {
 
 /** The first section of each reading group: the bar draws a thin separator before it (price · results · ratios · shareholders · industry, sector and
  *  economy · filings and discussions). */
-export const GROUP_START = new Set(["price", "quarter", "ratios", "dividends", "peers", "news"]);
+export const GROUP_START = new Set(["prism", "price", "quarter", "peers", "financials", "dividends", "business", "news"]);   // task #502 R3: the reading stages
 
-/** Each chip, each "All sections" line and each section heading shows its number ("01 Company" … "17 Discussions"); Scores has none. The numbers follow
+/** Each chip, each "All sections" line and each section heading shows its number ("01 Summary" … "19 Discussions"); Scores too (task #502 R2). The numbers follow
  *  NAV, so moving a section renumbers every place at once. */
-const NUMBERS: Record<string, string> = Object.fromEntries(NAV.filter(([id]) => id !== "prism").map(([id], i) => [id, String(i + 1).padStart(2, "0")]));
+const NUMBERS: Record<string, string> = Object.fromEntries(NAV.map(([id], i) => [id, String(i + 1).padStart(2, "0")]));   // task #502 R2: Scores is numbered like the rest
 export const sectionNo = (id: string): string | null => NUMBERS[id] ?? null;
 /** The sections to list (Where it stands took over the old Leadership section, final pages pack board 17). Task #283: the Scores line names FinLit Prism,
  *  FinLit's only company score, for every plan. */

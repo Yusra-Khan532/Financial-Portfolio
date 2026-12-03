@@ -32,7 +32,7 @@ function NoScoreI({ head, reason }: { head: string; reason: string }) {
 export const isEtfCategory = (category?: string | null) => /\bETFs?\b/i.test(category ?? "");
 
 export function ScoreCell({ item, locked, why, loading = false, etf = false, bare = false, quietInherited = false }: { item?: ScoreItem; locked: boolean; why: string; loading?: boolean; etf?: boolean;
-  /** task #451 (the Mutual Fund Screener): no "Growth option's score" line under an IDCW row's score; the score is in italics with a dotted underline instead,
+  /** task #451 (the Mutual Fund Screener): no "Growth option's score" line under an IDCW row's score; the score is in italics instead (task #476: no dotted underline),
    *  and the words stay in the hover text and for screen readers (the screener's note under the table says what the italics mean). */ quietInherited?: boolean;
   /** task #430 (the Mutual funds list): the figure only, no words under it ("Average", "Growth option's score", "provisional", "not rated"); the words stay
    *  in the cell's hover text and are read out to screen readers. The four part letters stay (the team asked for them, tasks #358 and #378). */ bare?: boolean }) {

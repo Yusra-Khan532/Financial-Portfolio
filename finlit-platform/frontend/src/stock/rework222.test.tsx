@@ -24,7 +24,7 @@ describe("18 News and filings (S1)", () => {
   it("task #470: the report keeps the head and #announcements, with what is held and a button to the Company timeline of the same company", () => {
     const { container: c } = render(<MemoryRouter><NewsSection e={EV} name="TD Power Systems Ltd" symbol="TDPOWERSYS" /></MemoryRouter>);
     expect(c.querySelector("#news h2")!.textContent).toBe("Exchange filings and news");   // developer file 48: the heading says what it shows
-    expect(c.querySelector("#news .sh-desc")!.textContent).toBe("Now on the Company timeline page, under Analyse a company.");
+    expect(c.querySelector("#news .sh-desc")!.textContent).toBe("Now on the News sentiments page, under Analyse a company.");
     expect(c.querySelector("#announcements")).not.toBeNull();                 // old links still land on the card
     expect(c.querySelector("#announcements h3")!.textContent).toBe("TD Power Systems: filings, news & sentiment");
     expect(c.querySelector("#announcements")!.textContent).toContain("25 filings with NSE in the feed (1 routine), the newest on 16 Nov 2026.");
