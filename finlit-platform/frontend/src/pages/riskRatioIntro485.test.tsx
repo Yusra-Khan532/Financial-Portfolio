@@ -29,7 +29,7 @@ describe("task #485: what it is and how to use it, at the start", () => {
     expect(within(box).getByRole("heading", { name: "How to use it" })).toBeTruthy();
     const [what, how] = within(box).getAllByRole("list");
     expect(within(what).getAllByRole("listitem").map((li) => li.querySelector("b")!.textContent)).toEqual(["What it measures", "Every swing counts", "Reading the number", "A yearly figure", "Compare like with like"]);
-    expect(within(how).getAllByRole("listitem").map((li) => li.querySelector("b")!.textContent)).toEqual(["Enter the returns", "Choose how often", "Set the risk-free rate", "Pick the standard deviation", "Read the result"]);
+    expect(within(how).getAllByRole("listitem").map((li) => li.querySelector("b")!.textContent)).toEqual(["Enter the returns", "Pick the frequency", "Set the risk-free rate", "Advanced options, if needed", "Calculate and read the result"]);
     expect(box.textContent).toContain("above the risk-free rate for each unit of volatility");
   });
   it("the Sortino page has the same box in its own words (MAR, downside, the divisor)", () => {
@@ -39,7 +39,8 @@ describe("task #485: what it is and how to use it, at the start", () => {
     expect(box.textContent).toContain("minimum acceptable return (MAR)");
     expect(box.textContent).toContain("Only returns below the MAR count as risk");
     expect(box.textContent).toContain("Set the MAR");
-    expect(box.textContent).toContain("Pick the divisor");
+    expect(box.textContent).toContain("only the periods below the MAR");
+    expect(box.textContent).toContain("Calculate Sortino ratio");
   });
   it("is open the first time; Hide closes it and the page remembers, Show opens it again", () => {
     page("sharpe");

@@ -9,7 +9,7 @@ the ratio is or how to use the page.
 |---|---|---|
 | 1 | "add a box at start" (before the calculator) | `riskRatioIntro485.test.tsx` (the box comes before the Calculator region); shots `after-sharpe-*` |
 | 2 | "what is it" | "What is the Sharpe ratio?": five numbered points (what it measures, every swing counts, reading the number, a yearly figure, compare like with like) |
-| 3 | "how to use it" | "How to use it": five steps that follow the page's controls (returns or prices, how often, risk-free rate, standard deviation, read the result) |
+| 3 | "how to use it" | "How to use it": five steps that follow the page's controls as task #486 left them (Enter returns or prices / NAVs, Frequency, the annual rate, Advanced options, Calculate) |
 | 4 | Same page, second tab: the Sortino ratio calculator (same component and tabs, shown in the screenshot) | Its own words: MAR, only shortfalls count, set the MAR, pick the divisor. Test 2; shots `after-sortino-*` |
 | 5 | Describe, never advise | Test 4 (no buy, sell, hold, target, best, avoid, should) |
 | 6 | Desktop and phone, light and dark; nothing scrolls sideways; no console errors | 16 shots in `shots/` (`before-*` from the live site, `after-*` from this branch); sideways overflow 0 in all 8 after views |

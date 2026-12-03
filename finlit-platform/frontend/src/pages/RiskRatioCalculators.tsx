@@ -8,6 +8,8 @@ import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { PageTabs } from "../components/PageTabs";
 import { Button, Card, Tab, Tabs } from "../components/ui";
+import { Info } from "../components/Info";
+import { Icon } from "../lib/icons";
 import { useOpenPref } from "../components/DcfIntro";
 import { useAuthMaybe } from "../lib/auth";
 import { useDocTitle } from "../lib/title";
@@ -26,6 +28,8 @@ const URL_MAX_VALUES = 400;   // a link stays short enough to share; a longer se
 
 // ------------------------------------------------------------------------------------------------------------- state <-> address
 const exampleText = () => NOTE_EXAMPLE.returnsPct.join(", ");
+const RETURNS_HELP = "One return per period, oldest first, in per cent: 1.5 means 1.5%. Separate them with commas, spaces or new lines, or paste a column from a spreadsheet; a date column beside them is skipped.";
+const PRICES_HELP = "Prices or NAVs, oldest first: one per line, or paste two columns (date and price) from a spreadsheet. They are turned into simple returns: each price ÷ the one before − 1.";
 export const defaults = (): State => ({ input: "r", text: exampleText(), m: NOTE_EXAMPLE.m, rate: String(NOTE_EXAMPLE.ratePct), ddof: 1, denom: "all" });
 export function fromQuery(q: URLSearchParams): State {
   const d = defaults();
@@ -84,7 +88,7 @@ export function work(s: State, kind: Kind): Worked {
     if (bad >= 0) return { ...none, problem: `Return ${bad + 1} is ${num(p.values[bad], 2)}%. A return cannot be −100% or lower: a holding cannot lose more than all of its value.` };
     if (p.values.some((v) => Math.abs(v) > 1000)) {
       const at = p.values.findIndex((v) => Math.abs(v) > 1000);
-      return { ...none, problem: `Return ${at + 1} reads ${p.values[at]}%. Returns are read in per cent (1.5 means 1.5%); if these are prices or NAVs, choose "Prices or NAVs" above.` };
+      return { ...none, problem: `Return ${at + 1} reads ${p.values[at]}%. Returns are read in per cent (1.5 means 1.5%); if these are prices or NAVs, choose "Enter prices / NAVs" above.` };
     }
     returns = p.values.map((v) => v / 100);
   }
@@ -110,23 +114,25 @@ export function conventions(kind: Kind, r: RatioOk, s: State, rateAnnual: number
 }
 
 // ------------------------------------------------------------------------------------------------------------- inputs
+/** Task #486 (the team's picture): "Risk-free rate (annual)" with a % mark and its own field; the explanation is behind the (i), and the quick 0% / 6%
+ *  values sit under Advanced options. A wrong value still says why, under the field. */
+const RATE_HELP: Record<Kind, string> = {
+  sharpe: "A short-term government bill yield for the same period, such as India's 91-day Treasury bill. FinLit's fund pages use 6% a year. It is turned into a rate for each period before it is taken off.",
+  sortino: "The return each period has to beat to count as a gain: 0, the risk-free rate, or a return you require. Only periods below it count as risk.",
+};
 function RateField({ kind, value, onChange }: { kind: Kind; value: string; onChange: (v: string) => void }) {
   const id = useId();
   const { problem } = readRate(value, kind);
+  const name = `${COPY[kind].rateName} (annual)`;
   return (
     <div className="rrc-f">
-      <label htmlFor={id}>{COPY[kind].rateName}, a year</label>
+      <span className="rrc-lh"><Icon name="percent" /><label htmlFor={id}>{name}</label><Info g={{ key: `rrc-rate-${kind}`, label: name, what: RATE_HELP[kind] }} /></span>
       <span className={"rrc-box" + (problem ? " bad" : "")}>
         <input id={id} inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={problem ? true : undefined} aria-describedby={id + "h"} />
         <i aria-hidden="true">%</i>
       </span>
-      <Tabs kind="toggle" label={`Quick ${COPY[kind].rateShort} values`} className="rrc-freq">
-        {[["0", "0%"], ["6", "6%"]].map(([v, l]) => <Tab kind="toggle" key={v} selected={value.trim() === v} onClick={() => onChange(v)}>{l}</Tab>)}
-      </Tabs>
+      <span className="sr-only" id={id + "h"}>{RATE_HELP[kind]}</span>
       {problem && <p className="rrc-err" role="alert">{problem}</p>}
-      <p className="rrc-hint" id={id + "h"}>{kind === "sharpe"
-        ? "A short-term government bill yield for the same period, such as India's 91-day Treasury bill. FinLit's fund pages use 6% a year. It is turned into a rate for each period before it is taken off."
-        : "The return each period has to beat to count as a gain: 0, the risk-free rate, or a return you require. Only periods below it count as risk."}</p>
     </div>
   );
 }
@@ -139,7 +145,7 @@ function ResultCard({ kind, s, w, query }: { kind: Kind; s: State; w: Worked; qu
   const f = freqOf(s.m);
   const b = r ? band(r.ratio) : null;
   return (
-    <section className="rrc-res" aria-label="Result" aria-live="polite">
+    <section className="rrc-res" id="rrc-result" aria-label="Result" aria-live="polite">
       <div className="rrc-kv main">
         <span className="rrc-res-n">{c.name}</span>
         <span className={"rrc-val" + (r ? (r.ratio < 0 ? " neg" : "") : " none")}>{r ? ratioText(r.ratio) : "—"}</span>
@@ -264,11 +270,11 @@ export const INTRO: Record<Kind, { what: [string, string][]; how: [string, strin
       ["Compare like with like", "Two ratios can be compared only when they use the same frequency, the same period and the same risk-free rate."],
     ],
     how: [
-      ["Enter the returns", "Type or paste one return per period, oldest first, in per cent (1.5 means 1.5%). Have prices or NAVs instead? Choose \"Prices or NAVs\" and paste them; they are turned into returns."],
-      ["Choose how often", "Monthly, weekly or daily: how often the returns are, so the ratio is turned into a yearly figure the right way."],
-      ["Set the risk-free rate", "A yearly per cent, such as a 91-day Treasury bill yield. 0% and 6% are one tap away; 6% is the rate FinLit's fund pages use."],
-      ["Pick the standard deviation", "Sample (n − 1) is the standard for past returns; Population (n) gives a slightly higher ratio."],
-      ["Read the result", "The ratio a year is on the right with the steps that give it. Each period's working is in the table below; Copy link and Download CSV keep it."],
+      ["Enter the returns", "Choose \"Enter returns (%)\" and type or paste one return per period, oldest first, in per cent (1.5 means 1.5%). Have prices or NAVs instead? Choose \"Enter prices / NAVs\" and paste them; they are turned into returns."],
+      ["Pick the frequency", "Frequency: monthly, weekly or daily, how often the returns are, so the ratio is turned into a yearly figure the right way."],
+      ["Set the risk-free rate", "Risk-free rate (annual): a yearly per cent, such as a 91-day Treasury bill yield; 6% is the rate FinLit's fund pages use. 0% and 6% are one tap away under Advanced options."],
+      ["Advanced options, if needed", "Standard deviation: Sample (n − 1) is the standard for past returns; Population (n) gives a slightly higher ratio. The worked example, Copy link and Download CSV are here too."],
+      ["Calculate and read the result", "Press \"Calculate Sharpe ratio\" (the ratio also works out as you type). The ratio a year is shown with the steps that give it; each period's working is in the table below."],
     ],
   },
   sortino: {
@@ -280,11 +286,11 @@ export const INTRO: Record<Kind, { what: [string, string][]; how: [string, strin
       ["Compare like with like", "Two ratios can be compared only when they use the same frequency, the same period and the same MAR; a Sortino ratio means little unless its MAR is stated."],
     ],
     how: [
-      ["Enter the returns", "Type or paste one return per period, oldest first, in per cent (1.5 means 1.5%). Have prices or NAVs instead? Choose \"Prices or NAVs\" and paste them; they are turned into returns."],
-      ["Choose how often", "Monthly, weekly or daily: how often the returns are, so the ratio is turned into a yearly figure the right way."],
-      ["Set the MAR", "The yearly return the series is measured against: 0, the risk-free rate, or a return you require. 0% and 6% are one tap away."],
-      ["Pick the divisor", "All periods is the standard; dividing by only the periods below the MAR gives a larger downside deviation and a lower ratio."],
-      ["Read the result", "The ratio a year is on the right with the steps that give it. Each period's working is in the table below; Copy link and Download CSV keep it."],
+      ["Enter the returns", "Choose \"Enter returns (%)\" and type or paste one return per period, oldest first, in per cent (1.5 means 1.5%). Have prices or NAVs instead? Choose \"Enter prices / NAVs\" and paste them; they are turned into returns."],
+      ["Pick the frequency", "Frequency: monthly, weekly or daily, how often the returns are, so the ratio is turned into a yearly figure the right way."],
+      ["Set the MAR", "Minimum acceptable return (annual): the yearly return the series is measured against, such as 0, the risk-free rate or a return you require. 0% and 6% are one tap away under Advanced options."],
+      ["Advanced options, if needed", "Downside deviation divides by all periods (the standard) or only the periods below the MAR, which gives a lower ratio. The worked example, Copy link and Download CSV are here too."],
+      ["Calculate and read the result", "Press \"Calculate Sortino ratio\" (the ratio also works out as you type). The ratio a year is shown with the steps that give it; each period's working is in the table below."],
     ],
   },
 };
@@ -348,7 +354,9 @@ function RatioPage({ kind }: { kind: Kind }) {
   const [tab, setTab] = useState<TabKey>("periods");
   const { toast } = useUI();
   const set = <K extends keyof State>(k: K, v: State[K]) => setS((x) => ({ ...x, [k]: v }));
-  const textId = useId();
+  const textId = useId(), freqId = useId();
+  const textRef = useRef<HTMLTextAreaElement>(null);
+  const [adv, setAdv] = useState(false);
   const first = useRef(true);
   const { q, cut } = useMemo(() => toQuery(s), [s]);
   const query = "?" + new URLSearchParams(q).toString();
@@ -369,6 +377,16 @@ function RatioPage({ kind }: { kind: Kind }) {
   const looksLikePrices = s.input === "r" && parsed.values.length >= 2 && parsed.values.every((v) => v > 20);
 
   const example = () => { setS((x) => ({ ...x, input: "r", text: exampleText(), m: NOTE_EXAMPLE.m, rate: String(NOTE_EXAMPLE.ratePct), ddof: 1, denom: "all" })); try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch { /* a test page has no scrolling */ } };
+  /** The ratio works out as you type; Calculate brings the result into view (on a phone it is below the inputs) and says it, or goes to the box when it cannot be worked out. */
+  const calculate = () => {
+    if (!w.result?.ok) { textRef.current?.focus(); toast(w.problem ?? "Enter at least two returns."); return; }
+    document.getElementById("rrc-result")?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+    toast(`${c.name}: ${ratioText(w.result.ratio)} a year.`);
+  };
+  const paste = async () => {
+    try { const t = await navigator.clipboard.readText(); if (t.trim()) set("text", t); else toast("The clipboard is empty."); }
+    catch { toast("Your browser did not allow reading the clipboard. Paste into the box with Ctrl + V (or a long press on a phone)."); textRef.current?.focus(); }
+  };
   const copyLink = async () => {
     try { await navigator.clipboard.writeText(location.origin + location.pathname + query); toast(cut ? `Link copied with the settings. The series is over ${URL_MAX_VALUES} values, so it is not in the link: paste it again after opening.` : "Link copied: it opens the calculator with these returns."); }
     catch { toast("Copy the address from the browser bar."); }
@@ -394,48 +412,63 @@ function RatioPage({ kind }: { kind: Kind }) {
         <Intro kind={kind} />
         <Card as="section" className="rrc-main" aria-label="Calculator">
           <div className="rrc-in">
+            {/* task #486 (the team's picture): a titled input card, the two ways in as one wide switch, compact fields with their (i), Advanced options folded, then Calculate and Clear */}
+            <h2 className="rrc-h">Calculate {c.name}</h2>
             <Tabs label="What you have" className="rrc-modes">
-              <Tab selected={s.input === "r"} onClick={() => set("input", "r")}>Returns (%)</Tab>
-              <Tab selected={s.input === "p"} onClick={() => set("input", "p")}>Prices or NAVs</Tab>
+              <Tab className="rrc-mode" selected={s.input === "r"} onClick={() => set("input", "r")}><Icon name="line" />Enter returns (%)</Tab>
+              <Tab className="rrc-mode" selected={s.input === "p"} onClick={() => set("input", "p")}><Icon name="stack" />Enter prices / NAVs</Tab>
             </Tabs>
-            <div className="rrc-f" role="tabpanel" aria-label={s.input === "r" ? "Returns (%)" : "Prices or NAVs"}>
-              <label htmlFor={textId}>{s.input === "r" ? "Returns, one per period, oldest first, in per cent" : "Prices or NAVs, oldest first"}</label>
-              <textarea id={textId} className="rrc-text" rows={6} spellCheck={false} value={s.text} onChange={(e) => set("text", e.target.value)} aria-describedby={textId + "h"}
-                placeholder={s.input === "r" ? "1, -2, 3, 1.5, -0.5, 2" : "100\n101\n99\n102\n104"} />
-              <p className="rrc-hint" id={textId + "h"}>{s.input === "r"
-                ? "1.5 means 1.5%. Separate them with commas, spaces or new lines, or paste a column from a spreadsheet; a date column beside them is skipped."
-                : "One per line, or paste two columns (date and price) from a spreadsheet. They are turned into simple returns: each price ÷ the one before − 1."}</p>
+            <div className="rrc-f" role="tabpanel" aria-label={s.input === "r" ? "Enter returns (%)" : "Enter prices / NAVs"}>
+              <span className="rrc-lh"><label htmlFor={textId}>{s.input === "r" ? <>Returns<span className="sr-only">, one per period, oldest first, in per cent</span></> : <>Prices / NAVs<span className="sr-only">, oldest first</span></>}</label>
+                <Info g={{ key: `rrc-in-${s.input}`, label: s.input === "r" ? "Returns" : "Prices / NAVs", what: s.input === "r" ? RETURNS_HELP : PRICES_HELP }} /></span>
+              <span className="rrc-tbox">
+                <textarea id={textId} ref={textRef} className="rrc-text" rows={1} spellCheck={false} value={s.text} onChange={(e) => set("text", e.target.value)} aria-describedby={textId + "h"}
+                  placeholder={s.input === "r" ? "e.g. 1, -2, 3, 1.5, -0.5, 2 ..." : "e.g. 100, 101, 99, 102, 104 ..."} />
+                <button type="button" className="rrc-paste" onClick={paste} aria-label={`Paste ${s.input === "r" ? "returns" : "prices"} from the clipboard`} title="Paste from the clipboard"><Icon name="clipboard" /></button>
+              </span>
+              <span className="sr-only" id={textId + "h"}>{s.input === "r" ? RETURNS_HELP : PRICES_HELP}</span>
               {readLine && <p className="rrc-ok" role="status">{readLine}</p>}
-              {looksLikePrices && <p className="rrc-err rrc-warn">Every value is above 20%, so these may be prices or NAVs. They are read as returns in per cent; for prices, choose "Prices or NAVs" above.</p>}
+              {looksLikePrices && <p className="rrc-err rrc-warn">Every value is above 20%, so these may be prices or NAVs. They are read as returns in per cent; for prices, choose "Enter prices / NAVs" above.</p>}
             </div>
             <div className="rrc-grid">
               <div className="rrc-f">
-                <span className="rrc-lbl">How often the returns are</span>
-                <Tabs kind="toggle" label="How often the returns are" className="rrc-freq">
-                  {FREQS.map((f) => <Tab kind="toggle" key={f.m} selected={s.m === f.m} onClick={() => set("m", f.m)}>{f.label}</Tab>)}
-                </Tabs>
-                <p className="rrc-hint">{s.m} periods a year. Only compare ratios worked out at the same frequency.</p>
+                <span className="rrc-lh"><Icon name="calendar" /><label htmlFor={freqId}>Frequency</label><Info g={{ key: "rrc-freq", label: "Frequency", what: `How often the returns are: ${FREQS.map((f) => `${f.label.toLowerCase()} (${f.m} a year)`).join(", ")}. Only compare ratios worked out at the same frequency.` }} /></span>
+                <span className="rrc-sel"><select id={freqId} value={s.m} onChange={(e) => set("m", Number(e.target.value) as Freq)}>{FREQS.map((f) => <option key={f.m} value={f.m}>{f.label}</option>)}</select></span>
               </div>
               <RateField kind={kind} value={s.rate} onChange={(v) => set("rate", v)} />
             </div>
-            <div className="rrc-f">
-              <span className="rrc-lbl">{kind === "sharpe" ? "Standard deviation" : "Downside deviation divides by"}</span>
-              <Tabs kind="toggle" label={kind === "sharpe" ? "Standard deviation" : "Downside deviation divides by"} className="rrc-freq">
-                {kind === "sharpe" ? <>
-                  <Tab kind="toggle" selected={s.ddof === 1} onClick={() => set("ddof", 1)}>Sample (n − 1)</Tab>
-                  <Tab kind="toggle" selected={s.ddof === 0} onClick={() => set("ddof", 0)}>Population (n)</Tab>
-                </> : <>
-                  <Tab kind="toggle" selected={s.denom === "all"} onClick={() => set("denom", "all")}>All periods</Tab>
-                  <Tab kind="toggle" selected={s.denom === "below"} onClick={() => set("denom", "below")}>Periods below the MAR</Tab>
-                </>}
-              </Tabs>
-              <p className="rrc-hint">{kind === "sharpe" ? "Sample (n − 1) is the standard for a set of past returns; population (n) gives a slightly higher ratio." : "All n periods is the standard; dividing by only the periods below the MAR gives a larger downside deviation and a lower ratio."}</p>
-            </div>
-            <div className="rrc-acts">
-              <Button size="sm" onClick={example}>Use the worked example</Button>
-              <Button size="sm" onClick={() => set("text", "")} disabled={!s.text}>Clear</Button>
-              <Button size="sm" onClick={copyLink}>Copy link</Button>
-              <Button size="sm" onClick={csv} disabled={!w.returns.length}>Download CSV</Button>
+            <details className="rrc-adv" open={adv} onToggle={(e) => setAdv((e.currentTarget as HTMLDetailsElement).open)}>
+              <summary><Icon name="gear" /><span>Advanced options</span><i className="rrc-chev" aria-hidden="true" /></summary>
+              <div className="rrc-adv-b">
+                <div className="rrc-f">
+                  <span className="rrc-lbl">{kind === "sharpe" ? "Standard deviation" : "Downside deviation divides by"}</span>
+                  <Tabs kind="toggle" label={kind === "sharpe" ? "Standard deviation" : "Downside deviation divides by"} className="rrc-freq">
+                    {kind === "sharpe" ? <>
+                      <Tab kind="toggle" selected={s.ddof === 1} onClick={() => set("ddof", 1)}>Sample (n − 1)</Tab>
+                      <Tab kind="toggle" selected={s.ddof === 0} onClick={() => set("ddof", 0)}>Population (n)</Tab>
+                    </> : <>
+                      <Tab kind="toggle" selected={s.denom === "all"} onClick={() => set("denom", "all")}>All periods</Tab>
+                      <Tab kind="toggle" selected={s.denom === "below"} onClick={() => set("denom", "below")}>Periods below the MAR</Tab>
+                    </>}
+                  </Tabs>
+                  <p className="rrc-hint">{kind === "sharpe" ? "Sample (n − 1) is the standard for a set of past returns; population (n) gives a slightly higher ratio." : "All n periods is the standard; dividing by only the periods below the MAR gives a larger downside deviation and a lower ratio."}</p>
+                </div>
+                <div className="rrc-f">
+                  <span className="rrc-lbl">Quick {c.rateShort} values</span>
+                  <Tabs kind="toggle" label={`Quick ${c.rateShort} values`} className="rrc-freq">
+                    {[["0", "0%"], ["6", "6%"]].map(([v, l]) => <Tab kind="toggle" key={v} selected={s.rate.trim() === v} onClick={() => set("rate", v)}>{l}</Tab>)}
+                  </Tabs>
+                </div>
+                <div className="rrc-acts">
+                  <Button size="sm" onClick={example}>Use the worked example</Button>
+                  <Button size="sm" onClick={copyLink}>Copy link</Button>
+                  <Button size="sm" onClick={csv} disabled={!w.returns.length}>Download CSV</Button>
+                </div>
+              </div>
+            </details>
+            <div className="rrc-go">
+              <Button variant="primary" className="rrc-calc" onClick={calculate}><Icon name="calculator" />Calculate {c.name}</Button>
+              <Button className="rrc-clear" onClick={() => { set("text", ""); textRef.current?.focus(); }} disabled={!s.text}><Icon name="refresh" />Clear</Button>
             </div>
           </div>
           <ResultCard kind={kind} s={s} w={w} query={query} />

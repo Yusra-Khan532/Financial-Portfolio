@@ -84,6 +84,47 @@
   .rrc-t th, .rrc-t td { padding: 8px 10px; }
 }
 
+/* Task #486 (the team's picture: "make the calculator input like this"): the inputs as a titled card, the two ways in as one wide switch with icons,
+   compact fields with an icon and an (i) on their label, Frequency as a select, Advanced options folded, then a wide Calculate and a Clear. Tokens only. */
+.rrc-page .rrc-in { gap: 18px; padding: 22px; border-radius: var(--r-card); background: var(--s2); border: 1px solid var(--border); }
+.rrc-page .rrc-h { margin: 0; font: var(--ui-fw-semibold) var(--ui-fs-h2)/1.25 var(--font-serif); }
+.rrc-page .rrc-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s1); }
+.rrc-page .rrc-modes .rrc-mode { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border-radius: var(--r-ctl); font: var(--ui-fw-semibold) var(--fs-14) var(--font-sans); }
+.rrc-page .rrc-modes .rrc-mode svg { width: 18px; height: 18px; flex: none; }
+/* the chosen way of entering is in the Calculate button's colour (mint on the dark site), as in the team's picture */
+.rrc-page .rrc-modes .rrc-mode[aria-selected="true"] { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+/* Frequency and the rate share one row for the labels, one for the boxes and one for a message, so the boxes line up even when the
+   Sortino label ("Minimum acceptable return (MAR) (annual)") takes two lines */
+.rrc-page .rrc-in .rrc-grid { row-gap: 8px; }
+.rrc-page .rrc-in .rrc-grid > .rrc-f { grid-row: span 3; grid-template-rows: subgrid; align-items: end; }
+.rrc-page .rrc-in .rrc-grid > .rrc-f > .rrc-err { align-self: start; }
+.rrc-lh { display: flex; align-items: center; gap: 8px; min-width: 0; font: var(--ui-fw-semibold) var(--fs-14) var(--font-sans); color: var(--text); }
+.rrc-lh > svg { width: 18px; height: 18px; flex: none; color: var(--muted); }
+.rrc-lh label { color: var(--text); }
+.rrc-tbox { position: relative; display: block; }
+.rrc-page .rrc-tbox .rrc-text { min-height: 52px; padding: 13px 52px 13px 14px; resize: vertical; field-sizing: content; max-height: 220px; }
+.rrc-paste { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-ctl); border: 0; background: none; color: var(--muted); cursor: pointer; }
+.rrc-paste:hover, .rrc-paste:focus-visible { color: var(--text); background: var(--s3); } .rrc-paste:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.rrc-paste svg { width: 18px; height: 18px; }
+.rrc-sel { position: relative; display: block; }
+.rrc-page .rrc-sel select { width: 100%; min-height: var(--ui-ctl-h); padding: 0 40px 0 14px; border-radius: var(--r-ctl); border: 1px solid var(--ui-field-line); background: var(--bg); color: var(--text); font: var(--ui-fw-medium) var(--fs-16) var(--font-sans); appearance: none; cursor: pointer; }
+.rrc-sel::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.rrc-page .rrc-sel select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.rrc-page .rrc-box input { text-align: left; font-weight: var(--ui-fw-medium); }
+.rrc-adv { border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s1); }
+.rrc-adv > summary { list-style: none; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; cursor: pointer; font: var(--ui-fw-semibold) var(--fs-14) var(--font-sans); }
+.rrc-adv > summary::-webkit-details-marker { display: none; }
+.rrc-adv > summary > span { flex: 1; }
+.rrc-adv > summary > svg:first-child { width: 18px; height: 18px; color: var(--muted); }
+.rrc-adv > summary > .rrc-chev { width: 8px; height: 8px; margin: 0 5px 4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .16s; } .rrc-adv[open] > summary > .rrc-chev { transform: translateY(4px) rotate(-135deg); }
+.rrc-adv > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-ctl); }
+.rrc-adv-b { display: grid; gap: 16px; padding: 4px 16px 16px; }
+.rrc-go { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 12px; }
+.rrc-page .rrc-go :is(.rrc-calc, .rrc-clear) { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; font: var(--ui-fw-semibold) var(--fs-16) var(--font-sans); }
+.rrc-page .rrc-go svg { width: 18px; height: 18px; }
+@media (max-width: 720px) { .rrc-page .rrc-in { padding: 16px; } .rrc-page .rrc-modes .rrc-mode { font-size: var(--fs-13); gap: 6px; padding-inline: 8px; } .rrc-go { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .rrc-adv > summary > .rrc-chev { transition: none; } }
+
 /* task #485: "what is it and how to use it", the box at the start of each ratio page (the DCF calculator's two-column card, scoped to .rrc-intro) */
 .rrc-intro { padding: 18px 22px; }
 .rrc-intro-top { display: flex; align-items: center; gap: 12px; }
