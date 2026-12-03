@@ -236,3 +236,24 @@
 .rv-heat td.edge { outline: 1.5px dashed var(--gain); outline-offset: -3px; }
 .rv-heat td.mid, .rv-heat td.mid.edge { outline: 2px solid var(--gain); outline-offset: -3px; }
 .rv-lge i { border-style: dashed !important; }
+
+/* Task #479 (team, 29 Nov 2026: "we see UI issues are present across the red boxes. rightmost red box has colour issues. your assumption box has major issues
+   and also boxes are colliding"). The assumptions card: the unit (%, x) sat under the − button (the field's own box was as wide as the input's natural
+   width, so it ran into the buttons' column); a solved field and the select fields had no buttons' column, so they were wider than the rest; the hint
+   (last 5Y …) sat glued to the (i); the Forecast window and the Shape of the forecast rows were laid out differently (bold, side by side). Every field is
+   now the same: label line with the hint at the right, the box, the unit, and a 72 px column for − and + (empty when there are none). */
+.rv-f { grid-template-columns: minmax(0, 1fr) 72px; }
+.rv-f > label { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.rv-f > label > span:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
+.rv-f > label > span:first-child > small { margin-left: auto; white-space: nowrap; }
+.rv-f .rv-in em { flex: none; }
+/* "Is it realistic?": each value sits on its own bar (both sat at the top of the chart, the 7.0% far above its bar and the 17.2% inside its bar); the
+   two bars share one baseline (a two-line name pushed the company bar up); the company bar has a colour of its own (it was the card's colour in dark,
+   pale beige in light, so it hardly showed). */
+.rv-bars { height: 236px; }   /* the value line and a two-line name now sit inside the bar column, so the plot keeps its earlier height */
+.rv-bar .rv-bp { flex: 1; min-height: 0; width: 100%; padding-top: 24px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.rv-bar b { position: static; }
+.rv-bar > span:not(.rv-bp) { min-height: calc(2 * 1.45 * var(--fs-12)); line-height: 1.45; }
+.rv-bar.h i { background: color-mix(in srgb, var(--muted) 45%, transparent); border-color: var(--muted); }
+/* The result tiles: the (i) follows the label's last word (it dropped to a line of its own when the label wrapped, so the tiles did not line up). */
+.rv-tiles small { display: block; } .rv-tiles small .info, .rv-tiles small button { vertical-align: middle; }
