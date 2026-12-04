@@ -32,7 +32,7 @@ describe("P6: 01 Company description", () => {
   it("the Employees box goes (the description already gives the number); nothing of it is left in the CSS", () => {
     const { container } = mount(null);
     expect(container.querySelector(".bstats, .bs")).toBeNull();
-    expect(container.textContent).not.toMatch(/^Employees|Employees\d/);
+    expect(container.querySelector(".biz2")!.textContent).not.toContain("Employees");   // the label of the old box (the description's own words are not in the test company)
     expect(all).not.toMatch(/\.bstats|\.bs[\s,{)]|\.bs-[iv]/);
   });
   it("a company Discover has not placed: the short card is the second child of .biz2, beside the business card; Company history follows .biz2", () => {
