@@ -180,11 +180,10 @@ async def board(store, per_event: Optional[int] = FILINGS_PER_EVENT, per_theme: 
                          "ev": {k: v for k, v in events.items() if k in EVENTS}, "mac": c.get("macro_sector"), "sc": c.get("sector"), "ind": c.get("industry"),
                          "dd": r["doc_date"].isoformat() if r["doc_date"] else None, "pg": r["pages"], "grp": groups.get(r["symbol"])})
 
-    # themes: the stored buckets, merged as shown; counts from the rows, so a merged theme adds up. Task #495: a theme of the Extended directory (or any
-    # stored bucket) is listed once a company has it as its main or other theme, so a company placed in a new theme is counted, never a missing key.
+    # themes: the directory's, merged as shown; counts from the rows, so a merged theme adds up. Task #495: every theme classify() can place a company
+    # in (keywords.themes_with: THEMES, then any other stored one), so a company placed in a new theme is listed and counted, never a missing key.
     themes: Dict[str, Dict[str, Any]] = {}
-    used = {r["th"] for r in out_rows} | {t for r in out_rows for t in r["sec"]}
-    for name in dict.fromkeys([*K.BUCKETS, *(t for t in [*K.THEMES, *sorted(used)] if t not in K.BUCKETS and t in used)]):
+    for name in K.themes_with(t for r in out_rows for t in [r["th"], *r["sec"]]):
         t = theme_of(name)
         o = themes.setdefault(t, {"name": t, "label": label_of(t), "slug": theme_slug(t), "short": SHORT.get(t, label_of(t)), "broad": t in BROAD,
                                   "n": 0, "also": 0, "news": {"filings": 0, "positive": 0, "negative": 0}, "verify": [], "merged": []})

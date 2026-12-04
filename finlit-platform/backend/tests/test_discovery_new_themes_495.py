@@ -18,7 +18,7 @@ def test_every_theme_of_the_directory_is_a_theme_and_the_first_21_keep_their_ord
     assert K.THEMES[:len(K.BUCKETS)] == list(K.BUCKETS) and len(K.THEMES) == len(set(K.THEMES))
     assert {NEW, NEW2, UNUSED} <= set(K.THEMES) - set(K.BUCKETS)
     assert AP.DISCOVERY_THEMES == K.THEMES                      # FinLit AI's Discover tool accepts every theme a company can have
-    assert "35 themes" in D.METHOD and "21 themes" not in D.METHOD
+    assert f"{len(K.THEMES)} themes" in D.METHOD and len(K.THEMES) == 35 and "21 themes" not in D.METHOD
 
 
 async def test_a_company_placed_in_a_new_theme_is_counted_on_the_board_and_listed_in_the_overview(store):  # noqa: F811
@@ -47,9 +47,9 @@ async def test_a_company_placed_in_a_new_theme_is_counted_on_the_board_and_liste
     th = {t["name"]: t for t in d["themes"]}
     assert th[NEW]["n"] == 1 and th[NEW]["short"] == "Fintech" and th[NEW]["slug"] and not th[NEW]["broad"]
     assert th[NEW2]["n"] == 0 and th[NEW2]["also"] == 1        # listed as another theme of that company
-    assert UNUSED not in th                                     # a new theme no company has is not listed (the page stays as it is)
+    assert th[UNUSED]["n"] == 0 and th[UNUSED]["also"] == 0     # task #495 reopened: one list, the directory's; a theme no company has yet shows 0
     assert set(K.BUCKETS) - {"Renewable Power"} <= set(th)      # the first 21 are listed as before, empty or not
     assert sum(t["n"] for t in d["themes"]) == d["companies"]   # every company counted once
     names = [t["name"] for t in ov.json()["themes"]]
-    assert NEW in names and NEW2 in names and UNUSED not in names
+    assert NEW in names and NEW2 in names and UNUSED in names and names == K.THEMES
     assert [c["symbol"] for c in next(t for t in one.json()["themes"] if t["name"] == NEW)["companies"]] == [syms[0]]

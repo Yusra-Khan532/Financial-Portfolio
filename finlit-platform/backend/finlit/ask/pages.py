@@ -958,7 +958,7 @@ TOOLS: List[Tool] = [
                         "description": "Optional: at most this many characters of pages (smaller when several documents are read together)"}},
          read_company_document, ["symbol"]),
     Tool("get_discovery", "Discovery", "FinLit AI's Discovery section: companies grouped by the themes their newest investor presentation talks about (AI, defence, "
-         "solar, batteries, data centres, semiconductors, EV, nuclear, space and drones, fintech, software and more: 35 themes), each with its keywords, the sentences that hold figures "
+         "solar, batteries, data centres, semiconductors, EV, nuclear, space and drones, fintech, software and more: " f"{len(DISCOVERY_THEMES)} themes), each with its keywords, the sentences that hold figures "
          "and the presentation's link, the stage (operating, under execution, planned, MoU / pilot), the tone of its words, its NSE sector, and the "
          "company's recent exchange filings by event and tone. Without arguments: the themes and their counts, sectors and filings. With `theme`: that theme's companies. With `symbol`: one company's themes. "
          "Use it for 'which companies are into ...', 'companies working on ...', theme or sector-trend questions.",

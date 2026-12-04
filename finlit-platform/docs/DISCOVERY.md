@@ -185,3 +185,20 @@ keywords in 50 buckets).
 - **Lenders** (task #273): the 8 new technology themes join `TECH_THEMES`, so a bank's own app or payments is a mention, not its main theme.
 - **Re-read**: `keywords.RULES_VERSION` 3 and `sources.RULES_VERSION` 2: the nightly `discovery` job reads every stored presentation and document
   again with the new directory, inside its usual limits (300 a run, 40 minutes, night and morning), so the page fills in over about two days.
+
+### Task #495 reopened (4 Dec 2026): the theme list is the directory
+
+Seen live on bc1b654: the scoring used the 35 themes, but the theme list still came from the notes' 21 (`keywords.BUCKETS`), so a company placed in
+one of the 14 new themes was counted but had no card, `GET /api/discovery?theme=Fintech%20%26%20Digital%20Payments` answered 404, the board would have
+failed on its row (KeyError), and "How it is built" said "21 themes". PR #1194 added `keywords.THEMES` (the 21, then the directory's 14 new ones: the
+same 35 as `directory.json`), accepted every one in `?theme=` and FinLit AI, and stopped the KeyError, listing a new theme only once a company had it.
+The follow-up PR (branch `claude/task-495-themes`) finishes it as one source:
+
+- **One list**: the page's route (`service.overview`) and the board (`board.board`) list `keywords.themes_with(...)`: every theme of `THEMES`, old or
+  new alike, with 0 when no company has it yet (the page's footer names those), then any other theme a stored row still carries (none today), so a
+  company that is counted is always listed, never dropped. `keywords.BUCKETS` stays as the founder's notes, checked by its own test; no list reads it.
+- **Counts and text**: the method line and FinLit AI's `get_discovery` description name `len(THEMES)` (35), never a number written by hand. The
+  page's own counts ("N themes" in the header and the Themes view) come from the companies placed.
+- **Old names**: every theme of the 21-theme directory keeps its name in the Extended one (a test checks it), so stored rows, saved `?theme=` links and
+  `/discover/themes/<slug>` addresses still open; "Renewable Power" is still shown inside "Renewable Energy & Power".
+- Tests: `tests/test_discovery_themes_495.py` and `tests/test_discovery_new_themes_495.py`. The job, its limits and its schedule are unchanged.
