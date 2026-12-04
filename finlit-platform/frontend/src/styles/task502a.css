@@ -28,7 +28,7 @@
   --dk-disc-1: var(--ui-cr-s3); --dk-disc-2: var(--ui-cr-s2); --dk-disc-3: var(--ui-cr-s1); --dk-tick-off: var(--ui-cr-line);
 }
 /* every box the same flat fill (the cards had a faint lighter band at the top) */
-:root:root[data-theme="dark"] .co-report :is(.card, .qt, .kpi, .bs, .pay):not(svg *) { background: var(--ui-cr-s1); }
+:root:root[data-theme="dark"] .co-report :is(.card, .qt, .kpi, .pay):not(svg *) { background: var(--ui-cr-s1); }
 /* the sticky section bar shows exactly the page behind it: the body's own glow, fixed to the window like the body's */
 :root[data-theme="dark"] .co-report > #secnav.secnav { background: var(--page-fill); }
 

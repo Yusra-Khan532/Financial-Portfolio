@@ -285,9 +285,10 @@ describe("the CSS (task532b.css): scoped, tokens only, the two layouts and the r
     expect(c).not.toMatch(/#scores-moved[^{]*\{[^}]*display: none/);   // the score history always shows
   });
   it("T1: from 1,100 px, four tiles to a row in Full view and two in the side-by-side column; a tile under 245 px drops its icon", () => {
-    expect(c).toMatch(/@media \(min-width: 1100px\) \{\s*\.co-report \.kpis \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\); \}\s*\.co-report \.kpis \.kpi \{ container: kpi \/ inline-size; display: grid; grid-template-columns: minmax\(0, 1fr\) auto; grid-template-areas: "kl v" "s s";/);
+    // the rework of 4 Dec 16:45: four (and two) to a row through a wrapping row that fills edge to edge (task532r.test.tsx)
+    expect(c).toMatch(/@media \(min-width: 1100px\) \{\s*\.co-report \.kpis \.kpi \{ container: kpi \/ inline-size; display: grid; grid-template-columns: minmax\(0, 1fr\) auto; grid-template-areas: "kl v" "s s";/);
     expect(c).toMatch(/\.kpis \.kpi \.kl > button\.info \{ position: static;/);
-    expect(c).toMatch(/section\.band\.hero > \.wrap > \.kpis \{ grid-area: kp; margin: 0; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); gap: 10px; \}/);
+    expect(c).toMatch(/section\.band\.hero > \.wrap > \.kpis \{ grid-area: kp; margin: 0; gap: 10px; \}/);
     expect(c).toMatch(/@container kpi \(max-width: 244px\) \{ \.co-report \.kpis \.kpi \.kl > svg \{ display: none; \} \}/);
   });
   it("D1: below 1,100 px every tile's label row is two lines tall, so the values line up", () => {

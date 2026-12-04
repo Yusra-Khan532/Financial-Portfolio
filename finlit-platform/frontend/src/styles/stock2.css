@@ -32,10 +32,6 @@
 .biz-tags { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
 .biz-desc { position: relative; margin: 0 0 18px; color: var(--muted); line-height: 1.75; max-width: 70ch; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; } .biz-desc.open { -webkit-line-clamp: unset; display: block; }
 .biz-actions { position: relative; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.bstats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.bs { position: relative; padding: 18px; border-radius: var(--r-card); border: 1px solid var(--border); background: linear-gradient(160deg, color-mix(in srgb, var(--bc) 12%, var(--s1)), var(--s1)); animation: tickIn .6s both; overflow: hidden; }
-.bs-i { width: 38px; height: 38px; border-radius: var(--r-ctl); display: grid; place-items: center; color: var(--bc); background: color-mix(in srgb, var(--bc) 16%, transparent); margin-bottom: 14px; } .bs-i svg { width: 18px; height: 18px; }
-.bs-v { font: 600 var(--fs-24)/1.1 var(--sans); margin-top: 6px; overflow-wrap: anywhere; }
 @media (max-width: 900px) { .biz2 { grid-template-columns: 1fr; } }
 
 /* dividends */
@@ -104,7 +100,7 @@ a.tl-b:hover { border-color: var(--info); transform: translateX(3px); } .tl-b .c
 .seg-l li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: var(--r-ctl); background: var(--s2); border: 1px solid var(--border); }
 .seg-l i { width: 12px; height: 12px; border-radius: var(--ui-r-mark); background: var(--bc); } .seg-l b { display: block; font-size: var(--fs-14); } .seg-l span { font-size: var(--fs-12); color: var(--faint); } .seg-l em { font: 400 var(--fs-20) var(--serif); font-style: normal; color: var(--text); }
 @media (max-width: 760px) { .segv { grid-template-columns: 1fr; justify-items: center; } .seg-l { width: 100%; } }
-@media (prefers-reduced-motion: reduce) { .ring-in, .hstack span, .dcol i, .ot-bar b, .pin-bar b, .dq-bar b, .skyline .win, .eq-p, .pay, .bs { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ring-in, .hstack span, .dcol i, .ot-bar b, .pin-bar b, .dq-bar b, .skyline .win, .eq-p, .pay { animation: none !important; } }
 
 /* plain-language callout */
 .plain { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 18px; padding: 14px 18px; border-radius: var(--r-card); --pl: var(--k1); border: 1px solid color-mix(in srgb, var(--pl) 35%, var(--border)); background: linear-gradient(100deg, color-mix(in srgb, var(--pl) 7%, var(--s1)), var(--s1) 70%); }

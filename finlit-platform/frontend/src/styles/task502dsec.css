@@ -22,8 +22,6 @@
 .ec-tiles .ec-tile b .ei-pill.ok, .ec-tiles .ec-tile b .ei-pill.watch, .ec-tiles .ec-tile b .ei-pill.alert { background: var(--r502-solid); border-color: var(--r502-solid); color: var(--r502-on-solid); }
 .ec-tiles .ec-tile b .ei-pill .m { color: inherit; }
 
-/* R14 (01 Company overview): one fact tile left (Employees); it takes the column's width and sits at the top, not stretched to the card's height */
-.biz2 .bstats.bstats-one { grid-template-columns: 1fr; align-content: start; }
 /* R14 (header): the market value is shown once, in the header; the row of key figures has seven tiles */
 .kpis.kpis-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 @media (max-width: 1180px) { .kpis.kpis-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

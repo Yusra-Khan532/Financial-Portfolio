@@ -168,9 +168,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offs
 .report, :root[data-theme="light"] .report { border: 1px solid var(--rep-border, #4A4436); border-radius: var(--r-ctl); background: var(--rep-a, #211F1A); box-shadow: none; }
 :root[data-theme="light"] .cmp { background: var(--rep-a, var(--text)); }
 :root[data-theme="light"] .plan { box-shadow: none; }
-.card, .feat, .kpi, .know > div, .pd-in, .pd-ev div, .ptile, .lock-card, .stats-row, .bk, .spc, .bs, .pay, .eq-p, .term, .bt .spot, .float-chip, .plan, .cmp, .search, .seg, .icon-btn, .tag, .btn, .btn.lg { border-radius: var(--r-ctl); }
-.card, .feat, .term, .bk, .spc, .bs, .pay, .eq-p, .bt .spot, .stats-row, .lock-card, .plan, .cmp { border-radius: var(--r-ctl); }
-.card, .feat, .term, .bk, .spc, .bs, .pay, .bt .spot { background: var(--s1); box-shadow: none; }
+.card, .feat, .kpi, .know > div, .pd-in, .pd-ev div, .ptile, .lock-card, .stats-row, .bk, .spc, .pay, .eq-p, .term, .bt .spot, .float-chip, .plan, .cmp, .search, .seg, .icon-btn, .tag, .btn, .btn.lg { border-radius: var(--r-ctl); }
+.card, .feat, .term, .bk, .spc, .pay, .eq-p, .bt .spot, .stats-row, .lock-card, .plan, .cmp { border-radius: var(--r-ctl); }
+.card, .feat, .term, .bk, .spc, .pay, .bt .spot { background: var(--s1); box-shadow: none; }
 .kpi, .know > div { background: var(--s1); }
 .ptile { background: color-mix(in srgb, var(--pc) 7%, transparent); }
 .card.acc { border-top-color: var(--ac, var(--gold)) !important; }   /* task #216: the accent as the top border (see finlit.css) */
