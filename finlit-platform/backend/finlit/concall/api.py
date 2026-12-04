@@ -276,6 +276,21 @@ async def file(request: Request, link: str = Query(..., max_length=600)):
 class SummaryIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     link: str = Field(..., max_length=600)
+    again: bool = False   # task #510: "Write it again" (the member is not satisfied): a new summary, one of the month's, replacing the stored one
+
+
+class ShownIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    link: str = Field(..., max_length=600)
+    shown: bool
+
+
+async def _mine(store, user_id: Optional[str], link: str) -> None:
+    """Task #510: the member has this call's summary; on every login its row shows it at once (never written again unless asked)."""
+    if not user_id:
+        return
+    async with store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO concall_summary_mine (user_id, link) VALUES ($1, $2) ON CONFLICT (user_id, link) DO NOTHING", user_id, link)
 
 
 PROMPT = ("You are reading the {what} of {name} ({symbol}), filed with the exchange on {filed}. Write a detailed, well-organised summary for an "
@@ -543,7 +558,10 @@ async def summary(request: Request, body: SummaryIn, ctx: Ctx = Depends(secure_c
         kept = await conn.fetchrow("SELECT text, source_kind, created_at FROM concall_summaries WHERE link = $1", body.link)
         name = await conn.fetchval("SELECT name FROM companies WHERE symbol = $1", row["symbol"]) or row["symbol"]
     month = quota.month_of()
+    if kept and body.again:   # task #510: the member is not satisfied with the stored summary and asks for a new one
+        return await _write_again(request, ctx, row, kept, name, cap, month)
     if kept:      # written before: opens free, for everyone on the plan
+        await _mine(store, ctx.user_id, body.link)
         n = await quota.used(store.pool, ctx.user_id, month, "summary")
         shown, rewrite = kept["text"], not is_sectioned(kept["text"])
         if not rewrite:   # task #432 rework: one stored with its last point cut off mid-word never shows that point
@@ -594,4 +612,56 @@ async def summary(request: Request, body: SummaryIn, ctx: Ctx = Depends(secure_c
     async with store.pool.acquire() as conn:
         await conn.execute("INSERT INTO concall_summaries (link, symbol, source_kind, text, pages, model) VALUES ($1,$2,$3,$4,$5,$6) "
                            "ON CONFLICT (link) DO NOTHING", body.link, row["symbol"], row["kind"], text, len(pages), st.ask_model)
+    await _mine(store, ctx.user_id, body.link)
     return _json({"text": text, "source": row["kind"], "link": body.link, "written": None, "cached": False, **quota.status(cap, n, month), "disclaimer": DISCLAIMER})
+
+
+async def _write_again(request: Request, ctx: Ctx, row, kept, name: str, cap: int, month) -> Response:
+    """Task #510: "Write it again". One of the member's month's summaries; the new one replaces the stored one only when it is complete (sectioned).
+    If it cannot be written, or comes out worse, the stored summary stays and the summary is given back."""
+    from ..ask import docstore, quota
+    store, st = request.app.state.store, request.app.state.settings
+    if not st.anthropic_api_key:
+        raise fail(503, "not_enabled", "AI summaries are not switched on yet.")
+    await limit(request, "concall:sum", f"u:{ctx.user_id}", 4, 60)
+    pages = await docstore.get_pages(store, row["link"])
+    if not pages or not any(p.strip() for p in pages):
+        raise _again("not_given", "The file is not at hand just now, so no new summary was written and none of your summaries was used. Your summary is unchanged.")
+    n = await quota.take(store.pool, ctx.user_id, cap, month, "summary")
+    if n is None:
+        nxt = quota.next_month(month).strftime("%d %b %Y")
+        raise fail(429, "quota_used", f"You have used all {cap} AI summaries of this month, so it cannot be written again until {nxt}. Your summary is unchanged.",
+                   **quota.status(cap, cap, month))
+    try:
+        text = await _write_summary(request, row, pages, name)
+    except Exception:
+        log.warning("concall summary rewrite (asked) failed for %s", row["link"][-60:], exc_info=True)
+        text = ""
+    if not text or not is_sectioned(text):
+        await quota.give_back(store.pool, ctx.user_id, month, "summary")
+        raise _again("not_written", "A new summary could not be written just now; none of your summaries was used. Your summary is unchanged.")
+    async with store.pool.acquire() as conn:
+        await conn.execute("UPDATE concall_summaries SET text = $2, source_kind = $3, pages = $4, model = $5, created_at = now() WHERE link = $1",
+                           row["link"], text, row["kind"], len(pages), st.ask_model)
+    await _mine(store, ctx.user_id, row["link"])
+    return _json({"text": text, "source": row["kind"], "link": row["link"], "written": None, "cached": False, "again": True, **quota.status(cap, n, month),
+                  "disclaimer": DISCLAIMER})
+
+
+@router.get("/summary/mine")
+async def summary_mine(request: Request):
+    """Task #510: the calls whose AI summary this member has, and whether they left each shown or hidden. A visitor has none."""
+    ctx = await current(request)
+    if not ctx.authed:
+        return _json({"items": []})
+    async with request.app.state.store.pool.acquire() as conn:
+        rows = await conn.fetch("SELECT link, shown FROM concall_summary_mine WHERE user_id = $1 ORDER BY opened_at DESC LIMIT 500", ctx.user_id)
+    return _json({"items": [{"link": r["link"], "shown": r["shown"]} for r in rows]})
+
+
+@router.post("/summary/shown")
+async def summary_shown(request: Request, body: ShownIn, ctx: Ctx = Depends(secure_ctx)):
+    """Task #510: the member shows or hides a summary they have; kept with the account, so the next login opens it the same way."""
+    async with request.app.state.store.pool.acquire() as conn:
+        done = await conn.execute("UPDATE concall_summary_mine SET shown = $3 WHERE user_id = $1 AND link = $2", ctx.user_id, body.link, body.shown)
+    return _json({"ok": done.endswith(" 1"), "shown": body.shown})
