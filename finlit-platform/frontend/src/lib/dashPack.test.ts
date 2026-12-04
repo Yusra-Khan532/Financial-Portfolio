@@ -71,7 +71,7 @@ describe("The market on Friday: what it adds up to", () => {
     expect(r.readings.map((x) => `${x.k}: ${x.badge} · ${x.head}`)).toEqual(["Today: More fallers · 2,461 fell, 2,003 rose", "Big moves: Selling had the edge · 144 down 4%+, 80 up 4%+", "Leadership: Large companies lead · +4.1% vs −5.0%",
       expect.stringMatching(/^Short term: Mixed · \d+ in 100 rising$/), expect.stringMatching(/^Bigger trend: Narrow · \d+ in 100 rising$/), "Industries: Rebuilding · 15 of 38 bouncing"]);
     expect(r.readings[1].text).toBe("Sharp falls outnumbered sharp rises almost two to one.");
-    expect(r.readings[5].text).toBe("The industry sell-off is easing: 15 industries bounced, 8 of them after a crash.");
+    expect(r.readings[5].text).toBe("Fewer industries are below trend: 15 bounced, 8 of them after a deep fall.");
     expect(r.sum).toEqual({ good: 2, mixed: 2, warning: 2, text: "A top-heavy market: big companies are rising, most of the rest are not yet. Broad rallies usually need more stocks to join in." });
   });
 });

@@ -8,6 +8,7 @@ import { useIndustryYear } from "../lib/sectorExtra";
 import { useRotationCard } from "../lib/rotation";
 import { short } from "../lib/pulsePack";
 import { Blank } from "../components/sectors/Parts";
+import { SectorKindWords } from "../components/sectors/pack/Common";
 import { AgainstInd, CycleInd, Happening, IndustryHead, NotCountedInd, StocksInd, YearInd } from "../components/sectors/pack/IndustryPack";
 import "../styles/sectors.css";
 import "../styles/sectors-pack.css";
@@ -16,7 +17,11 @@ import { sq, tw, useShowWords } from "../lib/groupWords";
 
 const DISCLAIMER = tw("Describes price data for NSE industries; not a recommendation to buy, sell or hold any security. Sources: NSE daily files and industry classification; company sizes by FinLit's rule (Large above ₹75,000 Cr, Mid ₹25,000–75,000 Cr, Small ₹10,000–25,000 Cr, Micro below ₹10,000 Cr). Prices adjusted for splits, bonuses and rights.");
 
+/** The page, with the sector pages' note kinds (Heads-up, Worth watching: dev-47 G7, task #537). */
 export function SectorIndustryPage() {
+  return <SectorKindWords><SectorIndustryBody /></SectorKindWords>;
+}
+function SectorIndustryBody() {
   const { slug = "" } = useParams();
   const [params] = useSearchParams();
   const show: Show = params.get("show") === "sectors" ? "sectors" : "industries";     // a sector page of the Sectors view (task #192)

@@ -124,7 +124,7 @@ describe("Learn page", () => {
     expect(screen.getByRole("heading", { level: 1, name: "How to use Sector Pulse" })).toBeTruthy();
     for (const h of ["What Sector Pulse shows", "The four things to read", "On an industry page", "Good habits"]) expect(screen.getByRole("heading", { name: h })).toBeTruthy();
     const t = document.body.textContent ?? "";
-    expect(t).toContain("Sold off"); expect(t).toContain("Bouncing back after a crash"); expect(t).not.toMatch(/Washout|Thrust|Fading/); expect(t).toMatch(/not a recommendation/i);
+    expect(t).toContain("Below trend"); expect(t).toContain("Bouncing back after a deep fall"); expect(t).not.toMatch(/Washout|Thrust|Fading/); expect(t).toMatch(/not a recommendation/i);
     expect(t).not.toMatch(/\b(study|threshold|40%|70%|126-session|252-session)\b/i);
   });
 });

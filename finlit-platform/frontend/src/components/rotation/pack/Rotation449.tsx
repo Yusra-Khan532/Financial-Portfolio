@@ -16,7 +16,7 @@ import {
   forYouSentence, nextSentence, noun, pctText, peerLine, yourLead, yourParts, type CountBy, pulseWord, stepsFor, techBand, timeInBox, typicalStay, type ForYou, type Step, type StepId,
   valueNote, type ValueBasis,
 } from "../../../lib/rotation449";
-import { BoxChip, MoreText, Tip } from "../../sectors/pack/Common";
+import { BoxChip, MoreText, SECTOR_KIND_WORD, Tip } from "../../sectors/pack/Common";
 
 // ------------------------------------------------------------------------------------------------ the wallet mark (04 §1)
 /** "In your portfolio": a 20 px gold circle with the side menu's Portfolio icon, an inline box after the name (it can never sit alone on a line).
@@ -117,10 +117,10 @@ export function LabelsCard({ sectors }: { sectors: boolean }) {
       <T rows={[
         [<b>Rising together</b>, `Most of the ${n}'s stocks are above their short, medium and longer-term price levels. The rise is broad, not carried by a few names.`],
         [<b>Bouncing back</b>, `After a fall, most of the ${n}'s stocks turned up together within a few days. It is the first sign of a recovery, and it can still fade.`],
-        [<b>Bouncing back after a crash</b>, `The same broad bounce, but after a deep fall in which almost every stock in the ${n} hit a new low.`],
+        [<b>Bouncing back after a deep fall</b>, `The same broad bounce, but after a deep fall in which almost every stock in the ${n} hit a new low.`],
         [<b>Losing steam</b>, `A bounce or a rise that is losing support: fewer of the ${n}'s stocks are still going up.`],
-        [<b>Sold off</b>, `Most of the ${n}'s stocks have fallen below their usual price level, and they have not turned up together yet.`],
-        [<b>Early sign</b>, "Still Sold off, but most of its stocks are already above their short trend: a bounce may be forming."],
+        [<b>Below trend</b>, `Most of the ${n}'s stocks have fallen below their usual price level, and they have not turned up together yet.`],
+        [<b>Early sign</b>, "Still below trend, but most of its stocks are already above their short trend: a bounce may be forming."],
       ]} />
       <h3 aria-level={3}>Your shares against their own {n}.</h3>
       <p>Each share is compared with the other stocks in its own {n} over 6 months.</p>
@@ -138,7 +138,8 @@ export function LabelsCard({ sectors }: { sectors: boolean }) {
 }
 
 // ------------------------------------------------------------------------------------------------ things to know (01 §4)
-const KIND: Record<Card["kind"], { dot: string; word: string }> = { good: { dot: "good", word: "Good sign" }, watch: { dot: "watch", word: "Watch out" }, insight: { dot: "info", word: "Insight" }, warning: { dot: "bad", word: "Warning" } };
+// the sector pages' calmer note kinds (dev-47 G7, task #537): Worth watching and Heads-up; the dots (colours) stay
+const KIND: Record<Card["kind"], { dot: string; word: string }> = { good: { dot: "good", word: SECTOR_KIND_WORD.good }, watch: { dot: "watch", word: SECTOR_KIND_WORD.watch }, insight: { dot: "info", word: SECTOR_KIND_WORD.insight }, warning: { dot: "bad", word: SECTOR_KIND_WORD.warning } };
 /** On Today: one row per card (dot, kind in small capitals, title, ▸); a row opens its text; "Open all" / "Close all" with two or more. */
 export function QuietList({ items, label = "Things to know" }: { items: Card[]; label?: string }) {
   const [open, setOpen] = useState<Set<number>>(() => new Set());

@@ -26,7 +26,7 @@ import { TOP_BARS, installStickyHeads } from "../lib/stickyHeads";
 import { TabGroup } from "../components/TabGroup";
 import { AlertBell } from "../components/sectors/pack/SectorAlert";
 import { Blank } from "../components/sectors/Parts";
-import { Tip } from "../components/sectors/pack/Common";
+import { SectorKindWords, Tip } from "../components/sectors/pack/Common";
 import { PackHead, type View } from "../components/sectors/pack/PulseHead";
 import { RotationGuide } from "../components/sectors/pack/Guide";
 import { AheadRot, ChangedRot, FourBoxes, MapRot, MayMoveRot, RankMovesRot, ROT_WORDS } from "../components/rotation/pack/RotationSimple";
@@ -75,7 +75,11 @@ function Step({ id, all, cur, steps, go, children }: { id: StepId; all: boolean;
 
 const ss = { get: (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch { /* private mode */ } } };
 
+/** The page, with the sector pages' note kinds (Heads-up, Worth watching: dev-47 G7, task #537). */
 export function SectorRotationPage() {
+  return <SectorKindWords><SectorRotationBody /></SectorKindWords>;
+}
+function SectorRotationBody() {
   useDocTitle(TITLE, rw(DESC));
   const [params, setParams] = useSearchParams();
   const view: View = params.get("view") === "full" ? "full" : "simple";

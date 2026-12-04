@@ -13,11 +13,11 @@ export type PlanName = "basic" | "silver" | "gold";
 export type Locked = Record<string, PlanName>;
 
 /** The words people see for an industry's state (9 Nov 2026 pages update): plain names replace Washout, Thrust, Confirmed and Fading. The server's state codes and names are unchanged. */
-export const STATE_WORD: Record<string, string> = { "Thrust C": "Bouncing back", "Thrust CAP": "Bouncing back after a crash", Confirmed: "Rising together", Washout: "Sold off", Fading: "Losing steam", Neutral: "No clear signal" };
+export const STATE_WORD: Record<string, string> = { "Thrust C": "Bouncing back", "Thrust CAP": "Bouncing back after a deep fall", Confirmed: "Rising together", Washout: "Below trend", Fading: "Losing steam", Neutral: "No clear signal" };
 export const stateWord = (s: string | null | undefined): string | null | undefined => (s ? STATE_WORD[s] ?? s : s);
-/** The state word split for a table cell (task #86): the chip carries the main words and, for "Bouncing back after a crash", the rest sits under it, so a chip always fits its column. Same words as `stateWord`. */
+/** The state word split for a table cell (task #86): the chip carries the main words and, for "Bouncing back after a deep fall", the rest sits under it, so a chip always fits its column. Same words as `stateWord`. */
 export function stateParts(s: string | null | undefined): { main: string; note?: string } {
-  const w = stateWord(s) ?? "No reading", m = /^(.+?) (after a crash)$/.exec(w);
+  const w = stateWord(s) ?? "No reading", m = /^(.+?) (after a deep fall)$/.exec(w);
   return m ? { main: m[1], note: m[2] } : { main: w };
 }
 
@@ -134,10 +134,10 @@ export const plural = (n: number, one: string, many = one + "s") => `${count(n)}
 export const ordinal = (n: number): string => `${n}${n % 100 >= 10 && n % 100 <= 20 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] || "th"}`;
 export const stateClass = (s: string | null | undefined): string => (s ? "st-" + s.toLowerCase().replace(/[^a-z]+/g, "_").replace(/^_|_$/g, "") : "st-na");
 
-export const thrustText = (t: Thrust): string => (t ? `${/cap/i.test(t.type) ? "After a crash" : "Bounce"} · ${t.sessions_ago} ${t.sessions_ago === 1 ? "session" : "sessions"} ago` : "None in the past year");
+export const thrustText = (t: Thrust): string => (t ? `${/cap/i.test(t.type) ? "After a deep fall" : "Bounce"} · ${t.sessions_ago} ${t.sessions_ago === 1 ? "session" : "sessions"} ago` : "None in the past year");
 /** What "CAP" and "1 session ago" mean, for the tooltip on the Last bounce cell (task #86). */
 export const thrustHelp = (t: Thrust): string => t
-  ? `${/cap/i.test(t.type) ? "After a crash: most stocks turned up together after a sell-off in which almost every stock kept falling to the end. " : "Bounce: most stocks turned up together after a sell-off. "}${t.sessions_ago === 0 ? "It happened on the latest trading session." : `It happened ${t.sessions_ago} trading ${t.sessions_ago === 1 ? "session" : "sessions"} ago (days the market was open, not calendar days).`}${t.date ? ` Date: ${fullDate(t.date)}.` : ""}`
+  ? `${/cap/i.test(t.type) ? "After a deep fall: most stocks turned up together after a fall in which almost every stock kept falling to the end. " : "Bounce: most stocks turned up together after a fall. "}${t.sessions_ago === 0 ? "It happened on the latest trading session." : `It happened ${t.sessions_ago} trading ${t.sessions_ago === 1 ? "session" : "sessions"} ago (days the market was open, not calendar days).`}${t.date ? ` Date: ${fullDate(t.date)}.` : ""}`
   : "No bounce in the past year.";
 /** What the leader-flag number counts, for its tooltip. */
 export const FLAGS_HELP = "Leader flags: stocks that closed at a 52-week high while their industry is still well below its own high. A full flag means the industry is further down, an early flag less far. About the share price only.";
@@ -156,7 +156,7 @@ export const signedPct = (v: number | null | undefined, d = 1): string => pct(v,
 /** Filter buttons above the table. */
 export type FilterKey = "all" | "thrust" | "washout" | "fading" | "flags";
 export const FILTERS: { key: FilterKey; label: string }[] = [
-  { key: "all", label: "All" }, { key: "thrust", label: "Bouncing back" }, { key: "washout", label: "Sold off" }, { key: "fading", label: "Losing steam" }, { key: "flags", label: "With leader flags" },
+  { key: "all", label: "All" }, { key: "thrust", label: "Bouncing back" }, { key: "washout", label: "Below trend" }, { key: "fading", label: "Losing steam" }, { key: "flags", label: "With leader flags" },
 ];
 export const inFilter = (r: GroupRow, f: FilterKey): boolean =>
   f === "all" ? true : f === "thrust" ? r.state_code === "thrust_c" || r.state_code === "thrust_cap" : f === "washout" ? r.state_code === "washout" : f === "fading" ? r.state_code === "fading" : (r.leader_flags ?? 0) > 0;
