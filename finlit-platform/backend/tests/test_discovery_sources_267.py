@@ -326,3 +326,36 @@ async def test_a_run_under_older_matching_rules_makes_the_probe_run_now(store): 
     await store.redis.set(D.RUN_KEY, _json.dumps({**done, "rules": D.rules()}))
     assert await D.has_work(store) is False                                                                   # read under today's rules: up to date
     assert D.rules() == {"presentations": 3, "sources": 2}
+
+
+async def test_without_the_redis_record_the_database_says_whether_rows_wait_for_today_s_rules(store):  # noqa: F811
+    """Task #495 (live, 4 Dec): the live Redis is a cache with LRU eviction; with discovery:last_run gone the probe said "unknown" and the job waited for
+    its clock, so the re-read under the new rules did not start. Postgres now answers: rows of the last 400 days read under older rules are work."""
+    from finlit.discovery import signals as SG
+    try:
+        await store.redis.set(SG.VERSION_KEY, SG.TAG_VERSION)
+        await store.redis.delete(D.RUN_KEY)
+        r = D.rules()
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM discovery_companies WHERE symbol LIKE 'T495%'")
+            await conn.execute("DELETE FROM discovery_documents WHERE symbol LIKE 'T495%'")
+            await conn.execute("UPDATE discovery_companies SET rules = $1", r["presentations"])
+            await conn.execute("UPDATE discovery_documents SET rules = $1", r["sources"])
+        assert await D.has_work(store) is None                                                    # nothing waits: the clock decides, as before
+        async with store.pool.acquire() as conn:
+            await conn.execute("INSERT INTO discovery_companies (symbol, doc_date, doc_link, status, rules, read_at) VALUES ('T495A', current_date - 500, "
+                               "'https://x/a.pdf', 'ok', $1, now())", r["presentations"] - 1)
+        assert await D.has_work(store) is None                                                    # older than the reading window: never read again
+        async with store.pool.acquire() as conn:
+            await conn.execute("INSERT INTO discovery_documents (symbol, source, doc_date, doc_link, status, rules, read_at) VALUES ('T495B', 'results', "
+                               "current_date - 30, 'https://x/b.pdf', 'ok', $1, now())", r["sources"] - 1)
+        assert await D.has_work(store) is True                                                    # a results filing read under older rules
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM discovery_documents WHERE symbol = 'T495B'")
+            await conn.execute("INSERT INTO discovery_companies (symbol, doc_date, doc_link, status, rules, read_at) VALUES ('T495C', current_date - 10, "
+                               "'https://x/c.pdf', 'ok', $1, now())", r["presentations"] - 1)
+        assert await D.has_work(store) is True                                                    # a presentation read under older rules
+    finally:
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM discovery_companies WHERE symbol LIKE 'T495%'")
+            await conn.execute("DELETE FROM discovery_documents WHERE symbol LIKE 'T495%'")
