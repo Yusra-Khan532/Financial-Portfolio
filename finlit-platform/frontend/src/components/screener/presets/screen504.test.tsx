@@ -136,8 +136,9 @@ describe("S14 and S15 on an open screen", () => {
     const strip = document.querySelector(".psx-screen > .psx3-strip")!;
     expect(strip.querySelector(".psx3-sum")).toBeTruthy();
     const g = [...table.querySelectorAll("thead tr.psx3-g th")], k = [...table.querySelectorAll("thead tr.psx3-k th")];
-    expect(g.map((th) => (th as HTMLTableCellElement).colSpan)).toEqual([3, 3, 2, 1]);
-    expect(k.map((th) => (th as HTMLTableCellElement).colSpan)).toEqual([3, 3, 1, 1, 1]);
+    // task #504 (S19): Company spans # (with the tick box) and Company; Market cap and the 3-month chart start off; no Report column
+    expect(g.map((th) => (th as HTMLTableCellElement).colSpan)).toEqual([2, 1, 2]);
+    expect(k.map((th) => (th as HTMLTableCellElement).colSpan)).toEqual([2, 1, 1, 1]);
     expect(g[1].querySelector(".psx3-gl")!.textContent).toBe("Price · 2 Dec");
     const body = [...table.querySelectorAll("tbody tr")];
     expect(body.map((tr) => !!tr.querySelector("td.psx-n .psx-gold .rms-shine"))).toEqual([...Array(10).fill(true), false, false]);
@@ -154,7 +155,7 @@ describe("S14 and S15 on an open screen", () => {
     expect(meta.textContent).toContain("as of the 2 Dec close");
     expect(screen.getByText("The 2 biggest rises among companies that joined an Advanced screen before 2 Dec.")).toBeTruthy();
     expect(document.body.textContent).not.toMatch(/as they stood/);
-    const joined = [...table.querySelectorAll("tbody tr")].map((tr) => tr.querySelectorAll("td")[4].textContent);   // tick box, #, company, 3 months, then Joined
+    const joined = [...table.querySelectorAll("tbody tr")].map((tr) => tr.querySelectorAll("td")[2].textContent);   // # with the tick box (S19), company, then Joined
     expect(joined).toEqual(["1 Dec", "28 Nov"]);
   });
 });
