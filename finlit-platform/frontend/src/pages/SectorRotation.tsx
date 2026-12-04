@@ -40,6 +40,7 @@ import "../styles/rotation-pack.css";
 import "../styles/sector-pages.css";
 import "../styles/rotation-332.css";
 import "../styles/rotation-449.css";
+import "../styles/sectors-premium.css";   // task #537 (dev-47 4.4): the pages' design system, after every sheet it adjusts
 import { showQuery, type Show } from "../lib/sectors";
 import { tw, useShow, useShowWords } from "../lib/groupWords";
 import { rw, rwCards } from "../lib/rotationWords";
