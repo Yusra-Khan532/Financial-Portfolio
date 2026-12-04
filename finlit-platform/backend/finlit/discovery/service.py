@@ -263,9 +263,11 @@ async def overview(store, theme: Optional[str] = None, symbol: Optional[str] = N
         rows = [r for r in rows if (sec.get(r["symbol"]) or {}).get("macro_sector") == sector]
     names = {s: (r.get("company") or s) for r in rows for s in [r["symbol"]]}
     themes = []
-    for name in K.BUCKETS:
+    for name in K.THEMES:
         prim = [_row(r, sec, news) for r in rows if r["primary_bucket"] == name]
         also = [_row(r, sec, news, bucket=name) for r in rows if name in (r["secondary"] or [])]
+        if name not in K.BUCKETS and not prim and not also and theme != name:
+            continue                     # task #495: a theme of the Extended directory is listed once a company has it
         prim.sort(key=lambda x: -(x["score"] or 0))
         sectors: Dict[str, int] = {}
         for c in prim:
@@ -301,7 +303,7 @@ async def overview(store, theme: Optional[str] = None, symbol: Optional[str] = N
 GENERIC_VERIFY = "Look for quantified revenue contribution"
 # the directory's "what to verify" per theme: the specific checks first, the generic one ("Look for quantified revenue ...") last
 DIRECTORY_VERIFY = {b: sorted({c["verify"] for c in cs if c.get("verify")}, key=lambda v: (v.startswith(GENERIC_VERIFY), v)) for b, cs in K.DIRECTORY.items()}
-METHOD = ("The newest investor presentation each company filed with NSE, first 80 pages, matched against the 21 themes of FinLit's keyword directory "
+METHOD = ("The newest investor presentation each company filed with NSE, first 80 pages, matched against the 35 themes of FinLit's keyword directory "
           "(each keyword with its related terms). A theme counts when 2 different keywords or 5 mentions appear; the primary theme scores highest, a "
           "secondary one at least half of it. Stage: the most advanced the company's own sentences on the theme show (operating, under execution, "
           "planned, MoU / pilot). Tone: positive minus negative finance words. Filings: every exchange filing of the last 90 days, by event type, "

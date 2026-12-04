@@ -85,6 +85,9 @@ MAX_PAGES = 80                        # the notes read the first 80 pages
 SIGNAL_BUCKETS = {"Corporate Catalysts & Growth Signals"}
 RULES_VERSION = 3                     # 3: task #495, the Extended directory (35 buckets, related terms matched). Bump when the scoring changes: every stored presentation is read again with the new rules (job, bounded per night)
 DIRECTORY = json.loads((Path(__file__).with_name("directory.json")).read_text(encoding="utf-8"))["buckets"]
+# Task #495 follow-up: every theme a company can be placed in. The matcher reads the Extended directory (35 themes), so a new presentation can put a
+# company in a theme that is not one of the first 21 (BUCKETS); every list of themes (API, board, overview, FinLit AI) reads this one.
+THEMES: List[str] = list(dict.fromkeys([*BUCKETS, *DIRECTORY]))
 # Related terms of the PDF that are ordinary words in any deck (a power plant's "MW", a test's "trials"): kept in the directory, not matched alone.
 TOO_BROAD = {"mw", "trials", "certification", "navigation", "nodes", "payload", "propulsion", "transformers", "hvac",
              # task #495: one-word related terms of the Extended directory that any deck uses for its own business (a pump maker's "pumps" is
