@@ -448,8 +448,9 @@ describe("styles (nav43.css)", () => {
   });
   it("the i: its glyph always readable (never hidden until hover, task #300), its ring stronger on a hovered row; always ringed on touch", () => {
     expect(css).not.toMatch(/\.nv-i\s*\{[^}]*opacity:\s*0/);
-    expect(css).toMatch(/\.nv-i \{[^}]*color: var\(--faint\)/);
-    expect(css).toMatch(/@media \(hover: none\) \{ \.nv-i \{ border-color: var\(--border-strong\); \} \}/);
+    expect(css).toMatch(/\.nv-i \{[^}]*color: var\(--ui-info-ink\)/);   // task #508: the clearer i colour everywhere
+    expect(css).toMatch(/@media \(hover: none\) \{ \.nv-i \{ border-color: var\(--ui-info-ring\); \} \}/);
+    expect(css).toMatch(/\.nv-item:hover \.nv-i[^{]*\{ border-color: var\(--ui-info-ink\);/);   // a hovered row's ring stays stronger than the resting one
   });
   it("layers: menus on the popover layer (400), toasts on 500; the header's top bar and Upgrade only from 861px (phones keep their own header and Menu sheet)", () => {
     expect(css).toMatch(/\.nv-fly, \.nv-mega \{ position: fixed; z-index: var\(--z-popover, 400\);/);

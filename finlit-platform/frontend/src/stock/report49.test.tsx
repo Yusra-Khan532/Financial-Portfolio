@@ -16,7 +16,7 @@ const SRC = resolve(__dirname, "..");
 const read = (p: string) => readFileSync(join(SRC, p), "utf8");
 
 describe("1 · the sections' names", () => {
-  it("are the founder's list (04 to 07, 16 and 17 kept; 10 and 15 named for him), plus the summary's; numbered 01 to 19 in the task #502 order", () => {
+  it("are the founder's list, 01 to 15 (04 to 07, 16 and 17 kept); 10 and 15 named for him", () => {
     const want: Record<string, string> = {
       business: "Company description", notes: "Strengths and weaknesses", price: "Price, technicals and returns", quarter: "Latest quarterly results",
       financials: "Profit & loss, balance sheet and cash flow", trends: "Sales, profit and cash over the years", segments: "Revenue by business segment",
@@ -24,8 +24,8 @@ describe("1 · the sections' names", () => {
       ownership: "Shareholding pattern", peers: "Comparison with peers", sector: "Industry analysis", macro: "Macro impact on the sector",
       news: "Exchange filings and news", community: "Community discussions",
     };
-    expect(HEADING).toEqual({ summary: "At a glance", ...want });   // task #502 R1: the summary's heading
-    expect(NAV.map(([id]) => sectionNo(id))).toEqual(Array.from({ length: 19 }, (_, i) => String(i + 1).padStart(2, "0")));   // task #502: the numbers follow the R3 order
+    expect(HEADING).toEqual(want);
+    expect(Object.keys(want).map((id) => sectionNo(id))).toEqual(Array.from({ length: 17 }, (_, i) => String(i + 1).padStart(2, "0")));
   });
   it("the section bar, the All sections panel and a phone's closed rows use a short form of the same name", () => {
     const bar = Object.fromEntries(NAV.map(([id, l]) => [id, l]));

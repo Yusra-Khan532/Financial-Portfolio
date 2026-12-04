@@ -9,6 +9,10 @@
 /* Corners, type, widths and controls. `:root[data-theme]` gives these the same weight as the older theme layers' blocks, and
    loading later makes them win (calm.css used to set --r-card: 16px here). */
 :root, :root[data-theme] {
+  /* Task #508: every (i) button, wherever it is, reads clearly: the letter in the secondary text colour, the ring in the same colour at 72%
+     (about 4.5:1 on the light site and 7:1 on the dark one, against 2.1:1 and 2.5:1 before). --muted changes with the theme, so these follow it. */
+  --ui-info-ink: var(--muted);
+  --ui-info-ring: color-mix(in srgb, var(--muted) 72%, transparent);
   /* Corners: four values, nothing else (plus 50% for round icon buttons and avatars) */
   --ui-r-mark: 4px;      /* marks under 32px tall: heat squares, tags inside table rows */
   --r-ctl: 12px;         /* buttons, inputs, small cards */
@@ -118,30 +122,6 @@
 :root:not([data-theme="light"]) {
   --ui-crown: #d9b96c;
   --ui-crown-ink: #1c1a15;
-}
-
-/* Task #496 (company history timeline, section 01 of the company report): an annual-report look: off-white paper, deep navy ink (#0B192C, the
-   brand navy), a subtle dark teal accent for the line, markers and the selected card. Used only by styles/history-496.css (cht-). */
-:root, :root[data-theme="light"] {
-  --ui-hist-paper: #fbfaf6;
-  --ui-hist-card: #ffffff;
-  --ui-hist-ink: #0b192c;
-  --ui-hist-soft: #4a5566;
-  --ui-hist-teal: #0f5c5c;
-  --ui-hist-teal-soft: rgba(15, 92, 92, .10);
-  --ui-hist-line: #d9d6cc;
-  --ui-hist-shadow: rgba(11, 25, 44, .10);
-}
-:root[data-theme="dark"],
-:root:not([data-theme="light"]) {
-  --ui-hist-paper: var(--s1);          /* in dark the paper is the site's own dark surface, so the section sits in the page */
-  --ui-hist-card: var(--s2);
-  --ui-hist-ink: #e8edf3;
-  --ui-hist-soft: #a9b4c2;
-  --ui-hist-teal: #4fb3ac;
-  --ui-hist-teal-soft: rgba(79, 179, 172, .14);
-  --ui-hist-line: var(--border);
-  --ui-hist-shadow: rgba(0, 0, 0, .35);
 }
 
 /* Task #504 (Advanced stock screener, developer file 45, S13-S15): an open screen's crown drawn light on the gold badge and in the title's gold medallion

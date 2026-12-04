@@ -148,7 +148,6 @@
 @media (min-width: 1100px) {
   .co-report:not([data-layout="side"]) :is(.tbs, .pzs, .sbp) { display: none !important; }
   .co-report[data-layout="side"] .hx.hx-d:not(.tbs) { display: none !important; }
-  .co-report[data-layout="side"] section.band.hero > .wrap > .rsum502 { display: none !important; }   /* "At a glance" is not part of side by side (dev-44c removes it) */
   .co-report[data-layout="side"]:not([data-prism-card="open"]) .pz-pair { display: none !important; }   /* the score history always shows */
   .co-report[data-layout="side"] section.band.hero { container: hero / inline-size; }
 }

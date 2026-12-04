@@ -10,7 +10,7 @@ const css = readFileSync(join(__dirname, "..", "styles", "nav43.css"), "utf8").r
 describe("task #300: the menus' i and page names (task #499's menus)", () => {
   it("never hides a row's i until hover", () => {
     expect(css).not.toMatch(/\.nv-i[^{]*\{[^}]*(opacity:\s*0|visibility:\s*hidden|display:\s*none)/);
-    expect(css).toMatch(/\.nv-i \{[^}]*color: var\(--faint\)/);
+    expect(css).toMatch(/\.nv-i \{[^}]*color: var\(--ui-info-ink\)/);   // task #508: the clearer i colour everywhere
   });
   it("keeps a page name on one line", () => {
     expect(css).toMatch(/\.nv-row-t \{ min-width: 0; white-space: nowrap;/);

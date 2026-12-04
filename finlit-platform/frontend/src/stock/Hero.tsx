@@ -106,7 +106,7 @@ function CompanyColumn({ s, jump, acts }: { s: Summary; jump: (id: string) => vo
   );
 }
 
-export function Hero({ s, ratios, jump, summary }: { s: Summary; ratios?: Ratios; jump: (id: string) => void; summary?: React.ReactNode }) {
+export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (id: string) => void }) {
   const { toast } = useUI();
   const { seesAll, effPlan, prismIn, watch, toggleWatch, has } = useReportHeader(s);
   const p = s.profile;
@@ -158,9 +158,6 @@ export function Hero({ s, ratios, jump, summary }: { s: Summary; ratios?: Ratios
             "Show the Prism card". Not drawn in Full view. */}
         {side && <CompanyColumn s={s} jump={jump} acts={acts} />}
         {side && <div className="sbp"><p className="sbp-pk"><b>Against peers</b><span>12 months</span></p><LeadLine symbol={p.symbol} jump={jump} /></div>}
-
-        {/* Task #502 R1 (developer file 44): the five-line summary comes first, before the FinLit Prism card (side by side does not show it: task532b.css §5) */}
-        {summary}
 
         {side && <PrismBox symbol={s.profile.symbol} name={p.name} statement={s.meta.statement} open={lay.cardOpen} onToggle={() => lay.setCardOpen(!lay.cardOpen)} />}
 

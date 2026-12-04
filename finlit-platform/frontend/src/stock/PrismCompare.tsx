@@ -18,8 +18,6 @@ import { CardSkeleton, FundamentalSection, TechnicalSection } from "./PrismCardV
 import { PrismAiSummary } from "./PrismAiSummary";   // task #228: the AI summary button under the two cards
 import { type CardPart } from "./prismCardLogic";
 import { PLAN_FOR_PRISM } from "../lib/planGates";
-import { sectionNo } from "../lib/sectionNav";   // task #502 R2: Scores carries its number like every other section
-import "../styles/task502top.css";
 import { buttonClass } from "../components/ui";
 import "../styles/prism-compare.css";
 import "../styles/prism-card.css";
@@ -114,7 +112,7 @@ export function PrismCompare({ symbol, name, statement }: { symbol: string; name
   if (state?.kind === "hidden" || (state?.kind === "locked" && gold)) return null;
   // task #502 (dev-44 R21): the rating's status (Rated, Provisional rating, Not rated) sits in the card's header next to GOLD and Consolidated; it was a
   // lone pill centred under the fundamental gauge
-  const head = (note?: string, st?: PrismLatest["rating"]["status"]) => <header className="dk-head"><div className="dk-ht">{sectionNo("prism") && <span className="dk-no" aria-hidden="true">{sectionNo("prism")}</span>}<span className="eyebrow">FinLit Prism</span><span className="tier gold">Gold</span>{note && <span className="dk-chip">{note}</span>}{st && <span className={"dk-chip pz-status " + st.toLowerCase().replace(" ", "-")}>{STATUS[st]}</span>}</div><div className="dk-hm"><Link to="/glossary#finlit-prism">What the score means</Link></div></header>;
+  const head = (note?: string, st?: PrismLatest["rating"]["status"]) => <header className="dk-head"><div className="dk-ht"><span className="eyebrow">FinLit Prism</span><span className="tier gold">Gold</span>{note && <span className="dk-chip">{note}</span>}{st && <span className={"dk-chip pz-status " + st.toLowerCase().replace(" ", "-")}>{STATUS[st]}</span>}</div><div className="dk-hm"><Link to="/glossary#finlit-prism">What the score means</Link></div></header>;
   const ex = partsOf(EXAMPLE).parts;
   return (
     <section className="report dk-card pz-right" id="prism" aria-label={`FinLit Prism rating for ${name}`}>

@@ -191,7 +191,7 @@
 .qb-lbl { display: block; font: 600 var(--fs-12) var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
 /* (i): one size and look on this page; the shared popover (fixed, so never clipped) is narrower here */
-.qbv .info { width: 16px; height: 16px; font-size: var(--fs-12); border-color: var(--border-strong); color: var(--muted); background: var(--s2); font-style: normal; font-family: var(--sans); }
+.qbv .info { width: 16px; height: 16px; font-size: var(--fs-12); border-color: var(--ui-info-ring); color: var(--ui-info-ink); background: var(--s2); font-style: normal; font-family: var(--sans); }
 .qbv .info:hover, .qbv .info:focus-visible { background: var(--qb-mint-t); color: var(--qb-mint); border-color: var(--qb-mint); }
 :root:has(.qbv) .pop { width: min(240px, calc(100vw - 32px)); font-size: var(--fs-12); line-height: 1.5; padding: 10px 12px; }
 
