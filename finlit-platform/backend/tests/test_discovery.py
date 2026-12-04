@@ -391,7 +391,7 @@ async def test_the_page_route_lists_themes_then_one_theme_then_one_company(store
             r = await c.get("/api/discovery")
             assert r.status_code == 200 and r.headers["cache-control"] == "public, max-age=600"
             d = r.json()
-            assert len(d["themes"]) == 21 and d["companies"] == 2 and "not proof of material business exposure" in d["caution"]
+            assert len(d["themes"]) == len(K.THEMES) == 35 and d["companies"] == 2   # task #495: the directory's themes and "not proof of material business exposure" in d["caution"]
             solar = next(t for t in d["themes"] if t["name"] == "Solar Technology")
             assert solar["primary"] == 1 and solar["preview"] == ["Acme Solar Ltd"] and "companies" not in solar
             assert set(solar["tone"]) == {"label", "positive", "mixed", "negative", "rated"}       # task #245: the theme's tone chip
