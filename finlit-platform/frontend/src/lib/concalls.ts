@@ -28,7 +28,7 @@ export type CallList = {
   /** task #306 */ offset?: number; facets?: Facets | null; have?: Record<Has, number> | null; days?: Record<string, number>;
 };
 export type Transcript = { symbol: string; link: string; title?: string | null; filed: string; pages: string[]; why?: string; source?: string };
-export type Summary = { text: string; source: "transcript" | "presentation"; link: string; written: string | null; cached: boolean; rewritten?: boolean; limit: number; used: number; left: number; resets: string; disclaimer: string };
+export type Summary = { text: string; source: "transcript" | "presentation"; link: string; written: string | null; cached: boolean; rewritten?: boolean; again?: boolean; limit: number; used: number; left: number; resets: string; disclaimer: string };
 
 export const PAGE = 30;
 
@@ -58,7 +58,16 @@ export const useTranscript = (link: string | null) =>
   useQuery<Transcript, ApiError>({ queryKey: ["concall-transcript", link], queryFn: () => apiGet<Transcript>(`/api/concalls/transcript?link=${encodeURIComponent(link!)}`),
     enabled: !!link, staleTime: 3_600_000, retry: 1 });
 
-export const writeSummary = (link: string) => apiSend<Summary>("POST", "/api/concalls/summary", { link });
+export const writeSummary = (link: string, again = false) => apiSend<Summary>("POST", "/api/concalls/summary", again ? { link, again: true } : { link });
+
+/** Task #510: the calls whose AI summary this member has (kept with the account, so on every login and device), and whether each was left shown or
+ *  hidden. A visitor has none. */
+export type MySummary = { link: string; shown: boolean };
+export function useMySummaries(enabled: boolean) {
+  const q = useQuery<{ items: MySummary[] }, ApiError>({ queryKey: ["concall-my-summaries"], queryFn: () => apiGet("/api/concalls/summary/mine"), enabled, staleTime: 60_000 });
+  return new Map((q.data?.items ?? []).map((m) => [m.link, m.shown]));
+}
+export const setSummaryShown = (link: string, shown: boolean) => apiSend<{ ok: boolean; shown: boolean }>("POST", "/api/concalls/summary/shown", { link, shown });
 
 /** The PDF served from this site, so the page can show it in place (the exchange's archive refuses to be shown inside another site). */
 export const fileUrl = (link: string) => apiUrl(`/api/concalls/file?link=${encodeURIComponent(link)}`);

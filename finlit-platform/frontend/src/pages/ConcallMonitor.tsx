@@ -12,13 +12,14 @@
 // Styles: styles/concall-compact.css (p4-), discovery/discover.css (dbx-).
 import { AiFeedback } from "../components/AiFeedback";   // task #366
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { CoLogo } from "../components/CoLogo";
 import { useAuth } from "../lib/auth";
 import { useDocTitle } from "../lib/title";
 import { ApiError } from "../lib/api";
-import { dayLabel, fileUrl, filedDay, shortDay, summaryBlocks, timeText, useCalls, writeSummary,
+import { dayLabel, fileUrl, filedDay, setSummaryShown, shortDay, summaryBlocks, timeText, useCalls, useMySummaries, writeSummary,
   type Call, type CallList, type Has, type Scope, type Sort, type Summary, type Tab } from "../lib/concalls";
 import { downloadSummaryPdf } from "../lib/summaryPdf";
 import { PAGE_REF, pageItems } from "../lib/pageRefs";
@@ -69,18 +70,26 @@ function PptPanel({ c }: { c: Call }) {
     </div>);
 }
 
-function SummaryPanel({ c }: { c: Call }) {
+function SummaryPanel({ c, mine = false, onHide }: { c: Call; mine?: boolean; onHide?: () => void }) {
   const { user, plan } = useAuth();
   const [state, setState] = useState<{ s?: Summary; err?: string; again?: boolean; busy?: boolean }>({});
   const [pdf, setPdf] = useState<"" | "busy" | "failed">("");
   const asked = useRef(false);
   const link = c.summary.link;
   const allowed = !!user && plan !== "basic";
+  const qc = useQueryClient();
+  const [redo, setRedo] = useState<"" | "ask" | "busy" | string>("");   // task #510: "Write it again" (the member is not satisfied)
   const ask = useCallback((l: string) => {
     setState({ busy: true });
     // Task #466: a refusal that is final (no plan, no summaries left, a scan with no text) is not offered again; a failure of the moment is.
-    writeSummary(l).then((s) => setState({ s }), (e: ApiError) => setState({ err: e.body?.detail || e.message, again: !(e.status === 403 || e.status === 404 || e.status === 422 || e.status === 429) }));
-  }, []);
+    writeSummary(l).then((s) => { setState({ s }); qc.invalidateQueries({ queryKey: ["concall-my-summaries"] }); },   // task #510: now one of the member's summaries
+      (e: ApiError) => setState({ err: e.body?.detail || e.message, again: !(e.status === 403 || e.status === 404 || e.status === 422 || e.status === 429) }));
+  }, [qc]);
+  const writeAgain = (l: string) => {
+    setRedo("busy");
+    // the stored summary stays on screen while the new one is written; if it cannot be written, it stays and nothing is used
+    writeSummary(l, true).then((s) => { setState({ s }); setRedo(""); }, (e: ApiError) => setRedo(e.body?.detail || e.message));
+  };
   useEffect(() => {
     if (!link || !allowed || asked.current) return;
     asked.current = true;
@@ -89,7 +98,7 @@ function SummaryPanel({ c }: { c: Call }) {
   if (!link) return <Why text={c.summary.why || "Nothing to summarise yet."} />;
   if (!user) return <p className="ccm-why">AI summaries are for signed-in members on a paid plan. <Link to="/login">Sign in</Link></p>;
   if (!allowed) return <p className="ccm-why">AI summaries are part of the paid plans (10 a month). <Link to="/plans">See the plans</Link></p>;
-  if (state.busy) return <p className="ccm-why">Writing the summary from the {c.summary.source}…</p>;
+  if (state.busy) return <p className="ccm-why">{mine ? "Opening your saved summary…" : `Writing the summary from the ${c.summary.source}…`}</p>;
   if (state.err) return (
     <p className="ccm-why" role="note">{state.err}
       {state.again ? <> <button type="button" className="ccm-link" onClick={() => ask(link)}>Try again</button></> : null}
@@ -104,6 +113,8 @@ function SummaryPanel({ c }: { c: Call }) {
   };
   return (
     <div className="ccm-sum">
+      {onHide && <div className="ccm-sumbar"><span>{s.cached || mine ? "Your saved AI summary" : "Your AI summary"}</span>
+        <button type="button" className="ccm-link ccm-tgl" aria-expanded="true" onClick={onHide}>Hide summary <span aria-hidden="true">▴</span></button></div>}
       {summaryBlocks(s.text).map((b, i) => "h" in b ? (b.sub ? <h5 key={i}>{b.h}</h5> : <h4 key={i}>{b.h}</h4>)
         : <p key={i} className="ccm-li" dangerouslySetInnerHTML={{ __html: pageRefs(bold(b.li)) }} />)}
       <div className="ccm-dl">
@@ -114,7 +125,13 @@ function SummaryPanel({ c }: { c: Call }) {
       </div>
       <p className="ccm-src">Written by FinLit AI from the {s.source === "transcript" ? "call's transcript" : "investor presentation (no transcript filed yet)"}
         {s.rewritten ? " · rewritten in the new, fuller form; none of your summaries was used"
+          : s.again ? ` · written again at your request · ${s.used} of ${s.limit} AI summaries used this month`
           : s.cached ? " · opened free (written earlier)" : ` · ${s.used} of ${s.limit} AI summaries used this month`}</p>
+      {link && <p className="ccm-redo">{redo === "busy" ? "Writing a new summary…"
+        : redo === "ask" ? <>A new summary uses one of your {s.limit} this month ({s.left} left) and replaces this one.{" "}
+            <button type="button" className="ccm-link" onClick={() => writeAgain(link)}>Write it again</button>{" · "}<button type="button" className="ccm-link" onClick={() => setRedo("")}>Keep this one</button></>
+        : redo ? <span role="note">{redo}</span>
+        : <>Not satisfied with it? <button type="button" className="ccm-link" onClick={() => setRedo("ask")}>Write it again</button></>}</p>}
       <p className="ccm-disc">{s.disclaimer}</p>
       {link && <AiFeedback surface="concall_summary" refKey={link} text={s.text} label="this summary" />}
     </div>);
@@ -140,6 +157,17 @@ const whyOf = (c: Call, p: Panel) => (p === "summary" ? c.summary.why : c.ppt.wh
  *  company, so the row shows its date (there are no day headings then). */
 export function CallCard({ c, az = false }: { c: Call; az?: boolean }) {
   const [open, setOpen] = useState<Panel | null>(null);
+  // Task #510: a call whose AI summary the member already has opens with it shown (or hidden, as they left it) on every login; never written again
+  const { user, plan } = useAuth();
+  const mineMap = useMySummaries(!!user && plan !== "basic");
+  const link = c.summary.link;
+  const mine = link ? mineMap.get(link) : undefined;
+  const seeded = useRef(false);
+  useEffect(() => { if (mine !== undefined && !seeded.current) { seeded.current = true; if (mine) setOpen((o) => o ?? "summary"); } }, [mine]);
+  const showSummary = (on: boolean) => {
+    setOpen(on ? "summary" : null);
+    if (link && mine !== undefined) void setSummaryShown(link, on).catch(() => {});   // kept with the account; the page works on if it fails
+  };
   const id = `ccm-${c.id.replace(/[^A-Za-z0-9]/g, "-")}`;
   const time = timeText(c.timeLabel);
   return (
@@ -164,15 +192,17 @@ export function CallCard({ c, az = false }: { c: Call; az?: boolean }) {
             return (
               <button key={p} type="button" className={"p4-ab p4-ab-" + p + (ok ? "" : " off") + (open === p ? " on" : "")} aria-expanded={open === p} aria-controls={`${id}-p`}
                 aria-disabled={!ok} aria-label={ok ? undefined : `${LABEL[p]}: ${whyOf(c, p) || "not available"}`} title={ok ? undefined : whyOf(c, p)}
-                onClick={() => setOpen(open === p ? null : p)}>{ICON[p]}<span>{LABEL[p]}</span></button>);
+                onClick={() => (p === "summary" ? showSummary(open !== "summary") : setOpen(open === p ? null : p))}>{ICON[p]}<span>{LABEL[p]}</span></button>);
           })}
         </div>
       </div>
       {c.dateNote && !c.date ? <p className="ccm-note">{c.dateNote}</p> : null}
       {open ? (
         <div className="ccm-panel" id={`${id}-p`} role="region" aria-label={`${LABEL[open]}: ${c.name}`}>
-          {open === "ppt" ? <PptPanel c={c} /> : <SummaryPanel c={c} />}
-        </div>) : null}
+          {open === "ppt" ? <PptPanel c={c} /> : <SummaryPanel c={c} mine={mine !== undefined} onHide={() => showSummary(false)} />}
+        </div>) : mine !== undefined ? (
+        <div className="ccm-sumbar is-hidden"><span>Your AI summary is saved</span>
+          <button type="button" className="ccm-link ccm-tgl" aria-expanded="false" aria-controls={`${id}-p`} onClick={() => showSummary(true)}>Show summary <span aria-hidden="true">▾</span></button></div>) : null}
     </article>
   );
 }
