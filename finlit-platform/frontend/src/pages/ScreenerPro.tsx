@@ -13,7 +13,8 @@ import { limitsFor, useAuth } from "../lib/auth";
 import { ratioSentence } from "../components/screener/CustomRatio";
 import { RatioDrawer, type Draft } from "../components/screener/RatioDrawer";
 import { EXAMPLES as RATIO_EXAMPLES, valueText } from "../lib/customRatio";
-import { apiSend } from "../lib/api";
+import { apiSend, type Glossary } from "../lib/api";
+import { Info } from "../components/Info";
 import { decodeRatios, encodeRatios, loadRatios, saveRatios, loadSavedRatios, storeSavedRatios, ratioLabel, type CustomRatio, activeCount, linkLevels, takenOffLine, cellTone, chipColumn, colourColumns, colourNote, dataLine, decodeState, emptyReason, encodeState, firstPeriod, fmtMetric, loadCols, norm, stack, standardColumns, storeCols, tableColumns, toBody, useCatalog, useReady, useScreen, type Catalog, type MetricInfo, type PState, type Range, type ReadyScreen } from "../lib/proscreen";
 import { screens, useSavedScreens, type SavedScreen } from "../lib/screens";
 import { CAP_BUCKETS } from "../lib/capBuckets";
@@ -315,6 +316,12 @@ export function ScreenerPro() {
     screens.save(n, { ...f, sort: sort.key, dir: sort.dir, cols: cols ?? undefined } as never, max, tell); setSaveName(""); setSaveOpen(null);
     toast(tell ? `Saved “${n}”. After each close we send you a message naming the companies that join or leave it.` : `Saved “${n}”. It is under Ready-made screens, My screens.`);
   };
+  // Task #500: an (i) in the Save screen box says what saving does: the filters are kept under a name, not today's list of companies.
+  const saveInfo: Glossary = { key: "save-screen", label: "Save screen", what: "Saves the filters you have set on this page under a name you choose: your rules, the ready-made screens that are on, the size, sector, industry and index picks, the sort and the columns.",
+    lines: ["It saves the filters, not today's list: when you open it again, the companies are found afresh with the latest figures.",
+      "Your saved screens are under Saved screens in the filters panel; open one to bring back the same filters.",
+      `Kept in this browser. ${saved.length ? `You have ${nf(saved.length, 0)} saved; your` : "Your"} plan keeps up to ${nf(limitsFor(uiPlan).screens, 0)} screens.`],
+    read: "Set at least one filter first; the button turns on once a filter is set." };
   const openSave = (mode: "save" | "tell") => {
     if (mode === "tell" && !user) { toast("Sign in to get a message when a company joins your screen."); nav(`/login?next=${encodeURIComponent("/screener" + (params.get("s") ? `?s=${params.get("s")}` : ""))}`); return; }
     setSaveName((x) => x || from || ""); setSaveOpen(saveOpen === mode ? null : mode);
@@ -493,7 +500,7 @@ export function ScreenerPro() {
             <div className="ssw-rhd">
               <div className="ssw-ttl"><h2 aria-live="polite"><b>{res.isLoading || !res.data ? "…" : nf(total, 0)}</b> {total === 1 ? "company" : "companies"}</h2><p className="ssw-sub">{sub}</p></div>
               <div className="ssw-acts">
-                <span className="ssw-pop"><button type="button" className="btn" aria-expanded={saveOpen === "save"} onClick={() => openSave("save")} disabled={!nActive} title={nActive ? undefined : "Add a rule first"}><Icon name="star" />Save screen</button>
+                <span className="ssw-pop"><span className="ssw-save"><button type="button" className="btn" aria-expanded={saveOpen === "save"} onClick={() => openSave("save")} disabled={!nActive} title={nActive ? undefined : "Add a rule first"}><Icon name="star" />Save screen</button><Info g={saveInfo} /></span>
                   <button type="button" className="btn" aria-expanded={saveOpen === "tell"} onClick={() => openSave("tell")} disabled={!nActive} title={nActive ? undefined : "Add a rule first"}><Icon name="bell" />Tell me when a company joins</button>
                   {saveOpen && <span className="ssw-popb" role="group" aria-label={saveOpen === "tell" ? "Tell me when a company joins" : "Save screen"}>
                     {saveOpen === "tell" && <small className="ssw-popn">After each close you get a message in the site's inbox (the bell) naming the companies that joined or left this screen. Messages only; turn them off under My screens.</small>}

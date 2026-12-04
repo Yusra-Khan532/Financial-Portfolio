@@ -310,3 +310,10 @@
 .ssw-sel .ssw-ft { font-weight: 600; color: var(--text); white-space: nowrap; }
 .ssw-sel .ssw-fv { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ssw-sel[aria-expanded="true"] .ssw-fv { color: var(--text); }
+/* Task #500: Save screen and its (i) in one box. The box carries the button's border; the (i) stays clear and works while Save screen waits for a filter. */
+.ssw-save { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: transparent; }
+:root:not([data-theme="light"]) .ssw-save { background: var(--s2); }   /* the fill a plain button has on the dark site */
+:root .wrap.ssw .ssw-save > .btn:not(.primary) { height: 38px; border: 0; border-radius: var(--r-ctl) 0 0 var(--r-ctl); background: transparent; box-shadow: none; padding-right: 8px; }   /* 38px + the box's border = the 40px of Tell me */
+.ssw-save > .info { margin: 0 12px 0 2px; }
+.ssw-save:has(> .btn:disabled) { border-color: color-mix(in srgb, var(--border-strong) 55%, transparent); }
+.ssw-save:focus-within { border-color: var(--gold); }

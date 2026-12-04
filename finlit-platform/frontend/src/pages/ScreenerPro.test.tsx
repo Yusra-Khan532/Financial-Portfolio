@@ -199,7 +199,7 @@ describe("the head and the ready-made screens (file 04 §2, §8)", () => {
   it("My screens: Save screen lists it, Open brings back the same rules, Delete removes it", async () => {
     mount(); await ready();
     await addRule("Return on equity");
-    fireEvent.click(screen.getByRole("button", { name: /Save screen/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Save screen" }));
     fireEvent.change(screen.getByLabelText("Screen name"), { target: { value: "My ROE" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     openTab(/^Ready-made/); fireEvent.click(screen.getByRole("tab", { name: /My screens/ }));
@@ -350,7 +350,7 @@ describe("Tell me when a company joins (file 04 §9)", () => {
     expect(screen.getByRole("group", { name: "Tell me when a company joins" }).textContent).toMatch(/joined or left/);
     fireEvent.change(screen.getByLabelText("Screen name"), { target: { value: "Told" } });
     fireEvent.click(screen.getByRole("button", { name: "Save and tell me" }));
-    fireEvent.click(screen.getByRole("button", { name: /Save screen/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Save screen" }));
     fireEvent.change(screen.getByLabelText("Screen name"), { target: { value: "Quiet" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     const kept = JSON.parse(localStorage.getItem("finlit-saved-screens") || "[]") as { name: string; notify?: boolean }[];
@@ -1020,6 +1020,58 @@ describe("task #384: the three red boxes (filter panel scrollbar, divider button
     expect(rules).toMatch(/\.cz-btn\.cz-at-box \{ width: 40px; height: 40px; top: calc\(var\(--cz-dt, 0px\) \+ 17px\); right: calc\(var\(--cz-dr, 0px\) \+ 18px\); \}/);
     mount(""); await ready();
     const pop = document.querySelector(".ssw-res .ssw-rhd .ssw-acts .ssw-pop") as HTMLElement;
-    expect([...pop.querySelectorAll(":scope > button")].map((b) => b.textContent)).toEqual(["Save screen", "Tell me when a company joins"]);   // nothing else changed
+    expect([...pop.querySelectorAll(":scope > button, :scope > .ssw-save > .btn")].map((b) => b.textContent)).toEqual(["Save screen", "Tell me when a company joins"]);   // nothing else changed (task #500: Save screen sits in its box with its i)
+  });
+});
+
+describe("task #500: an i in the Save screen box says what Save screen means", () => {
+  it("1. the i button is in the same box as Save screen", async () => {
+    mount(""); await ready();
+    const box = document.querySelector(".ssw-acts .ssw-save") as HTMLElement;
+    expect(box).toBeTruthy();
+    expect(within(box).getByRole("button", { name: "Save screen" })).toBeTruthy();
+    const info = within(box).getByRole("button", { name: "What is Save screen?" });
+    expect(info.className).toBe("info"); expect(info.textContent).toBe("i");
+    expect(box.querySelector(".btn .info")).toBeNull();                 // two buttons side by side in one box, never a button inside a button
+  });
+  it("2 and 3. it tells what Save screen means: the filters are saved, under a name, not today's list; where they are; the plan's number", async () => {
+    mount(""); await ready();
+    const { InfoProvider } = await import("../components/Info");
+    cleanup();
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(<QueryClientProvider client={qc}><InfoProvider><MemoryRouter initialEntries={["/screener"]}><Routes><Route path="/screener" element={<ScreenerPro />} /></Routes></MemoryRouter></InfoProvider></QueryClientProvider>);
+    await ready();
+    fireEvent.mouseEnter(screen.getByRole("button", { name: "What is Save screen?" }));
+    const pop = screen.getByRole("tooltip");
+    expect(pop.hidden).toBe(false);
+    expect(pop.textContent).toContain("Save screen");
+    expect(pop.textContent).toMatch(/Saves the filters you have set on this page under a name you choose/);
+    expect(pop.textContent).toMatch(/It saves the filters, not today's list/);
+    expect(pop.textContent).toMatch(/under Saved screens in the filters panel/);
+    expect(pop.textContent).toMatch(/Kept in this browser\. (You have \d+ saved; your|Your) plan keeps up to 5 screens\./);    // from the plan's own limit (mocked as 5 here)
+    expect(pop.textContent).not.toMatch(/\b(buy|sell|hold|best|target)\b/i);
+  });
+  it("upgrade: once screens are saved, the i says how many of the plan's number are used", async () => {
+    localStorage.setItem("finlit-saved-screens", JSON.stringify([{ name: "Mine", state: { ranges: { roe: { min: 15 } } } }]));
+    const { screens } = await import("../lib/screens");
+    screens.save("Mine", norm({ ranges: { roe: { min: 15 } } }) as never, 5, false);
+    const { InfoProvider } = await import("../components/Info");
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(<QueryClientProvider client={qc}><InfoProvider><MemoryRouter initialEntries={["/screener"]}><Routes><Route path="/screener" element={<ScreenerPro />} /></Routes></MemoryRouter></InfoProvider></QueryClientProvider>);
+    await ready();
+    fireEvent.mouseEnter(screen.getByRole("button", { name: "What is Save screen?" }));
+    const n = screens.get().length; expect(n).toBeGreaterThan(0);
+    expect(screen.getByRole("tooltip").textContent).toContain(`You have ${n} saved; your plan keeps up to 5 screens.`);
+    screens.remove("Mine");
+  });
+  it("the i works while Save screen waits for a filter (the button is off, the i is not)", async () => {
+    mount(""); await ready();
+    expect((screen.getByRole("button", { name: "Save screen" }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole("button", { name: "What is Save screen?" }) as HTMLButtonElement).disabled).toBe(false);
+  });
+  it("the box's style is scoped to it and keeps the button's border and corners", () => {
+    const css = readFileSync(join(process.cwd(), "src/styles/stockscreener.css"), "utf8");
+    expect(css).toMatch(/\.ssw-save \{[^}]*display: inline-flex;[^}]*border: 1px solid var\(--border-strong\);[^}]*border-radius: var\(--r-ctl\);/);
+    expect(css).toMatch(/\.ssw-save > \.btn:not\(\.primary\) \{[^}]*height: 38px;[^}]*border: 0;[^}]*background: transparent;/);
   });
 });
