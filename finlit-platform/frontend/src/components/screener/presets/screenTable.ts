@@ -3,12 +3,12 @@
 //   is-y       scrolled down inside the box (the header casts a shadow)
 //   is-more-r  more columns to the right (a soft right edge)
 //   --psx-fz   the width of the frozen columns, so a group's name rides along beside them (.psx3-gl)
-//   .psx3-hw   on a column heading longer than 176 px: it wraps to two balanced lines instead of widening its column
+//   .psx3-hw   on a column heading longer than 176 px (112 px in a screen's slim table, S19): it wraps to two balanced lines instead of widening its column
 // The box's table can arrive after the box (the full table loads in Expand table), so a change of the box's children is watched too.
 // The classes and --psx-fz go on `mark` (the box itself, or a wrapper React never re-renders): HScroll writes its box's className on every scroll.
 import { useEffect, type RefObject } from "react";
 
-const HEAD_MAX = 176;
+const HEAD_MAX = 176, HEAD_MAX_ONE = 112;   // S19: the slim table (.psx3-one) wraps a long heading sooner, so a screen's Table fits 1440 px
 
 export function attachScreenTable(box: HTMLElement | null, mark: HTMLElement | null = box): () => void {
   if (!box || !mark) return () => {};
@@ -29,7 +29,8 @@ export function attachScreenTable(box: HTMLElement | null, mark: HTMLElement | n
   };
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
   const markLongHeadings = () => {
-    box.querySelectorAll<HTMLElement>("thead tr.psx3-c th button").forEach((b) => { if (!b.classList.contains("psx3-hw") && b.scrollWidth > HEAD_MAX) b.classList.add("psx3-hw"); });
+    const max = box.querySelector("table.psx3-one") ? HEAD_MAX_ONE : HEAD_MAX;
+    box.querySelectorAll<HTMLElement>("thead tr.psx3-c th button").forEach((b) => { if (!b.classList.contains("psx3-hw") && b.scrollWidth > max) b.classList.add("psx3-hw"); });
   };
   const measure = () => { markLongHeadings(); mark.style.setProperty("--psx-fz", frozenWidth() + "px"); update(); };
   box.addEventListener("scroll", onScroll, { passive: true });

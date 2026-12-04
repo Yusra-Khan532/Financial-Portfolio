@@ -94,7 +94,9 @@ describe("P5: columns", () => {
   const cols = [C("price", "Price & size", "num2"), C("market_cap", "Price & size", "cr"), C("prism_final", "FinLit Prism"), C("prism_quality", "FinLit Prism"), C("prism_st_score", "Technical views"),
     C("ret_3m", "Returns", "pct"), C("added_on", "On this list", "date"), C("since_added_pct", "On this list", "since"), C("since_then_pct", "After this list", "since"), C("momentum", "This screen", "num1")];
   it("the Columns switches: Market cap, the pillars and Returns; a past date can add Latest price after Since then; nothing else is ever dropped", () => {
-    expect(shownColumns(cols, COLS_DEFAULT, true).map((c) => c.key)).toEqual(["price", "market_cap", "prism_final", "prism_quality", "prism_st_score", "added_on", "since_added_pct", "since_then_pct", "momentum"]);
+    // task #504 (S19): Market cap starts off (still in Columns); switched on it comes back in its place
+    expect(shownColumns(cols, COLS_DEFAULT, true).map((c) => c.key)).toEqual(["price", "prism_final", "prism_quality", "prism_st_score", "added_on", "since_added_pct", "since_then_pct", "momentum"]);
+    expect(shownColumns(cols, { ...COLS_DEFAULT, cap: true }, true).map((c) => c.key)).toEqual(["price", "market_cap", "prism_final", "prism_quality", "prism_st_score", "added_on", "since_added_pct", "since_then_pct", "momentum"]);
     expect(shownColumns(cols, { ...COLS_DEFAULT, cap: false, fund: false, tech: false, returns: true, latest: true }, true).map((c) => c.key))
       .toEqual(["price", "prism_final", "ret_3m", "added_on", "since_added_pct", "since_then_pct", "price_latest", "momentum"]);
   });

@@ -314,11 +314,14 @@ def test_the_scans_take_the_exchange_closes_first_then_the_providers():
     assert out["c"] == [100.0, 101.0, 103.0, 104.0] and out["v"][1:3] == [900, 950]      # 25 and 26 Nov from the exchange, never the provider's 999
 
 
-def test_the_pattern_scans_take_the_day_the_official_closes_cover_not_only_dhans():
+def test_the_pattern_scans_take_the_day_the_official_closes_cover_not_only_dhans(monkeypatch):
     """3 Dec 2026: the official 3 Dec closes were in daily_candles at 16:42 IST and the lists were built on 3 Dec at 17:40, but Dhan's newest session (the
     technicals job's target) was still 2 Dec, so the 12 chart-pattern screens said 2 Dec beside every other list's 3 Dec (self-check C5 and C8)."""
+    from finlit import prism_technical
     from finlit.presets import service
     from finlit.prism_technical import TARGET_KEY
+    # the clock is the evening of 3 Dec, as in the case above: on the real clock, from 4 Dec's close the stored "expected 3 Dec" no longer counts and the test failed
+    monkeypatch.setattr(prism_technical, "expected_session", lambda now=None: date(2026, 12, 3))
     d2, d3 = date(2026, 12, 2), date(2026, 12, 3)
 
     class Pool:
