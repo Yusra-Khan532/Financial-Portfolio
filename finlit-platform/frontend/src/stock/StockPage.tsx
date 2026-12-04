@@ -47,6 +47,7 @@ import { ReportSummary } from "./ReportSummary";
 import { SectionHead } from "./Sections";
 import { activeSection } from "../lib/scrollSpy";
 import "../styles/task502top.css";
+import "../styles/task532b.css";   // task #532 (dev pack 44c): the top area in two layouts, under .co-report (after every sheet it adjusts)
 import { PreparingReport, type PreparingMode } from "./PreparingReport";
 import { coTitle, shortLabel } from "../lib/companyLabel";
 

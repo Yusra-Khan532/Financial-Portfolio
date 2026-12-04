@@ -23,6 +23,9 @@ import { useReportHeader } from "./useReportHeader";
 import { useClassification } from "../lib/taxonomy";
 import { fmtScore, ratingWord } from "../lib/prismTechnical";
 import { CoLogo } from "../components/CoLogo";
+import { useRef } from "react";
+import { useReportLayout, type ReportLayout } from "../lib/reportLayout";
+import { PrismBox } from "./PrismBox";
 
 const KPI_SPEC: [key: string, label: string, icon: string, color: string][] = [
   ["market_cap", "Market cap", "cap", "--p-growth"], ["pe", "P/E", "tag", "--p-quality"], ["pb", "P/B", "id", "--p-quality"], ["ev_ebitda", "EV/EBITDA", "gauge", "--p-quality"],
@@ -39,17 +42,94 @@ export function blankWhy(key: string, label: string, lender: boolean | undefined
   return { short: "Not reported", long: `${label}: the data provider sent no figure for this company.` };
 }
 
+/** Task #532 L1: the Layout control at the right of the page trail. Hidden below 1,100 px (there the page is always Full view; the choice is kept). */
+export function LayoutPick({ value, onPick, hidden }: { value: ReportLayout; onPick: (v: ReportLayout) => void; hidden?: boolean }) {
+  return (
+    <div className="lay-pick" role="group" aria-label="Layout of the top of the report" hidden={hidden || undefined}>
+      <span className="lay-k">Layout</span>
+      <button type="button" data-layout-pick="full" aria-pressed={value === "full"} title="The company box, then the full FinLit Prism card and the score history" onClick={() => onPick("full")}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="6" rx="1.5" /><rect x="4" y="14" width="16" height="6" rx="1.5" /></svg>Full view</button>
+      <button type="button" data-layout-pick="side" aria-pressed={value === "side"} title="The company box and the FinLit Prism scores side by side; the full card opens on request" onClick={() => onPick("side")}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="16" rx="1.5" /><rect x="13" y="4" width="7" height="16" rx="1.5" /></svg>Side by side</button>
+    </div>
+  );
+}
+
+/** The price, its change and the last trade time (or why no price is shown). */
+function PriceBlock({ s }: { s: Summary }) {
+  const q = s.quote, good = (q.change ?? 0) >= 0, cov = s.dataQuality.coverage;
+  return (
+    <div className="hxd-px">
+      <span className="hx-price"><span className="hx-rs">₹</span>{q.price == null ? MINUS : nf(q.price)}</span>
+      {q.change != null && <span className={"chip " + (good ? "up" : "down")}>{(q.change > 0 ? "+" : q.change < 0 ? MINUS : "") + nf(Math.abs(q.change))} · {signed(q.changePct)}</span>}
+      {q.price != null && tradeTime(q.asOf) && <span className="hx-asof" title="Time of the last trade in this price (NSE). It updates every 30 seconds while the market is open.">Last trade {tradeTime(q.asOf)}</span>}
+      {q.price == null && cov && cov.reasons.length > 0 && <span className="cov-note" role="note">No price shown: {cov.reasons[0]}.</span>}
+    </div>
+  );
+}
+
+const tradingLabel = (asOf: Date | null) => `Trading details · ${asOf && !Number.isNaN(+asOf) ? `NSE · ${dateIN(asOf.toISOString(), { day: "numeric", month: "short" })}, ${asOf.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST` : "NSE"}`;
+
+/** Task #532 B2: the industry path on one line, "Energy › Oil, Gas & Consumable Fuels › …", each level's name ("Macro sector", "Sector", …) on hover. */
+export function PathLine({ symbol, fallback }: { symbol: string; fallback?: string | null }) {
+  const c = useClassification(symbol).data;
+  if (c === undefined) return <p className="tbs-path" aria-busy="true" />;
+  if (!c || !c.source) return <p className="tbs-path"><span title="Industry">{fallback?.trim() || "Not classified"}</span></p>;
+  return (
+    <p className="tbs-path" aria-label={"NSE classification: " + LEVELS.map((l) => `${LEVEL_LABEL[l]} ${c[l] ?? "not shown"}`).join(", ")}>
+      {LEVELS.map((l, i) => <span key={l} className="tbs-lv">{i > 0 && <i aria-hidden="true">›</i>}<span title={c[l] ? LEVEL_LABEL[l] : `${LEVEL_LABEL[l]}: ${c.note ?? "not shown"}`}>{c[l] ?? "Not shown"}</span></span>)}
+    </p>
+  );
+}
+
+/** Task #532 B2: the company box shaped for the left column of side by side (class "hx hx-d tbs": the company box's own look). `acts` is the company
+ *  box's own row of four buttons (Set alert, Watchlist, Value (DCF), Share). */
+function CompanyColumn({ s, jump, acts }: { s: Summary; jump: (id: string) => void; acts: React.ReactNode }) {
+  const p = s.profile, asOf = s.quote.asOf ? new Date(s.quote.asOf) : null;
+  const cap = p.marketCapCr != null ? marketCapLine(p.marketCapCr)?.replace(/^Market cap /, "") : "Market cap not reported";
+  return (
+    <div className="hx hx-d tbs">
+      <div className="tbs-top">
+        <span className="hx-logo"><span className="badge"><CoLogo symbol={p.symbol} name={p.name} size={46} /></span></span>
+        <div className="tbs-n"><h1 className="hx-name ui-title">{p.name}</h1>
+          <p className="tbs-m"><span>{[p.nse || p.symbol, "NSE", p.bse ? `BSE ${p.bse}` : null].filter(Boolean).join(" · ")}</span><span title={marketCapText(p.marketCapCr) ?? undefined}>{cap}</span></p></div>
+        <PriceBlock s={s} />
+      </div>
+      <div className="tbs-row">{acts}</div>
+      <div className="tbs-foot">
+        <PathLine symbol={p.symbol} fallback={p.industry} />
+        <ThemeChips symbol={p.symbol} name={p.name} jump={jump} />
+        <TradingFacts s={s} part="warn" />
+        <details className="hxd-more xdd tbs-more"><summary>{tradingLabel(asOf)}<DropChev /></summary><TradingList s={s} /></details>
+      </div>
+    </div>
+  );
+}
+
 export function Hero({ s, ratios, jump, summary }: { s: Summary; ratios?: Ratios; jump: (id: string) => void; summary?: React.ReactNode }) {
   const { toast } = useUI();
   const { seesAll, effPlan, prismIn, watch, toggleWatch, has } = useReportHeader(s);
-  const q = s.quote, p = s.profile, good = (q.change ?? 0) >= 0, cov = s.dataQuality.coverage;
-  const asOf = q.asOf ? new Date(q.asOf) : null;
+  const p = s.profile;
+  // the four buttons, drawn in the company box of either layout
+  const acts = (
+    <span className="hx-acts icons"><div className="actions">
+      <AlertButton symbol={s.profile.symbol} className="ui-btn ui-btn--secondary ui-btn--sm" label="Set alert" />
+      <button className="ui-btn ui-btn--secondary ui-btn--sm" aria-pressed={watch} aria-label={watch ? "Watching" : "Watchlist"} onClick={toggleWatch}><Icon name="spark" /><span>{watch ? "Watching" : "Watchlist"}</span>{!has(PLAN_FOR_WATCHLIST) && <Icon name="lock" className="lk" />}</button>
+      <Link className="ui-btn ui-btn--secondary ui-btn--sm" to={`/dcf?sym=${encodeURIComponent(s.profile.symbol)}&load=1`} title="Value this company with the DCF calculator (Gold)"><Icon name="rupee" /><span>Value (DCF)</span>{!has("gold") && <Icon name="lock" className="lk" />}</Link>
+      <button className="ui-btn ui-btn--secondary ui-btn--sm" aria-label="Copy link to this report" onClick={() => { navigator.clipboard?.writeText(location.href.split("#")[0]).then(() => toast("Link to this report copied."), () => toast(location.href)); }}><Icon name="arrow" /><span>Share</span></button>
+    </div></span>
+  );
+  const asOf = s.quote.asOf ? new Date(s.quote.asOf) : null;
   const macro = useClassification(p.symbol).data?.macro_sector ?? null;   // NSE's macro sector (task #192), not the provider's mixed field
+  const top = useRef<HTMLElement>(null);
+  const lay = useReportLayout(top);   // task #532 L1, L2: Full view (default) or Side by side, written on .co-report
+  const side = lay.shown === "side";
 
   return (
-    <section className="band hero" id="hero" aria-label={`${p.name} research report`}>
+    <section className="band hero" id="hero" aria-label={`${p.name} research report`} ref={top}>
       <div className="wrap">
-        <div className="crumbs"><Link to="/research">Research</Link><span>›</span>{macro && <><span title="Macro sector (NSE)">{macro}</span><span>›</span></>}<span style={{ color: "var(--text)" }}>{p.nse || p.symbol}</span></div>
+        <div className="crumbs"><Link to="/research">Research</Link><span>›</span>{macro && <><span title="Macro sector (NSE)">{macro}</span><span>›</span></>}<span style={{ color: "var(--text)" }}>{p.nse || p.symbol}</span>
+          <LayoutPick value={lay.layout} onPick={lay.setLayout} hidden={!lay.wide} /></div>
         {/* Task #216 (README 2.1, header option D): four rows. 1: logo, name, the dots, price with the day's change, four buttons with a label under each
             icon (no Download). 2: Rating · Against peers · Market cap · Listed as. 3: NSE's four levels, Macro sector › Sector › Industry › Basic industry.
             4: "Trading details" drop-down (price band, F&O, margin trading); an exchange-surveillance note stays visible above it. */}
@@ -57,18 +137,8 @@ export function Hero({ s, ratios, jump, summary }: { s: Summary; ratios?: Ratios
           <div className="hxd-top">
             <span className="hx-logo"><span className="badge"><CoLogo symbol={p.symbol} name={p.name} size={64} /></span></span>
             <div className="hxd-n"><h1 className="hx-name ui-title">{p.name}</h1><div className="hx-dots"><NameDots plan={effPlan} admin={seesAll} prism={prismIn} /></div></div>
-            <div className="hxd-px">
-              <span className="hx-price"><span className="hx-rs">₹</span>{q.price == null ? MINUS : nf(q.price)}</span>
-              {q.change != null && <span className={"chip " + (good ? "up" : "down")}>{(q.change > 0 ? "+" : q.change < 0 ? MINUS : "") + nf(Math.abs(q.change))} · {signed(q.changePct)}</span>}
-              {q.price != null && tradeTime(q.asOf) && <span className="hx-asof" title="Time of the last trade in this price (NSE). It updates every 30 seconds while the market is open.">Last trade {tradeTime(q.asOf)}</span>}
-              {q.price == null && cov && cov.reasons.length > 0 && <span className="cov-note" role="note">No price shown: {cov.reasons[0]}.</span>}
-            </div>
-            <span className="hx-acts icons"><div className="actions">
-              <AlertButton symbol={s.profile.symbol} className="ui-btn ui-btn--secondary ui-btn--sm" label="Set alert" />
-              <button className="ui-btn ui-btn--secondary ui-btn--sm" aria-pressed={watch} aria-label={watch ? "Watching" : "Watchlist"} onClick={toggleWatch}><Icon name="spark" /><span>{watch ? "Watching" : "Watchlist"}</span>{!has(PLAN_FOR_WATCHLIST) && <Icon name="lock" className="lk" />}</button>
-              <Link className="ui-btn ui-btn--secondary ui-btn--sm" to={`/dcf?sym=${encodeURIComponent(s.profile.symbol)}&load=1`} title="Value this company with the DCF calculator (Gold)"><Icon name="rupee" /><span>Value (DCF)</span>{!has("gold") && <Icon name="lock" className="lk" />}</Link>
-              <button className="ui-btn ui-btn--secondary ui-btn--sm" aria-label="Copy link to this report" onClick={() => { navigator.clipboard?.writeText(location.href.split("#")[0]).then(() => toast("Link to this report copied."), () => toast(location.href)); }}><Icon name="arrow" /><span>Share</span></button>
-            </div></span>
+            <PriceBlock s={s} />
+            {acts}
           </div>
           <div className="hxd-strip">
             <div className="hx-rate"><span className="hx-k">Fundamental rating</span><RatingCell s={s} effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /><TechRows effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /></div>
@@ -83,8 +153,16 @@ export function Hero({ s, ratios, jump, summary }: { s: Summary; ratios?: Ratios
             <TradingList s={s} /></details>
         </div>
 
-        {/* Task #502 R1 (developer file 44): the five-line summary comes first, before the FinLit Prism card */}
+        {/* task #532 B2, B3, B5: side by side (from 1,100 px, the reader's choice): the company box for a column, Against peers in a box of its own and the
+            FinLit Prism box. The CSS places them in two columns (styles/task532b.css §5) and hides the full company box above; the full card waits behind
+            "Show the Prism card". Not drawn in Full view. */}
+        {side && <CompanyColumn s={s} jump={jump} acts={acts} />}
+        {side && <div className="sbp"><p className="sbp-pk"><b>Against peers</b><span>12 months</span></p><LeadLine symbol={p.symbol} jump={jump} /></div>}
+
+        {/* Task #502 R1 (developer file 44): the five-line summary comes first, before the FinLit Prism card (side by side does not show it: task532b.css §5) */}
         {summary}
+
+        {side && <PrismBox symbol={s.profile.symbol} name={p.name} statement={s.meta.statement} open={lay.cardOpen} onToggle={() => lay.setCardOpen(!lay.cardOpen)} />}
 
         {/* Task #283: FinLit Prism is FinLit's only company score. Every plan sees the Prism card full width: the rating on a plan with Prism (and on the
             open example company), a locked Prism teaser on others. */}

@@ -346,3 +346,7 @@
    box keep --border #DDD3BD), the one status edge (B3: 3px on the left) and the corner of a control (B7: 8px). Used only under .co-report (task502d.css). */
 :root { --ui-ds-edge: 3px; --ui-ds-r-ctl: 8px; }
 :root[data-theme="light"] { --ui-ds-box: #CEC1A4; }
+
+/* Task #532 (dev pack 44c): the type steps of the company report's top area that the scale above does not have (11, 11.5, 12.5, 15 and 17 px: the
+   Prism box's chips, labels and pillar names, the compact component cards). Used only under .co-report (task532b.css). */
+:root { --ui-fs-11: 11px; --ui-fs-11-5: 11.5px; --ui-fs-12-5: 12.5px; --ui-fs-15: 15px; --ui-fs-17: 17px; }

@@ -40,7 +40,8 @@ export function InfoTip({ text, end = false }: { text: string; end?: boolean }) 
 /* ------------------------------------------------------------------ the segmented ring */
 const C = 80, RA = 64, SW = 10, CAP = ((SW / 2) / RA) * (180 / Math.PI);   // centre, radius, stroke width, and the angle a round cap adds at each end
 
-export function SegRing({ parts, score, word, tone, hot, onHot, example = false }: { parts: CardPart[]; score: number | null; word: string; tone: ScoreBand; hot: string | null; onHot: (k: string | null) => void; example?: boolean }) {
+/** `plain` (task #532 S1): the ring shows the score and its word without "/ 100" (number and word at y 89 and 106); "0 to 100" is in the section header. */
+export function SegRing({ parts, score, word, tone, hot, onHot, example = false, plain = false }: { parts: CardPart[]; score: number | null; word: string; tone: ScoreBand; hot: string | null; onHot: (k: string | null) => void; example?: boolean; plain?: boolean }) {
   const id = "pcr" + useId().replace(/[^a-zA-Z0-9]/g, "");
   const arcs = ringArcs(parts.map((p) => ({ key: p.key, value: p.value })), 9);
   return (
@@ -65,6 +66,7 @@ export function SegRing({ parts, score, word, tone, hot, onHot, example = false 
         <circle className="pcx-disc2" cx={C} cy={C} r="44" />
         {score == null
           ? <><text className="pcx-nr" x={C} y={C + 4} textAnchor="middle">Not rated</text><text className="pcx-of" x={C} y={C + 20} textAnchor="middle">{example ? "EXAMPLE" : "NO SCORE"}</text></>
+          : plain && !example ? <><text className={"pcx-num band-" + tone} x={C} y={C + 9} textAnchor="middle">{score.toFixed(1)}</text><text className={"pcx-wd band-" + tone} x={C} y={C + 26} textAnchor="middle">{word.toUpperCase()}</text></>
           : <><text className={"pcx-num band-" + tone} x={C} y={C + 6} textAnchor="middle">{score.toFixed(1)}</text><text className="pcx-of" x={C} y={C + 21} textAnchor="middle">{example ? "EXAMPLE" : "/ 100"}</text>{!example && <text className={"pcx-wd band-" + tone} x={C} y={C + 35} textAnchor="middle">{word.toUpperCase()}</text>}</>}
       </svg>
     </span>
@@ -94,14 +96,40 @@ export function ScaleBar({ value, ticks = TICKS }: { value: number | null; ticks
   );
 }
 
-function PartCard({ p, index, hot, onHot, last, example }: { p: CardPart; index: number; hot: string | null; onHot: (k: string | null) => void; last: boolean; example: boolean }) {
-  const band = prismWordBand(p.value), [word, tone] = partWord(p.value), tip = partTip(p.name, p.value, word), hint = partHint(p.key);
+/** Task #532 S2: the score scale, drawn like the technical trend bars and with their classes: five zones at the real widths of the five words (Poor under
+ *  35, Weak 35 to 49, Average 50 to 64, Healthy 65 to 79, Strong 80 and above), ticks where the word changes, the score's zone lit ("on"), the knob at
+ *  the score and "Poor · Average · 50 · Strong" under it. No fill from 0 (it would cover the zones). Hidden from screen readers: the ring's group reads
+ *  the score out. A scale under 240 px wide names its middle "50" alone (a container query in styles/task532b.css). */
+export const SCALE_ZONES = [35, 15, 15, 15, 20];
+export const SCALE_TICKS = [35, 50, 65, 80];
+/** The zone (1 to 5) a score is in: 1 under 35, 2 for 35 to 49, 3 for 50 to 64, 4 for 65 to 79, 5 for 80 and above; null without a score. */
+export const scaleZone = (score: number | null | undefined): number | null => (score == null || Number.isNaN(score) ? null : score < 35 ? 1 : score < 50 ? 2 : score < 65 ? 3 : score < 80 ? 4 : 5);
+export function ScoreScale({ score, band }: { score: number | null; band: ScoreBand }) {
+  const z = scaleZone(score), v = score == null ? null : Math.max(0, Math.min(100, score));
   return (
-    <div className={"pcx-card band-" + band + (hot === p.key ? " hot" : "")} role="group" tabIndex={0} aria-label={tip + (hint ? " " + hint.long : "") + (example ? " Example numbers." : "")}
+    <div className="pzb" aria-hidden="true" style={{ "--pc": bandVar(band) } as CSSProperties}>
+      <span className="pcx-sc pzb-sc">
+        <span className="pcx-zones">{SCALE_ZONES.map((w, i) => <i key={i} className={"z" + (i + 1) + (z === i + 1 ? " on" : "")} style={{ width: `${w}%` }} />)}</span>
+        {SCALE_TICKS.map((t) => <u key={t} style={{ left: `${t}%` }} />)}
+        {v != null && <em style={{ left: `${v}%` }} />}
+      </span>
+      <span className="pcx-sl pzb-sl"><span>Poor</span><span><span className="pzb-w">Average · </span>50</span><span>Strong</span></span>
+    </div>
+  );
+}
+
+/** `row` (task #532 B5, D6): the pillar as one row of the side-by-side Prism box. What it measures is not drawn there, so it goes into its hover note and
+ *  its spoken label ("… Measures: Sales and profit growth, steadiness and margins."). */
+export function PartCard({ p, index, hot, onHot, last, example, row = false }: { p: CardPart; index: number; hot: string | null; onHot: (k: string | null) => void; last: boolean; example: boolean; row?: boolean }) {
+  const band = prismWordBand(p.value), [word, tone] = partWord(p.value), hint = partHint(p.key), line = PART_LINE[p.key] ?? "";
+  const measures = row && line ? ` Measures: ${line}.` : "";
+  const tip = partTip(p.name, p.value, word) + measures;
+  return (
+    <div className={"pcx-card band-" + band + (hot === p.key ? " hot" : "")} role="group" tabIndex={0} aria-label={partTip(p.name, p.value, word) + (hint ? " " + hint.long : "") + measures + (example ? " Example numbers." : "")}
       style={{ "--pc": bandVar(band), "--i": index } as CSSProperties} onMouseEnter={() => onHot(p.key)} onMouseLeave={() => onHot(null)} onFocus={() => onHot(p.key)} onBlur={() => onHot(null)}>
       <span className="pcx-ct"><CardRing value={p.value} band={band} /></span>
       <h5>{p.name}</h5>
-      <p className="pcx-d">{PART_LINE[p.key] ?? ""}</p>
+      {!row && <p className="pcx-d">{line}</p>}
       <span className={"dk-st pcx-chip " + tone} title={`${word}. ${BAND_RULE}`} style={band === "na" ? undefined : ({ "--tc": bandInk(band) } as CSSProperties)}>{word}</span>
       {hint && <span className="pcx-hint">{p.key === "risk" ? "Higher = lower risk" : hint.short}</span>}
       <ScaleBar value={p.value} />
@@ -111,11 +139,21 @@ function PartCard({ p, index, hot, onHot, last, example }: { p: CardPart; index:
 }
 
 /* ------------------------------------------------------------------ section 1: Fundamental analysis */
-export function FundamentalSection({ r, parts, example = false, children }: { r: PrismLatest["rating"]; parts: CardPart[]; example?: boolean; /** the status words under the ring (rated or provisional, coverage, the reason when not rated) */ children?: ReactNode }) {
+const COUNT: Record<number, string> = { 2: "two", 3: "three", 4: "four", 5: "five", 6: "six" };
+/** Task #532 S4: over the component cards, the parts named as what the score is made of ("Made of four pillars · each is one arc of the ring"). */
+export function PillarsHead({ n, className = "pcx-pk" }: { n: number; className?: string }) {
+  return <p className={className}><b>Made of {COUNT[n] ?? n} pillars</b><span>each is one arc of the ring</span></p>;
+}
+
+/** `report` (task #532, the company report's card only; the Prism page keeps its own drawing): S1 the ring without "/ 100", S3 the caption, its note and
+ *  the score scale in one column beside the ring (.pcx-rt), S4 "Made of four pillars · each is one arc of the ring" over the component cards. */
+export function FundamentalSection({ r, parts, example = false, report = false, children }: { r: PrismLatest["rating"]; parts: CardPart[]; example?: boolean; report?: boolean; /** the status words under the ring (rated or provisional, coverage, the reason when not rated) */ children?: ReactNode }) {
   const [hot, setHot] = useState<string | null>(null);
   const rated = r.status !== "NOT RATED" && r.final != null, [word] = LABEL[r.label];
   const techIn = parts.some((p) => p.key === "technical");
-  const n = parts.length, hasRisk = parts.some((p) => p.key === "risk");
+  const n = parts.length, hasRisk = parts.some((p) => p.key === "risk"), tone = rated ? prismWordBand(r.final, r.label) : "na";
+  const cap = <p className="pcx-cap">{techIn ? "Overall Prism score" : "Cumulative fundamental score"}<InfoTip text={`The total of the component scores. Each arc is one component; the coloured part shows its score. ${BAND_RULE}`} /></p>;
+  const bo = <p className="pcx-bo">{basedOn(n, hasRisk)}</p>;
   return (
     <section className="pcx-sec fund" aria-label={techIn ? "The Prism score and its components" : "Fundamental analysis"}>
       <header className="pcx-sh">
@@ -125,12 +163,11 @@ export function FundamentalSection({ r, parts, example = false, children }: { r:
       </header>
       <div className="pcx-fb">
         <div className="pcx-rc">
-          <SegRing parts={parts} score={rated ? (r.final as number) : null} word={word} tone={rated ? prismWordBand(r.final, r.label) : "na"} hot={hot} onHot={setHot} example={example} />
-          <p className="pcx-cap">{techIn ? "Overall Prism score" : "Cumulative fundamental score"}<InfoTip text={`The total of the component scores. Each arc is one component; the coloured part shows its score. ${BAND_RULE}`} /></p>
-          <p className="pcx-bo">{basedOn(n, hasRisk)}</p>
+          <SegRing parts={parts} score={rated ? (r.final as number) : null} word={word} tone={tone} hot={hot} onHot={setHot} example={example} plain={report} />
+          {report ? <div className="pcx-rt">{cap}{bo}<ScoreScale score={rated ? (r.final as number) : null} band={tone} /></div> : <>{cap}{bo}</>}
         </div>
         <div className="pcx-cs">
-          <h4>{techIn ? "Components" : "Fundamental components"}</h4>
+          {report && !techIn ? <PillarsHead n={n} /> : <h4>{techIn ? "Components" : "Fundamental components"}</h4>}
           <div className="pcx-grid" style={{ "--n": n } as CSSProperties} role="group" aria-label={example ? "The components of a Prism rating (example numbers)" : "The components of the Prism rating"}>
             {parts.map((p, i) => <PartCard key={p.key} p={p} index={i} hot={hot} onHot={setHot} last={i === parts.length - 1} example={example} />)}
           </div>
@@ -197,6 +234,30 @@ export function TechnicalSection({ a, report, onRecalculate, busy, bare = false,
       ) : <div className="pcx-tq"><PrismTechRow report={report} onRecalculate={onRecalculate} busy={busy} /></div>}
       {foot}
     </section>
+  );
+}
+
+/** Task #532 B5 (the side-by-side Prism box): the card's own two technical blocks side by side, then trend alignment on one line: icon, name, its i
+ *  (which now also carries the alignment's sentence), the mark and the reading. The sentence stays in the group's spoken label. */
+export function TechCompact({ a }: { a: TechAssessment }) {
+  const al = trendAlignment(a.shortTerm.score, a.longTerm.score);
+  return (
+    <>
+      <div className="pzs-tw">
+        <div className="pcx-tp" role="group" aria-label="Technical view, separate from the Prism score: short term and long term">
+          <HorizonPanel title="Technical short term" h={a.shortTerm} index={0} />
+          <HorizonPanel title="Technical long term" h={a.longTerm} index={1} />
+        </div>
+      </div>
+      {al && (
+        <div className={"pcx-al " + al.tone} role="group" aria-label={`Trend alignment: ${al.label}. ${alignSentence(al)}`} style={{ "--pc": bandVar(vBand(al.tone)) } as CSSProperties}>
+          <span className="pcx-ai" aria-hidden="true"><Icon name="bars" /></span>
+          <span className="pcx-ak">Trend alignment<InfoTip text={`${alignSentence(al)} ${al.rule}`} end /></span>
+          <span className="pcx-ash" aria-hidden="true">{VSHAPE[al.tone]}</span>
+          <span className="pcx-at"><b>{al.label}</b></span>
+        </div>
+      )}
+    </>
   );
 }
 
