@@ -147,12 +147,19 @@ async def run(store, limit: int = 300, max_minutes: float = 40.0, symbols: Optio
         log.warning("discovery: kept texts not pruned", exc_info=True)
         pruned = 0
     res = {"filings": tagged, "pending": len(todo), "read": done, "textsKept": kept, "textsPruned": pruned, "unreached": max(0, len(todo) - done), "statuses": counts, "errors": errors,
-           "callsAndResults": docs, "sourcesUnreached": int(docs.get("unreached") or 0), "minutes": round((time.monotonic() - started) / 60, 1)}
+           "callsAndResults": docs, "sourcesUnreached": int(docs.get("unreached") or 0), "minutes": round((time.monotonic() - started) / 60, 1),
+           "rules": rules()}
     try:
         await store.redis.set(RUN_KEY, json.dumps(res), ex=7 * 86400)
     except Exception:   # nosec B110 - the probe then falls back to the clock
         pass
     return res
+
+
+def rules() -> Dict[str, int]:
+    """The matching rules a run reads with: presentations (keywords.RULES_VERSION) and calls and results (sources.RULES_VERSION)."""
+    from . import sources as SRC
+    return {"presentations": K.RULES_VERSION, "sources": SRC.RULES_VERSION}
 
 
 async def has_work(store) -> Optional[bool]:
@@ -172,6 +179,8 @@ async def has_work(store) -> Optional[bool]:
     last = json.loads(raw)
     if "sourcesUnreached" not in last:     # task #267: the last run predates the call and results step (a deploy added it): run now, not at the next window
         return True
+    if last.get("rules") != rules():       # task #495: a deploy changed the matching rules; the stored documents wait to be read again. Without this the
+        return True                        # probe said "up to date" and the 23:30 window was skipped until the 30-hour deadline
     return int(last.get("unreached") or 0) > 0 or int(last.get("sourcesUnreached") or 0) > 0     # task #267: calls and results left too
 
 
