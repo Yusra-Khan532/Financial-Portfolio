@@ -314,6 +314,8 @@ def exchange(seen=None, fail=()):
 async def seed(st):
     async with st.pool.acquire() as conn:
         await conn.execute("TRUNCATE discovery_companies, discovery_signals, feed_items RESTART IDENTITY CASCADE")
+        # task #495: a re-read uses the kept page text first, so an earlier test's kept text for the same links never carries over
+        await conn.execute("DELETE FROM document_pages WHERE link LIKE 'https://nsearchives.nseindia.in/corporate/%'")
         rows = [
             ("ACMESOLAR", "Acme Solar Ltd", "Investor Presentation", "Acme Solar has informed the Exchange about Investor Presentation",
              "https://nsearchives.nseindia.in/corporate/ACMESOLAR_SOLAR_new.pdf", TODAY - timedelta(days=1)),
@@ -458,3 +460,63 @@ async def test_finlit_ai_reads_discovery_through_the_page_route():
     assert bad["error"]
     assert "get_discovery" in service.SYSTEM and TT.label("get_discovery", {}) == "Reading Discovery"
     assert P.page_links([("get_discovery", {})]) == [{"to": "/discover", "label": "Discover"}]   # task #241: Discovery is a page; #260: at /discover
+
+
+# ------------------------------------------------------------------ task #495 (live, 4 Dec 2026): the re-read under new rules wiped 979 companies
+async def _placed(st):
+    async with st.pool.acquire() as conn:
+        return {r["symbol"]: (r["status"], r["primary_bucket"]) for r in await conn.fetch("SELECT symbol, status, primary_bucket FROM discovery_companies")}
+
+
+async def test_a_rules_change_re_reads_from_the_kept_text_and_never_asks_the_refusing_exchange(store):  # noqa: F811
+    """Live, 4 Dec: the re-read downloaded every presentation again while NSE's archive refused files, and each refusal was saved as an error over the
+    company's themes (990 placed -> 11). The re-read now reads the text the site already keeps; the exchange is not asked."""
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM document_pages WHERE link LIKE 'https://nsearchives.nseindia.in/corporate/%'")
+    await seed(store)
+    await D.run(store, fetcher=exchange())                                                     # first read: the text is kept
+    before = await _placed(store)
+    assert before["ACMESOLAR"] == ("ok", "Solar Technology") and before["BSHIELD"] == ("ok", "Defence & Aerospace")
+    async with store.pool.acquire() as conn:
+        await conn.execute("UPDATE discovery_companies SET rules = $1", K.RULES_VERSION - 1)  # a deploy changed the matching rules
+    assert await D.has_work(store) is True                                                     # Postgres says so, whatever Redis holds
+    seen = []
+    res = await D.run(store, fetcher=exchange(seen, fail=("corporate",)))                     # the exchange refuses every file
+    assert not [p for p in seen if p.endswith(".pdf")]                                         # never asked
+    assert res["read"] == 2 and res["fromKeptText"] == 2 and res["statuses"] == {"ok": 2}
+    assert await _placed(store) == before and await D.pending(store) == []
+    assert await D.reread_waiting(store) is False
+
+
+async def test_a_re_read_that_cannot_get_the_file_keeps_the_themes_already_shown(store):  # noqa: F811
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM document_pages WHERE link LIKE 'https://nsearchives.nseindia.in/corporate/%'")
+    await seed(store)
+    await D.run(store, fetcher=exchange())
+    before = await _placed(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM document_pages WHERE link LIKE 'https://nsearchives.nseindia.in/corporate/%'")   # no kept text this time
+        await conn.execute("UPDATE discovery_companies SET rules = $1", K.RULES_VERSION - 1)
+    res = await D.run(store, fetcher=exchange(fail=("corporate",)))
+    assert res["keptPrevious"] == 2 and res["statuses"] == {}
+    assert await _placed(store) == before                                                      # nothing wiped
+    async with store.pool.acquire() as conn:
+        assert {r["rules"] for r in await conn.fetch("SELECT rules FROM discovery_companies")} == {K.RULES_VERSION}
+    assert await D.pending(store) == [] and await D.reread_waiting(store) is False             # the exchange is not asked again on every run
+
+
+async def test_companies_wiped_by_the_failed_re_read_come_back_from_the_kept_text_at_once(store):  # noqa: F811
+    """The live damage: rows saved as errors (themes gone) whose presentation text is kept are taken at the next probe, without a download."""
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM document_pages WHERE link LIKE 'https://nsearchives.nseindia.in/corporate/%'")
+    await seed(store)
+    await D.run(store, fetcher=exchange())
+    before = await _placed(store)
+    async with store.pool.acquire() as conn:                                                   # what the live run left: errors, no themes, read now
+        await conn.execute("UPDATE discovery_companies SET status = 'error', primary_bucket = NULL, secondary = '{}', read_at = now()")
+    assert set(await _placed(store)) == set(before) and all(v == ("error", None) for v in (await _placed(store)).values())
+    assert [d["symbol"] for d in await D.pending(store)] == ["ACMESOLAR", "BSHIELD"]          # due now, not in 24 hours
+    assert await D.has_work(store) is True
+    res = await D.run(store, fetcher=exchange(fail=("corporate",)))
+    assert res["fromKeptText"] == 2 and await _placed(store) == before
+    assert await D.pending(store) == [] and await D.reread_waiting(store) is False
