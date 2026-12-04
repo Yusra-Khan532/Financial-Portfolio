@@ -328,8 +328,14 @@
 .co-report .biz2 > .dth-card .dtc-acts { margin-top: auto; }
 .co-report .biz2 > .dth-card > p:has(+ .dtc-acts) { margin-bottom: 12px; }   /* at least 12 px above the buttons */
 .co-report .dtc-none .dtc-lede { color: var(--muted); }
-/* side by side when the section is 1,100 px wide or more (screens from about 1,366 px); narrower, the Discover card goes under the business card, full width.
-   While Discover loads (or could not be read) the business card has the row to itself. */
+/* side by side on screens from about 1,366 px, stacked at 1,280 and narrower (the pack's check). The pack's prototype reaches that with a 1,100 px section;
+   the site's section is wider at each screen (1,128 px at 1,280, 1,214 px at 1,366, with the narrow icon rail), so the switch is at 1,180 px of section.
+   Narrower, the Discover card goes under the business card, full width. While Discover loads (or could not be read) the business card has the row to itself.
+   Side by side, both cards' buttons sit at their foot, level with each other ("Read the full description" and "See the theme in Discover"). */
 .co-report section.block:has(> .biz2) { container: biz / inline-size; }
 .co-report .biz2 { grid-template-columns: minmax(0, 1fr); }
-@container biz (min-width: 1100px) { .co-report .biz2:has(> .dth-card) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+@container biz (min-width: 1180px) {
+  .co-report .biz2:has(> .dth-card) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .co-report .biz2:has(> .dth-card) > .biz-main { display: flex; flex-direction: column; }
+  .co-report .biz2:has(> .dth-card) > .biz-main > .biz-actions { margin-top: auto; }
+}
