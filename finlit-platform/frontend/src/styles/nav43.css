@@ -77,10 +77,10 @@
 .nv-gold { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--ui-nv-gold-dot); }
 /* the i: a 24px circle with a serif italic i; its glyph always readable, its ring quiet until the row is hovered or focused */
 .nv-i { flex: none; width: 24px; height: 24px; margin: 0 6px 0 4px; padding: 0; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
-  background: var(--s1); border: 1px solid var(--border); color: var(--faint); font: italic 600 13px/1 var(--font-serif); transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
-.nv-item:hover .nv-i, .nv-item:focus-within .nv-i, .nv-i[aria-expanded="true"] { border-color: var(--border-strong); color: var(--text); }
+  background: var(--s1); border: 1px solid var(--ui-info-ring); color: var(--ui-info-ink); font: italic 700 13px/1 var(--font-serif); transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
+.nv-item:hover .nv-i, .nv-item:focus-within .nv-i, .nv-i[aria-expanded="true"] { border-color: var(--ui-info-ink); color: var(--text); }   /* task #508: still stronger than the resting ring */
 .nv-i:hover { background: var(--ui-nv-tip-bg); border-color: var(--ui-nv-tip-bg); color: var(--ui-nv-tip-fg); }
-@media (hover: none) { .nv-i { border-color: var(--border-strong); } }
+@media (hover: none) { .nv-i { border-color: var(--ui-info-ring); } }
 .nv-tip { position: fixed; z-index: calc(var(--z-popover, 400) + 10); box-sizing: border-box; max-width: 240px; padding: 8px 12px; border-radius: var(--r-ctl); background: var(--ui-nv-tip-bg); color: var(--ui-nv-tip-fg);
   font: 400 13px/18px var(--font-sans); box-shadow: var(--ui-nv-shadow-menu); animation: nv-fade-in 140ms ease; }
 .nv-tip::before { content: ""; position: absolute; width: 10px; height: 10px; background: inherit; transform: rotate(45deg); border-radius: var(--ui-r-mark); }

@@ -253,7 +253,7 @@
 .pai2-band { font: 600 var(--fs-12)/1.2 var(--sans); padding: 2px 8px; border-radius: var(--r-ctl); border: 1px solid currentColor; color: var(--muted); }
 .pai2-p[data-tone="good"] .pai2-band { color: var(--band-hi-ink); } .pai2-p[data-tone="mixed"] .pai2-band { color: var(--band-mid-ink); }
 .pai2-p[data-tone="weak"] .pai2-band { color: var(--band-lo-ink); }
-.pai2-i { inline-size: 24px; block-size: 24px; display: inline-grid; place-items: center; border-radius: 50%; border: 1px solid var(--border); background: none; color: var(--muted); font: italic 600 var(--fs-12)/1 var(--serif, var(--sans)); cursor: pointer; padding: 0; }
+.pai2-i { inline-size: 24px; block-size: 24px; display: inline-grid; place-items: center; border-radius: 50%; border: 1px solid var(--ui-info-ring); background: none; color: var(--ui-info-ink); font: italic 700 var(--fs-12)/1 var(--serif, var(--sans)); cursor: pointer; padding: 0; }
 .pai2-i[aria-expanded="true"], .pai2-i:hover { color: var(--text); border-color: var(--gold); }
 .pai2-i:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .pai2-m { font: 400 var(--fs-14)/1.5 var(--sans); color: var(--text); }
