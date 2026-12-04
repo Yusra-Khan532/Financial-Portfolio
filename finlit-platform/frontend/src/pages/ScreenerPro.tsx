@@ -35,7 +35,9 @@ import { RuleTopics } from "../components/screener/RuleTopics";
 import "../styles/task364.css";   // task #364: the Score and Filters panel
 import "../styles/task383.css";   // task #383: Show filters / Hide filters and the table's scroller, as on the Mutual Fund Screener
 import "../styles/task384.css";   // task #384: the filter panel's scrollbar, the divider's button, the results header row
+import "../styles/task500.css";   // task #500: the (i) in the Save screen box
 import { RuleFigures } from "../components/screener/RuleFigures";
+import { SaveScreenInfo } from "../components/screener/SaveScreenInfo";
 import { parseRules } from "../lib/typeRules";
 import "../styles/fgx.css";
 import "../styles/stockscreener.css";
@@ -493,7 +495,9 @@ export function ScreenerPro() {
             <div className="ssw-rhd">
               <div className="ssw-ttl"><h2 aria-live="polite"><b>{res.isLoading || !res.data ? "…" : nf(total, 0)}</b> {total === 1 ? "company" : "companies"}</h2><p className="ssw-sub">{sub}</p></div>
               <div className="ssw-acts">
-                <span className="ssw-pop"><button type="button" className="btn" aria-expanded={saveOpen === "save"} onClick={() => openSave("save")} disabled={!nActive} title={nActive ? undefined : "Add a rule first"}><Icon name="star" />Save screen</button>
+                <span className="ssw-pop">{/* task #500: the (i) sits in the Save screen box, beside the button (not inside it), so it still opens while the button waits for a rule */}
+                  <span className="ssw-savebx"><button type="button" className="btn" aria-expanded={saveOpen === "save"} onClick={() => openSave("save")} disabled={!nActive} title={nActive ? undefined : "Add a rule first"}><Icon name="star" />Save screen</button>
+                    <SaveScreenInfo max={limitsFor(uiPlan).screens} signedIn={!!user} /></span>
                   <button type="button" className="btn" aria-expanded={saveOpen === "tell"} onClick={() => openSave("tell")} disabled={!nActive} title={nActive ? undefined : "Add a rule first"}><Icon name="bell" />Tell me when a company joins</button>
                   {saveOpen && <span className="ssw-popb" role="group" aria-label={saveOpen === "tell" ? "Tell me when a company joins" : "Save screen"}>
                     {saveOpen === "tell" && <small className="ssw-popn">After each close you get a message in the site's inbox (the bell) naming the companies that joined or left this screen. Messages only; turn them off under My screens.</small>}
