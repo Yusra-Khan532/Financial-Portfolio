@@ -5,11 +5,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cellTone, chipColumn, colourColumns, colourNote, decodeState, defaultColumns, emptyReason, encodeRatios, encodeState, norm, standardColumns, tableColumns, toBody, type Catalog, type MetricInfo } from "../lib/proscreen";
 import { quickRanges, scaleOf, startRange } from "../components/screener/RuleCard";
+import { InfoProvider } from "../components/Info";
 
 const ui = vi.hoisted(() => ({ upgrade: vi.fn(), toast: vi.fn() }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ upgrade: ui.upgrade, toast: ui.toast, plan: "silver" }), TIER: { gold: { n: "Gold" }, silver: { n: "Silver" }, basic: { n: "Basic" } } }));
@@ -199,7 +200,7 @@ describe("the head and the ready-made screens (file 04 §2, §8)", () => {
   it("My screens: Save screen lists it, Open brings back the same rules, Delete removes it", async () => {
     mount(); await ready();
     await addRule("Return on equity");
-    fireEvent.click(screen.getByRole("button", { name: /Save screen/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Save screen" }));   // task #500: exact, as the (i) beside it is "What is Save screen?"
     fireEvent.change(screen.getByLabelText("Screen name"), { target: { value: "My ROE" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     openTab(/^Ready-made/); fireEvent.click(screen.getByRole("tab", { name: /My screens/ }));
@@ -350,7 +351,7 @@ describe("Tell me when a company joins (file 04 §9)", () => {
     expect(screen.getByRole("group", { name: "Tell me when a company joins" }).textContent).toMatch(/joined or left/);
     fireEvent.change(screen.getByLabelText("Screen name"), { target: { value: "Told" } });
     fireEvent.click(screen.getByRole("button", { name: "Save and tell me" }));
-    fireEvent.click(screen.getByRole("button", { name: /Save screen/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Save screen" }));   // task #500: exact, as the (i) beside it is "What is Save screen?"
     fireEvent.change(screen.getByLabelText("Screen name"), { target: { value: "Quiet" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     const kept = JSON.parse(localStorage.getItem("finlit-saved-screens") || "[]") as { name: string; notify?: boolean }[];
@@ -1020,6 +1021,68 @@ describe("task #384: the three red boxes (filter panel scrollbar, divider button
     expect(rules).toMatch(/\.cz-btn\.cz-at-box \{ width: 40px; height: 40px; top: calc\(var\(--cz-dt, 0px\) \+ 17px\); right: calc\(var\(--cz-dr, 0px\) \+ 18px\); \}/);
     mount(""); await ready();
     const pop = document.querySelector(".ssw-res .ssw-rhd .ssw-acts .ssw-pop") as HTMLElement;
-    expect([...pop.querySelectorAll(":scope > button")].map((b) => b.textContent)).toEqual(["Save screen", "Tell me when a company joins"]);   // nothing else changed
+    // task #500: Save screen now sits in its box with the (i); the two buttons are otherwise unchanged
+    expect([...pop.querySelectorAll(":scope > button, :scope > .ssw-savebx > button.btn")].map((b) => b.textContent)).toEqual(["Save screen", "Tell me when a company joins"]);
+  });
+});
+
+describe("task #500: an (i) in the Save screen box says what Save screen does (the filters are saved)", () => {
+  const css = readFileSync(join(__dirname, "../styles/task500.css"), "utf8");
+  const rules = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const box = () => document.querySelector(".ssw-res .ssw-rhd .ssw-acts .ssw-pop > .ssw-savebx") as HTMLElement;
+  const mountTip = () => {
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    return render(<QueryClientProvider client={qc}><MemoryRouter initialEntries={["/screener"]}><InfoProvider><ScreenerPro /></InfoProvider></MemoryRouter></QueryClientProvider>);
+  };
+  const tipText = () => { const p = document.querySelector(".pop[role=tooltip]") as HTMLElement; return p.hidden ? "" : p.textContent || ""; };
+
+  it("point 1: the (i) is the site's usual (i) and sits in the same box as Save screen; Tell me when a company joins has none", async () => {
+    mount(""); await ready();
+    expect(box()).toBeTruthy();
+    expect(within(box()).getByRole("button", { name: "Save screen" })).toBeTruthy();
+    const i = within(box()).getByRole("button", { name: "What is Save screen?" });
+    expect(i.className).toBe("info"); expect(i.textContent).toBe("i");
+    expect(box().contains(screen.getByRole("button", { name: "Tell me when a company joins" }))).toBe(false);
+    expect(screen.getAllByRole("button", { name: /^What is Save screen\?$/ })).toHaveLength(1);
+  });
+  it("point 4: with no rule on, Save screen waits (greyed) but its (i) still opens; with a rule on both work", async () => {
+    mountTip(); await ready();
+    expect((within(box()).getByRole("button", { name: "Save screen" }) as HTMLButtonElement).disabled).toBe(true);
+    const i = within(box()).getByRole("button", { name: "What is Save screen?" }) as HTMLButtonElement;
+    expect(i.disabled).toBe(false);
+    act(() => { fireEvent.focus(i); });
+    expect(tipText()).toMatch(/^Save screen/);
+    act(() => { fireEvent.blur(i); });
+    await addRule("Return on equity");
+    expect((within(box()).getByRole("button", { name: "Save screen" }) as HTMLButtonElement).disabled).toBe(false);
+  });
+  it("points 2 and 3: keyboard focus opens it; it says the filters are saved, what else, where, how to open it again and the plan's limit", async () => {
+    mountTip(); await ready();
+    const i = within(box()).getByRole("button", { name: "What is Save screen?" });
+    act(() => { fireEvent.focus(i); });
+    const t = tipText();
+    expect(t).toMatch(/your filters are saved/);
+    expect(t).toMatch(/What is saved: your filters \(every rule under Your rules, and the ready-made screens that are on\), the sort order and the columns shown\./);
+    expect(t).toMatch(/Not part of it: the name search and custom ratios\./);
+    expect(t).toMatch(/in this browser only, as you are not signed in/);                  // a visitor: lib/screens keeps it in the browser
+    expect(t).toMatch(/Ready-made tab beside Your rules, then My screens, then Open/);
+    expect(t).toMatch(/Your plan keeps up to 5 saved screens\./);                             // limitsFor(plan).screens (5 in this test's mock), never typed
+    expect(t).not.toMatch(/\b(buy|sell|hold|target|best|recommend)/i);
+  });
+  it("standing rule: a signed-in member reads that it is kept with the account", async () => {
+    admin.user = { id: "u1" };
+    mountTip(); await ready();
+    act(() => { fireEvent.focus(within(box()).getByRole("button", { name: "What is Save screen?" })); });
+    expect(tipText()).toMatch(/with your account, so it is there on any device you sign in on/);
+  });
+  it("the CSS is the Stock screener's only, uses no raw colour, and is loaded after task #384's", () => {
+    const src = readFileSync(join(__dirname, "ScreenerPro.tsx"), "utf8");
+    expect(src.indexOf('import "../styles/task500.css"')).toBeGreaterThan(src.indexOf('import "../styles/task384.css"'));
+    const selectors = rules.split("}").map((b) => b.split("{")[0].trim()).filter(Boolean);
+    expect(selectors.length).toBe(4);
+    for (const s of selectors) for (const one of s.split(",")) expect(one.trim().startsWith(".wrap.ssw .ssw-savebx"), one).toBe(true);
+    expect(rules).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
+    expect(rules).toMatch(/\.ssw-savebx > \.btn \{ padding-right: 40px; \}/);
+    expect(rules).toMatch(/\.ssw-savebx > \.info \{ position: absolute; top: 50%; right: 12px; transform: translateY\(-50%\); \}/);
   });
 });
