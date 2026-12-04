@@ -305,5 +305,24 @@ async def test_a_run_from_before_the_call_and_results_step_makes_the_probe_run_n
     await store.redis.set(SG.VERSION_KEY, SG.TAG_VERSION)
     await store.redis.set(D.RUN_KEY, _json.dumps({"read": 3, "unreached": 0}))            # a presentations-only run (before #267)
     assert await D.has_work(store) is True
-    await store.redis.set(D.RUN_KEY, _json.dumps({"read": 3, "unreached": 0, "sourcesUnreached": 0}))
+    await store.redis.set(D.RUN_KEY, _json.dumps({"read": 3, "unreached": 0, "sourcesUnreached": 0, "rules": D.rules()}))
     assert await D.has_work(store) is False                                               # a run with the step, nothing left: up to date
+
+
+async def test_a_run_under_older_matching_rules_makes_the_probe_run_now(store):  # noqa: F811
+    """Task #495 (live, 4 Dec): RULES_VERSION went to 3 (presentations) and 2 (calls and results), but the last run had read everything, so the probe
+    said "up to date" and the 23:30 window was skipped. A last run recorded under other rules (or before rules were recorded) now asks for a run."""
+    import json as _json
+    from finlit.discovery import signals as SG
+    from finlit.discovery import sources as SRC
+    await store.redis.set(SG.VERSION_KEY, SG.TAG_VERSION)
+    done = {"read": 3, "unreached": 0, "sourcesUnreached": 0}
+    await store.redis.set(D.RUN_KEY, _json.dumps(done))                                                       # recorded before task #495
+    assert await D.has_work(store) is True
+    await store.redis.set(D.RUN_KEY, _json.dumps({**done, "rules": {"presentations": 2, "sources": SRC.RULES_VERSION}}))
+    assert await D.has_work(store) is True                                                                    # the presentations' rules changed
+    await store.redis.set(D.RUN_KEY, _json.dumps({**done, "rules": {"presentations": K.RULES_VERSION, "sources": 1}}))
+    assert await D.has_work(store) is True                                                                    # the calls' and results' rules changed
+    await store.redis.set(D.RUN_KEY, _json.dumps({**done, "rules": D.rules()}))
+    assert await D.has_work(store) is False                                                                   # read under today's rules: up to date
+    assert D.rules() == {"presentations": 3, "sources": 2}
