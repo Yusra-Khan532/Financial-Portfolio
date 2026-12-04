@@ -74,7 +74,7 @@ export function industryCards(name: string, ind: string, s: StockSector | null, 
 /** Sector Rotation: the sentence under the box. */
 export function rotationLine(ind: string, rot: RotationCard): string {
   const ahead = rot.strength_pts == null ? null : rot.strength_pts >= 0;
-  const lately = rot.corner === "ahead_gaining" || rot.corner === "behind_gaining" ? "and it is still gaining lately" : rot.corner === "ahead_slowing" ? "but the lead has slowed lately" : rot.corner === "behind_slipping" ? "and it is still slipping lately" : null;
+  const lately = rot.corner === "ahead_gaining" || rot.corner === "behind_gaining" ? "and it is still gaining lately" : rot.corner === "ahead_slowing" ? "but the lead has slowed lately" : rot.corner === "behind_slipping" ? "and it is still losing ground lately" : null;
   const where = rot.rank && rot.ranked ? `it is the ${ordinal(rot.rank)} strongest of ${rot.ranked}` : null;
   return `${ind} has done ${ahead == null ? "about as well as" : ahead ? "better than" : "worse than"} the average industry over the last several months${where ? `, and ${where}` : ""}${lately && !where ? `, ${lately}` : ""}.`;
 }

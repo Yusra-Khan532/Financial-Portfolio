@@ -56,12 +56,12 @@ describe("The industry board", () => {
     expect(g.querySelector(".psx-optk")!.textContent).toBe("Industries on this list 3");
     const chips = within(g).getAllByRole("button").filter((b) => b.classList.contains("psx3-ind1"));
     expect(chips.map((c) => c.textContent)).toEqual(["Banks3", "Power2", "No sector reading1"]);
-    expect(chips.map((c) => c.getAttribute("title"))).toEqual(["Ahead and gaining · Rising together", "Behind but gaining · Sold off", null]);
+    expect(chips.map((c) => c.getAttribute("title"))).toEqual(["Ahead and gaining · Rising together", "Behind but gaining · Below trend", null]);
     expect((chips[2] as HTMLButtonElement).disabled).toBe(true);
     expect(within(g).queryByRole("button", { name: /more/ })).toBeNull();          // three industries: no "+N more"
     fireEvent.click(within(g).getByRole("button", { name: "About Industries on this list" }));
     expect(screen.getByRole("note").textContent).toContain("Banks: Ahead and gaining · Rising together");
-    expect(INFO_BOARD).toMatch(/Ahead and gaining.*Behind and slipping.*Sold off.*Bouncing back.*Bouncing back after a crash.*Rising together.*Losing steam/);
+    expect(INFO_BOARD).toMatch(/Ahead and gaining.*Behind and slowing.*Below trend.*Bouncing back.*Bouncing back after a deep fall.*Rising together.*Losing steam/);
   });
   it("past six industries, the rest sit under '+N more'; picking one there filters the list and names it on the button", () => {
     const many: BoardChip[] = Array.from({ length: 9 }, (_, k) => ({ slug: "i" + k, name: "Industry " + k, n: 9 - k, corner: null, rotation: "Ahead and gaining", pulse: null, pulseCode: null }));

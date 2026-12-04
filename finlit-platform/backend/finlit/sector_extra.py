@@ -52,8 +52,8 @@ def industry_map(board: dict) -> Optional[dict]:
          "text": f"Rising broadly and near their 1-year highs: {_names(near)}." if near else "No industry is both rising broadly and near its 1-year high today."},
         {"kind": "insight", "title": "Rising but still far below",
          "text": f"Half or more of their stocks rising, but still far below their 1-year highs: {_names(far)}." if far else "No industry with half or more of its stocks rising is still far below its 1-year high."},
-        {"kind": "watch" if sold_half else "insight", "title": "Marked Sold off, yet half rising",
-         "text": f"Still marked Sold off with half or more of their stocks rising: {_names(sold_half)}." if sold_half else "No industry marked Sold off has half or more of its stocks rising."},
+        {"kind": "watch" if sold_half else "insight", "title": "Below trend, yet half rising",
+         "text": f"Still below trend with half or more of their stocks rising: {_names(sold_half)}." if sold_half else "No industry below trend has half or more of its stocks rising."},
     ]
     return {"date": board.get("date"), "rows": rows, "insights": ins, "words": WORD}
 
@@ -85,12 +85,12 @@ def industry_year(page: dict, days: int = YEAR) -> Optional[dict]:
     for a, b in _runs(keys, "sold_off"):
         i = min((j for j in range(a, b + 1) if vals[j] is not None), key=lambda j: vals[j], default=None)
         if i is not None:
-            moments.append((i, f"{_day(dates[i])}. Sold off: {vals[i]:.0f} in 100 stocks were rising, the lowest of that run."))
+            moments.append((i, f"{_day(dates[i])}. Below trend: {vals[i]:.0f} in 100 stocks were rising, the lowest of that run."))
     for a, b in _runs(runk, "bouncing"):
         i = max((j for j in range(a, b + 1) if vals[j] is not None), key=lambda j: vals[j], default=None)
         if i is not None:
             crash = any(codes[j] == "thrust_cap" for j in range(a, b + 1))
-            moments.append((i, f"{_day(dates[a])}. {'A bounce after a crash' if crash else 'A bounce'}: by {_day(dates[i])}, {vals[i]:.0f} in 100 were rising."))
+            moments.append((i, f"{_day(dates[a])}. {'A bounce after a deep fall' if crash else 'A bounce'}: by {_day(dates[i])}, {vals[i]:.0f} in 100 were rising."))
     last = len(dates) - 1
     moments = sorted({i: t for i, t in moments}.items())[-5:]
     if vals[last] is not None:
@@ -98,8 +98,8 @@ def industry_year(page: dict, days: int = YEAR) -> Optional[dict]:
     days_in = {k: sum(1 for x in keys if x == k) for k in WORD}
     bounces = [{"from": dates[a], "to": dates[b], "days": b - a + 1} for a, b in _runs(runk, "bouncing")]
     sold = days_in.get("sold_off", 0)
-    ins = [{"kind": "watch" if sold else "good", "title": "Days sold off",
-            "text": f"{name} was Sold off on {sold} of the last {len(dates)} trading days." if sold else f"{name} was not Sold off on any of the last {len(dates)} trading days."}]
+    ins = [{"kind": "watch" if sold else "good", "title": "Days below trend",
+            "text": f"{name} was below trend on {sold} of the last {len(dates)} trading days." if sold else f"{name} was not below trend on any of the last {len(dates)} trading days."}]
     done = [x["days"] for x in bounces[:-1]] if bounces and runk[-1] == "bouncing" else [x["days"] for x in bounces]
     if done:
         last4 = [str(d) for d in done[-4:]]

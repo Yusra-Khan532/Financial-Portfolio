@@ -8,7 +8,7 @@ export const FINLIT_WORDS = "FinLit words";
 /** A count as the page writes it: 1,260 (task #381: the glossary passed a thousand terms). */
 export const fmtCount = (n: number) => n.toLocaleString("en-IN");
 export const DESC = (n: number) => `${fmtCount(n)} investing terms in plain words: what each means, why it matters, how to use it, and its formula.`;
-export const SEARCH_HINT = (n: number) => `Search ${fmtCount(n)} terms, for example "P/E", "Sold off" or "Company size"`;
+export const SEARCH_HINT = (n: number) => `Search ${fmtCount(n)} terms, for example "P/E", "Below trend" or "Company size"`;
 export const EDU = "For education only; not investment, tax or legal advice.";
 export const FOOT = "Definitions are for education only. FinLit Ventures is a technology company and is not registered with SEBI as an investment adviser or research analyst.";
 

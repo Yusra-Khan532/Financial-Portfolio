@@ -84,8 +84,8 @@ export function Sectors({ rows, loading }: { rows: Row[]; loading: boolean }) {
         </div>
         {middle > 0 && <button type="button" className="dsh-sec-more" aria-expanded={open} aria-controls="dsh-sec-list" onClick={() => setOpen(!open)}>{open ? "Show fewer sectors ▴" : `Show ${middle} more sector${middle === 1 ? "" : "s"} ▾`}</button>}
         {pulse && (pulse.locked
-          ? <p className="dsh-callout dsh-pulse"><b>Sector Pulse</b> shows which NSE industries are sold off, bouncing back or losing steam. <Link to="/plans">See plans →</Link></p>
-          : <p className="dsh-callout dsh-pulse"><b>Sector Pulse, {dateIN(pulse.date, { day: "numeric", month: "short" })}:</b> {pulse.thrust} {pulse.thrust === 1 ? "industry" : "industries"} bouncing back · {pulse.confirmed} rising together · {pulse.fading} losing steam · {pulse.washout} sold off. <Link to="/sectors">Open Sector Pulse →</Link></p>)}
+          ? <p className="dsh-callout dsh-pulse"><b>Sector Pulse</b> shows which NSE industries are below trend, bouncing back or losing steam. <Link to="/plans">See plans →</Link></p>
+          : <p className="dsh-callout dsh-pulse"><b>Sector Pulse, {dateIN(pulse.date, { day: "numeric", month: "short" })}:</b> {pulse.thrust} {pulse.thrust === 1 ? "industry" : "industries"} bouncing back · {pulse.confirmed} rising together · {pulse.fading} losing steam · {pulse.washout} below trend. <Link to="/sectors">Open Sector Pulse →</Link></p>)}
       </>}
     </Card>
   );

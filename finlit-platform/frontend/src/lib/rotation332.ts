@@ -95,7 +95,7 @@ export const READ_SENTENCE: Record<ReadKey, string> = {
   inline: "Results are in line with the market.",
   none: "No results to read it against yet.",
 };
-/** Price side is weak when the box is Behind but gaining or Behind and slipping; otherwise strong. */
+/** Price side is weak when the box is Behind but gaining or Behind and slowing; otherwise strong. */
 export const priceWeak = (corner: string | null | undefined) => corner === "behind_gaining" || corner === "behind_slipping";
 /** "Read together": one fixed sentence from the price side and whether most of its results groups are Ahead or Behind the market. */
 export function readTogether(corner: string | null | undefined, vs: (string | null | undefined)[]): ReadKey {
