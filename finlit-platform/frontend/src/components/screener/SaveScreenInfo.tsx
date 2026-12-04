@@ -13,15 +13,14 @@ import type { Glossary } from "../../lib/api";
 export function saveScreenTip(max: number, signedIn: boolean): Glossary {
   return {
     key: "ssw-save-screen", label: "Save screen",
-    what: "Save screen keeps the screen you have built under a name you choose, so your filters are saved and you can open it again later without setting them again.",
-    lines: [
-      "What is saved: your filters (every rule under Your rules, and the ready-made screens that are on), the sort order and the columns shown.",
-      "Not part of it: the name search and custom ratios.",
-      signedIn ? "Where: with your account, so it is there on any device you sign in on." : "Where: in this browser only, as you are not signed in.",
-      "To open it again: the Ready-made tab beside Your rules, then My screens, then Open.",
-      `Your plan keeps up to ${max} saved ${max === 1 ? "screen" : "screens"}. Saving under a name already used replaces that screen.`,
+    what: "Saves your filters under a name, so you can open them again.",
+    lines: [   // task #509 (team, 4 Dec 2026: "too much of information reduce it and also make the headers bold"): four short lines, each with a bold label
+      { k: "Saved:", t: "your rules, the ready-made screens that are on, the sort and the columns." },
+      { k: "Not saved:", t: "the name search and custom ratios." },
+      { k: "Open again:", t: "Ready-made tab, then My screens." },
+      { k: "Kept:", t: `${signedIn ? "with your account, on any device" : "in this browser (sign in to keep it on any device)"}; up to ${max} ${max === 1 ? "screen" : "screens"}.` },
     ],
-    note: "Save screen works once at least one filter is on. Tell me when a company joins saves it the same way and also sends a message after each close.",
+    note: "Needs at least one filter on.",
   };
 }
 
