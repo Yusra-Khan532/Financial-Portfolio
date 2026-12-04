@@ -8,7 +8,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const CAUTION = "A keyword mention by itself is not proof of material business exposure: check the figures, orders, capacity and status in the presentation itself. Describes what the company says about itself; not a recommendation.";
-const METHOD = "The newest investor presentation each company filed with NSE, first 80 pages, matched against the 21 themes of FinLit's keyword directory.";
+const METHOD = "The newest investor presentation each company filed with NSE, first 80 pages, matched against the 35 themes of FinLit's keyword directory.";
 let empty = false;
 const asked: string[] = [];
 const co = (symbol: string, company: string, primary: string, extra: Record<string, unknown> = {}) => ({

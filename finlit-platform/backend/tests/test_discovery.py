@@ -458,3 +458,9 @@ async def test_finlit_ai_reads_discovery_through_the_page_route():
     assert bad["error"]
     assert "get_discovery" in service.SYSTEM and TT.label("get_discovery", {}) == "Reading Discovery"
     assert P.page_links([("get_discovery", {})]) == [{"to": "/discover", "label": "Discover"}]   # task #241: Discovery is a page; #260: at /discover
+
+
+def test_the_page_method_names_the_directory_s_own_theme_count():
+    """Task #495: the method line on /discover said "21 themes" after the directory became 35; it now counts the directory itself."""
+    from finlit.discovery import service
+    assert f"against the {len(K.DIRECTORY)} themes" in service.METHOD and len(K.DIRECTORY) == 35 and "21 themes" not in service.METHOD

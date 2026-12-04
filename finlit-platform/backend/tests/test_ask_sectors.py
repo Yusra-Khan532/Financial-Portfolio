@@ -195,8 +195,9 @@ def test_the_answer_links_the_sector_pages():
 
 
 # Task #349 PR 5: adding the two tools changed the tool list once (deliberately). Task #410 changed it once more (the sector tool says "on the paid plans",
-# not "on Silver"). Bulk & Block Deals (27 Nov 2026) added get_bulk_block_deals. This is its hash now; it must be the same for every question.
-TOOLS_SHA256 = "21da833e1f0c0ce63bfb92c42928562aa22fdd47c528f977e87109aaac98513f"
+# not "on Silver"). Bulk & Block Deals (27 Nov 2026) added get_bulk_block_deals. Task #495 (3 Dec 2026): get_discovery names the 35 themes of the
+# Extended directory, not 21. This is its hash now; it must be the same for every question.
+TOOLS_SHA256 = "14159671b08dcb85462ec02961db6b931ca6f5518493971d8379be8bc72a92e6"
 
 
 def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
