@@ -167,7 +167,7 @@ describe("B1, B2, B3, B6, B7 · edges, dividers and corners", () => {
     expect(b1.sel).toContain(":not(.card *, .dp-deep *, .payouts *, svg *)");
   });
   it("B3: every status edge is 3px on the left (the 6px top of the earnings tiles and 04's rows becomes a 3px left edge)", () => {
-    expect(rule(".co-report :is(.ins, .fo-strip, .fcst")).toMatch(/border-left-width:\s*var\(--ui-ds-edge\)/);
+    expect(rule(".co-report :is(.ins, .fcst")).toMatch(/border-left-width:\s*var\(--ui-ds-edge\)/);
     expect(rule(".co-report .ec-tile.s")).toMatch(/border-left:\s*var\(--ui-ds-edge\) solid/);
     expect(rule(".co-report .kq2 details")).toMatch(/border-left:\s*var\(--ui-ds-edge\) solid var\(--ac\)/);
     expect(rule(".co-report .mtr::before")).toMatch(/width:\s*var\(--ui-ds-edge\)/);
@@ -175,8 +175,7 @@ describe("B1, B2, B3, B6, B7 · edges, dividers and corners", () => {
   it("B6: one divider colour per theme for the card header lines", () => {
     expect(rule(".co-report .card-h")).toMatch(/border-bottom-color:\s*var\(--border\)/);
   });
-  it("B7: 18px boxes on the page (01's tiles), 8px controls", () => {
-    expect(rule(".co-report .bstats .bs")).toMatch(/border-radius:\s*var\(--r-card\)/);
+  it("B7: 8px controls (01's fact tile went with task #532, dev-44c P6)", () => {
     expect(rule(".co-report :is(.ui-btn, .btn, .seg")).toMatch(/--r-ctl:\s*var\(--ui-ds-r-ctl\);\s*border-radius:\s*var\(--r-ctl\)/);
   });
 });

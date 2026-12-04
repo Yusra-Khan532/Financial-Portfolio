@@ -21,20 +21,26 @@ export function HistoryTimeline({ symbol, name }: { symbol: string; name: string
   const close = () => { setOpen(null); setAll(false); };
   const co = shortName(name);
 
+  // Task #532 (dev-44c H1): while a company has no milestones (and while they load, or if they fail to), one quiet line in Company description
+  // instead of a full card; with milestones, the timeline below.
+  if (items.length === 0) return (
+    <div className="cht-mini" id="history" aria-busy={q.isLoading || undefined}>
+      <span className="cht-mk">Company history</span>
+      {q.isLoading ? <span className="cht-mt">Loading the company's history…</span>
+        : q.isError ? <span className="cht-mt">It could not be loaded just now. <button type="button" className="cht-retry" onClick={() => q.refetch()}>Try again</button></span>
+          : <span className="cht-mt">{EMPTY_LINE}</span>}
+    </div>);
+
   return (
     <div className="card cht" id="history" aria-labelledby="cht-title">
       <div className="cht-head">
         <div>
-          <span className="cht-kicker">Company history</span>
-          <h3 id="cht-title">{possessive(co)} Journey Through the Years</h3>
-          {items.length > 0 && <p className="cht-lede">Select any milestone to read the full story.</p>}
+          {/* dev-44c H2: "Company history", sentence case, one step smaller than the section heading above it; no kicker repeating it */}
+          <h3 id="cht-title">Company history</h3>
+          <p className="cht-lede">Select any milestone to read the full story.</p>
         </div>
         {items.length > 1 && <button type="button" className="cht-all" onClick={() => { setOpen(null); setAll(true); }}>View full history <span aria-hidden="true">→</span></button>}
       </div>
-
-      {q.isLoading && <div className="cht-wait" aria-busy="true">Loading the company's history…</div>}
-      {q.isError && <p className="cht-note">The company's history could not be loaded just now. <button type="button" className="cht-retry" onClick={() => q.refetch()}>Try again</button></p>}
-      {q.data && items.length === 0 && <p className="cht-note">{q.data.note || "No milestones have been added for this company yet."}</p>}
 
       {items.length > 0 && (
         <ol className={"cht-track" + (items.length <= 4 ? " fit" : "")} style={{ "--n": items.length } as React.CSSProperties}>
@@ -59,6 +65,10 @@ export function HistoryTimeline({ symbol, name }: { symbol: string; name: string
         <Panel symbol={symbol} co={co} items={items} id={open} all={all} onPick={show} onClose={close} />)}
     </div>);
 }
+
+/** dev-44c H1/H2: the line shown while a company has no milestones. Plainer than "…never guessed", saying the same: milestones come only
+ *  from named sources. The backend's empty note (finlit/milestones.py EMPTY_NOTE) carries the same words. */
+export const EMPTY_LINE = "No milestones yet. They are added only from the company's own reports and other named sources.";
 
 function possessive(co: string) { return /s$/i.test(co) ? `${co}'` : `${co}'s`; }
 

@@ -53,13 +53,13 @@
 /* ---------- B1 / B2 · Light: one edge for boxes on the page, one for tiles and lines inside a box ----------
    Cause: boxes on the page used #DDD3BD (most) or #CEC1A4 (trends, DuPont, filings), and two of 04's quarter cards and the Questions box used the
    near-black --frame. Boxes on the page now take #CEC1A4; tiles and lines inside a box keep --border #DDD3BD; the highlighted (gold) cards keep gold. */
-:root:root[data-theme="light"] .co-report :is(.card, .bs, .kpi, .hx.hx-d, .qt:not(.hl), #aiq, .pc54-t, .mtr:not(.on), .ow-card, .sp-sec.ws-box, .sp-sec.ws-head,
+:root:root[data-theme="light"] .co-report :is(.card, .kpi, .hx.hx-d, .qt:not(.hl), #aiq, .pc54-t, .mtr:not(.on), .ow-card, .sp-sec.ws-box, .sp-sec.ws-head,
   .mo-panel, .fstrip, .dvk, .fo-panel, .rp-plans):not(.card *, .dp-deep *, .payouts *, svg *) { border-color: var(--ui-ds-box); }
 :root:root[data-theme="light"] .co-report .report.dk-card { --dk-border: var(--ui-ds-box); }
 
 /* ---------- B3 · One status edge: 3px on the left, its colour from the status ----------
    Cause: status edges came in four sizes (3px, 4px, 6px left and 6px top), which read as four kinds of message. */
-.co-report :is(.ins, .fo-strip, .fcst, .dp-qs, .mo-bd, .mtr-say, .dp-insc, .scm216 .scm-lead) { border-left-width: var(--ui-ds-edge); }
+.co-report :is(.ins, .fcst, .dp-qs, .mo-bd, .mtr-say, .dp-insc, .scm216 .scm-lead) { border-left-width: var(--ui-ds-edge); }
 :root:root .co-report .ec-checks > li > details:has(.ei-pill.alert) { border-left-width: var(--ui-ds-edge); }
 .co-report .ec-tile { border-top: 1px solid var(--border); }
 .co-report .ec-tile.s { border-top: 1px solid var(--border); border-left: var(--ui-ds-edge) solid var(--ck-solid-ok); }
@@ -74,7 +74,6 @@
 
 /* ---------- B7 · Corners: 18px boxes on the page, 12px tiles inside a box, 8px controls ----------
    Cause: the 01 description tiles had 12px corners beside the 18px description card, and controls shared the 12px of tiles. */
-.co-report .bstats .bs { border-radius: var(--r-card); }
 .co-report :is(.ui-btn, .btn, .seg, .seg > button, select, .ct-list button, .ct-next, .ctabs, .own-yr2, input[type="number"], input[type="text"], input[type="search"]) { --r-ctl: var(--ui-ds-r-ctl); border-radius: var(--r-ctl); }
 
 /* ---------- R18 · Meaning on hover or tap of the ratio name, and one "How to read this" a section (05, 08) ---------- */

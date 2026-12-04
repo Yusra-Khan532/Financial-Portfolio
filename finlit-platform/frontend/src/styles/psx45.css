@@ -144,6 +144,7 @@ table.psx3-t .psx3-tp.flat .psx3-tpn, :root[data-theme="dark"] table.psx3-t .psx
 /* (j) headings are never cut: the whole label on one line; one longer than 176 px wraps to two balanced lines */
 table.psx3-t thead tr.psx3-c th button { max-width: none; overflow: visible; justify-content: safe center; }
 table.psx3-t thead tr.psx3-c th button.psx3-hw { width: 176px; white-space: normal; text-wrap: balance; line-height: 1.25; text-align: center; }
+table.psx3-t.psx3-one thead tr.psx3-c th button.psx3-hw { width: 112px; }   /* S19: in a screen's slim table a long heading wraps at 112 px */
 @media (prefers-reduced-motion: reduce) { table.psx3-t :is(td, th).psx3-co, .cz-tbl::after, table.psx3-t .psx3-ar { transition: none; } }
 
 /* phones: 32 / 44 / 138 px frozen (214 px), the # column shown, company names cut with "…" */
@@ -155,3 +156,32 @@ table.psx3-t thead tr.psx3-c th button.psx3-hw { width: 176px; white-space: norm
   table.psx3-t td.psx3-co .psx3-cl b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   table.psx3-t td.psx-n .psx-gold { min-width: 36px; padding: 2px 3px; }
 }
+
+/* ---------- S19 (4 Dec). A screen's table: the columns that matter, fitting a 1440 px screen ---------- */
+/* rank and tick box share the first column (.psx3-one), as in the main table (S7): the rank shows; the box shows on row hover, keyboard focus, a ticked
+   row, and on every row once any is ticked. It stays in the tab order (opacity, not display: none). 48 px (44 on phones); Company 200 px (138 on phones). */
+table.psx3-t.psx3-one { --psx-w-sel: 0px; --psx-w-n: 48px; }
+table.psx3-t.psx3-one :is(td, th).psx-n { position: sticky; }
+table.psx3-t.psx3-one .psx-pick { position: absolute; top: 50%; left: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; opacity: 0; accent-color: var(--gold); cursor: pointer; }
+table.psx3-t.psx3-one :is(tbody tr:hover, tbody tr:focus-within, thead tr.psx3-c:hover, thead tr.psx3-c:focus-within) .psx-pick,
+table.psx3-t.psx3-one .psx-pick:checked, table.psx3-t.psx3-one:has(tbody .psx-pick:checked) .psx-pick { opacity: 1; }
+table.psx3-t.psx3-one :is(tbody tr:hover, tbody tr:focus-within) td.psx-n > :not(.psx-pick),
+table.psx3-t.psx3-one thead tr.psx3-c:is(:hover, :focus-within) th.psx-n > :not(.psx-pick),
+table.psx3-t.psx3-one td.psx-n:has(.psx-pick:checked) > :not(.psx-pick),
+table.psx3-t.psx3-one:has(tbody .psx-pick:checked) :is(td, th).psx-n > :not(.psx-pick) { visibility: hidden; }
+@media (min-width: 761px) { table.psx3-t.psx3-one :is(td, th).psx3-co { box-sizing: border-box; width: 200px; min-width: 200px; max-width: 200px; } }
+table.psx3-t.psx3-one td.psx3-co .psx-co { min-width: 0; }
+table.psx3-t.psx3-one td.psx3-co :is(.psx-cn, small) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+table.psx3-t.psx3-one td.psx3-co .psx3-cl { display: flex; min-width: 0; }
+table.psx3-t.psx3-one td.psx3-co .psx3-cl b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the Prism score's word under it (the Prism rating column repeated it) */
+table.psx3-t td .psx3-w { display: block; margin-top: 1px; font: 500 var(--fs-12)/1.1 var(--sans); color: var(--muted); }
+/* the two trend views: the reading, its word under it (175 px a column before) */
+table.psx3-t.psx3-one td .psx3-tp { flex-direction: column; align-items: center; gap: 3px; }
+table.psx3-t.psx3-one td .psx3-tp small { font-size: var(--fs-12); line-height: 1.2; }
+/* "Since added" holds what "Added" held: the return, then "since 11 Nov", then the NIFTY 500 for the same days */
+table.psx3-t td .psx3-since { display: inline-block; margin-left: 6px; font: 500 var(--fs-12)/1.2 var(--sans); color: var(--muted); white-space: nowrap; }
+table.psx3-t.psx3-one td .psx-bench { display: block; margin-top: 1px; }
+/* 8 px a side in the scrolling columns and the group names (was 10) */
+table.psx3-t.psx3-one tbody td:not(.psx3-stk), table.psx3-t.psx3-one thead tr:is(.psx3-c, .psx3-g, .psx3-k) th:not(.psx3-stk) { padding-inline: 8px; }
+@media (max-width: 760px) { table.psx3-t.psx3-one { --psx-w-sel: 0px; --psx-w-n: 44px; } }

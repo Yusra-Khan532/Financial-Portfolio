@@ -41,7 +41,7 @@ LIST_MAX = 30                       # developments, achievements, images, docume
 CATEGORIES = ("Foundation", "Expansion", "Innovation", "Transformation", "Listing", "Acquisition", "Restructuring", "Milestone")   # suggestions; any short word is allowed
 DISCLAIMER = ("History drawn from the sources listed with each milestone. It describes what happened; "
               "it is not FinLit's view of the stock and not investment advice.")
-EMPTY_NOTE = "No milestones have been added for this company yet. They are added from its own reports and other named sources, never guessed."
+EMPTY_NOTE = "No milestones yet. They are added only from the company's own reports and other named sources."   # task #532 (dev-44c H2): plainer wording
 HEADERS = {"Cache-Control": "public, max-age=300, stale-while-revalidate=600"}
 
 
