@@ -8,7 +8,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { dateLine, safeUrl } from "../lib/milestones";
-import { HistoryTimeline } from "./HistoryTimeline";
+import { EMPTY_LINE, HistoryTimeline } from "./HistoryTimeline";
 
 const SUM = "The company was set up as a small trading business in one city and began to make its first products, laying the base for the group that grew.";
 const LIST = { symbol: "DEMO", count: 3, disclaimer: "History drawn from the sources listed with each milestone. It is not investment advice.", items: [
@@ -36,7 +36,10 @@ describe("company history timeline (task #496)", () => {
   it("draws one card per milestone from the data, in order, with category, title, summary and the call to action; years below the markers", async () => {
     draw();
     await screen.findByText("The Beginning");
-    expect(screen.getByRole("heading", { name: "Demo Industries' Journey Through the Years" })).toBeTruthy();
+    const title = screen.getByRole("heading", { name: "Company history" });   // task #532 (dev-44c H2): sentence case, no kicker repeating it
+    expect(title.tagName).toBe("H3");
+    expect(document.querySelector(".cht .cht-head .cht-kicker")).toBeNull();
+    expect(screen.queryByText(/Journey Through the Years/)).toBeNull();
     expect(screen.getByText("Select any milestone to read the full story.")).toBeTruthy();
     expect(screen.getByRole("button", { name: /View full history/ })).toBeTruthy();
     const items = [...document.querySelectorAll(".cht-item")];
@@ -101,12 +104,35 @@ describe("company history timeline (task #496)", () => {
     await waitFor(() => expect(calls).toContain("/api/stocks/DEMO/milestones/12"));
   });
 
-  it("a company with no published milestones says why (no blank, no invented history)", async () => {
-    api.list = { symbol: "DEMO", items: [], count: 0, disclaimer: "x", note: "No milestones have been added for this company yet. They are added from its own reports and other named sources, never guessed." };
+  it("task #532 (dev-44c H1): a company with no published milestones gets one quiet line that says why, not a full card", async () => {
+    api.list = { symbol: "DEMO", items: [], count: 0, disclaimer: "x", note: "anything the server says" };
     draw();
-    expect(await screen.findByText(/never guessed/)).toBeTruthy();
-    expect(document.querySelector(".cht-track")).toBeNull();
-    expect(screen.queryByText("Select any milestone to read the full story.")).toBeNull();
+    const line = await screen.findByText(EMPTY_LINE);
+    expect(EMPTY_LINE).toBe("No milestones yet. They are added only from the company's own reports and other named sources.");
+    const box = document.getElementById("history")!;
+    expect(box.className).toBe("cht-mini");                              // one line, not the card (.card.cht)
+    expect(box.contains(line)).toBe(true);
+    expect(box.querySelector(".cht-mk")!.textContent).toBe("Company history");
+    expect(box.querySelectorAll("h3, .cht-track, .cht-lede, .cht-wait").length).toBe(0);
+    expect(screen.queryByText(/never guessed/)).toBeNull();
+  });
+
+  it("task #532 (dev-44c H1): while the history loads, and if it fails, the same one line (no 120 px placeholder)", async () => {
+    let done!: (v: unknown) => void;
+    api.list = new Promise((r) => { done = r; });
+    draw();
+    expect(document.getElementById("history")!.className).toBe("cht-mini");
+    expect(screen.getByText("Loading the company's history…")).toBeTruthy();
+    expect(document.querySelector(".cht-wait")).toBeNull();
+    await act(async () => { done(LIST); });
+    await screen.findByText("The Beginning");
+    cleanup();
+    api.list = Promise.reject(Object.assign(new Error("down"), { status: 500, body: {} }));
+    (api.list as Promise<unknown>).catch(() => {});
+    draw();
+    // the hook retries once (about a second) before it gives up
+    expect(await screen.findByRole("button", { name: "Try again" }, { timeout: 4000 })).toBeTruthy();
+    expect(document.getElementById("history")!.className).toBe("cht-mini");
   });
 
   it("a milestone taken down while the panel was opening says so", async () => {
@@ -133,8 +159,23 @@ describe("company history timeline (task #496)", () => {
     expect(css).toMatch(/\.cht-card:hover \{[^}]*translateY/);
     expect(css).toMatch(/\.cht-item\.on \.cht-card/);
     expect(css.replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);
-    const tokens = readFileSync("src/styles/ui-tokens.css", "utf8");
-    expect(tokens).toContain("--ui-hist-ink: #0b192c;");
-    expect(tokens.match(/--ui-hist-teal:/g)!.length).toBe(2);           // light and dark
+  });
+
+  it("task #532 (dev-44c H2): the report's own colours (gold, text, muted, the card surface and edge), no teal palette left", () => {
+    const css = readFileSync("src/styles/history-496.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(css).not.toMatch(/--ui-hist-/);
+    expect(readFileSync("src/styles/ui-tokens.css", "utf8")).not.toMatch(/--ui-hist-/);
+    const rule = (sel: string) => (css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*\\{([^}]*)\\}")) ?? ["", ""])[1];
+    expect(rule(".cht-kicker")).toContain("color: var(--gold)");
+    expect(rule(".cht-cat")).toContain("color: var(--gold)");
+    expect(rule(".cht-dot")).toContain("border: 2px solid var(--gold)");
+    expect(rule(".cht-t")).toContain("color: var(--text)");
+    expect(rule(".cht-sum")).toContain("color: var(--muted)");
+    expect(rule(".cht")).toContain("background: var(--s1)");
+    expect(rule(".cht")).not.toContain("border-color");                  // the report's card edge applies (1 px), as on every other card
+    expect(rule(".cht .cht-head h3")).toContain("var(--ui-fs-h3)/var(--lh-18)"); expect(rule(".cht-head")).toContain("--ui-fs-h3: var(--fs-18)");
+    expect(rule(".cht-mini")).toMatch(/border: 1px solid var\(--border\)[\s\S]*background: var\(--s1\)/);
+    expect(rule(".cht-mk")).toContain("color: var(--gold)");
+    expect(rule(".cht-mt")).toContain("color: var(--muted)");
   });
 });
