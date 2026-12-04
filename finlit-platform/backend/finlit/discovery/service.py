@@ -162,6 +162,17 @@ def rules() -> Dict[str, int]:
     return {"presentations": K.RULES_VERSION, "sources": SRC.RULES_VERSION}
 
 
+STALE_SQL = """SELECT EXISTS (SELECT 1 FROM discovery_companies WHERE rules < $1 AND doc_date >= current_date - $3::int)
+    OR EXISTS (SELECT 1 FROM discovery_documents WHERE rules < $2 AND doc_date >= current_date - $3::int)"""
+
+
+async def read_under_older_rules(store) -> bool:
+    """A stored presentation, call or results filing of the reading window (the last 400 days) was read under older matching rules than the deployed ones."""
+    r = rules()
+    async with store.pool.acquire() as conn:
+        return bool(await conn.fetchval(STALE_SQL, r["presentations"], r["sources"], LOOKBACK_DAYS))
+
+
 async def has_work(store) -> Optional[bool]:
     """For the job supervisor: True when the last run stopped with presentations (or, task #267, call transcripts and results filings) it never
     reached, so the job continues soon, or when the stored
@@ -174,8 +185,8 @@ async def has_work(store) -> Optional[bool]:
     if ver is not None and (ver.decode() if isinstance(ver, bytes) else str(ver)) != S.TAG_VERSION:
         return True
     raw = await store.redis.get(RUN_KEY)
-    if not raw:
-        return None
+    if not raw:                            # task #495 (live, 4 Dec): Redis is a cache (no snapshots, LRU eviction), so the record can be gone; Postgres
+        return True if await read_under_older_rules(store) else None      # then says whether stored rows wait for today's rules, else the clock decides
     last = json.loads(raw)
     if "sourcesUnreached" not in last:     # task #267: the last run predates the call and results step (a deploy added it): run now, not at the next window
         return True
