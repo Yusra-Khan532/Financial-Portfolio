@@ -1,5 +1,7 @@
 # Framework versions follow the research API (fastapi 0.143.2 / starlette 1.x) because the earlier pins (fastapi 0.110.1, pymongo 4.6.3) have known vulnerabilities (pip-audit).
 fastapi==0.143.2
+# opentelemetry-api 1.46.0 (4 Dec 2026) changed get_logger(); FastAPI's built-in telemetry still calls it the old way and every request fails. Pinned until FastAPI follows.
+opentelemetry-api==1.45.3
 uvicorn==0.54.0
 python-dotenv>=1.2.4
 pymongo>=4.19.0,<5
