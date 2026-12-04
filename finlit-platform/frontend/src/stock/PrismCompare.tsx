@@ -40,6 +40,19 @@ export function partsOf(r: PrismLatest["rating"]): { parts: CardPart[]; technica
   return { parts, technicalSoon: !parts.some((p) => p.key === "technical") };
 }
 
+/** The rating's status words under the score: why it is provisional or not rated, and how complete the data is. Nothing for a full rating. */
+export function StatusWords({ r, symbol }: { r: PrismLatest["rating"]; symbol: string }) {
+  const inp = inputsLine(r);
+  if (r.status === "RATED" && !inp) return null;
+  return (
+    <div className="dk-words">
+      {r.status !== "RATED" && <p className={"dk-note" + (r.status === "NOT RATED" ? " why" : "")}>{r.status === "NOT RATED" ? notRatedLede(r) : STATUS_NOTE[r.status]}</p>}
+      {inp && <p className={"dk-cov" + (inp.ok ? "" : " held")}><Icon name={inp.ok ? "check" : "info"} />{inp.text}{inp.note ? <span className="dk-cov-n"> · {inp.note}</span> : null} · <Link to="/glossary#coverage-prism">what this means</Link>{r.status === "NOT RATED" && <> · <Link to={`/prism/${encodeURIComponent(symbol)}`}>Why is this not rated?</Link></>}</p>}
+      {!inp && r.status === "NOT RATED" && <p className="dk-cov held"><Icon name="info" /><Link to={`/prism/${encodeURIComponent(symbol)}`}>Why is this not rated?</Link></p>}
+    </div>
+  );
+}
+
 function Body({ state, symbol, statement, name }: { state: Exclude<PrismCardState, { kind: "locked" | "hidden" }>; symbol: string; statement: string; name: string }) {
   const qc = useQueryClient();
   const run = useMutation({
@@ -69,19 +82,15 @@ function Body({ state, symbol, statement, name }: { state: Exclude<PrismCardStat
       </div>
     </div>
   );
-  const rep = state.report, r = rep.rating, inp = inputsLine(r);
+  const rep = state.report, r = rep.rating;
   const { parts } = partsOf(r);
   return (
     <>
       {/* task #312 (developer file 20, change 3): the AI summary is the first thing in the card, not a row 996 px down after both panels */}
       <PrismAiSummary symbol={symbol} name={name} r={r} parts={parts} a={parseTechnical(rep.technicalAssessment)} scoredAt={rep.completedAt || rep.createdAt} review={rep.review} />
       <div className="pcx-body" role="group" aria-label={prismSummary(r)}>
-        <FundamentalSection r={r} parts={parts}>
-          <div className="dk-words">
-            {r.status !== "RATED" && <p className={"dk-note" + (r.status === "NOT RATED" ? " why" : "")}>{r.status === "NOT RATED" ? notRatedLede(r) : STATUS_NOTE[r.status]}</p>}
-            {inp && <p className={"dk-cov" + (inp.ok ? "" : " held")}><Icon name={inp.ok ? "check" : "info"} />{inp.text}{inp.note ? <span className="dk-cov-n"> · {inp.note}</span> : null} · <Link to="/glossary#coverage-prism">what this means</Link>{r.status === "NOT RATED" && <> · <Link to={`/prism/${encodeURIComponent(symbol)}`}>Why is this not rated?</Link></>}</p>}
-            {!inp && r.status === "NOT RATED" && <p className="dk-cov held"><Icon name="info" /><Link to={`/prism/${encodeURIComponent(symbol)}`}>Why is this not rated?</Link></p>}
-          </div>
+        <FundamentalSection r={r} parts={parts} report>
+          <StatusWords r={r} symbol={symbol} />
         </FundamentalSection>
         <TechnicalSection a={parseTechnical(rep.technicalAssessment)} report={rep} onRecalculate={() => run.mutate(true)} busy={busy}
           foot={<div className="dk-cta"><span className="pcx-upd" title="The day this company's Prism report was calculated. The technical view above names the last trading day its prices run to; the screener's header shows the newest day of any company.">{prismCalcLabel(rep.completedAt || rep.createdAt)}</span><Link className={buttonClass("prism", "sm", "dk-b")} to={`/prism/${encodeURIComponent(symbol)}`}>Open the full Prism report <Icon name="arrow" /></Link></div>} />
@@ -92,7 +101,7 @@ function Body({ state, symbol, statement, name }: { state: Exclude<PrismCardStat
 }
 
 /** Made-up numbers shown behind the unlock panel, marked as an example. */
-const EXAMPLE: PrismLatest["rating"] = { final: 68.4, label: "HEALTHY", status: "RATED", parts: { fundamental: 74, valuation: 58, quality: 71, risk: 66 }, confidence: 0.91 };
+export const EXAMPLE: PrismLatest["rating"] = { final: 68.4, label: "HEALTHY", status: "RATED", parts: { fundamental: 74, valuation: 58, quality: 71, risk: 66 }, confidence: 0.91 };
 
 export function PrismCompare({ symbol, name, statement }: { symbol: string; name: string; statement: string }) {
   const gold = useGold();
@@ -111,7 +120,7 @@ export function PrismCompare({ symbol, name, statement }: { symbol: string; name
         <OpenAccess.Provider value={false}>
           <Gate tier={PLAN_FOR_PRISM} title="Unlock FinLit Prism" points={PRISM_POINTS}>
             {head("Example")}
-            <div className="dk-body"><div className="pcx-body"><FundamentalSection r={EXAMPLE} parts={ex} example><p className="dk-note">Example numbers, to show the layout.</p></FundamentalSection></div>
+            <div className="dk-body"><div className="pcx-body"><FundamentalSection r={EXAMPLE} parts={ex} example report><p className="dk-note">Example numbers, to show the layout.</p></FundamentalSection></div>
             </div>
           </Gate>
         </OpenAccess.Provider>
