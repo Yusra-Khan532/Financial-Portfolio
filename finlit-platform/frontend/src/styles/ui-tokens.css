@@ -9,6 +9,10 @@
 /* Corners, type, widths and controls. `:root[data-theme]` gives these the same weight as the older theme layers' blocks, and
    loading later makes them win (calm.css used to set --r-card: 16px here). */
 :root, :root[data-theme] {
+  /* Task #508: every (i) button, wherever it is, reads clearly: the letter in the secondary text colour, the ring in the same colour at 72%
+     (about 4.5:1 on the light site and 7:1 on the dark one, against 2.1:1 and 2.5:1 before). --muted changes with the theme, so these follow it. */
+  --ui-info-ink: var(--muted);
+  --ui-info-ring: color-mix(in srgb, var(--muted) 72%, transparent);
   /* Corners: four values, nothing else (plus 50% for round icon buttons and avatars) */
   --ui-r-mark: 4px;      /* marks under 32px tall: heat squares, tags inside table rows */
   --r-ctl: 12px;         /* buttons, inputs, small cards */

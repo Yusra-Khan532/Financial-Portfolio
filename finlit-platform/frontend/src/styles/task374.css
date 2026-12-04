@@ -7,8 +7,8 @@
 @media (max-width: 760px) { .mf-list .mf-tablecard > .mf-tbar-cap { min-height: 0; padding: 52px 12px 0 10px; } }
 
 .mf-na-x { display: inline-flex; align-items: center; gap: 6px; cursor: default; }
-.mf-na-i { position: relative; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--border-strong); border-radius: 50%;
-  font: italic 700 var(--fs-12)/1 var(--serif); color: var(--muted); cursor: help; }
+.mf-na-i { position: relative; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--ui-info-ring); border-radius: 50%;
+  font: italic 700 var(--fs-12)/1 var(--serif); color: var(--ui-info-ink); cursor: help; }
 button.mf-na-i { flex: none; margin: 0; padding: 0; background: none; text-transform: none; letter-spacing: 0; }   /* task #440: a button now (hover, focus, tap) */
 .mf-na-i::before { content: ""; position: absolute; inset: -13px; }   /* a 44px tap target around the 18px mark */
 .mf-na-i:hover, .mf-na-i:focus-visible { color: var(--text); border-color: var(--text); }

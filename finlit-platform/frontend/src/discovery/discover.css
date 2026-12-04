@@ -33,8 +33,8 @@ button.dsc-chip { cursor: pointer; }
 
 /* i buttons */
 .dsc-iw { position: relative; display: inline-flex; vertical-align: 1px; }
-.dsc-ib { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--border); background: var(--s2); color: var(--muted);
-  font: italic 600 var(--fs-12)/1 var(--serif); cursor: pointer; margin-left: 5px; text-transform: none; letter-spacing: 0; flex: none; position: relative; }
+.dsc-ib { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--ui-info-ring); background: var(--s2); color: var(--ui-info-ink);
+  font: italic 700 var(--fs-12)/1 var(--serif); cursor: pointer; margin-left: 5px; text-transform: none; letter-spacing: 0; flex: none; position: relative; }
 .dsc-ib::after { content: ""; position: absolute; inset: -7px; }
 .dsc-ib:hover, .dsc-ib[aria-expanded="true"] { border-color: var(--dsc-teal, #0e6471); color: var(--dsc-teal, #0e6471); }
 .dsc-ib:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
