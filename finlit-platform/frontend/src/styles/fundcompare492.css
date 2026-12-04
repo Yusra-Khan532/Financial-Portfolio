@@ -144,6 +144,21 @@
 .fcx .fcx-radar .mfu-radar { margin: 0; }
 .fcx .fcx-radar .mfu-radar svg { max-height: 240px; }
 .fcx .fcx-radar p { margin: 0; font-size: var(--fs-12); }
+/* task #513 ("too much white space adjust the content inside so it fills fully"): beside the Score shape card each score card is stretched to the
+   radar's height. The ring and name sit on top, the four parts run the full card width below, each part's name and value over a thicker bar, and the
+   parts share out the card's remaining height, so nothing is left empty at the bottom. */
+@media (min-width: 1101px) {
+  .fcx .fcx-scoregrid:has(.fcx-radar) .fcx-scard { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 16px; row-gap: 4px; align-items: center; }
+  .fcx .fcx-scoregrid:has(.fcx-radar) .fcx-scard > .fcx-ring { grid-row: 1 / 3; }
+  .fcx .fcx-scoregrid:has(.fcx-radar) .fcx-scard .fcx-sb { display: contents; }
+  .fcx .fcx-scoregrid:has(.fcx-radar) .fcx-scard .fcx-sn { align-self: end; }
+  .fcx .fcx-scoregrid:has(.fcx-radar) .fcx-scard :is(.fcx-sl, .fcx-why, .faint) { align-self: start; }
+  .fcx .fcx-scoregrid:has(.fcx-radar) .fcx-scard .fcx-parts { grid-column: 1 / -1; align-self: stretch; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--fcx-line); gap: 12px; align-content: space-evenly; }
+  .fcx .fcx-scoregrid:has(.fcx-radar) .fcx-scard .fcx-parts li { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n v" "b b"; row-gap: 6px; font-size: var(--fs-13); }
+  .fcx .fcx-scoregrid:has(.fcx-radar) .fcx-scard .fcx-parts .fcx-pn { grid-area: n; }
+  .fcx .fcx-scoregrid:has(.fcx-radar) .fcx-scard .fcx-parts .fcx-pv { grid-area: v; }
+  .fcx .fcx-scoregrid:has(.fcx-radar) .fcx-scard .fcx-parts .fcx-bar { grid-area: b; height: 8px; }
+}
 .fcx #fcx-score .mfu-lines { border: 1px solid var(--fcx-line); border-radius: var(--r-ctl); background: var(--fcx-card); padding: 16px; margin: 0; }
 .fcx #fcx-score .mfu-empty { margin: 0; color: var(--faint); font-size: var(--fs-12); }
 
