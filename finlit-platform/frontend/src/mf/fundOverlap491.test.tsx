@@ -43,13 +43,16 @@ const ready = async () => waitFor(() => expect(section().getAttribute("aria-busy
 
 describe("task #491: the section on the compare page", () => {
   it("sits immediately below the NAV performance chart and before the numerical comparison", () => {
+    // task #492 redesigned the page: the chart is the ChartCard ("Growth of ₹100") and the numbers are the DetailTable ("Detailed comparison"); the
+    // section stays between the two, with nothing else in between (the page itself is checked in mf/fundCompare492.test.tsx)
     const page = readFileSync(resolve(process.cwd(), "src/pages/Funds.tsx"), "utf8");
-    const chart = page.indexOf("NAV, every scheme starting at 100</h3>"), ov = page.indexOf("<FundOverlap funds={data.funds} />"), numbers = page.indexOf("The numbers</h3>");
+    const lines = page.slice(page.indexOf("function FundMultiCompare")).split("\n").map((l) => l.trim()).filter((l) => l.startsWith("<"));
+    const chart = lines.findIndex((l) => l.startsWith("<ChartCard ")), ov = lines.findIndex((l) => l.startsWith("<FundOverlap funds={")), numbers = lines.findIndex((l) => l.startsWith("<DetailTable "));
     expect(chart).toBeGreaterThan(0);
     expect(ov).toBeGreaterThan(chart);
     expect(numbers).toBeGreaterThan(ov);
-    expect(page.indexOf('<div className="card mf-card', ov)).toBe(page.lastIndexOf('<div className="card mf-card', numbers));   // the next card after the section is the numbers card
-    expect(page.lastIndexOf('<div className="card mf-card', ov)).toBe(page.lastIndexOf('<div className="card mf-card', chart));  // and the card before it is the chart's
+    const between = [...lines.slice(chart + 1, ov), ...lines.slice(ov + 1, numbers)];
+    expect(between.filter((l) => /^<[A-Z]/.test(l)), "no other section or component between the chart, this section and the numbers").toEqual([]);   // only the section's own heading wrapper
   });
 
   it("A. the four overview metrics and the low / moderate / high indicator", async () => {

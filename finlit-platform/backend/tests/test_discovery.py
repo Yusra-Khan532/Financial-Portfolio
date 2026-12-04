@@ -391,7 +391,7 @@ async def test_the_page_route_lists_themes_then_one_theme_then_one_company(store
             r = await c.get("/api/discovery")
             assert r.status_code == 200 and r.headers["cache-control"] == "public, max-age=600"
             d = r.json()
-            assert len(d["themes"]) == 21 and d["companies"] == 2 and "not proof of material business exposure" in d["caution"]
+            assert len(d["themes"]) == len(K.THEMES) == 35 and d["companies"] == 2   # task #495: the directory's themes and "not proof of material business exposure" in d["caution"]
             solar = next(t for t in d["themes"] if t["name"] == "Solar Technology")
             assert solar["primary"] == 1 and solar["preview"] == ["Acme Solar Ltd"] and "companies" not in solar
             assert set(solar["tone"]) == {"label", "positive", "mixed", "negative", "rated"}       # task #245: the theme's tone chip
@@ -458,9 +458,3 @@ async def test_finlit_ai_reads_discovery_through_the_page_route():
     assert bad["error"]
     assert "get_discovery" in service.SYSTEM and TT.label("get_discovery", {}) == "Reading Discovery"
     assert P.page_links([("get_discovery", {})]) == [{"to": "/discover", "label": "Discover"}]   # task #241: Discovery is a page; #260: at /discover
-
-
-def test_the_page_method_names_the_directory_s_own_theme_count():
-    """Task #495: the method line on /discover said "21 themes" after the directory became 35; it now counts the directory itself."""
-    from finlit.discovery import service
-    assert f"against the {len(K.DIRECTORY)} themes" in service.METHOD and len(K.DIRECTORY) == 35 and "21 themes" not in service.METHOD

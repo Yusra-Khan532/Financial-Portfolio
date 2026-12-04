@@ -35,27 +35,40 @@ const GROUP_ICON: Record<string, string> = { valuation: "tag", returns: "quality
 const GOLD_GROUPS = new Set(["leverage", "liquidity", "efficiency", "quality", "shareholder"]);
 const DUPES: Record<string, string> = { sales_cagr: "revenue_cagr_5y", profit_cagr: "profit_cagr_5y", npm: "net_margin", opm: "operating_margin" };
 
-/** Rule-of-thumb zones for the headline ratios. They are a starting point, not a verdict: compare within the same industry. */
-const METERS: { key: string; max: number; cuts: [number, number]; words: [string, string, string]; good: "low" | "high" | "none"; say: (x: number) => string }[] = [
+/** Rule-of-thumb zones for the headline ratios. They are a starting point, not a verdict: compare within the same industry.
+ *  Task #502 (dev-44 R6): "LOW" was red for ROE and ROCE (a weak return) and green for Debt/equity (little debt), so one word meant opposite things.
+ *  Where a level has a clear outcome (a return, a debt load) the pill says the outcome, Weak, Comfortable or Strong, and the level moves to the line
+ *  under the value ("Level: low, under 10%"). The valuation and yield meters keep their level words: a price level has no outcome of its own. */
+export const METERS: { key: string; max: number; cuts: [number, number]; words: [string, string, string]; outcome?: [string, string, string]; good: "low" | "high" | "none"; say: (x: number) => string }[] = [
   { key: "pe", max: 60, cuts: [15, 30], words: ["Low", "Moderate", "High"], good: "low", say: (x) => `You pay ₹${nf(x, 1)} for every ₹1 the company earns in a year.` },
   { key: "pb", max: 8, cuts: [1.5, 4], words: ["Low", "Moderate", "High"], good: "low", say: (x) => `The price is ${nf(x, 1)} times what the company's books say it owns.` },
-  { key: "roe", max: 30, cuts: [10, 15], words: ["Low", "Decent", "Strong"], good: "high", say: (x) => `It earns ₹${nf(x, 1)} a year for every ₹100 of shareholders' money.` },
-  { key: "roce", max: 30, cuts: [10, 15], words: ["Low", "Decent", "Strong"], good: "high", say: (x) => `It earns ₹${nf(x, 1)} a year for every ₹100 of all capital used.` },
-  { key: "debt_to_equity", max: 3, cuts: [0.5, 1.5], words: ["Low", "Moderate", "High"], good: "low", say: (x) => `It owes ₹${nf(x, 2)} for every ₹1 of owners' money.` },
+  { key: "roe", max: 30, cuts: [10, 15], words: ["Low", "Moderate", "High"], outcome: ["Weak", "Comfortable", "Strong"], good: "high", say: (x) => `It earns ₹${nf(x, 1)} a year for every ₹100 of shareholders' money.` },
+  { key: "roce", max: 30, cuts: [10, 15], words: ["Low", "Moderate", "High"], outcome: ["Weak", "Comfortable", "Strong"], good: "high", say: (x) => `It earns ₹${nf(x, 1)} a year for every ₹100 of all capital used.` },
+  { key: "debt_to_equity", max: 3, cuts: [0.5, 1.5], words: ["Low", "Moderate", "High"], outcome: ["Strong", "Comfortable", "Weak"], good: "low", say: (x) => `It owes ₹${nf(x, 2)} for every ₹1 of owners' money.` },
   { key: "dividend_yield", max: 6, cuts: [1, 3], words: ["Low", "Moderate", "High"], good: "none", say: (x) => `About ₹${nf(x, 2)} a year in dividends for every ₹100 invested.` },
 ];
 
-function Meter({ m, r, on, onSel }: { m: (typeof METERS)[number]; r: Ratios; on: boolean; onSel: () => void }) {
+/** The rule-of-thumb band of a level, in the ratio's own unit: "under 10%", "10% to 15%", "above 1.5×". */
+export function levelRange(m: { cuts: [number, number] }, zone: number, unit: string | null): string {
+  const f = (x: number) => fmtUnit(x, unit);
+  return zone === 0 ? `under ${f(m.cuts[0])}` : zone === 1 ? `${f(m.cuts[0])} to ${f(m.cuts[1])}` : `${f(m.cuts[1])} or more`;
+}
+
+export function Meter({ m, r, on, onSel }: { m: (typeof METERS)[number]; r: Ratios; on: boolean; onSel: () => void }) {
   const e = r.latest[m.key]; if (!e) return null;
   const x = e.value, zone = x < m.cuts[0] ? 0 : x < m.cuts[1] ? 1 : 2;
   const tone = m.good === "none" ? ["--info", "--info", "--info"][zone] : m.good === "low" ? ["--gain", "--warn", "--loss"][zone] : ["--loss", "--warn", "--gain"][zone];
   const pos = Math.min(100, Math.max(0, (x / m.max) * 100)), a = (m.cuts[0] / m.max) * 100, b = (m.cuts[1] / m.max) * 100;
   const zc = m.good === "none" ? ["--info", "--info", "--info"] : m.good === "low" ? ["--gain", "--warn", "--loss"] : ["--loss", "--warn", "--gain"];
+  const pill = m.outcome ? m.outcome[zone] : m.words[zone];
   return (
     <div className={"mtr" + (on ? " on" : "")} tabIndex={0} onMouseEnter={onSel} onFocus={onSel} style={{ "--mc": v(tone) } as React.CSSProperties}>
-      <div className="mtr-h"><span className="label"><InfoTerm g={r.glossary[m.key]}>{e.label}</InfoTerm></span><span className="mtr-pill">{m.words[zone]}</span></div>
-      <div className="mtr-v">{fmtUnit(x, e.unit)}<em>{e.period === "latest" ? "" : e.period}</em></div>
-      <div className="mtr-bar" role="img" aria-label={`${e.label} ${fmtUnit(x, e.unit)}, ${m.words[zone]}`}>
+      <div className="mtr-h"><span className="label"><InfoTerm g={r.glossary[m.key]}>{e.label}</InfoTerm></span><span className="mtr-pill">{pill}</span></div>
+      {/* task #502 (dev-44 R13): the date ("As of 02 Dec 2026", "TTM") has its own line under the value; beside it, it wrapped into the figure */}
+      <div className="mtr-v">{fmtUnit(x, e.unit)}</div>
+      {e.period !== "latest" && <div className="mtr-as">{e.period}</div>}
+      {m.outcome && <div className="mtr-lv">Level: {m.words[zone].toLowerCase()}, {levelRange(m, zone, e.unit)}</div>}
+      <div className="mtr-bar" role="img" aria-label={`${e.label} ${fmtUnit(x, e.unit)}, ${pill}${m.outcome ? `, level ${m.words[zone].toLowerCase()}` : ""}`}>
         <span style={{ left: 0, width: `${a}%`, background: v(zc[0]) }} /><span style={{ left: `${a}%`, width: `${b - a}%`, background: v(zc[1]) }} /><span style={{ left: `${b}%`, width: `${100 - b}%`, background: v(zc[2]) }} />
         <i style={{ left: `${pos}%` }} />
       </div>

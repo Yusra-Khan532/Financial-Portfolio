@@ -80,7 +80,6 @@ function Body({ state, symbol, statement, name }: { state: Exclude<PrismCardStat
       <div className="pcx-body" role="group" aria-label={prismSummary(r)}>
         <FundamentalSection r={r} parts={parts}>
           <div className="dk-words">
-            <div className="dk-chips"><span className={"pz-status " + r.status.toLowerCase().replace(" ", "-")}>{STATUS[r.status]}</span></div>
             {r.status !== "RATED" && <p className={"dk-note" + (r.status === "NOT RATED" ? " why" : "")}>{r.status === "NOT RATED" ? notRatedLede(r) : STATUS_NOTE[r.status]}</p>}
             {inp && <p className={"dk-cov" + (inp.ok ? "" : " held")}><Icon name={inp.ok ? "check" : "info"} />{inp.text}{inp.note ? <span className="dk-cov-n"> · {inp.note}</span> : null} · <Link to="/glossary#coverage-prism">what this means</Link>{r.status === "NOT RATED" && <> · <Link to={`/prism/${encodeURIComponent(symbol)}`}>Why is this not rated?</Link></>}</p>}
             {!inp && r.status === "NOT RATED" && <p className="dk-cov held"><Icon name="info" /><Link to={`/prism/${encodeURIComponent(symbol)}`}>Why is this not rated?</Link></p>}
@@ -104,7 +103,9 @@ export function PrismCompare({ symbol, name, statement }: { symbol: string; name
   const state: PrismCardState | undefined = !gold && !open ? { kind: "locked" } : q.isError ? { kind: "hidden" } : q.data;
   // The server and this page disagree about the plan: say nothing rather than show a lock to a member.
   if (state?.kind === "hidden" || (state?.kind === "locked" && gold)) return null;
-  const head = (note?: string) => <header className="dk-head"><div className="dk-ht">{sectionNo("prism") && <span className="dk-no" aria-hidden="true">{sectionNo("prism")}</span>}<span className="eyebrow">FinLit Prism</span><span className="tier gold">Gold</span>{note && <span className="dk-chip">{note}</span>}</div><div className="dk-hm"><Link to="/glossary#finlit-prism">What the score means</Link></div></header>;
+  // task #502 (dev-44 R21): the rating's status (Rated, Provisional rating, Not rated) sits in the card's header next to GOLD and Consolidated; it was a
+  // lone pill centred under the fundamental gauge
+  const head = (note?: string, st?: PrismLatest["rating"]["status"]) => <header className="dk-head"><div className="dk-ht">{sectionNo("prism") && <span className="dk-no" aria-hidden="true">{sectionNo("prism")}</span>}<span className="eyebrow">FinLit Prism</span><span className="tier gold">Gold</span>{note && <span className="dk-chip">{note}</span>}{st && <span className={"dk-chip pz-status " + st.toLowerCase().replace(" ", "-")}>{STATUS[st]}</span>}</div><div className="dk-hm"><Link to="/glossary#finlit-prism">What the score means</Link></div></header>;
   const ex = partsOf(EXAMPLE).parts;
   return (
     <section className="report dk-card pz-right" id="prism" aria-label={`FinLit Prism rating for ${name}`}>
@@ -118,7 +119,7 @@ export function PrismCompare({ symbol, name, statement }: { symbol: string; name
         </OpenAccess.Provider>
       ) : (
         <>
-          {head(state?.kind === "report" ? (state.report.statementType === "standalone" ? "Standalone" : "Consolidated") : undefined)}
+          {head(state?.kind === "report" ? (state.report.statementType === "standalone" ? "Standalone" : "Consolidated") : undefined, state?.kind === "report" ? state.report.rating.status : undefined)}
           <div className="dk-body">
             {!state ? <CardSkeleton /> : <Body state={state} symbol={symbol} statement={statement} name={name} />}
           </div>

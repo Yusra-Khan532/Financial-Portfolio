@@ -35,7 +35,7 @@ describe("task #431: What's inside & how to use, on Discover", () => {
   });
 
   it("names every tab by its real name, in the tab bar's order, each with its line", () => {
-    const tabs = src.slice(src.indexOf("function Tabs()"), src.indexOf("function Body()"));
+    const tabs = src.slice(src.indexOf("function Tabs("), src.indexOf("function Body()"));
     const four = [...tabs.matchAll(/\["[a-z-]+", "([^"]+)",/g)].map((m) => m[1]);
     expect(four).toEqual(["Themes", "What changed", "Sectors", "All companies"]);
     expect(HOWTO_WAYS.map(([k]) => k)).toEqual([...four, SOURCES.calls.label]);
@@ -49,7 +49,7 @@ describe("task #431: What's inside & how to use, on Discover", () => {
     const { container } = render(<HowTo />);
     const t = container.textContent!;
     for (const s of ["investor presentations", "earnings calls", "how many companies", "3 months and 1 year", "filings", "highest Prism reading",
-      "filters", "sort", "watchlist", "Find a company in Discover"]) expect(t).toContain(s);
+      "filters", "sort", "watchlist", "Jump to any company in Discover"]) expect(t).toContain(s);   // task #505: the page search's new words
   });
 
   it("describes, never advises: no pick, opportunity or advice words, and it says it is not a recommendation", () => {

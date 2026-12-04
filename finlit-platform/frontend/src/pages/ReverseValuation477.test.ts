@@ -10,7 +10,7 @@ const page = readFileSync(join(__dirname, "ReverseValuation.tsx"), "utf8");
 
 describe("#477 the section bar and the company card of Reverse valuation do not touch", () => {
   it("the bar and the card are both inside the gate, so the page's own gap does not reach them", () => {
-    expect(page).toMatch(/<Gate tier="gold" title="Reverse valuation"[^\n]*\n\s*<SectionNav [^\n]*\/>\n\s*<section className="card rv-co"/);
+    expect(page).toMatch(/<Gate tier="gold" title="Reverse valuation"[^\n]*\n\s*<SectionNav [^\n]*\/>\n\s*<section className=\{?"card rv-co"/);   // #398 rework: the class gains "has-co" once a company loads
     expect(css).toMatch(/\.rv \{ display: grid; gap: 16px;/);
   });
   it("the gate's box is a grid with the page's 16 px gap (it had none: block flow, 0 px)", () => {

@@ -23,7 +23,7 @@ SYMBOL = re.compile(r"^[A-Z0-9&\-\.]{1,20}$")
 @router.get("")
 async def discovery(request: Request, theme: Optional[str] = Query(default=None, max_length=60), symbol: Optional[str] = Query(default=None, max_length=20),
                     sector: Optional[str] = Query(default=None, max_length=80)):
-    if theme is not None and theme not in K.BUCKETS:
+    if theme is not None and theme not in K.THEMES:
         raise HTTPException(404, "No such theme")
     if symbol is not None:
         symbol = symbol.strip().upper()

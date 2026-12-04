@@ -40,7 +40,7 @@ describe("1 · one gold for the page's structure", () => {
     expect(read("styles/dth.css")).not.toMatch(/#6b46c1|#a68bf5/);
     expect(read("styles/forecast215.css")).toMatch(/\.fcst \{[^}]*color-mix\(in srgb, var\(--gold\) 45%/);
     expect(read("styles/report45.css")).toContain("section.block .plain:not(.pl-good):not(.pl-warn) { --pl: var(--gold); }");
-    expect(read("stock/Sections2.tsx")).toMatch(/\["cap", "Market cap", [^\]]*"--gold"\]/);
+    expect(read("stock/Sections2.tsx")).toMatch(/\["users", "Employees", [^\]]*"--gold"\]/);   // task #502 (dev-44 R14): 01 keeps one fact tile, Employees
   });
 });
 

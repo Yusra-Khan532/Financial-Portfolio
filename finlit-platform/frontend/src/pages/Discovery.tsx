@@ -1,6 +1,6 @@
 // Discover (task #241: its own page under Find stocks; task #251: the 19 Nov pack; task #260: the 20 Nov pack, which this page follows).
 //   §1 the page head of the screeners (eyebrow "Research · Find stocks", "Discover" with a New tag, the as-of pill, two links into "Questions about this
-//      page"), the count chips and "Find a company in Discover"
+//      page"), the count chips and "Jump to any company in Discover" (task #505: the page search says what it does)
 //   §2 "Your names in Discover" · §3 the four views in the site's "ways to look" strip · §4–§10 the views, the pages and the company table
 //   §14 one real path per view (/discover, /discover/themes/<slug>, /discover/changes, /discover/sectors/<macro>[/<sector>], /discover/industries/<i>,
 //      /discover/companies), the table's filters in the query string; /discovery and its old #theme-... addresses land on the same pages.
@@ -8,9 +8,12 @@
 //   views, and ONE sticky tab bar for the six ways to look (.dw-tabsbox > nav.dw-tabs) in place of the two "Explore Discover" strips; same links, same URLs.
 // Data: GET /api/discovery/board plus FinLit's readings per plan (discovery/model.ts). Describes what companies say and file; never a pick.
 // Styles: discovery/discover.css (class prefix dsc-), on the page head of styles/sectors-pack.css and styles/screeners243.css (xsh-).
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+// Task #505 (the team's pack of 3 Dec 2026, dev-46): the view tabs compact once they stick and tell the page their height (D7); picking a view keeps
+//   your place (D2, with the app's route scroll, lib/keepPlace.ts); one two-sentence caution at the end (D11); the page search's words (D12).
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Link, Navigate, useLocation } from "react-router";
 import { useDocTitle } from "../lib/title";
+import { keepPlaceFor, keepPlacePending } from "../lib/keepPlace";
 import { Icon } from "../lib/icons";
 import { Ico } from "../discovery/Toolbar";
 import { faqAnchor } from "../components/PageFaqs";
@@ -21,7 +24,10 @@ import { BASE, EVENTS, SOURCES, VIEW_PATH, fmtDate, isSource, legacyPath, short,
 import { AllView, EventPage, EventsView, IndustryPage, MacroPage, SectorsView, ThemePage, ThemesView, YourNames } from "../discovery/Views";
 import { BucketPage, SourcesView } from "../discovery/Sources";
 
-const SRC_CAUTION = "A keyword mention by itself is not proof of material business exposure: check the figures in the filing itself.";
+/** Task #505 (D11): the caution at the end of every view, in two sentences ("not a recommendation" was said twice and "not investment advice" once in
+ *  four lines); Earnings calls speaks of calls and filings. The disclaimer's last words stay: information only, not investment advice. */
+export const DSC_CAUTION = "A keyword mention alone does not prove real business in a theme: check the figures, orders, capacity and status in the presentation itself. What the company says about itself, and its financial health from filings and prices: information only, not investment advice.";
+export const CALLS_CAUTION = "A topic on a call is not proof of business: check the figures in the call or filing itself. What the company said, and its financial health from filings and prices: information only, not investment advice.";
 import "../styles/sectors-pack.css";
 import "../styles/screeners243.css";
 import "../discovery/discover.css";
@@ -82,21 +88,27 @@ export function HowTo() {
         <h3>What each card shows</h3>
         <p>A theme card shows how many companies it holds, their stages, the median price move over 3 months and 1 year and their filings in the last 90 days. With FinLit Prism it adds how many are in a long-term uptrend and the names with the highest Prism reading.</p>
         <h3>How to use it</h3>
-        <p>Pick a tab and open a card. In the company table, use the filters and sort to narrow the list, and add a company to your watchlist from its row. “Find a company in Discover” jumps to one name. Figures come from filings and prices; it is not a recommendation.</p>
+        <p>Pick a tab and open a card. In the company table, use the filters and sort to narrow the list, and add a company to your watchlist from its row. “Jump to any company in Discover” opens one name. Figures come from filings and prices; it is not a recommendation.</p>
       </div>
     </div>
   </details>;
 }
 
-/** --dw-top: the height of the site header, so the tab bar sticks right under it. */
+/** --dw-top: the height of the site header, so the tab bar sticks right under it. Task #505: on a phone the app's section chips (.ma-hub) stick
+ *  right under the header too, and the tab bar slid under them (hidden once compact); it sits under them, as the other pages' bars do
+ *  (StepsBar, portfolio/pack/PageTop headerBottom). */
 function useTopHeight(ref: React.RefObject<HTMLDivElement | null>) {
   useLayoutEffect(() => {
     const top = document.querySelector<HTMLElement>(".top"), el = ref.current;
     if (!el) return;
-    const put = () => el.style.setProperty("--dw-top", `${top ? Math.round(top.getBoundingClientRect().height) : 0}px`);
+    const hub = () => document.querySelector<HTMLElement>(".ma-hub");
+    const put = () => {
+      const x = hub(), chips = x && getComputedStyle(x).position === "sticky" && x.offsetHeight ? x.getBoundingClientRect().height : 0;
+      el.style.setProperty("--dw-top", `${Math.round((top ? top.getBoundingClientRect().height : 0) + chips)}px`);
+    };
     put();
-    if (!top || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(put); ro.observe(top);
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(put); if (top) ro.observe(top); const x = hub(); if (x) ro.observe(x);
     return () => ro.disconnect();
   }, [ref]);
 }
@@ -124,8 +136,71 @@ function Page() {
 
 /** Task #303: the ways to look in one tab bar. Founder, 25 Nov 2026: Results filings is gone (its addresses open Earnings calls); each group has
  *  its own label above its tabs, "From investor presentations" and "From earnings calls", and every tab is a button that reads as one to press. */
-function Tabs() {
-  const c = useDsc(), r = c.route, nav = useRef<HTMLElement>(null);
+/** Task #505 (D7): the tabs stick under the site header; once they do (the anchor just above them has passed under it) they get .is-stuck, which
+ *  hides the group names (87 → 55 px at 1440), and the page's root gets --dsc-tabs-h, the bar's height now, which the company table's pinned header
+ *  sits under. On the root, not on .dsc-page: useTopHeight rewrites that element's --dw-top. A scroll listener, not an IntersectionObserver: a jump
+ *  from below the window to above it (a search result, a link) crosses no threshold. */
+function useStuckTabs(anchor: RefObject<HTMLDivElement | null>, box: RefObject<HTMLDivElement | null>): boolean {
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const bx = box.current, a = anchor.current, root = document.documentElement;
+    if (!bx || !a) return;
+    const height = () => root.style.setProperty("--dsc-tabs-h", `${Math.round(bx.getBoundingClientRect().height)}px`);
+    // from the layout (pageTop), not the screen: right after a view change the page slides in, and a picked view places the anchor exactly on
+    // the line, which counts as stuck (the tabs sit there).
+    // The compact tabs are shorter, so everything under them moves up; the browser's scroll anchoring would answer by scrolling the page by the
+    // same amount, which unsticks the tabs, which grow, and so on (the bar flickers on the line). It stands aside from the change until the
+    // next scroll (which picks a fresh anchor).
+    let was = false, held = false;      // as rendered first (not stuck): a page that opens scrolled past the line changes too
+    const mark = () => {
+      const now = pageTop(a) - window.scrollY <= (parseFloat(getComputedStyle(bx).top) || 0) + 1;
+      if (now !== was) {
+        root.style.overflowAnchor = "none"; held = true;
+        was = now; setStuck(now);
+      } else if (held) { root.style.removeProperty("overflow-anchor"); held = false; }
+      height();
+    };
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(height) : null;
+    ro?.observe(bx);
+    mark();
+    window.addEventListener("scroll", mark, { passive: true });
+    window.addEventListener("resize", mark);
+    return () => { ro?.disconnect(); window.removeEventListener("scroll", mark); window.removeEventListener("resize", mark); root.style.removeProperty("--dsc-tabs-h"); root.style.removeProperty("overflow-anchor"); };
+  }, [anchor, box]);
+  return stuck;
+}
+
+/** An element's place in the page from the layout, not from the screen: a new page slides in (a short transform), and a measurement taken during it
+ *  would be off by the slide. */
+function pageTop(el: HTMLElement): number {
+  let y = 0;
+  for (let e: HTMLElement | null = el; e; e = e.offsetParent as HTMLElement | null) y += e.offsetTop;
+  return y;
+}
+
+function Tabs({ anchor }: { anchor: RefObject<HTMLDivElement | null> }) {
+  const c = useDsc(), r = c.route, nav = useRef<HTMLElement>(null), box = useRef<HTMLDivElement>(null), { pathname } = useLocation();
+  const stuck = useStuckTabs(anchor, box);
+  /** Task #505 (D2): picking a view keeps your place. Picked while the tabs are stuck at the top, the new view opens with them there; picked from
+   *  higher up, the page stays where it is (the app's route scroll used to put every view at the very top, the tabs four screens below).
+   *  The new view is a new page (the app remounts the page on every address), so its anchor is looked up when the placing runs, by its place
+   *  in the layout (the new page is still sliding in).
+   *  window.scrollTo, not scrollIntoView: <html> has scroll-padding-top, which would leave the tabs that much lower. */
+  const keep = (to: string) => {
+    const a = anchor.current, bx = box.current;
+    if (!a || !bx || to === pathname) return;
+    const top = parseFloat(getComputedStyle(bx).top) || 0;
+    const atTop = pageTop(a) - window.scrollY <= top + 2;     // from the layout, as useStuckTabs (a click during a slide-in reads the same)
+    // placed again two frames later, should the new page's first layout still have moved it (its tabs compact as they render stuck)
+    const place = (again: boolean) => {
+      const an = document.querySelector<HTMLElement>(".dsc-page .dsc-anchor");
+      if (!an) return;
+      const y = pageTop(an) - top;
+      if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+      if (again && typeof requestAnimationFrame === "function") requestAnimationFrame(() => requestAnimationFrame(() => place(false)));
+    };
+    keepPlaceFor(to, atTop ? () => place(true) : undefined);
+  };
   const four: [View, string, number][] = [
     ["themes", "Themes", new Set(c.d.rows.map((x) => x.th)).size],
     ["what-changed", "What changed", EVENTS.length],
@@ -140,26 +215,28 @@ function Tabs() {
   }, [r.view]);
   const tab = ([k, l, n]: [View, string, number]) => {
     const on = r.view === k, here = on && !r.theme && !r.event && !r.macro && !r.industry && !r.bucket;
-    return <Link key={k} to={VIEW_PATH[k]} className="dw-tab" aria-current={here ? "page" : undefined} data-on={on || undefined}>{l}<span>{n.toLocaleString("en-IN")}</span></Link>;
+    return <Link key={k} to={VIEW_PATH[k]} className="dw-tab" aria-current={here ? "page" : undefined} data-on={on || undefined} onClick={() => keep(VIEW_PATH[k])}>{l}<span>{n.toLocaleString("en-IN")}</span></Link>;
   };
   const group = (id: string, label: string, tabs: [View, string, number][]) =>
     <div className="dw-grp" role="group" aria-labelledby={id}><span className="dw-glab" id={id}>{label}</span><div className="dw-gb">{tabs.map(tab)}</div></div>;
-  return <div className="dw-tabsbox"><nav ref={nav} className="dw-tabs" aria-label="Discover views">
+  // data-stuck: the company table's pinned header (lib/pinnedHead.ts) reads this bar's bottom edge while it is stuck
+  return <div ref={box} className={"dw-tabsbox" + (stuck ? " is-stuck" : "")} data-stuck=""><nav ref={nav} className="dw-tabs" aria-label="Discover views">
     {group("dw-g-pres", "From investor presentations", four)}<span className="dw-tsep" aria-hidden="true" />{group("dw-g-calls", "From earnings calls", calls)}</nav></div>;
 }
 
 function Body() {
   const c = useDsc(), r = c.route, b = c.d.board!;
   const detail = !!(r.theme || r.event || r.macro || r.industry || r.bucket);
-  const src = isSource(r.view) && r.view !== "results" ? r.view : null, sd = useSources(src).data;     // task #267: the calls view's own caution and method
-  const top = useRef<HTMLDivElement>(null), first = useRef(true);
+  const src = isSource(r.view) && r.view !== "results" ? r.view : null, sd = useSources(src).data;     // task #267: the calls view's own method (task #505: its caution is CALLS_CAUTION)
+  const top = useRef<HTMLDivElement>(null), first = useRef(true), { pathname } = useLocation();
   const where = [r.view, r.theme, r.event, r.macro, r.sector, r.industry, r.bucket].join("|");
-  useEffect(() => { if (first.current) { first.current = false; return; } top.current?.scrollIntoView?.({ block: "start" }); }, [where]);
+  // a page change scrolls to the tabs, unless a view tab asked to keep the place (task #505, D2)
+  useEffect(() => { if (first.current) { first.current = false; return; } if (!keepPlacePending(pathname)) top.current?.scrollIntoView?.({ block: "start" }); }, [where]); // eslint-disable-line react-hooks/exhaustive-deps
   if (r.view === "results") return <Navigate to={VIEW_PATH.calls} replace />;   // Results filings is no longer a view (founder, 25 Nov 2026): old links open Earnings calls
   return <>
     {!detail && <YourNames />}
     <div ref={top} className="dsc-anchor" />
-    <Tabs />
+    <Tabs anchor={top} />
     <div className="dsc-view">
       {src ? (r.bucket ? <BucketPage key={src + r.bucket} src={src} slug={r.bucket} /> : <SourcesView key={src} src={src} />)
         : r.theme ? <ThemePage key={r.theme} theme={r.theme} />
@@ -168,13 +245,13 @@ function Body() {
         : r.macro ? <MacroPage key={r.macro + (r.sector ?? "")} m={r.macro} sc={r.sector} />
         : r.view === "what-changed" ? <EventsView /> : r.view === "sectors" ? <SectorsView /> : r.view === "all-companies" ? <AllView /> : <ThemesView />}
     </div>
-    <p className="dsc-caution"><Icon name="info" /> {src ? sd?.caution ?? SRC_CAUTION : b.caution} Describes the company’s financial health from its filings and prices; not a recommendation. Information only, not investment advice.</p>
+    <p className="dsc-caution"><Icon name="info" /> {src ? CALLS_CAUTION : DSC_CAUTION}</p>
     <details className="dsc-how" id="dsc-how"><summary>How it is built</summary><p>{src ? sd?.method ?? SOURCES[src].line : b.method}</p>
       <p>FinLit Prism, the two technical views, prices and market value come from FinLit’s own nightly figures, as your plan shows them. Sector Rotation is read weekly and Sector Pulse daily; each reading shows its date.</p></details>
   </>;
 }
 
-/** "Find a company in Discover": Enter opens the first; picking one opens that company in its theme's table, details open. Names of yours that are not placed say so. */
+/** "Jump to any company in Discover" (task #505, D12: it jumps to a company anywhere in Discover; the tables' own search filters them): Enter opens the first; picking one opens that company in its theme's table, details open. Names of yours that are not placed say so. */
 function Find() {
   const c = useDsc();
   const [q, setQ] = useState(""), [act, setAct] = useState(0);
@@ -197,7 +274,7 @@ function Find() {
   const open = q.trim().length > 0;
   return <div className="dw-gs" ref={box}>
     <label className="dbx-q">{Ico.search}
-      <input id="dsc-gq" type="search" placeholder="Find a company in Discover, e.g. Sansera" aria-label="Find a company in Discover" autoComplete="off" role="combobox" aria-expanded={open} aria-controls="dsc-sugg" value={q}
+      <input id="dsc-gq" type="search" placeholder="Jump to any company in Discover" aria-label="Jump to any company in Discover" autoComplete="off" role="combobox" aria-expanded={open} aria-controls="dsc-sugg" value={q}
         onChange={(e) => { setQ(e.target.value); setAct(0); }}
         onKeyDown={(e) => { if (e.key === "Escape") setQ(""); else if (e.key === "ArrowDown") { e.preventDefault(); setAct((a) => Math.min(a + 1, Math.max(0, hits.hits.length - 1))); }
           else if (e.key === "ArrowUp") { e.preventDefault(); setAct((a) => Math.max(0, a - 1)); } else if (e.key === "Enter" && hits.hits[act]) { e.preventDefault(); pick(hits.hits[act].s); } }} /></label>

@@ -2,7 +2,7 @@
 "sentiment kind of analysis"): every exchange filing FinLit stores (feed_items: news, results filings, documents) gets
   - an EVENT type, from NSE's own category and the headline (order win, capacity / commissioning, acquisition / merger, partnership / MoU,
     fund raising, credit rating, results, management change, legal / regulatory, default / delay, payout, investor meet, other);
-  - the Discovery THEMES its headline names (keywords.themes_in: the same 35 buckets and concepts as the presentations);
+  - the Discovery THEMES its headline names (keywords.themes_in: the same buckets and concepts as the presentations, directory.json);
   - a TONE of +1, 0 or -1: the event's usual direction (an order won +1, a penalty -1, a credit rating by the words up / down), else the
     headline's own finance words. It describes what was filed, nothing more.
 Database only (no download): the nightly job tags the filings of the last 180 days that are not tagged yet."""

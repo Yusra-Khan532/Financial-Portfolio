@@ -34,12 +34,10 @@ EPISODES: List[Tuple[str, str, str]] = [
 ]
 
 BASED_ON = {
-    "today": "Brent, the rupee, inflation, the repo rate and GDP growth now, against their average over the 12 months "
-             "of the company's last four quarters ({w0} to {w1}), held for a year.",
-    "today_eia": "The same as Today, except that crude follows the U.S. EIA outlook for the next four quarters.",
-    "2022": "FY22 to FY23: Brent rose from US$45 a barrel (FY21) to US$81 and then US$96, the rupee went from 74 to 80 "
-            "a dollar, and the RBI raised the repo rate from 4.0% to 6.5%.",
-    "2020": "April to June 2020: the lockdown stopped demand, crude collapsed and the RBI cut the repo rate to 4.0%.",
+    "today": "Crude, the rupee, inflation, rates and growth now against their {w0} to {w1} average, held for a year.",
+    "today_eia": "As Today, with crude on the U.S. EIA outlook.",
+    "2022": "FY22 to FY23: Brent US$45 to US$96 a barrel, the rupee 74 to 80, the repo rate 4.0% to 6.5%.",
+    "2020": "April to June 2020: lockdown, demand and crude collapse, repo cut to 4.0%.",
     "oil": "A supply shock on its own, like 2026: crude up by half with a slightly weaker rupee.",
     "rupee": "The rupee loses about 9% against the dollar; imported materials cost more.",
     "rates": "Borrowing costs rise 150 bp; nothing else moves.",

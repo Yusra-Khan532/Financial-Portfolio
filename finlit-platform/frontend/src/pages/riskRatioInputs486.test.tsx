@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Task #486 (the team's picture of the Sharpe ratio calculator: "make the calculator input like this"): a titled input card; "Enter returns (%)" and
-// "Enter prices / NAVs" as one wide switch; "Returns" with an (i) and a paste button; Frequency as a select; "Risk-free rate (annual)" with a % mark;
+// "Enter prices / NAVs" as one wide switch; "Returns" with an (i) and a paste button; Frequency as a select (buttons since the owner's decision of 3 Dec 2026, see riskRatioCalculators487.test.tsx); "Risk-free rate (annual)" with a % mark;
 // Advanced options folded; a wide "Calculate Sharpe ratio" and a "Clear". Nothing the calculator did before is lost.
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
@@ -44,11 +44,11 @@ describe("task #486: the calculator inputs as in the team's picture", () => {
     await new Promise((r) => setTimeout(r, 0));
     expect((screen.getByLabelText(/^Returns, one per period/) as HTMLTextAreaElement).value).toBe("2, -1, 3");
   });
-  it("Frequency is a select with Monthly, Weekly and Daily; the rate reads 'Risk-free rate (annual)' with a % mark and an (i)", () => {
+  it("Frequency offers Monthly, Weekly and Daily (buttons since the owner's decision of 3 Dec 2026); the rate reads 'Risk-free rate (annual)' with a % mark and an (i)", () => {
     page("sharpe");
-    const f = screen.getByRole("combobox", { name: "Frequency" }) as HTMLSelectElement;
-    expect([...f.options].map((o) => o.text)).toEqual(["Monthly", "Weekly", "Daily"]);
-    expect(f.value).toBe("12");
+    const f = screen.getByRole("radiogroup", { name: "Frequency" });
+    expect(within(f).getAllByRole("radio").map((o) => o.textContent)).toEqual(["Monthly", "Weekly", "Daily"]);
+    expect(within(f).getByRole("radio", { checked: true }).textContent).toBe("Monthly");
     const rate = screen.getByLabelText("Risk-free rate (annual)") as HTMLInputElement;
     expect(rate.closest(".rrc-box")!.querySelector("i")!.textContent).toBe("%");
     expect(screen.getByRole("button", { name: "What is Risk-free rate (annual)?" })).toBeTruthy();

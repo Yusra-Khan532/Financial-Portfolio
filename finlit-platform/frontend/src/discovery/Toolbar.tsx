@@ -131,7 +131,8 @@ export function Chips({ chips, unset }: { chips: [string, string][]; unset: (k: 
 
 /** The search box of a list. */
 export function Search({ value, onChange }: { value: string; onChange: (v: string) => void }) {
-  return <label className="dbx-q">{Ico.search}<input type="search" placeholder="Search a company in this list" aria-label="Search in this list" value={value} autoComplete="off" onChange={(e) => onChange(e.target.value)} /></label>;
+  // task #505 (D12): it filters this list (the page top's search jumps to a company anywhere in Discover), and says so
+  return <label className="dbx-q">{Ico.search}<input type="search" placeholder="Filter this list" aria-label="Filter this list by company name or ticker" value={value} autoComplete="off" onChange={(e) => onChange(e.target.value)} /></label>;
 }
 
 // ------------------------------------------------------------------------------------------------ the shared lists

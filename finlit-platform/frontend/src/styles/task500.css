@@ -1,0 +1,10 @@
+/* Task #500 (2 Dec 2026, the team: "for save screen make a i button in the same box which tells what does save screen means"). Stock screener only:
+   every selector starts .wrap.ssw, so no other page changes.
+   The site's usual (i) (components/Info, .info in finlit.css) sits inside the Save screen button's own box, at its right end: the button keeps its
+   look and gets room on the right, and the (i) is laid over that room. It is the button's neighbour in the page, not inside it (a button cannot hold
+   a button), so it stays at full strength and opens while Save screen is greyed out waiting for a first rule. */
+.wrap.ssw .ssw-savebx { position: relative; display: inline-flex; }
+.wrap.ssw .ssw-savebx > .btn { padding-right: 40px; }
+.wrap.ssw .ssw-savebx > .info { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); }
+/* the button lifts 1px on hover (finlit.css .btn:hover); the (i) moves with it so it stays in the box */
+.wrap.ssw .ssw-savebx > .btn:hover:not(:disabled) + .info { transform: translateY(calc(-50% - 1px)); }
