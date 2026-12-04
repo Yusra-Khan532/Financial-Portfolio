@@ -58,7 +58,7 @@ async def test_add_edit_publish_remove_and_what_a_reader_sees(app, anon):  # noq
     a = await admin(app)
     # empty: the reason, not a blank
     r = (await anon.get("/api/stocks/RELIANCE/milestones")).json()
-    assert r["items"] == [] and "never guessed" in r["note"] and "not investment advice" in r["disclaimer"]
+    assert r["items"] == [] and r["note"] == "No milestones yet. They are added only from the company's own reports and other named sources." and "not investment advice" in r["disclaimer"]
     # a draft is saved, but nobody sees it
     d = await a.post("/api/admin/milestones/RELIANCE", json=body(sources=[]))
     assert d.status_code == 200 and d.json()["published"] is False and any("source" in p for p in d.json()["problems"])
