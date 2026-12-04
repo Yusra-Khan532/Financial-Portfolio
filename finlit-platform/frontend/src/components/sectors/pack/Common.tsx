@@ -1,5 +1,6 @@
 // The small pieces every Sector Pulse and Sector Rotation section of the "FinLit final pages" pack (13 Nov 2026) is built from: the (i) button, the insight cards, the state and
 // box chips, the 6-month sparkline and the section frame with Hide. Styles: styles/sectors-pack.css (sp- prefix). Describes, never advises.
+import { SecH } from "./SecHead";
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Hideable } from "../../Hideable";
@@ -189,7 +190,8 @@ export function Why({ children }: { children: ReactNode }) {
 }
 
 /** A pack section: the white rounded panel, the serif title with its (i), the line under it, and Hide / Show when `hide` names it. */
-export function Section({ id, title, help, how, sub, why, hide, right, info, children }: { id: string; title: string; help?: string; how?: string; sub?: ReactNode; why?: ReactNode; hide?: boolean; right?: ReactNode;
+export function Section({ id, title, help, how, sub, why, hide, right, info, follow, children }: { id: string; title: string; help?: string; how?: string; sub?: ReactNode; why?: ReactNode; hide?: boolean; right?: ReactNode;
+  /** task #537 (S1): a second section in the same view (spx-follow: a smaller header, no step number) */ follow?: boolean;
   /** task #391: the page's own i button in place of this plain i (All my investments) */ info?: ReactNode; children: ReactNode }) {
   const fold = useContext(WhyFold), mode = useContext(TtkMode);
   const [slot, setSlot] = useState<HTMLElement | null>(null);
@@ -198,9 +200,9 @@ export function Section({ id, title, help, how, sub, why, hide, right, info, chi
   // its text opens below the title
   const tools = mode === "pill";
   const body = (
-    <section className="sp-sec" aria-labelledby={id}>
-      <div className="sp-sec-h"><div><h2 id={id}>{title}{info ?? (help && <Tip text={help} how={how} label={`About “${title}”`} />)}</h2>{sub && <p className="sp-sub">{sub}</p>}</div>
-        {tools ? <div className="sx-tools">{why && <button type="button" className="sx-whyb" aria-expanded={whyOpen} aria-controls={id + "-why"} onClick={() => setWhyOpen(!whyOpen)}>Why it matters {whyOpen ? "▴" : "▾"}</button>}{right}<span className="sx-ttk-slot" ref={setSlot} /></div> : right}</div>
+    <section className={"sp-sec" + (follow ? " spx-follow" : "")} aria-labelledby={id}>
+      <SecH id={id} title={<>{title}{info ?? (help && <Tip text={help} how={how} label={`About “${title}”`} />)}</>} sub={sub && <p className="sp-sub">{sub}</p>}
+        tools={tools ? <div className="sx-tools">{why && <button type="button" className="sx-whyb" aria-expanded={whyOpen} aria-controls={id + "-why"} onClick={() => setWhyOpen(!whyOpen)}>Why it matters {whyOpen ? "▴" : "▾"}</button>}{right}<span className="sx-ttk-slot" ref={setSlot} /></div> : right} />
       {why && (tools ? whyOpen && <p className="sx-why-x" id={id + "-why"}>{why}</p> : <Why>{why}</Why>)}
       <TtkSlot.Provider value={slot}>{children}</TtkSlot.Provider>
     </section>

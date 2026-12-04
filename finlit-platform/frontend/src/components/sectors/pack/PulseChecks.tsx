@@ -35,7 +35,7 @@ export function WhatNext() {
   const q = useQuery<NextData, ApiError>({ queryKey: ["sector-next", view], queryFn: () => apiGet<NextData>("/api/sector-next" + sq()), staleTime: 3_600_000, retry: false });
   const d = q.data;
   return (
-    <Section id="sx-next" title="What happened next" help={tw("What happened next. Each group's reading at every weekly close over the last 12 months: how often each state began, where the group went when it ended, how long it usually lasted, and how many are in it now. It shows what did happen, not what will.")}
+    <Section follow id="sx-next" title="What happened next" help={tw("What happened next. Each group's reading at every weekly close over the last 12 months: how often each state began, where the group went when it ended, how long it usually lasted, and how many are in it now. It shows what did happen, not what will.")}
       sub={d ? tw(`Counted at every weekly close from ${dmy(d.window_from)} to ${dmy(d.window_to)}, ${d.groups} ${d.groups === 1 ? "industry" : "industries"}. It shows what did happen, not what will.`) : undefined}>
       {q.isLoading ? <div className="sx-skel" style={{ height: 160 }} role="status" aria-label="Loading what happened next" />
         : !d ? <p className="sp-empty">{q.error?.message ?? "What happened next is not available right now."}</p>

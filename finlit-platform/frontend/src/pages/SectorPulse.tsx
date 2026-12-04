@@ -9,6 +9,7 @@ import { allSectors, groupsParen, groupsSplit, sectorsLine } from "../lib/pulseP
 import { PulseGuide } from "../components/sectors/pack/Guide";
 import { SxBox } from "../components/sectors/pack/PulseLayout";
 import { Steps } from "../components/sectors/pack/Steps";
+import { SpxHeads } from "../components/sectors/pack/SecHead";
 import { useWatchlist } from "../lib/watchlist";
 import { ForYouCard, usePeerLabels } from "../components/sectors/pack/YourSectors";
 import type { HeldShare } from "../lib/yourSectors";
@@ -92,7 +93,9 @@ export function SectorPulsePage() {
   // wallet key shows only when the member holds shares. Built from the current view's data on every render, so a switch reads as a fresh load.
   const few = b?.too_few_stocks ?? [], nseInd = tax.data?.industries.length ?? null;
   const meta = b ? <>
-    <p className="sx-ml">Updated every weekend, to the close of {d ? `${WEEKDAY[d.getUTCDay()]} ${b.date_label ?? b.date}` : b.date} · {b.universe ? b.universe.counted_in_groups_with_reading.toLocaleString("en-IN") : b.stocks_counted.toLocaleString("en-IN")} actively traded stocks<Tip text="Only actively traded, established stocks are counted, so a few rarely traded names cannot swing the reading. The list is reviewed once a month." label="About “actively traded stocks”" /></p>
+    {/* task #537 (T8): one fact per line, never broken inside; the date is a <time> */}
+    <p className="sx-ml">Updated every weekend, to the close of <time className="spx-date" dateTime={b.date}>{d ? `${WEEKDAY[d.getUTCDay()]} ${b.date_label ?? b.date}` : b.date}</time></p>
+    <p className="sx-ml">{b.universe ? b.universe.counted_in_groups_with_reading.toLocaleString("en-IN") : b.stocks_counted.toLocaleString("en-IN")} actively traded stocks<Tip text="Only actively traded, established stocks are counted, so a few rarely traded names cannot swing the reading. The list is reviewed once a month." label="About “actively traded stocks”" /></p>
     {show === "sectors"
       ? <p className="sx-ml">{sectorsLine(b)}<Tip text="Each group is one of NSE's 22 sectors, read with all its industries together. A sector with too few actively traded stocks for a steady reading is listed under Too small." label="About “NSE sectors”" /></p>
       : <p className="sx-ml">{nseInd != null ? `${nseInd} NSE industries, read as ${b.rows.length} groups` : `${b.rows.length} groups`}<Tip label="About “NSE industries”" text={`NSE sorts listed companies into ${nseInd ?? "its"} industries. Many have only a few liquid stocks, so their reading would swing on one or two names. An industry with enough stocks is read on its own (${b.rows.filter((r) => r.kind !== "sector").length} of them). In ${b.rows.filter((r) => r.kind === "sector").length} sectors, the industries too small to read alone are read together under the sector's name, for example Telecom - Services and Telecom - Equipment as Telecommunication. That gives ${b.rows.length} groups with a reading; ${few.length} ${few.length === 1 ? "group is" : "groups are"} still too small for one.`} /></p>}
@@ -115,7 +118,7 @@ export function SectorPulsePage() {
     { key: "words", label: "Words on this page", content: <WordsList /> },
   ] : [];
   return (
-    <div ref={rootRef} className={"wrap sx sp sx-new" + (view === "full" ? " sx-full" : "")} data-testid="sector-pulse">
+    <SpxHeads.Provider value={true}><div ref={rootRef} className={"wrap sx sp sx-new" + (view === "full" ? " sx-full" : "")} data-testid="sector-pulse">
       <PackHead page="pulse" title={TITLE} desc={tw(HEAD_DESC)} meta={meta} view={view} onView={setView} industries={b?.rows ?? []} show={show} onShow={setShow}
         side={null} more={b ? <MoreMenu ask={askMenu} onAsked={() => setAskMenu(null)} items={menuItems} /> : null} />
       {pending && show === "industries" && <p className="sp-note sp-pending">{pending}</p>}
@@ -156,6 +159,6 @@ export function SectorPulsePage() {
         </WhyFold.Provider></TtkMode.Provider>
       )}
       {b && <p className="sp-disclaimer">{tw(DISCLAIMER)}</p>}
-    </div>
+    </div></SpxHeads.Provider>
   );
 }

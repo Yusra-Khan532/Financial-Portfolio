@@ -10,6 +10,7 @@ import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router";
 import { foldAnchor, revealAndScroll } from "../../PhoneFold";
 import { TtkSlot } from "./Common";
+import { useSpxHeads, ViewsInHead } from "./SecHead";
 
 export type NavStop = { id: string; label: string };
 export function SxNav({ items }: { items: NavStop[] }) {
@@ -55,6 +56,8 @@ const write = (k: string, v: string) => { try { localStorage.setItem(k, v); } ca
 export function SxBox({ id, label, sub, tabs, param, store, ttk }: { id: string; label: string; sub: string; tabs: BoxTab[]; param?: string; store: string;
   /** task #448 (01 §4, 07 B2): things to know beside the tab bar, outside the tab list (a tablist holds only tabs) */ ttk?: ReactNode }) {
   const [slot, setSlot] = useState<HTMLElement | null>(null);
+  const [root, setRoot] = useState<HTMLDivElement | null>(null);
+  const spx = useSpxHeads();
   const [params, setParams] = useSearchParams();
   const keys = tabs.map((t) => t.key);
   const asked = param ? params.get(param) : null, saved = read(store);
@@ -72,17 +75,17 @@ export function SxBox({ id, label, sub, tabs, param, store, ttk }: { id: string;
     if (j < 0) return;
     e.preventDefault(); pick(keys[j]); document.getElementById(`${id}-t-${keys[j]}`)?.focus();
   };
+  // task #537 (S1, J1): under SpxHeads the tabs sit in the open section's header, unnumbered and without the ⇆ label; else the bar above the panel as before
+  const tablist = (
+    <div className={"sx-bar" + (spx ? " spx-views spx-views-side" : "")} role="tablist" aria-label={label}>
+      {!spx && <><span className="sx-bar-ic" aria-hidden="true">⇆</span><span className="sx-bar-k">{label}<small>{sub}</small></span></>}
+      {tabs.map((t, i) => <button key={t.key} id={`${id}-t-${t.key}`} type="button" role="tab" aria-selected={cur === t.key} aria-controls={`${id}-p-${t.key}`} tabIndex={cur === t.key ? 0 : -1}
+        className={cur === t.key ? "on" : undefined} onClick={() => pick(t.key)} onKeyDown={(e) => onKey(e, i)}><i aria-hidden={spx || undefined}>{i + 1}</i>{t.label}{t.isNew && <span className="n"> new</span>}</button>)}
+    </div>
+  );
   return (
-    <div className="sx-box" id={id} data-box={id}>
-      <div className="sx-barw">
-      <div className="sx-bar" role="tablist" aria-label={label}>
-        <span className="sx-bar-ic" aria-hidden="true">⇆</span>
-        <span className="sx-bar-k">{label}<small>{sub}</small></span>
-        {tabs.map((t, i) => <button key={t.key} id={`${id}-t-${t.key}`} type="button" role="tab" aria-selected={cur === t.key} aria-controls={`${id}-p-${t.key}`} tabIndex={cur === t.key ? 0 : -1}
-          className={cur === t.key ? "on" : undefined} onClick={() => pick(t.key)} onKeyDown={(e) => onKey(e, i)}><i>{i + 1}</i>{t.label}{t.isNew && <span className="n"> new</span>}</button>)}
-      </div>
-      {ttk && <span className="sx-ttk-slot sx-bar-ttk" ref={setSlot} />}
-      </div>
+    <div className="sx-box" id={id} data-box={id} ref={setRoot}>
+      <ViewsInHead box={root} on={spx} at={cur} fallback={(x) => <div className="sx-barw">{x}</div>}>{tablist}{ttk && <span className="sx-ttk-slot sx-bar-ttk" ref={setSlot} />}</ViewsInHead>
       {ttk && <TtkSlot.Provider value={slot}>{ttk}</TtkSlot.Provider>}
       {tabs.map((t) => (seen.has(t.key) || cur === t.key) && (
         <div key={t.key} id={`${id}-p-${t.key}`} className="sx-pane" role="tabpanel" aria-labelledby={`${id}-t-${t.key}`} hidden={cur !== t.key}>{t.content}</div>))}
