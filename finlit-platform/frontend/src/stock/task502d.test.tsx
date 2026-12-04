@@ -175,8 +175,7 @@ describe("B1, B2, B3, B6, B7 · edges, dividers and corners", () => {
   it("B6: one divider colour per theme for the card header lines", () => {
     expect(rule(".co-report .card-h")).toMatch(/border-bottom-color:\s*var\(--border\)/);
   });
-  it("B7: 18px boxes on the page (01's tiles), 8px controls", () => {
-    expect(rule(".co-report .bstats .bs")).toMatch(/border-radius:\s*var\(--r-card\)/);
+  it("B7: 8px controls (01's fact tile went with task #532, dev-44c P6)", () => {
     expect(rule(".co-report :is(.ui-btn, .btn, .seg")).toMatch(/--r-ctl:\s*var\(--ui-ds-r-ctl\);\s*border-radius:\s*var\(--r-ctl\)/);
   });
 });

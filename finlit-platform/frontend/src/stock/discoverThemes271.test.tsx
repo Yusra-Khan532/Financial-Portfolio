@@ -64,11 +64,16 @@ describe("20a: the header's themes", () => {
     expect(within(nav).getByRole("link", { name: "What it says ↓" }).getAttribute("href")).toBe("#dth-card");
     expect(within(nav).getByRole("button", { name: "About Discover themes" })).toBeTruthy();
   });
-  it("a company Discover has not placed: the Not placed line and a link to Discover; no card", () => {
+  it("a company Discover has not placed: the Not placed line and a link to Discover; task #532 (dev-44c P6): the short card, not no card", () => {
     mount(<><ThemeChips symbol="TECHM" name="Infosys Ltd" /><BuildCard symbol="TECHM" name="Infosys Ltd" /></>, null);
     expect(screen.getByRole("navigation", { name: "Discover themes" }).textContent)
       .toBe("Discover themesInfosys is not in a Discover theme yet. Discover places a company from the words of its newest investor presentation. Open Discover ↗");
-    expect(document.getElementById("dth-card")).toBeNull();
+    expect(document.getElementById("dth-card")).toBeNull();      // the header's "What it says ↓" is not drawn, so nothing links to an id
+    const card = document.querySelector(".dtc-none")!;
+    expect(card.className).toBe("card dth-card dtc dtc-none biz-dsc");
+    expect(card.querySelector("h3")!.textContent).toBe("Not in a theme yet");
+    expect(card.textContent).toBe("From DiscoverNot in a theme yetDiscover places a company in a theme from the words of its newest investor presentation. Infosys is not in one yet.Open Discover");
+    expect(within(card as HTMLElement).getByRole("link", { name: "Open Discover" }).getAttribute("href")).toBe("/discover");
   });
 });
 
@@ -76,7 +81,7 @@ describe("20b: What it is building", () => {
   it("task #312 and developer file 47: compact: the header with the stage, one sentence with its words, what to check, the actions (no figures)", () => {
     mount(<BuildCard symbol="TECHM" name="Tech Mahindra Ltd" />, TECHM);
     const card = document.getElementById("dth-card")!;
-    expect(card.className).toBe("card dth-card dtc");
+    expect(card.className).toBe("card dth-card dtc biz-dsc");
     // task #502 (dev-44 R14, "show each fact once and link the rest"): the theme's name and stage are in the header line, which links here; the card
     // does not repeat them on screen (a screen reader still hears both)
     expect(card.querySelector(".dtc-h")!.textContent).toBe("From DiscoverWhat it is building");

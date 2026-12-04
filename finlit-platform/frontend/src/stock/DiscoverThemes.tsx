@@ -108,10 +108,18 @@ export function ThemeChips({ symbol, name, jump }: { symbol: string; name: strin
     </nav>);
 }
 
-/** 20b, in 01 Company overview: what the company's presentation says it is building. Nothing for a company Discover has not placed. */
+/** 20b, in 01 Company overview, beside the business card: what the company's presentation says it is building. Task #532 (dev-44c P6): a company
+ *  Discover has not placed gets the same card with one line and a way into Discover. Nothing while loading, or when Discover could not be read. */
 export function BuildCard({ symbol, name }: { symbol: string; name: string }) {
   const d = useDiscoverFor(symbol), co = short(name);
-  if (!d.company || d.failed || !d.ready) return null;
+  if (d.company === undefined || d.failed) return null;
+  if (d.company === null) return (
+    <div className="card dth-card dtc dtc-none biz-dsc">
+      <div className="dtc-h"><span className="dth-ck"><Spark />From Discover</span><h3>Not in a theme yet</h3></div>
+      <p className="dtc-lede">Discover places a company in a theme from the words of its newest investor presentation. {co} is not in one yet.</p>
+      <div className="dtc-acts"><Link className={buttonClass("secondary", "md", "dth-btn")} to={BASE}>Open Discover<Arrow /></Link></div>
+    </div>);
+  if (!d.ready) return null;
   const c = d.company, theme = d.mainName ?? c.theme, doc = c.document, words = c.words ?? [], shown = words.slice(0, 5), rest = words.slice(5);
   const q = businessPassage(c.passages), st = d.row?.st ?? null, verify = d.main?.verify?.[0];
   // Task #312 (developer file 20, change 2): compact (435 px, 862 on a phone): the header with the stage on the right; one sentence with the
@@ -119,7 +127,7 @@ export function BuildCard({ symbol, name }: { symbol: string; name: string }) {
   // figures' date and "Information only" in one fine line. "Its presentation also mentions" goes (it is in the header line); so does the passage.
   void q;
   return (
-    <div className="card dth-card dtc" id="dth-card">
+    <div className="card dth-card dtc biz-dsc" id="dth-card">
       {/* task #502 (dev-44 R14, "show each fact once and link the rest"): the header's Discover line names the main theme and its stage and links here;
           this card no longer repeats them, and says what the presentation adds (its date, its words, what to check) */}
       <div className="dtc-h"><span className="dth-ck"><Spark />From Discover</span><h3>What it is building</h3></div>

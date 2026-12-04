@@ -44,7 +44,7 @@ describe("task #502 C1: dark, one even top area", () => {
     expect(rule("#hero .hx.hx-d")).toBe("background: var(--ui-cr-s1); border-color: var(--frame);");
     const dk = rule(".report.dk-card");
     for (const d of ["--dk-a: var(--ui-cr-s1)", "--dk-b: var(--ui-cr-s1)", "--dk-border: var(--frame)", "--dk-sep: var(--ui-cr-s1)", "--dk-disc-1: var(--ui-cr-s3)", "--dk-disc-2: var(--ui-cr-s2)", "--dk-disc-3: var(--ui-cr-s1)", "--dk-tick-off: var(--ui-cr-line)"]) expect(dk).toContain(d);
-    expect(rule(":is(.card, .qt, .kpi, .bs, .pay):not(svg *)")).toBe("background: var(--ui-cr-s1);");
+    expect(rule(":is(.card, .qt, .kpi, .pay):not(svg *)")).toBe("background: var(--ui-cr-s1);");
   });
   it("the section bar shows exactly the body's own background", () => {
     expect(rule("#secnav.secnav")).toBe("background: var(--page-fill);");

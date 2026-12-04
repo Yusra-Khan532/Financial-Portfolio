@@ -16,7 +16,8 @@
    6  Side by side: the company box (B2)
    7  Side by side: the FinLit Prism box (B5, D2 to D4)
    8  Side by side: Against peers (B3)
-   9  Ratio tiles (T1, D1) */
+   9  Ratio tiles (T1, D1; rows that fill edge to edge)
+  11  Company description: the business card and the Discover card side by side (P6) */
 
 /* ==================== 2. Full view, from 1,100 px: the top area tightened (also the full card when it opens in side by side) ==================== */
 @media (min-width: 1100px) {
@@ -164,7 +165,8 @@
   .co-report[data-layout="side"] section.band.hero > .wrap > .tbs { grid-area: co; margin: 0 !important; }
   .co-report[data-layout="side"] section.band.hero > .wrap > .pzs { grid-area: pz; margin: 0; align-self: stretch; }
   .co-report[data-layout="side"] section.band.hero > .wrap > .sbp { grid-area: pe; margin: 0; }
-  .co-report[data-layout="side"] section.band.hero > .wrap > .kpis { grid-area: kp; margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .co-report[data-layout="side"] section.band.hero > .wrap > .kpis { grid-area: kp; margin: 0; gap: 10px; }
+  .co-report[data-layout="side"] section.band.hero > .wrap > .kpis > .kpi { flex-basis: calc((100% - 10px) / 2); }   /* two to a row; an odd last tile takes the row (2 + 2 + 2 + 1) */
   .co-report[data-layout="side"] section.band.hero > .wrap > .pz-pair { grid-area: card; margin: 0 !important; }
   .co-report[data-layout="side"] section.band.hero > .wrap > #scores-moved { grid-area: hist; margin: 0 !important; }
   /* with the full card folded, its row goes, so the score history sits 16 px under the columns */
@@ -304,12 +306,36 @@
 /* from 1,100 px, both layouts: wider tiles (T1). The name and its i on the left with the figure on the right; what the figure is under them, the tile's
    full width. Four to a row in Full view, two to a row in the side-by-side column (section 5). */
 @media (min-width: 1100px) {
-  .co-report .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .co-report .kpis .kpi { container: kpi / inline-size; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "kl v" "s s"; align-items: center; align-content: center; gap: 3px 14px; padding: 10px 14px; }
   .co-report .kpis .kpi .kl { grid-area: kl; min-height: 0; padding-right: 0; align-items: center; }
   .co-report .kpis .kpi .kl > button.info { position: static; flex: none; margin: 0 0 0 -2px; }
   .co-report .kpis .kpi .v { grid-area: v; margin: 0; line-height: 24px; text-align: right; }
   .co-report .kpis .kpi .s { grid-area: s; margin: 0; }
 }
+/* T1, rework of 4 Dec 16:45: rows that fill edge to edge whatever the count. Seven tiles today (Market cap is in the company box) give 4 + 3 in Full view,
+   never an empty slot at the end; the same below 1,100 px (4 + 3) and on a phone (2 + 2 + 2 + 1, the last across the row) */
+.co-report .kpis { display: flex; flex-wrap: wrap; }
+.co-report .kpis > .kpi { flex: 1 1 calc((100% - 3 * 12px) / 4); min-width: 0; }
+@media (max-width: 520px) { .co-report .kpis > .kpi { flex-basis: calc((100% - 10px) / 2); } }
 /* a narrow tile (under 245 px inside its padding: 1,280 px screens) drops its small icon, so the name keeps to one line */
 @container kpi (max-width: 244px) { .co-report .kpis .kpi .kl > svg { display: none; } }
+
+/* ==================== 11. Company description: the business card and the Discover card side by side (P6) ==================== */
+/* the Employees box goes (one figure in a 482 x 281 px box, which the description already gives); the Discover card takes its place, at the same height,
+   its buttons at its foot. A company Discover has not placed gets the short card (.dtc-none). The Company history line follows both. */
+.co-report .biz2 > .dth-card { margin-top: 0; display: flex; flex-direction: column; }
+.co-report .biz2 > .dth-card .dtc-lede { font-size: var(--ui-fs-15); }
+.co-report .biz2 > .dth-card .dtc-acts { margin-top: auto; }
+.co-report .biz2 > .dth-card > p:has(+ .dtc-acts) { margin-bottom: 12px; }   /* at least 12 px above the buttons */
+.co-report .dtc-none .dtc-lede { color: var(--muted); }
+/* side by side on screens from about 1,366 px, stacked at 1,280 and narrower (the pack's check). The pack's prototype reaches that with a 1,100 px section;
+   the site's section is wider at each screen (1,128 px at 1,280, 1,214 px at 1,366, with the narrow icon rail), so the switch is at 1,180 px of section.
+   Narrower, the Discover card goes under the business card, full width. While Discover loads (or could not be read) the business card has the row to itself.
+   Side by side, both cards' buttons sit at their foot, level with each other ("Read the full description" and "See the theme in Discover"). */
+.co-report section.block:has(> .biz2) { container: biz / inline-size; }
+.co-report .biz2 { grid-template-columns: minmax(0, 1fr); }
+@container biz (min-width: 1180px) {
+  .co-report .biz2:has(> .dth-card) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .co-report .biz2:has(> .dth-card) > .biz-main { display: flex; flex-direction: column; }
+  .co-report .biz2:has(> .dth-card) > .biz-main > .biz-actions { margin-top: auto; }
+}

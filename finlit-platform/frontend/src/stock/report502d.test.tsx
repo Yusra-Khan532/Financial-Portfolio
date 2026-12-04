@@ -86,12 +86,12 @@ describe("R14, show each fact once and link the rest", () => {
     expect(marketCapShort(1807541)).toBe("₹18.08 L Cr");
     expect(marketCapLine(1807541)).toBe("Market cap ₹18.08 L Cr · Large cap");
   });
-  it("the row of key figures no longer repeats the market cap; 01 keeps only Employees", () => {
+  it("the row of key figures no longer repeats the market cap; 01 no longer repeats it either (task #532, dev-44c P6: the Employees box went too)", () => {
     const hero = read("stock/Hero.tsx"), biz = read("stock/Sections2.tsx");
     expect(hero).toContain('KPI_SPEC.filter(([key]) => key !== "market_cap")');
     expect(hero).toContain('<div className="kpis kpis-7">');
     expect(biz).not.toMatch(/"Market cap", p\.marketCapCr|"NSE code"|"BSE code"/);
-    expect(biz).toContain('["users", "Employees"');
+    expect(biz).not.toContain('"Employees"');
   });
   it("Discover: the card in 01 does not repeat the header's theme and stage; the header line links to it", () => {
     const d = read("stock/DiscoverThemes.tsx");
