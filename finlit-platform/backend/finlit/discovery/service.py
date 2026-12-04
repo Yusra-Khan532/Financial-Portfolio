@@ -34,11 +34,12 @@ WITH docs AS (
       AND (coalesce(f.category, '') || ' ' || f.title) !~* 'annual report|integrated report|transcript|concall|earnings call'
     ORDER BY f.symbol, f.item_date DESC, f.id DESC
 )
-SELECT d.* FROM docs d
+SELECT d.*, c.status AS prev_status, (c.symbol IS NOT NULL AND c.doc_link = d.link) AS reread FROM docs d
 LEFT JOIN discovery_companies c ON c.symbol = d.symbol
 WHERE c.symbol IS NULL OR c.doc_link <> d.link
    OR (c.status = 'error' AND c.read_at < now() - make_interval(hours => $2::int))
    OR c.rules < $4
+   OR (c.status = 'error' AND EXISTS (SELECT 1 FROM document_pages p WHERE p.link = d.link))   -- task #495: its text is kept, so no download is needed
 ORDER BY (c.symbol IS NOT NULL AND c.doc_link = d.link), d.item_date DESC, d.symbol   -- new presentations before re-reads
 LIMIT $3
 """
@@ -110,14 +111,19 @@ async def run(store, limit: int = 300, max_minutes: float = 40.0, symbols: Optio
     f = fetcher or Fetcher(budget=limit * 2 + 10)
     counts: Dict[str, int] = {}
     errors: List[str] = []
-    done = kept = 0
+    done = kept = from_kept = kept_previous = 0
     try:
         for doc in todo[:limit]:
             if (time.monotonic() - started) / 60 >= max_minutes:
                 break
             texts: List[str] = []
             try:
-                result, n = await read_one(f, doc["link"], texts)
+                stored = await kept_text(store, doc["link"])
+                if stored:                               # task #495: the kept text first (as calls and results do); the exchange only when none is kept
+                    result, n = K.classify("\n".join(stored[:K.MAX_PAGES])), len(stored)
+                    from_kept += 1
+                else:
+                    result, n = await read_one(f, doc["link"], texts)
             except BudgetSpent:
                 break
             except Exception as e:                       # a broken file never stops the run: recorded with the reason, tried again after a day
@@ -125,6 +131,11 @@ async def run(store, limit: int = 300, max_minutes: float = 40.0, symbols: Optio
                 result, n = {"status": "error", "reason": type(e).__name__}, None
             if result["status"] == "error" and len(errors) < 20:
                 errors.append(f"{doc['symbol']}: {result.get('reason')}")
+            if result["status"] == "error" and doc.get("reread") and doc.get("prev_status") not in (None, "error"):
+                await keep_previous(store, doc["symbol"])      # task #495: a re-read that cannot get the file never wipes the themes already shown
+                kept_previous += 1
+                done += 1
+                continue
             await save(store, doc, result, n)
             if await keep_pages(store, doc, texts):
                 kept += 1
@@ -147,6 +158,7 @@ async def run(store, limit: int = 300, max_minutes: float = 40.0, symbols: Optio
         log.warning("discovery: kept texts not pruned", exc_info=True)
         pruned = 0
     res = {"filings": tagged, "pending": len(todo), "read": done, "textsKept": kept, "textsPruned": pruned, "unreached": max(0, len(todo) - done), "statuses": counts, "errors": errors,
+           "fromKeptText": from_kept, "keptPrevious": kept_previous,
            "callsAndResults": docs, "sourcesUnreached": int(docs.get("unreached") or 0), "minutes": round((time.monotonic() - started) / 60, 1),
            "rules": rules()}
     try:
@@ -164,6 +176,12 @@ def rules() -> Dict[str, int]:
 
 STALE_SQL = """SELECT EXISTS (SELECT 1 FROM discovery_companies WHERE rules < $1 AND doc_date >= current_date - $3::int)
     OR EXISTS (SELECT 1 FROM discovery_documents WHERE rules < $2 AND doc_date >= current_date - $3::int)"""
+# task #495: the presentations the job would take now for a rules change or a recovery from kept text (the same documents as PENDING_SQL, so the probe
+# never asks for a run that finds nothing). New presentations are not counted here: they keep their night and morning windows.
+REREAD_TAIL = """SELECT 1 FROM docs d JOIN discovery_companies c ON c.symbol = d.symbol AND c.doc_link = d.link
+WHERE c.rules < $2 OR (c.status = 'error' AND EXISTS (SELECT 1 FROM document_pages p WHERE p.link = d.link))
+LIMIT 1"""
+REREAD_SQL = PENDING_SQL.split("SELECT d.*")[0] + REREAD_TAIL   # nosec B608 - fixed SQL text only; every value is a bound parameter
 
 
 async def read_under_older_rules(store) -> bool:
@@ -171,6 +189,26 @@ async def read_under_older_rules(store) -> bool:
     r = rules()
     async with store.pool.acquire() as conn:
         return bool(await conn.fetchval(STALE_SQL, r["presentations"], r["sources"], LOOKBACK_DAYS))
+
+
+async def reread_waiting(store) -> bool:
+    """Task #495: a stored presentation waits to be read again from what the job can take now (see REREAD_SQL)."""
+    async with store.pool.acquire() as conn:
+        return bool(await conn.fetchval(REREAD_SQL, LOOKBACK_DAYS, K.RULES_VERSION))
+
+
+async def kept_text(store, link: str) -> Optional[List[str]]:
+    """The presentation's page text the site already keeps (task #255, document_pages); None when none is kept."""
+    from ..ask import docstore
+    pages = await docstore.get_pages(store, link)
+    return pages if pages and any(p.strip() for p in pages) else None
+
+
+async def keep_previous(store, symbol: str) -> None:
+    """Task #495: the stored result stays as it was (its themes, stage, tone); only its rules mark it as gone through this re-read, so the job does
+    not ask the exchange again on every run. The company's next new presentation is read in full."""
+    async with store.pool.acquire() as conn:
+        await conn.execute("UPDATE discovery_companies SET rules = $2 WHERE symbol = $1", symbol, K.RULES_VERSION)
 
 
 async def has_work(store) -> Optional[bool]:
@@ -183,6 +221,8 @@ async def has_work(store) -> Optional[bool]:
     except Exception:   # nosec B110 - without Redis the clock decides, as before
         ver = None
     if ver is not None and (ver.decode() if isinstance(ver, bytes) else str(ver)) != S.TAG_VERSION:
+        return True
+    if await reread_waiting(store):         # task #495: Postgres first: a re-read or a recovery from kept text waits (the Redis record may be gone or older)
         return True
     raw = await store.redis.get(RUN_KEY)
     if not raw:                            # task #495 (live, 4 Dec): Redis is a cache (no snapshots, LRU eviction), so the record can be gone; Postgres

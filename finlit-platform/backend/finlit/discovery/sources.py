@@ -99,7 +99,7 @@ WITH docs AS (
       AND ($8::text[] IS NULL OR f.symbol = ANY($8::text[]))
     ORDER BY f.symbol, f.item_date DESC, f.id DESC
 )
-SELECT d.*, (c.symbol IS NOT NULL AND c.doc_link = d.link) AS reread FROM docs d
+SELECT d.*, (c.symbol IS NOT NULL AND c.doc_link = d.link) AS reread, c.status AS prev_status FROM docs d
 LEFT JOIN discovery_documents c ON c.symbol = d.symbol AND c.source = $7
 WHERE c.symbol IS NULL OR c.doc_link <> d.link
    OR (c.status = 'error' AND c.read_at < now() - make_interval(hours => $2::int))
@@ -316,7 +316,7 @@ async def run(store, max_minutes: float, limit: int = LIMIT, symbols: Optional[L
     counts: Dict[str, Dict[str, int]] = {s: {} for s in LABEL}
     origin = {"stored": 0, "fetched": 0}
     errors: List[str] = []
-    done = 0
+    done = kept_previous = 0
     try:
         for doc in todo:
             if done >= limit or (time.monotonic() - started) / 60 >= max_minutes:
@@ -331,6 +331,12 @@ async def run(store, max_minutes: float, limit: int = LIMIT, symbols: Optional[L
                 result, n, came = {"status": "error", "reason": type(e).__name__}, None, None
             if result["status"] == "error" and len(errors) < 20:
                 errors.append(f"{doc['source']} {doc['symbol']}: {result.get('reason')}")
+            if result["status"] == "error" and doc.get("reread") and doc.get("prev_status") not in (None, "error"):
+                async with store.pool.acquire() as conn:   # task #495: a re-read that cannot get the file keeps the earlier result; only its rules move on
+                    await conn.execute("UPDATE discovery_documents SET rules = $3 WHERE symbol = $1 AND source = $2", doc["symbol"], doc["source"], RULES_VERSION)
+                kept_previous += 1
+                done += 1
+                continue
             await save(store, doc, result, n, came)
             if came:
                 origin[came] += 1
@@ -339,7 +345,7 @@ async def run(store, max_minutes: float, limit: int = LIMIT, symbols: Optional[L
     finally:
         if own:
             await client.aclose()
-    return {"pending": len(todo), "read": done, "unreached": max(0, len(todo) - done), "statuses": counts, "text": origin, "errors": errors,
+    return {"pending": len(todo), "read": done, "unreached": max(0, len(todo) - done), "statuses": counts, "text": origin, "errors": errors, "keptPrevious": kept_previous,
             "minutes": round((time.monotonic() - started) / 60, 1)}
 
 
