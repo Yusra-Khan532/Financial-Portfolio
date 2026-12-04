@@ -36,6 +36,7 @@ import "../styles/sectors.css";
 import "../styles/sectors-pack.css";
 import "../styles/sector-pages.css";
 import "../styles/pulse448.css";
+import "../styles/sectors-premium.css";   // task #537 (dev-47 4.4): the pages' design system, after every sheet it adjusts
 import { showQuery } from "../lib/sectors";
 import { tw, useShow, useShowWords } from "../lib/groupWords";
 
