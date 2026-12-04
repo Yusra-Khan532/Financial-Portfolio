@@ -560,6 +560,7 @@ tbody tr:hover td { background: var(--s2); }
 .info:hover, .info:focus-visible, .info[aria-expanded="true"] { color: var(--gold); border-color: var(--gold); }
 .pop { position: fixed; z-index: 70; width: min(310px, calc(100vw - 32px)); padding: 13px 15px; border-radius: var(--r-ctl); background: var(--pop-bg, #29251C); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 50px -18px rgba(0,0,0,.6); color: #F6F5F2; font: 400 var(--fs-13)/1.5 var(--sans); text-align: left; }
 .pop b { display: block; font-size: var(--fs-14); margin-bottom: 3px; color: #D4B26A; }
+.pop .pop-k { font-weight: 700; color: inherit; }   /* task #509: a bold label at the start of a line, inside the text (not the gold heading) */
 .pop .hr { color: #D2CEC4; margin-top: 6px; }
 .pop .fx { font-family: var(--mono); font-size: var(--fs-12); color: #B2ADA0; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.1); }
 

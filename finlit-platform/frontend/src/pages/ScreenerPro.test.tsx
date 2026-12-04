@@ -1061,19 +1061,20 @@ describe("task #500: an (i) in the Save screen box says what Save screen does (t
     const i = within(box()).getByRole("button", { name: "What is Save screen?" });
     act(() => { fireEvent.focus(i); });
     const t = tipText();
-    expect(t).toMatch(/your filters are saved/);
-    expect(t).toMatch(/What is saved: your filters \(every rule under Your rules, and the ready-made screens that are on\), the sort order and the columns shown\./);
-    expect(t).toMatch(/Not part of it: the name search and custom ratios\./);
-    expect(t).toMatch(/in this browser only, as you are not signed in/);                  // a visitor: lib/screens keeps it in the browser
-    expect(t).toMatch(/Ready-made tab beside Your rules, then My screens, then Open/);
-    expect(t).toMatch(/Your plan keeps up to 5 saved screens\./);                             // limitsFor(plan).screens (5 in this test's mock), never typed
+    expect(t).toMatch(/Saves your filters under a name, so you can open them again\./);                      // task #509: shorter, with bold labels
+    expect(t).toMatch(/Saved: your rules, the ready-made screens that are on, the sort and the columns\./);
+    expect(t).toMatch(/Not saved: the name search and custom ratios\./);
+    expect(t).toMatch(/in this browser \(sign in to keep it on any device\)/);              // a visitor: lib/screens keeps it in the browser
+    expect(t).toMatch(/Open again: Ready-made tab, then My screens\./);
+    expect(t).toMatch(/up to 5 screens\./);                                                  // limitsFor(plan).screens (5 in this test's mock), never typed
+    expect([...document.querySelectorAll(".pop .pop-lines strong.pop-k")].map((b) => b.textContent)).toEqual(["Saved:", "Not saved:", "Open again:", "Kept:"]);
     expect(t).not.toMatch(/\b(buy|sell|hold|target|best|recommend)/i);
   });
   it("standing rule: a signed-in member reads that it is kept with the account", async () => {
     admin.user = { id: "u1" };
     mountTip(); await ready();
     act(() => { fireEvent.focus(within(box()).getByRole("button", { name: "What is Save screen?" })); });
-    expect(tipText()).toMatch(/with your account, so it is there on any device you sign in on/);
+    expect(tipText()).toMatch(/Kept: with your account, on any device;/);
   });
   it("the CSS is the Stock screener's only, uses no raw colour, and is loaded after task #384's", () => {
     const src = readFileSync(join(__dirname, "ScreenerPro.tsx"), "utf8");

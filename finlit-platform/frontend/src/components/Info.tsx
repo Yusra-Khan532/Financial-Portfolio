@@ -56,7 +56,7 @@ export function InfoProvider({ children }: { children: ReactNode }) {
       <div className="pop" role="tooltip" ref={ref} hidden={!state} onMouseEnter={enter} onMouseLeave={exit}>
         {state && (<>
           <b>{capFirst(state.g.label)}</b>{state.g.what}
-          {state.g.lines && <ul className="pop-lines">{state.g.lines.map((l, i) => <li key={i}>{l}</li>)}</ul>}
+          {state.g.lines && <ul className="pop-lines">{state.g.lines.map((l, i) => <li key={i}>{typeof l === "string" ? l : <><strong className="pop-k">{l.k}</strong> {l.t}</>}</li>)}</ul>}
           {state.g.read && <div className="hr">{state.g.read}</div>}
           {state.g.formula && <div className="fx">{state.g.formula}</div>}
           {state.g.note && <div className="hr">{state.g.note}</div>}
