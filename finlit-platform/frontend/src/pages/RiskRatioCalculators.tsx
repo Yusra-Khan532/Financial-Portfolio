@@ -10,7 +10,7 @@
 // the ratio, then what it means, then the key risk figure, then the supporting figures; (i) explanations on the technical terms; the period table as its
 // own section with the periods below the MAR marked; the methodology as cards that open; the page's questions under its disclaimer. The maths is
 // unchanged: every figure still comes from lib/riskRatios.ts.
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { PageFaqs } from "../components/PageFaqs";
@@ -266,6 +266,31 @@ function RateField({ kind, value, onChange, m, rate }: { kind: Kind; value: stri
           ? <>An annual figure. Used as <b>{pc(per)} a {f.period}</b>, as <span className="rrc-nw">(1 + {COPY[kind].rateShort})<sup>1/{m}</sup> − 1</span>.</>
           : "An annual figure, turned into the rate for one period before it is used."}</p>
       </div>
+    </div>
+  );
+}
+
+/** The owner's decision of 3 Dec 2026 (follow-up to task #487): the return frequency is buttons, a segmented control reading Monthly | Weekly | Daily,
+ *  as the #487 brief asks ("Use a visually distinct segmented control"), in place of task #486's select. Same values (12, 52, 252), same default, same
+ *  address parameter. A radio group that behaves as native radio buttons do: one tab stop (the chosen option); the arrow keys and Home / End move the choice. */
+const FREQ_KEYS: Record<string, (i: number, n: number) => number> = {
+  ArrowRight: (i, n) => (i + 1) % n, ArrowDown: (i, n) => (i + 1) % n, ArrowLeft: (i, n) => (i - 1 + n) % n, ArrowUp: (i, n) => (i - 1 + n) % n, Home: () => 0, End: (_, n) => n - 1,
+};
+function FreqSwitch({ value, onChange, labelledBy, describedBy }: { value: Freq; onChange: (m: Freq) => void; labelledBy: string; describedBy: string }) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const move = FREQ_KEYS[e.key];
+    if (!move) return;
+    e.preventDefault();
+    const to = move(Math.max(0, FREQS.findIndex((f) => f.m === value)), FREQS.length);
+    onChange(FREQS[to].m);
+    refs.current[to]?.focus();
+  };
+  return (
+    <div className="rrc-seg" role="radiogroup" aria-labelledby={labelledBy} aria-describedby={describedBy} onKeyDown={onKey}>
+      {FREQS.map((f, i) => (
+        <button key={f.m} ref={(el) => { refs.current[i] = el; }} type="button" role="radio" aria-checked={f.m === value} tabIndex={f.m === value ? 0 : -1} onClick={() => onChange(f.m)}>{f.label}</button>
+      ))}
     </div>
   );
 }
@@ -597,9 +622,9 @@ function RatioPage({ kind }: { kind: Kind }) {
               </div>
               <div className="rrc-grid">
                 <div className="rrc-f">
-                  <span className="rrc-lh"><Icon name="calendar" /><label htmlFor={freqId}>Frequency</label><Info g={{ key: "rrc-freq", label: "Frequency", what: TIPS.freq.what, note: `How often the returns are: ${FREQS.map((f) => `${f.label.toLowerCase()} (${f.m} a year)`).join(", ")}. Only compare ratios worked out at the same frequency.` }} /></span>
-                  <span className="rrc-sel"><select id={freqId} value={s.m} onChange={(e) => set("m", Number(e.target.value) as Freq)}>{FREQS.map((f) => <option key={f.m} value={f.m}>{f.label}</option>)}</select></span>
-                  <div className="rrc-f-msg"><p className="rrc-hint">{s.m} periods a year: each value is one {freqOf(s.m).period}'s return.</p></div>
+                  <span className="rrc-lh"><Icon name="calendar" /><span id={freqId}>Frequency</span><Info g={{ key: "rrc-freq", label: "Frequency", what: TIPS.freq.what, note: `How often the returns are: ${FREQS.map((f) => `${f.label.toLowerCase()} (${f.m} a year)`).join(", ")}. Only compare ratios worked out at the same frequency.` }} /></span>
+                  <FreqSwitch value={s.m} onChange={(m) => set("m", m)} labelledBy={freqId} describedBy={freqId + "h"} />
+                  <div className="rrc-f-msg"><p className="rrc-hint" id={freqId + "h"}>{s.m} periods a year: each value is one {freqOf(s.m).period}'s return.</p></div>
                 </div>
                 <RateField kind={kind} value={s.rate} onChange={(v) => set("rate", v)} m={s.m} rate={rateValue} />
               </div>

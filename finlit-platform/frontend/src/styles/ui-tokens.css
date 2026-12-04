@@ -341,3 +341,8 @@
   --ui-nv-hi: rgba(255, 255, 255, .04); --ui-nv-gold-text: #e8c46a;
   --ui-nv-wod-ink: #5fd09a; --ui-nv-badge-plat-bg: #e9ebee; --ui-nv-badge-plat-fg: #1c1a15;   /* the ink Platinum badge would sink into the dark page: it turns light */
 }
+
+/* Task #502, dev pack 44 Part D (D-style): the company report's edge for a box that sits on the page in light (B1: #CEC1A4, the tiles and lines inside a
+   box keep --border #DDD3BD), the one status edge (B3: 3px on the left) and the corner of a control (B7: 8px). Used only under .co-report (task502d.css). */
+:root { --ui-ds-edge: 3px; --ui-ds-r-ctl: 8px; }
+:root[data-theme="light"] { --ui-ds-box: #CEC1A4; }

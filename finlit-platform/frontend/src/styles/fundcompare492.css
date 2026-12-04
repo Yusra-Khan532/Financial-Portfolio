@@ -1,0 +1,334 @@
+/* Task #492 (the team's redesign of /funds/compare?ids=, 3 Dec 2026). Every rule is under .fcx, the compare page's own wrapper, so no other page changes
+   (founder: sections 4 and 9 apply to this page only). The brief's palette is mapped onto the site's tokens: cards --s1 in light and --s2 in dark (the
+   brief's #142820), raised boxes and table headers --s3 (#193329 / #1B362B), the mint (#8FD9B5) is --mint in dark and the site accent --gold in light, up and
+   down are --gain / --loss, borders --border / --border-strong. Sizes are the scale's nearest steps: page title --fs-28 (27), section --fs-20 (19), card and
+   body --fs-14 / --fs-13, table header and tooltip --fs-12; card radius --r-ctl (12), pills --ui-r-pill. Spacing 4 / 8 / 12 / 16 / 24 / 32 / 44 px. */
+.fcx {
+  --fcx-accent: var(--gold); --fcx-card: var(--s1); --fcx-raise: var(--s2); --fcx-head: var(--s2); --fcx-line: var(--border); --fcx-line-2: var(--border-strong);
+  --fcx-accent-soft: color-mix(in srgb, var(--fcx-accent) 12%, transparent); --fcx-accent-line: color-mix(in srgb, var(--fcx-accent) 55%, var(--fcx-line));
+  --ui-fs-h2: var(--fs-20); --ui-fs-h3: var(--fs-14);   /* the brief: section headings 19 and card headings 14, on the heading role tokens */
+  --font-serif: var(--sans);   /* the brief: Inter for the whole page; the page title (ui-title) reads the serif token, so here it is Inter in both themes */
+  font-family: var(--sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-size: var(--fs-13); line-height: 1.5;
+}
+:root[data-theme="dark"] .fcx { --fcx-accent: var(--mint); --fcx-card: var(--s2); --fcx-raise: var(--s3); --fcx-head: var(--s3); }
+.fcx .fcx-body { display: flex; flex-direction: column; gap: 32px; padding-top: 0; }
+.fcx :where(.fcx-kpis, .fcx-table, .fcx-parts, .fcx-pairs, .fcx-legend, .fcx-meter, .fcx-ring, .fcx-tip, .kv) { font-variant-numeric: tabular-nums; }
+
+/* ---------- 1 hero: PageHeader's compact variant (ph-compact) plus .ph.fcx-hero in styles/page-header.css */
+
+/* ---------- section heads: one position for every heading, its buttons on the same line */
+.fcx .fcx-sec { display: flex; flex-direction: column; gap: 12px; min-width: 0; scroll-margin-top: 88px; }
+.fcx .fcx-sh { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-height: 36px; }
+.fcx .fcx-sh h2 { font: 600 var(--ui-fs-h2)/1.3 var(--sans); margin: 0; color: var(--text); display: inline-flex; align-items: center; gap: 8px; }
+.fcx .fcx-sha { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fcx h3 { font: 600 var(--ui-fs-h3)/1.4 var(--sans); margin: 0; color: var(--text); display: inline-flex; align-items: center; gap: 8px; }
+.fcx .fcx-lead { margin: -4px 0 0; color: var(--muted); font-size: var(--fs-13); max-width: 80ch; }
+.fcx .fcx-fine { margin: 0; color: var(--faint); font-size: var(--fs-12); line-height: 1.5; max-width: 110ch; }
+.fcx .fcx-card { background: var(--fcx-card); border: 1px solid var(--fcx-line); border-radius: var(--r-ctl); padding: 16px; min-width: 0; }
+.fcx .fcx-pad { padding: 16px 0; }
+.fcx .fcx-why { color: var(--muted); }
+.fcx .fcx-empty { color: var(--muted); margin: 0; }
+.fcx .fcx-empty p { margin: 8px 0 0; }
+
+/* buttons of this page: 34px (30px small), radius --r-ctl, mint ring on focus */
+.fcx .fcx-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 12px; border-radius: var(--r-ctl); border: 1px solid var(--fcx-line-2);
+  background: var(--fcx-card); color: var(--text); font: 600 var(--fs-13)/1 var(--sans); cursor: pointer; white-space: nowrap; }
+.fcx .fcx-btn .ico { width: 16px; height: 16px; }
+.fcx .fcx-btn:hover { border-color: var(--fcx-accent-line); }
+.fcx .fcx-btn[aria-expanded="true"] { border-color: var(--fcx-accent-line); background: var(--fcx-accent-soft); }
+.fcx :is(.fcx-btn, .fcx-add, .fcx-x, .fcx-seg button, .fcx-legend button, summary, .fcx-tw, .fcx-chart, .info):focus-visible { outline: 2px solid var(--fcx-accent); outline-offset: 2px; }
+
+/* ---------- section 4 of the brief: one information button. The site's (i) (components/Info.tsx), drawn here at 18px with a 1.5px ring and a mint hover */
+.fcx .info { width: 18px; height: 18px; min-width: 18px; border-radius: 50%; border: 1.5px solid var(--fcx-line-2); background: transparent; color: var(--muted);
+  font: 600 var(--fs-12)/1 var(--sans); display: inline-grid; place-items: center; padding: 0; margin: 0 0 0 2px; vertical-align: middle; cursor: help; flex: none; }
+.fcx .info:hover, .fcx .info:focus-visible { border-color: var(--fcx-accent); color: var(--fcx-accent); background: var(--fcx-accent-soft); }
+
+/* ---------- 2 what is this & how to use */
+.fcx .fcx-howto { background: var(--fcx-card); border: 1px solid var(--fcx-line); border-radius: var(--r-ctl); padding: 0 22px; }
+.fcx .fcx-howto > summary { list-style: none; display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 16px 0; cursor: pointer; }
+.fcx .fcx-howto > summary::-webkit-details-marker { display: none; }
+.fcx .fcx-howto > summary .fcx-hw-t { font: 600 var(--fs-14)/1.4 var(--sans); color: var(--text); }
+.fcx .fcx-howto > summary .fcx-hw-n { margin-left: auto; font-size: var(--fs-12); }
+.fcx .fcx-howto[open] { padding-bottom: 20px; }
+.fcx .fcx-howto .fcx-lead { margin: 0 0 16px; }
+.fcx .fcx-ic { width: 30px; height: 30px; border-radius: var(--r-ctl); display: inline-grid; place-items: center; background: var(--fcx-accent-soft); color: var(--fcx-accent); flex: none; }
+.fcx .fcx-ic .ico { width: 16px; height: 16px; }
+.fcx .fcx-st-ico { width: 16px; height: 16px; color: var(--fcx-accent); }
+.fcx .fcx-chev { width: 8px; height: 8px; border-right: 1.8px solid var(--muted); border-bottom: 1.8px solid var(--muted); transform: rotate(45deg); margin: 0 4px 4px 8px; flex: none; }
+.fcx details[open] > summary .fcx-chev { transform: rotate(225deg); margin-bottom: -2px; }
+.fcx .fcx-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.fcx .fcx-steps li { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--fcx-line); border-radius: var(--r-ctl); background: var(--fcx-raise); min-width: 0; }
+.fcx .fcx-steps .fcx-st-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.fcx .fcx-steps .fcx-st-num { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--fcx-accent-soft); color: var(--fcx-accent); font: 600 var(--fs-12)/1 var(--sans); }
+.fcx .fcx-steps .fcx-st-t { font: 600 var(--fs-13)/1.4 var(--sans); color: var(--text); }
+.fcx .fcx-steps .fcx-st-x { font-size: var(--fs-13); color: var(--muted); line-height: 1.45; }
+
+/* ---------- 3 scheme cards: equal heights, full names, fund house and category, remove top right, empty slots that add */
+.fcx .fcx-meter { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: var(--fs-13); }
+.fcx .fcx-meter i { width: 18px; height: 6px; border-radius: var(--ui-r-pill); background: var(--fcx-line); }
+.fcx .fcx-meter i.fcx-on { background: var(--fcx-accent); }
+.fcx .fcx-meter b { color: var(--text); margin-left: 4px; }
+.fcx .fcx-pick { display: flex; flex-direction: column; gap: 12px; }
+.fcx .fcx-slots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.fcx .fcx-slot { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 8px; min-height: 132px; padding: 12px 40px 12px 12px; border: 1px solid var(--fcx-line);
+  border-radius: var(--r-ctl); background: var(--fcx-raise); min-width: 0; }
+.fcx .fcx-slot .fcx-slot-k { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-12); color: var(--faint); }
+.fcx .fcx-slot .fcx-slot-nm { font: 600 var(--fs-14)/1.35 var(--sans); color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+.fcx .fcx-slot .fcx-slot-nm:hover { color: var(--fcx-accent); text-decoration: underline; }
+.fcx .fcx-slot .fcx-slot-meta { font-size: var(--fs-12); color: var(--muted); line-height: 1.5; }
+.fcx .fcx-slot .fcx-slot-meta .mf-plan { font-size: var(--fs-12); }
+.fcx .fcx-x { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: var(--r-ctl); border: 1px solid transparent; background: transparent; color: var(--muted);
+  font: 400 var(--fs-20)/1 var(--sans); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.fcx .fcx-x:hover { border-color: color-mix(in srgb, var(--loss) 50%, var(--fcx-line)); color: var(--loss); background: color-mix(in srgb, var(--loss) 10%, transparent); }
+.fcx .fcx-slot.fcx-free { padding: 0; border-style: dashed; border-color: var(--fcx-accent-line); background: transparent; }
+.fcx .fcx-add { width: 100%; height: 100%; min-height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; background: transparent;
+  color: var(--fcx-accent); cursor: pointer; border-radius: var(--r-ctl); font: 600 var(--fs-14)/1.3 var(--sans); }
+.fcx .fcx-add .fcx-plus { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--fcx-accent-soft); font: 600 var(--fs-20)/1 var(--sans); }
+.fcx .fcx-add small { color: var(--faint); font-weight: 400; }
+.fcx .fcx-add:hover { background: var(--fcx-accent-soft); }
+.fcx .fcx-picker { position: relative; display: flex; flex-direction: column; gap: 8px; }
+.fcx .fcx-search { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px; border: 1px solid var(--fcx-line-2); border-radius: var(--r-ctl); background: var(--fcx-card); }
+.fcx .fcx-search:focus-within { border-color: var(--fcx-accent); box-shadow: 0 0 0 3px var(--fcx-accent-soft); }
+.fcx .fcx-search .ico { width: 16px; height: 16px; color: var(--faint); flex: none; }
+.fcx .fcx-search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); padding: 8px 0; outline: none; }
+.fcx .fcx-search input:disabled { cursor: not-allowed; }
+.fcx .fcx-limit { margin: 0; font-size: var(--fs-13); color: var(--warn); }
+.fcx .fcx-results { list-style: none; margin: 0; padding: 4px; border: 1px solid var(--fcx-line); border-radius: var(--r-ctl); background: var(--fcx-card); max-height: 360px; overflow: auto; }
+.fcx .fcx-results li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px; border-radius: var(--r-ctl); }
+.fcx .fcx-results li:hover { background: var(--fcx-raise); }
+.fcx .fcx-results li > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fcx .fcx-results b { font-weight: 600; font-size: var(--fs-13); overflow-wrap: anywhere; }
+.fcx .fcx-results small { color: var(--muted); font-size: var(--fs-12); }
+
+/* ---------- 4 overview: four tiles of one height */
+.fcx .fcx-kpis { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.fcx .fcx-kpi { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--fcx-line); border-radius: var(--r-ctl); background: var(--fcx-card); min-width: 0; }
+.fcx .fcx-kpi .fcx-kt { display: inline-flex; align-items: center; gap: 4px; font: 500 var(--fs-13)/1.4 var(--sans); color: var(--muted); }
+.fcx .fcx-kpi .fcx-kv { font: 600 var(--fs-24)/1.2 var(--sans); color: var(--text); display: inline-flex; align-items: center; gap: 8px; }
+.fcx .fcx-kpi .fcx-kv .ico { width: 18px; height: 18px; }
+.fcx .fcx-kpi .fcx-kv.fcx-pos { color: var(--gain); } .fcx .fcx-kpi .fcx-kv.fcx-neg { color: var(--loss); }
+.fcx .fcx-kpi .fcx-kf { display: flex; flex-direction: column; gap: 4px; font: 600 var(--fs-13)/1.4 var(--sans); color: var(--text); }
+.fcx .fcx-kpi .fcx-kf > span { display: flex; align-items: baseline; gap: 8px; overflow-wrap: anywhere; }
+.fcx .fcx-kpi .fcx-kf .fcx-sw { flex: none; transform: translateY(-1px); }
+.fcx .fcx-kpi .fcx-kn { font-size: var(--fs-12); color: var(--faint); margin-top: auto; }
+.fcx .fcx-kpi .fcx-km { font-size: var(--fs-12); color: var(--faint); border-top: 1px dashed var(--fcx-line); padding-top: 8px; }
+
+/* ---------- 5 the score */
+.fcx .fcx-mean { background: var(--fcx-accent-soft); border: 1px solid var(--fcx-accent-line); border-radius: var(--r-ctl); padding: 16px 22px; display: flex; flex-direction: column; gap: 8px; }
+.fcx .fcx-mean p { margin: 0; color: var(--text); font-size: var(--fs-13); line-height: 1.55; }
+.fcx .fcx-mean a { color: var(--fcx-accent); }
+.fcx .fcx-scoregrid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 12px; align-items: stretch; }
+.fcx .fcx-scards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fcx .fcx-scoregrid:not(:has(.fcx-radar)) { grid-template-columns: minmax(0, 1fr); }
+.fcx .fcx-scoregrid:not(:has(.fcx-radar)) .fcx-scards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fcx .fcx-scard { display: flex; gap: 12px; padding: 16px; border: 1px solid var(--fcx-line); border-radius: var(--r-ctl); background: var(--fcx-card); min-width: 0; align-items: flex-start; }
+.fcx .fcx-scard .fcx-sb { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1; }
+.fcx .fcx-scard .fcx-sn { margin: 0; display: flex; align-items: baseline; gap: 8px; font: 600 var(--fs-14)/1.35 var(--sans); overflow-wrap: anywhere; }
+.fcx .fcx-scard .fcx-sn a { color: var(--text); text-decoration: none; } .fcx .fcx-scard .fcx-sn a:hover { color: var(--fcx-accent); text-decoration: underline; }
+.fcx .fcx-scard .fcx-sl { margin: 0; font-size: var(--fs-13); color: var(--muted); }
+.fcx .fcx-scard p { margin: 0; font-size: var(--fs-13); }
+.fcx .fcx-ring { width: 76px; height: 76px; flex: none; }
+.fcx .fcx-ring .fcx-trk { fill: none; stroke: var(--fcx-line); stroke-width: 8; }
+.fcx .fcx-ring .fcx-trk.fcx-dash { stroke-dasharray: 3 5; stroke-width: 6; stroke: var(--fcx-line-2); }
+.fcx .fcx-ring .fcx-rn { font: 600 var(--fs-20) var(--sans); fill: var(--text); }
+.fcx .fcx-ring .fcx-ru { font: 400 var(--fs-12) var(--sans); fill: var(--faint); }
+.fcx .fcx-ring.fcx-none .fcx-rn, .fcx .fcx-ring.fcx-lock .fcx-rn { fill: var(--faint); font-size: var(--fs-16); }
+.fcx .fcx-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.fcx .fcx-parts li { display: grid; grid-template-columns: 88px minmax(40px, 1fr) auto; gap: 8px; align-items: center; font-size: var(--fs-12); }
+.fcx .fcx-parts .fcx-pn { color: var(--muted); }
+.fcx .fcx-parts .fcx-bar { height: 6px; border-radius: var(--ui-r-pill); background: var(--fcx-line); overflow: hidden; }
+.fcx .fcx-parts .fcx-bar i { display: block; height: 100%; border-radius: var(--ui-r-pill); }
+.fcx .fcx-parts .fcx-pv { font-weight: 600; color: var(--text); white-space: nowrap; }
+.fcx .fcx-parts .fcx-pv .fcx-num { margin-right: 4px; }
+.fcx .fcx-radar { padding: 16px; border: 1px solid var(--fcx-line); border-radius: var(--r-ctl); background: var(--fcx-card); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.fcx .fcx-radar .mfu-radar { margin: 0; }
+.fcx .fcx-radar .mfu-radar svg { max-height: 240px; }
+.fcx .fcx-radar p { margin: 0; font-size: var(--fs-12); }
+.fcx #fcx-score .mfu-lines { border: 1px solid var(--fcx-line); border-radius: var(--r-ctl); background: var(--fcx-card); padding: 16px; margin: 0; }
+.fcx #fcx-score .mfu-empty { margin: 0; color: var(--faint); font-size: var(--fs-12); }
+
+/* ---------- 6 growth of ₹100 */
+.fcx .fcx-seg { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--fcx-line); border-radius: var(--r-ctl); background: var(--fcx-card); flex-wrap: wrap; }
+.fcx .fcx-seg button { min-height: 30px; min-width: 40px; padding: 0 8px; border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--muted); font: 600 var(--fs-12)/1 var(--sans); cursor: pointer; }
+.fcx .fcx-seg button:hover { color: var(--text); background: var(--fcx-raise); }
+.fcx .fcx-seg button[aria-pressed="true"] { background: var(--fcx-accent-soft); color: var(--fcx-accent); box-shadow: inset 0 0 0 1px var(--fcx-accent-line); }
+.fcx .fcx-chartbox { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.fcx .fcx-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.fcx .fcx-legend button { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 12px; border: 1px solid var(--fcx-line); border-radius: var(--r-ctl);
+  background: var(--fcx-card); color: var(--text); font: 400 var(--fs-13)/1.35 var(--sans); cursor: pointer; text-align: left; max-width: 100%; }
+.fcx .fcx-legend button b { font-weight: 600; overflow-wrap: anywhere; }
+.fcx .fcx-legend button span { color: var(--muted); white-space: nowrap; font-size: var(--fs-12); }
+.fcx .fcx-legend button span.fcx-pos { color: var(--gain); } .fcx .fcx-legend button span.fcx-neg { color: var(--loss); }
+.fcx .fcx-legend button:hover { border-color: var(--fcx-accent-line); }
+.fcx .fcx-legend button[aria-pressed="true"] { border-color: var(--fcx-accent); background: var(--fcx-accent-soft); }
+.fcx .fcx-chart { position: relative; min-width: 0; border-radius: var(--r-ctl); }
+.fcx .fcx-draw { position: relative; width: 100%; min-width: 0; overflow: hidden; }
+.fcx .fcx-draw svg { display: block; }
+.fcx .fcx-grid { stroke: var(--fcx-line); stroke-dasharray: 3 5; }
+.fcx .fcx-ax { font: 400 var(--fs-12) var(--sans); fill: var(--faint); }
+.fcx .fcx-base line { stroke: var(--fcx-line-2); stroke-width: 1.2; stroke-dasharray: 6 4; }
+.fcx .fcx-base text { fill: var(--muted); }
+.fcx .fcx-line { stroke-width: 2.2; }
+.fcx .fcx-line.fcx-on { stroke-width: 3.2; }
+.fcx .fcx-line.fcx-off { opacity: .22; }
+.fcx .fcx-cur { stroke: var(--fcx-line-2); }
+.fcx .fcx-tip { position: absolute; top: 8px; z-index: 3; display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; min-width: 180px; max-width: min(380px, 86%);
+  background: var(--ov-surface, var(--s1)); border: 1px solid var(--fcx-line-2); border-radius: var(--r-ctl); box-shadow: 0 8px 24px color-mix(in srgb, var(--text) 18%, transparent);
+  font-size: var(--fs-12); pointer-events: none; }
+.fcx .fcx-tip b { font-weight: 600; color: var(--text); }
+.fcx .fcx-tip > span { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 8px; align-items: center; color: var(--muted); }
+.fcx .fcx-tip > span > .fcx-tl { white-space: normal; overflow-wrap: break-word; line-height: 1.35; }   /* complete names, wrapped */
+.fcx .fcx-tip > span strong { color: var(--text); font-weight: 600; }
+.fcx .fcx-tip > span.fcx-off { opacity: .55; }
+.fcx .fcx-readout { margin: 0; color: var(--faint); font-size: var(--fs-12); }
+.fcx .fcx-explain { margin: 0; color: var(--text); font-size: var(--fs-13); }
+.fcx .fcx-sw { flex: none; display: inline-block; vertical-align: middle; }
+
+/* ---------- 7 the table: sticky header and metric column, groups with a band, numbers right-aligned */
+.fcx .fcx-hint { display: none; font-size: var(--fs-12); color: var(--faint); }
+.fcx .fcx-tw { position: relative; overflow-x: auto;   /* relative: the hidden screen-reader labels in its cells stay inside the scroll box (else a locked view scrolls sideways on a phone) */  border: 1px solid var(--fcx-line); border-radius: var(--r-ctl); background: var(--fcx-card); overscroll-behavior-x: contain; }
+.fcx .fcx-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--fs-13); min-width: 720px; }
+.fcx .fcx-table th, .fcx .fcx-table td { padding: 8px 12px; height: 40px; border-bottom: 1px solid var(--fcx-line); text-align: left; vertical-align: middle; }
+.fcx .fcx-table td { font-variant-numeric: tabular-nums; }
+.fcx .fcx-table thead th { position: sticky; top: 0; z-index: 2; background: var(--fcx-head); font: 600 var(--fs-12)/1.35 var(--sans); color: var(--text); vertical-align: bottom; min-width: 150px; }
+.fcx .fcx-table thead th a { color: var(--text); text-decoration: none; } .fcx .fcx-table thead th a:hover { color: var(--fcx-accent); text-decoration: underline; }
+.fcx .fcx-table thead th .fcx-sw { display: block; margin-bottom: 4px; }
+.fcx .fcx-table .fcx-mh { text-transform: uppercase; letter-spacing: .06em; color: var(--faint); }
+.fcx .fcx-table :is(thead th:first-child, tbody th[scope="row"]) { position: sticky; left: 0; z-index: 1; background: var(--fcx-card); min-width: 190px; width: 220px; border-right: 1px solid var(--fcx-line); }
+.fcx .fcx-table thead th:first-child { z-index: 3; background: var(--fcx-head); }
+.fcx .fcx-table tbody th[scope="row"] { font-weight: 500; color: var(--muted); }
+.fcx .fcx-rl { display: inline-flex; align-items: center; gap: 4px; }
+.fcx .fcx-table .fcx-gh th { position: sticky; left: 0; background: var(--fcx-raise); font: 600 var(--fs-12)/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--fcx-accent); height: 32px; border-top: 1px solid var(--fcx-line-2); }
+.fcx .fcx-grp:first-of-type .fcx-gh th { border-top: 0; }
+.fcx .fcx-table tbody tr:not(.fcx-gh):hover > * { background: color-mix(in srgb, var(--fcx-accent) 5%, var(--fcx-card)); }
+.fcx .fcx-table tr.fcx-key th[scope="row"] { color: var(--text); font-weight: 600; box-shadow: inset 3px 0 0 var(--fcx-accent); }
+.fcx .fcx-table .fcx-sub { padding-left: 12px; }
+.fcx .fcx-table .fcx-noscore { display: inline-block; padding: 0 8px; border: 1px dashed var(--fcx-line-2); border-radius: var(--ui-r-pill); color: var(--faint); font-size: var(--fs-12); line-height: 20px; }
+.fcx .fcx-table .mfu-ahead { margin-left: 8px; }
+.fcx .fcx-notes { margin: 0; padding-left: 0; list-style: none; font-size: var(--fs-12); }
+.fcx .fcx-ctab { min-width: 640px; }
+.fcx .fcx-ctab td { white-space: nowrap; }
+.fcx .fcx-ctab tbody th[scope="row"] { color: var(--text); }
+.fcx .fcx-ctab tbody th a { color: var(--text); text-decoration: none; } .fcx .fcx-ctab tbody th a:hover { color: var(--fcx-accent); text-decoration: underline; }
+
+/* ---------- the stocks held in common */
+.fcx .fcx-pfsrc { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: var(--fs-12); }
+.fcx .fcx-pfsrc li { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.fcx .fcx-pfsrc b { font-weight: 600; color: var(--text); }
+.fcx .fcx-pfsrc a { color: inherit; }
+.fcx .fcx-pairs { padding: 16px; border: 1px solid var(--fcx-line); border-radius: var(--r-ctl); background: var(--fcx-card); display: flex; flex-direction: column; gap: 12px; }
+.fcx .fcx-pairs ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
+.fcx .fcx-pairs li { display: grid; grid-template-columns: minmax(0, 1fr) 96px auto; gap: 8px; align-items: center; font-size: var(--fs-12); }
+.fcx .fcx-pairs .fcx-pp { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: var(--muted); grid-column: 1 / -1; }
+.fcx .fcx-pairs .fcx-pbar { grid-column: 1 / 3; height: 6px; border-radius: var(--ui-r-pill); background: var(--fcx-line); overflow: hidden; }
+.fcx .fcx-pairs .fcx-pbar i { display: block; height: 100%; background: var(--fcx-accent); border-radius: var(--ui-r-pill); }
+.fcx .fcx-pairs .fcx-ppv { font: 600 var(--fs-13) var(--sans); color: var(--text); }
+.fcx .fcx-pairs small { grid-column: 1 / -1; }
+.fcx .fcx-more { align-self: flex-start; }
+
+/* ---------- 8 methodology and questions */
+.fcx .fcx-folds { display: flex; flex-direction: column; gap: 8px; }
+.fcx .fcx-fold { border: 1px solid var(--fcx-line); border-radius: var(--r-ctl); background: var(--fcx-card); }
+.fcx .fcx-fold > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; padding: 12px 16px; cursor: pointer; font: 600 var(--fs-14)/1.4 var(--sans); color: var(--text); border-radius: var(--r-ctl); }
+.fcx .fcx-fold > summary::-webkit-details-marker { display: none; }
+.fcx .fcx-fold > summary:hover { background: var(--fcx-raise); }
+.fcx .fcx-fold .fcx-fb { padding: 0 16px 16px; color: var(--muted); font-size: var(--fs-13); line-height: 1.55; }
+.fcx .fcx-fold .fcx-fb p { margin: 0 0 8px; } .fcx .fcx-fold .fcx-fb p:last-child { margin-bottom: 0; }
+.fcx .fcx-fold .fcx-fb a { color: var(--fcx-accent); }
+.fcx .fcx-faq { margin-top: 12px; }
+.fcx .mf-foot { margin-top: 12px; }
+
+/* ---------- section 10: 160 ms ease, only when the visitor has not asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  .fcx :is(.fcx-btn, .fcx-add, .fcx-x, .fcx-seg button, .fcx-legend button, .fcx-slot, .fcx-fold > summary, .fcx-search, .info, .fcx-table td, .fcx-table th, .fcx-results li) { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease; }
+  .fcx .fcx-line { transition: opacity 160ms ease, stroke-width 160ms ease; }
+  .fcx .fcx-chev { transition: transform 160ms ease; }
+  .fcx details[open] > :not(summary) { animation: fcx-in 160ms ease; }
+}
+@keyframes fcx-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- section 9: 1100 / 768 / 720 / 390 */
+@media (max-width: 1100px) {
+  .fcx .fcx-slots, .fcx .fcx-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fcx .fcx-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fcx .fcx-scoregrid { grid-template-columns: minmax(0, 1fr); }
+  .fcx .fcx-scoregrid:not(:has(.fcx-radar)) .fcx-scards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .fcx .fcx-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fcx .fcx-pairs ul { grid-template-columns: minmax(0, 1fr); }
+  .fcx .fcx-hint { display: inline; }
+}
+@media (max-width: 720px) {
+  .fcx .fcx-body { gap: 24px; }
+  .fcx .fcx-slots, .fcx .fcx-kpis, .fcx .fcx-scards, .fcx .fcx-scoregrid:not(:has(.fcx-radar)) .fcx-scards { grid-template-columns: minmax(0, 1fr); }
+  .fcx .fcx-slot { min-height: 0; }
+  .fcx .fcx-slot.fcx-free ~ .fcx-slot.fcx-free { display: none; }
+  .fcx .fcx-add { min-height: 72px; flex-direction: row; gap: 12px; }
+  .fcx .fcx-table :is(thead th:first-child, tbody th[scope="row"]) { min-width: 132px; width: 132px; }
+  .fcx .fcx-table thead th { min-width: 140px; }
+  .fcx .fcx-table { min-width: 0; }   /* the label column keeps its 132px; the scheme columns scroll sideways */
+  .fcx .fcx-table tbody th[scope="row"] { white-space: normal; }
+  .fcx .fcx-table .fcx-rl { flex-wrap: wrap; white-space: normal; }
+}
+@media (max-width: 560px) {
+  .fcx .fcx-steps { grid-template-columns: minmax(0, 1fr); }
+  .fcx .fcx-steps li { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 8px; }
+  .fcx .fcx-steps .fcx-st-top { margin: 0; }
+  .fcx .fcx-steps .fcx-st-x { flex-basis: 100%; }
+  .fcx .fcx-howto { padding: 0 16px; }
+  .fcx .fcx-hero.ph { padding: 16px; }
+  .fcx .fcx-mean { padding: 16px; }
+  .fcx .fcx-sh .fcx-btn { white-space: normal; text-align: left; }
+}
+
+/* the enlarge arrow (components/ChartZoom.tsx) of the chart and the tables sits at the right end of the section's title row, level with it */
+.fcx :is(.fcx-sec, .fcx-zbox) > .cz { margin-top: 6px; }   /* the heading row (36px) + gap (12px) + this keeps the chart 54px below the box top, clear of ChartZoom's 52px strip rule, so the arrow sits level with the heading */
+.fcx :is(.fcx-sec, .fcx-zbox) > .cz > .cz-btn.cz-at-box { --cz-in: 0px; }
+.fcx .fcx-zbox { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.fcx .fcx-zhead { min-height: 36px; display: flex; align-items: center; }
+.fcx .fcx-base-t { fill: var(--fcx-accent); font-weight: 600; }
+.fcx .fcx-readout { margin-top: 8px; }
+/* the site's table heads are upper case: here the scheme names and the metric names keep their own case (readability, the brief's 7) */
+.fcx .fcx-table :is(thead th, tbody th) { text-transform: none; letter-spacing: 0; }
+.fcx .fcx-table thead th { font-size: var(--fs-12); }
+.fcx .fcx-table tbody th { font-size: var(--fs-13); }
+.fcx .fcx-table thead th.fcx-mh, .fcx .fcx-table .fcx-gh th { text-transform: uppercase; letter-spacing: .08em; font-size: var(--fs-12); }
+
+/* the hero's own rules (the ph- classes) are in styles/page-header.css, scoped to .ph.fcx-hero: only that file may style the page header */
+@media (max-width: 560px) {
+  .fcx .fcx-seg { gap: 2px; padding: 2px; }
+  .fcx .fcx-seg button { min-width: 34px; padding: 0 4px; }
+  .fcx .fcx-pfsrc li { display: block; }
+  .fcx .fcx-pfsrc li .fcx-sw { margin-right: 8px; }
+  .fcx .fcx-pairs .fcx-pp { display: block; }
+  .fcx .fcx-pairs .fcx-pp .fcx-sw { margin: 0 4px 0 0; }
+}
+
+/* Founder, 3 Dec 2026: every number on this page in one upright font, no italics anywhere. An IDCW option's Growth-option return carries the Mutual funds
+   list's small "G" (styles/mf341.css), explained once in the table's notes. */
+.fcx :is(em, i, cite, var, address, dfn, .mf-gr, .mfs-inh, .pcx-i) { font-style: normal; }
+.fcx .mf-gfig { display: inline-flex; align-items: flex-start; gap: 2px; }
+.fcx .mf-gmark { font-size: var(--fs-12); font-weight: 600; line-height: 1; color: var(--muted); vertical-align: baseline; position: static; cursor: help; }
+.fcx .fcx-gnote .mf-gmark { margin-right: 4px; }
+/* the detailed table's notes sit inside its enlarge wrapper (mf/compare492/Table.tsx), so they keep the section's spacing here */
+.fcx #fcx-table .cz :is(.fcx-fine, .fcx-notes) { margin: 12px 0 0; }
+/* Founder, 3 Dec 2026: one upright font for every number. The site's score figures (.mfs-pv) are set in the mono face elsewhere; on this page they take the
+   page's Inter with tabular figures, at the size of the text around them. */
+.fcx :is(.mfs-pv, .fcx-pv, .fig, .num, .mono) { font-family: var(--sans); }
+.fcx .fcx-table .mfs-pv { font-size: inherit; font-weight: 600; }
+/* the inner .fcx inside each enlarge wrapper (the enlarged view is moved to the end of the page, outside the page's .fcx): plain block, page look kept */
+.fcx .fcx-zin { min-width: 0; }
+.cz-body > .cz-host > .fcx-zin, .cz-body .fcx-zin { padding: 4px; }
+.fcx .fcx-table .fcx-gh th > span { position: sticky; left: 12px; display: inline-block; }   /* the group's name stays in view while the table scrolls sideways */
+.fcx .fcx-table thead th { white-space: normal; overflow-wrap: break-word; }   /* a long scheme name wraps in its heading (complete names), so the columns stay even */
+.fcx .fcx-table thead th:not(:first-child) { max-width: 260px; }
+.fcx .fcx-hero h1 { font-weight: 600; letter-spacing: -.01em; }   /* the brief: page heading 600 */
+/* task #491's Portfolio Overlap & Diversification (mf/FundOverlap.tsx, styles/task491.css) on this page: its figures in the page's one upright font
+   (founder, 3 Dec 2026) and its card on the page's card surface and edge, like every other section here */
+.fcx .mfo { --serif: var(--sans); background: var(--fcx-card); border-color: var(--fcx-line); border-radius: var(--r-ctl); }
+.fcx .mfo :is(.mfo-v, .mfo-v small) { font-family: var(--sans); font-style: normal; }
+/* the section's heading is the page's h2 above the card (one heading position for every section), so the card's own title row is not shown twice */
+.fcx .fcx-mfo .mfo > .card-h { display: none; }
+/* a phone: the chart's tooltip spans the chart's width (names wrap by word, never letter by letter) */
+@media (max-width: 560px) { .fcx .fcx-tip { left: 8px !important; right: 8px !important; max-width: none; min-width: 0; } }

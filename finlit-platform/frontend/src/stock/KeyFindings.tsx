@@ -88,7 +88,10 @@ export function FindingsColumn({ kind, tag, icon, items, empty }: { kind: "f" | 
       {/* task #216 (README 3.3): each finding is a drop-down: kind and title in the summary; the explanation and "See the section" inside */}
       {items.length ? shown.map((i) => (
         <details className={"ins kf-it xdd " + kind} key={i.key}><summary><span className="ins-tag">{i.tag ?? tag}</span><b>{i.title}</b><DropChev /></summary>
-          <p>{i.text}</p><a href={"#" + i.to} onClick={jump(i.to)}>See the section ↓</a></details>
+          {/* task #502 (dev-44 R14): an earnings and cash finding ("Customers are paying more slowly") is told in full in 10 Earnings and cash, so here it is
+              its title and a link there, not the same paragraph twice; 08's Debtor days row links to 10 the same way */}
+          {i.to === "earnings" ? <p className="kf-ref">The figures and the full reading are in Earnings and cash. <a href={"#" + i.to} onClick={jump(i.to)}>Read it there ↓</a></p>
+            : <><p>{i.text}</p><a href={"#" + i.to} onClick={jump(i.to)}>See the section ↓</a></>}</details>
       )) : <p className="kf-none">{empty}</p>}
       {rest > 0 && <button type="button" className={"kf-more" + (all ? " open" : "")} aria-expanded={all} onClick={() => setAll(!all)}>
         {all ? "Show fewer" : `Show ${rest} more`}<DropChev /></button>}
@@ -107,7 +110,7 @@ export function KeyFindings({ s, f, lender }: { s: Summary; f?: Financials; lend
     <section className="block">
       <SectionHead id="notes" no="Strengths & watch-outs" icon="notes" tier={PLAN_FOR_REPORT_EXTRAS} sub="Plain-language findings from the statements, ratios and price history, in one list." counts={counts} />
       <Gate tier={PLAN_FOR_REPORT_EXTRAS} title="See the full scorecard notes" points={["Red flags, items to watch and strengths together", "Each links to its section", "Updated with every result"]}>
-        <div className="kf-g card acc kf-box">
+        <div className="kf-g card acc acc-key kf-box">
           <FindingsColumn kind="f" tag="Red flag" icon="alert" items={k.flags} empty="No red flags from the profit and loss checks." />
           <FindingsColumn kind="w" tag="Watch" icon="info" items={k.watch} empty="Nothing to watch right now." />
           <FindingsColumn kind="s" tag="Strength" icon="check" items={k.good} empty="Nothing stands out yet." />

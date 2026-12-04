@@ -1,6 +1,6 @@
 import { useContext, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ChartHelp } from "../components/ChartHelp";
-import { Gate, OpenAccess, TierChip } from "../components/Gate";
+import { Gate, LockTier, OpenAccess } from "../components/Gate";
 import { Icon } from "../lib/icons";
 import { useSection, type Financials } from "../lib/api";
 import { MINUS } from "../lib/format";
@@ -39,7 +39,7 @@ export function RevenueCash({ symbol, lender, labels }: { symbol: string; lender
         <h3><span className="ci"><Icon name="coins" /></span>Revenue turning into cash<ChartHelp id="revenue-cash" /></h3>
         <p className="rcx-sub">Understand how efficiently sales convert into cash.</p>
       </div>
-      <TierChip tier="gold" />
+      <LockTier tier="gold" />
     </div>
   );
   if (locked) {

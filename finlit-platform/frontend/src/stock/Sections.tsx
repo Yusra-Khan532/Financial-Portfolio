@@ -2,8 +2,9 @@ import { HScroll } from "../components/HScroll";
 import { useContext, useEffect, useMemo, useState } from "react";
 import { fromYears, priceFrom } from "../lib/chartAxis";
 import { Icon } from "../lib/icons";
-import { Gate, OpenAccess, TierChip } from "../components/Gate";
-import { Info } from "../components/Info";
+import { Gate, LockTier, OpenAccess } from "../components/Gate";
+import { useReportBasis, useReportPeriod } from "../lib/reportView";
+import { HowToRead, Info, InfoTerm } from "../components/Info";
 import { PriceChart } from "../charts/PriceChart";
 import { IntradayChart } from "../charts/IntradayChart";
 import { FinChart, type FinKind } from "../charts/FinChart";
@@ -57,7 +58,7 @@ export function SectionHead({ id, no, icon, tier, sub, aside, counts }: { id: st
     <div className="sh" id={id} style={{ "--sc": "var(--gold)" } as React.CSSProperties}>
       <div className="sh-l">
         {m ? <span className="sh-n" aria-hidden="true">{m[1]}</span> : <div className="sh-ic"><Icon name={icon} /></div>}
-        <div className="sh-t"><div className="sh-tl"><h2>{m ? m[2] : no}</h2>{tier && <TierChip tier={tier} />}</div>
+        <div className="sh-t"><div className="sh-tl"><h2>{m ? m[2] : no}</h2>{tier && <LockTier tier={tier} />}</div>
           {(counts?.length || sub) ? <p className="sh-desc">{counts?.length ? <CountChips counts={counts} /> : null}{counts?.length && sub ? <span className="sh-dot" aria-hidden="true">·</span> : null}{sub ? <span>{sub}</span> : null}</p> : null}
         </div>
       </div>
@@ -106,7 +107,7 @@ export function PriceSection({ s, symbol, ratios }: { s: Summary; symbol: string
       {intra && idata?.series && chg != null && <Plain tone={chg >= 0 ? "good" : "warn"}>Since the open {idata.sessions.length > 1 ? "of " + istDay(idata.sessions[0]) : "on " + istDay(idata.session ?? "")}, the price {chg >= 0 ? "rose" : "fell"} {nf(Math.abs(chg), 2)}%.</Plain>}
       {!intra && chg != null && <Plain tone={chg >= 0 ? "good" : "warn"}>Over this period the price {chg >= 0 ? "rose" : "fell"} {nf(Math.abs(chg), 1)}%.{t?.vsEma200Pct != null && <> It trades {nf(Math.abs(t.vsEma200Pct), 1)}% {t.vsEma200Pct < 0 ? "below" : "above"} its 200-day average, {longTrend(t)}.</>}</Plain>}
       <div className="grid g3">
-        <div className="card acc span2">
+        <div className="card acc acc-key span2">
           <div className="stats">
             {[["52W high", s.range52.high == null ? "—" : "₹" + nf(s.range52.high)], ["52W low", s.range52.low == null ? "—" : "₹" + nf(s.range52.low)], [intra ? "Since the open" : "Range change", chg == null ? "—" : signed(chg)], ["vs 200-day average", t?.vsEma200Pct == null ? "—" : signed(t.vsEma200Pct)]].map(([k, v]) => <div className="stat" key={k}><div className="k">{k}</div><div className={"v " + (k === "Range change" || k === "Since the open" || k.startsWith("vs") ? (v.includes("▼") ? "neg" : v.includes("▲") ? "pos" : "") : "")}>{v}</div></div>)}
           </div>
@@ -119,7 +120,7 @@ export function PriceSection({ s, symbol, ratios }: { s: Summary; symbol: string
               <label className="faint" style={{ fontSize: "var(--fs-12)" }}>From year <select aria-label="From year" value={intra ? "" : from ?? ""} onChange={(e) => { setFrom(e.target.value ? Number(e.target.value) : undefined); setIntra(null); }}><option value="">Any</option>{fromYears().map((y) => <option key={y} value={y}>{y}</option>)}</select></label><ChartHelp id="price-section" /></div>
             {gold ? <div className="seg" role="group" aria-label="Indicators">
               {!intra && <><button aria-pressed={ind.e50} onClick={() => setInd((x) => ({ ...x, e50: !x.e50 }))}>EMA 50</button><button aria-pressed={ind.e200} onClick={() => setInd((x) => ({ ...x, e200: !x.e200 }))}>EMA 200</button></>}<button aria-pressed={ind.vol} onClick={() => setInd((x) => ({ ...x, vol: !x.vol }))}>Volume</button></div>
-              : <span className="tier gold" style={{ cursor: "pointer" }} onClick={() => upgrade("gold", "More indicators come with Gold.")}>More indicators in Gold</span>}
+              : <button type="button" className="up-line" onClick={() => upgrade("gold", "More indicators come with Gold.")}>More indicators come with Gold →</button>}
           </div>
           {intra ? <IntradayBody q={iq} data={idata} showVol={e("vol", ind.vol)} chg={chg} view={candles ? "candles" : "line"} /> : <>
           {isLoading && <div className="skeleton" style={{ height: 340 }} />}
@@ -132,7 +133,7 @@ export function PriceSection({ s, symbol, ratios }: { s: Summary; symbol: string
         </div>
         <Gate tier="gold" title="Advanced technical score" points={["RSI momentum gauge and trend signals", "Price vs 50- and 200-day averages", "Returns across every holding period"]}>
           <div className="card acc" style={{ height: "100%" } as React.CSSProperties}>
-            <div className="card-h"><h3><span className="ci"><Icon name="activity" /></span>Momentum<ChartHelp id="momentum" /></h3><TierChip tier="gold" /></div>
+            <div className="card-h"><h3><span className="ci"><Icon name="activity" /></span>Momentum<ChartHelp id="momentum" /></h3><LockTier tier="gold" /></div>
             {t?.rsi14 != null && <RsiGauge value={t.rsi14} />}
             <div className="mrow" style={{ marginTop: 6 }}><span className="k">What is RSI? <Info g={ratios?.glossary.rsi14} /></span><span className="v faint" style={{ fontWeight: 400, fontSize: "var(--fs-13)" }}>0 to 100 scale</span></div>
             <div className="mrow"><span className="k">vs 50-day average</span><span className={"v " + ((t?.vsEma50Pct ?? 0) < 0 ? "neg" : "pos")}>{signed(t?.vsEma50Pct)}</span></div>
@@ -143,7 +144,7 @@ export function PriceSection({ s, symbol, ratios }: { s: Summary; symbol: string
         </Gate>
       </div>
       {/* developer file 41: the price statistics of the old Chart lab (section 08), drawn when the section comes near the screen */}
-      <div className="rp-more"><p className="label rp-more-h">Price statistics <TierChip tier={PLAN_FOR_REPORT_EXTRAS} /></p><Defer all={false} onShow={noop} height={560}><PriceStats symbol={symbol} /></Defer></div>
+      <div className="rp-more"><p className="label rp-more-h">Price statistics <LockTier tier={PLAN_FOR_REPORT_EXTRAS} /></p><Defer all={false} onShow={noop} height={560}><PriceStats symbol={symbol} /></Defer></div>
     </section>
   );
 }
@@ -194,13 +195,17 @@ export function yearGaps(periods: string[]): string[] {
 }
 
 export function FinancialsSection({ f: page }: { f?: Financials }) {
-  const [kind, setKind] = useState<FinKind>("pl");
+  // task #502 (R9): Quarterly | Yearly and Consolidated | Standalone are the report's one setting, shared with 06 Trends (lib/reportView); the statement
+  // tab stays this section's own. Quarterly figures exist for profit and loss only, so the balance sheet and cash flow are yearly.
+  const [stmt, setStmt] = useState<"pl" | "bs" | "cf">("pl");
+  const [period, setPeriod] = useReportPeriod();
+  const kind: FinKind = stmt === "pl" && period === "q" ? "q" : stmt;
+  const setKind = (k: FinKind) => { if (k === "q") { setStmt("pl"); setPeriod("q"); } else { setStmt(k as "pl" | "bs" | "cf"); if (k === "pl") setPeriod("a"); } };
   const basis = useBasis(page?.meta.symbol ?? ""), sym = page?.meta.symbol ?? "";
   // Task #190: the reader can switch THIS section between consolidated and standalone accounts (the rest of the page keeps its own basis).
   // The other basis is asked for only when its button is pressed (asking for an unstored basis makes the server build it). Its figures are shown only
   // once an answer for exactly that basis is here: never the previous basis's numbers under the new label (the reason the old switch was removed).
-  const [pick, setPick] = useState<{ sym: string; b: Basis } | null>(null);
-  const chosen: Basis | null = pick && pick.sym === sym ? pick.b : null;
+  const [chosen, setChosen] = useReportBasis(sym);   // task #502 (R9): shared with 06 Trends
   const wantOther = !!page && chosen != null && chosen !== page.meta.statement;
   const other = useSection<Financials>(sym, "financials", wantOther, chosen ?? undefined);
   const otherReady = wantOther && other.data?.meta.symbol === sym && other.data.meta.statement === chosen ? other.data : undefined;
@@ -227,7 +232,7 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
         const off = isNone(b);
         return <button key={b} type="button" aria-pressed={active === b} disabled={off && active !== b}
           title={b === "consolidated" ? "The group: the company and its subsidiaries together" + (off ? ". Not available for this company." : "") : "The parent company alone, without its subsidiaries" + (off ? ". Not available for this company." : "")}
-          onClick={() => setPick(b === page.meta.statement ? null : { sym, b })}>{name(b)}</button>;
+          onClick={() => setChosen(b === page.meta.statement ? null : b)}>{name(b)}</button>;
       })}
     </div>);
   // the chosen basis is still loading, failed, or has no statements: the section says which, with the switch still there to go back
@@ -238,7 +243,7 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
     return (
       <section className="block">
         <SectionHead id="financials" no="Financials" icon="bars" tier="basic" sub={`${name(chosen as Basis)}, ₹ crore. L Cr = lakh crore. FY = April–March.`} />
-        <div className="card acc">
+        <div className="card acc acc-key">
           <div className="tools"><span className="faint" style={{ fontSize: "var(--fs-13)" }}>Accounts</span><div className="tools-r">{basisSeg}</div></div>
           <p className={noneFor || other.isError ? "muted" : "faint"} role="status" style={{ fontSize: "var(--fs-14)", margin: "6px 0 0" }}>{why}</p>
           {!noneFor && !other.isError && <div className="skeleton" style={{ height: 320, marginTop: 14 }} />}
@@ -255,7 +260,13 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
   const last = tbl.periods.length - 1;
   return (
     <section className="block">
-      <SectionHead id="financials" no="Financials" icon="bars" tier="basic" sub={`${f.meta.statement === "consolidated" ? "Consolidated" : "Standalone"}, ₹ crore. L Cr = lakh crore. FY = April–March.`} />
+      <SectionHead id="financials" no="Financials" icon="bars" tier="basic" sub={`${f.meta.statement === "consolidated" ? "Consolidated" : "Standalone"}, ₹ crore. L Cr = lakh crore. FY = April–March. Point at or tap a row's name for what it means.`} />
+      <HowToRead>
+        <p>Each row is a line from the company's filed statements, in ₹ crore; the newest period is on the right. Yearly shows financial years
+          (April to March), Quarterly the last quarters of the profit and loss. Consolidated counts the company with its subsidiaries; Standalone counts
+          the parent company alone. Both settings are shared with 06 Trends.</p>
+        <p>Point at, tap or move the keyboard focus to a row's name to see what the line means.</p>
+      </HowToRead>
       {/* developer file 47 (founder, 27 Nov 2026: "highlight the forecast in section 5, and the 4 boxes are way too big"): the forecast is a gold band under
           the heading (it sat at the heading's right, leaving the left half empty), and the four key figures are one strip of four cells with a small trend line
           (they were four 155 px tiles whose trend lines were too faint to see) */}
@@ -275,15 +286,15 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
       {kind !== "q" && yearGaps(tbl.periods).map((g) => <p key={g} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>No {shownBasis} figures for {g} in our data sources: the columns on either side are not consecutive years.</p>)}
       {(kind === "bs" || kind === "cf") && tbl.periods.length > 0 && tbl.periods.length < f.yearly.pl.periods.length && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>Our data sources hold {tbl.periods.length} year{tbl.periods.length === 1 ? "" : "s"} of this statement for this company, against {f.yearly.pl.periods.length} years of profit and loss.</p>}
       {/* task #216 (README 3.6): the statement switch is the report's tab group ("3 views · Profit & loss shown here"); it wraps the section's own switch, so no Next view */}
-      <TabGroup label="Statement" value={kind === "q" ? "pl" : kind} onChange={(k) => { if (!(k === "pl" && kind === "q")) setKind(k as FinKind); }} next={false}
+      <TabGroup label="Statement" value={kind === "q" ? "pl" : kind} onChange={(k) => setStmt(k as "pl" | "bs" | "cf")} next={false}
         hint={`${{ pl: "Profit & loss", bs: "Balance sheet", cf: "Cash flow" }[kind === "q" ? "pl" : kind]} shown here`}
         views={[{ key: "pl", label: "Profit & loss" }, { key: "bs", label: "Balance sheet" }, { key: "cf", label: "Cash flow" }]} />
-      <div className="card acc">
+      <div className="card acc acc-key">
         <ChartZoom label="Financial statements chart" className="cz-r">
         <div className="tools">
           <div className="tools-r">
             {basisSeg}
-            <div className="seg seg-period" role="group" aria-label="Period: quarterly or yearly"><button aria-pressed={kind === "q"} onClick={() => setKind("q")} title="Profit and loss for each quarter">Quarterly</button><button aria-pressed={kind !== "q"} onClick={() => { if (kind === "q") setKind("pl"); }} title="Each financial year (April to March)">Yearly</button></div>
+            <div className="seg seg-period" role="group" aria-label="Period: quarterly or yearly"><button aria-pressed={kind === "q"} onClick={() => setKind("q")} title="Profit and loss for each quarter">Quarterly</button><button aria-pressed={kind !== "q"} onClick={() => setPeriod("a")} title="Each financial year (April to March)">Yearly</button></div>
             <span className="chip ghost">{tbl.periods[0]} – {tbl.periods[last]}</span>
           </div>
         </div>
@@ -295,7 +306,7 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
         <div style={{ marginTop: 24 }}><HScroll className="" label="table"><table>
           <thead><tr><th>₹ Cr</th>{tbl.periods.map((p, i) => <th key={p} className={i === last ? "latest" : ""}>{p}</th>)}{kind === "q" ? <><th>vs last qtr</th><th>vs year ago</th></> : kind !== "cf" && <th>vs last year</th>}<th>Trend</th></tr></thead>
           <tbody>{rows.map(([k, label, tot]) => { const v = tbl.rows[k], y = yoy(v), y4 = kind === "q" ? yoy(v, 4) : null; const cell = (g: number | null) => <td className={g == null ? "" : g >= 0 ? "pos" : "neg"}>{g == null ? "—" : signed(g, 1)}</td>; return (
-            <tr key={k} className={tot ? "tot" : ""} data-row-key={k}><td>{kind === "bs" || kind === "cf" ? label : (PL_LABEL[k] ?? label)}{(kind === "pl" || kind === "q") && PL_INFO[k] && <> <Info g={PL_INFO[k]} /></>}</td>{v.map((x, i) => <td key={i} className={i === last ? "latest" : ""}>{plCell(k, x)}</td>)}{kind === "q" ? <>{cell(y)}{cell(y4)}</> : kind !== "cf" && cell(y)}<td><Spark values={v} color="var(--muted)" w={76} h={24} /></td></tr>); })}</tbody>
+            <tr key={k} className={tot ? "tot" : ""} data-row-key={k}><td>{kind === "bs" || kind === "cf" ? label : <InfoTerm g={PL_INFO[k]}>{PL_LABEL[k] ?? label}</InfoTerm>}</td>{v.map((x, i) => <td key={i} className={i === last ? "latest" : ""}>{plCell(k, x)}</td>)}{kind === "q" ? <>{cell(y)}{cell(y4)}</> : kind !== "cf" && cell(y)}<td><Spark values={v} color="var(--muted)" w={76} h={24} /></td></tr>); })}</tbody>
         </table></HScroll></div>
       </div>
       {/* developer file 41: the old Chart lab's charts of the statement shown (yearly), on the same accounts as the table. Developer file 47 (founder,

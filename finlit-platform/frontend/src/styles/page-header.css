@@ -88,3 +88,13 @@ section.ph.card { padding: 14px 18px 16px; }
 .ph-compact .ph-row :is(a, button) { min-height: 36px; height: 36px; padding: 0 12px; border-radius: var(--r-ctl); font-size: var(--fs-12); }
 @media (max-width: 720px) { .ph.ph-compact { padding: 16px; } .ph.ph-compact { --fs-page-title: var(--fs-24); } .ph-compact .ph-row :is(a, button) { min-height: 40px; height: 40px; } }
 
+
+/* Task #492 (Compare mutual funds, /funds/compare?ids=; this page only, class fcx-hero beside ph-compact): the eyebrow in the page's accent, and under
+   860px the eyebrow stays, the description is not clamped and the quick links wrap, so none of the five is cut at the edge (the brief's 9: no clipped buttons). */
+.ph.fcx-hero { margin: 0 0 24px; }
+.ph.fcx-hero .ph-eyebrow { color: var(--fcx-accent, var(--gold)); letter-spacing: .08em; }
+@media (max-width: 860px) {
+  :root:root main .ph.fcx-hero .ph-row { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding: 0; }
+  :root:root main .ph.fcx-hero .ph-eyebrow { display: inline; }
+  :root:root main .ph.fcx-hero .ph-desc { display: block; -webkit-line-clamp: unset; overflow: visible; }
+}

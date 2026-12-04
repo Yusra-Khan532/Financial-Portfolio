@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Financials } from "../lib/api";
 import { highlightMap, insightChip, plInsights, type Growth, type Insight, type PeriodView, type Scope } from "../lib/plFlags";
 import type { PlFlag } from "../lib/plFlags";
@@ -10,6 +11,23 @@ const LABEL: Record<string, string> = { revenue: "revenue", "net profit": "net_p
 const read = () => { try { return localStorage.getItem(KEY) !== "off"; } catch { return true; } };
 const write = (on: boolean) => { try { localStorage.setItem(KEY, on ? "on" : "off"); } catch { /* private mode */ } };
 const reduced = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+/** Task #502 (dev-44 R11): the place in 04's header row where the flags bar sits. QuarterSection draws it; it says so when it appears and goes. */
+const SLOT_ID = "plf-slot", SLOT_EVENT = "finlit:plf-slot";
+export function PlfSlot() {
+  useEffect(() => { window.dispatchEvent(new Event(SLOT_EVENT)); return () => { window.dispatchEvent(new Event(SLOT_EVENT)); }; }, []);
+  return <div className="plf-slot" id={SLOT_ID} />;
+}
+function usePlfSlot(): HTMLElement | null {
+  const find = () => (typeof document === "undefined" ? null : document.getElementById(SLOT_ID));
+  const [slot, setSlot] = useState<HTMLElement | null>(find);
+  useEffect(() => {
+    const upd = () => setSlot(find());
+    upd(); window.addEventListener(SLOT_EVENT, upd);
+    return () => window.removeEventListener(SLOT_EVENT, upd);
+  }, []);
+  return slot && slot.isConnected ? slot : null;
+}
 
 /** Marks flagged rows and cells of the P&L tables on the page (data attributes only; the table files are not touched). */
 function apply(flags: PlFlag[], on: boolean) {
@@ -259,6 +277,7 @@ export function PlFlagsLayer({ f, lender = false }: { f?: Financials; lender?: b
   const [st, dispatch] = useReducer(plfReduce, PLF_START);
   const mode = plfMode(st), card = plfCardShown(mode), edge = plfEdgeShown(mode), gone = !card;
   const bar = useRef<HTMLDivElement>(null);
+  const slot = usePlfSlot();
   const toggle = () => { setOn((v) => { write(!v); return !v; }); };
   // a different alert (another company, a new quarter) starts fresh: an earlier x does not carry over
   const sig = items.map((x) => x.key).join("|");
@@ -283,7 +302,7 @@ export function PlFlagsLayer({ f, lender = false }: { f?: Financials; lender?: b
     window.addEventListener("scroll", check, { passive: true });
     window.addEventListener("resize", check);
     return () => { io?.disconnect(); window.removeEventListener("scroll", check); window.removeEventListener("resize", check); };
-  }, [flags.length]);
+  }, [flags.length, slot]);
   useEffect(() => { if (shown && reduced()) setLanded(true); }, [shown]);
   // the floating card (opened from the edge tab) also closes by Esc or a click outside it
   useEffect(() => {
@@ -304,14 +323,19 @@ export function PlFlagsLayer({ f, lender = false }: { f?: Financials; lender?: b
     return () => { mo?.disconnect(); apply([], false); };
   }, [flags, on, landed, gone]);
   if (!flags.length) return null;
+  const barEl = (
+    <div className={"plf-bar" + (slot ? " plf-in-head" : "")} ref={bar}>
+      <span className="plf-chip" title="Revenue and profit comparisons worth a closer look">Flags · {items.length}</span>
+      <span className="plf-legend"><i className="plf-sw" />highlighted rows and columns in the results tables</span>
+      <button type="button" className="plf-btn" aria-pressed={on} onClick={toggle}>{on ? "Turn highlights off" : "Turn highlights on"}</button>
+      <button type="button" className="plf-btn" onClick={() => { seen.current = true; dispatch({ type: "show" }); dispatch({ type: "open" }); setShown(true); }}>Show details</button>
+    </div>
+  );
   return (
     <>
-      <div className="plf-bar" ref={bar}>
-        <span className="plf-chip" title="Revenue and profit comparisons worth a closer look">Flags · {items.length}</span>
-        <span className="plf-legend"><i className="plf-sw" />highlighted rows and columns in the results tables</span>
-        <button type="button" className="plf-btn" aria-pressed={on} onClick={toggle}>{on ? "Turn highlights off" : "Turn highlights on"}</button>
-        <button type="button" className="plf-btn" onClick={() => { seen.current = true; dispatch({ type: "show" }); dispatch({ type: "open" }); setShown(true); }}>Show details</button>
-      </div>
+      {/* task #502 (dev-44 R11): the bar floated between 03 and 04, above 04's heading; it sits in 04's header row now, next to the tables it controls
+          (a portal into the slot QuarterSection draws). Until 04 has drawn (it opens as it nears the screen) the bar stays here, so it is never lost. */}
+      {slot ? createPortal(barEl, slot) : barEl}
       {shown && card && <FlagCard items={items} floating={mode === "opened"} onClose={() => { dispatch({ type: mode === "opened" ? "close" : "dismiss" }); setLanded(true); }} onAnimationEnd={land} />}
       {shown && edge && (
         <button type="button" className="plf-edge" aria-label={`Open alert: ${items[0].title}`} title="Open the earnings alert" onClick={() => dispatch({ type: "open" })}>

@@ -28,13 +28,13 @@ describe("the Discover view bar", () => {
     expect(css).not.toMatch(/\.dw-tab\[data-on\]::after/);                        // no underline any more
     expect(css).not.toMatch(/\.dw-tlab/);
   });
-  it("the labels show at every width (no rule hides them); a phone's views are 44 px tap targets and the bar scrolls sideways", () => {
-    expect(css).not.toMatch(/\.dw-glab \{ display: none/);
+  it("the labels show at every width while the bar is not stuck (task #505, D7: only the stuck bar hides them); a phone's views are 44 px tap targets and the bar scrolls sideways", () => {
+    expect(css.match(/[^\n}]*\.dw-glab \{ display: none[^\n]*/g)).toEqual([".dsc-page .dw-tabsbox.is-stuck .dw-glab { display: none; }"]);
     expect(css).toMatch(/\.dw-tab \{ padding: 0 12px; min-height: 44px; \}/);
     expect(rule(".dw-tabs")).toMatch(/overflow-x: auto/);
   });
   it("the Earnings calls note no longer speaks of results filings", () => {
-    expect(read("discovery/Sources.tsx")).toContain("every earnings-call view here is open to everyone.");
+    expect(read("discovery/Sources.tsx")).toContain("What management said on its latest results call, by topic. These views will be part of the paid plans.");   // task #505 (D10)
     expect(read("discovery/Info.tsx")).not.toContain("(results filing)");
   });
 });

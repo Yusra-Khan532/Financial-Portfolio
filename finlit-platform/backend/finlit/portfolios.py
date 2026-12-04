@@ -34,6 +34,7 @@ from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 import httpx
 
+from . import mfaum   # task #497: the AUM watch
 from . import taxonomy
 from .config import MF_EXCLUDED_AMCS
 from .disclosure_parsers import amfi
@@ -1097,7 +1098,7 @@ async def step_amc(pool, client, adapter: Adapter, idx: Index, today: date, mont
 async def refresh(store, settings=None, only: Optional[Sequence[str]] = None, months: int = KEEP_MONTHS, force: bool = False,
                   client: Optional[httpx.AsyncClient] = None, today: Optional[date] = None) -> dict:
     """Run every step; each fails alone. Returns {status: ok|partial|failed, steps: {...}, amc: {key: counts}}. `only` limits it to named steps / fund houses
-    (master, isin, performance, ter, aaum, or an adapter key like mirae)."""
+    (master, isin, performance, aum-history, ter, aaum, or an adapter key like mirae)."""
     pool = store.pool
     today = today or _today()
     own = client is None
@@ -1109,6 +1110,9 @@ async def refresh(store, settings=None, only: Optional[Sequence[str]] = None, mo
         if len(idx.by_code) < 1000:
             return {"status": "failed", "why": "mf_schemes is empty or short: run refresh-mf first", "steps": {}, "amc": {}}
         steps = [("isin", lambda: step_isin(pool, today)), ("performance", lambda: step_performance(pool, client, idx, today)),
+                 # task #497: month-end AUM of every fund from the same AMFI list, and the AUM watch worked out again (finlit/mfaum.py)
+                 ("aum-history", lambda: mfaum.step_aum_history(pool, client, idx, today, get_json=get_json, url_perf=URL_PERF, url_sub=URL_PERF_SUB,
+                                                               parse=amfi.parse_performance)),
                  ("loads", lambda: step_loads(pool, client, idx, today)), ("managers", lambda: step_managers(pool, idx)),
                  ("ter", lambda: step_ter(pool, client, idx, today, force))]
         for name, fn in steps:

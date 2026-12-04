@@ -32,6 +32,7 @@ import "../styles/report45.css";   // developer file 45: the colour roles (gold,
 import "../styles/report47.css";
 import "../styles/report48.css";   // developer file 48: less white space, headings that say what a section shows
 import "../styles/task502a.css";   // task #502 (dev pack 44): dark surfaces, inner tiles, box edges and contrast, under .co-report (after every sheet it adjusts)
+import "../styles/task502d.css";   // task #502, dev pack 44 Part D: one primary style, plain tabs, quiet status cards, one gold card a section, edges and corners
 import { installStickyHeads } from "../lib/stickyHeads";   // developer file 47: one plain heading per section, tighter spacing
 import { MiniBar } from "./MiniBar";
 import { useEarningsFindings } from "./EarningsCash";

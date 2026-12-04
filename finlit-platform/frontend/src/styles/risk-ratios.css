@@ -222,7 +222,7 @@
 .rrc-conv-line sup { line-height: 0; }
 
 /* Task #486 (the team's picture: "make the calculator input like this"): the inputs as a titled card, the two ways in as one wide switch with icons,
-   compact fields with an icon and an (i) on their label, Frequency as a select, Advanced options folded, then a wide Calculate and a Clear. Tokens only. */
+   compact fields with an icon and an (i) on their label, Frequency (a select then; buttons since 3 Dec 2026, below), Advanced options folded, then a wide Calculate and a Clear. Tokens only. */
 .rrc-page .rrc-in { gap: 18px; padding: 22px; border-radius: var(--r-card); background: var(--s2); border: 1px solid var(--border); }
 .rrc-page .rrc-h { margin: 0; font: var(--ui-fw-semibold) var(--ui-fs-h2)/1.25 var(--font-serif); }
 .rrc-page .rrc-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s1); }
@@ -243,10 +243,17 @@
 .rrc-paste { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-ctl); border: 0; background: none; color: var(--muted); cursor: pointer; }
 .rrc-paste:hover, .rrc-paste:focus-visible { color: var(--text); background: var(--s3); } .rrc-paste:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .rrc-paste svg { width: 18px; height: 18px; }
-.rrc-sel { position: relative; display: block; }
-.rrc-page .rrc-sel select { width: 100%; min-height: var(--ui-ctl-h); padding: 0 40px 0 14px; border-radius: var(--r-ctl); border: 1px solid var(--ui-field-line); background: var(--bg); color: var(--text); font: var(--ui-fw-medium) var(--fs-16) var(--font-sans); appearance: none; cursor: pointer; }
-.rrc-sel::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
-.rrc-page .rrc-sel select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+/* The owner's decision of 3 Dec 2026 (follow-up to task #487): the return frequency as buttons, a segmented control reading Monthly | Weekly | Daily, in
+   place of task #486's select. A radio group; the chosen option in the Calculate button's colour, as in the returns / prices switch above it. The track's
+   line is an inset shadow, so its 4px padding and the 36px options make the same 44px as the rate box beside it; on a phone or a touch screen each
+   option is 44px tall. Tokens only. */
+.rrc-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--r-ctl); background: var(--s1); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.rrc-page .rrc-seg > button { min-width: 0; min-height: var(--ui-ctl-h-sm); margin: 0; padding: 0 8px; border: 0; border-radius: var(--r-ctl); background: none; color: var(--muted); cursor: pointer; white-space: nowrap;
+  font: var(--ui-fw-medium) var(--fs-14)/1.2 var(--font-sans); transition: background-color 160ms ease, color 160ms ease; }
+.rrc-page .rrc-seg > button:hover { background: var(--s3); color: var(--text); }
+.rrc-page .rrc-seg > button[aria-checked="true"] { background: var(--btn-bg); color: var(--btn-fg); font-weight: var(--ui-fw-semibold); cursor: default; }
+.rrc-page .rrc-seg > button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 860px), (pointer: coarse) { .rrc-page .rrc-seg > button { min-height: var(--ui-ctl-h); } }
 .rrc-page .rrc-box input { text-align: left; font-weight: var(--ui-fw-medium); }
 .rrc-adv { border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s1); }
 .rrc-adv > summary { list-style: none; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; cursor: pointer; font: var(--ui-fw-semibold) var(--fs-14) var(--font-sans); }

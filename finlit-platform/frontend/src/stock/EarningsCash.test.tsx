@@ -71,8 +71,9 @@ describe("Earnings & cash: a colour key, the Six checks' marks, and green, orang
     expect(src).not.toMatch(/className="ins (v|i|w|f)"/);                                  // the old gold read, grey investigate, plain watch
     expect(css).toMatch(/\.ec \.ins\.ec-c\.s \{ --ic: var\(--ck-solid-ok\); \} \.ec \.ins\.ec-c\.w \{ --ic: var\(--ck-solid-watch\); \} \.ec \.ins\.ec-c\.f \{ --ic: var\(--ck-solid-alert\); \}/);
   });
-  it("the verdict tiles carry the same marks as their colour", () => {
-    expect(src).toContain('<b><Mk t={verdictTone(pr.verdict)} />{pr.verdict ?? "Not enough data"}</b>');
-    expect(src).toContain('<b><Mk t={verdictTone(ok?.status)} />');
+  it("the verdict tiles carry the same marks as their colour: the Six checks' status pill (task #502, dev-44 R15: not a big coloured word)", () => {
+    expect(src).toContain('<b>{pr.verdict ? <Pill tone={PILL_TONE[verdictTone(pr.verdict)]}>{pr.verdict}</Pill> : "Not enough data"}</b>');
+    expect(src).toContain('<b>{ok?.status ? <Pill tone={PILL_TONE[verdictTone(ok.status)]}>{ok.status}</Pill>');
+    expect(src).toContain('const PILL_TONE = { s: "ok", w: "watch", f: "alert", "": "na" } as const;');
   });
 });

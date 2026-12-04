@@ -33,17 +33,16 @@ export function BusinessSection({ s }: { s: Summary }) {
   const nseUrl = p.nse && /^[A-Z0-9&-]{1,20}$/.test(p.nse) ? `https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(p.nse)}` : null;
   const bseUrl = p.bse && /^\d{6}$/.test(String(p.bse)) ? `https://www.bseindia.com/stock-share-price/x/x/${p.bse}/` : null;
   const long = desc.length > 330;
+  // task #502 (dev-44 R14, "show each fact once and link the rest"): market cap and the NSE and BSE codes are in the header (Market cap, Listed as),
+  // and this card links to both exchanges, so 01 keeps only the fact the header does not show: the number of employees
   const stats: [string, string, string, string][] = [
-    ["cap", "Market cap", p.marketCapCr ? "₹" + cr(p.marketCapCr) + " Cr" : "—", "--gold"],   // developer file 45: the four facts are gold, like every icon of the page's structure
-    ["users", "Employees", p.employees ? nf(p.employees, 0) : "—", "--gold"],
-    ["id", "NSE code", p.nse || "—", "--gold"],
-    ["tag", "BSE code", p.bse || "—", "--gold"],
+    ["users", "Employees", p.employees ? nf(p.employees, 0) : "—", "--gold"],   // developer file 45: the facts are gold, like every icon of the page's structure
   ];
   return (
     <section className="block">
       <SectionHead id="business" no="Company overview" icon="building" tier="basic" />
       <div className="biz2">
-        <div className="card acc biz-main">
+        <div className="card acc acc-key biz-main">
           <svg className="skyline" viewBox="0 0 400 120" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
             {[[10, 60, 36], [52, 30, 30], [88, 74, 26], [120, 20, 40], [166, 52, 30], [202, 38, 34], [244, 70, 28], [278, 14, 36], [320, 48, 30], [356, 66, 30]].map(([x, y, w], i) => <g key={i}><rect x={x} y={y} width={w} height={120 - y} rx="3" fill="var(--p-growth)" opacity={0.1 + (i % 3) * 0.05} />{Array.from({ length: 4 }, (_, j) => <rect key={j} x={x + 6 + (j % 2) * 12} y={y + 8 + Math.floor(j / 2) * 14} width="5" height="6" rx="1" fill="var(--gold)" opacity=".5" className="win" style={{ animationDelay: `${(i * 4 + j) * 140}ms` }} />)}</g>)}
           </svg>
@@ -55,7 +54,7 @@ export function BusinessSection({ s }: { s: Summary }) {
             {bseUrl && <a className="chip" href={bseUrl} target="_blank" rel="noopener noreferrer" title="This company's page on BSE, with its filings and announcements">BSE: {p.bse} ↗</a>}</div>
           {fromUpstox && <p className="faint biz-src">Description from the company profile at Upstox (our second data source).</p>}
         </div>
-        <div className="bstats">{stats.map(([ic, k, val, c], i) => <div className="bs" key={k} style={{ "--bc": v(c), animationDelay: `${i * 80}ms` } as React.CSSProperties}><span className="bs-i"><Icon name={ic} /></span><div className="label">{k}</div><div className="bs-v">{val}</div></div>)}</div>
+        <div className="bstats bstats-one">{stats.map(([ic, k, val, c], i) => <div className="bs" key={k} style={{ "--bc": v(c), animationDelay: `${i * 80}ms` } as React.CSSProperties}><span className="bs-i"><Icon name={ic} /></span><div className="label">{k}</div><div className="bs-v">{val}</div></div>)}</div>
       </div>
       <HistoryTimeline symbol={p.symbol} name={p.name} />{/* task #496: the company history timeline (milestones the team publishes, each with its sources) */}
       <BuildCard symbol={p.symbol} name={p.name} />{/* task #271 (report pack 20 Nov, change 20b): what its presentation says it is building (Discover) */}
@@ -104,7 +103,7 @@ export function DividendsSection({ e, price, r }: { e?: Events; price?: number |
       <TabGroup label="Dividends" views={[
         { key: "history", label: "Dividend history", content: <>
       <div className="div3">
-        <div className="card acc">
+        <div className="card acc acc-key">
           <div className="card-h"><h3><span className="ci"><Icon name="bars" /></span>Dividend per share<ChartHelp id="div-dps" /></h3><span className="s">₹ per financial year</span></div>
           <ChartZoom label="Dividend per share by year" className="cz-top">
           <div className="dbars" data-chart style={{ "--avg": `${(d.avg / d.max) * 150}px` } as React.CSSProperties}>
@@ -158,7 +157,7 @@ export function SegmentCard({ seg }: { seg?: Segments }) {
   const colors = segmentColors(segmentNames(seg)).color;  // one colour per segment, shared by the rows, the chart and the table
   const col = (name: string) => colors[name] ?? OTHERS_COLOR;
   return (
-    <div className="card acc">
+    <div className="card acc acc-key">
       <div className="card-h"><h3 className="seg-title"><span className="ci"><Icon name="pie" /></span>Revenue by business segment<ChartHelp id="segments" /></h3><span className="s">{seg?.periods[seg.periods.length - 1] || ""}</span></div>
       {latest.length ? (
         <>

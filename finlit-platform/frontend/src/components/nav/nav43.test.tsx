@@ -39,6 +39,9 @@ const GROUPS = (pack as { groups: PackGroup[] }).groups;
 const ID = (g: string) => (g === "portfolio" ? "mine" : g);   // the pack's "portfolio" is the site map's "mine" (lib/nav, task #282)
 /** One name changed after the pack (1 Dec): task #480 (merged 3 Dec) renamed the Company timeline "News sentiments"; the later team decision stands. */
 const NAME = (n: string) => (n === "Company timeline" ? "News sentiments" : n);
+/** Task #484 (team, 1 Dec 2026, after the pack: "remove this calculator from here"): the XIRR calculator is off every menu; search still finds it. */
+const OFF_MENU = new Set(["/xirr-calculator"]);
+const LINE = (l: string) => l.replace("SIP growth, XIRR, Sharpe", "SIP growth, Sharpe");
 
 // jsdom has no PointerEvent: React reads pointerType from the native event
 class PE extends MouseEvent { pointerType: string; constructor(t: string, i: PointerEventInit = {}) { super(t, i); this.pointerType = i.pointerType ?? "mouse"; } }
@@ -57,13 +60,14 @@ describe("the pack's page list (data/pages.json), word for word", () => {
     expect(RAIL.map((s) => s.id)).toEqual(sections.map((g) => ID(g.id)));
     for (const g of sections) {
       const s = RAIL.find((x) => x.id === ID(g.id))!;
-      expect([s.title, s.line, s.short], g.id).toEqual([g.label, g.description, g.railLabel]);
+      expect([s.title, s.line, s.short], g.id).toEqual([g.label, LINE(g.description), g.railLabel]);
     }
     const dash = GROUPS.find((g) => g.id === "dash")!;
     expect([DASHBOARD.label, DASHBOARD.to, DASHBOARD.sub]).toEqual([dash.label, dash.link, dash.description]);
   });
   it("every page: its name, its link, its i text and its order; NEW and the Gold mark where the pack marks them", () => {
-    for (const g of GROUPS.filter((x) => x.id !== "dash")) {
+    for (const g0 of GROUPS.filter((x) => x.id !== "dash")) {
+      const g = { ...g0, pages: g0.pages.filter((p) => !OFF_MENU.has(p.link ?? "")) };   // task #484
       const s = RAIL.find((x) => x.id === ID(g.id))!;
       expect(s.pages.map((p) => p.label), g.id).toEqual(g.pages.map((p) => NAME(p.name)));
       expect(s.pages.map((p) => p.sub), g.id).toEqual(g.pages.map((p) => p.info));
@@ -76,13 +80,15 @@ describe("the pack's page list (data/pages.json), word for word", () => {
     }
     expect(HELP.pages.map((p) => p.action)).toEqual(["query", "feedback"]);   // "they have no link: they open the existing forms"
   });
-  it("46 pages with an address (the Pages tab's count), 47 to search with the Dashboard; the four suggested pages", () => {
-    expect(PAGES).toHaveLength(46);
+  it("45 pages with an address in the menus (the Pages tab's count; task #484: the XIRR calculator is off them), 47 to search with the Dashboard and the XIRR calculator; the four suggested pages", () => {
+    expect(PAGES).toHaveLength(45);
+    expect(PAGES.some((p) => p.to === "/xirr-calculator")).toBe(false);
     expect(SEARCHABLE).toHaveLength(47);
     expect(SUGGESTED_PAGES.map((p) => p.to)).toEqual(["/mf-portfolio", "/research", "/screener", "/results"]);
     // every page of the old menu is still in it (task #499 keeps every page reachable): the recent /xirr-calculator, Sharpe, Sortino and /timeline too
     const before = MENU.flatMap((g) => g.items.map((i) => i.to));
-    for (const to of [...before, "/xirr-calculator", "/sharpe-ratio-calculator", "/sortino-ratio-calculator", "/timeline"]) expect(PAGES.some((p) => p.to === to), to).toBe(true);
+    for (const to of [...before, "/sharpe-ratio-calculator", "/sortino-ratio-calculator", "/timeline"]) expect(PAGES.some((p) => p.to === to), to).toBe(true);
+    expect(SEARCHABLE.some((p) => p.to === "/xirr-calculator")).toBe(true);   // task #484: off the menus, still found by search
   });
   it("the top bar's seven items and their columns; More holds Funds, Learn and Apps & add-ons; Help is not in it", () => {
     const top = (pack as { topBar: { label: string; columns: string[] }[] }).topBar;
@@ -349,14 +355,15 @@ describe("menu position (Part G) and the top bar (Part F)", () => {
     expect(show("/dashboard").container.querySelector(".nv-panel")).toBeNull();
   });
   it("the top bar: seven items, the current section with aria-current, Research a four-column menu; folded, More takes Funds and Learn & apps", () => {
-    const r = render(<MemoryRouter initialEntries={["/xirr-calculator"]}><TopNav fold={false} unread={0} /></MemoryRouter>);
+    const r = render(<MemoryRouter initialEntries={["/sip-calculator"]}><TopNav fold={false} unread={0} /></MemoryRouter>);   // task #484: was /xirr-calculator, now off the menus
     const bar = screen.getByRole("navigation", { name: "Main menu" });
     expect([...bar.querySelectorAll(".nv-top")].map((b) => b.textContent)).toEqual(["Dashboard", "My portfolio", "Research", "Markets", "Results & news", "Funds", "Learn & apps"]);
     expect(bar.querySelector("[aria-current]")!.textContent).toBe("Research");
     fireEvent.click(screen.getByRole("button", { name: "Research" }));
     const mega = screen.getByRole("group", { name: "Research" });
     expect(mega.querySelectorAll(".nv-col")).toHaveLength(4);
-    expect(mega.querySelector('a[aria-current="page"]')!.textContent).toBe("XIRR calculator");
+    expect(mega.querySelector('a[aria-current="page"]')!.textContent).toBe("SIP calculator");
+    expect(mega.querySelector('a[href="/xirr-calculator"]')).toBeNull();   // task #484
     expect(screen.getByRole("button", { name: "Move the menu to the side" })).toBeTruthy();
     r.unmount();
     render(<MemoryRouter initialEntries={["/glossary"]}><TopNav fold unread={0} /></MemoryRouter>);

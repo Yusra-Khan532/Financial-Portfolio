@@ -4,7 +4,7 @@
 // (lib/profitReality, lib/revenueCash, lib/earningsIntel); it describes, it is not a recommendation. Gold, like the two cards it replaces.
 import { useContext } from "react";
 import { TabGroup } from "../components/TabGroup";
-import { Gate, OpenAccess, TierChip } from "../components/Gate";
+import { Gate, LockTier, OpenAccess } from "../components/Gate";
 import { Icon } from "../lib/icons";
 import { fyLabel, type ProfitReality as PrModel } from "../lib/profitReality";
 import { earningsIntel } from "../lib/earningsIntel";
@@ -26,6 +26,8 @@ const TONE: Record<string, "s" | "w" | "f"> = { Strong: "s", Healthy: "s", ok: "
 export const verdictTone = (v: string | null | undefined): "s" | "w" | "f" | "" => (v ? TONE[v] ?? "" : "");
 /** The same three marks as the Six checks' pills (task #129, second note: "create uniformity with above symbols"): ✓ green, ! orange, ⚑ red. */
 export const MARK3 = { s: "✓", w: "!", f: "⚑" } as const;
+/** Task #502 (dev-44 R15): the tile verdicts use the Six checks' status pill; its tones are named the other way round. */
+const PILL_TONE = { s: "ok", w: "watch", f: "alert", "": "na" } as const;
 const Mk = ({ t }: { t: "s" | "w" | "f" | "" }) => (t ? <span className="ec-mk" aria-hidden="true">{MARK3[t]}</span> : null);
 /** What each colour means (task #129: "mention what each color signifies"), shown once at the top of the section. Describes; never advises. */
 export const COLOUR_KEY: { t: "s" | "w" | "f"; word: string; says: string }[] = [
@@ -85,7 +87,7 @@ export function EarningsCash({ symbol, lender, sector, industry, labels }: { sym
   const { has } = useUI(), open = useContext(OpenAccess);
   const locked = !open && !has("gold");
   const pr = useProfitReality(symbol, lender), rc = useRevenueCashModel(symbol, lender, labels);
-  const head = <div className="ec-h"><TierChip tier="gold" /></div>;
+  const head = <div className="ec-h"><LockTier tier="gold" /></div>;
   if (locked) {
     return (
       <div className="card ec" id="earnings-body">{head}
@@ -102,9 +104,10 @@ export function EarningsCash({ symbol, lender, sector, industry, labels }: { sym
     <div className="card ec" id="earnings-body" aria-label="Earnings and cash quality">
       <ul className="ec-legend" aria-label="What the colours mean">{COLOUR_KEY.map((c) => <li key={c.t} className={c.t}><Mk t={c.t} /><b>{c.word}</b> {c.says}</li>)}</ul>
       <div className="ec-tiles" role="list">
-        <div className={"ec-tile " + verdictTone(pr.verdict)} role="listitem"><span className="k">Earnings quality</span><b><Mk t={verdictTone(pr.verdict)} />{pr.verdict ?? "Not enough data"}</b><small>{pr.findings.length ? `${pr.findings.length} point${pr.findings.length === 1 ? "" : "s"} to look at` : "Nothing flagged"}</small></div>
+        {/* task #502 (dev-44 R15): "Healthy" and "Mixed" were big coloured words with a small icon; they are status pills with their icon now, as in Six checks */}
+        <div className={"ec-tile " + verdictTone(pr.verdict)} role="listitem"><span className="k">Earnings quality</span><b>{pr.verdict ? <Pill tone={PILL_TONE[verdictTone(pr.verdict)]}>{pr.verdict}</Pill> : "Not enough data"}</b><small>{pr.findings.length ? `${pr.findings.length} point${pr.findings.length === 1 ? "" : "s"} to look at` : "Nothing flagged"}</small></div>
         <div className={"ec-tile " + verdictTone(intel?.pill.tone)} role="listitem"><span className="k">Cash backing</span><b>{intel ? <Pill tone={intel.pill.tone}>{intel.pill.label}</Pill> : "Not enough data"}</b><small>{lender ? "Cash flow is not comparable for lenders" : "Operating cash flow against profit"}</small></div>
-        <div className={"ec-tile " + verdictTone(ok?.status)} role="listitem"><span className="k">Cash conversion health</span><b><Mk t={verdictTone(ok?.status)} />{ok?.status ?? (m?.state === "lender" ? "Not comparable" : "Not enough data")}</b><small>{L?.ocfMargin != null ? `Operating cash flow ${fmtPct(L.ocfMargin)} of revenue (${L.period})` : "Operating cash flow against revenue"}</small></div>
+        <div className={"ec-tile " + verdictTone(ok?.status)} role="listitem"><span className="k">Cash conversion health</span><b>{ok?.status ? <Pill tone={PILL_TONE[verdictTone(ok.status)]}>{ok.status}</Pill> : (m?.state === "lender" ? "Not comparable" : "Not enough data")}</b><small>{L?.ocfMargin != null ? `Operating cash flow ${fmtPct(L.ocfMargin)} of revenue (${L.period})` : "Operating cash flow against revenue"}</small></div>
       </div>
 
       {/* green, orange and red only (task #129): the read takes the colour of the earnings verdict; a red flag is red; watch and investigate are orange */}
