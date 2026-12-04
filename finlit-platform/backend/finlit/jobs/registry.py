@@ -419,7 +419,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="earnings-call summaries: finds the latest transcripts of the largest companies, reads their text and answers ten fixed questions with the language model, quote by quote (bounded per run, free tier)"),
         Job("discovery", ("refresh-discovery", "--max-minutes", "40", "--limit", "300"), cls="bulk", priority=48, max_runtime_min=50, weight_mb=250, stall_min=25,
             windows=(W("NIGHT", 20), W("MORNING", 14)), sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5, probe="discovery", min_gap_min=5,
-            what="Discovery (task #221): reads each company's newest investor presentation from Documents (first 80 pages) and puts the company in the founder's 21 "
+            what="Discovery (task #221): reads each company's newest investor presentation from Documents (first 80 pages) and puts the company in the founder's 35 "
                  "themes by their keywords, with the sentences that hold figures; only companies with a new presentation (or a failed read a day old); resumable: a run "
                  "that stops with presentations left is run again a few minutes later (probe); a file the exchange does not give is recorded with the reason (docs/DISCOVERY.md)"),
         Job("concalls", ("refresh-concalls", "--max-minutes", "20", "--limit", "160"), priority=49, max_runtime_min=30, weight_mb=150, stall_min=20,
