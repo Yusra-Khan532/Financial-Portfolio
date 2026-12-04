@@ -59,7 +59,7 @@
 
 /* ---------- B3 · One status edge: 3px on the left, its colour from the status ----------
    Cause: status edges came in four sizes (3px, 4px, 6px left and 6px top), which read as four kinds of message. */
-.co-report :is(.ins, .fo-strip, .fcst, .dp-qs, .mo-bd, .mtr-say, .dp-insc, .scm216 .scm-lead) { border-left-width: var(--ui-ds-edge); }
+.co-report :is(.ins, .fcst, .dp-qs, .mo-bd, .mtr-say, .dp-insc, .scm216 .scm-lead) { border-left-width: var(--ui-ds-edge); }
 :root:root .co-report .ec-checks > li > details:has(.ei-pill.alert) { border-left-width: var(--ui-ds-edge); }
 .co-report .ec-tile { border-top: 1px solid var(--border); }
 .co-report .ec-tile.s { border-top: 1px solid var(--border); border-left: var(--ui-ds-edge) solid var(--ck-solid-ok); }
