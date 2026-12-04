@@ -39,28 +39,25 @@ IST = timezone(timedelta(hours=5, minutes=30))
 # The report's sections in the website's order (lib/sectionNav.ts NAV): id, number, heading (HEADING). tests/test_report_pdf.py reads the TypeScript
 # file and holds this list to it. `drawn` False: the section is not in the PDF (see NOT_DRAWN for why).
 REPORT_SECTIONS: Tuple[Tuple[str, str, str, bool], ...] = (
-    # task #502 R3 (developer file 44): the website's new order; Scores (prism, 02) is numbered on the website but not drawn here (NOT_DRAWN)
-    ("summary", "01", "At a glance", False),
+    ("business", "01", "Company description", True),
+    ("notes", "02", "Strengths and weaknesses", True),
     ("price", "03", "Price, technicals and returns", True),
-    ("notes", "04", "Strengths and weaknesses", True),
-    ("quarter", "05", "Latest quarterly results", True),
-    ("peers", "06", "Comparison with peers", True),
-    ("financials", "07", "Profit & loss, balance sheet and cash flow", True),
-    ("trends", "08", "Sales, profit and cash over the years", False),
-    ("segments", "09", "Revenue by business segment", True),
-    ("ratios", "10", "Financial ratios and history", True),
-    ("dupont", "11", "DuPont analysis", False),
-    ("earnings", "12", "Earnings quality and cash conversion", False),
-    ("dividends", "13", "Dividends and history", True),
-    ("ownership", "14", "Shareholding pattern", True),
-    ("business", "15", "Company description", True),
-    ("sector", "16", "Industry analysis", False),
-    ("macro", "17", "Macro impact on the sector", False),
-    ("news", "18", "Exchange filings and news", False),
-    ("community", "19", "Community discussions", False),
+    ("quarter", "04", "Latest quarterly results", True),
+    ("financials", "05", "Profit & loss, balance sheet and cash flow", True),
+    ("trends", "06", "Sales, profit and cash over the years", False),
+    ("segments", "07", "Revenue by business segment", True),
+    ("ratios", "08", "Financial ratios and history", True),
+    ("dupont", "09", "DuPont analysis", False),
+    ("earnings", "10", "Earnings quality and cash conversion", False),
+    ("dividends", "11", "Dividends and history", True),
+    ("ownership", "12", "Shareholding pattern", True),
+    ("peers", "13", "Comparison with peers", True),
+    ("sector", "14", "Industry analysis", False),
+    ("macro", "15", "Macro impact on the sector", False),
+    ("news", "16", "Exchange filings and news", False),
+    ("community", "17", "Community discussions", False),
 )
 NOT_DRAWN = {
-    "summary": "a five-line summary of the sections below (each line is drawn in its own section here)",
     "prism": "Scores (FinLit Prism) and the technical rows: FinLit's own score, from its own job, not from the data source",
     "trends": "charts only",
     "dupont": "its own endpoint (worked out from the stored statements)",
@@ -762,7 +759,7 @@ class _Report:
     def not_drawn(self) -> None:
         self.story.append(CondPageBreak(60 * mm))
         self.story.append(_p("Not in this report", self.st["h2"]))
-        lines = [f"02 Scores · {NOT_DRAWN['prism']}"] + [f"{n} {h} · {NOT_DRAWN.get(i, '')}" for i, n, h, d in REPORT_SECTIONS if not d] + list(NOT_DRAWN_EXTRA)
+        lines = [f"Scores · {NOT_DRAWN['prism']}"] + [f"{n} {h} · {NOT_DRAWN.get(i, '')}" for i, n, h, d in REPORT_SECTIONS if not d] + list(NOT_DRAWN_EXTRA)
         self.story.append(_pm("<br/>".join("• " + escape(_txt(x)) for x in lines), self.st["small"]))
 
     def requests(self) -> None:
@@ -781,16 +778,16 @@ class _Report:
 
     def build(self) -> List[Any]:
         self.header()
-        self.price()            # task #502 R3: the website's order
+        self.business()
         self.notes()
+        self.price()
         self.quarter()
-        self.peers()
         self.financials()
         self.segments()
         self.ratios()
         self.dividends()
         self.ownership()
-        self.business()
+        self.peers()
         self.not_drawn()
         self.requests()
         return self.story
