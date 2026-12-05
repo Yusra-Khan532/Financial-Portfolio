@@ -16,6 +16,7 @@ import {
 } from "../lib/flowsMath";
 import { BarChart, CAL_LEGEND, CalendarHeat, LineChart } from "../components/FlowsCharts";
 import "../styles/flows.css";
+import { ExtMark } from "../lib/icons";
 
 const tone = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "gain" : "loss");
 const arrow = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "▲ " : "▼ ");
@@ -421,7 +422,7 @@ export function FiiDiiPage() {
           {mood && <span className={"fl-chip " + (out ? "out" : inn ? "in" : "")}>{out ? "▼" : inn ? "▲" : "●"} {mood}</span>}
           {f?.latest && <span className="fl-chip">Last updated {ageLabel(f.latest.d, f.today)} · {dateIN(f.latest.d)}</span>}
           {f && st === "none" && <span className="fl-chip">FII only: DII not available</span>}
-          <button type="button" className="fl-chip" onClick={share} aria-label="Share or copy the link to this page, with the current range and chart type">Share ↗</button>
+          <button type="button" className="fl-chip" onClick={share} aria-label="Share or copy the link to this page, with the current range and chart type">Share<ExtMark /></button>
         </div>
       </PageHeader>
       <div className="wrap fl-wrap">

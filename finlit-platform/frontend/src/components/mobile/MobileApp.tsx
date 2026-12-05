@@ -12,6 +12,7 @@ import { HUBS, MOST_USED, chipFor, desktopSiteOn, freeAccountLine, setDesktopSit
 import { OPEN_AI } from "../assistantEvents";
 import { HelpActions } from "../PageFeedback";
 import { SystemControl } from "../SystemControl";
+import { AdminViewSwitch } from "../AdminViewSwitch";
 import { DEMO } from "../../lib/demo";
 import { memberPlanName } from "../../lib/planNames";
 
@@ -112,6 +113,8 @@ export function MobileMenu() {
           <Switch on={theme === "dark"} label="Dark theme" icon="spark" onClick={toggleTheme} />
           <Switch on={fab} label="Tools button" sub="Bottom right on every page" icon="grid" onClick={flipFab} />
           {isAdmin && <div className="ma-row"><span className="ma-ico"><Icon name="lock" /></span><span className="ma-rt"><b>System controls</b></span><SystemControl /></div>}
+          {/* task #542 (item 41): under 760 px the "View: Everything (admin)" switch is here, in the account part of the Menu, not in a strip under the header */}
+          {isAdmin && <div className="ma-row ma-avw"><span className="ma-ico"><Icon name="users" /></span><span className="ma-rt"><b>Admin view</b><small>Admin only</small></span><AdminViewSwitch className="avw-acct" /></div>}
         </div>
         {!user && <Link to="/login?mode=signup" className="ma-cta" onClick={() => setOpen(false)}>Create a free account</Link>}
 

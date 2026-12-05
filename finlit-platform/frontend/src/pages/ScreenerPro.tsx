@@ -14,7 +14,7 @@ import { ratioSentence } from "../components/screener/CustomRatio";
 import { RatioDrawer, type Draft } from "../components/screener/RatioDrawer";
 import { EXAMPLES as RATIO_EXAMPLES, valueText } from "../lib/customRatio";
 import { apiSend } from "../lib/api";
-import { decodeRatios, encodeRatios, loadRatios, saveRatios, loadSavedRatios, storeSavedRatios, ratioLabel, type CustomRatio, activeCount, linkLevels, takenOffLine, cellTone, chipColumn, colourColumns, colourNote, dataLine, decodeState, emptyReason, encodeState, firstPeriod, fmtMetric, loadCols, norm, stack, standardColumns, storeCols, tableColumns, toBody, useCatalog, useReady, useScreen, type Catalog, type MetricInfo, type PState, type Range, type ReadyScreen } from "../lib/proscreen";
+import { decodeRatios, encodeRatios, loadRatios, saveRatios, loadSavedRatios, storeSavedRatios, ratioLabel, type CustomRatio, activeCount, linkLevels, takenOffLine, cellTone, chipColumn, colourColumns, colourNote, decodeState, emptyReason, encodeState, firstPeriod, fmtMetric, loadCols, norm, stack, standardColumns, storeCols, tableColumns, toBody, useCatalog, useReady, useScreen, type Catalog, type MetricInfo, type PState, type Range, type ReadyScreen, useScreenerDateLine } from "../lib/proscreen";
 import { screens, useSavedScreens, type SavedScreen } from "../lib/screens";
 import { CAP_BUCKETS } from "../lib/capBuckets";
 import { SizeNote } from "../components/SizeNote";
@@ -378,7 +378,7 @@ export function ScreenerPro() {
   const nFilters = numGroups.reduce((a, g) => a + g.n, 0);
   // task #415: the filters the dropdown list holds with their own range (shown, not locked); their range card is drawn only there
   const inTopics = new Set(numGroups.flatMap((g) => g.metrics.filter((m) => !m.hidden && !m.locked).map((m) => m.key)));
-  const asOfLine = dataLine(data?.pricesAt, data?.scoresAt);
+  const asOfLine = useScreenerDateLine();   // task #542 (item 18): the screener family's one date line
   // task #542 (M9b): while the list loads the heading and lines say so in words, never "…" in place of a count
   const sub = !data ? "Loading every listed company and its figures…" : nActive === 0 ? `every listed company, ${sort.key === "market_cap" && sort.dir === "desc" ? "biggest first" : "sorted by " + (SHORT[sort.key] ?? byKey.get(sort.key)?.label ?? "name")} · of ${listed} listed`
     : `match all ${nActive} ${nActive === 1 ? "rule" : "rules"} · of ${listed} listed${onScreens.length ? ` · ${onScreens.length} ready-made ${onScreens.length === 1 ? "screen" : "screens"} on` : ""}${from ? ` · started from ${from}` : ""}`;

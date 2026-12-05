@@ -163,7 +163,7 @@ describe("Watchlists (task #408): the page as the pack draws it", () => {
     expect(heads().sort()).toEqual(["Company", "Industry", "Reading", "Where it stands", "Rank", "Stock vs index12 months", "Actions"].sort());
     const sb = $('tr.wl-r[data-s="SBIN"]').textContent!;
     for (const t of ["Banks", "Financial Services", "Rising together", "At its 1-year high", "Ahead and gaining", "Since 13 Nov", "1 of 37", "Up 2 this week", "+1.9 pts", "3 months −3.5"]) expect(sb).toContain(t);
-    expect($("#wl-sfoot").textContent).toBe("Industry readings for the week to 20 Nov 2026, from NSE daily data with equal-weighted industry groups.Open Sector Pulse ↗Open Sector Rotation ↗");
+    expect($("#wl-sfoot").textContent).toBe("Industry readings for the week to 20 Nov 2026, from NSE daily data with equal-weighted industry groups.Open Sector Pulse Open Sector Rotation ");
   });
   it("sorts every arrowed column on a tap and reverses it on the second", async () => {
     await open();
@@ -198,10 +198,10 @@ describe("Watchlists (task #408): the page as the pack draws it", () => {
     expect($('[data-x="SBIN"]').getAttribute("aria-expanded")).toBe("true");
     expect($$("#wlx-SBIN .wl-xc h3").map((h) => h.textContent)).toEqual(["Price · last 3 months", "Yours", "Latest filings", "Prism and peers", "Industry and theme", "Advanced screener · 4 screens"]);
     const x = $("#wlx-SBIN").textContent!;
-    for (const t of ["Since added+0.35%", "1 month+18.7%", "Why you are watching", "Tell me when the price is within 5% of my target", "Keep on My watchlist", "Open the report ↗", "Remove",
-      "23 NovInvestor meet notice ↗", "Last results: 3 Nov (Sep quarter)", "In line 4 of 9 PSU bank", "In line since 25 Sep", "Vs Nifty PSU Bank+1.9 pts over 12 months", "Bank Of Maharashtra, +51.5 pts vs Nifty PSU Bank",
+    for (const t of ["Since added+0.35%", "1 month+18.7%", "Why you are watching", "Tell me when the price is within 5% of my target", "Keep on My watchlist", "Open the report ", "Remove",
+      "23 NovInvestor meet notice ", "Last results: 3 Nov (Sep quarter)", "In line 4 of 9 PSU bank", "In line since 25 Sep", "Vs Nifty PSU Bank+1.9 pts over 12 months", "Bank Of Maharashtra, +51.5 pts vs Nifty PSU Bank",
       "Banks · Financial Services", "86% of its 36 stocks rising", "1 of 37 · up 2 this week", "+12.6 pts over 6 months", "+6.6 pts last month", "Not placed yet",
-      "Fresh close above a base ↗Chart patterns · on it since 20 Nov · 6 of 15", "Setups with the sector behind them ↗Sectors · joined 20 Nov · 8 of 125", "Screens as of 23 Nov. A screen narrows a list; it is not a recommendation."]) expect(x).toContain(t);
+      "Fresh close above a base Chart patterns · on it since 20 Nov · 6 of 15", "Setups with the sector behind them Sectors · joined 20 Nov · 8 of 125", "Screens as of 23 Nov. A screen narrows a list; it is not a recommendation."]) expect(x).toContain(t);
     expect(($("#wlx-SBIN input[data-al]") as HTMLInputElement).checked).toBe(true);
     typeTarget("SBIN", "1180");
     expect($('[data-dist="SBIN"]').textContent).toBe("3.8% below target");
@@ -336,5 +336,84 @@ describe("Watchlists (task #408): the page as the pack draws it", () => {
     await open();
     await screen.findByText("Now In line, after Laggard, in the 20 Nov weekly check.", {}, { timeout: 3000 });
     expect($$("#wl-look li").map((l) => l.querySelector(".wl-k")!.textContent)).toContain("Peer label changed");
+  });
+});
+
+// Task #542, item 71 (M71, lines 93-100, 151, 152; 5 Dec 2026): "Remove on the row, not only inside Details", with Undo instead of a confirm. Before: only
+// Details' Remove link, two clicks away, and "SBIN removed from My watchlist." with no way back.
+import { NavToast } from "../components/nav/parts";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+describe("task #542 item 71: Remove on the row, with Undo", () => {
+  const openWithToast = async () => {
+    render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={["/watchlist"]}><WatchlistPage /><NavToast /></MemoryRouter></QueryClientProvider>);
+    await screen.findByText("₹1,136.65");
+    await act(async () => { await new Promise((x) => setTimeout(x, 30)); });
+  };
+  const flush = () => act(async () => { await new Promise((x) => requestAnimationFrame(() => x(null))); });
+  it("an icon button between the bell and Details: named for the stock and the list, 'Remove from this list'; Details keeps its Remove link", async () => {
+    await open();
+    const cell = $('tr.wl-r[data-s="SBIN"] td.wl-ac');
+    expect([...cell.children].map((e) => e.className)).toEqual(["wp-ib", "fp-wl-rm", "wl-xb"]);
+    const b = within(cell).getByRole("button", { name: "Remove SBIN from My watchlist" });
+    expect(b.getAttribute("title")).toBe("Remove from this list");
+    expect(b.querySelector("svg.ico path")).not.toBeNull();                                   // the site's trash icon
+    click($('[data-x="SBIN"]'));
+    expect(within($("#wlx-SBIN")).getByRole("button", { name: "Remove" })).toBeTruthy();
+  });
+  it("no confirm: the row goes, the toast says 'SBIN removed from My watchlist · Undo' for about 8 seconds, focus moves to the next row's Remove", async () => {
+    const ask = vi.spyOn(window, "confirm");
+    await openWithToast();
+    watch.setMeta("SBIN", { note: "Results on 5 Dec", target: 1200, nearAlert: false });
+    const before = structuredClone(watch.get().meta.SBIN);
+    click(screen.getByRole("button", { name: "Remove SBIN from My watchlist" }));
+    expect(ask).not.toHaveBeenCalled();
+    expect(watch.get().lists[0].symbols).toEqual(["RELIANCE"]);
+    expect(syms()).toEqual(["RELIANCE"]);
+    expect($(".nv-toast").textContent).toBe("SBIN removed from My watchlist · Undo");
+    await flush();
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Remove RELIANCE from My watchlist" }));
+    click(within($(".nv-toast")).getByRole("button", { name: "Undo" }));
+    expect(watch.get().lists[0].symbols).toEqual(["SBIN", "RELIANCE"]);                         // back in its place
+    expect(watch.get().meta.SBIN).toEqual(before);                                              // added date and price, note, target, alert exactly
+    expect(watch.get().meta.SBIN).toMatchObject({ added: Date.parse("2026-11-23T06:00:00Z"), addedPrice: 1132.65, note: "Results on 5 Dec", target: 1200, nearAlert: false });
+    await act(async () => { await new Promise((x) => setTimeout(x, 30)); });
+    expect(syms()).toEqual(["SBIN", "RELIANCE"]);
+    ask.mockRestore();
+  });
+  it("the toast stays about 8 seconds", async () => {
+    await openWithToast();
+    const t = vi.spyOn(window, "setTimeout");
+    click(screen.getByRole("button", { name: "Remove RELIANCE from My watchlist" }));
+    expect(t.mock.calls.some((c) => c[1] === 8000)).toBe(true);                                // showToast's timer (the menu's toast keeps 5 seconds)
+    t.mockRestore();
+  });
+  it("the last stock out: focus goes to 'Add a stock to this list'", async () => {
+    watch.replace({ lists: [{ id: "main", name: "My watchlist", symbols: ["SBIN"] }], meta: { SBIN: { added: 1, addedPrice: 1000 } } });
+    await openWithToast();
+    click(screen.getByRole("button", { name: "Remove SBIN from My watchlist" }));
+    await flush();
+    expect(document.activeElement).toBe(screen.getByPlaceholderText("Add a stock to this list"));
+  });
+  it("ticked rows: the bar offers 'Remove 2', with the same Undo", async () => {
+    await openWithToast();
+    expect(screen.queryByRole("button", { name: /^Remove \d+$/ })).toBeNull();
+    click($('[data-cmp="SBIN"]')); click($('[data-cmp="RELIANCE"]'));
+    click(screen.getByRole("button", { name: "Remove 2" }));
+    expect(watch.get().lists[0].symbols).toEqual([]);
+    expect($(".nv-toast").textContent).toBe("2 stocks removed from My watchlist · Undo");
+    click(within($(".nv-toast")).getByRole("button", { name: "Undo" }));
+    expect(watch.get().lists[0].symbols).toEqual(["SBIN", "RELIANCE"]);
+    expect(watch.get().meta.RELIANCE).toEqual({ added: Date.parse("2026-11-25T06:00:00Z"), addedPrice: 1373.9 });
+  });
+  it("Details' Remove link calls the same remove, with Undo; the phone card shows the same button (same cell); its style follows the bell", async () => {
+    await openWithToast();
+    click($('[data-x="RELIANCE"]'));
+    click(within($("#wlx-RELIANCE")).getByRole("button", { name: "Remove" }));
+    expect($(".nv-toast").textContent).toBe("RELIANCE removed from My watchlist · Undo");
+    const css = readFileSync(resolve(process.cwd(), "src/styles/watchlist-408.css"), "utf8");
+    expect(css).toMatch(/\.wl-t \.fp-wl-rm\{display:inline-grid;place-items:center;width:32px;height:32px;[^}]*color:var\(--sp-mute\)/);
+    expect(css).toMatch(/\.wl-t \.fp-wl-rm:hover,\.wl-t \.fp-wl-rm:focus-visible\{color:var\(--sp-bad\);/);
+    expect(css).toMatch(/@media \(pointer:coarse\)\{\.wl-t \.fp-wl-rm\{width:44px;height:44px\}\}/);
   });
 });

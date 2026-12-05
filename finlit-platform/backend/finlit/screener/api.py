@@ -292,6 +292,27 @@ def ready_counts(t) -> Dict[str, int]:
     return _ready_counts["counts"]  # type: ignore[return-value]
 
 
+# Task #542, item 18 (M18): the three screener pages (Stock screener, Advanced stock screener, Query builder) carry ONE date line, read from the data:
+# "Prism scores 5 Dec 2026 · prices of the 4 Dec close". The Prism date is the newest FinLit Prism rating's day in IST; the prices are the newest traded time
+# of the nightly listing quotes (a time later than the run, which a provider can send, is not counted). Public facts only (two dates), kept 5 minutes.
+DATES_SQL = """SELECT (SELECT (max(generated_at) AT TIME ZONE 'Asia/Kolkata')::date FROM prism_reports) AS prism,
+                      (SELECT max(traded_at) FROM listing_quotes WHERE traded_at <= now() + interval '1 hour') AS traded"""
+DATES_TTL = 300.0
+_dates: Dict[str, object] = {"at": 0.0, "body": None}
+
+
+@router.get("/dates")
+async def dates(request: Request):
+    """{prismAsOf: "2026-12-05", pricesAt: "2026-12-04T10:00:00+00:00"} for the screener pages' date line; either is null when nothing is stored yet."""
+    if _dates["body"] is None or time.time() - float(_dates["at"]) > DATES_TTL:   # type: ignore[arg-type]
+        async with request.app.state.store.pool.acquire() as conn:
+            r = await conn.fetchrow(DATES_SQL)
+        _dates.update(at=time.time(), body={"prismAsOf": r["prism"].isoformat() if r and r["prism"] else None,
+                                            "pricesAt": r["traded"].isoformat() if r and r["traded"] else None})
+    return Response(content=__import__("json").dumps(_dates["body"], separators=(",", ":")), media_type="application/json",
+                    headers={"Cache-Control": "public, max-age=300"})
+
+
 @router.get("/ready")
 async def ready(request: Request):
     """The ready-made screens of the Stock screener with today's count: a metric screen's rules come along (they load into Your rules);

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { MINUS, nf } from "../lib/format";
 import { hasSubscription, listingMove, minInvest, SUBSCRIPTION_ROWS, timeline, type Ipo } from "../lib/ipo";
+import { ExtMark } from "../lib/icons";
 
 export const fullDate = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 export const asOf = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }) + " IST" : null);
@@ -67,7 +68,7 @@ export function IpoDrawer({ ipo: r, chip, onClose }: { ipo: Ipo; chip: { label: 
         {!!d.leadManagers?.length && <section className="ipo-dr-s"><h3>Lead managers</h3><ul className="ipo-ul">{d.leadManagers.map((m) => <li key={m}>{m}</li>)}</ul></section>}
         {!!d.objectives?.length && <section className="ipo-dr-s"><h3>Objects of the issue</h3><ul className="ipo-ul">{d.objectives.map((m) => <li key={m}>{m}</li>)}</ul></section>}
         {d.about && <section className="ipo-dr-s"><h3>About</h3><p className="ipo-sum">{d.about}</p></section>}
-        {docs.length > 0 && <section className="ipo-dr-s"><h3>Documents</h3><ul className="ipo-ul">{docs.map(([l, u]) => <li key={l}><a href={u} target="_blank" rel="noopener noreferrer">{l} ↗</a></li>)}</ul></section>}
+        {docs.length > 0 && <section className="ipo-dr-s"><h3>Documents</h3><ul className="ipo-ul">{docs.map(([l, u]) => <li key={l}><a href={u} target="_blank" rel="noopener noreferrer">{l}<ExtMark /></a></li>)}</ul></section>}
 
         {r.note && <p className="ipo-sum muted">{r.note}</p>}
         <footer className="ipo-dr-f">{at && <span>Data as of {at}</span>}{r.source && <span>Source: {r.source}</span>}</footer>

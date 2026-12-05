@@ -1,7 +1,7 @@
 // The Silver/Gold screener: types, URL state, ready-made screens and number formatting. Filtering itself happens on the server.
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { apiGet, apiSend, type ApiError } from "./api";
-import { MINUS, cr, nf } from "./format";
+import { MINUS, cr, dateIN, nf } from "./format";
 import type { Plan } from "./ui";
 import { migrateSmall } from "./sizeMigration";
 
@@ -254,17 +254,36 @@ export function colourNote(cols: { label: string; better: "higher" | "lower" | "
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const istParts = (iso: string) => { const d = new Date(new Date(iso).getTime() + 330 * 60_000); return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), mins: d.getUTCHours() * 60 + d.getUTCMinutes(), h: d.getUTCHours(), mi: d.getUTCMinutes() }; };
-/** The header's data line (task #64, S-9): when the newest price and the newest score were written, in India time. A price written after the
- *  15:30 close, or on an earlier day, is that day's close; one written during the session shows its time. Null when neither is known. */
-export function dataLine(pricesAt?: string | null, scoresAt?: string | null, now: Date = new Date()): string | null {
-  const day = (p: ReturnType<typeof istParts>) => `${p.d} ${MON[p.m]}`;
-  const p = pricesAt && !Number.isNaN(Date.parse(pricesAt)) ? istParts(pricesAt) : null, s = scoresAt && !Number.isNaN(Date.parse(scoresAt)) ? istParts(scoresAt) : null;
-  if (!p && !s) return null;
-  const today = istParts(now.toISOString());
-  const closed = p && (p.mins >= 15 * 60 + 30 || p.y !== today.y || p.m !== today.m || p.d !== today.d);
-  const price = p ? (closed ? `${day(p)} close` : `${day(p)}, ${String(p.h).padStart(2, "0")}:${String(p.mi).padStart(2, "0")} IST`) : null;
-  if (p && s && closed && s.y === p.y && s.m === p.m && s.d === p.d) return `Prices and scores: ${price}`;
-  return [price && `Prices: ${price}`, s && `scores: ${day(s)}`].filter(Boolean).join(" · ").replace(/^scores/, "Scores");
+/** Task #542, item 18 (M18): the ONE date line of the screener family (Stock screener, Advanced stock screener, Query builder), from the data:
+ *  "Prism scores 5 Dec 2026 · prices of the 4 Dec close". `prismAsOf` is the newest FinLit Prism rating's day; `pricesAt` the newest traded time of the
+ *  listing quotes, in India time: one traded at or after the 15:30 close, or on an earlier day, is that day's close; one during today's session shows its
+ *  time ("prices of 5 Dec, 11:15 am IST"). Null when neither is known. Replaces the Stock screener's own "Prices: … · scores: …" line (task #64, S-9). */
+export function screenerDateLine(prismAsOf?: string | null, pricesAt?: string | null, now: Date = new Date()): string | null {
+  const parts: string[] = [];
+  if (prismAsOf && /^\d{4}-\d{2}-\d{2}/.test(prismAsOf)) parts.push(`Prism scores ${dateIN(prismAsOf.slice(0, 10))}`);
+  const p = pricesAt && !Number.isNaN(Date.parse(pricesAt)) ? istParts(pricesAt) : null;
+  if (p) {
+    const today = istParts(now.toISOString());
+    const closed = p.mins >= 15 * 60 + 30 || p.y !== today.y || p.m !== today.m || p.d !== today.d;
+    parts.push(closed ? `prices of the ${p.d} ${MON[p.m]} close` : `prices of ${p.d} ${MON[p.m]}, ${p.h % 12 || 12}:${String(p.mi).padStart(2, "0")} ${p.h < 12 ? "am" : "pm"} IST`);
+  }
+  const line = parts.join(" · ");
+  return line ? line.charAt(0).toUpperCase() + line.slice(1) : null;
+}
+
+/** The close day ("4 Dec") of a traded time, in India time; null when unknown. Lets a page say a later close only when it differs from the prices'. */
+export const closeDayOf = (pricesAt?: string | null): string | null => {
+  const p = pricesAt && !Number.isNaN(Date.parse(pricesAt)) ? istParts(pricesAt) : null;
+  return p ? `${p.d} ${MON[p.m]}` : null;
+};
+
+export type ScreenerDates = { prismAsOf: string | null; pricesAt: string | null };
+/** The two dates behind the line (GET /api/screener/dates: public, kept 5 minutes on the server). */
+export const useScreenerDates = () => useQuery<ScreenerDates, ApiError>({ queryKey: ["screener-dates"], queryFn: () => apiGet<ScreenerDates>("/api/screener/dates"), staleTime: 300_000, retry: 1 });
+/** The family's date line, the same on all three pages. */
+export function useScreenerDateLine(): string | null {
+  const { data } = useScreenerDates();
+  return screenerDateLine(data?.prismAsOf, data?.pricesAt);
 }
 
 /** Task #259 (pack 03 §3, SHARED §1): the three linked lists. A macro sector narrows Sector and Industry; a sector narrows Industry. Returns the picks

@@ -225,6 +225,6 @@ describe("G2 and L2 styles (sectors-premium.css)", () => {
     expect(css).toMatch(/@media \(max-width: 760px\) \{\s*html \.wrap\.sx\.sp\.sx-new \.sp-find \{ flex: 1 1 calc\(100% - 56px\) !important;/);
     expect(block).toMatch(/@media \(max-width: 760px\) \{ html \.wrap\.sx\.sp\.sx-new \.sp-find-box \.sp-find-list \{ left: 0; right: 0; width: auto !important;/);
     expect(css).toMatch(/\.sp-find-list a :is\(b, small\) \{ white-space: normal !important;/);
-    expect(css).toMatch(/a\.spx-find-stk b::after \{ content: "↗";/);
+    expect(css).toMatch(/a\.spx-find-stk b::after \{ content: ""; display: inline-block;[^}]*mask: url\("data:image\/svg\+xml,[^"]*M14 4h6v6M20 4l-9 9/);   // task #542 item 29: the site's external icon, not a typed ↗
   });
 });

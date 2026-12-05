@@ -3,7 +3,7 @@
 // their own companies, list switcher and page key. Data and rules: lib/whatChanged.ts. Styles: styles/what-changed.css (wc-). Describes, never advises.
 import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { Icon } from "../../lib/icons";
+import { Icon, ExtMark } from "../../lib/icons";
 import {
   DISCOVER_CHANGES, KINDS, KIND, chipFor, dayMonth, discoverLink, footnote, headline, newCount, orderWinNotice, rowsOf, tileCounts, useChanges, useLastVisit, type ChangeRow,
 } from "../../lib/whatChanged";
@@ -40,7 +40,7 @@ export function OrderWinNotice({ row, page }: { row: ChangeRow | null; page: str
     <div className="wc-ow" role="status">
       <span className="wc-owd" aria-hidden="true" />
       <p><b>New order win · {row.n}</b>{row.t ? <> · {row.t}</> : null} <span>({dayMonth(row.d)})</span></p>
-      <Link to={discoverLink(row.k, row.n)}>Details in Discover ↗</Link>
+      <Link to={discoverLink(row.k, row.n)}>Details in Discover<ExtMark /></Link>
       <button type="button" onClick={close} aria-label="Close this notice">×</button>
     </div>
   );
@@ -82,7 +82,7 @@ export function WhatChanged({ symbols, listName, listRef, page, lists, activeLis
           : <b className="wc-ln">{countLabel ?? listName} · {symbols.length} compan{symbols.length === 1 ? "y" : "ies"}</b>}
         <span className="wc-st">{newN > 0 ? <><i className="wc-nd" aria-hidden="true" /><b>{newN} new</b> since your last visit on {visit}</> : lastVisit ? `Nothing new since your last visit on ${visit}` : "What is new shows from your next visit"}</span>
         <span className="wc-grow" />
-        <Link className="wc-dl" to={DISCOVER_CHANGES} {...(newTab ? NEW_TAB : {})}>What changed in Discover ↗</Link>
+        <Link className="wc-dl" to={DISCOVER_CHANGES} {...(newTab ? NEW_TAB : {})}>What changed in Discover<ExtMark /></Link>
         {!watch && <button type="button" className="wc-am-btn" aria-expanded={alertOpen} onClick={() => setAlertOpen((v) => !v)}><Icon name="bell" />Alert me</button>}
       </div>
       {watch && <p className="wl-wce" id="wl-wce" hidden={!empty}>Add companies to this list to see what they filed.</p>}
@@ -107,8 +107,8 @@ export function WhatChanged({ symbols, listName, listRef, page, lists, activeLis
                 <span className="wc-k"><i className={"wc-dot " + KIND[r.k].tone} aria-hidden="true" />{KIND[r.k].row}{r.count > 1 && <small>{plain ? ` · ${r.count} filings` : ` × ${r.count}`}</small>}</span>
                 <span className="wc-t"><span className="wc-tt">{r.t ?? `${r.count} ${r.count === 1 ? KIND[r.k].one : KIND[r.k].many} in ${q.data?.days ?? 90} days · the subjects are in Discover`}{r.fresh > 0 && <em className="wc-new">New</em>}</span>{r.t && <SentimentChip s={r.snt} />}</span>
                 <span className="wc-ln2">
-                  {r.t && r.l && <a href={r.l} target="_blank" rel="noopener noreferrer">Filing ↗</a>}
-                  <Link to={discoverLink(r.k, r.n)} {...(newTab ? NEW_TAB : {})}>Details in Discover ↗</Link>
+                  {r.t && r.l && <a href={r.l} target="_blank" rel="noopener noreferrer">Filing<ExtMark /></a>}
+                  <Link to={discoverLink(r.k, r.n)} {...(newTab ? NEW_TAB : {})}>Details in Discover<ExtMark /></Link>
                 </span>
               </li>))}
           </ul>}

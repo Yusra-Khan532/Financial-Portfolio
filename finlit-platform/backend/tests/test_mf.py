@@ -300,7 +300,9 @@ async def store():
     except Exception as exc:  # pragma: no cover
         pytest.skip(f"postgres/redis not available: {exc}")
     async with s.pool.acquire() as conn:
-        await conn.execute("TRUNCATE mf_history, mf_backfill, mf_meta, mf_schemes CASCADE")
+        # mf_facts and disclosure_portfolios too: the option names and the not-available note read them, and a file that runs earlier in the same
+        # CI shard (tests/test_disclosure.py) leaves rows there for these scheme codes (task #542: new test files moved test_mf.py into that shard)
+        await conn.execute("TRUNCATE mf_history, mf_backfill, mf_meta, mf_schemes, mf_facts, disclosure_portfolios CASCADE")
     async for k in s.redis.scan_iter("mf:*"):
         await s.redis.delete(k)
     yield s

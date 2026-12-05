@@ -18,6 +18,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
 from . import newsjournal, sector_api, seo
+from .mf import ETF_OF_SCHEME
 from .auth.entitlements import redact_section
 from .auth.service import ANON
 
@@ -129,7 +130,8 @@ def mount_frontend(app: FastAPI, dist: Path) -> bool:
                     hit, row = seo.recall(f"mf:{code}")
                     if not hit:
                         async with request.app.state.store.pool.acquire() as conn:
-                            rec = await conn.fetchrow("SELECT name, amc, category, plan, option_class, nav, nav_date, active, r1y, r3y, r5y FROM mf_schemes WHERE code = $1", code)
+                            rec = await conn.fetchrow("SELECT name, amc, category, plan, option_class, nav, nav_date, active, r1y, r3y, r5y, "
+                                                      f"({ETF_OF_SCHEME}) AS etf FROM mf_schemes s WHERE code = $1", code)  # nosec B608 - a fixed sub-query; the code is a bound parameter
                         row = dict(rec) if rec else None
                         seo.remember(f"mf:{code}", row, 3600.0)  # type: ignore[arg-type]
                     return seo.render_fund(base, code, row) if row else seo.not_found(base)  # type: ignore[arg-type]
@@ -166,7 +168,7 @@ def mount_frontend(app: FastAPI, dist: Path) -> bool:
             groups = await directory(request)
             try:
                 async with request.app.state.store.pool.acquire() as conn:
-                    fund_codes = tuple(r["code"] for r in await conn.fetch("SELECT code FROM mf_schemes WHERE active AND plan = 'Direct' AND option_class = 'Growth' ORDER BY code"))
+                    fund_codes = tuple(r["code"] for r in await conn.fetch(f"SELECT code FROM mf_schemes s WHERE active AND plan = 'Direct' AND option_class = 'Growth' AND ({ETF_OF_SCHEME}) IS NULL ORDER BY code"))  # nosec B608 - a fixed sub-query; ETFs are listed under /etfs
             except Exception:   # nosec B110 - no fund table yet: the sitemap just leaves funds out
                 fund_codes = ()
             try:
@@ -197,6 +199,9 @@ def mount_frontend(app: FastAPI, dist: Path) -> bool:
             return Response("not found", status_code=404, media_type="text/plain", headers={"Cache-Control": "no-store"})
         else:
             r = await rendered(request, path)
+            if r is not None and r.location:   # task #542 (item 14): an ETF's fund address opens its one page, /etfs/<symbol>, the query string kept
+                q = request.url.query
+                return RedirectResponse(r.location + (f"?{q}" if q else ""), status_code=301, headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
             headers = {"Cache-Control": _cache_control("index.html"), **SITE_HEADERS}
             if r is None:
                 return FileResponse(index, headers=headers)

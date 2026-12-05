@@ -63,6 +63,9 @@ export type Change = { abs: number; pct: number; since: string | null };
 /** `earlier`: the scheme's AMFI code changed in a takeover and its history includes the earlier code's NAVs (task #281). */
 export type HistoryInfo = { source: "amfi" | "mirror" | null; from: string | null; to?: string | null; points?: number; complete?: boolean; note: string | null;
   earlier?: { oldCode: number; oldName: string; joinedOn: string; note: string } | null };
+/** Task #542 (item 14): an ETF opens at /etfs/<symbol> only. Its AMFI scheme address (/funds/<code>) moves there, keeping the query and the hash. */
+export const etfAddress = (symbol: string, search = "", hash = "") => `/etfs/${encodeURIComponent(symbol)}${search}${hash}`;
+
 export type FundDetail = Facts & {
   code: number; name: string; isin: string | null; isinReinvest: string | null; amc: string; category: string; categoryGroup: string; schemeType: string; plan: string;
   optionClass: FundRow["optionClass"]; option: string; active: boolean; nav: number | null; navDate: string | null; prevNav: number | null; prevDate: string | null; change: Change | null;
@@ -70,6 +73,7 @@ export type FundDetail = Facts & {
   family: { code: number; name: string; plan: string; optionClass: string; option: string; nav: number | null; navDate: string | null; active: boolean }[];
   notAvailable?: { items: string[]; reasons?: Record<string, string>; why: string } | null;   // task #281: only what is missing for this scheme; null when nothing is
   growthReturns?: GrowthReturns | null; growthReturnsWhy?: string | null;   // task #281: an IDCW option's same-plan Growth option, labelled
+  etfSymbol?: string | null;   // task #542 (item 14): set when this scheme is an ETF; its one page is /etfs/<symbol>
   /** task #484: the SIP return (XIRR) over 3 and 5 years (the Mutual funds list's figures; task #530 took them off the screener), each blank with its reason; absent in an older cached page */
   sip?: { "3y": SipFig; "5y": SipFig; asOf: string | null } | null;
 };

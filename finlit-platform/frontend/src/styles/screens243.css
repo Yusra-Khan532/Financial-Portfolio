@@ -149,6 +149,9 @@
 .psx3-seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .psx3-left .scr-tw { margin: 0 14px 14px; }
 .psx3-lt td { padding: 6px 10px; } .psx3-lt .up { color: var(--gain); } .psx3-lt .dn { color: var(--loss); }
+/* task #542 (item 45): the reason filter above Left the list (a Step 5 upgrade); the headings are the shared SortTh (tablesort.css) */
+.psx3-lwhy { display: inline-flex; align-items: center; gap: 8px; margin: 8px 0; font-size: var(--fs-13); color: var(--muted); }
+.psx3-lwhy select { max-width: min(100%, 360px); padding: 4px 8px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: inherit; }
 .psx3-lnone { margin: 0 14px 14px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); font-size: var(--fs-13); color: var(--muted); }
 .psx3-muted { color: var(--muted); }
 
