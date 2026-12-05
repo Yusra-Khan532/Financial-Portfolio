@@ -80,7 +80,7 @@ export function TodayNew({ m, mine, pulse, you, sectors = true, noShares = false
   const mv = movedRows(m), up = mv.filter((x) => LEVEL[x.to] > LEVEL[x.from]).length, down = mv.filter((x) => LEVEL[x.to] < LEVEL[x.from]).length, next = mayMoveRows(m).length;
   const parts: WkPart[] = BOXES.map((b) => {
     const nowRows = m.rows.filter((r) => r.corner === b), wasRows = m.rows.filter((r) => lastWeekBox(m, r) === b);
-    return { key: b, word: BOX[b].word, colour: BOX_COLOUR[b], ink: "#fff", now: nowRows.length, was: wasRows.length, namesNow: nowRows.map((r) => short(r.name)), namesWas: wasRows.map((r) => short(r.name)),
+    return { key: b, word: BOX[b].word, colour: BOX_COLOUR[b], ink: "var(--ui-on-seg-light)", now: nowRows.length, was: wasRows.length, namesNow: nowRows.map((r) => short(r.name)), namesWas: wasRows.map((r) => short(r.name)),
       up: b === "ahead_gaining" || b === "behind_gaining" ? "good" : "bad", yours: share?.size ? nowRows.filter((r) => share.has(r.slug)).map((r) => `${short(r.name)} ${pctText(share.get(r.slug)!)}`) : undefined };
   });
   const wkLabel = `${ns[0].toUpperCase() + ns.slice(1)} by box. ` + parts.map((p) => `${p.word} ${p.now}${p.was != null && p.was !== p.now ? ` (was ${p.was})` : ""}`).join(", ");

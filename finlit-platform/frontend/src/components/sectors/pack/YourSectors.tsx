@@ -147,7 +147,7 @@ export function ForYouCard({ b, h, held, labelOf }: { b: Board; h: SectorHistory
   );
 }
 /** Text on a state's colour in the portfolio bar: white on the two dark ones. */
-const INK_ON: Record<StateKey, string> = { crash: "#fff", rising: "#fff", bouncing: "#10140f", losing: "#10140f", sold_off: "#10140f", no_signal: "#10140f" };
+const INK_ON: Record<StateKey, string> = { crash: "var(--ui-on-seg-light)", rising: "var(--ui-on-seg-light)", bouncing: "var(--ui-on-seg-dark)", losing: "var(--ui-on-seg-dark)", sold_off: "var(--ui-on-seg-dark)", no_signal: "var(--ui-on-seg-dark)" };
 const lcFirst = (s: string) => s[0].toLowerCase() + s.slice(1);
 /** 02 §1.2 fix 3: the label's meaning where it first appears, from the labels card (04 §4). */
 export const MEANING_PLAIN: Record<StateKey, (n: string) => string> = {

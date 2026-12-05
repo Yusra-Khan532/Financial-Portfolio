@@ -94,7 +94,7 @@ export function TodayMinute({ b, h, mine = new Set<string>(), noShares = false, 
   );
 }
 /** Text on a state's colour: white on the dark ones. */
-export const INK: Record<StateKey, string> = { crash: "var(--spx-on-dark, #fff)", rising: "var(--spx-on-dark, #fff)", bouncing: "var(--spx-ink)", losing: "var(--spx-ink)", sold_off: "var(--spx-ink)", no_signal: "var(--spx-ink)" };
+export const INK: Record<StateKey, string> = { crash: "var(--ui-on-seg-light)", rising: "var(--ui-on-seg-light)", bouncing: "var(--ui-on-seg-dark)", losing: "var(--ui-on-seg-dark)", sold_off: "var(--ui-on-seg-dark)", no_signal: "var(--ui-on-seg-dark)" };
 
 /** K2: the last 8 weekly closes, turning up (bouncing back or rising together) above the line and not rising (losing steam or below trend) below, the count on
  *  both bars, the current week tinted; each week answers on hover or focus with its groups (K9). "See 6 months →" opens the mood chart. */

@@ -1904,3 +1904,4 @@ html .wrap.sx.sp.sx-new .spx-sh-k a { color: inherit; text-decoration: underline
    ===================================================================================================== */
 html .wrap.sx.sp.sx-new :is(.spx-nslot, .spx-vslot) { display: contents; }
 html .wrap.sx.sp.sx-new .spx-h.spx-h9 > .spx-h-side:not(:has(> :not(.spx-vslot), > .spx-vslot > *)) { display: none; }
+
