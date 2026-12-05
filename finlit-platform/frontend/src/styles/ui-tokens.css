@@ -330,6 +330,9 @@
 /* task #537 (dev pack 47, Sector Pulse and Sector Rotation): the pack's own sizes between the scale's steps (verdicts 19 and 21, the step
    headline 22, section titles 26, figures 30, the page title 34), and 0 for text a control hides on purpose (an icon-only button, a collapsed header) */
 :root { --ui-fs-0: 0px; --ui-fs-13-5: 13.5px; --ui-fs-14-5: 14.5px; --ui-fs-16-5: 16.5px; --ui-fs-19: 19px; --ui-fs-21: 21px; --ui-fs-22: 22px; --ui-fs-26: 26px; --ui-fs-30: 30px; --ui-fs-34: 34px; }
+/* task #537 (dev pack 47 v4.4, G3): a stock cell's logo tile has 5 px corners (the pack's one stock cell). Read only through --ui-r-mark on that tile
+   (sectors-premium.css, .gs-logo.spx-lg), so every corner on the page still comes from the four corner values. */
+:root { --ui-r-logo: 5px; }
 
 /* task #537 (T9, K9): text on a Today bar segment, the same in both themes (white on the dark state colours and every box colour, near-black on the rest) */
 :root { --ui-on-seg-light: #ffffff; --ui-on-seg-dark: #10140f; }

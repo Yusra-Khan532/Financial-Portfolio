@@ -16,7 +16,8 @@ import { BOX_COLOUR, RankLine } from "./RotationSimple";
 import { Wallet } from "./Rotation449";
 import { inkFor } from "../../../lib/rotation449";
 import { LEVEL } from "../../../lib/rotationPack";
-import { IndList, Rb, Ticker, maxAbs, stateWord, useScrollTo, useSort } from "../../sectors/pack/FullParts";
+import { IndList, Rb, Ticker, maxAbs, stateWord, useBasicIndustry, useScrollTo, useSort } from "../../sectors/pack/FullParts";
+import { StockCtx } from "../../sectors/pack/Stock537";
 import { gl, sq, wordsShow } from "../../../lib/groupWords";
 import { rw, rwCards } from "../../../lib/rotationWords";
 
@@ -57,8 +58,10 @@ function Opened({ r }: { r: RotationRow }) {
   const best = stocks.slice(0, 5), weak = stocks.length > 5 ? stocks.slice(-3).filter((s) => !best.includes(s)) : [];
   const li = (s: RankedStock) => <li key={s.symbol}><Ticker s={s} logo={false} cls="" />{" "}<b className={(s.return_6m_pct ?? 0) >= 0 ? "sp-good" : "sp-red"}>{signed(s.return_6m_pct)}</b></li>;
   const inds = sectors ? (ind.data?.rows ?? []).filter((x) => (x.sector === r.name || (r.sector != null && x.sector === r.sector)) && x.slug !== r.slug) : [];
+  const basic = useBasicIndustry(q.data?.stocks);                         // task #537 K1: each ticker's card names its sector and sub-industry
+  const scope = useMemo(() => ({ sector: short(r.name), sub: basic }), [r.name, basic]);
   return (
-    <>
+    <StockCtx.Provider value={scope}>
     <div className="rp-open">
       <p>{rowSummary(r)} <Link to={gl(r.slug)} className="sp-link">Open the {short(r.name)} page →</Link></p>
       {q.isLoading ? <div className="sx-skel" style={{ height: 80 }} role="status" aria-label={`Loading the stocks of ${short(r.name)}`} />
@@ -68,7 +71,7 @@ function Opened({ r }: { r: RotationRow }) {
     </div>
     <IndList rot sector={short(r.name)} to={(slug) => `/sectors/rotation?show=industries&view=full&open=${encodeURIComponent(slug)}`}
       items={inds.map((x) => ({ slug: x.slug, name: short(x.name), stocks: x.stocks_counted, rank: x.rank, chip: <BoxChip corner={x.corner} /> }))} />
-    </>
+    </StockCtx.Provider>
   );
 }
 /** The opened row (tr.rp-xrow); a row opened from a link (`?open=`) is scrolled to. */

@@ -9,7 +9,7 @@ import { BAND_LABEL, highlight, type Band, type Kind } from "../../lib/globalSea
 const TINTS = ["#2A4E8A", "#7A5B16", "#2E6B57", "#7B3F5E", "#4B4A8C", "#8A4B2A", "#3E5F73", "#6B5A2E"];
 const tint = (s: string) => TINTS[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % TINTS.length];
 /** Logo files: from our own API (or the saved copies in the demo build). */
-const logoSrc = (path: string) => (isCdnLogo(path) ? path : DEMO ? `${import.meta.env.BASE_URL}demo/logos/${path.split("/").pop()}` : apiUrl(path));
+export const logoSrc = (path: string) => (isCdnLogo(path) ? path : DEMO ? `${import.meta.env.BASE_URL}demo/logos/${path.split("/").pop()}` : apiUrl(path));
 
 /** The company's own logo on a light tile (readable on both themes); initials in a coloured tile when there is none or it fails to load. */
 export function Logo({ src, name, kind, size = 40 }: { src?: string | null; name: string; kind: Kind; size?: number }) {

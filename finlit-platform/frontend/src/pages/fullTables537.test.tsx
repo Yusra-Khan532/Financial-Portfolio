@@ -354,8 +354,13 @@ describe("Sector Rotation's full table", () => {
     const a = await within(open as HTMLElement).findByRole("link", { name: "S01" });
     expect(a.getAttribute("href")).toBe("/stocks/S01");
     expect(a.getAttribute("target")).toBe("_blank");
-    expect(a.getAttribute("title")).toBe("Stock 1");
     expect(a.textContent).toBe("S01");
+    fireEvent.mouseEnter(a);                                                  // task #537 K1: the short name is in the card on hover
+    const card = document.getElementById(a.getAttribute("aria-describedby")!)!;
+    expect(card.getAttribute("role")).toBe("tooltip");
+    expect(card.querySelector(".spx-hc-n")!.textContent).toBe("Stock 1");
+    fireEvent.mouseLeave(a);
+    expect(a.getAttribute("aria-describedby")).toBeNull();
     expect(open.textContent).not.toContain("Stock 1 Limited");
   });
   it("L3: an opened sector lists its industries with each one's box and rank on the Industries ranking, linking to its row there", () => {
