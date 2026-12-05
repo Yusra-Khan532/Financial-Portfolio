@@ -23,7 +23,7 @@ Built = works on stored data today. Partial = works, with a stated coverage gap 
 | 3 House has full data | Partial | Tick "Has a portfolio" and the portfolio group's no-data count say it per fund. |
 | 4 Plan, option, instrument, status, family view, freshness | Built | No filter on arrival (task #369, 24 Nov 2026): every plan, option, status and instrument, so all schemes on record show (14,005 on 24 Nov 2026: 8,345 still publishing, 5,660 stopped). Presets still set Direct, Growth, still publishing, as visible chips. The API on its own still defaults to Growth options still publishing; the page states option=All and status=both. Instrument: ETF list or AMFI ETF categories. |
 | 5 Size (AUM), basis, rank by size, share of category, net-assets change, age, launch date | Built / Partial | Size and TER coverage depends on the AMFI fetch (see owner actions). Net-assets change uses the 3 stored month-ends only (F-G for longer). |
-| 6 Returns 1Y/3Y/5Y, SIP 3Y/5Y, excess over category, rank/quartile, 1 day, 1M, 6M | Built / Partial | 1M and 6M exist for the ~100 largest funds only (F-H to fill all). Calendar-year returns (the three full years before the run's year, December to December month-end NAV) and the biggest monthly gain of the last 36: Built (`x_cy1..3`, `x_up_month`, migration 086). |
+| 6 Returns 1Y/3Y/5Y, excess over category, rank/quartile, 1 day, 1M, 6M | Built / Partial | SIP 3Y/5Y (XIRR) was taken off the screener by task #530 (team, 5 Dec 2026: XIRR only in the MF portfolio); the Mutual funds list and a fund's page keep it. 1M and 6M exist for the ~100 largest funds only (F-H to fill all). Calendar-year returns (the three full years before the run's year, December to December month-end NAV) and the biggest monthly gain of the last 36: Built (`x_cy1..3`, `x_up_month`, migration 086). |
 | 6 Consistency | Built | Share of last 36 months ahead of the peer median. |
 | 7 TER, vs category, Direct-Regular gap, fee share | Built / Partial | Partial where AMFI TER is missing (F-A, F-B). |
 | 7 Exit load, exit percentage | Partial | Read from the fund house wording already stored (about 74%). Bands are exclusive. |
@@ -42,7 +42,7 @@ Built = works on stored data today. Partial = works, with a stated coverage gap 
 | 14 Data-quality ticks (TER, exit load, portfolio, 5-year history) | Built | Risk-o-meter, benchmark, managers, confidence 80%: Not built (refused by the API). |
 | 14 Fund manager search | Not built | F-B, F-C. |
 | 14 Presets (11) | 10 built, 1 disabled | Each is a plain set of filters, editable. "Small caps that fell less" uses "fell less than the category median" (not the best-quartile rule). |
-| 14 Sort options | Built | Size, 1Y/3Y/5Y, SIP, expense, biggest fall, rank in category, age, name; health score for Gold. |
+| 14 Sort options | Built | Size, 1Y/3Y/5Y, expense, biggest fall, rank in category, age, name; health score for Gold. |
 
 ## Owner actions
 1. Enable the nightly job: it runs with `FUND_LOADS_ENABLED=1` (job `mf-screen`). Run `python -m finlit.worker refresh-mf-screen` once after deploy; until then risk/rank/portfolio/category filters show "no data" honestly.
