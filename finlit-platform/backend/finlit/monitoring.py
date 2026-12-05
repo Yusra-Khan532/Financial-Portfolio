@@ -3,7 +3,9 @@ admin console's Monitoring tab. Owner's request of 24 Nov 2026; docs/MONITORING.
 
     GET  /api/status/public       anyone: each check's name, up or down, its share of good checks lately, and when it was last checked.
                                   Nothing else: no addresses, no error text, no response times, and no check in a private group (PRIVATE_GROUPS:
-                                  "security", e.g. the export lock; a failing one would tell every visitor where a lock is open). Cached 30 s,
+                                  "security", e.g. the export lock; a failing one would tell every visitor where a lock is open; and the
+                                  internal checks, "jobs" and "internal": background jobs and the API's own health check, task #542 item 1:
+                                  members and visitors see the services they use, admins see the rest on /status and in the console). Cached 30 s,
                                   at most 30 asks a minute per visitor (the site's shared Redis limiter, IPv6 counted per /64).
     GET  /api/admin/monitoring     administrators: every check with its response time, recent incidents, the failing jobs, the last outside check,
                                   the last load test and the Uptime Kuma link.
@@ -34,7 +36,10 @@ admin = APIRouter()
 
 CACHE_S = 30.0
 PUBLIC_PER_MIN = 30
-PRIVATE_GROUPS = frozenset({"security"})   # Gatus groups (deploy/aws/gatus/config.yaml) the public page leaves out; admins still see them
+# Gatus groups (deploy/aws/gatus/config.yaml) the public page leaves out; admins still see them (on /status and in Console > Monitoring).
+# "security": a failing lock check would tell every visitor where a lock is open. "jobs" (Background jobs) and "internal" (Site health (API)):
+# checks of the site's own machinery, not a service a member uses (task #542 item 1).
+PRIVATE_GROUPS = frozenset({"security", "jobs", "internal"})
 OUTSIDE_KEY, OUTSIDE_LOG_KEY, K6_KEY = "monitor:outside:last", "monitor:outside:log", "monitor:k6:last"
 OUTSIDE_LOG_MAX = 288   # a day of five-minute checks
 
@@ -147,7 +152,7 @@ async def admin_monitoring(request: Request, ctx: Ctx = Depends(admin_ctx)):
         log = [json.loads(x) for x in (await store.redis.lrange(OUTSIDE_LOG_KEY, 0, 47) or [])]
     except Exception:   # noqa: BLE001
         log = []
-    body = {"checks": rows or [], "note": why, "incidents": incidents(rows or []), "failingJobs": failing,
+    body = {"checks": [{**r, "public": is_public(r)} for r in rows or []], "note": why, "incidents": incidents(rows or []), "failingJobs": failing,
             "outside": await _redis_json(store.redis, OUTSIDE_KEY), "outsideRecent": log,
             "k6": await _redis_json(store.redis, K6_KEY), "kumaUrl": os.environ.get("KUMA_URL") or None,
             "asOf": datetime.now(timezone.utc).isoformat(timespec="seconds")}
