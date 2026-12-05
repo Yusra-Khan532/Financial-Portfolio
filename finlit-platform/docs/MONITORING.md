@@ -88,6 +88,8 @@ Without Kuma everything else works; it is a second opinion with its own dashboar
   only the listed fields are kept, in Redis).
 - The public view leaves out every check in Gatus's `security` group (now "Scores export link locked"; `PRIVATE_GROUPS` in monitoring.py) and
   works out "Everything is up" from the shown checks only, so a broken lock is never announced to visitors; admins still see it in Console → Monitoring.
+  The internal checks (groups `jobs`: "Background jobs", and `internal`: "Site health (API)") are admins only too (task #542): members and
+  visitors see the services they use; an admin sees them on /status under "Internal checks (admins only)", from /api/admin/monitoring (`public: false`).
   Its 30-a-minute limit uses the site's shared Redis limiter (IPv6 counted per /64; if Redis is down the page still answers).
 - Pages: `/status` (`frontend/src/pages/Status.tsx`, linked in the footer) and Console → Monitoring (`frontend/src/components/admin/Monitoring.tsx`).
 - GitHub: `.github/workflows/platform-uptime.yml` (outside check), `.github/workflows/platform-load.yml` (k6), `scripts/monitor_report.py`.

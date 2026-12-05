@@ -3,6 +3,8 @@
 import { Link } from "react-router";
 import type { Move, Peers, Prism, Size, Tech } from "./types";
 import { shownSign } from "../lib/format";
+import { PrismBadge, sentenceWord } from "../components/ScoreBadge";
+import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 
 export const MOVE_WORD: Record<Move, string> = { new: "New stake", added: "Stake up", reduced: "Stake cut", exited: "No longer named", unchanged: "No change" };
 
@@ -13,16 +15,17 @@ export const pct = (v: number | null | undefined, d = 2) => v == null ? "—" : 
 const sign = (v: number, d: number) => ["−", "", "+"][shownSign(v, d) + 1];
 export const signed = (v: number | null | undefined, d = 1) => v == null ? "—" : `${sign(v, d)}${Math.abs(v).toFixed(d)}%`;
 export const ptsText = (v: number | null | undefined) => v == null ? "—" : `${sign(v, 2)}${Math.abs(v).toFixed(2)} pts`;
-const shortName = (n: string) => n.replace(/\s+(Ltd|Limited)\.?$/i, "");
+const shortName = (n: string) => displayName(n).replace(/\s+(Ltd|Limited)\.?$/i, "");
 
 export function MoveTag({ m }: { m: Move }) {
   return <span className={"sx-mv " + m}>{MOVE_WORD[m]}</span>;
 }
 
+/** FinLit Prism as the one score badge (task #542, item 54: it read "WEAK 46.2"); a stored word with no number keeps the word, in sentence case. */
 export function PrismTag({ p }: { p: Prism }) {
-  if (!p.label) return <span className="sx-dash" title="No FinLit Prism rating stored for this company">—</span>;
-  const cls = p.label.split(" ")[0];
-  return <span className={"sx-pr " + cls}>{p.label}{p.score != null && <b>{p.score.toFixed(1)}</b>}</span>;
+  if (!p.label) return <span className="sx-dash" title="No FinLit Prism score stored for this company">—</span>;
+  if (p.score == null) return <span className="sx-dash" title="FinLit Prism stored a word but no score for this company">{sentenceWord(p.label)}</span>;
+  return <PrismBadge score={p.score} label={p.label} size="sm" />;
 }
 
 const tone = (w: string | null) => !w ? "sx-ts" : /up/i.test(w) ? "sx-tu" : /down/i.test(w) ? "sx-td" : "sx-ts";

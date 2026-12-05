@@ -573,3 +573,32 @@ def test_the_forum_text_used_by_the_website_matches_the_server_limits():
     ts = (Path(forum.__file__).parents[2] / "frontend/src/lib/forum.ts").read_text()
     for name, value in (("TITLE_MIN", R.TITLE_MIN), ("TITLE_MAX", R.TITLE_MAX), ("BODY_MIN", R.BODY_MIN), ("BODY_MAX", R.BODY_MAX), ("REPLY_MIN", R.REPLY_MIN), ("REPLY_MAX", R.REPLY_MAX), ("MAX_LINKS", R.MAX_LINKS)):
         assert f"{name} = {value}" in ts, name
+
+
+# ------------------------------------------------------------------ task #542 item 2: the team's test posts
+async def test_the_teams_test_posts_go_and_nothing_else(fapp):
+    """Migration 171 deletes the two test discussions the team named (exact title and text, spacing aside) with their replies, once; a lookalike,
+    a reply with the same words and the unconfirmed "Shall we buy this stock" stay."""
+    pool = fapp.state.store.pool
+    c = await member(fapp, "tester@example.com", "team_tester")
+    uid = await pool.fetchval("SELECT user_id FROM forum_profiles WHERE handle = 'team_tester'")
+
+    async def post(title, body, thread_id=None):
+        return await pool.fetchval("INSERT INTO forum_posts (thread_id, symbol, user_id, title, body, content_hash) VALUES ($1, 'RELIANCE', $2, $3, $4, md5($4)) "
+                                   "RETURNING id", thread_id, uid, title, body)
+    t1 = await post("dicussion", "hello nifty hiiinnnnnnn")
+    t2 = await post("Is this stock reliable for a long run", "Please let us know your  thoughs\n")
+    reply = await post(None, "Shall we buy this stock", t2)
+    keep = [await post("dicussion", "A real question about Nifty margins this quarter"),       # same title, other text
+            await post("Shall we buy this stock", "Is the debt picture improving after the capex cycle?"),
+            await post("Retail revenue and the capex picture", GOOD)]
+    await post(None, "hello nifty hiiinnnnnnn", keep[2])                                        # a reply with the same words is not a starter
+    sql = (MIGRATIONS / "171_forum_team_test_posts.sql").read_text()
+    for _ in range(2):
+        await pool.execute(sql)
+    left = {r["id"] for r in await pool.fetch("SELECT id FROM forum_posts")}
+    assert not {t1, t2, reply} & left
+    assert set(keep) <= left and len(left) == len(keep) + 1
+    listed = {t["title"] for t in (await c.get("/api/forum/threads")).json()["threads"]}
+    assert "Is this stock reliable for a long run" not in listed and {"dicussion", "Shall we buy this stock"} <= listed
+    await c.aclose()

@@ -4,6 +4,7 @@ import { SORT_PILLS, summarise } from "../lib/mfSummary";
 import { aumText, pctText, terText, type FundRow, type ListQuery } from "../lib/mf";
 import { Icon } from "../lib/icons";
 import { Info } from "../components/Info";
+import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 
 /** The six figures above the table (task #130 C-7). Since task #468 one "Fund Market Overview" panel in the team's design: the title with its (i),
  *  the count and data date on the right, then six equal cells split by thin lines, each with an icon tile, its number, a label and a short grey line. */
@@ -21,7 +22,7 @@ export function SummaryCards({ items, total, plan = "Direct", scope = "in the ch
       sub: <>a year{s.median3y != null && <> · 3Y {pctText(s.median3y, 1)}</>}{s.median5y != null && <> · 5Y {pctText(s.median5y, 1)}</>}</> },
     { icon: "bars", value: s.medianSip3y == null ? "—" : pctText(s.medianSip3y, 1), label: "Median 3-year SIP", sub: s.withSip ? "a year, on monthly investing" : "still being worked out" },
     { icon: "pie", value: s.medianTer == null ? "—" : terText(s.medianTer), label: "Median expense", sub: s.withTer ? `a year, ${plans}` : "still being worked out" },
-    { icon: "medal", value: s.largestAum ? aumText(s.largestAum.aum) : "—", label: "Largest fund", sub: s.largestAum ? s.largestAum.name : "still being worked out", title: s.largestAum?.name },
+    { icon: "medal", value: s.largestAum ? aumText(s.largestAum.aum) : "—", label: "Largest fund", sub: s.largestAum ? displayName(s.largestAum.name) : "still being worked out", title: s.largestAum?.name },
   ];
   return (
     <section className="mf-ov468" aria-labelledby="mf-ov468-h">

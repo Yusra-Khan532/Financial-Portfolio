@@ -17,6 +17,7 @@ import { MyNames } from "./CompanyTable";
 import { BKEYS, BUCKET_SORTS, BUCKET_VIEWS, FILED, NAMED, bucketRows, filterBucket, freshB, sortBucket, type BRow, type BState } from "./bucket";
 import { SIZES, SOURCES, VIEW_PATH, bucketPath, codeOf, fmtDate, readT, short, useSources, writeT, type Source, type SrcBucket, type TState } from "./model";
 import { dateFormat } from "../lib/format";
+import { ExtMark } from "../lib/icons";
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString("en-IN")} ${n === 1 ? one : many}`;
 
 function Status({ q, children, cards }: { q: { isError: boolean; data?: unknown }; children: () => React.ReactNode; cards?: boolean }) {
@@ -204,7 +205,7 @@ function Details({ r, said, doc, kw }: { r: BRow; said: string; doc: string; kw:
         : <p className="dbx-na">No sentence names one of these keywords with a figure, so there is nothing to quote: the mention alone is not evidence.</p>}
       <div className="dbx-doc"><span>{doc}{r.document?.date ? ` of ${fmtDate(r.document.date)}` : ", date not stated"}{r.document?.pages ? ` · ${r.document.pages} pages` : ""}
         {r.tone?.label ? ` · Tone of its wording: ${r.tone.label}` : ""}</span>
-        {r.document?.link ? <a className="dbx-open" href={r.document.link} target="_blank" rel="noopener noreferrer">Open the filing ↗</a> : <span className="dsc-na">the exchange link is not held</span>}</div></div>
+        {r.document?.link ? <a className="dbx-open" href={r.document.link} target="_blank" rel="noopener noreferrer">Open the filing<ExtMark /></a> : <span className="dsc-na">the exchange link is not held</span>}</div></div>
     <div className="dbx-ds"><h4>Keywords named <span className="dbx-dn">{r.distinct ?? r.keywords.length} · {r.mentions ?? 0} mentions</span></h4>
       <p className="dbx-kws">{r.keywords.map((k) => <span key={k} className={"dbx-kw" + (k === kw ? " hit" : "")} data-on={k === kw || undefined}>{k}</span>)}</p>
       {r.verify.length > 0 && <><h4>What to verify</h4><ul className="dbx-vf">{r.verify.map((v) => <li key={v}>{v}</li>)}</ul></>}

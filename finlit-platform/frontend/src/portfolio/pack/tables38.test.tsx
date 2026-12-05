@@ -193,7 +193,7 @@ describe("F5 (T6, T7, T10): no rows between or beside the bars", () => {
 describe("F6 (T8): the column-heading row is 48px, two lines at most", () => {
   it("short sub-lines and an i never take a line of their own", () => {
     const eq = src("portfolio/pack/eq385.css");
-    expect(eq).toMatch(/\.eq #pf-shares \.x-grp \.eqs-hsub \{ white-space: nowrap; \}/);
+    expect(eq).not.toMatch(/eqs-hsub/);   // task #542 item 30: no sub-lines under the headings any more ("Strong = cheaper" is in the FinLit Prism i)
     expect(eq).toMatch(/\.eq #pf-shares \.x-grp thead tr:last-child th:has\(> \.sp-i\) \{ white-space: nowrap; \}/);
     expect(eq).toMatch(/\.eq #pf-shares \.x-grp thead tr:last-child th > \.sp-i \{ display: inline-grid;/);
   });

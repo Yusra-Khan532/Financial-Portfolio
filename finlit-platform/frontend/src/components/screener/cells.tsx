@@ -4,16 +4,18 @@ import { Icon } from "../../lib/icons";
 import { MINUS, nf } from "../../lib/format";
 import { asOfText } from "../../lib/scoreBands";
 import { ratingOfScore, trendWord, type Item } from "../../lib/scoreScreen";
-import { prismWordBand, scoreBand } from "../../lib/scoreBands";
+import { scoreBand } from "../../lib/scoreBands";
+import { PrismBadge } from "../ScoreBadge";
 import { LABEL_WORD, PRISM_STATUS_WORD, hasPrism, prismCell, prismReason } from "../../lib/scorePrism";
 import { formatSigned, trendTone } from "../../lib/trendTone";
 
-/** The Prism rating: the score with its rating word under it, in the rating's colour (task #258, SPEC §4; the word follows the score: Strong 80+, Healthy 65-79,
- *  Average 50-64, Weak 35-49, Poor below 35); a company without one says why and (Gold) links to its Prism page, which starts the calculation. */
+/** The Prism score: the one score badge (components/ScoreBadge, task #542 item 54), "58 Average", the word in its band's colour (task #502 D2: the colour
+ *  follows the word; Strong 80+, Healthy 65-79, Average 50-64, Weak 35-49, Poor below 35) and the status under it when it is not Rated; a company without
+ *  one says why and (Gold) links to its Prism page, which starts the calculation. */
 export const PrismScore = ({ r, gold }: { r: Item; gold: boolean }) => {
   if (hasPrism(r)) {
-    const shown = Math.round(r.prism_final as number), tone = prismWordBand(shown), rating = ratingOfScore(shown), word = LABEL_WORD[rating];   // the number, its colour and its word from one value (task #502 D2: the colour follows the word)
-    return (<span className="pzs pzs-w"><span className={"ssp pzs-n " + tone}>{shown}</span><b className={"pzs-bw pzs-bw-" + rating.toLowerCase().replace(" ", "")}>{word}</b>{r.prism_status && r.prism_status !== "RATED" && <small className="pzs-st">{PRISM_STATUS_WORD[r.prism_status] ?? r.prism_status}</small>}</span>);
+    const shown = Math.round(r.prism_final as number), word = LABEL_WORD[ratingOfScore(shown)];   // the word from the shown number, as before
+    return (<span className="pzs pzs-w"><PrismBadge score={r.prism_final as number} label={word} size="sm" />{r.prism_status && r.prism_status !== "RATED" && <small className="pzs-st">{PRISM_STATUS_WORD[r.prism_status] ?? r.prism_status}</small>}</span>);
   }
   const why = prismReason(r, gold), cell = prismCell(r, gold);
   if (cell === "locked") return <span className="ssp na" title={why}><Icon name="lock" /><span className="sr">Not available: {why}</span></span>;

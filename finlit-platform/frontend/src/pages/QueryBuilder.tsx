@@ -14,7 +14,7 @@ import { nf } from "../lib/format";
 import { API_BASE, ApiError, apiUrl } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { DEMO } from "../lib/demo";
-import { fmtMetric } from "../lib/proscreen";
+import { fmtMetric, useScreenerDateLine } from "../lib/proscreen";
 import {
   BUILDER_OPS, CATEGORIES, CONNECTORS, OPS, acceptCompletion, conditionCount, inCategory, addCondition, applyFix, basketNameProblem, completionAt, conditionText, draftProblem, leftOutLines, nameSet, quarterLabel, rankRatios,
   runQuery, segments, unitHint, useBasket, useBasketActions, useBaskets, useRatios, validateQuery,
@@ -22,7 +22,7 @@ import {
 } from "../lib/query";
 import { QueryRules } from "../components/QueryRules";
 import { BasketsView } from "../components/BasketsView";
-import { FindStocksTabs } from "../components/screener/FindStocksTabs";
+import { ScreenerHead } from "../components/screener/ScreenerHead";
 import { onlyFix, ruleFor } from "../lib/queryRules";
 import { saveFile } from "../stock/derive";
 import { useDocTitle } from "../lib/title";
@@ -196,6 +196,7 @@ const ResultsTable = memo(function ResultsTable({ res, byKey, running, onSort, o
 });
 
 export function QueryBuilder() {
+  const dateLine = useScreenerDateLine();   // task #542 (item 18): the screener family's one date line
   useDocTitle("Query builder", "Type a rule such as Market cap > 500 AND P/E < 15 and get every listed Indian company that matches. Live checking, one-click fixes, examples, and your saved baskets on the same page.");
   const { upgrade, toast } = useUI();
   const { user } = useAuth();
@@ -419,10 +420,10 @@ export function QueryBuilder() {
 
   return (
     <div className="qbv">
-      <PageHeader wrap plan="free" className="ph-compact" title="Query builder" art="search" links={["/screener", "/advanced-score-screener"]}
-        description="Build custom stock filters using financial ratios, valuation metrics and business fundamentals. Find companies that match your investment criteria." />
       <div className="wrap qb">
-        <FindStocksTabs />
+        {/* task #542 (item 18): the screener family's header (the three screener pills and the one date line), in place of the page header's two buttons
+            and the "Find stocks" tab strip under it */}
+        <ScreenerHead title="Query builder" desc="Build custom stock filters using financial ratios, valuation metrics and business fundamentals. Find companies that match your investment criteria." date={dateLine} />
         {/* task #501 order: the guide, the examples, your query, the results, save as a basket, my saved baskets, then the rules */}
         <QbGuide onTry={pickExample} />
 

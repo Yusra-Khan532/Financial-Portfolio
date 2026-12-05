@@ -3,6 +3,7 @@
 import { Link } from "react-router";
 import { Gate } from "../components/Gate";
 import { Icon } from "../lib/icons";
+import { OwnModelMark } from "../components/OwnModelMark";
 import {
   FLAG_TEXT, MF_METHOD_URL, MF_SCORE_COMPLIANCE, scoreFootLine, MF_SCORE_NAME, PILLAR_HELP, bandOf, wordBand, builtOnText, etfMeasures, rankText, scoreSentence, scoreText, useFundScore,
   type FundScore, type ScoreLine,
@@ -152,7 +153,7 @@ export function FundScoreCard({ code = 0, kind = "mf", symbol = "" }: { code?: n
   return (
     <>
     <section className="card mf-card mfs-card" aria-label={MF_SCORE_NAME}>
-      <div className="card-h"><h3><span className="ci"><Icon name="quality" /></span>{MF_SCORE_NAME}</h3><span className="s">Describes the past; not a forecast</span></div>
+      <div className="card-h"><h3><span className="ci"><Icon name="quality" /></span>{MF_SCORE_NAME}<OwnModelMark /></h3><span className="s">Describes the past; not a forecast</span></div>
       {q.isLoading ? <div className="skeleton" style={{ height: 180 }} aria-busy="true" /> : q.isError || !s ? <p className="faint" role="status">The score is not available right now.</p>
         : s.locked ? (
           <Gate tier="gold" title={MF_SCORE_NAME} points={LOCK_POINTS}>

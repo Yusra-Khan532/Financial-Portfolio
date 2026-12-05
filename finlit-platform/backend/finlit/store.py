@@ -599,7 +599,7 @@ class Store:
         keys = [k.strip().split(" AS ")[-1] for k in LIST_COLUMNS.split(",") if k.strip() not in ("statement", "model", "updated_at")] + list(EXTRA_KEYS)
         async with self.pool.acquire() as conn:
             rows = await conn.fetch(
-                "SELECT c.symbol, c.name, c.sector, l.price, l.change_pct, l.market_cap FROM companies c LEFT JOIN listing_quotes l ON l.symbol = c.symbol "
+                "SELECT c.symbol, c.name, c.sector, l.price, l.change_pct, NULLIF(l.market_cap, 0) AS market_cap FROM companies c LEFT JOIN listing_quotes l ON l.symbol = c.symbol "
                 "WHERE NOT EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1')")
         return [{**{k: None for k in keys}, **dict(r)} for r in rows]    # every column present (None where unknown), like a scored row
 
@@ -1097,7 +1097,7 @@ class Store:
                             ORDER BY b.symbol LIMIT 1) AS bse_id
                    FROM companies c
                    LEFT JOIN listing_quotes l ON l.symbol = c.symbol
-                   LEFT JOIN LATERAL (SELECT market_cap FROM scores WHERE symbol = c.symbol AND market_cap IS NOT NULL ORDER BY updated_at DESC LIMIT 1) x ON true
+                   LEFT JOIN LATERAL (SELECT market_cap FROM scores WHERE symbol = c.symbol AND market_cap > 0 ORDER BY updated_at DESC LIMIT 1) x ON true
                    LEFT JOIN LATERAL (SELECT macro_sector, sector FROM scores WHERE symbol = c.symbol AND model = 'v1'
                                       ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) m ON true
                    ORDER BY COALESCE(NULLIF(l.market_cap, 0), x.market_cap) DESC NULLS LAST, c.symbol""")  # biggest companies first: the order of the list is the ranking the search shows
@@ -1171,7 +1171,16 @@ class Store:
             rows = await conn.fetch(
                 f"SELECT DISTINCT ON (symbol) {LIST_COLUMNS}, {PRICE_EXTRAS} FROM scores WHERE model = $1 "  # nosec B608 - fixed column lists
                 "ORDER BY symbol, (statement = $2) DESC, updated_at DESC LIMIT $3", model, statement, limit)
-        return [dict(r) for r in rows]
+            out = [dict(r) for r in rows]
+            # Task #542 (M70): a report stored without a market cap (None, or the provider's 0) takes the nightly listing's, as the full screener's
+            # table does (screener.data._build); with neither it is None, never 0, which no size class can read (SWARAJ: market_cap 0).
+            need = [r["symbol"] for r in out if not r.get("market_cap")]
+            listed = {q["symbol"]: float(q["market_cap"]) for q in await conn.fetch(
+                "SELECT symbol, market_cap FROM listing_quotes WHERE symbol = ANY($1::text[]) AND market_cap > 0", need)} if need else {}
+        for r in out:
+            if not r.get("market_cap"):
+                r["market_cap"] = listed.get(r["symbol"])
+        return out
 
     async def prism_cards(self, symbols: Optional[List[str]] = None, statement: str = "consolidated") -> List[dict]:
         """The newest FinLit Prism rating per company for the screener (consolidated if there is one, else standalone): one query that reads the

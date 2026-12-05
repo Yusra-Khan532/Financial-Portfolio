@@ -38,7 +38,7 @@ export const MENU: MenuGroup[] = [
   ] },
   { id: "find", title: "Find stocks", line: "Screeners, themes and what big investors hold", short: "Find", icon: "search", items: [
     i("/screener", "Stock screener", "Filter every listed company by size, valuation, growth and debt", "table"),
-    i("/advanced-score-screener", "Advanced stock screener", "Every listed company with its FinLit Prism rating: four financial-health parts and two technical views", "layers", { gold: true }),
+    i("/advanced-score-screener", "Advanced stock screener", "Every listed company with its Prism score: four financial-health parts and two technical views", "layers", { gold: true }),
     i("/query-builder", "Query builder", "Type a rule like P/E < 15, get the companies; your baskets on the same page", "notes"),
     // task #260 (SHARED §6 of the 20 Nov pack): Discover sits after Query builder, with the green New tag and the pack's line
     i("/discover", "Discover", "Companies by what they are building: themes, filings, sectors", "globe", { newUntil: "2026-12-20" }),
@@ -157,8 +157,12 @@ export const sectionHere = (path: string, s: NavSection) => s.groups.some((g) =>
 /* Task #310 part D (the 22 Nov pack, 04-navigation.md): one layer per job. Signed in on a tool page, the left menu moves between pages and the top bar
    keeps the logo, search, Ask FinLit AI, theme, notifications and account; marketing pages and signed-out visitors keep the top menus. */
 
-/** The ticker strip shows on the dashboard and the Markets pages only (the same values are on the dashboard); every other page gets its 34px back. */
-export const TAPE_PAGES: NavItem[] = [DASHBOARD, ...G("markets").items];
+/** The ticker strip shows on the dashboard and the Markets pages only (the same values are on the dashboard); every other page gets its 34px back.
+ *  Task #542, item 20 (M20, "on every market page or none"): the market pages are the menu's "Markets & economy" group (Sector Pulse, Sector Rotation,
+ *  Market events & index, FII & DII flows, India economy) and Markets today (/markets, the Markets tab), which had none. On a phone the strip is hidden
+ *  on every page (mobile-app.css), so there it is none. */
+export const MARKETS_TODAY: NavItem = i("/markets", "Markets today", "The Nifty 50, India's indices, sector mood, FII and DII money, IPOs and results this week", "activity", { end: true });
+export const TAPE_PAGES: NavItem[] = [DASHBOARD, MARKETS_TODAY, ...G("markets").items];
 export const showsTape = (path: string) => TAPE_PAGES.some((it) => isHere(path, it));
 
 /** Sibling pages shown as page tabs (ui-tabs) directly under the title: the two sector pages and the three portfolios (the screeners have ScreenerHead). */

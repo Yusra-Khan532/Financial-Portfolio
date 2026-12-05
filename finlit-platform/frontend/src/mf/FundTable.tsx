@@ -17,6 +17,7 @@ import { isEtfCategory, ScoreCell } from "./ScoreCell";
 import "../styles/fundRows426.css";   // task #426: the frozen Scheme column (full row height, solid, snaps to column edges while the table slides)
 import "../styles/task488.css";   // task #488: the column names stand out (strongest colour, bold, 13px, on a deeper band)
 import { AumDot } from "./AumWatch";   // task #497: the AUM watch's red dot
+import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 
 const shortAmc = (a: string) => a.replace(/\s*mutual fund\s*$/i, "");
 const MARK = { pass: "✓", fail: "✗", unknown: "–" } as const;
@@ -212,7 +213,7 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
                 </span>
                 <span className="mf-nm">
                   {/* task #304 (the team, 22 Nov 2026): no score chip beside the name: the Mutual Fund Score column already gives it ("2 times score") */}
-                  <Link to={`/funds/${r.code}`} title={r.name}>{r.name}</Link>
+                  <Link to={`/funds/${r.code}`} title={displayName(r.name)}>{displayName(r.name)}</Link>
                   <small><span className="mf-house">{shortAmc(r.amc)}</span><PlanChip plan={r.plan} option={r.option} category={r.category} />{!r.active && <span className="chip ghost">Stopped publishing</span>}</small>
                   {r.nav != null && <small className="mf-navm">NAV <span className="mono" title={navFull(r.nav)}>{navText(r.nav)}</span></small>}
                 </span>

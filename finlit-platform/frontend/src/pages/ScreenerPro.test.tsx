@@ -83,6 +83,7 @@ beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
     if (String(url).includes("/api/screener/catalog")) return new Response(JSON.stringify(st.cat), { status: 200 });
     if (String(url).includes("/api/screener/ready")) return new Response(JSON.stringify(READY), { status: 200 });
+    if (String(url).includes("/api/screener/dates")) return new Response(JSON.stringify({ prismAsOf: "2026-12-05", pricesAt: "2026-12-04T10:31:38+00:00" }), { status: 200 });
     if (String(url).includes("/api/screener/ratio-stats")) return new Response(JSON.stringify({ have: 4, total: 5, p2: 1, p5: 1, p25: 2, p50: 3, p75: 4, p95: 5, p98: 5, hist30: Array(30).fill(1), scale: "linear", values: [1, 2, 3, 4], example: null }), { status: 200 });
     if (!String(url).includes("/api/screener/query")) return new Response("{}", { status: 404 });
     const body = JSON.parse(String(init?.body || "{}")) as Body; st.bodies.push(body);
@@ -299,10 +300,10 @@ describe("task #64 Part 4: the panel and the header", () => {
       await waitFor(() => expect(cards()).toEqual([{ key: "roe", inside: true }]));
     });
   });
-  it("S-9: the header names the data date in India time, in its date chip", async () => {
-    st.cat = { ...catalog(), pricesAt: "2026-11-12T10:05:00Z", scoresAt: "2026-11-12T23:00:00Z" };
+  it("S-9 / task #542 item 18: the header's date chip is the screener family's one line, from /api/screener/dates", async () => {
+    st.cat = { ...catalog(), pricesAt: "2026-12-05T21:02:01Z", scoresAt: "2026-12-05T21:17:51Z" };   // when rows were written: no longer the line's source
     mount(); await ready();
-    expect(document.querySelector(".xsh-date")?.textContent).toBe("Prices: 12 Nov close · scores: 13 Nov");   // task #243 (H): the date chip in the head bar
+    await waitFor(() => expect(document.querySelector(".xsh-date")?.textContent).toBe("Prism scores 5 Dec 2026 · prices of the 4 Dec close"));   // task #243 (H): the date chip in the head bar
   });
   it("S-5: the results table has no First column / Last column slider", async () => {
     mount(); await ready();

@@ -42,7 +42,7 @@ describe("18 News and filings (S1)", () => {
     expect(c.querySelector("#filings")).not.toBeNull();
     expect(rows(c)[0].querySelector(".nf-k")!.textContent).toBe("NSE category: General Updates");
     expect(rows(c)[0].querySelector(".nf-d small")!.textContent).toBe("17:24");
-    expect(rows(c)[0].querySelector(".nf-go")!.textContent).toBe("PDF ↗");
+    expect(rows(c)[0].querySelector(".nf-go")!.textContent).toBe("PDF ");
     // the arrow is its own button beside the PDF link; it opens the whole text of that one filing
     const arrow = rows(c)[0].querySelector<HTMLButtonElement>("button.nf-exp")!;
     expect(arrow.getAttribute("aria-expanded")).toBe("false"); expect(arrow.closest("a")).toBeNull();

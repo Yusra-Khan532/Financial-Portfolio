@@ -10,6 +10,7 @@ import { nf } from "../../lib/format";
 import { activeCount, norm, useReady, type PState, type ReadyScreen } from "../../lib/proscreen";
 import type { SavedScreen } from "../../lib/screens";
 import { TIER, type Plan } from "../../lib/ui";
+import { Icon } from "../../lib/icons";
 
 const ORDER: Plan[] = ["basic", "silver", "gold"];
 const GROUPS: { id: "everyday" | "silver" | "model" | "mine"; label: string }[] = [
@@ -100,7 +101,7 @@ export function PanelTabs({ tab, setTab, nOn, nReady }: { tab: PanelTab; setTab:
         <button key={t.id} type="button" role="tab" id={`xsp-t-${t.id}`} aria-controls={`xsp-p-${t.id}`} aria-selected={tab === t.id} tabIndex={tab === t.id ? 0 : -1}
           className={"ui-tab" + (t.id === "ratio" ? " xsp-t-ratio" : "")} onClick={() => setTab(t.id)}
           title={t.id === "ready" && nReady != null ? `${nReady} ready-made screens` : undefined}>
-          {t.id === "ratio" && <span className="xsp-spark" aria-hidden="true">✦</span>}{t.label}{t.id === "ready" && nOn > 0 && <b className="xsp-on">{nOn} on</b>}
+          {t.id === "ratio" && <span className="xsp-spark" aria-hidden="true"><Icon name="spark" inline /></span>}{t.label}{t.id === "ready" && nOn > 0 && <b className="xsp-on">{nOn} on</b>}
         </button>))}
     </div>
   );

@@ -9,8 +9,11 @@ import { LABEL_WORD } from "../../lib/scorePrism";
 describe("QA 23 Nov, Advanced screener", () => {
   it("item 3: the header names the close the ready-made lists come from, beside the Prism and price dates", () => {
     // task #504 (file 45, S9): one status line, each close named once
-    expect(headerDateLine("2026-11-23", "2026-11-23", "2026-11-20T16:00:00Z")).toMatch(/^Prism scores 23 Nov 2026 · trend views from the 23 Nov close · ready-made lists from the 20 Nov close$/);
-    expect(headerDateLine("2026-11-23", null, null)).not.toMatch(/ready-made/);
+    // task #542 (item 18): after the family's line ("Prism scores … · prices of the … close"), each close that differs from the prices' is named once
+    const fam = "Prism scores 23 Nov 2026 · prices of the 23 Nov close";
+    expect(headerDateLine(fam, "2026-11-23T10:30:00Z", "2026-11-23", "2026-11-20T16:00:00Z")).toBe(fam + " · ready-made lists from the 20 Nov close");
+    expect(headerDateLine(fam, "2026-11-20T10:30:00Z", "2026-11-23", "2026-11-20T16:00:00Z")).toMatch(/ · trend views from the 23 Nov close$/);
+    expect(headerDateLine(fam, "2026-11-23T10:30:00Z", null, null)).not.toMatch(/ready-made/);
   });
   it("item 5: a Top 10 screen's card text '33 pass · the top 10 first' still marks it Top 10", () => {
     expect(isTop10({ listText: "33 pass · the top 10 first" } as never)).toBe(true);

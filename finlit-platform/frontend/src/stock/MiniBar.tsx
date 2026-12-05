@@ -21,7 +21,7 @@ export function MiniBar({ s, on }: { s: Summary; on: boolean }) {
         <b className="mhbar-nm" title={p.name}>{p.name}</b>
         <span className="mhbar-px">₹{q.price == null ? "–" : nf(q.price)}</span>
         {q.changePct != null && <span className={"mhbar-chg " + (up ? "up" : "down")}>{signed(q.changePct)}</span>}
-        <ScoreBadge view={view} symbol={p.symbol} />
+        <ScoreBadge view={view} symbol={p.symbol} compact />
         <span className="mhbar-dots"><NameDots plan={effPlan} admin={seesAll} prism={prismIn} /></span>
         <button type="button" className={"btn sm mhbar-wl" + (watch ? " on" : "")} aria-pressed={watch} onClick={toggleWatch}><Icon name="spark" /><span>{watch ? "Watching" : "Watchlist"}</span>{!has(PLAN_FOR_WATCHLIST) && <Icon name="lock" className="lk" />}</button>
       </div>

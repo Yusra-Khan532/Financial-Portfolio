@@ -19,7 +19,7 @@ import { useLevels, useMembers } from "../lib/markets";
 import { useUniverse } from "../lib/screener";
 import { ChartZoom } from "../components/ChartZoom";
 import { ChartHelp } from "../components/ChartHelp";
-import { LogoLoader } from "../components/LogoLoader";
+import { RowSkeleton } from "../components/ui";
 import { MkDd, MkSeg, type MkOption } from "../components/MkDd";
 import { nice } from "../lib/marketEvents";
 import { subOf, titleOf } from "../lib/companyLabel";
@@ -44,7 +44,8 @@ const Chg = ({ v }: { v: number | null | undefined }) => <span style={tone(v)}>{
 /** A thin bar with a mark at p (0 to 100): where today sits in its own range. */
 export const Meter = ({ p, cls = "", label }: { p: number | null; cls?: string; label?: string }) => p == null ? <span className="faint">{MINUS}</span>
   : <span className={"mk-meter " + cls} role="img" aria-label={label ?? `Higher than on ${Math.round(p)}% of days`}><i style={{ left: `${Math.max(2, Math.min(98, p)).toFixed(0)}%` }} /></span>;
-function Loading() { return <div aria-busy="true" style={{ minHeight: 280, display: "grid", placeItems: "center" }}><LogoLoader size="lg" label="Loading" /></div>; }
+/** Task #542 (M9b): rows with the message inside while a table or chart loads, not the logo alone in an empty panel. */
+function Loading({ what }: { what: string }) { return <RowSkeleton label={`Loading ${what}…`} rows={7} rowHeight={40} />; }
 function Problem({ e, retry }: { e: unknown; retry: () => void }) {
   const status = (e as { status?: number })?.status;
   return <div className="state"><h2>{status === 403 ? "This tool is part of Gold" : "This data is not available right now"}</h2><p>{status === 403 ? "Sign in with a Gold account to use it." : "The data provider did not answer. Nothing is wrong with your account."}</p>
@@ -87,7 +88,7 @@ export function IndexPrices({ open, big }: { open: (code: string) => void; big: 
   }, [items, kind, ex, band, q, sort, by]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => setPage(0), [kind, ex, band, q, sort, cols, big]);
   if (isError) return <Problem e={error} retry={() => refetch()} />;
-  if (isLoading || !data) return <Loading />;
+  if (isLoading || !data) return <Loading what="every index with its level, change and valuation" />;
   const size = big ? PAGE_BIG : PAGE, shown = rows.slice(page * size, page * size + size);
   const key = data.key.map((c) => items.find((r) => r.code === c)).filter(Boolean) as IndexRow[];
   const withHist = cnt.low + cnt.usual + cnt.high;
@@ -183,7 +184,7 @@ export function IndexDetail({ code, setCode }: { code: string; setCode: (c: stri
         <MkSeg k="Period" label="Period" value={years} onChange={setYears} options={[{ v: "1", label: "1 year" }, { v: "3", label: "3 years" }, { v: "5", label: "5 years" }]} />
         <MkSeg k="Measure" label="Measure" value={m} onChange={setM} options={[{ v: "pe", label: "P/E" }, { v: "pb", label: "P/B" }, { v: "dy", label: "Dividend yield" }]} />
       </div>
-      {main.isError ? <Problem e={main.error} retry={() => main.refetch()} /> : main.isLoading || !main.data ? <Loading /> : !st ? <div className="pm-empty">No {MEASURES[m].label} history is on file for {name}. Try P/B or another index.</div> : (() => {
+      {main.isError ? <Problem e={main.error} retry={() => main.refetch()} /> : main.isLoading || !main.data ? <Loading what={`the valuation history of ${name}`} /> : !st ? <div className="pm-empty">No {MEASURES[m].label} history is on file for {name}. Try P/B or another index.</div> : (() => {
         const b = bandOf(st.pctile);
         return <>
           <div className="pm-verdict"><span className={"chip " + (m === "dy" ? "" : b === "low" ? "up" : b === "high" ? "down" : "")}>{MEASURES[m].label} is {b === "usual" ? "in its usual range" : b} against its own {y} year{y > 1 ? "s" : ""}</span>
@@ -309,7 +310,7 @@ export function CommodityIndices() {
         <MkDd k="Series" value={code} onChange={setCode} options={opts} search="Find a series, e.g. steel" />
         {list.isError && <span className="faint">The full list of series is not available right now.</span>}
       </div>
-      {hist.isError ? <Problem e={hist.error} retry={() => hist.refetch()} /> : hist.isLoading ? <Loading /> : rows.length > 1 ? (
+      {hist.isError ? <Problem e={hist.error} retry={() => hist.refetch()} /> : hist.isLoading ? <Loading what="the commodity index history" /> : rows.length > 1 ? (
         <>
           <div className="pm-cards mk-four">
             <div className="pm-kpi"><small>Latest ({rows[0]?.label || MINUS})</small><b>{rows[0]?.value != null ? nf(rows[0].value, 1) : MINUS}</b></div>

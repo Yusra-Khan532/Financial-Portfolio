@@ -20,6 +20,7 @@ import { IndList, Rb, Ticker, fewIn, maxAbs, stateWord, useBasicIndustry, useScr
 import { StockCtx } from "../../sectors/pack/Stock537";
 import { gl, sq, wordsShow } from "../../../lib/groupWords";
 import { rw, rwCards } from "../../../lib/rotationWords";
+import { Icon } from "../../../lib/icons";
 
 // ------------------------------------------------------------------------------------------------ task #449 (03 §5): sorting the ranking
 export type RankSortKey = "now" | "move" | "name" | "box" | "weeks" | "m1" | "m3" | "m6" | "part" | "pulse";
@@ -126,7 +127,7 @@ export function RankingRot({ m, mine, pulse, bell, wal = mine }: { m: RotationMa
             {g.rows.map((r) => { const on = open === r.slug, bw = breadthWord(r), nb = nextBox(r), pg = pulse.get(r.slug); return (
               <Fragment key={r.slug}>
                 <tr className={"rp-row" + (on ? " on" : "") + (mine.has(r.slug) ? " sx-mine" : "") + (firsts.has(r.slug) ? " spx-gfirst" : "")} data-box={r.corner}>
-                  <td><button type="button" className="sp-exp" aria-expanded={on} aria-controls={"rp-x-" + r.slug} onClick={() => setOpen(on ? null : r.slug)}><span aria-hidden="true">{on ? "▼" : "▶"}</span><b className="rp-now">{r.rank ?? "–"}</b></button></td>
+                  <td><button type="button" className="sp-exp" aria-expanded={on} aria-controls={"rp-x-" + r.slug} onClick={() => setOpen(on ? null : r.slug)}><span aria-hidden="true"><Icon name={on ? "chevronDown" : "chevronRight"} inline /></span><b className="rp-now">{r.rank ?? "–"}</b></button></td>
                   <td className="rp-mv2"><span className={(r.rank_change_1w ?? 0) > 0 ? "up" : (r.rank_change_1w ?? 0) < 0 ? "dn" : ""}>{move(r.rank_change_1w)}</span> / <span className={(r.rank_change_4w ?? 0) > 0 ? "up" : (r.rank_change_4w ?? 0) < 0 ? "dn" : ""}>{move(r.rank_change_4w)}</span></td>
                   <td><span className="rp-name r49-rn" title={short(r.name)}><b>{short(r.name)}{wal.has(r.slug) && <Wallet />}</b><small>{r.stocks_counted} stocks</small></span></td>
                   <td><BoxChip corner={r.corner} />{nb && <small className={"rp-maymove rp-t-" + BOX[nb].tone}>may move to {BOX[nb].word}</small>}</td>

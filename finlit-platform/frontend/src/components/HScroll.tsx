@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { TableZoom } from "./TableZoom";
+import { Icon } from "../lib/icons";
 import "../styles/frozen.css";
 
 /** Task #389 (developer file 40 v4, M5 / SHARED.md S2): the pin line is the bottom of the LOWEST visible bar that matches `pinBelow`, not of the first match
@@ -90,13 +91,13 @@ export function HScroll({ children, className = "", label = "table", tall = fals
   const bar = (
     controls && max > 4 && (
         <div className="hs-bar" role="group" aria-label={`Scroll the ${label} sideways`}>
-          <button type="button" className="hs-btn" aria-label="Scroll left" disabled={pos <= 1} onClick={() => go(pos - step())}>◀</button>
+          <button type="button" className="hs-btn" aria-label="Scroll left" disabled={pos <= 1} onClick={() => go(pos - step())}><Icon name="chevronLeft" inline /></button>
           <span className="hs-end" aria-hidden="true">First column</span>
           <input type="range" className="hs-range" min={0} max={max} value={Math.min(pos, max)} aria-label={`Position in the ${label}`} aria-valuetext={`Scrolled ${Math.round((Math.min(pos, max) / max) * 100)} percent of the way across the ${label}`} title="Drag to move the table sideways"
             onChange={(e) => { const v = Number(e.target.value); if (box.current) box.current.scrollLeft = v; setPos(v); }} />
           <span className="hs-end" aria-hidden="true">Last column</span>
           <output className="hs-now" aria-hidden="true">{Math.round((Math.min(pos, max) / max) * 100)}%</output>
-          <button type="button" className="hs-btn" aria-label="Scroll right" disabled={pos >= max - 1} onClick={() => go(pos + step())}>▶</button>
+          <button type="button" className="hs-btn" aria-label="Scroll right" disabled={pos >= max - 1} onClick={() => go(pos + step())}><Icon name="chevronRight" inline /></button>
         </div>
       )
   );

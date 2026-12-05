@@ -72,10 +72,10 @@ function Body({ state, symbol, statement, name }: { state: Exclude<PrismCardStat
     <div className="dk-empty">
       <PrismGlyph parts={PRISM_PARTS.map(([k, n, c]) => ({ key: k, name: n, value: null, color: c }))} score={null} size={120} />
       <div className="dk-empty-t">
-        <h3>No Prism rating for {name} yet</h3>
+        <h3>No Prism score for {name} yet</h3>
         <p>Prism rates a company's financial health in four parts: Growth & Profitability, Valuation, Quality and Risk. It reads the latest filings and prices, which usually takes under half a minute the first time. It is being calculated now and the result then stays stored here.</p>
         <div className="dk-empty-a">
-          <button className={buttonClass("prism", "sm", "dk-b")} disabled={busy} onClick={() => run.mutate(false)}>{busy ? "Calculating…" : run.isError ? "Try again" : "Generate the Prism rating"} <Icon name="arrow" /></button>
+          <button className={buttonClass("prism", "sm", "dk-b")} disabled={busy} onClick={() => run.mutate(false)}>{busy ? "Calculating…" : run.isError ? "Try again" : "Generate the Prism score"} <Icon name="arrow" /></button>
           <Link className="pzs-link" to={`/prism/${encodeURIComponent(symbol)}`}>Open the Prism page for {symbol}</Link>
         </div>
         {status}
@@ -115,7 +115,7 @@ export function PrismCompare({ symbol, name, statement }: { symbol: string; name
   const head = (note?: string, st?: PrismLatest["rating"]["status"]) => <header className="dk-head"><div className="dk-ht"><span className="eyebrow">FinLit Prism</span><span className="tier gold">Gold</span>{note && <span className="dk-chip">{note}</span>}{st && <span className={"dk-chip pz-status " + st.toLowerCase().replace(" ", "-")}>{STATUS[st]}</span>}</div><div className="dk-hm"><Link to="/glossary#finlit-prism">What the score means</Link></div></header>;
   const ex = partsOf(EXAMPLE).parts;
   return (
-    <section className="report dk-card pz-right" id="prism" aria-label={`FinLit Prism rating for ${name}`}>
+    <section className="report dk-card pz-right" id="prism" aria-label={`FinLit Prism for ${name}`}>
       {state?.kind === "locked" ? (
         <OpenAccess.Provider value={false}>
           <Gate tier={PLAN_FOR_PRISM} title="Unlock FinLit Prism" points={PRISM_POINTS}>

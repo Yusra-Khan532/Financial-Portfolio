@@ -86,10 +86,12 @@ describe("one News Journal post (task #535)", () => {
 });
 
 describe("the strip on News & filings (task #535)", () => {
-  it("is one line that explains the journal while it has no posts", async () => {
-    show("/news", <JournalStrip />);
-    expect(await screen.findByText(/World and market news written by the FinLit team/)).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Open the journal →" }).getAttribute("href")).toBe("/news/journal");
+  it("is not drawn at all until the journal has a post (task #542, M5)", async () => {
+    const { container } = show("/news", <JournalStrip />);
+    await new Promise((done) => setTimeout(done, 80));          // the (empty) answer has arrived
+    expect(container.innerHTML).toBe("");
+    expect(document.querySelector(".nj-strip-empty")).toBeNull();
+    expect(screen.queryByText(/No posts yet/)).toBeNull();
   });
   it("shows the newest posts once there are some", async () => {
     data.posts = [CARD];

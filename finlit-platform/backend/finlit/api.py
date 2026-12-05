@@ -202,6 +202,11 @@ def install_error_handlers(app: FastAPI) -> None:
         return JSONResponse({"status": "bad_request", "detail": "That request has a value we cannot read."}, status_code=400, headers={"Cache-Control": "no-store"})
 
 
+UNIVERSE_FRESH_S = 180      # the screener list is rebuilt when a request finds it older than this (in the background: see `universe`)
+UNIVERSE_KEEP_S = 1800      # an unused copy goes after half an hour: the next visitor then waits for a build
+UNIVERSE_LOCK_S = 120       # one background rebuild per access level at a time
+
+
 def create_app(settings: Optional[Settings] = None, store: Optional[Store] = None) -> FastAPI:
     settings = settings or get_settings()
     problems = settings.validate()
@@ -209,16 +214,18 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         raise RuntimeError("Unsafe production configuration: " + "; ".join(problems))
 
     async def build_universe(level: str):
-        """Build the screener list for one access level and keep it in Redis (3 minutes)."""
+        """Build the screener list for one access level and keep it in Redis: fresh for UNIVERSE_FRESH_S, kept UNIVERSE_KEEP_S (see `universe`)."""
         rows = await app.state.store.screener_rows()
         scored = {r["symbol"] for r in rows if r.get("overall") is not None}
         stamps = [r["updated_at"] for r in rows if r.get("overall") is not None and hasattr(r.get("updated_at"), "date")]
         as_of = max(stamps).date().isoformat() if stamps else None     # when the newest score in this list was computed
         rows = rows + await app.state.store.light_rows()      # every listed company, so the screener counts all of them (unscored ones carry no figures but their price)
+        from .screener.data import dedupe
+        listed = len(dedupe(rows))   # task #542 (M70): the screener's own count (a BSE code row of a company also listed on NSE is one company), for every page
         showcase = set(settings.showcase_symbols)
         try:    # FinLit Prism: one small query (rating columns and the card, never the report); a plan below Gold only reads the showcase companies
             stored = prism_screen.cards(await app.state.store.prism_cards(None if level == "gold" else sorted(showcase)))
-            cover = prism_screen.coverage(await app.state.store.prism_coverage(), len(rows))
+            cover = prism_screen.coverage(await app.state.store.prism_coverage(), listed)
             cover["as_of"] = max((v["prism_at"] for v in stored.values() if v.get("prism_at")), default=None) if level == "gold" else None
             cover["tech_as_of"] = max((v["prism_tech_at"] for v in stored.values() if v.get("prism_tech_at")), default=None) if level == "gold" else None   # newest bar date the technical columns hold
             cover["per_night"] = prism.widen_per_night()
@@ -272,11 +279,11 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                     r[k] = round(r[k], 2)   # two decimals is all any list shows; it roughly halves the download
             out.append(r)
         out = redact_universe(out, level, showcase)
-        body = orjson.dumps({"rows": out, "as_of": as_of, "prism": cover})
+        body = orjson.dumps({"rows": out, "as_of": as_of, "prism": cover, "listed": listed})
         etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
         try:
-            await app.state.store.redis.hset(f"universe:{level}", mapping={"body": body, "etag": etag})
-            await app.state.store.redis.expire(f"universe:{level}", 180)
+            await app.state.store.redis.hset(f"universe:{level}", mapping={"body": body, "etag": etag, "built": f"{time.time():.0f}"})
+            await app.state.store.redis.expire(f"universe:{level}", UNIVERSE_KEEP_S)
         except Exception:
             pass
         return body, etag
@@ -344,6 +351,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                   docs_url="/api/docs" if docs else None, redoc_url=None,
                   openapi_url="/api/openapi.json" if docs else None)
     install_error_handlers(app)
+    app.state.universe_builds = set()     # background rebuilds of the screener list (see `universe`)
     # Last added runs first: headers wrap everything, then host check, CORS, rate limit, gzip.
     app.add_middleware(GZipMiddleware, minimum_size=1024, compresslevel=5)
     app.add_middleware(ModelGuardMiddleware, cookie=cookie_name(settings), header=settings.client_ip_header)
@@ -855,22 +863,56 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         stock screener (/api/screener/universe, Gold)."""
         return JSONResponse(RETIRED_SCORE, status_code=410, headers={"Cache-Control": "no-store"})
 
+    def universe_stale(built) -> bool:
+        try:
+            return time.time() - float(built) > UNIVERSE_FRESH_S
+        except (TypeError, ValueError):   # a copy from before the build time was kept: rebuild it once
+            return True
+
+    async def rebuild_universe_later(level: str) -> None:
+        """One rebuild of a stale copy, after this answer, by one request at a time (a Redis lock that lapses by itself)."""
+        try:
+            if not await app.state.store.redis.set(f"universe:{level}:building", "1", nx=True, ex=UNIVERSE_LOCK_S):
+                return
+        except Exception:
+            return       # the cache is busy: the stored copy is served and the next request tries again
+
+        async def run() -> None:
+            try:
+                await build_universe(level)
+            except Exception:
+                logging.getLogger("finlit.api").exception("screener universe: background rebuild (%s) failed; the stored copy stays", level)
+            finally:
+                try:
+                    await app.state.store.redis.delete(f"universe:{level}:building")
+                except Exception:
+                    pass
+        task = asyncio.create_task(run())
+        app.state.universe_builds.add(task)          # kept until done, so the task is not collected half-way
+        task.add_done_callback(app.state.universe_builds.discard)
+
     @app.get("/api/screener/universe")
     async def universe(request: Request):
         """Every scored company in one response; the website filters and compares in the browser.
-        Built once per few minutes and kept in Redis, one copy per access level (FinLit Prism is a Gold feature; the retired FinLit IQ's fields go to no plan)."""
+        Kept in Redis, one copy per access level (FinLit Prism is a Gold feature; the retired FinLit IQ's fields go to no plan).
+        Task #542 (item 1): the copy is fresh for UNIVERSE_FRESH_S; an older one is served at once and rebuilt after the answer (stale while
+        revalidate). It used to expire after 3 minutes, so a visitor (and the status page's check, every 5 minutes) usually found no copy and waited
+        6 to 9 seconds for a full build: the "Stock screener data" check (8 s) failed about a third of the time. Only a missing copy is built while
+        the visitor waits."""
         started = time.perf_counter()
         ctx = await current(request)
         level = "gold" if has(ctx.plan, "gold") or sees_all(ctx) else "silver" if has(ctx.plan, "silver") else "basic"     # FinLit Prism is a Gold feature
         redis = app.state.store.redis
         try:
-            hit = await redis.hmget(f"universe:{level}", ["body", "etag"])
+            hit = await redis.hmget(f"universe:{level}", ["body", "etag", "built"])
         except Exception:
-            hit = [None, None]
-        if hit[0] is None:
+            hit = [None, None, None]
+        if hit[0] is None or hit[1] is None:
             body, etag = await build_universe(level)
         else:
             body, etag = hit[0], hit[1].decode()
+            if universe_stale(hit[2]):
+                await rebuild_universe_later(level)
         response = cached(request, body, etag, CACHE_PRIVATE, started)
         response.headers["Vary"] = "Cookie"
         return response

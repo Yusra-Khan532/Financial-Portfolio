@@ -14,12 +14,13 @@ import { ratioSentence } from "../components/screener/CustomRatio";
 import { RatioDrawer, type Draft } from "../components/screener/RatioDrawer";
 import { EXAMPLES as RATIO_EXAMPLES, valueText } from "../lib/customRatio";
 import { apiSend } from "../lib/api";
-import { decodeRatios, encodeRatios, loadRatios, saveRatios, loadSavedRatios, storeSavedRatios, ratioLabel, type CustomRatio, activeCount, linkLevels, takenOffLine, cellTone, chipColumn, colourColumns, colourNote, dataLine, decodeState, emptyReason, encodeState, firstPeriod, fmtMetric, loadCols, norm, stack, standardColumns, storeCols, tableColumns, toBody, useCatalog, useReady, useScreen, type Catalog, type MetricInfo, type PState, type Range, type ReadyScreen } from "../lib/proscreen";
+import { decodeRatios, encodeRatios, loadRatios, saveRatios, loadSavedRatios, storeSavedRatios, ratioLabel, type CustomRatio, activeCount, linkLevels, takenOffLine, cellTone, chipColumn, colourColumns, colourNote, decodeState, emptyReason, encodeState, firstPeriod, fmtMetric, loadCols, norm, stack, standardColumns, storeCols, tableColumns, toBody, useCatalog, useReady, useScreen, type Catalog, type MetricInfo, type PState, type Range, type ReadyScreen, useScreenerDateLine } from "../lib/proscreen";
 import { screens, useSavedScreens, type SavedScreen } from "../lib/screens";
 import { CAP_BUCKETS } from "../lib/capBuckets";
 import { SizeNote } from "../components/SizeNote";
 import { useDocTitle } from "../lib/title";
 import { TIER, useUI, type Plan } from "../lib/ui";
+import { RowSkeleton } from "../components/ui";
 import { techBandOf, trendWord } from "../lib/scoreScreen";
 import { TableZoom } from "../components/TableZoom";
 import { Safe3D } from "../three/Safe3D";
@@ -291,7 +292,7 @@ export function ScreenerPro() {
     ...(f.macros ?? []).map((s) => ({ label: `Macro sector: ${s}`, clear: () => pickLevel("macros", s) })), ...(f.nsectors ?? []).map((s) => ({ label: `Sector: ${s}`, clear: () => pickLevel("nsectors", s) })),
     ...f.sectors.map((s) => ({ label: s, clear: () => toggle("sectors", s) })), ...f.industries.map((s) => ({ label: s, clear: () => toggle("industries", s) })),
     ...f.indices.map((s) => ({ label: data?.indices.find((i) => i.code === s)?.label || s, clear: () => toggle("indices", s) })), ...F.caps.map((s) => ({ label: `${s} cap`, clear: () => toggle("caps", s) })),
-    ...F.bands.map((s) => ({ label: `Prism rating: ${BAND_WORD[s] ?? s}`, clear: () => toggle("bands", s) })),
+    ...F.bands.map((s) => ({ label: `FinLit Prism: ${BAND_WORD[s] ?? s}`, clear: () => toggle("bands", s) })),
   ];
 
   const nFiltersOn = chips.filter((c) => !c.label.endsWith(" (column)")).length;   // task #383: the filters on, counted on the folded Show filters (the search is not a filter)
@@ -377,8 +378,9 @@ export function ScreenerPro() {
   const nFilters = numGroups.reduce((a, g) => a + g.n, 0);
   // task #415: the filters the dropdown list holds with their own range (shown, not locked); their range card is drawn only there
   const inTopics = new Set(numGroups.flatMap((g) => g.metrics.filter((m) => !m.hidden && !m.locked).map((m) => m.key)));
-  const asOfLine = dataLine(data?.pricesAt, data?.scoresAt);
-  const sub = nActive === 0 ? `every listed company, ${sort.key === "market_cap" && sort.dir === "desc" ? "biggest first" : "sorted by " + (SHORT[sort.key] ?? byKey.get(sort.key)?.label ?? "name")} · of ${listed} listed`
+  const asOfLine = useScreenerDateLine();   // task #542 (item 18): the screener family's one date line
+  // task #542 (M9b): while the list loads the heading and lines say so in words, never "…" in place of a count
+  const sub = !data ? "Loading every listed company and its figures…" : nActive === 0 ? `every listed company, ${sort.key === "market_cap" && sort.dir === "desc" ? "biggest first" : "sorted by " + (SHORT[sort.key] ?? byKey.get(sort.key)?.label ?? "name")} · of ${listed} listed`
     : `match all ${nActive} ${nActive === 1 ? "rule" : "rules"} · of ${listed} listed${onScreens.length ? ` · ${onScreens.length} ready-made ${onScreens.length === 1 ? "screen" : "screens"} on` : ""}${from ? ` · started from ${from}` : ""}`;
   const stdCount = shown.filter((k) => base.includes(k)).length, ruleCount = shown.length - stdCount;
 
@@ -390,7 +392,7 @@ export function ScreenerPro() {
 
 
         <button type="button" className={"btn ssw-rtoggle" + (rulesOpen ? "" : " min")} aria-expanded={rulesOpen} aria-controls="ssw-rules" onClick={() => setRulesOpen(!rulesOpen)}>
-          <span className="ssw-rt-ico" aria-hidden="true"><Icon name="layers" /></span><b>Filters</b>{nActive + nWaiting ? ` (${nActive + nWaiting})` : ""}{onScreens.length ? ` · ${onScreens.length} ${onScreens.length === 1 ? "screen" : "screens"} on` : ""} · {res.data ? `${nf(total, 0)} companies` : "…"} <i aria-hidden="true">{rulesOpen ? "▴" : "▾"}</i></button>
+          <span className="ssw-rt-ico" aria-hidden="true"><Icon name="layers" /></span><b>Filters</b>{nActive + nWaiting ? ` (${nActive + nWaiting})` : ""}{onScreens.length ? ` · ${onScreens.length} ${onScreens.length === 1 ? "screen" : "screens"} on` : ""} · {res.data ? `${nf(total, 0)} companies` : "loading"} <i aria-hidden="true">{rulesOpen ? "▴" : "▾"}</i></button>
 
         <div className={"ssw-work" + (rulesOpen ? "" : " rules-min")} style={{ "--side-w": `${sideW || SIDE.def}px` } as React.CSSProperties}>
           {/* task #383: hidden filters leave a slim vertical "Show filters" on the left (wide screens), as on the Mutual Fund Screener; the table takes the width */}
@@ -408,10 +410,10 @@ export function ScreenerPro() {
             <ReadyOn screens={onScreens} onOff={(id) => { const x = onScreens.find((o) => o.id === id); if (x) toggleScreen(x); }} />
             {nWaiting > 0 && <p className="ssw-wait" role="status">{nWaiting} {nWaiting === 1 ? "rule has" : "rules have"} no range yet: set one on {nWaiting === 1 ? "its card" : "their cards"} to narrow the list.</p>}
             {nActive === 0 || !funnel.length
-              ? <p className="ssw-funnel-0">All {listed} companies. Each rule narrows the list; this line then shows how many are left after each one.</p>
+              ? <p className="ssw-funnel-0">{data ? `All ${listed} companies.` : "Loading the companies."} Each rule narrows the list; this line then shows how many are left after each one.</p>
               : <ol className="ssw-funnel" aria-label="What is left after each rule"><li><b>{listed}</b></li>{funnel.map((s) => <li key={s.key} title={`after ${stepName(s.key)}`}><span aria-hidden="true">→</span><b>{nf(s.after, 0)}</b><span className="sr"> after {stepName(s.key)}</span></li>)}</ol>}
             {cat.isError && <div className="state"><p>The filters are not available right now. Please try again in a moment.</p><button className="btn" onClick={() => cat.refetch()}>Try again</button></div>}
-            {cat.isLoading && <div className="skeleton" style={{ height: 320 }} />}
+            {cat.isLoading && <RowSkeleton label="Loading the filters: size, sector, valuation, growth, debt, ownership and price trend…" rows={6} rowHeight={36} />}
             {data && <>
               {/* task #364: the search over every filter, near the top; it narrows the topic groups below at once (Enter opens the full list) */}
               <label className="ssw-size-q srt-find"><Icon name="search" /><span className="sr">Search every filter</span><input type="search" placeholder="Search filters, e.g. debt, ROE, promoter" value={find}
@@ -493,7 +495,7 @@ export function ScreenerPro() {
           <section className="card ssw-res" aria-label="Results">
             {pausedRatios > 0 && <p className="ssw-crnote" role="status">This screen uses a custom ratio, which comes with Gold and Platinum. The rest of its rules are applied.</p>}
             <div className="ssw-rhd">
-              <div className="ssw-ttl"><h2 aria-live="polite"><b>{res.isLoading || !res.data ? "…" : nf(total, 0)}</b> {total === 1 ? "company" : "companies"}</h2><p className="ssw-sub">{sub}</p></div>
+              <div className="ssw-ttl"><h2 aria-live="polite">{res.isLoading || !res.data ? "Companies" : <><b>{nf(total, 0)}</b> {total === 1 ? "company" : "companies"}</>}</h2><p className="ssw-sub">{sub}</p></div>
               <div className="ssw-acts">
                 <span className="ssw-pop">{/* task #500: the (i) sits in the Save screen box, beside the button (not inside it), so it still opens while the button waits for a rule */}
                   <span className="ssw-savebx"><button type="button" className="btn" aria-expanded={saveOpen === "save"} onClick={() => openSave("save")} disabled={!nActive} title={nActive ? undefined : "Add a rule first"}><Icon name="star" />Save screen</button>
@@ -511,7 +513,7 @@ export function ScreenerPro() {
               <input className="ssw-srch" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or symbol" aria-label="Search the results by name or symbol" />
               <span className="ssw-sp" />
               {res.data && total > 0 && <span className="ssw-pg">{nf(page * PAGE + 1, 0)}–{nf(Math.min(total, page * PAGE + rows.length), 0)} of {nf(total, 0)}</span>}
-              <span className="scr-cm"><button type="button" className="btn" aria-expanded={colMenu} onClick={() => setColMenu(!colMenu)}><Icon name="table" />Columns · {columns.length} ▾</button>
+              <span className="scr-cm"><button type="button" className="btn" aria-expanded={colMenu} onClick={() => setColMenu(!colMenu)}><Icon name="table" />Columns{data ? ` · ${columns.length}` : ""} ▾</button>
                 {colMenu && data && <div className="scr-colmenu pl-colmenu" role="menu">
                   <label className="scr-find sm" style={{ margin: "0 0 8px" }}><Icon name="search" /><input value={colFind} onChange={(e) => setColFind(e.target.value)} placeholder="Find a column" aria-label="Find a column" /></label>
                   {data.groups.map((g) => { const ms = (colFind.trim() ? rankMetrics(g.metrics, colFind) : g.metrics).filter((m) => !m.hidden || columns.includes(m.key)); return ms.length ? <div key={g.id}><div className="label">{g.label}</div>{ms.map((m) => <label key={m.key} className={m.locked ? "is-locked" : ""}><input type="checkbox" checked={columns.includes(m.key)} disabled={m.locked} onChange={() => toggleCol(m.key)} />{m.label}{m.locked && <Icon name="lock" />}</label>)}</div> : null; })}
@@ -519,7 +521,7 @@ export function ScreenerPro() {
             </div>
             {res.isError && err?.status !== 403 ? <div className="state"><h2>The screener is unavailable right now</h2><p>Please try again in a moment.</p><button className="btn" onClick={() => res.refetch()}>Try again</button></div>
               : res.isError ? <div className="state"><h2>That rule is part of a higher plan</h2><p>{err?.body?.detail}</p><button className="btn primary" onClick={() => ask((err?.body?.plan as Plan) || PLAN_FOR_SCREENER, err?.body?.detail || "")}>See the plan</button></div>
-              : !res.data ? <div className="skeleton" style={{ height: 380 }} aria-busy="true" /> : (
+              : !res.data ? <RowSkeleton label="Loading the companies and their figures…" rows={9} rowHeight={44} /> : (
                 <>
                   {total === 0 && tight && <div className="ssw-zero" role="status"><b>No company passes every rule.</b> {stepName(tight.key)} is the tightest: it leaves none of the {nf(tight.before, 0)} companies before it.
                     <button type="button" className="btn" onClick={() => removeStep(tight.key)}>Remove {stepName(tight.key)}</button></div>}

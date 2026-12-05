@@ -99,8 +99,10 @@ describe("S19 on an open screen", () => {
     const line = tr[0].querySelector("td.psx-co small, .psx3-co small")?.textContent ?? "";
     expect(line).toMatch(/^Large cap/);
     expect(tr[0].querySelector(".psx3-since")!.textContent).toBe("since 11 Nov");
-    expect(tr[0].querySelector(".psx3-w")!.textContent).toBe("Strong");
-    expect(tr[1].querySelector(".psx3-w")!.textContent).toBe("Average · provisional");
+    // task #542 item 54: the score is the one badge, its word inside it (provisional after the word)
+    expect(tr[0].querySelector(".sbx .sbx-w")!.textContent).toBe("Strong");
+    expect(tr[1].querySelector(".sbx .sbx-w")!.textContent).toBe("Average");
+    expect(tr[1].querySelector(".sbx .sbx-st")!.textContent).toBe("provisional");
     const sinceTd = tr[0].querySelector(".psx3-since")!.closest("td")!;
     expect(sinceTd.getAttribute("title") ?? sinceTd.querySelector("[title]")?.getAttribute("title")).toMatch(/On the list since the first saved list, 11 Nov/);
     fireEvent.click(box);

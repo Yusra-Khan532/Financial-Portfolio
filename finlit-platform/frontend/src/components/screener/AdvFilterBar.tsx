@@ -13,6 +13,7 @@ import { LABEL_WORD, PRISM_LABELS, PRISM_PARTS, type PrismRangeKey } from "../..
 import { HighFilter, highActive } from "./HighFilter";
 import type { Screener } from "./useScreener";
 import { SizeNote } from "../SizeNote";
+import { OwnModelMark } from "../OwnModelMark";
 import "../../styles/advfx.css";
 
 type Open = string | null;
@@ -95,8 +96,8 @@ function PrismDrop({ s, open, setOpen }: { s: Screener; open: Open; setOpen: (o:
     <Drop id="prism" open={open} setOpen={setOpen} label="Prism score" n={n} wide title="Prism score" desc="Describes financial health and price trend from filings and prices; not a recommendation."
       foot={<><button type="button" className="fx-lnk" disabled={!n} onClick={() => setDraft((d) => withoutScoreFilters(d))}>Clear score filters</button><span>{n ? `${n} on` : "Counts are for this list"}</span></>}>
       <div className="fx-list afx-sf">
-        <section className="afx-sfs" aria-labelledby="afx-rt"><h4 id="afx-rt">Fundamental rating</h4>
-          <div className="afx-bands" role="group" aria-label="Prism fundamental rating">
+        <section className="afx-sfs" aria-labelledby="afx-rt"><h4 id="afx-rt">FinLit Prism<OwnModelMark /></h4>
+          <div className="afx-bands" role="group" aria-label="FinLit Prism">
             {PRISM_LABELS.map((l) => { const on = draft.labels.includes(l), cnt = c.labels[l];
               return <label key={l} className={"afx-bchk" + (!cnt && !on ? " fx-zero" : "")}><input type="checkbox" checked={on} disabled={!cnt && !on} onChange={() => s.setLabel(l)} /><span className={ratingCls(l)}>{LABEL_WORD[l]}</span><small>{nf(cnt, 0)}</small></label>; })}
           </div>

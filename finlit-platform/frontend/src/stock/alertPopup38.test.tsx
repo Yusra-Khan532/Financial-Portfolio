@@ -1,15 +1,14 @@
 // @vitest-environment jsdom
-// Developer file 38 (founder, 24 Nov 2026): "the 'worth a closer look' one was a pop-up, that comes when we passed or reached section 5 of the company
-// report and disappears when we have scrolled the whole section 5, or if the user wants to cancel the pop-up can do that with the x button."
-// The layer is rendered as on the company report (the results bar, then section 05) and the reader's scrolling is played by moving the two boxes.
-// Founder, 26 Nov 2026: "why is there a pop on section 3, it opens when we reach section 5 and closes when section 5 ends": the card waits until the
-// section's start is in the top 35% of the screen (it came up at 70% before, over the section above, and stayed over it on the way back up).
+// The "Worth a closer look" earnings card on the company report. Developer file 38 (founder, 24 Nov 2026) made it a pop-up that came up by itself when
+// the reader reached the quarter section. The team's dev pack 5.4.2 (task #542, M7, 5 Dec 2026): it covered the numbers; it opens only on click,
+// anchored beside the table. The layer is rendered as on the company report (the results bar, then the quarter section) and the reader's scrolling
+// is played by moving the two boxes.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Financials, Table } from "../lib/api";
-import { PlFlagsLayer, zoneOf } from "./PlFlagsLayer";
+import { PlFlagsLayer } from "./PlFlagsLayer";
 
 const tbl = (t: unknown) => ({ unit: "Cr", period: "yearly", ...(t as object) }) as Table;
 // KOTAKBANK's reported figures, as in PlFlagsLayer.test.tsx: one alert ("worth a closer look")
@@ -20,8 +19,8 @@ const FIN = {
     rows: { revenue: [17248.31, 17198.74, 17506.8, 17827.36, 18354.57, 19855.87], net_profit: [4472.18, 4468.27, 4924.29, 5423.15, 5480.46, 5645.38] } }) },
 } as unknown as Financials;
 
-const VH = 800, SEC = 1600;     // a screen 800 px high; section 05 is 1,600 px tall
-let barTop = 2000;              // where the results bar (just above section 05) is on screen; the section starts 40 px under it
+const VH = 800, SEC = 1600;
+let barTop = 2000;
 const rect = (top: number, h: number) => ({ top, bottom: top + h, left: 0, right: 1000, width: 1000, height: h, x: 0, y: top, toJSON: () => ({}) }) as DOMRect;
 
 beforeEach(() => {
@@ -34,71 +33,68 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
-const page = () => render(<main><PlFlagsLayer f={FIN} lender /><section className="block"><div className="sh" id="quarter">05 · Latest quarter</div></section></main>);
+const page = () => render(<main><PlFlagsLayer f={FIN} lender /><section className="block"><div className="sh" id="quarter">04 · Latest quarter</div><table><tbody><tr><td>Revenue</td></tr></tbody></table></section><p id="away">elsewhere</p></main>);
 const scrollTo = (top: number) => act(() => { barTop = top; window.dispatchEvent(new Event("scroll")); });
 const card = () => document.querySelector(".plf-note");
-const edge = () => document.querySelector(".plf-edge");
+const details = () => screen.getByRole("button", { name: /Show details|Hide details/ });
 
-describe("the earnings alert pops up over section 05, from its start to its end", () => {
-  it("nothing shows before the reader reaches section 05", () => {
+describe("the earnings card opens only on click (task #542, M7)", () => {
+  it("never opens by itself: not before the quarter table, not on it, not after it, not on landing in the middle of it", () => {
     page();
-    expect(card()).toBeNull(); expect(edge()).toBeNull();
-    scrollTo(700);                                                   // the section's start is just under the fold
-    expect(card()).toBeNull();
-    scrollTo(400);                                                   // half-way up the screen: the section above still fills the top half
+    for (const top of [700, 250, -700, -SEC + 100, -3000, 350]) { scrollTo(top); expect(card()).toBeNull(); }
+    expect(document.querySelector(".plf-edge")).toBeNull();                        // no edge tab either
+    cleanup(); barTop = -600; page();
     expect(card()).toBeNull();
   });
 
-  it("pops up when section 05 is reached, as a floating card", () => {
-    page(); scrollTo(250);                                           // the section's start in the top 35% of the screen
-    expect(card()).not.toBeNull();
+  it("Show details opens it inside the results bar (anchored there, beside the table), and the button says it is open", () => {
+    page(); scrollTo(250);
+    fireEvent.click(details());
+    const c = card()!;
+    expect(c).not.toBeNull();
     expect(screen.getByText("Worth a closer look")).toBeTruthy();
-    expect(card()!.classList.contains("plf-floating")).toBe(false);  // the in-place pop-up; .plf-floating is only the one opened from the edge tab
+    expect(c.parentElement!.classList.contains("plf-bar")).toBe(true);
+    expect(details().getAttribute("aria-expanded")).toBe("true");
+    expect(details().getAttribute("aria-controls")).toBe(c.id);
+    expect(details().textContent).toBe("Hide details");
   });
 
-  it("stays while the reader is anywhere inside section 05, and goes once the whole of it has been scrolled past", () => {
-    page(); scrollTo(250);
-    scrollTo(-700); expect(card()).not.toBeNull();                   // the middle of the section
-    scrollTo(-SEC - 40 + 200); expect(card()).not.toBeNull();        // its last 200 px still on screen
-    scrollTo(-SEC - 40 + 100); expect(card()).toBeNull();            // its end has gone up under the page header
-    expect(edge()).not.toBeNull();                                   // the tab on the right edge brings it back (desktop)
-  });
-
-  it("comes back each time the reader returns to section 05 (founder, 5 Nov), and goes when they scroll back above it", () => {
-    page(); scrollTo(250); scrollTo(-3000);
+  it("closes by its x, by Esc, by a click outside it, or by the button again, and scrolling never brings it back", () => {
+    page();
+    fireEvent.click(details()); fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(card()).toBeNull();
-    scrollTo(-900); expect(card()).not.toBeNull();
-    scrollTo(350); expect(card()).toBeNull();                        // back up: the section above fills the top of the screen again
-  });
-
-  it("the x cancels it: it does not come back on scrolling, until Show details is pressed", () => {
-    page(); scrollTo(250);
-    fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
-    expect(card()).toBeNull(); expect(edge()).toBeNull();
-    scrollTo(-3000); scrollTo(-500);
+    expect(document.activeElement).toBe(details());                                  // focus goes back to the button
+    fireEvent.click(details()); fireEvent.keyDown(document, { key: "Escape" });
     expect(card()).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Show details" }));
+    fireEvent.click(details()); fireEvent.pointerDown(document.getElementById("away")!);
+    expect(card()).toBeNull();
+    fireEvent.click(details()); fireEvent.pointerDown(card()!);                      // a click inside keeps it
     expect(card()).not.toBeNull();
+    fireEvent.click(details());
+    expect(card()).toBeNull();
+    scrollTo(250); scrollTo(-900);
+    expect(card()).toBeNull();
   });
 
-  it("a reader who lands in the middle of section 05 (a reload part-way down, a fast fling) gets it too; before, only the results bar passing through the screen showed it", () => {
-    barTop = -600; page();
-    expect(card()).not.toBeNull();
-  });
-
-  it("section 05 is measured by its own box, not by the card or the edge tab that sit between it and the bar", () => {
-    page(); scrollTo(400);
-    const bar = document.querySelector<HTMLElement>(".plf-bar")!;
-    expect(zoneOf(bar)).toEqual([400, 400 + 40 + SEC]);
+  it("the highlights do not wait for the card: they follow the switch alone", () => {
+    const rows = <tbody><tr><td>Revenue</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Net profit</td><td>1</td><td>1</td><td>1</td></tr></tbody>;
+    render(<main><PlFlagsLayer f={FIN} lender /><div><div id="financials"><table><thead><tr><th>Line</th><th>FY24</th><th>FY25</th><th>FY26</th></tr></thead>{rows}</table></div>
+      <div id="quarter"><table><thead><tr><th>Line</th><th>Jun 2026</th><th>Sep 2025</th><th>Sep 2026</th></tr></thead>{rows}</table></div></div></main>);
+    expect(card()).toBeNull();
+    expect(document.querySelector("tr[data-flag-row]")).not.toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Turn highlights off" }));
+    expect(document.querySelector("tr[data-flag-row]")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Turn highlights on" }));
   });
 });
 
-describe("the stylesheet: a pop-up, never a card in the page", () => {
+describe("the stylesheet: anchored to its bar, never fixed over the page", () => {
   const css = readFileSync(resolve(__dirname, "../styles/plflags.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-  it("the card is fixed over the page, with its drop-in animation; no rule puts it into the page flow", () => {
+  it("the card is placed under the results bar, which is its anchor; no rule fixes it to the screen", () => {
     const base = css.match(/^\.plf-note\s*\{([^}]*)\}/m)![1];
-    expect(base).toMatch(/position:\s*fixed/);
-    expect(base).toMatch(/animation:\s*plf-drop/);
-    expect(css).not.toMatch(/\.plf-note[^{]*\{[^}]*position:\s*(relative|static)/);
+    expect(base).toMatch(/position:\s*absolute/);
+    expect(base).toMatch(/right:\s*0/);
+    expect(css).not.toMatch(/\.plf-note[^{]*\{[^}]*position:\s*fixed/);
+    expect(css).not.toMatch(/plf-drop/);
   });
 });

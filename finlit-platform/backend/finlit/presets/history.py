@@ -24,7 +24,7 @@ SPLIT_DOWN, SPLIT_UP = -40.0, 60.0     # a one-session move beyond this is not t
 # the reason a company left a screen, in the screen's own words; never a number. The first rule (in the screen's order) the company no longer meets decides.
 REASONS: Tuple[Tuple[str, str], ...] = (
     ("market cap", "its market cap fell below the screen's size"), ("full year", "it no longer has a full year of prices"), ("1-year return", "its one-year run went past the screen's limit"),
-    ("prism score", "its Prism rating weakened"), ("technical", "its trend weakened"), ("trend", "its trend weakened"),
+    ("prism score", "its Prism score weakened"), ("technical", "its trend weakened"), ("trend", "its trend weakened"),
     ("quality", "its Quality score weakened"), ("growth", "its Growth score weakened"), ("profitab", "its Profitability score weakened"), ("balance", "its Balance sheet score weakened"),
     ("risk", "its Risk score weakened"), ("valuation", "its Valuation score moved out of range"), ("52-week high", "it fell further below its 52-week high"),
     ("below the high", "it fell further below its 52-week high"), ("breakout", "its close above the range is no longer recent"), ("above its range", "its close above the range is no longer recent"), ("range top", "it moved away from the range top it closed above"), ("since then", "it moved away from its highest close since then"), ("9-day", "it moved away from its 9-day average"),

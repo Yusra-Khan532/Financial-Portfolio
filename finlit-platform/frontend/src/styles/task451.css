@@ -5,4 +5,4 @@
    every other figure. Task #519 (team, 5 Dec 2026: "we need to remove these 'G' whereveer in this mutual fund screener"): no small "G" after it either, so
    its rules (.mf-gfig, .mf-gmark) are gone from the screener. */
 .mfs-table td .mfs-grf451 { display: inline; font-style: normal; cursor: help; }
-.mfs-table td .mfs-pv.mfs-pv-inh { font-style: normal; }
+.mfs-table td :is(.mfs-pv, .sbx).mfs-pv-inh { font-style: normal; }   /* task #542 (item 54): the score is the one badge (.sbx) */

@@ -5,7 +5,7 @@
 // the pager (P7), Left the list (P8, a drop-down) and the disclaimer; Expand table opens the whole list over the window (P10).
 import { capBucket } from "../../../lib/capBuckets";
 import { titleOf, subOf, codeNote, exchangeTag } from "../../../lib/companyLabel";
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ChartPanel, type PanelDisc, type PanelRow } from "../ChartPanel";
 import { ChartCards, MiniChart } from "../ChartCards";
@@ -14,6 +14,8 @@ import { NO_BAR, barCount, detailPath, readScreenView, saveScreenView, useAsOn, 
 import { Link, useNavigate } from "react-router";
 import { ApiError, apiGet } from "../../../lib/api";
 import { pulseSay, pulseWord } from "../../../lib/pulseWords";
+import { COLOUR, OF_CODE } from "../../../lib/pulsePack";
+import { CORNER_WORD } from "../../../lib/rotation";
 import { Icon } from "../../../lib/icons";
 import { cr, dateIN, nf, MINUS } from "../../../lib/format";
 import { useUI } from "../../../lib/ui";
@@ -32,9 +34,14 @@ import "../../../styles/psx45.css";   // task #504 (developer file 45, S13-S15):
 import { formatSigned, trendTone } from "../../../lib/trendTone";
 import { useScreenTable } from "./screenTable";
 import { CoLogo } from "../../CoLogo";
+import { PrismBadge } from "../../ScoreBadge";
 import { INFO, INFO_ASON_GAINERS, INFO_BAND_DISCOVER, INFO_BAND_LIST, INFO_BAND_SCREEN, INFO_BAND_SECTOR, PsxInfo } from "./PsxInfo";
 import { isFeatured, Shine } from "./ScreensStrip";
 import { DateBar, Dropdown, SummaryLine, ExpandLayer, FilterChips, FilterMenus, IndustryBoard, LeftDrop, Opt, SelectionBar, day } from "./ScreenParts";
+// Task #542 (item 67): the Sector reading chips take Sector Pulse's colour map (lib/pulsePack COLOUR), the one map every page uses; the screener had its own,
+// with Below trend red and Losing steam amber, the reverse of Sector Pulse's legend. The rotation box is named from its code (lib/rotation CORNER_WORD), so a
+// list stored before the box was renamed still reads "Behind and slowing".
+export const pulseInk = (code: unknown): CSSProperties | undefined => { const k = OF_CODE[String(code) as keyof typeof OF_CODE]; return k ? ({ "--pls": COLOUR[k] } as CSSProperties) : undefined; };
 
 /** What Top gainers says while fewer than two closes are stored (task #64, D-2: the handover's words). */
 export const GAINERS_EMPTY = "No company has joined a list since FinLit began storing lists on 11 Nov 2026. Top gainers fills in from the next close.";
@@ -134,6 +141,19 @@ export function scoreWord(r: PresetRow): string | null {
   const st = typeof r.prism_status === "string" && r.prism_status.trim() && !/^rated$/i.test(r.prism_status.trim()) ? r.prism_status.trim().toLowerCase().replace(/_/g, " ") : null;
   return w && st ? `${w} · ${st}` : w ?? (st ? st[0].toUpperCase() + st.slice(1) : null);
 }
+/** Task #542 (item 54): a row's FinLit Prism as the one score badge ("81 Strong"), with the status beside it when it is not "Rated"; null without a score. */
+export function prismBadgeOf(r: PresetRow): ReactNode {
+  if (typeof r.prism_final !== "number") return null;
+  const st = typeof r.prism_status === "string" && r.prism_status.trim() && !/^rated$/i.test(r.prism_status.trim()) ? r.prism_status.trim().toLowerCase().replace(/_/g, " ") : null;
+  return <PrismBadge score={r.prism_final} label={typeof r.prism_label === "string" ? r.prism_label : null} provisional={st === "provisional"} size="sm" />;
+}
+const PRISM_KEYS = new Set(["prism_final", "prism_label"]);
+/** The screen's own first figure, as the list and the chart cards show it: a Prism column is the score badge under "Prism score" (task #542, items 54
+ *  and 55: it read "Prism rating Strong"); any other column its own label and format. */
+export function ownFigure(c: PresetColumn, r: PresetRow): [string, ReactNode] | null {
+  if (PRISM_KEYS.has(c.key)) { const b = prismBadgeOf(r); return b ? ["Prism score", b] : null; }
+  return r[c.key] != null ? [c.label, <CellValue key="f" v={r[c.key]} f={c.format} k={c.key} />] : null;
+}
 const SHORT_HEAD: Record<string, string> = { prism_fundamental: "Growth" };   // S19, as in the main table (S7): the full name in title and aria-label
 
 /** The columns shown (pack P4.5): the screen's columns less those switched off; the Returns group and Latest price only when switched on. */
@@ -213,13 +233,13 @@ function Table({ d, cols: given, rows, sort, setSort, onDay, latest, picked, set
     if (c.key === "disc_stage") return <td key={c.key} className="psx-a-left">{r.disc_placed === false ? <span className="psx3-mute">Not placed</span> : <CellValue v={v} f={c.format} />}</td>;
     if (c.key === "sr_industry" && typeof v === "string") return <td key={c.key} className="psx-a-left psx3-sr"><b>{v}</b>
       {typeof r.sr_rank === "number" && <small>rank {nf(r.sr_rank, 0)}{typeof r.sr_ranked === "number" ? ` of ${nf(r.sr_ranked, 0)}` : ""}{typeof r.sr_rank_4w === "number" && r.sr_rank_4w !== 0 ? ` · ${r.sr_rank_4w > 0 ? "▲" : "▼"}${nf(Math.abs(r.sr_rank_4w), 0)} in 4 wk` : ""}</small>}</td>;
-    if (c.key === "sr_rotation" && typeof v === "string") return <td key={c.key} className="psx-a-left psx3-sr"><span className={"psx3-rot is-" + String(r.sr_corner ?? "")}>{v.split(" · ")[0]}</span>{v.includes(" · ") && <small>{v.split(" · ")[1]} in it</small>}</td>;
-    if (c.key === "sr_pulse" && typeof v === "string") return <td key={c.key} className="psx-a-left psx3-sr"><span className={"psx3-pls is-" + String(r.sr_pulse_code ?? "")} title={pulseSay(r.sr_pulse_code as string) ?? undefined}>{pulseWord(r.sr_pulse_code as string, v)}</span>
+    if (c.key === "sr_rotation" && typeof v === "string") return <td key={c.key} className="psx-a-left psx3-sr"><span className={"psx3-rot is-" + String(r.sr_corner ?? "")}>{CORNER_WORD[String(r.sr_corner)] ?? v.split(" · ")[0]}</span>{v.includes(" · ") && <small>{v.split(" · ")[1]} in it</small>}</td>;
+    if (c.key === "sr_pulse" && typeof v === "string") return <td key={c.key} className="psx-a-left psx3-sr"><span className={"psx3-pls is-" + String(r.sr_pulse_code ?? "")} style={pulseInk(r.sr_pulse_code)} title={pulseSay(r.sr_pulse_code as string) ?? undefined}>{pulseWord(r.sr_pulse_code as string, v)}</span>
       <small>{[typeof r.sr_above50 === "number" ? `${nf(r.sr_above50, 0)}% above 50-day` : null, typeof r.sr_rebound === "string" ? `last broad bounce ${r.sr_rebound}` : null].filter(Boolean).join(" · ")}</small></td>;
     if (c.key === "sr_peer" && typeof v === "string") return <td key={c.key} className="psx-a-left"><span className={"psx3-peer is-" + v.toLowerCase().replace(/\s+/g, "-")}>{v}</span></td>;
     if (c.key === "sr_tailwinds" && typeof v === "number") return <td key={c.key} className="psx-a-right"><span className={"psx3-twn is-" + Math.round(v)} title={`${nf(v, 0)} of the 4 facts line up`}>{nf(v, 0)}<small> of 4</small></span></td>;
-    if (slim && c.key === "prism_final") { const w = scoreWord(r);   // task #504 (S19): the word under the score (the Prism rating and Rating status columns repeated it)
-      return <td key={c.key} className={"psx-a-" + alignOf(c) + hatch}><CellValue v={v} f={c.format} k={c.key} />{w && <small className="psx3-w">{w}</small>}</td>; }
+    if (slim && c.key === "prism_final") { const b = prismBadgeOf(r), w = b ? null : scoreWord(r);   // task #504 (S19) and #542 (item 54): the score badge, number then word
+      return <td key={c.key} className={"psx-a-" + alignOf(c) + hatch}>{b ?? <CellValue v={v} f={c.format} k={c.key} />}{w && <small className="psx3-w">{w}</small>}</td>; }
     if (c.key === "joined" && typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v)) return <td key={c.key} className={"psx-a-left" + hatch}>{day(v)}</td>;   // task #504 (S14): "1 Dec", as the Added column
     if (c.key === "added_on") return <td key={c.key} className="psx-a-left">{typeof v === "string" ? day(v) : <CellValue v={v} f="text" />}{r.added_baseline === true && <small className="psx3-sub">first saved list</small>}</td>;
     return <td key={c.key} className={"psx-a-" + alignOf(c) + hatch}><CellValue v={v} f={c.format} k={c.key} /></td>;
@@ -527,11 +547,11 @@ export function ScreenView({ route }: { route: PresetRoute }) {
               <ChartCards perRow={perRow} series={prices.data} loading={prices.isLoading} onOpen={(r) => setChart(r)}
                 rows={wallRows.map((r, i) => ({ ...openRow(r), rank: typeof r.rank === "number" ? r.rank : (d.offset ?? 0) + cardPage * CARDS + i + 1, top: r.top === true, change: typeof r.ret_1d === "number" ? r.ret_1d : null, prism: typeof r.prism_final === "number" ? r.prism_final : null,
                   ret3m: typeof r.ret_3m === "number" ? r.ret_3m : null, lt: trendWord(typeof r.prism_lt_score === "number" ? r.prism_lt_score : null),
-                  figure: ownCol && r[ownCol.key] != null ? [ownCol.label, <CellValue key="f" v={r[ownCol.key]} f={ownCol.format} k={ownCol.key} />] : null }))} />
+                  figure: ownCol ? ownFigure(ownCol, r) : null }))} />
               {rows.length > CARDS && <div className="pm-pager psx-wallpg"><button type="button" className="btn" disabled={cardPage === 0} onClick={() => setCardPage((p) => p - 1)}>Previous</button>
                 <span>Page {cardPage + 1} of {Math.ceil(rows.length / CARDS)}</span><button type="button" className="btn" disabled={(cardPage + 1) * CARDS >= rows.length} onClick={() => setCardPage((p) => p + 1)}>Next</button></div>}</>
               : view === "list" && banded ? <ListChart rows={rows} pick={pick} onPick={setPick} toPanel={openRow} listDay={d.asOf ? String(d.asOf).slice(0, 10) : null} first={d.offset ?? 0} count={d.count} topCount={d.topCount}
-                  figure={ownCol ? { label: ownCol.label, show: (r) => <CellValue v={r[ownCol.key]} f={ownCol.format} k={ownCol.key} /> } : null} />
+                  figure={ownCol ? { label: PRISM_KEYS.has(ownCol.key) ? "Prism score" : ownCol.label, show: (r) => (PRISM_KEYS.has(ownCol.key) ? prismBadgeOf(r) : null) ?? <CellValue v={r[ownCol.key]} f={ownCol.format} k={ownCol.key} /> } : null} />
               : <TableBox><Table {...tableProps} cols={shown} rows={rows} first={d.offset ?? 0} spark={banded && cols.spark ? prices.data ?? {} : undefined} slim /></TableBox>}
             <SelectionBar n={picked.length} maxCompare={maxCompare} onCompare={() => nav(`/compare?c=${picked.join(",")}`)} onWatch={addPicked} onClear={() => setPicked([])} />
             {paged && range && <Pager d={d} range={range} busy={q.isFetching} goTo={goTo} />}

@@ -1,18 +1,19 @@
 /* Markets today (pages/MarketsToday.tsx, docs/MOBILE-APP.md). Compact, charts first, more room between blocks (the team's notes on the sample).
    Scoped to .mkt (class prefix mkt-, checked unused elsewhere). Works at every width; drawn for phones first. */
-.mkt { max-width: 760px; padding-top: 10px; padding-bottom: 16px; }
+/* task #542, items 19 and 39: the standard page width (the site's .wrap) and the standard page header card (PageHeader); two columns on a wide screen */
+.mkt { padding-top: 10px; padding-bottom: 16px; }
+.mkt-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 28px; }   /* one column that never grows past the page (an auto column took the chart's width: 1,454 px sideways at 390 px) */
+@media (min-width: 1100px) {
+  .mkt-cols { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
+  .mkt-col > .mkt-sec:first-child { margin-top: 0; }
+  .mkt-col .mkt-hs { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; }   /* in a column the rows stop at its edge, not the screen's */
+}
 /* the mood card wears .sx, so its bar uses Sector Pulse's own state colours (sectors.css), in both themes */
 .mkt-mood.sx { padding: 14px; }
 .mkt .num { font-variant-numeric: tabular-nums; }
 .mkt .up { color: var(--gain); } .mkt .dn { color: var(--loss); }
-.mkt-hello { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 4px 2px 12px; }
-.mkt-hello h1 { margin: 0; }   /* ui-title: the page title role (24px on a phone, mobile-app.css) */
-.mkt-hello p { margin: 0; font-size: var(--fs-12); color: var(--faint); white-space: nowrap; }
 .mkt-card { display: block; background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 14px; color: var(--text); text-decoration: none; }
 a.mkt-card:focus-visible, .mkt-ix:focus-visible, .mkt-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.mkt-skel { min-height: 96px; background: linear-gradient(90deg, var(--s1), var(--s2), var(--s1)); background-size: 200% 100%; animation: mkt-sh 1.4s linear infinite; }
-@keyframes mkt-sh { to { background-position: -200% 0; } }
-@media (prefers-reduced-motion: reduce) { .mkt-skel { animation: none; } }
 .mkt-why { margin: 0; font-size: var(--fs-13); color: var(--muted); line-height: 1.5; }
 .mkt-why a { color: var(--gold); }
 

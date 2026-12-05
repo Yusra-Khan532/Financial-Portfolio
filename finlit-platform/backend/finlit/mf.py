@@ -2184,9 +2184,9 @@ async def cached_json(request: Request, kind: str, key: str, build, ttl: int = 9
 
 
 async def _facts(conn) -> dict:
-    """The data date and last-updated time every page shows."""
+    """The data date and last-updated time every page shows. The data date is the date of the NAV in use (task #542, M62: see screen_spec.NAV_IN_USE)."""
     ref = await _meta(conn, "refresh") or {}
-    newest = await conn.fetchval("SELECT max(nav_date) FROM mf_schemes WHERE active")
+    newest = await conn.fetchval(f"SELECT {screen_spec.NAV_IN_USE}")  # nosec B608 - a fixed SQL constant, no input
     return {"dataDate": iso(newest) or ref.get("navDate"), "updatedAt": ref.get("at"), "source": SOURCE, "disclaimer": DISCLAIMER, "excludedAmcs": list(MF_EXCLUDED_AMCS)}
 
 
@@ -2457,6 +2457,7 @@ async def detail_payload(app, row) -> dict:
         from .mf_lineage import notes as lineage_notes
         earlier = await lineage_notes(conn, row["code"])   # task #281: the history includes an earlier code's NAVs (a takeover gave the scheme a new code)
         gsib = (await growth_siblings(conn, [row["code"]])).get(row["code"]) if row["option_class"] != "Growth" else None
+        etf = await conn.fetchval(f"SELECT ({ETF_OF_SCHEME}) FROM mf_schemes s WHERE s.code = $1", row["code"])  # nosec B608 - a fixed sub-query; the code is bound
     empty = {"value": None, "kind": "absolute", "from": None, "why": returns_note(row, source, bool(days))}
     ret = returns_json(m) if m else {k: {**empty, "kind": "cagr" if mo > 12 else "absolute"} for k, mo, _ in HORIZONS}
     if not m:
@@ -2478,7 +2479,15 @@ async def detail_payload(app, row) -> dict:
                         "navDate": iso(k["nav_date"]), "active": k["active"], "isin": k["isin"] or None} for k in kin],   # task #183: each option by its ISIN
             "growthReturns": gsib, "growthReturnsWhy": NO_GROWTH_SIBLING if row["option_class"] != "Growth" and gsib is None else None,   # task #281
             "sip": sip_block(row),   # task #484: the SIP return (XIRR) on the fund's own page, the same figures as the list and the screener
-            "notAvailable": await scheme_not_available(app, row), **facts}
+            "notAvailable": await scheme_not_available(app, row),
+            "etfSymbol": etf,   # task #542 (item 14): set for an ETF; the app opens /etfs/<symbol>, its one page
+            **facts,
+            "dataDate": iso(row["nav_date"]) or facts["dataDate"]}   # task #542 (M62): a fund's page is dated by the NAV it shows
+
+
+# Task #542 (item 14): an ETF has one page, /etfs/<symbol>. AMFI files every ETF as a scheme too (NIFTYBEES is scheme 140084), so its scheme code is
+# matched to its exchange symbol by ISIN (etf_funds holds the ETFs listed on NSE, by ISIN). Used as a sub-query on mf_schemes aliased `s`.
+ETF_OF_SCHEME = "SELECT e.symbol FROM etf_funds e WHERE e.isin IN (s.isin, s.isin_reinvest) ORDER BY e.active DESC, e.symbol LIMIT 1"
 
 
 SIP_WHY_IDCW = "Not worked out for an IDCW (payout) option: each payout lowers the NAV. See the Growth option of the same fund."
@@ -2772,6 +2781,8 @@ async def detail(request: Request, code: str) -> Response:
         hot = await store.redis.get(f"mf:hot:d:{code}")   # a hot scheme: finished page, no database work
     except Exception:
         hot = None
+    if hot is not None and b'"etfSymbol"' not in (hot if isinstance(hot, bytes) else str(hot).encode()):
+        hot = None   # task #542 (item 14): a page built before the ETF link was added is rebuilt below (the nightly hot set catches up)
     if hot is not None:
         return Response(content=hot, media_type="application/json", headers={"Cache-Control": CACHE_HEADER, "ETag": etag_for(hot), "X-MF-Path": "hot"})
 

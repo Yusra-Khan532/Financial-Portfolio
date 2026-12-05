@@ -1,5 +1,6 @@
 // /fund-score-screener (Gold): every scored fund with the Mutual Fund Score, its four parts and the facts beside them; filters, quick views,
 // sorting, CSV, compare tick-boxes, and a category leaderboard tab. Plans below Gold get the upgrade page and no request is made for any score.
+import { FundScoreBadge } from "../components/ScoreBadge";
 import { viewAsHeader } from "../lib/adminView";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
@@ -9,7 +10,8 @@ import { useDocTitle } from "../lib/title";
 import { useUI } from "../lib/ui";
 import { apiUrl } from "../lib/api";
 import { fmtDate, nf } from "../lib/format";
-import { MF_METHOD_URL, MF_SCORE_COMPLIANCE, MF_SCORE_NAME, MF_SCORE_NOTE, bandOf, scoreText, wordBand, wordPos } from "../lib/mfScore";
+import { OwnModelMark } from "../components/OwnModelMark";
+import { MF_METHOD_URL, MF_SCORE_COMPLIANCE, MF_SCORE_NAME, MF_SCORE_NOTE, scoreText, wordBand, wordPos } from "../lib/mfScore";
 import { bandVar } from "../lib/scoreBands";
 import {
   LABELS, PAGE, PILLARS, VIEWS, activeView, chips, clearChip, csvUrl, emptyQuery, paramsToQuery, queryToParams, useFacets, useLeaderboard, useScreener,
@@ -78,7 +80,7 @@ function ScorePanel({ q, set }: { q: SQuery; set: (p: Partial<SQuery>) => void }
   return (
     <FilterGroup id="score" title="Score & analytics filters" icon="gauge" active={active} hint={`Filter funds by the overall ${MF_SCORE_NAME} and by each of its four parts.`}>
       <div className="fss-sec">
-        <h4 className="fss-h"><Icon name="gauge" />Overall Mutual Fund Score</h4>
+        <h4 className="fss-h"><Icon name="gauge" />Overall Mutual Fund Score<OwnModelMark /></h4>
         <RangeRow label="Total Score" group="Total Score, exact range" min={d.min} max={d.max} onChange={(end, v) => setD((o) => ({ ...o, [end]: v }))} />
       </div>
       <div className="fss-sec">
@@ -211,7 +213,7 @@ function Screener() {
                   <td><input type="checkbox" checked={picked.includes(it.key)} disabled={it.kind !== "mf" || (!picked.includes(it.key) && picked.length >= MAX_COMPARE)} onChange={() => tick(it)} aria-label={`Compare ${it.name}`} /></td>
                   <td className="sx-n">{(q.page - 1) * PAGE + i + 1}</td>
                   <th scope="row" className="mf-name stick"><Link to={link(it)}>{it.name}</Link><small>{it.amc?.replace(/\s*mutual fund\s*$/i, "")}</small></th>
-                  <td className="num"><b className={"mfs-pv b-" + bandOf(it.final)}>{scoreText(it.final)}</b><small className="mfu-lb">{it.label}{it.status === "PROVISIONAL" ? " · prov." : ""}</small></td>
+                  <td className="num">{it.final != null ? <FundScoreBadge score={it.final} label={it.label} provisional={it.status === "PROVISIONAL"} size="sm" /> : <b className="mfs-pv b-na">{scoreText(it.final)}</b>}</td>
                   {PILLARS.map(([k]) => <td className="num" key={k}><b className={"mfs-pv b-" + wordBand(it.pillars[k])}>{it.pillars[k] || "—"}</b></td>)}
                   <td>{it.categoryLabel}</td><td>{it.plan}</td>
                   <td className="num">{it.aumCr == null ? "—" : nf(it.aumCr, 0)}</td><td className="num">{it.ageYears == null ? "—" : it.ageYears.toFixed(1)}</td><td className="num">{it.ter == null ? "—" : it.ter.toFixed(2)}</td>
@@ -248,7 +250,7 @@ function Board({ q, cats, set }: { q: SQuery; cats: { sub: string; label: string
               <span className="mfu-pos" aria-label={`Ranks ${i + 1} of ${d.items.length} on this score`}>{i + 1}</span>
               <Link to={it.kind === "mf" ? `/funds/${it.code}` : `/etfs/${it.symbol}`} className="mfu-ln">{it.name}</Link>
               <span className="mfu-mini" aria-hidden="true">{PILLARS.map(([k, n]) => <i key={k} title={`${n} ${it.pillars[k] || "Not scored"}`} style={{ height: `${wordPos(it.pillars[k]) ?? 6}%`, background: bandVar(wordBand(it.pillars[k])) }} />)}</span>
-              <b className={"mfs-pv b-" + bandOf(it.final)}>{scoreText(it.final)}</b><small>{it.label}</small>
+              {it.final != null ? <FundScoreBadge score={it.final} label={it.label} size="sm" /> : <b className="mfs-pv b-na">{scoreText(it.final)}</b>}
             </li>))}</ol>
           <p className="faint mf-fine">Order is by this score only: a fund higher in the list ranks higher on this score. {MF_SCORE_COMPLIANCE}</p>
         </>)}

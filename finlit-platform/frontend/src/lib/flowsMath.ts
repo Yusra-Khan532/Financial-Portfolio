@@ -27,11 +27,21 @@ export const diiGap = (d: string, publishedFrom: string | null | undefined): "un
 
 /** The sessions where FII and DII both exist, with the dates they run over and their totals. FII is also given over exactly those sessions, so the two are
  *  compared like for like; the whole-range FII total is a different period. Null when no session has both. */
-export function commonSpan(days: FlowDay[]): { from: string; to: string; n: number; fii: number; dii: number; overall: number } | null {
+/** `gaps`: the sessions inside from..to with an FII figure and no DII figure. They are left out of the sums, so the FII figure here differs from the
+ *  whole range's although the dates read the same (task #542, M63b: 1 Jun to 4 Dec, 126 sessions against 125; 17 Jul 2026 had no DII report). */
+export function commonSpan(days: FlowDay[]): { from: string; to: string; n: number; fii: number; dii: number; overall: number; gaps: string[] } | null {
   const w = days.filter((d) => d.fii.net != null && d.dii?.net != null);
   if (!w.length) return null;
   const fii = sumOf(w.map((d) => d.fii.net!)), dii = sumOf(w.map((d) => d.dii!.net!));
-  return { from: w[0].d, to: w[w.length - 1].d, n: w.length, fii, dii, overall: fii + dii };
+  const from = w[0].d, to = w[w.length - 1].d;
+  const gaps = days.filter((d) => d.d > from && d.d < to && d.fii.net != null && d.dii?.net == null).map((d) => d.d);
+  return { from, to, n: w.length, fii, dii, overall: fii + dii, gaps };
+}
+/** The days a commonSpan leaves out, named: "no DII figure for 17 Jul 2026"; more than three are counted, the first three named. Empty when none. */
+export function gapText(gaps: readonly string[]): string {
+  if (!gaps.length) return "";
+  const named = gaps.slice(0, 3).map((d) => longDay(d)), more = gaps.length - named.length;
+  return `no DII figure for ${named.length === 1 ? named[0] : named.slice(0, -1).join(", ") + (more ? ", " + named[named.length - 1] : " and " + named[named.length - 1])}${more ? ` and ${more} more day${more === 1 ? "" : "s"}` : ""}`;
 }
 
 /** Which sessions each series has, as first/last date and count, for the rows given. `diiFeed` is the sentence every DII view uses for the start of the feed. */

@@ -7,7 +7,7 @@
 //   P10 ExpandLayer  the whole list, every column, over the full window; Esc or "Close full table ✕"
 //   P8 LeftDrop      Left the list as a drop-down, closed by default, with On / Up to / After {date}; only from saved lists
 // Describes the lists; never advises. Styles: styles/screens243.css (psx3-).
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { nf, MINUS } from "../../../lib/format";
 import { NO_BAR, type BarFilter, type BoardChip, type HistorySession, type LeftMode, type LeftRow, type ListSummary, type PresetDetail, type Rating } from "../../../lib/presets";
@@ -15,8 +15,11 @@ import { INFO_BOARD, PsxInfo } from "./PsxInfo";
 import { Shine } from "./ScreensStrip";
 import { AdvScreenMenus, advChips } from "./AdvScreenFilters";
 import { pulseWord } from "../../../lib/pulseWords";
+import { CORNER_WORD } from "../../../lib/rotation";
 import "../../../styles/screens243.css";
 import { useScreenTable } from "./screenTable";
+import { SortTh } from "../../SortTh";
+import { sortRows, nextSort, type SortState, type SortVal } from "../../../lib/tableSort";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** "16 Nov" from "2026-11-16". */
@@ -194,7 +197,7 @@ export function FilterChips({ f }: { f: FilterSet }) {
 /** Task #325 (file 25, section 1 row 6): the industries on a sector screen's list in one row: the six largest as chips with their counts, the rest under
  *  "+N more", and every industry's Sector Rotation and Sector Pulse reading behind the i button (and on each chip's hover). Was nine cards in three rows. */
 export const BOARD_SHOWN = 6;
-const reading = (c: BoardChip) => [c.rotation, pulseWord(c.pulseCode, c.pulse)].filter(Boolean).join(" · ");
+const reading = (c: BoardChip) => [(c.corner && CORNER_WORD[c.corner]) || c.rotation, pulseWord(c.pulseCode, c.pulse)].filter(Boolean).join(" · ");   // task #542 (item 67): the box named from its code
 export function IndustryBoard({ board, on, onPick }: { board: BoardChip[]; on: string | null; onPick: (c: BoardChip) => void }) {
   const total = board.reduce((a, c) => a + c.n, 0);
   const top = board.slice(0, BOARD_SHOWN), more = board.slice(BOARD_SHOWN);
@@ -246,9 +249,21 @@ export function ExpandLayer({ title, crown, line, onClose, children }: { title: 
     </div>);
 }
 
+/** Task #542 (item 45): Left the list sorts by any column like the site's other tables (SortTh: a button in each heading, aria-sort, the sort icons);
+ *  it opens on Left, newest first. Dates sort as dates, a blank always last. */
+const LEFT_COLS: [string, string][] = [["co", "Company"], ["joined", "Joined"], ["left", "Left"], ["lists", "Lists it was on"], ["chg", "From joining to leaving"], ["why", "Why it left"]];
+const when = (d: string | null) => (d ? Date.parse(d) : null);
+const leftVal = (r: LeftRow, k: string): SortVal => k === "co" ? r.symbol : k === "joined" ? when(r.added_on) : k === "left" ? when(r.left_on) : k === "lists" ? (r.lists_on ?? r.sessions)
+  : k === "chg" ? r.change_pct : r.reason;
+const LEFT_FIRST_SORT: SortState = { key: "left", dir: "desc" };
+
 /** P8: Left the list, closed by default; its switch follows the date picked; built only from saved lists. */
 export function LeftDrop({ rows, counts, asOn, latest, first, mode, setMode }: { rows: LeftRow[]; counts: Record<LeftMode, number> | undefined; asOn: string | null; latest: string | null;
   first: string | null | undefined; mode: LeftMode; setMode: (m: LeftMode) => void }) {
+  const [sort, setSort] = useState<SortState>(LEFT_FIRST_SORT);
+  const [why, setWhy] = useState("");                    // task #542 (item 45, a Step 5 upgrade): show one reason only
+  const reasons = useMemo(() => { const n = new Map<string, number>(); for (const r of rows) if (r.reason) n.set(r.reason, (n.get(r.reason) ?? 0) + 1); return [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); }, [rows]);
+  const shown = useMemo(() => sortRows(why ? rows.filter((r) => r.reason === why) : rows, leftVal, sort), [rows, why, sort]);
   const d = asOn ?? latest, past = !!asOn && asOn !== latest, isFirst = !!d && d === first;
   const modes: LeftMode[] = isFirst ? ["after"] : past ? ["on", "upto", "after"] : ["on", "upto"];
   const m = modes.includes(mode) ? mode : modes[0];
@@ -262,13 +277,15 @@ export function LeftDrop({ rows, counts, asOn, latest, first, mode, setMode }: {
         {modes.map((k) => <button key={k} type="button" aria-pressed={m === k} onClick={() => setMode(k)}>{word[k]} <b>{nf(c[k], 0)}</b></button>)}
       </div>
       {rows.length === 0 ? <p className="psx3-lnone">No company left {m === "on" ? `on ${day(d)}` : m === "upto" ? `up to ${day(d)}` : `after ${day(d)}`}.</p> : (
+        <>{reasons.length > 1 && <label className="psx3-lwhy">Why it left <select value={why} onChange={(e) => setWhy(e.target.value)}>
+          <option value="">Any reason ({nf(rows.length, 0)})</option>{reasons.map(([w, n]) => <option key={w} value={w}>{w} ({nf(n, 0)})</option>)}</select></label>}
         <div className="scr-tw"><table className="scr-t psx3-lt">
-          <thead><tr><th scope="col">Company</th><th scope="col">Joined</th><th scope="col">Left</th><th scope="col">Lists it was on</th><th scope="col">From joining to leaving</th><th scope="col">Why it left</th></tr></thead>
-          <tbody>{rows.map((r) => <tr key={r.symbol + r.left_on}>
+          <thead><tr>{LEFT_COLS.map(([k, l]) => <SortTh key={k} k={k} label={l} sort={sort} onSort={(c) => setSort((s) => nextSort(s, c))} className={k === "lists" || k === "chg" ? "num" : undefined} />)}</tr></thead>
+          <tbody>{shown.map((r) => <tr key={r.symbol + r.left_on}>
             <td><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}>{r.symbol}</Link></td><td>{day(r.added_on)}</td><td>{day(r.left_on)}</td>
             <td className="num">{r.lists_on ?? r.sessions ?? MINUS}</td>
             <td className="num">{r.change_pct == null ? <span title="No saved price for one of the two days">{MINUS}</span> : <span className={r.change_pct >= 0 ? "up" : "dn"}>{signed(r.change_pct)}%</span>}</td>
             <td>{r.reason || <span className="psx3-muted">Not stated</span>}</td></tr>)}</tbody>
-        </table></div>)}
+        </table></div></>)}
     </details>);
 }

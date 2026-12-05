@@ -16,6 +16,7 @@ import { ReturnsBlock } from "./Returns";
 import { ChartZoom } from "../components/ChartZoom";
 import { Glance, SectionLinks, TrackingSection } from "./Tracking";
 import { useEtfTracking } from "../lib/etf";
+import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 
 const isRange = (v: string | null): v is RangeKey => !!v && (RANGES as readonly string[]).includes(v);
 
@@ -26,7 +27,7 @@ export function EtfDetailPage() {
   const rangeParam = sp.get("range")?.toUpperCase() ?? null;
   const range: RangeKey = isRange(rangeParam) ? rangeParam : "1Y";
   const { data, isLoading, isError, error, refetch } = useEtf(sym, range);
-  useDocTitle(data ? `${data.name} (${data.symbol})` : `${sym} ETF`, data ? `${data.name}: price, returns and risk. Information only, not investment advice.` : undefined);
+  useDocTitle(data ? `${displayName(data.name)} (${data.symbol})` : `${sym} ETF`, data ? `${displayName(data.name)}: price, returns and risk. Information only, not investment advice.` : undefined);
   const tray = useTray();
   const tq = useEtfTracking(sym);   // task #134: the index it follows, tracking and the others on that index
   useEffect(() => { if (data?.symbol) visits.add({ k: "etf", id: data.symbol, name: data.name, sub: data.fundHouse || undefined }); }, [data?.symbol]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -44,7 +45,7 @@ export function EtfDetailPage() {
       <nav className="etf-crumb" aria-label="Breadcrumb"><Link to="/etfs">← All ETFs</Link></nav>
       <header className="etf-head">
         <div>
-          <h1 className="ui-title">{d.name}</h1>
+          <h1 className="ui-title">{displayName(d.name)}</h1>
           <div className="etf-ids">
             <span className="chip ghost mono">{d.symbol}</span><span className="chip ghost mono" title="ISIN">{d.isin}</span>
             {d.categoryLabel ? <span className="chip gold">{d.categoryLabel}{termKey && <GlossInfo name={termKey} fallback={d.categoryLabel} />}</span> : <span className="chip ghost" title="The fund's name does not say clearly what it follows">Category not clear from the name</span>}

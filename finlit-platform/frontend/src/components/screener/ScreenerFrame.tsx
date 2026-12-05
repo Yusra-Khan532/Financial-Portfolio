@@ -9,6 +9,7 @@ import { SplitDivider, useSideWidth } from "../SplitDivider";
 import { Plain } from "../Plain";
 import { ChartHelp } from "../ChartHelp";
 import { Icon } from "../../lib/icons";
+import { OwnModelMark } from "../OwnModelMark";
 import { cr, nf } from "../../lib/format";
 import { watch } from "../../lib/watchlist";
 import { SizeNote } from "../SizeNote";
@@ -32,7 +33,8 @@ export type Tile = [label: string, value: string, why?: string];
 /** The coloured group row above the column names. Only the one-column "Company" band is sticky (a band over six columns used to stay pinned at the left
  *  and cover every other group's label). The checkbox and # columns, and the Action column, have no band. */
 export type SubGroup = { k: string; n: number; label: string; sub?: string };
-export function GroupRow({ groups }: { groups: { g: string; n: number; label: string; sub?: string; parts?: SubGroup[] }[] }) {
+/** `own`: the band names one of FinLit's own models, so the "FinLit's own model" mark follows its name (task #542 item 56). */
+export function GroupRow({ groups }: { groups: { g: string; n: number; label: string; sub?: string; own?: boolean; parts?: SubGroup[] }[] }) {
   // task #504 (file 45, A4/S7): the rank shares the first column with the tick box, so the band row starts with one empty cell (was two)
   const subs = groups.some((x) => x.parts?.length);
   return (<>
@@ -40,7 +42,7 @@ export function GroupRow({ groups }: { groups: { g: string; n: number; label: st
       <th aria-hidden="true" className="tg-none fz1" />
       <th scope="colgroup" data-g="company" className="stick fz3 fz-last">Company</th>
       {/* LTP and Market cap: two columns (a span of 3 pushed every band one column right, 14 Nov N-25 / N-37) */}<th scope="colgroup" colSpan={2} data-g="price"><span className="gh-lab">Price &amp; size</span></th>
-      {groups.map((x) => <th key={x.g} scope="colgroup" colSpan={x.n} data-g={x.g}><span className="gh-lab">{x.label}{x.sub && <span className="gh-sub">{x.sub}</span>}</span></th>)}
+      {groups.map((x) => <th key={x.g} scope="colgroup" colSpan={x.n} data-g={x.g}><span className="gh-lab">{x.label}{x.own && <OwnModelMark />}{x.sub && <span className="gh-sub">{x.sub}</span>}</span></th>)}
       <th aria-hidden="true" className="tg-none" />
     </tr>
     {/* task #504 (file 45, S17): a second row naming the parts of a group (FinLit Prism: Score, 4 fundamental pillars, 2 technical pillars); blank elsewhere */}
@@ -227,10 +229,10 @@ export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, s
                   <label className="muted">Rows per page <select value={size} onChange={(e) => s.go({ size: Number(e.target.value), page: 0 })} aria-label="Rows per page">{PAGE_SIZES.map((n) => <option key={n} value={n}>{n}</option>)}</select></label>
                   <span className="muted" aria-live="polite">{pg.from}–{pg.to} of {nf(rows.length, 0)}</span>
                   <nav className="sx-pager" aria-label="Pages">
-                    <button type="button" className="btn" disabled={pg.page <= 0} onClick={() => s.go({ page: pg.page - 1 })} aria-label="Previous page">‹</button>
+                    <button type="button" className="btn" disabled={pg.page <= 0} onClick={() => s.go({ page: pg.page - 1 })} aria-label="Previous page"><Icon name="chevronLeft" inline /></button>
                     {pageList(pg.page, pg.pages).map((n, i) => n == null ? <span key={"g" + i} aria-hidden="true">…</span> :
                       <button type="button" key={n} className={"btn" + (n === pg.page ? " on" : "")} aria-current={n === pg.page ? "page" : undefined} aria-label={`Page ${n + 1}`} onClick={() => s.go({ page: n })}>{n + 1}</button>)}
-                    <button type="button" className="btn" disabled={pg.page >= pg.pages - 1} onClick={() => s.go({ page: pg.page + 1 })} aria-label="Next page">›</button>
+                    <button type="button" className="btn" disabled={pg.page >= pg.pages - 1} onClick={() => s.go({ page: pg.page + 1 })} aria-label="Next page"><Icon name="chevronRight" inline /></button>
                   </nav>
                 </div>
               </>

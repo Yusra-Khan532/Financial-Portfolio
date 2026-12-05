@@ -8,6 +8,7 @@ import { Link } from "react-router";
 import { Tip } from "../../components/sectors/pack/Common";
 import type { KeyCard, TabKey, TopTile } from "../../lib/equityTop";
 import "./pagetop.css";
+import { Icon } from "../../lib/icons";
 
 export function jumpTo(id: string, retry = true) {
   // a section inside a sub-tab (Diversification analytics) opens its sub-tab first, then it is scrolled to
@@ -177,9 +178,9 @@ export function SectionsBar<T extends string = TabKey>({ tab, all, onTab, lead, 
         {lead}
         {stepMode ? <button type="button" className="eqt-all" aria-pressed={step === "all"} onClick={() => { setOn(secs[0]?.[0] ?? ""); onStep!("all"); }} title="Every section of this view on one page">All sections</button>
           : <button type="button" className="eqt-all" onClick={() => { setOn(secs[0]?.[0] ?? ""); onAll?.(); }} title="Show every hidden section again and go to the top of the view">All sections</button>}
-        {over.any && <button type="button" className="eqt-sa" aria-label="Earlier sections" disabled={!over.l} onClick={() => nudge(-1)}>‹</button>}
+        {over.any && <button type="button" className="eqt-sa" aria-label="Earlier sections" disabled={!over.l} onClick={() => nudge(-1)}><Icon name="chevronLeft" inline /></button>}
         <span ref={stepsBox} className={"eqt-steps" + (over.l ? " f-l" : "") + (over.r ? " f-r" : "")}>{chips}</span>
-        {over.any && <button type="button" className="eqt-sa" aria-label="Later sections" disabled={!over.r} onClick={() => nudge(1)}>›</button>}
+        {over.any && <button type="button" className="eqt-sa" aria-label="Later sections" disabled={!over.r} onClick={() => nudge(1)}><Icon name="chevronRight" inline /></button>}
       </nav>);
   }
   return (

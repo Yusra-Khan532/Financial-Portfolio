@@ -12,7 +12,7 @@ import { ShowMoreButton } from "./parts";
 import type { Row } from "../../lib/screener";
 import type { Board } from "../../lib/sectors";
 
-const row = (symbol: string, o: Partial<Row> = {}) => ({ symbol, name: symbol, sector: "IT", market_cap: 1000, ...o }) as Row;
+const row = (symbol: string, o: Partial<Row> = {}) => ({ symbol, name: symbol, sector: "Computers - Software & Consulting", cls_industry: "IT - Software", market_cap: 1000, ...o }) as Row;
 
 describe("Your stocks today", () => {
   it("splits what is followed into watchlist and portfolio; a share can be in both; All lists the shares held first (final pages pack)", () => {
@@ -39,15 +39,15 @@ describe("Your portfolio at a glance", () => {
     const s = finlitSizes(rows);
     expect([s.get("L"), s.get("M"), s.get("N"), s.get("S"), s.get("X"), s.get("Z")]).toEqual(["Large", "Mid", "Mid", "Small", "Micro", undefined]);
   });
-  it("averages the Prism score and parts of the shares held, counts colours, sectors and sizes", () => {
+  it("averages the Prism score and parts of the shares held, counts colours, NSE industries (task #542 item 66: they were called sectors) and sizes", () => {
     const rows = [row("A", { prism_final: 80, prism_fundamental: 90, prism_valuation: 40, prism_quality: 70, prism_risk: 80, market_cap: 3 }),
-      row("B", { prism_final: 55, prism_fundamental: 50, prism_valuation: 60, prism_quality: 60, prism_risk: 70, sector: "Banks", market_cap: 2 }),
+      row("B", { prism_final: 55, prism_fundamental: 50, prism_valuation: 60, prism_quality: 60, prism_risk: 70, sector: "Private Sector Bank", cls_industry: "Banks", market_cap: 2 }),
       row("C", { prism_final: null, market_cap: 1 })];
     const g = glance(["A", "B", "C", "X"], rows);
     expect(g.count).toBe(4); expect(g.scored).toBe(2); expect(g.avgPrism).toBe(68);
     expect(g.colours).toEqual({ g: 1, o: 1, r: 0, n: 2 });                 // C has no score, X is not a listed company we hold
     expect(g.parts.map((p) => p.value)).toEqual([70, 50, 65, 75]);
-    expect(g.sectors).toBe(2); expect(g.largest).toEqual({ name: "IT", count: 2 });
+    expect(g.industries).toBe(2); expect(g.largest).toEqual({ name: "IT - Software", count: 2 });
     expect(g.sizes).toEqual([{ label: "Micro", count: 3 }]);                 // market values of 1 to 3 crore
   });
 });

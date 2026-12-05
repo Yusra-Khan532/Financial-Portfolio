@@ -3,7 +3,9 @@ import type { Row } from "./screener";
 import { CATEGORIES, FLAT_TILE, gainers, indexFor, labelFont, largest, losers, lastN, moveColour, sectorBoard, stocksFor, tileMode, treemap, weightedMove } from "./markets";
 import type { IndexRow } from "./indices";
 
-const row = (symbol: string, sector: string, price: number | null, change_pct: number | null, market_cap: number | null): Row => ({ symbol, name: symbol, sector, price, change_pct, market_cap } as Row);
+// task #542 (item 66): the board groups by NSE's sector (cls_sector, or the sector of the NSE industry), not by the provider's fine industry in `sector`
+const NSE_OF: Record<string, [string, string]> = { "Private Banks": ["Banks", "Financial Services"], "Public Sector Banks": ["Banks", "Financial Services"], "IT Services": ["IT - Services", "Information Technology"] };
+const row = (symbol: string, sector: string, price: number | null, change_pct: number | null, market_cap: number | null): Row => ({ symbol, name: symbol, sector, cls_industry: NSE_OF[sector]?.[0], cls_sector: NSE_OF[sector]?.[1], price, change_pct, market_cap } as Row);
 const rows = [row("HDFCBANK", "Private Banks", 1500, -1.8, 1200000), row("ICICIBANK", "Private Banks", 1100, 1.0, 800000), row("SBIN", "Public Sector Banks", 800, 0.7, 700000),
   row("KOTAKBANK", "Private Banks", 1800, -0.2, 380000), row("AXISBANK", "Private Banks", 1200, 0.5, 350000), row("TCS", "IT Services", 3500, 0.4, 1300000),
   row("DEAD", "Private Banks", null, -100, 500), row("NOPE", "Private Banks", 10, null, 900)];
@@ -61,7 +63,7 @@ describe("moves", () => {
   });
   it("ranks sectors by size and leaves out suspended and tiny companies", () => {
     const b = sectorBoard(rows);
-    expect(b.map((x) => x.sector)).toEqual(["Banks", "IT & software"]);
+    expect(b.map((x) => x.sector)).toEqual(["Financial Services", "Information Technology"]);
     expect(b[0].n).toBe(5); expect(b[0].move).toBeCloseTo((-1.8 * 1200000 + 1.0 * 800000 + 0.7 * 700000 + -0.2 * 380000 + 0.5 * 350000) / (1200000 + 800000 + 700000 + 380000 + 350000), 8);
   });
   it("picks gainers and losers, largest move first, and the largest companies", () => {
@@ -80,21 +82,25 @@ describe("moves", () => {
   });
 });
 
-describe("broad sectors", () => {
-  it("groups the exchange's fine industries into a short list", async () => {
-    const { broadSector } = await import("./markets");
-    expect(broadSector("Private Sector Bank")).toBe("Banks");
-    expect(broadSector("Computers - Software & Consulting")).toBe("IT & software");
-    expect(broadSector("Refineries & Marketing")).toBe("Oil, gas & energy");
-    expect(broadSector("Pharmaceuticals")).toBe("Pharma & healthcare");
-    expect(broadSector("Auto Components & Equipments")).toBe("Automobiles");
-    expect(broadSector("Heavy Electrical Equipment")).toBe("Capital goods & industrials");
-    expect(broadSector(null)).toBe("Other");
-    expect(broadSector("Something unheard of")).toBe("Other");
+describe("NSE's sectors (task #542 item 66: one list of names, Sector Pulse's)", () => {
+  it("a company's sector is NSE's: its stored sector, or the sector of its NSE industry; none when NSE's lists do not file it", async () => {
+    const { nseSectorOf } = await import("./markets");
+    expect(nseSectorOf({ cls_sector: "Information Technology", cls_industry: "IT - Software" })).toBe("Information Technology");
+    expect(nseSectorOf({ cls_sector: null, cls_industry: "Realty" })).toBe("Realty");
+    expect(nseSectorOf({ nse_industry: "Diversified FMCG" })).toBe("Fast Moving Consumer Goods");
+    expect(nseSectorOf({ cls_sector: "IT & software" })).toBeNull();                      // the dashboard's old names are not NSE's
+    expect(nseSectorOf({})).toBeNull();
+  });
+  it("the board's names are all NSE's sectors, never the old list", async () => {
+    const { sectorBoard } = await import("./markets");
+    const { NSE_SECTORS } = await import("./nseTaxonomy");
+    const b = sectorBoard([{ symbol: "A", name: "A", sector: "Realty", cls_industry: "Realty", price: 10, change_pct: 1, market_cap: 500 } as Row, { symbol: "B", name: "B", sector: "Odd", price: 10, change_pct: 1, market_cap: 500 } as Row]);
+    expect(b.map((x) => x.sector)).toEqual(["Realty"]);
+    expect(b.every((x) => (NSE_SECTORS as readonly string[]).includes(x.sector))).toBe(true);
   });
   it("leaves out moves no exchange allows (data artefacts)", async () => {
     const { sectorBoard } = await import("./markets");
-    const r = (symbol: string, change_pct: number) => ({ symbol, name: symbol, sector: "Pharmaceuticals", price: 10, change_pct, market_cap: 500 }) as never;
+    const r = (symbol: string, change_pct: number) => ({ symbol, name: symbol, sector: "Pharmaceuticals", cls_industry: "Pharmaceuticals & Biotechnology", price: 10, change_pct, market_cap: 500 }) as never;
     const b = sectorBoard([r("A", 1), r("B", 23800)]);
     expect(b).toHaveLength(1); expect(b[0].n).toBe(1); expect(b[0].move).toBe(1);
   });

@@ -2,6 +2,7 @@
 // (headline chip, tiles, two callouts), Your sectors (portfolio / watchlist / both, Alert me, the no-shares prompt), the boxes with a switch (the Results and IPOs
 // "views" bar, TabGroup), Price against results, What happened next, Inside a sector, the hover card and the Alert me card. Rules and figures: lib/rotation332.ts;
 // styles: styles/sector-pages.css (task #333) and styles/rotation-332.css. Describes what happened and what is on file; never advice.
+import { PrismBadge } from "../../ScoreBadge";
 import { SecH } from "../../sectors/pack/SecHead";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router";
@@ -336,7 +337,7 @@ export function Inside({ m, held, watched, pulse, sectors, syms }: { m: Rotation
   usePinnedHead(tbl, [shown.length, so.rows, tab, slug]);              // K7: the header stays under the bars at the top
   return (
     <section className="sp-sec sx-add" aria-labelledby="sx-inside-h" id="sx-inside">
-      <SecH id="sx-inside-h" title={<>{sectors ? "Inside a sector" : "Inside an industry"}: its strongest stocks, with FinLit Prism<span className="sx-new-b">New</span></>} sub={<p className="sp-sub">Pick {sectors ? "a sector" : "an industry"} to see its 12 strongest stocks over 6 months, how each compares with its peers, and its FinLit Prism rating. A list to start research from, not a recommendation.</p>} />
+      <SecH id="sx-inside-h" title={<>{sectors ? "Inside a sector" : "Inside an industry"}: its strongest stocks, with FinLit Prism<span className="sx-new-b">New</span></>} sub={<p className="sp-sub">Pick {sectors ? "a sector" : "an industry"} to see its 12 strongest stocks over 6 months, how each compares with its peers, and its Prism score. A list to start research from, not a recommendation.</p>} />
       <div className="sx-inh">
         <SectorPicker label={sectors ? "Sector" : "Industry"} rows={m.rows} value={slug} held={new Set(held)} onPick={(s) => { setSlug(s); setAll(false); setTech(false); }} />
         {r && <span className="sx-inst">{g && <StateChip k={keyOf(g)} />}<BoxChip corner={r.corner} /></span>}
@@ -359,8 +360,8 @@ export function Inside({ m, held, watched, pulse, sectors, syms }: { m: Rotation
                 <td><Ticker s={s} />{syms.has(s.symbol) && <Wallet />}</td>
                 <td className={"num spx-rbc " + ((s.return_6m_pct ?? 0) >= 0 ? "sp-good" : "sp-red")}>{s.return_6m_pct == null ? "–" : `${s.return_6m_pct >= 0 ? "+" : "−"}${Math.abs(s.return_6m_pct).toFixed(1)}%`}<Rb v={s.return_6m_pct} max={max} /></td>
                 <td>{!gold ? <span className="sp-nil">Gold</span> : s.peer_label ? <span className={"sx-peer sx-peer-" + s.peer_label.toLowerCase().replace(" ", "")}>{s.peer_label}</span> : <span className="sp-nil">no label</span>}</td>
-                <td>{!gold ? <span className="sp-nil">Gold</span> : p === undefined ? <span className="sp-nil">…</span> : p === "error" ? <span className="sp-nil">could not load</span> : !ps || !ps.rated ? <span className="sp-nil">not rated yet</span>
-                  : <><span className={"sx-prism sx-prism-" + (ps.label ?? "").toLowerCase()}>{ps.label}</span> <b>{ps.final != null ? Math.round(ps.final) : ""}</b></>}</td>
+                <td>{!gold ? <span className="sp-nil">Gold</span> : p === undefined ? <span className="sp-nil">…</span> : p === "error" ? <span className="sp-nil">could not load</span> : !ps || !ps.rated || ps.final == null ? <span className="sp-nil">not rated yet</span>
+                  : <PrismBadge score={ps.final} label={ps.label} size="sm" />}</td>
                 <td>{!gold ? <span className="sp-nil">Gold</span> : <TechChip score={ps?.shortTerm?.score} which="Short" />}</td>
                 <td>{!gold ? <span className="sp-nil">Gold</span> : <TechChip score={ps?.longTerm?.score} which="Long" />}</td>
               </tr>); })}</tbody>

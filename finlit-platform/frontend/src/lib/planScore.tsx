@@ -7,6 +7,7 @@ import { prismWordBand, scoreBand, type ScoreBand } from "./scoreBands";
 import { LABEL_WORD, type PrismLabel } from "./scorePrism";
 import { PART_LABEL, PRISM_PARTS, TECH_LABEL, usePrismScores, type PrismScore, type PrismScoreMap } from "./prismScores";
 import "../styles/planScore.css";
+import { PrismBadge } from "../components/ScoreBadge";
 
 export { usePlanModel, type ScoreModel };
 
@@ -62,15 +63,11 @@ export function prismParts(p: PrismScore | null | "error" | undefined): PartView
   return out;
 }
 
-/** "Prism 78 · Healthy" / "Prism: not rated yet": the chip used wherever one company's score is shown in a line. */
+/** "78 Healthy" (the one score badge, task #542 item 54; it read "Prism 78 · Healthy") / "Prism: not rated yet": wherever one company's score is shown in a line. */
 export function ScoreChip({ v, className = "" }: { v: ScoreView; className?: string }) {
   if (v.pending) return null;
-  const title = v.why ?? `FinLit Prism ${v.score} out of 100${v.word ? `: ${v.word}` : ""}. Higher is better.`;
-  return (
-    <span className={`plan-chip b-${v.band}${className ? " " + className : ""}`} title={title}>
-      {v.score == null ? <>{v.name}: {v.word ? v.word.toLowerCase() : "not rated yet"}</> : <>{v.name} <b>{v.score}</b>{v.word && <small>{v.word}</small>}</>}
-    </span>
-  );
+  if (v.score != null) return <PrismBadge score={v.score} label={v.word} size="sm" className={className || undefined} title={`FinLit Prism ${v.score} out of 100${v.word ? `: ${v.word}` : ""}. Higher is better.`} />;
+  return <span className={`plan-chip b-${v.band}${className ? " " + className : ""}`} title={v.why ?? undefined}>{v.name}: {v.word ? v.word.toLowerCase() : "not rated yet"}</span>;
 }
 
 /** For a plan without Prism: a locked chip that says where the score is ("FinLit Prism · see plans"). */

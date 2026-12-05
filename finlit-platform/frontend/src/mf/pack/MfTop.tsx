@@ -3,6 +3,7 @@
 // each (MfCards): the Mutual Fund Score (ring, its word as a pill, how it is weighted, "See the four parts ▾"), then Your funds, Mix & overlap and Risk
 // analytics, the open one saying "You are here", the others "Open →". The four Score parts open under them (MfParts). One line says what is new since the
 // last visit (MfSince) and one line under the section bar says which date each kind of figure runs to (MfAsOf). Describes; never advice. Classes: px-.
+import { OwnModelMark } from "../../components/OwnModelMark";
 import { type ReactNode } from "react";
 import { Tip } from "../../components/sectors/pack/Common";
 import { Info } from "../../portfolio/shared";
@@ -23,7 +24,7 @@ export function ListBox({ box, onUnits }: { box: ReturnType<typeof listBox>; onU
   );
 }
 
-export const CROWN = <span className="px-crown" title="FinLit’s own model"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M3 8.2l4.6 3.9L12 5l4.4 7.1L21 8.2 19.3 18H4.7z" fill="currentColor" /></svg></span>;
+export const CROWN = <OwnModelMark inline={false} />;   // task #542 (item 56): the one "FinLit's own model" mark
 /** The band a score word colours: good (Strong, Healthy), middle (Average, Fair), bad (Weak, Poor). */
 export const bandOfWord = (w: string | null | undefined): "hi" | "mid" | "lo" | "na" => { const x = (w ?? "").toLowerCase(); return /strong|healthy/.test(x) ? "hi" : /average|fair/.test(x) ? "mid" : /weak|poor/.test(x) ? "lo" : "na"; };
 const wordCase = (w: string | null | undefined) => (w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : null);

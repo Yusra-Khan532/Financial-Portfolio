@@ -42,13 +42,13 @@ function FundBox({ r, example = false, status }: { r: PrismLatest["rating"]; exa
         <div className="pzs-score">
           <SegRing parts={parts} score={rated ? (r.final as number) : null} word={LABEL[r.label][0]} tone={tone} hot={hot} onHot={setHot} example={example} plain />
           <ScoreScale score={rated ? (r.final as number) : null} band={tone} />
-          <p className="pzs-cap">Cumulative fundamental score<InfoTip text={`The total of the component scores. Each arc is one component; the coloured part shows its score. ${BAND_RULE}`} /></p>
+          <p className="pzs-cap">Prism score<InfoTip text={`The total of the component scores. Each arc is one component; the coloured part shows its score. ${BAND_RULE}`} /></p>
           <p className="pzs-hint">Higher is better</p>
         </div>
         <Join />
         <div className="pzs-pl">
           <PillarsHead n={n} className="pzs-pk" />
-          <div className="pzs-grid" role="group" aria-label={example ? "The components of a Prism rating (example numbers)" : "The components of the Prism rating"}>
+          <div className="pzs-grid" role="group" aria-label={example ? "The components of a Prism score (example numbers)" : "The components of the Prism score"}>
             {parts.map((p, i) => <PartCard key={p.key} p={p} index={i} hot={hot} onHot={setHot} last={i === parts.length - 1} example={example} row />)}
           </div>
         </div>
@@ -100,7 +100,7 @@ export function PrismBox({ symbol, name, statement, open, onToggle }: { symbol: 
     <section className="pzs report dk-card" aria-label={`FinLit Prism scores for ${name}`}>
       <Head note={rep ? (rep.statementType === "standalone" ? "Standalone" : "Consolidated") : undefined} />
       {!state && <div className="pzs-wait" aria-busy="true"><div className="skeleton s-line" /><div className="skeleton s-card" /></div>}
-      {state?.kind === "none" && <p className="pzs-none">No Prism rating for {name} yet. It is being calculated from the latest filings and prices; the full card shows its progress.</p>}
+      {state?.kind === "none" && <p className="pzs-none">No Prism score for {name} yet. It is being calculated from the latest filings and prices; the full card shows its progress.</p>}
       {rep && <>
         <PrismAiSummary symbol={symbol} name={name} r={rep.rating} parts={partsOf(rep.rating).parts} a={a} scoredAt={rep.completedAt || rep.createdAt} review={rep.review} />
         <FundBox r={rep.rating} status={<div className="dk-words"><div className="dk-chips"><span className={"dk-chip pz-status " + rep.rating.status.toLowerCase().replace(" ", "-")}>{STATUS[rep.rating.status]}</span></div></div>} />

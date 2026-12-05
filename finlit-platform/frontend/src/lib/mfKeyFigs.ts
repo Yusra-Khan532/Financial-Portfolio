@@ -6,13 +6,11 @@ import type { Holding, MfSpread } from "./mfPortfolio";
 import type { MfRisk } from "./mfPack";
 import { fundName } from "./mfPack";
 import { betaRangeWord, namesUpTo, shortCo } from "../portfolio/shared/words";
+import { displayName } from "./displayName";
 
 /** A company name as a fund file writes it, tidied for reading ("EQ - BHARTI AIRTEL LTD." → "Bharti Airtel Ltd."): the prefix goes and capitals become
  *  normal case, abbreviations kept (ITC, NTPC, HDFC). Used only where FinLit's company list has no name for the holding. */
-const ABBR = /^(ITC|NHPC|NTPC|SRF|ONGC|SAIL|TCS|HPCL|BPCL|IOC|HDFC|ICICI|SBI|LIC|BHEL|GAIL|IRCTC|NMDC|ABB|MRF|UPL|ACC|BEL|IGL|MGL|DLF|PVR|IRFC|REC|PFC|BSE|CDSL|MCX|CAMS|HAL|BDL|TVS|PNB|IDBI|UCO|KIMS|HCL|LTIMINDTREE|IDFC|RBL|AU|PI|KPR|CG|KEI|JSW|SKF|IPCA|IIFL|HSBC|NLC|SJVN|RVNL|HUDCO|NBCC|IREDA|CESC|GMR|IEX|JK|GE|LTD\.?)$/;
-export const tidyName = (raw: string) => { const n = String(raw ?? "").replace(/^EQ\s*-\s*/i, "").replace(/\s+/g, " ").trim();
-  if (n !== n.toUpperCase() || !/[A-Z]{3}/.test(n)) return n;
-  return n.split(" ").map((w) => (ABBR.test(w) && !/^LTD/.test(w) ? w : w.toLowerCase().replace(/(^|[-(&.'])(\w)/g, (_m, a: string, c: string) => a + c.toUpperCase()))).join(" "); };
+export const tidyName = (raw: string) => displayName(String(raw ?? "").replace(/^EQ\s*-\s*/i, ""));   // task #542 (item 12): the one display helper
 
 export type MfKfCtx = { hs: Holding[]; sp?: MfSpread; rk?: MfRisk; /** the server's list score and band (the score card's), used over a local average */ list?: { value: number | null; label: string | null };
   /** task #389 (developer file 32, Key figures): a company's short name from FinLit's company list (HDFCBANK → HDFC Bank); a share code never stands for a name */

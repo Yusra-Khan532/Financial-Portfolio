@@ -1,4 +1,5 @@
 import { HScroll } from "../components/HScroll";
+import { PrismBadge } from "../components/ScoreBadge";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { Icon } from "../lib/icons";
@@ -41,7 +42,7 @@ function Report({ symbol }: { symbol: string }) {
         <div className="pm-kpi"><small>Price</small><b>{q.price != null ? "₹" + nf(q.price) : MINUS}</b><i>{signed(q.changePct)} today</i></div>
         <div className="pm-kpi"><small>Market cap</small><b>{q.marketCapCr != null ? "₹" + cr(q.marketCapCr) + " Cr" : MINUS}</b></div>
         <div className="pm-kpi"><small>52-week range</small><b style={{ fontSize: "var(--fs-18)" }}>{d.range52.low != null ? nf(d.range52.low) : MINUS} to {d.range52.high != null ? nf(d.range52.high) : MINUS}</b></div>
-        <div className="pm-kpi"><small>FinLit Prism{pzOk && prismWord(pzOk) ? ` · ${prismWord(pzOk)}` : ""}</small><b>{pzOk ? nf(pzOk.final as number, 1) : MINUS}<span className="faint" style={{ fontSize: "var(--fs-14)" }}> / 100</span></b>{!pzOk && pz !== undefined && <i>{pz === "error" ? "Could not be loaded" : "Not rated yet"}</i>}</div>
+        <div className="pm-kpi"><small>FinLit Prism</small>{pzOk ? <PrismBadge score={pzOk.final as number} label={prismWord(pzOk)} of100 size="lg" /> : <b>{MINUS}</b>}{!pzOk && pz !== undefined && <i>{pz === "error" ? "Could not be loaded" : "Not rated yet"}</i>}</div>
       </div>
       {d.thesis && <><h2>Summary</h2><p style={{ lineHeight: 1.65 }}>{d.thesis}</p></>}
       {pzOk?.parts && <><h2>The FinLit Prism parts <ChartHelp id="report-pillars" /></h2>

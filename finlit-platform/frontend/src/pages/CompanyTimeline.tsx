@@ -23,7 +23,7 @@ import { canon } from "../lib/aliases";
 import { useSearchIndex, useSection, useSummary, type Events } from "../lib/api";
 import { FEED_TOPICS, dayLabel, docType, headline, isoMinus, tidyTitle, shortName, todayIST, useFeed, useFeedCounts, useFeedPages, type FeedItem, type FeedTopic } from "../lib/feed";
 import { GROUP, GROUPS, sortFilings, type GroupKey } from "../lib/filings";
-import { Icon } from "../lib/icons";
+import { Icon, ExtMark } from "../lib/icons";
 import { safeUrl } from "../lib/safe";
 import type { Sentiment } from "../lib/sentiment";
 import { useDocTitle } from "../lib/title";
@@ -294,7 +294,7 @@ function Row({ i, one }: { i: FeedItem; one?: boolean }) {
         <small><SentimentChip s={i.sentiment} /><span className="ui-chip ctl-k">{kind}</span>{i.category && i.category !== kind ? <span className="ctl-cat">{i.category}</span> : null}{one ? <span className="ctl-cat">{dayLabel(i.date)}</span> : null}
           {!one && i.symbol ? <Link className="ctl-rep" to={`/stocks/${encodeURIComponent(i.symbol)}`}>Report</Link> : null}</small>
       </div>
-      {href ? <a className="ctl-open" href={href} target="_blank" rel="noopener noreferrer" aria-label="Open the document">PDF ↗</a> : <span />}
+      {href ? <a className="ctl-open" href={href} target="_blank" rel="noopener noreferrer" aria-label="Open the document">PDF<ExtMark /></a> : <span />}
     </li>
   );
 }

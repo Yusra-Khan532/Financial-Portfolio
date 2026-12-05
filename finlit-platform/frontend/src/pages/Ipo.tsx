@@ -16,7 +16,7 @@ import { CalendarSync } from "../components/CalendarSync";   // task #297: Add t
 import { TabGroup } from "../components/TabGroup";
 import { Link, useLocation, useSearchParams } from "react-router";
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Icon } from "../lib/icons";
+import { Icon, ExtMark } from "../lib/icons";
 import { useDocTitle } from "../lib/title";
 import { issuePriceOf, listingGain, listingMove, minInvest, useIpos, type Ipo } from "../lib/ipo";
 import { firstDir, gRange, listedRecently, LSORT_COLS, sectionOrder, shortName, sortListed, titleCase, type GRangeKey, type LSortKey } from "../lib/ipoCalendar";
@@ -97,7 +97,7 @@ function Card({ r, onOpen, onGmp, from }: { r: Ipo; onOpen: () => void; onGmp: (
     <article className="card ui-card ui-card--sm ipo-c p4-ic" style={{ "--tc": st.colour } as React.CSSProperties}>
       <div className="ipo-h"><div><h3>{name}</h3><p>{meta}</p></div><span className="ipo-st"><i />{st.label}</span></div>
       <dl className="ipo-d p4-d">{cells.map((c) => <div key={c.k} className={c.v == null ? "na" : undefined}><dt>{c.k}</dt><dd className={c.cls || ""}>{c.v ?? "—"}{c.extra}</dd></div>)}</dl>
-      <div className="ipo-foot"><button type="button" className="ipo-more" onClick={onOpen} aria-label={`Details: ${name}`}>Details →</button>{r.recordId ? <Link className="ipo-more" to={`/ipo/${r.recordId}`} state={from} aria-label={`Full IPO report: ${name}`}>Full report ↗</Link> : null}</div>
+      <div className="ipo-foot"><button type="button" className="ipo-more" onClick={onOpen} aria-label={`Details: ${name}`}>Details →</button>{r.recordId ? <Link className="ipo-more" to={`/ipo/${r.recordId}`} state={from} aria-label={`Full IPO report: ${name}`}>Full report<ExtMark /></Link> : null}</div>
     </article>
   );
 }

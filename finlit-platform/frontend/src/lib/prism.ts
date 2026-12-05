@@ -395,7 +395,7 @@ export function prismProblem(err: unknown, now = Date.now()): Problem {
   const status = e?.status ?? 0;
   const detail = e?.body.detail;
   if (status === 401) return { kind: "locked", title: `Sign in to open ${PRISM_NAME}`, text: "The full report opens for signed-in members. Signing up is free; Gold opens every company.", signIn: true };
-  if (status === 403) return { kind: "locked", title: `${PRISM_NAME} is part of Gold`, text: "Sign in with a Gold plan to open and calculate Prism ratings." };
+  if (status === 403) return { kind: "locked", title: `${PRISM_NAME} is part of Gold`, text: "Sign in with a Gold plan to open and calculate Prism scores." };
   if (status === 404) return { kind: "missing", title: "We could not find this company", text: "Check the symbol, or choose the company from the search box." };
   if (status === 410) return { kind: "expired", title: "This report has been replaced", text: "A newer calculation replaced this report. Recalculate or open the company again to see the latest one." };
   if (status === 422) return { kind: "invalid", title: "That request was not accepted", text: detail || "Choose a listed company and a statement basis, then try again." };
@@ -410,7 +410,7 @@ export function prismProblem(err: unknown, now = Date.now()): Problem {
     // task #220: the server says which limit was reached (today's reports, too many at once, Recalculate) in `code`
     const code = (e?.body as { code?: string } | undefined)?.code;
     const title = code === "daily" ? "Today's reports are used" : code === "burst" ? "Too many reports at once" : code === "recalculate" ? "Recalculate limit reached" : "Calculation limit reached";
-    return { kind: "limit", title, text: (detail ? detail.replace(/\.?$/, ".") : "Each member can calculate 20 Prism ratings a day, and only two run at once.") + when, retryAt: at };
+    return { kind: "limit", title, text: (detail ? detail.replace(/\.?$/, ".") : "Each member can calculate 20 Prism scores a day, and only two run at once.") + when, retryAt: at };
   }
   if (status >= 500) return { kind: "unavailable", title: `${PRISM_NAME} is not available right now`, text: "The rating service or a data provider did not answer. Please try again in a few minutes." };
   if (!status) return { kind: "offline", title: "The connection was interrupted", text: "We could not reach FinLit. Check your connection and try again." };

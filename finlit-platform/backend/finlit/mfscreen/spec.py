@@ -124,6 +124,10 @@ MAT_BANDS: Dict[str, Tuple[str, ...]] = {"d1": ("overnight",), "d91": ("liquid",
                                          "y3_4": ("medium-duration",), "y4_7": ("medium-long-duration",), "y7p": ("long-duration",)}
 PASSIVE_KEYS = ("index-funds", "index-debt", "etf", "etf-debt", "gold-etf", "silver-etf")
 STRUCTS = {"open": "lower(scheme_type) LIKE 'open%'", "close": "lower(scheme_type) LIKE 'close%'", "interval": "lower(scheme_type) LIKE 'interval%'"}
+# Task #542 (M62): the date of the NAV in use, the day most active schemes' latest NAV is for. Not max(nav_date): liquid and overnight funds publish NAVs
+# for the weekend and holidays ahead (on Friday night, NAVs dated Saturday and Sunday), so the newest date of any scheme ran a day or two ahead of the NAVs
+# the pages show ("Data date: 6 Dec" on 5 Dec beside NAVs of 3 and 4 Dec), and "NAV of today" matched only those few funds. Fixed SQL text, no input.
+NAV_IN_USE = "(SELECT nav_date FROM mf_schemes WHERE active AND nav_date IS NOT NULL GROUP BY nav_date ORDER BY count(*) DESC, nav_date DESC LIMIT 1)"
 HOUSE = {"h1": "x_house_aum_cr < 1000", "h2": "x_house_aum_cr >= 1000 AND x_house_aum_cr < 25000", "h3": "x_house_aum_cr >= 25000 AND x_house_aum_cr < 100000",
          "h4": "x_house_aum_cr >= 100000"}
 PLANS = ("Direct", "Regular", "Unspecified")
@@ -362,7 +366,7 @@ def parse(params: Any, ctx: Ctx) -> Screen:
         if fresh not in ("today", "week"):
             raise ScreenError("fresh is today or week.")
         days = 0 if fresh == "today" else 7
-        add("fresh", lambda a: f"nav_date >= (SELECT max(nav_date) FROM mf_schemes WHERE active) - {days}")  # nosec B608 - days is the integer 0 or 7 chosen from a two-value whitelist
+        add("fresh", lambda a: f"nav_date >= {NAV_IN_USE} - {days}")  # nosec B608 - days is the integer 0 or 7 chosen from a two-value whitelist
     key.append(["fresh", fresh])
     family = one("family").lower() in ("1", "true", "yes", "on")
     key.append(["family", family])

@@ -76,16 +76,16 @@ describe("C4 · columns, group labels, one grid, the line between the groups", (
 });
 
 describe("C4 / C5 · score chips", () => {
-  it("Prism to one decimal, the same figure as each company's own page; its colour follows its word", () => {
+  it("Prism: the one score badge (task #542 item 54), a whole number as on each company's own page; its colour follows its word", () => {
     ui(DATA);
-    expect(chips("RELIANCE")[0]).toEqual(["57.3", "side"]);          // Average: amber
-    expect(chips("IOC")[0]).toEqual(["86.4", "up"]);                // Strong: green
-    expect(chips("BPCL")[0]).toEqual(["66.7", "up"]);               // Healthy 66.7: green, like Healthy 71.6 (D2: one word, one colour)
-    expect(chips("MRPL")[0]).toEqual(["71.6", "up"]);
-    expect(chips("HINDPETRO")[0]).toEqual(["37.5", "down"]);        // Weak: red
-    expect(chips("CHENNPETRO")[0]).toEqual(["84.4", "up"]);
-    const b = row("IOC").querySelector("b.tc") as HTMLElement;
-    expect(b.title).toBe("Prism 86.4: Strong"); expect(b.querySelector(".sr-only")!.textContent).toBe(", Strong");
+    const badge = (sym: string) => { const b = row(sym).querySelector(".sbx") as HTMLElement; return [b.querySelector(".sbx-n")!.textContent, b.querySelector(".sbx-w")!.textContent, b.dataset.band]; };
+    expect(badge("RELIANCE")).toEqual(["57", "Average", "mid"]);     // Average: amber
+    expect(badge("IOC")).toEqual(["86", "Strong", "hi"]);            // Strong: green
+    expect(badge("BPCL")).toEqual(["67", "Healthy", "hi"]);          // Healthy 66.7: green, like Healthy 71.6 (D2: one word, one colour)
+    expect(badge("MRPL")).toEqual(["72", "Healthy", "hi"]);
+    expect(badge("HINDPETRO")).toEqual(["38", "Weak", "lo"]);        // Weak: red
+    expect(badge("CHENNPETRO")).toEqual(["84", "Strong", "hi"]);
+    expect(row("IOC").querySelector(".sbx")!.getAttribute("aria-label")).toBe("FinLit Prism 86 out of 100: Strong");
   });
   it("every chip class is namespaced (tc-…): a bare word such as `side` took the sidebar's rule (sticky, 92 px wide) and overlapped the next chip", () => {
     ui(DATA);
@@ -96,11 +96,11 @@ describe("C4 / C5 · score chips", () => {
   });
   it("Short and Long term: whole numbers with their sign, in the technical bands, each with its word", () => {
     ui(DATA);
-    expect(chips("IOC").slice(1)).toEqual([["+1", "side"], ["−40", "down"]]);
-    expect(chips("RELIANCE").slice(1)).toEqual([["+63", "up"], ["−21", "down"]]);
-    expect(chips("BPCL").slice(1)).toEqual([["+23", "up"], ["−51", "down"]]);
-    expect(chips("CHENNPETRO").slice(1)).toEqual([["−24", "down"], ["+23", "up"]]);
-    expect((row("BPCL").querySelectorAll("b.tc")[1] as HTMLElement).title).toBe("Short term +23: uptrend");
+    expect(chips("IOC")).toEqual([["+1", "side"], ["−40", "down"]]);
+    expect(chips("RELIANCE")).toEqual([["+63", "up"], ["−21", "down"]]);
+    expect(chips("BPCL")).toEqual([["+23", "up"], ["−51", "down"]]);
+    expect(chips("CHENNPETRO")).toEqual([["−24", "down"], ["+23", "up"]]);
+    expect((row("BPCL").querySelectorAll("b.tc")[0] as HTMLElement).title).toBe("Short term +23: uptrend");
     expect([50, 20, 19, -19, -20, -49, -50].map((v) => trendOf(v).word)).toEqual(["strong uptrend", "uptrend", "sideways", "sideways", "downtrend", "downtrend", "strong downtrend"]);
     expect([0.4, -0.4, 22.9].map(signed)).toEqual(["0", "0", "+23"]);
   });

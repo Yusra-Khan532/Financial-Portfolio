@@ -11,6 +11,7 @@ import { pfAvatar } from "../ViewKit";
 import { isHidden, setHidden } from "./KitSection";
 import "../view-kit.css";
 import "./kit.css";
+import { Icon } from "../../lib/icons";
 
 export type Step = { id: string; label: string; badge?: string };
 export type ViewSteps<T extends string> = Record<T, { label: string; steps: Step[] }>;
@@ -111,12 +112,12 @@ export function ViewBar<T extends string>({ pick, defs, view, onView, seen, all,
       <span className="x-sw ptk-lead"><AccountPicker p={pick} /><ViewSeg defs={defs} view={view} onView={onView} seen={seen} /></span>
       {one ? <button type="button" className="eqt-all" aria-pressed={step === "all"} onClick={() => onStep!("all")}>All sections</button>
         : <SectionsMenu all={all} view={view} onSec={onSec} here={on} label="All sections" btnClass="eqt-all" mode="all" />}
-      <button type="button" className="ptk-bsc" aria-label="Show earlier steps" hidden={!edge.l && !edge.r} disabled={!edge.l} onClick={() => by(-1)}>‹</button>
+      <button type="button" className="ptk-bsc" aria-label="Show earlier steps" hidden={!edge.l && !edge.r} disabled={!edge.l} onClick={() => by(-1)}><Icon name="chevronLeft" inline /></button>
       <span ref={box} className={"ptk-steps" + (edge.l ? " fl" : "") + (edge.r ? " fr" : "")}>
         {steps.map((s, i) => <button key={s.id} type="button" className="eqt-chip" aria-current={on === s.id ? "true" : undefined} onClick={() => { if (isHidden(s.id)) setHidden(s.id, false); if (one) onStep!(s.id); else jumpTo(s.id); }}>
           <span className="eqt-n">{i + 1}</span>{s.label}{s.badge && <span className="ptk-stepnew">{s.badge}</span>}</button>)}
       </span>
-      <button type="button" className="ptk-bsc" aria-label="Show later steps" hidden={!edge.l && !edge.r} disabled={!edge.r} onClick={() => by(1)}>›</button>
+      <button type="button" className="ptk-bsc" aria-label="Show later steps" hidden={!edge.l && !edge.r} disabled={!edge.r} onClick={() => by(1)}><Icon name="chevronRight" inline /></button>
     </nav>
   );
 }

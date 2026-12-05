@@ -5,6 +5,7 @@
 // the FAQ and the sources. Plans: Silver and Gold (shares with FinLit Prism on Gold, names only on Silver; Mutual Fund Score on Gold). Describes; never advises.
 // Task #391 PR A (developer file 35, 24 Nov updated 25 Nov): four calm cards, Since your last visit, Data as of under the section bar, and All together one
 // stop at a time (7 numbered stops, Key figures inside stop 1, All sections puts them back), with &step= in the address and the member's last stop kept.
+import { RowSkeleton } from "../components/ui";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router";
@@ -169,7 +170,8 @@ function Body() {
       {/* task #277 (changes 1, 2): the compact top: title row, the money box that says what it covers, Your portfolios (they replace the header card,
           the accounts bar and the dark summary box) */}
       <TopCard d={d} money={money} allMoney={moneyAll} accs={accRows} cur={acc?.id ?? "all"} onPick={setAcc} openQty={() => setQty(true)} loading={q.isLoading} />
-      {q.isLoading && <div className="skeleton mi-skel" aria-busy="true" aria-label="Reading your three lists" />}
+      {/* task #542 (M9b, M25): rows in the shape of the page with the message inside, not one large empty box */}
+      {q.isLoading && <RowSkeleton label="Reading your three lists (shares, mutual funds and ETFs) and today's prices… This can take about 10 seconds." rows={8} rowHeight={44} />}
       {q.isError && <div className="state" role="alert"><h2>Could not read your investments</h2><p>{q.error?.message || "Please try again in a moment."} <button className="btn" onClick={() => q.refetch()}>Try again</button></p></div>}
       {d && kindsHeld(d).length === 0 && (
         <section className="card mi-empty"><h2>Nothing to read yet</h2><p>Add shares on the <Link to="/holdings">Equity portfolio</Link>, funds on the <Link to="/mf-portfolio">MF portfolio</Link> or ETFs on the <Link to="/etf-portfolio">ETF portfolio</Link>. This page reads the three lists; it keeps no list of its own.</p></section>)}

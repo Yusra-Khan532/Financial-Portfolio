@@ -50,15 +50,16 @@ describe("the fund report shows the issue directly (task #497)", () => {
     fireEvent.click(within(s).getByText("See the figures"));
     expect([...s.querySelectorAll(".mf-awr-tbl tbody tr")].map((r) => r.textContent)).toContain("Oct 2026₹24,867 Cr226.1145.6");
   });
-  it("a fund in line says so in one line, with the chart folded; a fund not watched says why", () => {
+  it("a fund in line says so in one line, with the chart folded; a fund not watched yet shows no box", () => {
     const { unmount } = render(<AumWatchView w={{ ...FULL, status: "clear", flag: null, why: "In line: its AUM moved with similar funds (Small Cap Fund); its usual month is within ±1.6%." }} />);
     const s = screen.getByRole("region", { name: "AUM watch" });
     expect(s.textContent).toContain("In line: its AUM moved with similar funds (Small Cap Fund)");
     expect(s.querySelector("details.mf-awr-more")!.hasAttribute("open")).toBe(false);
     expect(s.querySelector(".mf-awr-u")).toBeNull();                                            // no red stretch when there is no alert
     unmount();
-    render(<AumWatchView w={{ status: "none", why: "AUM history for this fund is still being loaded from AMFI (a few months a night)." }} />);
-    expect(screen.getByRole("region", { name: "AUM watch" }).textContent).toBe("AUM watchAUM history for this fund is still being loaded from AMFI (a few months a night).");
+    const none = render(<AumWatchView w={{ status: "none", why: "AUM history for this fund is still being loaded from AMFI (a few months a night)." }} />);
+    expect(none.container.innerHTML).toBe("");                                                  // task #542 (M6): no empty "AUM history" box
+    expect(screen.queryByRole("region", { name: "AUM watch" })).toBeNull();
   });
   it("describes and never advises", () => {
     render(<AumWatchView w={FULL} />);

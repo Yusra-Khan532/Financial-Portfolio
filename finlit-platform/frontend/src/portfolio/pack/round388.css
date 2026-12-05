@@ -128,6 +128,9 @@ button.eq8p-seg { cursor: pointer; }
    phone in By sector) is not sticky, so it no longer stays over the pinned heading, nor 6 px under the section bar with rows showing between; it scrolls
    away and comes back as one row that scrolls sideways (.stuck). Enlarge keeps its own sticky row (eq385.css). */
 .eq #pf-shares:not(.eqs-full) .pfx-tools.pfh:not(.stuck) { position: relative; top: auto; }
+/* Task #542 (item 30): one sticky bar, not two. While the shares table's row is stuck, the section bar steps up (html.eq-rowup, add-shares.css) and the row
+   takes the top under the site header, starting with the portfolio switcher and views (SharesTable stuckLead); the bar comes back after the table. */
+html.eq-rowup .eq #pf-shares:not(.eqs-full) .pfx-tools.pfh.stuck { top: calc(var(--top-h, 63px) - 6px); }
 /* The same 6px over Against their peers: its column headings (.eq8p-rh) and, on a phone, its group headings (.eq8p-gh) stick at --eq-bar-b too. Each
    paints the 6px above itself. The shadow shows only while the heading is stuck: at rest it would fall outside its own box, which clips (the table's
    overflow: clip, and its group's, below), because each heading is the first row of that box. */

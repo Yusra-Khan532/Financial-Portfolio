@@ -121,7 +121,8 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     # ONE market cap for the whole page: FinEdge's live quote figure (price x shares, "Today") when it sends one, else the profile's. The profile
     # figure is a stale daily file (RELIANCE: 16.79 lakh Cr against 16.02 lakh Cr at the quote's price), and the company's own older site shows the
     # quote's figure too. Profile card, quote, ratio strip, score inputs and screener metrics all read this one number.
-    market_cap = live.get("marketCapCr") or prof.get("marketCapCr")
+    # 0 is not a market cap (task #542, M70): FinEdge's profile sends 0.0 when it has none (SWARAJ), and stored as 0 it left the company with no size
+    market_cap = live.get("marketCapCr") or prof.get("marketCapCr") or None
     cap_source = "quote" if live.get("marketCapCr") else ("profile" if prof.get("marketCapCr") else None)
     if market_cap:
         prof["marketCapCr"] = live["marketCapCr"] = market_cap

@@ -36,7 +36,7 @@ describe("task #122: the landing page's FinLit Prism part", () => {
     const feats = within(screen.getByRole("list", { name: "What FinLit Prism reads" })).getAllByRole("listitem").map((li) => li.textContent);
     expect(feats).toEqual(["4 Fundamental AreasGrowth, Valuation, Quality, Risk", "2 Technical ViewsShort term (5–20) & Long term (6–18 months)"]);
     const fund = screen.getByRole("region", { name: "Fundamental analysis" });
-    for (const t of ["Fundamental analysis", "Evaluates business and financial strength across four areas.", "Reliance Industries", "59.4", "/ 100", "Cumulative fundamental score"]) expect(within(fund).getAllByText(t).length).toBeGreaterThan(0);
+    for (const t of ["Fundamental analysis", "Evaluates business and financial strength across four areas.", "Reliance Industries", "59.4", "/ 100", "Prism score"]) expect(within(fund).getAllByText(t).length).toBeGreaterThan(0);
     const parts = within(within(fund).getByRole("list", { name: "The four parts" })).getAllByRole("listitem").map((li) => li.textContent);
     expect(parts).toEqual(["Growth & ProfitabilityAverage58", "ValuationWeak39", "QualityHealthy79", "RiskStrong86"]);   // the number of each part (task #153)
     const tech = screen.getByRole("region", { name: "Technical analysis" });

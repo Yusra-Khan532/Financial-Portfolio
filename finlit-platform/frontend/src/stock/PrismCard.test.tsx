@@ -74,8 +74,8 @@ describe("FinLit Prism card", () => {
     expect(t).not.toContain("Technical analysis is not included in the financial-health score");
     expect(t).toContain("Evaluates business and financial strength using key metrics across four areas.");
     expect(html).toContain(`aria-label="${prismSummary(REPORT.rating)}"`);
-    expect(prismSummary(REPORT.rating)).toBe("FinLit Prism rating: Healthy, 71.3 out of 100, provisional rating. Some figures are missing.");
-    expect(prismSummary({ ...REPORT.rating, confidence: 1 })).toBe("FinLit Prism rating: Healthy, 71.3 out of 100, provisional rating.");
+    expect(prismSummary(REPORT.rating)).toBe("FinLit Prism: Healthy, 71.3 out of 100, provisional rating. Some figures are missing.");
+    expect(prismSummary({ ...REPORT.rating, confidence: 1 })).toBe("FinLit Prism: Healthy, 71.3 out of 100, provisional rating.");
   });
 
   it("draws a technical part by itself the moment the model sends one", async () => {
@@ -121,8 +121,8 @@ describe("FinLit Prism card", () => {
     answer(404, { detail: { status: "none" } });
     const html = await render();
     const t = text(html);
-    expect(t).toContain("No Prism rating for Tata Consultancy Services yet");
-    expect(t).toContain("Generate the Prism rating");
+    expect(t).toContain("No Prism score for Tata Consultancy Services yet");
+    expect(t).toContain("Generate the Prism score");
     expect(html).toContain('href="/prism/TCS"');
     expect(t).not.toContain("Open the full Prism report");
     expect(t).not.toContain("Recalculate");

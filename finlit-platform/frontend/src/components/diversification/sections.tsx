@@ -172,7 +172,7 @@ export function TiltBlock({ d }: { d: Diversification }) {
   if ("locked" in t) return <Section id="tilt" title="Style tilt"><p className="dv-note dv-locked">{t.reason}</p></Section>;
   const rated = t.parts.some((p) => p.avgPercentile != null);
   return (
-    <Section id="tilt" title="Style tilt" lede={rated ? t.sentence : "None of these stocks has a Prism rating yet, so there is no style tilt to show."}>
+    <Section id="tilt" title="Style tilt" lede={rated ? t.sentence : "None of these stocks has a Prism score yet, so there is no style tilt to show."}>
       {rated && <ul className="dv-tilt">{t.parts.map((p) => <TiltRow key={p.part} p={p} />)}</ul>}
       {rated && <p className="dv-note">{W.tiltFoot(t.universe)}</p>}
       {W.notRatedNote(t.notRated) && <p className="dv-note">{W.notRatedNote(t.notRated)}</p>}
