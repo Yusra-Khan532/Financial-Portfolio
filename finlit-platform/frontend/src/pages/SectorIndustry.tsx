@@ -1,7 +1,8 @@
-// An industry page (/sectors/:slug) as the "FinLit final pages" pack draws it (founder, 13 Nov 2026; docs/design/finlit-final-pages/07, Finance): the header with its
-// state, box and rank, What is happening, Where it is in the cycle, A year of <industry>, Against other industries, the counted stocks and Not counted. Every figure is the
-// server's (GET /api/sectors/:slug, /api/sectors/:slug/year, /api/rotation/:slug); "Add to watch" saves the industry for its weekly Sector Rotation alerts. Never advice.
-import { Link, useParams, useSearchParams } from "react-router";
+// The sector page and the industry page (/sectors/:slug), as dev pack 47 v4.4 draws them (task #537, README K5 and L7): one page for both kinds, on the pack's
+// design system (.sx-new, styles/sectors-premium.css). The kind rides in the address: ?show=sectors (or the pack's ?kind=sector) is a sector of the Sectors view;
+// anything else, a bare /sectors/{slug} included, is the industry group, as every existing link expects. Every figure is the server's (GET /api/sectors/:slug,
+// /api/sectors/:slug/year, /api/rotation/:slug). Describes, never advises; the disclaimer stays.
+import { Link, Navigate, useParams, useSearchParams } from "react-router";
 import { useDocTitle } from "../lib/title";
 import { failureText, useSectorPage, type Show } from "../lib/sectors";
 import { useIndustryYear } from "../lib/sectorExtra";
@@ -9,40 +10,43 @@ import { useRotationCard } from "../lib/rotation";
 import { short } from "../lib/pulsePack";
 import { Blank } from "../components/sectors/Parts";
 import { SectorKindWords } from "../components/sectors/pack/Common";
-import { AgainstInd, CycleInd, Happening, IndustryHead, NotCountedInd, StocksInd, YearInd } from "../components/sectors/pack/IndustryPack";
+import { SectorPage, kindOf } from "../components/sectors/pack/SectorPage";
 import "../styles/sectors.css";
 import "../styles/sectors-pack.css";
-import "../styles/industry-pack.css";
-import { sq, tw, useShowWords } from "../lib/groupWords";
+import "../styles/sector-pages.css";
+import "../styles/sectors-premium.css";   // task #537 (dev-47 4.4): the pages' design system, after every sheet it adjusts
+import { tw, useShowWords } from "../lib/groupWords";
 
 const DISCLAIMER = tw("Describes price data for NSE industries; not a recommendation to buy, sell or hold any security. Sources: NSE daily files and industry classification; company sizes by FinLit's rule (Large above ₹75,000 Cr, Mid ₹25,000–75,000 Cr, Small ₹10,000–25,000 Cr, Micro below ₹10,000 Cr). Prices adjusted for splits, bonuses and rights.");
 
+/** Industry groups that were renamed: the old address of the industry opens the new one. Capital Goods was an industry group until 15 Nov 2026 and is also
+ *  one of NSE's 19 sectors, so only the industry address moves; /sectors/capital-goods?show=sectors stays the sector's page (task #537). */
+const MOVED: Record<string, string> = { "capital-goods": "agricultural-commercial-construction-vehicles" };
+
 /** The page, with the sector pages' note kinds (Heads-up, Worth watching: dev-47 G7, task #537). */
 export function SectorIndustryPage() {
+  const { slug = "" } = useParams();
+  const [params] = useSearchParams();
+  if (kindOf(params) === "industry" && MOVED[slug]) return <Navigate to={`/sectors/${MOVED[slug]}`} replace />;
   return <SectorKindWords><SectorIndustryBody /></SectorKindWords>;
 }
 function SectorIndustryBody() {
   const { slug = "" } = useParams();
   const [params] = useSearchParams();
-  const show: Show = params.get("show") === "sectors" ? "sectors" : "industries";     // a sector page of the Sectors view (task #192)
+  const kind = kindOf(params), show: Show = kind === "sector" ? "sectors" : "industries";     // a sector page of the Sectors view (task #192)
   useShowWords(show);
   const q = useSectorPage(slug, show), yq = useIndustryYear(slug, show), rq = useRotationCard(slug, true, show);
-  const p = q.data, y = yq.data, rot = rq.data && rq.data.reading !== false ? rq.data : undefined;
-  useDocTitle(p ? short(p.name) : tw("Industry"), p ? tw(`${short(p.name)} on NSE: what its stocks are doing, where it is in the cycle, a year of readings and how it compares with the other industries.`) : undefined);
+  const p = q.data, rot = rq.data && rq.data.reading !== false ? rq.data : undefined;
+  const unit = kind === "sector" ? "sector" : "industry";
+  useDocTitle(p ? short(p.name) : kind === "sector" ? "Sector" : "Industry", p ? `${short(p.name)} on NSE: what its stocks are doing, a year of readings, how it compares with the other ${unit === "sector" ? "sectors" : "industries"}, its stocks and its sub-industries.` : undefined);
   return (
-    <div className="wrap sx sp ip" data-testid="sector-industry">
-      {q.isLoading && <div className="sx-skel sp-sec" role="status" aria-label={tw("Loading the industry")} />}
-      {q.isError && <div className="sp-sec"><Blank title={q.error?.status === 404 ? tw("No such industry") : tw("This industry is not available right now")} reason={failureText(q.error)}><Link className="btn" to={"/sectors" + sq()}>Back to Sector Pulse</Link></Blank></div>}
+    <div className="wrap sx sp sx-new spx-secp" data-testid="sector-industry" data-kind={kind}>
+      {q.isLoading && <div className="sx-skel sp-sec" role="status" aria-label={`Loading the ${unit}`} />}
+      {q.isError && <div className="sp-sec"><Blank title={q.error?.status === 404 ? `No such ${unit}` : `This ${unit} is not available right now`} reason={failureText(q.error)}><Link className="btn" to={`/sectors?show=${show}`}>Back to Sector Pulse</Link></Blank></div>}
       {p && (
         <>
-          <IndustryHead p={p} rot={rot} />
-          <Happening p={p} y={y} rot={rot} />
-          <CycleInd p={p} />
-          {y && y.dates.length > 1 && <YearInd p={p} y={y} />}
-          {rot && <AgainstInd p={p} rot={rot} />}
-          <StocksInd p={p} />
-          <NotCountedInd p={p} />
-          <p className="sp-disclaimer">{tw(DISCLAIMER)}</p>
+          <SectorPage p={p} y={yq.data} yErr={yq.isError} rot={rot} rotNote={rq.data?.note ?? (rq.isError ? "The Sector Rotation reading could not be read just now." : null)} kind={kind} show={show} />
+          <p className="spx-disc sp-disclaimer">{tw(DISCLAIMER)}</p>
         </>
       )}
     </div>
