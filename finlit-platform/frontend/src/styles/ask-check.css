@@ -12,3 +12,8 @@
 .ack-pair ul { margin: 4px 0; padding-left: 18px; color: var(--loss); font-size: var(--fs-13); }
 .ack-h { margin-top: 12px; } .ack-h ul { margin: 6px 0 0; padding-left: 18px; font-size: var(--fs-13); color: var(--muted); }
 @media (max-width: 720px) { .ack-pair { grid-template-columns: minmax(0, 1fr); } }
+/* Task #538: the question bank's scores, Claude against ChatGPT */
+.ack-bank { margin: 14px 0 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); }
+.ack-bank h3 { margin: 0 0 4px; font-size: var(--ui-fs-h3); color: var(--text); }
+.ack-bank-o { margin: 8px 0; padding-left: 18px; color: var(--text); font-size: var(--fs-14); }
+.ack-bank pre { white-space: pre-wrap; font: var(--fs-13) var(--sans); color: var(--text); margin: 6px 0; }

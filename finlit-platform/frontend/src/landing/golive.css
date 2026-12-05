@@ -57,6 +57,7 @@
   --lpg-52: #c9962f;
   --lpg-53: #8a8f7a;
   --lpg-54: rgba(10,14,12,.62);
+  --lpg-55: #e5f3ec;   /* task #531: the video badge's hover, light mint */
 }
 .xt-stats svg {
   color: var(--hh-g);
@@ -11971,8 +11972,19 @@ main .hh>#begin {
 @media (max-width:760px){#begin .lp-pg{grid-template-columns:minmax(0,1fr)!important}}   /* Change 14, phones: one card per row */
 
 /* Change 12: platform explorer: light play icons that fill in on hover; roomier feature tiles */
-.lp-ex-t .lp-i.has{background:transparent!important;color:var(--gain)!important;border:1.5px solid color-mix(in srgb,var(--gain) 50%,transparent)!important}
-.lp-ex-t>button:hover .lp-i.has,.lp-ex-t>button[aria-pressed=true] .lp-i.has,.lp-ex-t .lp-i.has:hover,.lp-ex-t .lp-i.has:focus-visible{background:var(--gain)!important;color:var(--lpg-25)!important;border-color:var(--gain)!important}
+/* Task #531: the play square becomes a "▶ Video" pill badge. Default: no fill, a thin green border, dark green text; hover (and the chosen row, which
+   hovering picks): light mint (#E5F3EC, --lpg-55) with a short fade; active (pressed): solid dark green, white text. Dark mode: the light green on the dark
+   panel, a faint green tint on hover, and the solid fill with dark text. Same size in every row and no taller row. Compact (no
+   extra margin; the row's 10px gap spaces it), so the long names ("Annual reports & presentations") still fit on one line at 390px and 1024px. */
+.lp-ex-t .lp-i.has{background:transparent!important;color:var(--gain)!important;border:1px solid color-mix(in srgb,var(--gain) 45%,transparent)!important;transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+.lp-ex-t>button>.lp-i.has.lp-vb{display:inline-flex!important;align-items:center;justify-content:center;gap:4px;flex:0 0 auto!important;width:auto!important;max-width:none!important;height:24px!important;margin-left:0!important;padding:0 7px 0 6px!important;border-radius:var(--ui-r-pill)!important;font:600 var(--fs-12)/1 var(--sans)!important;letter-spacing:.01em;white-space:nowrap}
+.lp-ex-t>button>.lp-i.has.lp-vb svg{width:8px;height:8px;margin:0;flex:none}
+.lp-ex-t>button:hover .lp-i.has,.lp-ex-t>button[aria-pressed=true] .lp-i.has,.lp-ex-t .lp-i.has:hover,.lp-ex-t .lp-i.has:focus-visible{background:var(--lpg-55)!important;color:var(--gain)!important;border-color:color-mix(in srgb,var(--gain) 60%,transparent)!important}
+.lp-ex-t>button .lp-i.has:active{background:var(--gain)!important;color:var(--lpg-25)!important;border-color:var(--gain)!important}
+:root[data-theme=dark] .lp-ex-t>button:hover .lp-i.has,:root[data-theme=dark] .lp-ex-t>button[aria-pressed=true] .lp-i.has,:root[data-theme=dark] .lp-ex-t .lp-i.has:hover,:root[data-theme=dark] .lp-ex-t .lp-i.has:focus-visible{background:color-mix(in srgb,var(--gain) 16%,transparent)!important}
+:root[data-theme=dark] .lp-ex-t>button .lp-i.has:active{background:var(--gain)!important;color:var(--bg)!important;border-color:var(--gain)!important}
+@media (max-width:760px){.lp-ex-t>button>.lp-i.has.lp-vb{height:26px!important}}
+@media (prefers-reduced-motion:reduce){.lp-ex-t .lp-i.has{transition:none}}
 .lp-ex-d .lp-tls>li.lp-tl{flex-direction:column!important;align-items:flex-start!important;gap:8px!important;min-height:0!important;padding:13px 14px!important}
 .lp-ex-d .lp-tl-i{width:auto!important;justify-content:start}
 .lp-ex-d .lp-tl-i svg{width:20px;height:20px}

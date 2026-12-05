@@ -1,6 +1,7 @@
 # Ask FinLit AI: written answers from FinLit's own data (task #211)
 
-Founder's decisions (17 Nov 2026): Claude Haiku (lowest cost), answers only from FinLit's data, plan limits respected, fast.
+Founder's decisions (17 Nov 2026): Claude Haiku (lowest cost), answers only from FinLit's data, plan limits respected, fast. Changed 5 Dec 2026:
+the default is Claude Sonnet (`claude-sonnet-5-5`), and Console > FinLit AI > Engine picks Haiku, Sonnet or Opus without a restart (see "Claude model").
 
 | Plan | Written answers a month | AI summaries of the Prism card a month (task #228, counted apart) | Listed (predefined) questions |
 |---|---|---|---|
@@ -18,7 +19,7 @@ The month is the calendar month in India; the count renews on the 1st. An admini
    migration 107), then streams the answer as Server-Sent Events: `meta` (questions left), `status` ("Reading the ratios (TCS)"), `relation` (task #349 PR 4: how the member is linked to the company, right after `meta`), `since` (task #349 PR 3: what changed since the member last asked, before the words), `text` (the words as
    they are written), `replace` (an answer withdrawn as advice-like, or `""` to clear the words written before a tool round), `ping` (a keep-alive
    after 10 s of quiet), `done` (the disclaimer) or `error`. A stream that ends with neither `done` nor `error` is shown as interrupted (task #349).
-3. `ask/service.py` runs Claude (`ASK_MODEL`, default `claude-haiku-5-5`) with 37 read-only tools (`ask/tools.py`; task #349 PR 5 added Sector Pulse and Sector Rotation) and the web search: the company
+3. `ask/service.py` runs Claude (the Console's Claude model, else `ASK_MODEL`, default `claude-sonnet-5-5`) with 37 read-only tools (`ask/tools.py`; task #349 PR 5 added Sector Pulse and Sector Rotation) and the web search: the company
    page tools, the page tools of `ask/pages.py`, the FinLit MCP tools (quotes, statements, ratios, shareholding, price history, FinLit Prism, results,
    results calendar, screener, market overview, FII/DII flows, IPOs, funds, ETFs, data freshness) and the member's own Equity portfolio, mutual funds
    and watchlists.
@@ -149,7 +150,7 @@ FinLit AI's summary has no scores.
 | Setting | Meaning |
 |---|---|
 | `ANTHROPIC_API_KEY` | The Claude API key. Empty = written answers are off; the panel keeps its listed questions and nobody is told to upgrade for them. |
-| `ASK_MODEL` | Optional. Default `claude-haiku-5-5`. |
+| `ASK_MODEL` | Optional. Default `claude-sonnet-5-5` (was `claude-haiku-5-5` until 5 Dec 2026). Console > FinLit AI > Engine overrides it. |
 | `ASK_MAX_TOKENS` | Optional. The room for one request's output (thinking, tool calls and the answer), 2,000 to 16,000. Default 6,000. |
 | `OPENAI_API_KEY` | Optional. The OpenAI key for ChatGPT as a second engine (see "Two engines"). Empty = Claude only. |
 | `ASK_OPENAI_MODEL` | Optional. The ChatGPT model when the Console leaves it on the server default. Default `gpt-6-luna`. |
@@ -511,8 +512,48 @@ The founder asked for a Console button to try ChatGPT (Luna) beside Claude. **Co
   tokens and estimated cost per engine are on the engine card (Redis `ask:usage:YYYY-MM-DD:claude|openai`, plus `model:<id>` counts).
 - **Administrators** may send `engine` with a question (`/api/ask`) to try one engine; members cannot.
 - **Prices** (per million tokens, input / cached / output, 3 Dec 2026): `claude-haiku-5-5` and `gpt-6-luna` both $0.10 / $0.01 / $0.50;
-  `gpt-5.6-luna` $0.20 / $0.02 / $1.20. A web search is $10 per 1,000 on both. The tables are in `engine.py` (`CLAUDE_MODELS`, `OPENAI_MODELS`).
+  `gpt-5.6-luna` $0.20 / $0.02 / $1.20; `claude-sonnet-5-5` $2 / $0.10 / $10; `claude-opus-5-5` $4 / $0.20 / $20. A web search is $10 per 1,000 on both. The tables are in `engine.py` (`CLAUDE_MODELS`, `OPENAI_MODELS`).
+- **Claude model (the founder, 5 Dec 2026).** The engine card's "Claude model" picks `claude-haiku-5-5`, `claude-sonnet-5-5` or `claude-opus-5-5`
+  (column `ask_engine.claude_model`, migration 168; empty = the server's `ASK_MODEL`). It applies within a minute to members' answers and to the
+  call summaries (`concall/api.py`, which also store the model that wrote each one). Per token, Sonnet costs 20 times Haiku and Opus 40 times;
+  the card shows each model's price and today's cost per question. The answer cache is per model, so a change never serves another model's answer.
+  The call summaries ask at effort medium (Haiku's own default), so Sonnet's or Opus's thinking does not take the summary's room.
 - **Before members get ChatGPT:** the privacy policy must name OpenAI as a processor of questions (the team's step), and the landing copy that says
   answers are by Claude must be changed if ChatGPT answers members.
 - Tests: `backend/tests/test_ask_engine.py`, `frontend/src/components/admin/AskEngine.test.tsx`, `AnswerCheck.test.tsx`,
   `frontend/src/components/aiFeedbackEngine.test.tsx`.
+
+## The team's question bank (task #538, PDF of 4 Dec 2026)
+
+The PDF "Finance and Economics Question Bank" (596 questions in 26 buckets, 10 intents, 3 data codes, 14 user types, a Resources table per bucket, a
+16-field labelling schema, answer rules and a training-set recipe) is now part of every answer. Files:
+
+- `backend/finlit/ask/qbank.json`: the bank as data (questions with their labels, buckets with scope, covers, askers, data and Resources rows with links,
+  intents, data codes, user types, the "Always" rules, the "Refuse or redirect" table, three gold answers per intent and the refusal examples). The
+  country table (PDF pages 54-55, its own layout) is one row per country with a `country` code; the note gives a country question that country's row.
+- `backend/finlit/ask/qbank.py`: the classifier. Bucket: TF-IDF nearest neighbours over the 596 questions plus each bucket's description and word cues;
+  a named company adds COM; a country adds `CTY-<code>` as a second bucket. Intent and data code: a trained softmax regression (class-weighted, pure
+  Python, weights in `qbank_model.json`, keyed by a hash of the questions; retrain with `python -m finlit.ask.qbank --train` after the bank changes, and
+  a stale file is retrained in memory with a warning), plus rules that win: advice, calculation and how-to cues, and "today / now / latest" forces live.
+  Measured on the bank (bucket leave-one-out, intent and data code 5-fold): bucket 54.9%, bucket or a second bucket 66.1%, intent 61.1%, data code 65.1%,
+  advice 80%. The tests hold these floors. The label feeds `note()`: the "[Question type (the team's question bank): ...]" line that goes with the
+  question (never the cached system prompt): what this kind of answer must and must not do, the data rule (dated, FY with its months), the depth for
+  the user type, the refusal when one applies, the one-small-table allowance for a comparison, the bucket's sources when routing has not named them,
+  and the nearest gold answer as a shape. Greetings and "what's new" get no note.
+- `backend/finlit/ask/service.py` SYSTEM: "Answer rules (the team's question bank ...)", the 14 rules every answer follows. Decided: the standing
+  no-advice rule wins over the bank's EST/OUT items on price targets and ratings; named macro forecasts and consensus estimates are given with their
+  date and source. The bank's closing line ("information, not investment advice") is the panel's disclaimer, so the model does not repeat it.
+- `backend/finlit/ask/guard.py`: a question carrying a card number (Luhn), an Aadhaar number (Verhoeff), an OTP, PIN, MPIN, UPI PIN, CVV or a
+  password with its value is answered at once without the model: the secret never reaches the provider, is not cached, not kept in question memory,
+  and does not use the allowance. An earlier turn with one is sent with it replaced by "[removed]".
+- `frontend/src/components/AnswerText.tsx`: a comparison written as "| measure | A | B |" lines is drawn as a small table that scrolls on its own.
+- Evaluation: `backend/finlit/ask/bankcheck.py` and Console > FinLit AI > Answer check > Questions: "Question bank test set" (102 questions from the
+  frozen 15% test split, two of every refusal kind and advice cases). Each answer gets code checks (dated figures and a source for live and periodic
+  data, what its intent must do, no advice, the right refusal) and a grade by the other engine (ChatGPT grades Claude, Claude grades ChatGPT); the
+  panel shows both engines by kind of question and by bucket, and lists the high-risk answers to read. Migration 169 adds `ask_check_runs.qset`.
+- Training files: `python scripts/qbank_build.py --out <folder>` (from backend/) writes the PDF's set: about 3,950 items (each question with its
+  variants: entity swaps, formal, casual, typos, Hinglish, beginner, analyst, a follow-up; plus advice and refusal cases), at least 15% advice or
+  refusal and 30% live, split 70/15/15 by question ID, in the 16-field schema and as OpenAI chat JSONL and Claude Messages bodies. Gold answers stay
+  empty except the PDF's examples: experts write the static ones and live ones are retrieved at build time with their date. Fine-tuning was not run:
+  OpenAI's supervised fine-tuning is closed to new users (existing eligible accounts until 15 Dec 2026), and there are no expert gold answers yet.
+- Tests: `backend/tests/test_ask_538.py`, `frontend/src/components/AnswerText538.test.tsx`, `frontend/src/components/admin/AnswerCheck538.test.tsx`.

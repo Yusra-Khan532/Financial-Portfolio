@@ -2,7 +2,7 @@
 // a sort menu, two small graphics and a table. Every count comes from the server in one call (/api/mf/filters?screen=1); the list is /api/mf?extra=true.
 // Information only: figures describe past data, nothing here says what to do. Plan: free.
 // Task #131 (the team's 14 Nov design): presets in one row (the one on is dark), a Sort button with a short menu, (the default view chips were removed by task #369: the page opens with no filter),
-// Result at a glance open on arrival with a Hide button, a Mutual Fund Score column (Gold, no Gold tag on the sort), tick boxes to compare up to 4 with the
+// Result at a glance with a Show / Hide button (task #533: closed on arrival), a Mutual Fund Score column (Gold, no Gold tag on the sort), tick boxes to compare up to 4 with the
 // compare bar under the table, and on a phone the filter panel in place with its groups behind one button.
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
@@ -18,7 +18,7 @@ import { DEMO } from "../lib/demo";
 import { useDocTitle } from "../lib/title";
 import { useUI } from "../lib/ui";
 import {
-  DEFAULTS, PAGE_SIZE, PRESETS, PRESET_GROUPS, chipsFor, isDefault, loadSaved, parseQuery, presetOn, queryToParams, statusSplit, storeSaved, useScreenFacets, useScreenList, type Saved, type SQ,
+  DEFAULTS, PAGE_SIZE, PRESETS, PRESET_GROUPS, XIRR_GONE_NOTE, asksForXirr, chipsFor, isDefault, loadSaved, parseQuery, presetOn, queryToParams, statusSplit, storeSaved, useScreenFacets, useScreenList, type Saved, type SQ,
 } from "../lib/mfScreen";
 import { SORTS } from "../lib/mfScreenDefs";
 import { keyLabel } from "../lib/mfCategories";
@@ -36,6 +36,7 @@ import "../styles/task354.css";   // task #354: the Hide filters outline
 import "../styles/task373.css";
 import "../styles/task458.css";   // task #458: the no-fund state's chips and the empty histograms   // task #373: the disclaimer drop-down under the table
 import "../styles/tools.css";
+import "../styles/task533.css";   // task #533: Result at a glance closed on arrival, with a line saying what Show opens
 import { SIDE, SplitDivider, useSideWidth } from "../components/SplitDivider";
 
 const NARROW = "(max-width: 900px)";
@@ -59,7 +60,7 @@ export function MfScreenerPage() {
   const list = useScreenList(q), facets = useScreenFacets(q);
   const fac = facets.data?.screen;
   const [text, setText] = useState(q.q);
-  const [panelOpen, setPanelOpen] = useState(() => loadUi("mfscreen.panel", 1, isBool, true)), [glance, setGlance] = useState(true);   // Result at a glance is open on arrival (task #131)
+  const [panelOpen, setPanelOpen] = useState(() => loadUi("mfscreen.panel", 1, isBool, true)), [glance, setGlance] = useState(false);   // task #533 (team, 4 Dec 2026: "result at a glance shall be hidden at start"): closed on every arrival; Show opens it
   const [saved, setSaved] = useState<Saved[]>(loadSaved);
   const [tray, toggleTray, clearTray] = useTray();
   const rows = list.data?.items ?? [];
@@ -86,6 +87,9 @@ export function MfScreenerPage() {
   const go = (patch: Partial<SQ>) => setSp(queryToParams({ ...q, ...patch }), { replace: !("page" in patch) });
   useEffect(() => { if (text.trim() === q.q) return; const t = window.setTimeout(() => set((s) => ({ ...s, q: text.trim(), page: 1 })), 350); return () => window.clearTimeout(t); }, [text]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setText(q.q); }, [q.q]);
+  // task #530: an old link or saved screen that asks for the SIP return (XIRR) filter or sort: that part is already left out of the query; the address bar
+  // follows, and a short message says why (once, as the address no longer asks for it)
+  useEffect(() => { if (!asksForXirr(sp)) return; setSp(queryToParams(q), { replace: true }); toast(XIRR_GONE_NOTE); }, [sp]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const subLabel = (k: string) => fac?.subs.find((s) => s.key === k)?.label ?? keyLabel(k);   // #458: the name, not "fixed term", when no fund of it is left in the result
   const tagLabel = (k: string) => fac?.tags.find((t) => t.tag === k)?.label ?? k;
@@ -175,8 +179,10 @@ export function MfScreenerPage() {
 
           <section className="mfs-glance-wrap" aria-labelledby="mfs-gl-h">
             <div className="mfs-glance-h">
-              <h2 id="mfs-gl-h">Result at a glance</h2>
-              <button type="button" className="btn sm" aria-expanded={glance} aria-controls="mfs-glance" onClick={() => setGlance(!glance)}>{glance ? "Hide" : "Show"}</button>
+              <div className="mfs-gl533-t"><h2 id="mfs-gl-h">Result at a glance</h2>
+                {/* task #533: while it is closed, one line says what Show opens, so the closed box still tells the reader what is inside */}
+                {!glance && <p className="mfs-gl533-sub" id="mfs-gl533-sub">Two pictures of this result: return against risk, and where the money is moving.</p>}</div>
+              <button type="button" className="btn sm" aria-expanded={glance} aria-controls="mfs-glance" aria-describedby={glance ? undefined : "mfs-gl533-sub"} onClick={() => setGlance(!glance)}>{glance ? "Hide" : "Show"}</button>
             </div>
             {glance && (
               <div className="mfs-glance" id="mfs-glance">

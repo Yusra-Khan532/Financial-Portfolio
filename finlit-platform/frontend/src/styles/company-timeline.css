@@ -17,6 +17,7 @@
 .ctl-note { margin: 2px 0 0; font-size: var(--fs-12); line-height: 1.45; color: var(--muted); }
 .ctl-sel select { width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: 500 var(--fs-14) var(--sans); }
 .ctl-reset { justify-self: start; }
+.ctl-sub { margin-top: -6px; }   /* task #536: the Subtype sits close under the Announcement type it depends on */
 .ctl-chosen { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 10px; border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--border)); border-radius: var(--r-ctl); background: color-mix(in srgb, var(--gold) 8%, var(--s2)); font-size: var(--fs-14); min-width: 0; }
 .ctl-chosen b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ctl-chosen a { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: var(--muted); text-decoration: none; font-size: var(--fs-18); }

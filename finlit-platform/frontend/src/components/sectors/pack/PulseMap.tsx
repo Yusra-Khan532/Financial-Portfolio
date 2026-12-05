@@ -1,14 +1,15 @@
 // Sector Pulse, the map and the mood chart (task #333, developer file 30: addition 4 and polish 3, 4, second pass 1, final check 4 and 6).
 //  - HoverCard: pointing at (or focusing) a square or a dot shows its name, "Yours", its state and box chips, stocks rising (N of M), how far below its 1-year high, its
 //    rank and 6 months against the average. Pressing still opens the group's page.
-//  - SectorMap: tick buttons above the map, one per state with its count (always in the order crash, bouncing, rising, no signal, losing, sold off), "Only my
-//    sectors" and "Names"; the member's own dots have a ring in the text colour. Under it a slider and a green Play button: the slider's last stop is the latest close
+//  - SectorMap: a key of the states above the map, one per state with its count (always in the order deep fall, bouncing, rising, no signal, losing, below trend),
+//    and apart from it "Show: Only my sectors · Names"; the member's own dots have a ring. Task #537 (J6): drawn at its box's real width, axes fitted to the data,
+//    names placed without overlaps. Under it a slider and a Play button: the slider's last stop is the latest close
 //    and where it opens; moving it places every dot where its group stood at that weekly close (GET /api/sector-playback), coloured by its reading then, with the
 //    date beside; names hide while off the latest week. Play runs the year in about 14 seconds. Filters keep working during playback.
 //  - MoodWeeks: "The market's mood, week by week": one column per weekly close (week_ends of /api/sector-history). Opens on Simple: 3 groups; a switch shows all
 //    6 states. Pointing at or pressing a column shows that week's counts and the change on the week before in a line under the chart.
 // Describes, never advises. Styles: styles/sector-pages.css.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "../../../lib/api";
@@ -18,7 +19,7 @@ import type { SectorHistory, StateKey } from "../../../lib/sectorHistory";
 import { COLOUR, MEANING, OF_CODE, WORD, belowHigh, dayMon, groupsN, keyOf, risingOf, short } from "../../../lib/pulsePack";
 import { gl, sq, tw, wordsShow } from "../../../lib/groupWords";
 import { Wallet, BoxChip, Cards, Scroll, Section, StateChip } from "./Common";
-import { placeLabels } from "./PulseSimple";
+import { LETTER, leftOff, placeNames, textW, useBoxWidth, type Box2 } from "./Charts537";
 
 // ------------------------------------------------------------------------------------------------ the hover card
 export function HoverCard({ r, mine, at }: { r: GroupRow; mine: boolean; at: { x: number; y: number } }) {
@@ -53,16 +54,41 @@ export function useHover(box: React.RefObject<HTMLElement | null>) {
 const MAP_ORDER: StateKey[] = ["crash", "bouncing", "rising", "no_signal", "losing", "sold_off"];
 type Play = { weeks: string[]; groups: { slug: string; name: string; rising: (number | null)[]; below_high: (number | null)[]; state: (StateCode | null)[] }[] };
 const PLAY_MS = 14_000;
+export type MapPt = { slug: string; name: string; rising: number; below: number; state: StateKey; mine: boolean };
+
+/** Task #537 (dev pack 47 J6): the sector map drawn at its box's width `w`. The down axis fits the data (0 to the next 5% past the furthest dot, at least 20%), the two
+ *  zones keep the site's thresholds (half rising; 15% below the high), names are placed beside their dots and never over a dot, a name or a zone label (a name with no
+ *  room is left off and counted), the axis titles sit outside the ticks. Pure, so a test can read the geometry. */
+export function sectorMapLayout(pts: MapPt[], w: number, names: boolean, family?: string) {
+  const narrow = w < 640, L = narrow ? 40 : 48, R = 14, T = 30, B = 48;
+  const H = Math.round(Math.max(narrow ? 300 : 340, Math.min(460, w * 0.36))), pw = w - L - R, ph = H - T - B;
+  const far = Math.max(0, ...pts.map((p) => -Math.min(0, p.below)));
+  const ymax = Math.max(20, Math.ceil((far + 2) / 5) * 5);
+  const sx = (v: number) => L + (Math.max(0, Math.min(100, v)) / 100) * pw, sy = (v: number) => T + (Math.min(Math.max(0, v), ymax) / ymax) * ph;   // v: % below the high, 0 at the top
+  const r = pts.length > 25 ? 5 : 6.5;
+  const yTicks: number[] = []; for (let v = 0; v <= ymax; v += 5) yTicks.push(v);
+  const zoneUp = "Rising and near highs", zoneDn = "Falling and far from highs";
+  const taken: Box2[] = [{ x: sx(50), y: T - 24, w: 70, h: 16 }];
+  const zuW = textW(zoneUp, 600, family), zdW = textW(zoneDn, 600, family);
+  taken.push({ x: sx(100) - 8 - zuW, y: sy(0) + 4, w: zuW, h: 15 }, { x: sx(0) + 8, y: sy(ymax) - 20, w: zdW, h: 15 });
+  const dots = pts.map((p) => ({ ...p, cx: sx(p.rising), cy: sy(-p.below) }));
+  for (const d of dots) taken.push({ x: d.cx - r - 2, y: d.cy - r - 2, w: 2 * r + 4, h: 2 * r + 4 });
+  const order = [...dots].sort((a, b) => Number(b.mine) - Number(a.mine) || a.cy - b.cy || b.cx - a.cx);
+  const placed = names ? placeNames(order.map((d) => ({ id: d.slug, text: short(d.name), cx: d.cx, cy: d.cy, strong: d.mine })), r, { left: L, right: L + pw, top: T, bottom: T + ph }, taken, family) : { labels: [], hidden: 0 };
+  return { w, H, L, T, pw, ph, ymax, r, sx, sy, yTicks, dots, labels: placed.labels, hidden: placed.hidden, zoneUp, zoneDn };
+}
 
 export function SectorMap({ m, b, mine }: { m: IndustryMap; b: Board; mine: Set<string> }) {
   const nav = useNavigate();
   const view = wordsShow();
+  void b;   // the board: the map reads its own data (m)
   const pq = useQuery<Play, ApiError>({ queryKey: ["sector-playback", view], queryFn: () => apiGet<Play>("/api/sector-playback" + sq()), staleTime: 3_600_000, retry: false });
   const weeks = pq.data?.weeks ?? [], last = Math.max(0, weeks.length - 1);
   const [wk, setWk] = useState<number | null>(null), [playing, setPlaying] = useState(false);
   const at = wk == null ? last : wk, latest = wk == null || at === last;
   const [off, setOff] = useState<Set<StateKey>>(new Set()), [onlyMine, setOnlyMine] = useState(false), [names, setNames] = useState(true);
-  const wrap = useRef<HTMLDivElement>(null), hv = useHover(wrap);
+  const [boxRef, W, boxEl] = useBoxWidth<HTMLDivElement>(1000);
+  const [tip, setTip] = useState<string | null>(null);
   useEffect(() => {
     if (!playing || !weeks.length) return;
     const step = Math.max(60, Math.round(PLAY_MS / weeks.length));
@@ -70,46 +96,62 @@ export function SectorMap({ m, b, mine }: { m: IndustryMap; b: Board; mine: Set<
     return () => clearInterval(t);
   }, [playing, weeks.length, last]);
   useEffect(() => { if (playing && wk != null && wk >= last) setPlaying(false); }, [playing, wk, last]);   // Play stops at the latest close
-  const W = 1000, H = 420, L = 56, R = 16, T = 10, B = 40, lo = -40;
-  const x = (v: number) => L + (v / 100) * (W - L - R), y = (v: number) => T + (Math.max(lo, Math.min(0, v)) / lo) * (H - T - B);
   const pg = useMemo(() => new Map((pq.data?.groups ?? []).map((g) => [g.slug, g])), [pq.data]);
-  const dots = m.rows.map((r) => {
-    if (latest) return { slug: r.slug, name: r.name, rising: r.rising, below: r.below_high, state: r.state };
+  const pts: MapPt[] = m.rows.map((r) => {
+    if (latest) return { slug: r.slug, name: r.name, rising: r.rising, below: r.below_high, state: r.state, mine: mine.has(r.slug) };
     const g = pg.get(r.slug), s = g?.state[at];
-    return g && g.rising[at] != null && g.below_high[at] != null && s ? { slug: r.slug, name: r.name, rising: g.rising[at]!, below: g.below_high[at]!, state: OF_CODE[s] ?? "no_signal" } : null;
-  }).filter((d): d is NonNullable<typeof d> => !!d).filter((d) => !off.has(d.state) && (!onlyMine || mine.has(d.slug)));
+    return g && g.rising[at] != null && g.below_high[at] != null && s ? { slug: r.slug, name: r.name, rising: g.rising[at]!, below: g.below_high[at]!, state: OF_CODE[s] ?? "no_signal", mine: mine.has(r.slug) } : null;
+  }).filter((d): d is MapPt => !!d).filter((d) => !off.has(d.state) && (!onlyMine || d.mine));
+  const family = boxEl && typeof getComputedStyle === "function" ? getComputedStyle(boxEl).fontFamily || undefined : undefined;
+  const g = sectorMapLayout(pts, W, names && latest, family);
   const counts = (k: StateKey) => m.rows.filter((r) => r.state === k).length;
   const near = m.rows.filter((r) => r.rising >= 50 && r.below_high > -15);
   const tog = (k: StateKey) => setOff((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n; });
-  const hovered = hv.h ? b.rows.find((r) => r.slug === hv.h!.slug) : undefined;
+  const f1 = (n: number) => n.toFixed(1);
+  const on = tip ? g.dots.find((d) => d.slug === tip) : undefined;
+  const tipAt = on ? { left: on.cx + 14 + 240 > W ? Math.max(0, on.cx - 14 - 240) : on.cx + 14, top: Math.max(0, on.cy - 46) } : null;
+  const unit = wordsShow() === "sectors" ? "sector" : "industry";
   return (
     <Section id="sp-map" title={tw("Industry map")} help={tw("Industry map. Each dot is one industry. Across: out of every 100 of its stocks, how many are rising. Down: how far its typical stock is below its 1-year high. The colour is its state. The corners are a way to read the map, not a ranking.")}
-      sub={tw("Each dot is an industry. Right means more of its stocks are rising; lower means its typical stock is further below its 1-year high. Colour is its state.")}>
-      <div className="sx-fl sx-mapf" role="group" aria-label="Show on the map">
-        {MAP_ORDER.map((k) => <button key={k} type="button" className={"rp-tg" + (off.has(k) ? "" : " on")} aria-pressed={!off.has(k)} onClick={() => tog(k)}><span className="rp-tick" aria-hidden="true">✓</span><i className="sx-dot" style={{ background: COLOUR[k] }} aria-hidden="true" />{WORD[k]} <small>{counts(k)}</small></button>)}
-        {mine.size > 0 && <button type="button" className={"rp-tg" + (onlyMine ? " on" : "")} aria-pressed={onlyMine} onClick={() => setOnlyMine(!onlyMine)}><span className="rp-tick" aria-hidden="true">✓</span>{tw("Only my industries")}</button>}
-        <button type="button" className={"rp-tg" + (names ? " on" : "")} aria-pressed={names} onClick={() => setNames(!names)}><span className="rp-tick" aria-hidden="true">✓</span>Names</button>
+      sub={tw("Each dot is an industry, coloured by its state.")}>
+      {/* J6: the controls read as a key (no tick boxes; an empty dot when a state is off; states with none this week dimmed), and the two display options sit apart */}
+      <div className="sx-fl sx-mapf spx-mapf9" role="group" aria-label="Show on the map">
+        {MAP_ORDER.map((k) => <button key={k} type="button" className={"rp-tg" + (off.has(k) ? "" : " on") + (counts(k) ? "" : " spx-zero")} aria-pressed={!off.has(k)} onClick={() => tog(k)}><span className="rp-tick" aria-hidden="true">✓</span><i className="sx-dot" style={{ background: COLOUR[k] }} aria-hidden="true" />{WORD[k]} <small>{counts(k)}</small></button>)}
         {mine.size > 0 && <span className="sx-mapkey"><i className="sx-ring" aria-hidden="true" />Ringed dot: in your portfolio</span>}{/* task #448 (02 §3 Map, 04 §1) */}
+        <span className="spx-mapopt"><span className="spx-mapopt-k">Show</span>
+          {mine.size > 0 && <button type="button" className={"rp-tg" + (onlyMine ? " on" : "")} aria-pressed={onlyMine} onClick={() => setOnlyMine(!onlyMine)}><span className="rp-tick" aria-hidden="true">✓</span>{tw("Only my industries")}</button>}
+          <button type="button" className={"rp-tg" + (names ? " on" : "")} aria-pressed={names} onClick={() => setNames(!names)}><span className="rp-tick" aria-hidden="true">✓</span>Names</button></span>
       </div>
-      <div className="sp-chartw sx-mapw" ref={wrap} onMouseLeave={hv.hide}>
-        <svg viewBox={`0 0 ${W} ${H}`} role="group" data-testid="map-chart" aria-label={`${wordsShow() === "sectors" ? "Sectors with a reading," : groupsN(m.rows.length)} by stocks rising and distance below their 1-year high${latest ? "" : `, at the close of ${weeks[at] ? dayMon(weeks[at]) : ""}`}.`}>
-          <rect className="sp-zone-up" x={x(50)} y={y(0)} width={x(100) - x(50)} height={y(-15) - y(0)} />
-          <rect className="sp-zone-dn" x={x(0)} y={y(-15)} width={x(50) - x(0)} height={y(lo) - y(-15)} />
-          {[0, 25, 50, 75, 100].map((v) => <g key={v}><line className={v === 50 ? "sp-mid" : "sp-grd"} x1={x(v)} x2={x(v)} y1={T} y2={H - B} /><text className="sp-ax" x={x(v)} y={H - B + 18} textAnchor="middle">{v}</text></g>)}
-          {[0, -10, -20, -30, -40].map((v) => <g key={v}><line className="sp-grd" x1={L} x2={W - R} y1={y(v)} y2={y(v)} /><text className="sp-ax" x={L - 8} y={y(v) + 4} textAnchor="end">{v}%</text></g>)}
-          <text className="sp-zone-t up" x={x(100) - 8} y={y(0) + 18} textAnchor="end">Rising and near highs</text>
-          <text className="sp-zone-t dn" x={x(0) + 8} y={y(lo) - 10}>Falling and far from highs</text>
-          <text className="sp-axt" x={(L + W - R) / 2} y={H - 4} textAnchor="middle">Out of every 100 stocks, how many are rising now →</text>
-          <text className="sp-axt" transform={`translate(14 ${(T + H - B) / 2}) rotate(-90)`} textAnchor="middle">← Further below its 1-year high</text>
-          {dots.map((d) => (
-            <a key={d.slug} href={gl(d.slug)} aria-label={`${short(d.name)}: ${Math.round(d.rising)} of 100 rising, ${Math.abs(d.below).toFixed(1)}% below its high, ${WORD[d.state]}`}
-              onClick={(e) => { e.preventDefault(); nav(gl(d.slug)); }} onMouseEnter={(e) => hv.show(d.slug, e.currentTarget)} onFocus={(e) => hv.show(d.slug, e.currentTarget)} onBlur={hv.hide}>
-              <circle className={mine.has(d.slug) ? "sx-mdot" : undefined} cx={x(d.rising)} cy={y(d.below)} r={7} fill={COLOUR[d.state]} stroke="var(--bg)" strokeWidth={1.5} />
-            </a>))}
-          {names && latest && placeLabels(dots.map((d) => ({ id: d.slug, text: short(d.name), cx: x(d.rising), cy: y(d.below) })), { left: L, right: W - R, top: T, bottom: H - B })
-            .map((l) => <text key={l.id} className="sp-dotl" x={l.x} y={l.y} textAnchor={l.anchor}>{l.text}</text>)}
-        </svg>
-        {hovered && hv.h && <HoverCard r={hovered} mine={mine.has(hovered.slug)} at={hv.h} />}
+      <div className="spx-map9">
+        <div className="spx-map9-c" ref={boxRef}>
+          <svg className="spx-map9-svg" width={g.w} height={g.H} viewBox={`0 0 ${g.w} ${g.H}`} role="group" data-testid="map-chart"
+            aria-label={`Each dot is ${unit === "sector" ? "a sector" : "an industry"}: across, how many of its stocks are rising; down, how far it is below its 1-year high${latest ? "" : `, at the close of ${weeks[at] ? dayMon(weeks[at]) : ""}`}.`}>
+            <rect className="spx-mz-up" x={f1(g.sx(50))} y={f1(g.sy(0))} width={f1(g.sx(100) - g.sx(50))} height={f1(g.sy(15) - g.sy(0))} />
+            {g.ymax > 15 && <rect className="spx-mz-dn" x={f1(g.sx(0))} y={f1(g.sy(15))} width={f1(g.sx(50) - g.sx(0))} height={f1(g.sy(g.ymax) - g.sy(15))} />}
+            {[0, 25, 50, 75, 100].map((v) => <g key={"x" + v}><line className={v === 50 ? "spx-mg-mid" : "spx-mg"} x1={f1(g.sx(v))} x2={f1(g.sx(v))} y1={g.T} y2={g.T + g.ph} />
+              <text className="spx-mt" x={f1(g.sx(v))} y={g.T + g.ph + 17} textAnchor={v === 0 ? "start" : v === 100 ? "end" : "middle"}>{v}</text></g>)}
+            {g.yTicks.map((v) => <g key={"y" + v}><line className="spx-mg" x1={g.L} x2={g.L + g.pw} y1={f1(g.sy(v))} y2={f1(g.sy(v))} /><text className="spx-mt" x={g.L - 8} y={f1(g.sy(v) + 4)} textAnchor="end">{v ? `−${v}` : 0}%</text></g>)}
+            <text className="spx-mat" x={g.L - 8} y={g.T - 12} textAnchor="start">↓ Below its 1-year high</text>
+            <text className="spx-mat" x={g.L + g.pw} y={g.H - 6} textAnchor="end">{g.w < 480 ? "Of every 100 stocks, how many are rising →" : "Out of every 100 of its stocks, how many are rising now →"}</text>
+            <text className="spx-mat spx-mat-mid" x={f1(g.sx(50) + 6)} y={g.T - 12} textAnchor="start">half rising</text>
+            <text className="spx-mzt up" x={f1(g.sx(100) - 8)} y={f1(g.sy(0) + 16)} textAnchor="end">{g.zoneUp}</text>
+            {g.ymax > 15 && <text className="spx-mzt dn" x={f1(g.sx(0) + 8)} y={f1(g.sy(g.ymax) - 8)} textAnchor="start">{g.zoneDn}</text>}
+            {g.labels.map((l) => <text key={"l" + l.id} className={"spx-ml" + (l.strong ? " is-mine" : "") + (tip === l.id ? " is-on" : "")} x={f1(l.x)} y={f1(l.y)} textAnchor={l.anchor}>{l.text}</text>)}
+            {[...g.dots].sort((a, c) => Number(a.mine) - Number(c.mine)).map((d) => (
+              <a key={d.slug} className={"spx-md" + (d.mine ? " is-mine" : "") + (tip === d.slug ? " is-on" : "")} href={gl(d.slug)} data-slug={d.slug}
+                aria-label={`${short(d.name)}: ${Math.round(d.rising)} of 100 stocks rising, ${Math.abs(d.below).toFixed(1)}% below its 1-year high, ${WORD[d.state]}${d.mine ? ", in your portfolio" : ""}`}
+                onClick={(e) => { e.preventDefault(); nav(gl(d.slug)); }} onMouseEnter={() => setTip(d.slug)} onMouseLeave={() => setTip(null)} onFocus={() => setTip(d.slug)} onBlur={() => setTip(null)}>
+                <circle className="spx-md-hit" cx={f1(d.cx)} cy={f1(d.cy)} r={12} />
+                {d.mine && <circle className="spx-md-ring sx-mdot" cx={f1(d.cx)} cy={f1(d.cy)} r={g.r + 3.5} />}
+                <circle className={"spx-md-d spx-s-" + LETTER[d.state]} data-state={d.state} cx={f1(d.cx)} cy={f1(d.cy)} r={g.r} />
+              </a>))}
+          </svg>
+        </div>
+        {on && tipAt && <div className="spx-map9-tip" role="tooltip" style={tipAt}>
+          <b>{short(on.name)}</b><span className="spx-mtip-st"><i className={"spx-sw spx-s-" + LETTER[on.state]} aria-hidden="true" />{WORD[on.state]}</span>
+          <span>{Math.round(on.rising)} of every 100 stocks rising</span><span>{Math.abs(on.below).toFixed(1)}% below its 1-year high</span>
+          {on.mine && <span className="spx-mtip-me">In your portfolio</span>}</div>}
+        {g.hidden > 0 && <p className="spx-map9-note">{leftOff(g.hidden)}</p>}
       </div>
       {weeks.length > 1 && (
         <div className="sx-play">
@@ -128,62 +170,100 @@ export function SectorMap({ m, b, mine }: { m: IndustryMap; b: Board; mine: Set<
 }
 
 // ------------------------------------------------------------------------------------------------ the mood, week by week
-/** Task #448 (developer file 42, 02 §3 Over time): "The market's mood, week by week" as one chart. Each weekly close is a thin column: groups rising or bouncing
- *  back are drawn up from a middle line, groups losing steam or sold off down from it; the rest (no clear signal) are left out of the bars and named in the
- *  readout. The chart is one slider (role="slider"): ← → / ↑ ↓ / Home / End or a pointer pick a week; it opens on the latest. */
-const UP: StateKey[] = ["rising", "bouncing", "crash"], DOWN: StateKey[] = ["losing", "sold_off"];
+/** Task #537 (dev pack 47 H3 + J6): "The market's mood, week by week". One column per weekly close, drawn in the page's six state colours: above the line the
+ *  states whose stocks are turning up (Bouncing back after a deep fall, Bouncing back, Rising together), below it those not rising (Losing steam, Below trend); No
+ *  clear signal is not drawn and the key says so. Drawn at the box's real width: the axis fits the data each way (gridlines every 5 sectors, 10 industries), the unit
+ *  at the top of the axis, each bar's outer end rounded and its baseline end square, 2 px between segments, months ticked where they start, this week dated in bold
+ *  and shaded. The chart is one slider (role="slider"): ← → / Home / End or the pointer pick a week; a card shows its counts and the line under it reads it out. */
+const UP: StateKey[] = ["crash", "bouncing", "rising"], DOWN: StateKey[] = ["losing", "sold_off"], ALL6: StateKey[] = ["crash", "bouncing", "rising", "losing", "sold_off", "no_signal"];
 const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** The bold lead and the sentence that moved into the title's i (T11): "More sectors are below trend than rising." */
 export function moodLead(up: number, down: number, up4: number | null, down4: number | null, ns: string): { b: string; rest: string } {
   const b = up < down ? `More ${ns} are below trend than rising.` : up > down ? `More ${ns} are rising than below trend.` : `As many ${ns} are rising as below trend.`;
-  return { b, rest: ` This week ${up} ${up === 1 ? "is" : "are"} rising or bouncing back and ${down} ${down === 1 ? "is" : "are"} losing steam or below trend${up4 != null && down4 != null ? `; four weeks ago it was ${up4} and ${down4}` : ""}.` };
+  return { b, rest: ` This week ${up} ${up === 1 ? "is" : "are"} turning up (rising or bouncing back) and ${down} ${down === 1 ? "is" : "are"} not rising (losing steam or below trend)${up4 != null && down4 != null ? `; four weeks ago it was ${up4} and ${down4}` : ""}.` };
+}
+/** A bar segment with its outer corners rounded (the data end) and the baseline end square. */
+function seg(x: number, y: number, w: number, h: number, roundTop: boolean, roundBot: boolean): string {
+  const r = Math.min(3, w / 2, h), x1 = x + w, y1 = y + h, f = (n: number) => n.toFixed(1);
+  let d = `M${f(x)} ${f(roundTop ? y + r : y)}`;
+  d += roundTop ? ` Q${f(x)} ${f(y)} ${f(x + r)} ${f(y)} H${f(x1 - r)} Q${f(x1)} ${f(y)} ${f(x1)} ${f(y + r)}` : ` H${f(x1)}`;
+  d += roundBot ? ` V${f(y1 - r)} Q${f(x1)} ${f(y1)} ${f(x1 - r)} ${f(y1)} H${f(x + r)} Q${f(x)} ${f(y1)} ${f(x)} ${f(y1 - r)} Z` : ` V${f(y1)} H${f(x)} Z`;
+  return d;
 }
 export function MoodWeeks({ h }: { h: SectorHistory }) {
   const ends = h.week_ends ?? [], n = ends.length;
-  const [on, setOn] = useState(n - 1);
-  const box = useRef<HTMLDivElement>(null);
-  const cnt = (i: number, ks: StateKey[]) => h.groups.filter((g) => g.states[i] && ks.includes(g.states[i]!)).length;
-  const cols = ends.map((i) => ({ date: h.dates[i], up: cnt(i, UP), down: cnt(i, DOWN), rest: h.groups.filter((g) => g.states[i] && !UP.includes(g.states[i]!) && !DOWN.includes(g.states[i]!)).length }));
+  const [on, setOn] = useState(n - 1), [tipOn, setTipOn] = useState(false);
+  const [boxRef, w] = useBoxWidth<HTMLDivElement>(1000);
+  const cols = useMemo(() => (h.week_ends ?? []).map((i) => {
+    const c = Object.fromEntries(ALL6.map((k) => [k, 0])) as Record<StateKey, number>;
+    for (const g of h.groups) { const s = g.states[i]; if (s) c[s]++; }
+    return { date: h.dates[i], c, up: UP.reduce((a, k) => a + c[k], 0), down: DOWN.reduce((a, k) => a + c[k], 0) };
+  }), [h]);
   if (!n) return <div className="sp-sec"><p className="sp-empty">The history is not available right now.</p></div>;
-  const max = Math.max(1, ...cols.map((c) => Math.max(c.up, c.down)));
-  const W = 1000, H = 230, top = 10, mid = 105, half = 90, step = W / n, bw = Math.max(4, Math.min(18, step * 0.55));
   const ns = tw("industries"), last = cols[n - 1], four = n >= 5 ? cols[n - 5] : null;
   const lead = moodLead(last.up, last.down, four?.up ?? null, four?.down ?? null, ns);
-  const months: { j: number; label: string }[] = [];
-  cols.forEach((c, j) => { const m = Number(c.date.slice(5, 7)) - 1, prev = j ? Number(cols[j - 1].date.slice(5, 7)) - 1 : -1;
-    if (m !== prev && (!months.length || j - months[months.length - 1].j >= 3)) months.push({ j, label: MONTH[m] }); });
-  const pickAt = (clientX: number) => { const r = box.current?.getBoundingClientRect(); if (!r) return; setOn(Math.max(0, Math.min(n - 1, Math.floor(((clientX - r.left) / r.width) * n)))); };
+  const step = h.groups.length > 24 ? 10 : 5;
+  const top = Math.max(step, Math.ceil(Math.max(...cols.map((c) => c.up)) / step) * step), bot = Math.max(step, Math.ceil(Math.max(...cols.map((c) => c.down)) / step) * step);
+  const narrow = w < 640, L = narrow ? 30 : 40, R = 6, T = 18, B = 28;
+  const ph = Math.round(Math.max(150, Math.min(narrow ? 220 : 280, (top + bot) * (narrow ? 6 : 8))));
+  const Hh = T + ph + B, pw = w - L - R, col = pw / n, bw = Math.max(3, Math.min(18, col * 0.6)), ppu = ph / (top + bot), MID = T + top * ppu, GAP = 2;
+  const grid: { v: number; y: number }[] = [];
+  for (let v = step; v <= top; v += step) grid.push({ v, y: MID - v * ppu });
+  for (let v = step; v <= bot; v += step) grid.push({ v, y: MID + v * ppu });
+  const xNow = L + (n - 1) * col + col / 2, months: { x: number; label: string }[] = [];
+  let lastM = -1;
+  // J6: the date of this week ends at the chart's right edge when it would run past it; a month name is left off where it would touch the one before or the date
+  const nowLabel = dayMon(last.date), nowW = textW(nowLabel, 600), nowEnd = xNow + nowW > w - 2;
+  const nowLeft = nowEnd ? w - 2 - nowW : xNow;
+  cols.forEach((c, j) => { const mo = Number(c.date.slice(5, 7)); if (mo !== lastM) { lastM = mo; const x = L + j * col + col / 2, prev = months[months.length - 1];
+    if (!(xNow - x < 40 && j !== n - 1) && x + textW(MONTH[mo - 1]) + 6 < nowLeft && (!prev || x - prev.x > textW(prev.label) + 6)) months.push({ x, label: MONTH[mo - 1] }); } });
+  const read = (j: number) => ALL6.filter((k) => cols[j].c[k]).map((k) => `${cols[j].c[k]} ${WORD[k].toLowerCase()}`);
+  const pick = (j: number, tipShow = true) => { setOn(Math.max(0, Math.min(n - 1, j))); setTipOn(tipShow); };
   const key = (e: React.KeyboardEvent) => {
     const j = e.key === "ArrowRight" || e.key === "ArrowUp" ? Math.min(n - 1, on + 1) : e.key === "ArrowLeft" || e.key === "ArrowDown" ? Math.max(0, on - 1) : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : -1;
-    if (j >= 0) { e.preventDefault(); setOn(j); }
+    if (j >= 0) { e.preventDefault(); pick(j); }
   };
-  const c = cols[on] ?? last;
-  const text = `${dayMon(c.date)}: ${c.up} rising or bouncing back, ${c.rest} no clear signal, ${c.down} losing steam or below trend`;
+  const c = cols[on] ?? last, f = (v: number) => v.toFixed(1);
+  const cx = L + on * col + col / 2, tipLeft = Math.max(0, cx + 14 + 220 > w ? cx - 14 - 220 : cx + 14);
   return (
-    <Section id="sp-mood" title="The market's mood, week by week" help={tw("The market's mood. At every weekly close each industry with a reading has one state. Above the line: how many were rising or bouncing back; below it: how many were losing steam or below trend.")}
-      sub={tw("Each column is one weekly close: industries rising or bouncing back above the line, industries losing steam or below trend below it.")}>
-      <p className="sx-yr-lead"><b>{lead.b}</b>{lead.rest}</p>
-      <ul className="sx-moodkey">
-        <li><i className="sx-mk-up" aria-hidden="true" />Rising or bouncing back (above the line)</li>
-        <li><i className="sx-mk-dn" aria-hidden="true" />Losing steam or below trend (below the line)</li>
-        <li><i className="sx-mk-rest" aria-hidden="true" />The rest: no clear signal</li>
-      </ul>
-      <div className="sx-moodc">
-        <div className="sx-moody" aria-hidden="true"><span>{max}</span><span>0</span><span>{max}</span></div>
-        <div ref={box} className="sx-moodbox" role="slider" tabIndex={0} aria-label="The market's mood, week by week" aria-valuemin={0} aria-valuemax={n - 1} aria-valuenow={on} aria-valuetext={text}
-          onKeyDown={key} onPointerMove={(e) => pickAt(e.clientX)} onPointerDown={(e) => pickAt(e.clientX)}>
-          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
-            <line className="sx-mood-mid" x1={0} x2={W} y1={mid} y2={mid} />
-            {cols.map((k, j) => { const x = j * step + (step - bw) / 2, u = (k.up / max) * half, d = (k.down / max) * half; return (
-              <g key={j} className={j === on ? "on" : undefined}>
-                {j === on && <rect className="sx-mood-hl" x={j * step} y={top - 6} width={step} height={2 * half + 12} />}
-                <rect className="sx-mood-up" x={x} y={mid - u} width={bw} height={u} />
-                <rect className="sx-mood-dn" x={x} y={mid} width={bw} height={d} />
-              </g>); })}
+    <Section id="sp-mood" title="The market's mood, week by week" help={tw(`The market's mood. At every weekly close each industry with a reading has one state. Above the line: how many were turning up (bouncing back after a deep fall, bouncing back or rising together); below it: how many were not rising (losing steam or below trend). No clear signal is not drawn.${lead.rest}`)}
+      sub="One column a week: rising above the line, falling below.">
+      <p className="sx-yr-lead"><b>{lead.b}</b></p>
+      <figure className="spx-mood">
+        <ul className="spx-mood-key">
+          <li className="spx-mood-kh">Above the line, its stocks turning up</li>
+          {UP.map((k) => <li key={k}><i className={"spx-sw spx-s-" + LETTER[k]} aria-hidden="true" />{WORD[k]}</li>)}
+          <li className="spx-mood-kh">Below the line, not rising</li>
+          {DOWN.map((k) => <li key={k}><i className={"spx-sw spx-s-" + LETTER[k]} aria-hidden="true" />{WORD[k]}</li>)}
+          <li className="spx-mood-kn"><i className="spx-sw spx-s-N" aria-hidden="true" />{WORD.no_signal}: not drawn</li>
+        </ul>
+        <div ref={boxRef} className="spx-mood-box" role="slider" tabIndex={0} aria-label="The market's mood, week by week: choose a week" aria-valuemin={0} aria-valuemax={n - 1} aria-valuenow={on}
+          aria-valuetext={`${dayMon(c.date)}: ${read(on).join(", ")}`} onKeyDown={key} onBlur={() => setTipOn(false)} onMouseLeave={() => pick(n - 1, false)}>
+          <svg width={w} height={Hh} viewBox={`0 0 ${w} ${Hh}`} role="img" aria-label={`Each week from ${dayMon(cols[0].date)} to ${dayMon(last.date)}: ${ns} turning up above the line, the rest below`}>
+            <text className="spx-mood-u" x={Math.max(L - 8, textW(ns) + 2)} y={T - 8}>{ns}</text>
+            {grid.map((g) => <g key={g.y}><line className="spx-mood-g" x1={L} x2={w - R} y1={f(g.y)} y2={f(g.y)} /><text className="spx-mood-y" x={L - 8} y={f(g.y + 4)}>{g.v}</text></g>)}
+            <text className="spx-mood-y" x={L - 8} y={f(MID + 4)}>0</text>
+            {cols.map((k, j) => {
+              const x = L + j * col + (col - bw) / 2, ups = UP.filter((s) => k.c[s]), dns = DOWN.filter((s) => k.c[s]);
+              let y = MID - GAP / 2;
+              const parts: React.ReactNode[] = [];
+              ups.forEach((s, i) => { const hh = Math.max(1, k.c[s] * ppu - GAP); y -= hh; parts.push(<path key={s} className={"spx-s-" + LETTER[s]} d={seg(x, y, bw, hh, i === ups.length - 1, false)} />); y -= GAP; });
+              y = MID + GAP / 2;
+              dns.forEach((s, i) => { const hh = Math.max(1, k.c[s] * ppu - GAP); parts.push(<path key={s} className={"spx-s-" + LETTER[s]} d={seg(x, y, bw, hh, false, i === dns.length - 1)} />); y += hh + GAP; });
+              return (
+                <g key={j} className={"spx-mood-col" + (j === n - 1 ? " is-now" : "") + (j === on ? " is-on" : "")} data-i={j} onMouseMove={() => { if (j !== on || !tipOn) pick(j); }}>
+                  <rect className="spx-mood-hit" x={f(L + j * col)} y={T} width={f(col)} height={ph} />{parts}
+                </g>);
+            })}
+            <line className="spx-mood-mid" x1={L} x2={w - R} y1={f(MID)} y2={f(MID)} />
+            {months.map((mo) => <g key={mo.x}><line className="spx-mood-t" x1={f(mo.x)} x2={f(mo.x)} y1={T + ph + 2} y2={T + ph + 6} /><text className="spx-mood-x" x={f(mo.x)} y={T + ph + 18}>{mo.label}</text></g>)}
+            <text className="spx-mood-x is-now" x={f(nowEnd ? w - 2 : xNow)} y={T + ph + 18} style={nowEnd ? { textAnchor: "end" } : undefined}>{nowLabel}</text>
           </svg>
-          <div className="sx-moodx" aria-hidden="true">{months.map((m) => <span key={m.j} style={{ left: `${((m.j + 0.5) / n) * 100}%` }}>{m.label}</span>)}</div>
+          {tipOn && <div className="spx-mood-tip" role="tooltip" style={{ left: tipLeft, top: T }}>
+            <b>Week to {dayMon(c.date)}</b>{ALL6.filter((k) => c.c[k]).map((k) => <span key={k}><i className={"spx-sw spx-s-" + LETTER[k]} aria-hidden="true" />{WORD[k]}<em>{c.c[k]}</em></span>)}</div>}
         </div>
-      </div>
-      <p className="sx-mood-read"><b>{dayMon(c.date)}</b> · {c.up} rising or bouncing back · {c.rest} no clear signal · {c.down} losing steam or below trend</p>
+        <p className="spx-mood-read" aria-live="polite"><b>{dayMon(c.date)}</b> · {read(on).join(" · ")}</p>
+      </figure>
     </Section>
   );
 }

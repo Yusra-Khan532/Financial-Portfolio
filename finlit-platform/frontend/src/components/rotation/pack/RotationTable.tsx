@@ -1,22 +1,22 @@
 // Sector Rotation, Full table view, as the "FinLit final pages" pack draws it (docs/design/finlit-final-pages/09): three cards, the ranking of every industry grouped by box
 // (filters, CSV, an opened industry with its best and weakest 6-month stocks), Six months of ranks, How the ranking changed over 12 weeks. Describes the past; never advice.
 import { SecH } from "../../sectors/pack/SecHead";
-import { Fragment, useMemo, useState, type ReactNode } from "react";
-import { Link } from "react-router";
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
+import { Link, useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "../../../lib/api";
 import { Hideable } from "../../Hideable";
 import { Cards, Scroll, Section, StateChip, Tip, BoxChip } from "../../sectors/pack/Common";
 import { LockedBlock } from "../../sectors/Parts";
 import { BOX, keyOf, short } from "../../../lib/pulsePack";
-import type { RotationMap, RotationRow } from "../../../lib/rotation";
+import { useRotationMap, type RotationMap, type RotationRow } from "../../../lib/rotation";
 import type { GroupRow, IndustryPage, RankedStock } from "../../../lib/sectors";
-import { BOXES, BOX_HELP, BOX_MEANING, breadthWord, byBox, climbers26, fullCards, inRotFilter, lastMonth, move, nextBox, pc, rankAgo, rowSummary, sixMonthRankCards, sixMonths, threeMonths, twelveWeekCards, type Box, type RotFilter } from "../../../lib/rotationPack";
+import { BOXES, breadthWord, byBox, climbers26, fullCards, inRotFilter, lastMonth, move, nextBox, pc, rankAgo, rowSummary, sixMonthRankCards, sixMonths, threeMonths, twelveWeekCards, type Box, type RotFilter } from "../../../lib/rotationPack";
 import { BOX_COLOUR, RankLine } from "./RotationSimple";
 import { Wallet } from "./Rotation449";
 import { inkFor } from "../../../lib/rotation449";
 import { LEVEL } from "../../../lib/rotationPack";
-import { coTitle, subLine, titleOf } from "../../../lib/companyLabel";
+import { IndList, Rb, Ticker, maxAbs, stateWord, useScrollTo, useSort } from "../../sectors/pack/FullParts";
 import { gl, sq, wordsShow } from "../../../lib/groupWords";
 import { rw, rwCards } from "../../../lib/rotationWords";
 
@@ -47,12 +47,18 @@ export function sortRank(rows: RotationRow[], k: RankSortKey, rev: boolean, puls
 export const FullCardsRot = ({ m }: { m: RotationMap }) => <Cards items={rwCards(fullCards(m))} />;
 
 const signed = (v: number | null | undefined) => (v == null ? "–" : `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}%`);
+/** An opened row: its summary, its strongest and weakest 6-month stocks (K1: the ticker only, a link to its report in a new tab, the short name on hover), and on
+ *  the Sectors view the sector's industries with each one's box and rank on the Industries ranking (L3), each opening its row on that table. */
 function Opened({ r }: { r: RotationRow }) {
   const q = useQuery<IndustryPage, ApiError>({ queryKey: ["sector", r.slug, wordsShow()], queryFn: () => apiGet<IndustryPage>(`/api/sectors/${encodeURIComponent(r.slug)}` + sq()), staleTime: 300_000, retry: false });
+  const sectors = wordsShow() === "sectors";
+  const ind = useRotationMap("industries", sectors);
   const stocks = ((q.data?.stocks as RankedStock[] | null) ?? []).filter((s) => s.return_6m_pct != null);
   const best = stocks.slice(0, 5), weak = stocks.length > 5 ? stocks.slice(-3).filter((s) => !best.includes(s)) : [];
-  const li = (s: RankedStock) => <li key={s.symbol}><Link to={`/stocks/${s.symbol}`}><b title={coTitle(s)}>{titleOf(s)}</b> <span>{subLine(s, s.name)}</span></Link><b className={(s.return_6m_pct ?? 0) >= 0 ? "sp-good" : "sp-red"}>{signed(s.return_6m_pct)}</b></li>;
+  const li = (s: RankedStock) => <li key={s.symbol}><Ticker s={s} logo={false} cls="" />{" "}<b className={(s.return_6m_pct ?? 0) >= 0 ? "sp-good" : "sp-red"}>{signed(s.return_6m_pct)}</b></li>;
+  const inds = sectors ? (ind.data?.rows ?? []).filter((x) => (x.sector === r.name || (r.sector != null && x.sector === r.sector)) && x.slug !== r.slug) : [];
   return (
+    <>
     <div className="rp-open">
       <p>{rowSummary(r)} <Link to={gl(r.slug)} className="sp-link">Open the {short(r.name)} page →</Link></p>
       {q.isLoading ? <div className="sx-skel" style={{ height: 80 }} role="status" aria-label={`Loading the stocks of ${short(r.name)}`} />
@@ -60,16 +66,30 @@ function Opened({ r }: { r: RotationRow }) {
         : stocks.length ? <div className="rp-open-l"><div><p className="sp-cap sp-good">Strongest 6-month stocks</p><ul>{best.map(li)}</ul></div>{weak.length > 0 && <div><p className="sp-cap sp-red">Weakest</p><ul>{weak.map(li)}</ul></div>}</div>
         : <p className="sp-nil">{rw("No stock list for this industry right now.")}</p>}
     </div>
+    <IndList rot sector={short(r.name)} to={(slug) => `/sectors/rotation?show=industries&view=full&open=${encodeURIComponent(slug)}`}
+      items={inds.map((x) => ({ slug: x.slug, name: short(x.name), stocks: x.stocks_counted, rank: x.rank, chip: <BoxChip corner={x.corner} /> }))} />
+    </>
   );
+}
+/** The opened row (tr.rp-xrow); a row opened from a link (`?open=`) is scrolled to. */
+function OpenRow({ r, span, scroll }: { r: RotationRow; span: number; scroll: boolean }) {
+  const [row, setRow] = useState<HTMLTableRowElement | null>(null);
+  useScrollTo(row?.previousElementSibling as HTMLElement | null ?? null, scroll);
+  return <tr className="rp-xrow" id={"rp-x-" + r.slug} ref={setRow}><td colSpan={span}><Opened r={r} /></td></tr>;
 }
 
 /** Task #332 (developer file 31, third pass): "Columns: Key figures · All columns" above the table (opens on Key figures); the bell in its own last column, named
  *  after the sector; "best 1 · worst 24" on one line beside the rank line; no Download CSV (decided 23 Nov: no plan offers downloads). */
 export function RankingRot({ m, mine, pulse, bell, wal = mine }: { m: RotationMap; mine: Set<string>; pulse: Map<string, GroupRow>; bell?: (r: RotationRow) => ReactNode; wal?: Set<string> }) {
-  const [f, setF] = useState<RotFilter>("all"), [open, setOpen] = useState<string | null>(null), [cols, setCols] = useState<"key" | "all">("key");
+  const [params, setParams] = useSearchParams();
+  const asked = params.get("open");
+  const [f, setF] = useState<RotFilter>("all"), [open, setOpenRaw] = useState<string | null>(() => (asked && m.rows.some((r) => r.slug === asked) ? asked : null)), [cols, setCols] = useState<"key" | "all">("key");
+  // L3: a link to a row (an industry chosen in an opened sector) opens it; opening or closing a row drops the link's ?open=
+  const setOpen = (slug: string | null) => { setOpenRaw(slug); if (params.get("open")) { const p = new URLSearchParams(params); p.delete("open"); setParams(p, { replace: true }); } };
   // task #449 (03 §5): every column sorts; first press the natural order, second the reverse, third back to the site's order (groups hide while sorted)
   const [sort, setSort] = useState<{ k: RankSortKey; rev: boolean } | null>(null);
   const press = (k: RankSortKey) => setSort((s) => (!s || s.k !== k ? { k, rev: false } : !s.rev ? { k, rev: true } : null));
+  useEffect(() => { if (asked && m.rows.some((r) => r.slug === asked)) { setOpenRaw(asked); setF("all"); setSort(null); } }, [asked, m.rows]);
   const sh = (k: RankSortKey, label: ReactNode, cls = "", extra?: ReactNode) => <th scope="col" className={cls} aria-sort={sort?.k === k ? (sortAsc(k) !== sort.rev ? "ascending" : "descending") : undefined}>
     <button type="button" className="r49-sort" aria-label={`Sort by ${RANK_SORT_NAME[k]}`} onClick={() => press(k)}>{label}<span className="r49-sa" aria-hidden="true">{sort?.k === k ? (sortAsc(k) !== sort.rev ? "▲" : "▼") : "↕"}</span></button>{extra}</th>;
   const rows = useMemo(() => m.rows.filter((r) => inRotFilter(r, f, mine)), [m, f, mine]);
@@ -79,6 +99,10 @@ export function RankingRot({ m, mine, pulse, bell, wal = mine }: { m: RotationMa
   const filters: [RotFilter, ReactNode][] = [["all", wordsShow() === "sectors" ? "All" : <>All{N(m.rows.length)}</>], ...BOXES.map((b) => [b, <>{BOX[b].word}{N(n(b))}</>] as [RotFilter, ReactNode]), ["next", <>May change next week{N(n("next"))}</>], ...(mine.size ? [["yours", <><Wallet small />{rw("My industries")}{N(n("yours"))}</>] as [RotFilter, ReactNode]] : [])];
   const sorted = sort ? sortRank(rows, sort.k, sort.rev, pulse) : null, key = cols === "key";
   const cls = (v: number | null) => (v == null ? "" : v > 0 ? "sp-good" : v < 0 ? "sp-red" : "");
+  const max6 = maxAbs(m.rows.map(sixMonths));                                       // J7: the 6-month bar is scaled to the column's largest move
+  const span = (key ? 8 : 11) + (bell ? 1 : 0);
+  // J3: the box is a column already, so the band rows go; a darker hairline marks the first row of each later box (grouped only)
+  const firsts = sorted ? new Set<string>() : new Set(groups.slice(1).map((g) => g.rows[0]?.slug));
   return (
     <Section id="rp-rank" title={rw("Ranking of every industry")} help={rw("Ranking of every industry. Every ranked group on one list this week, 1 the strongest, grouped by box: its rank and moves, its box and how long it has been there, how it did against the average group, how many of its stocks take part, and its rank over 26 weeks.")} sub={rw("Grouped by box, strongest rank first. Click an industry for its summary and its strongest and weakest stocks.")}>
       <div className="sp-filters" role="group" aria-label="Show">{filters.map(([k, label]) => <button key={k} type="button" className={"sp-fbtn" + (f === k ? " on" : "")} aria-pressed={f === k} onClick={() => setF(k)}>{label}</button>)}</div>
@@ -94,29 +118,27 @@ export function RankingRot({ m, mine, pulse, bell, wal = mine }: { m: RotationMa
         </thead>
         <tbody>{(sorted ? [{ box: null as Box | null, rows: sorted }] : groups as { box: Box | null; rows: RotationRow[] }[]).map((g) => (
           <Fragment key={g.box ?? "sorted"}>
-            {g.box && <tr className={"rp-gh rp-gh-" + BOX[g.box].tone}><td colSpan={(cols === "key" ? 8 : 11) + (bell ? 1 : 0)}><span className="rp-gh-in"><BoxChip corner={g.box} /><Tip text={BOX_HELP[g.box]} label={`About “${BOX[g.box].word}”`} /><b>{g.rows.length} {g.rows.length === 1 ? rw("industry") : rw("industries")}</b><span>{BOX_MEANING[g.box]}</span></span></td></tr>}
             {g.rows.map((r) => { const on = open === r.slug, bw = breadthWord(r), nb = nextBox(r), pg = pulse.get(r.slug); return (
               <Fragment key={r.slug}>
-                <tr className={"rp-row" + (on ? " on" : "") + (mine.has(r.slug) ? " sx-mine" : "")}>
+                <tr className={"rp-row" + (on ? " on" : "") + (mine.has(r.slug) ? " sx-mine" : "") + (firsts.has(r.slug) ? " spx-gfirst" : "")} data-box={r.corner}>
                   <td><button type="button" className="sp-exp" aria-expanded={on} aria-controls={"rp-x-" + r.slug} onClick={() => setOpen(on ? null : r.slug)}><span aria-hidden="true">{on ? "▼" : "▶"}</span><b className="rp-now">{r.rank ?? "–"}</b></button></td>
                   <td className="rp-mv2"><span className={(r.rank_change_1w ?? 0) > 0 ? "up" : (r.rank_change_1w ?? 0) < 0 ? "dn" : ""}>{move(r.rank_change_1w)}</span> / <span className={(r.rank_change_4w ?? 0) > 0 ? "up" : (r.rank_change_4w ?? 0) < 0 ? "dn" : ""}>{move(r.rank_change_4w)}</span></td>
                   <td><span className="rp-name r49-rn" title={short(r.name)}><b>{short(r.name)}{wal.has(r.slug) && <Wallet />}</b><small>{r.stocks_counted} stocks</small></span></td>
                   <td><BoxChip corner={r.corner} />{nb && <small className={"rp-maymove rp-t-" + BOX[nb].tone}>may move to {BOX[nb].word}</small>}</td>
                   <td className="r sx-cx">{r.weeks_in_corner}</td>
-                  <td className={"r " + cls(lastMonth(r))}>{pc(lastMonth(r))}</td><td className={"r sx-cx " + cls(threeMonths(r))}>{pc(threeMonths(r))}</td><td className={"r " + cls(sixMonths(r))}>{pc(sixMonths(r))}</td>
+                  <td className={"r " + cls(lastMonth(r))}>{pc(lastMonth(r))}</td><td className={"r sx-cx " + cls(threeMonths(r))}>{pc(threeMonths(r))}</td><td className={"r spx-rbc " + cls(sixMonths(r))}>{pc(sixMonths(r))}<Rb v={sixMonths(r)} max={max6} /></td>
                   <td>{bw.w ? <span className="rp-bw"><b className={"rp-bw-" + bw.w.toLowerCase()}>{bw.w}</b> · {bw.pct}%</span> : "–"}</td>
-                  <td>{pg?.state_code ? <span className="rp-pulse"><i className={"rp-pd rp-pd-" + keyOf(pg)} aria-hidden="true" />{StateWord(pg)}</span> : "–"}</td>
+                  <td>{pg?.state_code ? <span className="rp-pulse"><i className={"rp-pd rp-pd-" + keyOf(pg)} aria-hidden="true" />{stateWord(keyOf(pg))}</span> : "–"}</td>
                   <td className="sx-cx"><span className="rp-rl26">{r.rank != null ? <RankLine r={r} w={70} h={24} /> : <span className="sp-nil">too new</span>}<small>{r.rank_best_26w != null ? <>best {r.rank_best_26w} · worst {r.rank_worst_26w}</> : null}</small></span></td>
                   {bell && <td className="sx-alc">{bell(r)}</td>}
                 </tr>
-                {on && <tr className="rp-xrow" id={"rp-x-" + r.slug}><td colSpan={(cols === "key" ? 8 : 11) + (bell ? 1 : 0)}><Opened r={r} /></td></tr>}
+                {on && <OpenRow r={r} span={span} scroll={asked === r.slug} />}
               </Fragment>); })}
           </Fragment>))}</tbody>
       </table></Scroll>
     </Section>
   );
 }
-const StateWord = (g: GroupRow) => { const k = keyOf(g); return ({ crash: "Bouncing back after a deep fall", bouncing: "Bouncing back", rising: "Rising together", losing: "Losing steam", sold_off: "Below trend", no_signal: "No clear signal" } as const)[k]; };
 void StateChip;
 
 // ------------------------------------------------------------------------------------------------ Six months of ranks
@@ -165,26 +187,31 @@ export function SixMonthRanks({ m }: { m: RotationMap }) {
 }
 
 // ------------------------------------------------------------------------------------------------ How the ranking changed over 12 weeks
-const TEAL = (rank: number | null, n: number) => { if (rank == null) return { bg: "transparent", fg: "inherit" }; const t = (rank - 1) / Math.max(1, n - 1); const a = [14, 100, 113], b = [232, 238, 236]; const c = a.map((v, i) => Math.round(v + (b[i] - v) * Math.min(1, t * 1.15))); return inked(c); };   // task #449 (07 B4): 4.5:1 on every cell
+/** Task #537 T (J6c): the same green-to-red scale as "Six months of ranks" on the same page (it was teal); every figure keeps 4.5:1 (task #449, 07 B4). */
+export const RAMP12 = (rank: number | null, n: number) => (rank == null ? { bg: "transparent", fg: "inherit" } : inked(HEAT_RGB(rank, n)));
 export function TwelveWeeks({ m, mine, wal = mine }: { m: RotationMap; mine: Set<string>; wal?: Set<string> }) {
   // task #449 (02 Full table §3): the wallet in place of the ★, and a filter row as in Who is ahead
   const [f, setF] = useState<"all" | "mine" | Box>("all");
   const every = m.rows.filter((r) => r.rank != null).sort((a, b) => a.rank! - b.rank!), weeks = m.rank_weeks.slice(-12), n = every[0]?.ranked ?? 37;
-  const rows = every.filter((r) => f === "all" || (f === "mine" ? wal.has(r.slug) : r.corner === f));
+  const shown = every.filter((r) => f === "all" || (f === "mine" ? wal.has(r.slug) : r.corner === f));
+  const change = (r: RotationRow) => { const v = r.rank_history.find((p) => p.date === weeks[0])?.rank; return v == null || r.rank == null ? null : v - r.rank; };
+  // K8: rank now (1 first) and the 12-week change (the biggest climb first) sort; first press the best first, second the reverse, third the table's order
+  const srt = useSort(shown, [{ key: "rank", label: rw("Industry · rank now"), get: (r) => r.rank, best: "asc" }, { key: "d", label: "12 weeks", get: change, best: "desc" }]);
+  const rows = srt.rows;
   return (
     <Section id="rp-twelve" title="How the ranking changed over 12 weeks" help={rw("How the ranking changed. Each industry's rank at the last 12 weekly closes, in today's order. The last column is the places gained or lost over the 12 weeks.")}
       sub={rw("Each industry's rank at the last 12 weekly closes, in today's order. The last column is the places gained or lost.")}>
-      <div className="sp-ckey rp-tkey"><span><b>How to read it:</b> rank 1 <i className="rp-tgrad" aria-hidden="true" /> rank {n}</span><span>{rw("Each row is one industry; each column one week. A row getting")} <b>darker</b> towards the right is climbing; one getting <b>lighter</b> is falling back.</span></div>
+      <div className="sp-ckey rp-tkey"><span><b>How to read it:</b> rank 1 <i className="rp-tgrad spx-tgrad" aria-hidden="true" /> rank {n}</span><span>{rw("Each row is one industry; each column one week. A row turning")} <b>greener</b> towards the right is climbing; one turning <b>redder</b> is falling back.</span></div>
       <Cards items={rwCards(twelveWeekCards(m))} />
       <div className="sx-fl r49-fl" role="group" aria-label="Show"><span>Show</span>
         <button type="button" aria-pressed={f === "all"} onClick={() => setF("all")}>All</button>
         {wal.size > 0 && <button type="button" aria-pressed={f === "mine"} onClick={() => setF("mine")}><Wallet small />{rw("My industries")}<span className="r49-n"> {every.filter((r) => wal.has(r.slug)).length}</span></button>}
         {BOXES.map((b) => <button key={b} type="button" aria-pressed={f === b} onClick={() => setF(b)}><i className="r49-dot" style={{ background: BOX_COLOUR[b] }} aria-hidden="true" />{BOX[b].word}<span className="r49-n"> {every.filter((r) => r.corner === b).length}</span></button>)}</div>
-      <Scroll label="ranks over 12 weeks"><table className="sp-tb rp-12">
-        <thead><tr><th scope="col">{rw("Industry · rank now")}</th>{weeks.map((d) => <th key={d} scope="col" className="c">{dm(d)}</th>)}<th scope="col" className="r">12 weeks</th></tr></thead>
+      <Scroll label="ranks over 12 weeks"><table className="sp-tb rp-12 spx-h12 spx-sortable">
+        <thead><tr>{srt.th("rank")}{weeks.map((d) => <th key={d} scope="col" className="c">{dm(d)}</th>)}{srt.th("d", { className: "r" })}</tr></thead>
         <tbody>{rows.map((r) => { const by = new Map(r.rank_history.map((p) => [p.date, p.rank])), first = by.get(weeks[0]) ?? null, d = first == null ? null : first - r.rank!, big = d != null && Math.abs(d) >= 12; return (
           <tr key={r.slug} className={(big ? "big" : "") + (mine.has(r.slug) ? " sx-mine" : "")}><th scope="row">{r.rank}. {short(r.name)}{wal.has(r.slug) && <Wallet />}</th>
-            {weeks.map((w) => { const v = by.get(w) ?? null, c = TEAL(v, n); return <td key={w} className="c"><span className="rp-cell" style={{ background: c.bg, color: c.fg }}>{v ?? ""}</span></td>; })}
+            {weeks.map((w) => { const v = by.get(w) ?? null, c = RAMP12(v, n); return <td key={w} className="c"><span className="rp-cell" style={{ background: c.bg, color: c.fg }}>{v ?? ""}</span></td>; })}
             <td className={"r rp-12d" + (big ? " hl" : "") + (d == null ? "" : d > 0 ? " up" : d < 0 ? " dn" : "")}>{d == null ? "–" : d === 0 ? "same" : move(d)}</td></tr>); })}</tbody>
       </table></Scroll>
     </Section>
