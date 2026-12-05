@@ -131,6 +131,11 @@ describe("task #542 lines 115-134: page wording in sentence case, from the page 
     expect(blog).toContain(">Long-form articles on investing, finance and markets</h1>");
     expect(blog).not.toContain("Long-Form Articles");
   });
+  it("line 124: the Advanced screener's rank column is headed '#' (read as 'Rank'), not 'RANK.'", () => {
+    const s = src("./components/screener/ScreenerFrame.tsx");
+    expect(s).toContain('<span className="sxp-n" aria-hidden="true">#</span><span className="sr">Rank</span>');
+    expect(s).not.toMatch(/>Rank\.<|>RANK\.</);
+  });
   it("line 134: the Full table subtitle is 'Grouped by box, strongest rank first.'", () => {
     const s = src("./components/rotation/pack/RotationTable.tsx");
     expect(s).toContain('sub={rw("Grouped by box, strongest rank first.")}');
