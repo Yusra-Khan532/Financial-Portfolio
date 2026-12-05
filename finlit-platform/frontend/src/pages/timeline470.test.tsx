@@ -85,7 +85,7 @@ describe("#470 the Company timeline page", () => {
     expect(["Positive", "Neutral", "Negative"].map((n) => box(n).checked)).toEqual([false, false, false]);
     const sel = within(f).getByRole("combobox", { name: "Announcement type" }) as HTMLSelectElement;
     expect([...sel.options].map((o) => o.textContent)).toEqual(["All types", "Results", "Orders & contracts", "Management & board", "Deals & tie-ups", "Shares & fund raising", "Credit rating",
-      "Regulatory & legal", "Meetings & votes", "Business updates", "Compliance filings", "Other updates", "Annual reports & presentations"]);
+      "Regulatory & legal", "Meetings & votes", "Business updates", "Compliance filings", "Other updates", "Investor meets, presentations & reports"]);   // task #536: named for what it holds
   });
 
   it("every company: news, results filings and documents from the feed, filings only, in a 30-day window; each row with its sentiment, kind and PDF", async () => {
