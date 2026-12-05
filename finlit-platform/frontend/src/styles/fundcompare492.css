@@ -112,6 +112,14 @@
 .fcx .fcx-kpi .fcx-kf .fcx-sw { flex: none; transform: translateY(-1px); }
 .fcx .fcx-kpi .fcx-kn { font-size: var(--fs-12); color: var(--faint); margin-top: auto; }
 .fcx .fcx-kpi .fcx-km { font-size: var(--fs-12); color: var(--faint); border-top: 1px dashed var(--fcx-line); padding-top: 8px; }
+/* Task #518: the other compared schemes in the tile's order, under the named one. The tiles take the height of the tallest (the score tile, with its
+   "No score" line), so this list fills what was an empty middle; every tile lists the same schemes, so the lists line up across the row. */
+.fcx .fcx-kpi .fcx-kr { list-style: none; margin: 0; padding: 8px 0 0; border-top: 1px dashed var(--fcx-line); display: grid; gap: 6px; font-size: var(--fs-12); line-height: 1.4; color: var(--muted); }
+.fcx .fcx-kpi .fcx-kr li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 8px; }
+.fcx .fcx-kpi .fcx-kr li > span { overflow-wrap: anywhere; }
+.fcx .fcx-kpi .fcx-kr .fcx-sw { margin-top: 4px; }
+.fcx .fcx-kpi .fcx-kr b { font-weight: 600; color: var(--text); white-space: nowrap; }
+.fcx .fcx-kpi .fcx-kr-lock .ico { width: 13px; height: 13px; color: var(--faint); vertical-align: -2px; }
 
 /* ---------- 5 the score */
 .fcx .fcx-mean { background: var(--fcx-accent-soft); border: 1px solid var(--fcx-accent-line); border-radius: var(--r-ctl); padding: 16px 22px; display: flex; flex-direction: column; gap: 8px; }
