@@ -1,0 +1,5 @@
+/* Task #533 (team, 4 Dec 2026: "result at a glance shall be hidden at start"): on the Mutual Fund Screener, Result at a glance is closed on arrival.
+   While it is closed, one quiet line under its heading says what Show opens. Scoped to the screener's glance heading; the class names are new (mfs-gl533-). */
+.mfs-glance-h .mfs-gl533-t { min-width: 0; }
+.mfs-glance-h .mfs-gl533-sub { margin: 2px 0 0; font-size: var(--fs-13); line-height: 1.4; color: var(--muted); }
+.mfs-glance-h > .btn { flex: 0 0 auto; }
