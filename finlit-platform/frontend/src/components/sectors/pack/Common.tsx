@@ -135,6 +135,8 @@ const STATE_ICON: Record<StateKey, ReactNode> = {
   losing: <path d="M3 13c3-6 6-8 7-8s4 2 7 8" />, sold_off: <path d="M3 6l5 5 3-3 6 6M13 14h4v-4" />, no_signal: <path d="M3 10h14" />,
 };
 /** A state chip with its small arrow, as the pack draws it; `help` adds the (i) beside it. */
+/** A state's icon alone, as the chip draws it (task #537 T: the State column's chip, whose meaning is its title). */
+export const StateIcon = ({ k }: { k: StateKey }) => <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{STATE_ICON[k]}</svg>;
 export function StateChip({ k, help }: { k: StateKey; help?: boolean }) {
   return (
     <span className="sp-chipw">

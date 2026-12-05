@@ -42,7 +42,7 @@ const PACK_COMBINED: Record<string, string> = {
   "Superinvestor portfolios": "Y", "Mutual funds & ETFs": "Y", "Mutual Fund Score": "Y",
   "Company report": "No sector sections", "FinLit Prism": "10 a day", "Annual reports & presentations": "Y", "Compare companies": "2 at once",
   "Chart builder": "N", "Correlation charts": "N",
-  "DCF valuation calculator": "N", "Reverse valuation": "N", "Profit and revenue forecasting": "N", "P/E, EPS & PEG calculator": "Y", "SIP calculator": "Y", "Stress Lab": "N",
+  "DCF valuation calculator": "N", "Reverse valuation": "N", "Profit and revenue forecasting": "N", "P/E, EPS & PEG calculator": "Y", "SIP calculator": "Y", "Sharpe ratio calculator": "Y", "Sortino ratio calculator": "Y", "Stress Lab": "N",
   "All my investments": "Y", "Equity portfolio": "50 stocks", "MF portfolio": "30 funds", "ETF portfolio": "Y", "Watchlists": "3 lists", "Alerts": "20 a week",
   "Dashboard": "Full", "Sector Pulse": "N", "Sector Rotation": "N", "Market events & index": "N", "FII & DII flows and India economy": "Y", "Results": "N",
   "Concall Monitor": "Y", "IPOs": "Y", "News & filings": "Y",
@@ -50,12 +50,12 @@ const PACK_COMBINED: Record<string, string> = {
 };
 
 describe("task #411: the combined plan's data (goliveData.js, one source)", () => {
-  it("every row and part has a sixth value, the combined plan's; every row matches the pack's table and 27 of 40 are in the plan", () => {
+  it("every row and part has a sixth value, the combined plan's; every row matches the pack's table and 29 of 42 are in the plan (27 of 40 + the two free ratio calculators, task #527)", () => {
     const rows = PLANS.G.flatMap((g) => g.rows);
-    expect(rows).toHaveLength(40);
+    expect(rows).toHaveLength(42);
     for (const r of rows) { expect(r.v, r.n).toHaveLength(6); for (const s of r.subs) expect(s.v, `${r.n} / ${s.n}`).toHaveLength(6); }
     expect(Object.fromEntries(rows.map((r) => [r.n, r.v[5]]))).toEqual(PACK_COMBINED);
-    expect(rows.filter((r) => r.v[5] !== "N" && r.v[5] !== "A")).toHaveLength(27);
+    expect(rows.filter((r) => r.v[5] !== "N" && r.v[5] !== "A")).toHaveLength(29);
     // the five plans keep their own counts (the table's other columns did not change)
     for (let k = 0; k < 5; k++) expect(rows.filter((r) => r.v[k] !== "N" && r.v[k] !== "A").length, PLANS.P[k][0]).toBe(PLANS.cnt[k]);
   });
@@ -149,7 +149,7 @@ describe("task #411: the explorer", () => {
 
 describe("task #411: the plans table", () => {
   const cells = (row: Element) => [...row.children];
-  it("six columns: Free · Gold · Platinum | Mutual Fund + ETF · Equity Portfolio · Combined; Combined is ₹375 a month, 27 of 40, ₹501 less than both", () => {
+  it("six columns: Free · Gold · Platinum | Mutual Fund + ETF · Equity Portfolio · Combined; Combined is ₹375 a month, 29 of 42, ₹501 less than both", () => {
     const { container, stop } = landing(1440, { pricesLive: true });
     const head = container.querySelector(".lq-head")!;
     const plans = cells(head).slice(1);
@@ -157,7 +157,7 @@ describe("task #411: the plans table", () => {
     const c = plans[5];
     expect(c.classList.contains("k5")).toBe(true);
     expect(c.textContent).toContain("₹375/month"); expect(c.textContent).toContain("₹4,499 + GST"); expect(c.textContent).toContain("billed yearly");
-    expect(c.querySelector("small")!.textContent).toBe("27 of 40 tools");
+    expect(c.querySelector("small")!.textContent).toBe("29 of 42 tools");
     expect(c.querySelector(".lq-sub em")!.textContent).toBe("₹501 less than both");
     expect(container.querySelector(".lq-bun")).toBeNull();
     stop();
@@ -165,7 +165,7 @@ describe("task #411: the plans table", () => {
   it("a band over the two groups (aligned to the columns), the solid line's column class, and the top-left cells filled", () => {
     const { container, stop } = landing(1440, { pricesLive: true });
     const band = container.querySelector(".lq-t > .lq-band")!;
-    expect(band.querySelector(".lq-band-l")!.textContent).toBe("Compare plans40 tools in 6 areas");
+    expect(band.querySelector(".lq-band-l")!.textContent).toBe("Compare plans42 tools in 6 areas");
     const a = band.querySelector(".lq-band-a") as HTMLElement, b = band.querySelector(".lq-band-b") as HTMLElement;
     expect([a.textContent, a.style.gridColumn.replace(/ /g, "")]).toEqual(["Standard plansEverything grows with the plan", "2/5"]);
     expect([b.textContent, b.style.gridColumn.replace(/ /g, "")]).toEqual(["Plans for one needPick by what you hold", "5/8"]);
@@ -182,7 +182,7 @@ describe("task #411: the plans table", () => {
     expect(container.querySelector(".lq-bar [data-cq=groups]")).not.toBeNull();
     stop();
   });
-  it("the Combined column shows the pack's value in every row, and each area's count adds up to 27", () => {
+  it("the Combined column shows the pack's value in every row, and each area's count adds up to 29", () => {
     const { container, stop } = landing();
     act(() => { (container.querySelector("[data-cq=groups]") as HTMLElement).click(); });
     for (const row of container.querySelectorAll(".lq-row:not(.lq-sub)")) {
@@ -192,7 +192,7 @@ describe("task #411: the plans table", () => {
       else expect(cell.textContent, name).toBe(want);
     }
     const sums = [...container.querySelectorAll(".lq-gh")].map((g) => +cells(g)[6].querySelector("b")!.textContent!);
-    expect(sums.reduce((x, y) => x + y, 0)).toBe(27);
+    expect(sums.reduce((x, y) => x + y, 0)).toBe(29);
     stop();
   });
   it("the notes say the combined plan has both (no longer 'above')", () => {
@@ -212,7 +212,7 @@ describe("task #411: the plans table", () => {
     act(() => { (tabs[5] as HTMLElement).click(); });
     const pv = container.querySelector(".lq-pv")!;
     expect(pv.querySelector(".lq-pv-w")!.textContent).toBe("Equity Portfolio + Mutual Fund + ETF, plus five tools from Gold");
-    expect(pv.textContent).toContain("27 of 40 tools.");
+    expect(pv.textContent).toContain("29 of 42 tools.");
     expect(pv.textContent).toContain("₹375");
     expect((container.querySelector(".lq-bar .lq-key") as HTMLElement).style.visibility).toBe("");
     stop();
@@ -225,7 +225,7 @@ describe("task #411: the plans table", () => {
     expect([...container.querySelector(".lq-head")!.children].slice(1).map((p) => p.querySelector("b")!.textContent)).toEqual(["Free", "Gold", "Platinum", "Mutual Fund + ETF", "Equity Portfolio"]);
     expect(container.querySelector(".lq-band")).toBeNull();
     expect(container.querySelector(".lq-bun")!.textContent).toMatch(/₹375/);
-    expect(container.querySelector(".lq-bun")!.textContent).toMatch(/27 of 40 tools/);
+    expect(container.querySelector(".lq-bun")!.textContent).toMatch(/29 of 42 tools/);
     expect(container.querySelector(".lq-notes")!.textContent).toContain("The combined plan above has both for ₹4,499");
     stop();
   });

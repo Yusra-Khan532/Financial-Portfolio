@@ -16,7 +16,8 @@ import {
   BOX, BOX_ORDER, COLOUR, MEANING, ORDER, WORD, allChip, allSectors, groupsN, groupsSplit, sectorsIn, belowHigh, dayMon, bouncedAgo, byState, headline, isEarly, keyOf, matrix, matrixCards, meansForYou, risingOf, short, statesAt, todayThree, yourCards, yourOrder,
   type Holding,
 } from "../../../lib/pulsePack";
-import { Wallet, BoxChip, Cards, InsideLine, Scroll, Section, Spark, StateChip, Tip, useAccount, useShowAll } from "./Common";
+import { Wallet, BoxChip, Cards, InsideLine, Scroll, Section, Spark, StateChip, StateIcon, Tip, useAccount, useShowAll } from "./Common";
+import { Strip, stateWord, weeksOf } from "./FullParts";
 import { coTitle, shortLabel } from "../../../lib/companyLabel";
 import { SxFold } from "./PulseLayout";
 import { MySectorsAlert, YourShort, usePeerLabels } from "./YourSectors";
@@ -253,16 +254,22 @@ export function Cycle({ b }: { b: Board }) {
 }
 
 // ------------------------------------------------------------------------------------------------ All industries, by state
-function StateGroup({ k, rows: all, mine, every }: { k: StateKey; rows: GroupRow[]; mine: Set<string>; every?: boolean }) {
+/** Task #537 T (J3, H4): one state's rows with the State as a column (the header row once for the whole list; a darker hairline where the next state starts)
+ *  and the last 6 months as 27 small squares, one a week. */
+function StateGroup({ k, rows: all, mine, every, h }: { k: StateKey; rows: GroupRow[]; mine: Set<string>; every?: boolean; h?: SectorHistory | null }) {
   const bounce = k === "crash" || k === "bouncing", { shown, button } = useShowAll(all, 5), rows = every ? all : shown;   // a filter that is on shows every matching row
   return (
-    <div className={"sp-grp sp-grp-" + k}>
+    <div className={"sp-grp spx-gcol sp-grp-" + k}>
       <div className="sp-grp-h"><StateChip k={k} help /><p>{MEANING[k]}</p><b>{all.length}</b></div>
-      <table className="sp-tb sp-grp-t sx-incards">
-        <thead><tr><th scope="col">{tw("Industry")}</th><th scope="col">Stocks rising<Tip label="About “Stocks rising”" text={tw("Out of the industry's counted stocks, how many are above their medium trend. The bar fills up as more of them rise; past halfway, most are rising.")} /></th>
-          <th scope="col" className="r">{bounce ? "Bounced" : "Below 1-yr high"}<Tip label={`About “${bounce ? "Bounced" : "Below 1-yr high"}”`} text={bounce ? "When most of its stocks turned up together, in trading days." : tw("How far the industry (its stocks averaged equally) is below its highest point of the past year.")} /></th></tr></thead>
-        <tbody>{rows.map((r) => { const up = risingOf(r) ?? 0; return (
+      <table className="sp-tb sp-grp-t sx-incards spx-statecol">
+        <thead><tr><th scope="col">{tw("Industry")}</th><th scope="col" className="spx-th-state">State</th>
+          {h && <th scope="col" className="spx-th-strip">Last 6 months<small>one square a week</small></th>}
+          <th scope="col">Stocks rising<Tip label="About “Stocks rising”" text={tw("Out of the industry's counted stocks, how many are above their medium trend. The bar fills up as more of them rise; past halfway, most are rising.")} /></th>
+          <th scope="col" className="r">{bounce ? "Bounced" : <>Below 1{"\u2011"}yr high</>}<Tip label={`About “${bounce ? "Bounced" : "Below 1-yr high"}”`} text={bounce ? "When most of its stocks turned up together, in trading days." : tw("How far the industry (its stocks averaged equally) is below its highest point of the past year.")} /></th></tr></thead>
+        <tbody>{rows.map((r) => { const up = risingOf(r) ?? 0, weeks = h ? weeksOf(h, r.slug) : []; return (
           <tr key={r.slug} className={mine.has(r.slug) ? "sx-mine" : undefined}><td><Link className="sp-ind" to={gl(r.slug)}>{short(r.name)}</Link>{mine.has(r.slug) && <>{"\u2060"}<Wallet /></>}{isEarly(r) && <span className="sp-tag sp-early">Early sign</span>}</td>
+            <td className="spx-td-state" data-label="State"><span className="sp-chipw"><span className={"sp-chip sp-st-" + k} title={MEANING[k]}><StateIcon k={k} />{stateWord(k)}</span></span></td>
+            {h && <td className="spx-td-strip" data-label="Last 6 months">{weeks.length ? <Strip weeks={weeks} small /> : "–"}</td>}
             <td data-label="Stocks rising"><span className="sp-barw"><span className="sp-bar"><i style={{ width: `${Math.min(100, (r.breadth.above_20 ?? 0))}%`, background: COLOUR[k] }} /></span><b>{up} of {r.stocks_counted}</b></span></td>
             <td className="r" data-label={bounce ? "Bounced" : "Below 1-yr high"}>{bounce ? bouncedAgo(r) ?? "–" : belowHigh(r.index_vs_52w_high) ?? "–"}</td></tr>); })}</tbody>
       </table>
@@ -270,7 +277,7 @@ function StateGroup({ k, rows: all, mine, every }: { k: StateKey; rows: GroupRow
     </div>
   );
 }
-export function ByState({ b, mine }: { b: Board; mine: Set<string> }) {
+export function ByState({ b, mine, h }: { b: Board; mine: Set<string>; h?: SectorHistory | null }) {
   // task #448 (02 §3 By state): a lead sentence above the state tabs; one state at a time, opening on the largest; Show All · My sectors on the tabs' row; How to
   // read a row folded into a title-row button; the early-sign note is a thing to know (a pill in the title row)
   const [only, setOnly] = useState(false), [how, setHow] = useState(false);
@@ -295,7 +302,7 @@ export function ByState({ b, mine }: { b: Board; mine: Set<string> }) {
           <button type="button" aria-pressed={!only} onClick={() => setOnly(false)}>{allChip(b.rows.length)}</button>
           <button type="button" aria-pressed={only} onClick={() => setOnly(true)}><Wallet small />{tw("My industries")} <small>{b.rows.filter((r) => mine.has(r.slug)).length}</small></button></div>}
       </div>
-      {g.filter((x) => x.key === cur).map((x) => <StateGroup key={x.key} k={x.key} rows={x.rows} mine={mine} every={only} />)}
+      {g.filter((x) => x.key === cur).map((x) => <StateGroup key={x.key} k={x.key} rows={x.rows} mine={mine} every={only} h={h} />)}
       {early.length >= 2 && <Cards items={[{ kind: "insight", title: `Why are ${short(early[0].name)} and ${short(early[1].name)} here, with so many stocks rising?`, text: tw("An industry moves to Bouncing back only when most of its stocks turn up together, quickly. Industries marked EARLY SIGN have been climbing slowly instead: most of their stocks are already above their short trend. Worth watching.") }]} />}
     </Section>
   );

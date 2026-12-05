@@ -1904,4 +1904,14 @@ html .wrap.sx.sp.sx-new .spx-sh-k a { color: inherit; text-decoration: underline
    ===================================================================================================== */
 html .wrap.sx.sp.sx-new :is(.spx-nslot, .spx-vslot) { display: contents; }
 html .wrap.sx.sp.sx-new .spx-h.spx-h9 > .spx-h-side:not(:has(> :not(.spx-vslot), > .spx-vslot > *)) { display: none; }
-
+/* Task #537 T (K4): a header pinned under the bars (lib/pinnedHead.ts and lib/stickyHeads.ts move the real <thead>) is opaque, the opened row's list included, whose cells are clear */
+html .wrap.sx.sp.sx-new table.sx-ft > thead.sx-pinned > tr > th, html .wrap.sx.sp.sx-new .sp-xrow .spx-xtb > thead.sx-pinned > tr > th,
+html .wrap.sx.sp.sx-new table.rp-full.th-float > thead > tr > :is(th, td) { background: var(--bg, var(--spx-c8)) !important; }
+html[data-theme=dark] .wrap.sx.sp.sx-new table.sx-ft > thead.sx-pinned > tr > th, html[data-theme=dark] .wrap.sx.sp.sx-new .sp-xrow .spx-xtb > thead.sx-pinned > tr > th,
+html[data-theme=dark] .wrap.sx.sp.sx-new table.rp-full.th-float > thead > tr > :is(th, td) { background: var(--s1) !important; }
+/* Task #537 T (J3, H4): on a phone, All sectors by state reads as cards: the state chip sits under the name (no label), the 6-month squares take the card's width */
+@media (max-width: 620px) {
+  html .wrap.sx.sp.sx-new table.sp-grp-t.spx-statecol > tbody > tr > td.spx-td-state, html .wrap.sx.sp.sx-new table.sp-grp-t.spx-statecol > tbody > tr > td.spx-td-strip { grid-column: 1 / -1; }
+  html .wrap.sx.sp.sx-new table.sp-grp-t.spx-statecol > tbody > tr > td.spx-td-state { margin-top: -6px !important; }
+  html .wrap.sx.sp.sx-new table.sp-grp-t.spx-statecol > tbody > tr > td.spx-td-state::before { display: none; }
+}
