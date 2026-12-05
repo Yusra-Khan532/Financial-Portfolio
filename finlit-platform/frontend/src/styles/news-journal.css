@@ -100,9 +100,6 @@
 .nj-strip li a:hover { border-color: color-mix(in srgb, var(--gold) 50%, var(--border)); }
 .nj-strip li b { font-size: var(--fs-16); line-height: var(--lh-16); overflow-wrap: anywhere; }
 .nj-strip li small { font-size: var(--fs-12); color: var(--muted); }
-.nj-strip-empty { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 16px; padding: 12px 18px; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); }
-.nj-strip-empty a { font-weight: var(--ui-fw-semibold); color: var(--gold); text-decoration: none; white-space: nowrap; }
-.nj-strip-empty a:hover { text-decoration: underline; }
 
 /* Console > News journal: the writing form (the Console's form grid; the hints sit on their own line under the label) */
 .nj-form label { font-weight: var(--ui-fw-semibold); }

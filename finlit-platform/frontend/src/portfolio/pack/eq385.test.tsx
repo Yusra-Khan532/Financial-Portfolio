@@ -213,13 +213,47 @@ const table = (tab: "overview" | "sector" | "ratios" = "overview", lines = LINES
 const order = () => [...document.querySelectorAll("#pf-panel tbody tr[data-sym]")].map((r) => r.getAttribute("data-sym"));
 
 describe("Your shares (file 33)", () => {
+  // Task #542, item 30 (M30, 5 Dec 2026): "Equity portfolio. One sticky bar, not two (portfolio switcher and section nav stack). Move header hints (Val.
+  // Strong = cheaper, Risk Strong = safer …) into the info tooltip." Before: inside the table the stuck tools row stuck under the section bar, two bars.
+  it("task #542 item 30: inside the table the stuck row is the one bar: it starts with the portfolio switcher, and the section bar steps up until the row lets go", () => {
+    const rect = (r: Partial<DOMRect>) => ({ top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0, x: 0, y: 0, toJSON: () => ({}), ...r }) as DOMRect;
+    let above = 300;
+    const spy = vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+      return this.classList.contains("pfx-h") ? rect({ bottom: above }) : this.id === "pf-shares" ? rect({ bottom: 3000 }) : rect({}); });
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 900 });
+    wrap(<SharesTable stuckLead={<div className="x-sw" data-testid="switch">Main account · Portfolio</div>} lots={lots()} editSell={{ onEdit: () => {}, onSell: () => {} }} lines={LINES} meta={{}} page={null}
+      mode="eq" colors={{}} model="prism" tab="overview" period="year" limit={50} state="ready" onTab={() => {}} onPeriod={() => {}} actions={() => null} qtyOf={() => null} onQty={() => {}} peerOf={peerOf} day="Monday" />);
+    const row = document.querySelector(".pfx-tools.pfh")!;
+    expect(row.classList.contains("stuck")).toBe(false); expect(screen.queryByTestId("switch")).toBeNull();
+    expect(document.documentElement.classList.contains("eq-rowup")).toBe(false);
+    above = 40; act(() => { dispatchEvent(new Event("scroll")); });                              // the row's place reaches the section bar's line
+    expect(row.classList.contains("stuck")).toBe(true);
+    expect(row.firstElementChild).toBe(screen.getByTestId("switch"));                             // the switcher leads the one bar
+    expect(document.documentElement.classList.contains("eq-rowup")).toBe(true);                   // the section bar steps up (add-shares.css)
+    above = 300; act(() => { dispatchEvent(new Event("scroll")); });                             // back above the table: the bar returns
+    expect(row.classList.contains("stuck")).toBe(false);
+    expect(document.documentElement.classList.contains("eq-rowup")).toBe(false);
+    spy.mockRestore(); Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
+    const css = (f: string) => readFileSync(join(__dirname, "..", f), "utf8");
+    expect(css("add-shares.css")).toMatch(/html\.eq-rowup \.eq \.eqt-bar \{ transform: translateY\(-160%\); opacity: 0; pointer-events: none; \}/);
+    expect(css("pack/round388.css")).toMatch(/html\.eq-rowup \.eq #pf-shares:not\(\.eqs-full\) \.pfx-tools\.pfh\.stuck \{ top: calc\(var\(--top-h, 63px\) - 6px\); \}/);
+  });
+  it("task #542 item 30: Strong = cheaper and Strong = safer are in the FinLit Prism heading's i, not under the headings", () => {
+    table();
+    expect(document.querySelector("#pf-panel thead")!.textContent).not.toMatch(/Strong = /);
+    const i = within(document.querySelector(".eq-gpr") as HTMLElement).getByRole("button", { hidden: true, name: "About “FinLit Prism”" });   // the band row is aria-hidden; the i is still a button
+    fireEvent.click(i);
+    expect(document.body.textContent).toContain("Higher is better on the score and all four parts: a strong Valuation part means the share is cheaper against similar companies; a strong Risk part means it is safer.");
+  });
   it("the count reads up to the plan's limit; one heading over the score and its four parts; Strong = cheaper / safer; Technical view as Short term and Long term (file 38, A3)", () => {
     table();
     expect(document.querySelector(".pfx-count")!.textContent).toBe("3 shares · up to 50");
     const band = [...document.querySelectorAll(".eq-band th")].map((t) => t.textContent).filter(Boolean);
     expect(band).toContain("FinLit Prism · fundamental scorei"); expect(band).toContain("Technical viewi");
     expect(document.querySelector(".eq-gpr")!.getAttribute("colspan")).toBe("5");
-    expect(document.querySelector("#pf-panel thead")!.textContent).toMatch(/Val\.[^]*Strong = cheaper/); expect(document.querySelector("#pf-panel thead")!.textContent).toMatch(/Risk[^]*Strong = safer/);
+    // task #542 item 30: "Strong = cheaper" and "Strong = safer" moved from under the Val. and Risk headings into the FinLit Prism heading's i
+    expect(document.querySelector("#pf-panel thead")!.textContent).not.toMatch(/Strong = cheaper|Strong = safer/);
+    expect(document.querySelector("#pf-panel thead .eqs-hsub")).toBeNull();
     // task #388 (developer file 38, A3): two columns with a chip and its word; the pair word and the 1-year high left this table (A3a)
     expect(document.querySelector("#pf-panel thead")!.textContent).toMatch(/Short term[^]*Long term/);
     expect([...document.querySelectorAll('tr[data-sym="AAA"] td.eq-tvx')].map((c) => c.textContent)).toEqual(["+30Uptrend", "+60Strong uptrend"]);

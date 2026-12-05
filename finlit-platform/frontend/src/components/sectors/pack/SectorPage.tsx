@@ -31,6 +31,7 @@ import { LockedBlock } from "../Parts";
 import { BoxChip, SECTOR_KIND_WORD, StateChip, Tip, Wallet } from "./Common";
 import { FewInds, LETTER, OneSub, PEER_ORDER, fewIn, type Few, QUARTER_ORDER, Rb, SIZE_ORDER, SubPanel, maxAbs, signedPct, subReading, useSort, type SortCol } from "./FullParts";
 import { AlertBell } from "./SectorAlert";
+import { ExtMark } from "../../../lib/icons";
 
 // ------------------------------------------------------------------------------------------------ kinds, links and words
 export type Kind = "sector" | "industry";
@@ -194,7 +195,7 @@ function TickerCard({ info, root }: { info: Map<string, CardInfo>; root: RefObje
       {c && <><b>{s?.tick ?? c.sym.replace(/^\d+$/, "")}</b>{s?.name && <span className="spx-hc-n">{s.name}</span>}
         {s && <span className="spx-hc-r">{s.group}{s.sub ? ` · ${s.sub}` : ""}</span>}
         {s && s.r6 != null && <span className="spx-hc-f"><em className={s.r6 >= 0 ? "up" : "dn"}>{signedPct(s.r6)}</em> in 6 months{s.q ? ` · ${s.q}` : ""}{s.peer ? ` · ${s.peer}` : ""}</span>}
-        <span className="spx-hc-go">Opens the company report ↗</span></>}
+        <span className="spx-hc-go">Opens the company report<ExtMark /></span></>}
     </div>
   );
 }

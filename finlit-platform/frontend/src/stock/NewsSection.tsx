@@ -7,7 +7,7 @@
 import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import type { Events } from "../lib/api";
-import { Icon } from "../lib/icons";
+import { Icon, ExtMark } from "../lib/icons";
 import { Plain } from "../components/Plain";
 import { ChartHelp } from "../components/ChartHelp";
 import { SectionHead } from "./Sections";
@@ -50,7 +50,7 @@ export function NewsSection({ e, name, symbol }: { e?: Events; name: string; sym
             {latest.map((f) => { const href = safe(f.link); return (
               <li key={f.date + (f.time || "") + f.description.slice(0, 40)}>
                 <time dateTime={f.date}>{dayMon(f.date)}</time><span className="nf-l3-g">{GROUP[f.group]?.short ?? GROUP[f.group]?.label}</span>
-                <span className="nf-l3-t">{href ? <a href={href} target="_blank" rel="noopener noreferrer" title={`${f.title} (the filing on NSE)`}>{f.title}<span aria-hidden="true"> ↗</span></a> : <span title={f.title}>{f.title}</span>}</span>
+                <span className="nf-l3-t">{href ? <a href={href} target="_blank" rel="noopener noreferrer" title={`${f.title} (the filing on NSE)`}>{f.title}<ExtMark /></a> : <span title={f.title}>{f.title}</span>}</span>
               </li>); })}
           </ol>)}
         {latest.length > 0 && <p className="faint nf-l3-src">Source: the company's filings with NSE, newest first; routine filings are left out here.</p>}
@@ -106,7 +106,7 @@ export function CompanyFilings({ e, name, symbol, filter, group, onGroup }: { e?
         <div className="nf-hl">{tiles.map((h) => {
           const link = safe(h.filing.link), Tag = link ? "a" : "div";
           return <Tag key={h.group + h.filing.date + h.filing.i} className="nf-h" style={{ "--gc": GROUP[h.group].colour } as React.CSSProperties} {...(link ? { href: link, target: "_blank", rel: "noopener noreferrer" } : {})}>
-            <span className="nf-hk">{GROUP[h.group].label}</span><b>{h.title}</b><SentimentChip s={sentOf(h.filing)} /><span className="nf-hd">{dayNum(h.filing.date)} {monShort(h.filing.date)} {h.filing.date.slice(0, 4)}{link ? <> · PDF <i aria-hidden="true">↗</i></> : null}</span></Tag>;
+            <span className="nf-hk">{GROUP[h.group].label}</span><b>{h.title}</b><SentimentChip s={sentOf(h.filing)} /><span className="nf-hd">{dayNum(h.filing.date)} {monShort(h.filing.date)} {h.filing.date.slice(0, 4)}{link ? <> · PDF <ExtMark /></> : null}</span></Tag>;
         })}</div>
       </>}
       <div className={"card acc acc-key nf-card" + (routine ? " rt" : "") + (all ? " all" : "")} id="filings" ref={card}>
@@ -123,7 +123,7 @@ export function CompanyFilings({ e, name, symbol, filter, group, onGroup }: { e?
             return <li key={k} className={"nf-r" + (f.routine ? " nf-rt" : "") + (later(f) ? " nf-hid" : "") + (isOpen ? " open" : "")}>
               <span className="nf-d"><b>{dayNum(f.date)}</b>{monShort(f.date)}{f.time && <small>{f.time}</small>}</span>
               <Tag className="nf-b" style={{ "--gc": GROUP[f.group].colour } as React.CSSProperties} {...(link ? { href: link, target: "_blank", rel: "noopener noreferrer" } : {})}>
-                <span className="nf-c" title={GROUP[f.group].label}><span className="nf-cl">{GROUP[f.group].short ?? GROUP[f.group].label}</span></span><span className="nf-t">{f.title}</span><SentimentChip s={sentOf(f)} /><span className="nf-k">NSE category: {f.category}</span>{link && <span className="nf-go" aria-hidden="true">PDF ↗</span>}
+                <span className="nf-c" title={GROUP[f.group].label}><span className="nf-cl">{GROUP[f.group].short ?? GROUP[f.group].label}</span></span><span className="nf-t">{f.title}</span><SentimentChip s={sentOf(f)} /><span className="nf-k">NSE category: {f.category}</span>{link && <span className="nf-go" aria-hidden="true">PDF<ExtMark /></span>}
               </Tag>
               <button type="button" className="nf-exp" aria-expanded={isOpen} aria-label={isOpen ? "Show one line" : "Show the whole text"} onClick={() => flip(k)}>▾</button></li>;
           })}</ol></div>; })}

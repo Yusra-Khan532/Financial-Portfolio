@@ -43,7 +43,7 @@ endpoints:
       - "[RESPONSE_TIME] < 3000"
 
   - name: Site health (API)
-    group: api
+    group: internal               # the site's own machinery: admins only on /status (PRIVATE_GROUPS in backend/finlit/monitoring.py)
     <<: *defaults
     url: "${PUBLIC_SITE_URL}/api/health"
     conditions:
@@ -88,7 +88,7 @@ endpoints:
       - "[RESPONSE_TIME] < 8000"
 
   - name: Background jobs
-    group: jobs
+    group: jobs                   # admins only on /status (PRIVATE_GROUPS in backend/finlit/monitoring.py)
     <<: *defaults
     interval: 5m
     url: "${PUBLIC_SITE_URL}/api/jobs/status"

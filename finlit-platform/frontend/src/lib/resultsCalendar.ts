@@ -18,6 +18,19 @@ export const useResultsCalendar = (from: string, to: string, symbols: string[] |
   });
 };
 
+/** Task #542 (M21): "results due this week" has one meaning and one source on every page (Results, Market events & index): the companies our results
+ *  calendar has due from tomorrow to seven days ahead. Market events counted the data provider's own list from today to six days ahead, so it
+ *  said 2 while Results said 0. `later` is those due after the week. */
+export const AHEAD_DAYS = 60;
+export function dueThisWeek(days: readonly CalDayOut[], today: string): { week: number; later: number } {
+  const tomorrow = addDays(today, 1), end = addDays(today, 7);
+  let week = 0, later = 0;
+  for (const d of days) { if (!d.due || d.date < tomorrow) continue; if (d.date <= end) week += d.n; else later += d.n; }
+  return { week, later };
+}
+/** The calendar from tomorrow to AHEAD_DAYS ahead: the one range both pages ask useResultsCalendar for, so they share one query and its cache. */
+export const aheadRange = (today: string): [string, string] => [addDays(today, 1), addDays(today, AHEAD_DAYS)];
+
 const n0 = (v: number) => v.toLocaleString("en-IN");
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dm = (d: string) => `${+d.slice(8, 10)} ${MON[+d.slice(5, 7) - 1]}`;

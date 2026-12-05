@@ -52,8 +52,8 @@ describe("the section", () => {
     expect(row.querySelector(".wc-cs [aria-label]")?.getAttribute("aria-label") ?? row.querySelector(".mi7-wch")!.getAttribute("aria-label")).toBe(
       `${hd.held.map((m) => ({ D: "Direct", F: "Through a fund", E: "Through an ETF" })[m as "D"]).join(", ")}; ${hd.all.toFixed(2)}% of everything`);
     expect(row.querySelector(".wc-cs")!.textContent).toMatch(/^DFE\d+\.\d{2}% of everything$/);
-    expect(within(row).getByRole("link", { name: "Details in Discover ↗" }).getAttribute("href")).toBe("/discover/changes/rating?q=HDFC%20Bank");
-    expect(within(row).getByRole("link", { name: "Filing ↗" })).toBeTruthy();
+    expect(within(row).getByRole("link", { name: "Details in Discover" }).getAttribute("href")).toBe("/discover/changes/rating?q=HDFC%20Bank");
+    expect(within(row).getByRole("link", { name: "Filing" })).toBeTruthy();
     expect(sent.get[0]).toBe("/api/discovery/changes?symbols=" + encodeURIComponent("HDFCBANK,RELIANCE,TCS"));
     fireEvent.click(within(sw).getByRole("button", { name: /Watchlists/ }));
     expect(sent.get.at(-1)).toBe("/api/discovery/changes?symbols=" + encodeURIComponent("TCS,WHEELS"));

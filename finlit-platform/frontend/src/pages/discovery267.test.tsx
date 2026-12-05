@@ -109,7 +109,7 @@ describe("#267: Earnings calls and Results filings in Discover", () => {
     expect([...det.querySelectorAll(".dbx-kw")].map((e) => e.textContent)).toEqual(["Capex plan and outlay", "Ramp-up and utilisation"]);
     expect(det.querySelector(".dbx-ql")!.textContent).toBe("“Capex guidance for FY27 is Rs 1,200 crore, mostly growth capex for the new Dahej line.”");
     expect(det.querySelector(".dbx-doc span")!.textContent).toBe("Call transcript of 18 Nov 2026 · 4 pages · Tone of its wording: Positive");
-    const a = within(det).getByRole("link", { name: "Open the filing ↗" });
+    const a = within(det).getByRole("link", { name: "Open the filing" });
     expect([a.getAttribute("href"), a.getAttribute("target"), a.getAttribute("rel")]).toEqual(["https://nsearchives.nseindia.com/corporate/ACME_T.pdf", "_blank", "noopener noreferrer"]);
     expect(det.querySelector(".dbx-vf")!.textContent).toBe("Split growth and maintenance capex.");
     const quiet = rows()[1];                                                                // a keyword alone is not evidence: said, not quoted

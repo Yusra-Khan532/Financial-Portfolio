@@ -12,6 +12,7 @@ import { usePresetRoute } from "../components/screener/presets/usePresetRoute";
 import { useDocTitle } from "../lib/title";
 import { useUI } from "../lib/ui";
 import { dateIN, MINUS } from "../lib/format";
+import { closeDayOf, screenerDateLine, useScreenerDates } from "../lib/proscreen";
 import { LABEL_WORD as LEAD_WORD } from "../lib/leadership";
 import { CAPS, CAP_RANGE, TECH_BANDS, industryOf, nsePath, type Item } from "../lib/scoreScreen";
 
@@ -27,14 +28,16 @@ import "../styles/sx45.css";
 
 /** Advanced stock screener (Gold only): the whole company universe with the FinLit Prism rating, its four parts and its two technical views.
  *  Informational; not a recommendation. Plans below Gold get the upgrade page and never request the universe. */
-/** The page's one status line (task #504, file 45, S9): each date said once, with what it is. The ready-made lists are built each night after a close, so during
- *  the day they can be one close behind the trend views; then each close is named ("… trend views from the 2 Dec close · ready-made lists from the 1 Dec close"),
- *  otherwise one ("… trend views and ready-made lists from the 1 Dec close"). The ready-made block no longer repeats its date. */
-export function headerDateLine(prismAsOf: string | null | undefined, techAsOf: string | null | undefined, screensAsOf: string | null | undefined): string | null {
-  const tech = closeDay(techAsOf), lists = closeDay(screensAsOf);
-  const closes = tech && lists && tech === lists ? [`trend views and ready-made lists from the ${tech} close`]
-    : [tech && `trend views from the ${tech} close`, lists && `ready-made lists from the ${lists} close`];
-  return [prismAsOf && `Prism scores ${dateIN(prismAsOf)}`, ...closes].filter(Boolean).join(" · ") || null;
+/** The page's one status line. Task #542, item 18 (M18): it starts with the screener family's line, the same on all three pages ("Prism scores 5 Dec 2026 ·
+ *  prices of the 4 Dec close", lib/proscreen screenerDateLine). Task #504 (file 45, S9): the trend views and the ready-made lists are built after a close; a
+ *  close that differs from the prices' is named after it ("… · trend views from the 2 Dec close · ready-made lists from the 1 Dec close"), so each date is
+ *  said once, with what it is. */
+export function headerDateLine(family: string | null, pricesAt: string | null | undefined, techAsOf: string | null | undefined, screensAsOf: string | null | undefined): string | null {
+  const price = closeDayOf(pricesAt), tech = closeDay(techAsOf), lists = closeDay(screensAsOf);
+  const later = (d: string | null) => (d && d !== price ? d : null);
+  const closes = later(tech) && tech === lists ? [`trend views and ready-made lists from the ${tech} close`]
+    : [later(tech) && `trend views from the ${tech} close`, later(lists) && `ready-made lists from the ${lists} close`];
+  return [family, ...closes].filter(Boolean).join(" · ") || null;
 }
 
 export function AdvancedScoreScreener() {
@@ -48,8 +51,9 @@ function Advanced() {
   const [priceCols, setPriceCols] = usePriceColumns();
   const { cover, prismAsOf, techAsOf } = s;
   const route = usePresetRoute();   // the prebuilt screen in the address (?preset=...)
+  const dates = useScreenerDates();   // task #542 (item 18): the screener family's one date line
 
-  const dateLine = headerDateLine(prismAsOf, techAsOf, route.list.data?.asOf);
+  const dateLine = headerDateLine(screenerDateLine(dates.data?.prismAsOf, dates.data?.pricesAt), dates.data?.pricesAt, techAsOf, route.list.data?.asOf);
 
   if (route.id) return <PresetPage route={route} />;      // the four Prism views are server screens in the strip now (14 Nov N-35)
 

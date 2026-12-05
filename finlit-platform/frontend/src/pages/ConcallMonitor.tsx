@@ -27,6 +27,7 @@ import { Chips, Dd, Ico, OptList, Sw, type Opt } from "../discovery/Toolbar";
 import "../styles/concall.css";
 import "../discovery/discover.css";
 import "../styles/concall-compact.css";
+import { ExtMark } from "../lib/icons";
 
 const SUBTITLE = "Earnings call investor presentations and AI summaries, and upcoming result meets.";   // task #339: no recordings or transcripts   // the page's search description
 const HEAD_DESC = "Earnings call investor presentations, AI summaries and upcoming result meets.";   // the header's one line (founder, 22 Nov 2026)
@@ -55,7 +56,7 @@ function useNarrow(px = 640) {
   return n;
 }
 
-const Ext = ({ href, children }: { href: string; children: ReactNode }) => <a className="ccm-ext" href={href} target="_blank" rel="noopener noreferrer">{children} ↗</a>;
+const Ext = ({ href, children }: { href: string; children: ReactNode }) => <a className="ccm-ext" href={href} target="_blank" rel="noopener noreferrer">{children}<ExtMark /></a>;
 const Why = ({ text }: { text: string }) => <p className="ccm-why" role="note">{text}</p>;
 
 function PptPanel({ c }: { c: Call }) {

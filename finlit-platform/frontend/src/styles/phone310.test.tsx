@@ -101,9 +101,8 @@ describe("fix 3: what stays on screen", () => {
     expect(app).toMatch(/\.ma-tab \{[^}]*min-height: var\(--ui-bar-h\);[^}]*font: var\(--ui-fw-medium\) var\(--fs-12\)/);
     expect(block).toMatch(/main \{ padding-bottom: calc\(var\(--ui-bar-h\) \+ 16px/);
   });
-  it("nothing else floats: no floating Menu button anywhere, and the report's edge tab is off on a phone", () => {
-    for (const p of files(SRC, /\.(css|tsx?)$/)) expect(readFileSync(p, "utf8"), p).not.toMatch(/shell-fab/);
-    expect(block).toMatch(/:root \.plf-edge \{ display: none; \}/);
+  it("nothing else floats: no floating Menu button anywhere, and no earnings-alert edge tab (task #542: the card opens from Show details only)", () => {
+    for (const p of files(SRC, /\.(css|tsx?)$/)) expect(readFileSync(p, "utf8"), p).not.toMatch(/shell-fab|plf-edge/);
   });
   it("toasts sit above the bottom bar and close after 6 seconds", () => {
     expect(TOAST_MS).toBe(6000);

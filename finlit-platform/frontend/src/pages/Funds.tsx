@@ -1,15 +1,15 @@
 // Mutual funds: the scheme list, one scheme's page and the side-by-side comparison. Data is AMFI's own NAV files (see backend/finlit/mf.py); the section is free.
 // Information only: no ranking, no "best", no advice. Every page shows the source, the data date and the disclaimer.
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router";
+import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { Icon } from "../lib/icons";
-import { buttonClass } from "../components/ui";
+import { RowSkeleton, buttonClass } from "../components/ui";
 import { useUI } from "../lib/ui";
 import { visits } from "../lib/recentVisits";
 import { useDocTitle } from "../lib/title";
 import { dateIN, nf } from "../lib/format";
 import {
-  AUM_BUCKETS, CHECKS, PAGE_DEFAULTS, TRAY_MAX, catNames, categoryShort, compareUrl, effectiveQuery, navFull, navText, parseIds, parseQuery, pctText, queryToParams, readCols, rememberName, rowSortValue, subCats, tone, trayName,
+  AUM_BUCKETS, CHECKS, PAGE_DEFAULTS, TRAY_MAX, catNames, categoryShort, compareUrl, effectiveQuery, etfAddress, navFull, navText, parseIds, parseQuery, pctText, queryToParams, readCols, rememberName, rowSortValue, subCats, tone, trayName,
   useFundCompare, useFundDetail, useFundFacts, useFundFilters, useFundList, useFundPortfolio, useHotList, useTray, writeCols,
   tabDefaults, type ColId, type FundDetail, type FundRow, type ListQuery, type RangeKey, type SortKey,
 } from "../lib/mf";
@@ -311,7 +311,7 @@ export function FundListPage() {
         {wishing ? (
           !wish.signedIn ? <div className="pm-empty mf-empty mf-wishempty"><b>Keep the funds you follow in one place.</b><p>Sign in to add any mutual fund or ETF to your wishlist with the star beside its name. It is free, and it is kept with your account, on every device.</p>
             <Link className="btn primary" to={`/login?next=${encodeURIComponent("/funds?view=wish")}`}>Sign in</Link> <Link className="btn" to={`/login?mode=signup&next=${encodeURIComponent("/funds?view=wish")}`}>Create a free account</Link></div>
-          : wish.loading || (wish.codes.length > 0 && !wishRows.data && !wishRows.isError) ? <div className="card" aria-busy="true"><div className="skeleton" style={{ height: 240 }} /></div>
+          : wish.loading || (wish.codes.length > 0 && !wishRows.data && !wishRows.isError) ? <RowSkeleton label="Loading the funds on your wishlist…" rows={5} rowHeight={44} />
           : wish.codes.length === 0 ? emptyTable(<div className="mf-empty mf-wishempty"><b>Your wishlist is empty.</b><p>Press the star beside any scheme in “Chosen categories” or the “Ready list”, or on a fund's own page, to keep it here. Mutual funds and ETFs both go in.</p>
             <button className="btn" onClick={() => set({ view: "" })}>Browse the schemes</button></div>, q)
           : wishRows.isError ? <Problem title="Your wishlist could not be shown right now" text="It is saved; please try again in a moment." retry={() => wishRows.refetch()} />
@@ -323,7 +323,7 @@ export function FundListPage() {
               <CompareBar tray={tray} onClear={clear} onOpen={() => nav(compareUrl(tray))} />
             </div>)
         ) : ready ? (
-          !hot.data ? <div className="card" aria-busy="true"><div className="skeleton" style={{ height: 420 }} /></div> : (
+          !hot.data ? <RowSkeleton label="Loading the ready list of schemes…" rows={9} rowHeight={44} /> : (
             <div className="card mf-tablecard">
               <div className="mf-tbar">{/* task #346: the Columns button inside the table, beside its enlarge button */}<ColumnPicker cols={cols} onChange={(c) => { setCols(c); writeCols(c); }} /></div>
               <p className="faint mf-fine mf-tbar-cap">{hot.data.basis}</p>{/* task #374: on the same line as Columns and the enlarge button */}
@@ -334,7 +334,7 @@ export function FundListPage() {
           emptyTable(<div className="mf-empty"><b>Tick at least one category.</b><p>Use the tick boxes above, “Select All”, or one of the cards.</p>
             <button className="btn" onClick={() => set({ cats: null })}>Tick every {tabLabel(q.tab).toLowerCase()} category</button></div>, eq)
         ) : list.isError && !d ? <Problem title="The scheme list is unavailable right now" text="Please try again in a moment." retry={() => list.refetch()} /> : !d ? (
-          <div className="card" aria-busy="true"><div className="skeleton" style={{ height: 420 }} /></div>
+          <RowSkeleton label="Loading the schemes, with their latest NAV and returns…" rows={9} rowHeight={44} />   /* task #542 (M25): rows with the message inside, not an empty table box */
         ) : d.total === 0 ? (
           emptyTable(<div className="mf-empty"><b>No schemes match.</b><p>Try fewer filters or a shorter search. Spaces and small typos do not matter.{q.tab !== "all" && " The search covers the chosen categories only."}</p>
             {q.tab !== "all" && q.q && <button className="btn primary" onClick={() => set({ tab: "all", cats: null, ...tabDefaults("all") })}>Search every category</button>}{" "}
@@ -413,13 +413,15 @@ export function FundDetailPage() {
   const code = /^\d{1,7}$/.test(id) ? Number(id) : 0;
   const { data: d, isLoading, error, refetch } = useFundDetail(code);
   const nav = useNavigate();
+  const loc = useLocation();
   const { toast } = useUI();
   const [tray, toggle] = useTray();
   const facts = useFundFacts(code), portfolio = useFundPortfolio(code);
   const wish = useFundWishlist();   // task #375: add this scheme (a mutual fund or an ETF) to the wishlist on the Mutual Funds page
   useDocTitle(d ? displayName(d.name) : "Mutual fund", d ? `${displayName(d.name)}: NAV, returns and risk from AMFI data. Information only.` : undefined);
-  useEffect(() => { if (d?.code) visits.add({ k: "mf", id: String(d.code), name: d.name.replace(/\s*[-–(]\s*(direct|regular)\b.*$/i, ""), sub: d.amc }); }, [d?.code]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (d?.code && !d.etfSymbol) visits.add({ k: "mf", id: String(d.code), name: d.name.replace(/\s*[-–(]\s*(direct|regular)\b.*$/i, ""), sub: d.amc }); }, [d?.code]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  if (d?.etfSymbol) return <Navigate replace to={etfAddress(d.etfSymbol, loc.search, loc.hash)} />;   // task #542 (item 14): an ETF has one page
   if (!code || (error && (error as { status?: number }).status === 404)) return <><div className="wrap state" role="alert"><h2>We could not find this scheme</h2><p>No mutual fund scheme has the code “{id}”.</p><Link className="btn primary" to="/funds">Search all schemes</Link></div></>;
   if (error && !d) return <Problem title="This scheme is unavailable right now" text="Please try again in a moment." retry={() => refetch()} />;
   if (isLoading || !d) return <div className="wrap mf" aria-busy="true"><div className="skeleton" style={{ height: 140, marginTop: 28 }} /><div className="skeleton" style={{ height: 320, marginTop: 16 }} /></div>;
@@ -491,7 +493,7 @@ export function FundDetailPage() {
           </ul>
         </div>
       </div>
-      <Foot facts={d} history={d.history} />
+      <Foot facts={d} history={d.history} nav={d.navDate} />
     </div>
   );
 }

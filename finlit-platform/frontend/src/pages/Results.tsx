@@ -14,7 +14,7 @@ import { useWatchlist } from "../lib/watchlist";
 import { usePortfolio } from "../lib/portfolio";
 import { useAuth } from "../lib/auth";
 import { Icon } from "../lib/icons";
-import { pickerDays, useResultsCalendar, type CalDayOut } from "../lib/resultsCalendar";
+import { aheadRange, dueThisWeek, pickerDays, useResultsCalendar, type CalDayOut } from "../lib/resultsCalendar";
 import { DashCardsProvider } from "../components/dashboard/DashCards";
 import { ComingUp, DayResults, MonthCalendar, type CalDay } from "../components/results/pack/ResultsPack";
 import { CalendarSync } from "../components/CalendarSync";   // task #297: Add to Google Calendar
@@ -67,7 +67,7 @@ function useCalendarData(kpi: QResp | undefined) {
   const lastFull = picker.find((d) => d.date < today)?.date ?? null;
   const lastQ = useQuarterResults({ date: lastFull ?? undefined, limit: 1 });
   const tomorrow = addDays(today, 1), weekEnd = addDays(today, 7);
-  const ahead = useResultsCalendar(tomorrow, addDays(today, 60));
+  const ahead = useResultsCalendar(...aheadRange(today));
   const weekQ = useQuarterResults({ from: tomorrow, to: weekEnd, status: "upcoming", sort: "marketCap", dir: "desc", limit: 100 });
   const mineList = useMemo(() => [...mine], [mine]);
   const mineCal = useResultsCalendar(q?.from ?? "", q?.to ?? "", mineList, !!q && mineList.length > 0);
@@ -76,7 +76,7 @@ function useCalendarData(kpi: QResp | undefined) {
   const followed = watched.filter((s) => !held.includes(s)).length;
   const tiles: CalTileProps = { kpi, ahead: ahead.data?.days as CalDayOut[] | undefined, week: weekQ.data, lastDay: lastFull, lastResp: lastQ.data, today,
     mine: { held: held.length, followed, reported: mineReported, inQuarter: mineInQuarter, dueWeek: dueMine, signedIn: !!user } };
-  const dueWeek = (ahead.data?.days ?? []).filter((d) => d.due && d.date >= tomorrow && d.date <= weekEnd).reduce((a, d) => a + d.n, 0);
+  const dueWeek = dueThisWeek(ahead.data?.days ?? [], today).week;   // task #542 (M21): the same count as Market events & index
   return { tiles, watched, held, mine, today, picker, weekQ, dueMine, followed, dueWeek };
 }
 type CalData = ReturnType<typeof useCalendarData>;

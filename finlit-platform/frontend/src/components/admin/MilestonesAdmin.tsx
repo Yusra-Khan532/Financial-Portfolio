@@ -5,6 +5,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../../lib/api";
+import { ExtMark } from "../../lib/icons";
 
 type Fields = { year: number; event_date: string; category: string; title: string; summary: string; overview: string; background: string;
   developments: { date: string; text: string }[]; achievements: string[]; significance: string; images: { url: string; caption: string; credit: string }[];
@@ -99,7 +100,7 @@ export function MilestonesAdmin() {
         {list.isError && <div className="formerr" role="alert">{msg(list.error)}</div>}
         {d && <>
           <p><b>{d.name ?? d.symbol}</b> ({d.symbol}) · {d.items.filter((r) => r.published).length} published, {d.items.filter((r) => !r.published).length} draft{" "}
-            · <a href={`/stocks/${encodeURIComponent(d.symbol)}#history`} target="_blank" rel="noopener noreferrer">See it on the company page ↗</a></p>
+            · <a href={`/stocks/${encodeURIComponent(d.symbol)}#history`} target="_blank" rel="noopener noreferrer">See it on the company page<ExtMark /></a></p>
           {d.items.length === 0 ? <p className="muted">No milestones yet: the page tells readers so.</p> : (
             <div className="tw"><table className="qtt">
               <thead><tr><th>Order</th><th>Year</th><th>Category</th><th>Title</th><th>State</th><th /></tr></thead>

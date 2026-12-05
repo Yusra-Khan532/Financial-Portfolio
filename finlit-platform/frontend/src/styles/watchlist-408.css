@@ -435,3 +435,12 @@
 .wl-xg .d-files .wl-none2{margin-bottom:0}
 /* 06: the table's target box is 16px (also stops a phone zooming in on focus) */
 :root:root:root .wp .wl-t input.wp-tg{font-size:var(--fs-16)}
+/* Task #542 (item 71): Remove on the row, between the bell and Details: the bell's size, muted grey, red on hover and focus, 44px on a touch screen. */
+.wl-t td.wl-ac{width:120px}
+.wl-t .fp-wl-rm{display:inline-grid;place-items:center;width:32px;height:32px;margin-left:2px;padding:0;border:1px solid transparent;border-radius:var(--r-ctl);background:transparent;color:var(--sp-mute);cursor:pointer;vertical-align:middle;transition:color .15s,background-color .15s}
+.wl-t .fp-wl-rm svg{width:16px;height:16px}
+.wl-t .fp-wl-rm:hover,.wl-t .fp-wl-rm:focus-visible{color:var(--sp-bad);background:var(--sp-bad-bg)}
+.wl-t .fp-wl-rm:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+@media (pointer:coarse){.wl-t .fp-wl-rm{width:44px;height:44px}}
+/* the card layouts: the three buttons (bell, Remove, Details) keep to the card's last column and line up at its right */
+@container (max-width:1060px){.wp .wl-t tr.wl-r>td.wl-ac{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center}}

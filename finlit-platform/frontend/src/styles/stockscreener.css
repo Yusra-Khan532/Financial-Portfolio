@@ -5,7 +5,6 @@
 .ssw-eyebrow { margin: 0 0 6px; font: 700 var(--fs-12) var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .ssw-head h1 { margin: 0; font-size: var(--fs-page-title); line-height: var(--lh-32); }
 .ssw-lead { margin: 8px 0 16px; font-size: var(--fs-16, 16px); color: var(--text); max-width: 880px; line-height: 1.5; }
-.fst.fst-bare { margin: 0; width: max-content; max-width: 100%; }
 
 /* tier tags */
 .ssr-tier { display: inline-block; padding: 1px 6px; border-radius: var(--ui-r-mark); font: 700 var(--fs-12)/1.5 var(--sans); letter-spacing: .05em; border: 1px solid var(--border-strong); color: var(--muted); background: var(--s2); vertical-align: 1px; white-space: nowrap; }

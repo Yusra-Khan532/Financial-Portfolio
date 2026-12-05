@@ -234,6 +234,10 @@ async def test_an_isin_reads_as_its_company_in_every_address(db):
         for path in (f"/api/isin/{CUR}", f"/api/securities/{CUR.lower()}"):
             a = (await api.get(path)).json()
             assert (a["status"], a["symbol"], a["url"]) == ("matched", "ZZKNOW", "/stocks/ZZKNOW")
+        etf = (await api.get(f"/api/isin/{ETF}")).json()                                     # task #542 (item 14): an ETF opens its one page, not /funds/<code>
+        assert etf["etf"] == "ZZBEES" and etf["url"] == "/etfs/ZZBEES"
+        fund = (await api.get(f"/api/isin/{FUND}")).json()
+        assert fund["url"] == "/funds/9999901" and fund["etf"] is None
         bond = (await api.get(f"/api/securities/{BOND}")).json()
         assert bond["status"] == "not_share" and bond["symbol"] is None and bond["url"] is None and "NCD" in bond["note"]
         r = await api.get(f"/api/stocks/{BOND}")                                               # a company's bond is not its share: said, not guessed

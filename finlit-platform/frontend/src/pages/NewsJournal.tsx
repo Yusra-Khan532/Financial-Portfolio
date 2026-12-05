@@ -161,10 +161,7 @@ export function JournalStrip() {
   const q = useJournal("", 3);
   if (q.isLoading || q.isError) return null;    // the filings below are the page's main content: the strip never holds them up
   const items = q.data?.items || [];
-  if (!items.length) return (
-    <p className="card nj-strip-empty"><span className="nj-kicker">News Journal</span>
-      <span>World and market news written by the FinLit team, each post with its sources and dates. No posts yet.</span>
-      <Link to="/news/journal">Open the journal →</Link></p>);
+  if (!items.length) return null;    // task #542 (M5): nothing until the journal has a post (the journal's own page says why it is empty)
   return (
     <section className="card nj-strip" aria-labelledby="nj-strip-h">
       <div className="nj-strip-h"><h2 id="nj-strip-h">From the FinLit News Journal</h2><Link to="/news/journal">All journal posts →</Link></div>

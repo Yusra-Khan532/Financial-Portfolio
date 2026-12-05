@@ -11,6 +11,7 @@ import { journalDay, journalPath, REGIONS, type JournalSource } from "../../lib/
 import "../../styles/news-journal.css";   // the preview draws the body as the post page does (.nj-body)
 
 type Fields = { title: string; slug: string; summary: string; body: string; region: string; tags: string[]; sources: JournalSource[]; author: string; status: "draft" | "published" };
+import { ExtMark } from "../../lib/icons";
 type Row = { id: number; slug: string; title: string; region: string; status: "draft" | "published"; problems: string[]; fields: Fields; slugLocked: boolean;
   publishedAt: string | null; updatedAt: string | null; updatedBy: string | null };
 type List = { items: Row[]; regions: string[]; summaryWords: [number, number]; bodyWordsMin: number; titleChars: [number, number]; tagsMax: number };
@@ -91,7 +92,7 @@ export function NewsJournalAdmin() {
     <>
       <section className="card acct-c">
         <h2>News journal</h2>
-        <p className="muted">World and market news written by the FinLit team, shown on <a href="/news/journal" target="_blank" rel="noopener noreferrer">News Journal ↗</a> beside the live exchange filings
+        <p className="muted">World and market news written by the FinLit team, shown on <a href="/news/journal" target="_blank" rel="noopener noreferrer">News Journal<ExtMark /></a> beside the live exchange filings
           and at the top of News &amp; filings. Readers see only published posts; each names its writer and its sources.</p>
         {list.isError && <div className="formerr" role="alert">{msg(list.error)}</div>}
         {!d ? (!list.isError && <div className="skeleton" style={{ height: 60 }} />) : <>

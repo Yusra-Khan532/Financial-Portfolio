@@ -226,6 +226,12 @@ class Rendered:
     body: str
     robots: str
     title: str
+    location: Optional[str] = None   # task #542 (item 14): set on a 301; web.py answers with a redirect to it, the query string kept
+
+
+def moved(location: str) -> Rendered:
+    """Task #542 (item 14): this address moved for good to `location` (a 301; the query string is kept by web.py)."""
+    return Rendered(301, "", "", "noindex", "", location)
 
 
 def _head(base: str, path: str, title: str, desc: str, index: bool, ld: List[Dict[str, Any]], og_type: str = "website") -> str:
@@ -382,7 +388,10 @@ def _pct(v: Any) -> str:
 
 
 def render_fund(base: str, code: int, row: Dict[str, Any]) -> Rendered:
-    """One mutual fund plan: its name, AMC, category and the latest NAV and returns the stored data holds. Only an active scheme is offered to search engines."""
+    """One mutual fund plan: its name, AMC, category and the latest NAV and returns the stored data holds. Only an active scheme is offered to search engines.
+    Task #542 (item 14): an ETF has one page, /etfs/<symbol>; its AMFI scheme code (/funds/<code>) moves there for good."""
+    if row.get("etf"):
+        return moved(f"/etfs/{quote(str(row['etf']), safe='')}")
     name, amc, cat = row["name"], row["amc"], row["category"]
     plan = " ".join(x for x in (row.get("plan") if row.get("plan") != "Unspecified" else "", row.get("option_class") if row.get("option_class") != "Other" else "") if x)
     title = f"{name} NAV, Returns and Details | {BRAND}"

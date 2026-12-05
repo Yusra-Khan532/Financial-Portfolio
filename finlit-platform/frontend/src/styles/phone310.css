@@ -49,10 +49,6 @@
   main { padding-bottom: calc(var(--ui-bar-h) + 16px + env(safe-area-inset-bottom, 0px)); }
   footer.band { padding-bottom: calc(var(--ui-bar-h) + 24px + env(safe-area-inset-bottom, 0px)); }
 
-  /* Nothing else floats over the content: the company report's earnings-alert tab on the right edge stays off (its Show details button is in the
-     results section, which a phone opens on tap) */
-  :root .plf-edge { display: none; }
-
   /* A table scrolls inside its own box, never the page: Sector Rotation's counts table was 356px wide in a 332px box at 360px */
   :root div:has(> table.rp-counts) { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
 

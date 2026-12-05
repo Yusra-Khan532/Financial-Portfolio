@@ -300,7 +300,9 @@ describe("Advanced stock screener: every plan below Gold gets the upgrade page",
     it(`${plan}: explanation, a labelled static example, the benefits and an Unlock with Gold button; no request, no real value`, () => {
       st.plan = plan; open();
       nothing();
-      expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/FinLit Prism/);
+      // task #542 item 18: the screener family's header, as on the Gold view (it was a page header saying "Screen every company with FinLit Prism.")
+      expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Advanced stock screener");
+      expect(document.querySelector(".sp-head")!.textContent).toMatch(/Prism score/);
       expect(screen.getByText("Example")).toBeTruthy();
       expect(screen.getByText(/Sample companies and figures, only to show the layout/)).toBeTruthy();
       expect(screen.getByRole("table", { hidden: true, name: /Example of the advanced stock screener/ }).textContent).toMatch(/Example Company A/);
