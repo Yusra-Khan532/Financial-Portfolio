@@ -77,22 +77,23 @@ describe("Sector Pulse, Simple view (pack 05)", () => {
     at("/sectors?tab=time");
     expect(within(screen.getByRole("tablist", { name: "All 38 groups" })).getByRole("tab", { name: /Over time$/ }).getAttribute("aria-selected")).toBe("true");
   });
-  it("no Hide buttons in the new layout; the headline is a coloured chip; three things to know under Today, as one quiet list (task #448, 01 §4)", () => {
+  it("no Hide buttons in the new layout; the headline is a coloured chip; three things to know under Today, one line each (task #448, 01 §4; task #537, T9 and 4.3b)", () => {
     at();
     expect(screen.queryAllByRole("button", { name: /^Hide: / })).toHaveLength(0);
-    const chip = document.querySelector(".sp-lead .sx-hl")!;
-    expect(chip.className).toMatch(/sx-hl-(bad|watch|good)/);
     const today = document.getElementById("sx-today")!.closest("section")!;
+    const chip = today.querySelector(".spx-verdict .sx-hl")!;
+    expect(chip.className).toMatch(/sx-hl-(bad|watch|good)/);
     expect(today.querySelectorAll(".sp-card")).toHaveLength(0);
-    const rows = today.querySelectorAll(".sx-ql-r");
+    const rows = today.querySelectorAll(".spx-notes > li");
     expect(rows).toHaveLength(3);
     expect(today.textContent).toMatch(/\d+ still below trend/);
-    const first = rows[0].querySelector("button")!;
-    expect(first.getAttribute("aria-expanded")).toBe("false");
-    fireEvent.click(within(today).getByRole("button", { name: "Open all" }));
-    expect(first.getAttribute("aria-expanded")).toBe("true");
-    expect(within(today).getByRole("button", { name: "Close all" })).toBeTruthy();
-    expect(today.querySelectorAll(".sx-tile").length).toBeGreaterThanOrEqual(5);
+    // each note is one line; its explanation opens under a chevron
+    const first = rows[0].querySelector("details")!;
+    expect(first.open).toBe(false);
+    fireEvent.click(first.querySelector("summary")!);
+    expect(first.open).toBe(true);
+    // the pictures that replace the sentences: last week against this week, the index against the stocks, the last 8 weeks
+    for (const c of [".spx-wk", ".spx-br", ".spx-mm2"]) expect(today.querySelector(c)).toBeTruthy();
   });
   it("for Basic the standout stocks are locked in words, never an empty table", () => {
     st.board = { ...B, leader_flags: null, rows: B.rows.map((r) => ({ ...r, leader_flags: null })), locked: { leader_flags: "silver" } } as Board;
@@ -210,12 +211,11 @@ describe("task #192 round 4a-2 (SECTOR-PAGES.md 2 to 8), Sector Pulse", () => {
     expect(sold).toHaveLength(5);
     fireEvent.click(screen.getByRole("button", { name: "Show all 21 ▾" }));
     expect(document.querySelectorAll(".sp-grp-sold_off tbody tr")).toHaveLength(21);
-    // task #448 (01 §4): the card is a row of the quiet list; opened, a long list reads "and 12 more ▸"
+    // task #537 (4.3b): the note is one line, "and 12 more" after the first names; the other 12 are named under its chevron
     const today = document.getElementById("sx-today")!.closest("section")!;
-    fireEvent.click(within(today).getByRole("button", { name: /groups are bouncing back/ }));
-    const more = screen.getByRole("button", { name: "and 12 more ▸" });
-    fireEvent.click(more);
-    expect(more.getAttribute("aria-expanded")).toBe("true");
+    const note = [...today.querySelectorAll(".spx-notes > li")].find((li) => /groups are bouncing back/.test(li.textContent!))!;
+    expect(note.querySelector(".spx-nn")!.textContent).toMatch(/and 12 more$/);
+    expect(note.querySelector("details > p")!.textContent).toMatch(/The other 12: /);
   });
   it("task #333: Full table is one box (1 Every number · 2 Six months, week by week · 3 Standout stocks (N)), two callouts, Too small closed, no section strip", () => {
     at("/sectors?view=full");

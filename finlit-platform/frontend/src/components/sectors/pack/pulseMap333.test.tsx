@@ -74,15 +74,35 @@ describe("The map: playback (addition 4)", () => {
   });
 });
 
-describe("The hover card (second pass 1)", () => {
-  it("pointing at a square shows its name, the wallet mark (task #448: in your portfolio), its chips, stocks rising, below its high, rank and 6 months against the average", () => {
-    wrap(<TodayMinute b={B} h={H} mine={new Set([B.rows[0].slug])} />);
-    const sq = document.querySelector(`.sp-squares a[href^="/sectors/${B.rows[0].slug}"]`)!;
-    fireEvent.mouseEnter(sq);
+describe("Today's bars answer on hover (task #537, K9; the squares they replace had the hover card of second pass 1)", () => {
+  it("pointing at a part of This week names the state, its count and change on last week, its groups and the member's share; the other parts dim; leaving closes it", () => {
+    const r0 = B.rows[0];
+    wrap(<TodayMinute b={B} h={H} yours={new Map([[r0.slug, 28]])} />);
+    const now = document.querySelectorAll(".spx-wk-b")[1] as HTMLElement;   // Last week, then This week
+    const part = [...now.querySelectorAll<HTMLElement>("i")].find((i) => i.getAttribute("aria-label")!.length > 0)!;
+    fireEvent.mouseEnter(part);
     const card = screen.getByRole("tooltip");
-    expect(within(card).getByRole("img", { name: "In your portfolio" })).toBeTruthy();
-    for (const t of ["Stocks rising", "Below its 1-year high", "Rank", "6 months against the average", "Press to open its page."]) expect(card.textContent).toContain(t);
-    fireEvent.mouseLeave(document.querySelector(".sx-today")!);
+    expect(card.textContent).toMatch(/^This week · /);
+    expect(card.textContent).toMatch(/\d+ (groups?|industr(y|ies)) /);
+    expect(part.classList.contains("is-hl")).toBe(true);
+    expect(now.classList.contains("spx-hov")).toBe(true);
+    const own = [...now.querySelectorAll<HTMLElement>("i")].find((i) => { fireEvent.mouseEnter(i); return /Yours: /.test(screen.getByRole("tooltip").textContent!); });
+    expect(own).toBeTruthy();
+    expect(screen.getByRole("tooltip").textContent).toContain("28%");
+    fireEvent.mouseLeave(own!);
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    expect(now.classList.contains("spx-hov")).toBe(false);
+  });
+  it("each of the last 8 weeks answers on focus too, with its turning-up and not-rising groups", () => {
+    wrap(<TodayMinute b={B} h={H} />);
+    const weeks = document.querySelectorAll<HTMLElement>(".spx-mm2-w");
+    expect(weeks.length).toBe(Math.min(8, H.week_ends!.length));
+    expect(weeks[weeks.length - 1].classList.contains("is-now")).toBe(true);
+    fireEvent.focus(weeks[0]);
+    const card = screen.getByRole("tooltip");
+    expect(card.textContent).toMatch(/^Week to \d+ \w+Turning up: \d+.*Not rising: \d+/);
+    expect(weeks[0].getAttribute("tabindex")).toBe("0");
+    fireEvent.blur(weeks[0]);
     expect(screen.queryByRole("tooltip")).toBeNull();
   });
 });

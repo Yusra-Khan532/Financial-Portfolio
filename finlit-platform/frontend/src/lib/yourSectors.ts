@@ -99,13 +99,14 @@ export function forYou(groups: YourGroup[], held: HeldShare[], noun: "sector" | 
   };
   const now = byKey((g) => g.key), before = byKey((g) => g.was);
   const top = [...now.entries()].sort((a, b) => b[1] - a[1])[0];
-  let value: string | null = null, state: StateKey | null = null;
+  let value: string | null = null, state: StateKey | null = null, share: { p: number; w: number; phrase: string } | null = null;
   if (top && total > 0) {
     state = top[0];
     const p = Math.round((top[1] / total) * 100), w = Math.round(((before.get(top[0]) ?? 0) / total) * 100);
     value = `${p}% of ${whole ? "your portfolio" : "the value counted"} is in ${groupPhrase(top[0], ns)}, against ${w}% a week ago.`;
+    share = { p, w, phrase: groupPhrase(top[0], ns) };   // task #537 (T9): the same figures as the portfolio bar's caption
   }
-  return { head, value, state, changed, total };
+  return { head, value, state, changed, total, share };
 }
 
 /** The Your-sectors lead (02 §2): by value or by number of sectors. */
