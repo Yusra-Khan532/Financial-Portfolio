@@ -36,3 +36,5 @@ f00b5ae2bf16a44913da3100ea42a8c700bd81ae:finlit-platform/frontend/src/lib/__fixt
 # Reviewed false positive in commit 9dc6be62 (task #522, 5 Dec): the minified query-language ratio-name fixture; its "key" values are
 # ratio field names such as market_cap, not credentials.
 9dc6be62a2979a5512f34198ce413dd7daa09676:finlit-platform/frontend/src/lib/__fixtures__/ql-ratio-names-522.json:generic-api-key:1
+# The same fixture again in the squash-merge commit b3d4a6ac of PR #1240 (task #522, 5 Dec): a new commit id gives new fingerprints.
+b3d4a6acdeb64936575a1ccb392cc6d44844a800:finlit-platform/frontend/src/lib/__fixtures__/ql-ratio-names-522.json:generic-api-key:1
