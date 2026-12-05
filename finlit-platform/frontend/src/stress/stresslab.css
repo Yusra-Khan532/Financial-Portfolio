@@ -379,6 +379,9 @@ tr.lockrow td{color:var(--muted);background:var(--hfaf7f0)}
 .sb-c.on .sb-n{background:var(--mintink);color:var(--mint)}
 .sb-c:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .sb-all{min-height:36px;border-radius:var(--ui-r-mark);border:1px solid var(--line)}
+/* task #517: the seven steps share the whole bar, as the Reverse valuation page's section bar does (they stopped 174 px short of its right edge at
+   1440 px); where they do not fit (below 1100 px) they keep their own width and the row scrolls inside the bar */
+@media (min-width:1100px){.sb-l{flex:1 1 auto;padding-right:0}.sb-l>li{flex:1 0 auto;display:flex}.sb-c{flex:1 0 auto;justify-content:center}}
 /* headings never hide behind the sticky bar */
 .step,.wrap>section,.wrap [data-sub]{scroll-margin-top:var(--sl-navoff,140px)}
 /* the step headings: number, name and description on one line, in the page's sans type (section 19px / 600) */
