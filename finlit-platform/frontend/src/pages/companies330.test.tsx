@@ -126,3 +126,26 @@ describe("verdict chips, column sets and the table", () => {
     expect(st.upgrade).toHaveBeenCalled(); expect(last().verdict).toBeUndefined();
   });
 });
+
+describe("task #542 item 44: the table has its own widths, not the Compare table's", () => {
+  it("each column set names itself on the table; companies-table.css gives each a floor, a 250 px pinned Company column and a pinned group label", async () => {
+    const { readFileSync } = await import("node:fs");
+    const css = readFileSync(`${process.cwd()}/src/styles/companies-table.css`, "utf8"), cmp = readFileSync(`${process.cwd()}/src/styles/compare.css`, "utf8");
+    open();
+    const t = () => document.querySelector("table.cx-t")!;
+    expect(t().getAttribute("data-set")).toBe("key");
+    fireEvent.click(screen.getByRole("button", { name: "All columns" }));
+    expect(t().getAttribute("data-set")).toBe("all");
+    for (const [set, w] of [["key", 900], ["price", 1060], ["margins", 1180], ["all", 1920]] as const) expect(css).toContain(`.cx-t[data-set="${set}"] { min-width: ${w}px; }`);
+    expect(css).toMatch(/> tbody > tr\.cx-r > td:first-child \{ width: 250px; min-width: 250px; max-width: 250px; overflow: hidden;/);
+    expect(css).toContain(".cx-t[data-set] > tbody > tr.cx-day > td > span { position: sticky; left: 12px;");
+    expect(document.querySelector(".cx-day > td > span")!.textContent).toBe("Sat, 14 Nov2 companies");
+    // the Company column and the group label stay left (fp-l), under the base rule that centres every other header and cell (item 11)
+    expect(document.querySelector(".cx-day > td")!.className).toBe("fp-l");
+    expect(document.querySelector("tr.cx-r > td")!.className).toBe("fp-l");
+    expect([...t().querySelectorAll("thead th")].find((h) => /Company/.test(h.textContent ?? ""))!.className).toContain("fp-l");
+    // Compare's floor (which needs its --n) no longer reaches this table
+    expect(cmp).not.toMatch(/(^|[,}]\s*)\.cx-t[\s{.:,]/m);
+    expect(cmp).toContain(":where(.cx-scroll) .cx-t { border-collapse: separate;");
+  });
+});

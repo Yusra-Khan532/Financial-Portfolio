@@ -66,10 +66,15 @@ def _list_text(p: Preset, cached: dict | None) -> str | None:
 NEW_DAYS = 14      # task #243: a new screen's card carries the NEW tag ("new screen") for two weeks after its first run
 
 
-def _is_new(p: Preset, today: Optional[_date] = None) -> bool:
-    if not p.added:
+def _new_since(added: Optional[str], today: Optional[_date] = None) -> bool:
+    """Task #542 item 17: one rule for every NEW tag, the day added and the NEW_DAYS after it (the site's lib/nav newSince is the same)."""
+    if not added:
         return False
-    return 0 <= ((today or _date.today()) - _date.fromisoformat(p.added)).days <= NEW_DAYS
+    return 0 <= ((today or _date.today()) - _date.fromisoformat(added)).days <= NEW_DAYS
+
+
+def _is_new(p: Preset, today: Optional[_date] = None) -> bool:
+    return _new_since(p.added, today)
 
 
 def _about(p: Preset) -> Optional[dict]:
@@ -431,13 +436,15 @@ async def listing(request: Request):
                     card["rulesUpdated"] = True      # the card shows "rules updated", never "+N joined", on that day
                 else:
                     card["joined"] = j
-    return _json({"tab": tab, "asOf": as_of, "groups": [{"id": g, "name": n, "featured": g in FEATURED_GROUPS, "presets": by_group[g], **GROUP_EXTRA.get(g, {})}
+    return _json({"tab": tab, "asOf": as_of, "groups": [{"id": g, "name": n, "featured": g in FEATURED_GROUPS, "presets": by_group[g], **GROUP_EXTRA.get(g, {}),
+                                                         "isNew": _new_since(GROUP_ADDED.get(g))}
                                                         for g, n in GROUPS if by_group[g]]})
 
 
-# Task #243 (pack v4): the Sectors tab (Advanced only) is new, and has a one-line intro over its cards with an i.
+# Task #243 (pack v4): the Sectors tab (Advanced only) has a one-line intro over its cards with an i. Task #542 item 17: its NEW tag follows the one
+# rule (the day it was added and the NEW_DAYS after it), no longer for ever.
+GROUP_ADDED: Dict[str, str] = {"sectors": "2026-11-19"}
 GROUP_EXTRA: Dict[str, dict] = {"sectors": {
-    "isNew": True,
     "intro": "Screens that read each company's industry: where it stands on Sector Rotation and Sector Pulse, and how the company compares with its peers.",
     "about": {"shows": "Sector Rotation places each industry against the average industry: Ahead and gaining, Ahead but slowing, Behind but gaining or Behind and slowing. "
                        "Sector Pulse reads how many of an industry's stocks are rising: Below trend, Bouncing back, Bouncing back after a deep fall, Rising together, Losing steam or No clear signal. "

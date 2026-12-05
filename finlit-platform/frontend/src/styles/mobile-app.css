@@ -73,6 +73,7 @@
   .ma-sw.on::after { left: 19px; }
   .ma-gold, .ma-new { flex: none; font-style: normal; font: 700 var(--fs-12)/1 var(--font-sans); letter-spacing: .04em; text-transform: uppercase; padding: 3px 6px; border-radius: var(--ui-r-mark); }
   .ma-gold { background: var(--gold-soft); color: var(--gold); }
+  .ma-gold { display: inline-flex; align-items: center; gap: 3px; } .ma-gold .ico { width: 11px; height: 11px; }   /* task #542 item 16: locked only, with a lock */
   .ma-new { background: var(--gain-soft, var(--s2)); color: var(--gain); }
   .ma-find { display: flex; align-items: center; gap: 8px; height: var(--ui-ctl-h); margin-top: 14px; padding: 0 12px; border-radius: var(--r-ctl); background: var(--s1); border: 1px solid var(--ui-field-line); color: var(--faint); }
   .ma-find svg { width: 17px; height: 17px; flex: none; }
@@ -97,9 +98,10 @@
   :root:root .ma-help > :is(button, a):focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
   .ma-fine { margin: 18px 4px 0; color: var(--faint); font-size: var(--fs-12); line-height: 1.5; }
 
-  /* ---- the Tools button: bottom right, 16px above the tabs; hides while scrolling down; a list of labelled tools rises from it ---- */
-  .ma-fab { display: flex; align-items: center; gap: 7px; position: fixed; right: 16px; bottom: calc(var(--ui-bar-h) + 16px + env(safe-area-inset-bottom, 0px)); z-index: calc(var(--z-tray) + 2);
-    height: 52px; padding: 0 18px 0 15px; border: 0; border-radius: var(--ui-r-pill); background: var(--btn-bg); color: var(--btn-fg); font: var(--ui-fw-semibold) var(--fs-14)/1 var(--font-sans); cursor: pointer;
+  /* ---- the Tools button: bottom right, 16px above the tabs; hides while scrolling down; a list of labelled tools rises from it.
+     Task #542 (item 50, R7): a 48 px round icon (its name is its aria-label), so it covers as little of the page as it can, the tablet layout included ---- */
+  .ma-fab { display: flex; align-items: center; justify-content: center; position: fixed; right: 16px; bottom: calc(var(--ui-bar-h) + 16px + env(safe-area-inset-bottom, 0px)); z-index: calc(var(--z-tray) + 2);
+    width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--btn-bg); color: var(--btn-fg); font: var(--ui-fw-semibold) var(--fs-14)/1 var(--font-sans); cursor: pointer;
     box-shadow: var(--ui-pop-shadow); transition: transform .15s cubic-bezier(.3, 0, .8, .15), opacity .15s ease, background .15s ease; -webkit-tap-highlight-color: transparent; }
   .ma-fab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; transition: transform .25s cubic-bezier(.05, .7, .1, 1); }
   .ma-fab.hid { transform: translateY(90px); opacity: 0; pointer-events: none; }
@@ -108,7 +110,7 @@
   .ma-fab:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
   .ma-scrim { display: block; position: fixed; inset: 0; z-index: calc(var(--z-tray) + 1); background: var(--ov-backdrop); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
   .ma-scrim.show { opacity: 1; pointer-events: auto; }
-  .ma-fabp { display: flex; flex-direction: column; gap: 6px; position: fixed; right: 16px; bottom: calc(var(--ui-bar-h) + 16px + 52px + 10px + env(safe-area-inset-bottom, 0px)); z-index: calc(var(--z-tray) + 2);
+  .ma-fabp { display: flex; flex-direction: column; gap: 6px; position: fixed; right: 16px; bottom: calc(var(--ui-bar-h) + 16px + 48px + 10px + env(safe-area-inset-bottom, 0px)); z-index: calc(var(--z-tray) + 2);
     width: min(272px, calc(100vw - 32px)); max-height: calc(100dvh - 210px); overflow-y: auto; pointer-events: none; }
   .ma-fabp[hidden] { display: flex; visibility: hidden; }
   .ma-fabp.show { pointer-events: auto; visibility: visible; }

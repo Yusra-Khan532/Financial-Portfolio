@@ -47,6 +47,6 @@ export function ReadingFilter({ readings, value, onChange }: { readings: Record<
 
 /** Under each ratio on phones (the column itself is hidden below 820px by the CSS). */
 export const ReadingMobileRow = ({ reading, colSpan }: { reading?: Reading; colSpan: number }) =>
-  reading ? <tr className="rr-mobile-row"><td colSpan={colSpan}><ReadingCell reading={reading} /></td></tr> : null;
+  reading ? <tr className="rr-mobile-row"><td colSpan={colSpan} className="fp-l"><ReadingCell reading={reading} /></td></tr> : null;
 
 export { Fragment };

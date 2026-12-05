@@ -1,6 +1,7 @@
 /* Sector Pulse, the shorter page (task #333, developer file 30 "sector-pages.css", 23 Nov 2026), on the site's tokens. Every rule is sx- or sits under .sx-new, the
    class the new layout puts on the page, so a page without it (Sector Rotation until its own task) is unchanged. The pack's raw sizes are the nearest type-scale
    steps; its colours are the page's own (--sp-*) and the site's tokens. */
+/* Task #542 (item 3): the .sx-t and .sx-bar rules sit under :where(.sx), the sector pages' root (no added specificity), so they stay off Superinvestors, which reuses those class names. */
 
 /* ---- header: page tabs, smaller toggles, side padding ---- */
 .sx-new .sp-head.card { padding: 18px 22px 10px; }
@@ -32,26 +33,26 @@
 
 /* ---- a box with a switch: the bar (the Results and IPOs "views" bar), one pane open ---- */
 .sx-box { margin: 18px 0; }
-.sx-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 10px; padding: 10px 14px; border: 1px solid var(--sp-line); border-left: 5px solid var(--sp-ink);
+:where(.sx) .sx-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 10px; padding: 10px 14px; border: 1px solid var(--sp-line); border-left: 5px solid var(--sp-ink);
   border-radius: var(--r-card) var(--r-card) 0 0; background: var(--sp-panel); }
 .sx-bar-ic { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border: 1px solid var(--sp-line); border-radius: var(--r-ctl); background: var(--s2); font-size: var(--fs-16); }
 .sx-bar-k { margin-right: 6px; font: 700 var(--fs-14)/1.2 var(--sans); color: var(--sp-ink); white-space: nowrap; }
 .sx-bar-k small { display: block; font: 400 var(--fs-12)/1.3 var(--sans); color: var(--sp-mute); }
-.sx-bar button { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 0 14px 0 8px; border: 1.5px solid var(--sp-line); border-radius: var(--r-card); background: var(--bg);
+:where(.sx) .sx-bar button { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 0 14px 0 8px; border: 1.5px solid var(--sp-line); border-radius: var(--r-card); background: var(--bg);
   color: var(--sp-ink); font: 600 var(--fs-14)/1 var(--sans); white-space: nowrap; cursor: pointer; }
-.sx-bar button i { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px solid var(--sp-line); border-radius: 50%; background: var(--s2); font: 700 var(--fs-12)/1 var(--sans); font-style: normal; color: var(--sp-mute); }
-.sx-bar button .n { font: 700 var(--fs-12)/1 var(--sans); opacity: .75; }
-.sx-bar button:hover { border-color: var(--sp-ink); background: var(--s2); }
-.sx-bar button.on { border-color: var(--sp-ink); background: var(--sp-ink); color: var(--sp-panel); }
-.sx-bar button.on i { border-color: var(--sp-panel); background: var(--sp-panel); color: var(--sp-ink); }
-.sx-bar button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+:where(.sx) .sx-bar button i { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px solid var(--sp-line); border-radius: 50%; background: var(--s2); font: 700 var(--fs-12)/1 var(--sans); font-style: normal; color: var(--sp-mute); }
+:where(.sx) .sx-bar button .n { font: 700 var(--fs-12)/1 var(--sans); opacity: .75; }
+:where(.sx) .sx-bar button:hover { border-color: var(--sp-ink); background: var(--s2); }
+:where(.sx) .sx-bar button.on { border-color: var(--sp-ink); background: var(--sp-ink); color: var(--sp-panel); }
+:where(.sx) .sx-bar button.on i { border-color: var(--sp-panel); background: var(--sp-panel); color: var(--sp-ink); }
+:where(.sx) .sx-bar button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .sx-pane[hidden] { display: none !important; }
 .sx-pane > .sp-sec, .sx-pane > div > .sp-sec { margin: 0 !important; border-top: 0 !important; border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
 /* the Full table view has no section bar, so its box bar is the frozen one */
 .sx-full .sx-bar { position: sticky; top: 70px; z-index: 30; box-shadow: 0 6px 18px -14px color-mix(in srgb, var(--sp-ink) 35%, transparent); }
 @media (max-width: 760px) {
-  .sx-bar { padding: 10px; } .sx-full .sx-bar { position: static; }
-  .sx-bar button { flex: 1 1 46%; justify-content: flex-start; } .sx-bar-k { flex: 1 1 60%; }
+  :where(.sx) .sx-bar { padding: 10px; } .sx-full .sx-bar { position: static; }
+  :where(.sx) .sx-bar button { flex: 1 1 46%; justify-content: flex-start; } .sx-bar-k { flex: 1 1 60%; }
   .sx-nav { top: 0; margin-left: -12px; margin-right: -12px; border-radius: 0; }
 }
 
@@ -169,7 +170,7 @@
 .sx-empty p { max-width: 520px; margin: 8px auto; color: var(--sp-mute); }
 
 /* ---- new tables (Price against results, Inside a sector): one look: header shaded across, even rows shaded, one hover colour, own rows gold (third pass 2, final 3) ---- */
-.sx-t { width: 100%; }
+:where(.sx) .sx-t { width: 100%; }
 .sx-new .sx-t th { padding: 9px 10px; background: var(--s2) !important; font: 700 var(--fs-12)/1.3 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--sp-mute); text-align: left; white-space: nowrap; }
 .sx-new .sx-t td { padding: 9px 10px; font: 400 var(--fs-14)/1.4 var(--sans); vertical-align: top; background: transparent; border-right: 0; }
 .sx-new .sx-t td:first-child, .sx-new .sx-t th:first-child { position: static; border-right: 0; box-shadow: none; }
@@ -177,8 +178,8 @@
 .sx-new .sx-t tbody tr:hover > td { background: color-mix(in srgb, var(--gold) 10%, var(--s1)); }
 .sx-new .sx-t tbody tr.sx-mine > td { background: color-mix(in srgb, var(--gold) 9%, transparent); }
 .sx-new .sx-t tbody tr.sx-mine > td:first-child { box-shadow: inset 4px 0 0 var(--gold); }
-.sx-t th.num, .sx-t td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.sx-new .sp-yours:is(em), .sx-t em.sp-yours { display: inline-block; margin-left: 6px; padding: 3px 6px; border-radius: var(--r-ctl); background: color-mix(in srgb, var(--gold) 22%, transparent);
+:where(.sx) .sx-t th.num, :where(.sx) .sx-t td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sx-new .sp-yours:is(em), :where(.sx) .sx-t em.sp-yours { display: inline-block; margin-left: 6px; padding: 3px 6px; border-radius: var(--r-ctl); background: color-mix(in srgb, var(--gold) 22%, transparent);
   color: var(--sp-ink); font: 700 var(--fs-12)/1 var(--sans); font-style: normal; letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; white-space: nowrap; }
 .sx-sm { display: block; margin-top: 3px; font: 400 var(--fs-12)/1.4 var(--sans); color: var(--sp-mute); }
 .sx-inds { margin: 0; padding: 0; list-style: none; font: 400 var(--fs-13)/1.5 var(--sans); }

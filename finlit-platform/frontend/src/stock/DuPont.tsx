@@ -68,17 +68,17 @@ export function DuPont({ symbol, lender, head }: { symbol: string; lender: boole
           <details className="dp-fold dp-years xdd"><summary><b>The figures by year</b><small>{years.length} years of each factor and the calculated ROE</small><DropChev /></summary>
           <HScroll className="dp-scroll" label="DuPont analysis">
             <table className="dp-t dp-main-t"><caption className="sr-only">DuPont components by year; the latest year is highlighted</caption>
-              <thead><tr><th scope="col">Component</th>{years.map((y, i) => <th scope="col" key={y.period} className={i === years.length - 1 ? "cur" : ""}>{fy(y.period)}</th>)}</tr></thead>
+              <thead><tr><th scope="col" className="fp-l">Component</th>{years.map((y, i) => <th scope="col" key={y.period} className={i === years.length - 1 ? "cur" : ""}>{fy(y.period)}</th>)}</tr></thead>
               <tbody>
-                <tr><th scope="row">Net profit margin<small>{lender ? "Net profit / Total income" : "Net profit / Revenue"}</small></th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.netMargin == null ? <Dash why={WHY.m} /> : nf(y.netMargin, 2) + "%"}{y.flag && <sup className="dp-flag" title={y.flag}>⚑</sup>}</td>)}</tr>
-                {hasUnderlying && <tr className="sub"><th scope="row">… without discontinued operations</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.underlyingMargin == null ? MINUS : nf(y.underlyingMargin, 2) + "%"}</td>)}</tr>}
+                <tr><th scope="row" className="fp-l">Net profit margin<small>{lender ? "Net profit / Total income" : "Net profit / Revenue"}</small></th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.netMargin == null ? <Dash why={WHY.m} /> : nf(y.netMargin, 2) + "%"}{y.flag && <sup className="dp-flag" title={y.flag}>⚑</sup>}</td>)}</tr>
+                {hasUnderlying && <tr className="sub"><th scope="row" className="fp-l">… without discontinued operations</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.underlyingMargin == null ? MINUS : nf(y.underlyingMargin, 2) + "%"}</td>)}</tr>}
                 {five && canFive && <>
-                  <tr className="sub"><th scope="row">… tax burden (profit after tax / before tax)</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.taxBurden == null ? MINUS : nf(y.taxBurden, 2)}</td>)}</tr>
-                  <tr className="sub"><th scope="row">… interest burden (pre-tax profit / EBIT)</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.interestBurden == null ? MINUS : nf(y.interestBurden, 2)}</td>)}</tr>
-                  <tr className="sub"><th scope="row">… EBIT margin</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.ebitMargin == null ? MINUS : nf(y.ebitMargin, 2) + "%"}</td>)}</tr></>}
-                <tr><th scope="row">Asset turnover<small>{lender ? "Total income / Total assets" : "Revenue / Total assets"}</small></th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.turnover == null ? <Dash why={WHY.t} /> : nf(y.turnover, 2) + "×"}</td>)}</tr>
-                <tr><th scope="row">Equity multiplier<small>Total assets / Total equity</small></th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.multiplier == null ? <Dash why={WHY.e} /> : nf(y.multiplier, 2) + "×"}</td>)}</tr>
-                <tr className="tot"><th scope="row">Calculated ROE</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.roe == null ? <Dash why={WHY.roe} /> : nf(y.roe, 2) + "%"}</td>)}</tr>
+                  <tr className="sub"><th scope="row" className="fp-l">… tax burden (profit after tax / before tax)</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.taxBurden == null ? MINUS : nf(y.taxBurden, 2)}</td>)}</tr>
+                  <tr className="sub"><th scope="row" className="fp-l">… interest burden (pre-tax profit / EBIT)</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.interestBurden == null ? MINUS : nf(y.interestBurden, 2)}</td>)}</tr>
+                  <tr className="sub"><th scope="row" className="fp-l">… EBIT margin</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.ebitMargin == null ? MINUS : nf(y.ebitMargin, 2) + "%"}</td>)}</tr></>}
+                <tr><th scope="row" className="fp-l">Asset turnover<small>{lender ? "Total income / Total assets" : "Revenue / Total assets"}</small></th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.turnover == null ? <Dash why={WHY.t} /> : nf(y.turnover, 2) + "×"}</td>)}</tr>
+                <tr><th scope="row" className="fp-l">Equity multiplier<small>Total assets / Total equity</small></th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.multiplier == null ? <Dash why={WHY.e} /> : nf(y.multiplier, 2) + "×"}</td>)}</tr>
+                <tr className="tot"><th scope="row" className="fp-l">Calculated ROE</th>{years.map((y, i) => <td key={y.period} className={cur(i)}>{y.roe == null ? <Dash why={WHY.roe} /> : nf(y.roe, 2) + "%"}</td>)}</tr>
               </tbody></table>
           </HScroll>
           {canFive && <button type="button" className="alx-link dp-more" aria-pressed={five} onClick={() => setFive(!five)}>{five ? "Show the simple three-factor view" : "Split net margin further (tax, interest, operating)"}</button>}

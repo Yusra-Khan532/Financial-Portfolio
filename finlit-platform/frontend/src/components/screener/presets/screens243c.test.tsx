@@ -44,14 +44,13 @@ describe("a new screen", () => {
     expect([...container.querySelectorAll("b")].map((b) => b.textContent)).toEqual(["What it shows", "How to use it"]);
     expect(screen.getAllByRole("listitem").map((l) => l.textContent)).toEqual(about.use);
   });
-  it("its card carries a green NEW tag and 'new screen'", () => {
+  it("its card shows no NEW tag (task #542, item 9: the card is its name and →; the Sectors tab keeps its New)", () => {
     const p = { id: "promoter-buying", name: "Promoter buying, sound rating", group: "ownership", cardText: "x", count: 10, asOf: "2026-11-19", status: "live", blockedReason: null, chips: [], howItWorks: [], locked: false, isNew: true, about } as Preset;
     const g = { id: "ownership", name: "Ownership", presets: [p] } as PresetGroup;
     render(<Card p={p} group={g} on={false} planName="Gold" onPick={() => {}} />);
     const btn = screen.getByRole("button");
-    expect(btn.querySelector(".rms-new")!.textContent).toBe("NEW");
-    expect(btn.querySelector(".rms-m")!.textContent).toBe("10 companiesNEW");      // task #325: the NEW tag says it; task #504 (S5): at the end of the count line
-    expect(btn.querySelector(".rms-m > .rms-new:last-child")).toBeTruthy();
+    expect(btn.querySelector(".rms-new, .rms-m")).toBeNull();
+    expect(btn.textContent).toBe("Promoter buying, sound rating→");
   });
   it("its only saved list shows the first-list pill, and Left the list says none yet", () => {
     const s = [{ date: "2026-11-19", count: 10, joined: null, left: null, prev: null, rulesUpdated: false, status: "first" as const, saved: true }];

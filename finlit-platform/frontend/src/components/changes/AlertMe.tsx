@@ -9,6 +9,7 @@ import { useAuth } from "../../lib/auth";
 import { Icon } from "../../lib/icons";
 import { useUI } from "../../lib/ui";
 import { KIND } from "../../lib/whatChanged";
+import { newSince } from "../../lib/nav";
 
 type Err = { body?: { detail?: string | { detail?: string; status?: string; plan?: string }; status?: string; plan?: string } };
 function errText(x: unknown): { detail: string; plan?: string } {
@@ -99,7 +100,7 @@ export function ListFilesCard({ listRef, title = "Tell me when a company on this
   const flip = (k: string) => setKinds((x) => (x.includes(k) ? x.filter((y) => y !== k) : [...x, k]));
   return (
     <section className="wp-sec wc-files" aria-labelledby="wc-files-h">
-      <h2 id="wc-files-h">{title} <span className="wc-new">New</span></h2>
+      <h2 id="wc-files-h">{title}{newSince("2026-11-20") && <> <span className="wc-new">New</span></>}</h2>
       <p className="wp-sub">An order win, new capacity or any of Discover's eight kinds, from the exchange filings of each weekday.</p>
       <div className="wp-alert" role="group" aria-label="Which filings">
         {FILING_KINDS.map((k) => <button key={k.k} type="button" className="wp-pill" aria-pressed={kinds.includes(k.k)} onClick={() => flip(k.k)}>{k.chip}</button>)}

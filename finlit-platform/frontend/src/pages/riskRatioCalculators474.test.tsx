@@ -167,7 +167,7 @@ describe("task #474: where the two calculators are listed", () => {
     expect(calc.title).toBe("Valuation & SIP calculators");
     const items = calc.items.filter((i) => i.to === SHARPE || i.to === SORTINO);
     expect(items.map((i) => i.label)).toEqual(["Sharpe ratio calculator", "Sortino ratio calculator"]);
-    expect(items.every((i) => !i.gold && i.newUntil === "2026-12-28")).toBe(true);
+    expect(items.every((i) => !i.gold && i.added === "2026-11-29")).toBe(true);   // task #542 item 17: New for 14 days from the day added
   });
   it("on /tools (built from the same groups), in the footer's Research column, and under the All tools chip", () => {
     const tools = TOOL_GROUPS.find((g) => g.title === "Valuation & SIP calculators")!.items.map((i) => i.to);

@@ -223,7 +223,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offs
 
 /* ---- tables: thin rules, no zebra, right-aligned figures ---- */
 table { border-collapse: collapse; }
-th { background: transparent; border-bottom: 1px solid var(--text); border-radius: 0 !important; color: var(--muted); font-size: var(--fs-12); letter-spacing: .08em; padding: 8px 12px; }
+th { background: transparent; border-bottom: 1px solid var(--text); border-radius: 0 !important; color: var(--muted); font-size: var(--fs-12); letter-spacing: .01em; padding: 8px 12px; }   /* task #542 item 11: sentence-case tracking (was .08em) */
 td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
 td:first-child, th:first-child { background: var(--bg); }
 .card td:first-child, .card th:first-child { background: var(--s1); }

@@ -233,10 +233,10 @@ function Portfolio({ p, brief }: { p?: SiPortfolio; brief?: SiSummary }) {
         <p className="si-lead">Each company the investor is named in, largest value first. Weight is the stake's share of the value of all the stakes shown.</p>
         <div className="si-scroll" tabIndex={0} role="region" aria-label="Holdings table, scrolls sideways">
           <table className="si-t">
-            <thead><tr><th scope="col">Company</th><th scope="col">Industry</th><th scope="col" className="n">Stake</th><th scope="col" className="n">A year ago</th><th scope="col" className="n">Change</th><th scope="col" className="n">Value today</th><th scope="col" className="n">Weight</th></tr></thead>
+            <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">Industry</th><th scope="col" className="n">Stake</th><th scope="col" className="n">A year ago</th><th scope="col" className="n">Change</th><th scope="col" className="n" aria-sort="descending">Value today</th><th scope="col" className="n">Weight</th></tr></thead>
             <tbody>{(p?.holdings ?? brief?.top.map((t) => ({ symbol: t.symbol, name: t.name, weightPct: t.weightPct } as SiHolding)) ?? []).map((h) => (
               <tr key={h.symbol}>
-                <th scope="row"><Link to={`/stocks/${h.symbol}`}>{shortName(h.name)}</Link><small>{h.symbol}{h.asOf ? ` · filing ${h.asOf}` : ""}</small></th>
+                <th scope="row" className="fp-l"><Link to={`/stocks/${h.symbol}`}>{shortName(h.name)}</Link><small>{h.symbol}{h.asOf ? ` · filing ${h.asOf}` : ""}</small></th>
                 <td title={h.sectorWhy ?? undefined}>{h.industry ?? (p ? <span className="si-why">Not classified</span> : "—")}</td>
                 <td className="n">{pct(h.stakeNow)}</td>
                 <td className="n">{h.stakeYearAgo == null && p ? <span className="si-why" title="The filing a year ago did not name this investor">not named</span> : pct(h.stakeYearAgo)}</td>

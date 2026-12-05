@@ -68,7 +68,7 @@ export function ChartHelp({ id, entry: given, label }: { id: string; entry?: Cha
         onFocus={hold}
         onBlur={() => { if (!pinned) release(); }}
         onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (open && pinned) close(); else { setOpen(true); setPinned(true); } }}
-      >?</button>
+      >i</button>{/* task #542 item 28: the same i as every other info button (it was a "?") */}
       {createPortal(
         <div
           ref={pop}

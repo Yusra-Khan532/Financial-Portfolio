@@ -16,6 +16,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { Tip } from "../../components/sectors/pack/Common";
 import { dayLabel } from "../../lib/holdingsColumns";
+import { Icon } from "../../lib/icons";
 import type { Money } from "../../lib/ledger";
 import { prefs, usePrefs } from "../../lib/prefs";
 import { inr, pct } from "../money";
@@ -66,12 +67,12 @@ export function priceStamp(iso: string | null | undefined): string | null {
 // ------------------------------------------------------------------------------------------------ title row
 /** `asOf`: the date of the prices the page shows, and only those (task #388 reopened, developer file 38 E3): while they load `loading` says so and no
  *  date is printed, so an older date (the index's last close) never stands in for them. */
-export function EqTitle({ plan, asOf, loading = false, add, clear, more }: { plan: string; asOf: string | null | undefined; loading?: boolean; add: ReactNode; clear: ReactNode; /** task #385: Add several and Import, in ⋯ */ more?: ReactNode }) {
+export function EqTitle({ plan, asOf, loading = false, add, clear, more }: { /** task #542 item 16: the page's plan, given only when it is locked for this reader */ plan: string | null; asOf: string | null | undefined; loading?: boolean; add: ReactNode; clear: ReactNode; /** task #385: Add several and Import, in ⋯ */ more?: ReactNode }) {
   const m = useMenu(), stamp = loading ? "Loading prices…" : priceStamp(asOf);
   return (<>
     <div className="eqx-t1">
       <div className="eqx-ht">
-        <h1 className="ui-title">Equity portfolio</h1><span className="eqx-plan">{plan}</span>
+        <h1 className="ui-title">Equity portfolio</h1>{plan && <span className="eqx-plan"><Icon name="lock" />{plan}</span>}
         <Tip text="How strong your shares are, how well spread they are, and how risky the whole list is. Start with names; add quantities when you want the figures to follow your money." how="Nothing is sent to a broker. Information only, not investment advice." label="About the Equity portfolio" />
         {stamp && <span className="eqx-asof" aria-live="polite">{stamp}</span>}
       </div>

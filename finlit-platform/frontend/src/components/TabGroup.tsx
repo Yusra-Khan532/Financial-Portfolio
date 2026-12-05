@@ -105,14 +105,15 @@ export function TabGroup({ views, label, hint = "Tap a tab to switch", numbered 
     if (r && r.top < 130) scrollBy({ top: r.top - 140, behavior: typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
   const list = (
-        <div className={"ct-list" + (views.some((v) => v.crown) ? " crowned" : "") + (spx ? " sx-bar spx-views spx-views-side" : "")} role="tablist" aria-label={label}>
+        <div className={"ct-list" + (spx ? " sx-bar spx-views spx-views-side" : "")} role="tablist" aria-label={label}>
           {views.map((v, j) => (
             <button key={v.key} type="button" role="tab" id={`${uid}-t-${v.key}`} aria-selected={cur === v.key} className={(seen.has(v.key) ? "" : "unseen") + (v.key === nextUnseen ? " up-next" : "") || undefined} aria-controls={hasPanels ? `${uid}-p-${v.key}` : undefined}
               tabIndex={cur === v.key ? 0 : -1} onClick={() => pick(v.key)}
               onKeyDown={(e) => { const m = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (m) { e.preventDefault(); const k = views[(j + m + n) % n].key; pick(k); document.getElementById(`${uid}-t-${k}`)?.focus(); } }}>
               {numbered && <span className="ct-n" aria-hidden="true">{j + 1}</span>}{v.label}
               {v.chip != null && <em className="ct-sc">{v.chip}</em>}{v.note != null && v.note !== "" && <small className="ct-cnt">{v.note}</small>}
-              {v.crown && <span className="ct-tcrown" title={v.crown}><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 18h18l-1.6-9-4.4 3.6L12 6l-3 6.6L4.6 9z" /></svg><span className="sr-only">, {v.crown}</span></span>}
+              {/* task #542 item 47: a small gold dot marks the key view's tab (no crown) */}
+              {v.crown && <span className="ct-tcrown" title={v.crown}><span className="sr-only">, {v.crown}</span></span>}
             </button>
           ))}
         </div>
@@ -120,7 +121,8 @@ export function TabGroup({ views, label, hint = "Tap a tab to switch", numbered 
   const barEl = (
       <div ref={bar} className={"ctabs" + (className ? " " + className : "") + (used ? " used" : "") + (nudge && !used ? " nudge" : "") + (variant ? " ct-" + variant : "") + (tools ? " has-tools" : "") + (sticky ? " ct-sticky" : "") + (stuck ? " stuck" : "")}>
         <div className="ctabs-h">
-          {variant === "key" && <span className="ct-crown" title="The key view of this section"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 18h18l-1.6-9-4.4 3.6L12 6l-3 6.6L4.6 9z" /></svg>KEY VIEW</span>}
+          {/* task #542 item 47: a sentence-case text tag with a gold outline, no crown; it tells the reader which view to open first */}
+          {variant === "key" && <span className="ct-crown" title="The key view of this section">Key view</span>}
           <span className="ctabs-ic" aria-hidden="true">⇆</span>{title != null ? <b className="ct-title">{title}<small>{n} {noun} · {hint}</small></b> : <><b>{n} {noun}</b>{!more && <span className="ctabs-hint">{hint}</span>}</>}
           {more}
         </div>

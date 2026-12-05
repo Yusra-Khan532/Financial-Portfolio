@@ -13,6 +13,7 @@ import { useIndices } from "../../lib/indices";
 import { useGold } from "../../lib/premium";
 import { CoLogo } from "../CoLogo";
 import { coTitle, shortLabel } from "../../lib/companyLabel";
+import { newSince } from "../../lib/nav";
 import {
   GROUPS, MOVE_COLOURS, PINNED, PREF_KEY, breadth, byId, mapItems, mapLabel, moveColour, priceDay, readPrefs, resolve, sortCells,
   type Cell, type HPrefs, type HSort, type HView, type MapItem,
@@ -166,7 +167,7 @@ export function IndexHeatmap({ rows, loading, asOf }: { rows: Row[]; loading: bo
   // task #316: Index, View and Sort dropdowns; the ten pinned indices first, then the rest of the pack's indices, then the markets page with every index
   const pinned = new Set(PINNED);
   const idxOptions: DdOption<string>[] = [
-    ...PINNED.map((id) => { const x = byId(id); return { v: id, label: x.label, small: x.isNew ? <em className="hmx-new">New</em> : count(x.code) }; }),
+    ...PINNED.map((id) => { const x = byId(id); return { v: id, label: x.label, small: newSince(x.added) ? <em className="hmx-new">New</em> : count(x.code) }; }),
     ...GROUPS.flatMap((g) => g.items.filter((x) => !pinned.has(x.id)).map((x) => ({ v: x.id, label: x.label, small: count(x.code) ?? "list loading" }))),
     ...(gold ? [{ v: "__all", label: `All ${nIdx ?? ""} indices…`.replace("  ", " "), href: "/premium/markets#indices" }] : []),
   ];

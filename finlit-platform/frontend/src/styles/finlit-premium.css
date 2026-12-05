@@ -1,0 +1,185 @@
+/* =====================================================================
+   FinLit premium layer (task #542, from the team's pass 5.4.2 of 5 Dec 2026)
+   One shared layer for the pages with the side menu, the reading pages and
+   the marketing pages. main.tsx imports it after every other global sheet.
+   A page's own sheet, in its lazy chunk, still loads after it, which is why
+   the rules that must beat page sheets keep !important.
+
+   What is no longer here, because it is fixed where it starts (task #542):
+   - tables: centred, sentence-case headers in the base th/td rules (finlit.css,
+     luxe.css, premium.css); `fp-l` on every name and long-text column in the
+     table components; the sorted column's header and figures (aria-sort, set
+     by the components; Superinvestors' ranked columns now carry it)
+   - the advanced screener's .sx-t / .sx-bar / .sx-cap rules scoped to their own
+     pages (scorescreen.css, presets.css, sectors.css, sector-pages.css,
+     superinvestors.css), so the Superinvestors patch is gone
+   - ready-made cards (no TOP 10, crown or "N pass"; the name 15 px / 700 on a
+     52 px card; the featured gold ring; 44 px on phones): ScreensStrip.tsx,
+     rms45.css
+   - "Key view" as a text tag and its tab's gold dot: TabGroup.tsx, tabgroup.css
+   - plan tags only where something is locked, with a lock (usePlanLocked in
+     components/Gate.tsx); NEW for 14 days from the day added (lib/nav newSince);
+     no NEW on glossary rows; no TOP 5 on fund pages
+   - one info button: 18 px, 6 px from its word, "i" on charts too
+   - the floating Tools button (MobileApp.tsx, mobile-app.css), "Coming soon" on
+     the home plan table (golive.css), the sector steps' fade (Steps.tsx), the
+     Results Companies table (CompaniesGrid.tsx, companies-table.css), the
+     company page's off-scale sizes (task532b.css, report47.css), the Key
+     takeaways line (company-report-layout.css), Correlation charts' tabs
+     (advcharts.css), the FII and DII month grid in light (flows.css)
+   - the light-mode colour pairs (R6): the screener's rating words (advfx.css),
+     the light --band-hi-ink in every sheet that sets it (score pills), the
+     holdings group band's gold (holdings-kit.css --xg1) and the DCF summary
+     strip (dcf-redesign.css); the India economy tabs, the inflation gauge's
+     label and the home New pill measure 4.5 : 1 or more as they are
+   - the JS parts (fp-l, fp-sort, fp-stick, fp-gl, sorting, the watchlist's
+     Remove) are not shipped: the components carry what they did
+   The sector pages (.wrap.sx) keep their own layer (sectors-premium.css with
+   sectors-premium-4.4.2.css).
+   ===================================================================== */
+
+:root {
+  --fp-pad-section: 24px;   /* a section card */
+  --fp-pad-card: 16px;      /* a card inside a section */
+  --fp-pad-tile: 12px;      /* a compact tile */
+  --fp-h-sm: 32px;          /* chips, table actions */
+  --fp-h-md: 40px;          /* default button */
+  --fp-h-lg: 48px;          /* main action */
+}
+
+/* ---------------------------------------------------------------------
+   1. Tables. The base th/td rules now centre and set headers in sentence
+      case. Page sheets still set th.num, td.r, `thead th { text-transform:
+      uppercase }` and the like with class weight, so the rules below keep
+      !important; a name or long-text column says `fp-l` in its component.
+   --------------------------------------------------------------------- */
+:where(.shell, .lp, body) :is(th, td) { text-align: center !important; }
+
+/* header contents built as flex (sort buttons, label + info) sit centred too */
+:where(.shell) thead th :is(button, a, span, div):not(.sr):not(.info):not(.sp-i) { justify-content: center !important; }
+:where(.shell) thead th > :is(span, div, button):not(.sr):not(.info):not(.sp-i) { text-align: center !important; }
+
+/* name and long-text columns: left (fp-l in the table components) */
+:where(.shell) :is(th, td).fp-l,
+:where(.shell) :is(th, td).fp-l > :is(span, div, button, a) { text-align: left !important; justify-content: flex-start !important; }
+/* tables whose components do not mark the name column yet (deals, IPO lists,
+   holdings): a cell that is a link to a company, fund, ETF or investor */
+:where(.shell) td:has(> a[href^="/stocks/"], > a[href^="/funds/"], > a[href^="/etfs/"], > a[href^="/superinvestors/"], > a.co, > .co, > img) { text-align: left !important; }
+
+/* group header labels: centred */
+:where(.shell) thead tr:not(:last-child) th { text-align: center !important; }
+:where(.shell) thead tr:not(:last-child) th :is(.gh-lab, span, small) { text-align: center !important; }
+/* a name column's own header (and its group header) stays left */
+:where(.shell) thead tr th.fp-l { text-align: left !important; }
+/* sentence case all through the header, group rows and row headers included
+   (page sheets set capitals on their own headers) */
+:where(.shell) thead :is(th, th *) { text-transform: none !important; }
+:where(.shell) thead tr:not(:last-child) th { letter-spacing: 0.02em !important; }
+:where(.shell) tbody th { text-transform: none !important; letter-spacing: normal !important; }
+/* a cell's own wrapper (a div or span set to left by its page) follows the cell */
+:where(.shell) tbody td:not(.fp-l) > :is(div, span, time, b, small, a, p) { text-align: inherit !important; }
+:where(.shell) tbody td:not(.fp-l) > div:only-child { justify-content: center !important; }
+/* rank numbers in the advanced screener */
+:where(.shell) td .sxp-n { justify-content: center !important; text-align: center !important; margin-inline: auto; }
+
+/* ---------------------------------------------------------------------
+   8 (R8). The column a list is ranked by: its header in gold, its figures at
+   600. Driven by the header's aria-sort, which every sortable table sets
+   (and Superinvestors' ranked lists now set although they cannot re-sort);
+   page sheets colour their sorted headers, so the colour keeps !important.
+   A header row with every column in it (no rowspan above, no colspan in it)
+   maps each header to its column; a table with merged headers marks the
+   cells itself (CompaniesGrid.tsx).
+   --------------------------------------------------------------------- */
+:where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]),
+:where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]) :is(button, span:not(.sr):not(.sr-only)) { color: var(--gold) !important; }
+:where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]) { font-weight: 700; }
+:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(1):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(1),
+:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(2):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(2),
+:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(3):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(3),
+:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(4):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(4),
+:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(5):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(5),
+:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(6):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(6),
+:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(7):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(7),
+:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(8):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(8),
+:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(9):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(9),
+:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(10):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(10),
+:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(11):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(11),
+:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(12):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(12),
+:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(13):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(13),
+:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(14):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(14),
+:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(15):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(15),
+:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(16):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(16),
+:where(.shell) td.fp-sort { font-weight: 600 !important; color: var(--text); }
+:where(.shell) td.fp-sort > :is(span, b, a, div, small):not(.sr):not(.sr-only):not(.ssp):not(.sx-cap) { font-weight: 600 !important; }
+
+/* ---------------------------------------------------------------------
+   2 (R2). Type scale: 12 · 13 · 14 · 16 · 20 · 24 · 32 on app pages,
+   40 on reading pages, 64 on marketing pages. Nothing under 12 px.
+   --------------------------------------------------------------------- */
+.is-side .shell-main h1.ui-title:not(.ui-title--read):not(.ui-title--marketing) {
+  font-size: 32px; line-height: 1.15; font-weight: 500; letter-spacing: -0.005em;
+}
+/* section titles: Source Serif 24/500 */
+.is-side .shell-main :is(.qb-sec-h h2, h2.qrl-bar, h2.rrc-h, h2.ctl-h, .mf h2.ui-title-2) {
+  font-family: var(--serif, "Source Serif 4 Variable", "Source Serif 4", Georgia, serif);
+  font-size: var(--ui-fs-h2); font-weight: 500; line-height: 1.2; letter-spacing: 0;
+}
+/* panel titles (a side panel or a card group): Source Serif 20/500 */
+.is-side .shell-main :is(.mkt-sh h2, h2.rrc-guide-title, h2.rrc-h2, h2.sip-about-t, h2.mk-pt, .ssw-rh h2, .rms-hd h2, h2.sp-ft.pgb-h, h2.fo-h2) {
+  font-family: var(--serif, "Source Serif 4 Variable", "Source Serif 4", Georgia, serif);
+  font-size: var(--ui-fs-h2-compact); font-weight: 500; line-height: 1.25; letter-spacing: 0;
+}
+.is-side .shell-main h2.etf-h2 { font-weight: 500; }
+/* All tools: the group labels were 12 px serif capitals used as headings */
+.is-side .shell-main .atl-g > h2 {
+  font-family: var(--serif, "Source Serif 4 Variable", "Source Serif 4", Georgia, serif);
+  font-size: var(--ui-fs-h2-compact); font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--text);
+}
+/* lettered sub-heads on the ratio calculators */
+.is-side .shell-main h3.rrc-guide-h3 { font-size: var(--ui-fs-h3); }
+/* small text floor: 12 px */
+.is-side .shell-main :is(.sxl-tag, .pzs-st, .fsim-rel, .pcx-pk b, small.pzs-st) { font-size: 12px !important; }
+.is-side .shell-main :is(h1, h2, h3, h4) { text-wrap: balance; }
+
+/* ---------------------------------------------------------------------
+   3 (R3). Crowns: none except the "FinLit's own model" mark next to FinLit
+   Prism and the Mutual Fund Score (.lp-crown, .px-crown; item 56). The
+   crowns still drawn on Gold links (.ph-crown), the tools list (.xt-crown)
+   and the equity score cards (.eqc-crown) are hidden here.
+   The report tabs' "Key view" tag and its dot (.ct-crown, .ct-tcrown, item 47) stay.
+   --------------------------------------------------------------------- */
+:is(span, svg, i)[class*="crown"]:not([class*="crowned"]):not(.lp-crown):not(.px-crown):not(.ct-crown):not(.ct-tcrown) { display: none !important; }
+
+/* ---------------------------------------------------------------------
+   5 (R5). Page fixes owned by the other batches until their source fix lands
+   --------------------------------------------------------------------- */
+/* News & filings: the empty News journal strip ("No posts yet"), item 5 */
+.nj-strip-empty { display: none !important; }
+/* Fund page: the AUM watch box when there is no AUM history yet, item 6 */
+.mf-awr.none { display: none !important; }
+/* Company report hub: the "now at the top of your dashboard" notice, item 8 */
+.shell-main > section.sec:has(> .wrap > p.muted > a[href="/dashboard"]) { display: none !important; }
+
+/* ---------------------------------------------------------------------
+   6 (R6). Colour pairs that fail 4.5 : 1
+   --------------------------------------------------------------------- */
+/* company page: "Industry" and "Market" were cream on a cream pill (1 : 1) */
+.aiq-bul .tk em { color: var(--s1) !important; }
+
+/* ---------------------------------------------------------------------
+   11. One look for FinLit's own scores (items 54 and 55, until one score
+   badge ships): the rating word in sentence case and the number first
+   --------------------------------------------------------------------- */
+.shell-main .vd { text-transform: none !important; letter-spacing: 0.01em !important; }
+:is(.nx-chip, .dk-st.pcx-chip, .mtr-pill, .sx-pr) { text-transform: none !important; letter-spacing: 0 !important; }
+/* Superinvestors: "WEAK 46.2" becomes "46.2 Weak", like "58 Average" in the screener */
+.sx-pr { display: inline-flex !important; align-items: baseline; gap: 4px; }
+.sx-pr > b { order: -1; }
+
+/* ---------------------------------------------------------------------
+   12. Company report, Industry section, "Where it is in the cycle" (item 59):
+   the arrows sat low, under the labels; centre them, and say it is a loop
+   --------------------------------------------------------------------- */
+ol.ws54-cycle > li::after { top: 50% !important; bottom: auto !important; transform: translateY(-50%) !important; }
+ol.ws54-cycle::after { content: "\21BB  Then back to below trend, and round again"; grid-column: 1 / -1; display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }

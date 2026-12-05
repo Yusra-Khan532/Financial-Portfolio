@@ -31,6 +31,7 @@ export const CALLS_CAUTION = "A topic on a call is not proof of business: check 
 import "../styles/sectors-pack.css";
 import "../styles/screeners243.css";
 import "../discovery/discover.css";
+import { newSince } from "../lib/nav";
 
 /** /discovery (task #241's address) and its hash routes open the same page on /discover. */
 export function DiscoveryRedirect() {
@@ -48,12 +49,13 @@ const qAnchor = (q: string) => faqAnchor(DISCOVER_FAQ.id, DISCOVER_FAQ.items.fin
 export const Q_PLACED = "How is a company placed in a theme?";
 export const Q_BUY = "Does Discover tell me what to buy?";
 
+const DISCOVER_ADDED = "2026-11-20";   // the day Discover was added (lib/nav)
 function Head() {
   const c = useDsc(), b = c.d.board, { pathname, search } = useLocation();
   const asOf = [b?.updated ? `Presentations to ${fmtDate(b.updated)}` : null, c.d.pricesAsOf ? `prices and scores: ${fmtDate(c.d.pricesAsOf)} close` : null].filter(Boolean).join(" · ");
   return <header className="sp sp-head xsh dsc-head card" aria-labelledby="dsc-h1">
     <p className="sp-eyebrow">Research · Find stocks</p>
-    <div className="xsh-h1"><h1 id="dsc-h1" className="ui-title">Discover</h1><span className="dsc-new">New</span></div>
+    <div className="xsh-h1"><h1 id="dsc-h1" className="ui-title">Discover</h1>{/* task #542 item 17: NEW for 14 days from the day added (lib/nav newSince); it sits next to the title (item 38) */}{newSince(DISCOVER_ADDED) && <span className="dsc-new">New</span>}</div>
     <p className="sp-desc">Companies grouped by what they are building, from their newest investor presentations.</p>
     <div className="sp-head-bar xsh-bar">
       {asOf && <span className="xsh-date"><i aria-hidden="true" />{asOf}</span>}

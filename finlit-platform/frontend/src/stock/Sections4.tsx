@@ -95,12 +95,12 @@ export function QuarterSection({ f }: { f?: Financials }) {
         <div className="card-h"><h3><span className="ci"><Icon name="table" /></span>Profit and loss for the quarter<ChartHelp id="quarter-table" /></h3><span className="s">₹ Crore · the latest quarter’s change in its own two columns</span></div>
         {/* task #502 (dev-44 R12): the two changes of each latest figure were two lines under it, so every row was three lines tall and the changes
             could not be read down a column; they are two narrow columns now, right after the latest figure */}
-        <HScroll className="" label="table"><table className="qtt qtt-chg"><thead><tr><th>Line</th>{cols.map((i, j) => j === 0
+        <HScroll className="" label="table"><table className="qtt qtt-chg"><thead><tr><th className="fp-l">Line</th>{cols.map((i, j) => j === 0
             ? <Fragment key={i}><th className="latest">{q.periods[i]} (latest)</th><th className="qtt-c" scope="col">vs last quarter</th><th className="qtt-c" scope="col">vs year ago</th></Fragment>
             : <th key={i}>{q.periods[i]}{j === 1 ? " (last quarter)" : " (year ago)"}</th>)}</tr></thead>
           <tbody>{lines.map(([k, v, b]) => { const qoq = chg(v[last], v[last - 1]), yoyC = yoy >= 0 ? chg(v[last], v[yoy]) : null;
             const cell = (c: number | null, label: string, why: string) => <td className="qtt-c">{c == null ? <span className="faint" title={why} aria-label={`No figure: ${why}`}>—</span> : <span className={"chg " + (c >= 0 ? "pos" : "neg")} title={label}>{c >= 0 ? "+" : MINUS}{nf(Math.abs(c), 1)}%</span>}</td>;
-            return <tr key={k} className={(b ? "sub" : "") + (k === "Revenue" || k === "Net profit" ? " hl" : "")}><td>{k}</td>{cols.map((i, j) => { const x = v[i]; const fig = <td key={i} className={j === 0 ? "latest" : ""}>{x == null ? "—" : num(x, k.startsWith("EPS") ? 2 : 0)}</td>;
+            return <tr key={k} className={(b ? "sub" : "") + (k === "Revenue" || k === "Net profit" ? " hl" : "")}><td className="fp-l">{k}</td>{cols.map((i, j) => { const x = v[i]; const fig = <td key={i} className={j === 0 ? "latest" : ""}>{x == null ? "—" : num(x, k.startsWith("EPS") ? 2 : 0)}</td>;
               return j === 0 ? <Fragment key={i}>{fig}{cell(qoq, "vs last quarter", "a quarter's figure is missing or negative")}{cell(yoyC, "vs year ago", yoy < 0 ? "the same quarter a year earlier is not in the filings" : "a quarter's figure is missing or negative")}</Fragment> : fig; })}</tr>; })}</tbody></table></HScroll>
         <p className="faint" style={{ fontSize: "var(--fs-12)", margin: "10px 0 0" }}>The two change columns: how much the latest-quarter figure changed against the previous quarter, and against the same quarter a year earlier. Figures are as reported on the exchange filing.</p>
       </div>

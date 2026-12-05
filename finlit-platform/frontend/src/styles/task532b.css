@@ -64,8 +64,8 @@
   .co-report #prism .pcx-card > .pcx-ct { grid-area: ct; width: 36px; justify-content: flex-start; }
   .co-report #prism .pcx-card .pcx-cr { width: 36px; height: 36px; }
   .co-report #prism .pcx-card .pcx-cr b { font-size: var(--fs-14); }
-  .co-report #prism .pcx-card > h5 { grid-area: h; align-self: center; justify-self: stretch; max-width: none; margin: 0; min-height: 0; font-size: var(--ui-fs-17); line-height: 1.2; text-align: left; text-wrap: wrap; }
-  .co-report #prism .pcx-card > .pcx-d { grid-area: d; margin: 0; min-height: 0; font-size: var(--ui-fs-12-5); line-height: 1.4; }
+  .co-report #prism .pcx-card > h5 { grid-area: h; align-self: center; justify-self: stretch; max-width: none; margin: 0; min-height: 0; font-size: var(--fs-16); line-height: 1.2; text-align: left; text-wrap: wrap; }
+  .co-report #prism .pcx-card > .pcx-d { grid-area: d; margin: 0; min-height: 0; font-size: var(--fs-13); line-height: 1.4; }   /* task #542 (item 40): 13 px (was 12.5) */
   .co-report #prism .pcx-card > .pcx-chip { grid-area: st; justify-self: start; align-self: center; margin: 2px 0 0; }
   .co-report #prism .pcx-card > .pcx-hint { grid-area: st; justify-self: end; align-self: center; margin-top: 2px; }
   .co-report #prism .pcx-card > .pcx-bar { grid-area: bar; margin-top: 2px; }
@@ -137,7 +137,7 @@
 .co-report section.band.hero .crumbs { position: relative; min-height: 22px; padding-right: 300px; }
 .co-report .lay-pick { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 6px; }
 .co-report .lay-k { margin-right: 2px; font: 600 12px/1 var(--sans); color: var(--faint); }
-.co-report .lay-pick button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 5px 12px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill, 999px); background: var(--s1); color: var(--text); font-family: var(--sans); font-weight: 600; font-size: var(--ui-fs-12-5); line-height: 1; cursor: pointer; white-space: nowrap; }
+.co-report .lay-pick button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 5px 12px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill, 999px); background: var(--s1); color: var(--text); font-family: var(--sans); font-weight: 600; font-size: var(--fs-13); line-height: 1; cursor: pointer; white-space: nowrap; }   /* task #542 (item 40): 13 px, on the type scale (was 12.5) */
 .co-report .lay-pick button:hover { border-color: var(--text); }
 .co-report .lay-pick button[aria-pressed="true"] { background: var(--ui-on-bg, var(--text)); border-color: var(--ui-on-bg, var(--text)); color: var(--ui-on-fg, var(--s1)); }
 .co-report .lay-pick button:focus-visible { outline: 2px solid var(--focus, var(--gold-line)); outline-offset: 2px; }
@@ -248,7 +248,7 @@
 .co-report .pzs .pcx-card > .pcx-ct { grid-area: ct; width: 30px; align-self: center; justify-content: flex-start; margin: 0; }
 .co-report .pzs .pcx-card .pcx-cr { width: 30px; height: 30px; }
 .co-report .pzs .pcx-card .pcx-cr b { font-size: var(--ui-fs-12-5); }
-.co-report .pzs .pcx-card > h5 { grid-area: h; align-self: center; justify-self: stretch; max-width: none; margin: 0; min-height: 0; font-size: var(--ui-fs-15); line-height: 1.2; text-align: left; }
+.co-report .pzs .pcx-card > h5 { grid-area: h; align-self: center; justify-self: stretch; max-width: none; margin: 0; min-height: 0; font-size: var(--fs-16); line-height: 1.2; text-align: left; }   /* task #542 (item 40): the card titles 16 px (were 15 and 17) */
 .co-report .pzs .pcx-card > .pcx-chip { grid-area: st; justify-self: end; align-self: center; margin: 0; padding-block: 1px; font-size: var(--ui-fs-11); }
 .co-report .pzs .pcx-card > .pcx-hint { grid-area: hint; justify-self: start; align-self: center; margin: 0; font-size: var(--ui-fs-11); white-space: nowrap; }
 .co-report .pzs .pcx-card > .pcx-bar { grid-area: bar; justify-self: stretch; width: 116px; margin: 0; }
@@ -324,7 +324,7 @@
 /* the Employees box goes (one figure in a 482 x 281 px box, which the description already gives); the Discover card takes its place, at the same height,
    its buttons at its foot. A company Discover has not placed gets the short card (.dtc-none). The Company history line follows both. */
 .co-report .biz2 > .dth-card { margin-top: 0; display: flex; flex-direction: column; }
-.co-report .biz2 > .dth-card .dtc-lede { font-size: var(--ui-fs-15); }
+.co-report .biz2 > .dth-card .dtc-lede { font-size: var(--fs-16); }   /* task #542 (item 40): 16 px (was 15) */
 .co-report .biz2 > .dth-card .dtc-acts { margin-top: auto; }
 .co-report .biz2 > .dth-card > p:has(+ .dtc-acts) { margin-bottom: 12px; }   /* at least 12 px above the buttons */
 .co-report .dtc-none .dtc-lede { color: var(--muted); }

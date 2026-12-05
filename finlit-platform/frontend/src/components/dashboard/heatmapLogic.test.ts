@@ -1,5 +1,6 @@
 // Task #261 (team pack "05 Dashboard · Index heatmap", 20 Nov 2026): the Index heatmap card's logic.
 import { describe, expect, it } from "vitest";
+import { newSince } from "../../lib/nav";
 import { contrast } from "../../lib/dashboard";
 import type { Row } from "../../lib/screener";
 import {
@@ -12,7 +13,9 @@ const cell = (symbol: string, move: number | null, cap: number): Cell => ({ symb
 describe("indices (pack §2)", () => {
   it("chips in the pack's order, Midcap 50/100/150 marked New, the rest under More indices", () => {
     expect(PINNED.map((id) => byId(id).label)).toEqual(["Nifty 50", "Nifty Midcap 50", "Nifty Midcap 100", "Nifty Midcap 150", "Nifty Bank", "Nifty IT", "Nifty Auto", "Nifty Pharma", "Nifty FMCG", "Nifty Metal"]);
-    expect(ALL.filter((x) => x.isNew).map((x) => x.id)).toEqual(["mid50", "mid100", "mid150"]);
+    expect(ALL.filter((x) => x.added).map((x) => x.id)).toEqual(["mid50", "mid100", "mid150"]);   // task #542 item 17: New for 14 days from that day
+    expect(ALL.filter((x) => newSince(x.added, Date.parse("2026-11-25T10:00:00+05:30"))).map((x) => x.id)).toEqual(["mid50", "mid100", "mid150"]);
+    expect(ALL.some((x) => newSince(x.added, Date.parse("2026-12-05T10:00:00+05:30")))).toBe(false);
   });
   it("the More indices panel holds the pack's three groups", () => {
     expect(GROUPS.map((g) => [g.title, g.items.map((x) => x.label.replace("Nifty ", ""))])).toEqual([

@@ -141,10 +141,10 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
         <HScroll className="" label="ROE and ROA table">
           <table className="dp-t">
             <caption className="sr-only">Net margin, asset turnover, equity multiplier, ROA, reported and normalized ROE and one-off share, by year</caption>
-            <thead><tr><th scope="col">Measure</th>{years.map((y) => <th scope="col" key={y.period}>{y.label}{y.fellBack ? <sup title="Average balances are not possible for this year, so its year-end figures are used">†</sup> : ""}</th>)}</tr></thead>
+            <thead><tr><th scope="col" className="fp-l">Measure</th>{years.map((y) => <th scope="col" key={y.period}>{y.label}{y.fellBack ? <sup title="Average balances are not possible for this year, so its year-end figures are used">†</sup> : ""}</th>)}</tr></thead>
             <tbody>{rows.map((row) => (
               <tr key={row.key} className={(row.emphasis ? "tot " : "") + (row.sub ? "sub" : "")}>
-                <th scope="row">{row.label}</th>{row.values.map((v, i) => <td key={years[i].period}>{fmtCell(row, v, i)}</td>)}
+                <th scope="row" className="fp-l">{row.label}</th>{row.values.map((v, i) => <td key={years[i].period}>{fmtCell(row, v, i)}</td>)}
               </tr>))}</tbody>
           </table>
         </HScroll>
@@ -198,9 +198,9 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
           <HScroll className="" label="ROE bridge table">
             <table className="dp-t">
               <caption className="sr-only">Contribution of each factor to the change in ROE from {wf.from} to {wf.to}</caption>
-              <thead><tr><th scope="col">Factor</th><th scope="col">{wf.from}</th><th scope="col">{wf.to}</th><th scope="col">Adds to ROE</th></tr></thead>
-              <tbody>{wf.steps.map((s) => <tr key={s.key}><th scope="row">{s.label}</th><td>{s.key === "ebitMargin" ? nf(s.first * 100, 2) + "%" : nf(s.first, 2) + (s.key === "turnover" || s.key === "multiplier" ? "×" : "")}</td><td>{s.key === "ebitMargin" ? nf(s.last * 100, 2) + "%" : nf(s.last, 2) + (s.key === "turnover" || s.key === "multiplier" ? "×" : "")}</td><td className={"ch " + (s.pp > 0 ? "up" : s.pp < 0 ? "down" : "")}>{s.pp > 0 ? "▲ +" : s.pp < 0 ? "▼ " + MINUS : ""}{nf(Math.abs(s.pp), 1)} pp</td></tr>)}
-                <tr className="tot"><th scope="row">Change in ROE</th><td>{sg(wf.start, 1)}%</td><td>{sg(wf.end, 1)}%</td><td>{wf.end - wf.start > 0 ? "+" : wf.end - wf.start < 0 ? MINUS : ""}{nf(Math.abs(wf.end - wf.start), 1)} pp</td></tr></tbody>
+              <thead><tr><th scope="col" className="fp-l">Factor</th><th scope="col">{wf.from}</th><th scope="col">{wf.to}</th><th scope="col">Adds to ROE</th></tr></thead>
+              <tbody>{wf.steps.map((s) => <tr key={s.key}><th scope="row" className="fp-l">{s.label}</th><td>{s.key === "ebitMargin" ? nf(s.first * 100, 2) + "%" : nf(s.first, 2) + (s.key === "turnover" || s.key === "multiplier" ? "×" : "")}</td><td>{s.key === "ebitMargin" ? nf(s.last * 100, 2) + "%" : nf(s.last, 2) + (s.key === "turnover" || s.key === "multiplier" ? "×" : "")}</td><td className={"ch " + (s.pp > 0 ? "up" : s.pp < 0 ? "down" : "")}>{s.pp > 0 ? "▲ +" : s.pp < 0 ? "▼ " + MINUS : ""}{nf(Math.abs(s.pp), 1)} pp</td></tr>)}
+                <tr className="tot"><th scope="row" className="fp-l">Change in ROE</th><td>{sg(wf.start, 1)}%</td><td>{sg(wf.end, 1)}%</td><td>{wf.end - wf.start > 0 ? "+" : wf.end - wf.start < 0 ? MINUS : ""}{nf(Math.abs(wf.end - wf.start), 1)} pp</td></tr></tbody>
             </table>
           </HScroll>
           <p className="faint dp-note">{wf.note} Pre-tax profit includes exceptional items. Contributions are rounded to one decimal, so they can differ from the total by 0.1.</p>

@@ -39,10 +39,10 @@ export function AdvancedUpgrade() {
             <section className="card sx-ex" aria-label="Example of the advanced stock screener">
               <div className="scr-tw"><table className="scr-t ss-t sx-t">
                 <caption className="sr">Example of the advanced stock screener with invented companies</caption>
-                <thead><tr><th scope="col">Company</th><th scope="col">Prism</th><th scope="col">{FUND_PART_NAME}</th><th scope="col">Valuation</th><th scope="col">Quality</th><th scope="col">Risk</th><th scope="col">Short-term technical</th><th scope="col">Long-term technical</th></tr></thead>
+                <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">Prism</th><th scope="col">{FUND_PART_NAME}</th><th scope="col">Valuation</th><th scope="col">Quality</th><th scope="col">Risk</th><th scope="col">Short-term technical</th><th scope="col">Long-term technical</th></tr></thead>
                 <tbody>{SAMPLE.map((r) => (
                   <tr key={r.n}>
-                    <td className="stick"><span className="co"><span><b>{r.n}</b><small>{r.sector}</small></span></span></td>
+                    <td className="stick fp-l"><span className="co"><span><b>{r.n}</b><small>{r.sector}</small></span></span></td>
                     <td className="pzs-c"><span className="pzs"><span className={"ssp pzs-n " + tone(r.z)}>{r.z}</span><span className="pzs-l"><b className={tone(r.z)}>{r.w}</b></span></span></td>
                     {r.p.map((v, i) => <td key={i} className="ss-pc"><span className={"ssp pzs-n " + tone(v)}>{v}</span></td>)}
                     <td><span className="pzs-w"><b>{r.st[0]}</b><small>{r.st[1]}</small></span></td><td><span className="pzs-w"><b>{r.lt[0]}</b><small>{r.lt[1]}</small></span></td>

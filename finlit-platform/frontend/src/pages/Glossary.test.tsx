@@ -60,7 +60,7 @@ describe("Glossary, as the pack draws it", () => {
     fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^New and updated/ }));
     expect(screen.getByText("874 terms · select a term to open it")).toBeTruthy();   // task #381: 812 new and 20 updated join board 03's 7 and 34
     const names = screen.getAllByRole("listitem").filter((li) => li.classList.contains("gp-row")).map((li) => li.querySelector(".gp-badge")?.textContent);
-    expect(names.slice(0, 820).every((b) => b === "New")).toBe(true);
+    expect(names.slice(0, 820).every((b) => b === undefined)).toBe(true);   // task #542 item 17: no New tag on a row; this view lists them
     expect(names.slice(820).every((b) => b === "Updated")).toBe(true);
   });
   it("finds a term from the search box, and Ctrl K puts the cursor there", () => {

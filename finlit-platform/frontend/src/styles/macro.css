@@ -110,6 +110,8 @@
 
 /* the site styles table headers as small caps; row headers here are labels */
 .mc-heat th[scope="row"], .mc-t tbody th { text-transform: none; letter-spacing: 0; border: 0; font: 500 var(--fs-14) var(--sans); color: var(--text); background: var(--s1); }
-.mc-t tbody th { border-bottom: 1px solid var(--border); background: none; } .mc-heat th[scope="row"] { font-size: var(--fs-13); }
+/* task #542 item 43: the row name is pinned (the base first-column rule), so it takes the card's colour and a hairline at its inner edge; with no
+   background the figures scrolling under it showed through */
+.mc-t tbody th { border-bottom: 1px solid var(--border); background: var(--s1); box-shadow: inset -1px 0 0 var(--border); } .mc-heat th[scope="row"] { font-size: var(--fs-13); }
 .mc-heat tbody tr { border: 0; } .mc-heat td, .mc-heat th { border: 0; }
 .mc-hw.fit { overflow: auto; } .mc-hw.fit .mc-heat { height: 100%; }   /* task #167: rows stretch to fill the enlarged dialog */

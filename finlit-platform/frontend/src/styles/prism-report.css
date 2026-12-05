@@ -15,7 +15,7 @@
   --text: #F6F4EE; --muted: #CFCCC3; --faint: #A7A59C; }
 :root[data-theme="light"] .pzr-cardtop .pcx-body { --dk-a: #FFFEFA; --dk-b: #F8F3E7; --dk-border: #DDD3BD; --dk-w: 40,34,20; --dk-track: rgba(40,34,20,.12); --dk-tick-off: #D6CDB8;
   --dk-disc-1: #FFFFFF; --dk-disc-2: #FBF7EC; --dk-disc-3: #F0E9D6; --dk-ink: #1C1A15; --dk-knob: #fff; --dk-sep: #FBF7EC; --dk-shadow: 0 30px 50px -36px rgba(35,32,24,.35), 0 2px 6px rgba(35,32,24,.08);
-  --band-hi: #1E9A60; --band-mid: #CC7A00; --band-lo: #D33A3F; --band-hi-ink: #11794D; --band-mid-ink: #8F5400; --band-lo-ink: #B82A30;
+  --band-hi: #1E9A60; --band-mid: #CC7A00; --band-lo: #D33A3F; --band-hi-ink: #0F6B44; --band-mid-ink: #8F5400; --band-lo-ink: #B82A30;
   --text: #1C1A15; --muted: #4A463B; --faint: #675F50; --border: #DBD2BE; --border-strong: #B9AE95; --gold: #7A5B16; --gold-2: #8A6A25; --gain: #1F6B49; --loss: #A12E26;
   --v-strong: #1F6B49; --v-healthy: #2E2A20; --v-mixed: #7A5B16; --v-weak: #A12E26; --pop-bg: #FFFFFF; }
 :root:root .pzr-cardtop .pcx-body { padding: 24px 32px; border-radius: var(--r-card); border: 1px solid var(--dk-border); color: var(--text); box-shadow: var(--dk-shadow);

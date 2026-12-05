@@ -23,6 +23,7 @@ import { useAuth } from "../lib/auth";
 import { MORE, PRICING, SECTIONS, isHere, isNew, offeredTo, sectionHere, showsTape, type NavSection } from "../lib/nav";
 import { useInShell } from "../lib/shellPresence";
 import { useIsGold } from "../lib/planGate";
+import { usePlanLocked } from "./Gate";
 import { versionLine } from "../lib/version";
 import { HelpActions, PageFeedbackHost } from "./PageFeedback";
 import "../styles/ai-top.css";
@@ -43,6 +44,7 @@ const PREVIEW_NAME = { basic: "Free", silver: "Paid", gold: "Gold" } as const;  
  *  menu's name only, with no down arrow; it still opens its menu on a click, a tap, Enter or Space, and says so with aria-haspopup and aria-expanded. */
 export function Menu({ m, open, setOpen, path, extra }: { m: NavSection; open: boolean; setOpen: (v: string | null) => void; path: string; extra?: React.ReactNode }) {
   const here = sectionHere(path, m);
+  const goldLocked = usePlanLocked("gold");   // task #542 item 16: a menu's Gold tag only for a reader whose plan does not include the page
   return (
     <div className="dd" onMouseLeave={() => open && setOpen(null)}>
       <button className={"ddb" + (here ? " hl" : "")} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(open ? null : m.id)} onKeyDown={(e) => e.key === "Escape" && setOpen(null)}
@@ -56,7 +58,7 @@ export function Menu({ m, open, setOpen, path, extra }: { m: NavSection; open: b
               const tip = `ddtip-${m.id}-${gi}-${ii}`;
               return <div className="ddr" key={it.to}>
                 <Link to={it.to} role="menuitem" className={isHere(path, it) ? "here" : undefined} aria-current={isHere(path, it) ? "page" : undefined} aria-describedby={it.sub ? tip : undefined} onClick={() => setOpen(null)}>
-                  <span className="ddi"><Icon name={it.icon} /></span><span><b>{it.label}{it.gold && <em className="gtag">Gold</em>}{isNew(it) && <em className="nav-new">New</em>}</b></span></Link>
+                  <span className="ddi"><Icon name={it.icon} /></span><span><b>{it.label}{it.gold && goldLocked && <em className="gtag"><Icon name="lock" />Gold</em>}{isNew(it) && <em className="nav-new">New</em>}</b></span></Link>
                 {it.sub && <span className="ddq"><button type="button" className="ddq-b" aria-label={`What is ${it.label}?`} aria-describedby={tip} tabIndex={-1}>i</button>
                   <span role="tooltip" id={tip} className="ddq-t">{it.sub}</span></span>}
               </div>;
@@ -69,7 +71,7 @@ export function Menu({ m, open, setOpen, path, extra }: { m: NavSection; open: b
 
 function Header({ onSearch }: { onSearch: () => void }) {
   const { theme, toggleTheme, plan, setPlan } = useUI();
-  const gold = useIsGold();
+  const gold = useIsGold(), goldLocked = usePlanLocked("gold");
   const sections = useMemo(() => forPlan(SECTIONS, gold), [gold]);   // task #100: pages not offered to Gold (none since task #283)
   const { user, ready, isAdmin, planKey } = useAuth();
   const [menu, setMenu] = useState(false);
@@ -140,7 +142,7 @@ function Header({ onSearch }: { onSearch: () => void }) {
           {user && <div className="mg mg-first"><NavLink to="/dashboard" className="mdash">Dashboard</NavLink></div>}
           {[...sections, MORE].map((m) => <div key={m.id} className="mg"><span className="mt">{m.label}</span>
             {m.groups.map((g, gi) => <Fragment key={gi}>{g.title && m.id !== "more" && <span className="mt2">{g.title}</span>}{g.title && m.id === "more" && <span className="mt2">{g.title}</span>}
-              {g.items.map((it) => <NavLink key={it.to} to={it.to} end={it.end}>{it.label}{it.gold && <em className="gtag">Gold</em>}{isNew(it) && <em className="nav-new">New</em>}</NavLink>)}</Fragment>)}</div>)}
+              {g.items.map((it) => <NavLink key={it.to} to={it.to} end={it.end}>{it.label}{it.gold && goldLocked && <em className="gtag"><Icon name="lock" />Gold</em>}{isNew(it) && <em className="nav-new">New</em>}</NavLink>)}</Fragment>)}</div>)}
           <div className="mg mg-help"><span className="mt">Help and feedback</span><HelpActions onPick={() => setMenu(false)} /></div>
           <SheetTools />
           <div className="mg"><NavLink to={PRICING.to}>{PRICING.label}</NavLink>{user ? <><NavLink to="/dashboard">Dashboard</NavLink><NavLink to="/account">Account</NavLink></> : <><Link to="/login">Sign in</Link><Link to="/login?mode=signup" className="gold">Create free account</Link></>}</div>

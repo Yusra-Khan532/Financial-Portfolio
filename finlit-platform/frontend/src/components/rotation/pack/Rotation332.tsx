@@ -29,12 +29,15 @@ import { InsideTabs, insideCols } from "../../sectors/pack/InsideParts";
 import { Rb, maxAbs, useSort, type XTab } from "../../sectors/pack/FullParts";
 import { Ticker } from "../../sectors/pack/Stock537";
 import { usePinnedHead } from "../../../lib/pinnedHead";
+import { newSince } from "../../../lib/nav";
 
 const READ_TONE: Record<ReadKey, string> = { weak_ahead: "sx-rd-info", strong_ahead: "sx-rd-good", weak_behind: "sx-rd-bad", strong_behind: "sx-rd-watch", mixed: "", inline: "", none: "" };
 
 // ------------------------------------------------------------------------------------------------ the section bar
 export type NavItem = { id: string; label: string };
 /** "On this page" bar: sticks under the site header; the section in view turns black; pressing a closed row's name scrolls to it and opens it. */
+/** The day the three new sections (Price against results, What happened next, Inside a sector) were added: task #542 item 17: NEW for 14 days from the day added (lib/nav newSince). */
+const SECTIONS_ADDED = "2026-11-23";
 export function RotNav({ items }: { items: NavItem[] }) {
   const [on, setOn] = useState<string | null>(items[0]?.id ?? null);
   const key = items.map((i) => i.id).join(",");
@@ -251,7 +254,7 @@ export function PriceResults({ m, mine, sectors, wal = mine }: { m: RotationMap;
   const one = sectors ? "Sector" : "Industry";
   return (
     <section className="sp-sec sx-add" aria-labelledby="sx-res-h">
-      <SecH id="sx-res-h" title={<>Price against results{q.data?.quarter?.fiscal ? `, ${q.data.quarter.fiscal}` : ""}<span className="sx-new-b">New</span></>} sub={<p className="sp-sub">{rw("Each industry's box today beside how its companies' latest quarter compares with the market. They do not always agree.")}</p>} />
+      <SecH id="sx-res-h" title={<>Price against results{q.data?.quarter?.fiscal ? `, ${q.data.quarter.fiscal}` : ""}{newSince(SECTIONS_ADDED) && <span className="sx-new-b">New</span>}</>} sub={<p className="sp-sub">{rw("Each industry's box today beside how its companies' latest quarter compares with the market. They do not always agree.")}</p>} />
       {q.isLoading ? <div className="sx-skel" style={{ height: 120 }} role="status" aria-label="Loading the results groups" />
         : q.isError ? <p className="sp-empty">The results groups could not be loaded just now, so this check is blank. Please try again shortly.</p>
         : locked ? <p className="sp-empty">The results figures of each group are part of every paid plan, as on the Results page. <Link to="/results?view=industries">Open Results</Link></p>
@@ -285,7 +288,7 @@ export function WhatNextCards({ m, sectors }: { m: RotationMap; sectors: boolean
   return (
     <section className="sp-sec sx-add" aria-labelledby="sx-next-h">
       {/* task #537 (dev pack 47, What happened next's picture; T10/T11): one short line; how it is counted moves into the title's i */}
-      <SecH id="sx-next-h" title={<>What happened next<span className="sx-new-b">New</span>{wn && wn.cards.length > 0 && <Tip label="About “What happened next”" text={`What happened next. Counted from ${wn.weeks} weekly readings of every ${sectors ? "sector" : "group"} with a reading, ${wn.from_label} to ${wn.to_label}: how often each box began, how long it usually lasted and where the ${sectors ? "sector" : "group"} went when it ended. It shows what did happen, not what will.`} />}</>}
+      <SecH id="sx-next-h" title={<>What happened next{newSince(SECTIONS_ADDED) && <span className="sx-new-b">New</span>}{wn && wn.cards.length > 0 && <Tip label="About “What happened next”" text={`What happened next. Counted from ${wn.weeks} weekly readings of every ${sectors ? "sector" : "group"} with a reading, ${wn.from_label} to ${wn.to_label}: how often each box began, how long it usually lasted and where the ${sectors ? "sector" : "group"} went when it ended. It shows what did happen, not what will.`} />}</>}
         sub={<p className="sp-sub">{rw("Where industries went next, counted week by week.")}</p>} />
       {!wn || !wn.cards.length ? <p className="sp-empty">Not counted yet: the weekly readings behind this check are not in the current data set. They are added at the next weekly close.</p> : <>
         <p className="sx-cap">What happened next, {wn.from_label} to {wn.to_label}.</p>
@@ -336,7 +339,7 @@ export function Inside({ m, held, watched, pulse, sectors, syms }: { m: Rotation
   usePinnedHead(tbl, [shown.length, so.rows, tab, slug]);              // K7: the header stays under the bars at the top
   return (
     <section className="sp-sec sx-add" aria-labelledby="sx-inside-h" id="sx-inside">
-      <SecH id="sx-inside-h" title={<>{sectors ? "Inside a sector" : "Inside an industry"}: its strongest stocks, with FinLit Prism<span className="sx-new-b">New</span></>} sub={<p className="sp-sub">Pick {sectors ? "a sector" : "an industry"} to see its 12 strongest stocks over 6 months, how each compares with its peers, and its FinLit Prism rating. A list to start research from, not a recommendation.</p>} />
+      <SecH id="sx-inside-h" title={<>{sectors ? "Inside a sector" : "Inside an industry"}: its strongest stocks, with FinLit Prism{newSince(SECTIONS_ADDED) && <span className="sx-new-b">New</span>}</>} sub={<p className="sp-sub">Pick {sectors ? "a sector" : "an industry"} to see its 12 strongest stocks over 6 months, how each compares with its peers, and its FinLit Prism rating. A list to start research from, not a recommendation.</p>} />
       <div className="sx-inh">
         <SectorPicker label={sectors ? "Sector" : "Industry"} rows={m.rows} value={slug} held={new Set(held)} onPick={(s) => { setSlug(s); setAll(false); setTech(false); }} />
         {r && <span className="sx-inst">{g && <StateChip k={keyOf(g)} />}<BoxChip corner={r.corner} /></span>}

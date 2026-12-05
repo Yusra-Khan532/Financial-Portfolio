@@ -8,7 +8,7 @@ import { useContext, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { Icon } from "../lib/icons";
 import { useGold } from "../lib/premium";
-import { Gate, OpenAccess } from "../components/Gate";
+import { Gate, LockTier, OpenAccess } from "../components/Gate";
 import { buttonClass } from "../components/ui";
 import { parseTechnical, TECH_NOTE } from "../lib/prismTechnical";
 import { PLAN_FOR_PRISM } from "../lib/planGates";
@@ -68,7 +68,7 @@ export function OpenCard({ open, onToggle }: { open: boolean; onToggle: () => vo
 
 const Head = ({ note }: { note?: string }) => (
   <header className="pzs-hd">
-    <div className="dk-ht"><span className="eyebrow">FinLit Prism</span><span className="tier gold">Gold</span>{note && <span className="dk-chip">{note}</span>}</div>
+    <div className="dk-ht"><span className="eyebrow">FinLit Prism</span><LockTier tier="gold" />{note && <span className="dk-chip">{note}</span>}</div>
     <span className="pzs-sp" />
     <span className="dk-hm"><Link to="/glossary#finlit-prism">What the score means</Link></span>
   </header>

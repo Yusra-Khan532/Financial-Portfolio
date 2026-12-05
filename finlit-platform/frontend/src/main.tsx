@@ -50,6 +50,8 @@ import "./styles/mobile-app.css";   // the phone app (docs/MOBILE-APP.md): tabs,
 import "./styles/ask-check.css";
 import "./styles/ask-engine.css";
 import "./styles/overlay.css";
+// Task #542 (R9): the shared premium layer, the last global stylesheet (after overlay.css), so its table, type and badge rules win over the sheets above.
+import "./styles/finlit-premium.css";
 import { purgeLegacy } from "./lib/persist";
 
 installDemo();

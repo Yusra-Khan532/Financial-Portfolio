@@ -16,20 +16,14 @@
 .sx-root .rms-tabs.is-bal { display: flex; flex-wrap: wrap; overflow: visible; gap: 6px; padding: 2px 0 10px; }
 .sx-root .rms-tabs.is-bal .rms-tab { flex: 1 1 calc((100% - (var(--cols, 6) - 1) * 6px) / var(--cols, 6) - .5px); justify-content: center; }
 
-/* cards: 54 px, the name on one line and the count line under it; a name too long for its card wraps (71 px) */
-.sx-root .rms-card { min-height: 0; padding: 8px 10px 8px 12px; row-gap: 2px; column-gap: 14px; }
-.sx-root .rms-t { font-size: var(--fs-14); line-height: 1.25; min-width: 0; }
-.sx-root .rms-m { font-size: var(--fs-13); line-height: 1.25; }
-.sx-root .rms-m .rms-tag { display: inline-flex; align-items: center; gap: 3px; margin: -2px 6px -2px 0; padding: 2px 5px; font-size: var(--fs-12); line-height: 1; vertical-align: middle; }
-.sx-root .rms-m .rms-tag .rms-crown { width: 11px; height: 11px; vertical-align: 0; }
-.sx-root .rms-m .rms-new { padding: 2px 5px; margin-left: 6px; vertical-align: 1px; }
+/* cards: the name (a name too long for its card wraps) and →; size and weight in the task #542 block at the end */
+.sx-root .rms-card { padding: 8px 10px 8px 12px; row-gap: 2px; column-gap: 14px; }
+.sx-root .rms-t { min-width: 0; }
 .sx-root .rms-go { font-size: var(--fs-16); margin-left: 4px; }
 .sx-root .rms-cards.is-bal { display: flex; flex-wrap: wrap; gap: 8px; }
 .sx-root .rms-cards.is-bal .rms-card { flex: 1 1 calc((100% - (var(--cols, 5) - 1) * 8px) / var(--cols, 5) - .5px); }
 
-/* ---------- S16. The "Top 10" tag in the bright gold of the selected "Top rated" tab, with a light crown (colours: ui-tokens.css, both themes) ---------- */
-.sx-root .rms-m .rms-tag { color: var(--ui-rms-tag-ink); background: linear-gradient(var(--ui-rms-tag-top), var(--ui-rms-tag-bot)); box-shadow: var(--ui-rms-tag-shadow); }
-.sx-root .rms-m .rms-tag .rms-crown { fill: var(--ui-rms-crown-fill); stroke: var(--ui-rms-crown-line); }
+/* (S16, the bright "Top 10" tag on the count line, went with task #542: the cards have no count line) */
 
 /* ---------- S11 (A5). Up to 760 px the category row scrolls sideways (fade on the right while more is out of view); up to 700 px one sideways row of cards ---------- */
 .sx-root .rms-tabs.is-scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
@@ -55,3 +49,18 @@
 .sx-root .rms-tab.is-feat:not(.is-on):hover { background: linear-gradient(var(--s1), var(--s1)) padding-box, var(--ui-rms-frame-hover) border-box; box-shadow: var(--ui-rms-glow-hover); transform: translateY(-1px); }
 .sx-root .rms-tab.is-feat:not(.is-on):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .sx-root .rms-tab.is-feat:not(.is-on) { transition: none; } .sx-root .rms-tab.is-feat:not(.is-on):hover { transform: none; } }
+
+/* ---------- Task #542 (premium pass 5.4.2, items 42 and 46, R3, R7, R8): the cards without their count line ----------
+   No "Top 10" tag, crown or "N pass": each card is its name, set in 15 px bold on a 52 px card (the screen's main way in, so it carries the weight the tags
+   did), centred in one row, and →. The featured lists ("Highest-rated …") take the featured tabs' gold frame and glow, with a gold arrow, so they still read
+   as the lists to open first. On a phone the tabs and cards are 44 px to tap. */
+.sx-root .rms-card { min-height: 52px; align-content: center; }
+.sx-root .rms-t { font-size: var(--ui-fs-15); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; color: var(--text); }
+.sx-root .rms-card.is-blocked .rms-t { color: var(--muted); }
+.sx-root .rms-card.is-feat:not(.is-on) { border: 1.5px solid transparent; background: linear-gradient(var(--s1), var(--s1)) padding-box, var(--ui-rms-frame) border-box; box-shadow: var(--ui-rms-glow); }
+.sx-root .rms-card.is-feat:not(.is-on):hover { background: linear-gradient(var(--s1), var(--s1)) padding-box, var(--ui-rms-frame-hover) border-box; box-shadow: var(--ui-rms-glow-hover); }
+.sx-root .rms-card.is-feat .rms-go { color: var(--gold); }
+.sx-root .rms-go.rms-lock { width: 16px; height: 16px; }
+@media (max-width: 760px) {
+  .sx-root .rms-tab, .sx-root .rms-card { min-height: 44px; }
+}

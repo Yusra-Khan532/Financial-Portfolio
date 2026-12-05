@@ -7,7 +7,6 @@ export function Stress({ followed, loading }: { followed: Followed[]; loading: b
   const n = followed.length;
   return (
     <section className="dsh-card dsh-tool" aria-labelledby="dsh-stress">
-      <span className="dsh-new">New</span>
       <h2 id="dsh-stress">Stress Lab</h2>
       <p className="dsh-p">How crude, rupee, inflation and rate shocks would move a company's earnings.{" "}
         {loading ? "" : n === 1 ? "Your stock is not in the nightly run yet." : n ? `None of your ${n} stocks is in the nightly run yet.` : "Follow stocks to see them here once the nightly run covers them."}</p>

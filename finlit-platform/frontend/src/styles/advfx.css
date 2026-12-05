@@ -79,9 +79,9 @@
 /* SHARED §4: the rating words in their colours (light, then readable dark variants) */
 .afx-bw, .pzs-bw { font: 700 var(--fs-13) var(--sans); }
 .afx-bw-strong, .pzs-bw-strong { color: #1f6b45; }
-.afx-bw-healthy, .pzs-bw-healthy { color: #3a7f5a; }
+.afx-bw-healthy, .pzs-bw-healthy { color: #2f6e4d; }   /* task #542 R6: 4.97 : 1 on a striped (s2) row; #3a7f5a gave 3.94 */
 .afx-bw-average, .pzs-bw-average { color: #8a5a0b; }
-.afx-bw-weak, .pzs-bw-weak { color: #b4572f; }
+.afx-bw-weak, .pzs-bw-weak { color: #9a4826; }   /* task #542 R6: 5.17 : 1 on s2; #b4572f gave 3.96 */
 .afx-bw-poor, .pzs-bw-poor { color: #a8342b; }
 .afx-bw-notrated, .pzs-bw-notrated { color: var(--muted); }
 :root[data-theme="dark"] :is(.afx-bw-strong, .pzs-bw-strong) { color: #6fd1a0; }

@@ -444,7 +444,7 @@ describe("Plans (G4)", () => {
     st.plan = "silver";
     await show();
     expect(document.querySelectorAll("button.px-vw")).toHaveLength(3);
-    expect(document.querySelector(".ptk-plan")!.textContent).toBe("Combined");   // task #410
+    expect(document.querySelector(".ptk-plan")).toBeNull();   // task #542 item 16: no plan tag on a page the plan includes
   });
 });
 

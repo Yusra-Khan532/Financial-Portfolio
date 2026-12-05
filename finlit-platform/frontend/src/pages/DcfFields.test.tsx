@@ -13,7 +13,7 @@ vi.mock("../components/Info", () => ({ Info: () => null }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ toast: vi.fn(), has: () => true }) }));
 vi.mock("../lib/auth", () => ({ useAuth: () => ({ user: { id: "1" } }) }));
 vi.mock("../components/PageHeader", () => ({ PageHeader: ({ title }: { title: string }) => <header><h1>{title}</h1></header> }));
-vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
+vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</>, LockTier: () => null }));   // task #542 item 16: the tag shows only when locked
 vi.mock("../charts/With3D", () => ({ With3D: () => null }));
 vi.mock("../components/SearchFilters", () => ({
   useIndexFilter: () => ({ idx: { data: {} }, search: (q: string) => (q ? [["RELIANCE", "Reliance Industries Ltd"], ["TCS", "Tata Consultancy Services Ltd"]] : []) }),

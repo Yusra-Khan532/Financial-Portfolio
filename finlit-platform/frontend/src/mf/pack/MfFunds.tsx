@@ -142,18 +142,18 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
   const capped = capRows(rows, CAP_FUNDS, capOpen), shownRows = capped.shown;
   const th = (c: Col, extraCls = "") => {
     const on = sort.k === c.k;
-    return <th key={c.k} scope="col" className={(c.num ? "r " : "") + extraCls} aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
+    return <th key={c.k} scope="col" className={(c.num ? "r " : "") + (c.k === "name" || c.k === "type" ? "fp-l " : "") + extraCls} aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
       <button type="button" className="mff-sort" onClick={() => setSort({ k: c.k, dir: on && sort.dir === 1 ? -1 : 1 })}>{c.label}{on ? (sort.dir === 1 ? " ▲" : " ▼") : ""}</button>
       {c.help && <Tip text={c.help[0]} how={c.help[1]} label={`About “${c.label}”`} />}{c.hint && <span className={"px-hint" + (c.wrapHint ? " mff-pl403" : "")}>{c.hint}</span>}</th>;
   };
   // task #389 (Your funds 5): the heading row stays under the section bar (or the table's own filter row, which takes the bar's place inside the table)
   const more = capped.capped ? <ShowAll n={rows.length} noun="fund" open={capOpen} onToggle={() => setCapOpen(!capOpen)} className="mff-more" /> : null;
   const fundCell = (h: Holding, buys = false) => (
-    <th scope="row"><Link to={`/funds/${h.code}`} className="mfp-fund">{fundName(h.name) || `Scheme ${h.code}`}</Link>
+    <th scope="row" className="fp-l"><Link to={`/funds/${h.code}`} className="mfp-fund">{fundName(h.name) || `Scheme ${h.code}`}</Link>
       <small className="mfp-sub">{[shortHouse(h.amc), h.plan, optShort(h.option)].filter(Boolean).join(" · ")}{h.folio ? ` · folio ${h.folio}` : ""}{h.firstBought ? ` · first bought ${dateIN(h.firstBought)}` : ""}</small>
       <small className="mfp-isin" title={h.isin ? "ISIN: names the exact plan and option" : h.isinWhy ?? undefined}>{h.isin ?? "No ISIN"}{buys && lots && <LotToggle p={lots} symbol={keyOf(h.id)} />}</small>{view === "overview" && actions(h)}</th>);
   // task #275 (change 8): "Category · type": the category, then the fund type under it ("Sectoral / Thematic", "Equity")
-  const catCell = (h: Holding, tag = false) => <td>{catName(h.categoryLabel) || "–"}{tag && themeTag(h) && <span className="mff-tag">{themeTag(h)}</span>}{h.category && <small className="mfp-sub mff-type">{typeOf(h.category)}</small>}</td>;
+  const catCell = (h: Holding, tag = false) => <td className="fp-l">{catName(h.categoryLabel) || "–"}{tag && themeTag(h) && <span className="mff-tag">{themeTag(h)}</span>}{h.category && <small className="mfp-sub mff-type">{typeOf(h.category)}</small>}</td>;
   const navCell = (h: Holding, cls = "r") => <td className={cls}>{h.nav == null ? "–" : <><b>{rupees(h.nav, true)}</b><small className="mfp-sub">{h.navDate ? shortDate(h.navDate) : ""}</small></>}</td>;
   const overviewRow = (h: Holding) => { const s = h.score; const row = (
     <tr key={h.id} className={TONE(s.label) === "b" ? "mff-weak" : undefined}>{fundCell(h, true)}

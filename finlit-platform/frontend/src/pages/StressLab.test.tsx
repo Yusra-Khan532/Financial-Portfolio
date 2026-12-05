@@ -9,7 +9,7 @@ import fixture from "../../public/demo/stress-page.json";
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
 const st = vi.hoisted(() => ({ gold: true, silver: true, status: 200, body: null as unknown, hang: false, draw: false, picks: [] as { symbol: string; name: string }[], peerStatus: 200, hits: [] as string[][], plan: "", covered: null as string[] | null, bodyStatus: "" }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ has: (t: string) => (t === "gold" ? st.gold : st.silver), upgrade: vi.fn(), toast: vi.fn() }), TIER: { gold: { n: "Gold" }, silver: { n: "Silver" } } }));
-vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</>, TierChip: () => null }));
+vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</>, TierChip: () => null, usePlanLocked: () => false }));
 vi.mock("../components/OutlookPicker", () => ({ OutlookPicker: ({ picks, recents }: { picks?: { symbol: string }[] | null; recents?: boolean }) => <ul aria-label="picker" data-recents={String(recents)}>{(picks ?? []).map((p) => <li key={p.symbol}>{p.symbol}</li>)}</ul> }));
 vi.mock("../stress/stressLab", async (orig) => { const m = await orig<typeof import("../stress/stressLab")>(); return { ...m, mountStressLab: (...a: Parameters<typeof m.mountStressLab>) => { if (st.draw) throw new Error("boom"); return m.mountStressLab(...a); } }; });
 vi.mock("../components/PageHeader", () => ({ PageHeader: () => <header /> }));

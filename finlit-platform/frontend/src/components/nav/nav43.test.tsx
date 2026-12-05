@@ -114,11 +114,13 @@ describe("the pack's page list (data/pages.json), word for word", () => {
     expect([currentPage("/stocks/RELIANCE"), currentPage("/sectors/finance"), currentPage("/sectors/rotation"), currentPage("/research/stress-lab"), currentPage("/funds/screener")])
       .toEqual(["/research", "/sectors", "/sectors/rotation", "/research/stress-lab", "/funds/screener"]);
   });
-  it("NEW shows while the page is new (its launch date passes by itself)", () => {
-    expect(showsNew({ to: "/my-investments" })).toBe(true);
-    expect(showsNew({ to: "/timeline", newUntil: "2026-12-28" }, Date.parse("2026-12-03"))).toBe(true);
-    expect(showsNew({ to: "/timeline", newUntil: "2026-12-28" }, Date.parse("2027-01-03"))).toBe(false);
-    expect(showsNew({ to: "/discover", newUntil: "2026-12-20" }, Date.parse("2026-12-03"))).toBe(false);   // the pack shows no NEW there
+  it("NEW shows for 14 days from the day the page was added (task #542 item 17), then drops by itself", () => {
+    expect(showsNew({ to: "/my-investments" })).toBe(false);   // no day added: no tag
+    expect(showsNew({ to: "/my-investments", added: "2026-11-15" }, Date.parse("2026-12-05T10:00:00+05:30"))).toBe(false);
+    expect(showsNew({ to: "/timeline", added: "2026-11-29" }, Date.parse("2026-12-03"))).toBe(true);
+    expect(showsNew({ to: "/timeline", added: "2026-11-29" }, Date.parse("2026-12-13T23:59:00+05:30"))).toBe(true);
+    expect(showsNew({ to: "/timeline", added: "2026-11-29" }, Date.parse("2026-12-14T00:00:00+05:30"))).toBe(false);
+    expect(showsNew({ to: "/discover", added: "2026-11-20" }, Date.parse("2026-12-03"))).toBe(false);   // the pack shows no NEW there
   });
 });
 
@@ -250,7 +252,7 @@ describe("the side menu (Part D)", () => {
     expect(b.querySelector(".nv-dot")).toBeTruthy();
     fireEvent.click(b);
     expect(screen.getByLabelText("24 new").textContent).toBe("24");
-    expect([...document.querySelectorAll(".nv-fly .nv-new")].map((e) => e.closest(".nv-item")!.querySelector(".nv-row-t")!.textContent)).toEqual(["All my investments", "ETF portfolio"]);
+    expect([...document.querySelectorAll(".nv-fly .nv-new")].map((e) => e.closest(".nv-item")!.querySelector(".nv-row-t")!.textContent)).toEqual([]);   // task #542 item 17: both were added on 15 Nov, so past their 14 days
   });
   it("Help's two rows open Raise a Query and Share feedback", () => {
     show("/dashboard");

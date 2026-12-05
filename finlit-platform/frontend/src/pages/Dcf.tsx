@@ -19,7 +19,7 @@ import { Icon } from "../lib/icons";
 import { useUI } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
 import { csvText, dateIN, nf } from "../lib/format";
-import { Gate } from "../components/Gate";
+import { Gate, LockTier } from "../components/Gate";
 import { Info } from "../components/Info";
 import { DcfIntro, useIntroOpen, useOpenPref } from "../components/DcfIntro";
 import { DcfDisclaimer } from "../components/DcfDisclaimer";
@@ -156,7 +156,7 @@ function CompanyBar({ enabled, onLoad, onClear, loaded, initial }: { enabled: bo
     <section className="card dcx-co" aria-label="Start from a listed company">
       <div className="dcx-cor">
         <div className="dcx-cl">
-          <span className="dcx-cot">Start from a listed company <span className="tier gold">Gold</span></span>
+          <span className="dcx-cot">Start from a listed company <LockTier tier="gold" /></span>
           {chosen ? (
             <div className="dcx-pick">
               <button type="button" className="dcx-pickb" onClick={change} aria-label={`${c.name ?? c.symbol} (${codeText(c.symbol)}) selected. Press to change the company`}>

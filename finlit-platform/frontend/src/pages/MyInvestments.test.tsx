@@ -16,7 +16,7 @@ vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/ap
   apiSend: vi.fn(async (m: string, p: string, body: unknown) => { st.sends.push([m, p, body]); if (p === "/api/me/all-investments") { st.body = body; return st.answer; } return {}; }),
   apiGet: vi.fn(async () => ({ holdings: [] })) }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ has: (p: string) => (p === "silver" ? st.plan !== "basic" : p === "gold" ? st.plan === "gold" : true), upgrade: vi.fn(), toast: vi.fn() }), TIER: { silver: { name: "Silver" }, gold: { name: "Gold" } } }));
-vi.mock("../components/Gate", () => ({ Gate: ({ children, title }: { children: React.ReactNode; title: string }) => (st.plan === "basic" ? <div data-testid="gate">{title}</div> : <>{children}</>) }));
+vi.mock("../components/Gate", () => ({ Gate: ({ children, title }: { children: React.ReactNode; title: string }) => (st.plan === "basic" ? <div data-testid="gate">{title}</div> : <>{children}</>), usePlanLocked: () => false }));
 import { portfolio } from "../lib/portfolio";
 import { MyInvestmentsPage } from "./MyInvestments";
 import { filterRows } from "../myinvest/AllTogether";

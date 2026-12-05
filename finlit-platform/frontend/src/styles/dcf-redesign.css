@@ -293,7 +293,8 @@
 .dcx-mini{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:120;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 24px);padding:10px 12px 10px 16px;border-radius:var(--r-ctl);background:var(--pop-bg);color:#f4efe3;font:var(--fs-14) var(--sans);box-shadow:0 14px 32px -10px #000a;transform:translate(-50%,160%);transition:transform .2s;pointer-events:none}
 .dcx-mini.show{transform:translate(-50%,0);pointer-events:auto}
 .dcx-mini b{font-weight:700;font-variant-numeric:tabular-nums}
-.dcx-mini .dcx-dn{color:#f2878f}.dcx-mini .dcx-up{color:#4fc08c}
+/* the strip is dark in both themes: its own light red/green, set above the .dcx .dcx-dn/.dcx-up !important rule (it gave 2.1 : 1 in light) */
+.dcx .dcx-mini .dcx-dn{color:#f2878f!important}.dcx .dcx-mini .dcx-up{color:#4fc08c!important}
 .dcx-mini button{appearance:none;border:0;border-radius:var(--r-ctl);padding:6px 10px;background:#f4efe3;color:#1c1a15;font:600 var(--fs-13) var(--sans);cursor:pointer}
 @media (max-width:1100px){
   .dcx-ws{grid-template-columns:minmax(300px,360px) minmax(0,1fr)}

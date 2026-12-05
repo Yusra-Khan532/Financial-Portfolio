@@ -32,7 +32,8 @@ describe("Other plans and similar funds", () => {
     const rows = screen.getAllByRole("row").slice(1);
     expect(rows).toHaveLength(5);
     expect(rows.map((r) => r.querySelector(".fsim-rel")!.textContent)).toEqual(["Same AMC", "Same AMC", "Same AMC", "Different AMC", "Different AMC"]);
-    expect(screen.getByText("Top 5")).toBeTruthy();
+    expect(screen.queryByText("Top 5")).toBeNull();   // task #542 R3: no TOP 5 badge on fund pages
+    expect(document.querySelector(".fsim-top")).toBeNull();
   });
   it("each row: fund name, plan and option, AMC, NAV, NAV date and Compare into the site's compare", () => {
     state.v = { ...state.v, data: data(SAME, DIFF) };

@@ -7,7 +7,9 @@ import type { Row } from "../../lib/screener";
 export type HView = "grid" | "map" | "list";
 export type HSort = "up" | "dn" | "mc" | "az";
 export type Cell = { symbol: string; name: string; move: number | null; cap: number; price: number | null };
-export type HIndex = { id: string; label: string; code: string; isNew?: boolean };
+/** The day the midcap indices were added to the heat map: task #542 item 17: NEW for 14 days from the day added (lib/nav newSince). */
+const MID_ADDED = "2026-11-20";
+export type HIndex = { id: string; label: string; code: string; /** the day it was added: New for 14 days (task #542 item 17) */ added?: string };
 
 /** The indices, in the pack's three groups. `code` is the constituent list's key in /api/markets/members (backend screener/catalog INDEX_LISTS). */
 export const GROUPS: { title: string; items: HIndex[] }[] = [
@@ -15,8 +17,8 @@ export const GROUPS: { title: string; items: HIndex[] }[] = [
     { id: "n50", label: "Nifty 50", code: "NIFTY50" }, { id: "next50", label: "Nifty Next 50", code: "NIFTYNEXT50" }, { id: "n100", label: "Nifty 100", code: "NIFTY100" },
     { id: "n200", label: "Nifty 200", code: "NIFTY200" }, { id: "n500", label: "Nifty 500", code: "NIFTY500" }] },
   { title: "Mid and small", items: [
-    { id: "mid50", label: "Nifty Midcap 50", code: "NIFTYMIDCAP50", isNew: true }, { id: "mid100", label: "Nifty Midcap 100", code: "NIFTYMIDCAP100", isNew: true },
-    { id: "mid150", label: "Nifty Midcap 150", code: "NIFTYMIDCAP150", isNew: true }, { id: "midsel", label: "Nifty Midcap Select", code: "NIFTYMIDCAPSELECT" },
+    { id: "mid50", label: "Nifty Midcap 50", code: "NIFTYMIDCAP50", added: MID_ADDED }, { id: "mid100", label: "Nifty Midcap 100", code: "NIFTYMIDCAP100", added: MID_ADDED },
+    { id: "mid150", label: "Nifty Midcap 150", code: "NIFTYMIDCAP150", added: MID_ADDED }, { id: "midsel", label: "Nifty Midcap Select", code: "NIFTYMIDCAPSELECT" },
     { id: "sm50", label: "Nifty Smallcap 50", code: "NIFTYSMALLCAP50" }, { id: "sm100", label: "Nifty Smallcap 100", code: "NIFTYSMALLCAP100" },
     { id: "sm250", label: "Nifty Smallcap 250", code: "NIFTYSMALLCAP250" }, { id: "micro250", label: "Nifty Microcap 250", code: "NIFTYMICROCAP250" },
     { id: "lm250", label: "Nifty LargeMidcap 250", code: "NIFTYLARGEMID250" }, { id: "ms400", label: "Nifty MidSmallcap 400", code: "NIFTYMIDSMALL400" }] },

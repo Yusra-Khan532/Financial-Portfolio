@@ -16,7 +16,8 @@ const C = counts(TERMS, TOPICS);
 
 /** One term as a row that opens: the name, its topic, New or Updated, and the meaning; open, the other parts. */
 function Row({ t, open, onToggle, solo }: { t: Term; open: boolean; onToggle: () => void; solo?: boolean }) {
-  const b = badge(t), body = `gp-b-${t.id}`;
+  // task #542 item 17: no "New" on a row (hundreds of terms are new; the New and updated view lists them); "Updated" stays
+  const b = t.change === "new" ? null : badge(t), body = `gp-b-${t.id}`;
   return (
     <li className={"gp-row" + (open ? " open" : "")} id={t.id}>
       <button type="button" className="gp-rh" aria-expanded={open} aria-controls={body} onClick={onToggle}>

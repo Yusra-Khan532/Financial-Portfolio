@@ -149,7 +149,11 @@ def test_the_industry_board_adds_up_to_the_list_and_a_chip_narrows_it():
 
 def test_the_sectors_group_is_new_and_has_an_intro_with_an_i():
     g = api.GROUP_EXTRA["sectors"]
-    assert g["isNew"] and g["intro"] and len(g["about"]["use"]) == 3
+    assert g["intro"] and len(g["about"]["use"]) == 3
+    # task #542 item 17: NEW for the day it was added and the 14 days after it, then not
+    added = date.fromisoformat(api.GROUP_ADDED["sectors"])
+    assert api._new_since(api.GROUP_ADDED["sectors"], added) and api._new_since(api.GROUP_ADDED["sectors"], date(2026, 12, 3))
+    assert not api._new_since(api.GROUP_ADDED["sectors"], date(2026, 12, 4)) and not api._new_since(None, added)
     words = (g["intro"] + " " + g["about"]["shows"] + " " + " ".join(g["about"]["use"])).lower()
     for w in ("buy", "sell", "hold", "avoid", "best", "target"):
         assert f" {w} " not in f" {words} "

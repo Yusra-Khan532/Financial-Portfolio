@@ -59,10 +59,10 @@ describe("the plan gate", () => {
     expect(document.querySelector(".px-strip")).toBeNull();
     expect(screen.getByText("Track your ETFs")).toBeTruthy();
   });
-  it("Silver sees the page with its own plan on the badge", async () => {
+  it("Silver sees the page with no plan tag: their plan includes it (task #542 item 16, tags only where something is locked)", async () => {
     st.plan = "silver";
     await open();
-    expect(text(".ptk-plan")).toBe("Combined");   // task #410: a Silver-tier account reads as the combined plan
+    expect(document.querySelector(".ptk-plan")).toBeNull();
     expect(document.querySelector(".px-strip")).toBeTruthy();
   });
 });

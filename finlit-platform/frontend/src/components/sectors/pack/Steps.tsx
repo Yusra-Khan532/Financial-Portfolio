@@ -11,6 +11,20 @@ import { PhoneFold } from "../../PhoneFold";
 import { prefs, usePrefs } from "../../../lib/prefs";
 import { StepNumber, useSpxHeads } from "./SecHead";
 
+/** Task #542 (item 48): true while a sideways-scrolling row has more out of view on its right (narrower windows, a portrait monitor), so the row can fade
+ *  its right edge instead of looking cut off ("Standout stocks" against "All sections"); false once it fits or is scrolled to its end. */
+export function useMoreToTheRight(ref: { current: HTMLElement | null }, key: unknown): boolean {
+  const [more, setMore] = useState(false);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const run = () => setMore(el.scrollWidth > el.clientWidth + 1 && el.scrollLeft < el.scrollWidth - el.clientWidth - 1);
+    run(); el.addEventListener("scroll", run, { passive: true });
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(run); ro?.observe(el);
+    return () => { el.removeEventListener("scroll", run); ro?.disconnect(); };
+  }, [ref, key]);
+  return more;
+}
+
 /** One step's blocks; under SpxHeads its number goes first in the title of its first section (task #537, J1). */
 function StepView({ k, n, children }: { k: string; n: number; children: ReactNode }) {
   const [el, setEl] = useState<HTMLDivElement | null>(null);
@@ -57,6 +71,7 @@ export function Steps({ page, view, date, steps, quick, deeper = "Go deeper" }: 
     const el = list.current?.querySelector<HTMLElement>('[aria-current="step"]');
     if (el && list.current && list.current.scrollWidth > list.current.clientWidth) list.current.scrollLeft = el.offsetLeft - (list.current.clientWidth - el.offsetWidth) / 2;
   }, [current]);
+  const ovf = useMoreToTheRight(list, steps.length);
   const go = (k: string, focus = false) => {
     setCurRaw(k); write(store, { mode, cur: k });
     if (mode === "all") { document.getElementById(`sx-step-${k}`)?.scrollIntoView?.({ behavior: "smooth", block: "start" }); return; }
@@ -94,7 +109,7 @@ export function Steps({ page, view, date, steps, quick, deeper = "Go deeper" }: 
       <div className="sx-stepbar" ref={bar}>
         <nav className="sx-stepnav" aria-label="Steps on this page">
           <a className="sx-skip" href={`#sx-step-${current}`} onClick={(e) => { e.preventDefault(); focusStep(current); }}>Skip to this step</a>
-          <ol ref={list}>{steps.map((s, i) => (
+          <ol ref={list} className={ovf ? "is-ovf" : undefined}>{steps.map((s, i) => (
             <Fragment key={s.key}>
               {i > 0 && (i === quick ? <li className="sx-deeper" aria-hidden="true">{deeper}</li> : <li className="sx-step-ar" aria-hidden="true">→</li>)}
               <li><button type="button" className={"sx-step" + (s.key === current ? " on" : "")} aria-current={s.key === current ? "step" : undefined} tabIndex={s.key === current ? 0 : -1}

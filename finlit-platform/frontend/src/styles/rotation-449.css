@@ -74,6 +74,8 @@
 .r49-skip { position: absolute; left: 8px; top: 6px; padding: 6px 10px; background: var(--text); color: var(--s1); border-radius: var(--ui-r-mark); z-index: 2; }
 .r49-skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .r49-steps { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; flex: 1 1 auto; overflow-x: auto; scrollbar-width: none; }
+/* task #542 (item 48): the right edge fades while steps are out of view (Rotation449.tsx sets is-ovf) */
+.r49-steps.is-ovf { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
 .r49-st-li { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
 .r49-ar { color: var(--muted); }
 .r49-deeper { margin: 0 8px; font-size: var(--fs-12); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; white-space: nowrap; }

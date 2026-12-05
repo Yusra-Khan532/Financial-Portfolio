@@ -40,8 +40,10 @@ import "../styles/sectors-pack.css";
 import "../styles/sector-pages.css";
 import "../styles/pulse448.css";
 import "../styles/sectors-premium.css";   // task #537 (dev-47 4.4): the pages' design system, after every sheet it adjusts
+import "../styles/sectors-premium-4.4.2.css";   // task #542 (R10): the team's patch 4.4.2 (pinned Sector and Alert backgrounds, Sector column 200 px, phone cards, Today in one minute under 960 px)
 import { showQuery } from "../lib/sectors";
 import { tw, useShow, useShowWords } from "../lib/groupWords";
+import { newSince } from "../lib/nav";
 
 const TITLE = "Sector Pulse";
 const DESC = tw("Which industries are below trend, which are bouncing back, and which are rising together? Every morning we look at how many stocks in each industry were going up at the latest close.");   // the page's search description
@@ -152,8 +154,9 @@ function SectorPulseBody() {
             { key: "chk", label: "Price checks", line: tw("Against other industries · Against results · What happened next"), content: (
               <SxBox id="sx-chk" store="finlit-sx-box-chk" label="Three checks on the price picture" sub="press one" tabs={[
                 { key: "others", label: tw("Against other industries"), content: <Momentum b={b} mine={mine} /> },
-                { key: "results", label: "Against results", isNew: true, content: <PriceVsResults b={b} mine={mine} /> },
-                { key: "next", label: "What happened next", isNew: true, content: <div><Cycle b={b} /><WhatNext /></div> },
+                { key: "results", label: "Against results", isNew: newSince("2026-11-23"),   // task #542 item 17: NEW for 14 days from the day added (lib/nav newSince)
+                   content: <PriceVsResults b={b} mine={mine} /> },
+                { key: "next", label: "What happened next", isNew: newSince("2026-11-23"), content: <div><Cycle b={b} /><WhatNext /></div> },
               ]} />) },
             { key: "inside", label: tw("Inside an industry"), line: tw("Its 12 strongest stocks, with FinLit Prism"), content: <InsideSector b={b} mine={mine} symbols={symbols} /> },
             { key: "standouts", label: "Standout stocks", line: foldLine.standouts, content: <Standouts b={b} mine={mine} /> },

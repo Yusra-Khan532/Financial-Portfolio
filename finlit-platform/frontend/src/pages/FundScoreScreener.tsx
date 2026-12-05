@@ -124,7 +124,7 @@ function Screener() {
     } finally { setBusy(false); }
   };
   const clearAll = () => setSp(new URLSearchParams());
-  const th = (k: string, label: string, num = true) => <th scope="col" className={num ? "num" : ""} aria-sort={q.sort === k ? (q.dir === "asc" ? "ascending" : "descending") : "none"}><button className="mf-sort" onClick={() => sortBy(k)}>{label}{q.sort === k && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>;
+  const th = (k: string, label: string, num = true, cls = "") => <th scope="col" className={num ? "num" : cls} aria-sort={q.sort === k ? (q.dir === "asc" ? "ascending" : "descending") : "none"}><button className="mf-sort" onClick={() => sortBy(k)}>{label}{q.sort === k && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>;
   const pair = (k: "aum" | "age", name: string) =>
     <RangeRow key={k} label={name} min={q[k][0]} max={q[k][1]} onChange={(end, v) => set({ [k]: end === "min" ? [v, q[k][1]] : [q[k][0], v] })} />;
   const catRows = cats.filter((c) => c.label.toLowerCase().includes(catQ.trim().toLowerCase()));
@@ -205,12 +205,12 @@ function Screener() {
             {active.length > 0 && <div className="scr-chips mfu-active" aria-label="Active filters">{active.map((c) => <button key={c.id} type="button" className="fchip" onClick={() => setSp(queryToParams(clearChip(q, c.id)))}>{c.text} <span aria-hidden="true">×</span><span className="sr-only">remove</span></button>)}<button type="button" className="alx-link" onClick={clearAll}>Clear all</button></div>}
             <HScroll className="scr-tw" label="results table"><table className="mf-table mfu-table scr-t sx-t">
               <caption className="sr-only">Funds with their Mutual Fund Score</caption>
-              <thead><tr><th scope="col"><span className="sr-only">Compare</span></th><th scope="col" className="sx-n">#</th>{th("name", "Fund", false)}{th("final", "Score")}{th("perf", "Performance")}{th("risk", "Risk")}{th("cost", "Cost")}{th("quality", "Quality")}{th("category", "Category", false)}{th("plan", "Plan", false)}{th("aum", "AUM ₹ Cr")}{th("age", "Age")}{th("ter", "Expense %")}{th("r1y", "1Y %")}{th("r3y", "3Y %")}{th("r5y", "5Y %")}<th scope="col"><span className="sr-only">Open</span></th></tr></thead>
+              <thead><tr><th scope="col"><span className="sr-only">Compare</span></th><th scope="col" className="sx-n">#</th>{th("name", "Fund", false, "fp-l")}{th("final", "Score")}{th("perf", "Performance")}{th("risk", "Risk")}{th("cost", "Cost")}{th("quality", "Quality")}{th("category", "Category", false)}{th("plan", "Plan", false)}{th("aum", "AUM ₹ Cr")}{th("age", "Age")}{th("ter", "Expense %")}{th("r1y", "1Y %")}{th("r3y", "3Y %")}{th("r5y", "5Y %")}<th scope="col"><span className="sr-only">Open</span></th></tr></thead>
               <tbody>{(list.data?.items || []).map((it, i) => (
                 <tr key={it.key} className={picked.includes(it.key) ? "sx-sel" : ""}>
                   <td><input type="checkbox" checked={picked.includes(it.key)} disabled={it.kind !== "mf" || (!picked.includes(it.key) && picked.length >= MAX_COMPARE)} onChange={() => tick(it)} aria-label={`Compare ${it.name}`} /></td>
                   <td className="sx-n">{(q.page - 1) * PAGE + i + 1}</td>
-                  <th scope="row" className="mf-name stick"><Link to={link(it)}>{it.name}</Link><small>{it.amc?.replace(/\s*mutual fund\s*$/i, "")}</small></th>
+                  <th scope="row" className="mf-name stick fp-l"><Link to={link(it)}>{it.name}</Link><small>{it.amc?.replace(/\s*mutual fund\s*$/i, "")}</small></th>
                   <td className="num"><b className={"mfs-pv b-" + bandOf(it.final)}>{scoreText(it.final)}</b><small className="mfu-lb">{it.label}{it.status === "PROVISIONAL" ? " · prov." : ""}</small></td>
                   {PILLARS.map(([k]) => <td className="num" key={k}><b className={"mfs-pv b-" + wordBand(it.pillars[k])}>{it.pillars[k] || "—"}</b></td>)}
                   <td>{it.categoryLabel}</td><td>{it.plan}</td>

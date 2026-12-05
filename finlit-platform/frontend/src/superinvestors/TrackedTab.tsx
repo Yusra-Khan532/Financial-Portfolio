@@ -52,12 +52,12 @@ export function LatestMoves({ d, names, onSince }: { d: Tab; names: Record<strin
       </span></div>
       <div className="si-scroll" tabIndex={0} role="region" aria-label="Latest moves, scrolls sideways">
         <table className="si-t sx-t">
-          <thead><tr><th scope="col">Investor</th><th scope="col">Move</th><th scope="col">Company</th><th scope="col" className="n">Stake then → now</th><th scope="col" className="n">Value of the change</th><th scope="col">FinLit Prism</th><th scope="col">Size</th></tr></thead>
+          <thead><tr><th scope="col" className="fp-l">Investor</th><th scope="col">Move</th><th scope="col" className="fp-l">Company</th><th scope="col" className="n">Stake then → now</th><th scope="col" className="n" aria-sort="descending">Value of the change</th><th scope="col">FinLit Prism</th><th scope="col">Size</th></tr></thead>
           <tbody>{rows.slice(0, n).map((m) => (
             <tr key={m.investor + m.symbol}>
-              <td className="sx-inv"><Link to={`/superinvestors/${m.investor}`}>{names[m.investor] ?? m.investorName}</Link></td>
+              <td className="sx-inv fp-l"><Link to={`/superinvestors/${m.investor}`}>{names[m.investor] ?? m.investorName}</Link></td>
               <td><MoveTag m={m.move} /></td>
-              <th scope="row"><Co symbol={m.symbol} name={m.name} asOf={m.asOf} /></th>
+              <th scope="row" className="fp-l"><Co symbol={m.symbol} name={m.name} asOf={m.asOf} /></th>
               <td className="n"><StakeThenNow then={m.stakeThen} now={m.stakeNow} move={m.move} change={m.changePts} /></td>
               <td className="n">{m.changeAbout && m.changeValueCr != null ? "about " : ""}{crore(m.changeValueCr == null ? null : Math.abs(m.changeValueCr))}</td>
               <td><PrismTag p={m.prism} /></td>
@@ -87,10 +87,10 @@ export function TheyAgree({ d, names }: { d: Tab; names: Record<string, string> 
       {rows.length === 0 ? <p className="si-empty">No company has two or more tracked investors in this view.</p> : <>
         <div className="si-scroll" tabIndex={0} role="region" aria-label="Stocks they agree on, scrolls sideways">
           <table className="si-t sx-t">
-            <thead><tr><th scope="col">Company</th><th scope="col">{head}</th><th scope="col" className="n">Combined stake</th><th scope="col">This year</th><th scope="col">FinLit Prism</th><th scope="col">Technical</th><th scope="col">Peers</th><th scope="col" className="n">1-year move</th></tr></thead>
+            <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">{head}</th><th scope="col" className="n">Combined stake</th><th scope="col">This year</th><th scope="col">FinLit Prism</th><th scope="col">Technical</th><th scope="col">Peers</th><th scope="col" className="n">1-year move</th></tr></thead>
             <tbody>{rows.slice(0, n).map((a) => (
               <tr key={a.symbol}>
-                <th scope="row"><Co symbol={a.symbol} name={a.name} size={a.size} /></th>
+                <th scope="row" className="fp-l"><Co symbol={a.symbol} name={a.name} size={a.size} /></th>
                 <td><Who keys={view === "held" ? a.heldBy : view === "added" ? a.addedBy : a.cutBy} names={names} /></td>
                 <td className="n">{a.stake ? pct(a.stake) : "—"}</td>
                 <td>{a.addedBy.length || a.cutBy.length ? <>{a.addedBy.length > 0 && <span className="sx-tu">{a.addedBy.length} new or up</span>}{a.addedBy.length > 0 && a.cutBy.length > 0 && " · "}{a.cutBy.length > 0 && <span className="sx-td">{a.cutBy.length} cut or out</span>}</> : <span className="sx-ts">no change</span>}</td>

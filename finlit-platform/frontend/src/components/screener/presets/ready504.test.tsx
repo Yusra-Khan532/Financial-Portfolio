@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 vi.mock("../../../lib/ui", () => ({ useUI: () => ({ upgrade: vi.fn(), has: () => true, toast: vi.fn() }) }));
-import { Card, PHONE_MAX, ScreensStrip, balancedCols, countText } from "./ScreensStrip";
+import { Card, PHONE_MAX, ScreensStrip, balancedCols } from "./ScreensStrip";
 import { usePresetRoute } from "./usePresetRoute";
 import type { Preset, PresetGroup } from "../../../lib/presets";
 
@@ -23,29 +23,25 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); window.innerWidth = W; });
 const Strip = () => { const r = usePresetRoute(); return <ScreensStrip route={r} />; };
 const mount = () => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={["/advanced-score-screener"]}><Strip /></MemoryRouter></QueryClientProvider>);
 
-describe("S5 / S13 / S16: the card's count line", () => {
-  it("a Top 10 card: [crown] Top 10 at the start of the count line, then '34 pass' (no '· the top 10 first'); no crown beside the title", () => {
-    render(<Card p={P("hl", "Highest-rated large caps", { top10: true, listText: "34 pass · the top 10 first" })} group={G} on={false} planName="Gold" onPick={() => {}} />);
-    const b = screen.getByRole("button"), m = b.querySelector(".rms-m")!;
-    expect(m.firstElementChild!.className).toBe("rms-tag");
-    expect(m.querySelector(".rms-tag .rms-crown")).toBeTruthy();
-    expect(m.textContent).toBe("Top 1034 pass");
-    expect(b.textContent).not.toContain("the top 10 first");
+describe("task #542 (items 9, 42 and 46): the card is its name and →", () => {
+  it("no count line, Top 10 tag, crown, 'N pass' or NEW on a card; the name is the card's only text and its own text stays in its title", () => {
+    render(<Card p={P("hl", "Highest-rated large caps", { top10: true, listText: "34 pass · the top 10 first", isNew: true })} group={G} on={false} planName="Gold" onPick={() => {}} />);
+    const b = screen.getByRole("button");
+    expect(b.querySelector(".rms-m, .rms-tag, .rms-crown, .rms-new")).toBeNull();
+    expect(b.textContent).toBe("Highest-rated large caps→");
     expect(b.querySelector(".rms-t")!.textContent).toBe("Highest-rated large caps");
-    expect(b.querySelector(".rms-t .rms-crown, .rms-t .rms-tag")).toBeNull();
-    expect(b.getAttribute("title")).toBe("Highest-rated large caps");   // the card's own text stays in its title
+    expect(b.getAttribute("title")).toBe("Highest-rated large caps");
   });
-  it("countText strips only what the tag says, and only on a Top 10 card", () => {
-    expect(countText("34 pass · the top 10 first", true)).toBe("34 pass");
-    expect(countText("Top 10 of 131 that pass", true)).toBe("131 that pass");
-    expect(countText("3 industries · 15 companies", false)).toBe("3 industries · 15 companies");
-  });
-  it("NEW ends the count line", () => {
-    render(<Card p={P("sr", "Strong results, sound rating", { count: 155, joined: 1, isNew: true })} group={G} on={false} planName="Gold" onPick={() => {}} />);
-    const m = screen.getByRole("button").querySelector(".rms-m")!;
-    expect(m.lastElementChild!.className).toBe("rms-new");
-    expect(m.textContent).toBe("155 companies · +1NEW");
-    expect(screen.getByRole("button").querySelector(".rms-t .rms-new")).toBeNull();
+  it("the card's CSS: one row (the arrow no longer spans a second, empty row), the name 15 px bold on a 52 px card, the featured cards in the tabs' gold frame with a gold arrow, 44 px on a phone", () => {
+    const base = readFileSync(resolve(__dirname, "../../../styles/readyScreens.css"), "utf8");
+    expect(base).toMatch(/\.rms-go \{ grid-column: 2; color/);
+    expect(base).not.toMatch(/grid-row: 1 \/ 3/);
+    const css = readFileSync(resolve(__dirname, "../../../styles/rms45.css"), "utf8");
+    expect(css).toMatch(/\.sx-root \.rms-card \{ min-height: 52px; align-content: center; \}/);
+    expect(css).toMatch(/\.sx-root \.rms-t \{ font-size: var\(--ui-fs-15\); font-weight: 700;/);
+    expect(css).toMatch(/\.sx-root \.rms-card\.is-feat:not\(\.is-on\) \{ border: 1\.5px solid transparent; background: linear-gradient\(var\(--s1\), var\(--s1\)\) padding-box, var\(--ui-rms-frame\) border-box;/);
+    expect(css).toMatch(/\.sx-root \.rms-card\.is-feat \.rms-go \{ color: var\(--gold\); \}/);
+    expect(css).toMatch(/@media \(max-width: 760px\) \{\s*\.sx-root \.rms-tab, \.sx-root \.rms-card \{ min-height: 44px; \}/);
   });
 });
 
@@ -92,9 +88,8 @@ describe("rms45.css", () => {
     const sels = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@media[^{]+\{/g, "").split("}").map((b) => b.split("{")[0].trim()).filter((x) => x && !x.startsWith("@"));
     for (const sel of sels) for (const one of sel.split(",")) expect(one, one).toMatch(/\.sx-root/);
   });
-  it("S18: a featured tab not picked is the page's background in a gold frame; S16: the Top 10 tag in the bright gold; reduced motion: no lift", () => {
+  it("S18: a featured tab not picked is the page's background in a gold frame (the tokens of the old Top 10 tag stay defined); reduced motion: no lift", () => {
     expect(css).toMatch(/\.sx-root \.rms-tab\.is-feat:not\(\.is-on\) \{[^}]*background: linear-gradient\(var\(--s1\), var\(--s1\)\) padding-box, var\(--ui-rms-frame\) border-box/);
-    expect(css).toMatch(/\.sx-root \.rms-m \.rms-tag \{ color: var\(--ui-rms-tag-ink\); background: linear-gradient\(var\(--ui-rms-tag-top\), var\(--ui-rms-tag-bot\)\)/);
     const tok = readFileSync(resolve(__dirname, "../../../styles/ui-tokens.css"), "utf8");
     expect(tok).toMatch(/--ui-rms-tag-top: rgb\(251, 224, 138\); --ui-rms-tag-bot: rgb\(238, 189, 69\)/);      // the selected "Top rated" tab's gradient
     expect(tok).toMatch(/--ui-rms-tag-top: rgb\(243, 210, 114\); --ui-rms-tag-bot: rgb\(227, 178, 60\)/);      // and its dark-theme gradient

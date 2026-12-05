@@ -154,6 +154,7 @@ describe("the Tools button", () => {
     at("/stocks/RELIANCE", <ToolsButton />);
     const b = screen.getByRole("button", { name: "Tools" });
     expect(b.getAttribute("aria-expanded")).toBe("false");
+    expect(b.textContent).toBe("");   // task #542 (item 50): an icon only; its name is the aria-label
     fireEvent.click(b);
     expect(b.getAttribute("aria-expanded")).toBe("true");
     const menu = screen.getByRole("menu", { name: "Tools" });
@@ -178,10 +179,12 @@ describe("the styles: phone only, compact, 44px taps", () => {
     expect(main.indexOf('import "./styles/mobile-app.css"')).toBeGreaterThan(main.indexOf('import "./styles/phone310.css"'));
     expect(main.indexOf('import "./styles/mobile-app.css"')).toBeLessThan(main.indexOf('import "./styles/overlay.css"'));
   });
-  it("the tabs are 56px, the Tools button 52px and 16px from the edge and the tabs, chips have a 44px tap area", () => {
+  it("the tabs are 56px, the Tools button a 48px round icon (task #542, item 50) 16px from the edge and the tabs, chips have a 44px tap area", () => {
     expect(css).toMatch(/\.ma-tab \{[^}]*min-height: var\(--ui-bar-h\);/);
     expect(css).toMatch(/\.ma-fab \{[^}]*right: 16px; bottom: calc\(var\(--ui-bar-h\) \+ 16px/);
-    expect(css).toMatch(/\.ma-fab \{[^}]*height: 52px;/);
+    expect(css).toMatch(/\.ma-fab \{[^}]*width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;/);
+    expect(css).not.toMatch(/\.ma-fab \{[^}]*height: 52px;/);   // it was a 52px-high pill with "Tools" written in it, at 820 px too
+    expect(css).toMatch(/\.ma-fabp \{[^}]*bottom: calc\(var\(--ui-bar-h\) \+ 16px \+ 48px \+ 10px/);
     expect(css).toMatch(/\.ma-chip::after \{ content: ""; position: absolute; inset: -5px -2px; \}/);
     expect(css).toMatch(/\.ma-fab\.hid \{ transform: translateY\(90px\); opacity: 0; pointer-events: none; \}/);
     expect(css).toMatch(/:root:root footer\.band :is\(\.fcta, \.fcols, \.fslim\) \{ display: none; \}/);
