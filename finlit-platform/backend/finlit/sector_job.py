@@ -1,8 +1,12 @@
-"""`refresh-sectors`: the weekly sector run, on weekend nights (docs/SECTORS.md, docs/JOBS.md).
+"""`refresh-sectors`: the daily sector run, every morning before the market opens (docs/SECTORS.md, docs/JOBS.md).
 
-    1. fetch   (SECTOR_FETCH=1, default) bring the NSE data folder up to date with `python -m finlit_technicals fetch-nse`, in a child process with a time
-               limit. NSE sometimes refuses data-centre servers: that is reported in plain words (run status, /api/sectors/status) and the run carries on
-               with the files already in the folder. It never raises into the supervisor.
+    1. feed    (SECTOR_SOURCE=platform, default) write every complete session newer than the data folder holds from FinLit's own price store (NSE's
+               end-of-day file and Dhan, `daily_candles`) and Dhan's index candles, as the same day files NSE's archive gives (finlit/sector_feed.py).
+               NSE refuses the AWS server, so the board no longer waits on NSE's archive (5 Dec 2026).
+       fetch   (SECTOR_FETCH=1, default) then ask NSE's archive with `python -m finlit_technicals fetch-nse`, in a child process with a time limit, for what
+               only NSE has: corporate actions, symbol changes, the industries of new listings, and any session the feed did not have. NSE refusing
+               this server is reported in plain words (run status, /api/sectors/status) and the run carries on with the files already in the folder.
+               Neither step ever raises into the supervisor.
     2. build   run the finlit_technicals batch into a NEW folder, beside the live one. Nothing the website reads is touched.
     3. check   the new set must be complete (a board, the industry pages, stock files, few errors, not far fewer stocks than before).
     4. swap    rename it into place and repoint `current` in one atomic step (sector_data.publish). A failed or killed run leaves the last good set serving.
@@ -339,7 +343,8 @@ async def expected_data_date(store: Any, now: datetime) -> date:
 
 async def refresh(store: Any, *, env: Optional[Dict[str, str]] = None, force: bool = False, fetch: Optional[bool] = None, symbols: Optional[List[str]] = None,
                   fetch_fn: Optional[Callable[..., Any]] = None, batch_fn: Optional[Callable[..., List[Dict[str, Any]]]] = None,
-                  now: Optional[datetime] = None, levels_fn: Optional[Callable[[Path, Path], Any]] = None) -> Dict[str, Any]:
+                  now: Optional[datetime] = None, levels_fn: Optional[Callable[[Path, Path], Any]] = None,
+                  feed_fn: Optional[Callable[..., Any]] = None) -> Dict[str, Any]:
     """The whole run. Returns the result dict (also recorded). `status`: ok | unchanged | behind | error."""
     env = dict(os.environ if env is None else env)
     now = now or datetime.now(IST)
@@ -354,7 +359,8 @@ async def refresh(store: Any, *, env: Optional[Dict[str, str]] = None, force: bo
         print(busy["reason"], flush=True)
         return busy
     try:
-        res = await _refresh(store, env, nse, out, res, force, fetch, symbols, fetch_fn or run_fetch, batch_fn or default_batch, now, levels_fn or default_levels)
+        res = await _refresh(store, env, nse, out, res, force, fetch, symbols, fetch_fn or run_fetch, batch_fn or default_batch, now, levels_fn or default_levels,
+                             feed_fn)
     except Exception as exc:      # a bug or an out-of-disk must not take the supervisor down, and must be reported in words
         log.exception("refresh-sectors failed")
         res.update(status="error", reason=f"{type(exc).__name__}: {exc}"[:300])
@@ -396,10 +402,16 @@ def read_lock_note(out: Path) -> str:
 
 
 async def _refresh(store, env, nse: Path, out: Path, res: Dict[str, Any], force: bool, fetch: Optional[bool], symbols, fetch_fn, batch_fn, now: datetime,
-                   levels_fn: Callable[[Path, Path], Any] = None) -> Dict[str, Any]:
+                   levels_fn: Callable[[Path, Path], Any] = None, feed_fn: Optional[Callable[..., Any]] = None) -> Dict[str, Any]:
+    if feed_fn is None:
+        from .sector_feed import bring_up_to_date as feed_fn
     problem = folder_problem(nse)
     if problem:
         return {**res, "status": "error", "reason": f"Cannot run: {problem}."}
+    expected = await expected_data_date(store, now)
+    if str(env.get("SECTOR_SOURCE", "platform")).strip().lower() != "nse":
+        res["feed"] = await feed_fn(store, nse, expected)
+        print(f"feed: {res['feed']['status']}: {res['feed']['message']}", flush=True)
     do_fetch = (str(env.get("SECTOR_FETCH", "1")).strip() != "0") if fetch is None else fetch
     if do_fetch:
         timeout = float(env.get("SECTOR_FETCH_MAX_MIN", DEFAULT_FETCH_MIN) or DEFAULT_FETCH_MIN)
@@ -408,7 +420,6 @@ async def _refresh(store, env, nse: Path, out: Path, res: Dict[str, Any], force:
         problem = folder_problem(nse)
         if problem:
             return {**res, "status": "error", "reason": f"Cannot run: {problem}."}
-    expected = await expected_data_date(store, now)
     res["expected"] = expected.isoformat()
     live = sd.live_release(out)
     prev_meta = sd.sector_meta(live)
@@ -420,7 +431,7 @@ async def _refresh(store, env, nse: Path, out: Path, res: Dict[str, Any], force:
         res["unchanged"] = True
         if levels_fn is not None and not has_sectors_view(live):
             res["sectorsView"] = await add_sectors_view(levels_fn, nse, live)
-        return {**res, **_verdict(live_date, expected, built=False, fetch=res["fetch"])}
+        return {**res, **_verdict(live_date, expected, built=False, fetch=res["fetch"], feed=res.get("feed"))}
     stamp = now.strftime("%Y%m%d-%H%M")
     # The full build takes longer than one run of the job on the small server (about 2.5 hours measured on 4 Nov 2026), so the build folder is keyed on the
     # inputs and kept when a run is stopped: the next attempt continues with the parts already finished (SECTOR_RESUME=0 starts afresh every time).
@@ -463,7 +474,7 @@ async def _refresh(store, env, nse: Path, out: Path, res: Dict[str, Any], force:
     sd.publish(building, out, stamp)
     sd.clear_cache()
     res.update(dataDate=new_date.isoformat(), stocks=meta["stocks"], errors=meta["errors"], groups=meta["groups"], stocksCounted=meta["stocks_counted"], release=stamp)
-    return {**res, **_verdict(new_date, expected, built=True, fetch=res["fetch"])}
+    return {**res, **_verdict(new_date, expected, built=True, fetch=res["fetch"], feed=res.get("feed"))}
 
 
 async def import_release(store: Any, folder: str, *, env: Optional[Dict[str, str]] = None, now: Optional[datetime] = None, force: bool = False) -> Dict[str, Any]:
@@ -520,18 +531,20 @@ async def import_release(store: Any, folder: str, *, env: Optional[Dict[str, str
     return res
 
 
-def _verdict(data_date: Optional[date], expected: date, *, built: bool, fetch: Dict[str, Any]) -> Dict[str, Any]:
-    """ok when the data covers the expected session; behind (a failure, so it is retried) when it does not, saying what the download said."""
+def _verdict(data_date: Optional[date], expected: date, *, built: bool, fetch: Dict[str, Any], feed: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """ok when the data covers the expected session; behind (a failure, so it is retried) when it does not, saying what the feed and the download said."""
     if data_date is not None and data_date >= expected:
-        return {"status": "ok" if built else "unchanged", "reason": None if built else f"NSE files unchanged since the live set (data for {data_date})"}
-    cause = ""
+        return {"status": "ok" if built else "unchanged", "reason": None if built else f"price files unchanged since the live set (data for {data_date})"}
+    causes = []
+    if feed:
+        causes.append(f"FinLit's price store: {feed.get('message')}.")
     if fetch.get("status") in ("refused", "failed", "timeout", "partial"):
-        cause = f" The download said: {fetch['message']}"
-    elif fetch.get("status") == "off":
-        cause = " The download is switched off (SECTOR_FETCH=0), so new NSE files must be copied up by hand."
-    else:
-        cause = " NSE had not published a newer file when the download ran (it is tried again)."
-    return {"status": "behind", "reason": f"The data is for {data_date or 'no date'}, the latest session is {expected}.{cause}"[:480]}
+        causes.append(f"NSE's archive: {fetch['message']}")
+    elif not feed and fetch.get("status") == "off":
+        causes.append("The download is switched off (SECTOR_FETCH=0) and so is the feed from FinLit's price store (SECTOR_SOURCE=nse), so new files must be copied up by hand.")
+    elif not feed:
+        causes.append("NSE had not published a newer file when the download ran (it is tried again).")
+    return {"status": "behind", "reason": f"The data is for {data_date or 'no date'}, the latest session is {expected}. {' '.join(causes)}"[:480]}
 
 
 async def finish(store: Any, out: Path, res: Dict[str, Any]) -> None:

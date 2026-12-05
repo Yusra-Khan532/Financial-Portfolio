@@ -455,10 +455,12 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     # only while the sector pages AND the sector job are switched on: with the job switched off by the founder's written exception (SECTORS_JOB), the board keeps the
     # last published data on purpose, and the console already says so as "switched off by configuration" (not a second, red "stale" line)
     if f.get("sector_enabled") and not f.get("sector_job_off"):
-        # the sector job runs on weekend nights (owner, 18 Nov 2026): the board holds the week up to Friday's close. Fresh up to 9 days old (a Friday board
-        # until the next weekend's run), late from 10 (one weekend missed), stale after 13 (two missed)
-        sec = judge_weekly("sectors", "Sector pulse", ["sectors"], f.get("sector_board_date"), today, 9, 13)
-        sec.expected, sec.detail = "the week up to the last Friday's close, built on weekend nights", "board date (the last session it holds)"
+        # the sector job builds every morning on the previous session (5 Dec 2026, finlit/sector_feed.py): a session's board is due by 09:30 IST the next
+        # morning (15 hours after its data is final at 18:30), late from then, stale a day later (a second morning missed)
+        sec = judge_session("sectors", "Sector pulse", ["sectors"], f.get("sector_board_date"), exp, now, 15.0, 24.0, "board date (the last session it holds)")
+        if sec.status == "late" and sec.actual and sec.expected and date.fromisoformat(sec.actual) < _prev_weekday(date.fromisoformat(sec.expected)):
+            sec.status = "stale"      # two or more sessions missing: a second morning was missed, whichever session is due now
+        sec.expected = f"{sec.expected}: the previous session's close, built every morning before the market opens"
         ds.append(sec)
     ds.append(judge_age("prism", "Prism ratings", ["prism"], f.get("prism_newest"), now, 30.0, 60.0))
     ds.append(judge_age("scores", "Retired overall scores (not shown)", ["score"], f.get("scores_newest"), now, 30.0, 60.0))

@@ -28,7 +28,7 @@ from datetime import date, datetime, timedelta
 from typing import Callable, Dict, List, Mapping, Optional, Tuple
 
 
-JOBS_RULE = ('Background jobs NEVER stop. Every scheduled job runs every day and completes every day. Never switch off, pause, skip, disable or weaken a job, its schedule, its time limit or its retries, and never ship a change that leaves a job stopped or unfinished. If a job cannot complete, the cause is fixed the same day. One job stopping, failing or being switched off never stops any other job: the others keep running on the data that is there. Only the founder can make an exception, in writing, for a named job (now: the sector job, which runs only on weekend nights by the owner\'s decision of 18 Nov 2026).')
+JOBS_RULE = ('Background jobs NEVER stop. Every scheduled job runs every day and completes every day. Never switch off, pause, skip, disable or weaken a job, its schedule, its time limit or its retries, and never ship a change that leaves a job stopped or unfinished. If a job cannot complete, the cause is fixed the same day. One job stopping, failing or being switched off never stops any other job: the others keep running on the data that is there. Only the founder can make an exception, in writing, for a named job (now: the sector job, which runs every morning before the market opens and on weekend nights by the owner\'s decisions of 18 Nov and 5 Dec 2026).')
 """The founder's rule for every background job, shown on GET /api/jobs/status and in the Admin Console. Do not weaken it."""
 
 
@@ -95,6 +95,30 @@ def _weekend_nights_next(t: datetime) -> datetime:
 
 WEEKEND_NIGHTS = TimeRule(_weekend_nights, _weekend_nights_next,
                           "runs only on weekend nights, after every other job of the night: Saturday 23:00 to Sunday 08:00 IST, and Sunday 23:00 to Monday 03:30 as a catch-up")
+
+
+# 5 Dec 2026 (owner: "it can be daily updated as well"): the sector job now reads FinLit's own price store (finlit/sector_feed.py) instead of waiting on NSE's
+# archive, so it builds every morning on the previous session's close: from 03:30 IST, after the night's daily jobs, with the last start at 07:30 so a 90-minute
+# run ends by 09:00, before the market opens at 09:15. The weekend nights stay as before (they also give it the long-job lane to itself first, first_in).
+SECTOR_MORNING = ((3, 30), (7, 30))
+
+
+def _sector_hours(t: datetime) -> bool:
+    return _weekend_nights(t) or SECTOR_MORNING[0] <= (t.hour, t.minute) < SECTOR_MORNING[1]
+
+
+def _sector_hours_next(t: datetime) -> datetime:
+    if _sector_hours(t):
+        return t
+    morning = t.replace(hour=SECTOR_MORNING[0][0], minute=SECTOR_MORNING[0][1], second=0, microsecond=0)
+    if morning < t:
+        morning += timedelta(days=1)
+    return min(morning, _weekend_nights_next(t))
+
+
+SECTOR_HOURS = TimeRule(_sector_hours, _sector_hours_next,
+                        "runs every morning from 03:30 IST, after the night's daily jobs, with the last start at 07:30 so it ends before the market opens; "
+                        "also on weekend nights (Saturday 23:00 to Sunday 08:00, Sunday 23:00 to Monday 03:30)")
 
 
 @dataclass(frozen=True)
@@ -374,13 +398,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             prerequisites=("eod-candles", "candles"), probe="lab-scanner", min_gap_min=60, day_rule=_weekdays,
             windows=(W("AFTER_CLOSE", 0, (19, 40)), W("MORNING", 0)), sla=Sla("session", 14), catchup=False,
             what="Trading Lab Setup scanner: the NSE stocks whose latest daily bar matches each of the 23 fixed rules, with each rule's past results on the stock (stored candles only; docs/TRADING-LAB.md)"),
-        # weekend nights only, at the lowest bulk priority (owner, 18 Nov 2026; docs/JOBS.md "The sector job on weekend nights"): one full build a week on the
-        # week's data up to Friday's close; every daily and weekly job of the night goes first; never on a weekday night
+        # every morning on the previous session's close, at the lowest bulk priority (5 Dec 2026; docs/JOBS.md "The sector job"): it reads FinLit's own price
+        # store (finlit/sector_feed.py), so it no longer waits for NSE's archive; every daily job of the night goes first (SECTOR_HOURS). Weekend nights as before
         Job("sectors", ("refresh-sectors",), cls="bulk", priority=95, max_runtime_min=90, weight_mb=SECTORS_WEIGHT_MB, stall_min=45, prerequisites=("technicals",), resumable=True,
-            windows=(W("NIGHT", 120), W("MORNING", 120)), time_rule=WEEKEND_NIGHTS, first_in=WEEKEND_NIGHTS, sla=Sla("hours", 192), owns=("sectors",), catchup=False,
+            windows=(W("NIGHT", 0), W("MORNING", 0)), time_rule=SECTOR_HOURS, first_in=WEEKEND_NIGHTS, sla=Sla("session", 16), owns=("sectors",), catchup=False,
             probe="sectors-view", min_gap_min=60,   # task #192: a live set without the Sectors view gets it added (minutes, same files), in these hours only
-            gate=Gate("SECTORS_JOB", "The sector job is switched off by SECTORS_JOB=off in /opt/finlit/.env.aws: Sector Pulse and Rotation keep the last published data. Remove the line (or set it to on) and restart the jobs container to bring back the weekend build (docs/JOBS.md section 4b)", wants="on", default="on"),   # on since the owner's decision of 18 Nov 2026 (weekend nights only); SECTORS_JOB=off still switches it off
-            what="Sector Pulse: NSE's daily files, then every industry's breadth state, leader flags and ranked stocks, swapped in whole (docs/SECTORS.md)"),
+            gate=Gate("SECTORS_JOB", "The sector job is switched off by SECTORS_JOB=off in /opt/finlit/.env.aws: Sector Pulse and Rotation keep the last published data. Remove the line (or set it to on) and restart the jobs container to bring back the daily build (docs/JOBS.md section 4b)", wants="on", default="on"),   # on since the owner's decision of 18 Nov 2026; daily since 5 Dec 2026; SECTORS_JOB=off still switches it off
+            what="Sector Pulse: the day's prices from FinLit's own store (NSE's end-of-day file and Dhan), then every industry's breadth state, leader flags and ranked stocks, swapped in whole (docs/SECTORS.md)"),
         Job("ingest-flagship", ("ingest", "RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK", "SBIN", "ITC", "LT", "BHARTIARTL", "HINDUNILVR"), cls="bulk",
             priority=15, max_runtime_min=30, weight_mb=300, windows=(W("NIGHT", 144),), sla=Sla("hours", 400), boot=True, resumable=True,
             what="the ten flagship companies first (first start: visitors see them before the long load)"),

@@ -68,7 +68,7 @@ describe("task #448, header, menu and things to know (01 §2 to §5)", () => {
   it("the facts are lines; the backdrop is one line with its i; no fact line starts with ' · '", () => {
     at();
     const lines = [...document.querySelectorAll(".sp-meta .sx-ml")].map((p) => (p.textContent ?? "").replace(/i$/, ""));
-    expect(lines[0]).toMatch(/^Updated every weekend, to the close of Fri 6 Nov 2026$/);   // task #537 (T8): one fact per element
+    expect(lines[0]).toMatch(/^Updated every morning, to the close of Fri 6 Nov 2026$/);   // task #537 (T8): one fact per element
     expect(lines[1]).toBe("1,202 actively traded stocks");
     expect(document.querySelector(".sp-meta time.spx-date")?.getAttribute("datetime")).toBe("2026-11-06");
     expect(lines.some((l) => l.startsWith("Market backdrop: +4.6% Nifty 50 above its long-term average"))).toBe(true);
