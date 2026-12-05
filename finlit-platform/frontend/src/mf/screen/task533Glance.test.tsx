@@ -2,7 +2,7 @@
 // Task #533 (team, 4 Dec 2026, screenshot of /funds/screener with a red box on "Result at a glance ... Show"): "result at a glance shall be hidden at start".
 // The section is closed every time the page opens (desktop and phone), its heading and the Show button stay in view, one line under the heading says what
 // Show opens, Show opens both pictures and Hide closes them again.
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -81,7 +81,9 @@ describe("task #533: Result at a glance is hidden at start", () => {
     for (const r of rules) expect(r.trim()).toMatch(/^\.mfs-glance-h /);
     const src = join(__dirname, "..", "..");
     const users: string[] = [];
-    const walk = (d: string) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (/\.(tsx?|css)$/.test(f) && !/\.test\./.test(f) && readFileSync(p, "utf8").includes("mfs-gl533")) users.push(p.slice(src.length + 1)); } };
+    // the directory entries say what each is (no separate stat before the read)
+    const walk = (dir: string) => { for (const e of readdirSync(dir, { withFileTypes: true })) { const p = join(dir, e.name);
+      if (e.isDirectory()) walk(p); else if (/\.(tsx?|css)$/.test(e.name) && !/\.test\./.test(e.name) && readFileSync(p, "utf8").includes("mfs-gl533")) users.push(p.slice(src.length + 1)); } };
     walk(src);
     expect(users.sort()).toEqual(["pages/MfScreener.tsx", "styles/task533.css"]);
   });
