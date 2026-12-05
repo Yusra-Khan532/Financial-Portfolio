@@ -99,7 +99,7 @@ function SectorPulseBody() {
   const few = b?.too_few_stocks ?? [], nseInd = tax.data?.industries.length ?? null;
   const meta = b ? <>
     {/* task #537 (T8): one fact per line, never broken inside; the date is a <time> */}
-    <p className="sx-ml">Updated every weekend, to the close of <time className="spx-date" dateTime={b.date}>{d ? `${WEEKDAY[d.getUTCDay()]} ${b.date_label ?? b.date}` : b.date}</time></p>
+    <p className="sx-ml">Updated every morning, to the close of <time className="spx-date" dateTime={b.date}>{d ? `${WEEKDAY[d.getUTCDay()]} ${b.date_label ?? b.date}` : b.date}</time></p>
     <p className="sx-ml">{b.universe ? b.universe.counted_in_groups_with_reading.toLocaleString("en-IN") : b.stocks_counted.toLocaleString("en-IN")} actively traded stocks<Tip text="Only actively traded, established stocks are counted, so a few rarely traded names cannot swing the reading. The list is reviewed once a month." label="About “actively traded stocks”" /></p>
     {show === "sectors"
       ? <p className="sx-ml">{sectorsLine(b)}<Tip text="Each group is one of NSE's 22 sectors, read with all its industries together. A sector with too few actively traded stocks for a steady reading is listed under Too small." label="About “NSE sectors”" /></p>

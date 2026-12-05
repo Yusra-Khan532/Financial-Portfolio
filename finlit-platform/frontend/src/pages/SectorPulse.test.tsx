@@ -36,7 +36,7 @@ describe("Sector Pulse, the pack's header", () => {
   it("has the title, the date line from the board, the two page tabs, the view switch, Find and the Market backdrop", () => {
     at();
     expect(screen.getByRole("heading", { level: 1, name: "Sector Pulse" })).toBeTruthy();
-    expect(document.body.textContent).toContain("Updated every weekend, to the close of Fri 6 Nov 2026");   // task #537 (T8): one fact per line
+    expect(document.body.textContent).toContain("Updated every morning, to the close of Fri 6 Nov 2026");   // task #537 (T8): one fact per line
     expect(document.body.textContent).toContain("1,202 actively traded stocks");
     expect(document.body.textContent).toContain("59 NSE industries, read as 38 groups");   // task #448 (01 §2)
     expect(screen.getByRole("button", { name: "About “NSE industries”" })).toBeTruthy();
@@ -281,7 +281,7 @@ describe("task #537 (dev pack 47: S1, J1, H1, T8): one section header", () => {
   it("T8: one fact per element, the date a <time>", () => {
     at();
     const facts = [...document.querySelectorAll(".sp-meta .sx-ml")].map((p) => (p.textContent ?? "").replace(/i$/, ""));
-    expect(facts.slice(0, 2)).toEqual(["Updated every weekend, to the close of Fri 6 Nov 2026", "1,202 actively traded stocks"]);
+    expect(facts.slice(0, 2)).toEqual(["Updated every morning, to the close of Fri 6 Nov 2026", "1,202 actively traded stocks"]);
     expect(facts.every((f) => !f.includes(" · "))).toBe(true);
     expect(document.querySelector(".sp-meta time.spx-date")?.textContent).toBe("Fri 6 Nov 2026");
   });

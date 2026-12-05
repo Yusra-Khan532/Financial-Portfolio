@@ -347,6 +347,6 @@ export const ROT_WORDS: [string, string][] = [
   ["Taking part", ("How many of the industry's stocks are above their medium-term trend: Most, Some or Few. A lead most stocks share is broad")],
   ["Path", ("The route an industry's dot took on the map over the last 8 weekly closes")],
   ["% ahead or behind", ("+5% means the industry did 5% better than the average group over that time; −5%, 5% worse")],
-  ["Sector Pulse", ("Our other sector page: it counts how many of each industry's stocks are rising, updated every weekend")],
+  ["Sector Pulse", ("Our other sector page: it counts how many of each industry's stocks are rising, updated every morning")],
 ];
 export { LEVEL, nextBox };
