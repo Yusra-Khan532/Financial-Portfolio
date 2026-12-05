@@ -67,11 +67,16 @@ function TickerCard({ id, s, anchor, slug, sector: sectorIn }: { id: string; s: 
   const sector = sectorIn ?? scope.sector ?? cls.data?.sector ?? null;
   const name = shortName(s.name ?? hit?.name);
   useLayoutEffect(() => {
-    const el = card.current; if (!el) return;
-    const r = anchor.getBoundingClientRect(), cw = el.offsetWidth, ch = el.offsetHeight, vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
-    let y = r.bottom + 8; if (y + ch > vh - 8) y = Math.max(8, r.top - ch - 8);
-    const next = { left: Math.round(Math.min(vw - cw - 8, Math.max(8, r.left))), top: Math.round(y) };
-    setPos((p) => (p && p.left === next.left && p.top === next.top ? p : next));
+    const place = () => {
+      const el = card.current; if (!el) return;
+      const r = anchor.getBoundingClientRect(), cw = el.offsetWidth, ch = el.offsetHeight, vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
+      let y = r.bottom + 8; if (y + ch > vh - 8) y = Math.max(8, r.top - ch - 8);
+      const next = { left: Math.round(Math.min(vw - cw - 8, Math.max(8, r.left))), top: Math.round(y) };
+      setPos((p) => (p && p.left === next.left && p.top === next.top ? p : next));
+    };
+    place();
+    addEventListener("scroll", place, { passive: true, capture: true });     // follows its ticker while a focus scrolls it into view
+    return () => removeEventListener("scroll", place, { capture: true });
   }, [anchor, r6, sub, sector, name]);
   const figs = r6 != null
     ? <span className="spx-hc-f"><em className={r6 >= 0 ? "up" : "dn"}>{signedPct(r6)}</em> in 6 months{quarter ? ` · ${quarter}` : ""}{peer ? ` · ${peer}` : ""}</span>
@@ -99,7 +104,8 @@ export function Ticker({ s, logo = true, cls = "sp-sym", children, slug, sector 
   const id = "spx-hc-" + useId().replace(/:/g, "");
   useEffect(() => {
     if (!open) return;
-    const off = () => setOpen(false);
+    const at = Date.now();
+    const off = () => { if (Date.now() - at > 300) setOpen(false); };   // a focus that scrolls the ticker into view does not close its own card
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
     addEventListener("scroll", off, { passive: true, capture: true }); addEventListener("keydown", esc);
     return () => { removeEventListener("scroll", off, { capture: true }); removeEventListener("keydown", esc); };
