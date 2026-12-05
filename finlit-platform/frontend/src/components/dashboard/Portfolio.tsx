@@ -5,6 +5,7 @@
 import { useMemo } from "react";
 import { Link } from "react-router";
 import type { Row } from "../../lib/screener";
+import { nseLevels } from "../../lib/nseTaxonomy";
 import { useUI } from "../../lib/ui";
 import { Card, Rows } from "./parts";
 import { capBucket, SIZE_SHORTS, type SizeShort } from "../../lib/capBuckets";
@@ -29,7 +30,7 @@ export function finlitSizes(rows: Row[]): Map<string, SizeShort> {
 
 export type Glance = {
   count: number; scored: number; avgPrism: number | null; colours: { g: number; o: number; r: number; n: number };
-  parts: { key: string; label: string; value: number | null }[]; sectors: number; largest: { name: string; count: number } | null; sizes: { label: string; count: number }[];
+  parts: { key: string; label: string; value: number | null }[]; industries: number; largest: { name: string; count: number } | null; sizes: { label: string; count: number }[];
 };
 export function glance(held: string[], rows: Row[]): Glance {
   const by = new Map(rows.map((r) => [r.symbol, r])), sizeOf = finlitSizes(rows);
@@ -37,15 +38,17 @@ export function glance(held: string[], rows: Row[]): Glance {
   const finals = mine.map((r) => num(r.prism_final));
   const colours = { g: 0, o: 0, r: 0, n: held.length - mine.length };
   for (const v of finals) colours[colourOf(v)] += 1;
-  const sectors = new Map<string, number>();
-  for (const r of mine) sectors.set(r.sector || "Not classified", (sectors.get(r.sector || "Not classified") ?? 0) + 1);
-  const largest = [...sectors.entries()].sort((a, b) => b[1] - a[1])[0];
+  // task #542 (item 66): the count is of NSE's industries (the names and the count Sector Pulse uses), and says "industries"; it counted the provider's
+  // finer industry names and called them sectors, so its number never matched Sector Pulse's
+  const industries = new Map<string, number>();
+  for (const r of mine) { const k = r.cls_industry || nseLevels(r.nse_industry)?.industry || "Not classified"; industries.set(k, (industries.get(k) ?? 0) + 1); }
+  const largest = [...industries.entries()].sort((a, b) => b[1] - a[1])[0];
   const sizes = new Map<string, number>();
   for (const r of mine) { const s = sizeOf.get(r.symbol); if (s) sizes.set(s, (sizes.get(s) ?? 0) + 1); }
   return {
     count: held.length, scored: finals.filter((v) => v != null).length, avgPrism: avg(finals), colours,
     parts: PARTS.map(([k, label, key]) => ({ key, label, value: avg(mine.map((r) => num(r[k]))) })),
-    sectors: sectors.size, largest: largest ? { name: largest[0], count: largest[1] } : null,
+    industries: industries.size, largest: largest ? { name: largest[0], count: largest[1] } : null,
     sizes: SIZE_SHORTS.filter((l) => sizes.get(l)).map((l) => ({ label: l, count: sizes.get(l)! })),
   };
 }
@@ -55,7 +58,7 @@ export function PortfolioGlance({ held, rows, loading }: { held: string[]; rows:
   const { has } = useUI();
   if (!held.length) return (
     <Card id="portfolio" title="Your equity at a glance">
-      <div className="dsh-empty"><b>No shares added yet</b><p>Add the shares you hold to see their average score, score colours and sector spread.</p><Link className="dsh-btn" to="/holdings">Add your shares</Link></div>
+      <div className="dsh-empty"><b>No shares added yet</b><p>Add the shares you hold to see their average score, score colours and industry spread.</p><Link className="dsh-btn" to="/holdings">Add your shares</Link></div>
     </Card>
   );
   const total = Math.max(1, g.colours.g + g.colours.o + g.colours.r + g.colours.n);
@@ -84,7 +87,7 @@ export function PortfolioGlance({ held, rows, loading }: { held: string[]; rows:
           <div className="dsh-pg-parts">{g.parts.map((p) => (
             <div className="dsh-pg-part" key={p.label}><span>{p.label}</span><span className="t" aria-hidden="true"><i className={colourOf(p.value)} style={{ width: `${p.value ?? 0}%` }} /></span><b>{p.value ?? "—"}</b></div>))}</div></div>
         </>}
-        <div className="dx-gl-c"><p className="dsh-note dsh-pg-spread">{g.sectors} {g.sectors === 1 ? "sector" : "sectors"}{g.largest && g.sectors > 1 ? `, the largest holds ${g.largest.count} of ${g.count}` : ""}{sizeLine ? ` · ${sizeLine} ${g.sizes.reduce((a, b) => a + b.count, 0) === 1 ? "company" : "companies"}` : ""}</p>
+        <div className="dx-gl-c"><p className="dsh-note dsh-pg-spread">{g.industries} {g.industries === 1 ? "industry" : "industries"}{g.largest && g.industries > 1 ? `, the largest holds ${g.largest.count} of ${g.count}` : ""}{sizeLine ? ` · ${sizeLine} ${g.sizes.reduce((a, b) => a + b.count, 0) === 1 ? "company" : "companies"}` : ""}</p>
         <Link className="dsh-link foot" to="/holdings">Open Equity portfolio →</Link></div>
         {g.scored > 0 && (() => { const v = (l: string) => g.parts.find((p) => p.label.startsWith(l))?.value ?? null; const c = portfolioCard({ growth: v("Growth"), valuation: v("Valuation"), quality: v("Quality"), risk: v("Risk") }); return c ? <div className="dx-gl-d"><div className="sp dsh-cards dsh-cards-after"><DashCards items={[c]} scope="portfolio" /></div></div> : null; })()}
       </>}

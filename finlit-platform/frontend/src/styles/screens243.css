@@ -183,18 +183,16 @@
 .psx3-rot.is-ahead_slowing { color: #7A5B16; background: rgba(201, 162, 78, .16); }
 .psx3-rot.is-behind_gaining { color: #1F5FA8; background: rgba(47, 111, 192, .12); }
 .psx3-rot.is-behind_slipping { color: #A33A44; background: rgba(217, 114, 124, .14); }
-.psx3-pls { color: var(--text); background: var(--s2); }
-.psx3-pls.is-thrust_c, .psx3-pls.is-thrust_cap, .psx3-pls.is-confirmed { color: #1F6B49; background: rgba(46, 139, 87, .12); }
-.psx3-pls.is-washout { color: #A33A44; background: rgba(217, 114, 124, .14); }
-.psx3-pls.is-fading { color: #7A5B16; background: rgba(201, 162, 78, .16); }
+/* task #542 (item 67): the Pulse chip in Sector Pulse's colour (--pls, set from lib/pulsePack COLOUR by ScreenView): a dot of the colour, a wash of it, the text in ink */
+.psx3-pls { --pls: var(--faint); color: var(--text); background: color-mix(in srgb, var(--pls) 20%, transparent); border-color: color-mix(in srgb, var(--pls) 55%, transparent); }
+.psx3-pls::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: var(--pls); vertical-align: 0; }
 .psx3-peer.is-leader { color: #1F6B49; background: rgba(46, 139, 87, .12); }
 .psx3-peer.is-in-line { color: var(--muted); border-color: var(--border); }
 .psx3-peer.is-laggard { color: #A33A44; background: rgba(217, 114, 124, .14); }
-:root[data-theme="dark"] .psx3-rot.is-ahead_gaining, :root[data-theme="dark"] .psx3-pls.is-thrust_c, :root[data-theme="dark"] .psx3-pls.is-thrust_cap,
-:root[data-theme="dark"] .psx3-pls.is-confirmed, :root[data-theme="dark"] .psx3-peer.is-leader { color: #7FD8A6; background: rgba(46, 125, 87, .22); }
-:root[data-theme="dark"] .psx3-rot.is-ahead_slowing, :root[data-theme="dark"] .psx3-pls.is-fading { color: var(--gold); background: rgba(233, 185, 73, .16); }
+:root[data-theme="dark"] .psx3-rot.is-ahead_gaining, :root[data-theme="dark"] .psx3-peer.is-leader { color: #7FD8A6; background: rgba(46, 125, 87, .22); }
+:root[data-theme="dark"] .psx3-rot.is-ahead_slowing { color: var(--gold); background: rgba(233, 185, 73, .16); }
 :root[data-theme="dark"] .psx3-rot.is-behind_gaining { color: #9CC3FF; background: rgba(47, 111, 192, .22); }
-:root[data-theme="dark"] .psx3-rot.is-behind_slipping, :root[data-theme="dark"] .psx3-pls.is-washout, :root[data-theme="dark"] .psx3-peer.is-laggard { color: #F2A0A6; background: rgba(217, 114, 124, .18); }
+:root[data-theme="dark"] .psx3-rot.is-behind_slipping, :root[data-theme="dark"] .psx3-peer.is-laggard { color: #F2A0A6; background: rgba(217, 114, 124, .18); }
 .psx3-twn { display: inline-flex; align-items: baseline; gap: 2px; min-width: 46px; justify-content: flex-end; font: 700 var(--fs-14)/1.4 var(--sans); }
 .psx3-twn small { font: 400 var(--fs-12) var(--sans); color: var(--muted); }
 .psx3-twn.is-3, .psx3-twn.is-4 { color: #1F6B49; } :root[data-theme="dark"] .psx3-twn.is-3, :root[data-theme="dark"] .psx3-twn.is-4 { color: #7FD8A6; }

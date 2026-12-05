@@ -15,6 +15,7 @@ import { INFO_BOARD, PsxInfo } from "./PsxInfo";
 import { Shine } from "./ScreensStrip";
 import { AdvScreenMenus, advChips } from "./AdvScreenFilters";
 import { pulseWord } from "../../../lib/pulseWords";
+import { CORNER_WORD } from "../../../lib/rotation";
 import "../../../styles/screens243.css";
 import { useScreenTable } from "./screenTable";
 
@@ -194,7 +195,7 @@ export function FilterChips({ f }: { f: FilterSet }) {
 /** Task #325 (file 25, section 1 row 6): the industries on a sector screen's list in one row: the six largest as chips with their counts, the rest under
  *  "+N more", and every industry's Sector Rotation and Sector Pulse reading behind the i button (and on each chip's hover). Was nine cards in three rows. */
 export const BOARD_SHOWN = 6;
-const reading = (c: BoardChip) => [c.rotation, pulseWord(c.pulseCode, c.pulse)].filter(Boolean).join(" · ");
+const reading = (c: BoardChip) => [(c.corner && CORNER_WORD[c.corner]) || c.rotation, pulseWord(c.pulseCode, c.pulse)].filter(Boolean).join(" · ");   // task #542 (item 67): the box named from its code
 export function IndustryBoard({ board, on, onPick }: { board: BoardChip[]; on: string | null; onPick: (c: BoardChip) => void }) {
   const total = board.reduce((a, c) => a + c.n, 0);
   const top = board.slice(0, BOARD_SHOWN), more = board.slice(BOARD_SHOWN);
