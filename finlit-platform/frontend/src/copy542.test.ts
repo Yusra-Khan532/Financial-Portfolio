@@ -104,3 +104,36 @@ describe("task #542 item 58 (line 73): every plans link goes to /plans", () => {
     expect(src("./stock/StockPage.tsx")).toMatch(/<p className="rp-plans" id="plans">[^\n]*<Link to="\/plans">/);
   });
 });
+
+describe("task #542 lines 115-134: page wording in sentence case, from the page source", () => {
+  it("line 115: the DCF calculator's browser tab and title are both 'DCF valuation calculator'", () => {
+    const s = src("./pages/Dcf.tsx");
+    expect(s).toContain('useDocTitle("DCF valuation calculator"');
+    expect(s).toContain('title="DCF valuation calculator"');
+    expect(s).not.toContain('useDocTitle("Fair value calculator"');
+  });
+  it("line 119: the FII & DII streak reads '2 days selling', not '2 Days Selling'", () => {
+    const s = src("./pages/FiiDii.tsx");
+    expect(s).toContain('{s.days === 1 ? "day" : "days"}</span>{" "}');
+    expect(s).not.toContain('"Day" : "Days"');
+    expect(s).not.toContain('"Buying" : "Selling"');
+  });
+  it("lines 120 and 122: month and column headings show as written, not set in capitals", () => {
+    expect(src("./styles/macro.css")).toMatch(/\.mc-heat th \{[^}]*text-transform: none;/);
+    expect(src("./superinvestors/Follow.tsx")).toContain("Tracked investors and their latest move</th>");
+    expect(src("./styles/superinvestors.css")).toMatch(/table\.si-t thead th \{[^}]*text-transform: none;/);
+  });
+  it("lines 128-129: Services and Blog titles in sentence case", () => {
+    const site = src("./content/site.ts");
+    for (const n of ["Wealth planning", "Family financial planning", "Global investing", "Portfolio review & stock selection", "0 → 1 investing"]) expect(site, n).toContain(`name: "${n}"`);
+    expect(site).not.toMatch(/name: "(Wealth Planning|Family Financial Planning|Global Investing)"/);
+    const blog = src("./pages/Blog.tsx");
+    expect(blog).toContain(">Long-form articles on investing, finance and markets</h1>");
+    expect(blog).not.toContain("Long-Form Articles");
+  });
+  it("line 134: the Full table subtitle is 'Grouped by box, strongest rank first.'", () => {
+    const s = src("./components/rotation/pack/RotationTable.tsx");
+    expect(s).toContain('sub={rw("Grouped by box, strongest rank first.")}');
+    expect(s).not.toContain("Click an industry for its summary");
+  });
+});
