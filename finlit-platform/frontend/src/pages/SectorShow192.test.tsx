@@ -86,7 +86,7 @@ describe("Sector Pulse: Show: Sectors | Industries", () => {
     at(<SectorPulsePage />, "/sectors");
     const h2 = screen.getAllByRole("heading", { level: 2 }).map((h) => (h.textContent ?? "").replace(/^\d(?=[A-Z])/, "").replace(/i$/, ""));   // task #537: the step number sits first in the title
     expect(h2).toEqual(expect.arrayContaining(["Today in one minute", "Momentum and strength, side by side"]));
-    expect(screen.getByTestId("no-shares").textContent).toContain("See your own sectors here first. Add your shares or a watchlist, and both pages show them first.");   // task #448: no shares, no Your step (wording: task #537, T1)
+    expect(screen.getByTestId("no-shares").textContent).toContain("Add them and both pages show your sectors first.");   // task #448: no shares, no Your step
     // task #333: the closed rows and the second box's tabs are worded for sectors too
     expect(h2).toContain("Standout stocks in weak sectors");   // task #448: step 6, no longer a closed row
     expect(within(screen.getByRole("tablist", { name: "Three checks on the price picture" })).getAllByRole("tab").map((t) => t.textContent)).toContain("1Against other sectors");
@@ -98,7 +98,7 @@ describe("Sector Pulse: Show: Sectors | Industries", () => {
     const tabs = screen.getByRole("navigation", { name: "Sector pages" });
     expect(within(tabs).getByRole("link", { name: "Sector Rotation" }).getAttribute("href")).toBe("/sectors/rotation?show=sectors");
     const groupLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("a[href^='/sectors/']")).map((a) => a.getAttribute("href")!).filter((h) => !h.startsWith("/sectors/rotation"));
-    expect(groupLinks.length).toBeGreaterThan(2);   // task #537 (T9): Today draws charts, not one link per group
+    expect(groupLinks.length).toBeGreaterThan(5);
     expect(groupLinks.every((h) => h.endsWith("?show=sectors"))).toBe(true);
   });
   it("Industries switches the board, the words and the link", () => {
@@ -109,7 +109,7 @@ describe("Sector Pulse: Show: Sectors | Industries", () => {
     expect(st.asked).toContain("board:industries");
     expect(document.body.textContent).toMatch(/(\d+ NSE industries, read as )?38 groups/);   // task #448 (01 §2): "59 NSE industries, read as 38 groups" once the taxonomy is in
     expect(screen.getByRole("button", { name: "About “NSE industries”" })).toBeTruthy();
-    expect(screen.getByTestId("no-shares").textContent).toContain("See your own industries here first.");   // task #448: the words follow the view
+    expect(screen.getByTestId("no-shares").textContent).toContain("Add them and both pages show your industries first.");   // task #448: the words follow the view
     const groupLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("a[href^='/sectors/']")).map((a) => a.getAttribute("href")!).filter((h) => !h.startsWith("/sectors/rotation"));
     expect(groupLinks.some((h) => h.includes("show=sectors"))).toBe(false);
   });

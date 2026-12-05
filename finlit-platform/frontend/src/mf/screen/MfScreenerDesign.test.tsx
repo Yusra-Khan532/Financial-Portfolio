@@ -42,6 +42,8 @@ vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect()
 const Where = () => <output data-testid="loc">{useLocation().search}</output>;
 const mount = (at = "/funds/screener") => { const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } }); return render(<QueryClientProvider client={qc}><MemoryRouter initialEntries={[at]}><Routes><Route path="*" element={<><MfScreenerPage /><Where /></>} /></Routes></MemoryRouter></QueryClientProvider>); };
 const panel = () => screen.getByRole("complementary", { name: "Filters" });
+/** Task #533: Result at a glance is closed on arrival; Show opens it. */
+const openGlance = () => fireEvent.click(screen.getByRole("button", { name: "Show" }));
 const setNarrow = (on: boolean) => vi.stubGlobal("matchMedia", (q: string) => ({ matches: on && q.includes("max-width: 900px"), media: q, addEventListener() {}, removeEventListener() {} }));
 const css = readFileSync(join(__dirname, "..", "..", "styles", "mfscreen.css"), "utf8");
 beforeEach(() => { st.calls = []; st.gold = true; setNarrow(false); try { localStorage.clear(); } catch { /* none */ } });
@@ -124,10 +126,11 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
     fireEvent.click(within(screen.getByLabelText("Active filters")).getByRole("button", { name: "Remove filter: Still publishing" }));
     await waitFor(() => expect(screen.getByTestId("loc").textContent).toBe(""));
   });
-  it("C-6 Result at a glance is open on arrival with both parts, and Hide hides it", async () => {
-    try { localStorage.setItem("finlit.ui.mfscreen.glance", JSON.stringify({ v: 1, d: false })); } catch { /* none */ }
+  it("C-6 Result at a glance has both parts behind Show / Hide (task #533: closed on arrival, Show opens it, Hide closes it)", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
     expect(screen.getByRole("heading", { name: "Result at a glance" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Return against risk" })).toBeNull();
+    openGlance();
     expect(screen.getByRole("heading", { name: "Return against risk" })).toBeTruthy(); expect(screen.getByRole("heading", { name: "Where the money is moving" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Hide" }));
     expect(screen.queryByRole("heading", { name: "Return against risk" })).toBeNull();
@@ -135,7 +138,7 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
     expect(screen.getByRole("heading", { name: "Return against risk" })).toBeTruthy();
   });
   it("C-7 dots coloured by type with a legend, a dashed 0% line, signed axis labels and a label on hover or focus; the 'does not rank it' note stays", async () => {
-    mount(); await screen.findAllByText("Alpha Mid Cap Fund");
+    mount(); await screen.findAllByText("Alpha Mid Cap Fund"); openGlance();
     const fig = document.querySelector(".mfs-fig")!;
     expect([...fig.querySelectorAll(".dot")].map((d) => d.getAttribute("class"))).toEqual(["dot t-equity", "dot t-debt", "dot t-hybrid"]);
     expect([...fig.querySelectorAll(".mfs-sc-key li")].map((l) => l.textContent)).toEqual(["Equity", "Hybrid", "Debt"]);
@@ -151,7 +154,7 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
     expect(RISK_RETURN_HELP.what! + " " + RISK_RETURN_HELP.read!).toMatch(/Across: volatility, 3 years · Up: return, 3 years a year\. .*does not rank it/);
   });
   it("C-8 flow bars diverge from a centre line on one scale, largest first; a category far above the rest is drawn to the edge and marked 'bar cut'", async () => {
-    mount(); await screen.findAllByText("Alpha Mid Cap Fund");
+    mount(); await screen.findAllByText("Alpha Mid Cap Fund"); openGlance();
     const list = screen.getByRole("list", { name: /Net flow by category/ });
     expect([...list.querySelectorAll(".mfs-fl-n")].map((x) => x.textContent)).toEqual(["Liquid", "Flexi Cap", "FoF Overseas"]);
     expect([...list.querySelectorAll(".mfs-fl-v")].map((x) => x.textContent)).toEqual(["+₹70,534 Cr", "+₹4,980 Cr", "−₹370 Cr"]);

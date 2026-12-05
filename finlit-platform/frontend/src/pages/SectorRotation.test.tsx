@@ -81,22 +81,13 @@ describe("Sector Rotation, Simple view (developer file 31)", () => {
     expect(got.at(-1)).toMatch(/^Inside an industry: its strongest stocks, with FinLit Prism/);
     expect(said()).not.toMatch(BANNED);
   });
-  it("Today: the headline is a coloured chip, the moves, last week against this week by box, this week's ranking, and the callouts cut to two (task #537, T9, J5)", () => {
+  it("Today: the headline is a coloured chip, the counts are four tiles and the callouts are cut to two", () => {
     at();
-    const chip = document.querySelector("#sx-today .spx-verdict .sx-hl");
+    const chip = document.querySelector("#sx-today .sp-lead .sx-hl");
     expect(chip?.textContent).toBe("Leadership is shifting.");
     expect(chip?.className).toMatch(/sx-hl-(bad|watch|good)/);
-    expect([...document.querySelectorAll("#sx-today .spx-mv > li:not(.spx-i-li)")].map((li) => li.querySelector("span")!.textContent)).toEqual(["to a better box", "to a weaker box", "may move next week"]);
-    expect(document.querySelectorAll("#sx-today .spx-legend-l li").length).toBe(4);   // one per box
-    // this week's ranking: one square per ranked group in rank order, the top 3 and bottom 3 named as links
-    const sq = [...document.querySelectorAll<HTMLElement>("#sx-today .spx-lad > i")];
-    expect(sq.map((i) => Number(i.textContent))).toEqual(sq.map((_, k) => k + 1));
-    expect(sq.every((i) => i.getAttribute("role") === "link" && i.tabIndex === 0)).toBe(true);
-    expect(document.querySelectorAll("#sx-today .spx-lad-ends a").length).toBe(6);
-    fireEvent.focus(sq[0]);
-    expect(screen.getByRole("tooltip").textContent).toMatch(/^1 · .+, for \d+ weeks?Against the average group: .* pts over 6 months, .* last monthRank .* on the week · .* in 4 weeksOpens the group page →$/);
-    fireEvent.blur(sq[0]);
-    expect(document.querySelectorAll("#sx-today .spx-notes > li").length).toBeLessThanOrEqual(2);
+    expect(document.querySelectorAll("#sx-today .sx-tile").length).toBe(4);
+    expect(document.querySelectorAll("#sx-today .r49-ql-r").length).toBeLessThanOrEqual(2);   // task #449: things to know as one quiet list
     expect(document.querySelector("#sx-today .sp-cards")).toBeNull();
   });
   it("the three boxes use the views bar with numbered tabs, and box 1 opens on tab 1", () => {
@@ -156,7 +147,7 @@ describe("Sector Rotation, Simple view (developer file 31)", () => {
   });
   it("with no shares and no watchlist: the prompt shows and nothing is tinted gold or tagged Yours", () => {
     at();
-    expect(screen.getByTestId("no-shares").textContent).toContain("See your own groups here first. Add your shares or a watchlist, and this page marks them and adds a step for them.");   // task #449 (fix 9), worded as task #537 (T1)
+    expect(document.querySelector(".r49-noshares")?.textContent).toContain("See where your own groups stand");   // task #449 (fix 9): the no-shares row on Today
     expect(document.getElementById("sx-yours")).toBeNull();
     expect(document.querySelectorAll("tr.sx-mine").length).toBe(0);
     expect(document.querySelectorAll(".sp-yours, .rp-yours, .r49-wal, .r49-key").length).toBe(0);           // no wallets, no key line

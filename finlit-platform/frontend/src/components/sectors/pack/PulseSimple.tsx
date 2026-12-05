@@ -2,8 +2,7 @@
 // the market's mood, how your industries are doing, the cycle, all industries by state, the industry map, momentum and strength side by side, standout stocks, which stocks
 // are counted, too small for a reading and the words on the page. Every figure is the server's; the sentences are worked out in lib/pulsePack.ts. Describes, never advises.
 import { SecH } from "./SecHead";
-import { IndexMeter, Invite, Notes, TodayCols, TwoSpans, WkBars, splitNote, useBarTips, type WkPart } from "./TodayBrief";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "../../../lib/api";
@@ -16,7 +15,7 @@ import {
   BOX, BOX_ORDER, COLOUR, MEANING, ORDER, WORD, allChip, allSectors, groupsN, groupsSplit, sectorsIn, belowHigh, dayMon, bouncedAgo, byState, headline, isEarly, keyOf, matrix, matrixCards, meansForYou, risingOf, short, statesAt, todayThree, yourCards, yourOrder,
   type Holding,
 } from "../../../lib/pulsePack";
-import { Wallet, BoxChip, Cards, InsideLine, Scroll, Section, Spark, StateChip, Tip, useAccount, useShowAll } from "./Common";
+import { Wallet, BoxChip, Cards, InsideLine, QuietList, Scroll, Section, Spark, StateChip, Swatch, Tip, useAccount, useShowAll } from "./Common";
 import { coTitle, shortLabel } from "../../../lib/companyLabel";
 import { SxFold } from "./PulseLayout";
 import { MySectorsAlert, YourShort, usePeerLabels } from "./YourSectors";
@@ -24,6 +23,7 @@ import type { HeldShare } from "../../../lib/yourSectors";
 import { valueBasis, valueNote } from "../../../lib/rotation449";
 import { AlertBell } from "./SectorAlert";
 import { StandoutTable } from "./StandoutTable";
+import { HoverCard, useHover } from "./PulseMap";
 import { useWatchlist } from "../../../lib/watchlist";
 import { gl, sq, tw, wordsShow } from "../../../lib/groupWords";
 
@@ -43,98 +43,51 @@ export function marketUpLine(b: Board): string | null {
   if (!counted) return null;
   return `the Nifty 50 is just 50 large companies, ${m.pct_vs_200d.toFixed(1)}% above their 200-day average. Across all ${counted.toLocaleString("en-IN")} stocks, only ${Math.round((rising / counted) * 100)} in 100 are rising.`;
 }
-export const TODAY_HELP = "Today in one minute. What changed at the latest close: how many groups are in each state now and a week ago, the index against the stocks, the last 8 weeks, and the few things worth knowing.";
-export function TodayMinute({ b, h, mine = new Set<string>(), noShares = false, signedIn = false, forYou, onLabels, yours }: { b: Board; h: SectorHistory | undefined; mine?: Set<string>;
-  /** no shares and no watchlist: the market alone, then one invitation */ noShares?: boolean; signedIn?: boolean;
-  /** For you this week, the left half (task #537, T1) */ forYou?: React.ReactNode; /** opens "What the labels mean" from the ⋯ menu */ onLabels?: () => void;
-  /** the member's groups with their share of the portfolio, for "Yours:" in the bars' cards (K9) */ yours?: Map<string, number> }) {
-  // task #537 (dev pack 47: T1, T9, J5, K2, K9): the market half is the verdict, last week against this week, the index against the stocks, the last 8 weeks and
-  // the notes, one line each; the sentences these replace move into the i buttons
+export const TODAY_HELP = "Today in one minute. What changed at the latest close: how many groups are in each state now and a week ago, one square per group, and the few things worth knowing.";
+export function TodayMinute({ b, h, mine = new Set<string>(), noShares = false, signedIn = false, forYou, onLabels }: { b: Board; h: SectorHistory | undefined; mine?: Set<string>;
+  /** task #448 (02 §1.5, fix 9): no shares and no watchlist: one row after the squares and tiles */ noShares?: boolean; signedIn?: boolean;
+  /** task #448 (02 §1.2): For you this week, under the first-visit line */ forYou?: React.ReactNode; /** opens "What the labels mean" from the ⋯ menu */ onLabels?: () => void }) {
+  const [newHere, setNewHere] = useState(() => { try { return localStorage.getItem("finlit-pulse-newhere") !== "closed"; } catch { return true; } });
+  const box = useRef<HTMLDivElement>(null), hv = useHover(box), hovered = hv.h ? b.rows.find((r) => r.slug === hv.h!.slug) : undefined;
+  // task #333 (file 30, polish 5): the squares run across the top, the counts are tiles in one row (number, state, change on last week), and three callouts sit in
+  // one row under them; the headline's first sentence is a coloured chip (fix 2)
   const rows = b.rows, now = statesAt(h, 0), week = statesAt(h, 1);
-  void now; void mine;
-  const hd = headline(rows, now, week, sectorsIn(b)), upLine = marketUpLine(b);
-  const tips = useBarTips();
-  const noun = wordsShow() === "sectors" ? "sector" : "group", ns = noun + "s";
-  const name = new Map(rows.map((r) => [r.slug, short(r.name)]));
-  const ends = h?.week_ends ?? [], prev = ends.length >= 2 ? ends[ends.length - 2] : null;
-  const wasOf = (slug: string): StateKey | null => (prev == null ? null : h?.groups.find((g) => g.slug === slug)?.states[prev] ?? null);
-  const parts: WkPart[] = ORDER.filter((k) => k !== "no_signal" || rows.some((r) => keyOf(r) === k)).map((k) => {
-    const nowRows = rows.filter((r) => keyOf(r) === k), wasRows = prev == null ? [] : rows.filter((r) => wasOf(r.slug) === k);
-    return { key: k, word: WORD[k], colour: COLOUR[k], ink: INK[k], now: nowRows.length, was: prev == null ? null : wasRows.length,
-      namesNow: nowRows.map((r) => short(r.name)), namesWas: wasRows.map((r) => short(r.name)), up: k === "sold_off" || k === "losing" ? "bad" : "good",
-      yours: yours ? nowRows.filter((r) => yours.has(r.slug)).map((r) => `${short(r.name)} ${Math.round(yours.get(r.slug)!)}%`) : undefined };
-  });
-  const wkLabel = `${ns[0].toUpperCase() + ns.slice(1)} by state. ` + parts.map((p) => `${p.word} ${p.now}${p.was != null && p.was !== p.now ? ` (was ${p.was})` : ""}`).join(", ");
-  // the index against the stocks: every counted stock above its medium trend, weighted by the stocks each group counts (as the line it replaces)
-  const counted = rows.reduce((t, r) => t + (r.stocks_counted || 0), 0);
-  const risingN = counted ? Math.round((rows.reduce((t, r) => t + ((r.breadth?.above_20 ?? 0) / 100) * (r.stocks_counted || 0), 0) / counted) * 100) : null;
-  const pctIdx = b.market?.pct_vs_200d ?? null;
-  const cards = todayThree(rows).map((c) => splitNote({ ...c, title: tw(c.title), text: tw(c.text) }));   // worded for the view, as Cards did
-  const d = b.date ? new Date(b.date + "T00:00:00Z") : null;
-  const weekTo = d ? `Week to ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getUTCDay()]} ${dayMon(b.date)}` : null;
-  const market = (
-    <article className="spx-mkt" aria-labelledby="spx-mkt-h">
-      <p className="spx-k" id="spx-mkt-h">The market this week<Tip label="About “The market this week”" text={tw(`${hd.lead}${hd.rest}${hd.sub ? " " + hd.sub : ""}`)} /></p>
-      <p className={"spx-verdict spx-verdict-l spx-t-" + hd.tone}><b className={"sx-hl sx-hl-" + hd.tone}>{hd.lead}</b></p>
-      <WkBars parts={parts} noun={noun} ns={ns} label={wkLabel} tips={tips} />
-      {pctIdx != null && risingN != null && <IndexMeter pct={pctIdx} rising={risingN} counted={counted}
-        help={<Tip label="About “The index and the stocks”" text={upLine && risingN < 50 ? `Yet the market is up: ${upLine}` : `The Nifty 50 is just 50 large companies, measured against its 200-day average. The meter counts every one of the ${counted.toLocaleString("en-IN")} stocks above its medium trend, out of every 100.`} />} />}
-      {h && <LastWeeks h={h} name={name} noun={noun} ns={ns} tips={tips} />}
-      <Notes cards={cards} />
-    </article>
-  );
+  const hd = headline(rows, now, week, sectorsIn(b)), cards = todayThree(rows), upLine = marketUpLine(b);
+  const squares = ORDER.flatMap((k) => rows.filter((r) => keyOf(r) === k).sort((a, c) => a.name.localeCompare(c.name)));
+  const shown = ORDER.filter((k) => k !== "no_signal" || rows.some((r) => keyOf(r) === k));
   return (
-    <section className="sp-sec spx-brief" aria-labelledby="sx-today">
-      <SecH bare id="sx-today" title={<>Today in one minute<Tip text={TODAY_HELP} label="About “Today in one minute”" /></>} sub={<p className="sp-sub">{weekTo ?? tw("What changed in the industries, and what to keep an eye on.")}</p>} />
-      <TodayCols you={forYou ?? null} market={market} />
-      {!forYou && noShares && <Invite ns={wordsShow() === "sectors" ? "sectors" : "industries"} signedIn={signedIn} />}
-      <TwoSpans page="pulse" noun={noun} other={`/sectors/rotation${wordsShow() === "sectors" ? "?show=sectors" : "?show=industries"}`} onLabels={onLabels} />
-      {tips.layer}
+    <section className="sp-sec" aria-labelledby="sx-today">
+      <SecH bare id="sx-today" title={<>Today in one minute<Tip text={TODAY_HELP} label="About “Today in one minute”" /></>} sub={<p className="sp-sub">{tw("What changed in the industries, and what to keep an eye on.")}</p>} />
+      {/* task #448 (02 §1.1, fixes 1 and 4): the two pages cover different spans; closed with ×, it stays closed in this browser */}
+      {newHere && <p className="sx-newhere" data-testid="new-here"><span><b>New here?</b> Sector Pulse covers the last few weeks; <Link to={`/sectors/rotation${wordsShow() === "sectors" ? "?show=sectors" : "?show=industries"}`}>Sector Rotation</Link> covers 6 months. So {tw("an industry")} can read differently on each. {onLabels && <button type="button" className="sx-tlink" onClick={onLabels}>What the labels mean</button>}</span>
+        <button type="button" className="sx-x" aria-label="Close: New here?" onClick={() => { setNewHere(false); try { localStorage.setItem("finlit-pulse-newhere", "closed"); } catch { /* private window: closed for this view only */ } }}>×</button></p>}
+      {forYou}
+      {/* task #448 (02 §1.3): the headline and its detail line read as one box, tinted by the headline's kind; fix 2: when the Nifty 50 is above its 200-day
+          average but more than half the groups are Sold off or Losing steam, one more line says so, with the share of all counted stocks rising */}
+      <div className={"sx-hlbox sx-hlbox-" + hd.tone}>
+        <p className="sp-lead"><b className={"sx-hl sx-hl-" + hd.tone}>{hd.lead}</b>{tw(hd.rest)}</p>
+        {hd.sub && <p className="sp-lead-sub">{tw(hd.sub)}</p>}
+        {upLine && <p className="sp-lead-sub sx-upline"><b>Yet the market is up:</b> {upLine}</p>}
+      </div>
+      <div className="sx-today" ref={box} onMouseLeave={hv.hide}>
+        <p className="sp-cap">{rows.every((r) => r.kind === "sector") ? allSectors(rows.length, sectorsIn(b)) : `All ${groupsSplit(rows)}`}, one square each</p>
+        <ul className="sp-squares" aria-label={`${allSectors(rows.length, sectorsIn(b))}, coloured by their state`}>
+          {squares.map((r) => <li key={r.slug}><Link to={gl(r.slug)} style={{ background: COLOUR[keyOf(r)] }} aria-label={`${short(r.name)}: ${WORD[keyOf(r)]}`}
+            onMouseEnter={(e) => hv.show(r.slug, e.currentTarget)} onFocus={(e) => hv.show(r.slug, e.currentTarget)} onBlur={hv.hide} /></li>)}
+        </ul>
+        {hovered && hv.h && <HoverCard r={hovered} mine={mine.has(hovered.slug)} at={hv.h} />}
+        <ul className="sx-tiles" style={{ ["--n" as string]: shown.length }} aria-label="How many are in each state, and the change on last week">{shown.map((k) => {
+          const v = rows.filter((r) => keyOf(r) === k).length, was = week?.[k], d = was == null ? null : v - was;
+          return <li key={k} className="sx-tile"><b>{v}</b><span className="sx-tile-k"><Swatch k={k} />{WORD[k]}<Tip text={MEANING[k]} label={`About “${WORD[k]}”`} /></span>
+            <small>{d == null ? "–" : d === 0 ? "same as last week" : `${Math.abs(d)} ${d > 0 ? "more" : "fewer"} than last week`}</small></li>;
+        })}</ul>
+      </div>
+      {noShares && <div className="sx-noshares" data-testid="no-shares"><p><b>See where your own shares sit.</b> {tw("Add them and both pages show your industries first.")}</p>
+        <Link className="sx-go" to={signedIn ? "/portfolio" : "/login?next=/portfolio"}>Add my shares</Link><Link className="sx-go2" to="/watchlists">Start a watchlist</Link></div>}
+      <QuietList items={cards} />{/* task #448 (01 §4): on Today, things to know are one quiet list */}
     </section>
   );
 }
-/** Text on a state's colour: white on the dark ones. */
-export const INK: Record<StateKey, string> = { crash: "var(--ui-on-seg-light)", rising: "var(--ui-on-seg-light)", bouncing: "var(--ui-on-seg-dark)", losing: "var(--ui-on-seg-dark)", sold_off: "var(--ui-on-seg-dark)", no_signal: "var(--ui-on-seg-dark)" };
-
-/** K2: the last 8 weekly closes, turning up (bouncing back or rising together) above the line and not rising (losing steam or below trend) below, the count on
- *  both bars, the current week tinted; each week answers on hover or focus with its groups (K9). "See 6 months →" opens the mood chart. */
-function LastWeeks({ h, name, noun, ns, tips }: { h: SectorHistory; name: Map<string, string>; noun: string; ns: string; tips: ReturnType<typeof useBarTips> }) {
-  const ends = (h.week_ends ?? []).slice(-8);
-  if (ends.length < 2) return null;
-  const UP: StateKey[] = ["crash", "bouncing", "rising"], DN: StateKey[] = ["losing", "sold_off"];
-  const wk = ends.map((i) => {
-    const at = (k: StateKey) => h.groups.filter((g) => name.has(g.slug) && g.states[i] === k).map((g) => name.get(g.slug)!);
-    const by = Object.fromEntries([...UP, ...DN].map((k) => [k, at(k)])) as Record<StateKey, string[]>;
-    return { i, date: h.dates[i], up: UP.reduce((a, k) => a + by[k].length, 0), dn: DN.reduce((a, k) => a + by[k].length, 0), by };
-  });
-  const mu = Math.max(1, ...wk.map((w) => w.up)), md = Math.max(1, ...wk.map((w) => w.dn)), unit = Math.min(6, 140 / (mu + md));
-  const first = wk[0], last = wk[wk.length - 1], cnt = (n: number) => `${n} ${n === 1 ? noun : ns}`;
-  const take = `${cnt(last.up)} turning up this week, ${last.up > first.up ? "up from" : last.up < first.up ? "down from" : "the same as"} ${first.up} ${wk.length === 8 ? "eight" : wk.length} weeks ago; ${last.dn} not rising.`;
-  const six = () => document.dispatchEvent(new CustomEvent("finlit:step", { detail: "all" }));
-  return (
-    <figure className="spx-mm spx-mm2">
-      <figcaption><b>The last {wk.length} weeks</b><button type="button" className="spx-mm-more" onClick={() => { six(); setTimeout(() => document.dispatchEvent(new CustomEvent("finlit:box", { detail: { box: "sx-all", tab: "time" } })), 60); }}>See 6 months →</button></figcaption>
-      <p className="spx-mm2-take">{take}</p>
-      <div className={"spx-mm2-c" + tips.hov("mm")} role="img" aria-label={wk.map((w) => `${dayMon(w.date)}: ${w.up} turning up, ${w.dn} not rising`).join("; ")} style={{ ["--u" as string]: `${Math.round(mu * unit + 18)}px`, ["--d" as string]: `${Math.round(md * unit + 18)}px` }}>
-        {wk.map((w, j) => {
-          const body = <><b>Week to {dayMon(w.date)}</b><span className="spx-tt-h up">Turning up: {w.up}</span>
-            {UP.filter((k) => w.by[k].length).map((k) => <span key={k} className="spx-tt-s"><i className={"spx-sw spx-s-" + SEG[k]} />{WORD[k]} {w.by[k].length}: <span>{names8(w.by[k])}</span></span>)}
-            <span className="spx-tt-h dn">Not rising: {w.dn}</span>
-            {DN.filter((k) => w.by[k].length).map((k) => <span key={k} className="spx-tt-s"><i className={"spx-sw spx-s-" + SEG[k]} />{WORD[k]} {w.by[k].length}</span>)}</>;
-          return (
-            <div key={w.i} {...tips.part(`mm:${w.i}`, `Week to ${dayMon(w.date)}: ${w.up} turning up, ${w.dn} not rising`, body, "spx-mm2-w" + (j === wk.length - 1 ? " is-now" : ""))}>
-              <div className="u"><b className={w.up ? "" : "z"}>{w.up}</b><i style={{ height: `${Math.round(w.up * unit)}px` }} /></div>
-              <div className="d"><i style={{ height: `${Math.round(w.dn * unit)}px` }} /><b>{w.dn}</b></div>
-              <span>{dayMon(w.date)}</span>
-            </div>);
-        })}
-      </div>
-      <ul className="spx-mm2-key"><li><i className="up" />Turning up: bouncing back or rising together</li><li><i className="dn" />Not rising: losing steam or below trend</li></ul>
-    </figure>
-  );
-}
-const SEG: Record<StateKey, string> = { crash: "P", bouncing: "C", rising: "R", losing: "F", sold_off: "W", no_signal: "N" };
-const names8 = (xs: string[]) => (xs.length > 8 ? `${xs.slice(0, 8).join(", ")} and ${xs.length - 8} more` : xs.join(", "));
 
 // ------------------------------------------------------------------------------------------------ How your industries are doing
 type Membership = { groups: Record<string, { slug: string; name: string }> };

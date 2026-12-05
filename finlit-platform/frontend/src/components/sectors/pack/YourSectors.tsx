@@ -21,7 +21,6 @@ import type { SectorHistory, StateKey } from "../../../lib/sectorHistory";
 import { BOX, COLOUR, MEANING, ORDER, meansForYou, risingOf, short } from "../../../lib/pulsePack";
 import { allValued, byPeer, forYou, pct, shares, stayLine, timeInState, typicalWeeks, valueOf, yourGroups, yourLead, type HeldShare, type NextRow, type PeerWord, type YourGroup } from "../../../lib/yourSectors";
 import { BoxChip, StateChip, Tip, Wallet } from "./Common";
-import { useBarTips } from "./TodayBrief";
 
 // ------------------------------------------------------------------------------------------------ the drawn bell (07 M8: one bell icon everywhere)
 export const BellIcon = () => <svg className="sx-bell" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>;
@@ -95,59 +94,33 @@ export function PeerPills({ syms, labels, groupName }: { syms: { symbol: string;
 }
 
 // ------------------------------------------------------------------------------------------------ For you this week (Today)
-export function ForYouCard({ b, h, held, labelOf }: { b: Board; h: SectorHistory | undefined; held: HeldShare[]; labels?: Map<string, PeerWord>; labelOf: (k: StateKey) => string }) {
-  // task #537 (dev pack 47: T1, T9, K9): the left half of Today. The verdict, the portfolio by state as one bar (each part answers on hover), the sectors that
-  // changed as rows (name, weight, was → now, your shares), then every sector at a glance by weight; the sentences it replaces move into the i
+export function ForYouCard({ b, h, held, labels, labelOf }: { b: Board; h: SectorHistory | undefined; held: HeldShare[]; labels: Map<string, PeerWord>; labelOf: (k: StateKey) => string }) {
   const noun = wordsShow() === "sectors" ? "sector" : "industry", ns = noun === "sector" ? "sectors" : "industries";
   const groups = useMemo(() => yourGroups(b.rows, held, h), [b.rows, held, h]);
-  const tips = useBarTips();
   if (!groups.length) return null;
   const whole = allValued(held), f = forYou(groups, held, noun, whole);
-  const total = f.total, nShares = held.length, of = whole ? "of your portfolio" : "of the value counted";
-  const share = (v: number) => (total > 0 ? (v / total) * 100 : 0);
-  const states = ORDER.filter((k) => groups.some((g) => g.key === k)).map((k) => ({ k, gs: groups.filter((g) => g.key === k).sort((a, c) => c.value - a.value) }))
-    .map((x) => ({ ...x, p: share(x.gs.reduce((a, g) => a + g.value, 0)) })).filter((x) => x.p > 0).sort((a, c) => c.p - a.p);
-  const byValue = [...groups].sort((a, c) => c.value - a.value), maxV = byValue[0]?.value || 1;
-  const s = f.share, cmp = s ? (s.p === s.w ? "same as a week ago" : `${s.p > s.w ? "up" : "down"} from ${s.w}% a week ago`) : null;
-  const help = [f.head.rest.trim(), f.value, f.state ? `${labelOf(f.state)} means ${lcFirst(MEANING_PLAIN[f.state](noun))}` : null].filter(Boolean).join(" ");
+  const total = f.total, nShares = held.length;
   return (
-    <article className="spx-you spx-you-l spx-you9" aria-labelledby="spx-you-h" data-testid="for-you">
-      <p className="spx-k" id="spx-you-h">For you this week<span className="spx-k-sub">Your {nShares} {nShares === 1 ? "share" : "shares"}, in {groups.length} {groups.length === 1 ? noun : ns}</span>
-        {help && <Tip label="About “For you this week”" text={help} />}</p>
-      <p className="spx-verdict spx-verdict-l"><b>{f.head.b}</b></p>
-      {total > 0 && states.length > 0 && <figure className="spx-pf" aria-label={s ? `${s.p}% ${of} is in ${s.phrase}, ${cmp}.` : undefined}>
-        {s && <figcaption><b>{s.p}%</b> in {s.phrase} <small>{cmp}</small></figcaption>}
-        <div className={"spx-pfb" + tips.hov("pf")}>{states.map((x) => (
-          <i key={x.k} style={{ flex: `${Math.max(1, Math.round(x.p))} 1 0`, background: COLOUR[x.k], color: INK_ON[x.k] }} {...tips.part(`pf:${x.k}`, `${labelOf(x.k)} ${pct(x.p)} ${of}`,
-            <><b>{labelOf(x.k)} · {pct(x.p)} {of}</b><span className="spx-tt-l">{x.gs.map((g, i) => <span key={g.row.slug}>{i > 0 && <br />}{short(g.row.name)} <em>{pct(share(g.value))}</em></span>)}</span></>)}>{x.p >= 8 ? pct(x.p) : ""}</i>))}</div>
-        <ul className="spx-legend spx-legend-l spx-legend-pf" aria-hidden="true">{states.map((x) => <li key={x.k}><i className="spx-sw" style={{ background: COLOUR[x.k] }} />{labelOf(x.k)} <b>{pct(x.p)}</b></li>)}</ul>
-      </figure>}
-      {f.changed.length > 0 && <ul className="spx-rows" aria-label={`Your ${ns} that changed this week`}>{f.changed.map((g) => {
-        const corner = g.row.rotation?.corner && g.row.rotation.corner !== "middle" ? BOX[g.row.rotation.corner].word : null;
-        return (
-          <li key={g.row.slug} className="spx-row spx-row-l"><Link to={gl(g.row.slug)} title={corner ? `On Sector Rotation: ${corner}` : undefined}>
-            <span className="spx-nm">{short(g.row.name)}</span>
-            {total > 0 && <span className="spx-w" aria-label={`${pct(share(g.value))} ${of}`}><i style={{ width: `${Math.max(2, Math.round((g.value / maxV) * 56))}px` }} />{pct(share(g.value))}</span>}
-            <span className="spx-chg"><span className="spx-was"><span className="spx-vh">was </span>{labelOf(g.was!)}</span><i className="spx-to" aria-label="now">→</i><StateChip k={g.key} /></span>
-            <span className="spx-tk" aria-label="Your shares">{g.shares.map((x, i) => <span key={x.symbol}>{i > 0 && <i aria-hidden="true">·</i>}{x.symbol}</span>)}</span>
-          </Link></li>);
-      })}</ul>}
-      <div className="spx-glance"><p className="spx-glance-h">All your {ns} now{total > 0 && <small>by share {of}</small>}</p>
-        <ul>{byValue.map((g) => {
-          const chg = g.was != null && g.was !== g.key;
-          return (
-            <li key={g.row.slug} className={chg ? "is-chg" : undefined}><span className="spx-g-nm">{short(g.row.name)}{chg && <em>changed</em>}</span>
-              {total > 0 && <span className="spx-g-w" aria-label={`${pct(share(g.value))} ${of}`}><i><s style={{ width: `${Math.round((g.value / maxV) * 100)}%` }} /></i><b>{pct(share(g.value))}</b></span>}
-              <StateChip k={g.key} /></li>);
-        })}</ul></div>
-      <p className="spx-foot spx-acts"><button type="button" className="sx-tlink" onClick={() => document.dispatchEvent(new CustomEvent("finlit:step", { detail: "yours" }))}>See all your {ns} →</button>
-        <span className="spx-alert"><MySectorsAlert count={groups.length} /></span></p>
-      {tips.layer}
-    </article>
+    <section className="sx-fy" aria-labelledby="sx-fy-t" data-testid="for-you">
+      <div className="sx-fy-h"><h3 id="sx-fy-t" className="sx-fy-t">For you this week</h3><span className="sx-fy-sub">Your {nShares} {nShares === 1 ? "share" : "shares"}, in {groups.length} {groups.length === 1 ? noun : ns}</span>
+        <MySectorsAlert count={groups.length} /></div>
+      <p className="sx-fy-lead"><b>{f.head.b}</b>{f.head.rest}</p>
+      {f.value && <p className="sx-fy-val">{f.value}</p>}
+      {f.state && <p className="sx-fy-mean"><b>{labelOf(f.state)}</b> means {lcFirst(MEANING_PLAIN[f.state](noun))}</p>}
+      {f.changed.length > 0 && <div className="sp-scroll" role="region" aria-label={`Your ${ns} that changed this week`} tabIndex={0}><table className="sp-tb sx-fy-t">
+        <thead><tr><th scope="col">{noun === "sector" ? "Sector" : "Industry"}</th><th scope="col">This week</th><th scope="col">Your shares</th>
+          <th scope="col" className="r">{whole ? "Of your portfolio" : "Of the value counted"}<Tip label={`About “${whole ? "Of your portfolio" : "Of the value counted"}”`} text={`How much of your portfolio's value sits in this ${noun}. Each share counts as quantity × its last close, so a big holding counts more than a small one.${whole ? "" : " Shares with no quantity yet are left out."}`} /></th></tr></thead>
+        <tbody>{f.changed.map((g) => (
+          <tr key={g.row.slug}><td><Link className="sp-ind" to={gl(g.row.slug)}>{short(g.row.name)}</Link>{"\u2060"}<Wallet /></td>
+            <td><StateChip k={g.key} /><small className="sx-was">was {labelOf(g.was!)}</small>
+              {g.row.rotation?.corner && g.row.rotation.corner !== "middle" && <small className="sx-was">On Sector Rotation: <b>{BOX[g.row.rotation.corner].word}</b></small>}</td>
+            <td><PeerPills syms={g.shares.map((s) => ({ symbol: s.symbol }))} labels={labels} groupName={short(g.row.name)} /></td>
+            <td className="r">{total > 0 ? pct((g.value / total) * 100) : "–"}</td></tr>))}</tbody>
+      </table></div>}
+      <p className="sx-fy-end"><button type="button" className="sx-tlink" onClick={() => document.dispatchEvent(new CustomEvent("finlit:step", { detail: "yours" }))}>See all your {ns} →</button></p>
+    </section>
   );
 }
-/** Text on a state's colour in the portfolio bar: white on the two dark ones. */
-const INK_ON: Record<StateKey, string> = { crash: "var(--ui-on-seg-light)", rising: "var(--ui-on-seg-light)", bouncing: "var(--ui-on-seg-dark)", losing: "var(--ui-on-seg-dark)", sold_off: "var(--ui-on-seg-dark)", no_signal: "var(--ui-on-seg-dark)" };
 const lcFirst = (s: string) => s[0].toLowerCase() + s.slice(1);
 /** 02 §1.2 fix 3: the label's meaning where it first appears, from the labels card (04 §4). */
 export const MEANING_PLAIN: Record<StateKey, (n: string) => string> = {

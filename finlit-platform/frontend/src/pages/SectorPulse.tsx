@@ -11,8 +11,8 @@ import { SxBox } from "../components/sectors/pack/PulseLayout";
 import { Steps } from "../components/sectors/pack/Steps";
 import { SpxHeads } from "../components/sectors/pack/SecHead";
 import { useWatchlist } from "../lib/watchlist";
-import { ForYouCard } from "../components/sectors/pack/YourSectors";
-import { valueOf, type HeldShare } from "../lib/yourSectors";
+import { ForYouCard, usePeerLabels } from "../components/sectors/pack/YourSectors";
+import type { HeldShare } from "../lib/yourSectors";
 import { quoteMap } from "../lib/globalSearch";
 import { WORD } from "../lib/pulsePack";
 import { InsideSector, PriceVsResults, WhatNext } from "../components/sectors/pack/PulseChecks";
@@ -76,6 +76,7 @@ function SectorPulseBody() {
     const qm = quoteMap(quotes.data), qty = new Map(book.map((x) => [x.symbol, x.qty ?? 0]));
     return symbols.map((sym) => ({ symbol: sym, qty: qty.get(sym) ?? 0, price: qm.get(sym)?.price ?? null, slug: mem.data?.groups[sym]?.slug ?? null }));
   }, [symbols, book, quotes.data, mem.data]);
+  const peerLabels = usePeerLabels([...mine]);
   const b = q.data, h = hq.data;
   const tax = useTaxonomyIndex();
   const wl = useWatchlist();
@@ -110,12 +111,6 @@ function SectorPulseBody() {
   const noun = sectorsView ? "sector" : "industry";
   // 01 §1: no shares and no watchlist leaves "Your …" out of the bar; the dots: Your … when one of the member's groups changed state, All … when any did
   const hasYours = symbols.length > 0 || watchSyms.length > 0;
-  // task #537 (K9): each of the member's groups with its share of the portfolio, for "Yours:" in the Today bars' cards
-  const yoursPct = useMemo(() => {
-    const tot = heldShares.reduce((a, x) => a + valueOf(x), 0), m = new Map<string, number>();
-    if (tot > 0) for (const x of heldShares) if (x.slug) m.set(x.slug, (m.get(x.slug) ?? 0) + (valueOf(x) / tot) * 100);
-    return m;
-  }, [heldShares]);
   const changed = h?.changed_this_week ?? [];
   const anyChanged = changed.length > 0, yoursChanged = changed.some((g) => mine.has(g.slug));
   // task #448 (01 §3): the reference blocks that sat on the page open from the ⋯ menu, over the page
@@ -138,7 +133,7 @@ function SectorPulseBody() {
       {b && view === "simple" && (
         <TtkMode.Provider value="pill"><WhyFold.Provider value={firstVisit}>
           <Steps page="sp" view={show} date={b.date} quick={hasYours ? 2 : 1} steps={[
-            { key: "today", label: "Today", line: tw("What changed in the industries, and what to keep an eye on."), dot: true, content: <TodayMinute b={b} h={h} mine={mine} noShares={!hasYours} signedIn={!!user} onLabels={() => setAskMenu("labels")} yours={yoursPct.size ? yoursPct : undefined} forYou={symbols.length > 0 ? <ForYouCard b={b} h={h} held={heldShares} labelOf={(k) => WORD[k]} /> : null} /> },
+            { key: "today", label: "Today", line: tw("What changed in the industries, and what to keep an eye on."), dot: true, content: <TodayMinute b={b} h={h} mine={mine} noShares={!hasYours} signedIn={!!user} onLabels={() => setAskMenu("labels")} forYou={symbols.length > 0 ? <ForYouCard b={b} h={h} held={heldShares} labels={peerLabels} labelOf={(k) => WORD[k]} /> : null} /> },
             ...(hasYours ? [{ key: "yours", label: tw("Your industries"), line: tw("How your industries are doing"), dot: yoursChanged, content: <YourIndustries b={b} h={h} symbols={symbols} signedIn={!!user} heldShares={heldShares} /> }] : []),
             { key: "all", label: sectorsView ? "All sectors" : "All groups", line: "By state · Map · Over time", dot: anyChanged, content: (
               <SxBox id="sx-all" store="finlit-sx-box-all" param="tab" label={allLabel} sub="3 ways to look · press one" tabs={[
