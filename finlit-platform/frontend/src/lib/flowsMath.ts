@@ -2,7 +2,7 @@
 // history, absorption of selling, calendar grids, monthly tables, plain-language summary, CSV). Nothing here estimates a missing figure:
 // a null stays null, and every function says what it did with gaps. Tested in flowsMath.test.ts.
 import type { Flows, FlowDay, Period } from "./flows";
-import { MINUS, dateIN } from "./format";
+import { MINUS, dateIN, dateFormat, fmtDate } from "./format";
 
 export type SideKey = "fii" | "dii";
 export type Pt = [string, number];
@@ -40,7 +40,7 @@ export function availability(days: FlowDay[]): { fii: Window | null; dii: Window
   const win = (f: (d: FlowDay) => boolean): Window | null => { const w = days.filter(f); return w.length ? { from: w[0].d, to: w[w.length - 1].d, n: w.length } : null; };
   return { fii: win((d) => d.fii.net != null), dii: win((d) => d.dii?.net != null), both: win((d) => d.fii.net != null && d.dii?.net != null) };
 }
-const dshort = (d: string) => dateIN(d, { day: "numeric", month: "short", year: "2-digit" });
+const dshort = (d: string) => dateIN(d, { day: "numeric", month: "short", year: "numeric" });
 export const windowText = (w: Window | null) => (w ? `${dshort(w.from)} to ${dshort(w.to)}, ${w.n.toLocaleString("en-IN")} sessions` : "no sessions");
 /** The one sentence that says where the daily DII series begins (derived from the data, never typed in). */
 export const longDay = (iso: string) => dateIN(iso, { day: "numeric", month: "short", year: "numeric" });
@@ -235,7 +235,7 @@ export function indexCorrelation(days: FlowDay[], index: { d: string; close: num
 export type SortKey = "d" | "fii" | "dii" | "all";
 export function filterDays(days: FlowDay[], q: string): FlowDay[] {
   const toks = q.toLowerCase().split(/\s+/).filter(Boolean); if (!toks.length) return days;
-  return days.filter((d) => { const t = new Date(day(d.d)), hay = `${d.d} ${t.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })} ${MON[t.getUTCMonth()]}`.toLowerCase(); return toks.every((k) => hay.includes(k)); });
+  return days.filter((d) => { const t = new Date(day(d.d)), hay = `${d.d} ${dateFormat({ weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(t)} ${MON[t.getUTCMonth()]}`.toLowerCase(); return toks.every((k) => hay.includes(k)); });
 }
 export function sortDays(days: FlowDay[], key: SortKey, asc: boolean): FlowDay[] {
   const val = (d: FlowDay) => (key === "d" ? day(d.d) : key === "all" ? combined(d) : netOf(d, key));
@@ -256,6 +256,13 @@ export const inr = (v: number | null | undefined, o: { sign?: boolean; d?: numbe
   v == null ? "—" : `${v < 0 ? MINUS : o.sign && v > 0 ? "+" : ""}₹${grp(v, o.d ?? 0)}${o.unit === "" ? "" : " " + (o.unit ?? "Cr")}`;
 const money = (v: number) => `₹${grp(v)} crore`;
 const verb = (v: number, pos: string, neg: string) => (v > 0 ? pos : neg);
+/** Task #542 (item 63a): the financial-year window, named honestly. When our data starts inside the year (the FII feed from 1 Jun 2026; the year from 1 Apr),
+ *  the sentence says so with the first session's date, read from the data: "Since 1 Jun 2026, when our data starts"; otherwise "For this financial year". */
+export function fySpan(fy: { label: string; from: string; to: string }, dataFrom: string | null | undefined): string {
+  const end = fy.to.slice(0, 10), y = +end.slice(0, 4), fyStart = `${+end.slice(5, 7) >= 4 ? y : y - 1}-04-01`;
+  const first = (dataFrom ?? "").slice(0, 10);
+  return first && first > fyStart && first >= fy.from.slice(0, 10) ? `Since ${fmtDate(fy.from)}, when our data starts` : `For ${fy.label.toLowerCase()}`;
+}
 /** Rule-based readings of what the figures say. Describes the past only: no advice, no forecast. Without DII data it speaks of FII only. */
 export function summarize(f: Flows): string[] {
   const out: string[] = [], l = f.latest, st = diiState(f);
@@ -289,7 +296,7 @@ export function summarize(f: Flows): string[] {
     if (a && a.ratio != null && a.sellDays >= 5) out.push(`On the ${a.sellDays} days in the last ${a.sessions} sessions when FIIs sold, DIIs were net buyers on ${a.diiBoughtDays} of them and bought ${Math.round(a.ratio * 100)}% as much as the FIIs sold.`);
   }
   const fy = f.periods.find((p) => p.key === "fy" || /financial year/i.test(p.label));
-  if (fy && fy.fii != null) out.push(`For ${fy.label.toLowerCase()} (${fy.days} sessions) FIIs are net ${verb(fy.fii, "buyers", "sellers")} of ${money(fy.fii)}${fy.diiNet != null ? ` and DIIs net ${verb(fy.diiNet, "buyers", "sellers")} of ${money(fy.diiNet)}` : ""}.`);
+  if (fy && fy.fii != null) out.push(`${fySpan(fy, f.coverage.from)} (${fy.days} sessions) FIIs are net ${verb(fy.fii, "buyers", "sellers")} of ${money(fy.fii)}${fy.diiNet != null ? ` and DIIs net ${verb(fy.diiNet, "buyers", "sellers")} of ${money(fy.diiNet)}` : ""}.`);
   const c = f.correlation;
   if (c && c.fiiVsIndex != null) out.push(`Across ${c.days.toLocaleString("en-IN")} sessions, daily FII flow and the ${c.label} have had ${corrWords(c.fiiVsIndex)} (${c.fiiVsIndex.toFixed(2).replace("-", MINUS)}). Moving together does not mean one causes the other.`);
   if (st === "none") out.push("DII figures are not available from the sources we can use, so this reading covers FII/FPI flows only.");

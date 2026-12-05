@@ -2,6 +2,7 @@
 // (POST /api/portfolio/risk: each share against its own size index, the three list betas, each size against its index, 3-year swing and fall) and the page
 // answer's risk shares. Pure, so every sentence is tested. Describes past prices; never advice.
 import type { Card } from "./pulsePack";
+import { dateFormat } from "./format";
 
 export type RangeKey = "less" | "defensive" | "similar" | "more" | "high" | "very_high";
 export type Band = { key: RangeKey; word: string } | null;
@@ -57,7 +58,7 @@ export function compareOf(r: RiskAnswer, bench = "NIF50") {
 export function glanceTiles(r: RiskAnswer, bench = "NIF50") {
   const g = r.glance, l = g.list, c = compareOf(r, bench), nm = c.name, ix = c.idx;
   const ratio = l?.swing != null && ix.swing ? l.swing / ix.swing : null;
-  const to = new Date(r.to + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  const to = dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(r.to + "T00:00:00"));
   // task #274 (number fixes 1 and 5): the swing is annualised by each series' own spacing, and every figure says its window ("3 yrs, weekly"); the line
   // under the swing gives the ratio itself rather than "about twice", which the old 2.2-times-too-high swing produced
   const swWin = `List: ${windowOf(l)} · ${nm}: ${windowOf(ix)}`;

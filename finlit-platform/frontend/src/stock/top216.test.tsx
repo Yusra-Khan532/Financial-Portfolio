@@ -25,7 +25,8 @@ describe("2.1 header option D", () => {
     const strip = h.slice(h.indexOf('className="hxd-strip"'), h.indexOf("<ClassPath"));
     expect([...strip.matchAll(/<span className="hx-k">([^<]+)<\/span>/g)].map((m) => m[1])).toEqual(["Fundamental rating", "Against peers", "Market cap", "Listed as"])   // task #280;
     expect(code("Hero.tsx")).not.toMatch(/Download/);
-    expect(h).toMatch(/Trading details · \{asOf/);
+    expect(h).toMatch(/\{tradingLabel\(asOf\)\}/);   // task #542: the trading-details line reads "Trading details · NSE · 4 Dec, 3:59 pm IST" (tradingLabel)
+    expect(h).toMatch(/const tradingLabel = [^\n]*Trading details · /);
     for (const b of ["Set alert", '{watch ? "Watching" : "Watchlist"}', "Value (DCF)", "Share"]) expect(h.slice(h.indexOf('className="hx-acts icons"'), h.indexOf('className="hxd-strip"'))).toContain(b);
   });
   it("the four actions are shared secondary small buttons in one row, labels shown at every width (task #310 F)", () => {

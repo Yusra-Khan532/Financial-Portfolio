@@ -8,14 +8,13 @@ import { useState } from "react";
 import { PriceChart } from "../charts/PriceChart";
 import { LogoLoader } from "../components/LogoLoader";
 import { MkSeg } from "../components/MkDd";
-import { MINUS } from "../lib/format";
+import { MINUS, fmtDate } from "../lib/format";
 import type { PriceRange } from "../lib/api";
 import { HISTORY_RANGES, direction, grouped, inr, istStamp, signedPct, useCommodities, useCommodityHistory, type CommodityCandle, type CommodityItem, type HistoryRange } from "../lib/commodities";
 import "../styles/mcx-commodities.css";
 
-const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** "2026-11-27" -> "27 Nov 26" (the chart's axis and read-out). */
-export const dayLabel = (iso: string) => `${+iso.slice(8, 10)} ${MON[+iso.slice(5, 7) - 1]} ${iso.slice(2, 4)}`;
+export const dayLabel = (iso: string) => fmtDate(iso.slice(0, 10));   // task #542: "27 Nov 2026", the house date (it wrote "27 Nov 26")
 const num = (v: string | null) => (v == null ? null : Number(v));
 /** The stored candles in the shape of the stock page's price chart (the site's own daily chart: close line or candles, dated axis, hover read-out).
  *  Only what that chart reads is filled: the range, daily grain and the series; no averages (an average across a contract roll would mix contracts). */

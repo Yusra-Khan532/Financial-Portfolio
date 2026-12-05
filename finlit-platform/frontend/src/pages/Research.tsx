@@ -15,15 +15,6 @@ import { CoLogo } from "../components/CoLogo";
 const FEATURED = ["RELIANCE", "TCS", "HDFCBANK", "INFY", "BPCL", "ITC"];
 const TABS = [["score", "Highest FinLit Prism", "prism"], ["size", "Largest companies", ""], ["up", "Top gainers today", ""], ["down", "Top decliners today", ""]] as const;
 
-/** The market view lives at the top of the dashboard; Stock research points there. */
-function MarketLink() {
-  return (
-    <section className="sec" style={{ paddingBlock: "22px 0" }}><div className="wrap">
-      <p className="muted" style={{ margin: 0 }}>Index levels, the daily Nifty 50 and Sensex chart, heatmaps and FII/DII flows are now at the top of your <Link to="/dashboard">dashboard</Link>.</p>
-    </div></section>
-  );
-}
-
 export function Research({ onSearch }: { onSearch: () => void }) {
   useDocTitle("Company report", "A FinLit research report for every listed Indian stock: the FinLit Prism score, financials, ratios, ownership and peers.");
   const { data, isLoading } = useUniverse();
@@ -45,7 +36,7 @@ export function Research({ onSearch }: { onSearch: () => void }) {
         stats={[{ icon: "building", value: rows.length > 0 ? nf(rows.length, 0) : null, label: "Companies" }, { icon: "quality", value: scored ? nf(rows.filter((r) => rowScore(r) != null).length, 0) : null, label: "Rated by Prism" }]}>
         <button className="bigsearch" onClick={onSearch}><Icon name="table" /><span>Search any company or ticker</span><span className="kbd">Ctrl K</span></button>
       </PageHeader>
-      <MarketLink />
+      {/* task #542 item 8: the notice that the market view moved to the dashboard is gone; the dashboard is one click away in the menu */}
       <section className="sec" style={{ paddingTop: 28 }}><div className="wrap">
         <Reveal className="sec-h"><div className="eyebrow">Start exploring</div><h2>{rows.length ? "Where to look today" : "Popular reports"}</h2></Reveal>
         {rows.length > 0 && (

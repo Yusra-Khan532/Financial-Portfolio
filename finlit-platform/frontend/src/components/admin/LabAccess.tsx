@@ -4,8 +4,9 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUI } from "../../lib/ui";
 import { labGrant, labGrants, labRevoke, labSetSignals, type LabGrant } from "../../lib/lab";
+import { dateFormat } from "../../lib/format";
 
-const day = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—");
+const day = (iso: string | null) => (iso ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso)) : "—");
 const why = (e: unknown) => (e instanceof Error && e.message ? e.message : "Something went wrong. Try again.");   // ApiError carries the server's own sentence
 
 export function LabAccess() {

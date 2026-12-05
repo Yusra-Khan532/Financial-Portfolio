@@ -3,6 +3,7 @@
 // (The Trading Lab's trading journal is a different feature: lib/lab, /api/lab/journal.)
 import { useQuery } from "@tanstack/react-query";
 import { apiGet, type ApiError } from "./api";
+import { dateFormat } from "./format";
 
 export const REGIONS = ["India", "Global", "Americas", "Europe", "Asia-Pacific", "Middle East & Africa"] as const;
 export type Region = (typeof REGIONS)[number];
@@ -36,7 +37,7 @@ export function journalDay(iso: string | null | undefined): string {
   if (!iso) return "";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+  return dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }).format(d);
 }
 
 /** "Updated 6 Dec 2026" only when the post changed on a later day than it was published. */

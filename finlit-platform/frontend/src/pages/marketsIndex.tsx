@@ -11,7 +11,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { apiGet, type ApiError } from "../lib/api";
 import { Icon } from "../lib/icons";
-import { dateIN, nf, MINUS } from "../lib/format";
+import { dateIN, nf, MINUS, dateFormat } from "../lib/format";
 import { downloadCsv, usePremium } from "../lib/premium";
 import { LineChart } from "../charts/LineChart";
 import { useIndexHistory, useIndices, type IndexRow, type Stat } from "../lib/indices";
@@ -99,7 +99,7 @@ export function IndexPrices({ open, big }: { open: (code: string) => void; big: 
     rows.map((r) => { const b = by.get(r.code); return [nice(r.name), r.code, r.exchange, r.group, r.close, r.changePct, r.pe, b?.pe?.median, b?.pe?.pctile, b?.pe ? BAND[b.pe.band] : "", b?.ret.w1, b?.ret.m1, b?.ret.m3, b?.ret.y1, b?.lo1y, b?.hi1y, r.pb, r.divYield]; }));
   return (
     <section aria-label="Indices">
-      <p className="pm-meta"><span className={"pm-live" + (data.marketOpen ? " on" : "")} />{data.marketOpen ? (data.live ? "Market open · live levels, refreshed every minute" : "Market open · showing the last close") : "Market closed · last prices"}{data.asOf ? ` · as of ${dateIN(data.asOf)}` : ""} · updated {new Date(dataUpdatedAt).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })} <ChartHelp id="idx-tiles" /></p>
+      <p className="pm-meta"><span className={"pm-live" + (data.marketOpen ? " on" : "")} />{data.marketOpen ? (data.live ? "Market open · live levels, refreshed every minute" : "Market open · showing the last close") : "Market closed · last prices"}{data.asOf ? ` · as of ${dateIN(data.asOf)}` : ""} · updated {dateFormat({ hour: "2-digit", minute: "2-digit" }).format(new Date(dataUpdatedAt))} <ChartHelp id="idx-tiles" /></p>
       <div className="pm-heat" aria-label="Key indices">{key.map((r) => {
         const c = r.changePct;
         return <button key={r.code} type="button" className="pm-tile" onClick={() => r.code !== "INDVIX" && open(r.code)} title={r.code === "INDVIX" ? nice(r.name) : `Open ${nice(r.name)} in detail`}
@@ -195,7 +195,7 @@ export function IndexDetail({ code, setCode }: { code: string; setCode: (c: stri
             <div className="pm-kpi"><small>Low · High</small><b>{f(st.min)} · {f(st.max)}</b><i>{nf(st.n, 0)} trading days</i></div>
           </div>
           <ChartZoom label={`${name} ${MEASURES[m].label}${cname ? ` and ${cname}` : ""}`} className="cz-top"><div className="pm-chart card"><div className="pm-chart-h"><div><small>{MEASURES[m].say}</small><b>{name} {MEASURES[m].label}{cname ? ` and ${cname}` : ""}, last {y} year{y > 1 ? "s" : ""} <ChartHelp id="idx-valuation" /></b></div><span className="faint">Dashed: median</span></div>
-            <LineChart periods={rows.map((r) => dateIN(r.d, { day: "numeric", month: "short", year: "2-digit" }))} fmt={(x) => nf(x, MEASURES[m].d)} height={280} avg={st.median} avgLabel="Median"
+            <LineChart periods={rows.map((r) => dateIN(r.d, { day: "numeric", month: "short", year: "numeric" }))} fmt={(x) => nf(x, MEASURES[m].d)} height={280} avg={st.median} avgLabel="Median"
               series={[{ key: m, label: name, color: "var(--gold)", values: rows.map((r) => r[m]) }, ...(second ? [{ key: "cmp", label: cname, color: "var(--info, #4f8fd8)", values: second }] : [])]} /></div></ChartZoom>
           {ct && ratio && <div className="mk-cmp">
             <div className="pm-kpi"><small>{cname} {MEASURES[m].label}</small><b>{f(ct.now)}</b><i>median {f(ct.median)} · higher than on {Math.round(ct.pctile)}% of days</i></div>
@@ -224,7 +224,7 @@ function Moved({ code, now }: { code: string; now: number | null }) {
           <i>{b?.lo1y != null ? `${nf(b.lo1y, 0)} low · ${now != null ? nf(now, 0) + " now · " : ""}${nf(b.hi1y ?? 0, 0)} high` : ""}</i></div>
       </div>
       {pts.length > 1 && <ChartZoom label="Closing level, 1 year" className="cz-top"><div className="pm-chart card"><div className="pm-chart-h"><div><small>Closing level</small><b>Last 1 year</b></div><span className="faint">Points</span></div>
-        <LineChart periods={pts.map((p) => dateIN(p.d, { day: "numeric", month: "short", year: "2-digit" }))} series={[{ key: "c", label: "Close", color: "var(--gain)", values: pts.map((p) => p.c) }]} fmt={(x) => nf(x, 0)} height={200} /></div></ChartZoom>}
+        <LineChart periods={pts.map((p) => dateIN(p.d, { day: "numeric", month: "short", year: "numeric" }))} series={[{ key: "c", label: "Close", color: "var(--gain)", values: pts.map((p) => p.c) }]} fmt={(x) => nf(x, 0)} height={200} /></div></ChartZoom>}
     </div>
   );
 }

@@ -41,6 +41,7 @@ export const WHATS_NEW_Q = "What's new in my holdings?";
 
 import { OPEN_AI } from "./assistantEvents";
 import { coTitle, subLine, titleOf } from "../lib/companyLabel";
+import { dateFormat } from "../lib/format";
 export { OPEN_AI };
 /** `ai`: a written answer from FinLit AI (task #211): what it is reading while the words have not come yet, the disclaimer once done, a refusal, or the note
  *  that written answers are part of Silver and Gold (Basic and visitors keep the listed questions: founder, 17 Nov 2026). */
@@ -379,8 +380,8 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
             {aiOn && user && qd && (qd.limit ?? 0) > 0 && <div className={"aif-quota" + ((qd.left ?? 0) <= Math.max(3, Math.round((qd.limit ?? 0) / 10)) ? " low" : "")} aria-label="Written answers left this month">
               <span>Answers left <b>{qd.left} of {qd.limit}</b></span>
               <i aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, Math.round(((qd.left ?? 0) / (qd.limit || 1)) * 100)))}%` }} /></i>
-              {qd.resets && <small>Renews on {new Date(qd.resets).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</small>}</div>}
-            {plan !== "gold" && <Link className="aif-pro" to="/pricing" onClick={() => setOpen(false)}><Icon name="crown" /><span><b>FinLit AI <em>Pro</em></b><small>Deeper analysis · More questions</small></span><Icon name="arrow" /></Link>}
+              {qd.resets && <small>Renews on {dateFormat({ day: "numeric", month: "short" }).format(new Date(qd.resets))}</small>}</div>}
+            {plan !== "gold" && <Link className="aif-pro" to="/plans" onClick={() => setOpen(false)}><Icon name="crown" /><span><b>FinLit AI <em>Pro</em></b><small>Deeper analysis · More questions</small></span><Icon name="arrow" /></Link>}
           </aside>}
           <header className={big ? "aif-hd" : undefined}>
             {view !== "home" && <button type="button" className="aif-back" onClick={goBack} aria-label="Back"><Icon name="arrow" /></button>}
@@ -554,7 +555,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
           </form>
           {remembered && <AskMemoryNotice onLeave={() => setOpen(false)} />}
           </div>
-          <p className="ai-fine">General information, not investment advice.{aiOn && user && qd && (qd.limit ?? 0) > 0 && <> <span className="aif-left">FinLit AI: {qd.left} of {qd.limit} written answers left this month{qd.left === 0 && qd.resets ? `; they renew on ${new Date(qd.resets).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}` : ""}.</span></>}</p>
+          <p className="ai-fine">General information, not investment advice.{aiOn && user && qd && (qd.limit ?? 0) > 0 && <> <span className="aif-left">FinLit AI: {qd.left} of {qd.limit} written answers left this month{qd.left === 0 && qd.resets ? `; they renew on ${dateFormat({ day: "numeric", month: "short" }).format(new Date(qd.resets))}` : ""}.</span></>}</p>
         </section>
       )}
     </>

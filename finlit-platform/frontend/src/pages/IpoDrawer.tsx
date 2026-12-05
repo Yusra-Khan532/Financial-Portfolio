@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
-import { MINUS, nf } from "../lib/format";
+import { MINUS, nf, dateFormat } from "../lib/format";
 import { hasSubscription, listingMove, minInvest, SUBSCRIPTION_ROWS, timeline, type Ipo } from "../lib/ipo";
 
-export const fullDate = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-export const asOf = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }) + " IST" : null);
+export const fullDate = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00"));
+export const asOf = (iso: string | null | undefined) => (iso ? dateFormat({ timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(iso)) + " IST" : null);
 const money = (v: number) => "₹" + nf(v, v % 1 ? 2 : 0);
 const signed = (v: number, d = 1) => (v >= 0 ? "+" : MINUS) + nf(Math.abs(v), d);
 const KINDS = { mainboard: "Mainboard", sme: "SME" } as const;

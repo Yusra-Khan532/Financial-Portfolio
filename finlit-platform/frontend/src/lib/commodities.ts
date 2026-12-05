@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { apiGet, type ApiError } from "./api";
+import { dateFormat } from "./format";
 
 /** Commodity prices from /api/commodity-prices (public). Every price is text already rounded by the server to the digits shown:
  *  this file only groups digits and writes dates, it never computes or rounds a price. */
@@ -97,12 +98,12 @@ export const istTime = (iso: string | null | undefined) => {
 export const istStamp = (iso: string | null | undefined) => {
   const d = iso ? new Date(iso) : null;
   return d && !Number.isNaN(d.getTime())
-    ? d.toLocaleDateString("en-GB", { timeZone: IST, weekday: "short", day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString("en-GB", { timeZone: IST, hour12: false, hour: "2-digit", minute: "2-digit" })
+    ? dateFormat({ timeZone: IST, weekday: "short", day: "numeric", month: "short" }).format(d) + ", " + dateFormat({ timeZone: IST, hour12: false, hour: "2-digit", minute: "2-digit" }).format(d)
     : "—";
 };
 export const dayMonthYear = (isoDay: string | null | undefined) => {
   const d = isoDay ? new Date(isoDay + "T00:00:00Z") : null;
-  return d && !Number.isNaN(d.getTime()) ? d.toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }) : "—";
+  return d && !Number.isNaN(d.getTime()) ? dateFormat({ timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }).format(d) : "—";
 };
 
 // ------------------------------------------------------------------------------------------------------------- unit converter (exact)

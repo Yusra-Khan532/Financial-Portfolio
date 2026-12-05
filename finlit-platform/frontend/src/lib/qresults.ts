@@ -2,7 +2,7 @@
 // The server decides what a plan may see and whether a company's figures are for THIS quarter; this file only formats what it is sent.
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "./api";
-import { MINUS, csvText, nf } from "./format";
+import { MINUS, csvText, nf, dateFormat } from "./format";
 
 export type QStatus = "declared" | "awaiting" | "due" | "missing";
 export type QRow = {
@@ -374,18 +374,18 @@ const cell = (v: string | number | boolean | null | undefined) => {
 export const CSV_HEAD = ["Declared on", "Symbol", "Company", "Sector", "Market cap (Rs Cr)", "Status", "Revenue (Rs Cr)", "Revenue YoY %", "Revenue QoQ %", "Operating profit (Rs Cr)", "Operating profit YoY %", "Operating profit QoQ %", "OPM %",
   "Net profit (Rs Cr)", "Profit YoY %", "Profit QoQ %", "NPM %", "Net margin change YoY (pts)", "EPS (Rs)", "Revenue vs profit gap (pts)", "Profit and sales moved apart",
   "Price (Rs)", "52-week high (Rs)", "52-week low (Rs)", "Below 52-week high %", "Above 52-week low %", "All-time high (Rs)", "All-time high date", "Below all-time high %", "Price above a stored high"];
-const dayShort = (iso: string) => { const d = new Date(iso + "T00:00:00"); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-IN", { day: "numeric", month: "short" }); };
+const dayShort = (iso: string) => { const d = new Date(iso + "T00:00:00"); return Number.isNaN(d.getTime()) ? iso : dateFormat({ day: "numeric", month: "short" }).format(d); };
 /** The honest reason a declared company has no figures yet: the data provider is behind, or our own report is still being updated. */
 export const awaitingText = (date: string, why?: "provider" | "ours" | null): string =>
   why === "provider" ? `Declared on ${dayShort(date)}; the data provider has not published the figures yet` : "Declared, report being updated";
-const istTime = (iso: string) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false }) + " IST on " + d.toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" }); };
+const istTime = (iso: string) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? "" : dateFormat({ timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false }).format(d) + " IST on " + dateFormat({ timeZone: "Asia/Kolkata", day: "numeric", month: "short" }).format(d); };
 /** The sentence under a declared company that has no figures yet. Declared today: the usual lag. Declared on an earlier day: say it is still loading, that we are
  *  retrying, when we last asked and what the provider holds, so a stuck company is visible and not passed off as normal. */
 export const awaitingNote = (r: Pick<QRow, "date" | "awaitingWhy" | "awaitingStage" | "lastCheckedAt" | "providerLatest">): string => {
   const prov = r.awaitingWhy === "provider";
   if (r.awaitingStage !== "late") return prov ? `${awaitingText(r.date, "provider")}. We check again every hour.` : "Declared, report being updated. Figures appear here as soon as the company's report is refreshed.";
   const last = r.lastCheckedAt ? istTime(r.lastCheckedAt) : "";
-  const held = r.providerLatest ? new Date(r.providerLatest + "T00:00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" }) : "";
+  const held = r.providerLatest ? dateFormat({ month: "short", year: "numeric" }).format(new Date(r.providerLatest + "T00:00:00")) : "";
   return `Declared on ${dayShort(r.date)}; still loading, we are retrying. ` + (prov ? "The data provider has not published this quarter" + (held ? ` (its newest is ${held})` : "") + "." : "Our report has not been rebuilt for this quarter yet.") + (last ? ` Last checked ${last}.` : " Not checked yet.");
 };
 /** One plain status line per row (the CSV's Status column). */

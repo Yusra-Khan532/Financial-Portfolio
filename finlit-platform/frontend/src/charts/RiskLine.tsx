@@ -3,6 +3,7 @@
 // its 11 px labels shrank to about 5 px), put ticks at odd values (−22%, −44%, 79%), filled the whole drawdown in red, and let "usual" sit on the line.
 // This one draws at the width it is given, with round ticks, a light fill, the points that matter marked on the line, and a few facts above it.
 import { useEffect, useId, useRef, useState } from "react";
+import { dateFormat } from "../lib/format";
 import "../styles/riskline.css";
 
 type N = number | null;
@@ -21,7 +22,7 @@ export function niceTicks(lo: number, hi: number, n = 5): number[] {
   return out;
 }
 
-const day = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const day = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00"));
 const CH = 6.7;   // a character's width at the chart's 12 px type, for placing labels
 
 export function RiskLine({ t, v, fmt, color, floor, ceil, marks = [], usual, facts, label }: {

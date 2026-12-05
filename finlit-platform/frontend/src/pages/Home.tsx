@@ -38,6 +38,7 @@ export function Home() {
   useDocTitle("Research deeper, invest with clarity", "Explore statistical scoring models, customizable analytical tools, comprehensive company reports, sector insights and much more for every listed Indian company, all in one platform. Information only, not investment advice.");
   const navigate = useNavigate();
   const qc = useQueryClient();
+  const signedIn = !!useAuthMaybe()?.user;   // task #542 item 15: a member's start buttons read "Go to dashboard"
   // the tour for the theme the page opens in, so only one recording loads (the pack: the dark recording on the light page, the light one on the dark)
   const [tour] = useState(() => (typeof document !== "undefined" && document.documentElement.dataset.theme === "dark"
     ? { src: "/landing/finlit-tour-light-720p.mp4", poster: "/landing/golive/tour-poster.jpg" }
@@ -53,6 +54,9 @@ export function Home() {
       const at = (f: string) => row[q.fields.indexOf(f)];
       return { price: (at("price") as number | null) ?? null, changePct: (at("changePct") as number | null) ?? null, priceDate: (at("priceDate") as string | null) ?? null };
     },
-  }), [navigate, qc]);
-  return <GoLiveMarkup doors={<PhoneDoors />} tour={tour} />;
+    // task #542 item 65: the plan table shows the prices, from the same data as /plans; "Payments open soon. Start on Free today." is its one line
+    pricesLive: true,
+    signedIn,
+  }), [navigate, qc, signedIn]);
+  return <GoLiveMarkup doors={<PhoneDoors />} tour={tour} signedIn={signedIn} />;
 }

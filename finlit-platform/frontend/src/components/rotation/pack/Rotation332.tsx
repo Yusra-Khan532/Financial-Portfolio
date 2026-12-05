@@ -345,7 +345,7 @@ export function Inside({ m, held, watched, pulse, sectors, syms }: { m: Rotation
       </div>
       {q.isLoading ? <div className="sx-skel" style={{ height: 160 }} role="status" aria-label={`Loading the stocks of this ${one}`} />
         : q.isError ? <p className="sp-empty">{`The stocks of this ${one} could not be loaded just now. Please try again shortly.`}</p>
-        : q.data && q.data.stocks == null ? <p className="sp-empty">{`The stocks of each ${one} are part of every paid plan; the Leader / Laggard tags and FinLit Prism are part of Gold and Platinum.`} <Link to="/pricing">See the plans</Link></p>
+        : q.data && q.data.stocks == null ? <p className="sp-empty">{`The stocks of each ${one} are part of every paid plan; the Leader / Laggard tags and FinLit Prism are part of Gold and Platinum.`} <Link to="/plans">See the plans</Link></p>
         : !t.top.length ? <p className="sp-empty">{`No counted stock with a 6-month return in this ${one} right now.`}</p> : <>
           <InsideTabs id={"sx-in-" + slug} name={short(r?.name ?? "")} unit={sectors ? "sector" : "industry"} stocks={stocks} tab={tab} onTab={setTab}>
           <div className="sx-fl" role="group" aria-label="Filter"><span>Show</span>

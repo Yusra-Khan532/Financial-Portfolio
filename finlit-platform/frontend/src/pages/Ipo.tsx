@@ -66,7 +66,7 @@ function Strip({ rows }: { rows: Ipo[] }) {
   return (
     <ChartZoom label={"Open and upcoming issues timeline"} className="cz-top">
     <div className="ipo-strip p4-strip" role="img" aria-label="Timeline of open and upcoming issues">
-      <div className="ipo-axis">{days.map((t) => <span key={t} style={{ left: `${x(t)}%` }}>{new Date(t).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</span>)}</div>
+      <div className="ipo-axis">{days.map((t) => <span key={t} style={{ left: `${x(t)}%` }}>{dateFormat({ day: "numeric", month: "short" }).format(new Date(t))}</span>)}</div>
       <div className="ipo-rows">
         <i className="ipo-today" style={{ left: `${x(today.getTime())}%` }}><b>Today</b></i>
         {show.length ? show.map((r) => (
@@ -250,7 +250,7 @@ export function IpoPage() {
     const list = sec(s);
     return list.length ? (
       <section className="ipo-sec p4-sec" aria-label={title}>
-        <h2 className="ipo-sec-h"><i style={{ background: STATUS[s].colour }} />{title} <span>{list.length}</span>{hint ? <small>{hint}</small> : null}</h2>
+        <h2 className="ipo-sec-h"><i style={{ background: STATUS[s].colour }} />{title} <span>({list.length})</span>{hint ? <> <small>· {hint}</small></> : null}</h2>
         <div className="ipo-list p4-il">{list.map((r) => <Card key={r.id} r={r} onOpen={() => setOpen(r)} onGmp={goGmp} from={from} />)}</div>
       </section>) : null;
   };
@@ -267,7 +267,7 @@ export function IpoPage() {
       {isError && <div className="formerr">The calendar could not be loaded. Please try again shortly.</div>}
       {isLoading && <div className="skeleton" style={{ height: 240, marginTop: 20 }} role="status" aria-label="Loading the IPO calendar" />}
       {!isLoading && !isError && !rows.length && <div className="card dw-empty"><span className="dw-ei"><Icon name="calendar" /></span><b>No issues listed yet</b><p>The calendar is updated by the FinLit team. Check back soon.</p></div>}
-      {activeSec("open", "Open now", "apply until the closing date")}
+      {activeSec("open", "Open now", "apply by the closing date")}
       {activeSec("upcoming", "Upcoming")}
       {activeSec("closed", "Closed, listing soon", "allotment and listing dates in each card")}
       {rows.length > 0 && (

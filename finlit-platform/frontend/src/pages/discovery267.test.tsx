@@ -63,7 +63,7 @@ describe("#267: Earnings calls and Results filings in Discover", () => {
   it("adds Earnings calls after the four in the tab bar, behind a divider and its own label (founder, 25 Nov 2026: Results filings is gone)", async () => {
     await show("/discover");
     const ways = [...strip().querySelectorAll("a")].map((a) => [a.textContent, a.getAttribute("href")]);
-    expect(ways.slice(4)).toEqual([["Earnings calls8", "/discover/calls"]]);
+    expect(ways.slice(4)).toEqual([["Earnings calls 8", "/discover/calls"]]);
     expect(ways).toHaveLength(5);
     expect([...strip().querySelectorAll(".dw-glab")].map((x) => x.textContent)).toEqual(["From investor presentations", "From earnings calls"]);
     expect(seen.some((p) => p.startsWith("/api/discovery/sources"))).toBe(false);          // the Themes view does not load the new views' data

@@ -9,13 +9,14 @@ import { inr } from "../../lib/flow";
 import { KIND, STATUS_NOTE, ZONE_RULE, between, nearest, zoneName, zonesLine, type Wall, type Walls, type Zone, type ZoneLevel, type Zones } from "../../lib/zones";
 import { useTip } from "./FlowTips";
 import { ChartZoom } from "../ChartZoom";
+import { dateFormat } from "../../lib/format";
 
 const getUnderlyings = () => apiGet<Underlyings>("/api/options/lab/underlyings");
 const getZones = (s: string) => apiGet<Zones>(`/api/lab/zones/${encodeURIComponent(s)}`);
 const getWalls = (s: string) => apiGet<Walls>(`/api/lab/zones/${encodeURIComponent(s)}/walls`);   // Liquidity map: option walls
 const QUICK = ["RELIANCE", "HDFCBANK", "ICICIBANK", "INFY", "SBIN", "TCS"];
 const hm = (iso: string) => iso.slice(11, 16);
-const dmy = (iso: string) => new Date(iso.slice(0, 10) + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+const dmy = (iso: string) => dateFormat({ day: "numeric", month: "short" }).format(new Date(iso.slice(0, 10) + "T00:00:00"));
 const pct = (v: number | null | undefined) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)}%`);
 
 function ZonePop({ z, last }: { z: Zone; last?: number }) {

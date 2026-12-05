@@ -3,7 +3,7 @@ import { TabGroup } from "../components/TabGroup";
 import { Icon } from "../lib/icons";
 
 import { LineChart } from "../charts/LineChart";
-import { cr, dateIN, nf, pct, signed } from "../lib/format";
+import { cr, dateIN, datesInText, nf, pct, signed } from "../lib/format";
 import type { Events, Ratios, Segments, Summary } from "../lib/api";
 import { SectionHead } from "./Sections";
 import { BuildCard } from "./DiscoverThemes";
@@ -27,7 +27,8 @@ export { OwnershipSection } from "./own/OwnershipSection";
 export function BusinessSection({ s }: { s: Summary }) {
   const cls = useClassification(s.profile.symbol).data;   // NSE's levels, each named (task #192): the provider's `sector` mixed levels
   const p = s.profile, [more, setMore] = useState(false);
-  const desc = (p.description || "Neither of our data sources holds a description of this company yet. The sector, the exchange codes and the announcements below are still shown.").replace(/\s+/g, " ");
+  // task #542 (item 58): a description's ISO dates ("went IPO on 2001-07-23") read as every other date on the site ("23 Jul 2001")
+  const desc = datesInText((p.description || "Neither of our data sources holds a description of this company yet. The sector, the exchange codes and the announcements below are still shown.").replace(/\s+/g, " "));
   const fromUpstox = !!p.description && s.dataQuality?.secondarySource?.profile === "upstox";
   const nseUrl = p.nse && /^[A-Z0-9&-]{1,20}$/.test(p.nse) ? `https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(p.nse)}` : null;
   const bseUrl = p.bse && /^\d{6}$/.test(String(p.bse)) ? `https://www.bseindia.com/stock-share-price/x/x/${p.bse}/` : null;

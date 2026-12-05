@@ -4,6 +4,7 @@
 // Every figure comes from the sources in the pack's 03-data.md (lib/watchlistData.ts); nothing here works out a peer label. Describes, never advises.
 import { capBucket, type SizeShort } from "./capBuckets";
 import { trendReading, trendSide, type TrendReading } from "../portfolio/shared/words";
+import { dateFormat } from "./format";
 
 export type LeadLabel = "leader" | "in_line" | "laggard";
 /** One stock's answer from /api/leadership/list. */
@@ -43,7 +44,7 @@ export function dMon(iso: string | null | undefined): string {
 /** India's calendar day of a millisecond time. */
 export const istDay = (ms: number) => new Date(ms + 330 * 60_000).toISOString().slice(0, 10);
 /** "Thursday" from "2026-11-26". */
-export const weekday = (iso: string) => new Date(iso.slice(0, 10) + "T00:00:00Z").toLocaleDateString("en-IN", { weekday: "long", timeZone: "UTC" });
+export const weekday = (iso: string) => dateFormat({ weekday: "long", timeZone: "UTC" }).format(new Date(iso.slice(0, 10) + "T00:00:00Z"));
 /** "3:28 pm, 26 Nov" from a quote's time ("2026-11-26T15:28:00+05:30"). */
 export function pricesAt(iso: string): string {
   const t = new Date(new Date(iso).getTime() + 330 * 60_000);

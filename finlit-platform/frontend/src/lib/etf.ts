@@ -4,7 +4,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { apiGet, type ApiError } from "./api";
 import { DEMO } from "./demo";
-import { MINUS, dateIN, nf } from "./format";
+import { MINUS, dateIN, nf, dateFormat } from "./format";
 import type { PortfolioResult } from "../holdings/types";
 
 export const DISCLAIMER = "Information only. Not investment advice. Past returns do not guarantee future returns.";
@@ -74,7 +74,7 @@ export const day = (iso: string | null | undefined): string => (iso ? dateIN(iso
 export function stamp(iso: string | null | undefined): string {
   if (!iso) return "—";
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? "—" : d.toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST";
+  return Number.isNaN(d.getTime()) ? "—" : dateFormat({ day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(d) + " IST";
 }
 export const tone = (v: number | null | undefined): "up" | "down" | "flat" => (v == null || v === 0 ? "flat" : v > 0 ? "up" : "down");
 
@@ -329,7 +329,7 @@ export function dateTicks(f: Frame, max: number, gap = 70): string[] {
 }
 export function axisDate(iso: string, spanDays: number): string {
   const d = new Date(iso + "T00:00:00Z");
-  return spanDays <= 200 ? d.toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" }) : d.toLocaleDateString("en-IN", { month: "short", year: "2-digit", timeZone: "UTC" });
+  return spanDays <= 200 ? dateFormat({ day: "numeric", month: "short", timeZone: "UTC" }).format(d) : dateFormat({ month: "short", year: "2-digit", timeZone: "UTC" }).format(d);
 }
 export const spanDays = (f: Frame): number => (f.tMax - f.tMin) / MS;
 

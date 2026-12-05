@@ -13,6 +13,7 @@ import { NO_FILTERS, filterThemes, filtersOn, stageCounts, type ThemeFilters } f
 import { isUp, joinRows, med, slug, type Board, type DRow } from "../../discovery/model";
 import type { Card } from "../../lib/pulsePack";
 import { Insights } from "./EquityPack";
+import { dateFormat } from "../../lib/format";
 import "./eq-themes.css";
 
 type URowish = Parameters<typeof joinRows>[1];
@@ -112,7 +113,7 @@ export function YourThemes({ v, list, onList, counts, label, onShow, theme, voic
   const cards = useMemo(() => (v ? themeCards(v, label, voice) : []), [v, label, voice]);
   const L = voice === "list";
   const F = useThemesFilter(v, list, L);
-  const day = v?.updated ? new Date(v.updated).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : null;
+  const day = v?.updated ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(v.updated)) : null;
   const co = (s: string) => <Link key={s} to={`/stocks/${encodeURIComponent(s)}`}>{label(s)}</Link>;
   return (
     <Section id="eq-themes" hide title={L ? "Themes on this list, from Discover" : "Your themes, from Discover"} help={`The themes Discover reads from each company's newest investor presentation, for the companies on ${L ? "this" : "your"} list.`} how="A theme comes from the words of a company's own presentation; it is not proof of business in it."

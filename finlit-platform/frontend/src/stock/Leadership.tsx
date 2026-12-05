@@ -10,6 +10,7 @@ import {
   type Direction, type LeadLabel, type LeadershipOn,
 } from "../lib/leadership";
 import { codeText } from "../lib/companyLabel";
+import { dateFormat } from "../lib/format";
 
 /** Leader / In line / Laggard. Describes past relative price performance only; never a recommendation. */
 export const LEAD_NOTE = "Describes past performance; not a recommendation.";
@@ -107,7 +108,7 @@ export function RankingStatus({ lead }: { lead: LeadershipOn }) {
   const facts: React.ReactNode[] = [
     <>The 12-month and 3-month figures are against <b>{sectorBench(lead)}</b>{peerAvg ? ", because there is no matching sector index" : ""}{lead.benchmarks.market ? <>; the market figure is against <b>{lead.benchmarks.market.name}</b></> : ""}.</>,
     ...(slots != null && slots > 0 ? [<>The top {slots} of {g.ranked} can be Leaders (12-month figure above 0) and the bottom {slots} Laggards (below 0); the rest are In line.</>] : []),
-    ...(lead.labelSince ? [<>This label has stood since {new Date(lead.labelSince + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}.</>] : []),
+    ...(lead.labelSince ? [<>This label has stood since {dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(lead.labelSince + "T00:00:00Z"))}.</>] : []),
     ...(r && r.total > 0 ? [<>Over the last 52 weeks ({r.total} {r.total === 1 ? "check" : "checks"}): Leader {r.leader} · In line {r.in_line} · Laggard {r.laggard}.</>] : []),
     <>{groupSourceLine(lead)}</>,
   ];
@@ -146,7 +147,7 @@ function ChipDetails({ row, lead, own }: { row: Row; lead: LeadershipOn; own: bo
         </ul>
         {row.thisWeek && <p>This week's reading: {LABEL_WORD[row.thisWeek]}.</p>}
         {row.direction === "gaining" && <p>Gaining over the last 3 months.</p>}
-        {own && lead.labelSince && <p>This label has stood since {new Date(lead.labelSince + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}.</p>}
+        {own && lead.labelSince && <p>This label has stood since {dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(lead.labelSince + "T00:00:00Z"))}.</p>}
         {own && r && r.total > 0 && <p>Last {r.total} weekly checks: Leader {r.leader} · In line {r.in_line} · Laggard {r.laggard}.</p>}
         <p className="ld-cd-n">Labels change only when two weekly runs agree. Describes the past; not a recommendation.</p>
       </div>

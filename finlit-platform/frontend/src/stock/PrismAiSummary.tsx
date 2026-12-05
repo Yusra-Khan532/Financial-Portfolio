@@ -25,6 +25,7 @@ import { AnswerText } from "../components/AnswerText";
 import { partWord, type CardPart } from "./prismCardLogic";
 import { type PrismLatest, type PrismReviewItem } from "./PrismCard";
 import { figure, OVERALL, OVERALL_DETAIL, PARTS, partDetail, trendAlignment, trendDetail, trendMeaning, type Tone } from "./prismMeaning";
+import { dateFormat } from "../lib/format";
 
 const DISCLAIMER = "Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice.";
 
@@ -128,9 +129,9 @@ type State = { kind: "idle" } | { kind: "writing"; text: string; status: string 
 /** No event for 30 s (the server sends a keep-alive every 10 s), or 90 s in all: the summary is given up and said so. */
 export const QUIET_MS = 30_000, TOTAL_MS = 90_000;
 
-const renews = (iso: string) => { const d = new Date(`${iso}T00:00:00`); return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); };
-const dayOf = (iso?: string | null) => { if (!iso) return null; const d = new Date(iso); return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); };
-const stamp = (d: Date) => d.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const renews = (iso: string) => { const d = new Date(`${iso}T00:00:00`); return Number.isNaN(d.getTime()) ? iso : dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(d); };
+const dayOf = (iso?: string | null) => { if (!iso) return null; const d = new Date(iso); return Number.isNaN(d.getTime()) ? null : dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(d); };
+const stamp = (d: Date) => dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(d);
 
 /** Read the summary's stream safely (the pack's reference/ai-summary-stream.ts): a stream that ends without "done", a "done" with no text, an "error"
  *  or silence all end in "empty" with a plain reason, never a box stuck on "Writing the summary…". The server gives back the summary in every one of

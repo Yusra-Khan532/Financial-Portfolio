@@ -1,3 +1,4 @@
+import { dateFormat } from "./format";
 // Trading Lab > Order Flow > Setup scanner: the answer of GET /api/lab/scanner (backend finlit/lab/scanner.py, job lab-scanner) and the small
 // pure helpers the tab uses. Each weekday evening every NSE stock's latest daily bar is checked against the Strategy backtest's 23 fixed rules
 // (market-lab, MIT); a stock is listed under a rule when its latest bar matches that rule's conditions. Facts of past prices only.
@@ -61,7 +62,7 @@ export function since(m: Match, previous: string | null | undefined): { label: s
 export const dmy = (iso: string | null | undefined) => {
   if (!iso) return "—";
   const d = new Date(iso.slice(0, 10) + "T00:00:00");
-  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  return dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(d);
 };
 export const times = (v: number | null | undefined) => (v == null ? "—" : `${v.toFixed(2)}×`);
 export const count = (n: number | null | undefined) => (n == null ? "—" : n.toLocaleString("en-IN"));

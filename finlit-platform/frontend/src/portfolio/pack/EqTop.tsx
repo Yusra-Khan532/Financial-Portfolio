@@ -24,6 +24,7 @@ import type { PfFigs, PfInfo } from "../Portfolios";
 import type { View } from "./EquityPack";
 import "./eq-top.css";
 import { PageTabs } from "../../components/PageTabs";
+import { dateFormat } from "../../lib/format";
 
 export const EQ_VIEWS: View[] = ["portfolio", "diversification", "risk"];
 export const EQ_VIEW_NAME: Record<View, string> = { portfolio: "Portfolio", diversification: "Diversification", risk: "Risk" };
@@ -57,7 +58,7 @@ export function priceStamp(iso: string | null | undefined): string | null {
   if (!iso) return null;
   const d = new Date(iso.length <= 10 ? iso + "T00:00:00+05:30" : iso);
   if (Number.isNaN(+d)) return null;
-  const day = d.toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
+  const day = dateFormat({ day: "numeric", month: "short", timeZone: "Asia/Kolkata" }).format(d);
   if (iso.length <= 10) return `Prices at close · ${day}`;
   const [h, m] = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }).split(":").map(Number);
   return h * 60 + m >= 15 * 60 + 29 || h < 9 ? `Prices at close · ${day}` : `Prices at ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")} · ${day}`;

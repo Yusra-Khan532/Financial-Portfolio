@@ -16,6 +16,7 @@ import { AboutCompany, Chips, Dd, FSel, Ico, OptList, PopFoot, Search, Seg, Sw, 
 import { MyNames } from "./CompanyTable";
 import { BKEYS, BUCKET_SORTS, BUCKET_VIEWS, FILED, NAMED, bucketRows, filterBucket, freshB, sortBucket, type BRow, type BState } from "./bucket";
 import { SIZES, SOURCES, VIEW_PATH, bucketPath, codeOf, fmtDate, readT, short, useSources, writeT, type Source, type SrcBucket, type TState } from "./model";
+import { dateFormat } from "../lib/format";
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString("en-IN")} ${n === 1 ? one : many}`;
 
 function Status({ q, children, cards }: { q: { isError: boolean; data?: unknown }; children: () => React.ReactNode; cards?: boolean }) {
@@ -76,7 +77,7 @@ const dshort = (d: string | null | undefined, now = new Date()) => {
   if (!d) return "Date not stated";
   const x = new Date(d.length === 10 ? d + "T00:00:00" : d);
   if (Number.isNaN(x.getTime())) return "Date not stated";
-  return x.getFullYear() === now.getFullYear() ? x.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : x.toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+  return x.getFullYear() === now.getFullYear() ? dateFormat({ day: "numeric", month: "short" }).format(x) : dateFormat({ month: "short", year: "numeric" }).format(x);
 };
 
 /** Task #303 (developer file 13): one bucket as a compact page. The header with one line of figures and What to verify as a dropdown; the toolbar of every

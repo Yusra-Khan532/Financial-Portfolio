@@ -26,7 +26,7 @@ describe("task #239: the Mutual Fund Score part of the landing page", () => {
   it("the band: pill, line and four buttons, one per part, in the score's order", () => {
     const { container: c } = open();
     expect(c.querySelector(".hmf .hpz-pill")!.textContent).toBe("Mutual Fund Score");
-    expect(c.querySelector("#hmf-title")!.textContent).toBe("Beyond Returns. One Score for Deeper Mutual Fund Analysis.");
+    expect(c.querySelector("#hmf-title")!.textContent).toBe("Beyond returns: one score for deeper mutual fund analysis.");
     expect([...c.querySelectorAll(".hmf-feats .hpz-feat b")].map((b) => b.textContent)).toEqual(["Performance", "Risk", "Cost", "Quality"]);
     expect([...c.querySelectorAll(".hmf-feats .hpz-feat")].every((f) => f.getAttribute("tabindex") === "0")).toBe(true);
   });

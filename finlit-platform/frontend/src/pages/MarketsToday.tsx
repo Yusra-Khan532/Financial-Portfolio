@@ -13,7 +13,7 @@ import { useIpos, type Ipo } from "../lib/ipo";
 import { useSectorBoard, useSectorsOpen } from "../lib/sectors";
 import { useResultsCalendar } from "../lib/resultsCalendar";
 import { useFeed } from "../lib/feed";
-import { MINUS, nf } from "../lib/format";
+import { MINUS, nf, dateFormat } from "../lib/format";
 import { Icon } from "../lib/icons";
 import { ChartZoom } from "../components/ChartZoom";
 import { MOST_USED, freeAccountLine, planAddsLine } from "../lib/mobileNav";
@@ -149,7 +149,7 @@ function ResultsWeek() {
   return (
     <div className="mkt-list">
       {days.map((d) => <Link key={d.date} to={`/results?day=${d.date}`} className="mkt-row">
-        <span className="mkt-rm"><b>{new Date(d.date + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}</b>
+        <span className="mkt-rm"><b>{dateFormat({ weekday: "short", day: "numeric", month: "short" }).format(new Date(d.date + "T00:00:00"))}</b>
           <small>{d.names.slice(0, 3).map((n) => n.replace(/\s+(Limited|Ltd\.?)$/i, "")).join(", ")}{d.n > 3 ? ` and ${d.n - 3} more` : ""}</small></span>
         <span className="mkt-rv"><b className="num">{d.n}</b><small>{d.n === 1 ? "company" : "companies"}</small></span></Link>)}
     </div>

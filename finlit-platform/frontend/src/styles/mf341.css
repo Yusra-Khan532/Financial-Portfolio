@@ -82,7 +82,7 @@
 .mf-list .mf-note-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .mf-list .mf-note-group { padding: 14px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
 .mf-list .mf-ng-h { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font: 600 var(--fs-12)/var(--lh-12) var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gain); }
-.mf-list .mf-ng-h i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--border-strong); font-style: normal; letter-spacing: 0; color: var(--muted); }
+.mf-list .mf-ng-h::before { content: attr(data-step); flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--border-strong); font-style: normal; letter-spacing: 0; color: var(--muted); }
 .mf-list .mf-note-group .mf-note-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .mf-list .mf-note-card { background: var(--s2); }
 .mf-list .mf-note-card h4 { margin: 0 0 6px; font: 600 var(--fs-14)/var(--lh-14) var(--sans); color: var(--text); }

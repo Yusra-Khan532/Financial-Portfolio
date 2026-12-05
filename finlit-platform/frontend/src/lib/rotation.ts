@@ -4,7 +4,7 @@
 import { nseName } from "./groupNames";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "./api";
-import { MINUS } from "./format";
+import { MINUS, dateFormat } from "./format";
 import { showQuery, useSectorsOpen, type CornerCode, type Locked, type PlanName, type Show, type StateName, type StateCode } from "./sectors";
 
 export const CORNERS: CornerCode[] = ["ahead_gaining", "ahead_slowing", "behind_slipping", "behind_gaining"];
@@ -60,9 +60,9 @@ export function rankMove(v: number | null | undefined): { text: string; dir: "up
 }
 export const weeksText = (n: number): string => `${n} ${n === 1 ? "week" : "weeks"}`;
 export const cornerName = (c: string | null | undefined): string => (c ? CORNER_WORD[c] ?? c : "—");
-export const shortDate = (iso: string): string => new Date(iso + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
-export const longDate = (iso: string): string => new Date(iso + "T00:00:00Z").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-export const monthYear = (iso: string): string => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+export const shortDate = (iso: string): string => dateFormat({ day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
+export const longDate = (iso: string): string => dateFormat({ weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
+export const monthYear = (iso: string): string => dateFormat({ month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
 
 /** A group's name for the small rank grid and the map: NSE's own, with its commas (task #192, T12: no home-made short names; lib/groupNames.ts). */
 export const shortName = (name: string): string => nseName(name);

@@ -127,7 +127,7 @@ describe("RSI heatmap, the tab", () => {
     for (const n of ["5 minutes", "15 minutes", "1 hour", "1 day"]) expect(within(t).getByText(n)).toBeTruthy();
     expect(t.textContent).toMatch(/65\.0 strong · before 63\.0 \(\+2\.0\)/);
     expect(t.textContent).toMatch(/48\.0 middle · before 46\.0/);
-    expect(t.textContent).toMatch(/Last 5-minute bar 26 Nov, 11:00 IST; last daily close 26 Nov\./);
+    expect(t.textContent).toMatch(/Last 5-minute bar 26 Nov, 11:00 am IST; last daily close 26 Nov\./);
     expect(t.textContent).toMatch(/5 minutes, 15 minutes, 1 hour includes the bar still forming/);
     fireEvent.pointerLeave(screen.getByLabelText("HDFCBANK 15 minutes: 65.0, strong"));
     expect(screen.queryByRole("tooltip")).toBeNull();

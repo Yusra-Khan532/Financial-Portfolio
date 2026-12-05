@@ -6,6 +6,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { apiGet } from "../../lib/api";
 import { useMfWrites, type Fund } from "../../lib/mfPortfolio";
+import { dateFormat } from "../../lib/format";
 import "../../components/clearportfolio.css";
 
 export type FundHit = Fund & { category?: string | null };
@@ -137,7 +138,7 @@ export function PlanOptionDialog({ g, pf, onClose, onDone }: { g: FundGroup; /**
           <label>Average buy NAV <small>optional</small><input inputMode="decimal" placeholder="₹" value={nav} onChange={(e) => setNav(e.target.value)} /></label>
           <label>Bought on <small>optional</small><input type="date" value={on} onChange={(e) => setOn(e.target.value)} /></label>
         </div>
-        <p className="mfa-note">{v ? `${v.plan} · ${v.option}${v.navDate ? ` · NAV of ${new Date(v.navDate).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}` : ""}.` : "This plan has no such option."} Leave the three boxes empty to follow the fund; add units any time after.</p>
+        <p className="mfa-note">{v ? `${v.plan} · ${v.option}${v.navDate ? ` · NAV of ${dateFormat({ day: "numeric", month: "short" }).format(new Date(v.navDate))}` : ""}.` : "This plan has no such option."} Leave the three boxes empty to follow the fund; add units any time after.</p>
         {err && <p className="cpf-err" role="alert">{err}</p>}
         <div className="cpf-row"><button type="button" className="cpf-keep" onClick={onClose}>Cancel</button><button type="button" className="cpf-go mfu-go" onClick={add} disabled={w.add.isPending}>{w.add.isPending ? "Adding…" : "Add fund"}</button></div>
       </div>

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import type { AskSinceData } from "../lib/askAi";
 import { Button, Card } from "./ui";
+import { dateFormat } from "../lib/format";
 import "../styles/ask-since.css";
 
 const IST = "Asia/Kolkata";
@@ -13,12 +14,12 @@ const IST = "Asia/Kolkata";
 export function sinceWhen(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  const day = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: IST });
-  const time = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: IST }).toLowerCase();
+  const day = dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: IST }).format(d);
+  const time = dateFormat({ hour: "numeric", minute: "2-digit", hour12: true, timeZone: IST }).format(d).toLowerCase();
   return `${day}, ${time}`;
 }
 /** "22 Nov 2026" from "2026-11-22" (a day, no time zone shift). */
-const dayOf = (ymd: string) => new Date(`${ymd}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const dayOf = (ymd: string) => dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${ymd}T12:00:00Z`));
 
 type Props = { data: AskSinceData; onFull?: () => void; busy?: boolean; onLeave?: () => void };
 

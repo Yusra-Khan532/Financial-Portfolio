@@ -5,6 +5,7 @@ import type { WidgetPref } from "./prefs";
 import type { IndexRow } from "./indices";
 import type { Row } from "./screener";
 import { MAX_MOVE, largest } from "./markets";
+import { dateFormat } from "./format";
 
 // ---------------------------------------------------------------------------------------------------------------- greeting
 const cap = (s: string) => (s ? s[0].toLocaleUpperCase("en-IN") + s.slice(1) : s);
@@ -25,7 +26,7 @@ export const monthName = (iso: string) => MONTHS_LONG[+iso.slice(5, 7) - 1];
 /** "Wednesday, 4 November" in Indian time. */
 export const longDay = (d: Date = new Date()) => {
   const iso = d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-  return `${d.toLocaleDateString("en-GB", { weekday: "long", timeZone: "Asia/Kolkata" })}, ${+iso.slice(8, 10)} ${monthName(iso)}`;
+  return `${dateFormat({ weekday: "long", timeZone: "Asia/Kolkata" }).format(d)}, ${+iso.slice(8, 10)} ${monthName(iso)}`;
 };
 export const istHour = (d: Date = new Date()) => +d.toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }) % 24;
 export const istToday = (d: Date = new Date()) => d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });

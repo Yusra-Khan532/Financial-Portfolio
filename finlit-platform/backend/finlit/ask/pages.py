@@ -1013,9 +1013,9 @@ def page_links(calls: Iterable[Tuple[str, Dict[str, Any]]]) -> List[Dict[str, st
         elif name == "get_insights_and_blogs":
             add("/blog", "Insights & blog")
         elif name == "get_news_and_filings":
-            add("/documents" if args.get("kind") == "documents" else "/news", "Documents" if args.get("kind") == "documents" else "News & filings")
+            add("/documents" if args.get("kind") == "documents" else "/news", "Annual reports & presentations" if args.get("kind") == "documents" else "News & filings")
         elif name == "read_company_document":
-            add("/documents", "Documents")
+            add("/documents", "Annual reports & presentations")
         elif name == "get_sector_pulse":     # task #349 PR 5
             add("/sectors" + ("?show=sectors" if args.get("show", "sectors") == "sectors" else "?show=industries"), "Sector Pulse")
         elif name == "get_sector_rotation":

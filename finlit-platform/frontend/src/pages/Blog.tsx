@@ -47,7 +47,7 @@ export function Blog() {
       <section className="bl-hero"><div className="wrap bl-hero-in">
         <div className="bl-hero-t">
           <span className="bl-pill">FinLit Blog</span>
-          <h1 className="ui-title ui-title--read">Long-Form Articles on Investing, Finance &amp; Markets</h1>
+          <h1 className="ui-title ui-title--read">Long-form articles on investing, finance and markets</h1>
           <p>Explainers, myth-busters and thought pieces on investing, in plain language; never a recommendation.</p>
         </div>
         <BlogArt />

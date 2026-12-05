@@ -2,7 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate } from "react-router";
 import { Icon } from "../lib/icons";
-import { nf, MINUS } from "../lib/format";
+import { nf, MINUS, dateFormat } from "../lib/format";
 import { safeUrl } from "../lib/safe";   // security: only http(s) document links
 import { downloadCsv, prefetchMarkets, qs, useGold, usePremium, type Feed as FeedT } from "../lib/premium";
 import { useDocTitle } from "../lib/title";
@@ -102,7 +102,7 @@ function EventFeed({ kind, big }: { kind: "announcements" | "transcripts"; big: 
         </table></div>
         <Pager total={rows.length} page={page} setPage={setPage} size={size} word={ann ? "announcements" : "filings"} />
         <p className="pm-meta">{ann ? "Routine notices are meeting schedules, newspaper copies, trading-window and certificate filings; choosing a category shows them. " : "Analyst-meet and call filings: schedules, recordings and transcripts. "}
-          {applied.from || applied.to ? "Up to 7 days at a time. " : "The last 7 days. "}Updated {data?.fetchedAt ? new Date(data.fetchedAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "just now"} · Source: {data?.provider || "FinEdge"}{isFetching ? " · refreshing…" : ""}</p>
+          {applied.from || applied.to ? "Up to 7 days at a time. " : "The last 7 days. "}Updated {data?.fetchedAt ? dateFormat({ day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(new Date(data.fetchedAt)) : "just now"} · Source: {data?.provider || "FinEdge"}{isFetching ? " · refreshing…" : ""}</p>
       </>}
     </section>
   );

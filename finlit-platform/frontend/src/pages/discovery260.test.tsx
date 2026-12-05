@@ -109,8 +109,8 @@ describe("#260: the page and its addresses", () => {
   it("§3 the views in one tab bar (task #303), each a real path; §14 every page has its own path and Back-able address", async () => {
     await show();
     const ways = [...views().querySelectorAll("a")].map((a) => [a.textContent, a.getAttribute("href")]);
-    expect(ways).toEqual([["Themes4", "/discover"], ["What changed8", "/discover/changes"], ["Sectors3", "/discover/sectors"], ["All companies5", "/discover/companies"],
-      ["Earnings calls8", "/discover/calls"]]);   // founder, 25 Nov 2026: Results filings is gone
+    expect(ways).toEqual([["Themes 4", "/discover"], ["What changed 8", "/discover/changes"], ["Sectors 3", "/discover/sectors"], ["All companies 5", "/discover/companies"],
+      ["Earnings calls 8", "/discover/calls"]]);   // task #542 item 31: a space before the count; founder, 25 Nov 2026: Results filings is gone
     fireEvent.click(within(views()).getByRole("link", { name: /Sectors/ }));
     expect(loc).toBe("/discover/sectors");
     cleanup(); await show("/discover/themes/defence-and-aerospace");

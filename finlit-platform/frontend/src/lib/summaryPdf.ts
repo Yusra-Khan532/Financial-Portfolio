@@ -5,6 +5,7 @@
 // exchanges' own filings often do); other characters outside the fonts' set are written as their nearest plain form.
 import { summaryBlocks } from "./concalls";
 import { PAGE_REF } from "./pageRefs";
+import { dateFormat } from "./format";
 
 export type PdfSummary = {
   text: string; company: string; symbol: string; kind: string; quarter?: string | null; callDate?: string | null;
@@ -91,7 +92,7 @@ export function jpegSize(b: Uint8Array): { width: number; height: number } | nul
   return null;
 }
 
-const day = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const day = (d: Date) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(d);
 
 /** The PDF file of a summary, as bytes. */
 export function summaryPdf(s: PdfSummary, logo?: Logo | null): Uint8Array {
@@ -108,7 +109,7 @@ export function summaryPdf(s: PdfSummary, logo?: Logo | null): Uint8Array {
       const h = 36, w = (logo.width / logo.height) * h;   // the whole logo with VENTURES (owner, 28 Nov 2026), above the gold rule at H - 80
       ops.push(`q ${w.toFixed(2)} 0 0 ${h} ${M} ${H - 40 - h} cm /Im1 Do Q`);
     } else text(M, H - 62, "FinLit Ventures", 16, true, GREEN);
-    const tag = "AI summary  \x95  Concall Monitor";
+    const tag = "AI summary  \x95  Concall monitor";
     text(W - M - width(tag, 9, false), H - 56, tag, 9, false, GREY);
     ops.push(`${GOLD} RG 1.2 w ${M} ${H - 80} m ${W - M} ${H - 80} l S`);
     y = H - 104;

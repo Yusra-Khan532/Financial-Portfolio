@@ -19,6 +19,7 @@ import { coTitle, shortLabel } from "../lib/companyLabel";
 import "../discovery/discover.css";
 import "../styles/news-page.css";
 import { JournalStrip } from "./NewsJournal";   // task #535: the newest News Journal posts above the filings
+import { dateFormat } from "../lib/format";
 
 const KIND = "news,result" as const;
 const PAGE = 60;
@@ -27,7 +28,7 @@ const WIN: Record<string, string> = { 7: "Last 7 days", 30: "Last 30 days" };
 // task #470: the date and headline helpers moved to lib/feed.ts, which the Company timeline shares; re-exported here for the page's tests
 export { headline, isoMinus, shortName, todayIST };
 const nf = (n: number) => n.toLocaleString("en-IN");
-const md = (iso: string, year = true) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: year ? "numeric" : undefined });
+const md = (iso: string, year = true) => dateFormat({ day: "numeric", month: "short", year: year ? "numeric" : undefined }).format(new Date(iso + "T00:00:00"));
 
 type F = { q: string; topic: FeedTopic | ""; cat: string; win: "7" | "30"; day: string; mine: boolean };
 const START: F = { q: "", topic: "", cat: "", win: "7", day: "", mine: false };
@@ -101,9 +102,9 @@ export function NewsPage() {
         </div>
       </div>
       <div className="p4-quick p4-topics" role="group" aria-label="Topics">
-        <button type="button" className={"ui-tab chip-b" + (!f.topic ? " on" : "")} aria-pressed={!f.topic} onClick={() => set({ topic: "" })}>All<span>{nf(tAll)}</span></button>
+        <button type="button" className={"ui-tab chip-b" + (!f.topic ? " on" : "")} aria-pressed={!f.topic} onClick={() => set({ topic: "" })}>All{" "}<span>{nf(tAll)}</span></button>
         {FEED_TOPICS.filter(([k]) => tN[k] || f.topic === k).map(([k, l]) => (
-          <button key={k} type="button" className={"ui-tab chip-b" + (f.topic === k ? " on" : "")} aria-pressed={f.topic === k} onClick={() => set({ topic: k, cat: "" })}>{l}<span>{nf(tN[k] || 0)}</span></button>))}
+          <button key={k} type="button" className={"ui-tab chip-b" + (f.topic === k ? " on" : "")} aria-pressed={f.topic === k} onClick={() => set({ topic: k, cat: "" })}>{l}{" "}<span>{nf(tN[k] || 0)}</span></button>))}
       </div>
       <Chips chips={chips} unset={unset} />
       <div className="dbx-rbar"><span className="dbx-cnt"><b>{nf(total)}</b> {noun} · {span}</span><span className="p4-hint">Exchange news and results filings · newest first</span></div>

@@ -155,7 +155,7 @@ describe("#470 the Company timeline page", () => {
     fireEvent.change(sel, { target: { value: "shr" } });
     expect(container.querySelector(".nf-f .chip-b.on")!.textContent).toMatch(/^Shares & fund raising 9/);
     // the documents of the company, from the feed: the documents themselves, not the meeting notices the filings list already has
-    await screen.findByText("Annual Report 2025-26");
+    await screen.findByText("Annual report 2025-26");   // task #542 item 23: filing titles in sentence case
     expect(screen.queryByText("Updates: schedule of analyst meet")).toBeNull();
     expect(container.querySelector(".ctl-docs .card-h .s")!.textContent).toBe("1 document");
   });

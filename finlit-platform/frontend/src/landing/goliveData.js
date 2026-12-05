@@ -1301,7 +1301,7 @@ export const AREAS = [
    ],
    [
     "cc",
-    "Concall Monitor",
+    "Concall monitor",
     "Free",
     "Earnings calls straight from the companies’ own filings, each with an AI summary of the key points.",
     [
@@ -2676,7 +2676,7 @@ export const PLANS = {
      ]
     },
     {
-     "n": "Concall Monitor",
+     "n": "Concall monitor",
      "line": "Earnings calls straight from the companies’ own filings, each with an AI summary of the key points.",
      "k": "Earnings calls · AI summary of each · from filings",
      "new": true,
@@ -2886,7 +2886,7 @@ export const CLIPS = {
  "Market events & index": "/landing/golive/clips/market-events-index.mp4",
  "FII & DII flows and India economy": "/landing/golive/clips/fii-dii-flows-and-india-economy.mp4",
  "Results": "/landing/golive/clips/results.mp4",
- "Concall Monitor": "/landing/golive/clips/concall-monitor.mp4",
+ "Concall monitor": "/landing/golive/clips/concall-monitor.mp4",
  "IPOs": "/landing/golive/clips/ipos.mp4",
  "News & filings": "/landing/golive/clips/news-filings.mp4",
  "Glossary & guides": "/landing/golive/clips/glossary-guides.mp4",

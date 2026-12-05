@@ -6,7 +6,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Icon } from "../lib/icons";
 import { useDocTitle } from "../lib/title";
-import { nf } from "../lib/format";
+import { nf, dateFormat } from "../lib/format";
 import {
   DISCLAIMER, MAX_PRODUCTS, TILES, day, downloadCsv, parsePage, readyToCompare, rtShort, sectionRows, toParams, useEviCompare, useEviOptions,
   type Compare, type EtfOpt, type FundOpt, type PageState, type PlanMode, type RangeKey, type SectionId,
@@ -208,7 +208,7 @@ export function EtfVsIndexPage() {
                 <p><b>{DISCLAIMER}</b></p>
                 <p>Products are measured on the dates they all have a price or NAV for, from {day(d.common.from)} to {day(d.common.to)}. ETFs: NSE closing prices through our market-data providers (or the AMFI NAV where we store its history); index funds: AMFI NAV; the index line: a price index, dividends not included. Expense ratio, exit load and benchmark: AMFI and fund-house disclosures, each with its date. Figures marked — are not available; the reason is shown beside them.</p>
                 <p>The summary describes which product was ahead on a measure over past dates. It is not advice, a rating or a forecast. Brokerage, taxes and the bid-ask spread of an ETF are not included. See the <Link to="/glossary">glossary</Link> for the words used and <Link to="/etfs/compare">compare ETFs</Link> for ETF against ETF.</p>
-                <p className="faint">{nf(d.common.days, 0)} common dates · generated {new Date(d.generatedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST</p>
+                <p className="faint">{nf(d.common.days, 0)} common dates · generated {dateFormat({ day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date(d.generatedAt))} IST</p>
               </aside>
             </>)}
         </div>

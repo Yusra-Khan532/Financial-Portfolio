@@ -8,7 +8,7 @@ import { SortTh } from "../SortTh";
 import type { SortState } from "../../lib/tableSort";
 import { CoLogo } from "../CoLogo";
 import { Icon } from "../../lib/icons";
-import { MINUS, nf } from "../../lib/format";
+import { MINUS, nf, dateFormat } from "../../lib/format";
 import { dayLabel } from "../../lib/feed";
 import { PRICE_WORD, awaitingNote, bandOf, bandShort, gapAlertLink, priceWhy, signedPct, type PriceKey, type QRow } from "../../lib/qresults";
 import { VerdictCell } from "./pack/ResultsPack";
@@ -90,7 +90,7 @@ function cell(k: ColKey, r: QRow): ReactNode {
 }
 
 const rsv = (v: number | null | undefined) => (v == null ? "" : "₹" + nf(v, 2));
-const dayOf = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const dayOf = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00"));
 /** One "Below ... high" cell (the results table's own, kept): the distance, its band, a thin 0-100% bar, the high under it, and the reason in a tooltip. A dash
  *  says why the figure is not held; a stale high reads "At 52-week high*". */
 function PriceTd({ r, k, hit, cls }: { r: QRow; k: PriceKey; hit: boolean; cls: string }) {

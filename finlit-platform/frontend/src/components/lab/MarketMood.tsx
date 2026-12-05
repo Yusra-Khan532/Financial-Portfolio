@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "../../lib/api";
 import { useTip } from "./FlowTips";
 import { ChartZoom } from "../ChartZoom";
+import { dateFormat } from "../../lib/format";
 
 export type Tally = { pos: number; neg: number; neu: number; total: number; index: number | null };
 export type MoodItem = { id?: number; title: string; kind?: string; company?: string | null; symbol?: string | null; source?: string | null; link?: string | null;
@@ -21,7 +22,7 @@ const getMood = () => apiGet<Mood>("/api/lab/mood");
 const sgn = (v: number | null) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v)}`);
 const sc = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)}`;
 const tone = (v: number | null) => (v == null || v === 0 ? "" : v > 0 ? "gain" : "loss");
-const dmy = (iso: string) => new Date(iso.slice(0, 10) + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+const dmy = (iso: string) => dateFormat({ day: "numeric", month: "short" }).format(new Date(iso.slice(0, 10) + "T00:00:00"));
 /** "+12 (54 positive, 31 negative of 210)" */
 export const tallyText = (t: Tally) => `${sgn(t.index)} (${t.pos} positive, ${t.neg} negative of ${t.total})`;
 export function moodLine(m: Mood): string {

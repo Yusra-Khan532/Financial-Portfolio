@@ -217,7 +217,7 @@ export function cardTeaser(card: Card, d: HeadToHead): string | null {
 // ------------------------------------------------------------------------------------------------ data hooks
 
 async function get<T>(path: string): Promise<T> {
-  if (DEMO) throw new ApiError(503, { status: "demo", detail: "Fund Compare needs the live site: this preview holds a few schemes, not whole categories." });
+  if (DEMO) throw new ApiError(503, { status: "demo", detail: "Fund compare needs the live site: this preview holds a few schemes, not whole categories." });
   return apiGet<T>(path);
 }
 const HOUR = 3_600_000;

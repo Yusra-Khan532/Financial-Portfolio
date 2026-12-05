@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Icon } from "../lib/icons";
+import { fmtDateTime } from "../lib/format";
 import { systemLoads, systemRestart, systemStatus, type SystemStatus } from "../lib/account";
 import { loadsText, memoryText, PAUSE_CHOICES, uptimeText } from "../lib/systemStatus";
 
@@ -35,7 +36,7 @@ export function SystemControl() {
           <p data-testid="loads-text" role="status">{loadsText(st)}</p>
           {!st.loadsEnabled && <p className="sys-note">Switch it back on to resume now. Results, quotes, alerts and report builds are never paused.</p>}
           <p>{memoryText(st.memory)}</p>
-          <p>Up for {uptimeText(st.uptimeSeconds)}. Last restart {new Date(st.startedAt).toLocaleString()}.</p>
+          <p>Up for {uptimeText(st.uptimeSeconds)}. Last restart {fmtDateTime(st.startedAt)}.</p>
         </>}
         {msg && <p role="status">{msg}</p>}
         {!confirm ? <button className="btn" disabled={busy} onClick={() => setConfirm(true)}>Restart site</button> : (

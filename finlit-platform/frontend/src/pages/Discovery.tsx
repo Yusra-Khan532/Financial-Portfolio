@@ -215,7 +215,7 @@ function Tabs({ anchor }: { anchor: RefObject<HTMLDivElement | null> }) {
   }, [r.view]);
   const tab = ([k, l, n]: [View, string, number]) => {
     const on = r.view === k, here = on && !r.theme && !r.event && !r.macro && !r.industry && !r.bucket;
-    return <Link key={k} to={VIEW_PATH[k]} className="dw-tab" aria-current={here ? "page" : undefined} data-on={on || undefined} onClick={() => keep(VIEW_PATH[k])}>{l}<span>{n.toLocaleString("en-IN")}</span></Link>;
+    return <Link key={k} to={VIEW_PATH[k]} className="dw-tab" aria-current={here ? "page" : undefined} data-on={on || undefined} onClick={() => keep(VIEW_PATH[k])}>{l}{" "}<span>{n.toLocaleString("en-IN")}</span></Link>;
   };
   const group = (id: string, label: string, tabs: [View, string, number][]) =>
     <div className="dw-grp" role="group" aria-labelledby={id}><span className="dw-glab" id={id}>{label}</span><div className="dw-gb">{tabs.map(tab)}</div></div>;

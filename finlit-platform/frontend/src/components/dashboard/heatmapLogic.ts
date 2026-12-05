@@ -3,6 +3,7 @@
 // line, how big a symbol can be on a map tile, and the view, index and sort the person chose last.
 import { CATEGORIES, largest, stocksFor, type Pill } from "../../lib/markets";
 import type { Row } from "../../lib/screener";
+import { dateFormat } from "../../lib/format";
 
 export type HView = "grid" | "map" | "list";
 export type HSort = "up" | "dn" | "mc" | "az";
@@ -103,7 +104,7 @@ export function mapLabel(symbol: string, w: number, h: number): { pad: number; s
 export function priceDay(asOf: string | null | undefined, now: Date = new Date()): string | null {
   if (!asOf || !/^\d{4}-\d{2}-\d{2}/.test(asOf)) return null;
   const d = new Date(asOf.slice(0, 10) + "T00:00:00Z");
-  const day = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  const day = dateFormat({ day: "numeric", month: "short", timeZone: "UTC" }).format(d);
   const ist = new Date(now.getTime() + 5.5 * 3600_000), today = ist.toISOString().slice(0, 10);
   const open = asOf.slice(0, 10) === today && ist.getUTCDay() > 0 && ist.getUTCDay() < 6 && ist.getUTCHours() * 60 + ist.getUTCMinutes() < 15 * 60 + 30;
   return open ? `${day}, during the session` : `${day} close`;

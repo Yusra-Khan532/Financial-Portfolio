@@ -6,6 +6,7 @@ import { ApiError, apiGet, apiSend } from "../../lib/api";
 import { BriefBody } from "../../stock/CompanyBrief";
 import type { BriefReply, Brief } from "../../lib/companyBrief";
 import { coTitle, subLine, titleOf } from "../../lib/companyLabel";
+import { dateFormat } from "../../lib/format";
 
 type Row = { symbol: string; name: string | null; status: string; asOf: string | null; writtenAt: string; writtenBy: string | null; parts: string[]; problems: string[]; flags: string[]; citations: number; passed: number;
   failed: number; unchecked: number; published: boolean; publishedAt: string | null; publishMode?: string | null; rewriteAsked: boolean; canPublish: boolean };
@@ -15,7 +16,7 @@ type Failed = { path: string; doc: string; page: number; missing: string[]; foun
 type One = Row & { brief: Brief; checks: { failed: Failed[]; date?: string; method?: string }; text: string; publishedBrief: Brief | null; source: { annual_report_url?: string | null; last_reason?: string | null } | null; reviewNote: string | null };
 type Missing = { symbol: string; name: string; annual_report_url: string | null; last_state: string | null; last_reason: string | null; ar_state: string | null; ar_detail: string | null };
 const msg = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.body.status || "Failed" : "Could not reach the server.");
-const when = (s: string) => new Date(s).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const when = (s: string) => dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(s));
 const STATUS = ["", "draft", "reviewed", "published", "rejected"] as const;
 
 function Detail({ symbol, onClose }: { symbol: string; onClose: () => void }) {

@@ -1,6 +1,6 @@
 // P/E, EPS & PEG calculator (free; named so in task #156, was "EPS & P/E calculator"): earnings per share and P/E from four inputs, PEG and 5-year growth
 // scenarios, then a future-EPS and price scenario with Bear/Base/Bull cases, a sensitivity grid and year-by-year charts. All arithmetic lives in lib/epsCalc.ts (pure, tested).
-// Task #184: the page is five tabs (Inputs & Scenarios, Valuation, Sensitivity, Charts, Export) under a sticky bar, with a key-results strip under it and a
+// Task #184: the page is five tabs (Inputs & scenarios, Valuation, Sensitivity, Charts, Export) under a sticky bar, with a key-results strip under it and a
 // "How to use" dropdown beside the title. Every panel stays mounted (only hidden), so typed values and results are the same in every tab.
 // A company can be loaded from our stored annual figures (net profit attributable to owners, diluted weighted shares, price); every field stays editable.
 import { PageHeader } from "../components/PageHeader";
@@ -200,7 +200,7 @@ function exportCsv(f: Form, rows: (string | number)[][]) {
 
 // ------------------------------------------------------------------------------------------------------------- tabs and how to use (task #184)
 const TABS = [
-  { id: "inputs", label: "Inputs & Scenarios", about: "Enter the company's net profit, preference dividends, share count and price, plus your expected EPS growth. Calculates EPS, P/E, PEG and the implied 5-year EPS." },
+  { id: "inputs", label: "Inputs & scenarios", about: "Enter the company's net profit, preference dividends, share count and price, plus your expected EPS growth. Calculates EPS, P/E, PEG and the implied 5-year EPS." },
   { id: "valuation", label: "Valuation", about: "Shows what the price implies: PEG at different growth rates, the indicative price at different P/E multiples, and the projected EPS and implied price at your target P/E." },
   { id: "sensitivity", label: "Sensitivity", about: "Shows how the implied price and return move when growth or the target P/E changes, so you can see which input matters most." },
   { id: "charts", label: "Charts", about: "Turns the same numbers into charts of EPS and the implied price year by year, and sets the Bear, Base and Bull cases side by side." },
@@ -315,7 +315,7 @@ export function EpsCalculatorPage() {
   const chk = checkCase(base, n);
   const proj = project(a.e, a.px, base, n);
   const cases = [{ k: "bear", label: "Bear", c: bear, gk: "bg", pk: "bp" }, { k: "base", label: "Base", c: base, gk: "g", pk: "pe" }, { k: "bull", label: "Bull", c: bull, gk: "ug", pk: "up" }] as const;
-  const whyNone = a.e == null ? "Complete the four company inputs in Inputs & Scenarios first." : a.e <= 0 ? "Not meaningful: EPS is zero or negative, so growing it by a percentage does not describe a business." : !(a.px > 0) ? "Enter a share price above zero." : !chk.ok ? "Fix the assumptions to see the scenario." : "";
+  const whyNone = a.e == null ? "Complete the four company inputs in Inputs & scenarios first." : a.e <= 0 ? "Not meaningful: EPS is zero or negative, so growing it by a percentage does not describe a business." : !(a.px > 0) ? "Enter a share price above zero." : !chk.ok ? "Fix the assumptions to see the scenario." : "";
   const pts = useMemo(() => (proj && a.e ? path(a.e, base, n) : null), [proj, a.e, base.growth, base.targetPe, n]);   // eslint-disable-line react-hooks/exhaustive-deps
   const selYear = Math.min(sel, Number.isInteger(n) ? n : 0);
   const peg = pegOf(a.pe.value, base.growth);

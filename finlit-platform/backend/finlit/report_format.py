@@ -9,7 +9,7 @@ from typing import Optional
 
 MINUS = "−"
 BLANK = "—"
-MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec")   # en-IN short months (Intl, as Node's ICU prints them)
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")   # the house short months (task #542: "Sep", not en-IN's "Sept")
 LONG_MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 
 
@@ -81,12 +81,27 @@ def _day(iso: Optional[str]) -> Optional[date]:
 
 
 def date_in(iso: Optional[str]) -> str:
-    """format.ts dateIN with its default options: '5 Sept 2026'."""
+    """format.ts dateIN with its default options: '5 Sep 2026'."""
     if not iso:
         return BLANK
     d = _day(iso)
     return f"{d.day} {MONTHS[d.month - 1]} {d.year}" if d else str(iso)
 
+
+
+def day_text(d: Optional[date]) -> str:
+    """The house date (task #542, format.ts fmtDate): '4 Dec 2026', no leading zero, "Sep" not "Sept". '' for no date."""
+    return f"{d.day} {MONTHS[d.month - 1]} {d.year}" if d else ""
+
+
+def time_ist(t: Optional[datetime], with_day: bool = False) -> str:
+    """The house time in India (format.ts fmtTime / fmtDateTime): '3:59 pm IST', or '4 Dec, 3:59 pm IST' with the day. '' for no time."""
+    if not t:
+        return ""
+    from zoneinfo import ZoneInfo
+    d = t.astimezone(ZoneInfo("Asia/Kolkata")) if t.tzinfo else t
+    hm = f"{d.hour % 12 or 12}:{d.minute:02d} {'am' if d.hour < 12 else 'pm'} IST"
+    return f"{d.day} {MONTHS[d.month - 1]}, {hm}" if with_day else hm
 
 def date_long(iso: Optional[str]) -> str:
     """toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }): '30 June 2026' (the quarter's end, section 04)."""

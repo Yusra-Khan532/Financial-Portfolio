@@ -56,7 +56,7 @@ const card = (name: string) => screen.getByRole("link", { name }).closest("artic
 describe("Concall Monitor", () => {
   it("has the heading, the subtitle, one toolbar (Latest / Upcoming, a search box always there, Companies, Has, Quarter, Type)", async () => {
     open();
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Concall Monitor");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Concall monitor");
     expect(screen.getByText("Earnings call investor presentations, AI summaries and upcoming result meets.")).toBeTruthy();   // the one-line header (task #339: no recordings or transcripts)
     expect(screen.getByRole("searchbox", { name: "Search a company" }).getAttribute("placeholder")).toBe("Search a company or symbol");   // task #306
     for (const l of ["Companies", "Has", "Quarter", "Type"]) expect(screen.getByRole("button", { name: new RegExp("^" + l) }).getAttribute("aria-haspopup")).toBe("dialog");
@@ -72,10 +72,14 @@ describe("Concall Monitor", () => {
     expect(a.textContent).toContain("ACME");
     expect(a.textContent).not.toContain("Nov 19, 2026");                             // task #306: no US date on every row; the day is the heading
     expect(a.closest("section")!.querySelector("h3")!.textContent).toMatch(/^Thu, 19 Nov1 call$/);
-    expect(a.textContent).toContain("4:00 PM IST");
-    expect(within(a).getAllByRole("button").map((b) => b.textContent)).toEqual(["PPT", "AI Summary"]);   // task #339: Listen and Transcript removed
+    expect(a.textContent).toContain("4:00 pm IST");   // task #542: the house time style
+    expect(within(a).getAllByRole("button").map((b) => b.textContent)).toEqual(["PPT", "AI summary"]);   // task #339: Listen and Transcript removed
     expect(a.querySelector("audio")).toBeNull();
-    expect(card("Beta Industries").textContent).toContain("Time not stated in the filings");      // never a made-up time
+    // never a made-up time; task #542 item 32: a dash, the reason in its tooltip and for screen readers
+    const nt = card("Beta Industries").querySelector(".p4-when .ccm-nt")!;
+    expect(nt.querySelector('[aria-hidden="true"]')!.textContent).toBe("—");
+    expect(nt.getAttribute("title")).toBe("Time not stated in the filings");
+    expect(nt.querySelector(".sr")!.textContent).toBe("Time not stated in the filings");
   });
 
   it("task #339: no Listen or Transcript anywhere on the page (buttons, Has filter, count line); opening one card never opens another", async () => {
@@ -113,14 +117,14 @@ describe("Concall Monitor", () => {
   it("AI Summary: a visitor is asked to sign in; a Silver member gets the summary written from the transcript", async () => {
     open();
     await screen.findByText("Acme Ltd");
-    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI Summary" }));
+    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI summary" }));
     expect(card("Acme Ltd").textContent).toContain("Sign in");
     expect(st.summary).toEqual([]);
     cleanup();
     st.user = { id: "u" }; st.plan = "silver";
     open();
     await screen.findByText("Acme Ltd");
-    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI Summary" }));
+    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI summary" }));
     await waitFor(() => expect(card("Acme Ltd").textContent).toContain("What the quarter looked like"));
     expect(card("Acme Ltd").querySelector(".ccm-li b")!.textContent).toBe("12%");
     expect(st.summary).toEqual([JSON.stringify({ link: "https://nsearchives.nseindia.com/t.pdf" })]);
@@ -135,7 +139,7 @@ describe("Concall Monitor", () => {
     st.fail = [new Response(JSON.stringify(cf), { status: 502, headers: { "Content-Type": "application/json" } }), new Response("error code: 502", { status: 502, headers: { "Content-Type": "text/plain" } })];
     open();
     await screen.findByText("Acme Ltd");
-    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI Summary" }));
+    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI summary" }));
     await waitFor(() => expect(card("Acme Ltd").textContent).toContain("FinLit's server did not answer this just now"));
     expect(card("Acme Ltd").textContent).not.toMatch(/Cloudflare|origin web server/);
     expect(within(card("Acme Ltd")).getByRole("link", { name: /Open the transcript PDF/ }).getAttribute("href")).toBe("https://nsearchives.nseindia.com/t.pdf");
@@ -152,7 +156,7 @@ describe("Concall Monitor", () => {
     st.fail = [new Response(JSON.stringify({ detail: { status: "quota_used", detail: "You have used all 10 AI summaries of this month." } }), { status: 429 })];
     open();
     await screen.findByText("Acme Ltd");
-    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI Summary" }));
+    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI summary" }));
     await waitFor(() => expect(card("Acme Ltd").textContent).toContain("You have used all 10 AI summaries of this month."));
     expect(within(card("Acme Ltd")).queryByRole("button", { name: "Try again" })).toBeNull();
   });
@@ -163,7 +167,7 @@ describe("Concall Monitor", () => {
       "- Oil to Chemicals EBITDA rose 67.9% to ₹25,203 crore (p. 10, p. 47). Retail EBITDA fell 10.2% (p. 24).\n- Jio grew (p. 30 and p. 31)\n- Margins (pp. 40-42)";
     open();
     await screen.findByText("Acme Ltd");
-    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI Summary" }));
+    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI summary" }));
     await waitFor(() => expect(card("Acme Ltd").textContent).toContain("What the quarter looked like"));
     const a = card("Acme Ltd");
     expect([...a.querySelectorAll(".ccm-pg")].map((x) => x.textContent)).toEqual(["p. 5", "p. 10", "p. 10", "p. 47", "p. 24", "p. 30", "p. 31", "pp. 40–42"]);
@@ -175,13 +179,13 @@ describe("Concall Monitor", () => {
     st.text = "## Revenue and margins\n- Revenue rose 12% to 115.79 crore against 103.4 crore a year earlier (p. 5)\n## Orders and capacity\n### Orders\n- Order book of 1,234 crore (pp. 6, 7)\n### Capacity\n- New plant adds 20% (p. 9)";
     open();
     await screen.findByText("Acme Ltd");
-    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI Summary" }));
+    fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI summary" }));
     await waitFor(() => expect(card("Acme Ltd").textContent).toContain("Revenue and margins"));
     const a = card("Acme Ltd");
     expect([...a.querySelectorAll(".ccm-sum h4")].map((h) => h.textContent)).toEqual(["Revenue and margins", "Orders and capacity"]);
     expect([...a.querySelectorAll(".ccm-sum h5")].map((h) => h.textContent)).toEqual(["Orders", "Capacity"]);
     expect([...a.querySelectorAll(".ccm-pg")].map((x) => x.textContent)).toEqual(["p. 5", "p. 6", "p. 7", "p. 9"]);   // rework: one chip per page
-    const btn = within(a).getByRole("button", { name: /Download AI Summary/ });
+    const btn = within(a).getByRole("button", { name: /Download AI summary/ });
     const lastPoint = [...a.querySelectorAll(".ccm-li")].pop()!;
     expect(lastPoint.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();       // below the summary
     expect(btn.compareDocumentPosition(a.querySelector(".ccm-disc")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -209,7 +213,7 @@ describe("Concall Monitor", () => {
     const items = SECTIONS.find((s) => s.id === "news")!.groups.flatMap((g) => g.items);
     const at = items.findIndex((x) => x.to === "/concalls");
     expect(items[at - 1].to).toBe("/results");
-    expect(items[at].label).toBe("Concall Monitor");
+    expect(items[at].label).toBe("Concall monitor");
     expect(isNew(items[at], Date.parse("2026-11-21T10:00:00+05:30"))).toBe(true);
     expect(readFileSync(resolve(process.cwd(), "src/App.tsx"), "utf8")).toMatch(/path="concalls" element=\{<ConcallMonitorPage \/>\}/);
   });
@@ -243,7 +247,7 @@ describe("Concall Monitor", () => {
       st.user = { id: "u" }; st.plan = "silver";
       open();
       await screen.findByText("Acme Ltd");
-      fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI Summary" }));
+      fireEvent.click(within(card("Acme Ltd")).getByRole("button", { name: "AI summary" }));
       await waitFor(() => expect(card("Acme Ltd").textContent).toContain("What the quarter looked like"));
       const hide = within(card("Acme Ltd")).getByRole("button", { name: /Hide summary/ });
       expect(hide.getAttribute("aria-expanded")).toBe("true");

@@ -37,6 +37,7 @@ import { AccountMenu, UpgradeButton } from "./nav/Account";
 import { NavToast, OPEN_SEARCH, TipLayer, openSearch, useNavPosition, type SearchTab } from "./nav/parts";
 import { searchWords, showsChip, useHeaderFit } from "./nav/headerFit";
 import { useRouteTop } from "../lib/keepPlace";
+import { blogLinkShown, useBlogLive } from "../lib/blogLive";
 const PREVIEW_NAME = { basic: "Free", silver: "Paid", gold: "Gold" } as const;   // task #410: the demo preview's tiers, in the new plan words
 
 /** One header dropdown, built from lib/nav.ts. Task #471 (the team, 28 Nov 2026: "remove these arrows from the header in home page"): the button is the
@@ -70,7 +71,9 @@ export function Menu({ m, open, setOpen, path, extra }: { m: NavSection; open: b
 function Header({ onSearch }: { onSearch: () => void }) {
   const { theme, toggleTheme, plan, setPlan } = useUI();
   const gold = useIsGold();
-  const sections = useMemo(() => forPlan(SECTIONS, gold), [gold]);   // task #100: pages not offered to Gold (none since task #283)
+  const blog = useBlogLive();   // task #542 item 4: the Blog link only once a post is live
+  const sections = useMemo(() => withBlog(forPlan(SECTIONS, gold), blog), [gold, blog]);   // task #100: pages not offered to Gold (none since task #283)
+  const more = useMemo(() => withBlog([MORE], blog)[0], [blog]);
   const { user, ready, isAdmin, planKey } = useAuth();
   const [menu, setMenu] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
@@ -107,7 +110,7 @@ function Header({ onSearch }: { onSearch: () => void }) {
         <nav className="topnav" aria-label="Site">
           {sections.map((m) => <Menu key={m.id} m={m} open={open === m.id} setOpen={setOpen} path={loc.pathname} />)}
           <NavLink to={PRICING.to} className={({ isActive }) => (isActive ? "hl" : "")}>{PRICING.label}</NavLink>
-          <Menu m={MORE} open={open === MORE.id} setOpen={setOpen} path={loc.pathname} extra={wodInMenu && <WordOfDayMenuItem onPick={() => setOpen(null)} />} />
+          <Menu m={more} open={open === MORE.id} setOpen={setOpen} path={loc.pathname} extra={wodInMenu && <WordOfDayMenuItem onPick={() => setOpen(null)} />} />
         </nav>
         <div className="grow" />
         {wod}
@@ -138,7 +141,7 @@ function Header({ onSearch }: { onSearch: () => void }) {
       {menu && (
         <nav className="mnav" aria-label="Mobile">
           {user && <div className="mg mg-first"><NavLink to="/dashboard" className="mdash">Dashboard</NavLink></div>}
-          {[...sections, MORE].map((m) => <div key={m.id} className="mg"><span className="mt">{m.label}</span>
+          {[...sections, more].map((m) => <div key={m.id} className="mg"><span className="mt">{m.label}</span>
             {m.groups.map((g, gi) => <Fragment key={gi}>{g.title && m.id !== "more" && <span className="mt2">{g.title}</span>}{g.title && m.id === "more" && <span className="mt2">{g.title}</span>}
               {g.items.map((it) => <NavLink key={it.to} to={it.to} end={it.end}>{it.label}{it.gold && <em className="gtag">Gold</em>}{isNew(it) && <em className="nav-new">New</em>}</NavLink>)}</Fragment>)}</div>)}
           <div className="mg mg-help"><span className="mt">Help and feedback</span><HelpActions onPick={() => setMenu(false)} /></div>
@@ -152,6 +155,8 @@ function Header({ onSearch }: { onSearch: () => void }) {
 
 /** The site map without the pages this plan does not get (lib/nav.ts NOT_FOR_GOLD). */
 const forPlan = (list: NavSection[], gold: boolean): NavSection[] => gold ? list.map((x) => ({ ...x, groups: x.groups.map((g) => ({ ...g, items: g.items.filter(offeredTo(true)) })) })) : list;
+/** The menus without the Blog link while no post is live (task #542 item 4). */
+const withBlog = (list: NavSection[], live: boolean): NavSection[] => live ? list : list.map((x) => ({ ...x, groups: x.groups.map((g) => ({ ...g, items: g.items.filter(blogLinkShown(false)) })) }));
 const pick = (id: string) => SECTIONS.find((x) => x.id === id)!.groups.flatMap((g) => g.items);
 /** Each link once, in order (a page in two menu sections is listed in the first column only once). */
 const once = (items: { to: string; label: string }[]) => items.filter((it, i) => items.findIndex((x) => x.to === it.to) === i);
@@ -163,12 +168,13 @@ const FOOT: { title: string; items: { to: string; label: string }[] }[] = [
 
 /** The home page's footer: the logo, one line, the disclosure and the main links. Every other page keeps the full footer. */
 function SlimFooter() {
+  const blog = useBlogLive();
   return (
     <footer className="band foot-slim">
       <div className="wrap">
         <div className="fslim">
           <div><span className="lg-mark" role="img" aria-label="FinLit Ventures" /><h2>Follow the numbers, not the noise.</h2></div>
-          <nav aria-label="Footer"><Link to="/about">About</Link><Link to="/plans">Pricing</Link><Link to="/blog">Blog</Link><Link to="/faq">FAQs</Link><Link to="/browser-extension">Browser extension</Link><Link to="/contact">Contact</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><Link to="/legal/disclosures">Disclosures</Link><Link to="/status">Status</Link></nav>
+          <nav aria-label="Footer"><Link to="/about">About</Link><Link to="/plans">Pricing</Link>{blog && <Link to="/blog">Blog</Link>}<Link to="/faq">FAQs</Link><Link to="/browser-extension">Browser extension</Link><Link to="/contact">Contact</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><Link to="/legal/disclosures">Disclosures</Link><Link to="/status">Status</Link></nav>
         </div>
         <PhoneFootLinks />
         {desktopSiteOn() && <p className="ma-back"><button type="button" className="btn" onClick={() => setDesktopSite(false)}>Back to the mobile site</button></p>}
@@ -182,6 +188,7 @@ function Footer() {
   const enquire = useEnquiry();
   const { user } = useAuth();
   const gold = useIsGold();
+  const blog = useBlogLive();
   if (useLocation().pathname === "/") return <SlimFooter />;
   return (
     <footer className="band">
@@ -193,8 +200,8 @@ function Footer() {
         <div className="fcols fcols5">
           <div className="fbrand"><b>{COMPANY.name}</b><p>Research and tools for Indian stocks and funds.</p>
             <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><a href={COMPANY.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-          {FOOT.map((col) => <div key={col.title}><b>{col.title}</b>{col.items.filter(offeredTo(gold)).map((it) => <Link key={it.to} to={it.to}>{it.label}</Link>)}</div>)}
-          <div><b>Company</b><Link to="/about">About</Link><Link to="/why-we-exist">Why we exist</Link><Link to="/browser-extension">Browser extension</Link><Link to="/services">Services</Link><Link to="/plans">Pricing</Link><Link to="/blog">Blog</Link><Link to="/forum">Discussion forums</Link><Link to="/companies">All companies</Link><Link to="/glossary">Glossary</Link><Link to="/faq">FAQs</Link><Link to="/mcp">Connect AI</Link><Link to="/contact">Contact</Link>
+          {FOOT.map((col) => <div key={col.title}><b>{col.title}</b>{col.items.filter(offeredTo(gold)).filter(blogLinkShown(blog)).map((it) => <Link key={it.to} to={it.to}>{it.label}</Link>)}</div>)}
+          <div><b>Company</b><Link to="/about">About</Link><Link to="/why-we-exist">Why we exist</Link><Link to="/browser-extension">Browser extension</Link><Link to="/services">Services</Link><Link to="/plans">Pricing</Link>{blog && <Link to="/blog">Blog</Link>}<Link to="/forum">Discussion forums</Link><Link to="/companies">All companies</Link><Link to="/glossary">Glossary</Link><Link to="/faq">FAQs</Link><Link to="/mcp">Connect AI</Link><Link to="/contact">Contact</Link>
             <Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><Link to="/legal/disclosures">Research disclosures</Link><Link to="/status">Status</Link>{!user && <Link to="/login">Sign in</Link>}</div>
         </div>
         <PhoneFootLinks />

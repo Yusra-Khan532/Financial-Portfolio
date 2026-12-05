@@ -119,6 +119,15 @@ describe("#536 every company: the Announcement type and its Subtype", () => {
   });
 });
 
+describe("task #542 item 23: one name for the page", () => {
+  it("the side card and the list are named News sentiments, never Timeline", async () => {
+    await page();
+    expect(within(filters()).getByRole("heading", { level: 2 }).textContent).toBe("News sentiments");
+    expect(screen.getByRole("main", { name: "News sentiments: every company" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Timeline" })).toBeNull();
+  });
+});
+
 describe("#536 one company: its filing groups have their subtypes too", () => {
   it("Investor calls & presentations lists the company's own categories in that group; picking one narrows the filings list", async () => {
     await page("/timeline/TDPOWERSYS");

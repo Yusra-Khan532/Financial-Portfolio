@@ -16,6 +16,7 @@ import { BENCHMARKS, GOALS, HORIZONS, RISKS, type Choices, type ScoreAnswer } fr
 import { VIEW_COLOR, VIEW_ICON } from "../ViewKit";
 import type { View } from "./EquityPack";
 import { PageBottom } from "../shared/PageBottom";
+import { dateFormat } from "../../lib/format";
 import "./eq385.css";
 import "./spacing388.css";   // task #388 reopened (developer file 38 v4, Part D): the page's spacing system
 
@@ -169,7 +170,7 @@ export function DataAsOf({ parts }: { parts: string[] }) {
 export const dayOf = (iso: string | null | undefined, year = false) => {
   if (!iso) return null;
   const d = new Date(iso.length <= 10 ? iso + "T00:00:00" : iso);
-  return Number.isNaN(+d) ? null : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", ...(year ? { year: "numeric" } : {}), timeZone: "Asia/Kolkata" });
+  return Number.isNaN(+d) ? null : dateFormat({ day: "numeric", month: "short", ...(year ? { year: "numeric" } : {}), timeZone: "Asia/Kolkata" }).format(d);
 };
 
 // ------------------------------------------------------------------------------------------------ the end of the page

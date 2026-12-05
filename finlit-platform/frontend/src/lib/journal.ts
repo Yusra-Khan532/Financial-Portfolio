@@ -1,3 +1,4 @@
+import { dateFormat } from "./format";
 // Trading Lab > Order Flow > Trading journal: the answer of /api/lab/journal (backend finlit/lab/journal.py) and small helpers for the page.
 // A member's own record; nothing here suggests a trade.
 
@@ -43,7 +44,7 @@ export function calendar(days: { day: string; net: number }[], last: string, wee
     for (let d = 0; d < 7; d++) {
       const t = new Date(start); t.setUTCDate(start.getUTCDate() + w * 7 + d);
       const iso = t.toISOString().slice(0, 10);
-      col.push({ day: iso, net: t > end ? null : by.get(iso) ?? null, month: t.toLocaleDateString("en-IN", { month: "short", timeZone: "UTC" }) });
+      col.push({ day: iso, net: t > end ? null : by.get(iso) ?? null, month: dateFormat({ month: "short", timeZone: "UTC" }).format(t) });
     }
     out.push(col);
   }

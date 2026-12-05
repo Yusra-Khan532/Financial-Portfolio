@@ -77,7 +77,9 @@ describe("IpoPage, the compact layout (task #307, developer file 17 v2)", () => 
     const order = [screen.getByRole("region", { name: "Open now" }), screen.getByRole("region", { name: "Upcoming" }), screen.getByRole("region", { name: "Closed, listing soon" }),
       screen.getByText("Next seven weeks").closest("section")!, document.querySelector("#p4-gmp")!, screen.getByRole("region", { name: "Listed in the last 30 days" }), document.querySelector(".ipo-asof")!];
     for (let i = 1; i < order.length; i++) expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByRole("region", { name: "Open now" }).textContent).toContain("apply until the closing date");
+    expect(screen.getByRole("region", { name: "Open now" }).textContent).toContain("apply by the closing date");
+    // task #542 (item 121): "Open now (6) · apply by the closing date", not "Open now 6 apply until the closing date"
+    expect(screen.getByRole("region", { name: "Open now" }).querySelector("h2")!.textContent).toMatch(/^Open now \(\d+\) · apply by the closing date$/);
     expect(screen.getByRole("region", { name: "Closed, listing soon" }).textContent).toContain("allotment and listing dates in each card");
   });
   it("cards: the same fields in a fixed order; a field with no value shows a grey —; title case; Details → and Full report ↗", () => {

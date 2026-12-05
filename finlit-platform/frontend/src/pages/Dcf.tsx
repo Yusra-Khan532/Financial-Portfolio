@@ -18,7 +18,7 @@ import { DEMO } from "../lib/demo";
 import { Icon } from "../lib/icons";
 import { useUI } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
-import { csvText, dateIN, nf } from "../lib/format";
+import { csvText, dateIN, nf, dateFormat } from "../lib/format";
 import { Gate } from "../components/Gate";
 import { Info } from "../components/Info";
 import { DcfIntro, useIntroOpen, useOpenPref } from "../components/DcfIntro";
@@ -112,7 +112,7 @@ const fcfOf = (c: Company, b: Basis) => (b === "avg3" ? c.fcf.avg3 : b === "avg5
 /** What the starting FCF is, as its badge and dropdown say it: "FY26", "3-yr avg", "5-yr avg". */
 const basisTag = (c: Company, b: Basis) => (b === "avg3" ? "3-yr avg" : b === "avg5" ? "5-yr avg" : c.fcf.latest?.period ?? "Latest");
 /** The price's day as a badge: "25 Nov". */
-const dayTag = (iso: string | null) => (iso ? new Date(iso.slice(0, 10) + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : null);
+const dayTag = (iso: string | null) => (iso ? dateFormat({ day: "numeric", month: "short" }).format(new Date(iso.slice(0, 10) + "T00:00:00")) : null);
 /** The form with a company's figures in it (the assumptions untouched). A figure the company does not have is left empty, so no figure from another company stays. */
 function withCompany(f: Form, c: Company, b: Basis): Form {
   const fcf = fcfOf(c, b), r2 = (v: number | null | undefined) => (v != null && Number.isFinite(v) ? String(Math.round(v * 100) / 100) : "");
@@ -631,7 +631,7 @@ function Methodology({ member }: { member: string | null }) {
 
 // ------------------------------------------------------------------------------------------------------------- page
 export function DcfPage() {
-  useDocTitle("Fair value calculator", "Discounted cash flow (DCF) calculator: intrinsic value per share, margin of safety, sensitivity and reverse DCF, with the working shown step by step.");
+  useDocTitle("DCF valuation calculator", "Discounted cash flow (DCF) calculator: intrinsic value per share, margin of safety, sensitivity and reverse DCF, with the working shown step by step.");
   const { has, toast } = useUI();
   const { user } = useAuth();
   const gold = has("gold");

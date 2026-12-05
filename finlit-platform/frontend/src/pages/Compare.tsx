@@ -7,7 +7,7 @@ import { Plain } from "../components/Plain";
 import { Gate } from "../components/Gate";
 import { useUI } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
-import { nf } from "../lib/format";
+import { fmtDate, nf } from "../lib/format";
 import { Radar } from "../charts/Radar";
 import { CompareBar } from "../components/CompareBar";
 import { METRICS, distOf, fmt, percentile, useUniverse, type Dist, type NumKey, type Row } from "../lib/screener";
@@ -141,10 +141,7 @@ export function Compare() {
 
         {showPeer && (
           <div className="cmp-peer" ref={peerRef} role="region" aria-label="Companies being compared">
-            <div className="cmp-peer-t">
-              <span className="cmp-peer-ic" aria-hidden="true"><Icon name="bars" /></span>
-              <div><b>Peer Comparison</b><small>Compare key financial &amp; valuation metrics across companies</small></div>
-            </div>
+            {/* task #542 (copy, item 112): the sticky bar shows only the chosen companies; its "Peer Comparison" label and line are gone */}
             <ul className="cmp-peer-cos">{picked.map((r, i) => (
               <li key={r.symbol} className={"cmp-chip c" + i}>
                 <i className={"mk k" + i} aria-hidden="true" /><span title={r.name || r.symbol}>{r.name || r.symbol}</span>
@@ -194,7 +191,7 @@ export function Compare() {
                     <div className="pil-r cmp-trend" key={t.col}><span className="pil-l">{t.label}</span>
                       <div className="pil-bars">{picked.map((r, i) => { const n = r[t.col], why = n == null ? prismReason(r, true, t.key) : null; return (
                         <div key={r.symbol} className={"pb k" + i + (n != null && picked.filter((q) => q[t.col] === top).length === 1 && n === top ? " win" : "")} tabIndex={0}
-                          {...tip.bind(n == null ? `${r.name || r.symbol}\n${t.label}: ${why}` : `${r.name || r.symbol}\n${t.label}: ${trendText(n)} (${trendWord(n) ?? ""}, from -100 to +100)${r.prism_tech_at ? `\nas of ${r.prism_tech_at.slice(0, 10)}` : ""}`)}>
+                          {...tip.bind(n == null ? `${r.name || r.symbol}\n${t.label}: ${why}` : `${r.name || r.symbol}\n${t.label}: ${trendText(n)} (${trendWord(n) ?? ""}, from -100 to +100)${r.prism_tech_at ? `\nas of ${fmtDate(r.prism_tech_at.slice(0, 10))}` : ""}`)}>
                           <i style={{ width: `${trendPos(n) ?? 0}%` }} /><b>{n == null ? "—" : trendText(n)}</b></div>); })}</div></div>); })}</div>
                 </div>
                 <div className="pil-key">{picked.map((r, i) => <span key={r.symbol}><i className={"mk k" + i} />{r.name}</span>)}</div>
