@@ -10,13 +10,13 @@ import { Cards, Scroll, Section, StateChip, Tip, BoxChip } from "../../sectors/p
 import { LockedBlock } from "../../sectors/Parts";
 import { BOX, keyOf, short } from "../../../lib/pulsePack";
 import { useRotationMap, type RotationMap, type RotationRow } from "../../../lib/rotation";
-import type { GroupRow, IndustryPage, RankedStock } from "../../../lib/sectors";
+import { useSectorBoard, type GroupRow, type IndustryPage, type RankedStock } from "../../../lib/sectors";
 import { BOXES, breadthWord, byBox, climbers26, fullCards, inRotFilter, lastMonth, move, nextBox, pc, rankAgo, rowSummary, sixMonthRankCards, sixMonths, threeMonths, twelveWeekCards, type Box, type RotFilter } from "../../../lib/rotationPack";
 import { BOX_COLOUR, RankLine } from "./RotationSimple";
 import { Wallet } from "./Rotation449";
 import { inkFor } from "../../../lib/rotation449";
 import { LEVEL } from "../../../lib/rotationPack";
-import { IndList, Rb, Ticker, maxAbs, stateWord, useBasicIndustry, useScrollTo, useSort } from "../../sectors/pack/FullParts";
+import { IndList, Rb, Ticker, fewIn, maxAbs, stateWord, useBasicIndustry, useScrollTo, useSort } from "../../sectors/pack/FullParts";
 import { StockCtx } from "../../sectors/pack/Stock537";
 import { gl, sq, wordsShow } from "../../../lib/groupWords";
 import { rw, rwCards } from "../../../lib/rotationWords";
@@ -54,6 +54,7 @@ function Opened({ r }: { r: RotationRow }) {
   const q = useQuery<IndustryPage, ApiError>({ queryKey: ["sector", r.slug, wordsShow()], queryFn: () => apiGet<IndustryPage>(`/api/sectors/${encodeURIComponent(r.slug)}` + sq()), staleTime: 300_000, retry: false });
   const sectors = wordsShow() === "sectors";
   const ind = useRotationMap("industries", sectors);
+  const indB = useSectorBoard("industries", sectors), secB = useSectorBoard("sectors", sectors);   // L3: industries too small for a reading, named under the list
   const stocks = ((q.data?.stocks as RankedStock[] | null) ?? []).filter((s) => s.return_6m_pct != null);
   const best = stocks.slice(0, 5), weak = stocks.length > 5 ? stocks.slice(-3).filter((s) => !best.includes(s)) : [];
   const li = (s: RankedStock) => <li key={s.symbol}><Ticker s={s} logo={false} cls="" />{" "}<b className={(s.return_6m_pct ?? 0) >= 0 ? "sp-good" : "sp-red"}>{signed(s.return_6m_pct)}</b></li>;
@@ -70,6 +71,7 @@ function Opened({ r }: { r: RotationRow }) {
         : <p className="sp-nil">{rw("No stock list for this industry right now.")}</p>}
     </div>
     <IndList rot sector={short(r.name)} to={(slug) => `/sectors/rotation?show=industries&view=full&open=${encodeURIComponent(slug)}`}
+      few={sectors ? fewIn(indB.data, secB.data?.rows.find((g) => g.slug === r.slug)?.industries) : undefined}
       items={inds.map((x) => ({ slug: x.slug, name: short(x.name), stocks: x.stocks_counted, rank: x.rank, chip: <BoxChip corner={x.corner} /> }))} />
     </StockCtx.Provider>
   );

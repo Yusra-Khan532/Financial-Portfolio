@@ -190,14 +190,26 @@ export function XFloat({ row, name, tabs, tab, onTab, onClose }: { row: HTMLElem
 }
 
 // ------------------------------------------------------------------------------------------------ L3: an opened sector's industries
+/** An NSE industry of the sector with too few counted stocks for a reading of its own (the board's too_few_stocks): named under the list, so its count adds up
+ *  with the sector's "N industries" and nothing is left out without a reason. */
+export type Few = { name: string; stocks: number };
+export function fewIn(board: { too_few_stocks?: { name: string; kind: string; stocks_counted: number }[] } | null | undefined, nse: (string | null | undefined)[] | null | undefined): Few[] {
+  const k = (v: string) => v.trim().toLowerCase(), mine = new Set((nse ?? []).filter((v): v is string => !!v).map(k));
+  return (board?.too_few_stocks ?? []).filter((g) => g.kind !== "sector" && mine.has(k(g.name))).map((g) => ({ name: g.name, stocks: g.stocks_counted }));
+}
+export function FewInds({ few }: { few?: Few[] }) {
+  if (!few?.length) return null;
+  return <p className="spx-indl-few">{few.length === 1 ? "Not read on its own" : `${few.length} more, not read on their own`}: {few.map((f, i) => <span key={f.name}>{i ? "; " : ""}<b>{f.name}</b>, {f.stocks} counted {f.stocks === 1 ? "stock" : "stocks"}</span>)}. Too few for a reading.</p>;
+}
 export type IndItem = { slug: string; name: string; stocks: number; rank?: number | null; chip: ReactNode };
 /** "4 industries in Financial Services": each industry with its stocks and its state (Pulse) or box and rank (Rotation); each opens its row on the Industries full table. */
-export function IndList({ sector, items, rot, to }: { sector: string; items: IndItem[]; rot?: boolean; to: (slug: string) => string }) {
+export function IndList({ sector, items, rot, to, few }: { sector: string; items: IndItem[]; rot?: boolean; to: (slug: string) => string; few?: Few[] }) {
   if (items.length < 2) return null;
   return (
     <div className="spx-indl">
       <p className="spx-indl-k">{items.length} industries in {sector}<small>{rot ? "each industry's box on the Industries ranking" : "each industry's own state this week"} · select one to open it in the Industries table</small></p>
       <ul>{items.map((x) => <li key={x.slug}><Link to={to(x.slug)} data-ind={x.slug}><b>{x.name}</b><small>{x.stocks} stocks{x.rank != null ? ` · rank ${x.rank}` : ""}</small></Link>{x.chip}</li>)}</ul>
+      <FewInds few={few} />
     </div>
   );
 }

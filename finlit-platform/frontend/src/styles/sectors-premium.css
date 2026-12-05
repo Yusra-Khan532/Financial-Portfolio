@@ -1974,6 +1974,56 @@ html[data-theme=dark] .wrap.sx.sp.sx-new table:is(.spx-intb, .spx-sb-t, .spx-sbm
   html .wrap.sx.sp.sx-new table.spx-intb.sx-incards tbody td { text-align: left !important; }
   html .wrap.sx.sp.sx-new table.spx-intb td.spx-rbc .spx-rb { width: 48px; }
 }
+
+/* Task #537 sector page (K5, L7): the sector and industry pages (components/sectors/pack/SectorPage.tsx) in the pack's markup; what the app adds to it */
+/* the header's actions: Alert me (the site's bell card) and Add to watch take the header's pill */
+html .wrap.sx.sp.sx-new .spx-sh-act { flex-wrap: wrap; }
+html .wrap.sx.sp.sx-new .spx-sh-act .sx-al { min-height: 36px; gap: 7px; padding: 8px 14px; border: 1px solid var(--spx-line); border-radius: var(--ui-r-pill); background: transparent; font: 500 var(--fs-14)/1.2 var(--sans); color: var(--spx-ink); }
+html .wrap.sx.sp.sx-new .spx-sh-act .sx-al.on { border-color: var(--sp-good); background: var(--sp-good); color: var(--bg); }
+html .wrap.sx.sp.sx-new .spx-sh-act :is(.sx-al, .spx-sh-btn):hover { border-color: var(--spx-ink); }
+html .wrap.sx.sp.sx-new .spx-sh-btn[aria-pressed=true] { background: var(--spx-ink); border-color: var(--spx-ink); color: var(--bg); }
+html .wrap.sx.sp.sx-new a.spx-sh-btn { text-decoration: none; }
+html .wrap.sx.sp.sx-new .spx-sh-mine .sp-wal { margin: 0; }
+html .wrap.sx.sp.sx-new .spx-sh p.spx-sh-k { max-width: none; }
+html .wrap.sx.sp.sx-new .spx-sh p.spx-sh-lead { max-width: 78ch; }
+html .wrap.sx.sp.sx-new .spx-sh p.spx-sh-both { max-width: none; }
+/* the year chart: a moment pointed at (on the chart or in the list) is ringed in both; the chart reads by keyboard too */
+html .wrap.sx.sp.sx-new .spx-ym.is-hl circle { stroke: var(--spx-ink); stroke-width: 2.5; }
+html .wrap.sx.sp.sx-new .spx-mom li.is-hl b { box-shadow: 0 0 0 2px var(--spx-ink); }
+html .wrap.sx.sp.sx-new .spx-yc svg:focus-visible { outline: 2px solid var(--spx-gold); outline-offset: 4px; }
+html .wrap.sx.sp.sx-new .spx-ytip { width: 190px; box-sizing: border-box; pointer-events: none; }
+/* Its stocks: the header pinned under the bars (lib/pinnedHead.ts moves the real <thead>) is opaque; Sub-industry heads its column on the left */
+html .wrap.sx.sp.sx-new table.spx-st > thead.sx-pinned > tr > th { background: var(--bg, var(--spx-c8)) !important; position: relative; z-index: 3; }
+html[data-theme=dark] .wrap.sx.sp.sx-new table.spx-st > thead.sx-pinned > tr > th { background: var(--s1) !important; }
+html .wrap.sx.sp.sx-new table.spx-st th.spx-st-bh { text-align: left; }
+html .wrap.sx.sp.sx-new table.spx-st .spx-st-s .sp-wal { margin-left: 8px; }
+html .wrap.sx.sp.sx-new table.spx-st .spx-st-s a.spx-sym { vertical-align: middle; }   /* the ticker on the same line as the cells beside it */
+html .wrap.sx.sp.sx-new .spx-sf .sx-fl button .sp-wal-s { margin-right: 5px; }
+html .wrap.sx.sp.sx-new .spx-ncl { margin: 6px 0 0; font: 400 var(--fs-13)/1.45 var(--sans); color: var(--spx-faint); }
+html .wrap.sx.sp.sx-new .spx-ncl summary { cursor: pointer; color: var(--spx-mute); }
+html .wrap.sx.sp.sx-new .spx-ncl ul { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; padding: 0; list-style: none; }
+html .wrap.sx.sp.sx-new .spx-ncl a { color: var(--spx-ink); text-decoration: none; }
+html .wrap.sx.sp.sx-new :is(#spx-s-stocks, #spx-s-subs) .spx-onesub { margin: 0 0 14px; }
+html .wrap.sx.sp.sx-new .spx-secpage p.spx-faint { margin: 0; }
+/* the page's nav: on a phone it does not stick and its four parts scroll inside it (no sideways page scroll) */
+@media (max-width: 900px) {
+  html .wrap.sx.sp.sx-new .spx-snavw { position: static; }
+  html .wrap.sx.sp.sx-new .spx-snav { overflow-x: auto; scrollbar-width: none; }
+  html .wrap.sx.sp.sx-new .spx-snav::-webkit-scrollbar { display: none; }
+  html .wrap.sx.sp.sx-new .spx-crumb { flex-wrap: wrap; row-gap: 2px; }
+}
+
+/* Task #537 (L3): an industry of the sector too small for a reading of its own is named under the list, so the count adds up */
+html .wrap.sx.sp.sx-new .spx-indl > p.spx-indl-few { grid-column: 1 / -1; max-width: none; width: auto; }
+html .wrap.sx.sp.sx-new .spx-indl-few { margin: 10px 2px 0; font: 400 var(--fs-13)/1.45 var(--sans); color: var(--spx-mute); }
+html .wrap.sx.sp.sx-new .spx-indl-few b { font-weight: 600; color: var(--spx-ink); }
+/* Task #537 (K7, K1): below 1180 px Best and Weakest stack the ticker over its 6-month return, so no ticker is cut; the column titles wrap inside the card */
+@media (max-width: 1180px) {
+  html .wrap.sx.sp.sx-new table.spx-sb-t td.spx-sb-bw .spx-mvr { grid-template-columns: auto; gap: 1px; width: auto; }
+  html .wrap.sx.sp.sx-new table.spx-sb-t td.spx-sb-bw .spx-mvr b { overflow: visible; text-overflow: clip; }
+  html .wrap.sx.sp.sx-new table.spx-sb-t td.spx-sb-bw .spx-mvr em { text-align: left; }
+  html .wrap.sx.sp.sx-new table.spx-sb-t > thead > tr > th, html .wrap.sx.sp.sx-new table.spx-sb-t > thead > tr > th :is(button, span) { white-space: normal !important; }
+}
 /* Task #537 Find (G2, L2): the list opens over the sticky steps bar (z-index 60, above the bar's 30), just under the field; tablets give Find the room left in
    the header row (never pushing ⋯ to a second line); on phones the list is the field's own width, under it; a long name wraps instead of being cut */
 html .wrap.sx.sp.sx-new .sp-find-box .sp-find-list { z-index: 60 !important; top: calc(100% + 6px); }

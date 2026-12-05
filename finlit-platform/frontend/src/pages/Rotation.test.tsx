@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Sector Rotation against the real nightly output of 29 Oct 2026 (src/lib/__fixtures__/rotation): the tab, the card, the helpers, the redirect and a wording scan of every sentence the pages print.
 import { cleanup, render, screen } from "@testing-library/react";
-import { MemoryRouter, Navigate, Route, Routes } from "react-router";
+import { MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import map from "../lib/__fixtures__/rotation/map.json";
 import media from "../lib/__fixtures__/rotation/media.json";
@@ -12,6 +12,7 @@ const q = (d: unknown) => (d instanceof Error ? { data: undefined, isLoading: fa
 vi.mock("../lib/rotation", async (orig) => ({ ...(await orig<typeof import("../lib/rotation")>()), useRotationMap: () => q(st.map), useRotationCard: () => q(st.card) }));
 vi.mock("../lib/title", () => ({ useDocTitle: () => undefined }));
 import { LearnSectorRotationPage } from "./LearnSectorRotation";
+import { SectorIndustryPage } from "./SectorIndustry";
 
 const M = map as unknown as RotationMap;
 const C = { ...(media as unknown as RotationCard), reading: true } as RotationCard;
@@ -60,8 +61,9 @@ describe("the Learn page", () => {
 });
 
 describe("the renamed group", () => {
+  // task #537: the move is the page's own (pages/SectorIndustry.tsx), for the industry address only; Capital Goods is also a sector (?show=sectors), whose page stays
   it("redirects /sectors/capital-goods to the vehicles group", () => {
-    render(<MemoryRouter initialEntries={["/sectors/capital-goods"]}><Routes><Route path="/sectors/capital-goods" element={<Navigate to="/sectors/agricultural-commercial-construction-vehicles" replace />} /><Route path="/sectors/:slug" element={<p>landed</p>} /></Routes></MemoryRouter>);
+    render(<MemoryRouter initialEntries={["/sectors/capital-goods"]}><Routes><Route path="/sectors/agricultural-commercial-construction-vehicles" element={<p>landed</p>} /><Route path="/sectors/:slug" element={<SectorIndustryPage />} /></Routes></MemoryRouter>);
     expect(screen.getByText("landed")).toBeTruthy();
   });
 });

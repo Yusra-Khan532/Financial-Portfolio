@@ -16,7 +16,7 @@ import type { SectorHistory, StateKey } from "../../../lib/sectorHistory";
 import { MEANING, ORDER, allChip, groupsN, groupsSplit, bouncedShort, byState, dayMon, fridayCards, inTableFilter, isEarly, keyOf, risingOf, short, standoutCounts, statesAt, tableCards, type Card, type TableFilter } from "../../../lib/pulsePack";
 import { Wallet, BoxChip, Cards, InsideLine, InsightCard, Scroll, Spark, StateIcon, Tip, Why, useAccount } from "./Common";
 import { StockCtx } from "./Stock537";
-import { Fb, IndList, LETTER, OneSub, StockList, Strip, StripKey, SubPanel, XFloat, XTabs, maxAbs, nbh, stateWord, subReading, useBasicIndustry, useScrollTo, weeksIn, weeksOf, type Week, type XTab } from "./FullParts";
+import { Fb, IndList, LETTER, fewIn, OneSub, StockList, Strip, StripKey, SubPanel, XFloat, XTabs, maxAbs, nbh, stateWord, subReading, useBasicIndustry, useScrollTo, weeksIn, weeksOf, type Week, type XTab } from "./FullParts";
 import { AlertBell } from "./SectorAlert";
 import { StandoutTable } from "./StandoutTable";
 import { gl, sq, tw, wordsShow } from "../../../lib/groupWords";
@@ -310,7 +310,7 @@ function Opened({ r, rising, tab, onTab, onTabs }: { r: GroupRow; rising: (numbe
           <div><p className="sp-kind">Stocks rising, 6 months</p><h3 className="sp-ct">{lastRising != null ? `${Math.round(lastRising)} of every 100 above their medium trend now` : "No history yet"}</h3>
             <figure className="spx-xspark"><Spark values={rising} label={`${nm}: stocks rising over 6 months`} w={260} h={44} /></figure>
             <p className="spx-xspark-x" aria-hidden="true"><span>6 months ago</span><span>Dashed line: half</span><span>Now</span></p></div></div></div>
-      <IndList sector={nm} to={(slug) => `/sectors?show=industries&view=full&open=${encodeURIComponent(slug)}`}
+      <IndList sector={nm} to={(slug) => `/sectors?show=industries&view=full&open=${encodeURIComponent(slug)}`} few={sectors ? fewIn(ind.data, r.industries) : undefined}
         items={inds.map((x) => ({ slug: x.slug, name: short(x.name), stocks: x.stocks_counted, chip: <span className={"sp-chip sp-st-" + keyOf(x)} title={MEANING[keyOf(x)]}><StateIcon k={keyOf(x)} />{stateWord(keyOf(x))}</span> }))} />
       {q.isLoading ? <div className="sx-skel" style={{ height: 80 }} role="status" aria-label={`Loading the stocks of ${nm}`} />
         : q.data?.stocks == null ? <LockedBlock plan="silver" name="Platinum" title={tw("The stocks of each industry are part of the Platinum plan")}>{tw("The states and the stocks rising are open to everyone. Platinum lists every counted stock, strongest 6 months first, with where it falls inside its industry.")}</LockedBlock>
