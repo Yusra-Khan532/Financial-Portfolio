@@ -5,7 +5,7 @@
 import { viewAsHeader } from "../lib/adminView";
 import { titleOf, subOf, codeNote } from "../lib/companyLabel";
 import { PageHeader } from "../components/PageHeader";
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { Plain } from "../components/Plain";
 import { HScroll } from "../components/HScroll";
@@ -37,6 +37,12 @@ const PAGE = 50;
 const DRAFT = "finlit-qb-draft";
 const readDraft = () => { try { return localStorage.getItem(DRAFT) || ""; } catch { return ""; } };
 const keepDraft = (t: string) => { try { localStorage.setItem(DRAFT, t); } catch { /* private mode */ } };
+/** A callback that keeps one identity across renders but always runs the latest code, so memoised parts of the page are not re-rendered by it. */
+function useStable<A extends unknown[], R>(fn: (...a: A) => R): (...a: A) => R {
+  const ref = useRef(fn);
+  useLayoutEffect(() => { ref.current = fn; });
+  return useCallback((...a: A) => ref.current(...a), []);
+}
 
 function ReadingTree({ r, top = true }: { r: Reading; top?: boolean }) {
   if (r.type === "cond") return <li>{r.text}</li>;
@@ -171,6 +177,24 @@ function RatioDrawer({ ratios, open, onClose, seed, onAdd, onInsert, ask }: { ra
   );
 }
 
+/** Task #522: the results table (up to 50 rows, a logo each) re-renders only when the results, the sort or Running change, never on a key typed in the query box. */
+const ResultsTable = memo(function ResultsTable({ res, byKey, running, onSort, onOpen }: { res: RunOk; byKey: Map<string, Ratio>; running: boolean; onSort: (key: string) => void; onOpen: (symbol: string) => void }) {
+  const colsToShow = res.columns;
+  const sortMark = (k: string) => (res.sort.key === k ? (res.sort.dir === "asc" ? "▲" : "▼") : "▾");
+  return (
+    <HScroll className={"scr-tw" + (running ? " is-busy" : "")} label="query results table"><table className="scr-t">
+      <thead><tr><th className="stick"><button onClick={() => onSort("name")}>Company {sortMark("name")}</button></th>
+        {colsToShow.map((k) => { const m = byKey.get(k); return <th key={k}><button onClick={() => onSort(k)} title={m?.definition} aria-label={`Sort by ${m?.label ?? k}`}>{m?.label ?? k} {sortMark(k)}</button></th>; })}</tr></thead>
+      <tbody>{res.rows.map((r) => (
+        <tr key={r.symbol} tabIndex={0} onClick={() => onOpen(r.symbol)} onKeyDown={(e) => e.key === "Enter" && onOpen(r.symbol)}>
+          <td className="stick"><span className="co"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><b title={codeNote(r)}>{titleOf(r)}</b><small>{[subOf(r), r.cap].filter(Boolean).join(" · ")}</small></span></span></td>
+          {colsToShow.map((k) => { const m = byKey.get(k); return <td key={k}>{m ? fmtMetric(m, r.v[k]) : "—"}</td>; })}
+        </tr>))}
+        {!res.rows.length && <tr><td colSpan={colsToShow.length + 1} className="empty">No company matches every part of this query. Loosen one of the numbers, or switch an AND to an OR.</td></tr>}
+      </tbody></table></HScroll>
+  );
+});
+
 export function QueryBuilder() {
   useDocTitle("Query builder", "Type a rule such as Market cap > 500 AND P/E < 15 and get every listed Indian company that matches. Live checking, one-click fixes, examples, and your saved baskets on the same page.");
   const { upgrade, toast } = useUI();
@@ -178,7 +202,7 @@ export function QueryBuilder() {
   const nav = useNavigate();
   const [params, setParams] = useSearchParams();
   const rat = useRatios();
-  const ratios = rat.data?.ratios ?? [];
+  const ratios = useMemo(() => rat.data?.ratios ?? [], [rat.data]);   // one list for the page's memos (task #522)
   const byKey = useMemo(() => new Map(ratios.map((r) => [r.key, r])), [ratios]);
   const names = useMemo(() => nameSet(ratios), [ratios]);
   const basketId = params.get("basket");
@@ -240,7 +264,19 @@ export function QueryBuilder() {
     run(0, b.sort ?? sort, { query: b.query, columns: b.columns, recent: b.recent, ...(b.sort ? { sort: b.sort } : {}) }).then(() => requestAnimationFrame(() => document.getElementById("qb-results")?.scrollIntoView?.({ block: "start", behavior: "smooth" })));
   };
   useEffect(() => { if (!basketId) { loadedFor.current = null; } }, [basketId]);
-  useEffect(() => { if (!basketId) keepDraft(text); }, [text, basketId]);
+  // the draft is kept a moment after typing stops, and when the page is left or closed, instead of on every key (task #522)
+  const draftNow = useRef<string | null>(null);
+  useEffect(() => {
+    draftNow.current = basketId ? null : text;
+    if (basketId) return;
+    const t = setTimeout(() => keepDraft(text), 400);
+    return () => clearTimeout(t);
+  }, [text, basketId]);
+  useEffect(() => {
+    const flush = () => { if (draftNow.current != null) keepDraft(draftNow.current); };
+    addEventListener("pagehide", flush);
+    return () => { removeEventListener("pagehide", flush); flush(); };
+  }, []);
 
   // ---- live checking, a moment after typing stops
   useEffect(() => {
@@ -279,7 +315,18 @@ export function QueryBuilder() {
   };
   const accept = (o: Opt) => { const r = acceptCompletion(text, comp, o.insert); edit(r.text, r.caret); };
 
-  const grow = useCallback(() => { const t = taRef.current; if (t) { t.style.height = "auto"; t.style.height = Math.min(Math.max(t.scrollHeight, 116), 360) + "px"; } }, []);
+  // task #522: resetting the height to "auto" and reading it back on every key laid the whole page out twice per key. The box now keeps its
+  // height while the text still fits, and is measured again (the same way, so it looks exactly as before) only when the text no longer fits,
+  // got shorter or lost a line.
+  const last = useRef({ len: 0, lines: 0 });
+  const grow = useCallback(() => {
+    const t = taRef.current;
+    if (!t) return;
+    const len = t.value.length, lines = t.value.split("\n").length, shrank = len < last.current.len || lines < last.current.lines;
+    last.current = { len, lines };
+    if (!shrank && t.style.height && t.scrollHeight <= t.clientHeight) return;
+    t.style.height = "auto"; t.style.height = Math.min(Math.max(t.scrollHeight, 116), 360) + "px";
+  }, []);
   useEffect(grow, [text, grow]);
   const syncScroll = () => { if (mirrorRef.current && taRef.current) { mirrorRef.current.scrollTop = taRef.current.scrollTop; } };
 
@@ -321,6 +368,8 @@ export function QueryBuilder() {
     const next = sort.key === key ? { key, dir: sort.dir === "desc" ? ("asc" as const) : ("desc" as const) } : { key, dir: key === "name" || byKey.get(key)?.better === "lower" ? ("asc" as const) : ("desc" as const) };
     setSort(next); if (res) run(0, next);
   };
+  const onSort = useStable(sortBy);
+  const openCompany = useCallback((symbol: string) => nav(`/stocks/${symbol}`), [nav]);
   const exportCsv = async () => {
     if (!rat.data?.limits.export) { ask(PLAN_FOR_SCREENER, "Downloading results comes with every paid plan."); return; }
     try {
@@ -356,8 +405,6 @@ export function QueryBuilder() {
   );
 
   const underline = segments(text, problems);
-  const colsToShow = res?.columns ?? [];
-  const sortMark = (k: string) => (res?.sort.key === k ? (res.sort.dir === "asc" ? "▲" : "▼") : "▾");
   const total = res?.total ?? 0;
   const statusLine = !text.trim() ? "Type a query, or pick an example above."
     : netErr ? "We could not check the query just now. You can still run it."
@@ -481,16 +528,7 @@ export function QueryBuilder() {
             {stale && <p className="qb-stale" role="status">You changed the query after this was run. <button className="lnk" onClick={() => run(0)}>Run it again</button></p>}
             {res.warnings.length > 0 && <ul className="qb-probs">{res.warnings.map((p, i) => <li key={i} className="qb-p warning"><span className="qb-pi"><Icon name="info" /></span><div><p>{p.message}</p></div></li>)}</ul>}
             {res.recent && <p className="qb-sub">Only companies that reported the quarter ended {quarterLabel(res.recent.quarterEnd)} are included. {nf(res.recent.dropped, 0)} other match{res.recent.dropped === 1 ? "" : "es"} left out because that quarter's results are not in yet.</p>}
-            <HScroll className={"scr-tw" + (running ? " is-busy" : "")} label="query results table"><table className="scr-t">
-              <thead><tr><th className="stick"><button onClick={() => sortBy("name")}>Company {sortMark("name")}</button></th>
-                {colsToShow.map((k) => { const m = byKey.get(k); return <th key={k}><button onClick={() => sortBy(k)} title={m?.definition} aria-label={`Sort by ${m?.label ?? k}`}>{m?.label ?? k} {sortMark(k)}</button></th>; })}</tr></thead>
-              <tbody>{res.rows.map((r) => (
-                <tr key={r.symbol} tabIndex={0} onClick={() => nav(`/stocks/${r.symbol}`)} onKeyDown={(e) => e.key === "Enter" && nav(`/stocks/${r.symbol}`)}>
-                  <td className="stick"><span className="co"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><b title={codeNote(r)}>{titleOf(r)}</b><small>{[subOf(r), r.cap].filter(Boolean).join(" · ")}</small></span></span></td>
-                  {colsToShow.map((k) => { const m = byKey.get(k); return <td key={k}>{m ? fmtMetric(m, r.v[k]) : "—"}</td>; })}
-                </tr>))}
-                {!res.rows.length && <tr><td colSpan={colsToShow.length + 1} className="empty">No company matches every part of this query. Loosen one of the numbers, or switch an AND to an OR.</td></tr>}
-              </tbody></table></HScroll>
+            <ResultsTable res={res} byKey={byKey} running={running} onSort={onSort} onOpen={openCompany} />
             {res.capped ? (
               <div className="pl-cap"><Icon name="lock" /><span><b>Showing the first {res.limit} of {nf(total, 0)} matches.</b> Silver shows every match and lets you download them.</span>
                 <button className="btn primary" onClick={() => ask(PLAN_FOR_SCREENER, "See every match on a paid plan.")}>Unlock with Silver</button></div>
