@@ -43,7 +43,7 @@ describe("Start with an example: a drop-down, initially hidden (task #534)", () 
     expect(toggle().getAttribute("aria-controls")).toBe("qb-ex-b");
     expect(body().hidden).toBe(true);
     expect(body().querySelectorAll(".qb-ex")).toHaveLength(3);   // in the page, ready, only hidden
-    expect(document.querySelector(".qb-examples")!.classList.contains("qb-ex-shut")).toBe(true);
+    expect(document.querySelector(".qb-examples")!.getAttribute("data-open")).toBe("no");
   });
 
   it("Show examples opens it, Hide examples folds it again", () => {
@@ -52,7 +52,7 @@ describe("Start with an example: a drop-down, initially hidden (task #534)", () 
     expect(body().hidden).toBe(false);
     expect(toggle().textContent).toBe("Hide examples");
     expect(toggle().getAttribute("aria-expanded")).toBe("true");
-    expect(document.querySelector(".qb-examples")!.classList.contains("qb-ex-shut")).toBe(false);
+    expect(document.querySelector(".qb-examples")!.getAttribute("data-open")).toBe("yes");
     fireEvent.click(toggle());
     expect(body().hidden).toBe(true);
   });

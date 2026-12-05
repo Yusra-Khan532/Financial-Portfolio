@@ -369,7 +369,7 @@ export function QueryBuilder() {
         {/* task #501 order: the guide, the examples, your query, the results, save as a basket, my saved baskets, then the rules */}
         <QbGuide onTry={pickExample} />
 
-        <section className={"card qb-examples" + (exOpen ? "" : " qb-ex-shut")} aria-labelledby="qb-ex-h">
+        <section className="card qb-examples" data-open={exOpen ? "yes" : "no"} aria-labelledby="qb-ex-h">
           <div className="qb-sec-h"><div><h2 id="qb-ex-h">Start with an example</h2><p className="qb-sub">Not sure what to search for? Choose a predefined strategy and customise it.</p></div>
             <button type="button" className="btn sm qb-guide-t" aria-expanded={exOpen} aria-controls="qb-ex-b" onClick={() => setExOpen((o) => !o)}>{exOpen ? "Hide examples" : `Show examples${examples.length ? ` · ${examples.length}` : ""}`}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={exOpen ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} /></svg></button></div>
           <div id="qb-ex-b" hidden={!exOpen}><div className="qb-exgrid">{examples.map((x) => { const on = text.trim() === x.query.trim(), n = conditionCount(x.query); return (
