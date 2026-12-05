@@ -128,7 +128,6 @@
 }
 
 /* ===== Your shares: headings, the technical view, the account split, subtotal rows, Enlarge ===== */
-.eq .eqs-hsub { display: block; margin-top: 2px; font: 500 var(--fs-12)/1.2 var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
 .eq .eq-gpr, .eq .eq-gtv { white-space: nowrap; }
 .eq .eq-tv { display: grid; gap: 4px; min-width: 160px; }
 /* task #388 (developer file 38, A3): Short term and Long term, each a chip and its word like the Prism cell (TECH) */
@@ -136,7 +135,6 @@
 /* F3 (T5): the empty group cell over Share and Industry is the heading's colour, not the page's */
 .eq #pf-shares .x-grp thead tr:first-child > th:first-child { background: linear-gradient(var(--s1), var(--s1)), var(--bg); }
 /* F6 (T8): the column-heading row is 48px, two lines at most: no wrapped "Moves with rest" with its i on a line of its own, no empty band under short labels */
-.eq #pf-shares .x-grp .eqs-hsub { white-space: nowrap; }
 .eq #pf-shares .x-grp thead tr:last-child th { vertical-align: bottom; padding-top: 6px; padding-bottom: 8px; }
 .eq #pf-shares .x-grp thead tr:last-child th:last-child { min-width: 132px; }
 .eq #pf-shares .x-grp thead tr:last-child th:has(> .sp-i) { white-space: nowrap; }
