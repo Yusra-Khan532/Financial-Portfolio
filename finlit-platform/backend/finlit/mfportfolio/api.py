@@ -31,6 +31,7 @@ from .. import mf
 from ..auth.entitlements import LIMITS, has, in_area, sees_all
 from ..auth.routes import Ctx, fail, limit, secure_ctx
 from ..mfscore.api import NOT_SCORED
+from ..mfscreen.spec import NAV_IN_USE
 from .. import mf_fill
 from . import book, DISCLAIMER, SCORE_DISCLAIMER
 from .calc import NO_RETURNS, allocation, concentration, num, summarize, value_holding
@@ -188,7 +189,7 @@ async def build_view(request: Request, ctx: Ctx, pf: Optional[str] = None) -> Di
         held = [h for h in both if not h.get("soldInFull")]
         codes = sorted({h["code"] for h in both})
         schemes = {r["code"]: dict(r) for r in await conn.fetch(f"SELECT {SCHEME_COLS} FROM mf_schemes WHERE code = ANY($1::int[])", codes)} if codes else {}  # nosec B608 - fixed column list; codes are bound
-        data_date = await conn.fetchval("SELECT max(nav_date) FROM mf_schemes WHERE active")
+        data_date = await conn.fetchval(f"SELECT {NAV_IN_USE}")  # nosec B608 - a fixed SQL constant; task #542 (M62): the date of the NAV in use
         scores = await scores_for(conn, codes) if gold and codes else {}
     rows: List[Dict[str, Any]] = []
     for h in held:

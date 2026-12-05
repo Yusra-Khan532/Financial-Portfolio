@@ -490,7 +490,7 @@ export function FundDetailPage() {
           </ul>
         </div>
       </div>
-      <Foot facts={d} history={d.history} />
+      <Foot facts={d} history={d.history} nav={d.navDate} />
     </div>
   );
 }
