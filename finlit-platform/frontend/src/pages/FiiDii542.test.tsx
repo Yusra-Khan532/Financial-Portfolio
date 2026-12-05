@@ -29,7 +29,7 @@ const payload = (): Flows => ({
   ...(sample as unknown as Flows), today: last, days, index: null, correlation: null, periods: [], monthly: [], yearly: [],
   latest: { d: last, fii: days[n - 1].fii, dii: days[n - 1].dii, combinedNet: 110, fiiShareOfSelling: null, mood: "Balanced" },
   streaks: { fii: null, dii: null }, last30: { fii: 3000, dii: 300, days: 30 },
-  coverage: { from: days[0].d, to: last, sessions: n, diiSessions: n - 1, diiFrom: days[0].d, diiPublishedFrom: days[0].d, diiReason: null },
+  coverage: { from: days[0].d, to: last, sessions: n, diiSessions: n - 1, diiFrom: days[0].d, diiPublishedFrom: days[0].d, diiReason: undefined },
 });
 beforeEach(() => { st.data = payload(); vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} }); });
 afterEach(cleanup);
