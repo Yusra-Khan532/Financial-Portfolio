@@ -220,10 +220,12 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         stamps = [r["updated_at"] for r in rows if r.get("overall") is not None and hasattr(r.get("updated_at"), "date")]
         as_of = max(stamps).date().isoformat() if stamps else None     # when the newest score in this list was computed
         rows = rows + await app.state.store.light_rows()      # every listed company, so the screener counts all of them (unscored ones carry no figures but their price)
+        from .screener.data import dedupe
+        listed = len(dedupe(rows))   # task #542 (M70): the screener's own count (a BSE code row of a company also listed on NSE is one company), for every page
         showcase = set(settings.showcase_symbols)
         try:    # FinLit Prism: one small query (rating columns and the card, never the report); a plan below Gold only reads the showcase companies
             stored = prism_screen.cards(await app.state.store.prism_cards(None if level == "gold" else sorted(showcase)))
-            cover = prism_screen.coverage(await app.state.store.prism_coverage(), len(rows))
+            cover = prism_screen.coverage(await app.state.store.prism_coverage(), listed)
             cover["as_of"] = max((v["prism_at"] for v in stored.values() if v.get("prism_at")), default=None) if level == "gold" else None
             cover["tech_as_of"] = max((v["prism_tech_at"] for v in stored.values() if v.get("prism_tech_at")), default=None) if level == "gold" else None   # newest bar date the technical columns hold
             cover["per_night"] = prism.widen_per_night()
@@ -277,7 +279,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                     r[k] = round(r[k], 2)   # two decimals is all any list shows; it roughly halves the download
             out.append(r)
         out = redact_universe(out, level, showcase)
-        body = orjson.dumps({"rows": out, "as_of": as_of, "prism": cover})
+        body = orjson.dumps({"rows": out, "as_of": as_of, "prism": cover, "listed": listed})
         etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
         try:
             await app.state.store.redis.hset(f"universe:{level}", mapping={"body": body, "etag": etag, "built": f"{time.time():.0f}"})
