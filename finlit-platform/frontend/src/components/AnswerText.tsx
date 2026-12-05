@@ -6,6 +6,8 @@
 // Task #290 (the team, 21 Nov 2026: "all ans to be presented in a specific format"): an answer written as numbered sections ("1. Business growth" and
 // its "- " points) is drawn as one block per section, the heading above its points; a point's source in square brackets at its end ("[results
 // filing, 17 Oct 2026, p.26]") is drawn small and muted after it. An answer without numbered headings is drawn as before.
+// Task #538 (the team's question bank: a comparison "on the same measures, same period and same currency, ideally in a table"): lines written as a
+// small table ("| measure | A | B |", its "|---|" line) are drawn as a compact table that scrolls on its own on a phone; nothing else changes.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const MINUS = "−";
@@ -114,6 +116,32 @@ function Bars({ points, unit }: { points: SeriesPoint[]; unit: string }) {
     </svg>);
 }
 
+/** Task #538: the first table in the answer ("| a | b |" lines, at least a header and one row; the "|---|" line is dropped), or null. */
+export type Table = { start: number; end: number; head: string[]; rows: string[][] };
+const ROW = /^\|.*\|$/, RULE = /^\|(?:\s*:?-{2,}:?\s*\|)+$/;
+export function tableOf(lines: string[]): Table | null {
+  const start = lines.findIndex((l) => ROW.test(l) && !RULE.test(l));
+  if (start < 0) return null;
+  let end = start;
+  while (end < lines.length && ROW.test(lines[end])) end++;
+  const cells = (l: string) => l.slice(1, -1).split("|").map((c) => c.trim());
+  const body = lines.slice(start, end).filter((l) => !RULE.test(l)).map(cells);
+  if (body.length < 2) return null;
+  const width = body[0].length;
+  return { start, end, head: body[0], rows: body.slice(1).map((r) => (r.length >= width ? r.slice(0, width) : [...r, ...Array(width - r.length).fill("")])) };
+}
+
+function TableView({ t }: { t: Table }) {
+  return (
+    <div className="aif-a-tw" role="region" aria-label="Comparison table" tabIndex={0}>
+      <table className="aif-a-tbl">
+        <thead><tr>{t.head.map((h, i) => <th key={i} scope="col">{inline(h.replace(/\*\*/g, ""), "h" + i)}</th>)}</tr></thead>
+        <tbody>{t.rows.map((r, i) => <tr key={i}>{r.map((c, j) => j === 0 ? <th key={j} scope="row">{inline(c.replace(/\*\*/g, ""), `r${i}.${j}`)}</th>
+          : <td key={j}>{inline(c, `r${i}.${j}`)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>);
+}
+
 /** Task #270: the answer's closing stance ("**Stance: Mixed (positive on growth, negative on inflation).**") and the one line that sums it up. */
 const STANCE = /^[•\-*\s]*\**\s*Stance\s*:\s*(.+?)\**\s*$/i;
 export function stanceOf(lines: string[]): { at: number; word: string; why: string; sum: string | null } | null {
@@ -136,10 +164,15 @@ export function AnswerText({ text, plain = false }: { text: string; plain?: bool
   const lines = st ? all.filter((_, i) => i !== st.at && !(st.sum != null && i === st.at + 1)) : all;
   const points = lines.filter((l) => !SOURCE.test(l) && !DISCLAIMER.test(l)), sources = lines.filter((l) => SOURCE.test(l)), notes = lines.filter((l) => !SOURCE.test(l) && DISCLAIMER.test(l));
   const tone = st ? (/^negative/i.test(st.word) ? "neg" : /cautiously negative/i.test(st.word) ? "cneg" : /^positive/i.test(st.word) ? "pos" : /cautiously positive/i.test(st.word) ? "cpos" : "mix") : "";
-  const secs = sectionsOf(points);
+  const tb = tableOf(points), secs = tb ? null : sectionsOf(points);
+  const pts = (ls: string[], k: string) => ls.length > 0 && <ul className="aif-a-pts">{ls.map((l, i) => <Point key={i} line={l} k={k + i} />)}</ul>;
   return (
     <div className="aif-a">
-      {secs ? <>
+      {tb ? <>
+        {pts(points.slice(0, tb.start), "b")}
+        <TableView t={tb} />
+        {pts(points.slice(tb.end), "a")}
+      </> : secs ? <>
         {secs.lead.length > 0 && <div className="aif-a-lead">{secs.lead.map((l, i) => <p key={i}>{inline(l.replace(/^[•\-*]\s+/, ""), "l" + i)}</p>)}</div>}
         {secs.sections.map((sec, i) => (
           <section key={i} className="aif-a-sec" aria-label={`${sec.n}. ${sec.title}`}>
