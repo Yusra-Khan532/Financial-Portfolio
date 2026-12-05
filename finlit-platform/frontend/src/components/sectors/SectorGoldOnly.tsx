@@ -14,6 +14,10 @@ export const SECTOR_GOLD_POINTS = [
   "Where each of your shares sits in its industry",
 ];
 
+/** The lock card with its four points is about 450 px tall on a desktop; the example behind it is given that room so the card never runs up over the page
+ *  header (on a phone the example is hidden and the card sits in the flow, styles/mobile-app.css). */
+export const LOCK_ROOM = 480;
+
 export function SectorGoldOnly({ title, description, children }: { title: string; description: string; children: ReactNode }) {
   return useSectorsOpen() ? <>{children}</> : <SectorLocked title={title} description={description} />;
 }
@@ -24,7 +28,7 @@ function SectorLocked({ title, description }: { title: string; description: stri
     <div className="wrap sx-locked" data-testid="sector-locked">
       <PageHeader plan="gold" title={title} art="chart" links={["/plans"]} description={<>{description}</>} />
       <Gate tier="gold" title={title} points={SECTOR_GOLD_POINTS}>
-        <section className="card" aria-label={`Example of ${title}`}>
+        <section className="card" aria-label={`Example of ${title}`} style={{ minHeight: LOCK_ROOM }}>
           <p className="faint">Layout only. Example rows with no real industry or figure.</p>
           <div className="tw"><table><thead><tr><th scope="col">Industry</th><th scope="col">Reading</th><th scope="col">Stocks rising</th><th scope="col">Stocks</th></tr></thead>
             <tbody>{["A", "B", "C", "D"].map((n) => <tr key={n}><th scope="row">Example industry {n}</th><td>—</td><td>—</td><td>—</td></tr>)}</tbody></table></div>
