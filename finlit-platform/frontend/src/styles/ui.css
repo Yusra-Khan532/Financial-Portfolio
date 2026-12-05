@@ -78,3 +78,10 @@
   .ui-h2--marketing, h2.ui-h2--marketing { font-size: var(--fs-28); line-height: var(--lh-28); }
   .ui-card { padding: 16px; }
 }
+
+/* Task #542 (M9b, M25): rows that stand in for what is loading, with the message inside the box (components/ui/RowSkeleton.tsx) */
+.ui-rows { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
+.ui-rows-msg { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.ui-rows-body { display: grid; gap: 8px; }
+.ui-rows-row { display: block; min-width: 0; }
+.ui-rows--tiles .ui-rows-body { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }

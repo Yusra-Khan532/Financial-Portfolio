@@ -1,6 +1,7 @@
 // The Prism score over time: the shape of /api/prism/history and the pure helpers the chart uses (tested in prismHistory.test.ts).
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "./api";
+import { dateFormat } from "./format";
 
 export type HistPoint = {
   day: string; modelVersion: string | null; final: number | null; label: string | null; status: string | null;
@@ -51,7 +52,7 @@ export function emptyReason(points: HistPoint[], s: Series): string {
   if (n >= 2) return "";
   if (!points.length) return "No days are recorded for this company yet. The history starts on the day recording began and earlier days are never estimated.";
   const first = points[0].day;
-  const day = new Date(first + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  const day = dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(first + "T00:00:00"));
   return n === 1 ? `Only one day is recorded so far (${day}). A line needs at least two days with a figure; it fills in as the daily updates run.`
     : `This figure has not been worked out on any day recorded so far (the first is ${day}).`;
 }

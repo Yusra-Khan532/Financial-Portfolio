@@ -3,12 +3,13 @@
 // listing price, sorted into what the GMP said (ranges) and how the listing compared with it (categories). Everything is worked out from
 // /api/ipos/gmp-record?board=all; nothing is a forecast and nothing is advice.
 import { issuePriceOf, listingMove, type GmpPoint, type Ipo } from "./ipo";
+import { displayName } from "./displayName";
 
-const SMALL = /\b(Of|And|The|For|In|On)\b/g;
-/** "MAHANADI COALFIELDS LIMITED" → "Mahanadi Coalfields Limited". A name with any lower-case letter is the company's own spelling and is kept. */
+/** "MAHANADI COALFIELDS LIMITED" → "Mahanadi Coalfields Limited". A name with any lower-case letter is the company's own spelling and is kept. The case is
+ *  lib/displayName's (task #542 item 12: one helper, short forms such as SBI and ICICI kept); "for", "in" and "on" inside a name read lower case as well. */
 export function titleCase(s: string): string {
   if (!s || /[a-z]/.test(s)) return s;
-  return s.toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase()).replace(SMALL, (w) => w.toLowerCase()).replace(/^./, (c) => c.toUpperCase());
+  return displayName(s).replace(/(?<=\S\s+)\b(For|In|On)\b(?=\s)/g, (w) => w.toLowerCase());
 }
 /** The name in a table or the timeline: title case, without "Limited" / "Ltd" at the end. */
 export const shortName = (s: string | null | undefined): string => titleCase(String(s ?? "")).replace(/\s+(Limited|Ltd\.?)$/i, "");

@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend, apiUrl, csrfToken } from "../../lib/api";
+import { dateFormat } from "../../lib/format";
 import "../../styles/data-source-admin.css";
 
 type Mode = "finedge" | "shadow" | "platform" | "frozen";
@@ -34,7 +35,7 @@ const SECTION_LABEL: Record<string, string> = { summary: "Summary", financials: 
 
 export const MODE_LABEL: Record<Mode, string> = { finedge: "FinEdge", shadow: "Shadow", platform: "FinLit Data", frozen: "Frozen" };
 const MODES: Mode[] = ["finedge", "shadow", "platform", "frozen"];
-const when = (s: string | null) => (s ? new Date(s).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—");
+const when = (s: string | null) => (s ? dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(s)) : "—");
 const show = (v: unknown) => (v === null || v === undefined || v === "" ? "—" : String(v));
 const errText = (e: unknown, fallback: string) => (e instanceof ApiError ? (e.body?.detail as string) || fallback : fallback);
 

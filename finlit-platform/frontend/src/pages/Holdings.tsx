@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { Gate } from "../components/Gate";
-import { Icon } from "../lib/icons";
+import { Icon, ExtMark } from "../lib/icons";
 import { useDocTitle } from "../lib/title";
 import { useUI } from "../lib/ui";
 import { limitsFor, useAuth } from "../lib/auth";
@@ -434,6 +434,7 @@ export function HoldingsPage() {
     ...(view === "diversification" && page ? [`Moving together: ${togetherWindow(page.weeks)}${page.to ? ` to ${dayOf(page.to)}` : ""}`] : []),
     ...(view === "risk" && rk.data?.to ? [`Risk figures: weekly closes to ${dayOf(rk.data.to)}`] : [])].filter(Boolean);
 
+  const switcher = <StickySwitch list={pfList} cur={cur} onPick={(id) => { setCur(id); setOpenLots(new Set()); }} figs={pfFigs} defs={eqViews(lines.length)} view={view} onView={(v) => setView(v)} tabsId="eq-tabs" fresh={[]} />;
   return (
     <HideSlim.Provider value={true}><HideButtons.Provider value={false}><KnowPop.Provider value={true}><VisitFolds><div className="wrap ipo pfx sp eq">
       <Gate tier={PLAN_FOR_PORTFOLIO} title="Score your portfolio" points={[`FinLit Prism for every share you own (${planName(PLAN_FOR_PRISM)})`, "How spread out the list is, and what moves together", "Share of risk and the NIFTY 50 comparison", "Import Excel, CSV or PDF statements"]}>
@@ -481,7 +482,7 @@ export function HoldingsPage() {
               setImpNotes([]); setEtfNote(info.etf); setEtfPf(info.etfPf ?? null);
               toast(addedMessage("PDF", fresh, updated, info.price, { ...o, rateCol: info.rateCol, rateOn: info.rateOn }) + (info.etf ? ` ${info.etf}` : "")); }} />}
           {impNotes.length > 0 && <p className="pfx-note eq-imp-notes" role="note">{impNotes.join(" ")}</p>}
-          {etfNote && <p className="pfx-note eq-imp-etf" role="status">{etfNote} <Link to={etfPf ? `/etf-portfolio?pf=${encodeURIComponent(etfPf)}` : "/etf-portfolio"}>Open ETF portfolio ↗</Link></p>}
+          {etfNote && <p className="pfx-note eq-imp-etf" role="status">{etfNote} <Link to={etfPf ? `/etf-portfolio?pf=${encodeURIComponent(etfPf)}` : "/etf-portfolio"}>Open ETF portfolio<ExtMark /></Link></p>}
           {readBy && <p className="pfx-note eq-isin-src" role="status">{readBy}</p>}
           {checks.length > 0 && <div className="pf-miss eq-isin" role="status"><b>Please check {checks.length === 1 ? "this line" : `these ${checks.length} lines`} (not added yet):</b>{checks.length > 1 && <button type="button" className="pfx-btn eq-addall" onClick={() => { const room = Math.max(0, cap - allSymbols.length), take = checks.filter((c) => !inTarget.has(c.symbol)).slice(0, room); portfolio.addMany(take.map((c) => ({ ...newHolding(c, c.isin || isinOf?.get(c.symbol)), ...pfField(goTo) }))); setChecks([]); toast(`Added ${take.length} ${take.length === 1 ? "share" : "shares"}.`); }}>Add all {checks.length}</button>}
             <ul>{checks.slice(0, 20).map((c) => <li key={c.symbol + (c.isin || c.input)}><span>{c.input}{c.isin && c.input !== c.isin ? ` (${c.isin})` : ""} → <b title={coTitle(c)}>{titleOf(c)}</b> {subLine(c, c.name)}. <small>{c.note}.</small></span>
@@ -513,8 +514,9 @@ export function HoldingsPage() {
           {data && data.unknown.length > 0 && <p className="pfx-warn" role="status">Not in FinLit's company list, so left out of the figures: {data.unknown.join(", ")}.</p>}
           {DEMO && <p className="pfx-note" role="status">The diversification figures are not available in the demo preview.</p>}
           {state === "error" && <p className="pfx-warn" role="alert">{pg.error?.body?.detail || "The figures for this list could not be loaded. Try again in a moment."}</p>}
+          {/* task #542 (item 30): the portfolio switcher and views; the shares table's stuck row starts with the same, as the page's one sticky bar */}
           <SectionsBar tab={view} all={secsLive} steps onAll={showAllSecs} step={step} onStep={(id) => goStep(id, false)} onTab={(t, then) => { setView(t); if (then) setTimeout(() => goStep(then), 120); }}
-            lead={<StickySwitch list={pfList} cur={cur} onPick={(id) => { setCur(id); setOpenLots(new Set()); }} figs={pfFigs} defs={eqViews(lines.length)} view={view} onView={(v) => setView(v)} tabsId="eq-tabs" fresh={[]} />} />
+            lead={switcher} />
           <StepCtx.Provider value={{ step, firstStep: steps[0]?.id ?? "" }}>
           <div id="eq-panel" role="region" aria-label={`${view === "portfolio" ? "Portfolio" : view === "diversification" ? "Diversification" : "Risk"} view`}>
           <DataAsOf parts={asOfParts} />
@@ -524,7 +526,7 @@ export function HoldingsPage() {
             <OrderWinNotice row={wcQ.notice} page="equity-portfolio" />
             <SharesTable chip={(sym) => <FilingChip row={wcQ.chip(sym)} />} themePill={(sym) => <ThemePill t={mainTheme.get(sym) ?? null} name={meta[sym]?.name ?? by.get(sym)?.name ?? sym} />}
               theme={themeF ? { label: thShares?.themes.find((t) => t.name === themeF)?.short ?? themeF, has: (sym) => mainTheme.get(sym)?.name === themeF, onClear: () => setThemeF(null) } : null}
-              lots={lots} editSell={{ onEdit: (sym) => setEsWin({ what: "edit", symbol: sym }), onSell: (sym) => setEsWin({ what: "sell", symbol: sym }) }} qtyOf={(sym) => qtyBySymbol.get(sym) ?? null} onQty={onQty} lines={lines} meta={meta} page={page} mode={mode} colors={colors} model={model} tab={tab} period={period} limit={cap} state={ov.isError ? "error" : ov.isPending && !DEMO ? "loading" : "ready"}
+              stuckLead={switcher} lots={lots} editSell={{ onEdit: (sym) => setEsWin({ what: "edit", symbol: sym }), onSell: (sym) => setEsWin({ what: "sell", symbol: sym }) }} qtyOf={(sym) => qtyBySymbol.get(sym) ?? null} onQty={onQty} lines={lines} meta={meta} page={page} mode={mode} colors={colors} model={model} tab={tab} period={period} limit={cap} state={ov.isError ? "error" : ov.isPending && !DEMO ? "loading" : "ready"}
               errorText={DEMO ? "Scores are not available in the demo preview." : ov.error?.body?.detail} onTab={(t) => go(t)} onPeriod={(pd) => go("financials", pd)}
               peerOf={(sym) => shareOf.get(sym)} day={day} cards={tab === "overview" ? <div className="eq-cards"><Insights items={sharesCards(shares, day).map((c) => { const m = new Map(shares.map((x) => [x.symbol, coName(x)])); return { ...c, title: namesInText(c.title, m), text: namesInText(c.text, m) }; })} scope="eq.shares" /></div> : null}
               actions={(sym) => <button className="pfx-x" aria-label={`Remove ${sym}`} title={`Remove ${sym}${cur === "all" ? "" : ` from ${pfName(cur)}`}`} onClick={() => { st.holdings.filter((h) => h.symbol === sym && (cur === "all" || pfOf(h) === cur)).forEach((h) => portfolio.remove(h.id)); toast(`${sym} removed.`); }}>×</button>} />

@@ -72,7 +72,7 @@ describe("R11, the flags bar sits in 04's header row", () => {
   it("04's heading draws the slot on its right, and the bar is drawn into it", () => {
     expect(read("stock/Sections4.tsx")).toContain('aside={<PlfSlot />}');
     const pl = read("stock/PlFlagsLayer.tsx");
-    expect(pl).toContain("{slot ? createPortal(barEl, slot) : barEl}");
+    expect(pl).toContain("return slot ? createPortal(barEl, slot) : barEl;");
     expect(read("styles/task502dsec.css")).toMatch(/\.sh-r:has\(> \.plf-slot\)/);
   });
   it("the slot is one element with a fixed id", () => {

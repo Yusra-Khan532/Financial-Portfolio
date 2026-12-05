@@ -1,15 +1,15 @@
 // Mutual funds: the scheme list, one scheme's page and the side-by-side comparison. Data is AMFI's own NAV files (see backend/finlit/mf.py); the section is free.
 // Information only: no ranking, no "best", no advice. Every page shows the source, the data date and the disclaimer.
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router";
+import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { Icon } from "../lib/icons";
-import { buttonClass } from "../components/ui";
+import { RowSkeleton, buttonClass } from "../components/ui";
 import { useUI } from "../lib/ui";
 import { visits } from "../lib/recentVisits";
 import { useDocTitle } from "../lib/title";
 import { dateIN, nf } from "../lib/format";
 import {
-  AUM_BUCKETS, CHECKS, PAGE_DEFAULTS, TRAY_MAX, catNames, categoryShort, compareUrl, effectiveQuery, navFull, navText, parseIds, parseQuery, pctText, queryToParams, readCols, rememberName, rowSortValue, subCats, tone, trayName,
+  AUM_BUCKETS, CHECKS, PAGE_DEFAULTS, TRAY_MAX, catNames, categoryShort, compareUrl, effectiveQuery, etfAddress, navFull, navText, parseIds, parseQuery, pctText, queryToParams, readCols, rememberName, rowSortValue, subCats, tone, trayName,
   useFundCompare, useFundDetail, useFundFacts, useFundFilters, useFundList, useFundPortfolio, useHotList, useTray, writeCols,
   tabDefaults, type ColId, type FundDetail, type FundRow, type ListQuery, type RangeKey, type SortKey,
 } from "../lib/mf";
@@ -53,6 +53,7 @@ import { useFundWishlist, useWishRows, WISH_MAX } from "../lib/fundWishlist";   
 import "../styles/task375.css";
 import "../styles/task468.css";   // task #468: the six figures as one Fund Market Overview panel
 import "../styles/task481.css";   // task #481: an empty list keeps its card and column names
+import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 /** Task #311 (developer file 21, fund page row 1): the formula is off the page; one plain sentence behind the (i). */
 const VOL_TIP = "How much the NAV moves from day to day, shown as a yearly figure.";
 
@@ -102,7 +103,7 @@ function Legend({ stopped, facts }: { stopped: number | null; facts?: { source?:
     <section className="mf-legend" aria-labelledby="mf-howto-t">
       {/* task #341 (prompt section 15): the same nine cards and their full text, in three groups */}
       <div className="mf-note-groups">
-        <section className="mf-note-group" aria-labelledby="mf-ng-1"><h3 className="mf-ng-h" id="mf-ng-1"><i aria-hidden="true">1</i>Understanding returns</h3>
+        <section className="mf-note-group" aria-labelledby="mf-ng-1"><h3 className="mf-ng-h" id="mf-ng-1" data-step={1}>Understanding returns</h3>
         <ul className="mf-note-cards">
           <NoteCard title="Returns" short={<>1 year is the total change in NAV; 3 and 5 years are yearly rates. SIP returns assume the same amount invested at each month-end.</>}>
           <p><b>1 year</b> is the total change in NAV over the year; <b>3 years</b> and <b>5 years</b> are yearly rates (<GTerm id="cagr-compound-annual-growth-rate">CAGR</GTerm>), not totals.
@@ -117,7 +118,7 @@ function Legend({ stopped, facts }: { stopped: number | null; facts?: { source?:
           <p>ELSS: up to ₹1.5 lakh a year put into ELSS can be deducted under Section 80C in the old tax regime; at the 30% slab plus 4% cess that saves up to ₹46,800 of tax. The new tax regime has no 80C deduction. ELSS units are locked in for three years.</p>
         </NoteCard>
         </ul></section>
-        <section className="mf-note-group" aria-labelledby="mf-ng-2"><h3 className="mf-ng-h" id="mf-ng-2"><i aria-hidden="true">2</i>Understanding Mutual Fund Scores</h3>
+        <section className="mf-note-group" aria-labelledby="mf-ng-2"><h3 className="mf-ng-h" id="mf-ng-2" data-step={2}>Understanding mutual fund scores</h3>
         <ul className="mf-note-cards">
           <NoteCard title="Mutual Fund Score" short="The fund's score, 0 to 100, from its NAV history, costs and holdings. It describes the past; it is not a forecast.">
           <p><b>Mutual Fund Score</b> (Gold) rates each fund from 0 to 100, with its label. {MF_SCORE_COMPLIANCE} <Link to={MF_METHOD_URL}>What the score means</Link>.</p>
@@ -136,7 +137,7 @@ function Legend({ stopped, facts }: { stopped: number | null; facts?: { source?:
           </div>
         </NoteCard>
         </ul></section>
-        <section className="mf-note-group" aria-labelledby="mf-ng-3"><h3 className="mf-ng-h" id="mf-ng-3"><i aria-hidden="true">3</i>Fund data and methodology</h3>
+        <section className="mf-note-group" aria-labelledby="mf-ng-3"><h3 className="mf-ng-h" id="mf-ng-3" data-step={3}>Fund data and methodology</h3>
         <ul className="mf-note-cards">
           <NoteCard title="Fund size and expense ratio" short="Fund size is assets under management from AMFI. Expense ratio is the plan's yearly cost from AMFI's TER file.">
           <p><b>Fund size</b> is AMFI's average assets under management for the latest quarter, all plans of the scheme together (where AMFI lists none, the fund house's month-end net assets; the tooltip says which). <b>Expense ratio</b> is the plan's own total expense ratio from AMFI's latest file, percent a year.</p>
@@ -259,7 +260,7 @@ export function FundListPage() {
 
   return (
     <>
-      {HEAD("Mutual Funds", "Funds in your chosen categories by returns, SIP returns, latest NAV, checklist and more.", [{ icon: "layers", value: t ? t.active.toLocaleString("en-IN") : null, label: "Active schemes" }, { icon: "line", value: t ? t.withHistory.toLocaleString("en-IN") : null, label: "With return history" }], true)}
+      {HEAD("Mutual funds", "Funds in your chosen categories by returns, SIP returns, latest NAV, checklist and more.", [{ icon: "layers", value: t ? t.active.toLocaleString("en-IN") : null, label: "Active schemes" }, { icon: "line", value: t ? t.withHistory.toLocaleString("en-IN") : null, label: "With return history" }], true)}
       <div className="wrap mf mf-list">
         {/* Task #347 (23 Nov 2026, the team): the categories and the filters are one filter panel on the left of the table, "Hide filters" folds it to a
             narrow "Show filters" handle in the same place (never on the table), and it has the search box at the top. The choice is remembered here. */}
@@ -310,7 +311,7 @@ export function FundListPage() {
         {wishing ? (
           !wish.signedIn ? <div className="pm-empty mf-empty mf-wishempty"><b>Keep the funds you follow in one place.</b><p>Sign in to add any mutual fund or ETF to your wishlist with the star beside its name. It is free, and it is kept with your account, on every device.</p>
             <Link className="btn primary" to={`/login?next=${encodeURIComponent("/funds?view=wish")}`}>Sign in</Link> <Link className="btn" to={`/login?mode=signup&next=${encodeURIComponent("/funds?view=wish")}`}>Create a free account</Link></div>
-          : wish.loading || (wish.codes.length > 0 && !wishRows.data && !wishRows.isError) ? <div className="card" aria-busy="true"><div className="skeleton" style={{ height: 240 }} /></div>
+          : wish.loading || (wish.codes.length > 0 && !wishRows.data && !wishRows.isError) ? <RowSkeleton label="Loading the funds on your wishlist…" rows={5} rowHeight={44} />
           : wish.codes.length === 0 ? emptyTable(<div className="mf-empty mf-wishempty"><b>Your wishlist is empty.</b><p>Press the star beside any scheme in “Chosen categories” or the “Ready list”, or on a fund's own page, to keep it here. Mutual funds and ETFs both go in.</p>
             <button className="btn" onClick={() => set({ view: "" })}>Browse the schemes</button></div>, q)
           : wishRows.isError ? <Problem title="Your wishlist could not be shown right now" text="It is saved; please try again in a moment." retry={() => wishRows.refetch()} />
@@ -322,7 +323,7 @@ export function FundListPage() {
               <CompareBar tray={tray} onClear={clear} onOpen={() => nav(compareUrl(tray))} />
             </div>)
         ) : ready ? (
-          !hot.data ? <div className="card" aria-busy="true"><div className="skeleton" style={{ height: 420 }} /></div> : (
+          !hot.data ? <RowSkeleton label="Loading the ready list of schemes…" rows={9} rowHeight={44} /> : (
             <div className="card mf-tablecard">
               <div className="mf-tbar">{/* task #346: the Columns button inside the table, beside its enlarge button */}<ColumnPicker cols={cols} onChange={(c) => { setCols(c); writeCols(c); }} /></div>
               <p className="faint mf-fine mf-tbar-cap">{hot.data.basis}</p>{/* task #374: on the same line as Columns and the enlarge button */}
@@ -333,7 +334,7 @@ export function FundListPage() {
           emptyTable(<div className="mf-empty"><b>Tick at least one category.</b><p>Use the tick boxes above, “Select All”, or one of the cards.</p>
             <button className="btn" onClick={() => set({ cats: null })}>Tick every {tabLabel(q.tab).toLowerCase()} category</button></div>, eq)
         ) : list.isError && !d ? <Problem title="The scheme list is unavailable right now" text="Please try again in a moment." retry={() => list.refetch()} /> : !d ? (
-          <div className="card" aria-busy="true"><div className="skeleton" style={{ height: 420 }} /></div>
+          <RowSkeleton label="Loading the schemes, with their latest NAV and returns…" rows={9} rowHeight={44} />   /* task #542 (M25): rows with the message inside, not an empty table box */
         ) : d.total === 0 ? (
           emptyTable(<div className="mf-empty"><b>No schemes match.</b><p>Try fewer filters or a shorter search. Spaces and small typos do not matter.{q.tab !== "all" && " The search covers the chosen categories only."}</p>
             {q.tab !== "all" && q.q && <button className="btn primary" onClick={() => set({ tab: "all", cats: null, ...tabDefaults("all") })}>Search every category</button>}{" "}
@@ -412,13 +413,15 @@ export function FundDetailPage() {
   const code = /^\d{1,7}$/.test(id) ? Number(id) : 0;
   const { data: d, isLoading, error, refetch } = useFundDetail(code);
   const nav = useNavigate();
+  const loc = useLocation();
   const { toast } = useUI();
   const [tray, toggle] = useTray();
   const facts = useFundFacts(code), portfolio = useFundPortfolio(code);
   const wish = useFundWishlist();   // task #375: add this scheme (a mutual fund or an ETF) to the wishlist on the Mutual Funds page
-  useDocTitle(d ? d.name : "Mutual fund", d ? `${d.name}: NAV, returns and risk from AMFI data. Information only.` : undefined);
-  useEffect(() => { if (d?.code) visits.add({ k: "mf", id: String(d.code), name: d.name.replace(/\s*[-–(]\s*(direct|regular)\b.*$/i, ""), sub: d.amc }); }, [d?.code]); // eslint-disable-line react-hooks/exhaustive-deps
+  useDocTitle(d ? displayName(d.name) : "Mutual fund", d ? `${displayName(d.name)}: NAV, returns and risk from AMFI data. Information only.` : undefined);
+  useEffect(() => { if (d?.code && !d.etfSymbol) visits.add({ k: "mf", id: String(d.code), name: d.name.replace(/\s*[-–(]\s*(direct|regular)\b.*$/i, ""), sub: d.amc }); }, [d?.code]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  if (d?.etfSymbol) return <Navigate replace to={etfAddress(d.etfSymbol, loc.search, loc.hash)} />;   // task #542 (item 14): an ETF has one page
   if (!code || (error && (error as { status?: number }).status === 404)) return <><div className="wrap state" role="alert"><h2>We could not find this scheme</h2><p>No mutual fund scheme has the code “{id}”.</p><Link className="btn primary" to="/funds">Search all schemes</Link></div></>;
   if (error && !d) return <Problem title="This scheme is unavailable right now" text="Please try again in a moment." retry={() => refetch()} />;
   if (isLoading || !d) return <div className="wrap mf" aria-busy="true"><div className="skeleton" style={{ height: 140, marginTop: 28 }} /><div className="skeleton" style={{ height: 320, marginTop: 16 }} /></div>;
@@ -431,7 +434,7 @@ export function FundDetailPage() {
       <header className="mf-head">
         <div>
           <span className="eyebrow">{d.categoryGroup}</span>
-          <h1 className="ui-title">{d.name}</h1>
+          <h1 className="ui-title">{displayName(d.name)}</h1>
           <ul className="mf-chips" aria-label="About this scheme">
             <li><Link className="chip gold" to={`/funds?amc=${encodeURIComponent(d.amc)}`}>{d.amc}</Link></li>
             <li><Link className="chip ghost" to={`/funds?category=${encodeURIComponent(d.category)}`}>{categoryShort(d.category)}</Link></li>
@@ -490,7 +493,7 @@ export function FundDetailPage() {
           </ul>
         </div>
       </div>
-      <Foot facts={d} history={d.history} />
+      <Foot facts={d} history={d.history} nav={d.navDate} />
     </div>
   );
 }

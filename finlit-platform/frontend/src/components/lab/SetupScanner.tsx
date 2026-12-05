@@ -16,6 +16,7 @@ import {
 import { useTip } from "./FlowTips";
 import { usePhone } from "./StrategyBacktest";
 import { ChartZoom } from "../ChartZoom";
+import { dateFormat } from "../../lib/format";
 import "../../styles/backtest.css";
 import "../../styles/scanner.css";
 
@@ -184,7 +185,7 @@ function Coverage({ s }: { s: Scan }) {
   const parts = [`${count(k.tooShort)} with fewer than ${s.minBars ?? 400} sessions of daily prices`, `${count(k.stale)} with no candle on ${dmy(s.barsDate)}`];
   if (k.noData) parts.push(`${count(k.noData)} with no stored prices`);
   if (k.failed) parts.push(`${count(k.failed)} whose prices could not be read`);
-  const at = s.scannedAt ? new Date(s.scannedAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) : "—";
+  const at = s.scannedAt ? dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date(s.scannedAt)) : "—";
   return (
     <p className="muted bt-small lsc-cov">Universe: {count(s.universe)} NSE stocks with stored daily candles ({count(s.fno)} F&O), scanned {at} IST in {s.seconds ?? "—"} s.
       {" "}Checked {count(s.checked)}; skipped {parts.join(", ")}.{!s.nifty ? " Nifty 50's closes could not be read, so rule 23 was not checked." : ""}</p>

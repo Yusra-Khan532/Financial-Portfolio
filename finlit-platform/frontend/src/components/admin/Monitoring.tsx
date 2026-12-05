@@ -5,6 +5,7 @@ import * as acct from "../../lib/account";
 import { ApiError } from "../../lib/api";
 import { Chip } from "../ui";
 import { recordLine, stateTone, stateWord, when } from "../../lib/monitorText";
+import { ExtMark } from "../../lib/icons";
 
 const msg = (e: unknown) => (e instanceof ApiError ? e.message : "The monitoring summary could not be loaded.");
 const row = { display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "4px 12px", borderTop: "1px solid var(--border)", padding: "8px 0" } as const;
@@ -45,12 +46,12 @@ export function Monitoring() {
       </section>
       <section className="card acct-c">
         <h2>Load test (k6)</h2>
-        {m.k6 ? <p className="muted">Last {m.k6.run} run {when(m.k6.at)}: <b>{m.k6.passed ? "passed its limits" : "missed its limits"}</b> · {m.k6.requests.toLocaleString("en-IN")} requests{m.k6.vus != null ? ` from ${m.k6.vus} virtual visitors` : ""} · 95% answered within {m.k6.p95Ms != null ? `${Math.round(m.k6.p95Ms)} ms` : "—"} · errors {m.k6.errorPct != null ? `${m.k6.errorPct}%` : "—"}.{m.k6.runUrl && <> <a href={m.k6.runUrl} target="_blank" rel="noreferrer">Open the run ↗</a></>}</p>
+        {m.k6 ? <p className="muted">Last {m.k6.run} run {when(m.k6.at)}: <b>{m.k6.passed ? "passed its limits" : "missed its limits"}</b> · {m.k6.requests.toLocaleString("en-IN")} requests{m.k6.vus != null ? ` from ${m.k6.vus} virtual visitors` : ""} · 95% answered within {m.k6.p95Ms != null ? `${Math.round(m.k6.p95Ms)} ms` : "—"} · errors {m.k6.errorPct != null ? `${m.k6.errorPct}%` : "—"}.{m.k6.runUrl && <> <a href={m.k6.runUrl} target="_blank" rel="noreferrer">Open the run<ExtMark /></a></>}</p>
           : <p className="muted">No load test has reported yet. The smoke test runs every night and the fuller one on Sunday night.</p>}
       </section>
       <section className="card acct-c">
         <h2>Uptime Kuma</h2>
-        <p className="muted">{m.kumaUrl ? <>The second monitor with its own dashboard and alerts: <a href={m.kumaUrl} target="_blank" rel="noreferrer">open Uptime Kuma ↗</a> (its own sign-in).</> : "Not switched on yet. The steps are in docs/MONITORING.md."}</p>
+        <p className="muted">{m.kumaUrl ? <>The second monitor with its own dashboard and alerts: <a href={m.kumaUrl} target="_blank" rel="noreferrer">open Uptime Kuma<ExtMark /></a> (its own sign-in).</> : "Not switched on yet. The steps are in docs/MONITORING.md."}</p>
         <p className="muted">Read {when(m.asOf)}.</p>
       </section>
     </>

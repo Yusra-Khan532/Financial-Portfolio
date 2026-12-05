@@ -181,7 +181,7 @@ describe("S1, S3, S4 in the report's card; the Prism page keeps its own drawing"
     const d = html(<FundamentalSection r={rating()} parts={partsOf(rating()).parts} report />);
     const rt = d.querySelector(".pcx-rc > .pcx-rt")!;
     expect([...rt.children].map((c) => c.className)).toEqual(["pcx-cap", "pcx-bo", "pzb"]);
-    expect(rt.querySelector(".pcx-cap")!.textContent).toMatch(/^Cumulative fundamental score/);
+    expect(rt.querySelector(".pcx-cap")!.textContent).toMatch(/^Prism score/);
     expect(d.querySelector("p.pcx-pk")!.innerHTML).toBe("<b>Made of four pillars</b><span>each is one arc of the ring</span>");
     expect(d.textContent).not.toContain("Fundamental components");
     expect(d.textContent).not.toContain("/ 100");
@@ -215,7 +215,7 @@ describe("B5: the FinLit Prism box, built from the card's own parts", () => {
     expect(fund.querySelector(".pcx-ht")!.textContent).toMatch(/^Fundamental analysis0 to 100/);
     expect(fund.querySelector(".pcx-ht .pcx-i")!.getAttribute("aria-label")).toBe("Evaluates business and financial strength using key metrics across four areas.");
     expect(fund.querySelector(".pcx-fs .pz-status")!.textContent).toBe("Rated");
-    expect(fund.querySelector(".pzs-fb")!.getAttribute("aria-label")).toBe("FinLit Prism rating: Average, 57.3 out of 100, rated.");
+    expect(fund.querySelector(".pzs-fb")!.getAttribute("aria-label")).toBe("FinLit Prism: Average, 57.3 out of 100, rated.");
     expect([...fund.querySelectorAll(".pzs-score > *")].map((x) => x.className)).toEqual(["pcx-ring", "pzb", "pzs-cap", "pzs-hint"]);
     expect(fund.querySelector(".pzs-hint")!.textContent).toBe("Higher is better");
     expect(fund.querySelector(".pzs-join path")!.getAttribute("d")).toBe("M22 2 C12 2 12 2 12 12 L12 44 C12 50 8 50 2 50 C8 50 12 50 12 56 L12 88 C12 98 12 98 22 98");

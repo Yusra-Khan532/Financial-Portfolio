@@ -41,7 +41,7 @@ export function HistoryChart({ points }: { points: HistPoint[] }) {
         {PILLARS.map(([k]) => on[k] && <path key={k} d={line((p) => wordPos(p.pillars[k]))} fill="none" stroke={PCOL[k]} strokeWidth="1.5" strokeDasharray="4 3" />)}
         <path d={line((p) => p.final)} fill="none" stroke="var(--text)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
         {pts.map((p, i) => <circle key={p.week} cx={x(p.date)} cy={y(p.final!)} r={i === hover ? 5 : pts.length > 40 ? 0 : 3} fill="var(--bg)" stroke="var(--text)" strokeWidth="2" />)}
-        {ticks.map((p) => <text key={p.week} x={x(p.date)} y={H - 7} textAnchor="middle" className="mfu-ax">{dateIN(p.date, { day: "numeric", month: "short", year: "2-digit" })}</text>)}
+        {ticks.map((p) => <text key={p.week} x={x(p.date)} y={H - 7} textAnchor="middle" className="mfu-ax">{dateIN(p.date, { day: "numeric", month: "short", year: "numeric" })}</text>)}
         {h && <line x1={x(h.date)} x2={x(h.date)} y1={T} y2={H - B} stroke="var(--border-strong)" strokeDasharray="3 3" />}
       </svg>
       {h && (

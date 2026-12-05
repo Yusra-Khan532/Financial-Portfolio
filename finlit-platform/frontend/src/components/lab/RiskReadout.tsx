@@ -12,12 +12,13 @@ import {
 } from "../../lib/risk";
 import { useTip } from "./FlowTips";
 import { ChartZoom, useZoomHeight } from "../ChartZoom";
+import { dateFormat } from "../../lib/format";
 
 const getUnderlyings = () => apiGet<Underlyings>("/api/options/lab/underlyings");
 const getRisk = (s: string) => apiGet<Risk>(`/api/lab/risk/${encodeURIComponent(s)}`);
 const QUICK = ["RELIANCE", "HDFCBANK", "ICICIBANK", "INFY", "SBIN", "TCS"];
 const tk = (t: number, unit = "%") => `${t < 0 ? "−" : ""}${Math.abs(t)}${unit}`;   // an axis label with a true minus sign
-const mon = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { month: "short", year: "2-digit" });
+const mon = (iso: string) => dateFormat({ month: "short", year: "2-digit" }).format(new Date(iso + "T00:00:00"));
 
 /** The drawing's own width in CSS pixels, so its text stays at its real size on a phone and in the enlarged view. */
 function useWidth(base: number): [React.RefObject<HTMLDivElement | null>, number] {

@@ -20,6 +20,7 @@ import { IndList, Rb, Ticker, fewIn, maxAbs, stateWord, useBasicIndustry, useScr
 import { StockCtx } from "../../sectors/pack/Stock537";
 import { gl, sq, wordsShow } from "../../../lib/groupWords";
 import { rw, rwCards } from "../../../lib/rotationWords";
+import { Icon } from "../../../lib/icons";
 
 // ------------------------------------------------------------------------------------------------ task #449 (03 §5): sorting the ranking
 export type RankSortKey = "now" | "move" | "name" | "box" | "weeks" | "m1" | "m3" | "m6" | "part" | "pulse";
@@ -109,7 +110,7 @@ export function RankingRot({ m, mine, pulse, bell, wal = mine }: { m: RotationMa
   // J3: the box is a column already, so the band rows go; a darker hairline marks the first row of each later box (grouped only)
   const firsts = sorted ? new Set<string>() : new Set(groups.slice(1).map((g) => g.rows[0]?.slug));
   return (
-    <Section id="rp-rank" title={rw("Ranking of every industry")} help={rw("Ranking of every industry. Every ranked group on one list this week, 1 the strongest, grouped by box: its rank and moves, its box and how long it has been there, how it did against the average group, how many of its stocks take part, and its rank over 26 weeks.")} sub={rw("Grouped by box, strongest rank first. Click an industry for its summary and its strongest and weakest stocks.")}>
+    <Section id="rp-rank" title={rw("Ranking of every industry")} help={rw("Ranking of every industry. Every ranked group on one list this week, 1 the strongest, grouped by box: its rank and moves, its box and how long it has been there, how it did against the average group, how many of its stocks take part, and its rank over 26 weeks.")} sub={rw("Grouped by box, strongest rank first.")}>
       <div className="sp-filters" role="group" aria-label="Show">{filters.map(([k, label]) => <button key={k} type="button" className={"sp-fbtn" + (f === k ? " on" : "")} aria-pressed={f === k} onClick={() => setF(k)}>{label}</button>)}</div>
       <div className="sx-src sx-colset" role="group" aria-label="Columns"><span>Columns</span>{([["key", "Key figures"], ["all", "All columns"]] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={cols === k} onClick={() => setCols(k)}>{l}</button>)}</div>
       {sort && <p className="r49-sorted">Sorted by <b>{RANK_SORT_NAME[sort.k]}</b>, {sort.k === "name" ? (sort.rev ? "Z to A" : "A to Z") : sortAsc(sort.k) !== sort.rev ? "low to high" : "high to low"}. Groups are hidden while sorted. <button type="button" className="r49-lnk" onClick={() => setSort(null)}>Back to groups</button></p>}
@@ -126,7 +127,7 @@ export function RankingRot({ m, mine, pulse, bell, wal = mine }: { m: RotationMa
             {g.rows.map((r) => { const on = open === r.slug, bw = breadthWord(r), nb = nextBox(r), pg = pulse.get(r.slug); return (
               <Fragment key={r.slug}>
                 <tr className={"rp-row" + (on ? " on" : "") + (mine.has(r.slug) ? " sx-mine" : "") + (firsts.has(r.slug) ? " spx-gfirst" : "")} data-box={r.corner}>
-                  <td><button type="button" className="sp-exp" aria-expanded={on} aria-controls={"rp-x-" + r.slug} onClick={() => setOpen(on ? null : r.slug)}><span aria-hidden="true">{on ? "▼" : "▶"}</span><b className="rp-now">{r.rank ?? "–"}</b></button></td>
+                  <td><button type="button" className="sp-exp" aria-expanded={on} aria-controls={"rp-x-" + r.slug} onClick={() => setOpen(on ? null : r.slug)}><span aria-hidden="true"><Icon name={on ? "chevronDown" : "chevronRight"} inline /></span><b className="rp-now">{r.rank ?? "–"}</b></button></td>
                   <td className="rp-mv2"><span className={(r.rank_change_1w ?? 0) > 0 ? "up" : (r.rank_change_1w ?? 0) < 0 ? "dn" : ""}>{move(r.rank_change_1w)}</span> / <span className={(r.rank_change_4w ?? 0) > 0 ? "up" : (r.rank_change_4w ?? 0) < 0 ? "dn" : ""}>{move(r.rank_change_4w)}</span></td>
                   <td><span className="rp-name r49-rn" title={short(r.name)}><b>{short(r.name)}{wal.has(r.slug) && <Wallet />}</b><small>{r.stocks_counted} stocks</small></span></td>
                   <td><BoxChip corner={r.corner} />{nb && <small className={"rp-maymove rp-t-" + BOX[nb].tone}>may move to {BOX[nb].word}</small>}</td>

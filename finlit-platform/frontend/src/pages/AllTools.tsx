@@ -22,7 +22,7 @@ export function AllToolsPage() {
           <div className="atl-grid">
             {g.items.filter(offeredTo(gold)).map((it) => (
               <Link key={it.to} to={it.to} className="atl-t">
-                <span className="atl-i"><Icon name={it.icon} /></span><b>{it.label}</b>
+                <span className="atl-i"><Icon name={it.icon} /></span><b>{it.label}</b>{it.sub && <small className="atl-s" title={it.sub}>{it.sub}</small>}
                 {it.gold && goldLocked ? <em className="atl-tag gold"><Icon name="lock" />Gold</em> : isNew(it) ? <em className="atl-tag new">New</em> : null}
               </Link>
             ))}

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "./api";
 import type { ListLeadFeed } from "./watchlistPack";
+import { dateFormat } from "./format";
 
 /** The Leader / In line / Laggard label of a stock. Everything shown on the site (the line under the name, the Peers table, the bottom section)
  *  reads this one object, so the copy cannot disagree between them. It describes past price performance only. */
@@ -68,7 +69,7 @@ export const pts = (x: number | null | undefined, plus = true): string => {
 };
 export const tone = (x: number | null | undefined): "up" | "down" | "flat" => (x == null || Math.abs(x) < 0.0005 ? "flat" : x > 0 ? "up" : "down");
 export const ordinal = (n: number): string => `${n}${n % 100 >= 10 && n % 100 <= 20 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] || "th"}`;
-export const monthYear = (iso: string): string => new Date(iso + "T00:00:00Z").toLocaleDateString("en-IN", { month: "short", year: "numeric", timeZone: "UTC" });
+export const monthYear = (iso: string): string => dateFormat({ month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
 
 /** The sentence over the rank-history chart: the story in words. */
 export function rankStory(name: string, rows: LeadRun[]): string {
@@ -95,7 +96,7 @@ export function groupSourceLine(lead: Pick<LeadershipOn, "peerGroup">): string {
   const g = lead.peerGroup;
   if (g.source === "list") {
     const of = g.listed != null && g.listed > g.ranked ? `${g.ranked} of the ${g.listed} names on the list are ranked` : `all ${g.ranked} names on the list are ranked`;
-    return `Peer group: the ${g.name} list${g.listAsOf ? `, as of ${new Date(g.listAsOf + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}` : ""}; ${of}.`;
+    return `Peer group: the ${g.name} list${g.listAsOf ? `, as of ${dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(g.listAsOf + "T00:00:00Z"))}` : ""}; ${of}.`;
   }
   const level = g.kind === "sector" ? "sector" : g.kind === "basic_industry" ? "basic industry" : "industry";   // NSE's levels (task #192)
   return `Peer group: companies in the same ${level} (${g.name}), ${g.ranked} ranked.`;

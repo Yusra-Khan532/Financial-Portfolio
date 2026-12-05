@@ -9,6 +9,7 @@ import json
 import logging
 from datetime import date, timedelta
 from typing import Any, Dict, Iterable, List, Optional, Sequence
+from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
 log = logging.getLogger("finlit.mfscore")
 
@@ -94,10 +95,10 @@ def _pts(x: float) -> str:
 
 def change_text(prev: Dict[str, Any], last: Dict[str, Any], d_final: float, big, rank_from, rank_to) -> str:
     if abs(d_final) < 0.05:
-        s = f"The score is unchanged at {float(last['final']):.1f} since {prev['run_date'].strftime('%d %b %Y')}."
+        s = f"The score is unchanged at {float(last['final']):.1f} since {day_text(prev['run_date'])}."
     else:
         s = (f"The score moved {'up' if d_final > 0 else 'down'} {_pts(d_final)}, from {float(prev['final']):.1f} to {float(last['final']):.1f}, "
-             f"since {prev['run_date'].strftime('%d %b %Y')}.")
+             f"since {day_text(prev['run_date'])}.")
     if big and abs(big[1]) >= 0.5:
         s += f" {PILLAR_NAME[big[0]]} moved most ({'up' if big[1] > 0 else 'down'})."
     if prev["label"] and last["label"] and prev["label"] != last["label"]:

@@ -21,9 +21,9 @@ import { buttonClass } from "../components/ui/Button";
 import { CompanyFilings } from "../stock/NewsSection";
 import { canon } from "../lib/aliases";
 import { useSearchIndex, useSection, useSummary, type Events } from "../lib/api";
-import { FEED_TOPICS, dayLabel, docType, headline, isoMinus, shortName, todayIST, useFeed, useFeedCounts, useFeedPages, type FeedItem, type FeedTopic } from "../lib/feed";
+import { FEED_TOPICS, dayLabel, docType, headline, isoMinus, tidyTitle, shortName, todayIST, useFeed, useFeedCounts, useFeedPages, type FeedItem, type FeedTopic } from "../lib/feed";
 import { GROUP, GROUPS, sortFilings, type GroupKey } from "../lib/filings";
-import { Icon } from "../lib/icons";
+import { Icon, ExtMark } from "../lib/icons";
 import { safeUrl } from "../lib/safe";
 import type { Sentiment } from "../lib/sentiment";
 import { useDocTitle } from "../lib/title";
@@ -104,7 +104,7 @@ export function CompanyTimelinePage() {
         <button type="button" className={buttonClass("secondary", "md", "ctl-ftog")} aria-expanded={open} aria-controls="ctl-filters" onClick={() => setOpen(!open)}>
           <Icon name="layers" />Filters{nOn ? ` (${nOn} on)` : ""}</button>
         <aside className={"card ctl-side" + (open ? " open" : "")} id="ctl-filters" aria-label="Filters">
-          <h2 className="ctl-h">Timeline</h2>
+          <h2 className="ctl-h">News sentiments</h2>
           <p className="ctl-lede">Corporate announcements, company updates and NSE filings, newest first.</p>
           <CompanyPick symbol={symbol} name={co} />
           <fieldset className="ctl-fs" disabled={one}>
@@ -134,7 +134,7 @@ export function CompanyTimelinePage() {
             : <FeedSubtypes topic={type as FeedTopic} scoped={!cat.has("top")} symbols={mine} d={d} today={today} sub={sub} setSub={setSub} />)}
           {nOn > 0 && <button type="button" className={buttonClass("quiet", "sm", "ctl-reset")} onClick={reset}>Reset filters</button>}
         </aside>
-        <main className="ctl-main" aria-label={one ? `${co}'s timeline` : "Timeline of every company"}>
+        <main className="ctl-main" aria-label={one ? `News sentiments: ${co}` : "News sentiments: every company"}>
           {one ? <OneCompany symbol={symbol} name={name} from={from} keep={keep} type={type as GroupKey | ""} setType={setType} sub={sub} ready={!!sum.data} failed={sum.isError} />
             : <EveryCompany cat={cat} mine={mine} from={from} d={d} keep={keep} topic={type as FeedTopic | ""} sub={sub} />}
         </main>
@@ -284,7 +284,7 @@ function EveryCompany({ cat, mine, from, d, keep, topic, sub }: { cat: Set<Cat>;
 function Row({ i, one }: { i: FeedItem; one?: boolean }) {
   const href = safeUrl(i.link);
   const kind = i.kind === "document" ? docType(i) : i.topic && TL[i.topic] ? TL[i.topic] : i.kind === "result" ? "Results" : "Filing";
-  const text = one ? i.title : headline(i);
+  const text = one ? tidyTitle(i.title) : headline(i);
   return (
     <li className="ctl-r">
       {!one && (i.symbol ? <Link className="ctl-sym" to={`/timeline/${encodeURIComponent(i.symbol)}`} title={coTitle({ symbol: i.symbol, name: i.company })}><CoLogo symbol={i.symbol} size={18} inline /><span>{shortLabel({ symbol: i.symbol, name: i.company })}</span></Link>
@@ -294,7 +294,7 @@ function Row({ i, one }: { i: FeedItem; one?: boolean }) {
         <small><SentimentChip s={i.sentiment} /><span className="ui-chip ctl-k">{kind}</span>{i.category && i.category !== kind ? <span className="ctl-cat">{i.category}</span> : null}{one ? <span className="ctl-cat">{dayLabel(i.date)}</span> : null}
           {!one && i.symbol ? <Link className="ctl-rep" to={`/stocks/${encodeURIComponent(i.symbol)}`}>Report</Link> : null}</small>
       </div>
-      {href ? <a className="ctl-open" href={href} target="_blank" rel="noopener noreferrer" aria-label="Open the document">PDF ↗</a> : <span />}
+      {href ? <a className="ctl-open" href={href} target="_blank" rel="noopener noreferrer" aria-label="Open the document">PDF<ExtMark /></a> : <span />}
     </li>
   );
 }

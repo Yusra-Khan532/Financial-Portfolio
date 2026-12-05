@@ -6,10 +6,12 @@ import { useUI } from "../../lib/ui";
 import { LockedPresets } from "./presets/LockedPresets";
 import { MINUS } from "../../lib/format";
 import "../../styles/scorescreen.css";
-import { PageHeader } from "../PageHeader";
-import { ADVANCED_DESC } from "./ScreenerHead";
+import { ADVANCED_DESC, ScreenerHead } from "./ScreenerHead";
+import { useScreenerDateLine } from "../../lib/proscreen";
 import { FUND_PART_NAME } from "../../lib/prismNames";
 import { PLAN_FOR_PRISM } from "../../lib/planGates";
+import { PrismBadge } from "../ScoreBadge";
+import { scoreBand } from "../../lib/scoreBands";
 
 const POINTS = [
   "The FinLit Prism score with its rating word for every listed company",
@@ -24,26 +26,31 @@ const SAMPLE: { n: string; sector: string; z: number; w: string; p: [number, num
   { n: "Example Company C", sector: "Sector one", z: 54, w: "Average", p: [58, 45, 60, 49], st: ["Downtrend", MINUS + "28"], lt: ["Sideways", MINUS + "4"] },
   { n: "Example Company D", sector: "Sector three", z: 41, w: "Weak", p: [40, 70, 38, 35], st: ["Sideways", MINUS + "9"], lt: ["Downtrend", MINUS + "33"] },
 ];
-const tone = (v: number) => (v >= 70 ? "hi" : v >= 50 ? "mid" : "lo");
+const tone = scoreBand;   // the parts keep the shared 70 / 50 rule (lib/scoreBands), not a copy of it
 
 export function AdvancedUpgrade() {
   const { upgrade } = useUI();
+  const date = useScreenerDateLine();
   return (
     <>
-      <PageHeader wrap plan="gold" title="Screen every company with FinLit Prism." art="rating" links={["/screener", { to: "/plans", primary: true, label: "See the Gold plan" }]}
-        description={<>{ADVANCED_DESC} Part of the Gold plan.</>} />{/* task #327: the same one line as the Gold view (file 25, page headers) */}
-      <div className="wrap scr-wrap">
+      <div className="wrap scr-wrap" style={{ paddingTop: 22 }}>
+        {/* task #542 (item 18): the screener family's header, as on the Gold view: the three screener pills and the one date line. Task #327: the
+            same one line as the Gold view, plus the plan it is part of; "Unlock with Gold" and "Compare plans" are in the card below. */}
+        <ScreenerHead title="Advanced stock screener" tier={PLAN_FOR_PRISM} desc={<>{ADVANCED_DESC} Part of the Gold plan.</>} date={date} />
         <div className="sx-up">
           <div className="sx-ex-h"><span className="tier gold">Example</span><span className="muted">Sample companies and figures, only to show the layout. Not real data.</span></div>
           <Gate tier={PLAN_FOR_PRISM} title="Advanced stock screener" points={POINTS}>
             <section className="card sx-ex" aria-label="Example of the advanced stock screener">
-              <div className="scr-tw"><table className="scr-t ss-t sx-t">
+              {/* task #542 (item 53, P1): its own fixed column widths. It reused the results table's class (sx-t), whose first column is the 40 px
+                  tick-box column, so "Example Company A" printed over the Prism pill beside it. */}
+              <div className="scr-tw"><table className="scr-t ss-t sxe-t">
                 <caption className="sr">Example of the advanced stock screener with invented companies</caption>
+                <colgroup><col className="sxe-co" /><col className="sxe-pz" />{SAMPLE[0].p.map((_, i) => <col key={i} className="sxe-pt" />)}<col className="sxe-tc" /><col className="sxe-tc" /></colgroup>
                 <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">Prism</th><th scope="col">{FUND_PART_NAME}</th><th scope="col">Valuation</th><th scope="col">Quality</th><th scope="col">Risk</th><th scope="col">Short-term technical</th><th scope="col">Long-term technical</th></tr></thead>
                 <tbody>{SAMPLE.map((r) => (
                   <tr key={r.n}>
                     <td className="stick fp-l"><span className="co"><span><b>{r.n}</b><small>{r.sector}</small></span></span></td>
-                    <td className="pzs-c"><span className="pzs"><span className={"ssp pzs-n " + tone(r.z)}>{r.z}</span><span className="pzs-l"><b className={tone(r.z)}>{r.w}</b></span></span></td>
+                    <td className="pzs-c"><PrismBadge score={r.z} label={r.w} size="sm" /></td>
                     {r.p.map((v, i) => <td key={i} className="ss-pc"><span className={"ssp pzs-n " + tone(v)}>{v}</span></td>)}
                     <td><span className="pzs-w"><b>{r.st[0]}</b><small>{r.st[1]}</small></span></td><td><span className="pzs-w"><b>{r.lt[0]}</b><small>{r.lt[1]}</small></span></td>
                   </tr>))}</tbody>

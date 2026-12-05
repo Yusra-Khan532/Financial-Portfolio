@@ -8,11 +8,13 @@ import { useAuth } from "../../lib/auth";
 import { useUI } from "../../lib/ui";
 import { useIsGold } from "../../lib/planGate";
 import { usePlanLocked } from "../Gate";
+import { blogLinkShown, useBlogLive } from "../../lib/blogLive";
 import { DASHBOARD, MENU, MORE, PRICING, isNew, menuMatch, offeredTo } from "../../lib/nav";
 import { HUBS, MOST_USED, chipFor, desktopSiteOn, freeAccountLine, setDesktopSite, tabFor, tabHome, toolsList, type TabId } from "../../lib/mobileNav";
 import { OPEN_AI } from "../assistantEvents";
 import { HelpActions } from "../PageFeedback";
 import { SystemControl } from "../SystemControl";
+import { AdminViewSwitch } from "../AdminViewSwitch";
 import { DEMO } from "../../lib/demo";
 import { memberPlanName } from "../../lib/planNames";
 
@@ -76,6 +78,7 @@ export function MobileMenu() {
   const { user, isAdmin, signOut, planKey } = useAuth();
   const { theme, toggleTheme, plan } = useUI();
   const gold = useIsGold(), goldLocked = usePlanLocked("gold");   // task #542 item 16: the Gold tag only where the page is locked
+  const blog = blogLinkShown(useBlogLive());   // task #542 item 4: the Blog link only once a post is live
   const nav = useNavigate();
   const { pathname } = useLocation();
   const panel = useRef<HTMLDivElement>(null);
@@ -96,7 +99,7 @@ export function MobileMenu() {
   const go = (to: string) => { setOpen(false); nav(to); };
   const flipFab = () => { const v = !fab; setFab(v); store.set("finlit.tools.button", v); dispatchEvent(new Event("finlit:tools-button")); };
   const all = [{ id: "dash", title: "Dashboard", items: user ? [DASHBOARD] : [] }, ...MENU, { id: "about", title: "About FinLit", items: [...MORE.groups[2].items, PRICING] }];
-  const groups = all.map((g) => ({ ...g, items: g.items.filter((it) => menuMatch(find, it, g)) })).filter((g) => g.items.length);
+  const groups = all.map((g) => ({ ...g, items: g.items.filter(blog).filter((it) => menuMatch(find, it, g)) })).filter((g) => g.items.length);
   const finding = find.trim().length > 0;
   return (
     <div className="ma-menu" role="dialog" aria-modal="true" aria-label="Menu">
@@ -113,6 +116,8 @@ export function MobileMenu() {
           <Switch on={theme === "dark"} label="Dark theme" icon="spark" onClick={toggleTheme} />
           <Switch on={fab} label="Tools button" sub="Bottom right on every page" icon="grid" onClick={flipFab} />
           {isAdmin && <div className="ma-row"><span className="ma-ico"><Icon name="lock" /></span><span className="ma-rt"><b>System controls</b></span><SystemControl /></div>}
+          {/* task #542 (item 41): under 760 px the "View: Everything (admin)" switch is here, in the account part of the Menu, not in a strip under the header */}
+          {isAdmin && <div className="ma-row ma-avw"><span className="ma-ico"><Icon name="users" /></span><span className="ma-rt"><b>Admin view</b><small>Admin only</small></span><AdminViewSwitch className="avw-acct" /></div>}
         </div>
         {!user && <Link to="/login?mode=signup" className="ma-cta" onClick={() => setOpen(false)}>Create a free account</Link>}
 

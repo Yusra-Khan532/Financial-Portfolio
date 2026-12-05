@@ -1,3 +1,4 @@
+import { dateFormat } from "./format";
 // Trading Lab > Order Flow > Strategy backtest: the answer of GET /api/lab/backtest/{symbol} (backend finlit/lab/backtest.py) and the small
 // pure helpers the tab uses (sorting, the running total of R, dates). market-lab's 23 swing rules (MIT), re-implemented on FinLit's prices.
 
@@ -75,7 +76,7 @@ export function equity(trades: Trade[], b: Basis): { d: string; r: number; t: Tr
 export const dmy = (iso: string | null | undefined) => {
   if (!iso) return "—";
   const d = new Date(iso.slice(0, 10) + "T00:00:00");
-  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  return dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(d);
 };
 /** Rounded to the two decimals shown, so a value that reads 0.00 carries no sign and no colour (never "−0.00 R" in red). */
 const r2 = (v: number) => Math.round(v * 100) / 100 || 0;

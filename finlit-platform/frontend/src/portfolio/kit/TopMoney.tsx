@@ -1,7 +1,7 @@
 // Task #276 (shared portfolio parts, §2 "Compact top"): the money box (value now; invested, today, gain or loss) that says what it covers, with a bar and
 // Add quantities, which turns into a green line once every holding has its buys; and Your portfolios beside it: All accounts and the three largest, "N more ▾",
 // tap to switch, + Add portfolio (Rename and Remove for the one picked). Sums: lib/ledger. Describes; never advice.
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Tip } from "../../components/sectors/pack/Common";
 import type { Money } from "../../lib/ledger";
 import { inr, lk, pct, sinr, tone } from "../money";
@@ -25,13 +25,39 @@ export function coverText(t: Money, all: string[], noun: [string, string], qtyWo
   return { full: false, head: `Money figures cover ${t.full} of ${n} ${n === 1 ? noun[0] : noun[1]}.`, rest: `${parts.join("; ")}${parts.length ? `; ${nq.length + np.length === 1 ? "it counts" : "they count"} in every reading but not in the money.` : ""}` };
 }
 
-export function TopMoney({ t, all, noun, pick, onAddQty, onAddPf, onRename, onRemove, onRemoveTo, qtyWord = "quantity", addLabel = "Add quantities", todayKnown = true }: {
+/** Task #542 (item 36): the coverage line in counts, the names behind "Show names": "7 funds have no units yet · Add units". Long fund names in one paragraph
+ *  filled the box on the MF portfolio. Exported for tests. */
+export function coverCounts(t: Money, noun: [string, string], qtyWord = "quantity") {
+  const nq = t.missing.filter((m) => m.what === "qty").map((m) => m.symbol), np = t.missing.filter((m) => m.what === "price").map((m) => m.symbol);
+  const say = (k: number, what: string) => `${k} ${k === 1 ? `${noun[0]} has` : `${noun[1]} have`} no ${what} yet`;
+  return { line: [nq.length ? say(nq.length, qtyWord) : "", np.length ? say(np.length, "buy price") : ""].filter(Boolean).join("; "), nq, np };
+}
+
+function CoverFolded({ t, noun, qtyWord, head, addLabel, onAddQty, open, setOpen, id }: { t: Money; noun: [string, string]; qtyWord: string; head: string; addLabel: string;
+  onAddQty: () => void; open: boolean; setOpen: (v: boolean) => void; id: string }) {
+  const k = coverCounts(t, noun, qtyWord);
+  return (
+    <div className="ptk-cvf">
+      <p><b>{head}</b> {k.line}{k.line && " · "}<button type="button" className="ptk-link" onClick={onAddQty}>{addLabel}</button>
+        {k.line && <>{" · "}<button type="button" className="ptk-link" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>{open ? "Hide names" : "Show names"}</button></>}</p>
+      {k.line && <div className="ptk-cvn" id={id} hidden={!open}>
+        {k.nq.length > 0 && <p><span className="ptk-k">No {qtyWord} yet</span>{and([...k.nq].sort((a, b) => a.localeCompare(b)))}</p>}
+        {k.np.length > 0 && <p><span className="ptk-k">No buy price yet</span>{and([...k.np].sort((a, b) => a.localeCompare(b)))}</p>}
+        <p className="ptk-cvn-why">{k.nq.length + k.np.length === 1 ? "It counts" : "They count"} in every reading but not in the money.</p></div>}
+    </div>
+  );
+}
+
+export function TopMoney({ t, all, noun, pick, onAddQty, onAddPf, onRename, onRemove, onRemoveTo, qtyWord = "quantity", addLabel = "Add quantities", todayKnown = true, namesFolded = false }: {
   t: Money; all: string[]; noun: [string, string]; pick: Pick; onAddQty: () => void; onAddPf: () => void; /** task #275: "units" and "Add units" for funds */ qtyWord?: string; addLabel?: string;
   /** task #275: false where no change since the previous close is loaded (fund NAVs): Today shows a dash and says why, never a made-up ₹0 */ todayKnown?: boolean;
   onRename: (id: string, name: string) => string | null; onRemove: (id: string) => void;
   /** Task #493 (developer file 42, A1): when given, removing a portfolio that holds funds asks whether to move them to another portfolio or delete them. */
   onRemoveTo?: (id: string, then: "move" | "delete", to?: string) => void;
+  /** Task #542 (item 36): say how many have no units or buy price, with the names behind "Show names" (the MF portfolio, whose fund names are long). */
+  namesFolded?: boolean;
 }) {
+  const [names, setNames] = useState(false), namesId = "ptk-cvn-" + useId().replace(/[^\w-]/g, "");
   const [more, setMore] = useState(false), [mode, setMode] = useState<"" | "ren" | "rm">(""), [name, setName] = useState(""), [err, setErr] = useState("");
   const c = coverText(t, all, noun, qtyWord), share = t.n ? t.full / t.n : 0;
   const figs: (id: string) => PfFigs = pick.figs;
@@ -53,7 +79,8 @@ export function TopMoney({ t, all, noun, pick, onAddQty, onAddPf, onRename, onRe
         {c.full ? <p className="ptk-covok" role="status"><i aria-hidden="true">✓</i><b>{c.head}</b> {c.rest}</p>
           : <div className="ptk-cov">
             <div className="ptk-cover" role="img" aria-label={`${t.full} of ${t.n || all.length} ${noun[1]} have ${qtyWord === "quantity" ? "a quantity" : qtyWord} and a buy price`}><i style={{ width: `${share * 100}%` }} /></div>
-            <p><b>{c.head}</b> {c.rest} <button type="button" className="ptk-link" onClick={onAddQty}>{addLabel}</button></p></div>}
+            {namesFolded ? <CoverFolded t={t} noun={noun} qtyWord={qtyWord} head={c.head} addLabel={addLabel} onAddQty={onAddQty} open={names} setOpen={setNames} id={namesId} />
+              : <p><b>{c.head}</b> {c.rest} <button type="button" className="ptk-link" onClick={onAddQty}>{addLabel}</button></p>}</div>}
       </div>
       <div className="ptk-sum ptk-pfs">
         <div className="ptk-sum-h"><span className="ptk-k">Your portfolios · {pick.list.length}</span>

@@ -4,7 +4,7 @@
 // only types the answer and writes numbers as words. Describes; never advises.
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { apiSend, type ApiError } from "./api";
-import { MINUS, nf } from "./format";
+import { MINUS, nf, dateFormat } from "./format";
 import { DEFAULT_PF, type Holding } from "./portfolio";
 import { aggOf } from "./ledger";
 
@@ -147,7 +147,7 @@ export function splitLine(d: AllInvestments): string {
 }
 export const kindsHeld = (d: AllInvestments) => KINDS.filter((k) => d.counts[k] > 0);
 export const joinWords = (xs: string[]) => (xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]);
-export const dateShort = (iso: string | null | undefined) => (iso ? new Date(iso.slice(0, 10) + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—");
+export const dateShort = (iso: string | null | undefined) => (iso ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso.slice(0, 10) + "T00:00:00")) : "—");
 /** A row name inside a sentence: lower case, except a proper name ("Indian shares" stays). */
 export const lower = (s: string) => (/^Indian\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
 

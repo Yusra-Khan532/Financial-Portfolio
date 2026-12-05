@@ -2,6 +2,7 @@
 // and its AI summary (POST /api/concalls/summary). Every button that has nothing to open carries the reason from the server, never a dead click.
 import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend, apiUrl } from "./api";
+import { dateFormat, houseDate } from "./format";
 
 export type CallDoc = { link: string; title: string | null; filed: string; pages: number | null };
 export type Listen = { audio?: string; page?: string; letter?: CallDoc | null; pageNote?: string; why?: string };
@@ -76,17 +77,17 @@ export const fileUrl = (link: string) => apiUrl(`/api/concalls/file?link=${encod
 export function dayLabel(iso: string | null, now: Date = new Date()): string {
   if (!iso) return "Date not stated in the filings";
   const d = new Date(iso + "T00:00:00");
-  const base = d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+  const base = dateFormat({ weekday: "short", day: "numeric", month: "short" }).format(d);
   const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const diff = Math.round((d.getTime() - t0) / 86_400_000);
   const name = diff === 0 ? "Today" : diff === -1 ? "Yesterday" : diff === 1 ? "Tomorrow" : null;
   return name ? `${name} · ${base}` : base;
 }
 /** "2026-11-20" -> "20 Nov 2026" (the row's date when the list is sorted by company). */
-export const shortDay = (iso: string | null) => (iso ? new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : null);
-/** "04:00 PM" -> "4:00 PM" */
-export const timeText = (label: string | null) => (label ? label.replace(/^0/, "") : null);
-export const filedDay = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+export const shortDay = (iso: string | null) => (iso ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00")) : null);
+/** "04:00 PM" -> "4:00 pm" (the house time style, task #542) */
+export const timeText = (label: string | null) => (label ? houseDate(label.replace(/^0/, "")) : null);
+export const filedDay = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00"));
 
 /** The summary's text as lines: '**Heading**' lines and '- point' lines (with **bold** words inside). */
 /** The summary as headings and points. Task #432: "## " a heading the model chose, "### " a subheading (`sub`), "- " a point; a summary kept in

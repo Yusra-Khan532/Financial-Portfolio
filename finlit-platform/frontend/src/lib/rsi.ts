@@ -1,6 +1,7 @@
 // Trading Lab > Order Flow > RSI heatmap: the answer of /api/lab/rsi (backend finlit/lab/rsi.py) and the helpers the tab uses.
 // Describe, never advise: a band is a name for where a value sits (30 or less, 70 or more ...), never a call to act.
 import { apiGet } from "./api";
+import { dateFormat } from "./format";
 
 export type Tf = "5m" | "15m" | "1h" | "1D";
 export type BandKey = "oversold" | "weak" | "middle" | "strong" | "overbought";
@@ -87,7 +88,7 @@ const IST = { timeZone: "Asia/Kolkata" } as const;
 /** "26 Nov, 15:25 IST" for a bar time; a daily bar (a date only) reads "26 Nov". */
 export function barTime(iso: string | null | undefined): string {
   if (!iso) return "—";
-  if (iso.length === 10) return new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+  if (iso.length === 10) return dateFormat({ day: "numeric", month: "short" }).format(new Date(iso + "T00:00:00"));
   const d = new Date(iso);
-  return `${d.toLocaleDateString("en-IN", { day: "numeric", month: "short", ...IST })}, ${d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: false, ...IST })} IST`;
+  return `${dateFormat({ day: "numeric", month: "short", ...IST }).format(d)}, ${dateFormat({ hour: "2-digit", minute: "2-digit", hour12: false, ...IST }).format(d)} IST`;
 }

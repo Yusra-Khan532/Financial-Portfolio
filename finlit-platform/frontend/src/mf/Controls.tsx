@@ -101,9 +101,9 @@ export function Pager({ q, pages, total, onPage, onSize }: { q: ListQuery; pages
     <nav className="mf-pager" aria-label="Pages">
       <span className="muted">{from.toLocaleString("en-IN")}–{to.toLocaleString("en-IN")} of {total.toLocaleString("en-IN")}</span>
       <div className="mf-pages">
-        <button className="btn" disabled={q.page <= 1} onClick={() => onPage(q.page - 1)} aria-label="Previous page">‹</button>
+        <button className="btn" disabled={q.page <= 1} onClick={() => onPage(q.page - 1)} aria-label="Previous page"><Icon name="chevronLeft" inline /></button>
         {pageWindow(q.page, pages).map((p, i) => p === "…" ? <span key={"g" + i} aria-hidden="true">…</span> : <button key={p} className={"btn" + (p === q.page ? " on" : "")} aria-current={p === q.page ? "page" : undefined} onClick={() => onPage(p)}>{p}</button>)}
-        <button className="btn" disabled={q.page >= pages} onClick={() => onPage(q.page + 1)} aria-label="Next page">›</button>
+        <button className="btn" disabled={q.page >= pages} onClick={() => onPage(q.page + 1)} aria-label="Next page"><Icon name="chevronRight" inline /></button>
       </div>
       <label className="mf-size"><span className="label">Per page</span><select value={q.size} onChange={(e) => onSize(Number(e.target.value))}>{SIZES.map((s) => <option key={s}>{s}</option>)}</select></label>
     </nav>

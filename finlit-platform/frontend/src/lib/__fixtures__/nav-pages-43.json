@@ -95,7 +95,7 @@
           "id": "advanced",
           "name": "Advanced stock screener",
           "link": "/advanced-score-screener",
-          "info": "Every listed company with its FinLit Prism rating: four financial-health parts and two technical views",
+          "info": "Every listed company with its Prism score: four financial-health parts and two technical views",
           "badge": "gold"
         },
         {

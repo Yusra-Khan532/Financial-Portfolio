@@ -65,7 +65,7 @@ const ruleHeads = () => Array.from(table().querySelectorAll("thead tr.ssw-hd th.
 const colBtn = () => screen.getByRole("button", { name: /^Columns/ }).textContent;
 const ready = () => waitFor(() => expect(table()).toBeTruthy());
 const last = () => st.bodies.filter((b) => !b.q || b.q === "").at(-1)!;
-const rulesPanel = () => screen.getByRole("complementary", { name: "Score and Filters" });
+const rulesPanel = () => screen.getByRole("complementary", { name: "Filters" });
 /** Task #243 (pack S): the left panel's tabs; the ready-made screens and Custom ratio each sit in their own tab. */
 const openTab = (n: RegExp) => fireEvent.click(screen.getByRole("tab", { name: n }));
 const addRule = async (label: string) => {
@@ -83,6 +83,7 @@ beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
     if (String(url).includes("/api/screener/catalog")) return new Response(JSON.stringify(st.cat), { status: 200 });
     if (String(url).includes("/api/screener/ready")) return new Response(JSON.stringify(READY), { status: 200 });
+    if (String(url).includes("/api/screener/dates")) return new Response(JSON.stringify({ prismAsOf: "2026-12-05", pricesAt: "2026-12-04T10:31:38+00:00" }), { status: 200 });
     if (String(url).includes("/api/screener/ratio-stats")) return new Response(JSON.stringify({ have: 4, total: 5, p2: 1, p5: 1, p25: 2, p50: 3, p75: 4, p95: 5, p98: 5, hist30: Array(30).fill(1), scale: "linear", values: [1, 2, 3, 4], example: null }), { status: 200 });
     if (!String(url).includes("/api/screener/query")) return new Response("{}", { status: 404 });
     const body = JSON.parse(String(init?.body || "{}")) as Body; st.bodies.push(body);
@@ -299,10 +300,10 @@ describe("task #64 Part 4: the panel and the header", () => {
       await waitFor(() => expect(cards()).toEqual([{ key: "roe", inside: true }]));
     });
   });
-  it("S-9: the header names the data date in India time, in its date chip", async () => {
-    st.cat = { ...catalog(), pricesAt: "2026-11-12T10:05:00Z", scoresAt: "2026-11-12T23:00:00Z" };
+  it("S-9 / task #542 item 18: the header's date chip is the screener family's one line, from /api/screener/dates", async () => {
+    st.cat = { ...catalog(), pricesAt: "2026-12-05T21:02:01Z", scoresAt: "2026-12-05T21:17:51Z" };   // when rows were written: no longer the line's source
     mount(); await ready();
-    expect(document.querySelector(".xsh-date")?.textContent).toBe("Prices: 12 Nov close · scores: 13 Nov");   // task #243 (H): the date chip in the head bar
+    await waitFor(() => expect(document.querySelector(".xsh-date")?.textContent).toBe("Prism scores 5 Dec 2026 · prices of the 4 Dec close"));   // task #243 (H): the date chip in the head bar
   });
   it("S-5: the results table has no First column / Last column slider", async () => {
     mount(); await ready();
@@ -588,7 +589,7 @@ describe("Your rules (file 04 §3, §4; task #75)", () => {
     mount(); await ready();
     await addRule("Dividend yield");
     expect(within(rulesPanel()).getByRole("status").textContent).toMatch(/1 rule has no range yet/);
-    expect(screen.getByRole("button", { name: /^Score and Filters \(1\)/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^Filters \(1\)/ })).toBeTruthy();
     expect(within(rulesPanel()).getByRole("group", { name: "Dividend yield" })).toBeTruthy();
     await waitFor(() => expect(heads()).toContain("Dividend yield"));                                    // its column is there already
     fireEvent.click(within(rulesPanel()).getByRole("button", { name: "Clear all" }));
@@ -854,9 +855,9 @@ describe("task #140: Your rules can be minimized", () => {
     const work = () => document.querySelector(".ssw-work") as HTMLElement;
     expect(rulesPanel().className).toContain("open");
     expect(work().className).not.toContain("rules-min");
-    fireEvent.click(within(rulesPanel()).getByRole("button", { name: "Minimize Score and Filters" }));
+    fireEvent.click(within(rulesPanel()).getByRole("button", { name: "Minimize filters" }));
     await waitFor(() => expect(work().className).toContain("rules-min"));
-    const bar = screen.getByRole("button", { name: /^Score and Filters/ });
+    const bar = screen.getByRole("button", { name: /^Filters/ });
     expect(bar.getAttribute("aria-expanded")).toBe("false"); expect(bar.className).toContain("min");
     expect(localStorage.getItem("finlit-screener-rules-min")).toBe("1");          // remembered on a wide screen
     expect(loc()).toContain("caps=Large");                                         // minimizing never drops a rule
@@ -868,7 +869,7 @@ describe("task #140: Your rules can be minimized", () => {
     localStorage.setItem("finlit-screener-rules-min", "1");
     mount(); await ready();
     expect((document.querySelector(".ssw-work") as HTMLElement).className).toContain("rules-min");
-    fireEvent.click(screen.getByRole("button", { name: /^Score and Filters/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Filters/ }));
     await waitFor(() => expect(rulesPanel().className).toContain("open"));
     fireEvent.click(within(rulesPanel()).getByRole("button", { name: /^Show / }));
     await waitFor(() => expect((document.querySelector(".ssw-work") as HTMLElement).className).toContain("rules-min"));
@@ -888,7 +889,7 @@ describe("task #140 (team note): the sliding bar beside Your rules, as on the ad
     fireEvent.keyDown(screen.getByRole("separator", { name: /Resize the filters panel/ }), { key: "Enter" });     // Enter or a double-click hides it, as on the advanced screeners
     await waitFor(() => expect(work().className).toContain("rules-min"));
     expect(screen.queryByRole("separator", { name: /Resize the filters panel/ })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: /^Score and Filters/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Filters/ }));
     await waitFor(() => expect(work().className).not.toContain("rules-min"));
     expect(work().style.getPropertyValue("--side-w")).toBe("240px");                 // reopens at the last width it had
   });

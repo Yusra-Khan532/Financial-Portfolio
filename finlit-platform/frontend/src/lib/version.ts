@@ -1,3 +1,4 @@
+import { dateFormat } from "./format";
 // Which build is this tab running, and is the server now serving a newer one?
 // The build writes dist/version.json ({version, builtAt}); the server sends it with Cache-Control: no-cache. The same version is compiled
 // into the bundle (__APP_VERSION__). When the two differ, this tab is running an older release than the server has.
@@ -34,7 +35,7 @@ export function nextDelay(rand: () => number = Math.random, base = 300_000): num
 /** "31 Oct 2026" from an ISO time; empty when unknown. */
 export function builtOn(iso: string): string {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+  return Number.isNaN(d.getTime()) ? "" : dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }).format(d);
 }
 
 /** "Version abc1234 · built 31 Oct 2026" for the footer (support quotes this line). */

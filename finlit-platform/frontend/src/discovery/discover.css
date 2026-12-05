@@ -77,7 +77,9 @@ button.dsc-chip { cursor: pointer; }
 .dsc-seg { display: inline-flex; gap: 4px; background: var(--s3); border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 4px; flex-wrap: wrap; }
 .dsc-seg button { border: 0; background: transparent; border-radius: var(--r-ctl); padding: 6px 12px; cursor: pointer; font: 500 var(--fs-14) var(--sans); color: var(--muted); }
 .dsc-seg button[aria-pressed="true"], .dsc-seg button[aria-selected="true"] { background: var(--text); color: var(--s1); }
-.dsc-seg .n { font-size: var(--fs-12); opacity: .75; margin-left: 4px; }
+/* task #542 item 31: the count is a pill after a space ("Portfolio 114"), as the view tabs (.dw-tab span) show theirs */
+.dsc-seg .n { display: inline-block; min-width: 20px; margin-left: 2px; padding: 2px 6px; border-radius: var(--ui-r-pill); background: var(--s2); border: 1px solid var(--border); font: 700 var(--fs-12)/1 var(--sans); color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.dsc-seg button[aria-selected="true"] .n { background: var(--s1); color: var(--text); border-color: transparent; }
 
 /* cards */
 .dsc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }

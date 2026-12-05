@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Task #184: the calculator is five tabs (Inputs & Scenarios, Valuation, Sensitivity, Charts, Export) instead of one long stack; Inputs & Scenarios opens
+// Task #184: the calculator is five tabs (Inputs & scenarios, Valuation, Sensitivity, Charts, Export) instead of one long stack; Inputs & scenarios opens
 // first, a click shows only that tab's content, typed values and results carry across tabs, and a "How to use" dropdown sits beside the title.
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
@@ -22,10 +22,10 @@ const panel = (name: RegExp) => document.getElementById(screen.getByRole("tab", 
 const kpi = (k: string) => [...document.querySelectorAll(".eps-kpis li")].find((li) => li.querySelector("span")?.textContent === k)?.querySelector("b")?.textContent;
 
 describe("EPS calculator tabs (task #184)", () => {
-  it("has the five tabs in order, opens on Inputs & Scenarios and shows only that tab's content (the old page showed every section at once)", () => {
+  it("has the five tabs in order, opens on Inputs & scenarios and shows only that tab's content (the old page showed every section at once)", () => {
     open();
     const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((t) => t.textContent)).toEqual(["1Inputs & Scenarios", "2Valuation", "3Sensitivity", "4Charts", "5Export"]);
+    expect(tabs.map((t) => t.textContent)).toEqual(["1Inputs & scenarios", "2Valuation", "3Sensitivity", "4Charts", "5Export"]);
     expect(tabs[0].getAttribute("aria-selected")).toBe("true");
     expect(panel(/Inputs/).hidden).toBe(false);
     for (const t of [/Valuation/, /Sensitivity/, /Charts/, /Export/]) expect(panel(t).hidden).toBe(true);
@@ -94,7 +94,7 @@ describe("EPS calculator tabs (task #184)", () => {
 
   it("every tab has its (i)", () => {
     open();
-    for (const t of ["Inputs & Scenarios", "Valuation", "Sensitivity", "Charts", "Export"]) expect(screen.getByRole("button", { name: `What is the ${t} tab?` })).toBeTruthy();
+    for (const t of ["Inputs & scenarios", "Valuation", "Sensitivity", "Charts", "Export"]) expect(screen.getByRole("button", { name: `What is the ${t} tab?` })).toBeTruthy();
   });
 
   it("How to use sits with the title, is closed by default, opens four numbered steps and closes on a second click", () => {

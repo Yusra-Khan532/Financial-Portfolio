@@ -5,7 +5,7 @@
 //     with the period and source of every figure. A figure FinLit does not have is never guessed: the answer says plainly that it is not held.
 // Nothing here advises: figures are described, never judged as a reason to buy or sell.
 import { apiGet } from "./api";
-import { capSize, cr, dateIN, MINUS, nf } from "./format";
+import { capSize, cr, dateIN, MINUS, nf, dateFormat } from "./format";
 import suggestions from "../content/questionSuggestions.json";
 import { STARTERS, SECOND } from "./questionBank";
 import { RETIRED_SCORE_ANSWER, asksRetiredScore } from "./retiredScore";
@@ -72,7 +72,7 @@ const trendWord = (xs: { v: number }[]) => {
 const latest = (r: J, key: string): { value: number; period: string } | null => (isNum(r?.latest?.[key]?.value) ? r.latest[key] : null);
 const basis = (fin: J) => (fin?.meta?.statement === "standalone" ? "standalone" : "consolidated");
 const srcFin = (fin: J, kind = "statements") => `Source: FinLit, the company's ${basis(fin)} ${kind}.`;
-const priceAsOf = (s: J) => { const a = s?.quote?.asOf; return a ? new Date(a).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }) : null; };
+const priceAsOf = (s: J) => { const a = s?.quote?.asOf; return a ? dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date(a)) : null; };
 const notHeld = (what: string, sym: string, to: string, label: string): Answer => ({ text: `FinLit does not have ${what} for ${sym} yet, so this cannot be answered from its data. ${COMPANY_DISCLAIMER}`, link: { to, label } });
 const out = (lines: (string | number | false | null | undefined)[], link?: Answer["link"]): Answer => ({ text: [...lines.filter((l): l is string => typeof l === "string" && l.length > 0), COMPANY_DISCLAIMER].join("\n"), link });
 const cagr = (a: number, b: number, years: number) => (a > 0 && b > 0 && years > 0 ? (Math.pow(b / a, 1 / years) - 1) * 100 : null);
@@ -295,9 +295,9 @@ const risk: Fn = (sym, d) => {
 // Task #283: FinLit Prism is FinLit's only company score. The score questions point to the company's Prism rating (Gold); no other score is quoted.
 const prismPage = (sym: string) => `/prism/${encodeURIComponent(sym)}`;
 const scoreNow: Fn = (sym) => out([`${sym}'s company score on FinLit is FinLit Prism: a score out of 100 for its financial health, built from four parts (Growth & Profitability, Valuation, Quality and Risk), with two technical views shown beside it.`,
-  "FinLit Prism comes with a plan that has it (Gold); its rating, parts and status are on the company's Prism page."], { to: prismPage(sym), label: "Open its FinLit Prism rating" });
+  "FinLit Prism comes with a plan that has it (Gold); its rating, parts and status are on the company's Prism page."], { to: prismPage(sym), label: "Open its FinLit Prism page" });
 const scoreChange: Fn = (sym) => out([`How ${sym}'s FinLit Prism score has moved is on its company report, under "How the scores have moved", on a plan that has FinLit Prism (Gold).`,
-  "Each stored Prism rating carries its date, so the change is read from one stored rating to the next."], { to: report(sym, "#prism"), label: "See how the scores have moved" });
+  "Each stored Prism score carries its date, so the change is read from one stored score to the next."], { to: report(sym, "#prism"), label: "See how the scores have moved" });
 const actions: Fn = (sym, d) => {
   const a: J[] = d.events?.actions ?? [];
   const pick = (re: RegExp) => a.filter((x) => re.test(x.type ?? ""));

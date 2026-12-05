@@ -120,8 +120,8 @@ const pc = (x: number, d = 4) => (x < 0 ? "−" : "") + nf(x * 100, d) + "%";
 const ratioText = (x: number) => (x < 0 ? "−" : "") + nf(x, 4);
 const plural = (period: string) => period + "s";
 const COPY: Record<Kind, { title: string; heading: string; name: string; Name: string; rateName: string; rateShort: string; risk: string; riskLower: string; other: Kind; path: string }> = {
-  sharpe: { title: "Sharpe ratio calculator", heading: "Sharpe Ratio Calculator", name: "Sharpe ratio", Name: "Sharpe Ratio", rateName: "Risk-free rate", rateShort: "risk-free rate", risk: "Standard deviation", riskLower: "standard deviation", other: "sortino", path: "/sharpe-ratio-calculator" },
-  sortino: { title: "Sortino ratio calculator", heading: "Sortino Ratio Calculator", name: "Sortino ratio", Name: "Sortino Ratio", rateName: "Minimum acceptable return (MAR)", rateShort: "MAR", risk: "Downside deviation", riskLower: "downside deviation", other: "sharpe", path: "/sortino-ratio-calculator" },
+  sharpe: { title: "Sharpe ratio calculator", heading: "Sharpe ratio calculator", name: "Sharpe ratio", Name: "Sharpe ratio", rateName: "Risk-free rate", rateShort: "risk-free rate", risk: "Standard deviation", riskLower: "standard deviation", other: "sortino", path: "/sharpe-ratio-calculator" },
+  sortino: { title: "Sortino ratio calculator", heading: "Sortino ratio calculator", name: "Sortino ratio", Name: "Sortino ratio", rateName: "Minimum acceptable return (MAR)", rateShort: "MAR", risk: "Downside deviation", riskLower: "downside deviation", other: "sharpe", path: "/sortino-ratio-calculator" },
 };
 /** The conventions the note asks to state beside every result: the frequency, the rate, and the standard deviation (or downside) convention. */
 export function conventions(kind: Kind, r: RatioOk, s: State, rateAnnual: number): string {
@@ -188,13 +188,13 @@ function Guide({ kind }: { kind: Kind }) {
   const what: [string, string, ReactNode][] = sortino ? [
     ["gauge", "What it measures.", <>How much return an investment earned above a minimum acceptable return, for each unit of <Term g={TIPS.dd}>downside risk</Term>.</>],
     ["decline", "Why downside risk matters.", "Losses are what most investors mind. A big up-month is not a risk, so only the periods that fall below the minimum count."],
-    ["compare", "How it differs from the Sharpe Ratio.", <>The <Term g={TIPS.sharpe}>Sharpe Ratio</Term> divides by all volatility, up and down. The Sortino Ratio divides only by the downside part.</>],
+    ["compare", "How it differs from the Sharpe ratio.", <>The <Term g={TIPS.sharpe}>Sharpe ratio</Term> divides by all volatility, up and down. The Sortino ratio divides only by the downside part.</>],
     ["percent", "What the MAR means.", <>The <Term g={TIPS.mar}>Minimum Acceptable Return</Term> is the least return you would accept, for example 5% a year. Any period that earns less counts as downside.</>],
     ["growth", "Reading the result.", "Higher means more excess return for each unit of downside; near zero or negative means little or none. Compare like with like: the same frequency, period and MAR."],
   ] : [
     ["gauge", "What it measures.", <>How much return an investment earned above the <Term g={TIPS.rf}>risk-free rate</Term>, for each unit of volatility.</>],
     ["activity", "Why total volatility.", <>Every swing around the average counts as risk, upward ones too: the <Term g={TIPS.sd}>standard deviation</Term> of all returns.</>],
-    ["compare", "How it differs from the Sortino Ratio.", <>The <Term g={TIPS.sortino}>Sortino Ratio</Term> counts only the falls below a minimum acceptable return. The Sharpe Ratio counts every swing.</>],
+    ["compare", "How it differs from the Sortino ratio.", <>The <Term g={TIPS.sortino}>Sortino ratio</Term> counts only the falls below a minimum acceptable return. The Sharpe ratio counts every swing.</>],
     ["percent", "What the risk-free rate means.", "The return of a short-term government bill for the same period, such as India's 91-day Treasury bill. Only the return above it counts."],
     ["growth", "Reading the result.", "Higher means more excess return for each unit of volatility; near zero or negative means little or none. Compare like with like: the same frequency, period and rate."],
   ];
@@ -221,11 +221,11 @@ function Guide({ kind }: { kind: Kind }) {
       {open && (
         <div id={body} className="rrc-guide-b">
           <div className="rrc-guide-c">
-            <h3 className="rrc-guide-h3"><Icon name="info" />A. What is it?</h3>
+            <h3 className="rrc-guide-h3"><Icon name="info" />What it is</h3>
             <ul className="rrc-what">{what.map(([ic, t, d]) => <li key={t}><span className="rrc-what-ic" aria-hidden="true"><Icon name={ic} /></span><p><b>{t}</b> {d}</p></li>)}</ul>
           </div>
           <div className="rrc-guide-c">
-            <h3 className="rrc-guide-h3"><Icon name="list" />B. How to use it</h3>
+            <h3 className="rrc-guide-h3"><Icon name="list" />How to use it</h3>
             <ol className="rrc-steps">{steps.map(([b, t], i) => <li key={i}><span className="rrc-step-n" aria-hidden="true">{i + 1}</span><p><b>{b}</b>{t}</p></li>)}</ol>
           </div>
           <div className="rrc-guide-f">
@@ -309,7 +309,7 @@ function Metric({ label, g, value, sub, tone = "", wide = false }: { label: stri
 
 /** Task #515 (the team: "give this a drop box and make heading bolder in colour"): "What this means" is a drop-down under the bands. Closed the first
  *  time, so the result panel stays short; open or closed is then remembered per member, like the guide and the disclaimer. The heading is bold, in the
- *  page's accent colour (the guide's "A. What is it?" colour). The words are unchanged and stay in the page while closed. */
+ *  page's accent colour (the guide's "What it is" colour). The words are unchanged and stay in the page while closed. */
 function Means({ kind, r }: { kind: Kind; r: RatioOk }) {
   const member = useAuthMaybe()?.user?.id ?? null;
   const { open, set } = useOpenPref("finlit.ratios.means", member);
@@ -539,10 +539,10 @@ export const SECTIONS = (kind: Kind): SectionItem[] => [
 /** Task #487 section 3: the four related pages as navigation buttons; the page you are on is marked. The two ratio pages carry the inputs across. */
 function RelatedNav({ kind, query }: { kind: Kind; query: string }) {
   const items: [string, string, string, boolean][] = [
-    ["/sharpe-ratio-calculator", "Sharpe Ratio Calculator", "activity", true],
-    ["/sortino-ratio-calculator", "Sortino Ratio Calculator", "decline", true],
-    ["/funds", "Mutual Funds", "pie", false],
-    ["/sip-calculator", "SIP Calculator", "coins", false],
+    ["/sharpe-ratio-calculator", "Sharpe ratio calculator", "activity", true],
+    ["/sortino-ratio-calculator", "Sortino ratio calculator", "decline", true],
+    ["/funds", "Mutual funds", "pie", false],
+    ["/sip-calculator", "SIP calculator", "coins", false],
   ];
   return (
     <nav className="rrc-rel" aria-label="Risk-adjusted return calculators and related pages">

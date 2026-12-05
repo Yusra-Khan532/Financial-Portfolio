@@ -146,7 +146,7 @@ describe("page tabs and section bars", () => {
 
 describe("ticker strip and floating dock", () => {
   it("the ticker strip shows on the dashboard and the Markets pages only", () => {
-    for (const p of ["/dashboard", "/sectors", "/sectors/rotation", "/sectors/banks", "/fii-dii", "/macro", "/premium/markets"]) expect(showsTape(p), p).toBe(true);
+    for (const p of ["/dashboard", "/markets", "/sectors", "/sectors/rotation", "/sectors/banks", "/fii-dii", "/macro", "/premium/markets"]) expect(showsTape(p), p).toBe(true);   // task #542 (item 20): Markets today too
     for (const p of ["/", "/screener", "/stocks/RELIANCE", "/funds", "/holdings", "/plans", "/about"]) expect(showsTape(p), p).toBe(false);
     expect(read("components/Layout.tsx")).toContain("{showsTape(loc.pathname) && <Tape />}");
   });

@@ -26,7 +26,7 @@ import { useWidth } from "../components/GraphCharts";
 import { AdvScatter, type ScMark, type ScFit, type ScPt, type ScSeries } from "../components/AdvScatter";
 import {
   advSentence, ariaSummary, CAVEAT, cfoWarning, crossBody, crossCsv, decodeState, encodeState, fmtR, fmtUnit, fmtWhen, rounded, SECTIONS, sectionBySlug, SHAPES, sig3, tickUnit,
-  useAdvCatalog, useCross, indexMarkers, INDEX_COLORS, INDEX_NOTE, MAX_INDICES, type IndexMarker, useFacets, useHistory, useTech, exportCsv,
+  useAdvCatalog, useCross, indexMarkers, pairNumbers, INDEX_COLORS, INDEX_NOTE, MAX_INDICES, type IndexMarker, useFacets, useHistory, useTech, exportCsv,
   type AdvState, type AxisInfo, type Catalog, type CatMetric, type CatPair, type CrossResp, type Excluded, type HistResp, type Mode, type Scale, type Stats, type TechResp, type Tier,
 } from "../lib/advanced";
 import type { ChartHelpEntry } from "../lib/chartHelp";
@@ -109,7 +109,7 @@ function Page({ slug, n }: { slug: string; n: number }) {
             </div>
           </div>}
           {c && unavailable.length > 0 && <details className="adv-na"><summary>Not available in this section ({unavailable.length})</summary>
-            <ul>{unavailable.map((p) => <li key={p.id}><b>{p.id} {pairLabel(p)}</b><span>{p.reason ?? "The figures are not stored."}</span></li>)}</ul></details>}
+            <ul>{unavailable.map((p) => <li key={p.id}><b>{pairLabel(p)}</b><span>{p.reason ?? "The figures are not stored."}</span></li>)}</ul></details>}
         </div>
         {c && <CannotChart cat={c} />}
         <p className="adv-foot faint">{c?.coverageNote ?? "Only companies with a stored full report are charted: mostly the largest listed companies."} {CAVEAT}</p>
@@ -151,10 +151,12 @@ function PairPicker({ pairs, priority, current, onPick, alts, onAlt, cat, st, on
 }) {
   const pri = pairs.filter((p) => priority.includes(p.id)), rest = pairs.filter((p) => !priority.includes(p.id));
   const altCur = current === "custom" ? alts.find((a) => a.x === st.x && a.y === st.y) : undefined;
-  const opt = (p: CatPair) => <option key={p.id} value={p.id}>{p.id} {pairLabel(p)}{p.status !== "ready" ? ` (${STATUS_CHIP[p.status]})` : ""}</option>;
+  // task #542 item 26: the charts are numbered 1, 2, 3 in the order shown (the catalogue's ids, such as 1.2, 1.9, 1.13, stay internal)
+  const no = pairNumbers([...pri, ...rest]);
+  const opt = (p: CatPair) => <option key={p.id} value={p.id}>{no.get(p.id)}. {pairLabel(p)}{p.status !== "ready" ? ` (${STATUS_CHIP[p.status]})` : ""}</option>;
   const row = (p: CatPair) => <li key={p.id}>
     <button className={"adv-pair" + (p.status === "unavailable" ? " na" : "")} aria-current={current === p.id ? "true" : undefined} onClick={() => onPick(p.id)}>
-      <span className="adv-pid">{p.id}</span><span className="adv-pl">{pairLabel(p)}</span>
+      <span className="adv-pid">{no.get(p.id)}</span><span className="adv-pl">{pairLabel(p)}</span>
       <span className={"adv-st " + p.status}>{STATUS_CHIP[p.status]}</span></button>
     <ChartHelp id={`adv-${p.id}`} entry={helpFor(p, cat)} label={`About ${pairLabel(p)}`} />
   </li>;
@@ -164,13 +166,13 @@ function PairPicker({ pairs, priority, current, onPick, alts, onAlt, cat, st, on
         {current === "custom" && !altCur && <option value="custom">Your own pair</option>}
         {pri.length > 0 && <optgroup label="Priority checks">{pri.map(opt)}</optgroup>}
         {pri.length > 0 ? <optgroup label="All charts in this section">{rest.map(opt)}</optgroup> : rest.map(opt)}
-        {alts.length > 0 && <optgroup label="Available for lenders">{alts.map((a) => <option key={a.id} value={`alt:${a.id}`}>{a.id} {a.xLabel} vs {a.yLabel}</option>)}</optgroup>}</select></label>
+        {alts.length > 0 && <optgroup label="Available for lenders">{alts.map((a, i) => <option key={a.id} value={`alt:${a.id}`}>{no.size + i + 1}. {a.xLabel} vs {a.yLabel}</option>)}</optgroup>}</select></label>
     <div className="adv-pairlist">
       {pri.length > 0 && <><h3>Priority checks</h3><ul>{pri.map(row)}</ul><h3>All charts in this section</h3></>}
       <ul>{rest.map(row)}</ul>
     </div>
-    {alts.length > 0 && <div className="adv-alts"><h3>Available for lenders</h3><ul>{alts.map((a) => <li key={a.id}><button className="adv-pair" aria-current={current === "custom" && st.x === a.x && st.y === a.y ? "true" : undefined} onClick={() => onAlt(a)}>
-      <span className="adv-pid">{a.id}</span><span className="adv-pl">{a.xLabel} vs {a.yLabel}</span><span className="adv-st adapted">{a.label ?? "Lenders"}</span></button></li>)}</ul></div>}
+    {alts.length > 0 && <div className="adv-alts"><h3>Available for lenders</h3><ul>{alts.map((a, i) => <li key={a.id}><button className="adv-pair" aria-current={current === "custom" && st.x === a.x && st.y === a.y ? "true" : undefined} onClick={() => onAlt(a)}>
+      <span className="adv-pid">{no.size + i + 1}</span><span className="adv-pl">{a.xLabel} vs {a.yLabel}</span><span className="adv-st adapted">{a.label ?? "Lenders"}</span></button></li>)}</ul></div>}
     <CustomPair cat={cat} st={st} onPick={onCustom} />
   </aside>;
 }
@@ -216,7 +218,7 @@ function CannotChart({ cat }: { cat: Catalog }) {
   const na = cat.pairs.filter((p) => p.status === "unavailable");
   if (!na.length) return null;
   return <details className="adv-na adv-all"><summary>What we cannot chart and why ({na.length} of {cat.pairs.length})</summary>
-    <ul>{na.map((p) => <li key={p.id}><b>{p.id} {pairLabel(p)}</b><span>{p.reason ?? "The figures are not stored."}</span></li>)}</ul></details>;
+    <ul>{na.map((p) => <li key={p.id}><b>{pairLabel(p)}</b><span>{p.reason ?? "The figures are not stored."}</span></li>)}</ul></details>;
 }
 
 // ------------------------------------------------------------------ the chart card

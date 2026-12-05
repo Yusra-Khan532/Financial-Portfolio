@@ -22,6 +22,7 @@ import "../styles/task363.css";   // task #363: the folded Show filters fits its
 import "../styles/task465.css";   // task #465: the Filters header fits the panel, nothing cut off
 import "../styles/task461.css";   // task #461: each Ranges label inside its box, above the from / to inputs
 import "../styles/etfvs.css";
+import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 
 const COLS_KEY = "etf-cols";   // versioned by lib/persist: a different version or unknown column ids fall back to the default
 const COL_IDS: ReadonlySet<string> = new Set(Object.keys(COL_BY));
@@ -214,7 +215,7 @@ export function EtfListPage() {
                             <div className="etf-nm">
                               <label className="etf-cbl" title={!has(i.symbol) && full ? `You can compare up to ${MAX_COMPARE} ETFs` : `Add to compare (up to ${MAX_COMPARE})`}>
                                 <input type="checkbox" className="etf-cb" checked={has(i.symbol)} disabled={!has(i.symbol) && full} onChange={() => toggle(i.symbol)} aria-label={`Compare ${i.name}`} /></label>
-                              <div><Link to={`/etfs/${encodeURIComponent(i.symbol)}`}>{i.name}</Link>
+                              <div><Link to={`/etfs/${encodeURIComponent(i.symbol)}`}>{displayName(i.name)}</Link>
                                 <div className="etf-sub"><span className="mono">{i.symbol}</span><span className="etf-pricem mono">{i.price == null ? "" : rupee(i.price)}</span></div></div>
                             </div>
                           </th>

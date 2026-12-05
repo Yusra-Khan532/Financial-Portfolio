@@ -97,6 +97,34 @@ describe("verdict chips, column sets and the table", () => {
     fireEvent.click(screen.getByRole("button", { name: "All columns" }));
     expect(document.querySelectorAll(".cx-t tbody tr.cx-r")[0].querySelectorAll("td").length).toBe(17);
   });
+  // Task #542, item 51 (M51, 5 Dec 2026): "Results calendar view preference. The table's column set ("All columns") is remembered per browser." Confirmed:
+  // the choice is kept in this browser's storage (finlit-results-cols) and the next visit opens on it; nothing is sent to the server, so another browser opens on Key figures.
+  it("task #542 item 51: the column set is remembered in this browser; a new visit opens on it, and an unknown value or a refusing storage opens Key figures", () => {
+    const pressed = () => within(screen.getByRole("group", { name: "Columns" })).getAllByRole("button").filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.textContent);
+    const first = open();
+    fireEvent.click(screen.getByRole("button", { name: "All columns" }));
+    expect(localStorage.getItem("finlit-results-cols")).toBe("all");
+    first.unmount();
+    open();                                                                                   // a later visit, same browser
+    expect(pressed()).toEqual(["All columns"]);
+    expect(document.querySelectorAll(".cx-t tbody tr.cx-r")[0].querySelectorAll("td").length).toBe(17);
+    cleanup();
+    localStorage.clear();                                                                     // another browser: nothing stored
+    open();
+    expect(pressed()).toEqual(["Key figures"]);
+    cleanup();
+    localStorage.setItem("finlit-results-cols", "everything");                                // a value it does not know
+    open();
+    expect(pressed()).toEqual(["Key figures"]);
+    cleanup();
+    const get = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("blocked"); });
+    const set = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("blocked"); });
+    open();                                                                                   // private mode: opens, and a choice still works for this visit
+    expect(pressed()).toEqual(["Key figures"]);
+    fireEvent.click(screen.getByRole("button", { name: "Margins" }));
+    expect(pressed()).toEqual(["Margins"]);
+    get.mockRestore(); set.mockRestore();
+  });
   it("rows: symbol and size on line one, name and industry on line two (BSE-only: name first); growth with QoQ; margin with its change; day headings", () => {
     open();
     const r = document.querySelectorAll(".cx-t tbody tr.cx-r");

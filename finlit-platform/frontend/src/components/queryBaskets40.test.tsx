@@ -89,7 +89,7 @@ describe("one page, one menu entry", () => {
     const e = qb.indexOf('className="card qb-examples"'), q = qb.indexOf('className="card qb-ed"'), s = qb.indexOf('className="card qb-save"'), b = qb.indexOf("<BasketsView "), r = qb.indexOf("<QueryRules ");
     expect(e).toBeGreaterThan(0); expect(q).toBeGreaterThan(e); expect(s).toBeGreaterThan(q); expect(b).toBeGreaterThan(s); expect(r).toBeGreaterThan(b);
     expect(qb).not.toMatch(/to="\/baskets"/);
-    expect(qb).toContain('links={["/screener", "/advanced-score-screener"]}');
+    expect(qb).toContain("<ScreenerHead ");   // task #542 (item 18): the screener family's pills, in place of the header's two buttons
     expect(qb.match(/onClick=\{showBaskets\}/g)).toHaveLength(1);
   });
   it("/baskets opens the drop-down on the Query builder page (old links and bookmarks keep working)", () => {

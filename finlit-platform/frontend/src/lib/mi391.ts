@@ -14,7 +14,7 @@ import { BETA_RANGE_WORD } from "../portfolio/shared/words";
 import { countOf } from "../portfolio/shared/words";
 import { KIND_LOWER, SCORE_NAME, dateShort, joinWords, kindsHeld, pctOf, rupees, type AllInvestments, type Kind, type KindRisk, type NamedHolding, type Tab } from "./myInvest";
 import { namesUpTo } from "../portfolio/shared/words";
-import { nf } from "./format";
+import { nf, dateFormat } from "./format";
 import { priceStamp } from "../portfolio/pack/EqTop";
 
 // ------------------------------------------------------------------------------------------------ the seven stops
@@ -163,7 +163,7 @@ export function priceWhen(iso: string | null | undefined): PriceWhen | null {
 /** The shares' prices: their latest quote time (A1), else their latest date; an older answer without them gives the one date of all prices. */
 const sharesWhen = (d: AllInvestments) => priceWhen(d.sources.sharesAt ?? d.sources.sharesTo ?? (d.sources.etfsTo === undefined ? d.sources.pricesTo : null));
 const etfsWhen = (d: AllInvestments) => priceWhen(d.sources.etfsTo ?? (d.sources.sharesTo === undefined ? d.sources.pricesTo : null));
-const todayIst = () => new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
+const todayIst = () => dateFormat({ day: "numeric", month: "short", timeZone: "Asia/Kolkata" }).format(new Date());
 const whenWord = (w: PriceWhen) => (w.time ? `at ${w.time}${w.day === todayIst() ? "" : ` on ${w.day}`}` : `close of ${w.day}`);
 
 /** The header's stamp, as the Equity page prints it: "Prices at 10:16 · 26 Nov" inside the session, "Prices at close · 25 Nov" after it. The shares'

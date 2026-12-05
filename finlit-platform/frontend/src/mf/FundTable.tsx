@@ -17,6 +17,7 @@ import { isEtfCategory, ScoreCell } from "./ScoreCell";
 import "../styles/fundRows426.css";   // task #426: the frozen Scheme column (full row height, solid, snaps to column edges while the table slides)
 import "../styles/task488.css";   // task #488: the column names stand out (strongest colour, bold, 13px, on a deeper band)
 import { AumDot } from "./AumWatch";   // task #497: the AUM watch's red dot
+import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 
 const shortAmc = (a: string) => a.replace(/\s*mutual fund\s*$/i, "");
 const MARK = { pass: "✓", fail: "✗", unknown: "–" } as const;
@@ -61,7 +62,7 @@ function cell(c: ColDef, r: FundRow, peers?: Record<string, PeerStats>, scores?:
     case "plan": return r.plan === "Unspecified" ? "—" : r.plan;
     case "option": return r.option || "—";
     case "nav": return r.nav == null ? <span className="mf-na" aria-label="No NAV">—</span> : <span title={navFull(r.nav)}>{navText(r.nav)}</span>;
-    case "navDate": return r.navDate ? dateIN(r.navDate, { day: "numeric", month: "short", year: "2-digit" }) : "—";
+    case "navDate": return r.navDate ? dateIN(r.navDate, { day: "numeric", month: "short", year: "numeric" }) : "—";
     case "change": return <span className="mf-rf"><Fig v={r.change} why={r.active ? "No previous NAV: it is not on file yet." : tipOf("Stopped", why)} /></span>;
     case "r1y": case "r3y": case "r5y": {
       const years = c.id === "r1y" ? 1 : c.id === "r3y" ? 3 : 5;
@@ -213,7 +214,7 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
                 </span>
                 <span className="mf-nm">
                   {/* task #304 (the team, 22 Nov 2026): no score chip beside the name: the Mutual Fund Score column already gives it ("2 times score") */}
-                  <Link to={`/funds/${r.code}`} title={r.name}>{r.name}</Link>
+                  <Link to={`/funds/${r.code}`} title={displayName(r.name)}>{displayName(r.name)}</Link>
                   <small><span className="mf-house">{shortAmc(r.amc)}</span><PlanChip plan={r.plan} option={r.option} category={r.category} />{!r.active && <span className="chip ghost">Stopped publishing</span>}</small>
                   {r.nav != null && <small className="mf-navm">NAV <span className="mono" title={navFull(r.nav)}>{navText(r.nav)}</span></small>}
                 </span>

@@ -46,6 +46,7 @@ from fastapi.responses import RedirectResponse
 from .auth.routes import fail
 from .dhan import DhanClient, DhanError
 from .upstox import UpstoxClient, UpstoxError, UpstoxTokenExpired
+from .report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
 log = logging.getLogger("finlit.etf")
 router = APIRouter(prefix="/api/etf")
@@ -320,15 +321,15 @@ def build_metrics(dates: Sequence[date], closes: Sequence[float], highs: Sequenc
     first_ok = bisect_right(dates, brk) - 1 if brk else 0
     if brk and brk > dates[0]:
         out["break_date"] = brk
-        extra["break_note"] = "Prices before %s are left out of every figure: the source shows a jump there that looks like a split or a bad price." % brk.strftime("%d %b %Y")
+        extra["break_note"] = "Prices before %s are left out of every figure: the source shows a jump there that looks like a split or a bad price." % day_text(brk)
     else:
         first_ok = 0
     last_i, L = n - 1, dates[-1]
     if as_of and (as_of - L).days > 7:
-        reasons["price"] = "Last traded on %s" % L.strftime("%d %b %Y")
+        reasons["price"] = "Last traded on %s" % day_text(L)
 
     def why(label: str, code: str) -> str:
-        return {"break": "Price history has a break on %s (suspected split or bad price), so this is withheld" % (brk.strftime("%d %b %Y") if brk else ""),
+        return {"break": "Price history has a break on %s (suspected split or bad price), so this is withheld" % (day_text(brk) if brk else ""),
                 "sparse": "Too few trades around the start of this period"}.get(code, "Listed less than %s" % label)
 
     base: Dict[str, int] = {}
@@ -366,7 +367,7 @@ def build_metrics(dates: Sequence[date], closes: Sequence[float], highs: Sequenc
     if win_hi:
         out["high52"], out["low52"], out["range_from"] = max(win_hi), min(win_lo), dates[i0]
         if dates[i0] > L - timedelta(days=360):
-            reasons["range"] = "Range since %s: the price history is shorter than 52 weeks" % dates[i0].strftime("%d %b %Y")
+            reasons["range"] = "Range since %s: the price history is shorter than 52 weeks" % day_text(dates[i0])
     return out
 
 
@@ -382,7 +383,7 @@ def premium_of(dates: Sequence[date], closes: Sequence[float], nav: Optional[flo
         return None, None
     i = bisect_right(dates, nav_date) - 1
     if i < 0 or dates[i] != nav_date:
-        return None, "The ETF did not trade on the NAV date (%s)" % nav_date.strftime("%d %b %Y")
+        return None, "The ETF did not trade on the NAV date (%s)" % day_text(nav_date)
     p = (closes[i] / nav - 1) * 100
     if abs(p) > PREMIUM_LIMIT:
         return None, "Price and NAV are more than %d%% apart, so no premium or discount is shown" % PREMIUM_LIMIT
@@ -421,7 +422,7 @@ def series_for(dates: Sequence[date], closes: Sequence[float], rng: str, brk: Op
         if i0 is None:
             lab = {1: "1 month", 6: "6 months", 12: "1 year", 36: "3 years", 60: "5 years"}[months]
             return {"range": rng, "available": False, "grain": "daily", "points": [],
-                    "why": ("Price history has a break on %s (suspected split or bad price)" % brk.strftime("%d %b %Y")) if code == "break" and brk else
+                    "why": ("Price history has a break on %s (suspected split or bad price)" % day_text(brk)) if code == "break" and brk else
                     "Too few trades around the start of this period" if code == "sparse" else "Listed less than " + lab}
     d, c = list(dates[i0:]), list(closes[i0:])
     grain = "daily"
@@ -964,7 +965,7 @@ async def _write_row(conn, sym, ds, cs, vs, m, nav, nav_date, prem, fetched_at: 
     change: Optional[float] = (cs[-1] / prev - 1) * 100         # exactly the last two stored closes
     if m.get("break_date") == ds[-1]:                            # the newest move is itself the suspected split / bad price
         change = None
-        m["reasons"]["change"] = "Price jumped by more than %d%% on %s (suspected split or bad price), so the 1-day change is withheld" % (BREAK_MOVE * 100, ds[-1].strftime("%d %b %Y"))
+        m["reasons"]["change"] = "Price jumped by more than %d%% on %s (suspected split or bad price), so the 1-day change is withheld" % (BREAK_MOVE * 100, day_text(ds[-1]))
     for k in ("ret_1m", "ret_6m", "ret_1y", "ret_3y", "ret_5y", "cagr_3y", "cagr_5y"):   # stored empty, so sorting and filters agree with what the page shows
         if m.get(k) is not None and abs(m[k]) < 0.005:
             m[k], m["reasons"][k] = None, FLAT_WHY
@@ -1497,11 +1498,11 @@ async def compare(request: Request, symbols: str = "", range: str = "1Y"):
         start = max([target] + list(firsts.values()))
         late = [s for s, f in firsts.items() if f == start and start > target + timedelta(days=GAP_DAYS) and start - min(firsts.values()) > timedelta(days=GAP_DAYS)]
         if late:
-            notes.append("The chart starts on %s, the first day all of these ETFs have usable prices (%s has no earlier prices in our data)." % (start.strftime("%d %b %Y"), ", ".join(late)))
+            notes.append("The chart starts on %s, the first day all of these ETFs have usable prices (%s has no earlier prices in our data)." % (day_text(start), ", ".join(late)))
         series = rebase(usable, start)
         for s in syms:
             if s in usable and cache["by"][s].get("break_date"):
-                notes.append("%s: prices before %s are left out because the source shows a jump there that looks like a split or a bad price." % (s, cache["by"][s]["break_date"].strftime("%d %b %Y")))
+                notes.append("%s: prices before %s are left out because the source shows a jump there that looks like a split or a bad price." % (s, day_text(cache["by"][s]["break_date"])))
     return _json({"symbols": syms, "range": rng, "start": start.isoformat() if start else None, "items": items, "series": series, "notes": notes,
                   "asOf": cache["asOf"], "updatedAt": cache["updatedAt"], "source": SOURCE, "disclaimer": DISCLAIMER})
 

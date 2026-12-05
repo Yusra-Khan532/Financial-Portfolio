@@ -6,7 +6,7 @@ import { badgeView, marketCapLine, marketCapText, type Plan, type PrismInput } f
 import { priceBand, useTrading } from "../lib/trading";
 import { Link } from "react-router";
 import { Icon } from "../lib/icons";
-import { MINUS, dateIN, fmtUnit, nf, signed } from "../lib/format";
+import { MINUS, fmtDateTime, fmtUnit, nf, signed } from "../lib/format";
 import { useUI } from "../lib/ui";
 import { ThemeChips } from "./DiscoverThemes";
 import { Spark } from "../charts/Small";
@@ -18,6 +18,8 @@ import { type Ratios, type Summary } from "../lib/api";
 import { metric } from "./derive";
 import { TradingFacts } from "./TradingFacts";
 import { NameDots, PrismLock } from "./HeaderScore";
+import { PrismBadge } from "../components/ScoreBadge";
+import { OwnModelMark } from "../components/OwnModelMark";
 import { PLAN_FOR_WATCHLIST } from "../lib/planGates";
 import { useReportHeader } from "./useReportHeader";
 import { useClassification } from "../lib/taxonomy";
@@ -68,7 +70,8 @@ function PriceBlock({ s }: { s: Summary }) {
   );
 }
 
-const tradingLabel = (asOf: Date | null) => `Trading details · ${asOf && !Number.isNaN(+asOf) ? `NSE · ${dateIN(asOf.toISOString(), { day: "numeric", month: "short" })}, ${asOf.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST` : "NSE"}`;
+// task #542 (copy, item 145): the date and time in the house style, as "Last trade" writes them ("4 Dec, 3:59 pm IST", not "4 Dec, 03:59 pm IST")
+const tradingLabel = (asOf: Date | null) => `Trading details · ${asOf && !Number.isNaN(+asOf) ? `NSE · ${fmtDateTime(asOf, { year: false })}` : "NSE"}`;
 
 /** Task #532 B2: the industry path on one line, "Energy › Oil, Gas & Consumable Fuels › …", each level's name ("Macro sector", "Sector", …) on hover. */
 export function PathLine({ symbol, fallback }: { symbol: string; fallback?: string | null }) {
@@ -141,7 +144,7 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
             {acts}
           </div>
           <div className="hxd-strip">
-            <div className="hx-rate"><span className="hx-k">Fundamental rating</span><RatingCell s={s} effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /><TechRows effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /></div>
+            <div className="hx-rate"><span className="hx-k">FinLit Prism<OwnModelMark /></span><RatingCell s={s} effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /><TechRows effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /></div>
             <div className="hxpeer"><span className="hx-k">Against peers</span><LeadLine symbol={p.symbol} jump={jump} /></div>
             <div className="hx-cap"><span className="hx-k">Market cap</span><b title={marketCapText(p.marketCapCr) ?? undefined}>{p.marketCapCr != null ? marketCapLine(p.marketCapCr)?.replace(/^Market cap /, "") : "Not reported"}</b></div>
             <div className="hx-list"><span className="hx-k">Listed as</span><div className="tags"><span className="tag tk">{p.nse || p.symbol}</span><span className="tag">NSE</span>{p.bse && <span className="tag mono">BSE {p.bse}</span>}</div></div>
@@ -149,7 +152,7 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
           <ClassPath symbol={p.symbol} fallback={p.industry} />
           <ThemeChips symbol={p.symbol} name={p.name} jump={jump} />{/* task #271 (report pack 20 Nov, change 20a): Discover's themes for this company */}
           <TradingFacts s={s} part="warn" />
-          <details className="hxd-more xdd"><summary>Trading details · {asOf && !Number.isNaN(+asOf) ? `NSE · ${dateIN(asOf.toISOString(), { day: "numeric", month: "short" })}, ${asOf.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST` : "NSE"}<DropChev /></summary>
+          <details className="hxd-more xdd"><summary>{tradingLabel(asOf)}<DropChev /></summary>
             <TradingList s={s} /></details>
         </div>
 
@@ -190,19 +193,15 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
   );
 }
 
-/** Row 2's Rating cell: FinLit Prism as "58.5 /100 Average" for a plan with Prism; a locked Prism chip ("FinLit Prism · see plans") for others. */
+/** Row 2's first box, "FinLit Prism" (task #542, items 52, 54, 55): the one score badge with "/100" for a plan with Prism ("58 /100 Average", a whole
+ *  number, as everywhere); for any other plan, and on the open example company whose score the server keeps back, the locked teaser (FinLit Prism · Gold,
+ *  the five rating words, "See what it says"). While the score loads, a short line; never a bare "—". */
 export function RatingCell({ s, effPlan, seesAll, prismIn }: { s: Summary; effPlan: Plan; seesAll: boolean; prismIn: PrismInput }) {
   const v = badgeView(effPlan, seesAll, prismIn);
   if (v.kind === "locked") return <PrismLock />;
-  if (v.kind === "none") return <span className="hx-lock" aria-busy={prismIn.kind === "loading"}>{prismIn.kind === "loading" ? "Reading the rating…" : "—"}</span>;   // while the rating loads, or when the server hides it
+  if (v.kind === "none") return <span className="hx-lock" aria-busy={prismIn.kind === "loading"}>{prismIn.kind === "loading" ? "Reading the score…" : "The score could not be read just now."}</span>;
   if (v.kind === "prism-none") return <span className="hx-lock">FinLit Prism: not rated yet · <Link to={`/prism/${encodeURIComponent(s.profile.symbol)}`}>About Prism</Link></span>;
-  const n = v.score.toFixed(1);
-  return (
-    <span className={"hx-prism band-" + v.band} role="group" aria-label={`FinLit Prism ${n} out of 100: ${v.word}`}>
-      <span className="hpz-n">{n}</span><span className="hpz-of">/100</span>{v.word && <span className="hpz-w">{v.word}{v.provisional ? " · provisional" : ""}</span>}
-      <span className="hpz-m">FinLit Prism</span>
-    </span>
-  );
+  return <PrismBadge score={v.score} label={v.word} provisional={v.provisional} of100 size="lg" />;
 }
 
 /** Task #222 (the owner, 18 Nov: "add both technical score where the prism score is at the top"; 19 Nov pack A): under the FinLit Prism score, a dashed line,

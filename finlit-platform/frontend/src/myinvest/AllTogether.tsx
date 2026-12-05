@@ -5,7 +5,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { HScroll } from "../components/HScroll";
-import { nf } from "../lib/format";
+import { fmtMonth, nf } from "../lib/format";
 import { KIND_LOWER, KIND_MARK, KIND_NAME, KIND_TAB, SCORE_NAME, betaTxt, betaWindowTxt, chg, joinWords, kindsHeld, lower, pctOf, rupees, splitLine, type AllInvestments, type Company, type Kind, type KindMoney, type Tab } from "../lib/myInvest";
 import { MarketFall } from "../portfolio/pack/MarketFall";
 import "../portfolio/pack/market-fall.css";
@@ -332,5 +332,5 @@ function RiskStep({ d }: { d: AllInvestments; money?: MoneyAll }) {
   );
 }
 const lead = (r: AllInvestments["risk"]) => { const p = r.parts.find((x) => x.kind === r.largest); return p && p.riskShare != null ? `${KIND_NAME[p.kind]} carry ${pctOf(p.riskShare, 0)} of the market risk on ${pctOf(p.money, 0)} of the money.` : ""; };
-const dateRange = (a: string, b: string) => `${a.slice(0, 7)} to ${b.slice(0, 7)}`;
+const dateRange = (a: string, b: string) => `${fmtMonth(a.slice(0, 7))} to ${fmtMonth(b.slice(0, 7))}`;   // task #542: "Oct 2025 to Oct 2026", not ISO months
 export { KIND_MARK };

@@ -6,6 +6,7 @@ import { DropTile } from "../../DropTile";
 import { addDays, useQuarterResults, type QResp } from "../../../lib/qresults";
 import { dayShort, longDate, VERDICTS, type VSummary } from "../../../lib/resultsPack";
 import { byDayLine, declaredByWeek, dueDays, lastDayLine, quarterLine, yoursTile, type CalDayOut } from "../../../lib/resultsCalendar";
+import { dateFormat } from "../../../lib/format";
 
 const n0 = (v: number) => v.toLocaleString("en-IN");
 const nameOf = (r: { symbol: string; name: string }) => (/^\d+$/.test(r.symbol) ? r.name : r.symbol);
@@ -21,7 +22,7 @@ export function CalendarTiles(props: CalTileProps) {
   const { kpi } = props;
   if (!kpi?.quarter) return null;
   const t = kpi.totals as VSummary, q = kpi.quarter, locked = !!kpi.locked;
-  const upd = kpi.updatedAt ? new Date(kpi.updatedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }) : null;
+  const upd = kpi.updatedAt ? dateFormat({ timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(kpi.updatedAt)) : null;
   return (
     <section className="rsc-tiles-sec" aria-label="The calendar at a glance">
       <div className="rsc-tiles"><CalendarTileSet {...props} only={ALL_CAL} /></div>
@@ -46,7 +47,7 @@ export function CalendarTileSet({ kpi, ahead, week, lastDay, lastResp, mine, tod
   const { reported, inQuarter } = mine;
   const y = yoursTile(mine.held, mine.followed, reported, inQuarter, mine.dueWeek);
   const lastTotal = lastResp?.total ?? 0, lastSum = lastResp?.summary as VSummary | undefined, ld = lastDayLine(lastSum?.verdicts, lastTotal, lastSum?.withNumbers ?? 0);
-  const qMonth = new Date(q.periodEnd + "T00:00:00Z").toLocaleDateString("en-IN", { month: "long", timeZone: "UTC" });
+  const qMonth = dateFormat({ month: "long", timeZone: "UTC" }).format(new Date(q.periodEnd + "T00:00:00Z"));
   const tiles: Record<CalTileKey, React.ReactNode> = {
     declared: <DropTile key="declared" testId="tile-declared" label="Declared so far" accent="green" tone={share >= 90 ? "good" : "mixed"} value={n0(t.declared)} unit={`of ${n0(t.companies)}`}
           bar={<span className="rsc-bar" aria-hidden="true"><u style={{ width: `${Math.min(100, share)}%` }} /></span>}

@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router";
 import { TOP_BAR, TOP_FOLDED, TOP_MORE, UI_ICON, currentPage, sectionById, topItemHere, type TopItem } from "../../lib/navMenu";
+import { blogLinkShown, useBlogLive } from "../../lib/blogLive";
 import { useMenuIntent } from "./useMenuIntent";
 import { MenuHead, PageRow, SectionIcon, Svg, closeTip, tipOpen, useCloseOnSearch, useNavPosition } from "./parts";
 
@@ -17,6 +18,7 @@ function MegaMenu({ item, anchor, current, counts, onEnter, onLeave, onPick }: {
     setLeft(Math.max(12, Math.min(r.left - 8, innerWidth - w - 12)));   // 8px left of the item, kept 12px inside the window
   }, [anchor, item.id]);
   const one = item.cols.length === 1;
+  const blog = blogLinkShown(useBlogLive());   // task #542 item 4
   return createPortal(
     <div ref={box} className={"nv-mega nv-in" + (one ? " is-one" : "")} data-menu={item.id} role="group" aria-label={item.label} style={left == null ? { visibility: "hidden" } : { left }}
       onPointerEnter={onEnter} onPointerLeave={(e) => { if (e.pointerType === "mouse") onLeave(); }}>
@@ -24,7 +26,7 @@ function MegaMenu({ item, anchor, current, counts, onEnter, onLeave, onPick }: {
         const s = sectionById(id)!, hid = `nv-mega-${item.id}-${id}`;
         return <div className="nv-col" key={id} role="group" aria-labelledby={hid}>
           <MenuHead id={id} title={s.title} small hid={hid} />
-          <div className="nv-rows">{s.pages.map((p) => <PageRow key={p.to} p={p} ctx="top" current={current === p.to} counts={counts} onPick={onPick} />)}</div>
+          <div className="nv-rows">{s.pages.filter(blog).map((p) => <PageRow key={p.to} p={p} ctx="top" current={current === p.to} counts={counts} onPick={onPick} />)}</div>
         </div>;
       })}
     </div>, document.body);

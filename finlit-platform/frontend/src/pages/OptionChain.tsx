@@ -10,7 +10,7 @@ import { DEMO } from "../lib/demo";
 import { Icon } from "../lib/icons";
 import { useUI } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
-import { nf } from "../lib/format";
+import { nf, dateFormat } from "../lib/format";
 import { Gate } from "../components/Gate";
 import {
   BUILDUP, age, around, compact, count, istTime, matchUnderlyings, price, signedNum, strikeText, ticks,
@@ -274,7 +274,7 @@ export function OptionChainPage() {
             <div className="oc-ctl"><label className="oc-lab" htmlFor="oc-e">Expiry</label>
               <select id="oc-e" value={expiry} onChange={(e) => setExpiry(e.target.value)} disabled={!exp.data?.expiries.length}>
                 {!exp.data && <option value="">Loading…</option>}
-                {exp.data?.expiries.map((e) => <option key={e} value={e}>{new Date(e + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" })}</option>)}
+                {exp.data?.expiries.map((e) => <option key={e} value={e}>{dateFormat({ weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date(e + "T00:00:00"))}</option>)}
               </select></div>
             <div className="oc-ctl"><label className="oc-lab" htmlFor="oc-s">Strikes shown</label>
               <select id="oc-s" value={span} onChange={(e) => setSpan(Number(e.target.value))}>
@@ -308,7 +308,7 @@ export function OptionChainPage() {
             <OiChart rows={rows} spot={c.spot} atm={c.atm} unit={unit} lot={lot} />
 
             <section className="card oc-tablecard" aria-labelledby="oc-t-h">
-              <h2 id="oc-t-h">Chain <span className="faint">{c.underlying.key} · {new Date(c.expiry + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span></h2>
+              <h2 id="oc-t-h">Chain <span className="faint">{c.underlying.key} · {dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(c.expiry + "T00:00:00"))}</span></h2>
               <div className="oc-key" aria-label="Key"><span><i className="atmk" />ATM row</span><span><i className="itmk" />In the money</span><span><i className="barc" />Bar = share of the busiest strike</span><span><i className="splitk" />Strike line: puts (right) vs calls (left) share of OI</span>
                 {Object.values(BUILDUP).map((b) => <span key={b.tag}><b>{b.tag}</b> {b.label.toLowerCase()}</span>)}</div>
               <ChainTable rows={rows} unit={unit} lot={lot} sel={sel} onSel={setSel} maxPain={c.summary.maxPain?.strike ?? null} spot={c.spot} />

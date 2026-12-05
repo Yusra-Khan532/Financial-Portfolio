@@ -18,6 +18,7 @@ import type { Moved, TrackedPage, TrackedTab } from "../superinvestors/types";
 import { Cards, LatestMoves, TheyAgree, Tiles } from "../superinvestors/TrackedTab";
 import { InvestorBody } from "../superinvestors/InvestorBody";
 import { FollowButton, FollowingAlerts, YourStocks, useFollows } from "../superinvestors/Follow";
+import { dateFormat, shownSign } from "../lib/format";
 
 export type SiStatus = "new" | "added" | "reduced" | "exited" | "unchanged";
 export type SiHolding = { symbol: string; name: string; industry: string | null; sector: string | null; stakeNow: number | null; stakeYearAgo: number | null; changePts: number | null;
@@ -37,8 +38,8 @@ const ALL_NOTE = "Every name filed with 1% or more in two or more companies. Thi
 
 export const crore = (v: number | null | undefined) => v == null ? "—" : `₹${v >= 100 ? Math.round(v).toLocaleString("en-IN") : v.toLocaleString("en-IN", { maximumFractionDigits: 1 })} cr`;
 export const pct = (v: number | null | undefined, d = 2) => v == null ? "—" : `${v.toFixed(d)}%`;
-export const pts = (v: number | null | undefined) => v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)} pts`;
-const day = (iso: string | null | undefined) => iso ? new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : null;
+export const pts = (v: number | null | undefined) => v == null ? "—" : `${["−", "", "+"][shownSign(v, 2) + 1]}${Math.abs(v).toFixed(2)} pts`;   // task #542: no sign on a shown zero
+const day = (iso: string | null | undefined) => iso ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso)) : null;
 const shortName = (n: string) => n.replace(/\s+(Ltd|Limited)\.?$/i, "");
 
 /** "2 newly named · 1 up · 1 down · 1 no longer named", or "No changes in the year". */

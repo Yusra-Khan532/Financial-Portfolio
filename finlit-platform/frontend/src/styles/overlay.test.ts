@@ -75,7 +75,8 @@ describe("overlay surfaces", () => {
 describe("crisp dialogs", () => {
   it("centred dialogs are never placed with translate(-50%) and never blur their own content", () => {
     expect(overlay).toMatch(/:is\(\.alx-modal, \.modal\)\s*\{[^}]*margin: auto;[^}]*transform: none/);
-    expect(overlay).toMatch(/:is\(\.palette, \.gs, \.plf-note\)\s*\{[^}]*transform: none[^}]*backdrop-filter: none/);
+    expect(overlay).toMatch(/:is\(\.palette, \.gs\)\s*\{[^}]*transform: none[^}]*backdrop-filter: none/);
+    expect(overlay).not.toMatch(/:is\([^)]*\.plf-note[^)]*\)\s*\{[^}]*(margin-inline: auto|z-index: var\(--z-modal\))/);   // task #542: the earnings card hangs from its bar, not centred
     expect(css("plflags.css")).not.toMatch(/\.plf-note\s*\{[^}]*backdrop-filter/);
     expect(css("plflags.css")).not.toMatch(/animation:[^;]*\bboth\b/);
   });

@@ -28,9 +28,10 @@ export function useUniverse(enabled = true) {
   return useQuery({
     queryKey: ["universe"], staleTime: 300_000, retry: 1, enabled,
     queryFn: async () => {
-      const d = await apiGet<{ rows: Row[]; sample?: boolean; as_of?: string | null; prism?: PrismCoverage | null }>("/api/screener/universe");
+      const d = await apiGet<{ rows: Row[]; sample?: boolean; as_of?: string | null; prism?: PrismCoverage | null; listed?: number }>("/api/screener/universe");
       const rows: Row[] = d.rows.map((r) => ({ ...r, name: r.name || r.symbol }));
-      return { rows, sample: !!d.sample || rows.some((r) => r.sample), asOf: d.as_of ?? null, prism: d.prism ?? null };
+      // listed: how many companies, the screener's own count (task #542: Company report said 5,857 rows where the screener said 5,852 companies)
+      return { rows, sample: !!d.sample || rows.some((r) => r.sample), asOf: d.as_of ?? null, prism: d.prism ?? null, listed: d.listed ?? rows.length };
     },
   });
 }

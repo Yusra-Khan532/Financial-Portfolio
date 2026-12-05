@@ -14,6 +14,7 @@ import { Logo } from "../components/search/parts";
 import { InfoTip } from "../stock/PrismCardView";
 import { PlanChip } from "./Bits";
 import "../styles/task473.css";
+import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 
 /** The fund house's logo from the one shared search list (initials in a coloured tile when it has none). */
 export function AmcMark({ amc }: { amc: string }) {
@@ -35,7 +36,7 @@ export function FundCell({ f, category }: { f: SimItem; category: string }) {
     <div className="fsim-fund">
       <AmcMark amc={f.amc} />
       <span className="fsim-nm">
-        <span className="fsim-l1"><Link to={`/funds/${f.code}`}>{f.name}</Link>{f.kind === "self" ? <span className="fsim-rel self">This fund</span> : <RelBadge rel={f.rel} />}</span>
+        <span className="fsim-l1"><Link to={`/funds/${f.code}`}>{displayName(f.name)}</Link>{f.kind === "self" ? <span className="fsim-rel self">This fund</span> : <RelBadge rel={f.rel} />}</span>
         <small><PlanChip plan={f.plan} option={f.option} category={f.category || category} />{!f.active && <span className="chip ghost">Stopped publishing</span>}</small>
       </span>
     </div>
@@ -43,7 +44,7 @@ export function FundCell({ f, category }: { f: SimItem; category: string }) {
 }
 
 export const CompareBtn = ({ d, f }: { d: Pick<FundDetail, "code" | "name">; f: SimItem }) => (
-  <Link className="btn sm fsim-cmp" to={compareUrl([d.code, f.code])} aria-label={`Compare ${d.name} with ${f.name} (${f.plan}, ${f.option})`}><Icon name="compare" />Compare</Link>
+  <Link className="btn sm fsim-cmp" to={compareUrl([d.code, f.code])} aria-label={`Compare ${displayName(d.name)} with ${displayName(f.name)} (${f.plan}, ${f.option})`}><Icon name="compare" />Compare</Link>
 );
 
 export function SimilarFunds({ d }: { d: FundDetail }) {

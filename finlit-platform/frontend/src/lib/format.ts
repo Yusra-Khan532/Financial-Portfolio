@@ -11,22 +11,79 @@ export const nf = (n: number, d = 2) => {
   return f.format(Math.abs(n));
 };
 
-/** An en-IN date formatter for these options, made once and reused (same output as toLocaleDateString with them). */
+/* Dates and times, one house style (task #542, items 13, 58, 68, 69): "5 Dec 2026", "Oct 2026", "3:59 pm IST". Every date or time on the site is
+   written through dateFormat (or the helpers below it), which applies the style whatever the caller asked for:
+   - no leading zero on a day ("4 Dec", not "04 Dec") and none on an hour ("3:59 pm", not "03:59 pm");
+   - a 12-hour clock with am / pm ("3:59 pm", not "15:59"), in India's time zone (a time is written "3:59 pm IST": fmtTime, fmtDateTime);
+   - a full year after a day ("1 Jun 2026", not "1 Jun 26"); a month on its own may keep a short year on a chart axis ("Sep 26");
+   - "Sep", not "Sept" (the en-IN and en-GB locales write September's short name with four letters).
+   The weekday is for day headings only ("Fri, 4 Dec 2026"): ask for it there and nowhere else. */
+const house = (opts: Intl.DateTimeFormatOptions): Intl.DateTimeFormatOptions => {
+  const o: Intl.DateTimeFormatOptions = { ...opts };
+  if (o.day === "2-digit") o.day = "numeric";
+  if (o.day && o.year === "2-digit") o.year = "numeric";
+  if (o.hour) { o.hour = "numeric"; o.hour12 = true; delete o.hourCycle; o.timeZone ??= "Asia/Kolkata"; }   // a time of day is India's time, whatever the browser's clock
+  return o;
+};
+/** The house text of a formatted date: "Sep" for "Sept", "Fri, 4 Dec 2026" (en-IN puts a comma before the year after a weekday), and a plain space before am / pm (some ICU versions put a narrow no-break space there). */
+export const houseDate = (s: string) => s.replace(/\bSept\b/g, "Sep").replace(/\b(\d{1,2} [A-Z][a-z]{2}), (\d{4})\b/g, "$1 $2").replace(/\u202f/g, " ").replace(/\b(am|pm|AM|PM)\b/g, (m) => m.toLowerCase());
+/** An en-IN date formatter for these options in the house style, made once and reused. */
 const DF = new Map<string, Intl.DateTimeFormat>();
-export const dateFormat = (opts: Intl.DateTimeFormatOptions) => {
+export const dateFormat = (opts: Intl.DateTimeFormatOptions): { format: (d: Date | number) => string } => {
   const k = JSON.stringify(opts);
   let f = DF.get(k);
-  if (!f) { f = new Intl.DateTimeFormat("en-IN", opts); DF.set(k, f); }
-  return f;
+  if (!f) { f = new Intl.DateTimeFormat("en-IN", house(opts)); DF.set(k, f); }
+  const ff = f;
+  return { format: (d) => houseDate(ff.format(d)) };
 };
+
+const IST = "Asia/Kolkata";
+const asDate = (v: string | Date | number): Date => (v instanceof Date ? v : typeof v === "number" ? new Date(v) : new Date(/^\d{4}-\d{2}-\d{2}$/.test(v) ? v + "T00:00:00" : v));
+/** "5 Dec 2026" from "2026-12-05", an ISO time or a Date (a day without a time is read as that day, wherever the browser is). The input back when it is not a date. */
+export const fmtDate = (v: string | Date | number | null | undefined, o: { weekday?: boolean; year?: boolean } = {}): string => {
+  if (v == null || v === "") return "";
+  const d = asDate(v);
+  if (Number.isNaN(d.getTime())) return String(v);
+  const ist = typeof v === "string" && v.length > 10 ? { timeZone: IST } : {};
+  return dateFormat({ ...(o.weekday ? { weekday: "short" } : {}), day: "numeric", month: "short", ...(o.year === false ? {} : { year: "numeric" }), ...ist }).format(d);
+};
+/** "Oct 2026" from "2026-10", "2026-10-31" or a Date. */
+export const fmtMonth = (v: string | Date | null | undefined): string => {
+  if (v == null || v === "") return "";
+  const d = typeof v === "string" && /^\d{4}-\d{2}$/.test(v) ? new Date(v + "-01T00:00:00") : asDate(v);
+  return Number.isNaN(d.getTime()) ? String(v) : dateFormat({ month: "short", year: "numeric" }).format(d);
+};
+/** "3:59 pm IST": the time in India, whatever the browser's clock. "" for a missing or broken time. */
+export const fmtTime = (v: string | Date | number | null | undefined): string => {
+  if (v == null || v === "") return "";
+  const d = asDate(v);
+  return Number.isNaN(d.getTime()) ? "" : dateFormat({ hour: "numeric", minute: "2-digit", timeZone: IST }).format(d) + " IST";
+};
+/** "4 Dec 2026, 3:59 pm IST" ({ year: false }: "4 Dec, 3:59 pm IST"). */
+export const fmtDateTime = (v: string | Date | number | null | undefined, o: { year?: boolean } = {}): string => {
+  if (v == null || v === "") return "";
+  const d = asDate(v);
+  if (Number.isNaN(d.getTime())) return "";
+  return dateFormat({ day: "numeric", month: "short", ...(o.year === false ? {} : { year: "numeric" }), timeZone: IST }).format(d) + ", " + fmtTime(d);
+};
+
+/** Item 58: a text from a data source (a company description: "went IPO on 2001-07-23") with each real calendar date written in the house style
+ *  ("23 Jul 2001"). Only a whole YYYY-MM-DD that is a real day changes; numbers, ranges like 2025-26 and codes are left as they are. */
+export const datesInText = (text: string): string => text.replace(/(^|[^\w-])((?:19|20)\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(?![\w-])/g, (m, pre: string, y: string, mo: string, d: string) => {
+  const t = new Date(Date.UTC(+y, +mo - 1, +d));
+  return t.getUTCMonth() === +mo - 1 ? pre + fmtDate(`${y}-${mo}-${d}`) : m;
+});
 
 /** A text cell for a spreadsheet: one that starts like a formula (= + - @) is stored as plain text so Excel never runs it. Real numbers pass through. */
 export const csvText = (s: string) => (/^[=+\-@\t\r]/.test(s) && Number.isNaN(Number(s)) ? "'" + s : s);
 
 export const num = (n: number | null | undefined, d = 2) => (n == null ? "—" : (n < 0 ? MINUS : "") + nf(n, d));
 
+/** Task #542 (line 150): the direction of a value as it will be shown at `d` decimals: 1 up, -1 down, 0 when it rounds to zero, so a change that
+ *  shows as 0.0% carries no sign ("0.0%", never "+0.0%"). */
+export const shownSign = (n: number, d: number): -1 | 0 | 1 => (Number(Math.abs(n).toFixed(d)) === 0 ? 0 : n > 0 ? 1 : -1);
 export const signed = (n: number | null | undefined, d = 2, unit = "%") =>
-  n == null ? "—" : (n > 0 ? "▲ +" : n < 0 ? "▼ " + MINUS : "") + nf(n, d) + unit;
+  n == null ? "—" : ({ 1: "▲ +", [-1]: "▼ " + MINUS, 0: "" } as Record<number, string>)[shownSign(n, d)] + nf(n, d) + unit;
 
 /** Crore amount, switching to lakh crore (L) above ₹1,00,000 Cr. */
 export const cr = (n: number | null | undefined) =>

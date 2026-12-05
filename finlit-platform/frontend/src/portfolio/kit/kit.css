@@ -59,6 +59,10 @@
 .ptk-sub3 small { font-size: var(--fs-13); color: var(--muted); }
 .ptk-cov { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 12px; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: color-mix(in srgb, var(--gold) 8%, var(--s1)); }
 .ptk-cov p { margin: 0; font-size: var(--fs-14); line-height: 1.45; color: var(--text); }
+/* task #542 (item 36): the count line, then the names behind Show names (MF portfolio) */
+.ptk-cvf { min-width: 0; } .ptk-cvn { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.ptk-cov .ptk-cvn p { font-size: var(--fs-13); overflow-wrap: anywhere; } .ptk-cov .ptk-cvn p + p { margin-top: 4px; } .ptk-cvn .ptk-k { display: block; margin-bottom: 2px; }
+.ptk-cov .ptk-cvn .ptk-cvn-why { color: var(--muted); }
 .ptk-cover { height: 6px; border-radius: var(--ui-r-pill); background: var(--ptk-track); overflow: hidden; }
 .ptk-cover i { display: block; height: 100%; background: var(--ptk-up); border-radius: inherit; }
 .ptk-covok { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 12px 0 0; padding: 8px 12px; border-radius: var(--r-ctl); font-size: var(--fs-14); color: var(--text); background: color-mix(in srgb, var(--ptk-up) 12%, var(--s1)); border: 1px solid color-mix(in srgb, var(--ptk-up) 40%, var(--border)); }

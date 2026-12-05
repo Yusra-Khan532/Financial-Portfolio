@@ -14,12 +14,12 @@ const page = readFileSync(join(process.cwd(), "src/pages/QueryBuilder.tsx"), "ut
 afterEach(cleanup);
 beforeEach(() => localStorage.clear());
 
-describe("the guide: What is Query Builder & How to use it?", () => {
+describe("the guide: What Query builder does, and how to use it", () => {
   it("explains what it is, shows the five steps in order and the example, and Try this example hands the example to the page", () => {
     const onTry = vi.fn();
     render(<QbGuide onTry={onTry} />);
-    expect(screen.getByRole("heading", { name: "What is Query Builder & How to use it?" })).toBeTruthy();
-    expect(document.body.textContent).toContain("Query Builder allows you to find stocks by combining multiple financial conditions. Instead of manually checking hundreds of companies, define your requirements and let FinLit identify the matching companies.");
+    expect(screen.getByRole("heading", { name: "What Query builder does, and how to use it" })).toBeTruthy();
+    expect(document.body.textContent).toContain("Query builder allows you to find stocks by combining multiple financial conditions. Instead of manually checking hundreds of companies, define your requirements and let FinLit identify the matching companies.");
     const steps = [...document.querySelectorAll(".qb-steps li")].map((li) => li.querySelector("small")!.textContent);
     expect(steps).toEqual(["Start with an example or type a financial ratio.", "Add conditions such as Market Cap > 500 Cr, P/E < 15 or ROCE > 22%.", "Combine conditions using AND / OR.", "Click Run this query to see matching companies.", "Save your query as a basket to revisit it later."]);
     expect(document.querySelector(".qb-what-x code")!.textContent).toBe("Market cap > 500 Cr AND P/E < 15 AND ROCE > 22%");

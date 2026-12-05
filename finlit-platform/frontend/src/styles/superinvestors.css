@@ -52,7 +52,7 @@
 .si-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .si-t { width: 100%; border-collapse: collapse; font-size: var(--fs-14); }
 .si-t th, .si-t td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; white-space: nowrap; }
-.si-t thead th { font-size: var(--fs-12); font-weight: 600; color: var(--muted); }
+table.si-t thead th { font-size: var(--fs-12); font-weight: 600; color: var(--muted); text-transform: none; letter-spacing: 0; }   /* task #542 (item 122): headings as written, in sentence case ("Tracked investors and their latest move"), not set in capitals */
 .si-t tbody th { font-weight: 600; white-space: normal; min-width: 150px; }
 .si-t tbody th a { color: var(--text); }
 .si-t tbody th small { display: block; font-size: var(--fs-12); font-weight: 400; color: var(--muted); }

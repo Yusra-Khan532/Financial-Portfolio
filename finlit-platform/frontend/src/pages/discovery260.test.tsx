@@ -110,8 +110,8 @@ describe("#260: the page and its addresses", () => {
   it("§3 the views in one tab bar (task #303), each a real path; §14 every page has its own path and Back-able address", async () => {
     await show();
     const ways = [...views().querySelectorAll("a")].map((a) => [a.textContent, a.getAttribute("href")]);
-    expect(ways).toEqual([["Themes4", "/discover"], ["What changed8", "/discover/changes"], ["Sectors3", "/discover/sectors"], ["All companies5", "/discover/companies"],
-      ["Earnings calls8", "/discover/calls"]]);   // founder, 25 Nov 2026: Results filings is gone
+    expect(ways).toEqual([["Themes 4", "/discover"], ["What changed 8", "/discover/changes"], ["Sectors 3", "/discover/sectors"], ["All companies 5", "/discover/companies"],
+      ["Earnings calls 8", "/discover/calls"]]);   // task #542 item 31: a space before the count; founder, 25 Nov 2026: Results filings is gone
     fireEvent.click(within(views()).getByRole("link", { name: /Sectors/ }));
     expect(loc).toBe("/discover/sectors");
     cleanup(); await show("/discover/themes/defence-and-aerospace");
@@ -349,8 +349,8 @@ describe("#260: the rev 4 filter box, the columns and the company panel", () => 
     expect(px.querySelector(".dsc-pmore li em")!.textContent).toBe("Does not name the theme · page 9");
     expect([...px.querySelectorAll(".dsc-words .dsc-chip")].map((x) => x.textContent)).toEqual(["Defence orders", "Radar"]);
     expect(px.textContent).toMatch(/Tone of the presentation.*Positive\+0\.40 on −1 to \+1/);
-    expect(within(px as HTMLElement).getByRole("link", { name: "Read the presentation ↗" }).getAttribute("href")).toBe("https://nsearchives.nseindia.com/x.pdf");
-    expect(within(px as HTMLElement).getByRole("link", { name: "Open the filing ↗" }).getAttribute("href")).toBe("https://nsearchives.nseindia.com/o.pdf");
+    expect(within(px as HTMLElement).getByRole("link", { name: "Read the presentation" }).getAttribute("href")).toBe("https://nsearchives.nseindia.com/x.pdf");
+    expect(within(px as HTMLElement).getByRole("link", { name: "Open the filing" }).getAttribute("href")).toBe("https://nsearchives.nseindia.com/o.pdf");
     expect([...px.querySelectorAll(".dsc-read .dsc-dt > span")].map((x) => x.textContent!.replace(/i$/, "").trim())).toEqual(["FinLit Prism", "Against peers", "Short term", "Long term", "P/E", "ROCE", "1 month", "1 year"]);
     expect(px.textContent).toMatch(/Prices and scores of the 19 Nov 2026 close/);
     expect(px.textContent).toMatch(/2 order wins/);                                         // filings in words

@@ -12,7 +12,7 @@ vi.mock("../lib/planGate", async (orig) => ({ ...(await orig<typeof import("../l
 import { LockTier } from "./Gate";
 import { PageHeader } from "./PageHeader";
 import { FaqPlan } from "./PageFaqs";
-import { FindStocksTabs } from "./screener/FindStocksTabs";
+import { ScreenerHead } from "./screener/ScreenerHead";
 import { AllToolsPage } from "../pages/AllTools";
 
 afterEach(cleanup);
@@ -26,7 +26,7 @@ describe("task #542 item 16: plan tags only where something is locked", () => {
     expect(ph.textContent).toBe("Gold"); expect(ph.querySelector("svg")).toBeTruthy(); cleanup();
     expect(at(<FaqPlan plan="Gold" />).querySelector(".pfq-plan")!.textContent).toBe("Plan: Gold"); cleanup();
     expect(at(<FaqPlan plan="Free, no sign-in" />).querySelector(".pfq-plan")).toBeNull(); cleanup();   // a Free page is open to every reader
-    expect(at(<FindStocksTabs />).querySelector(".fst-p")!.textContent).toBe("GOLD"); cleanup();
+    expect(at(<ScreenerHead title="T" tier="gold" desc="d" />).querySelector(".xsh-h1 .tier.gold svg")).toBeTruthy(); cleanup();   // the screener page tag
     expect(at(<AllToolsPage />).querySelectorAll(".atl-tag.gold svg").length).toBeGreaterThan(0);
   });
   it("a Gold member sees none of them", () => {
@@ -34,7 +34,7 @@ describe("task #542 item 16: plan tags only where something is locked", () => {
     expect(at(<LockTier tier="gold" />).querySelector(".tier")).toBeNull(); cleanup();
     expect(at(<PageHeader plan="gold" title="T" />).querySelector(".ph-plan")).toBeNull(); cleanup();
     expect(at(<FaqPlan plan="Gold" />).querySelector(".pfq-plan")).toBeNull(); cleanup();
-    expect(at(<FindStocksTabs />).querySelector(".fst-p")).toBeNull(); cleanup();
+    expect(at(<ScreenerHead title="T" tier="gold" desc="d" />).querySelector(".xsh-h1 .tier")).toBeNull(); cleanup();
     expect(at(<AllToolsPage />).querySelector(".atl-tag.gold")).toBeNull();
   });
   it("a Silver (paid) member sees Gold's tags but not a paid page's", () => {

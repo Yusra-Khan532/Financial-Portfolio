@@ -71,6 +71,9 @@ type Props = {
   lots?: LotsProps;
   /** Task #274 (pack change 3): Edit | Sell under each share open their windows; the buy rows inside the table and the × at the end of the row go. */
   editSell?: { onEdit: (symbol: string) => void; onSell: (symbol: string) => void };
+  /** Task #542 (item 30): the portfolio switcher and views, drawn at the start of the stuck row. With it, the stuck row is the page's one sticky bar: the
+   *  section bar steps up out of the way (html.eq-rowup) while the row is stuck, instead of the two bars stacking. */
+  stuckLead?: ReactNode;
   /** task #274 (change 19): a chip beside Edit | Sell for a filing since the last visit ("● Fund raising ↗"), from Discover */
   chip?: (symbol: string) => ReactNode;
   /** task #274 (change 20): the share's main Discover theme as a pill beside its size, opening the theme with the company found */
@@ -79,6 +82,9 @@ type Props = {
   theme?: { label: string; has: (symbol: string) => boolean; onClear: () => void } | null;
 };
 const SIZE_ORDER: Record<string, number> = { Large: 0, Mid: 1, Small: 2, Micro: 3 };
+
+/** Task #542 (item 30): how to read the parts, in the FinLit Prism heading's i (it was a line under the Val. and Risk headings: "Strong = cheaper", "Strong = safer"). */
+const PRISM_READ = "Higher is better on the score and all four parts: a strong Valuation part means the share is cheaper against similar companies; a strong Risk part means it is safer.";
 
 export function SharesTable(p: Props) {
   const { lines, meta, page, colors, model, tab, period } = p;
@@ -101,6 +107,12 @@ export function SharesTable(p: Props) {
   const [q, setQ] = useState(""), [band, setBand] = useState<string | null>(null), [level, setLevel] = useState<Level>("sector");
   // task #274 (change 11): once the filter row reaches the view bar, the bar slides up under the site header and this row takes its place; it comes back after the table
   const toolsRef = useRef<HTMLDivElement>(null), findRef = useRef<HTMLInputElement>(null), [stuck, setStuck] = useState(false), [findOpen, setFindOpen] = useState(false);
+  const one = useRef(false);
+  useEffect(() => { one.current = !!p.stuckLead && !full; });
+  useEffect(() => {   // task #542 (item 30): while the row is stuck it is the one bar; the section bar steps up (add-shares.css, html.eq-rowup)
+    const up = stuck && !!p.stuckLead && !full; document.documentElement.classList.toggle("eq-rowup", up);
+    return () => document.documentElement.classList.remove("eq-rowup");
+  }, [stuck, p.stuckLead, full]);
   useEffect(() => {
     if (!p.editSell) return;
     const on = () => { const el = toolsRef.current, sec = el?.closest("section"); if (!el || !sec) return;
@@ -109,7 +121,13 @@ export function SharesTable(p: Props) {
       const cs = getComputedStyle(el), num = (n: string) => parseFloat(cs.getPropertyValue(n));
       const top = (cs.position === "sticky" ? parseFloat(cs.top) : num("--eq-bar-b") || num("--top-h") || 63) || 0, r = el.getBoundingClientRect(), b = sec.getBoundingClientRect().bottom;
       if (!el.classList.contains("stuck")) natural.current = el.offsetHeight + (parseFloat(cs.marginTop) || 0);
-      // task #388 (file 36, F1): the row now sticks under the section bar (round388.css), so the bar stays where it is (no "eq-rowup")
+      if (one.current) {
+        // task #542 (item 30): one sticky bar. The row sticks once its own place (just under the part above it, whether or not it is stuck) reaches the
+        // section bar's line; the bar then steps up (eq-rowup) and the row takes the top. One line for both ways, so it never flickers.
+        const line = num("--eq-bar-b") || num("--top-h") || 63, at = (el.previousElementSibling?.getBoundingClientRect().bottom ?? r.top) + 10;
+        setStuck(at <= line + 1 && b > line + r.height + 120 && scrollY > 0); return;
+      }
+      // task #388 (file 36, F1): the row sticks under the section bar (round388.css), so the bar stays where it is (no "eq-rowup")
       const now = r.top <= top + 1 && b > top + r.height + 120 && scrollY > 0; setStuck(now); };
     on(); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
     return () => { removeEventListener("scroll", on); removeEventListener("resize", on); };
@@ -170,10 +188,10 @@ export function SharesTable(p: Props) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lines, q, band, picks, sortId, dir, model, meta, cols, p.lots, p.theme, p.peerOf]);
 
-  const head = (c: { id: string; label: string; hint?: string; sortable?: boolean; num?: boolean; cls?: string; sub?: string; extra?: ReactNode }) => (
+  const head = (c: { id: string; label: string; hint?: string; sortable?: boolean; num?: boolean; cls?: string; extra?: ReactNode }) => (
     <th key={c.id} scope="col" className={[c.num ? "r" : "", c.cls ?? ""].join(" ").trim() || undefined} aria-sort={sortId === c.id ? (dir === 1 ? "ascending" : "descending") : "none"} title={c.hint}>
       {c.sortable === false ? c.label : <button type="button" className="pfx-sort" onClick={() => clickSort(c.id)}>{twoLines(c.label)}<i aria-hidden="true">{sortId === c.id ? (dir === 1 ? "▲" : "▼") : ""}</i></button>}
-      {c.extra}{c.sub && <small className="eqs-hsub">{c.sub}</small>}
+      {c.extra}
     </th>);
 
   const firstPart = cols.find((c) => c.id.startsWith("p_") || c.id.startsWith("f_"))?.id, firstTech = cols.find((c) => c.id.startsWith("t_") || c.id === "f_technical")?.id;
@@ -259,7 +277,7 @@ export function SharesTable(p: Props) {
   const nParts = cols.filter((c) => c.id.startsWith("p_") || (c.id.startsWith("f_") && c.id !== "f_technical")).length, nTech = cols.filter((c) => c.id.startsWith("t_") || c.id === "f_technical").length;
   const band1 = ov && (<tr className="eq-band" aria-hidden="true">{p.lots ? <><th colSpan={2} /><GroupBand /></> : <th colSpan={lead + cols.filter((c) => c.id === "price" || c.id === "change").length} />}
     {/* task #388 (developer file 38, T4/F4): the Prism group heading carries the same 3px line as its columns (eq-divp), so the line no longer breaks */}
-    {model === "prism" && <><th colSpan={1 + nParts} scope="colgroup" className={"c cg-s eq-gpr" + (p.editSell ? " eq-divp" : "")}>FinLit Prism · fundamental score<Info about="FinLit Prism" text="FinLit Prism is the fundamental score, 0 to 100, from four parts read from the company's own figures: G&P (growth and profitability), valuation, quality and risk. The trends are not part of it." /></th>
+    {model === "prism" && <><th colSpan={1 + nParts} scope="colgroup" className={"c cg-s eq-gpr" + (p.editSell ? " eq-divp" : "")}>FinLit Prism · fundamental score<Info about="FinLit Prism" text="FinLit Prism is the fundamental score, 0 to 100, from four parts read from the company's own figures: G&P (growth and profitability), valuation, quality and risk. The trends are not part of it." how={PRISM_READ} /></th>
       <th colSpan={nTech} scope="colgroup" className="eq-div2 cg-s eq-gtv">Technical view<Info about="Technical view" text={`FinLit Prism's technical view, kept out of the score: the short-term trend (the last few weeks) and the long-term trend (months), each from −100 to +100 with its word, as on the company report. ${bandLegend()} What the two make together is in the Short- and long-term trend section.`} /></th></>}
     <th colSpan={(p.peerOf ? 1 : 0) + 2} className="eq-div2 cg-s">Against peers</th></tr>);
   const th = (<tr>{head({ id: "share", label: "Share", cls: "fp-l" })}
@@ -267,8 +285,7 @@ export function SharesTable(p: Props) {
     {ov && !p.lots && head({ id: "qty", label: "Qty", num: true })}
     {ov && p.lots && <HoldingHeads sortHead={(id, label, cls) => head({ id, label, num: true, cls })} today="Today" />}
     {ov && !p.lots && head({ id: "value", label: "Value", num: true })}
-    {cols.map((c) => head({ id: c.id, cls: ((ov && c.id.startsWith("t_") ? "c " : "") + groupCls(c.id)).trim(), label: ov && (c.id.startsWith("p_") || c.id.startsWith("f_")) ? (model === "finlit" ? c.label : parts.find((d) => d.id === c.id.slice(2))?.short ?? c.label) : c.id === "score" ? "Prism" : c.id === "t_shortTerm" ? "Short term" : c.id === "t_longTerm" ? "Long term" : c.id === "change" ? "Today" : c.label.replace(/ \(.*\)$/, ""), hint: c.hint ? `${c.label}. ${c.hint}` : c.label, num: c.num && !c.id.startsWith("t_"),
-        sub: c.id === "p_valuation" ? "Strong = cheaper" : c.id === "p_risk" ? "Strong = safer" : undefined }))}
+    {cols.map((c) => head({ id: c.id, cls: ((ov && c.id.startsWith("t_") ? "c " : "") + groupCls(c.id)).trim(), label: ov && (c.id.startsWith("p_") || c.id.startsWith("f_")) ? (model === "finlit" ? c.label : parts.find((d) => d.id === c.id.slice(2))?.short ?? c.label) : c.id === "score" ? "Prism" : c.id === "t_shortTerm" ? "Short term" : c.id === "t_longTerm" ? "Long term" : c.id === "change" ? "Today" : c.label.replace(/ \(.*\)$/, ""), hint: c.hint ? `${c.label}. ${c.hint}` : c.label, num: c.num && !c.id.startsWith("t_") }))}
     {ov && p.peerOf && head({ id: "peer", label: "Vs its peers", cls: "eq-div2", extra: <Info about="Vs its peers" text="The share price over the last 12 months against similar companies and the sector index, with its place among them." how="Leader: among the strongest and ahead of the index. In line: in between. Laggard: among the weakest and behind it. It describes the past, not the future." /> })}
     {ov && head({ id: "rest", label: "Moves with rest", hint: "A share's average correlation with the other shares in the list", num: true, extra: <Info about="Moves with rest" text={`The share's average correlation with the other shares in the list, from ${togetherWindow(page?.weeks)} (the same figure as Each share against the rest in Diversification): near 0 it goes its own way, near 1 it moves with them. The word beside it reads the figure: below 0.2 barely, 0.2 to 0.4 loosely, 0.4 to 0.6 partly, 0.6 and up closely.`} /> })}{!p.editSell && <th scope="col"><span className="sr-only">Actions</span></th>}</tr>);
   const sizeCards = tab === "size" && (<div className="eq-sizecards">{SIZE_SHORTS.map((k) => { const ms = lines.filter((l) => sizeOf(l.symbol) === k), a = mean(ms.map((l) => scoreOf(l.ov, model).value)); return (
@@ -284,7 +301,8 @@ export function SharesTable(p: Props) {
       {p.cards}
       {sizeCards}
       <div ref={toolsRef} className={"pfx-tools" + (p.editSell ? " pfh" + (stuck ? " stuck sw-host x-sw-on" : "") : "")}>
-        {/* task #388 (F1): the section bar above holds the account switcher and the views, so the stuck row no longer repeats them (stuckLead) */}
+        {/* task #542 (item 30): one sticky bar. While this row is stuck the section bar steps up, and the row starts with the portfolio switcher and views */}
+        {p.editSell && stuck && !full && p.stuckLead}
         {p.editSell && stuck && <label className="pfh-tab"><span className="sr-only">Table</span><select value={tab} onChange={(e) => p.onTab(e.target.value as Tab)}>{TABS.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label>}
         {p.editSell && stuck && !q && !findOpen ? <button type="button" className="pfh-mag" aria-label="Find a share in your list" onClick={() => { setFindOpen(true); setTimeout(() => findRef.current?.focus(), 0); }}><Icon name="search" /></button>
         : p.editSell ? <label className="pfh-find"><Icon name="search" />

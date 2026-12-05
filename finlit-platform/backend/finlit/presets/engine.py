@@ -253,7 +253,7 @@ def prism_rules(fr: Frame, pf: Dict[str, Any]) -> List[Rule]:
         out.append(Rule("Rated by Prism", [fr.has_prism(i) for i in range(n)]))
     if pf.get("status"):
         want = pf["status"]
-        out.append(Rule(f"Prism rating status is {want.title()}", [fr.pz[i].get("prism_status") == want and fr.pz[i].get("prism_final") is not None for i in range(n)]))
+        out.append(Rule(f"Prism score status is {want.title()}", [fr.pz[i].get("prism_status") == want and fr.pz[i].get("prism_final") is not None for i in range(n)]))
     if pf.get("cap"):
         from ..sizes import RANGE
         out.append(Rule(f"{pf['cap']} cap (market value {RANGE[pf['cap']]})", [fr.t.cap[i] == pf["cap"] for i in range(n)]))   # task #262: the ₹ rule, not ranks
@@ -363,7 +363,7 @@ def rank_order_note(preset: Preset) -> Optional[str]:
     """What a list is ordered by, in plain words (no model detail): the Highest-rated lists by the Prism rating. A screen ordered by something
     else says nothing here (its own notes and columns carry it)."""
     if preset.id.startswith("highest-rated-"):
-        return "Ordered by the FinLit Prism rating."
+        return "Ordered by the Prism score."
     return None
 
 

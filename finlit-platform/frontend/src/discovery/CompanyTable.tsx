@@ -25,6 +25,7 @@ import { PulseChip, RankLine, RotChip, Stale } from "./Views";
 import { EVENTS, LENSES, SIZES, STAGE_CLASS, codeOf, crore, filterRows, fmtDate, industryPath, isUp, macroPath, pct,
   sectorPath, short, sortRows, themePath, tone, toneWord, type DRow, type TState } from "./model";
 import type { CompanySize } from "../lib/companySize";
+import { ExtMark } from "../lib/icons";
 
 const EVL: Record<string, [string, string]> = { order: ["order", "orders"], capacity: ["capacity", "capacity"], partnership: ["partnership", "partnerships"], mna: ["M&A", "M&A"],
   fundraise: ["fund raise", "fund raises"], rating: ["rating", "ratings"], management: ["management", "management"], legal: ["legal", "legal"] };
@@ -57,7 +58,7 @@ export function Prism({ r, locked }: { r: Pick<DRow, "pr" | "pl">; locked?: bool
 }
 /** A reading this plan does not include: a small "Gold" tag, never "Not rated" (SPEC §11). */
 export function Locked() {
-  return <Link to="/pricing" className="dsc-lock" title="FinLit Prism and the technical views are part of Gold">Gold</Link>;
+  return <Link to="/plans" className="dsc-lock" title="FinLit Prism and the technical views are part of Gold">Gold</Link>;
 }
 
 /** Developer file 53 (founder, 27 Nov 2026, 7:36 pm: "in the tables on the Discover page we need proper segregation/separation"): the twelve columns ran
@@ -292,7 +293,7 @@ function Tile({ l, v, sub, cls }: { l: ReactNode; v: ReactNode; sub?: ReactNode;
   return <div className="dsc-dt"><span>{l}</span><b className={cls}>{v}</b>{sub ? <small>{sub}</small> : null}</div>;
 }
 function LockTile({ l }: { l: ReactNode }) {
-  return <div className="dsc-dt dsc-lk"><span>{l}</span><b><LockIcon />Part of Gold</b><small><Link to="/pricing">See plans →</Link></small></div>;
+  return <div className="dsc-dt dsc-lk"><span>{l}</span><b><LockIcon />Part of Gold</b><small><Link to="/plans">See plans →</Link></small></div>;
 }
 const trCls = (v: string | null) => (!v ? "" : /up/i.test(v) && !/down/i.test(v) ? "up" : /down/i.test(v) ? "down" : "");
 
@@ -337,7 +338,7 @@ function Panel({ r }: { r: DRow }) {
           {r.sec.length ? ` · also mentions ${r.sec.map((t) => c.d.board?.themes.find((x) => x.name === t)?.label ?? t).join(", ")}` : ""}
           {/* task #260 (live check): a passage without a page says why, never a silent blank */}
           {doc && !doc.pagesKept && ps.length ? " · Page numbers show once FinLit reads this presentation again and keeps its pages." : ""}</p>
-          {doc?.link ? <a className="dsc-btn sm" href={doc.link} target="_blank" rel="noopener noreferrer">Read the presentation ↗</a> : null}</div>
+          {doc?.link ? <a className="dsc-btn sm" href={doc.link} target="_blank" rel="noopener noreferrer">Read the presentation<ExtMark /></a> : null}</div>
       </section>
       <section className="dsc-bx dsc-read"><h4>FinLit’s reading</h4>
         <div className="dsc-tiles">
@@ -371,7 +372,7 @@ function Panel({ r }: { r: DRow }) {
           <p className="dsc-p0"><Evs r={r} max={8} words none="No order, capacity, deal, fund-raise, rating, management or legal filing." /></p>
           <p className="dsc-src">{r.fc} {r.fc === 1 ? "filing" : "filings"} in all.</p></div>
           {lf ? <div className="dsc-lf"><span className="dsc-wl">Latest filing</span><b>{lf.t}</b><span className="dsc-src">{fmtDate(lf.d)} · {lf.el}</span>
-            {lf.l ? <a className="dsc-btn sm" href={lf.l} target="_blank" rel="noopener noreferrer">Open the filing ↗</a> : null}</div> : null}</div>
+            {lf.l ? <a className="dsc-btn sm" href={lf.l} target="_blank" rel="noopener noreferrer">Open the filing<ExtMark /></a> : null}</div> : null}</div>
       </section>
       {b && <section className="dsc-bx dsc-brief"><h4>From the company brief <I k="brief" /></h4>
         <div className="dsc-brg"><ul>{(b.key_figures ?? []).slice(0, 6).map((f, i) => { const cite = f.cites[0], d = cite ? b.docs[cite.doc] : undefined, u = citeUrl(d, cite?.page);

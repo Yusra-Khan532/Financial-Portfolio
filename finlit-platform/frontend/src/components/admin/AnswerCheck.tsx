@@ -9,6 +9,7 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../../lib/api";
 import { useUI } from "../../lib/ui";
+import { dateFormat } from "../../lib/format";
 
 export type Engine = "claude" | "openai";
 export type QSet = "fixed" | "bank";
@@ -26,7 +27,7 @@ export type Breakdown = { overall: Summ; byBucket: Record<string, Summ>; byInten
 type One = { run: CheckRun; answers: CheckAnswer[]; breakdown?: Breakdown };
 
 const num = (v: number | string | null | undefined) => (v == null ? null : Number(v));
-const when = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const when = (iso: string) => dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
 const msg = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.body.status || "Failed" : "Could not reach the server.");
 const STYLE = { v1: "Today's answers (v1)", v2: "New answer shape (v2)" } as const;
 const ENGINE = { claude: "Claude", openai: "ChatGPT" } as const;

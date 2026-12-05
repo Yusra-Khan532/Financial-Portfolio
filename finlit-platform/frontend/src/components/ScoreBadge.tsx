@@ -1,0 +1,70 @@
+// Task #542 (dev pack 5.4.2, item 54): ONE badge for FinLit's two own scores, wherever a score is shown with its word. Before, FinLit Prism showed in eight
+// forms ("58 Average", "Prism rating Strong", "WEAK 46.2", "57.9 /100 Average", "AVERAGE", "Prism Average 58", "58/100 AVERAGE", "59 · Average") and the
+// Mutual Fund Score in three ("Strong 72", "74 Healthy", "Average · 60"). Now every place reads the same: the number first, as a whole number, then the
+// rating word in sentence case, coloured by its band; "/100" only where there is room (`of100`). The bands and colours are the existing ones, never new:
+// FinLit Prism by its word (lib/scoreBands prismWordBand, task #502 D2), the Mutual Fund Score by lib/mfScore bandOf. Describes, never advises.
+import type { ReactNode } from "react";
+import { prismBandWord, prismWordBand, type ScoreBand } from "../lib/scoreBands";
+import { bandOf } from "../lib/mfScore";
+import "../styles/scorebadge.css";
+
+export type BadgeSize = "sm" | "md" | "lg";
+export type BadgeParts = { n: number; word: string | null; band: ScoreBand };
+
+/** The model's word in sentence case ("WEAK" → "Weak", "NOT RATED" → "Not rated"); null for no word. */
+export const sentenceWord = (w: string | null | undefined): string | null => {
+  const t = (w ?? "").trim().replace(/_/g, " ");
+  return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : null;
+};
+
+/** The whole number a score shows: rounded, but never across the edge of its own word (79.6 Healthy reads 79, not "80 Healthy" beside Strong's 80). */
+export function wholeScore(v: number, word: string | null, wordOf: (n: number) => string | null): number {
+  const r = Math.round(v);
+  return word && wordOf(r) !== word && wordOf(Math.floor(v)) === word ? Math.floor(v) : r;
+}
+
+/** FinLit Prism's number, word and band from a stored score and (when there is one) the model's own label. */
+export function prismBadgeParts(score: number, label?: string | null): BadgeParts {
+  const word = prismBandWord(score, label);
+  return { n: wholeScore(score, word, (x) => prismBandWord(x)), word, band: prismWordBand(score, label) };
+}
+/** The Mutual Fund Score's words: the model's own edges (mfscore.engine.LABELS), as lib/mfScore SCORE_BANDS lists them. */
+const MF_EDGES: [number, string][] = [[80, "Strong"], [65, "Healthy"], [50, "Average"], [35, "Weak"], [0, "Poor"]];
+const mfWord = (v: number) => (MF_EDGES.find(([e]) => v >= e) ?? MF_EDGES[MF_EDGES.length - 1])[1];
+/** The Mutual Fund Score's number, word (the stored label first) and band (lib/mfScore bandOf, the fund pages' colour rule). */
+export function fundBadgeParts(score: number, label?: string | null): BadgeParts {
+  const word = sentenceWord(label) ?? mfWord(Math.round(score * 10) / 10);
+  return { n: wholeScore(score, word, mfWord), word, band: bandOf(score) };
+}
+
+type Common = {
+  /** the stored score, 0 to 100 */ score: number;
+  /** the model's own word, when stored ("STRONG", "Healthy"); otherwise worked out from the score */ label?: string | null;
+  /** "/100" after the number: only where there is room (headers, cards), never in a table cell */ of100?: boolean;
+  /** "provisional" after the word, small */ provisional?: boolean;
+  size?: BadgeSize; className?: string;
+  /** what comes after the word inside the badge (rare: an icon) */ after?: ReactNode;
+};
+
+/** `title`: the hover text; by default the badge's own words. null leaves it out, for a badge inside a cell whose own hover text says more (the
+ *  Mutual Fund Screener's score cell names an IDCW row's Growth option there): a title on the badge would hide the cell's on the number. */
+function Badge({ model, parts, of100, provisional, size = "md", className, after, title }: Omit<Common, "score" | "label"> & { model: string; parts: BadgeParts; title?: string | null }) {
+  const text = `${model} ${parts.n} out of 100${parts.word ? `: ${parts.word}` : ""}${provisional ? ", provisional" : ""}`;
+  return (
+    <span className={"sbx sbx-" + size + (className ? " " + className : "")} data-band={parts.band} role="img" aria-label={text} title={title === null ? undefined : title ?? text}>
+      <b className="sbx-n">{parts.n}</b>{of100 && <small className="sbx-of">/100</small>}
+      {parts.word && <span className="sbx-w">{parts.word}</span>}
+      {provisional && <small className="sbx-st">provisional</small>}{after}
+    </span>
+  );
+}
+
+/** FinLit Prism's score badge: "58 Average", "81 Strong", "57 /100 Average" with room. */
+export function PrismBadge({ score, label, title, ...rest }: Common & { title?: string | null }) {
+  return <Badge model="FinLit Prism" parts={prismBadgeParts(score, label)} title={title} {...rest} />;
+}
+
+/** The Mutual Fund Score's badge: "72 Strong", "60 Average". */
+export function FundScoreBadge({ score, label, title, ...rest }: Common & { title?: string | null }) {
+  return <Badge model="Mutual Fund Score" parts={fundBadgeParts(score, label)} title={title} {...rest} />;
+}

@@ -6,7 +6,7 @@ import { useReportBasis, useReportPeriod } from "../lib/reportView";
 import { Icon } from "../lib/icons";
 import { MiniBars, type BarSeries } from "../charts/MiniBars";
 import { Plain } from "../components/Plain";
-import { MINUS, cr, nf, num } from "../lib/format";
+import { MINUS, cr, nf, num, dateFormat } from "../lib/format";
 import { useSection, type Events, type Financials, type Ratios, type Table } from "../lib/api";
 import { useBasis, type Basis } from "../lib/basis";
 import { SectionHead, yearGaps } from "./Sections";
@@ -68,7 +68,7 @@ export function QuarterSection({ f }: { f?: Financials }) {
   const n = q.periods.length, last = n - 1, yoy = n >= 5 ? n - 5 : -1;
   const rev = row(q, "revenue"), op = row(q, "operating_profit"), np = row(q, "net_profit"), ep = row(q, "eps");
   const opm = ratio(op, rev), npm = ratio(np, rev);
-  const end = q.periodEnds?.[last] ? new Date(q.periodEnds[last]).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : q.periods[last];
+  const end = q.periodEnds?.[last] ? dateFormat({ day: "numeric", month: "long", year: "numeric" }).format(new Date(q.periodEnds[last])) : q.periods[last];
   const tiles = [
     { k: "Revenue", v: rev, fmt: (x: number) => (x < 0 ? MINUS : "") + "₹" + cr(Math.abs(x)) + " Cr", bar: crf, ic: "rupee", c: ONE },
     { k: "Operating profit", v: op, fmt: (x: number) => (x < 0 ? MINUS : "") + "₹" + cr(Math.abs(x)) + " Cr", bar: crf, ic: "growth", c: ONE, sub: opm[last] != null ? `${nf(opm[last] as number, 1)}% margin` : "" },

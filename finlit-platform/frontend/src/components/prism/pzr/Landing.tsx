@@ -11,11 +11,12 @@ import { quoteMap } from "../../../lib/globalSearch";
 import { Logo } from "../../search/parts";
 import { indexFacets, sectorAt } from "../../../lib/searchFilters";
 import {
-  PRISM_NAME, PRISM_NOTE, cleanSymbol, howPrismWorks, labelTone, partInfo, partsOf, pctWhole, readPrismRecent, score1, statementWord, useStoredSummary,
+  PRISM_NAME, cleanSymbol, howPrismWorks, labelTone, partInfo, partsOf, pctWhole, readPrismRecent, score1, statementWord, useStoredSummary,
   type Statement,
 } from "../../../lib/prism";
 import { partVar } from "../../../lib/prismReport";
 import { coTitle, subLine, titleOf } from "../../../lib/companyLabel";
+import { dateFormat } from "../../../lib/format";
 
 /** The prism mark: white light entering a glass prism and leaving as four bands, one per part. */
 /** True on a phone-width window (560px or less), following resizes; false where the browser cannot tell. Task #293. */
@@ -98,7 +99,7 @@ function RecentCard({ symbol }: { symbol: string }) {
         <span className="pzr-rc-n">{rated ? score1(d.final) : "—"}</span>
         <span className="pzr-rc-l"><i aria-hidden="true" />{rated ? tone!.word : "Not rated"}{d.status === "PROVISIONAL" ? " · provisional" : ""}</span>
         {parts.length > 0 && <span className="pzr-rc-b" aria-hidden="true">{parts.map((k, i) => <i key={k} style={{ "--c": partVar(k, i), flex: 1 } as React.CSSProperties} title={partInfo(k).name}><b style={{ height: `${Math.max(4, d.parts![k] ?? 0)}%` }} /></i>)}</span>}
-        <small>{d.confidence != null ? `${pctWhole(d.confidence)} of inputs · ` : ""}{new Date(d.generatedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</small>
+        <small>{d.confidence != null ? `${pctWhole(d.confidence)} of inputs · ` : ""}{dateFormat({ day: "numeric", month: "short" }).format(new Date(d.generatedAt))}</small>
       </> : <span className="pzr-rc-l none">No stored rating yet</span>}
     </Link></li>
   );
@@ -192,7 +193,7 @@ export function LandingBody({ statement, setStatement }: { statement: Statement;
         <div className="pzr-what-h">
           <h3>How it works</h3>
           <p>{howPrismWorks(prismReportsPerDay)}</p>
-          <p className="pzr-note">{PRISM_NOTE}</p>
+          {/* task #542 item 33: the not-a-recommendation line is said once on the first screen, in the page header (pages/Prism.tsx Head) */}
         </div>
       </section>
     </div>

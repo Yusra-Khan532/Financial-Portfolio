@@ -152,6 +152,13 @@ describe("screener", () => {
     fireEvent.click(within(panel).getByRole("button", { name: "Reset" }));
     expect(screen.getByTestId("loc").textContent).not.toMatch(/perf_min|quality_min/);
   });
+  it("task #542 (items 13, 58, 138): the date the scores were worked out reads 23 Oct 2026 in all three places, never 2026-10-23", async () => {
+    setup(); wrap(<FundScoreScreenerPage />);
+    await screen.findByText("Fund 1");
+    expect(document.querySelector(".mf-count")!.textContent).toMatch(/scores worked out 23 Oct 2026/);
+    expect(document.body.textContent).toContain("23 Oct 2026");
+    expect(document.body.textContent).not.toMatch(/\b20\d\d-\d\d-\d\d\b/);
+  });
   it("lists funds, filters through the address, pages, and offers CSV and compare", async () => {
     setup(); wrap(<FundScoreScreenerPage />);
     expect(await screen.findByText("Fund 1")).toBeTruthy();
@@ -205,6 +212,17 @@ describe("screener", () => {
     expect(screen.getByRole("button", { name: /Active filters: 5/ })).toBeTruthy();
     fireEvent.click(screen.getByLabelText("Only funds with full data"));
     expect(screen.getByTestId("loc").textContent).not.toContain("full=1");
+  });
+  // Task #542, item 37 (M37, 5 Dec 2026): "The fund house sits in a narrow column beside each name ("Aditya Birla Sun Life" wraps over three lines). Put it
+  // under the fund name in small text." The fund list's flex row on .mf-table th.mf-name (mf.css) reached this table and laid the house beside the name.
+  it("task #542 item 37: the fund house is under the fund name in small text, not in a column beside it", async () => {
+    setup(); wrap(<FundScoreScreenerPage />);
+    const name = (await screen.findByText("Fund 1")).closest("th.mf-name")!;
+    expect([...name.children].map((e) => e.tagName + ":" + e.textContent)).toEqual(["A:Fund 1", "SMALL:Test"]);   // " Mutual Fund" is dropped
+    const css = readFileSync(resolve(process.cwd(), "src/styles/fgx.css"), "utf8");
+    expect(css).toMatch(/\.mf-table\.mfu-table tbody th\.mf-name \{ display: table-cell;/);                       // outranks mf.css's flex row (loaded after fgx.css)
+    expect(css).toMatch(/\.mfu-table \.mf-name small \{ display: block; margin-top: 2px; font-size: var\(--fs-12\);[^}]*color: var\(--muted\); \}/);
+    expect(readFileSync(resolve(process.cwd(), "src/styles/mf.css"), "utf8")).toMatch(/\.mf-table tbody th\.mf-name \{ display: flex;/);  // the rule it overrides
   });
   it("sorts by a column, showing missing values as dashes", async () => {
     setup(); wrap(<FundScoreScreenerPage />);

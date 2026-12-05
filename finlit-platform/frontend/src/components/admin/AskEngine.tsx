@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../../lib/api";
 import { useUI } from "../../lib/ui";
+import { dateFormat } from "../../lib/format";
 
 export type Mode = "claude" | "openai" | "both";
 type Day = { questions?: number; input?: number; output?: number; cache_read?: number; cache_write?: number; web_searches?: number; model: string | null; cost: number };
@@ -96,7 +97,7 @@ export function AskEngine() {
       <div className="aeng-go">
         <button className="btn primary" disabled={!changed || save.isPending} onClick={() => save.mutate(f)}>{save.isPending ? "Saving…" : "Save"}</button>
         {changed && <button className="btn" onClick={() => setF(formOf(s))}>Undo</button>}
-        {s.updatedAt && <span className="muted">Last changed {new Date(s.updatedAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+        {s.updatedAt && <span className="muted">Last changed {dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(s.updatedAt))}
           {s.updatedBy ? ` by ${s.updatedBy}` : ""}</span>}
       </div>
       <div className="tw"><table className="acct-t aeng-t"><caption>Today (India time), members' answers written fresh (repeats from the cache cost nothing)</caption>

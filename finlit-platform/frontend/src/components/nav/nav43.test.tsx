@@ -38,7 +38,7 @@ type PackGroup = { order: number; id: string; railLabel: string; label: string; 
 const GROUPS = (pack as { groups: PackGroup[] }).groups;
 const ID = (g: string) => (g === "portfolio" ? "mine" : g);   // the pack's "portfolio" is the site map's "mine" (lib/nav, task #282)
 /** One name changed after the pack (1 Dec): task #480 (merged 3 Dec) renamed the Company timeline "News sentiments"; the later team decision stands. */
-const NAME = (n: string) => (n === "Company timeline" ? "News sentiments" : n);
+const NAME = (n: string) => ({ "Company timeline": "News sentiments", "Concall Monitor": "Concall monitor" } as Record<string, string>)[n] ?? n;   // task #542: sentence case
 /** Task #484 (team, 1 Dec 2026, after the pack: "remove this calculator from here"): the XIRR calculator is off every menu; search still finds it. */
 const OFF_MENU = new Set(["/xirr-calculator"]);
 const LINE = (l: string) => l.replace("SIP growth, XIRR, Sharpe", "SIP growth, Sharpe");
@@ -240,7 +240,7 @@ describe("the side menu (Part D)", () => {
     fireEvent.click(is[0]);
     expect(screen.queryByRole("tooltip")).toBeNull();
     fireEvent.focus(is[1]);
-    expect(screen.getByRole("tooltip").textContent).toContain("FinLit Prism rating");
+    expect(screen.getByRole("tooltip").textContent).toContain("with its Prism score");
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("tooltip")).toBeNull();
     expect(screen.getByRole("group", { name: "Find stocks" })).toBeTruthy();   // Esc hid the tooltip first; the flyout stays
@@ -285,7 +285,7 @@ describe("All pages (Part E)", () => {
     const learn = screen.getByRole("button", { name: "Learn" });
     fireEvent.click(learn);
     expect(learn.getAttribute("aria-expanded")).toBe("true");
-    expect(screen.getByRole("group", { name: "Learn" }).querySelectorAll("a")).toHaveLength(5);
+    expect(screen.getByRole("group", { name: "Learn" }).querySelectorAll("a")).toHaveLength(4);   // task #542 item 4: the Blog link waits for the first post (no posts in this test)
     expect(JSON.parse(sessionStorage.getItem(OPEN_SECTIONS_KEY)!)).toEqual(["learn"]);   // for this visit only
     expect(localStorage.getItem(ALL_PAGES_KEY)).toBe("open");                              // per device
     expect(all.querySelector(".nv-find")!.textContent).toContain("Find a page");

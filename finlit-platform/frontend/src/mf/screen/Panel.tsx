@@ -5,7 +5,7 @@
 // choices are on (task #369: none on arrival), the first five open; on a phone the groups fold behind one button, "Show the 17 filter groups".
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Icon } from "../../lib/icons";
-import { nf } from "../../lib/format";
+import { fmtMonth, nf } from "../../lib/format";
 import { isBoolMap, loadUi, saveUi } from "../../lib/persist";
 import { CheckRow, FilterGroup, SearchBox } from "../../components/screener/FilterGroup";
 import {
@@ -312,7 +312,7 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
         {fac && !fac.tags.some((t) => t.n > 0) && <p className="fgx-note">No tagged fund in this result{fac.built.rows === 0 ? ": the nightly job that works tags out has not run yet" : ""}.</p>}
       </FilterGroup>
       <FilterGroup id="market" title="Category market view" active={nr(fieldsOf(MARKET_FIGS)) + q.cflow.length + q.cstreak.length + q.csize.length} {...og("market")}>
-        <p className="fgx-hint">What the fund's whole category is doing, from AMFI's monthly category report{fac?.built.flowMonth ? ` (${fac.built.flowMonth.slice(0, 7)})` : ""}. It says nothing about the fund itself.</p>
+        <p className="fgx-hint">What the fund's whole category is doing, from AMFI's monthly category report{fac?.built.flowMonth ? ` (${fmtMonth(fac.built.flowMonth.slice(0, 7))})` : ""}. It says nothing about the fund itself.</p>
         <Sub>Category net flow, last month</Sub>
         <Chips opts={CFLOW_OPTS} sel={q.cflow} counts={fac?.cflow} onToggle={tog("cflow")} label="Category net flow, last month" />
         <Sub>Inflow streak</Sub>

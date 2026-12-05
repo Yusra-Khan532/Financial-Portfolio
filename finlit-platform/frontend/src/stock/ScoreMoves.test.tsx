@@ -152,7 +152,7 @@ describe("README 2.3: range, lead line, legend", () => {
     const { container } = render(<ScoreMovesCard symbol="X" statement="consolidated" />);
     fireEvent.click(screen.getByRole("button", { name: "1 month" }));
     const rows = [...container.querySelectorAll(".scm-lgd li")].map((li) => li.textContent);
-    expect(rows).toEqual(["Cumulative fundamental score58.5▲ 3.5", "Growth & Profitability58.10", "Valuation36.2▼ 2.7", "Quality78.90", "Risk85.60", "Short-term view+29▼ 1", "Long-term view−41▲ 19"]);
+    expect(rows).toEqual(["Prism score58.5▲ 3.5", "Growth & Profitability58.10", "Valuation36.2▼ 2.7", "Quality78.90", "Risk85.60", "Short-term view+29▼ 1", "Long-term view−41▲ 19"]);
     expect(container.querySelector(".scm-lgd em.up")).toBeTruthy(); expect(container.querySelector(".scm-lgd em.down")).toBeTruthy(); expect(container.querySelector(".scm-lgd em.zero")).toBeTruthy();
   });
   it("the header, the eyebrow and the footnote with the dot key and the recording start; no Daily/Weekly, no 1M/3M/6M/1Y, no summary sentence", () => {

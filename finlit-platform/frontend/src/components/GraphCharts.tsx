@@ -1,6 +1,6 @@
 // Graph Studio chart renderers. Plain SVG with explicit colours (so a chart can be exported as PNG), a hover/keyboard readout on every chart.
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { MINUS } from "../lib/format";
+import { MINUS, dateFormat } from "../lib/format";
 import { axisUnits, domain, fitLine, ms, ticks, strength, type Matrix } from "../lib/graphData";
 import { fmtTick, fmtValue, UNITS, type Pt, type UnitId } from "../lib/graphMetrics";
 
@@ -19,7 +19,7 @@ function Tip({ x, y, w, children }: { x: number; y: number; w: number; children:
   const right = x > w / 2;
   return <div className="gx-tip" style={{ top: Math.max(4, y), ...(right ? { right: w - x + 12 } : { left: x + 12 }) }} role="status">{children}</div>;
 }
-const dlabel = (t: string, l?: string) => l ?? new Date(ms(t)).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const dlabel = (t: string, l?: string) => l ?? dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(ms(t)));
 const Y = (v: number, [lo, hi]: [number, number]) => M.t + (1 - (v - lo) / (hi - lo || 1)) * (H - M.t - M.b);
 
 /** line, area, column and combo over time, with one or two value axes (one per unit). */
@@ -39,7 +39,7 @@ export function TimeChart({ kind, series, c, w }: { kind: "line" | "area" | "col
   const nBars = series.filter((s) => kindOf(s) === "bar").length || 1, group = Math.min(56, gap * 0.72), bw = Math.max(1, group / nBars - 2);
   const tickDates = allPeriodic ? dates.filter((_, i) => i % Math.ceil(dates.length / Math.max(2, Math.floor(pw / (Math.max(...dates.map((d) => (labelOf.get(d) ?? d.slice(0, 7)).length)) * 6.5 + 12)))) === 0)
     : (() => { const out: string[] = [], yrs = (t1 - t0) / (365.25 * 86400000), step = yrs > 8 ? 2 : 1; for (let y = new Date(t0).getUTCFullYear() + 1; y <= new Date(t1).getUTCFullYear(); y += yrs > 1.5 ? step : 1) out.push(`${y}-01-01`); return yrs > 1.5 && out.length > 0 ? out : dates.filter((_, i) => i % Math.ceil(dates.length / 5) === 0); })();
-  const tl = (d: string) => (allPeriodic ? labelOf.get(d) ?? d.slice(0, 7) : (t1 - t0) / 86400000 > 550 ? d.slice(0, 4) : new Date(ms(d)).toLocaleDateString("en-IN", { month: "short", year: "2-digit", timeZone: "UTC" }));
+  const tl = (d: string) => (allPeriodic ? labelOf.get(d) ?? d.slice(0, 7) : (t1 - t0) / 86400000 > 550 ? d.slice(0, 4) : dateFormat({ month: "short", year: "2-digit", timeZone: "UTC" }).format(new Date(ms(d))));
   const move = (e: React.PointerEvent<SVGSVGElement>) => { const r = e.currentTarget.getBoundingClientRect(), px = e.clientX - r.left; let b = 0; dates.forEach((d, i) => { if (Math.abs(X(d) - px) < Math.abs(X(dates[b]) - px)) b = i; }); setHi(b); };
   const key = (e: React.KeyboardEvent) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); setHi((h) => Math.max(0, Math.min(dates.length - 1, (h ?? dates.length - 1) + (e.key === "ArrowRight" ? 1 : -1)))); } if (e.key === "Escape") setHi(null); };
   const d = hi != null ? dates[Math.min(hi, dates.length - 1)] : null;

@@ -46,7 +46,7 @@ export const MENU: MenuGroup[] = [
   ] },
   { id: "find", title: "Find stocks", line: "Screeners, themes and what big investors hold", short: "Find", icon: "search", items: [
     i("/screener", "Stock screener", "Filter every listed company by size, valuation, growth and debt", "table"),
-    i("/advanced-score-screener", "Advanced stock screener", "Every listed company with its FinLit Prism rating: four financial-health parts and two technical views", "layers", { gold: true }),
+    i("/advanced-score-screener", "Advanced stock screener", "Every listed company with its Prism score: four financial-health parts and two technical views", "layers", { gold: true }),
     i("/query-builder", "Query builder", "Type a rule like P/E < 15, get the companies; your baskets on the same page", "notes"),
     // task #260 (SHARED §6 of the 20 Nov pack): Discover sits after Query builder, with the green New tag and the pack's line
     i("/discover", "Discover", "Companies by what they are building: themes, filings, sectors", "globe", { added: "2026-11-20" }),
@@ -88,7 +88,7 @@ export const MENU: MenuGroup[] = [
   ] },
   { id: "news", title: "Results, IPOs & news", line: "Who reports when, the latest results, IPOs and filings", short: "News", icon: "bell", items: [
     i("/results", "Results", "Who reports when, how each industry did, every company's results", "calendar", { end: true }),   // task #330: one page
-    i("/concalls", "Concall Monitor", "Earnings call recordings, transcripts, presentations and upcoming calls", "play", { added: "2026-11-21" }),   // task #278 (after the pack): joins the group whose line describes it
+    i("/concalls", "Concall monitor", "Earnings call recordings, transcripts, presentations and upcoming calls", "play", { added: "2026-11-21" }),   // task #278 (after the pack): joins the group whose line describes it
     i("/ipo", "IPOs", "Issues open now and upcoming, and every IPO since 2020: listing, subscription, GMP and returns", "activity"),   // task #329: one page for the IPO calendar and All IPOs
     i("/news", "News & filings", "Exchange filings and headlines", "notes", { not: "/news/journal" }),   // task #535: the journal has its own item
     // task #535: world and market news written by the FinLit team, beside the live exchange feed
@@ -165,8 +165,12 @@ export const sectionHere = (path: string, s: NavSection) => s.groups.some((g) =>
 /* Task #310 part D (the 22 Nov pack, 04-navigation.md): one layer per job. Signed in on a tool page, the left menu moves between pages and the top bar
    keeps the logo, search, Ask FinLit AI, theme, notifications and account; marketing pages and signed-out visitors keep the top menus. */
 
-/** The ticker strip shows on the dashboard and the Markets pages only (the same values are on the dashboard); every other page gets its 34px back. */
-export const TAPE_PAGES: NavItem[] = [DASHBOARD, ...G("markets").items];
+/** The ticker strip shows on the dashboard and the Markets pages only (the same values are on the dashboard); every other page gets its 34px back.
+ *  Task #542, item 20 (M20, "on every market page or none"): the market pages are the menu's "Markets & economy" group (Sector Pulse, Sector Rotation,
+ *  Market events & index, FII & DII flows, India economy) and Markets today (/markets, the Markets tab), which had none. On a phone the strip is hidden
+ *  on every page (mobile-app.css), so there it is none. */
+export const MARKETS_TODAY: NavItem = i("/markets", "Markets today", "The Nifty 50, India's indices, sector mood, FII and DII money, IPOs and results this week", "activity", { end: true });
+export const TAPE_PAGES: NavItem[] = [DASHBOARD, MARKETS_TODAY, ...G("markets").items];
 export const showsTape = (path: string) => TAPE_PAGES.some((it) => isHere(path, it));
 
 /** Sibling pages shown as page tabs (ui-tabs) directly under the title: the two sector pages and the three portfolios (the screeners have ScreenerHead). */

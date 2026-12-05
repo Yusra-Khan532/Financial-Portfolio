@@ -108,8 +108,8 @@ FEATURED_GROUPS = ("top-rated", "trend", "growth", "themes", "sectors")
 # ------------------------------------------------------------------------------------------------------------------------------ columns
 RANK = Col("rank", "#", "text", "right")
 STOCK = Col("name", "Stock", "text", "left")
-PRISM = Col("prism_final", "Prism Fundamental score", "score")
-PLABEL = Col("prism_label", "Prism rating", "label", "left")
+PRISM = Col("prism_final", "Prism score", "score")
+PLABEL = Col("prism_label", "FinLit Prism", "label", "left")
 PSTATUS = Col("prism_status", "Rating status", "badge", "left")
 FUND = Col("prism_fundamental", "Growth & Profitability", "score")
 VAL = Col("prism_valuation", "Valuation", "score")
@@ -134,7 +134,7 @@ TOP_COLS = (RANK, STOCK, SECTOR, PRISM, PLABEL, FUND, VAL, QUAL, RISK, STS, LTS,
 with_status = lambda cols: tuple(cols) + (PSTATUS,)   # noqa: E731
 VIEWS = (STS, LTS)
 
-PROVISIONAL = Chip("include-provisional", "Include provisional", "Also lists companies with a Provisional Prism rating (a rating built on limited history), each with its badge.", False,
+PROVISIONAL = Chip("include-provisional", "Include provisional", "Also lists companies with a Provisional Prism score (a score built on limited history), each with its badge.", False,
                    _m(prism_set={"status": None}), ("Provisional ratings are included, with a Provisional badge.",))
 TURNING_UP = Chip("turning-up", "Turning up", "Keeps only names where the short-term technical view is no longer negative: the price has stopped falling.", False,
                   _m(derived_add=(("prism_st_score >= 0", "Short-term technical view 0 or more"),)), ("Turning up: the short-term technical view must be 0 or more.",))
@@ -172,11 +172,11 @@ def has_size(bucket: str) -> bool:
 def _top(n: int, bucket: str, label: str) -> Preset:
     filters = {"cap": bucket, "rated": 1, "status": "RATED", "zmin": 65, "zqmin": 50, "zrmin": 50}      # fix 12: Healthy or Strong only; one Risk minimum for every size
     how = [f"Only {label} caps: a market value {size_range(bucket)}, as the site sizes companies.",
-           "Only companies with a full Prism rating (Provisional ratings appear only with the Include provisional chip, with their badge). Market cap Rs 1,000 Cr or more.",
+           "Only companies with a full Prism score (Provisional scores appear only with the Include provisional chip, with their badge). Market cap Rs 1,000 Cr or more.",
            "Healthy or Strong on Prism, with sound quality and risk, a firm long-term trend and a price not far below its 52-week high.",
            "The strongest ten come first, at most three from one Sector label, then every other company that passes, ranked by the same score.",
            "If fewer than 10 pass, the list is filled with the next names that fail only the trend or the 52-week gate, badged Trend not confirmed."]
-    return Preset(f"highest-rated-{label}", f"Highest-rated {label} caps", "top-rated", f"{label.title()} caps ({size_range(bucket)}) with a strong Prism rating and a firm long-term trend. The 10 strongest come first, then every other company that passes.", "rules",
+    return Preset(f"highest-rated-{label}", f"Highest-rated {label} caps", "top-rated", f"{label.title()} caps ({size_range(bucket)}) with a strong Prism score and a firm long-term trend. The 10 strongest come first, then every other company that passes.", "rules",
                   _m(**filters), "Below 52-week high <= 30", (("prism_lt_score > -20", "Long-term technical view above -20"), RUN_GUARD, MCAP1000), TOP_ORDER, 10, TOP_COLS, (PROVISIONAL,), tuple(how), True, None, ("provisional",),
                   f"p4 (Top 10, {label})", "advanced", TOP_RANK, 3, ("technical view", "52-week high"))
 
@@ -273,10 +273,10 @@ PRESETS: List[Preset] = [
            False, None, ("provisional",), "p14 (Higher-risk list)"),
 
     # ---- not built: the data does not exist yet. Listed so the cards can say so in plain words, never computed.
-    Preset("rating-upgrades", "Rating upgrades", "top-rated", "Companies whose Prism rating moved up a band, or whose score rose 8 points or more, over the last 30 days.", "rules",
-           _m(rated=1, status="RATED"), "", (("prism_band_up = 1 or prism_rise_30d >= 8", "Prism rating up a band, or score up 8 points or more"),), (("prism_rise_30d", "desc"), ("prism_final", "desc")), 25,
+    Preset("rating-upgrades", "Rating upgrades", "top-rated", "Companies whose Prism score moved up a band, or whose score rose 8 points or more, over the last 30 days.", "rules",
+           _m(rated=1, status="RATED"), "", (("prism_band_up = 1 or prism_rise_30d >= 8", "Prism score up a band, or score up 8 points or more"),), (("prism_rise_30d", "desc"), ("prism_final", "desc")), 25,
            with_status((STOCK, SECTOR, PRISM, PLABEL, Col("prism_rise_30d", "Score change", "num1"), MCAP)), (PROVISIONAL,),
-           ("Only companies with a full Prism rating, compared over the last 30 days of the site's own daily Prism history. The Include provisional chip adds the provisional ones, badged.",
+           ("Only companies with a full Prism score, compared over the last 30 days of the site's own daily Prism history. The Include provisional chip adds the provisional ones, badged.",
             "Listed when the rating moved up a band (Poor under 35, Weak 35 to 49, Average 50 to 64, Healthy 65 to 79, Strong 80 or more) or the score rose 8 points or more.",
             "Ranked by the size of the rise. A company with fewer than two days of history is left out; while the history is shorter than 30 days the card says how many days it covers."),
            False, None, ("provisional",), "p9 (Rating upgrades)", "advanced"),
@@ -441,7 +441,7 @@ NEW_ADV: List[Preset] = [
     _new("dividend-payers", "Dividend payers, sound rating", "value-income", "advanced", R_DIVIDEND + (MCAP1000,), (("dividend_yield", "desc"), ("prism_final", "desc")), (C_DY, C_DYRS), SOUND_ADV),
     _new("turnarounds", "Turnarounds", "value-income", "advanced", (("prism_lt_score < 20", "Long-term technical pillar Sideways or lower (a company with no long-term view is left out)"), MCAP1000),
          (("prism_st_score", "desc"), ("prism_final", "desc")), (W52,), _m(rated=1, zmin=65, st=20)),
-    _new("rating-downgrades", "Rating downgrades", "safety", "advanced", (("prism_band_down = 1 or prism_change <= -10", "Prism rating down a band, or score down 10 points or more"), MCAP1000),
+    _new("rating-downgrades", "Rating downgrades", "safety", "advanced", (("prism_band_down = 1 or prism_change <= -10", "Prism score down a band, or score down 10 points or more"), MCAP1000),
          (("prism_change", "asc"), ("prism_final", "desc")), (C_PB, C_PBR, C_PBD, C_PCH), _m(rated=1)),
     _new("institutions-buying", "Institutions buying, sound rating", "ownership", "advanced", R_INST + (MCAP1000,), (("inst_chg_1q", "desc"), ("prism_final", "desc")), (C_FII, C_DII), SOUND_ADV),
     _new("promoter-buying", "Promoter buying, sound rating", "ownership", "advanced", R_PROMOTER + (MCAP1000,), (("own_promoters_chg_1q", "desc"), ("prism_final", "desc")), (C_PC, C_PS), SOUND_ADV),

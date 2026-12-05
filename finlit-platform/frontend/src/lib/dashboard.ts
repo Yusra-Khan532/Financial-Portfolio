@@ -3,8 +3,10 @@
 import type { FeedItem } from "./feed";
 import type { WidgetPref } from "./prefs";
 import type { IndexRow } from "./indices";
+import { displayName } from "./displayName";
 import type { Row } from "./screener";
 import { MAX_MOVE, largest } from "./markets";
+import { dateFormat } from "./format";
 
 // ---------------------------------------------------------------------------------------------------------------- greeting
 const cap = (s: string) => (s ? s[0].toLocaleUpperCase("en-IN") + s.slice(1) : s);
@@ -25,7 +27,7 @@ export const monthName = (iso: string) => MONTHS_LONG[+iso.slice(5, 7) - 1];
 /** "Wednesday, 4 November" in Indian time. */
 export const longDay = (d: Date = new Date()) => {
   const iso = d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-  return `${d.toLocaleDateString("en-GB", { weekday: "long", timeZone: "Asia/Kolkata" })}, ${+iso.slice(8, 10)} ${monthName(iso)}`;
+  return `${dateFormat({ weekday: "long", timeZone: "Asia/Kolkata" }).format(d)}, ${+iso.slice(8, 10)} ${monthName(iso)}`;
 };
 export const istHour = (d: Date = new Date()) => +d.toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }) % 24;
 export const istToday = (d: Date = new Date()) => d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
@@ -156,8 +158,7 @@ export function shortDay(iso: string, today: string): string {
 // ---------------------------------------------------------------------------------------------------------------- IPOs
 /** "Opens Soon Ltd" cleaned to title case: a name in capitals ("ANTALA INDUSTRIES LTD") becomes "Antala Industries Ltd"; mixed-case names are left alone. */
 export function titleCase(name: string): string {
-  if (name !== name.toUpperCase()) return name;
-  return name.toLowerCase().replace(/\b([a-z])([a-z]*)/g, (_m, a: string, b: string) => (/^(ltd|pvt|llp|ipo|sme)$/.test(a + b) ? (a + b).replace(/^./, (c) => c.toUpperCase()) : a.toUpperCase() + b));
+  return name !== name.toUpperCase() ? name : displayName(name);   // task #542 (item 12): the one display helper
 }
 
 

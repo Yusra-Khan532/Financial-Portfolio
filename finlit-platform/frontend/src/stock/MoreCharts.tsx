@@ -8,7 +8,7 @@ import { Gate } from "../components/Gate";
 import { Box, HeatGrid, Histo, Timeline, Waterfall, type BoxRow, type Step } from "../charts/Atlas";
 import { RiskLine } from "../charts/RiskLine";
 import { useSection, type Events, type Financials, type Meta, type Table } from "../lib/api";
-import { MINUS, cr, nf } from "../lib/format";
+import { MINUS, cr, nf, dateFormat } from "../lib/format";
 import { TabGroup } from "../components/TabGroup";
 import { ChartHelp } from "../components/ChartHelp";
 import { ChartZoom } from "../components/ChartZoom";
@@ -31,8 +31,8 @@ const crf = (v: number) => (v < 0 ? MINUS : "") + (Math.abs(v) >= 1000 ? cr(Math
 const pc = (v: number, d = 1) => (v < 0 ? MINUS : "") + nf(v, d) + "%";
 const sg = (v: number, d = 0) => (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(v, d) + "%";
 const row = (t: Table | undefined, k: string) => (t?.rows[k] || []) as N[];
-const day = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-const mon = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+const day = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00"));
+const mon = (iso: string) => dateFormat({ month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00"));
 /** Developer file 47: a statistic stored before the server kept the last session ends its line a few days early; end it on the last session's own value
  *  (`current`, which is that day's), so the line's end and the figure above it agree. */
 export function toLast(t: string[], v: N[], to: string | undefined, current: number | null | undefined): { t: string[]; v: N[] } {

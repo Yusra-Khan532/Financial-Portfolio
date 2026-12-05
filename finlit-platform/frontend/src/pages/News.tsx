@@ -4,6 +4,7 @@
 // finlit/feed.py TOPICS), shown as chips with their counts for the dates chosen (GET /api/feed/counts). The exchange's own category stays on
 // every row and in the Category dropdown. The list comes 60 at a time; "Show more" continues from the last item's date and id.
 // Toolbar parts are Discover's (discovery/Toolbar.tsx, .dbx-); page classes start .p4- (styles/news-page.css).
+import { RowSkeleton } from "../components/ui";
 import { SentimentChip } from "../components/SentimentChip";   // task #365
 import { safeUrl } from "../lib/safe";   // security: only http(s) links from the feed
 import { useMemo, useState } from "react";
@@ -19,6 +20,7 @@ import { coTitle, shortLabel } from "../lib/companyLabel";
 import "../discovery/discover.css";
 import "../styles/news-page.css";
 import { JournalStrip } from "./NewsJournal";   // task #535: the newest News Journal posts above the filings
+import { dateFormat } from "../lib/format";
 
 const KIND = "news,result" as const;
 const PAGE = 60;
@@ -27,7 +29,7 @@ const WIN: Record<string, string> = { 7: "Last 7 days", 30: "Last 30 days" };
 // task #470: the date and headline helpers moved to lib/feed.ts, which the Company timeline shares; re-exported here for the page's tests
 export { headline, isoMinus, shortName, todayIST };
 const nf = (n: number) => n.toLocaleString("en-IN");
-const md = (iso: string, year = true) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: year ? "numeric" : undefined });
+const md = (iso: string, year = true) => dateFormat({ day: "numeric", month: "short", year: year ? "numeric" : undefined }).format(new Date(iso + "T00:00:00"));
 
 type F = { q: string; topic: FeedTopic | ""; cat: string; win: "7" | "30"; day: string; mine: boolean };
 const START: F = { q: "", topic: "", cat: "", win: "7", day: "", mine: false };
@@ -101,14 +103,15 @@ export function NewsPage() {
         </div>
       </div>
       <div className="p4-quick p4-topics" role="group" aria-label="Topics">
-        <button type="button" className={"ui-tab chip-b" + (!f.topic ? " on" : "")} aria-pressed={!f.topic} onClick={() => set({ topic: "" })}>All<span>{nf(tAll)}</span></button>
+        <button type="button" className={"ui-tab chip-b" + (!f.topic ? " on" : "")} aria-pressed={!f.topic} onClick={() => set({ topic: "" })}>All{c && <>{" "}<span>{nf(tAll)}</span></>}</button>
         {FEED_TOPICS.filter(([k]) => tN[k] || f.topic === k).map(([k, l]) => (
-          <button key={k} type="button" className={"ui-tab chip-b" + (f.topic === k ? " on" : "")} aria-pressed={f.topic === k} onClick={() => set({ topic: k, cat: "" })}>{l}<span>{nf(tN[k] || 0)}</span></button>))}
+          <button key={k} type="button" className={"ui-tab chip-b" + (f.topic === k ? " on" : "")} aria-pressed={f.topic === k} onClick={() => set({ topic: k, cat: "" })}>{l}{c && <>{" "}<span>{nf(tN[k] || 0)}</span></>}</button>))}
       </div>
       <Chips chips={chips} unset={unset} />
-      <div className="dbx-rbar"><span className="dbx-cnt"><b>{nf(total)}</b> {noun} · {span}</span><span className="p4-hint">Exchange news and results filings · newest first</span></div>
+      <div className="dbx-rbar"><span className="dbx-cnt">{c ? <><b>{nf(total)}</b> {noun} · {span}</> : "Counting the filings…"}</span><span className="p4-hint">Exchange news and results filings · newest first</span></div>
       {failed && <div className="formerr">News could not be loaded. Please try again shortly.</div>}
-      {loading && <div className="skeleton" style={{ height: 240 }} />}
+      {/* task #542 (M9b): rows with the message inside while the filings load, and no "0 filings" or 0 on the chips before the count is in */}
+      {loading && <RowSkeleton label="Loading the exchange filings, newest first…" rows={8} rowHeight={48} />}
       {empty && <div className="card dw-empty"><b>{f.mine && !mine.length ? "No names yet" : "Nothing here yet"}</b>
         <p>{f.mine && !mine.length ? "Add companies to a watchlist or your portfolio to follow their filings." : `No filing matches these filters${f.day || f.win === "7" ? " on these dates. Try “Last 30 days”." : "."}`}</p></div>}
       {groups.map((g) => (

@@ -191,13 +191,13 @@ describe("A year of {name} (K5)", () => {
     fireEvent.keyDown(svg, { key: "End" });
     expect(text(".spx-ytip")).toBe("6 Nov 202667 of every 100 risingBouncing back after a deep fall");
   });
-  it("has the state strip, the cycle (here, usually next), what to watch and the days in each state", () => {
+  it("has the state strip, the cycle (here, can come next: task #542 item 59b), what to watch and the days in each state", () => {
     sector();
     expect($$("#spx-s-year svg rect[class^=spx-s-]").length).toBeGreaterThan(5);
     const cyc = $$("ol.spx-cyc li");
     expect(cyc.map((li) => li.className)).toEqual(["", "is-here", "is-next", ""].map((c) => c));
     expect(cyc[1].textContent).toBe("Bouncing backFinancial Services is here");
-    expect(cyc[2].textContent).toBe("Rising togetherusually next");
+    expect(cyc[2].textContent).toBe("Rising togethercan come next");
     expect(text(".spx-watch")).toContain("What to watch:");
     expect($$(".spx-dis i").length).toBe(6);
     expect(text(".spx-dis-k")).toContain("Below trend146");
@@ -332,7 +332,7 @@ describe("Its stocks (K5, K8, K1)", () => {
     expect(card.hidden).toBe(true);
     act(() => { $$("a.spx-sym")[0].dispatchEvent(new FocusEvent("focusin", { bubbles: true })); });
     expect(card.hidden).toBe(false);
-    expect(card.textContent).toBe("STK01Stock 1Financial Services · Private Sector Bank+40.0% in 6 months · Top quarter · LeaderOpens the company report ↗");
+    expect(card.textContent).toBe("STK01Stock 1Financial Services · Private Sector Bank+40.0% in 6 months · Top quarter · LeaderOpens the company report ");
   });
 });
 

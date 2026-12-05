@@ -15,7 +15,7 @@
 //   "N pass"); the card is the name, centred in one row, and →; the featured cards carry the featured tabs' gold ring and a gold arrow (styles/rms45.css).
 // Every figure comes from the stored lists the preset API serves; a card without a stored list says why. Describes the lists; never advises.
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
-import { nf, MINUS } from "../../../lib/format";
+import { nf, MINUS, dateFormat } from "../../../lib/format";
 import { PLAN_OF, type Preset, type PresetGroup } from "../../../lib/presets";
 import { useUI } from "../../../lib/ui";
 import type { PresetRoute } from "./usePresetRoute";
@@ -52,7 +52,7 @@ export function GroupIcon({ group, size = 15 }: { group: PresetGroup; size?: num
 export function closeDay(iso: string | null | undefined): string | null {
   if (!iso) return null;
   const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
-  return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  return Number.isNaN(d.getTime()) ? null : dateFormat({ day: "numeric", month: "short", timeZone: "UTC" }).format(d);
 }
 
 /** The figure beside a company on a list: the score as a whole number; for Setups the distance from the 52-week high ("at high" or "−2.4%"); for Top gainers

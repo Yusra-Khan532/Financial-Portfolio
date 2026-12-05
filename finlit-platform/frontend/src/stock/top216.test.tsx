@@ -23,9 +23,10 @@ describe("2.1 header option D", () => {
     const order = ['className="hxd-top"', 'className="hxd-strip"', "<ClassPath", '<details className="hxd-more xdd">'].map((x) => h.indexOf(x));
     expect(order.every((x, i) => x > 0 && (i === 0 || x > order[i - 1]))).toBe(true);
     const strip = h.slice(h.indexOf('className="hxd-strip"'), h.indexOf("<ClassPath"));
-    expect([...strip.matchAll(/<span className="hx-k">([^<]+)<\/span>/g)].map((m) => m[1])).toEqual(["Fundamental rating", "Against peers", "Market cap", "Listed as"])   // task #280;
+    expect([...strip.matchAll(/<span className="hx-k">([^<]+)(?:<OwnModelMark \/>)?<\/span>/g)].map((m) => m[1])).toEqual(["FinLit Prism", "Against peers", "Market cap", "Listed as"])   // task #542 item 55 (was task #280's "Fundamental rating"); the own-model mark follows the name (item 56)
     expect(code("Hero.tsx")).not.toMatch(/Download/);
-    expect(h).toMatch(/Trading details · \{asOf/);
+    expect(h).toMatch(/\{tradingLabel\(asOf\)\}/);   // task #542: the trading-details line reads "Trading details · NSE · 4 Dec, 3:59 pm IST" (tradingLabel)
+    expect(h).toMatch(/const tradingLabel = [^\n]*Trading details · /);
     for (const b of ["Set alert", '{watch ? "Watching" : "Watchlist"}', "Value (DCF)", "Share"]) expect(h.slice(h.indexOf('className="hx-acts icons"'), h.indexOf('className="hxd-strip"'))).toContain(b);
   });
   it("the four actions are shared secondary small buttons in one row, labels shown at every width (task #310 F)", () => {
@@ -52,16 +53,16 @@ describe("2.1 header option D", () => {
     cls.data = null;
     expect(render(<ClassPath symbol="X" fallback="Refineries" />).container.textContent).toBe("IndustryRefineries");
   });
-  it("Rating: Gold sees FinLit Prism (58.5 /100 Average); every other plan the locked Prism chip (task #283); Gold while loading never says Silver", () => {
+  it("Rating: Gold sees FinLit Prism (59 /100 Average: 58.5 as a whole number, task #542 item 54); every other plan the locked teaser (task #542 item 52); Gold while loading never says Silver", () => {
     const prism = { kind: "report", final: 58.5, word: "Average", status: "RATED", parts: {} } as never;
     const gold = render(<MemoryRouter><RatingCell s={S} effPlan="gold" seesAll={false} prismIn={prism} /></MemoryRouter>).container.textContent;
-    expect(gold).toBe("58.5/100AverageFinLit Prism");
+    expect(gold).toBe("59/100Average");
     cleanup();
-    expect(render(<MemoryRouter><RatingCell s={S} effPlan="silver" seesAll={false} prismIn={{ kind: "loading" }} /></MemoryRouter>).container.textContent).toBe("FinLit Prism · see plans");
+    expect(render(<MemoryRouter><RatingCell s={S} effPlan="silver" seesAll={false} prismIn={{ kind: "loading" }} /></MemoryRouter>).container.textContent).toBe("FinLit Prism · GoldStrongHealthyAverageWeakPoorSee what it says");
     cleanup();
-    expect(render(<MemoryRouter><RatingCell s={S} effPlan="basic" seesAll={false} prismIn={{ kind: "loading" }} /></MemoryRouter>).container.textContent).toBe("FinLit Prism · see plans");
+    expect(render(<MemoryRouter><RatingCell s={S} effPlan="basic" seesAll={false} prismIn={{ kind: "loading" }} /></MemoryRouter>).container.textContent).toBe("FinLit Prism · GoldStrongHealthyAverageWeakPoorSee what it says");
     cleanup();
-    expect(render(<MemoryRouter><RatingCell s={S} effPlan="gold" seesAll={false} prismIn={{ kind: "loading" }} /></MemoryRouter>).container.textContent).toBe("Reading the rating…");
+    expect(render(<MemoryRouter><RatingCell s={S} effPlan="gold" seesAll={false} prismIn={{ kind: "loading" }} /></MemoryRouter>).container.textContent).toBe("Reading the score…");
   });
 });
 

@@ -5,6 +5,7 @@ import { Icon } from "../lib/icons";
 import "../styles/task374.css";   // task #374: the "i" on a missing score
 import { GROWTH_SCORE_LABEL, PLAN_SCORE_NOTE } from "../lib/mf";
 import { bandOf, partTip, scoreText, wordBand, type ScoreItem } from "../lib/mfScore";
+import { FundScoreBadge, fundBadgeParts } from "../components/ScoreBadge";
 import "../styles/mf.css";
 import "../styles/task358.css";   // task #358: the four parts in the score cell
 import "../styles/task371.css";   // task #371: a bigger score and parts; each part names itself on hover, focus or tap (task #378: its figure too, below the letters)
@@ -46,9 +47,13 @@ export function ScoreCell({ item, locked, why, loading = false, etf = false, bar
   const band = bandOf(item.final);
   const inh = item.inherited;   // task #281: an IDCW row shows its same-plan Growth option's score, labelled as that option's
   return <span className="mfs-cell" title={`${inh ? `${GROWTH_SCORE_LABEL} (${inh.name}). ${inh.why} ` : ""}${item.label}${item.status === "PROVISIONAL" ? ", provisional" : ""}. ${PLAN_SCORE_NOTE} Describes the past; not a recommendation.`}>
-    <b className={"mfs-pv b-" + band + (inh && quietInherited ? " mfs-pv-inh" : "")}>{scoreText(item.final)}</b>
-    {bare ? <span className="sr-only">{item.label}{item.status === "PROVISIONAL" ? ", provisional" : ""}{inh ? `, ${GROWTH_SCORE_LABEL}` : ""}</span>
-      : <><small>{item.label}{item.status === "PROVISIONAL" ? " · provisional" : ""}</small>{inh && (quietInherited ? <span className="sr-only">, {GROWTH_SCORE_LABEL}</span> : <small className="mfs-inh">{GROWTH_SCORE_LABEL}</small>)}</>}
+    {/* task #542 (item 54): the one score badge, number then word, a whole number; the Mutual funds list keeps the figure alone (task #430), the same
+        whole number in the same band colour. The badge takes no hover text of its own, so the cell's (which names an IDCW row's Growth option) shows on
+        the number too; an IDCW row's stand-in score keeps its marker (mfs-pv-inh, task #451: upright like every figure). */}
+    {bare ? <><b className={"mfs-pv b-" + band + (inh && quietInherited ? " mfs-pv-inh" : "")}>{fundBadgeParts(item.final, item.label).n}</b>
+      <span className="sr-only">{item.label}{item.status === "PROVISIONAL" ? ", provisional" : ""}{inh ? `, ${GROWTH_SCORE_LABEL}` : ""}</span></>
+      : <><FundScoreBadge score={item.final} label={item.label} provisional={item.status === "PROVISIONAL"} size="sm" title={null}
+        className={inh && quietInherited ? "mfs-pv-inh" : undefined} />{inh && (quietInherited ? <span className="sr-only">, {GROWTH_SCORE_LABEL}</span> : <small className="mfs-inh">{GROWTH_SCORE_LABEL}</small>)}</>}
     <Parts parts={item.pillars} scores={item.pillarScores} /></span>;
 }
 
@@ -75,5 +80,5 @@ export function Parts({ parts, scores }: { parts?: Record<string, string | null>
 export function ScoreChip({ item }: { item?: Pick<ScoreItem, "final" | "label" | "status" | "inherited"> }) {
   if (!item || item.final == null) return null;
   const band = bandOf(item.final);
-  return <span className={"mfs-chip b-" + band} title={`${item.inherited ? GROWTH_SCORE_LABEL : "Mutual Fund Score"} ${scoreText(item.final)}: ${item.label}${item.status === "PROVISIONAL" ? ", provisional" : ""}. ${PLAN_SCORE_NOTE} Describes the past; not a recommendation.`}>{Math.round(item.final)}<span className="sr-only"> {item.label}</span></span>;
+  return <span className={"mfs-chip b-" + band} title={`${item.inherited ? GROWTH_SCORE_LABEL : "Mutual Fund Score"} ${scoreText(item.final)}: ${item.label}${item.status === "PROVISIONAL" ? ", provisional" : ""}. ${PLAN_SCORE_NOTE} Describes the past; not a recommendation.`}>{fundBadgeParts(item.final, item.label).n}<span className="sr-only"> {item.label}</span></span>;
 }

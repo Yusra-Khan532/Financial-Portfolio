@@ -14,7 +14,7 @@ import { nf } from "../lib/format";
 import { API_BASE, ApiError, apiUrl } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { DEMO } from "../lib/demo";
-import { fmtMetric } from "../lib/proscreen";
+import { fmtMetric, useScreenerDateLine } from "../lib/proscreen";
 import {
   BUILDER_OPS, CATEGORIES, CONNECTORS, OPS, acceptCompletion, conditionCount, inCategory, addCondition, applyFix, basketNameProblem, completionAt, conditionText, draftProblem, leftOutLines, nameSet, quarterLabel, rankRatios,
   runQuery, segments, unitHint, useBasket, useBasketActions, useBaskets, useRatios, validateQuery,
@@ -22,7 +22,7 @@ import {
 } from "../lib/query";
 import { QueryRules } from "../components/QueryRules";
 import { BasketsView } from "../components/BasketsView";
-import { FindStocksTabs } from "../components/screener/FindStocksTabs";
+import { ScreenerHead } from "../components/screener/ScreenerHead";
 import { onlyFix, ruleFor } from "../lib/queryRules";
 import { saveFile } from "../stock/derive";
 import { useDocTitle } from "../lib/title";
@@ -126,12 +126,12 @@ export function QbGuide({ onTry }: { onTry: (q: string) => void }) {
   return (
     <section className="card qb-guide" aria-labelledby="qb-guide-h">
       <div className="qb-sec-h">
-        <div><h2 id="qb-guide-h">What is Query Builder &amp; How to use it?</h2>{open && <p className="qb-sub">A two-minute guide: combine a few conditions and let FinLit find the matching companies.</p>}</div>
+        <div><h2 id="qb-guide-h">What Query builder does, and how to use it</h2>{open && <p className="qb-sub">A two-minute guide: combine a few conditions and let FinLit find the matching companies.</p>}</div>
         <button type="button" className="btn sm qb-guide-t" aria-expanded={open} aria-controls="qb-guide-b" onClick={flip}>{open ? "Hide guide" : "Show guide"}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={open ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} /></svg></button>
       </div>
       <div id="qb-guide-b" hidden={!open}>
         <div className="qb-what">
-          <div className="qb-what-t"><h3>What is it?</h3><p>Query Builder allows you to find stocks by combining multiple financial conditions. Instead of manually checking hundreds of companies, define your requirements and let FinLit identify the matching companies.</p></div>
+          <div className="qb-what-t"><h3>What is it?</h3><p>Query builder allows you to find stocks by combining multiple financial conditions. Instead of manually checking hundreds of companies, define your requirements and let FinLit identify the matching companies.</p></div>
           <div className="qb-what-x"><span className="qb-lbl">Example</span><code>{GUIDE_EXAMPLE}</code><button type="button" className="btn sm" onClick={() => onTry(GUIDE_EXAMPLE)}>Try this example</button></div>
         </div>
         <h3 className="qb-lbl qb-how-h">How to use it</h3>
@@ -196,6 +196,7 @@ const ResultsTable = memo(function ResultsTable({ res, byKey, running, onSort, o
 });
 
 export function QueryBuilder() {
+  const dateLine = useScreenerDateLine();   // task #542 (item 18): the screener family's one date line
   useDocTitle("Query builder", "Type a rule such as Market cap > 500 AND P/E < 15 and get every listed Indian company that matches. Live checking, one-click fixes, examples, and your saved baskets on the same page.");
   const { upgrade, toast } = useUI();
   const { user } = useAuth();
@@ -401,7 +402,7 @@ export function QueryBuilder() {
   const saveBlock = !valid ? (text.trim() ? "Fix the problems above before saving." : "Write a query first.") : nameBad;
 
   if (DEMO) return (
-    <PageHeader wrap plan="free" title="Query Builder" art="search" links={[{ to: "/screener", primary: true, label: "Open the screener" }]} description="The query builder runs on the live site. It needs the server's data, so it is not part of this offline preview. The Screener works here." />
+    <PageHeader wrap plan="free" title="Query builder" art="search" links={[{ to: "/screener", primary: true, label: "Open the screener" }]} description="The query builder runs on the live site. It needs the server's data, so it is not part of this offline preview. The Screener works here." />
   );
 
   const underline = segments(text, problems);
@@ -419,10 +420,10 @@ export function QueryBuilder() {
 
   return (
     <div className="qbv">
-      <PageHeader wrap plan="free" className="ph-compact" title="Query Builder" art="search" links={["/screener", "/advanced-score-screener"]}
-        description="Build custom stock filters using financial ratios, valuation metrics and business fundamentals. Find companies that match your investment criteria." />
       <div className="wrap qb">
-        <FindStocksTabs />
+        {/* task #542 (item 18): the screener family's header (the three screener pills and the one date line), in place of the page header's two buttons
+            and the "Find stocks" tab strip under it */}
+        <ScreenerHead title="Query builder" desc="Build custom stock filters using financial ratios, valuation metrics and business fundamentals. Find companies that match your investment criteria." date={dateLine} />
         {/* task #501 order: the guide, the examples, your query, the results, save as a basket, my saved baskets, then the rules */}
         <QbGuide onTry={pickExample} />
 

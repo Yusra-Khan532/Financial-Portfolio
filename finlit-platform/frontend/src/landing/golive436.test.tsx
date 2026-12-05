@@ -135,9 +135,10 @@ describe("task #436 (12): the hero fills the first screen again", () => {
       stop(); cleanup();
     }
   });
-  it("the CSS: at least the screen's height under the header from 761px, content centred; #411's min-height: 0 is gone", () => {
+  it("the CSS: at least the screen's height under the header from 761px, content from the top (task #542 item 57, was centred); #411's min-height: 0 is gone", () => {
     const css = src("golive.css");
-    expect(css).toMatch(/@media \(min-width:761px\) \{\n  main \.hh \.hh-top\.lp-fill \{\n    min-height: calc\(100svh - var\(--lp-hdr,62px\)\)!important;\n    padding-top: 24px!important;\n    padding-bottom: 32px!important;\n    display: flex!important;\n    flex-direction: column!important;\n    justify-content: center!important;/);
+    expect(css).toMatch(/@media \(min-width:761px\) \{\n  main \.hh \.hh-top\.lp-fill \{\n    min-height: calc\(100svh - var\(--lp-hdr,62px\)\)!important;\n    padding-top: 24px!important;\n    padding-bottom: 32px!important;\n    display: flex!important;\n    flex-direction: column!important;\n    justify-content: flex-start!important;/);
+    expect(css).not.toMatch(/main \.hh \.hh-top\.lp-fill \{[^}]*justify-content: center/);
     expect(css).not.toMatch(/main \.hh \.hh-top\.lp-fill \{\n    min-height: 0!important;/);
   });
 });

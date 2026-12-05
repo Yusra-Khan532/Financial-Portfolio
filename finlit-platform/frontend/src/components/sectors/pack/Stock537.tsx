@@ -18,6 +18,7 @@ import { useSectorPage } from "../../../lib/sectors";
 import { useClassification } from "../../../lib/taxonomy";
 import { wordsShow } from "../../../lib/groupWords";
 import { shortName, titleOf } from "../../../lib/companyLabel";
+import { ExtMark } from "../../../lib/icons";
 
 /** What a stock cell knows of its stock (a RankedStock, a standout flag, a share). */
 export type TickStock = { symbol: string; name?: string | null; return_6m_pct?: number | null; quarter?: number | null; quarter_name?: string | null; peer_label?: string | null };
@@ -89,7 +90,7 @@ function TickerCard({ id, s, anchor, slug, sector: sectorIn }: { id: string; s: 
       {name && name !== s.symbol ? <span className="spx-hc-n">{name}</span> : null}
       <span className="spx-hc-r">{sector ?? "Sector not on file"}{" · "}{sub === undefined ? "…" : sub ?? "no NSE sub-industry yet"}</span>
       {figs}
-      <span className="spx-hc-go">Opens the company report ↗</span>
+      <span className="spx-hc-go">Opens the company report<ExtMark /></span>
     </div>, host);
 }
 

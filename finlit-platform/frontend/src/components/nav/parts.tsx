@@ -124,22 +124,23 @@ export function moveMenu(to: NavPosition) {
   showToast(to === "top" ? "Menu moved to the top bar" : "Menu moved to the side", () => prefs.set({ navPosition: back }));
 }
 
-/* ---- the toast: bottom centre, 340px, a gold tick, Undo, 5 seconds ---- */
-type Toast = { text: string; undo?: () => void; n: number } | null;
+/* ---- the toast: bottom centre, 340px, a gold tick, Undo, 5 seconds (task #542, item 71: a caller may ask for longer, and for "text · Undo") ---- */
+type Toast = { text: string; undo?: () => void; n: number; dot?: boolean } | null;
 let toast: Toast = null, toastTimer = 0, toastN = 0;
 const toastSubs = new Set<() => void>();
 const setToast = (t: Toast) => { toast = t; toastSubs.forEach((f) => f()); };
-export function showToast(text: string, undo?: () => void) {
+export function showToast(text: string, undo?: () => void, opt: { ms?: number; dot?: boolean } = {}) {
   window.clearTimeout(toastTimer);
-  setToast({ text, undo, n: ++toastN });
-  toastTimer = window.setTimeout(() => setToast(null), 5000);
+  setToast({ text, undo, n: ++toastN, dot: opt.dot });
+  toastTimer = window.setTimeout(() => setToast(null), opt.ms ?? 5000);
 }
 export function NavToast() {
   const t = useSyncExternalStore((f) => { toastSubs.add(f); return () => { toastSubs.delete(f); }; }, () => toast, () => null);
   if (!t) return null;
+  const undo = <button type="button" onClick={() => { window.clearTimeout(toastTimer); const u = t.undo; setToast(null); u?.(); }}>Undo</button>;
   return <div className="nv-toast" role="status" key={t.n}>
-    <Svg d={UI_ICON.tick} size={16} sw={2} className="nv-toast-tick" /><span>{t.text}</span>
-    {t.undo && <button type="button" onClick={() => { window.clearTimeout(toastTimer); const u = t.undo; setToast(null); u?.(); }}>Undo</button>}
+    <Svg d={UI_ICON.tick} size={16} sw={2} className="nv-toast-tick" />
+    {t.undo && t.dot ? <span>{t.text} · {undo}</span> : <><span>{t.text}</span>{t.undo && undo}</>}
   </div>;
 }
 

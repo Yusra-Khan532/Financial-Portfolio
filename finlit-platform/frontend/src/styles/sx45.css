@@ -79,6 +79,7 @@
 :is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t :is(th, td):first-child { width: 44px; min-width: 44px; max-width: 44px; padding-left: 4px; padding-right: 4px; text-align: center; box-sizing: border-box; }
 :is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t .gh.tg-row th.fz1 { display: table-cell; }
 :is(.sx-root, .cz-modal:has(table.sx-t)) .sx-t .sxp-n { font: 500 13px var(--mono, var(--sans)); font-variant-numeric: tabular-nums; color: var(--faint, var(--muted)); }
+:is(.sx-root, .cz-modal:has(table.sx-t)) .sx-t th.fz1 .sxp-n { margin-right: 4px; }   /* task #542 (item 124): the rank column is headed "#" (it read "RANK.") */
 :is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t td.fz1 input { display: none; margin: 0; }
 :is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t :is(tr:hover td.fz1, td.fz1:has(input:checked), td.fz1:focus-within) input,
 :is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t:has(tbody input:checked) td.fz1 input { display: inline-block; }

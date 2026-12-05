@@ -2,7 +2,7 @@
 import { Icon } from "../lib/icons";
 import { TERMS, type Term } from "../lib/glossary";
 import { Info } from "../components/Info";
-import { dateIN } from "../lib/format";
+import { dateIN, dateFormat } from "../lib/format";
 import { AMFI_RISK_LINE, DISCLAIMER, MIRROR_LABEL, pctText, tone, type Facts, type FundDetail } from "../lib/mf";
 import "../styles/task373.css";   // task #377: the Disclaimer drop-down shares the screener's look (task #373)
 import "../styles/task377.css";   // task #377: the folded footer box on the Mutual funds list
@@ -28,13 +28,16 @@ export function Fig({ v, why, d = 2, plus = true, plain = false }: { v: number |
 /** Source, data date, last update and the standing disclaimer: on every page of the section. */
 /** Task #377 (team, 24 Nov 2026): with `fold` (the Mutual funds list), the box is named "Disclaimer" and is a drop-down, closed at first, the same as
  *  the screener's (task #373, styles/task373.css): the statutory mutual fund line stays in view in the closed row, the rest opens below. */
-export function Foot({ facts, history, fold = false }: { facts?: Facts | null; history?: FundDetail["history"] | null; fold?: boolean }) {
+/** Task #542 (M62): the data date is the date of the NAV in use: `nav` (a fund's own NAV date, on its pages) or the server's facts, which give the day most
+ *  schemes' latest NAV is for (liquid funds' NAVs dated a day ahead no longer set it). */
+export function Foot({ facts, history, fold = false, nav }: { facts?: Facts | null; history?: FundDetail["history"] | null; fold?: boolean; nav?: string | null }) {
+  const dataDate = nav || facts?.dataDate;
   const rest = (<>
       <p><b>{DISCLAIMER}</b></p>
       <p>
         Source: {facts?.source || "AMFI (Association of Mutual Funds in India), official NAV files"}.
-        {facts?.dataDate && <> Data date: {dateIN(facts.dataDate)}.</>}
-        {facts?.updatedAt && <> Last updated: {new Date(facts.updatedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}.</>}
+        {dataDate && <> Data date: {dateIN(dataDate)} (the NAV in use).</>}
+        {facts?.updatedAt && <> Last updated: {dateFormat({ day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(facts.updatedAt))}.</>}
         {history?.source === "mirror" && <> {MIRROR_LABEL}.</>}
       </p>
       {history?.earlier && <p className="mf-earlier">{history.earlier.note} Earlier NAVs: AMFI data via its public mirror (api.mfapi.in), scheme code {history.earlier.oldCode}.</p>}

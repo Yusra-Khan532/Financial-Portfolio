@@ -2,20 +2,20 @@
 // and it takes its name from lib/nav.ts, so a renamed page is renamed everywhere. Pages that are not in the menus are listed once in EXTRA.
 import { MORE, PRICING, SECTIONS, type NavItem } from "./nav";
 
-/** Short names for the buttons ("Advanced Screener", not "Advanced stock screener"). Anything not listed uses its menu name. */
+/** Short names for the buttons ("Advanced screener", not "Advanced stock screener"). Anything not listed uses its menu name. */
 const SHORT: Record<string, string> = {
-  "/screener": "Stock Screener", "/advanced-score-screener": "Advanced Screener", "/query-builder": "Query Builder",
-  "/fund-score-screener": "Fund Screener", "/research": "Company Report", "/compare": "Compare", "/prism": "FinLit Prism", "/outlook": "Forecasting",
-  "/premium/report": "Premium Reports", "/eps-calculator": "P/E, EPS & PEG Calculator", "/dcf": "DCF Calculator", "/sip-calculator": "SIP Calculator", "/xirr-calculator": "XIRR Calculator",
-  "/graphs": "Chart Builder", "/graphs/advanced": "Correlation Charts", "/fii-dii": "FII & DII", "/macro": "India Economy",
-  "/results": "Results", "/results/quarter": "Results", "/ipo": "IPOs", "/news": "News & Filings", "/news/journal": "News Journal",
-  "/funds/screener": "MF Screener", "/funds": "Mutual Funds", "/etfs": "ETFs", "/holdings": "Equity Portfolio", "/mf-portfolio": "MF Portfolio", "/etf-portfolio": "ETF Portfolio", "/watchlist": "Watchlists",
+  "/screener": "Stock screener", "/advanced-score-screener": "Advanced screener", "/query-builder": "Query builder",
+  "/fund-score-screener": "Fund screener", "/research": "Company report", "/compare": "Compare", "/prism": "FinLit Prism", "/outlook": "Forecasting",
+  "/premium/report": "Premium reports", "/eps-calculator": "P/E, EPS & PEG calculator", "/dcf": "DCF calculator", "/sip-calculator": "SIP calculator", "/xirr-calculator": "XIRR calculator",
+  "/graphs": "Chart builder", "/graphs/advanced": "Correlation charts", "/fii-dii": "FII & DII", "/macro": "India economy",
+  "/results": "Results", "/results/quarter": "Results", "/ipo": "IPOs", "/news": "News & filings", "/news/journal": "News Journal",
+  "/funds/screener": "MF screener", "/funds": "Mutual funds", "/etfs": "ETFs", "/holdings": "Equity portfolio", "/mf-portfolio": "MF portfolio", "/etf-portfolio": "ETF portfolio", "/watchlist": "Watchlists",
 };
 /** Pages that exist but are not in the menus. */
 const EXTRA: Record<string, string> = {
-  "/fund-score-screener": "Fund score screener", "/funds/compare": "Fund Compare", "/funds/insights": "Fund Trends", "/etfs/compare": "Compare ETFs",
-  "/etfs/compare-index-funds": "ETF vs Index Fund", "/plans": "Plans", "/faq": "FAQs", "/methodology/mf-score": "What the score means",
-  "/premium": "Gold Dashboards", "/account": "Account", "/portfolio": "Portfolio Report", "/leadership-label": "Leadership Label",
+  "/fund-score-screener": "Fund score screener", "/funds/compare": "Fund compare", "/funds/insights": "Fund trends", "/etfs/compare": "Compare ETFs",
+  "/etfs/compare-index-funds": "ETF vs index fund", "/plans": "Plans", "/faq": "FAQs", "/methodology/mf-score": "What the score means",
+  "/premium": "Gold dashboards", "/account": "Account", "/portfolio": "Portfolio report", "/leadership-label": "Leadership label",
 };
 
 const ALL: NavItem[] = [...SECTIONS, MORE].flatMap((s) => s.groups.flatMap((g) => g.items)).concat(PRICING);

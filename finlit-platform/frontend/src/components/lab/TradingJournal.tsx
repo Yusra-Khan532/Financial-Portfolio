@@ -9,11 +9,12 @@ import { ApiError, apiGet, apiSend } from "../../lib/api";
 import { CSV_SAMPLE, calendar, fromInput, latestReflections, money, nowIst, toInput, type JStats, type JTrade, type Journal, type TradeIn } from "../../lib/journal";
 import { useTip } from "./FlowTips";
 import { ChartZoom } from "../ChartZoom";
+import { dateFormat } from "../../lib/format";
 
 const KEY = ["lab-journal"];
 const PAGE = 25;          // trades listed at first; the numbers above always use every trade
 const getJournal = () => apiGet<Journal>("/api/lab/journal");
-const dmy = (iso: string) => new Date(iso.slice(0, 10) + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const dmy = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso.slice(0, 10) + "T00:00:00"));
 const tone = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "gain" : "loss");
 const errText = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.message : "Could not save. Try again.");
 

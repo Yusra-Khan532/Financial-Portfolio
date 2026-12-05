@@ -50,11 +50,11 @@ describe("task #519: no 'G' anywhere on the Mutual Fund Screener", () => {
     expect(f.length).toBe(3);
     for (const x of f) { expect(x.getAttribute("title")).toContain(GROWTH_RETURNS_LABEL); expect(x.querySelector(".sr-only")!.textContent).toContain(GROWTH_RETURNS_LABEL); }
   });
-  it("Gold: the IDCW row's Mutual Fund Score shows 59.1, not 59.1G, and still says in its hover text whose score it is", () => {
+  it("Gold: the IDCW row's Mutual Fund Score shows 59 (59.1 as a whole number, task #542 item 54), not 59G, and still says in its hover text whose score it is", () => {
     const { container } = table(true);
     const cells = container.querySelectorAll(".mfs-cell");
     expect(cells.length).toBe(2);
-    expect(cells[1].querySelector(".mfs-pv")!.textContent).toBe("59.1");
+    expect(cells[1].querySelector(".mfs-pv, .sbx-n")!.textContent).toBe("59");
     expect(cells[1].getAttribute("title")).toContain(GROWTH_SCORE_LABEL);
     expect(cells[1].querySelector(".sr-only")!.textContent).toContain(GROWTH_SCORE_LABEL);
   });

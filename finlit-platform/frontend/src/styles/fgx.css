@@ -81,7 +81,10 @@ button.fgx-kpi { cursor: pointer; } button.fgx-kpi:hover { border-color: var(--g
 .fgx-side .ss-actions { display: none; }
 .fgx-fl .sx-bulk .mf-count { margin: 0; color: var(--text); }
 .fgx-go { width: 32px; } .fgx-go a { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-ctl); color: var(--muted); } .fgx-go a:hover { color: var(--gold); background: var(--s2); }
-.mfu-table .mf-name small { display: block; }
+/* task #542 (item 37): the fund house under the fund name in small text. The fund list's rule .mf-table tbody th.mf-name { display: flex } (mf.css, for its tick,
+   star and name) reached this table too and set the house beside the name in a narrow column ("Aditya Birla Sun Life" on three lines). */
+.mf-table.mfu-table tbody th.mf-name { display: table-cell; vertical-align: middle; }
+.mfu-table .mf-name small { display: block; margin-top: 2px; font-size: var(--fs-12); font-weight: 400; line-height: 1.35; color: var(--muted); }
 .fgx-fl .scr-t th.num, .fgx-fl .scr-t td.num { text-align: right; } .fgx-fl .scr-t th:not(.num) { text-align: left; }
 .fgx-fl .scr-t th { cursor: default; } .fgx-fl .scr-t td { padding: 9px 12px; border-top: 1px solid var(--border); white-space: nowrap; }
 @media (max-width: 1000px) {

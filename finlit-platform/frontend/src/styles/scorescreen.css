@@ -264,3 +264,10 @@
    layer above the whole body, and the gaps in the coloured group row are opaque, so no row ever shows through or slides over it. */
 .tw-pin table.sx-t thead { position: relative; z-index: 7; }
 .tw-pin table.sx-t thead tr:not(.gh) th, .tw-pin table.sx-t thead .gh.tg-row th:not([data-g]) { background-color: var(--ov-surface); }   /* --s1 is see-through on the dark page bands; --ov-surface is always opaque (overlay.css) */
+/* Task #542 (item 53): the locked example table behind "Unlock with Gold" has its own fixed column widths (it borrowed the results table's 40 px first
+   column, so the company names printed over the Prism pills); a long name is cut with an ellipsis inside its own column. */
+.sx-ex .sxe-t { table-layout: fixed; width: 100%; min-width: 980px; }
+.sx-ex .sxe-t .sxe-co { width: 210px; } .sx-ex .sxe-t .sxe-pz { width: 136px; } .sx-ex .sxe-t .sxe-pt { width: 104px; } .sx-ex .sxe-t .sxe-tc { width: 128px; }
+.sx-ex .sxe-t th, .sx-ex .sxe-t td { overflow: hidden; text-overflow: ellipsis; }
+.sx-ex .sxe-t td:first-child .co, .sx-ex .sxe-t td:first-child .co > span { display: block; min-width: 0; }
+.sx-ex .sxe-t td:first-child b, .sx-ex .sxe-t td:first-child small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }

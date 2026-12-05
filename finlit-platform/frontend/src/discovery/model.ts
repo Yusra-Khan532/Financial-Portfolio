@@ -14,6 +14,7 @@ import { useSectorBoard } from "../lib/sectors";
 import { useLeadershipList } from "../lib/leadership";
 import { stateWord } from "../lib/sectors";
 import { SIZE_WORD, sizeOfRow, type CompanySize } from "../lib/companySize";
+import { dateFormat } from "../lib/format";
 
 export type Filing = { s: string; n: string; d: string; e: string; el: string; t: string; l: string | null };
 export type BoardRow = {
@@ -77,7 +78,7 @@ export function addMonthsLocal(day: string, m: number): Date {
   const [y, mo, d] = day.split("-").map(Number);
   return new Date(y, mo - 1 + m, d);
 }
-export const fmtLocal = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+export const fmtLocal = (d: Date) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(d);
 
 export const slug = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const sizeOf = (r: Pick<DRow, "sz">): CompanySize | null => r.sz;
@@ -98,7 +99,7 @@ export const crore = (v: number | null) => (v == null ? "−" : "₹" + Math.rou
 export const fmtDate = (d: string | null | undefined) => {
   if (!d) return "";
   const x = new Date(d.length === 10 ? d + "T00:00:00" : d);
-  return Number.isNaN(x.getTime()) ? "" : x.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  return Number.isNaN(x.getTime()) ? "" : dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(x);
 };
 export const codeOf = (s: string) => (/^\d{6}$/.test(s) ? "BSE " + s : s);
 /** Whole days from a reading's date to today (or to `to`); null when the date is not known. */

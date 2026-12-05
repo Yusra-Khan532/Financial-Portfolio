@@ -17,6 +17,7 @@ import { BETA_RANGE_WORD, MINUS, ShowAll, SortHead, betaRangeWord, capRows, coun
 import { RANGE_EDGES, type RangeKey } from "../../lib/eqRisk";
 import type { Card } from "../../lib/pulsePack";
 import { leftOutLine, type BetaBand, type FundRisk, type MfRisk } from "../../lib/mfPack";
+import { dateFormat } from "../../lib/format";
 import "../../portfolio/pack/risk-pack.css";
 import "./mf-risk389.css";
 
@@ -92,7 +93,7 @@ export function GlanceSection({ rk }: { rk: MfRisk }) {
   const lede = riskLede(rk), to = rk.own?.to ?? rk.bench.to;
   return (
     <Section id="mfp-glance" hide title="Risk at a glance" help="Four figures, each against the Nifty 500: the swing and the worst fall over 3 years of daily NAVs, the 10 worst weeks of the past year, and how much the list moves with its markets, each fund against its own benchmark." how="Each figure sits beside the Nifty 500's; the line under it says whether the list has been calmer or bumpier."
-      sub={`${rk.basis === "value" ? "Funds weighted by the value of your units" : "Each fund counts the same until a fund has units"} · swing and worst fall from daily NAVs over 3 years; beta and weekly figures from the past year, to ${new Date(to + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}.`}>
+      sub={`${rk.basis === "value" ? "Funds weighted by the value of your units" : "Each fund counts the same until a fund has units"} · swing and worst fall from daily NAVs over 3 years; beta and weekly figures from the past year, to ${dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(to + "T00:00:00"))}.`}>
       {lede && <p className="eqr-lede"><b>{lede.lead}</b> {lede.rest}</p>}
       {rk.list.why && <p className="sp-note">{rk.list.why}</p>}
       {/* task #493 (C3): why the funds count the same when one with units has no NAV, and the funds with no units this tab leaves out, by name */}

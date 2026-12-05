@@ -1,7 +1,7 @@
 // The hero of a Prism report: company, the signature prism ring (four equal arcs, fill = score), chips, coverage, actions
 // and a score scale with the label thresholds. Status is always written in words next to any colour.
 import { Icon } from "../../../lib/icons";
-import { dateIN } from "../../../lib/format";
+import { dateIN, dateFormat } from "../../../lib/format";
 import {
   PRISM_NAME, PRISM_NOTE, MISSING_WORDS, allFiguresIn, notRatedReason, ringWhy, STATUS_TEXT, STATUS_WORD, isRated, labelTone, partInfo, ringSentence, score1, statementWord,
   type PrismRating, type PrismReport,
@@ -15,7 +15,7 @@ import { codeText } from "../../../lib/companyLabel";
 export const istTime = (iso: string | null | undefined, withDate = true) => {
   if (!iso) return "—";
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? iso : d.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", ...(withDate ? { day: "numeric", month: "short", year: "numeric" } : {}), hour: "numeric", minute: "2-digit" }) + " IST";
+  return Number.isNaN(d.getTime()) ? iso : dateFormat({ timeZone: "Asia/Kolkata", ...(withDate ? { day: "numeric", month: "short", year: "numeric" } : {}), hour: "numeric", minute: "2-digit" }).format(d) + " IST";
 };
 
 export type ReportActions = {

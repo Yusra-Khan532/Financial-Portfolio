@@ -49,16 +49,16 @@ describe("SPEC §3 on an open screen: the Prism score panel", () => {
   it("rating words, ranges and five trend words, with counts; the button counts what is on and Clear score filters leaves the rest", () => {
     render(<F />);
     fireEvent.click(screen.getByRole("button", { name: "Prism score" }));
-    expect(labels(screen.getByRole("group", { name: "Prism fundamental rating" }))).toEqual(["Strong1", "Healthy1", "Average0", "Weak1", "Poor0", "Not rated0"]);
+    expect(labels(screen.getByRole("group", { name: "FinLit Prism" }))).toEqual(["Strong1", "Healthy1", "Average0", "Weak1", "Poor0", "Not rated0"]);
     expect((screen.getByRole("checkbox", { name: /^Average/ }) as HTMLInputElement).disabled).toBe(true);
-    fireEvent.click(within(screen.getByRole("group", { name: "Prism fundamental rating" })).getByRole("checkbox", { name: /^Strong/ }));
+    fireEvent.click(within(screen.getByRole("group", { name: "FinLit Prism" })).getByRole("checkbox", { name: /^Strong/ }));
     fireEvent.change(screen.getByLabelText("Risk from"), { target: { value: "65" } });
     fireEvent.change(screen.getByLabelText("Valuation to"), { target: { value: "250" } });
     fireEvent.click(within(screen.getByRole("group", { name: "Short term technical view" })).getByRole("checkbox", { name: /^Uptrend/ }));
     expect(barParams(last)).toEqual(["pl=strong", "zvmax=100", "zrmin=65", "st5=u"]);
     expect(screen.getByRole("button", { name: "Prism score · 4" })).toBeTruthy();
     expect(barCount(last)).toBe(4);
-    expect(screen.getByRole("group", { name: "Filters on" }).textContent).toMatch(/Prism rating: Strong.*Valuation: 100 or less.*Risk: 65 or more.*Short term: Uptrend/);
+    expect(screen.getByRole("group", { name: "Filters on" }).textContent).toMatch(/FinLit Prism: Strong.*Valuation: 100 or less.*Risk: 65 or more.*Short term: Uptrend/);
     fireEvent.click(screen.getByRole("button", { name: "Clear score filters" }));
     expect(barParams(last)).toEqual([]);
   });

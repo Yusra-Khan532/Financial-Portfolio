@@ -1,3 +1,4 @@
+import { dateFormat } from "./format";
 // Trading Lab > Order Flow > Risk read-out: the answer of /api/lab/risk/{symbol} (backend finlit/lab/risk.py) and the plain words for it.
 // Describe, never advise: every figure is how the price moved in the past, with its window; none says what to do.
 
@@ -29,7 +30,7 @@ export type Risk = {
 export const NOTE = "Measures of how the stock moved in the past; not a forecast or a recommendation.";
 
 /** "26 Nov 2026" from an ISO day, whatever the reader's time zone. */
-export const day = (iso: string | null | undefined) => (iso ? new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—");
+export const day = (iso: string | null | undefined) => (iso ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00")) : "—");
 export const pct = (v: number | null | undefined, d = 2) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}%`);
 export const pctU = (v: number | null | undefined, d = 1) => (v == null ? "—" : `${v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}%`);
 export const num = (v: number | null | undefined, d = 2) => (v == null ? "—" : `${v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}`);

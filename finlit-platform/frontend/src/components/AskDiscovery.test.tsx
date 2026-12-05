@@ -54,7 +54,7 @@ describe("Discovery (task #221)", () => {
     const list = await screen.findByRole("list", { name: "Discovery themes" });
     const names = within(list).getAllByRole("button").map((b) => b.querySelector("b")!.textContent);
     expect(names).toEqual(["Defence & Aerospace", "Solar Technology", "Nuclear Energy"]);
-    expect(within(list).getByRole("button", { name: /Defence & Aerospace.*2 companies · 1 more mention it.*Bharat Shield Ltd, Sky Avionics Ltd.*4 filings in 90 days: 3 positive, 1 negative tone/ })).toBeTruthy();
+    expect(within(list).getByRole("button", { name: /Defence & Aerospace.*2 companies · 1 more mentions it.*Bharat Shield Ltd, Sky Avionics Ltd.*4 filings in 90 days: 3 positive, 1 negative tone/ })).toBeTruthy();
     expect((within(list).getByRole("button", { name: /Nuclear Energy/ }) as HTMLButtonElement).disabled).toBe(true);
     expect(screen.getByText(/3 companies placed, updated 18 Nov 2026/)).toBeTruthy();
     expect(screen.getByText(/not proof of material business exposure/)).toBeTruthy();

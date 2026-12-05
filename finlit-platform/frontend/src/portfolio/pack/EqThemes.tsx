@@ -13,7 +13,9 @@ import { NO_FILTERS, filterThemes, filtersOn, stageCounts, type ThemeFilters } f
 import { isUp, joinRows, med, slug, type Board, type DRow } from "../../discovery/model";
 import type { Card } from "../../lib/pulsePack";
 import { Insights } from "./EquityPack";
+import { dateFormat } from "../../lib/format";
 import "./eq-themes.css";
+import { ExtMark } from "../../lib/icons";
 
 type URowish = Parameters<typeof joinRows>[1];
 export type ThemeLine = { name: string; short: string; slug: string; n: number; also: number; m3: number | null; up: number; /** companies of the theme with a long-term trend reading (none on a plan without Prism) */ rated: number; /** companies of the theme listed with prices (task #323) */ listed: number; mine: { s: string; r3m: number | null; st: string }[]; mention: string[] };
@@ -112,7 +114,7 @@ export function YourThemes({ v, list, onList, counts, label, onShow, theme, voic
   const cards = useMemo(() => (v ? themeCards(v, label, voice) : []), [v, label, voice]);
   const L = voice === "list";
   const F = useThemesFilter(v, list, L);
-  const day = v?.updated ? new Date(v.updated).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : null;
+  const day = v?.updated ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(v.updated)) : null;
   const co = (s: string) => <Link key={s} to={`/stocks/${encodeURIComponent(s)}`}>{label(s)}</Link>;
   return (
     <Section id="eq-themes" hide title={L ? "Themes on this list, from Discover" : "Your themes, from Discover"} help={`The themes Discover reads from each company's newest investor presentation, for the companies on ${L ? "this" : "your"} list.`} how="A theme comes from the words of a company's own presentation; it is not proof of business in it."
@@ -122,7 +124,7 @@ export function YourThemes({ v, list, onList, counts, label, onShow, theme, voic
           <button type="button" aria-pressed={list === "shares"} onClick={() => onList("shares")}>Your shares <b>{counts.shares.placed} of {counts.shares.total}</b></button>
           <button type="button" aria-pressed={list === "watch"} onClick={() => onList("watch")}>Watchlists <b>{counts.watch.placed} of {counts.watch.total}</b></button></span>}
         {day && <span className="eqh-asof">Read from each company's newest investor presentation, to {day}</span>}
-        <Link className="eqh-all" to="/discover">All themes in Discover ↗</Link>
+        <Link className="eqh-all" to="/discover">All themes in Discover<ExtMark /></Link>
       </div>
       {!v ? <p className="sp-note">Reading Discover's themes…</p> : !v.placed ? <p className="sp-empty">None of {list === "shares" ? "your shares" : L ? "the companies on this list" : "your watchlist names"} is placed in a Discover theme yet. A company is placed once FinLit reads its newest investor presentation.</p> : <>
         <div className="eqh-chips" role="list">

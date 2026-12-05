@@ -7,9 +7,13 @@ const tsx = readFileSync(join(__dirname, "Compare.tsx"), "utf8");
 const css = readFileSync(join(__dirname, "..", "styles", "tools.css"), "utf8");
 
 describe("Peer Comparison header (#116)", () => {
-  it("has the analytics icon, the heading and the subtitle on the left", () => {
-    expect(tsx).toContain('<span className="cmp-peer-ic" aria-hidden="true"><Icon name="bars" /></span>');
-    expect(tsx).toContain("<b>Peer Comparison</b><small>Compare key financial &amp; valuation metrics across companies</small>");
+  // task #542 (copy, item 112): the sticky bar shows only the chosen companies: no "Peer Comparison" label, line or icon (they were the bar's first third)
+  it("shows only the chosen companies: no Peer Comparison label, subtitle or icon", () => {
+    expect(tsx).not.toContain("Peer Comparison</b>");
+    expect(tsx).not.toContain("cmp-peer-t");
+    expect(tsx).not.toContain("cmp-peer-ic");
+    expect(css).not.toMatch(/\.cmp-peer-(t|ic)\b/);
+    expect(tsx).toContain('<div className="cmp-peer" ref={peerRef} role="region" aria-label="Companies being compared">');
   });
   it("shows each chosen company as a chip with its colour mark and a remove button, only when two or more are chosen", () => {
     expect(tsx).toMatch(/const showPeer = picked\.length >= 2;/);
@@ -19,7 +23,6 @@ describe("Peer Comparison header (#116)", () => {
   });
   it("is sticky under the site bar, with a subtle divider, and the names row of each tab sticks under it", () => {
     expect(css).toMatch(/\.cmpw \.cmp-peer \{ position: sticky; top: var\(--cmp-top, 62px\);/);
-    expect(css).toMatch(/\.cmpw \.cmp-peer-t \{[^}]*border-right: 1px solid var\(--peer-line\)/);
     expect(css).toMatch(/\.cmpw \.mt-h, \.cmpw \.sp-h \{ top: calc\(var\(--cmp-top, 62px\) \+ var\(--cmp-peer, 0px\) \+ 8px\); \}/);
     expect(tsx).toContain('w.style.setProperty("--cmp-peer"');
   });

@@ -21,7 +21,7 @@ export function counts(terms: Term[], topics: string[]): Counts {
 /** The four tiles under the search box. */
 export const tiles = (c: Counts) => [
   { k: "Terms", v: c.terms, s: "from A to Z" }, { k: "Topics", v: c.topics, s: "pick one on the left" },
-  { k: "New this update", v: c.added, s: "including the team's 1,000-term glossary" }, { k: "Updated this update", v: c.updated, s: "renamed or rewritten" },
+  { k: "New this update", v: c.added, s: "including the team's 1,000-term glossary" }, { k: "Rewritten this update", v: c.updated, s: "renamed or rewritten" },
 ];
 /** The three big buttons: Browse A to Z, FinLit words, New and updated. */
 export const tabs = (c: Counts): { id: Tab; title: string; sub: string }[] => [

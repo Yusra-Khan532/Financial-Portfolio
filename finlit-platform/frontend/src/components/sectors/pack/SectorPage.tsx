@@ -23,6 +23,7 @@ import type { IndustryYear } from "../../../lib/sectorExtra";
 import type { RankPoint, RotationCard } from "../../../lib/rotation";
 import type { StateKey } from "../../../lib/sectorHistory";
 import { BOX, MEANING, WORD, howStrong, keyOf, short } from "../../../lib/pulsePack";
+import { CAN_COME_NEXT, STATE_LEGEND } from "../../../lib/industryPack";
 import { titleOf } from "../../../lib/companyLabel";
 import { pct as weightPct } from "../../../lib/yourSectors";
 import { CoLogo } from "../../CoLogo";
@@ -30,6 +31,7 @@ import { LockedBlock } from "../Parts";
 import { BoxChip, SECTOR_KIND_WORD, StateChip, Tip, Wallet } from "./Common";
 import { FewInds, LETTER, OneSub, PEER_ORDER, fewIn, type Few, QUARTER_ORDER, Rb, SIZE_ORDER, SubPanel, maxAbs, signedPct, subReading, useSort, type SortCol } from "./FullParts";
 import { AlertBell } from "./SectorAlert";
+import { ExtMark } from "../../../lib/icons";
 
 // ------------------------------------------------------------------------------------------------ kinds, links and words
 export type Kind = "sector" | "industry";
@@ -193,7 +195,7 @@ function TickerCard({ info, root }: { info: Map<string, CardInfo>; root: RefObje
       {c && <><b>{s?.tick ?? c.sym.replace(/^\d+$/, "")}</b>{s?.name && <span className="spx-hc-n">{s.name}</span>}
         {s && <span className="spx-hc-r">{s.group}{s.sub ? ` · ${s.sub}` : ""}</span>}
         {s && s.r6 != null && <span className="spx-hc-f"><em className={s.r6 >= 0 ? "up" : "dn"}>{signedPct(s.r6)}</em> in 6 months{s.q ? ` · ${s.q}` : ""}{s.peer ? ` · ${s.peer}` : ""}</span>}
-        <span className="spx-hc-go">Opens the company report ↗</span></>}
+        <span className="spx-hc-go">Opens the company report<ExtMark /></span></>}
     </div>
   );
 }
@@ -398,7 +400,7 @@ function YearSec({ p, y, yErr, name }: { p: IndustryPage; y: IndustryYear | unde
       <div className="spx-ss-h"><div><h2 id="spx-h-year">A year of {name}</h2><p>Out of every 100 counted {name.toLowerCase()} stocks, how many were rising each day; under it, the state Sector Pulse gave it that day.</p></div></div>
       {y && y.dates.length > 1 ? <>
         <YearChart y={y} name={name} hl={hl} onHl={setHl} />
-        <ul className="spx-yk">{(["sold_off", "crash", "bouncing", "rising", "losing", "no_signal"] as StateKey[]).map((s) => <li key={s}><i className={"spx-sw spx-s-" + LETTER[s]} />{WORD[s]}</li>)}</ul>
+        <ul className="spx-yk">{STATE_LEGEND.map((s) => <li key={s}><i className={"spx-sw spx-s-" + LETTER[s]} />{WORD[s]}</li>)}</ul>
       </> : <p className="spx-faint">{yErr ? "The year's daily readings could not be read just now; the state, the box and the stocks below are today's." : y ? "There is not a year of readings for it yet." : "Reading the year…"}</p>}
       <div className="spx-yg">
         <div className="spx-yg-l"><h3>What happened, in order</h3>
@@ -406,7 +408,7 @@ function YearSec({ p, y, yErr, name }: { p: IndustryPage; y: IndustryYear | unde
             : <p className="spx-faint">{y ? "No turning points in the last 12 months." : "The moments come with the year's readings."}</p>}</div>
         <div className="spx-yg-r"><h3>Where it is in the cycle</h3>
           <ol className="spx-cyc">{CYCLE.map((c, i) => { const isHere = i === idx, next = idx > -1 && i === (idx + 1) % 4; return (
-            <li key={c} className={isHere ? "is-here" : next ? "is-next" : undefined} aria-current={isHere ? "step" : undefined}><i className={"spx-sw spx-s-" + LETTER[c]} /><b>{WORD[c]}</b>{isHere ? <em>{name} is here</em> : next ? <em>usually next</em> : null}</li>); })}</ol>
+            <li key={c} className={isHere ? "is-here" : next ? "is-next" : undefined} aria-current={isHere ? "step" : undefined}><i className={"spx-sw spx-s-" + LETTER[c]} /><b>{WORD[c]}</b>{isHere ? <em>{name} is here</em> : next ? <em>{CAN_COME_NEXT}</em> : null}</li>); })}</ol>
           {idx < 0 && <p className="spx-watch">{name} is in none of the four now: {WORD[k].toLowerCase()}.</p>}
           <p className="spx-watch"><b>What to watch:</b> {WATCH[k]}</p>
           {order.length > 0 && <>

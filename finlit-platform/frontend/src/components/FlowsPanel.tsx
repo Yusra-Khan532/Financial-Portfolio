@@ -20,11 +20,11 @@ export function FlowsPanel({ sessions = 30, className = "" }: { sessions?: numbe
     <section className={`flp ${className}`} aria-labelledby="flpT">
       <div className="flp-h"><h2 id="flpT">FII / DII flows</h2><span>{dateIN(l.d)} · {ageLabel(l.d, f.today)}{l.mood ? ` · ${l.mood}` : ""}</span></div>
       <div className="flp-two">
-        <div><span>FII / FPI net</span><b className={cls(l.fii.net)}>{arrow(l.fii.net)}{inr(l.fii.net)}</b><small>{streakText(f.streaks.fii)}</small></div>
-        <div><span>DII net</span>{l.dii?.net != null ? <><b className={cls(l.dii.net)}>{arrow(l.dii.net)}{inr(l.dii.net)}</b><small>{streakText(f.streaks.dii)}</small></> : <><b>—</b><small>Not published to us</small></>}</div>
+        <div><span>FII / FPI net</span><b className={cls(l.fii.net)}>{arrow(l.fii.net)}{inr(l.fii.net, { sign: true })}</b><small>{streakText(f.streaks.fii)}</small></div>
+        <div><span>DII net</span>{l.dii?.net != null ? <><b className={cls(l.dii.net)}>{arrow(l.dii.net)}{inr(l.dii.net, { sign: true })}</b><small>{streakText(f.streaks.dii)}</small></> : <><b>—</b><small>Not published to us</small></>}</div>
       </div>
       <div className="flp-meta">
-        <span>Last {f.last30.days} sessions: FII <b className={cls(f.last30.fii)}>{inr(f.last30.fii)}</b>{f.last30.dii != null && <> · DII <b className={cls(f.last30.dii)}>{inr(f.last30.dii)}</b></>}</span>
+        <span>Last {f.last30.days} sessions: FII <b className={cls(f.last30.fii)}>{inr(f.last30.fii, { sign: true })}</b>{f.last30.dii != null && <> · DII <b className={cls(f.last30.dii)}>{inr(f.last30.dii, { sign: true })}</b></>}</span>
       </div>
       <MiniBars rows={rows.map((d) => ({ d: d.d, v: d.fii.net }))} name="FII" />
       {st !== "none" && <MiniBars rows={rows.map((d) => ({ d: d.d, v: d.dii?.net ?? null }))} name="DII" />}

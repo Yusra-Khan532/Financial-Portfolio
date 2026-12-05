@@ -14,7 +14,7 @@ describe("Mutual funds scheme table (task #341 PR D)", () => {
     expect(css).toMatch(/\.mf-list \.tw-tall thead th:first-child \{ z-index: 5; \}/);
   });
   it("scheme names at most two lines with the full name on hover; figures at 13px", () => {
-    expect(tsx).toContain("<Link to={`/funds/${r.code}`} title={r.name}>{r.name}</Link>");
+    expect(tsx).toContain("<Link to={`/funds/${r.code}`} title={displayName(r.name)}>{displayName(r.name)}</Link>");   // task #542 item 12: names in capitals, for display
     expect(css).toMatch(/\.mf-list \.mf-table \.mf-nm > a \{ display: -webkit-box; -webkit-line-clamp: 2;/);
     expect(css).toMatch(/\.mf-list \.mf-table td\.num \{ font-size: var\(--fs-13\); \}/);
   });

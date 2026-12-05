@@ -67,7 +67,7 @@
 .dcx-ihs{flex:1;font:var(--fs-13) var(--sans);color:var(--faint)}
 .dcx-g{border:0;margin:0;padding:12px 0 4px;min-width:0}
 .dcx-g+.dcx-g{border-top:1px solid var(--border)}
-.dcx-g legend{float:left;width:100%;padding:0;margin:4px 0 8px;font:700 var(--fs-12)/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.dcx-g legend{float:left;width:100%;padding:0;margin:4px 0 8px;font:600 var(--fs-12)/1.25 var(--sans);color:var(--muted)}   /* task #542 (copy, item 116): sentence case as written, not set in capitals */
 .dcx-g legend+*{clear:left}
 .dcx-f{display:grid;grid-template-columns:minmax(0,1fr) 128px;align-items:center;gap:6px 12px;margin:0 0 14px;min-width:0}
 .dcx-f>.dcx-h,.dcx-f>.dcx-lk,.dcx-f>.dcx-capm-l{grid-column:1/-1}
@@ -104,7 +104,7 @@
 .dcx-seg button{appearance:none;flex:1;border:0;background:var(--bg);cursor:pointer;padding:8px 6px;font:600 var(--fs-13) var(--sans);color:var(--muted)}
 .dcx-seg button+button{border-left:1px solid var(--border)}
 .dcx-seg [aria-checked=true]{background:var(--text);color:var(--bg)}
-.dcx-sw{display:flex;align-items:center;gap:10px;margin:2px 0 10px;cursor:pointer;font:600 var(--fs-14) var(--sans);color:var(--text)}
+.dcx-sw{position:relative;display:flex;align-items:center;gap:10px;margin:2px 0 10px;cursor:pointer;font:600 var(--fs-14) var(--sans);color:var(--text)}
 .dcx-sw input{position:absolute;opacity:0;width:1px;height:1px}
 .dcx-swk{width:32px;height:20px;border-radius:var(--ui-r-pill);background:var(--s3);position:relative;flex:none;transition:background .15s}
 .dcx-swk::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--s1);box-shadow:0 1px 2px #0003;transition:transform .15s}
