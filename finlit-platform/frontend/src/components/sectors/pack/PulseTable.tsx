@@ -1,6 +1,7 @@
 // Sector Pulse, Full table view, as the "FinLit final pages" pack draws it (13 Nov 2026, docs/design/finlit-final-pages/06-sector-pulse-full-table.jpg): three cards, then
 // "Every industry, every number": filters, the 6-month chart key, one row per industry grouped by state, and each row opens to its stocks (Platinum), best 6 months
 // first, with two insights. Every figure is the server's. Describes, never advises.
+import { SecH } from "./SecHead";
 import { Fragment, useMemo, useRef, useState } from "react";
 import { usePinnedHead } from "../../../lib/pinnedHead";
 import { Link, useNavigate } from "react-router";
@@ -103,7 +104,7 @@ export function PulseTable({ b, h, mine }: { b: Board; h: SectorHistory | undefi
   return (
     <>
       <section className="sp-sec" aria-labelledby="sp-every">
-        <div className="sp-sec-h"><div><h2 id="sp-every">{tw("Every industry, every number")}<Tip text={tw("Every industry, every number. Every group with a reading on one table: its state and since when, how many of its counted stocks are above their short, medium and longer trend, how far it is below its 1-year high, its Sector Rotation box and the last bounce.")} label={tw("About “Every industry, every number”")} /></h2><p className="sp-sub">{tw("Grouped by state. Click any industry to see the stocks inside it, strongest 6 months first.")}</p></div></div>{/* task #333 (file 30): Download CSV removed; no plan offers downloads (Pranjal, 23 Nov 2026) */}
+        <SecH id="sp-every" title={<>{tw("Every industry, every number")}<Tip text={tw("Every industry, every number. Every group with a reading on one table: its state and since when, how many of its counted stocks are above their short, medium and longer trend, how far it is below its 1-year high, its Sector Rotation box and the last bounce.")} label={tw("About “Every industry, every number”")} /></>} sub={<p className="sp-sub">{tw("Grouped by state. Click any industry to see the stocks inside it, strongest 6 months first.")}</p>} />{/* task #333 (file 30): Download CSV removed; no plan offers downloads (Pranjal, 23 Nov 2026) */}
         <div className="sx-src sx-colset" role="group" aria-label="Columns"><span>Columns</span>
           <button type="button" aria-pressed={cols === "key"} onClick={() => setCols("key")}>Key figures</button><button type="button" aria-pressed={cols === "all"} onClick={() => setCols("all")}>All columns</button></div>
         <div className="sp-filters" role="group" aria-label="Show">{filters.map(([k, label, ct]) => <button key={k} type="button" className={"sp-fbtn" + (f === k ? " on" : "")} aria-pressed={f === k} onClick={() => setF(k)}>{k === "yours" && <Wallet small />}{label}{ct != null && <> <span className="ct">{ct}</span></>}</button>)}</div>
@@ -179,12 +180,11 @@ export function TooSmallFull({ b, inFold }: { b: Board; inFold?: boolean }) {
 }
 export function StandoutsFull({ b, mine }: { b: Board; mine?: Set<string> }) {
   const f = b.leader_flags;
-  if (f == null) return <section className="sp-sec" aria-labelledby="sp-stand-f"><h2 id="sp-stand-f">Standout stocks</h2><LockedBlock plan="silver" name="Platinum" title="The standout stocks are part of the Platinum plan">{tw("Platinum lists every stock at a new 1-year high inside a weak industry.")}</LockedBlock></section>;
+  if (f == null) return <section className="sp-sec" aria-labelledby="sp-stand-f"><SecH bare id="sp-stand-f" title="Standout stocks" /><LockedBlock plan="silver" name="Platinum" title="The standout stocks are part of the Platinum plan">{tw("Platinum lists every stock at a new 1-year high inside a weak industry.")}</LockedBlock></section>;
   const c = standoutCounts(f);
   return (
     <section className="sp-sec" aria-labelledby="sp-stand-f">
-      <h2 id="sp-stand-f">Standout stocks: {f.length}<Tip label="About “Standout stocks”" text={tw("Standout stocks. Stocks at a new 1-year high while their industry is still well below its own high. They are holding up better than their neighbours.")} /></h2>
-      <p className="sp-sub">{tw("Stocks at a 1-year high while their industry is still well below its own high.")}</p>
+      <SecH bare id="sp-stand-f" title={<>Standout stocks: {f.length}<Tip label="About “Standout stocks”" text={tw("Standout stocks. Stocks at a new 1-year high while their industry is still well below its own high. They are holding up better than their neighbours.")} /></>} sub={<p className="sp-sub">{tw("Stocks at a 1-year high while their industry is still well below its own high.")}</p>} />
       <div className="sp-two sp-two-tight">
         <div className="sp-sumc sp-good-bg"><b>Strong <span className="ct">{c.strong}</span></b><Tip label="About “Strong”" text={tw("Strong standout. The stock is at a 1-year high while its industry is still far below its own high. It stands out the most.")} /><p>{tw("Industry far below its high, so the stock stands out the most.")}</p></div>
         <div className="sp-sumc sp-watch-bg"><b>Early <span className="ct">{c.early}</span></b><Tip label="About “Early”" text={tw("Early standout. The stock is at a 1-year high while its industry is somewhat below its own high.")} /><p>{tw("Industry somewhat below its high.")}</p></div>
@@ -214,8 +214,7 @@ export function SixMonths({ h }: { h: SectorHistory }) {
   return (
     <Hideable id="pack.sp-six" title={tw("Six months of every industry")}>
     <section className="sp-sec" aria-labelledby="sp-six">
-      <div className="sp-sec-h"><div><h2 id="sp-six">{tw("Six months of every industry")}<Tip label={`About “${tw("Six months of every industry")}”`} text={tw("Each industry's state at every Friday close for six months: one row per industry, one square per Friday. The outlined column is the latest close.")} /></h2>
-        <p className="sp-sub">{tw("One row per industry, one square per Friday. The outlined column is today. Rows are sorted by today's state.")}</p></div></div>
+      <SecH id="sp-six" title={<>{tw("Six months of every industry")}<Tip label={`About “${tw("Six months of every industry")}”`} text={tw("Each industry's state at every Friday close for six months: one row per industry, one square per Friday. The outlined column is the latest close.")} /></>} sub={<p className="sp-sub">{tw("One row per industry, one square per Friday. The outlined column is today. Rows are sorted by today's state.")}</p>} />
       <ul className="sp-lgd">{(["crash", "bouncing", "rising", "losing", "sold_off", "no_signal"] as StateKey[]).map((k) => <li key={k}><Swatch k={k} />{WORD[k]}</li>)}</ul>
       <Scroll label={tw("six months of every industry")}><svg className="sp-fri" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tw(`Each of ${groupsN(fr.rows.length)} industries' state at ${cols} Friday closes, from ${cols ? dayMon(h.dates[fr.ends[0]]) : ""} to ${cols ? dayMon(h.dates[fr.ends[cols - 1]]) : ""}`)}>
         {fr.ends.map((i, j) => (cols - 1 - j) % 4 === 0 && <text key={i} x={FX + j * FS + 10} y={18} className="sp-fri-d" textAnchor="middle">{dayMon(h.dates[i])}</text>)}

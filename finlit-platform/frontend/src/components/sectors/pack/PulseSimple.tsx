@@ -1,6 +1,7 @@
 // Sector Pulse, Simple view, exactly as the "FinLit final pages" pack draws it (13 Nov 2026, docs/design/finlit-final-pages/05-sector-pulse-simple.jpg): Today in one minute,
 // the market's mood, how your industries are doing, the cycle, all industries by state, the industry map, momentum and strength side by side, standout stocks, which stocks
 // are counted, too small for a reading and the words on the page. Every figure is the server's; the sentences are worked out in lib/pulsePack.ts. Describes, never advises.
+import { SecH } from "./SecHead";
 import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -56,8 +57,7 @@ export function TodayMinute({ b, h, mine = new Set<string>(), noShares = false, 
   const shown = ORDER.filter((k) => k !== "no_signal" || rows.some((r) => keyOf(r) === k));
   return (
     <section className="sp-sec" aria-labelledby="sx-today">
-      <h2 id="sx-today">Today in one minute<Tip text={TODAY_HELP} label="About “Today in one minute”" /></h2>
-      <p className="sp-sub">{tw("What changed in the industries, and what to keep an eye on.")}</p>
+      <SecH bare id="sx-today" title={<>Today in one minute<Tip text={TODAY_HELP} label="About “Today in one minute”" /></>} sub={<p className="sp-sub">{tw("What changed in the industries, and what to keep an eye on.")}</p>} />
       {/* task #448 (02 §1.1, fixes 1 and 4): the two pages cover different spans; closed with ×, it stays closed in this browser */}
       {newHere && <p className="sx-newhere" data-testid="new-here"><span><b>New here?</b> Sector Pulse covers the last few weeks; <Link to={`/sectors/rotation${wordsShow() === "sectors" ? "?show=sectors" : "?show=industries"}`}>Sector Rotation</Link> covers 6 months. So {tw("an industry")} can read differently on each. {onLabels && <button type="button" className="sx-tlink" onClick={onLabels}>What the labels mean</button>}</span>
         <button type="button" className="sx-x" aria-label="Close: New here?" onClick={() => { setNewHere(false); try { localStorage.setItem("finlit-pulse-newhere", "closed"); } catch { /* private window: closed for this view only */ } }}>×</button></p>}

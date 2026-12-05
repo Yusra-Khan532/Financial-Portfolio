@@ -9,6 +9,14 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { PhoneFold } from "../../PhoneFold";
 import { prefs, usePrefs } from "../../../lib/prefs";
+import { StepNumber, useSpxHeads } from "./SecHead";
+
+/** One step's blocks; under SpxHeads its number goes first in the title of its first section (task #537, J1). */
+function StepView({ k, n, children }: { k: string; n: number; children: ReactNode }) {
+  const [el, setEl] = useState<HTMLDivElement | null>(null);
+  const spx = useSpxHeads();
+  return <div className="sx-stepview" id={`sx-step-${k}`} data-step={k} ref={setEl}>{children}{spx && <StepNumber box={el} n={n} />}</div>;
+}
 
 export type Step = { key: string; label: string; content: ReactNode; line: string; dot?: boolean };
 type Mode = "one" | "all";
@@ -98,12 +106,12 @@ export function Steps({ page, view, date, steps, quick, deeper = "Go deeper" }: 
         {anyNew && <p className="sx-newkey"><span className="sx-new-dot" aria-hidden="true" /> New since your last visit</p>}
       </div>
       {mode === "one"
-        ? <div className="sx-stepview" id={`sx-step-${current}`} data-step={current}>{steps[idx].content}{ends(idx)}</div>
+        ? <StepView key={current} k={current} n={idx + 1}>{steps[idx].content}{ends(idx)}</StepView>
         : steps.map((s, i) => (
-          <div key={s.key} className="sx-stepview" id={`sx-step-${s.key}`} data-step={s.key}>
+          <StepView key={s.key} k={s.key} n={i + 1}>
             {i === 0 ? s.content : <PhoneFold page={`steps-${page}-${view}`} id={s.key} title={`${i + 1} ${s.label}`} line={s.line.length > 90 ? s.line.slice(0, 89) + "…" : s.line}>{s.content}</PhoneFold>}
             {ends(i)}
-          </div>))}
+          </StepView>))}
     </>
   );
 }
