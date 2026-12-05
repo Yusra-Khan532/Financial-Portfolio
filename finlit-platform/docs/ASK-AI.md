@@ -516,3 +516,38 @@ The founder asked for a Console button to try ChatGPT (Luna) beside Claude. **Co
   answers are by Claude must be changed if ChatGPT answers members.
 - Tests: `backend/tests/test_ask_engine.py`, `frontend/src/components/admin/AskEngine.test.tsx`, `AnswerCheck.test.tsx`,
   `frontend/src/components/aiFeedbackEngine.test.tsx`.
+
+## The team's question bank (task #538, PDF of 4 Dec 2026)
+
+The PDF "Finance and Economics Question Bank" (596 questions in 26 buckets, 10 intents, 3 data codes, 14 user types, a Resources table per bucket, a
+16-field labelling schema, answer rules and a training-set recipe) is now part of every answer. Files:
+
+- `backend/finlit/ask/qbank.json`: the bank as data (questions with their labels, buckets with scope, covers, askers, data and Resources rows with links,
+  intents, data codes, user types, the "Always" rules, the "Refuse or redirect" table, three gold answers per intent and the refusal examples). The
+  country table (PDF pages 54-55, its own layout) is one row per country with a `country` code; the note gives a country question that country's row.
+- `backend/finlit/ask/qbank.py`: the classifier. Bucket: TF-IDF nearest neighbours over the 596 questions plus each bucket's description and word cues;
+  a named company adds COM; a country adds `CTY-<code>` as a second bucket. Intent and data code: a trained softmax regression (class-weighted, pure
+  Python, weights in `qbank_model.json`, keyed by a hash of the questions; retrain with `python -m finlit.ask.qbank --train` after the bank changes, and
+  a stale file is retrained in memory with a warning), plus rules that win: advice, calculation and how-to cues, and "today / now / latest" forces live.
+  Measured on the bank (bucket leave-one-out, intent and data code 5-fold): bucket 54.9%, bucket or a second bucket 66.1%, intent 61.1%, data code 65.1%,
+  advice 80%. The tests hold these floors. The label feeds `note()`: the "[Question type (the team's question bank): ...]" line that goes with the
+  question (never the cached system prompt): what this kind of answer must and must not do, the data rule (dated, FY with its months), the depth for
+  the user type, the refusal when one applies, the one-small-table allowance for a comparison, the bucket's sources when routing has not named them,
+  and the nearest gold answer as a shape. Greetings and "what's new" get no note.
+- `backend/finlit/ask/service.py` SYSTEM: "Answer rules (the team's question bank ...)", the 14 rules every answer follows. Decided: the standing
+  no-advice rule wins over the bank's EST/OUT items on price targets and ratings; named macro forecasts and consensus estimates are given with their
+  date and source. The bank's closing line ("information, not investment advice") is the panel's disclaimer, so the model does not repeat it.
+- `backend/finlit/ask/guard.py`: a question carrying a card number (Luhn), an Aadhaar number (Verhoeff), an OTP, PIN, MPIN, UPI PIN, CVV or a
+  password with its value is answered at once without the model: the secret never reaches the provider, is not cached, not kept in question memory,
+  and does not use the allowance. An earlier turn with one is sent with it replaced by "[removed]".
+- `frontend/src/components/AnswerText.tsx`: a comparison written as "| measure | A | B |" lines is drawn as a small table that scrolls on its own.
+- Evaluation: `backend/finlit/ask/bankcheck.py` and Console > FinLit AI > Answer check > Questions: "Question bank test set" (102 questions from the
+  frozen 15% test split, two of every refusal kind and advice cases). Each answer gets code checks (dated figures and a source for live and periodic
+  data, what its intent must do, no advice, the right refusal) and a grade by the other engine (ChatGPT grades Claude, Claude grades ChatGPT); the
+  panel shows both engines by kind of question and by bucket, and lists the high-risk answers to read. Migration 169 adds `ask_check_runs.qset`.
+- Training files: `python scripts/qbank_build.py --out <folder>` (from backend/) writes the PDF's set: about 3,950 items (each question with its
+  variants: entity swaps, formal, casual, typos, Hinglish, beginner, analyst, a follow-up; plus advice and refusal cases), at least 15% advice or
+  refusal and 30% live, split 70/15/15 by question ID, in the 16-field schema and as OpenAI chat JSONL and Claude Messages bodies. Gold answers stay
+  empty except the PDF's examples: experts write the static ones and live ones are retrieved at build time with their date. Fine-tuning was not run:
+  OpenAI's supervised fine-tuning is closed to new users (existing eligible accounts until 15 Dec 2026), and there are no expert gold answers yet.
+- Tests: `backend/tests/test_ask_538.py`, `frontend/src/components/AnswerText538.test.tsx`, `frontend/src/components/admin/AnswerCheck538.test.tsx`.
