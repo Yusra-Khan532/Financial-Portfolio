@@ -99,3 +99,33 @@ describe("Sign in after wrong passwords", () => {
     expect(screen.getByRole("link", { name: "Reset your password" })).toBeTruthy();
   });
 });
+
+// Tasks #524 (/login) and #525 (/forgot-password): "Forgot your password?" and the last button sat on the card's bottom edge. Every account card now ends
+// with the same submit block (.auth-submit) and an optional small link line (.auth-alt); the card's own bottom padding is checked in src/styles/loginCard524.test.ts.
+describe("Account cards end the same way (tasks #524, #525)", () => {
+  it("/login: the Sign in button is in the submit block and 'Forgot your password?' is the line right under it, inside the card", () => {
+    const { container } = open("/login");
+    const forgot = screen.getByRole("link", { name: "Forgot your password?" });
+    const line = forgot.closest(".auth-alt");
+    expect(line).toBeTruthy();
+    expect(container.querySelector(".login-card")!.contains(forgot)).toBe(true);
+    expect(screen.getByRole("button", { name: "Sign in" }).closest(".auth-submit")).toBe(line!.previousElementSibling);
+    expect(forgot.getAttribute("href")).toBe("/forgot-password");
+  });
+  it("/login: the Forgot link carries the email already typed, so the next page has it filled in", () => {
+    open("/login");
+    fireEvent.change(screen.getByLabelText(/Email/), { target: { value: "asha@example.com" } });
+    expect(screen.getByRole("link", { name: "Forgot your password?" }).getAttribute("href")).toBe("/forgot-password?email=asha%40example.com");
+  });
+  it("/forgot-password and /reset-password (code and link): the main button is in the same submit block as /login, inside the card", () => {
+    for (const [path, name] of [["/forgot-password", "Send the code"], ["/reset-password?email=a%40b.com", "Change password"], ["/reset-password?token=abc", "Change password"]]) {
+      const { container, unmount } = open(path);
+      const block = screen.getByRole("button", { name }).closest(".auth-submit");
+      expect(block, path).toBeTruthy();
+      expect(container.querySelector(".login-card")!.contains(block), path).toBe(true);
+      unmount();
+    }
+    open("/reset-password?email=a%40b.com");
+    expect(screen.getByRole("button", { name: /Send a new code/ }).closest(".auth-alt")).toBeTruthy();
+  });
+});
