@@ -26,7 +26,7 @@ var B=AREAS,TP={'Free':'f','Gold':'g','Platinum':'p','MF + ETF':'m'};
 var CHK='<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function tag(p){return '<em class="lp-pl lp-tp-'+(TP[p]||'f')+'">'+esc(p)+'</em>'}
-function iBtn(n){var v=!!recOf(n);return '<span class="lp-i'+(v?' has':'')+'" role="button" tabindex="0" data-rec="'+esc(n)+'" aria-label="'+(v?'Watch '+esc(n)+' in a short video':'About '+esc(n))+'" title="'+(v?'Watch a short video':'About this tool')+'">'+(v?PLAY:'i')+'</span>'}
+function iBtn(n){var v=!!recOf(n);return '<span class="lp-i'+(v?' has lp-vb':'')+'" role="button" tabindex="0" data-rec="'+esc(n)+'" aria-label="'+(v?'Watch '+esc(n)+' in a short video':'About '+esc(n))+'" title="'+(v?'Watch a short video':'About this tool')+'">'+(v?PLAY+'<span class="lp-vb-t">Video</span>':'i')+'</span>'}
 function cqRow(n){for(var i=0;i<CQ.G.length;i++)for(var k=0;k<CQ.G[i].rows.length;k++)if(CQ.G[i].rows[k].n===n)return CQ.G[i].rows[k];return null}
 function tags(t){if(t[2]==='Free')return tag('Free');var r=cqRow(t[1]),one=[];if(r){if(r.v[1]&&r.v[1]!=='N'&&t[2]!=='MF + ETF')one.push('MF + ETF');if(r.v[2]&&r.v[2]!=='N')one.push('Equity Portfolio')}return tag(t[2])+(one.length?'<small class="lp-also">or '+one.join(' or ')+'</small>':'')}
 var CROWN='<svg class="lp-crown" viewBox="0 0 24 24" width="15" height="15" role="img" aria-label="FinLit\u2019s own model"><path d="M3 8.2l4.6 3.9L12 5l4.4 7.1L21 8.2 19.3 18H4.7z" fill="currentColor"/></svg>';
