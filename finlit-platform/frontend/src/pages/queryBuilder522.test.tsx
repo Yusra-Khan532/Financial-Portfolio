@@ -90,15 +90,28 @@ describe("typing in Build your query stays light (task #522)", () => {
 });
 
 describe("the box grows without laying the page out twice per key (task #522)", () => {
-  const css = readFileSync(join(process.cwd(), "src/styles/qbuilder.css"), "utf8");
   const src = readFileSync(join(process.cwd(), "src/pages/QueryBuilder.tsx"), "utf8");
-  it("by CSS where the browser can (field-sizing), between the same 120px and 360px", () => {
-    expect(css).toContain("@supports (field-sizing: content) { .qbv .qb-box textarea { field-sizing: content; } }");
-    expect(css).toMatch(/\.qbv \.qb-box textarea \{ min-height: 120px; \}/);
-    expect(css).toMatch(/\.qb-box textarea \{[^}]*max-height: 360px;/);
+  it("measured again only when the text no longer fits, got shorter or lost a line; the same sizing as before (116px to 360px)", () => {
+    expect(src).toContain("if (!shrank && t.style.height && t.scrollHeight <= t.clientHeight) return;");
+    expect(src).toContain('t.style.height = "auto"; t.style.height = Math.min(Math.max(t.scrollHeight, 116), 360) + "px";');
   });
-  it("elsewhere, measured again only when the text no longer fits or got shorter", () => {
-    expect(src).toContain("if (!t || FIELD_SIZING) return;");
-    expect(src).toContain("if (!shorter && t.style.height && t.scrollHeight <= t.clientHeight) return;");
+  it("in the page: keys that still fit leave the height alone; overflowing grows it; deleting a line measures again", () => {
+    page();
+    const t = box();
+    let fits = true;
+    Object.defineProperty(t, "scrollHeight", { configurable: true, get: () => (fits ? 150 : 400) });
+    Object.defineProperty(t, "clientHeight", { configurable: true, get: () => 153 });
+    const mo = new MutationObserver(() => {}); mo.observe(t, { attributes: true, attributeFilter: ["style"] });
+    const writes = () => mo.takeRecords().length;   // each height written ("auto", then the measured px) is one change of the style
+    writes();
+    expect(t.style.height).not.toBe("");          // measured once when the page opened
+    type("ROE > 15");                              // 8 keys that still fit: nothing measured, nothing written
+    expect(writes()).toBe(0);
+    fits = false; type("ROE > 15\nP/E < 20");       // no longer fits: measured, capped at 360px
+    expect(t.style.height).toBe("360px");
+    fits = true; writes();
+    fireEvent.change(t, { target: { value: "ROE > 15" } });   // a line removed: measured again, shrinks back
+    expect(writes()).toBe(2); expect(t.style.height).toBe("150px");
+    mo.disconnect();
   });
 });

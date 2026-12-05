@@ -36,8 +36,6 @@ const PAGE = 50;
 const DRAFT = "finlit-qb-draft";
 const readDraft = () => { try { return localStorage.getItem(DRAFT) || ""; } catch { return ""; } };
 const keepDraft = (t: string) => { try { localStorage.setItem(DRAFT, t); } catch { /* private mode */ } };
-/** Task #522: browsers that size a textarea to its text themselves (CSS field-sizing) need no measuring on each key. */
-const FIELD_SIZING = typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("field-sizing", "content");
 /** A callback that keeps one identity across renders but always runs the latest code, so memoised parts of the page are not re-rendered by it. */
 function useStable<A extends unknown[], R>(fn: (...a: A) => R): (...a: A) => R {
   const ref = useRef(fn);
@@ -306,14 +304,16 @@ export function QueryBuilder() {
   };
   const accept = (o: Opt) => { const r = acceptCompletion(text, comp, o.insert); edit(r.text, r.caret); };
 
-  // task #522: resetting the height to "auto" and reading it back on every key laid the whole page out twice per key. The box now grows by CSS
-  // (field-sizing) where the browser can; elsewhere it is measured again only when the text no longer fits or got shorter.
-  const lastLen = useRef(0);
+  // task #522: resetting the height to "auto" and reading it back on every key laid the whole page out twice per key. The box now keeps its
+  // height while the text still fits, and is measured again (the same way, so it looks exactly as before) only when the text no longer fits,
+  // got shorter or lost a line.
+  const last = useRef({ len: 0, lines: 0 });
   const grow = useCallback(() => {
     const t = taRef.current;
-    if (!t || FIELD_SIZING) return;
-    const shorter = t.value.length < lastLen.current; lastLen.current = t.value.length;
-    if (!shorter && t.style.height && t.scrollHeight <= t.clientHeight) return;
+    if (!t) return;
+    const len = t.value.length, lines = t.value.split("\n").length, shrank = len < last.current.len || lines < last.current.lines;
+    last.current = { len, lines };
+    if (!shrank && t.style.height && t.scrollHeight <= t.clientHeight) return;
     t.style.height = "auto"; t.style.height = Math.min(Math.max(t.scrollHeight, 116), 360) + "px";
   }, []);
   useEffect(grow, [text, grow]);

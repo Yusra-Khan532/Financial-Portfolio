@@ -231,8 +231,6 @@
 .qbv .qb-box { border-radius: var(--r-ctl); }
 .qbv .qb-box textarea, .qbv .qb-mirror { padding: 14px 14px 30px; font: 500 var(--fs-13)/1.7 var(--mono); }
 .qbv .qb-box textarea { min-height: 120px; }
-/* task #522: the box grows with its text by CSS where the browser can (no measuring in script on every key); between 120px and 360px, then it scrolls */
-@supports (field-sizing: content) { .qbv .qb-box textarea { field-sizing: content; } }
 .qbv .qb-box .qb-count { position: absolute; right: 12px; bottom: 8px; z-index: 2; pointer-events: none; font-size: var(--fs-12); }
 .qb-syntax ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; font-size: var(--fs-13); line-height: 1.6; color: var(--muted); }
 .qb-syntax li { position: relative; padding-left: 14px; } .qb-syntax li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--qb-mint); }
