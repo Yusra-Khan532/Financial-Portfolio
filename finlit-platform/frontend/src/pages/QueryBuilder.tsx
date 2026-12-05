@@ -28,6 +28,7 @@ import { saveFile } from "../stock/derive";
 import { useDocTitle } from "../lib/title";
 import { TIER, useUI, type Plan } from "../lib/ui";
 import { PLAN_FOR_SCREENER } from "../lib/planGates";
+import { useDropPlace } from "../lib/dropPlace";
 import "../styles/qbuilder.css";
 import { CoLogo } from "../components/CoLogo";
 import { Info } from "../components/Info";
@@ -196,6 +197,15 @@ export function QueryBuilder() {
   const [rulesOpen, setRulesOpen] = useState(false), [hot, setHot] = useState("");
   const [drawer, setDrawer] = useState(false), [seed, setSeed] = useState(""), [helper, setHelper] = useState(false), [colMenu, setColMenu] = useState(false);
   const [saveName, setSaveName] = useState(""), [saveNote, setSaveNote] = useState(""), [saveErr, setSaveErr] = useState("");
+  const colBtn = useRef<HTMLButtonElement>(null), colBox = useRef<HTMLDivElement>(null), colPop = useRef<HTMLDivElement>(null);
+  const colPlace = useDropPlace(colMenu, colBtn, colPop);   // task #521: opens downwards, flips up only when there is no room below
+  useEffect(() => {
+    if (!colMenu) return;
+    const out = (e: PointerEvent) => { if (!colBox.current?.contains(e.target as Node)) setColMenu(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { setColMenu(false); colBtn.current?.focus(); } };
+    document.addEventListener("pointerdown", out); document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", out); document.removeEventListener("keydown", esc); };
+  }, [colMenu]);
   const taRef = useRef<HTMLTextAreaElement>(null), mirrorRef = useRef<HTMLDivElement>(null), seq = useRef(0), loadedFor = useRef<string | null>(null);
 
   // ---- a basket opened from ?basket= (or with Open in My baskets)
@@ -447,11 +457,11 @@ export function QueryBuilder() {
             {rat.data?.recentResults.available && <label className="qb-check"><input type="checkbox" checked={recent} onChange={(e) => setRecent(e.target.checked)} /><span>Show only recent results <Info g={{ key: "qb-recent", label: "Show only recent results", what: "Keeps only the companies that have already reported the latest quarter, so every figure in the results is from the same quarter. The others are counted and named as left out." }} /><small>Only companies that have reported the quarter ended {quarterLabel(rat.data.recentResults.quarterEnd)} ({nf(rat.data.recentResults.companies, 0)} so far)</small></span></label>}
             <div className="qb-run-g">
               {runWhy && <span className="qb-why" aria-live="polite">{runWhy}</span>}
-              <div className="scr-cm"><button className="btn" aria-expanded={colMenu} onClick={() => setColMenu(!colMenu)}><Icon name="grid" />Columns{cols.length ? ` · +${cols.length}` : ""}</button>
-                {colMenu && <div className="qb-colmenu card" role="dialog" aria-label="Add result columns"><p className="qb-sub">The table always shows market cap, price and the ratios in your query. Add more:</p>
+              <div className="scr-cm" ref={colBox}><button ref={colBtn} className="btn" aria-expanded={colMenu} aria-controls="qb-colmenu" aria-haspopup="dialog" onClick={() => setColMenu(!colMenu)}><Icon name="grid" />Columns{cols.length ? ` · +${cols.length}` : ""}</button>
+                {colMenu && <div ref={colPop} id="qb-colmenu" className={"qb-colmenu card" + (colPlace.up ? " qb-cm-up" : "")} style={colPlace.max ? { maxHeight: colPlace.max } : undefined} role="dialog" aria-label="Add result columns"><p className="qb-sub">The table always shows market cap, price and the ratios in your query. Add more:</p>
                   <RatioPicker ratios={ratios.filter((r) => !r.locked && !cols.includes(r.key))} onPick={(r) => { if (cols.length < 12) setCols([...cols, r.key]); else toast("You can add up to 12 extra columns."); }} placeholder="Search a column to add" label="Search columns" />
                   <div className="qb-chips">{cols.map((k) => <button key={k} className="fchip" onClick={() => setCols(cols.filter((c) => c !== k))} aria-label={`Remove the ${byKey.get(k)?.label ?? k} column`}>{byKey.get(k)?.label ?? k}<span aria-hidden="true"> ✕</span></button>)}</div>
-                  <button className="alx-link" onClick={() => setColMenu(false)}>Done</button></div>}</div>
+                  <button className="alx-link" onClick={() => { setColMenu(false); colBtn.current?.focus(); }}>Done</button></div>}</div>
               <button className={"qb-run" + (running ? " is-busy" : "") + (okFlash ? " is-ok" : "")} onClick={() => run(0)} disabled={running || !text.trim() || (!!val && !val.ok && !checking)} title={errors.length ? "Fix the problems first" : "Ctrl or Cmd + Enter"} aria-busy={running}>
                 <Icon name={okFlash ? "check" : "play"} />{running ? "Running…" : okFlash ? `${nf(total, 0)} match${total === 1 ? "" : "es"}` : "Run this query"}</button>
             </div>
