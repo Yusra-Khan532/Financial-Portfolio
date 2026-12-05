@@ -1,6 +1,7 @@
 # Ask FinLit AI: written answers from FinLit's own data (task #211)
 
-Founder's decisions (17 Nov 2026): Claude Haiku (lowest cost), answers only from FinLit's data, plan limits respected, fast.
+Founder's decisions (17 Nov 2026): Claude Haiku (lowest cost), answers only from FinLit's data, plan limits respected, fast. Changed 5 Dec 2026:
+the default is Claude Sonnet (`claude-sonnet-5-5`), and Console > FinLit AI > Engine picks Haiku, Sonnet or Opus without a restart (see "Claude model").
 
 | Plan | Written answers a month | AI summaries of the Prism card a month (task #228, counted apart) | Listed (predefined) questions |
 |---|---|---|---|
@@ -18,7 +19,7 @@ The month is the calendar month in India; the count renews on the 1st. An admini
    migration 107), then streams the answer as Server-Sent Events: `meta` (questions left), `status` ("Reading the ratios (TCS)"), `relation` (task #349 PR 4: how the member is linked to the company, right after `meta`), `since` (task #349 PR 3: what changed since the member last asked, before the words), `text` (the words as
    they are written), `replace` (an answer withdrawn as advice-like, or `""` to clear the words written before a tool round), `ping` (a keep-alive
    after 10 s of quiet), `done` (the disclaimer) or `error`. A stream that ends with neither `done` nor `error` is shown as interrupted (task #349).
-3. `ask/service.py` runs Claude (`ASK_MODEL`, default `claude-haiku-5-5`) with 37 read-only tools (`ask/tools.py`; task #349 PR 5 added Sector Pulse and Sector Rotation) and the web search: the company
+3. `ask/service.py` runs Claude (the Console's Claude model, else `ASK_MODEL`, default `claude-sonnet-5-5`) with 37 read-only tools (`ask/tools.py`; task #349 PR 5 added Sector Pulse and Sector Rotation) and the web search: the company
    page tools, the page tools of `ask/pages.py`, the FinLit MCP tools (quotes, statements, ratios, shareholding, price history, FinLit Prism, results,
    results calendar, screener, market overview, FII/DII flows, IPOs, funds, ETFs, data freshness) and the member's own Equity portfolio, mutual funds
    and watchlists.
@@ -149,7 +150,7 @@ FinLit AI's summary has no scores.
 | Setting | Meaning |
 |---|---|
 | `ANTHROPIC_API_KEY` | The Claude API key. Empty = written answers are off; the panel keeps its listed questions and nobody is told to upgrade for them. |
-| `ASK_MODEL` | Optional. Default `claude-haiku-5-5`. |
+| `ASK_MODEL` | Optional. Default `claude-sonnet-5-5` (was `claude-haiku-5-5` until 5 Dec 2026). Console > FinLit AI > Engine overrides it. |
 | `ASK_MAX_TOKENS` | Optional. The room for one request's output (thinking, tool calls and the answer), 2,000 to 16,000. Default 6,000. |
 | `OPENAI_API_KEY` | Optional. The OpenAI key for ChatGPT as a second engine (see "Two engines"). Empty = Claude only. |
 | `ASK_OPENAI_MODEL` | Optional. The ChatGPT model when the Console leaves it on the server default. Default `gpt-6-luna`. |
@@ -511,7 +512,12 @@ The founder asked for a Console button to try ChatGPT (Luna) beside Claude. **Co
   tokens and estimated cost per engine are on the engine card (Redis `ask:usage:YYYY-MM-DD:claude|openai`, plus `model:<id>` counts).
 - **Administrators** may send `engine` with a question (`/api/ask`) to try one engine; members cannot.
 - **Prices** (per million tokens, input / cached / output, 3 Dec 2026): `claude-haiku-5-5` and `gpt-6-luna` both $0.10 / $0.01 / $0.50;
-  `gpt-5.6-luna` $0.20 / $0.02 / $1.20. A web search is $10 per 1,000 on both. The tables are in `engine.py` (`CLAUDE_MODELS`, `OPENAI_MODELS`).
+  `gpt-5.6-luna` $0.20 / $0.02 / $1.20; `claude-sonnet-5-5` $2 / $0.10 / $10; `claude-opus-5-5` $4 / $0.20 / $20. A web search is $10 per 1,000 on both. The tables are in `engine.py` (`CLAUDE_MODELS`, `OPENAI_MODELS`).
+- **Claude model (the founder, 5 Dec 2026).** The engine card's "Claude model" picks `claude-haiku-5-5`, `claude-sonnet-5-5` or `claude-opus-5-5`
+  (column `ask_engine.claude_model`, migration 168; empty = the server's `ASK_MODEL`). It applies within a minute to members' answers and to the
+  call summaries (`concall/api.py`, which also store the model that wrote each one). Per token, Sonnet costs 20 times Haiku and Opus 40 times;
+  the card shows each model's price and today's cost per question. The answer cache is per model, so a change never serves another model's answer.
+  The call summaries ask at effort medium (Haiku's own default), so Sonnet's or Opus's thinking does not take the summary's room.
 - **Before members get ChatGPT:** the privacy policy must name OpenAI as a processor of questions (the team's step), and the landing copy that says
   answers are by Claude must be changed if ChatGPT answers members.
 - Tests: `backend/tests/test_ask_engine.py`, `frontend/src/components/admin/AskEngine.test.tsx`, `AnswerCheck.test.tsx`,

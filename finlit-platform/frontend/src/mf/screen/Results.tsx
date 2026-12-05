@@ -16,7 +16,7 @@ import { PlanChip } from "../Bits";
 import { AumDot } from "../AumWatch";   // task #497: the red dot of the AUM watch
 import { isEtfCategory, ScoreCell } from "../ScoreCell";
 import type { ScoreItem } from "../../lib/mfScore";
-import "../../styles/task451.css";   // task #451: an IDCW row's Growth-option figures with no words under them (a small G, upright like every figure)
+import "../../styles/task451.css";   // task #451: an IDCW row's Growth-option figures with no words under them, upright like every figure (task #519: no "G" mark)
 import "../../styles/task454.css";   // task #454: the table's colour rule
 import "../../styles/task489.css";   // task #489: the heading row a step darker than the rows, so it reads as the column headings
 
@@ -87,15 +87,18 @@ const RET_IDS = new Set(["r1y", "r3y", "r5y"]);
 /** Task #281: an IDCW row's empty return shows its same-plan Growth option's figure, labelled as that option's (before payouts), never as its own.
  *  Task #451 (team, 28 Nov 2026: "the 3rd image shows what we have to remove from the content"): the words no longer sit under the figure (they made
  *  IDCW rows about three times as tall as Growth rows); the words are in its hover text and read out to screen readers.
- *  3 Dec 2026 (founder: "why there is two ways of fonts of the numbers ... Put in a uniform way"): no italics any more. The figure is in the same upright
- *  font as every other figure, with the small "G" after it that the Mutual funds list already uses (task #281), and IDCW_NOTE says what the G means. */
-// review fix: the marked figures carry only a title (no tap or keyboard tip), so the note does not tell people to hover or tap them
-export const IDCW_NOTE = "On an IDCW (payout) row, a return or score marked G is the same plan's Growth option's, before payouts.";
+ *  3 Dec 2026 (founder: "why there is two ways of fonts of the numbers ... Put in a uniform way"): no italics any more; the figure is in the same upright
+ *  font as every other figure.
+ *  Task #519 (team, 5 Dec 2026: "we need to remove these 'G' whereveer in this mutual fund screener"): no small "G" after the figure either, on the returns or
+ *  on the score. The figure looks like every other one; the hover text and the screen-reader words still name it as the Growth option's, and IDCW_NOTE
+ *  under the table says so in plain words for every IDCW row (the plan chip on the row reads "IDCW"). */
+// review fix: the figures carry only a title (no tap or keyboard tip), so the note does not tell people to hover or tap them
+export const IDCW_NOTE = "On an IDCW (payout) row, the returns and the score shown are the same plan's Growth option's, before payouts.";
 function GrowthRet({ r, id }: { r: ScreenRow; id: "r1y" | "r3y" | "r5y" }) {
   const g = growthFigure(r, id);
   if (g == null || !r.growthReturns) return null;
   return <span className="mf-grf mfs-grf451" title={`${GROWTH_RETURNS_LABEL}: ${r.growthReturns.name} (${r.plan}, Growth). This option's own NAV change is not shown because payouts would make it wrong.`}>
-    <span className="mf-gfig">{pctText(g, 1, false).replace("-", MINUS)}<sup className="mf-gmark" aria-hidden="true">G</sup></span><span className="sr-only"> {GROWTH_RETURNS_LABEL}</span></span>;
+    {pctText(g, 1, false).replace("-", MINUS)}<span className="sr-only"> {GROWTH_RETURNS_LABEL}</span></span>;
 }
 
 // Task #453 (team, 28 Nov 2026): "add nav in the columns. 1st column Mutual fund score then nav". The NAV moves out of the fund cell into its own

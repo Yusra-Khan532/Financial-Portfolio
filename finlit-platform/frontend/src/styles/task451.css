@@ -2,8 +2,7 @@
    carry a line of words under them; they are named on hover and to screen readers. Scoped to the screener table. */
 /* Task #476 (team, 29 Nov 2026: "why these lines are present in mutual fund screener"): no dotted underline. */
 /* 3 Dec 2026 (founder: "why there is two ways of fonts of the numbers ... Put in a uniform way"): no italics either. The figure is in the same upright font as
-   every other figure; the only mark is the small "G" after it, as on the Mutual funds list (mf341.css .mf-gmark). */
+   every other figure. Task #519 (team, 5 Dec 2026: "we need to remove these 'G' whereveer in this mutual fund screener"): no small "G" after it either, so
+   its rules (.mf-gfig, .mf-gmark) are gone from the screener. */
 .mfs-table td .mfs-grf451 { display: inline; font-style: normal; cursor: help; }
 .mfs-table td .mfs-pv.mfs-pv-inh { font-style: normal; }
-.mfs-table td .mf-gfig { display: inline-flex; align-items: flex-start; gap: 2px; }
-.mfs-table td .mf-gmark { font-size: var(--fs-12); font-weight: 600; font-style: normal; line-height: 1; color: var(--muted); vertical-align: baseline; position: static; cursor: help; }
