@@ -69,8 +69,10 @@ describe("task #531: the explorer's video badge", () => {
   it("clicking the badge, or its word, opens that tool's walkthrough video; Enter does too", () => {
     const { container, stop } = landing();
     const dlg = document.querySelector<HTMLElement>(".lp-rec")!;
-    for (const [i, how] of [[1, "badge"], [2, "word"], [3, "enter"]] as const) {
-      const r = rows(container)[i];
+    const withVideo = rows(container).filter((x) => x.querySelector(".lp-vb"));       // rows with a recording, in the area shown first
+    expect(withVideo.length).toBeGreaterThanOrEqual(3);
+    for (const [i, how] of [[0, "badge"], [1, "word"], [2, "enter"]] as const) {
+      const r = withVideo[i];
       const name = r.querySelector(".lp-vb")!.getAttribute("data-rec")!;
       const b = r.querySelector<HTMLElement>(".lp-vb")!;
       act(() => {
