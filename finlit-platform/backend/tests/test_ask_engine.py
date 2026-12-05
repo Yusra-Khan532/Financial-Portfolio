@@ -386,3 +386,57 @@ async def test_the_answer_check_cannot_ask_chatgpt_without_its_key(app):
     r = await a.post("/api/admin/ask-check", json={"style": "v1", "engine": "openai"})
     assert r.status_code == 503 and "OPENAI_API_KEY" in r.json()["detail"]
     assert (await a.get("/api/admin/ask-check")).json()["engines"] == {"claude": True, "openai": False}
+
+
+# ------------------------------------------------------------------------------------------------------------------ the Claude model (5 Dec 2026)
+# The founder: "upgrade it to Sonnet". Console > FinLit AI > Engine picks Haiku, Sonnet or Opus; the server default (ASK_MODEL unset) is Sonnet.
+
+def test_the_server_default_claude_model_is_sonnet(monkeypatch):
+    from finlit.config import Settings
+    monkeypatch.delenv("ASK_MODEL", raising=False)
+    assert Settings().ask_model == "claude-sonnet-5-5"
+    monkeypatch.setenv("ASK_MODEL", "claude-haiku-5-5")
+    assert Settings().ask_model == "claude-haiku-5-5"
+
+
+def test_the_claude_model_is_the_consoles_choice_from_the_list_else_the_servers_default():
+    st = settings(model="claude-sonnet-5-5")
+    assert engines.claude_model(st, {"claudeSelected": "claude-haiku-5-5"}) == "claude-haiku-5-5"
+    assert engines.claude_model(st, {"claudeSelected": "claude-opus-5-5"}) == "claude-opus-5-5"
+    assert engines.claude_model(st, {"claudeSelected": "claude-unknown"}) == "claude-sonnet-5-5"
+    assert engines.claude_model(st, {"claudeSelected": ""}) == engines.claude_model(st, dict(engines.DEFAULT)) == "claude-sonnet-5-5"
+    assert engines.model_of("claude", st, {"claudeSelected": "claude-opus-5-5"}) == "claude-opus-5-5"
+    assert engines.cost("claude-sonnet-5-5", {"input": 1_000_000}) == pytest.approx(2.0)
+
+
+async def test_claude_answers_with_the_consoles_model():
+    claude = FakeClient([{"text": ["P/E is price over earnings."]}])
+    res, _ = await run_engine("claude", {**engines.DEFAULT, "claudeSelected": "claude-opus-5-5"}, claude, OAClient([]),
+                              st=settings(model="claude-sonnet-5-5"))
+    assert res["model"] == "claude-opus-5-5" and claude.calls[0]["model"] == "claude-opus-5-5"
+
+
+@pg
+async def test_administrators_pick_the_claude_model_and_members_answers_use_it(app):
+    await fresh_switch(app)
+    async with app.state.store.pool.acquire() as conn:
+        r = await conn.fetchrow("SELECT claude_model FROM ask_engine WHERE id = 1")
+    assert r["claude_model"] == ""                                               # migration 168: the server's default until someone picks
+    claude = FakeClient([{"text": ["From Haiku."]}])
+    enable_both(app, claude, OAClient([]), openai_key=False)
+    a = await admin_with_mfa(app, "eng-admin3@example.com")
+    g = (await a.get("/api/admin/ask-engine")).json()
+    assert g["claudeSelected"] == "" and g["claudeModel"] == g["claudeDefault"] == app.state.settings.ask_model
+    assert g["claudeModels"] == ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"]
+    bad = await a.put("/api/admin/ask-engine", json={"mode": "claude", "share": 50, "fallback": True, "openaiModel": "", "claudeSelected": "claude-x"})
+    assert bad.status_code == 422 and "claude-haiku-5-5" in bad.json()["detail"]
+    r = await a.put("/api/admin/ask-engine", json={"mode": "claude", "share": 50, "fallback": True, "openaiModel": "", "claudeSelected": "claude-haiku-5-5"})
+    assert r.status_code == 200 and (r.json()["claudeSelected"], r.json()["claudeModel"]) == ("claude-haiku-5-5", "claude-haiku-5-5")
+    async with app.state.store.pool.acquire() as conn:
+        audit = await conn.fetchrow("SELECT meta FROM audit_events WHERE action = 'ask.engine' ORDER BY id DESC LIMIT 1")
+    meta = json.loads(audit["meta"]) if isinstance(audit["meta"], str) else audit["meta"]
+    assert meta["after"]["claudeSelected"] == "claude-haiku-5-5" and meta["before"]["claudeSelected"] == ""
+    m = await signed_in(app, "e9@example.com", plan="silver")
+    r, ev = await ask(m, "What is a Haiku-written P/E answer?")
+    assert r.status_code == 200 and claude.calls[0]["model"] == "claude-haiku-5-5" and ev[-1][1]["engine"] == "claude"
+    await fresh_switch(app)

@@ -15,7 +15,7 @@ import type { RotationMap, RotationRow } from "../../../lib/rotation";
 import type { GroupRow, IndustryPage, RankedStock } from "../../../lib/sectors";
 import { BOXES, LEVEL, lastMonth, lastWeekBox, mayMoveRows, movedRows, meansForYou, pc, rotationHeadline, rotationTodayCards, sixMonths, yourRotationCards, type Box } from "../../../lib/rotationPack";
 import {
-  READ_SENTENCE, RES_FILTERS, headlineTone, inInside, inResFilter, insideStart, insideTop, pickTwo, readTogether, resultsFor,
+  READ_SENTENCE, READ_SHORT, RES_FILTERS, headlineTone, inInside, inResFilter, insideStart, insideTop, pickTwo, readTogether, resultsFor,
   sharesFor, type InsideFilter, type MemberShares, type ReadKey, type ResFilter, type ResultsGroup, type Source, type WhatNext,
 } from "../../../lib/rotation332";
 import { gl, sq } from "../../../lib/groupWords";
@@ -263,7 +263,7 @@ export function PriceResults({ m, mine, sectors, wal = mine }: { m: RotationMap;
                 <td data-l="Price: its box today"><BoxChip corner={r.corner} /><span className="sx-sm">{r.rank != null ? `rank ${r.rank} of ${r.ranked}` : "not ranked yet"}</span></td>
                 <td className="r49-div" data-l="Results">{lines.length ? <ul className="sx-inds">{lines.slice(0, 3).map((l) => <li key={l.label}><b>{l.label}</b> <span>revenue {sig(l.g.medianRevenueYoY)} · profit {sig(l.g.medianProfitYoY)}</span> {l.g.vsMarket ? <i className={"sx-vs sx-vs-" + l.g.vsMarket.toLowerCase().replace(" ", "")}>{l.g.vsMarket}</i> : <i className="sx-vs">Too few results</i>}</li>)}
                   {lines.length > 3 && <li className="sx-more">and {lines.length - 3} more</li>}</ul> : <span className="sp-nil">No results group with enough results this quarter</span>}</td>
-                <td className="r49-div" data-l="Read together"><span className={"sx-rd " + READ_TONE[key]}>{READ_SENTENCE[key]}</span></td>
+                <td className="r49-div" data-l="Read together"><span className={"sx-rd " + READ_TONE[key]} title={READ_SENTENCE[key]}>{READ_SHORT[key]}</span></td>
               </tr>))}</tbody>
           </table></Scroll>
           {hit.length > 6 && <button type="button" className="sp-showall" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : `Show all ${hit.length} ▾`}</button>}
@@ -280,9 +280,11 @@ export function WhatNextCards({ m, sectors }: { m: RotationMap; sectors: boolean
   const [nb, setNb] = useState<Box | null>(null), pickBox = nb ?? wn?.cards[0]?.box ?? null;
   return (
     <section className="sp-sec sx-add" aria-labelledby="sx-next-h">
-      <SecH id="sx-next-h" title={<>What happened next<span className="sx-new-b">New</span></>} sub={<p className="sp-sub">{rw("Where industries went after each box, counted from the weekly readings on this page.")}</p>} />
+      {/* task #537 (dev pack 47, What happened next's picture; T10/T11): one short line; how it is counted moves into the title's i */}
+      <SecH id="sx-next-h" title={<>What happened next<span className="sx-new-b">New</span>{wn && wn.cards.length > 0 && <Tip label="About “What happened next”" text={`What happened next. Counted from ${wn.weeks} weekly readings of every ${sectors ? "sector" : "group"} with a reading, ${wn.from_label} to ${wn.to_label}: how often each box began, how long it usually lasted and where the ${sectors ? "sector" : "group"} went when it ended. It shows what did happen, not what will.`} />}</>}
+        sub={<p className="sp-sub">{rw("Where industries went next, counted week by week.")}</p>} />
       {!wn || !wn.cards.length ? <p className="sp-empty">Not counted yet: the weekly readings behind this check are not in the current data set. They are added at the next weekly close.</p> : <>
-        <p className="sx-cap"><b>What happened next, {wn.from_label} to {wn.to_label}.</b> Counted from {wn.weeks} weekly readings of every {sectors ? "sector" : "group"} with a reading. It shows what did happen, not what will.</p>
+        <p className="sx-cap">What happened next, {wn.from_label} to {wn.to_label}.</p>
         <NextTabs m={m} sectors={sectors} value={pickBox} onChange={setNb} />
         <div className="sx-nx r49-nx1">{wn.cards.filter((c) => c.box === pickBox).map((c) => (
           <article key={c.box} className={"sx-nxc" + (c.now ? " sx-nxnow" : "")}>

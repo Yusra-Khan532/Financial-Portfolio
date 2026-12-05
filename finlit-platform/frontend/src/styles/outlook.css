@@ -297,9 +297,27 @@
 .olv .ol-yy tr.is-est > * { background: var(--ol-mint-t); } .olv .ol-yy tr.is-est > th { box-shadow: inset 3px 0 0 var(--ol-mint); }
 .ol-type { display: inline-block; padding: 1px 8px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); font-weight: 600; background: var(--s3); color: var(--muted); } .ol-type.est { background: var(--ol-mint-t); color: var(--ol-mint); border: 1px dashed var(--ol-mint); }
 .olv .ol-yy-p { font-size: var(--fs-12); line-height: 1.6; margin: 12px 0 0; } .olv .ol-yy-p b { color: var(--text); font-weight: 600; }
-.olv .ol-take > h2 { font-size: var(--ui-fs-h3) !important; }
-.olv .ol-take-l { gap: 8px; } .olv .ol-take-l li { font-size: var(--fs-12); line-height: 1.5; } .olv .ol-take-l li b { font-weight: 600; color: var(--text); }
-.olv .ol-take-l svg { width: 15px; height: 15px; margin-top: 1px; }
+/* Task #520: the year table and the key takeaways at the same level. Both cards take the height of the taller one, both titles are the same size on one
+   line, and the takeaways sit in a frame like the table's: it starts on the table's top edge, its lines are set as rows (12px, 12px side padding, a line
+   between rows) and it ends where the table card's note ends. From 1101px the two cards share one grid (subgrid), so this holds whatever the number of
+   forecast years, the number of takeaways or a title that wraps. Alone (no takeaways), the table card takes the full width. */
+.olv .ol-pair { align-items: stretch; }
+.olv .ol-pair > :only-child { grid-column: 1 / -1; }
+.olv .ol-take { display: flex; flex-direction: column; }
+.olv .ol-take-l { flex: 1; align-content: start; gap: 0; border: 1px solid var(--border); border-radius: var(--r-ctl); overflow: hidden; }
+.olv .ol-take-l li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; align-content: center; box-sizing: border-box; min-height: 40px; padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: var(--fs-12); line-height: 1.5; }
+.olv .ol-take-l li:last-child { border-bottom: 0; }
+.olv .ol-take-l li b { font-weight: 600; color: var(--text); }
+.olv .ol-take-l svg { width: 15px; height: 15px; margin-top: 1.5px; }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 1101px) {
+    .olv .ol-pair { grid-template-rows: auto auto 1fr; }
+    .olv .ol-pair > .card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+    .olv .ol-pair > .card > * { min-width: 0; align-self: start; }
+    .olv .ol-pair .ol-yy { margin-top: 0; }   /* grid items keep both margins (no collapsing): the title's 12px alone, as before and as on the takeaways */
+    .olv .ol-pair > .ol-take > .ol-take-l { grid-row: 2 / span 2; align-self: stretch; }
+  }
+}
 
 /* 9-10. methodology and notes: full-width accordions */
 .ol-accs { display: grid; gap: 8px; }

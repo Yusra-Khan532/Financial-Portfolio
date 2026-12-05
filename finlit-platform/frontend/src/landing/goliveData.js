@@ -1,10 +1,10 @@
 // Task #407: the data behind the landing page's interactive parts, from the team's go-live pack (finlit-landing-golive-26nov.zip, 26 Nov 2026).
-// AREAS: the six areas and their tools ("Six areas. 42 tools."; task #527 added the Sharpe and Sortino ratio calculators to Quant Lab); each tool is [icon, name, plan, line, parts, note, path, isNew, ownModel, tiles].
+// AREAS: the six areas and their tools ("Six areas. 43 tools."; task #527 added the Sharpe and Sortino ratio calculators to Quant Lab, task #528 News sentiments to Company 360); each tool is [icon, name, plan, line, parts, note, path, isNew, ownModel, tiles].
 // PLANS: the plan comparison (plans P = [name, price text, colour, -, {y: yearly price}], groups G with rows and parts, tool counts cnt, total n,
 // add-on prices AP). CLIPS: the short recording of each tool. Change prices and plan contents here only; the page reads them from this file.
 // Task #411 (pack of 27 Nov 2026): every row's and part's v holds one value per plan in P's order, then a sixth value for the combined plan
 // (COMBINED below), which the landing page's table shows as its sixth column. The pack's rule: the better of the two one-area plans, plus five tools
-// from Gold (All my investments, the full Dashboard, 3 watchlists, Discussion forums, FinLit AI 60 questions a month): 27 of 40 tools (29 of 42 since task #527 added two free calculators). The founder is
+// from Gold (All my investments, the full Dashboard, 3 watchlists, Discussion forums, FinLit AI 60 questions a month): 27 of 40 tools (29 of 42 since task #527 added two free calculators, 30 of 43 since task #528 added the free News sentiments row). The founder is
 // to confirm these values before go-live.
 export const AREAS = [
  {
@@ -386,6 +386,43 @@ export const AREAS = [
      [
       "Your watchlist",
       "With one switch",
+      "eye"
+     ]
+    ]
+   ],
+   [
+    "nsent",
+    "News sentiments",
+    "Free",
+    "Every filing, news story and presentation of a company, each marked by the tone of its wording: positive, neutral or negative.",
+    [
+     "Exchange filings, news and investor presentations, newest first",
+     "Narrow them by tone, by the last day to 90 days, by announcement type, or to your watchlist or portfolio",
+     "Pick one company to see the tone of its latest presentation, call transcript and results filing"
+    ],
+    "Free for everyone",
+    "/timeline",
+    true,
+    false,
+    [
+     [
+      "Filings and news",
+      "Newest first",
+      "doc"
+     ],
+     [
+      "Tone of each",
+      "Positive, neutral or negative",
+      "spark"
+     ],
+     [
+      "Filters",
+      "Tone, days, announcement type",
+      "filter"
+     ],
+     [
+      "Your names",
+      "Watchlist or portfolio",
       "eye"
      ]
     ]
@@ -2062,6 +2099,23 @@ export const PLANS = {
      "subs": []
     },
     {
+     "n": "News sentiments",
+     "line": "A company’s filings, news and presentations, each marked by the tone of its wording.",
+     "k": "Filings · news · presentations · the tone of each",
+     "new": true,
+     "usp": false,
+     "v": [
+      "Y",
+      "Y",
+      "Y",
+      "Y",
+      "Y",
+      "Y"
+     ],
+     "ao": "",
+     "subs": []
+    },
+    {
      "n": "Compare companies",
      "line": "Line companies up on size, valuation, quality, growth and price behaviour, and see where each one is stronger.",
      "k": "Up to 8 head to head · valuation, quality, growth",
@@ -2785,13 +2839,13 @@ export const PLANS = {
   }
  ],
  "cnt": [
-  16,
-  20,
-  23,
-  36,
-  42
+  17,
+  21,
+  24,
+  37,
+  43
  ],
- "n": 42,
+ "n": 43,
  "AP": {
   "Full equity portfolio": "₹399",
   "Full company report": "₹499",

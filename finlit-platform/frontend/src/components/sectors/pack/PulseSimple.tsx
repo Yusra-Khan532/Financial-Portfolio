@@ -16,7 +16,8 @@ import {
   BOX, BOX_ORDER, COLOUR, MEANING, ORDER, WORD, allChip, allSectors, groupsN, groupsSplit, sectorsIn, belowHigh, dayMon, bouncedAgo, byState, headline, isEarly, keyOf, matrix, matrixCards, meansForYou, risingOf, short, statesAt, todayThree, yourCards, yourOrder,
   type Holding,
 } from "../../../lib/pulsePack";
-import { Wallet, BoxChip, Cards, InsideLine, Scroll, Section, Spark, StateChip, Tip, useAccount, useShowAll } from "./Common";
+import { Wallet, BoxChip, Cards, InsideLine, Scroll, Section, Spark, StateChip, StateIcon, Tip, useAccount, useShowAll } from "./Common";
+import { Strip, stateWord, weeksOf } from "./FullParts";
 import { coTitle, shortLabel } from "../../../lib/companyLabel";
 import { SxFold } from "./PulseLayout";
 import { MySectorsAlert, PeerPills, YourShort, usePeerLabels, useShareNames } from "./YourSectors";
@@ -24,6 +25,7 @@ import { allValued, yourGroups, yourLead, type HeldShare } from "../../../lib/yo
 import { valueBasis, valueNote } from "../../../lib/rotation449";
 import { AlertBell } from "./SectorAlert";
 import { StandoutTable } from "./StandoutTable";
+import { TwoMarks } from "./Charts537";
 import { useWatchlist } from "../../../lib/watchlist";
 import { gl, sq, tw, wordsShow } from "../../../lib/groupWords";
 
@@ -228,38 +230,46 @@ export function YourIndustries({ b, h, symbols, signedIn, heldShares = [] }: { b
 }
 
 // ------------------------------------------------------------------------------------------------ The cycle industries move through
+/** Task #537 (dev pack 47, the cycle's picture; T11/T13): each stage is its chip, its count and one line; "What to watch next" moves into the stage's i, and the
+ *  closing note into the title's i. */
 const CYCLE: { k: StateKey; line: string; next: string }[] = [
   { k: "sold_off", line: "Most stocks have fallen; no bounce yet.", next: "Most stocks turning up together." },
-  { k: "bouncing", line: "Most stocks turned up together after a fall. Includes Bouncing back after a deep fall.", next: "Whether the bounce holds for weeks." },
+  { k: "bouncing", line: `Most stocks turned up together after a fall. Includes ${WORD.crash}.`, next: "Whether the bounce holds for weeks." },
   { k: "rising", line: "Most stocks are above their short, medium and longer trend.", next: "Fewer stocks keeping up." },
   { k: "losing", line: "A bounce or rise is losing support.", next: "A new fall, or a fresh bounce." },
 ];
 export function Cycle({ b }: { b: Board }) {
   const count = (k: StateKey) => b.rows.filter((r) => keyOf(r) === k || (k === "bouncing" && keyOf(r) === "crash")).length;
   return (
-    <Section id="sp-cycle" title={tw("The cycle industries move through")} help={tw("The cycle. Most industries go round four stages: below trend, bouncing back, rising together and losing steam. The number on each stage is how many groups sit in it today.")} sub={tw("Most industries go round these four stages. Many bounces fade before the next stage, so the cycle is a map, not a timetable.")}>
+    <Section id="sp-cycle" title={tw("The cycle industries move through")} sub={tw("Most industries go round these four stages.")}
+      help={tw(`The cycle. Most industries go round four stages: ${WORD.sold_off.toLowerCase()}, bouncing back, rising together and losing steam. The number on each stage is how many groups sit in it today. Many bounces fade before the next stage, so the cycle is a map, not a timetable. From Losing steam an industry usually goes back to ${WORD.sold_off}, or bounces again.`)}>
       <ol className="sp-cycle">{CYCLE.map((c, i) => (
         <li key={c.k} className={"sp-cyc sp-cyc-" + c.k}>
-          <div className="sp-cyc-h"><StateChip k={c.k} help /><b className="sp-cyc-n">{count(c.k)}</b></div>
-          <p>{c.line}</p><p className="sp-cyc-next"><b>What to watch next:</b> {c.next}</p>
+          <div className="sp-cyc-h"><StateChip k={c.k} help more={`What to watch next: ${c.next}`} /><b className="sp-cyc-n">{count(c.k)}</b></div>
+          <p>{tw(c.line)}</p>
           {i < CYCLE.length - 1 && <span className="sp-cyc-ar" aria-hidden="true">→</span>}
         </li>))}</ol>
-      <p className="sp-note">{tw("From Losing steam an industry usually goes back to Below trend, or bounces again.")}</p>
     </Section>
   );
 }
 
 // ------------------------------------------------------------------------------------------------ All industries, by state
-function StateGroup({ k, rows: all, mine, every }: { k: StateKey; rows: GroupRow[]; mine: Set<string>; every?: boolean }) {
+/** Task #537 T (J3, H4): one state's rows with the State as a column (the header row once for the whole list; a darker hairline where the next state starts)
+ *  and the last 6 months as 27 small squares, one a week. */
+function StateGroup({ k, rows: all, mine, every, h }: { k: StateKey; rows: GroupRow[]; mine: Set<string>; every?: boolean; h?: SectorHistory | null }) {
   const bounce = k === "crash" || k === "bouncing", { shown, button } = useShowAll(all, 5), rows = every ? all : shown;   // a filter that is on shows every matching row
   return (
-    <div className={"sp-grp sp-grp-" + k}>
+    <div className={"sp-grp spx-gcol sp-grp-" + k}>
       <div className="sp-grp-h"><StateChip k={k} help /><p>{MEANING[k]}</p><b>{all.length}</b></div>
-      <table className="sp-tb sp-grp-t sx-incards">
-        <thead><tr><th scope="col">{tw("Industry")}</th><th scope="col">Stocks rising<Tip label="About “Stocks rising”" text={tw("Out of the industry's counted stocks, how many are above their medium trend. The bar fills up as more of them rise; past halfway, most are rising.")} /></th>
-          <th scope="col" className="r">{bounce ? "Bounced" : "Below 1-yr high"}<Tip label={`About “${bounce ? "Bounced" : "Below 1-yr high"}”`} text={bounce ? "When most of its stocks turned up together, in trading days." : tw("How far the industry (its stocks averaged equally) is below its highest point of the past year.")} /></th></tr></thead>
-        <tbody>{rows.map((r) => { const up = risingOf(r) ?? 0; return (
+      <table className="sp-tb sp-grp-t sx-incards spx-statecol">
+        <thead><tr><th scope="col">{tw("Industry")}</th><th scope="col" className="spx-th-state">State</th>
+          {h && <th scope="col" className="spx-th-strip">Last 6 months<small>one square a week</small></th>}
+          <th scope="col">Stocks rising<Tip label="About “Stocks rising”" text={tw("Out of the industry's counted stocks, how many are above their medium trend. The bar fills up as more of them rise; past halfway, most are rising.")} /></th>
+          <th scope="col" className="r">{bounce ? "Bounced" : <>Below 1{"\u2011"}yr high</>}<Tip label={`About “${bounce ? "Bounced" : "Below 1-yr high"}”`} text={bounce ? "When most of its stocks turned up together, in trading days." : tw("How far the industry (its stocks averaged equally) is below its highest point of the past year.")} /></th></tr></thead>
+        <tbody>{rows.map((r) => { const up = risingOf(r) ?? 0, weeks = h ? weeksOf(h, r.slug) : []; return (
           <tr key={r.slug} className={mine.has(r.slug) ? "sx-mine" : undefined}><td><Link className="sp-ind" to={gl(r.slug)}>{short(r.name)}</Link>{mine.has(r.slug) && <>{"\u2060"}<Wallet /></>}{isEarly(r) && <span className="sp-tag sp-early">Early sign</span>}</td>
+            <td className="spx-td-state" data-label="State"><span className="sp-chipw"><span className={"sp-chip sp-st-" + k} title={MEANING[k]}><StateIcon k={k} />{stateWord(k)}</span></span></td>
+            {h && <td className="spx-td-strip" data-label="Last 6 months">{weeks.length ? <Strip weeks={weeks} small /> : "–"}</td>}
             <td data-label="Stocks rising"><span className="sp-barw"><span className="sp-bar"><i style={{ width: `${Math.min(100, (r.breadth.above_20 ?? 0))}%`, background: COLOUR[k] }} /></span><b>{up} of {r.stocks_counted}</b></span></td>
             <td className="r" data-label={bounce ? "Bounced" : "Below 1-yr high"}>{bounce ? bouncedAgo(r) ?? "–" : belowHigh(r.index_vs_52w_high) ?? "–"}</td></tr>); })}</tbody>
       </table>
@@ -267,7 +277,7 @@ function StateGroup({ k, rows: all, mine, every }: { k: StateKey; rows: GroupRow
     </div>
   );
 }
-export function ByState({ b, mine }: { b: Board; mine: Set<string> }) {
+export function ByState({ b, mine, h }: { b: Board; mine: Set<string>; h?: SectorHistory | null }) {
   // task #448 (02 §3 By state): a lead sentence above the state tabs; one state at a time, opening on the largest; Show All · My sectors on the tabs' row; How to
   // read a row folded into a title-row button; the early-sign note is a thing to know (a pill in the title row)
   const [only, setOnly] = useState(false), [how, setHow] = useState(false);
@@ -292,7 +302,7 @@ export function ByState({ b, mine }: { b: Board; mine: Set<string> }) {
           <button type="button" aria-pressed={!only} onClick={() => setOnly(false)}>{allChip(b.rows.length)}</button>
           <button type="button" aria-pressed={only} onClick={() => setOnly(true)}><Wallet small />{tw("My industries")} <small>{b.rows.filter((r) => mine.has(r.slug)).length}</small></button></div>}
       </div>
-      {g.filter((x) => x.key === cur).map((x) => <StateGroup key={x.key} k={x.key} rows={x.rows} mine={mine} every={only} />)}
+      {g.filter((x) => x.key === cur).map((x) => <StateGroup key={x.key} k={x.key} rows={x.rows} mine={mine} every={only} h={h} />)}
       {early.length >= 2 && <Cards items={[{ kind: "insight", title: `Why are ${short(early[0].name)} and ${short(early[1].name)} here, with so many stocks rising?`, text: tw("An industry moves to Bouncing back only when most of its stocks turn up together, quickly. Industries marked EARLY SIGN have been climbing slowly instead: most of their stocks are already above their short trend. Worth watching.") }]} />}
     </Section>
   );
@@ -346,13 +356,16 @@ export function mxGroup(r: GroupRow, list: MxList): string {
   return `${c.startsWith("ahead") ? "Ahead" : "Behind"} over 6 months, ${k === "no_signal" ? "with no clear signal" : WORD[k].toLowerCase()} now`;
 }
 const MX_OPEN = new Set<string>();   // the groups opened, kept while the member stays on the page
-const MX_CARDS: { k: MxList; title: string; line: string; tone: string }[] = [
-  { k: "strong", title: "Strong on both pages", line: "Its stocks are turning up now, and it has beaten other sectors over 6 months.", tone: "good" },
-  { k: "mixed", title: "The two pages disagree", line: "Strong on one page, weak on the other.", tone: "watch" },
-  { k: "weak", title: "Weak on both pages", line: "Most of its stocks are not rising, and it has trailed other sectors over 6 months.", tone: "bad" },
+/** Task #537 (dev pack 47 G1, T13): the three lists are strong on both pages, mixed (the pages disagree) and weak on both; each says what puts a sector there with two
+ *  marks (Now · 6 months), the sentence kept as their accessible name. */
+const MX_CARDS: { k: MxList; title: string; line: string; tone: string; marks: { k?: string; up: boolean | null; word: string }[] }[] = [
+  { k: "strong", title: "Strong on both pages", line: "Its stocks are turning up now, and it has beaten other sectors over 6 months.", tone: "good", marks: [{ k: "Now", up: true, word: "▲ rising" }, { k: "6 months", up: true, word: "▲ ahead" }] },
+  { k: "mixed", title: "Mixed: the pages disagree", line: "Strong on one page, weak on the other.", tone: "watch", marks: [{ up: null, word: "▲ on one, ▼ on the other" }] },
+  { k: "weak", title: "Weak on both pages", line: "Most of its stocks are not rising, and it has trailed other sectors over 6 months.", tone: "bad", marks: [{ k: "Now", up: false, word: "▼ not rising" }, { k: "6 months", up: false, word: "▼ behind" }] },
 ];
 export function Momentum({ b, mine }: { b: Board; mine: Set<string> }) {
-  const [view, setView] = useState<"lists" | "grid">("lists"), [, bump] = useState(0);
+  // G1: Grid first, and the default; then "Strong, mixed, weak"
+  const [view, setView] = useState<"grid" | "lists">("grid"), [, bump] = useState(0);
   const ns = tw("industries"), withBox = b.rows.filter((r) => mxList(r));
   const of = (k: MxList) => withBox.filter((r) => mxList(r) === k).sort((a, c) => (a.rotation?.rank ?? 99) - (c.rotation?.rank ?? 99));
   const strong = of("strong"), weak = of("weak"), mixed = of("mixed");
@@ -366,8 +379,8 @@ export function Momentum({ b, mine }: { b: Board; mine: Set<string> }) {
       why={tw("A bounce in an industry that was already strong has more behind it than a bounce in one that keeps losing ground. Where both views agree, the picture is clearer.")}>
       <Cards items={matrixCards(b.rows).slice(0, 1)} />{/* task #333: one thing to know, now a pill in the title row */}
       <p className="sx-yr-lead"><b>{lead.b}</b>{lead.rest}</p>
-      <div className="sx-fl" role="group" aria-label="Show as"><span>Show as</span>
-        <button type="button" aria-pressed={view === "lists"} onClick={() => setView("lists")}>Three lists</button><button type="button" aria-pressed={view === "grid"} onClick={() => setView("grid")}>Grid</button></div>
+      <div className="sx-fl spx-mxview" role="group" aria-label="Show as"><span>Show as</span>
+        <button type="button" aria-pressed={view === "grid"} onClick={() => setView("grid")}>Grid</button><button type="button" aria-pressed={view === "lists"} onClick={() => setView("lists")}>Strong, mixed, weak</button></div>
       {view === "grid" ? <MomentumGrid b={b} mine={mine} /> : (
         <div className="sx-mx3">{MX_CARDS.map((card) => {
           const rows = of(card.k), groups = new Map<string, GroupRow[]>();
@@ -375,7 +388,7 @@ export function Momentum({ b, mine }: { b: Board; mine: Set<string> }) {
           return (
             <section key={card.k} className={"sx-mx3-card sx-mx3-" + card.tone} aria-labelledby={`sx-mx3-${card.k}`}>
               <h3 id={`sx-mx3-${card.k}`} className="sx-mx3-t">{card.title} <span className="sx-cnt">{rows.length}</span></h3>
-              <p className="sx-mx3-line">{card.line.replace("sectors", ns)}</p>
+              <p className="sx-mx3-line"><TwoMarks say={tw(card.line)} marks={card.marks} /></p>
               {!rows.length ? <p className="sp-empty">None right now.</p> : [...groups.entries()].map(([g, list]) => {
                 const id = `${card.k}:${g}`, open = MX_OPEN.has(id), m = list.filter((r) => mine.has(r.slug)).length;
                 const tip = m === 0 ? "" : m === list.length ? (list.length === 1 ? tw("Includes your industry") : tw("Includes only your industries")) : tw(`Includes ${m} of your ${m === 1 ? "industry" : "industries"}`);
@@ -392,26 +405,60 @@ export function Momentum({ b, mine }: { b: Board; mine: Set<string> }) {
   );
 }
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-/** The site's grid, as it was (Show as: Grid). */
+/** Task #537 (dev pack 47 I1, T15): the grid as a matrix in four parts. Columns are Sector Rotation's boxes, with a band over the two Ahead boxes and one over the two
+ *  Behind boxes and a line between them; rows are Sector Pulse's states, grouped under "Turning up now" and "Not rising now" (and "No clear signal" when it has
+ *  sectors), a group with no sectors this week not drawn. Each cell is tinted by the list it belongs to: strong on both pages (turning up and ahead), weak on both
+ *  (not rising and behind), mixed otherwise; the key under the grid names the three tints. */
+export const MX_GROUPS: { key: "up" | "down" | "none"; title: string; line: string; states: StateKey[] }[] = [
+  { key: "up", title: "Turning up now", line: "its stocks rising or bouncing back", states: ["crash", "bouncing", "rising"] },
+  { key: "down", title: "Not rising now", line: "losing steam or below trend", states: ["losing", "sold_off"] },
+  { key: "none", title: "No clear signal", line: "its stocks not moving together", states: ["no_signal"] },
+];
+const COL_AT: Record<Exclude<CornerCode, "middle">, number> = { ahead_gaining: 2, ahead_slowing: 3, behind_gaining: 5, behind_slipping: 6 };
+export function mxPart(k: StateKey, c: Exclude<CornerCode, "middle">): MxList {
+  const up = k === "crash" || k === "bouncing" || k === "rising", down = k === "losing" || k === "sold_off", ahead = c.startsWith("ahead");
+  return up && ahead ? "strong" : down && !ahead ? "weak" : "mixed";
+}
 function MomentumGrid({ b, mine }: { b: Board; mine: Set<string> }) {
   const mx = matrix(b.rows), slugOf = (name: string) => b.rows.find((r) => r.name === name)?.slug ?? "";
+  const cells: React.ReactNode[] = [];
+  let row = 4;
+  const groups = MX_GROUPS.map((g) => ({ ...g, states: mx.states.filter((k) => g.states.includes(k)) })).filter((g) => g.states.length);
+  groups.forEach((g, gi) => {
+    cells.push(<div key={"gl" + g.key} className={"sp-mx-c spx-mx-gl spx-mx-gl-" + g.key + (gi === 0 ? " is-first" : "")} style={{ gridArea: `${row} / 1 / auto / -1` }}><b>{g.title}</b><span>{g.line}</span></div>);
+    row++;
+    for (const k of g.states) {
+      cells.push(<div key={k} className="sp-mx-c sp-mx-row" style={{ gridArea: `${row} / 1` }}><StateChip k={k} help /></div>);
+      for (const c of BOX_ORDER) {
+        const cell = mx.cells[k + ":" + c];
+        cells.push(
+          <div key={k + c} data-label={BOX[c].word} style={{ gridArea: `${row} / ${COL_AT[c]}` }}
+            className={"sp-mx-c sp-mx-cell" + (cell.mark ? " sp-mx-" + cell.mark : "") + (cell.names.length ? "" : " sp-mx-none") + " spx-q spx-q-" + mxPart(k, c)}>
+            {cell.mark && <p className="sp-mx-mark">{cell.mark === "strongest" ? "Strongest mix" : "Weakest mix"}</p>}
+            {/* task #333 (second pass 5): each name is its own chip, and the cell says how many it holds */}
+            {cell.names.length ? <><b className="sx-mxn" aria-label={`${cell.names.length} in this cell`}>{cell.names.length}</b>
+              <ul className="sx-mxl">{cell.names.map((nm) => <li key={nm}><Link to={gl(slugOf(nm))}>{short(nm)}</Link>{mine.has(slugOf(nm)) && <Wallet />}</li>)}</ul></> : "none"}
+          </div>);
+      }
+      row++;
+    }
+  });
   return (
     <>
-      <Scroll label="momentum and strength"><div className="sp-mx sx-mx">
-        <div className="sp-mx-c sp-mx-corner">{tw("Stocks turning up? ↓ · Beating other industries? →")}</div>
-        {BOX_ORDER.map((c) => <div key={c} className={"sp-mx-c sp-mx-col sp-box-" + BOX[c].tone}><b aria-hidden="true">{BOX[c].arrow}</b> {BOX[c].word}<Tip label={`About “${BOX[c].word}”`} text={tw("A Sector Rotation box: how the industry has done against the average group over 6 months and over the last month.")} /></div>)}
-        {mx.states.map((k) => <>
-          <div key={k} className="sp-mx-c sp-mx-row"><StateChip k={k} help /></div>
-          {BOX_ORDER.map((c) => { const cell = mx.cells[k + ":" + c]; return (
-            <div key={k + c} data-label={BOX[c].word} className={"sp-mx-c sp-mx-cell" + (cell.mark ? " sp-mx-" + cell.mark : "") + (cell.names.length ? "" : " sp-mx-none")}>
-              {cell.mark && <p className="sp-mx-mark">{cell.mark === "strongest" ? "Strongest mix" : "Weakest mix"}</p>}
-              {/* task #333 (second pass 5): each name is its own chip, the member's own bold with a gold edge, and the cell says how many it holds */}
-              {cell.names.length ? <><b className="sx-mxn" aria-label={`${cell.names.length} in this cell`}>{cell.names.length}</b>
-                <ul className="sx-mxl">{cell.names.map((nm) => <li key={nm}><Link to={gl(slugOf(nm))}>{short(nm)}</Link>{mine.has(slugOf(nm)) && <Wallet />}</li>)}</ul></> : "none"}
-            </div>); })}
-        </>)}
-      </div></Scroll>
-      {mine.size > 0 && <p className="sp-note"><Wallet spoken /> marks {tw("your industries")}. The number is how many are in the cell.</p>}{/* task #448 (04 §1): the wallet, not bold with a gold edge */}
+      <div className="spx-mxw">
+        <div className="spx-mx-v"><b>Rows · Sector Pulse</b> are its stocks turning up now?</div>
+        <Scroll label="momentum and strength"><div className="sp-mx sx-mx spx-mxseg">
+          <div className="sp-mx-c spx-mx-h" style={{ gridArea: "1 / 1 / auto / -1" }}><b>Columns · Sector Rotation</b> {tw("has it beaten other industries over 6 months?")}</div>
+          <div className="sp-mx-c spx-mx-band" style={{ gridArea: "2 / 2 / auto / 4" }}><span>{tw("Ahead of other industries over 6 months")}</span></div>
+          <div className="sp-mx-c spx-mx-band spx-mx-band-b" style={{ gridArea: "2 / 5 / auto / 7" }}><span>{tw("Behind other industries over 6 months")}</span></div>
+          <div className="sp-mx-c sp-mx-corner" style={{ gridArea: "3 / 1" }}><span className="spx-mx-k">State now ↓ &nbsp; Box →</span></div>
+          {BOX_ORDER.map((c) => <div key={c} className={"sp-mx-c sp-mx-col sp-box-" + BOX[c].tone} style={{ gridArea: `3 / ${COL_AT[c]}` }}><b aria-hidden="true">{BOX[c].arrow}</b> {BOX[c].word}<Tip label={`About “${BOX[c].word}”`} text={tw("A Sector Rotation box: how the industry has done against the average group over 6 months and over the last month.")} /></div>)}
+          {cells}
+          <div className="sp-mx-c spx-mx-div" style={{ gridArea: `2 / 4 / ${row} / 5` }} aria-hidden="true"><i /></div>
+        </div></Scroll>
+      </div>
+      <p className="sp-note"><span className="spx-q-key"><i className="spx-q-strong" aria-hidden="true" />Strong on both pages <i className="spx-q-mixed" aria-hidden="true" />Mixed <i className="spx-q-weak" aria-hidden="true" />Weak on both pages</span>
+        {mine.size > 0 && <><Wallet spoken /> marks {tw("your industries")}. </>}The number is how many are in the cell.</p>{/* task #448 (04 §1): the wallet, not bold with a gold edge */}
     </>
   );
 }

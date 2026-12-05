@@ -39,16 +39,16 @@ describe("03 §1 even gaps", () => {
 
 describe("03 §3 the full table", () => {
   it("captions span the columns showing; a group left with one column has no caption, and its i sits beside the column's own name", () => {
-    expect(captions("all")).toEqual([{ cap: null, span: 2 }, { cap: "trend", span: 3 }, { cap: "fall", span: 2 }, { cap: null, span: 2 }, { cap: "vs", span: 2 }, { cap: null, span: 1 }]);
-    expect(captions("key")).toEqual([{ cap: null, span: 5 }, { cap: "vs", span: 2 }, { cap: null, span: 1 }]);
+    expect(captions("all")).toEqual([{ cap: null, span: 3 }, { cap: "trend", span: 3 }, { cap: "fall", span: 2 }, { cap: null, span: 2 }, { cap: "vs", span: 2 }, { cap: null, span: 1 }]);
+    expect(captions("key")).toEqual([{ cap: null, span: 6 }, { cap: "vs", span: 2 }, { cap: null, span: 1 }]);
     wrap();
     const g = () => [...document.querySelectorAll(".sp-full-g > *")].map((c) => `${(c.textContent ?? "").replace(/i$/, "")}:${(c as HTMLTableCellElement).colSpan}`);
-    expect(g()).toEqual([":5", "Vs other industries:2", ":1"]);
+    expect(g()).toEqual([":6", "Vs other industries:2", ":1"]);
     expect(document.querySelector(".sp-full-g td")!.getAttribute("role")).toBe("none");            // 07 M13: empty header cells are not headers
     expect(screen.getByRole("button", { name: "About “Stocks rising”" })).toBeTruthy();
     expect(screen.queryByText(/Red in "Held up"/)).toBeNull();                                      // the note shows only with the Held up column
     fireEvent.click(screen.getByRole("button", { name: "All columns" }));
-    expect(g()).toEqual([":2", "Above their trend:3", "Depth of fall:2", ":2", "Vs other industries:2", ":1"]);
+    expect(g()).toEqual([":3", "Above their trend:3", "Depth of fall:2", ":2", "Vs other industries:2", ":1"]);   // task #537 T (I2): the State column after the name
     expect(screen.getByText(/Red in "Held up"/)).toBeTruthy();
   });
   it("the name cell: the name, the wallet straight after it, the stock count on its own line, the full name on hover", () => {
@@ -73,12 +73,12 @@ describe("03 §5 sorting the full table", () => {
     expect(names().map((n) => up(B.rows.find((r) => short(r.name) === n)!))).toEqual(want);
     expect(btn.closest("th")!.getAttribute("aria-sort")).toBe("descending");
     expect(document.querySelectorAll(".sx-ft .sp-gh")).toHaveLength(0);
-    expect(screen.getByRole("status").textContent).toBe("Sorted by Stocks rising, high to low. Groups are hidden while sorted. Back to groups");
+    expect(screen.getByRole("status").textContent).toBe("Sorted by Stocks rising, high to low. Groups are hidden while sorted; the State column stays. Back to groups");   // task #537 T (L1)
     fireEvent.click(btn);
     expect(btn.closest("th")!.getAttribute("aria-sort")).toBe("ascending");
     fireEvent.click(btn);
     expect(names()).toEqual(site);
-    expect(document.querySelectorAll(".sx-ft .sp-gh").length).toBe(byState(B.rows).length);
+    expect(document.querySelectorAll(".sx-ft tr.spx-gfirst").length).toBe(byState(B.rows).length - 1);   // task #537 T (J3): a hairline where each later state starts, no band rows
     fireEvent.click(screen.getByRole("button", { name: "Sort by Industry" }));
     fireEvent.click(within(screen.getByRole("status")).getByRole("button", { name: "Back to groups" }));
     expect(names()).toEqual(site);
