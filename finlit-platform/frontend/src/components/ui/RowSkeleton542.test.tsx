@@ -48,6 +48,9 @@ describe("every page of the list loads with row skeletons and words", () => {
     expect(scr).not.toMatch(/"…" : nf\(total/);
     expect(scr).not.toMatch(/companies` : "…"/);
     expect(scr).toMatch(/!res\.data \? <RowSkeleton label="Loading the companies/);
+    expect(scr).not.toMatch(/className="skeleton" style=\{\{ height: 320 \}\}/);                 // the filter panel was an empty box
+    expect(scr).toMatch(/cat\.isLoading && <RowSkeleton label="Loading the filters/);
+    expect(scr).toContain('Columns{data ? ` · ${columns.length}` : ""}');                            // "Columns · 0" while loading
     expect(src("pages/News.tsx")).toMatch(/loading && <RowSkeleton/);
     const mt = src("pages/MarketsToday.tsx");
     expect(mt).not.toMatch(/mkt-skel/);
