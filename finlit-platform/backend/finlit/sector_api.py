@@ -30,7 +30,7 @@ from fastapi import APIRouter, Request, Response
 from . import sector_data as sd
 from . import sector_extra, sector_history, sector_next
 from .rotation_insights import rotation_insights
-from .auth.entitlements import redact_rotation_map, redact_sector_board, redact_sector_industry, redact_sector_stock, sector_plan, sees_all
+from .auth.entitlements import has, redact_rotation_map, redact_sector_board, redact_sector_industry, redact_sector_stock, sector_plan, sees_all
 from .auth.service import current
 from .background import etag_matches
 
@@ -99,6 +99,22 @@ def _no_board(request: Request, started: float, show: Optional[str]) -> Response
     return _sectors_missing(request, started) if show == "sectors" else _not_loaded(request, started)
 
 
+# 5 Dec 2026 (owner: "the sector feature should only be accessed through Gold and Platinum users"): every Sector Pulse and Sector Rotation reading
+# (the boards, the industry pages, the history, the map, the playback, a stock's place in its industry) answers only the Gold tier, which is the Gold
+# and Platinum plans (auth/entitlements.py TIER_OF), and administrators. Everyone else, visitors included, gets 403 plan_required. Two answers stay
+# open: /api/sectors/status (how the data stands, for the console and the jobs status) and /api/sectors/membership (only which named group a share
+# belongs to, the same names the screener's taxonomy gives every plan).
+PLAN_REQUIRED = {"status": "plan_required", "plan": "gold", "detail": "Sector Pulse and Sector Rotation are part of the Gold and Platinum plans."}
+
+
+async def _locked(request: Request, started: float) -> Optional[Response]:
+    """None when this reader may see the sector readings, else the 403 answer that says which plans open them."""
+    ctx = await current(request)
+    if sees_all(ctx) or (getattr(ctx, "authed", False) and has(getattr(ctx, "plan", "basic"), "gold")):
+        return None
+    return _reply(request, PLAN_REQUIRED, started, status=403, cache=NO_STORE)
+
+
 async def _plan(request: Request) -> str:
     ctx = await current(request)
     return "gold" if sees_all(ctx) else sector_plan(ctx.plan)
@@ -130,6 +146,8 @@ async def status(request: Request) -> Response:
 @router.get("/api/sectors")
 async def board(request: Request, show: Optional[str] = None) -> Response:
     started = time.perf_counter()
+    if (locked := await _locked(request, started)) is not None:
+        return locked
     rel = _base(sd.live_release(), show)
     data = sd.read_json(rel / "sectors" / "_board.json") if rel else None
     if not data:
@@ -167,6 +185,8 @@ _history_memo: Dict[bool, Dict[str, Any]] = {}
 async def sector_state_history(request: Request, show: Optional[str] = None) -> Response:
     """Every group's state on each of the last six months of sessions, with the insight cards, for "The market's mood, day by day" and "Six months of every industry". Open to every plan, like the board's states."""
     started = time.perf_counter()
+    if (locked := await _locked(request, started)) is not None:
+        return locked
     rel = _base(sd.live_release(), show)
     board = sd.read_json(rel / "sectors" / "_board.json") if rel else None
     if not board:
@@ -192,6 +212,8 @@ async def sector_next_route(request: Request, show: Optional[str] = None) -> Res
     """Task #333 (file 30, addition 1): "What happened next", counted once per release and view from each group's year of daily readings (finlit/sector_next.py).
     Open to every plan, like the states it counts."""
     started = time.perf_counter()
+    if (locked := await _locked(request, started)) is not None:
+        return locked
     rel = _base(sd.live_release(), show)
     board = sd.read_json(rel / "sectors" / "_board.json") if rel else None
     if not board:
@@ -216,6 +238,8 @@ _play_memo: Dict[bool, Dict[str, Any]] = {}
 async def sector_playback(request: Request, show: Optional[str] = None) -> Response:
     """Task #333 (file 30, addition 4): every group at each weekly close of the last year, for the Sector map's playback. Open to every plan, like the map."""
     started = time.perf_counter()
+    if (locked := await _locked(request, started)) is not None:
+        return locked
     rel = _base(sd.live_release(), show)
     board = sd.read_json(rel / "sectors" / "_board.json") if rel else None
     if not board:
@@ -304,6 +328,8 @@ async def sector_membership(request: Request, symbols: str = "", show: Optional[
 async def sector_map(request: Request, show: Optional[str] = None) -> Response:
     """"Industry map" on Sector Pulse: every industry with a reading as a point (stocks rising of 100, how far below its 1-year high), with the insight sentences. Open to every plan, like the states."""
     started = time.perf_counter()
+    if (locked := await _locked(request, started)) is not None:
+        return locked
     rel = _base(sd.live_release(), show)
     board = sd.read_json(rel / "sectors" / "_board.json") if rel else None
     if not board:
@@ -319,6 +345,8 @@ async def sector_map(request: Request, show: Optional[str] = None) -> Response:
 async def industry_year(slug: str, request: Request, show: Optional[str] = None) -> Response:
     """"A year of <industry>": how many of every 100 of its stocks were rising each day, its state each day, numbered moments and insights. Open to every plan."""
     started = time.perf_counter()
+    if (locked := await _locked(request, started)) is not None:
+        return locked
     rel = _base(sd.live_release(), show)
     board = sd.read_json(rel / "sectors" / "_board.json") if rel else None
     if not board:
@@ -348,6 +376,8 @@ async def small_group(slug: str, request: Request, show: Optional[str] = None) -
     """A group shown as "Too few stocks for a reading": its listed stocks from the screener table (the group has no page of its own), best 6 months first,
     with size, the 6-month and 1-year returns and how far each is below its 1-year high. Silver, like the ranked stock tables; Basic gets the counts only (counted and listed)."""
     started = time.perf_counter()
+    if (locked := await _locked(request, started)) is not None:
+        return locked
     rel = _base(sd.live_release(), show)
     board = sd.read_json(rel / "sectors" / "_board.json") if rel else None
     if not board:
@@ -380,6 +410,8 @@ async def small_group(slug: str, request: Request, show: Optional[str] = None) -
 @router.get("/api/sectors/{slug}")
 async def industry(slug: str, request: Request, top: Optional[int] = None, show: Optional[str] = None) -> Response:
     started = time.perf_counter()
+    if (locked := await _locked(request, started)) is not None:
+        return locked
     rel = _base(sd.live_release(), show)
     data = sd.read_json(rel / "sectors" / "_board.json") if rel else None
     if not data:
@@ -415,6 +447,8 @@ async def _record_peer_labels(request: Request, page: Dict[str, Any]) -> Dict[st
 @router.get("/api/technicals/{symbol}/sector")
 async def stock_sector(symbol: str, request: Request) -> Response:
     started = time.perf_counter()
+    if (locked := await _locked(request, started)) is not None:
+        return locked
     rel = sd.live_release()
     if rel is None:
         return _not_loaded(request, started)
@@ -443,6 +477,8 @@ def _rotation_missing(request: Request, started: float) -> Response:
 @router.get("/api/rotation")
 async def rotation_map(request: Request, show: Optional[str] = None) -> Response:
     started = time.perf_counter()
+    if (locked := await _locked(request, started)) is not None:
+        return locked
     rel = _base(sd.live_release(), show)
     data = sd.read_json(rel / "rotation" / "_map.json") if rel else None
     if not data:
@@ -458,6 +494,8 @@ async def rotation_map(request: Request, show: Optional[str] = None) -> Response
 @router.get("/api/rotation/{slug}")
 async def rotation_card(slug: str, request: Request, show: Optional[str] = None) -> Response:
     started = time.perf_counter()
+    if (locked := await _locked(request, started)) is not None:
+        return locked
     rel = _base(sd.live_release(), show)
     data = sd.read_json(rel / "rotation" / "_map.json") if rel else None
     if not data:

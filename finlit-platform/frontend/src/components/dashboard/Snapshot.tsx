@@ -7,7 +7,7 @@ import { MINUS, dateIN, nf } from "../../lib/format";
 import { gainers, losers, sectorBoard, useMembers, weightedMove, MAX_MOVE } from "../../lib/markets";
 import { scopeStocks, type Scope } from "../../lib/dashboard";
 import type { Row } from "../../lib/screener";
-import { useSectorBoard, type Board } from "../../lib/sectors";
+import { useSectorBoard, useSectorsOpen, type Board } from "../../lib/sectors";
 import { Card, Rows, tone, useIsPhone } from "./parts";
 import { Dd } from "./dx";
 import { CoLogo } from "../CoLogo";
@@ -66,7 +66,8 @@ const EDGE = 5;
 export function Sectors({ rows, loading }: { rows: Row[]; loading: boolean }) {
   const [open, setOpen] = useState(false);
   const board = useMemo(() => [...sectorBoard(rows)].sort((a, b) => b.move - a.move), [rows]);
-  const pulse = pulseLine(useSectorBoard().data);
+  const sectorsOpen = useSectorsOpen(), boardData = useSectorBoard().data;
+  const pulse = sectorsOpen ? pulseLine(boardData) : { locked: true as const };   // 5 Dec 2026 (owner): Sector Pulse is Gold and Platinum only; below that, the plans line
   const max = Math.max(0.01, ...board.map((s) => Math.abs(s.move)));
   const middle = Math.max(0, board.length - EDGE * 2);
   const top = open || !middle ? board : [...board.slice(0, EDGE), ...board.slice(board.length - EDGE)], bottom: typeof board = [];   // pack 04: the top 5 and the bottom 5 together, the rest behind the button below

@@ -1,0 +1,35 @@
+// 5 Dec 2026 (owner: "the sector feature should only be accessed through Gold and Platinum users"): Sector Pulse, Sector Rotation and every industry page
+// open only on the Gold tier (the Gold and Platinum plans) and for administrators. Below that the page is its header and a lock card over an example
+// layout with no real group or figure, and the page itself is never mounted, so none of its readings is asked for (the server answers 403 plan_required too).
+import type { ReactNode } from "react";
+import { Gate } from "../Gate";
+import { PageHeader } from "../PageHeader";
+import { useSectorsOpen } from "../../lib/sectorAccess";
+import { useDocTitle } from "../../lib/title";
+
+export const SECTOR_GOLD_POINTS = [
+  "Sector Pulse: every industry and sector, below trend, bouncing back or rising together",
+  "Sector Rotation: which groups lead the market, which lag and which are changing places",
+  "Each industry's page: a year of readings, its stocks ranked and its sub-industries",
+  "Where each of your shares sits in its industry",
+];
+
+export function SectorGoldOnly({ title, description, children }: { title: string; description: string; children: ReactNode }) {
+  return useSectorsOpen() ? <>{children}</> : <SectorLocked title={title} description={description} />;
+}
+
+function SectorLocked({ title, description }: { title: string; description: string }) {
+  useDocTitle(title, `${description} Gold and Platinum plans.`);
+  return (
+    <div className="wrap sx-locked" data-testid="sector-locked">
+      <PageHeader plan="gold" title={title} art="chart" links={["/plans"]} description={<>{description}</>} />
+      <Gate tier="gold" title={title} points={SECTOR_GOLD_POINTS}>
+        <section className="card" aria-label={`Example of ${title}`}>
+          <p className="faint">Layout only. Example rows with no real industry or figure.</p>
+          <div className="tw"><table><thead><tr><th scope="col">Industry</th><th scope="col">Reading</th><th scope="col">Stocks rising</th><th scope="col">Stocks</th></tr></thead>
+            <tbody>{["A", "B", "C", "D"].map((n) => <tr key={n}><th scope="row">Example industry {n}</th><td>—</td><td>—</td><td>—</td></tr>)}</tbody></table></div>
+        </section>
+      </Gate>
+    </div>
+  );
+}

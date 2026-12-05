@@ -14,6 +14,7 @@ import { SectorPage, kindOf } from "../components/sectors/pack/SectorPage";
 import "../styles/sectors.css";
 import "../styles/sectors-pack.css";
 import "../styles/sector-pages.css";
+import { SectorGoldOnly } from "../components/sectors/SectorGoldOnly";
 import "../styles/sectors-premium.css";   // task #537 (dev-47 4.4): the pages' design system, after every sheet it adjusts
 import { tw, useShowWords } from "../lib/groupWords";
 
@@ -28,7 +29,7 @@ export function SectorIndustryPage() {
   const { slug = "" } = useParams();
   const [params] = useSearchParams();
   if (kindOf(params) === "industry" && MOVED[slug]) return <Navigate to={`/sectors/${MOVED[slug]}`} replace />;
-  return <SectorKindWords><SectorIndustryBody /></SectorKindWords>;
+  return <SectorGoldOnly title={kindOf(params) === "sector" ? "Sector" : "Industry"} description="One industry or sector on NSE: what its stocks are doing, a year of readings, its stocks ranked and its sub-industries."><SectorKindWords><SectorIndustryBody /></SectorKindWords></SectorGoldOnly>;
 }
 function SectorIndustryBody() {
   const { slug = "" } = useParams();

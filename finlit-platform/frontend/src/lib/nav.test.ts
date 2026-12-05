@@ -31,7 +31,7 @@ describe("site map", () => {
     expect(titles).not.toContain("Gold dashboards");
   });
   it("marks the Gold tools, and every page of the old menu is in the new one", () => {
-    expect(MENU.flatMap((g) => g.items).filter((i) => i.gold).map((i) => i.to).sort()).toEqual(["/advanced-score-screener", "/dcf", "/outlook", "/premium/markets", "/prism", "/reverse-valuation"]);
+    expect(MENU.flatMap((g) => g.items).filter((i) => i.gold).map((i) => i.to).sort()).toEqual(["/advanced-score-screener", "/dcf", "/outlook", "/premium/markets", "/prism", "/reverse-valuation", "/sectors", "/sectors/rotation"]);   // the two sector pages: Gold since 5 Dec 2026 (owner)
     const inMenu = new Set([DASHBOARD.to, ...MENU.flatMap((g) => g.items.map((i) => i.to))]);
     for (const p of ["/dashboard", "/watchlist", "/my-investments", "/holdings", "/mf-portfolio", "/etf-portfolio", "/alerts", "/screener", "/advanced-score-screener", "/query-builder", "/discover", "/superinvestors",
       "/research", "/compare", "/prism", "/outlook", "/research/stress-lab", "/eps-calculator", "/dcf", "/reverse-valuation", "/sip-calculator", "/sharpe-ratio-calculator", "/sortino-ratio-calculator", "/graphs", "/graphs/advanced", "/sectors", "/sectors/rotation", "/fii-dii", "/macro",

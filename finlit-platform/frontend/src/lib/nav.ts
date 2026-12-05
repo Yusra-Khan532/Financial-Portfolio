@@ -72,8 +72,8 @@ export const MENU: MenuGroup[] = [
   ] },
   { id: "markets", title: "Markets & economy", line: "Sectors, FII and DII money, the economy, commodities", short: "Markets", icon: "activity", items: [
     // task #411 (bug 2): Sector Rotation (/sectors/rotation) has its own item, so Sector Pulse is not marked there; its industry pages stay under it
-    i("/sectors", "Sector Pulse", "Which NSE industries are below trend, bouncing back or losing steam", "activity", { not: "/sectors/rotation" }),   // SHARED §3 (20 Nov pack): the shared Pulse words
-    i("/sectors/rotation", "Sector Rotation", "Which NSE industries are pulling ahead of the average industry, and which are falling behind", "activity"),
+    i("/sectors", "Sector Pulse", "Which NSE industries are below trend, bouncing back or losing steam", "activity", { not: "/sectors/rotation", gold: true }),   // SHARED §3 (20 Nov pack): the shared Pulse words
+    i("/sectors/rotation", "Sector Rotation", "Which NSE industries are pulling ahead of the average industry, and which are falling behind", "activity", { gold: true }),   // 5 Dec 2026 (owner): Gold and Platinum only
     i("/premium/markets", "Market events & index", "Index moves and the events behind them", "activity", { gold: true }),
     i("/fii-dii", "FII & DII flows", "Institutional buying and selling, streaks and history", "bars"),
     i("/macro", "India economy", "Inflation, growth, interest rates and reserves", "activity"),

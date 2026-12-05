@@ -29,6 +29,17 @@ Routes: `/sectors`, `/sectors/:slug`, `/learn/sector-signals`; the stock page ge
 
 ## 2. Plans (enforced on the server, never only in the browser)
 
+**Since 5 Dec 2026 (owner: "the sector feature should only be accessed through Gold and Platinum users"), every sector reading is for the Gold tier only:
+the Gold and Platinum plans (`TIER_OF` in `auth/entitlements.py`) and administrators.** Visitors, Free, Mutual Fund + ETF, Equity Portfolio and Combined
+members get `403 {"status": "plan_required", "plan": "gold", "detail": ...}` (no-store) from `/api/sectors`, `/api/sectors/{slug}`, `/api/sectors/{slug}/year`,
+`/api/sectors/small/{slug}`, `/api/sector-history`, `/api/sector-next`, `/api/sector-playback`, `/api/sector-map`, `/api/technicals/{symbol}/sector`,
+`/api/rotation` and `/api/rotation/{slug}` (`_locked` in `sector_api.py`). Two answers stay open to every reader: `/api/sectors/status` (how the data stands,
+for the console and the jobs status) and `/api/sectors/membership` (only which named group a share is in). In the website, Sector Pulse, Sector Rotation and
+every industry page show their header and a Gold lock card below Gold (`components/sectors/SectorGoldOnly.tsx`), the company report's Industry section is a
+lock card, and the data hooks (`useSectorsOpen` in `lib/sectors.ts`) ask for nothing, so the dashboard, Markets today and the watchlist say the feature is on
+Gold and Platinum instead of showing an error. FinLit AI calls the same routes as the member, so it follows the same rule. The table below is the redaction
+inside the answers; since 5 Dec only its Gold and Admin rows are ever served.
+
 | Plan | Sees |
 |---|---|
 | Basic (and visitors) | the state and breadth bars of every group, the market block, the industry page's chart, number cards and study text, the too-few list, the universe numbers |
@@ -179,7 +190,7 @@ The peer card on the stock page still uses the indicator's peer lists (TradingVi
 
 **Renamed groups and old files.** The build goes into a NEW folder and is swapped in, so a file of an earlier release (`sectors/capital-goods.json`, `rotation/capital-goods.json`) cannot be in the new one. A folder uploaded with `--import` is cleared of page files its board and map do not list (`sector_job.clear_orphans`). `/sectors/capital-goods` redirects in the website, and `/api/sectors/capital-goods` and `/api/rotation/capital-goods` answer with the renamed group (`sector_data.SLUG_ALIASES`). Changing the package version changes the job's signature, so the next run rebuilds even when NSE's files are unchanged.
 
-**API (every plan).** `GET /api/rotation` (the page) and `GET /api/rotation/{slug}` (one card) read the nightly files, like the other sector routes (no pandas in the website, so there is no live-compute fallback: a missing file answers 503 "Rotation data is not loaded yet: ..."). Rotation is open to every plan, as the states and breadth of Sector Pulse are; only the leader-flag count each row carries follows the board's Silver rule (`redact_rotation_map`). The Basic stock teaser carries `rotation` (group-level figures).
+**API (Gold and Platinum since 5 Dec 2026, §2).** `GET /api/rotation` (the page) and `GET /api/rotation/{slug}` (one card) read the nightly files, like the other sector routes (no pandas in the website, so there is no live-compute fallback: a missing file answers 503 "Rotation data is not loaded yet: ..."). Rotation was open to every plan until 5 Dec 2026 (now Gold and Platinum, §2); only the leader-flag count each row carries follows the board's Silver rule (`redact_rotation_map`). The Basic stock teaser carries `rotation` (group-level figures).
 
 **Alerts.** Two built-in alerts for the industries of watchlist stocks (Silver and Gold, like the other built-in alerts): the industry moved corner, and the industry climbed or fell 5 or more places in 4 weeks (new this week). Preferences `rotationCorner` (on by default) and `rotationRank` (off by default), both on the Account page. They are worked out from the rotation file alone (it holds weeks in the corner, the corner it came from and 26 weeks of ranks), sent once after a week's last session (`week_closed`), deduped in `auto_alert_sent` (`finlit/rotation_alerts.py`).
 

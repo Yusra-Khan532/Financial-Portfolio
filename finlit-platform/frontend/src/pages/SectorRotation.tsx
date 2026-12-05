@@ -6,6 +6,7 @@
 // /api/search/quotes, /api/results/quarter?view=industries, /api/sectors/<slug>, /api/prism/scores). Describes how groups have done against the average group;
 // never advice.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { SectorGoldOnly } from "../components/sectors/SectorGoldOnly";
 import { useSearchParams } from "react-router";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { useDocTitle } from "../lib/title";
@@ -83,7 +84,7 @@ const ss = { get: (k: string) => { try { return sessionStorage.getItem(k); } cat
 
 /** The page, with the sector pages' note kinds (Heads-up, Worth watching: dev-47 G7, task #537). */
 export function SectorRotationPage() {
-  return <SectorKindWords><SectorRotationBody /></SectorKindWords>;
+  return <SectorGoldOnly title={TITLE} description={HEAD_DESC}><SectorKindWords><SectorRotationBody /></SectorKindWords></SectorGoldOnly>;
 }
 function SectorRotationBody() {
   useDocTitle(TITLE, rw(DESC));

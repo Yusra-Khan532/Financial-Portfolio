@@ -6,6 +6,7 @@ import { DEMO } from "./demo";
 import { planName } from "./planNames";
 import { applyPalette } from "./palettes";
 import { usePrefs } from "./prefs";
+import { SectorAccess } from "./sectorAccess";
 import { getInitialTheme, THEME_STORAGE_KEY, type Theme } from "./theme";
 
 export type { Plan };
@@ -83,7 +84,7 @@ export function UIProvider({ children }: { children: ReactNode }) {
 
   return (
     <Ctx.Provider value={value}>
-      {children}
+      <SectorAccess.Provider value={value.has("gold")}>{children}</SectorAccess.Provider>
       <div className="toast" role="status" hidden={!msg}>{msg}</div>
     </Ctx.Provider>
   );

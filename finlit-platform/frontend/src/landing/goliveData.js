@@ -288,7 +288,7 @@ export const AREAS = [
      "The latest quarter, its financials and ratios, and whether the profit turns into cash",
      "Who owns it, how it stands against its peers, its segments, dividends and every filing: 17+ sections"
     ],
-    "Core sections free · full report from Equity Portfolio · sector sections on Platinum",
+    "Core sections free · full report from Equity Portfolio · sector sections on Gold and Platinum",
     "/research",
     false,
     false,
@@ -1117,7 +1117,7 @@ export const AREAS = [
    [
     "pulse",
     "Sector Pulse",
-    "Platinum",
+    "Gold",
     "Which sectors are below trend, bouncing back or losing steam? See all 22, fresh after every close.",
     [
      "See which industries are below trend, bouncing back or losing steam, after every close",
@@ -1154,7 +1154,7 @@ export const AREAS = [
    [
     "rot",
     "Sector Rotation",
-    "Platinum",
+    "Gold",
     "See which industries are taking the lead, which are fading, and which just changed places.",
     [
      "Four corners show it at a glance: ahead and gaining, ahead but slowing, behind but gaining, behind and slowing",
@@ -1977,7 +1977,7 @@ export const PLANS = {
       "Core sections",
       "Core sections",
       "No sector sections",
-      "No sector sections",
+      "All sections",
       "All sections",
       "No sector sections"
      ],
@@ -2029,7 +2029,7 @@ export const PLANS = {
         "N",
         "N",
         "N",
-        "N",
+        "Y",
         "Y",
         "N"
        ],
@@ -2533,7 +2533,7 @@ export const PLANS = {
       "N",
       "N",
       "N",
-      "N",
+      "Y",
       "Y",
       "N"
      ],
@@ -2546,7 +2546,7 @@ export const PLANS = {
         "N",
         "N",
         "N",
-        "N",
+        "Y",
         "Y",
         "N"
        ],
@@ -2559,7 +2559,7 @@ export const PLANS = {
         "N",
         "N",
         "N",
-        "N",
+        "Y",
         "Y",
         "N"
        ],
@@ -2577,7 +2577,7 @@ export const PLANS = {
       "N",
       "N",
       "N",
-      "N",
+      "Y",
       "Y",
       "N"
      ],
@@ -2842,7 +2842,7 @@ export const PLANS = {
   17,
   21,
   24,
-  37,
+  39,
   43
  ],
  "n": 43,
