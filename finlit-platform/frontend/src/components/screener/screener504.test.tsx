@@ -118,9 +118,12 @@ describe("#504 S17: FinLit Prism is one group, its parts named in a second row",
 
 describe("#504 S9/S10: one status line; the count line says when no filter is applied", () => {
   it("each date once, with what it is", () => {
-    expect(headerDateLine("2026-12-01", "2026-12-02", "2026-12-02")).toMatch(/^Prism scores .* · trend views and ready-made lists from the 2 Dec close$/);
-    expect(headerDateLine("2026-12-01", "2026-12-02", "2026-12-01")).toMatch(/ · trend views from the 2 Dec close · ready-made lists from the 1 Dec close$/);
-    expect(headerDateLine(null, null, null)).toBeNull();
+    // task #542 (item 18): the family's line first; a close is named only when it differs from the prices' close
+    const fam = "Prism scores 1 Dec 2026 · prices of the 1 Dec close", px = "2026-12-01T10:30:00Z";
+    expect(headerDateLine(fam, px, "2026-12-02", "2026-12-02")).toBe(fam + " · trend views and ready-made lists from the 2 Dec close");
+    expect(headerDateLine(fam, px, "2026-12-02", "2026-12-01")).toBe(fam + " · trend views from the 2 Dec close");
+    expect(headerDateLine(fam, px, "2026-12-01", "2026-12-01")).toBe(fam);
+    expect(headerDateLine(null, null, null, null)).toBeNull();
   });
   it("count line", () => {
     open();

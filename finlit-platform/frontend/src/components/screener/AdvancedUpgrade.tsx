@@ -6,8 +6,8 @@ import { useUI } from "../../lib/ui";
 import { LockedPresets } from "./presets/LockedPresets";
 import { MINUS } from "../../lib/format";
 import "../../styles/scorescreen.css";
-import { PageHeader } from "../PageHeader";
-import { ADVANCED_DESC } from "./ScreenerHead";
+import { ADVANCED_DESC, ScreenerHead } from "./ScreenerHead";
+import { useScreenerDateLine } from "../../lib/proscreen";
 import { FUND_PART_NAME } from "../../lib/prismNames";
 import { PLAN_FOR_PRISM } from "../../lib/planGates";
 
@@ -28,11 +28,13 @@ const tone = (v: number) => (v >= 70 ? "hi" : v >= 50 ? "mid" : "lo");
 
 export function AdvancedUpgrade() {
   const { upgrade } = useUI();
+  const date = useScreenerDateLine();
   return (
     <>
-      <PageHeader wrap plan="gold" title="Screen every company with FinLit Prism." art="rating" links={["/screener", { to: "/plans", primary: true, label: "See the Gold plan" }]}
-        description={<>{ADVANCED_DESC} Part of the Gold plan.</>} />{/* task #327: the same one line as the Gold view (file 25, page headers) */}
-      <div className="wrap scr-wrap">
+      <div className="wrap scr-wrap" style={{ paddingTop: 22 }}>
+        {/* task #542 (item 18): the screener family's header, as on the Gold view: the three screener pills and the one date line. Task #327: the
+            same one line as the Gold view, plus the plan it is part of; "Unlock with Gold" and "Compare plans" are in the card below. */}
+        <ScreenerHead title="Advanced stock screener" tier={PLAN_FOR_PRISM} desc={<>{ADVANCED_DESC} Part of the Gold plan.</>} date={date} />
         <div className="sx-up">
           <div className="sx-ex-h"><span className="tier gold">Example</span><span className="muted">Sample companies and figures, only to show the layout. Not real data.</span></div>
           <Gate tier={PLAN_FOR_PRISM} title="Advanced stock screener" points={POINTS}>
