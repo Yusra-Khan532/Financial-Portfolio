@@ -80,7 +80,7 @@ const LINES: [string, string][] = [
   ["pages/Ipo.tsx", "Open, upcoming and just-listed issues, and every IPO since 2020; the offer document is the final word."],   // task #329: one page, IPOs
   ["pages/ConcallMonitor.tsx", "Earnings call investor presentations, AI summaries and upcoming result meets."],   // task #339
   ["pages/Macro.tsx", "Inflation, growth, jobs, RBI rates, reserves and the rupee, from MoSPI and the RBI, with history."],
-  ["pages/SectorPulse.tsx", "Which industries are below trend, bouncing back or rising together, as of each Friday's close."],
+  ["pages/SectorPulse.tsx", "Which industries are below trend, bouncing back or rising together, as of the latest close."],
   ["pages/SectorRotation.tsx", "Which industries lead the market, which lag, and which are changing places over the months."],
   ["pages/LearnSectorRotation.tsx", "What the corners, breadth and rotation rank mean, and how to use them."],
   ["pages/LearnSectorSignals.tsx", "What each Sector Pulse reading means for an NSE industry, and how to use it."],
