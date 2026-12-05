@@ -223,6 +223,8 @@
 .qb-ex-ic { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--r-ctl); border: 1px solid var(--border); background: var(--s2); color: var(--qb-mint); } .qb-ex-ic svg { width: 16px; height: 16px; }
 .qbv .qb-ex small { font-size: var(--fs-12); line-height: 1.5; color: var(--muted); }
 .qb-ex-n { font: 600 var(--fs-12) var(--sans); color: var(--faint); } .qb-ex.on .qb-ex-n { color: var(--qb-mint); }
+/* task #534: the examples are a drop-down, hidden at the start (Show examples / Hide examples, like the guide); shut, the header sits without its gap */
+.qbv .qb-ex-shut .qb-sec-h { margin-bottom: 0; }
 
 /* 5. Build your query: the strongest card */
 .qbv .qb-ed { gap: 12px; border-color: var(--border-strong); box-shadow: var(--shadow); }
