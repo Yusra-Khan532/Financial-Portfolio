@@ -72,7 +72,7 @@ export function headline(e: Pick<FeedItem, "title" | "category">): string {
   if (m) t = t.slice(m[0].length);
   // the server stores "Category: " and the first 140 characters of a long filing, cut mid-word (backend finlit/feed.py rows_from_announcements; its
   // truncated_title, the sentiment gate and filing_text read that exact shape, so it is tidied here, for display only)
-  const clipped = !!e.category && String(e.title || "").startsWith(e.category + ": ") && String(e.title).length >= e.category.length + 2 + TITLE_CLIP;
+  const clipped = !!e.category && String(e.title || "").startsWith(e.category + ": ") && String(e.title).length >= e.category.length + 2 + TITLE_CLIP - 3;   // the server strips a trailing space or colon after the cut
   return t ? tidyTitle(t, clipped) : e.title;
 }
 

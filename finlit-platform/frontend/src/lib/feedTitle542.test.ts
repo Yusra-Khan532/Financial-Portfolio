@@ -37,6 +37,12 @@ describe("task #542 item 23: tidyTitle", () => {
     expect(title.endsWith("September 3")).toBe(true);
     expect(headline({ title, category: "Financial Results" })).toBe("Un-audited standalone financial results along with Limited Review Report of the Company for the 02nd quarter and half year ended September…");
   });
+  it("a cut that landed on a space (the server then strips it) is still read as cut", () => {
+    const desc = "Disclosure under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements), Regulations 2015- Sponsor Support Undertaking for a subsidiary abroad";
+    const cut = desc.slice(0, TITLE_CLIP), title = ("Updates: " + cut).replace(/[: ]+$/, "");
+    expect(title.length).toBeLessThan("Updates: ".length + TITLE_CLIP);
+    expect(headline({ title, category: "Updates" }).endsWith("…")).toBe(true);
+  });
   it("a short whole title is never cut", () => {
     expect(headline({ title: "Allotment of 35000 securities pursuant to Non Convertible Securities", category: "Allotment" })).toBe("Allotment of 35000 securities pursuant to Non Convertible Securities");
   });
