@@ -106,7 +106,7 @@
 .rrc-means > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .rrc-means-ic { display: inline-flex; color: var(--gain); }
 .rrc-means-ic svg { width: 16px; height: 16px; flex: none; }
-.rrc-means h3 { flex: 1 1 auto; min-width: 0; margin: 0; font: var(--ui-fw-bold) var(--fs-13)/var(--lh-13) var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--gain); }
+.rrc-means h3 { flex: 1 1 auto; min-width: 0; margin: 0; font: var(--ui-fw-bold) var(--fs-label)/var(--lh-12) var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--gain); }
 .rrc-means-tg { display: inline-flex; align-items: center; gap: 6px; flex: none; font: var(--ui-fw-semibold) var(--fs-12) var(--font-sans); color: var(--muted); transition: color 160ms ease; }
 .rrc-means > summary:hover .rrc-means-tg { color: var(--text); }
 .rrc-means-b { display: grid; gap: 6px; padding: 0 14px 12px; animation: rrc-in 160ms ease; }
