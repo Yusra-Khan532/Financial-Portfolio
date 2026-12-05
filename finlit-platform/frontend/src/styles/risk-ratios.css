@@ -98,10 +98,21 @@
 .rrc-val.none { color: var(--faint); }
 .rrc-kv.main small { font-size: var(--fs-13); color: var(--muted); }
 .rrc-why { margin: 0; padding: 12px 14px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s2); font-size: var(--fs-13); line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
-.rrc-means { display: grid; gap: 6px; padding: 12px 14px; border-radius: var(--r-ctl); background: var(--s2); border: 1px solid var(--border); border-left: 3px solid var(--border-strong); animation: rrc-in 160ms ease; }
-.rrc-means h3 { margin: 0; font: var(--ui-fw-semibold) var(--fs-label)/var(--lh-12) var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
-.rrc-means p { margin: 0; font-size: var(--fs-13); line-height: 1.55; color: var(--text); max-width: none; }
-.rrc-means p.rrc-note { color: var(--muted); font-size: var(--fs-12); }
+/* Task #515 (the team: "give this a drop box and make heading bolder in colour"): the box is a drop-down. The whole heading row opens and closes it,
+   with Show / Hide and a chevron at its end; the heading is bold and in the accent colour (the guide's "A. What is it?" green). Tokens only. */
+.rrc-means { border-radius: var(--r-ctl); background: var(--s2); border: 1px solid var(--border); border-left: 3px solid var(--border-strong); animation: rrc-in 160ms ease; }
+.rrc-means > summary { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px; cursor: pointer; list-style: none; border-radius: var(--r-ctl); }
+.rrc-means > summary::-webkit-details-marker { display: none; }
+.rrc-means > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rrc-means-ic { display: inline-flex; color: var(--gain); }
+.rrc-means-ic svg { width: 16px; height: 16px; flex: none; }
+.rrc-means h3 { flex: 1 1 auto; min-width: 0; margin: 0; font: var(--ui-fw-bold) var(--fs-13)/var(--lh-13) var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--gain); }
+.rrc-means-tg { display: inline-flex; align-items: center; gap: 6px; flex: none; font: var(--ui-fw-semibold) var(--fs-12) var(--font-sans); color: var(--muted); transition: color 160ms ease; }
+.rrc-means > summary:hover .rrc-means-tg { color: var(--text); }
+.rrc-means-b { display: grid; gap: 6px; padding: 0 14px 12px; animation: rrc-in 160ms ease; }
+.rrc-means-b p { margin: 0; font-size: var(--fs-13); line-height: 1.55; color: var(--text); max-width: none; }
+@media (pointer: coarse), (max-width: 860px) { .rrc-means > summary { min-height: 44px; } }   /* a phone or a touch screen: the heading row is a 44px target */
+.rrc-means-b p.rrc-note { color: var(--muted); font-size: var(--fs-12); }
 .rrc-caution { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 8px 12px; border-radius: var(--r-ctl); background: var(--warn-soft); color: var(--text); font-size: var(--fs-12); line-height: 1.5; }
 .rrc-caution svg { color: var(--warn); margin-top: 1px; }
 .rrc-conv { margin: 0; font-size: var(--fs-12); line-height: 1.5; color: var(--muted); }
