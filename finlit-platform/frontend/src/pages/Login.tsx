@@ -72,7 +72,7 @@ export function Login() {
       <div className="wrap login-in">
         <div className="login-l">
           <div className="eyebrow" style={{ marginBottom: 14 }}>Members' area</div>
-          <h1 className="ui-title ui-title--marketing">Your research, <em>your way</em>.</h1>
+          <h1 className="ui-title ui-title--marketing">Your research<br /><em>Your way</em></h1>   {/* task #526: two lines, Y capital, no comma or full stop */}
           <p className="lede-xl">A free account saves what you follow and keeps your plan, your colours and your dashboard exactly as you left them, on any device.</p>
           <ul className="trustl">
             <li><span className="fi"><Icon name="wallet" /></span><div><b>Alerts and screens that follow you</b><span>Your alerts, saved screens and settings are kept in your account, not just this browser. {planAddsLine()}</span></div></li>
