@@ -1904,6 +1904,32 @@ html .wrap.sx.sp.sx-new .spx-sh-k a { color: inherit; text-decoration: underline
    ===================================================================================================== */
 html .wrap.sx.sp.sx-new :is(.spx-nslot, .spx-vslot) { display: contents; }
 html .wrap.sx.sp.sx-new .spx-h.spx-h9 > .spx-h-side:not(:has(> :not(.spx-vslot), > .spx-vslot > *)) { display: none; }
+
+
+/* =====================================================================================================
+   Task #537 (dev pack 47 v4.4: B11, H2, J3, D7): Your sectors, signed in
+   ===================================================================================================== */
+/* Rotation: one table for every box, one column header; a darker hairline where the next box starts */
+html .wrap.sx.sp.sx-new table.r49-yt.spx-boxcol > tbody > tr.spx-gfirst > td { border-top: 1px solid color-mix(in srgb, var(--spx-ink) 30%, transparent) !important; }
+/* Pulse: the line of the three i's stands in for the column header only where the header goes */
+@media (min-width: 901px) { html .wrap.sx.sp.sx-new .spx-yrcol > .sx-yr-keys { display: none !important; } }
+@media (min-width: 861px) and (max-width: 900px) {
+  html .wrap.sx.sp.sx-new .spx-yrcol .sx-yr-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+  html .wrap.sx.sp.sx-new .spx-yrcol .sx-yr-row > :is(span:first-child, span:last-child) { grid-column: 1 / -1 !important; }
+}
+/* Rotation on a phone: each row reads as a small card (name and time, box, rank and Pulse, last month, your shares); the column header goes */
+@media (max-width: 760px) {
+  html .wrap.sx.sp.sx-new .r49-yc table.r49-yt.spx-boxcol { display: block; min-width: 0 !important; width: 100% !important; }
+  html .wrap.sx.sp.sx-new table.r49-yt.spx-boxcol > thead { display: none !important; }
+  html .wrap.sx.sp.sx-new table.r49-yt.spx-boxcol > tbody { display: block; }
+  html .wrap.sx.sp.sx-new table.r49-yt.spx-boxcol > tbody > tr { display: flex !important; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 4px !important; border-bottom: 1px solid var(--spx-line); }
+  html .wrap.sx.sp.sx-new table.r49-yt.spx-boxcol > tbody > tr > td { display: block; width: auto !important; max-width: 100%; padding: 0 !important; border: 0 !important; background: transparent !important; }
+  html .wrap.sx.sp.sx-new table.r49-yt.spx-boxcol > tbody > tr.spx-gfirst { border-top: 1px solid color-mix(in srgb, var(--spx-ink) 30%, transparent); }
+  html .wrap.sx.sp.sx-new table.r49-yt.spx-boxcol .spx-both { max-width: none; }
+  html[data-theme=dark] .wrap.sx.sp.sx-new table.r49-yt.spx-boxcol > tbody > tr > td:first-child { background: transparent !important; }
+}
+/* Rotation's Why it matters: a toolbar button as on Sector Pulse; open, its words sit under the header in the same quiet box (pulse448.css is not loaded here) */
+html .wrap.sx.sp.sx-new .sx-yours > .sx-why-x { margin: 0 0 16px; padding: 10px 14px; border-left: 3px solid var(--gold); background: var(--spx-well); border-radius: var(--ui-r-mark); font-size: var(--fs-14); line-height: 1.5; }
 /* Task #537 part C (charts): on a phone a long one-word name in Rank moves (Telecommunication) wraps inside its column instead of running over the line */
 @media (max-width: 480px) { html .wrap.sx.sp.sx-new .spx-rmv-n { overflow-wrap: anywhere; } }
 /* Task #537 T (K4): a header pinned under the bars (lib/pinnedHead.ts and lib/stickyHeads.ts move the real <thead>) is opaque, the opened row's list included, whose cells are clear */

@@ -62,8 +62,9 @@ export function ViewsInHead({ box, on, at, children, fallback }: { box: HTMLElem
 }
 
 /** A section's header wherever it is drawn by hand: the new header under SpxHeads, else the markup it had (`bare`: a title and line with no header box). */
-export function SecH({ id, title, sub, tools, className, bare }: { id: string; title: ReactNode; sub?: ReactNode; tools?: ReactNode; className?: string; bare?: boolean }) {
-  if (useSpxHeads()) return <SecHead id={id} title={title} sub={sub} tools={tools} className={className} />;
-  if (bare) return <><h2 id={id}>{title}</h2>{sub}</>;
-  return <div className={"sp-sec-h" + (className ? " " + className : "")}><div><h2 id={id}>{title}</h2>{sub}</div>{tools}</div>;
+/** `after`: a row under the header row (task #537, B11: Your sectors' Sectors of and Count by); without SpxHeads it follows the header as it is. */
+export function SecH({ id, title, sub, tools, after, className, bare }: { id: string; title: ReactNode; sub?: ReactNode; tools?: ReactNode; after?: ReactNode; className?: string; bare?: boolean }) {
+  if (useSpxHeads()) return <SecHead id={id} title={title} sub={sub} tools={tools} after={after} className={className} />;
+  if (bare) return <><h2 id={id}>{title}</h2>{sub}{after}</>;
+  return <><div className={"sp-sec-h" + (className ? " " + className : "")}><div><h2 id={id}>{title}</h2>{sub}</div>{tools}</div>{after}</>;
 }

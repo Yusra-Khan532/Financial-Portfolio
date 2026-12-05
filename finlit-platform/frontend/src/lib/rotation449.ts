@@ -41,6 +41,14 @@ export function timeInBox(r: RotationRow, usual: number | undefined): { text: st
   return { text, long: usual != null && n >= 2 * usual && n >= 4 };
 }
 
+/** Task #537 (H2): the run in the current box as weeks, for lib/yourSectors stayWords ("3 weeks in this box" / "usually about 3 · about the usual"). A run that
+ *  covers the whole history it is counted from is "N+ weeks", N the run minus one, as timeInBox says it. */
+export function boxStay(r: RotationRow): { weeks: number; whole: boolean } {
+  const hist = r.rank_history.map((p) => p.corner).filter((c) => c != null);
+  const whole = hist.length > 1 && r.weeks_in_corner >= hist.length && hist.every((c) => c === r.corner);
+  return whole ? { weeks: Math.max(1, hist.length - 1), whole: true } : { weeks: r.weeks_in_corner, whole: false };
+}
+
 /** 05 §6: "Does Sector Pulse agree?" becomes "On Sector Pulse": what Sector Pulse shows, in plain words. `to` is the box it moved (or may move) to. */
 export type OnPulse = { chip: string; tone: "good" | "watch" | "bad"; line: string };
 export function onPulse(from: Box, to: Box, g: GroupRow | undefined): OnPulse | null {
