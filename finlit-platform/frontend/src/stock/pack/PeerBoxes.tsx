@@ -9,6 +9,7 @@
 //    older copy kept by an open page, no "–" that only meant "not loaded yet" (a chip waits as a grey bar; "–" is a company with no rating, its reason in the title).
 //  - "Against Reliance" moves behind a ⌄ button in the row's own last column; the company name is the row's link, stretched over the row.
 // The words come from lib/peerCompare. Describes; never advice.
+import { PrismBadge } from "../../components/ScoreBadge";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
@@ -64,7 +65,8 @@ function Scores({ e, loading, err }: { e: PeerPrism | null | undefined; loading:
   };
   return (
     <>
-      <Chip label="Prism" text={final == null ? null : final.toFixed(1)} cls={CHIP_CLASS[prismWordBand(final, e?.prism_label)]} word={word} why={noPrismWhy(e, err)} loading={loading} />
+      {final != null && !loading ? <span className="pc54-v pc54-tc"><span className="pc54-l">Prism score</span><PrismBadge score={final} label={e?.prism_label} size="sm" /></span>   /* task #542 (item 54): the one score badge */
+        : <Chip label="Prism score" text={null} cls={CHIP_CLASS[prismWordBand(final, e?.prism_label)]} word={word} why={noPrismWhy(e, err)} loading={loading} />}
       {tech("Short term", e?.prism_st_score)}
       {tech("Long term", e?.prism_lt_score)}
       <span className="pc54-sep" aria-hidden="true" />

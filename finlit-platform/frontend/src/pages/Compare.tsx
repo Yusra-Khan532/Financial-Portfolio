@@ -15,9 +15,10 @@ import { ChartHelp } from "../components/ChartHelp";
 import { CompareCustom } from "../components/CompareCustom";
 import { decodeKeys, encodeKeys } from "../lib/compareSets";
 import { DiversificationCard } from "../components/diversification/DiversificationCard";
-import { LABEL_WORD, PRISM_PARTS, PRISM_TREND, hasPrism, prismReason, toneOf, trendPos, trendText, type PrismLabel } from "../lib/scorePrism";
+import { PRISM_PARTS, PRISM_TREND, hasPrism, prismReason, toneOf, trendPos, trendText } from "../lib/scorePrism";
 import { trendWord } from "../lib/scoreScreen";
 import { CoLogo } from "../components/CoLogo";
+import { PrismBadge } from "../components/ScoreBadge";
 import { PLAN_FOR_COMPARE, PLAN_FOR_PRISM } from "../lib/planGates";
 import { useHoverTip } from "../components/HoverTip";
 import { useClassification } from "../lib/taxonomy";
@@ -172,8 +173,8 @@ export function Compare() {
                   <div className="cc-s cc-prism"><div><span className="label">FinLit Prism</span><b>{"—"}<small>/100</small></b></div></div>
                 </Gate>}
                 {showPrism && <div className="cc-scores">{(hasPrism(r)
-                  ? <div className="cc-s cc-prism"><Ring v={Math.round(r.prism_final as number)} band={toneOf(r.prism_final)} /><div><span className="label">FinLit Prism</span><b>{Math.round(r.prism_final as number)}<small>/100</small></b>{r.prism_label && <span className={"vd " + toneOf(r.prism_final)}>{LABEL_WORD[r.prism_label as PrismLabel] ?? r.prism_label}</span>}{r.prism_status && r.prism_status !== "RATED" && <small className="faint"> {r.prism_status.toLowerCase()}</small>}</div></div>
-                  : <div className="cc-s cc-prism"><div><span className="label">FinLit Prism</span><b>{"—"}</b><small className="faint">{r.prism_state === "none" ? "Not rated yet" : "No stored Prism rating"} · <Link to={`/prism/${encodeURIComponent(r.symbol)}`}>Open Prism</Link></small></div></div>)}
+                  ? <div className="cc-s cc-prism"><Ring v={Math.round(r.prism_final as number)} band={toneOf(r.prism_final)} /><div><span className="label">FinLit Prism</span><PrismBadge score={r.prism_final as number} label={r.prism_label} provisional={r.prism_status === "PROVISIONAL"} of100 />{r.prism_status && r.prism_status !== "RATED" && r.prism_status !== "PROVISIONAL" && <small className="faint"> {r.prism_status.toLowerCase()}</small>}</div></div>
+                  : <div className="cc-s cc-prism"><div><span className="label">FinLit Prism</span><b>{"—"}</b><small className="faint">{r.prism_state === "none" ? "Not rated yet" : "No stored Prism score"} · <Link to={`/prism/${encodeURIComponent(r.symbol)}`}>Open Prism</Link></small></div></div>)}
                 {/* task #165: all three scores in the card: the Prism (fundamental) score and its two technical readings beside it, -100 to +100 */}
                 <ul className="cc-tech" aria-label={`${r.name || r.symbol}: technical scores`}>{PRISM_TREND.map((t) => { const n = r[t.col]; return (
                   <li key={t.col} title={n == null ? prismReason(r, true, t.key) : `${t.label}: ${trendText(n)} (${trendWord(n) ?? ""}, from -100 to +100)${r.prism_tech_at ? `, as of ${r.prism_tech_at.slice(0, 10)}` : ""}`}>

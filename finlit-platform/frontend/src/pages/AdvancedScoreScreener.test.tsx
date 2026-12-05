@@ -121,8 +121,9 @@ describe("Advanced stock screener (Gold)", () => {
     expect(line.firstChild!.textContent).toMatch(/ · Banks$/);
     expect(line.textContent).not.toMatch(/cap/);
     expect(line.getAttribute("title")).toMatch(/\(Financial Services › Financial Services › Banks\)$/);
-    expect(rowOf("AAA").querySelector(".pzs-bw.pzs-bw-strong")!.textContent).toBe("Strong");      // the rating word under the Prism number, in its colour
-    expect(rowOf("BBB").querySelector(".pzs-bw.pzs-bw-healthy")!.textContent).toBe("Healthy");
+    // task #542 item 54: the one score badge, the number then the word, coloured by its band
+    expect(rowOf("AAA").querySelector(".sbx[data-band='hi'] .sbx-w")!.textContent).toBe("Strong");
+    expect(rowOf("BBB").querySelector(".sbx[data-band='hi'] .sbx-w")!.textContent).toBe("Healthy");
   });
 
   it("the results table has the enlarge arrow (task #44), and the enlarged dialog holds the same table", async () => {
@@ -172,7 +173,7 @@ describe("Advanced stock screener (Gold)", () => {
 
   it("SPEC §3: the Prism score panel filters by the rating words (with counts, zero greyed) and writes them to the address", async () => {
     open();
-    const p = prismPanel(), rating = within(p.getByRole("group", { name: "Prism fundamental rating" }));
+    const p = prismPanel(), rating = within(p.getByRole("group", { name: "FinLit Prism" }));
     expect(rating.getAllByRole("checkbox").map((c) => c.closest("label")!.textContent)).toEqual(["Strong1", "Healthy1", "Average1", "Weak0", "Poor1", "Not rated2"]);
     expect((rating.getByRole("checkbox", { name: /^Weak/ }) as HTMLInputElement).disabled).toBe(true);
     fireEvent.click(rating.getByRole("checkbox", { name: /^Strong/ })); fireEvent.click(rating.getByRole("checkbox", { name: /^Healthy/ }));
@@ -180,7 +181,7 @@ describe("Advanced stock screener (Gold)", () => {
     expect(loc()).toBe("/advanced-score-screener?pl=strong%2Chealthy");
     expect(screen.getByRole("button", { name: "Prism score, 2 on" })).toBeTruthy();
     expect(p.getByText("2 on")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Remove filter Prism rating: Strong, Healthy" }));
+    fireEvent.click(screen.getByRole("button", { name: "Remove filter FinLit Prism: Strong, Healthy" }));
     await waitFor(() => expect(symbols()).toHaveLength(6));
   });
 

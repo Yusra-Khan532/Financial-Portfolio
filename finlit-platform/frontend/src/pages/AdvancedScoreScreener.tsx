@@ -39,7 +39,7 @@ export function headerDateLine(prismAsOf: string | null | undefined, techAsOf: s
 
 export function AdvancedScoreScreener() {
   const { has } = useUI();
-  useDocTitle("Advanced stock screener", "Every listed company with its FinLit Prism rating: the four financial-health parts and the short-term and long-term technical views. Gold plan.");
+  useDocTitle("Advanced stock screener", "Every listed company with its Prism score: the four financial-health parts and the short-term and long-term technical views. Gold plan.");
   return has("gold") ? <Advanced /> : <AdvancedUpgrade />;
 }
 
@@ -64,7 +64,7 @@ function Advanced() {
       tiles={[]}
       groupHead={<GroupRow groups={[
         // task #504 (file 45, S17): FinLit Prism is the score with its 4 fundamental and 2 technical pillars: one group, its parts named in a second row
-        { g: "prism", n: 7, label: prismAsOf ? `FinLit Prism · ${closeDay(prismAsOf)}` : "FinLit Prism",
+        { g: "prism", n: 7, label: prismAsOf ? `FinLit Prism · ${closeDay(prismAsOf)}` : "FinLit Prism", own: true,
           parts: [{ k: "score", n: 1, label: "Score" }, { k: "fund", n: 4, label: "4 fundamental pillars", sub: "0–100" }, { k: "tech", n: 2, label: "2 technical pillars", sub: `${MINUS}100 to +100` }] },
         ...(priceCols ? [{ g: "range", n: PRICE_COL_COUNT, label: "52 weeks & returns" }] : [])]} />}
       columnHeads={<>
@@ -81,16 +81,16 @@ function Advanced() {
         <td className="sxp-tr1"><PrismTrend r={r} score={r.prism_st_score} gold col="st" /></td><td><PrismTrend r={r} score={r.prism_lt_score} gold col="lt" /></td>
         {priceCols && <PriceCells r={r} />}
       </>}
-      plain="A screen narrows a long list. The Prism rating describes financial health and price trend from filings and prices; it is not a recommendation. Open a company's Prism page to see why a rating looks the way it does."
+      plain="A screen narrows a long list. FinLit Prism describes financial health and price trend from filings and prices; it is not a recommendation. Open a company's Prism page to see why a rating looks the way it does."
       how={<HowDialog title="How FinLit Prism works" onClose={() => s.setHow(false)}>
-        <p><b>What the Prism rating means.</b> {EXPLAIN.prism} <b>Technical views.</b> {EXPLAIN.technical}</p>
+        <p><b>What FinLit Prism means.</b> {EXPLAIN.prism} <b>Technical views.</b> {EXPLAIN.technical}</p>
         {cover && cover.total > 0 && <p>{coverageLine(cover)}</p>}
         <p>Every Prism figure runs from 0 to 100 (the technical views from {MINUS}100 to +100) and is worked out from a company's filed statements and its prices.</p>
         <dl>
           <dt>FinLit Prism</dt><dd>{EXPLAIN.prism} {prismAsOf ? <>Newest ratings were calculated on {dateIN(prismAsOf)}.</> : null}{techAsOf ? <> Technical columns use prices up to {dateIN(techAsOf)}.</> : null}</dd>
           <dt>Prism parts</dt><dd>{PRISM_PARTS.map((x) => `${x.label}: ${x.say}`).join(" ")} Each part is 0 to 100 and higher is better; a high Risk score means lower risk.</dd>
           <dt>Technical views</dt><dd>{EXPLAIN.technical} The filter bands are the ones on the Prism card: {TECH_BANDS.pos.label}, {TECH_BANDS.neutral.label} and {TECH_BANDS.neg.label}. A strong uptrend counts as {TECH_BANDS.pos.label} and a strong downtrend as {TECH_BANDS.neg.label}.</dd>
-          <dt>Not rated yet</dt><dd>Prism ratings are calculated about 30 seconds each from the provider's data, so they are added in steps: first for companies with a full report, then a few hundred more companies every night, largest first. A company without one shows "Not rated yet" and a Rate now link to its Prism page, which starts the calculation when opened. "Not rated" means Prism looked and the filed data was not enough.</dd>
+          <dt>Not rated yet</dt><dd>Prism scores are calculated about 30 seconds each from the provider's data, so they are added in steps: first for companies with a full report, then a few hundred more companies every night, largest first. A company without one shows "Not rated yet" and a Rate now link to its Prism page, which starts the calculation when opened. "Not rated" means Prism looked and the filed data was not enough.</dd>
           <dt>Size</dt><dd>By market value, one scale for the whole site: {CAPS.map((c) => `${c} cap ${CAP_RANGE[c].charAt(0).toLowerCase()}${CAP_RANGE[c].slice(1)}`).join(", ")}. A company with no market value has no size.</dd>
           <dt>Macro sector, sector and industry</dt><dd>NSE's own classification: 12 macro sectors, 22 sectors and 59 industries. The three lists are linked: picking a macro sector narrows the sectors and industries offered. Inside one list, ticking more than one shows any of them; across lists, a company must match each. A company NSE does not classify (listed only on the BSE, for example) is left out while any of the three is set.</dd>
           <dt>Prism score filter</dt><dd>Rating words follow the Prism score, from Strong down to Poor, and Not rated without a score. Score ranges run 0 to 100 (an empty box means no limit). The technical views use five words: Strong uptrend, Uptrend, Sideways, Downtrend and Strong downtrend.</dd>

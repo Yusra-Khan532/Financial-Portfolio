@@ -44,49 +44,49 @@
   "how": []
  },
  "highest-rated-large": {
-  "text": "Large caps ({range}) with a strong Prism rating and a firm long-term trend. The 10 strongest come first, then every other company that passes.",
+  "text": "Large caps ({range}) with a strong Prism score and a firm long-term trend. The 10 strongest come first, then every other company that passes.",
   "how": [
-   "Large caps ({range}), with a full Prism rating and a full year of prices. Include provisional adds companies rated on a shorter history, with their badge.",
-   "Each company needs a Prism rating of Healthy or Strong, sound Quality and Risk scores, a long-term view that is not a downtrend, and a price not far below its 52-week high. Companies after an extreme one-year run are left out.",
+   "Large caps ({range}), with a full Prism score and a full year of prices. Include provisional adds companies rated on a shorter history, with their badge.",
+   "Each company needs a Prism score of Healthy or Strong, sound Quality and Risk scores, a long-term view that is not a downtrend, and a price not far below its 52-week high. Companies after an extreme one-year run are left out.",
    "Banks and finance companies are compared on Quality with other lenders, because Quality scores run lower across that whole industry.",
    "The list is ordered by FinLit's screen score.",
    "The 10 strongest come first, at most three from one industry. Every other company that passes follows, in the same order. If fewer than 10 pass, the next companies that miss only the trend check fill the top 10, badged Trend not confirmed."
   ]
  },
  "highest-rated-mid": {
-  "text": "Mid caps ({range}) with a strong Prism rating and a firm long-term trend. The 10 strongest come first, then every other company that passes.",
+  "text": "Mid caps ({range}) with a strong Prism score and a firm long-term trend. The 10 strongest come first, then every other company that passes.",
   "how": [
-   "Mid caps ({range}), with a full Prism rating and a full year of prices. Include provisional adds companies rated on a shorter history, with their badge.",
-   "Each company needs a Prism rating of Healthy or Strong, sound Quality and Risk scores, a long-term view that is not a downtrend, and a price not far below its 52-week high. Companies after an extreme one-year run are left out.",
+   "Mid caps ({range}), with a full Prism score and a full year of prices. Include provisional adds companies rated on a shorter history, with their badge.",
+   "Each company needs a Prism score of Healthy or Strong, sound Quality and Risk scores, a long-term view that is not a downtrend, and a price not far below its 52-week high. Companies after an extreme one-year run are left out.",
    "Banks and finance companies are compared on Quality with other lenders, because Quality scores run lower across that whole industry.",
    "The list is ordered by FinLit's screen score.",
    "The 10 strongest come first, at most three from one industry. Every other company that passes follows, in the same order. If fewer than 10 pass, the next companies that miss only the trend check fill the top 10, badged Trend not confirmed."
   ]
  },
  "highest-rated-small": {
-  "text": "Small caps ({range}) with a strong Prism rating and a firm long-term trend. The 10 strongest come first, then every other company that passes.",
+  "text": "Small caps ({range}) with a strong Prism score and a firm long-term trend. The 10 strongest come first, then every other company that passes.",
   "how": [
-   "Small caps ({range}), with a full Prism rating and a full year of prices. Include provisional adds companies rated on a shorter history, with their badge.",
-   "Each company needs a Prism rating of Healthy or Strong, sound Quality and Risk scores, a long-term view that is not a downtrend, and a price not far below its 52-week high. Companies after an extreme one-year run are left out.",
+   "Small caps ({range}), with a full Prism score and a full year of prices. Include provisional adds companies rated on a shorter history, with their badge.",
+   "Each company needs a Prism score of Healthy or Strong, sound Quality and Risk scores, a long-term view that is not a downtrend, and a price not far below its 52-week high. Companies after an extreme one-year run are left out.",
    "Banks and finance companies are compared on Quality with other lenders, because Quality scores run lower across that whole industry.",
    "The list is ordered by FinLit's screen score.",
    "The 10 strongest come first, at most three from one industry. Every other company that passes follows, in the same order. If fewer than 10 pass, the next companies that miss only the trend check fill the top 10, badged Trend not confirmed."
   ]
  },
  "highest-rated-micro": {
-  "text": "Micro caps ({range}) with a strong Prism rating and a firm long-term trend. The 10 strongest come first, then every other company that passes.",
+  "text": "Micro caps ({range}) with a strong Prism score and a firm long-term trend. The 10 strongest come first, then every other company that passes.",
   "how": [
-   "Micro caps ({range}) of ₹1,000 Cr or more, with a full Prism rating and a full year of prices. Include provisional adds companies rated on a shorter history, with their badge.",
-   "Each company needs a Prism rating of Healthy or Strong, sound Quality and Risk scores, a long-term view that is not a downtrend, and a price not far below its 52-week high. Companies after an extreme one-year run are left out.",
+   "Micro caps ({range}) of ₹1,000 Cr or more, with a full Prism score and a full year of prices. Include provisional adds companies rated on a shorter history, with their badge.",
+   "Each company needs a Prism score of Healthy or Strong, sound Quality and Risk scores, a long-term view that is not a downtrend, and a price not far below its 52-week high. Companies after an extreme one-year run are left out.",
    "Banks and finance companies are compared on Quality with other lenders, because Quality scores run lower across that whole industry.",
    "The list is ordered by FinLit's screen score.",
    "The 10 strongest come first, at most three from one industry. Every other company that passes follows, in the same order. If fewer than 10 pass, the next companies that miss only the trend check fill the top 10, badged Trend not confirmed."
   ]
  },
  "rating-upgrades": {
-  "text": "Companies whose Prism rating moved up a band, or whose score rose sharply, in the last month.",
+  "text": "Companies whose Prism score moved up a band, or whose score rose sharply, in the last month.",
   "how": [
-   "Companies with a full Prism rating (Include provisional adds the provisional ones, with their badge), compared over the last month of FinLit's own daily ratings.",
+   "Companies with a full Prism score (Include provisional adds the provisional ones, with their badge), compared over the last month of FinLit's own daily ratings.",
    "Listed when the rating moved up a band, from Poor to Weak, Weak to Average, Average to Healthy or Healthy to Strong, or the score rose sharply within its band.",
    "Ordered by the size of the rise. A company with less than two days of ratings is left out."
   ]
@@ -94,7 +94,7 @@
  "momentum-leaders": {
   "text": "Rated stocks in an uptrend near their 52-week high, ranked by how they have done against the market.",
   "how": [
-   "Companies of ₹1,000 Cr or more with a Prism rating of Average or better.",
+   "Companies of ₹1,000 Cr or more with a Prism score of Average or better.",
    "In an uptrend on the long-term technical view, not stretched down on the short-term one, and not far below the 52-week high; 3-month and 6-month returns both positive.",
    "Ordered by how the stock has done against the market over 3, 6 and 12 months."
   ]
@@ -102,7 +102,7 @@
  "at-52-week-high": {
   "text": "Close to the 52-week high, with a positive short-term view.",
   "how": [
-   "Companies with a Prism rating of Average or better.",
+   "Companies with a Prism score of Average or better.",
    "The price is close to its 52-week high and the short-term technical view is positive.",
    "Ordered by the short-term view. Being near a high is a price fact: the long-term view of a few of them can still read as a downtrend."
   ]
@@ -242,9 +242,9 @@
   "how": []
  },
  "strong-results": {
-  "text": "Sales and profit in the latest quarter well ahead of the same quarter last year, with a Healthy or Strong Prism rating.",
+  "text": "Sales and profit in the latest quarter well ahead of the same quarter last year, with a Healthy or Strong Prism score.",
   "how": [
-   "Companies of ₹1,000 Cr or more with a Healthy or Strong Prism rating.",
+   "Companies of ₹1,000 Cr or more with a Healthy or Strong Prism score.",
    "Sales and profit in the latest quarter must both be well ahead of the same quarter a year earlier; profit has the higher bar.",
    "Ordered by profit growth, the largest first."
   ],
@@ -252,7 +252,7 @@
    "Very large profit growth often comes from a small, or loss-making, year-ago quarter."
   ],
   "about": {
-   "shows": "Companies whose latest quarter grew sales and profit well ahead of the same quarter last year, and whose Prism rating is Healthy or Strong. The rating shows the quarter comes from a business that already scores well.",
+   "shows": "Companies whose latest quarter grew sales and profit well ahead of the same quarter last year, and whose Prism score is Healthy or Strong. The rating shows the quarter comes from a business that already scores well.",
    "use": [
     "Read Profit vs a year ago next to Sales vs a year ago: profit far ahead of sales often comes from a small or loss-making base.",
     "Open the company report to see whether margins or one-off items drove the quarter.",
@@ -261,9 +261,9 @@
   }
  },
  "dividend-payers": {
-  "text": "A dividend in most of the last six years and a good yield today, with a Healthy or Strong Prism rating.",
+  "text": "A dividend in most of the last six years and a good yield today, with a Healthy or Strong Prism score.",
   "how": [
-   "Companies of ₹1,000 Cr or more with a Healthy or Strong Prism rating.",
+   "Companies of ₹1,000 Cr or more with a Healthy or Strong Prism score.",
    "A dividend in at least five of the last six years, and a dividend yield well above the market's usual level.",
    "Ordered by dividend yield, the highest first."
   ],
@@ -271,7 +271,7 @@
    "Yield is the last year's dividends against today's price, so it also rises when the price falls."
   ],
   "about": {
-   "shows": "Companies that paid a dividend in most of the last six years, with a good yield today and a Healthy or Strong Prism rating.",
+   "shows": "Companies that paid a dividend in most of the last six years, with a good yield today and a Healthy or Strong Prism score.",
    "use": [
     "Read Years paid with the yield: a high yield with few years paid is a shorter record.",
     "A yield also rises when the price falls; switch on Returns in Columns to see the 1-year move.",
@@ -280,9 +280,9 @@
   }
  },
  "institutions-buying": {
-  "text": "Foreign and domestic institutions both added to their stake last quarter, with a Healthy or Strong Prism rating.",
+  "text": "Foreign and domestic institutions both added to their stake last quarter, with a Healthy or Strong Prism score.",
   "how": [
-   "Companies of ₹1,000 Cr or more with a Healthy or Strong Prism rating.",
+   "Companies of ₹1,000 Cr or more with a Healthy or Strong Prism score.",
    "Foreign institutions and domestic institutions each raised their holding last quarter, and the promoters cut theirs by no more than a little over the year.",
    "Ordered by the two increases together, the largest first."
   ],
@@ -290,7 +290,7 @@
    "Holdings come from the quarterly shareholding filings, so they can be up to three months old."
   ],
   "about": {
-   "shows": "Companies where foreign and domestic institutions both raised their stake last quarter, while the promoters kept theirs, with a Healthy or Strong Prism rating.",
+   "shows": "Companies where foreign and domestic institutions both raised their stake last quarter, while the promoters kept theirs, with a Healthy or Strong Prism score.",
    "use": [
     "Compare the two columns: both kinds of institution adding is a broader change than one alone.",
     "Holdings come from quarterly filings, so they can be up to three months old.",
@@ -299,9 +299,9 @@
   }
  },
  "turnarounds": {
-  "text": "A Healthy or Strong Prism rating and a short-term uptrend, while the long-term trend has not turned up yet.",
+  "text": "A Healthy or Strong Prism score and a short-term uptrend, while the long-term trend has not turned up yet.",
   "how": [
-   "Companies of ₹1,000 Cr or more with a Healthy or Strong Prism rating.",
+   "Companies of ₹1,000 Cr or more with a Healthy or Strong Prism score.",
    "The short-term technical pillar reads Uptrend or Strong uptrend; the long-term technical pillar reads Sideways or lower.",
    "Ordered by the short-term technical pillar, the strongest first."
   ],
@@ -309,7 +309,7 @@
    "Companies with no long-term view yet (mostly recent listings) are left out."
   ],
   "about": {
-   "shows": "Companies with a Healthy or Strong Prism rating whose short-term trend has turned up while the long-term trend is still flat or down.",
+   "shows": "Companies with a Healthy or Strong Prism score whose short-term trend has turned up while the long-term trend is still flat or down.",
    "use": [
     "Compare the two technical pillars: the gap between them is what puts a company on this list.",
     "Below 52-week high shows how far the price is from its high.",
@@ -318,17 +318,17 @@
   }
  },
  "rating-downgrades": {
-  "text": "Companies whose Prism rating moved down a band, or whose Prism score fell sharply, over the scores on file.",
+  "text": "Companies whose Prism score moved down a band, or whose Prism score fell sharply, over the scores on file.",
   "how": [
    "Compares each company's Prism score today with its earliest score on file in the last 30 days, from the same scoring model.",
-   "A company is listed when its Prism rating moved down a band (for example Healthy to Average), or its score fell sharply without changing band.",
+   "A company is listed when its Prism score moved down a band (for example Healthy to Average), or its score fell sharply without changing band.",
    "Ordered by the change in score, the largest first."
   ],
   "notes": [
    "A change to the scoring model can move many scores at once, so a score is compared only with earlier scores from the same model."
   ],
   "about": {
-   "shows": "Companies whose Prism rating fell a band, or whose score fell sharply, since the earliest score on file.",
+   "shows": "Companies whose Prism score fell a band, or whose score fell sharply, since the earliest score on file.",
    "use": [
     "Prism before and Change show where the score was and how far it fell.",
     "Open the report to see which Prism part moved: growth, valuation, quality or risk.",
@@ -337,9 +337,9 @@
   }
  },
  "promoter-buying": {
-  "text": "Promoters raised their stake last quarter, with a Healthy or Strong Prism rating.",
+  "text": "Promoters raised their stake last quarter, with a Healthy or Strong Prism score.",
   "how": [
-   "Companies of ₹1,000 Cr or more with a Healthy or Strong Prism rating.",
+   "Companies of ₹1,000 Cr or more with a Healthy or Strong Prism score.",
    "The promoters' holding rose last quarter. Very large jumps are left out: they come from mergers or reclassification, not buying.",
    "Ordered by the rise in the promoters' holding, the largest first."
   ],
@@ -347,7 +347,7 @@
    "Holdings come from the quarterly shareholding filings, so they can be up to three months old."
   ],
   "about": {
-   "shows": "Companies where the promoters raised their stake last quarter, with a Healthy or Strong Prism rating. Very large jumps that come from mergers or reclassification are left out.",
+   "shows": "Companies where the promoters raised their stake last quarter, with a Healthy or Strong Prism score. Very large jumps that come from mergers or reclassification are left out.",
    "use": [
     "Read Promoter stake change with Promoter stake: a rise from a low base reads differently from one near the top.",
     "Holdings come from quarterly filings, so they can be up to three months old.",
@@ -356,17 +356,17 @@
   }
  },
  "fresh-results": {
-  "text": "Declared in the last week with a Strong result, and a Healthy or Strong Prism rating.",
+  "text": "Declared in the last week with a Strong result, and a Healthy or Strong Prism score.",
   "how": [
    "Results declared in the last week up to the list's date, for companies of ₹1,000 Cr or more with numbers loaded.",
-   "The Latest results page reads the quarter as Strong, and the company has a Healthy or Strong Prism rating.",
+   "The Latest results page reads the quarter as Strong, and the company has a Healthy or Strong Prism score.",
    "Newest results first, then the largest profit growth."
   ],
   "notes": [
    "From the Latest results page. Late in a results season few companies declare, so these lists can be short."
   ],
   "about": {
-   "shows": "Companies that declared their quarterly results in the last week, where the Latest results page reads the quarter as Strong, and whose Prism rating is Healthy or Strong.",
+   "shows": "Companies that declared their quarterly results in the last week, where the Latest results page reads the quarter as Strong, and whose Prism score is Healthy or Strong.",
    "use": [
     "Sort by Declared to see the newest results first.",
     "Read Sales and Profit vs a year ago together: a big gap often points to a small base a year ago.",
@@ -375,20 +375,20 @@
   }
  },
  "weak-results": {
-  "text": "Declared in the last week with a Poor result or a loss, while the Prism rating still reads Healthy or Strong.",
+  "text": "Declared in the last week with a Poor result or a loss, while the Prism score still reads Healthy or Strong.",
   "how": [
    "Results declared in the last week up to the list's date, for companies of ₹1,000 Cr or more with numbers loaded.",
-   "The Latest results page reads the quarter as Poor or Loss, while the Prism rating is Healthy or Strong.",
-   "The Prism rating is built on longer history, so one weak quarter may not have moved it yet.",
+   "The Latest results page reads the quarter as Poor or Loss, while the Prism score is Healthy or Strong.",
+   "The Prism score is built on longer history, so one weak quarter may not have moved it yet.",
    "Ordered by the largest fall in profit."
   ],
   "notes": [
    "From the Latest results page. Late in a results season few companies declare, so these lists can be short."
   ],
   "about": {
-   "shows": "Companies that declared a Poor quarter or a loss in the last week while their Prism rating still reads Healthy or Strong.",
+   "shows": "Companies that declared a Poor quarter or a loss in the last week while their Prism score still reads Healthy or Strong.",
    "use": [
-    "The Prism rating is built on several years of figures, so one weak quarter may not have moved it yet. Check it again after the next scoring.",
+    "The Prism score is built on several years of figures, so one weak quarter may not have moved it yet. Check it again after the next scoring.",
     "Net margin change shows whether costs or sales were behind the quarter.",
     "Useful for checking companies you already follow."
    ]

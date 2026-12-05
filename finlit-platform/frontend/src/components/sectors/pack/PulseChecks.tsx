@@ -5,6 +5,7 @@
 //    (GET /api/results/quarter: industries[].vsMarket), and one fixed sentence read from the two.
 //  - InsideSector (addition 2): a picker, then the 12 strongest counted stocks of the group by 6-month return with their peer label, FinLit Prism (stored scores only:
 //    GET /api/prism/scores reads, it never calculates, so it does not count against the daily Prism report limit) and trend words.
+import { PrismBadge } from "../../ScoreBadge";
 import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -216,8 +217,8 @@ export function InsideSector({ b, mine, symbols }: { b: Board; mine: Set<string>
   const tbl = useRef<HTMLTableElement>(null);
   usePinnedHead(tbl, [shown.length, so.rows, tab, slug]);              // K7: the header stays under the bars at the top
   return (
-    <Section id="sx-inside" title={tw("Inside an industry: its strongest stocks, with FinLit Prism")} help={tw("Inside an industry. Pick one to see its 12 strongest counted stocks over 6 months, how each compares with its peers, its FinLit Prism rating and its trends.")}
-      sub={tw(`Pick ${sectorsView ? "a sector" : "an industry"} to see its 12 strongest stocks over 6 months, how each compares with its peers, and its FinLit Prism rating. A list to start research from, not a recommendation.`)}>
+    <Section id="sx-inside" title={tw("Inside an industry: its strongest stocks, with FinLit Prism")} help={tw("Inside an industry. Pick one to see its 12 strongest counted stocks over 6 months, how each compares with its peers, its Prism score and its trends.")}
+      sub={tw(`Pick ${sectorsView ? "a sector" : "an industry"} to see its 12 strongest stocks over 6 months, how each compares with its peers, and its Prism score. A list to start research from, not a recommendation.`)}>
       <div className="sx-inh">
         <SectorListBox label={sectorsView ? "Sector" : "Industry"} value={slug} items={b.rows.map((r) => ({ value: r.slug, label: short(r.name), mine: mine.has(r.slug) }))}
           onChange={(v) => { setPicked(v); setAll(false); setF("all"); }} />
@@ -243,7 +244,7 @@ export function InsideSector({ b, mine, symbols }: { b: Board; mine: Set<string>
                 <td><Ticker s={s} />{held.has(s.symbol) && <Wallet />}</td>
                 <td data-label="6-month return" className={"num spx-rbc " + ((s.return_6m_pct ?? 0) >= 0 ? "sp-good" : "sp-red")}>{pct(s.return_6m_pct)}<Rb v={s.return_6m_pct} max={max} /></td>
                 <td data-label="Against its peers">{s.peer_label ? <span className={"sx-peer sx-peer-" + s.peer_label.toLowerCase().replace(/\s+/g, "")}>{s.peer_label}</span> : p.data?.locked?.peer_label ? <span className="sp-nil">Gold</span> : "–"}</td>
-                <td data-label="FinLit Prism">{!gold ? <span className="sp-nil">Gold</span> : sc?.rated ? <span className={"sx-prism sx-prism-" + (sc.label ?? "").toLowerCase()}>{sc.label} <b>{Math.round(sc.final ?? 0)}</b></span> : prism[s.symbol] === undefined ? "…" : <span className="sp-nil">Not rated yet</span>}</td>
+                <td data-label="FinLit Prism">{!gold ? <span className="sp-nil">Gold</span> : sc?.rated && sc.final != null ? <PrismBadge score={sc.final} label={sc.label} size="sm" /> : prism[s.symbol] === undefined ? "…" : <span className="sp-nil">Not rated yet</span>}</td>
                 <td data-label="Short-term technical">{gold ? <TechChip t={sc?.shortTerm} term="Short" /> : <span className="sp-nil">Gold</span>}</td>
                 <td data-label="Long-term technical">{gold ? <TechChip t={sc?.longTerm} term="Long" /> : <span className="sp-nil">Gold</span>}</td>
               </tr>); })}

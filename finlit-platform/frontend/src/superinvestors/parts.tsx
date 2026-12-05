@@ -2,6 +2,7 @@
 // Styles: styles/superinvestors.css (sx-). Describes, never advises.
 import { Link } from "react-router";
 import type { Move, Peers, Prism, Size, Tech } from "./types";
+import { PrismBadge, sentenceWord } from "../components/ScoreBadge";
 
 export const MOVE_WORD: Record<Move, string> = { new: "New stake", added: "Stake up", reduced: "Stake cut", exited: "No longer named", unchanged: "No change" };
 
@@ -16,10 +17,11 @@ export function MoveTag({ m }: { m: Move }) {
   return <span className={"sx-mv " + m}>{MOVE_WORD[m]}</span>;
 }
 
+/** FinLit Prism as the one score badge (task #542, item 54: it read "WEAK 46.2"); a stored word with no number keeps the word, in sentence case. */
 export function PrismTag({ p }: { p: Prism }) {
-  if (!p.label) return <span className="sx-dash" title="No FinLit Prism rating stored for this company">—</span>;
-  const cls = p.label.split(" ")[0];
-  return <span className={"sx-pr " + cls}>{p.label}{p.score != null && <b>{p.score.toFixed(1)}</b>}</span>;
+  if (!p.label) return <span className="sx-dash" title="No FinLit Prism score stored for this company">—</span>;
+  if (p.score == null) return <span className="sx-dash" title="FinLit Prism stored a word but no score for this company">{sentenceWord(p.label)}</span>;
+  return <PrismBadge score={p.score} label={p.label} size="sm" />;
 }
 
 const tone = (w: string | null) => !w ? "sx-ts" : /up/i.test(w) ? "sx-tu" : /down/i.test(w) ? "sx-td" : "sx-ts";

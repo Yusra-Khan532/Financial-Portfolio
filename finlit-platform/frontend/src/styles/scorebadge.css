@@ -1,0 +1,21 @@
+/* Task #542 (dev pack 5.4.2, item 54): the one score badge of FinLit Prism and the Mutual Fund Score (components/ScoreBadge.tsx). The number first, then
+   the word in sentence case, both in the band's text colour (--band-*-ink: lighter on the dark card, darker on the paper card, set per theme in finlit.css),
+   on a pale wash of the band. No capitals, no letter spacing: the rating word reads as a word. */
+.sbx { --sbx-c: var(--faint); --sbx-ink: var(--muted); display: inline-flex; align-items: baseline; gap: 5px; max-width: 100%; padding: 2px 9px; border-radius: var(--ui-r-pill, 999px);
+  border: 1px solid color-mix(in srgb, var(--sbx-c) 45%, transparent); background: color-mix(in srgb, var(--sbx-c) 12%, transparent);
+  font: 600 var(--fs-13, 13px)/1.35 var(--sans); letter-spacing: 0; text-transform: none; white-space: nowrap; color: var(--sbx-ink); vertical-align: middle; }
+.sbx[data-band="hi"] { --sbx-c: var(--band-hi); --sbx-ink: var(--band-hi-ink); }
+.sbx[data-band="mid"] { --sbx-c: var(--band-mid); --sbx-ink: var(--band-mid-ink); }
+.sbx[data-band="lo"] { --sbx-c: var(--band-lo); --sbx-ink: var(--band-lo-ink); }
+.sbx .sbx-n { font-weight: 700; font-variant-numeric: tabular-nums; color: inherit; }
+.sbx .sbx-of { margin-left: -3px; font-size: var(--fs-12, 12px); font-weight: 500; color: var(--muted); }
+.sbx .sbx-w { font-weight: 600; color: inherit; }
+.sbx .sbx-st { font-size: var(--fs-12, 12px); font-weight: 500; color: var(--muted); }
+.sbx.sbx-sm { padding: 1px 8px; font-size: var(--fs-12, 12px); gap: 4px; }
+.sbx.sbx-lg { padding: 4px 12px; gap: 7px; font-size: var(--fs-14, 14px); }
+.sbx.sbx-lg .sbx-n { font: 500 var(--fs-20, 20px)/1 var(--serif); }
+
+/* Task #542 (item 56): the "FinLit's own model" mark after a model's name (components/OwnModelMark): the portfolio score cards' gold disc, inline. */
+.px-crown.pxc-in { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 6px; border-radius: 50%; vertical-align: -3px; flex: none;
+  background: var(--ui-crown, #b8892b); color: var(--ui-crown-ink, #fffdf7); }
+.px-crown.pxc-in svg { width: 11px; height: 11px; }

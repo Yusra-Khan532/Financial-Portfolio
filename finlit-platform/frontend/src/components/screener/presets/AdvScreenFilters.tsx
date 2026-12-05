@@ -8,6 +8,7 @@ import { DISC_EVENTS, SCORE_RANGE_KEYS, barScoreCount, type BarFilter, type Pres
 import { LABEL_WORD, PRISM_LABELS, PRISM_PARTS } from "../../../lib/scorePrism";
 import { TREND5, TREND5_WORD, pickNse, screenLevel, type Level } from "../../../lib/scoreScreen";
 import { Dropdown, Opt } from "./ScreenParts";
+import { OwnModelMark } from "../../OwnModelMark";
 
 type Set = (b: BarFilter) => void;
 const LEVELS: { level: Level; key: "macros" | "nsecs" | "indus"; facet: "macros" | "nsecs" | "industries"; title: string; one: string; all: number }[] = [
@@ -62,8 +63,8 @@ function PrismMenu({ d, bar, set }: { d: PresetDetail; bar: BarFilter; set: Set 
   return (
     <Dropdown label={n ? `Prism score · ${n}` : "Prism score"} on={n > 0} wide>
       <div className="afx afx-in">
-        <section className="afx-sfs"><h4>Fundamental rating</h4>
-          <div className="afx-bands" role="group" aria-label="Prism fundamental rating">
+        <section className="afx-sfs"><h4>FinLit Prism<OwnModelMark /></h4>
+          <div className="afx-bands" role="group" aria-label="FinLit Prism">
             {PRISM_LABELS.map((l) => { const s = SLUG[l], on = (bar.pl ?? []).includes(s), c = fc?.ratings?.[s] ?? 0;
               return <label key={l} className={"afx-bchk" + (!c && !on ? " fx-zero" : "")}><input type="checkbox" checked={on} disabled={!c && !on} onChange={() => set({ ...bar, pl: flip(bar.pl, s) })} />
                 <span className={"afx-bw afx-bw-" + s}>{LABEL_WORD[l]}</span><small>{nf(c, 0)}</small></label>; })}
@@ -122,7 +123,7 @@ export function advChips(bar: BarFilter, set: Set): { k: string; label: string; 
     ...(bar.macros ?? []).map((x) => ({ k: "m" + x, label: `Macro sector: ${x}`, off: () => set({ ...bar, macros: (bar.macros ?? []).filter((y) => y !== x) }) })),
     ...(bar.nsecs ?? []).map((x) => ({ k: "c" + x, label: `Sector: ${x}`, off: () => set({ ...bar, nsecs: (bar.nsecs ?? []).filter((y) => y !== x) }) })),
     ...(bar.indus ?? []).map((x) => ({ k: "d" + x, label: `Industry: ${x}`, off: () => set({ ...bar, indus: (bar.indus ?? []).filter((y) => y !== x) }) })),
-    ...(bar.pl?.length ? [{ k: "pl", label: `Prism rating: ${bar.pl.map((s) => RW[s] ?? s).join(", ")}`, off: () => set({ ...bar, pl: [] }) }] : []),
+    ...(bar.pl?.length ? [{ k: "pl", label: `FinLit Prism: ${bar.pl.map((s) => RW[s] ?? s).join(", ")}`, off: () => set({ ...bar, pl: [] }) }] : []),
     ...SCORE_RANGE_KEYS.filter((k) => bar.rg?.[k] && (bar.rg[k]![0] != null || bar.rg[k]![1] != null)).map((k) => {
       const [lo, hi] = bar.rg![k]!, name = RANGES.find((x) => x.k === k)?.label ?? k;
       return { k: "rg" + k, label: `${name}: ${lo != null && hi != null ? `${lo} to ${hi}` : lo != null ? `${lo} or more` : `${hi} or less`}`, off: () => set({ ...bar, rg: { ...(bar.rg ?? {}), [k]: [null, null] } }) };

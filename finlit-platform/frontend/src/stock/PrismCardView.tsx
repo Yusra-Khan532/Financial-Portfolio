@@ -152,7 +152,7 @@ export function FundamentalSection({ r, parts, example = false, report = false, 
   const rated = r.status !== "NOT RATED" && r.final != null, [word] = LABEL[r.label];
   const techIn = parts.some((p) => p.key === "technical");
   const n = parts.length, hasRisk = parts.some((p) => p.key === "risk"), tone = rated ? prismWordBand(r.final, r.label) : "na";
-  const cap = <p className="pcx-cap">{techIn ? "Overall Prism score" : "Cumulative fundamental score"}<InfoTip text={`The total of the component scores. Each arc is one component; the coloured part shows its score. ${BAND_RULE}`} /></p>;
+  const cap = <p className="pcx-cap">{techIn ? "Overall Prism score" : "Prism score"}<InfoTip text={`The total of the component scores. Each arc is one component; the coloured part shows its score. ${BAND_RULE}`} /></p>;
   const bo = <p className="pcx-bo">{basedOn(n, hasRisk)}</p>;
   return (
     <section className="pcx-sec fund" aria-label={techIn ? "The Prism score and its components" : "Fundamental analysis"}>
@@ -168,7 +168,7 @@ export function FundamentalSection({ r, parts, example = false, report = false, 
         </div>
         <div className="pcx-cs">
           {report && !techIn ? <PillarsHead n={n} /> : <h4>{techIn ? "Components" : "Fundamental components"}</h4>}
-          <div className="pcx-grid" style={{ "--n": n } as CSSProperties} role="group" aria-label={example ? "The components of a Prism rating (example numbers)" : "The components of the Prism rating"}>
+          <div className="pcx-grid" style={{ "--n": n } as CSSProperties} role="group" aria-label={example ? "The components of a Prism score (example numbers)" : "The components of the Prism score"}>
             {parts.map((p, i) => <PartCard key={p.key} p={p} index={i} hot={hot} onHot={setHot} last={i === parts.length - 1} example={example} />)}
           </div>
         </div>

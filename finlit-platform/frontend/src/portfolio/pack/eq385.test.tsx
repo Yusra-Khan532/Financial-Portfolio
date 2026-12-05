@@ -282,7 +282,7 @@ describe("the phone list (file 33, Phone)", () => {
     expect(within(screen.getByRole("group", { name: "Sort the list" })).getAllByRole("button").map((b) => b.textContent)).toEqual(["Value", "Today", "Gain or loss", "Prism"]);
     expect([...document.querySelectorAll(".eqp-sym")].map((b) => b.textContent)).toEqual(["AAA", "CCC", "BBB"]);         // by value
     const first = document.querySelector(".eqp-row")!.textContent!;
-    expect(first).toMatch(/Alpha Gears Ltd · 50 shares/); expect(first).toContain("₹6,000"); expect(first).toContain("+₹800 · +15.4%"); expect(first).toMatch(/Prism 70/); expect(first).toContain("Rising");
+    expect(first).toMatch(/Alpha Gears Ltd · 50 shares/); expect(first).toContain("₹6,000"); expect(first).toContain("+₹800 · +15.4%"); expect(first).toMatch(/70Healthy/);   /* task #542 item 54: the one score badge */ expect(first).toContain("Rising");
     fireEvent.click(screen.getByRole("button", { name: "Gain or loss" })); expect([...document.querySelectorAll(".eqp-sym")].map((b) => b.textContent)[0]).toBe("AAA");
     fireEvent.click(document.querySelector(".eqp-row")!);
     const d = document.querySelector(".eqp-d")!.textContent!;

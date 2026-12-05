@@ -66,7 +66,7 @@ export function PortfolioGlance({ held, rows, loading }: { held: string[]; rows:
       sub={`${g.count} ${g.count === 1 ? "share" : "shares"} · read with FinLit Prism, like the Equity portfolio page`}>
       {loading ? <Rows n={3} h={40} /> : <>
         {g.scored === 0 ? (has("gold")
-          ? <p className="dsh-note">No Prism score is stored yet for these shares. A share's score appears here once its FinLit Prism rating has been calculated; <Link to="/prism">open FinLit Prism</Link>.</p>
+          ? <p className="dsh-note">No Prism score is stored yet for these shares. A share's score appears here once its Prism score has been calculated; <Link to="/prism">open FinLit Prism</Link>.</p>
           : <p className="dsh-note">The average score, score colours and Prism parts use FinLit Prism, part of Gold. <Link to="/plans">See plans</Link>.</p>) : <>
           <div className="dx-gl-a"><div className="dsh-pg-top">
             <div className="dsh-pg-ringw" role="img" aria-label={`Average Prism score ${g.avgPrism ?? "not available"} out of 100${g.avgPrism != null ? `, ${bandWord(g.avgPrism).word}` : ""}; ${g.parts.map((p) => `${p.label} ${p.value ?? "no score"}`).join(", ")}`}>

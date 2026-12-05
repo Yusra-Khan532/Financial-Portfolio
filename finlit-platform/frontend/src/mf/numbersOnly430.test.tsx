@@ -66,7 +66,7 @@ describe("task #430: numbers only in the Mutual funds table", () => {
       pillars: { performance: "Fair", risk: "Strong", cost: "Fair", quality: "Weak" }, inherited: { code: 122639, name: "Parag Parikh Flexi Cap Fund", label: GROWTH_SCORE_LABEL, why: "This option pays out." } };
     const { container } = render(<ScoreCell item={item} locked={false} why="" bare />);
     expect(container.querySelector("small")).toBeNull();
-    expect(container.querySelector(".mfs-pv")!.textContent).toBe("58.7");
+    expect(container.querySelector(".mfs-pv")!.textContent).toBe("59");   // task #542 item 54: whole numbers everywhere
     expect(container.querySelectorAll(".mfs-part")).toHaveLength(4);
     expect(container.querySelector(".sr-only")!.textContent).toContain(GROWTH_SCORE_LABEL);
     expect(container.querySelector(".mfs-cell")!.getAttribute("title")).toContain("Average");
@@ -74,7 +74,8 @@ describe("task #430: numbers only in the Mutual funds table", () => {
   });
   it("elsewhere (ETF list, screener) the score cell keeps its word", () => {
     const { container } = render(<ScoreCell item={{ code: 1, symbol: null, plan: "Direct", group: "EQ-BROAD", final: 70, label: "Healthy", status: "RATED", reason: null, pillars: null, rank: null, rankOf: null, flags: [], confidence: 1 }} locked={false} why="" />);
-    expect(container.querySelector("small")!.textContent).toBe("Healthy");
+    expect(container.querySelector(".sbx .sbx-w")!.textContent).toBe("Healthy");   // task #542 item 54: the one score badge
+    expect(container.querySelector(".sbx .sbx-n")!.textContent).toBe("70");
   });
   it("How to read this table says the bands and the Growth option's figure are on hover, not under the figures", () => {
     const page = src("pages/Funds.tsx");

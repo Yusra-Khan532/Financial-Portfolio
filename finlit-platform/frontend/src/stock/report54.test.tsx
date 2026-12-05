@@ -75,11 +75,11 @@ describe("13 · Its closest peers: no bubble; the ranks and one box a company", 
     fireEvent.change(screen.getByRole("combobox", { name: /Sort the peers by/ }), { target: { value: "roe" } });
     expect([...document.querySelectorAll("a.pc54-go")].map((r) => r.getAttribute("href"))[0]).toBe("/stocks/CHENNPETRO");
   });
-  it("the Prism column only for a plan that has it, to one decimal", async () => {
+  it("the Prism column only for a plan that has it, as the one score badge (task #542 item 54: a whole number)", async () => {
     ui(true, { RELIANCE: { prism_final: 57.3, prism_label: "AVERAGE" }, IOC: { prism_final: 86.4, prism_label: "STRONG" } });
     await screen.findByText("FinLit's screener figures of 26 Nov 2026");
     expect(document.querySelector(".pc54-head")!.textContent).toContain("Prism");
-    expect(within(document.querySelector(".pc54-row.me") as HTMLElement).getByText("57.3")).toBeTruthy();
+    expect(within(document.querySelector(".pc54-row.me") as HTMLElement).getByText("57")).toBeTruthy();
   });
   it("the section draws no bubble map; the class names are the section's own (a bare `sc` is a global class that laid the list out in a row)", () => {
     const s3 = read("stock/Sections3.tsx"), pb = read("stock/pack/PeerBoxes.tsx");

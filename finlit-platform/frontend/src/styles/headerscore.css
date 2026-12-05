@@ -101,3 +101,16 @@
 .hs-grid .hs-r.mb-line { justify-content: flex-start; }
 .hs-grid:not(:has(.hs-badge)) .hs-r:has(.hs-screens) { grid-column: 1 / -1; }
 .hs-two { margin: 10px 2px 0; font-size: var(--fs-13); line-height: 1.5; max-width: 80ch; }
+
+/* Task #542 (item 52): the locked FinLit Prism teaser in the company header's first box (HeaderScore PrismLock): the lock line, the five rating words
+   in their band colours, and the way to the plans. */
+.hs-tz { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.hs-tz-h { display: inline-flex; align-items: center; gap: 6px; font: 600 var(--fs-13)/1.3 var(--sans); color: var(--gold); }
+.hs-tz-h svg { width: 14px; height: 14px; flex: none; }
+.hs-tz-w { display: flex; flex-wrap: wrap; gap: 4px; }
+.hs-tz-w i { font: 600 var(--fs-12)/1.5 var(--sans); font-style: normal; padding: 0 7px; border-radius: var(--ui-r-pill); color: var(--muted);
+  border: 1px solid color-mix(in srgb, var(--tz-c, var(--faint)) 45%, transparent); background: color-mix(in srgb, var(--tz-c, var(--faint)) 10%, transparent); }
+.hs-tz-w i[data-band="hi"] { --tz-c: var(--band-hi); color: var(--band-hi-ink); } .hs-tz-w i[data-band="mid"] { --tz-c: var(--band-mid); color: var(--band-mid-ink); }
+.hs-tz-w i[data-band="lo"] { --tz-c: var(--band-lo); color: var(--band-lo-ink); }
+.hs-tz-go { display: inline-flex; align-items: center; gap: 4px; font: 600 var(--fs-13)/1.3 var(--sans); color: var(--gold); text-decoration: none; }
+.hs-tz-go:hover, .hs-tz-go:focus-visible { text-decoration: underline; } .hs-tz-go svg { width: 13px; height: 13px; }

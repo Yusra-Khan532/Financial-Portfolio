@@ -87,7 +87,7 @@ describe("Inside a sector (addition 2; task #448 02 §5 and 04 §3, §5)", () =>
     expect(body()).toHaveLength(5);
     fireEvent.click(screen.getByRole("button", { name: "Show all 12 ▾ Show the other 7 ▾" }));
     expect(body()).toHaveLength(12);
-    expect(body()[0].textContent).toContain("+60.0%"); expect(body()[0].textContent).toContain("Strong 80");
+    expect(body()[0].textContent).toContain("+60.0%"); expect(body()[0].textContent).toContain("80Strong");   // task #542 item 54: the one score badge
     // task #537 K8: each title is a sort button with ↕ (the hyphen of "6-month" does not break)
     const heads = [...document.querySelectorAll(".sx-t thead th")].map((h) => h.textContent!.replace("‑", "-").replace(/↕$/, ""));
     expect(heads).toEqual(["Stock", "6-month return", "Against its peers", "FinLit Prism", "Short-term technical", "Long-term technical"]);
