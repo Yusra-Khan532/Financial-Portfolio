@@ -107,12 +107,13 @@ def site(tmp_path):
             if "mf_schemes" in q:
                 import datetime as _d
                 return {"name": "Example Banking and PSU Debt Fund", "amc": "Example Mutual Fund", "category": "Income/Debt Oriented Schemes - Banking and PSU Debt Fund", "plan": "Direct",
-                        "option_class": "Growth", "nav": 107.4135, "nav_date": _d.date(2026, 11, 9), "active": sym == 119551, "r1y": 7.5, "r3y": None, "r5y": None}
+                        "option_class": "Growth", "nav": 107.4135, "nav_date": _d.date(2026, 11, 9), "active": sym == 119551, "r1y": 7.5, "r3y": None, "r5y": None,
+                        "etf": "NIFTYBEES" if sym == 140084 and "etf_funds" in q else None}   # task #542 (item 14): scheme 140084 is an ETF
             return {"name": "Tata Consultancy Services Ltd", "sector": "Information Technology"} if sym == "TCS" else None
 
         async def fetch(self, q, *a):
             if "mf_schemes" in q:
-                return [{"code": 119551}]
+                return [{"code": 119551}] + ([{"code": 140084}] if "etf_funds" not in q else [])   # task #542: an ETF's scheme code is left out of the sitemap
             return [{"symbol": "TCS", "name": "Tata Consultancy Services Ltd", "sector": "Information Technology", "updated_at": None}, {"symbol": "3MINDIA", "name": "3M India Ltd", "sector": None, "updated_at": None}]
 
     class Acq:
@@ -228,6 +229,19 @@ async def test_a_fund_page_has_its_own_head_and_facts_and_only_active_funds_are_
     gone = await site.get("/funds/42")                       # the stand-in database answers every code; an inactive scheme is kept out of search engines
     assert gone.status_code == 200 and gone.headers.get("x-robots-tag") == "noindex, nofollow"
     assert f"{BASE}/funds/119551</loc>" in (await site.get("/sitemap.xml")).text
+
+
+async def test_an_etfs_fund_address_moves_for_good_to_its_one_etf_page(site):
+    """Task #542, item 14: an ETF opened at /funds/<code> and at /etfs/<symbol> with two layouts. Its AMFI scheme address now answers a 301 to /etfs/<symbol>,
+    the query string kept, and only the ETF page is offered in the sitemap. Before the fix /funds/140084 answered 200 with the fund layout."""
+    seo._cache.clear()
+    r = await site.get("/funds/140084?range=3Y", follow_redirects=False)
+    assert r.status_code == 301 and r.headers["location"] == "/etfs/NIFTYBEES?range=3Y"
+    seo._cache.clear()
+    assert (await site.get("/funds/140084", follow_redirects=False)).headers["location"] == "/etfs/NIFTYBEES"
+    assert (await site.get("/funds/119551", follow_redirects=False)).status_code == 200      # a mutual fund keeps its page
+    assert f"{BASE}/funds/140084</loc>" not in (await site.get("/sitemap.xml")).text
+    assert seo.render_fund(BASE, 1, {"etf": "A&B"}).location == "/etfs/A%26B"
 
 
 def test_the_organization_names_its_founder_and_linkedin_and_never_a_made_up_phone():
