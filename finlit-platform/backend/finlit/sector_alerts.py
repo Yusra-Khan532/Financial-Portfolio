@@ -164,7 +164,8 @@ def wanted(entries: Iterable[Tuple[str, str, str]], mine: Optional[Dict[str, Lis
 
 
 async def auto_sector_alerts(pool, mailer, site_url: str, release=None) -> int:
-    """Send this week's Sector Pulse alerts (state, box, top 5) the members set with "Alert me". Silver and Gold members, as the other built-in alerts."""
+    """Send the Sector Pulse alerts (state, box, top 5) the members set with "Alert me", after each new board. Gold and Platinum members only since 5 Dec 2026
+    (owner: the sector feature is for Gold and Platinum), as the sector pages are; a lower plan's old "Alert me" is kept but sends nothing."""
     from .alertengine import deliver   # imported here: alertengine imports this module's caller
     rel = release or sd.live_release()
     if rel is None:
@@ -174,7 +175,7 @@ async def auto_sector_alerts(pool, mailer, site_url: str, release=None) -> int:
     async with pool.acquire() as conn:
         users = await conn.fetch(
             "SELECT u.id, u.email, s.prefs, s.portfolio FROM users u JOIN user_state s ON s.user_id = u.id "
-            "WHERE u.status = 'active' AND u.email_verified_at IS NOT NULL AND u.plan IN ('silver', 'gold', 'mfetf', 'equity', 'combined', 'platinum') "
+            "WHERE u.status = 'active' AND u.email_verified_at IS NOT NULL AND u.plan IN ('gold', 'platinum') "
             "AND (u.plan_until IS NULL OR u.plan_until > now())")
         for u in users:
             prefs = json.loads(u["prefs"]) if isinstance(u["prefs"], str) else (u["prefs"] or {})

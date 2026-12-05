@@ -44,7 +44,7 @@ import { showQuery } from "../lib/sectors";
 import { tw, useShow, useShowWords } from "../lib/groupWords";
 
 const TITLE = "Sector Pulse";
-const DESC = tw("Which industries are below trend, which are bouncing back, and which are rising together? Every weekend we look at how many stocks in each industry were going up at Friday's close.");   // the page's search description
+const DESC = tw("Which industries are below trend, which are bouncing back, and which are rising together? Every morning we look at how many stocks in each industry were going up at the latest close.");   // the page's search description
 const HEAD_DESC = tw("Which industries are below trend, bouncing back or rising together, as of the latest close.");   // the header's one line (founder, 22 Nov 2026; "the latest close" since the board became daily, 5 Dec 2026)
 const DISCLAIMER = tw("Describes price data for NSE industries; not a recommendation to buy, sell or hold any security. Sources: NSE daily files and industry classification; company sizes by FinLit's rule (Large above ₹75,000 Cr, Mid ₹25,000–75,000 Cr, Small ₹10,000–25,000 Cr, Micro below ₹10,000 Cr). Prices adjusted for splits, bonuses and rights.");
 const WEEKDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
