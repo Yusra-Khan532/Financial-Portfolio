@@ -28,7 +28,7 @@ import { pct as weightPct } from "../../../lib/yourSectors";
 import { CoLogo } from "../../CoLogo";
 import { LockedBlock } from "../Parts";
 import { BoxChip, SECTOR_KIND_WORD, StateChip, Tip, Wallet } from "./Common";
-import { LETTER, OneSub, PEER_ORDER, QUARTER_ORDER, Rb, SIZE_ORDER, SubPanel, maxAbs, signedPct, subReading, useSort, type SortCol } from "./FullParts";
+import { FewInds, LETTER, OneSub, PEER_ORDER, fewIn, type Few, QUARTER_ORDER, Rb, SIZE_ORDER, SubPanel, maxAbs, signedPct, subReading, useSort, type SortCol } from "./FullParts";
 import { AlertBell } from "./SectorAlert";
 
 // ------------------------------------------------------------------------------------------------ kinds, links and words
@@ -273,7 +273,7 @@ function Head({ p, rot, kind, show, mine, parent, inds }: { p: IndustryPage; rot
 
 /** L3 (up) and L7: the sector's industries, each with its state and its box and rank on the Industries ranking, each opening its own page; on an industry's
  *  page this one is marked. Only when the sector has 2 or more. */
-function IndustriesHere({ sector, here, rows }: { sector: string; here: string | null; rows: GroupRow[] }) {
+function IndustriesHere({ sector, here, rows, few }: { sector: string; here: string | null; rows: GroupRow[]; few?: Few[] }) {
   const list = rows.filter((r) => r.sector === sector).sort((a, b) => b.stocks_counted - a.stocks_counted || a.name.localeCompare(b.name));
   if (list.length < 2) return null;
   return (
@@ -283,6 +283,7 @@ function IndustriesHere({ sector, here, rows }: { sector: string; here: string |
         <li key={g.slug} className={me ? "is-here" : undefined} aria-current={me ? "page" : undefined}>
           <Link to={pageLink(g.slug, "industry")} data-ind={g.slug}><b>{short(g.name)}</b><small>{g.stocks_counted} stocks{rk != null ? ` · rank ${rk}` : ""}{me ? " · this page" : ""}</small></Link>
           <span className="spx-indl-c"><StateChip k={keyOf(g)} />{g.rotation?.corner && g.rotation.corner !== "middle" ? <BoxChip corner={g.rotation.corner} /> : <span className="sp-nil">No box yet</span>}</span></li>); })}</ul>
+      <FewInds few={few} />
     </div>
   );
 }
@@ -523,6 +524,7 @@ export function SectorPage({ p, y, yErr, rot, rotNote, kind, show }: PageProps) 
   const secBoard = useSectorBoard("sectors", kind === "industry");
   const parent = useMemo(() => { const r = secBoard.data?.rows.find((x) => x.name === p.sector); return r ? { slug: r.slug, name: short(r.name) } : null; }, [secBoard.data, p.sector]);
   const sectorName = kind === "sector" ? p.name : p.sector;
+  const sectorIndustries = kind === "sector" ? p.industries : secBoard.data?.rows.find((x) => x.name === p.sector)?.industries;
   // the stocks, each with its NSE sub-industry and its size
   const stocks = useMemo(() => (p.stocks ?? []) as RankedStock[], [p.stocks]);
   const cq = useClassifications(stocks.map((s) => s.symbol));
@@ -550,7 +552,7 @@ export function SectorPage({ p, y, yErr, rot, rotNote, kind, show }: PageProps) 
         <span aria-current="page">{name}</span>
       </nav>
       <Head p={p} rot={rot} kind={kind} show={show} mine={mine} parent={parent}
-        inds={sectorName ? <IndustriesHere sector={sectorName} here={kind === "industry" ? p.slug : null} rows={indBoard.data?.rows ?? []} /> : null} />
+        inds={sectorName ? <IndustriesHere sector={sectorName} here={kind === "industry" ? p.slug : null} rows={indBoard.data?.rows ?? []} few={fewIn(indBoard.data, sectorIndustries)} /> : null} />
       <SNav name={name} W={W} />
       <YearSec p={p} y={y} yErr={yErr} name={name} />
       <RotSec p={p} rot={rot} rotNote={rotNote} W={W} name={name} />

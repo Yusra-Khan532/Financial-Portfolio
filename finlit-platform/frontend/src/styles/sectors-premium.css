@@ -1955,3 +1955,15 @@ html .wrap.sx.sp.sx-new .spx-secpage p.spx-faint { margin: 0; }
   html .wrap.sx.sp.sx-new .spx-snav::-webkit-scrollbar { display: none; }
   html .wrap.sx.sp.sx-new .spx-crumb { flex-wrap: wrap; row-gap: 2px; }
 }
+
+/* Task #537 (L3): an industry of the sector too small for a reading of its own is named under the list, so the count adds up */
+html .wrap.sx.sp.sx-new .spx-indl > p.spx-indl-few { grid-column: 1 / -1; max-width: none; width: auto; }
+html .wrap.sx.sp.sx-new .spx-indl-few { margin: 10px 2px 0; font: 400 var(--fs-13)/1.45 var(--sans); color: var(--spx-mute); }
+html .wrap.sx.sp.sx-new .spx-indl-few b { font-weight: 600; color: var(--spx-ink); }
+/* Task #537 (K7, K1): below 1180 px Best and Weakest stack the ticker over its 6-month return, so no ticker is cut; the column titles wrap inside the card */
+@media (max-width: 1180px) {
+  html .wrap.sx.sp.sx-new table.spx-sb-t td.spx-sb-bw .spx-mvr { grid-template-columns: auto; gap: 1px; width: auto; }
+  html .wrap.sx.sp.sx-new table.spx-sb-t td.spx-sb-bw .spx-mvr b { overflow: visible; text-overflow: clip; }
+  html .wrap.sx.sp.sx-new table.spx-sb-t td.spx-sb-bw .spx-mvr em { text-align: left; }
+  html .wrap.sx.sp.sx-new table.spx-sb-t > thead > tr > th, html .wrap.sx.sp.sx-new table.spx-sb-t > thead > tr > th :is(button, span) { white-space: normal !important; }
+}
