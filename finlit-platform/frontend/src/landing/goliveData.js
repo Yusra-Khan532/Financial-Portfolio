@@ -1,10 +1,10 @@
 // Task #407: the data behind the landing page's interactive parts, from the team's go-live pack (finlit-landing-golive-26nov.zip, 26 Nov 2026).
-// AREAS: the six areas and their tools ("Six areas. 40 tools."); each tool is [icon, name, plan, line, parts, note, path, isNew, ownModel, tiles].
+// AREAS: the six areas and their tools ("Six areas. 42 tools."; task #527 added the Sharpe and Sortino ratio calculators to Quant Lab); each tool is [icon, name, plan, line, parts, note, path, isNew, ownModel, tiles].
 // PLANS: the plan comparison (plans P = [name, price text, colour, -, {y: yearly price}], groups G with rows and parts, tool counts cnt, total n,
 // add-on prices AP). CLIPS: the short recording of each tool. Change prices and plan contents here only; the page reads them from this file.
 // Task #411 (pack of 27 Nov 2026): every row's and part's v holds one value per plan in P's order, then a sixth value for the combined plan
 // (COMBINED below), which the landing page's table shows as its sixth column. The pack's rule: the better of the two one-area plans, plus five tools
-// from Gold (All my investments, the full Dashboard, 3 watchlists, Discussion forums, FinLit AI 60 questions a month): 27 of 40 tools. The founder is
+// from Gold (All my investments, the full Dashboard, 3 watchlists, Discussion forums, FinLit AI 60 questions a month): 27 of 40 tools (29 of 42 since task #527 added two free calculators). The founder is
 // to confirm these values before go-live.
 export const AREAS = [
  {
@@ -694,6 +694,80 @@ export const AREAS = [
     ]
    ],
    [
+    "sharpe",
+    "Sharpe ratio calculator",
+    "Free",
+    "Measure how much return an investment earned above the risk-free rate for each unit of volatility.",
+    [
+     "Enter returns, or prices and NAVs, monthly, weekly or daily",
+     "The annualised Sharpe ratio, what it means and a period-wise breakdown",
+     "Set the risk-free rate and sample or population deviation"
+    ],
+    "Free for everyone",
+    "/sharpe-ratio-calculator",
+    false,
+    false,
+    [
+     [
+      "Returns or NAVs",
+      "Monthly, weekly or daily",
+      "chart"
+     ],
+     [
+      "Sharpe ratio",
+      "Return per unit of volatility",
+      "gauge"
+     ],
+     [
+      "Risk-free rate",
+      "Your own, or 0% or 6%",
+      "percent"
+     ],
+     [
+      "Period by period",
+      "Each period’s excess return",
+      "list"
+     ]
+    ]
+   ],
+   [
+    "sortino",
+    "Sortino ratio calculator",
+    "Free",
+    "Measure how much return an investment earned for each unit of downside risk, counting only the falls.",
+    [
+     "Enter returns, or prices and NAVs, monthly, weekly or daily",
+     "Set a minimum acceptable return: only returns below it count as risk",
+     "The annualised Sortino ratio, its downside deviation and a period-wise breakdown"
+    ],
+    "Free for everyone",
+    "/sortino-ratio-calculator",
+    false,
+    false,
+    [
+     [
+      "Returns or NAVs",
+      "Monthly, weekly or daily",
+      "chart"
+     ],
+     [
+      "Sortino ratio",
+      "Return per unit of downside",
+      "gauge"
+     ],
+     [
+      "Minimum return",
+      "Your MAR, a year",
+      "target"
+     ],
+     [
+      "Only the falls",
+      "Downside deviation",
+      "shield"
+     ]
+    ]
+   ],
+   [
     "st",
     "Stress Lab",
     "Platinum",
@@ -1007,9 +1081,9 @@ export const AREAS = [
     "pulse",
     "Sector Pulse",
     "Platinum",
-    "Which sectors are sold off, bouncing back or losing steam? See all 22, fresh after every close.",
+    "Which sectors are below trend, bouncing back or losing steam? See all 22, fresh after every close.",
     [
-     "See which industries are sold off, bouncing back or losing steam, after every close",
+     "See which industries are below trend, bouncing back or losing steam, after every close",
      "22 sectors and 59 industries, each with its state in plain words",
      "The Nifty’s own trend beside them, so you can tell a sector move from a market move"
     ],
@@ -1025,7 +1099,7 @@ export const AREAS = [
      ],
      [
       "In plain words",
-      "Sold off, bouncing back, losing steam",
+      "Below trend, bouncing back, losing steam",
       "flag"
      ],
      [
@@ -1046,7 +1120,7 @@ export const AREAS = [
     "Platinum",
     "See which industries are taking the lead, which are fading, and which just changed places.",
     [
-     "Four corners show it at a glance: ahead and gaining, ahead but slowing, behind but gaining, behind and slipping",
+     "Four corners show it at a glance: ahead and gaining, ahead but slowing, behind but gaining, behind and slowing",
      "6-month and last-month returns, measured against the average industry",
      "Weekly ranks, and the industries that have just changed corner"
     ],
@@ -1057,7 +1131,7 @@ export const AREAS = [
     [
      [
       "Four corners",
-      "Leading, slowing, improving, slipping",
+      "Leading, slowing, improving, losing ground",
       "quad"
      ],
      [
@@ -2145,6 +2219,40 @@ export const PLANS = {
      "subs": []
     },
     {
+     "n": "Sharpe ratio calculator",
+     "line": "Return above the risk-free rate for each unit of volatility, from returns or prices and NAVs.",
+     "k": "Return per unit of volatility · annualised",
+     "new": false,
+     "usp": false,
+     "v": [
+      "Y",
+      "Y",
+      "Y",
+      "Y",
+      "Y",
+      "Y"
+     ],
+     "ao": "",
+     "subs": []
+    },
+    {
+     "n": "Sortino ratio calculator",
+     "line": "Return above a minimum for each unit of downside, counting only the falls.",
+     "k": "Return per unit of downside · annualised",
+     "new": false,
+     "usp": false,
+     "v": [
+      "Y",
+      "Y",
+      "Y",
+      "Y",
+      "Y",
+      "Y"
+     ],
+     "ao": "",
+     "subs": []
+    },
+    {
      "n": "Stress Lab",
      "line": "Shock crude, the rupee, interest rates, input costs or demand, alone or together, and watch earnings and margins react.",
      "k": "Crude, rupee, rates, input costs, demand · earnings impact",
@@ -2363,7 +2471,7 @@ export const PLANS = {
     },
     {
      "n": "Sector Pulse",
-     "line": "Which sectors are sold off, bouncing back or losing steam? Every sector and industry gets its state in plain words, fresh after every close.",
+     "line": "Which sectors are below trend, bouncing back or losing steam? Every sector and industry gets its state in plain words, fresh after every close.",
      "k": "22 sectors · 59 industries · state after every close",
      "new": false,
      "usp": true,
@@ -2677,13 +2785,13 @@ export const PLANS = {
   }
  ],
  "cnt": [
-  14,
-  18,
-  21,
-  34,
-  40
+  16,
+  20,
+  23,
+  36,
+  42
  ],
- "n": 40,
+ "n": 42,
  "AP": {
   "Full equity portfolio": "₹399",
   "Full company report": "₹499",

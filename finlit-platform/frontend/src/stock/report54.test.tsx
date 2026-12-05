@@ -106,9 +106,9 @@ describe("14 · the first two tabs fill the width: the reading and its picture",
     expect(v.classList.contains("ws54")).toBe(true);
     expect(v.textContent).toContain("since 21 Sep 2026");
     expect(v.querySelectorAll(".ws54-tile")).toHaveLength(4);
-    expect(v.querySelector(".ws54-chart")!.getAttribute("aria-label")).toBe("Ferrous Metals: stocks above their medium trend out of 100 each day for six months, 14 at the latest close; now Sold off");
+    expect(v.querySelector(".ws54-chart")!.getAttribute("aria-label")).toBe("Ferrous Metals: stocks above their medium trend out of 100 each day for six months, 14 at the latest close; now Below trend");
     expect(v.querySelectorAll(".ws54-chart rect[fill]").length).toBe(lastSix(P).bands.length);
-    expect([...v.querySelectorAll(".ws54-cycle li")].map((li) => li.textContent)).toEqual(["Sold offhere now", "Bouncing backnext in the cycle", "Rising together ", "Losing steam "]);
+    expect([...v.querySelectorAll(".ws54-cycle li")].map((li) => li.textContent)).toEqual(["Below trendhere now", "Bouncing backnext in the cycle", "Rising together ", "Losing steam "]);
     expect(screen.getByRole("link", { name: "Open the Ferrous Metals page →" }).getAttribute("href")).toBe(`/sectors/${P.slug}`);
   });
   it("six months: the last 126 sessions, older bands cut to the first day", () => {
@@ -129,7 +129,7 @@ describe("14 · the first two tabs fill the width: the reading and its picture",
   it("Against other industries, the upgrade: where the box sits in the usual order, what to watch next, and the weekly readings box by box", () => {
     wrap(<RotationView rot={card()} ind="Petroleum Products" />);
     const v = document.getElementById("ws-rot")!;
-    expect([...v.querySelectorAll(".ws54-order li")].map((li) => li.textContent)).toEqual(["↑Behind but gaining\u00a0", "↗Ahead and gainingcame from here", "→Ahead but slowinghere now", "↘Behind and slippingusually next"]);
+    expect([...v.querySelectorAll(".ws54-order li")].map((li) => li.textContent)).toEqual(["↑Behind but gaining\u00a0", "↗Ahead and gainingcame from here", "→Ahead but slowinghere now", "↘Behind and slowingusually next"]);
     expect(v.querySelector(".ws54-order li.on")!.textContent).toContain("Ahead but slowing");
     expect(v.querySelector(".ws54-watch")!.textContent).toBe("What to watch nextDoes it start gaining again, or lose its lead?");
     expect([...v.querySelectorAll(".ws54-runs li")].map((li) => li.textContent)).toEqual(["↗Ahead and gaining1 Oct to 6 Nov · 6 weeks", "→Ahead but slowing13 Nov to 20 Nov · 2 weeks"]);

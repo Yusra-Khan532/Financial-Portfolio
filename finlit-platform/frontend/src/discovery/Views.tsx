@@ -50,7 +50,7 @@ export function RotChip({ cc, cn }: { cc: CornerT | null; cn?: string | null }) 
   return cc ? <span className={"dsc-rc dsc-rc-" + cc}><b aria-hidden="true">{ARROW[cc]}</b>{cn ?? CORNERS[cc]}</span> : <span className="dsc-na">No reading</span>;
 }
 /** The Sector Pulse state as on the Sector Pulse page: its chip and the shared words. */
-/** The Sector Pulse state as on the Sector Pulse page's table (task #86): the chip carries the main words and "after a crash" sits under it, so it fits a
+/** The Sector Pulse state as on the Sector Pulse page's table (task #86): the chip carries the main words and "after a deep fall" sits under it, so it fits a
  *  column. `.sx` carries the Pulse page's chip colours. */
 export function PulseChip({ name }: { name: string | null }) {
   if (!name) return <span className="dsc-na">No reading</span>;

@@ -83,7 +83,7 @@ function IndexChips() {
 }
 
 /** The four states that move, in Sector Pulse's own colours (sectors.css; the card wears .sx so they apply in both themes). */
-const MOOD: [string, string[], string][] = [["Bouncing back", ["Thrust C", "Thrust CAP"], "var(--sx-c-bd)"], ["Rising together", ["Confirmed"], "var(--sx-confirmed-bd)"], ["Sold off", ["Washout"], "var(--sx-washout-bd)"], ["Losing steam", ["Fading"], "var(--sx-fading-bd)"]];
+const MOOD: [string, string[], string][] = [["Bouncing back", ["Thrust C", "Thrust CAP"], "var(--sx-c-bd)"], ["Rising together", ["Confirmed"], "var(--sx-confirmed-bd)"], ["Below trend", ["Washout"], "var(--sx-washout-bd)"], ["Losing steam", ["Fading"], "var(--sx-fading-bd)"]];
 function MoodCard() {
   const b = useSectorBoard("sectors");
   if (b.isLoading) return <div className="mkt-card mkt-skel" aria-busy="true" />;
@@ -93,7 +93,7 @@ function MoodCard() {
   const bouncing = d.rows.filter((r) => r.state === "Thrust C" || r.state === "Thrust CAP").map((r) => r.name);
   return (
     <Link to="/sectors" className="mkt-card mkt-mood sx">
-      <div className="mkt-mh"><b>{sold} of {total} sectors sold off</b><span className="mkt-badge">Sector Pulse</span></div>
+      <div className="mkt-mh"><b>{sold} of {total} sectors below trend</b><span className="mkt-badge">Sector Pulse</span></div>
       <div className="mkt-bar" aria-hidden="true">{seg.map(([l, n, c]) => n ? <i key={l} style={{ width: `${(n / total) * 100}%`, background: c }} /> : null)}</div>
       <div className="mkt-lg">{seg.map(([l, n, c]) => <span key={l}><i style={{ background: c }} />{l} {n}</span>)}</div>
       <p className="mkt-note">Bouncing now: {bouncing.length ? bouncing.join(", ") : "none"} · NSE, {d.date_label ?? dm(d.date)} close</p>

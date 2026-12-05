@@ -35,14 +35,14 @@ describe("an industry page (pack 07)", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Finance" })).toBeTruthy();
     expect(within(screen.getByRole("navigation", { name: "Breadcrumb" })).getByRole("link", { name: "Sector Pulse" }).getAttribute("href")).toBe("/sectors");
     const head = document.querySelector(".ip-head")!.textContent!;
-    expect(head).toContain("Bouncing back after a crash"); expect(head).toContain("since 5 Nov"); expect(head).toContain("Behind and slipping"); expect(head).toContain("rank 27 of 37");
+    expect(head).toContain("Bouncing back after a deep fall"); expect(head).toContain("since 5 Nov"); expect(head).toContain("Behind and slowing"); expect(head).toContain("rank 27 of 37");
     expect(head).toContain("NSE industry in Financial Services · 67 stocks counted, 105 not counted · data as of 6 Nov 2026");
   });
   it("shows the sections in the pack's order and never advises", () => {
     at();
     const want = ["What is happening in Finance", "Where Finance is in the cycle", "A year of Finance", "Against other groups", "The 67 counted stocks, strongest 6 months first"], got = h2(), idx = want.map((t) => got.indexOf(t));
     expect(idx.every((v, i) => v >= 0 && (i === 0 || v > idx[i - 1]))).toBe(true);
-    expect(document.body.textContent).toContain("Finance bounced back after a crash on 5 Nov.");
+    expect(document.body.textContent).toContain("Finance bounced back after a deep fall on 5 Nov.");
     expect(document.body.textContent).toContain("FINANCE IS HERE");
     expect(document.querySelectorAll(".ip-moments li").length).toBe(6);
     expect(document.querySelectorAll(".ip-year .ip-mk").length).toBe(6);

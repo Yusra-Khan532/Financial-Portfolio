@@ -23,8 +23,8 @@ def page(name, codes, ds):
 def test_state_codes_become_six_plain_states_with_the_bounce_after_a_crash_apart():
     # the "FinLit final pages" pack (13 Nov 2026) shows "Bouncing back after a crash" as its own colour; sentences still count both bounces
     assert [H.key_of(c) for c in ("washout", "thrust_c", "thrust_cap", "confirmed", "fading", "neutral", "none", None)] == ["sold_off", "bouncing", "crash", "rising", "losing", "no_signal", None, None]
-    assert H.WORD["crash"] == "Bouncing back after a crash" and set(H.BOUNCE) == {"bouncing", "crash"}
-    assert H.WORD == {"sold_off": "Sold off", "crash": "Bouncing back after a crash", "bouncing": "Bouncing back", "rising": "Rising together", "losing": "Losing steam", "no_signal": "No clear signal"}
+    assert H.WORD["crash"] == "Bouncing back after a deep fall" and set(H.BOUNCE) == {"bouncing", "crash"}   # dev-47 G7: the calmer words; the keys stay
+    assert H.WORD == {"sold_off": "Below trend", "crash": "Bouncing back after a deep fall", "bouncing": "Bouncing back", "rising": "Rising together", "losing": "Losing steam", "no_signal": "No clear signal"}
 
 
 def test_week_ends_are_the_last_trading_day_of_each_week():
@@ -52,7 +52,7 @@ def test_the_cards_describe_what_happened_and_say_nothing_about_how():
     assert "No industry is rising together today. The last day one was:" in mood["No industry rising together"]
     strip = {i["title"]: i["text"] for i in r["insights"]["strip"]}
     assert "Beta" in strip["Turned to a bounce this week"] or "No industry turned" in strip["Turned to a bounce this week"]
-    assert "Alpha was sold off at" in strip["Longest run of Sold off Fridays"]
+    assert "Alpha was below trend at" in strip["Longest run of Fridays below trend"]
     text = " ".join(i["title"] + " " + i["text"] for v in r["insights"].values() for i in v)
     assert not BANNED.search(text) and "washout" not in text.lower() and "thrust" not in text.lower()
 
@@ -60,7 +60,7 @@ def test_the_cards_describe_what_happened_and_say_nothing_about_how():
 def test_the_changed_this_week_list_and_not_enough_history():
     ds = days(130)
     r = H.build([page("Beta", ["washout"] * 125 + ["thrust_c"] * 5, ds), page("Alpha", ["washout"] * 130, ds)])
-    assert r["changed_this_week"] == [{"name": "Beta", "slug": "beta", "last": "Sold off", "now": "Bouncing back"}]
+    assert r["changed_this_week"] == [{"name": "Beta", "slug": "beta", "last": "Below trend", "now": "Bouncing back"}]
     assert H.build([]) is None and H.build([page("A", ["washout"] * 10, days(10))]) is None
 
 

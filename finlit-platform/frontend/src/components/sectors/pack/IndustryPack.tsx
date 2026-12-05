@@ -11,7 +11,7 @@ import { CoLogo } from "../../CoLogo";
 import { Hideable } from "../../Hideable";
 import { LockedBlock } from "../Parts";
 import { BoxChip, Cards, Scroll, Section, StateChip, Swatch, Tip } from "./Common";
-import { COLOUR, STATE_HELP, WORD, keyOf, short } from "../../../lib/pulsePack";
+import { BOX, COLOUR, STATE_HELP, WORD, keyOf, short } from "../../../lib/pulsePack";
 import { BOX_HELP } from "../../../lib/rotationPack";
 import { CYCLE_STEPS, cycleNotes, dm, happening, rankOf, rotationTiles, unitOf, stockCards, story, tiles, tierWord, topCards, twoPages, yearCards } from "../../../lib/industryPack";
 import type { IndustryPage, RankedStock } from "../../../lib/sectors";
@@ -38,7 +38,7 @@ export function IndustryHead({ p, rot }: { p: IndustryPage; rot: RotationCard | 
           <h1 className="ui-title">{name}</h1>
           <p className="ip-chips">
             <StateChip k={k} help />{p.since_label && <span className="ip-since">since {dm(p.since!)}</span>}
-            {rot && rot.corner && rot.corner !== "middle" && <><BoxChip corner={rot.corner} /><Tip text={BOX_HELP[rot.corner]} label={`About “${rot.corner_name}”`} />{rot.rank != null && <span className="ip-since">rank {rankOf(rot.rank, rot.ranked)}</span>}</>}
+            {rot && rot.corner && rot.corner !== "middle" && <><BoxChip corner={rot.corner} /><Tip text={BOX_HELP[rot.corner]} label={`About “${BOX[rot.corner].word}”`} />{rot.rank != null && <span className="ip-since">rank {rankOf(rot.rank, rot.ranked)}</span>}</>}
           </p>
           <p className="sp-meta"><span>{wordsShow() === "sectors" ? `One of NSE's 22 sectors${p.industries?.length ? `, ${p.industries.length} ${p.industries.length === 1 ? "industry" : "industries"}` : ""}` : <>NSE {p.kind === "sector" ? "sector group" : "industry"}{p.sector ? ` in ${p.sector}` : ""}</>} · <b>{p.stocks_counted} stocks counted</b>, {notCounted} not counted · data as of {p.date_label ?? p.date}</span></p>
         </div>
@@ -143,7 +143,7 @@ export function AgainstInd({ p, rot }: { p: IndustryPage; rot: RotationCard }) {
   const corner = rot.corner && rot.corner !== "middle" ? rot.corner : null;
   return (
     <Section id="ip-rot" hide title="Against other groups" help={tw("Against other groups. From Sector Rotation: how this group has done against the average group, and its rank among all ranked groups (NSE industries and sector groups) each week.")} sub="From Sector Rotation, updated each Friday.">
-      <p className="ip-chips">{corner ? <><BoxChip corner={corner} /><Tip text={BOX_HELP[corner]} label={`About “${rot.corner_name}”`} /></> : <span className="sp-nil">No box yet</span>}<span className="ip-since">for {rot.weeks_in_corner} {rot.weeks_in_corner === 1 ? "week" : "weeks"}{rot.corner_since_label ? `, since ${rot.corner_since_label.replace(/ \d{4}$/, "")}` : ""}</span></p>
+      <p className="ip-chips">{corner ? <><BoxChip corner={corner} /><Tip text={BOX_HELP[corner]} label={`About “${BOX[corner].word}”`} /></> : <span className="sp-nil">No box yet</span>}<span className="ip-since">for {rot.weeks_in_corner} {rot.weeks_in_corner === 1 ? "week" : "weeks"}{rot.corner_since_label ? `, since ${rot.corner_since_label.replace(/ \d{4}$/, "")}` : ""}</span></p>
       <div className="ip-rtiles">{rotationTiles(rot, p.stocks_counted, unitOf(p)).map((t) => <div key={t.k} className="ip-tile"><p className="sp-cap">{t.k}<Tip text={t.help} label={`About “${t.k}”`} /></p><b>{t.v}</b><small>{t.sub}</small></div>)}</div>
       {d && <div className="ip-rank"><p className="sp-cap">Rank over {h.length} weeks</p>
         <svg viewBox={`0 0 ${W} ${H}`} className="ip-rankc" role="img" aria-label={`Rank over ${h.length} weeks: highest ${rot.rank_best_26w}, lowest ${rot.rank_worst_26w}`}><path d={`${d}L${W - 4},${H}L4,${H}Z`} className="ip-rank-a" /><path d={d} className="ip-rank-l" fill="none" />{lastP && <circle cx={lastP[0]} cy={lastP[1]} r={3} className="ip-rank-d" />}</svg>

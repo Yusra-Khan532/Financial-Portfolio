@@ -29,7 +29,7 @@ SHOW = {"type": "string", "enum": ["sectors", "industries"], "default": "sectors
 SLUG = {"type": "string", "minLength": 1, "maxLength": 80, "description": "Optional: one sector or industry, by its name or address (e.g. pharma, banks)"}
 STOCKS = 15                         # ranked stocks named for one group (Silver), the strongest 6 months first
 _WORD = re.compile(r"[a-z0-9]+")
-BOXES = {"ahead_gaining": "Ahead and gaining", "ahead_slowing": "Ahead but slowing", "behind_slipping": "Behind and slipping",
+BOXES = {"ahead_gaining": "Ahead and gaining", "ahead_slowing": "Ahead but slowing", "behind_slipping": "Behind and slowing",
          "behind_gaining": "Behind but gaining"}
 _LOCK_WORDS = {"stocks": "the ranked stock table", "not_counted": "the stocks not counted", "leader_flags": "the leader flags"}
 
@@ -208,7 +208,7 @@ async def get_sector_rotation(gw: Gateway, a: Dict[str, Any]) -> Out:
     m, show, notes = await _rotation(gw, show)
     rows = [r for r in m.get("rows") or [] if isinstance(r, dict)]
     base = {"show": show, "date": m.get("date_label") or m.get("date"), "weekClosed": m.get("week_closed"), "benchmark": m.get("benchmark")}
-    tail = ["Boxes: Ahead and gaining, Ahead but slowing, Behind and slipping, Behind but gaining, against the average industry (6 months and the "
+    tail = ["Boxes: Ahead and gaining, Ahead but slowing, Behind and slowing, Behind but gaining, against the average industry (6 months and the "
             "last month, in points). What happened next counts what did happen after each box, never what will. Describe; never call a group a buy."]
     if not a.get("slug"):
         out = {**base, "groupsLine": m.get("groups_line"), "counts": m.get("counts"),
@@ -240,7 +240,7 @@ TOOLS: List[Tool] = [
          "state since when, the summary, and its ranked stocks on the paid plans). Use it first for any question about how a sector or industry is doing.",
          {"show": SHOW, "slug": SLUG}, get_sector_pulse),
     Tool("get_sector_rotation", "Sector Rotation", "FinLit's Sector Rotation page: each NSE sector or industry group's box against the average "
-         "industry (Ahead and gaining, Ahead but slowing, Behind and slipping, Behind but gaining), its rank and how it moved, the groups that "
+         "industry (Ahead and gaining, Ahead but slowing, Behind and slowing, Behind but gaining), its rank and how it moved, the groups that "
          "changed box this week, and \"what happened next\" after each box, counted from past weekly closes. With `slug`: one group's box since "
          "when, rank, path and what happened next after its box. Use it for which sectors lead or lag, rotation and momentum questions.",
          {"show": SHOW, "slug": SLUG}, get_sector_rotation),

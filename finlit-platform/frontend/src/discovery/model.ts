@@ -57,13 +57,13 @@ export const EVENTS: { k: string; t: string; d: string; short: string }[] = [
   { k: "legal", t: "Legal and regulatory", d: "received an order, penalty or notice", short: "legal" },
 ];
 export const BRIEF_CARDS = [{ k: "order-book", t: "Order book (₹)" }, { k: "plans", t: "Guidance and dated plans" }] as const;
-export const CORNERS: Record<Corner, string> = { ahead_gaining: "Ahead and gaining", ahead_slowing: "Ahead but slowing", behind_gaining: "Behind but gaining", behind_slipping: "Behind and slipping" };
+export const CORNERS: Record<Corner, string> = { ahead_gaining: "Ahead and gaining", ahead_slowing: "Ahead but slowing", behind_gaining: "Behind but gaining", behind_slipping: "Behind and slowing" };
 /** The four shared sizes (SHARED §2): Discover's own bands (₹1 lakh / 30,000 / 5,000 Cr) are retired (task #260). */
 export const SIZES: Record<CompanySize, string> = SIZE_WORD;
 /** The Sector Rotation boxes with their arrows (SHARED §3). */
 export const ARROW: Record<Corner, string> = { ahead_gaining: "↗", ahead_slowing: "→", behind_gaining: "↑", behind_slipping: "↘" };
 /** The Sector Pulse words (SHARED §3), from a stored state name or code; the old words never reach the page. */
-const PULSE_CODE_WORD: Record<string, string> = { thrust_cap: "Bouncing back after a crash", thrust_c: "Bouncing back", confirmed: "Rising together", fading: "Losing steam", washout: "Sold off", neutral: "No clear signal" };
+const PULSE_CODE_WORD: Record<string, string> = { thrust_cap: "Bouncing back after a deep fall", thrust_c: "Bouncing back", confirmed: "Rising together", fading: "Losing steam", washout: "Below trend", neutral: "No clear signal" };
 export const pulseWord = (name: string | null | undefined, code?: string | null) => (code && PULSE_CODE_WORD[code]) || stateWord(name) || null;
 /** The tone of a presentation in words (SPEC §12). */
 export const toneWord = (v: number | null | undefined) => (v == null ? null : v >= 0.6 ? "Very positive" : v >= 0.2 ? "Positive" : v > -0.2 ? "Neutral" : v > -0.6 ? "Negative" : "Very negative");

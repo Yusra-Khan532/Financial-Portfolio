@@ -19,7 +19,7 @@ describe("Glossary, as the pack draws it", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Glossary" })).toBeTruthy();
     expect(screen.getByText("1,261 investing terms in plain words: what each means, why it matters, how to use it, and its formula.")).toBeTruthy();   // one line (founder, 22 Nov 2026)
     for (const l of ["Insights & blog →", "FAQs →", "Company report →"]) expect(screen.getByRole("link", { name: l })).toBeTruthy();
-    expect(screen.getByPlaceholderText('Search 1,261 terms, for example "P/E", "Sold off" or "Company size"')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Search 1,261 terms, for example "P/E", "Below trend" or "Company size"')).toBeTruthy();
     expect(screen.getByText("Ctrl K")).toBeTruthy();
     const tile = (k: string) => screen.getByText(k, { selector: ".gp-tile > span" }).parentElement!.textContent;
     expect([tile("Terms"), tile("Topics"), tile("New this update"), tile("Updated this update")]).toEqual(["Terms1,261from A to Z", "Topics20pick one on the left", "New this update820including the team's 1,000-term glossary", "Updated this update54renamed or rewritten"]);
@@ -68,9 +68,9 @@ describe("Glossary, as the pack draws it", () => {
     const box = screen.getByRole("searchbox", { name: "Search the glossary" });
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     expect(document.activeElement).toBe(box);
-    fireEvent.change(box, { target: { value: "Sold off" } });
-    expect(screen.getByRole("heading", { level: 2, name: "Results for “Sold off”" })).toBeTruthy();
-    expect(screen.getAllByRole("button", { name: /Industry states \(Sold off/ }).length).toBeGreaterThan(0);
+    fireEvent.change(box, { target: { value: "Below trend" } });
+    expect(screen.getByRole("heading", { level: 2, name: "Results for “Below trend”" })).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: /Industry states \(Below trend/ }).length).toBeGreaterThan(0);
   });
   it("opens one term on its own address", () => {
     open("/glossary/company-size-bands-mega-cap-to-nano-cap");   // a renamed term keeps its old address, so links already shared still open it

@@ -51,7 +51,7 @@ export function onPulse(from: Box, to: Box, g: GroupRow | undefined): OnPulse | 
     if (bounced) return { chip: "Pulse also strong", tone: "good", line: "its stocks just bounced" };
     if (k === "rising") return { chip: "Pulse also strong", tone: "good", line: "most of its stocks are rising" };
     if (k === "sold_off" && isEarly(g)) return { chip: "Pulse turning up", tone: "watch", line: "most of its stocks are rising, no broad bounce yet" };
-    if (k === "sold_off") return { chip: "Pulse still weak", tone: "bad", line: "its stocks are still sold off" };
+    if (k === "sold_off") return { chip: "Pulse still weak", tone: "bad", line: "its stocks are still below trend" };
     if (k === "losing") return { chip: "Pulse still weak", tone: "bad", line: "its stocks are losing steam" };
     return { chip: "Pulse unclear", tone: "watch", line: "no clear signal from its stocks" };
   }
@@ -60,15 +60,15 @@ export function onPulse(from: Box, to: Box, g: GroupRow | undefined): OnPulse | 
   return { chip: "Pulse also weak", tone: "bad", line: "most of its stocks are not rising" };
 }
 
-/** Sector Pulse's state word for a group ("On Sector Pulse: Sold off"). */
-export const PULSE_WORD = { crash: "Bouncing back after a crash", bouncing: "Bouncing back", rising: "Rising together", losing: "Losing steam", sold_off: "Sold off", no_signal: "No clear signal" } as const;
+/** Sector Pulse's state word for a group ("On Sector Pulse: Below trend"). */
+export const PULSE_WORD = { crash: "Bouncing back after a deep fall", bouncing: "Bouncing back", rising: "Rising together", losing: "Losing steam", sold_off: "Below trend", no_signal: "No clear signal" } as const;
 export const pulseWord = (g: GroupRow | undefined) => (g?.state_code ? PULSE_WORD[keyOf(g)] : null);
 
 /** Joins places: "A", "A and B", "A, B and C". */
 export const andList = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 const times = (n: number) => (n === 1 ? "once" : `${n} times`);
 
-/** 05 §7: the Changed box lead. "4 sectors changed box this week, 3 of them yours. 2 moved to Behind and slipping and 2 to Ahead but slowing." */
+/** 05 §7: the Changed box lead. "4 sectors changed box this week, 3 of them yours. 2 moved to Behind and slowing and 2 to Ahead but slowing." */
 export function changedLead(m: RotationMap, mine: Set<string>, sectors: boolean): { lead: string; rest: string } | null {
   const mv = movedRows(m);
   if (!mv.length) return null;
@@ -81,12 +81,14 @@ export function changedLead(m: RotationMap, mine: Set<string>, sectors: boolean)
   return { lead, rest };
 }
 
+/** A box's name from its code (the page's words, dev-47 G7), the server's name only for a code the page does not know. */
+const boxName = (x: { box: string; box_name: string }) => (BOX as Record<string, { word: string } | undefined>)[x.box]?.word ?? x.box_name;
 /** 02 §5 and 05 §7: "What happened next", one box at a time. */
 export function nextSentence(c: WhatNext["cards"][number], sectors: boolean): { box: string; text: string } {
   const who = sectors ? "a sector moved" : "a group moved";
   const stay = aboutWeeks(c.typical_weeks);
-  const went = c.next.length ? ` Of the ${c.ended} that left, it went to ${andList(c.next.map((x, i) => `${i === 0 ? "**" + x.box_name + "** " : x.box_name + " "}${times(x.n)}`))}.` : c.ended ? "" : " No stay that began in this window has ended yet.";
-  return { box: c.box_name, text: `: ${who} into it **${c.entered}** ${c.entered === 1 ? "time" : "times"} over this period.${stay ? ` It usually stayed **${stay}**.` : ""}${went}` };
+  const went = c.next.length ? ` Of the ${c.ended} that left, it went to ${andList(c.next.map((x, i) => `${i === 0 ? "**" + boxName(x) + "** " : boxName(x) + " "}${times(x.n)}`))}.` : c.ended ? "" : " No stay that began in this window has ended yet.";
+  return { box: boxName(c), text: `: ${who} into it **${c.entered}** ${c.entered === 1 ? "time" : "times"} over this period.${stay ? ` It usually stayed **${stay}**.` : ""}${went}` };
 }
 
 /** 06: percentages that add up to 100 (largest remainder); one decimal below 10%, whole numbers above. */
@@ -171,7 +173,7 @@ export function yourParts(by: CountBy, rows: RotationRow[], value: Map<string, n
 /** A part's share in the lead: "under 0.1%" for a real value too small to show in tenths, never "0.0%". */
 const partPct = (p: number) => (p > 0 ? pctText(p) : "under 0.1%");
 /** The lead: by value, "53% of your portfolio value is in sectors that are ahead and gaining. The rest: …" (`whole` false, when some shares have no
- *  quantity: "53% of the value counted is in …"); by number, "5 of your 14 sectors are ahead and gaining. 3 are ahead but slowing and 2 are behind and slipping." */
+ *  quantity: "53% of the value counted is in …"); by number, "5 of your 14 sectors are ahead and gaining. 3 are ahead but slowing and 2 are behind and slowing." */
 export function yourLead(by: CountBy, rows: RotationRow[], parts: YourPart[], sectors: boolean, whole = true): { lead: string; rest: string } | null {
   if (by === "value") {
     const box = parts.filter((p) => p.key !== "none").sort((a, b) => b.n - a.n);

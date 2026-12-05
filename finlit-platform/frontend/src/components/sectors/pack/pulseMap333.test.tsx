@@ -27,13 +27,13 @@ describe("The map: filters (polish 4, final 6)", () => {
   it("one tick button per state with its count, in a fixed order; Only my industries; Names", () => {
     wrap(<SectorMap m={M} b={B} mine={new Set([M.rows[0].slug])} />);
     const f = screen.getByRole("group", { name: "Show on the map" });
-    expect(within(f).getAllByRole("button").map((b) => b.textContent!.replace("✓", ""))).toEqual(["Bouncing back after a crash 1", "Bouncing back 1", "Rising together 1", "No clear signal 0", "Losing steam 1", "Sold off 2", "Only my industries", "Names"]);
+    expect(within(f).getAllByRole("button").map((b) => b.textContent!.replace("✓", ""))).toEqual(["Bouncing back after a deep fall 1", "Bouncing back 1", "Rising together 1", "No clear signal 0", "Losing steam 1", "Below trend 2", "Only my industries", "Names"]);
     expect(f.querySelector(".sx-mapkey")!.textContent).toBe("Ringed dot: in your portfolio");     // task #448 (02 §3 Map): the ring is explained beside the toggles
     expect(screen.getByTestId("map-chart").getAttribute("role")).toBe("group");
     expect(dots()).toHaveLength(6);
-    fireEvent.click(within(f).getByRole("button", { name: /Sold off/ }));
+    fireEvent.click(within(f).getByRole("button", { name: /Below trend/ }));
     expect(dots()).toHaveLength(4);
-    expect(within(f).getByRole("button", { name: /Sold off/ }).getAttribute("aria-pressed")).toBe("false");
+    expect(within(f).getByRole("button", { name: /Below trend/ }).getAttribute("aria-pressed")).toBe("false");
     fireEvent.click(within(f).getByRole("button", { name: /Only my industries/ }));
     expect(dots()).toHaveLength(1);
     expect(dots()[0].getAttribute("class")).toBe("sx-mdot");                 // the member's own dot is ringed
@@ -74,15 +74,35 @@ describe("The map: playback (addition 4)", () => {
   });
 });
 
-describe("The hover card (second pass 1)", () => {
-  it("pointing at a square shows its name, the wallet mark (task #448: in your portfolio), its chips, stocks rising, below its high, rank and 6 months against the average", () => {
-    wrap(<TodayMinute b={B} h={H} mine={new Set([B.rows[0].slug])} />);
-    const sq = document.querySelector(`.sp-squares a[href^="/sectors/${B.rows[0].slug}"]`)!;
-    fireEvent.mouseEnter(sq);
+describe("Today's bars answer on hover (task #537, K9; the squares they replace had the hover card of second pass 1)", () => {
+  it("pointing at a part of This week names the state, its count and change on last week, its groups and the member's share; the other parts dim; leaving closes it", () => {
+    const r0 = B.rows[0];
+    wrap(<TodayMinute b={B} h={H} yours={new Map([[r0.slug, 28]])} />);
+    const now = document.querySelectorAll(".spx-wk-b")[1] as HTMLElement;   // Last week, then This week
+    const part = [...now.querySelectorAll<HTMLElement>("i")].find((i) => i.getAttribute("aria-label")!.length > 0)!;
+    fireEvent.mouseEnter(part);
     const card = screen.getByRole("tooltip");
-    expect(within(card).getByRole("img", { name: "In your portfolio" })).toBeTruthy();
-    for (const t of ["Stocks rising", "Below its 1-year high", "Rank", "6 months against the average", "Press to open its page."]) expect(card.textContent).toContain(t);
-    fireEvent.mouseLeave(document.querySelector(".sx-today")!);
+    expect(card.textContent).toMatch(/^This week · /);
+    expect(card.textContent).toMatch(/\d+ (groups?|industr(y|ies)) /);
+    expect(part.classList.contains("is-hl")).toBe(true);
+    expect(now.classList.contains("spx-hov")).toBe(true);
+    const own = [...now.querySelectorAll<HTMLElement>("i")].find((i) => { fireEvent.mouseEnter(i); return /Yours: /.test(screen.getByRole("tooltip").textContent!); });
+    expect(own).toBeTruthy();
+    expect(screen.getByRole("tooltip").textContent).toContain("28%");
+    fireEvent.mouseLeave(own!);
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    expect(now.classList.contains("spx-hov")).toBe(false);
+  });
+  it("each of the last 8 weeks answers on focus too, with its turning-up and not-rising groups", () => {
+    wrap(<TodayMinute b={B} h={H} />);
+    const weeks = document.querySelectorAll<HTMLElement>(".spx-mm2-w");
+    expect(weeks.length).toBe(Math.min(8, H.week_ends!.length));
+    expect(weeks[weeks.length - 1].classList.contains("is-now")).toBe(true);
+    fireEvent.focus(weeks[0]);
+    const card = screen.getByRole("tooltip");
+    expect(card.textContent).toMatch(/^Week to \d+ \w+Turning up: \d+.*Not rising: \d+/);
+    expect(weeks[0].getAttribute("tabindex")).toBe("0");
+    fireEvent.blur(weeks[0]);
     expect(screen.queryByRole("tooltip")).toBeNull();
   });
 });
@@ -94,18 +114,18 @@ describe("The market's mood, week by week (task #448, 02 §3 Over time: one char
     const ends = H.week_ends!, n = ends.length;
     const at = (j: number, ks: string[]) => H.groups.filter((g) => g.states[ends[j]] && ks.includes(g.states[ends[j]] as string)).length;
     const up = at(n - 1, ["rising", "bouncing", "crash"]), down = at(n - 1, ["losing", "sold_off"]);
-    expect(document.querySelector(".sx-yr-lead")!.textContent).toContain(`This week ${up} ${up === 1 ? "is" : "are"} rising or bouncing back and ${down} ${down === 1 ? "is" : "are"} losing steam or sold off; four weeks ago it was ${at(n - 5, ["rising", "bouncing", "crash"])} and ${at(n - 5, ["losing", "sold_off"])}.`);
-    expect([...document.querySelectorAll(".sx-moodkey li")].map((l) => l.textContent)).toEqual(["Rising or bouncing back (above the line)", "Losing steam or sold off (below the line)", "The rest: no clear signal"]);
+    expect(document.querySelector(".sx-yr-lead")!.textContent).toContain(`This week ${up} ${up === 1 ? "is" : "are"} rising or bouncing back and ${down} ${down === 1 ? "is" : "are"} losing steam or below trend; four weeks ago it was ${at(n - 5, ["rising", "bouncing", "crash"])} and ${at(n - 5, ["losing", "sold_off"])}.`);
+    expect([...document.querySelectorAll(".sx-moodkey li")].map((l) => l.textContent)).toEqual(["Rising or bouncing back (above the line)", "Losing steam or below trend (below the line)", "The rest: no clear signal"]);
     expect(document.querySelectorAll(".sx-mood-up")).toHaveLength(n);
     const slider = screen.getByRole("slider", { name: "The market's mood, week by week" });
     expect(slider.getAttribute("aria-valuenow")).toBe(String(n - 1));                 // opens on the latest week
     expect(screen.queryAllByRole("button").filter((b) => b.closest(".sx-moodbox"))).toHaveLength(0);   // the weeks are not separate buttons
     fireEvent.keyDown(slider, { key: "ArrowLeft" });
     expect(slider.getAttribute("aria-valuenow")).toBe(String(n - 2));
-    expect(slider.getAttribute("aria-valuetext")).toMatch(/^\d+ [A-Z][a-z]{2}: \d+ rising or bouncing back, \d+ no clear signal, \d+ losing steam or sold off$/);
+    expect(slider.getAttribute("aria-valuetext")).toMatch(/^\d+ [A-Z][a-z]{2}: \d+ rising or bouncing back, \d+ no clear signal, \d+ losing steam or below trend$/);
     fireEvent.keyDown(slider, { key: "Home" });
     expect(slider.getAttribute("aria-valuenow")).toBe("0");
-    expect(document.querySelector(".sx-mood-read")!.textContent).toMatch(/· \d+ rising or bouncing back · \d+ no clear signal · \d+ losing steam or sold off$/);
+    expect(document.querySelector(".sx-mood-read")!.textContent).toMatch(/· \d+ rising or bouncing back · \d+ no clear signal · \d+ losing steam or below trend$/);
     expect(document.body.textContent).not.toMatch(/\b19 sectors\b/);
   });
 });

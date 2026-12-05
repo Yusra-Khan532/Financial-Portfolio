@@ -9,7 +9,7 @@ import { NSE_SECTORS as NSE_SECTOR_NAMES } from "./nseTaxonomy";
 /** The order the pack lists the states in (state table, groups, legends). */
 export const ORDER: StateKey[] = ["crash", "bouncing", "rising", "losing", "sold_off", "no_signal"];
 export const WORD: Record<StateKey, string> = {
-  crash: "Bouncing back after a crash", bouncing: "Bouncing back", rising: "Rising together", losing: "Losing steam", sold_off: "Sold off", no_signal: "No clear signal",
+  crash: "Bouncing back after a deep fall", bouncing: "Bouncing back", rising: "Rising together", losing: "Losing steam", sold_off: "Below trend", no_signal: "No clear signal",
 };
 /** The pack's colours (chart fills and the squares). Chips use the matching pale backgrounds in sectors-pack.css. */
 export const COLOUR: Record<StateKey, string> = {
@@ -21,11 +21,11 @@ export const keyOf = (r: Pick<GroupRow, "state_code">): StateKey => OF_CODE[r.st
 /** One line under each state's group header (pack 05/06). */
 export const MEANING: Record<StateKey, string> = {
   crash: "The same broad bounce, but after a deeper fall in which almost every stock hit a new low.",
-  bouncing: "After a sell-off, most of its stocks turned up together in a short space of time.",
+  bouncing: "After a fall, most of its stocks turned up together in a short space of time.",
   rising: "Most of its stocks are above their short, medium and longer trend.",
   losing: "A bounce or rise has lost support: fewer of its stocks are still rising.",
   sold_off: "Most of its stocks have fallen below their trend, and no broad bounce has followed yet.",
-  no_signal: "No sell-off, bounce or broad rise: its stocks are not moving together.",
+  no_signal: "No fall, bounce or broad rise: its stocks are not moving together.",
 };
 /** The (i) text of each state: its name and the same definition as the state table and the page guide, word for word (task #192, SECTOR-PAGES.md section 8). */
 export const STATE_HELP: Record<StateKey, string> = Object.fromEntries((Object.keys(WORD) as StateKey[]).map((k) => [k, `${WORD[k]}. ${MEANING[k]}`])) as Record<StateKey, string>;
@@ -96,7 +96,7 @@ export const brief = (name: string) => nseName(name);
 /** The Sector Rotation box, the pack's words and arrows. */
 export const BOX: Record<Exclude<CornerCode, "middle">, { word: string; arrow: string; tone: "good" | "watch" | "info" | "bad" }> = {
   ahead_gaining: { word: "Ahead and gaining", arrow: "↗", tone: "good" }, ahead_slowing: { word: "Ahead but slowing", arrow: "→", tone: "watch" },
-  behind_gaining: { word: "Behind but gaining", arrow: "↑", tone: "info" }, behind_slipping: { word: "Behind and slipping", arrow: "↘", tone: "bad" },
+  behind_gaining: { word: "Behind but gaining", arrow: "↑", tone: "info" }, behind_slipping: { word: "Behind and slowing", arrow: "↘", tone: "bad" },
 };
 export const BOX_ORDER: Exclude<CornerCode, "middle">[] = ["ahead_gaining", "ahead_slowing", "behind_gaining", "behind_slipping"];
 
@@ -114,8 +114,8 @@ export const bouncedAgo = (r: GroupRow): string | null => {
   const t = r.last_thrust; if (!t) return null;
   return t.sessions_ago === 0 ? "today" : `${t.sessions_ago} ${t.sessions_ago === 1 ? "day" : "days"} ago`;
 };
-/** Full table: "1d · crash", "3d · sell-off". */
-export const bouncedShort = (r: GroupRow): string | null => (r.last_thrust ? `${r.last_thrust.sessions_ago}d · ${r.last_thrust.type === "CAP" ? "crash" : "sell-off"}` : null);
+/** Full table: "1d · deep fall", "3d · fall" (dev-47 G7). */
+export const bouncedShort = (r: GroupRow): string | null => (r.last_thrust ? `${r.last_thrust.sessions_ago}d · ${r.last_thrust.type === "CAP" ? "deep fall" : "fall"}` : null);
 export const belowHigh = (v: number | null | undefined): string | null => (v == null ? null : v >= 0 ? "at its high" : `${trim(Math.abs(v))}% below`);
 const trim = (v: number) => (Math.round(v * 10) / 10).toString();
 
@@ -141,23 +141,23 @@ const bounceKeys: StateKey[] = ["crash", "bouncing"];
 const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]);
 
-/** The headline sentence and the line under it (pack: "The sell-off is easing. 15 of 38 industries are bouncing back; a week ago just 1 was. None has most of its stocks rising together yet."). */
+/** The headline sentence and the line under it (pack: "Fewer are below trend this week. 15 of 38 industries are bouncing back; a week ago just 1 was. None has most of its stocks rising together yet."). */
 export function headline(rows: GroupRow[], _now: Record<StateKey, number> | null, week: Record<StateKey, number> | null, total?: number): { lead: string; rest: string; sub: string | null; tone: "bad" | "watch" | "good" } {
   const n = rows.length, cnt = (k: StateKey) => rows.filter((r) => keyOf(r) === k).length;
   const b = cnt("crash") + cnt("bouncing"), sold = cnt("sold_off"), rise = cnt("rising"), lose = cnt("losing");
   const bWeek = week ? week.crash + week.bouncing : null, sWeek = week ? week.sold_off : null;
   let lead: string;
-  if (sWeek != null && sWeek > sold && b > (bWeek ?? 0)) lead = "The sell-off is easing.";
-  else if (sWeek != null && sold > sWeek) lead = "The selling is spreading.";
+  if (sWeek != null && sWeek > sold && b > (bWeek ?? 0)) lead = "Fewer are below trend this week.";
+  else if (sWeek != null && sold > sWeek) lead = "More are below trend this week.";
   else if (rise * 2 >= n) lead = tw("Most industries are rising together.");
   else if (b * 2 >= n) lead = "Bounces are broad.";
   else lead = "A mixed picture.";
   void total;   // task #448 (05 §1): "2 sectors are bouncing back" in the Sectors view, never "2 of 19 sectors"; "2 of 38 groups" in the Industries view
   const bounce = `${nOf(b, n)} ${b === 1 ? "is" : "are"} bouncing back` + (bWeek != null ? `; a week ago ${bWeek === 1 ? "just 1 was" : bWeek === 0 ? "none was" : `${bWeek} were`}` : "") + ".";
   const together = rise === 0 ? " None has most of its stocks rising together yet." : ` ${plural(rise, "group has", "groups have")} most of ${rise === 1 ? "its" : "their"} stocks rising together.`;
-  const sub = sWeek != null ? `Sold off: ${plural(sWeek, "group", "groups")} a week ago, ${sold} today.` : lose ? `Losing steam: ${lose} today.` : null;
+  const sub = sWeek != null ? `Below trend: ${plural(sWeek, "group", "groups")} a week ago, ${sold} today.` : lose ? `Losing steam: ${lose} today.` : null;
   // task #333 (fix 2): the headline chip is red when selling is spreading, green when rises or bounces are spreading, amber when the picture is shifting
-  const tone = lead === "The selling is spreading." ? "bad" : lead === "A mixed picture." ? "watch" : "good";
+  const tone = lead === "More are below trend this week." ? "bad" : lead === "A mixed picture." ? "watch" : "good";
   return { lead, rest: " " + bounce + together, sub, tone };
 }
 
@@ -170,18 +170,18 @@ export function todayCards(rows: GroupRow[]): Card[] {
     const crash = by("crash").length, names = bounce.slice(0, 3).map((r) => short(r.name));
     out.push({ kind: "good", title: `${plural(bounce.length, "group is", "groups are")} bouncing back`,
       more: bounce.length > 3 ? bounce.slice(3).map((r) => short(r.name)) : undefined,
-      text: `${bounce.length > 3 ? `${names.join(", ")} {more}` : list(names)}: most of their stocks turned up together within days.${crash ? ` ${crash} of them bounced after a crash.` : ""}` });
+      text: `${bounce.length > 3 ? `${names.join(", ")} {more}` : list(names)}: most of their stocks turned up together within days.${crash ? ` ${crash} of them bounced after a deep fall.` : ""}` });
   }
   const rise = by("rising");
   out.push(rise.length
     ? { kind: "good", title: `${plural(rise.length, "group is", "groups are")} rising together`, text: `${list(rise.slice(0, 4).map((r) => short(r.name)))}: most of their stocks are above their short, medium and longer trend.` }
     : { kind: "watch", title: tw("No industry is rising together yet"), text: tw("A bounce becomes a recovery only when most stocks stay up. Watch the bouncing industries over the next few weeks.") });
   const early = rows.filter(isEarly).sort((a, b) => (b.breadth.above_9 ?? 0) - (a.breadth.above_9 ?? 0));
-  if (early.length) out.push({ kind: "insight", title: `A bounce may be forming in ${plural(early.length, "sold-off group", "sold-off groups")}`,
+  if (early.length) out.push({ kind: "insight", title: `A bounce may be forming in ${plural(early.length, "group below trend", "groups below trend")}`,
     text: early.map((r) => `${short(r.name)} (${risingOf(r, "above_9")} of ${r.stocks_counted})`).join("; ") + ": most of their stocks are already above their short trend." });
   const lose = by("losing");
   if (lose.length) out.push({ kind: "warning", title: `${plural(lose.length, "group is", "groups are")} losing steam`, text: `${list(lose.map((r) => short(r.name)))}: fewer of ${lose.length === 1 ? "its" : "their"} stocks are still rising.` });
-  else if (by("sold_off").length * 2 >= rows.length) out.push({ kind: "warning", title: `${nOf(by("sold_off").length, rows.length)} are sold off`, text: "Most groups have most of their stocks below their trend, with no broad bounce yet." });
+  else if (by("sold_off").length * 2 >= rows.length) out.push({ kind: "warning", title: `${nOf(by("sold_off").length, rows.length)} are below trend`, text: "Most groups have most of their stocks below their trend, with no broad bounce yet." });
   return out.slice(0, 4);
 }
 
@@ -193,7 +193,7 @@ export function todayThree(rows: GroupRow[]): Card[] {
   if (good) out.push(good);
   if (warn) out.push(warn);
   const soldRising = rows.filter((r) => keyOf(r) === "sold_off" && (r.breadth?.above_20 ?? 0) >= 50).length;
-  out.push({ kind: "watch", title: `${soldRising} still marked Sold off`, text: "Half or more of their stocks are rising, but the state has not changed yet; it changes more slowly than the count." });
+  out.push({ kind: "watch", title: `${soldRising} still below trend`, text: "Half or more of their stocks are rising, but the state has not changed yet; it changes more slowly than the count." });
   return out;
 }
 
@@ -211,11 +211,11 @@ export function meansForYou(r: GroupRow): { text: string; tone: "good" | "watch"
   if (k === "rising") return { text: ahead ? tw("Rising broadly, and ahead of most industries.") : tw("Rising broadly, though behind most industries over 6 months."), tone: "good" };
   if (k === "losing") return { text: "Its recent rise is losing support.", tone: "watch" };
   if (k === "sold_off") {
-    if (isEarly(r) && !ahead) return { text: tw("Sold off and behind most industries, but most of its stocks have started rising again. An early sign."), tone: "watch" };
-    if (box === "ahead_gaining") return { text: tw("Sold off now, though still ahead of most industries over 6 months."), tone: "watch" };
-    if (box === "ahead_slowing") return { text: tw("Sold off, and its lead over other industries is fading."), tone: "watch" };
-    if (box === "behind_gaining") return { text: tw("Sold off, though it has been catching up with other industries."), tone: "watch" };
-    return { text: tw("Sold off, and falling further behind other industries."), tone: "watch" };
+    if (isEarly(r) && !ahead) return { text: tw("Below trend and behind most industries, but most of its stocks have started rising again. An early sign."), tone: "watch" };
+    if (box === "ahead_gaining") return { text: tw("Below trend now, though still ahead of most industries over 6 months."), tone: "watch" };
+    if (box === "ahead_slowing") return { text: tw("Below trend, and its lead over other industries is fading."), tone: "watch" };
+    if (box === "behind_gaining") return { text: tw("Below trend, though it has been catching up with other industries."), tone: "watch" };
+    return { text: tw("Below trend, and falling further behind other industries."), tone: "watch" };
   }
   return { text: "No clear direction: its stocks are not moving together.", tone: "watch" };
 }
@@ -238,7 +238,7 @@ export function yourCards(rows: GroupRow[], held: Holding[]): Card[] {
   if (good.length) out.push({ kind: "good", title: tw(`${good.length} of your industries ${good.length === 1 ? "is" : "are"} recovering and ahead of most others`),
     text: `${good.map((r) => short(r.name)).join(", ")}. ${good.length > 1 ? "This is the strongest mix on the page." : tw("Recovering, with a lead over most industries.")}` });
   const soldSyms = held.filter((h) => { const r = rows.find((x) => x.slug === h.slug); return r && keyOf(r) === "sold_off"; }).map((h) => h.symbol);
-  if (soldSyms.length) out.push({ kind: "watch", title: tw(`${soldSyms.length} of your ${held.length} shares sit in sold-off industries`), text: tw(`${soldSyms.join(", ")}. Their industries have not turned up together yet.`) });
+  if (soldSyms.length) out.push({ kind: "watch", title: tw(`${soldSyms.length} of your ${held.length} shares sit in industries below trend`), text: tw(`${soldSyms.join(", ")}. Their industries have not turned up together yet.`) });
   return out;
 }
 
@@ -270,7 +270,7 @@ export function matrixCards(rows: GroupRow[]): Card[] {
   const weak = rows.filter((r) => keyOf(r) === "sold_off" && r.rotation?.corner === "behind_slipping").map((r) => short(r.name));
   const out: Card[] = [];
   if (strong.length) out.push({ kind: "good", title: `Both views agree: ${strong.join(", ")}`, text: tw("Their stocks have just turned up together, and these industries were already beating most others. A recovery with support behind it.") });
-  if (weak.length) out.push({ kind: "warning", title: `Both views are negative: ${weak.length > 4 ? weak.slice(0, 4).join(", ") + " {more}" : list(weak)}`, more: weak.length > 4 ? weak.slice(4) : undefined, text: tw("Sold off and falling further behind other industries. No sign of a turn yet.") });
+  if (weak.length) out.push({ kind: "warning", title: `Both views are negative: ${weak.length > 4 ? weak.slice(0, 4).join(", ") + " {more}" : list(weak)}`, more: weak.length > 4 ? weak.slice(4) : undefined, text: tw("Below trend and falling further behind other industries. No sign of a turn yet.") });
   return out;
 }
 
@@ -284,7 +284,7 @@ export const newHigh = (f: Pick<LeaderFlag, "sessions_ago">) => (f.sessions_ago 
 export function tableCards(rows: GroupRow[], week: Record<StateKey, number> | null): Card[] {
   const shortUp = rows.filter((r) => (r.breadth.above_9 ?? 0) > 50).length, longDown = rows.filter((r) => (r.breadth.above_50 ?? 100) <= 50).length;   // half or fewer (four industries sit at exactly 50%: the pack counts them)
   const out: Card[] = [{ kind: shortUp * 2 >= rows.length ? "good" : "watch", title: shortUp * 2 >= rows.length ? "Breadth is improving fast" : "Breadth is still narrow",   // task #333: no "Good sign" on a box with no good news
-    text: `${groupsN(shortUp)} now have more than half their stocks above the short trend.${week && week.sold_off * 2 >= rows.length ? " A week ago the market was in a broad sell-off." : ""}` }];
+    text: `${groupsN(shortUp)} now have more than half their stocks above the short trend.${week && week.sold_off * 2 >= rows.length ? " A week ago most groups were below trend." : ""}` }];
   if (longDown) out.push({ kind: "watch", title: "The longer trend has not turned", text: `In ${nOf(longDown, rows.length)}, half or fewer of the stocks are above their longer trend. Bounces need time to become uptrends.` });
   const crash = rows.filter((r) => keyOf(r) === "crash" && r.held_up != null).sort((a, b) => (a.held_up ?? 100) - (b.held_up ?? 100)).slice(0, 2);
   if (crash.length === 2) out.push({ kind: "insight", title: `${brief(crash[0].name)} and ${brief(crash[1].name)} fell hardest`, text: "Both made their low with almost every stock falling, and both have now bounced." });
@@ -325,14 +325,14 @@ export function fridayCards(h: SectorHistory): Card[] {
   const changed = h.groups.filter((g) => g.states[z] && g.states[a] && g.states[z] !== g.states[a]);
   const fromSold = changed.filter((g) => g.states[a] === "sold_off").length;
   out.push({ kind: turned ? "good" : "watch", title: `${turned} ${turned === 1 ? "group" : "groups"} turned to a bounce this week`,
-    text: `${changed.length} of ${total} changed state since ${dayMon(h.dates[a])}${fromSold * 2 > changed.length ? "; most of them came out of a long sell-off" : ""}.` });
+    text: `${changed.length} of ${total} changed state since ${dayMon(h.dates[a])}${fromSold * 2 > changed.length ? "; most of them came out of a long spell below trend" : ""}.` });
   let best = { name: "", run: 0 };
   for (const g of h.groups) {
     let run = 0;
     for (let j = ends.length - 2; j >= 0 && g.states[ends[j]] === "sold_off"; j--) run++;
     if (run > best.run) best = { name: g.name, run };
   }
-  if (best.run >= 2) out.push({ kind: "warning", title: `Longest sell-off: ${short(best.name)}`, text: `Sold off for ${best.run} Fridays in a row before this week.` });
+  if (best.run >= 2) out.push({ kind: "warning", title: `Longest spell below trend: ${short(best.name)}`, text: `Below trend for ${best.run} Fridays in a row before this week.` });
   const lastRise = [...ends].reverse().find((i) => h.groups.some((g) => g.states[i] === "rising"));
   if (h.groups.some((g) => g.states[z] === "rising")) out.push({ kind: "good", title: tw("Industries rising together"), text: `${h.groups.filter((g) => g.states[z] === "rising").length} of ${total} have most of their stocks rising together at this Friday's close.` });
   else out.push({ kind: "watch", title: tw("No industry rising together"), text: lastRise != null ? tw(`The last blue square on the chart is ${dayMon(h.dates[lastRise])}: at no Friday close since then has an industry had most of its stocks rising together.`) : tw("No Friday close in the last six months had an industry with most of its stocks rising together.") });

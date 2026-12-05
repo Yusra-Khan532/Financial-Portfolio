@@ -96,7 +96,7 @@ def test_rank_order_and_changes():
 
 def test_view_shape_and_wording():
     v = RT.Rotation(groups=_groups()).view()
-    assert set(v["counts"]) == {"Ahead and gaining", "Ahead but slowing", "Behind and slipping", "Behind but gaining"}
+    assert set(v["counts"]) == {"Ahead and gaining", "Ahead but slowing", "Behind and slowing", "Behind but gaining"}
     assert sum(v["counts"].values()) == v["groups"] == 5
     r = v["rows"][0]
     for k in ("corner", "corner_name", "corner_since", "weeks_in_corner", "strength_pts", "change_pts", "breadth", "rank",

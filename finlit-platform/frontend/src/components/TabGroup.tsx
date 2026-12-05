@@ -10,6 +10,7 @@
 // look like buttons, and the nudge runs when the bar first comes into view (it ran on page load, long before the reader reached most bars).
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import "../styles/tabgroup.css";
+import { useSpxHeads, ViewsInHead } from "./sectors/pack/SecHead";
 
 /** `chip`: a small score or count after the label (task #220: 01 "Growth & Profitability 58.1", 02 "Every signal 27"); `note`: a short muted
  *  addition after it (01's "N of M" while a filter is on). */
@@ -22,10 +23,14 @@ export type TabView = { key: string; label: string; content?: ReactNode; chip?: 
 /** Task #329 (IPOs, developer file 29): `aside` is a short line after the tabs, in the bar ("Showing: …" for the view that is open). */
 /** Task #332 (Sector Rotation, developer file 31): `title` names the box in the bar header ("All 19 sectors", with "4 ways to look · press one" under it) and
  *  `className` marks the bar for its page; without them the bar is exactly as before. */
-export function TabGroup({ views, label, hint = "Tap a tab to switch", numbered = true, variant, value, onChange, next = true, initial, noun = "views", tools, sticky = false, aside, title, className }: {
+/** Task #537 (Sector Rotation, dev pack 47 S1/J1): `inHead` moves the tabs into the open panel's section header on a page that turns SpxHeads on (the
+ *  bar above, with its title and "See N more", stays only while the panel has no header yet); elsewhere it changes nothing. */
+export function TabGroup({ views, label, hint = "Tap a tab to switch", numbered = true, variant, value, onChange, next = true, initial, noun = "views", tools, sticky = false, aside, title, className, inHead = false }: {
   views: TabView[]; label: string; hint?: string; numbered?: boolean; variant?: "key" | "highlighted"; value?: string; onChange?: (key: string) => void; next?: boolean; initial?: string; noun?: string;
-  tools?: ReactNode; sticky?: boolean; aside?: ReactNode; title?: ReactNode; className?: string;
+  tools?: ReactNode; sticky?: boolean; aside?: ReactNode; title?: ReactNode; className?: string; inHead?: boolean;
 }) {
+  const spx = useSpxHeads() && inHead;
+  const [panelsEl, setPanelsEl] = useState<HTMLDivElement | null>(null);
   const uid = "ct" + useId().replace(/[^a-zA-Z0-9]/g, "");
   const [own, setOwn] = useState(initial ?? views[0]?.key);
   const cur = value ?? own;
@@ -34,7 +39,8 @@ export function TabGroup({ views, label, hint = "Tap a tab to switch", numbered 
   const [seen, setSeen] = useState<Set<string>>(() => new Set(cur ? [cur] : []));
   useEffect(() => { if (cur) setSeen((s) => (s.has(cur) ? s : new Set(s).add(cur))); }, [cur]);
   const [nudge, setNudge] = useState(false);
-  const bar = useRef<HTMLDivElement>(null), panels = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null), panels = useRef<HTMLDivElement | null>(null);
+  const panelsRef = useCallback((e: HTMLDivElement | null) => { panels.current = e; setPanelsEl(e); }, []);
   const [stuck, setStuck] = useState(false);
   const stickTop = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pzn-stick")) || 0;
   // a frozen bar: stuck while it sits at its sticky top and its section has started above it
@@ -98,15 +104,8 @@ export function TabGroup({ views, label, hint = "Tap a tab to switch", numbered 
     const r = bar.current?.getBoundingClientRect();
     if (r && r.top < 130) scrollBy({ top: r.top - 140, behavior: typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
-  return (
-    <>
-      <div ref={bar} className={"ctabs" + (className ? " " + className : "") + (used ? " used" : "") + (nudge && !used ? " nudge" : "") + (variant ? " ct-" + variant : "") + (tools ? " has-tools" : "") + (sticky ? " ct-sticky" : "") + (stuck ? " stuck" : "")}>
-        <div className="ctabs-h">
-          {variant === "key" && <span className="ct-crown" title="The key view of this section"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 18h18l-1.6-9-4.4 3.6L12 6l-3 6.6L4.6 9z" /></svg>KEY VIEW</span>}
-          <span className="ctabs-ic" aria-hidden="true">⇆</span>{title != null ? <b className="ct-title">{title}<small>{n} {noun} · {hint}</small></b> : <><b>{n} {noun}</b>{!more && <span className="ctabs-hint">{hint}</span>}</>}
-          {more}
-        </div>
-        <div className={"ct-list" + (views.some((v) => v.crown) ? " crowned" : "")} role="tablist" aria-label={label}>
+  const list = (
+        <div className={"ct-list" + (views.some((v) => v.crown) ? " crowned" : "") + (spx ? " sx-bar spx-views spx-views-side" : "")} role="tablist" aria-label={label}>
           {views.map((v, j) => (
             <button key={v.key} type="button" role="tab" id={`${uid}-t-${v.key}`} aria-selected={cur === v.key} className={(seen.has(v.key) ? "" : "unseen") + (v.key === nextUnseen ? " up-next" : "") || undefined} aria-controls={hasPanels ? `${uid}-p-${v.key}` : undefined}
               tabIndex={cur === v.key ? 0 : -1} onClick={() => pick(v.key)}
@@ -117,10 +116,23 @@ export function TabGroup({ views, label, hint = "Tap a tab to switch", numbered 
             </button>
           ))}
         </div>
+  );
+  const barEl = (
+      <div ref={bar} className={"ctabs" + (className ? " " + className : "") + (used ? " used" : "") + (nudge && !used ? " nudge" : "") + (variant ? " ct-" + variant : "") + (tools ? " has-tools" : "") + (sticky ? " ct-sticky" : "") + (stuck ? " stuck" : "")}>
+        <div className="ctabs-h">
+          {variant === "key" && <span className="ct-crown" title="The key view of this section"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 18h18l-1.6-9-4.4 3.6L12 6l-3 6.6L4.6 9z" /></svg>KEY VIEW</span>}
+          <span className="ctabs-ic" aria-hidden="true">⇆</span>{title != null ? <b className="ct-title">{title}<small>{n} {noun} · {hint}</small></b> : <><b>{n} {noun}</b>{!more && <span className="ctabs-hint">{hint}</span>}</>}
+          {more}
+        </div>
+        {list}
         {aside != null && <span className="ct-aside" aria-live="polite">{aside}</span>}
         {tools && <div className="ct-tools">{tools}</div>}
       </div>
-      {hasPanels && <div ref={panels} className="ct-panels">{views.map((v, j) => (
+  );
+  return (
+    <>
+      {spx ? <ViewsInHead box={panelsEl} on at={cur} fallback={() => barEl}>{list}</ViewsInHead> : barEl}
+      {hasPanels && <div ref={panelsRef} className="ct-panels">{views.map((v, j) => (
         <div key={v.key} className="ctab-panel" role="tabpanel" id={`${uid}-p-${v.key}`} aria-labelledby={`${uid}-t-${v.key}`} data-ct-panel={v.key} hidden={cur !== v.key}>
           {v.content}
           {next && n > 1 && (j < n - 1
