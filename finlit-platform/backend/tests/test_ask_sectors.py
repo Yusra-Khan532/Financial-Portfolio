@@ -210,4 +210,4 @@ def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
     assert hashlib.sha256(service.SYSTEM.encode()).hexdigest() == SYSTEM_SHA256
 
 
-SYSTEM_SHA256 = "d06bbf2688306225c9fff3c47db8c644ea4c3a7237076894e3490561bc253a30"   # service.SYSTEM since task #349's like-with-like rule (founder check, 29 Nov 2026); was 19e48614… before
+SYSTEM_SHA256 = "a4fbe2739684ca3f87a8be05cc41aed15167af238b8532291d09ea4e866ad5a3"   # service.SYSTEM since task #538's answer rules from the team's question bank (5 Dec 2026); was d06bbf26… (task #349, 29 Nov 2026)
