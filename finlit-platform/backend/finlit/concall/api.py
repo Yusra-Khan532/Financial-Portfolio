@@ -320,9 +320,16 @@ def is_sectioned(text: str) -> bool:
     return any(ln.startswith("## ") for ln in (text or "").splitlines())
 
 
+async def _model(request: Request) -> str:
+    """The Claude model that writes summaries: the one FinLit AI answers with (Console > FinLit AI > Engine, else ASK_MODEL)."""
+    from ..ask.engine import claude_model_now
+    return await claude_model_now(request)
+
+
 async def _write_summary(request: Request, row: Dict[str, Any], pages: List[str], name: str) -> str:
     from ..ask.api import client_for
     st = request.app.state.settings
+    model = await _model(request)
     body, used, sent = [], 0, {}
     for i, p in enumerate(pages, start=1):
         t = (p or "").strip()
@@ -338,7 +345,8 @@ async def _write_summary(request: Request, row: Dict[str, Any], pages: List[str]
 
     async def ask(extra: str = "") -> tuple:
         msg = await client_for(st.anthropic_api_key).messages.create(
-            model=st.ask_model, max_tokens=SUMMARY_TOKENS, system=system + extra,
+            # effort medium: Haiku's own default, kept on Sonnet and Opus too so the thinking does not take the summary's room
+            model=model, max_tokens=SUMMARY_TOKENS, system=system + extra, output_config={"effort": "medium"},
             messages=[{"role": "user", "content": "\n\n".join(body)}])
         checked = clean_summary("".join(getattr(b, "text", "") for b in msg.content), sent)
         text = trim_cut(checked)
@@ -539,7 +547,7 @@ async def _rewrite_old(request: Request, row: Dict[str, Any], kept: Any, name: s
             return None
         async with store.pool.acquire() as conn:   # only over the old text
             await conn.execute("UPDATE concall_summaries SET text = $2, source_kind = $3, pages = $4, model = $5, created_at = now() "
-                               "WHERE link = $1 AND text = $6", link, text, row["kind"], len(pages), st.ask_model, kept["text"])
+                               "WHERE link = $1 AND text = $6", link, text, row["kind"], len(pages), await _model(request), kept["text"])
         return text
     finally:
         await _upgrade_unlock(store, link, token)
@@ -611,7 +619,7 @@ async def summary(request: Request, body: SummaryIn, ctx: Ctx = Depends(secure_c
         raise _again("not_written", "The summary could not be written just now; none of your summaries was used. Try again in a few minutes.")
     async with store.pool.acquire() as conn:
         await conn.execute("INSERT INTO concall_summaries (link, symbol, source_kind, text, pages, model) VALUES ($1,$2,$3,$4,$5,$6) "
-                           "ON CONFLICT (link) DO NOTHING", body.link, row["symbol"], row["kind"], text, len(pages), st.ask_model)
+                           "ON CONFLICT (link) DO NOTHING", body.link, row["symbol"], row["kind"], text, len(pages), await _model(request))
     await _mine(store, ctx.user_id, body.link)
     return _json({"text": text, "source": row["kind"], "link": body.link, "written": None, "cached": False, **quota.status(cap, n, month), "disclaimer": DISCLAIMER})
 
@@ -642,7 +650,7 @@ async def _write_again(request: Request, ctx: Ctx, row, kept, name: str, cap: in
         raise _again("not_written", "A new summary could not be written just now; none of your summaries was used. Your summary is unchanged.")
     async with store.pool.acquire() as conn:
         await conn.execute("UPDATE concall_summaries SET text = $2, source_kind = $3, pages = $4, model = $5, created_at = now() WHERE link = $1",
-                           row["link"], text, row["kind"], len(pages), st.ask_model)
+                           row["link"], text, row["kind"], len(pages), await _model(request))
     await _mine(store, ctx.user_id, row["link"])
     return _json({"text": text, "source": row["kind"], "link": row["link"], "written": None, "cached": False, "again": True, **quota.status(cap, n, month),
                   "disclaimer": DISCLAIMER})
