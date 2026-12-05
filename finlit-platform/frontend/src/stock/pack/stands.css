@@ -201,7 +201,7 @@ a.ws-cell:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 
 .ws54-cycle li:not(:last-child)::after { content: "→"; position: absolute; right: calc(-1 * var(--ws54-gap) - 1px); width: var(--ws54-gap); top: 50%; transform: translateY(-50%); text-align: center; line-height: 1; font-size: var(--fs-12); color: var(--sp-faint); }
 /* task #542 (item 59a): the way back from the last stage to the first, a line under the four from the last one's middle to the first one's, its arrow
    pointing up at the first; the words under it. On a phone (two by two) the words alone, with a loop sign. */
-.ws54-loop { position: relative; height: 12px; margin: 0 12.5% 22px; border: 1.5px solid var(--sp-faint); border-top: 0; border-radius: 0 0 8px 8px; }
+.ws54-loop { position: relative; height: 12px; margin: 0 12.5% 22px; border: 1.5px solid var(--sp-faint); border-top: 0; border-radius: 0 0 var(--r-ctl) var(--r-ctl); }
 .ws54-loop::before { content: ""; position: absolute; left: -6px; top: -1px; border: 5px solid transparent; border-top: 0; border-bottom: 7px solid var(--sp-faint); }
 .ws54-loop span { position: absolute; left: 50%; top: calc(100% + 3px); transform: translateX(-50%); white-space: nowrap; font-size: var(--fs-12); color: var(--sp-mute); }
 .ws54-btw { margin: 0; font-size: var(--fs-13); line-height: 1.45; color: var(--sp-mute); }

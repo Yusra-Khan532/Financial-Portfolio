@@ -3,6 +3,7 @@
 import { Link } from "react-router";
 import type { Move, Peers, Prism, Size, Tech } from "./types";
 import { PrismBadge, sentenceWord } from "../components/ScoreBadge";
+import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 
 export const MOVE_WORD: Record<Move, string> = { new: "New stake", added: "Stake up", reduced: "Stake cut", exited: "No longer named", unchanged: "No change" };
 
@@ -11,7 +12,7 @@ export const pct = (v: number | null | undefined, d = 2) => v == null ? "—" : 
 /** A signed percentage with a real minus: +14.2% / −3.0%. */
 export const signed = (v: number | null | undefined, d = 1) => v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}%`;
 export const ptsText = (v: number | null | undefined) => v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)} pts`;
-const shortName = (n: string) => n.replace(/\s+(Ltd|Limited)\.?$/i, "");
+const shortName = (n: string) => displayName(n).replace(/\s+(Ltd|Limited)\.?$/i, "");
 
 export function MoveTag({ m }: { m: Move }) {
   return <span className={"sx-mv " + m}>{MOVE_WORD[m]}</span>;
