@@ -21,13 +21,15 @@ def relay(monkeypatch):
             q = parse_qs(urlsplit(self.path).query)
             u = q.get("u", [""])[0]
             seen.append((u, self.headers.get("X-Relay-Key"), self.headers.get("X-Fwd-Referer")))
+            if (self.headers.get("User-Agent") or "").startswith("Python-urllib"):   # Cloudflare in front of the Worker (4 Dec 2026): no X-Relay
+                self.send_response(403); self.send_header("Server", "cloudflare"); self.end_headers(); self.wfile.write(b"error code: 1010"); return
             if self.headers.get("X-Relay-Key") != "k":
                 self.send_response(403); self.send_header("X-Relay-Error", "bad key"); self.end_headers(); return
-            if "missing" in u:
-                self.send_response(404); self.end_headers(); return            # NSE's own 404 (no file that day), passed through
+            if "missing" in u:                                                 # NSE's own 404 (no file that day), passed through, as worker.js marks it
+                self.send_response(404); self.send_header("X-Relay", "1"); self.end_headers(); return
             if "nseindia.com" not in u:
-                self.send_response(404); self.send_header("X-Relay-Error", "host not allowed"); self.end_headers(); return
-            self.send_response(200); self.end_headers(); self.wfile.write(b"zipdata")
+                self.send_response(404); self.send_header("X-Relay", "1"); self.send_header("X-Relay-Error", "host not allowed"); self.end_headers(); return
+            self.send_response(200); self.send_header("X-Relay", "1"); self.end_headers(); self.wfile.write(b"zipdata")
 
         def log_message(self, *a):
             pass

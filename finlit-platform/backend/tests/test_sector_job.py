@@ -496,3 +496,57 @@ def test_quick_probe_goes_through_the_relay_when_nse_refuses_the_server(monkeypa
     monkeypatch.delenv("AMFI_RELAY_URL", raising=False)
     asked.clear()
     assert "refused this server" in sj.quick_probe(today=THU) and not asked           # no relay set: as before, nothing is relayed
+
+
+def test_the_relay_request_carries_a_browser_user_agent_and_a_refusal_in_front_of_the_relay_is_not_nses_answer(monkeypatch):
+    """4 Dec 2026: every sector run from 29 Nov failed with "the relay did not reach it" while the relay worked for eod-candles. The relay request went
+    out with urllib's own "Python-urllib/3.x" User-Agent, which Cloudflare's checks in front of the relay refuse (403, no X-Relay header). Now it sends a
+    browser User-Agent, and such a 403 is a failed attempt with its reason (shown in the run's status), never NSE's answer."""
+    import email.message
+    import io
+    import urllib.error
+    from finlit_technicals import fetch
+    monkeypatch.setenv("EXCHANGE_RELAY_URL", "https://relay.example.workers.dev")
+    monkeypatch.setenv("EXCHANGE_RELAY_KEY", "relay-key-123")
+    sent = []
+    answer = {"code": 200, "headers": {"X-Relay": "1"}}
+
+    class Resp(io.BytesIO):
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    class Opener:
+        def open(self, req, timeout=None):
+            sent.append(req)
+            if answer["code"] == 200:
+                return Resp(b"PK...")
+            h = email.message.Message()
+            for k, v in answer["headers"].items():
+                h[k] = v
+            raise urllib.error.HTTPError(req.full_url, answer["code"], "Forbidden", h, io.BytesIO(b"error code: 1010"))
+
+    f = fetch.Fetcher()
+    f.opener = Opener()
+    url = "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261202_F_0000.csv.zip"
+    assert f._relay(url, "https://www.nseindia.com/")[0] == 200
+    ua = sent[-1].get_header("User-agent")
+    assert ua == fetch.UA and "Python-urllib" not in ua and sent[-1].get_header("X-relay-key") == "relay-key-123"
+    answer.update(code=403, headers={"Server": "cloudflare"})                  # refused in front of the relay: not NSE's 403
+    code, body = f._relay(url, "https://www.nseindia.com/")
+    assert code == -1 and "before the relay" in f.relay_note and "cloudflare" in f.relay_note
+    answer.update(code=403, headers={"X-Relay": "1"})                           # NSE itself answered the relay with 403
+    assert f._relay(url, "https://www.nseindia.com/")[0] == 403 and "NSE answered the relay" in f.relay_note
+    # the probe says why in the run's status
+    real_init = fetch.Fetcher.__init__
+
+    def init(self, delay=0.3):
+        real_init(self, delay)
+        self.opener = Opener()
+    monkeypatch.setattr(fetch.Fetcher, "__init__", init)
+    answer.update(code=403, headers={"Server": "cloudflare"})
+    assert sj.relay_answers(url) is False and "before the relay" in sj._RELAY["why"]
