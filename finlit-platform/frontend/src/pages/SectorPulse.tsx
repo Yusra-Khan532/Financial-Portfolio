@@ -25,7 +25,7 @@ import { useIndustryMap } from "../lib/sectorExtra";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet, useSearchQuotes } from "../lib/api";
 import { Blank } from "../components/sectors/Parts";
-import { Tip, TtkMode, Wallet, WhyFold, useFirstVisit } from "../components/sectors/pack/Common";
+import { SectorKindWords, Tip, TtkMode, Wallet, WhyFold, useFirstVisit } from "../components/sectors/pack/Common";
 import { BackdropLine, PackHead, type View } from "../components/sectors/pack/PulseHead";
 import { MoreMenu, type MoreItem } from "../components/sectors/pack/MoreMenu";
 import { LabelsCard } from "../components/sectors/pack/LabelsCard";
@@ -41,12 +41,16 @@ import { showQuery } from "../lib/sectors";
 import { tw, useShow, useShowWords } from "../lib/groupWords";
 
 const TITLE = "Sector Pulse";
-const DESC = tw("Which industries are being sold, which are bouncing back, and which are rising together? Every weekend we look at how many stocks in each industry were going up at Friday's close.");   // the page's search description
-const HEAD_DESC = tw("Which industries are being sold, bouncing back or rising together, as of each Friday's close.");   // the header's one line (founder, 22 Nov 2026)
+const DESC = tw("Which industries are below trend, which are bouncing back, and which are rising together? Every weekend we look at how many stocks in each industry were going up at Friday's close.");   // the page's search description
+const HEAD_DESC = tw("Which industries are below trend, bouncing back or rising together, as of each Friday's close.");   // the header's one line (founder, 22 Nov 2026)
 const DISCLAIMER = tw("Describes price data for NSE industries; not a recommendation to buy, sell or hold any security. Sources: NSE daily files and industry classification; company sizes by FinLit's rule (Large above ₹75,000 Cr, Mid ₹25,000–75,000 Cr, Small ₹10,000–25,000 Cr, Micro below ₹10,000 Cr). Prices adjusted for splits, bonuses and rights.");
 const WEEKDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
+/** The page, with the sector pages' note kinds (Heads-up, Worth watching: dev-47 G7, task #537). */
 export function SectorPulsePage() {
+  return <SectorKindWords><SectorPulseBody /></SectorKindWords>;
+}
+function SectorPulseBody() {
   useDocTitle(TITLE, tw(DESC));
   const rootRef = useRef<HTMLDivElement>(null);
   useEvenGaps(rootRef);                                     // task #448 (03 §1): the same gap between every pair of columns

@@ -41,7 +41,7 @@ describe("the header stays in place (pack 03 §1, SHARED §5)", () => {
 describe("Sector Pulse words (pack 03 §4, SHARED §3)", () => {
   it("Research › Sector Pulse reads in plain words", () => {
     const src = readFileSync(resolve(process.cwd(), "src/lib/nav.ts"), "utf8");
-    expect(src).toContain('"Which NSE industries are sold off, bouncing back or losing steam"');
+    expect(src).toContain('"Which NSE industries are below trend, bouncing back or losing steam"');
     expect(src).not.toMatch(/washout, a rebound or fading/);
   });
 });

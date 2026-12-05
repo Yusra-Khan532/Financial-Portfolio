@@ -1802,9 +1802,9 @@
    ]
   },
   {
-   "term": "Bouncing back (and Bouncing back after a crash)",
+   "term": "Bouncing back (and Bouncing back after a deep fall)",
    "topic": "FinLit words",
-   "meaning": "A sudden, broad rebound in an industry after a fall: within a few days most of its stocks turn up together. When it follows a crash, in which almost every stock hit a new low, FinLit calls it Bouncing back after a crash.",
+   "meaning": "A sudden, broad rebound in an industry after a fall: within a few days most of its stocks turn up together. When it follows a deep fall, in which almost every stock hit a new low, FinLit calls it Bouncing back after a deep fall.",
    "why": "It marks the point when selling gave way to buying across most of an industry at once.",
    "how": "Sector Pulse marks the last bounce on each industry's chart (▲) and shows how many days ago it happened. Many bounces fade, so read one with the market backdrop and with what follows.",
    "formula": "",
@@ -4006,9 +4006,9 @@
    ]
   },
   {
-   "term": "Crash (capitulation)",
+   "term": "Capitulation (deep fall)",
    "topic": "FinLit words",
-   "meaning": "A capitulation is a sell-off in which almost every stock of an industry kept making new lows right up to the industry's low, instead of turning up one by one before it.",
+   "meaning": "A capitulation is a deep fall in which almost every stock of an industry kept making new lows right up to the industry's low, instead of turning up one by one before it.",
    "why": "It shows whether a fall was ending stock by stock before the industry turned, or all at once.",
    "how": "It describes how a low formed; on its own it says nothing about timing.",
    "formula": "",
@@ -9131,9 +9131,9 @@
    "aliases": []
   },
   {
-   "term": "Industry states (Sold off, Bouncing back, Rising together, Losing steam, No clear signal)",
+   "term": "Industry states (Below trend, Bouncing back, Rising together, Losing steam, No clear signal)",
    "topic": "FinLit words",
-   "meaning": "FinLit's plain labels for where an NSE industry stands: Sold off (most stocks have fallen and not turned up together yet), Bouncing back (most stocks turned up together after a fall), Rising together (most stocks are above their short, medium and longer-term price levels), Losing steam (fewer stocks are still going up) and No clear signal.",
+   "meaning": "FinLit's plain labels for where an NSE industry stands: Below trend (most stocks have fallen and not turned up together yet), Bouncing back (most stocks turned up together after a fall), Rising together (most stocks are above their short, medium and longer-term price levels), Losing steam (fewer stocks are still going up) and No clear signal.",
    "why": "They show whether a move in an industry is broad or narrow, and how it has developed.",
    "how": "Read them with the market as a whole. A state describes where an industry stands today, not what comes next: many bounces fade.",
    "formula": "",
@@ -10053,7 +10053,7 @@
   {
    "term": "Last bounce",
    "topic": "FinLit words",
-   "meaning": "How many trading days ago most of an industry's stocks last turned up together, and whether it came after an ordinary sell-off or after a crash.",
+   "meaning": "How many trading days ago most of an industry's stocks last turned up together, and whether it came after an ordinary fall or after a deep fall.",
    "why": "It dates the start of the latest recovery attempt.",
    "how": "Sector Pulse marks it with ▲ on each industry's chart. A recent bounce is an early sign only: many bounces fade.",
    "formula": "",
@@ -16039,7 +16039,7 @@
    "change": "new"
   },
   {
-   "term": "Rotation corners (Ahead and gaining, Ahead but slowing, Behind and slipping, Behind but gaining)",
+   "term": "Rotation corners (Ahead and gaining, Ahead but slowing, Behind and slowing, Behind but gaining)",
    "topic": "FinLit words",
    "meaning": "Where an industry sits on two readings, each measured against the average group: its longer-run return (ahead or behind) and its recent return (gaining or slowing).",
    "why": "Together they show the size of a lead and its direction.",
@@ -16052,7 +16052,7 @@
     "Rotation corner",
     "Ahead and gaining",
     "Ahead but slowing",
-    "Behind and slipping",
+    "Behind and slowing",
     "Behind but gaining"
    ],
    "change": "updated"

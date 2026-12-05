@@ -141,7 +141,7 @@ def test_the_industry_board_adds_up_to_the_list_and_a_chip_narrows_it():
     out = api._page(_req(""), body)
     board = out["industryBoard"]
     assert sum(b["n"] for b in board) == out["available"] == 2
-    assert {(b["slug"], b["rotation"], b["pulse"]) for b in board} == {("finance", "Behind and slipping", "Bouncing back after a crash"), ("power", "Behind but gaining", "Sold off")}
+    assert {(b["slug"], b["rotation"], b["pulse"]) for b in board} == {("finance", "Behind and slowing", "Bouncing back after a deep fall"), ("power", "Behind but gaining", "Below trend")}
     narrowed = api._page(_req("ind=power"), body)
     assert [r["symbol"] for r in narrowed["rows"]] == ["NTPC"] and sum(b["n"] for b in narrowed["industryBoard"]) == 2   # the board still shows every chip
     assert "industryBoard" not in api._page(_req(""), engine.run(fr, BY_ID["momentum-leaders"]))

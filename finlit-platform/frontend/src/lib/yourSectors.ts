@@ -58,18 +58,18 @@ export function stayLine(t: { weeks: number; whole: boolean } | null, usual: num
   return { text: usual ? `${now}; usually about ${weeksWord(usual)}` : now, long: usual != null && t.weeks >= 2 * usual && t.weeks >= 4 };
 }
 
-/** The phrase for a state's group of sectors: "sold-off sectors", "sectors bouncing back" (05 §7). */
+/** The phrase for a state's group of sectors: "sectors below trend", "sectors bouncing back" (05 §7, dev-47 G7). */
 export function groupPhrase(k: StateKey, ns: string): string {
   switch (k) {
-    case "sold_off": return `sold-off ${ns}`;
+    case "sold_off": return `${ns} below trend`;
     case "losing": return `${ns} losing steam`;
     case "rising": return `${ns} rising together`;
     case "bouncing": return `${ns} bouncing back`;
-    case "crash": return `${ns} bouncing back after a crash`;
+    case "crash": return `${ns} bouncing back after a deep fall`;
     default: return `${ns} with no clear signal`;
   }
 }
-/** The state in a lead's list: "8% losing steam", "1% bouncing back after a crash". */
+/** The state in a lead's list: "8% losing steam", "1% bouncing back after a deep fall". */
 export const stateWords = (k: StateKey): string => (k === "no_signal" ? "with no clear signal" : WORD[k].toLowerCase());
 
 export type YourGroup = { row: GroupRow; key: StateKey; was: StateKey | null; shares: HeldShare[]; value: number };

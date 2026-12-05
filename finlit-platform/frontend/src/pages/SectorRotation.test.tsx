@@ -162,7 +162,7 @@ describe("Sector Rotation, Simple view (developer file 31)", () => {
     let cards = document.querySelectorAll(".sx-nxc");
     expect(cards.length).toBe(1);
     expect(cards[0].classList.contains("sx-nxnow") && cards[0].textContent!.includes("4 in it now")).toBe(true);
-    expect(document.querySelector(".r49-nx-s")?.textContent).toBe("Behind but gaining: a group moved into it 19 times over this period. It usually stayed about 3 weeks. Of the 15 that left, it went to Behind and slipping 9 times and Ahead and gaining 6 times.");
+    expect(document.querySelector(".r49-nx-s")?.textContent).toBe("Behind but gaining: a group moved into it 19 times over this period. It usually stayed about 3 weeks. Of the 15 that left, it went to Behind and slowing 9 times and Ahead and gaining 6 times.");
     fireEvent.click(screen.getByRole("tab", { name: "Ahead and gaining" }));
     cards = document.querySelectorAll(".sx-nxc");
     expect(cards[0].classList.contains("sx-nxnow")).toBe(false);

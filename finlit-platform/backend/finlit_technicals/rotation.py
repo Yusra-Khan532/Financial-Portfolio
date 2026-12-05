@@ -15,7 +15,7 @@ equally, so a few large companies cannot dominate):
 
     Ahead and gaining      strength above 0 and change above 0
     Ahead but slowing      strength above 0 and change 0 or below
-    Behind and slipping    strength 0 or below and change 0 or below
+    Behind and slowing     strength 0 or below and change 0 or below
     Behind but gaining     strength 0 or below and change above 0
 
 A group leaves its corner only after two weekly closes outside it (it then takes the corner of the latest close), so one week's wiggle does not count as a move.
@@ -43,7 +43,7 @@ CORNERS = ["ahead_gaining", "ahead_slowing", "behind_slipping", "behind_gaining"
 CORNER_NAMES = {
     "ahead_gaining": "Ahead and gaining",
     "ahead_slowing": "Ahead but slowing",
-    "behind_slipping": "Behind and slipping",
+    "behind_slipping": "Behind and slowing",          # dev-47 G7 (task #537): the calmer name; the code stays
     "behind_gaining": "Behind but gaining",
     "middle": "Near the average",
 }
@@ -63,7 +63,7 @@ METHOD = {
     "strength": "6-month return of the group minus the average industry's, in points.",
     "change": "Last month's return of the group minus the average industry's, in points.",
     "corner": ("Strength above 0 is ahead, otherwise behind. Change above 0 is gaining, otherwise slowing (when ahead) "
-               "or slipping (when behind). A group leaves its corner only after two weekly closes outside it, and then takes the latest close's corner."),
+               "or losing ground (when behind). A group leaves its corner only after two weekly closes outside it, and then takes the latest close's corner."),
     "breadth": "Share of the group's counted stocks above their 50-day average: 50% or more is broad, under 40% narrow.",
     "rank": ("A 0-100 score: the 3, 6 and 12-month returns against the average industry, ranked across groups and "
              "weighted 0.3, 0.4 and 0.3, make up three quarters; the breadth reading, ranked the same way, makes up "
@@ -549,9 +549,9 @@ def study_text(s: Dict[str, Any]) -> Dict[str, Any]:
         "behind_gaining": (f"{c['behind_gaining']['cases']:,} cases: {f(c['behind_gaining']['next_3m'])} points over the next 3 months "
                            f"({c['behind_gaining']['beat_3m']:.0f}% beat the average). Only {nx.get('behind_gaining', {}).get('ahead_gaining', 0)}% "
                            f"of moves out of this corner led to Ahead and gaining; {nx.get('behind_gaining', {}).get('behind_slipping', 0)}% went back "
-                           f"to Behind and slipping. It has usually been a bounce, not the start of a lead."),
+                           f"to Behind and slowing. It has usually been a bounce, not the start of a lead."),
         "spread": (f"Groups Ahead and gaining did {sp['points']:.1f} points better over the next 3 months than groups Behind and "
-                   f"slipping, averaged week by week."
+                   f"slowing, averaged week by week."
                    + (f" The gap was {sp['above_200d']:.1f} points when the Nifty 50 was above its 200-day exponential average and "
                       f"{sp['below_200d']:.1f} when it was below." if "above_200d" in sp else "")),
         "rank": (f"The top third by rotation rank did {rk['3m']:.1f} points better over the next 3 months than the bottom third, "

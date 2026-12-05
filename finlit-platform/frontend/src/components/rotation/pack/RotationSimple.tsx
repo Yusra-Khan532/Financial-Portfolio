@@ -83,10 +83,10 @@ export function MapRot({ m, mine, pulse, watched, cards = 99, hover }: { m: Rota
             {yTicks.map((t) => <text key={"y" + t} className="rp-tk" x={geo.left - 6} y={geo.y(t) + 4} textAnchor="end">{t > 0 ? "+" : t < 0 ? "−" : ""}{Math.abs(t)}%</text>)}
             <text className="rp-ql rp-ql-behind_gaining" x={geo.left + 8} y={geo.top + 16}>↑ Behind but gaining</text>
             <text className="rp-ql rp-ql-ahead_gaining" x={geo.right - 8} y={geo.top + 16} textAnchor="end">↗ Ahead and gaining</text>
-            <text className="rp-ql rp-ql-behind_slipping" x={geo.left + 8} y={geo.bottom - 8}>↘ Behind and slipping</text>
+            <text className="rp-ql rp-ql-behind_slipping" x={geo.left + 8} y={geo.bottom - 8}>↘ Behind and slowing</text>
             <text className="rp-ql rp-ql-ahead_slowing" x={geo.right - 8} y={geo.bottom - 8} textAnchor="end">→ Ahead but slowing</text>
             <text className="rp-axt" x={(geo.left + geo.right) / 2} y={H - 3} textAnchor="middle">← Behind the average · over 6 months · Ahead of the average →</text>
-            <text className="rp-axt" transform={`translate(12 ${(geo.top + geo.bottom) / 2}) rotate(-90)`} textAnchor="middle">Slipping last month ↓ · Gaining last month ↑</text>
+            <text className="rp-axt" transform={`translate(12 ${(geo.top + geo.bottom) / 2}) rotate(-90)`} textAnchor="middle">Slowing last month ↓ · Gaining last month ↑</text>
             {paths && shown.map((d) => <path key={"p" + d.slug} d={d.path} fill="none" className="rp-path" style={{ stroke: BOX_COLOUR[d.row.corner as Box] }} />)}
             {shown.map((d) => { const l = lab[d.slug], me = mine.has(d.slug), f = atLast ? null : frame?.dots[d.slug];
               if (!atLast && !f) return null;                               // no reading at that weekly close
@@ -246,7 +246,7 @@ export function FourBoxes({ m, mine, wal = mine }: { m: RotationMap; mine: Set<s
   const [open, setOpen] = useState<Set<Box>>(new Set());
   const nRanked = m.rows.filter((r) => r.rank != null).length;
   return (
-    <Section id="rp-four" title={rw("The four boxes, in the order industries usually move")} help={rw("The four boxes. Industries tend to move from Behind but gaining to Ahead and gaining, then Ahead but slowing, then Behind and slipping, and round again. The order is typical, not fixed.")}
+    <Section id="rp-four" title={rw("The four boxes, in the order industries usually move")} help={rw("The four boxes. Industries tend to move from Behind but gaining to Ahead and gaining, then Ahead but slowing, then Behind and slowing, and round again. The order is typical, not fixed.")}
       sub={<>{rw(`The number is each industry's rank, 1 to ${nRanked}.`)}{wal.size > 0 && <> <span className="r49-nb"><Wallet spoken /> marks your {rw("industries")}.</span></>}</>}>
       <div className="rp-four">{CYCLE.map((b, i) => { const rows = m.rows.filter((r) => r.corner === b).sort((x, y) => (x.rank ?? 999) - (y.rank ?? 999)), all = open.has(b); return (
         <Fragment key={b}>
@@ -259,16 +259,16 @@ export function FourBoxes({ m, mine, wal = mine }: { m: RotationMap; mine: Set<s
             <p className="rp-fb-w"><b>What to watch next:</b> {WATCH_NEXT[b]}</p>
           </div>
         </Fragment>); })}</div>
-      <p className="sp-note">{rw("After Behind and slipping the cycle starts again. Industries can skip a box or turn back; the order is typical, not fixed.")}</p>
+      <p className="sp-note">{rw("After Behind and slowing the cycle starts again. Industries can skip a box or turn back; the order is typical, not fixed.")}</p>
     </Section>
   );
 }
 
 export const ROT_WORDS: [string, string][] = [
   ["The average group", ("All the industry groups counted equally, in both views. Every figure on this page is how far an industry is ahead of (+) or behind (−) it")],
-  ["Box", ("Where an industry sits on the map: ahead or behind the average group over 6 months, and gaining or slipping against it over the last month")],
+  ["Box", ("Where an industry sits on the map: ahead or behind the average group over 6 months, and gaining or slowing against it over the last month")],
   ["Ahead and gaining", BOX_MEANING.ahead_gaining.replace(/\.$/, "")], ["Ahead but slowing", BOX_MEANING.ahead_slowing.replace(/\.$/, "")],
-  ["Behind but gaining", BOX_MEANING.behind_gaining.replace(/\.$/, "")], ["Behind and slipping", BOX_MEANING.behind_slipping.replace(/\.$/, "")],
+  ["Behind but gaining", BOX_MEANING.behind_gaining.replace(/\.$/, "")], ["Behind and slowing", BOX_MEANING.behind_slipping.replace(/\.$/, "")],
   ["Rank", ("An industry's place on one list of all ranked groups each week, 1 the strongest")],
   ["May change box", "Its latest reading is already in another box; if next week's close agrees, it moves"],
   ["Taking part", ("How many of the industry's stocks are above their medium-term trend: Most, Some or Few. A lead most stocks share is broad")],

@@ -416,7 +416,7 @@
  "sector-rebound-leaders": {
   "text": "The strongest stocks of industries that are bouncing back after a broad fall, with a short-term trend that has turned up.",
   "how": [
-   "The industry is Bouncing back or Bouncing back after a crash on Sector Pulse: after a broad fall, most of its stocks turned up together in a short space of time.",
+   "The industry is Bouncing back or Bouncing back after a deep fall on Sector Pulse: after a broad fall, most of its stocks turned up together in a short space of time.",
    "The company is in the top quarter of its industry by 6-month return, whose short-term technical pillar reads Uptrend or Strong uptrend.",
    "Ordered by the short-term technical pillar, then by Tailwinds."
   ],
@@ -445,7 +445,7 @@
   "about": {
    "shows": "Stocks that reached a 52-week closing high while their industry was still well below its own high: Sector Pulse's Full and Early leader flags.",
    "use": [
-    "Read the Leader flag column with Rotation: a flag in an industry that is turning up reads differently from one in an industry still slipping.",
+    "Read the Leader flag column with Rotation: a flag in an industry that is turning up reads differently from one in an industry still losing ground.",
     "A price flag says nothing about the business: read the Prism score and its pillars beside it.",
     "Open the industry on Sector Pulse to see the other flagged stocks."
    ]
@@ -455,7 +455,7 @@
   "text": "Companies on tonight's Setups or Chart patterns lists whose industry is ahead and gaining, bouncing back or rising together.",
   "how": [
    "The company is on at least one of the 3 Setups or 11 Chart patterns lists tonight.",
-   "Its industry is Ahead and gaining on Sector Rotation, or Bouncing back, Bouncing back after a crash or Rising together on Sector Pulse.",
+   "Its industry is Ahead and gaining on Sector Rotation, or Bouncing back, Bouncing back after a deep fall or Rising together on Sector Pulse.",
    "Ordered by Tailwinds, the count of the four facts that line up."
   ],
   "notes": [
@@ -495,7 +495,7 @@
   "how": [
    "Results declared in the last week, read as Strong or Good on the Latest results page.",
    "The company is a Leader against its industry peers.",
-   "Its industry is Ahead and gaining on Sector Rotation, or Bouncing back, Bouncing back after a crash or Rising together on Sector Pulse.",
+   "Its industry is Ahead and gaining on Sector Rotation, or Bouncing back, Bouncing back after a deep fall or Rising together on Sector Pulse.",
    "Ordered by the result, then by profit growth against the same quarter last year."
   ],
   "notes": [

@@ -84,7 +84,7 @@ describe("Sector Pulse, Simple view (pack 05)", () => {
     expect(today.querySelectorAll(".sp-card")).toHaveLength(0);
     const rows = today.querySelectorAll(".sx-ql-r");
     expect(rows).toHaveLength(3);
-    expect(today.textContent).toMatch(/\d+ still marked Sold off/);
+    expect(today.textContent).toMatch(/\d+ still below trend/);
     const first = rows[0].querySelector("button")!;
     expect(first.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(within(today).getByRole("button", { name: "Open all" }));
@@ -126,7 +126,7 @@ describe("Sector Pulse, Full table view (pack 06)", () => {
     const rows = () => document.querySelectorAll(".sp-full .sp-row").length;
     expect(rows()).toBe(38);
     const show = screen.getByRole("group", { name: "Show" });
-    fireEvent.click(within(show).getByRole("button", { name: "Sold off 21" }));   // task #448 (03 §7): a plain count, never "· 21"
+    fireEvent.click(within(show).getByRole("button", { name: "Below trend 21" }));   // task #448 (03 §7): a plain count, never "· 21"
     expect(rows()).toBe(21);
     fireEvent.click(within(show).getByRole("button", { name: "Losing steam 2" }));
     expect(rows()).toBe(2);
@@ -155,7 +155,7 @@ describe("task #192 round 4a-2 (SECTOR-PAGES.md 2 to 8), Sector Pulse", () => {
     expect(panel.getAttribute("aria-modal")).toBe("true");
     expect(panel.textContent).toContain("in each of the 38 groups (33 industries and 5 sectors) are above their trend");
     const rows = [...panel.querySelectorAll(".sp-guide-t tbody tr")].map((r) => [r.children[0].textContent, r.children[1].textContent]);
-    expect(rows.find((r) => r[0] === "No clear signal")?.[1]).toBe("No sell-off, bounce or broad rise: its stocks are not moving together.");
+    expect(rows.find((r) => r[0] === "No clear signal")?.[1]).toBe("No fall, bounce or broad rise: its stocks are not moving together.");
     expect(rows).toHaveLength(6);
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();

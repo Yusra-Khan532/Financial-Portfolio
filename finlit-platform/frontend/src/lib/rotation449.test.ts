@@ -58,7 +58,7 @@ describe("task #449: On Sector Pulse in plain words (05 §6)", () => {
   it("a move up: also strong, turning up, still weak, unclear", () => {
     expect(onPulse("behind_slipping", "behind_gaining", g("confirmed"))?.chip).toBe("Pulse also strong");
     expect(onPulse("behind_slipping", "behind_gaining", g("washout", 90))?.chip).toBe("Pulse turning up");
-    expect(onPulse("behind_slipping", "behind_gaining", g("washout"))?.line).toBe("its stocks are still sold off");
+    expect(onPulse("behind_slipping", "behind_gaining", g("washout"))?.line).toBe("its stocks are still below trend");
     expect(onPulse("behind_slipping", "behind_gaining", g("fading"))?.line).toBe("its stocks are losing steam");
     expect(onPulse("behind_slipping", "behind_gaining", g("neutral"))?.chip).toBe("Pulse unclear");
   });
@@ -69,13 +69,13 @@ describe("task #449: On Sector Pulse in plain words (05 §6)", () => {
 
 describe("task #449: the leads and sentences (05 §7)", () => {
   const rows = [row({ slug: "a", name: "A", corner: "behind_slipping" }), row({ slug: "b", name: "B", corner: "ahead_slowing" }), row({ slug: "c", name: "C", corner: "behind_slipping" }), row({ slug: "d", name: "D", corner: "ahead_slowing" }), row({ slug: "e", name: "E" })];
-  const moved = [{ name: "A", slug: "a", from: "Ahead and gaining", to: "Behind and slipping" }, { name: "B", slug: "b", from: "Ahead and gaining", to: "Ahead but slowing" },
-    { name: "C", slug: "c", from: "Ahead and gaining", to: "Behind and slipping" }, { name: "D", slug: "d", from: "Ahead and gaining", to: "Ahead but slowing" }];
+  const moved = [{ name: "A", slug: "a", from: "Ahead and gaining", to: "Behind and slowing" }, { name: "B", slug: "b", from: "Ahead and gaining", to: "Ahead but slowing" },
+    { name: "C", slug: "c", from: "Ahead and gaining", to: "Behind and slowing" }, { name: "D", slug: "d", from: "Ahead and gaining", to: "Ahead but slowing" }];
   it("Changed box lead: '4 sectors changed box this week, 3 of them yours. 2 moved to … and 2 to …'", () => {
     const l = changedLead(map(rows, moved), new Set(["a", "b", "c"]), true)!;
     expect(l.lead).toBe("4 sectors changed box this week, 3 of them yours.");
-    expect(l.rest).toMatch(/^2 moved to (Behind and slipping|Ahead but slowing) and 2 to (Behind and slipping|Ahead but slowing)\.$/);
-    expect(changedLead(map(rows, moved.slice(0, 1)), new Set(["a"]), false)).toEqual({ lead: "1 group changed box this week, and it is yours.", rest: "It moved to Behind and slipping." });
+    expect(l.rest).toMatch(/^2 moved to (Behind and slowing|Ahead but slowing) and 2 to (Behind and slowing|Ahead but slowing)\.$/);
+    expect(changedLead(map(rows, moved.slice(0, 1)), new Set(["a"]), false)).toEqual({ lead: "1 group changed box this week, and it is yours.", rest: "It moved to Behind and slowing." });
     expect(changedLead(map(rows, []), new Set(), true)).toBeNull();
   });
   it("For you this week: changed and stayed, the share ahead now and a week ago", () => {
@@ -86,9 +86,9 @@ describe("task #449: the leads and sentences (05 §7)", () => {
     expect(forYouSentence(forYou(map(rows, []), new Set(["e"]), new Map()), true).lead).toBe("None of your 1 sector changed box this week.");
   });
   it("What happened next: the sentence with 'once', whole weeks and 'and'", () => {
-    const s = nextSentence({ box: "behind_slipping", box_name: "Behind and slipping", entered: 9, ended: 8, typical_weeks: 3.6, now: 6,
+    const s = nextSentence({ box: "behind_slipping", box_name: "Behind and slowing", entered: 9, ended: 8, typical_weeks: 3.6, now: 6,
       next: [{ box: "behind_gaining", box_name: "Behind but gaining", n: 7 }, { box: "ahead_gaining", box_name: "Ahead and gaining", n: 1 }] }, true);
-    expect(s.box + s.text).toBe("Behind and slipping: a sector moved into it **9** times over this period. It usually stayed **about 4 weeks**. Of the 8 that left, it went to **Behind but gaining** 7 times and Ahead and gaining once.");
+    expect(s.box + s.text).toBe("Behind and slowing: a sector moved into it **9** times over this period. It usually stayed **about 4 weeks**. Of the 8 that left, it went to **Behind but gaining** 7 times and Ahead and gaining once.");
     expect(nextSentence({ box: "ahead_gaining", box_name: "Ahead and gaining", entered: 1, ended: 0, typical_weeks: null, now: 1, next: [] }, false).text).toContain("a group moved into it **1** time");
   });
   it("percentages add up to 100 (largest remainder)", () => {
@@ -119,12 +119,12 @@ describe("task #449: Count by, Value or Number of shares (02 §2)", () => {
   it("by value: the largest box leads, the rest in % with the no-sector part, adding up to 100", () => {
     const parts = yourParts("value", rows, value, shares, { value: 50, count: 1 });
     expect(parts.reduce((a, p) => a + p.share, 0)).toBeCloseTo(100, 5);
-    expect(yourLead("value", rows, parts, true)).toEqual({ lead: "80% of your portfolio value is in sectors that are ahead and gaining.", rest: "The rest: 15% behind and slipping and 5.0% with no NSE sector." });
+    expect(yourLead("value", rows, parts, true)).toEqual({ lead: "80% of your portfolio value is in sectors that are ahead and gaining.", rest: "The rest: 15% behind and slowing and 5.0% with no NSE sector." });
   });
   it("by number: counts the groups in each box", () => {
     const parts = yourParts("number", rows, value, shares, { value: 50, count: 1 });
     expect(parts.map((p) => [p.key, p.n])).toEqual([["ahead_gaining", 4], ["behind_slipping", 2], ["none", 1]]);
-    expect(yourLead("number", rows, parts, false)).toEqual({ lead: "2 of your 3 groups are ahead and gaining.", rest: "1 is behind and slipping." });
+    expect(yourLead("number", rows, parts, false)).toEqual({ lead: "2 of your 3 groups are ahead and gaining.", rest: "1 is behind and slowing." });
   });
   it("the peer line counts every share once and names the largest box when it holds 3 or more", () => {
     const held = new Map([["a", ["X", "Y"]], ["b", ["Z"]], ["c", ["W"]]]), peers = new Map<string, string | null>([["X", "Leader"], ["Y", "Laggard"], ["Z", "Leader"], ["W", null]]);
