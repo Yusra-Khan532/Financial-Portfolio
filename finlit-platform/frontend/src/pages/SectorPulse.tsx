@@ -8,6 +8,7 @@ import { useDocTitle } from "../lib/title";
 import { allSectors, groupsParen, groupsSplit, sectorsLine } from "../lib/pulsePack";
 import { PulseGuide } from "../components/sectors/pack/Guide";
 import { SxBox } from "../components/sectors/pack/PulseLayout";
+import { FullBar } from "../components/sectors/pack/FullParts";
 import { Steps } from "../components/sectors/pack/Steps";
 import { SpxHeads } from "../components/sectors/pack/SecHead";
 import { useWatchlist } from "../lib/watchlist";
@@ -77,7 +78,8 @@ export function SectorPulsePage() {
   const tax = useTaxonomyIndex();
   const wl = useWatchlist();
   const watchSyms = useMemo(() => [...new Set(wl.lists.flatMap((l) => l.symbols.map((x) => x.toUpperCase())))], [wl]);
-  const [askMenu, setAskMenu] = useState<string | null>(null);   // the first-visit line opens "What the labels mean" (02 §1)
+  const [askMenu, setAskMenu] = useState<string | null>(null);
+  const [fullTab, setFullTab] = useState<string | null>(null);   // task #537 T (G5): the full table's view, shared by the bar and the box   // the first-visit line opens "What the labels mean" (02 §1)
   const firstVisit = useFirstVisit("sector-pulse");   // task #333 (fix 3): "Why it matters" opens on a member's first visit, closed after
   const d = b?.date ? new Date(b.date + "T00:00:00Z") : null;
   // task #310 F (05-phone.md, fix 6): a closed section's one line carries its live figure where the section already has it
@@ -118,7 +120,7 @@ export function SectorPulsePage() {
     { key: "words", label: "Words on this page", content: <WordsList /> },
   ] : [];
   return (
-    <SpxHeads.Provider value={true}><div ref={rootRef} className={"wrap sx sp sx-new" + (view === "full" ? " sx-full" : "")} data-testid="sector-pulse">
+    <SpxHeads.Provider value={true}><div ref={rootRef} className={"wrap sx sp sx-new" + (view === "full" ? " sx-full" + (b ? " spx-fullbar-on" : "") : "")} data-testid="sector-pulse">
       <PackHead page="pulse" title={TITLE} desc={tw(HEAD_DESC)} meta={meta} view={view} onView={setView} industries={b?.rows ?? []} show={show} onShow={setShow}
         side={null} more={b ? <MoreMenu ask={askMenu} onAsked={() => setAskMenu(null)} items={menuItems} /> : null} />
       {pending && show === "industries" && <p className="sp-note sp-pending">{pending}</p>}
@@ -133,7 +135,7 @@ export function SectorPulsePage() {
             ...(hasYours ? [{ key: "yours", label: tw("Your industries"), line: tw("How your industries are doing"), dot: yoursChanged, content: <YourIndustries b={b} h={h} symbols={symbols} signedIn={!!user} heldShares={heldShares} /> }] : []),
             { key: "all", label: sectorsView ? "All sectors" : "All groups", line: "By state · Map · Over time", dot: anyChanged, content: (
               <SxBox id="sx-all" store="finlit-sx-box-all" param="tab" label={allLabel} sub="3 ways to look · press one" tabs={[
-                { key: "state", label: "By state", content: <ByState b={b} mine={mine} /> },
+                { key: "state", label: "By state", content: <ByState b={b} mine={mine} h={h} /> },
                 { key: "map", label: "Map", content: mq.data ? <SectorMap m={mq.data} b={b} mine={mine} /> : <div className="sp-sec"><p className="sp-empty">{mq.isLoading ? "Loading the map…" : tw("The map is not available right now.")}</p></div> },
                 { key: "time", label: "Over time", content: h ? <MoodWeeks h={h} /> : <div className="sp-sec"><p className="sp-empty">{hq.isLoading ? "Loading the history…" : "The history is not available right now."}</p></div> },
               ]} />) },
@@ -151,7 +153,10 @@ export function SectorPulsePage() {
       {b && view === "full" && (
         <TtkMode.Provider value="pill"><WhyFold.Provider value={firstVisit}>
           {/* task #333 (file 30, Full table): two callouts, then one box with a switch (its bar is the frozen one), then the closed row "Too small for a reading" */}
-          <SxBox id="sx-full" store="finlit-sx-box-full" label={allLabel} sub="3 ways to look · press one" ttk={<FullCards b={b} h={h} />} tabs={[
+          {/* task #537 T (G5): the full table's views as the page's "On this page" bar, the same bar as the Simple view's; the view tabs leave the section header */}
+          <FullBar views={[{ key: "every", label: "Every number" }, ...(h ? [{ key: "six", label: "Six months, week by week" }] : []), { key: "standouts", label: "Standout stocks", count: b.leader_flags?.length ?? null }]}
+            cur={fullTab ?? "every"} onPick={setFullTab} target="sx-full" />
+          <SxBox id="sx-full" store="finlit-sx-box-full" label={allLabel} sub="3 ways to look · press one" ttk={<FullCards b={b} h={h} />} value={fullTab ?? undefined} onChange={setFullTab} tabs={[
             { key: "every", label: "Every number", content: <PulseTable b={b} h={h} mine={mine} /> },
             ...(h ? [{ key: "six", label: "Six months, week by week", content: <SixMonths h={h} /> }] : []),
             { key: "standouts", label: `Standout stocks${b.leader_flags ? ` (${b.leader_flags.length})` : ""}`, content: <StandoutsFull b={b} mine={mine} /> },

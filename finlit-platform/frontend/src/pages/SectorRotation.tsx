@@ -24,6 +24,7 @@ import { prefs, usePrefs } from "../lib/prefs";
 import { installEvenGaps } from "../lib/rotationGaps";
 import { TOP_BARS, installStickyHeads } from "../lib/stickyHeads";
 import { TabGroup } from "../components/TabGroup";
+import { FullBar } from "../components/sectors/pack/FullParts";
 import { SpxHeads, StepNumber } from "../components/sectors/pack/SecHead";
 import { AlertBell } from "../components/sectors/pack/SectorAlert";
 import { Blank } from "../components/sectors/Parts";
@@ -130,6 +131,9 @@ export function SectorRotationPage() {
   const [whyOpen] = useState(firstVisit);
   const [allTab, setAllTab] = useBoxTab("all", params, setParams), [chgTab, setChgTab] = useBoxTab("chg", params, setParams);
   const [chkTab, setChkTab] = useBoxTab("chk", params, setParams), [fullTab, setFullTab] = useBoxTab("full", params, setParams);
+  // L3: a link to a row of the ranking (an industry chosen in an opened sector) shows the Ranking view
+  const openAsked = params.get("open");
+  useEffect(() => { if (openAsked && fullTab !== "ranking") setFullTab("ranking"); }, [openAsked]);   // eslint-disable-line react-hooks/exhaustive-deps
   const m = q.data;
   useEffect(() => { document.documentElement.style.setProperty("--pzn-stick", "70px"); }, []);
   // task #449 (03 §1, §4): every table keeps even gaps between its columns, and a long table's header row stays in view under the bars stuck at the top
@@ -203,7 +207,7 @@ export function SectorRotationPage() {
   </> : null;
 
   return (
-    <SpxHeads.Provider value={true}><div ref={pageRef} className="wrap sx sp rp sx-new r49" data-testid="sector-rotation">
+    <SpxHeads.Provider value={true}><div ref={pageRef} className={"wrap sx sp rp sx-new r49" + (m && view === "full" ? " spx-fullbar-on" : "")} data-testid="sector-rotation">
       <PackHead page="rotation" title={TITLE} desc={rw(HEAD_DESC)} meta={meta} view={view} onView={setView} industries={m?.rows ?? []} show={show} onShow={setShow} findHint={sectors ? "A sector, e.g. Healthcare" : "An industry, e.g. Banks"} side={null} more={more} />
       {pending && show === "industries" && <p className="sp-note sp-pending">{pending}</p>}
       {(q.isLoading || !ready) && <div className="sx-skel sp-sec" role="status" aria-label="Loading the rotation readings" />}
@@ -237,6 +241,8 @@ export function SectorRotationPage() {
       </>}
       {m && view === "full" && <>
         <div className="r49-fullttk"><TtkPill items={rwCards(fullCards(m).slice(0, 2))} /></div>
+        {/* task #537 T (G5): the full table's views as the page's bar, the same bar as the Simple view's; the view tabs leave the section header */}
+        <FullBar rot target="sx-full" cur={fullTab} onPick={setFullTab} views={[{ key: "ranking", label: "Ranking" }, { key: "six", label: "Six months of ranks" }, { key: "twelve", label: "12-week change" }, { key: "next", label: "May change next week", count: mayMoveRows(m).length }]} />
         <div className="sx-box sx-box-full" data-box="full" id="sx-full">
           <TabGroup inHead className="sx-bar sx-bar-stick" title={sectors ? "Every ranked sector, every number" : `All ${m.rows.length} groups, every number`} noun="tables" hint="press one" label="Full table" next={false} value={fullTab} onChange={setFullTab} views={[
             { key: "ranking", label: "Ranking", content: <RankingRot m={m} mine={mine} pulse={pulse} bell={bell} wal={wal} /> },

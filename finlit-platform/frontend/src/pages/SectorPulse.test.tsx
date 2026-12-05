@@ -128,7 +128,7 @@ describe("Sector Pulse, Full table view (pack 06)", () => {
     const rows = () => document.querySelectorAll(".sp-full .sp-row").length;
     expect(rows()).toBe(38);
     const show = screen.getByRole("group", { name: "Show" });
-    fireEvent.click(within(show).getByRole("button", { name: "Sold off 21" }));   // task #448 (03 §7): a plain count, never "· 21"
+    fireEvent.click(within(show).getByRole("button", { name: "Below trend 21" }));   // task #448 (03 §7): a plain count, never "· 21"; task #537 T: the new word
     expect(rows()).toBe(21);
     fireEvent.click(within(show).getByRole("button", { name: "Losing steam 2" }));
     expect(rows()).toBe(2);
@@ -139,9 +139,11 @@ describe("Sector Pulse, Full table view (pack 06)", () => {
   it("draws one row of Friday squares per industry with a reading, today's column outlined", () => {
     at("/sectors?view=full");
     fireEvent.click(screen.getByRole("tab", { name: /Six months, week by week/ }));
-    const six = screen.getByRole("img", { name: /industries' state at \d+ Friday closes/ });
-    expect(six.querySelectorAll("g").length).toBe(38);
-    expect(six.querySelectorAll(".sp-fri-now").length).toBe(1);
+    // task #537 T (H5): a grid, one row per industry, one square per Friday close, this week's column outlined
+    const six = screen.getByRole("table", { name: /industries' state at \d+ Friday closes/ });
+    expect(six.querySelectorAll(".spx-six-r:not(.spx-six-mh)").length).toBe(38);
+    expect(six.querySelectorAll(".spx-six-mh .is-now").length).toBe(1);
+    six.querySelectorAll(".spx-six-r:not(.spx-six-mh)").forEach((r) => expect(r.querySelectorAll("i.is-now").length).toBe(1));
     expect(screen.getByRole("button", { name: "Hide: Six months of every industry" })).toBeTruthy();
   });
 });

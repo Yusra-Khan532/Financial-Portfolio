@@ -53,8 +53,10 @@ export type BoxTab = { key: string; label: string; isNew?: boolean; content: Rea
 const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const write = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private window: not remembered */ } };
 
-export function SxBox({ id, label, sub, tabs, param, store, ttk }: { id: string; label: string; sub: string; tabs: BoxTab[]; param?: string; store: string;
-  /** task #448 (01 §4, 07 B2): things to know beside the tab bar, outside the tab list (a tablist holds only tabs) */ ttk?: ReactNode }) {
+export function SxBox({ id, label, sub, tabs, param, store, ttk, value, onChange }: { id: string; label: string; sub: string; tabs: BoxTab[]; param?: string; store: string;
+  /** task #448 (01 §4, 07 B2): things to know beside the tab bar, outside the tab list (a tablist holds only tabs) */ ttk?: ReactNode;
+  /** task #537 T (G5): a full table's views picked from the page's "On this page" bar: the view shown (`value`) and each change of it (`onChange`, also on first show) */
+  value?: string; onChange?: (k: string) => void }) {
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   const [root, setRoot] = useState<HTMLDivElement | null>(null);
   const spx = useSpxHeads();
@@ -63,11 +65,13 @@ export function SxBox({ id, label, sub, tabs, param, store, ttk }: { id: string;
   const asked = param ? params.get(param) : null, saved = read(store);
   const initial = asked && keys.includes(asked) ? asked : saved && keys.includes(saved) ? saved : keys[0];
   const [open, setOpen] = useState(initial);
-  const cur = keys.includes(open) ? open : keys[0];
+  const cur = value && keys.includes(value) ? value : keys.includes(open) ? open : keys[0];
   const [seen, setSeen] = useState<Set<string>>(() => new Set([cur]));
+  useEffect(() => { if (value && keys.includes(value) && value !== open) { setOpen(value); setSeen((s) => new Set(s).add(value)); write(store, value); } }, [value]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { onChange?.(cur); }, [cur]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (asked && keys.includes(asked) && asked !== open) { setOpen(asked); setSeen((s) => new Set(s).add(asked)); } }, [asked]);   // eslint-disable-line react-hooks/exhaustive-deps
   const pick = (k: string) => {
-    setOpen(k); setSeen((s) => new Set(s).add(k)); write(store, k);
+    setOpen(k); setSeen((s) => new Set(s).add(k)); write(store, k); onChange?.(k);
     if (param) { const p = new URLSearchParams(params); if (k === keys[0]) p.delete(param); else p.set(param, k); setParams(p, { replace: true }); }
   };
   const onKey = (e: React.KeyboardEvent, i: number) => {
