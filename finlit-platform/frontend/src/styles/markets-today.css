@@ -2,7 +2,7 @@
    Scoped to .mkt (class prefix mkt-, checked unused elsewhere). Works at every width; drawn for phones first. */
 /* task #542, items 19 and 39: the standard page width (the site's .wrap) and the standard page header card (PageHeader); two columns on a wide screen */
 .mkt { padding-top: 10px; padding-bottom: 16px; }
-.mkt-cols { display: grid; gap: 0 28px; }
+.mkt-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 28px; }   /* one column that never grows past the page (an auto column took the chart's width: 1,454 px sideways at 390 px) */
 @media (min-width: 1100px) {
   .mkt-cols { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
   .mkt-col > .mkt-sec:first-child { margin-top: 0; }

@@ -48,6 +48,7 @@ describe("task #542: Markets today", () => {
   it("item 39: the standard width (no 760 px column) and two columns on a wide screen", () => {
     const css = src("styles/markets-today.css");
     expect(css).not.toMatch(/\.mkt \{[^}]*max-width: 760px/);
+    expect(css).toMatch(/\.mkt-cols \{ display: grid; grid-template-columns: minmax\(0, 1fr\);/);   // a phone: one column held to the page (an auto column grew with the chart)
     expect(css).toMatch(/@media \(min-width: 1100px\) \{\s*\.mkt-cols \{ grid-template-columns: minmax\(0, 1\.35fr\) minmax\(0, 1fr\);/);
     draw();
     expect(document.querySelectorAll(".mkt-cols > .mkt-col")).toHaveLength(2);
