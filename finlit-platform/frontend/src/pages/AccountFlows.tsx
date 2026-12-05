@@ -53,7 +53,7 @@ export function ForgotPassword() {
         <p className="muted" style={{ margin: "0 0 14px" }}>Enter your email and we will send you a 6-digit code to choose a new password.</p>
         <label>Email address<input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
         {m.isError && <div className="formerr" role="alert">{msg(m.error)}</div>}
-        <button className="btn primary lg" style={{ width: "100%" }} disabled={m.isPending}>{m.isPending ? "Sending…" : "Send the code"}</button>
+        <div className="auth-submit"><button className="btn primary lg" style={{ width: "100%" }} disabled={m.isPending}>{m.isPending ? "Sending…" : "Send the code"}</button></div>
       </form>
     </Shell>
   );
@@ -89,8 +89,8 @@ function ResetWithCode() {
           <PasswordField label="New password" value={pw} onChange={setPw} autoComplete="new-password" hint />
           <PasswordField label="Repeat new password" value={again} onChange={setAgain} autoComplete="new-password" />
           {(local || m.isError) && <div className="formerr" role="alert">{local || msg(m.error)}</div>}
-          <button className="btn primary lg" style={{ width: "100%" }} disabled={m.isPending}>{m.isPending ? "Saving…" : "Change password"}</button>
-          <p style={{ margin: "14px 0 0", fontSize: "var(--fs-14)" }}>
+          <div className="auth-submit"><button className="btn primary lg" style={{ width: "100%" }} disabled={m.isPending}>{m.isPending ? "Saving…" : "Change password"}</button></div>
+          <p className="auth-alt">
             <button type="button" className="linkbtn" disabled={!email.trim() || again_.isPending} onClick={() => again_.mutate()}>{cancelled ? "Send a new code" : "Did not get it? Send a new code"}</button>
           </p>
         </form>
@@ -115,7 +115,7 @@ export function ResetPassword() {
           <PasswordField label="New password" value={pw} onChange={setPw} autoComplete="new-password" hint />
           <PasswordField label="Repeat new password" value={again} onChange={setAgain} autoComplete="new-password" />
           {(local || m.isError) && <div className="formerr" role="alert">{local || msg(m.error)}</div>}
-          <button className="btn primary lg" style={{ width: "100%" }} disabled={m.isPending}>{m.isPending ? "Saving…" : "Change password"}</button>
+          <div className="auth-submit"><button className="btn primary lg" style={{ width: "100%" }} disabled={m.isPending}>{m.isPending ? "Saving…" : "Change password"}</button></div>
         </form>
       )}
     </Shell>

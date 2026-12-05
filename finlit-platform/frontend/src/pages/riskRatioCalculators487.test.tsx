@@ -260,7 +260,7 @@ describe("task #487 sections 4 and 5: the results", () => {
     expect(document.querySelector(".rrc-in")!.nextElementSibling).toBe(res());
     expect(css).toMatch(/\.rrc-main \{ display: grid; grid-template-columns: minmax\(0, 56fr\) minmax\(0, 44fr\);/);
     expect(css).toMatch(/@media \(min-width: 1101px\) and \(min-height: 700px\) \{ \.rrc-page \.rrc-main > \.rrc-in \{ position: sticky; top: 126px;/);
-    expect(css).toMatch(/@media \(max-width: 1100px\) \{\s*\.rrc-main, \.rrc-method \{ grid-template-columns: minmax\(0, 1fr\); \}/);
+    expect(css).toMatch(/@media \(max-width: 1100px\) \{\s*\.rrc-main \{ grid-template-columns: minmax\(0, 1fr\); \}/);   // the methodology is one column at every width since task #516
   });
 });
 

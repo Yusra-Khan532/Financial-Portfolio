@@ -113,6 +113,18 @@ export function Schemes({ ids, funds, onAdd, onRemove, onCopy, tray, onUseTray }
 // ------------------------------------------------------------------------------------------------ 4 comparison overview
 
 const INSIGHT_TIP: Record<Insight["key"], TipText> = { ret1y: TIPS.y1, vol3y: TIPS.vol3y, fall: TIPS.fall, score: TIPS.score };
+const INSIGHT_ORDER: Record<Insight["key"], string> = { ret1y: "highest first", vol3y: "lowest first", fall: "smallest fall first", score: "highest first" };
+/** Task #518: the other compared schemes under the named one, in the tile's order, so every tile shows where each scheme stands and the tiles (one height,
+ *  the tallest's) have no empty middle. Locked: each scheme with a lock, as its score is in the plan. */
+function Others({ it }: { it: Insight }) {
+  if (!it.others.length) return null;
+  return (
+    <ul className="fcx-kr" aria-label={it.locked ? "Compared schemes, each scored in the Gold plan" : `The other compared schemes, ${INSIGHT_ORDER[it.key]}`}>
+      {it.others.map((o) => <li key={o.code}><Swatch i={o.idx} w={18} /><span>{o.name}</span>
+        {o.text == null ? <b className="fcx-kr-lock"><Icon name="lock" /><span className="sr-only">Score in the Gold plan</span></b> : <b>{o.text}</b>}</li>)}
+    </ul>
+  );
+}
 export function Overview({ items }: { items: Insight[] }) {
   return (
     <section className="fcx-sec" aria-labelledby="fcx-ov-h" id="fcx-overview">
@@ -121,10 +133,11 @@ export function Overview({ items }: { items: Insight[] }) {
       <ul className="fcx-kpis">{items.map((it) => (
         <li key={it.key} className="fcx-kpi" data-k={it.key}>
           <span className="fcx-kt">{it.title} <Tip t={INSIGHT_TIP[it.key]} /></span>
-          {it.locked ? <><b className="fcx-kv faint"><Icon name="lock" /> Gold plan</b><span className="fcx-kn">{it.note} <Link to="/plans">See plans</Link></span></>
+          {it.locked ? <><b className="fcx-kv faint"><Icon name="lock" /> Gold plan</b><Others it={it} /><span className="fcx-kn">{it.note} <Link to="/plans">See plans</Link></span></>
             : it.value == null ? <><b className="fcx-kv faint">—</b><span className="fcx-kn">No compared scheme has this figure.</span></>
             : <><b className={"fcx-kv" + (it.key === "ret1y" || it.key === "fall" ? (it.value < 0 ? " fcx-neg" : it.value > 0 ? " fcx-pos" : "") : "")}>{it.text}</b>
               <span className="fcx-kf">{it.funds.map((f) => <span key={f.code}><Swatch i={f.idx} w={18} />{f.name}</span>)}</span>
+              <Others it={it} />
               <span className="fcx-kn">{it.funds.length > 1 ? "Level to 2 decimals. " : ""}{it.note}</span></>}
           {!it.locked && it.missing.length > 0 && it.value != null && (it.key === "score"
             ? <span className="fcx-km">No score: {it.missing.map((m) => m.name).join(", ")}. The reasons are in the score cards below.</span>
