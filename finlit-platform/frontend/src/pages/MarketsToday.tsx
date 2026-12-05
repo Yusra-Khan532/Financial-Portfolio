@@ -10,7 +10,7 @@ import { useIndices } from "../lib/indices";
 import { useLevels } from "../lib/markets";
 import { useFlows } from "../lib/flows";
 import { useIpos, type Ipo } from "../lib/ipo";
-import { useSectorBoard } from "../lib/sectors";
+import { useSectorBoard, useSectorsOpen } from "../lib/sectors";
 import { useResultsCalendar } from "../lib/resultsCalendar";
 import { useFeed } from "../lib/feed";
 import { MINUS, nf } from "../lib/format";
@@ -85,7 +85,8 @@ function IndexChips() {
 /** The four states that move, in Sector Pulse's own colours (sectors.css; the card wears .sx so they apply in both themes). */
 const MOOD: [string, string[], string][] = [["Bouncing back", ["Thrust C", "Thrust CAP"], "var(--sx-c-bd)"], ["Rising together", ["Confirmed"], "var(--sx-confirmed-bd)"], ["Below trend", ["Washout"], "var(--sx-washout-bd)"], ["Losing steam", ["Fading"], "var(--sx-fading-bd)"]];
 function MoodCard() {
-  const b = useSectorBoard("sectors");
+  const b = useSectorBoard("sectors"), open = useSectorsOpen();
+  if (!open) return <div className="mkt-card"><p className="mkt-why">Sector Pulse is part of the Gold and Platinum plans. <Link to="/plans">See plans →</Link></p></div>;   // 5 Dec 2026 (owner): Gold and Platinum only
   if (b.isLoading) return <div className="mkt-card mkt-skel" aria-busy="true" />;
   if (!b.data) return <div className="mkt-card"><p className="mkt-why">Sector Pulse is not available right now.</p></div>;
   const d = b.data, total = d.rows.length, seg = MOOD.map(([l, keys, c]) => [l, keys.reduce((n, k) => n + ((d.counts as Record<string, number>)[k] ?? 0), 0), c] as const);

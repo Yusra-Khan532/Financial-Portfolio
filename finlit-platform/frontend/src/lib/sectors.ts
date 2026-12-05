@@ -4,6 +4,8 @@
 // The pages describe price and breadth data; they never advise.
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "./api";
+import { useSectorsOpen } from "./sectorAccess";
+export { useSectorsOpen };
 import { MINUS, dateIN } from "./format";
 
 export type StateName = "Thrust C" | "Thrust CAP" | "Confirmed" | "Washout" | "Fading" | "Neutral";
@@ -105,11 +107,13 @@ const STALE = 5 * 60_000;
 /** "Show: Sectors | Industries" (task #192): which grouping a Sector Pulse / Rotation view reads. The API takes ?show=sectors for NSE's 22 sectors; Industries is its default. */
 export type Show = "sectors" | "industries";
 export const showQuery = (show: Show, first = true): string => (show === "sectors" ? `${first ? "?" : "&"}show=sectors` : "");
-export const useSectorBoard = (show: Show = "industries", enabled = true) => useQuery<Board, ApiError>({ queryKey: ["sectors", "board", show], queryFn: () => apiGet<Board>("/api/sectors" + showQuery(show)), staleTime: STALE, retry, enabled });
-export const useSectorPage = (slug: string, show: Show = "industries") => useQuery<IndustryPage, ApiError>({ queryKey: ["sectors", "page", slug, show], queryFn: () => apiGet<IndustryPage>(`/api/sectors/${encodeURIComponent(slug)}` + showQuery(show)), staleTime: STALE, retry, enabled: !!slug });
+/** 5 Dec 2026 (owner): Sector Pulse and Sector Rotation are for the Gold and Platinum plans (and administrators) only; the server answers 403 plan_required
+ *  below that, so no sector reading is asked for there. Outside the app's provider (a part a test renders on its own) it reads as open, as before. */
+export const useSectorBoard = (show: Show = "industries", enabled = true) => { const open = useSectorsOpen(); return useQuery<Board, ApiError>({ queryKey: ["sectors", "board", show], queryFn: () => apiGet<Board>("/api/sectors" + showQuery(show)), staleTime: STALE, retry, enabled: enabled && open }); };
+export const useSectorPage = (slug: string, show: Show = "industries") => { const open = useSectorsOpen(); return useQuery<IndustryPage, ApiError>({ queryKey: ["sectors", "page", slug, show], queryFn: () => apiGet<IndustryPage>(`/api/sectors/${encodeURIComponent(slug)}` + showQuery(show)), staleTime: STALE, retry, enabled: open && !!slug }); };
 export const useSectorStatus = () => useQuery<SectorStatus, ApiError>({ queryKey: ["sectors", "status"], queryFn: () => apiGet<SectorStatus>("/api/sectors/status"), staleTime: 60_000, retry });
-export const useStockSector = (symbol: string, enabled = true) =>
-  useQuery<StockSector, ApiError>({ queryKey: ["sectors", "stock", symbol], queryFn: () => apiGet<StockSector>(`/api/technicals/${encodeURIComponent(symbol)}/sector`), staleTime: STALE, retry, enabled: enabled && !!symbol });
+export const useStockSector = (symbol: string, enabled = true) => { const open = useSectorsOpen();
+  return useQuery<StockSector, ApiError>({ queryKey: ["sectors", "stock", symbol], queryFn: () => apiGet<StockSector>(`/api/technicals/${encodeURIComponent(symbol)}/sector`), staleTime: STALE, retry, enabled: open && enabled && !!symbol }); };
 
 /** The sentence a blank shows when a request failed: the server's own reason when it gave one ("Sector data is not loaded yet: ..."), else a plain line. */
 export function failureText(e: unknown): string {

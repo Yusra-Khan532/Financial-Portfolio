@@ -3,6 +3,7 @@
 // plan does not include arrives null with its reason and is said in words. Describes price and breadth data; never advice. Styles: styles/sectors-pack.css.
 import { useMemo, useRef, useState } from "react";
 import { useEvenGaps } from "../lib/evenGaps";
+import { SectorGoldOnly } from "../components/sectors/SectorGoldOnly";
 import { useSearchParams } from "react-router";
 import { useDocTitle } from "../lib/title";
 import { allSectors, groupsParen, groupsSplit, sectorsLine } from "../lib/pulsePack";
@@ -50,7 +51,7 @@ const WEEKDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 /** The page, with the sector pages' note kinds (Heads-up, Worth watching: dev-47 G7, task #537). */
 export function SectorPulsePage() {
-  return <SectorKindWords><SectorPulseBody /></SectorKindWords>;
+  return <SectorGoldOnly title={TITLE} description={HEAD_DESC}><SectorKindWords><SectorPulseBody /></SectorKindWords></SectorGoldOnly>;
 }
 function SectorPulseBody() {
   useDocTitle(TITLE, tw(DESC));

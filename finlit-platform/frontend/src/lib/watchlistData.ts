@@ -19,7 +19,7 @@ import { useLeadershipList, type Leadership, type LeadRun } from "./leadership";
 import { isReady, useOverview, type OverviewHolding } from "./portfolioOverview";
 import { useUniverse } from "./screener";
 import { useClassifications } from "./taxonomy";
-import { useSectorBoard } from "./sectors";
+import { useSectorBoard, useSectorsOpen } from "./sectors";
 import { useRotationMap } from "./rotation";
 import { useBoard } from "../discovery/model";
 import { pulseSay, pulseWord } from "./pulseWords";
@@ -87,7 +87,7 @@ export function useWatchData({ symbols, meta, view, open, gold, signedIn }: { sy
   const key = [...symbols].sort().join(",");
   const mem = useQuery({ queryKey: ["sectors", "membership", key], enabled: on, staleTime: 10 * 60_000, retry: 1,
     queryFn: () => apiGet<{ date: string; groups: Record<string, { slug: string; name: string }> }>(`/api/sectors/membership?symbols=${encodeURIComponent(key)}`) });
-  const board = useSectorBoard("industries", on);
+  const board = useSectorBoard("industries", on), sectorsOpen = useSectorsOpen();
   const rot = useRotationMap("industries", on);
   const disc = useBoard();
   const scr = useQuery({ queryKey: ["screener", "membership", key], enabled: on && gold, staleTime: 10 * 60_000, retry: 1,
@@ -176,7 +176,7 @@ export function useWatchData({ symbols, meta, view, open, gold, signedIn }: { sy
     },
     chart: (s: string) => charts[symbols.indexOf(s)]?.data?.series ?? null,
     prismLocked: !!ov.data && ov.data.model !== "prism",
-    sectorsLocked: !!board.data && !board.data.rows,
+    sectorsLocked: !sectorsOpen || (!!board.data && !board.data.rows),   // 5 Dec 2026 (owner): Sector Pulse and Rotation are Gold and Platinum only
     pricesAt: quoteTimes.length ? quoteTimes[quoteTimes.length - 1] : null,
     sectorsDate: board.data?.date_label ?? rot.data?.date ?? null,
     rotDate: rot.data?.date ?? null,

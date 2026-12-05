@@ -11,7 +11,9 @@ import { Link } from "react-router";
 import { LockedBlock } from "../../components/sectors/Parts";
 import { BoxChip, Cards, StateChip, Tip } from "../../components/sectors/pack/Common";
 import { WORD, keyOf, short } from "../../lib/pulsePack";
-import { failureText, useSectorPage, useStockSector, type IndustryPage, type RankedStock } from "../../lib/sectors";
+import { failureText, useSectorPage, useSectorsOpen, useStockSector, type IndustryPage, type RankedStock } from "../../lib/sectors";
+import { Gate, OpenAccess } from "../../components/Gate";
+import { SECTOR_GOLD_POINTS } from "../../components/sectors/SectorGoldOnly";
 import { useRotationCard } from "../../lib/rotation";
 import { useLeadershipHistory } from "../../lib/leadership";
 import { capBucket } from "../../lib/capBuckets";
@@ -37,8 +39,33 @@ import { TabGroup } from "../../components/TabGroup";
 const sp = (x: number | null | undefined, dp = 1, unit = "%") => (x == null ? "–" : `${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(dp)}${unit}`);
 const size = (cr: number | null | undefined) => capBucket(cr ?? null)?.label.replace(" cap", "") ?? "–";
 
+const shortCo = (name: string) => name.replace(/\s+(industries|limited|ltd\.?|corporation|corp\.?|company)\b.*$/i, "").trim() || name;
+const FOOT = "Describes past prices, breadth and the screener's figures; not a recommendation. Information only, not investment advice.";
+
+/** 5 Dec 2026 (owner: "the sector feature should only be accessed through Gold and Platinum users"): the Industry section is Sector Pulse and Sector
+ *  Rotation's reading of this company, so below the Gold tier it is its heading and a lock card, and none of its readings is asked for. The free example
+ *  company is no exception (the server answers 403 there too), so the lock is drawn even where the rest of the report is open. */
 export function WhereStands({ symbol, name }: { symbol: string; name: string }) {
-  const short1 = name.replace(/\s+(industries|limited|ltd\.?|corporation|corp\.?|company)\b.*$/i, "").trim() || name;
+  return useSectorsOpen() ? <WhereStandsOpen symbol={symbol} name={name} /> : <WhereStandsLocked name={name} />;
+}
+
+function WhereStandsLocked({ name }: { name: string }) {
+  const short1 = shortCo(name);
+  return (
+    <section className="block sp ws" aria-label={`${short1}'s industry`} data-testid="where-stands">
+      <SectionHead id="sector" no="Industry" icon="layers" tier="gold" sub={`Its industry against the others, ${short1}'s place inside it, and the industry in numbers.`} />
+      <OpenAccess.Provider value={false}>
+        <Gate tier="gold" title="Sector Pulse and Sector Rotation" points={SECTOR_GOLD_POINTS}>
+          <div className="sp-sec ws-head"><p className="sp-note">Layout only. The industry's state, its place against the other industries, {short1}'s rank inside it and the industry in numbers appear here.</p></div>
+        </Gate>
+      </OpenAccess.Provider>
+      <p className="sp-note ws-foot">{FOOT}</p>
+    </section>
+  );
+}
+
+function WhereStandsOpen({ symbol, name }: { symbol: string; name: string }) {
+  const short1 = shortCo(name);
   const secQ = useStockSector(symbol), sec = secQ.data ?? null;
   const g = sec?.group ?? null, locked = !!sec?.locked?.stock;
   const page = useSectorPage(g?.slug ?? "").data ?? null;   // null while loading or without an industry
@@ -72,7 +99,7 @@ export function WhereStands({ symbol, name }: { symbol: string; name: string }) 
         {secQ.isError && <p className="sp-note" role="status" data-testid="sector-blank">{failureText(secQ.error)}</p>}
         {!secQ.isError && (!g ? <p className="sp-note">{sec?.note ?? "NSE has not given this stock an industry yet, so there is no industry reading to show."}</p> : <IndustryTabs name={short1} symbol={symbol} sec={sec!} locked={locked} page={page} rot={rot} />)}
       </div>
-      <p className="sp-note ws-foot">Describes past prices, breadth and the screener's figures; not a recommendation. Information only, not investment advice.</p>
+      <p className="sp-note ws-foot">{FOOT}</p>
     </section>
   );
 }

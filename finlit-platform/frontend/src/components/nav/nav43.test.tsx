@@ -67,6 +67,8 @@ describe("the pack's page list (data/pages.json), word for word", () => {
     const dash = GROUPS.find((g) => g.id === "dash")!;
     expect([DASHBOARD.label, DASHBOARD.to, DASHBOARD.sub]).toEqual([dash.label, dash.link, dash.description]);
   });
+  // 5 Dec 2026 (owner: "the sector feature should only be accessed through Gold and Platinum users"): Gold marks added after the pack
+  const GOLD_SINCE = new Set(["/sectors", "/sectors/rotation"]);
   it("every page: its name, its link, its i text and its order; NEW and the Gold mark where the pack marks them", () => {
     for (const g0 of GROUPS.filter((x) => x.id !== "dash")) {
       const g = { ...g0, pages: g0.pages.filter((p) => !OFF_MENU.has(p.link ?? "")) };   // task #484
@@ -78,7 +80,7 @@ describe("the pack's page list (data/pages.json), word for word", () => {
       for (const p of g.pages) {
         const m = s.pages.find((x) => x.label === NAME(p.name))!;
         expect(MENU_NEW.has(m.to), p.name).toBe(p.badge === "new");
-        expect(!!m.gold, p.name).toBe(p.badge === "gold");
+        expect(!!m.gold, p.name).toBe(p.badge === "gold" || GOLD_SINCE.has(m.to));
       }
     }
     expect(HELP.pages.map((p) => p.action)).toEqual(["query", "feedback"]);   // "they have no link: they open the existing forms"
