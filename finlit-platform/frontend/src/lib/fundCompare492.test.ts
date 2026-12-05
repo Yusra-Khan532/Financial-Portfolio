@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import type { CompareFund } from "./mf";
 import type { ScoreItem } from "./mfScore";
-import { ADVICE_WORDS, extreme, overview, pctSigned, rebasedEnd, scoreWhy } from "./fundCompare492";
+import { ADVICE_WORDS, extreme, othersOf, overview, pctSigned, rebasedEnd, scoreWhy } from "./fundCompare492";
 
 const r = (value: number | null, why: string | null = null, from: string | null = "2025-12-02") => ({ value, kind: "absolute" as const, from, why });
 const fund = (code: number, name: string, o: { y1?: number | null; y1why?: string | null; vol3y?: number | null; dd?: number | null; option?: string } = {}): CompareFund => ({
@@ -74,6 +74,34 @@ describe("the overview tiles pick from figures already on the page", () => {
     for (const t of all) expect(`${t.title} ${t.text} ${t.note} ${t.missing.map((m) => m.why).join(" ")}`).not.toMatch(ADVICE_WORDS);
     expect("These are highlights of past data, not recommendations.").not.toMatch(ADVICE_WORDS);
     for (const bad of ["Best fund", "the winner", "Buy now", "You should switch", "a top pick"]) expect(bad).toMatch(ADVICE_WORDS);
+  });
+});
+
+describe("task #518: the other compared schemes in each tile", () => {
+  const W = (code: number, idx: number, v: number | null) => ({ code, name: "S" + code, idx, v });
+  it("puts the ones the tile names first aside and lists the rest in the tile's order, the figures as the tile writes them", () => {
+    const rows = [W(1, 0, 3), W(2, 1, null), W(3, 2, 7.5), W(4, 3, -2)];
+    expect(othersOf(rows, [{ code: 3, name: "S3", idx: 2 }], "max", pctSigned)).toEqual([{ code: 1, name: "S1", idx: 0, text: "+3.00%" }, { code: 4, name: "S4", idx: 3, text: "−2.00%" }]);
+    expect(othersOf(rows, [{ code: 4, name: "S4", idx: 3 }], "min", (v) => v.toFixed(1)).map((o) => o.text)).toEqual(["3.0", "7.5"]);
+    expect(othersOf([W(1, 0, 5), W(2, 1, 5), W(3, 2, 9)], [{ code: 3, name: "S3", idx: 2 }], "max", String).map((o) => o.code)).toEqual([1, 2]);   // equal: page order
+  });
+  it("fills every tile from the same schemes: 2, 3 and 4 compared, tied leaders never listed twice, locked lists every scheme without a figure", () => {
+    const F4 = [fund(1, "A", { y1: 1, vol3y: 10, dd: -30 }), fund(2, "B", { y1: 2, vol3y: 12, dd: -20 }), fund(3, "C", { y1: 2, vol3y: 11, dd: -25 }), fund(4, "D", { y1: -1, vol3y: null, dd: -40 })];
+    for (const n of [2, 3, 4]) {
+      const o = overview(F4.slice(0, n), F4.slice(0, n).map((f) => f.name), [score(1, 50), score(2, 60)], false);
+      for (const t of o) {
+        const named = new Set(t.funds.map((f) => f.code)), listed = t.others.map((x) => x.code), lacking = t.missing.map((m) => m.code);
+        expect(listed.some((c) => named.has(c))).toBe(false);
+        expect([...named, ...listed, ...lacking].sort()).toEqual(F4.slice(0, n).map((f) => f.code).sort());   // every scheme once: named, listed or "not counted"
+      }
+    }
+    const o = overview(F4, F4.map((f) => f.name), [score(1, 50), score(2, 60)], false);
+    expect(o[0].funds.map((f) => f.code)).toEqual([2, 3]); expect(o[0].others.map((x) => [x.code, x.text])).toEqual([[1, "+1.00%"], [4, "−1.00%"]]);
+    expect(o[1].others.map((x) => x.text)).toEqual(["11.00%", "12.00%"]);
+    expect(o[2].others.map((x) => x.text)).toEqual(["−25.00%", "−30.00%", "−40.00%"]);
+    expect(o[3].others.map((x) => x.text)).toEqual(["50.0"]);
+    const locked = overview(F4, F4.map((f) => f.name), null, true)[3];
+    expect(locked.others.map((x) => [x.name, x.text])).toEqual([["A", null], ["B", null], ["C", null], ["D", null]]);
   });
 });
 

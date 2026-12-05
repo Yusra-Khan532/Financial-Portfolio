@@ -70,7 +70,7 @@ export type FundDetail = Facts & {
   family: { code: number; name: string; plan: string; optionClass: string; option: string; nav: number | null; navDate: string | null; active: boolean }[];
   notAvailable?: { items: string[]; reasons?: Record<string, string>; why: string } | null;   // task #281: only what is missing for this scheme; null when nothing is
   growthReturns?: GrowthReturns | null; growthReturnsWhy?: string | null;   // task #281: an IDCW option's same-plan Growth option, labelled
-  /** task #484: the SIP return (XIRR) over 3 and 5 years (the list's and the screener's figures), each blank with its reason; absent in an older cached page */
+  /** task #484: the SIP return (XIRR) over 3 and 5 years (the Mutual funds list's figures; task #530 took them off the screener), each blank with its reason; absent in an older cached page */
   sip?: { "3y": SipFig; "5y": SipFig; asOf: string | null } | null;
 };
 export type SipFig = { value: number | null; why: string | null };
@@ -436,12 +436,13 @@ export function niceTicks(lo: number, hi: number, n = 4): number[] {
 }
 const dayNum = (iso: string) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86_400_000;
 /** Lines for a time-scaled chart (x by date, not by index, so funds with different start days line up). Pure: no DOM. */
-export function buildLines(series: LineSeries[], W: number, H: number, pad = { l: 52, r: 16, t: 14, b: 28 }) {
+export function buildLines(series: LineSeries[], W: number, H: number, pad = { l: 52, r: 16, t: 14, b: 28 }, domain?: [number, number]) {
   const pts = series.flatMap((s) => s.t.map((t, i) => [dayNum(t), s.v[i]] as const));
   if (pts.length < 2) return null;
   const x0 = Math.min(...pts.map((p) => p[0])), x1 = Math.max(...pts.map((p) => p[0]));
   let lo = Math.min(...pts.map((p) => p[1])), hi = Math.max(...pts.map((p) => p[1]));
-  const padv = (hi - lo || Math.abs(hi) * 0.02 || 1) * 0.08; lo -= padv; hi += padv;
+  if (domain) { lo = Math.min(lo, domain[0]); hi = Math.max(hi, domain[1]); }   // task #514: a fixed scale (the score history's 0-100 steps), never cutting a point off
+  else { const padv = (hi - lo || Math.abs(hi) * 0.02 || 1) * 0.08; lo -= padv; hi += padv; }
   const yt = niceTicks(lo, hi, 4);
   const X = (d: number) => pad.l + ((d - x0) / (x1 - x0 || 1)) * (W - pad.l - pad.r), Y = (v: number) => pad.t + (1 - (v - lo) / (hi - lo || 1)) * (H - pad.t - pad.b);
   const lines = series.map((s) => {

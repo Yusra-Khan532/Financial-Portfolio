@@ -9,6 +9,10 @@ one at a time, at most five a minute (the endpoint allows six). Each answer is s
   * 40 from a grade by the same model FinLit AI uses (Haiku, about Rs 0.03 a question): does the first line answer the question, are the figures
     specific and dated, is it clear and plain. A grade that cannot be had leaves the fixed score alone (scaled to 100).
 A run of the 48 questions costs about what 48 member questions cost, plus the grades (roughly Rs 20 to 30 in all).
+
+Task #538 (the team's question bank, 4 Dec 2026): a second set of questions, "bank": the bank's frozen test split (qbank.test_set, about 100
+questions across every bucket and intent, with advice and refusal cases), scored by ask/bankcheck.py (code checks by intent and data code, a rubric
+graded by the OTHER model) and broken down by bucket and intent, so Claude and ChatGPT are compared on the same frozen set.
 """
 from __future__ import annotations
 
@@ -27,7 +31,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ..auth.routes import NO_STORE, Ctx, admin_ctx
 from ..background import spawn
-from . import shape
+from . import bankcheck, qbank, shape
 from .service import ADVICE
 
 log = logging.getLogger("finlit.ask.check")
@@ -179,14 +183,28 @@ async def read_stream(resp: httpx.Response) -> Dict[str, Any]:
     return {"text": text, "done": done, "error": error}
 
 
+def bank_rows(limit: Optional[int] = None, only: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+    rows = qbank.test_set()
+    rows = [r for r in rows if not only or r["id"] in only]
+    return rows[:limit] if limit else rows
+
+
 async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, origin: str, host: str, only: Optional[List[str]] = None,
-              engine: str = "claude") -> None:
+              engine: str = "claude", qset: str = "fixed", limit: Optional[int] = None) -> None:
     """One run, question by question, kept as it goes (a run that stops half-way keeps what it answered). `engine`: Claude or ChatGPT answers
     (ask/engine.py); the grade is always by the same Claude model, so both engines are graded alike (a judge may favour its own family's
     writing a little: read the answers side by side as well)."""
     st, pool = app.state.settings, app.state.store.pool
     client = anthropic.AsyncAnthropic(api_key=st.anthropic_api_key) if st.anthropic_api_key else None
-    qs = [q for q in QUESTIONS if not only or q[0] in only]
+    if qset == "bank":
+        rows = bank_rows(limit, only)
+        qs = [(r["id"], r["question"], None, [], []) for r in rows]
+        by_id = {r["id"]: r for r in rows}
+        from . import engine as engines
+        cfg = await engines.setting(pool)
+        grader, o_model = bankcheck.grader_for(engine, engines.keys(st)), engines.openai_model(st, cfg)
+    else:
+        qs = [q for q in QUESTIONS if not only or q[0] in only]
     scores: List[float] = []
     transport = httpx.ASGITransport(app=app, client=("ask-check", 0))
     try:
@@ -201,18 +219,31 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                     got = {"text": "", "done": None, "error": type(e).__name__}
                 seconds = round(time.monotonic() - started, 1)
                 info = ((got.get("done") or {}).get("check") or {})
-                fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid)
-                g = await grade(client, st.ask_model, question, got["text"]) if client and got["text"] else None
-                score = total(fixed["score"], g) if got["text"] else 0.0
+                if qset == "bank":
+                    row = by_id[qid]
+                    fixed = bankcheck.fixed(got["text"], got["error"], row, info.get("engine"))
+                    g = await bankcheck.grade(st, grader, o_model, row, got["text"]) if got["text"] and info.get("engine") != "guard" else None
+                    score = bankcheck.total(fixed["score"], g) if got["text"] else 0.0
+                    lab = info.get("bank") or {}
+                    extra = {"bank": {k: row.get(k) for k in ("id", "bucket", "intent", "freshness", "persona", "refusal", "risk_level", "entities")},
+                             "got": lab, "agree": {"intent": lab.get("intent") == row["intent"],
+                                                   "bucket": lab.get("bucket") == row["bucket"] or row["bucket"] in [c.split("-")[0] for c in lab.get("bucket_secondary") or []]}
+                             if lab else None}
+                    kind_expected = row["intent"]
+                else:
+                    fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid)
+                    g = await grade(client, st.ask_model, question, got["text"]) if client and got["text"] else None
+                    score = total(fixed["score"], g) if got["text"] else 0.0
+                    extra = {}
                 scores.append(score)
                 usage = info.get("usage") or {}
                 async with pool.acquire() as conn:
                     await conn.execute(
                         "INSERT INTO ask_check_answers (run_id, qid, question, kind, answer, score, checks, seconds, tokens_in, tokens_out, error) "
                         "VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11) ON CONFLICT (run_id, qid) DO NOTHING",
-                        run_id, qid, question, info.get("kind") or kind_expected, got["text"], score,
+                        run_id, qid, question, kind_expected if qset == "bank" else (info.get("kind") or kind_expected), got["text"], score,
                         json.dumps({"fixed": fixed, "grade": g, "expectedKind": kind_expected, "stop": info.get("stop"), "engine": info.get("engine"),
-                                    "model": info.get("model")}),
+                                    "model": info.get("model"), **extra}),
                         seconds, usage.get("input"), usage.get("output"), got["error"])
                     await conn.execute("UPDATE ask_check_runs SET done = done + 1 WHERE id = $1", run_id)
                     if await conn.fetchval("SELECT status FROM ask_check_runs WHERE id = $1", run_id) == "stopped":
@@ -232,8 +263,10 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
 class StartIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     style: str = Field(pattern="^(v1|v2)$")
-    only: Optional[List[str]] = Field(default=None, max_length=60)
+    only: Optional[List[str]] = Field(default=None, max_length=120)
     engine: str = Field(default="claude", pattern="^(claude|openai)$")
+    qset: str = Field(default="fixed", pattern="^(fixed|bank)$")         # task #538: the 48 fixed questions, or the question bank's test set
+    limit: Optional[int] = Field(default=None, ge=5, le=200)
 
 
 def _reply(body: Any, status: int = 200) -> Response:
@@ -243,13 +276,13 @@ def _reply(body: Any, status: int = 200) -> Response:
 @admin.get("")
 async def runs(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
     async with request.app.state.store.pool.acquire() as conn:
-        rows = [dict(r) for r in await conn.fetch("SELECT id, style, engine, model, started_at, finished_at, started_by, questions, done, score, status, note "
-                                                  "FROM ask_check_runs ORDER BY id DESC LIMIT 20")]
+        rows = [dict(r) for r in await conn.fetch("SELECT id, style, engine, model, qset, started_at, finished_at, started_by, questions, done, score, status, note "
+                                                  "FROM ask_check_runs ORDER BY id DESC LIMIT 30")]
     from .variant import answer_v2_on
     from . import engine as engines
     st = request.app.state.settings
     return _reply({"runs": rows, "questions": len(QUESTIONS), "styleOn": "v2" if await answer_v2_on(request.app.state.store.pool) else "v1",
-                   "gapSeconds": GAP_SECONDS, "engines": engines.keys(st)})
+                   "gapSeconds": GAP_SECONDS, "engines": engines.keys(st), "sets": {"fixed": len(QUESTIONS), "bank": len(bank_rows())}})
 
 
 @admin.get("/{run_id}")
@@ -262,7 +295,10 @@ async def one(request: Request, run_id: int, ctx: Ctx = Depends(admin_ctx)) -> R
                                                      "FROM ask_check_answers WHERE run_id = $1 ORDER BY at", run_id)]
     for a in answers:
         a["checks"] = json.loads(a["checks"]) if isinstance(a["checks"], str) else a["checks"]
-    return _reply({"run": dict(r), "answers": answers})
+    out: Dict[str, Any] = {"run": dict(r), "answers": answers}
+    if (dict(r).get("qset") or "fixed") == "bank":           # task #538: scores by bucket and intent, and the high-risk answers to review
+        out["breakdown"] = bankcheck.breakdown(answers)
+    return _reply(out)
 
 
 @admin.post("")
@@ -276,14 +312,14 @@ async def start(request: Request, body: StartIn, ctx: Ctx = Depends(admin_ctx)) 
     async with app.state.store.pool.acquire() as conn:
         if await conn.fetchval("SELECT count(*) FROM ask_check_runs WHERE status = 'running' AND started_at > now() - interval '2 hours'"):
             return _reply({"status": "busy", "detail": "A check is already running. Wait for it, or stop it."}, 409)
-        n = len([q for q in QUESTIONS if not body.only or q[0] in body.only])
-        run_id = await conn.fetchval("INSERT INTO ask_check_runs (style, started_by, questions, engine, model) VALUES ($1, $2, $3, $4, $5) RETURNING id",
-                                     body.style, ctx.email, n, body.engine, model)
+        n = len(bank_rows(body.limit, body.only)) if body.qset == "bank" else len([q for q in QUESTIONS if not body.only or q[0] in body.only])
+        run_id = await conn.fetchval("INSERT INTO ask_check_runs (style, started_by, questions, engine, model, qset) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id",
+                                     body.style, ctx.email, n, body.engine, model, body.qset)
     from ..auth.service import cookie_name
     name = cookie_name(st)
     cookie = request.cookies.get(name, "")
     spawn(run(app, run_id, body.style, (name, cookie), request.headers.get("x-csrf-token", ""), request.headers.get("origin", ""),
-              request.headers.get("host", "localhost"), body.only, body.engine))
+              request.headers.get("host", "localhost"), body.only, body.engine, body.qset, body.limit))
     return _reply({"id": run_id, "questions": n, "minutes": round(n * GAP_SECONDS / 60, 1)}, 202)
 
 

@@ -12,6 +12,9 @@ export type Missing = Who & { why: string };
 export type Insight = {
   key: "ret1y" | "vol3y" | "fall" | "score";
   title: string; value: number | null; text: string; funds: Who[]; missing: Missing[]; note: string; locked?: boolean;
+  /** Task #518: every other compared scheme that has the figure, in the tile's order (after the ones it names), with the figure as written. Locked: every
+   *  scheme, with no figure (`text` null). */
+  others: (Who & { text: string | null })[];
 };
 
 const two = (v: number) => Math.round(v * 100) / 100;
@@ -28,32 +31,46 @@ export function extreme(rows: (Who & { v: number | null | undefined; why?: strin
 
 export const pctSigned = (v: number) => (v < 0 ? MINUS : v > 0 ? "+" : "") + nf(Math.abs(v), 2) + "%";
 
+/** Task #518: the compared schemes the tile does not name, best-placed first by the tile's own order (highest, or lowest for volatility), each with its
+ *  figure written as `fmt` writes it. Schemes without the figure are left to the tile's "Not counted" / "No score" line, with their reason. */
+export function othersOf(rows: (Who & { v: number | null | undefined })[], named: Who[], dir: "max" | "min", fmt: (v: number) => string): (Who & { text: string })[] {
+  const skip = new Set(named.map((w) => w.code));
+  return rows.filter((r) => !skip.has(r.code) && r.v != null && Number.isFinite(r.v))
+    .sort((a, b) => (dir === "max" ? (b.v as number) - (a.v as number) : (a.v as number) - (b.v as number)) || a.idx - b.idx)
+    .map(({ code, name, idx, v }) => ({ code, name, idx, text: fmt(v as number) }));
+}
+
 /** The four overview tiles. `scores` null: the score request has not answered; `locked`: the plan does not include the score (no value is shown). */
 export function overview(funds: CompareFund[], names: string[], scores: ScoreItem[] | null, locked: boolean, runDate?: string | null): Insight[] {
   const who = (f: CompareFund, i: number): Who => ({ code: f.code, name: names[i] || f.name, idx: i });
   const out: Insight[] = [];
 
-  const r1 = extreme(funds.map((f, i) => ({ ...who(f, i), v: f.returns["1y"].value, why: f.returns["1y"].why || (f.optionClass !== "Growth" ? "Returns are worked out for Growth options only." : null) })), "max");
+  const r1rows = funds.map((f, i) => ({ ...who(f, i), v: f.returns["1y"].value, why: f.returns["1y"].why || (f.optionClass !== "Growth" ? "Returns are worked out for Growth options only." : null) }));
+  const r1 = extreme(r1rows, "max");
   const r1f = r1.funds[0] && funds.find((f) => f.code === r1.funds[0].code);
-  out.push({ key: "ret1y", title: "Highest 1-year return", value: r1.value, text: r1.value == null ? "—" : pctSigned(r1.value), funds: r1.funds, missing: r1.missing,
+  out.push({ key: "ret1y", title: "Highest 1-year return", value: r1.value, text: r1.value == null ? "—" : pctSigned(r1.value), funds: r1.funds, missing: r1.missing, others: othersOf(r1rows, r1.funds, "max", pctSigned),
     note: r1f ? `Total change in NAV over one year${r1f.returns["1y"].from ? `, NAV of ${dateIN(r1f.returns["1y"].from)} to ${r1f.navDate ? dateIN(r1f.navDate) : "the latest"}` : ""}.` : "Total change in NAV over one year." });
 
-  const v3 = extreme(funds.map((f, i) => ({ ...who(f, i), v: f.risk.vol3y.value, why: f.risk.vol3y.why })), "min");
+  const v3rows = funds.map((f, i) => ({ ...who(f, i), v: f.risk.vol3y.value, why: f.risk.vol3y.why }));
+  const v3 = extreme(v3rows, "min");
   const v3f = v3.funds[0] && funds.find((f) => f.code === v3.funds[0].code);
-  out.push({ key: "vol3y", title: "Lowest volatility (3 years)", value: v3.value, text: v3.value == null ? "—" : nf(v3.value, 2) + "%", funds: v3.funds, missing: v3.missing,
+  out.push({ key: "vol3y", title: "Lowest volatility (3 years)", value: v3.value, text: v3.value == null ? "—" : nf(v3.value, 2) + "%", funds: v3.funds, missing: v3.missing, others: othersOf(v3rows, v3.funds, "min", (v) => nf(v, 2) + "%"),
     note: `Smaller day-to-day NAV swings over the last 3 years, as a yearly figure${v3f?.retDate ? `, to ${dateIN(v3f.retDate)}` : ""}.` });
 
-  const dd = extreme(funds.map((f, i) => ({ ...who(f, i), v: f.risk.maxDrawdown.value, why: f.risk.maxDrawdown.why })), "max");   // falls are negative: the smallest fall is the highest figure
+  const ddrows = funds.map((f, i) => ({ ...who(f, i), v: f.risk.maxDrawdown.value, why: f.risk.maxDrawdown.why }));
+  const dd = extreme(ddrows, "max");   // falls are negative: the smallest fall is the highest figure
   const ddf = dd.funds[0] && funds.find((f) => f.code === dd.funds[0].code)?.risk.maxDrawdown;
-  out.push({ key: "fall", title: "Smallest largest fall", value: dd.value, text: dd.value == null ? "—" : pctSigned(dd.value), funds: dd.funds, missing: dd.missing,
+  out.push({ key: "fall", title: "Smallest largest fall", value: dd.value, text: dd.value == null ? "—" : pctSigned(dd.value), funds: dd.funds, missing: dd.missing, others: othersOf(ddrows, dd.funds, "max", pctSigned),
     note: ddf?.peak && ddf?.trough ? `Its deepest peak-to-low NAV drop, ${dateIN(ddf.peak)} to ${dateIN(ddf.trough)}${ddf.since ? ` (history since ${dateIN(ddf.since)})` : ""}.` : "The deepest peak-to-low NAV drop on record." });
 
   if (locked) {
-    out.push({ key: "score", title: "Highest Mutual Fund Score", value: null, text: "—", funds: [], missing: [], locked: true, note: "The Mutual Fund Score is part of the Gold plan." });
+    out.push({ key: "score", title: "Highest Mutual Fund Score", value: null, text: "—", funds: [], missing: [], locked: true, note: "The Mutual Fund Score is part of the Gold plan.",
+      others: funds.map((f, i) => ({ ...who(f, i), text: null })) });
   } else {
     const by = new Map((scores || []).map((s) => [s.code, s]));
-    const sc = extreme(funds.map((f, i) => { const s = by.get(f.code); return { ...who(f, i), v: s?.final ?? null, why: scores == null ? "Loading the scores." : scoreWhy(s) }; }), "max");
-    out.push({ key: "score", title: "Highest Mutual Fund Score", value: sc.value, text: sc.value == null ? "—" : `${nf(sc.value, 1)} / 100`, funds: sc.funds, missing: sc.missing,
+    const scrows = funds.map((f, i) => { const s = by.get(f.code); return { ...who(f, i), v: s?.final ?? null, why: scores == null ? "Loading the scores." : scoreWhy(s) }; });
+    const sc = extreme(scrows, "max");
+    out.push({ key: "score", title: "Highest Mutual Fund Score", value: sc.value, text: sc.value == null ? "—" : `${nf(sc.value, 1)} / 100`, funds: sc.funds, missing: sc.missing, others: othersOf(scrows, sc.funds, "max", (v) => nf(v, 1)),
       note: `Among the compared schemes that have a score${runDate ? `, scored ${dateIN(runDate)}` : ""}. A score describes the past, not future returns.` });
   }
   return out;

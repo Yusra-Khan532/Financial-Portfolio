@@ -44,6 +44,7 @@ from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's ow
 from . import followup  # task #349 PR 5: follow-ups keep the figures the earlier answers read
 from . import blueprints, shape, variant   # the answer style v2 (blueprints), the shape check, and its console switch
 from . import engine as engines   # Claude or ChatGPT (Console > FinLit AI > Engine)
+from . import guard, qbank         # task #538: the team's question bank (the note by bucket, intent and data code) and the secrets guard
 
 log = logging.getLogger("finlit.ask")
 router = APIRouter(prefix="/api/ask", tags=["ask"])
@@ -69,6 +70,7 @@ class Turn(BaseModel):
     @field_validator("content")
     @classmethod
     def cut(cls, v: str) -> str:
+        v = guard.redact(v)            # task #538: a password, OTP, PIN or card number in an earlier turn is never sent on
         return v if len(v) <= TURN_CHARS else v[:TURN_CHARS - 1].rstrip() + "…"
 
     @field_validator("figures")
@@ -250,6 +252,19 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         raise fail(403, "plan_required", "Written answers from FinLit AI are part of every paid plan (50 a month; 100 a month on Gold and Platinum). "
                    "The listed questions answer at once on every plan.", plan="silver")
     await limit(request, "ask:min", f"u:{ctx.user_id}", 6, 60)          # at most 6 questions a minute, whatever the allowance
+    if kind == "question" and guard.find(question):
+        # Task #538 (the team's question bank, "Refuse or redirect": account passwords, OTPs or card numbers: never ask for or accept them). Answered
+        # at once, without the model: the secret never reaches the AI provider, is not cached, not kept in the question memory, not counted.
+        log.info("ask: a question carrying a %s was answered by the guard, without the model", guard.find(question))
+        n_g = await quota.used(store.pool, ctx.user_id, month, kind)
+
+        async def guarded() -> AsyncIterator[bytes]:
+            yield sse("meta", {**quota.status(cap, n_g, month), "cached": False})
+            yield sse("text", {"text": guard.REPLY})
+            yield sse("done", {"disclaimer": service.disclaimer_for(None), "sources": [], "pages": [], "engine": "guard",
+                               **({"check": {"style": "v2" if v2 else "v1", "engine": "guard", "model": None, "kind": None, "stop": "guard", "usage": {},
+                                             "bank": qbank.classify(question).as_dict()}} if checking else {})})
+        return StreamingResponse(guarded(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 
     # Task #349 PR 3: "since you last asked". A member with a question kept between 1 hour and 30 days ago: the question's subject is worked out
     # now, and the newest earlier answer on it is looked for. Anyone else is answered exactly as before (nothing more is read).
@@ -435,6 +450,16 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 log.warning("ask: %d of %d reads before the model were not finished in %ss", len(asked) - len(reads), len(asked), int(PREREAD_SECONDS))
             note = routing.note(kinds) + ("\n" + service.stance_note(question) if kind == "question" and service.stance_note(question) else "")   # task #270
             shape_kind = blueprints.kind_of(question, kinds, bank=lens != question) if kind == "question" and wn is None else None
+            # Task #538: the team's question bank. The question is labelled like the bank's 596 (bucket, intent, data code, user type, refusal) and
+            # the note says what that label needs: the intent's must and must-not, the freshness rule, the depth, the bucket's sources, an example.
+            # A short follow-up ("and last year?") is labelled with the question before it. Not for a greeting or "what's new in my holdings".
+            label = None
+            if kind == "question" and wn is None and shape_kind != "greeting":
+                prior = next((t.content for t in reversed(body.history) if t.role == "user"), "") if body.history and len(question.split()) < 8 else ""
+                label = qbank.classify(f"{prior} {question}".strip() if prior else question)
+                if prior:
+                    label.refusal = qbank.refusal_of(question)          # a refusal is read from the new words only
+                note = (note + "\n" if note else "") + qbank.note(label, kinds, question)
             if v2 and shape_kind:            # answer style v2: the shape of the answer for this kind of question (ask/blueprints.py)
                 note = (note + "\n" if note else "") + blueprints.blueprint(shape_kind)
             extra_reads = [("get_news_and_filings", feed_args, feed)] if feed and not feed.get("error") else []
@@ -469,6 +494,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             if kind == "summary":
                 result = await stance_checked(result, messages, gw, emit)
             return {"result": result, "want": want, "named": named, "page": page, "kinds": kinds, "messages": messages, "shapeKind": shape_kind,
+                    "bank": label.as_dict() if label else None,
                     "cards": [(card_tool, {"symbol": s}, g) for s, g in zip(want[:2], got)] + extra_reads, "wnFigures": wn_figures}
 
         yield sse("meta", {**quota.status(cap, n, month), "cached": False, "subject": subject})
@@ -548,7 +574,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             yield sse("done", {"disclaimer": service.disclaimer_for((subject or {}).get("kind")), "sources": sorted(set(result["tools"])), "pages": [],
                                "engine": result.get("engine") or eng,
                                "check": {"style": "v2" if v2 else "v1", "engine": result.get("engine") or eng, "model": result.get("model"), "kind": shape_kind, "measures": m, "problems": shape.problems(m, shape_kind),
-                                         "usage": result.get("usage"), "stop": result.get("stop")}})
+                                         "usage": result.get("usage"), "stop": result.get("stop"), "bank": done_.get("bank")}})
             return
         await record(store, result)
         personal = any(t.startswith("get_my_") for t in result["tools"])
