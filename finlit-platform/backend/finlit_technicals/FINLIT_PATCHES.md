@@ -66,3 +66,11 @@ The frozen reference for the byte-for-byte test (`tests/reference_v201/`, kept u
 `public.py` is the one file taken from 2.4.2 (the rest of the library is still the 2.4.1 above, with the patches kept). It is plain Python, so `finlit/sector_api.py` loads it by path:
 importing the package would pull in numpy and pandas, which the website process never loads. Every sector and rotation answer goes through `public_board`, `public_industry`,
 `public_rotation`, `public_rotation_group` and `public_stock_sector` before the plan redaction. Tests: `tests/test_sectors_public.py`. The `site_data/` files stay private.
+
+## The relay request's own User-Agent (4 Dec 2026)
+
+`fetch.py` `Fetcher._relay`: the request to FinLit's relay now sends a browser `User-Agent` (and `Accept`) of its own. Without one, urllib sends
+`Python-urllib/3.x`, which Cloudflare's checks in front of the relay refuse with a 403 of their own (no `X-Relay` header), so every `refresh-sectors`
+run from 29 Nov 2026 read the relay as "did not reach NSE" while the httpx clients (eod-candles, the company brief) went through. A 403 that did not
+come through the relay is now a failed attempt with its reason (`relay_note`), never NSE's answer; `finlit/sector_job.py` shows the reason in the run's
+status. Test: `tests/test_sector_job.py::test_the_relay_request_carries_a_browser_user_agent_and_a_refusal_in_front_of_the_relay_is_not_nses_answer`.

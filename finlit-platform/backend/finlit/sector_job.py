@@ -161,22 +161,33 @@ def quick_probe(timeout: float = 20.0, today: Optional[date] = None) -> Optional
         return None
     if relay_answers(url):
         return None                   # refused directly, but FinLit's relay reaches NSE: fetch-nse goes through it (finlit_technicals/fetch.py)
-    return (f"NSE's archive refused this server (HTTP {code}) and FinLit's relay did not reach it either (or is not set: EXCHANGE_RELAY_URL / AMFI_RELAY_URL). "
-            "The data stays at the last files held. Run the download from a PC in India and copy the folder up (docs/SECTORS.md).")
+    why = _RELAY["why"]
+    return (f"NSE's archive refused this server (HTTP {code}) and FinLit's relay did not reach it either (or is not set: EXCHANGE_RELAY_URL / AMFI_RELAY_URL)"
+            + (f"; relay: {why}" if why else "") + ". The data stays at the last files held. Run the download from a PC in India and copy the folder up (docs/SECTORS.md).")
+
+
+_RELAY: Dict[str, Optional[str]] = {"why": None}
 
 
 def relay_answers(url: Optional[str]) -> bool:
     """True when the relay (deploy/amfi-relay) is set and NSE answers through it (200 or 404). Never raises."""
+    _RELAY["why"] = None
     if not url:
         return False
     try:
         from finlit_technicals import fetch
         f = fetch.Fetcher()
         if not f._relayable(url):
+            _RELAY["why"] = "not set" if not f.relay_base else "not used for this address"
             return False
         code, _ = f._relay(url, "https://www.nseindia.com/")
+        if code not in (200, 404):
+            _RELAY["why"] = getattr(f, "relay_note", None) or f"HTTP {code}"
+            log.warning("sector fetch: the relay did not bring NSE's answer: %s", _RELAY["why"])
         return code in (200, 404)
-    except Exception:
+    except Exception as exc:          # the reason is kept for the run's status and the log; the probe itself never raises
+        _RELAY["why"] = f"{type(exc).__name__}: {str(exc)[:120]}"
+        log.warning("sector fetch: the relay could not be asked: %s", _RELAY["why"])
         return False
 
 
