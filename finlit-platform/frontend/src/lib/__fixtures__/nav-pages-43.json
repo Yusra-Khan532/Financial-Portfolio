@@ -303,7 +303,7 @@
           "id": "sectors",
           "name": "Sector Pulse",
           "link": "/sectors",
-          "info": "Which NSE industries are sold off, bouncing back or losing steam",
+          "info": "Which NSE industries are below trend, bouncing back or losing steam",
           "badge": null
         },
         {

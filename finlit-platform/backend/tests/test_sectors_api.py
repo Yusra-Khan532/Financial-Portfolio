@@ -261,7 +261,7 @@ async def test_a_basic_stock_teaser_carries_the_industrys_rotation_line(anon, ro
 async def test_the_state_history_is_open_to_every_plan_and_carries_no_stock_or_rule(anon, out):  # noqa: F811
     r = await anon.get("/api/sector-history")
     d = r.json()
-    assert r.status_code == 200 and d["dates"] and len(d["groups"]) == 3 and set(d["insights"]) == {"mood", "strip"} and d["words"]["sold_off"] == "Sold off"
+    assert r.status_code == 200 and d["dates"] and len(d["groups"]) == 3 and set(d["insights"]) == {"mood", "strip"} and d["words"]["sold_off"] == "Below trend"
     assert all(set(g) == {"name", "slug", "kind", "states", "rising"} and len(g["states"]) == len(d["dates"]) for g in d["groups"])
     assert "KIRLFER" not in r.text and "MANAKSTEEL" not in r.text and "washout" not in r.text.lower() and "thrust" not in r.text.lower()
     assert r.headers["cache-control"].startswith("private")
@@ -314,8 +314,8 @@ def test_industry_map_and_year_insights_from_plain_rows():
     codes = ["washout"] * 20 + ["thrust_c"] * 10 + ["fading"] * 20 + ["thrust_cap"] * 10
     rising = [10 + i % 20 for i in range(20)] + [60 + i for i in range(10)] + [40] * 20 + [50 + i for i in range(10)]
     y = industry_year({"name": "Alpha", "slug": "alpha", "history": {"dates": dates, "above_20": rising, "state_code": codes}})
-    assert y["insights"][0]["text"] == "Alpha was Sold off on 20 of the last 60 trading days." and y["insights"][1]["text"] == "The earlier bounce lasted 10 trading days."
-    assert [x["n"] for x in y["moments"]] == list(range(1, len(y["moments"]) + 1)) and "after a crash" in y["moments"][-2]["text"]
+    assert y["insights"][0]["text"] == "Alpha was below trend on 20 of the last 60 trading days." and y["insights"][1]["text"] == "The earlier bounce lasted 10 trading days."
+    assert [x["n"] for x in y["moments"]] == list(range(1, len(y["moments"]) + 1)) and "after a deep fall" in y["moments"][-2]["text"]
 
 
 # ------------------------------------------------------------------------------------------------ the final pages pack (13 Nov 2026)

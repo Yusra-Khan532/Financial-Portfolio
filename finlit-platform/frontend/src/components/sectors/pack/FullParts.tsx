@@ -23,8 +23,8 @@ import { titleOf } from "../../../lib/companyLabel";
 // ------------------------------------------------------------------------------------------------ words and letters
 /** The pack's one-letter state codes (spx-s-P … spx-s-N carry the six state colours). */
 export const LETTER: Record<StateKey, "P" | "C" | "R" | "F" | "W" | "N"> = { crash: "P", bouncing: "C", rising: "R", losing: "F", sold_off: "W", no_signal: "N" };
-/** A state's name in the calmer words of the pack (G7): "Below trend", "Bouncing back after a deep fall", whatever WORD says today. */
-export const stateWord = (k: StateKey): string => WORD[k].replace(/^Sold off$/, "Below trend").replace(/after a crash$/, "after a deep fall");
+/** A state's name in the calmer words of the pack (G7, #1213): "Below trend", "Bouncing back after a deep fall". */
+export const stateWord = (k: StateKey): string => WORD[k];
 /** "1-yr", "-week", "-month" with a non-breaking hyphen (L5), so a heading never breaks at it. */
 export const nbh = (s: string) => s.replace(/(\d)-(yr|year|week|month)/g, "$1‑$2");
 

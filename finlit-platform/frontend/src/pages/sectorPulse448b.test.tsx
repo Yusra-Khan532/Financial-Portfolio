@@ -50,12 +50,12 @@ describe("task #448 part 2: Today", () => {
     expect(within(fy).getByRole("heading", { name: "For you this week" })).toBeTruthy();
     expect(fy.textContent).toContain("Your 4 shares, in 3 industries");
     expect(fy.textContent).toContain("2 of your 3 industries changed state this week. 1 stayed where it was.");
-    // value: Finance 1,200 + Power 100 bounce after a crash (1,300 of 2,100 = 62%), Banks 800 sold off; a week ago all three were sold off
-    expect(fy.textContent).toContain("62% of your portfolio is in industries bouncing back after a crash, against 0% a week ago.");
-    expect(fy.textContent).toContain("Bouncing back after a crash means the same broad bounce, but after a deep fall in which almost every stock in the industry hit a new low.");
+    // value: Finance 1,200 + Power 100 bounce after a deep fall (1,300 of 2,100 = 62%), Banks 800 sold off; a week ago all three were sold off
+    expect(fy.textContent).toContain("62% of your portfolio is in industries bouncing back after a deep fall, against 0% a week ago.");
+    expect(fy.textContent).toContain("Bouncing back after a deep fall means the same broad bounce, but after a deep fall in which almost every stock in the industry hit a new low.");
     const rows = [...fy.querySelectorAll("tbody tr")];
     expect(rows.map((r) => r.querySelector(".sp-ind")!.textContent)).toEqual(["Finance", "Power"]);           // largest value first
-    expect(rows[0].textContent).toContain("was Sold off");
+    expect(rows[0].textContent).toContain("was Below trend");
     await waitFor(() => expect(rows[0].querySelector(".sx-pl-lead")?.textContent).toBe("FINA"));
     expect([...rows[0].querySelectorAll(".sx-pl")].map((p) => p.textContent)).toEqual(["FINA", "FINB"]);   // Leader first, then Laggard
     expect(rows[0].lastElementChild!.textContent).toBe("57%");                                                 // 1,200 of 2,100
@@ -106,20 +106,20 @@ describe("task #448 part 2: the short Your industries view", () => {
   it("the shares line, Count by (Value by default) with its lead and stacked bar, the peer line, and one card per state with time in the state", async () => {
     const sec = await open();
     expect(sec.textContent).toContain("3 industries hold your 4 shares.");
-    await waitFor(() => expect(sec.textContent).toContain("62% of your portfolio value is in industries bouncing back after a crash."));
-    expect(sec.textContent).toContain("The rest: 38% sold off.");
+    await waitFor(() => expect(sec.textContent).toContain("62% of your portfolio value is in industries bouncing back after a deep fall."));
+    expect(sec.textContent).toContain("The rest: 38% below trend.");
     const cb = within(sec).getByRole("group", { name: "Count by" });
     expect(within(cb).getByRole("button", { name: "Value" }).getAttribute("aria-pressed")).toBe("true");
-    expect(sec.querySelector(".sx-vbar")!.getAttribute("aria-label")).toBe("Bouncing back after a crash 62%, Sold off 38%");
+    expect(sec.querySelector(".sx-vbar")!.getAttribute("aria-label")).toBe("Bouncing back after a deep fall 62%, Below trend 38%");
     await waitFor(() => expect(sec.querySelector(".sx-peerline")!.textContent).toContain("1 Leader"));
     expect(sec.querySelector(".sx-peerline")!.textContent).toMatch(/1 Leader.*1 In line.*1 Laggard.*1 No label/);   // one Leader, not "1 Leaders"
     const cards = [...sec.querySelectorAll(".sx-yr-card")];
     expect(cards.map((c) => c.querySelector(".sx-yr-ch")!.textContent)).toEqual([
-      "Bouncing back after a crash2 industries · 3 of your shares · 62% of your portfolio", "Sold off1 industry · 1 of your shares · 38% of your portfolio"]);
+      "Bouncing back after a deep fall2 industries · 3 of your shares · 62% of your portfolio", "Below trend1 industry · 1 of your shares · 38% of your portfolio"]);
     expect(cards[0].textContent).toMatch(/1 week in this state; usually about 2 weeks/);
     fireEvent.click(within(cb).getByRole("button", { name: "Number of shares" }));
-    expect(sec.textContent).toContain("2 of your 3 industries are bouncing back after a crash. 1 is sold off.");
-    fireEvent.click(within(sec).getByRole("button", { name: /^Sold off/ }));                        // one state at a time
+    expect(sec.textContent).toContain("2 of your 3 industries are bouncing back after a deep fall. 1 is below trend.");
+    fireEvent.click(within(sec).getByRole("button", { name: /^Below trend/ }));                        // one state at a time
     expect([...sec.querySelectorAll(".sx-yr-card")]).toHaveLength(1);
     fireEvent.click(within(sec).getByRole("button", { name: "See every column, as a table ▾" }));
     expect(sec.querySelector("table.sp-yours")).toBeTruthy();
@@ -136,14 +136,14 @@ describe("task #448 part 2: the short Your industries view", () => {
     expect(within(cb).getByRole("button", { name: "Value" }).hasAttribute("disabled")).toBe(true);
     expect(within(cb).getByRole("button", { name: "Number of shares" }).getAttribute("aria-pressed")).toBe("true");
     await waitFor(() => expect(sec.textContent).toContain("None of your 4 shares has a quantity yet: add quantities in My portfolio to count by value. Until then each share counts once."));
-    expect(sec.textContent).toContain("2 of your 3 industries are bouncing back after a crash.");
+    expect(sec.textContent).toContain("2 of your 3 industries are bouncing back after a deep fall.");
     expect(sec.textContent).not.toMatch(/portfolio value|of your portfolio/);
     cleanup();
     st.holdings = SHARES.map((h) => (h.symbol === "BNKA" ? { ...h, owned: undefined, qty: 1 } : h));
     sec = await open();
     cb = within(sec).getByRole("group", { name: "Count by" });
     expect(within(cb).getByRole("button", { name: "Value" }).getAttribute("aria-pressed")).toBe("true");
-    await waitFor(() => expect(sec.textContent).toContain("100% of the value counted is in industries bouncing back after a crash."));
+    await waitFor(() => expect(sec.textContent).toContain("100% of the value counted is in industries bouncing back after a deep fall."));
     expect(sec.textContent).toContain("Value counts 3 of your 4 shares, the ones with a quantity and a last close. The other 1 has no quantity yet (BNKA), so it is left out.");
   });
 });

@@ -178,7 +178,7 @@ describe("#260: the page and its addresses", () => {
     const row = [...document.querySelectorAll(".dsc-ind tbody tr")].find((r) => /Aerospace & Defense/.test(r.textContent || ""))!;
     expect(row.querySelector(".dsc-rc")!.textContent).toBe("↗Ahead and gaining");
     expect(row.textContent).toMatch(/rank 13 of 37 · 2 wks/);
-    expect(row.querySelector(".sx-chip")!.textContent).toBe("Bouncing back"); expect(row.querySelector(".dsc-pn")!.textContent).toBe("after a crash");
+    expect(row.querySelector(".sx-chip")!.textContent).toBe("Bouncing back"); expect(row.querySelector(".dsc-pn")!.textContent).toBe("after a deep fall");
     expect(document.body.textContent).not.toMatch(/Thrust|Washout|Confirmed|Fading/);
     expect(document.querySelector(".dsc-stale")!.textContent).toMatch(/^\d+ days old$/);  // the 6 Nov reading is more than a week old
     expect(document.body.textContent).toMatch(/Sector Rotation \(weekly\) and Sector Pulse \(daily\) readings of 6 Nov 2026\./);
@@ -302,7 +302,7 @@ describe("#260: the rev 4 filter box, the columns and the company panel", () => 
       "Small · ₹10,000–25,000 cr0", "Micro · below ₹10,000 cr3"]);
     fireEvent.keyDown(document, { key: "Escape" });
     expect([...(within(dd(/^More filters/)).getByRole("combobox", { name: "Sector Rotation" }) as HTMLSelectElement).options].map((o) => o.text))
-      .toEqual(["Any box", "↗ Ahead and gaining (2)", "→ Ahead but slowing (0)", "↑ Behind but gaining (0)", "↘ Behind and slipping (0)"]);
+      .toEqual(["Any box", "↗ Ahead and gaining (2)", "→ Ahead but slowing (0)", "↑ Behind but gaining (0)", "↘ Behind and slowing (0)"]);
     fireEvent.keyDown(document, { key: "Escape" });
     pickOpt(/^Sector/, /^All of Industrials/);
     expect(loc).toBe("/discover/companies?mac=Industrials");
@@ -335,7 +335,7 @@ describe("#260: the rev 4 filter box, the columns and the company panel", () => 
     const bs = [...document.querySelectorAll(".dsc-tb tbody tr")].find((r) => /Bharat Shield/.test(r.textContent || ""))!;
     expect(bs.querySelector(".dsc-sz")!.textContent).toBe("Mid");                             // ₹40,000 Cr (was "Mid" on the old bands only by chance: 30,000–1,00,000)
     expect(bs.querySelector(".dsc-clsc")!.textContent).toBe("Capital GoodsAerospace & Defense");
-    expect(bs.querySelector(".dsc-cnc")!.textContent).toBe("↗Ahead and gainingBouncing backafter a crash");   // the Pulse page's cell: "after a crash" under the chip
+    expect(bs.querySelector(".dsc-cnc")!.textContent).toBe("↗Ahead and gainingBouncing backafter a deep fall");   // the Pulse page's cell: "after a deep fall" under the chip
   });
   it("the company panel: the three path chips, the quote with its page, every other passage tagged, the words, tone in words, eight reading tiles, the PDF buttons", async () => {
     await show("/discover/companies");

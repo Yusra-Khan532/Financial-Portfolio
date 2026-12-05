@@ -27,7 +27,7 @@ KINDS = {"state": "sector_state", "box": "sector_box", "top5": "sector_top5"}
 PER_RUN = 20
 TOP = 5
 FOOTER = "This describes what the group's stocks and returns did; it is information, not investment advice."
-WORD = {"thrust_cap": "Bouncing back after a crash", "thrust_c": "Bouncing back", "confirmed": "Rising together", "fading": "Losing steam", "washout": "Sold off", "neutral": "No clear signal"}
+WORD = {"thrust_cap": "Bouncing back after a deep fall", "thrust_c": "Bouncing back", "confirmed": "Rising together", "fading": "Losing steam", "washout": "Below trend", "neutral": "No clear signal"}
 
 
 def parse(entries: Any) -> List[Tuple[str, str, str]]:

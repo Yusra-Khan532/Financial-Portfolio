@@ -134,8 +134,8 @@ export function SectorMap({ m, b, mine }: { m: IndustryMap; b: Board; mine: Set<
 const UP: StateKey[] = ["rising", "bouncing", "crash"], DOWN: StateKey[] = ["losing", "sold_off"];
 const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export function moodLead(up: number, down: number, up4: number | null, down4: number | null, ns: string): { b: string; rest: string } {
-  const b = up < down ? `More ${ns} are being sold than rising.` : up > down ? `More ${ns} are rising than being sold.` : "Rising and selling are even.";
-  return { b, rest: ` This week ${up} ${up === 1 ? "is" : "are"} rising or bouncing back and ${down} ${down === 1 ? "is" : "are"} losing steam or sold off${up4 != null && down4 != null ? `; four weeks ago it was ${up4} and ${down4}` : ""}.` };
+  const b = up < down ? `More ${ns} are below trend than rising.` : up > down ? `More ${ns} are rising than below trend.` : `As many ${ns} are rising as below trend.`;
+  return { b, rest: ` This week ${up} ${up === 1 ? "is" : "are"} rising or bouncing back and ${down} ${down === 1 ? "is" : "are"} losing steam or below trend${up4 != null && down4 != null ? `; four weeks ago it was ${up4} and ${down4}` : ""}.` };
 }
 export function MoodWeeks({ h }: { h: SectorHistory }) {
   const ends = h.week_ends ?? [], n = ends.length;
@@ -157,14 +157,14 @@ export function MoodWeeks({ h }: { h: SectorHistory }) {
     if (j >= 0) { e.preventDefault(); setOn(j); }
   };
   const c = cols[on] ?? last;
-  const text = `${dayMon(c.date)}: ${c.up} rising or bouncing back, ${c.rest} no clear signal, ${c.down} losing steam or sold off`;
+  const text = `${dayMon(c.date)}: ${c.up} rising or bouncing back, ${c.rest} no clear signal, ${c.down} losing steam or below trend`;
   return (
-    <Section id="sp-mood" title="The market's mood, week by week" help={tw("The market's mood. At every weekly close each industry with a reading has one state. Above the line: how many were rising or bouncing back; below it: how many were losing steam or sold off.")}
-      sub={tw("Each column is one weekly close: industries rising or bouncing back above the line, industries losing steam or sold off below it.")}>
+    <Section id="sp-mood" title="The market's mood, week by week" help={tw("The market's mood. At every weekly close each industry with a reading has one state. Above the line: how many were rising or bouncing back; below it: how many were losing steam or below trend.")}
+      sub={tw("Each column is one weekly close: industries rising or bouncing back above the line, industries losing steam or below trend below it.")}>
       <p className="sx-yr-lead"><b>{lead.b}</b>{lead.rest}</p>
       <ul className="sx-moodkey">
         <li><i className="sx-mk-up" aria-hidden="true" />Rising or bouncing back (above the line)</li>
-        <li><i className="sx-mk-dn" aria-hidden="true" />Losing steam or sold off (below the line)</li>
+        <li><i className="sx-mk-dn" aria-hidden="true" />Losing steam or below trend (below the line)</li>
         <li><i className="sx-mk-rest" aria-hidden="true" />The rest: no clear signal</li>
       </ul>
       <div className="sx-moodc">
@@ -183,7 +183,7 @@ export function MoodWeeks({ h }: { h: SectorHistory }) {
           <div className="sx-moodx" aria-hidden="true">{months.map((m) => <span key={m.j} style={{ left: `${((m.j + 0.5) / n) * 100}%` }}>{m.label}</span>)}</div>
         </div>
       </div>
-      <p className="sx-mood-read"><b>{dayMon(c.date)}</b> · {c.up} rising or bouncing back · {c.rest} no clear signal · {c.down} losing steam or sold off</p>
+      <p className="sx-mood-read"><b>{dayMon(c.date)}</b> · {c.up} rising or bouncing back · {c.rest} no clear signal · {c.down} losing steam or below trend</p>
     </Section>
   );
 }
