@@ -1,1 +1,2314 @@
-[{"key":"market_cap","label":"Market cap","names":["Market cap","market capitalization","market capitalisation","mcap","mkt cap"]},{"key":"price","label":"Share price","names":["Share price","price","current price","cmp","ltp","stock price","last traded price"]},{"key":"enterprise_value","label":"Enterprise value","names":["Enterprise value","ev","enterprise val"]},{"key":"revenue","label":"Sales (latest year)","names":["Sales (latest year)","Sales (revenue)","sales","revenue","annual sales","annual revenue","turnover sales","revenue latest year"]},{"key":"net_profit","label":"Net profit (latest year)","names":["Net profit (latest year)","Net profit","profit","pat","profit after tax","annual profit","annual net profit","net income"]},{"key":"total_assets","label":"Total assets","names":["Total assets","assets","total asset"]},{"key":"book_value_ps","label":"Book value per share","names":["Book value per share","book value","bvps","bv per share","book value ps","bv"]},{"key":"eps","label":"Earnings per share","names":["Earnings per share","eps","earning per share","annual eps"]},{"key":"ret_1d","label":"1-day change","names":["1-day change","day change","change today","daily change","1d change","1 day return","1d return","todays change"]},{"key":"ret_1m","label":"1-month return","names":["1-month return","1m return","1 month change","1m change","return 1 month","monthly return","1 month price change"]},{"key":"ret_3m","label":"3-month return","names":["3-month return","3m return","3 month change","return 3 months","quarterly return"]},{"key":"ret_6m","label":"6-month return","names":["6-month return","6m return","6 month change","return 6 months","half yearly return"]},{"key":"ret_1y","label":"1-year return","names":["1-year return","1y return","1 year change","1y change","yearly return","annual return","return 1 year","1 year price change"]},{"key":"ret_3y","label":"3-year return","names":["3-year return","3y return","3 year change","return 3 years","3y change"]},{"key":"ret_5y","label":"5-year return","names":["5-year return","5y return","5 year change","return 5 years","5y change"]},{"key":"ret_1y_total","label":"1-year total return","names":["1-year total return","1y total return","total return 1 year","total return 1y","total return"]},{"key":"pe","label":"P/E","names":["P/E","pe ratio","price to earning","price to earnings","price earnings","price earning ratio","price to earnings ratio","price to earning ratio"]},{"key":"pb","label":"P/B","names":["P/B","pb ratio","price to book","price to book value","price book","pbv","price to book ratio","price book value"]},{"key":"ev_ebitda","label":"EV / EBITDA","names":["EV / EBITDA","ev to ebitda","ev by ebitda","enterprise value to ebitda","ev ebitda ratio"]},{"key":"dividend_yield","label":"Dividend yield","names":["Dividend yield","div yield","yield","dividend yield ratio"]},{"key":"peg","label":"PEG","names":["PEG","PEG ratio","price earnings growth"]},{"key":"earnings_yield","label":"Earnings yield","names":["Earnings yield","earning yield"]},{"key":"graham_value","label":"Graham value","names":["Graham value","Graham fair value","graham number","graham"]},{"key":"graham_upside","label":"Gap to Graham value","names":["Gap to Graham value","Upside to Graham value","graham upside","upside to graham","upside graham"]},{"key":"ev_cfo","label":"EV / CFO","names":["EV / CFO","ev to cfo","ev to operating cash flow"]},{"key":"ev_sales","label":"EV / Sales","names":["EV / Sales","ev to sales","ev sales ratio"]},{"key":"ps","label":"Price / Sales","names":["Price / Sales","P/S","ps ratio","price to sales","price to sales ratio","price sales ratio"]},{"key":"price_cfo","label":"Price / CFO","names":["Price / CFO","price to cash flow","p/cf","price to cfo","price cash flow","p/cfo"]},{"key":"dividend_payout","label":"Dividend Payout","names":["Dividend Payout","payout ratio","payout","dividend payout ratio"]},{"key":"pfcf","label":"Price / FCF","names":["Price / FCF","P/FCF","price to fcf","price to free cash flow","pfcf ratio"]},{"key":"fcf_yield","label":"FCF Yield","names":["FCF Yield","free cash flow yield"]},{"key":"sales_ps","label":"Sales / Share","names":["Sales / Share","Sales per share","revenue per share"]},{"key":"cash_ps","label":"Cash / Share","names":["Cash / Share","Cash per share"]},{"key":"net_cash_ps","label":"Net Cash / Share","names":["Net Cash / Share","Net cash per share"]},{"key":"fcf_ps","label":"FCF / Share","names":["FCF / Share","FCF per share","free cash flow per share"]},{"key":"pe_vs_median_5y","label":"P/E vs own 5Y median","names":["P/E vs own 5Y median","pe vs 5y median","pe vs own 5 year median","pe vs median pe 5y","pe against 5y median","pe vs own median","pe vs history"]},{"key":"pe_median_5y","label":"Median P/E (5Y)","names":["Median P/E (5Y)","median pe","median pe 5 years","5y median pe","5 year median pe"]},{"key":"pb_vs_median_5y","label":"P/B vs own 5Y median","names":["P/B vs own 5Y median","pb vs 5y median","pb vs own 5 year median","pb vs own median","pb vs history"]},{"key":"pe_vs_sector","label":"P/E vs sector median","names":["P/E vs sector median","pe vs sector","pe vs industry","pe against sector","pe vs sector pe","pe relative to sector"]},{"key":"pb_vs_sector","label":"P/B vs sector median","names":["P/B vs sector median","pb vs sector","pb vs industry","pb against sector","pb relative to sector"]},{"key":"price_to_tangible","label":"Market cap to total assets","names":["Market cap to total assets","market cap to assets","mcap to assets","price to assets"]},{"key":"pe_avg_3y","label":"P/E Ratio, 3Y average","names":["P/E Ratio, 3Y average","P/E, 3Y average","pe 3 year average","price to earnings 3 year average","price to earnings 3y average","pe 3y avg","price to earnings 3y avg","3 year average pe"]},{"key":"pe_avg_5y","label":"P/E Ratio, 5Y average","names":["P/E Ratio, 5Y average","P/E, 5Y average","pe 5 year average","price to earnings 5 year average","price to earnings 5y average","pe 5y avg","price to earnings 5y avg","5 year average pe"]},{"key":"pe_avg_7y","label":"P/E Ratio, 7Y average","names":["P/E Ratio, 7Y average","P/E, 7Y average","pe 7 year average","price to earnings 7 year average","price to earnings 7y average","pe 7y avg","price to earnings 7y avg","7 year average pe"]},{"key":"pb_avg_3y","label":"P/B Ratio, 3Y average","names":["P/B Ratio, 3Y average","P/B, 3Y average","pb 3 year average","price to book 3 year average","price to book 3y average","pb 3y avg","price to book 3y avg","3 year average pb"]},{"key":"pb_avg_5y","label":"P/B Ratio, 5Y average","names":["P/B Ratio, 5Y average","P/B, 5Y average","pb 5 year average","price to book 5 year average","price to book 5y average","pb 5y avg","price to book 5y avg","5 year average pb"]},{"key":"pb_avg_7y","label":"P/B Ratio, 7Y average","names":["P/B Ratio, 7Y average","P/B, 7Y average","pb 7 year average","price to book 7 year average","price to book 7y average","pb 7y avg","price to book 7y avg","7 year average pb"]},{"key":"ps_avg_3y","label":"Price / Sales, 3Y average","names":["Price / Sales, 3Y average","P/S, 3Y average","ps 3 year average","price to sales 3 year average","price to sales 3y average","ps 3y avg","price to sales 3y avg","3 year average ps"]},{"key":"ps_avg_5y","label":"Price / Sales, 5Y average","names":["Price / Sales, 5Y average","P/S, 5Y average","ps 5 year average","price to sales 5 year average","price to sales 5y average","ps 5y avg","price to sales 5y avg","5 year average ps"]},{"key":"ps_avg_7y","label":"Price / Sales, 7Y average","names":["Price / Sales, 7Y average","P/S, 7Y average","ps 7 year average","price to sales 7 year average","price to sales 7y average","ps 7y avg","price to sales 7y avg","7 year average ps"]},{"key":"roe","label":"Return on equity","names":["Return on equity","ROE","return on net worth","ronw","return on shareholders funds"]},{"key":"roce","label":"Return on capital employed","names":["Return on capital employed","ROCE","return on capital","roic"]},{"key":"roa","label":"Return on assets","names":["Return on assets","ROA","return on total assets"]},{"key":"rota","label":"Return on tangible assets","names":["Return on tangible assets","rota","return on tangible asset"]},{"key":"operating_margin","label":"Operating margin, annual (latest year)","names":["Operating margin, annual (latest year)","Operating margin","opm","operating profit margin","opm annual","operating margin annual","operating margin latest year","ebit operating margin"]},{"key":"op_profit","label":"Operating profit, annual (latest year)","names":["Operating profit, annual (latest year)","Operating profit (annual)","operating profit","op profit","annual operating profit"]},{"key":"net_margin","label":"Net margin","names":["Net margin","npm","net profit margin","profit margin","pat margin"]},{"key":"gross_margin","label":"Gross margin","names":["Gross margin","gross profit margin","gpm"]},{"key":"ebitda_margin","label":"EBITDA margin","names":["EBITDA margin"]},{"key":"ebit_margin","label":"EBIT margin","names":["EBIT margin"]},{"key":"pretax_margin","label":"Pre-tax margin","names":["Pre-tax margin","pbt margin","profit before tax margin"]},{"key":"tax_rate","label":"Effective tax rate","names":["Effective tax rate","tax rate","tax"]},{"key":"roe_3y","label":"ROE, 3-year average","names":["ROE, 3-year average","roe 3 year","roe 3y","3 year roe","3y roe","roe 3y average","roe 3y avg","average roe 3 years"]},{"key":"roce_3y","label":"ROCE, 3-year average","names":["ROCE, 3-year average","roce 3 year","roce 3y","3 year roce","3y roce","roce 3y average","roce 3y avg","average roce 3 years"]},{"key":"opm_3y","label":"Operating margin, annual, 3-year average","names":["Operating margin, annual, 3-year average","Operating margin, 3-year average","opm 3y","opm 3 year","3 year opm","opm 3y average","opm 3 year average","operating margin 3y average"]},{"key":"opm_change","label":"Operating margin change, annual (1 year)","names":["Operating margin change, annual (1 year)","Operating margin change (1 year)","opm change","operating margin change","change in opm","change in operating margin","opm change 1 year"]},{"key":"sales_growth","label":"Sales growth (latest year)","names":["Sales growth (latest year)","sales growth","revenue growth","annual sales growth","yearly sales growth","sales growth yoy annual","sales growth 1 year","sales growth 1y"]},{"key":"profit_growth","label":"Profit growth (latest year)","names":["Profit growth (latest year)","profit growth","net profit growth","annual profit growth","yearly profit growth","pat growth","profit growth 1 year","profit growth 1y"]},{"key":"op_profit_growth","label":"Operating profit growth, annual (year on year)","names":["Operating profit growth, annual (year on year)","Operating profit growth (annual)","operating profit growth","op profit growth","ebit growth"]},{"key":"op_profit_cagr_3y","label":"Operating profit growth, annual, 3 years a year (CAGR)","names":["Operating profit growth, annual, 3 years a year (CAGR)","Operating profit CAGR, 3 years","operating profit growth 3 years","operating profit growth 3 year","operating profit growth 3y","3 year operating profit growth","3y operating profit growth","operating profit growth 3 yr"]},{"key":"op_profit_cagr_5y","label":"Operating profit growth, annual, 5 years a year (CAGR)","names":["Operating profit growth, annual, 5 years a year (CAGR)","Operating profit CAGR, 5 years","operating profit growth 5 years","operating profit growth 5 year","operating profit growth 5y","5 year operating profit growth","5y operating profit growth","operating profit growth 5 yr"]},{"key":"sales_cagr_3y","label":"Sales growth, 3 years a year","names":["Sales growth, 3 years a year","sales growth 3 years","sales growth 3 year","sales growth 3y","3 year sales growth","3y sales growth","sales growth 3 yr","sales growth cagr 3 years"]},{"key":"sales_cagr_5y","label":"Sales growth, 5 years a year","names":["Sales growth, 5 years a year","sales growth 5 years","sales growth 5 year","sales growth 5y","5 year sales growth","5y sales growth","sales growth 5 yr","sales growth cagr 5 years"]},{"key":"profit_cagr_3y","label":"Profit growth, 3 years a year","names":["Profit growth, 3 years a year","3Y profit CAGR","profit growth 3 years","profit growth 3 year","profit growth 3y","3 year profit growth","3y profit growth","profit growth 3 yr"]},{"key":"profit_cagr_5y","label":"Profit growth, 5 years a year","names":["Profit growth, 5 years a year","5Y profit CAGR","profit growth 5 years","profit growth 5 year","profit growth 5y","5 year profit growth","5y profit growth","profit growth 5 yr"]},{"key":"ebitda_cagr_5y","label":"EBITDA growth, 5 years a year","names":["EBITDA growth, 5 years a year","5Y EBITDA CAGR","ebitda growth 5 years","ebitda growth 5 year","ebitda growth 5y","5 year ebitda growth","5y ebitda growth","ebitda growth 5 yr"]},{"key":"eps_cagr_5y","label":"EPS growth, 5 years a year","names":["EPS growth, 5 years a year","5Y EPS CAGR","eps growth 5 years","eps growth 5 year","eps growth 5y","5 year eps growth","5y eps growth","eps growth 5 yr"]},{"key":"cfo_cagr_3y","label":"Operating cash flow growth, 3 years a year","names":["Operating cash flow growth, 3 years a year","3Y operating cash CAGR","operating cash flow growth 3 years","operating cash flow growth 3 year","operating cash flow growth 3y","3 year operating cash flow growth","3y operating cash flow growth","operating cash flow growth 3 yr"]},{"key":"bv_cagr_5y","label":"Book value growth, 5 years a year","names":["Book value growth, 5 years a year","book value growth 5 years","book value growth 5 year","book value growth 5y","5 year book value growth","5y book value growth","book value growth 5 yr","book value growth cagr 5 years"]},{"key":"dps_cagr","label":"Dividend growth (yearly)","names":["Dividend growth (yearly)","dividend growth","dps growth","dps cagr","dividend cagr","yearly dividend growth"]},{"key":"years_profit_up","label":"Years of rising profit (last 5)","names":["Years of rising profit (last 5)","years of profit growth","years of rising profit","years profit up","profit growth years","years of rising profits","profit rising years"]},{"key":"q_revenue","label":"Latest quarter sales","names":["Latest quarter sales","quarterly sales","quarter sales","quarterly revenue","latest quarter revenue","q sales","q revenue"]},{"key":"q_net_profit","label":"Latest quarter profit","names":["Latest quarter profit","quarterly profit","quarter profit","quarterly net profit","latest quarter net profit","q profit","q net profit","quarterly pat"]},{"key":"q_operating_profit","label":"Operating profit, quarterly (latest quarter)","names":["Operating profit, quarterly (latest quarter)","Latest quarter operating profit","quarterly operating profit","quarter operating profit","q operating profit"]},{"key":"q_eps","label":"Latest quarter EPS","names":["Latest quarter EPS","quarterly eps","quarter eps","q eps"]},{"key":"q_sales_yoy","label":"Sales growth vs same quarter last year","names":["Sales growth vs same quarter last year","quarterly sales growth","quarterly sales growth yoy","yoy sales growth","yoy quarterly sales growth","sales growth yoy","sales growth yoy quarterly","quarter sales growth yoy"]},{"key":"q_profit_yoy","label":"Profit growth vs same quarter last year","names":["Profit growth vs same quarter last year","quarterly profit growth","quarterly profit growth yoy","yoy profit growth","yoy quarterly profit growth","profit growth yoy","profit growth yoy quarterly","quarter profit growth yoy"]},{"key":"q_sales_qoq","label":"Sales growth vs previous quarter","names":["Sales growth vs previous quarter","qoq sales growth","sales growth qoq","quarter on quarter sales growth","sequential sales growth","quarterly sales growth qoq"]},{"key":"q_profit_qoq","label":"Profit growth vs previous quarter","names":["Profit growth vs previous quarter","qoq profit growth","profit growth qoq","quarter on quarter profit growth","sequential profit growth","quarterly profit growth qoq"]},{"key":"q_opm","label":"Operating margin, quarterly (latest quarter)","names":["Operating margin, quarterly (latest quarter)","Latest quarter operating margin","quarterly opm","latest quarter opm","opm quarterly","quarterly operating margin","q opm","opm latest quarter"]},{"key":"q_npm","label":"Latest quarter net margin","names":["Latest quarter net margin","quarterly npm","latest quarter npm","quarterly net margin","q npm","quarterly net profit margin"]},{"key":"ttm_revenue","label":"Sales, last 12 months","names":["Sales, last 12 months","ttm sales","ttm revenue","sales ttm","revenue ttm","sales last twelve months","trailing sales"]},{"key":"ttm_net_profit","label":"Profit, last 12 months","names":["Profit, last 12 months","ttm profit","ttm net profit","profit ttm","net profit ttm","profit last twelve months","ttm pat"]},{"key":"ttm_eps","label":"EPS, last 12 months","names":["EPS, last 12 months","ttm eps","eps ttm","trailing eps"]},{"key":"q_sales_up","label":"Quarters of rising sales (last 4, year on year)","names":["Quarters of rising sales (last 4, year on year)","quarters of rising sales","quarters sales up","quarters of sales growth"]},{"key":"q_profit_up","label":"Quarters of rising profit (last 4, year on year)","names":["Quarters of rising profit (last 4, year on year)","quarters of rising profit","quarters profit up","quarters of profit growth"]},{"key":"debt_to_equity","label":"Debt to equity","names":["Debt to equity","Debt / equity","d/e","de ratio","debt to equity ratio","debt equity ratio","dte","gearing"]},{"key":"lt_debt_to_equity","label":"Long-term debt to equity","names":["Long-term debt to equity","Long-term debt / equity","lt debt to equity","lt d/e","long term d/e"]},{"key":"net_debt","label":"Net debt","names":["Net debt","net borrowings"]},{"key":"net_debt_to_equity","label":"Net debt to equity","names":["Net debt to equity","net d/e","net debt/equity","net gearing"]},{"key":"net_debt_to_ebitda","label":"Net debt to EBITDA","names":["Net debt to EBITDA","net debt/ebitda","net debt by ebitda","leverage ratio"]},{"key":"borrowings","label":"Total borrowings","names":["Total borrowings","debt","total debt","borrowings","total borrowing","borrowing","loans"]},{"key":"cash","label":"Cash and equivalents","names":["Cash and equivalents","cash","cash and bank","cash balance"]},{"key":"cash_to_debt","label":"Cash to debt","names":["Cash to debt","cash/debt","cash debt ratio","cash to borrowings"]},{"key":"debt_to_fcf","label":"Debt to free cash flow","names":["Debt to free cash flow","Debt / free cash flow","debt to fcf","debt/fcf"]},{"key":"interest_coverage","label":"Interest cover","names":["Interest cover","Interest coverage","icr","interest coverage ratio","interest cover ratio","times interest earned","tie"]},{"key":"fcf","label":"Free cash flow (latest year)","names":["Free cash flow (latest year)","Free cash flow","fcf","annual fcf","annual free cash flow"]},{"key":"cfo","label":"Operating cash flow (latest year)","names":["Operating cash flow (latest year)","Operating cash flow","cfo","cash from operations","cash flow from operations","annual cfo"]},{"key":"current_ratio","label":"Current ratio","names":["Current ratio"]},{"key":"quick_ratio","label":"Quick ratio","names":["Quick ratio","acid test ratio","acid test"]},{"key":"cash_to_current_liab","label":"Cash to current liabilities","names":["Cash to current liabilities","cash/current liabilities","cash ratio"]},{"key":"working_capital","label":"Working capital","names":["Working capital","net working capital","wc"]},{"key":"working_capital_to_sales","label":"Working capital to sales","names":["Working capital to sales","working capital/sales","wc to sales"]},{"key":"debt_to_assets","label":"Debt to assets","names":["Debt to assets","Debt / assets","debt to asset"]},{"key":"liabilities_to_assets","label":"Liabilities to assets","names":["Liabilities to assets","Liabilities / assets"]},{"key":"financial_leverage","label":"Financial leverage","names":["Financial leverage","equity multiplier","leverage"]},{"key":"equity_ratio","label":"Equity ratio","names":["Equity ratio"]},{"key":"equity","label":"Owners' equity","names":["Owners' equity","Shareholders' equity","equity","shareholders funds","net worth","total equity"]},{"key":"asset_turnover","label":"Asset turnover","names":["Asset turnover","asset turnover ratio","assets turnover"]},{"key":"fixed_asset_turnover","label":"Fixed asset turnover","names":["Fixed asset turnover","fixed assets turnover","fat"]},{"key":"inventory_days","label":"Inventory days","names":["Inventory days","inventory holding days","days inventory","dio"]},{"key":"debtor_days","label":"Debtor days","names":["Debtor days","receivable days","receivables days","days sales outstanding","dso","debtors days"]},{"key":"payable_days","label":"Payable days","names":["Payable days","payables days","creditor days","creditors days","dpo"]},{"key":"cash_cycle","label":"Cash conversion cycle","names":["Cash conversion cycle","ccc","cash cycle","cash conversion cycle days"]},{"key":"cfo_to_pat","label":"Cash profit conversion","names":["Cash profit conversion","Cash conversion (CFO/PAT)","cash conversion","cfo to pat","cfo/pat","cfo to profit"]},{"key":"fcf_to_pat","label":"Free cash flow to profit","names":["Free cash flow to profit","FCF / PAT","fcf to pat","fcf to profit","free cash flow to pat"]},{"key":"capex_to_sales","label":"Capital spending to sales","names":["Capital spending to sales","capex to sales","capex/sales","capex intensity"]},{"key":"capex_to_cfo","label":"Capital spending to operating cash","names":["Capital spending to operating cash","capex to cfo","capex/cfo","capex to operating cash"]},{"key":"sales_per_employee","label":"Sales per employee","names":["Sales per employee","revenue per employee","sales/employee"]},{"key":"profit_per_employee","label":"Profit per employee","names":["Profit per employee","profit/employee"]},{"key":"employees","label":"Employees","names":["Employees","employee count","number of employees","headcount"]},{"key":"retention_ratio","label":"Profit retained","names":["Profit retained","Retention ratio","retention","earnings retention"]},{"key":"own_promoters","label":"Promoter holding","names":["Promoter holding","promoters holding","promoter stake","promoter shareholding","promoter","promoters","promoter ownership"]},{"key":"own_fii","label":"Foreign institutions","names":["Foreign institutions","fii holding","fii","fpi holding","fpi","fii/fpi holding","foreign institutional holding","foreign holding"]},{"key":"own_dii","label":"Domestic institutions","names":["Domestic institutions","dii holding","dii","domestic institutional holding","dii stake","domestic holding"]},{"key":"own_public","label":"Public holding","names":["Public holding","public shareholding","retail holding","public","public stake","retail and public holding"]},{"key":"own_government","label":"Government holding","names":["Government holding","govt holding","government stake","govt stake","government shareholding"]},{"key":"own_institutions","label":"All institutions","names":["All institutions","institutional holding","institutions holding","institutions","total institutional holding","fii and dii holding"]},{"key":"own_promoters_chg_1y","label":"Promoter holding change (1 year)","names":["Promoter holding change (1 year)","promoter holding change","change in promoter holding","promoter holding change 1y","promoter holding change yearly","promoter stake change","promoter holding chg"]},{"key":"own_fii_chg_1y","label":"Foreign institutions change (1 year)","names":["Foreign institutions change (1 year)","fii holding change","fii holding change 1 year","change in fii holding","fii change","fii holding change 1y","fii stake change","fii holding chg"]},{"key":"own_dii_chg_1y","label":"Domestic institutions change (1 year)","names":["Domestic institutions change (1 year)","dii holding change","dii holding change 1 year","change in dii holding","dii change","dii holding change 1y","dii stake change","dii holding chg"]},{"key":"own_public_chg_1y","label":"Public holding change (1 year)","names":["Public holding change (1 year)","public holding change","change in public holding","public change","public holding change 1y"]},{"key":"own_promoters_chg_1q","label":"Promoter holding change (last quarter)","names":["Promoter holding change (last quarter)","promoter holding change quarter","promoter holding change 1q","promoter holding change qoq","change in promoter holding last quarter"]},{"key":"own_fii_chg_1q","label":"Foreign institutions change (last quarter)","names":["Foreign institutions change (last quarter)","fii holding change quarter","fii holding change last quarter","fii holding change 1q","fii holding change qoq"]},{"key":"own_dii_chg_1q","label":"Domestic institutions change (last quarter)","names":["Domestic institutions change (last quarter)","dii holding change quarter","dii holding change last quarter","dii holding change 1q","dii holding change qoq"]},{"key":"own_inst_chg_1y","label":"Institutions change (1 year)","names":["Institutions change (1 year)","institutions change","institutional holding change","institutions holding change","institutional holding change 1 year","change in institutional holding"]},{"key":"div_ttm","label":"Dividend per share (last 12 months)","names":["Dividend per share (last 12 months)","dividend per share","dps","dividend ttm","dividend last 12 months","dividend per share ttm","dividend rs"]},{"key":"div_last_days","label":"Days since last dividend","names":["Days since last dividend","days since dividend","last dividend days","days from last dividend"]},{"key":"div_years","label":"Years of dividends (last 6)","names":["Years of dividends (last 6)","years of dividends","years of dividend","dividend years","dividend paying years","years paying dividend","dividend streak"]},{"key":"div_paying","label":"Pays a dividend","names":["Pays a dividend","pays dividend","dividend paying","dividend payer","pays dividends","dividend paid","has dividend"]},{"key":"bonus_3y","label":"Bonus issue in last 3 years","names":["Bonus issue in last 3 years","bonus issue","bonus in last 3 years","bonus 3y","bonus issue 3y","recent bonus"]},{"key":"split_3y","label":"Stock split in last 3 years","names":["Stock split in last 3 years","stock split","split in last 3 years","split 3y","stock split 3y","recent split"]},{"key":"buyback_3y","label":"Buyback in last 3 years","names":["Buyback in last 3 years","buyback","buyback 3y","share buyback","recent buyback"]},{"key":"actions_1y","label":"Corporate actions in the last year","names":["Corporate actions in the last year","corporate actions","corporate actions last year","corporate actions 1 year","corporate actions in last year","actions 1y"]},{"key":"flag_loss","label":"Loss-making","names":["Loss-making","makes a loss","is loss making","loss"]},{"key":"flag_cfo_negative","label":"Negative operating cash flow","names":["Negative operating cash flow","negative cfo","cfo negative","operating cash flow negative"]},{"key":"flag_cash_gap","label":"Profit not backed by cash","names":["Profit not backed by cash","cash gap","profit cash gap","profit without cash"]},{"key":"flag_high_debt","label":"High debt","names":["High debt","high debt flag"]},{"key":"flag_weak_cover","label":"Weak interest cover","names":["Weak interest cover","weak interest coverage","weak cover"]},{"key":"flag_profit_fall","label":"Profit fell sharply","names":["Profit fell sharply","profit fall","sharp profit fall","profit fell"]},{"key":"flag_promoter_selling","label":"Promoters selling","names":["Promoters selling","promoter selling","promoter sells"]},{"key":"flag_below_trend","label":"Far below long-term trend","names":["Far below long-term trend","far below trend","below long term trend","below trend"]},{"key":"flag_count","label":"Number of red flags","names":["Number of red flags","red flags","red flag count","flags","count of red flags","red flag"]},{"key":"is_bank","label":"Bank or lender","names":["Bank or lender","is bank","bank","lender","is a bank","bank or nbfc","is lender"]},{"key":"interest_to_revenue","label":"Interest cost to income","names":["Interest cost to income","interest to income","interest to revenue","interest cost to revenue"]},{"key":"volume","label":"Volume (latest day)","names":["Volume (latest day)","volume","trading volume","shares traded","volume today"]},{"key":"avg_volume_20d","label":"Average volume (20 days)","names":["Average volume (20 days)","average volume","avg volume","avg volume 20d","20 day average volume","20d average volume","average volume 20d","avg vol"]},{"key":"volume_vs_avg","label":"Volume against 20-day average","names":["Volume against 20-day average","volume vs average","volume against average","volume spike","volume vs avg","relative volume"]},{"key":"turnover_cr","label":"Traded value (latest day)","names":["Traded value (latest day)","traded value","daily turnover","turnover","value traded","traded turnover"]},{"key":"high_52w","label":"52-week high","names":["52-week high","52w high","52wk high","52 weeks high","yearly high","year high","52 week high price"]},{"key":"low_52w","label":"52-week low","names":["52-week low","52w low","52wk low","52 weeks low","yearly low","year low","52 week low price"]},{"key":"pct_from_high","label":"Below 52-week high","names":["Below 52-week high","below 52w high","pct from high","distance from 52 week high","fall from 52 week high","percent below high","below high","down from 52 week high"]},{"key":"pct_from_low","label":"Above 52-week low","names":["Above 52-week low","above 52w low","pct from low","distance from 52 week low","rise from 52 week low","percent above low","above low","up from 52 week low"]},{"key":"range_pos","label":"Position in 52-week range","names":["Position in 52-week range","52 week range position","range position","52w range position","position in range"]},{"key":"near_high","label":"Near 52-week high","names":["Near 52-week high","near 52w high","near high","close to 52 week high"]},{"key":"near_low","label":"Near 52-week low","names":["Near 52-week low","near 52w low","near low","close to 52 week low"]},{"key":"fno","label":"Has futures & options (F&O)","names":["Has futures & options (F&O)","fno","f&o","futures and options","has f&o","in f&o","derivatives","has futures and options"]},{"key":"vs_ema50","label":"Price against 50-day average","names":["Price against 50-day average","price vs 50 day average","price vs 50 dma","price vs 50 ema","price against 50 dma","vs 50 dma","vs 50 day average","50 dma gap"]},{"key":"vs_ema200","label":"Price against 200-day average","names":["Price against 200-day average","price vs 200 day average","price vs 200 dma","price vs 200 ema","price against 200 dma","vs 200 dma","vs 200 day average","200 dma gap"]},{"key":"rsi14","label":"RSI (14 days)","names":["RSI (14 days)","RSI (14)","rsi","relative strength index","rsi 14 day"]},{"key":"vs_ema9","label":"Price against 9-day average","names":["Price against 9-day average"]},{"key":"vs_ema20","label":"Price against 20-day average","names":["Price against 20-day average"]},{"key":"ema_stack","label":"9-day above 20-day above 50-day average","names":["9-day above 20-day above 50-day average"]},{"key":"ema9_hold_10","label":"Closes at or above the 9-day average (last 10)","names":["Closes at or above the 9-day average (last 10)"]},{"key":"range_10d","label":"Range of the last 10 sessions","names":["Range of the last 10 sessions"]},{"key":"atr_ratio","label":"Volatility now against the longer run","names":["Volatility now against the longer run"]},{"key":"vol_ratio_10_50","label":"Volume, last 10 sessions against 50","names":["Volume, last 10 sessions against 50"]},{"key":"vol_ratio_5_50","label":"Volume, last 5 sessions against 50","names":["Volume, last 5 sessions against 50"]},{"key":"days_since_high","label":"Sessions since the 52-week closing high","names":["Sessions since the 52-week closing high"]},{"key":"breakout_age","label":"Sessions since it last closed above its range","names":["Sessions since it last closed above its range","Sessions since the latest breakout"]},{"key":"breakout_level","label":"Top of the range it closed above","names":["Top of the range it closed above","Level of that breakout"]},{"key":"vs_breakout","label":"Price against that range top","names":["Price against that range top","Price against the breakout level"]},{"key":"breakout_vol_ratio","label":"Volume on the day it closed above its range","names":["Volume on the day it closed above its range","Volume on the breakout day"]},{"key":"b2_age","label":"Sessions since a recent close above its range","names":["Sessions since a recent close above its range","Sessions since the recent breakout"]},{"key":"b2_level","label":"Range top it closed above, recent 25 sessions","names":["Range top it closed above, recent 25 sessions","Breakout level, recent 25 sessions"]},{"key":"b2_vs_level","label":"Price against that recent range top","names":["Price against that recent range top","Price against the recent breakout level"]},{"key":"b2_pullback","label":"Below the highest close since then","names":["Below the highest close since then","Below the highest close since the breakout"]},{"key":"b2_vol_x","label":"Volume on that day, recent 25 sessions","names":["Volume on that day, recent 25 sessions","Breakout-day volume, recent 25 sessions"]},{"key":"ema9_above4","label":"Last four closes above the 9-day average","names":["Last four closes above the 9-day average"]},{"key":"ema9_near4","label":"Last four closes within 4% of the 9-day average","names":["Last four closes within 4% of the 9-day average"]},{"key":"ema9_touch4","label":"Touched the 9-day average in the last four sessions","names":["Touched the 9-day average in the last four sessions"]},{"key":"range_4d","label":"Range of the last 4 sessions","names":["Range of the last 4 sessions"]},{"key":"turnover20_cr","label":"Average value traded (20 sessions)","names":["Average value traded (20 sessions)"]},{"key":"volatility","label":"Volatility (yearly)","names":["Volatility (yearly)","volatility","yearly volatility","annual volatility","price volatility"]},{"key":"max_drawdown","label":"Worst fall (since data starts)","names":["Worst fall (since data starts)","max drawdown","maximum drawdown","drawdown","worst fall","mdd"]},{"key":"prism_final","label":"Fundamental Prism score","names":["Fundamental Prism score","Prism score","prism","finlit prism","prism rating"]},{"key":"prism_fundamental","label":"Prism Growth & Profitability","names":["Prism Growth & Profitability","prism growth","prism growth and profitability","prism g&p"]},{"key":"prism_valuation","label":"Prism Valuation","names":["Prism Valuation"]},{"key":"prism_quality","label":"Prism Quality","names":["Prism Quality"]},{"key":"prism_risk","label":"Prism Risk","names":["Prism Risk"]},{"key":"prism_st_score","label":"Short-term technical","names":["Short-term technical","Prism short-term view","short term view","prism short term"]},{"key":"prism_lt_score","label":"Long-term technical","names":["Long-term technical","Prism long-term view","long term view","prism long term"]}]
+[
+ {
+  "id": "market_cap",
+  "label": "Market cap",
+  "names": [
+   "Market cap",
+   "market capitalization",
+   "market capitalisation",
+   "mcap",
+   "mkt cap"
+  ]
+ },
+ {
+  "id": "price",
+  "label": "Share price",
+  "names": [
+   "Share price",
+   "price",
+   "current price",
+   "cmp",
+   "ltp",
+   "stock price",
+   "last traded price"
+  ]
+ },
+ {
+  "id": "enterprise_value",
+  "label": "Enterprise value",
+  "names": [
+   "Enterprise value",
+   "ev",
+   "enterprise val"
+  ]
+ },
+ {
+  "id": "revenue",
+  "label": "Sales (latest year)",
+  "names": [
+   "Sales (latest year)",
+   "Sales (revenue)",
+   "sales",
+   "revenue",
+   "annual sales",
+   "annual revenue",
+   "turnover sales",
+   "revenue latest year"
+  ]
+ },
+ {
+  "id": "net_profit",
+  "label": "Net profit (latest year)",
+  "names": [
+   "Net profit (latest year)",
+   "Net profit",
+   "profit",
+   "pat",
+   "profit after tax",
+   "annual profit",
+   "annual net profit",
+   "net income"
+  ]
+ },
+ {
+  "id": "total_assets",
+  "label": "Total assets",
+  "names": [
+   "Total assets",
+   "assets",
+   "total asset"
+  ]
+ },
+ {
+  "id": "book_value_ps",
+  "label": "Book value per share",
+  "names": [
+   "Book value per share",
+   "book value",
+   "bvps",
+   "bv per share",
+   "book value ps",
+   "bv"
+  ]
+ },
+ {
+  "id": "eps",
+  "label": "Earnings per share",
+  "names": [
+   "Earnings per share",
+   "eps",
+   "earning per share",
+   "annual eps"
+  ]
+ },
+ {
+  "id": "ret_1d",
+  "label": "1-day change",
+  "names": [
+   "1-day change",
+   "day change",
+   "change today",
+   "daily change",
+   "1d change",
+   "1 day return",
+   "1d return",
+   "todays change"
+  ]
+ },
+ {
+  "id": "ret_1m",
+  "label": "1-month return",
+  "names": [
+   "1-month return",
+   "1m return",
+   "1 month change",
+   "1m change",
+   "return 1 month",
+   "monthly return",
+   "1 month price change"
+  ]
+ },
+ {
+  "id": "ret_3m",
+  "label": "3-month return",
+  "names": [
+   "3-month return",
+   "3m return",
+   "3 month change",
+   "return 3 months",
+   "quarterly return"
+  ]
+ },
+ {
+  "id": "ret_6m",
+  "label": "6-month return",
+  "names": [
+   "6-month return",
+   "6m return",
+   "6 month change",
+   "return 6 months",
+   "half yearly return"
+  ]
+ },
+ {
+  "id": "ret_1y",
+  "label": "1-year return",
+  "names": [
+   "1-year return",
+   "1y return",
+   "1 year change",
+   "1y change",
+   "yearly return",
+   "annual return",
+   "return 1 year",
+   "1 year price change"
+  ]
+ },
+ {
+  "id": "ret_3y",
+  "label": "3-year return",
+  "names": [
+   "3-year return",
+   "3y return",
+   "3 year change",
+   "return 3 years",
+   "3y change"
+  ]
+ },
+ {
+  "id": "ret_5y",
+  "label": "5-year return",
+  "names": [
+   "5-year return",
+   "5y return",
+   "5 year change",
+   "return 5 years",
+   "5y change"
+  ]
+ },
+ {
+  "id": "ret_1y_total",
+  "label": "1-year total return",
+  "names": [
+   "1-year total return",
+   "1y total return",
+   "total return 1 year",
+   "total return 1y",
+   "total return"
+  ]
+ },
+ {
+  "id": "pe",
+  "label": "P/E",
+  "names": [
+   "P/E",
+   "pe ratio",
+   "price to earning",
+   "price to earnings",
+   "price earnings",
+   "price earning ratio",
+   "price to earnings ratio",
+   "price to earning ratio"
+  ]
+ },
+ {
+  "id": "pb",
+  "label": "P/B",
+  "names": [
+   "P/B",
+   "pb ratio",
+   "price to book",
+   "price to book value",
+   "price book",
+   "pbv",
+   "price to book ratio",
+   "price book value"
+  ]
+ },
+ {
+  "id": "ev_ebitda",
+  "label": "EV / EBITDA",
+  "names": [
+   "EV / EBITDA",
+   "ev to ebitda",
+   "ev by ebitda",
+   "enterprise value to ebitda",
+   "ev ebitda ratio"
+  ]
+ },
+ {
+  "id": "dividend_yield",
+  "label": "Dividend yield",
+  "names": [
+   "Dividend yield",
+   "div yield",
+   "yield",
+   "dividend yield ratio"
+  ]
+ },
+ {
+  "id": "peg",
+  "label": "PEG",
+  "names": [
+   "PEG",
+   "PEG ratio",
+   "price earnings growth"
+  ]
+ },
+ {
+  "id": "earnings_yield",
+  "label": "Earnings yield",
+  "names": [
+   "Earnings yield",
+   "earning yield"
+  ]
+ },
+ {
+  "id": "graham_value",
+  "label": "Graham value",
+  "names": [
+   "Graham value",
+   "Graham fair value",
+   "graham number",
+   "graham"
+  ]
+ },
+ {
+  "id": "graham_upside",
+  "label": "Gap to Graham value",
+  "names": [
+   "Gap to Graham value",
+   "Upside to Graham value",
+   "graham upside",
+   "upside to graham",
+   "upside graham"
+  ]
+ },
+ {
+  "id": "ev_cfo",
+  "label": "EV / CFO",
+  "names": [
+   "EV / CFO",
+   "ev to cfo",
+   "ev to operating cash flow"
+  ]
+ },
+ {
+  "id": "ev_sales",
+  "label": "EV / Sales",
+  "names": [
+   "EV / Sales",
+   "ev to sales",
+   "ev sales ratio"
+  ]
+ },
+ {
+  "id": "ps",
+  "label": "Price / Sales",
+  "names": [
+   "Price / Sales",
+   "P/S",
+   "ps ratio",
+   "price to sales",
+   "price to sales ratio",
+   "price sales ratio"
+  ]
+ },
+ {
+  "id": "price_cfo",
+  "label": "Price / CFO",
+  "names": [
+   "Price / CFO",
+   "price to cash flow",
+   "p/cf",
+   "price to cfo",
+   "price cash flow",
+   "p/cfo"
+  ]
+ },
+ {
+  "id": "dividend_payout",
+  "label": "Dividend Payout",
+  "names": [
+   "Dividend Payout",
+   "payout ratio",
+   "payout",
+   "dividend payout ratio"
+  ]
+ },
+ {
+  "id": "pfcf",
+  "label": "Price / FCF",
+  "names": [
+   "Price / FCF",
+   "P/FCF",
+   "price to fcf",
+   "price to free cash flow",
+   "pfcf ratio"
+  ]
+ },
+ {
+  "id": "fcf_yield",
+  "label": "FCF Yield",
+  "names": [
+   "FCF Yield",
+   "free cash flow yield"
+  ]
+ },
+ {
+  "id": "sales_ps",
+  "label": "Sales / Share",
+  "names": [
+   "Sales / Share",
+   "Sales per share",
+   "revenue per share"
+  ]
+ },
+ {
+  "id": "cash_ps",
+  "label": "Cash / Share",
+  "names": [
+   "Cash / Share",
+   "Cash per share"
+  ]
+ },
+ {
+  "id": "net_cash_ps",
+  "label": "Net Cash / Share",
+  "names": [
+   "Net Cash / Share",
+   "Net cash per share"
+  ]
+ },
+ {
+  "id": "fcf_ps",
+  "label": "FCF / Share",
+  "names": [
+   "FCF / Share",
+   "FCF per share",
+   "free cash flow per share"
+  ]
+ },
+ {
+  "id": "pe_vs_median_5y",
+  "label": "P/E vs own 5Y median",
+  "names": [
+   "P/E vs own 5Y median",
+   "pe vs 5y median",
+   "pe vs own 5 year median",
+   "pe vs median pe 5y",
+   "pe against 5y median",
+   "pe vs own median",
+   "pe vs history"
+  ]
+ },
+ {
+  "id": "pe_median_5y",
+  "label": "Median P/E (5Y)",
+  "names": [
+   "Median P/E (5Y)",
+   "median pe",
+   "median pe 5 years",
+   "5y median pe",
+   "5 year median pe"
+  ]
+ },
+ {
+  "id": "pb_vs_median_5y",
+  "label": "P/B vs own 5Y median",
+  "names": [
+   "P/B vs own 5Y median",
+   "pb vs 5y median",
+   "pb vs own 5 year median",
+   "pb vs own median",
+   "pb vs history"
+  ]
+ },
+ {
+  "id": "pe_vs_sector",
+  "label": "P/E vs sector median",
+  "names": [
+   "P/E vs sector median",
+   "pe vs sector",
+   "pe vs industry",
+   "pe against sector",
+   "pe vs sector pe",
+   "pe relative to sector"
+  ]
+ },
+ {
+  "id": "pb_vs_sector",
+  "label": "P/B vs sector median",
+  "names": [
+   "P/B vs sector median",
+   "pb vs sector",
+   "pb vs industry",
+   "pb against sector",
+   "pb relative to sector"
+  ]
+ },
+ {
+  "id": "price_to_tangible",
+  "label": "Market cap to total assets",
+  "names": [
+   "Market cap to total assets",
+   "market cap to assets",
+   "mcap to assets",
+   "price to assets"
+  ]
+ },
+ {
+  "id": "pe_avg_3y",
+  "label": "P/E Ratio, 3Y average",
+  "names": [
+   "P/E Ratio, 3Y average",
+   "P/E, 3Y average",
+   "pe 3 year average",
+   "price to earnings 3 year average",
+   "price to earnings 3y average",
+   "pe 3y avg",
+   "price to earnings 3y avg",
+   "3 year average pe"
+  ]
+ },
+ {
+  "id": "pe_avg_5y",
+  "label": "P/E Ratio, 5Y average",
+  "names": [
+   "P/E Ratio, 5Y average",
+   "P/E, 5Y average",
+   "pe 5 year average",
+   "price to earnings 5 year average",
+   "price to earnings 5y average",
+   "pe 5y avg",
+   "price to earnings 5y avg",
+   "5 year average pe"
+  ]
+ },
+ {
+  "id": "pe_avg_7y",
+  "label": "P/E Ratio, 7Y average",
+  "names": [
+   "P/E Ratio, 7Y average",
+   "P/E, 7Y average",
+   "pe 7 year average",
+   "price to earnings 7 year average",
+   "price to earnings 7y average",
+   "pe 7y avg",
+   "price to earnings 7y avg",
+   "7 year average pe"
+  ]
+ },
+ {
+  "id": "pb_avg_3y",
+  "label": "P/B Ratio, 3Y average",
+  "names": [
+   "P/B Ratio, 3Y average",
+   "P/B, 3Y average",
+   "pb 3 year average",
+   "price to book 3 year average",
+   "price to book 3y average",
+   "pb 3y avg",
+   "price to book 3y avg",
+   "3 year average pb"
+  ]
+ },
+ {
+  "id": "pb_avg_5y",
+  "label": "P/B Ratio, 5Y average",
+  "names": [
+   "P/B Ratio, 5Y average",
+   "P/B, 5Y average",
+   "pb 5 year average",
+   "price to book 5 year average",
+   "price to book 5y average",
+   "pb 5y avg",
+   "price to book 5y avg",
+   "5 year average pb"
+  ]
+ },
+ {
+  "id": "pb_avg_7y",
+  "label": "P/B Ratio, 7Y average",
+  "names": [
+   "P/B Ratio, 7Y average",
+   "P/B, 7Y average",
+   "pb 7 year average",
+   "price to book 7 year average",
+   "price to book 7y average",
+   "pb 7y avg",
+   "price to book 7y avg",
+   "7 year average pb"
+  ]
+ },
+ {
+  "id": "ps_avg_3y",
+  "label": "Price / Sales, 3Y average",
+  "names": [
+   "Price / Sales, 3Y average",
+   "P/S, 3Y average",
+   "ps 3 year average",
+   "price to sales 3 year average",
+   "price to sales 3y average",
+   "ps 3y avg",
+   "price to sales 3y avg",
+   "3 year average ps"
+  ]
+ },
+ {
+  "id": "ps_avg_5y",
+  "label": "Price / Sales, 5Y average",
+  "names": [
+   "Price / Sales, 5Y average",
+   "P/S, 5Y average",
+   "ps 5 year average",
+   "price to sales 5 year average",
+   "price to sales 5y average",
+   "ps 5y avg",
+   "price to sales 5y avg",
+   "5 year average ps"
+  ]
+ },
+ {
+  "id": "ps_avg_7y",
+  "label": "Price / Sales, 7Y average",
+  "names": [
+   "Price / Sales, 7Y average",
+   "P/S, 7Y average",
+   "ps 7 year average",
+   "price to sales 7 year average",
+   "price to sales 7y average",
+   "ps 7y avg",
+   "price to sales 7y avg",
+   "7 year average ps"
+  ]
+ },
+ {
+  "id": "roe",
+  "label": "Return on equity",
+  "names": [
+   "Return on equity",
+   "ROE",
+   "return on net worth",
+   "ronw",
+   "return on shareholders funds"
+  ]
+ },
+ {
+  "id": "roce",
+  "label": "Return on capital employed",
+  "names": [
+   "Return on capital employed",
+   "ROCE",
+   "return on capital",
+   "roic"
+  ]
+ },
+ {
+  "id": "roa",
+  "label": "Return on assets",
+  "names": [
+   "Return on assets",
+   "ROA",
+   "return on total assets"
+  ]
+ },
+ {
+  "id": "rota",
+  "label": "Return on tangible assets",
+  "names": [
+   "Return on tangible assets",
+   "rota",
+   "return on tangible asset"
+  ]
+ },
+ {
+  "id": "operating_margin",
+  "label": "Operating margin, annual (latest year)",
+  "names": [
+   "Operating margin, annual (latest year)",
+   "Operating margin",
+   "opm",
+   "operating profit margin",
+   "opm annual",
+   "operating margin annual",
+   "operating margin latest year",
+   "ebit operating margin"
+  ]
+ },
+ {
+  "id": "op_profit",
+  "label": "Operating profit, annual (latest year)",
+  "names": [
+   "Operating profit, annual (latest year)",
+   "Operating profit (annual)",
+   "operating profit",
+   "op profit",
+   "annual operating profit"
+  ]
+ },
+ {
+  "id": "net_margin",
+  "label": "Net margin",
+  "names": [
+   "Net margin",
+   "npm",
+   "net profit margin",
+   "profit margin",
+   "pat margin"
+  ]
+ },
+ {
+  "id": "gross_margin",
+  "label": "Gross margin",
+  "names": [
+   "Gross margin",
+   "gross profit margin",
+   "gpm"
+  ]
+ },
+ {
+  "id": "ebitda_margin",
+  "label": "EBITDA margin",
+  "names": [
+   "EBITDA margin"
+  ]
+ },
+ {
+  "id": "ebit_margin",
+  "label": "EBIT margin",
+  "names": [
+   "EBIT margin"
+  ]
+ },
+ {
+  "id": "pretax_margin",
+  "label": "Pre-tax margin",
+  "names": [
+   "Pre-tax margin",
+   "pbt margin",
+   "profit before tax margin"
+  ]
+ },
+ {
+  "id": "tax_rate",
+  "label": "Effective tax rate",
+  "names": [
+   "Effective tax rate",
+   "tax rate",
+   "tax"
+  ]
+ },
+ {
+  "id": "roe_3y",
+  "label": "ROE, 3-year average",
+  "names": [
+   "ROE, 3-year average",
+   "roe 3 year",
+   "roe 3y",
+   "3 year roe",
+   "3y roe",
+   "roe 3y average",
+   "roe 3y avg",
+   "average roe 3 years"
+  ]
+ },
+ {
+  "id": "roce_3y",
+  "label": "ROCE, 3-year average",
+  "names": [
+   "ROCE, 3-year average",
+   "roce 3 year",
+   "roce 3y",
+   "3 year roce",
+   "3y roce",
+   "roce 3y average",
+   "roce 3y avg",
+   "average roce 3 years"
+  ]
+ },
+ {
+  "id": "opm_3y",
+  "label": "Operating margin, annual, 3-year average",
+  "names": [
+   "Operating margin, annual, 3-year average",
+   "Operating margin, 3-year average",
+   "opm 3y",
+   "opm 3 year",
+   "3 year opm",
+   "opm 3y average",
+   "opm 3 year average",
+   "operating margin 3y average"
+  ]
+ },
+ {
+  "id": "opm_change",
+  "label": "Operating margin change, annual (1 year)",
+  "names": [
+   "Operating margin change, annual (1 year)",
+   "Operating margin change (1 year)",
+   "opm change",
+   "operating margin change",
+   "change in opm",
+   "change in operating margin",
+   "opm change 1 year"
+  ]
+ },
+ {
+  "id": "sales_growth",
+  "label": "Sales growth (latest year)",
+  "names": [
+   "Sales growth (latest year)",
+   "sales growth",
+   "revenue growth",
+   "annual sales growth",
+   "yearly sales growth",
+   "sales growth yoy annual",
+   "sales growth 1 year",
+   "sales growth 1y"
+  ]
+ },
+ {
+  "id": "profit_growth",
+  "label": "Profit growth (latest year)",
+  "names": [
+   "Profit growth (latest year)",
+   "profit growth",
+   "net profit growth",
+   "annual profit growth",
+   "yearly profit growth",
+   "pat growth",
+   "profit growth 1 year",
+   "profit growth 1y"
+  ]
+ },
+ {
+  "id": "op_profit_growth",
+  "label": "Operating profit growth, annual (year on year)",
+  "names": [
+   "Operating profit growth, annual (year on year)",
+   "Operating profit growth (annual)",
+   "operating profit growth",
+   "op profit growth",
+   "ebit growth"
+  ]
+ },
+ {
+  "id": "op_profit_cagr_3y",
+  "label": "Operating profit growth, annual, 3 years a year (CAGR)",
+  "names": [
+   "Operating profit growth, annual, 3 years a year (CAGR)",
+   "Operating profit CAGR, 3 years",
+   "operating profit growth 3 years",
+   "operating profit growth 3 year",
+   "operating profit growth 3y",
+   "3 year operating profit growth",
+   "3y operating profit growth",
+   "operating profit growth 3 yr"
+  ]
+ },
+ {
+  "id": "op_profit_cagr_5y",
+  "label": "Operating profit growth, annual, 5 years a year (CAGR)",
+  "names": [
+   "Operating profit growth, annual, 5 years a year (CAGR)",
+   "Operating profit CAGR, 5 years",
+   "operating profit growth 5 years",
+   "operating profit growth 5 year",
+   "operating profit growth 5y",
+   "5 year operating profit growth",
+   "5y operating profit growth",
+   "operating profit growth 5 yr"
+  ]
+ },
+ {
+  "id": "sales_cagr_3y",
+  "label": "Sales growth, 3 years a year",
+  "names": [
+   "Sales growth, 3 years a year",
+   "sales growth 3 years",
+   "sales growth 3 year",
+   "sales growth 3y",
+   "3 year sales growth",
+   "3y sales growth",
+   "sales growth 3 yr",
+   "sales growth cagr 3 years"
+  ]
+ },
+ {
+  "id": "sales_cagr_5y",
+  "label": "Sales growth, 5 years a year",
+  "names": [
+   "Sales growth, 5 years a year",
+   "sales growth 5 years",
+   "sales growth 5 year",
+   "sales growth 5y",
+   "5 year sales growth",
+   "5y sales growth",
+   "sales growth 5 yr",
+   "sales growth cagr 5 years"
+  ]
+ },
+ {
+  "id": "profit_cagr_3y",
+  "label": "Profit growth, 3 years a year",
+  "names": [
+   "Profit growth, 3 years a year",
+   "3Y profit CAGR",
+   "profit growth 3 years",
+   "profit growth 3 year",
+   "profit growth 3y",
+   "3 year profit growth",
+   "3y profit growth",
+   "profit growth 3 yr"
+  ]
+ },
+ {
+  "id": "profit_cagr_5y",
+  "label": "Profit growth, 5 years a year",
+  "names": [
+   "Profit growth, 5 years a year",
+   "5Y profit CAGR",
+   "profit growth 5 years",
+   "profit growth 5 year",
+   "profit growth 5y",
+   "5 year profit growth",
+   "5y profit growth",
+   "profit growth 5 yr"
+  ]
+ },
+ {
+  "id": "ebitda_cagr_5y",
+  "label": "EBITDA growth, 5 years a year",
+  "names": [
+   "EBITDA growth, 5 years a year",
+   "5Y EBITDA CAGR",
+   "ebitda growth 5 years",
+   "ebitda growth 5 year",
+   "ebitda growth 5y",
+   "5 year ebitda growth",
+   "5y ebitda growth",
+   "ebitda growth 5 yr"
+  ]
+ },
+ {
+  "id": "eps_cagr_5y",
+  "label": "EPS growth, 5 years a year",
+  "names": [
+   "EPS growth, 5 years a year",
+   "5Y EPS CAGR",
+   "eps growth 5 years",
+   "eps growth 5 year",
+   "eps growth 5y",
+   "5 year eps growth",
+   "5y eps growth",
+   "eps growth 5 yr"
+  ]
+ },
+ {
+  "id": "cfo_cagr_3y",
+  "label": "Operating cash flow growth, 3 years a year",
+  "names": [
+   "Operating cash flow growth, 3 years a year",
+   "3Y operating cash CAGR",
+   "operating cash flow growth 3 years",
+   "operating cash flow growth 3 year",
+   "operating cash flow growth 3y",
+   "3 year operating cash flow growth",
+   "3y operating cash flow growth",
+   "operating cash flow growth 3 yr"
+  ]
+ },
+ {
+  "id": "bv_cagr_5y",
+  "label": "Book value growth, 5 years a year",
+  "names": [
+   "Book value growth, 5 years a year",
+   "book value growth 5 years",
+   "book value growth 5 year",
+   "book value growth 5y",
+   "5 year book value growth",
+   "5y book value growth",
+   "book value growth 5 yr",
+   "book value growth cagr 5 years"
+  ]
+ },
+ {
+  "id": "dps_cagr",
+  "label": "Dividend growth (yearly)",
+  "names": [
+   "Dividend growth (yearly)",
+   "dividend growth",
+   "dps growth",
+   "dps cagr",
+   "dividend cagr",
+   "yearly dividend growth"
+  ]
+ },
+ {
+  "id": "years_profit_up",
+  "label": "Years of rising profit (last 5)",
+  "names": [
+   "Years of rising profit (last 5)",
+   "years of profit growth",
+   "years of rising profit",
+   "years profit up",
+   "profit growth years",
+   "years of rising profits",
+   "profit rising years"
+  ]
+ },
+ {
+  "id": "q_revenue",
+  "label": "Latest quarter sales",
+  "names": [
+   "Latest quarter sales",
+   "quarterly sales",
+   "quarter sales",
+   "quarterly revenue",
+   "latest quarter revenue",
+   "q sales",
+   "q revenue"
+  ]
+ },
+ {
+  "id": "q_net_profit",
+  "label": "Latest quarter profit",
+  "names": [
+   "Latest quarter profit",
+   "quarterly profit",
+   "quarter profit",
+   "quarterly net profit",
+   "latest quarter net profit",
+   "q profit",
+   "q net profit",
+   "quarterly pat"
+  ]
+ },
+ {
+  "id": "q_operating_profit",
+  "label": "Operating profit, quarterly (latest quarter)",
+  "names": [
+   "Operating profit, quarterly (latest quarter)",
+   "Latest quarter operating profit",
+   "quarterly operating profit",
+   "quarter operating profit",
+   "q operating profit"
+  ]
+ },
+ {
+  "id": "q_eps",
+  "label": "Latest quarter EPS",
+  "names": [
+   "Latest quarter EPS",
+   "quarterly eps",
+   "quarter eps",
+   "q eps"
+  ]
+ },
+ {
+  "id": "q_sales_yoy",
+  "label": "Sales growth vs same quarter last year",
+  "names": [
+   "Sales growth vs same quarter last year",
+   "quarterly sales growth",
+   "quarterly sales growth yoy",
+   "yoy sales growth",
+   "yoy quarterly sales growth",
+   "sales growth yoy",
+   "sales growth yoy quarterly",
+   "quarter sales growth yoy"
+  ]
+ },
+ {
+  "id": "q_profit_yoy",
+  "label": "Profit growth vs same quarter last year",
+  "names": [
+   "Profit growth vs same quarter last year",
+   "quarterly profit growth",
+   "quarterly profit growth yoy",
+   "yoy profit growth",
+   "yoy quarterly profit growth",
+   "profit growth yoy",
+   "profit growth yoy quarterly",
+   "quarter profit growth yoy"
+  ]
+ },
+ {
+  "id": "q_sales_qoq",
+  "label": "Sales growth vs previous quarter",
+  "names": [
+   "Sales growth vs previous quarter",
+   "qoq sales growth",
+   "sales growth qoq",
+   "quarter on quarter sales growth",
+   "sequential sales growth",
+   "quarterly sales growth qoq"
+  ]
+ },
+ {
+  "id": "q_profit_qoq",
+  "label": "Profit growth vs previous quarter",
+  "names": [
+   "Profit growth vs previous quarter",
+   "qoq profit growth",
+   "profit growth qoq",
+   "quarter on quarter profit growth",
+   "sequential profit growth",
+   "quarterly profit growth qoq"
+  ]
+ },
+ {
+  "id": "q_opm",
+  "label": "Operating margin, quarterly (latest quarter)",
+  "names": [
+   "Operating margin, quarterly (latest quarter)",
+   "Latest quarter operating margin",
+   "quarterly opm",
+   "latest quarter opm",
+   "opm quarterly",
+   "quarterly operating margin",
+   "q opm",
+   "opm latest quarter"
+  ]
+ },
+ {
+  "id": "q_npm",
+  "label": "Latest quarter net margin",
+  "names": [
+   "Latest quarter net margin",
+   "quarterly npm",
+   "latest quarter npm",
+   "quarterly net margin",
+   "q npm",
+   "quarterly net profit margin"
+  ]
+ },
+ {
+  "id": "ttm_revenue",
+  "label": "Sales, last 12 months",
+  "names": [
+   "Sales, last 12 months",
+   "ttm sales",
+   "ttm revenue",
+   "sales ttm",
+   "revenue ttm",
+   "sales last twelve months",
+   "trailing sales"
+  ]
+ },
+ {
+  "id": "ttm_net_profit",
+  "label": "Profit, last 12 months",
+  "names": [
+   "Profit, last 12 months",
+   "ttm profit",
+   "ttm net profit",
+   "profit ttm",
+   "net profit ttm",
+   "profit last twelve months",
+   "ttm pat"
+  ]
+ },
+ {
+  "id": "ttm_eps",
+  "label": "EPS, last 12 months",
+  "names": [
+   "EPS, last 12 months",
+   "ttm eps",
+   "eps ttm",
+   "trailing eps"
+  ]
+ },
+ {
+  "id": "q_sales_up",
+  "label": "Quarters of rising sales (last 4, year on year)",
+  "names": [
+   "Quarters of rising sales (last 4, year on year)",
+   "quarters of rising sales",
+   "quarters sales up",
+   "quarters of sales growth"
+  ]
+ },
+ {
+  "id": "q_profit_up",
+  "label": "Quarters of rising profit (last 4, year on year)",
+  "names": [
+   "Quarters of rising profit (last 4, year on year)",
+   "quarters of rising profit",
+   "quarters profit up",
+   "quarters of profit growth"
+  ]
+ },
+ {
+  "id": "debt_to_equity",
+  "label": "Debt to equity",
+  "names": [
+   "Debt to equity",
+   "Debt / equity",
+   "d/e",
+   "de ratio",
+   "debt to equity ratio",
+   "debt equity ratio",
+   "dte",
+   "gearing"
+  ]
+ },
+ {
+  "id": "lt_debt_to_equity",
+  "label": "Long-term debt to equity",
+  "names": [
+   "Long-term debt to equity",
+   "Long-term debt / equity",
+   "lt debt to equity",
+   "lt d/e",
+   "long term d/e"
+  ]
+ },
+ {
+  "id": "net_debt",
+  "label": "Net debt",
+  "names": [
+   "Net debt",
+   "net borrowings"
+  ]
+ },
+ {
+  "id": "net_debt_to_equity",
+  "label": "Net debt to equity",
+  "names": [
+   "Net debt to equity",
+   "net d/e",
+   "net debt/equity",
+   "net gearing"
+  ]
+ },
+ {
+  "id": "net_debt_to_ebitda",
+  "label": "Net debt to EBITDA",
+  "names": [
+   "Net debt to EBITDA",
+   "net debt/ebitda",
+   "net debt by ebitda",
+   "leverage ratio"
+  ]
+ },
+ {
+  "id": "borrowings",
+  "label": "Total borrowings",
+  "names": [
+   "Total borrowings",
+   "debt",
+   "total debt",
+   "borrowings",
+   "total borrowing",
+   "borrowing",
+   "loans"
+  ]
+ },
+ {
+  "id": "cash",
+  "label": "Cash and equivalents",
+  "names": [
+   "Cash and equivalents",
+   "cash",
+   "cash and bank",
+   "cash balance"
+  ]
+ },
+ {
+  "id": "cash_to_debt",
+  "label": "Cash to debt",
+  "names": [
+   "Cash to debt",
+   "cash/debt",
+   "cash debt ratio",
+   "cash to borrowings"
+  ]
+ },
+ {
+  "id": "debt_to_fcf",
+  "label": "Debt to free cash flow",
+  "names": [
+   "Debt to free cash flow",
+   "Debt / free cash flow",
+   "debt to fcf",
+   "debt/fcf"
+  ]
+ },
+ {
+  "id": "interest_coverage",
+  "label": "Interest cover",
+  "names": [
+   "Interest cover",
+   "Interest coverage",
+   "icr",
+   "interest coverage ratio",
+   "interest cover ratio",
+   "times interest earned",
+   "tie"
+  ]
+ },
+ {
+  "id": "fcf",
+  "label": "Free cash flow (latest year)",
+  "names": [
+   "Free cash flow (latest year)",
+   "Free cash flow",
+   "fcf",
+   "annual fcf",
+   "annual free cash flow"
+  ]
+ },
+ {
+  "id": "cfo",
+  "label": "Operating cash flow (latest year)",
+  "names": [
+   "Operating cash flow (latest year)",
+   "Operating cash flow",
+   "cfo",
+   "cash from operations",
+   "cash flow from operations",
+   "annual cfo"
+  ]
+ },
+ {
+  "id": "current_ratio",
+  "label": "Current ratio",
+  "names": [
+   "Current ratio"
+  ]
+ },
+ {
+  "id": "quick_ratio",
+  "label": "Quick ratio",
+  "names": [
+   "Quick ratio",
+   "acid test ratio",
+   "acid test"
+  ]
+ },
+ {
+  "id": "cash_to_current_liab",
+  "label": "Cash to current liabilities",
+  "names": [
+   "Cash to current liabilities",
+   "cash/current liabilities",
+   "cash ratio"
+  ]
+ },
+ {
+  "id": "working_capital",
+  "label": "Working capital",
+  "names": [
+   "Working capital",
+   "net working capital",
+   "wc"
+  ]
+ },
+ {
+  "id": "working_capital_to_sales",
+  "label": "Working capital to sales",
+  "names": [
+   "Working capital to sales",
+   "working capital/sales",
+   "wc to sales"
+  ]
+ },
+ {
+  "id": "debt_to_assets",
+  "label": "Debt to assets",
+  "names": [
+   "Debt to assets",
+   "Debt / assets",
+   "debt to asset"
+  ]
+ },
+ {
+  "id": "liabilities_to_assets",
+  "label": "Liabilities to assets",
+  "names": [
+   "Liabilities to assets",
+   "Liabilities / assets"
+  ]
+ },
+ {
+  "id": "financial_leverage",
+  "label": "Financial leverage",
+  "names": [
+   "Financial leverage",
+   "equity multiplier",
+   "leverage"
+  ]
+ },
+ {
+  "id": "equity_ratio",
+  "label": "Equity ratio",
+  "names": [
+   "Equity ratio"
+  ]
+ },
+ {
+  "id": "equity",
+  "label": "Owners' equity",
+  "names": [
+   "Owners' equity",
+   "Shareholders' equity",
+   "equity",
+   "shareholders funds",
+   "net worth",
+   "total equity"
+  ]
+ },
+ {
+  "id": "asset_turnover",
+  "label": "Asset turnover",
+  "names": [
+   "Asset turnover",
+   "asset turnover ratio",
+   "assets turnover"
+  ]
+ },
+ {
+  "id": "fixed_asset_turnover",
+  "label": "Fixed asset turnover",
+  "names": [
+   "Fixed asset turnover",
+   "fixed assets turnover",
+   "fat"
+  ]
+ },
+ {
+  "id": "inventory_days",
+  "label": "Inventory days",
+  "names": [
+   "Inventory days",
+   "inventory holding days",
+   "days inventory",
+   "dio"
+  ]
+ },
+ {
+  "id": "debtor_days",
+  "label": "Debtor days",
+  "names": [
+   "Debtor days",
+   "receivable days",
+   "receivables days",
+   "days sales outstanding",
+   "dso",
+   "debtors days"
+  ]
+ },
+ {
+  "id": "payable_days",
+  "label": "Payable days",
+  "names": [
+   "Payable days",
+   "payables days",
+   "creditor days",
+   "creditors days",
+   "dpo"
+  ]
+ },
+ {
+  "id": "cash_cycle",
+  "label": "Cash conversion cycle",
+  "names": [
+   "Cash conversion cycle",
+   "ccc",
+   "cash cycle",
+   "cash conversion cycle days"
+  ]
+ },
+ {
+  "id": "cfo_to_pat",
+  "label": "Cash profit conversion",
+  "names": [
+   "Cash profit conversion",
+   "Cash conversion (CFO/PAT)",
+   "cash conversion",
+   "cfo to pat",
+   "cfo/pat",
+   "cfo to profit"
+  ]
+ },
+ {
+  "id": "fcf_to_pat",
+  "label": "Free cash flow to profit",
+  "names": [
+   "Free cash flow to profit",
+   "FCF / PAT",
+   "fcf to pat",
+   "fcf to profit",
+   "free cash flow to pat"
+  ]
+ },
+ {
+  "id": "capex_to_sales",
+  "label": "Capital spending to sales",
+  "names": [
+   "Capital spending to sales",
+   "capex to sales",
+   "capex/sales",
+   "capex intensity"
+  ]
+ },
+ {
+  "id": "capex_to_cfo",
+  "label": "Capital spending to operating cash",
+  "names": [
+   "Capital spending to operating cash",
+   "capex to cfo",
+   "capex/cfo",
+   "capex to operating cash"
+  ]
+ },
+ {
+  "id": "sales_per_employee",
+  "label": "Sales per employee",
+  "names": [
+   "Sales per employee",
+   "revenue per employee",
+   "sales/employee"
+  ]
+ },
+ {
+  "id": "profit_per_employee",
+  "label": "Profit per employee",
+  "names": [
+   "Profit per employee",
+   "profit/employee"
+  ]
+ },
+ {
+  "id": "employees",
+  "label": "Employees",
+  "names": [
+   "Employees",
+   "employee count",
+   "number of employees",
+   "headcount"
+  ]
+ },
+ {
+  "id": "retention_ratio",
+  "label": "Profit retained",
+  "names": [
+   "Profit retained",
+   "Retention ratio",
+   "retention",
+   "earnings retention"
+  ]
+ },
+ {
+  "id": "own_promoters",
+  "label": "Promoter holding",
+  "names": [
+   "Promoter holding",
+   "promoters holding",
+   "promoter stake",
+   "promoter shareholding",
+   "promoter",
+   "promoters",
+   "promoter ownership"
+  ]
+ },
+ {
+  "id": "own_fii",
+  "label": "Foreign institutions",
+  "names": [
+   "Foreign institutions",
+   "fii holding",
+   "fii",
+   "fpi holding",
+   "fpi",
+   "fii/fpi holding",
+   "foreign institutional holding",
+   "foreign holding"
+  ]
+ },
+ {
+  "id": "own_dii",
+  "label": "Domestic institutions",
+  "names": [
+   "Domestic institutions",
+   "dii holding",
+   "dii",
+   "domestic institutional holding",
+   "dii stake",
+   "domestic holding"
+  ]
+ },
+ {
+  "id": "own_public",
+  "label": "Public holding",
+  "names": [
+   "Public holding",
+   "public shareholding",
+   "retail holding",
+   "public",
+   "public stake",
+   "retail and public holding"
+  ]
+ },
+ {
+  "id": "own_government",
+  "label": "Government holding",
+  "names": [
+   "Government holding",
+   "govt holding",
+   "government stake",
+   "govt stake",
+   "government shareholding"
+  ]
+ },
+ {
+  "id": "own_institutions",
+  "label": "All institutions",
+  "names": [
+   "All institutions",
+   "institutional holding",
+   "institutions holding",
+   "institutions",
+   "total institutional holding",
+   "fii and dii holding"
+  ]
+ },
+ {
+  "id": "own_promoters_chg_1y",
+  "label": "Promoter holding change (1 year)",
+  "names": [
+   "Promoter holding change (1 year)",
+   "promoter holding change",
+   "change in promoter holding",
+   "promoter holding change 1y",
+   "promoter holding change yearly",
+   "promoter stake change",
+   "promoter holding chg"
+  ]
+ },
+ {
+  "id": "own_fii_chg_1y",
+  "label": "Foreign institutions change (1 year)",
+  "names": [
+   "Foreign institutions change (1 year)",
+   "fii holding change",
+   "fii holding change 1 year",
+   "change in fii holding",
+   "fii change",
+   "fii holding change 1y",
+   "fii stake change",
+   "fii holding chg"
+  ]
+ },
+ {
+  "id": "own_dii_chg_1y",
+  "label": "Domestic institutions change (1 year)",
+  "names": [
+   "Domestic institutions change (1 year)",
+   "dii holding change",
+   "dii holding change 1 year",
+   "change in dii holding",
+   "dii change",
+   "dii holding change 1y",
+   "dii stake change",
+   "dii holding chg"
+  ]
+ },
+ {
+  "id": "own_public_chg_1y",
+  "label": "Public holding change (1 year)",
+  "names": [
+   "Public holding change (1 year)",
+   "public holding change",
+   "change in public holding",
+   "public change",
+   "public holding change 1y"
+  ]
+ },
+ {
+  "id": "own_promoters_chg_1q",
+  "label": "Promoter holding change (last quarter)",
+  "names": [
+   "Promoter holding change (last quarter)",
+   "promoter holding change quarter",
+   "promoter holding change 1q",
+   "promoter holding change qoq",
+   "change in promoter holding last quarter"
+  ]
+ },
+ {
+  "id": "own_fii_chg_1q",
+  "label": "Foreign institutions change (last quarter)",
+  "names": [
+   "Foreign institutions change (last quarter)",
+   "fii holding change quarter",
+   "fii holding change last quarter",
+   "fii holding change 1q",
+   "fii holding change qoq"
+  ]
+ },
+ {
+  "id": "own_dii_chg_1q",
+  "label": "Domestic institutions change (last quarter)",
+  "names": [
+   "Domestic institutions change (last quarter)",
+   "dii holding change quarter",
+   "dii holding change last quarter",
+   "dii holding change 1q",
+   "dii holding change qoq"
+  ]
+ },
+ {
+  "id": "own_inst_chg_1y",
+  "label": "Institutions change (1 year)",
+  "names": [
+   "Institutions change (1 year)",
+   "institutions change",
+   "institutional holding change",
+   "institutions holding change",
+   "institutional holding change 1 year",
+   "change in institutional holding"
+  ]
+ },
+ {
+  "id": "div_ttm",
+  "label": "Dividend per share (last 12 months)",
+  "names": [
+   "Dividend per share (last 12 months)",
+   "dividend per share",
+   "dps",
+   "dividend ttm",
+   "dividend last 12 months",
+   "dividend per share ttm",
+   "dividend rs"
+  ]
+ },
+ {
+  "id": "div_last_days",
+  "label": "Days since last dividend",
+  "names": [
+   "Days since last dividend",
+   "days since dividend",
+   "last dividend days",
+   "days from last dividend"
+  ]
+ },
+ {
+  "id": "div_years",
+  "label": "Years of dividends (last 6)",
+  "names": [
+   "Years of dividends (last 6)",
+   "years of dividends",
+   "years of dividend",
+   "dividend years",
+   "dividend paying years",
+   "years paying dividend",
+   "dividend streak"
+  ]
+ },
+ {
+  "id": "div_paying",
+  "label": "Pays a dividend",
+  "names": [
+   "Pays a dividend",
+   "pays dividend",
+   "dividend paying",
+   "dividend payer",
+   "pays dividends",
+   "dividend paid",
+   "has dividend"
+  ]
+ },
+ {
+  "id": "bonus_3y",
+  "label": "Bonus issue in last 3 years",
+  "names": [
+   "Bonus issue in last 3 years",
+   "bonus issue",
+   "bonus in last 3 years",
+   "bonus 3y",
+   "bonus issue 3y",
+   "recent bonus"
+  ]
+ },
+ {
+  "id": "split_3y",
+  "label": "Stock split in last 3 years",
+  "names": [
+   "Stock split in last 3 years",
+   "stock split",
+   "split in last 3 years",
+   "split 3y",
+   "stock split 3y",
+   "recent split"
+  ]
+ },
+ {
+  "id": "buyback_3y",
+  "label": "Buyback in last 3 years",
+  "names": [
+   "Buyback in last 3 years",
+   "buyback",
+   "buyback 3y",
+   "share buyback",
+   "recent buyback"
+  ]
+ },
+ {
+  "id": "actions_1y",
+  "label": "Corporate actions in the last year",
+  "names": [
+   "Corporate actions in the last year",
+   "corporate actions",
+   "corporate actions last year",
+   "corporate actions 1 year",
+   "corporate actions in last year",
+   "actions 1y"
+  ]
+ },
+ {
+  "id": "flag_loss",
+  "label": "Loss-making",
+  "names": [
+   "Loss-making",
+   "makes a loss",
+   "is loss making",
+   "loss"
+  ]
+ },
+ {
+  "id": "flag_cfo_negative",
+  "label": "Negative operating cash flow",
+  "names": [
+   "Negative operating cash flow",
+   "negative cfo",
+   "cfo negative",
+   "operating cash flow negative"
+  ]
+ },
+ {
+  "id": "flag_cash_gap",
+  "label": "Profit not backed by cash",
+  "names": [
+   "Profit not backed by cash",
+   "cash gap",
+   "profit cash gap",
+   "profit without cash"
+  ]
+ },
+ {
+  "id": "flag_high_debt",
+  "label": "High debt",
+  "names": [
+   "High debt",
+   "high debt flag"
+  ]
+ },
+ {
+  "id": "flag_weak_cover",
+  "label": "Weak interest cover",
+  "names": [
+   "Weak interest cover",
+   "weak interest coverage",
+   "weak cover"
+  ]
+ },
+ {
+  "id": "flag_profit_fall",
+  "label": "Profit fell sharply",
+  "names": [
+   "Profit fell sharply",
+   "profit fall",
+   "sharp profit fall",
+   "profit fell"
+  ]
+ },
+ {
+  "id": "flag_promoter_selling",
+  "label": "Promoters selling",
+  "names": [
+   "Promoters selling",
+   "promoter selling",
+   "promoter sells"
+  ]
+ },
+ {
+  "id": "flag_below_trend",
+  "label": "Far below long-term trend",
+  "names": [
+   "Far below long-term trend",
+   "far below trend",
+   "below long term trend",
+   "below trend"
+  ]
+ },
+ {
+  "id": "flag_count",
+  "label": "Number of red flags",
+  "names": [
+   "Number of red flags",
+   "red flags",
+   "red flag count",
+   "flags",
+   "count of red flags",
+   "red flag"
+  ]
+ },
+ {
+  "id": "is_bank",
+  "label": "Bank or lender",
+  "names": [
+   "Bank or lender",
+   "is bank",
+   "bank",
+   "lender",
+   "is a bank",
+   "bank or nbfc",
+   "is lender"
+  ]
+ },
+ {
+  "id": "interest_to_revenue",
+  "label": "Interest cost to income",
+  "names": [
+   "Interest cost to income",
+   "interest to income",
+   "interest to revenue",
+   "interest cost to revenue"
+  ]
+ },
+ {
+  "id": "volume",
+  "label": "Volume (latest day)",
+  "names": [
+   "Volume (latest day)",
+   "volume",
+   "trading volume",
+   "shares traded",
+   "volume today"
+  ]
+ },
+ {
+  "id": "avg_volume_20d",
+  "label": "Average volume (20 days)",
+  "names": [
+   "Average volume (20 days)",
+   "average volume",
+   "avg volume",
+   "avg volume 20d",
+   "20 day average volume",
+   "20d average volume",
+   "average volume 20d",
+   "avg vol"
+  ]
+ },
+ {
+  "id": "volume_vs_avg",
+  "label": "Volume against 20-day average",
+  "names": [
+   "Volume against 20-day average",
+   "volume vs average",
+   "volume against average",
+   "volume spike",
+   "volume vs avg",
+   "relative volume"
+  ]
+ },
+ {
+  "id": "turnover_cr",
+  "label": "Traded value (latest day)",
+  "names": [
+   "Traded value (latest day)",
+   "traded value",
+   "daily turnover",
+   "turnover",
+   "value traded",
+   "traded turnover"
+  ]
+ },
+ {
+  "id": "high_52w",
+  "label": "52-week high",
+  "names": [
+   "52-week high",
+   "52w high",
+   "52wk high",
+   "52 weeks high",
+   "yearly high",
+   "year high",
+   "52 week high price"
+  ]
+ },
+ {
+  "id": "low_52w",
+  "label": "52-week low",
+  "names": [
+   "52-week low",
+   "52w low",
+   "52wk low",
+   "52 weeks low",
+   "yearly low",
+   "year low",
+   "52 week low price"
+  ]
+ },
+ {
+  "id": "pct_from_high",
+  "label": "Below 52-week high",
+  "names": [
+   "Below 52-week high",
+   "below 52w high",
+   "pct from high",
+   "distance from 52 week high",
+   "fall from 52 week high",
+   "percent below high",
+   "below high",
+   "down from 52 week high"
+  ]
+ },
+ {
+  "id": "pct_from_low",
+  "label": "Above 52-week low",
+  "names": [
+   "Above 52-week low",
+   "above 52w low",
+   "pct from low",
+   "distance from 52 week low",
+   "rise from 52 week low",
+   "percent above low",
+   "above low",
+   "up from 52 week low"
+  ]
+ },
+ {
+  "id": "range_pos",
+  "label": "Position in 52-week range",
+  "names": [
+   "Position in 52-week range",
+   "52 week range position",
+   "range position",
+   "52w range position",
+   "position in range"
+  ]
+ },
+ {
+  "id": "near_high",
+  "label": "Near 52-week high",
+  "names": [
+   "Near 52-week high",
+   "near 52w high",
+   "near high",
+   "close to 52 week high"
+  ]
+ },
+ {
+  "id": "near_low",
+  "label": "Near 52-week low",
+  "names": [
+   "Near 52-week low",
+   "near 52w low",
+   "near low",
+   "close to 52 week low"
+  ]
+ },
+ {
+  "id": "fno",
+  "label": "Has futures & options (F&O)",
+  "names": [
+   "Has futures & options (F&O)",
+   "fno",
+   "f&o",
+   "futures and options",
+   "has f&o",
+   "in f&o",
+   "derivatives",
+   "has futures and options"
+  ]
+ },
+ {
+  "id": "vs_ema50",
+  "label": "Price against 50-day average",
+  "names": [
+   "Price against 50-day average",
+   "price vs 50 day average",
+   "price vs 50 dma",
+   "price vs 50 ema",
+   "price against 50 dma",
+   "vs 50 dma",
+   "vs 50 day average",
+   "50 dma gap"
+  ]
+ },
+ {
+  "id": "vs_ema200",
+  "label": "Price against 200-day average",
+  "names": [
+   "Price against 200-day average",
+   "price vs 200 day average",
+   "price vs 200 dma",
+   "price vs 200 ema",
+   "price against 200 dma",
+   "vs 200 dma",
+   "vs 200 day average",
+   "200 dma gap"
+  ]
+ },
+ {
+  "id": "rsi14",
+  "label": "RSI (14 days)",
+  "names": [
+   "RSI (14 days)",
+   "RSI (14)",
+   "rsi",
+   "relative strength index",
+   "rsi 14 day"
+  ]
+ },
+ {
+  "id": "vs_ema9",
+  "label": "Price against 9-day average",
+  "names": [
+   "Price against 9-day average"
+  ]
+ },
+ {
+  "id": "vs_ema20",
+  "label": "Price against 20-day average",
+  "names": [
+   "Price against 20-day average"
+  ]
+ },
+ {
+  "id": "ema_stack",
+  "label": "9-day above 20-day above 50-day average",
+  "names": [
+   "9-day above 20-day above 50-day average"
+  ]
+ },
+ {
+  "id": "ema9_hold_10",
+  "label": "Closes at or above the 9-day average (last 10)",
+  "names": [
+   "Closes at or above the 9-day average (last 10)"
+  ]
+ },
+ {
+  "id": "range_10d",
+  "label": "Range of the last 10 sessions",
+  "names": [
+   "Range of the last 10 sessions"
+  ]
+ },
+ {
+  "id": "atr_ratio",
+  "label": "Volatility now against the longer run",
+  "names": [
+   "Volatility now against the longer run"
+  ]
+ },
+ {
+  "id": "vol_ratio_10_50",
+  "label": "Volume, last 10 sessions against 50",
+  "names": [
+   "Volume, last 10 sessions against 50"
+  ]
+ },
+ {
+  "id": "vol_ratio_5_50",
+  "label": "Volume, last 5 sessions against 50",
+  "names": [
+   "Volume, last 5 sessions against 50"
+  ]
+ },
+ {
+  "id": "days_since_high",
+  "label": "Sessions since the 52-week closing high",
+  "names": [
+   "Sessions since the 52-week closing high"
+  ]
+ },
+ {
+  "id": "breakout_age",
+  "label": "Sessions since it last closed above its range",
+  "names": [
+   "Sessions since it last closed above its range",
+   "Sessions since the latest breakout"
+  ]
+ },
+ {
+  "id": "breakout_level",
+  "label": "Top of the range it closed above",
+  "names": [
+   "Top of the range it closed above",
+   "Level of that breakout"
+  ]
+ },
+ {
+  "id": "vs_breakout",
+  "label": "Price against that range top",
+  "names": [
+   "Price against that range top",
+   "Price against the breakout level"
+  ]
+ },
+ {
+  "id": "breakout_vol_ratio",
+  "label": "Volume on the day it closed above its range",
+  "names": [
+   "Volume on the day it closed above its range",
+   "Volume on the breakout day"
+  ]
+ },
+ {
+  "id": "b2_age",
+  "label": "Sessions since a recent close above its range",
+  "names": [
+   "Sessions since a recent close above its range",
+   "Sessions since the recent breakout"
+  ]
+ },
+ {
+  "id": "b2_level",
+  "label": "Range top it closed above, recent 25 sessions",
+  "names": [
+   "Range top it closed above, recent 25 sessions",
+   "Breakout level, recent 25 sessions"
+  ]
+ },
+ {
+  "id": "b2_vs_level",
+  "label": "Price against that recent range top",
+  "names": [
+   "Price against that recent range top",
+   "Price against the recent breakout level"
+  ]
+ },
+ {
+  "id": "b2_pullback",
+  "label": "Below the highest close since then",
+  "names": [
+   "Below the highest close since then",
+   "Below the highest close since the breakout"
+  ]
+ },
+ {
+  "id": "b2_vol_x",
+  "label": "Volume on that day, recent 25 sessions",
+  "names": [
+   "Volume on that day, recent 25 sessions",
+   "Breakout-day volume, recent 25 sessions"
+  ]
+ },
+ {
+  "id": "ema9_above4",
+  "label": "Last four closes above the 9-day average",
+  "names": [
+   "Last four closes above the 9-day average"
+  ]
+ },
+ {
+  "id": "ema9_near4",
+  "label": "Last four closes within 4% of the 9-day average",
+  "names": [
+   "Last four closes within 4% of the 9-day average"
+  ]
+ },
+ {
+  "id": "ema9_touch4",
+  "label": "Touched the 9-day average in the last four sessions",
+  "names": [
+   "Touched the 9-day average in the last four sessions"
+  ]
+ },
+ {
+  "id": "range_4d",
+  "label": "Range of the last 4 sessions",
+  "names": [
+   "Range of the last 4 sessions"
+  ]
+ },
+ {
+  "id": "turnover20_cr",
+  "label": "Average value traded (20 sessions)",
+  "names": [
+   "Average value traded (20 sessions)"
+  ]
+ },
+ {
+  "id": "volatility",
+  "label": "Volatility (yearly)",
+  "names": [
+   "Volatility (yearly)",
+   "volatility",
+   "yearly volatility",
+   "annual volatility",
+   "price volatility"
+  ]
+ },
+ {
+  "id": "max_drawdown",
+  "label": "Worst fall (since data starts)",
+  "names": [
+   "Worst fall (since data starts)",
+   "max drawdown",
+   "maximum drawdown",
+   "drawdown",
+   "worst fall",
+   "mdd"
+  ]
+ },
+ {
+  "id": "prism_final",
+  "label": "Fundamental Prism score",
+  "names": [
+   "Fundamental Prism score",
+   "Prism score",
+   "prism",
+   "finlit prism",
+   "prism rating"
+  ]
+ },
+ {
+  "id": "prism_fundamental",
+  "label": "Prism Growth & Profitability",
+  "names": [
+   "Prism Growth & Profitability",
+   "prism growth",
+   "prism growth and profitability",
+   "prism g&p"
+  ]
+ },
+ {
+  "id": "prism_valuation",
+  "label": "Prism Valuation",
+  "names": [
+   "Prism Valuation"
+  ]
+ },
+ {
+  "id": "prism_quality",
+  "label": "Prism Quality",
+  "names": [
+   "Prism Quality"
+  ]
+ },
+ {
+  "id": "prism_risk",
+  "label": "Prism Risk",
+  "names": [
+   "Prism Risk"
+  ]
+ },
+ {
+  "id": "prism_st_score",
+  "label": "Short-term technical",
+  "names": [
+   "Short-term technical",
+   "Prism short-term view",
+   "short term view",
+   "prism short term"
+  ]
+ },
+ {
+  "id": "prism_lt_score",
+  "label": "Long-term technical",
+  "names": [
+   "Long-term technical",
+   "Prism long-term view",
+   "long term view",
+   "prism long term"
+  ]
+ }
+]

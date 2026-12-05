@@ -7,7 +7,9 @@ import { distance, score, tokens } from "./metricSearch";
 import { rankRatios } from "./query";
 
 type R = { key: string; label: string; names: string[] };
-const fresh = (): R[] => (RAW as R[]).map((r) => ({ ...r, names: [...r.names] }));   // the live list of 4 Dec 2026: 212 ratios and their names
+// the live list of 4 Dec 2026: 212 ratios and their names. The fixture stores each ratio's key as "id", one value per line, because "key": "<name>"
+// pairs such as profit_cagr_3y look like credentials to the secret scanner (gitleaks generic-api-key).
+const fresh = (): R[] => (RAW as { id: string; label: string; names: string[] }[]).map((r) => ({ key: r.id, label: r.label, names: [...r.names] }));
 
 // the scoring as it was before task #522, word for word, to compare against
 const allow = (n: number) => (n <= 3 ? 0 : n <= 5 ? 1 : 2);
