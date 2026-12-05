@@ -124,7 +124,7 @@ def _inline(text: str) -> str:
         links.append(f'<a href="{m.group(2)}" target="_blank" rel="noopener noreferrer nofollow">{m.group(1)}</a>')
         return f"\x00{len(links) - 1}\x00"
 
-    s = re.sub(r"\[([^\]\n]{1,300})\]\((https://[^\s()<>\"]{4,600})\)", link, s)    # https links only; anything else stays plain text
+    s = re.sub(r"\[([^\[\]\n]{1,300})\]\((https://[^\s()<>\"]{4,600})\)", link, s)    # https links only; anything else stays plain text
     s = re.sub(r"\*\*(?=\S)(.+?)(?<=\S)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![\w*])", r"<em>\1</em>", s)
     s = re.sub(r"(?<![\w_])_(?=\S)([^_\n]+?)(?<=\S)_(?![\w_])", r"<em>\1</em>", s)
@@ -156,9 +156,9 @@ def render_markdown(md: str) -> str:
         if not line:
             flush()
             continue
-        h = re.match(r"^(#{1,3})\s+(.+)$", line)
-        bullet = re.match(r"^[-*]\s+(.+)$", line)
-        number = re.match(r"^\d{1,3}[.)]\s+(.+)$", line)
+        h = re.match(r"^(#{1,3})[ \t]+(\S.*)$", line)        # the line is stripped: one run of spaces, then text (linear)
+        bullet = re.match(r"^[-*][ \t]+(\S.*)$", line)
+        number = re.match(r"^\d{1,3}[.)][ \t]+(\S.*)$", line)
         if h:
             flush()
             level = 3 if len(h.group(1)) == 3 else 2
@@ -188,8 +188,8 @@ def render_markdown(md: str) -> str:
 
 def plain_text(md: str) -> str:
     """The body as plain sentences (crawler HTML, word counts): Markdown marks and link addresses removed."""
-    s = re.sub(r"\[([^\]\n]+)\]\((?:[^()\s]|\([^()\s]*\))+\)", r"\1", md or "")
-    s = re.sub(r"(?m)^\s*(?:-{3,}|\*{3,})\s*$", "", s)
+    s = re.sub(r"\[([^\[\]\n]{1,300})\]\((?:[^()\s]|\([^()\s]{0,200}\)){1,600}\)", r"\1", md or "")   # text without [ ], bounded: linear
+    s = re.sub(r"(?m)^[ \t]*(?:-{3,}|\*{3,})[ \t]*$", "", s)
     s = re.sub(r"(?m)^\s{0,3}(?:#{1,3}\s+|[-*]\s+|\d{1,3}[.)]\s+|>\s*)", "", s)
     s = s.replace("**", "").replace("__", "")
     s = re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"\1", s)
@@ -233,7 +233,7 @@ def problems(p: PostIn | PreviewIn) -> List[str]:
 
 
 def _clean(p: PostIn) -> Dict[str, Any]:
-    body = re.sub(r"[ \t]+\n", "\n", (p.body or "").replace("\r\n", "\n")).strip()
+    body = "\n".join(x.rstrip(" \t") for x in (p.body or "").replace("\r\n", "\n").split("\n")).strip()
     return {"title": _sp(p.title), "summary": _sp(p.summary), "body": body, "region": _sp(p.region) or "Global", "tags": clean_tags(p.tags),
             "sources": [{"title": _sp(s.title), "url": s.url.strip(), "publisher": _sp(s.publisher), "date": _sp(s.date)} for s in p.sources if _sp(s.title)],
             "author": _sp(p.author)}

@@ -87,6 +87,18 @@ def test_markdown_renders_the_small_set_and_escapes_everything_else():
     assert N.plain_text("**b** [x](https://example.com) ## no\n## Head\n- item") == "b x ## no\nHead\nitem"
 
 
+def test_hostile_bodies_render_fast():
+    """The patterns a slow regular expression would choke on (CodeQL's polynomial-regex cases) finish at once."""
+    import time
+    for bad in ("#" + " " * 30000 + "x", "* " + " " * 30000, "1. " + " " * 30000, "[" * 30000, "[\\" * 15000, "\t" * 30000 + "x\n",
+                "-" * 30000 + " x", "**" * 15000, "[a](" + "(" * 30000):
+        t = time.perf_counter()
+        N.render_markdown(bad)
+        N.plain_text(bad)
+        N._clean(N.PostIn(**post(body=bad)))
+        assert time.perf_counter() - t < 1.0, bad[:12]
+
+
 # ------------------------------------------------------------------ the rules that keep a post off the page
 
 def test_the_rules_that_keep_a_post_unpublished():
