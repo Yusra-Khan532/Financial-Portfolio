@@ -60,7 +60,7 @@ export function NewsSection({ e, name, symbol }: { e?: Events; name: string; sym
 }
 
 /** The Company timeline's filters, applied to one company's filings (task #470): the first day shown (none: every filing held) and the sentiment kept. */
-export type FilingFilter = { from?: string; keep?: (s: Sentiment | null) => boolean };
+export type FilingFilter = { from?: string; keep?: (s: Sentiment | null) => boolean; /** task #536: one exchange category (the timeline's Subtype) */ cat?: string };
 
 /** The filings of one company with every feature the report's section had (tasks #222, #266, #328, #365): "In simple words", the latest in each group,
  *  the group chips with counts and average sentiment, routine filings on request, "Show all", and the Sentiment analysis. `filter` (the timeline's date
@@ -79,8 +79,8 @@ export function CompanyFilings({ e, name, symbol, filter, group, onGroup }: { e?
   if (!e) return null;
   // the timeline's filters first; `i` (the first six) is counted again over what is left, so "Show all" opens the rest of the narrowed list
   let k = 0;
-  const fs: Filing[] = !filter?.from && !filter?.keep ? held
-    : held.filter((f) => (!filter.from || f.date >= filter.from) && (!filter.keep || filter.keep(sentOf(f)))).map((f) => ({ ...f, i: f.routine ? -1 : k++ }));
+  const fs: Filing[] = !filter?.from && !filter?.keep && !filter?.cat ? held
+    : held.filter((f) => (!filter.from || f.date >= filter.from) && (!filter.cat || f.category === filter.cat) && (!filter.keep || filter.keep(sentOf(f)))).map((f) => ({ ...f, i: f.routine ? -1 : k++ }));
   const live = fs.filter((f) => !f.routine), nRoutine = fs.length - live.length;
   const counts = Object.fromEntries(GROUPS.map((x) => [x.key, live.filter((f) => f.group === x.key).length])) as Record<GroupKey, number>;
   // task #328 (developer file 27, change 7): one line a filing, six first; "Show all" opens the rest (rendered, marked nf-hid) inside a box that scrolls at 560 px

@@ -8,6 +8,9 @@
 //   narrowed by the same filters, and the company's annual reports and presentations from the feed.
 // Nothing here is a new number: every figure comes from the same answers the report and the News & filings page read. Plan: free, as section 16 was.
 // Every word describes what was filed; nothing advises. Classes start .ctl- (styles/company-timeline.css).
+// Task #536 (4 Dec 2026): the Announcement type has a dependent Subtype: picking a type lists only its subtypes, the exchange's own categories (as
+// filed on NSE and BSE) with how many filings each holds for the dates chosen; the "documents" type is named for what it holds (investor meets and
+// call updates, presentations, reports), which the old name "Annual reports & presentations" hid.
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
@@ -18,8 +21,8 @@ import { buttonClass } from "../components/ui/Button";
 import { CompanyFilings } from "../stock/NewsSection";
 import { canon } from "../lib/aliases";
 import { useSearchIndex, useSection, useSummary, type Events } from "../lib/api";
-import { FEED_TOPICS, dayLabel, docType, headline, isoMinus, shortName, todayIST, useFeed, useFeedPages, type FeedItem, type FeedTopic } from "../lib/feed";
-import { GROUPS, type GroupKey } from "../lib/filings";
+import { FEED_TOPICS, dayLabel, docType, headline, isoMinus, shortName, todayIST, useFeed, useFeedCounts, useFeedPages, type FeedItem, type FeedTopic } from "../lib/feed";
+import { GROUP, GROUPS, sortFilings, type GroupKey } from "../lib/filings";
 import { Icon } from "../lib/icons";
 import { safeUrl } from "../lib/safe";
 import type { Sentiment } from "../lib/sentiment";
@@ -34,7 +37,9 @@ type Dur = "all" | "0" | "7" | "30" | "90";
 type SentKey = "pos" | "neu" | "neg" | "rt";
 const DUR: [Dur, string][] = [["0", "Today"], ["7", "Last 7 days"], ["30", "Last 30 days"], ["90", "Last 90 days"]];
 const SENT: [SentKey, string][] = [["pos", "Positive"], ["neu", "Neutral"], ["neg", "Negative"], ["rt", "Routine or not read yet"]];
-const TL: Record<string, string> = Object.fromEntries(FEED_TOPICS);
+/** The "documents" topic: investor meets and call updates (the most filed category of all), presentations, transcripts and reports. */
+export const DOCS_LABEL = "Investor meets, presentations & reports";
+const TL: Record<string, string> = { ...Object.fromEntries(FEED_TOPICS), documents: DOCS_LABEL };
 const PAGE = 60;
 const DOCS_FIRST = 6;
 const AUTO_ROWS = 20, AUTO_PAGES = 8;   // with a sentiment ticked: load older pages by themselves until 20 items match, at most 8 pages (480 items)
@@ -61,17 +66,20 @@ export function CompanyTimelinePage() {
   const [cat, setCat] = useState<Set<Cat>>(() => new Set(["top"]));
   const [dur, setDur] = useState<Dur | null>(null);   // null: the view's own default (30 days for every company, every filing held for one)
   const [sent, setSent] = useState<Set<SentKey>>(() => new Set());
-  const [type, setType] = useState("");                // a FinLit topic (every company) or a filing group (one company); "" all types
+  const [type, setTypeOnly] = useState("");            // a FinLit topic (every company) or a filing group (one company); "" all types
+  const [sub, setSub] = useState("");                  // task #536: one exchange category within the type; "" every subtype of it
+  const setType = (t: string) => { setTypeOnly(t); setSub(""); };   // a new type starts with every one of its subtypes
   const [open, setOpen] = useState(false);             // the filters on a phone
-  useEffect(() => { setType(""); setDur(null); }, [symbol]);
+  useEffect(() => { setTypeOnly(""); setSub(""); setDur(null); }, [symbol]);
 
   const one = !!symbol;
   const d: Dur = dur ?? (one ? "all" : "30");
   const today = todayIST();
   const from = fromOf(d, today);
   const keep = sent.size ? (s: Sentiment | null | undefined) => sent.has(sentKey(s)) : undefined;
-  const nOn = (cat.has("top") ? 0 : 1) + (dur && dur !== (one ? "all" : "30") ? 1 : 0) + sent.size + (type ? 1 : 0);
+  const nOn = (cat.has("top") ? 0 : 1) + (dur && dur !== (one ? "all" : "30") ? 1 : 0) + sent.size + (type ? 1 : 0) + (sub ? 1 : 0);
   const reset = () => { setCat(new Set(["top"])); setDur(null); setSent(new Set()); setType(""); };
+  const mine = mineOf(cat, watched, held);
 
   const idx = useSearchIndex(true);
   const sum = useSummary(symbol, one);
@@ -120,13 +128,15 @@ export function CompanyTimelinePage() {
             <select value={type} onChange={(e) => setType(e.target.value)} aria-label="Announcement type">
               <option value="">All types</option>
               {one ? GROUPS.map((g) => <option key={g.key} value={g.key}>{g.label}</option>)
-                : <>{FEED_TOPICS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}<option value="documents">Annual reports &amp; presentations</option></>}
+                : <>{FEED_TOPICS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}<option value="documents">{DOCS_LABEL}</option></>}
             </select></label>
+          {type && (one ? <OneSubtypes symbol={symbol} ready={!!sum.data} group={type as GroupKey} from={from} sub={sub} setSub={setSub} />
+            : <FeedSubtypes topic={type as FeedTopic} scoped={!cat.has("top")} symbols={mine} d={d} today={today} sub={sub} setSub={setSub} />)}
           {nOn > 0 && <button type="button" className={buttonClass("quiet", "sm", "ctl-reset")} onClick={reset}>Reset filters</button>}
         </aside>
         <main className="ctl-main" aria-label={one ? `${co}'s timeline` : "Timeline of every company"}>
-          {one ? <OneCompany symbol={symbol} name={name} from={from} keep={keep} type={type as GroupKey | ""} setType={setType} ready={!!sum.data} failed={sum.isError} />
-            : <EveryCompany cat={cat} held={held} watched={watched} from={from} d={d} keep={keep} topic={type as FeedTopic | ""} />}
+          {one ? <OneCompany symbol={symbol} name={name} from={from} keep={keep} type={type as GroupKey | ""} setType={setType} sub={sub} ready={!!sum.data} failed={sum.isError} />
+            : <EveryCompany cat={cat} mine={mine} from={from} d={d} keep={keep} topic={type as FeedTopic | ""} sub={sub} />}
         </main>
       </div>
       <p className="muted ctl-disc">Filings and documents as the companies filed them with the exchange; the topic and the sentiment are FinLit's reading of their words. Describes what was filed; not a recommendation. Information only, not investment advice.</p>
@@ -136,6 +146,46 @@ export function CompanyTimelinePage() {
 
 function Box({ type, name, on, label, sub, onChange }: { type: "checkbox" | "radio"; name?: string; on: boolean; label: string; sub?: string; onChange: () => void }) {
   return <label className={"ctl-opt" + (on ? " on" : "")}><input type={type} name={name} checked={on} onChange={onChange} /><span>{label}{sub && <small>{sub}</small>}</span></label>;
+}
+
+/** The companies of the ticked Category boxes (none for Top stories: every company). */
+const mineOf = (cat: Set<Cat>, watched: string[], held: string[]) => (cat.has("top") ? [] : [...new Set([...(cat.has("wl") ? watched : []), ...(cat.has("pf") ? held : [])])]);
+
+/** Task #536: the Subtype dropdown under the Announcement type, listing only the chosen type's subtypes, most filed first. */
+function SubtypeSelect({ label, opts, sub, setSub, note, busy }: { label: string; opts: [string, number][]; sub: string; setSub: (s: string) => void; note: string; busy?: boolean }) {
+  const list = sub && !opts.some(([c]) => c === sub) ? [...opts, [sub, 0] as [string, number]] : opts;   // the picked one stays listed while the dates change
+  const total = opts.reduce((a, [, n]) => a + n, 0);
+  return (
+    <label className="ctl-fs ctl-sel ctl-sub"><span className="ctl-legend">Subtype</span>
+      <select value={sub} onChange={(e) => setSub(e.target.value)} aria-label="Announcement subtype" disabled={busy || !list.length}>
+        {busy ? <option value="">Loading the subtypes…</option>
+          : !list.length ? <option value="">No {label} filing in these dates</option>
+          : <><option value="">All subtypes ({nf(total)})</option>{list.map(([c, n]) => <option key={c} value={c}>{c} ({nf(n)})</option>)}</>}
+      </select>
+      <span className="ctl-note">{note}</span></label>
+  );
+}
+
+/** Every company: the chosen topic's exchange categories, counted by the server for the dates chosen (GET /api/feed/counts, at most two months). */
+function FeedSubtypes({ topic, scoped, symbols, d, today, sub, setSub }: { topic: FeedTopic; scoped: boolean; symbols: string[]; d: Dur; today: string; sub: string; setSub: (s: string) => void }) {
+  const days = d === "all" ? WINDOW_MAX : Math.min(+d, WINDOW_MAX);
+  const c = useFeedCounts("news,result,document", { scoped, symbols, filed: true, topics: [topic], from: isoMinus(today, days), to: today });
+  const label = TL[topic] ?? topic;
+  return <SubtypeSelect label={label} opts={(c.data?.categories ?? []) as [string, number][]} sub={sub} setSub={setSub} busy={c.isLoading}
+    note={`The exchange's own categories (NSE, BSE) within ${label}, most filed first${days < +d ? `, counted over the last ${days} days` : ""}.`} />;
+}
+
+/** One company: the categories of its filings in the chosen group, from the same filings the list below shows. */
+function OneSubtypes({ symbol, ready, group, from, sub, setSub }: { symbol: string; ready: boolean; group: GroupKey; from?: string; sub: string; setSub: (s: string) => void }) {
+  const ev = useSection<Events>(symbol, "events", ready);
+  const opts = useMemo(() => {
+    const n = new Map<string, number>();
+    sortFilings(ev.data?.announcements ?? []).forEach((f) => { if (f.group === group && f.category && (!from || f.date >= from)) n.set(f.category, (n.get(f.category) ?? 0) + 1); });
+    return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  }, [ev.data, group, from]);
+  const label = GROUP[group]?.label ?? "this type";
+  return <SubtypeSelect label={label} opts={opts} sub={sub} setSub={setSub} busy={!ev.data && !ev.isError}
+    note={`The exchange's own categories (NSE, BSE) of this company's ${label.toLowerCase()} filings, most filed first.`} />;
 }
 
 /** Search a listed company by name or symbol; the chosen one's timeline opens at /timeline/<SYMBOL>. */
@@ -158,8 +208,8 @@ function CompanyPick({ symbol, name }: { symbol: string; name: string }) {
 }
 
 /** One company: the report's section, whole, narrowed by the filters, and its annual reports and presentations. */
-function OneCompany({ symbol, name, from, keep, type, setType, ready, failed }: { symbol: string; name: string; from?: string; keep?: (s: Sentiment | null) => boolean;
-  type: GroupKey | ""; setType: (t: string) => void; ready: boolean; failed: boolean }) {
+function OneCompany({ symbol, name, from, keep, type, setType, sub, ready, failed }: { symbol: string; name: string; from?: string; keep?: (s: Sentiment | null) => boolean;
+  type: GroupKey | ""; setType: (t: string) => void; sub: string; ready: boolean; failed: boolean }) {
   const ev = useSection<Events>(symbol, "events", ready);
   const docs = useFeed("document", { symbols: [symbol], limit: 150 });
   // the feed's "document" kind also holds meeting notices and updates (docType "Other filing"); those are in the filings list above, so only the
@@ -168,7 +218,7 @@ function OneCompany({ symbol, name, from, keep, type, setType, ready, failed }: 
   const [allDocs, setAllDocs] = useState(false);
   const matching = realDocs.filter((i) => (!from || i.date >= from) && (!keep || keep(i.sentiment ?? null)));
   const shownDocs = allDocs ? matching : matching.slice(0, DOCS_FIRST);
-  const filter = useMemo(() => ({ from, keep }), [from, keep]);
+  const filter = useMemo(() => ({ from, keep, cat: sub || undefined }), [from, keep, sub]);
   return (
     <>
       <div className="card ctl-co">
@@ -195,12 +245,11 @@ function OneCompany({ symbol, name, from, keep, type, setType, ready, failed }: 
 }
 
 /** Every company (or the member's watchlist and portfolio): the feed, newest first, a day at a time. */
-function EveryCompany({ cat, held, watched, from, d, keep, topic }: { cat: Set<Cat>; held: string[]; watched: string[]; from?: string; d: Dur; keep?: (s: Sentiment | null) => boolean; topic: FeedTopic | "" }) {
-  const mine = cat.has("top") ? [] : [...new Set([...(cat.has("wl") ? watched : []), ...(cat.has("pf") ? held : [])])];
+function EveryCompany({ cat, mine, from, d, keep, topic, sub }: { cat: Set<Cat>; mine: string[]; from?: string; d: Dur; keep?: (s: Sentiment | null) => boolean; topic: FeedTopic | ""; sub: string }) {
   const scoped = !cat.has("top");
   const today = todayIST();
   const windowed = !!from && +d <= WINDOW_MAX;
-  const list = useFeedPages("news,result,document", { scoped, symbols: mine, filed: true, topics: topic ? [topic] : [], limit: PAGE, ...(windowed ? { from, to: today } : {}) });
+  const list = useFeedPages("news,result,document", { scoped, symbols: mine, filed: true, topics: topic ? [topic] : [], category: topic && sub ? sub : undefined, limit: PAGE, ...(windowed ? { from, to: today } : {}) });
   const loaded = useMemo(() => (list.data?.pages || []).flat(), [list.data]);
   const inDates = loaded.filter((i) => !from || i.date >= from);
   const rows = inDates.filter((i) => !keep || keep(i.sentiment ?? null));
@@ -217,7 +266,7 @@ function EveryCompany({ cat, held, watched, from, d, keep, topic }: { cat: Set<C
   return (
     <>
       <div className="ctl-bar"><span><b>{nf(rows.length)}</b> {rows.length === 1 ? "item" : "items"} {keep && inDates.length !== rows.length ? `of ${nf(inDates.length)} loaded` : more ? "loaded" : "shown"} · {who}</span>
-        <span className="ctl-hint">{topic ? (topic === "documents" ? "Annual reports & presentations" : TL[topic]) : "Filings, news and presentations"} · newest first</span></div>
+        <span className="ctl-hint">{topic ? `${TL[topic]}${sub ? ` · ${sub}` : ""}` : "Filings, news and presentations"} · newest first</span></div>
       {list.isError && <div className="formerr">The timeline could not be loaded. Please try again shortly.</div>}
       {list.isLoading && <div className="skeleton" style={{ height: 320 }} aria-busy="true" aria-label="Loading the timeline" />}
       {!list.isLoading && !list.isError && !rows.length && <div className="card ctl-empty"><b>Nothing matches these filters{more ? " in what is loaded" : ""}</b>
