@@ -13,7 +13,7 @@ import { BoxChip, Cards, StateChip, Tip } from "../../components/sectors/pack/Co
 import { WORD, keyOf, short } from "../../lib/pulsePack";
 import { failureText, useSectorPage, useSectorsOpen, useStockSector, type IndustryPage, type RankedStock } from "../../lib/sectors";
 import { Gate, OpenAccess } from "../../components/Gate";
-import { SECTOR_GOLD_POINTS } from "../../components/sectors/SectorGoldOnly";
+import { LOCK_ROOM, SECTOR_GOLD_POINTS } from "../../components/sectors/SectorGoldOnly";
 import { useRotationCard } from "../../lib/rotation";
 import { useLeadershipHistory } from "../../lib/leadership";
 import { capBucket } from "../../lib/capBuckets";
@@ -56,7 +56,7 @@ function WhereStandsLocked({ name }: { name: string }) {
       <SectionHead id="sector" no="Industry" icon="layers" tier="gold" sub={`Its industry against the others, ${short1}'s place inside it, and the industry in numbers.`} />
       <OpenAccess.Provider value={false}>
         <Gate tier="gold" title="Sector Pulse and Sector Rotation" points={SECTOR_GOLD_POINTS}>
-          <div className="sp-sec ws-head"><p className="sp-note">Layout only. The industry's state, its place against the other industries, {short1}'s rank inside it and the industry in numbers appear here.</p></div>
+          <div className="sp-sec ws-head" style={{ minHeight: LOCK_ROOM }}><p className="sp-note">Layout only. The industry's state, its place against the other industries, {short1}'s rank inside it and the industry in numbers appear here.</p></div>
         </Gate>
       </OpenAccess.Provider>
       <p className="sp-note ws-foot">{FOOT}</p>
