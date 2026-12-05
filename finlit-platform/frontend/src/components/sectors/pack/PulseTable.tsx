@@ -20,6 +20,7 @@ import { Fb, IndList, LETTER, fewIn, OneSub, StockList, Strip, StripKey, SubPane
 import { AlertBell } from "./SectorAlert";
 import { StandoutTable } from "./StandoutTable";
 import { gl, sq, tw, wordsShow } from "../../../lib/groupWords";
+import { Icon } from "../../../lib/icons";
 
 const pct0 = (v: number | null | undefined) => (v == null ? "–" : `${Math.round(v)}%`);
 const signed = (v: number | null | undefined) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`);
@@ -142,7 +143,7 @@ export function PulseTable({ b, h, mine }: { b: Board; h: SectorHistory | undefi
           <tbody>
             {(sort ? sorted : flat).map((r) => { const isOpen = open === r.slug, k = keyOf(r); return (<Fragment key={r.slug}>
               <tr className={"sp-row" + (isOpen ? " on" : "") + (mine.has(r.slug) ? " sx-mine" : "") + (firsts.has(r.slug) ? " spx-gfirst" : "")} data-state={k}>
-                <td className="sx-ftn"><button type="button" className="sp-exp" title={r.name} aria-expanded={isOpen} aria-controls={"sp-x-" + r.slug} onClick={() => setOpen(isOpen ? null : r.slug)}><span aria-hidden="true">{isOpen ? "▼" : "▶"}</span>
+                <td className="sx-ftn"><button type="button" className="sp-exp" title={r.name} aria-expanded={isOpen} aria-controls={"sp-x-" + r.slug} onClick={() => setOpen(isOpen ? null : r.slug)}><span aria-hidden="true"><Icon name={isOpen ? "chevronDown" : "chevronRight"} inline /></span>
                   <span className="sx-ftn-t"><b>{short(r.name)}</b>{mine.has(r.slug) && <>{"⁠"}<Wallet /></>}<small>{r.stocks_counted} stocks</small></span></button></td>
                 <StateCell k={k} />
                 <td className="spx-td-strip"><Strip weeks={weeksOf(h, r.slug)} /></td>
@@ -187,7 +188,7 @@ function SmallRow({ g, inside }: { g: { name: string; slug: string; kind?: strin
   const listed = q.data?.listed;
   return (
     <li><details onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
-      <summary><span className="sp-chev" aria-hidden="true">{open ? "▼" : "▶"}</span><b>{g.name === "Diversified" ? "Diversified (conglomerates)" : short(g.name)}</b>
+      <summary><span className="sp-chev" aria-hidden="true"><Icon name={open ? "chevronDown" : "chevronRight"} inline /></span><b>{g.name === "Diversified" ? "Diversified (conglomerates)" : short(g.name)}</b>
         {g.kind === "sector" && <InsideLine list={inside} />}
         <small>{g.stocks_counted} counted{q.data?.note && q.data.stocks?.length ? ` · ${q.data.stocks.length} largest shown` : listed != null ? ` · ${listed} listed` : ""}</small></summary>
       {open && g.name === "Diversified" && <p className="sp-nil sx-divnote">Diversified is NSE's name for conglomerates, companies that run several unrelated businesses. It has nothing to do with diversifying your portfolio.</p>}{/* task #448 (07): no button inside a <summary> */}

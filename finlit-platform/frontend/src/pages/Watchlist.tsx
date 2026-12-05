@@ -33,6 +33,7 @@ import { WatchTable } from "../watchlist/Table";
 import "../styles/sectors-pack.css";
 import "../styles/watchlist-pack.css";
 import "../styles/watchlist-408.css";
+import { ExtMark } from "../lib/icons";
 
 const chev = <svg aria-hidden="true" className="wl-chev" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>;
 
@@ -203,7 +204,7 @@ export function WatchlistPage() {
             <p className="wl-foot" id="wl-foot" hidden={!(view === "prism" && pending)}>{PRISM_FOOT}</p>
             {view === "prism" && data.prismLocked && <p className="wl-foot">FinLit Prism’s scores come with {plansFromText("gold")}. <Link to="/plans">See plans →</Link></p>}
             <p className="wl-foot" id="wl-sfoot" hidden={view !== "sec"}>{data.sectorsLocked ? "Sector Pulse and Sector Rotation are not part of this plan." : `Industry readings for the week to ${data.sectorsDate ?? "the latest weekly run"}, from NSE daily data with equal-weighted industry groups.`}
-              <span className="wl-fl2"><Link to="/sectors">Open Sector Pulse ↗</Link><Link to="/sectors/rotation">Open Sector Rotation ↗</Link></span></p>
+              <span className="wl-fl2"><Link to="/sectors">Open Sector Pulse<ExtMark /></Link><Link to="/sectors/rotation">Open Sector Rotation<ExtMark /></Link></span></p>
           </div>
         </section>
 

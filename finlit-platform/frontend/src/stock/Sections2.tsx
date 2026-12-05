@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { TabGroup } from "../components/TabGroup";
-import { Icon } from "../lib/icons";
+import { Icon, ExtMark } from "../lib/icons";
 
 import { LineChart } from "../charts/LineChart";
 import { cr, dateIN, nf, pct, signed } from "../lib/format";
@@ -43,9 +43,9 @@ export function BusinessSection({ s }: { s: Summary }) {
           <div className="biz-id"><span className="biz-av"><CoLogo symbol={p.symbol} name={p.name} size={58} /></span><div><b>{p.name}</b><div className="biz-tags">{cls?.sector && <span className="chip" title="Sector (NSE)">Sector · {cls.sector}</span>}{cls?.industry && <span className="chip" title="Industry (NSE)">Industry · {cls.industry}</span>}</div></div></div>
           <p className={"biz-desc" + (more ? " open" : "")}>{desc}</p>
           <div className="biz-actions">{long && <button className="btn" onClick={() => setMore(!more)}>{more ? "Show less" : "Read the full description"}</button>}
-            {p.website && /^[\w.-]+\.[a-z]{2,}/i.test(p.website) && <a className="chip gold" href={`https://${p.website.replace(/^https?:\/\//, "")}`} target="_blank" rel="noopener noreferrer">{p.website} ↗</a>}
-            {nseUrl && <a className="chip" href={nseUrl} target="_blank" rel="noopener noreferrer" title="This company's page on the National Stock Exchange">NSE: {p.nse} ↗</a>}
-            {bseUrl && <a className="chip" href={bseUrl} target="_blank" rel="noopener noreferrer" title="This company's page on BSE, with its filings and announcements">BSE: {p.bse} ↗</a>}</div>
+            {p.website && /^[\w.-]+\.[a-z]{2,}/i.test(p.website) && <a className="chip gold" href={`https://${p.website.replace(/^https?:\/\//, "")}`} target="_blank" rel="noopener noreferrer">{p.website}<ExtMark /></a>}
+            {nseUrl && <a className="chip" href={nseUrl} target="_blank" rel="noopener noreferrer" title="This company's page on the National Stock Exchange">NSE: {p.nse}<ExtMark /></a>}
+            {bseUrl && <a className="chip" href={bseUrl} target="_blank" rel="noopener noreferrer" title="This company's page on BSE, with its filings and announcements">BSE: {p.bse}<ExtMark /></a>}</div>
           {fromUpstox && <p className="faint biz-src">Description from the company profile at Upstox (our second data source).</p>}
         </div>
         {/* task #532 (dev-44c P6): the Employees box goes (the description already gives the number); the Discover card takes its place beside the

@@ -15,6 +15,7 @@ import { useUniverse } from "../lib/screener";
 import { BASE, fmtDate, joinRows, short, stat, themePath, useBoard, type BoardTheme, type DRow } from "../discovery/model";
 import { buttonClass } from "../components/ui";
 import "../styles/dth.css";
+import { ExtMark } from "../lib/icons";
 
 export type DiscoverPassage = { t: string; kind?: string; about?: boolean };
 export type DiscoverCompany = { symbol: string; theme: string; words: string[]; passages: DiscoverPassage[]; document: { title?: string; date?: string | null; pages?: number | null; link?: string | null } | null };
@@ -89,7 +90,7 @@ export function ThemeChips({ symbol, name, jump }: { symbol: string; name: strin
   if (d.company === undefined || d.failed || (d.company && !d.ready)) return null;   // loading, or Discover could not be read: nothing rather than a wrong line
   if (d.company === null) return (
     <nav className="dth dth-none" aria-label="Discover themes"><span className="dth-k"><Spark />Discover themes</span>
-      <span className="dth-nil">{co} is not in a Discover theme yet. Discover places a company from the words of its newest investor presentation. <Link to={BASE}>Open Discover ↗</Link></span></nav>);
+      <span className="dth-nil">{co} is not in a Discover theme yet. Discover places a company from the words of its newest investor presentation. <Link to={BASE}>Open Discover<ExtMark /></Link></span></nav>);
   // Task #312 (developer file 20, change 1): one line, not a heading, three chips and a stage row (162 px, 311 on a phone): ✦ Discover · the main theme
   // chip (Main theme) · "also" the other themes · the stage · What it says ↓ · (i). The counts move to the tooltips (they stay on the card below).
   const date = d.company.document?.date, mainLabel = d.mainName ?? d.company.theme;
@@ -138,7 +139,7 @@ export function BuildCard({ symbol, name }: { symbol: string; name: string }) {
       <p className="dtc-check"><b>What to check:</b> {verify ? `${verify.replace(/\.?\s*$/, ".")} ` : ""}A theme word alone is not proof of real business.</p>
       {/* developer file 50 (founder, 27 Nov 2026, 3:54 pm: "highlight this"): the card's one action is its main button, filled in the card's gold */}
       <div className="dtc-acts"><Link className={buttonClass("primary", "md", "dth-btn dth-go")} to={themeLink(d.main?.name ?? c.theme, co)}>See the theme in Discover<Arrow /></Link>
-        {doc?.link && <a className="dth-link" href={doc.link} target="_blank" rel="noopener noreferrer">Open the presentation ↗</a>}
+        {doc?.link && <a className="dth-link" href={doc.link} target="_blank" rel="noopener noreferrer">Open the presentation<ExtMark /></a>}
 </div>
     </div>);
 }

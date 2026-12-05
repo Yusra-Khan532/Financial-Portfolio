@@ -30,13 +30,15 @@ describe("A1: sort by any heading", () => {
     for (const dir of ["desc", "asc"] as const) expect([3, "—", 1, "Not declared", null, 2].sort((a, b) => compareVals(a, b, dir)).slice(-3)).toEqual(["—", "Not declared", null]);
   });
   it("a heading shows ↕ at rest and ▼ / ▲ while sorting, carries aria-sort, and works by keyboard (a button)", () => {
+    // task #542 item 29: the marks are the site's icons (sort, sortDown, sortUp), no longer typed characters
+    const mark = () => screen.getByRole("columnheader").querySelector(".ts-i svg.ico path")!.getAttribute("d");
     const seen: string[] = [];
     const { rerender } = render(<table><thead><tr><SortTh k="rev" label="Revenue" sort={null} onSort={(k) => seen.push(k)} /></tr></thead></table>);
     const th = screen.getByRole("columnheader");
-    expect(th.getAttribute("aria-sort")).toBe("none"); expect(th.textContent).toBe("Revenue↕");
+    expect(th.getAttribute("aria-sort")).toBe("none"); expect(th.textContent).toBe("Revenue"); expect(mark()).toBe("M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4");
     fireEvent.click(screen.getByRole("button", { name: /Revenue/ })); expect(seen).toEqual(["rev"]);
     rerender(<table><thead><tr><SortTh k="rev" label="Revenue" sort={{ key: "rev", dir: "desc" }} onSort={() => undefined} /></tr></thead></table>);
-    expect(screen.getByRole("columnheader").getAttribute("aria-sort")).toBe("descending"); expect(screen.getByRole("columnheader").textContent).toBe("Revenue▼");
+    expect(screen.getByRole("columnheader").getAttribute("aria-sort")).toBe("descending"); expect(screen.getByRole("columnheader").textContent).toBe("Revenue"); expect(mark()).toBe("M12 4v16M6 14l6 6 6-6");
   });
   it("every table on the three views sorts: calendar lists, the week, Industries and its drawer tables, Companies on the server", () => {
     const rp = src("components/results/pack/ResultsPack.tsx"), iv = src("components/results/pack/IndustriesView.tsx"), qr = src("pages/QuarterResults.tsx");

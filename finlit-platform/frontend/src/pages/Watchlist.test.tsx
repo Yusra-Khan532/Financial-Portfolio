@@ -163,7 +163,7 @@ describe("Watchlists (task #408): the page as the pack draws it", () => {
     expect(heads().sort()).toEqual(["Company", "Industry", "Reading", "Where it stands", "Rank", "Stock vs index12 months", "Actions"].sort());
     const sb = $('tr.wl-r[data-s="SBIN"]').textContent!;
     for (const t of ["Banks", "Financial Services", "Rising together", "At its 1-year high", "Ahead and gaining", "Since 13 Nov", "1 of 37", "Up 2 this week", "+1.9 pts", "3 months −3.5"]) expect(sb).toContain(t);
-    expect($("#wl-sfoot").textContent).toBe("Industry readings for the week to 20 Nov 2026, from NSE daily data with equal-weighted industry groups.Open Sector Pulse ↗Open Sector Rotation ↗");
+    expect($("#wl-sfoot").textContent).toBe("Industry readings for the week to 20 Nov 2026, from NSE daily data with equal-weighted industry groups.Open Sector Pulse Open Sector Rotation ");
   });
   it("sorts every arrowed column on a tap and reverses it on the second", async () => {
     await open();
@@ -198,10 +198,10 @@ describe("Watchlists (task #408): the page as the pack draws it", () => {
     expect($('[data-x="SBIN"]').getAttribute("aria-expanded")).toBe("true");
     expect($$("#wlx-SBIN .wl-xc h3").map((h) => h.textContent)).toEqual(["Price · last 3 months", "Yours", "Latest filings", "Prism and peers", "Industry and theme", "Advanced screener · 4 screens"]);
     const x = $("#wlx-SBIN").textContent!;
-    for (const t of ["Since added+0.35%", "1 month+18.7%", "Why you are watching", "Tell me when the price is within 5% of my target", "Keep on My watchlist", "Open the report ↗", "Remove",
-      "23 NovInvestor meet notice ↗", "Last results: 3 Nov (Sep quarter)", "In line 4 of 9 PSU bank", "In line since 25 Sep", "Vs Nifty PSU Bank+1.9 pts over 12 months", "Bank Of Maharashtra, +51.5 pts vs Nifty PSU Bank",
+    for (const t of ["Since added+0.35%", "1 month+18.7%", "Why you are watching", "Tell me when the price is within 5% of my target", "Keep on My watchlist", "Open the report ", "Remove",
+      "23 NovInvestor meet notice ", "Last results: 3 Nov (Sep quarter)", "In line 4 of 9 PSU bank", "In line since 25 Sep", "Vs Nifty PSU Bank+1.9 pts over 12 months", "Bank Of Maharashtra, +51.5 pts vs Nifty PSU Bank",
       "Banks · Financial Services", "86% of its 36 stocks rising", "1 of 37 · up 2 this week", "+12.6 pts over 6 months", "+6.6 pts last month", "Not placed yet",
-      "Fresh close above a base ↗Chart patterns · on it since 20 Nov · 6 of 15", "Setups with the sector behind them ↗Sectors · joined 20 Nov · 8 of 125", "Screens as of 23 Nov. A screen narrows a list; it is not a recommendation."]) expect(x).toContain(t);
+      "Fresh close above a base Chart patterns · on it since 20 Nov · 6 of 15", "Setups with the sector behind them Sectors · joined 20 Nov · 8 of 125", "Screens as of 23 Nov. A screen narrows a list; it is not a recommendation."]) expect(x).toContain(t);
     expect(($("#wlx-SBIN input[data-al]") as HTMLInputElement).checked).toBe(true);
     typeTarget("SBIN", "1180");
     expect($('[data-dist="SBIN"]').textContent).toBe("3.8% below target");

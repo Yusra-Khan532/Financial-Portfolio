@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { useFocusTrap } from "../lib/focusTrap";
 import { dateLine, safeUrl, useMilestone, useMilestones, type MilestoneCard, type MilestoneSection } from "../lib/milestones";
 import "../styles/history-496.css";
+import { ExtMark } from "../lib/icons";
 
 /** "Reliance Industries Limited" -> "Reliance Industries": the heading names the company (the page is FinLit's, not the company's, so not "Our"). */
 const shortName = (name: string) => name.replace(/\s+(limited|ltd\.?)$/i, "").trim() || name;
@@ -145,11 +146,11 @@ function Part({ s, no }: { s: MilestoneSection; no: number }) {
           <figure key={i}><img src={safeUrl(im.url)!} alt={im.caption || "Archival image"} loading="lazy" referrerPolicy="no-referrer" />
             {(im.caption || im.credit) && <figcaption>{im.caption}{im.credit && <span> · {im.credit}</span>}</figcaption>}</figure>))}</div>}
         {s.documents.some((dc) => safeUrl(dc.url)) && <ul className="cht-docs">{s.documents.filter((dc) => safeUrl(dc.url)).map((dc, i) => (
-          <li key={i}><a href={safeUrl(dc.url)!} target="_blank" rel="noopener noreferrer">{dc.title || hostOf(dc.url)} ↗</a></li>))}</ul>}
+          <li key={i}><a href={safeUrl(dc.url)!} target="_blank" rel="noopener noreferrer">{dc.title || hostOf(dc.url)}<ExtMark /></a></li>))}</ul>}
       </>}
       {s.key === "sources" && <ol className="cht-src">{s.items.map((it, i) => {
         const u = safeUrl(it.url), label = it.title || (u ? hostOf(u) : "Source");
-        return <li key={i}>{u ? <a href={u} target="_blank" rel="noopener noreferrer">{label} ↗</a> : <span>{label}</span>}{(it.publisher || it.date) && <span className="cht-src-m"> {[it.publisher, it.date].filter(Boolean).join(", ")}</span>}</li>;
+        return <li key={i}>{u ? <a href={u} target="_blank" rel="noopener noreferrer">{label}<ExtMark /></a> : <span>{label}</span>}{(it.publisher || it.date) && <span className="cht-src-m"> {[it.publisher, it.date].filter(Boolean).join(", ")}</span>}</li>;
       })}</ol>}
     </section>);
 }

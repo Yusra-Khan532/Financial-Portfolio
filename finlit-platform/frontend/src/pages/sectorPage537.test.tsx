@@ -332,7 +332,7 @@ describe("Its stocks (K5, K8, K1)", () => {
     expect(card.hidden).toBe(true);
     act(() => { $$("a.spx-sym")[0].dispatchEvent(new FocusEvent("focusin", { bubbles: true })); });
     expect(card.hidden).toBe(false);
-    expect(card.textContent).toBe("STK01Stock 1Financial Services · Private Sector Bank+40.0% in 6 months · Top quarter · LeaderOpens the company report ↗");
+    expect(card.textContent).toBe("STK01Stock 1Financial Services · Private Sector Bank+40.0% in 6 months · Top quarter · LeaderOpens the company report ");
   });
 });
 

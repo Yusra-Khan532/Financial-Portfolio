@@ -15,6 +15,7 @@ import {
   rangeAt, rangeNote, rs, sgn1, since, sizeWord, stocksN, techBand, tone, trend, type Col, type GroupBy, type View, type WStock,
 } from "../lib/watchlistPack";
 import { PriceChart } from "./Chart";
+import { ExtMark } from "../lib/icons";
 
 const chev = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
 const sortI = <svg aria-hidden="true" fill="none" height="10" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" viewBox="0 0 12 12" width="10"><path d="m3 4.5 3-3 3 3M3 7.5l3 3 3-3" /></svg>;
@@ -157,9 +158,9 @@ function Details({ s, p, span }: { s: WStock; p: TableProps; span: number }) {
         <label className="wl-chk wl-f"><input type="checkbox" data-al={s.s} checked={s.nearAlert} onChange={(e) => p.onNearAlert(s.s, e.target.checked)} /><span>Tell me when the price is within {NEAR}% of my target</span></label>
         <div className="wl-f"><label htmlFor={`mv-${s.s}`}>Move to another list</label><select id={`mv-${s.s}`} value="" onChange={(e) => { if (e.target.value) p.onMove(s.s, e.target.value); }}>
           <option value="">Keep on {p.lists.find((l) => l.id === p.listId)?.name}</option>{p.lists.filter((l) => l.id !== p.listId).map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}</select></div>
-        <div className="wl-row2"><Link className="wl-lnk" to={`/stocks/${encodeURIComponent(s.s)}`}>Open the report ↗</Link><button type="button" className="wl-lnk bad" onClick={() => p.onRemove(s.s)}>Remove</button></div></section>
+        <div className="wl-row2"><Link className="wl-lnk" to={`/stocks/${encodeURIComponent(s.s)}`}>Open the report<ExtMark /></Link><button type="button" className="wl-lnk bad" onClick={() => p.onRemove(s.s)}>Remove</button></div></section>
       <section className="wl-xc d-files"><h3>Latest filings</h3>{ee ? <Retry fn={ee} /> : d.loading.ev(s.s) ? <span className="wl-ld" aria-label="Loading" /> : s.filings.length ? <ul className="wl-fl">{s.filings.map((f) =>
-        <li key={f.d + f.t}><span className="wl-fd">{dMon(f.d)}</span>{f.l ? <a href={f.l} rel="noopener noreferrer" target="_blank">{f.t} ↗</a> : <span>{f.t}</span>}</li>)}</ul> : <p className="wl-none2">No filings stored yet.</p>}
+        <li key={f.d + f.t}><span className="wl-fd">{dMon(f.d)}</span>{f.l ? <a href={f.l} rel="noopener noreferrer" target="_blank">{f.t}<ExtMark /></a> : <span>{f.t}</span>}</li>)}</ul> : <p className="wl-none2">No filings stored yet.</p>}
         {!ee && <p className="wl-foot2">Last results: {s.resD ? `${dMon(s.resD)}${s.resQ ? ` (${s.resQ})` : ""}` : "none among its latest filings"}</p>}</section>
       <section className="wl-xc d-peers"><h3>Prism and peers</h3>{d.err.lead(s.s) ? <Retry fn={d.err.lead(s.s)!} /> : <dl className="wl-kv">
         {kv("FinLit Prism", s.prism != null ? <PrismBox s={s} why={NO_SCORE} /> : <span className="wl-mut">{d.prismLocked ? PRISM_GOLD : NO_SCORE}</span>)}
@@ -178,7 +179,7 @@ function Details({ s, p, span }: { s: WStock; p: TableProps; span: number }) {
       </dl>}</section>
       <section className="wl-xc d-scr" id={`wls-${s.s}`}><h3>Advanced screener{d.screensLocked ? "" : " · "}{d.screensLocked ? "" : s.scr.length ? `${s.scr.length} screen${s.scr.length === 1 ? "" : "s"}` : "no screens"}</h3>
         {d.screensLocked ? <p className="wl-none2">The Advanced screener’s screens come with {plansFromText("gold")}.</p> : d.err.screens ? <Retry fn={d.err.screens} /> : s.scr.length ? <ul className="wl-scl">{s.scr.map((x) =>
-          <li key={x.id}><Link to={`/advanced-score-screener?preset=${encodeURIComponent(x.id)}`}>{x.name} ↗</Link><small>{x.group} · {x.added_on ? (x.baseline ? `on it since ${dMon(x.added_on)}` : `joined ${dMon(x.added_on)}`) : "on it today"}{x.position ? ` · ${x.position} of ${x.count}` : ""}</small></li>)}</ul>
+          <li key={x.id}><Link to={`/advanced-score-screener?preset=${encodeURIComponent(x.id)}`}>{x.name}<ExtMark /></Link><small>{x.group} · {x.added_on ? (x.baseline ? `on it since ${dMon(x.added_on)}` : `joined ${dMon(x.added_on)}`) : "on it today"}{x.position ? ` · ${x.position} of ${x.count}` : ""}</small></li>)}</ul>
           : <p className="wl-none2">{n != null ? `Not in any of the screener’s ${n} screens today.` : "Not in any of the screener’s screens today."}</p>}
         {!d.screensLocked && d.screens?.asOf && <p className="wl-foot2">Screens as of {dMon(d.screens.asOf)}. A screen narrows a list; it is not a recommendation.</p>}</section>
     </div>}</td></tr>

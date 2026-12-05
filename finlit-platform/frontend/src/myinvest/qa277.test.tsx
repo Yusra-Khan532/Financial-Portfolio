@@ -39,7 +39,7 @@ describe("QA of 21 Nov", () => {
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(<QueryClientProvider client={qc}><MemoryRouter><InvestChanges d={d} /></MemoryRouter></QueryClientProvider>);
     const row = (await screen.findByRole("link", { name: "HDFC Bank" })).closest("li")!;
-    for (const a of [within(row).getByRole("link", { name: "Details in Discover ↗" }), screen.getByRole("link", { name: "What changed in Discover ↗" })]) {
+    for (const a of [within(row).getByRole("link", { name: "Details in Discover" }), screen.getByRole("link", { name: "What changed in Discover" })]) {
       expect(a.getAttribute("target")).toBe("_blank"); expect(a.getAttribute("rel")).toContain("noopener");
     }
   });
