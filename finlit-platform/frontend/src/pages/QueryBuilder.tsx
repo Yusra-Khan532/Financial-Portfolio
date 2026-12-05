@@ -195,6 +195,7 @@ export function QueryBuilder() {
   const [res, setRes] = useState<RunOk | null>(null), [bad, setBad] = useState<RunBad | null>(null), [ranText, setRanText] = useState(""), [runErr, setRunErr] = useState("");
   const [caret, setCaret] = useState(0), [hi, setHi] = useState(0), [force, setForce] = useState(false), [closed, setClosed] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false), [hot, setHot] = useState("");
+  const [exOpen, setExOpen] = useState(false);   // task #534: "Start with an example" is a drop-down, hidden at the start of every visit
   const [drawer, setDrawer] = useState(false), [seed, setSeed] = useState(""), [helper, setHelper] = useState(false), [colMenu, setColMenu] = useState(false);
   const [saveName, setSaveName] = useState(""), [saveNote, setSaveNote] = useState(""), [saveErr, setSaveErr] = useState("");
   const colBtn = useRef<HTMLButtonElement>(null), colBox = useRef<HTMLDivElement>(null), colPop = useRef<HTMLDivElement>(null);
@@ -378,14 +379,15 @@ export function QueryBuilder() {
         {/* task #501 order: the guide, the examples, your query, the results, save as a basket, my saved baskets, then the rules */}
         <QbGuide onTry={pickExample} />
 
-        <section className="card qb-examples" aria-labelledby="qb-ex-h">
-          <div className="qb-sec-h"><div><h2 id="qb-ex-h">Start with an example</h2><p className="qb-sub">Not sure what to search for? Choose a predefined strategy and customise it.</p></div></div>
-          <div className="qb-exgrid">{examples.map((x) => { const on = text.trim() === x.query.trim(), n = conditionCount(x.query); return (
+        <section className="card qb-examples" data-open={exOpen ? "yes" : "no"} aria-labelledby="qb-ex-h">
+          <div className="qb-sec-h"><div><h2 id="qb-ex-h">Start with an example</h2><p className="qb-sub">Not sure what to search for? Choose a predefined strategy and customise it.</p></div>
+            <button type="button" className="btn sm qb-guide-t" aria-expanded={exOpen} aria-controls="qb-ex-b" onClick={() => setExOpen((o) => !o)}>{exOpen ? "Hide examples" : `Show examples${examples.length ? ` · ${examples.length}` : ""}`}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={exOpen ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} /></svg></button></div>
+          <div id="qb-ex-b" hidden={!exOpen}><div className="qb-exgrid">{examples.map((x) => { const on = text.trim() === x.query.trim(), n = conditionCount(x.query); return (
             <button key={x.id} type="button" className={"qb-ex" + (on ? " on" : "")} aria-pressed={on} onClick={() => pickExample(x.query)} aria-label={`${x.title}: ${x.about} Put it in the query box`}>
               <span className="qb-ex-h"><span className="qb-ex-ic" aria-hidden="true"><Icon name={EX_ICON[x.id] ?? "search"} /></span><b>{x.title}</b>{x.locked && <span className="qb-lk"><Icon name="lock" />{TIER[x.plan].n}</span>}</span>
               <small>{x.about}</small><span className="qb-ex-n">{n} condition{n === 1 ? "" : "s"}{on ? " · in the query box" : ""}</span></button>); })}
             {rat.isLoading && <div className="skeleton" style={{ height: 96, gridColumn: "1 / -1" }} />}
-            {rat.isError && <p className="qb-err">The list of ratios did not load. <button className="lnk" onClick={() => rat.refetch()}>Try again</button></p>}</div>
+            {rat.isError && <p className="qb-err">The list of ratios did not load. <button className="lnk" onClick={() => rat.refetch()}>Try again</button></p>}</div></div>
         </section>
 
         <section className="card qb-ed" aria-labelledby="qb-ed-h">
@@ -525,7 +527,7 @@ export function QueryBuilder() {
           </>}
         </section>}
 
-        <div ref={bksRef} className="qb-bks-wrap"><BasketsView onOpen={openBasket} onRun={runBasket} onExamples={() => document.getElementById("qb-ex-h")?.scrollIntoView({ block: "start", behavior: "smooth" })} current={basketId} /></div>
+        <div ref={bksRef} className="qb-bks-wrap"><BasketsView onOpen={openBasket} onRun={runBasket} onExamples={() => { setExOpen(true); requestAnimationFrame(() => document.getElementById("qb-ex-h")?.scrollIntoView({ block: "start", behavior: "smooth" })); }} current={basketId} /></div>
 
         <QueryRules open={rulesOpen} onToggle={toggleRules} onInsert={(q) => { loadExample(q); requestAnimationFrame(() => taRef.current?.focus()); }} />
 
