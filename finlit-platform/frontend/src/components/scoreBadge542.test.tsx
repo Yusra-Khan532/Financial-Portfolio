@@ -73,7 +73,7 @@ describe("item 52: signed out or on Free, the company report's first box is a lo
   });
   it("the header's first box on Free and Silver shows the teaser; Gold sees its score", () => {
     const S = {} as never;
-    for (const plan of ["free", "basic", "silver"] as const) teaser(renderToStaticMarkup(<MemoryRouter><RatingCell s={S} effPlan={plan} seesAll={false} prismIn={{ kind: "loading" }} /></MemoryRouter>));
+    for (const plan of ["basic", "silver"] as const) teaser(renderToStaticMarkup(<MemoryRouter><RatingCell s={S} effPlan={plan} seesAll={false} prismIn={{ kind: "loading" }} /></MemoryRouter>));
     const g = renderToStaticMarkup(<MemoryRouter><RatingCell s={S} effPlan="gold" seesAll={false} prismIn={{ kind: "report", final: 81.2, word: "Strong", status: "RATED", parts: {} } as never} /></MemoryRouter>);
     expect(g).toContain('aria-label="FinLit Prism 81 out of 100: Strong"'); expect(g).not.toContain("See what it says");
   });

@@ -25,7 +25,7 @@ describe("Finance, 6 Nov 2026", () => {
     expect(c[2]).toEqual({ kind: "warning", title: "Still behind other groups", text: "Over the longer run Finance is behind the average group and ranks 27 of 37 ranked groups. The bounce has not changed that yet." });
   });
   it("places it in the cycle", () => {
-    expect(cycleNotes(P)).toEqual({ bouncing: "FINANCE IS HERE", rising: "next in the cycle", losing: "if the bounce breaks" });
+    expect(cycleNotes(P)).toEqual({ bouncing: "FINANCE IS HERE", rising: "can come next", losing: "if the bounce breaks" });
   });
   it("tells the year in the pack's six moments", () => {
     expect(story(Y).map((m) => `${m.label}. ${m.text}`)).toEqual([

@@ -12,7 +12,7 @@ import { BOX, COLOUR, OF_CODE, STATE_HELP, WORD, keyOf } from "../../lib/pulsePa
 import { BOX_HELP, CYCLE, WATCH_NEXT, type Box } from "../../lib/rotationPack";
 import { CORNER_WORD, type RotationCard, type TailPoint } from "../../lib/rotation";
 import { chartGeometry, type GroupRow, type IndustryPage } from "../../lib/sectors";
-import { CYCLE_STEPS, cycleNotes, dm, tiles } from "../../lib/industryPack";
+import { CAN_COME_NEXT, CYCLE_STEPS, STATE_LEGEND, cycleNotes, cycleStep, dm, tiles } from "../../lib/industryPack";
 import { ordinal, rotationLine } from "../../lib/standsPack";
 import type { StateKey } from "../../lib/sectorHistory";
 import { ChartZoom } from "../../components/ChartZoom";
@@ -43,7 +43,7 @@ export function boxRuns(tail: Pick<TailPoint, "date" | "corner">[]): { corner: T
 /** Each box's note in the usual order: where it is now, the box it came from, and the box industries usually move to next. */
 export function orderNotes(corner: Box, previous: string | null | undefined): Record<Box, string> {
   const next = CYCLE[(CYCLE.indexOf(corner) + 1) % CYCLE.length];
-  return Object.fromEntries(CYCLE.map((b) => [b, b === corner ? "here now" : b === previous ? "came from here" : b === next ? "usually next" : ""])) as Record<Box, string>;
+  return Object.fromEntries(CYCLE.map((b) => [b, b === corner ? "here now" : b === previous ? "came from here" : b === next ? CAN_COME_NEXT : ""])) as Record<Box, string>;
 }
 const BoxMark = ({ c }: { c: string }) => { const b = BOX[c as Box]; return <span className={"ws54-boxm" + (b ? " sp-box-" + b.tone : " mid")} aria-hidden="true">{b ? b.arrow : "·"}</span>; };
 
@@ -55,8 +55,11 @@ export function PulseView({ g, page, ind }: { g: GroupRow; page: IndustryPage | 
   const geo = six ? chartGeometry(six, L, W - R, T, H - B) : null;
   const ser = six?.history.above_20 ?? [], n = ser.length, last = n ? ser[n - 1] : null;
   const months = six ? six.history.dates.map((d, i) => ({ d, i })).filter((o, i, a) => (i === 0 ? +o.d.slice(8, 10) <= 7 : o.d.slice(5, 7) !== a[i - 1].d.slice(5, 7))) : [];
-  const present = six ? [...new Set(six.bands.map((b) => OF_CODE[b.state_code]))].filter(Boolean) as StateKey[] : [];
-  const here = k === "crash" ? "bouncing" : k, notes = page ? cycleNotes(page) : {};
+  // task #542 (item 59e): the legend in the cycle's order (Sector Pulse's), not in the order the states first appear on the strip
+  const seen = six ? new Set(six.bands.map((b) => OF_CODE[b.state_code])) : new Set<StateKey>(), present = STATE_LEGEND.filter((s) => seen.has(s));
+  // task #542 (item 59c, d): the stage it is on (the deep fall is a kind of Bouncing back; No clear signal is between stages), on the date of the reading
+  const here = cycleStep(k), notes = page ? cycleNotes(page) : {}, on = f.date ? dm(f.date) : null;
+  const hereNote = (on ? `here on ${on}` : "here") + (k === "crash" ? " · after a deep fall" : "");
   const row = (lab: string, help: string, v: string) => <div className="ws-row"><span>{lab}<Tip text={help} label={`About “${lab}”`} /></span><b>{v}</b></div>;
   return (
     <div className="ws54" id="ws-now">
@@ -85,10 +88,11 @@ export function PulseView({ g, page, ind }: { g: GroupRow; page: IndustryPage | 
           {months.map((o) => <text key={o.d} x={geo.x(o.i)} y={H - 8} className="ws54-tk" textAnchor="middle">{MON[+o.d.slice(5, 7) - 1]}</text>)}
         </svg></ChartZoom>
         {present.length > 0 && <ul className="ws54-lgd" aria-label="The strip's states">{present.map((s) => <li key={s}><i style={{ background: COLOUR[s] }} />{WORD[s]}</li>)}</ul>}
-        {CYCLE_STEPS.includes(here as StateKey) && <>
-          <p className="ws-cap ws54-cyc-cap">Where it is in the cycle<Tip text="Most industries go round these stages: below trend, a bounce, rising together, then losing steam. Many bounces fade before the next stage; this describes, it does not forecast." label="About the cycle" /></p>
-          <ol className="ws54-cycle">{CYCLE_STEPS.map((s) => <li key={s} className={s === here ? "on" : ""}><span className="ws54-dotc" style={{ background: COLOUR[s] }} /><b>{WORD[s]}</b><small>{s === here ? "here now" : notes[s] || " "}</small></li>)}</ol>
-        </>}
+        <p className="ws-cap ws54-cyc-cap">Where it is in the cycle<Tip text="Most industries go round these stages: below trend, a bounce, rising together, then losing steam, and back to below trend. Many bounces fade before the next stage; this describes, it does not forecast." label="About the cycle" /></p>
+        <ol className="ws54-cycle">{CYCLE_STEPS.map((s) => <li key={s} className={s === here ? "on" : ""} aria-current={s === here ? "step" : undefined}><span className="ws54-dotc" style={{ background: COLOUR[s] }} /><b>{WORD[s]}</b><small>{s === here ? hereNote : notes[s] || " "}</small></li>)}</ol>
+        {/* task #542 (item 59a): the cycle is a loop, so the way back from Losing steam to Below trend is drawn */}
+        <p className="ws54-loop"><span>back to {WORD.sold_off.toLowerCase()}, and round again</span></p>
+        {!here && <p className="ws54-btw"><b>Between stages{on ? ` on ${on}` : ""}</b>: {WORD[k]}. {ind} is in none of the four stages at the moment.</p>}
       </div>}
     </div>
   );
@@ -131,6 +135,7 @@ export function RotationView({ rot, ind }: { rot: RotationCard | undefined; ind:
           {notes && <>
             <p className="ws-cap ws54-cyc-cap">Where it is in the usual order<Tip text="Industries tend to move from Behind but gaining to Ahead and gaining, then Ahead but slowing, then Behind and slowing, and round again. The order is typical, not fixed: an industry can skip a box or turn back." label="About the usual order" /></p>
             <ol className="ws54-cycle ws54-order">{CYCLE.map((b) => <li key={b} className={b === corner ? "on" : ""}><BoxMark c={b} /><b>{BOX[b].word}</b><small>{notes[b] || "\u00a0"}</small></li>)}</ol>
+            <p className="ws54-loop"><span>back to {BOX[CYCLE[0]].word.toLowerCase()}, and round again</span></p>
             <p className="ws54-mean ws54-watch"><span>What to watch next</span>{WATCH_NEXT[corner!]}</p>
           </>}
           {rot.this_week_reading_name && rot.this_week_reading_name !== rot.corner_name && <Cards items={[{ kind: "watch", title: "May change box next week", text: `This week's reading is ${rot.this_week_reading_name}. The box changes only if the next weekly reading agrees.` }]} />}
