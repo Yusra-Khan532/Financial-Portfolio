@@ -70,6 +70,11 @@ export function SxBox({ id, label, sub, tabs, param, store, ttk }: { id: string;
     setOpen(k); setSeen((s) => new Set(s).add(k)); write(store, k);
     if (param) { const p = new URLSearchParams(params); if (k === keys[0]) p.delete(param); else p.set(param, k); setParams(p, { replace: true }); }
   };
+  useEffect(() => {   // task #537 (K2): another part of the page opens a tab of this box ("See 6 months →" on Today opens Over time)
+    const on = (e: Event) => { const d = (e as CustomEvent<{ box: string; tab: string }>).detail; if (d?.box === id && keys.includes(d.tab)) pick(d.tab); };
+    document.addEventListener("finlit:box", on);
+    return () => document.removeEventListener("finlit:box", on);
+  });
   const onKey = (e: React.KeyboardEvent, i: number) => {
     const j = e.key === "ArrowRight" ? (i + 1) % keys.length : e.key === "ArrowLeft" ? (i - 1 + keys.length) % keys.length : -1;
     if (j < 0) return;
