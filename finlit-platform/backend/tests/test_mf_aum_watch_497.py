@@ -186,3 +186,40 @@ async def test_the_aum_history_step_fills_months_newest_first_and_the_watch_flag
     assert w0["status"] == "clear" and w0["why"].startswith("In line: its AUM moved with similar funds (Small Cap Fund)")
     assert (await c.get("/api/mf/1/aum-watch")).json() == {"status": "none", "why": "This scheme is not matched to a fund in AMFI's fund-performance list, so its AUM is not watched."}
     await c.aclose()
+
+
+async def test_the_nightly_job_runs_the_aum_history_step(monkeypatch):
+    """The worker runs refresh-portfolios with STEP_NAMES (plus the fund houses) as its list of steps. "aum-history" was missing from that list,
+    so the step never ran at night and every fund read 'still being loaded'. Every step refresh() knows must be in the list."""
+    from finlit import portfolios as P
+
+    ran = []
+
+    def fake(name):
+        async def step(*a, **k):
+            ran.append(name)
+            return {"status": "ok"}
+        return step
+
+    class Idx:
+        by_code = dict.fromkeys(range(2000))
+
+    async def idx(pool):
+        return Idx()
+
+    class Client:
+        async def aclose(self):
+            pass
+
+    class Store:
+        pool = None
+
+    monkeypatch.setattr(P, "load_index", idx)
+    for n in ("step_isin", "step_performance", "step_loads", "step_managers", "step_ter"):
+        monkeypatch.setattr(P, n, fake(n.removeprefix("step_")))
+    monkeypatch.setattr(P.mfaum, "step_aum_history", fake("aum-history"))
+    monkeypatch.setattr(P, "ADAPTERS", [])
+    assert "aum-history" in P.STEP_NAMES
+    out = await P.refresh(Store(), only=list(P.STEP_NAMES), client=Client(), today=date(2026, 12, 5))
+    assert set(ran) == {"isin", "performance", "aum-history", "loads", "managers", "ter"} == set(out["steps"]) == set(P.STEP_NAMES)
+    assert out["status"] == "ok"
