@@ -16,7 +16,7 @@ from typing import List, Optional, Tuple
 _CARD = re.compile(r"(?<![\d,.₹])(?:\d[ -]?){12,18}\d(?![\d,.])")
 _AADHAAR = re.compile(r"(?<![\d,.₹])\d{4}[ -]?\d{4}[ -]?\d{4}(?![\d,.])")
 _CODE = re.compile(r"\b(otp|one[- ]time (?:password|code)|verification code|upi pin|m-?pin|t-?pin|atm pin|card pin|debit card pin|(?<=my )pin|cvv2?|cvc|card security code)"
-                   r"\s*(?:no\.?|number|code)?\s*(?:is|was|:|=|-|hai)?\s*[\"']?(\d{3,8})\b", re.I)
+                   r"(?:[ \t]{0,3}(?:no\.?|number|code))?(?:[ \t]{0,3}(?:is|was|:|=|-|hai))?[ \t]{0,3}[\"']?(\d{3,8})\b", re.I)   # bounded gaps: never slow on long runs of spaces
 _PASSWORD = re.compile(r"\b(password|passcode|passwd|pwd|login (?:id and )?password|net ?banking password)\s*(?:is|was|:|=|-|hai)\s*[\"']?([^\s\"']{4,64})", re.I)
 _NOT_A_VALUE = {"a", "an", "the", "not", "required", "needed", "safe", "strong", "weak", "correct", "wrong", "expired", "forgotten", "same", "changed",
                 "reset", "set", "case", "valid", "invalid", "mandatory", "compulsory", "shared", "secure", "enough", "long", "short", "important",
