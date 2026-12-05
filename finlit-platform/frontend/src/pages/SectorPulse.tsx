@@ -9,6 +9,7 @@ import { allSectors, groupsParen, groupsSplit, sectorsLine } from "../lib/pulseP
 import { PulseGuide } from "../components/sectors/pack/Guide";
 import { SxBox } from "../components/sectors/pack/PulseLayout";
 import { Steps } from "../components/sectors/pack/Steps";
+import { SpxHeads } from "../components/sectors/pack/SecHead";
 import { useWatchlist } from "../lib/watchlist";
 import { ForYouCard, usePeerLabels } from "../components/sectors/pack/YourSectors";
 import type { HeldShare } from "../lib/yourSectors";
@@ -25,7 +26,7 @@ import { useIndustryMap } from "../lib/sectorExtra";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet, useSearchQuotes } from "../lib/api";
 import { Blank } from "../components/sectors/Parts";
-import { Tip, TtkMode, Wallet, WhyFold, useFirstVisit } from "../components/sectors/pack/Common";
+import { SectorKindWords, Tip, TtkMode, Wallet, WhyFold, useFirstVisit } from "../components/sectors/pack/Common";
 import { BackdropLine, PackHead, type View } from "../components/sectors/pack/PulseHead";
 import { MoreMenu, type MoreItem } from "../components/sectors/pack/MoreMenu";
 import { LabelsCard } from "../components/sectors/pack/LabelsCard";
@@ -36,16 +37,21 @@ import "../styles/sectors.css";
 import "../styles/sectors-pack.css";
 import "../styles/sector-pages.css";
 import "../styles/pulse448.css";
+import "../styles/sectors-premium.css";   // task #537 (dev-47 4.4): the pages' design system, after every sheet it adjusts
 import { showQuery } from "../lib/sectors";
 import { tw, useShow, useShowWords } from "../lib/groupWords";
 
 const TITLE = "Sector Pulse";
-const DESC = tw("Which industries are being sold, which are bouncing back, and which are rising together? Every weekend we look at how many stocks in each industry were going up at Friday's close.");   // the page's search description
-const HEAD_DESC = tw("Which industries are being sold, bouncing back or rising together, as of each Friday's close.");   // the header's one line (founder, 22 Nov 2026)
+const DESC = tw("Which industries are below trend, which are bouncing back, and which are rising together? Every weekend we look at how many stocks in each industry were going up at Friday's close.");   // the page's search description
+const HEAD_DESC = tw("Which industries are below trend, bouncing back or rising together, as of each Friday's close.");   // the header's one line (founder, 22 Nov 2026)
 const DISCLAIMER = tw("Describes price data for NSE industries; not a recommendation to buy, sell or hold any security. Sources: NSE daily files and industry classification; company sizes by FinLit's rule (Large above ₹75,000 Cr, Mid ₹25,000–75,000 Cr, Small ₹10,000–25,000 Cr, Micro below ₹10,000 Cr). Prices adjusted for splits, bonuses and rights.");
 const WEEKDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
+/** The page, with the sector pages' note kinds (Heads-up, Worth watching: dev-47 G7, task #537). */
 export function SectorPulsePage() {
+  return <SectorKindWords><SectorPulseBody /></SectorKindWords>;
+}
+function SectorPulseBody() {
   useDocTitle(TITLE, tw(DESC));
   const rootRef = useRef<HTMLDivElement>(null);
   useEvenGaps(rootRef);                                     // task #448 (03 §1): the same gap between every pair of columns
@@ -91,7 +97,9 @@ export function SectorPulsePage() {
   // wallet key shows only when the member holds shares. Built from the current view's data on every render, so a switch reads as a fresh load.
   const few = b?.too_few_stocks ?? [], nseInd = tax.data?.industries.length ?? null;
   const meta = b ? <>
-    <p className="sx-ml">Updated every weekend, to the close of {d ? `${WEEKDAY[d.getUTCDay()]} ${b.date_label ?? b.date}` : b.date} · {b.universe ? b.universe.counted_in_groups_with_reading.toLocaleString("en-IN") : b.stocks_counted.toLocaleString("en-IN")} actively traded stocks<Tip text="Only actively traded, established stocks are counted, so a few rarely traded names cannot swing the reading. The list is reviewed once a month." label="About “actively traded stocks”" /></p>
+    {/* task #537 (T8): one fact per line, never broken inside; the date is a <time> */}
+    <p className="sx-ml">Updated every weekend, to the close of <time className="spx-date" dateTime={b.date}>{d ? `${WEEKDAY[d.getUTCDay()]} ${b.date_label ?? b.date}` : b.date}</time></p>
+    <p className="sx-ml">{b.universe ? b.universe.counted_in_groups_with_reading.toLocaleString("en-IN") : b.stocks_counted.toLocaleString("en-IN")} actively traded stocks<Tip text="Only actively traded, established stocks are counted, so a few rarely traded names cannot swing the reading. The list is reviewed once a month." label="About “actively traded stocks”" /></p>
     {show === "sectors"
       ? <p className="sx-ml">{sectorsLine(b)}<Tip text="Each group is one of NSE's 22 sectors, read with all its industries together. A sector with too few actively traded stocks for a steady reading is listed under Too small." label="About “NSE sectors”" /></p>
       : <p className="sx-ml">{nseInd != null ? `${nseInd} NSE industries, read as ${b.rows.length} groups` : `${b.rows.length} groups`}<Tip label="About “NSE industries”" text={`NSE sorts listed companies into ${nseInd ?? "its"} industries. Many have only a few liquid stocks, so their reading would swing on one or two names. An industry with enough stocks is read on its own (${b.rows.filter((r) => r.kind !== "sector").length} of them). In ${b.rows.filter((r) => r.kind === "sector").length} sectors, the industries too small to read alone are read together under the sector's name, for example Telecom - Services and Telecom - Equipment as Telecommunication. That gives ${b.rows.length} groups with a reading; ${few.length} ${few.length === 1 ? "group is" : "groups are"} still too small for one.`} /></p>}
@@ -114,7 +122,7 @@ export function SectorPulsePage() {
     { key: "words", label: "Words on this page", content: <WordsList /> },
   ] : [];
   return (
-    <div ref={rootRef} className={"wrap sx sp sx-new" + (view === "full" ? " sx-full" : "")} data-testid="sector-pulse">
+    <SpxHeads.Provider value={true}><div ref={rootRef} className={"wrap sx sp sx-new" + (view === "full" ? " sx-full" : "")} data-testid="sector-pulse">
       <PackHead page="pulse" title={TITLE} desc={tw(HEAD_DESC)} meta={meta} view={view} onView={setView} industries={b?.rows ?? []} show={show} onShow={setShow}
         side={null} more={b ? <MoreMenu ask={askMenu} onAsked={() => setAskMenu(null)} items={menuItems} /> : null} />
       {pending && show === "industries" && <p className="sp-note sp-pending">{pending}</p>}
@@ -155,6 +163,6 @@ export function SectorPulsePage() {
         </WhyFold.Provider></TtkMode.Provider>
       )}
       {b && <p className="sp-disclaimer">{tw(DISCLAIMER)}</p>}
-    </div>
+    </div></SpxHeads.Provider>
   );
 }

@@ -1,6 +1,7 @@
 // Sector Pulse, Simple view, exactly as the "FinLit final pages" pack draws it (13 Nov 2026, docs/design/finlit-final-pages/05-sector-pulse-simple.jpg): Today in one minute,
 // the market's mood, how your industries are doing, the cycle, all industries by state, the industry map, momentum and strength side by side, standout stocks, which stocks
 // are counted, too small for a reading and the words on the page. Every figure is the server's; the sentences are worked out in lib/pulsePack.ts. Describes, never advises.
+import { SecH } from "./SecHead";
 import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -56,8 +57,7 @@ export function TodayMinute({ b, h, mine = new Set<string>(), noShares = false, 
   const shown = ORDER.filter((k) => k !== "no_signal" || rows.some((r) => keyOf(r) === k));
   return (
     <section className="sp-sec" aria-labelledby="sx-today">
-      <h2 id="sx-today">Today in one minute<Tip text={TODAY_HELP} label="About “Today in one minute”" /></h2>
-      <p className="sp-sub">{tw("What changed in the industries, and what to keep an eye on.")}</p>
+      <SecH bare id="sx-today" title={<>Today in one minute<Tip text={TODAY_HELP} label="About “Today in one minute”" /></>} sub={<p className="sp-sub">{tw("What changed in the industries, and what to keep an eye on.")}</p>} />
       {/* task #448 (02 §1.1, fixes 1 and 4): the two pages cover different spans; closed with ×, it stays closed in this browser */}
       {newHere && <p className="sx-newhere" data-testid="new-here"><span><b>New here?</b> Sector Pulse covers the last few weeks; <Link to={`/sectors/rotation${wordsShow() === "sectors" ? "?show=sectors" : "?show=industries"}`}>Sector Rotation</Link> covers 6 months. So {tw("an industry")} can read differently on each. {onLabels && <button type="button" className="sx-tlink" onClick={onLabels}>What the labels mean</button>}</span>
         <button type="button" className="sx-x" aria-label="Close: New here?" onClick={() => { setNewHere(false); try { localStorage.setItem("finlit-pulse-newhere", "closed"); } catch { /* private window: closed for this view only */ } }}>×</button></p>}
@@ -160,7 +160,7 @@ export function YourIndustries({ b, h, symbols, signedIn, heldShares = [] }: { b
             {!table && <YourShort b={b} h={h} held={srcShares} by={count} labels={labels} labelOf={(k) => WORD[k]} wlSet={wlOnly} />}
             <p className="sx-tbl-toggle"><button type="button" className="sx-tlink" aria-expanded={table} onClick={() => setTable(!table)}>{table ? "Back to the short view ▴" : "See every column, as a table ▾"}</button></p>
             {table && <><Scroll label={tw("your industries")}><table className="sp-tb sp-yours">
-              <thead><tr><th scope="col">{tw("Industry and your shares")}</th><th scope="col">Its state today<Tip label="About “Its state today”" text={tw("The industry's state at the latest close: sold off, bouncing back, rising together or losing steam.")} /></th>
+              <thead><tr><th scope="col">{tw("Industry and your shares")}</th><th scope="col">Its state today<Tip label="About “Its state today”" text={tw("The industry's state at the latest close: below trend, bouncing back, rising together or losing steam.")} /></th>
                 <th scope="col">{tw("Against other industries")}<Tip label={`About “${tw("Against other industries")}”`} text="Its Sector Rotation box and rank: how it has done against the average group over 6 months and over the last month." /></th>
                 <th scope="col">Stocks rising · last 6 months<Tip label="About “Stocks rising · last 6 months”" text="The line: out of every 100 of its counted stocks, how many were above their medium trend each day for 6 months. Dashed: half." /></th><th scope="col">What it means for you</th>
                 <th scope="col" className="sx-alh">Alert</th></tr></thead>
@@ -186,21 +186,21 @@ export function YourIndustries({ b, h, symbols, signedIn, heldShares = [] }: { b
 // ------------------------------------------------------------------------------------------------ The cycle industries move through
 const CYCLE: { k: StateKey; line: string; next: string }[] = [
   { k: "sold_off", line: "Most stocks have fallen; no bounce yet.", next: "Most stocks turning up together." },
-  { k: "bouncing", line: "Most stocks turned up together after a fall. Includes Bouncing back after a crash.", next: "Whether the bounce holds for weeks." },
+  { k: "bouncing", line: "Most stocks turned up together after a fall. Includes Bouncing back after a deep fall.", next: "Whether the bounce holds for weeks." },
   { k: "rising", line: "Most stocks are above their short, medium and longer trend.", next: "Fewer stocks keeping up." },
-  { k: "losing", line: "A bounce or rise is losing support.", next: "A new sell-off, or a fresh bounce." },
+  { k: "losing", line: "A bounce or rise is losing support.", next: "A new fall, or a fresh bounce." },
 ];
 export function Cycle({ b }: { b: Board }) {
   const count = (k: StateKey) => b.rows.filter((r) => keyOf(r) === k || (k === "bouncing" && keyOf(r) === "crash")).length;
   return (
-    <Section id="sp-cycle" title={tw("The cycle industries move through")} help={tw("The cycle. Most industries go round four stages: sold off, bouncing back, rising together and losing steam. The number on each stage is how many groups sit in it today.")} sub={tw("Most industries go round these four stages. Many bounces fade before the next stage, so the cycle is a map, not a timetable.")}>
+    <Section id="sp-cycle" title={tw("The cycle industries move through")} help={tw("The cycle. Most industries go round four stages: below trend, bouncing back, rising together and losing steam. The number on each stage is how many groups sit in it today.")} sub={tw("Most industries go round these four stages. Many bounces fade before the next stage, so the cycle is a map, not a timetable.")}>
       <ol className="sp-cycle">{CYCLE.map((c, i) => (
         <li key={c.k} className={"sp-cyc sp-cyc-" + c.k}>
           <div className="sp-cyc-h"><StateChip k={c.k} help /><b className="sp-cyc-n">{count(c.k)}</b></div>
           <p>{c.line}</p><p className="sp-cyc-next"><b>What to watch next:</b> {c.next}</p>
           {i < CYCLE.length - 1 && <span className="sp-cyc-ar" aria-hidden="true">→</span>}
         </li>))}</ol>
-      <p className="sp-note">{tw("From Losing steam an industry usually goes back to Sold off, or bounces again.")}</p>
+      <p className="sp-note">{tw("From Losing steam an industry usually goes back to Below trend, or bounces again.")}</p>
     </Section>
   );
 }
@@ -253,7 +253,7 @@ export function ByState({ b, mine }: { b: Board; mine: Set<string> }) {
     </Section>
   );
 }
-/** "16 sectors are sold off. 2 are bouncing back after a crash and 1 is losing steam." (05 §7), the largest state first. */
+/** "16 sectors are below trend. 2 are bouncing back after a deep fall and 1 is losing steam." (05 §7), the largest state first. */
 export function stateLead(groups: { key: StateKey; rows: unknown[] }[], ns: string): { b: string; rest: string } | null {
   const list = groups.filter((x) => x.rows.length).sort((a, c) => c.rows.length - a.rows.length);
   if (!list.length) return null;
@@ -295,7 +295,7 @@ export function mxList(r: GroupRow): MxList | null {
   if ((k === "sold_off" || k === "losing") && !ahead) return "weak";
   return "mixed";
 }
-/** The group a sector shares with others in its list: "Sold off · Behind and slipping", or "Ahead over 6 months, sold off now". */
+/** The group a sector shares with others in its list: "Below trend · Behind and slowing", or "Ahead over 6 months, below trend now". */
 export function mxGroup(r: GroupRow, list: MxList): string {
   const c = r.rotation!.corner as Exclude<CornerCode, "middle">, k = keyOf(r);
   if (list !== "mixed") return `${WORD[k]} · ${BOX[c].word}`;
@@ -317,7 +317,7 @@ export function Momentum({ b, mine }: { b: Board; mine: Set<string> }) {
     rest: ` ${weak.length} ${weak.length === 1 ? tw("industry is") : `${ns} are`} weak on both${weak.length && mine.size ? ` (${yoursWeak === weak.length ? (weak.length === 1 ? "it is yours" : "all of them yours") : `${yoursWeak} of them yours`})` : ""}, and ${mixed.length} read${mixed.length === 1 ? "s" : ""} differently on each.` };
   const toggle = (id: string) => { if (MX_OPEN.has(id)) MX_OPEN.delete(id); else MX_OPEN.add(id); bump((x) => x + 1); };
   return (
-    <Section id="sp-momentum" title="Momentum and strength, side by side" help={tw("Each industry on both pages: is its state on Sector Pulse strong (rising together or bouncing back) or weak (sold off or losing steam), and is its box on Sector Rotation ahead of or behind the average group over 6 months? An industry with no box yet is left out.")}
+    <Section id="sp-momentum" title="Momentum and strength, side by side" help={tw("Each industry on both pages: is its state on Sector Pulse strong (rising together or bouncing back) or weak (below trend or losing steam), and is its box on Sector Rotation ahead of or behind the average group over 6 months? An industry with no box yet is left out.")}
       sub={<>{tw("Each industry, on both pages. Are its stocks turning up now (Sector Pulse)? Has it beaten other industries over 6 months (Sector Rotation)?")}{mine.size > 0 && <> <span className="sx-nowrap"><Wallet spoken /> marks {tw("your industries")}.</span></>}</>}
       why={tw("A bounce in an industry that was already strong has more behind it than a bounce in one that keeps losing ground. Where both views agree, the picture is clearer.")}>
       <Cards items={matrixCards(b.rows).slice(0, 1)} />{/* task #333: one thing to know, now a pill in the title row */}
@@ -421,9 +421,9 @@ export function CountedAndSmall({ b }: { b: Board }) {
 
 // ------------------------------------------------------------------------------------------------ Words on this page
 const WORDS: [string, string][] = [
-  ["Sold off", tw("Most of this industry's stocks have fallen below their usual price level, and they have not turned up together yet. The industry is out of favour for now.")],
+  ["Below trend", tw("Most of this industry's stocks have fallen below their usual price level, and they have not turned up together yet. The industry is out of favour for now.")],
   ["Bouncing back", tw("After a fall, most of the industry's stocks turned up together within a few days. It is the first sign of a recovery, and it can still fade.")],
-  ["Bouncing back after a crash", tw("The same broad bounce, but after a deep fall in which almost every stock in the industry hit a new low. Bounces after a crash can be sharp, and they can also fade.")],
+  ["Bouncing back after a deep fall", tw("The same broad bounce, but after a deep fall in which almost every stock in the industry hit a new low. Bounces after a deep fall can be sharp, and they can also fade.")],
   ["Rising together", tw("Most of the industry's stocks are above their short, medium and longer-term price levels. The rise is broad, not carried by a few names.")],
   ["Losing steam", tw("A bounce or a rise that is losing support: fewer of the industry's stocks are still going up.")],
   ["Stocks rising", tw("Out of every 100 actively traded stocks in the industry, how many are trading above their medium trend. Above 50 means most of them are going up.")],
@@ -432,7 +432,7 @@ const WORDS: [string, string][] = [
   ["Longer trend", "How many are above their average price over about the last two and a half months. It moves slowly and shows the bigger picture."],
   ["Below its 1-year high", tw("How far the industry (all its stocks averaged equally) is from its highest point of the past year. 0% means it is at the top.")],
   ["Standout stocks", tw("Stocks at a new 1-year high while their industry is still well below its own high. They are holding up better than their neighbours.")],
-  ["Box (Sector Rotation)", tw("Each week every industry is compared with the average group over 6 months and over the last month. The two answers put it in one of four boxes: Ahead and gaining, Ahead but slowing, Behind but gaining, Behind and slipping.")],
+  ["Box (Sector Rotation)", tw("Each week every industry is compared with the average group over 6 months and over the last month. The two answers put it in one of four boxes: Ahead and gaining, Ahead but slowing, Behind but gaining, Behind and slowing.")],
   ["Market backdrop", "Whether the Nifty 50 is above or below its long-term average price. Above it, the market as a whole is in an uptrend."],
 ];
 /** Task #448 (01 §3): the words alone, for the ⋯ menu's "Words on this page" panel. */

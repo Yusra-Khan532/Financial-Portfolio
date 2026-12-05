@@ -84,11 +84,11 @@ describe("Sector Pulse: Show: Sectors | Industries", () => {
   });
   it("words every section for sectors: no 'industry' is left outside the switch and the yardstick", () => {
     at(<SectorPulsePage />, "/sectors");
-    const h2 = screen.getAllByRole("heading", { level: 2 }).map((h) => (h.textContent ?? "").replace(/i$/, ""));
+    const h2 = screen.getAllByRole("heading", { level: 2 }).map((h) => (h.textContent ?? "").replace(/^\d(?=[A-Z])/, "").replace(/i$/, ""));   // task #537: the step number sits first in the title
     expect(h2).toEqual(expect.arrayContaining(["Today in one minute", "Momentum and strength, side by side"]));
     expect(screen.getByTestId("no-shares").textContent).toContain("Add them and both pages show your sectors first.");   // task #448: no shares, no Your step
     // task #333: the closed rows and the second box's tabs are worded for sectors too
-    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => (h.textContent ?? "").replace(/i$/, ""))).toContain("Standout stocks in weak sectors");   // task #448: step 6, no longer a closed row
+    expect(h2).toContain("Standout stocks in weak sectors");   // task #448: step 6, no longer a closed row
     expect(within(screen.getByRole("tablist", { name: "Three checks on the price picture" })).getAllByRole("tab").map((t) => t.textContent)).toContain("1Against other sectors");
     expect(industryWords()).toEqual([]);
     expect(document.querySelector(".sp-disclaimer")?.textContent).toMatch(/^Describes price data for NSE sectors; not a recommendation to buy, sell or hold any security\./);

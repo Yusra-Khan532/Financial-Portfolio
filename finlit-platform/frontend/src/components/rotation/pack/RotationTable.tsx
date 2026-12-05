@@ -1,5 +1,6 @@
 // Sector Rotation, Full table view, as the "FinLit final pages" pack draws it (docs/design/finlit-final-pages/09): three cards, the ranking of every industry grouped by box
 // (filters, CSV, an opened industry with its best and weakest 6-month stocks), Six months of ranks, How the ranking changed over 12 weeks. Describes the past; never advice.
+import { SecH } from "../../sectors/pack/SecHead";
 import { Fragment, useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -115,7 +116,7 @@ export function RankingRot({ m, mine, pulse, bell, wal = mine }: { m: RotationMa
     </Section>
   );
 }
-const StateWord = (g: GroupRow) => { const k = keyOf(g); return ({ crash: "Bouncing back after a crash", bouncing: "Bouncing back", rising: "Rising together", losing: "Losing steam", sold_off: "Sold off", no_signal: "No clear signal" } as const)[k]; };
+const StateWord = (g: GroupRow) => { const k = keyOf(g); return ({ crash: "Bouncing back after a deep fall", bouncing: "Bouncing back", rising: "Rising together", losing: "Losing steam", sold_off: "Below trend", no_signal: "No clear signal" } as const)[k]; };
 void StateChip;
 
 // ------------------------------------------------------------------------------------------------ Six months of ranks
@@ -140,8 +141,7 @@ export function SixMonthRanks({ m }: { m: RotationMap }) {
   return (
     <Hideable id="pack.rp-six" title="Six months of ranks">
       <section className="sp-sec" aria-labelledby="rp-six">
-        <div className="sp-sec-h"><div><h2 id="rp-six">Six months of ranks<Tip label="About “Six months of ranks”" text={rw("Each industry's rank at every weekly close for six months. Dark green is near the top of the ranking, dark red near the bottom.")} /></h2>
-          <p className="sp-sub">{rw("Each row is an industry, each square a week. Dark green is near the top of the ranking, dark red near the bottom. Sorted by this week's rank.")}</p></div></div>
+        <SecH id="rp-six" title={<>Six months of ranks<Tip label="About “Six months of ranks”" text={rw("Each industry's rank at every weekly close for six months. Dark green is near the top of the ranking, dark red near the bottom.")} /></>} sub={<p className="sp-sub">{rw("Each row is an industry, each square a week. Dark green is near the top of the ranking, dark red near the bottom. Sorted by this week's rank.")}</p>} />
         <p className="rp-heatkey"><span>Rank 1 (strongest)</span><i aria-hidden="true" /><span>Rank {n} (weakest)</span></p>
         <Scroll label="six months of ranks"><svg className="rp-heat" viewBox={`${X0} 0 ${W - X0} ${H}`} role="img" aria-label={`Ranks of every ranked ${wordsShow() === "sectors" ? "sector" : "group"} at ${cols} weekly closes`}>
           {weeks.map((d, j) => (cols - 1 - j) % 4 === 0 && <text key={d} x={FX + j * FS + 10} y={14} className="rp-hd" textAnchor="middle">{dm(d)}</text>)}

@@ -54,12 +54,12 @@ describe("What happened next (task #448, 02 §4: one state at a time, one senten
       { state: "washout", entered: 72, ended: 56, next: [{ state: "fading", n: 17 }, { state: "thrust_c", n: 12 }, { state: "thrust_cap", n: 11 }, { state: "confirmed", n: 8 }], typical_weeks: 2.4, now: 16 }] };
     wrap(<WhatNext />);
     const tabs = await waitFor(() => screen.getByRole("group", { name: "State" }));
-    expect(within(tabs).getAllByRole("button").map((b) => b.textContent)).toEqual(["Rising together 0 now", "Sold off 16 now"]);
-    expect(within(tabs).getByRole("button", { name: /Sold off/ }).getAttribute("aria-pressed")).toBe("true");
-    expect(document.querySelector(".sx-nx-sent")!.textContent).toBe("Sold off: a group moved into it 72 times over this period. It usually stayed about 2 weeks. Of the 56 that left, it went to Losing steam 17 times, Bouncing back 12 times and Bouncing back after a crash 11 times.");
+    expect(within(tabs).getAllByRole("button").map((b) => b.textContent)).toEqual(["Rising together 0 now", "Below trend 16 now"]);
+    expect(within(tabs).getByRole("button", { name: /Below trend/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(document.querySelector(".sx-nx-sent")!.textContent).toBe("Below trend: a group moved into it 72 times over this period. It usually stayed about 2 weeks. Of the 56 that left, it went to Losing steam 17 times, Bouncing back 12 times and Bouncing back after a deep fall 11 times.");
     expect(document.querySelectorAll(".sx-nxl2 li")).toHaveLength(4);
     fireEvent.click(within(tabs).getByRole("button", { name: /Rising together/ }));
-    expect(document.querySelector(".sx-nx-sent")!.textContent).toBe("Rising together: a group moved into it 27 times over this period. It usually stayed about 1 week. Of the 27 that left, it went to Sold off once.");
+    expect(document.querySelector(".sx-nx-sent")!.textContent).toBe("Rising together: a group moved into it 27 times over this period. It usually stayed about 1 week. Of the 27 that left, it went to Below trend once.");
     expect(document.body.textContent).toContain("Counted at every weekly close from 21 Nov 2025 to 20 Nov 2026, 18 industries. It shows what did happen, not what will.");
     expect(document.body.textContent).not.toMatch(/chance|likely|will (rise|fall)|~|wks/i);
   });

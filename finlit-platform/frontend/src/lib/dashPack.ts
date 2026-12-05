@@ -176,8 +176,8 @@ export function marketRead(x: ReadIn): { lead: string; rest: string; tail: strin
     const crash = c["Thrust CAP"] || 0, bounce = (c["Thrust C"] || 0) + crash, rising = c.Confirmed || 0, sold = c.Washout || 0, fading = c.Fading || 0;
     const b2 = `the ${all} NSE industries on Sector Pulse`;
     R.push(rising * 10 >= all * 3 ? { k: "Industries", badge: "Rising together", tone: "good", head: `${rising} of ${all} rising together`, text: `${rising} industries have most of their stocks rising together.`, base: b2 }
-      : bounce * 10 >= all * 3 ? { k: "Industries", badge: "Rebuilding", tone: "good", head: `${bounce} of ${all} bouncing`, text: `The industry sell-off is easing: ${bounce} industries bounced${crash ? `, ${crash} of them after a crash` : ""}.`, base: b2 }
-      : sold * 2 >= all ? { k: "Industries", badge: "Sold off", tone: "warning", head: `${sold} of ${all} sold off`, text: `Most industries are sold off${bounce ? `; ${bounce} have bounced` : ""}.`, base: b2 }
+      : bounce * 10 >= all * 3 ? { k: "Industries", badge: "Rebuilding", tone: "good", head: `${bounce} of ${all} bouncing`, text: `Fewer industries are below trend: ${bounce} bounced${crash ? `, ${crash} of them after a deep fall` : ""}.`, base: b2 }
+      : sold * 2 >= all ? { k: "Industries", badge: "Below trend", tone: "warning", head: `${sold} of ${all} below trend`, text: `Most industries are below trend${bounce ? `; ${bounce} have bounced` : ""}.`, base: b2 }
       : { k: "Industries", badge: "Mixed", tone: "mixed", head: `${bounce} bouncing, ${fading} losing steam`, text: "The industries point different ways.", base: b2 });
   }
   const good = R.filter((r) => r.tone === "good").length, warning = R.filter((r) => r.tone === "warning").length, mixed = R.length - good - warning;

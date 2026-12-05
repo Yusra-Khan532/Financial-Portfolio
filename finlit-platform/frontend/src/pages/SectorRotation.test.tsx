@@ -26,7 +26,8 @@ beforeEach(() => { localStorage.clear(); sessionStorage.clear(); sessionStorage.
 const openMore = (item: string) => { fireEvent.click(screen.getByRole("button", { name: /^More on this page/ })); fireEvent.click(screen.getByRole("menuitem", { name: item })); };
 afterEach(cleanup);
 const at = (path = "/sectors/rotation") => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[path]}><SectorRotationPage /></MemoryRouter></QueryClientProvider>);
-const h2 = () => screen.getAllByRole("heading", { level: 2 }).map((h) => (h.textContent ?? "").replace(/i$/, ""));
+const titleOf = (h: Element) => { const c = h.cloneNode(true) as Element; c.querySelectorAll(".spx-h-n").forEach((e) => e.remove()); return c.textContent ?? ""; };   // task #537: the step number is drawn inside the title, aria-hidden
+const h2 = () => screen.getAllByRole("heading", { level: 2 }).map((h) => titleOf(h).replace(/i$/, ""));
 // CLAUDE.md: describe, never advise. The disclaimer itself names buy, sell and hold, so it is left out of the scan.
 const BANNED = /\b(buy|sell|hold|reduce|avoid|accumulate|target|best|multibagger|top pick)\b/i;
 const said = () => (document.body.textContent ?? "").replace(document.querySelector(".sp-disclaimer")?.textContent ?? "", "");
@@ -41,7 +42,8 @@ describe("Sector Rotation, the header (developer file 31)", () => {
   it("has the title, the weekly date line, why Oil has a box and no rank (fault 3), the yardstick and the disclaimer", () => {
     at();
     expect(screen.getByRole("heading", { level: 1, name: "Sector Rotation" })).toBeTruthy();
-    expect(document.body.textContent).toContain("Updated after the weekly close, Fri 6 Nov 2026 · 37 groups ranked");
+    expect(document.body.textContent).toContain("Updated after the weekly close, Fri 6 Nov 2026");   // task #537 (T8): one fact per line
+    expect(document.body.textContent).toContain("37 groups ranked");
     expect(document.body.textContent).toContain("Oil has a box but no rank yet: a rank needs a full year of readings");
     expect(document.body.textContent).not.toContain("too small to rank");
     expect(document.querySelector(".sp-meta")?.textContent).toContain("The yardstick: The average group");   // task #449 (01 §2): the side box is one line
@@ -94,7 +96,7 @@ describe("Sector Rotation, Simple view (developer file 31)", () => {
     expect(tabsOf("What changed")).toEqual(["Changed this week8", "May change next week7"]);
     expect(tabsOf("Two checks on the ranking")).toEqual(["Against results", "What happened next"]);
     expect(within(screen.getByRole("tablist", { name: "All groups" })).getByRole("tab", { name: /Four boxes/ }).getAttribute("aria-selected")).toBe("true");
-    expect(document.querySelector("#sx-all .ctabs.sx-bar")).toBeTruthy();
+    expect(document.querySelector("#sx-all .spx-h .spx-h-side [role=tablist].spx-views")).toBeTruthy();   // task #537 (S1, J1): the tabs sit in the section header
   });
   it("&tab=map opens box 1 on the Map, and the box remembers its tab for the member", () => {
     at("/sectors/rotation?tab=map");
@@ -162,7 +164,7 @@ describe("Sector Rotation, Simple view (developer file 31)", () => {
     let cards = document.querySelectorAll(".sx-nxc");
     expect(cards.length).toBe(1);
     expect(cards[0].classList.contains("sx-nxnow") && cards[0].textContent!.includes("4 in it now")).toBe(true);
-    expect(document.querySelector(".r49-nx-s")?.textContent).toBe("Behind but gaining: a group moved into it 19 times over this period. It usually stayed about 3 weeks. Of the 15 that left, it went to Behind and slipping 9 times and Ahead and gaining 6 times.");
+    expect(document.querySelector(".r49-nx-s")?.textContent).toBe("Behind but gaining: a group moved into it 19 times over this period. It usually stayed about 3 weeks. Of the 15 that left, it went to Behind and slowing 9 times and Ahead and gaining 6 times.");
     fireEvent.click(screen.getByRole("tab", { name: "Ahead and gaining" }));
     cards = document.querySelectorAll(".sx-nxc");
     expect(cards[0].classList.contains("sx-nxnow")).toBe(false);
@@ -258,5 +260,29 @@ describe("pressing a dot on the map opens its page", () => {
     expect(document.querySelector(".sx-hc")?.textContent).toContain("Press to open its page.");
     fireEvent.keyDown(hit, { key: "Enter" });
     expect(M.rows.map((r) => r.slug)).toContain(screen.getByTestId("opened").textContent);
+  });
+});
+
+describe("task #537 (dev pack 47: S1, J1, T8): one section header on Rotation", () => {
+  it("the step number sits in the first title; the box tabs move into the open section's header; no bar above the card", () => {
+    sessionStorage.clear(); at();
+    expect(document.querySelector("#sx-today-h .spx-h-n")?.textContent).toBe("1");
+    fireEvent.click(screen.getByRole("button", { name: /^2 All groups/ }));
+    const list = screen.getByRole("tablist", { name: "All groups" });
+    expect(list.closest(".spx-h-side")).toBeTruthy();
+    expect(document.querySelector("#sx-all .ctabs")).toBeNull();
+    expect(list.closest(".sp-sec")!.querySelector(".spx-h-n")?.textContent).toBe("2");
+  });
+  it("Full table: the tabs in the header, no number", () => {
+    at("/sectors/rotation?view=full");
+    const list = screen.getByRole("tablist", { name: "Full table" });
+    expect(list.closest(".spx-h")).toBeTruthy();
+    expect(document.querySelectorAll(".spx-h-n")).toHaveLength(0);
+  });
+  it("T8: the date and the count are two facts", () => {
+    at();
+    const facts = [...document.querySelectorAll(".sp-meta .r49-ml")].map((p) => (p.textContent ?? "").replace(/i$/, ""));
+    expect(facts.slice(0, 2)).toEqual(["Updated after the weekly close, Fri 6 Nov 2026", "37 groups ranked"]);
+    expect(document.querySelector(".sp-meta time.spx-date")?.getAttribute("datetime")).toBe("2026-11-06");
   });
 });

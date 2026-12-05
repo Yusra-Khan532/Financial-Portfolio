@@ -27,7 +27,8 @@ const B = board as unknown as Board;
 beforeEach(() => { sessionStorage.clear(); for (const v of ["industries", "sectors"]) sessionStorage.setItem(`finlit:steps:sp:${v}`, JSON.stringify({ mode: "all" }));   /* task #448: every step on the page (the step bar's "All sections") */ localStorage.clear(); vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} }); st.board = B; st.user = { id: "u" }; });
 afterEach(cleanup);
 const at = (path = "/sectors") => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[path]}><SectorPulsePage /></MemoryRouter></QueryClientProvider>);
-const h2 = () => screen.getAllByRole("heading", { level: 2 }).map((h) => (h.textContent ?? "").replace(/i$/, ""));   // the (i) button inside a title writes "i" after it
+const titleOf = (h: Element) => { const c = h.cloneNode(true) as Element; c.querySelectorAll(".spx-h-n").forEach((e) => e.remove()); return c.textContent ?? ""; };   // task #537: the step number is drawn inside the title, aria-hidden
+const h2 = () => screen.getAllByRole("heading", { level: 2 }).map((h) => titleOf(h).replace(/i$/, ""));   // the (i) button inside a title writes "i" after it
 const said = () => (document.body.textContent ?? "").replace(document.querySelector(".sp-disclaimer")?.textContent ?? "", "");   // the disclaimer itself says "not a recommendation to buy, sell or hold"
 const ADVICE = /\b(buy|sell now|target price|accumulate|best (stock|sector|industry))\b/i;
 
@@ -35,7 +36,8 @@ describe("Sector Pulse, the pack's header", () => {
   it("has the title, the date line from the board, the two page tabs, the view switch, Find and the Market backdrop", () => {
     at();
     expect(screen.getByRole("heading", { level: 1, name: "Sector Pulse" })).toBeTruthy();
-    expect(document.body.textContent).toContain("Updated every weekend, to the close of Fri 6 Nov 2026 · 1,202 actively traded stocks");
+    expect(document.body.textContent).toContain("Updated every weekend, to the close of Fri 6 Nov 2026");   // task #537 (T8): one fact per line
+    expect(document.body.textContent).toContain("1,202 actively traded stocks");
     expect(document.body.textContent).toContain("59 NSE industries, read as 38 groups");   // task #448 (01 §2)
     expect(screen.getByRole("button", { name: "About “NSE industries”" })).toBeTruthy();
     const tabs = screen.getByRole("navigation", { name: "Sector pages" });
@@ -84,7 +86,7 @@ describe("Sector Pulse, Simple view (pack 05)", () => {
     expect(today.querySelectorAll(".sp-card")).toHaveLength(0);
     const rows = today.querySelectorAll(".sx-ql-r");
     expect(rows).toHaveLength(3);
-    expect(today.textContent).toMatch(/\d+ still marked Sold off/);
+    expect(today.textContent).toMatch(/\d+ still below trend/);
     const first = rows[0].querySelector("button")!;
     expect(first.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(within(today).getByRole("button", { name: "Open all" }));
@@ -126,7 +128,7 @@ describe("Sector Pulse, Full table view (pack 06)", () => {
     const rows = () => document.querySelectorAll(".sp-full .sp-row").length;
     expect(rows()).toBe(38);
     const show = screen.getByRole("group", { name: "Show" });
-    fireEvent.click(within(show).getByRole("button", { name: "Sold off 21" }));   // task #448 (03 §7): a plain count, never "· 21"
+    fireEvent.click(within(show).getByRole("button", { name: "Below trend 21" }));   // task #448 (03 §7): a plain count, never "· 21"
     expect(rows()).toBe(21);
     fireEvent.click(within(show).getByRole("button", { name: "Losing steam 2" }));
     expect(rows()).toBe(2);
@@ -155,7 +157,7 @@ describe("task #192 round 4a-2 (SECTOR-PAGES.md 2 to 8), Sector Pulse", () => {
     expect(panel.getAttribute("aria-modal")).toBe("true");
     expect(panel.textContent).toContain("in each of the 38 groups (33 industries and 5 sectors) are above their trend");
     const rows = [...panel.querySelectorAll(".sp-guide-t tbody tr")].map((r) => [r.children[0].textContent, r.children[1].textContent]);
-    expect(rows.find((r) => r[0] === "No clear signal")?.[1]).toBe("No sell-off, bounce or broad rise: its stocks are not moving together.");
+    expect(rows.find((r) => r[0] === "No clear signal")?.[1]).toBe("No fall, bounce or broad rise: its stocks are not moving together.");
     expect(rows).toHaveLength(6);
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -237,5 +239,48 @@ describe("task #192 round 4a-2 (SECTOR-PAGES.md 2 to 8), Sector Pulse", () => {
     fireEvent.click(within(screen.getByRole("group", { name: "Columns" })).getByRole("button", { name: "All columns" }));
     expect(document.querySelector("table.sx-ft")!.className).not.toContain("sx-key");
     expect(localStorage.getItem("finlit-sx-cols-full")).toBe("all");
+  });
+});
+
+describe("task #537 (dev pack 47: S1, J1, H1, T8): one section header", () => {
+  it("every section header is the new one: the number of its step first in the title (aria-hidden), the line under it, tools at the side", () => {
+    at();
+    const heads = [...document.querySelectorAll(".sp-sec-h")];
+    expect(heads.length).toBeGreaterThan(0);
+    for (const h of heads) expect(h.className, h.textContent ?? "").toMatch(/\bspx-h spx-h9\b/);
+    const today = document.getElementById("sx-today")!;
+    expect(today.querySelector(".spx-h-n")?.textContent).toBe("1");
+    expect(today.querySelector(".spx-h-n")?.getAttribute("aria-hidden")).toBe("true");
+    for (const v of document.querySelectorAll(".sx-stepview")) expect(v.querySelectorAll(".spx-h-n").length).toBeLessThanOrEqual(1);   // one number per step, on its first title
+  });
+  it("a box's view tabs sit in the header of the open section, not in a bar above the card; a tab switch moves them", () => {
+    sessionStorage.clear(); at();
+    fireEvent.click(screen.getByRole("button", { name: /^2 All groups/ }));
+    const list = screen.getByRole("tablist", { name: "All 38 groups" });
+    expect(list.closest(".spx-h-side")).toBeTruthy();
+    expect(list.className).toContain("spx-views");
+    expect(document.querySelector("#sx-all .sx-barw")).toBeNull();
+    expect(list.closest(".sp-sec")!.querySelector(".spx-h-n")?.textContent).toBe("2");
+    fireEvent.click(within(list).getByRole("tab", { name: /Over time/ }));
+    const moved = screen.getByRole("tablist", { name: "All 38 groups" });
+    expect(moved.closest("[hidden]")).toBeNull();
+    expect(moved.closest(".sp-sec")!.querySelector("h2")!.id).toBe("sp-mood");
+    expect(within(moved).getByRole("tab", { name: /Over time/ }).getAttribute("aria-selected")).toBe("true");
+  });
+  it("a second section in the same view keeps a plain header (What happened next under the cycle)", () => {
+    sessionStorage.clear(); at();
+    fireEvent.click(screen.getByRole("button", { name: /^3 Price checks/ }));
+    fireEvent.click(within(screen.getByRole("tablist", { name: "Three checks on the price picture" })).getByRole("tab", { name: /What happened next/ }));
+    const next = document.getElementById("sx-next")!.closest(".sp-sec")!;
+    expect(next.className).toContain("spx-follow");
+    expect(next.querySelector(".spx-h-n")).toBeNull();
+    expect(next.querySelector("[role=tablist]")).toBeNull();
+  });
+  it("T8: one fact per element, the date a <time>", () => {
+    at();
+    const facts = [...document.querySelectorAll(".sp-meta .sx-ml")].map((p) => (p.textContent ?? "").replace(/i$/, ""));
+    expect(facts.slice(0, 2)).toEqual(["Updated every weekend, to the close of Fri 6 Nov 2026", "1,202 actively traded stocks"]);
+    expect(facts.every((f) => !f.includes(" · "))).toBe(true);
+    expect(document.querySelector(".sp-meta time.spx-date")?.textContent).toBe("Fri 6 Nov 2026");
   });
 });

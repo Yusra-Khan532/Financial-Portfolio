@@ -2,6 +2,7 @@
 // (headline chip, tiles, two callouts), Your sectors (portfolio / watchlist / both, Alert me, the no-shares prompt), the boxes with a switch (the Results and IPOs
 // "views" bar, TabGroup), Price against results, What happened next, Inside a sector, the hover card and the Alert me card. Rules and figures: lib/rotation332.ts;
 // styles: styles/sector-pages.css (task #333) and styles/rotation-332.css. Describes what happened and what is on file; never advice.
+import { SecH } from "../../sectors/pack/SecHead";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -70,8 +71,7 @@ export function TodayNew({ m, mine, pulse, top, sectors = true }: { m: RotationM
   const cards = pickTwo(rotationTodayCards(m, mine, pulse));
   return (
     <section className="sp-sec sx-today" aria-labelledby="sx-today-h" id="sx-today">
-      <h2 id="sx-today-h">Today in one minute<Tip text="Today in one minute. What changed at the latest weekly close: how many sit in each box now and a week ago, and the few moves worth knowing." label="About “Today in one minute”" /></h2>
-      <p className="sp-sub">{rw("Which industries are leading, which are fading, and what changed this week.")}</p>
+      <SecH bare id="sx-today-h" title={<>Today in one minute<Tip text="Today in one minute. What changed at the latest weekly close: how many sit in each box now and a week ago, and the few moves worth knowing." label="About “Today in one minute”" /></>} sub={<p className="sp-sub">{rw("Which industries are leading, which are fading, and what changed this week.")}</p>} />
       {top}
       <div className={"r49-hl r49-hl-" + tone}><p className="sp-lead"><b className={"sx-hl sx-hl-" + tone}>{h.lead}</b>{h.rest}</p>
       <p className="sp-note">{h.line}</p></div>
@@ -111,8 +111,7 @@ export function YourNew({ m, ms, pulse, signedIn, whyOpen, sectors, peers, share
   const empty = !nHeld && !nWatch;
   return (
     <section className="sp-sec sx-yours" aria-labelledby="sx-yours-h" id="sx-yours">
-      <div className="sp-sec-h"><div><h2 id="sx-yours-h">{rw("How your industries compare")}<Tip label={rw("About “How your industries compare”")} text={rw("How your industries compare. The industries your shares belong to, each with its box, its rank and how it has done against the average group.")} /></h2>
-        {!empty && <p className="sp-sub">{holdLine(rows.length, new Set([...plain.values()].flat()).size, src === "watchlist" ? total.watched : src === "both" ? Math.max(total.watched, total.held) : total.held, src === "watchlist", sectors)}</p>}</div></div>
+      <SecH id="sx-yours-h" title={<>{rw("How your industries compare")}<Tip label={rw("About “How your industries compare”")} text={rw("How your industries compare. The industries your shares belong to, each with its box, its rank and how it has done against the average group.")} /></>} sub={!empty && <p className="sp-sub">{holdLine(rows.length, new Set([...plain.values()].flat()).size, src === "watchlist" ? total.watched : src === "both" ? Math.max(total.watched, total.held) : total.held, src === "watchlist", sectors)}</p>} />
       {empty ? <div className="sx-empty" style={{ display: "block" }}><b>{rw("Your industries will show here")}</b>
         <p>{rw("Add the shares you own, or build a watchlist, and this box shows which of your industries are rising, falling, leading or lagging.")}</p>
         <p>{signedIn ? <><Link className="sx-go" to="/portfolio">Add my shares</Link><Link className="sx-go2" to="/watchlists">Open my watchlist</Link></> : <><Link className="sx-go" to="/login?next=/sectors/rotation">Sign in to add my shares</Link></>}</p></div> : <>
@@ -182,8 +181,7 @@ export function PriceResults({ m, mine, sectors, wal = mine }: { m: RotationMap;
   const one = sectors ? "Sector" : "Industry";
   return (
     <section className="sp-sec sx-add" aria-labelledby="sx-res-h">
-      <div className="sp-sec-h"><div><h2 id="sx-res-h">Price against results{q.data?.quarter?.fiscal ? `, ${q.data.quarter.fiscal}` : ""}<span className="sx-new-b">New</span></h2>
-        <p className="sp-sub">{rw("Each industry's box today beside how its companies' latest quarter compares with the market. They do not always agree.")}</p></div></div>
+      <SecH id="sx-res-h" title={<>Price against results{q.data?.quarter?.fiscal ? `, ${q.data.quarter.fiscal}` : ""}<span className="sx-new-b">New</span></>} sub={<p className="sp-sub">{rw("Each industry's box today beside how its companies' latest quarter compares with the market. They do not always agree.")}</p>} />
       {q.isLoading ? <div className="sx-skel" style={{ height: 120 }} role="status" aria-label="Loading the results groups" />
         : q.isError ? <p className="sp-empty">The results groups could not be loaded just now, so this check is blank. Please try again shortly.</p>
         : locked ? <p className="sp-empty">The results figures of each group are part of every paid plan, as on the Results page. <Link to="/results?view=industries">Open Results</Link></p>
@@ -216,8 +214,7 @@ export function WhatNextCards({ m, sectors }: { m: RotationMap; sectors: boolean
   const [nb, setNb] = useState<Box | null>(null), pickBox = nb ?? wn?.cards[0]?.box ?? null;
   return (
     <section className="sp-sec sx-add" aria-labelledby="sx-next-h">
-      <div className="sp-sec-h"><div><h2 id="sx-next-h">What happened next<span className="sx-new-b">New</span></h2>
-        <p className="sp-sub">{rw("Where industries went after each box, counted from the weekly readings on this page.")}</p></div></div>
+      <SecH id="sx-next-h" title={<>What happened next<span className="sx-new-b">New</span></>} sub={<p className="sp-sub">{rw("Where industries went after each box, counted from the weekly readings on this page.")}</p>} />
       {!wn || !wn.cards.length ? <p className="sp-empty">Not counted yet: the weekly readings behind this check are not in the current data set. They are added at the next weekly close.</p> : <>
         <p className="sx-cap"><b>What happened next, {wn.from_label} to {wn.to_label}.</b> Counted from {wn.weeks} weekly readings of every {sectors ? "sector" : "group"} with a reading. It shows what did happen, not what will.</p>
         <NextTabs m={m} sectors={sectors} value={pickBox} onChange={setNb} />
@@ -260,8 +257,7 @@ export function Inside({ m, held, watched, pulse, sectors, syms }: { m: Rotation
   const shown = all ? hit : hit.slice(0, INSIDE_FOLD);
   return (
     <section className="sp-sec sx-add" aria-labelledby="sx-inside-h" id="sx-inside">
-      <div className="sp-sec-h"><div><h2 id="sx-inside-h">{sectors ? "Inside a sector" : "Inside an industry"}: its strongest stocks, with FinLit Prism<span className="sx-new-b">New</span></h2>
-        <p className="sp-sub">Pick {sectors ? "a sector" : "an industry"} to see its 12 strongest stocks over 6 months, how each compares with its peers, and its FinLit Prism rating. A list to start research from, not a recommendation.</p></div></div>
+      <SecH id="sx-inside-h" title={<>{sectors ? "Inside a sector" : "Inside an industry"}: its strongest stocks, with FinLit Prism<span className="sx-new-b">New</span></>} sub={<p className="sp-sub">Pick {sectors ? "a sector" : "an industry"} to see its 12 strongest stocks over 6 months, how each compares with its peers, and its FinLit Prism rating. A list to start research from, not a recommendation.</p>} />
       <div className="sx-inh">
         <SectorPicker label={sectors ? "Sector" : "Industry"} rows={m.rows} value={slug} held={new Set(held)} onPick={(s) => { setSlug(s); setAll(false); setTech(false); }} />
         {r && <span className="sx-inst">{g && <StateChip k={keyOf(g)} />}<BoxChip corner={r.corner} /></span>}
