@@ -10,9 +10,6 @@
 .mkt-hello p { margin: 0; font-size: var(--fs-12); color: var(--faint); white-space: nowrap; }
 .mkt-card { display: block; background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 14px; color: var(--text); text-decoration: none; }
 a.mkt-card:focus-visible, .mkt-ix:focus-visible, .mkt-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.mkt-skel { min-height: 96px; background: linear-gradient(90deg, var(--s1), var(--s2), var(--s1)); background-size: 200% 100%; animation: mkt-sh 1.4s linear infinite; }
-@keyframes mkt-sh { to { background-position: -200% 0; } }
-@media (prefers-reduced-motion: reduce) { .mkt-skel { animation: none; } }
 .mkt-why { margin: 0; font-size: var(--fs-13); color: var(--muted); line-height: 1.5; }
 .mkt-why a { color: var(--gold); }
 

@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { MK_TABS, MOVED, ROUTINE, catLabel, dLong, dShort, hhmm, ipoCounts, iso, nice, resultCounts, split } from "./marketEvents";
+import { MK_TABS, MOVED, ROUTINE, catLabel, companyOf, dLong, dShort, hhmm, ipoCounts, isBseCode, iso, nameByCode, nice, split } from "./marketEvents";
+import { dueThisWeek, type CalDayOut } from "./resultsCalendar";
 
 // Task #322 (developer file 24, 22 Nov 2026): Market events & index.
 const page = readFileSync(join(__dirname, "..", "pages", "Markets.tsx"), "utf8");
@@ -33,9 +34,22 @@ describe("formatting in one place (task #322)", () => {
       { start_date: "20-Nov-2026", end_date: "24-Nov-2026" }, { ipo_status: "Upcoming", start_date: "26-Nov-2026", end_date: "28-Nov-2026" }];
     expect(ipoCounts(rows, "2026-11-22")).toEqual({ open: 2, soon: 1 });
   });
-  it("results this week are the next seven days; past dates are not counted", () => {
-    const rows = ["2026-11-16", "2026-11-22", "2026-11-24", "2026-11-28", "2026-11-29", "2026-12-02"].map((d) => ({ expected_result_date: d }));
-    expect(resultCounts(rows, "2026-11-22")).toEqual({ week: 3, later: 2 });
+  it("results due this week: one count for Results and this page (task #542, M21), our calendar from tomorrow to seven days ahead", () => {
+    const day = (date: string, n: number, due = true): CalDayOut => ({ date, n, names: [], due, quarter: null });
+    const days = [day("2026-11-22", 4), day("2026-11-23", 2), day("2026-11-29", 1), day("2026-11-30", 5), day("2026-11-24", 3, false)];
+    expect(dueThisWeek(days, "2026-11-22")).toEqual({ week: 3, later: 5 });   // today and a day already reported are not "due"
+    expect(dueThisWeek([], "2026-11-22")).toEqual({ week: 0, later: 0 });
+    const page = readFileSync(new URL("../pages/Markets.tsx", import.meta.url), "utf8"), results = readFileSync(new URL("../pages/Results.tsx", import.meta.url), "utf8");
+    for (const src of [page, results]) { expect(src).toContain("dueThisWeek("); expect(src).toContain("useResultsCalendar(...aheadRange(today))"); }
+    expect(page).not.toMatch(/\/markets\/results/);
+  });
+  it("a BSE-only company is named from the company list, not shown as its code alone (task #542, M24)", () => {
+    const names = nameByCode([["530201", "Kallam Textiles Ltd", "530201", 0], ["538742", "Panabyte Technologies Ltd", "538742", 1], ["RELIANCE", "Reliance Industries Ltd", "500325", 1]]);
+    expect(isBseCode("530201") && isBseCode(" 538742 ") && !isBseCode("RELIANCE") && !isBseCode("5302011")).toBe(true);
+    expect(companyOf({ symbol: "530201", description: "Closure of Trading Window", category: "Trading Window" }, names)).toBe("Kallam Textiles Ltd");
+    expect(companyOf({ symbol: "538742", description: "Panabyte Technologies Limited has informed the Exchange about the board meeting" }, names)).toBe("Panabyte Technologies Limited");
+    expect(companyOf({ symbol: "500325", description: "Press release" }, names)).toBe("Reliance Industries Ltd");     // a BSE code of a listed company too
+    expect(companyOf({ symbol: "999999", description: "x" }, names)).toBe("");                                          // not in the list: said so on the page
   });
 });
 

@@ -46,6 +46,21 @@ export function split(r: { description?: unknown; category?: unknown; symbol?: u
   return { co: m ? m[1].trim() : String(r.symbol ?? ""), what: what ? what.charAt(0).toUpperCase() + what.slice(1) : "" };
 }
 
+/** Task #542 (M24): a BSE-only company is filed under its six-digit BSE scrip code (530201, 538742), often with no name in the filing's text. */
+export const isBseCode = (s: unknown) => /^\d{6}$/.test(String(s ?? "").trim());
+/** Code (NSE symbol or BSE scrip code) to company name, from the site's company list (/api/stocks/search-index rows: [symbol, name, bse, ...]). */
+export function nameByCode(rows: readonly (readonly [string, string, string | null, ...unknown[]])[] | undefined): Map<string, string> {
+  const m = new Map<string, string>();
+  for (const r of rows ?? []) { if (r[1]) { m.set(String(r[0]).toUpperCase(), r[1]); if (r[2]) m.set(String(r[2]), r[1]); } }
+  return m;
+}
+/** The company a filing is about: the name in its text, else the company list's name for its code ("" when neither knows it). */
+export function companyOf(r: { description?: unknown; category?: unknown; symbol?: unknown }, names: ReadonlyMap<string, string>): string {
+  const sym = String(r.symbol ?? "").trim(), co = split(r).co;
+  if (co && co !== sym) return co;
+  return names.get(sym.toUpperCase()) ?? "";
+}
+
 type Ipo = { start_date?: unknown; end_date?: unknown; ipo_status?: unknown };
 /** IPOs open now and upcoming, from the dates: open only while today is between its open and close dates (the supplier's "Live" stayed on an
  *  issue two days after it closed). Without dates, the status word is used. */
@@ -58,14 +73,6 @@ export function ipoCounts(rows: readonly Ipo[], today: string): { open: number; 
     else if (/upcoming|forthcoming/i.test(String(r.ipo_status ?? ""))) soon++;
   }
   return { open, soon };
-}
-
-/** Results due in the next seven days (today included), and those after that. */
-export function resultCounts(rows: readonly { expected_result_date?: unknown }[], today: string): { week: number; later: number } {
-  const end = new Date(Date.parse(today + "T00:00:00Z") + 6 * 864e5).toISOString().slice(0, 10);
-  let week = 0, later = 0;
-  for (const r of rows) { const x = iso(r.expected_result_date); if (x.length !== 10 || x < today) continue; if (x <= end) week++; else later++; }
-  return { week, later };
 }
 
 /** Today in India, as yyyy-mm-dd. */

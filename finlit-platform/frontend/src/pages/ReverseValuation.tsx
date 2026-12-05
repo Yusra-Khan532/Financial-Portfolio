@@ -5,6 +5,8 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
+import { RowSkeleton } from "../components/ui";
+import { firstLoad } from "../lib/firstLoad";
 import { Gate } from "../components/Gate";
 import { FilterNote, SearchFilters, useIndexFilter } from "../components/SearchFilters";
 import { Icon } from "../lib/icons";
@@ -304,7 +306,6 @@ export function ReverseValuationPage() {
                   <CoLogo symbol={r.symbol} name={r.name} size={20} inline /><b>{r.name}</b><small className="mono faint">{r.symbol}</small></button></li>)}</ul></div>}
             </div>}
             {!sym && <p className="muted rv-empty">Choose a listed company to start. Its price, market value, net debt, shares and the last years of revenue and operating profit are loaded for you; every field stays editable.</p>}
-            {(co.isFetching || fin.isFetching) && <p className="muted" aria-live="polite">Loading {sym}…</p>}
             {co.isError && <p className="formerr" role="alert">{(co.error?.body?.detail as string) || "Could not load this company's figures."}</p>}
             {c && !fin.isFetching && !hist && <p className="formerr" role="alert">This company has no yearly revenue and operating profit in our data, so a reverse valuation cannot be built. Banks, insurers and companies without a profit history need other models.</p>}
             </div>
@@ -317,6 +318,10 @@ export function ReverseValuationPage() {
             </aside>}
           </section>
 
+          {/* task #542 (M9b, M25): row skeletons stand in for the result while the company's figures load (about 10 s for a report not yet built), with
+              the message inside the box; it goes the moment there is a result. It used to be a "Loading RELIANCE…" line that followed isFetching, so a
+              background refresh of figures already shown left it on screen under the result. */}
+          {sym && !(inputs && hist) && firstLoad(co, fin) && <RowSkeleton style={{ marginTop: 16 }} label={`Loading the figures for ${sym}… A company opened for the first time can take about 10 seconds.`} rows={7} rowHeight={44} />}
           {inputs && hist && (
             <>
               <div className="rv-grid">

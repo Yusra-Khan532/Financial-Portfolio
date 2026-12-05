@@ -2,6 +2,7 @@
 // the sample: "charts vagerah first"): the Nifty 50 line with its return over 1M, 3M, 6M and 1Y, then the other indices with their day range, the
 // market mood from Sector Pulse, FII and DII money, IPOs and results this week and the world's markets. Every figure is FinLit's live data with
 // its date; a block whose data is not there says why instead of showing a number. Class prefix mt- is taken (old tab bar), so this page uses mkt-.
+import { RowSkeleton } from "../components/ui";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -87,7 +88,7 @@ const MOOD: [string, string[], string][] = [["Bouncing back", ["Thrust C", "Thru
 function MoodCard() {
   const b = useSectorBoard("sectors"), open = useSectorsOpen();
   if (!open) return <div className="mkt-card"><p className="mkt-why">Sector Pulse is part of the Gold and Platinum plans. <Link to="/plans">See plans →</Link></p></div>;   // 5 Dec 2026 (owner): Gold and Platinum only
-  if (b.isLoading) return <div className="mkt-card mkt-skel" aria-busy="true" />;
+  if (b.isLoading) return <Loading label="Loading the sector mood from Sector Pulse…" rows={3} />;
   if (!b.data) return <div className="mkt-card"><p className="mkt-why">Sector Pulse is not available right now.</p></div>;
   const d = b.data, total = d.rows.length, seg = MOOD.map(([l, keys, c]) => [l, keys.reduce((n, k) => n + ((d.counts as Record<string, number>)[k] ?? 0), 0), c] as const);
   const sold = (d.counts as Record<string, number>).Washout ?? 0;
@@ -105,7 +106,7 @@ function MoodCard() {
 function FlowsCard() {
   const f = useFlows();
   const l = f.data?.latest;
-  if (f.isLoading) return <div className="mkt-card mkt-skel" aria-busy="true" />;
+  if (f.isLoading) return <Loading label="Loading the latest FII and DII figures…" rows={2} />;
   if (!l) return <div className="mkt-card"><p className="mkt-why">FII and DII figures are not available right now.</p></div>;
   const s = f.data!.streaks;
   return (
@@ -124,7 +125,7 @@ const ST: Record<string, [string, string]> = { open: ["Open now", "var(--gain)"]
 function IpoCards() {
   const q = useIpos();
   const list = (q.data ?? []).filter((i: Ipo) => i.status === "open" || i.status === "upcoming").sort((a, b) => a.openDate.localeCompare(b.openDate)).slice(0, 8);
-  if (q.isLoading) return <div className="mkt-card mkt-skel" aria-busy="true" />;
+  if (q.isLoading) return <Loading label="Loading the IPOs open or opening this week…" rows={3} />;
   if (!list.length) return <p className="mkt-why">No IPO is open or about to open right now. <Link to="/ipo">Every IPO since 2020</Link></p>;
   return (
     <div className="mkt-hs" role="list" aria-label="IPOs">
@@ -144,7 +145,7 @@ function ResultsWeek() {
   const from = iso(new Date()), to = iso(new Date(Date.now() + 6 * 86_400_000));
   const q = useResultsCalendar(from, to);
   const days = (q.data?.days ?? []).filter((d) => d.n > 0).slice(0, 4);
-  if (q.isLoading) return <div className="mkt-card mkt-skel" aria-busy="true" />;
+  if (q.isLoading) return <Loading label="Loading the results due this week…" rows={3} />;
   if (!days.length) return <p className="mkt-why">No results are due in the next seven days. <Link to="/results">The results calendar</Link></p>;
   return (
     <div className="mkt-list">
@@ -160,7 +161,7 @@ function ResultsWeek() {
 function LatestFilings() {
   const q = useFeed("news", { limit: 5 });
   const rows = (q.data ?? []).slice(0, 5);
-  if (q.isLoading) return <div className="mkt-card mkt-skel" aria-busy="true" />;
+  if (q.isLoading) return <Loading label="Loading the newest exchange filings…" rows={3} />;
   if (!rows.length) return <p className="mkt-why">No filings have come in yet today. <Link to="/news">News & filings</Link></p>;
   return (
     <div className="mkt-list">
@@ -176,7 +177,7 @@ function World() {
   const q = useQuery<Gm>({ queryKey: ["global-markets"], queryFn: () => apiGet("/api/global-markets"), staleTime: 300_000, retry: 1 });
   const [all, setAll] = useState(false);
   const rows = q.data?.rows ?? [];
-  if (q.isLoading) return <div className="mkt-card mkt-skel" aria-busy="true" />;
+  if (q.isLoading) return <Loading label="Loading world market prices…" rows={3} />;
   if (!rows.length) return <p className="mkt-why">World market prices are not available right now.</p>;
   return (
     <div className="mkt-list">
@@ -187,6 +188,9 @@ function World() {
     </div>
   );
 }
+
+/** Task #542 (M9b): a card that is loading shows grey rows with what is coming, in words; it was an empty box (Market mood stayed so about 5 s). */
+const Loading = ({ label, rows }: { label: string; rows: number }) => <RowSkeleton label={label} rows={rows} rowHeight={20} />;
 
 const Sec = ({ title, to, link, children }: { title: string; to?: string; link?: string; children: React.ReactNode }) => (
   <section className="mkt-sec" aria-label={title}>

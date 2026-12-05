@@ -6,7 +6,7 @@
 // (GET /api/commodity-prices/history) on the stock page's price chart (close line or candles). Words describe, never advise.
 import { useState } from "react";
 import { PriceChart } from "../charts/PriceChart";
-import { LogoLoader } from "../components/LogoLoader";
+import { RowSkeleton } from "../components/ui";
 import { MkSeg } from "../components/MkDd";
 import { MINUS } from "../lib/format";
 import type { PriceRange } from "../lib/api";
@@ -58,7 +58,7 @@ function History({ code, name, card }: { code: string; name: string; card?: Comm
       <div className="pm-bar mk-bar"><MkSeg k="Range" label="Chart range" value={range} onChange={setRange} options={HISTORY_RANGES.map((v) => ({ v, label: RANGE_LABEL[v] }))} />
         <MkSeg k="Chart" label="Chart type" value={style} onChange={setStyle} options={[{ v: "line", label: "Line" }, { v: "candles", label: "Candles" }]} /></div>
       {h.isError ? <div className="pm-empty">The daily history of {name} is not available right now. Please try again in a moment.</div>
-        : h.isLoading ? <div aria-busy="true" className="mcx-load"><LogoLoader size="lg" label="Loading" /></div>
+        : h.isLoading ? <RowSkeleton label={`Loading the daily history of ${name}…`} rows={6} rowHeight={40} />
         : c.length > 1 ? <>
           <div className="pm-chart card"><div className="pm-chart-h"><div><small>Daily close, {h.data!.unit}</small><b>{name}, {RANGE_LABEL[range]}</b></div>
             <span className="faint">{dayLabel(h.data!.from!)} to {dayLabel(h.data!.to!)}</span></div>
@@ -86,7 +86,7 @@ export function McxCommodities() {
     <section className="mcx" aria-label="MCX commodity futures">
       <h3 className="mk-h">MCX commodity futures</h3>
       {q.isError ? <p className="pm-meta">MCX prices are not available right now. Please try again in a moment.</p>
-        : !d ? <div aria-busy="true" className="mcx-load"><LogoLoader size="lg" label="Loading" /></div>
+        : !d ? <RowSkeleton label="Loading MCX commodity futures prices…" rows={6} rowHeight={40} />
         : <>
           {/* task #460 re-check (founder's check, 29 Nov): .pm-meta is a flex row, so the label and the line are two items with a gap between them;
               a "·" between them started the second line with a stray "· " when it wrapped */}

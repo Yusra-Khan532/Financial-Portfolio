@@ -7,6 +7,7 @@
 // right; below 860 px everything stacks. "How this calculator works" starts closed, the section bar is gone, and a summary strip shows the value while
 // the result card is off screen. The model is unchanged. Inputs are plain controlled fields of components defined once, so typing or dragging never
 // redraws a field or moves the cursor; the result side follows every key.
+import { firstLoad } from "../lib/firstLoad";
 import { PageHeader } from "../components/PageHeader";
 import { useIndexFilter } from "../components/SearchFilters";
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -139,7 +140,8 @@ function CompanyBar({ enabled, onLoad, onClear, loaded, initial }: { enabled: bo
   const company = useQuery<Company, ApiError>({ queryKey: ["dcf-company", sym], queryFn: () => apiGet(`/api/dcf/company/${encodeURIComponent(sym as string)}`), enabled: enabled && !!sym, retry: false, staleTime: 300_000 });
   useEffect(() => { if (company.data && company.data.symbol === sym) { onLoad(company.data, basis); setMore(false); } }, [company.data]);   // eslint-disable-line react-hooks/exhaustive-deps
   const c = loaded;
-  const chosen = !!c && !editing && !company.isFetching;
+  const loading = firstLoad(company);   // task #542: the first answer only, never a background refresh of figures already shown
+  const chosen = !!c && !editing && !loading;
   const pick = (s: string) => { setSym(s); setQ(""); setEditing(false); };
   const change = () => { setEditing(true); requestAnimationFrame(() => box.current?.focus()); };
   const clear = () => { setSym(null); setQ(""); onClear(); setEditing(true); requestAnimationFrame(() => box.current?.focus()); };
@@ -179,10 +181,10 @@ function CompanyBar({ enabled, onLoad, onClear, loaded, initial }: { enabled: bo
               <li key={h[0]} role="option" id={`dcx-hit-${k}`} aria-selected={k === active}>
                 <button type="button" tabIndex={-1} onMouseEnter={() => setActive(k)} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(h[0])}><b>{h[1]}</b><span className="mono faint">{h[0]}</span></button></li>)}</ul>)}
           {index.data && q.trim() !== "" && hits.length === 0 && <p className="faint">No listed company matches “{q.trim()}”.</p>}
-          {company.isFetching && <p className="muted" aria-live="polite">Loading {sym}…</p>}
+          {loading && <p className="muted" aria-live="polite">Loading {sym}…</p>}
           {company.isError && <p className="formerr" role="alert">{(company.error?.body?.detail as string) || "Could not load this company's figures."}</p>}
-          {!c && !company.isFetching && <p className="dcx-h">Fills free cash flow, net debt, shares, price and market cap from the company's latest reported figures. Every field stays editable.</p>}
-          {c && !company.isFetching && (
+          {!c && !loading && <p className="dcx-h">Fills free cash flow, net debt, shares, price and market cap from the company's latest reported figures. Every field stays editable.</p>}
+          {c && !loading && (
             <div className="dcx-sum">
               <div className="dcx-sumh">
                 <div className="dcx-sumt">
