@@ -118,7 +118,7 @@ export function AumWatchView({ w }: { w: AumWatchFull }) {
       </section>
     );
   }
-  return <section className="mf-awr none" aria-labelledby="mf-awr-h" id="aum-watch"><h2 id="mf-awr-h" className="mf-awr-h2">AUM watch</h2><p className="mf-awr-lead">{w.why ?? "Not worked out for this fund yet."}</p></section>;
+  return null;   // task #542 (M6): no box while there is nothing to show (e.g. the fund's AUM history is still being loaded from AMFI)
 }
 
 export function AumWatchPanel({ code }: { code: number }) {
