@@ -18,7 +18,7 @@ import { DEMO } from "../lib/demo";
 import { useDocTitle } from "../lib/title";
 import { useUI } from "../lib/ui";
 import {
-  DEFAULTS, PAGE_SIZE, PRESETS, PRESET_GROUPS, chipsFor, isDefault, loadSaved, parseQuery, presetOn, queryToParams, statusSplit, storeSaved, useScreenFacets, useScreenList, type Saved, type SQ,
+  DEFAULTS, PAGE_SIZE, PRESETS, PRESET_GROUPS, XIRR_GONE_NOTE, asksForXirr, chipsFor, isDefault, loadSaved, parseQuery, presetOn, queryToParams, statusSplit, storeSaved, useScreenFacets, useScreenList, type Saved, type SQ,
 } from "../lib/mfScreen";
 import { SORTS } from "../lib/mfScreenDefs";
 import { keyLabel } from "../lib/mfCategories";
@@ -86,6 +86,9 @@ export function MfScreenerPage() {
   const go = (patch: Partial<SQ>) => setSp(queryToParams({ ...q, ...patch }), { replace: !("page" in patch) });
   useEffect(() => { if (text.trim() === q.q) return; const t = window.setTimeout(() => set((s) => ({ ...s, q: text.trim(), page: 1 })), 350); return () => window.clearTimeout(t); }, [text]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setText(q.q); }, [q.q]);
+  // task #530: an old link or saved screen that asks for the SIP return (XIRR) filter or sort: that part is already left out of the query; the address bar
+  // follows, and a short message says why (once, as the address no longer asks for it)
+  useEffect(() => { if (!asksForXirr(sp)) return; setSp(queryToParams(q), { replace: true }); toast(XIRR_GONE_NOTE); }, [sp]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const subLabel = (k: string) => fac?.subs.find((s) => s.key === k)?.label ?? keyLabel(k);   // #458: the name, not "fixed term", when no fund of it is left in the result
   const tagLabel = (k: string) => fac?.tags.find((t) => t.tag === k)?.label ?? k;

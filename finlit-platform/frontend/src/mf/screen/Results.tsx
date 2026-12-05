@@ -51,20 +51,13 @@ export function rankTone(k: { rank: number; of: number } | null | undefined): To
 const noRet = (r: ScreenRow) => noReturnsText(r.noReturns) || "Not enough NAV history for this period.";
 const noRisk = "Needs 37 consecutive month-end NAVs and a Growth option; younger funds, IDCW options and funds not yet worked out have none.";
 const pct = (v: number | null | undefined, d = 1) => (v == null ? "" : pctText(v, d, false));
-/** task #484: the SIP columns' hover text and blank reasons (the wording of the Mutual funds list's SIP columns) */
-const SIP_HINT = (y: 3 | 5) => `Yearly rate (XIRR) of a monthly SIP of equal amounts over the last ${y} years, valued at the latest NAV`;
-export const noSip = (r: ScreenRow, y: 3 | 5) => r.optionClass && r.optionClass !== "Growth"
-  ? "Not worked out for an IDCW (payout) option: each payout lowers the NAV. See the Growth option of the same fund."
-  : `Needs a month-end NAV for each of the last ${y * 12} months; younger schemes, and month-ends not loaded yet, have none.`;
 
 export const BASE_COLS: Col[] = [
   { id: "r1y", label: "1 year", sort: "r1y", field: "r1y", hint: "Total change in NAV over one year", cell: (r) => pct(r.r1y), why: noRet },
   { id: "r3y", label: "3 yrs a year", sort: "r3y", field: "r3y", hint: "Yearly rate (CAGR) over three years", cell: (r) => pct(r.r3y), why: noRet },
   { id: "r5y", label: "5 yrs a year", sort: "r5y", field: "r5y", hint: "Yearly rate (CAGR) over five years", cell: (r) => pct(r.r5y), why: noRet },
-  // task #484 (team, 1 Dec 2026: "just add it as a calculated column in mutual fund and mutual fund screener section"): the SIP return (XIRR) is a column of
-  // its own, not only a filter. The same figures as the Mutual funds list's "SIP returns (XIRR)" columns (mf_schemes.sip3y / sip5y, the nightly SIP job).
-  { id: "sip3y", label: "SIP 3 yrs (XIRR)", sort: "sip3y", field: "sip3y", hint: SIP_HINT(3), cell: (r) => pct(r.sip3y), why: (r) => noSip(r, 3) },
-  { id: "sip5y", label: "SIP 5 yrs (XIRR)", sort: "sip5y", field: "sip5y", hint: SIP_HINT(5), cell: (r) => pct(r.sip5y), why: (r) => noSip(r, 5) },
+  // task #530 (team, 5 Dec 2026: "remove xirr from mutual fund screener and it shall only be visibile in mf portfolio"): the SIP 3 yrs / 5 yrs (XIRR) columns
+  // that task #484 added here are gone, with the SIP return (XIRR) filter and sorts (Panel.tsx, mfScreenDefs.ts, mfScreen.ts). The MF portfolio keeps its XIRR.
   { id: "ter", label: "Expense", sort: "ter", field: "ter", hint: "Total expense ratio of this plan, percent a year", cell: (r) => (r.ter == null ? "" : terText(r.ter)), why: () => "This plan is not in AMFI's latest expense-ratio file." },
   { id: "aum", label: "Size", sort: "aum", field: "aum", hint: "Fund size (AUM), all plans together", cell: (r) => (r.aum == null ? "" : aumText(r.aum)), why: () => "No fund size from AMFI or the fund house's portfolio file.",
     after: (r) => (r.aumWatch ? <AumDot w={r.aumWatch} /> : null) },
@@ -73,7 +66,7 @@ export const BASE_COLS: Col[] = [
   { id: "rank3", label: "Rank 3 yrs", sort: "rank3y", hint: "Rank of the 3-year return among funds of the same category and plan (1 = highest)", cell: (r) => (r.x?.rank["3y"] ? `${r.x.rank["3y"]!.rank} of ${r.x.rank["3y"]!.of}` : ""), why: () => "Needs at least three funds of the same category and plan with a 3-year return.", tone: (r) => rankTone(r.x?.rank["3y"]) },
 ];
 const BASE_FIELDS = new Set(BASE_COLS.map((c) => c.field).filter(Boolean) as string[]);
-const SORT_OF: Record<string, string> = { r1y: "r1y", r3y: "r3y", r5y: "r5y", sip3y: "sip3y", sip5y: "sip5y", ter: "ter", aum: "aum", age: "age", fall: "fall", vol3: "vol", sharpe: "sharpe", ex3y: "ex3y", consist: "consist", r1m: "r1m", r6m: "r6m", ter_gap: "gap", worst_m: "worst", neg_share: "negshare", cy1: "cy1", down_dev: "downdev" };
+const SORT_OF: Record<string, string> = { r1y: "r1y", r3y: "r3y", r5y: "r5y", ter: "ter", aum: "aum", age: "age", fall: "fall", vol3: "vol", sharpe: "sharpe", ex3y: "ex3y", consist: "consist", r1m: "r1m", r6m: "r6m", ter_gap: "gap", worst_m: "worst", neg_share: "negshare", cy1: "cy1", down_dev: "downdev" };
 
 /** The columns for this query: the base set plus one per range filter that has no column of its own yet. */
 export function columnsFor(q: SQ): Col[] {

@@ -70,7 +70,7 @@ export type FundDetail = Facts & {
   family: { code: number; name: string; plan: string; optionClass: string; option: string; nav: number | null; navDate: string | null; active: boolean }[];
   notAvailable?: { items: string[]; reasons?: Record<string, string>; why: string } | null;   // task #281: only what is missing for this scheme; null when nothing is
   growthReturns?: GrowthReturns | null; growthReturnsWhy?: string | null;   // task #281: an IDCW option's same-plan Growth option, labelled
-  /** task #484: the SIP return (XIRR) over 3 and 5 years (the list's and the screener's figures), each blank with its reason; absent in an older cached page */
+  /** task #484: the SIP return (XIRR) over 3 and 5 years (the Mutual funds list's figures; task #530 took them off the screener), each blank with its reason; absent in an older cached page */
   sip?: { "3y": SipFig; "5y": SipFig; asOf: string | null } | null;
 };
 export type SipFig = { value: number | null; why: string | null };
