@@ -16,7 +16,7 @@ import asyncio
 import zlib
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Awaitable, Callable, Dict, Iterable, List, Optional, Tuple
 
 import asyncpg
 import os
@@ -948,7 +948,7 @@ class Store:
     PRUNE_BUDGET_S = 20 * 60         # no new batch after this long: the job's limit is 30 minutes; what is left goes the next night
 
     async def prune(self, keep_top: int, keep_viewed_days: int = 21, price_days: int = 0, feed_days: int = 400,
-                    budget_s: Optional[float] = None) -> Dict[str, int]:
+                    budget_s: Optional[float] = None) -> Dict[str, Any]:
         """Keep the free database inside its storage limit: drop the stored reports and daily prices of companies outside the top `keep_top` that
         nobody opened in `keep_viewed_days` (they are rebuilt in seconds if someone asks again), daily prices older than `price_days`, old feed rows
         and the ingest log. A company's small score row stays (the screeners list and score every company); only scores of companies that left the
@@ -966,26 +966,52 @@ class Store:
             await self.redis.zremrangebyscore(VIEWED_KEY, "-inf", cutoff)
         except Exception:
             recent = []
-        recent = list({*recent, *await self.pinned_symbols()})   # what members follow or opened lately stays, whatever its rank
-        out: Dict[str, int] = {"snapshots": 0, "companies": 0}
+        out: Dict[str, Any] = {"snapshots": 0, "companies": 0}
+        failed: Dict[str, str] = {}
+        ok_steps = [0]
         T = self.PRUNE_STMT_S
+
+        async def step(name: str, work: Callable[[], Awaitable[Any]], default: Any = 0) -> Any:
+            """One clean-up on its own (3 to 5 Dec 2026: one step's error ended the whole run, every night, so nothing at all was removed and the job was
+            held after 16 failures). A failed step is logged, named in `failed` with its reason (the worker stores it for /api/mf/status and exits degraded),
+            and the other steps still run; it is tried again the next run."""
+            try:
+                res = await work()
+                ok_steps[0] += 1
+                return res
+            except Exception as exc:
+                log.exception("prune: the %s step failed; the other steps go on", name)
+                failed[name] = (type(exc).__name__ + (": " + " ".join(str(exc).split())[:120] if str(exc).strip() else "")).rstrip(" :")
+                return default
+
+        done: List[str] = []
         async with self.pool.acquire() as conn:
-            drop = [r["symbol"] for r in await conn.fetch(
-                f"WITH ranked AS ({self.RANKED}) "  # nosec B608 - fixed SQL
-                "SELECT DISTINCT s.symbol FROM snapshots s LEFT JOIN ranked r ON r.symbol = s.symbol "
-                "WHERE (r.rn IS NULL OR r.rn > $1) AND NOT (s.symbol = ANY($2::text[]))", keep_top, recent, timeout=T)]
-            done: List[str] = []
-            for i in range(0, len(drop), self.PRUNE_CHUNK):
-                if over():
-                    break
-                chunk = drop[i:i + self.PRUNE_CHUNK]
-                async with conn.transaction():   # per company the report and its prices go together; the small score row stays, so the screeners keep every company scored
-                    out["snapshots"] += int((await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", chunk, timeout=T)).split()[-1])
-                    await conn.execute("DELETE FROM price_daily WHERE symbol = ANY($1::text[])", chunk, timeout=T)
-                done += chunk
+            async def companies() -> List[str]:
+                drop = [r["symbol"] for r in await conn.fetch(
+                    f"WITH ranked AS ({self.RANKED}) "  # nosec B608 - fixed SQL
+                    "SELECT DISTINCT s.symbol FROM snapshots s LEFT JOIN ranked r ON r.symbol = s.symbol "
+                    "WHERE (r.rn IS NULL OR r.rn > $1) AND NOT (s.symbol = ANY($2::text[]))", keep_top, recent, timeout=T)]
+                gone: List[str] = []
+                try:
+                    for i in range(0, len(drop), self.PRUNE_CHUNK):
+                        if over():
+                            break
+                        chunk = drop[i:i + self.PRUNE_CHUNK]
+                        async with conn.transaction():   # per company the report and its prices go together; the small score row stays, so the screeners keep every company scored
+                            out["snapshots"] += int((await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", chunk, timeout=T)).split()[-1])
+                            await conn.execute("DELETE FROM price_daily WHERE symbol = ANY($1::text[])", chunk, timeout=T)
+                        gone += chunk
+                finally:
+                    done.extend(gone)   # what went before a failure stays gone, and its cached copies are cleared below
+                    if len(gone) < len(drop):
+                        out["left"] = len(drop) - len(gone)
+                return gone
+
+            pinned = await step("pinned", self.pinned_symbols, None)
+            if pinned is not None:   # what members follow or opened lately stays, whatever its rank; without that list no company is dropped this run
+                recent = list({*recent, *pinned})
+                await step("companies", companies, [])
             out["companies"] = len(done)
-            if len(done) < len(drop):
-                out["left"] = len(drop) - len(done)
 
             async def batched(table: str, where: str, *args: Any) -> int:
                 """Rows of `table` matching `where`, deleted PRUNE_ROWS at a time (each its own statement and commit) until none is left or time is up."""
@@ -999,28 +1025,26 @@ class Store:
                         break
                 return n
             # scores of companies that are no longer in the symbol list (delisted or renamed)
-            out["orphan_scores"] = await batched("scores", "NOT EXISTS (SELECT 1 FROM companies c WHERE c.symbol = scores.symbol)")
+            out["orphan_scores"] = await step("orphan_scores", lambda: batched("scores", "NOT EXISTS (SELECT 1 FROM companies c WHERE c.symbol = scores.symbol)"))
             price_days = price_days or PRICE_DAYS
             if getattr(self, "timescale", False):   # whole chunks older than the window: instant, and the only way for compressed days
-                out["price_days"] = 0 if over() else await self._drop_old_price_chunks(conn, price_days, T)
+                out["price_days"] = 0 if over() else await step("price_days", lambda: self._drop_old_price_chunks(conn, price_days, T))
             else:
-                out["price_days"] = await batched("price_daily", "day < current_date - $1::int", price_days)
+                out["price_days"] = await step("price_days", lambda: batched("price_daily", "day < current_date - $1::int", price_days))
             # exchange candles: the readers look back at most candles.DEFAULT_DAYS (1150, the weekly bars of the chart patterns); older ones go
-            out["candle_days"] = await batched("daily_candles", "day < current_date - $1::int", CANDLE_DAYS)
-            out["feed"] = await batched("feed_items", "item_date < current_date - $1::int", feed_days)
-            out["runs"] = await batched("ingest_runs", "started_at < now() - interval '30 days'")
-            out["history"] = await batched("score_history", "day < current_date - 800")
+            out["candle_days"] = await step("candle_days", lambda: batched("daily_candles", "day < current_date - $1::int", CANDLE_DAYS))
+            out["feed"] = await step("feed", lambda: batched("feed_items", "item_date < current_date - $1::int", feed_days))
+            out["runs"] = await step("runs", lambda: batched("ingest_runs", "started_at < now() - interval '30 days'"))
+            out["history"] = await step("history", lambda: batched("score_history", "day < current_date - 800"))
             from .mfscore.scorehist import prune as prune_mf_score_history   # Mutual Fund Score history: three years
-            out["mf_score_history"] = 0 if over() else await prune_mf_score_history(conn, timeout=T)
+            out["mf_score_history"] = 0 if over() else await step("mf_score_history", lambda: prune_mf_score_history(conn, timeout=T))
             # accounts that never confirmed their email, older than 7 days and with nothing else on them: they cannot sign in and would hold their
             # mobile for ever (one account per mobile, migration 138). A few rows a night, so it runs even when the time budget is spent; a failure
             # here is logged and counted, and never fails the rest of the prune.
             from .auth.service import prune_unverified_accounts
-            try:
-                out["unverified_accounts"] = await prune_unverified_accounts(conn, timeout=T)
-            except Exception:
-                log.exception("prune: removing never-confirmed accounts failed; the rest of the prune is kept")
-                out["unverified_accounts"], out["unverified_accounts_failed"] = 0, 1
+            out["unverified_accounts"] = await step("unverified_accounts", lambda: prune_unverified_accounts(conn, timeout=T))
+            if "unverified_accounts" in failed:
+                out["unverified_accounts_failed"] = 1
         for sym in done:
             for st in ("consolidated", "standalone"):
                 try:
@@ -1028,8 +1052,12 @@ class Store:
                 except Exception:
                     pass
         if done:
-            await self.invalidate_search()
-            await self.redis.delete(QUOTE_SYMBOLS_KEY)
+            async def caches() -> None:
+                await self.invalidate_search()
+                await self.redis.delete(QUOTE_SYMBOLS_KEY)
+            await step("caches", caches, None)
+        if failed:
+            out["failed"], out["okSteps"] = failed, ok_steps[0]
         return out
 
     # ------------------------------------------------------------ reads (API)
