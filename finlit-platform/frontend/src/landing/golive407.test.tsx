@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Task #407 (26 Nov 2026): the landing page from the team's go-live pack (finlit-landing-golive-26nov.zip). These tests hold the page to the pack:
-// its sections in order, its data (six areas, 40 tools, five plans and their prices), links that all lead to real pages, the interactive parts working
+// its sections in order, its data (six areas, 42 tools since task #527, five plans and their prices), links that all lead to real pages, the interactive parts working
 // on the site's own data, and nothing left behind when the visitor leaves the page.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -30,15 +30,15 @@ beforeAll(() => {
 afterEach(() => cleanup());
 
 describe("task #407: the pack's data", () => {
-  it("six areas and 40 tools, each with a name, a plan, a line and a page", () => {
+  it("six areas and 42 tools (40 + the Sharpe and Sortino ratio calculators, task #527), each with a name, a plan, a line and a page", () => {
     expect(AREAS.map((a) => a.name)).toEqual(["Discover", "Company 360", "Quant Lab", "Track & manage", "Follow the market", "Learn & connect"]);
     const tools = AREAS.flatMap((a) => a.tools);
-    expect(tools).toHaveLength(40);
+    expect(tools).toHaveLength(42);
     for (const t of tools) { expect(t[1], "name").toBeTruthy(); expect(t[2], t[1]).toMatch(/^(Free|Gold|Platinum|MF \+ ETF|Equity Portfolio)$/); expect(t[3], t[1]).toBeTruthy(); expect(t[6], t[1]).toMatch(/^\//); }
   });
   it("five plans with the pack's yearly prices, and every recording file named after a tool", () => {
     expect(PLANS.P.map((p) => [p[0], p[4]?.y ?? 0])).toEqual([["Free", 0], ["Mutual Fund + ETF", 1700], ["Equity Portfolio", 3300], ["Gold", 5500], ["Platinum", 10000]]);
-    expect(PLANS.n).toBe(40);
+    expect(PLANS.n).toBe(42);
     const names = new Set(AREAS.flatMap((a) => a.tools.map((t) => t[1])));
     for (const [n, f] of Object.entries(CLIPS)) { expect(names.has(n) || n === "Discover" || n === "Query builder", n).toBe(true); expect(f).toMatch(/^\/landing\/golive\/clips\/[a-z0-9-]+\.mp4$/); }
   });
@@ -64,7 +64,7 @@ describe("task #407: the markup", () => {
     expect(container.querySelector("h1")!.textContent).toBe("Research deeperInvest with clarity");   // 29 Nov pack, change 3: no full stops
     const tops = [...container.querySelectorAll("section")].filter((s) => !s.parentElement!.closest("section")).map((s) => s.id || [...s.classList].pop());
     expect(tops).toEqual(["hh-top", "platform", "scores", "begin", "compare", "lp-cta"]);
-    expect([...container.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(expect.arrayContaining(["Six areas. 40 tools. One score underneath.", "Where would you like to begin?", "Start free. Add Prism when you need it."]));
+    expect([...container.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(expect.arrayContaining(["Six areas. 42 tools. One score underneath.", "Where would you like to begin?", "Start free. Add Prism when you need it."]));
     expect(container.textContent).toMatch(/Information only, not investment advice\./);
     const v = container.querySelector("video.lp-tour") as HTMLVideoElement;
     expect(v.getAttribute("preload")).toBe("metadata"); expect(v.getAttribute("poster")).toBe(TOUR.poster); expect(v.getAttribute("aria-label")).toMatch(/A tour of FinLit/);
@@ -93,7 +93,7 @@ describe("task #407: the interactive parts on the site's data", () => {
     expect(container.querySelectorAll(".lp-ex-a button")).toHaveLength(6);
     expect(container.querySelectorAll(".lp-vid-c button")).toHaveLength(0);
     const cq = container.querySelector("#lp-cq")!.textContent!;
-    for (const t of ["Free", "Gold", "Platinum", "Mutual Fund + ETF", "Equity Portfolio", "Combined", "₹458", "₹833", "₹142", "₹275", "₹375", "40 tools in 6 areas", "Payments open soon. Start on Free today."]) expect(cq, t).toContain(t);
+    for (const t of ["Free", "Gold", "Platinum", "Mutual Fund + ETF", "Equity Portfolio", "Combined", "₹458", "₹833", "₹142", "₹275", "₹375", "42 tools in 6 areas", "Payments open soon. Start on Free today."]) expect(cq, t).toContain(t);
     expect(container.querySelector(".lq-bun")).toBeNull();
     stop();
   });
