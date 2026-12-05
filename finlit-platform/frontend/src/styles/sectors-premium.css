@@ -1905,3 +1905,13 @@ html .wrap.sx.sp.sx-new .spx-sh-k a { color: inherit; text-decoration: underline
 html .wrap.sx.sp.sx-new :is(.spx-nslot, .spx-vslot) { display: contents; }
 html .wrap.sx.sp.sx-new .spx-h.spx-h9 > .spx-h-side:not(:has(> :not(.spx-vslot), > .spx-vslot > *)) { display: none; }
 
+/* Task #537 Find (G2, L2): the list opens over the sticky steps bar (z-index 60, above the bar's 30), just under the field; tablets give Find the room left in
+   the header row (never pushing ⋯ to a second line); on phones the list is the field's own width, under it; a long name wraps instead of being cut */
+html .wrap.sx.sp.sx-new .sp-find-box .sp-find-list { z-index: 60 !important; top: calc(100% + 6px); }
+html .wrap.sx.sp.sx-new .sp-find-list li[role=option] { margin: 0; }
+html .wrap.sx.sp.sx-new .sp-find-list li[role=option][aria-selected=true] a { outline: 2px solid var(--spx-gold); outline-offset: -2px; }
+html .wrap.sx.sp.sx-new .sp-find-list a :is(b, small) { overflow-wrap: anywhere; }
+html .wrap.sx.sp.sx-new .spx-find-hit:not(tr) { background: color-mix(in srgb, var(--spx-gold) 16%, transparent) !important; border-radius: var(--r-ctl); transition: background-color .6s ease; }
+@media (min-width: 761px) and (max-width: 1180px) { html .wrap.sx.sp.sx-new .sp-head-bar .sp-find { max-width: none; } }
+@media (max-width: 760px) { html .wrap.sx.sp.sx-new .sp-find-box .sp-find-list { left: 0; right: 0; width: auto !important; max-width: none; max-height: min(420px, 42vh); } }   /* ends above the phone's bottom bar; the rest scrolls inside the list */
+
