@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Task #528 (team, 4 Dec 2026): "in this we need to add section of news sentiments in company 360". The landing page's "Six areas" explorer and the
-// plans table list News sentiments (the page at /timeline, free since task #470) under Company 360; the tool counts follow (41 tools, 7 in Company 360).
+// plans table list News sentiments (the page at /timeline, free since task #470) under Company 360; the tool counts follow (43 tools with task #527's two calculators, 7 in Company 360).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, render } from "@testing-library/react";
@@ -43,9 +43,9 @@ describe("task #528: News sentiments in Company 360", () => {
     const rows = PLANS.G.flatMap((g) => g.rows);
     expect(PLANS.n).toBe(rows.length);
     expect(PLANS.n).toBe(AREAS.flatMap((a) => a.tools).length);
-    expect(PLANS.n).toBe(41);
-    expect(PLANS.cnt).toEqual([15, 19, 22, 35, 41]);
-    expect(src("GoLiveMarkup.tsx")).toContain("Six areas. 41 tools. <em>");
+    expect(PLANS.n).toBe(43);
+    expect(PLANS.cnt).toEqual([17, 21, 24, 37, 43]);
+    expect(src("GoLiveMarkup.tsx")).toContain("Six areas. 43 tools. <em>");
   });
 
   it("on the page: Company 360 says 7 tools, News sentiments carries its New tag, and its card opens /timeline", () => {
