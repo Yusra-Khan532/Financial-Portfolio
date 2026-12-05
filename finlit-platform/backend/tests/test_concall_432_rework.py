@@ -157,3 +157,19 @@ async def test_when_that_rewrite_fails_the_trimmed_summary_is_shown_never_the_cu
         out = (await m.post("/api/concalls/summary", json={"link": link})).json()
         assert "costs and SA" not in out["text"] and "25,203" in out["text"]
     assert calls == [1]                                                                           # the 24 h back-off still holds
+
+
+async def test_summaries_are_written_by_the_consoles_claude_model_at_effort_medium(monkeypatch):
+    """5 Dec 2026: the call summaries follow Console > FinLit AI > Engine's Claude model; effort medium (Haiku's own default) keeps Sonnet's or
+    Opus's thinking from taking the summary's room. A switch that cannot be read: the server's model."""
+    whole = "## Quarter\n- PAT was 29,550 crore (p. 5, p. 10)."
+    req, row, pages, calls = _fake(monkeypatch, [_Msg(whole), _Msg(whole)])
+    await A._write_summary(req, row, pages, "Reliance Industries Ltd")             # no store on the request: the switch cannot be read
+    assert calls[0]["model"] == "m" and calls[0]["output_config"] == {"effort": "medium"}
+
+    async def setting(pool):
+        return {"claudeSelected": "claude-opus-5-5"}
+    monkeypatch.setattr("finlit.ask.engine.setting", setting)
+    req.app.state.store = types.SimpleNamespace(pool=None)
+    await A._write_summary(req, row, pages, "Reliance Industries Ltd")
+    assert calls[1]["model"] == "claude-opus-5-5"
