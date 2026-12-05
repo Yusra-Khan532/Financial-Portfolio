@@ -46,10 +46,12 @@ type Common = {
   /** what comes after the word inside the badge (rare: an icon) */ after?: ReactNode;
 };
 
-function Badge({ model, parts, of100, provisional, size = "md", className, after, title }: Omit<Common, "score" | "label"> & { model: string; parts: BadgeParts; title?: string }) {
+/** `title`: the hover text; by default the badge's own words. null leaves it out, for a badge inside a cell whose own hover text says more (the
+ *  Mutual Fund Screener's score cell names an IDCW row's Growth option there): a title on the badge would hide the cell's on the number. */
+function Badge({ model, parts, of100, provisional, size = "md", className, after, title }: Omit<Common, "score" | "label"> & { model: string; parts: BadgeParts; title?: string | null }) {
   const text = `${model} ${parts.n} out of 100${parts.word ? `: ${parts.word}` : ""}${provisional ? ", provisional" : ""}`;
   return (
-    <span className={"sbx sbx-" + size + (className ? " " + className : "")} data-band={parts.band} role="img" aria-label={text} title={title ?? text}>
+    <span className={"sbx sbx-" + size + (className ? " " + className : "")} data-band={parts.band} role="img" aria-label={text} title={title === null ? undefined : title ?? text}>
       <b className="sbx-n">{parts.n}</b>{of100 && <small className="sbx-of">/100</small>}
       {parts.word && <span className="sbx-w">{parts.word}</span>}
       {provisional && <small className="sbx-st">provisional</small>}{after}
@@ -58,11 +60,11 @@ function Badge({ model, parts, of100, provisional, size = "md", className, after
 }
 
 /** FinLit Prism's score badge: "58 Average", "81 Strong", "57 /100 Average" with room. */
-export function PrismBadge({ score, label, title, ...rest }: Common & { title?: string }) {
+export function PrismBadge({ score, label, title, ...rest }: Common & { title?: string | null }) {
   return <Badge model="FinLit Prism" parts={prismBadgeParts(score, label)} title={title} {...rest} />;
 }
 
 /** The Mutual Fund Score's badge: "72 Strong", "60 Average". */
-export function FundScoreBadge({ score, label, title, ...rest }: Common & { title?: string }) {
+export function FundScoreBadge({ score, label, title, ...rest }: Common & { title?: string | null }) {
   return <Badge model="Mutual Fund Score" parts={fundBadgeParts(score, label)} title={title} {...rest} />;
 }

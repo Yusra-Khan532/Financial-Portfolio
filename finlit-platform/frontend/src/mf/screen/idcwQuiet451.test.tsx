@@ -47,7 +47,8 @@ describe("task #451: no Growth-option words under an IDCW row's figures on the s
     const { container } = table();
     const cell = container.querySelector(".mfs-cell")!;
     expect(cell.querySelector(".mfs-inh")).toBeNull();
-    expect(cell.querySelector(".mfs-pv-inh")).toBeTruthy();
+    expect(cell.querySelector(".sbx.mfs-pv-inh")).toBeTruthy();   // task #542 (item 54): the score is the one badge, still marked as the stand-in
+    expect(cell.querySelector(".sbx")!.hasAttribute("title")).toBe(false);   // task #542: no hover text of its own, so the cell's (naming the Growth option) shows on the number
     expect(cell.querySelector(".mf-gmark")).toBeNull();   // task #519
     expect(cell.getAttribute("title")).toContain(GROWTH_SCORE_LABEL);
     expect(cell.querySelector(".sr-only")!.textContent).toContain(GROWTH_SCORE_LABEL);
@@ -79,7 +80,7 @@ describe("#476 no lines under the figures of the Mutual Fund Screener", () => {
   it("founder, 3 Dec 2026: one upright font for every figure, no italics; task #519: no G mark either", () => {
     expect(css).not.toMatch(/italic/);
     expect(css).toMatch(/\.mfs-table td \.mfs-grf451 \{[^}]*font-style: normal;/);
-    expect(css).toMatch(/\.mfs-table td \.mfs-pv\.mfs-pv-inh \{ font-style: normal; \}/);
+    expect(css).toMatch(/\.mfs-table td :is\(\.mfs-pv, \.sbx\)\.mfs-pv-inh \{ font-style: normal; \}/);   // task #542: the score is the badge (.sbx)
     expect(css).not.toMatch(/mf-gmark|mf-gfig/);   // task #519: the screener has no G to style
   });
   it("the note under the table no longer speaks of an underline", () => {

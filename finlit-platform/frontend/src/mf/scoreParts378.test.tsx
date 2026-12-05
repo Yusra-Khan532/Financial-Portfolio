@@ -33,7 +33,9 @@ describe("task #378 (reopened): each part shows its score and name, below the le
     expect(chips.map((c) => c.getAttribute("aria-label"))).toEqual(say);
     chips.forEach((c) => expect(c.getAttribute("tabindex")).toBe("0"));
     expect(document.querySelector(".mfs-parts")!.getAttribute("aria-label")).toBe(`The four parts. ${say.join("; ")}.`);
-    expect(document.querySelector(".mfs-cell .mfs-pv")!.textContent).toBe("59.0");   // the total score is still drawn
+    // the total score is still drawn: task #542 (item 54) as the one score badge, a whole number then the word
+    expect(document.querySelector(".mfs-cell .sbx .sbx-n")!.textContent).toBe("59");
+    expect(document.querySelector(".mfs-cell .sbx .sbx-w")!.textContent).toBe("Average");
   });
   it("the box opens below the letters, never over the total score, and wraps inside a phone screen", () => {
     render(<Parts parts={{ performance: "Weak" }} scores={{ performance: 42 }} />);

@@ -47,10 +47,12 @@ export function ScoreCell({ item, locked, why, loading = false, etf = false, bar
   const inh = item.inherited;   // task #281: an IDCW row shows its same-plan Growth option's score, labelled as that option's
   return <span className="mfs-cell" title={`${inh ? `${GROWTH_SCORE_LABEL} (${inh.name}). ${inh.why} ` : ""}${item.label}${item.status === "PROVISIONAL" ? ", provisional" : ""}. ${PLAN_SCORE_NOTE} Describes the past; not a recommendation.`}>
     {/* task #542 (item 54): the one score badge, number then word, a whole number; the Mutual funds list keeps the figure alone (task #430), the same
-        whole number in the same band colour */}
+        whole number in the same band colour. The badge takes no hover text of its own, so the cell's (which names an IDCW row's Growth option) shows on
+        the number too; an IDCW row's stand-in score keeps its marker (mfs-pv-inh, task #451: upright like every figure). */}
     {bare ? <><b className={"mfs-pv b-" + band + (inh && quietInherited ? " mfs-pv-inh" : "")}>{fundBadgeParts(item.final, item.label).n}</b>
       <span className="sr-only">{item.label}{item.status === "PROVISIONAL" ? ", provisional" : ""}{inh ? `, ${GROWTH_SCORE_LABEL}` : ""}</span></>
-      : <><FundScoreBadge score={item.final} label={item.label} provisional={item.status === "PROVISIONAL"} size="sm" />{inh && (quietInherited ? <span className="sr-only">, {GROWTH_SCORE_LABEL}</span> : <small className="mfs-inh">{GROWTH_SCORE_LABEL}</small>)}</>}
+      : <><FundScoreBadge score={item.final} label={item.label} provisional={item.status === "PROVISIONAL"} size="sm" title={null}
+        className={inh && quietInherited ? "mfs-pv-inh" : undefined} />{inh && (quietInherited ? <span className="sr-only">, {GROWTH_SCORE_LABEL}</span> : <small className="mfs-inh">{GROWTH_SCORE_LABEL}</small>)}</>}
     <Parts parts={item.pillars} scores={item.pillarScores} /></span>;
 }
 
