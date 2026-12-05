@@ -2,7 +2,7 @@
 // "Add a condition" text). The language itself lives on the server (backend/finlit/screener/ql.py): this file only helps a person write it.
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiGet, apiSend, type ApiError } from "./api";
-import { score } from "./metricSearch";
+import { prepare, scorePrepared, tokens, type Prepared } from "./metricSearch";
 import type { Plan } from "./ui";
 
 export type Fix = { label: string; start: number; end: number; text: string };
@@ -124,10 +124,14 @@ export function completionAt(text: string, caret: number, names: Set<string>): C
 }
 
 /** The ratios that fit what has been typed, best first. Names, labels and short forms (P/E, mcap) all count. */
+// Task #522: the names of each ratio are split into words once and kept with the ratio, not again on every key typed in the query box.
+const prepared = new WeakMap<object, Prepared[]>();
+const namesOf = (r: { label: string; names: string[] }): Prepared[] => { let p = prepared.get(r); if (!p) { p = prepare([r.label, ...r.names]); prepared.set(r, p); } return p; };
 export function rankRatios<T extends { label: string; names: string[]; key: string }>(items: T[], query: string, limit = 8): T[] {
   const q = query.trim();
   if (!q) return items.slice(0, limit);
-  return items.map((r, i) => ({ r, i, s: score(q, r.label, r.names) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, limit).map((x) => x.r);
+  const qt = tokens(q);
+  return items.map((r, i) => ({ r, i, s: scorePrepared(qt, namesOf(r)) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, limit).map((x) => x.r);
 }
 
 /** All the names the page knows, normalised, so "ROE " is seen as a finished name. */

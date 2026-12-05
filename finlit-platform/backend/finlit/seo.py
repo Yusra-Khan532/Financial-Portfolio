@@ -87,6 +87,9 @@ PUBLIC: Dict[str, Page] = {
     "fund-score-screener": Page("Mutual Fund Score: Filter Funds by Score | FinLit", "Filter Indian mutual funds by Mutual Fund Score and the four parts behind it: performance, risk, cost and quality.", "Fund score screener", "Filter mutual funds by Mutual Fund Score and its four parts.", "Fund score screener"),
     "etfs": Page("ETF List India: Compare ETFs and Index Funds | FinLit", "Indian ETFs and index funds with tracking difference, cost and size, and how each compares with its index.", "ETFs", "Indian ETFs with tracking, cost and size.", "ETFs"),
     "news": Page("Market News: Indian Stocks and Economy | FinLit", "Market news for Indian stocks and the economy, collected in one place with links to the original sources.", "Market news", "Market news with links to the sources.", "News"),
+    # task #535: the FinLit News Journal, world and market news written by the FinLit team; each post is /news/journal/<slug> (render_journal_post)
+    "news/journal": Page("News Journal: World and Market News Explained | FinLit", "World and Indian market news written by the FinLit team in plain English, each post with its sources and dates, beside the live exchange filings.",
+                         "FinLit News Journal", "World and market news written by the FinLit team, each post with its sources and dates. It describes events and markets; it is not a recommendation. Information only, not investment advice.", "News Journal"),
     "documents": Page("Company Documents: Annual Reports and Filings | FinLit", "Annual reports, presentations and filings of listed Indian companies, collected in one place.", "Company documents", "Annual reports, presentations and filings.", "Documents"),
     # task #470 (28 Nov 2026): the filings, news and presentations with their filters and the Sentiment analysis, moved out of the company report;
     # /timeline/<SYMBOL> is one company's timeline (PARAM_PREFIXES)
@@ -126,6 +129,8 @@ PARAM_PREFIXES = ("learn/fno-academy", "ipo", "funds", "etfs", "prism", "sectors
 # Task #473: a fund's full list of its plans and similar funds (/funds/<code>/similar). A real address, kept out of search results: it is a list made from
 # the fund's own page and the scheme list, not content of its own.
 FUND_SIMILAR = re.compile(r"^funds/[^/]{1,40}/similar$")   # the app checks the code itself, as for /funds/<code>
+# Task #535: a News Journal post (/news/journal/<slug>); a real page only while the post is published.
+JOURNAL_POST = re.compile(r"^news/journal/[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
 # Addresses that moved for good: answered with a 301 to the new address before anything else (web.py), and never listed in the sitemap. The query string is
@@ -184,6 +189,8 @@ def is_known(path: str) -> Optional[bool]:
         return None
     if FUND_SIMILAR.match(p):
         return True
+    if JOURNAL_POST.match(p):           # task #535: one News Journal post; answered only when it is published (web.py looks it up)
+        return None
     if p.startswith("companies/"):
         return None if p.count("/") == 1 and p.split("/")[1] in DIR_LETTERS else False
     if p.startswith("discover/") and 1 <= p.count("/") <= 3:     # task #260: /discover/themes/<slug>, /discover/sectors/<macro>/<sector> ...
@@ -750,6 +757,51 @@ def render_term(base: str, term_id: str) -> Optional[Rendered]:
     return Rendered(200, _head(base, f"glossary/{term_id}", title, desc, True, ld, "article"), _body(t["term"], paras + [DISCLAIMER], [("All glossary terms", "/glossary")] + NAV[:5]), "index", title)
 
 
+JOURNAL_DISCLAIMER = ("Written by the FinLit team from the sources listed with each post. It describes events and markets; it is not a recommendation. "
+                      "Information only, not investment advice.")
+
+
+def render_journal_post(base: str, post: Dict[str, Any]) -> Rendered:
+    """A published News Journal post (task #535): its own title, standfirst, writer, dates, body text and sources, the same words the page shows.
+    `post` is finlit.newsjournal.published_for_seo()."""
+    path = f"news/journal/{post['slug']}"
+    title = f"{post['title']} | FinLit News Journal"
+    if len(title) > 75:
+        title = f"{post['title'][:66].rstrip()}... | {BRAND}" if len(post["title"]) > 66 else f"{post['title']} | {BRAND}"
+    summary = post.get("summary") or ""
+    desc = summary if len(summary) <= 160 else summary[:157].rsplit(" ", 1)[0] + "..."
+    published, updated = post.get("publishedAt"), post.get("updatedAt")
+    article: Dict[str, Any] = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": post["title"][:110], "description": desc, "url": f"{base}/{path}",
+                               "mainEntityOfPage": f"{base}/{path}", "author": {"@type": "Person", "name": post.get("author") or SITE_NAME},
+                               "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base + "/", "logo": {"@type": "ImageObject", "url": base + OG_IMAGE}},
+                               "image": base + OG_IMAGE, "isAccessibleForFree": True, "articleSection": post.get("region") or "Global"}
+    if published:
+        article["datePublished"] = published
+    if updated:
+        article["dateModified"] = updated
+    if post.get("tags"):
+        article["keywords"] = ", ".join(post["tags"])
+    srcs = [s for s in post.get("sources") or [] if s.get("url")]
+    if srcs:
+        article["citation"] = [{"@type": "CreativeWork", "name": s.get("title") or s["url"], "url": s["url"]} for s in srcs[:10]]
+    ld = [_crumbs(base, [("News", "/news"), ("News Journal", "/news/journal"), (post["title"], "/" + path)]), article]
+
+    def day(iso: Any) -> str:
+        return say_day(_day(str(iso)[:10])) if iso else ""
+    parts = [f"By {post['author']}" if post.get("author") else "", f"Published {day(published)}" if published else "",
+             f"updated {day(updated)}" if updated and str(updated)[:10] != str(published or "")[:10] else "", post.get("region") or ""]
+    byline = " · ".join(x for x in parts if x)
+    lead = "".join(f"<p>{_e(p)}</p>" for p in post.get("paragraphs") or [])
+    if srcs:
+        lead += "<h2>Sources</h2><ul>" + "".join(
+            f'<li><a href="{_e(s["url"])}" rel="noopener nofollow" target="_blank">{_e(s.get("title") or s["url"])}</a>'
+            f'{_e(" · " + s["publisher"]) if s.get("publisher") else ""}{_e(" · " + s["date"]) if s.get("date") else ""}</li>' for s in srcs) + "</ul>"
+    lead += '<p><a href="/news/journal">More from the FinLit News Journal</a> · <a href="/news">News and filings</a></p>' + f"<p>{_e(JOURNAL_DISCLAIMER)}</p>"
+    body = _body(post["title"], [summary, byline] if summary else [byline], NAV[:5], path, lead=lead,
+                 lead_links=("/news/journal", "/news", "more from the finlit news journal", "news and filings"))
+    return Rendered(200, _head(base, path, title, desc or post["title"], True, ld, "article"), body, "index", title)
+
+
 def not_found(base: str) -> Rendered:
     return Rendered(404, _head(base, "", f"Page not found | {BRAND}", "This page does not exist.", False, []), "", "noindex", "Page not found")
 
@@ -773,7 +825,8 @@ def inject(index_html: str, r: Rendered) -> str:
 
 # ---------------------------------------------------------------------------------------------------------------- sitemap
 
-def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: date, letters: Tuple[str, ...] = (), funds: Tuple[int, ...] = ()) -> str:
+def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: date, letters: Tuple[str, ...] = (), funds: Tuple[int, ...] = (),
+                journal: Tuple[Tuple[str, Optional[date]], ...] = ()) -> str:
     seen = set()
     rows: List[str] = []
 
@@ -786,7 +839,10 @@ def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: d
     for p in PUBLIC:
         if p == "pricing":
             continue                                  # the same page as /plans, which is the one listed
-        add(p, today, "weekly" if p in ("", "news", "results", "ipo", "fii-dii", "macro") else "monthly", "1.0" if not p else "0.8")
+        add(p, today, "weekly" if p in ("", "news", "news/journal", "results", "ipo", "fii-dii", "macro") else "monthly", "1.0" if not p else "0.8")
+    for slug, changed in journal:                     # task #535: each published News Journal post, dated by its last change
+        if JOURNAL_POST.match(f"news/journal/{slug}"):
+            add(f"news/journal/{slug}", changed, "monthly", "0.6")
     for code in funds:
         add(f"funds/{code}", today, "weekly", "0.5")
     for lt in letters:

@@ -121,19 +121,26 @@ describe("task #448 part 2: the short Your industries view", () => {
   it("the shares line, Count by (Value by default) with its lead and stacked bar, the peer line, and one card per state with time in the state", async () => {
     const sec = await open();
     expect(sec.textContent).toContain("3 industries hold your 4 shares.");
-    await waitFor(() => expect(sec.textContent).toContain("62% of your portfolio value is in industries bouncing back after a deep fall."));
-    expect(sec.textContent).toContain("The rest: 38% below trend.");
+    await waitFor(() => expect(sec.querySelector(".sx-yr-lead")!.textContent).toBe("62% of your portfolio value is in industries bouncing back after a deep fall."));
+    // task #537 (B11, T11): the verdict is one sentence; the whole of it, with the rest, is in the title's i
+    fireEvent.click(within(sec).getByRole("button", { name: "About “How your industries are doing”" }));
+    expect(screen.getByRole("tooltip", { hidden: true }).textContent).toContain("62% of your portfolio value is in industries bouncing back after a deep fall. The rest: 38% below trend.");
     const cb = within(sec).getByRole("group", { name: "Count by" });
     expect(within(cb).getByRole("button", { name: "Value" }).getAttribute("aria-pressed")).toBe("true");
-    expect(sec.querySelector(".sx-vbar")!.getAttribute("aria-label")).toBe("Bouncing back after a deep fall 62%, Below trend 38%");
+    expect([...sec.querySelectorAll(".sx-vbar > i")].map((i) => i.getAttribute("aria-label"))).toEqual(["Bouncing back after a deep fall 62% of your portfolio", "Below trend 38% of your portfolio"]);
     await waitFor(() => expect(sec.querySelector(".sx-peerline")!.textContent).toContain("1 Leader"));
     expect(sec.querySelector(".sx-peerline")!.textContent).toMatch(/1 Leader.*1 In line.*1 Laggard.*1 No label/);   // one Leader, not "1 Leaders"
     const cards = [...sec.querySelectorAll(".sx-yr-card")];
-    expect(cards.map((c) => c.querySelector(".sx-yr-ch")!.textContent)).toEqual([
-      "Bouncing back after a deep fall2 industries · 3 of your shares · 62% of your portfolio", "Below trend1 industry · 1 of your shares · 38% of your portfolio"]);
-    expect(cards[0].textContent).toMatch(/1 week in this state; usually about 2 weeks/);
+    // task #537 (J3): one group per state, its facts as the group's name (the band row went: the state is a column)
+    expect(cards.map((c) => c.getAttribute("aria-label"))).toEqual([
+      "Bouncing back after a deep fall: 2 industries · 3 shares · 62% of portfolio", "Below trend: 1 industry · 1 share · 38% of portfolio"]);
+    expect(sec.querySelector(".sx-yr-ch")).toBeNull();
+    const dur = cards[0].querySelector(".spx-dur")!;                                               // H2: time in a state in words
+    expect(dur.getAttribute("title")).toBe("1 week in this state; usually about 2 weeks");
+    expect(dur.textContent).toBe("1 week in this stateusually about 2 · shorter than usual so far");
     fireEvent.click(within(cb).getByRole("button", { name: "Number of shares" }));
-    expect(sec.textContent).toContain("2 of your 3 industries are bouncing back after a deep fall. 1 is below trend.");
+    expect(sec.querySelector(".sx-yr-lead")!.textContent).toBe("2 of your 3 industries are bouncing back after a deep fall.");
+    expect([...sec.querySelectorAll(".sx-yr-row")].map((r) => r.children[3].querySelector("small")!.textContent)).toEqual(["2 of your shares", "1 of your shares", "1 of your shares"]);
     fireEvent.click(within(sec).getByRole("button", { name: /^Below trend/ }));                        // one state at a time
     expect([...sec.querySelectorAll(".sx-yr-card")]).toHaveLength(1);
     fireEvent.click(within(sec).getByRole("button", { name: "See every column, as a table ▾" }));
