@@ -55,3 +55,10 @@
 .mfu-parts td, .mfu-parts thead th { text-align: left; }
 .mfu-bd .mfu-bdtop { grid-template-columns: minmax(320px, 1fr) minmax(0, 1fr); }
 @media (max-width: 860px) { .mfu-bd .mfu-bdtop { grid-template-columns: 1fr; } }
+/* task #514: the score history's title, its one-line note and its legend keys (a short line, dashed where the chart's line is dashed) */
+.mfu-lines .mfu-lt { margin: 0 0 4px; font: 600 var(--fs-16)/1.35 var(--sans); color: var(--text); }
+.mfu-lines .mfu-ld { margin: 0 0 8px; font-size: var(--fs-13); color: var(--muted); }
+.mfu-lines .mfu-ld:last-child { margin: 8px 0 0; }
+.mfu-lines .mfu-leg { margin-top: 8px; }
+.mfu-leg i.mfu-sw { width: 18px; height: 0; border: 0; border-top: 3px solid; border-radius: 0; background: none; }
+.mfu-lines > .mfu-lt, .mfu-lines > .mfu-lt + .mfu-ld { padding-right: 48px; }   /* clear of the enlarge button in the corner */

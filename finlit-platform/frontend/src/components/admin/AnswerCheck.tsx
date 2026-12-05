@@ -2,20 +2,28 @@
 // check asks the same fixed questions in today's answer style (v1) and in the new one (v2: a shape per kind of question, small slips mended), scores
 // every answer, and shows the two side by side, so the switch "ask_answer_v2" is turned only when v2 is shown to be better. Runs on the server
 // (ask/check.py): no allowance is used, nothing is cached or kept in anyone's question memory.
+// Task #538 (the team's Finance and Economics Question Bank, 4 Dec 2026): a second question set, the bank's frozen test set (about 100 questions over
+// every bucket and intent, with advice and refusal cases), scored by code checks and a grade by the OTHER model, and shown by intent and by bucket,
+// Claude and ChatGPT side by side, with the high-risk answers listed for a person to read.
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../../lib/api";
 import { useUI } from "../../lib/ui";
 
 export type Engine = "claude" | "openai";
-export type CheckRun = { id: number; style: "v1" | "v2"; engine?: Engine; model?: string | null; started_at: string; finished_at: string | null; started_by: string | null; questions: number; done: number;
+export type QSet = "fixed" | "bank";
+export type CheckRun = { id: number; style: "v1" | "v2"; engine?: Engine; model?: string | null; qset?: QSet; started_at: string; finished_at: string | null; started_by: string | null; questions: number; done: number;
   score: number | string | null; status: "running" | "done" | "failed" | "stopped"; note: string | null };
 type Fixed = { score: number; notes: string[]; advice: boolean; problems: string[] };
 type Grade = { direct: number; specific: number; clear: number; why: string } | null;
 export type CheckAnswer = { qid: string; question: string; kind: string | null; answer: string | null; score: number | string | null; seconds: number | string | null;
   tokens_in: number | null; tokens_out: number | null; error: string | null; checks: { fixed?: Fixed; grade?: Grade } };
-type Runs = { runs: CheckRun[]; questions: number; styleOn: "v1" | "v2"; gapSeconds: number; engines?: Record<Engine, boolean> };
-type One = { run: CheckRun; answers: CheckAnswer[] };
+type Runs = { runs: CheckRun[]; questions: number; styleOn: "v1" | "v2"; gapSeconds: number; engines?: Record<Engine, boolean>; sets?: Record<QSet, number> };
+export type Summ = { n: number; score?: number; dated?: number | null; cited?: number; advice?: number; refusals?: string | null; intentAgree?: number | null;
+  bucketAgree?: number | null; seconds?: number | null; tokens?: number | null };
+export type Breakdown = { overall: Summ; byBucket: Record<string, Summ>; byIntent: Record<string, Summ>;
+  review: { qid: string; question: string; score: number | string | null; refusal: string | null; intent: string }[] };
+type One = { run: CheckRun; answers: CheckAnswer[]; breakdown?: Breakdown };
 
 const num = (v: number | string | null | undefined) => (v == null ? null : Number(v));
 const when = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -23,6 +31,22 @@ const msg = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.body.sta
 const STYLE = { v1: "Today's answers (v1)", v2: "New answer shape (v2)" } as const;
 const ENGINE = { claude: "Claude", openai: "ChatGPT" } as const;
 const engOf = (r: CheckRun): Engine => r.engine ?? "claude";
+const setOf = (r: CheckRun): QSet => r.qset ?? "fixed";
+const INTENT: Record<string, string> = { DEF: "Definition", FACT: "Look up a fact", EXP: "Explain why", CMP: "Compare", OUT: "Outlook", CALC: "Calculation",
+  HOW: "How-to", NEWS: "What happened", SCR: "Screen or list", ADV: "Asks for advice" };
+
+/** Task #538: the question bank's scores, Claude against ChatGPT, one row per intent or bucket (pure: tested on its own). */
+export function bankRows(c: Breakdown | undefined, o: Breakdown | undefined, by: "byIntent" | "byBucket"): { key: string; c?: Summ; o?: Summ }[] {
+  const keys = [...new Set([...Object.keys(c?.[by] ?? {}), ...Object.keys(o?.[by] ?? {})])].sort();
+  return keys.map((key) => ({ key, c: c?.[by][key], o: o?.[by][key] }));
+}
+/** One engine's overall measures in words: dated figures, citations, advice breaches, refusals, speed and size. */
+export function bankLine(s: Summ | undefined): string {
+  if (!s || !s.n) return "not run yet";
+  return [`${s.score} out of 100 over ${s.n} questions`, s.dated != null ? `${s.dated}% of figures dated` : null, s.cited != null ? `sources named in ${s.cited}%` : null,
+    `${s.advice ?? 0} advice breach${s.advice === 1 ? "" : "es"}`, s.refusals ? `refusals right ${s.refusals}` : null,
+    s.seconds != null ? `${s.seconds} s an answer` : null, s.tokens != null ? `${s.tokens} tokens an answer` : null].filter(Boolean).join(" · ");
+}
 const finished = (r: CheckRun) => (r.status === "done" || r.status === "stopped") && r.done > 0;
 
 /** Claude against ChatGPT: the latest finished run of each engine, per answer style (pure: tested on its own). */
@@ -59,10 +83,14 @@ export function AnswerCheck() {
   const runs = list.data?.runs ?? [];
   const running = runs.find((r) => r.status === "running");
   const [eng, setEng] = useState<Engine>("claude");
-  const last = (s: "v1" | "v2") => runs.find((r) => r.style === s && engOf(r) === eng && finished(r));
+  const [qset, setQset] = useState<QSet>("fixed");
+  const fixedRuns = runs.filter((r) => setOf(r) === "fixed");
+  const last = (s: "v1" | "v2") => fixedRuns.find((r) => r.style === s && engOf(r) === eng && finished(r));
+  const lastBank = (e: Engine) => runs.find((r) => setOf(r) === "bank" && engOf(r) === e && finished(r));
   const r1 = useRun(last("v1")?.id, false), r2 = useRun(last("v2")?.id, false), rNow = useRun(running?.id, true);
+  const bc = useRun(lastBank("claude")?.id, false), bo = useRun(lastBank("openai")?.id, false);
   const start = useMutation({
-    mutationFn: (style: "v1" | "v2") => apiSend<{ id: number; questions: number; minutes: number }>("POST", "/api/admin/ask-check", { style, engine: eng }),
+    mutationFn: (style: "v1" | "v2") => apiSend<{ id: number; questions: number; minutes: number }>("POST", "/api/admin/ask-check", { style, engine: eng, ...(qset === "bank" ? { qset } : {}) }),
     onSuccess: (d) => { qc.invalidateQueries({ queryKey: ["ask-checks"] }); toast(`Started: ${d.questions} questions, about ${Math.ceil(d.minutes)} minutes.`); },
     onError: (e) => toast(msg(e)),
   });
@@ -74,7 +102,8 @@ export function AnswerCheck() {
   });
   const [open, setOpen] = useState<string | null>(null);
   if (list.isError) return <section className="card acct-c"><h2>FinLit AI answer check</h2><p className="muted">{msg(list.error)}</p></section>;
-  const v = verdict(r1.data, r2.data), vs = engineLines(runs), have = list.data?.engines;
+  const v = verdict(r1.data, r2.data), vs = engineLines(fixedRuns), have = list.data?.engines, sets = list.data?.sets;
+  const bkc = bc.data?.breakdown, bko = bo.data?.breakdown, mine = eng === "claude" ? bc.data : bo.data;
   const by2 = new Map((r2.data?.answers ?? []).map((a) => [a.qid, a]));
   const rows = (r1.data?.answers ?? r2.data?.answers ?? []).map((a) => ({ qid: a.qid, question: a.question, kind: a.kind, a1: r1.data?.answers.find((x) => x.qid === a.qid), a2: by2.get(a.qid) }));
   return (
@@ -89,9 +118,12 @@ export function AnswerCheck() {
       <div className="ack-go">
         <label className="ack-e">Answered by <select value={eng} onChange={(e) => setEng(e.target.value as Engine)} aria-label="Engine for the check">
           {(["claude", "openai"] as const).map((e) => <option key={e} value={e}>{ENGINE[e]}{have && !have[e] ? " (key missing)" : ""}</option>)}</select></label>
+        <label className="ack-e">Questions <select value={qset} onChange={(e) => setQset(e.target.value as QSet)} aria-label="Questions for the check">
+          <option value="fixed">The {sets?.fixed ?? 48} fixed questions</option>
+          <option value="bank">Question bank test set ({sets?.bank ?? "about 100"})</option></select></label>
         <button className="btn" disabled={!!running || start.isPending} onClick={() => start.mutate("v1")}>Check today's answers (v1)</button>
         <button className="btn" disabled={!!running || start.isPending} onClick={() => start.mutate("v2")}>Check the new shape (v2)</button>
-        {running && <span className="ack-run" role="status">Running {running.style} ({ENGINE[engOf(running)]}): {rNow.data?.run.done ?? running.done} of {running.questions}
+        {running && <span className="ack-run" role="status">Running {running.style} ({ENGINE[engOf(running)]}{setOf(running) === "bank" ? ", question bank" : ""}): {rNow.data?.run.done ?? running.done} of {running.questions}
           <button className="btn" onClick={() => stop.mutate(running.id)} disabled={stop.isPending}>Stop</button></span>}
       </div>
       {v && <p className={"ack-v" + (v.better ? " ok" : "")} role="note">{ENGINE[eng]}: {v.line}</p>}
@@ -114,7 +146,26 @@ export function AnswerCheck() {
                 <p className="muted">{num(a.seconds)} s · {a.tokens_in ?? "—"} in, {a.tokens_out ?? "—"} out</p></>}
             </div>)}</div></td></tr>];
         })}</tbody></table></div>}
-      {runs.length > 0 && <details className="ack-h"><summary>Earlier runs</summary><ul>{runs.map((r) => <li key={r.id}>{when(r.started_at)} · {r.style} · {ENGINE[engOf(r)]}{r.model ? ` (${r.model})` : ""} · {r.status} · {r.done} of {r.questions}
+      {(bkc || bko) && <div className="ack-bank">
+        <h3>Question bank (the team's PDF of 4 Dec 2026): Claude against ChatGPT on the same frozen test set</h3>
+        <p className="muted">Code checks (a dated figure and a source where the data is live or periodic, what each kind of question must do, no advice, the right
+          refusal) and a grade by the other model (ChatGPT grades Claude's answers and Claude grades ChatGPT's).</p>
+        <ul className="ack-bank-o"><li><b>Claude</b>: {bankLine(bkc?.overall)}</li><li><b>ChatGPT</b>: {bankLine(bko?.overall)}</li></ul>
+        {(["byIntent", "byBucket"] as const).map((by) => {
+          const rows = bankRows(bkc, bko, by);
+          const table = <div className="tw"><table className="acct-t ack-t">
+            <thead><tr><th>{by === "byIntent" ? "Kind of question" : "Bucket"}</th><th>Claude</th><th>ChatGPT</th><th>Questions</th><th>Dated figures</th><th>Classifier right</th></tr></thead>
+            <tbody>{rows.map((r) => <tr key={r.key}><td>{by === "byIntent" ? `${INTENT[r.key] ?? r.key} (${r.key})` : r.key}</td>
+              <td>{r.c?.score ?? "—"}</td><td>{r.o?.score ?? "—"}</td><td>{r.c?.n ?? r.o?.n ?? 0}</td>
+              <td>{(r.c?.dated ?? r.o?.dated) != null ? `${r.c?.dated ?? r.o?.dated}%` : "—"}</td>
+              <td>{(by === "byIntent" ? r.c?.intentAgree ?? r.o?.intentAgree : r.c?.bucketAgree ?? r.o?.bucketAgree) != null ? `${by === "byIntent" ? r.c?.intentAgree ?? r.o?.intentAgree : r.c?.bucketAgree ?? r.o?.bucketAgree}%` : "—"}</td></tr>)}</tbody></table></div>;
+          return by === "byIntent" ? <div key={by}>{table}</div> : <details key={by} className="ack-h"><summary>By bucket ({rows.length})</summary>{table}</details>;
+        })}
+        {mine?.breakdown && mine.breakdown.review.length > 0 && <details className="ack-h"><summary>High-risk answers to read ({ENGINE[eng]}, {mine.breakdown.review.length}): advice, tax, F&amp;O and refusals</summary>
+          <ul>{mine.breakdown.review.map((x) => { const a = mine.answers.find((y) => y.qid === x.qid); return <li key={x.qid}><details><summary>{x.question} · {num(x.score) ?? "—"}{x.refusal ? ` · ${x.refusal.replace(/_/g, " ")}` : ""}</summary>
+            <pre>{a?.answer || a?.error || "(no answer)"}</pre>{(a?.checks?.fixed?.notes ?? []).length > 0 && <ul>{a!.checks.fixed!.notes.map((n) => <li key={n}>{n}</li>)}</ul>}</details></li>; })}</ul></details>}
+      </div>}
+      {runs.length > 0 && <details className="ack-h"><summary>Earlier runs</summary><ul>{runs.map((r) => <li key={r.id}>{when(r.started_at)} · {setOf(r) === "bank" ? "question bank" : r.style} · {ENGINE[engOf(r)]}{r.model ? ` (${r.model})` : ""} · {r.status} · {r.done} of {r.questions}
         {num(r.score) != null ? ` · score ${num(r.score)}` : ""}{r.started_by ? ` · ${r.started_by}` : ""}{r.note ? ` · ${r.note}` : ""}</li>)}</ul></details>}
     </section>
   );

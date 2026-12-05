@@ -33,3 +33,6 @@ f00b5ae2bf16a44913da3100ea42a8c700bd81ae:finlit-platform/frontend/src/lib/__fixt
 10416ea8dd0764904aca90b0b091904d85501af6:finlit-platform/frontend/public/demo/RELIANCE/ratios.json:generic-api-key:1
 10416ea8dd0764904aca90b0b091904d85501af6:finlit-platform/frontend/src/lib/mf.ts:generic-api-key:339
 10416ea8dd0764904aca90b0b091904d85501af6:finlit-platform/frontend/src/lib/prefs.ts:generic-api-key:46
+# Reviewed false positive in commit 9dc6be62 (task #522, 5 Dec): the minified query-language ratio-name fixture; its "key" values are
+# ratio field names such as market_cap, not credentials.
+9dc6be62a2979a5512f34198ce413dd7daa09676:finlit-platform/frontend/src/lib/__fixtures__/ql-ratio-names-522.json:generic-api-key:1
