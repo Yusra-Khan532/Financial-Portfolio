@@ -19,8 +19,8 @@ import {
 import { Wallet, BoxChip, Cards, InsideLine, Scroll, Section, Spark, StateChip, Tip, useAccount, useShowAll } from "./Common";
 import { coTitle, shortLabel } from "../../../lib/companyLabel";
 import { SxFold } from "./PulseLayout";
-import { MySectorsAlert, YourShort, usePeerLabels } from "./YourSectors";
-import type { HeldShare } from "../../../lib/yourSectors";
+import { MySectorsAlert, PeerPills, YourShort, usePeerLabels, useShareNames } from "./YourSectors";
+import { allValued, yourGroups, yourLead, type HeldShare } from "../../../lib/yourSectors";
 import { valueBasis, valueNote } from "../../../lib/rotation449";
 import { AlertBell } from "./SectorAlert";
 import { StandoutTable } from "./StandoutTable";
@@ -139,15 +139,6 @@ const names8 = (xs: string[]) => (xs.length > 8 ? `${xs.slice(0, 8).join(", ")} 
 // ------------------------------------------------------------------------------------------------ How your industries are doing
 type Membership = { groups: Record<string, { slug: string; name: string }> };
 type Src = "hold" | "watch" | "both";
-/** The share pills of one row: at most three show, "+N" opens the rest; watchlist shares have a dashed outline (task #333, polish 1 and 9: symbol only). */
-function Pills({ syms }: { syms: { symbol: string; wl: boolean }[] }) {
-  const [open, setOpen] = useState(false);
-  const shown = open ? syms : syms.slice(0, 3);
-  return (
-    <div className="sp-mine">{shown.map((x) => <Link key={x.symbol} to={`/stocks/${x.symbol}`} className={"sp-sym" + (x.wl ? " sx-wl" : "")} title={x.wl ? `${x.symbol} (watchlist)` : x.symbol}>{x.symbol}</Link>)}
-      {syms.length > 3 && <button type="button" className="sx-pmore" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "fewer" : `+${syms.length - 3}`}</button>}</div>
-  );
-}
 export function YourIndustries({ b, h, symbols, signedIn, heldShares = [] }: { b: Board; h: SectorHistory | undefined; symbols: string[]; signedIn: boolean;
   /** task #448 (06): the member's shares with quantity, last close and group, for value */ heldShares?: HeldShare[] }) {
   // task #333 (file 30, addition 6): the switch My portfolio · My watchlist · Both; every row shown; a bell in its own last column (addition 5); no shares and no
@@ -175,7 +166,7 @@ export function YourIndustries({ b, h, symbols, signedIn, heldShares = [] }: { b
   const count = cur === "hold" && !vNote?.off ? by : "count";
   const bySym = new Map(heldShares.map((x) => [x.symbol, x]));
   const srcShares: HeldShare[] = pick.map((sym) => ({ symbol: sym, qty: cur === "watch" ? 0 : bySym.get(sym)?.qty ?? 0, price: bySym.get(sym)?.price ?? null, slug: q.data?.groups[sym]?.slug ?? null }));
-  const labels = usePeerLabels(mine.map((r) => r.slug));
+  const labels = usePeerLabels(mine.map((r) => r.slug)), names = useShareNames(mine.map((r) => r.slug));
   const wlOnly = new Set(watchSyms.filter((x) => !own.has(x)));
   const inGroups = srcShares.filter((x) => x.slug && mine.some((r) => r.slug === x.slug)).length;
   const sharesWord = cur === "watch" ? "watchlist shares" : "shares";
@@ -183,28 +174,34 @@ export function YourIndustries({ b, h, symbols, signedIn, heldShares = [] }: { b
     ? tw(`${mine.length} ${mine.length === 1 ? "industry holds" : "industries hold"} your ${pick.length} ${pick.length === 1 ? sharesWord.replace("shares", "share") : sharesWord}.`)
     : tw(`${mine.length} ${mine.length === 1 ? "industry holds" : "industries hold"} ${inGroups} of your ${pick.length} ${sharesWord} (${pick.length - inGroups} ${pick.length - inGroups === 1 ? "has" : "have"} no NSE industry).`);
   const tableRows = allRows ? mine : mine.slice(0, 8);
+  // task #537 (B11, T11): the verdict is one sentence over the bar; the whole of it, with the rest, is in the title's i
+  const nounW = wordsShow() === "sectors" ? "sector" : "industry";
+  const lead = mine.length ? yourLead(yourGroups(b.rows, srcShares, h), srcShares, count, nounW, allValued(srcShares)) : null;
+  // task #537 (B11): the toolbar row in the header: Sectors of (My portfolio · My watchlist · Both) and Count by (Value · Number of shares)
+  const bar = !empty ? <div className="spx-h-bar"><div className="spx-ctl">
+    <div className="sx-src" role="group" aria-label="Which shares"><span>{tw("Industries of")}</span>
+      <button type="button" aria-pressed={cur === "hold"} onClick={() => setSrc("hold")}>My portfolio <small>{symbols.length} {symbols.length === 1 ? "share" : "shares"}</small></button>
+      <button type="button" aria-pressed={cur === "watch"} onClick={() => setSrc("watch")}>My watchlist <small>{watchSyms.length} {watchSyms.length === 1 ? "share" : "shares"}</small></button>
+      <button type="button" aria-pressed={cur === "both"} onClick={() => setSrc("both")}>Both</button></div>
+    {cur === "hold" && <span className="sx-countby" role="group" aria-label="Count by"><span>Count by<Tip label="About “Count by”" text="Value weighs each share by what you hold in it (quantity × last close). Number of shares counts every share once, whatever its size." /></span>
+      <button type="button" aria-pressed={count === "value"} disabled={!!vNote?.off} onClick={() => setBy("value")}>Value</button><button type="button" aria-pressed={count === "count"} onClick={() => setBy("count")}>Number of shares</button></span>}
+  </div></div> : undefined;
   return (
-    <Section id="sx-yours" title={tw("How your industries are doing")} help={tw("Your industries: the NSE industries of the shares in your portfolio or on your watchlist. Each one's state today, how it compares with other industries (Sector Rotation) and how many of its stocks have been rising over 6 months.")}
-      sub={sharesLine} right={mine.length ? <MySectorsAlert count={mine.length} /> : undefined}
+    <Section id="sx-yours" title={tw("How your industries are doing")} help={tw("Your industries: the NSE industries of the shares in your portfolio or on your watchlist. Each one's state today, how it compares with other industries (Sector Rotation) and how many of its stocks have been rising over 6 months.") + (lead && !table ? ` ${lead.b}${lead.rest}` : "")}
+      sub={sharesLine} right={mine.length ? <MySectorsAlert count={mine.length} short /> : undefined} bar={bar}
       why={tw("A share rarely swims against its whole industry for long. Knowing whether your industries are rising or falling tells you what your shares are up against.")}>
       {empty ? (
         <div className="sx-empty" data-testid="your-empty"><b>{tw("Your industries will show here")}</b>
           <p>{tw("Add the shares you hold, or build a watchlist, and this box shows which of your industries are rising, falling, leading or lagging.")}</p>
           <p><Link className="sx-go" to={signedIn ? "/portfolio" : "/login?next=/portfolio"}>Add my shares</Link><Link className="sx-go2" to="/watchlists">Open my watchlist</Link></p></div>
       ) : <>
-        <div className="sx-src" role="group" aria-label="Which shares"><span>{tw("Industries of")}</span>
-          <button type="button" aria-pressed={cur === "hold"} onClick={() => setSrc("hold")}>My portfolio <small>{symbols.length} {symbols.length === 1 ? "share" : "shares"}</small></button>
-          <button type="button" aria-pressed={cur === "watch"} onClick={() => setSrc("watch")}>My watchlist <small>{watchSyms.length} {watchSyms.length === 1 ? "share" : "shares"}</small></button>
-          <button type="button" aria-pressed={cur === "both"} onClick={() => setSrc("both")}>Both</button>
-          {cur === "hold" && <span className="sx-countby" role="group" aria-label="Count by"><span>Count by<Tip label="About “Count by”" text="Value weighs each share by what you hold in it (quantity × last close). Number of shares counts every share once, whatever its size." /></span>
-            <button type="button" aria-pressed={count === "value"} disabled={!!vNote?.off} onClick={() => setBy("value")}>Value</button><button type="button" aria-pressed={count === "count"} onClick={() => setBy("count")}>Number of shares</button></span>}</div>
         {cur === "hold" && vNote && (vNote.off || count === "value") && <p className="sp-note sx-cbwhy">{vNote.text}{/add quantities|left out/.test(vNote.text) && <> <Link to="/portfolio">Add quantities</Link></>}</p>}
         {q.isLoading ? <div className="sx-skel" style={{ height: 120 }} role="status" aria-label={tw("Loading your industries")} />
           : !pick.length ? <p className="sp-empty">{cur === "hold" ? "Your portfolio has no shares yet." : "Your watchlist has no shares yet."}</p>
           : !mine.length ? <p className="sp-empty">None of these {pick.length} {tw("shares is in an industry with a reading today: NSE has not given them an industry, or their industry has too few counted stocks.")}</p>
           : <>
             {cur === "hold" && <Cards items={yourCards(b.rows, portfolioHeld).slice(0, 1)} />}{/* the callout is about the portfolio, so it shows only on My portfolio */}
-            {!table && <YourShort b={b} h={h} held={srcShares} by={count} labels={labels} labelOf={(k) => WORD[k]} wlSet={wlOnly} />}
+            {!table && <YourShort b={b} h={h} held={srcShares} by={count} labels={labels} names={names} labelOf={(k) => WORD[k]} wlSet={wlOnly} />}
             <p className="sx-tbl-toggle"><button type="button" className="sx-tlink" aria-expanded={table} onClick={() => setTable(!table)}>{table ? "Back to the short view ▴" : "See every column, as a table ▾"}</button></p>
             {table && <><Scroll label={tw("your industries")}><table className="sp-tb sp-yours">
               <thead><tr><th scope="col">{tw("Industry and your shares")}</th><th scope="col">Its state today<Tip label="About “Its state today”" text={tw("The industry's state at the latest close: below trend, bouncing back, rising together or losing steam.")} /></th>
@@ -214,7 +211,7 @@ export function YourIndustries({ b, h, symbols, signedIn, heldShares = [] }: { b
               <tbody>{tableRows.map((r) => {
                 const m = meansForYou(r), syms = held.filter((x) => x.slug === r.slug).map((x) => ({ symbol: x.symbol, wl: !own.has(x.symbol) })), up = risingOf(r);
                 return (<tr key={r.slug}>
-                  <td><Link className="sp-ind" to={gl(r.slug)}>{short(r.name)}</Link><Pills syms={syms} /></td>
+                  <td><Link className="sp-ind" to={gl(r.slug)}>{short(r.name)}</Link><PeerPills syms={syms.map((x) => ({ symbol: x.symbol, wl: x.wl }))} labels={labels} names={names} groupName={short(r.name)} /></td>
                   <td><StateChip k={keyOf(r)} /></td>
                   <td><BoxChip corner={r.rotation?.corner} />{r.rotation?.rank != null && <small className="sp-rank">rank {r.rotation.rank} of {r.rotation.ranked}</small>}</td>
                   <td><span className="sp-sparkc"><Spark values={spark(r.slug)} label={`${short(r.name)}: stocks rising over 6 months`} /><span className="sp-of"><b>{up ?? "–"} of {r.stocks_counted}</b><small>stocks rising</small></span></span></td>

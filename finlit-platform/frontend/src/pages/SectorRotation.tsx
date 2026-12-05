@@ -11,6 +11,7 @@ import { useQueries, useQuery } from "@tanstack/react-query";
 import { useDocTitle } from "../lib/title";
 import { useAuth } from "../lib/auth";
 import { usePortfolio } from "../lib/portfolio";
+import { shortName } from "../lib/companyLabel";
 import { useWatchlist } from "../lib/watchlist";
 import { ApiError, apiGet, useQuotesFor } from "../lib/api";
 import { failureText, useRotationMap } from "../lib/rotation";
@@ -130,6 +131,12 @@ function SectorRotationBody() {
     pages.forEach((p) => (p.data?.stocks ?? []).forEach((s) => out.set(s.symbol.toUpperCase(), s.peer_label ?? null)));
     return out;
   }, [peerSig]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // task #537 (J4): your own shares show the ticker only, with the company's short name on hover, from the same stock lists
+  const names = useMemo(() => {
+    const out = new Map<string, string>();
+    pages.forEach((p) => (p.data?.stocks ?? []).forEach((s) => { const n = shortName(s.name); if (n && n.toUpperCase() !== s.symbol.toUpperCase()) out.set(s.symbol.toUpperCase(), n); }));
+    return out;
+  }, [peerSig]);   // eslint-disable-line react-hooks/exhaustive-deps
   const shareInfo = useMemo(() => new Map([...ms.held].map(([k, v]) => [k, v.map((sym): ShareInfo => ({ sym, peer: peers.get(sym) ?? null }))])), [ms, peers]);
   const [whyOpen] = useState(firstVisit);
   const [allTab, setAllTab] = useBoxTab("all", params, setParams), [chgTab, setChgTab] = useBoxTab("chg", params, setParams);
@@ -213,7 +220,7 @@ function SectorRotationBody() {
       {m && view === "simple" && <>
         <div ref={bar} className="r49-barslot"><StepBar steps={steps} cur={cur} all={all} dots={dots} onGo={go} onAll={flipAll} /></div>
         <Step {...sp} id="today"><TodayNew m={m} mine={mine} pulse={pulse} you={you} sectors={sectors} noShares={nShares === 0} signedIn={!!user} share={f?.share} onLabels={() => setAsk("labels")} onFour={() => { go("all"); setAllTab("four"); }} /></Step>
-        {nShares > 0 && <Step {...sp} id="yours"><YourNew m={m} ms={ms} pulse={pulse} signedIn={!!user} sectors={sectors} whyOpen={whyOpen} peers={peers} share={f?.share ?? new Map()} total={{ held: heldSyms.length, watched: watchSyms.length }} count={{ value, held: ms.held, none: basis.none, peers, basis }} /></Step>}
+        {nShares > 0 && <Step {...sp} id="yours"><YourNew m={m} ms={ms} pulse={pulse} signedIn={!!user} sectors={sectors} whyOpen={whyOpen} peers={peers} share={f?.share ?? new Map()} total={{ held: heldSyms.length, watched: watchSyms.length }} count={{ value, held: ms.held, none: basis.none, peers, basis }} names={names} /></Step>}
         <Step {...sp} id="all"><div className="sx-box" data-box="all" id="sx-all">
           <TabGroup inHead className="sx-bar" title={allName} noun="ways to look" hint="press one" label={allName} next={false} value={allTab} onChange={setAllTab} views={[
             { key: "four", label: "Four boxes", content: <FourBoxes m={m} mine={mine} wal={wal} /> },

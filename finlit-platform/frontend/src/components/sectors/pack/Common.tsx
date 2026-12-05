@@ -202,7 +202,8 @@ export function Why({ children }: { children: ReactNode }) {
 }
 
 /** A pack section: the white rounded panel, the serif title with its (i), the line under it, and Hide / Show when `hide` names it. */
-export function Section({ id, title, help, how, sub, why, hide, right, info, follow, children }: { id: string; title: string; help?: string; how?: string; sub?: ReactNode; why?: ReactNode; hide?: boolean; right?: ReactNode;
+export function Section({ id, title, help, how, sub, why, hide, right, info, follow, bar, children }: { id: string; title: string; help?: string; how?: string; sub?: ReactNode; why?: ReactNode; hide?: boolean; right?: ReactNode;
+  /** task #537 (B11): a toolbar row in the header, under the title row (Your sectors: Sectors of, Count by) */ bar?: ReactNode;
   /** task #537 (S1): a second section in the same view (spx-follow: a smaller header, no step number) */ follow?: boolean;
   /** task #391: the page's own i button in place of this plain i (All my investments) */ info?: ReactNode; children: ReactNode }) {
   const fold = useContext(WhyFold), mode = useContext(TtkMode);
@@ -214,7 +215,7 @@ export function Section({ id, title, help, how, sub, why, hide, right, info, fol
   const body = (
     <section className={"sp-sec" + (follow ? " spx-follow" : "")} aria-labelledby={id}>
       <SecH id={id} title={<>{title}{info ?? (help && <Tip text={help} how={how} label={`About “${title}”`} />)}</>} sub={sub && <p className="sp-sub">{sub}</p>}
-        tools={tools ? <div className="sx-tools">{why && <button type="button" className="sx-whyb" aria-expanded={whyOpen} aria-controls={id + "-why"} onClick={() => setWhyOpen(!whyOpen)}>Why it matters {whyOpen ? "▴" : "▾"}</button>}{right}<span className="sx-ttk-slot" ref={setSlot} /></div> : right} />
+        tools={tools ? <div className="sx-tools">{why && <button type="button" className="sx-whyb" aria-expanded={whyOpen} aria-controls={id + "-why"} onClick={() => setWhyOpen(!whyOpen)}>Why it matters {whyOpen ? "▴" : "▾"}</button>}{right}<span className="sx-ttk-slot" ref={setSlot} /></div> : right} after={bar} />
       {why && (tools ? whyOpen && <p className="sx-why-x" id={id + "-why"}>{why}</p> : <Why>{why}</Why>)}
       <TtkSlot.Provider value={slot}>{children}</TtkSlot.Provider>
     </section>

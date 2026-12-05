@@ -140,3 +140,44 @@ export type PeerWord = "Leader" | "In line" | "Laggard" | null;
 const PEER_ORDER: Record<string, number> = { Leader: 0, "In line": 1, Laggard: 2 };
 /** Leaders first, then In line, Laggard and No label (04 §2). */
 export const byPeer = <T extends { label: PeerWord }>(xs: T[]): T[] => [...xs].sort((a, b) => (PEER_ORDER[a.label ?? ""] ?? 3) - (PEER_ORDER[b.label ?? ""] ?? 3));
+
+// ------------------------------------------------------------------------------------------------ task #537 (dev pack 47 v4.4: B11, H2, J3, J4)
+/** H2: time in a state (or box) as words. "3 weeks in this state", then "usually about 2 · longer than usual" (about the usual, shorter than usual so far,
+ *  twice the usual or more). `label` keeps the page's own sentence ("3 weeks in this state; usually about 2 weeks") for screen readers and the hover title.
+ *  `tint` is true only for twice the usual or more (H2: "which is also tinted"). A run that covers the whole history ("N+ weeks") is at least N + 1 weeks. */
+export type StayVs = "longer" | "about" | "shorter" | "twice";
+export const STAY_VS: Record<StayVs, string> = { longer: "longer than usual", about: "about the usual", shorter: "shorter than usual so far", twice: "twice the usual or more" };
+export type Stay = { now: string; usual: string | null; vs: StayVs | null; label: string; tint: boolean };
+export function stayWords(t: { weeks: number; whole: boolean } | null, usual: number | undefined, kind: "state" | "box" = "state"): Stay | null {
+  if (!t) return null;
+  const now = (t.whole ? `${t.weeks}+ weeks` : weeksWord(t.weeks)) + ` in this ${kind}`;
+  if (usual == null || !(usual > 0)) return { now, usual: null, vs: null, label: now, tint: false };
+  const w = t.whole ? t.weeks + 1 : t.weeks;
+  const vs: StayVs = w >= 2 * usual ? "twice" : w > usual ? "longer" : w === usual ? "about" : "shorter";
+  return { now, usual: `usually about ${usual} · ${STAY_VS[vs]}`, vs, label: `${now}; usually about ${weeksWord(usual)}`, tint: vs === "twice" };
+}
+
+/** H2 "Both pages, read together": the grouping of Momentum and strength. Turning up now (bouncing back, after a deep fall too, or rising together) and ahead
+ *  over 6 months: strong on both pages; turning up now but behind, or ahead but losing steam / below trend now: mixed; not rising now and behind: weak on both
+ *  pages. No clear signal now says only where it stands over 6 months. A sector with no box yet (or in the middle) has no line. */
+export type Both = { tone: "good" | "mixed" | "bad"; b: string; text: string };
+export function bothPages(k: StateKey | null | undefined, corner: string | null | undefined, noun: "sector" | "industry" | "group" = "sector"): Both | null {
+  if (!k || !corner || corner === "middle") return null;
+  const ns = noun === "industry" ? "industries" : noun === "group" ? "groups" : "sectors";
+  const ahead = corner === "ahead_gaining" || corner === "ahead_slowing";
+  const up = k === "crash" || k === "bouncing" || k === "rising", down = k === "losing" || k === "sold_off";
+  const nowWord = WORD[k].toLowerCase();
+  if (up && ahead) return { tone: "good", b: "Strong on both pages", text: `turning up now, and ahead of other ${ns} over 6 months` };
+  if (up) return { tone: "mixed", b: "Mixed", text: `turning up now, but still behind other ${ns} over 6 months` };
+  if (down && ahead) return { tone: "mixed", b: "Mixed", text: `ahead over 6 months, but ${nowWord} now` };
+  if (down) return { tone: "bad", b: "Weak on both pages", text: `${nowWord} now, and behind other ${ns} over 6 months` };
+  return { tone: "mixed", b: "No clear signal now", text: `${ahead ? "ahead" : "behind"} over 6 months` };
+}
+
+/** T12: the rank line of a row, best rank at the right. `was` (4 weeks ago) and `now` as % from the left; the stretch between them, up or down. */
+export function rankLine(rank: number | null | undefined, ranked: number | null | undefined, change4w: number | null | undefined) {
+  if (rank == null || ranked == null || ranked < 2) return null;
+  const pos = (r: number) => Math.round(((ranked - Math.min(ranked, Math.max(1, r))) / (ranked - 1)) * 1000) / 10;
+  const was = change4w != null ? rank + change4w : rank, now = pos(rank), then = pos(was);
+  return { now, was: then, left: Math.min(now, then), width: Math.round(Math.abs(now - then) * 10) / 10, dir: change4w == null || change4w === 0 ? null : change4w > 0 ? "up" as const : "dn" as const };
+}

@@ -46,6 +46,8 @@ const yours = async () => {
   fireEvent.click(screen.getByRole("button", { name: /^2 Your groups/ }));
   return document.querySelector('[data-r49-step="yours"]') as HTMLElement;
 };
+/** The section title's i, opened: its text (task #537, T11: the verdict's rest is there). */
+const titleTip = (step: HTMLElement) => { fireEvent.click(within(step).getByRole("button", { name: /^About “How your .* compare”$/ })); return screen.getByRole("tooltip", { hidden: true }).textContent ?? ""; };
 const name = (symbol: string): H => ({ id: symbol, symbol, qty: 1, price: 0 });                  // a name added without a quantity: kept as 1 share, not owned
 const buy = (symbol: string, qty: number): H => ({ id: symbol, symbol, qty, price: 1, owned: true });
 
@@ -57,9 +59,12 @@ describe("the Gold check: Count by Value", () => {
     const value = within(g).getByRole("button", { name: "Value" });
     expect(value.hasAttribute("disabled")).toBe(true);
     expect(within(g).getByRole("button", { name: "Number of shares" }).getAttribute("aria-pressed")).toBe("true");
-    expect(g.textContent).toContain("None of your 4 shares has a quantity yet: add quantities in My portfolio to count by value. Until then each share counts once.");
-    expect(within(g).getByRole("link", { name: "Add quantities" }).getAttribute("href")).toBe("/portfolio");
-    expect(step.querySelector(".r49-lead")?.textContent).toBe("1 of your 2 groups is ahead and gaining. 1 is ahead but slowing.");
+    // task #537 (B11): Count by sits in the header's toolbar row; its reason is the line under the header
+    const why = step.querySelector("p.r49-cbwhy") as HTMLElement;
+    expect(why.textContent).toContain("None of your 4 shares has a quantity yet: add quantities in My portfolio to count by value. Until then each share counts once.");
+    expect(within(why).getByRole("link", { name: "Add quantities" }).getAttribute("href")).toBe("/portfolio");
+    expect(step.querySelector(".r49-lead")?.textContent).toBe("1 of your 2 groups is ahead and gaining.");
+    expect(titleTip(step)).toContain("1 of your 2 groups is ahead and gaining. 1 is ahead but slowing.");
     expect(step.textContent).not.toMatch(/portfolio value|of your portfolio|of the value counted|0\.0%/);
     const fy = screen.getByTestId("for-you");
     expect(fy.querySelector(".spx-pf2")).toBeNull();                                               // For you this week: no value figure either (task #537: the line became a figure)
@@ -71,7 +76,8 @@ describe("the Gold check: Count by Value", () => {
     const g = within(step).getByRole("group", { name: "Count by" });
     expect(within(g).getByRole("button", { name: "Value" }).getAttribute("aria-pressed")).toBe("true");
     // value: pharma 10 × 100 = 1,000, aerospace 2 × 250 = 500 → 67% · 33%; CIPLA and NOGROUP have no quantity
-    expect(step.querySelector(".r49-lead")?.textContent).toBe("67% of the value counted is in groups that are ahead and gaining. The rest: 33% ahead but slowing.");
+    expect(step.querySelector(".r49-lead")?.textContent).toBe("67% of the value counted is in groups that are ahead and gaining.");
+    expect(titleTip(step)).toContain("67% of the value counted is in groups that are ahead and gaining. The rest: 33% ahead but slowing.");   // task #537 (T11): the rest in the i
     expect(step.querySelector("p.r49-cbwhy")?.textContent).toBe("Value counts 2 of your 4 shares, the ones with a quantity and a last close. The other 2 have no quantity yet (CIPLA and NOGROUP), so they are left out. That includes the share with no NSE industry (NOGROUP), so its value is not known. Add quantities");
     expect(step.textContent).not.toMatch(/0\.0%|of your portfolio/);
     expect(step.textContent).toContain("of the value counted");
@@ -82,7 +88,8 @@ describe("the Gold check: Count by Value", () => {
   it("every share has a quantity: 'your portfolio value', the no-industry share by its own value, and no note", async () => {
     st.holdings = [buy("SUNPHARMA", 10), buy("CIPLA", 5), buy("DIXON", 2), buy("NOGROUP", 1)];
     const step = await yours();
-    expect(step.querySelector(".r49-lead")?.textContent).toBe("60% of your portfolio value is in groups that are ahead and gaining. The rest: 20% ahead but slowing and 20% with no NSE industry.");
+    expect(step.querySelector(".r49-lead")?.textContent).toBe("60% of your portfolio value is in groups that are ahead and gaining.");
+    expect(titleTip(step)).toContain("60% of your portfolio value is in groups that are ahead and gaining. The rest: 20% ahead but slowing and 20% with no NSE industry.");
     expect(step.querySelector(".r49-cbwhy")).toBeNull();
   });
 });
