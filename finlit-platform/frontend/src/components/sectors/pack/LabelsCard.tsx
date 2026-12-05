@@ -13,10 +13,10 @@ export function LabelsCard({ n, rotationFirst = false, held = true }: { n: "sect
       <dl>
         <div><dt>Rising together</dt><dd>Most of the {n}'s stocks are above their short, medium and longer-term price levels. The rise is broad, not carried by a few names.</dd></div>
         <div><dt>Bouncing back</dt><dd>After a fall, most of the {n}'s stocks turned up together within a few days. It is the first sign of a recovery, and it can still fade.</dd></div>
-        <div><dt>Bouncing back after a crash</dt><dd>The same broad bounce, but after a deep fall in which almost every stock in the {n} hit a new low.</dd></div>
+        <div><dt>Bouncing back after a deep fall</dt><dd>The same broad bounce, but after a deep fall in which almost every stock in the {n} hit a new low.</dd></div>
         <div><dt>Losing steam</dt><dd>A bounce or a rise that is losing support: fewer of the {n}'s stocks are still going up.</dd></div>
-        <div><dt>Sold off</dt><dd>Most of the {n}'s stocks have fallen below their usual price level, and they have not turned up together yet.</dd></div>
-        <div><dt>Early sign</dt><dd>Still Sold off, but most of its stocks are already above their short trend: a bounce may be forming.</dd></div>
+        <div><dt>Below trend</dt><dd>Most of the {n}'s stocks have fallen below their usual price level, and they have not turned up together yet.</dd></div>
+        <div><dt>Early sign</dt><dd>Still below trend, but most of its stocks are already above their short trend: a bounce may be forming.</dd></div>
       </dl>
     </section>
   );
@@ -27,7 +27,7 @@ export function LabelsCard({ n, rotationFirst = false, held = true }: { n: "sect
         <div><dt>Ahead and gaining</dt><dd>Ahead of the average group over 6 months, and still gaining on it over the last month.</dd></div>
         <div><dt>Ahead but slowing</dt><dd>Ahead of the average group over 6 months, but behind it over the last month.</dd></div>
         <div><dt>Behind but gaining</dt><dd>Behind the average group over 6 months, but ahead of it over the last month.</dd></div>
-        <div><dt>Behind and slipping</dt><dd>Behind the average group over 6 months, and still losing ground over the last month.</dd></div>
+        <div><dt>Behind and slowing</dt><dd>Behind the average group over 6 months, and still losing ground over the last month.</dd></div>
         <div><dt>Most · Some · Few</dt><dd>Taking part: how many of its stocks are above their medium-term trend. A lead most stocks share is broad.</dd></div>
         <div><dt>+5% / −5%</dt><dd>How much better (+) or worse (−) than the average group over that time.</dd></div>
       </dl>

@@ -143,7 +143,7 @@ export function PriceVsResults({ b, mine }: { b: Board; mine: Set<string> }) {
               {!shown.length && <tr><td colSpan={4}>{tw("No industry matches this filter.")}</td></tr>}</tbody>
           </table></Scroll>
           {f === "all" && list.length > 6 && <button type="button" className="sp-showall" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : <><span className="sx-wide">Show all {list.length} ▾</span><span className="sx-narrow">Show the other {list.length - 5} ▾</span></>}</button>}
-          <p className="sp-note">Price weak means Sold off or Losing steam. The sentence is read from the two sides as they stand; it is not a reason to act.</p>
+          <p className="sp-note">Price weak means Below trend or Losing steam. The sentence is read from the two sides as they stand; it is not a reason to act.</p>
         </>}
     </Section>
   );

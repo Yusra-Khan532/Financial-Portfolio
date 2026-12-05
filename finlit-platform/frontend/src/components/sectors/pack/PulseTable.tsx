@@ -37,14 +37,14 @@ type FtSort = { col: FtCol; dir: "first" | "rev" } | null;
 type Cap = "trend" | "fall" | "vs";
 const CAP: Record<Cap, { label: () => string; tip: () => string }> = {
   trend: { label: () => "Above their trend", tip: () => tw("Out of the industry's counted stocks, the share above their short (about 2 weeks), medium (about a month) and longer (about 3 months) average price.") },
-  fall: { label: () => "Depth of fall", tip: () => tw("How deep the fall was. Below high: how far the industry's typical stock is below its 1-year high. Held up: at the industry's last low, the share of stocks that stayed above their earlier low. A low figure (in red) means almost every stock fell to a new low: a crash.") },
+  fall: { label: () => "Depth of fall", tip: () => tw("How deep the fall was. Below high: how far the industry's typical stock is below its 1-year high. Held up: at the industry's last low, the share of stocks that stayed above their earlier low. A low figure (in red) means almost every stock fell to a new low: a deep fall.") },
   vs: { label: () => tw("Vs other industries"), tip: () => tw("The Sector Rotation box and rank: how the industry has done against the average group over 6 months and over the last month.") },
 };
 const FT_COLS: { key: FtCol; r?: boolean; only?: "all"; cap?: Cap; tip?: () => string }[] = [
   { key: "name" }, { key: "spark", tip: () => "The line: out of every 100 of its counted stocks, how many were above their medium trend each day. The shading: its state that day." },
   { key: "short", r: true, only: "all", cap: "trend" }, { key: "medium", r: true, cap: "trend" }, { key: "longer", r: true, only: "all", cap: "trend" },
   { key: "below", r: true, cap: "fall" }, { key: "held", r: true, only: "all", cap: "fall" },
-  { key: "bounced", tip: () => "When most of its stocks last turned up together, in trading days, and whether that bounce came after a crash or a sell-off." },
+  { key: "bounced", tip: () => "When most of its stocks last turned up together, in trading days, and whether that bounce came after a deep fall or a fall." },
   { key: "flags", r: true, only: "all", tip: () => tw("How many of its stocks are at a new 1-year high while the industry is still well below its own high.") },
   { key: "box", cap: "vs" }, { key: "rank", r: true, cap: "vs" }, { key: "alert" },
 ];
@@ -55,7 +55,7 @@ const FT_HEAD: Record<FtCol, (cols: "key" | "all") => string> = {
 const FT_ORDERS: Record<FtCol, [string, string]> = {
   name: ["A to Z", "Z to A"], spark: ["", ""], short: ["high to low", "low to high"], medium: ["high to low", "low to high"], longer: ["high to low", "low to high"],
   below: ["low to high", "high to low"], held: ["high to low", "low to high"], bounced: ["low to high", "high to low"], flags: ["high to low", "low to high"],
-  box: ["Ahead and gaining first", "Behind and slipping first"], rank: ["low to high", "high to low"], alert: ["", ""],
+  box: ["Ahead and gaining first", "Behind and slowing first"], rank: ["low to high", "high to low"], alert: ["", ""],
 };
 const FT_FIRST: Record<FtCol, "ascending" | "descending"> = { name: "ascending", spark: "ascending", short: "descending", medium: "descending", longer: "descending", below: "ascending", held: "descending", bounced: "ascending", flags: "descending", box: "ascending", rank: "ascending", alert: "ascending" };
 /** The captions over the columns showing: a group with two or more columns showing gets its caption; the others merge into empty cells. */
@@ -91,7 +91,7 @@ export function PulseTable({ b, h, mine }: { b: Board; h: SectorHistory | undefi
   const groups = useMemo(() => byState(b.rows.filter((r) => inTableFilter(r, f, mine))), [b.rows, f, mine]);
   const n = (x: TableFilter) => b.rows.filter((r) => inTableFilter(r, x, mine)).length;
   // task #448 (03 §7): each pill's count is a plain, lighter number after its label (never "· N"); "My sectors" carries the wallet; the Sectors view's "All" has no 19
-  const filters: [TableFilter, string, number | null][] = [["all", allChip(b.rows.length), null], ["bounce", "Bouncing back", n("bounce")], ["sold_off", "Sold off", n("sold_off")], ["losing", "Losing steam", n("losing")],
+  const filters: [TableFilter, string, number | null][] = [["all", allChip(b.rows.length), null], ["bounce", "Bouncing back", n("bounce")], ["sold_off", "Below trend", n("sold_off")], ["losing", "Losing steam", n("losing")],
     ...(b.leader_flags != null ? [["standouts", "With standout stocks", n("standouts")] as [TableFilter, string, number]] : []), ...(mine.size ? [["yours", tw("My industries"), n("yours")] as [TableFilter, string, number]] : [])];
   const hist = (slug: string) => h?.groups.find((g) => g.slug === slug);
   // task #448 (03 §5): every column with data sorts: first press the column's natural order, second the reverse, third the site's order (the groups)
@@ -142,7 +142,7 @@ export function PulseTable({ b, h, mine }: { b: Board; h: SectorHistory | undefi
             {!groups.length && <tr><td colSpan={12}>{tw("No industry matches this filter today.")}</td></tr>}
           </tbody>
         </table></Scroll>
-        {cols === "all" && <p className="sp-note">Red in "Held up" means very few stocks held above their earlier low: a crash.</p>}{/* task #448 (02 Full table 1): only with the Held up column */}
+        {cols === "all" && <p className="sp-note">Red in "Held up" means very few stocks held above their earlier low: a deep fall.</p>}{/* task #448 (02 Full table 1): only with the Held up column */}
       </section>
     </>
   );
@@ -224,7 +224,7 @@ export function SixMonths({ h }: { h: SectorHistory }) {
         </g>); })}
         {cols > 0 && <rect x={FX + (cols - 1) * FS - 1} y={FT - 3} width={22} height={fr.rows.length * FR + 4} rx={4} fill="none" className="sp-fri-now" />}
       </svg></Scroll>
-      <p className="sp-note">{tw("Long yellow runs are industries sold off for months; a fresh green square at the right end is a bounce that has just started.")}</p>
+      <p className="sp-note">{tw("Long yellow runs are industries below trend for months; a fresh green square at the right end is a bounce that has just started.")}</p>
       <Cards items={cards} />
       {h.changed_this_week?.length > 0 && <details className="sp-more"><summary>What changed this week ({groupsN(h.changed_this_week.length)}) ▾</summary>
         <ul className="sp-changed">{h.changed_this_week.map((c) => <li key={c.slug}><Link to={gl(c.slug)}>{short(c.name)}</Link>: {c.last} → <b>{c.now}</b></li>)}</ul></details>}
@@ -241,8 +241,8 @@ function Opened({ r, rising }: { r: GroupRow; rising: (number | null)[] }) {
   const k = keyOf(r), up9 = risingOf(r, "above_9"), up20 = risingOf(r), up50 = risingOf(r, "above_50"), nm = short(r.name), lc = nm.toLowerCase();
   const t = r.last_thrust, when = t ? (t.sessions_ago === 0 ? "today" : `${t.sessions_ago} trading ${t.sessions_ago === 1 ? "day" : "days"} ago`) : "";
   const first: Card = k === "crash" || k === "bouncing"
-    ? { kind: "good", title: `${nm} bounced${k === "crash" ? " after a crash" : ""}, ${when}`, text: `${up9} of the ${r.stocks_counted} counted ${lc} stocks are above their short trend and ${up20} above their medium trend. Only ${up50} are above the longer trend so far.` }
-    : k === "sold_off" ? { kind: isEarly(r) ? "insight" : "watch", title: isEarly(r) ? `${nm} is sold off, but most of its stocks are rising again` : `${nm} is sold off`, text: `${up9} of the ${r.stocks_counted} counted ${lc} stocks are above their short trend, ${up20} above their medium trend and ${up50} above the longer trend.` }
+    ? { kind: "good", title: `${nm} bounced${k === "crash" ? " after a deep fall" : ""}, ${when}`, text: `${up9} of the ${r.stocks_counted} counted ${lc} stocks are above their short trend and ${up20} above their medium trend. Only ${up50} are above the longer trend so far.` }
+    : k === "sold_off" ? { kind: isEarly(r) ? "insight" : "watch", title: isEarly(r) ? `${nm} is below trend, but most of its stocks are rising again` : `${nm} is below trend`, text: `${up9} of the ${r.stocks_counted} counted ${lc} stocks are above their short trend, ${up20} above their medium trend and ${up50} above the longer trend.` }
     : { kind: k === "losing" ? "warning" : "good", title: `${nm} is ${WORD[k].toLowerCase()}`, text: `${up9} of the ${r.stocks_counted} counted ${lc} stocks are above their short trend, ${up20} above their medium trend and ${up50} above the longer trend.` };
   const stocks: RankedStock[] = (q.data?.stocks as RankedStock[] | null) ?? [];
   const top = stocks.slice(0, 3), flagged = stocks.filter((s) => s.leader_flag).length;

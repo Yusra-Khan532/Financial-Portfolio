@@ -58,7 +58,7 @@ export const nextBox = (r: RotationRow): Box | null => { const t = r.tail[r.tail
 export function lastWeekBox(m: RotationMap, r: RotationRow): Box | null {
   const mv = m.moved_this_week.find((x) => x.slug === r.slug);
   if (!mv) return boxOf(r.corner);
-  return BOXES.find((b) => BOX[b].word === mv.from) ?? null;
+  return BOXES.find((b) => BOX[b].word === mv.from) ?? boxOf(r.previous_corner);   // by name, or by the row's code when the name is an older one (dev-47 G7 renamed a box)
 }
 /** The rank four weekly closes ago, from its rank history. */
 export const rankAgo = (r: RotationRow, weeks: number): number | null => r.rank_history[r.rank_history.length - 1 - weeks]?.rank ?? null;
@@ -82,7 +82,7 @@ export function pulseAgrees(from: Box, to: Box, g: GroupRow | undefined): Agree 
     if (bounced) return { word: "Agrees", tone: "good", why: "its stocks just bounced" };
     if (k === "rising") return { word: "Agrees", tone: "good", why: "its stocks are rising together" };
     if (k === "sold_off" && isEarly(g)) return { word: "Partly", tone: "watch", why: "most stocks are rising, no broad bounce yet" };
-    if (k === "sold_off") return { word: "Not yet", tone: "bad", why: "its stocks are still sold off" };
+    if (k === "sold_off") return { word: "Not yet", tone: "bad", why: "its stocks are still below trend" };
     if (k === "losing") return { word: "Not yet", tone: "bad", why: "its stocks are losing steam" };
     return { word: "Mixed", tone: "watch", why: "no clear signal from its stocks" };
   }
@@ -105,7 +105,7 @@ export function changeMeaning(from: Box, to: Box, r: RotationRow): Mean {
     case "ahead_gaining>ahead_slowing": return { kind: "watch", lead: "Lead pausing.", text: `Still ahead over 6 months (${vs(s)}), but it trailed the average over the last month (${vs(c)}). Often a pause; more weak weeks would erode the lead.` };
     case "behind_gaining>ahead_slowing": case "behind_slipping>ahead_slowing": return { kind: "watch", lead: "Ahead, but not over the last month.", text: `It is now ahead over 6 months (${vs(s)}), though it trailed the average over the last month (${vs(c)}).` };
     case "ahead_slowing>behind_slipping": return { kind: "warning", lead: "Lead lost.", text: `Its 6-month lead is gone (${vs(s)}) and it keeps trailing over the last month (${vs(c)}).` };
-    case "ahead_gaining>behind_slipping": return { kind: "warning", lead: "Lead lost quickly.", text: `It trailed the average over the last month (${vs(c)}) and its 6-month lead is gone (${vs(s)}).` };
+    case "ahead_gaining>behind_slipping": return { kind: "warning", lead: "Lead faded quickly.", text: `It trailed the average over the last month (${vs(c)}) and its 6-month lead is gone (${vs(s)}).` };
     case "behind_gaining>behind_slipping": return { kind: "warning", lead: "Bounce faded.", text: `The catch-up did not last: it trailed again over the last month (${vs(c)}) and is still behind over 6 months (${vs(s)}).` };
     case "behind_slipping>behind_gaining": return { kind: "insight", lead: "Catching up.", text: `It beat the average over the last month (${vs(c)}) but is still behind over 6 months (${vs(s)}). Until that turns, treat it as a bounce.` };
     case "ahead_gaining>behind_gaining": case "ahead_slowing>behind_gaining": return { kind: "insight", lead: "6-month lead gone.", text: `It is now behind over 6 months (${vs(s)}), though it beat the average over the last month (${vs(c)}).` };
@@ -136,7 +136,8 @@ export function boxCounts(m: RotationMap): { box: Box; now: number; last: number
 }
 type Moved = { r: RotationRow; from: Box; to: Box };
 export function movedRows(m: RotationMap): Moved[] {
-  return m.moved_this_week.map((x) => ({ r: m.rows.find((r) => r.slug === x.slug)!, from: BOXES.find((b) => BOX[b].word === x.from)!, to: BOXES.find((b) => BOX[b].word === x.to)! }))
+  return m.moved_this_week.map((x) => { const r = m.rows.find((y) => y.slug === x.slug)!;   // by name, or by the row's codes when a name is an older one (dev-47 G7 renamed a box)
+    return { r, from: (BOXES.find((b) => BOX[b].word === x.from) ?? boxOf(r?.previous_corner))!, to: (BOXES.find((b) => BOX[b].word === x.to) ?? boxOf(r?.corner))! }; })
     .filter((x) => x.r && x.from && x.to).sort((a, b) => (a.r.rank ?? 99) - (b.r.rank ?? 99));
 }
 export function mayMoveRows(m: RotationMap): { r: RotationRow; from: Box; to: Box }[] {
@@ -180,7 +181,7 @@ export function rotationTodayCards(m: RotationMap, mine: Set<string>, pulse: Map
   const fall = [...rk].filter((r) => (r.rank_change_4w ?? 0) < 0).sort((a, b) => a.rank_change_4w! - b.rank_change_4w! || b.rank! - a.rank!);   // equal falls: the one now lower first
   if (fall[0] && fall[0].rank_change_4w! <= -10) {
     const also = fall.slice(1).filter((r) => r.rank_change_4w! <= -15).map((r) => short(r.name));
-    out.push({ kind: "warning", title: `${short(fall[0].name)} is sliding fast`, text: `Down ${-fall[0].rank_change_4w!} places in 4 weeks to rank ${fall[0].rank}.${also.length ? ` ${list(also)} also fell more than 15 places.` : ""}` });
+    out.push({ kind: "warning", title: `${short(fall[0].name)} is losing ground fast`, text: `Down ${-fall[0].rank_change_4w!} places in 4 weeks to rank ${fall[0].rank}.${also.length ? ` ${list(also)} also fell more than 15 places.` : ""}` });
   }
   return out;
 }
@@ -212,10 +213,10 @@ export function yourRotationCards(rows: RotationRow[], held: Map<string, string[
   if (jump) {
     const g = pulse.get(jump.slug), syms = shares.get(jump.slug) ?? [];
     const rising = g && (keyOf(g) === "crash" || keyOf(g) === "bouncing" || keyOf(g) === "rising" || isEarly(g));
-    out.push({ kind: "watch", title: `${short(jump.name)} is behind, but may jump next week`, text: `${syms.length === 1 ? rw(`${syms[0]}'s industry is`) : syms.length ? rw(`The industry of ${list(syms)} is`) : "It is"} in Behind and slipping, yet its newest reading points to Ahead and gaining.${rising ? ` Sector Pulse shows ${noun(short(jump.name))} stocks rising too.` : ""}` });
+    out.push({ kind: "watch", title: `${short(jump.name)} is behind, but may jump next week`, text: `${syms.length === 1 ? rw(`${syms[0]}'s industry is`) : syms.length ? rw(`The industry of ${list(syms)} is`) : "It is"} in Behind and slowing, yet its newest reading points to Ahead and gaining.${rising ? ` Sector Pulse shows ${noun(short(jump.name))} stocks rising too.` : ""}` });
   } else {
     const bs = rows.filter((r) => r.corner === "behind_slipping");
-    if (bs.length) out.push({ kind: "watch", title: rw(`${bs.length} of your industries ${bs.length === 1 ? "is" : "are"} behind and slipping`), text: `${list(bs.map((r) => short(r.name)))}: behind the average group over 6 months, and still falling further back.` });
+    if (bs.length) out.push({ kind: "watch", title: rw(`${bs.length} of your industries ${bs.length === 1 ? "is" : "are"} behind and slowing`), text: `${list(bs.map((r) => short(r.name)))}: behind the average group over 6 months, and still falling further back.` });
   }
   return out;
 }
@@ -268,7 +269,7 @@ export function fullCards(m: RotationMap): Card[] {
     text: `In ${broad.length} of the ${gw(ag.length)} ahead and gaining, most stocks are taking part. A lead that many stocks share is sturdier.` });
   if (few.length) out.push({ kind: "watch", title: "Some leads rest on a few stocks", text: rw(`${few.map((r) => short(r.name)).join(", ")}: ahead and gaining, but only a few of their stocks are in an uptrend. One or two big shares may be carrying the industry.`) });
   const long = m.rows.filter((r) => r.corner === "behind_slipping" && r.weeks_in_corner >= 15).sort((a, b) => a.weeks_in_corner - b.weeks_in_corner);
-  if (long.length) out.push({ kind: "warning", title: "Long stays at the bottom", text: `${list(long.map((r) => short(r.name)))} ${long.length === 1 ? "has" : "have"} been behind and slipping for ${list(long.map((r) => String(r.weeks_in_corner)))} weeks. A long stay shows a steady trend, not a quick bounce.` });
+  if (long.length) out.push({ kind: "warning", title: "Long stays at the bottom", text: `${list(long.map((r) => short(r.name)))} ${long.length === 1 ? "has" : "have"} been behind and slowing for ${list(long.map((r) => String(r.weeks_in_corner)))} weeks. A long stay shows a steady trend, not a quick bounce.` });
   return out;
 }
 export type RotFilter = "all" | Box | "next" | "yours";

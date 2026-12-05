@@ -117,9 +117,9 @@ describe("the Industries table", () => {
   it("shows Rotation and Pulse each as a coloured chip, a reason where there is no reading, and a blue Yours pill", () => {
     view();
     const cells = (n: string) => Array.from(screen.getByRole("row", { name: new RegExp(`^${n}:`) }).querySelectorAll("td"));
-    expect(cells("Finance")[5].querySelector(".sp-chip")!.textContent).toContain("Behind and slipping");
-    expect(cells("Finance")[6].querySelector(".rs-pchip.rs-p-teal")!.textContent).toBe("Bouncing back after a crash");
-    expect(cells("IT - Software")[6].querySelector(".rs-pchip.rs-p-bad")!.textContent).toBe("Sold off");
+    expect(cells("Finance")[5].querySelector(".sp-chip")!.textContent).toContain("Behind and slowing");
+    expect(cells("Finance")[6].querySelector(".rs-pchip.rs-p-teal")!.textContent).toBe("Bouncing back after a deep fall");
+    expect(cells("IT - Software")[6].querySelector(".rs-pchip.rs-p-bad")!.textContent).toBe("Below trend");
     expect(cells("Paper, Forest & Jute Products")[6].querySelector(".rs-pchip.rs-p-gold")).toBeTruthy();   // found whatever the commas
     expect(cells("Diversified")[5].textContent).toBe("No reading"); expect(cells("Diversified")[6].textContent).toBe("Too small for a reading");
     expect(cells("IT - Software")[0].querySelector(".rs-yours")!.textContent).toBe("Yours");

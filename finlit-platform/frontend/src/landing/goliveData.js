@@ -1007,9 +1007,9 @@ export const AREAS = [
     "pulse",
     "Sector Pulse",
     "Platinum",
-    "Which sectors are sold off, bouncing back or losing steam? See all 22, fresh after every close.",
+    "Which sectors are below trend, bouncing back or losing steam? See all 22, fresh after every close.",
     [
-     "See which industries are sold off, bouncing back or losing steam, after every close",
+     "See which industries are below trend, bouncing back or losing steam, after every close",
      "22 sectors and 59 industries, each with its state in plain words",
      "The Nifty’s own trend beside them, so you can tell a sector move from a market move"
     ],
@@ -1025,7 +1025,7 @@ export const AREAS = [
      ],
      [
       "In plain words",
-      "Sold off, bouncing back, losing steam",
+      "Below trend, bouncing back, losing steam",
       "flag"
      ],
      [
@@ -1046,7 +1046,7 @@ export const AREAS = [
     "Platinum",
     "See which industries are taking the lead, which are fading, and which just changed places.",
     [
-     "Four corners show it at a glance: ahead and gaining, ahead but slowing, behind but gaining, behind and slipping",
+     "Four corners show it at a glance: ahead and gaining, ahead but slowing, behind but gaining, behind and slowing",
      "6-month and last-month returns, measured against the average industry",
      "Weekly ranks, and the industries that have just changed corner"
     ],
@@ -1057,7 +1057,7 @@ export const AREAS = [
     [
      [
       "Four corners",
-      "Leading, slowing, improving, slipping",
+      "Leading, slowing, improving, losing ground",
       "quad"
      ],
      [
@@ -2363,7 +2363,7 @@ export const PLANS = {
     },
     {
      "n": "Sector Pulse",
-     "line": "Which sectors are sold off, bouncing back or losing steam? Every sector and industry gets its state in plain words, fresh after every close.",
+     "line": "Which sectors are below trend, bouncing back or losing steam? Every sector and industry gets its state in plain words, fresh after every close.",
      "k": "22 sectors · 59 industries · state after every close",
      "new": false,
      "usp": true,

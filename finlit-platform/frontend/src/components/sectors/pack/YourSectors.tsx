@@ -129,7 +129,7 @@ export const MEANING_PLAIN: Record<StateKey, (n: string) => string> = {
   crash: (n) => `The same broad bounce, but after a deep fall in which almost every stock in the ${n} hit a new low.`,
   losing: (n) => `A bounce or a rise that is losing support: fewer of the ${n}'s stocks are still going up.`,
   sold_off: (n) => `Most of the ${n}'s stocks have fallen below their usual price level, and they have not turned up together yet.`,
-  no_signal: (n) => `No sell-off, bounce or broad rise: the ${n}'s stocks are not moving together.`,
+  no_signal: (n) => `No fall, bounce or broad rise: the ${n}'s stocks are not moving together.`,
 };
 
 // ------------------------------------------------------------------------------------------------ the short "Your sectors" view
@@ -206,8 +206,8 @@ export function YourShort({ b, h, held, by, labels, labelOf, wlSet }: { b: Board
     </div>
   );
 }
-const groupWord = (k: StateKey, ns: string) => (k === "sold_off" ? `sold-off ${ns}` : `${ns} ${k === "no_signal" ? "with no clear signal" : MEANING_SHORT[k]}`);
-const MEANING_SHORT: Record<StateKey, string> = { rising: "rising together", bouncing: "bouncing back", crash: "bouncing back after a crash", losing: "losing steam", sold_off: "sold off", no_signal: "with no clear signal" };
+const groupWord = (k: StateKey, ns: string) => (k === "sold_off" ? `${ns} below trend` : `${ns} ${k === "no_signal" ? "with no clear signal" : MEANING_SHORT[k]}`);
+const MEANING_SHORT: Record<StateKey, string> = { rising: "rising together", bouncing: "bouncing back", crash: "bouncing back after a deep fall", losing: "losing steam", sold_off: "below trend", no_signal: "with no clear signal" };
 const TIME_HELP_OF = (n: string, ns: string) => `Weeks the ${n} has spent in the state it is in now, against how long ${ns} usually stayed in that state over the last year. A dot marks a stay at least twice the usual.`;
 const VALUE_HELP = (n: string) => `How much of your portfolio's value sits in this ${n}. Each share counts as quantity × its last close, so a big holding counts more than a small one.`;
 const SHARES_HELP = (n: string) => `Your shares in this ${n}, coloured by how each does against its own ${n}: green Leader, grey In line, red Laggard. Press +N more to see the rest.`;
