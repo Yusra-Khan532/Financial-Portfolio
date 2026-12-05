@@ -413,20 +413,37 @@ function PeriodTable({ kind, w, s }: { kind: Kind; w: Worked; s: State }) {
 }
 
 // ------------------------------------------------------------------------------------------------------------- methodology (the earlier "How it works" tab)
-function MCard({ id, icon, title, lead, open = false, children }: { id: string; icon: string; title: string; lead: string; open?: boolean; children: ReactNode }) {
+function MCard({ id, icon, title, lead, open = false, onToggle, children }: { id: string; icon: string; title: string; lead: string; open?: boolean; onToggle?: () => void; children: ReactNode }) {
   return (
-    <details className="rrc-mc" id={id} open={open}>
+    <details className="rrc-mc" id={id} open={open} onToggle={onToggle}>
       <summary><span className="rrc-mc-ic" aria-hidden="true"><Icon name={icon} /></span><span className="rrc-mc-t"><b>{title}</b><small>{lead}</small></span><span className="rrc-chev" aria-hidden="true" /></summary>
       <div className="rrc-mc-b">{children}</div>
     </details>
   );
 }
 
+/** Task #516 (the team: "you can see how whitespace takes over when we click on any box ... see how can everything can be aligned properly"): the cards
+ *  were two to a row, so opening one stretched its row and left an empty block beside it, under the closed card next to it (up to 325px on a computer).
+ *  They are now one full-width list, as on a phone and as the questions below, so a card that opens only pushes the cards under it down: every card has
+ *  the same edges and nothing leaves a hole. Open all / Close all reads them in one go. */
 function Methodology({ kind, onExample }: { kind: Kind; onExample: () => void }) {
   const sharpe = kind === "sharpe";
+  const list = useRef<HTMLDivElement>(null);
+  const [allOpen, setAllOpen] = useState(false);
+  const cards = () => [...(list.current?.querySelectorAll<HTMLDetailsElement>("details.rrc-mc") ?? [])];
+  const onToggle = () => { const c = cards(); setAllOpen(c.length > 0 && c.every((d) => d.open)); };   // a card opened or closed by hand, or by "Learn the formula"
+  const setAll = (open: boolean) => { for (const d of cards()) d.open = open; setAllOpen(open); };
   return (
-    <div className="rrc-method">
-      <MCard id="rrc-m-formula" icon="spark" title={sharpe ? "Sharpe ratio formula" : "Sortino ratio formula"} lead={sharpe ? "Mean excess return divided by the standard deviation, made yearly." : "Mean excess return divided by the downside deviation, made yearly."}>
+    <>
+    <div className="rrc-sec-h rrc-mhead">
+      <h2 className="rrc-h2" id="rrc-method-h">Methodology</h2>
+      <p>The exact calculation this page uses. Open any card for the maths.</p>
+      <Button size="sm" className="rrc-mall" aria-controls="rrc-mlist" aria-expanded={allOpen} onClick={() => setAll(!allOpen)}>
+        {allOpen ? "Close all" : "Open all"}<span className={"rrc-chev" + (allOpen ? " up" : "")} aria-hidden="true" />
+      </Button>
+    </div>
+    <div className="rrc-method" id="rrc-mlist" ref={list}>
+      <MCard onToggle={onToggle} id="rrc-m-formula" icon="spark" title={sharpe ? "Sharpe ratio formula" : "Sortino ratio formula"} lead={sharpe ? "Mean excess return divided by the standard deviation, made yearly." : "Mean excess return divided by the downside deviation, made yearly."}>
         {sharpe
           ? <p>The Sharpe ratio is the return earned above the risk-free rate for each unit of risk, where risk is the standard deviation of all returns. Every swing around the average counts, upward ones too. Higher means more return for the same swing; it is a plain number with no unit.</p>
           : <p>The Sortino ratio is the return earned above a minimum acceptable return (MAR) for each unit of downside. Only returns below the MAR count as risk, so a fund that jumps upward is not penalised. Higher means more return for the same shortfalls; it is a plain number with no unit.</p>}
@@ -440,11 +457,11 @@ function Methodology({ kind, onExample }: { kind: Kind; onExample: () => void })
           <p>MAR is the yearly minimum acceptable return and mar the same rate for one period; r<sub>t</sub> is each period's return, x̄ the mean excess return and n the number of returns; m is the periods in a year: 12 for monthly returns, 52 for weekly, 252 for daily. The sum is divided by all n periods, not only the ones below the MAR.</p>
         </>}
       </MCard>
-      <MCard id="rrc-m-excess" icon="decline" title="Excess return" lead={sharpe ? "How far each period landed above or below the risk-free rate." : "How far each period landed above or below the MAR."}>
+      <MCard onToggle={onToggle} id="rrc-m-excess" icon="decline" title="Excess return" lead={sharpe ? "How far each period landed above or below the risk-free rate." : "How far each period landed above or below the MAR."}>
         <p className="rrc-formula">x<sub>t</sub> = r<sub>t</sub> − {sharpe ? <>r<sub>f</sub></> : "mar"}</p>
         <p>The mean excess return x̄ is the mean return less the {sharpe ? "risk-free rate" : "MAR"} for one period. A negative value means the series averaged less than the {sharpe ? "risk-free rate" : "MAR"}, and the ratio is then negative.</p>
       </MCard>
-      <MCard id="rrc-m-risk" icon="activity" title={sharpe ? "Standard deviation" : "Downside deviation"} lead={sharpe ? "Every swing around the mean counts, up and down." : "Only shortfalls below the MAR count; each is squared."}>
+      <MCard onToggle={onToggle} id="rrc-m-risk" icon="activity" title={sharpe ? "Standard deviation" : "Downside deviation"} lead={sharpe ? "Every swing around the mean counts, up and down." : "Only shortfalls below the MAR count; each is squared."}>
         {sharpe ? <>
           <p className="rrc-formula">s = √( Σ (x<sub>t</sub> − x̄)² ÷ N )</p>
           <ul>
@@ -460,7 +477,7 @@ function Methodology({ kind, onExample }: { kind: Kind; onExample: () => void })
           <p>If no period falls below the MAR, the downside deviation is zero and the ratio is undefined, not infinite; the calculator then says so instead of showing a number.</p>
         </>}
       </MCard>
-      <MCard id="rrc-m-annual" icon="calendar" title={sharpe ? "Risk-free rate, annualisation and periodic returns" : "MAR, annualisation and periodic returns"} lead="The yearly rate is turned into the rate for your frequency.">
+      <MCard onToggle={onToggle} id="rrc-m-annual" icon="calendar" title={sharpe ? "Risk-free rate, annualisation and periodic returns" : "MAR, annualisation and periodic returns"} lead="The yearly rate is turned into the rate for your frequency.">
         <p className="rrc-formula">{sharpe ? <>r<sub>f</sub> = (1 + R<sub>f</sub>)</> : "mar = (1 + MAR)"}<sup>1/m</sup> − 1</p>
         <ul>
           <li>Periods in a year: m = 12 (monthly), 52 (weekly) or 252 (daily, trading days).</li>
@@ -470,11 +487,11 @@ function Methodology({ kind, onExample }: { kind: Kind; onExample: () => void })
             : <li>MAR: 0, the risk-free rate, or a return you require. A higher MAR raises the downside deviation and lowers the ratio. A Sortino ratio means little unless its MAR is stated.</li>}
         </ul>
       </MCard>
-      <MCard id="rrc-m-example" icon="table" title="A worked example" lead="The method note's twelve monthly returns, with their two ratios.">
+      <MCard onToggle={onToggle} id="rrc-m-example" icon="table" title="A worked example" lead="The method note's twelve monthly returns, with their two ratios.">
         <p>Twelve monthly returns of 1%, −2%, 3%, 1.5%, −0.5%, 2%, −1%, 0.5%, 1.2%, −1.5%, 2.5% and 0.8%, with a 5% annual risk-free rate and MAR, give a Sharpe ratio of 0.4755 and a Sortino ratio of 0.7464. Sortino is higher because part of this series' swing is upward, which Sortino does not count as risk.</p>
         <Button size="sm" className="rrc-ex" onClick={onExample}>Try this example</Button>
       </MCard>
-      <MCard id="rrc-m-know" icon="alert" title="Things to know" lead="Frequency, sample size and what the ratio cannot tell.">
+      <MCard onToggle={onToggle} id="rrc-m-know" icon="alert" title="Things to know" lead="Frequency, sample size and what the ratio cannot tell.">
         <ul>
           <li>Frequency: daily, weekly and monthly returns of the same holding give different annualised ratios, so compare ratios worked out at the same frequency and over the same period.</li>
           <li>Under about 30 returns the ratio is very noisy: 12 monthly returns give a wide error band.</li>
@@ -485,6 +502,7 @@ function Methodology({ kind, onExample }: { kind: Kind; onExample: () => void })
         </ul>
       </MCard>
     </div>
+    </>
   );
 }
 
@@ -690,10 +708,6 @@ function RatioPage({ kind }: { kind: Kind }) {
         </section>
 
         <section className="rrc-sec" data-snav="method" id="rrc-method" aria-labelledby="rrc-method-h">
-          <div className="rrc-sec-h">
-            <h2 className="rrc-h2" id="rrc-method-h">Methodology</h2>
-            <p>The exact calculation this page uses. Open any card for the maths.</p>
-          </div>
           <Methodology kind={kind} onExample={example} />
           <p className="rrc-more">Two funds' Sharpe ratios side by side, from their NAVs at an assumed 6% risk-free rate, are in <Link to="/funds/compare">Compare funds</Link>; every scheme's returns and risk are in the <Link to="/funds">mutual funds list</Link>. To see what a monthly amount could grow to, use the <Link to="/sip-calculator">SIP calculator</Link>.</p>
         </section>

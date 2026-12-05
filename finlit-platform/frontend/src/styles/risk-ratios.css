@@ -169,8 +169,13 @@
 /* the header and the sum row are one band each, whatever the site's first-column table rules say */
 .rrc-page .rrc-t thead th, .rrc-page .rrc-t tfoot th, .rrc-page .rrc-t tfoot td { background: var(--s2); }
 
-/* methodology: cards that open */
-.rrc-method { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+/* methodology: cards that open. Task #516 (the team: "whitespace takes over when we click on any box ... see how can everything can be aligned
+   properly"): one full-width list at every width, as on a phone and as the questions below, so a card that opens pushes the cards under it down and
+   leaves no empty block beside it. The open card's text starts under its title and keeps a readable line length; Open all / Close all sits in the head. */
+.rrc-method { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+.rrc-mhead { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 16px; }
+.rrc-mhead > :not(.rrc-mall) { grid-column: 1; }
+.rrc-page .rrc-mall { grid-column: 2; grid-row: 1 / span 2; align-self: end; gap: 8px; white-space: nowrap; }
 .rrc-mc { border-radius: var(--r-ctl); border: 1px solid var(--border); background: var(--s1); min-width: 0; transition: border-color 160ms ease; }
 .rrc-mc:hover { border-color: var(--border-strong); }
 .rrc-mc > summary { display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; list-style: none; color: var(--text); border-radius: var(--r-ctl); }
@@ -180,7 +185,8 @@
 .rrc-mc-t { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
 .rrc-mc-t b { font: var(--ui-fw-semibold) var(--fs-14)/var(--lh-14) var(--font-sans); }
 .rrc-mc-t small { font-size: var(--fs-12); line-height: 1.4; color: var(--muted); }
-.rrc-mc-b { display: grid; gap: 10px; padding: 0 16px 16px; animation: rrc-in 160ms ease; }
+.rrc-mc-b { display: grid; gap: 10px; padding: 0 16px 16px 56px; animation: rrc-in 160ms ease; }   /* 56px: the text lines up with the title (16 + 28 + 12) */
+.rrc-mc-b > * { max-width: 900px; }   /* one right edge for the text, the formulas and the lists: a readable line, not 1,150px */
 .rrc-mc-b p, .rrc-mc-b li { margin: 0; font-size: var(--fs-13); line-height: 1.6; color: var(--muted); }
 .rrc-mc-b ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 .rrc-mc-b b { color: var(--text); }
@@ -207,7 +213,7 @@
   .rrc-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 @media (max-width: 1100px) {
-  .rrc-main, .rrc-method { grid-template-columns: minmax(0, 1fr); }
+  .rrc-main { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
   /* the section bar sticks under the phone header (56px), and under the hub chips (51px) when the page has them, so it is never hidden behind them */
@@ -225,6 +231,9 @@
   .rrc-val { font-size: var(--fs-28); line-height: var(--lh-28); }
   .rrc-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rrc-t th, .rrc-t td { padding: 6px 10px; }
+  .rrc-mc-b { padding-left: 16px; }   /* a phone: the full width of the card for the text */
+  .rrc-mhead { grid-template-columns: minmax(0, 1fr); }
+  .rrc-page .rrc-mall { grid-column: 1; grid-row: auto; justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rrc-page *, :root:has(.rrc-page) .pop { animation: none !important; transition: none !important; }

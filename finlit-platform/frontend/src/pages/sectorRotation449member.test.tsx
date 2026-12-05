@@ -38,12 +38,15 @@ describe("task #449: a member with shares", () => {
     const g = within(step).getByRole("group", { name: "Count by" });
     expect(within(g).getByRole("button", { name: "Value" }).getAttribute("aria-pressed")).toBe("true");
     // value: pharma 1,500, aerospace 500, no group 500 → 60% · 20% · 20%
-    expect(step.querySelector(".r49-lead")?.textContent).toBe("60% of your portfolio value is in groups that are ahead and gaining. The rest: 20% ahead but slowing and 20% with no NSE industry.");
-    expect(step.querySelectorAll(".r49-stack i").length).toBe(3);
+    expect(step.querySelector(".r49-lead")?.textContent).toBe("60% of your portfolio value is in groups that are ahead and gaining.");
+    fireEvent.click(within(step).getByRole("button", { name: /^About “How your .* compare”$/ }));          // task #537 (T11): the rest is in the title's i
+    expect(screen.getByRole("tooltip", { hidden: true }).textContent).toContain("The rest: 20% ahead but slowing and 20% with no NSE industry.");
+    expect(step.querySelectorAll(".r49-stack > i").length).toBe(3);
     fireEvent.click(within(g).getByRole("button", { name: "Number of shares" }));
-    expect(step.querySelector(".r49-lead")?.textContent).toBe("1 of your 2 groups is ahead and gaining. 1 is ahead but slowing.");
+    expect(step.querySelector(".r49-lead")?.textContent).toBe("1 of your 2 groups is ahead and gaining.");
     expect(step.textContent).toContain("2 of your shares");
-    expect(step.querySelector(".r49-peerline")?.textContent).toMatch(/Your shares against their own group/);
+    expect(step.querySelector(".r49-peerline")?.textContent).toMatch(/^Your shares vs their group/);   // task #537 (T12): the label line's words
+    expect(within(step.querySelector(".r49-peerline") as HTMLElement).getByRole("button", { name: "About “Against its own sector”" })).toBeTruthy();
   });
   it("the wallet marks the member's groups, with its key line under the facts", async () => {
     await at();
