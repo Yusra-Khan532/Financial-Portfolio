@@ -19,7 +19,8 @@ import { gl, sq, tw, wordsShow } from "../../../lib/groupWords";
 import type { Board, IndustryPage } from "../../../lib/sectors";
 import type { SectorHistory, StateKey } from "../../../lib/sectorHistory";
 import { BOX, COLOUR, MEANING, ORDER, meansForYou, risingOf, short } from "../../../lib/pulsePack";
-import { allValued, byPeer, forYou, pct, shares, stayLine, timeInState, typicalWeeks, valueOf, yourGroups, yourLead, type HeldShare, type NextRow, type PeerWord, type YourGroup } from "../../../lib/yourSectors";
+import { allValued, bothPages, byPeer, forYou, pct, shares, stayWords, timeInState, typicalWeeks, valueOf, yourGroups, yourLead, type HeldShare, type NextRow, type PeerWord, type YourGroup } from "../../../lib/yourSectors";
+import { shortName } from "../../../lib/companyLabel";
 import { BoxChip, StateChip, Tip, Wallet } from "./Common";
 import { useBarTips } from "./TodayBrief";
 
@@ -28,7 +29,8 @@ export const BellIcon = () => <svg className="sx-bell" viewBox="0 0 24 24" width
 
 // ------------------------------------------------------------------------------------------------ one alert for all your sectors
 const MINE_KINDS = [{ k: "state", label: "When one changes state on Sector Pulse" }, { k: "box", label: "When one changes box on Sector Rotation" }] as const;
-export function MySectorsAlert({ count }: { count: number }) {
+/** `short` (task #537, B11): in a toolbar the button reads "Alert me" ("Alert on" once set), as in Inside a sector; its accessible name keeps the sentence. */
+export function MySectorsAlert({ count, short: inBar = false }: { count: number; short?: boolean }) {
   const { user } = useAuth(), { plan } = useUI(), phone = useIsPhone();
   const view = wordsShow(), ns = view === "sectors" ? "sectors" : "industries";
   const all = usePrefs().sectorAlerts ?? [];
@@ -49,10 +51,11 @@ export function MySectorsAlert({ count }: { count: number }) {
     prefs.set({ sectorAlerts: [...rest, ...kinds.map((k) => `${k}:${view}:mine`)] });
     setOpen(false); btn.current?.focus();
   };
-  const label = on ? (phone ? "Alert on ✓" : `Alert on for your ${ns} ✓`) : (phone ? "Get alerts" : `Get an alert when your ${ns} change`);
+  const sentence = on ? `Alert on for your ${ns}` : `Get an alert when your ${ns} change`;
+  const label = inBar ? (on ? "Alert on ✓" : "Alert me") : on ? (phone ? "Alert on ✓" : `Alert on for your ${ns} ✓`) : (phone ? "Get alerts" : `Get an alert when your ${ns} change`);
   return (
     <span className="sx-ma">
-      <button ref={btn} type="button" className={"sx-ma-b" + (on ? " on" : "")} aria-expanded={open} aria-controls={id} onClick={() => { setPick(on ? set : ["state", "box"]); setOpen((v) => !v); }}><BellIcon />{label}</button>
+      <button ref={btn} type="button" className={"sx-ma-b" + (on ? " on" : "")} aria-expanded={open} aria-controls={id} aria-label={inBar ? sentence : undefined} onClick={() => { setPick(on ? set : ["state", "box"]); setOpen((v) => !v); }}><BellIcon />{label}</button>
       {open && <div ref={box} id={id} className="sx-ma-pop" role="dialog" aria-label={`One alert for all ${count} of your ${ns}`}>
         <b>One alert for all {count} of your {ns}</b>
         {!user ? <p><Link to={`/login?next=${encodeURIComponent(location.pathname + location.search)}`}>Sign in</Link> to set this alert.</p>
@@ -82,13 +85,25 @@ export function usePeerLabels(slugs: string[]): Map<string, PeerWord> {
     return m;
   }, [qs.map((q) => q.dataUpdatedAt).join(",")]);   // eslint-disable-line react-hooks/exhaustive-deps
 }
-export function PeerPills({ syms, labels, groupName }: { syms: { symbol: string; wl?: boolean }[]; labels: Map<string, PeerWord>; groupName: string }) {
+/** Task #537 (J4): the short company name of each of the member's shares (the NSE name without "Limited"), from the same stock lists; for the chips' hover. */
+export function useShareNames(slugs: string[]): Map<string, string> {
+  const view = wordsShow();
+  const qs = useQueries({ queries: slugs.map((slug) => ({ queryKey: ["sectors", "page", slug, view], queryFn: () => apiGet<IndustryPage>(`/api/sectors/${encodeURIComponent(slug)}` + sq()), staleTime: 300_000, retry: false })) });
+  return useMemo(() => {
+    const m = new Map<string, string>();
+    for (const q of qs) for (const s of q.data?.stocks ?? []) { const n = shortName(s.name); if (n && n.toUpperCase() !== s.symbol.toUpperCase()) m.set(s.symbol.toUpperCase(), n); }
+    return m;
+  }, [qs.map((q) => q.dataUpdatedAt).join(",")]);   // eslint-disable-line react-hooks/exhaustive-deps
+}
+/** Task #537 (B11, J4): your shares as 24 px outline chips with a 6 px dot for the label; the ticker only, the company's name on hover; "+N more" a text link. */
+export function PeerPills({ syms, labels, groupName, names }: { syms: { symbol: string; wl?: boolean }[]; labels: Map<string, PeerWord>; groupName: string; names?: Map<string, string> }) {
   const [open, setOpen] = useState(false), phone = useIsPhone(), first = phone ? 3 : 4;
   const list = byPeer(syms.map((s) => ({ ...s, label: labels.get(s.symbol) ?? null })));
   const shown = open ? list : list.slice(0, first);
+  const hover = (s: { symbol: string; label: PeerWord; wl?: boolean }) => [names?.get(s.symbol) ?? s.symbol, s.label ? `${s.label} in its ${tw("industry")}` : "no label", s.wl ? "watchlist" : ""].filter(Boolean).join(" · ");
   return (
     <span className="sx-peerpills">{shown.map((s) => <Link key={s.symbol} to={`/stocks/${s.symbol}`} className={"sx-pl sx-pl-" + (s.label ? PEER_CLASS[s.label] : "none") + (s.wl ? " sx-wl" : "")}
-      title={`${s.symbol}: ${s.label ? `${s.label} in its ${tw("industry")}` : "no label"}${s.wl ? " (watchlist)" : ""}`} aria-label={`${s.symbol}, ${s.label ?? "no label"}`}><i aria-hidden="true" />{s.symbol}</Link>)}
+      title={hover(s)} aria-label={`${s.symbol}, ${s.label ?? "no label"}`} data-sym={s.symbol}><i aria-hidden="true" />{s.symbol}</Link>)}
       {list.length > first && <button type="button" className="sx-pmore2" aria-expanded={open} aria-label={open ? `Show fewer of your shares in ${groupName}` : `Show ${list.length - first} more of your shares in ${groupName}`} onClick={() => setOpen(!open)}>{open ? "Show fewer ▴" : `+${list.length - first} more ▾`}</button>}
     </span>
   );
@@ -165,16 +180,21 @@ export function useTypicalWeeks() {
   const q = useQuery<{ rows: NextRow[] }, ApiError>({ queryKey: ["sector-next", view], queryFn: () => apiGet("/api/sector-next" + sq()), staleTime: 3_600_000, retry: false });
   return useMemo(() => typicalWeeks(q.data?.rows), [q.data]);
 }
-export function YourShort({ b, h, held, by, labels, labelOf, wlSet }: { b: Board; h: SectorHistory | undefined; held: HeldShare[]; by: "value" | "count"; labels: Map<string, PeerWord>; labelOf: (k: StateKey) => string; wlSet: Set<string> }) {
-  const noun = wordsShow() === "sectors" ? "sector" : "industry", ns = noun === "sector" ? "sectors" : "industries", phone = useIsPhone();
+export function YourShort({ b, h, held, by, labels, labelOf, wlSet, names }: { b: Board; h: SectorHistory | undefined; held: HeldShare[]; by: "value" | "count"; labels: Map<string, PeerWord>; labelOf: (k: StateKey) => string; wlSet: Set<string>;
+  /** task #537 (J4): short company names, for the chips' hover */ names?: Map<string, string> }) {
+  // task #537 (dev pack 47 v4.4: B11, H2, J3): the verdict, the portfolio bar by state, the label line, one column header, then one group per state with the
+  // state as a column (a darker hairline where the next state starts); time in a state in words, the Rotation box with "Both pages, read together", stocks rising
+  // with a small meter and your shares as outline chips. The sentences that do not fit one line (the rest of the verdict, the label note) are in the i's.
+  const noun = wordsShow() === "sectors" ? "sector" : "industry", ns = noun === "sector" ? "sectors" : "industries";
   const groups = useMemo(() => yourGroups(b.rows, held, h), [b.rows, held, h]);
   const usual = useTypicalWeeks();
   const [tab, setTab] = useState<StateKey | "all">("all"), [more, setMore] = useState<Set<StateKey>>(new Set());
   const total = held.reduce((a, x) => a + valueOf(x), 0);
-  const whole = allValued(held), ofP = whole ? "of your portfolio" : "of the value counted";   // the Gold check of 29 Nov 2026
+  const whole = allValued(held), ofP = whole ? "of portfolio" : "of the value counted";   // the Gold check of 29 Nov 2026
   const lead = yourLead(groups, held, by, noun, whole);
   const states = ORDER.filter((k) => groups.some((g) => g.key === k));
-  const segs = (() => {   // the stacked bar: one segment per state, sized by value or by count; shares with no group grey
+  const tips = useBarTips();
+  const segs = (() => {   // the bar: one segment per state, sized by value or by count; shares with no group grey
     const vals = states.map((k) => groups.filter((g) => g.key === k).reduce((a, g) => a + (by === "value" ? g.value : 1), 0));
     const none = by === "value" ? held.filter((x) => !x.slug).reduce((a, x) => a + valueOf(x), 0) : 0;
     const p = shares([...vals, none]);
@@ -190,52 +210,68 @@ export function YourShort({ b, h, held, by, labels, labelOf, wlSet }: { b: Board
   })();
   if (!groups.length) return null;
   const shown = tab === "all" ? states : [tab];
+  const barOf = by === "value" ? ofP.replace("of portfolio", "of your portfolio") : "of your shares";
+  const segName = (k: StateKey | "none") => (k === "none" ? `no NSE ${noun}` : labelOf(k));
   return (
-    <div className="sx-yr">
-      {lead && <p className="sx-yr-lead"><b>{lead.b}</b>{lead.rest}</p>}
-      <div className="sx-vbar" role="img" aria-label={segs.map((s) => `${s.k === "none" ? `no NSE ${noun}` : labelOf(s.k)} ${pct(s.p)}`).join(", ")}>
-        {segs.map((s) => <i key={s.k} style={{ width: `${s.p}%`, background: s.k === "none" ? undefined : COLOUR[s.k] }} className={s.k === "none" ? "sx-vbar-none" : undefined} />)}</div>
-      <p className="sx-peerline">Your shares against their own {noun}<Tip label={`About “Your shares against their own ${noun}”`} text={`Each share is compared with the other stocks in its own ${noun} over 6 months. Leader: ahead of most of them. In line: in the middle. Laggard: behind most of them. No label: too few comparable stocks.`} />:
+    <div className="sx-yr spx-yrcol">
+      {lead && <p className="sx-yr-lead spx-lead-l"><b>{lead.b}</b></p>}
+      <div className={"sx-vbar spx-pbar" + tips.hov("yb")} role="group" aria-label={by === "value" ? (whole ? "Your portfolio by state" : "The value counted, by state") : "Your shares by state"}>
+        {segs.map((x) => { const gs = x.k === "none" ? [] : groups.filter((g) => g.key === x.k).sort((a, c) => c.value - a.value); return (
+          <i key={x.k} style={{ flex: `${x.p} 1 0`, background: x.k === "none" ? undefined : COLOUR[x.k], color: x.k === "none" ? undefined : INK_ON[x.k] }}
+            {...tips.part(`yb:${x.k}`, `${segName(x.k)} ${pct(x.p)} ${barOf}`, <><b>{segName(x.k)} · {pct(x.p)} {barOf}</b>{gs.length > 0 && <span className="spx-tt-l">{gs.map((g, i) => <span key={g.row.slug}>{i > 0 && <br />}{short(g.row.name)}{by === "value" && total > 0 && <em> {pct((g.value / total) * 100)}</em>}</span>)}</span>}</>, x.k === "none" ? "sx-vbar-none" : "")}>{x.p >= 8 ? pct(x.p) : ""}</i>); })}</div>
+      <p className="sx-peerline">Your shares vs their {noun}<Tip label={`About “Your shares against their own ${noun}”`} text={`Each share is compared with the other stocks in its own ${noun} over 6 months. Leader: ahead of most of them. In line: in the middle. Laggard: behind most of them. No label: too few comparable stocks.${peer.note ? " " + peer.note : ""}`} />{" "}
+        {peer.lead + peer.line + peer.lag > 0 && <span className="spx-peerbar" aria-hidden="true">{peer.lead > 0 && <i className="spx-pb-lead" style={{ flex: `${peer.lead} 1 0` }} />}{peer.line > 0 && <i className="spx-pb-line" style={{ flex: `${peer.line} 1 0` }} />}{peer.lag > 0 && <i className="spx-pb-lag" style={{ flex: `${peer.lag} 1 0` }} />}</span>}
         <span className="sx-pl sx-pl-lead"><i aria-hidden="true" />{peer.lead} {peer.lead === 1 ? "Leader" : "Leaders"}</span><span className="sx-pl sx-pl-line"><i aria-hidden="true" />{peer.line} In line</span>
-        <span className="sx-pl sx-pl-lag"><i aria-hidden="true" />{peer.lag} {peer.lag === 1 ? "Laggard" : "Laggards"}</span><span className="sx-pl sx-pl-none"><i aria-hidden="true" />{peer.none} No label</span>
-        {peer.note && <span className="sx-peernote">{peer.note}</span>}</p>
+        <span className="sx-pl sx-pl-lag"><i aria-hidden="true" />{peer.lag} {peer.lag === 1 ? "Laggard" : "Laggards"}</span>{peer.none > 0 && <span className="sx-pl sx-pl-none"><i aria-hidden="true" />{peer.none} No label</span>}</p>
       <div className="sx-fl sx-stabs" role="group" aria-label={`Your ${ns} by state`}>
         <button type="button" aria-pressed={tab === "all"} onClick={() => setTab("all")}>All <small>{groups.length}</small></button>
         {states.map((k) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}><i className="sx-dot" style={{ background: COLOUR[k] }} aria-hidden="true" />{labelOf(k)} <small>{groups.filter((g) => g.key === k).length}</small></button>)}
       </div>
-      {phone ? <p className="sx-yr-keys">Time in a state<Tip label="About “Time in a state”" text={TIME_HELP_OF(noun, ns)} /> · % of your portfolio<Tip label="About “% of your portfolio”" text={VALUE_HELP(noun)} /> · Share colours<Tip label="About “Share colours”" text={SHARES_HELP(noun)} /></p>
-        : <div className="sx-yr-hd" aria-hidden="false">
-          <span>{noun === "sector" ? "Sector" : "Industry"}<Tip label="About “Time in a state”" text={TIME_HELP_OF(noun, ns)} />{groups.some((g) => stayLine(timeInState(h, g.row.slug), usual[g.key])?.long) && <small className="sx-longkey"><i className="sx-long" aria-hidden="true" /> longer than its usual stay</small>}</span>
-          <span>Box on Sector Rotation</span><span>Stocks rising{by === "value" ? " · % of your portfolio" : ""}<Tip label="About “% of your portfolio”" text={VALUE_HELP(noun)} /></span>
-          <span>Your shares<Tip label="About “Your shares”" text={SHARES_HELP(noun)} /></span></div>}
+      {/* the column header (H2, J3) on a wide screen; on a phone it goes and the three i's sit on one line */}
+      <p className="sx-yr-keys">Time in a state<Tip label="About “Time in a state”" text={TIME_HELP_OF(noun, ns)} /> · {by === "value" ? (whole ? "% of your portfolio" : "% of the value counted") : "Your shares"}<Tip label={by === "value" ? "About “% of your portfolio”" : "About “Your shares”"} text={by === "value" ? VALUE_HELP(noun, whole) : COUNT_HELP(noun)} /> · Share colours<Tip label="About “Share colours”" text={SHARES_HELP(noun)} /></p>
+      <div className="spx-yr-head">
+        <span>{noun === "sector" ? "Sector" : "Industry"}<small>how long in this state<Tip label="About “Time in a state”" text={TIME_HELP_OF(noun, ns)} /></small></span>
+        <span className="spx-yr-sth">State<small>Sector Pulse, this week</small></span>
+        <span>On Sector Rotation<small>6 months against other {ns}<Tip label="About “On Sector Rotation”" text={BOTH_HELP(noun, ns)} /></small></span>
+        <span>Stocks rising now<small>{by === "value" ? (whole ? "share of your portfolio" : "share of the value counted") : "how many of your shares"}<Tip label={by === "value" ? "About “% of your portfolio”" : "About “Your shares”"} text={by === "value" ? VALUE_HELP(noun, whole) : COUNT_HELP(noun)} /></small></span>
+        <span>Your shares<small>colour: against their {noun}<Tip label="About “Share colours”" text={SHARES_HELP(noun)} /></small></span></div>
       {shown.map((k) => {
         const gs = groups.filter((g) => g.key === k).sort((a, c) => c.value - a.value), nSh = gs.reduce((a, g) => a + g.shares.length, 0), v = gs.reduce((a, g) => a + g.value, 0);
-        const cut = gs.length > 6 && !more.has(k), rows = cut ? gs.slice(0, phone ? 4 : 5) : gs;
-        const means = new Map<string, YourGroup[]>();
+        const cut = gs.length > 6 && !more.has(k), rows = cut ? gs.slice(0, 5) : gs;
+        const means = new Map<string, YourGroup[]>();   // the rows keep the order they had under each meaning's line (which is now the name's hover)
         for (const g of rows) { const m = meansForYou(g.row).text; means.set(m, [...(means.get(m) ?? []), g]); }
-        const one = means.size === 1;
+        const facts = `${gs.length} ${gs.length === 1 ? noun : ns} · ${nSh} ${nSh === 1 ? "share" : "shares"}${by === "value" && total > 0 ? ` · ${pct((v / total) * 100)} ${ofP}` : ""}`;
         return (
-          <section key={k} className="sx-yr-card" aria-label={`${labelOf(k)}: ${gs.length} ${gs.length === 1 ? noun : ns}`}>
-            <div className="sx-yr-ch"><StateChip k={k} /><span>{gs.length} {gs.length === 1 ? noun : ns} · {nSh} of your shares{by === "value" && total > 0 ? ` · ${pct((v / total) * 100)} ${ofP}` : ""}</span></div>
-            {one && <p className="sx-yr-mean">{[...means.keys()][0]}</p>}
-            {[...means.entries()].map(([m, list]) => (
-              <div key={m}>{!one && <p className="sx-yr-mean">{m}</p>}
-                {list.map((g) => { const st = stayLine(timeInState(h, g.row.slug), usual[g.key]), up = risingOf(g.row); return (
-                  <div key={g.row.slug} className="sx-yr-row">
-                    <span><span><Link className="sp-ind" to={gl(g.row.slug)}>{short(g.row.name)}</Link>{"\u2060"}<Wallet /></span>{st && <small>{st.text}{st.long && <i className="sx-long" role="img" title="Longer than its usual stay" aria-label="longer than its usual stay" />}</small>}</span>
-                    <span><BoxChip corner={g.row.rotation?.corner} />{g.row.rotation?.rank != null && <small className="sp-rank">rank {g.row.rotation.rank} of {g.row.rotation.ranked}</small>}</span>
-                    <span><b>{up ?? "–"} of {g.row.stocks_counted} rising</b>{by === "value" && total > 0 && <small>{pct((g.value / total) * 100)} {ofP}</small>}</span>
-                    <span><PeerPills syms={g.shares.map((s) => ({ symbol: s.symbol, wl: wlSet.has(s.symbol) }))} labels={labels} groupName={short(g.row.name)} /></span>
-                  </div>); })}</div>))}
-            {cut && <button type="button" className="sx-tlink" aria-expanded={false} onClick={() => setMore((s) => new Set(s).add(k))}>Show the other {gs.length - rows.length} {ns} ▾</button>}
+          <section key={k} className="sx-yr-card" aria-label={`${labelOf(k)}: ${facts}`} data-state={k}>
+            {[...means.entries()].flatMap(([m, list]) => list.map((g) => {
+              const st = stayWords(timeInState(h, g.row.slug), usual[g.key], "state"), up = risingOf(g.row), bo = bothPages(g.key, g.row.rotation?.corner, noun);
+              const own = g.shares.some((x) => !wlSet.has(x.symbol)), fill = up != null && g.row.stocks_counted ? Math.round((up / g.row.stocks_counted) * 100) : null;
+              return (
+                <div key={g.row.slug} className="sx-yr-row">
+                  <span><span><Link className="sp-ind" to={gl(g.row.slug)} title={m}>{short(g.row.name)}</Link>{own && <>{"\u2060"}<Wallet /></>}</span>
+                    {st && <small className={"spx-dur" + (st.tint ? " is-long is-long2" : "")} title={st.label}><span className="spx-dur-w">{st.now}</span>{st.usual && <span className="spx-dur-u">{st.usual}</span>}</small>}</span>
+                  <span className="spx-yr-st"><StateChip k={g.key} /></span>
+                  <span><BoxChip corner={g.row.rotation?.corner} />{g.row.rotation?.rank != null && <small className="sp-rank">rank {g.row.rotation.rank} of {g.row.rotation.ranked}</small>}
+                    {bo && <small className={"spx-both spx-both-" + bo.tone}><i aria-hidden="true" /><b>{bo.b}:</b> {bo.text}</small>}</span>
+                  <span><b>{fill != null && <span className="spx-meter spx-meter-s" aria-hidden="true"><i style={{ width: `${fill}%` }} /><em /></span>}{up ?? "–"} of {g.row.stocks_counted}<span className="spx-vh"> rising</span></b>
+                    {by === "value" ? total > 0 && <small>{pct((g.value / total) * 100)} {ofP}</small> : <small>{g.shares.length} of your shares</small>}</span>
+                  <span><PeerPills syms={g.shares.map((x) => ({ symbol: x.symbol, wl: wlSet.has(x.symbol) }))} labels={labels} names={names} groupName={short(g.row.name)} /></span>
+                </div>);
+            }))}
+            {cut && <button type="button" className="sx-tlink" aria-expanded={false} onClick={() => setMore((x) => new Set(x).add(k))}>Show the other {gs.length - rows.length} {ns} ▾</button>}
           </section>);
       })}
+      {tips.layer}
     </div>
   );
 }
 const groupWord = (k: StateKey, ns: string) => (k === "sold_off" ? `${ns} below trend` : `${ns} ${k === "no_signal" ? "with no clear signal" : MEANING_SHORT[k]}`);
 const MEANING_SHORT: Record<StateKey, string> = { rising: "rising together", bouncing: "bouncing back", crash: "bouncing back after a deep fall", losing: "losing steam", sold_off: "below trend", no_signal: "with no clear signal" };
-const TIME_HELP_OF = (n: string, ns: string) => `Weeks the ${n} has spent in the state it is in now, against how long ${ns} usually stayed in that state over the last year. A dot marks a stay at least twice the usual.`;
-const VALUE_HELP = (n: string) => `How much of your portfolio's value sits in this ${n}. Each share counts as quantity × its last close, so a big holding counts more than a small one.`;
-const SHARES_HELP = (n: string) => `Your shares in this ${n}, coloured by how each does against its own ${n}: green Leader, grey In line, red Laggard. Press +N more to see the rest.`;
+const TIME_HELP_OF = (n: string, ns: string) => `Weeks the ${n} has spent in the state it is in now, against how long ${ns} usually stayed in that state over the last year. A stay twice the usual or more is tinted.`;
+const VALUE_HELP = (n: string, whole = true) => whole ? `How much of your portfolio's value sits in this ${n}. Each share counts as quantity × its last close, so a big holding counts more than a small one.`
+  : `How much of the value counted sits in this ${n}: only the shares with a quantity and a last close are counted, each as quantity × its last close.`;
+const COUNT_HELP = (n: string) => `How many of your shares are in this ${n}, each counted once whatever its size.`;
+const SHARES_HELP = (n: string) => `Your shares in this ${n}, coloured by how each does against its own ${n}: green Leader, grey In line, red Laggard. Point at one for the company's name. Press +N more to see the rest.`;
+/** H2: why the other page is here. */
+const BOTH_HELP = (n: string, ns: string) => `Why Sector Rotation is here. Sector Pulse tells you whether a ${n}'s stocks are turning up now, over the last few weeks. Sector Rotation tells you whether the ${n} has beaten the other ${ns} over 6 months. Read together: a turn in a ${n} that is already ahead is a trend carrying on; a turn in a ${n} that is still behind is early and less proven.`;
 void MEANING;

@@ -23,8 +23,8 @@ import { rw, rwCards } from "../../../lib/rotationWords";
 import { BoxChip, Scroll, StateChip, Tip } from "../../sectors/pack/Common";
 import { AlertBell } from "../../sectors/pack/SectorAlert";
 import { BOX_COLOUR, RankLine } from "./RotationSimple";
-import { NextTabs, SectorPicker, SharePills, TechChip, TtkPill, Wallet, YourShort, type CountData } from "./Rotation449";
-import { aboutWeeks, noun, pctText, risingOnBoth } from "../../../lib/rotation449";
+import { AllAlert, CountByPills, NextTabs, SectorPicker, SharePills, TechChip, TtkPill, Wallet, YourShort, countFigures, type CountData } from "./Rotation449";
+import { aboutWeeks, noun, pctText, risingOnBoth, type CountBy } from "../../../lib/rotation449";
 import { InsideTabs, insideCols } from "../../sectors/pack/InsideParts";
 import { Rb, maxAbs, useSort, type XTab } from "../../sectors/pack/FullParts";
 import { Ticker } from "../../sectors/pack/Stock537";
@@ -142,8 +142,8 @@ const rwCard = (c: Card): Card => rwCards([c])[0];
 
 // ------------------------------------------------------------------------------------------------ Your sectors
 /** Task #449 (04 §2): the member's shares as peer-label pills, Leaders first, 4 then "+N more ▾" (3 on phones, by CSS). */
-function Pills({ list, peers }: { list: { sym: string; watch: boolean }[]; peers: Map<string, string | null> }) {
-  return <SharePills list={list.map((x) => ({ sym: x.sym, peer: peers.get(x.sym) ?? null }))} />;
+function Pills({ list, peers, names }: { list: { sym: string; watch: boolean }[]; peers: Map<string, string | null>; names?: Map<string, string> }) {
+  return <SharePills list={list.map((x) => ({ sym: x.sym, peer: peers.get(x.sym) ?? null, name: names?.get(x.sym) }))} />;
 }
 /** 05 §5: "16 sectors hold 105 of your 108 shares (3 have no NSE sector)." With every share counted: "16 sectors hold your 108 shares." */
 function holdLine(groups: number, inGroups: number, all: number, watch: boolean, sectors: boolean): string {
@@ -153,9 +153,12 @@ function holdLine(groups: number, inGroups: number, all: number, watch: boolean,
 }
 /** Task #449 (02 §2): the short grouped view (YourShort) with the table one press away (8 rows, then Show all); the sentence says how many of the member's shares
  *  the groups hold (05 §5); a watchlist-only member opens on My watchlist; peer labels on the share pills; % of the portfolio by value. */
-export function YourNew({ m, ms, pulse, signedIn, whyOpen, sectors, peers, share, total, count }: { m: RotationMap; ms: MemberShares; pulse: Map<string, GroupRow>; signedIn: boolean; sectors: boolean; whyOpen: boolean;
-  peers: Map<string, string | null>; share: Map<string, number>; total: { held: number; watched: number }; count?: CountData }) {
-  const [allRows, setAllRows] = useState(false);
+export function YourNew({ m, ms, pulse, signedIn, whyOpen, sectors, peers, share, total, count, names }: { m: RotationMap; ms: MemberShares; pulse: Map<string, GroupRow>; signedIn: boolean; sectors: boolean; whyOpen: boolean;
+  peers: Map<string, string | null>; share: Map<string, number>; total: { held: number; watched: number }; count?: CountData;
+  /** task #537 (J4): the short company names of the member's shares, for the chips' hover */ names?: Map<string, string> }) {
+  const [allRows, setAllRows] = useState(false), [cb, setCb] = useState<CountBy>("value");
+  // task #537 (B11): Why it matters is a button in the toolbar, as on Sector Pulse; open, its words sit under the header (a panel would cover Count by)
+  const [why, setWhy] = useState(whyOpen);
   const nHeld = new Set([...ms.held.values()].flat()).size, nWatch = new Set([...ms.watched.values()].flat()).size;
   const [picked, setSrc] = useState<Source | null>(null);
   const src: Source = picked ?? (nHeld ? "portfolio" : "watchlist");      // My portfolio first; the watchlist when there are no shares
@@ -163,27 +166,40 @@ export function YourNew({ m, ms, pulse, signedIn, whyOpen, sectors, peers, share
   const rows = m.rows.filter((r) => shares.has(r.slug)).sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
   const plain = new Map([...shares].map(([k, v]) => [k, v.map((x) => x.sym)]));
   const empty = !nHeld && !nWatch;
+  // task #537 (B11): Count by moves into the header's toolbar row, so its figures are worked out here; the verdict is one sentence over the bar and the whole of
+  // it, with the rest, is in the title's i (T11)
+  const cnt = src === "portfolio" ? count : undefined;
+  const v = cnt ? countFigures(cnt, rows, sectors, cb) : undefined;
+  const lead = v?.lead;
+  const alertSlugs = [...ms.held.keys()].sort();
+  const tools = !empty ? <div className="sx-tools spx-tools">
+    <button type="button" className="sx-whyb" aria-expanded={why} aria-controls="sx-yours-why" onClick={() => setWhy(!why)}>Why it matters {why ? "▴" : "▾"}</button>
+    {alertSlugs.length > 0 && <AllAlert slugs={alertSlugs} signedIn={signedIn} sectors={sectors} short />}
+    {src === "portfolio" && <TtkPill items={rwCards(yourRotationCards(rows, ms.held, plain, pulse).slice(0, 2))} />}</div> : undefined;
+  const bar = !empty ? <div className="spx-h-bar"><div className="spx-ctl">
+    <div className="sx-src" role="group" aria-label="Which shares"><span>{rw("Industries of")}</span>
+      <button type="button" aria-pressed={src === "portfolio"} onClick={() => setSrc("portfolio")}>My portfolio <small>{total.held} {total.held === 1 ? "share" : "shares"}</small></button>{/* every share, as the line above counts them (the Gold check of 29 Nov 2026) */}
+      <button type="button" aria-pressed={src === "watchlist"} onClick={() => setSrc("watchlist")}>My watchlist <small>{total.watched} {total.watched === 1 ? "share" : "shares"}</small></button>
+      <button type="button" aria-pressed={src === "both"} onClick={() => setSrc("both")}>Both</button></div>
+    {v && rows.length > 0 && <CountByPills v={v} onPick={setCb} />}
+  </div></div> : undefined;
   return (
     <section className="sp-sec sx-yours" aria-labelledby="sx-yours-h" id="sx-yours">
-      <SecH id="sx-yours-h" title={<>{rw("How your industries compare")}<Tip label={rw("About “How your industries compare”")} text={rw("How your industries compare. The industries your shares belong to, each with its box, its rank and how it has done against the average group.")} /></>} sub={!empty && <p className="sp-sub">{holdLine(rows.length, new Set([...plain.values()].flat()).size, src === "watchlist" ? total.watched : src === "both" ? Math.max(total.watched, total.held) : total.held, src === "watchlist", sectors)}</p>} />
+      <SecH id="sx-yours-h" title={<>{rw("How your industries compare")}<Tip label={rw("About “How your industries compare”")} text={rw("How your industries compare. The industries your shares belong to, each with its box, its rank and how it has done against the average group.") + (lead ? ` ${lead.lead}${lead.rest ? " " + lead.rest : ""}` : "")} /></>}
+        sub={!empty && <p className="sp-sub">{holdLine(rows.length, new Set([...plain.values()].flat()).size, src === "watchlist" ? total.watched : src === "both" ? Math.max(total.watched, total.held) : total.held, src === "watchlist", sectors)}</p>} tools={tools} after={bar} />
+      {!empty && why && <p className="sx-why-x" id="sx-yours-why">{rw("A share in a leading industry has the wind behind it; a share in a lagging one is swimming against the current. This shows which of your shares have which.")}</p>}
       {empty ? <div className="sx-empty" style={{ display: "block" }}><b>{rw("Your industries will show here")}</b>
         <p>{rw("Add the shares you own, or build a watchlist, and this box shows which of your industries are rising, falling, leading or lagging.")}</p>
         <p>{signedIn ? <><Link className="sx-go" to="/portfolio">Add my shares</Link><Link className="sx-go2" to="/watchlists">Open my watchlist</Link></> : <><Link className="sx-go" to="/login?next=/sectors/rotation">Sign in to add my shares</Link></>}</p></div> : <>
-        <div className="sx-src" role="group" aria-label="Which shares"><span>{rw("Industries of")}</span>
-          <button type="button" aria-pressed={src === "portfolio"} onClick={() => setSrc("portfolio")}>My portfolio <small>{total.held} {total.held === 1 ? "share" : "shares"}</small></button>{/* every share, as the line above counts them (the Gold check of 29 Nov 2026) */}
-          <button type="button" aria-pressed={src === "watchlist"} onClick={() => setSrc("watchlist")}>My watchlist <small>{total.watched} {total.watched === 1 ? "share" : "shares"}</small></button>
-          <button type="button" aria-pressed={src === "both"} onClick={() => setSrc("both")}>Both</button></div>
-        <Why open={whyOpen} text={rw("A share in a leading industry has the wind behind it; a share in a lagging one is swimming against the current. This shows which of your shares have which.")} />
-        {src === "portfolio" && <TtkPill items={rwCards(yourRotationCards(rows, ms.held, plain, pulse).slice(0, 2))} />}
         {!rows.length ? <p className="sp-empty">{src === "watchlist" ? rw("None of your watchlist shares is in an industry with a reading.") : rw("None of your shares is in an industry with a reading.")}</p> :
-          <YourShort m={m} rows={rows} pulse={pulse} sectors={sectors} share={src === "watchlist" ? new Map() : share} count={src === "portfolio" ? count : undefined}
-            shares={new Map([...shares].map(([k, v]) => [k, v.map((x) => ({ sym: x.sym, peer: peers.get(x.sym) ?? null }))]))} table={<>
+          <YourShort m={m} rows={rows} pulse={pulse} sectors={sectors} share={src === "watchlist" ? new Map() : share} count={cnt} v={v}
+            shares={new Map([...shares].map(([k, xs]) => [k, xs.map((x) => ({ sym: x.sym, peer: peers.get(x.sym) ?? null, name: names?.get(x.sym) }))]))} table={<>
           <Scroll label={rw("your industries")}><table className="sp-tb rp-yourt">
             <thead><tr><th scope="col">{rw("Industry and your shares")}</th><th scope="col">Its box<Tip label="About “Its box”" text={rw("Its box: how the industry has done against the average group over 6 months and over the last month.")} /></th>
               <th scope="col">Rank<Tip label="About “Rank”" text="Its place among all ranked this week, 1 the strongest; below it, the places moved in 4 weeks." /></th><th scope="col">Rank, 26 weeks<Tip label="About “Rank, 26 weeks”" text="Its rank at each of the last 26 weekly closes: higher on the line is a better rank. The shaded band is the top third." /></th>
               <th scope="col">Vs the average group<Tip label="About “Vs the average group”" text={rw("How much better (+) or worse (−) the industry did than the average group over the last month and the last 6 months.")} /></th><th scope="col">What it means for you</th><th scope="col" className="sx-alh">Alert</th></tr></thead>
             <tbody>{(allRows ? rows : rows.slice(0, 8)).map((r) => { const mf = meansForYou(r), c = r.rank_change_4w; return (
-              <tr key={r.slug} className="sx-mine"><td><Link to={gl(r.slug)} className="rp-ind"><b>{short(r.name)}</b></Link><Pills list={shares.get(r.slug) ?? []} peers={peers} /></td>
+              <tr key={r.slug} className="sx-mine"><td><Link to={gl(r.slug)} className="rp-ind"><b>{short(r.name)}</b></Link><Pills list={shares.get(r.slug) ?? []} peers={peers} names={names} /></td>
                 <td><BoxChip corner={r.corner} /></td>
                 <td><span className="rp-rank"><span><b>{r.rank ?? "–"}</b>{r.rank != null && <> of {r.ranked}</>}</span><small className={c == null ? "" : c > 0 ? "up" : c < 0 ? "dn" : ""}>{c == null ? "" : c > 0 ? `▲ ${c} in 4 weeks` : c < 0 ? `▼ ${-c} in 4 weeks` : "same in 4 weeks"}</small></span></td>
                 <td><RankLine r={r} /></td>

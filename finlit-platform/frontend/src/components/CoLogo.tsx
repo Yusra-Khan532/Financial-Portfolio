@@ -7,6 +7,18 @@ import type { Quotes } from "../lib/globalSearch";
 import { Logo } from "./search/parts";
 import { logoFor } from "../lib/logoCdn";
 
+/** symbol -> logo path for one quotes list, built once per list and shared by every logo on the page (task #522: each logo used to rebuild it from
+ *  thousands of rows on every render, so a 50-row table re-rendering on a key press rebuilt it 50 times). */
+const logoMaps = new WeakMap<Quotes, Map<string, string>>();
+export function logoMapOf(q: Quotes): Map<string, string> {
+  let m = logoMaps.get(q);
+  if (m) return m;
+  m = new Map<string, string>();
+  for (const r of q?.rows || []) { const src = logoFor(String(r[0]), r[6], q?.logoCdn, (r as unknown[])[7] as string | null | undefined, q?.logoCdnSkip); if (src) m.set(String(r[0]).toUpperCase(), src); }
+  if (q && typeof q === "object") logoMaps.set(q, m);
+  return m;
+}
+
 /** symbol -> logo path, from the one search-quotes request the whole site shares. */
 export function useLogoMap(enabled = true): Map<string, string> | undefined {
   // A tree without the data provider (a unit test of one table) simply has no logos: the initials tile shows. The provider never comes or goes in a live page, so the hook order is stable.
@@ -15,7 +27,7 @@ export function useLogoMap(enabled = true): Map<string, string> | undefined {
   // eslint-disable-next-line react-hooks/rules-of-hooks
   return useQuery<Quotes, ApiError, Map<string, string>>({
     queryKey: ["search-quotes"], queryFn: () => apiGet("/api/search/quotes"), enabled, staleTime: 300_000, gcTime: 600_000, retry: 1,
-    select: (q) => { const m = new Map<string, string>(); for (const r of q?.rows || []) { const src = logoFor(String(r[0]), r[6], q?.logoCdn, (r as unknown[])[7] as string | null | undefined, q?.logoCdnSkip); if (src) m.set(String(r[0]).toUpperCase(), src); } return m; },
+    select: logoMapOf,
   }).data;
 }
 

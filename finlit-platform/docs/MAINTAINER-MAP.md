@@ -71,6 +71,7 @@ Written 17 Nov 2026 from a full read of the repository, the team workspace and t
   | Sentiment of news and filings | `sentiment.py`, `filing_text.py` (jobs `news-sentiment`, `filing-text`); docs/SENTIMENT-MODEL.md (v1.0 and v1.1) |
   | Other tools | `stress/`, `outlook/`, `earnings/`, `company_brief/` |
   | Company history timeline (task #496) | `milestones.py` (migration 165): milestones the team adds in Console > Company history; public `/api/stocks/{symbol}/milestones` (published only, each with a source), page `stock/HistoryTimeline.tsx` in section 01 |
+  | News Journal (task #535, `docs/NEWS-JOURNAL.md`) | `newsjournal.py` (migration 170, table `news_journal_posts`): world and market news posts the team writes in Console > News journal (admin + MFA, audited); public `/api/news-journal` and `/api/news-journal/{slug}` (published only, each with dated sources); pages `/news/journal` and `/news/journal/:slug` (`pages/NewsJournal.tsx`) beside the live exchange feed, plus a strip on `/news`; crawler HTML and sitemap in `seo.py`/`web.py`. Separate from the Trading Lab's trading journal (`lab/journal.py`) |
   | Trading Lab (admin-granted access, `docs/TRADING-LAB.md`) | `lab/` (access: `user_grants`, Console > Trading Lab access, `/lab`) |
 - **Jobs:**
   - `finlit/worker.py`: about 59 CLI commands.

@@ -42,6 +42,8 @@ const NAME = (n: string) => (n === "Company timeline" ? "News sentiments" : n);
 /** Task #484 (team, 1 Dec 2026, after the pack: "remove this calculator from here"): the XIRR calculator is off every menu; search still finds it. */
 const OFF_MENU = new Set(["/xirr-calculator"]);
 const LINE = (l: string) => l.replace("SIP growth, XIRR, Sharpe", "SIP growth, Sharpe");
+/** Pages added to the menus after the pack, each by its own task: task #535 (5 Dec 2026) adds the News Journal under News & filings. */
+const ADDED = new Set(["/news/journal"]);
 
 // jsdom has no PointerEvent: React reads pointerType from the native event
 class PE extends MouseEvent { pointerType: string; constructor(t: string, i: PointerEventInit = {}) { super(t, i); this.pointerType = i.pointerType ?? "mouse"; } }
@@ -68,7 +70,8 @@ describe("the pack's page list (data/pages.json), word for word", () => {
   it("every page: its name, its link, its i text and its order; NEW and the Gold mark where the pack marks them", () => {
     for (const g0 of GROUPS.filter((x) => x.id !== "dash")) {
       const g = { ...g0, pages: g0.pages.filter((p) => !OFF_MENU.has(p.link ?? "")) };   // task #484
-      const s = RAIL.find((x) => x.id === ID(g.id))!;
+      const s0 = RAIL.find((x) => x.id === ID(g.id))!;
+      const s = { ...s0, pages: s0.pages.filter((p) => !ADDED.has(p.to)) };   // task #535: compared without the pages added after the pack
       expect(s.pages.map((p) => p.label), g.id).toEqual(g.pages.map((p) => NAME(p.name)));
       expect(s.pages.map((p) => p.sub), g.id).toEqual(g.pages.map((p) => p.info));
       if (g.id !== "help") expect(s.pages.map((p) => p.to), g.id).toEqual(g.pages.map((p) => p.link));
@@ -80,10 +83,11 @@ describe("the pack's page list (data/pages.json), word for word", () => {
     }
     expect(HELP.pages.map((p) => p.action)).toEqual(["query", "feedback"]);   // "they have no link: they open the existing forms"
   });
-  it("45 pages with an address in the menus (the Pages tab's count; task #484: the XIRR calculator is off them), 47 to search with the Dashboard and the XIRR calculator; the four suggested pages", () => {
-    expect(PAGES).toHaveLength(45);
+  it("46 pages with an address in the menus (the Pages tab's count; task #484: the XIRR calculator is off them; task #535: the News Journal added), 48 to search with the Dashboard and the XIRR calculator; the four suggested pages", () => {
+    expect(PAGES).toHaveLength(46);
+    expect(PAGES.filter((p) => ADDED.has(p.to)).map((p) => p.label)).toEqual(["News Journal"]);
     expect(PAGES.some((p) => p.to === "/xirr-calculator")).toBe(false);
-    expect(SEARCHABLE).toHaveLength(47);
+    expect(SEARCHABLE).toHaveLength(48);
     expect(SUGGESTED_PAGES.map((p) => p.to)).toEqual(["/mf-portfolio", "/research", "/screener", "/results"]);
     // every page of the old menu is still in it (task #499 keeps every page reachable): the recent /xirr-calculator, Sharpe, Sortino and /timeline too
     const before = MENU.flatMap((g) => g.items.map((i) => i.to));

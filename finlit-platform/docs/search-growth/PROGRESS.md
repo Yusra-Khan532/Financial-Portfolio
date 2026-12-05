@@ -150,6 +150,10 @@
   - Profiles partly done (prompt 2; see M5).
   - The founder named a target query (see M5).
   - The Phase 1 part 1 pull request opened.
+- **5 Dec 2026, task #535 (the News Journal):**
+  - New public pages `/news/journal` and `/news/journal/<address>` (posts written by the FinLit team in Console > News journal; none published yet, so the list explains itself).
+  - Crawler HTML for each published post: its own title and description, the byline with dates, the body text, its sources and `NewsArticle` JSON-LD (author, publisher, datePublished, dateModified, citation) plus breadcrumbs; a draft or unknown address answers 404.
+  - The sitemap lists `/news/journal` and every published post with its last change as lastmod (docs/NEWS-JOURNAL.md).
 ## Next step
 1. The identity pull request (M1 + M8): after it merges and deploys, check the home page JSON-LD, the About page, robots.txt and the footer email live.
 2. IndexNow + real lastmod, as designed under Phase 0 (one pull request; read docs/JOBS.md section 11 first).

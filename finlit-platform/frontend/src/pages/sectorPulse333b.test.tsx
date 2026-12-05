@@ -51,20 +51,19 @@ describe("Your industries: portfolio, watchlist or both (task #333, addition 6)"
     await asTable();
     await waitFor(() => expect(rows().length).toBeGreaterThan(0));
     expect(rows().map((r) => r.querySelector(".sp-ind")!.textContent).sort()).toEqual(["Finance", "Power"]);
-    // four Finance shares: three pills, then +1 which opens the rest
+    // task #537 (B11): the table's shares are the same outline chips as the short view: four show, then "+N more" (none needed for four Finance shares)
     const fin = rows().find((r) => r.textContent!.startsWith("Finance"))!;
-    expect(fin.querySelectorAll("a.sp-sym")).toHaveLength(3);
-    fireEvent.click(within(fin as HTMLElement).getByRole("button", { name: "+1" }));
-    expect(fin.querySelectorAll("a.sp-sym")).toHaveLength(4);
+    expect(fin.querySelectorAll("a.sx-pl")).toHaveLength(4);
+    expect(within(fin as HTMLElement).queryByRole("button", { name: /more of your shares/ })).toBeNull();
     // the callout is about the portfolio: on My watchlist it is gone
     fireEvent.click(within(sw).getByRole("button", { name: /My watchlist/ }));
     expect(rows().map((r) => r.querySelector(".sp-ind")!.textContent).sort()).toEqual(["Construction", "Power"]);
     expect(yours().querySelectorAll(".sp-card")).toHaveLength(0);
-    expect(yours().querySelectorAll("a.sp-sym.sx-wl").length).toBeGreaterThan(0);
+    expect(yours().querySelectorAll("a.sx-pl.sx-wl").length).toBeGreaterThan(0);
     fireEvent.click(within(sw).getByRole("button", { name: "Both" }));
     expect(rows()).toHaveLength(3);
-    expect([...yours().querySelectorAll("a.sp-sym")].filter((a) => a.textContent === "NTPC")).toHaveLength(1);   // held and watched: once, as held
-    expect(yours().querySelector('a.sp-sym[href="/stocks/NTPC"]')!.className).not.toContain("sx-wl");
+    expect([...yours().querySelectorAll("table a.sx-pl")].filter((a) => a.textContent === "NTPC")).toHaveLength(1);   // held and watched: once, as held
+    expect(yours().querySelector('table a.sx-pl[href="/stocks/NTPC"]')!.className).not.toContain("sx-wl");
     expect(within(yours()).queryByRole("button", { name: /^Show all/ })).toBeNull();
   });
   it("task #448 (01 §1, 02 §1.5, fix 9): no shares and no watchlist: no Your step, and one row on Today with Add my shares and Start a watchlist", () => {

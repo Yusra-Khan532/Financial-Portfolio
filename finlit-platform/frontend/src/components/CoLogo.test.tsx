@@ -2,7 +2,8 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { CoLogo } from "./CoLogo";
+import { CoLogo, logoMapOf } from "./CoLogo";
+import type { Quotes } from "../lib/globalSearch";
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 const quotes = { rows: [["HDFCBANK", 1500, 1.2, "2026-11-10", 70, "healthy", "/api/logos/abcd1234abcd1234.png"], ["TCS", 4000, -0.5, "2026-11-10", 80, "strong", null]] };
@@ -27,5 +28,13 @@ describe("company logo", () => {
   it("draws the initials without a data provider at all (a table under test), and `inline` wraps it for a line of text", () => {
     const { container } = render(<CoLogo symbol="X" name="Xyz Ltd" inline />);
     expect(container.querySelector(".cl-in .gs-logo-txt")).toBeTruthy(); expect(screen.queryByRole("img")).toBeNull();
+  });
+  it("task #522: the symbol -> logo map is built once per quotes list and shared by every logo (not rebuilt per logo, per render)", () => {
+    const q = quotes as unknown as Quotes;
+    const a = logoMapOf(q), b = logoMapOf(q);
+    expect(b).toBe(a);
+    expect([...a.keys()]).toEqual(["HDFCBANK"]);
+    expect(a.get("HDFCBANK")).toMatch(/\/api\/logos\/abcd1234abcd1234\.png$/);
+    expect(logoMapOf({ ...q } as Quotes)).not.toBe(a);   // a new list (a refetch) builds a new map
   });
 });
