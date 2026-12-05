@@ -10,6 +10,7 @@ import { belowHigh, howStrong, newHigh, short } from "../../../lib/pulsePack";
 import { coTitle, shortLabel } from "../../../lib/companyLabel";
 import { tw } from "../../../lib/groupWords";
 import { Scroll, Tip } from "./Common";
+import { Fb, maxAbs } from "./FullParts";
 
 type Col = "stock" | "group" | "strong" | "high" | "below";
 type Dir = "first" | "rev";
@@ -41,6 +42,7 @@ export function StandoutTable({ b, mine = new Set<string>(), first }: { b: Board
     const d = typeof a === "string" ? a.localeCompare(c as string, "en-IN", { sensitivity: "base" }) : a - (c as number);
     return (sort.dir === "first" ? d : -d) || p.i - q.i;
   }).map((y) => y.x);
+  const belowMax = maxAbs(every.map(below));                              // J7: the bar is scaled to the column's largest distance
   const open = all || pick !== "all" || sort != null;
   const shown = open ? sorted : sorted.slice(0, first);
   const press = (c: Col) => setSort((s) => (!s || s.col !== c ? { col: c, dir: "first" } : s.dir === "first" ? { col: c, dir: "rev" } : null));
@@ -71,7 +73,7 @@ export function StandoutTable({ b, mine = new Set<string>(), first }: { b: Board
             <td data-label={head("group")}>{short(x.group)}</td>
             <td data-label={head("strong")}><span className="sp-chipw"><span className={"sp-chip " + (s === "Strong" ? "sp-st-bouncing" : "sp-st-sold_off")}>{s}</span><Tip text={s === "Strong" ? tw("Strong: its industry is far below its own 1-year high, so this stock stands out the most.") : tw("Early: its industry is a little less far below its own 1-year high.")} label={`About “${s}”`} /></span></td>
             <td data-label={head("high")} className="sp-good">{newHigh(x)}</td>
-            <td data-label={head("below")}>{r?.index_vs_52w_high != null ? `${belowHigh(r.index_vs_52w_high)} its high` : "–"}</td></tr>); })}</tbody>
+            <td data-label={head("below")} className="spx-fbc">{r?.index_vs_52w_high != null ? <>{`${belowHigh(r.index_vs_52w_high)} its high`}<Fb v={below(x)} max={belowMax} kind="below" /></> : "–"}</td></tr>); })}</tbody>
       </table></Scroll>
       {!open && f.length > first && <button type="button" className="sp-morebtn" aria-expanded={false} onClick={() => setAll(true)}>{`Show the other ${f.length - first} standout stocks ▾`}</button>}
       {all && pick === "all" && !sort && f.length > first && <button type="button" className="sp-morebtn" aria-expanded={true} onClick={() => setAll(false)}>Show fewer ▴</button>}

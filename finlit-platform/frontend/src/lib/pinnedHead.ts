@@ -4,10 +4,13 @@
 // sideways scrolling moves it with the body. A header of a list opened inside the table (data-inner) takes over while that list passes.
 import { useEffect, type RefObject } from "react";
 
+/** Sent when a bar stuck at the top appears, moves or goes (the opened row's floating bar), so pinned headers place themselves again. */
+export const BARS_MOVED = "finlit-bars-moved";
+
 /** The bottom edge of what is stuck at the top of the page now: fixed or sticky bars whose top sits near the top of the window. */
 export function stuckBottom(): number {
   let low = 0;
-  for (const el of document.querySelectorAll<HTMLElement>("header, .sx-stepbar, .sx-full .sx-bar, [data-stuck]")) {
+  for (const el of document.querySelectorAll<HTMLElement>("header, .ma-hub, .sx-stepbar, .sx-full .sx-bar, [data-stuck]")) {
     const cs = getComputedStyle(el);
     if (cs.position !== "fixed" && cs.position !== "sticky") continue;
     const r = el.getBoundingClientRect();
@@ -48,13 +51,16 @@ export function usePinnedHead(table: RefObject<HTMLTableElement | null>, deps: u
       const hr = own.getBoundingClientRect(), off = pinOffset(hr.top, hr.height, t.getBoundingClientRect().bottom, top);
       own.style.transform = off ? `translateY(${off}px)` : "";
       own.classList.toggle("sx-pinned", off > 0);
-      own.style.visibility = innerOn && off > 0 ? "hidden" : "";
+      // task #537 T (K4): over an opened row the floating bar names the row, so the table's own header steps aside (the opened list's header takes over)
+      const overOpen = [...t.querySelectorAll<HTMLElement>(":scope > tbody > tr.sp-xrow, :scope > tbody > tr.rp-xrow")].some((x) => { const r = x.getBoundingClientRect(); return r.top < top + band && r.bottom > top + band; });
+      own.style.visibility = (innerOn || overOpen) && off > 0 ? "hidden" : "";
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(place); };
     place();
     window.addEventListener("scroll", ask, { passive: true });
     window.addEventListener("resize", ask);
-    return () => { window.removeEventListener("scroll", ask); window.removeEventListener("resize", ask); if (raf) cancelAnimationFrame(raf);
+    window.addEventListener(BARS_MOVED, ask);                                // a floating bar appeared or went (K4)
+    return () => { window.removeEventListener("scroll", ask); window.removeEventListener("resize", ask); window.removeEventListener(BARS_MOVED, ask); if (raf) cancelAnimationFrame(raf);
       t.querySelectorAll<HTMLTableSectionElement>("thead").forEach((h) => { h.style.transform = ""; h.style.visibility = ""; }); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [table, ...deps]);
