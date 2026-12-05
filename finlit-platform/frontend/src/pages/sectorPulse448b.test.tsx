@@ -43,22 +43,34 @@ const at = () => render(<QueryClientProvider client={new QueryClient()}><MemoryR
 const bar = () => screen.getByRole("navigation", { name: "Steps on this page" });
 
 describe("task #448 part 2: Today", () => {
-  it("For you this week: which of the member's industries changed, the value line with the label's meaning, the changed rows with their peer-labelled shares", async () => {
+  it("For you this week: which of the member's industries changed, the portfolio by state, the changed rows with their shares, every industry at a glance (task #537, T1 and T9)", async () => {
     at();
     const fy = await screen.findByTestId("for-you");
-    await waitFor(() => expect(fy.textContent).toContain("of your portfolio is in"));
-    expect(within(fy).getByRole("heading", { name: "For you this week" })).toBeTruthy();
-    expect(fy.textContent).toContain("Your 4 shares, in 3 industries");
-    expect(fy.textContent).toContain("2 of your 3 industries changed state this week. 1 stayed where it was.");
-    // value: Finance 1,200 + Power 100 bounce after a crash (1,300 of 2,100 = 62%), Banks 800 sold off; a week ago all three were sold off
-    expect(fy.textContent).toContain("62% of your portfolio is in industries bouncing back after a crash, against 0% a week ago.");
-    expect(fy.textContent).toContain("Bouncing back after a crash means the same broad bounce, but after a deep fall in which almost every stock in the industry hit a new low.");
-    const rows = [...fy.querySelectorAll("tbody tr")];
-    expect(rows.map((r) => r.querySelector(".sp-ind")!.textContent)).toEqual(["Finance", "Power"]);           // largest value first
-    expect(rows[0].textContent).toContain("was Sold off");
-    await waitFor(() => expect(rows[0].querySelector(".sx-pl-lead")?.textContent).toBe("FINA"));
-    expect([...rows[0].querySelectorAll(".sx-pl")].map((p) => p.textContent)).toEqual(["FINA", "FINB"]);   // Leader first, then Laggard
-    expect(rows[0].lastElementChild!.textContent).toBe("57%");                                                 // 1,200 of 2,100
+    await waitFor(() => expect(fy.querySelector(".spx-pf figcaption")?.textContent).toBe("62% in industries bouncing back after a deep fall up from 0% a week ago"));
+    expect(fy.getAttribute("aria-labelledby")).toBe("spx-you-h");
+    expect(document.getElementById("spx-you-h")!.textContent).toMatch(/^For you this weekYour 4 shares, in 3 industries/);
+    expect(fy.querySelector(".spx-verdict")!.textContent).toBe("2 of your 3 industries changed state this week.");
+    // value: Finance 1,200 + Power 100 bounce after a deep fall (1,300 of 2,100 = 62%), Banks 800 sold off; a week ago all three were sold off
+    expect([...fy.querySelectorAll(".spx-legend-pf li")].map((li) => li.textContent)).toEqual(["Bouncing back after a deep fall 62%", "Below trend 38%"]);
+    // the sentences moved into the i: the rest of the verdict, the value line and the label's meaning
+    fireEvent.click(within(fy).getByRole("button", { name: "About “For you this week”" }));
+    const tip = document.body.textContent!;
+    expect(tip).toContain("1 stayed where it was. 62% of your portfolio is in industries bouncing back after a deep fall, against 0% a week ago.");
+    expect(tip).toContain("Bouncing back after a deep fall means the same broad bounce, but after a deep fall in which almost every stock in the industry hit a new low.");
+    const rows = [...fy.querySelectorAll(".spx-rows > li")];
+    expect(rows.map((r) => r.querySelector(".spx-nm")!.textContent)).toEqual(["Finance", "Power"]);           // largest value first
+    expect(rows[0].querySelector(".spx-was")!.textContent).toBe("was Below trend");
+    expect(rows[0].querySelector(".spx-tk")!.textContent).toBe("FINA·FINB");
+    expect(rows[0].querySelector(".spx-w")!.textContent).toBe("57%");                                          // 1,200 of 2,100
+    expect(rows[0].querySelector("a")!.getAttribute("href")).toBe("/sectors/finance");
+    // every industry at a glance, by weight, the changed ones marked
+    const glance = [...fy.querySelectorAll(".spx-glance li")];
+    expect(glance.map((li) => li.querySelector(".spx-g-nm")!.textContent)).toEqual(["Financechanged", "Banks", "Powerchanged"]);
+    expect(glance.map((li) => li.classList.contains("is-chg"))).toEqual([true, false, true]);
+    // each part of the portfolio bar answers on hover with its industries
+    fireEvent.mouseEnter(fy.querySelector(".spx-pfb i")!);
+    expect(fy.querySelector(".spx-tt")!.textContent).toBe("Bouncing back after a deep fall · 62% of your portfolioFinance 57%Power 4.8%");
+    expect(fy.querySelector(".spx-pfb")!.classList.contains("spx-hov")).toBe(true);
     fireEvent.click(within(fy).getByRole("button", { name: "See all your industries →" }));
     expect(within(bar()).getByRole("button", { name: /^2 Your industries/ }).getAttribute("aria-current")).toBe("step");
   });
@@ -74,20 +86,23 @@ describe("task #448 part 2: Today", () => {
     cleanup(); at();
     expect(await screen.findByRole("button", { name: /Alert on for your industries ✓/ })).toBeTruthy();
   });
-  it("the headline box carries fix 2 (the market is up while most groups are sold off), and the first-visit line closes for good", async () => {
+  it("fix 2 (the market is up while most groups are below trend) is in the i of the index against the stocks; the two time spans are one line at the foot (task #537, T9)", async () => {
     at();
-    const box = document.querySelector(".sx-hlbox")!;
-    expect(box.textContent).toMatch(/Yet the market is up: the Nifty 50 is just 50 large companies, 4\.6% above their 200-day average\. Across all [\d,]+ stocks, only \d+ in 100 are rising\./);
-    const nh = screen.getByTestId("new-here");
-    expect(nh.textContent).toContain("Sector Pulse covers the last few weeks; Sector Rotation covers 6 months. So an industry can read differently on each.");
-    expect(within(nh).getByRole("link", { name: "Sector Rotation" }).getAttribute("href")).toBe("/sectors/rotation?show=industries");
-    fireEvent.click(within(nh).getByRole("button", { name: "What the labels mean" }));
+    const br = document.querySelector(".spx-br")!;
+    // the fixture: the Nifty 50 4.6% above its 200-day average, most groups below trend; the meter shows the share of stocks rising and the heading follows it
+    const n = Number(br.querySelector(".spx-br-b b")!.textContent);
+    expect(br.querySelector("figcaption")!.textContent).toMatch(n < 50 ? /^The index is up, most stocks are not/ : /^The index is up, and so are most stocks/);
+    expect(br.querySelector(".spx-br-a b")!.textContent).toBe("+4.6%");
+    expect((br.querySelector(".spx-meter i") as HTMLElement).style.width).toBe(`${n}%`);
+    fireEvent.click(within(br as HTMLElement).getByRole("button", { name: "About “The index and the stocks”" }));
+    // fix 2's sentence only where it holds (fewer than half rising), never beside a heading that says most stocks are rising
+    if (n < 50) expect(document.body.textContent).toMatch(/Yet the market is up: the Nifty 50 is just 50 large companies, 4\.6% above their 200-day average\. Across all [\d,]+ stocks, only \d+ in 100 are rising\./);
+    else expect(document.body.textContent).toMatch(/The Nifty 50 is just 50 large companies, measured against its 200-day average\. The meter counts every one of the [\d,]+ stocks above its medium trend/);
+    const foot = document.querySelector(".spx-scale")! as HTMLElement;
+    expect(foot.textContent).toContain("Two pages, two time spans");
+    expect(within(foot).getByRole("link", { name: "Sector Rotation" }).getAttribute("href")).toBe("/sectors/rotation?show=industries");
+    fireEvent.click(within(foot).getByRole("button", { name: "What the labels mean" }));
     expect(screen.getByRole("dialog", { name: "What the labels mean" })).toBeTruthy();
-    fireEvent.keyDown(window, { key: "Escape" });
-    fireEvent.click(within(nh).getByRole("button", { name: "Close: New here?" }));
-    expect(screen.queryByTestId("new-here")).toBeNull();
-    cleanup(); at();
-    expect(screen.queryByTestId("new-here")).toBeNull();
   });
   it("the step bar: Today and Your industries carry the 'new since your last visit' dot until opened; the seen steps are kept with the member's settings", async () => {
     at();
@@ -106,20 +121,20 @@ describe("task #448 part 2: the short Your industries view", () => {
   it("the shares line, Count by (Value by default) with its lead and stacked bar, the peer line, and one card per state with time in the state", async () => {
     const sec = await open();
     expect(sec.textContent).toContain("3 industries hold your 4 shares.");
-    await waitFor(() => expect(sec.textContent).toContain("62% of your portfolio value is in industries bouncing back after a crash."));
-    expect(sec.textContent).toContain("The rest: 38% sold off.");
+    await waitFor(() => expect(sec.textContent).toContain("62% of your portfolio value is in industries bouncing back after a deep fall."));
+    expect(sec.textContent).toContain("The rest: 38% below trend.");
     const cb = within(sec).getByRole("group", { name: "Count by" });
     expect(within(cb).getByRole("button", { name: "Value" }).getAttribute("aria-pressed")).toBe("true");
-    expect(sec.querySelector(".sx-vbar")!.getAttribute("aria-label")).toBe("Bouncing back after a crash 62%, Sold off 38%");
+    expect(sec.querySelector(".sx-vbar")!.getAttribute("aria-label")).toBe("Bouncing back after a deep fall 62%, Below trend 38%");
     await waitFor(() => expect(sec.querySelector(".sx-peerline")!.textContent).toContain("1 Leader"));
     expect(sec.querySelector(".sx-peerline")!.textContent).toMatch(/1 Leader.*1 In line.*1 Laggard.*1 No label/);   // one Leader, not "1 Leaders"
     const cards = [...sec.querySelectorAll(".sx-yr-card")];
     expect(cards.map((c) => c.querySelector(".sx-yr-ch")!.textContent)).toEqual([
-      "Bouncing back after a crash2 industries · 3 of your shares · 62% of your portfolio", "Sold off1 industry · 1 of your shares · 38% of your portfolio"]);
+      "Bouncing back after a deep fall2 industries · 3 of your shares · 62% of your portfolio", "Below trend1 industry · 1 of your shares · 38% of your portfolio"]);
     expect(cards[0].textContent).toMatch(/1 week in this state; usually about 2 weeks/);
     fireEvent.click(within(cb).getByRole("button", { name: "Number of shares" }));
-    expect(sec.textContent).toContain("2 of your 3 industries are bouncing back after a crash. 1 is sold off.");
-    fireEvent.click(within(sec).getByRole("button", { name: /^Sold off/ }));                        // one state at a time
+    expect(sec.textContent).toContain("2 of your 3 industries are bouncing back after a deep fall. 1 is below trend.");
+    fireEvent.click(within(sec).getByRole("button", { name: /^Below trend/ }));                        // one state at a time
     expect([...sec.querySelectorAll(".sx-yr-card")]).toHaveLength(1);
     fireEvent.click(within(sec).getByRole("button", { name: "See every column, as a table ▾" }));
     expect(sec.querySelector("table.sp-yours")).toBeTruthy();
@@ -136,14 +151,14 @@ describe("task #448 part 2: the short Your industries view", () => {
     expect(within(cb).getByRole("button", { name: "Value" }).hasAttribute("disabled")).toBe(true);
     expect(within(cb).getByRole("button", { name: "Number of shares" }).getAttribute("aria-pressed")).toBe("true");
     await waitFor(() => expect(sec.textContent).toContain("None of your 4 shares has a quantity yet: add quantities in My portfolio to count by value. Until then each share counts once."));
-    expect(sec.textContent).toContain("2 of your 3 industries are bouncing back after a crash.");
+    expect(sec.textContent).toContain("2 of your 3 industries are bouncing back after a deep fall.");
     expect(sec.textContent).not.toMatch(/portfolio value|of your portfolio/);
     cleanup();
     st.holdings = SHARES.map((h) => (h.symbol === "BNKA" ? { ...h, owned: undefined, qty: 1 } : h));
     sec = await open();
     cb = within(sec).getByRole("group", { name: "Count by" });
     expect(within(cb).getByRole("button", { name: "Value" }).getAttribute("aria-pressed")).toBe("true");
-    await waitFor(() => expect(sec.textContent).toContain("100% of the value counted is in industries bouncing back after a crash."));
+    await waitFor(() => expect(sec.textContent).toContain("100% of the value counted is in industries bouncing back after a deep fall."));
     expect(sec.textContent).toContain("Value counts 3 of your 4 shares, the ones with a quantity and a last close. The other 1 has no quantity yet (BNKA), so it is left out.");
   });
 });

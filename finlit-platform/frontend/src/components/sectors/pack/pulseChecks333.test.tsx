@@ -54,10 +54,10 @@ describe("What happened next (task #448, 02 §4: one state at a time, one senten
       { state: "washout", entered: 72, ended: 56, next: [{ state: "fading", n: 17 }, { state: "thrust_c", n: 12 }, { state: "thrust_cap", n: 11 }, { state: "confirmed", n: 8 }], typical_weeks: 2.4, now: 16 }] };
     wrap(<WhatNext />);
     const tabs = await waitFor(() => screen.getByRole("group", { name: "State" }));
-    expect(within(tabs).getAllByRole("button").map((b) => b.textContent)).toEqual(["Rising together 0 now", "Sold off 16 now"]);
-    expect(within(tabs).getByRole("button", { name: /Sold off/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(within(tabs).getAllByRole("button").map((b) => b.textContent)).toEqual(["Rising together 0 now", "Below trend 16 now"]);
+    expect(within(tabs).getByRole("button", { name: /Below trend/ }).getAttribute("aria-pressed")).toBe("true");
     // task #537 (dev pack 47): the sentence becomes one line of figures; the whole sentence joins the title's i
-    expect(document.querySelector(".sx-nx-sent")!.textContent).toBe("Sold off · entered 72 times · usually stayed about 2 weeks · 56 left, to:");
+    expect(document.querySelector(".sx-nx-sent")!.textContent).toBe("Below trend · entered 72 times · usually stayed about 2 weeks · 56 left, to:");
     expect(screen.getByRole("button", { name: /^About/ }).getAttribute("aria-label")).toBeTruthy();
     expect(document.querySelectorAll(".sx-nxl2 .sx-nb i.spx-s-F")).toHaveLength(1);   // each bar in the state's own colour
     expect(document.querySelectorAll(".sx-nxl2 li")).toHaveLength(4);
@@ -65,7 +65,7 @@ describe("What happened next (task #448, 02 §4: one state at a time, one senten
     expect(document.querySelector(".sx-nx-sent")!.textContent).toBe("Rising together · entered 27 times · usually stayed about 1 week · 27 left, to:");
     fireEvent.click(screen.getByRole("button", { name: /^About/ }));
     expect(document.body.textContent).toContain("It shows what did happen, not what will. Counted at every weekly close from 21 Nov 2025 to 20 Nov 2026, 18 industries.");
-    expect(document.body.textContent).toContain("Rising together: a group moved into it 27 times over this period. It usually stayed about 1 week. Of the 27 that left, it went to Sold off once.");
+    expect(document.body.textContent).toContain("Rising together: a group moved into it 27 times over this period. It usually stayed about 1 week. Of the 27 that left, it went to Below trend once.");
     expect(document.body.textContent).not.toMatch(/chance|likely|will (rise|fall)|~|wks/i);
   });
 });

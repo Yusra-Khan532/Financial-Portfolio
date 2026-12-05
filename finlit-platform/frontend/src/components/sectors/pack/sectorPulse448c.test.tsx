@@ -32,7 +32,7 @@ const B = board as unknown as Board;
 describe("task #448 part 3: All sectors, by state", () => {
   it("the lead names the largest state first, then the rest", () => {
     const l = stateLead([{ key: "sold_off", rows: [1, 2, 3] }, { key: "crash", rows: [1, 2] }, { key: "losing", rows: [1] }, { key: "rising", rows: [] }], "sectors")!;
-    expect(l.b + l.rest).toBe("3 sectors are sold off. 2 are bouncing back after a crash and 1 is losing steam.");
+    expect(l.b + l.rest).toBe("3 sectors are below trend. 2 are bouncing back after a deep fall and 1 is losing steam.");
     expect(stateLead([{ key: "no_signal", rows: [1] }], "industries")!.b).toBe("1 industry shows no clear signal.");
     expect(stateLead([], "sectors")).toBeNull();
   });

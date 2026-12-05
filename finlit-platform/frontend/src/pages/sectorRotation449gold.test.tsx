@@ -61,7 +61,9 @@ describe("the Gold check: Count by Value", () => {
     expect(within(g).getByRole("link", { name: "Add quantities" }).getAttribute("href")).toBe("/portfolio");
     expect(step.querySelector(".r49-lead")?.textContent).toBe("1 of your 2 groups is ahead and gaining. 1 is ahead but slowing.");
     expect(step.textContent).not.toMatch(/portfolio value|of your portfolio|of the value counted|0\.0%/);
-    expect(document.querySelector(".r49-you-v")).toBeNull();                                      // For you this week: no value line either
+    const fy = screen.getByTestId("for-you");
+    expect(fy.querySelector(".spx-pf2")).toBeNull();                                               // For you this week: no value figure either (task #537: the line became a figure)
+    expect(fy.textContent).not.toMatch(/of your portfolio|of the value counted|0\.0%/);
   });
   it("some shares have a quantity: Value counts those, says how many, and names the no-industry share as not known (never 0.0%)", async () => {
     st.holdings = [buy("SUNPHARMA", 10), name("CIPLA"), buy("DIXON", 2), name("NOGROUP")];
@@ -73,13 +75,37 @@ describe("the Gold check: Count by Value", () => {
     expect(step.querySelector("p.r49-cbwhy")?.textContent).toBe("Value counts 2 of your 4 shares, the ones with a quantity and a last close. The other 2 have no quantity yet (CIPLA and NOGROUP), so they are left out. That includes the share with no NSE industry (NOGROUP), so its value is not known. Add quantities");
     expect(step.textContent).not.toMatch(/0\.0%|of your portfolio/);
     expect(step.textContent).toContain("of the value counted");
-    expect(document.querySelector(".r49-you-v")?.textContent ?? "").not.toMatch(/of your portfolio is/);
+    const pf = screen.getByTestId("for-you").querySelector(".spx-pf2")!;                          // task #537: the value line is the figure's name
+    expect(pf.getAttribute("aria-label")).toMatch(/^\d+% of the value of the 2 of your 4 shares with a quantity and a last close is in groups ahead of the average group/);
+    expect(pf.getAttribute("aria-label")).not.toMatch(/of your portfolio is/);
   });
   it("every share has a quantity: 'your portfolio value', the no-industry share by its own value, and no note", async () => {
     st.holdings = [buy("SUNPHARMA", 10), buy("CIPLA", 5), buy("DIXON", 2), buy("NOGROUP", 1)];
     const step = await yours();
     expect(step.querySelector(".r49-lead")?.textContent).toBe("60% of your portfolio value is in groups that are ahead and gaining. The rest: 20% ahead but slowing and 20% with no NSE industry.");
     expect(step.querySelector(".r49-cbwhy")).toBeNull();
+  });
+});
+
+describe("For you this week on Sector Rotation (task #537: T1, T9, J5, K9)", () => {
+  it("the verdict, a week ago against now in groups ahead, the groups that changed box, every group at a glance, the foot", async () => {
+    st.holdings = [buy("SUNPHARMA", 10), buy("CIPLA", 5), buy("DIXON", 2)];
+    await at();
+    const fy = screen.getByTestId("for-you");
+    expect(fy.closest(".spx-cols")!.classList.contains("is-solo")).toBe(false);                   // two halves: For you beside The market
+    expect(document.getElementById("spx-you-h")!.textContent).toMatch(/^For you this weekYour 3 shares, in 2 groups/);
+    expect(fy.querySelector(".spx-verdict")!.textContent).toMatch(/^(None|\d) of your 2 groups changed box this week\.$/);
+    // pharma 1,500 + aerospace 500: each group's share of the portfolio, largest first
+    const glance = [...fy.querySelectorAll(".spx-glance li")];
+    expect(glance.map((li) => li.querySelector(".spx-g-w b")!.textContent)).toEqual(["75%", "25%"]);
+    expect(glance.every((li) => li.querySelector(".sp-chip, .rp-chip, [class*=box]"))).toBe(true);
+    const rows = [...fy.querySelectorAll<HTMLElement>(".spx-pf2-r")];
+    expect(rows.map((r) => r.querySelector("span")!.textContent)).toEqual(["A week ago", "Now"]);
+    fireEvent.focus(rows[1]);
+    expect(within(fy).getByRole("tooltip").textContent).toMatch(/^Now · \d+% of your portfolio/);
+    fireEvent.blur(rows[1]);
+    expect(within(fy).getByRole("button", { name: "See all your groups →" })).toBeTruthy();
+    expect(screen.queryByTestId("no-shares")).toBeNull();
   });
 });
 

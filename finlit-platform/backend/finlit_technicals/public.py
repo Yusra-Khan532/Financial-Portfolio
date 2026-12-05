@@ -29,21 +29,22 @@ DISCLAIMER_ROTATION = ("Describes past prices of NSE industry groups against the
                        "recommendation to buy, sell or hold any security.")
 DATA_LINE = "NSE daily data, equal-weighted industry groups"
 
+# dev-47 G7 / I3 (task #537): the calmer words. The state codes (washout, thrust_c, ...) do not change; only the words a reader sees.
 STATE_MEANING = {
-    "neutral": "No washout, rebound or broad trend",
-    "washout": "Heavily sold; no broad rebound yet",
-    "thrust_c": "Broad rebound after a washout",
-    "thrust_cap": "Broad rebound after a capitulation",
+    "neutral": "No fall, rebound or broad trend",
+    "washout": "Most of its stocks below trend; no broad bounce yet",
+    "thrust_c": "Broad bounce after a fall",
+    "thrust_cap": "Broad bounce after a deep fall",
     "confirmed": "Most stocks trending up together",
     "fading": "A rebound or trend lost its breadth",
     "none": "Too few stocks for a reading",
 }
 STATE_HOW = {
-    "washout": "Most of the industry has been sold. Watch for it to turn: most stocks turning up together. A "
-               "sell-off can last weeks, so on its own it says nothing about timing.",
-    "thrust_c": "Most of the industry's stocks turned up together after a sell-off. See whether it holds and moves "
+    "washout": "Most of the industry's stocks are below trend. Watch for it to turn: most stocks turning up together. A "
+               "spell below trend can last weeks, so on its own it says nothing about timing.",
+    "thrust_c": "Most of the industry's stocks turned up together after a fall. See whether it holds and moves "
                 "on to Rising together, or turns to Losing steam.",
-    "thrust_cap": "Most of the industry's stocks turned up together after a sell-off in which almost all of them "
+    "thrust_cap": "Most of the industry's stocks turned up together after a deep fall in which almost all of them "
                   "kept falling to the end. See whether it holds and moves on to Rising together, or turns to Losing steam.",
     "confirmed": "Most of the industry's stocks are trending up together. This describes a trend already under way.",
     "fading": "A rebound or uptrend has lost its breadth: fewer of the industry's stocks are taking part.",
@@ -60,12 +61,12 @@ CORNER_HOW = {
     "ahead_gaining": "Check breadth: a lead carried by most of the industry's stocks (Broad) is sturdier than one "
                      "carried by a few (Narrow).",
     "ahead_slowing": "Still ahead, but it lagged last month. See whether it turns back up or slips behind.",
-    "behind_slipping": "Behind and still losing ground. Sector Pulse shows whether selling is broad (Sold off).",
+    "behind_slipping": "Behind and still losing ground. Sector Pulse shows whether the fall is broad (Below trend).",
     "behind_gaining": "Often a short bounce. A second month of gains, with broad breadth, makes it more than that.",
 }
 HOW_TO_USE_PULSE = [
-    {"title": "Read the state", "text": "The coloured state shows where an industry is in its cycle: a broad sell-off "
-     "(Sold off), a broad rebound (Bouncing back), an established trend (Rising together), or breadth breaking down (Losing steam)."},
+    {"title": "Read the state", "text": "The coloured state shows where an industry is in its cycle: a broad fall "
+     "(Below trend), a broad rebound (Bouncing back), an established trend (Rising together), or breadth breaking down (Losing steam)."},
     {"title": "Read the three bars", "text": "They show the share of the industry's counted stocks above their 9, 20 "
      "and 50-day averages: the short, medium and longer trend. Long bars mean most stocks are rising together."},
     {"title": "Check the market", "text": "The Nifty 50 against its 200-day average shows the backdrop. Industry "
@@ -163,6 +164,7 @@ def _rot_short(r: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
         return None
     out = _pick(r, ("corner", "corner_name", "weeks_in_corner", "rank", "ranked", "rank_change_1w", "rank_change_4w",
                     "strength_pts", "change_pts", "breadth", "breadth_name"))
+    _box_names(out, r)
     out["rank_label"] = (f"{r['rank']} of {r['ranked']}" if r.get("rank") is not None and r.get("ranked")
                          else "Not ranked yet")
     return out
@@ -203,10 +205,10 @@ def plain_summary(ind: Dict[str, Any]) -> str:
     t = ind.get("last_thrust") or {}
     pct = lambda k: f"{b[k]:.0f}%" if b.get(k) is not None else "n/a"  # noqa: E731
     if code == "washout":
-        return (f"{nm} stocks have been sold broadly: {pct('above_50')} of them are above their 50-day average today, "
+        return (f"Most {nm} stocks are below trend: {pct('above_50')} of them are above their 50-day average today, "
                 f"and no broad rebound has followed yet.{dd_txt}")
     if code in ("thrust_c", "thrust_cap"):
-        after = "a sell-off in which almost every stock kept falling" if code == "thrust_cap" else "a washout"
+        after = "a deep fall in which almost every stock kept falling" if code == "thrust_cap" else "a fall"
         when = _ago(t.get("sessions_ago")) if t else ""
         when_txt = f" {when}" if when else ""
         return (f"{nm} had a broad rebound{when_txt}, after {after}: {pct('above_9')} of its stocks are above their "
@@ -218,7 +220,7 @@ def plain_summary(ind: Dict[str, Any]) -> str:
         return (f"{nm}'s last rebound or uptrend has lost its breadth: {pct('above_20')} of its stocks are above their "
                 f"20-day average and {pct('above_50')} above their 50-day average.{dd_txt}")
     if code == "neutral":
-        return f"{nm} shows no washout, rebound or broad trend: {pct('above_50')} of its stocks are above their 50-day average.{dd_txt}"
+        return f"{nm} shows no fall, rebound or broad trend: {pct('above_50')} of its stocks are above their 50-day average.{dd_txt}"
     return f"Too few {nm} stocks pass the counting rules today for a breadth reading."
 
 
@@ -312,6 +314,7 @@ def _rot_row(r: Dict[str, Any]) -> Dict[str, Any]:
                     "vs_average", "breadth_above_50", "breadth", "breadth_name", "sector_state", "sector_state_code",
                     "rank", "ranked", "rank_change_1w", "rank_change_4w", "rank_best_26w", "rank_worst_26w", "tail",
                     "rank_history", "leader_flags", "stocks_counted"))
+    _box_names(out, r)
     out["summary"] = rot_summary(r)
     out["corner_since_label"] = date_label(r.get("corner_since"))
     out["corner_meaning"] = CORNER_MEANING.get(r.get("corner"), "")
@@ -336,9 +339,10 @@ def rot_summary(r: Dict[str, Any]) -> str:
     if c is not None:
         parts.append(f"last month it was {abs(c):.1f} points {'ahead of' if c > 0 else 'behind'} it")
     txt = (", and ".join(parts) + ".") if parts else ""
-    if r.get("corner_name") and r.get("weeks_in_corner") is not None:
+    name = BOX_NAME.get(r.get("corner") or "", r.get("corner_name"))
+    if name and r.get("weeks_in_corner") is not None:
         since = date_label(r.get("corner_since"))
-        txt += (f" It has been {r['corner_name']} for {_plural(r['weeks_in_corner'], 'week', 'weeks')}"
+        txt += (f" It has been {name} for {_plural(r['weeks_in_corner'], 'week', 'weeks')}"
                 + (f", since {since}." if since else "."))
     if r.get("rank") is not None:
         mv = r.get("rank_change_1w")
@@ -361,6 +365,7 @@ def public_rotation(view: Dict[str, Any]) -> Dict[str, Any]:
     out["corner_meanings"] = {CORNER_MEANING_NAME[c]: m for c, m in CORNER_MEANING.items()}
     rows = [_rot_row(r) for r in view.get("rows", [])]
     out["rows"] = rows
+    _box_names_in_map(out, view, rows)
     ranked = sum(1 for r in rows if r.get("rank") is not None)
     out["groups_ranked"] = ranked
     out["groups_line"] = (f"All {len(rows)} groups" if ranked == len(rows)
@@ -371,7 +376,7 @@ def public_rotation(view: Dict[str, Any]) -> Dict[str, Any]:
     # "What happened next" (task #332): counted by the weekly sector job over a year of weekly closes; a data set written before then is counted here from
     # the 26 weeks of the feed, and says so through its window
     wn = view.get("what_next")
-    out["what_next"] = copy.deepcopy(wn) if isinstance(wn, dict) and wn.get("cards") is not None else what_next_from_history(view.get("rows") or [])
+    out["what_next"] = _box_names_next(copy.deepcopy(wn)) if isinstance(wn, dict) and wn.get("cards") is not None else what_next_from_history(view.get("rows") or [])
     return out
 
 
@@ -460,7 +465,45 @@ def public_rotation_group(g: Dict[str, Any]) -> Dict[str, Any]:
 
 
 CORNER_MEANING_NAME = {"ahead_gaining": "Ahead and gaining", "ahead_slowing": "Ahead but slowing",
-                       "behind_slipping": "Behind and slipping", "behind_gaining": "Behind but gaining"}
+                       "behind_slipping": "Behind and slowing", "behind_gaining": "Behind but gaining"}
+BOX_NAME = {**CORNER_MEANING_NAME, "middle": "Near the average"}
+
+
+# dev-47 G7 (task #537): a box's name always comes from its code here, so a file the weekly job wrote before a box was renamed ("Behind and slowing")
+# reads with today's words. The codes (behind_slipping, ...) do not change.
+def _box_names(out: Dict[str, Any], r: Dict[str, Any]) -> Dict[str, Any]:
+    for code_k, name_k in (("corner", "corner_name"), ("previous_corner", "previous_corner_name")):
+        if name_k in out and r.get(code_k) in BOX_NAME:
+            out[name_k] = BOX_NAME[r[code_k]]
+    return out
+
+
+def _box_names_in_map(out: Dict[str, Any], view: Dict[str, Any], rows: List[Dict[str, Any]]) -> None:
+    """The map's own box names: the moves of the week (by each group's codes) and the counts (each stored name read back to its code)."""
+    code_of: Dict[str, str] = {}
+    for r in view.get("rows") or []:
+        for code_k, name_k in (("corner", "corner_name"), ("previous_corner", "previous_corner_name")):
+            if r.get(name_k) and r.get(code_k) in BOX_NAME:
+                code_of[r[name_k]] = r[code_k]
+    by_slug = {r.get("slug"): r for r in rows}
+    for m in out.get("moved_this_week") or []:
+        row = by_slug.get(m.get("slug"))
+        if isinstance(m, dict) and row:
+            m["from"] = row.get("previous_corner_name") or m.get("from")
+            m["to"] = row.get("corner_name") or m.get("to")
+    if isinstance(out.get("counts"), dict):
+        out["counts"] = {BOX_NAME.get(code_of.get(k, ""), k): v for k, v in out["counts"].items()}
+
+
+def _box_names_next(wn: Dict[str, Any]) -> Dict[str, Any]:
+    """A stored "What happened next": each box's name from its code."""
+    for c in wn.get("cards") or []:
+        if isinstance(c, dict):
+            c["box_name"] = BOX_NAME.get(c.get("box") or "", c.get("box_name"))
+            for x in c.get("next") or []:
+                if isinstance(x, dict):
+                    x["box_name"] = BOX_NAME.get(x.get("box") or "", x.get("box_name"))
+    return wn
 
 
 # --------------------------------------------------------------------------------------------- self-check

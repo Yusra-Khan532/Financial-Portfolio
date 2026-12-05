@@ -189,8 +189,8 @@ html .wrap.sx.sp.sx-new .spx-cols { display: grid; grid-template-columns: minmax
 html .wrap.sx.sp.sx-new .spx-cols > article { padding: 22px 0 0; min-width: 0; }
 html .wrap.sx.sp.sx-new .spx-cols > .spx-you { padding-right: 36px; }
 html .wrap.sx.sp.sx-new .spx-cols > .spx-mkt { padding-left: 36px; border-left: 1px solid var(--spx-line); }
-html .wrap.sx.sp.sx-new .spx-cols.is-solo { grid-template-columns: minmax(0, 1fr); }
-html .wrap.sx.sp.sx-new .spx-cols.is-solo > .spx-mkt { padding-left: 0; border-left: 0; }
+html .wrap.sx.sp.sx-new .spx-cols:is(.is-solo, :not(:has(> .spx-you))) { grid-template-columns: minmax(0, 1fr); }
+html .wrap.sx.sp.sx-new .spx-cols:is(.is-solo, :not(:has(> .spx-you))) > .spx-mkt { padding-left: 0; border-left: 0; }
 html .wrap.sx.sp.sx-new .spx-k { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font: 600 var(--fs-13)/1 var(--sans); color: var(--spx-mute); }
 html .wrap.sx.sp.sx-new .spx-k::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--spx-faint); }
 html .wrap.sx.sp.sx-new .spx-you .spx-k { color: var(--spx-ink); }
@@ -497,7 +497,7 @@ html .wrap.sx.sp.sx-new h2 .sp-i { vertical-align: 5px; }
   html .wrap.sx.sp.sx-new .spx-cols { grid-template-columns: minmax(0, 1fr); }
   html .wrap.sx.sp.sx-new .spx-cols > .spx-you { padding: 22px 0 22px; }
   html .wrap.sx.sp.sx-new .spx-cols > .spx-mkt { padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--spx-line); }
-  html .wrap.sx.sp.sx-new .spx-cols.is-solo > .spx-mkt { border-top: 0; }
+  html .wrap.sx.sp.sx-new .spx-cols:is(.is-solo, :not(:has(> .spx-you))) > .spx-mkt { border-top: 0; }
   html .wrap.sx.sp.sx-new .spx-verdict { font-size: var(--ui-fs-19); }
   html .wrap.sx.sp.sx-new .spx-row a { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nm chip" "sub sub" "tk w"; }
   html .wrap.sx.sp.sx-new .spx-w i { display: none; }
@@ -1361,7 +1361,7 @@ html .wrap.sx.sp.sx-new .spx-mm2-key i { width: 10px; height: 10px; border-radiu
 html .wrap.sx.sp.sx-new .spx-mm2-key i.up { background: var(--spx-sP); }
 html[data-theme=dark] .wrap.sx.sp.sx-new .spx-mm2-key i.up { background: var(--spx-sC); }
 html .wrap.sx.sp.sx-new .spx-mm2-key i.dn { background: var(--spx-sW); }
-@media (max-width: 640px) { html .wrap.sx.sp.sx-new .spx-mm2-c { gap: 0 3px; } html .wrap.sx.sp.sx-new .spx-mm2-w:nth-child(even):not(.is-now) > span { visibility: hidden; } html .wrap.sx.sp.sx-new .spx-mm2-w b { font-size: var(--fs-12); } }
+@media (max-width: 640px) { html .wrap.sx.sp.sx-new .spx-mm2-c { gap: 0 3px; } html .wrap.sx.sp.sx-new .spx-mm2-w:nth-child(even):not(.is-now) > span, html .wrap.sx.sp.sx-new .spx-mm2-w:has(+ .is-now) > span { visibility: hidden; } html .wrap.sx.sp.sx-new .spx-mm2-w b { font-size: var(--fs-12); } }
 
 /* K3. Sub-industries */
 html .wrap.sx.sp.sx-new .spx-sub-off { display: none !important; }

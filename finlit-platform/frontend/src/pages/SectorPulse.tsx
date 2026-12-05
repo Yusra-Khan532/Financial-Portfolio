@@ -11,8 +11,8 @@ import { SxBox } from "../components/sectors/pack/PulseLayout";
 import { Steps } from "../components/sectors/pack/Steps";
 import { SpxHeads } from "../components/sectors/pack/SecHead";
 import { useWatchlist } from "../lib/watchlist";
-import { ForYouCard, usePeerLabels } from "../components/sectors/pack/YourSectors";
-import type { HeldShare } from "../lib/yourSectors";
+import { ForYouCard } from "../components/sectors/pack/YourSectors";
+import { valueOf, type HeldShare } from "../lib/yourSectors";
 import { quoteMap } from "../lib/globalSearch";
 import { WORD } from "../lib/pulsePack";
 import { InsideSector, PriceVsResults, WhatNext } from "../components/sectors/pack/PulseChecks";
@@ -26,7 +26,7 @@ import { useIndustryMap } from "../lib/sectorExtra";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet, useSearchQuotes } from "../lib/api";
 import { Blank } from "../components/sectors/Parts";
-import { Tip, TtkMode, Wallet, WhyFold, useFirstVisit } from "../components/sectors/pack/Common";
+import { SectorKindWords, Tip, TtkMode, Wallet, WhyFold, useFirstVisit } from "../components/sectors/pack/Common";
 import { BackdropLine, PackHead, type View } from "../components/sectors/pack/PulseHead";
 import { MoreMenu, type MoreItem } from "../components/sectors/pack/MoreMenu";
 import { LabelsCard } from "../components/sectors/pack/LabelsCard";
@@ -42,12 +42,16 @@ import { showQuery } from "../lib/sectors";
 import { tw, useShow, useShowWords } from "../lib/groupWords";
 
 const TITLE = "Sector Pulse";
-const DESC = tw("Which industries are being sold, which are bouncing back, and which are rising together? Every weekend we look at how many stocks in each industry were going up at Friday's close.");   // the page's search description
-const HEAD_DESC = tw("Which industries are being sold, bouncing back or rising together, as of each Friday's close.");   // the header's one line (founder, 22 Nov 2026)
+const DESC = tw("Which industries are below trend, which are bouncing back, and which are rising together? Every weekend we look at how many stocks in each industry were going up at Friday's close.");   // the page's search description
+const HEAD_DESC = tw("Which industries are below trend, bouncing back or rising together, as of each Friday's close.");   // the header's one line (founder, 22 Nov 2026)
 const DISCLAIMER = tw("Describes price data for NSE industries; not a recommendation to buy, sell or hold any security. Sources: NSE daily files and industry classification; company sizes by FinLit's rule (Large above ₹75,000 Cr, Mid ₹25,000–75,000 Cr, Small ₹10,000–25,000 Cr, Micro below ₹10,000 Cr). Prices adjusted for splits, bonuses and rights.");
 const WEEKDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
+/** The page, with the sector pages' note kinds (Heads-up, Worth watching: dev-47 G7, task #537). */
 export function SectorPulsePage() {
+  return <SectorKindWords><SectorPulseBody /></SectorKindWords>;
+}
+function SectorPulseBody() {
   useDocTitle(TITLE, tw(DESC));
   const rootRef = useRef<HTMLDivElement>(null);
   useEvenGaps(rootRef);                                     // task #448 (03 §1): the same gap between every pair of columns
@@ -72,7 +76,6 @@ export function SectorPulsePage() {
     const qm = quoteMap(quotes.data), qty = new Map(book.map((x) => [x.symbol, x.qty ?? 0]));
     return symbols.map((sym) => ({ symbol: sym, qty: qty.get(sym) ?? 0, price: qm.get(sym)?.price ?? null, slug: mem.data?.groups[sym]?.slug ?? null }));
   }, [symbols, book, quotes.data, mem.data]);
-  const peerLabels = usePeerLabels([...mine]);
   const b = q.data, h = hq.data;
   const tax = useTaxonomyIndex();
   const wl = useWatchlist();
@@ -107,6 +110,12 @@ export function SectorPulsePage() {
   const noun = sectorsView ? "sector" : "industry";
   // 01 §1: no shares and no watchlist leaves "Your …" out of the bar; the dots: Your … when one of the member's groups changed state, All … when any did
   const hasYours = symbols.length > 0 || watchSyms.length > 0;
+  // task #537 (K9): each of the member's groups with its share of the portfolio, for "Yours:" in the Today bars' cards
+  const yoursPct = useMemo(() => {
+    const tot = heldShares.reduce((a, x) => a + valueOf(x), 0), m = new Map<string, number>();
+    if (tot > 0) for (const x of heldShares) if (x.slug) m.set(x.slug, (m.get(x.slug) ?? 0) + (valueOf(x) / tot) * 100);
+    return m;
+  }, [heldShares]);
   const changed = h?.changed_this_week ?? [];
   const anyChanged = changed.length > 0, yoursChanged = changed.some((g) => mine.has(g.slug));
   // task #448 (01 §3): the reference blocks that sat on the page open from the ⋯ menu, over the page
@@ -129,7 +138,7 @@ export function SectorPulsePage() {
       {b && view === "simple" && (
         <TtkMode.Provider value="pill"><WhyFold.Provider value={firstVisit}>
           <Steps page="sp" view={show} date={b.date} quick={hasYours ? 2 : 1} steps={[
-            { key: "today", label: "Today", line: tw("What changed in the industries, and what to keep an eye on."), dot: true, content: <TodayMinute b={b} h={h} mine={mine} noShares={!hasYours} signedIn={!!user} onLabels={() => setAskMenu("labels")} forYou={symbols.length > 0 ? <ForYouCard b={b} h={h} held={heldShares} labels={peerLabels} labelOf={(k) => WORD[k]} /> : null} /> },
+            { key: "today", label: "Today", line: tw("What changed in the industries, and what to keep an eye on."), dot: true, content: <TodayMinute b={b} h={h} mine={mine} noShares={!hasYours} signedIn={!!user} onLabels={() => setAskMenu("labels")} yours={yoursPct.size ? yoursPct : undefined} forYou={symbols.length > 0 ? <ForYouCard b={b} h={h} held={heldShares} labelOf={(k) => WORD[k]} /> : null} /> },
             ...(hasYours ? [{ key: "yours", label: tw("Your industries"), line: tw("How your industries are doing"), dot: yoursChanged, content: <YourIndustries b={b} h={h} symbols={symbols} signedIn={!!user} heldShares={heldShares} /> }] : []),
             { key: "all", label: sectorsView ? "All sectors" : "All groups", line: "By state · Map · Over time", dot: anyChanged, content: (
               <SxBox id="sx-all" store="finlit-sx-box-all" param="tab" label={allLabel} sub="3 ways to look · press one" tabs={[

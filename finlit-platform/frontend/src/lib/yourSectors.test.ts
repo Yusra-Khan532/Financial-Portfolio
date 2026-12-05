@@ -38,13 +38,13 @@ describe("task #448: For you this week and the Your-sectors lead", () => {
   it("says how many of the member's sectors changed state, and where the largest share of their value is now and a week ago", () => {
     const f = forYou(g, held, "sector");
     expect(f.head).toEqual({ b: "2 of your 4 sectors changed state this week.", rest: " 2 stayed where they were." });
-    expect(f.value).toBe("91% of your portfolio is in sold-off sectors, against 91% a week ago.");   // 8,800 of 9,680 now; 8,850 a week ago (Power was sold off)
+    expect(f.value).toBe("91% of your portfolio is in sectors below trend, against 91% a week ago.");   // 8,800 of 9,680 now; 8,850 a week ago (Power was sold off)
     expect(f.changed.map((x) => x.row.slug)).toEqual(["metals", "power"]);   // largest value first
     const none = forYou(g.map((x) => ({ ...x, was: x.key })), held, "industry");
     expect(none.head).toEqual({ b: "None of your 4 industries changed state this week.", rest: " Each is where it was a week ago." });
   });
   it("leads by value (with the shares that have no NSE sector) or by number", () => {
-    expect(yourLead(g, held, "value", "sector")).toEqual({ b: "91% of your portfolio value is in sold-off sectors.", rest: " The rest: 8.3% losing steam, 0.5% bouncing back after a crash and 0.3% with no NSE sector." });
-    expect(yourLead(g, held, "count", "sector")).toEqual({ b: "2 of your 4 sectors are sold off.", rest: " 1 is bouncing back after a crash and 1 is losing steam." });
+    expect(yourLead(g, held, "value", "sector")).toEqual({ b: "91% of your portfolio value is in sectors below trend.", rest: " The rest: 8.3% losing steam, 0.5% bouncing back after a deep fall and 0.3% with no NSE sector." });
+    expect(yourLead(g, held, "count", "sector")).toEqual({ b: "2 of your 4 sectors are below trend.", rest: " 1 is bouncing back after a deep fall and 1 is losing steam." });
   });
 });

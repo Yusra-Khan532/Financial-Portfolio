@@ -27,13 +27,13 @@ import { TabGroup } from "../components/TabGroup";
 import { SpxHeads, StepNumber } from "../components/sectors/pack/SecHead";
 import { AlertBell } from "../components/sectors/pack/SectorAlert";
 import { Blank } from "../components/sectors/Parts";
-import { Tip } from "../components/sectors/pack/Common";
+import { SectorKindWords, Tip } from "../components/sectors/pack/Common";
 import { PackHead, type View } from "../components/sectors/pack/PulseHead";
 import { RotationGuide } from "../components/sectors/pack/Guide";
 import { AheadRot, ChangedRot, FourBoxes, MapRot, MayMoveRot, RankMovesRot, ROT_WORDS } from "../components/rotation/pack/RotationSimple";
 import { RankingRot, SixMonthRanks, TwelveWeeks } from "../components/rotation/pack/RotationTable";
 import { Inside, PriceResults, TodayNew, WhatNextCards, YourNew, hoverCard } from "../components/rotation/pack/Rotation332";
-import { AllAlert, ForYouCard, LabelsCard, MoreMenu, NewHere, NoShares, StepBar, StepFoot, TtkPill, Wallet, type ShareInfo } from "../components/rotation/pack/Rotation449";
+import { AllAlert, ForYouCard, LabelsCard, MoreMenu, StepBar, StepFoot, TtkPill, Wallet, type ShareInfo } from "../components/rotation/pack/Rotation449";
 import type { Step as StepT } from "../lib/rotation449";
 import "../styles/sectors.css";
 import "../styles/sectors-pack.css";
@@ -79,7 +79,11 @@ function Step({ id, all, cur, steps, go, children }: { id: StepId; all: boolean;
 
 const ss = { get: (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch { /* private mode */ } } };
 
+/** The page, with the sector pages' note kinds (Heads-up, Worth watching: dev-47 G7, task #537). */
 export function SectorRotationPage() {
+  return <SectorKindWords><SectorRotationBody /></SectorKindWords>;
+}
+function SectorRotationBody() {
   useDocTitle(TITLE, rw(DESC));
   const [params, setParams] = useSearchParams();
   const view: View = params.get("view") === "full" ? "full" : "simple";
@@ -195,12 +199,9 @@ export function SectorRotationPage() {
   const sp = { all, cur, steps, go };
 
   const f = m ? forYou(m, wal, value) : null;
-  const top = m ? <>
-    <NewHere sectors={sectors} onLabels={() => setAsk("labels")} />
-    {wal.size > 0 && f ? <ForYouCard f={f} m={m} pulse={pulse} shares={shareInfo} nShares={heldSyms.length} sectors={sectors} basis={basis} onAll={() => go("yours")}
-      alert={<AllAlert slugs={[...wal].sort()} signedIn={!!user} sectors={sectors} />} />
-      : nShares === 0 ? <NoShares signedIn={!!user} sectors={sectors} /> : null}
-  </> : null;
+  // task #537 (T1): For you this week is the left half of Today; with no shares, Today shows the market alone, then one invitation
+  const you = m && wal.size > 0 && f ? <ForYouCard f={f} m={m} pulse={pulse} shares={shareInfo} nShares={heldSyms.length} sectors={sectors} basis={basis} onAll={() => go("yours")}
+    alert={<AllAlert slugs={[...wal].sort()} signedIn={!!user} sectors={sectors} />} /> : null;
 
   return (
     <SpxHeads.Provider value={true}><div ref={pageRef} className="wrap sx sp rp sx-new r49" data-testid="sector-rotation">
@@ -211,7 +212,7 @@ export function SectorRotationPage() {
         <button type="button" className="btn" onClick={() => q.refetch()}>Try again</button>{sectors && <button type="button" className="btn" onClick={() => setShow("industries")}>Show industries</button>}</Blank></div>}
       {m && view === "simple" && <>
         <div ref={bar} className="r49-barslot"><StepBar steps={steps} cur={cur} all={all} dots={dots} onGo={go} onAll={flipAll} /></div>
-        <Step {...sp} id="today"><TodayNew m={m} mine={mine} pulse={pulse} top={top} sectors={sectors} /></Step>
+        <Step {...sp} id="today"><TodayNew m={m} mine={mine} pulse={pulse} you={you} sectors={sectors} noShares={nShares === 0} signedIn={!!user} share={f?.share} onLabels={() => setAsk("labels")} onFour={() => { go("all"); setAllTab("four"); }} /></Step>
         {nShares > 0 && <Step {...sp} id="yours"><YourNew m={m} ms={ms} pulse={pulse} signedIn={!!user} sectors={sectors} whyOpen={whyOpen} peers={peers} share={f?.share ?? new Map()} total={{ held: heldSyms.length, watched: watchSyms.length }} count={{ value, held: ms.held, none: basis.none, peers, basis }} /></Step>}
         <Step {...sp} id="all"><div className="sx-box" data-box="all" id="sx-all">
           <TabGroup inHead className="sx-bar" title={allName} noun="ways to look" hint="press one" label={allName} next={false} value={allTab} onChange={setAllTab} views={[

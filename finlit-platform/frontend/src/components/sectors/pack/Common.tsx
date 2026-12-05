@@ -45,16 +45,27 @@ export function Tip({ text, how, label = "What does this mean?" }: { text: strin
 }
 
 export const KIND_WORD = { good: "Good sign", watch: "Watch out", insight: "Insight", warning: "Warning" } as const;
+/** The kind of a note on the sector pages (Sector Pulse, Sector Rotation, /sectors/{slug}): calmer words (dev-47 G7, task #537). The kind codes, colours and
+ *  icons stay; only the word a reader sees changes. Every other page keeps KIND_WORD. */
+export const SECTOR_KIND_WORD: Record<Card["kind"], string> = { good: "Good sign", watch: "Worth watching", insight: "Insight", warning: "Heads-up" };
+const KindWords = createContext<Record<Card["kind"], string>>(KIND_WORD);
+/** The word for a note's kind where the card is shown: the sector pages' words inside <SectorKindWords>, KIND_WORD elsewhere. */
+export const useKindWord = () => useContext(KindWords);
+/** Wraps a sector page so its notes read Heads-up and Worth watching. */
+export function SectorKindWords({ children }: { children: ReactNode }) {
+  return <KindWords.Provider value={SECTOR_KIND_WORD}>{children}</KindWords.Provider>;
+}
 export const KIND_ICON: Record<Card["kind"], ReactNode> = {
   good: <path d="M4 14l4-4 3 3 5-6M12 7h4v4" />, watch: <><path d="M10 3l8 14H2z" /><path d="M10 8v4M10 14.5v.5" /></>,
   insight: <><path d="M10 3a5 5 0 0 0-3 9v2h6v-2a5 5 0 0 0-3-9z" /><path d="M8 17h4" /></>, warning: <><circle cx="10" cy="10" r="7" /><path d="M10 6v5M10 13.5v.5" /></>,
 };
 /** One insight card: the round icon, the kind in small capitals, the title and the text, in the pack's four tones. */
 export function InsightCard({ c }: { c: Card }) {
+  const kw = useKindWord();
   return (
     <div className={"sp-card sp-" + c.kind}>
       <span className="sp-card-ic" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{KIND_ICON[c.kind]}</svg></span>
-      <div><p className="sp-kind">{KIND_WORD[c.kind]}</p><h3 className="sp-ct"><MoreText text={tw(c.title)} more={c.more} /></h3><p className="sp-cx"><MoreText text={tw(c.text)} more={c.more} /></p></div>
+      <div><p className="sp-kind">{kw[c.kind]}</p><h3 className="sp-ct"><MoreText text={tw(c.title)} more={c.more} /></h3><p className="sp-cx"><MoreText text={tw(c.text)} more={c.more} /></p></div>
     </div>
   );
 }
@@ -75,6 +86,7 @@ const KIND_DOT: Record<Card["kind"], string> = { good: "good", watch: "watch", i
 
 /** One row per card: a coloured dot, the kind in small capitals, the title in bold and ▸; pressing the row opens the card's text under it. "Open all" with two or more. */
 export function QuietList({ items, label = "Things to know" }: { items: Card[]; label?: string }) {
+  const kw = useKindWord();
   const [open, setOpen] = useState<Set<number>>(() => new Set());
   if (!items.length) return null;
   const all = open.size === items.length;
@@ -85,7 +97,7 @@ export function QuietList({ items, label = "Things to know" }: { items: Card[]; 
       <ul>{items.map((c, i) => (
         <li key={c.title} className={"sx-ql-r sx-k-" + KIND_DOT[c.kind]}>
           <button type="button" className="sx-ql-b" aria-expanded={open.has(i)} onClick={() => flip(i)}>
-            <i className="sx-ql-dot" aria-hidden="true" /><span className="sx-ql-k">{KIND_WORD[c.kind]}</span><b className="sx-ql-t">{tw(c.title).replace("{more}", "")}</b><span className="sx-ql-ar" aria-hidden="true">{open.has(i) ? "▾" : "▸"}</span>
+            <i className="sx-ql-dot" aria-hidden="true" /><span className="sx-ql-k">{kw[c.kind]}</span><b className="sx-ql-t">{tw(c.title).replace("{more}", "")}</b><span className="sx-ql-ar" aria-hidden="true">{open.has(i) ? "▾" : "▸"}</span>
           </button>
           {open.has(i) && <p className="sx-ql-x"><MoreText text={tw(c.text)} more={c.more} /></p>}
         </li>))}</ul>

@@ -116,7 +116,7 @@ export function RankingRot({ m, mine, pulse, bell, wal = mine }: { m: RotationMa
     </Section>
   );
 }
-const StateWord = (g: GroupRow) => { const k = keyOf(g); return ({ crash: "Bouncing back after a crash", bouncing: "Bouncing back", rising: "Rising together", losing: "Losing steam", sold_off: "Sold off", no_signal: "No clear signal" } as const)[k]; };
+const StateWord = (g: GroupRow) => { const k = keyOf(g); return ({ crash: "Bouncing back after a deep fall", bouncing: "Bouncing back", rising: "Rising together", losing: "Losing steam", sold_off: "Below trend", no_signal: "No clear signal" } as const)[k]; };
 void StateChip;
 
 // ------------------------------------------------------------------------------------------------ Six months of ranks

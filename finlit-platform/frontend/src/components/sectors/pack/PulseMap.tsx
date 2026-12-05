@@ -179,7 +179,7 @@ const UP: StateKey[] = ["crash", "bouncing", "rising"], DOWN: StateKey[] = ["los
 const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** The bold lead and the sentence that moved into the title's i (T11): "More sectors are below trend than rising." */
 export function moodLead(up: number, down: number, up4: number | null, down4: number | null, ns: string): { b: string; rest: string } {
-  const b = up < down ? `More ${ns} are below trend than rising.` : up > down ? `More ${ns} are rising than below trend.` : "As many are rising as are below trend.";
+  const b = up < down ? `More ${ns} are below trend than rising.` : up > down ? `More ${ns} are rising than below trend.` : `As many ${ns} are rising as below trend.`;
   return { b, rest: ` This week ${up} ${up === 1 ? "is" : "are"} turning up (rising or bouncing back) and ${down} ${down === 1 ? "is" : "are"} not rising (losing steam or below trend)${up4 != null && down4 != null ? `; four weeks ago it was ${up4} and ${down4}` : ""}.` };
 }
 /** A bar segment with its outer corners rounded (the data end) and the baseline end square. */

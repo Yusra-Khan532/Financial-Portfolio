@@ -38,7 +38,7 @@ def test_events_from_a_release_folder(tmp_path):
         "corner_name": "Ahead and gaining", "corner_since": "2026-11-20", "rank_history": [{"date": "2026-11-13", "rank": 8}, {"date": "2026-11-20", "rank": 2}]}]}))
     ev = {e["kind"]: e for e in sa.events(tmp_path, "sectors", "power")}
     assert set(ev) == {"box", "top5", "state"}
-    assert ev["state"]["from"] == "Sold off" and ev["state"]["to"] == "Bouncing back"
+    assert ev["state"]["from"] == "Below trend" and ev["state"]["to"] == "Bouncing back"
     title, body = sa.message("Power", "sectors", ev["top5"])
     assert title == "Power entered the top 5 sectors by rank" and "rank 2 of 19" in body and "not investment advice" in body
     title, _ = sa.message("Power", "sectors", ev["state"])

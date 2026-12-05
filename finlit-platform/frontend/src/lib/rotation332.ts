@@ -100,7 +100,7 @@ export const READ_SHORT: Record<ReadKey, string> = {
   weak_ahead: "Results ahead, price behind", weak_behind: "Both behind", strong_ahead: "Both ahead", strong_behind: "Price ahead, results behind",
   mixed: "Mixed by industry", inline: "Results in line", none: "No results yet",
 };
-/** Price side is weak when the box is Behind but gaining or Behind and slipping; otherwise strong. */
+/** Price side is weak when the box is Behind but gaining or Behind and slowing; otherwise strong. */
 export const priceWeak = (corner: string | null | undefined) => corner === "behind_gaining" || corner === "behind_slipping";
 /** "Read together": one fixed sentence from the price side and whether most of its results groups are Ahead or Behind the market. */
 export function readTogether(corner: string | null | undefined, vs: (string | null | undefined)[]): ReadKey {

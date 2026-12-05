@@ -339,9 +339,9 @@ export function FourBoxes({ m, mine, wal = mine }: { m: RotationMap; mine: Set<s
 
 export const ROT_WORDS: [string, string][] = [
   ["The average group", ("All the industry groups counted equally, in both views. Every figure on this page is how far an industry is ahead of (+) or behind (−) it")],
-  ["Box", ("Where an industry sits on the map: ahead or behind the average group over 6 months, and gaining or slipping against it over the last month")],
+  ["Box", ("Where an industry sits on the map: ahead or behind the average group over 6 months, and gaining or slowing against it over the last month")],
   ["Ahead and gaining", BOX_MEANING.ahead_gaining.replace(/\.$/, "")], ["Ahead but slowing", BOX_MEANING.ahead_slowing.replace(/\.$/, "")],
-  ["Behind but gaining", BOX_MEANING.behind_gaining.replace(/\.$/, "")], ["Behind and slipping", BOX_MEANING.behind_slipping.replace(/\.$/, "")],
+  ["Behind but gaining", BOX_MEANING.behind_gaining.replace(/\.$/, "")], ["Behind and slowing", BOX_MEANING.behind_slipping.replace(/\.$/, "")],
   ["Rank", ("An industry's place on one list of all ranked groups each week, 1 the strongest")],
   ["May change box", "Its latest reading is already in another box; if next week's close agrees, it moves"],
   ["Taking part", ("How many of the industry's stocks are above their medium-term trend: Most, Some or Few. A lead most stocks share is broad")],

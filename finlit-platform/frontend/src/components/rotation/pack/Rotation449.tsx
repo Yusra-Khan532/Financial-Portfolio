@@ -9,14 +9,15 @@ import { prefs, usePrefs } from "../../../lib/prefs";
 import { BOX, short, type Card } from "../../../lib/pulsePack";
 import type { RotationMap, RotationRow } from "../../../lib/rotation";
 import type { GroupRow } from "../../../lib/sectors";
-import { BOXES, lastMonth, type Box } from "../../../lib/rotationPack";
+import { BOXES, lastMonth, lastWeekBox, type Box } from "../../../lib/rotationPack";
+import { useBarTips } from "../../sectors/pack/TodayBrief";
 import type { WhatNext } from "../../../lib/rotation332";
 import { gl } from "../../../lib/groupWords";
 import {
   forYouSentence, nextSentence, noun, pctText, peerLine, yourLead, yourParts, type CountBy, pulseWord, stepsFor, techBand, timeInBox, typicalStay, type ForYou, type Step, type StepId,
   valueNote, type ValueBasis,
 } from "../../../lib/rotation449";
-import { BoxChip, MoreText, Tip } from "../../sectors/pack/Common";
+import { BoxChip, MoreText, SECTOR_KIND_WORD, Tip } from "../../sectors/pack/Common";
 
 // ------------------------------------------------------------------------------------------------ the wallet mark (04 §1)
 /** "In your portfolio": a 20 px gold circle with the side menu's Portfolio icon, an inline box after the name (it can never sit alone on a line).
@@ -117,10 +118,10 @@ export function LabelsCard({ sectors }: { sectors: boolean }) {
       <T rows={[
         [<b>Rising together</b>, `Most of the ${n}'s stocks are above their short, medium and longer-term price levels. The rise is broad, not carried by a few names.`],
         [<b>Bouncing back</b>, `After a fall, most of the ${n}'s stocks turned up together within a few days. It is the first sign of a recovery, and it can still fade.`],
-        [<b>Bouncing back after a crash</b>, `The same broad bounce, but after a deep fall in which almost every stock in the ${n} hit a new low.`],
+        [<b>Bouncing back after a deep fall</b>, `The same broad bounce, but after a deep fall in which almost every stock in the ${n} hit a new low.`],
         [<b>Losing steam</b>, `A bounce or a rise that is losing support: fewer of the ${n}'s stocks are still going up.`],
-        [<b>Sold off</b>, `Most of the ${n}'s stocks have fallen below their usual price level, and they have not turned up together yet.`],
-        [<b>Early sign</b>, "Still Sold off, but most of its stocks are already above their short trend: a bounce may be forming."],
+        [<b>Below trend</b>, `Most of the ${n}'s stocks have fallen below their usual price level, and they have not turned up together yet.`],
+        [<b>Early sign</b>, "Still below trend, but most of its stocks are already above their short trend: a bounce may be forming."],
       ]} />
       <h3 aria-level={3}>Your shares against their own {n}.</h3>
       <p>Each share is compared with the other stocks in its own {n} over 6 months.</p>
@@ -138,7 +139,8 @@ export function LabelsCard({ sectors }: { sectors: boolean }) {
 }
 
 // ------------------------------------------------------------------------------------------------ things to know (01 §4)
-const KIND: Record<Card["kind"], { dot: string; word: string }> = { good: { dot: "good", word: "Good sign" }, watch: { dot: "watch", word: "Watch out" }, insight: { dot: "info", word: "Insight" }, warning: { dot: "bad", word: "Warning" } };
+// the sector pages' calmer note kinds (dev-47 G7, task #537): Worth watching and Heads-up; the dots (colours) stay
+const KIND: Record<Card["kind"], { dot: string; word: string }> = { good: { dot: "good", word: SECTOR_KIND_WORD.good }, watch: { dot: "watch", word: SECTOR_KIND_WORD.watch }, insight: { dot: "info", word: SECTOR_KIND_WORD.insight }, warning: { dot: "bad", word: SECTOR_KIND_WORD.warning } };
 /** On Today: one row per card (dot, kind in small capitals, title, ▸); a row opens its text; "Open all" / "Close all" with two or more. */
 export function QuietList({ items, label = "Things to know" }: { items: Card[]; label?: string }) {
   const [open, setOpen] = useState<Set<number>>(() => new Set());
@@ -234,25 +236,7 @@ export function StepFoot({ steps, id, onGo }: { steps: Step[]; id: StepId; onGo:
 }
 export { stepsFor };
 
-// ------------------------------------------------------------------------------------------------ Today: the first-visit line and the no-shares row
-const NEW_KEY = "rp449:newhere";
-export function NewHere({ sectors, onLabels }: { sectors: boolean; onLabels: () => void }) {
-  const [shut, setShut] = useState(() => { try { return localStorage.getItem(NEW_KEY) === "seen"; } catch { return false; } });
-  if (shut) return null;
-  const close = () => { setShut(true); try { localStorage.setItem(NEW_KEY, "seen"); } catch { /* private mode */ } };
-  const a = sectors ? "a sector" : "a group";
-  return (
-    <p className="r49-newhere"><span><b>New here?</b> Sector Rotation covers 6 months; <Link to={"/sectors" + (sectors ? "?show=sectors" : "")}>Sector Pulse</Link> covers the last few weeks. So {a} can read differently on each. <button type="button" className="r49-lnk" onClick={onLabels}>What the labels mean</button></span>
-      <button type="button" className="r49-x" aria-label="Close" onClick={close}>×</button></p>
-  );
-}
-export function NoShares({ signedIn, sectors }: { signedIn: boolean; sectors: boolean }) {
-  return (
-    <div className="r49-noshares"><p><b>See where your own {sectors ? "sectors" : "groups"} stand.</b> Add the shares you own, or build a watchlist, and this page marks your {sectors ? "sectors" : "groups"} and adds a step for them.</p>
-      {signedIn ? <span className="r49-ns-l"><Link className="r49-go" to="/portfolio">Add my shares</Link><Link className="r49-go2" to="/watchlists">Open my watchlist</Link></span>
-        : <Link className="r49-go" to="/login?next=/sectors/rotation">Sign in to add my shares</Link>}</div>
-  );
-}
+// task #537 (T1, T9): the first-visit line and the no-shares row became TwoSpans and Invite (components/sectors/pack/TodayBrief.tsx)
 
 // ------------------------------------------------------------------------------------------------ share pills with peer labels (04 §2)
 export type ShareInfo = { sym: string; peer: string | null };
@@ -312,27 +296,56 @@ export const Bell = () => <svg className="r49-bell" viewBox="0 0 24 24" width="1
 
 // ------------------------------------------------------------------------------------------------ For you this week (02 §1)
 export function ForYouCard({ f, m, pulse, shares, nShares, alert, sectors, onAll, basis }: { f: ForYou; m: RotationMap; pulse: Map<string, GroupRow>; shares: Map<string, ShareInfo[]>; nShares: number; alert: ReactNode; sectors: boolean; onAll: () => void; basis?: ValueBasis }) {
-  // the Gold check of 29 Nov 2026: with some shares missing a quantity, the value line says which shares it covers
+  // task #537 (dev pack 47: T1, T9, J5, K9): the left half of Today. The verdict, the share of the portfolio in groups ahead of the average a week ago and now
+  // (each bar answers on hover), the groups that changed box as rows (name, weight, was → now, your shares) and every group at a glance by weight.
+  // The Gold check of 29 Nov 2026: with some shares missing a quantity, the figures say which shares they cover
+  const tips = useBarTips();
   const whole = !basis || basis.counted === basis.of;
-  const ofWhat = whole ? "of your portfolio" : `of the value of the ${basis!.counted} of your ${basis!.of} shares with a quantity and a last close`;
-  const s = forYouSentence(f, sectors), one = sectors ? "Sector" : "Group";
+  const ofWhat = whole ? "of your portfolio" : `of the value of the ${basis!.counted} of your ${basis!.of} shares with a quantity and a last close`, ofShort = whole ? "of your portfolio" : "of the value counted";
+  const s = forYouSentence(f, sectors), ns = sectors ? "sectors" : "groups";
+  const held = m.rows.filter((r) => f.share.has(r.slug)).sort((a, b) => (f.share.get(b.slug) ?? 0) - (f.share.get(a.slug) ?? 0) || (a.rank ?? 999) - (b.rank ?? 999));
+  const maxS = Math.max(0, ...held.map((r) => f.share.get(r.slug) ?? 0)) || 1, valued = held.some((r) => (f.share.get(r.slug) ?? 0) > 0);
   const rows = f.changed.map((x) => x.r).sort((a, b) => (f.share.get(b.slug) ?? 0) - (f.share.get(a.slug) ?? 0));
-  void m;
+  const ahead = (b: string | null | undefined) => b === "ahead_gaining" || b === "ahead_slowing";
+  const valueLine = f.aheadNow != null ? `${f.aheadNow}% ${ofWhat} is in ${ns} ahead of the average group${f.aheadWeekAgo != null ? `, against ${f.aheadWeekAgo}% a week ago` : ""}.` : null;
+  const help = [s.rest, valueLine, `Ahead of the average group means it did better over the last 6 months than the average ${sectors ? "sector" : "group"}.`].filter(Boolean).join(" ");
+  const pf2 = (key: "was" | "now", label: string, p: number | null) => {
+    if (p == null) return null;
+    const list = held.filter((r) => ahead(key === "now" ? r.corner : lastWeekBox(m, r)) && (f.share.get(r.slug) ?? 0) > 0);
+    const body = <><b>{label} · {p}% {ofShort}</b><span className="spx-tt-l">{list.length ? list.map((r) => `${short(r.name)} ${pctText(f.share.get(r.slug)!)} (${BOX[(key === "now" ? r.corner : lastWeekBox(m, r)) as Box].word})`).join("; ") : `None of your ${ns} was ahead.`}</span></>;
+    return <div {...tips.part(`pf2:${key}`, `${label}: ${p}% ${ofShort}`, body, "spx-pf2-r" + (key === "now" ? " is-now" : ""))}><span>{label}</span><div className="spx-pf2-t"><i style={{ width: `${p}%` }} /></div><b>{p}%</b></div>;
+  };
+  const tk = (list: ShareInfo[]) => <span className="spx-tk" aria-label="Your shares">{list.slice(0, 4).map((x, i) => <span key={x.sym}>{i > 0 && <i aria-hidden="true">·</i>}{x.sym}</span>)}{list.length > 4 && <><i aria-hidden="true">·</i><small>+{list.length - 4} more</small></>}</span>;
+  void pulse;
   return (
-    <div className="r49-you">
-      <div className="r49-you-h"><p><b>For you this week</b> <span>Your {nShares} {nShares === 1 ? "share" : "shares"}, in {noun(f.n, sectors)}</span></p>{alert}</div>
-      <p className="r49-you-s"><b>{s.lead}</b> {s.rest}</p>
-      {f.aheadNow != null && <p className="r49-you-v">{f.aheadNow}% {ofWhat} is in {sectors ? "sectors" : "groups"} ahead of the average group{f.aheadWeekAgo != null ? `, against ${f.aheadWeekAgo}% a week ago` : ""}.</p>}
-      <p className="r49-you-x"><b>Ahead of the average group</b> means it did better over the last 6 months than the average {sectors ? "sector" : "group"}.</p>
-      {rows.length > 0 && <div className="r49-scroll" role="region" aria-label="your changed boxes" tabIndex={0}><table className="r49-t">
-        <thead><tr><th scope="col">{one}</th><th scope="col">This week</th><th scope="col">Your shares</th><th scope="col" className="num">{whole ? "Of your portfolio" : "Of the value counted"}<Tip text={`Each share counts as its quantity times its last close.${whole ? "" : " Shares with no quantity yet are left out."}`} label={`About “${whole ? "Of your portfolio" : "Of the value counted"}”`} /></th></tr></thead>
-        <tbody>{rows.map((r) => { const x = f.changed.find((c) => c.r.slug === r.slug)!, pw = pulseWord(pulse.get(r.slug)), sh = f.share.get(r.slug); return (
-          <tr key={r.slug}><td><Link to={gl(r.slug)} className="r49-name">{short(r.name)}</Link></td>
-            <td><BoxChip corner={r.corner} />{x.from && <small className="r49-sm">was {BOX[x.from].word}</small>}{pw && <small className="r49-sm">On Sector Pulse: <b>{pw}</b></small>}</td>
-            <td><SharePills list={shares.get(r.slug) ?? []} /></td><td className="num" data-l={whole ? "Of your portfolio: " : "Of the value counted: "}>{sh != null && sh > 0 ? pctText(sh) : "–"}</td></tr>); })}</tbody>
-      </table></div>}
-      <button type="button" className="r49-lnk r49-seeall" onClick={onAll}>See all your {sectors ? "sectors" : "groups"} →</button>
-    </div>
+    <article className="spx-you spx-you-l spx-you9" aria-labelledby="spx-you-h" data-testid="for-you">
+      <p className="spx-k" id="spx-you-h">For you this week<span className="spx-k-sub">Your {nShares} {nShares === 1 ? "share" : "shares"}, in {noun(f.n, sectors)}</span><Tip label="About “For you this week”" text={help} /></p>
+      <p className="spx-verdict spx-verdict-l"><b>{s.lead}</b></p>
+      {f.aheadNow != null && <figure className={"spx-pf spx-pf2" + tips.hov("pf2")} aria-label={valueLine ?? undefined}>
+        <figcaption>Your portfolio in {ns} ahead of the average group</figcaption>
+        {pf2("was", "A week ago", f.aheadWeekAgo)}{pf2("now", "Now", f.aheadNow)}
+      </figure>}
+      {rows.length > 0 && <ul className="spx-rows" aria-label={`Your ${ns} that changed box this week`}>{rows.map((r) => {
+        const x = f.changed.find((c) => c.r.slug === r.slug)!, pw = pulseWord(pulse.get(r.slug)), sh = f.share.get(r.slug) ?? 0;
+        return (
+          <li key={r.slug} className="spx-row spx-row-l"><Link to={gl(r.slug)} title={pw ? `On Sector Pulse: ${pw}` : undefined}>
+            <span className="spx-nm">{short(r.name)}</span>
+            {valued && <span className="spx-w" aria-label={`${pctText(sh)} ${ofShort}`}><i style={{ width: `${Math.max(2, Math.round((sh / maxS) * 56))}px` }} />{sh > 0 ? pctText(sh) : "–"}</span>}
+            <span className="spx-chg">{x.from && <><span className="spx-was"><span className="spx-vh">was </span>{BOX[x.from].word}</span><i className="spx-to" aria-label="now">→</i></>}<BoxChip corner={r.corner} /></span>
+            {tk(shares.get(r.slug) ?? [])}
+          </Link></li>);
+      })}</ul>}
+      <div className="spx-glance is-rot"><p className="spx-glance-h">All your {ns} now{valued && <small>by share {ofShort}</small>}</p>
+        <ul>{held.map((r) => {
+          const chg = f.changed.some((c) => c.r.slug === r.slug), sh = f.share.get(r.slug) ?? 0;
+          return (
+            <li key={r.slug} className={chg ? "is-chg" : undefined}><span className="spx-g-nm">{short(r.name)}{chg && <em>changed</em>}</span>
+              {valued && <span className="spx-g-w" aria-label={`${pctText(sh)} ${ofShort}`}><i><s style={{ width: `${Math.round((sh / maxS) * 100)}%` }} /></i><b>{sh > 0 ? pctText(sh) : "–"}</b></span>}
+              <BoxChip corner={r.corner} /></li>);
+        })}</ul></div>
+      <p className="spx-foot spx-acts"><button type="button" className="r49-lnk r49-seeall" onClick={onAll}>See all your {ns} →</button><span className="spx-alert">{alert}</span></p>
+      {tips.layer}
+    </article>
   );
 }
 

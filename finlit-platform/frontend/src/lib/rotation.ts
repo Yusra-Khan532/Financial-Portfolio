@@ -12,7 +12,7 @@ export const CORNERS: CornerCode[] = ["ahead_gaining", "ahead_slowing", "behind_
 export const CORNER_POS: Record<string, { ahead: boolean; gaining: boolean }> = {
   ahead_gaining: { ahead: true, gaining: true }, ahead_slowing: { ahead: true, gaining: false }, behind_slipping: { ahead: false, gaining: false }, behind_gaining: { ahead: false, gaining: true },
 };
-export const CORNER_WORD: Record<string, string> = { ahead_gaining: "Ahead and gaining", ahead_slowing: "Ahead but slowing", behind_slipping: "Behind and slipping", behind_gaining: "Behind but gaining", middle: "Near the average" };
+export const CORNER_WORD: Record<string, string> = { ahead_gaining: "Ahead and gaining", ahead_slowing: "Ahead but slowing", behind_slipping: "Behind and slowing", behind_gaining: "Behind but gaining", middle: "Near the average" };
 
 export type TailPoint = { date: string; strength: number; change: number; corner: CornerCode };
 export type RankPoint = { date: string; rank: number | null; corner: CornerCode | null };
