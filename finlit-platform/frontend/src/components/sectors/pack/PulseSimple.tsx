@@ -1,7 +1,9 @@
 // Sector Pulse, Simple view, exactly as the "FinLit final pages" pack draws it (13 Nov 2026, docs/design/finlit-final-pages/05-sector-pulse-simple.jpg): Today in one minute,
 // the market's mood, how your industries are doing, the cycle, all industries by state, the industry map, momentum and strength side by side, standout stocks, which stocks
 // are counted, too small for a reading and the words on the page. Every figure is the server's; the sentences are worked out in lib/pulsePack.ts. Describes, never advises.
-import { useMemo, useRef, useState } from "react";
+import { SecH } from "./SecHead";
+import { IndexMeter, Invite, Notes, TodayCols, TwoSpans, WkBars, splitNote, useBarTips, type WkPart } from "./TodayBrief";
+import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "../../../lib/api";
@@ -14,7 +16,8 @@ import {
   BOX, BOX_ORDER, COLOUR, MEANING, ORDER, WORD, allChip, allSectors, groupsN, groupsSplit, sectorsIn, belowHigh, dayMon, bouncedAgo, byState, headline, isEarly, keyOf, matrix, matrixCards, meansForYou, risingOf, short, statesAt, todayThree, yourCards, yourOrder,
   type Holding,
 } from "../../../lib/pulsePack";
-import { Wallet, BoxChip, Cards, InsideLine, QuietList, Scroll, Section, Spark, StateChip, Swatch, Tip, useAccount, useShowAll } from "./Common";
+import { Wallet, BoxChip, Cards, InsideLine, Scroll, Section, Spark, StateChip, StateIcon, Tip, useAccount, useShowAll } from "./Common";
+import { Strip, stateWord, weeksOf } from "./FullParts";
 import { coTitle, shortLabel } from "../../../lib/companyLabel";
 import { SxFold } from "./PulseLayout";
 import { MySectorsAlert, YourShort, usePeerLabels } from "./YourSectors";
@@ -22,7 +25,6 @@ import type { HeldShare } from "../../../lib/yourSectors";
 import { valueBasis, valueNote } from "../../../lib/rotation449";
 import { AlertBell } from "./SectorAlert";
 import { StandoutTable } from "./StandoutTable";
-import { HoverCard, useHover } from "./PulseMap";
 import { useWatchlist } from "../../../lib/watchlist";
 import { gl, sq, tw, wordsShow } from "../../../lib/groupWords";
 
@@ -42,52 +44,98 @@ export function marketUpLine(b: Board): string | null {
   if (!counted) return null;
   return `the Nifty 50 is just 50 large companies, ${m.pct_vs_200d.toFixed(1)}% above their 200-day average. Across all ${counted.toLocaleString("en-IN")} stocks, only ${Math.round((rising / counted) * 100)} in 100 are rising.`;
 }
-export const TODAY_HELP = "Today in one minute. What changed at the latest close: how many groups are in each state now and a week ago, one square per group, and the few things worth knowing.";
-export function TodayMinute({ b, h, mine = new Set<string>(), noShares = false, signedIn = false, forYou, onLabels }: { b: Board; h: SectorHistory | undefined; mine?: Set<string>;
-  /** task #448 (02 §1.5, fix 9): no shares and no watchlist: one row after the squares and tiles */ noShares?: boolean; signedIn?: boolean;
-  /** task #448 (02 §1.2): For you this week, under the first-visit line */ forYou?: React.ReactNode; /** opens "What the labels mean" from the ⋯ menu */ onLabels?: () => void }) {
-  const [newHere, setNewHere] = useState(() => { try { return localStorage.getItem("finlit-pulse-newhere") !== "closed"; } catch { return true; } });
-  const box = useRef<HTMLDivElement>(null), hv = useHover(box), hovered = hv.h ? b.rows.find((r) => r.slug === hv.h!.slug) : undefined;
-  // task #333 (file 30, polish 5): the squares run across the top, the counts are tiles in one row (number, state, change on last week), and three callouts sit in
-  // one row under them; the headline's first sentence is a coloured chip (fix 2)
+export const TODAY_HELP = "Today in one minute. What changed at the latest close: how many groups are in each state now and a week ago, the index against the stocks, the last 8 weeks, and the few things worth knowing.";
+export function TodayMinute({ b, h, mine = new Set<string>(), noShares = false, signedIn = false, forYou, onLabels, yours }: { b: Board; h: SectorHistory | undefined; mine?: Set<string>;
+  /** no shares and no watchlist: the market alone, then one invitation */ noShares?: boolean; signedIn?: boolean;
+  /** For you this week, the left half (task #537, T1) */ forYou?: React.ReactNode; /** opens "What the labels mean" from the ⋯ menu */ onLabels?: () => void;
+  /** the member's groups with their share of the portfolio, for "Yours:" in the bars' cards (K9) */ yours?: Map<string, number> }) {
+  // task #537 (dev pack 47: T1, T9, J5, K2, K9): the market half is the verdict, last week against this week, the index against the stocks, the last 8 weeks and
+  // the notes, one line each; the sentences these replace move into the i buttons
   const rows = b.rows, now = statesAt(h, 0), week = statesAt(h, 1);
-  const hd = headline(rows, now, week, sectorsIn(b)), cards = todayThree(rows), upLine = marketUpLine(b);
-  const squares = ORDER.flatMap((k) => rows.filter((r) => keyOf(r) === k).sort((a, c) => a.name.localeCompare(c.name)));
-  const shown = ORDER.filter((k) => k !== "no_signal" || rows.some((r) => keyOf(r) === k));
+  void now; void mine;
+  const hd = headline(rows, now, week, sectorsIn(b)), upLine = marketUpLine(b);
+  const tips = useBarTips();
+  const noun = wordsShow() === "sectors" ? "sector" : "group", ns = noun + "s";
+  const name = new Map(rows.map((r) => [r.slug, short(r.name)]));
+  const ends = h?.week_ends ?? [], prev = ends.length >= 2 ? ends[ends.length - 2] : null;
+  const wasOf = (slug: string): StateKey | null => (prev == null ? null : h?.groups.find((g) => g.slug === slug)?.states[prev] ?? null);
+  const parts: WkPart[] = ORDER.filter((k) => k !== "no_signal" || rows.some((r) => keyOf(r) === k)).map((k) => {
+    const nowRows = rows.filter((r) => keyOf(r) === k), wasRows = prev == null ? [] : rows.filter((r) => wasOf(r.slug) === k);
+    return { key: k, word: WORD[k], colour: COLOUR[k], ink: INK[k], now: nowRows.length, was: prev == null ? null : wasRows.length,
+      namesNow: nowRows.map((r) => short(r.name)), namesWas: wasRows.map((r) => short(r.name)), up: k === "sold_off" || k === "losing" ? "bad" : "good",
+      yours: yours ? nowRows.filter((r) => yours.has(r.slug)).map((r) => `${short(r.name)} ${Math.round(yours.get(r.slug)!)}%`) : undefined };
+  });
+  const wkLabel = `${ns[0].toUpperCase() + ns.slice(1)} by state. ` + parts.map((p) => `${p.word} ${p.now}${p.was != null && p.was !== p.now ? ` (was ${p.was})` : ""}`).join(", ");
+  // the index against the stocks: every counted stock above its medium trend, weighted by the stocks each group counts (as the line it replaces)
+  const counted = rows.reduce((t, r) => t + (r.stocks_counted || 0), 0);
+  const risingN = counted ? Math.round((rows.reduce((t, r) => t + ((r.breadth?.above_20 ?? 0) / 100) * (r.stocks_counted || 0), 0) / counted) * 100) : null;
+  const pctIdx = b.market?.pct_vs_200d ?? null;
+  const cards = todayThree(rows).map((c) => splitNote({ ...c, title: tw(c.title), text: tw(c.text) }));   // worded for the view, as Cards did
+  const d = b.date ? new Date(b.date + "T00:00:00Z") : null;
+  const weekTo = d ? `Week to ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getUTCDay()]} ${dayMon(b.date)}` : null;
+  const market = (
+    <article className="spx-mkt" aria-labelledby="spx-mkt-h">
+      <p className="spx-k" id="spx-mkt-h">The market this week<Tip label="About “The market this week”" text={tw(`${hd.lead}${hd.rest}${hd.sub ? " " + hd.sub : ""}`)} /></p>
+      <p className={"spx-verdict spx-verdict-l spx-t-" + hd.tone}><b className={"sx-hl sx-hl-" + hd.tone}>{hd.lead}</b></p>
+      <WkBars parts={parts} noun={noun} ns={ns} label={wkLabel} tips={tips} />
+      {pctIdx != null && risingN != null && <IndexMeter pct={pctIdx} rising={risingN} counted={counted}
+        help={<Tip label="About “The index and the stocks”" text={upLine && risingN < 50 ? `Yet the market is up: ${upLine}` : `The Nifty 50 is just 50 large companies, measured against its 200-day average. The meter counts every one of the ${counted.toLocaleString("en-IN")} stocks above its medium trend, out of every 100.`} />} />}
+      {h && <LastWeeks h={h} name={name} noun={noun} ns={ns} tips={tips} />}
+      <Notes cards={cards} />
+    </article>
+  );
   return (
-    <section className="sp-sec" aria-labelledby="sx-today">
-      <h2 id="sx-today">Today in one minute<Tip text={TODAY_HELP} label="About “Today in one minute”" /></h2>
-      <p className="sp-sub">{tw("What changed in the industries, and what to keep an eye on.")}</p>
-      {/* task #448 (02 §1.1, fixes 1 and 4): the two pages cover different spans; closed with ×, it stays closed in this browser */}
-      {newHere && <p className="sx-newhere" data-testid="new-here"><span><b>New here?</b> Sector Pulse covers the last few weeks; <Link to={`/sectors/rotation${wordsShow() === "sectors" ? "?show=sectors" : "?show=industries"}`}>Sector Rotation</Link> covers 6 months. So {tw("an industry")} can read differently on each. {onLabels && <button type="button" className="sx-tlink" onClick={onLabels}>What the labels mean</button>}</span>
-        <button type="button" className="sx-x" aria-label="Close: New here?" onClick={() => { setNewHere(false); try { localStorage.setItem("finlit-pulse-newhere", "closed"); } catch { /* private window: closed for this view only */ } }}>×</button></p>}
-      {forYou}
-      {/* task #448 (02 §1.3): the headline and its detail line read as one box, tinted by the headline's kind; fix 2: when the Nifty 50 is above its 200-day
-          average but more than half the groups are Sold off or Losing steam, one more line says so, with the share of all counted stocks rising */}
-      <div className={"sx-hlbox sx-hlbox-" + hd.tone}>
-        <p className="sp-lead"><b className={"sx-hl sx-hl-" + hd.tone}>{hd.lead}</b>{tw(hd.rest)}</p>
-        {hd.sub && <p className="sp-lead-sub">{tw(hd.sub)}</p>}
-        {upLine && <p className="sp-lead-sub sx-upline"><b>Yet the market is up:</b> {upLine}</p>}
-      </div>
-      <div className="sx-today" ref={box} onMouseLeave={hv.hide}>
-        <p className="sp-cap">{rows.every((r) => r.kind === "sector") ? allSectors(rows.length, sectorsIn(b)) : `All ${groupsSplit(rows)}`}, one square each</p>
-        <ul className="sp-squares" aria-label={`${allSectors(rows.length, sectorsIn(b))}, coloured by their state`}>
-          {squares.map((r) => <li key={r.slug}><Link to={gl(r.slug)} style={{ background: COLOUR[keyOf(r)] }} aria-label={`${short(r.name)}: ${WORD[keyOf(r)]}`}
-            onMouseEnter={(e) => hv.show(r.slug, e.currentTarget)} onFocus={(e) => hv.show(r.slug, e.currentTarget)} onBlur={hv.hide} /></li>)}
-        </ul>
-        {hovered && hv.h && <HoverCard r={hovered} mine={mine.has(hovered.slug)} at={hv.h} />}
-        <ul className="sx-tiles" style={{ ["--n" as string]: shown.length }} aria-label="How many are in each state, and the change on last week">{shown.map((k) => {
-          const v = rows.filter((r) => keyOf(r) === k).length, was = week?.[k], d = was == null ? null : v - was;
-          return <li key={k} className="sx-tile"><b>{v}</b><span className="sx-tile-k"><Swatch k={k} />{WORD[k]}<Tip text={MEANING[k]} label={`About “${WORD[k]}”`} /></span>
-            <small>{d == null ? "–" : d === 0 ? "same as last week" : `${Math.abs(d)} ${d > 0 ? "more" : "fewer"} than last week`}</small></li>;
-        })}</ul>
-      </div>
-      {noShares && <div className="sx-noshares" data-testid="no-shares"><p><b>See where your own shares sit.</b> {tw("Add them and both pages show your industries first.")}</p>
-        <Link className="sx-go" to={signedIn ? "/portfolio" : "/login?next=/portfolio"}>Add my shares</Link><Link className="sx-go2" to="/watchlists">Start a watchlist</Link></div>}
-      <QuietList items={cards} />{/* task #448 (01 §4): on Today, things to know are one quiet list */}
+    <section className="sp-sec spx-brief" aria-labelledby="sx-today">
+      <SecH bare id="sx-today" title={<>Today in one minute<Tip text={TODAY_HELP} label="About “Today in one minute”" /></>} sub={<p className="sp-sub">{weekTo ?? tw("What changed in the industries, and what to keep an eye on.")}</p>} />
+      <TodayCols you={forYou ?? null} market={market} />
+      {!forYou && noShares && <Invite ns={wordsShow() === "sectors" ? "sectors" : "industries"} signedIn={signedIn} />}
+      <TwoSpans page="pulse" noun={noun} other={`/sectors/rotation${wordsShow() === "sectors" ? "?show=sectors" : "?show=industries"}`} onLabels={onLabels} />
+      {tips.layer}
     </section>
   );
 }
+/** Text on a state's colour: white on the dark ones. */
+export const INK: Record<StateKey, string> = { crash: "var(--ui-on-seg-light)", rising: "var(--ui-on-seg-light)", bouncing: "var(--ui-on-seg-dark)", losing: "var(--ui-on-seg-dark)", sold_off: "var(--ui-on-seg-dark)", no_signal: "var(--ui-on-seg-dark)" };
+
+/** K2: the last 8 weekly closes, turning up (bouncing back or rising together) above the line and not rising (losing steam or below trend) below, the count on
+ *  both bars, the current week tinted; each week answers on hover or focus with its groups (K9). "See 6 months →" opens the mood chart. */
+function LastWeeks({ h, name, noun, ns, tips }: { h: SectorHistory; name: Map<string, string>; noun: string; ns: string; tips: ReturnType<typeof useBarTips> }) {
+  const ends = (h.week_ends ?? []).slice(-8);
+  if (ends.length < 2) return null;
+  const UP: StateKey[] = ["crash", "bouncing", "rising"], DN: StateKey[] = ["losing", "sold_off"];
+  const wk = ends.map((i) => {
+    const at = (k: StateKey) => h.groups.filter((g) => name.has(g.slug) && g.states[i] === k).map((g) => name.get(g.slug)!);
+    const by = Object.fromEntries([...UP, ...DN].map((k) => [k, at(k)])) as Record<StateKey, string[]>;
+    return { i, date: h.dates[i], up: UP.reduce((a, k) => a + by[k].length, 0), dn: DN.reduce((a, k) => a + by[k].length, 0), by };
+  });
+  const mu = Math.max(1, ...wk.map((w) => w.up)), md = Math.max(1, ...wk.map((w) => w.dn)), unit = Math.min(6, 140 / (mu + md));
+  const first = wk[0], last = wk[wk.length - 1], cnt = (n: number) => `${n} ${n === 1 ? noun : ns}`;
+  const take = `${cnt(last.up)} turning up this week, ${last.up > first.up ? "up from" : last.up < first.up ? "down from" : "the same as"} ${first.up} ${wk.length === 8 ? "eight" : wk.length} weeks ago; ${last.dn} not rising.`;
+  const six = () => document.dispatchEvent(new CustomEvent("finlit:step", { detail: "all" }));
+  return (
+    <figure className="spx-mm spx-mm2">
+      <figcaption><b>The last {wk.length} weeks</b><button type="button" className="spx-mm-more" onClick={() => { six(); setTimeout(() => document.dispatchEvent(new CustomEvent("finlit:box", { detail: { box: "sx-all", tab: "time" } })), 60); }}>See 6 months →</button></figcaption>
+      <p className="spx-mm2-take">{take}</p>
+      <div className={"spx-mm2-c" + tips.hov("mm")} role="img" aria-label={wk.map((w) => `${dayMon(w.date)}: ${w.up} turning up, ${w.dn} not rising`).join("; ")} style={{ ["--u" as string]: `${Math.round(mu * unit + 18)}px`, ["--d" as string]: `${Math.round(md * unit + 18)}px` }}>
+        {wk.map((w, j) => {
+          const body = <><b>Week to {dayMon(w.date)}</b><span className="spx-tt-h up">Turning up: {w.up}</span>
+            {UP.filter((k) => w.by[k].length).map((k) => <span key={k} className="spx-tt-s"><i className={"spx-sw spx-s-" + SEG[k]} />{WORD[k]} {w.by[k].length}: <span>{names8(w.by[k])}</span></span>)}
+            <span className="spx-tt-h dn">Not rising: {w.dn}</span>
+            {DN.filter((k) => w.by[k].length).map((k) => <span key={k} className="spx-tt-s"><i className={"spx-sw spx-s-" + SEG[k]} />{WORD[k]} {w.by[k].length}</span>)}</>;
+          return (
+            <div key={w.i} {...tips.part(`mm:${w.i}`, `Week to ${dayMon(w.date)}: ${w.up} turning up, ${w.dn} not rising`, body, "spx-mm2-w" + (j === wk.length - 1 ? " is-now" : ""))}>
+              <div className="u"><b className={w.up ? "" : "z"}>{w.up}</b><i style={{ height: `${Math.round(w.up * unit)}px` }} /></div>
+              <div className="d"><i style={{ height: `${Math.round(w.dn * unit)}px` }} /><b>{w.dn}</b></div>
+              <span>{dayMon(w.date)}</span>
+            </div>);
+        })}
+      </div>
+      <ul className="spx-mm2-key"><li><i className="up" />Turning up: bouncing back or rising together</li><li><i className="dn" />Not rising: losing steam or below trend</li></ul>
+    </figure>
+  );
+}
+const SEG: Record<StateKey, string> = { crash: "P", bouncing: "C", rising: "R", losing: "F", sold_off: "W", no_signal: "N" };
+const names8 = (xs: string[]) => (xs.length > 8 ? `${xs.slice(0, 8).join(", ")} and ${xs.length - 8} more` : xs.join(", "));
 
 // ------------------------------------------------------------------------------------------------ How your industries are doing
 type Membership = { groups: Record<string, { slug: string; name: string }> };
@@ -160,7 +208,7 @@ export function YourIndustries({ b, h, symbols, signedIn, heldShares = [] }: { b
             {!table && <YourShort b={b} h={h} held={srcShares} by={count} labels={labels} labelOf={(k) => WORD[k]} wlSet={wlOnly} />}
             <p className="sx-tbl-toggle"><button type="button" className="sx-tlink" aria-expanded={table} onClick={() => setTable(!table)}>{table ? "Back to the short view ▴" : "See every column, as a table ▾"}</button></p>
             {table && <><Scroll label={tw("your industries")}><table className="sp-tb sp-yours">
-              <thead><tr><th scope="col">{tw("Industry and your shares")}</th><th scope="col">Its state today<Tip label="About “Its state today”" text={tw("The industry's state at the latest close: sold off, bouncing back, rising together or losing steam.")} /></th>
+              <thead><tr><th scope="col">{tw("Industry and your shares")}</th><th scope="col">Its state today<Tip label="About “Its state today”" text={tw("The industry's state at the latest close: below trend, bouncing back, rising together or losing steam.")} /></th>
                 <th scope="col">{tw("Against other industries")}<Tip label={`About “${tw("Against other industries")}”`} text="Its Sector Rotation box and rank: how it has done against the average group over 6 months and over the last month." /></th>
                 <th scope="col">Stocks rising · last 6 months<Tip label="About “Stocks rising · last 6 months”" text="The line: out of every 100 of its counted stocks, how many were above their medium trend each day for 6 months. Dashed: half." /></th><th scope="col">What it means for you</th>
                 <th scope="col" className="sx-alh">Alert</th></tr></thead>
@@ -186,36 +234,42 @@ export function YourIndustries({ b, h, symbols, signedIn, heldShares = [] }: { b
 // ------------------------------------------------------------------------------------------------ The cycle industries move through
 const CYCLE: { k: StateKey; line: string; next: string }[] = [
   { k: "sold_off", line: "Most stocks have fallen; no bounce yet.", next: "Most stocks turning up together." },
-  { k: "bouncing", line: "Most stocks turned up together after a fall. Includes Bouncing back after a crash.", next: "Whether the bounce holds for weeks." },
+  { k: "bouncing", line: "Most stocks turned up together after a fall. Includes Bouncing back after a deep fall.", next: "Whether the bounce holds for weeks." },
   { k: "rising", line: "Most stocks are above their short, medium and longer trend.", next: "Fewer stocks keeping up." },
-  { k: "losing", line: "A bounce or rise is losing support.", next: "A new sell-off, or a fresh bounce." },
+  { k: "losing", line: "A bounce or rise is losing support.", next: "A new fall, or a fresh bounce." },
 ];
 export function Cycle({ b }: { b: Board }) {
   const count = (k: StateKey) => b.rows.filter((r) => keyOf(r) === k || (k === "bouncing" && keyOf(r) === "crash")).length;
   return (
-    <Section id="sp-cycle" title={tw("The cycle industries move through")} help={tw("The cycle. Most industries go round four stages: sold off, bouncing back, rising together and losing steam. The number on each stage is how many groups sit in it today.")} sub={tw("Most industries go round these four stages. Many bounces fade before the next stage, so the cycle is a map, not a timetable.")}>
+    <Section id="sp-cycle" title={tw("The cycle industries move through")} help={tw("The cycle. Most industries go round four stages: below trend, bouncing back, rising together and losing steam. The number on each stage is how many groups sit in it today.")} sub={tw("Most industries go round these four stages. Many bounces fade before the next stage, so the cycle is a map, not a timetable.")}>
       <ol className="sp-cycle">{CYCLE.map((c, i) => (
         <li key={c.k} className={"sp-cyc sp-cyc-" + c.k}>
           <div className="sp-cyc-h"><StateChip k={c.k} help /><b className="sp-cyc-n">{count(c.k)}</b></div>
           <p>{c.line}</p><p className="sp-cyc-next"><b>What to watch next:</b> {c.next}</p>
           {i < CYCLE.length - 1 && <span className="sp-cyc-ar" aria-hidden="true">→</span>}
         </li>))}</ol>
-      <p className="sp-note">{tw("From Losing steam an industry usually goes back to Sold off, or bounces again.")}</p>
+      <p className="sp-note">{tw("From Losing steam an industry usually goes back to Below trend, or bounces again.")}</p>
     </Section>
   );
 }
 
 // ------------------------------------------------------------------------------------------------ All industries, by state
-function StateGroup({ k, rows: all, mine, every }: { k: StateKey; rows: GroupRow[]; mine: Set<string>; every?: boolean }) {
+/** Task #537 T (J3, H4): one state's rows with the State as a column (the header row once for the whole list; a darker hairline where the next state starts)
+ *  and the last 6 months as 27 small squares, one a week. */
+function StateGroup({ k, rows: all, mine, every, h }: { k: StateKey; rows: GroupRow[]; mine: Set<string>; every?: boolean; h?: SectorHistory | null }) {
   const bounce = k === "crash" || k === "bouncing", { shown, button } = useShowAll(all, 5), rows = every ? all : shown;   // a filter that is on shows every matching row
   return (
-    <div className={"sp-grp sp-grp-" + k}>
+    <div className={"sp-grp spx-gcol sp-grp-" + k}>
       <div className="sp-grp-h"><StateChip k={k} help /><p>{MEANING[k]}</p><b>{all.length}</b></div>
-      <table className="sp-tb sp-grp-t sx-incards">
-        <thead><tr><th scope="col">{tw("Industry")}</th><th scope="col">Stocks rising<Tip label="About “Stocks rising”" text={tw("Out of the industry's counted stocks, how many are above their medium trend. The bar fills up as more of them rise; past halfway, most are rising.")} /></th>
-          <th scope="col" className="r">{bounce ? "Bounced" : "Below 1-yr high"}<Tip label={`About “${bounce ? "Bounced" : "Below 1-yr high"}”`} text={bounce ? "When most of its stocks turned up together, in trading days." : tw("How far the industry (its stocks averaged equally) is below its highest point of the past year.")} /></th></tr></thead>
-        <tbody>{rows.map((r) => { const up = risingOf(r) ?? 0; return (
+      <table className="sp-tb sp-grp-t sx-incards spx-statecol">
+        <thead><tr><th scope="col">{tw("Industry")}</th><th scope="col" className="spx-th-state">State</th>
+          {h && <th scope="col" className="spx-th-strip">Last 6 months<small>one square a week</small></th>}
+          <th scope="col">Stocks rising<Tip label="About “Stocks rising”" text={tw("Out of the industry's counted stocks, how many are above their medium trend. The bar fills up as more of them rise; past halfway, most are rising.")} /></th>
+          <th scope="col" className="r">{bounce ? "Bounced" : <>Below 1{"\u2011"}yr high</>}<Tip label={`About “${bounce ? "Bounced" : "Below 1-yr high"}”`} text={bounce ? "When most of its stocks turned up together, in trading days." : tw("How far the industry (its stocks averaged equally) is below its highest point of the past year.")} /></th></tr></thead>
+        <tbody>{rows.map((r) => { const up = risingOf(r) ?? 0, weeks = h ? weeksOf(h, r.slug) : []; return (
           <tr key={r.slug} className={mine.has(r.slug) ? "sx-mine" : undefined}><td><Link className="sp-ind" to={gl(r.slug)}>{short(r.name)}</Link>{mine.has(r.slug) && <>{"\u2060"}<Wallet /></>}{isEarly(r) && <span className="sp-tag sp-early">Early sign</span>}</td>
+            <td className="spx-td-state" data-label="State"><span className="sp-chipw"><span className={"sp-chip sp-st-" + k} title={MEANING[k]}><StateIcon k={k} />{stateWord(k)}</span></span></td>
+            {h && <td className="spx-td-strip" data-label="Last 6 months">{weeks.length ? <Strip weeks={weeks} small /> : "–"}</td>}
             <td data-label="Stocks rising"><span className="sp-barw"><span className="sp-bar"><i style={{ width: `${Math.min(100, (r.breadth.above_20 ?? 0))}%`, background: COLOUR[k] }} /></span><b>{up} of {r.stocks_counted}</b></span></td>
             <td className="r" data-label={bounce ? "Bounced" : "Below 1-yr high"}>{bounce ? bouncedAgo(r) ?? "–" : belowHigh(r.index_vs_52w_high) ?? "–"}</td></tr>); })}</tbody>
       </table>
@@ -223,7 +277,7 @@ function StateGroup({ k, rows: all, mine, every }: { k: StateKey; rows: GroupRow
     </div>
   );
 }
-export function ByState({ b, mine }: { b: Board; mine: Set<string> }) {
+export function ByState({ b, mine, h }: { b: Board; mine: Set<string>; h?: SectorHistory | null }) {
   // task #448 (02 §3 By state): a lead sentence above the state tabs; one state at a time, opening on the largest; Show All · My sectors on the tabs' row; How to
   // read a row folded into a title-row button; the early-sign note is a thing to know (a pill in the title row)
   const [only, setOnly] = useState(false), [how, setHow] = useState(false);
@@ -248,12 +302,12 @@ export function ByState({ b, mine }: { b: Board; mine: Set<string> }) {
           <button type="button" aria-pressed={!only} onClick={() => setOnly(false)}>{allChip(b.rows.length)}</button>
           <button type="button" aria-pressed={only} onClick={() => setOnly(true)}><Wallet small />{tw("My industries")} <small>{b.rows.filter((r) => mine.has(r.slug)).length}</small></button></div>}
       </div>
-      {g.filter((x) => x.key === cur).map((x) => <StateGroup key={x.key} k={x.key} rows={x.rows} mine={mine} every={only} />)}
+      {g.filter((x) => x.key === cur).map((x) => <StateGroup key={x.key} k={x.key} rows={x.rows} mine={mine} every={only} h={h} />)}
       {early.length >= 2 && <Cards items={[{ kind: "insight", title: `Why are ${short(early[0].name)} and ${short(early[1].name)} here, with so many stocks rising?`, text: tw("An industry moves to Bouncing back only when most of its stocks turn up together, quickly. Industries marked EARLY SIGN have been climbing slowly instead: most of their stocks are already above their short trend. Worth watching.") }]} />}
     </Section>
   );
 }
-/** "16 sectors are sold off. 2 are bouncing back after a crash and 1 is losing steam." (05 §7), the largest state first. */
+/** "16 sectors are below trend. 2 are bouncing back after a deep fall and 1 is losing steam." (05 §7), the largest state first. */
 export function stateLead(groups: { key: StateKey; rows: unknown[] }[], ns: string): { b: string; rest: string } | null {
   const list = groups.filter((x) => x.rows.length).sort((a, c) => c.rows.length - a.rows.length);
   if (!list.length) return null;
@@ -295,7 +349,7 @@ export function mxList(r: GroupRow): MxList | null {
   if ((k === "sold_off" || k === "losing") && !ahead) return "weak";
   return "mixed";
 }
-/** The group a sector shares with others in its list: "Sold off · Behind and slipping", or "Ahead over 6 months, sold off now". */
+/** The group a sector shares with others in its list: "Below trend · Behind and slowing", or "Ahead over 6 months, below trend now". */
 export function mxGroup(r: GroupRow, list: MxList): string {
   const c = r.rotation!.corner as Exclude<CornerCode, "middle">, k = keyOf(r);
   if (list !== "mixed") return `${WORD[k]} · ${BOX[c].word}`;
@@ -317,7 +371,7 @@ export function Momentum({ b, mine }: { b: Board; mine: Set<string> }) {
     rest: ` ${weak.length} ${weak.length === 1 ? tw("industry is") : `${ns} are`} weak on both${weak.length && mine.size ? ` (${yoursWeak === weak.length ? (weak.length === 1 ? "it is yours" : "all of them yours") : `${yoursWeak} of them yours`})` : ""}, and ${mixed.length} read${mixed.length === 1 ? "s" : ""} differently on each.` };
   const toggle = (id: string) => { if (MX_OPEN.has(id)) MX_OPEN.delete(id); else MX_OPEN.add(id); bump((x) => x + 1); };
   return (
-    <Section id="sp-momentum" title="Momentum and strength, side by side" help={tw("Each industry on both pages: is its state on Sector Pulse strong (rising together or bouncing back) or weak (sold off or losing steam), and is its box on Sector Rotation ahead of or behind the average group over 6 months? An industry with no box yet is left out.")}
+    <Section id="sp-momentum" title="Momentum and strength, side by side" help={tw("Each industry on both pages: is its state on Sector Pulse strong (rising together or bouncing back) or weak (below trend or losing steam), and is its box on Sector Rotation ahead of or behind the average group over 6 months? An industry with no box yet is left out.")}
       sub={<>{tw("Each industry, on both pages. Are its stocks turning up now (Sector Pulse)? Has it beaten other industries over 6 months (Sector Rotation)?")}{mine.size > 0 && <> <span className="sx-nowrap"><Wallet spoken /> marks {tw("your industries")}.</span></>}</>}
       why={tw("A bounce in an industry that was already strong has more behind it than a bounce in one that keeps losing ground. Where both views agree, the picture is clearer.")}>
       <Cards items={matrixCards(b.rows).slice(0, 1)} />{/* task #333: one thing to know, now a pill in the title row */}
@@ -421,9 +475,9 @@ export function CountedAndSmall({ b }: { b: Board }) {
 
 // ------------------------------------------------------------------------------------------------ Words on this page
 const WORDS: [string, string][] = [
-  ["Sold off", tw("Most of this industry's stocks have fallen below their usual price level, and they have not turned up together yet. The industry is out of favour for now.")],
+  ["Below trend", tw("Most of this industry's stocks have fallen below their usual price level, and they have not turned up together yet. The industry is out of favour for now.")],
   ["Bouncing back", tw("After a fall, most of the industry's stocks turned up together within a few days. It is the first sign of a recovery, and it can still fade.")],
-  ["Bouncing back after a crash", tw("The same broad bounce, but after a deep fall in which almost every stock in the industry hit a new low. Bounces after a crash can be sharp, and they can also fade.")],
+  ["Bouncing back after a deep fall", tw("The same broad bounce, but after a deep fall in which almost every stock in the industry hit a new low. Bounces after a deep fall can be sharp, and they can also fade.")],
   ["Rising together", tw("Most of the industry's stocks are above their short, medium and longer-term price levels. The rise is broad, not carried by a few names.")],
   ["Losing steam", tw("A bounce or a rise that is losing support: fewer of the industry's stocks are still going up.")],
   ["Stocks rising", tw("Out of every 100 actively traded stocks in the industry, how many are trading above their medium trend. Above 50 means most of them are going up.")],
@@ -432,7 +486,7 @@ const WORDS: [string, string][] = [
   ["Longer trend", "How many are above their average price over about the last two and a half months. It moves slowly and shows the bigger picture."],
   ["Below its 1-year high", tw("How far the industry (all its stocks averaged equally) is from its highest point of the past year. 0% means it is at the top.")],
   ["Standout stocks", tw("Stocks at a new 1-year high while their industry is still well below its own high. They are holding up better than their neighbours.")],
-  ["Box (Sector Rotation)", tw("Each week every industry is compared with the average group over 6 months and over the last month. The two answers put it in one of four boxes: Ahead and gaining, Ahead but slowing, Behind but gaining, Behind and slipping.")],
+  ["Box (Sector Rotation)", tw("Each week every industry is compared with the average group over 6 months and over the last month. The two answers put it in one of four boxes: Ahead and gaining, Ahead but slowing, Behind but gaining, Behind and slowing.")],
   ["Market backdrop", "Whether the Nifty 50 is above or below its long-term average price. Above it, the market as a whole is in an uptrend."],
 ];
 /** Task #448 (01 §3): the words alone, for the ⋯ menu's "Words on this page" panel. */

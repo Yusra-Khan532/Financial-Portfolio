@@ -31,8 +31,8 @@ describe("Today in one minute", () => {
   });
   it("has the pack's four cards", () => {
     const c = rotationTodayCards(M, mine, pulse);
-    expect(c.map((x) => x.title)).toEqual(["Automobiles made the biggest jump", "The leaders are steady", "7 groups may change box next week", "Electrical Equipment is sliding fast"]);
-    expect(c[0].text).toBe("From Behind and slipping to Ahead and gaining in one week, and up 23 places in 4 weeks to rank 4. It beat the average group by 10.8% last month.");
+    expect(c.map((x) => x.title)).toEqual(["Automobiles made the biggest jump", "The leaders are steady", "7 groups may change box next week", "Electrical Equipment is losing ground fast"]);
+    expect(c[0].text).toBe("From Behind and slowing to Ahead and gaining in one week, and up 23 places in 4 weeks to rank 4. It beat the average group by 10.8% last month.");
     expect(c[1].text).toBe("Pharmaceuticals & Biotechnology, Petroleum Products and Aerospace & Defense take the top 3 places. Pharmaceuticals & Biotechnology has stayed in the top 8 for all of the last 26 weeks.");
     expect(c[2].text).toBe("Banks, Finance and Realty are among them, all moving towards gaining. It fits what Sector Pulse shows: their stocks have started rising.");
     expect(c[3].text).toBe("Down 21 places in 4 weeks to rank 32. IT - Services and Chemicals & Petrochemicals also fell more than 15 places.");
@@ -45,7 +45,7 @@ describe("Your industries", () => {
     const c = yourRotationCards(rows, new Map(), new Map([["banks", ["YESBANK"]]]), pulse);
     expect(c[0].title).toBe("5 of your 9 groups are ahead and gaining");
     expect(c[1].title).toBe("Banks is behind, but may jump next week");
-    expect(c[1].text).toBe("YESBANK's industry is in Behind and slipping, yet its newest reading points to Ahead and gaining. Sector Pulse shows bank stocks rising too.");
+    expect(c[1].text).toBe("YESBANK's industry is in Behind and slowing, yet its newest reading points to Ahead and gaining. Sector Pulse shows bank stocks rising too.");
   });
 });
 
@@ -59,7 +59,7 @@ describe("Changed box this week and May change box next week", () => {
     expect(changeMeaning(mv[4].from, mv[4].to, mv[4].r).text).toBe("Its 6-month lead is gone (−1.5% vs average) and it keeps trailing over the last month (−3.1% vs average).");
     expect(changeMeaning(mv[7].from, mv[7].to, mv[7].r).text).toBe("It beat the average over the last month (+0.2% vs average) but is still behind over 6 months (−18.3% vs average). Until that turns, treat it as a bounce.");
     const agree = mv.map((x) => { const a = pulseAgrees(x.from, x.to, pulse.get(x.r.slug)); return a && `${a.word}: ${a.why}`; });
-    expect(agree).toEqual(["Not yet: its stocks are still sold off", "Agrees: its stocks just bounced", "Agrees: its stocks are not rising together", "Agrees: its stocks are not rising together",
+    expect(agree).toEqual(["Not yet: its stocks are still below trend", "Agrees: its stocks just bounced", "Agrees: its stocks are not rising together", "Agrees: its stocks are not rising together",
       "Agrees: its stocks are not rising together", "Agrees: its stocks are not rising together", "Mixed: its stocks just bounced", "Agrees: its stocks just bounced"]);
   });
   it("finds the 7 newest readings in another box", () => {
@@ -95,7 +95,7 @@ describe("Full table (pack 09)", () => {
     const c = fullCards(M);
     expect(c[0]).toEqual({ kind: "good", title: "Most leaders are broad", text: "In 6 of the 10 groups ahead and gaining, most stocks are taking part. A lead that many stocks share is sturdier." });
     expect(c[1].text.startsWith("Transport Services, Consumer Durables: ahead and gaining")).toBe(true);
-    expect(c[2].text).toBe("Construction and Fertilizers & Agrochemicals have been behind and slipping for 16 and 26 weeks. A long stay shows a steady trend, not a quick bounce.");
+    expect(c[2].text).toBe("Construction and Fertilizers & Agrochemicals have been behind and slowing for 16 and 26 weeks. A long stay shows a steady trend, not a quick bounce.");
   });
   it("groups by box, strongest rank first, Oil last in its box", () => {
     const g = byBox(M.rows);

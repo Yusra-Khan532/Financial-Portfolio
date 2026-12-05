@@ -83,15 +83,14 @@ describe("task #449: the ⋯ menu (01 §3) and What the labels mean (04 §4)", (
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(more);
   });
-  it("the first-visit line opens the labels card and closes for good with ×", () => {
+  it("the two time spans are one line at the foot of Today, and What the labels mean opens the labels card (task #537, T9: in place of the first-visit line)", () => {
     at();
-    expect(document.querySelector(".r49-newhere")?.textContent).toContain("Sector Rotation covers 6 months; Sector Pulse covers the last few weeks. So a group can read differently on each.");
-    fireEvent.click(screen.getByRole("button", { name: "What the labels mean" }));
+    const foot = document.querySelector("#sx-today .spx-scale") as HTMLElement;
+    expect(foot.textContent).toContain("Two pages, two time spans");
+    expect(within(foot).getByRole("img").getAttribute("aria-label")).toBe("Sector Rotation looks back 6 months; Sector Pulse at the last few weeks, so a group can read differently on each");
+    expect(within(foot).getByRole("link", { name: "Sector Pulse" })).toBeTruthy();
+    fireEvent.click(within(foot).getByRole("button", { name: "What the labels mean" }));
     expect(screen.getByRole("dialog", { name: "What the labels mean" })).toBeTruthy();
-    fireEvent.keyDown(window, { key: "Escape" });
-    fireEvent.click(within(document.querySelector(".r49-newhere") as HTMLElement).getByRole("button", { name: "Close" }));
-    expect(document.querySelector(".r49-newhere")).toBeNull();
-    expect(localStorage.getItem("rp449:newhere")).toBe("seen");
   });
 });
 

@@ -1,7 +1,7 @@
 """The data behind two Sector Pulse charts of the 9 Nov 2026 pages update: "The market's mood, day by day" and "Six months of every industry".
 
 Both are drawn from what the nightly run already wrote: every industry page carries its state for each trading day (`history.state_code`). This module lines those up on one calendar for the last
-six months and works the insight cards out here, on the server; the page only shows the words. State names are the plain ones (Sold off, Bouncing back, Rising together, Losing steam, No clear
+six months and works the insight cards out here, on the server; the page only shows the words. State names are the plain ones (Below trend, Bouncing back, Rising together, Losing steam, No clear
 signal). Nothing here says how a state is decided, and nothing is advice.
 """
 from __future__ import annotations
@@ -13,7 +13,7 @@ DAYS = 126                       # about six months of trading sessions
 # The "FinLit final pages" pack (13 Nov 2026) keeps "Bouncing back after a crash" apart from "Bouncing back" in the mood chart and the state table, so the two have their own key;
 # every sentence that says "bouncing back" counts both (BOUNCE).
 KEYS = ("sold_off", "crash", "bouncing", "rising", "losing", "no_signal")
-WORD = {"sold_off": "Sold off", "crash": "Bouncing back after a crash", "bouncing": "Bouncing back", "rising": "Rising together", "losing": "Losing steam", "no_signal": "No clear signal"}
+WORD = {"sold_off": "Below trend", "crash": "Bouncing back after a deep fall", "bouncing": "Bouncing back", "rising": "Rising together", "losing": "Losing steam", "no_signal": "No clear signal"}
 OF_CODE = {"washout": "sold_off", "thrust_c": "bouncing", "thrust_cap": "crash", "confirmed": "rising", "fading": "losing", "neutral": "no_signal"}
 BOUNCE = ("bouncing", "crash")
 
@@ -92,7 +92,7 @@ def mood_insights(groups: List[dict], dates: List[str], counts: Dict[str, List[i
         out.append({"kind": "watch", "title": "No industry rising together", "text": "No industry has been rising together in the last six months."})
     sold = counts["sold_off"][last]
     if sold:
-        out.append({"kind": "warning" if sold * 2 >= len(groups) else "insight", "title": "Sold off today", "text": f"{sold} of {len(groups)} {'industry is' if sold == 1 else 'industries are'} sold off today."})
+        out.append({"kind": "warning" if sold * 2 >= len(groups) else "insight", "title": "Below trend today", "text": f"{sold} of {len(groups)} {'industry is' if sold == 1 else 'industries are'} below trend today."})
     return out[:3]
 
 
@@ -118,7 +118,7 @@ def strip_insights(groups: List[dict], dates: List[str], ends: List[int]) -> Lis
     runs = [(_longest_run([g["states"][i] == "sold_off" for i in ends]), g["name"]) for g in groups]
     top = max(runs, key=lambda x: x[0])
     if top[0] >= 2:
-        out.append({"kind": "watch", "title": "Longest run of Sold off Fridays", "text": f"{top[1]} was sold off at {top[0]} Friday closes in a row, the longest of any industry."})
+        out.append({"kind": "watch", "title": "Longest run of Fridays below trend", "text": f"{top[1]} was below trend at {top[0]} Friday closes in a row, the longest of any industry."})
     rise = [i for i in ends if any(g["states"][i] == "rising" for g in groups)]
     out.append({"kind": "insight", "title": "Last Friday any industry was rising together",
                 "text": (f"{_fmt(dates[rise[-1]])}." if rise else "None in the last six months.")})

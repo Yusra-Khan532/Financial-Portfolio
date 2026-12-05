@@ -35,7 +35,7 @@ export function WhatNext() {
   const q = useQuery<NextData, ApiError>({ queryKey: ["sector-next", view], queryFn: () => apiGet<NextData>("/api/sector-next" + sq()), staleTime: 3_600_000, retry: false });
   const d = q.data;
   return (
-    <Section id="sx-next" title="What happened next" help={tw("What happened next. Each group's reading at every weekly close over the last 12 months: how often each state began, where the group went when it ended, how long it usually lasted, and how many are in it now. It shows what did happen, not what will.")}
+    <Section follow id="sx-next" title="What happened next" help={tw("What happened next. Each group's reading at every weekly close over the last 12 months: how often each state began, where the group went when it ended, how long it usually lasted, and how many are in it now. It shows what did happen, not what will.")}
       sub={d ? tw(`Counted at every weekly close from ${dmy(d.window_from)} to ${dmy(d.window_to)}, ${d.groups} ${d.groups === 1 ? "industry" : "industries"}. It shows what did happen, not what will.`) : undefined}>
       {q.isLoading ? <div className="sx-skel" style={{ height: 160 }} role="status" aria-label="Loading what happened next" />
         : !d ? <p className="sp-empty">{q.error?.message ?? "What happened next is not available right now."}</p>
@@ -143,7 +143,7 @@ export function PriceVsResults({ b, mine }: { b: Board; mine: Set<string> }) {
               {!shown.length && <tr><td colSpan={4}>{tw("No industry matches this filter.")}</td></tr>}</tbody>
           </table></Scroll>
           {f === "all" && list.length > 6 && <button type="button" className="sp-showall" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : <><span className="sx-wide">Show all {list.length} ▾</span><span className="sx-narrow">Show the other {list.length - 5} ▾</span></>}</button>}
-          <p className="sp-note">Price weak means Sold off or Losing steam. The sentence is read from the two sides as they stand; it is not a reason to act.</p>
+          <p className="sp-note">Price weak means Below trend or Losing steam. The sentence is read from the two sides as they stand; it is not a reason to act.</p>
         </>}
     </Section>
   );

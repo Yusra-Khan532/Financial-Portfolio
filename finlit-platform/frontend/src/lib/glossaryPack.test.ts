@@ -13,7 +13,7 @@ describe("the pack's figures", () => {
     expect(tiles(C)).toEqual([{ k: "Terms", v: 1261, s: "from A to Z" }, { k: "Topics", v: 20, s: "pick one on the left" }, { k: "New this update", v: 820, s: "including the team's 1,000-term glossary" }, { k: "Updated this update", v: 54, s: "renamed or rewritten" }]);
     expect(tabs(C).map((t) => [t.title, t.sub])).toEqual([["Browse A to Z", "All 1,261 terms, by letter or topic"], ["FinLit words", "35 terms behind the scores and labels"], ["New and updated", "874 terms added or changed"]]);
     expect(DESC(1261)).toBe("1,261 investing terms in plain words: what each means, why it matters, how to use it, and its formula.");   // one line (founder, 22 Nov 2026)
-    expect(SEARCH_HINT(1261)).toBe('Search 1,261 terms, for example "P/E", "Sold off" or "Company size"');
+    expect(SEARCH_HINT(1261)).toBe('Search 1,261 terms, for example "P/E", "Below trend" or "Company size"');
   });
   it("letter A holds 66 terms (21 as drawn, plus the 1,000-term glossary of task #381), ATR among them marked Updated; the topic counts follow the data", () => {
     const n = letterCounts(TERMS, LETTERS, {});
@@ -31,7 +31,7 @@ describe("the pack's figures", () => {
 describe("board 03: the change list is applied", () => {
   it("the seven new terms and the five renamed ones are there, and the old names are gone", () => {
     for (const n of ["Stock stages (Accumulation, Advancing, Distribution, Declining)", "Stocks rising (industry breadth)", "Last bounce", "Result verdict (Strong, Good, Weak, Poor)", "Moves like (independent bets)", "Moves with the rest", "Portfolio score and diversification score"]) expect(T(n)?.change, n).toBe("new");
-    for (const n of ["Company size (Large, Mid, Small, Micro)", "Industry states (Sold off, Bouncing back, Rising together, Losing steam, No clear signal)", "Bouncing back (and Bouncing back after a crash)", "Crash (capitulation)", "Standout (strong and early)"]) expect(T(n)?.change, n).toBe("updated");
+    for (const n of ["Company size (Large, Mid, Small, Micro)", "Industry states (Below trend, Bouncing back, Rising together, Losing steam, No clear signal)", "Bouncing back (and Bouncing back after a deep fall)", "Capitulation (deep fall)", "Standout (strong and early)"]) expect(T(n)?.change, n).toBe("updated");
     for (const old of ["Company size bands (mega cap to nano cap)", "Sector signal states (Washout, Thrust, Confirmed, Fading)", "Breadth thrust (C and CAP)", "Capitulation and higher-low share", "Leader flag"]) expect(TERMS.some((t) => t.term === old), old).toBe(false);
   });
   it("the three before-and-after examples read as the pack's After", () => {

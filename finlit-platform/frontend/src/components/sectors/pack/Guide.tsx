@@ -92,7 +92,7 @@ export function PulseGuide({ stocks, groups, inPanel = false }: { stocks: number
         <div><h3 className="sp-guide-k" aria-level={2}>What each state means</h3>
           <table className="sp-guide-t"><thead><tr><th scope="col">State</th><th scope="col">When</th></tr></thead>
             <tbody>{ORDER.map((k) => <tr key={k}><td><i className="sp-sw" style={{ background: COLOUR[k] }} aria-hidden="true" /><b>{WORD[k]}</b></td><td>{MEANING[k]}</td></tr>)}</tbody></table>
-          <p className="sp-guide-tags"><span className="sp-tag sp-early">Early sign</span> Still Sold off, but most of its stocks are already above their short trend: a bounce may be forming. <Wallet /> {tw("An industry one of your shares belongs to.")}</p>
+          <p className="sp-guide-tags"><span className="sp-tag sp-early">Early sign</span> Still below trend, but most of its stocks are already above their short trend: a bounce may be forming. <Wallet /> {tw("An industry one of your shares belongs to.")}</p>
         </div>
       </div>
       <div className="sp-guide-two sp-guide-low">
@@ -101,7 +101,7 @@ export function PulseGuide({ stocks, groups, inPanel = false }: { stocks: number
         <div><h3 className="sp-guide-k" aria-level={2}>Keep in mind</h3>
           <ul className="sp-guide-ul">
             <li>The cycle is a map, not a timetable: many bounces fade before the next stage.</li>
-            <li>{tw("The state changes more slowly than the count, so an industry can have many stocks rising and still read Sold off.")}</li>
+            <li>{tw("The state changes more slowly than the count, so an industry can have many stocks rising and still read Below trend.")}</li>
             <li>{tw("Only actively traded, established stocks are counted (the list is reviewed monthly). Industries with too few are listed under")} <b>Too small for a reading</b>.</li>
             <li>It describes what stocks have done, not what they will do. It is not advice, and not a reason to act on its own.</li>
           </ul></div>
@@ -123,7 +123,7 @@ export function RotationGuide({ ranked, yardstick, sectors = false, inPanel = fa
       <div className="sp-guide-two">
         <div><h3 className="sp-guide-k" aria-level={2}>Use it in four steps</h3>
           <Steps items={[
-            <><b>Find the box.</b> {rw("Is the industry ahead of or behind the average group over 6 months? Is it gaining or slipping against it over the last month? The two answers give its box.")}</>,
+            <><b>Find the box.</b> {rw("Is the industry ahead of or behind the average group over 6 months? Is it gaining or slowing against it over the last month? The two answers give its box.")}</>,
             <><b>Read the box with breadth.</b> <b>Taking part</b>: Most means most of its stocks are above their medium-term trend; Few means a handful carry it. A broad lead has held up better than a narrow one.</>,
             <><b>Watch the rank and what changed.</b> The rank puts every {sectors ? "sector" : "group"} on one list each week, 1 the strongest; the arrows show places moved in 1 and 4 weeks. <b>Changed box this week</b> and <b>May change box next week</b> show the moves.</>,
             <><b>Bring it to your shares.</b> <b>{rw("How your industries compare")}</b> {rw("ranks the industries your shares sit in.")} <b>On Sector Pulse</b> shows whether the stocks inside have turned up too.</>,
@@ -132,7 +132,7 @@ export function RotationGuide({ ranked, yardstick, sectors = false, inPanel = fa
           <table className="sp-guide-t"><thead><tr><th scope="col">Box</th><th scope="col">When</th></tr></thead>
             <tbody>{BOX_ORDER.map((b) => <tr key={b}><td><i className="sp-sw" style={{ background: BOX_COLOUR[b] }} aria-hidden="true" /><b>{BOX[b].arrow} {BOX[b].word}</b></td><td>{BOX_MEANING[b]}</td></tr>)}</tbody></table>
           <p className="sp-guide-p"><b>% ahead or behind.</b> {rw("+5% means the industry did 5% better than the average group; −5%, 5% worse.")}</p>
-          <p className="sp-guide-p"><b>The usual order.</b> {rw("Behind but gaining → Ahead and gaining → Ahead but slowing → Behind and slipping, then round again. Industries can skip a box or turn back.")}</p>
+          <p className="sp-guide-p"><b>The usual order.</b> {rw("Behind but gaining → Ahead and gaining → Ahead but slowing → Behind and slowing, then round again. Industries can skip a box or turn back.")}</p>
         </div>
       </div>
       <div className="sp-guide-two sp-guide-low">

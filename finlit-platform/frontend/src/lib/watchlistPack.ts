@@ -127,7 +127,7 @@ const LABEL_A: Record<LeadLabel, string> = { leader: "A Leader", in_line: "In li
 export const PULSE_ORDER = ["thrust_cap", "thrust_c", "confirmed", "fading", "washout", "neutral"];
 export const PULSE_TONE: Record<string, string> = { thrust_cap: "mid", thrust_c: "mid", confirmed: "good", fading: "warn", washout: "bad", neutral: "" };
 export const CORNER_ORDER = ["ahead_gaining", "ahead_slowing", "behind_gaining", "behind_slipping"];
-export const CORNER_WORDS = ["Ahead and gaining", "Ahead but slowing", "Behind but gaining", "Behind and slipping"];
+export const CORNER_WORDS = ["Ahead and gaining", "Ahead but slowing", "Behind but gaining", "Behind and slowing"];
 export const CORNER_TONE: Record<string, string> = { ahead_gaining: "good", ahead_slowing: "warn", behind_gaining: "mid", behind_slipping: "bad" };
 /** "Up 2 this week", "Down 3 in 4 weeks", "No change this week". */
 export function rankMove(n: number | null | undefined, span: "this week" | "in 4 weeks"): string | null {

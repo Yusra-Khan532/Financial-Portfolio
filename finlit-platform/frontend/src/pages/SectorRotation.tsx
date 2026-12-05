@@ -24,15 +24,17 @@ import { prefs, usePrefs } from "../lib/prefs";
 import { installEvenGaps } from "../lib/rotationGaps";
 import { TOP_BARS, installStickyHeads } from "../lib/stickyHeads";
 import { TabGroup } from "../components/TabGroup";
+import { FullBar } from "../components/sectors/pack/FullParts";
+import { SpxHeads, StepNumber } from "../components/sectors/pack/SecHead";
 import { AlertBell } from "../components/sectors/pack/SectorAlert";
 import { Blank } from "../components/sectors/Parts";
-import { Tip } from "../components/sectors/pack/Common";
+import { SectorKindWords, Tip } from "../components/sectors/pack/Common";
 import { PackHead, type View } from "../components/sectors/pack/PulseHead";
 import { RotationGuide } from "../components/sectors/pack/Guide";
 import { AheadRot, ChangedRot, FourBoxes, MapRot, MayMoveRot, RankMovesRot, ROT_WORDS } from "../components/rotation/pack/RotationSimple";
 import { RankingRot, SixMonthRanks, TwelveWeeks } from "../components/rotation/pack/RotationTable";
 import { Inside, PriceResults, TodayNew, WhatNextCards, YourNew, hoverCard } from "../components/rotation/pack/Rotation332";
-import { AllAlert, ForYouCard, LabelsCard, MoreMenu, NewHere, NoShares, StepBar, StepFoot, TtkPill, Wallet, type ShareInfo } from "../components/rotation/pack/Rotation449";
+import { AllAlert, ForYouCard, LabelsCard, MoreMenu, StepBar, StepFoot, TtkPill, Wallet, type ShareInfo } from "../components/rotation/pack/Rotation449";
 import type { Step as StepT } from "../lib/rotation449";
 import "../styles/sectors.css";
 import "../styles/sectors-pack.css";
@@ -40,6 +42,7 @@ import "../styles/rotation-pack.css";
 import "../styles/sector-pages.css";
 import "../styles/rotation-332.css";
 import "../styles/rotation-449.css";
+import "../styles/sectors-premium.css";   // task #537 (dev-47 4.4): the pages' design system, after every sheet it adjusts
 import { showQuery, type Show } from "../lib/sectors";
 import { tw, useShow, useShowWords } from "../lib/groupWords";
 import { rw, rwCards } from "../lib/rotationWords";
@@ -70,12 +73,18 @@ function useBoxTab(box: BoxId, params: URLSearchParams, setParams: (p: URLSearch
 
 /** One step of the Simple view: shown alone (one section at a time) or with the others (All sections); its previous and next row at the end. */
 function Step({ id, all, cur, steps, go, children }: { id: StepId; all: boolean; cur: StepId; steps: StepT[]; go: (s: StepId) => void; children: ReactNode }) {
-  return <div className="r49-step" data-r49-step={id} id={`r49-${id}`} hidden={!all && cur !== id}>{children}{!all && <StepFoot steps={steps} id={id} onGo={go} />}</div>;
+  const [el, setEl] = useState<HTMLDivElement | null>(null);
+  const n = steps.findIndex((s) => s.id === id) + 1;   // task #537 (J1): the step's number first in its first section's title
+  return <div className="r49-step" data-r49-step={id} id={`r49-${id}`} hidden={!all && cur !== id} ref={setEl}>{children}{n > 0 && <StepNumber box={el} n={n} />}{!all && <StepFoot steps={steps} id={id} onGo={go} />}</div>;
 }
 
 const ss = { get: (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch { /* private mode */ } } };
 
+/** The page, with the sector pages' note kinds (Heads-up, Worth watching: dev-47 G7, task #537). */
 export function SectorRotationPage() {
+  return <SectorKindWords><SectorRotationBody /></SectorKindWords>;
+}
+function SectorRotationBody() {
   useDocTitle(TITLE, rw(DESC));
   const [params, setParams] = useSearchParams();
   const view: View = params.get("view") === "full" ? "full" : "simple";
@@ -126,6 +135,9 @@ export function SectorRotationPage() {
   const [whyOpen] = useState(firstVisit);
   const [allTab, setAllTab] = useBoxTab("all", params, setParams), [chgTab, setChgTab] = useBoxTab("chg", params, setParams);
   const [chkTab, setChkTab] = useBoxTab("chk", params, setParams), [fullTab, setFullTab] = useBoxTab("full", params, setParams);
+  // L3: a link to a row of the ranking (an industry chosen in an opened sector) shows the Ranking view
+  const openAsked = params.get("open");
+  useEffect(() => { if (openAsked && fullTab !== "ranking") setFullTab("ranking"); }, [openAsked]);   // eslint-disable-line react-hooks/exhaustive-deps
   const m = q.data;
   useEffect(() => { document.documentElement.style.setProperty("--pzn-stick", "70px"); }, []);
   // task #449 (03 §1, §4): every table keeps even gaps between its columns, and a long table's header row stays in view under the bars stuck at the top
@@ -141,7 +153,9 @@ export function SectorRotationPage() {
   const [ask, setAsk] = useState<string | null>(null);
   // the facts: a fact that comes after an i button starts its own line (01 §2); "22 NSE sectors, 3 too small to rank" from the feed (05 §1)
   const meta = m ? <>
-    <p className="r49-ml">Updated after the weekly close, {d ? `${WEEKDAY[d.getUTCDay()]} ${m.date_label ?? m.date}` : m.date} · {sectors ? sectorsFact(nRanked, Math.max(0, sectorsIn(bq.data) - nRanked)) : `${gw(nRanked)} ranked`}<Tip label="About “ranked”" text={rw("Each week every industry with a full year of readings is ranked, 1 the strongest. One with less has a box (it has the 6-month and 1-month readings) but no rank yet.") + (sectors ? " NSE has 22 sectors; the ones with too few actively traded stocks for a steady reading are too small to rank." : "")} /></p>
+    {/* task #537 (T8): one fact per line, never broken inside; the date is a <time> */}
+    <p className="r49-ml">Updated after the weekly close, <time className="spx-date" dateTime={m.date}>{d ? `${WEEKDAY[d.getUTCDay()]} ${m.date_label ?? m.date}` : m.date}</time></p>
+    <p className="r49-ml">{sectors ? sectorsFact(nRanked, Math.max(0, sectorsIn(bq.data) - nRanked)) : `${gw(nRanked)} ranked`}<Tip label="About “ranked”" text={rw("Each week every industry with a full year of readings is ranked, 1 the strongest. One with less has a box (it has the 6-month and 1-month readings) but no rank yet.") + (sectors ? " NSE has 22 sectors; the ones with too few actively traded stocks for a steady reading are too small to rank." : "")} /></p>
     {unranked.length > 0 && <p className="r49-ml">{unranked.join(", ")} {unranked.length === 1 ? "has" : "have"} a box but no rank yet: a rank needs a full year of readings.</p>}
     <YardLine n={m.rows.length} show={show} groups={indRot.data?.rows.length ?? null} />
     {wal.size > 0 && <p className="r49-ml r49-key"><Wallet spoken /> marks {sectors ? "a sector" : "a group"} or a stock you hold shares in</p>}
@@ -189,15 +203,12 @@ export function SectorRotationPage() {
   const sp = { all, cur, steps, go };
 
   const f = m ? forYou(m, wal, value) : null;
-  const top = m ? <>
-    <NewHere sectors={sectors} onLabels={() => setAsk("labels")} />
-    {wal.size > 0 && f ? <ForYouCard f={f} m={m} pulse={pulse} shares={shareInfo} nShares={heldSyms.length} sectors={sectors} basis={basis} onAll={() => go("yours")}
-      alert={<AllAlert slugs={[...wal].sort()} signedIn={!!user} sectors={sectors} />} />
-      : nShares === 0 ? <NoShares signedIn={!!user} sectors={sectors} /> : null}
-  </> : null;
+  // task #537 (T1): For you this week is the left half of Today; with no shares, Today shows the market alone, then one invitation
+  const you = m && wal.size > 0 && f ? <ForYouCard f={f} m={m} pulse={pulse} shares={shareInfo} nShares={heldSyms.length} sectors={sectors} basis={basis} onAll={() => go("yours")}
+    alert={<AllAlert slugs={[...wal].sort()} signedIn={!!user} sectors={sectors} />} /> : null;
 
   return (
-    <div ref={pageRef} className="wrap sx sp rp sx-new r49" data-testid="sector-rotation">
+    <SpxHeads.Provider value={true}><div ref={pageRef} className={"wrap sx sp rp sx-new r49" + (m && view === "full" ? " spx-fullbar-on" : "")} data-testid="sector-rotation">
       <PackHead page="rotation" title={TITLE} desc={rw(HEAD_DESC)} meta={meta} view={view} onView={setView} industries={m?.rows ?? []} show={show} onShow={setShow} findHint={sectors ? "A sector, e.g. Healthcare" : "An industry, e.g. Banks"} side={null} more={more} />
       {pending && show === "industries" && <p className="sp-note sp-pending">{pending}</p>}
       {(q.isLoading || !ready) && <div className="sx-skel sp-sec" role="status" aria-label="Loading the rotation readings" />}
@@ -205,10 +216,10 @@ export function SectorRotationPage() {
         <button type="button" className="btn" onClick={() => q.refetch()}>Try again</button>{sectors && <button type="button" className="btn" onClick={() => setShow("industries")}>Show industries</button>}</Blank></div>}
       {m && view === "simple" && <>
         <div ref={bar} className="r49-barslot"><StepBar steps={steps} cur={cur} all={all} dots={dots} onGo={go} onAll={flipAll} /></div>
-        <Step {...sp} id="today"><TodayNew m={m} mine={mine} pulse={pulse} top={top} sectors={sectors} /></Step>
+        <Step {...sp} id="today"><TodayNew m={m} mine={mine} pulse={pulse} you={you} sectors={sectors} noShares={nShares === 0} signedIn={!!user} share={f?.share} onLabels={() => setAsk("labels")} onFour={() => { go("all"); setAllTab("four"); }} /></Step>
         {nShares > 0 && <Step {...sp} id="yours"><YourNew m={m} ms={ms} pulse={pulse} signedIn={!!user} sectors={sectors} whyOpen={whyOpen} peers={peers} share={f?.share ?? new Map()} total={{ held: heldSyms.length, watched: watchSyms.length }} count={{ value, held: ms.held, none: basis.none, peers, basis }} /></Step>}
         <Step {...sp} id="all"><div className="sx-box" data-box="all" id="sx-all">
-          <TabGroup className="sx-bar" title={allName} noun="ways to look" hint="press one" label={allName} next={false} value={allTab} onChange={setAllTab} views={[
+          <TabGroup inHead className="sx-bar" title={allName} noun="ways to look" hint="press one" label={allName} next={false} value={allTab} onChange={setAllTab} views={[
             { key: "four", label: "Four boxes", content: <FourBoxes m={m} mine={mine} wal={wal} /> },
             { key: "map", label: "Map", content: <MapRot m={m} mine={mine} pulse={pulse} watched={watchedOnly} cards={1} hover={hover} /> },
             { key: "ahead", label: "Who is ahead", content: <AheadRot m={m} cards={2} wal={wal} /> },
@@ -216,13 +227,13 @@ export function SectorRotationPage() {
           ]} />
         </div></Step>
         <Step {...sp} id="chg"><div className="sx-box" data-box="chg" id="sx-chg">
-          <TabGroup className="sx-bar" title="What changed" noun="tabs" hint="this week and next · press one" label="What changed" next={false} value={chgTab} onChange={setChgTab} views={[
+          <TabGroup inHead className="sx-bar" title="What changed" noun="tabs" hint="this week and next · press one" label="What changed" next={false} value={chgTab} onChange={setChgTab} views={[
             { key: "changed", label: "Changed this week", note: String(movedRows(m).length), content: <ChangedRot m={m} mine={mine} pulse={pulse} wal={wal} sectors={sectors} /> },
             { key: "next", label: "May change next week", note: String(mayMoveRows(m).length), content: <MayMoveRot m={m} mine={mine} pulse={pulse} why={false} wal={wal} sectors={sectors} /> },
           ]} />
         </div></Step>
         <Step {...sp} id="chk"><div className="sx-box" data-box="chk" id="sx-chk">
-          <TabGroup className="sx-bar" title="Two checks on the ranking" noun="checks" hint="press one" label="Two checks on the ranking" next={false} value={chkTab} onChange={setChkTab} views={[
+          <TabGroup inHead className="sx-bar" title="Two checks on the ranking" noun="checks" hint="press one" label="Two checks on the ranking" next={false} value={chkTab} onChange={setChkTab} views={[
             { key: "results", label: "Against results", content: <PriceResults m={m} mine={mine} sectors={sectors} wal={wal} /> },
             { key: "next", label: "What happened next", content: <WhatNextCards m={m} sectors={sectors} /> },
           ]} />
@@ -231,8 +242,10 @@ export function SectorRotationPage() {
       </>}
       {m && view === "full" && <>
         <div className="r49-fullttk"><TtkPill items={rwCards(fullCards(m).slice(0, 2))} /></div>
+        {/* task #537 T (G5): the full table's views as the page's bar, the same bar as the Simple view's; the view tabs leave the section header */}
+        <FullBar rot target="sx-full" cur={fullTab} onPick={setFullTab} views={[{ key: "ranking", label: "Ranking" }, { key: "six", label: "Six months of ranks" }, { key: "twelve", label: "12-week change" }, { key: "next", label: "May change next week", count: mayMoveRows(m).length }]} />
         <div className="sx-box sx-box-full" data-box="full" id="sx-full">
-          <TabGroup className="sx-bar sx-bar-stick" title={sectors ? "Every ranked sector, every number" : `All ${m.rows.length} groups, every number`} noun="tables" hint="press one" label="Full table" next={false} value={fullTab} onChange={setFullTab} views={[
+          <TabGroup inHead className="sx-bar sx-bar-stick" title={sectors ? "Every ranked sector, every number" : `All ${m.rows.length} groups, every number`} noun="tables" hint="press one" label="Full table" next={false} value={fullTab} onChange={setFullTab} views={[
             { key: "ranking", label: "Ranking", content: <RankingRot m={m} mine={mine} pulse={pulse} bell={bell} wal={wal} /> },
             { key: "six", label: "Six months of ranks", content: <SixMonthRanks m={m} /> },
             { key: "twelve", label: "12-week change", content: <TwelveWeeks m={m} mine={mine} wal={wal} /> },
@@ -241,6 +254,6 @@ export function SectorRotationPage() {
         </div>
       </>}
       {m && <p className="sp-disclaimer">{disclaimer}</p>}
-    </div>
+    </div></SpxHeads.Provider>
   );
 }

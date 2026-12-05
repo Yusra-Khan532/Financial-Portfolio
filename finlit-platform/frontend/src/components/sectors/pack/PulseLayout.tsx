@@ -10,6 +10,7 @@ import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router";
 import { foldAnchor, revealAndScroll } from "../../PhoneFold";
 import { TtkSlot } from "./Common";
+import { useSpxHeads, ViewsInHead } from "./SecHead";
 
 export type NavStop = { id: string; label: string };
 export function SxNav({ items }: { items: NavStop[] }) {
@@ -52,37 +53,48 @@ export type BoxTab = { key: string; label: string; isNew?: boolean; content: Rea
 const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const write = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private window: not remembered */ } };
 
-export function SxBox({ id, label, sub, tabs, param, store, ttk }: { id: string; label: string; sub: string; tabs: BoxTab[]; param?: string; store: string;
-  /** task #448 (01 §4, 07 B2): things to know beside the tab bar, outside the tab list (a tablist holds only tabs) */ ttk?: ReactNode }) {
+export function SxBox({ id, label, sub, tabs, param, store, ttk, value, onChange }: { id: string; label: string; sub: string; tabs: BoxTab[]; param?: string; store: string;
+  /** task #448 (01 §4, 07 B2): things to know beside the tab bar, outside the tab list (a tablist holds only tabs) */ ttk?: ReactNode;
+  /** task #537 T (G5): a full table's views picked from the page's "On this page" bar: the view shown (`value`) and each change of it (`onChange`, also on first show) */
+  value?: string; onChange?: (k: string) => void }) {
   const [slot, setSlot] = useState<HTMLElement | null>(null);
+  const [root, setRoot] = useState<HTMLDivElement | null>(null);
+  const spx = useSpxHeads();
   const [params, setParams] = useSearchParams();
   const keys = tabs.map((t) => t.key);
   const asked = param ? params.get(param) : null, saved = read(store);
   const initial = asked && keys.includes(asked) ? asked : saved && keys.includes(saved) ? saved : keys[0];
   const [open, setOpen] = useState(initial);
-  const cur = keys.includes(open) ? open : keys[0];
+  const cur = value && keys.includes(value) ? value : keys.includes(open) ? open : keys[0];
   const [seen, setSeen] = useState<Set<string>>(() => new Set([cur]));
+  useEffect(() => { if (value && keys.includes(value) && value !== open) { setOpen(value); setSeen((s) => new Set(s).add(value)); write(store, value); } }, [value]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { onChange?.(cur); }, [cur]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (asked && keys.includes(asked) && asked !== open) { setOpen(asked); setSeen((s) => new Set(s).add(asked)); } }, [asked]);   // eslint-disable-line react-hooks/exhaustive-deps
   const pick = (k: string) => {
-    setOpen(k); setSeen((s) => new Set(s).add(k)); write(store, k);
+    setOpen(k); setSeen((s) => new Set(s).add(k)); write(store, k); onChange?.(k);
     if (param) { const p = new URLSearchParams(params); if (k === keys[0]) p.delete(param); else p.set(param, k); setParams(p, { replace: true }); }
   };
+  useEffect(() => {   // task #537 (K2): another part of the page opens a tab of this box ("See 6 months →" on Today opens Over time)
+    const on = (e: Event) => { const d = (e as CustomEvent<{ box: string; tab: string }>).detail; if (d?.box === id && keys.includes(d.tab)) pick(d.tab); };
+    document.addEventListener("finlit:box", on);
+    return () => document.removeEventListener("finlit:box", on);
+  });
   const onKey = (e: React.KeyboardEvent, i: number) => {
     const j = e.key === "ArrowRight" ? (i + 1) % keys.length : e.key === "ArrowLeft" ? (i - 1 + keys.length) % keys.length : -1;
     if (j < 0) return;
     e.preventDefault(); pick(keys[j]); document.getElementById(`${id}-t-${keys[j]}`)?.focus();
   };
+  // task #537 (S1, J1): under SpxHeads the tabs sit in the open section's header, unnumbered and without the ⇆ label; else the bar above the panel as before
+  const tablist = (
+    <div className={"sx-bar" + (spx ? " spx-views spx-views-side" : "")} role="tablist" aria-label={label}>
+      {!spx && <><span className="sx-bar-ic" aria-hidden="true">⇆</span><span className="sx-bar-k">{label}<small>{sub}</small></span></>}
+      {tabs.map((t, i) => <button key={t.key} id={`${id}-t-${t.key}`} type="button" role="tab" aria-selected={cur === t.key} aria-controls={`${id}-p-${t.key}`} tabIndex={cur === t.key ? 0 : -1}
+        className={cur === t.key ? "on" : undefined} onClick={() => pick(t.key)} onKeyDown={(e) => onKey(e, i)}><i aria-hidden={spx || undefined}>{i + 1}</i>{t.label}{t.isNew && <span className="n"> new</span>}</button>)}
+    </div>
+  );
   return (
-    <div className="sx-box" id={id} data-box={id}>
-      <div className="sx-barw">
-      <div className="sx-bar" role="tablist" aria-label={label}>
-        <span className="sx-bar-ic" aria-hidden="true">⇆</span>
-        <span className="sx-bar-k">{label}<small>{sub}</small></span>
-        {tabs.map((t, i) => <button key={t.key} id={`${id}-t-${t.key}`} type="button" role="tab" aria-selected={cur === t.key} aria-controls={`${id}-p-${t.key}`} tabIndex={cur === t.key ? 0 : -1}
-          className={cur === t.key ? "on" : undefined} onClick={() => pick(t.key)} onKeyDown={(e) => onKey(e, i)}><i>{i + 1}</i>{t.label}{t.isNew && <span className="n"> new</span>}</button>)}
-      </div>
-      {ttk && <span className="sx-ttk-slot sx-bar-ttk" ref={setSlot} />}
-      </div>
+    <div className="sx-box" id={id} data-box={id} ref={setRoot}>
+      <ViewsInHead box={root} on={spx} at={cur} fallback={(x) => <div className="sx-barw">{x}</div>}>{tablist}{ttk && <span className="sx-ttk-slot sx-bar-ttk" ref={setSlot} />}</ViewsInHead>
       {ttk && <TtkSlot.Provider value={slot}>{ttk}</TtkSlot.Provider>}
       {tabs.map((t) => (seen.has(t.key) || cur === t.key) && (
         <div key={t.key} id={`${id}-p-${t.key}`} className="sx-pane" role="tabpanel" aria-labelledby={`${id}-t-${t.key}`} hidden={cur !== t.key}>{t.content}</div>))}
