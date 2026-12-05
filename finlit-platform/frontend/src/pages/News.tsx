@@ -18,6 +18,7 @@ import { usePortfolio } from "../lib/portfolio";
 import { coTitle, shortLabel } from "../lib/companyLabel";
 import "../discovery/discover.css";
 import "../styles/news-page.css";
+import { JournalStrip } from "./NewsJournal";   // task #535: the newest News Journal posts above the filings
 
 const KIND = "news,result" as const;
 const PAGE = 60;
@@ -83,8 +84,9 @@ export function NewsPage() {
 
   return (
     <div className="wrap ipo p4 p4-news">
-      <PageHeader plan="free" title="News & filings" art="news" links={["/results", "/documents", "/ipo"]}
+      <PageHeader plan="free" title="News & filings" art="news" links={["/news/journal", "/results", "/documents", "/ipo"]}
         description="Exchange announcements and results filings sorted into topics, plus market news we pick." />
+      <JournalStrip />
       <div className="p4-tools">
         <label className="dbx-q">{Ico.search}<input type="search" placeholder="Search a company or headline" aria-label="Search news" value={f.q} autoComplete="off" onChange={(e) => set({ q: e.target.value })} /></label>
         <div className="dbx-dds">
