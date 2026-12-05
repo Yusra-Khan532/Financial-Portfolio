@@ -16,6 +16,7 @@ import { useFeed } from "../lib/feed";
 import { MINUS, nf } from "../lib/format";
 import { Icon } from "../lib/icons";
 import { ChartZoom } from "../components/ChartZoom";
+import { PageHeader } from "../components/PageHeader";
 import { MOST_USED, freeAccountLine, planAddsLine } from "../lib/mobileNav";
 import { COMPANY } from "../content/site";
 import { useDocTitle } from "../lib/title";
@@ -85,7 +86,8 @@ function IndexChips() {
 /** The four states that move, in Sector Pulse's own colours (sectors.css; the card wears .sx so they apply in both themes). */
 const MOOD: [string, string[], string][] = [["Bouncing back", ["Thrust C", "Thrust CAP"], "var(--sx-c-bd)"], ["Rising together", ["Confirmed"], "var(--sx-confirmed-bd)"], ["Below trend", ["Washout"], "var(--sx-washout-bd)"], ["Losing steam", ["Fading"], "var(--sx-fading-bd)"]];
 function MoodCard() {
-  const b = useSectorBoard("sectors"), open = useSectorsOpen();
+  // task #542, item 19 (M19): Sector Pulse's current board, its NSE industries (38 on 5 Dec 2026), not the older 19-sector view
+  const b = useSectorBoard("industries"), open = useSectorsOpen();
   if (!open) return <div className="mkt-card"><p className="mkt-why">Sector Pulse is part of the Gold and Platinum plans. <Link to="/plans">See plans →</Link></p></div>;   // 5 Dec 2026 (owner): Gold and Platinum only
   if (b.isLoading) return <div className="mkt-card mkt-skel" aria-busy="true" />;
   if (!b.data) return <div className="mkt-card"><p className="mkt-why">Sector Pulse is not available right now.</p></div>;
@@ -94,7 +96,7 @@ function MoodCard() {
   const bouncing = d.rows.filter((r) => r.state === "Thrust C" || r.state === "Thrust CAP").map((r) => r.name);
   return (
     <Link to="/sectors" className="mkt-card mkt-mood sx">
-      <div className="mkt-mh"><b>{sold} of {total} sectors below trend</b><span className="mkt-badge">Sector Pulse</span></div>
+      <div className="mkt-mh"><b>{sold} of {total} {total === 1 ? "industry" : "industries"} below trend</b><span className="mkt-badge">Sector Pulse</span></div>
       <div className="mkt-bar" aria-hidden="true">{seg.map(([l, n, c]) => n ? <i key={l} style={{ width: `${(n / total) * 100}%`, background: c }} /> : null)}</div>
       <div className="mkt-lg">{seg.map(([l, n, c]) => <span key={l}><i style={{ background: c }} />{l} {n}</span>)}</div>
       <p className="mkt-note">Bouncing now: {bouncing.length ? bouncing.join(", ") : "none"} · NSE, {d.date_label ?? dm(d.date)} close</p>
@@ -195,6 +197,8 @@ const Sec = ({ title, to, link, children }: { title: string; to?: string; link?:
   </section>
 );
 
+const DESC = "The Nifty 50, India's indices, sector mood, FII and DII money, IPOs and results this week, and world markets, from FinLit's live data.";
+
 /** The page. `home` draws it as the phone home for a visitor (a greeting line and the sign-up strip). */
 export function MarketsToday({ home = false }: { home?: boolean }) {
   useDocTitle(home ? "FinLit: markets today" : "Markets today", "The Nifty 50, India's indices, sector mood, FII and DII money, IPOs and results this week, and world markets, from FinLit's live data. Information only, not investment advice.");
@@ -202,15 +206,22 @@ export function MarketsToday({ home = false }: { home?: boolean }) {
   const when = useMemo(() => ix.data?.asOf ? `${ix.data.marketOpen ? "Market open" : "Close"}, ${dm(ix.data.asOf)}` : "", [ix.data]);
   return (
     <div className="mkt wrap">
-      <div className="mkt-hello"><h1 className="ui-title">Markets today</h1>{when && <p>{when}</p>}</div>
-      <NiftyCard />
-      <IndexChips />
-      <Sec title="Market mood" to="/sectors" link="Sectors"><MoodCard /></Sec>
-      <Sec title="Money in and out" to="/fii-dii" link="FII & DII"><FlowsCard /></Sec>
-      <Sec title="IPOs this week" to="/ipo" link="All IPOs"><IpoCards /></Sec>
-      <Sec title="Results this week" to="/results" link="Calendar"><ResultsWeek /></Sec>
-      <Sec title="Latest filings" to="/news" link="All news"><LatestFilings /></Sec>
-      <Sec title="World markets"><World /></Sec>
+      {/* task #542, items 19 and 39 (M19, M39): the site's standard page header card and the standard page width, in two columns on a wide screen */}
+      <PageHeader plan="free" title="Markets today" description={DESC} meta={when || undefined} links={["/fii-dii", "/macro", "/results"]} />
+      <div className="mkt-cols">
+        <div className="mkt-col">
+          <NiftyCard />
+          <IndexChips />
+          <Sec title="Market mood" to="/sectors" link="Sectors"><MoodCard /></Sec>
+          <Sec title="Money in and out" to="/fii-dii" link="FII & DII"><FlowsCard /></Sec>
+          <Sec title="IPOs this week" to="/ipo" link="All IPOs"><IpoCards /></Sec>
+        </div>
+        <div className="mkt-col">
+          <Sec title="Results this week" to="/results" link="Calendar"><ResultsWeek /></Sec>
+          <Sec title="Latest filings" to="/news" link="All news"><LatestFilings /></Sec>
+          <Sec title="World markets"><World /></Sec>
+        </div>
+      </div>
       {home && <Sec title="Explore">
         <div className="mkt-grid">{MOST_USED.map((m) => <Link key={m.to} to={m.to} className="mkt-tool"><span><Icon name={m.icon} /></span>{m.label}</Link>)}</div>
       </Sec>}
