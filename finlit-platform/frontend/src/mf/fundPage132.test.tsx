@@ -36,7 +36,7 @@ describe("at a glance and the section links", () => {
     const cells = [...document.querySelectorAll(".fd-cell")].map((c) => c.textContent);
     expect(cells).toEqual([
       "Mutual Fund Score60.3Average · 14 of 36 in Flexi Cap (Direct plan)", "5 years a year+11.54%NAV, Direct · Growth", "1 year+0.27%NAV change",
-      "Expense ratio0.68%a year, Direct · Regular 1.29%", "Fund size₹1,47,064 CrVery large · 30 Sept 2026", "Largest fall−17.75%Nov 2021 to Jun 2022",
+      "Expense ratio0.68%a year, Direct · Regular 1.29%", "Fund size₹1,47,064 CrVery large · 30 Sep 2026"   /* task #542 (items 13, 69): the house date, "Sep" not en-IN's "Sept" */, "Largest fall−17.75%Nov 2021 to Jun 2022",
     ]);
   });
   it("a blank cell says why: a locked score, a fact not loaded, a return without history", () => {
