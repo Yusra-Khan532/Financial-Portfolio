@@ -95,7 +95,7 @@ describe("Sector Pulse and Sector Rotation, Sectors view (task #448: never '19 s
     const t = text();
     // task #449 (developer file 43, 05 §1): worked out from the feed (sectors read + too small), never written into the code: the fixture has T
     expect(t).toContain(`${T} NSE sectors, ${T - SM.rows.filter((r) => r.rank != null).length} too small to rank`);
-    expect(t).toContain("All sectors by box");
+    expect(labels().some((l) => l.startsWith("Sectors by box. "))).toBe(true);   // task #537 (T9): the bars' name, in place of "All sectors by box"
     expect(t).not.toMatch(bare(N));
     expect(labels().filter((l) => bare(N).test(l))).toEqual([]);
   });

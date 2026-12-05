@@ -113,7 +113,7 @@ function LastWeeks({ h, name, noun, ns, tips }: { h: SectorHistory; name: Map<st
   const six = () => document.dispatchEvent(new CustomEvent("finlit:step", { detail: "all" }));
   return (
     <figure className="spx-mm spx-mm2">
-      <figcaption><b>The last {wk.length} weeks</b><button type="button" className="spx-mm-more" onClick={() => { six(); requestAnimationFrame(() => document.dispatchEvent(new CustomEvent("finlit:box", { detail: { box: "sx-all", tab: "time" } }))); }}>See 6 months →</button></figcaption>
+      <figcaption><b>The last {wk.length} weeks</b><button type="button" className="spx-mm-more" onClick={() => { six(); setTimeout(() => document.dispatchEvent(new CustomEvent("finlit:box", { detail: { box: "sx-all", tab: "time" } })), 60); }}>See 6 months →</button></figcaption>
       <p className="spx-mm2-take">{take}</p>
       <div className={"spx-mm2-c" + tips.hov("mm")} role="img" aria-label={wk.map((w) => `${dayMon(w.date)}: ${w.up} turning up, ${w.dn} not rising`).join("; ")} style={{ ["--u" as string]: `${Math.round(mu * unit + 18)}px`, ["--d" as string]: `${Math.round(md * unit + 18)}px` }}>
         {wk.map((w, j) => {

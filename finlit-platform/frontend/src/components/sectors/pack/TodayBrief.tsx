@@ -54,6 +54,9 @@ export function splitNote(c: Card): Card & { names?: string } {
   // the names cut by "and N more" are listed in full under the chevron, so nothing the card held is lost
   const others = c.more?.length ? ` The other ${c.more.length}: ${c.more.join(", ")}.` : "";
   if (i > 0 && i < 90 && !/[.;]/.test(text.slice(0, i))) { const rest = text.slice(i + 2); return { ...c, names: text.slice(0, i), text: (rest ? rest[0].toUpperCase() + rest.slice(1) : "") + others }; }
+  // a short line with no sentence in it ("Down 10 places in 4 weeks to rank 16") sits on the note's line; nothing to open (4.3c)
+  const one = text.replace(/\.$/, "");
+  if (!others && one.length <= 60 && !/[.;:]\s/.test(one)) return { ...c, names: one, text: "" };
   return { ...c, text: text + others };
 }
 
