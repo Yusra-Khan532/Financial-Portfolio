@@ -46,7 +46,9 @@ log = logging.getLogger("finlit.portfolios")
 
 __all__ = ["Holding", "Portfolio", "Verdict", "validate", "isin_ok", "get_portfolio", "extra_facts", "refresh", "KEEP_MONTHS"]
 
-STEP_NAMES = ("isin", "performance", "loads", "managers", "ter")
+# Every step refresh() runs by default. The worker passes this list as `only`, so a step left out of it never runs at night
+# (task #497: "aum-history" was missing, and the AUM watch stayed empty).
+STEP_NAMES = ("isin", "performance", "aum-history", "loads", "managers", "ter")
 KEEP_MONTHS = 3                      # monthly disclosures kept per scheme
 MIN_KEEP_RATIO = 0.9                 # a re-read file with fewer holdings than this share of the stored one is not applied
 CLS = {"equity": "e", "debt": "d", "cash": "c", "other": "o"}
