@@ -61,6 +61,8 @@ describe("task #448 part 3: Against other sectors, three lists", () => {
       if (l === "weak") expect(!ahead && ["sold_off", "losing"].includes(keyOf(r))).toBe(true);
     }
     wrap(<Momentum b={B} mine={new Set()} />);
+    expect(document.querySelector(".sx-mx3")).toBeNull();                                     // task #537 (dev pack 47 G1): the grid comes first
+    fireEvent.click(screen.getByRole("button", { name: "Strong, mixed, weak" }));
     const n = (id: string) => Number(document.querySelector(`#sx-mx3-${id} .sx-cnt`)!.textContent);
     expect(n("strong") + n("mixed") + n("weak")).toBe(withBox.length);
     const dd = document.querySelector<HTMLButtonElement>(".sx-dd-h")!;
