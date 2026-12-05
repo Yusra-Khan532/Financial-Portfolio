@@ -25,6 +25,7 @@ import { AnswerText } from "../components/AnswerText";
 import { partWord, type CardPart } from "./prismCardLogic";
 import { type PrismLatest, type PrismReviewItem } from "./PrismCard";
 import { figure, OVERALL, OVERALL_DETAIL, PARTS, partDetail, trendAlignment, trendDetail, trendMeaning, type Tone } from "./prismMeaning";
+import { InfoButton } from "../components/InfoButton";
 
 const DISCLAIMER = "Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice.";
 
@@ -96,7 +97,7 @@ function PointerText({ p }: { p: Pointer }) {
     <li className="pai2-p" data-tone={p.tone}>
       <span className="pai2-h"><b>{p.head}{p.fig ? <> <span className="pai2-num">{p.fig}</span></> : null}</b>
         <span className="pai2-bi">{p.band ? <span className="pai2-band">{p.band}</span> : null}
-        {p.more ? <button type="button" className="pai2-i" aria-expanded={open} aria-label={`What ${p.head} means`} onClick={() => setOpen((x) => !x)}>i</button> : null}</span></span>
+        {p.more ? <InfoButton className="pai2-i" aria-expanded={open} label={`What ${p.head} means`} onClick={() => setOpen((x) => !x)} /> : null}</span></span>
       <span className="pai2-m">{i < 0 ? p.text : <>{p.text.slice(0, i)}<b>{p.key}</b>{p.text.slice(i + (p.key as string).length)}</>}</span>
       {p.reason ? <span className="pai2-r">Main reason: {p.reason}</span> : null}
       {open && p.more ? <span className="pai2-more">{p.more}</span> : null}

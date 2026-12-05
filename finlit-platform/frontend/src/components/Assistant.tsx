@@ -380,7 +380,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
               <span>Answers left <b>{qd.left} of {qd.limit}</b></span>
               <i aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, Math.round(((qd.left ?? 0) / (qd.limit || 1)) * 100)))}%` }} /></i>
               {qd.resets && <small>Renews on {new Date(qd.resets).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</small>}</div>}
-            {plan !== "gold" && <Link className="aif-pro" to="/pricing" onClick={() => setOpen(false)}><Icon name="crown" /><span><b>FinLit AI <em>Pro</em></b><small>Deeper analysis · More questions</small></span><Icon name="arrow" /></Link>}
+            {plan !== "gold" && <Link className="aif-pro" to="/pricing" onClick={() => setOpen(false)}><Icon name="lock" /><span><b>FinLit AI <em>Pro</em></b><small>Deeper analysis · More questions</small></span><Icon name="arrow" /></Link>}
           </aside>}
           <header className={big ? "aif-hd" : undefined}>
             {view !== "home" && <button type="button" className="aif-back" onClick={goBack} aria-label="Back"><Icon name="arrow" /></button>}

@@ -99,7 +99,7 @@ html .wrap.sx.sp.sx-new .sp-head .sp-desc { font-size: var(--ui-fs-15) !importan
 html .wrap.sx.sp.sx-new .sp-head .sp-head-top > div:first-child { overflow: hidden; min-width: 0; }
 html .wrap.sx.sp.sx-new .sp-head .sp-meta { display: flex !important; flex-wrap: wrap; align-items: center; row-gap: 4px; margin: 12px 0 0 -15px !important; font-size: var(--fs-13); line-height: 1.4; color: var(--spx-faint); }
 html .wrap.sx.sp.sx-new .sp-head .sp-meta > p { display: inline-block !important; white-space: nowrap; margin: 0 !important; padding: 0 14px !important; border-left: 1px solid var(--spx-line-2); font-size: var(--fs-13) !important; line-height: 1.4 !important; color: var(--spx-faint) !important; }
-html .wrap.sx.sp.sx-new .sp-head .sp-meta > p .sp-i { margin: 0 0 0 6px !important; vertical-align: -2px; }
+html .wrap.sx.sp.sx-new .sp-head .sp-meta > p .sp-i { vertical-align: -2px; }
 html .wrap.sx.sp.sx-new .sp-head .spx-date { white-space: nowrap; }
 html .wrap.sx.sp.sx-new .sp-head .sp-meta > p :is(.sp-wal, .r49-wal) { margin: 0 6px 0 0 !important; vertical-align: -3px; }
 html .wrap.sx.sp.sx-new .sp-head .sp-meta b { font-weight: 600 !important; color: var(--spx-mute) !important; }
@@ -110,7 +110,6 @@ html .wrap.sx.sp.sx-new .sp-head-bar .sp-tabs a.ui-tab.active, html .wrap.sx.sp.
 /* Show / View: small segmented controls, labels beside them */
 html .wrap.sx.sp.sx-new .sp-view { gap: 8px !important; }
 html .wrap.sx.sp.sx-new .sp-view > span { font-size: var(--fs-12) !important; color: var(--spx-faint) !important; display: inline-flex; align-items: center; }
-html .wrap.sx.sp.sx-new .sp-view > span .sp-i { margin-left: 4px; }
 html .wrap.sx.sp.sx-new .sp-view .sp-vbtn { min-height: 28px !important; height: 28px; padding: 0 11px !important; font: 500 var(--fs-13)/1 var(--sans) !important; color: var(--spx-mute) !important; background: var(--spx-well) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
 html .wrap.sx.sp.sx-new .sp-view .sp-vbtn:first-of-type { border-radius: var(--r-ctl) 0 0 var(--r-ctl) !important; padding-left: 12px !important; }
 html .wrap.sx.sp.sx-new .sp-view .sp-vbtn:last-of-type { border-radius: 0 var(--r-ctl) var(--r-ctl) 0 !important; padding-right: 12px !important; }
@@ -456,7 +455,7 @@ html .wrap.sx.sp.sx-new .sx-play { border: 1px solid var(--spx-line) !important;
 html .wrap.sx.sp.sx-new .sx-play button { height: 32px !important; min-height: 32px !important; border-radius: var(--r-ctl) !important; border: 1px solid var(--spx-line-2) !important; background: transparent !important; color: var(--spx-ink) !important; font: 600 var(--fs-13)/1 var(--sans) !important; }
 
 /* ---------- 8. Information buttons: present, quieter ---------- */
-html .wrap.sx.sp.sx-new .sp-i { width: 16px !important; height: 16px !important; min-height: 0 !important; min-width: 0 !important; padding: 0 !important; margin: 0 0 0 7px !important; border: 0 !important; border-radius: 50% !important; background: color-mix(in srgb, var(--spx-mute) 16%, transparent) !important; color: var(--spx-mute) !important; font: italic 600 var(--fs-12)/16px var(--font-serif) !important; vertical-align: 2px; opacity: .8; }
+html .wrap.sx.sp.sx-new .sp-i { min-height: 0 !important; padding: 0 !important; background: color-mix(in srgb, var(--spx-mute) 16%, transparent) !important; color: var(--spx-mute) !important; vertical-align: 2px; opacity: .8; }
 html .wrap.sx.sp.sx-new .sp-i:hover, html .wrap.sx.sp.sx-new .sp-i[aria-expanded=true] { opacity: 1; background: color-mix(in srgb, var(--spx-gold) 28%, transparent) !important; color: var(--spx-ink) !important; }
 html .wrap.sx.sp.sx-new h2 .sp-i { vertical-align: 5px; }
 
@@ -1112,7 +1111,6 @@ html .wrap.sx.sp.sx-new .spx-sub.spx-tabbed { margin: 0 0 6px !important; }
 html .wrap.sx.sp.sx-new .spx-sub.spx-tabbed .spx-sub-h h4 { display: none; }
 html .wrap.sx.sp.sx-new .sp-xrow .spx-xtb :is(th, td) { text-align: center !important; }
 html .wrap.sx.sp.sx-new .sp-xrow .spx-xtb :is(th, td):nth-child(2) { text-align: left !important; }
-html .wrap.sx.sp.sx-new .sp-xrow .spx-xtb th .sp-i { margin-left: 4px; }
 html .wrap.sx.sp.sx-new .spx-sub-tb { width: 100%; table-layout: fixed; }
 html .wrap.sx.sp.sx-new .spx-sub-tb :is(th, td) { text-align: center !important; vertical-align: middle !important; }
 html .wrap.sx.sp.sx-new .spx-sub-tb :is(th, td):first-child { text-align: left !important; width: 26%; }

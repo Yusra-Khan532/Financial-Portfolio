@@ -9,6 +9,7 @@ import { panel } from "../../lib/pageFeedback";
 import { prefs, usePrefs, type NavPosition } from "../../lib/prefs";
 import { useAuthMaybe } from "../../lib/auth";
 import { useUIMaybe } from "../../lib/ui";
+import { InfoButton as SiteInfoButton } from "../InfoButton";   // task #542 (M28): the one info button, under the menu's own wrapper below
 
 /** A 24px-grid stroke icon (the pack's paths). */
 export function Svg({ d, size = 18, sw = 1.6, className }: { d: string; size?: number; sw?: number; className?: string }) {
@@ -43,11 +44,11 @@ export function InfoButton({ k, label, text, side }: { k: string; label: string;
   const shows = t?.key === k;
   const id = "nv-tip-" + k.replace(/[^a-z0-9]+/gi, "-");
   const show = (el: HTMLElement) => setTip({ key: k, text, id, el, side });
-  return <button type="button" className="nv-i" aria-label={`About ${label}`} aria-expanded={shows} aria-describedby={shows ? id : undefined}
+  return <SiteInfoButton className="nv-i" label={`About ${label}`} aria-expanded={shows} aria-describedby={shows ? id : undefined}
     onPointerEnter={(e) => { if (e.pointerType === "mouse") show(e.currentTarget); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") hideSoon(); }}
     onFocus={(e) => show(e.currentTarget)} onBlur={() => hideSoon()}
     onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (shows) setTip(null); else show(e.currentTarget); }}
-    onKeyDown={(e) => { if (e.key === "Escape" && shows) { e.stopPropagation(); setTip(null); } }}>i</button>;
+    onKeyDown={(e) => { if (e.key === "Escape" && shows) { e.stopPropagation(); setTip(null); } }} />;
 }
 
 /** The tooltip itself, drawn once (fixed to the window, so no scrolling panel clips it). */

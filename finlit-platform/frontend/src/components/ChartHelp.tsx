@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { createPortal } from "react-dom";
 import { placeFloating } from "../lib/floating";
 import { CHART_HELP, type ChartHelpEntry } from "../lib/chartHelp";
+import { InfoButton } from "./InfoButton";
 
 
 /**
@@ -58,17 +59,17 @@ export function ChartHelp({ id, entry: given, label }: { id: string; entry?: Cha
 
   return (
     <span className="chh" onMouseEnter={hold} onMouseLeave={release}>
-      <button
+      {/* task #542 item 28: the site's one info button (it was its own "?") */}
+      <InfoButton
         ref={btn}
-        type="button"
         className={"chh-b" + (open ? " on" : "")}
-        aria-label={label ?? "About this chart"}
+        label={label ?? "About this chart"}
         aria-describedby={pid}
         aria-expanded={open}
         onFocus={hold}
         onBlur={() => { if (!pinned) release(); }}
         onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (open && pinned) close(); else { setOpen(true); setPinned(true); } }}
-      >i</button>{/* task #542 item 28: the same i as every other info button (it was a "?") */}
+      />
       {createPortal(
         <div
           ref={pop}

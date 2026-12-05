@@ -33,15 +33,16 @@ describe("S13: the rank in List + chart", () => {
     expect([...document.querySelectorAll(".psx-lc-list li")].every((li) => li.firstElementChild!.classList.contains("psx-lc-r"))).toBe(true);
     expect(screen.getAllByRole("option")[0].textContent!.startsWith("Rank 26")).toBe(true);
   });
-  it("a Top 10 screen: the crown badge on rows 1-10 only, and the line on row 11 only", () => {
+  it("a Top 10 screen: the gold rank badge (no crown, task #542 R3) on rows 1-10 only, and the line on row 11 only", () => {
     wrap(<ListChart rows={mk(13, 10)} pick={null} onPick={() => undefined} toPanel={(r) => ({ symbol: r.symbol })} figure={null} count={34} topCount={10} />);
     const lis = [...document.querySelectorAll(".psx-lc-list li")];
-    expect(lis.map((li) => !!li.querySelector(".psx-lc-r .psx-gold .rms-shine"))).toEqual([...Array(10).fill(true), false, false, false]);
+    expect(lis.map((li) => !!li.querySelector(".psx-lc-r .psx-gold"))).toEqual([...Array(10).fill(true), false, false, false]);
+    expect(document.querySelector(".rms-shine")).toBeNull();
     expect(lis.slice(0, 10).every((li) => li.classList.contains("is-top"))).toBe(true);
     expect(lis.map((li) => li.classList.contains("psx-lc-rest"))).toEqual([...Array(10).fill(false), true, false, false]);
     expect(lis[10].getAttribute("data-sep")).toBe("Top 10 above · the other 24 that pass");
     expect(lis.filter((li) => li.hasAttribute("data-sep"))).toHaveLength(1);
-    expect(ranks()[9]).toBe("Rank  10");
+    expect(ranks()[9]).toBe("Rank 10");   // task #542 R3: no crown, so no stray space before the number
   });
   it("other screens: plain numbers, no badge, no line", () => {
     wrap(<ListChart rows={mk(12)} pick={null} onPick={() => undefined} toPanel={(r) => ({ symbol: r.symbol })} figure={null} count={12} />);
@@ -58,7 +59,8 @@ describe("S13: the rank on the chart cards", () => {
     const cards = [...container.querySelectorAll(".cc-card")];
     expect(cards.map((c) => c.getAttribute("aria-label"))).toEqual(["Open the Alpha Ltd chart, rank 1", "Open the Beta Ltd chart, rank 11"]);
     expect(cards.map((c) => c.querySelector(".cc-h")!.firstElementChild!.className)).toEqual(["psx-lc-r", "psx-lc-r"]);
-    expect(cards.map((c) => !!c.querySelector(".cc-h > .psx-lc-r .psx-gold .rms-shine"))).toEqual([true, false]);
+    expect(cards.map((c) => !!c.querySelector(".cc-h > .psx-lc-r .psx-gold"))).toEqual([true, false]);
+    expect(container.querySelector(".rms-shine")).toBeNull();
   });
 });
 
@@ -125,7 +127,7 @@ const Page = () => { const r = usePresetRoute(); return <PresetPage route={r} ba
 const mount = (qs: string) => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={["/advanced-score-screener" + qs]}><Page /></MemoryRouter></QueryClientProvider>);
 
 describe("S14 and S15 on an open screen", () => {
-  it("the header: 'List as on' under the title, the facts in one strip; the table's groups span 3 and 3 and the crown is on rows 1-10", async () => {
+  it("the header: 'List as on' under the title, the facts in one strip; the table's groups span 3 and 3 and the gold rank is on rows 1-10", async () => {
     mount("?preset=hr");
     const table = await screen.findByRole("table");
     await screen.findByText("List as on");
@@ -141,7 +143,8 @@ describe("S14 and S15 on an open screen", () => {
     expect(k.map((th) => (th as HTMLTableCellElement).colSpan)).toEqual([2, 1, 1, 1]);
     expect(g[1].querySelector(".psx3-gl")!.textContent).toBe("Price · 2 Dec");
     const body = [...table.querySelectorAll("tbody tr")];
-    expect(body.map((tr) => !!tr.querySelector("td.psx-n .psx-gold .rms-shine"))).toEqual([...Array(10).fill(true), false, false]);
+    expect(body.map((tr) => !!tr.querySelector("td.psx-n .psx-gold"))).toEqual([...Array(10).fill(true), false, false]);
+    expect(table.querySelector(".rms-shine")).toBeNull();   // task #542 R3
     expect(within(body[11] as HTMLElement).queryByText(/[−-]0$/)).toBeNull();
     expect(body[11].querySelector(".psx3-tp")!.className).toBe("psx3-tp flat");
     expect(body[11].querySelector(".psx3-tpn")!.textContent).toBe("► 0");

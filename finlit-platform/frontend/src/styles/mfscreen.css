@@ -223,7 +223,6 @@
 .mfs-sc-row { display: grid; gap: 8px; }
 .mfs-sc-row + .mfs-sc-row .mfs-sc-h { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
 .mfs-sc-h { align-items: center; }
-.mfs-sc-h .info { margin-left: 2px; }
 .mfs-sc-clear { margin-left: auto; font-size: var(--fs-13); }
 .mfs-sc-mm { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; row-gap: 4px; }
 .mfs-sc-mm label { color: var(--muted); font-size: var(--fs-13); }

@@ -60,8 +60,8 @@ const VOL_TIP = "How much the NAV moves from day to day, shown as a yearly figur
  *  buttons, each with a gold edge and a crown; the Fund score screener card went too (the header's "Fund Screener" opens the same page). */
 const GOLD_LEAD = (
   <>
-    <Link className={buttonClass("secondary", "sm", "ph-lk ph-gold")} to="/funds/insights" title="Where the industry's money sits and moves, month by month: assets, net flows and folios by fund category."><Icon name="crown" className="ph-crown" />Fund industry trends <span aria-hidden="true">→</span></Link>
-    <Link className={buttonClass("secondary", "sm", "ph-lk ph-gold")} to="/mf-portfolio?tab=import"><Icon name="crown" className="ph-crown" />Import my funds <span aria-hidden="true">→</span></Link>
+    <Link className={buttonClass("secondary", "sm", "ph-lk ph-gold")} to="/funds/insights" title="Where the industry's money sits and moves, month by month: assets, net flows and folios by fund category.">Fund industry trends <span aria-hidden="true">→</span></Link>
+    <Link className={buttonClass("secondary", "sm", "ph-lk ph-gold")} to="/mf-portfolio?tab=import">Import my funds <span aria-hidden="true">→</span></Link>
   </>
 );
 const HEAD = (title: string, lead: string, stats?: PageHeaderProps["stats"], gold = false) => (

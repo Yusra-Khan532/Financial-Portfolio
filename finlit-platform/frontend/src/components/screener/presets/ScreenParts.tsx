@@ -12,7 +12,6 @@ import { Link } from "react-router";
 import { nf, MINUS } from "../../../lib/format";
 import { NO_BAR, type BarFilter, type BoardChip, type HistorySession, type LeftMode, type LeftRow, type ListSummary, type PresetDetail, type Rating } from "../../../lib/presets";
 import { INFO_BOARD, PsxInfo } from "./PsxInfo";
-import { Shine } from "./ScreensStrip";
 import { AdvScreenMenus, advChips } from "./AdvScreenFilters";
 import { pulseWord } from "../../../lib/pulseWords";
 import "../../../styles/screens243.css";
@@ -229,7 +228,7 @@ export function SelectionBar({ n, maxCompare, onCompare, onWatch, onClear }: { n
 }
 
 /** P10: the whole list, every column, over the full window. Esc, the bar's button or the toolbar button close it; the page scroll is held while it is open. */
-export function ExpandLayer({ title, crown, line, onClose, children }: { title: string; crown: boolean; line: string; onClose: () => void; children: ReactNode }) {
+export function ExpandLayer({ title, line, onClose, children }: { title: string; line: string; onClose: () => void; children: ReactNode }) {
   const close = useRef<HTMLButtonElement>(null), body = useRef<HTMLDivElement>(null);
   useScreenTable(body, ".psx3-xbody");          // task #504 (S15): the same depth cues and long headings as the page's table box
   useEffect(() => {
@@ -240,7 +239,7 @@ export function ExpandLayer({ title, crown, line, onClose, children }: { title: 
   }, [onClose]);
   return (
     <div className="psx3-x" role="dialog" aria-modal="true" aria-label={`${title}: full table`}>
-      <div className="psx3-xbar"><b>{crown && <Shine size={18} />}{title}</b><span>{line}</span>
+      <div className="psx3-xbar"><b>{title}</b><span>{line}</span>
         <button ref={close} type="button" className="btn" onClick={onClose}>Close full table ✕</button></div>
       <div ref={body} className="psx3-xbody">{children}</div>
     </div>);

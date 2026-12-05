@@ -136,11 +136,11 @@ describe("P6, P8, P10", () => {
     rerender(<MemoryRouter><LeftDrop rows={[]} counts={{ on: 0, upto: 0, after: 42 }} asOn="2026-11-11" latest="2026-11-17" first="2026-11-11" mode="on" setMode={() => {}} /></MemoryRouter>);
     expect([...document.querySelectorAll(".psx3-seg button")].map((b) => b.textContent)).toEqual(["After 11 Nov 42"]);
   });
-  it("Expand table fills the window as a dialog with the crown, name and line; Esc closes it and the page scrolls again", () => {
+  it("Expand table fills the window as a dialog with the name and line (no crown, task #542 R3); Esc closes it and the page scrolls again", () => {
     const close = vi.fn();
-    render(<ExpandLayer title="Momentum leaders" crown line="Latest · 17 Nov · 145 companies · every column" onClose={close}><table><tbody><tr><td>x</td></tr></tbody></table></ExpandLayer>);
+    render(<ExpandLayer title="Momentum leaders" line="Latest · 17 Nov · 145 companies · every column" onClose={close}><table><tbody><tr><td>x</td></tr></tbody></table></ExpandLayer>);
     const dlg = screen.getByRole("dialog", { name: "Momentum leaders: full table" });
-    expect(dlg.querySelector(".rms-shine")).toBeTruthy();
+    expect(dlg.querySelector(".rms-shine, svg")).toBeNull();
     expect(dlg.textContent).toContain("Latest · 17 Nov · 145 companies · every column");
     expect(document.body.style.overflow).toBe("hidden");
     fireEvent.keyDown(document, { key: "Escape" });

@@ -76,7 +76,7 @@
 .eq table.eqr-each thead tr:last-child th:first-child > .eqs-sort { max-width: none; }
 .eq table.eqr-each thead tr:last-child th .eqs-sort > i { display: inline; margin-left: 3px; }
 .eq table.eqr-each thead tr:last-child th .eqs-sort > i:empty { display: none; }
-.eq table.eqr-each thead tr:last-child th > .sp-i { vertical-align: bottom; margin-left: 4px; }
+.eq table.eqr-each thead tr:last-child th > .sp-i { vertical-align: bottom; }
 .eq table.eqr-each thead tr:last-child th .eqr-safer { margin-top: 0; }
 .eq table.eqr-each td:nth-child(2) { white-space: nowrap; }
 .eq table.eqr-each col.c1 { width: 10.6%; } .eq table.eqr-each col.c2 { width: 10.4%; } .eq table.eqr-each col.c3 { width: 10.3%; }

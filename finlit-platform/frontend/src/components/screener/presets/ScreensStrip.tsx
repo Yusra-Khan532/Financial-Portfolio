@@ -25,11 +25,7 @@ import "../../../styles/presets.css";
 import "../../../styles/readyScreens.css";
 import "../../../styles/rms45.css";
 
-const CROWN_D = "M3 8.5l4.6 3.9L12 5l4.4 7.4L21 8.5 19.2 18H4.8z";
-/** The shining crown (pack R2 and P2): gold, with a soft glow and a light that passes over it every few seconds; still for people who turn motion off. */
-export function Shine({ size = 16 }: { size?: number }) {
-  return <span className="rms-shine" style={{ width: size, height: size }} aria-hidden="true"><svg viewBox="0 0 24 24"><path d={CROWN_D} /></svg></span>;
-}
+// task #542 R3: no crown on the ready-made screens (the shining crown on the featured lists, their top 10 rows and their titles is gone)
 
 /** The featured groups (pack R2): the most used, first and crowned. Sectors is Advanced only and arrives with its screens. */
 export const FEATURED = ["top-rated", "trend", "growth", "themes", "sectors"];

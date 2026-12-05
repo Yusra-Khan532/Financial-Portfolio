@@ -1,7 +1,7 @@
 /* "?" help next to chart titles: an 18px circle plus a popover that stays inside the viewport. */
 .chh { display: inline-flex; align-items: center; flex: none; vertical-align: middle; margin-left: 2px; font: 400 var(--fs-12)/1 var(--sans); letter-spacing: 0; text-transform: none; }
 /* task #542 item 28: every i button is the same 18 px circle, 6 px from the word it explains, with the same italic i */
-.chh-b { all: unset; box-sizing: border-box; width: 18px; height: 18px; margin-left: 6px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: help; font: italic 700 var(--fs-12)/1 var(--serif); color: var(--ui-info-ink); background: var(--s1); border: 1px solid var(--ui-info-ring); transition: color .15s, border-color .15s, background .15s; }
+.chh-b { cursor: help; color: var(--ui-info-ink); background: var(--s1); border: 1px solid var(--ui-info-ring); transition: color .15s, border-color .15s, background .15s; }
 .chh-b:hover, .chh-b.on { color: var(--gold); border-color: var(--gold); background: var(--gold-soft); }
 .chh-b:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 /* A larger invisible hit area for touch, without changing the 18px look */

@@ -8,6 +8,7 @@ import { useUI } from "../lib/ui";
 import { basisNote, fmtCr, fmtPct, isLenderLike, revenueCash, type Basis, type RevenueCash as Model, type Severity, type Status, type Warning, type Year } from "../lib/revenueCash";
 import "../styles/revenue-cash.css";
 import { ChartZoom, useZoomHeight } from "../components/ChartZoom";
+import { InfoButton } from "../components/InfoButton";
 
 export const DISCLAIMER = "Describes cash conversion from the company's filings; not a recommendation. Information only, not investment advice.";
 const SEV_MARK: Record<Severity, string> = { Critical: "■", High: "◆", Moderate: "◇", Positive: "●" };
@@ -122,7 +123,7 @@ export function Tile({ label, v, tone, sub, tip, basis, plain }: { label: string
   return (
     <div className={"rcx-tile " + tone}>
       <div className="rcx-tl"><span>{label}</span>
-        <button type="button" className="rcx-i" aria-label={`About ${label}`} aria-describedby={id}>i</button>
+        <InfoButton className="rcx-i" label={`About ${label}`} aria-describedby={id} />
         <span role="tooltip" id={id} className="rcx-tt">{tip}</span>
       </div>
       <b className="rcx-tv"><span aria-hidden="true">{arrow(v)}</span>{fmtPct(v, 1, !plain)}</b>

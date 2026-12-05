@@ -36,11 +36,11 @@ const CARDS: CardsInput = { locked: false, score: { total: 61, band: "Average" }
   strength: { avg: 64, word: "Average", byValue: true, counts: [["Strong", 1], ["Healthy", 3], ["Average", 4], ["Weak", 2], ["Poor", 0]] },
   spread: { score: 58, word: "Fairly spread", byCount: 63 }, risk: { beta: 1.12, swing: 19.5, swingIndex: 14.2, bench: "NIFTY 50", byValue: true } };
 describe("Top of the page: four calm cards (file 33)", () => {
-  it("Score, Strength, Spread and Risk, each with a crown and its own i; the open view says You are here, the others Open →", () => {
+  it("Score, Strength, Spread and Risk, each with its own i and no crown (task #542 R3); the open view says You are here, the others Open →", () => {
     const onView = vi.fn();
     wrap(<ScoreCards c={CARDS} view="portfolio" onView={onView} sixOpen={false} onSix={() => {}} />);
     expect(document.querySelectorAll(".eqc-c")).toHaveLength(4);
-    expect(document.querySelectorAll(".eqc-crown")).toHaveLength(4);
+    expect(document.querySelectorAll(".eqc-crown, path[d^=\"M3 8.2\"]")).toHaveLength(0);   // task #542 R3
     const labels = [...document.querySelectorAll(".sp-i")].map((b) => b.getAttribute("aria-label"));
     expect(labels).toEqual(["About “Your portfolio score”", "About “Strength”", "About “Diversification”", "About “Risk”"]);   // task #388 (file 36, change 7): Spread is Diversification again
     expect(screen.getByText("You are here").closest(".eqc-c")!.textContent).toMatch(/Strength/);

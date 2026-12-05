@@ -76,7 +76,6 @@ section.ph.card { padding: 14px 18px 16px; }
 /* Task #345 (23 Nov 2026, Mutual funds list page): a header button with a gold edge and a gold crown (Fund industry trends, Import my funds). */
 .ph-lk.ph-gold { border-color: color-mix(in srgb, var(--gold) 60%, transparent); background: color-mix(in srgb, var(--gold) 10%, transparent); }   /* task #350: a subtle gold tint and border (Gold features) */
 .ph-lk.ph-gold:hover { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 18%, transparent); }
-.ph-lk .ph-crown { width: 15px; height: 15px; flex: none; color: var(--gold); }
 
 /* .ph-compact (first used by the Profit and revenue forecasting page, task #395): a tighter intro card. Padding 20px 22px, the title at the 28px step
    (24px on a phone), a 14px description, a small plan badge, and quick links all the same height. */

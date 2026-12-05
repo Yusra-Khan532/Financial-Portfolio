@@ -228,7 +228,7 @@ line.adv-gl { stroke: var(--border); stroke-width: 1; }
 .cinf { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--border); border-left: 3px solid var(--accent, var(--border)); border-radius: var(--r-ctl); max-width: 80ch; }
 .cinf-h { margin: 0 0 6px; font-size: var(--fs-13); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .cinf-sub { text-transform: none; letter-spacing: 0; font-weight: 400; }
-.cinf-tip { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: var(--fs-12); line-height: 1; cursor: help; padding: 0; }
+.cinf-tip { border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: help; }
 .cinf-head { margin: 0 0 6px; font-size: var(--fs-16); line-height: 1.5; font-weight: 600; color: var(--text); }
 .cinf-none { font-weight: 400; color: var(--muted); }
 .cinf-list { margin: 0 0 6px; padding-left: 18px; font-size: var(--fs-14); line-height: 1.55; color: var(--text); }

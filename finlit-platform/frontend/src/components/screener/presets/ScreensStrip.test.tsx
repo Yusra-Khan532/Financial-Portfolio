@@ -115,10 +115,9 @@ describe("Ready-made screens strip (task #243, pack R)", () => {
     expect(figureText("FinLit Prism", 81.6).t).toBe("82");
   });
 
-  it("the crown glows and a light passes over it, still with reduced motion; featured tabs are light gold, never black; cards are 58 px on an auto-fill grid", () => {
+  it("no shining crown (task #542 R3); featured tabs are light gold, never black; cards are 58 px on an auto-fill grid", () => {
     const css = readFileSync(resolve(process.cwd(), "src/styles/readyScreens.css"), "utf8");
-    expect(css).toMatch(/@keyframes rms-sweep/); expect(css).toMatch(/@keyframes rms-glow/);
-    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\) \{ \.rms-shine, \.rms-shine::after \{ animation: none; \}/);
+    expect(css).not.toMatch(/rms-sweep|rms-glow|\.rms-shine/);
     expect(css).toMatch(/\.rms-tab\.is-feat \{ background: linear-gradient\(180deg, #FFFBF2, #F7E9C2\); color: #3D2C06;/);
     expect(css).toMatch(/\.rms-cards \{ display: grid; grid-template-columns: repeat\(auto-fill, minmax\(228px, 1fr\)\);/);
     expect(css).toMatch(/\.rms-card \{[^}]*min-height: 58px;/);

@@ -38,6 +38,7 @@ import { AccountMenu, UpgradeButton } from "./nav/Account";
 import { NavToast, OPEN_SEARCH, TipLayer, openSearch, useNavPosition, type SearchTab } from "./nav/parts";
 import { searchWords, showsChip, useHeaderFit } from "./nav/headerFit";
 import { useRouteTop } from "../lib/keepPlace";
+import { InfoButton } from "./InfoButton";
 const PREVIEW_NAME = { basic: "Free", silver: "Paid", gold: "Gold" } as const;   // task #410: the demo preview's tiers, in the new plan words
 
 /** One header dropdown, built from lib/nav.ts. Task #471 (the team, 28 Nov 2026: "remove these arrows from the header in home page"): the button is the
@@ -59,7 +60,7 @@ export function Menu({ m, open, setOpen, path, extra }: { m: NavSection; open: b
               return <div className="ddr" key={it.to}>
                 <Link to={it.to} role="menuitem" className={isHere(path, it) ? "here" : undefined} aria-current={isHere(path, it) ? "page" : undefined} aria-describedby={it.sub ? tip : undefined} onClick={() => setOpen(null)}>
                   <span className="ddi"><Icon name={it.icon} /></span><span><b>{it.label}{it.gold && goldLocked && <em className="gtag"><Icon name="lock" />Gold</em>}{isNew(it) && <em className="nav-new">New</em>}</b></span></Link>
-                {it.sub && <span className="ddq"><button type="button" className="ddq-b" aria-label={`What is ${it.label}?`} aria-describedby={tip} tabIndex={-1}>i</button>
+                {it.sub && <span className="ddq"><InfoButton className="ddq-b" label={`What is ${it.label}?`} aria-describedby={tip} tabIndex={-1} />
                   <span role="tooltip" id={tip} className="ddq-t">{it.sub}</span></span>}
               </div>;
             })}</div>

@@ -12,6 +12,7 @@ import "../styles/task371.css";   // task #371: a bigger score and parts; each p
 /** Task #374 (team, 24 Nov 2026): a missing score shows an "i"; hovering, focusing or tapping it names why, in the team's words first ("Missing data from
  *  AMFI", or for an ETF "Scoring not available"), then the specific reason. */
 export const missingScoreHead = (etf: boolean) => (etf ? "Scoring not available" : "Missing data from AMFI");
+import { InfoButton } from "../components/InfoButton";
 export const missingScoreTip = (etf: boolean, reason: string) => `${missingScoreHead(etf)}. ${reason}`;
 
 /** Task #440 (team, 28 Nov 2026: "'i' box is getting hidden inside the columns"): the explanation was a CSS box drawn inside the score's table cell. A
@@ -24,10 +25,10 @@ function NoScoreI({ head, reason }: { head: string; reason: string }) {
   const show = useInfoPop();
   const touch = useRef(false);
   const g = { key: "mf-noscore", label: head, what: reason };
-  return <button type="button" className="mf-na-i" data-tip={`${head}. ${reason}`} aria-label={`No score. ${head}. ${reason}`}
+  return <InfoButton className="mf-na-i" data-tip={`${head}. ${reason}`} label={`No score. ${head}. ${reason}`}
     onPointerDown={(e) => { touch.current = e.pointerType === "touch"; }}
     onMouseEnter={(e) => show(g, e.currentTarget)} onMouseLeave={() => show(null)} onFocus={(e) => show(g, e.currentTarget)} onBlur={() => show(null)}
-    onClick={(e) => { e.stopPropagation(); show(g, e.currentTarget, touch.current); }}>i</button>;
+    onClick={(e) => { e.stopPropagation(); show(g, e.currentTarget, touch.current); }} />;
 }
 export const isEtfCategory = (category?: string | null) => /\bETFs?\b/i.test(category ?? "");
 

@@ -291,7 +291,7 @@ describe("7. the detailed table", () => {
     expect(document.querySelectorAll(".fcx-gnote")).toHaveLength(1);
     expect(document.querySelector(".fcx-table em")).toBeNull();
     const css = readFileSync(join(process.cwd(), "src/styles/fundcompare492.css"), "utf8");
-    expect(css).toMatch(/\.fcx :is\(em, i, cite, var, address, dfn, \.mf-gr, \.mfs-inh, \.pcx-i\) \{ font-style: normal; \}/);
+    expect(css).toMatch(/\.fcx :is\(em, i, cite, var, address, dfn, \.mf-gr, \.mfs-inh\) \{ font-style: normal; \}/);
     expect(css).not.toMatch(/font-style:\s*italic/);
     expect(css).toMatch(/\.fcx \.fcx-tw \{ position: relative; overflow-x: auto;/);   // the hidden labels of locked cells stay inside the scroll box (390 px, below Gold)
   });

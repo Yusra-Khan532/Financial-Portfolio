@@ -20,7 +20,10 @@
    - plan tags only where something is locked, with a lock (usePlanLocked in
      components/Gate.tsx); NEW for 14 days from the day added (lib/nav newSince);
      no NEW on glossary rows; no TOP 5 on fund pages
-   - one info button: 18 px, 6 px from its word, "i" on charts too
+   - one info button, the InfoButton component (components/InfoButton.tsx):
+     18 px, 6 px from its word, an italic i, on charts too
+   - no crowns: removed where they were drawn (PageHeader, ExploreTools,
+     EqTop385, the ready-made screens), so the generic crown rule is gone
    - the floating Tools button (MobileApp.tsx, mobile-app.css), "Coming soon" on
      the home plan table (golive.css), the sector steps' fade (Steps.tsx), the
      Results Companies table (CompaniesGrid.tsx, companies-table.css), the
@@ -143,13 +146,11 @@
 .is-side .shell-main :is(h1, h2, h3, h4) { text-wrap: balance; }
 
 /* ---------------------------------------------------------------------
-   3 (R3). Crowns: none except the "FinLit's own model" mark next to FinLit
-   Prism and the Mutual Fund Score (.lp-crown, .px-crown; item 56). The
-   crowns still drawn on Gold links (.ph-crown), the tools list (.xt-crown)
-   and the equity score cards (.eqc-crown) are hidden here.
-   The report tabs' "Key view" tag and its dot (.ct-crown, .ct-tcrown, item 47) stay.
+   3 (R3). Crowns: removed at the source (task #542). The Gold links, the tools
+   list, the equity score cards and the ready-made screens draw none; plan tags
+   carry a lock. Only "FinLit's own model" mark stays (.lp-crown, .px-crown,
+   item 56), and the report tabs' "Key view" tag and dot (item 47).
    --------------------------------------------------------------------- */
-:is(span, svg, i)[class*="crown"]:not([class*="crowned"]):not(.lp-crown):not(.px-crown):not(.ct-crown):not(.ct-tcrown) { display: none !important; }
 
 /* ---------------------------------------------------------------------
    5 (R5). Page fixes owned by the other batches until their source fix lands

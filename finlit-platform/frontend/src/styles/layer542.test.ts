@@ -39,7 +39,7 @@ describe("task #542 item 11 base table rules", () => {
 
 describe("task #542 item 28 one info button", () => {
   it("is 18 px, 6 px from its word, an italic i, in each sheet that draws one", () => {
-    expect(src("styles/finlit.css")).toMatch(/\.info \{[^}]*width: 18px; height: 18px; margin-left: 6px;[^}]*font: italic 700/);
+    expect(src("styles/finlit.css")).toMatch(/\.info \{[^}]*width: 18px !important; height: 18px !important;[^}]*margin-left: 6px !important;[^}]*font: italic 700/);   // the full guard is InfoButton.test.tsx
     expect(src("components/ChartHelp.tsx")).not.toMatch(/>\?</);
   });
 });
@@ -77,9 +77,12 @@ describe("task #542 page fixes", () => {
   });
 });
 
-describe("task #542 item 47 the Key view tag survives the layer's crown rule", () => {
-  it("leaves .ct-crown and .ct-tcrown out of the generic crown hide", () => {
-    const rule = src("styles/finlit-premium.css").split("\n").find((l) => l.includes('[class*="crown"]') && l.includes("display: none"))!;
-    expect(rule).toContain(":not(.ct-crown):not(.ct-tcrown)");
+describe("task #542 R3 crowns are removed at the source", () => {
+  it("the layer hides no crown; the own-model mark and the Key view tag are drawn by their components", () => {
+    expect(src("styles/finlit-premium.css").replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/crown/);
+    for (const f of ["components/PageHeader.tsx", "pages/MfScreener.tsx", "pages/Funds.tsx", "components/ExploreTools.tsx", "portfolio/pack/EqTop385.tsx", "components/screener/presets/ScreensStrip.tsx",
+      "components/screener/presets/ScreenView.tsx", "components/screener/presets/RankMark.tsx", "pages/Premium.tsx", "stock/Sections3.tsx", "components/Assistant.tsx"])
+      expect(src(f), f).not.toMatch(/ph-crown|xt-crown|eqc-crown|rms-shine|<Shine|name="crown"/);
+    expect(src("components/ExploreTools.tsx")).toContain('<span className="sr-only xt-plan">, {plan} plan</span>');   // the plan is still said
   });
 });

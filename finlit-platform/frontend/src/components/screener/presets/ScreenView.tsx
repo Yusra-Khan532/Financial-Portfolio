@@ -33,7 +33,6 @@ import { formatSigned, trendTone } from "../../../lib/trendTone";
 import { useScreenTable } from "./screenTable";
 import { CoLogo } from "../../CoLogo";
 import { INFO, INFO_ASON_GAINERS, INFO_BAND_DISCOVER, INFO_BAND_LIST, INFO_BAND_SCREEN, INFO_BAND_SECTOR, PsxInfo } from "./PsxInfo";
-import { isFeatured, Shine } from "./ScreensStrip";
 import { DateBar, Dropdown, SummaryLine, ExpandLayer, FilterChips, FilterMenus, IndustryBoard, LeftDrop, Opt, SelectionBar, day } from "./ScreenParts";
 
 /** What Top gainers says while fewer than two closes are stored (task #64, D-2: the handover's words). */
@@ -257,7 +256,7 @@ function Table({ d, cols: given, rows, sort, setSort, onDay, latest, picked, set
         return (
           <tr key={r.symbol} className={(chartOn === r.symbol ? "cp-row" : "") + (picked.includes(r.symbol) ? " is-picked" : "") + (top ? " is-top" : "")}
             onClick={(e) => { if (!(e.target as HTMLElement).closest("a,button,input,select")) openChart(r); }}>
-            <td className="psx3-stk psx-n">{top ? <b className="psx-gold"><Shine size={12} /> {typeof r.rank === "number" ? r.rank : first + i + 1}</b> : <span>{typeof r.rank === "number" ? r.rank : first + i + 1}</span>}
+            <td className="psx3-stk psx-n">{top ? <b className="psx-gold">{typeof r.rank === "number" ? r.rank : first + i + 1}</b> : <span>{typeof r.rank === "number" ? r.rank : first + i + 1}</span>}
               <input type="checkbox" className="psx-pick" checked={picked.includes(r.symbol)} onChange={() => setPicked((p) => (p.includes(r.symbol) ? p.filter((y) => y !== r.symbol) : [...p, r.symbol]))} aria-label={`Select ${r.symbol}`} /></td>
             <td className="psx3-stk psx3-co psx-stock"><Link to={`/stocks/${encodeURIComponent(r.symbol)}`} className="psx-co" title={[r.symbol, [subOf(r), sizeOf(r) && `${sizeOf(r)} cap`].filter(Boolean).join(" · ")].filter(Boolean).join(" ")}><CoLogo symbol={r.symbol} name={r.name} size={24} />
               <span className="psx-cn"><span className="psx3-cl"><b title={codeNote(r)}>{titleOf(r)}</b>{isNew && <span className="psx3-tag new">New</span>}{(r.badges ?? []).some((b) => b.toLowerCase() === "provisional") && <span className="psx3-tag prov">Provisional</span>}
@@ -317,7 +316,7 @@ function Frame({ route, name, cardText, children, how, tools, meta, ason }: { ro
       <header className="psx-top psx3-top">
         <div className="psx-tt">{!meta && eyebrow}
           {/* task #325 (file 25, section 1 row 8): the description and "How this screen works" sit behind the i beside the name: one line less in every header */}
-          <h2>{group && isFeatured(group) && <Shine size={26} />}{name}{note && <PsxInfo label={name} text={<ScreenNote text={cardText} about={card?.about ?? null} how={how ?? []} ason={ason} />} />}</h2>
+          <h2>{name}{note && <PsxInfo label={name} text={<ScreenNote text={cardText} about={card?.about ?? null} how={how ?? []} ason={ason} />} />}</h2>
           {meta?.(eyebrow)}</div>
         <div className="psx-act">{tools}<button type="button" className="btn" onClick={route.clear}>Clear screen ✕</button></div>
       </header>
@@ -541,7 +540,7 @@ export function ScreenView({ route }: { route: PresetRoute }) {
       {d?.rankScoreNote && !!d.rows.length && <p className="psx-notes" role="note">{d.rankScoreNote}</p>}
       <Disclaimer text={d?.disclaimer} />
       {expand && d && (
-        <ExpandLayer title={name} crown={!!route.groups.find((g) => g.presets.some((p) => p.id === route.id) && isFeatured(g))} onClose={() => setExpand(false)}
+        <ExpandLayer title={name} onClose={() => setExpand(false)}
           line={`${past ? onDay : `Latest · ${onDay}`} · ${nf(fullQ.data?.available ?? d.available ?? d.count, 0)} companies · every column${nOn ? ` · ${nOn} ${nOn === 1 ? "filter" : "filters"} on` : ""}`}>
           {!fullQ.data ? <div className="skeleton" style={{ height: 300 }} role="status" aria-label="Loading the full table" />
             : <Table {...tableProps} cols={fullCols} rows={sortPresetRows(fullQ.data.rows, sort)} first={0} />}

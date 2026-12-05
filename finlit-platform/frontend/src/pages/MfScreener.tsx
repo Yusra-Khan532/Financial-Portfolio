@@ -48,7 +48,7 @@ function useNarrow(): boolean {
   return n;
 }
 /** Task #350: Fund Compare as the screener's premium action: FinLit Gold treatment with a crown, first in the header row; same destination as before. */
-const COMPARE_GOLD = <Link className={buttonClass("secondary", "sm", "ph-lk ph-gold")} to="/funds/compare" title="Compare up to four funds side by side"><Icon name="crown" className="ph-crown" />Fund Compare <span aria-hidden="true">→</span></Link>;
+const COMPARE_GOLD = <Link className={buttonClass("secondary", "sm", "ph-lk ph-gold")} to="/funds/compare" title="Compare up to four funds side by side">Fund Compare <span aria-hidden="true">→</span></Link>;
 
 export function MfScreenerPage() {
   const { has, toast } = useUI();

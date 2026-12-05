@@ -204,7 +204,7 @@ a.sx-pl:hover { text-decoration: underline; }
 /* 02 §2 the short Your-sectors view */
 .sx-countby { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--sp-line); }
 .sx-countby > span { display: inline-flex; align-items: center; color: var(--sp-mute); }
-.sx-new .sx-src .sx-countby .sp-i { min-height: 0; width: 18px; height: 18px; padding: 0; border-radius: 50%; }   /* the i keeps its own shape inside the pill row */
+.sx-new .sx-src .sx-countby .sp-i { min-height: 0; padding: 0; }   /* the pill row's button padding stays off the i; its size, gap and italic i are the site's one info button (task #542, M28) */
 .sx-countby button[aria-pressed="true"] { border-color: var(--sp-ink); background: var(--sp-ink); color: var(--sp-panel); }
 .sx-yr-lead { margin: 12px 0 8px; font: 400 var(--fs-18)/1.4 var(--serif); color: var(--sp-ink); }
 .sx-vbar { display: flex; gap: 2px; height: 12px; margin: 0 0 12px; border-radius: var(--ui-r-mark); overflow: hidden; }
@@ -390,7 +390,6 @@ a.sx-pl:hover { text-decoration: underline; }
   .sx-new .sx-mx .sp-mx-cell::before { content: attr(data-label); display: block; margin-bottom: 4px; color: var(--muted); font: 500 var(--fs-12)/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
 }
 /* 07 M2: an i beside a sort arrow sits 10 px clear of it, both 24 px targets */
-.sx-new .sx-thw > button + .sp-i { margin-left: 10px; }
 .sx-new .sx-sorth .sx-thw > button:not(.sp-i) { min-height: 24px; }
 .sx-new .sx-sorth .sp-i { text-transform: none; letter-spacing: 0; }   /* founder check 29 Nov: the i kept its circle and stays a lower-case i inside capital headers */
 @media (max-width: 620px) {
@@ -404,7 +403,6 @@ a.sx-pl:hover { text-decoration: underline; }
 /* 07 M2: the i beside a sort arrow keeps its full 18 px button (it was squeezed to 4 px) */
 .sx-new .sx-sorth .sp-i { flex: none; vertical-align: middle; }   /* the site's own i (its circle and size); only kept from shrinking */
 @media (max-width: 620px) {
-  .sx-new .sp-i, .sx-new .sx-sorth .sp-i { width: 24px; min-width: 24px; height: 24px; }      /* the site's i buttons are 24 px on phones */
   /* 07 B3: Today's squares wrap into rows of about 28 px squares instead of one row of 13 px squares */
   .sx-new .sx-today .sp-squares { flex-wrap: wrap; gap: 5px; }
   .sx-new .sx-today .sp-squares li { flex: 0 0 28px; width: 28px; max-width: 28px; }

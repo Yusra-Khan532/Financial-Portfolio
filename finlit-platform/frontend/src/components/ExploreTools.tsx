@@ -39,10 +39,10 @@ function Tool({ c }: { c: PlatformCard }) {
     {FIGURE[c.id] && <span className="xt-fig"><strong>{FIGURE[c.id][0]}</strong> {FIGURE[c.id][1]}</span>}<small>{SHORT[c.id]}</small></>;
   return <li>{c.id === "finlit-bot" ? <button type="button" className="xt-tool" title={SHORT[c.id]} onClick={() => dispatchEvent(new Event(OPEN_AI))} aria-haspopup="dialog">{inner}</button> : <Link className="xt-tool" to={c.link} title={SHORT[c.id]}>{inner}</Link>}</li>;
 }
-/** A paid tool's name with its golden crown kept on the same line as the name's last word (a long name may wrap, the crown never sits alone). */
+/** A paid tool's name, with its plan said to screen readers (task #542 R3: no crown; the plan words stay as text). */
 function Crowned({ title, plan }: { title: string; plan: string }) {
   const cut = title.lastIndexOf(" "), head = cut > 0 ? title.slice(0, cut + 1) : "", last = title.slice(cut + 1);
-  return <>{head && <b>{head}</b>}<span className="xt-tail"><b>{last}</b><span className="xt-crown"><Icon name="crown" /><span className="sr-only">, {plan} plan</span></span></span></>;
+  return <>{head && <b>{head}</b>}<span className="xt-tail"><b>{last}</b><span className="sr-only xt-plan">, {plan} plan</span></span></>;
 }
 const TOOL_ICON: Record<string, string> = {
   "stock-screener": "table", "advanced-score-screener": "layers", "query-builder": "notes", "mutual-funds": "pie", "etfs": "bars", "fund-health-score": "gauge",

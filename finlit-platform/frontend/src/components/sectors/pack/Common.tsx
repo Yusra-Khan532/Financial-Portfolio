@@ -12,6 +12,7 @@ import type { Board } from "../../../lib/sectors";
 import type { CornerCode } from "../../../lib/sectors";
 import type { StateKey } from "../../../lib/sectorHistory";
 import { tw } from "../../../lib/groupWords";
+import { InfoButton } from "../../InfoButton";
 
 /** The pack's (i): a small round button that opens a short explanation on hover, focus or tap; Escape or a click elsewhere closes it. */
 /** An ⓘ popover. With `how` it reads as two lines, "What it shows" and "How to read it" (task #183, START-HERE 3); without, one line as before. */
@@ -36,8 +37,8 @@ export function Tip({ text, how, label = "What does this mean?" }: { text: strin
   const release = () => { window.clearTimeout(leave.current); leave.current = window.setTimeout(() => setOpen(false), 160); };
   return (
     <>
-      <button type="button" ref={btn} className="sp-i" aria-label={label} aria-expanded={open} aria-describedby={open ? id : undefined}
-        onClick={() => setOpen((v) => !v)} onMouseEnter={hold} onMouseLeave={release} onFocus={hold} onBlur={release}>i</button>
+      <InfoButton ref={btn} className="sp-i" label={label} aria-expanded={open} aria-describedby={open ? id : undefined}
+        onClick={() => setOpen((v) => !v)} onMouseEnter={hold} onMouseLeave={release} onFocus={hold} onBlur={release} />
       {open && createPortal(<div ref={pop} id={id} role="tooltip" className="sp-pop" onMouseEnter={hold} onMouseLeave={release}
         style={pos ? { left: pos.left, top: pos.top, maxHeight: pos.maxH } : { visibility: "hidden" }}>{how ? <><span className="sp-pop-l"><b>What it shows</b> {text}</span><span className="sp-pop-l"><b>How to read it</b> {how}</span></> : text}</div>, document.body)}
     </>
