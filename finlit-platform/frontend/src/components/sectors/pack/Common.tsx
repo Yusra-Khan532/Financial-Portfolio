@@ -134,14 +134,14 @@ const STATE_ICON: Record<StateKey, ReactNode> = {
   crash: <path d="M3 4l4 8 3-4 4 6M14 14h3v-3" />, bouncing: <path d="M3 13l4-4 3 3 5-6M12 6h3v3" />, rising: <path d="M3 14l5-5 3 3 6-6M13 6h4v4" />,
   losing: <path d="M3 13c3-6 6-8 7-8s4 2 7 8" />, sold_off: <path d="M3 6l5 5 3-3 6 6M13 14h4v-4" />, no_signal: <path d="M3 10h14" />,
 };
-/** A state chip with its small arrow, as the pack draws it; `help` adds the (i) beside it. */
 /** A state's icon alone, as the chip draws it (task #537 T: the State column's chip, whose meaning is its title). */
 export const StateIcon = ({ k }: { k: StateKey }) => <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{STATE_ICON[k]}</svg>;
-export function StateChip({ k, help }: { k: StateKey; help?: boolean }) {
+/** A state chip with its small arrow, as the pack draws it; `help` adds the (i) beside it, `more` a line after its meaning (task #537: "What to watch next"). */
+export function StateChip({ k, help, more }: { k: StateKey; help?: boolean; more?: string }) {
   return (
     <span className="sp-chipw">
       <span className={"sp-chip sp-st-" + k}><svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{STATE_ICON[k]}</svg>{WORD[k]}</span>
-      {help && <Tip text={STATE_HELP[k]} label={`About “${WORD[k]}”`} />}
+      {help && <Tip text={more ? `${STATE_HELP[k]} ${more}` : STATE_HELP[k]} label={`About “${WORD[k]}”`} />}
     </span>
   );
 }
