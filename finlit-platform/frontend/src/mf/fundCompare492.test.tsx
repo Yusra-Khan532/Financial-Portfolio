@@ -170,6 +170,35 @@ describe("4. the overview", () => {
     expect(screen.getByText(/These are highlights of past data, not recommendations\./)).toBeTruthy();
   });
 
+  it("task #518: each tile lists the other compared schemes in its own order under the named one, so no tile has an empty middle", async () => {
+    await page("135106,122639,108467");
+    const tiles = [...document.querySelectorAll(".fcx-kpi")] as HTMLElement[];
+    const rows = (t: HTMLElement) => [...t.querySelectorAll(".fcx-kr li")].map((li) => li.textContent);
+    expect(rows(tiles[0])).toEqual(["SBI Nifty 50 ETF−0.34%"]);                 // the IDCW option has no 1-year return: it stays in "Not counted", with its reason
+    expect(rows(tiles[1])).toEqual(["SBI Nifty 50 ETF11.90%"]);
+    expect(rows(tiles[2])).toEqual(["ICICI Prudential Large Cap Fund−35.40%", "SBI Nifty 50 ETF−38.20%"]);   // smallest fall first
+    expect(tiles[3].querySelector(".fcx-kr")).toBeNull();                          // no other scheme has a score: the "No score" line names them
+    expect(tiles[2].querySelector(".fcx-kr")!.getAttribute("aria-label")).toBe("The other compared schemes, smallest fall first");
+    // the list sits between the named scheme and the note, and the note keeps its place at the foot of the tile
+    expect([...tiles[2].children].map((c) => c.className)).toEqual(["fcx-kt", "fcx-kv fcx-neg", "fcx-kf", "fcx-kr", "fcx-kn"]);
+  });
+
+  it("task #518: without the plan the score tile lists every compared scheme with a lock and no figure", async () => {
+    ui.gold = false; answers({ scores: LOCKED });
+    await page("135106,122639,108467");
+    const t = document.querySelector('.fcx-kpi[data-k="score"]') as HTMLElement;
+    expect(t.querySelector(".fcx-kv")!.textContent).toContain("Gold plan");
+    expect([...t.querySelectorAll(".fcx-kr li")].map((li) => li.textContent)).toEqual(["SBI Nifty 50 ETFScore in the Gold plan", "Parag Parikh Flexi Cap FundScore in the Gold plan", "ICICI Prudential Large Cap FundScore in the Gold plan"]);
+    expect(t.textContent).not.toMatch(/59\.1/);
+  });
+
+  it("task #518: the list's style is scoped to the overview tiles and the note stays at the foot", () => {
+    const css = readFileSync(join(process.cwd(), "src/styles/fundcompare492.css"), "utf8");
+    expect(css).toMatch(/\.fcx \.fcx-kpi \.fcx-kr \{ list-style: none;[^}]*border-top: 1px dashed var\(--fcx-line\); display: grid;/);
+    expect(css).toMatch(/\.fcx \.fcx-kpi \.fcx-kn \{[^}]*margin-top: auto; \}/);
+    for (const line of css.split("\n").filter((l) => /\.fcx-kr\b/.test(l))) expect(line.trim().startsWith(".fcx .fcx-kpi .fcx-kr")).toBe(true);
+  });
+
   it("no advice or winner words anywhere on the page, its tips or its questions", async () => {
     await page("135106,122639,108467");
     for (const d of document.querySelectorAll("details")) (d as HTMLDetailsElement).open = true;

@@ -20,8 +20,9 @@ import { TodayMinute } from "./PulseSimple";
 
 afterEach(cleanup);
 const wrap = (el: React.ReactNode) => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter>{el}</MemoryRouter></QueryClientProvider>);
-const dots = () => document.querySelectorAll("svg[data-testid=map-chart] a circle");
-const labels = () => document.querySelectorAll("svg[data-testid=map-chart] text.sp-dotl");
+// task #537 (dev pack 47 J6): each dot is a link (a.spx-md) holding a hit area, the ring (yours) and the dot coloured by its state
+const dots = () => document.querySelectorAll("svg[data-testid=map-chart] a.spx-md circle.spx-md-d");
+const labels = () => document.querySelectorAll("svg[data-testid=map-chart] text.spx-ml");
 
 describe("The map: filters (polish 4, final 6)", () => {
   it("one tick button per state with its count, in a fixed order; Only my industries; Names", () => {
@@ -36,7 +37,7 @@ describe("The map: filters (polish 4, final 6)", () => {
     expect(within(f).getByRole("button", { name: /Below trend/ }).getAttribute("aria-pressed")).toBe("false");
     fireEvent.click(within(f).getByRole("button", { name: /Only my industries/ }));
     expect(dots()).toHaveLength(1);
-    expect(dots()[0].getAttribute("class")).toBe("sx-mdot");                 // the member's own dot is ringed
+    expect(dots()[0].closest("a")!.querySelector("circle.spx-md-ring.sx-mdot")).toBeTruthy();   // the member's own dot is ringed
     fireEvent.click(within(f).getByRole("button", { name: /Only my industries/ }));
     expect(labels().length).toBeGreaterThan(0);
     fireEvent.click(within(f).getByRole("button", { name: /Names/ }));
@@ -56,7 +57,8 @@ describe("The map: playback (addition 4)", () => {
     fireEvent.change(slider, { target: { value: "0" } });
     expect(screen.getByText("23 Oct 2026")).toBeTruthy();
     expect(dots()[0].getAttribute("cx")).not.toBe(before);
-    expect(dots()[0].getAttribute("fill")).toBe("#E9B949");                   // Sold off at that close
+    expect(dots()[0].getAttribute("data-state")).toBe("sold_off");            // Sold off at that close
+    expect(dots()[0].getAttribute("class")).toContain("spx-s-W");             // coloured by the stylesheet's state colour
     expect(labels()).toHaveLength(0);
     fireEvent.change(slider, { target: { value: "2" } });
     expect(labels().length).toBeGreaterThan(0);
@@ -114,18 +116,24 @@ describe("The market's mood, week by week (task #448, 02 §3 Over time: one char
     const ends = H.week_ends!, n = ends.length;
     const at = (j: number, ks: string[]) => H.groups.filter((g) => g.states[ends[j]] && ks.includes(g.states[ends[j]] as string)).length;
     const up = at(n - 1, ["rising", "bouncing", "crash"]), down = at(n - 1, ["losing", "sold_off"]);
-    expect(document.querySelector(".sx-yr-lead")!.textContent).toContain(`This week ${up} ${up === 1 ? "is" : "are"} rising or bouncing back and ${down} ${down === 1 ? "is" : "are"} losing steam or below trend; four weeks ago it was ${at(n - 5, ["rising", "bouncing", "crash"])} and ${at(n - 5, ["losing", "sold_off"])}.`);
-    expect([...document.querySelectorAll(".sx-moodkey li")].map((l) => l.textContent)).toEqual(["Rising or bouncing back (above the line)", "Losing steam or below trend (below the line)", "The rest: no clear signal"]);
-    expect(document.querySelectorAll(".sx-mood-up")).toHaveLength(n);
-    const slider = screen.getByRole("slider", { name: "The market's mood, week by week" });
+    // task #537 (dev pack 47 H3): the lead is one bold line; the counts behind it join the title's i
+    expect(document.querySelector(".sx-yr-lead")!.textContent).toBe(up < down ? "More industries are below trend than rising." : up > down ? "More industries are rising than below trend." : "As many industries are rising as below trend.");
+    fireEvent.click(screen.getByRole("button", { name: /^About/ }));
+    expect(document.body.textContent).toContain(`This week ${up} ${up === 1 ? "is" : "are"} turning up (rising or bouncing back) and ${down} ${down === 1 ? "is" : "are"} not rising (losing steam or below trend); four weeks ago it was ${at(n - 5, ["rising", "bouncing", "crash"])} and ${at(n - 5, ["losing", "sold_off"])}.`);
+    // the key names the six states in the page's colours, grouped above and below the line; No clear signal is not drawn
+    expect([...document.querySelectorAll(".spx-mood-key li")].map((l) => l.textContent)).toEqual(["Above the line, its stocks turning up", "Bouncing back after a deep fall", "Bouncing back", "Rising together", "Below the line, not rising", "Losing steam", "Below trend", "No clear signal: not drawn"]);
+    expect(document.querySelectorAll(".spx-mood-col")).toHaveLength(n);
+    expect(document.querySelectorAll(".spx-mood-col.is-now")).toHaveLength(1);
+    const slider = screen.getByRole("slider", { name: "The market's mood, week by week: choose a week" });
     expect(slider.getAttribute("aria-valuenow")).toBe(String(n - 1));                 // opens on the latest week
-    expect(screen.queryAllByRole("button").filter((b) => b.closest(".sx-moodbox"))).toHaveLength(0);   // the weeks are not separate buttons
+    expect(screen.queryAllByRole("button").filter((b) => b.closest(".spx-mood-box"))).toHaveLength(0);   // the weeks are not separate buttons
     fireEvent.keyDown(slider, { key: "ArrowLeft" });
     expect(slider.getAttribute("aria-valuenow")).toBe(String(n - 2));
-    expect(slider.getAttribute("aria-valuetext")).toMatch(/^\d+ [A-Z][a-z]{2}: \d+ rising or bouncing back, \d+ no clear signal, \d+ losing steam or below trend$/);
+    expect(slider.getAttribute("aria-valuetext")).toMatch(/^\d+ [A-Z][a-z]{2}: \d+ [a-z ]+(, \d+ [a-z ]+)*$/);
+    expect(screen.getByRole("tooltip").textContent).toMatch(/^Week to \d+ [A-Z][a-z]{2}/);   // the card for the picked week
     fireEvent.keyDown(slider, { key: "Home" });
     expect(slider.getAttribute("aria-valuenow")).toBe("0");
-    expect(document.querySelector(".sx-mood-read")!.textContent).toMatch(/· \d+ rising or bouncing back · \d+ no clear signal · \d+ losing steam or below trend$/);
+    expect(document.querySelector(".spx-mood-read")!.textContent).toMatch(/^\d+ [A-Z][a-z]{2} · \d+ [a-z ]+( · \d+ [a-z ]+)*$/);
     expect(document.body.textContent).not.toMatch(/\b19 sectors\b/);
   });
 });

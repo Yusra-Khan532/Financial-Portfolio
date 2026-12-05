@@ -128,14 +128,14 @@ describe("Sector Rotation, Simple view (developer file 31)", () => {
   });
   it("the map's box buttons still work, and playback steps through the 8 weekly closes, hiding names off the latest week", () => {
     at("/sectors/rotation?tab=map");
-    const dots = () => document.querySelectorAll(".rp-map .rp-hit").length;
+    const dots = () => document.querySelectorAll("[data-testid=rot-map] a.spx-md").length;   // task #537 (dev pack 47 J6): drawn at the box's width
     expect(dots()).toBe(37);
     fireEvent.click(screen.getByRole("button", { name: "Ahead but slowing 9" }));   // task #449 (03 §7): a plain count
     expect(dots()).toBe(28);
     const slider = screen.getByRole("slider") as HTMLInputElement;
     expect([slider.min, slider.max, slider.value]).toEqual(["0", "7", "7"]);
     expect(document.querySelector(".sx-pd")?.textContent).toBe("6 Nov 2026");
-    const labels = () => document.querySelectorAll(".rp-map .rp-dl").length;
+    const labels = () => document.querySelectorAll("[data-testid=rot-map] text.spx-ml").length;
     expect(labels()).toBeGreaterThan(0);
     fireEvent.change(slider, { target: { value: "2" } });
     expect(labels()).toBe(0);
@@ -147,12 +147,12 @@ describe("Sector Rotation, Simple view (developer file 31)", () => {
   });
   it("pointing at a dot shows the hover card (also on keyboard focus)", () => {
     at("/sectors/rotation?tab=map");
-    const hit = document.querySelector(".rp-map .rp-hit")!;
+    const hit = document.querySelector("[data-testid=rot-map] a.spx-md")!;
     fireEvent.focus(hit);
-    const hc = document.querySelector(".sx-hc");
-    expect(hc?.textContent).toMatch(/Stocks rising.*Below its 1-year high.*Rank.*6 months vs average/);
+    const hc = document.querySelector(".spx-map9-tip");   // task #537 (dev pack 47 J6): the map's own card: name, box and rank, the two figures
+    expect(hc?.textContent).toMatch(/rank \d+ of 37.*against the average over 6 months.*over the last month/);
     fireEvent.blur(hit);
-    expect(document.querySelector(".sx-hc")).toBeNull();
+    expect(document.querySelector(".spx-map9-tip")).toBeNull();
   });
   it("with no shares and no watchlist: the prompt shows and nothing is tinted gold or tagged Yours", () => {
     at();
@@ -167,8 +167,11 @@ describe("Sector Rotation, Simple view (developer file 31)", () => {
     fireEvent.click(within(screen.getByRole("tablist", { name: "Two checks on the ranking" })).getByRole("tab", { name: /What happened next/ }));
     const cap = document.querySelector("#sx-chk .ctab-panel:not([hidden]) .sx-cap")?.textContent ?? "";
     expect(cap).toContain("15 May 2026 to 6 Nov 2026");
-    expect(cap).toContain("every group with a reading");   // task #449 (05 §1)
-    expect(cap).toContain("It shows what did happen, not what will.");
+    // task #537 (dev pack 47): how it was counted joins the title's i
+    const i = screen.getByRole("button", { name: "About “What happened next”" });
+    fireEvent.click(i);
+    expect(document.body.textContent).toContain("every group with a reading");   // task #449 (05 §1)
+    expect(document.body.textContent).toContain("It shows what did happen, not what will.");
     // task #449 (02 §5): one box at a time, with its sentence
     let cards = document.querySelectorAll(".sx-nxc");
     expect(cards.length).toBe(1);
@@ -253,21 +256,22 @@ const atMap = () => render(<QueryClientProvider client={new QueryClient()}><Memo
 describe("pressing a dot on the map opens its page", () => {
   it("a press navigates to the group's page (the same link as the summary line)", () => {
     atMap();
-    const hit = document.querySelector(".rp-map .rp-hit")!;
+    const hit = document.querySelector("[data-testid=rot-map] a.spx-md")!;
     const label = hit.getAttribute("aria-label")!;
     fireEvent.click(hit);
     const slug = screen.getByTestId("opened").textContent!;
     const row = M.rows.find((r) => r.slug === slug)!;
     expect(row).toBeTruthy();
     expect(label.startsWith("Open ")).toBe(true);
-    expect(hit.getAttribute("role")).toBe("link");
+    expect(hit.tagName.toLowerCase()).toBe("a");   // a real link: Enter opens it too
+    expect(hit.getAttribute("href")).toBe(`/sectors/${slug}`);
   });
   it("Enter on a focused dot navigates too; the hover card shows on focus first", () => {
     atMap();
-    const hit = document.querySelectorAll(".rp-map .rp-hit")[3]!;
+    const hit = document.querySelectorAll("[data-testid=rot-map] a.spx-md")[3]!;
     fireEvent.focus(hit);
-    expect(document.querySelector(".sx-hc")?.textContent).toContain("Press to open its page.");
-    fireEvent.keyDown(hit, { key: "Enter" });
+    expect(document.querySelector(".spx-map9-tip")?.textContent).toContain("over the last month");
+    fireEvent.click(hit);   // Enter on a focused link is a click
     expect(M.rows.map((r) => r.slug)).toContain(screen.getByTestId("opened").textContent);
   });
 });

@@ -20,6 +20,7 @@ import { LockedBlock } from "../Parts";
 import { Wallet, Scroll, Section, StateChip } from "./Common";
 import { AlertBell } from "./SectorAlert";
 import { SectorListBox, TechChip, risingOnBoth } from "./InsideParts";
+import { LETTER } from "./Charts537";
 
 const pct = (v: number | null | undefined) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`);
 
@@ -34,14 +35,24 @@ export function WhatNext() {
   const view = wordsShow();
   const q = useQuery<NextData, ApiError>({ queryKey: ["sector-next", view], queryFn: () => apiGet<NextData>("/api/sector-next" + sq()), staleTime: 3_600_000, retry: false });
   const d = q.data;
+  // task #537 (dev pack 47, What happened next's picture; T10/T11): one short line under the title; the window and the picked state's full sentence move into the i
+  const [pick, setPick] = useState<StateCode | null>(null);
+  const r = d ? d.rows.find((x) => x.state === pick) ?? [...d.rows].sort((a, c) => c.now - a.now)[0] : undefined;
+  const full = d && r ? nextFull(r, view === "sectors") : "";
   return (
-    <Section follow id="sx-next" title="What happened next" help={tw("What happened next. Each group's reading at every weekly close over the last 12 months: how often each state began, where the group went when it ended, how long it usually lasted, and how many are in it now. It shows what did happen, not what will.")}
-      sub={d ? tw(`Counted at every weekly close from ${dmy(d.window_from)} to ${dmy(d.window_to)}, ${d.groups} ${d.groups === 1 ? "industry" : "industries"}. It shows what did happen, not what will.`) : undefined}>
+    <Section follow id="sx-next" title="What happened next" help={tw(`What happened next. Each group's reading at every weekly close over the last 12 months: how often each state began, where the group went when it ended, how long it usually lasted, and how many are in it now. It shows what did happen, not what will.${d ? ` Counted at every weekly close from ${dmy(d.window_from)} to ${dmy(d.window_to)}, ${d.groups} ${d.groups === 1 ? "industry" : "industries"}.` : ""}${full ? " " + full : ""}`)}
+      sub={tw("Where industries went next, counted week by week.")}>
       {q.isLoading ? <div className="sx-skel" style={{ height: 160 }} role="status" aria-label="Loading what happened next" />
         : !d ? <p className="sp-empty">{q.error?.message ?? "What happened next is not available right now."}</p>
-        : <NextByState d={d} />}
+        : <NextByState d={d} r={r} onPick={setPick} />}
     </Section>
   );
+}
+/** The picked state's whole sentence, for the i: "Below trend: a sector moved into it 72 times over this period. It usually stayed about 2 weeks. Of the 56 that left, …". */
+export function nextFull(r: NextRow, sectors: boolean): string {
+  const t = nextSentence(r, sectors);
+  const rest = t.rest.length > 2 ? `${t.rest[0]}, ${t.rest[1]} and ${t.rest[2]}` : t.rest.length === 2 ? `${t.rest[0]} and ${t.rest[1]}` : t.rest[0] ?? "";
+  return `${t.head}: ${t.moved} ${r.entered} ${r.entered === 1 ? "time" : "times"} over this period.${t.stay ? ` It usually stayed ${t.stay}.` : ""}${t.left && t.first ? ` ${t.left}${t.first}${rest}.` : ""}`;
 }
 
 /** Task #448 (02 §4 What happened next): "times" in words: "once", "17 times". */
@@ -56,22 +67,19 @@ export function nextSentence(r: NextRow, sectors: boolean): { head: string; move
     left: r.ended ? `Of the ${r.ended} that left, it went to ` : null, first: words[0] ? `${words[0].w}` : null,
     rest: words.map((x, i) => (i === 0 ? ` ${x.t}` : `${x.w} ${x.t}`)) };
 }
-function NextByState({ d }: { d: NextData }) {
+function NextByState({ d, r, onPick }: { d: NextData; r: NextRow | undefined; onPick: (s: StateCode) => void }) {
   const sectors = wordsShow() === "sectors";
-  const byNow = [...d.rows].sort((a, c) => c.now - a.now);
-  const [pick, setPick] = useState<StateCode>(byNow[0]?.state);
-  const r = d.rows.find((x) => x.state === pick) ?? byNow[0];
   if (!r) return <p className="sp-empty">No state has a history yet.</p>;
   const most = Math.max(1, ...r.next.map((x) => x.n)), t = nextSentence(r, sectors);
   return (
     <div className="sx-nx1">
       <div className="sx-fl sx-stabs" role="group" aria-label="State">{d.rows.map((x) => { const kk = OF_CODE[x.state] ?? "no_signal"; return (
-        <button key={x.state} type="button" aria-pressed={x.state === r.state} onClick={() => setPick(x.state)}><i className="sx-dot" style={{ background: COLOUR[kk] }} aria-hidden="true" />{WORD[kk]} <small>{x.now} now</small></button>); })}</div>
-      <p className="sx-nx-sent"><b>{t.head}</b>: {t.moved} <b>{r.entered}</b> {r.entered === 1 ? "time" : "times"} over this period.{t.stay && <> It usually stayed <b>{t.stay}</b>.</>}
-        {t.left && t.first && <> {t.left}<b>{t.first}</b>{t.rest[0]}{t.rest.length > 1 && <>{t.rest.length === 2 ? " and " : ", "}{t.rest[1]}</>}{t.rest.length > 2 && <> and {t.rest[2]}</>}.</>}</p>
+        <button key={x.state} type="button" aria-pressed={x.state === r.state} onClick={() => onPick(x.state)}><i className="sx-dot" style={{ background: COLOUR[kk] }} aria-hidden="true" />{WORD[kk]} <small>{x.now} now</small></button>); })}</div>
+      {/* the sentence as a short line of figures; the whole sentence is in the title's i */}
+      <p className="sx-nx-sent"><b>{t.head}</b> · entered <b>{r.entered}</b> {r.entered === 1 ? "time" : "times"}{t.stay && <> · usually stayed <b>{t.stay}</b></>}{r.ended > 0 && r.next.length > 0 && <> · <b>{r.ended}</b> left, to:</>}</p>
       <p className="sx-nxk">Where it went next</p>
       {r.next.length ? <ul className="sx-nxl sx-nxl2">{[...r.next].sort((a, c) => c.n - a.n).map((x) => (
-        <li key={x.state}><span className="sx-nxw"><span className="sx-nx-ar" aria-hidden="true">→</span><StateChip k={OF_CODE[x.state] ?? "no_signal"} /></span><span className="sx-nb" aria-hidden="true"><i style={{ width: `${(x.n / most) * 100}%`, background: COLOUR[OF_CODE[x.state] ?? "no_signal"] }} /></span><b>{x.n}</b></li>))}</ul>
+        <li key={x.state}><span className="sx-nxw"><span className="sx-nx-ar" aria-hidden="true">→</span><StateChip k={OF_CODE[x.state] ?? "no_signal"} /></span><span className="sx-nb" aria-hidden="true"><i className={"spx-s-" + LETTER[OF_CODE[x.state] ?? "no_signal"]} style={{ width: `${(x.n / most) * 100}%` }} /></span><b>{x.n}</b></li>))}</ul>
         : <p className="sp-note">No stay that began in the window has ended yet.</p>}
     </div>
   );
@@ -82,16 +90,17 @@ export type ResultsGroup = { name: string; companies: number; declared: number; 
 type Side = "weak" | "strong";
 export const priceSide = (r: GroupRow): Side => (keyOf(r) === "sold_off" || keyOf(r) === "losing" ? "weak" : "strong");
 /** "Read together": one fixed sentence from the price side and the results groups (file 30, addition 3). Null when no results group has a reading. */
-export function readTogether(side: Side, groups: ResultsGroup[]): { text: string; tone: "info" | "good" | "bad" | "watch"; key: string } | null {
+export function readTogether(side: Side, groups: ResultsGroup[]): { text: string; short: string; tone: "info" | "good" | "bad" | "watch"; key: string } | null {
   const read = groups.filter((g) => g.vsMarket);
   if (!read.length) return null;
   const ahead = read.filter((g) => g.vsMarket === "Ahead").length, behind = read.filter((g) => g.vsMarket === "Behind").length;
   const most = read.length === 1 ? (read[0].vsMarket === "Ahead" ? "ahead" : read[0].vsMarket === "Behind" ? "behind" : "inline")
     : ahead * 2 > read.length ? "ahead" : behind * 2 > read.length ? "behind" : "mixed";
-  if (most === "inline") return { text: "Results are in line with the market.", tone: "info", key: "inline" };
-  if (most === "mixed") return { text: "Results are mixed across its industries.", tone: "info", key: "mixed" };
-  if (side === "weak") return most === "ahead" ? { text: "Price is weak while results are ahead of the market.", tone: "watch", key: "weak-ahead" } : { text: "Price and results are both behind.", tone: "bad", key: "both-behind" };
-  return most === "ahead" ? { text: "Price and results are both ahead.", tone: "good", key: "both-ahead" } : { text: "Price is strong while results are behind the market.", tone: "watch", key: "strong-behind" };
+  // task #537 (dev pack 47 T14): a short verdict in the cell; the sentence stays as its title
+  if (most === "inline") return { text: "Results are in line with the market.", short: "Results in line", tone: "info", key: "inline" };
+  if (most === "mixed") return { text: "Results are mixed across its industries.", short: "Mixed by industry", tone: "info", key: "mixed" };
+  if (side === "weak") return most === "ahead" ? { text: "Price is weak while results are ahead of the market.", short: "Results ahead, price behind", tone: "watch", key: "weak-ahead" } : { text: "Price and results are both behind.", short: "Both behind", tone: "bad", key: "both-behind" };
+  return most === "ahead" ? { text: "Price and results are both ahead.", short: "Both ahead", tone: "good", key: "both-ahead" } : { text: "Price is strong while results are behind the market.", short: "Price ahead, results behind", tone: "watch", key: "strong-behind" };
 }
 const keyN = (s: string) => s.toLowerCase().replace(/ and /g, " & ").replace(/[^a-z0-9&]/g, "");
 /** The results groups behind one Sector Pulse row: in the Industries view the one matching group; in the Sectors view each of its industries with its own group,
@@ -138,7 +147,7 @@ export function PriceVsResults({ b, mine }: { b: Board; mine: Set<string> }) {
                   : g.shown.length ? <ul className="sx-inds">{g.shown.map(({ g: x, label }) => <li key={x.name}>{label} {x.vsMarket ? <i className={"sx-vs sx-vs-" + x.vsMarket.toLowerCase().replace(" ", "")}>{x.vsMarket}</i> : <span>no reading yet</span>}
                   {x.medianRevenueYoY != null && <span> · revenue {pct(x.medianRevenueYoY)}, profit {pct(x.medianProfitYoY)}</span>}</li>)}
                   {g.more > 0 && <li className="sx-more">and {g.more} more</li>}</ul> : <span className="sp-nil">No results group</span>}</td>
-                <td className="sx-div" data-label="Read together">{read ? <span className={"sx-rd sx-rd-" + read.tone}>{read.text}</span> : <span className="sp-nil">Results not in yet</span>}</td>
+                <td className="sx-div" data-label="Read together">{read ? <span className={"sx-rd sx-rd-" + read.tone} title={read.text}>{read.short}</span> : <span className="sp-nil">Results not in yet</span>}</td>
               </tr>))}
               {!shown.length && <tr><td colSpan={4}>{tw("No industry matches this filter.")}</td></tr>}</tbody>
           </table></Scroll>

@@ -11,10 +11,16 @@ export const SERIES_STYLE = [
 ];
 const W = 760, H = 300;
 
-export function FundChart({ series, format, label, base }: { series: LineSeries[]; format: (v: number) => string; label: string; base?: number }) {
-  const g = useMemo(() => buildLines(series, W, H, { l: 58, r: series.length > 1 ? 16 : 14, t: 14, b: 28 }), [series]);
+export type LineStyle = { color: string; dash: string };
+/** Task #514 added the optional props, so the score history can reuse this chart: `styles` gives each series its own colour and dash (default SERIES_STYLE by
+ *  order), `tip` writes the hover read-out of one point (default `format`), `idle` the line shown before pointing, `zoomLabel` the enlarge button's name, `domain` a fixed
+ *  value scale (widened if a point falls outside it). */
+export function FundChart({ series, format, label, base, styles, tip, idle, zoomLabel, domain }: { series: LineSeries[]; format: (v: number) => string; label: string; base?: number;
+  styles?: LineStyle[]; tip?: (series: number, point: number, v: number) => string; idle?: string; zoomLabel?: string; domain?: [number, number] }) {
+  const g = useMemo(() => buildLines(series, W, H, { l: 58, r: series.length > 1 ? 16 : 14, t: 14, b: 28 }, domain), [series, domain?.[0], domain?.[1]]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [cursor, setCursor] = useState<number | null>(null);   // x position in chart units
   const box = useRef<SVGSVGElement>(null);
+  const st = (i: number) => styles?.[i] ?? SERIES_STYLE[i % 4];
   const id = useId();
   if (!g) return <div className="mf-chart-empty">Not enough NAV history to draw a chart.</div>;
 
@@ -35,21 +41,21 @@ export function FundChart({ series, format, label, base }: { series: LineSeries[
   const first = series[0], lo = Math.min(...series.flatMap((s) => s.v)), hi = Math.max(...series.flatMap((s) => s.v));
   const summary = `${label}. ` + series.map((s) => `${s.label}: ${format(s.v[0])} on ${dateIN(s.t[0])} to ${format(s.v[s.v.length - 1])} on ${dateIN(s.t[s.t.length - 1])}`).join("; ") + `. Lowest ${format(lo)}, highest ${format(hi)}.`;
   return (
-    <ChartZoom label={"Fund NAV chart"}>
+    <ChartZoom label={zoomLabel ?? "Fund NAV chart"}>
     <div className="mf-chart" tabIndex={0} role="group" aria-label={`${label}. Use the left and right arrow keys to read values.`} onKeyDown={key} onBlur={() => setCursor(null)}>
       <svg ref={box} viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t`} preserveAspectRatio="xMidYMid meet">
         <title id={`${id}-t`}>{summary}</title>
         {g.yTicks.map((t) => <g key={t.v}><line x1={g.pad.l} x2={W - g.pad.r} y1={t.at} y2={t.at} stroke="var(--border)" strokeDasharray="3 5" /><text x={g.pad.l - 8} y={t.at + 4} textAnchor="end" fontSize="11" fill="var(--faint)">{format(t.v)}</text></g>)}
         {g.xTicks.map((t, i) => <text key={i} x={t.at} y={H - 8} textAnchor={i === 0 ? "start" : i === g.xTicks.length - 1 ? "end" : "middle"} fontSize="11" fill="var(--faint)">{t.label}</text>)}
         {base != null && g.lo < base && g.hi > base && <line x1={g.pad.l} x2={W - g.pad.r} y1={g.Y(base)} y2={g.Y(base)} stroke="var(--border-strong)" />}
-        {g.lines.map((l, i) => <path key={l.key} d={l.d} fill="none" stroke={SERIES_STYLE[i % 4].color} strokeWidth="2.2" strokeDasharray={SERIES_STYLE[i % 4].dash} strokeLinejoin="round" strokeLinecap="round" />)}
+        {g.lines.map((l, i) => <path key={l.key} d={l.d} fill="none" stroke={st(i).color} strokeWidth="2.2" strokeDasharray={st(i).dash} strokeLinejoin="round" strokeLinecap="round" />)}
         {read && <line x1={cursor!} x2={cursor!} y1={g.pad.t} y2={H - g.pad.b} stroke="var(--border-strong)" />}
-        {read && read.map((r) => <circle key={r.s.key} cx={g.lines[r.i].xy[r.k][0]} cy={g.lines[r.i].xy[r.k][1]} r="4.2" fill="var(--s1)" stroke={SERIES_STYLE[r.i % 4].color} strokeWidth="2.2" />)}
+        {read && read.map((r) => <circle key={r.s.key} cx={g.lines[r.i].xy[r.k][0]} cy={g.lines[r.i].xy[r.k][1]} r="4.2" fill="var(--s1)" stroke={st(r.i).color} strokeWidth="2.2" />)}
         <rect x={g.pad.l} y={g.pad.t} width={W - g.pad.l - g.pad.r} height={H - g.pad.t - g.pad.b} fill="transparent" onPointerMove={move} onPointerDown={move} onPointerLeave={() => setCursor(null)} />
       </svg>
       <div className="mf-tip" aria-live="polite">
-        {read ? read.map((r) => <span key={r.s.key}><i style={{ background: SERIES_STYLE[r.i % 4].color }} aria-hidden="true" />{series.length > 1 && <b>{r.s.label}</b>} {format(r.v)}<small> {dateIN(r.t)}</small></span>)
-          : <span className="faint">{first.t.length} points from {dateIN(first.t[0])} to {dateIN(first.t[first.t.length - 1])}. Point at the chart, or focus it and use the arrow keys, to read values.</span>}
+        {read ? read.map((r) => <span key={r.s.key}><i style={{ background: st(r.i).color }} aria-hidden="true" />{series.length > 1 && <b>{r.s.label}</b>} {tip ? tip(r.i, r.k, r.v) : format(r.v)}<small> {dateIN(r.t)}</small></span>)
+          : <span className="faint">{idle ?? <>{first.t.length} points from {dateIN(first.t[0])} to {dateIN(first.t[first.t.length - 1])}. Point at the chart, or focus it and use the arrow keys, to read values.</>}</span>}
       </div>
     </div>
     </ChartZoom>
