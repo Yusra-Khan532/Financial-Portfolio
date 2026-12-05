@@ -73,7 +73,7 @@ describe("Your industries: portfolio, watchlist or both (task #333, addition 6)"
     const bar = screen.getByRole("navigation", { name: "Steps on this page" });
     expect(within(bar).queryByRole("button", { name: /Your industries/ })).toBeNull();
     const row = screen.getByTestId("no-shares");
-    expect(row.textContent).toContain("See where your own shares sit. Add them and both pages show your industries first.");
+    expect(row.textContent).toContain("See your own industries here first. Add your shares or a watchlist, and both pages show them first.");   // task #537 (T1)
     expect(within(row).getByRole("link", { name: "Add my shares" }).getAttribute("href")).toBe("/portfolio");
     expect(within(row).getByRole("link", { name: "Start a watchlist" }).getAttribute("href")).toBe("/watchlists");
     expect(document.querySelectorAll(".sp-wal, .sx-walkey")).toHaveLength(0);

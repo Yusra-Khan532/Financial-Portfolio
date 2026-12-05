@@ -85,7 +85,7 @@ describe("Sector Pulse and Sector Rotation, Sectors view (task #448: never '19 s
     const t = text();
     expect(t).toContain(`${T} NSE sectors, 1 too small for a reading`);
     expect(t).toMatch(/\d+ sectors? (is|are) bouncing back/);
-    expect(t).toContain("All sectors, one square each");
+    expect(t).toMatch(/\d+ sectors? turning up this week/);   // task #537 (K2): the last 8 weeks replace the squares on Today
     expect(t).not.toMatch(bare(N));
     expect(t).not.toMatch(/of the \d+ sectors|All \d+ sectors|All \d+ of \d+/);
     expect(labels().filter((l) => bare(N).test(l) || /of the \d+ sectors/.test(l))).toEqual([]);
