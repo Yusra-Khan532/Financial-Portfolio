@@ -1951,6 +1951,37 @@ html[data-theme=dark] .wrap.sx.sp.sx-new table.rp-full.th-float > thead > tr > :
   html .wrap.sx.sp.sx-new table.sp-grp-t.spx-statecol > tbody > tr > td.spx-td-state::before { display: none; }
 }
 
+/* Task #537 Inside a sector, tickers (J2, J7, K8, H6, K1, G3) */
+/* G3: one stock cell, one size: the logo tile is 20 px with 5 px corners (--ui-r-logo, read through --ui-r-mark on the tile); with no logo, or one that
+   fails, the ticker's first letter on a neutral tile (.spx-mono); the ticker 14 px / 600 */
+html .wrap.sx.sp.sx-new .gs-logo.spx-lg { --ui-r-mark: var(--ui-r-logo); display: inline-grid !important; place-items: center; width: 20px !important; height: 20px !important; min-width: 20px; flex: none; overflow: hidden; border-radius: var(--ui-r-mark) !important; vertical-align: middle; }
+html .wrap.sx.sp.sx-new .gs-logo.spx-lg img { display: block; width: 20px !important; height: 20px !important; object-fit: contain; background: var(--spx-c8); }
+html .wrap.sx.sp.sx-new a.sp-sym[data-sym] { display: inline-flex !important; align-items: center; gap: 8px; font: 400 var(--fs-14)/1.3 var(--sans) !important; }
+html .wrap.sx.sp.sx-new a.sp-sym[data-sym] > b { font: 600 var(--fs-14)/1.3 var(--sans) !important; letter-spacing: 0 !important; }
+html .wrap.sx.sp.sx-new td > a.sp-sym[data-sym] + .sp-wal { margin-left: 6px; vertical-align: middle; }
+html .wrap.sx.sp.sx-new table a.sp-sym[data-sym] { border: 0 !important; padding: 0 !important; background: transparent !important; min-height: 0 !important; }   /* a cell, not the old outlined chip */
+/* K1: the card on hover or focus: the name, the sector and sub-industry, the 6-month figures, where it goes */
+html .wrap.sx.sp.sx-new .spx-hc-r { color: var(--spx-mute); }
+html .wrap.sx.sp.sx-new .spx-hc-f { color: var(--spx-mute); }
+html .wrap.sx.sp.sx-new .spx-hc-why { color: var(--spx-faint); font-style: italic; }
+/* J2: Inside a sector, Strongest stocks | Sub-industries; the table centred, the stock column left */
+html .wrap.sx.sp.sx-new .spx-inside .spx-xtabs { margin: 2px 0 14px; }
+html .wrap.sx.sp.sx-new .spx-inside .spx-onesub { margin: 0 0 14px; }
+html .wrap.sx.sp.sx-new .spx-inside .spx-in-why { margin: 0 0 12px; }
+html .wrap.sx.sp.sx-new .spx-inside .spx-insub { margin: 0 0 6px !important; }
+html .wrap.sx.sp.sx-new table.spx-intb :is(th, td) { text-align: center !important; vertical-align: middle !important; }
+html .wrap.sx.sp.sx-new table.spx-intb :is(th, td):first-child { text-align: left !important; }
+html .wrap.sx.sp.sx-new table.spx-intb td.spx-rbc { white-space: nowrap; }
+/* Rotation's table (not the Pulse cards): the sort marks made its six headers wider than the box; tighter side padding keeps all six in view */
+html .wrap.sx.sp.sx-new table.spx-intb:not(.sx-incards) :is(th, td):not(:first-child):not(:last-child) { padding-left: 12px !important; padding-right: 12px !important; }
+/* K7: a header pinned under the bars is opaque: Inside a sector's table, the sub-industry table and a sub-industry's stocks */
+html .wrap.sx.sp.sx-new table:is(.spx-intb, .spx-sb-t, .spx-sbm-t) > thead.sx-pinned > tr > th { background: var(--bg, var(--spx-c8)) !important; position: relative; z-index: 2; }
+html[data-theme=dark] .wrap.sx.sp.sx-new table:is(.spx-intb, .spx-sb-t, .spx-sbm-t) > thead.sx-pinned > tr > th { background: var(--s1) !important; }
+@media (max-width: 620px) {
+  html .wrap.sx.sp.sx-new table.spx-intb.sx-incards tbody td { text-align: left !important; }
+  html .wrap.sx.sp.sx-new table.spx-intb td.spx-rbc .spx-rb { width: 48px; }
+}
+
 /* Task #537 sector page (K5, L7): the sector and industry pages (components/sectors/pack/SectorPage.tsx) in the pack's markup; what the app adds to it */
 /* the header's actions: Alert me (the site's bell card) and Add to watch take the header's pill */
 html .wrap.sx.sp.sx-new .spx-sh-act { flex-wrap: wrap; }

@@ -2,15 +2,18 @@
 // The site's own filters (All · Strong · Early · In my sectors) stay; every column sorts over all the standouts (first press: the column's natural
 // order, second: the reverse, third: the site's order). Sorting first opens "Show the other N". On phones the rows read as cards and a "Sort by"
 // select sits above them. Styles: styles/pulse448.css (.sx-so*, .sx-sorth).
+// Task #537 (dev pack 47 v4.4, G3, K1 and the 4.3 note "the ticker rule held everywhere except Standout stocks"): one stock cell (20 px logo, the ticker
+// only at 14 px / 600, the first letter on a neutral tile when there is no logo), every ticker a link to its company report in a new tab with the card on
+// hover or focus, and the sector's name a link to the sector page.
 import { useState } from "react";
 import { Link } from "react-router";
-import { CoLogo } from "../../CoLogo";
 import type { Board, LeaderFlag } from "../../../lib/sectors";
 import { belowHigh, howStrong, newHigh, short } from "../../../lib/pulsePack";
-import { coTitle, shortLabel } from "../../../lib/companyLabel";
-import { tw } from "../../../lib/groupWords";
+import { shortLabel } from "../../../lib/companyLabel";
+import { gl, tw } from "../../../lib/groupWords";
 import { Scroll, Tip } from "./Common";
 import { Fb, maxAbs } from "./FullParts";
+import { Ticker } from "./Stock537";
 
 type Col = "stock" | "group" | "strong" | "high" | "below";
 type Dir = "first" | "rev";
@@ -69,8 +72,8 @@ export function StandoutTable({ b, mine = new Set<string>(), first }: { b: Board
           {c === "strong" && <Tip label="About “How strong”" text={tw("Strong: the industry is far below its own high, so the stock stands out the most. Early: the industry is a little less far below its high.")} />}</span></th>)}</tr></thead>
         <tbody>{shown.map((x) => { const r = rowOf(x), s = howStrong(x); return (
           <tr key={x.symbol + x.group_slug}>
-            <td><Link to={`/stocks/${x.symbol}`} className="sp-sym big"><CoLogo symbol={x.symbol} size={26} inline /><b title={coTitle(x)}>{shortLabel(x)}</b></Link></td>
-            <td data-label={head("group")}>{short(x.group)}</td>
+            <td><Ticker s={{ symbol: x.symbol, name: x.name, quarter: x.quarter }} slug={x.group_slug} sector={short(x.group)} /></td>
+            <td data-label={head("group")}><Link to={gl(x.group_slug)} className="sp-ind">{short(x.group)}</Link></td>
             <td data-label={head("strong")}><span className="sp-chipw"><span className={"sp-chip " + (s === "Strong" ? "sp-st-bouncing" : "sp-st-sold_off")}>{s}</span><Tip text={s === "Strong" ? tw("Strong: its industry is far below its own 1-year high, so this stock stands out the most.") : tw("Early: its industry is a little less far below its own 1-year high.")} label={`About “${s}”`} /></span></td>
             <td data-label={head("high")} className="sp-good">{newHigh(x)}</td>
             <td data-label={head("below")} className="spx-fbc">{r?.index_vs_52w_high != null ? <>{`${belowHigh(r.index_vs_52w_high)} its high`}<Fb v={below(x)} max={belowMax} kind="below" /></> : "–"}</td></tr>); })}</tbody>

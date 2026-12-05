@@ -48,11 +48,13 @@ describe("L3: an industry of the sector too small for a reading is named, so the
 });
 
 describe("the one-sub-industry line says sub-industry in both views", () => {
-  const sr = { one: { name: "Cement & Cement Products", stocks: [{}, {}, {}], median: 1, top: 0 } } as unknown as SubReading;
+  const one = { name: "Cement & Cement Products", stocks: [{ symbol: "A" }, { symbol: "B" }, { symbol: "C" }], median: 1, top: 0 };
+  const sr = { one, small: [one], none: [{ symbol: "D" }] } as unknown as SubReading;
   it("Industries view: the industry's reading is this sub-industry's reading", () => {
     const { container } = render(<OneSub sr={sr} total={4} />);
     expect(container.textContent).toContain("3 of 4 counted stocks: the industry's reading is this sub-industry's reading");
     expect(container.textContent).not.toMatch(/sub-sector/);
+    expect(container.textContent).toContain("1 not classified yet");
   });
   it("Sectors view: only the group word changes, never sub-industry", () => {
     expect(toSectors("the industry's reading")).toBe("the sector's reading");

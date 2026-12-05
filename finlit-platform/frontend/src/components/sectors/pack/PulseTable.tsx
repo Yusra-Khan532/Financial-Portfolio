@@ -15,6 +15,7 @@ import { useSectorBoard, type Board, type GroupRow, type IndustryPage, type Rank
 import type { SectorHistory, StateKey } from "../../../lib/sectorHistory";
 import { MEANING, ORDER, allChip, groupsN, groupsSplit, bouncedShort, byState, dayMon, fridayCards, inTableFilter, isEarly, keyOf, risingOf, short, standoutCounts, statesAt, tableCards, type Card, type TableFilter } from "../../../lib/pulsePack";
 import { Wallet, BoxChip, Cards, InsideLine, InsightCard, Scroll, Spark, StateIcon, Tip, Why, useAccount } from "./Common";
+import { StockCtx } from "./Stock537";
 import { Fb, IndList, LETTER, fewIn, OneSub, StockList, Strip, StripKey, SubPanel, XFloat, XTabs, maxAbs, nbh, stateWord, subReading, useBasicIndustry, useScrollTo, weeksIn, weeksOf, type Week, type XTab } from "./FullParts";
 import { AlertBell } from "./SectorAlert";
 import { StandoutTable } from "./StandoutTable";
@@ -299,7 +300,9 @@ function Opened({ r, rising, tab, onTab, onTabs }: { r: GroupRow; rising: (numbe
   const lastRising = [...rising].reverse().find((v) => v != null);
   const inds = sectors ? (ind.data?.rows ?? []).filter((x) => x.sector === r.name || x.sector === r.sector).filter((x) => x.slug !== r.slug) : [];
   const id = "sp-xt-" + r.slug;
+  const scope = useMemo(() => ({ sector: nm, sub: basic }), [nm, basic]);   // task #537 K1: each ticker's card names its sector and sub-industry
   return (
+    <StockCtx.Provider value={scope}>
     <div className="sp-open">
       <div className="sp-cards" style={{ ["--cols" as string]: second ? 3 : 2 }}><InsightCard c={first} />{second && <InsightCard c={second} />}
         {/* G4.5: the 6-month line of stocks rising is the third card */}
@@ -322,6 +325,7 @@ function Opened({ r, rising, tab, onTab, onTabs }: { r: GroupRow; rising: (numbe
             {cur === "sub" && <SubPanel id={"spx-sb-" + r.slug} name={nm} sr={sr} size={capOf} />}</div>}
         </>}
     </div>
+    </StockCtx.Provider>
   );
 }
 export { ORDER };

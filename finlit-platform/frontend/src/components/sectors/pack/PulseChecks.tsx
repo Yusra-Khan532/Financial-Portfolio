@@ -5,7 +5,7 @@
 //    (GET /api/results/quarter: industries[].vsMarket), and one fixed sentence read from the two.
 //  - InsideSector (addition 2): a picker, then the 12 strongest counted stocks of the group by 6-month return with their peer label, FinLit Prism (stored scores only:
 //    GET /api/prism/scores reads, it never calculates, so it does not count against the daily Prism report limit) and trend words.
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "../../../lib/api";
@@ -19,7 +19,10 @@ import { gl, sq, tw, wordsShow } from "../../../lib/groupWords";
 import { LockedBlock } from "../Parts";
 import { Wallet, Scroll, Section, StateChip } from "./Common";
 import { AlertBell } from "./SectorAlert";
-import { SectorListBox, TechChip, risingOnBoth } from "./InsideParts";
+import { InsideSortSel, InsideTabs, SectorListBox, TechChip, insideCols, risingOnBoth } from "./InsideParts";
+import { Rb, maxAbs, useSort, type XTab } from "./FullParts";
+import { Ticker } from "./Stock537";
+import { usePinnedHead } from "../../../lib/pinnedHead";
 import { LETTER } from "./Charts537";
 
 const pct = (v: number | null | undefined) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`);
@@ -203,8 +206,15 @@ export function InsideSector({ b, mine, symbols }: { b: Board; mine: Set<string>
   const list = top.filter((s) => f === "all" || (f === "leaders" ? s.peer_label === "Leader" : f === "tech" ? both(s.symbol) : /^(healthy|strong)$/i.test(scoreOf(s.symbol)?.label ?? "")));
   // 04 §3: pressing "Technical: rising on both" turns on All, opens Show all, then hides the other rows; pressing it again closes what it opened.
   const tech = () => { if (f === "tech") { setF("all"); setAll(false); } else { setF("tech"); setAll(true); } };
-  const shown = f !== "all" || all ? list : list.slice(0, 5);
+  // task #537 K8: every column sorts (the first press puts the best first, the second reverses, the third goes back); the fold of 5 stays
+  const cols = useMemo(() => insideCols(scoreOf), [prism]); // eslint-disable-line react-hooks/exhaustive-deps
+  const so = useSort(list, cols);
+  const shown = f !== "all" || all ? so.rows : so.rows.slice(0, 5);
   const held = new Set(symbols);
+  const max = maxAbs(top.map((s) => s.return_6m_pct));                 // J7: the bar is scaled to the column's largest move
+  const [tab, setTab] = useState<XTab>("stocks");                      // J2: the last tab stays while the page is open
+  const tbl = useRef<HTMLTableElement>(null);
+  usePinnedHead(tbl, [shown.length, so.rows, tab, slug]);              // K7: the header stays under the bars at the top
   return (
     <Section id="sx-inside" title={tw("Inside an industry: its strongest stocks, with FinLit Prism")} help={tw("Inside an industry. Pick one to see its 12 strongest counted stocks over 6 months, how each compares with its peers, its FinLit Prism rating and its trends.")}
       sub={tw(`Pick ${sectorsView ? "a sector" : "an industry"} to see its 12 strongest stocks over 6 months, how each compares with its peers, and its FinLit Prism rating. A list to start research from, not a recommendation.`)}>
@@ -219,17 +229,19 @@ export function InsideSector({ b, mine, symbols }: { b: Board; mine: Set<string>
         : counted == null ? <LockedBlock plan="silver" name="Platinum" title={tw("The stocks of each industry are part of the Platinum plan")}>{tw("The states and the stocks rising are open to everyone. Platinum lists the counted stocks, strongest 6 months first.")}</LockedBlock>
         : !top.length ? <p className="sp-empty">{tw("No counted stock of this industry has a 6-month return yet.")}</p>
         : <>
+          <InsideTabs id={"sx-in-" + slug} name={short(row?.name ?? "")} unit={sectorsView ? "sector" : "industry"} stocks={counted} tab={tab} onTab={setTab}>
           <div className="sx-fl" role="group" aria-label="Show"><span>Show</span>
             <button type="button" aria-pressed={f === "all"} onClick={() => { if (f === "tech") setAll(false); setF("all"); }}>All {top.length}</button>
             <button type="button" aria-pressed={f === "leaders"} onClick={() => setF("leaders")}>Leaders</button>
             {gold && <button type="button" aria-pressed={f === "prism"} onClick={() => setF("prism")}>Prism: Healthy or Strong</button>}
             {gold && <button type="button" aria-pressed={f === "tech"} aria-disabled={nBoth === 0 || undefined} onClick={() => { if (nBoth > 0) tech(); }}>Technical: rising on both <span className="ct">{nBoth}</span></button>}</div>
-          <Scroll label={tw("the industry's strongest stocks")}><table className="sp-tb sx-t sx-incards">
-            <thead><tr><th scope="col">Stock</th><th scope="col" className="num">6-month return</th><th scope="col">Against its peers</th><th scope="col">FinLit Prism</th><th scope="col">Short-term technical</th><th scope="col">Long-term technical</th></tr></thead>
+          <InsideSortSel cols={cols} value={so.value} onPick={so.pick} />
+          <Scroll label={tw("the industry's strongest stocks")}><table ref={tbl} className="sp-tb sx-t sx-incards spx-sortable spx-intb">
+            <thead><tr>{so.th("stock")}{so.th("r6", { className: "num" })}{so.th("peer")}{so.th("prism")}{so.th("st")}{so.th("lt")}</tr></thead>
             <tbody>{shown.map((s) => { const sc = scoreOf(s.symbol); return (
               <tr key={s.symbol} className={held.has(s.symbol) ? "sx-mine" : undefined}>
-                <td><Link className="sx-stk" to={`/stocks/${s.symbol}`}><b>{s.symbol}{held.has(s.symbol) && <Wallet />}</b><small>{s.name}</small></Link></td>
-                <td data-label="6-month return" className={"num " + ((s.return_6m_pct ?? 0) >= 0 ? "sp-good" : "sp-red")}>{pct(s.return_6m_pct)}</td>
+                <td><Ticker s={s} />{held.has(s.symbol) && <Wallet />}</td>
+                <td data-label="6-month return" className={"num spx-rbc " + ((s.return_6m_pct ?? 0) >= 0 ? "sp-good" : "sp-red")}>{pct(s.return_6m_pct)}<Rb v={s.return_6m_pct} max={max} /></td>
                 <td data-label="Against its peers">{s.peer_label ? <span className={"sx-peer sx-peer-" + s.peer_label.toLowerCase().replace(/\s+/g, "")}>{s.peer_label}</span> : p.data?.locked?.peer_label ? <span className="sp-nil">Gold</span> : "–"}</td>
                 <td data-label="FinLit Prism">{!gold ? <span className="sp-nil">Gold</span> : sc?.rated ? <span className={"sx-prism sx-prism-" + (sc.label ?? "").toLowerCase()}>{sc.label} <b>{Math.round(sc.final ?? 0)}</b></span> : prism[s.symbol] === undefined ? "…" : <span className="sp-nil">Not rated yet</span>}</td>
                 <td data-label="Short-term technical">{gold ? <TechChip t={sc?.shortTerm} term="Short" /> : <span className="sp-nil">Gold</span>}</td>
@@ -238,7 +250,8 @@ export function InsideSector({ b, mine, symbols }: { b: Board; mine: Set<string>
               {!shown.length && <tr><td colSpan={6}>No stock matches this filter.</td></tr>}</tbody>
           </table></Scroll>
           {f === "all" && list.length > 5 && <button type="button" className="sp-showall" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer ▴" : <><span className="sx-wide">Show all {list.length} ▾</span><span className="sx-narrow">Show the other {list.length - 5} ▾</span></>}</button>}
-          <p className="sp-note">{tw(`Strongest ${top.length} of its ${row?.stocks_counted ?? counted.length} counted stocks by 6-month return. Leader / In line / Laggard compares a stock with its peers. Open a stock for its full report.`)}</p>
+          <p className="sp-note">{tw(`Strongest ${top.length} of its ${row?.stocks_counted ?? counted.length} counted stocks by 6-month return. Leader / In line / Laggard compares a stock with its peers. Each ticker opens its company report in a new tab.`)}{row && <> <Link to={gl(row.slug)} className="sp-link">{`Open the ${short(row.name)} page →`}</Link></>}</p>
+          </InsideTabs>
         </>}
     </Section>
   );

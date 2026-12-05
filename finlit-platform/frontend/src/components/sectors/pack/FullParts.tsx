@@ -10,15 +10,15 @@
 // Every figure is the server's (the board, /api/sectors/{slug}, /api/taxonomy/companies); nothing is invented. Describes, never advises.
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { CoLogo } from "../../CoLogo";
 import { useClassifications } from "../../../lib/taxonomy";
 import type { RankedStock } from "../../../lib/sectors";
 import type { SectorHistory, StateKey } from "../../../lib/sectorHistory";
 import { WORD, dayMon } from "../../../lib/pulsePack";
 import { tw } from "../../../lib/groupWords";
 import { Tip } from "./Common";
-import { BARS_MOVED } from "../../../lib/pinnedHead";
+import { BARS_MOVED, usePinnedHead } from "../../../lib/pinnedHead";
 import { titleOf } from "../../../lib/companyLabel";
+import { Ticker, signedPct } from "./Stock537";
 
 // ------------------------------------------------------------------------------------------------ words and letters
 /** The pack's one-letter state codes (spx-s-P … spx-s-N carry the six state colours). */
@@ -113,7 +113,9 @@ export function useSort<T>(rows: T[], cols: SortCol<T>[]) {
       </th>
     );
   };
-  return { rows: sorted, sorted: s != null, th, clear: () => setS(null) };
+  /** on a phone, where a table reads as cards and its header is hidden, a select picks the same orders: "key:1", "key:-1" or "" (the table's own) */
+  const pick = (v: string) => { const [k, d] = v.split(":"); setS(k && cols.some((c) => c.key === k) ? { key: k, dir: d === "1" ? 1 : -1 } : null); };
+  return { rows: sorted, sorted: s != null, th, clear: () => setS(null), value: s ? `${s.key}:${s.dir}` : "", pick };
 }
 
 // ------------------------------------------------------------------------------------------------ G5: the bar of a full table page
@@ -212,18 +214,10 @@ export function IndList({ sector, items, rot, to, few }: { sector: string; items
   );
 }
 
-// ------------------------------------------------------------------------------------------------ stocks: one cell, one rule (ticker; the short name on hover)
-const shortName = (n: string | null | undefined) => String(n ?? "").replace(/\s+(Limited|Ltd)\.?\s*$/i, "").trim();
-export const signedPct = (v: number | null | undefined) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`);
-export function Ticker({ s, logo = true, cls = "sp-sym" }: { s: { symbol: string; name?: string | null }; logo?: boolean; cls?: string }) {
-  return (
-    <Link to={`/stocks/${s.symbol}`} target="_blank" rel="noopener" className={cls} data-sym={s.symbol} title={shortName(s.name) || s.symbol}>
-      {logo && <CoLogo symbol={s.symbol} name={s.name} size={20} inline />}<b>{titleOf(s)}</b>
-    </Link>
-  );
-}
+// ------------------------------------------------------------------------------------------------ stocks: one cell, one rule (K1, G3: Stock537.tsx)
+export { Ticker, signedPct };
 const Mv = ({ s, cls = "spx-mvr" }: { s: RankedStock | undefined; cls?: string }) => s
-  ? <Link to={`/stocks/${s.symbol}`} target="_blank" rel="noopener" className={cls} data-sym={s.symbol} title={shortName(s.name) || s.symbol}><b>{titleOf(s)}</b><em className={(s.return_6m_pct ?? 0) >= 0 ? "up" : "dn"}>{signedPct(s.return_6m_pct)}</em></Link>
+  ? <Ticker s={s} logo={false} cls={cls}><b>{titleOf(s)}</b><em className={(s.return_6m_pct ?? 0) >= 0 ? "up" : "dn"}>{signedPct(s.return_6m_pct)}</em></Ticker>
   : <>–</>;
 const PEER_CODE = (p: string | null | undefined) => (!p ? "na" : /leader/i.test(p) ? "Le" : /laggard/i.test(p) ? "La" : "In");
 
@@ -274,6 +268,7 @@ export function StockList({ stocks, size, lockedPeer }: { stocks: RankedStock[];
 }
 
 // ------------------------------------------------------------------------------------------------ K3, K7: sub-industries
+const NO_TABLE = { current: null };
 export type Sub = { name: string; stocks: RankedStock[]; median: number | null; top: number; best?: RankedStock; weak?: RankedStock };
 export type SubReading = { all: number; named: number; withReading: Sub[]; small: Sub[]; none: RankedStock[]; median: number | null; one: Sub | null };
 export const median = (vs: (number | null | undefined)[]): number | null => {
@@ -336,8 +331,9 @@ function SubStocks({ sub, size }: { sub: Sub; size: SizeOf }) {
   );
 }
 /** The sub-industry panel (K3): four figures, one row per sub-industry with a reading (each opens to its stocks), the smaller ones together, the unclassified on one line. */
-export function SubPanel({ id, name, sr, size }: { id: string; name: string; sr: SubReading; size: SizeOf }) {
+export function SubPanel({ id, name, sr, size, pin }: { id: string; name: string; sr: SubReading; size: SizeOf; pin?: boolean }) {
   const [open, setOpen] = useState<Set<string>>(new Set());
+  const tbl = useRef<HTMLTableElement>(null);
   const flip = (k: string) => setOpen((o) => { const n = new Set(o); if (n.has(k)) n.delete(k); else n.add(k); return n; });
   const max = maxAbs([...sr.withReading.map((s) => s.median), sr.median]);
   const strong = sr.withReading[0], weak = sr.withReading.length > 1 ? sr.withReading[sr.withReading.length - 1] : undefined;
@@ -351,8 +347,9 @@ export function SubPanel({ id, name, sr, size }: { id: string; name: string; sr:
     { key: "weak", label: "Weakest, 6 months", get: (s) => s.weak?.return_6m_pct ?? null, best: "desc" },
   ];
   const so = useSort(sr.withReading, cols);
+  usePinnedHead(pin ? tbl : NO_TABLE, [so.rows, open]);                    // K7: outside a full table (Inside a sector) the panel pins its own header
   const smallN = sr.small.reduce((t, s) => t + s.stocks.length, 0);
-  const pill = (s: RankedStock) => <Link key={s.symbol} to={`/stocks/${s.symbol}`} target="_blank" rel="noopener" className={"spx-sp spx-sp-" + PEER_CODE(s.peer_label)} data-sym={s.symbol} title={shortName(s.name) || s.symbol}><b>{titleOf(s)}</b>{s.return_6m_pct != null && <em className={s.return_6m_pct >= 0 ? "up" : "dn"}>{signedPct(s.return_6m_pct)}</em>}</Link>;
+  const pill = (s: RankedStock) => <Ticker key={s.symbol} s={s} logo={false} cls={"spx-sp spx-sp-" + PEER_CODE(s.peer_label)}><b>{titleOf(s)}</b>{s.return_6m_pct != null && <em className={s.return_6m_pct >= 0 ? "up" : "dn"}>{signedPct(s.return_6m_pct)}</em>}</Ticker>;
   return (
     <div className="spx-sb">
       <div className="spx-sb-kpi">
@@ -361,7 +358,7 @@ export function SubPanel({ id, name, sr, size }: { id: string; name: string; sr:
         <div><b className={(sr.median ?? 0) >= 0 ? "up" : "dn"}>{signedPct(sr.median)}</b><span>middle stock of {name}, 6 months</span></div>
         <div>{strong ? <><b className="spx-sb-k-n">{strong.name}</b><span>strongest: middle stock {signedPct(strong.median)}{weak ? <>; weakest {weak.name} {signedPct(weak.median)}</> : null}</span></> : <><b className="spx-sb-k-n">–</b><span>no sub-industry has 5 or more stocks yet</span></>}</div>
       </div>
-      {(sr.withReading.length > 0 || sr.small.length > 0) && <table className="spx-sb-t spx-sortable">
+      {(sr.withReading.length > 0 || sr.small.length > 0) && <table ref={tbl} className="spx-sb-t spx-sortable">
         <thead><tr>
           {so.th("name", { small: "select one to see its stocks" })}{so.th("n")}{so.th("md", { small: sr.median != null ? tw(`the line: the whole industry, ${signedPct(sr.median)}`) : undefined })}{so.th("top")}{so.th("best")}{so.th("weak")}
         </tr></thead>
@@ -385,20 +382,22 @@ export function SubPanel({ id, name, sr, size }: { id: string; name: string; sr:
     </div>
   );
 }
-/** "Sub-industry: Civil Construction · 39 of 41 counted stocks: the industry's reading is this sub-industry's reading" (one sub-industry is the whole group). */
+/** "Sub-industry: Civil Construction · 39 of 41 counted stocks: the industry's reading is this sub-industry's reading" (one sub-industry is the whole group, K3),
+ *  then "2 not classified yet" with their tickers on hover, and any stocks in a smaller sub-industry with its name. */
 export function OneSub({ sr, total }: { sr: SubReading; total: number }) {
   if (!sr.one) return null;
-  const nc = total - sr.one.stocks.length;
+  const nc = sr.none.length, others = sr.small.filter((x) => x !== sr.one), on = others.reduce((t, x) => t + x.stocks.length, 0);
   return (
     <p className="spx-onesub"><span className="spx-onesub-k">Sub-industry</span><b>{sr.one.name}</b><span>{sr.one.stocks.length} of {total} counted stocks: {tw("the industry's reading")} is this sub-industry's reading</span>
-      {nc > 0 && <span className="spx-onesub-nc" title={`${nc} ${nc === 1 ? "stock is" : "stocks are"} in another sub-industry or not classified yet`}>{nc} not in it</span>}</p>
+      {on > 0 && <span className="spx-onesub-nc" title={others.map((x) => `${x.name}: ${x.stocks.map((y) => y.symbol).join(", ")}`).join("; ")}>{on} in {others.length === 1 ? others[0].name : `${others.length} other sub-industries`}</span>}
+      {nc > 0 && <span className="spx-onesub-nc" title={sr.none.map((x) => x.symbol).join(", ")}>{nc} not classified yet</span>}</p>
   );
 }
 
 // ------------------------------------------------------------------------------------------------ J2: Stocks | Sub-industries
 export type XTab = "stocks" | "sub";
 /** The two tabs of an opened row; arrow keys switch them. */
-export function XTabs({ id, tab, onTab, stocks, subs, label }: { id: string; tab: XTab; onTab: (t: XTab) => void; stocks: number; subs: number; label: string }) {
+export function XTabs({ id, tab, onTab, stocks, subs, label, first = "Stocks" }: { id: string; tab: XTab; onTab: (t: XTab) => void; stocks: number | null; subs: number; label: string; first?: string }) {
   const keys: XTab[] = ["stocks", "sub"];
   const key = (e: React.KeyboardEvent) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -408,7 +407,7 @@ export function XTabs({ id, tab, onTab, stocks, subs, label }: { id: string; tab
   return (
     <div className="spx-xtabs" role="tablist" aria-label={label} onKeyDown={key}>
       {keys.map((k) => <button key={k} id={`${id}-t-${k}`} type="button" role="tab" data-t={k} aria-selected={tab === k} aria-controls={`${id}-p-${k}`} tabIndex={tab === k ? 0 : -1} className={tab === k ? "on" : undefined} onClick={() => onTab(k)}>
-        {k === "stocks" ? "Stocks" : "Sub-industries"} <small>{k === "stocks" ? stocks : subs}</small></button>)}
+        {k === "stocks" ? first : "Sub-industries"}{(k === "stocks" ? stocks : subs) != null && <> <small>{k === "stocks" ? stocks : subs}</small></>}</button>)}
     </div>
   );
 }
