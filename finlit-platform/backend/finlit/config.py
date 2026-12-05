@@ -131,7 +131,7 @@ class Settings:
     # Ask FinLit AI (finlit/ask, docs/ASK-AI.md): the chat that answers from FinLit's own data. Empty key = the chat says it is not switched on and the panel
     # keeps its instant listed answers. The key lives only in /opt/finlit/.env.aws. ASK_MODEL changes the model (founder's choice: Haiku, for cost).
     anthropic_api_key: str = field(default_factory=lambda: os.getenv("ANTHROPIC_API_KEY", "").strip())
-    ask_model: str = field(default_factory=lambda: os.getenv("ASK_MODEL", "").strip() or "claude-haiku-5-5")
+    ask_model: str = field(default_factory=lambda: os.getenv("ASK_MODEL", "").strip() or "claude-sonnet-5-5")
     # FinLit AI on ChatGPT (ask/openai_engine.py, ask/engine.py): OpenAI's key, only in /opt/finlit/.env.aws. Empty = Claude only, whatever the
     # Console's switch says. ASK_OPENAI_MODEL is the default ChatGPT model (gpt-6-luna: the same price as Haiku); the Console can pick another.
     openai_api_key: str = field(default_factory=lambda: os.getenv("OPENAI_API_KEY", "").strip())
