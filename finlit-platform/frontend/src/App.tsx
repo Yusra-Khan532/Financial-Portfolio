@@ -190,7 +190,6 @@ export default function App() {
             <Route path="sectors" element={<SectorPulsePage />} />
             <Route path="sectors/rotation" element={<SectorRotationPage />} />
             <Route path="sector-rotation" element={<Navigate to="/sectors/rotation" replace />} />{/* task #449 Gold check: the stock page linked here until 29 Nov 2026 */}
-            <Route path="sectors/capital-goods" element={<Navigate to="/sectors/agricultural-commercial-construction-vehicles" replace />} />
             <Route path="sectors/:slug" element={<SectorIndustryPage />} />
             <Route path="learn/sector-rotation" element={<LearnSectorRotationPage />} />
             <Route path="learn/sector-signals" element={<LearnSectorSignalsPage />} />
