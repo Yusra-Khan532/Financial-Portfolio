@@ -15,7 +15,7 @@ import {
   rangeAt, rangeNote, rs, sgn1, since, sizeWord, stocksN, techBand, tone, trend, type Col, type GroupBy, type View, type WStock,
 } from "../lib/watchlistPack";
 import { PriceChart } from "./Chart";
-import { ExtMark } from "../lib/icons";
+import { ExtMark, Icon } from "../lib/icons";
 
 const chev = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
 const sortI = <svg aria-hidden="true" fill="none" height="10" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" viewBox="0 0 12 12" width="10"><path d="m3 4.5 3-3 3 3M3 7.5l3 3 3-3" /></svg>;
@@ -128,7 +128,10 @@ function Cell({ s, c, p }: { s: WStock; c: Col; p: TableProps }) {
     case "corner": return <td className="wl-dv c-stk" {...L}>{d.err.sectors ? <Retry fn={d.err.sectors} /> : s.sec?.corner ? <div><span className={"wp-chip " + s.sec.cornerTone} title={s.sec.cornerTip ?? undefined}>{s.sec.corner}</span><span className="wl-s">{s.sec.cornerNote}</span></div> : <Dash why={secWhy} />}</td>;
     case "rrank": return <td className="c-stk" {...L} title={s.sec?.rk1 && s.sec.rk4 ? `${s.sec.rk1}, ${s.sec.rk4.toLowerCase()}` : undefined}>{s.sec?.rank != null && s.sec.of ? <div><span className="wl-rk"><b className="wl-b">{s.sec.rank} of {s.sec.of}</b>{s.sec.hist.length > 1 && <Spark h={s.sec.hist} of={s.sec.of} />}</span><span className="wl-s">{s.sec.rk1}</span></div> : <Dash why={secWhy} />}</td>;
     case "vsix": return <td className="r wl-dv c-stk" {...L} title={s.vixName ? `Against ${s.vixName}` : undefined}>{el ? <Retry fn={el} /> : s.vix52 == null ? <Dash why="Not compared with its sector index yet." /> : <div><b className={"wl-b " + tone(s.vix52, 1)}>{pts(s.vix52)}</b><span className="wl-s">3 months {s.vix13 == null ? "—" : <span className={tone(s.vix13, 1)}>{sgn1(s.vix13)}</span>}</span></div>}</td>;
-    case "ac": { const o = p.open.has(s.s); return <td className="wl-ac" data-l=""><AlertButton symbol={s.s} className="wp-ib" /><button className="wl-xb" type="button" data-x={s.s} aria-expanded={o} aria-controls={`wlx-${s.s}`} aria-label={`Details for ${s.s}`} onClick={() => p.onToggle(s.s)}>{chev}<span className="wl-xl">Details</span></button></td>; }
+    case "ac": { const o = p.open.has(s.s), name = p.lists.find((l) => l.id === p.listId)?.name ?? "this list";
+      // task #542 (item 71): Remove on the row, between the bell and Details (the same onRemove as Details' Remove link; the page offers Undo)
+      return <td className="wl-ac" data-l=""><AlertButton symbol={s.s} className="wp-ib" />
+        <button type="button" className="fp-wl-rm" data-rm={s.s} aria-label={`Remove ${s.s} from ${name}`} title="Remove from this list" onClick={() => p.onRemove(s.s)}><Icon name="trash" /></button><button className="wl-xb" type="button" data-x={s.s} aria-expanded={o} aria-controls={`wlx-${s.s}`} aria-label={`Details for ${s.s}`} onClick={() => p.onToggle(s.s)}>{chev}<span className="wl-xl">Details</span></button></td>; }
     default: return <td />;
   }
 }

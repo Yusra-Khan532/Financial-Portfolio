@@ -12,6 +12,9 @@ export type List = { id: string; name: string; symbols: string[]; labelAlert?: L
  *  target" (absent = on). */
 export type Meta = { note?: string; target?: number; added: number; addedPrice?: number; nearAlert?: boolean };
 export type WState = { lists: List[]; meta: Record<string, Meta>; seeded?: boolean };
+/** Task #542 (item 71): what Undo needs to put removed stocks back exactly as they were: each one's place in its list and its saved details (the date and
+ *  price it was added at, note, target and its price alert). Nothing leaves the account on removal: the lists are saved whole (PUT /api/me/watchlist). */
+export type Removed = { listId: string; items: { sym: string; at: number; meta?: Meta }[] };
 
 const KEY = "finlit-watchlist-v1";
 const fresh = (): WState => ({ lists: [{ id: "main", name: "My watchlist", symbols: [] }], meta: {} });
@@ -49,6 +52,19 @@ export const watch = {
       meta: { ...s.meta, [sym]: s.meta[sym] || { added: Date.now(), ...(price && price > 0 ? { addedPrice: price } : {}) } } }));
     if (fresh && !(price && price > 0)) fillAddedPrice(sym);
   },
+  /** Task #542 (item 71): removes stocks from one list and returns what Undo (`putBack`) needs. */
+  takeOut: (syms: string[], listId: string): Removed => {
+    const l = state.lists.find((x) => x.id === listId);
+    const items = (l?.symbols ?? []).map((sym, at) => ({ sym, at })).filter((x) => syms.includes(x.sym)).map((x) => ({ ...x, ...(state.meta[x.sym] ? { meta: { ...state.meta[x.sym] } } : {}) }));
+    if (items.length) set((s) => ({ ...s, lists: s.lists.map((x) => (x.id === listId ? { ...x, symbols: x.symbols.filter((y) => !syms.includes(y)) } : x)) }));
+    return { listId, items };
+  },
+  /** Undo of `takeOut`: each stock back at its place, its details exactly as they were (not merged with anything set since). */
+  putBack: (r: Removed) => set((s) => ({ ...s,
+    lists: s.lists.map((l) => { if (l.id !== r.listId) return l; const out = [...l.symbols];
+      for (const it of [...r.items].sort((a, b) => a.at - b.at)) if (!out.includes(it.sym)) out.splice(Math.min(it.at, out.length), 0, it.sym);
+      return { ...l, symbols: out }; }),
+    meta: r.items.reduce((m, it) => (it.meta ? { ...m, [it.sym]: { ...it.meta } } : m), s.meta) })),
   remove: (sym: string, listId?: string) => set((s) => ({ ...s, lists: s.lists.map((l) => (!listId || l.id === listId ? { ...l, symbols: l.symbols.filter((x) => x !== sym) } : l)) })),
   move: (sym: string, from: string, to: string) => set((s) => ({ ...s, lists: s.lists.map((l) => (l.id === from ? { ...l, symbols: l.symbols.filter((x) => x !== sym) } : l.id === to && !l.symbols.includes(sym) ? { ...l, symbols: [...l.symbols, sym] } : l)) })),
   create: (name: string) => { const id = uid(); set((s) => ({ ...s, lists: [...s.lists, { id, name: name.trim().slice(0, 28) || "New list", symbols: [] }] })); return id; },

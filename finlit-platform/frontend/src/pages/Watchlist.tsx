@@ -34,6 +34,7 @@ import "../styles/sectors-pack.css";
 import "../styles/watchlist-pack.css";
 import "../styles/watchlist-408.css";
 import { ExtMark } from "../lib/icons";
+import { showToast } from "../components/nav/parts";
 
 const chev = <svg aria-hidden="true" className="wl-chev" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>;
 
@@ -131,6 +132,20 @@ export function WatchlistPage() {
   const day = dayCounts(data.stocks);
   const pending = data.stocks.some((s) => s.pending && s.rawLabel && s.peer && s.rawLabel !== s.peer);
 
+  // Task #542 (item 71): Remove on the row and "Remove N" for ticked rows: no confirm; "SYMBOL removed from LIST · Undo" for 8 seconds puts them back exactly
+  // (place, added date and price, note, target, alert). Focus then moves to the next row's Remove, or to the add box when the list is empty.
+  const removeMany = (ss: string[]) => {
+    if (!ss.length) return;
+    const rowsNow = [...document.querySelectorAll<HTMLElement>(".wl-t button.fp-wl-rm")].map((b) => b.dataset.rm ?? "");   // the order on screen (groups, sort)
+    const shown = rowsNow.length ? rowsNow : stocks.map((x) => x.s), last = Math.max(...ss.map((x) => shown.indexOf(x)));
+    const left = shown.filter((x) => !ss.includes(x)), next = shown.slice(last + 1).find((x) => !ss.includes(x)) ?? left[left.length - 1];
+    const back = wl.takeOut(ss, list.id);
+    setCmp((o) => { const n = new Set(o); ss.forEach((x) => n.delete(x)); return n; });
+    showToast(`${ss.length === 1 ? ss[0] : `${ss.length} stocks`} removed from ${list.name}`, () => wl.putBack(back), { ms: 8000, dot: true });
+    requestAnimationFrame(() => (next ? document.querySelector<HTMLElement>(`.wl-t button.fp-wl-rm[data-rm="${next}"]`) : document.querySelector<HTMLElement>(".wp-add input"))?.focus());
+  };
+  const ticked = [...cmp].filter((x) => syms.includes(x));
+
   const onSort = (key: string) => { if (key === sort) setDir((d) => (d === 1 ? -1 : 1)); else { setSort(key); setDir(ASC_FIRST.has(key) ? 1 : -1); } };
   const toggle = (set: Set<string>, v: string) => { const n = new Set(set); if (n.has(v)) n.delete(v); else n.add(v); return n; };
   const openStock = (s: string, at: "row" | "screens") => {
@@ -187,6 +202,7 @@ export function WatchlistPage() {
               <div className="wl-seg" role="group" aria-label="Columns to show">{VIEWS.map((v) => <button key={v.id} type="button" className="wp-pill" data-view={v.id} aria-pressed={view === v.id} onClick={() => setView(v.id)}>{v.label}</button>)}</div>
               <div className="wp-group wl-grp" role="group" aria-label="Group by"><span>Group by</span>{GROUP_BTNS.map((g) => <button key={g.id} type="button" className="wp-pill" data-grp={g.id} aria-pressed={group === g.id} onClick={() => setGroup(group === g.id ? "none" : g.id)}>{g.label}</button>)}</div>
               <button type="button" className={"wp-pill wl-cmp" + (cmp.size > 1 ? " on" : "")} id="wl-cmp" onClick={() => { const c = [...cmp].filter((x) => syms.includes(x)); if (c.length > compareMax) { toast(`Compare up to ${compareMax} companies at a time.`); return; } nav(`/compare?c=${c.join(",")}`); }}>Compare {cmp.size}</button>
+              {ticked.length > 0 && <button type="button" className="wp-pill wl-rmn" onClick={() => removeMany(ticked)}>Remove {ticked.length}</button>}
             </div></div>
           <div className="wl-empty" id="wl-empty" hidden={!empty}><p>{EMPTY_LIST}</p></div>
           <div className="wp-tw" hidden={empty}>
@@ -199,7 +215,7 @@ export function WatchlistPage() {
                   onScreens={(s) => openStock(s, "screens")} onNote={(s) => { setOpen((o) => new Set(o).add(s)); requestAnimationFrame(() => document.getElementById(`nt-${s}`)?.focus()); }}
                   onTarget={setTarget} onNearAlert={(s, on) => wl.setMeta(s, { nearAlert: on ? undefined : false })} onNoteText={(s, v) => wl.setMeta(s, { note: v })}
                   onMove={(s, to) => { wl.move(s, list.id, to); toast(`Moved ${s} to ${st.lists.find((l) => l.id === to)?.name}.`); }}
-                  onRemove={(s) => { wl.remove(s, list.id); setCmp((o) => { const n = new Set(o); n.delete(s); return n; }); toast(`${s} removed from ${list.name}.`); }} />
+                  onRemove={(s) => removeMany([s])} />
               </Scroll>}
             <p className="wl-foot" id="wl-foot" hidden={!(view === "prism" && pending)}>{PRISM_FOOT}</p>
             {view === "prism" && data.prismLocked && <p className="wl-foot">FinLit Prism’s scores come with {plansFromText("gold")}. <Link to="/plans">See plans →</Link></p>}
