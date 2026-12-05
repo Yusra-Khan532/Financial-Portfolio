@@ -131,6 +131,24 @@ def _inline(text: str) -> str:
     return re.sub(r"\x00(\d+)\x00", lambda m: links[int(m.group(1))], s)
 
 
+def _marker(line: str, ch: str) -> Optional[tuple]:
+    """(count, text) when the line starts with one or more `ch` then a space and some text: '## Head', '- item'. Plain string work, no regex."""
+    n = len(line) - len(line.lstrip(ch))
+    rest = line[n:]
+    if n and rest[:1] in (" ", "\t") and rest.strip():
+        return n, rest.strip()
+    return None
+
+
+def _numbered(line: str) -> Optional[tuple]:
+    """(1, text) for '1. item' or '1) item' (up to three digits)."""
+    n = len(line) - len(line.lstrip("0123456789"))
+    rest = line[n:]
+    if 1 <= n <= 3 and rest[:1] in (".", ")") and rest[1:2] in (" ", "\t") and rest[1:].strip():
+        return 1, rest[1:].strip()
+    return None
+
+
 def render_markdown(md: str) -> str:
     """A deliberately small Markdown: ## and ### headings (# becomes ##: the page's title is its only h1), paragraphs, - and 1. lists, > quotes,
     --- rules, **bold**, *italic* and [text](https://...) links. Escape-first, so it cannot emit markup the writer typed."""
@@ -156,13 +174,13 @@ def render_markdown(md: str) -> str:
         if not line:
             flush()
             continue
-        h = re.match(r"^(#{1,3})[ \t]+(\S.*)$", line)        # the line is stripped: one run of spaces, then text (linear)
-        bullet = re.match(r"^[-*][ \t]+(\S.*)$", line)
-        number = re.match(r"^\d{1,3}[.)][ \t]+(\S.*)$", line)
-        if h:
+        h = _marker(line, "#")
+        bullet = next((m for m in (_marker(line, "-"), _marker(line, "*")) if m and m[0] == 1), None)   # exactly one - or *
+        number = _numbered(line)
+        if h and h[0] <= 3:
             flush()
-            level = 3 if len(h.group(1)) == 3 else 2
-            out.append(f"<h{level}>{_inline(h.group(2).rstrip('#').strip())}</h{level}>")
+            level = 3 if h[0] == 3 else 2
+            out.append(f"<h{level}>{_inline(h[1].rstrip('#').strip())}</h{level}>")
         elif re.match(r"^(?:-{3,}|\*{3,})$", line):
             flush()
             out.append("<hr>")
@@ -173,7 +191,7 @@ def render_markdown(md: str) -> str:
             if not lst:
                 out.append(f"<{kind}>")
                 lst = kind
-            out.append("<li>" + _inline((bullet or number).group(1)) + "</li>")   # type: ignore[union-attr]
+            out.append("<li>" + _inline((bullet or number)[1]) + "</li>")   # type: ignore[index]
         elif line.startswith(">"):
             if para or lst:
                 flush()

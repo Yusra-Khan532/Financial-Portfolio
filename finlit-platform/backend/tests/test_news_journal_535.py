@@ -91,7 +91,8 @@ def test_hostile_bodies_render_fast():
     """The patterns a slow regular expression would choke on (CodeQL's polynomial-regex cases) finish at once."""
     import time
     for bad in ("#" + " " * 30000 + "x", "* " + " " * 30000, "1. " + " " * 30000, "[" * 30000, "[\\" * 15000, "\t" * 30000 + "x\n",
-                "-" * 30000 + " x", "**" * 15000, "[a](" + "(" * 30000):
+                "-" * 30000 + " x", "**" * 15000, "[a](" + "(" * 30000,
+                "\t\xa0" * 15000, "*\t!" + "\t\xa0" * 15000, "#" * 30000 + " x", "1" * 30000 + ". x"):
         t = time.perf_counter()
         N.render_markdown(bad)
         N.plain_text(bad)
