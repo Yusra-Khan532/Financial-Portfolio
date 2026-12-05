@@ -307,6 +307,27 @@ function Metric({ label, g, value, sub, tone = "", wide = false }: { label: stri
   );
 }
 
+/** Task #515 (the team: "give this a drop box and make heading bolder in colour"): "What this means" is a drop-down under the bands. Closed the first
+ *  time, so the result panel stays short; open or closed is then remembered per member, like the guide and the disclaimer. The heading is bold, in the
+ *  page's accent colour (the guide's "A. What is it?" colour). The words are unchanged and stay in the page while closed. */
+function Means({ kind, r }: { kind: Kind; r: RatioOk }) {
+  const member = useAuthMaybe()?.user?.id ?? null;
+  const { open, set } = useOpenPref("finlit.ratios.means", member);
+  return (
+    <details className="rrc-means" open={open} onToggle={(e) => { const v = (e.currentTarget as HTMLDetailsElement).open; if (v !== open) set(v); }}>
+      <summary>
+        <span className="rrc-means-ic" aria-hidden="true"><Icon name="info" /></span>
+        <h3>What this means</h3>
+        <span className="rrc-means-tg" aria-hidden="true">{open ? "Hide" : "Show"}<span className={"rrc-chev" + (open ? " up" : "")} /></span>
+      </summary>
+      <div className="rrc-means-b">
+        <p>{meaning(kind, r)}</p>
+        <p className="rrc-note">A common rule of thumb calls a ratio below 1 weak, 1 to 2 decent and above 2 strong. These are conventions, not standards: they depend on the asset class and the period measured.</p>
+      </div>
+    </details>
+  );
+}
+
 function ResultCard({ kind, s, w, query }: { kind: Kind; s: State; w: Worked; query: string }) {
   const c = COPY[kind];
   const r = w.result?.ok ? w.result : null;
@@ -329,13 +350,7 @@ function ResultCard({ kind, s, w, query }: { kind: Kind; s: State; w: Worked; qu
           {(["below 1", "1 to 2", "above 2"] as const).map((k) => <span key={k} className={"rrc-band-s" + (k === b ? " on" : "")} aria-current={k === b ? "true" : undefined}><b>{k}</b><small>{BAND_WORD[k]}</small></span>)}
         </div>
       )}
-      {r && (
-        <div className="rrc-means">
-          <h3>What this means</h3>
-          <p>{meaning(kind, r)}</p>
-          <p className="rrc-note">A common rule of thumb calls a ratio below 1 weak, 1 to 2 decent and above 2 strong. These are conventions, not standards: they depend on the asset class and the period measured.</p>
-        </div>
-      )}
+      {r && <Means kind={kind} r={r} />}
       {r && r.n < NOISY_BELOW && <p className="rrc-caution"><Icon name="alert" /><span>Based on {r.n} returns. A ratio from fewer than about {NOISY_BELOW} returns is very noisy, so small differences between two funds say little.</span></p>}
       <dl className="rrc-sum">
         <Metric wide label={`${c.risk} a ${f.period}`} g={kind === "sharpe" ? TIPS.sd : TIPS.dd} value={r ? pc(r.risk) : "—"}

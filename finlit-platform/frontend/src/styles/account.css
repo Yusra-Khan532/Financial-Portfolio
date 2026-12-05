@@ -65,7 +65,7 @@
 .dgrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
 .dw { min-height: 160px; } .dw.half { grid-column: span 6; } .dw.full { grid-column: span 12; } @media (max-width: 900px) { .dw.half { grid-column: span 12; } }
 .dw .card-h { margin-bottom: 14px; } .dw .card-h .tier { margin-left: auto; }
-.dw-empty, .dw-lock { display: grid; justify-items: start; gap: 6px; padding: 8px 0; } .dw-empty p, .dw-lock p { margin: 0 0 6px; color: var(--muted); font-size: var(--fs-14); } .dw-ei { width: 38px; height: 38px; border-radius: var(--r-ctl); display: grid; place-items: center; background: var(--gold-soft); color: var(--gold); } .dw-ei svg { width: 18px; height: 18px; }
+.dw-empty, .dw-lock { display: grid; justify-items: start; gap: 6px; } .dw-empty:not(.card), .dw-lock:not(.card) { padding: 8px 0; }   /* task #523: inside a widget only; a .card keeps its own padding */ .dw-empty p, .dw-lock p { margin: 0 0 6px; color: var(--muted); font-size: var(--fs-14); } .dw-ei { width: 38px; height: 38px; border-radius: var(--r-ctl); display: grid; place-items: center; background: var(--gold-soft); color: var(--gold); } .dw-ei svg { width: 18px; height: 18px; }
 .dw-ok { display: flex; gap: 8px; align-items: center; color: var(--gain); } .dw-ok svg { width: 16px; height: 16px; }
 .breadth { display: flex; height: 12px; border-radius: var(--ui-r-pill); overflow: hidden; gap: 2px; margin: 8px 0 6px; } .breadth.big { height: 22px; } .breadth i { display: block; } .breadth i.up { background: var(--gain); } .breadth i.down { background: var(--loss); } .breadth i.flat { background: var(--s3); }
 .breadth-k { display: flex; justify-content: space-between; font: 600 var(--fs-13) var(--mono); }
