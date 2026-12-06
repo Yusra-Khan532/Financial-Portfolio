@@ -3,15 +3,21 @@
 import { useQuery } from "@tanstack/react-query";
 import { apiGet, type ApiError } from "./api";
 
-export type Side = { buy: number | null; sell: number | null; net: number | null };
+/** Whose figure a day's side is (task #564): NSE provisional (trade date), NSDL stock-exchange route (reporting date), or typed in from the exchange's report. */
+export type SeriesKey = "nse" | "nsdl" | "manual";
+export type BasisSide = { sessions: Partial<Record<SeriesKey, number>>; text: string | null };
+/** What a total adds up: the sessions from each source for FII and DII, the dates, and the market (always the cash market). Optional: older payloads lack it. */
+export type Basis = { from: string | null; to: string | null; market: "cash"; fii: BasisSide; dii: BasisSide };
+export type Side = { buy: number | null; sell: number | null; net: number | null; src?: SeriesKey };
 /** One trading day of cash-market activity. `dii` is null on days (or in a whole deployment) where no permitted source publishes it. */
 export type FlowDay = { d: string; fii: Side; dii: Side | null };
-export type Streak = { side: "buying" | "selling" | "flat"; days: number; since: string | null; sum: number; velocity: number | null };
+export type Streak = { side: "buying" | "selling" | "flat"; days: number; since: string | null; sum: number; velocity: number | null; basis?: Basis };
 export type Period = { key: string; label: string; from: string; to: string; days: number; fii: number | null; diiNet: number | null; fiiBuy: number | null; fiiSell: number | null;
   /** Sessions in the window that have a DII figure (optional: older payloads lack it). */
   diiDays?: number;
+  basis?: Basis;
   /** Only when the window starts before the DII report does: FII, DII and their sum over the sessions from the first DII day, with the dates they cover. */
-  common?: { from: string; to: string; days: number; fii: number; dii: number; overall: number } | null };
+  common?: { from: string; to: string; days: number; fii: number; dii: number; overall: number; basis?: Basis } | null };
 /** Futures and options positioning by participant (open interest, contracts) from the exchanges' participant-wise files; null when not published to us. */
 export type Positioning = {
   asOf: string;
@@ -24,11 +30,13 @@ export type Flows = {
   updatedAt: string; today: string;
   latest: { d: string; fii: Side; dii: Side | null; combinedNet: number | null; fiiShareOfSelling: number | null; mood: "Heavy outflow" | "Mild outflow" | "Balanced" | "Mild inflow" | "Heavy inflow" | null } | null;
   streaks: { fii: Streak | null; dii: Streak | null };
-  last30: { fii: number | null; dii: number | null; days: number };
+  last30: { fii: number | null; dii: number | null; days: number; basis?: Basis };
   days: FlowDay[];                 // newest last; as many sessions as the sources give (up to 5 years)
   periods: Period[];               // this week, this month, this financial year, calendar year, rolling 30 / 90 / 365 sessions
-  monthly: { m: string; fii: number | null; dii: number | null; days: number }[];
-  yearly: { y: string; fii: number | null; dii: number | null; days: number }[];
+  monthly: { m: string; fii: number | null; dii: number | null; days: number; from?: string; to?: string; basis?: Basis }[];
+  yearly: { y: string; fii: number | null; dii: number | null; days: number; from?: string; to?: string; basis?: Basis }[];
+  /** The market every total covers and what each source measures (optional: older payloads lack it). */
+  basis?: { market: string; series: Record<SeriesKey, string> };
   derivatives: Positioning;
   fpi: FpiDetail;                  // NSDL's all-asset view of FPI flows for the latest reporting day (equity, debt, hybrid)
   correlation: { index: string; label: string; fiiVsIndex: number | null; diiVsIndex: number | null; days: number } | null;

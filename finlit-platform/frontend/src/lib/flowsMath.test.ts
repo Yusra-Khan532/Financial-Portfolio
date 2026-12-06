@@ -107,7 +107,7 @@ describe("flowsMath", () => {
   });
   it("csv has every session, blanks for missing, and a header", () => {
     const c = toCsv(F.days).trim().split("\n"); expect(c.length).toBe(F.days.length + 1); expect(c[0]).toMatch(/^Date,FII buy/);
-    expect(toCsv([mk("2026-01-01", 5)])).toBe(toCsv([mk("2026-01-01", 5)])); expect(toCsv([mk("2026-01-01", 5)]).split("\n")[1]).toBe("2026-01-01,,,5,,,,");
+    expect(toCsv([mk("2026-01-01", 5)])).toBe(toCsv([mk("2026-01-01", 5)])); expect(toCsv([mk("2026-01-01", 5)]).split("\n")[1]).toBe("2026-01-01,,,5,,,,,,");
     expect(combined(mk("a", 1, 2))).toBe(3); expect(combined(mk("a", 1))).toBeNull();
   });
   it("summary is descriptive, covers both shapes, and never advises", () => {

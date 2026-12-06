@@ -125,9 +125,32 @@ def test_periods_sum_only_what_every_session_has():
     assert p["r30"]["fii"] is None and p["r30"]["days"] == 5 and p["r365"]["fii"] is None            # fewer sessions than the window: counted, not summed
     assert flows.periods([], D(2026, 10, 7))[0]["days"] == 0
     m = flows.grouped(rows, "%Y-%m", "m")
-    assert m[0] == {"m": "2026-09", "fii": -50.0, "dii": None, "days": 2} and m[1]["days"] == 3
+    strip = lambda x: {k: v for k, v in x.items() if k not in ("from", "to", "basis")}      # noqa: E731
+    assert strip(m[0]) == {"m": "2026-09", "fii": -50.0, "dii": None, "days": 2} and m[1]["days"] == 3
+    assert m[0]["from"] == "2026-09-28" and m[0]["to"] == "2026-09-30"
     only_dii = [row(D(2026, 10, 1), -10.0, 20.0), row(D(2026, 10, 5), 30.0, 5.0)]
-    assert flows.grouped(only_dii, "%Y", "y") == [{"y": "2026", "fii": 20.0, "dii": 25.0, "days": 2}]
+    assert [strip(y) for y in flows.grouped(only_dii, "%Y", "y")] == [{"y": "2026", "fii": 20.0, "dii": 25.0, "days": 2}]
+
+
+def test_every_total_says_which_source_it_adds_up_and_a_mixed_one_says_it_matches_no_publisher():
+    """Task #564: FinLit AI gave November's FII net as a sum "from listed sessions" that matched neither NSE's provisional total nor NSDL's: the days
+    mix the exchange's provisional figure (latest session, trade date) with NSDL's (reporting date). Each total now carries its basis."""
+    nsdl_only = [row(D(2026, 10, 1), 10.0, 1.0), row(D(2026, 10, 5), 20.0, 2.0)]
+    mixed = [row(D(2026, 11, 2), 5.0, -1.0), row(D(2026, 11, 3), 6.0, -2.0, fsrc="nse", dsrc="nse"), row(D(2026, 11, 4), 7.0, -3.0, fsrc="nse", dsrc="nse")]
+    nse_only = [row(D(2026, 12, 1), 1.0, 1.0, fsrc="nse", dsrc="nse")]
+    m = {x["m"]: x for x in flows.grouped(nsdl_only + mixed + nse_only, "%Y-%m", "m")}
+    assert m["2026-10"]["basis"]["fii"] == {"sessions": {"nsdl": 2}, "text": "NSDL (stock-exchange route), 2 sessions"}
+    assert m["2026-12"]["basis"]["dii"] == {"sessions": {"nse": 1}, "text": "NSE provisional, 1 session"}
+    nov = m["2026-11"]["basis"]
+    assert nov["fii"]["sessions"] == {"nse": 2, "nsdl": 1} and nov["from"] == "2026-11-02" and nov["to"] == "2026-11-04" and nov["market"] == "cash"
+    assert nov["fii"]["text"].startswith("Mixed sources: NSE provisional for 2 sessions, NSDL (stock-exchange route) for 1 session.") and "matches neither" in nov["fii"]["text"]
+    assert flows.basis_text({"nse": 0, "nsdl": 0, "manual": 0}) is None and flows.basis([])["fii"]["text"] is None
+    p = {x["key"]: x for x in flows.periods(nsdl_only + mixed + nse_only, D(2026, 12, 1))}
+    assert p["month"]["basis"]["fii"]["sessions"] == {"nse": 1} and p["fy"]["basis"]["fii"]["sessions"] == {"nse": 3, "nsdl": 3}
+    lb = flows.last_basis(nsdl_only + mixed + nse_only, 2, 4)     # the last 2 FII sessions and the last 4 DII sessions, each side its own count
+    assert lb["fii"]["sessions"] == {"nse": 2} and lb["dii"]["sessions"] == {"nse": 3, "nsdl": 1} and lb["from"] == "2026-11-02"
+    assert flows.side(1.0, 0.5, 0.5, "nse") == {"buy": 1.0, "sell": 0.5, "net": 0.5, "src": "nse"} and "src" not in flows.side(None, None, None)
+    assert "IPO" in flows.MARKET and set(flows.SERIES) == {"nse", "nsdl", "manual"}
 
 
 def test_a_window_that_starts_before_the_dii_report_gives_the_common_period_and_never_a_part_sum():
@@ -143,7 +166,8 @@ def test_a_window_that_starts_before_the_dii_report_gives_the_common_period_and_
     p = {x["key"]: x for x in flows.periods(rows, today)}
     r365 = p["r365"]
     assert r365["days"] == 365 and r365["fii"] == -3650.0 and r365["diiNet"] is None and r365["diiDays"] == 150      # the headline DII total is not a 150-day sum under a 365-day label
-    assert r365["common"] == {"from": days[250].isoformat(), "to": today.isoformat(), "days": 150, "fii": -1500.0, "dii": 600.0, "overall": -900.0}
+    assert {k: v for k, v in r365["common"].items() if k != "basis"} == {"from": days[250].isoformat(), "to": today.isoformat(), "days": 150, "fii": -1500.0, "dii": 600.0, "overall": -900.0}
+    assert r365["common"]["basis"]["dii"]["sessions"] == {"nsdl": 150} and r365["basis"]["fii"]["sessions"] == {"nsdl": 365}
     assert p["r30"]["diiNet"] == 120.0 and p["r30"]["common"] is None and p["r30"]["diiDays"] == 30      # fully covered: the plain totals say it
     assert flows.common([row(days[0], fn=1.0), row(days[1], fn=1.0)]) is None and flows.common([]) is None
     gap = [row(days[0], fn=1.0), row(days[1], fn=1.0, dn=2.0), row(days[2], fn=1.0), row(days[3], fn=1.0, dn=2.0)]
@@ -264,7 +288,7 @@ async def test_nightly_refresh_builds_and_serves_the_page(fstore):
             body = r.json()
             assert (await api.get("/api/flows", headers={"If-None-Match": r.headers["etag"]})).status_code == 304
     lt = body["latest"]
-    assert lt["d"] == "2026-10-23" and lt["fii"] == {"buy": 14445.54, "sell": 13557.89, "net": 887.65} and lt["dii"] == {"buy": 19232.31, "sell": 15996.95, "net": 3235.36}      # the exchange's figures win over NSDL's for the day
+    assert lt["d"] == "2026-10-23" and lt["fii"] == {"buy": 14445.54, "sell": 13557.89, "net": 887.65, "src": "nse"} and lt["dii"] == {"buy": 19232.31, "sell": 15996.95, "net": 3235.36, "src": "nse"}      # the exchange's figures win over NSDL's for the day, and say so
     assert lt["combinedNet"] == 4123.01 and lt["fiiShareOfSelling"] == round(13557.89 / (13557.89 + 15996.95), 4) and lt["mood"] == "Mild inflow"
     assert body["days"][-1]["d"] == "2026-10-23" and body["days"][0]["d"] == "2026-10-14"       # FII and DII start on the same day, NSDL's first DII report: earlier FII days are stored but not shown
     assert body["streaks"]["fii"]["side"] in ("selling", "buying") and body["streaks"]["dii"]["days"] >= 1
@@ -287,6 +311,11 @@ async def test_nightly_refresh_builds_and_serves_the_page(fstore):
         assert re.search(r"^\d+ sessions from \d{1,2} [A-Z][a-z]{2} \d{4} to 23 Oct 2026\. ", src[k]["note"]), src[k]["note"]
         assert not re.search(r"\d{4}-\d{2}-\d{2}", src[k]["note"])
     assert body["format"] == flows.FORMAT
+    # task #564: every total and every day says whose figure it is; the last day is the exchange's, the earlier ones NSDL's
+    assert body["days"][0]["fii"]["src"] == "nsdl" and body["days"][-1]["dii"]["src"] == "nse"
+    assert body["monthly"][0]["basis"]["fii"]["sessions"] == {"nsdl": body["monthly"][0]["days"] - 1, "nse": 1} and "Mixed sources" in body["monthly"][0]["basis"]["fii"]["text"]
+    assert all("basis" in p for p in body["periods"]) and body["last30"]["basis"]["market"] == "cash" and body["streaks"]["fii"]["basis"]["fii"]["sessions"]
+    assert body["basis"] == {"market": flows.MARKET, "series": flows.SERIES}
 
 
 @pytest.mark.integration
