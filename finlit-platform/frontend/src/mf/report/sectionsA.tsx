@@ -220,7 +220,6 @@ export function ReturnsSec({ r }: { r: Report }) {
     with3 >= 3 && pos3 != null ? `Over 3 years it is ${ordinal(pos3)} of those ${with3 + 1}.` : null].filter(Boolean).join(" ");
   const ret = (k: "1m" | "6m" | "1y" | "3y" | "5y") => d.returns[k];
   const since = (iso: string | null | undefined, long = false) => (iso ? `since ${dateIN(iso, long ? { day: "numeric", month: "short", year: "numeric" } : { day: "numeric", month: "short" })}` : "");
-  const sip = d.sip;
   return (<>
     {r1 != null || r3 != null
       ? <Lead t={`${f.idcw ? "Growth option, before payouts: " : ""}${r3 != null ? `${pctS(r3)} a year over 3 years` : "No 3-year figure yet"}${r1 != null ? `, ${pctS(r1)} over the last one.` : "."}`} sub={sub || undefined} />
@@ -239,18 +238,12 @@ export function ReturnsSec({ r }: { r: Report }) {
           <Fig label="5 years" value={ret("5y").value == null ? null : pctS(ret("5y").value)} why={ret("5y").why} sub={ret("5y").from ? `a year, from ${dateIN(ret("5y").from!, { month: "short", year: "numeric" })}` : "a year"} cls={"msr-" + (toneOf(ret("5y").value) || "muted")} />
         </div>}
     {f.idcw
-      ? <div className="msr-note msr-mt16"><span>SIP return and the NAV chart are not worked out for payout options, because each payout lowers the NAV.</span>{d.growthReturns?.code && <Link className="msr-btn msr-sm primary" to={`/funds/${d.growthReturns.code}`}>See the Growth option</Link>}</div>
+      ? <div className="msr-note msr-mt16"><span>The NAV chart and the option's own returns are not worked out for payout options, because each payout lowers the NAV.</span>{d.growthReturns?.code && <Link className="msr-btn msr-sm primary" to={`/funds/${d.growthReturns.code}`}>See the Growth option</Link>}</div>
       : <NavBlock r={r} />}
-    {!f.idcw && sip && <Dd title="If you had invested every month (SIP)" sum={sip["5y"].value != null ? `5 years ${pctS(sip["5y"].value)} a year` : sip["3y"].value != null ? `3 years ${pctS(sip["3y"].value)} a year` : "not worked out"}>
-      <div className="msr-figs msr-two">
-        <Fig label="3-year SIP" value={sip["3y"].value == null ? null : pctS(sip["3y"].value)} why={sip["3y"].why} sub="a year (XIRR)" cls={"msr-" + (toneOf(sip["3y"].value) || "muted")} />
-        <Fig label="5-year SIP" value={sip["5y"].value == null ? null : pctS(sip["5y"].value)} why={sip["5y"].why} sub="a year (XIRR)" cls={"msr-" + (toneOf(sip["5y"].value) || "muted")} />
-      </div>
-      <p className="msr-tiny">The same amount put in every month, at the last NAV of each of the last 36 (or 60) months, all units valued at the NAV of {sip.asOf ? dateIN(sip.asOf) : "the latest day"}. The yearly rate (XIRR) at which those instalments grow to that value.</p>
-    </Dd>}
+    {/* Task #530 (team, 6 Dec 2026): XIRR "shall only be visibile in mf portfolio", so the pack's SIP drop-down is not drawn on a fund page. */}
     <Dd title={`Against ${Math.min(5, (d.plan === "Direct" ? r.sim.Direct : r.sim.Regular).items.length) || "the"} similar-size funds`} sum="1 year and 3 years"><PeerBars r={r} /></Dd>
     <Dd title="How returns are calculated">
-      <p className="msr-small msr-muted">1 day, 1 month, 6 months and 1 year are the total NAV change. 3 and 5 years are yearly rates (CAGR): (latest NAV ÷ NAV then) ^ (365 ÷ days between) − 1. SIP is the XIRR of equal monthly instalments. Figures ignore tax, exit load and SIP timing. NAVs are AMFI's{d.retDate ? `, as of ${dateIN(d.retDate)}` : ""}.</p>
+      <p className="msr-small msr-muted">1 day, 1 month, 6 months and 1 year are the total NAV change. 3 and 5 years are yearly rates (CAGR): (latest NAV ÷ NAV then) ^ (365 ÷ days between) − 1. Figures ignore tax and exit load. NAVs are AMFI's{d.retDate ? `, as of ${dateIN(d.retDate)}` : ""}.</p>
     </Dd>
   </>);
 }

@@ -142,6 +142,8 @@ describe("task #546: the mutual fund report", () => {
     expect(cost).toContain("₹610");
     expect(container.querySelector("#s-facts")!.textContent).toContain("Not in our data yet: fund managers are named in each scheme's factsheet");
     expect(container.textContent).not.toMatch(ADVICE);
+    // task #530 (team, 6 Dec 2026): XIRR only in the MF portfolio, so no SIP return here even though the server sends one (7.42 / 13.18 above)
+    expect(container.textContent).not.toMatch(/XIRR|SIP|7\.42|13\.18/);
   });
 
   it("a payout (IDCW) option says so once and points to its Growth option", () => {
