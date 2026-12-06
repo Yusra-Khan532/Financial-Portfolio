@@ -19,7 +19,7 @@ _SWOT = re.compile(r"\bswot\b|\b(summari[sz]e|summary of|sum up|review|overview 
 _NOT = re.compile(r"\b(how (?:do|can|to)|add|import|upload|delete|remove)\b", re.I)
 _FUNDS = re.compile(r"\b(funds?|mutual|mf|sip)\b", re.I)
 _STOCKS = re.compile(r"\b(stocks?|shares?|equity|equities)\b", re.I)
-_ADVICE = re.compile(r"\b(which|what)\s+(?:one|fund|funds|stock|stocks|share|shares|holding|holdings)?\s*(?:should|shall|do|must|to)\s+i\s+"
+_ADVICE = re.compile(r"\b(which|what)\s+(?:(?:one|fund|funds|stock|stocks|share|shares|holding|holdings)\s+)?(?:should|shall|do|must|to)\s+i\s+"
                      r"(exit|sell|switch|hold|keep|buy|add|redeem|drop|book|cut|reduce|stop)\b"
                      r"|\bshould\s+i\s+(exit|sell|switch|hold|keep|buy|add|redeem|drop|book|cut|reduce|stop)\b"
                      r"|\b(exit|sell|switch|redeem|drop)\s+(?:which|what)\b", re.I)
@@ -30,14 +30,17 @@ LINKS = {"compare": ("/funds/compare", "Compare"), "overlap": ("/mf-portfolio", 
          "results": ("/results", "Results"), "mfportfolio": PAGE["mf"], "holdings": PAGE["eq"], "myinvestments": PAGE["combined"]}
 
 
+MAX_Q = 600  # a question is short; the patterns never run on more than this
+
+
 def asks_swot(question: str) -> bool:
-    q = question or ""
+    q = (question or "")[:MAX_Q]
     return bool(_SWOT.search(q)) and not _NOT.search(q.replace("summarise", "").replace("summarize", ""))
 
 
 def asks_advice_after(question: str, history: List[Any]) -> bool:
     """T9: an advice question ("which fund should I exit?") right after a portfolio summary in the same chat."""
-    if not _ADVICE.search(question or ""):
+    if not _ADVICE.search((question or "")[:MAX_Q]):
         return False
     return any(getattr(t, "role", None) == "assistant" and "Worth reviewing first" in (getattr(t, "content", "") or "") for t in history or [])
 

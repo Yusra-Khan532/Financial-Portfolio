@@ -651,3 +651,21 @@ def test_the_headline_never_pairs_a_strength_with_its_own_mirror():
     assert E.headline({"S": [lead], "W": [trail], "O": [], "T": [role]}) == "One side clearly ahead, but a few direct stocks carrying most of the equity."
     assert E.headline({"S": [lead], "W": [trail], "O": [], "T": []}) == "One side clearly ahead."
     assert E.headline({"S": [lead], "W": [], "O": [], "T": []}) == "One side clearly ahead, and no weakness or threat met a check."
+
+
+def test_the_advice_question_pattern_is_linear_on_long_input():
+    """CodeQL (polynomial regex): the T9 question pattern matches the same questions and stays fast on a long run of spaces."""
+    import time
+
+    from finlit.swot import ask as A
+
+    class T:
+        role, content = "assistant", "Worth reviewing first: ..."
+
+    for q in ("which fund should I exit?", "Which should i sell", "what one do I redeem", "should I switch", "exit which one?"):
+        assert A.asks_advice_after(q, [T()]), q
+    assert not A.asks_advice_after("which fund is larger?", [T()])
+    start = time.monotonic()
+    A.asks_advice_after("which" + " " * 50000 + "x", [T()])
+    A.asks_swot("summarise my" + " " * 50000 + "x")
+    assert time.monotonic() - start < 0.5
