@@ -45,6 +45,7 @@ from . import followup  # task #349 PR 5: follow-ups keep the figures the earlie
 from . import blueprints, shape, variant   # the answer style v2 (blueprints), the shape check, and its console switch
 from . import engine as engines   # Claude or ChatGPT (Console > FinLit AI > Engine)
 from . import guard, qbank         # task #538: the team's question bank (the note by bucket, intent and data code) and the secrets guard
+from . import growth               # task #557: a CAGR in the answer is worked out again from the financials tool's own figures
 from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
 log = logging.getLogger("finlit.ask")
@@ -393,6 +394,60 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         await emit("replace", {"text": r2["text"]})
         return merged
 
+    async def growth_checked(result: Dict[str, Any], messages: List[Dict[str, Any]], gw, emit, question: str, want: List[str]) -> Dict[str, Any]:
+        """Task #557: a growth rate (CAGR) in the finished answer is worked out again from the financials tool's own figures (ask/growth.py).
+        One that is off (for example a per-share figure adjusted again for a bonus it already reflects) is asked again once, with the right
+        figure and its working; the rewrite replaces the first text on the member's screen. If the rewrite is still off, or was not finished,
+        the checked figure is added under the answer. Only an answer that states a CAGR is checked, so other answers cost nothing more."""
+        text = result.get("text") or ""
+        if not text.strip() or result.get("stop") != "end_turn":
+            return result
+        found = growth.claims(text, question)
+        if not found:
+            return result
+        syms: List[str] = []
+        for name, args in [*(result.get("calls") or []), *(("", {"symbol": w}) for w in want)]:
+            sym = args.get("symbol") if isinstance(args, dict) else None
+            if isinstance(sym, str) and sym.strip() and sym.strip().upper() not in syms:
+                syms.append(sym.strip().upper())
+        fin = tools.BY_NAME["get_financials"].handler
+
+        async def one(sym: str) -> Tuple[str, Dict[str, Dict[int, float]]]:
+            try:
+                got = await asyncio.wait_for(fin(gw, {"symbol": sym, "period": "annual", "limit": 12}), timeout=8)
+                return sym, growth.series(got.data)
+            except Exception:       # a figure that cannot be read is not checked; the answer stands as written
+                return sym, {}
+
+        read = await asyncio.gather(*(one(x) for x in syms[:3]))
+        wrong = growth.problems(found, {k: v for k, v in read if v})
+        if not wrong:
+            return result
+        log.warning("ask: a growth rate did not match the financials (%s); asking once more", "; ".join(growth.working(p) for p in wrong))
+        await emit("status", {"text": "Checking the growth figures"})
+
+        async def quiet(event: str, data: Dict[str, Any]) -> None:        # the rewrite is shown whole, once it is checked
+            if event == "status":
+                await emit(event, data)
+
+        again = messages + [{"role": "assistant", "content": text}, {"role": "user", "content": growth.retry_note(wrong)}]
+        try:
+            r2 = await engines.answer(result.get("engine") or eng, st, cfg, gw, again, quiet, None, st.ask_effort, client_for, allow_fallback=False)
+        except Exception:
+            log.exception("ask: the growth rewrite failed; the checked figure is added under the first answer")
+            r2 = {"text": "", "stop": "failed"}
+        usage = {k: (result.get("usage") or {}).get(k, 0) + (r2.get("usage") or {}).get(k, 0) for k in set(result.get("usage") or {}) | set(r2.get("usage") or {})}
+        if r2.get("stop") != "end_turn" or not (r2.get("text") or "").strip():
+            fixed = text + growth.correction(wrong)
+            await emit("replace", {"text": fixed})
+            return {**result, "text": fixed, "usage": usage}
+        merged = {**r2, "tools": list(result.get("tools") or []) + list(r2.get("tools") or []), "calls": list(result.get("calls") or []) + list(r2.get("calls") or []),
+                  "usage": usage}
+        still = growth.problems(growth.claims(r2["text"], question), {k: v for k, v in read if v})
+        final = r2["text"] + (growth.correction(still) if still else "")
+        await emit("replace", {"text": final})
+        return {**merged, "text": final}
+
     async def run() -> AsyncIterator[bytes]:
         out: List[bytes] = []
         wrote = False                       # words of the answer are on the member's screen now
@@ -511,6 +566,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                           budget=budget)
             if kind == "summary":
                 result = await stance_checked(result, messages, gw, emit)
+            else:
+                result = await growth_checked(result, messages, gw, emit, question, want)
             return {"result": result, "want": want, "named": named, "page": page, "kinds": kinds, "messages": messages, "shapeKind": shape_kind,
                     "bank": label.as_dict() if label else None,
                     "cards": [(card_tool, {"symbol": s}, g) for s, g in zip(want[:2], got)] + extra_reads, "wnFigures": wn_figures}
