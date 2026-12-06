@@ -2,12 +2,13 @@
 // (Fund house, Category, Plan and option, Latest NAV, NAV history, 1 day, 1 year, 5 year per year, Volatility 1 and 3 years, Largest fall); the score rows
 // (Score, its four parts, Rank, with ahead / level / behind against the first scheme) come from the same /api/mf/scores answer as before, and the cost rows
 // from each scheme's /api/mf/{code}/facts (the fund page's own facts). A blank is a dash with a footnote letter that says why.
+import { FundScoreBadge } from "../../components/ScoreBadge";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { useQueries } from "@tanstack/react-query";
 import { dateIN } from "../../lib/format";
 import { GROWTH_RETURNS_LABEL, RETURN_LABELS, categoryShort, factValueText, growthFigure, mfGet, navText, type CompareFund, type FactVal, type FundFacts } from "../../lib/mf";
-import { bandOf, scoreText, wordBand, type ScoreItem } from "../../lib/mfScore";
+import { scoreText, wordBand, type ScoreItem } from "../../lib/mfScore";
 import { LEVEL_TOLERANCE, PILLARS, compareTo, compareWords } from "../../lib/mfScoreUp";
 import { scoreWhy } from "../../lib/fundCompare492";
 import { Icon } from "../../lib/icons";
@@ -82,7 +83,7 @@ export function DetailTable({ funds, names, scores, locked }: { funds: CompareFu
     { title: "Fund quality", rows: [
       { label: "Score (0 to 100)", tip: TIPS.score, key: true, cell: (_f, i) => { const it = its[i]; if (locked) return lock;
         const a = compareTo(it?.final, ref?.final);
-        return it?.final != null ? <><b className={"mfs-pv b-" + bandOf(it.final)}>{scoreText(it.final)}</b>{it.label && <small className="muted"> {it.label}{it.status === "PROVISIONAL" ? ", provisional" : ""}</small>}{i > 0 && a !== "na" && <span className={"mfu-ahead " + a}>{WORD[a]}</span>}</>
+        return it?.final != null ? <><FundScoreBadge score={it.final} label={it.label} provisional={it.status === "PROVISIONAL"} />{i > 0 && a !== "na" && <span className={"mfu-ahead " + a}>{WORD[a]}</span>}</>
           : <span className="fcx-noscore" title={scoreWhy(it)}>No score{(() => { const m = mark(scoreWhy(it), names[i] + ", score"); return m ? <sup>{m}</sup> : null; })()}</span>; } },
       ...PILLARS.map(([k, label]): Row => ({ label: <span className="fcx-sub">{label}</span>, cell: (_f, i) => { const it = its[i]; if (locked) return lock;
         const w = it?.pillars?.[k], pts = it?.pillarScores?.[k], a = compareWords(w, ref?.pillars?.[k]);

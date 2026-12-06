@@ -1,6 +1,7 @@
 // Block 1, Your investments today: the shares held, the mutual funds, the ETFs and the watchlist under All / Watchlist / Shares / Mutual funds / ETFs; task #195 (dashboard pack
 // of 15 Nov 2026): four rows, the biggest moves of the last trading day first, then "Show all N" / "Show fewer". "What your stocks say" (Signals, below) is its own block.
 // Each row: size, price, the day's move, FinLit Prism (a locked pill on a plan without it), vs its peers, latest quarter against a year earlier, and any alert. Descriptive only.
+import { FundScoreBadge, PrismBadge } from "../ScoreBadge";
 import { scoreView, usePlanModel, usePlanPrism, type ScoreView } from "../../lib/planScore";
 import { useMemo, useState } from "react";
 import { CoLogo } from "../CoLogo";
@@ -38,7 +39,7 @@ const pct = (v: number | null | undefined, d = 1) => (v == null ? "—" : (v > 0
 function PrismPill({ v }: { v: ScoreView }) {
   if (v.pending) return <i className="skeleton sk-p" />;
   if (v.score == null) return <span className="dsh-pill none" title={v.why ?? "Not rated yet"}>{v.word === "Not rated" ? "Not rated" : "Not rated yet"}</span>;
-  return <span className={"dsh-pill " + (v.band === "hi" ? "strong" : v.band === "mid" ? "mixed" : "watch")} title={`FinLit Prism ${v.score} out of 100`}>{v.score} · {v.word}</span>;
+  return <PrismBadge score={v.score} label={v.word} size="sm" />;   // task #542 (item 54): the one score badge; it read "59 · Average"
 }
 /** Plans without Prism: a locked pill that says where the score is. */
 function LockPill() {
@@ -149,7 +150,8 @@ export function MyStocks({ followed, loading, watch = new Set(), held = new Set(
     </div>
   );
   const reading = (r: InvRow) => {
-    if (r.kind === "mf") { const h = healthText(r.health); return <span className={"dsh-pill dsh-hs " + h.band} title={h.title}>{h.text}</span>; }
+    if (r.kind === "mf") { if (r.health && !r.health.locked && r.health.score != null) return <FundScoreBadge score={r.health.score} label={r.health.label} size="sm" />;   // task #542 (item 54)
+      const h = healthText(r.health); return <span className={"dsh-pill dsh-hs " + h.band} title={h.title}>{h.text}</span>; }
     if (r.kind === "etf") return <span className="dsh-navt" title="The last close on the NSE against AMFI's NAV of the same day">{navText(r.premium)}</span>;
     return quotes.isLoading ? <i className="skeleton sk-p" /> : model === "prism" ? <PrismPill v={scoreView(pm[r.symbol!])} /> : <LockPill />;
   };

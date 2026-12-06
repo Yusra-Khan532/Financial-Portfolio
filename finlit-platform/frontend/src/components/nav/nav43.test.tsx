@@ -238,7 +238,7 @@ describe("the side menu (Part D)", () => {
     fireEvent.click(is[0]);
     expect(screen.queryByRole("tooltip")).toBeNull();
     fireEvent.focus(is[1]);
-    expect(screen.getByRole("tooltip").textContent).toContain("FinLit Prism rating");
+    expect(screen.getByRole("tooltip").textContent).toContain("with its Prism score");
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("tooltip")).toBeNull();
     expect(screen.getByRole("group", { name: "Find stocks" })).toBeTruthy();   // Esc hid the tooltip first; the flyout stays

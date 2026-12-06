@@ -17,7 +17,7 @@ vi.mock("../../lib/api", async (orig) => {
     const syms = body.symbols as string[];
     if (syms.length < 3) return needsThree;
     const f = (body.horizon === "monthly" ? monthly : body.horizon === "yearly" ? yearly : weekly) as Record<string, unknown>;
-    return st.gold ? f : { ...f, styleTilt: { locked: "gold", reason: "The style tilt is built from FinLit Prism ratings, which are part of the Gold plan." } };
+    return st.gold ? f : { ...f, styleTilt: { locked: "gold", reason: "The style tilt is built from Prism scores, which are part of the Gold plan." } };
   }) };
 });
 import { DiversificationCard } from "./DiversificationCard";

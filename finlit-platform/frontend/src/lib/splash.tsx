@@ -5,7 +5,9 @@ import { useEffect } from "react";
 
 /** How long the logo needs, from the start of the page load, to be fully drawn and held for a moment (the loop fades it out only after 3.4 s). */
 export const SPLASH_MIN_MS = 3200;
-const FADE_MS = 400;
+/** The hand-over, in styles/logo-loader.css: the logo fades out (200 ms), then the cover over the page (250 ms more); the splash is removed once both are done. */
+export const LOGO_FADE_MS = 200;
+export const FADE_MS = LOGO_FADE_MS + 250;
 
 export function splashWait(sinceLoadMs: number, opts: { reduced?: boolean; seen?: boolean } = {}): number {
   return opts.reduced || opts.seen ? 0 : Math.max(0, SPLASH_MIN_MS - sinceLoadMs);

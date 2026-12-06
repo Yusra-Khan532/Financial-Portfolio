@@ -38,7 +38,7 @@ export const MENU: MenuGroup[] = [
   ] },
   { id: "find", title: "Find stocks", line: "Screeners, themes and what big investors hold", short: "Find", icon: "search", items: [
     i("/screener", "Stock screener", "Filter every listed company by size, valuation, growth and debt", "table"),
-    i("/advanced-score-screener", "Advanced stock screener", "Every listed company with its FinLit Prism rating: four financial-health parts and two technical views", "layers", { gold: true }),
+    i("/advanced-score-screener", "Advanced stock screener", "Every listed company with its Prism score: four financial-health parts and two technical views", "layers", { gold: true }),
     i("/query-builder", "Query builder", "Type a rule like P/E < 15, get the companies; your baskets on the same page", "notes"),
     // task #260 (SHARED §6 of the 20 Nov pack): Discover sits after Query builder, with the green New tag and the pack's line
     i("/discover", "Discover", "Companies by what they are building: themes, filings, sectors", "globe", { newUntil: "2026-12-20" }),

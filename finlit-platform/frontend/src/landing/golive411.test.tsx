@@ -83,12 +83,12 @@ describe("task #411: the markup", () => {
     expect(fig.querySelectorAll("h2, h3")).toHaveLength(0);                       // no "Product tour" heading (28 Nov, change 5)
     expect(fig.querySelector(".lp-vc-k")!.textContent).toBe("Product tour · 40 sec");
   });
-  it("FinLit Prism is built on the page (HTML, no pictures): the ring 57.9, the four parts, the technical views and the caption", () => {
+  it("FinLit Prism is built on the page (HTML, no pictures): the ring 58 (a whole number, task #542 item 54), the four parts, the technical views and the caption", () => {
     const { container } = render(<GoLiveMarkup tour={TOUR} />);
     const pz = container.querySelector("#prism")!;
     expect(pz.querySelectorAll("img, picture")).toHaveLength(0);
     const fund = pz.querySelector(".nx-fund")!, tech = pz.querySelector(".nx-tech")!;
-    expect(fund.querySelector(".nx-total-n b")!.textContent).toBe("57.9");
+    expect(fund.querySelector(".nx-total-n b")!.textContent).toBe("58");
     expect([...fund.querySelectorAll(".nx-part")].map((p) => [p.querySelector(".nx-pn")!.textContent, p.querySelector("b")!.textContent, p.querySelector("em")!.textContent]))
       .toEqual([["Growth & Profitability", "58", "Average"], ["Valuation", "36", "Weak"], ["Quality", "77", "Healthy"], ["Risk", "86", "Strong"]]);
     expect(fund.textContent).toMatch(/higher = lower risk/);
@@ -96,11 +96,11 @@ describe("task #411: the markup", () => {
     expect(tech.querySelector(".nx-al-b")!.textContent).toBe("Bounce in a downtrend");
     expect(pz.querySelector(".lp-sh-cap")!.textContent).toBe("From the live report · Reliance Industries, 22 Nov 2026 · an example, not a recommendation");
   });
-  it("the Mutual Fund Score is built on the page: ring 59.0, rank, four rows to light up, four facts and the caption", () => {
+  it("the Mutual Fund Score is built on the page: ring 59 (a whole number), rank, four rows to light up, four facts and the caption", () => {
     const { container } = render(<GoLiveMarkup tour={TOUR} />);
     const mf = container.querySelector("#mf-score")!;
     expect(mf.querySelectorAll("img, picture, .lp-hlb")).toHaveLength(0);
-    expect(mf.querySelector(".nx-total-n b")!.textContent).toBe("59.0");
+    expect(mf.querySelector(".nx-total-n b")!.textContent).toBe("59");
     expect(mf.querySelector(".nx-rank")!.textContent).toBe("14th of 36 Flexi Cap funds(Direct plan)");
     expect([...mf.querySelectorAll(".nx-mbar")].map((r) => [r.getAttribute("data-hl"), r.querySelector("b")!.textContent, r.querySelector("em")!.textContent]))
       .toEqual([["performance", "40.2", "Weak"], ["risk", "86.6", "Strong"], ["cost", "71.5", "Strong"], ["quality", "41.0", "Weak"]]);

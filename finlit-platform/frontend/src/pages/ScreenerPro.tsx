@@ -292,7 +292,7 @@ export function ScreenerPro() {
     ...(f.macros ?? []).map((s) => ({ label: `Macro sector: ${s}`, clear: () => pickLevel("macros", s) })), ...(f.nsectors ?? []).map((s) => ({ label: `Sector: ${s}`, clear: () => pickLevel("nsectors", s) })),
     ...f.sectors.map((s) => ({ label: s, clear: () => toggle("sectors", s) })), ...f.industries.map((s) => ({ label: s, clear: () => toggle("industries", s) })),
     ...f.indices.map((s) => ({ label: data?.indices.find((i) => i.code === s)?.label || s, clear: () => toggle("indices", s) })), ...F.caps.map((s) => ({ label: `${s} cap`, clear: () => toggle("caps", s) })),
-    ...F.bands.map((s) => ({ label: `Prism rating: ${BAND_WORD[s] ?? s}`, clear: () => toggle("bands", s) })),
+    ...F.bands.map((s) => ({ label: `FinLit Prism: ${BAND_WORD[s] ?? s}`, clear: () => toggle("bands", s) })),
   ];
 
   const nFiltersOn = chips.filter((c) => !c.label.endsWith(" (column)")).length;   // task #383: the filters on, counted on the folded Show filters (the search is not a filter)

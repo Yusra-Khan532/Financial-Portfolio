@@ -77,7 +77,7 @@ export function Sectors({ rows, loading }: { rows: Row[]; loading: boolean }) {
       <span className={"v " + tone(s.move)}>{Math.abs(s.move) < 0.005 ? "0.00%" : sgn(s.move)}</span></div>
   );
   return (
-    <Card id="sectors" title="Sectors today" sub={middle ? `Top ${EDGE} and bottom ${EDGE} by cap-weighted move · companies above ₹100 crore` : "Cap-weighted move, ranked · companies above ₹100 crore"}>
+    <Card id="sectors" title="Sectors today" sub={middle ? `NSE's sectors · top ${EDGE} and bottom ${EDGE} by cap-weighted move · companies above ₹100 crore` : "NSE's sectors · cap-weighted move, ranked · companies above ₹100 crore"}>
       {loading || !board.length ? <Rows n={8} h={26} /> : <>
         <div className="dsh-sec" id="dsh-sec-list">
           {top.map(row)}

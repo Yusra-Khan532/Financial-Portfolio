@@ -5,6 +5,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { apiGet, type ApiError } from "./api";
 import type { IndexRow } from "./indices";
 import type { Row } from "./screener";
+import { NSE_SECTORS, nseLevels } from "./nseTaxonomy";
 
 export type Rect = { x: number; y: number; w: number; h: number };
 export type Tile<T> = Rect & { item: T };
@@ -113,35 +114,22 @@ export function weightedMove(stocks: readonly Stock[]): number | null {
   return t > 0 ? w.reduce((a, s) => a + (s.change_pct as number) * (s.market_cap as number), 0) / t : null;
 }
 
-/** The ~20 broad sectors the snapshot shows. The classification in the data has hundreds of fine industries ("Private Sector Bank", "Computers - Software"...);
- *  a heat-map of hundreds of slivers says nothing, so each is placed in the first broad sector whose pattern matches it. */
-const BROAD: [string, RegExp][] = [
-  ["Banks", /\bbank/i],
-  ["Financial services", /financ|insurance|nbfc|capital market|broking|asset management|stock exchange|credit|lending|housing finance|investment/i],
-  ["IT & software", /software|\bit\b|computers|information tech|internet|data process|e-commerce|digital/i],
-  ["Pharma & healthcare", /pharma|drug|health|hospital|diagnostic|medical|biotech|life science/i],
-  ["Automobiles", /auto|vehicle|tyre|two wheel|tractor|motor/i],
-  ["Oil, gas & energy", /oil|gas|refiner|petro|coal|energy|fuel|lubricant/i],
-  ["Power & utilities", /power|utilit|electricity|water|renewable|solar|transmission/i],
-  ["Metals & mining", /metal|steel|iron|aluminium|copper|zinc|mining|mineral|alloy|ferro/i],
-  ["FMCG & food", /fmcg|food|beverage|tobacco|household|personal care|agri|sugar|tea|coffee|edible|dairy|consumer staple|breweries|distill/i],
-  ["Consumer & retail", /retail|consumer|apparel|textile|footwear|jewel|leisure|hotel|restaurant|travel|tourism|media|entertain|broadcast|publish|education|durable|appliance/i],
-  ["Telecom", /telecom|communication|cable|satellite/i],
-  ["Capital goods & industrials", /capital goods|industrial|machinery|engineering|electrical|equipment|defence|aerospace|ship|bearing|castings|forging|tools|manufactur|packaging|paper|plastic|glass/i],
-  ["Construction & infra", /construct|infra|cement|building|road|port|logistic|transport|airline|aviation|railway/i],
-  ["Real estate", /realty|real estate|housing|property/i],
-  ["Chemicals & fertilisers", /chemical|fertili[sz]er|pesticide|agrochem|paint|dye|specialty|petrochemical/i],
-];
-export const broadSector = (name: string | null | undefined): string => {
-  if (!name) return "Other";
-  for (const [k, re] of BROAD) if (re.test(name)) return k;
-  return "Other";
-};
+/** Task #542 (item 66): a company's sector is NSE's (22 sectors, lib/nseTaxonomy), the names Sector Pulse uses, from the stored classification (cls_sector,
+ *  or the sector of its NSE industry); null when NSE's lists do not file it. The dashboard had its own list of about twenty ("IT & software", "Real estate",
+ *  "FMCG & food") matched on the provider's fine industry, so the same sector read differently on two pages. */
+export function nseSectorOf(r: Pick<Row, "cls_sector" | "cls_industry" | "nse_industry">): string | null {
+  if (r.cls_sector && (NSE_SECTORS as readonly string[]).includes(r.cls_sector)) return r.cls_sector;
+  return nseLevels(r.cls_industry ?? r.nse_industry)?.sector ?? null;
+}
 
-/** Broad sectors of the whole market: cap-weighted move and total market cap, largest first (every sector, grouped into about twenty). */
+/** NSE's sectors across the whole market: cap-weighted move and total market cap, largest first. A company NSE's lists do not file is left out. */
 export function sectorBoard(rows: readonly Row[]): { sector: string; move: number; cap: number; n: number }[] {
   const by = new Map<string, Row[]>();
-  for (const r of rows) if (trade(r) && (r.market_cap ?? 0) >= 100 && Math.abs(r.change_pct as number) <= MAX_MOVE) { const k = broadSector(r.sector); by.set(k, [...(by.get(k) || []), r]); }
+  for (const r of rows) {
+    if (!trade(r) || (r.market_cap ?? 0) < 100 || Math.abs(r.change_pct as number) > MAX_MOVE) continue;
+    const k = nseSectorOf(r);
+    if (k) by.set(k, [...(by.get(k) || []), r]);
+  }
   return [...by.entries()].map(([sector, rs]) => ({ sector, move: weightedMove(rs) as number, cap: rs.reduce((a, r) => a + (r.market_cap as number), 0), n: rs.length })).sort((a, b) => b.cap - a.cap);
 }
 

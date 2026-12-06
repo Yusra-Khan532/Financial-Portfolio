@@ -109,7 +109,7 @@ describe("chips", () => {
   });
   it("no chip names the retired score", () => {
     const f = parseState(new URLSearchParams("cap=Large&omin=50&ovr=high&iql=strong&top=10&zmin=60&pl=strong"), "advanced").filters;
-    expect(chipsFor(f).map((c) => c.label)).toEqual(["Market cap: Large", "Total Fundamental Score: 60 or more", "Prism rating: Strong"]);   // the Prism ones only
+    expect(chipsFor(f).map((c) => c.label)).toEqual(["Market cap: Large", "Total Fundamental Score: 60 or more", "FinLit Prism: Strong"]);   // the Prism ones only
   });
 });
 
@@ -303,7 +303,7 @@ describe("technical view bands", () => {
 describe("Prism chips, address and summary", () => {
   it("one removable chip each for the labels, the rated switch and each Prism range", () => {
     const f = emptyFilters(); f.labels = ["HEALTHY", "STRONG"]; f.rated = true; f.ranges.z = { min: 60, max: null }; f.ranges.zr = { min: null, max: 40 };
-    expect(chipsFor(f).map((c) => c.label)).toEqual(["Total Fundamental Score: 60 or more", "Prism Risk: 40 or less", "Prism rating: Strong, Healthy", "Only companies rated by Prism"]);
+    expect(chipsFor(f).map((c) => c.label)).toEqual(["Total Fundamental Score: 60 or more", "Prism Risk: 40 or less", "FinLit Prism: Strong, Healthy", "Only companies rated by Prism"]);
     expect(chipsFor(removeChip(removeChip(f, "labels"), "rated")).map((c) => c.id)).toEqual(["range:z", "range:zr"]);
   });
   it("round-trips through the address and ignores junk", () => {

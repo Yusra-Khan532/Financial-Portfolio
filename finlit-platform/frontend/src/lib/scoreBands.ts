@@ -70,6 +70,8 @@ export type BadgeView =
 export function badgeView(plan: Plan, admin: boolean, prism: PrismInput): BadgeView {
   if (badgeFor(plan, admin) === "none") return { kind: "locked" };
   if (prism.kind === "none") return { kind: "prism-none" };
+  // task #542 (item 52): the server refused the score (the open example company shows the report, not its score): the locked teaser, never a bare "—"
+  if (prism.kind === "locked") return { kind: "locked" };
   if (prism.kind !== "report") return { kind: "none" };
   if (prism.final == null || prism.status === "NOT RATED") return { kind: "prism-none" };
   return { kind: "prism", score: prism.final, word: prism.word, band: prismWordBand(prism.final, prism.word), provisional: prism.status === "PROVISIONAL" };

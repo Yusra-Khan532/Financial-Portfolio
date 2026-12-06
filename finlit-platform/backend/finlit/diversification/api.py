@@ -37,7 +37,7 @@ MAX_STOCKS = 100
 CACHE_SECONDS = 6 * 3600
 STYLE_TILT_TIER = "gold"            # FinLit Prism parts are a Gold feature on the screener; the tilt is derived from them
 PRISM_STATUSES = ("RATED", "PROVISIONAL")
-TILT_LOCKED = {"locked": STYLE_TILT_TIER, "reason": "The style tilt is built from FinLit Prism ratings, which are part of the Gold plan."}
+TILT_LOCKED = {"locked": STYLE_TILT_TIER, "reason": "The style tilt is built from Prism scores, which are part of the Gold plan."}
 
 
 class DiversificationIn(BaseModel):

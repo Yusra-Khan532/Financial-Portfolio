@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 from ..screener.data import get_table
 from . import engine, history, savedlists, service
 from .registry import ALL, BY_ID, DISCLAIMER, FEATURED_GROUPS, GROUPS, Preset, render_card
+from .sectorread import CORNER_NAMES
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/screener/presets")
@@ -722,8 +723,9 @@ def _board(rows: List[dict], tests: Dict[str, object]) -> List[dict]:
         if not _passes(r, tests, "ind"):
             continue
         slug = r.get("sr_slug") or ""
+        # task #542 (item 67): the box is named from its code (CORNER_NAMES), so a list stored before "Behind and slipping" was renamed reads "Behind and slowing"
         b = by.setdefault(slug, {"slug": slug or None, "name": r.get("sr_industry") or "No sector reading", "n": 0, "corner": r.get("sr_corner"),
-                                 "rotation": (r.get("sr_rotation") or "").split(" · ")[0] or None, "pulse": r.get("sr_pulse"), "pulseCode": r.get("sr_pulse_code")})
+                                 "rotation": CORNER_NAMES.get(r.get("sr_corner") or "") or (r.get("sr_rotation") or "").split(" · ")[0] or None, "pulse": r.get("sr_pulse"), "pulseCode": r.get("sr_pulse_code")})
         b["n"] += 1
     return sorted(by.values(), key=lambda b: (b["slug"] is None, -b["n"], str(b["name"])))
 

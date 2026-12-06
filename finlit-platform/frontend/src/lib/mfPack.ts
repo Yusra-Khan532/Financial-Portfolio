@@ -1,5 +1,6 @@
 // The MF portfolio's risk answer types (/api/me/mf-portfolio/risk) and the fund names and tags the page writes. The tiles, cards and sentences of the
 // rebuilt page (task #183 part 2) are in lib/mfTop.ts and mf/pack/*. Describes; never advice. Information only, not investment advice.
+import { displayName, isShouting } from "./displayName";
 export type BetaBand = { key: "less" | "defensive" | "similar" | "more" | "high" | "very_high"; word: string } | null;
 /** Task #183: each fund against its own category's benchmark, past year of weekly closes (server: mfportfolio/bench.py). */
 export type FundOwn = {
@@ -25,12 +26,11 @@ export type MfRisk = {
   own?: { from: string; to: string; list: MfOwnList } | null;
 };
 
-const ACRONYMS = new Set(["SBI", "HDFC", "ICICI", "UTI", "DSP", "PPFAS", "IDFC", "LIC", "HSBC", "ITI", "JM", "PGIM", "WOC", "NJ", "IDBI", "BOI", "ELSS", "ETF", "PSU", "IT", "ESG", "MNC", "US"]);
 /** The same short name the server writes (mfportfolio.risk.short_name): "HDFC Flexi Cap Fund - Growth Option - Direct Plan" -> "HDFC Flexi Cap",
  *  "ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund)" -> "ICICI Prudential Large Cap", "SBI SMALL CAP FUND" -> "SBI Small Cap". */
 export function shortFund(n: string | null | undefined): string {
   let s = (n || "").split(" - ")[0].replace(/\s*\([^)]*\)/g, "").trim().replace(/\s+(fund|scheme)$/i, "").trim();
-  if (s && s === s.toUpperCase() && /[A-Z]/.test(s)) s = s.split(/\s+/).map((w) => (ACRONYMS.has(w) ? w : w.charAt(0) + w.slice(1).toLowerCase())).join(" ");
+  if (s && isShouting(s)) s = displayName(s);   // task #542 (item 12): the one display helper, its one list of short forms
   return s;
 }
 /** Task #493 (C4): a fund's name in the Mix & overlap answer. The server gives one row per scheme, its plans, options and folios added up, labelled

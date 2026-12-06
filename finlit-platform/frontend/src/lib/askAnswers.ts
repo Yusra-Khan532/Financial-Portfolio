@@ -295,9 +295,9 @@ const risk: Fn = (sym, d) => {
 // Task #283: FinLit Prism is FinLit's only company score. The score questions point to the company's Prism rating (Gold); no other score is quoted.
 const prismPage = (sym: string) => `/prism/${encodeURIComponent(sym)}`;
 const scoreNow: Fn = (sym) => out([`${sym}'s company score on FinLit is FinLit Prism: a score out of 100 for its financial health, built from four parts (Growth & Profitability, Valuation, Quality and Risk), with two technical views shown beside it.`,
-  "FinLit Prism comes with a plan that has it (Gold); its rating, parts and status are on the company's Prism page."], { to: prismPage(sym), label: "Open its FinLit Prism rating" });
+  "FinLit Prism comes with a plan that has it (Gold); its rating, parts and status are on the company's Prism page."], { to: prismPage(sym), label: "Open its FinLit Prism page" });
 const scoreChange: Fn = (sym) => out([`How ${sym}'s FinLit Prism score has moved is on its company report, under "How the scores have moved", on a plan that has FinLit Prism (Gold).`,
-  "Each stored Prism rating carries its date, so the change is read from one stored rating to the next."], { to: report(sym, "#prism"), label: "See how the scores have moved" });
+  "Each stored Prism score carries its date, so the change is read from one stored score to the next."], { to: report(sym, "#prism"), label: "See how the scores have moved" });
 const actions: Fn = (sym, d) => {
   const a: J[] = d.events?.actions ?? [];
   const pick = (re: RegExp) => a.filter((x) => re.test(x.type ?? ""));

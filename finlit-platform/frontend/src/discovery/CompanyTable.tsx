@@ -58,7 +58,7 @@ export function Prism({ r, locked }: { r: Pick<DRow, "pr" | "pl">; locked?: bool
 }
 /** A reading this plan does not include: a small "Gold" tag, never "Not rated" (SPEC §11). */
 export function Locked() {
-  return <Link to="/pricing" className="dsc-lock" title="FinLit Prism and the technical views are part of Gold">Gold</Link>;
+  return <Link to="/plans" className="dsc-lock" title="FinLit Prism and the technical views are part of Gold">Gold</Link>;
 }
 
 /** Developer file 53 (founder, 27 Nov 2026, 7:36 pm: "in the tables on the Discover page we need proper segregation/separation"): the twelve columns ran
@@ -293,7 +293,7 @@ function Tile({ l, v, sub, cls }: { l: ReactNode; v: ReactNode; sub?: ReactNode;
   return <div className="dsc-dt"><span>{l}</span><b className={cls}>{v}</b>{sub ? <small>{sub}</small> : null}</div>;
 }
 function LockTile({ l }: { l: ReactNode }) {
-  return <div className="dsc-dt dsc-lk"><span>{l}</span><b><LockIcon />Part of Gold</b><small><Link to="/pricing">See plans →</Link></small></div>;
+  return <div className="dsc-dt dsc-lk"><span>{l}</span><b><LockIcon />Part of Gold</b><small><Link to="/plans">See plans →</Link></small></div>;
 }
 const trCls = (v: string | null) => (!v ? "" : /up/i.test(v) && !/down/i.test(v) ? "up" : /down/i.test(v) ? "down" : "");
 

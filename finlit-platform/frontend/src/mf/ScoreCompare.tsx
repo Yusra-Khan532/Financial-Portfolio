@@ -3,6 +3,7 @@
 import { Link } from "react-router";
 import { useUI } from "../lib/ui";
 import { Icon } from "../lib/icons";
+import { OwnModelMark } from "../components/OwnModelMark";
 import { MF_METHOD_URL, MF_SCORE_COMPLIANCE, MF_SCORE_NAME, bandOf, scoreText, wordBand, wordPos, useScores, type ScoreItem } from "../lib/mfScore";
 import { LEVEL_TOLERANCE, PILLARS, compareTo, compareWords, useManyHistory } from "../lib/mfScoreUp";
 import { Radar } from "./Radar";
@@ -59,7 +60,7 @@ export function ScoreCompare({ codes, names = [] }: { codes: number[]; names?: s
   const passive = !locked && its.some((i) => i?.group === "OT-PASSIVE");
   return (
     <section className="card mf-card mfs-cmpcard mfu" aria-label={`${MF_SCORE_NAME}, side by side`}>
-      <div className="card-h"><h3><span className="ci"><Icon name="quality" /></span>{MF_SCORE_NAME}</h3><Link className="mf-linkbtn" to={MF_METHOD_URL}>What the score means</Link></div>
+      <div className="card-h"><h3><span className="ci"><Icon name="quality" /></span>{MF_SCORE_NAME}<OwnModelMark /></h3><Link className="mf-linkbtn" to={MF_METHOD_URL}>What the score means</Link></div>
       {!locked && its.some((i) => i?.final != null) && (
         <div className="mfu-cmptop">
           <div className="mfu-rings">{codes.map((c, i) => <div key={c}><ScoreRing score={its[i]?.final ?? null} label={its[i]?.label ?? null} size={92} /><small style={{ color: COLORS[i] }}>{nm[i]}</small></div>)}</div>

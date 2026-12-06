@@ -172,11 +172,13 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
     const heads = [...document.querySelectorAll(".mfs-table thead th")].map((th) => th.textContent!.trim());
     expect(heads[0]).toMatch(/Fund/); expect(heads[1]).toMatch(/^Mutual Fund Score/);
-    await waitFor(() => expect(document.querySelector(".mfs-table tbody tr td.mfs-hs")!.textContent).toMatch(/72\.1.*Healthy/));
+    // task #542 (item 54): the one score badge, a whole number (72.1 reads 72) then the word
+    await waitFor(() => expect(document.querySelector(".mfs-table tbody tr td.mfs-hs .sbx")!.textContent).toBe("72Healthy"));
     cleanup(); st.gold = false; st.calls = [];
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
     expect(document.querySelector(".mfs-table tbody tr td.mfs-hs .ico, .mfs-table tbody tr td.mfs-hs svg")).toBeTruthy();
     expect(document.querySelector(".mfs-table tbody")!.textContent).not.toMatch(/72\.1/);
+    expect(document.querySelector(".mfs-table tbody .sbx")).toBeNull();   // task #542: no badge, so no value, below Gold
     expect(st.calls.some((c) => c.startsWith("/api/mf/scores"))).toBe(false);
   });
   it("C-10 a tick box before each fund name; the compare bar appears under the table (up to 4)", async () => {

@@ -112,7 +112,7 @@ function CompanyView({ symbol, statement, picker }: { symbol: string; statement:
           <div className="pzr-ico"><Icon name="prism" /></div>
           <h3>No {PRISM_NAME} rating for {symbol} yet</h3>
           <p>It is calculated from the company's latest filings and prices; this usually takes under half a minute. {statementWord(statement)} statements.</p>
-          <button type="button" className={buttonClass("prism", "md")} disabled={!!down} onClick={() => run(false)}><Icon name="prism" />Generate the Prism rating</button>
+          <button type="button" className={buttonClass("prism", "md")} disabled={!!down} onClick={() => run(false)}><Icon name="prism" />Generate the Prism score</button>
           <p className="pzr-note">{PRISM_NOTE}</p>
         </div>
       )}

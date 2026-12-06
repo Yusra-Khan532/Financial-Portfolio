@@ -252,7 +252,7 @@ export function StyleTiltPack({ tilt, nameOf = (s) => s }: { tilt: StyleTilt | u
   const rated = tilt.parts.some((p) => p.avgPercentile != null);
   return (
     <Section id="eq-style" hide title="Style tilt" help="Where the average share in your list ranks among all the companies FinLit Prism rates, part by part: size, value, quality and momentum." how="The darker band in the middle reads as typical; each part says which way is higher." sub="Where the list's average share ranks among all companies FinLit Prism rates. The darker band, 35th to 65th, reads as typical.">
-      {!rated ? <p className="sp-note">None of these shares has a Prism rating yet, so there is no style tilt to show.</p> : <>
+      {!rated ? <p className="sp-note">None of these shares has a Prism score yet, so there is no style tilt to show.</p> : <>
         <ul className="eq-tilt">{tilt.parts.map((p) => { const at = p.avgPercentile; return (
           <li key={p.part}><span>{p.part.replace(/ technical view$/i, " trend").replace(/^Short-term trend|^Long-term trend/, (x) => x)}{/^valuation/i.test(p.part) ? <small className="eqv-tilt-h">higher = cheaper</small> : /^risk/i.test(p.part) ? <small className="eqv-tilt-h">higher = safer</small> : null}</span>
             <span className="eq-tt" aria-hidden="true"><i className="band" />{at != null && <b style={{ left: `${at}%` }} />}</span>

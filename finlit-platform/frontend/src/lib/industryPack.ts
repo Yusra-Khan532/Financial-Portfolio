@@ -71,13 +71,21 @@ export function topCards(p: IndustryPage, y: IndustryYear | undefined, rot: Rota
 
 // ------------------------------------------------------------------------------------------------ Where it is in the cycle
 export const CYCLE_STEPS: StateKey[] = ["sold_off", "bouncing", "rising", "losing"];
-/** Each step's note: "· FINANCE IS HERE", "· next in the cycle", "· if the bounce breaks". */
+/** Task #542 (item 59b): the stage after the current one, worded the same on the company page and the industry page. It is a stage that can follow, not a
+ *  forecast ("next in the cycle" read as one on a stock's page, and the industry page said "usually next"). */
+export const CAN_COME_NEXT = "can come next";
+/** Task #542 (item 59e): the states in the cycle's order, as Sector Pulse lists them: Below trend, the deep fall and Bouncing back (a kind of it), Rising
+ *  together, Losing steam, then No clear signal. The legends of the company page and the industry page both use it. */
+export const STATE_LEGEND: StateKey[] = ["sold_off", "crash", "bouncing", "rising", "losing", "no_signal"];
+/** Task #542 (item 59d): the cycle stage a state sits on. The bounce after a deep fall is a kind of Bouncing back; No clear signal is between stages (null). */
+export const cycleStep = (k: StateKey): StateKey | null => (k === "crash" ? "bouncing" : CYCLE_STEPS.includes(k) ? k : null);
+/** Each step's note: "· FINANCE IS HERE", "· can come next", "· if the bounce breaks". */
 export function cycleNotes(p: IndustryPage): Record<string, string> {
-  const k = keyOf(p), here = k === "crash" ? "bouncing" : k, i = CYCLE_STEPS.indexOf(here as StateKey), name = short(p.name).toUpperCase();
+  const here = cycleStep(keyOf(p)), i = here ? CYCLE_STEPS.indexOf(here) : -1, name = short(p.name).toUpperCase();
   const out: Record<string, string> = {};
-  if (i < 0) return out;
+  if (!here || i < 0) return out;
   out[here] = `${name} IS HERE`;
-  out[CYCLE_STEPS[(i + 1) % 4]] = "next in the cycle";
+  out[CYCLE_STEPS[(i + 1) % 4]] = CAN_COME_NEXT;
   if (here === "bouncing") out.losing = "if the bounce breaks";
   if (here === "rising") out.sold_off = out.sold_off ?? "";
   return out;

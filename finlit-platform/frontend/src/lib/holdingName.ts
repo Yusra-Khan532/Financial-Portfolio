@@ -6,13 +6,11 @@
 //                 (ITC, NTPC, NHPC, SRF, ONGC, SAIL, TCS, HPCL …), "of", "and", "the" lower case inside a name.
 //   holdingShort  the short name for chips, tables and sentences (shortCo: no Ltd/Limited, long names cut to two or three words), with the few
 //                 well-known short forms the market uses (Oil & Natural Gas Corporation → ONGC).
-import { nameCase, shortCo } from "../portfolio/shared/words";
+import { shortCo } from "../portfolio/shared/words";
+import { displayName } from "./displayName";
 
-/** Words that are abbreviations: they stay in capitals whatever case the fund file used (developer file 32, Mix 2; the preview's list). */
-export const ABBREV = new Set(("ITC NHPC NTPC SRF LNG HDFC ICICI SBI LIC BHEL ONGC GAIL IRCTC NMDC PI KPR CMS ABB MRF UPL ACC BEL BPCL HPCL IOC IGL MGL NCC RBL IDFC HCL TCS AU " +
-  "ESAB RHI CG KEI JSW JK SKF ZF TTK EID GE TD T&D IPCA SBFC CSB PB DLF PVR IRB MOIL NBCC SJVN RVNL IRFC HUDCO REC PFC BSE CDSL MCX CAMS HAL BDL GRSE DCB IIFL LG " +
-  "MIM BLW HSBC KFIN NSE CESC GMR IEX LTIM TVS DOMS PNB IDBI UCO BOB AIA VIP KNR PNC EPL PTC GHCL TTML ZEE NLC MMTC KIMS SAIL INOX ICRA CRISIL NIIT MTAR " +
-  "LT IT BSES CCL GNFC GSFC GSPL KEC NOCIL PCBL RITES SIS TBO UTI").split(" "));
+/** Words that are abbreviations: the one list of lib/displayName (task #542 item 12), which this file used to keep for itself. */
+export { ABBREV } from "./displayName";
 
 /** Names whose usual short form is not their first words (the preview's map, keyed in lower case without Ltd/Limited). */
 const SHORT_FORM: Record<string, string> = {
@@ -26,19 +24,10 @@ const SHORT_FORM: Record<string, string> = {
   "amazon com inc": "Amazon", "alphabet inc a": "Alphabet", "alphabet inc": "Alphabet", "microsoft corp": "Microsoft", "netflix inc": "Netflix",
 };
 
-/** One word written in capitals in the file ("BANK", "(INDIA)", "AUTO-COMPONENTS") in name case, unless it is an abbreviation. */
-function wordCase(w: string): string {
-  if (ABBREV.has(w.replace(/[().,]/g, ""))) return w;
-  return w.toLowerCase().replace(/(^|[-(&./])(\p{L})/gu, (_, p: string, c: string) => p + c.toUpperCase());
-}
-
-/** The full name, cleaned: "EQ - BHARTI AIRTEL LTD." → "Bharti Airtel Ltd"; "Itc Limited" → "ITC Limited"; "Bank Of Baroda" → "Bank of Baroda". */
+/** The full name, cleaned: "EQ - BHARTI AIRTEL LTD." → "Bharti Airtel Ltd"; "Itc Limited" → "ITC Limited"; "Bank Of Baroda" → "Bank of Baroda".
+ *  The case is lib/displayName's (task #542 item 12); this adds only what a fund file puts round a name (the "EQ - " prefix, a closing full stop). */
 export function holdingName(raw: string | null | undefined): string {
-  let n = String(raw ?? "").replace(/\s+/g, " ").trim().replace(/^EQ\s*-\s*/i, "").replace(/\.$/, "").trim();
-  if (!n) return "";
-  const shouting = n === n.toUpperCase() && /\p{Lu}{3}/u.test(n);
-  n = n.split(" ").map((w) => (shouting ? wordCase(w) : ABBREV.has(w.toUpperCase()) && /^\p{Lu}\p{Ll}+$/u.test(w) && !/^(Ltd|It|Lt|Pi|Au|Ge|Cg|Jk|Lg|Pb|Td)$/.test(w) ? w.toUpperCase() : w)).join(" ");
-  return nameCase(n);
+  return displayName(String(raw ?? "").replace(/\s+/g, " ").trim().replace(/^EQ\s*-\s*/i, "").replace(/\.$/, "").trim());
 }
 
 /** The short name for a chip, a table row or a sentence: "HDFC Bank Limited" → "HDFC Bank"; "OIL AND NATURAL GAS CORPORATION LTD" → "ONGC". */

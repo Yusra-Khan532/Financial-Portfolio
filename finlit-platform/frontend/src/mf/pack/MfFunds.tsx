@@ -5,6 +5,7 @@
 // "Higher is better: …" line as the fund page's Score card, from lib/mfScore partLine; was "Strong = lower risk" / "Strong = cheaper"), words sort by rank
 // (Poor < Weak < Average/Fair < Healthy/Strong; the beta ranges in their order), a dash last both ways, the heading row pinned under the section bar, and
 // above 27 funds 25 rows then "Show all N funds ▾". The score is the Mutual Fund Score; its four parts the Score parts.
+import { FundScoreBadge } from "../../components/ScoreBadge";
 import { FilterRow, applyFilters, type Facet, type Picks } from "../../portfolio/kit/FilterRow";
 import { useMemo, useState, type ReactNode, useEffect } from "react";
 import { Link } from "react-router";
@@ -159,7 +160,7 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
     <tr key={h.id} className={TONE(s.label) === "b" ? "mff-weak" : undefined}>{fundCell(h, true)}
       {catCell(h, true)}
       {lots ? <HoldingRowCells p={lots} symbol={keyOf(h.id)} priceCell={navCell(h, "r x-c2 x-gs cg-h")} changeCell={null} /> : navCell(h)}
-      <td className="mff-sc mff-div">{s.final == null ? <span className="sp-note" title={s.reason || undefined}>{STATUS(s.status) || "No score"}</span> : <span className="mff-score"><b className={"mff-num " + TONE(s.label)}>{Math.round(s.final)}</b> <span className={"mff-w " + TONE(s.label)}>{cap(s.label)}</span></span>}</td>
+      <td className="mff-sc mff-div">{s.final == null ? <span className="sp-note" title={s.reason || undefined}>{STATUS(s.status) || "No score"}</span> : <FundScoreBadge score={s.final} label={s.label} size="sm" />}</td>
       {PARTS.map(([k], i) => <td key={k} className={"c" + (i === 0 ? " mff-div" : "")}>{s.parts ? <Word w={s.words?.[k] ?? null} n={s.parts[k]} /> : "–"}</td>)}
       <td className="mff-st mff-div">{s.status ? <span className={"mff-status " + (s.status === "RATED" ? "g" : "m")}>{STATUS(s.status)}</span> : "–"}
         {s.rank && <small className="mfp-sub">{s.rank.rank} of {s.rank.of} in category</small>}{s.inherited && <small className="mfp-sub">Growth plan's score</small>}</td>

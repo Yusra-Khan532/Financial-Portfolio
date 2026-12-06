@@ -56,7 +56,7 @@ export function reasonOf(item: PrismReviewItem | undefined): string | undefined 
 export function cardSummary(name: string, r: PrismLatest["rating"], parts: CardPart[], a: TechAssessment | null, review?: PrismLatest["review"]): Pointer[] {
   const out: Pointer[] = [];
   const o = OVERALL[r.label];
-  if (r.status === "NOT RATED" || r.final == null || !o) out.push({ head: "Overall", band: FLAG, tone: "na", group: "score", text: `${name} has no overall FinLit Prism rating at the moment: too little of the data it needs is available.` });
+  if (r.status === "NOT RATED" || r.final == null || !o) out.push({ head: "Overall", band: FLAG, tone: "na", group: "score", text: `${name} has no Prism score at the moment: too little of the data it needs is available.` });
   else out.push({ head: "Overall", fig: figure(r.final), band: `${LABEL_WORD[r.label]} · ${r.status === "PROVISIONAL" ? "Provisional" : "Rated"}`,
     tone: toneOf(r.final), group: "score", more: OVERALL_DETAIL,
     text: `${name}'s business and finances read as ${o[0]}: ${o[1]}.${r.status === "PROVISIONAL" ? " A first view: some of the data it needs is missing." : ""}`, key: `read as ${o[0]}` });
@@ -226,7 +226,7 @@ export function PrismAiSummary({ symbol, name, r, parts, a, scoredAt, review }: 
             {state.kind === "done" || state.kind === "empty" ? "Summarise again" : "Summarise"}</button>}
       </div>
       {!hidden && state.kind !== "idle" && (
-        <div className="pai2-out" role="region" aria-label={`AI summary of the FinLit Prism rating of ${name}`}>
+        <div className="pai2-out" role="region" aria-label={`AI summary of FinLit Prism for ${name}`}>
           {state.kind === "writing" && (state.text ? <AnswerText text={state.text} plain /> : null)}
           {state.kind === "done" && <>
             <AnswerText text={state.text} plain />
