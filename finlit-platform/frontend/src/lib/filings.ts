@@ -3,6 +3,7 @@
 // generic "General Updates" / "Updates" categories), with cleaned titles, the latest filing in each group and the "In simple words" line.
 // Pure functions; the section is stock/NewsSection.tsx. Every word describes what was filed; nothing advises.
 import type { Action, Announcement } from "./api";
+import { unwrapQuotes } from "./format";
 
 export type GroupKey = "res" | "div" | "inv" | "ord" | "shr" | "oth";
 // short: the one-line filing row's label (QA of 23 Nov, task #328: "Investor calls & presentations" wrapped the row onto two lines); the filter
@@ -46,10 +47,7 @@ export function cleanTitle(text: string): string {
   let t = (text || "").replace(/\s+/g, " ").trim();
   t = t.replace(/^.*?\b(?:Limited|Ltd\.?)\s+has\s+(?:informed|intimated)\s+the\s+Exchange\s*(?:about|regarding|that)?\s*[-:,]?\s*/i, "")
        .replace(/^.*?\b(?:Limited|Ltd\.?)\s+has\s+submitted\s+to\s+the\s+Exchange\s*,?\s*/i, "");
-  const quoted = /^['"‘“]/.test(t);
-  t = t.replace(/^['"‘“]+/, "");
-  if (quoted) t = t.replace(/['"’”]+(\.?)$/, "$1");                 // the closing quote of a quoted subject ("…Basis'." -> "…Basis.")
-  t = t.trim();
+  t = unwrapQuotes(t);                 // a quoted subject ("'…Basis'." -> "…Basis."), doubled quotes too (task #542)
   t = t.replace(/^the\s+/i, "");
   t = t.replace(/\b\d{6,}\b/g, (n) => indian(Number(n)));
   return t ? t[0].toUpperCase() + t.slice(1) : t;

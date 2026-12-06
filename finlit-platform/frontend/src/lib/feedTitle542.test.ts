@@ -2,6 +2,9 @@
 // sentence case, no trailing full stop, no wrapping quotes, and a long or server-cut title ends at a word with "…".
 import { describe, expect, it } from "vitest";
 import { TITLE_CLIP, headline, tidyTitle } from "./feed";
+import { cleanTitle } from "./filings";
+import { unwrapQuotes } from "./format";
+import { split } from "./marketEvents";
 
 describe("task #542 item 23: tidyTitle", () => {
   it("drops wrapping quotes and the trailing full stop", () => {
@@ -53,5 +56,27 @@ describe("task #542 item 23: tidyTitle", () => {
     expect(out.endsWith("…")).toBe(true);
     expect(tidyTitle("'Board meeting outcome'")).toBe("Board meeting outcome");   // a whole quoted title is unchanged
     expect(tidyTitle("Company's AGM notice")).toBe("Company's AGM notice");         // an apostrophe is never taken for a quote
+  });
+});
+
+describe("task #542 follow-up: wrapping quote marks go wherever filing titles are cleaned", () => {
+  const HGS = "HGS (India) Limited has informed the Exchange regarding ''Regulation 8(2) of the SEBI (Prohibition of Insider Trading) Regulations, 2015.''";
+  const BARE = "Regulation 8(2) of the SEBI (Prohibition of Insider Trading) Regulations, 2015";
+  it("the HGS filing seen live reads without its doubled quotes on News sentiments and News & filings", () => {
+    expect(headline({ title: HGS, category: "Updates" })).toBe(BARE);
+  });
+  it("…and in the company's filings list and the market events table", () => {
+    expect(cleanTitle(HGS)).toBe(BARE + ".");
+    expect(split({ description: HGS, category: "Updates" }).what).toBe(BARE + ".");
+  });
+  it.each([
+    ["'Abc def'", "Abc def"], ['"Abc def"', "Abc def"], ["‘Abc def’", "Abc def"], ["“Abc def”", "Abc def"], ["''Abc def''", "Abc def"],
+    ["'Abc def'.", "Abc def."], ["“Abc def", "Abc def"], ["Abc def", "Abc def"],
+  ])("unwrapQuotes(%s) is %s", (raw, out) => { expect(unwrapQuotes(raw)).toBe(out); });
+  it("quotes inside a title, and apostrophes, stay", () => {
+    expect(unwrapQuotes('"Abc" and "Def"')).toBe('"Abc" and "Def"');
+    expect(unwrapQuotes("'Company's results'")).toBe("Company's results");
+    expect(unwrapQuotes("'Meeting with investors' representatives'")).toBe("Meeting with investors' representatives");
+    expect(unwrapQuotes("Outcome of 'the Board' meeting")).toBe("Outcome of 'the Board' meeting");
   });
 });
