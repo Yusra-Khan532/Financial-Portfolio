@@ -1,7 +1,7 @@
 // FII / DII page maths: pure functions over the Flows payload (ranges, cumulative lines, moving averages, percentile of a day, streak
 // history, absorption of selling, calendar grids, monthly tables, plain-language summary, CSV). Nothing here estimates a missing figure:
 // a null stays null, and every function says what it did with gaps. Tested in flowsMath.test.ts.
-import type { Flows, FlowDay, Period } from "./flows";
+import type { BasisSide, Flows, FlowDay, Period, SeriesKey, Side } from "./flows";
 import { MINUS, dateIN, dateFormat, fmtDate } from "./format";
 
 export type SideKey = "fii" | "dii";
@@ -254,8 +254,32 @@ export function sortDays(days: FlowDay[], key: SortKey, asc: boolean): FlowDay[]
 }
 export function toCsv(days: FlowDay[]): string {
   const c = (v: number | null | undefined) => (v == null ? "" : String(v));
-  const rows = days.map((d) => [d.d, c(d.fii.buy), c(d.fii.sell), c(d.fii.net), c(d.dii?.buy), c(d.dii?.sell), c(d.dii?.net), c(combined(d))].join(","));
-  return ["Date,FII buy (Rs crore),FII sell (Rs crore),FII net (Rs crore),DII buy (Rs crore),DII sell (Rs crore),DII net (Rs crore),Combined net (Rs crore)", ...rows].join("\n") + "\n";
+  const src = (x: Side | null | undefined) => (x?.net != null && x.src ? SRC_SHORT[x.src] : "");
+  const rows = days.map((d) => [d.d, c(d.fii.buy), c(d.fii.sell), c(d.fii.net), c(d.dii?.buy), c(d.dii?.sell), c(d.dii?.net), c(combined(d)), src(d.fii), src(d.dii)].join(","));
+  return ["Date,FII buy (Rs crore),FII sell (Rs crore),FII net (Rs crore),DII buy (Rs crore),DII sell (Rs crore),DII net (Rs crore),Combined net (Rs crore),FII source,DII source", ...rows].join("\n") + "\n";
+}
+
+// ------------------------------------------------------------------------------------------------------------- source and basis of a total (task #564)
+/** Short names of the three sources a day's figure can come from. */
+export const SRC_SHORT: Record<SeriesKey, string> = { nse: "NSE provisional", nsdl: "NSDL", manual: "Entered from NSE report" };
+/** "NSE provisional" for a total from one source; "Mixed: NSE provisional 19, NSDL 1" when it adds up more than one; null with no sessions or no basis (older payloads). */
+export function basisShort(b: BasisSide | null | undefined): string | null {
+  const got = (["nse", "nsdl", "manual"] as SeriesKey[]).map((k) => [k, b?.sessions?.[k] ?? 0] as const).filter(([, n]) => n > 0);
+  if (!got.length) return null;
+  return got.length === 1 ? SRC_SHORT[got[0][0]] : `Mixed: ${got.map(([k, n]) => `${SRC_SHORT[k]} ${n}`).join(", ")}`;
+}
+/** The source of each month in the table, consecutive months of the same single source run together ("Jun 2026 to Oct 2026: NSDL"); a month that
+ * mixes sources stands alone with its counts. Oldest first. */
+export function monthSources(monthly: Flows["monthly"], s: SideKey): { from: string; to: string; label: string; mixed: boolean }[] {
+  const out: { from: string; to: string; label: string; mixed: boolean }[] = [];
+  for (const r of monthly) {
+    const b = r.basis?.[s], label = basisShort(b);
+    if (!label) continue;
+    const mixed = Object.values(b?.sessions ?? {}).filter((n) => (n ?? 0) > 0).length > 1, last = out[out.length - 1];
+    if (last && !mixed && !last.mixed && last.label === label) last.to = r.m;
+    else out.push({ from: r.m, to: r.m, label, mixed });
+  }
+  return out;
 }
 
 // ------------------------------------------------------------------------------------------------------------- plain-language summary
