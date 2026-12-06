@@ -139,20 +139,23 @@ describe("Advanced stock screener (Gold)", () => {
   it("shows the Prism score with its word, the four parts and the two technical views in the site's words, and nothing of the FinLit IQ", () => {
     open();
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Advanced stock screener");
-    const h = heads();
-    expect(h).toEqual(expect.arrayContaining(["Prism score", "Growth", "Valuation", "Quality", "Risk", "Short term", "Long term"]));   // task #64, V-7; #504 S7: one-line headings
+    const h = heads().map((x) => x?.replace(/\s*from the 4 pillars →$/, ""));
+    expect(heads()).toContain("Prism Fundamental from the 4 pillars →");   // task #555 (A4): the line under it
+    // task #64, V-7; #504 S7: one-line headings; task #555 (A4): the total is "Prism Fundamental"
+    expect(h).toEqual(expect.arrayContaining(["Prism Fundamental", "Growth", "Valuation", "Quality", "Risk", "Short term", "Long term"]));
     expect(screen.getByRole("button", { name: /^Sort by Growth & Profitability/ })).toBeTruthy();   // the full name stays the button's name
-    expect(h.join("|").replace(/\bGrowth\b/, "")).not.toMatch(/Overall|Growth|Profit|Balance|Fundamental|^Technical$|Sector/);
+    expect(h.join("|").replace(/\bGrowth\b/, "").replace("Prism Fundamental", "")).not.toMatch(/Overall|Growth|Profit|Balance|Fundamental|^Technical$|Sector/);
     const r = rowOf("AAA").textContent!;
-    expect(r).toMatch(/85\s*Strong/); expect(r).toMatch(/\+55\s*Strong uptrend/); expect(r).toMatch(/\+30\s*Uptrend/);       // signed number first, then the word (V-6)
-    expect(rowOf("BBB").textContent).toMatch(/\+5\s*Sideways/); expect(rowOf("BBB").textContent).toMatch(/−35\s*Downtrend/);
+    // task #555 (A6): a trend shows its label only (the reading is in the tooltip)
+    expect(r).toMatch(/85\s*Strong/); expect(r).toMatch(/▲\s*Strong uptrend/); expect(r).toMatch(/▲\s*Uptrend/); expect(r).not.toMatch(/\+55|\+30/);
+    expect(rowOf("BBB").textContent).toMatch(/►\s*Sideways/); expect(rowOf("BBB").textContent).toMatch(/▼\s*Downtrend/);
     expect(rowOf("FFF").textContent).toMatch(/30\s*PoorProvisional/);
     expect(document.body.textContent?.toLowerCase()).not.toMatch(forbidden);   // the model's own "Buy" / "Hold" never reach the screen
     expect(screen.queryByRole("group", { name: "Growth & Profitability score" })).toBeNull();
     // task #504 (file 45, S17): FinLit Prism is one band over the score, the four parts and the two technical views (was a separate "Technical views" band)
     const cols = [...document.querySelectorAll("thead tr:not(.gh) th")];
     const under = (label: string) => { let at = 0; for (const th of document.querySelectorAll(".gh.tg-row th")) { const n = Number(th.getAttribute("colspan") || 1); if (th.textContent?.startsWith(label)) return cols.slice(at, at + n).map((c) => c.textContent?.replace(/[▲▼▾]/g, "").trim()); at += n; } return []; };
-    expect(under("FinLit Prism")).toEqual(["Prism score", "Growth", "Valuation", "Quality", "Risk", "Short term", "Long term"]);
+    expect(under("FinLit Prism")).toEqual(["Prism Fundamental from the 4 pillars →", "Growth", "Valuation", "Quality", "Risk", "Short term", "Long term"]);
     expect(under("Technical views")).toEqual([]);
   });
 
@@ -242,9 +245,9 @@ describe("Advanced stock screener (Gold)", () => {
 
   it("sorts on the Prism score, each part and each technical view, companies without a value last", () => {
     open("?size=50");
-    fireEvent.click(screen.getByRole("button", { name: "Sort by Prism score" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sort by Prism Fundamental" }));
     expect(symbols()).toEqual(["AAA", "BBB", "CCC", "FFF", "DDD", "EEE"]);
-    fireEvent.click(screen.getByRole("button", { name: "Sort by Prism score" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sort by Prism Fundamental" }));
     expect(symbols()).toEqual(["FFF", "CCC", "BBB", "AAA", "DDD", "EEE"]);
     fireEvent.click(screen.getByRole("button", { name: "Sort by Long term" }));
     expect(loc()).toContain("sort=prism_lt_score"); expect(symbols().slice(-2)).toEqual(["DDD", "EEE"]);
@@ -335,11 +338,13 @@ describe("Advanced stock screener: every plan below Gold gets the upgrade page",
     expect(rowOf("CCC").querySelector(".sxl-tag")).toBeNull();
   });
 
-  it("V-6: a technical cell leads with the signed number in a pill and a bar from the centre", () => {
+  // task #555 (A6) replaces V-6 (the signed number in a pill and a bar from the centre): the main table's trend cells show the same chip as every list
+  it("A6: a technical cell is the trend's label as a chip; the reading is in its tooltip", () => {
     open();
     const cell = rowOf("BBB").querySelectorAll(".pzs-tv")[1]!;
-    expect(cell.querySelector(".pzs-tp")!.textContent).toBe("−35");
-    const bar = cell.querySelector<HTMLElement>(".pzs-tb i")!;
-    expect(bar.style.left).toBe("32.5%"); expect(bar.style.width).toBe("17.5%");     // −35: from 32.5% up to the centre
+    expect(cell.querySelector(".fl-tl")!.className).toBe("fl-tl lo");
+    expect(cell.textContent).toBe("▼ Downtrend");
+    expect(cell.getAttribute("title")).toMatch(/^Long term: Downtrend \(reading −35 on a scale of −100 to \+100\)/);
+    expect(cell.querySelector(".pzs-tb")).toBeNull();
   });
 });

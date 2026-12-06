@@ -98,12 +98,18 @@ describe("item 53: the locked advanced-screener sample table has fixed column wi
   });
 });
 
+// Task #555 (advanced-screener v6, A4/A8) names the Prism score column "Prism Fundamental"; the pack's own words for its Prism change column say how that
+// score moved. These two descriptions are the only place the phrase may appear.
+const PACK_555 = ["Prism Fundamental score moved in the last month", "Prism Fundamental score moved over the last month"];
 describe("item 55: one name per model", () => {
   it("no visible string calls FinLit Prism a 'Fundamental rating', 'Prism rating', 'Prism Fundamental score' or 'Cumulative fundamental score'", () => {
     const hits: string[] = [];
     for (const f of files(ROOT)) {
       const src = readFileSync(f, "utf8").split("\n").filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l)).join("\n");
-      for (const m of src.matchAll(/(["'`>])([^"'`<>\n]*(Prism rating|[Ff]undamental rating|Prism Fundamental score|Cumulative fundamental score)[^"'`<>\n]*)(?=["'`<])/g)) hits.push(`${f.replace(ROOT, "")}: ${m[2].trim().slice(0, 80)}`);
+      for (const m of src.matchAll(/(["'`>])([^"'`<>\n]*(Prism rating|[Ff]undamental rating|Prism Fundamental score|Cumulative fundamental score)[^"'`<>\n]*)(?=["'`<])/g)) {
+        if (PACK_555.some((x) => m[2].includes(x))) continue;
+        hits.push(`${f.replace(ROOT, "")}: ${m[2].trim().slice(0, 80)}`);
+      }
     }
     expect(hits).toEqual([]);
   });

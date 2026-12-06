@@ -3,9 +3,8 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { useState } from "react";
-import { afterEach, describe, expect, it } from "vitest";
-import { ScreenNote, ScreenOptions } from "./ScreenView";
-import { SummaryLine } from "./ScreenParts";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { OptChips, ScreenNote, ScreenOptions } from "./ScreenView";
 import { FilingMenu, advChips } from "./AdvScreenFilters";
 import { DiscBlock } from "../ChartPanel";
 import { NO_BAR, barCount, barParams, type BarFilter, type PresetChip, type PresetDetail } from "../../../lib/presets";
@@ -31,23 +30,18 @@ describe("options in one line (row 5)", () => {
     fireEvent.click(screen.getByRole("button", { name: /^EV and batteries/ }));
     expect(screen.getByRole("button", { name: /^EV and batteries/ }).getAttribute("aria-pressed")).toBe("true");
   });
-  it("any other screen: 'Options', each option followed by its i", () => {
-    render(<ScreenOptions chips={[{ id: "include-provisional", label: "Include provisional", default: false, description: "Also lists Provisional ratings." }, { id: "all-caps", label: "All caps", default: false, description: "Also small and micro caps." }]} on={["all-caps"]} toggle={() => undefined} />);
+  it("any other screen: no 'Options' label (task #555, A7), each option followed by its i; the toolbar takes the same chips (OptChips)", () => {
+    const opts: PresetChip[] = [{ id: "include-provisional", label: "Include provisional", default: false, description: "Also lists Provisional ratings." }, { id: "all-caps", label: "All caps", default: false, description: "Also small and micro caps." }];
+    render(<ScreenOptions chips={opts} on={["all-caps"]} toggle={() => undefined} />);
     const g = screen.getByRole("group", { name: "Screen options" });
-    expect(g.querySelector(".psx-optk")!.textContent).toBe("Options");
+    expect(g.querySelector(".psx-optk")).toBeNull();
     expect([...g.querySelectorAll(".psx-opt1")].map((x) => x.textContent)).toEqual(["Include provisionali", "✓All capsi"]);
-  });
-});
-
-describe("the summary beside the list date (row 7)", () => {
-  it("names the uptrend, downtrend, near-high and Healthy or Strong counts of the list", () => {
-    render(<SummaryLine s={{ count: 62, held: 62, up: 24, down: 27, nearHigh: 11, highHeld: 60, sound: 18 }} />);
-    expect([...screen.getByLabelText("This list in brief").children].map((x) => x.textContent))
-      .toEqual(["24 of 62 in a long-term uptrend", "27 in a downtrend", "11 within 10% of the 52-week high", "18 rated Healthy or Strong"]);
-  });
-  it("an empty list or no summary shows nothing", () => {
-    const { container } = render(<><SummaryLine s={undefined} /><SummaryLine s={{ count: 0, held: 0, up: 0, down: 0, nearHigh: 0, highHeld: 0, sound: 0 }} /></>);
-    expect(container.textContent).toBe("");
+    cleanup();
+    const toggle = vi.fn();
+    const { container } = render(<span className="psx3-tr"><OptChips chips={opts.slice(0, 1)} on={[]} toggle={toggle} /></span>);
+    expect([...container.querySelectorAll(".psx3-tr > .psx-opt1")].map((x) => x.textContent)).toEqual(["Include provisionali"]);
+    fireEvent.click(screen.getByRole("button", { name: "Include provisional" }));
+    expect(toggle).toHaveBeenCalledWith("include-provisional");
   });
 });
 

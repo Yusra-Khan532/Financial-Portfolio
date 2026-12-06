@@ -40,12 +40,13 @@ describe("Ready-made screens strip (task #243, pack R)", () => {
     await screen.findAllByRole("tab");
     const strip = screen.getByRole("region", { name: "Ready-made screens" });
     expect(within(strip).getByRole("heading", { name: "Ready-made screens" })).toBeTruthy();
-    expect(strip.querySelector(".rms-hd p")!.textContent).toBe("Lists FinLit builds after every close. Pick one to see the companies on it and who joined.");
+    // task #555 (A1): no group is open at first, so the line says what a group click does
+    expect(strip.querySelector(".rms-hd p")!.textContent).toBe("Lists FinLit builds after every close. Pick a group and its first list opens below.");
     expect(strip.querySelector(".rms-upd")).toBeNull();   // task #504 (S9): the close is said once, in the page's status line
     expect(strip.querySelector(".rms-cw")).toBeNull();
   });
 
-  it("R2 (task #325 D2, file 25 row 9): every tab in one row, the featured first (crowned, light gold) in the pack's order, no Featured / More labels; Top rated open first", async () => {
+  it("R2 (task #325 D2, file 25 row 9): every tab in one row, the featured first (crowned, light gold) in the pack's order, no Featured / More labels; task #555 (A1): no group open at first", async () => {
     mount();
     await screen.findAllByRole("tab");
     const row = document.querySelector<HTMLElement>(".rms-tabs")!;
@@ -56,22 +57,25 @@ describe("Ready-made screens strip (task #243, pack R)", () => {
     // task #542 (item 9): no crown on any tab; the featured ones keep their gold frame (is-feat)
     for (const t of tabs.slice(0, 4)) { expect(t.className).toContain("is-feat"); expect(t.querySelector(".rms-shine, .rms-crown, svg")).toBeNull(); }
     for (const t of tabs.slice(4)) { expect(t.className).not.toContain("is-feat"); expect(t.querySelector(".rms-shine")).toBeNull(); }
-    expect(screen.getByRole("tab", { name: /Top rated/ }).getAttribute("aria-selected")).toBe("true");
+    expect(tabs.map((t) => t.getAttribute("aria-selected"))).toEqual(tabs.map(() => "false"));
+    expect(document.querySelector(".rms-cards")).toBeNull();
     expect(document.body.textContent).not.toMatch(/Trend|New highs|Featured/);
   });
 
-  it("R3, task #542 (items 9 and 46): each card is its name and →; no count line, Top 10 tag, crown or 'N pass'; the featured cards are framed in gold", async () => {
+  it("R3, task #542 (items 9 and 46) and #555 (A2): each card is its name and a pill; no count line, Top 10 tag, crown or 'N pass'; the featured cards are framed in gold", async () => {
     mount();
+    fireEvent.click(await screen.findByRole("tab", { name: /Top rated/ }));
     const top = (await screen.findByText("Top 10 large caps")).closest("button")!;
     expect(top.className).toContain("is-feat"); expect(top.className).not.toContain("is-top10");
     expect(top.querySelector(".rms-m, .rms-tag, .rms-crown, .rms-shine")).toBeNull();
-    expect(top.textContent).toBe("Top 10 large caps→");
     expect(top.getAttribute("title")).toBe("Top 10 large caps text");   // the screen's own text is still on the card
-    expect(top.querySelector(".rms-go")!.textContent).toBe("→");
+    const pill = top.querySelector(".rms-go.fl-cta")!;
+    expect(pill.getAttribute("aria-hidden")).toBe("true");
+    expect([...pill.children].map((c) => [c.className, c.textContent])).toEqual([["fl-cta-o", "Open list"], ["fl-cta-s", "Showing"], ["fl-cta-a", "→"]]);
     const both = screen.getByText("Strong on both").closest("button")!;
     expect(both.textContent).not.toMatch(/companies|pass/);
     fireEvent.click(screen.getByRole("tab", { name: /Momentum/ }));
-    expect(screen.getByText("Momentum leaders").closest("button")!.textContent).toBe("Momentum leaders→");
+    expect(screen.getByText("Momentum leaders").closest("button")!.querySelector(".fl-cta-o")!.textContent).toBe("Open list");
     fireEvent.click(screen.getByRole("tab", { name: /Safety/ }));
     expect(screen.getByText("Caution list").closest("button")!.className).not.toContain("is-feat");
     expect(document.querySelector(".rms-pv, .rms-start, .rms-star, .rms-rib, .rms-cbadge")).toBeNull();   // no First 3, Start here, star or badge block
@@ -84,8 +88,8 @@ describe("Ready-made screens strip (task #243, pack R)", () => {
     expect(screen.queryByRole("button", { name: /Show all/ })).toBeNull();
   });
 
-  it("the open screen's card has a gold rule and ●", async () => {
-    mount();
+  it("the open screen's card is marked (is-on, aria-pressed; task #555: its pill says Showing)", async () => {
+    mount("?preset=both");
     fireEvent.click((await screen.findByText("Top 10 large caps")).closest("button")!);
     expect(screen.getByTestId("loc").textContent).toContain("preset=t-large");
     cleanup();
@@ -93,12 +97,13 @@ describe("Ready-made screens strip (task #243, pack R)", () => {
     const card = (await screen.findByText("Momentum leaders")).closest("button")!;
     expect(screen.getByRole("tab", { name: /Momentum/ }).getAttribute("aria-selected")).toBe("true");   // its group opens
     expect(card.className).toContain("is-on"); expect(card.getAttribute("aria-pressed")).toBe("true");
-    expect(card.querySelector(".rms-go")!.textContent).toBe("●");
+    expect(card.querySelector(".fl-cta-s")!.textContent).toBe("Showing");
+    expect(document.querySelector(".rms-cards")!.className).not.toContain("fl-lit");   // a link to a list does not light the cards up
   });
 
   it("a card below the plan shows a lock and says 'Part of Gold' to a screen reader; a list not built yet shows no figure (task #542)", async () => {
     body = { ...LIST, groups: [{ id: "top-rated", name: "Top rated", featured: true, presets: [P("t", "Top 10 large caps", "top-rated", { top10: true, count: null }), P("l", "Strong on both", "top-rated", { locked: true, count: null })] }] };
-    mount();
+    mount("?preset=t");
     const unbuilt = (await screen.findByText("Top 10 large caps")).closest("button")!;
     expect(unbuilt.querySelector(".sr")!.textContent).toBe("Built after the close"); expect(unbuilt.getAttribute("title")).toBe("Built after the close. Top 10 large caps text");
     const locked = screen.getByText("Strong on both").closest("button")!;

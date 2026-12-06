@@ -21,9 +21,9 @@ const rows = ["AAA", "BBB", "CCC"].map((s, i) => ({ symbol: s, name: s + " Ltd",
 const wrap = (el: React.ReactNode) => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter>{el}</MemoryRouter></QueryClientProvider>);
 
 describe("screen views (task #325 D1)", () => {
-  it("the view choice is remembered; List + chart is the default", () => {
+  it("the view choice is remembered; Table is the default (task #555: a list opens in its table)", () => {
     localStorage.removeItem("finlit-screen-view");
-    expect(readScreenView()).toBe("list");
+    expect(readScreenView()).toBe("table");
     saveScreenView("charts"); expect(readScreenView()).toBe("charts");
     saveScreenView("table"); expect(readScreenView()).toBe("table");
   });
@@ -48,7 +48,7 @@ describe("screen views (task #325 D1)", () => {
     const sv = readFileSync(resolve(__dirname, "ScreenView.tsx"), "utf8"), lib = readFileSync(resolve(__dirname, "../../../lib/presets.ts"), "utf8");
     expect(lib).toContain("/api/screener/presets/${encodeURIComponent(id!)}/prices?range=");
     expect(sv).toContain('[["table", "Table"], ["list", "List + chart"], ["charts", "Charts"]]');
-    expect(sv).toContain('<th scope="col" className="psx-a-left psx3-spk">3 months</th>');
+    expect(sv).toContain('<th scope="col" className={"psx-a-left psx3-spk" + (banded ? " fl-gs" : "")}>3 months</th>');
     expect(sv).toContain("const CARDS = 12;");
   });
 });

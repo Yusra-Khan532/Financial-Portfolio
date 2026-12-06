@@ -7,7 +7,7 @@ import { ratingOfScore, trendWord, type Item } from "../../lib/scoreScreen";
 import { scoreBand } from "../../lib/scoreBands";
 import { PrismBadge } from "../ScoreBadge";
 import { LABEL_WORD, PRISM_STATUS_WORD, hasPrism, prismCell, prismReason } from "../../lib/scorePrism";
-import { formatSigned, trendTone } from "../../lib/trendTone";
+import { TrendChip, trendTitle } from "./TrendChip";
 
 /** The Prism score: the one score badge (components/ScoreBadge, task #542 item 54), "58 Average", the word in its band's colour (task #502 D2: the colour
  *  follows the word; Strong 80+, Healthy 65-79, Average 50-64, Weak 35-49, Poor below 35) and the status under it when it is not Rated; a company without
@@ -32,16 +32,11 @@ export const PrismPart = ({ r, v, gold }: { r: Item; v: number | null | undefine
  *  (never the model's own word). The pill's colour follows the same word, so the two never disagree. */
 export const PrismTrend = ({ r, score, gold, col }: { r: Item; score: number | null | undefined; gold: boolean; col: "st" | "lt" }) => {
   const word = trendWord(score);
-  if (word && score != null) {
-    // task #504 (file 45, S2/S4): the colour follows the view's own word on its -100..+100 scale (not the 0-100 Prism bands); round first, then sign (no "−0")
-    const v = Math.max(-100, Math.min(100, score)), tone = trendTone(score) ?? "flat", shown = formatSigned(score);
-    return (<span className="pzs-tv" title={`${word} (${shown} on a scale of ${MINUS}100 to +100)${r.prism_tech_at ? `, as of ${asOfText(r.prism_tech_at)}` : ""}`}>
-      <span className={"pzs-tp " + tone}>{shown}</span>
-      <span className="pzs-tb" aria-hidden="true"><i className={tone} style={{ left: `${v < 0 ? 50 + v / 2 : 50}%`, width: `${Math.abs(v) / 2}%` }} /></span>
-      <small>{word}</small></span>);
-  }
+  // task #555 (A6): the trend as its label only, the same chip as in every list's table; the reading is in the tooltip (the band from the unrounded reading)
+  if (word && score != null) return <span className="pzs-tv fl-tv" title={trendTitle(col === "st" ? "Short term" : "Long term", score) + (r.prism_tech_at ? `, as of ${asOfText(r.prism_tech_at)}` : "")}><TrendChip v={score} /></span>;
   const why = prismReason(r, gold, col);
-  return <span className="ssp na" title={why}>{prismCell(r, gold) === "locked" ? <Icon name="lock" /> : <>{MINUS}<small className="ss-why">Not calculated</small></>}<span className="sr">Not available: {why}</span></span>;
+  return prismCell(r, gold) === "locked" ? <span className="ssp na" title={why}><Icon name="lock" /><span className="sr">Not available: {why}</span></span>
+    : <span className="pzs-tv fl-tv" title={why}><TrendChip v={null} /><span className="sr">: {why}</span></span>;
 };
 export const Dash = ({ why }: { why: string }) => <span title={why}>{MINUS}<span className="sr"> not available: {why}</span></span>;
 export const med = (v: number | null) => (v == null ? null : nf(v, v % 1 ? 1 : 0));

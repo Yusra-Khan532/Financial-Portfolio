@@ -46,8 +46,9 @@ describe("#504 S2: a trend's colour follows its own word on the -100..+100 scale
   it("the table's trend pills carry those tones", () => {
     open();
     const row = screen.getByRole("checkbox", { name: "Select AAA" }).closest("tr")!;
-    const pills = [...row.querySelectorAll(".pzs-tp")];
-    expect(pills.map((p) => p.className)).toEqual(["pzs-tp hi", "pzs-tp flat"]);
+    // task #555 (A6): the trend is a chip with its label only (TrendChip); the tone classes are the same
+    const pills = [...row.querySelectorAll(".fl-tl")];
+    expect(pills.map((p) => p.className)).toEqual(["fl-tl hi", "fl-tl flat"]);
   });
 });
 
@@ -63,7 +64,8 @@ describe("#504 S4: round first, then sign; zero has no sign", () => {
     open();
     expect(table().textContent).not.toMatch(/−0(?!\d)|-0(?![\d.])/);
     const row = screen.getByRole("checkbox", { name: "Select BBB" }).closest("tr")!;
-    expect(row.querySelector(".pzs-tp")!.textContent).toBe("0");
+    // task #555 (A6): the reading is in the tooltip, still rounded first and then signed
+    expect(row.querySelector(".pzs-tv")!.getAttribute("title")).toMatch(/^Short term: Sideways \(reading 0 on a scale of −100 to \+100\)/);
   });
 });
 
@@ -96,23 +98,22 @@ describe("#504 S3/S7: rank in the tick-box column, icon actions, one-line headin
   });
 });
 
-describe("#504 S17: FinLit Prism is one group, its parts named in a second row", () => {
-  it("renders the parts row with the pillar groups and their scales", () => {
-    render(<table><thead><GroupRow groups={[{ g: "prism", n: 7, label: "FinLit Prism · 1 Dec", parts: [{ k: "score", n: 1, label: "Score" }, { k: "fund", n: 4, label: "4 fundamental pillars", sub: "0–100" }, { k: "tech", n: 2, label: "2 technical pillars", sub: "−100 to +100" }] }]} /></thead></table>);
+// task #555 (A3) replaces S17's second row: one row of groups over the column names, FinLit Prism without a date and with an (i)
+describe("#504 S17 / #555 A3: FinLit Prism is one group over 7 columns, in one group row", () => {
+  it("GroupRow draws one row; a group's (i) follows its name", () => {
+    render(<table><thead><GroupRow groups={[{ g: "prism", n: 7, label: "FinLit Prism", info: <button type="button" aria-label="About FinLit Prism">i</button> }]} /></thead></table>);
     const rows = document.querySelectorAll("thead tr");
-    expect(rows).toHaveLength(2);
-    const parts = [...rows[1].querySelectorAll("th[data-k]")].map((c) => [c.getAttribute("data-k"), (c as HTMLTableCellElement).colSpan, c.textContent]);
-    expect(parts).toEqual([["score", 1, "Score"], ["fund", 4, "4 fundamental pillars0–100"], ["tech", 2, "2 technical pillars−100 to +100"]]);
-    const span = (r: Element) => [...(r as HTMLTableRowElement).cells].reduce((n, c) => n + c.colSpan, 0);
-    expect(span(rows[1])).toBe(span(rows[0]) + 0);
+    expect(rows).toHaveLength(1);
+    expect(document.querySelector('th[data-g="prism"] button[aria-label="About FinLit Prism"]')).not.toBeNull();
   });
-  it("the page's group row says FinLit Prism once, over 7 columns", () => {
+  it("the page's group row says FinLit Prism once, over 7 columns, with no date and no second row", () => {
     open();
     const g = table().tHead!.rows[0];
     const prism = g.querySelector<HTMLTableCellElement>('th[data-g="prism"]')!;
     expect(prism.colSpan).toBe(7);
-    expect(prism.textContent).toMatch(/^FinLit Prism/);
-    expect(table().querySelector(".gh.tg-sub")).not.toBeNull();
+    expect(prism.textContent).toBe("FinLit Prismi");
+    expect(table().querySelector(".gh.tg-sub")).toBeNull();
+    expect(table().tHead!.rows).toHaveLength(2);
   });
 });
 

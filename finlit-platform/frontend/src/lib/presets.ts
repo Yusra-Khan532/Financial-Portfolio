@@ -35,7 +35,10 @@ export type PresetTab = "advanced";
 export const PLAN_OF: Record<PresetTab, Plan> = { advanced: PLAN_FOR_PRISM };
 export type PresetGroup = { id: string; name: string; presets: Preset[]; /** Task #243: one of the featured groups (shown first, crowned). */ featured?: boolean;
   /** Round 3b: Sectors (Advanced) is new and has a one-line intro over its cards, with an i. */ isNew?: boolean; intro?: string; about?: ScreenAbout };
-export type PresetList = { asOf: string | null; groups: PresetGroup[]; tab?: PresetTab };
+/** Task #555 (advanced-screener v6, B2): the broad market line above the Sectors and Momentum cards: the median 63-session return (%) of the counted stocks
+ *  (NSE, Rs 1.5 Cr a day, price Rs 30 or more, 260+ sessions); strong above `line` (+5.0). Null until the nightly job has worked it out. */
+export type MarketLine = { median63: number; line: number; strong?: boolean; asOf?: string | null; counted?: number };
+export type PresetList = { asOf: string | null; groups: PresetGroup[]; tab?: PresetTab; market?: MarketLine | null };
 
 export type ColFormat = "text" | "num0" | "num1" | "num2" | "pct" | "pctu" | "pct_down" | "times" | "score" | "cr" | "label" | "badge" | "date" | "since";   // num0, pctu, times: task #325 (pattern figures as numbers)
 export type PresetColumn = { key: string; label: string; format: ColFormat; align?: "left" | "right" | "center"; band?: string };
@@ -52,6 +55,7 @@ export type PresetDetail = {
   howItWorks: string[]; cardText: string; disclaimer: string;
   /** "Top 10 of 40 that pass": what the list shows of the companies that pass. */
   listText?: string; notes?: string[]; rankScoreNote?: string; emptyText?: string; ratedCount?: number;
+  /** Task #555 (A8): the standard Sector reading columns that are this list's own (ticked and greyed in the Columns panel). */ ownSector?: string[];
   /** Paging (every screen but the Top 10 lists and the theme view): `pageSize` is 25; `offset` the first row's place in the ranked list (0-based); `available` how many rows can be paged to. */
   pageSize?: number; offset?: number; limit?: number; available?: number; hasMore?: boolean;
   /** Task #243 (pack P3, L1): the date bar's figures for the list shown, from the saved lists. */
@@ -122,7 +126,11 @@ export function presetParams(prev: URLSearchParams, id: string | null, chips: st
 export function usePresetList(enabled = true, tab: PresetTab = "advanced") {
   return useQuery<PresetList, ApiError>({
     queryKey: ["presets", tab], staleTime: 300_000, enabled, retry: (n, e) => !(e instanceof ApiError && e.status >= 400 && e.status < 500) && n < 1,
-    queryFn: async () => { const d = await apiGet<PresetList>("/api/screener/presets"); return { asOf: d.asOf ?? null, tab, groups: Array.isArray(d.groups) ? d.groups : [] }; },
+    queryFn: async () => {
+      const d = await apiGet<PresetList>("/api/screener/presets");
+      const m = d.market && typeof d.market.median63 === "number" && typeof d.market.line === "number" ? d.market : null;      // task #555 (B1.2)
+      return { asOf: d.asOf ?? null, tab, groups: Array.isArray(d.groups) ? d.groups : [], market: m };
+    },
   });
 }
 /** `offset` and `limit` page a long screen (the first page leaves them out, so it is the cached answer as sent). */
@@ -234,5 +242,7 @@ export function useScreenPrices(id: string | null, symbols: string[], range: "3M
 export type ScreenViewMode = "table" | "list" | "charts";
 const VIEW_KEY = "finlit-screen-view";
 /** The view switch remembers its choice (file 25, 1 row 1); List + chart is the default (row 2). */
-export const readScreenView = (): ScreenViewMode => { try { const v = localStorage.getItem(VIEW_KEY); return v === "table" || v === "charts" || v === "list" ? v : "list"; } catch { return "list"; } };
+/** Task #555 (advanced-screener v6): a list opens in its Table (the pack's page: one click on a group opens the first list's table right under the cards);
+ *  the reader's own pick of List + chart or Charts is kept. */
+export const readScreenView = (): ScreenViewMode => { try { const v = localStorage.getItem(VIEW_KEY); return v === "table" || v === "charts" || v === "list" ? v : "table"; } catch { return "table"; } };
 export const saveScreenView = (v: ScreenViewMode) => { try { localStorage.setItem(VIEW_KEY, v); } catch { /* private window */ } };
