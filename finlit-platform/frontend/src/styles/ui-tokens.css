@@ -338,6 +338,10 @@
 
 /* task #537 (T9, K9): text on a Today bar segment, the same in both themes (white on the dark state colours and every box colour, near-black on the rest) */
 :root { --ui-on-seg-light: #ffffff; --ui-on-seg-dark: #10140f; }
+/* Task #551 (AI portfolio summary, the brief's UI rules): the four SWOT quadrant colours, the same in both themes, each always shown with its icon and
+   its name, so colour is never the only signal: Strengths #39B77C, Weaknesses #DB7D4F, Opportunities #8FD9B5, Threats #E8B65C. --ui-swot-ink is the dark
+   ink drawn on them (5:1 or better on all four). Used only by src/swot/swot.css. */
+:root { --ui-swot-s: #39B77C; --ui-swot-w: #DB7D4F; --ui-swot-o: #8FD9B5; --ui-swot-t: #E8B65C; --ui-swot-ink: #10231A; }
 /* Task #532 (dev pack 44c): the type steps of the company report's top area that the scale above does not have (11, 11.5, 12.5, 15 and 17 px: the
    Prism box's chips, labels and pillar names, the compact component cards). Used only under .co-report (task532b.css). */
 :root { --ui-fs-11: 11px; --ui-fs-11-5: 11.5px; --ui-fs-12-5: 12.5px; --ui-fs-15: 15px; --ui-fs-17: 17px; }

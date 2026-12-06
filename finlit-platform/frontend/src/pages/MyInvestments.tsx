@@ -43,6 +43,7 @@ import { accountFigs, accountSub, type AccountFigs } from "../lib/accountMoney";
 import { bookRows, type Book } from "../lib/etfBook";
 import { keyOf, mfRows } from "../lib/mfBook";
 import { useMfPortfolio } from "../lib/mfPortfolio";
+import { AiSummaryCard } from "../swot/AiSummaryCard";   // task #551: the AI summary (SWOT), Overall first
 
 const TABS: { id: Tab; label: string; sub: string; sections: { id: string; label: string }[] }[] = [
   { id: "all", label: "All together", sub: "Money, mix, every company, health and risk", sections: ALL_SECTIONS },
@@ -170,6 +171,9 @@ function Body() {
       {/* task #277 (changes 1, 2): the compact top: title row, the money box that says what it covers, Your portfolios (they replace the header card,
           the accounts bar and the dark summary box) */}
       <TopCard d={d} money={money} allMoney={moneyAll} accs={accRows} cur={acc?.id ?? "all"} onPick={setAcc} openQty={() => setQty(true)} loading={q.isLoading} />
+      {/* task #551: the AI summary card, Overall (funds and stocks together) when both are held, else the side that is */}
+      {silver && <AiSummaryCard start="combined" sig={holdings.map((h) => `${h.id}:${h.qty}:${h.price}:${h.side ?? ""}`).join("|") + "#" + (mfB.dataUpdatedAt || 0)}
+        addAction={<><Link className="btn" to="/mf-portfolio">Add funds</Link><Link className="btn" to="/holdings">Add shares</Link></>} />}
       {/* task #542 (M9b, M25): rows in the shape of the page with the message inside, not one large empty box */}
       {q.isLoading && <RowSkeleton label="Reading your three lists (shares, mutual funds and ETFs) and today's prices… This can take about 10 seconds." rows={8} rowHeight={44} />}
       {q.isError && <div className="state" role="alert"><h2>Could not read your investments</h2><p>{q.error?.message || "Please try again in a moment."} <button className="btn" onClick={() => q.refetch()}>Try again</button></p></div>}
