@@ -16,7 +16,7 @@ vi.mock("../lib/mf", async (orig) => ({ ...(await orig<typeof import("../lib/mf"
 vi.mock("../lib/auth", async (orig) => ({ ...(await orig<typeof import("../lib/auth")>()),
   useAuth: () => ({ ready: true, user: null, plan: "basic", limits: {}, isAdmin: false, seesAll: false, showcase: [], prismReportsPerDay: null, refresh: async () => {}, signOut: async () => {} }) }));
 
-const { FundDetailPage } = await import("../pages/Funds");
+const { FundReportPage: FundDetailPage } = await import("./report/FundReport");   // task #546: the scheme report
 
 function Where() { const l = useLocation(); return <output data-testid="at">{l.pathname + l.search + l.hash}</output>; }
 const draw = (at: string) => render(

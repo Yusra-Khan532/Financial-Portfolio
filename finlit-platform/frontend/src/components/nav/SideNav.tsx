@@ -1,7 +1,7 @@
 // Task #499 (developer file 43, Parts D and E): the side menu on a computer (861px and wider): the 92px panel with 12 items (Dashboard goes to its page;
 // every other item opens a flyout of its pages on hover or click), and All pages, the 300px panel with every section and page.
 // All pages stays open from page to page on windows 1280px and wider (it replaces the narrow menu and the page moves over); below 1280px it floats over the
-// page with a light scrim and closes after a pick, Esc or a click outside. Phones keep their own Menu sheet (components/mobile/MobileApp), unchanged.
+// page with a light scrim and closes after a pick, Esc or a click outside. Phones have the header's phone menu (components/header/PhoneMenu).
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router";

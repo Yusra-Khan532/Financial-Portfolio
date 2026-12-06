@@ -38,9 +38,7 @@ h1 { font-weight: var(--ui-fw-medium); } h2 { font: var(--ui-fw-medium) var(--ui
 p { text-wrap: pretty; }
 
 /* ---- header: solid paper with a gold hairline under it (never translucent: charts and labels must not show through) ---- */
-.top { background: var(--header); border-bottom: 0; isolation: isolate; }
-.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--paper-line) 12%, color-mix(in srgb, var(--gold) 45%, transparent) 50%, var(--paper-line) 88%, transparent); }
-.topnav a, .topnav button { transition: color .15s; }
+/* Task #553: the old header's fill and gold hairline (.top, .top::after) are gone with it (styles/flh.css). */
 
 /* ---- cards: soft layered shadow, finer corners, a gentle lift when they are links or have links ---- */
 .card { border-radius: var(--r-card); box-shadow: var(--card-shadow); border-color: color-mix(in srgb, var(--border) 85%, var(--gold)); transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease; }
@@ -81,7 +79,7 @@ main > *:nth-child(2) { animation-delay: .05s; } main > *:nth-child(3) { animati
 /* ---- scrollbars and details ---- */
 * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--gold) 40%, var(--s3)) transparent; }
 hr { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--border-strong), transparent); }
-@media print { body::before { display: none; } .top { position: static; backdrop-filter: none; } }
+@media print { body::before { display: none; } }
 
 /* ---- hero bands: the first thing on every page is a deep forest-ink panel with gold type accents ---- */
 :root .hh-hero, :root .pagehead, :root .dash-h, :root .sip-hero, :root .fl-hero, :root .mc-hero {
@@ -202,11 +200,6 @@ hr { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var
 .ddm .here { background: var(--gold-soft); } .ddm .here b { color: var(--text); }
 .ddm.solo { width: 340px; }
 .ddm.wide { width: min(980px, calc(100vw - 48px)); }
-.mnav .mt2 { font: 600 var(--fs-12) var(--sans); color: var(--faint); letter-spacing: .08em; text-transform: uppercase; padding: 10px 4px 2px; }
-:root .topnav { gap: 0; margin-left: 10px; flex-wrap: nowrap; }
-:root .topnav > a, :root .topnav .ddb { padding: 8px 10px; font-size: var(--fs-14); white-space: nowrap; }
-@media (max-width: 1500px) { :root .top .search { flex: 0 0 44px; justify-content: center; padding: 0; } :root .top .search .t, :root .top .search .kbd { display: none; } }
-@media (max-width: 1320px) { :root .topnav > a, :root .topnav .ddb { padding: 8px 8px; font-size: var(--fs-13); } }
 /* menu rows wrap inside their column instead of running into the next one */
 .ddm a { min-width: 0; } .ddm a > span:last-child { min-width: 0; } .ddm a small { white-space: normal; overflow-wrap: anywhere; }
 :root .ddm.wide.right { left: auto; right: -300px; width: min(800px, calc(100vw - 48px)); }

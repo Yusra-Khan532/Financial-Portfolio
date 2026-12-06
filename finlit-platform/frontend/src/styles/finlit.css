@@ -130,8 +130,7 @@ a { color: inherit; }
 @keyframes tape { to { transform: translateX(-50%); } }
 
 /* ---------- Top bar (solid: no blur, for smooth scrolling) ---------- */
-.top { position: sticky; top: 0; z-index: 40; background: var(--header); border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top, 0px); }
-.top .wrap { display: flex; align-items: center; gap: 12px; height: 62px; }
+/* Task #553: the header's bar (.top, .top .wrap) is the one header's now: components/header/SiteHeader, styles/flh.css. */
 .logo { display: inline-flex; align-items: center; text-decoration: none; flex: none; line-height: 0; }
 /* The FinLit Ventures logo with no background (owner, 28 Nov 2026): the light site shows Fin, the person, the first steps and VENTURES in black; the dark site
    shows them in white; the gold L, stairs, i, t and rules and the teal bars and arrow stay the same. The footer is dark in both themes, so it always takes the
@@ -139,10 +138,6 @@ a { color: inherit; }
 .lg-mark { display: block; height: 52px; aspect-ratio: 1758 / 1065; background: url("/brand/finlit-ventures-logo-light.webp") center / contain no-repeat; }
 :root[data-theme="dark"] .lg-mark, footer .lg-mark { background-image: url("/brand/finlit-ventures-logo-dark.webp"); }
 .fcta .lg-mark { height: 64px; }
-.topnav { display: flex; gap: 2px; margin-left: 8px; }
-.topnav a { text-decoration: none; font-size: var(--fs-14); font-weight: 500; color: var(--muted); padding: 8px 10px; border-radius: var(--r-ctl); transition: color .15s, background-color .15s; white-space: nowrap; }
-.topnav a:hover { color: var(--text); background: var(--s3); }
-.topnav a.hl { color: var(--gold); }
 .search { flex: 1; max-width: 280px; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); color: var(--faint); cursor: pointer; min-width: 0; transition: border-color .15s; }
 .search:hover { border-color: var(--gold); }
 .search .t { flex: 1; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-14); }
@@ -656,10 +651,8 @@ footer.band { padding-block: 0; border-top: 1px solid rgba(255,255,255,.08); }
 .pp.tight { font-size: 9pt; } .pp.tight .row { gap: 10px; margin-bottom: 10px; } .pp.tight .box { padding: 9px 11px; } .pp.tight td, .pp.tight th { padding: 3px 5px; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1320px) { .topnav a.opt { display: none; } }
 @media (max-width: 1400px) { .planseg .lbl, .planseg button i { display: none; } .planseg button { padding: 6px 8px; font-size: var(--fs-12); } }   /* the header (nav + plan switch + account) is wider than 1181..1320px otherwise and scrolled the page sideways */
 @media (max-width: 1180px) {
-  .topnav { display: none; }
   .rmain { grid-template-columns: 340px minmax(0, 1fr); }
   .dial { width: 320px; height: 270px; }
   .know { grid-template-columns: 1fr; }
@@ -709,7 +702,6 @@ footer.band { padding-block: 0; border-top: 1px solid rgba(255,255,255,.08); }
   .dcenter .n { font-size: var(--ui-fs-64); }
   .actions .btn span { display: none; }
   .actions .btn { width: 42px; padding: 0; }
-  .top .wrap { gap: 8px; }
   .planseg button { padding: 6px 8px; font-size: var(--fs-12); }
   .planseg button i { display: none; }
   .ptile { padding: 13px 12px 12px; }

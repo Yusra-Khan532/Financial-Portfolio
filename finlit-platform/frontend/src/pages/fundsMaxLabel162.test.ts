@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { maxLabel } from "./Funds";
+import { maxLabel } from "../lib/mfReport";   // task 546: moved with the scheme page
 
 // Task #162: the full NAV history is kept from AMFI's first day (1 April 2006). "Since launch" is only true for a fund whose NAVs start later.
 describe("NAV chart: the longest range's label", () => {

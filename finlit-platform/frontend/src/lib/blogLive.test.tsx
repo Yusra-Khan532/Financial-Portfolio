@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { MENU, MORE } from "./nav";
+import { HEADER_MENUS, MENU } from "./nav";
 import { blogHasPosts, blogLinkShown, useBlogLive } from "./blogLive";
 
 const withPosts = (posts: unknown) => {
@@ -31,7 +31,7 @@ describe("task #542 item 4: the Blog link follows the posts", () => {
   });
 
   it("the site map still lists the Blog, so the menus get it back without a code change", () => {
-    const all = [...MENU.flatMap((g) => g.items), ...MORE.groups.flatMap((g) => g.items)].map((it) => it.to);
+    const all = [...MENU.flatMap((g) => g.items), ...HEADER_MENUS.find((m) => m.id === "more")!.cols.flat().flatMap((g) => g.items)].map((it) => it.to);
     expect(all).toContain("/blog");
   });
 
@@ -45,8 +45,9 @@ describe("task #542 item 4: the Blog link follows the posts", () => {
     const layout = src("components/Layout.tsx");
     expect(layout).not.toMatch(/(?<!blog && )<Link to="\/blog">Blog<\/Link>/);
     expect(layout.match(/\{blog && <Link to="\/blog">Blog<\/Link>\}/g)).toHaveLength(2);   // the home page's slim footer and the full footer
-    expect(layout).toMatch(/withBlog\(forPlan\(SECTIONS, gold\), blog\)/);
-    expect(layout).toMatch(/<Menu m=\{more\}/);
-    for (const f of ["components/nav/TopNav.tsx", "components/nav/SideNav.tsx", "components/mobile/MobileApp.tsx"]) expect(src(f), f).toMatch(/blogLinkShown\(useBlogLive\(\)\)/);
+    // task #553: the header, its folded menu and the phone menu read their rows through one reader (components/header/shared.tsx useMenuReader)
+    expect(src("components/header/shared.tsx")).toMatch(/const blog = useBlogLive\(\);[\s\S]*blogLinkShown\(blog\)\(it\)/);
+    for (const f of ["components/header/Menus.tsx", "components/header/PhoneMenu.tsx"]) expect(src(f), f).toMatch(/\.filter\(shown\)/);
+    expect(src("components/nav/SideNav.tsx")).toMatch(/blogLinkShown\(useBlogLive\(\)\)/);
   });
 });

@@ -61,6 +61,8 @@ def _f(v: Any) -> Optional[float]:
 def point(r: Dict[str, Any]) -> Dict[str, Any]:
     return {"date": r["run_date"].isoformat(), "week": r["week"].isoformat(), "final": _f(r["final"]), "label": r["label"], "status": r["status"],
             "pillars": part_words(r["perf"], r["risk"], r["cost"], r["quality"]),
+            # task #546: each part's stored figure that week, so the report's "What changed" draws the four parts as lines (the history is Gold's, like the score)
+            "pillarScores": part_scores(r["perf"], r["risk"], r["cost"], r["quality"]),
             "rank": r["rank"], "rankOf": r["rank_of"], "percentile": None if r["percentile"] is None else int(r["percentile"])}
 
 
