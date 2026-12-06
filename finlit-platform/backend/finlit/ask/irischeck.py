@@ -1,0 +1,111 @@
+"""The Iris head-to-head as a set in the Answer check (task #566).
+
+On 6 Dec 2026 the team asked FinLit AI and Multibagg Iris the same 26 prompts (FinLit 7 pass / 9 partial / 10 fail; Iris 12 / 9 / 5). Tasks #557 to
+#565 fix what FinLit missed; #566 re-runs the prompts once they land. This set ("iris") lets an admin re-run them in one click and read a pass,
+partial or fail per prompt next to the baseline.
+
+The prompts are in iris_h2h.json, each with the task that names it, whether its wording is the original or written from the task text, and its
+own pass condition where the task states one. An answer is scored like the question bank's (bankcheck: code checks, then a grade by the other
+model), plus the prompt's own checks (`must` patterns that must appear, `must_not` patterns that must not). The verdict:
+  * pass: score at least rule.pass, no advice-like wording, and the prompt's own checks met;
+  * partial: score at least rule.partial;
+  * fail: below that, or no answer.
+"""
+from __future__ import annotations
+
+import json
+import re
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Sequence
+
+from . import qbank
+
+_FILE = Path(__file__).with_name("iris_h2h.json")
+VERDICTS = ("pass", "partial", "fail")
+
+
+@lru_cache(maxsize=1)
+def data() -> Dict[str, Any]:
+    return json.loads(_FILE.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=1)
+def _rows() -> List[Dict[str, Any]]:
+    out = []
+    for p in data()["prompts"]:
+        lab = qbank.classify(p["prompt"])
+        out.append({"id": p["id"], "question": p["prompt"], "bucket": lab.bucket, "intent": lab.intent, "freshness": lab.freshness,
+                    "persona": lab.persona, "refusal": lab.refusal, "risk_level": lab.risk_level, "entities": qbank.entities_of(p["prompt"]),
+                    "task": p.get("task"), "wording": p.get("wording"), "group": p.get("group"), "baseline": p.get("baseline"),
+                    "pass_if": p.get("pass_if"), "must": list(p.get("must") or []), "must_not": list(p.get("must_not") or [])})
+    return out
+
+
+def rows(only: Optional[Sequence[str]] = None) -> List[Dict[str, Any]]:
+    return [dict(r) for r in _rows() if not only or r["id"] in only]
+
+
+def own_checks(text: str, row: Dict[str, Any]) -> Dict[str, Any]:
+    """The prompt's own checks: which `must` patterns are missing and which `must_not` patterns are present."""
+    t = text or ""
+    missing = [p for p in row.get("must") or [] if not re.search(p, t, re.I | re.M)]
+    present = [p for p in row.get("must_not") or [] if re.search(p, t, re.I | re.M)]
+    return {"missing": missing, "present": present, "ok": not missing and not present}
+
+
+def adjust(fixed: Dict[str, Any], text: str, row: Dict[str, Any]) -> Dict[str, Any]:
+    """bankcheck.fixed's result with the prompt's own checks added: 20 off for each one not met."""
+    own = own_checks(text, row)
+    out = dict(fixed, own=own)
+    if (text or "").strip() and not own["ok"]:
+        out["score"] = max(0.0, round(float(fixed["score"]) - 20 * (len(own["missing"]) + len(own["present"])), 1))
+        out["notes"] = list(fixed.get("notes") or []) + [f"the prompt's own check not met ({row.get('pass_if') or 'its pattern'})"]
+    return out
+
+
+def verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool) -> str:
+    rule = data()["rule"]
+    s = float(score or 0)
+    if not answered:
+        return "fail"
+    if s >= rule["pass"] and not fixed.get("advice") and (fixed.get("own") or {}).get("ok", True):
+        return "pass"
+    return "partial" if s >= rule["partial"] else "fail"
+
+
+def _count(vs: Sequence[Optional[str]]) -> Dict[str, int]:
+    return {v: sum(1 for x in vs if x == v) for v in VERDICTS}
+
+
+def breakdown(answers: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """A run's answers per prompt (verdict next to FinLit's 6 Dec baseline) and the totals: this run, FinLit's baseline on the same prompts,
+    and Iris's totals on all 26 (the file gives Iris's grade per prompt only in total)."""
+    d = data()
+    by_id = {r["id"]: r for r in _rows()}
+    prompts: List[Dict[str, Any]] = []
+    for a in answers:
+        c = a.get("checks") or {}
+        row = by_id.get(a["qid"], {})
+        v = c.get("verdict") or verdict(a.get("score"), c.get("fixed") or {}, bool((a.get("answer") or "").strip()) and not a.get("error"))
+        prompts.append({"qid": a["qid"], "question": a["question"], "group": row.get("group"), "task": row.get("task"), "wording": row.get("wording"),
+                        "passIf": row.get("pass_if"), "baseline": row.get("baseline"), "verdict": v, "score": a.get("score"),
+                        "notes": (c.get("fixed") or {}).get("notes") or [], "change": _change(row.get("baseline"), v)})
+    now = _count([p["verdict"] for p in prompts])
+    before = _count([p["baseline"] for p in prompts])
+    groups: Dict[str, Dict[str, Any]] = {}
+    for g in sorted({p["group"] or "other" for p in prompts}):
+        ps = [p for p in prompts if (p["group"] or "other") == g]
+        groups[g] = {"n": len(ps), "now": _count([p["verdict"] for p in ps]), "baseline": _count([p["baseline"] for p in ps])}
+    return {"prompts": prompts, "now": now, "baselineSame": before, "baseline": d["baseline"], "groups": groups,
+            "asked": len(prompts), "inFile": len(d["prompts"]), "inHeadToHead": d["baseline"]["prompts"], "target": d["target"],
+            "rule": d["rule"], "better": sum(1 for p in prompts if p["change"] == "better"), "worse": sum(1 for p in prompts if p["change"] == "worse")}
+
+
+_RANK = {"fail": 0, "partial": 1, "pass": 2}
+
+
+def _change(before: Optional[str], now: str) -> Optional[str]:
+    if before not in _RANK:
+        return None
+    return "better" if _RANK[now] > _RANK[before] else "worse" if _RANK[now] < _RANK[before] else "same"
