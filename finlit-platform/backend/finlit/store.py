@@ -268,6 +268,8 @@ class Store:
         # One-time data changes that need Python, after every SQL file, recorded in schema_migrations by their own version (they never raise)
         from . import iq_retire
         await iq_retire.run_once(self.pool, applied)   # task #283 PR D: members' saved items on the retired FinLit IQ, converted to FinLit Prism
+        from .world import register as world_register
+        await world_register.sync(self.pool)   # Global Desk Part 0: world_sources kept in step with world/register_data.py (never raises)
 
     async def _enable_timescale(self, conn) -> bool:
         available = await conn.fetchval("SELECT count(*) FROM pg_available_extensions WHERE name = 'timescaledb'")

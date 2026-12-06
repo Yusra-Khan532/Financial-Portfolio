@@ -1,0 +1,146 @@
+# The Global Desk: world news, world markets and how they reach India
+
+The owner asked on 6 Dec 2026 for "a very big and very useful feature" in Markets: world news and world markets at the level of a terminal, showing
+where a world event reaches the Indian market, how, and in which sectors. The research and the plan are in two reports on branch
+`claude/global-news-research-1796581764`: `reports/Global news and markets intelligence.md` (the design, 22 parts) and
+`reports/Global desk zero budget alternatives.md` (the same 22 parts built at zero cash cost, plus five supporting parts). The owner chose the zero-budget
+build ("we definitely want all these things... we have not any kind of budget"). This file is the working copy of that plan inside the code: the
+parts, the rules every part obeys, the decisions taken, and where each part stands. Keep it current in every Global Desk pull request.
+
+## How it is built
+
+One part per pull request, each a workspace task, each through `docs/TASK-PROMPT.md` (checklist, before and after, 4 views, live check).
+
+Rules every part obeys:
+
+- **Tables** start at migration 173 (172 was taken by task #551 on 6 Dec 2026).
+- **Jobs** are declared in `backend/finlit/jobs/registry.py` with an SLA, memory weight and time limit, and show in `/api/jobs/status`. No job is ever
+  stopped or weakened (CLAUDE.md).
+- **Fetches** go through `netguard.PinnedTransport` with FinLit's named User-Agent, ETag / If-Modified-Since, a modest poll rate and Redis caching.
+  Hosts that refuse cloud addresses go through the Cloudflare relay (`deploy/amfi-relay/worker.js`). Bot walls are never bypassed: such sources break
+  without warning and get the server's address banned.
+- **Sources** are rows of the register (`world_sources`, below). Every value stored records its source; every figure has a fallback group.
+- **Routes** live under `/api/world/*` with their own plan checks, cached in Redis, never at Cloudflare.
+- **Display**: every news item shows its headline, FinLit's own one-line summary, a link to the source and the source's name; stories from many
+  outlets are clustered into one. Computed figures say "Computed by FinLit"; AI text says "AI-assisted · not reviewed".
+- **Wording**: describe, never advise. FinLit's own text passes `finlit/wording.py` (`problems`); third-party tip and brokerage-call headlines are
+  hidden and counted (`tip_reason`). The fixed disclaimer stays.
+- **Models** are chosen in the Console, never named in code.
+
+## The parts
+
+| # | Part | Size | Phase | Depends on | State |
+|---|---|---|---|---|---|
+| 0 | Foundations: source register, wording rules, this plan | S | 0 | — | **Done** (task #556) |
+| 1 | World data store and clean-up of the public tracker | M | 0 | 0, 22, 25 | To do |
+| 2 | Entities, aliases and the driver/event taxonomy | M | 0 | 0 | To do |
+| 3 | Official wire and the news core tables | M | 0 | 0, 2, 22 | To do |
+| 4 | Media lane, advice filter and story clustering | M | 1a | 3, 22 | To do |
+| 5 | GDELT coverage and tone (bulk files plus `lab-global-tone`) | S | 0 | 2 | To do |
+| 6 | Global Desk: feed, filters, reading pane, story pages (6a, 6b) | L | 1a | 3, 4 | To do |
+| 7 | World markets screen | M | 1b | 1, 25, 26 | To do |
+| 8 | Economic calendar and world macro tiles | M | 1b | 1, 2, 25 | To do |
+| 9 | Driver library and channel rule base | M | 1a | 2 | To do |
+| 10 | Story impact cards v1 (rule-based): "how this reaches India" | M | 1a | 4, 9 | To do |
+| 11 | India pre-open brief and evening wrap | M | 1b | 1, 6, 8, 10, 25 | To do |
+| 12 | Quality harness, gold set and freshness monitoring | M | 1b | 3, 10, 24 | To do |
+| 13 | Company exposure data layer (13a, 13b) | L | 2 | 2, 23, 24 | To do |
+| 14 | Factor statistics: betas, analogs, event studies (14a, 14b) | L | 2 | 1, 24, 26 | To do |
+| 15 | Impact engine v2: classification, linking, gated reasoning | L | 2 | 10, 12, 13, 14, 23 | To do |
+| 16 | Wording hardening and release flags | S | 2 | 0, 15 | To do |
+| 17 | Sector heat from world events and the analog explorer | M | 2 | 10, 14 | To do |
+| 18 | Global links on stocks, sectors and funds | M | 2 | 13, 15, 16 | To do |
+| 19 | Saved feeds, alerts and exposure digests | M | 3 | 6, 18 | To do |
+| 20 | FinLit AI and MCP integration | M | 3 | 6–18, 23 | To do |
+| 21 | Terminal layout, Hindi and phone polish | M | 3 | 6–18, 23, 24 | To do |
+| 22 | Source adapters: one interface, fallback groups, health | M | 0 | 0 | To do |
+| 23 | Free-quota AI router | M | 1b | 0, 22 | To do |
+| 24 | Offload compute (GitHub Actions, Kaggle, optional Oracle) | M | 0 | 0 | To do |
+| 25 | Widget layer (live FX, crypto, CFD indices, calendar) | S | 0 | 0, 22 | To do |
+| 26 | FinLit-computed gauges (overnight India proxy, dollar gauge, import basket, shipping stress) | M | 1b | 1, 22 | To do |
+
+Phase 0 (start now, nothing to sign up for): 0, 22, 24, 25, 1, 2, 3, 5, and the Lab ports below. Phase 1a, the feed: 4, 6, 9, 10. Phase 1b, markets
+and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phase 3: 19–21.
+
+## Decisions (recorded 6 Dec 2026; the owner: "Whatever you recommend will be okay")
+
+| # | Decision | Chosen | Unblocks |
+|---|---|---|---|
+| D1 | Market-data source | The free adapter chain: Yahoo chart, official series, FRED via the relay, then free keys | 1, 7, 11 |
+| D2 | News lanes and display | GDELT bulk files, publisher RSS, Google News RSS and Currents; headline, FinLit's own summary, link and source name | 4, 6 |
+| D3 | GIFT Nifty | NSE IX market-watch JSON, then the relay or Oracle, then the overnight India proxy | 11 |
+| D4 | Plan placement | The earlier report's table; the Live widget strip and computed gauges free for everyone; pre-answered story questions for every plan, free-text questions within the FinLit AI allowances (Combined 60, Gold 100, Platinum 300 a month) | 6–21 |
+| D5 | Labels | The fixed disclaimer verbatim; "AI-assisted · not reviewed" on AI text; "Computed by FinLit" on gauges | 0, 16, 26 |
+| D6 | PMI, consensus, freight, rate odds, crypto | Brought in now from free sources | 8, 26 |
+| D7 | India 10Y | CCIL via the relay, RBI as backup | 1, 7 |
+| D8 | Server | Stay on the t3.small in standard credit mode; heavy work offloaded | 24 |
+| D9 | AI providers and member data | The router chain; member text only to providers that do not keep or train on it | 15, 20, 23 |
+| D10 | Credits | Optional; applied for in the order of the zero-budget report | — |
+| D11 | World menu group (Part 0) | Added with Part 6, when the first desk page with content ships, behind the `world_desk` switch; not in Part 0, so no menu entry leads to an empty section and the header rework of task #553 is not touched while it is open | 6 |
+| D12 | "should" in FinLit's own text | Flagged when it is aimed at the reader ("investors should", "you should", "should buy"); a third party's expectation ("the deal should close in March") is description | 0 |
+
+## Part 0: what is in place
+
+- `backend/finlit/wording.py`: `problems(text)` / `reads_like_advice(text)` for FinLit's own words, built from `company_brief.core.ADVICE` and
+  `ask.service.ADVICE` plus the desk's phrases (reader-directed should, buying opportunity, stop-loss, a target in rupees, likely to rally or crash,
+  multibagger, top picks, stocks to buy or watch, ranking phrases), with the allowlist for central-bank and company language (inflation target,
+  best-known, held rates, cut the repo rate, to avoid a recession, sell-off, buyback). `tip_reason(headline)` for third-party tips and brokerage
+  calls. Test corpus: `backend/tests/test_wording.py`.
+- **The source register**: migration 173 (`world_sources`), the seed `backend/finlit/world/register_data.py` (one entry per source: fetch method,
+  refresh, limits, fallback group and priority, staleness threshold, credit line, where the facts were checked, the part that first uses it),
+  `world/register.py` (validates the seed in CI and keeps the table in step on every start; health columns and an administrator's off switch are
+  never overwritten). Add a source by adding an entry to the seed; the test fails until every field is right.
+- **Routes**: `GET /api/world/sources` (public; fetch addresses and key names are not listed) and `GET /api/world/status` (the desk switch).
+- **The switch**: `world_desk` in `feature_flags` (off), labelled in Console > Features. Administrators always see the desk.
+- **The Sources page**: `/world/sources` (`frontend/src/pages/WorldSources.tsx`, `styles/world.css`, prefix `wd-`): every source with its use,
+  region, method, refresh, limits, credit line and state; filters by use and a search; "How FinLit uses AI"; "Report a problem" (contact@finlitventures.com).
+
+
+## Lab branch triage (6 Dec 2026)
+
+Fourteen unmerged branches were checked against `origin/main` (tip 90569d3, 7 Dec; last migration 172). The repo clone was shallow, so history was deepened with a fetch to find merge-bases; no branch was checked out or changed.
+
+Five branches are already on main: their files match the squash commits on main (#980, #1128, #1154, #728, #741). The other nine are a stack of Trading Lab "Global" branches built on 26-29 Nov from merge-base b712053 (#965). Each one sits on top of the one before it: flow, options, mood, trade, em, companies, and then tone, nonus and trade-map as three side branches. They are 299 commits behind main. None of them adds a migration: everything they store goes into Redis keys (`lab:gflow:*`, `lab:wflow:*`, `trade:india*`, `trade:wto`, `em:wb`, `sec:companies`, `lab:gtone`, `mood:world`), so no migration number collides with main's 172. Every stacked branch conflicts with main in 16 to 20 files. The conflicts fall in two groups: the shared wiring files (`api.py`, `jobs/registry.py`, `worker.py`, `pages/OrderFlow.tsx`, `styles/orderflow.css`, `ChartZoomCoverage.test.tsx`) and the files main has reworked since (`lab/global_cues.py`, `lab/mood.py`, `OptionPulse.tsx`, `GlobalCues.tsx`, `MarketMood.tsx` and their tests). The new module files themselves add cleanly. For that reason the advice below is to port each branch's own files and wire them into the Desk by hand, not to merge the branches.
+
+Paths below are under `finlit-platform/backend/finlit/` (backend) or `finlit-platform/frontend/src/` (frontend). Every route is Lab-gated (`lab_ctx`).
+
+| Branch | Last commit | What it holds | On main? | Merges cleanly? | Feeds part | Recommendation |
+|---|---|---|---|---|---|---|
+| lab-global | 3a2c155, 26 Nov (3 commits, the last a merge of main) | Global cues: world indices, US futures, VIX, metals and gas from Yahoo chart data; US yields, Fed funds, dollar index, FX and crude from FRED; `lab/global_cues.py`, `/api/lab/global`, job `global-cues`, `GlobalCues.tsx` | Yes, as #980 (b8e4b37); its files match | No: 8 files conflict, because main moved on | 7, 8, 26 | Already on main. Main has the newer version (#1128, #1154). |
+| fix/global-cues-sources | a55f09c, 29 Nov (2 commits) | Global cues reads each series from its publisher (treasury.gov, NY Fed, Fed Board H.10, EIA), with FRED only as the fallback; a deadline on the job | Yes, as #1128 (34149d5); global_cues and its tests match | No: 8 files (main has #1154 on top) | 7, 8, 22, 26 | Already on main. |
+| fix/global-cues-h15 | 6afa4ad, 3 Dec (1 commit) | US 10-year and 2-year yields from the Fed Board's H.15, with the Treasury archive second | Yes, as #1154 (a11200a); identical | Yes | 8, 22 | Already on main. |
+| task/294-global-markets | 7a7b013, 21 Nov (1 commit) | Dashboard "Global markets" card: `global_markets.py`, `dashboard/GlobalMarkets.tsx` and the globe | Yes, as #728 (139108f); identical | No: 8 files (main has reworked it since) | 7 | Already on main. |
+| task/298-global-markets-rework | e04133e, 21 Nov (1 commit) | Globe layout rework for the card above | Yes, as #741 (1626f75); identical | No: 2 files | 7 | Already on main. |
+| lab-global-flow | 42f7556, 26 Nov (7 commits; the India Option Pulse, Market mood and Global cues commits in it are already on main) | India / Global switch on Order Flow; the 500 largest US companies (price, change, volume, sector, 5-minute day path) from the Nasdaq screener (api.nasdaq.com); `lab/global_flow.py`, `/api/lab/flow/global` and `/api/lab/flow/global/money`, job `global-flow` (every 5 min in US hours); `setFlowMarket()` in `lib/flow.ts` | No: `global_flow.py` and the switch are missing | No: 16 files | 7, 17 | Port these files: `lab/global_flow.py`, `tests/test_lab_global_flow.py`, `tests/fixtures/global/nasdaq_screener.json` (the frontend switch only if the Desk reuses Order Flow). |
+| lab-global-options | 70ce204, 26 Nov (8 commits) | US option open interest by strike for SPY, QQQ, IWM, DIA and the large US companies (PCR, max pain, OI change kept in Redis) from Nasdaq's option chain; `lab/global_options.py`, `/api/lab/options/global/{underlyings,expiries,chain}` | No | No: 17 files | none listed (at most 7) | Drop: no Desk part uses US option OI. The branch can stay for the Trading Lab owner. |
+| lab-global-mood | 240066c, 26 Nov (9 commits) | Global Market mood: US sector headlines from the US edition of Google News (news.google.com), scored by the site's sentiment model; adds `EDITION` and the US topics to `lab/mood.py` (`/api/lab/mood`, job `market-mood`) | No: main's `mood.py` has no US edition | No: 19 files | 4 | Port these files: the US-edition and sector-topic part of `lab/mood.py` (35 lines) with its `tests/test_lab_mood.py` cases, merged by hand into main's `mood.py`. |
+| lab-global-trade | 138eea6, 27 Nov (10 commits) | First version of Global trade: India's exports and imports by partner and product from UN Comtrade's public preview (comtradeapi.un.org); `lab/trade.py`, `/api/lab/trade`, job `global-trade` | No | No: 19 files | 1, 22 | Drop: lab-global-trade-map rewrites and replaces it. |
+| lab-global-trade-map | f6f2576, 27 Nov (17 commits) | Global trade upgrade: world map of India's partners, a partner-by-product drill-down, and WTO world totals with India's share (api.wto.org, needs `WTO_API_KEY`); `lab/trade.py` (paced, split calls, deadline), `lab/wto.py`, `/api/lab/trade` and `/api/lab/trade/drill`; `TradeMap.tsx`, `TradeDrill.tsx`, `WorldTrade.tsx`, `tradeWorld.ts` (world-atlas, which main already has) | No | No: 20 files | 1, 22, 26 (import weights for the India commodity basket) | Port these files: `lab/trade.py`, `lab/wto.py`, the `WTO_API_KEY` line in `config.py`, `tests/test_lab_trade.py`, fixtures `trade_india*.json` and `wto_merch_totals.json`; the map and drill components if the Desk shows trade. |
+| lab-global-em | b35a80a, 27 Nov (11 commits) | Emerging markets: India beside 16 economies (GDP growth, inflation, current account, trade, GDP per person, reserves) from the World Bank (api.worldbank.org), plus each country's main index from Yahoo; `lab/em.py`, `/api/lab/em`, job `global-em` (weekly) | No | No: 19 files | 1, 8, 22 | Port these files: `lab/em.py`, `tests/test_lab_em.py`, `tests/fixtures/global/em_real.json` (`EmergingMarkets.tsx` optional). |
+| lab-global-companies | d926577, 27 Nov (16 commits) | US companies: 39 large US companies from their SEC XBRL filings (data.sec.gov): 10 years and 9 quarters of revenue, income and EPS, plus the balance sheet; `lab/companies.py`, `/api/lab/companies`, job `global-companies` (weekly); `UsCompanies.tsx`; first version of `docs/HANDOVER-GLOBAL-MARKETS.md` | No | No: 20 files | 13, 22 | Port these files: `lab/companies.py`, `tests/test_lab_global_companies.py`, fixtures `sec_companies.json` and `sec_raw_jpm_wmt.json` (`UsCompanies.tsx` optional). |
+| lab-global-nonus | 6ea08a2, 27 Nov (17 commits) | 118 of the largest companies outside the US at their home exchanges, from Yahoo chart data (query1.finance.yahoo.com), with a region filter, per-market clocks and US$ values; `lab/world_flow.py`, joined into `global_flow.py`, job `global-flow-world` (every 10 min). Also GIFT Nifty on Global cues from NSE IX's public market watch (www.nseix.com), with NSE's market status (www.nseindia.com) as the second source | No: `world_flow.py` and the GIFT functions (`gift_nifty`, `parse_nseix`, `parse_nse_status`) are missing | No: 20 files | 7, 17, 26 (overnight India proxy) | Port these files: `lab/world_flow.py`, the `global_flow.py` combine changes, the GIFT Nifty functions from `lab/global_cues.py` merged by hand into main's version, `tests/test_lab_world_flow.py` and the Yahoo, NSE and NSE IX fixtures. |
+| lab-global-tone | f098261, 29 Nov (17 commits; the tip is marked "WIP, not reviewed") | World news tone from the GDELT DOC 2.0 API (api.gdeltproject.org) for 14 topics: hourly tone and volume, a 90-day percentile, the day's headlines; `lab/gtone.py`, `/api/lab/mood/tone`, job `global-tone` (hourly, 7 s between calls); `WorldTone.tsx` | No | No: 20 files | 5 | Port these files: `lab/gtone.py`, `tests/test_lab_global_tone.py` (`WorldTone.tsx` optional). The tip says it was never tested or browser-checked, so run the full checks before using it. |
+
+### Port order
+
+1. **lab-global-flow**: `global_flow.py`, the US 500 base that the world board plugs into (parts 7, 17).
+2. **lab-global-nonus**: `world_flow.py` and the GIFT Nifty functions (parts 7, 17 and the part 26 overnight India proxy).
+3. **lab-global-em**: `em.py`, the World Bank adapter (parts 1, 8, 22).
+4. **lab-global-trade-map**: `trade.py` and `wto.py` (parts 1 and 22, and the import weights for the part 26 commodity basket).
+5. **lab-global-companies**: `companies.py`, the SEC XBRL adapter (parts 13, 22).
+6. **lab-global-mood**: the US-edition Google News topics in `mood.py` (part 4).
+7. **lab-global-tone**: `gtone.py`, GDELT tone (part 5). It goes last because it is an untested work-in-progress snapshot.
+
+Drop lab-global-options and lab-global-trade. Nothing is left to port from lab-global, fix/global-cues-sources, fix/global-cues-h15, task/294-global-markets or task/298-global-markets-rework.
+
+### Open items from the handover
+
+The handover is `docs/HANDOVER-GLOBAL-MARKETS.md`, as of the lab-global-tone version, written 27 Nov.
+
+- **Global cues live check.** It was never confirmed. The steps: check `/lab/flow?view=global` in all four views (desktop and phone, light and dark), check that `/api/lab/global` returns 401 to visitors, then report and post a workspace note on task 397. Global cues itself has since merged and been reworked (#980, #1128, #1154).
+- **Built but never merged.** Tasks 3 to 9 never got a PR: the Global switch with the US depth, board and Money Flow; Global Option Pulse; Global Market mood; Global trade; Emerging markets; US companies; World news tone. Each was to be rebased onto main, keeping both sides in the shared wiring files, then put through lint (zero new warnings against the cap of 60), typecheck, the full vitest run and the touched backend tests, and only then opened as a PR. (Task 2, India Market mood, did reach main as #1008.)
+- **World news tone is not finished.** The handover calls it "built + tested", but the branch tip says the build stopped before its checks: not tested, not browser-checked, not for merging as it stands.
+- **Reddit for Market mood.** Still open. It is allowed only through an official free app that the team registers (no scraping), and nothing is built.
+- **Global trade upgrades.** The world map, drill-down and WTO totals are listed as to-do in this version of the doc; they were built later on lab-global-trade-map. The WTO part needs `WTO_API_KEY` set on the server.
+- **Non-US companies and GIFT Nifty.** Both are listed as to-do here. They were built later on lab-global-nonus, whose own handover names the next step: Latin America and Abu Dhabi from another free source.
+- **Paid items stay skipped.** X posts and a live GIFT Nifty feed.

@@ -511,6 +511,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     from . import newsjournal as _nj
     app.include_router(_nj.router)   # /api/news-journal: the FinLit News Journal, world and market news written by the team (task #535)
     app.include_router(_nj.admin)   # /api/admin/news-journal*
+    from .world import api as _world
+    app.include_router(_world.router)   # /api/world/*: the Global Desk (docs/WORLD.md); Part 0: the source register and the desk switch
     from .macro_outlook import api as _mo
     app.include_router(_mo.router)   # /api/stocks/{symbol}/macro-outlook: before the generic section route too
 

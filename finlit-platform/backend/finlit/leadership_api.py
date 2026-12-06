@@ -309,7 +309,7 @@ async def features(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
 
 @router.put("/api/admin/features/{name}")
 async def set_feature(request: Request, name: str, body: FlagIn, ctx: Ctx = Depends(admin_ctx)) -> Response:
-    if name not in (FLAG, "macro_sectors", "ask_answer_v2"):
+    if name not in (FLAG, "macro_sectors", "ask_answer_v2", "world_desk"):
         return _bad("unknown_feature", 404)
     async with request.app.state.store.pool.acquire() as conn:
         await conn.execute("UPDATE feature_flags SET enabled = $2, updated_at = now(), updated_by = $3 WHERE name = $1", name, body.enabled, ctx.email)
@@ -318,4 +318,6 @@ async def set_feature(request: Request, name: str, body: FlagIn, ctx: Ctx = Depe
     macro_flag["at"] = 0.0
     from .ask import variant as ask_variant   # FinLit AI's answer style
     ask_variant.reset()
+    from .world import api as world_api   # the Global Desk switch (docs/WORLD.md)
+    world_api._flag["at"] = 0.0
     return Response(content=orjson.dumps({"name": name, "enabled": body.enabled}), media_type="application/json", headers={"Cache-Control": PRIVATE})

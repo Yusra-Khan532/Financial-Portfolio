@@ -155,6 +155,8 @@
   - New public pages `/news/journal` and `/news/journal/<address>` (posts written by the FinLit team in Console > News journal; none published yet, so the list explains itself).
   - Crawler HTML for each published post: its own title and description, the byline with dates, the body text, its sources and `NewsArticle` JSON-LD (author, publisher, datePublished, dateModified, citation) plus breadcrumbs; a draft or unknown address answers 404.
   - The sitemap lists `/news/journal` and every published post with its last change as lastmod (docs/NEWS-JOURNAL.md).
+- **6 Dec 2026, task #556 (Global Desk Part 0, docs/WORLD.md):**
+  - New public page `/world/sources`: every source behind the Global Desk with its use, refresh, limits and credit line. It is classified PUBLIC in `seo.py` with its own title, description and crawler lead, so it is in the sitemap (monthly). The desk pages themselves come with Part 6.
 ## Next step
 1. The identity pull request (M1 + M8): after it merges and deploys, check the home page JSON-LD, the About page, robots.txt and the footer email live.
 2. IndexNow + real lastmod, as designed under Phase 0 (one pull request; read docs/JOBS.md section 11 first).

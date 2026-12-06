@@ -94,6 +94,9 @@ PUBLIC: Dict[str, Page] = {
     # task #535: the FinLit News Journal, world and market news written by the FinLit team; each post is /news/journal/<slug> (render_journal_post)
     "news/journal": Page("News Journal: World and Market News Explained | FinLit", "World and Indian market news written by the FinLit team in plain English, each post with its sources and dates, beside the live exchange filings.",
                          "FinLit News Journal", "World and market news written by the FinLit team, each post with its sources and dates. It describes events and markets; it is not a recommendation. Information only, not investment advice.", "News Journal"),
+    # Global Desk Part 0 (task #556, docs/WORLD.md): every source the Global Desk reads, with its credit line, the AI note and Report a problem
+    "world/sources": Page("Global Desk Sources: World News and Market Data | FinLit", "Every source behind FinLit's Global Desk: central banks, exchanges, news coverage and world market data, how often each is read, its limits and its credit line.",
+                          "Global Desk sources", "Every source behind FinLit's Global Desk, with what it is used for, how often it is read, its limits and the credit shown with its data. Information only, not investment advice.", "Global Desk sources"),
     "documents": Page("Company Documents: Annual Reports and Filings | FinLit", "Annual reports, presentations and filings of listed Indian companies, collected in one place.", "Company documents", "Annual reports, presentations and filings.", "Documents"),
     # task #470 (28 Nov 2026): the filings, news and presentations with their filters and the Sentiment analysis, moved out of the company report;
     # /timeline/<SYMBOL> is one company's timeline (PARAM_PREFIXES)

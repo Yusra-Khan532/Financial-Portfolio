@@ -1,0 +1,41 @@
+/* The Global Desk (docs/WORLD.md). Part 0: the Sources page (pages/WorldSources.tsx). Every class starts with wd- so nothing else on the site
+   changes. Colours, corners and sizes come from the shared tokens, so light and dark follow the site's theme. Two columns from 1024 px (the list,
+   then the AI and Report-a-problem notes on the right); one column below, the notes after the list. */
+.wd { padding-bottom: 32px; --ui-fs-h2: var(--fs-18); --ui-fs-h3: var(--fs-16); }
+.wd-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 16px; }
+@media (min-width: 1024px) { .wd-grid { grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; } .wd-side { position: sticky; top: 84px; } }
+.wd-main, .wd-side { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+
+.wd-count { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); }
+.wd-count b { color: var(--text); }
+.wd-tools { display: flex; flex-direction: column; gap: 10px; }
+.wd-search input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font-size: var(--fs-16); }
+.wd-search input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wd-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.wd-chips .chip-b span { margin-left: 2px; font-weight: 500; opacity: .8; }
+
+.wd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.wd-src { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); min-width: 0; }
+.wd-src-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+.wd-src-name { margin: 0; font: var(--ui-fw-semibold) var(--fs-16)/var(--lh-16) var(--font-sans, sans-serif); overflow-wrap: anywhere; }
+.wd-src-name a { color: var(--text); text-decoration: none; }
+.wd-src-name a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.wd-state { flex: none; padding: 2px 10px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; border: 1px solid var(--border-strong); color: var(--muted); }
+.wd-state.wd-ok { color: var(--pos); border-color: color-mix(in srgb, var(--pos) 45%, transparent); }
+.wd-state.wd-warn { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
+.wd-state.wd-bad { color: var(--neg); border-color: color-mix(in srgb, var(--neg) 45%, transparent); }
+.wd-src-note, .wd-limits, .wd-credit { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--text); overflow-wrap: anywhere; }
+.wd-limits, .wd-credit { color: var(--muted); }
+.wd-limits b, .wd-credit b { color: var(--text); font-weight: 600; }
+.wd-facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 16px; }
+.wd-facts div { min-width: 0; }
+.wd-facts dt { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wd-facts dd { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--text); overflow-wrap: anywhere; }
+.wd-none, .wd-empty p { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); }
+.wd-empty { padding: 20px; }
+
+.wd-box { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.wd-box h2 { margin: 0; }
+.wd-box p { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--text); }
+.wd-mail { align-self: flex-start; font-weight: 600; color: var(--gold); overflow-wrap: anywhere; }
+.wd-disc { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
