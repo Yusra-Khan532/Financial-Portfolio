@@ -197,7 +197,7 @@ def test_the_answer_links_the_sector_pages():
 # Task #349 PR 5: adding the two tools changed the tool list once (deliberately). Task #410 changed it once more (the sector tool says "on the paid plans",
 # not "on Silver"). Bulk & Block Deals (27 Nov 2026) added get_bulk_block_deals. Task #495 follow-up (4 Dec 2026): the Discover tool's themes are the 35
 # of the Extended directory (a company can be placed in any of them). This is its hash now; it must be the same for every question.
-TOOLS_SHA256 = "cdbd9d71ad6cde43f8d882a49cd3b19fa09c2d62c306ab1278852f16a7db8f2c"   # task #560 (6 Dec 2026): search_company_filings (a company's filings by period); was 8c90f4d2… (task #537)
+TOOLS_SHA256 = "d44de85b3e28c68dc52055776d56cfafa1a22d526ab70644ae3820d8c69237e4"   # task #560 (6 Dec 2026): search_company_filings (a company's filings by period); was 68457827… (task #564: get_fii_dii_flows gives month and period totals with their source), 8c90f4d2… (task #537), ed9b392f…
 
 
 def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
@@ -210,4 +210,4 @@ def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
     assert hashlib.sha256(service.SYSTEM.encode()).hexdigest() == SYSTEM_SHA256
 
 
-SYSTEM_SHA256 = "1ba454f93c28f63794891cc324fa558a1c46dcffe0ef5f49c8dc8e4fc620e36e"   # service.SYSTEM since task #560 (6 Dec 2026): search_company_filings for several quarters; was ac2926c2… (task #559, 6 Dec 2026: before "not disclosed", read the three documents and their termsOnPages), 4d25a8f2… (task #557), a4fbe273… (task #538, 5 Dec 2026), d06bbf26… (task #349, 29 Nov 2026)
+SYSTEM_SHA256 = "1fe5de83b72acd8b0712193a6861e4c78ea1984c0b500b200de73dcae728d3a4"   # service.SYSTEM since task #560 (6 Dec 2026): search_company_filings for several quarters; was 8ec11ad9… (task #564: flow totals are quoted with their source, never summed from days), ac2926c2… (task #559: before "not disclosed", read the three documents), 4d25a8f2… (task #557), a4fbe273… (task #538)
