@@ -4,7 +4,7 @@ export type Written = { text: string; link?: { to: string; label: string } };
 
 const FUNDS = { to: "/funds", label: "Open the mutual funds list" };
 const ETFS = { to: "/etfs", label: "Open the ETF list" };
-const COMPARE = { to: "/funds/compare", label: "Open Compare funds" };
+const COMPARE = { to: "/funds/compare", label: "Open Compare mutual funds" };
 const INSIGHTS = { to: "/funds/insights", label: "Open Mutual Fund Insights" };
 const SIPCALC = { to: "/sip-calculator", label: "Open the SIP calculator" };
 const GLOSSARY = { to: "/glossary", label: "Open the glossary" };
@@ -279,10 +279,10 @@ export const FUND_TEXT: Record<string, Written> = {
   Q1373: { text: "• FinLit does not compare a fund with its benchmark yet: the index data it holds is **price-only**, so the comparison would not be fair.\n• **Compare** lets you put {fund} next to other funds, such as an index fund on the same index.", link: COMPARE },
 
   // ---------------------------------------------------------------- navigation
-  Q1374: { text: "• Open **Funds** in the top menu, then **Mutual funds**.\n• The list has filters for category, plan and fund house, a search box, and sorting by clicking a column.", link: FUNDS },
+  Q1374: { text: "• Open **Mutual funds** in the top menu, then **Mutual funds**.\n• The list has filters for category, plan and fund house, a search box, and sorting by clicking a column.", link: FUNDS },
   Q1375: { text: "• Use the link below to open **Mutual Fund Insights**.\n• It shows industry net inflows and AUM by category from AMFI, from April 2019.", link: INSIGHTS },
-  Q1376: { text: "• Use the link below, or **Compare funds** in the site footer under **Funds and Workspace**.\n• It takes **2 to 4** funds side by side.", link: COMPARE },
-  Q1377: { text: "• Open **Funds** in the top menu, then **ETFs**.\n• The ETF list can be searched and sorted by clicking a column.", link: ETFS },
+  Q1376: { text: "• Use the link below, or **Compare mutual funds** in the site footer under **Mutual funds and Workspace**.\n• It takes **2 to 4** funds side by side.", link: COMPARE },
+  Q1377: { text: "• Open **Mutual funds** in the top menu, then **ETFs**.\n• The ETF list can be searched and sorted by clicking a column.", link: ETFS },
   Q1378: { text: "• Open **Research** in the top menu, then **SIP calculator** under **Investment calculators**.\n• Enter a monthly amount, a period and a yearly rate to see how the amount grows.", link: SIPCALC },
   Q1379: { text: "• Open the **Compare** page and search for each fund to add it.\n• It takes **2 to 4** funds and shows their returns and risk side by side.", link: COMPARE },
   Q1380: { text: "• In the funds list, use the **category** filter above the table.\n• The list then shows only funds in that category.", link: FUNDS },
@@ -318,7 +318,7 @@ Object.assign(FUND_TEXT, {
   Q0696: { text: "• The **6** risk-o-meter levels, from lowest to highest: **Low**, **Low to Moderate**, **Moderate**, **Moderately High**, **High** and **Very High**.\n• SEBI requires every fund to carry one; fund houses review it every month.", link: GLOSSARY },
   ...Object.fromEntries(["Q0699", "Q0700", "Q0701", "Q0702", "Q0703", "Q0704", "Q0705", "Q0706"].map((id) => [id, riskList("this fund house's funds")])),
   Q0750: { text: "• On a fund's page, under **What it invests in**, each listed company in the holdings opens its FinLit company report.\n• Holdings show where the fund house's monthly portfolio file is read by FinLit.", link: FUNDS },
-  Q0805: { text: "• Open **Compare funds** and add up to **4** funds: their returns, risk and costs sit side by side.\n• On the mutual funds list, tick the funds you want and open the compare bar.", link: COMPARE },
+  Q0805: { text: "• Open **Compare mutual funds** and add up to **4** funds: their returns, risk and costs sit side by side.\n• On the mutual funds list, tick the funds you want and open the compare bar.", link: COMPARE },
 } satisfies Record<string, Written>);
 
 /** Pages a written answer may point to (kept here so a test can check links stay inside the app). */

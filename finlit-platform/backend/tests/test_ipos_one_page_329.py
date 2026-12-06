@@ -18,5 +18,5 @@ def test_the_sitemap_lists_the_one_page():
     xml = seo.sitemap_xml("https://finlitventures.com", [], date(2026, 11, 23))
     assert "https://finlitventures.com/ipo<" in xml and "/ipo/all" not in xml
     pg = seo.PUBLIC["ipo"]
-    assert pg.h1 == "IPOs" and pg.crumb == "IPOs" and "ipo/all" not in seo.PUBLIC
+    assert pg.h1 == "IPO" and pg.crumb == "IPO" and "ipo/all" not in seo.PUBLIC   # task #544: IPO, never IPOs
     assert len(pg.title) <= 60 and 120 <= len(pg.description) <= 160

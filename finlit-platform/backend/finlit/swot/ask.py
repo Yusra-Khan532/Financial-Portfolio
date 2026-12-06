@@ -26,7 +26,7 @@ _ADVICE = re.compile(r"\b(which|what)\s+(?:(?:one|fund|funds|stock|stocks|share|
 DECLINE = ("I can't make that choice between your funds or stocks for you: it depends on your goals, tax position and timing, and FinLit describes "
            "rather than advises.")
 PAGE = {"mf": ("/mf-portfolio", "Mutual fund portfolio"), "eq": ("/holdings", "Equity portfolio"), "combined": ("/my-investments", "All my investments")}
-LINKS = {"compare": ("/funds/compare", "Compare"), "overlap": ("/mf-portfolio", "Overlap"), "funds": ("/funds", "Funds"), "sectors": ("/sectors", "Sector Pulse"),
+LINKS = {"compare": ("/funds/compare", "Compare"), "overlap": ("/mf-portfolio", "Overlap"), "funds": ("/funds", "Mutual funds"), "sectors": ("/sectors", "Sector Pulse"),
          "results": ("/results", "Results"), "mfportfolio": PAGE["mf"], "holdings": PAGE["eq"], "myinvestments": PAGE["combined"]}
 
 
@@ -60,7 +60,7 @@ def kind_for(question: str, tabs: List[str]) -> Optional[str]:
 def link_of(item: Dict[str, Any]) -> Dict[str, str]:
     ref = item.get("ref") or {}
     if item.get("page") == "fund" and ref.get("code"):
-        return {"to": f"/funds/{ref['code']}", "label": "Fund page"}
+        return {"to": f"/funds/{ref['code']}", "label": "Mutual fund page"}
     if item.get("page") == "stock" and ref.get("symbol"):
         return {"to": f"/stocks/{ref['symbol']}", "label": "Stock page"}
     if item.get("page") == "compare" and ref.get("codes"):

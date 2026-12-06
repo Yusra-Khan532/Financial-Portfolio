@@ -50,7 +50,7 @@ describe("Glossary, as the pack draws it", () => {
     open();
     const side = screen.getByRole("complementary", { name: "Topics" });
     expect(within(side).getByRole("button", { name: "All topics 1,261", pressed: true })).toBeTruthy();
-    expect(within(side).getByRole("button", { name: "Funds, bonds and derivatives 97" })).toBeTruthy();
+    expect(within(side).getByRole("button", { name: "Mutual funds, ETFs, bonds and derivatives 97" })).toBeTruthy();
     fireEvent.click(within(side).getByRole("button", { name: "Banks and lenders 88" }));
     expect(screen.getAllByRole("listitem").filter((li) => li.classList.contains("gp-row")).every((li) => li.textContent?.includes("Banks and lenders"))).toBe(true);
   });

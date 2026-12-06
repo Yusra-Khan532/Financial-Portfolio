@@ -27,7 +27,7 @@ export function SummaryCards({ items, total, plan = "Direct", scope = "in the ch
   return (
     <section className="mf-ov468" aria-labelledby="mf-ov468-h">
       <header className="mf-ov468-head">
-        <h2 id="mf-ov468-h">Fund market overview<Info g={{ key: "mf-ov468", label: "Fund market overview", what }} /></h2>
+        <h2 id="mf-ov468-h">Mutual fund market overview<Info g={{ key: "mf-ov468", label: "Mutual fund market overview", what }} /></h2>
         {meta && <p className="mf-ov468-meta">{meta}</p>}
       </header>
       <div className="mf-ov468-row" role="group" aria-label="Summary of the schemes on this page">

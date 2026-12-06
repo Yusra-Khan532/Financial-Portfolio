@@ -39,7 +39,7 @@ describe("All IPOs, compact layout (task #308)", () => {
   it("one toolbar: search, Status, Board, Year, At listing, More filters and Download CSV; no filter card of labelled selects", () => {
     const { container } = page();
     const bar = container.querySelector(".p4-tools") as HTMLElement;
-    expect(within(bar).getByRole("searchbox", { name: "Search IPOs" })).toBeTruthy();
+    expect(within(bar).getByRole("searchbox", { name: "Search the IPO list" })).toBeTruthy();
     expect([...bar.querySelectorAll(".dbx-ddl")].map((e) => e.textContent)).toEqual(["Status", "Board", "Year", "At listing", "More filters"]);
     expect(within(bar).getByRole("button", { name: "Download CSV" })).toBeTruthy();
     expect(container.querySelector(".ia-bar, .ia-f, .ia-sum")).toBeNull();

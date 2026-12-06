@@ -68,12 +68,12 @@ export const sendFeedback = (kind: SwotKind, id: string, pointId: string, vote: 
 
 /** The FinLit page of a point or a review item (Fund page, Stock page, Compare, Overlap, the portfolio pages). */
 export function pageOf(page: string, ref: Ref): { to: string; label: string } {
-  if (page === "fund" && ref?.code) return { to: `/funds/${ref.code}`, label: "Fund page" };
+  if (page === "fund" && ref?.code) return { to: `/funds/${ref.code}`, label: "Mutual fund page" };
   if (page === "stock" && ref?.symbol) return { to: `/stocks/${ref.symbol}`, label: "Stock page" };
   if (page === "compare" && ref?.codes?.length) return { to: `/funds/compare?ids=${ref.codes.join(",")}`, label: "Compare" };
   const fixed: Record<string, { to: string; label: string }> = {
     compare: { to: "/funds/compare", label: "Compare" }, overlap: { to: "/mf-portfolio", label: "Overlap" }, mfportfolio: { to: "/mf-portfolio", label: "Mutual fund portfolio" },
-    holdings: { to: "/holdings", label: "Equity portfolio" }, myinvestments: { to: "/my-investments", label: "All my investments" }, funds: { to: "/funds", label: "Funds" },
+    holdings: { to: "/holdings", label: "Equity portfolio" }, myinvestments: { to: "/my-investments", label: "All my investments" }, funds: { to: "/funds", label: "Mutual funds" },
     sectors: { to: "/sectors", label: "Sector Pulse" }, results: { to: "/results", label: "Results" }, fund: { to: "/mf-portfolio", label: "Mutual fund portfolio" },
     stock: { to: "/holdings", label: "Equity portfolio" },
   };

@@ -179,12 +179,12 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
           {ch ? <span className="msr-chg"><b className={"msr-" + (toneOf(ch.pct) || "muted")}>{ch.abs > 0 ? "+" : ch.abs < 0 ? "−" : ""}₹{nf(Math.abs(ch.abs), 4)} ({pctS(ch.pct)})</b> <span>on {d.navDate ? dateIN(d.navDate) : "the latest NAV"}, against {ch.since ? dateIN(ch.since, { day: "numeric", month: "short" }) : "the NAV before it"}</span></span>
             : <span className="msr-chg"><span>{d.active ? "The previous NAV is not on file yet, so no day change is shown." : "This scheme has stopped publishing NAVs."}</span></span>}
           <div className="msr-actions">
-            <button type="button" className="msr-btn primary" onClick={() => go("compare")}>Compare funds</button>
+            <button type="button" className="msr-btn primary" onClick={() => go("compare")}>Compare mutual funds</button>
             {shown ? <ScoreAlertButton code={s?.inherited?.code ?? d.code} name={displayName(d.name)} />
               : <button type="button" className="msr-btn" onClick={() => (s?.locked ? upgrade("gold", "Following the Mutual Fund Score is part of Gold.") : toast("This fund has no Mutual Fund Score to follow yet."))}>Follow score{s?.locked && <span className="msr-lock"><LockIcon />Gold</span>}</button>}
             <button type="button" className="msr-btn" aria-pressed={wish.has(d.code)} onClick={() => {
               const res = wish.toggle(d.code);
-              toast(res === "added" ? "In your wishlist: see it under Mutual Funds, Wishlist." : res === "removed" ? "Out of your wishlist." : res === "full" ? `Your wishlist keeps up to ${WISH_MAX} schemes. Remove one to add another.` : auth?.user ? "Could not change the wishlist right now." : "Sign in to keep a wishlist: it is free, and it follows you to every device.");
+              toast(res === "added" ? "In your wishlist: see it under Mutual funds, Wishlist." : res === "removed" ? "Out of your wishlist." : res === "full" ? `Your wishlist keeps up to ${WISH_MAX} schemes. Remove one to add another.` : auth?.user ? "Could not change the wishlist right now." : "Sign in to keep a wishlist: it is free, and it follows you to every device.");
             }}><Icon name="star" />{wish.has(d.code) ? "In your wishlist" : "Add to wishlist"}</button>
           </div>
           <p className="msr-codes">{d.isin && <span>ISIN {d.isin}</span>}{d.isinReinvest && <span>Reinvestment ISIN {d.isinReinvest}</span>}<span>AMFI code {d.code}</span></p>

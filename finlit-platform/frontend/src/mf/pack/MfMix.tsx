@@ -126,7 +126,7 @@ export function OwnSection({ sp, level, onLevel, readingOf, gold, mfOnly }: { sp
 }
 
 // ------------------------------------------------------------------------------------------------ 2 Spread
-const READS: [keyof MfSpread["readings"], string][] = [["together", "Funds that move together"], ["underneath", "Stocks underneath"], ["overlap", "Overlap between funds"], ["theme", "Same theme"], ["houses", "Fund houses"], ["assets", "Asset mix"]];
+const READS: [keyof MfSpread["readings"], string][] = [["together", "Mutual funds that move together"], ["underneath", "Stocks underneath"], ["overlap", "Overlap between funds"], ["theme", "Same theme"], ["houses", "Fund houses"], ["assets", "Asset mix"]];
 export function readingTiles(sp: MfSpread) {
   const r = sp.readings, top = r.overlap.top;
   const fig: Record<string, string> = { together: r.together.of ? `${r.together.independent.toFixed(1)} of ${r.together.of}` : "–", underneath: String(r.underneath.stocks || "–"), overlap: top ? `${Math.round(top.pct)}%` : "–",
@@ -141,7 +141,7 @@ export function readingTiles(sp: MfSpread) {
 export function SpreadSection({ sp }: { sp: MfSpread }) {
   const r = sp.readings, cards: Card[] = [];
   if (r.together.of > 1) cards.push({ kind: r.together.word === "Move as one" ? "watch" : "good", title: r.together.word === "Move as one" ? `${r.together.of === 4 ? "Four" : r.together.of} funds move almost as one` : "Your funds move apart", text: `Your ${r.together.of} equity-type funds behave like ${r.together.independent.toFixed(1)} independent funds.` });
-  if (r.overlap.top) cards.push({ kind: r.overlap.word === "Low" ? "good" : "watch", title: r.overlap.word === "Low" ? "Little stock overlap" : "Funds share many stocks", text: `The two most alike funds keep ${Math.round(r.overlap.top.pct)}% of their money in the same stocks.` });
+  if (r.overlap.top) cards.push({ kind: r.overlap.word === "Low" ? "good" : "watch", title: r.overlap.word === "Low" ? "Little stock overlap" : "Mutual funds share many stocks", text: `The two most alike funds keep ${Math.round(r.overlap.top.pct)}% of their money in the same stocks.` });
   if (r.theme.theme) cards.push({ kind: "insight", title: r.houses.word === "Leans on one" ? "One theme, two fund houses" : "One theme twice", text: `${r.theme.funds.length} funds follow the ${r.theme.theme} theme; ${r.houses.top} runs ${r.houses.count} of your funds.` });
   return (
     <Section id="mfp-spread" hide title="How spread are your funds?" help="Six readings across your funds, from how their NAVs move to what sits inside them." how="Each card is a word, a figure and one line. Together they say whether the funds are as different as their labels."

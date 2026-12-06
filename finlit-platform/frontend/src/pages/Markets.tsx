@@ -126,7 +126,7 @@ function Glance({ go }: { go: (t: MkTab) => void }) {
   const wait = (ready: boolean, text: string, loading: string) => (ready ? text : loading);
   return (
     <div className="pm-cards mk-kpis" aria-label="This week at a glance" aria-busy={!(ipo.data && res.data && ann.data && idx.data)}>
-      <Link className="pm-kpi pm-kpi-btn" to="/ipo"><small>IPOs open now</small><b>{k(ic.open, !!ipo.data)}</b><i>{wait(!!ipo.data, `${ic.soon} upcoming · IPOs`, "Reading the IPO list…")}</i></Link>
+      <Link className="pm-kpi pm-kpi-btn" to="/ipo"><small>IPO open now</small><b>{k(ic.open, !!ipo.data)}</b><i>{wait(!!ipo.data, `${ic.soon} upcoming · IPO`, "Reading the IPO list…")}</i></Link>
       <Link className="pm-kpi pm-kpi-btn" to="/results"><small>Results due this week</small><b>{k(rc.week, !!res.data)}</b><i>{wait(!!res.data, `${rc.later} later · Results calendar`, "Reading the results calendar…")}</i></Link>
       <button className="pm-kpi pm-kpi-btn" type="button" onClick={() => go("announcements")}><small>Announcements, last 7 days</small><b>{k((ann.data?.items.length ?? 0).toLocaleString("en-IN"), !!ann.data)}</b><i>{wait(!!ann.data, "Filings and board outcomes", "Reading this week's filings…")}</i></button>
       <button className="pm-kpi pm-kpi-btn" type="button" onClick={() => go("indices")}><small>{nifty ? nice(nifty.name) : "Nifty 50"}</small><b>{k(nifty?.close != null ? nf(nifty.close) : MINUS, !!idx.data)}</b><i>{nifty ? pc(nifty.changePct) : "Index level"}{nifty?.pe != null ? ` · P/E ${nf(nifty.pe, 1)}` : ""}</i></button>

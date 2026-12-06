@@ -203,7 +203,7 @@ export function sourcesLine(d: AllInvestments): string {
   }
   const f = d.sources.filesFrom, t = d.sources.filesTo;
   const files = t ? ` (${f === t || !f ? dateShort(t) : `${dateShort(f)} to ${dateShort(t)}`})` : "";
-  if (d.counts.funds) out.push(`Funds: NAVs and costs from AMFI${d.sources.navsTo ? ` to ${dateShort(d.sources.navsTo)}` : ", no NAV date yet"}; holdings from each fund house's monthly portfolio file${files}.`);
+  if (d.counts.funds) out.push(`Mutual funds: NAVs and costs from AMFI${d.sources.navsTo ? ` to ${dateShort(d.sources.navsTo)}` : ", no NAV date yet"}; holdings from each fund house's monthly portfolio file${files}.`);
   else if (d.counts.etfs) out.push(`ETF holdings from each fund house's monthly portfolio file${files}.`);
   out.push("Nifty 500 from NSE. Mutual fund investments are subject to market risks; read all scheme-related documents carefully. Past figures do not guarantee future returns. Information only, not investment advice.");
   return out.join(" ");

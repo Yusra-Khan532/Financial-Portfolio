@@ -139,7 +139,7 @@ export function MyStocks({ followed, loading, watch = new Set(), held = new Set(
   const any = followed.length > 0 || funds.length > 0 || inv.etfs.length > 0;
   const sub = any ? [investLine(shownCount, noun, day, subWhen, !isStockTab && counts.funds > 0), isStockTab && latestEnd ? `latest quarter ${quarterEndLabel(latestEnd)}` : null,
     showing ? `showing ${showing}` : null].filter(Boolean).join(" · ").replace(/biggest moves (today|on [^·]+?) first/, (m) => sort === "move" ? m : `${INV_SORT_LABEL[sort].replace("A–Z", "A to Z").toLowerCase()}`) : undefined;
-  const open = tab === "portfolio" ? { to: "/holdings", long: "Open Equity portfolio", short: "Equity" } : tab === "mf" ? { to: "/mf-portfolio", long: "Open MF portfolio", short: "Funds" }
+  const open = tab === "portfolio" ? { to: "/holdings", long: "Open Equity portfolio", short: "Equity" } : tab === "mf" ? { to: "/mf-portfolio", long: "Open MF portfolio", short: "Mutual funds" }
     : tab === "etf" ? { to: "/etf-portfolio", long: "Open ETF portfolio", short: "ETFs" } : { to: "/watchlist", long: "Open watchlist", short: "Watchlist" };
   const tabs: [StockTab, string, number][] = [["all", "All", inv.all.length], ["watchlist", "Watchlist", counts.watch], ["portfolio", "Equity", counts.shares], ["mf", "Mutual funds", counts.funds], ["etf", "ETFs", counts.etfs]];
   const right = (

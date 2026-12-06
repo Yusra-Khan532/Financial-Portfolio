@@ -141,7 +141,7 @@ describe("task #137: All my investments (15 Nov pack)", () => {
     mount("/my-investments?step=all"); await screen.findByText("How healthy it is");
     for (const c of document.querySelectorAll(".mi-hc .mi-hv")) expect(c.textContent).not.toMatch(/\d+\s*·\s*\d+/);    // never two scores in one number
     expect(text()).toContain("Shares · FinLit Prism");
-    expect(text()).toContain("Funds · Mutual Fund Score");
+    expect(text()).toContain("Mutual funds · Mutual Fund Score");
     const one = withQty(); one.funds = [one.funds[2]]; one.counts.funds = 1; one.cards.funds.count = 1;
     cleanup(); st.answer = one; mount("/my-investments?step=all"); await screen.findByText("How healthy it is");
     expect(text()).toContain("Mutual Fund Score");

@@ -31,7 +31,7 @@ const MAX_COMPARE = 4;
 
 export function FundScoreScreenerPage() {
   const { has } = useUI();
-  useDocTitle("Fund score screener", "Every scored mutual fund with the Mutual Fund Score, its four parts, cost, size and returns. Gold plan.");
+  useDocTitle("Mutual Fund Score screener", "Every scored mutual fund with the Mutual Fund Score, its four parts, cost, size and returns. Gold plan.");
   return has("gold") ? <Screener /> : <Upgrade />;
 }
 
@@ -39,9 +39,9 @@ function Upgrade() {
   return (
     <div className="wrap mf mfu-page">
       <p className="mf-back"><Link to="/funds">← All mutual fund schemes</Link></p>
-      <PageHeader plan="gold" title="Fund score screener" art="funds" learn={{ to: MF_METHOD_URL, label: "What the score means" }} links={["/funds", "/funds/compare", "/etfs"]}
+      <PageHeader plan="gold" title="Mutual Fund Score screener" art="funds" learn={{ to: MF_METHOD_URL, label: "What the score means" }} links={["/funds", "/funds/compare", "/etfs"]}
         description={<>Every scored fund's {MF_SCORE_NAME}, with its four parts.</>} meta={MF_SCORE_NOTE} />
-      <Gate tier="gold" title="Fund score screener" points={POINTS}>
+      <Gate tier="gold" title="Mutual Fund Score screener" points={POINTS}>
         <section className="card mf-card" aria-label="Example of the fund score screener">
           <p className="faint">Layout only. Example rows with no real fund or figure.</p>
           <div className="tw"><table className="mf-cmp"><thead><tr><th scope="col">Fund</th><th scope="col">Score</th><th scope="col">Performance</th><th scope="col">Risk</th><th scope="col">Cost</th><th scope="col">Quality</th></tr></thead>
@@ -137,7 +137,7 @@ function Screener() {
   return (
     <div className="wrap mf mfu-page scr-wrap">
       <p className="mf-back"><Link to="/funds">← All mutual fund schemes</Link></p>
-      <TitleCard tier="gold" title="Fund score screener" learnTo={MF_METHOD_URL} learnLabel="What the score means" art="funds" links={["/funds", "/funds/compare", "/etfs"]}
+      <TitleCard tier="gold" title="Mutual Fund Score screener" learnTo={MF_METHOD_URL} learnLabel="What the score means" art="funds" links={["/funds", "/funds/compare", "/etfs"]}
         stats={[{ icon: "layers", value: facets.data ? cats.length : null, label: "Categories" }, { icon: "calendar", value: list.data?.runDate ? fmtDate(list.data.runDate) : null, label: "Scores worked out" }]}
         sub={<>Every scored fund's {MF_SCORE_NAME}, with its four parts.</>} meta={MF_SCORE_NOTE} />
       <div className="seg" role="tablist" aria-label="View">
@@ -146,7 +146,7 @@ function Screener() {
       </div>
       {q.tab === "board" ? <Board q={q} cats={cats} set={set} /> : (<>
         <KpiStrip items={[
-          { icon: "layers", label: "Funds found", value: list.data ? total.toLocaleString("en-IN") : "…", why: "Every scored fund that matches the filters" },
+          { icon: "layers", label: "Mutual funds found", value: list.data ? total.toLocaleString("en-IN") : "…", why: "Every scored fund that matches the filters" },
           ...(facets.data ? [{ icon: "building" as const, label: "Categories", value: String(cats.length), why: "Categories that have a scored fund in the chosen plan" }] : []),
           ...(list.data?.runDate ? [{ icon: "layers" as const, label: "Scores worked out", value: fmtDate(list.data.runDate) }] : []),
         ]} active={filterCount} filtersOpen={filtersOpen} onFilters={() => (narrow() ? setDrawer(true) : setCollapsed((c) => !c))} />

@@ -111,7 +111,7 @@ describe("helpers and the site map (task #535)", () => {
     expect(httpsUrl("https://example.com/a")).toBe("https://example.com/a");
     expect(hostOf("https://www.rbi.org.in/x")).toBe("rbi.org.in");
   });
-  it("is in the Results, IPOs & news menu, and News & filings is not marked on its page", () => {
+  it("is in the Results, IPO & news menu, and News & filings is not marked on its page", () => {
     const g = MENU.find((m) => m.id === "news")!;
     const j = g.items.find((i) => i.to === "/news/journal")!, n = g.items.find((i) => i.to === "/news")!;
     expect(j.label).toBe("News Journal");

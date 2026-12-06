@@ -163,7 +163,7 @@ export function ResultsPage() {
           <p className="sp-eyebrow">Markets · Results</p>
           <h1 className="ui-title">Results{q ? ` · ${q.fiscal}` : ""}</h1>
           <p className="sp-desc">Who reports when, how each industry did, and every company's results for the quarter{q ? ` ended ${dayMonth(q.periodEnd, true)}` : ""}.</p>
-          <nav className="rs-links" aria-label="Related pages">{([["/news", "News & filings"], ["/documents", "Annual reports & presentations"], ["/ipo", "IPOs"]] as const).map(([href, label]) => <Link key={href} to={href} className="sp-link">{label} →</Link>)}</nav>
+          <nav className="rs-links" aria-label="Related pages">{([["/news", "News & filings"], ["/documents", "Annual reports & presentations"], ["/ipo", "IPO"]] as const).map(([href, label]) => <Link key={href} to={href} className="sp-link">{label} →</Link>)}</nav>
         </div>
         <div className="mg-side">
           <div className="rs-qsel"><QuarterPicker quarters={kpi?.quarters ?? []} current={q?.key} onPick={pickQuarter} /></div>

@@ -20,9 +20,9 @@ describe("Fund Market Overview (task #468)", () => {
   it("is one panel titled Fund Market Overview with an (i) and the count and NAV date on the right", () => {
     render(<SummaryCards items={items} total={14010} plan="" scope="across all categories" meta={<>14,010 schemes • NAVs up to 29 Nov 2026</>}
       about="Of the 14,010 schemes, 8,346 are still publishing a NAV and 5,664 have stopped." />);
-    const panel = screen.getByRole("region", { name: /Fund market overview/ });
-    expect(within(panel).getByRole("heading", { level: 2 }).textContent).toMatch(/^Fund market overview/);
-    expect(within(panel).getByRole("button", { name: "What is Fund market overview?" })).toBeTruthy();
+    const panel = screen.getByRole("region", { name: /Mutual fund market overview/ });
+    expect(within(panel).getByRole("heading", { level: 2 }).textContent).toMatch(/^Mutual fund market overview/);
+    expect(within(panel).getByRole("button", { name: "What is Mutual fund market overview?" })).toBeTruthy();
     expect(panel.querySelector(".mf-ov468-meta")!.textContent).toBe("14,010 schemes • NAVs up to 29 Nov 2026");
   });
 

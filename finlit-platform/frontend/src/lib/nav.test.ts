@@ -10,7 +10,7 @@ describe("site map", () => {
   it("task #282: one list of ten groups, each with a heading, a line under it and a folded word, Dashboard on its own above them", () => {
     // task #553: Sectors (Sector Pulse, Sector Rotation) is its own group after Analyse a company
     expect(MENU.map((g) => [g.title, g.short])).toEqual([["My portfolio & watchlists", "Portfolio"], ["Find stocks", "Find"], ["Analyse a company", "Company"], ["Sectors", "Sectors"], ["Compare & chart", "Compare"],
-      ["Valuation & SIP calculators", "Calculators"], ["Markets & economy", "Markets"], ["Results, IPOs & news", "News"], ["Mutual funds & ETFs", "Funds"], ["Learn", "Learn"], ["Apps & add-ons", "Apps"]]);
+      ["Valuation & SIP calculators", "Calculators"], ["Markets & economy", "Markets"], ["Results, IPO & news", "News"], ["Mutual funds & ETFs", "Mutual funds"], ["Learn", "Learn"], ["Apps & add-ons", "Apps"]]);
     const names = (id: string) => MENU.find((g) => g.id === id)!.items.map((i) => i.label);
     expect(DASHBOARD.to).toBe("/dashboard");
     expect(names("mine")).toEqual(["All my investments", "Equity portfolio", "MF portfolio", "ETF portfolio", "Watchlists", "Alerts"]);   // founder, 25 Nov 2026: My baskets is on the Query builder page
@@ -21,7 +21,7 @@ describe("site map", () => {
     expect(names("calc")).toEqual(["P/E, EPS & PEG calculator", "DCF valuation calculator", "Reverse valuation", "SIP calculator", "Sharpe ratio calculator", "Sortino ratio calculator"]);   // tasks #439 and #474
     expect(names("sectors")).toEqual(["Sector Pulse", "Sector Rotation"]);   // task #553: moved from Markets & economy
     expect(names("markets")).toEqual(["Markets today", "Market events & index", "FII & DII flows", "India economy"]);   // task #317: Commodity prices is off the site; task #553: Markets today first
-    expect(names("news")).toEqual(["Results", "Concall monitor", "IPOs", "News & filings", "News Journal"]);   // task #535: the News Journal after News & filings   // task #278 (after the pack): its line covers results and filings; task #329: one IPOs entry; task #330: one Results entry
+    expect(names("news")).toEqual(["Results", "Concall monitor", "IPO", "News & filings", "News Journal"]);   // task #535: the News Journal after News & filings   // task #278 (after the pack): its line covers results and filings; task #329: one IPOs entry; task #330: one Results entry
     expect(names("funds")).toEqual(["Mutual funds", "Mutual fund screener", "ETFs", "SIP Pulse"]);   // task #550
     expect(names("learn")).toEqual(["Glossary", "F&O Academy", "Your bookmark", "Insights & blog", "Discussion forums"]);   // F&O Academy: MarketPulse ideas item 6 (26 Nov 2026)   // founder, 25 Nov 2026: the two sector guides are off the menu
     expect(names("apps")).toEqual(["Browser extension", "Connect AI assistants"]);
@@ -30,7 +30,7 @@ describe("site map", () => {
     // task #553: the header's seven menus (header-menus.json); the group titles inside are the side menu's headings, word for word
     expect(HEADER_MENUS.map((s) => s.label)).toEqual(["My portfolio", "Research", "Markets", "Results & news", "MF & ETF", "Plans", "More"]);
     const titles = HEADER_MENUS.flatMap((s) => s.cols.flat().map((g) => g.title).filter(Boolean));
-    expect(titles).toEqual(["My portfolio & watchlists", "Find stocks", "Analyse a company", "Sectors", "Compare & chart", "Valuation & SIP calculators", "Markets & economy", "Results, IPOs & news", "Mutual funds & ETFs", "Learn", "Apps & add-ons", "About FinLit"]);
+    expect(titles).toEqual(["My portfolio & watchlists", "Find stocks", "Analyse a company", "Sectors", "Compare & chart", "Valuation & SIP calculators", "Markets & economy", "Results, IPO & news", "Mutual funds & ETFs", "Learn", "Apps & add-ons", "About FinLit"]);
     expect(titles).not.toContain("Gold dashboards");
   });
   it("marks the Gold tools, and every page of the old menu is in the new one", () => {

@@ -29,7 +29,7 @@ from .superinvestors_follow import member_stocks
 
 router = APIRouter()
 TOKEN_RE = re.compile(r"^[A-Za-z0-9_-]{24,64}$")
-NAME = "FinLit: IPOs and your results"
+NAME = "FinLit: IPO and your results"
 BACK, AHEAD = 30, 120
 DISCLAIMER = "Dates from FinLit's IPO and results calendars. Information only, not investment advice."
 GOOGLE = "https://calendar.google.com/calendar/render"

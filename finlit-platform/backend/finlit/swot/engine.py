@@ -24,8 +24,8 @@ QUAD_NAMES = {"S": "Strengths", "W": "Weaknesses", "O": "Opportunities", "T": "T
 DP2 = {"weighted_ter", "weighted_ter_direct_equity", "yield_on_cost", "combined_cost", "debt_to_equity", "interest_cover", "weighted_beta"}
 # Ground rule 3: data older than this is flagged as stale (days).
 STALE_DAYS = {"nav": 7, "price": 7, "returns": 10, "ter": 70, "holdings": 75, "results": 150, "ownership": 150, "screen": 10}
-PAGES = {"fund": "Fund page", "stock": "Stock page", "compare": "Compare", "overlap": "Overlap", "mfportfolio": "Mutual fund portfolio",
-         "holdings": "Equity portfolio", "myinvestments": "All my investments", "funds": "Funds", "sectors": "Sector Pulse", "results": "Results"}
+PAGES = {"fund": "Mutual fund page", "stock": "Stock page", "compare": "Compare", "overlap": "Overlap", "mfportfolio": "Mutual fund portfolio",
+         "holdings": "Equity portfolio", "myinvestments": "All my investments", "funds": "Mutual funds", "sectors": "Sector Pulse", "results": "Results"}
 
 
 @lru_cache(maxsize=1)

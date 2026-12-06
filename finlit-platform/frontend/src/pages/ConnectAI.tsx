@@ -16,7 +16,7 @@ function Block({ text, label }: { text: string; label: string }) {
   return <div className="ca-code"><pre tabIndex={0}><code>{text}</code></pre><Copy text={text} label={label} /></div>;
 }
 
-const GROUPS = ["Stocks", "Markets", "Funds", "System"] as const;
+const GROUPS = ["Stocks", "Markets", "Mutual funds & ETFs", "System"] as const;
 
 export function ConnectAIPage() {
   useDocTitle("Connect AI assistants", "Free, read-only Indian stock, fund and market data for Claude, ChatGPT, Cursor and other AI assistants, through the Model Context Protocol (MCP).");

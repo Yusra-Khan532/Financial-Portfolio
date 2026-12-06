@@ -75,7 +75,7 @@ const STEPS: [keyof NonNullable<IpoRecord["detail"]>["timetable"], string][] = [
 export function backTo(state: unknown): { to: string; label: string } {
   const f = (state as { from?: unknown } | null)?.from;
   const to = typeof f === "string" && /^\/ipo(\?|$)/.test(f) ? f : "/ipo?view=all";
-  return { to, label: new URLSearchParams(to.split("?")[1] ?? "").get("view") === "all" ? "IPOs: All IPOs since 2020" : "IPOs: Open and upcoming" };
+  return { to, label: new URLSearchParams(to.split("?")[1] ?? "").get("view") === "all" ? "IPO: Every IPO since 2020" : "IPO: Open and upcoming" };
 }
 
 export function IpoReportPage() {
@@ -84,7 +84,7 @@ export function IpoReportPage() {
   const { data: r, isLoading, isError } = useIpoRecord(id);
   useDocTitle(r ? `${r.name} IPO` : "IPO report", r ? `${r.name} IPO: issue price, subscription by category, reservation, timetable, listing and offer documents.` : "IPO report");
   if (isLoading) return <div className="wrap ir"><div className="skeleton" style={{ height: 520 }} role="status" aria-label="Loading the IPO report" /></div>;
-  if (isError || !r) return <div className="wrap ir"><div className="card ir-none"><b>This IPO is not in our records.</b><p><Link to="/ipo?view=all">See all IPOs since 2020</Link></p></div></div>;
+  if (isError || !r) return <div className="wrap ir"><div className="card ir-none"><b>This IPO is not in our records.</b><p><Link to="/ipo?view=all">See every IPO since 2020</Link></p></div></div>;
   const d = r.detail, i = d?.issue, today = new Date().toISOString().slice(0, 10);
   const docs = d ? ([["Draft red herring prospectus (DRHP)", d.documents.drhp], ["Red herring prospectus (RHP)", d.documents.rhp], ["Prospectus", d.documents.prospectus], ["Anchor investor list", d.documents.anchorList]] as const).filter(([, u]) => !!u) : [];
   const steps = d ? STEPS.filter(([k]) => d.timetable[k]).map(([k, l]) => ({ k, l, at: d.timetable[k] as string })) : [];

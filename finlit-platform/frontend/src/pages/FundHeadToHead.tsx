@@ -302,7 +302,7 @@ function CostsPanel({ d, names }: { d: HeadToHead; names: Names }) {
 // ================================================================================================ the page
 
 export function FundHeadToHead() {
-  useDocTitle("Fund compare", "Two mutual funds of the same category, head to head over 1, 3, 5 or 10 years: returns, risk, consistency and costs, each against the category average. Information only.");
+  useDocTitle("Mutual fund compare", "Two mutual funds of the same category, head to head over 1, 3, 5 or 10 years: returns, risk, consistency and costs, each against the category average. Information only.");
   const [sp, setSp] = useSearchParams();
   const s = useMemo(() => parseH2H(sp), [sp]);
   const cats = useCompareCategories();
@@ -327,7 +327,7 @@ export function FundHeadToHead() {
 
   return (
     <>
-      <PageHeader wrap plan="free" title="Fund compare" art="compare" links={["/funds", "/fund-score-screener", "/etfs"]}
+      <PageHeader wrap plan="free" title="Mutual fund compare" art="compare" links={["/funds", "/fund-score-screener", "/etfs"]}
         description="Two funds of one category, head to head on returns, risk, consistency and cost over 1–10 years." />
       <div className="wrap mf h2h">
         <section className="card mf-card h2h-setup" aria-labelledby="h2h-h">

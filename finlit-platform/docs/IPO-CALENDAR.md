@@ -3,6 +3,8 @@
 Path: FinEdge `/ipo-calendar` -> `backend/finlit/calendars.py` (`ipo_rows`, `details_of`, `ipo_fields`) -> table `ipos` -> `GET /api/ipos` -> `frontend/src/pages/Ipo.tsx` (the compact layout of task #307: a KPI strip, a toolbar, cards for open, upcoming and closed issues, the listed issues as a table) and `IpoDrawer.tsx` (details).
 `refresh-calendars` runs daily from the scheduler.
 
+**Naming (task #544, 6 Dec 2026):** the page and every label on the site say "IPO", never "IPOs" (menu item and heading "IPO", the tab "Every IPO since 2020", Markets today "IPO this week", the dashboard card "IPO open now", the Google Calendar feed "FinLit: IPO and your results"). The addresses (`/ipo`, `/ipo?view=all`, `/api/ipos/...`) are unchanged. `frontend/src/wording544.test.ts` and `backend/tests/test_wording_544.py` fail if "IPOs" comes back. The same task named the fund section "Mutual funds" (top bar, rail, phone chips, footer, page names such as "Mutual fund compare" and "Mutual Fund Score screener").
+
 ## Check the provider's field list from a browser (no SSH)
 
 1. Open `https://<site>/api/results/status` and find `ipoFields`.

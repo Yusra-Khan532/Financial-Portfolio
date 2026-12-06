@@ -8,7 +8,10 @@ import { HEADER_MENUS, isNew } from "../../lib/nav";
 type JItem = { label: string; sub: string; href: string | null; finlitModel?: boolean; needsGold?: boolean; isNew?: boolean; plan?: string };
 type JGroup = { title: string; highlight: boolean; badge?: string; items: JItem[] };
 type JMenu = { id: string; label: string; line: string; panelWidth: number; cols: JGroup[][] };
-const J = (pack as { menus: JMenu[] }).menus;
+/** Task #544 (6 Dec 2026, after the json: "wherever IPOs is written make it only IPO"): the json's words with that rename applied; the json itself
+ *  stays as the team drew it (like nav-pages-43.json's T544). */
+const T544 = <T>(x: T): T => JSON.parse(JSON.stringify(x).replace(/\bIPOs\b/g, "IPO"));
+const J = T544((pack as { menus: JMenu[] }).menus);
 const site = (id: string) => HEADER_MENUS.find((m) => m.id === (id === "pricing" ? "plans" : id))!;
 
 /** Where the site's address differs from the json's on purpose. */

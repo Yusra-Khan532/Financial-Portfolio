@@ -35,7 +35,7 @@ const AskFunds = lazy(() => import("./AskFunds").then((m) => ({ default: m.AskFu
 const AskDiscovery = lazy(() => import("./AskDiscovery").then((m) => ({ default: m.AskDiscovery })));   // task #221: loads only when Discovery opens
 
 /** The theme card on the start screen (the other four are lib/askFlow.ts CATEGORIES). */
-const FUNDS_CARD = { id: "funds", title: "Mutual funds & ETFs", sub: "Funds, returns, costs, ETFs", icon: "pie" } as const;
+const FUNDS_CARD = { id: "funds", title: "Mutual funds & ETFs", sub: "Mutual funds, returns, costs, ETFs", icon: "pie" } as const;
 /** Task #349 PR 5: answered from the member's own holdings and watchlists, each compared with their last question on it or the last 7 days. */
 export const WHATS_NEW_Q = "What's new in my holdings?";
 /** Task #551: the member's AI portfolio summary (SWOT) in the chat, the same cached summary the portfolio pages show (no new figures). */

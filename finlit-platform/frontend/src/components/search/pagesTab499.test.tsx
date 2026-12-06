@@ -43,7 +43,7 @@ describe("search: the Pages tab", () => {
     expect(rows).toHaveLength(48);
     expect(rows.map((r) => r.querySelector(".gs-t")!.textContent)).not.toContain("XIRR calculator");
     expect([...container.querySelectorAll(".gs-h span")].map((h) => h.textContent)).toEqual(["My portfolio & watchlists", "Find stocks", "Analyse a company", "Sectors", "Compare & chart", "Valuation & SIP calculators",
-      "Markets & economy", "Results, IPOs & news", "Mutual funds & ETFs", "Learn", "Apps & add-ons"]);
+      "Markets & economy", "Results, IPO & news", "Mutual funds & ETFs", "Learn", "Apps & add-ons"]);
     expect(rows[0].querySelector(".gs-t")!.textContent).toBe("All my investments");
     expect(rows[0].querySelector(".gs-sub")!.textContent).toBe("Your shares, mutual funds and ETFs together, looked through to the companies inside");
     expect(container.querySelector(".gs-row.k-page .gs-tag")).toBeNull();

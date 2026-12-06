@@ -39,7 +39,7 @@ const once = (items: { to: string; label: string }[]) => items.filter((it, i) =>
 const FOOT: { title: string; items: { to: string; label: string }[] }[] = [
   { title: "Research", items: once(pick("research")) },
   { title: "Markets and news", items: once([...pick("markets"), ...pick("news")]) },
-  { title: "Funds and Workspace", items: once([...pick("funds"), { to: "/fund-score-screener", label: "Fund score screener" }, { to: "/funds/compare", label: "Compare funds" }, ...pick("mine")]) },
+  { title: "Mutual funds and Workspace", items: once([...pick("funds"), { to: "/fund-score-screener", label: "Mutual Fund Score screener" }, { to: "/funds/compare", label: "Compare mutual funds" }, ...pick("mine")]) },
 ];
 
 /** Task #553: the footer's logo is the lockup (01-logo/finlit-lockup-dark.svg, byte for byte): the footer is dark in both themes, so the version with the

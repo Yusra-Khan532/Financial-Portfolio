@@ -89,7 +89,7 @@ describe("the history view: the server's for Silver and Gold, the browser's for 
       .toEqual([false, false, true, true, false]);
     expect(subjectLabel({ subjectKind: "economy", subjectId: "india" })).toBe("Economy");
     expect(subjectLabel({ subjectKind: "concept", subjectId: "pe-ratio" })).toBe("Term: pe ratio");
-    expect(subjectLabel({ subjectKind: "fund", subjectId: "all" })).toBe("Funds");
+    expect(subjectLabel({ subjectKind: "fund", subjectId: "all" })).toBe("Mutual funds");
     // task #349 fix D: by subject: Economy, Sectors, Market, Funds, Your holdings; the symbol only for a company question
     expect(["sector", "market", "mine", "company"].map((k) => subjectLabel({ subjectKind: k, subjectId: k === "company" ? "BSE" : k === "sector" ? "all" : "india" }))).toEqual(["Sectors", "Market", "Your holdings", "BSE"]);
     expect(subjectLabel({ subjectKind: "sector", subjectId: "pharma" })).toBe("Pharma and healthcare sector");

@@ -10,7 +10,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 const FEED = { url: "https://finlitventures.com/api/calendar/tok1.ics", webcal: "webcal://finlitventures.com/api/calendar/tok1.ics",
   google: "https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Ffinlitventures.com%2Fapi%2Fcalendar%2Ftok1.ics&authuser=member%40gmail.com",
-  email: "member@gmail.com", name: "FinLit: IPOs and your results", lastReadAt: null,
+  email: "member@gmail.com", name: "FinLit: IPO and your results", lastReadAt: null,
   holds: ["IPO opening, closing and listing days, 30 days back to 120 ahead", "Results dates of the companies in your portfolio and watchlists"],
   note: "Google Calendar reads the address again by itself every few hours." };
 const auth = { user: null as null | { email: string } };

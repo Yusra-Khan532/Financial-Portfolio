@@ -63,7 +63,7 @@ const LINES: [string, string][] = [
   ["etf/CompareIndex.tsx", "An index's ETFs and index funds, compared on returns, costs, tracking and risk."],
   ["pages/FundScoreScreener.tsx", "Every scored fund's {MF_SCORE_NAME}, with its four parts."],
   ["pages/MfScoreMethod.tsx", "Describes a fund's health from its past NAVs, costs and holdings; not a recommendation."],
-  ["pages/Funds.tsx", "Funds in your chosen categories by returns, latest NAV, checklist and more."],
+  ["pages/Funds.tsx", "Mutual funds in your chosen categories by returns, latest NAV, checklist and more."],
   ["pages/MfScreener.tsx", "Filter every mutual fund and ETF by category, fund house, size, returns, cost, risk and portfolio."],
   ["pages/FundHeadToHead.tsx", "Two funds of one category, head to head on returns, risk, consistency and cost over 1–10 years."],
   ["pages/FundInsights.tsx", "Where India's fund money sits and where it moved last month, from AMFI's monthly report."],

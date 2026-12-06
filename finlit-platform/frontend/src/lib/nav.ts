@@ -88,20 +88,20 @@ export const MENU: MenuGroup[] = [
   ] },
   // Task #553 (header-menus.json): Markets today joins the group as its first page; the two sector pages moved to Sectors
   { id: "markets", title: "Markets & economy", line: "The index, FII and DII money, the economy", short: "Markets", icon: "activity", items: [
-    i("/markets", "Markets today", "The Nifty 50, India’s indices, sector mood, FII and DII money, IPOs and results this week", "activity", { end: true }),
+    i("/markets", "Markets today", "The Nifty 50, India’s indices, sector mood, FII and DII money, IPO and results this week", "activity", { end: true }),
     i("/premium/markets", "Market events & index", "Index moves and the events behind them", "activity", { gold: true }),
     i("/fii-dii", "FII & DII flows", "Institutional buying and selling, streaks and history", "bars"),
     i("/macro", "India economy", "Inflation, growth, interest rates and reserves", "activity"),
   ] },
-  { id: "news", title: "Results, IPOs & news", line: "Who reports when, the latest results, IPOs and filings", short: "News", icon: "bell", items: [
+  { id: "news", title: "Results, IPO & news", line: "Who reports when, the latest results, IPO and filings", short: "News", icon: "bell", items: [
     i("/results", "Results", "Who reports when, how each industry did, every company’s results", "calendar", { end: true }),   // task #330: one page
     i("/concalls", "Concall monitor", "Earnings call recordings, transcripts, presentations and upcoming calls", "play", { added: "2026-11-21" }),   // task #278 (after the pack): joins the group whose line describes it
-    i("/ipo", "IPOs", "Issues open now and upcoming, and every IPO since 2020: listing, subscription, GMP and returns", "activity"),   // task #329: one page for the IPO calendar and All IPOs
+    i("/ipo", "IPO", "Issues open now and upcoming, and every IPO since 2020: listing, subscription, GMP and returns", "activity"),   // task #329: one page for the IPO calendar and All IPOs
     i("/news", "News & filings", "Exchange filings and headlines", "notes", { not: "/news/journal" }),   // task #535: the journal has its own item
     // task #535: world and market news written by the FinLit team, beside the live exchange feed
     i("/news/journal", "News Journal", "World and market news written by the FinLit team, with sources", "pencil", { added: "2026-12-05" }),   // task #553: the pen of header-menus.json
   ] },
-  { id: "funds", title: "Mutual funds & ETFs", line: "Find, screen and compare funds and ETFs", short: "Funds", icon: "pie", items: [
+  { id: "funds", title: "Mutual funds & ETFs", line: "Find, screen and compare funds and ETFs", short: "Mutual funds", icon: "pie", items: [
     i("/funds", "Mutual funds", "NAV, returns, fund size and risk for every scheme", "pie", { not: "/funds/screener" }),   // task #411 (bug 2, the same cause): the fund screener has its own item
     i("/funds/screener", "Mutual fund screener", "Filter every fund by type, cost, returns, risk and portfolio", "layers"),
     i("/etfs", "ETFs", "Exchange-traded funds: price, returns and risk", "bars"),

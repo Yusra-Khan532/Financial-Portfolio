@@ -40,7 +40,10 @@ type PackGroup = { order: number; id: string; railLabel: string; label: string; 
 const GROUPS = (pack as { groups: PackGroup[] }).groups;
 const ID = (g: string) => (g === "portfolio" ? "mine" : g);   // the pack's "portfolio" is the site map's "mine" (lib/nav, task #282)
 /** One name changed after the pack (1 Dec): task #480 (merged 3 Dec) renamed the Company timeline "News sentiments"; the later team decision stands. */
-const NAME = (n: string) => ({ "Company timeline": "News sentiments", "Concall Monitor": "Concall monitor" } as Record<string, string>)[n] ?? n;   // task #542: sentence case
+/** Task #544 (6 Dec 2026, after the pack: "wherever IPOs is written make it only IPO, and wherever we mention Funds mention Mutual Funds"): the pack's
+ *  words with that rename applied; the pack file itself stays as the team drew it. */
+const T544 = (s: string) => s.replace(/\bIPOs\b/g, "IPO").replace(/^Funds$/, "Mutual funds");
+const NAME = (n: string) => T544(({ "Company timeline": "News sentiments", "Concall Monitor": "Concall monitor" } as Record<string, string>)[n] ?? n);   // task #542: sentence case
 /** Task #484 (team, 1 Dec 2026, after the pack: "remove this calculator from here"): the XIRR calculator is off every menu; search still finds it. */
 const OFF_MENU = new Set(["/xirr-calculator"]);
 const LINE = (l: string) => l.replace("SIP growth, XIRR, Sharpe", "SIP growth, Sharpe");
@@ -71,7 +74,7 @@ describe("the pack's page list (data/pages.json), word for word", () => {
     expect(PACK_RAIL.map((s) => s.id)).toEqual(sections.map((g) => ID(g.id)));
     for (const g of sections) {
       const s = RAIL.find((x) => x.id === ID(g.id))!;
-      expect([s.title, s.line, s.short], g.id).toEqual([g.label, g.id === "markets" ? MARKETS_LINE_553 : LINE(g.description), g.railLabel]);
+      expect([s.title, s.line, s.short], g.id).toEqual([T544(g.label), g.id === "markets" ? MARKETS_LINE_553 : T544(LINE(g.description)), T544(g.railLabel)]);
     }
     // task #553: the Sectors group sits after Analyse a company
     expect(RAIL.findIndex((s) => s.id === "sectors")).toBe(RAIL.findIndex((s) => s.id === "company") + 1);
@@ -194,7 +197,7 @@ describe("the side menu (Part D)", () => {
     const { container } = show("/sectors/rotation");
     const rail = screen.getByRole("navigation", { name: "Main menu" });
     const items = [...rail.querySelectorAll<HTMLElement>(".nv-ri")];
-    expect(items.map((i) => i.textContent)).toEqual(["Dashboard", "Portfolio", "Find", "Company", "Sectors", "Compare", "Calculators", "Markets", "News", "Funds", "Learn", "Apps", "Help"]);   // task #553: Sectors
+    expect(items.map((i) => i.textContent)).toEqual(["Dashboard", "Portfolio", "Find", "Company", "Sectors", "Compare", "Calculators", "Markets", "News", "Mutual funds", "Learn", "Apps", "Help"]);   // task #553: Sectors
     expect(items[0].tagName).toBe("A"); expect(items[0].getAttribute("href")).toBe("/dashboard");
     for (const b of items.slice(1)) { expect(b.getAttribute("aria-haspopup")).toBe("true"); expect(b.getAttribute("aria-expanded")).toBe("false"); expect(b.querySelector("svg")).toBeTruthy(); }
     expect(rail.querySelectorAll('[aria-current="true"]')).toHaveLength(1);
@@ -327,9 +330,9 @@ describe("All pages (Part E)", () => {
   it("→ on a closed section opens its preview pinned, ← closes it; an open section never previews", () => {
     localStorage.setItem(ALL_PAGES_KEY, "open");
     show("/dashboard");
-    const news = screen.getByRole("button", { name: "Results, IPOs & news" });
+    const news = screen.getByRole("button", { name: "Results, IPO & news" });
     fireEvent.keyDown(news, { key: "ArrowRight" });
-    expect(screen.getByRole("group", { name: "Results, IPOs & news" }).closest(".nv-fly")).toBeTruthy();
+    expect(screen.getByRole("group", { name: "Results, IPO & news" }).closest(".nv-fly")).toBeTruthy();
     fireEvent.keyDown(news, { key: "ArrowLeft" });
     expect(document.querySelector(".nv-fly")).toBeNull();
   });

@@ -77,7 +77,7 @@ export const WIDGETS: { id: string; label: string; nav?: string; blurb: string; 
   { id: "resultstoday", label: "Results today", blurb: "Companies that have filed, or are due to report, results.", min: "basic", size: "half", step: 4 },
   { id: "filings", label: "Filings and news", blurb: "The latest exchange filings, tagged and shortened to one line.", min: "basic", size: "half", step: 4 },
   { id: "results", label: "Latest quarter results", blurb: "Newest quarter for your stocks: year-on-year and quarter-on-quarter, with a chart.", min: "basic", size: "full", step: 4 },
-  { id: "ipos", label: "IPOs open now", nav: "IPOs", blurb: "Issues open now or opening soon, with price band and close date.", min: "basic", size: "full", step: 4 },
+  { id: "ipos", label: "IPO open now", nav: "IPO", blurb: "Issues open now or opening soon, with price band and close date.", min: "basic", size: "full", step: 4 },
   { id: "alerts", label: "Alerts and saved screens", blurb: "Your active and triggered alerts, and your saved screens.", min: "basic", size: "quarter", step: 5 },
   { id: "stress", label: "Stress Lab", blurb: "How crude, rupee, inflation and rate shocks would move a company's earnings.", min: "basic", size: "quarter", step: 5 },
   { id: "dcf", label: "DCF calculator", blurb: "Work out the value per share and the margin-of-safety price; your saved scenarios.", min: "gold", size: "quarter", step: 5 },
