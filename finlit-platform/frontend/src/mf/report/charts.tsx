@@ -1,7 +1,7 @@
 // Task #546: the report's charts, drawn as SVG at the real width of their box and again on resize: the NAV area chart (header and section 03, with a
 // crosshair tip), the weekly score chart (section 02: total solid with circles, the four parts dotted with their own node shapes, bands behind), the 10
 // largest holdings as boxes (section 06) and the asset-type ring (section 06). Every chart has an aria-label and a tip on hover, tap and focus.
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import { dateIN, nf } from "../../lib/format";
 import { boxShade, linesFor, squarify, type HRow, type Kind, KIND_NAME, KIND_SHORT } from "../../lib/mfReport";
@@ -155,7 +155,7 @@ export function Treemap({ top, count }: { top: HRow[]; count: number }) {
         const showName = nl > 0 && nameH + pH <= ih, showInd = showName && il > 0 && il <= 2 && nameH + pH + il * 13.75 + 6 <= ih;
         const cls = "msr-tile" + (on ? (on !== h && on.industry && h.industry === on.industry ? " same" : on !== h && (!on.industry || h.industry !== on.industry) ? " dim" : "") : "");
         const style = { left: b.x, top: b.y, width: w, height: ht, background: boxShade(hi === lo ? 1 : (h.pct - lo) / (hi - lo)) };
-        const body = <>{showName && <span className="n" style={{ fontSize: size }}>{h.short}</span>}<span className="b"><span className={"p" + (bigP ? "" : " msr-sm")}>{nf(h.pct, 2)}%</span>{showInd && <span className="i">{ind}</span>}</span></>;
+        const body = <>{showName && <span className="n" style={{ "--fs-msr-tile": `${size}px` } as CSSProperties}>{h.short}</span>}<span className="b"><span className={"p" + (bigP ? "" : " msr-sm")}>{nf(h.pct, 2)}%</span>{showInd && <span className="i">{ind}</span>}</span></>;
         const props = {
           className: cls, style, "aria-label": `${h.name}, ${ind}, ${nf(h.pct, 2)} percent of the fund`,
           onPointerEnter: () => setOn(h), onFocus: () => { setOn(h); setAt({ x: b.x + w / 2, y: b.y + ht / 2 }); }, onBlur: () => setOn(null),

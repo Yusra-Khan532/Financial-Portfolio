@@ -128,8 +128,8 @@ export function ScoreSec({ r }: { r: Report }) {
 // ------------------------------------------------------------------------------------------------ 02 What changed
 
 const PART_SERIES: { key: "performance" | "risk" | "cost" | "quality"; name: string; color: string; shape: Series["shape"] }[] = [
-  { key: "performance", name: "Performance", color: "#3987e5", shape: "s" }, { key: "risk", name: "Risk", color: "#c4501f", shape: "t" },
-  { key: "cost", name: "Cost", color: "#00a888", shape: "d" }, { key: "quality", name: "Quality", color: "#d28e05", shape: "v" },
+  { key: "performance", name: "Performance", color: "var(--msr-abroad)", shape: "s" }, { key: "risk", name: "Risk", color: "var(--msr-debt)", shape: "t" },
+  { key: "cost", name: "Cost", color: "var(--msr-india)", shape: "d" }, { key: "quality", name: "Quality", color: "var(--msr-other)", shape: "v" },
 ];
 export function TrendSec({ r }: { r: Report }) {
   const [off, setOff] = useState<Set<string>>(new Set());
@@ -299,7 +299,7 @@ export function RiskSec({ r }: { r: Report }) {
     {f.level && <p className="msr-tiny msr-mt12">AMFI fund performance{fact(r.facts, "riskometer").asOf ? `, as of ${dateIN(fact(r.facts, "riskometer").asOf!)}` : ""}.</p>}
     <div className="msr-note msr-mt16"><span>“Risk” in the Mutual Fund Score only compares this fund with similar funds. A strong Risk part does not mean low risk.</span></div>
     <Dd title="What these words mean">
-      <p className="msr-small msr-muted"><b>Volatility</b> is how widely the NAV swings around its average over a year. <b>Largest fall</b> is the deepest drop from a high to the following low, using daily NAV. <b>Month-end fall</b> uses only month-end values, so it is usually smaller than the daily figure. <b>Falling months</b> are the months in which similar funds' median NAV fell.</p>
+      <p className="msr-small msr-muted"><b>Volatility.</b> How much the NAV moves from day to day, shown as a yearly figure. <b>Largest fall.</b> The deepest fall from a NAV high to a later low, using daily NAVs; it shows how deep the worst stretch was, not what comes next. <b>Month-end fall</b> uses only month-end values, so it is usually smaller than the daily figure. <b>Falling months</b> are the months in which similar funds' median NAV fell.</p>
     </Dd>
   </>);
 }

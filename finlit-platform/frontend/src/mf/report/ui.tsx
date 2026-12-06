@@ -126,7 +126,7 @@ export function Ring({ score, label, size, stroke = 11, color }: { score: number
   );
 }
 /** The score label's colour (the pack's five bands) and the matching badge class. */
-export const BAND_COLOR: Record<string, string> = { Poor: "#B94E4E", Weak: "#DB7D4F", Average: "#E8B65C", Healthy: "#79C285", Strong: "#2FA46C" };
+export const BAND_COLOR: Record<string, string> = { Poor: "var(--msr-b-poor)", Weak: "var(--msr-b-weak)", Average: "var(--msr-b-average)", Healthy: "var(--msr-b-healthy)", Strong: "var(--msr-b-strong)" };
 export const labelOf = (v: number) => (v < 35 ? "Poor" : v < 50 ? "Weak" : v < 65 ? "Average" : v < 80 ? "Healthy" : "Strong");
 export const labelCls = (l: string | null | undefined) => (l === "Poor" || l === "Weak" ? "msr-down" : l === "Average" ? "msr-amber" : l === "Healthy" ? "msr-mintc" : l === "Strong" ? "msr-up" : "msr-muted");
 export const labelBadge = (l: string | null | undefined) => (l === "Poor" ? "neg" : l === "Weak" ? "weak" : l === "Average" ? "amber" : l ? "" : "grey");

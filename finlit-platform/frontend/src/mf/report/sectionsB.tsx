@@ -356,7 +356,7 @@ export function FactsSec({ r }: { r: Report }) {
       <Row k="Daily NAVs held" v={h.points ? nf(h.points, 0) : null} why={h.note || "No NAV history is loaded yet."} />
       <Row k="From" v={h.from ? dateIN(h.from) : null} why="No NAV history is loaded yet." />
       <Row k="To" v={h.to ? dateIN(h.to) : d.navDate ? dateIN(d.navDate) : null} />
-      <Row k="Data date" v={d.dataDate ? dateIN(d.dataDate) : null} />
+      <Row k="Data date" v={(d.navDate || d.dataDate) ? `${dateIN((d.navDate || d.dataDate)!)} (the NAV in use)` : null} />{/* task #542 (M62): the date of the NAV shown, never the file's later date */}
       <Row k="Last updated" v={d.updatedAt ? new Date(d.updatedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) : null} />
       <p className="msr-small msr-muted msr-mt12">{h.source === "mirror" ? `NAV history: ${h.note || "a mirror of AMFI's data"}. The latest NAV is from AMFI's NAVAll file.` : "NAV history comes from AMFI's official NAV history; the latest NAV from AMFI's NAVAll file."}{h.earlier ? ` ${h.earlier.note}` : ""}</p>
       {!!d.excludedAmcs?.length && <p className="msr-small msr-muted msr-mt12">Fund houses not listed yet: {d.excludedAmcs.join(", ")}.</p>}
@@ -365,7 +365,7 @@ export function FactsSec({ r }: { r: Report }) {
       <p className="msr-small msr-muted">{[srcLine("Fund size", aum) && `${srcLine("Fund size", aum)}${aum.note ? ` ${aum.note}` : ""}`, srcLine("Expense", tr) || srcLine("Expense", td), srcLine("Benchmark and risk-o-meter", bench) || srcLine("Risk-o-meter", rom),
         srcLine("Exit load", ex), srcLine("Minimum investment", min), srcLine("Launch date", launch),
         r.portfolio ? `Portfolio: ${house(r.portfolio)} monthly disclosure${r.portfolio.asOf ? `, ${dateIN(r.portfolio.asOf)}` : ""}.` : null,
-        `NAV and returns: ${d.source}${d.dataDate ? `, data date ${dateIN(d.dataDate)}` : ""}.`].filter(Boolean).join(" ")}</p>
+        `NAV and returns: ${d.source}${d.navDate || d.dataDate ? `, data date ${dateIN((d.navDate || d.dataDate)!)} (the NAV in use)` : ""}.`].filter(Boolean).join(" ")}</p>
       {r.facts === null && !r.factsLoading && <p className="msr-small msr-muted msr-mt12">The scheme's AMFI facts could not be loaded right now.</p>}
     </Dd>
     <h3 className="msr-h3 msr-mt">Common questions</h3>

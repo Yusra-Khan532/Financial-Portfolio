@@ -165,7 +165,7 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
       <div className="msr-htop">
         <div className="msr-hid">
           <div className="msr-who"><AmcMark amc={d.amc} /><span><Link to={`/funds?amc=${encodeURIComponent(d.amc)}`}>{d.amc}</Link><small>{d.categoryGroup}, {categoryShort(d.category)}</small></span></div>
-          <h1>{displayName(d.name)}</h1>
+          <h1 className="ui-title">{displayName(d.name)}</h1>
           <ul className="msr-chips" aria-label="About this scheme" style={{ listStyle: "none" }}>
             <li><span className="msr-chip">{d.plan === "Unspecified" ? planLabel(d.plan, d.category) : `${d.plan} plan`}</span></li>
             <li><span className="msr-chip on">{d.option}</span></li>
