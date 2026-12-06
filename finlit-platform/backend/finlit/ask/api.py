@@ -503,7 +503,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             prefetched = [r for r, _ in reads]
             if prefetched:
                 service.with_prefetches(messages, [(n, a, x) for (n, a), x in reads])
-            result = await engines.answer(eng, st, cfg, gw, messages, emit, prefetched, st.ask_effort_v2 if v2 else st.ask_effort, client_for)
+            # task #558: a heavy question (several companies or periods, a bridge, a reconciliation, a comparison, a stress test) gets more time and rounds
+            budget = service.normal() if kind == "summary" else service.budget_for(question, len(set(want)))
+            if budget.heavy:
+                log.info("ask: a heavy question: %ss and %d tool rounds", int(budget.deadline), budget.rounds)
+            result = await engines.answer(eng, st, cfg, gw, messages, emit, prefetched, st.ask_effort_v2 if v2 else st.ask_effort, client_for,
+                                          budget=budget)
             if kind == "summary":
                 result = await stance_checked(result, messages, gw, emit)
             return {"result": result, "want": want, "named": named, "page": page, "kinds": kinds, "messages": messages, "shapeKind": shape_kind,

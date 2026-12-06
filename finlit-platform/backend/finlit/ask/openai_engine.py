@@ -110,8 +110,10 @@ def _refused(resp: Any) -> bool:
 
 
 async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict[str, Any]], emit: S.Emit,
-                 prefetched: Optional[List[Any]] = None, max_tokens: int = S.MAX_TOKENS, effort: str = "low") -> Dict[str, Any]:
-    """Runs the conversation until the model has written its answer; the contract of service.answer (see there), with the same limits and markers."""
+                 prefetched: Optional[List[Any]] = None, max_tokens: int = S.MAX_TOKENS, effort: str = "low", budget: Optional[S.Budget] = None) -> Dict[str, Any]:
+    """Runs the conversation until the model has written its answer; the contract of service.answer (see there), with the same limits, budget
+    (task #558: HEAVY for a heavy question) and markers, and the same last request that writes from what was read when the time runs out."""
+    budget = budget or S.normal()
     started = time.monotonic()
     current: List[str] = []
     used_tools: List[str] = [n for n, _ in (prefetched or [])]
@@ -132,7 +134,7 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
 
     while True:
         elapsed = time.monotonic() - started
-        left = S.DEADLINE - elapsed
+        left = budget.deadline - elapsed
         if left <= 2:
             stop = "deadline"
             break
@@ -142,7 +144,7 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
             params["max_tool_calls"] = WEB_SEARCHES
         if reasoning:
             params["reasoning"] = reasoning
-        if rescue or rounds >= S.MAX_ROUNDS or elapsed >= S.TOOLS_UNTIL:
+        if rescue or rounds >= budget.rounds or elapsed >= budget.tools_until:
             params["tool_choice"] = "none"          # out of rounds, time or room: write the answer from what has been read
         resp = None
         timed_out = False
@@ -175,7 +177,7 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
         requests += 1
         if timed_out:
             stop = "deadline"
-            log.info("ask (openai): request %d stopped by the %ss deadline", requests, int(S.DEADLINE))
+            log.info("ask (openai): request %d stopped by the %ss deadline", requests, int(budget.deadline))
             break
         assert resp is not None  # nosec B101 - set by the loop above whenever it did not time out or raise
         rescue = False
@@ -215,7 +217,7 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
         for c, a, _ok in parsed:
             await emit("status", {"text": T.label(c.name, a)})
         ok_calls = [(c, a) for c, a, ok in parsed if ok]
-        results = await asyncio.gather(*[asyncio.wait_for(T.run(gw, c.name, a), timeout=max(0.5, started + S.TOOLS_UNTIL - time.monotonic()))
+        results = await asyncio.gather(*[asyncio.wait_for(T.run(gw, c.name, a), timeout=max(0.5, started + budget.tools_until - time.monotonic()))
                                          for c, a in ok_calls], return_exceptions=True)
         by_id: Dict[str, Dict[str, Any]] = {}
         late = {"text": "This was not read in time; answer from what has been read.", "error": True}
@@ -235,8 +237,27 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
         messages.append({"role": "assistant", "content": [{"type": "tool_use", "id": c.call_id, "name": c.name, "input": a} for c, a, _ok in parsed]})
         messages.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": c.call_id, "content": by_id[c.call_id]["text"],
                                                       **({"is_error": True} if by_id[c.call_id]["error"] else {})} for c, _a, _ok in parsed]})
+    if stop == "deadline" and not "".join(current).strip():
+        # Task #558: time ran out before any word of the answer; one more request, with no tools, writes it from what was read (service.answer).
+        await clear_lead_in()
+        await emit("status", {"text": "Writing the answer from what was read"})
+        last = dict(model=model, instructions=S.SYSTEM, input=[*inp, {"role": "user", "content": S.WRITE_NOW}], tools=defs, max_output_tokens=max_tokens,
+                    store=False, prompt_cache_key=CACHE_KEY, tool_choice="none")
+        try:
+            resp = await asyncio.wait_for(_stream_round(client, last, current, emit), timeout=S.WRITE_RESERVE)
+            requests += 1
+            usage["output"] += getattr(getattr(resp, "usage", None), "output_tokens", 0) or 0
+        except asyncio.TimeoutError:
+            log.warning("ask (openai): the answer from what was read did not finish in %ss either", int(S.WRITE_RESERVE))
+        except openai.APIError as e:
+            log.warning("ask (openai): the answer from what was read failed: %s", str(getattr(e, "message", e))[:200])
+        if "".join(current).strip():
+            marker = S.INCOMPLETE
+        else:
+            current[:] = [S.ran_out(calls_made)]
+            await emit("text", {"text": current[0]})
     text = "".join(current).strip()
-    if text and stop == "deadline":
+    if text and stop == "deadline" and not marker and not text.startswith("FinLit AI ran out of time"):
         marker = S.CUT_SHORT
     if text and S.reads_like_advice(text):
         log.warning("ask (openai): an answer was withdrawn as advice-like")
