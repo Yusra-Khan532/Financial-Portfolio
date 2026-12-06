@@ -12,7 +12,7 @@ export const HUBS: Record<Exclude<TabId, "home">, Chip[]> = {
     { to: "/markets", label: "Today" },
     { to: "/sectors", label: "Sectors", also: ["/learn/sector-signals"] },
     { to: "/sectors/rotation", label: "Rotation", also: ["/learn/sector-rotation"] },
-    { to: "/ipo", label: "IPOs" },
+    { to: "/ipo", label: "IPO" },
     { to: "/results", label: "Results" },
     { to: "/fii-dii", label: "FII & DII" },
     { to: "/news", label: "News", also: ["/documents"] },
@@ -31,7 +31,7 @@ export const HUBS: Record<Exclude<TabId, "home">, Chip[]> = {
     { to: "/watchlist", label: "Watchlist" },
     { to: "/my-investments", label: "All" },
     { to: "/holdings", label: "Shares" },
-    { to: "/mf-portfolio", label: "Funds" },
+    { to: "/mf-portfolio", label: "Mutual funds" },
     { to: "/etf-portfolio", label: "ETFs" },
     { to: "/alerts", label: "Alerts" },
   ],
@@ -67,7 +67,7 @@ export const MOST_USED: { to: string; label: string; icon: string }[] = [
   { to: "/watchlist", label: "Watchlist", icon: "star" },
   { to: "/research", label: "Company report", icon: "search" },
   { to: "/screener", label: "Screener", icon: "table" },
-  { to: "/ipo", label: "IPOs", icon: "calendar" },
+  { to: "/ipo", label: "IPO", icon: "calendar" },
   { to: "/results", label: "Results", icon: "bars" },
   { to: "/sectors", label: "Sector Pulse", icon: "activity" },
   { to: "/funds", label: "Mutual funds", icon: "pie" },
@@ -80,7 +80,7 @@ export const TOOLS: { to: string; label: string; icon: string }[] = [
   { to: "/compare", label: "Compare companies", icon: "compare" },
   { to: "/prism", label: "FinLit Prism", icon: "prism" },
   { to: "/sectors", label: "Sector Pulse", icon: "activity" },
-  { to: "/ipo", label: "IPOs", icon: "calendar" },
+  { to: "/ipo", label: "IPO", icon: "calendar" },
   { to: "/sip-calculator", label: "SIP calculator", icon: "spark" },
   { to: "/alerts", label: "Alerts", icon: "bell" },
 ];
@@ -100,7 +100,7 @@ export function toolsForPage(path: string): { to: string; label: string; icon: s
   }
   if (/^\/funds\/[^/]+$/.test(path) && !/^\/funds\/(screener|compare|insights)$/.test(path)) return [
     { to: "/sip-calculator", label: "SIP calculator", icon: "spark" },
-    { to: "/funds/compare", label: "Compare funds", icon: "compare" },
+    { to: "/funds/compare", label: "Compare mutual funds", icon: "compare" },
     { to: "/funds/screener", label: "Mutual fund screener", icon: "layers" },
   ];
   if (/^\/etfs\/[^/]+$/.test(path) && !/^\/etfs\/compare/.test(path)) return [
@@ -117,7 +117,7 @@ export function toolsForPage(path: string): { to: string; label: string; icon: s
   if (under(path, "/sharpe-ratio-calculator") || under(path, "/sortino-ratio-calculator")) return [
     { to: "/sharpe-ratio-calculator", label: "Sharpe ratio calculator", icon: "balance" },
     { to: "/sortino-ratio-calculator", label: "Sortino ratio calculator", icon: "shield" },
-    { to: "/funds/compare", label: "Compare funds", icon: "compare" },
+    { to: "/funds/compare", label: "Compare mutual funds", icon: "compare" },
     { to: "/sip-calculator", label: "SIP calculator", icon: "spark" },
   ].filter((t) => t.to !== path.split(/[?#]/)[0].replace(/\/+$/, ""));
   if (under(path, "/sectors")) return [

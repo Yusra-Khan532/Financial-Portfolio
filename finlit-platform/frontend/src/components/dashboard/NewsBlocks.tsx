@@ -59,13 +59,13 @@ export function Ipos() {
   // task #195: with no IPO (or no IPO data), the card is a one-line strip
   if (!q.isLoading && (q.isError || !list.length)) return (
     <section className="dsh-card dsh-strip dsh-strip1" aria-labelledby="dsh-ipos">
-      <h2 id="dsh-ipos" className="t">IPOs open now</h2>
+      <h2 id="dsh-ipos" className="t">IPO open now</h2>
       <p className="m">{q.isError ? "IPO details are not available right now." : "No IPO is open or announced right now."}</p>
       <Link className="dsh-btn" to="/ipo">IPO calendar →</Link>
     </section>
   );
   return (
-    <Card id="ipos" title="IPOs open now">
+    <Card id="ipos" title="IPO open now">
       {q.isLoading ? <Rows n={2} h={44} /> : <div className="dsh-lines">{list.map((i) => <Link key={i.id} to="/ipo" className="dsh-ipo"><b>{titleCase(i.name)}</b><span>{detail(i)}</span></Link>)}</div>}
       <Link className="dsh-link foot" to="/ipo">IPO calendar →</Link>
     </Card>

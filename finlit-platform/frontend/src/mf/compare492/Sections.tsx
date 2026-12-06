@@ -21,7 +21,7 @@ export function Hero() {
     <PageHeader wrap className="fcx-hero ph-compact" plan="free" eyebrow="Mutual funds · side by side" title="Compare mutual funds beyond returns."
       description="Understand performance, risk, consistency and fund quality in one place." learn={false}
       links={[{ to: "/fund-score-screener", primary: true }, "/funds/compare", "/etfs", "/sip-calculator"]}
-      actions={<Link className="btn" to="/mf-portfolio?tab=import">Import My Funds <span aria-hidden="true">→</span></Link>} />
+      actions={<Link className="btn" to="/mf-portfolio?tab=import">Import my mutual funds <span aria-hidden="true">→</span></Link>} />
   );
 }
 

@@ -20,7 +20,7 @@ describe("task #373: the screener disclaimer drop-down", () => {
   });
   it("every earlier note is still there, inside the box", () => {
     const body = block.slice(block.indexOf("</summary>"));
-    for (const t of ["{DISCLAIMER}", "not a recommendation", "Risk figures are to the end of last month", "Source: AMFI", "All schemes", "Fund industry trends"]) expect(body).toContain(t);
+    for (const t of ["{DISCLAIMER}", "not a recommendation", "Risk figures are to the end of last month", "Source: AMFI", "All schemes", "Mutual fund industry trends"]) expect(body).toContain(t);
   });
   it("the drop-down is a full-size tap target with a turning chevron and a visible focus ring", () => {
     expect(css).toMatch(/\.mfs-disc > summary \{[^}]*min-height: var\(--ui-ctl-h\)/);

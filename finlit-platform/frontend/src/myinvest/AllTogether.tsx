@@ -149,7 +149,7 @@ function Sectors({ d }: { d: AllInvestments }) {
   const nl = d.madeOf.notLoaded;
   const notes: KnowNote[] = [
     ...(first ? [{ kind: "insight" as const, title: `${first.sector} is ${pctOf(first.all)} of everything`, text: `${pctOf(first.direct)} from your shares, ${pctOf(first.funds)} through funds and ${pctOf(first.etfs)} through ETFs. It is the largest of the ${named.length} macro sectors you hold.` }] : []),
-    { kind: brought.length ? "insight" : "good", title: brought.length ? `Funds and ETFs bring ${joinWords(brought.map((s) => s.sector))}` : "Funds and ETFs add no new macro sector", text: brought.length ? `None of your own shares sits in ${brought.length === 1 ? "this macro sector" : "these macro sectors"}; ${joinWords(brought.map((s) => `${s.sector} ${pctOf(s.all)}`))} comes through your funds and ETFs.` : "Every macro sector inside your funds and ETFs is one your own shares are in too." },
+    { kind: brought.length ? "insight" : "good", title: brought.length ? `Mutual funds and ETFs bring ${joinWords(brought.map((s) => s.sector))}` : "Mutual funds and ETFs add no new macro sector", text: brought.length ? `None of your own shares sits in ${brought.length === 1 ? "this macro sector" : "these macro sectors"}; ${joinWords(brought.map((s) => `${s.sector} ${pctOf(s.all)}`))} comes through your funds and ETFs.` : "Every macro sector inside your funds and ETFs is one your own shares are in too." },
   ];
   return (
     <section className="sp-sec mi-step">
@@ -261,9 +261,9 @@ function HealthStep({ d }: { d: AllInvestments }) {
         {h.shares && <article className="mi-hc"><p className="mi-cap">Shares · {model}</p><p className="mi-hv"><ScoreWord v={h.shares.score} label={h.shares.label} /></p>
           <BandStrip label={`Shares by ${model}`} bands={h.shares.bands} notRated={h.shares.notRated} />
           <p className="mi-small">{h.shares.bands.filter((b) => b.count).map((b) => `${b.count} ${b.label.toLowerCase()}`).join(" · ")}{h.shares.notRated.count ? ` · ${h.shares.notRated.count} not rated` : ""}. {d.byValue ? "Weighted by value" : "Each counts the same"}: {pctOf(h.shares.topTwoShare)} in the top two bands.</p></article>}
-        {h.funds && <article className="mi-hc"><p className="mi-cap">Funds · Mutual Fund Score</p>{h.funds.locked ? <p className="mi-small">Mutual Fund Score is part of the Gold plan. <Link to="/plans">Compare plans</Link></p> : <>
+        {h.funds && <article className="mi-hc"><p className="mi-cap">Mutual funds · Mutual Fund Score</p>{h.funds.locked ? <p className="mi-small">Mutual Fund Score is part of the Gold plan. <Link to="/plans">Compare plans</Link></p> : <>
           <p className="mi-hv"><ScoreWord v={h.funds.score} label={d.funds.length === 1 ? d.funds[0].label : h.funds.label} /></p>
-          <BandStrip label="Funds by Mutual Fund Score" bands={h.funds.bands} notRated={h.funds.notRated} />
+          <BandStrip label="Mutual funds by Mutual Fund Score" bands={h.funds.bands} notRated={h.funds.notRated} />
           <p className="mi-small">{h.funds.bands.filter((b) => b.count).map((b) => `${b.count} ${b.label.toLowerCase()}`).join(" · ") || "No fund rated yet"}.{h.funds.lowest ? ` Lowest: ${h.funds.lowest.name}, ${nf(h.funds.lowest.score, 0)}${h.funds.lowest.label ? " · " + h.funds.lowest.label : ""}.` : ""}</p></>}</article>}
         {h.etfs && <article className="mi-hc"><p className="mi-cap">ETFs · cost and price</p><p className="mi-hv"><b>{h.etfs.ter != null ? pctOf(h.etfs.ter, 2) : "—"}</b> <small>a year</small></p>
           <p className="mi-small">{h.etfs.costPerLakh != null ? `About ₹${nf(h.etfs.costPerLakh, 0)} a year on ₹1 lakh.` : "No yearly cost published yet."}{h.etfs.widestGap ? ` Widest price against value: ${h.etfs.widestGap.symbol} ${chg(h.etfs.widestGap.premium, 2)}.` : ""}</p></article>}

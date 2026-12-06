@@ -212,8 +212,8 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
           <div><dt>Median subscription</dt><dd>{times(sum.medianSub)}</dd></div>
         </dl>
       </>}
-      <div className="p4-tools" role="search" aria-label="Filter the IPOs">
-        <label className="dbx-q"><Lens /><input type="search" placeholder="Company or symbol" value={f.q} onChange={(e) => set({ q: e.target.value })} autoComplete="off" aria-label="Search IPOs" /></label>
+      <div className="p4-tools" role="search" aria-label="Filter the IPO list">
+        <label className="dbx-q"><Lens /><input type="search" placeholder="Company or symbol" value={f.q} onChange={(e) => set({ q: e.target.value })} autoComplete="off" aria-label="Search the IPO list" /></label>
         <div className="dbx-dds">
           {list("status")}{list("board")}{list("year")}{list("gain", true)}
           <Dropdown id="ia-more" label="More filters" icon={<Tune />} badge={moreOn ? String(moreOn) : undefined} open={moreOpen} setOpen={setMoreOpen}>
@@ -236,14 +236,14 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
         <button type="button" className="dbx-lk" onClick={() => { put(paramsFromFilters(NO_FILTERS, sort, dir)); setN(PAGE); }}>Clear all</button></div>}
 
       {isError && <p className="formerr">The IPO list could not be loaded. Please try again shortly.</p>}
-      {isLoading && <div className="skeleton" style={{ height: 420 }} role="status" aria-label="Loading IPOs" />}
+      {isLoading && <div className="skeleton" style={{ height: 420 }} role="status" aria-label="Loading the IPO list" />}
       {data && <>
         <div className="dbx-rbar"><span className="dbx-cnt" aria-live="polite"><b>{nf(shown.length, 0)}</b> {shown.length === 1 ? "issue" : "issues"} · sorted by {SORT_NAME[sort]}, {order}</span>
           <span className="p4-hint">Select a company for its full report</span></div>
-        {!shown.length ? <p className="card ia-none">No IPOs match these filters. <button type="button" className="ia-link" onClick={() => { put(paramsFromFilters(NO_FILTERS, sort, dir)); setN(PAGE); }}>Clear filters</button></p> : <>
+        {!shown.length ? <p className="card ia-none">No IPO matches these filters. <button type="button" className="ia-link" onClick={() => { put(paramsFromFilters(NO_FILTERS, sort, dir)); setN(PAGE); }}>Clear filters</button></p> : <>
           <div className="card ia-tw p4-iatw">
             <table className="ia-t p4-iat">
-              <caption className="sr-only">IPOs matching the filters, {sort === "date" ? "newest first" : "sorted"}; select a company for its report</caption>
+              <caption className="sr-only">Every IPO matching the filters, {sort === "date" ? "newest first" : "sorted"}; select a company for its report</caption>
               <thead><tr>
                 <th scope="col" className="fp-l" aria-sort={sort === "name" ? (dir === "asc" ? "ascending" : "descending") : "none"}><button type="button" onClick={() => onSort("name")}>Company{sort === "name" ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>
                 {COLS.map(([k, l, c]) => <th key={k} scope="col" className={c} aria-sort={sort === k ? (dir === "asc" ? "ascending" : "descending") : "none"}><button type="button" onClick={() => onSort(k)}>{l}{sort === k ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>)}
@@ -264,7 +264,7 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
                 </tr>))}</tbody>
             </table>
           </div>
-          <ul className="ia-cards" aria-label="IPOs matching the filters">{shown.slice(0, n).map((r) => (
+          <ul className="ia-cards" aria-label="Every IPO matching the filters">{shown.slice(0, n).map((r) => (
             <li key={r.id}><IpoCardLink id={r.id} from={from}>
               <div className="ia-ch"><b>{r.name}</b><span>{[r.board === "sme" ? "SME" : "Mainboard", r.symbol].filter(Boolean).join(" · ")}</span></div>
               <dl>

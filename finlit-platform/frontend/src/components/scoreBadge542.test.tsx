@@ -108,9 +108,9 @@ describe("item 55: one name per model", () => {
     expect(code("stock/Hero.tsx")).toContain('<span className="hx-k">FinLit Prism<OwnModelMark /></span>');
     expect(code("lib/scoreMoves.ts")).toContain('final: "Prism score"');
   });
-  it("the fund screener is the Fund score screener in its title and in the menu", () => {
-    expect(code("pages/FundScoreScreener.tsx")).toContain('title="Fund score screener"');
-    expect(code("components/Layout.tsx")).toContain('{ to: "/fund-score-screener", label: "Fund score screener" }');
+  it("the fund screener is the Mutual Fund Score screener in its title and in the menu (task #544: Mutual funds, not Funds)", () => {
+    expect(code("pages/FundScoreScreener.tsx")).toContain('title="Mutual Fund Score screener"');
+    expect(code("components/Layout.tsx")).toContain('{ to: "/fund-score-screener", label: "Mutual Fund Score screener" }');
     expect(code("components/Layout.tsx")).not.toContain('{ to: "/fund-score-screener", label: "Mutual Fund Score" }');
   });
 });

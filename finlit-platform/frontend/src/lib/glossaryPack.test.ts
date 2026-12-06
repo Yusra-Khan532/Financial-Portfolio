@@ -23,7 +23,7 @@ describe("the pack's figures", () => {
     expect(pick(TERMS, { letter: "A" })[0].term).toBe("Absolute and annualised return");
     expect(badge(T("Average true range (ATR)"))).toBe("Updated");
     const topic = (x: string) => TERMS.filter((t) => t.topic === x).length;
-    expect([topic("Banks and lenders"), topic("Funds, bonds and derivatives"), topic("FinLit words"), topic("Valuation")]).toEqual([88, 97, 35, 74]);
+    expect([topic("Banks and lenders"), topic("Mutual funds, ETFs, bonds and derivatives"), topic("FinLit words"), topic("Valuation")]).toEqual([88, 97, 35, 74]);
     expect(firstLetter({ "0–9": 0, A: 3 }, ["0–9", "A"])).toBe("A");
   });
 });

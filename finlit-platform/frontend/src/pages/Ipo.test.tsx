@@ -115,11 +115,11 @@ describe("IpoPage, the compact layout (task #307, developer file 17 v2)", () => 
     const many = Array.from({ length: 30 }, (_, i) => mk({ id: 100 + i, name: `Older ${i}`, status: "listed", openDate: "2026-06-01", closeDate: "2026-06-03", listingDate: `2026-07-${String(1 + i).padStart(2, "0")}` }));
     st.data = [bare, rich, listed, ...many];
     render(<IpoPage />, { wrapper: MemoryRouter });
-    fireEvent.change(screen.getByRole("searchbox", { name: "Search IPOs" }), { target: { value: "older 1" } });
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search the IPO list" }), { target: { value: "older 1" } });
     let sec = screen.getByRole("region", { name: "Listed in the last 30 days" });
     expect(within(sec).queryAllByRole("row")).toHaveLength(0);
     expect(sec.textContent).toContain("No listing in the last 30 days matches these filters.");
-    fireEvent.change(screen.getByRole("searchbox", { name: "Search IPOs" }), { target: { value: "listed" } });
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search the IPO list" }), { target: { value: "listed" } });
     sec = screen.getByRole("region", { name: "Listed in the last 30 days" });
     expect(within(sec).getAllByRole("row")).toHaveLength(2);
     expect(within(sec).queryByRole("button", { name: /^Show \d+ more/ })).toBeNull();
@@ -176,7 +176,7 @@ describe("What GMP said vs what actually listed (task #307)", () => {
     expect(r25.querySelector(".p4-grw")!.textContent).toBe("0%within 5 pts");
     expect(gmpSec().querySelector('.p4-grr[data-grow="r90"] .s-cap')).toBeTruthy();
     fireEvent.click(within(r25 as HTMLElement).getByRole("button", { name: "See the 2 →" }));
-    expect(screen.getByRole("tab", { name: /All IPOs since 2020/ }).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByRole("tab", { name: /Every IPO since 2020/ }).getAttribute("aria-selected")).toBe("true");
     expect(screen.getAllByRole("button", { name: /^Remove filter/ }).map((b) => b.textContent)).toEqual(["Status: Listed", "GMP said: 25–50%"]);
   });
   it("Table: Issue · Listed · GMP said · Listed vs issue · Gap (pts) · Subscribed · Result; the cap and the ring", () => {

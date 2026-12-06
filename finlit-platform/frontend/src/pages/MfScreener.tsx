@@ -48,7 +48,7 @@ function useNarrow(): boolean {
   return n;
 }
 /** Task #350: Fund Compare as the screener's premium action: FinLit Gold treatment with a crown, first in the header row; same destination as before. */
-const COMPARE_GOLD = <Link className={buttonClass("secondary", "sm", "ph-lk ph-gold")} to="/funds/compare" title="Compare up to four funds side by side">Fund compare <span aria-hidden="true">→</span></Link>;
+const COMPARE_GOLD = <Link className={buttonClass("secondary", "sm", "ph-lk ph-gold")} to="/funds/compare" title="Compare up to four funds side by side">Mutual fund compare <span aria-hidden="true">→</span></Link>;
 
 export function MfScreenerPage() {
   const { has, toast } = useUI();
@@ -121,7 +121,7 @@ export function MfScreenerPage() {
     <div className="wrap mf mfs-page">
       <PageHeader plan="free" title={title} art="funds" links={["/funds", "/fund-score-screener", "/funds/insights"]} learn={false} lead={COMPARE_GOLD}
         description="Filter every mutual fund and ETF by category, fund house, size, returns, cost, risk and portfolio."
-        stats={[{ icon: "layers", value: list.data ? nf(total, 0) : null, label: "Funds match" }, { icon: "calendar", value: list.data?.dataDate ? dateIN(list.data.dataDate, { day: "numeric", month: "short", year: "numeric" }) : null, label: "NAV data date" }]} />
+        stats={[{ icon: "layers", value: list.data ? nf(total, 0) : null, label: "Mutual funds match" }, { icon: "calendar", value: list.data?.dataDate ? dateIN(list.data.dataDate, { day: "numeric", month: "short", year: "numeric" }) : null, label: "NAV data date" }]} />
 
       {DEMO && <p className="mfs-demo" role="note"><Icon name="info" /> Preview build: the real AMFI NAVs and returns of 67 schemes are shown, but expense ratio, fund size, SIP, risk, portfolio and category figures here are sample values for layout only.</p>}
       {/* Task #356 (team, 23 Nov 2026): the presets in labelled rows (Equity, Debt, Index and themes, Hybrid, Mutual Fund Score), the note on the heading's line. */}
@@ -227,7 +227,7 @@ export function MfScreenerPage() {
         <p>Risk figures are to the end of last month. Ranks compare funds of the same category and plan. A dash means the fund has no figure: the reason is in its tooltip, and the “N of M funds have this figure” line under each slider counts them.
           {where && <> Screener figures worked out {where.run ? dateIN(where.run) : ""}{where.portfolioDate ? `; portfolios as of ${dateIN(where.portfolioDate)}` : ""}.</>}
           {fac && fac.built.rows === 0 && <> The nightly job that works out risk, ranks, portfolio and category figures has not run yet, so those filters show “no data”.</>}
-          {" "}Source: AMFI and each fund house's own disclosures. <Link to="/funds">All schemes</Link> · <Link to="/funds/insights">Fund industry trends</Link></p>
+          {" "}Source: AMFI and each fund house's own disclosures. <Link to="/funds">All schemes</Link> · <Link to="/funds/insights">Mutual fund industry trends</Link></p>
         </details>
       </footer>
     </div>

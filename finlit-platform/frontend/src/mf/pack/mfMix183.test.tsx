@@ -63,7 +63,7 @@ describe("What they own (M6, step 1)", () => {
 
 describe("Spread, the sub-tabs and the pair reader (M6, steps 2 to 7)", () => {
   it("words the six readings as figure and line", () => {
-    expect(readingTiles(SP).map((t) => `${t.label}: ${t.word} ${t.fig}`)).toEqual(["Funds that move together: Move as one 1.3 of 2", "Stocks underneath: Widely spread 235", "Overlap between funds: Low 10%",
+    expect(readingTiles(SP).map((t) => `${t.label}: ${t.word} ${t.fig}`)).toEqual(["Mutual funds that move together: Move as one 1.3 of 2", "Stocks underneath: Widely spread 235", "Overlap between funds: Low 10%",
       "Same theme: Repeated MNC", "Fund houses: Leans on one 2 of 3", "Asset mix: Mostly equity 70%"]);
   });
   it("reads a pair: its correlation, the stocks they share, and category and fund house", () => {

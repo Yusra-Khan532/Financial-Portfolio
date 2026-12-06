@@ -374,7 +374,7 @@ export function MfPortfolioPage() {
                 <MenuButton label="⋯" aria="More: other pages, units and Clear portfolio" className="ptk-btn" keep>{(close) => <>
                   <button type="button" role="menuitem" disabled={!d?.count} onClick={() => { close(); addUnits(); }}>Add units and buy NAVs</button>
                   <hr /><Link role="menuitem" to="/my-investments" onClick={close}>All my investments →</Link><Link role="menuitem" to="/holdings" onClick={close}>Equity portfolio →</Link>
-                  <Link role="menuitem" to="/etf-portfolio" onClick={close}>ETF portfolio →</Link><Link role="menuitem" to="/funds/compare" onClick={close}>Compare funds →</Link><hr />
+                  <Link role="menuitem" to="/etf-portfolio" onClick={close}>ETF portfolio →</Link><Link role="menuitem" to="/funds/compare" onClick={close}>Compare mutual funds →</Link><hr />
                   <ClearPortfolio count={d?.count ?? 0} noun="fund" kind="MF" className="btn" goes={["each fund's units, purchases and folio", "the figures worked out from them: health, mix, overlap and risk"]}
                     onClear={async () => { await w.clear.mutateAsync(); }}
                     onUndo={async () => { try { await w.undoClear.mutateAsync(); } catch (x) { if ((x as { status?: number }).status === 410) throw new Error("The clear is final: Undo is only possible for 10 seconds."); throw x; } }} />

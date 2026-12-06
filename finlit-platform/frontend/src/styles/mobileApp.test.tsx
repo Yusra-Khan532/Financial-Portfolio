@@ -36,7 +36,7 @@ describe("which tab and chip a page lights", () => {
     expect(tabFor("/dashboard")).toBe("home");
     expect(chipFor("/sectors/rotation")?.chip.label).toBe("Rotation");
     expect(chipFor("/sectors/banks")?.chip.label).toBe("Sectors");
-    expect(chipFor("/ipo/123")?.chip.label).toBe("IPOs");
+    expect(chipFor("/ipo/123")?.chip.label).toBe("IPO");
     expect(chipFor("/funds/120503")?.chip.label).toBe("Mutual funds");
     expect(chipFor("/etfs/NIFTYBEES")?.chip.label).toBe("ETFs");
     expect(chipFor("/stocks/RELIANCE")?.chip.label).toBe("All tools");
@@ -81,8 +81,8 @@ describe("the Tools button's list", () => {
     expect(l[2].to).toBe("/dcf?sym=RELIANCE");
   });
   it("elsewhere: the fixed tools in a fixed order, without the page you are on", () => {
-    expect(toolsList("/").map((t) => t.label)).toEqual(["Stock screener", "Compare companies", "FinLit Prism", "Sector Pulse", "IPOs", "SIP calculator", "Alerts"]);
-    expect(toolsList("/ipo").map((t) => t.label)).not.toContain("IPOs");
+    expect(toolsList("/").map((t) => t.label)).toEqual(["Stock screener", "Compare companies", "FinLit Prism", "Sector Pulse", "IPO", "SIP calculator", "Alerts"]);
+    expect(toolsList("/ipo").map((t) => t.label)).not.toContain("IPO");
     expect(toolsList("/sectors")[0].label).toBe("How to read Sector Pulse");
   });
 });
@@ -108,10 +108,10 @@ describe("the bottom tabs", () => {
 });
 
 describe("the section chips", () => {
-  it("on a Markets page: Today, Sectors, Rotation, IPOs, Results, FII & DII, News, Concalls, Economy, Events; the page's chip is lit", () => {
+  it("on a Markets page: Today, Sectors, Rotation, IPO, Results, FII & DII, News, Concalls, Economy, Events; the page's chip is lit", () => {
     at("/sectors/rotation", <HubChips />);
     const row = screen.getByRole("navigation", { name: "Markets sections" });
-    expect([...row.querySelectorAll(".ma-chip")].map((e) => e.textContent)).toEqual(["Today", "Sectors", "Rotation", "IPOs", "Results", "FII & DII", "News", "Concalls", "Economy", "Events"]);
+    expect([...row.querySelectorAll(".ma-chip")].map((e) => e.textContent)).toEqual(["Today", "Sectors", "Rotation", "IPO", "Results", "FII & DII", "News", "Concalls", "Economy", "Events"]);
     expect(row.querySelector('.ma-chip[aria-current="page"]')?.textContent).toBe("Rotation");
   });
   it("none on a page outside the four tabs", () => {

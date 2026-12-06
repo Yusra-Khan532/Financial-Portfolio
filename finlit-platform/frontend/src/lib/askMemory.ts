@@ -42,7 +42,7 @@ export function subjectLabel(i: Pick<AskHistoryItem, "subjectKind" | "subjectId"
   const id = i.subjectId;
   switch (i.subjectKind) {
     case "company": return id || "A company";
-    case "fund": return id && id !== "all" ? `Fund ${id}` : "Funds";
+    case "fund": return id && id !== "all" ? `Fund ${id}` : "Mutual funds";
     case "etf": return id && id !== "all" ? `ETF ${id}` : "ETFs";
     case "sector": return !id || id === "all" ? "Sectors" : `${SECTOR[id] ?? id.replace(/[_-]/g, " ")} sector`;
     case "economy": return "Economy";
