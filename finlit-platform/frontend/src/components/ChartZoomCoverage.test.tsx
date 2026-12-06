@@ -136,7 +136,8 @@ const EXEMPT: Record<string, string> = {
 };
 delete EXEMPT["pages/Fundamentals.tsx.exempt"];
 EXEMPT["pages/QueryBuilder.tsx"] = "only the chevrons of the guide toggle (task #501) and the icons of its steps and example cards, no chart";
-EXEMPT["pages/Outlook.tsx"] = "only the chevrons of the assumptions fold and the three methodology panels (task #395); its two charts are drawn by charts/OutlookChart.tsx, which has the arrow";
+EXEMPT["swot/AiSummaryCard.tsx"] = "only the thumbs icons on each point of the AI portfolio summary (task #551), no chart";
+EXEMPT["pages/Outlook.tsx"] ="only the chevrons of the assumptions fold and the three methodology panels (task #395); its two charts are drawn by charts/OutlookChart.tsx, which has the arrow";
 
 const files = (() => {
   const out: string[] = [];

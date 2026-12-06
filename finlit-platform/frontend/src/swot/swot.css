@@ -1,7 +1,7 @@
 /* Task #551: the AI portfolio summary (card, Fund/Stock page strip, Dashboard tile). Every class starts with aisw-; colours are the tokens of
-   styles/ui-tokens.css (--swot-s/w/o/t and the site's surfaces); cards use --r-card, controls --r-ctl; controls are 44 px tall on phones. */
+   styles/ui-tokens.css (--ui-swot-s/w/o/t and the site's surfaces); cards use --r-card, controls --r-ctl; controls are 44 px tall on phones. */
 .aisw { display: grid; gap: 12px; padding: 16px 20px; margin: 16px 0; border-radius: var(--r-card); }
-.aisw h2, .aisw-strip h2, .aisw-tile h2 { display: flex; align-items: center; gap: 8px; margin: 0; font: var(--ui-fw-semibold) var(--fs-18)/var(--lh-18) var(--serif, inherit); color: var(--text); }
+.aisw h2, .aisw-strip h2, .aisw-tile h2 { display: flex; align-items: center; gap: 8px; margin: 0; font: var(--ui-fw-semibold) var(--ui-fs-h2-compact)/var(--lh-20) var(--serif, inherit); color: var(--text); }
 .aisw h2 svg, .aisw-strip h2 svg, .aisw-tile h2 svg { width: 18px; height: 18px; color: var(--gold); }
 .aisw-body { display: grid; gap: 12px; }
 .aisw-top { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
@@ -25,32 +25,32 @@
   font-size: var(--fs-14); font-weight: var(--ui-fw-medium); cursor: pointer; }
 .aisw-tab[aria-selected="true"] { background: var(--sel); color: var(--text); border-color: var(--border-strong); }
 
-.aisw-hl { margin: 0; font-size: var(--ui-fs-17); line-height: var(--lh-24); font-weight: var(--ui-fw-semibold); color: var(--text); }
+.aisw-hl { margin: 0; font-size: var(--fs-18); line-height: var(--lh-24); font-weight: var(--ui-fw-semibold); color: var(--text); }
 .aisw-snap { margin: 0; font-size: var(--fs-14); color: var(--muted); font-variant-numeric: tabular-nums; }
 .aisw-note, .aisw-wait { margin: 0; font-size: var(--fs-13); color: var(--muted); }
 .aisw-few { padding: 8px 12px; border-radius: var(--r-ctl); background: var(--s2); }
 .aisw-counts { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: center; font-size: var(--fs-14); color: var(--muted); }
 .aisw-cnt { display: inline-flex; align-items: center; gap: 6px; }
-.aisw-cnt svg, .aisw-tag svg { width: 12px; height: 12px; padding: 3px; box-sizing: content-box; border-radius: 50%; background: var(--aisw-c); color: var(--swot-ink); }
+.aisw-cnt svg, .aisw-tag svg { width: 12px; height: 12px; padding: 3px; box-sizing: content-box; border-radius: 50%; background: var(--aisw-c); color: var(--ui-swot-ink); }
 
 .aisw-goal { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; }
 .aisw-goal label { display: grid; gap: 4px; font-size: var(--fs-12); color: var(--muted); }
 .aisw-goal select { min-height: var(--ui-ctl-h-sm); padding: 0 10px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font-size: var(--fs-14); }
 .aisw-band { flex: 1 1 260px; margin: 0; font-size: var(--fs-12); color: var(--faint); }
 
-.aisw-c-S { --aisw-c: var(--swot-s); } .aisw-c-W { --aisw-c: var(--swot-w); } .aisw-c-O { --aisw-c: var(--swot-o); } .aisw-c-T { --aisw-c: var(--swot-t); }
-.aisw-q-S { --aisw-c: var(--swot-s); } .aisw-q-W { --aisw-c: var(--swot-w); } .aisw-q-O { --aisw-c: var(--swot-o); } .aisw-q-T { --aisw-c: var(--swot-t); }
+.aisw-c-S { --aisw-c: var(--ui-swot-s); } .aisw-c-W { --aisw-c: var(--ui-swot-w); } .aisw-c-O { --aisw-c: var(--ui-swot-o); } .aisw-c-T { --aisw-c: var(--ui-swot-t); }
+.aisw-q-S { --aisw-c: var(--ui-swot-s); } .aisw-q-W { --aisw-c: var(--ui-swot-w); } .aisw-q-O { --aisw-c: var(--ui-swot-o); } .aisw-q-T { --aisw-c: var(--ui-swot-t); }
 .aisw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .aisw-q { min-width: 0; padding: 12px 16px; border: 1px solid color-mix(in srgb, var(--aisw-c) 45%, var(--border)); border-top: 4px solid var(--aisw-c); border-radius: var(--r-ctl);
   background: color-mix(in srgb, var(--aisw-c) 7%, var(--s1)); }
-.aisw-qh { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: var(--fs-16); font-weight: var(--ui-fw-semibold); color: var(--text); }
-.aisw-dot { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--aisw-c); color: var(--swot-ink); }
+.aisw-qh { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: var(--ui-fs-h3); font-weight: var(--ui-fw-semibold); color: var(--text); }
+.aisw-dot { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--aisw-c); color: var(--ui-swot-ink); }
 .aisw-dot svg { width: 14px; height: 14px; }
 .aisw-qn { margin-left: auto; font-size: var(--fs-13); color: var(--muted); }
 .aisw-q ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .aisw-none { margin: 0; font-size: var(--fs-14); color: var(--muted); }
 .aisw-pt { display: grid; gap: 6px; }
-.aisw-txt { margin: 0; font-size: var(--ui-fs-15); line-height: var(--lh-20); color: var(--text); }
+.aisw-txt { margin: 0; font-size: var(--fs-14); line-height: var(--lh-20); color: var(--text); }
 .aisw-name { font-weight: var(--ui-fw-semibold); color: var(--text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--aisw-c, var(--gold)) 80%, transparent); text-underline-offset: 3px; }
 .aisw-acts { display: flex; flex-wrap: wrap; gap: 6px; }
 .aisw-acts .aisw-b { background: transparent; }
@@ -65,7 +65,7 @@
 .aisw-msg { margin: 0; font-size: var(--fs-13); color: var(--muted); }
 
 .aisw-rev { padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--r-ctl); }
-.aisw-rev h3 { margin: 0 0 8px; font-size: var(--fs-16); font-weight: var(--ui-fw-semibold); color: var(--text); }
+.aisw-rev h3 { margin: 0 0 8px; font-size: var(--ui-fs-h3); font-weight: var(--ui-fw-semibold); color: var(--text); }
 .aisw-rev ol, .aisw-strip ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .aisw-rev li, .aisw-strip li { display: flex; gap: 10px; align-items: baseline; font-size: var(--fs-14); color: var(--text); }
 .aisw-tag { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-12); font-weight: var(--ui-fw-semibold); color: var(--muted); }
