@@ -55,6 +55,7 @@ const OWN: { file: string; needle: RegExp; why: string }[] = [
 
 /** Drawings with nothing to enlarge: sparklines, gauges and rings that show one figure, decorative art, icons, tiny inline bars. */
 const EXEMPT: Record<string, string> = {
+  "components/SocialFollow.tsx": "icons only: the LinkedIn and Instagram marks on the footer's Follow buttons (task #549); no chart",
   "components/OwnModelMark.tsx": "icons only: the small crown that marks FinLit's own models (task #542, item 56); no chart",
   "components/sectors/pack/YourSectors.tsx": "icons only: the drawn bell of the alert buttons (task #448, 07 M8); no chart",
   "pages/XirrCalculator.tsx": "icons only: the up or down arrow beside the XIRR on the result card (task #439); no chart",
