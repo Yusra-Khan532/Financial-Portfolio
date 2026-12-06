@@ -655,8 +655,12 @@ async def _locate(gw: Gateway, sym: str, want: str, store: Any, window: Optional
             more = [f for f in (await docstore.discovery_presentation(store, sym), await docstore.feed_presentation(store, sym)) if f and f.get("link")]
         else:
             more = await docstore.feed_documents(store, sym, want)
+        more += await docstore.history_documents(store, sym, want)     # task #560: the 8 quarters of history kept or found by the doc-history job
         seen = {d["link"] for d in docs}
-        docs += [f for f in more if f.get("link") and f["link"] not in seen]
+        for f in more:
+            if f.get("link") and f["link"] not in seen:
+                docs.append(f)
+                seen.add(f["link"])
         docs.sort(key=lambda d: str(d.get("date") or ""), reverse=True)
     if not docs:
         return None, rows, None
@@ -1014,7 +1018,7 @@ def page_links(calls: Iterable[Tuple[str, Dict[str, Any]]]) -> List[Dict[str, st
             add("/blog", "Insights & blog")
         elif name == "get_news_and_filings":
             add("/documents" if args.get("kind") == "documents" else "/news", "Annual reports & presentations" if args.get("kind") == "documents" else "News & filings")
-        elif name == "read_company_document":
+        elif name in ("read_company_document", "search_company_filings"):     # task #560: the filing history is the same Documents page
             add("/documents", "Annual reports & presentations")
         elif name == "get_sector_pulse":     # task #349 PR 5
             add("/sectors" + ("?show=sectors" if args.get("show", "sectors") == "sectors" else "?show=industries"), "Sector Pulse")

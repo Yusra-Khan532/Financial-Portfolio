@@ -197,7 +197,7 @@ def test_the_answer_links_the_sector_pages():
 # Task #349 PR 5: adding the two tools changed the tool list once (deliberately). Task #410 changed it once more (the sector tool says "on the paid plans",
 # not "on Silver"). Bulk & Block Deals (27 Nov 2026) added get_bulk_block_deals. Task #495 follow-up (4 Dec 2026): the Discover tool's themes are the 35
 # of the Extended directory (a company can be placed in any of them). This is its hash now; it must be the same for every question.
-TOOLS_SHA256 = "8c90f4d2979349e04befc80571cee48c004932f594010a43c3137bad3d36008b"   # task #537 (dev-47 G7): get_sector_rotation names the box Behind and slowing; was ed9b392f…
+TOOLS_SHA256 = "cdbd9d71ad6cde43f8d882a49cd3b19fa09c2d62c306ab1278852f16a7db8f2c"   # task #560 (6 Dec 2026): search_company_filings (a company's filings by period); was 8c90f4d2… (task #537)
 
 
 def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
@@ -210,4 +210,4 @@ def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
     assert hashlib.sha256(service.SYSTEM.encode()).hexdigest() == SYSTEM_SHA256
 
 
-SYSTEM_SHA256 = "4d25a8f2c9da20f17a2276e7bb3bf65c4948c35a013b28ba19b7cc9dd43ffb50"   # service.SYSTEM since task #557 (6 Dec 2026): per-share figures are never adjusted again, and how a CAGR is worked out; was a4fbe273… (task #538, 5 Dec 2026), d06bbf26… (task #349, 29 Nov 2026)
+SYSTEM_SHA256 = "9f072c7658094871d5a379757ccf85df9d57219d8b165d80171c826b973ae20a"   # service.SYSTEM since task #560 (6 Dec 2026): search_company_filings for several quarters; was 4d25a8f2… (task #557, 6 Dec 2026: per-share figures are never adjusted again, and how a CAGR is worked out), a4fbe273… (task #538, 5 Dec 2026), d06bbf26… (task #349, 29 Nov 2026)
