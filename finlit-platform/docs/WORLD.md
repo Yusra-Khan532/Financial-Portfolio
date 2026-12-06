@@ -76,7 +76,7 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D8 | Server | Stay on the t3.small in standard credit mode; heavy work offloaded | 24 |
 | D9 | AI providers and member data | The router chain; member text only to providers that do not keep or train on it | 15, 20, 23 |
 | D10 | Credits | Optional; applied for in the order of the zero-budget report | — |
-| D11 | World menu group (Part 0) | Added with Part 6, when the first desk page with content ships, behind the `world_desk` switch; not in Part 0, so no menu entry leads to an empty section and the header rework of task #553 is not touched while it is open | 6 |
+| D11 | World menu group (Part 0) | Added with Part 6, when the first desk page with content ships, behind the `world_desk` switch; not in Part 0, so no menu entry leads to an empty section and the header rework of task #553 is not touched while it is open The public Sources page is in the Markets menu from 7 Dec 2026 (task #568, the owner: "We want to put the global desk sources here in this market option"): the Markets group's last row, "Global Desk sources" | 6 |
 | D12 | "should" in FinLit's own text | Flagged when it is aimed at the reader ("investors should", "you should", "should buy"); a third party's expectation ("the deal should close in March") is description | 0 |
 
 ## Part 0: what is in place
