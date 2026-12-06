@@ -12,7 +12,7 @@ import { dateIN, nf } from "../../lib/format";
 import { EMPTY_QUERY, TRAY_MAX, mfGet, parseIds, rememberName, trayName, useFundCompare, useFundList, useFundPortfolios, useTray, categoryShort, AMFI_RISK_LINE, type FundFacts } from "../../lib/mf";
 import { MF_SCORE_COMPLIANCE, useScores } from "../../lib/mfScore";
 import { useManyHistory } from "../../lib/mfScoreUp";
-import { GROUPS, RANGES, RANGE_NAME, buildFunds, fullWindow, groupOf, isZoomed, periodLabel, quickTake, rowOf, sgn, toSeries, windowed, worth, zoom, planWord, shortName, type Fund, type GRange, type GroupKey, type Win } from "../../lib/fundCompare548";
+import { GROUPS, RANGES, RANGE_NAME, SLOTS, buildFunds, fullWindow, groupOf, isZoomed, periodLabel, quickTake, rowOf, sgn, toSeries, windowed, worth, zoom, planWord, shortName, type Fund, type GRange, type GroupKey, type Win } from "../../lib/fundCompare548";
 import { LineChart } from "./charts";
 import { Matrix } from "./Matrix";
 import { Panel } from "./Panel";
@@ -229,7 +229,7 @@ export function FundCompare548() {
     <div className="mfc" ref={rootRef}>
       <div className="wrap mfc-page">
         <header className="mfc-phead">
-          <div className="mfc-phl"><h1>Compare mutual funds</h1><Info k="how" /><button type="button" className="mfc-btn mfc-sm mfc-tourb" data-act="tour">New here? Take a 30-second tour</button></div>
+          <div className="mfc-phl"><h1 className="ui-title">Compare mutual funds</h1><Info k="how" /><button type="button" className="mfc-btn mfc-sm mfc-tourb" data-act="tour">New here? Take a 30-second tour</button></div>
           <p className="mfc-psub">Returns, risk, score and holdings of up to four schemes, side by side. Past data, not advice.</p>
         </header>
 
@@ -237,7 +237,7 @@ export function FundCompare548() {
           <div className="mfc-prw">
             <span className="mfc-pl"><span className="mfc-stp">1</span>Pick schemes<Info k="pick" /></span>
             <div className="mfc-pks">
-              {list.map((c, i) => { const f = chip(c); const on = pickedCodes.includes(c); const color = f?.color ?? ["#4A90E8", "#E0703A", "#17A583", "#C78F1A"][i]; return (
+              {list.map((c, i) => { const f = chip(c); const on = pickedCodes.includes(c); const color = f?.color ?? SLOTS[i].color; return (
                 <span key={c} className={"mfc-pkw" + (on ? " mfc-on" : "")} style={{ ["--fc" as string]: color }}>
                   <button type="button" className={"mfc-pk" + (on ? " mfc-on" : "")} aria-pressed={on} onClick={() => togglePick(c)} title={f?.name}>
                     <span className="mfc-cb" aria-hidden="true">{on ? "✓" : ""}</span>{f ? <Dot f={f} /> : null}<span>{f?.short ?? nameOf(c)}</span></button>

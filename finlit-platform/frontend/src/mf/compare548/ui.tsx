@@ -108,7 +108,7 @@ export function useOverlays(root: React.RefObject<HTMLElement | null>, pop: Reac
     const gShow = (el: HTMLElement, x: number, y: number) => {
       gcur = el;
       const [t, ...ls] = (el.getAttribute("data-tip") || "").split("\n");
-      G.innerHTML = `<b class="mfc-gt">${esc(t)}</b>` + ls.map((l) => { const [k, v] = l.split("\t"); return v == null ? `<div class="mfc-gl">${esc(k)}</div>` : `<div class="mfc-tl"><span>${esc(k)}</span><b>${esc(v)}</b></div>`; }).join("");
+      G.innerHTML = `<b class="mfc-gt">${esc(t)}</b>` + ls.map((l) => { const [k, v] = l.split("\t"); return v == null ? `<div class="mfc-tnote">${esc(k)}</div>` : `<div class="mfc-tl"><span>${esc(k)}</span><b>${esc(v)}</b></div>`; }).join("");
       G.classList.add("mfc-on"); gPlace(x, y);
     };
     const onClick = (e: MouseEvent) => {

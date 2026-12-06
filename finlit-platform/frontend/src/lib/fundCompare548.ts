@@ -6,6 +6,7 @@ import { GROWTH_RETURNS_LABEL, type CompareFund, type FactVal, type FundFacts, t
 import type { ScoreItem } from "./mfScore";
 import { MINUS, dateIN, nf } from "./format";
 import { displayName } from "./displayName";
+import { FUND_SLOT_COLOURS } from "./palettes";
 import { computeOverlap, overlapBand, type Band, type FundIn, type Overlap } from "./fundOverlap";
 
 // ------------------------------------------------------------------------------------------------ fund identity (design-tokens.json fund_identity)
@@ -13,10 +14,10 @@ import { computeOverlap, overlapBand, type Band, type FundIn, type Overlap } fro
 export type Shape = "o" | "s" | "t" | "d";
 /** One colour AND one marker shape per pick slot, never by rank: circle, square, triangle, diamond. */
 export const SLOTS: { color: string; shape: Shape; shapeName: string }[] = [
-  { color: "#4A90E8", shape: "o", shapeName: "circle" },
-  { color: "#E0703A", shape: "s", shapeName: "square" },
-  { color: "#17A583", shape: "t", shapeName: "triangle" },
-  { color: "#C78F1A", shape: "d", shapeName: "diamond" },
+  { color: FUND_SLOT_COLOURS[0], shape: "o", shapeName: "circle" },
+  { color: FUND_SLOT_COLOURS[1], shape: "s", shapeName: "square" },
+  { color: FUND_SLOT_COLOURS[2], shape: "t", shapeName: "triangle" },
+  { color: FUND_SLOT_COLOURS[3], shape: "d", shapeName: "diamond" },
 ];
 
 /** A short name for chips and column heads: the display name without "Fund", a bracketed note or a plan / option tail. The full name stays in titles. */
