@@ -289,6 +289,9 @@
 .mfc .mfc-ch { text-align: left; }
 .mfc .mfc-ch .mfc-cht { display: flex; align-items: center; gap: 8px; font-size: var(--fs-13); }
 .mfc .mfc-ch .mfc-chn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mfc-t1); text-decoration: none; }
+/* a long name takes two lines rather than being cut (the pack's short names fit one) */
+.mfc .mfc-ch .mfc-cht { align-items: flex-start; }
+.mfc .mfc-ch .mfc-chn { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.3; }
 .mfc .mfc-ch .mfc-chn:hover { text-decoration: underline; text-underline-offset: 3px; }
 .mfc .mfc-ch small { display: block; font-weight: 400; color: var(--mfc-t3); margin: 2px 0 4px; white-space: normal; }
 .mfc .mfc-chs { display: flex; align-items: baseline; gap: 8px; min-height: 24px; }
@@ -312,7 +315,8 @@
 .mfc .mfc-cm td.mfc-cg { background: color-mix(in srgb, var(--mfc-green) 8%, transparent); }
 .mfc .mfc-cm td.mfc-cw { background: color-mix(in srgb, var(--mfc-orange) 8%, transparent); }
 .mfc .mfc-cm td.mfc-isbase { background: color-mix(in srgb, var(--mfc-mint) 6%, transparent); }
-.mfc .mfc-cv { display: flex; align-items: center; justify-content: space-between !important; gap: 8px; font-weight: 600; }
+.mfc .mfc-cv { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; }
+.mfc .mfc-cm tbody td > div.mfc-cv { justify-content: space-between !important; }   /* the site centres a lone div in a cell (finlit-premium.css, td > div:only-child); here the value sits left, its rank right */
 .mfc .mfc-cv small { font-weight: 500; }
 .mfc .mfc-cv .mfc-sub { display: block; color: var(--mfc-t3); font-weight: 400; }
 .mfc .mfc-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 500; font-size: var(--fs-12); line-height: 1.4; }
@@ -358,7 +362,7 @@
 .mfc .mfc-cph { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .mfc .mfc-pclose { font-weight: 600; }
 .mfc .mfc-ptabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; background: var(--mfc-side); border: 1px solid var(--mfc-bd); border-radius: var(--r-ctl); padding: 2px; height: 36px; }
-.mfc .mfc-ptabs button { border-radius: var(--r-ctl); font-size: var(--fs-12); font-weight: 500; color: var(--mfc-t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
+.mfc .mfc-ptabs button { border-radius: var(--r-ctl); font-size: var(--fs-12); font-weight: 500; color: var(--mfc-t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
 .mfc .mfc-ptabs button:hover { color: var(--mfc-t1); }
 .mfc .mfc-ptabs button[aria-selected="true"] { background: var(--mfc-mint); color: var(--mfc-ink); font-weight: 600; }
 .mfc .mfc-pmeas { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
@@ -424,9 +428,6 @@
   .mfc .mfc-cm th[scope="row"], .mfc .mfc-cm thead th:first-child { width: 128px; min-width: 128px; }
   .mfc .mfc-cm th[scope="row"] { font-size: var(--fs-12); }
   .mfc .mfc-cm tbody th[scope="row"] { overflow-wrap: normal; }
-  .mfc .mfc-ch .mfc-cht { align-items: flex-start; }
-  .mfc .mfc-ch .mfc-chn { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.3; }
-  .mfc .mfc-ptabs button { padding: 0 4px; }
   .mfc .mfc-cm thead th.mfc-corner .mfc-tiny { display: none; }
   .mfc .mfc-gall { display: none; }
   .mfc .mfc-learn, .mfc .mfc-dg { grid-template-columns: minmax(0, 1fr); }
@@ -436,6 +437,8 @@
   .mfc .mfc-br .mfc-bt { grid-column: 1 / -1; grid-row: 2; }
   .mfc .mfc-br.mfc-brn { grid-template-columns: minmax(0, 1fr); }
   .mfc .mfc-spl { grid-template-columns: 96px minmax(0, 1fr); }
+  .mfc .mfc-ct :is(th, td) { padding: 8px 4px; }
+  .mfc .mfc-ct :is(th, td):first-child { padding-left: 8px; }
   /* phone: every control at least 44px tall */
   .mfc :is(.mfc-btn, .mfc-btn.mfc-sm, .mfc-pk, .mfc-lg, .mfc-pnav, .mfc-psel select, .mfc-zc button, .mfc-search input) { min-height: 44px; }
   .mfc .mfc-seg { height: 44px; }
