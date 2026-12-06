@@ -1,5 +1,6 @@
 // Task #542 (pass 5.4.2): the shared premium layer and the source fixes that replaced most of it.
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const src = (p: string) => readFileSync(`${process.cwd()}/src/${p}`, "utf8");
@@ -84,5 +85,43 @@ describe("task #542 R3 crowns are removed at the source", () => {
       "components/screener/presets/ScreenView.tsx", "components/screener/presets/RankMark.tsx", "pages/Premium.tsx", "stock/Sections3.tsx", "components/Assistant.tsx"])
       expect(src(f), f).not.toMatch(/ph-crown|xt-crown|eqc-crown|rms-shine|<Shine|name="crown"/);
     expect(src("components/ExploreTools.tsx")).toContain('<span className="sr-only xt-plan">, {plan} plan</span>');   // the plan is still said
+  });
+});
+
+// Task #542 (live check, R1): page sheets set their own table headings at 13 or 14 px, 12.5 px or bold (700), so the live pages broke "headers 12 px
+// semibold". Each was fixed in its own sheet; this reads every sheet and fails if a `thead th` rule sets another size or weight again.
+describe("task #542 R1: every table heading is 12 px semibold, in every sheet", () => {
+  const sheets = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? sheets(join(dir, e.name)) : e.name.endsWith(".css") ? [join(dir, e.name)] : []);
+  const HIDDEN = /\.r49-yc ~ \.r49-yc thead th$/;   // a repeated year table's heading, drawn 0 px high (hidden)
+  it("no `thead th` rule sets a size other than 12 px or a weight other than 600", () => {
+    const bad: string[] = [];
+    for (const f of sheets(join(process.cwd(), "src"))) {
+      const css = readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+      for (const [, sel, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+        const heads = sel.split(",").map((s) => s.trim()).filter((s) => /thead(\s*>?\s*tr[^\s,]*)?\s*>?\s*th(\.[\w-]+|:first-child|\[[^\]]*\])*( button)?$/.test(s) && !HIDDEN.test(s));
+        if (!heads.length) continue;
+        for (const [, k, v] of body.matchAll(/(font-size|font-weight|font)\s*:\s*([^;]+)/g)) {
+          const val = v.replace(/\s*!important/, "").trim();
+          const ok = k === "font-size" ? /fs-12\)|fs-label|fs-caption|^12px$|^inherit$/.test(val)
+            : k === "font-weight" ? /^(600|var\(--ui-fw-semibold\)|inherit)$/.test(val) || sel.includes("[scope=\"row\"]")
+            : /^inherit$|^600 (var\(--fs-12\)|var\(--fs-label(, 12px)?\)|12px)(?=[\s/]|$)/.test(val);
+          if (!ok) bad.push(`${relative(process.cwd(), f)}: ${heads[0]} { ${k}: ${val} }`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+});
+
+// Task #542 (live check, R4): a chart's i (ChartHelp) in a card title sat 18 px from the title (the h3's 10 px gap, 2 px on its wrapper, 6 px of its own).
+describe("task #542 R4: a chart's i sits 6 px after its title", () => {
+  it("the wrapper adds nothing, and the i makes up the card title's gap", () => {
+    expect(src("styles/charthelp.css")).toMatch(/\.chh \{ display: inline-flex; align-items: center; flex: none; vertical-align: middle; margin-left: 0;/);
+    const fl = src("styles/finlit.css");
+    expect(fl).toMatch(/\.card-h h3 \{[^}]*gap: 10px; \}/);
+    expect(fl).toContain(".card-h h3 > .chh > .info { margin-left: -4px !important; }");          // 10 - 4 = 6
+    expect(src("styles/stock2.css")).toMatch(/\.card-h h3\.seg-title \{[^}]*gap: 12px; \}/);
+    expect(fl).toContain(".card-h h3.seg-title > .chh > .info { margin-left: -6px !important; }"); // 12 - 6 = 6
   });
 });

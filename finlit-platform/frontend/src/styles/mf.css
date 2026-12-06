@@ -182,7 +182,7 @@ h2.mf-h4 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-ser
 .mf-results span { display: grid; gap: 2px; min-width: 0; font-size: var(--fs-14); } .mf-results b { font-weight: 600; overflow-wrap: anywhere; } .mf-results small { color: var(--faint); font-size: var(--fs-12); }
 .mf-results .btn { height: 34px; flex: none; }
 .mf-cmp { min-width: 460px; }
-.mf-cmp thead th { text-transform: none; letter-spacing: 0; font-size: var(--fs-14); font-weight: 600; text-align: left; vertical-align: bottom; white-space: normal; min-width: 150px; }
+.mf-cmp thead th { text-transform: none; letter-spacing: 0; font-size: var(--fs-12); font-weight: 600; text-align: left; vertical-align: bottom; white-space: normal; min-width: 150px; }
 .mf-cmp thead th a { color: var(--text); text-decoration: none; } .mf-cmp thead th a:hover { color: var(--gold); }
 .mf-cmp tbody th { text-transform: none; letter-spacing: 0; font-size: var(--fs-14); font-weight: 500; text-align: left; color: var(--muted); background: var(--s1); white-space: normal; min-width: 120px; }
 .mf-cmp td { text-align: left; white-space: normal; font-size: var(--fs-14); }

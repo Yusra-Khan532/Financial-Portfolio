@@ -18,7 +18,7 @@ export const useSpxHeads = () => useContext(SpxHeads);
 export function SecHead({ id, title, sub, tools, after, className }: { id: string; title: ReactNode; sub?: ReactNode; tools?: ReactNode; after?: ReactNode; className?: string }) {
   return (
     <div className={"sp-sec-h spx-h spx-h9 spx-h-hasside" + (className ? " " + className : "")}>
-      <div className="spx-h-text"><h2 id={id}><span className="spx-nslot" />{title}</h2>{sub}</div>
+      <div className="spx-h-text"><h2 id={id}><span className="spx-nslot" /><span className="sp-h2-t">{title}</span></h2>{sub}</div>
       <div className="spx-h-side"><span className="spx-vslot" />{tools}</div>
       {after}
     </div>
@@ -65,6 +65,7 @@ export function ViewsInHead({ box, on, at, children, fallback }: { box: HTMLElem
 /** `after`: a row under the header row (task #537, B11: Your sectors' Sectors of and Count by); without SpxHeads it follows the header as it is. */
 export function SecH({ id, title, sub, tools, after, className, bare }: { id: string; title: ReactNode; sub?: ReactNode; tools?: ReactNode; after?: ReactNode; className?: string; bare?: boolean }) {
   if (useSpxHeads()) return <SecHead id={id} title={title} sub={sub} tools={tools} after={after} className={className} />;
-  if (bare) return <><h2 id={id}>{title}</h2>{sub}{after}</>;
-  return <><div className={"sp-sec-h" + (className ? " " + className : "")}><div><h2 id={id}>{title}</h2>{sub}</div>{tools}</div>{after}</>;
+  // task #542 (R4): the title is one item of the heading's flex row (.sp-h2-t), so a wrapped title's i follows its last word, not the row's far end
+  if (bare) return <><h2 id={id}><span className="sp-h2-t">{title}</span></h2>{sub}{after}</>;
+  return <><div className={"sp-sec-h" + (className ? " " + className : "")}><div><h2 id={id}><span className="sp-h2-t">{title}</span></h2>{sub}</div>{tools}</div>{after}</>;
 }

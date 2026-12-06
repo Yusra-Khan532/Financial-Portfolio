@@ -106,6 +106,9 @@ describe("rule 5: switching views changes the address and keeps each view's stat
     expect(at()).toBe("/ipo?view=now&sort=issuePrice");                                     // the second view's sort stays in the address
     expect((within(panel("now")).getByRole("searchbox", { name: "Search IPOs" }) as HTMLInputElement).value).toBe("beta");
     expect(panel("now").querySelector(".p4-lt th[aria-sort=descending]")!.textContent).toBe("Issue size ▼");
+    // task #542 (line 21, R1): the Company column of "Listed in the last 30 days" reads from the left, header and rows (fp-l)
+    expect(panel("now").querySelector(".p4-lt thead th")!.className).toBe("fp-l");
+    expect([...panel("now").querySelectorAll(".p4-lt tbody th[scope=row]")].every((th) => th.classList.contains("fp-l"))).toBe(true);
     fireEvent.click(tab(/All IPOs since 2020/));
     expect(panel("all").querySelectorAll(".ia-t tbody tr")).toHaveLength(63);                    // the 50 more loaded are still there
   });

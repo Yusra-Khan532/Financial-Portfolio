@@ -1,5 +1,5 @@
 // Task #407: the data behind the landing page's interactive parts, from the team's go-live pack (finlit-landing-golive-26nov.zip, 26 Nov 2026).
-// AREAS: the six areas and their tools ("Six areas. 43 tools."; task #527 added the Sharpe and Sortino ratio calculators to Quant Lab, task #528 News sentiments to Company 360); each tool is [icon, name, plan, line, parts, note, path, isNew, ownModel, tiles].
+// AREAS: the six areas and their tools ("Six areas. 43 tools."; task #527 added the Sharpe and Sortino ratio calculators to Quant Lab, task #528 News sentiments to Company 360); each tool is [icon, name, plan, line, parts, note, path, added, ownModel, tiles] (added: the day it was added, for its 14-day New tag, task #542).
 // PLANS: the plan comparison (plans P = [name, price text, colour, -, {y: yearly price}], groups G with rows and parts, tool counts cnt, total n,
 // add-on prices AP). CLIPS: the short recording of each tool. Change prices and plan contents here only; the page reads them from this file.
 // Task #411 (pack of 27 Nov 2026): every row's and part's v holds one value per plan in P's order, then a sixth value for the combined plan
@@ -24,7 +24,7 @@ export const AREAS = [
     ],
     "In Equity Portfolio, Gold and Platinum · custom ratios from Gold",
     "/screener",
-    false,
+    null,
     false,
     [
      [
@@ -61,7 +61,7 @@ export const AREAS = [
     ],
     "",
     "/advanced-score-screener",
-    false,
+    null,
     true,
     [
      [
@@ -98,7 +98,7 @@ export const AREAS = [
     ],
     "200+ ratios free · baskets from Equity Portfolio · custom ratios from Gold",
     "/query-builder",
-    false,
+    null,
     false,
     [
      [
@@ -135,7 +135,7 @@ export const AREAS = [
     ],
     "",
     "/discover",
-    true,
+    "2026-11-20",
     true,
     [
      [
@@ -172,7 +172,7 @@ export const AREAS = [
     ],
     "",
     "/superinvestors",
-    true,
+    "2026-11-18",
     false,
     [
      [
@@ -209,7 +209,7 @@ export const AREAS = [
     ],
     "",
     "/funds",
-    false,
+    null,
     false,
     [
      [
@@ -246,7 +246,7 @@ export const AREAS = [
     ],
     "Also in Gold and Platinum",
     "/fund-score-screener",
-    false,
+    null,
     true,
     [
      [
@@ -290,7 +290,7 @@ export const AREAS = [
     ],
     "Core sections free · full report from Equity Portfolio · sector sections on Gold and Platinum",
     "/research",
-    false,
+    null,
     false,
     [
      [
@@ -328,7 +328,7 @@ export const AREAS = [
     ],
     "10 reports a day on Gold · 20 on Platinum",
     "/prism",
-    false,
+    null,
     true,
     [
      [
@@ -365,7 +365,7 @@ export const AREAS = [
     ],
     "Free for everyone",
     "/documents",
-    false,
+    null,
     false,
     [
      [
@@ -402,7 +402,7 @@ export const AREAS = [
     ],
     "Free for everyone",
     "/timeline",
-    true,
+    "2026-11-29",
     false,
     [
      [
@@ -439,7 +439,7 @@ export const AREAS = [
     ],
     "2 at once free · 4 on Gold · 8 on Platinum",
     "/compare",
-    false,
+    null,
     false,
     [
      [
@@ -476,7 +476,7 @@ export const AREAS = [
     ],
     "From Gold",
     "/graphs",
-    false,
+    null,
     false,
     [
      [
@@ -513,7 +513,7 @@ export const AREAS = [
     ],
     "Platinum · also as the Charts Pro add-on",
     "/graphs/advanced",
-    false,
+    null,
     false,
     [
      [
@@ -557,7 +557,7 @@ export const AREAS = [
     ],
     "Every step of the working shown",
     "/dcf",
-    false,
+    null,
     false,
     [
      [
@@ -594,7 +594,7 @@ export const AREAS = [
     ],
     "Platinum · also as an add-on",
     "/reverse-valuation",
-    false,
+    null,
     false,
     [
      [
@@ -631,7 +631,7 @@ export const AREAS = [
     ],
     "Platinum · also as an add-on",
     "/outlook",
-    false,
+    null,
     false,
     [
      [
@@ -668,7 +668,7 @@ export const AREAS = [
     ],
     "Free for everyone",
     "/eps-calculator",
-    false,
+    null,
     false,
     [
      [
@@ -705,7 +705,7 @@ export const AREAS = [
     ],
     "Free for everyone",
     "/sip-calculator",
-    false,
+    null,
     false,
     [
      [
@@ -742,7 +742,7 @@ export const AREAS = [
     ],
     "Free for everyone",
     "/sharpe-ratio-calculator",
-    false,
+    "2026-11-29",
     false,
     [
      [
@@ -779,7 +779,7 @@ export const AREAS = [
     ],
     "Free for everyone",
     "/sortino-ratio-calculator",
-    false,
+    "2026-11-29",
     false,
     [
      [
@@ -816,7 +816,7 @@ export const AREAS = [
     ],
     "Platinum · also as an add-on",
     "/research/stress-lab",
-    false,
+    null,
     false,
     [
      [
@@ -860,7 +860,7 @@ export const AREAS = [
     ],
     "",
     "/my-investments",
-    false,
+    "2026-11-15",
     false,
     [
      [
@@ -897,7 +897,7 @@ export const AREAS = [
     ],
     "50 stocks on Gold and Equity Portfolio · 150 on Platinum",
     "/holdings",
-    false,
+    null,
     false,
     [
      [
@@ -934,7 +934,7 @@ export const AREAS = [
     ],
     "30 funds on Mutual Fund + ETF, Gold and Platinum",
     "/mf-portfolio",
-    false,
+    null,
     false,
     [
      [
@@ -971,7 +971,7 @@ export const AREAS = [
     ],
     "In MF + ETF and Gold",
     "/etf-portfolio",
-    true,
+    "2026-11-15",
     false,
     [
      [
@@ -1008,7 +1008,7 @@ export const AREAS = [
     ],
     "4 lists of 20 stocks on Gold · 8 lists of 40 on Platinum",
     "/watchlist",
-    false,
+    null,
     false,
     [
      [
@@ -1045,7 +1045,7 @@ export const AREAS = [
     ],
     "5 a month free · 20 a week on Gold · 40 a week on Platinum",
     "/alerts",
-    false,
+    null,
     false,
     [
      [
@@ -1089,7 +1089,7 @@ export const AREAS = [
     ],
     "Full dashboard on Gold",
     "/dashboard",
-    false,
+    null,
     false,
     [
      [
@@ -1126,7 +1126,7 @@ export const AREAS = [
     ],
     "",
     "/sectors",
-    false,
+    null,
     true,
     [
      [
@@ -1163,7 +1163,7 @@ export const AREAS = [
     ],
     "",
     "/sectors/rotation",
-    false,
+    null,
     true,
     [
      [
@@ -1200,7 +1200,7 @@ export const AREAS = [
     ],
     "One page for the week",
     "/premium/markets",
-    false,
+    null,
     false,
     [
      [
@@ -1237,7 +1237,7 @@ export const AREAS = [
     ],
     "Two pages · free for everyone",
     "/fii-dii",
-    false,
+    null,
     false,
     [
      [
@@ -1274,7 +1274,7 @@ export const AREAS = [
     ],
     "From Gold · industry view on Platinum",
     "/results",
-    false,
+    null,
     true,
     [
      [
@@ -1311,7 +1311,7 @@ export const AREAS = [
     ],
     "",
     "/concalls",
-    true,
+    "2026-11-21",
     false,
     [
      [
@@ -1348,7 +1348,7 @@ export const AREAS = [
     ],
     "Free for everyone",
     "/ipo",
-    false,
+    null,
     false,
     [
      [
@@ -1386,7 +1386,7 @@ export const AREAS = [
     ],
     "Free for everyone",
     "/news",
-    false,
+    null,
     false,
     [
      [
@@ -1430,7 +1430,7 @@ export const AREAS = [
     ],
     "",
     "/glossary",
-    false,
+    null,
     false,
     [
      [
@@ -1467,7 +1467,7 @@ export const AREAS = [
     ],
     "Free to read · first articles coming soon",
     "/blog",
-    false,
+    null,
     false,
     [
      [
@@ -1504,7 +1504,7 @@ export const AREAS = [
     ],
     "From Gold",
     "/forum",
-    false,
+    null,
     false,
     [
      [
@@ -1541,7 +1541,7 @@ export const AREAS = [
     ],
     "On Gold and Platinum",
     "/",
-    false,
+    null,
     false,
     [
      [
@@ -1578,7 +1578,7 @@ export const AREAS = [
     ],
     "From Gold",
     "/browser-extension",
-    false,
+    null,
     false,
     [
      [
@@ -1614,7 +1614,7 @@ export const AREAS = [
     ],
     "From Gold",
     "/mcp",
-    false,
+    null,
     false,
     [
      [
@@ -1699,7 +1699,7 @@ export const PLANS = {
      "n": "Stock screener",
      "line": "Cut 5,800+ companies down to the few that fit your rules.",
      "k": "5,800+ companies · your custom rules",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "N",
@@ -1756,7 +1756,7 @@ export const PLANS = {
      "n": "Advanced stock screener",
      "line": "Rank the whole market by FinLit Prism, such as the top 10 large caps, or open a momentum screener, in one click.",
      "k": "FinLit Prism · top 10s · momentum screeners",
-     "new": false,
+     "added": null,
      "usp": true,
      "v": [
       "N",
@@ -1812,7 +1812,7 @@ export const PLANS = {
      "n": "Query builder & baskets",
      "line": "Type a rule in plain words, get every company that matches, and save it as a basket.",
      "k": "Plain-word rules · 200+ ratios · baskets",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "200+ ratios",
@@ -1869,7 +1869,7 @@ export const PLANS = {
      "n": "Discover",
      "line": "Spot companies moving into new businesses, straight from their investor presentations and earnings calls.",
      "k": "New businesses · from investor presentations & concalls",
-     "new": true,
+     "added": "2026-11-20",
      "usp": true,
      "v": [
       "N",
@@ -1886,7 +1886,7 @@ export const PLANS = {
      "n": "Superinvestor portfolios",
      "line": "See what India’s best-known investors hold, and what they changed.",
      "k": "Big investors · holdings and changes",
-     "new": true,
+     "added": "2026-11-18",
      "usp": false,
      "v": [
       "N",
@@ -1903,7 +1903,7 @@ export const PLANS = {
      "n": "Mutual funds & ETFs",
      "line": "Filter 8,500+ funds and 350+ ETFs by returns, risk, cost and holdings.",
      "k": "8,500+ funds and 350+ ETFs · returns, risk, cost, holdings",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "Browse",
@@ -1947,7 +1947,7 @@ export const PLANS = {
      "n": "Mutual Fund Score",
      "line": "Is your fund any good? One 0–100 score from performance, risk, cost and quality, for 8,500+ funds.",
      "k": "0–100 score · 4 pillars · 8,500+ funds",
-     "new": false,
+     "added": null,
      "usp": true,
      "v": [
       "N",
@@ -1971,7 +1971,7 @@ export const PLANS = {
      "n": "Company report",
      "line": "Read any listed company like an analyst: what it does, how it earns, who owns it and how it compares.",
      "k": "17+ sections · from its own filings",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "Core sections",
@@ -2041,7 +2041,7 @@ export const PLANS = {
      "n": "FinLit Prism",
      "line": "A statistical model: a fundamental score on 4 pillars and a technical score on 2, kept apart, with an AI summary of the whole report.",
      "k": "Fundamental (4 pillars) · technical (2) · AI summary",
-     "new": false,
+     "added": null,
      "usp": true,
      "v": [
       "N",
@@ -2085,7 +2085,7 @@ export const PLANS = {
      "n": "Annual reports & presentations",
      "line": "Every report and presentation, linked to the exchange’s own copy.",
      "k": "Every report · the exchange’s own copy",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "Y",
@@ -2102,7 +2102,7 @@ export const PLANS = {
      "n": "News sentiments",
      "line": "A company’s filings, news and presentations, each marked by the tone of its wording.",
      "k": "Filings · news · presentations · the tone of each",
-     "new": true,
+     "added": "2026-11-29",
      "usp": false,
      "v": [
       "Y",
@@ -2119,7 +2119,7 @@ export const PLANS = {
      "n": "Compare companies",
      "line": "Line companies up on size, valuation, quality, growth and price behaviour, and see where each one is stronger.",
      "k": "Up to 8 head to head · valuation, quality, growth",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "2 at once",
@@ -2136,7 +2136,7 @@ export const PLANS = {
      "n": "Chart builder",
      "line": "Chart a company’s price against its results and ratios, and see how they move together.",
      "k": "Price against results & ratios · 9+ charts at once",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "N",
@@ -2167,7 +2167,7 @@ export const PLANS = {
      "n": "Correlation charts",
      "line": "Does a higher P/E come with faster growth? Plot any two metrics across companies and sectors, with a trend line when the link is real.",
      "k": "P/E vs growth, ROE vs debt · any two metrics",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "N",
@@ -2191,7 +2191,7 @@ export const PLANS = {
      "n": "DCF valuation calculator",
      "line": "Work out a share’s intrinsic valuation from its future cash flows, pre-filled, and see how far the market valuation is from it.",
      "k": "Intrinsic valuation vs market valuation",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "N",
@@ -2208,7 +2208,7 @@ export const PLANS = {
      "n": "Reverse valuation",
      "line": "Start from today’s price and see the growth, margins and returns the market is already counting on.",
      "k": "The growth today’s price has already priced in",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "N",
@@ -2225,7 +2225,7 @@ export const PLANS = {
      "n": "Profit and revenue forecasting",
      "line": "Do it yourself: set your own inputs and get 1, 3 and 5-year profit and revenue estimates.",
      "k": "Your inputs · 1, 3 and 5-year estimates",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "N",
@@ -2242,7 +2242,7 @@ export const PLANS = {
      "n": "P/E, EPS & PEG calculator",
      "line": "Turn a company’s earnings and growth into EPS, P/E and PEG, and see the share price they would support.",
      "k": "EPS, P/E and PEG · the price earnings support",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "Y",
@@ -2259,7 +2259,7 @@ export const PLANS = {
      "n": "SIP calculator",
      "line": "See what a monthly amount could grow into.",
      "k": "Monthly amount · what it could grow to",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "Y",
@@ -2276,7 +2276,7 @@ export const PLANS = {
      "n": "Sharpe ratio calculator",
      "line": "Return above the risk-free rate for each unit of volatility, from returns or prices and NAVs.",
      "k": "Return per unit of volatility · annualised",
-     "new": false,
+     "added": "2026-11-29",
      "usp": false,
      "v": [
       "Y",
@@ -2293,7 +2293,7 @@ export const PLANS = {
      "n": "Sortino ratio calculator",
      "line": "Return above a minimum for each unit of downside, counting only the falls.",
      "k": "Return per unit of downside · annualised",
-     "new": false,
+     "added": "2026-11-29",
      "usp": false,
      "v": [
       "Y",
@@ -2310,7 +2310,7 @@ export const PLANS = {
      "n": "Stress Lab",
      "line": "Shock crude, the rupee, interest rates, input costs or demand, alone or together, and watch earnings and margins react.",
      "k": "Crude, rupee, rates, input costs, demand · earnings impact",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "N",
@@ -2334,7 +2334,7 @@ export const PLANS = {
      "n": "All my investments",
      "line": "Your shares, mutual funds and ETFs as one portfolio, in one view.",
      "k": "One portfolio · shares, mutual funds, ETFs",
-     "new": false,
+     "added": "2026-11-15",
      "usp": false,
      "v": [
       "N",
@@ -2351,7 +2351,7 @@ export const PLANS = {
      "n": "Equity portfolio",
      "line": "One portfolio score from FinLit Prism for everything you hold, with diversification and risk analytics share by share.",
      "k": "Portfolio score by FinLit Prism · spread and risk",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "N",
@@ -2408,7 +2408,7 @@ export const PLANS = {
      "n": "MF portfolio",
      "line": "Each fund read with Mutual Fund Score, where your funds overlap, how they are spread and the risk they carry together.",
      "k": "Mutual Fund Score · overlap, spread and risk",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "N",
@@ -2425,7 +2425,7 @@ export const PLANS = {
      "n": "ETF portfolio",
      "line": "See what your ETFs hold, what they cost and how they move together.",
      "k": "Holdings · cost · how they move together",
-     "new": true,
+     "added": "2026-11-15",
      "usp": false,
      "v": [
       "N",
@@ -2442,7 +2442,7 @@ export const PLANS = {
      "n": "Watchlists",
      "line": "Track and manage the stocks you are following, with scores, notes and a target price beside each one.",
      "k": "Stocks on your radar · track and manage",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "N",
@@ -2486,7 +2486,7 @@ export const PLANS = {
      "n": "Alerts",
      "line": "Set your own triggers on price, signals, scores or filings, and get a live notification the moment one is hit.",
      "k": "Set your own triggers · live notifications",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "5 a month",
@@ -2510,7 +2510,7 @@ export const PLANS = {
      "n": "Dashboard",
      "line": "Open FinLit to your whole day: every portfolio, the live market, your alerts and scores on one screen.",
      "k": "Portfolios, market, alerts · one screen",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "N",
@@ -2527,7 +2527,7 @@ export const PLANS = {
      "n": "Sector Pulse",
      "line": "Which sectors are below trend, bouncing back or losing steam? Every sector and industry gets its state in plain words, fresh after every close.",
      "k": "22 sectors · 59 industries · state after every close",
-     "new": false,
+     "added": null,
      "usp": true,
      "v": [
       "N",
@@ -2571,7 +2571,7 @@ export const PLANS = {
      "n": "Sector Rotation",
      "line": "See which industries are taking the lead, which are fading, and which just changed places.",
      "k": "Industries leading, fading, switching",
-     "new": false,
+     "added": null,
      "usp": true,
      "v": [
       "N",
@@ -2588,7 +2588,7 @@ export const PLANS = {
      "n": "Market events & index",
      "line": "Announcements, call transcripts and index history in one place.",
      "k": "Announcements · transcripts · index history",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "N",
@@ -2605,7 +2605,7 @@ export const PLANS = {
      "n": "FII & DII flows and India economy",
      "line": "Institutional money (FII and DII) day by day, and India’s inflation, growth, interest rates and reserves.",
      "k": "FII and DII daily · inflation, growth, rates",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "Y",
@@ -2622,7 +2622,7 @@ export const PLANS = {
      "n": "Results",
      "line": "See who reports this week, and how each result really compares with the rest of its industry.",
      "k": "This week’s results · against the industry",
-     "new": false,
+     "added": null,
      "usp": true,
      "v": [
       "N",
@@ -2679,7 +2679,7 @@ export const PLANS = {
      "n": "Concall monitor",
      "line": "Earnings calls straight from the companies’ own filings, each with an AI summary of the key points.",
      "k": "Earnings calls · AI summary of each · from filings",
-     "new": true,
+     "added": "2026-11-21",
      "usp": false,
      "v": [
       "Y",
@@ -2696,7 +2696,7 @@ export const PLANS = {
      "n": "IPOs",
      "line": "Every IPO from opening day to listing, with times subscribed and how close GMP came.",
      "k": "Opening day to listing · subscription, GMP",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "Y",
@@ -2713,7 +2713,7 @@ export const PLANS = {
      "n": "News & filings",
      "line": "Exchange filings and market news as they land, each marked by its tone: positive, neutral or negative.",
      "k": "Exchange filings · market news · the tone of each",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "Y",
@@ -2737,7 +2737,7 @@ export const PLANS = {
      "n": "Glossary & guides",
      "line": "1,000+ finance and economics terms in plain words, with formulas.",
      "k": "1,000+ terms · plain words, formulas",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "Y",
@@ -2754,7 +2754,7 @@ export const PLANS = {
      "n": "Insights & blog",
      "line": "Articles on markets, companies and investing, in plain language.",
      "k": "Markets and companies · plain language",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "Y",
@@ -2771,7 +2771,7 @@ export const PLANS = {
      "n": "Discussion forums",
      "line": "Talk through a company’s filings with other investors, in moderated threads sorted by company.",
      "k": "Company threads · moderated",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "N",
@@ -2788,7 +2788,7 @@ export const PLANS = {
      "n": "FinLit AI",
      "line": "Ask anything about a company, the market or the economy, and get a clear, direct answer, powered by Claude’s advanced model.",
      "k": "Ask anything · powered by Claude’s advanced model",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "N",
@@ -2805,7 +2805,7 @@ export const PLANS = {
      "n": "Browser extension",
      "line": "FinLit readings on any web page you read.",
      "k": "FinLit readings · on any web page",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "N",
@@ -2822,7 +2822,7 @@ export const PLANS = {
      "n": "Connect AI assistants",
      "line": "Bring FinLit data into the AI assistant you already use.",
      "k": "FinLit data · in your AI assistant",
-     "new": false,
+     "added": null,
      "usp": false,
      "v": [
       "N",

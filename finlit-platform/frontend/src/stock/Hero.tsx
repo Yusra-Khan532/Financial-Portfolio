@@ -25,7 +25,7 @@ import { useReportHeader } from "./useReportHeader";
 import { useClassification } from "../lib/taxonomy";
 import { fmtScore, ratingWord } from "../lib/prismTechnical";
 import { CoLogo } from "../components/CoLogo";
-import { useRef } from "react";
+import { Fragment, useRef, type ReactNode } from "react";
 import { useReportLayout, type ReportLayout } from "../lib/reportLayout";
 import { PrismBox } from "./PrismBox";
 
@@ -38,6 +38,13 @@ const KPI_SPEC: [key: string, label: string, icon: string, color: string][] = [
 /** Task #197: why a headline figure has no number. Debt/Equity and EV/EBITDA are not used for banks and lenders (their debt is their raw material, see
  *  backend snapshot.NOT_FOR_LENDERS); any other blank uses the reason the server gives with the ratios, else says the data provider sent none. */
 const LENDER_NA = new Set(["debt_to_equity", "ev_ebitda"]);
+
+/** A key-figure tile's name: it may wrap after a "/" (DEBT/ EQUITY), and its i rides on the last word (.kl-end), 6 px after it, on that word's line at every
+ *  width; never pinned in the tile's corner (task #542 R4). */
+function KpiLabel({ label, i }: { label: string; i: ReactNode }) {
+  const parts = label.split("/");
+  return <span className="kl-t">{parts.map((x, n) => <Fragment key={n}>{n > 0 && <>/<wbr /></>}{n < parts.length - 1 ? <span>{x}</span> : <span className="kl-end">{x}{i}</span>}</Fragment>)}</span>;
+}
 export function blankWhy(key: string, label: string, lender: boolean | undefined, blanks?: Record<string, string>): { short: string; long: string } {
   if (lender && LENDER_NA.has(key)) return { short: "Not used for lenders", long: blanks?.[key] ?? `${label} is not shown for banks and lenders: their debt is their raw material.` };
   if (blanks?.[key]) return { short: "Not available", long: blanks[key] };
@@ -180,7 +187,7 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
             const why = val == null ? blankWhy(key, label, s.dataQuality.isBank, ratios?.blanks) : null;   // task #197: a blank tile says why
             return (
               <div className="kpi" key={key} style={{ "--kc": `var(${color})` } as React.CSSProperties} title={why?.long}>
-                <div className="kl"><Icon name={icon} /><span className="kl-t">{label.split("/").map((x, i) => <span key={i}>{i > 0 && <>/<wbr /></>}{x}</span>)}</span> <Info g={ratios?.glossary[key]} /></div>
+                <div className="kl"><Icon name={icon} /><KpiLabel label={label} i={<Info g={ratios?.glossary[key]} />} /></div>
                 <div className="v">{key === "market_cap" && val != null ? <>₹{val >= 100000 ? nf(val / 100000) : nf(val, 0)}<span className="unit">{val >= 100000 ? "L Cr" : "Cr"}</span></> : fmtUnit(val, unit)}</div>
                 {why ? <div className="s kpi-why">{why.short}<span className="sr-only">. {why.long}</span></div>
                   : <div className="s">{period === "latest" ? "Latest" : period || ""}{key === "roe" && val != null ? " · reported, year-end equity" : ""}</div>}

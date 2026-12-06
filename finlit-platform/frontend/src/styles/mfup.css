@@ -51,7 +51,7 @@
 /* Task #132: the four parts against the category median as a table (it was a radar chart) */
 .mfu-parts { width: 100%; border-collapse: collapse; font-size: var(--fs-14); }
 .mfu-parts th, .mfu-parts td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-.mfu-parts thead th { font: 700 var(--fs-12) var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.mfu-parts thead th { font: 600 var(--fs-12) var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }   /* task #542 (R1): headers 12 px semibold */
 .mfu-parts td, .mfu-parts thead th { text-align: left; }
 .mfu-bd .mfu-bdtop { grid-template-columns: minmax(320px, 1fr) minmax(0, 1fr); }
 @media (max-width: 860px) { .mfu-bd .mfu-bdtop { grid-template-columns: 1fr; } }

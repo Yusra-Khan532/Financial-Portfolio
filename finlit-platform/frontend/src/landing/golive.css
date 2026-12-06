@@ -662,14 +662,14 @@
   position: sticky;
   top: 0;
   text-align: left;
-  font: 700 12px/1.3 var(--sans);
+  font: 600 12px/1.3 var(--sans);
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--muted);
   padding: 10px 12px;
   border-bottom: 1px solid var(--border-strong);
   background: var(--s1,var(--lpg-2));
-}
+}   /* task #542 (R1): headers 12 px semibold */
 
 .lp-cmp-t td,.lp-cmp-t tbody th {
   padding: 10px 12px;

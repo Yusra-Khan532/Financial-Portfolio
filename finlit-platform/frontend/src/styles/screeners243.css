@@ -93,7 +93,7 @@
 .ssw-t.scr-t td.stick .co, .ssw-t.scr-t td.stick .co > span:last-child { max-width: none; }
 .ssw-t.scr-t td.stick .co b, .ssw-t.scr-t td.stick .co small { max-width: 300px; line-height: 1.3; }
 .ssw-t.scr-t th:not(.stick), .ssw-t.scr-t td:not(.stick) { width: 1%; white-space: nowrap; }
-.ssw-t thead tr.ssw-band th { padding: 7px 12px; font: 700 var(--fs-12)/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; text-align: left; color: var(--muted); white-space: nowrap; }
+.ssw-t thead tr.ssw-band th { padding: 7px 12px; font: 600 var(--fs-12)/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; text-align: left; color: var(--muted); white-space: nowrap; }   /* task #542 (R1): headers 12 px semibold */
 .ssw-t thead tr.ssw-band th small { font: 600 var(--fs-12) var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); margin-left: 6px; }
 .ssw-t thead tr.ssw-band th.xst-b-size { text-align: right; color: #0E6471; box-shadow: inset 0 3px 0 #0E6471; background: color-mix(in srgb, #0E6471 8%, var(--s1)); }
 .ssw-t thead tr.ssw-band th.xst-b-tech { color: #4B4FC4; box-shadow: inset 0 3px 0 #4B4FC4; background: color-mix(in srgb, #4B4FC4 8%, var(--s1)); }

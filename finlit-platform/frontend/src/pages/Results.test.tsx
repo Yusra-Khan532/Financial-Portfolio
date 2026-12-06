@@ -56,6 +56,17 @@ describe("Results, the Calendar view (pack 10, 15 Nov changes: task #193; one pa
     expect(within(document.getElementById("rsc-day")!).getByText("Strong").closest(".rs-vd")?.textContent).toBe("StrongRev ▲Profit ▲Margin ▲");
     fireEvent.click(screen.getByRole("button", { name: "Loss · 1" }));
     expect([...document.querySelectorAll("section[aria-labelledby='rs-day'] .rs-t tbody tr")].map((r) => r.querySelector("b")?.textContent)).toEqual(["TATACHEM"]);
+    // task #542 (R1): in every results table (declared and coming up this week) the Company column reads from the left: fp-l on its header and its cells
+    const rsTables = [...document.querySelectorAll("table.rs-t")];
+    expect(rsTables.length).toBeGreaterThan(1);
+    for (const tb of rsTables) {
+      expect([...tb.querySelectorAll("thead th")].find((th) => th.textContent!.startsWith("Company"))!.classList.contains("fp-l")).toBe(true);
+      for (const a of tb.querySelectorAll("tbody .ip-sym")) expect(a.closest("td")!.classList.contains("fp-l")).toBe(true);
+    }
+    // task #542 (R4): in the week table the Size column is wide enough for the word, its sort arrow and its i 6 px after it (72 px put the i over the arrow)
+    const week = document.querySelector("table.rsc-week-t")!;
+    const sizeAt = [...week.querySelectorAll("thead th")].findIndex((th) => th.textContent!.startsWith("Size"));
+    expect(parseInt((week.querySelectorAll("colgroup col")[sizeAt] as HTMLElement).style.width)).toBeGreaterThanOrEqual(92);
     expect((document.body.textContent ?? "").replace(document.querySelector(".sp-disclaimer")?.textContent ?? "", "")).not.toMatch(/\b(buy|sell|hold|best|target)\b/i);
     expect(document.querySelector(".sp-disclaimer")?.textContent).toContain("Not a recommendation");
   });

@@ -4,7 +4,7 @@
    deeper (--s3) with a firm rule under it, and the names are in the strongest text colour, bold, 13px. The group headings keep their colours (gold for
    Returns, blue for SIP returns), at the same size and weight. Scoped to the funds table (.mf-list .mf-table); the fund screener is not touched. */
 :root .mf-list .mf-table thead { background: var(--s3); }   /* fills the sub-pixel gap between the two heading rows */
-:root .mf-list .mf-table thead th { background: var(--s3); color: var(--text); font-size: var(--fs-13); font-weight: 700; border-bottom: 2px solid var(--border-strong); }
+:root .mf-list .mf-table thead th { background: var(--s3); color: var(--text); font-size: var(--fs-12); font-weight: 600; border-bottom: 2px solid var(--border-strong); }
 :root .mf-list .mf-table thead .mf-grouprow th { border-bottom: 0; }
 :root .mf-list .mf-table thead th.mf-retgrp { color: var(--gold); border-bottom: 2px solid var(--gold-deep); }
 :root .mf-list .mf-table thead th.mf-retgrp.mf-g-sip { color: var(--info, var(--gold)); border-bottom-color: currentColor; }

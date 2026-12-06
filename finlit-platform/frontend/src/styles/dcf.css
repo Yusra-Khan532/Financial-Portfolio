@@ -78,7 +78,7 @@
 /* tables */
 .dcf table { width: 100%; border-collapse: collapse; font-size: var(--fs-14); }
 .dcf th, .dcf td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-.dcf thead th { font-size: var(--fs-13); color: var(--muted); font-weight: 600; background: var(--s2); }
+.dcf thead th { font-size: var(--fs-12); color: var(--muted); font-weight: 600; background: var(--s2); }   /* task #542 (R1): headers 12 px semibold */
 .dcf .num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
 .dcf tbody th { font-weight: 500; }
 .dcf-steps td.mono { font-size: var(--fs-13); overflow-wrap: anywhere; }

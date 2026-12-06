@@ -31,6 +31,10 @@ const readCols = (): ColKey[] => loadUi<ColKey[]>(COLS_KEY, 4, isIdList<ColKey>(
 const saveCols = (c: ColKey[]) => { saveUi(COLS_KEY, 4, c); };
 const TOP_CATS = 12;   // categories shown before "Show all" (the most used first, as the API sends them)
 
+/** Task #542 (R4): a figure column's heading and its i in one row (.etf-hw): a narrow heading ("5 years", "Expense ratio") wraps its words inside the
+ *  button, and the i stays on the last word's line, 6 px after it, never alone on a line below. */
+const headCell = (label: ReactNode, i: ReactNode) => (i ? <span className="etf-hw">{label}{i}</span> : label);
+
 function Cell({ c, i }: { c: Col; i: EtfItem }) {
   const v = c.get(i);
   const k = ` etf-c-${c.key}` + (c.key === "category" ? " fp-l" : "");   // task #542 (item 10): the name and Category columns are left
@@ -205,8 +209,8 @@ export function EtfListPage() {
                           <button className="etf-sort" onClick={() => update(nextSort(state, "name"))}>ETF{state.sort === "name" ? (state.order === "asc" ? " ▲" : " ▼") : ""}</button></th>
                         {shown.map((c) => (
                           <th key={c.key} scope="col" className={(c.num ? "num" : "") + ` etf-c-${c.key}` + (c.key === "category" ? " fp-l" : "")} aria-sort={c.sort && state.sort === c.sort ? (state.order === "asc" ? "ascending" : "descending") : "none"}>
-                            {c.sort ? <button className="etf-sort" onClick={() => update(nextSort(state, c.sort!))} title={c.help}>{c.short}{state.sort === c.sort ? (state.order === "asc" ? " ▲" : " ▼") : ""}</button> : <span title={c.help}>{c.short}</span>}
-                            {c.term && <GlossInfo name={c.term} fallback={c.help} />}
+                            {headCell(c.sort ? <button className="etf-sort" onClick={() => update(nextSort(state, c.sort!))} title={c.help}>{c.short}{state.sort === c.sort ? (state.order === "asc" ? " ▲" : " ▼") : ""}</button> : <span title={c.help}>{c.short}</span>,
+                              c.term && <GlossInfo name={c.term} fallback={c.help} />)}
                           </th>))}
                       </tr></thead>
                       <tbody>{items.map((i) => (

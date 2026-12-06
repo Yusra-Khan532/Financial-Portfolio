@@ -287,7 +287,7 @@ describe("the CSS (task532b.css): scoped, tokens only, the two layouts and the r
   it("T1: from 1,100 px, four tiles to a row in Full view and two in the side-by-side column; a tile under 245 px drops its icon", () => {
     // the rework of 4 Dec 16:45: four (and two) to a row through a wrapping row that fills edge to edge (task532r.test.tsx)
     expect(c).toMatch(/@media \(min-width: 1100px\) \{\s*\.co-report \.kpis \.kpi \{ container: kpi \/ inline-size; display: grid; grid-template-columns: minmax\(0, 1fr\) auto; grid-template-areas: "kl v" "s s";/);
-    expect(c).toMatch(/\.kpis \.kpi \.kl > button\.info \{ position: static;/);
+    expect(c).not.toMatch(/\.kl > button\.info \{ position:/);   // task #542 R4: the i sits after its name at every width (report216.css), nothing to undo here
     expect(c).toMatch(/section\.band\.hero > \.wrap > \.kpis \{ grid-area: kp; margin: 0; gap: 10px; \}/);
     expect(c).toMatch(/@container kpi \(max-width: 244px\) \{ \.co-report \.kpis \.kpi \.kl > svg \{ display: none; \} \}/);
   });

@@ -132,11 +132,11 @@ export function ResultsTable({ rows, label, mine }: { rows: VRow[]; label: strin
     <Scroll label={label}><table className="sp-tb rs-t kit-grid">
       <thead>
         <tr className="kit-bands"><th colSpan={3} aria-hidden="true" /><th colSpan={3} scope="colgroup" className="kit-band kit-b-blue"><span>Revenue<Tip text={YOY} /></span></th><th colSpan={3} scope="colgroup" className="kit-band kit-b-green"><span>Net profit<Tip text={YOY} /></span></th><th colSpan={2} scope="colgroup" className="kit-band kit-b-gold"><span>Profit margin<Tip text="Margin change. Net profit as a share of revenue, compared with a year ago, in percentage points. Up means each ₹100 of sales left more profit." /></span></th><th scope="colgroup" className="kit-band kit-b-dark"><span>Vs its industry<Tip text={HOW_JUDGED} /></span></th></tr>
-        <tr>{H("company", "Company")}{H("industry", "Industry")}{H("size", "Size", undefined, <Tip text={`Company size. FinLit uses four sizes everywhere, by market value: ${SIZE_RULE_TEXT}.`} />)}
+        <tr>{H("company", "Company", "fp-l")}{H("industry", "Industry")}{H("size", "Size", undefined, <Tip text={`Company size. FinLit uses four sizes everywhere, by market value: ${SIZE_RULE_TEXT}.`} />)}
           {H("rev", "₹ Cr", "r")}{H("revYoY", "YoY", "r")}{H("revQoQ", "QoQ", "r")}{H("np", "₹ Cr", "r")}{H("npYoY", "YoY", "r")}{H("npQoQ", "QoQ", "r")}{H("npm", "Now", "r")}{H("npmChg", "Change", "r")}{H("verdict", "Verdict")}</tr>
       </thead>
       <tbody>{sorted.map((r) => (
-        <tr key={r.symbol}><td><Link to={`/stocks/${r.symbol}#quarter`} className="ip-sym"><CoLogo symbol={r.symbol} name={r.name} size={22} inline /><span><b title={coTitle(r)}>{titleOf(r)}</b><small>{subLine(r, r.name)}</small></span></Link>{mine?.has(r.symbol) && <em className="rp-yours"> · Yours</em>}</td>
+        <tr key={r.symbol}><td className="fp-l"><Link to={`/stocks/${r.symbol}#quarter`} className="ip-sym"><CoLogo symbol={r.symbol} name={r.name} size={22} inline /><span><b title={coTitle(r)}>{titleOf(r)}</b><small>{subLine(r, r.name)}</small></span></Link>{mine?.has(r.symbol) && <em className="rp-yours"> · Yours</em>}</td>
           <td className="rs-ind"><IndustryCell name={r.industry} /></td><td>{r.cap ?? "–"}</td>
           <td className="r">{cr(r.revenue)}</td><td className={"r " + tone(r.revenueYoY)}>{sp(r.revenueYoY)}</td><td className={"r " + tone(r.revenueQoQ)}>{sp(r.revenueQoQ)}</td>
           <td className="r">{r.loss ? <span className="sp-red">{cr(r.netProfit)}</span> : cr(r.netProfit)}</td><td className={"r " + tone(r.profitYoY)}>{r.loss && r.profitYoY == null ? "loss" : sp(r.profitYoY)}</td><td className={"r " + tone(r.profitQoQ)}>{sp(r.profitQoQ)}</td>
@@ -229,8 +229,9 @@ export function ComingUp({ resp, inds, dueMine, followed, mine, locked }: { resp
       {!resp ? <div className="sx-skel" style={{ height: 120 }} role="status" aria-label="Loading the week ahead" /> : !shown.length ? <p className="sp-empty">No board meetings on results are announced for the next seven days.</p> : <>
         {cards.length > 0 && <div className="rsc-cards">{cards.length > 1 && <div className="rsc-openall"><OpenAll scope="rsc-week" n={cards.length} /></div>}<DashCards items={cards} scope="rsc-week" /></div>}
         <Scroll label="results due this week"><table className="sp-tb rs-t kit-grid rsc-week-t">
-          <colgroup><col style={{ width: 112 }} /><col /><col style={{ width: 200 }} /><col style={{ width: 72 }} /><col style={{ width: 120 }} /><col style={{ width: 230 }} /><col style={{ width: 150 }} /></colgroup>
-          <thead><tr>{H("day", "Day")}{H("company", "Company")}{H("industry", "Industry")}{H("size", "Size", undefined, <Tip text={`FinLit's four sizes, by market value: ${SIZE_RULE_TEXT}.`} />)}
+          {/* task #542 (R4): Size is 92 px, room for the word, its sort arrow and its i 6 px after it (at 72 px the i sat over the arrow) */}
+          <colgroup><col style={{ width: 112 }} /><col /><col style={{ width: 200 }} /><col style={{ width: 92 }} /><col style={{ width: 120 }} /><col style={{ width: 230 }} /><col style={{ width: 150 }} /></colgroup>
+          <thead><tr>{H("day", "Day")}{H("company", "Company", "fp-l")}{H("industry", "Industry")}{H("size", "Size", undefined, <Tip text={`FinLit's four sizes, by market value: ${SIZE_RULE_TEXT}.`} />)}
             {H("mcap", "Market value", "r", <Tip text="Market value. The price of one share times the number of shares: what the whole company is worth on the stock market." />)}
             {H("sofar", "Industry so far", undefined, <Tip text="So far. How many of the industry's companies have already declared this quarter. The picture can change as more of them report." />)}
             {H("typ", "Typical profit growth", "r", <Tip text="The middle company of the industry's declared results (the median), net profit against a year ago. Green above +0.5%, red below −0.5%, grey between." />)}</tr></thead>
@@ -238,7 +239,7 @@ export function ComingUp({ resp, inds, dueMine, followed, mine, locked }: { resp
             const x = industryLines(r.industry).set ? by.get(r.industry ?? "") : undefined;
             const v = x?.medianProfitYoY;
             return <tr key={r.symbol}><td className="rs-day">{dayShort(r.date)}</td>
-              <td><Link to={`/stocks/${r.symbol}`} className="ip-sym"><CoLogo symbol={r.symbol} name={r.name} size={22} inline /><span><b title={coTitle(r)}>{titleOf(r)}</b><small>{subLine(r, r.name)}</small></span></Link>{mine.has(r.symbol) && <em className="rp-yours"> · Yours</em>}
+              <td className="fp-l"><Link to={`/stocks/${r.symbol}`} className="ip-sym"><CoLogo symbol={r.symbol} name={r.name} size={22} inline /><span><b title={coTitle(r)}>{titleOf(r)}</b><small>{subLine(r, r.name)}</small></span></Link>{mine.has(r.symbol) && <em className="rp-yours"> · Yours</em>}
                 {r.hasNumbers && <small className="rsc-early" title="The company's figures for the quarter are already filed, ahead of the board-meeting date it announced">Figures already filed</small>}</td>
               <td className="rs-ind"><ComingIndustry name={r.industry} /></td><td>{r.cap ?? <span className="sp-nil" title="The size follows the market value, which is not known for this company yet">–</span>}</td><td className="r">{!r.marketCap ? <span className="sp-nil" title="No market value is known for this company yet (no traded price in our data)">–</span> : `₹${n0(Math.round(r.marketCap))} Cr`}</td>
               <td className="rs-sofar">{x && x.companies ? <span className="rsc-sofar"><i aria-hidden="true"><u style={{ width: `${Math.min(100, (x.declared / x.companies) * 100)}%` }} /></i>{n0(x.declared)} of {n0(x.companies)} reported</span> : <span className="sp-nil">Too few results to compare yet</span>}</td>

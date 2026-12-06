@@ -205,6 +205,13 @@ export function Why({ children }: { children: ReactNode }) {
 }
 
 /** A pack section: the white rounded panel, the serif title with its (i), the line under it, and Hide / Show when `hide` names it. */
+/** Task #542 (R4): a section title with its i: the title stays one piece of text, and .sp-h2-end glues the i to its last word (a word joiner drawn by the
+ *  sheet, sectors-pack.css, so the text stays the title's), so the i sits 6 px after the title's last word on every width and never drops to a line of its own. */
+export function TitleI({ title, i }: { title: string; i?: ReactNode }) {
+  if (!i) return <>{title}</>;
+  return <>{title}<span className="sp-h2-end">{i}</span></>;
+}
+
 export function Section({ id, title, help, how, sub, why, hide, right, info, follow, bar, children }: { id: string; title: string; help?: string; how?: string; sub?: ReactNode; why?: ReactNode; hide?: boolean; right?: ReactNode;
   /** task #537 (B11): a toolbar row in the header, under the title row (Your sectors: Sectors of, Count by) */ bar?: ReactNode;
   /** task #537 (S1): a second section in the same view (spx-follow: a smaller header, no step number) */ follow?: boolean;
@@ -217,7 +224,7 @@ export function Section({ id, title, help, how, sub, why, hide, right, info, fol
   const tools = mode === "pill";
   const body = (
     <section className={"sp-sec" + (follow ? " spx-follow" : "")} aria-labelledby={id}>
-      <SecH id={id} title={<>{title}{info ?? (help && <Tip text={help} how={how} label={`About “${title}”`} />)}</>} sub={sub && <p className="sp-sub">{sub}</p>}
+      <SecH id={id} title={<TitleI title={title} i={info ?? (help && <Tip text={help} how={how} label={`About “${title}”`} />)} />} sub={sub && <p className="sp-sub">{sub}</p>}
         tools={tools ? <div className="sx-tools">{why && <button type="button" className="sx-whyb" aria-expanded={whyOpen} aria-controls={id + "-why"} onClick={() => setWhyOpen(!whyOpen)}>Why it matters {whyOpen ? "▴" : "▾"}</button>}{right}<span className="sx-ttk-slot" ref={setSlot} /></div> : right} after={bar} />
       {why && (tools ? whyOpen && <p className="sx-why-x" id={id + "-why"}>{why}</p> : <Why>{why}</Why>)}
       <TtkSlot.Provider value={slot}>{children}</TtkSlot.Provider>

@@ -86,7 +86,7 @@
 .rt-mini { width: 100%; border-collapse: collapse; font-size: var(--fs-13); }
 .rt-mini th, .rt-mini td, .rt-mini thead th { background: transparent; }
 .rt-mini th, .rt-mini td { white-space: normal; text-transform: none; letter-spacing: normal; padding: 7px 4px; border-top: 1px solid var(--border); vertical-align: top; text-align: left; font-weight: 400; }
-.rt-mini thead th { white-space: normal; border-top: 0; font: 700 var(--fs-12) var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.rt-mini thead th { white-space: normal; border-top: 0; font: 600 var(--fs-12) var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }   /* task #542 (R1): headers 12 px semibold */
 .rt-mini thead th:not(:first-child), .rt-mini td { text-align: right; }
 .rt-mini th small { display: block; color: var(--muted); font-size: var(--fs-12); line-height: 1.4; }
 .rt-mini td.num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
@@ -127,7 +127,7 @@
 .rt-scroll { overflow-x: auto; max-width: 100%; }
 .rt-t { width: 100%; border-collapse: collapse; font-size: var(--fs-13); }
 .rt-t th, .rt-t td { padding: 10px 10px; border-top: 1px solid var(--border); vertical-align: middle; text-align: center; font-weight: 400; }
-.rt-t thead th { border-top: 0; font: 700 var(--fs-12) var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--s2); white-space: nowrap; }
+.rt-t thead th { border-top: 0; font: 600 var(--fs-12) var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--s2); white-space: nowrap; }   /* task #542 (R1): headers 12 px semibold */
 .rt-t tbody th { white-space: normal; overflow-wrap: anywhere; text-transform: none; letter-spacing: normal; font-size: var(--fs-13); color: var(--text); }
 .rt-t .l { text-align: left; } .rt-t .r { text-align: right; } .rt-t .rt-rk { font-weight: 700; font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
 .rt-t th.nm a { color: var(--text); font-weight: 700; text-decoration: none; font-size: var(--fs-14); } .rt-t th.nm a:hover { text-decoration: underline; }
