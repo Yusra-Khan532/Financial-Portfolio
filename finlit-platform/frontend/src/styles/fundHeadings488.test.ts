@@ -19,9 +19,9 @@ describe("#488 the funds table's column names stand out", () => {
     expect(rule(":root .mf-list .mf-table thead")).toMatch(/background: var\(--s3\);/);
     expect(rule(":root .mf-list .mf-table thead tr > th:first-child")).toMatch(/background: var\(--s3\);/);
   });
-  it("the Returns and SIP returns group headings keep their own colours (the dark theme's grey th colour no longer wins), at the new size", () => {
+  it("the Returns group heading keeps its own colour (the dark theme's grey th colour no longer wins), at the new size; task #530: no SIP returns group", () => {
     expect(rule(":root .mf-list .mf-table thead th.mf-retgrp")).toMatch(/color: var\(--gold\);/);
-    expect(rule(":root .mf-list .mf-table thead th.mf-retgrp.mf-g-sip")).toMatch(/color: var\(--info, var\(--gold\)\);/);
+    expect(css).not.toContain("mf-g-sip");
   });
   it("every rule is scoped to the funds table (outranks :root:not([data-theme=light]) th) and the table loads the sheet; the fund screener is untouched", () => {
     for (const sel of css.match(/^[^{]+(?=\{)/gm) ?? []) expect(sel.trim().startsWith(":root .mf-list .mf-table"), sel).toBe(true);

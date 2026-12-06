@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import raw from "../content/mfQuestionBank.json";
 import { FUND_TEXT } from "./askFundsText";
-import { categoryOf, houseOf, kindOf, metricOf, planOf, searchFundQs, shape, shownText, yearsOf } from "./askFunds";
+import { categoryOf, houseOf, kindOf, metricOf, planOf, searchFundQs, shape, shownText, yearsOf, isSipReturnQ } from "./askFunds";
 
 const { segments, all } = shape(raw as never);
 
@@ -62,7 +62,9 @@ describe("reading a question", () => {
     expect(metricOf({ src: "ter, terRegular, terDirect", text: "Which Multi Cap funds have the highest expense ratio?" })).toMatchObject({ sort: "ter", dir: "desc" });
     expect(metricOf({ src: "aum_lakh", text: "Which Large Cap funds are the smallest?" })).toMatchObject({ sort: "aum", dir: "asc" });
     expect(metricOf({ src: "fall3y", text: "Top 5 Large Cap funds by smallest 3-year fall" })).toMatchObject({ sort: "fall", dir: "asc" });
-    expect(metricOf({ src: "sip5y", text: "Top 5 Large Cap funds by best 5-year SIP return" })).toMatchObject({ sort: "sip5y", dir: "desc" });
+    // task #530: SIP-return questions are no longer ranked by the SIP return (XIRR); answerFundQ says it is in the MF portfolio (mf/xirrPortfolioOnly530.test.tsx)
+    expect(isSipReturnQ({ src: "sip5y", text: "Top 5 Large Cap funds by best 5-year SIP return" })).toBe(true);
+    expect(metricOf({ src: "sip5y", text: "Top 5 Large Cap funds by best 5-year SIP return" }).sort).not.toMatch(/^sip/);
   });
   it("sends each question to the right kind of answer", () => {
     const k = (id: string) => kindOf(all.find((q) => q.id === id)!);
