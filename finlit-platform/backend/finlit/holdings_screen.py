@@ -39,6 +39,7 @@ router = APIRouter()
 CACHE = "public, max-age=300, stale-while-revalidate=1800"
 MAX_LIMIT = 200
 MAX_CONDITIONS = 6
+NO_DATA_NAMED = 40
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 QUARTER_ENDS = (3, 6, 9, 12)
 
@@ -320,7 +321,9 @@ def screen(universe: Sequence[str], names: Dict[str, str], owns: Dict[str, dict]
         "columnFormat": "[older quarter %, newer quarter %, change in percentage points]",
         "universe": len(universe), "checked": checked, "matched": len(matches), "notMatched": missed,
         "matches": matches[:limit], "matchesShown": min(len(matches), limit),
-        "noData": [{"reason": r, "count": len(s), "symbols": s} for r, s in sorted(no_data.items(), key=lambda kv: (-len(kv[1]), kv[0]))],
+        # every reason with its count; the first NO_DATA_NAMED companies of each are named (a Nifty 500 answer stays readable)
+        "noData": [{"reason": r, "count": len(s), "symbols": s[:NO_DATA_NAMED], **({"notNamed": len(s) - NO_DATA_NAMED} if len(s) > NO_DATA_NAMED else {})}
+                   for r, s in sorted(no_data.items(), key=lambda kv: (-len(kv[1]), kv[0]))],
         "acrossTheIndex": breadth,
     }
 

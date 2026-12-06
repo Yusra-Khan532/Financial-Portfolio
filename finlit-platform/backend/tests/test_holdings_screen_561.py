@@ -242,3 +242,9 @@ def test_nothing_advises():
     import re
     text = " ".join([HS.SOURCE, HS.MF_WHY, HS.ENCUMBRANCE_NOTE, HS.ZERO_NOTE, AH.TOOLS[0].description])
     assert not re.search(r"\b(buy|sell|hold|accumulate|avoid|target|best|multibagger)\b", text, re.I)
+
+
+def test_a_long_no_data_list_names_the_first_40_and_counts_the_rest():
+    syms = [f"NEW{i:03d}" for i in range(55)]
+    out = HS.screen(syms, {}, {}, {}, HS.parse_where("fii<-1"), JUN, SEP)
+    assert out["noData"] == [{"reason": "no shareholding filing in FinLit's data yet", "count": 55, "symbols": syms[:40], "notNamed": 15}]
