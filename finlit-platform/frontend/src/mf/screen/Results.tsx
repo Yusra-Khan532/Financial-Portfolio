@@ -7,6 +7,7 @@
 import { Link } from "react-router";
 import type { ReactNode } from "react";
 import { HScroll } from "../../components/HScroll";
+import { NoteFold } from "../../components/NoteFold";   // task #547: the notes under the table as a drop-down
 import "../../styles/task453.css";   // task #453: the NAV column
 import { dateIN, MINUS, nf } from "../../lib/format";
 import { GROWTH_RETURNS_LABEL, PLAN_SCORE_NOTE, aumText, categoryShort, growthFigure, navText, noReturnsText, pctText, terText } from "../../lib/mf";
@@ -116,8 +117,10 @@ export function ResultTable({ rows, q, onSort, loading, score, pick }: { rows: S
   return (
     <HScroll className="mfs-tw" label="funds table" tall
       // task #451: the notes sit under the sideways-scrolling box (they scrolled with the columns and ran past the card's edge on a phone);
-      // task #454: the colour key sits there too
-      foot={<><p className="mf-plannote" data-testid="plan-note">{PLAN_SCORE_NOTE} {IDCW_NOTE}</p><p className="mf-plannote mfs-key454" data-testid="colour-key">{COLOUR_KEY}</p></>}>
+      // task #454: the colour key sits there too; task #547 (team, 6 Dec 2026: "hide the red box give it a drop down"): both behind "How to read this
+      // table", closed on arrival, with one line saying what is inside
+      foot={<NoteFold className="mfs-how547" hint="Direct and Regular scores, IDCW rows, and what the green and red cells mean.">
+        <p className="mf-plannote" data-testid="plan-note">{PLAN_SCORE_NOTE} {IDCW_NOTE}</p><p className="mf-plannote mfs-key454" data-testid="colour-key">{COLOUR_KEY}</p></NoteFold>}>
       <table className={"mfs-table" + (loading ? " is-loading" : "")}>
         <caption className="sr-only">Mutual funds that match the filters. Use the column buttons to sort.</caption>
         <thead>

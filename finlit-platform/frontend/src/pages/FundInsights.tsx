@@ -5,6 +5,7 @@ import { PageHeader } from "../components/PageHeader";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Link } from "react-router";
 import { HScroll } from "../components/HScroll";
+import { NoteFold } from "../components/NoteFold";   // task #547: the category table's reading note as a drop-down
 import { Icon } from "../lib/icons";
 import { useDocTitle } from "../lib/title";
 import { dateIN, nf } from "../lib/format";
@@ -348,8 +349,11 @@ function CategoryTable({ d }: { d: InsightsOk }) {
           </tbody>
         </table>
       </HScroll>
-      <p className="faint mf-fine">Open a group to see AMFI's categories in it; close-ended and interval schemes are marked. Net flow is for the month, net AUM at the month end.
-        {d.fofDomestic && <> Not in the totals: fund of funds (domestic), {money(d.fofDomestic.aum)} across {nf(d.fofDomestic.schemes ?? 0, 0)} schemes, net flow {money(d.fofDomestic.netFlow, true)}. {d.fofDomestic.note}</>}</p>
+      {/* Task #547: the table's reading note behind "How to read this table", closed on arrival (it ran to eight lines on a phone) */}
+      <NoteFold className="mfi-how547" hint={d.fofDomestic ? "What a group holds, the month the figures are for, and what the totals leave out." : "What a group holds and the month the figures are for."}>
+        <p className="faint mf-fine" data-testid="mfi-cat-note">Open a group to see AMFI's categories in it; close-ended and interval schemes are marked. Net flow is for the month, net AUM at the month end.
+          {d.fofDomestic && <> Not in the totals: fund of funds (domestic), {money(d.fofDomestic.aum)} across {nf(d.fofDomestic.schemes ?? 0, 0)} schemes, net flow {money(d.fofDomestic.netFlow, true)}. {d.fofDomestic.note}</>}</p>
+      </NoteFold>
     </section>
   );
 }
