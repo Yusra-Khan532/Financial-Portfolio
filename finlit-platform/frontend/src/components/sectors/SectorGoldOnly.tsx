@@ -30,8 +30,8 @@ function SectorLocked({ title, description }: { title: string; description: stri
       <Gate tier="gold" title={title} points={SECTOR_GOLD_POINTS}>
         <section className="card" aria-label={`Example of ${title}`} style={{ minHeight: LOCK_ROOM }}>
           <p className="faint">Layout only. Example rows with no real industry or figure.</p>
-          <div className="tw"><table><thead><tr><th scope="col">Industry</th><th scope="col">Reading</th><th scope="col">Stocks rising</th><th scope="col">Stocks</th></tr></thead>
-            <tbody>{["A", "B", "C", "D"].map((n) => <tr key={n}><th scope="row">Example industry {n}</th><td>—</td><td>—</td><td>—</td></tr>)}</tbody></table></div>
+          <div className="tw"><table><thead><tr><th scope="col" className="fp-l">Industry</th><th scope="col">Reading</th><th scope="col">Stocks rising</th><th scope="col">Stocks</th></tr></thead>
+            <tbody>{["A", "B", "C", "D"].map((n) => <tr key={n}><th scope="row" className="fp-l">Example industry {n}</th><td>—</td><td>—</td><td>—</td></tr>)}</tbody></table></div>
         </section>
       </Gate>
     </div>

@@ -11,6 +11,7 @@ import hashlib
 import json
 import math
 import logging
+import re
 import time
 import asyncio
 import zlib
@@ -26,6 +27,24 @@ import redis.asyncio as aioredis
 
 from .snapshot import SNAPSHOT_VERSION
 from .config import Settings, get_settings
+
+
+# Task #542: the house date is "4 Dec 2026". Company sections stored before it was fixed in snapshot.py say "As of 04 Dec 2026" (the
+# P/E and P/B date in the summary's keyMetrics and the ratios' latest). Every read of a stored section passes through here, so the
+# page, the SEO page, the PDF and the assistant all read the house date until the section is next rebuilt. The validator changes
+# with the text, so a browser holding the old copy is sent the new one, not "not modified".
+_OLD_AS_OF = re.compile(rb"As of 0([1-9]) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})")
+
+
+def house_dates(body: bytes, etag: str) -> Tuple[bytes, str]:
+    """A stored section with any "As of 04 Dec 2026" read as "As of 4 Dec 2026"; unchanged (same bytes, same etag) when there is none."""
+    if b"As of 0" not in body:
+        return body, etag
+    fixed = _OLD_AS_OF.sub(rb"As of \1 \2 \3", body)
+    if fixed == body:
+        return body, etag
+    return fixed, (etag[:-1] + '-d"') if etag.endswith('"') else etag + "-d"
+
 
 log = logging.getLogger("finlit.store")
 MIGRATIONS = Path(__file__).parent / "migrations"
@@ -1042,7 +1061,7 @@ class Store:
             log.warning("redis read failed (%s): reading %s from Postgres", type(exc).__name__, _loggable(key))
             body = etag = None
         if body is not None and etag is not None:
-            return body, etag.decode()
+            return house_dates(body, etag.decode())
         async with self.pool.acquire() as conn:
             row = await conn.fetchrow(
                 "SELECT body, etag FROM snapshots WHERE symbol = $1 AND statement = $2 AND section = $3",
@@ -1060,7 +1079,7 @@ class Store:
                 pass             # the cache is busy or down: the page is served from Postgres all the same
             except Exception:    # never fail a read over the cache, but a fault that is not Redis's must be seen, not swallowed
                 log.exception("cache write-back of %s failed", _loggable(key))
-        return body, row["etag"]
+        return house_dates(body, row["etag"])
 
     async def get_etag(self, symbol: str, statement: str, section: str) -> Optional[str]:
         try:
