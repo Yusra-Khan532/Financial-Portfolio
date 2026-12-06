@@ -54,6 +54,7 @@ CACHE_SECONDS = 30 * 60          # the same first question on the same page and 
 SUMMARY_CACHE_SECONDS = 26 * 3600   # task #312: a card's summary is kept for its score day; a second press that day is instant and free
 PING_SECONDS = 10                   # task #312: a keep-alive every 10 s of quiet, so a quiet stream is never taken for a dead one (task #349: questions too)
 PREREAD_SECONDS = 15.0              # task #349: one budget for everything read before the model starts (the companies named, cards, documents)
+REWRITE_BY = 105.0                  # task #558: a rewrite check (ask/growth) starts only if it can finish by then; the panel waits 120 s (askAi.ASK_TIMEOUT_MS)
 NO_STORE = {"Cache-Control": "no-store"}
 STREAM_HEADERS = {"Cache-Control": "no-store, no-cache", "X-Accel-Buffering": "no"}
 SYMBOL = re.compile(r"^[A-Z0-9&\-\.]{1,20}$")
@@ -423,6 +424,13 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         wrong = growth.problems(found, {k: v for k, v in read if v})
         if not wrong:
             return result
+        if time.monotonic() - started + service.DEADLINE + service.WRITE_RESERVE > REWRITE_BY:
+            # task #558: after a long (heavy) answer there is no time for a rewrite inside the panel's 120 s: the checked figure goes under the answer
+            log.warning("ask: a growth rate did not match the financials (%s); no time to rewrite, the checked figure is added",
+                        "; ".join(growth.working(p) for p in wrong))
+            fixed = text + growth.correction(wrong)
+            await emit("replace", {"text": fixed})
+            return {**result, "text": fixed}
         log.warning("ask: a growth rate did not match the financials (%s); asking once more", "; ".join(growth.working(p) for p in wrong))
         await emit("status", {"text": "Checking the growth figures"})
 

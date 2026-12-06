@@ -127,3 +127,23 @@ async def test_chatgpt_has_the_same_budget_and_the_same_last_request(monkeypatch
                                      emit, budget=QUICK)
     assert oa.calls[2]["tool_choice"] == "none" and oa.calls[2]["input"][-1] == {"role": "user", "content": service.WRITE_NOW}
     assert res["text"] == f"TCS's ROE was 41.2%.\n\n{service.INCOMPLETE}"
+
+
+# ------------------------------------------------------------------------------------------------------------------ with task #557's rewrite check
+from finlit.ask import api as ask_api  # noqa: E402
+from test_ask import ask, enable, pg  # noqa: E402,F401
+from test_ask_557 import Q5, WRONG, fake_financials  # noqa: E402
+from test_auth import anon, app, signed_in  # noqa: E402,F401
+from test_integration import ingested, make_settings, store  # noqa: E402,F401
+
+
+@pg
+async def test_with_no_time_left_for_a_rewrite_the_checked_figure_goes_under_the_answer(app, monkeypatch):
+    monkeypatch.setattr(ask_api, "REWRITE_BY", 0.0)                    # as after a long heavy answer: a rewrite could not finish inside 120 s
+    fake_financials(monkeypatch, [])
+    client = FakeClient([{"tools": [("get_financials", {"symbol": "RELIANCE", "period": "annual"})]}, {"text": [WRONG]}])
+    enable(app, client)
+    m = await signed_in(app, "h558a@example.com", plan="gold")
+    _, ev = await ask(m, Q5)
+    shown = [d["text"] for e, d in ev if e == "replace"][-1]
+    assert len(client.calls) == 2 and shown.startswith(WRONG) and "10.4% a year" in shown and ev[-1][0] == "done"
