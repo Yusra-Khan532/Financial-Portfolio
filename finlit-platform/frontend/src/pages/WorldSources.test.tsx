@@ -16,7 +16,7 @@ const S = (o: Partial<WorldSource>): WorldSource => ({ id: "a", name: "Central b
   attribution: "Source: Example Central Bank.", note: "Rate decisions and statements for the breaking strip.", part: 3, status: "planned", health: "waiting",
   lastSuccess: null, newestItem: null, ...o });
 const ROWS = [S({}), S({ id: "b", name: "World crude prices", uses: ["World markets", "Economy"], region: "GLOBAL", method: "Data file (CSV)", refresh: "Once a day",
-  delay: "Daily", attribution: "Source: Example Statistics Office (CC BY 4.0).", note: "Brent and gold for the world markets tiles.", status: "active", health: "ok" })];
+  delay: "Daily", attribution: "Source: Example Statistics Office (CC BY 4.0).", note: "Brent and gold for the world markets tiles.", status: "active", health: "ok", inUse: true })];
 const AI = "Rules and FinLit's own data come first.";
 const DISC = "Information only, not investment advice.";
 const data = vi.hoisted(() => ({ fail: false }));
@@ -48,6 +48,9 @@ describe("Global Desk sources page (Part 0)", () => {
     expect(r.getByText(/Posts a few items a week\./)).toBeTruthy();
     expect(r.getByText(/Source: Example Central Bank\./)).toBeTruthy();
     expect(r.getByText("Arrives with the Global Desk")).toBeTruthy();
+    expect(r.queryByText("In use now")).toBeNull();
+    const used = within((await screen.findByRole("link", { name: "World crude prices" })).closest("li")!);
+    expect(used.getByText("In use now").getAttribute("class")).toBe("wd-inuse");     // Part 22: the source serving its group now
     expect(within(screen.getByRole("link", { name: "World crude prices" }).closest("li")!).getByText("Working")).toBeTruthy();
     expect(screen.getByRole("link", { name: "Central bank press releases" }).getAttribute("target")).toBe("_blank");
     expect(screen.getByText(/sources ·/).textContent).toMatch(/2 sources · 1 in use on FinLit today/);

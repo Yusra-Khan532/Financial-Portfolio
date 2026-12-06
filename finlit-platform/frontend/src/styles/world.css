@@ -39,3 +39,21 @@
 .wd-box p { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--text); }
 .wd-mail { align-self: flex-start; font-weight: 600; color: var(--gold); overflow-wrap: anywhere; }
 .wd-disc { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+
+/* Console > World sources (Part 22, components/admin/WorldSourcesAdmin.tsx). */
+.wd-adm { display: flex; flex-direction: column; gap: 16px; }
+.wd-adm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.wd-adm-head h3 { margin: 0; font-family: var(--font-mono, monospace); font-size: var(--fs-16); overflow-wrap: anywhere; }
+.wd-adm-head .btn { margin-left: auto; }
+.wd-adm-serving, .wd-adm-tried { margin: 8px 0 0; font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
+.wd-adm-tried { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.wd-adm-try { padding: 1px 8px; border: 1px solid var(--border); border-radius: var(--ui-r-pill); font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wd-adm-table td { vertical-align: top; }
+.wd-adm-table tr.wd-adm-in td { background: color-mix(in srgb, var(--pos) 8%, transparent); }
+.wd-adm-now { margin-top: 4px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--pos); font-weight: 600; }
+.wd-adm-sub { margin: 12px 0 4px; font-size: var(--fs-14); }
+.wd-adm-items { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
+.wd-adm-note { margin-top: 12px; max-width: 420px; display: grid; gap: 4px; font-size: var(--fs-14); }
+.wd-adm-note input { min-height: 40px; padding: 6px 10px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font-size: var(--fs-16); }
+.wd-adm-rest summary { cursor: pointer; font-weight: 600; }
+.wd-inuse { flex: none; padding: 2px 10px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--pos); background: color-mix(in srgb, var(--pos) 12%, transparent); }
