@@ -13,7 +13,7 @@ const site = (id: string) => HEADER_MENUS.find((m) => m.id === (id === "pricing"
 
 /** Where the site's address differs from the json's on purpose. */
 const ROUTE: Record<string, string> = {
-  "Insights & blog": "/blog",   // no address in the json ("no page yet: give it a URL or drop it"): /blog, listed only while a post is live (useBlogLive)
+  "Insights & blog": "/blog",   // no address in the json ("no page yet: give it a URL or drop it"): /blog, always listed (founder, 6 Dec 2026)
 };
 /** Pages added to the site after the json was written, each by its own task: they are in the menus but not in the json (checked on their own below). */
 const AFTER_JSON = new Set(["SIP Pulse"]);   // task #550 (6 Dec 2026)
