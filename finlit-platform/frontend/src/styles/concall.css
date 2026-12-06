@@ -82,5 +82,17 @@
 /* Task #510: a summary the member has is kept, never written again unless asked: the bar to hide or show it, and "Write it again" */
 .ccm-sumbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); font-size: var(--fs-13); font-weight: 600; color: var(--text); }
 .ccm-sumbar.is-hidden { margin: 10px 0 0; }
-.ccm-sumbar .ccm-tgl { flex: none; font-weight: 600; white-space: nowrap; }
-.ccm-redo { margin: 6px 0 0; font-size: var(--fs-12); color: var(--muted); }
+/* Task #552: Hide / Show summary are outlined buttons with a chevron (no underline); "Not satisfied with it? Write it again" is its own row under the
+   download, at reading size, with a real button, in light and dark */
+.ccm .ccm-sumbar { padding: 6px 6px 6px 12px; }
+.ccm .ccm-sumbar .ccm-tgl { flex: none; gap: 6px; padding: 0 12px; text-decoration: none; }
+.ccm .ccm-sumbar .ccm-tgl:hover { border-color: var(--gold); }
+.ccm .ccm-chev { width: 16px; height: 16px; flex: none; }
+.ccm .ccm-chev.up { transform: rotate(180deg); }
+.ccm .ccm-redo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); }
+.ccm .ccm-redo-q { font: 500 var(--fs-14)/1.45 var(--sans); color: var(--text); }
+.ccm .ccm-redo.is-ask .ccm-redo-q { flex: 1 1 260px; }
+.ccm .ccm-redo-acts { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.ccm .ccm-redo .ccm-rb { gap: 6px; text-decoration: none; }
+.ccm .ccm-redo-i { width: 16px; height: 16px; flex: none; }
+@media (max-width: 560px) { .ccm .ccm-redo .ccm-rb { flex: 1 1 auto; } }
