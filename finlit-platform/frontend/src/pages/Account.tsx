@@ -4,7 +4,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError } from "../lib/api";
 import * as acct from "../lib/account";
 import { keyOf, tierOf, useAuth, type PlanKey } from "../lib/auth";
-import { planIncludes, planOffers, rupees } from "../lib/planOffer";
+import { offerPriceText, planIncludes, planOffers } from "../lib/planOffer";
+import { SHOW_PRICES } from "../lib/config";
 import { planName } from "../lib/planNames";
 import { useUI } from "../lib/ui";
 import { PALETTES, PALETTE_IDS } from "../lib/palettes";
@@ -206,13 +207,13 @@ function PlanTab() {
   return (
     <section className="card acct-c">
       <h2>Your plan: {planName(planKey)}</h2>
-      <p className="muted">Payments are not live yet: ask for a plan below and the FinLit team switches it on for your account and confirms by email. Prices are yearly, before GST; <Link to="/plans">see what each plan includes</Link>.</p>
+      <p className="muted">Payments are not live yet: ask for a plan below and the FinLit team switches it on for your account and confirms by email. {SHOW_PRICES ? "Prices are yearly, before GST" : "Paid plans are launching soon; their prices are announced when they launch"}{/* task #553: the site's one price switch */}; <Link to="/plans">see what each plan includes</Link>.</p>
       <ul className="lim"><li>Watchlists <b>{limits.watchlist_lists}</b></li><li>Stocks in watchlists <b>{limits.watchlist_symbols}</b></li><li>Saved screens <b>{limits.screens}</b></li><li>Companies to compare <b>{limits.compare}</b></li></ul>
       <div className="pgrid2">
         {offers.map((o) => (
           <div key={o.key} className={"plan2" + (planKey === o.key ? " cur" : "") + (want === o.key ? " want" : "")}>
             <b>{o.name}</b>
-            <p className="muted" style={{ margin: "4px 0 10px" }}>{o.yearly ? `${rupees(o.yearly)} a year · ${rupees(o.monthly)} a month` : "Free, no card needed"}</p>
+            <p className="muted" style={{ margin: "4px 0 10px" }}>{offerPriceText(o)}</p>
             {planKey === o.key ? <span className="chip gold">Your plan</span>
               : o.key !== "free" && !planIncludes(planKey, o.key) ? <button className="btn" disabled={req.isPending || (req.isSuccess && req.variables === o.key)} onClick={() => req.mutate(o.key)}>{req.isSuccess && req.variables === o.key ? "Requested" : `Ask for ${o.name}`}</button>
               : o.key !== "free" ? <span className="muted" style={{ fontSize: "var(--fs-13)" }}>Included in your plan</span> : null}

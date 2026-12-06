@@ -20,7 +20,8 @@ describe("the main button", () => {
     }
   });
   it("Ask FinLit AI is the shared second button with its icon; the navy of --action-primary is gone from it", () => {
-    expect(read("components/Layout.tsx")).toMatch(/<button type="button" className=\{buttonClass\("secondary", "md", "ai-top"\)\}.*aria-label="Ask FinLit AI"[^\n]*<Icon name="spark" \/><span>\{topMode \? "Ask AI" : "Ask FinLit AI"\}<\/span><\/button>/);   // task #499: "Ask AI" in top-bar mode
+    // task #553: Ask FinLit AI is the one header's own button (components/header/SiteHeader.tsx AskAI, styles/flh.css), "AI" at 1430px and narrower
+    expect(read("components/header/SiteHeader.tsx")).toMatch(/className=\{"flh-b flh-ai" \+ \(member \? " is-member" : ""\)[^\n]*aria-label="Ask FinLit AI"/);
     // task #320 made the box golden: its colours may come from the gold tokens only; never --action-primary, a typed colour or its own corners
     for (const r of rules(strip(read("styles/ai-top.css"))).filter((x) => /\.ai-top/.test(x.sel))) {
       expect(r.body, r.sel).not.toMatch(/--action-primary|border-radius|#[0-9a-f]{3,8}\b|rgba?\(/i);

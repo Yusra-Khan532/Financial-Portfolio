@@ -10,25 +10,27 @@
 import { AREAS, PLANS, CLIPS, COMBINED } from "./goliveData.js";
 // task #542 (line 32): a tool's or a plan row's New tag follows the site's one rule, 14 days from the day it was added (lib/nav newSince)
 import { newSince } from "../lib/nav";
-
-/** Task #436: the one switch for the landing page's plan prices (false until payments open). */
-export const FL_PRICES_LIVE = false;
+// Task #553: the one switch for every paid price on the site (lib/config). It replaces task #436's FL_PRICES_LIVE and the pricesLive option that the
+// landing page and /plans passed, so neither page can show a price on its own.
+import { SHOW_PRICES } from "../lib/config";
 
 /** @param {{ navigate: (to: string) => void, searchIndex: () => Promise<{ rows: [string, string][], sectors?: string[], sec?: number[], mc?: number[] }>, quote: (symbol: string) => Promise<{ price: number | null, changePct: number | null, priceDate: string | null } | null> }} opts
  *  @returns {() => void} */
 export function initGoLive(opts) {
-var listeners=[],observers=[],added=[];
+var listeners=[],observers=[],added=[],ends=[],vmShut=-Infinity;   /* vmShut: when the video player last closed (task #553, see vmClose) */
 function on(t,ty,fn,o){t.addEventListener(ty,fn,o);listeners.push([t,ty,fn,o])}
 function track(o){observers.push(o);return o}
 var G='/landing/golive/',TOUR='/landing/finlit-tour-light-720p.mp4';   /* the pack's tour files are the site's existing recordings (byte for byte) */
 /* links to the site go through the app's router, so the page does not reload */
-on(document,'click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a||a.target||!(a.closest('.hh')||a.closest('.lp-rec')))return;e.preventDefault();opts.navigate(a.getAttribute('href'))});
+on(document,'click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a||a.target||!(a.closest('.hh')||a.closest('.lp-rec')||a.closest('.fl-vm')))return;e.preventDefault();opts.navigate(a.getAttribute('href'))});
 (function(){
 var B=AREAS,TP={'Free':'f','Gold':'g','Platinum':'p','MF + ETF':'m'};
 var CHK='<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function tag(p){return '<em class="lp-pl lp-tp-'+(TP[p]||'f')+'">'+esc(p)+'</em>'}
-function iBtn(n){var v=!!recOf(n);return '<span class="lp-i'+(v?' has lp-vb':'')+'" role="button" tabindex="0" data-rec="'+esc(n)+'" aria-label="'+(v?'Watch '+esc(n)+' in a short video':'About '+esc(n))+'" title="'+(v?'Watch a short video':'About this tool')+'">'+(v?PLAY+'<span class="lp-vb-t">Video</span>':'i')+'</span>'}
+/* task #553 (06-tool-videos): every one of the 44 tools has a video now (a clip, or its part of the product tour), so the badge always reads Video;
+   the (i) fallback for a tool without a recording is gone */
+function iBtn(n){return '<span class="lp-i has lp-vb" role="button" tabindex="0" data-rec="'+esc(n)+'" aria-label="Watch '+esc(n)+' in a short video" title="Watch a short video">'+PLAY+'<span class="lp-vb-t">Video</span></span>'}
 function cqRow(n){for(var i=0;i<CQ.G.length;i++)for(var k=0;k<CQ.G[i].rows.length;k++)if(CQ.G[i].rows[k].n===n)return CQ.G[i].rows[k];return null}
 function tags(t){if(t[2]==='Free')return tag('Free');var r=cqRow(t[1]),one=[];if(r){if(r.v[1]&&r.v[1]!=='N'&&t[2]!=='MF + ETF')one.push('MF + ETF');if(r.v[2]&&r.v[2]!=='N')one.push('Equity Portfolio')}return tag(t[2])+(one.length?'<small class="lp-also">or '+one.join(' or ')+'</small>':'')}
 var CROWN='<svg class="lp-crown" viewBox="0 0 24 24" width="15" height="15" role="img" aria-label="FinLit\u2019s own model"><path d="M3 8.2l4.6 3.9L12 5l4.4 7.1L21 8.2 19.3 18H4.7z" fill="currentColor"/></svg>';
@@ -53,10 +55,10 @@ ex();
 /* task #411 (pack of 27 Nov 2026): the combined plan is the table's sixth column (plan 5), not a separate card. Its name, colour and price are
    COMBINED's and its value in each row is the row's sixth value, both in ./goliveData.js; the shared PLANS object is never changed. /plans keeps the
    separate card (opts.combinedCard), so it shows the five-column table as before. */
-/* task #436 (pack of 28 Nov 2026): prices are hidden on the landing page until payments open. One switch: FL_PRICES_LIVE. While it is false every paid
-   plan reads "Coming soon", the add-ons show no yearly price and the notes name no figure; setting it to true brings the prices back with no other change.
-   /plans keeps its prices (opts.pricesLive). */
-var LIVE=opts.pricesLive!=null?!!opts.pricesLive:FL_PRICES_LIVE;
+/* task #553 (pack of 6 Dec 2026, LANDING-SPEC 6): every paid price follows one switch, SHOW_PRICES in lib/config, on the landing page and on /plans
+   alike (task #436's switch covered the landing page only, and both pages overrode it). While it is false each paid plan reads "Launching soon", the
+   add-ons show no yearly price, the persona cards no price and the notes name no figure; Free keeps ₹0. True brings today's prices and notes back. */
+var LIVE=SHOW_PRICES;
 /* task #542 (item 15): a signed-in member is sent to the dashboard, not to sign-up */
 var START=opts.signedIn?{to:'/dashboard',label:'Go to dashboard'}:{to:'/login?mode=signup',label:'Start free'};
 var CMB=!opts.combinedCard,CQ={P:PLANS.P.concat([[COMBINED.head[0],'',COMBINED.head[1],'',{y:COMBINED.y}]]),G:PLANS.G,n:PLANS.n,AP:LIVE?PLANS.AP:{},cnt:PLANS.cnt.slice()};
@@ -78,17 +80,21 @@ function cqLow(r){var k=[0,3,4].filter(function(x){return cqHas(r.v[x])})[0];ret
 function inr(n){return '\u20b9'+Math.round(n).toLocaleString('en-IN')}
 function cqPrice(k,cls){var p=CQ.P[k],q=p[4];
  if(!q)return '<div class="lq-pr free'+(cls||'')+'"><span class="lq-pm"><strong>\u20b90</strong></span></div>';
- if(!LIVE)return '<div class="lq-pr lq-soon'+(cls||'')+'"><span class="lq-pm"><strong>Coming soon</strong></span><em class="lq-py"><span class="lq-y1">Yearly plan</span></em></div>';
+ if(!LIVE)return '<div class="lq-pr lq-pr-soon'+(cls||'')+'"><em>Launching soon</em></div>';   /* task #553: the pack's pill, in the table and the phone card */
  return '<div class="lq-pr'+(cls||'')+'"><span class="lq-pm"><strong>'+inr(q.y/12)+'</strong><i>/month</i></span><em class="lq-py"><span class="lq-y1">'+inr(q.y)+' + GST</span> <span class="lq-y2">billed yearly</span></em></div>'}
 /* cols: plan indexes, with 'gap' between the main plans and the one-area plans */
-function cqTable(cols){var wd=innerWidth>=1100,tpl=(wd?'minmax(360px,3fr) ':'minmax(240px,2.2fr) ')+cols.map(function(k){return k==='gap'?'16px':(wd?'minmax(0,1fr)':'minmax(90px,1fr)')}).join(' '),st=' style="grid-template-columns:'+tpl+'"';
+/* task #553 (LANDING-SPEC 7): on the landing page a 16px column splits Standard plans (Free, Gold, Platinum) from Plans for one need. Every row's first
+   one-need cell (.k1) starts after it (landing-overrides.css) and the .lq-gut element draws it down the whole table in the page background.
+   From 761 to 1099px its columns may narrow to 220px and 78px (were 240 and 90): with the gap the old minimums were wider than the table below
+   about 830px, and the table ran past its own edge (measured 38px at 800px). */
+function cqTable(cols){var wd=innerWidth>=1100,gut=CMB&&cols.indexOf(1)===3,tpl=(wd?'minmax(360px,3fr) ':gut?'minmax(220px,2.2fr) ':'minmax(240px,2.2fr) ')+cols.map(function(k,i){return (gut&&i===3?'16px ':'')+(k==='gap'?'16px':(wd?'minmax(0,1fr)':gut?'minmax(78px,1fr)':'minmax(90px,1fr)'))}).join(' '),st=' style="grid-template-columns:'+tpl+'"';
  function cc(k,i){return ' k'+k+(i===0?' cs':'')+(i===cols.length-1?' ce':'')}
  function each(fn){return cols.map(function(k,i){return k==='gap'?'<span class="lq-gap" aria-hidden="true"></span>':fn(k,cc(k,i))}).join('')}
  var gi=cols.indexOf('gap'),nMain=cols.filter(function(k){return k===0||k>2}).length,nOne=cols.filter(function(k){return k===1||k===2}).length;
- var h='<div class="lq-t"'+(CS.hl!=null?' data-hl="'+CS.hl+'"':'')+' role="table" aria-label="What each plan gives you">';
- var bi=cols.indexOf(1);if(CMB&&bi>0){var c1=bi+2,c2=cols.length+2;h+='<div class="lq-r lq-band" aria-hidden="true"'+st+'><span class="lq-band-l">Compare plans<small>'+CQ.n+' tools in '+CQ.G.length+' areas</small></span><span class="lq-band-a" style="grid-column:2/'+c1+'">Standard plans<small>Everything grows with the plan</small></span><span class="lq-band-b" style="grid-column:'+c1+'/'+c2+'">Plans for one need<small>Pick by what you hold</small></span></div>'}
+ var h='<div class="lq-t"'+(CS.hl!=null?' data-hl="'+CS.hl+'"':'')+' role="table" aria-label="What each plan gives you">'+(gut?'<i class="lq-gut" aria-hidden="true"></i>':'');
+ var bi=cols.indexOf(1);if(CMB&&bi>0){var c1=bi+2,c2=cols.length+(gut?3:2);h+='<div class="lq-r lq-band" aria-hidden="true"'+st+'><span class="lq-band-l">Compare plans<small>'+CQ.n+' tools in '+CQ.G.length+' areas</small></span><span class="lq-band-a" style="grid-column:2/'+c1+'">Standard plans<small>Everything grows with the plan</small></span><span class="lq-band-b" style="grid-column:'+(gut?c1+1:c1)+'/'+c2+'">Plans for one need<small>Pick by what you hold</small></span></div>'}
  var KEY='<span>'+TICK+'In the plan</span><span><b>20 a week</b>With a limit</span><span>'+NO+'Not in the plan</span><span><em class="lq-add">Add-on</em>Buy just that tool</span>';
- h+='<div class="lq-r lq-head"'+st+'>'+(CMB?'<div class="lq-lead lq-lead2"><p class="lq-lt">What each plan gives you</p><p class="lq-ls">'+(LIVE?'Yearly plans, shown per month. Prices before GST.':'Prices are coming soon. Start on Free today.')+'</p><p class="lq-key lq-key-in">'+KEY+'</p><span class="lq-lc">Tools by area <i aria-hidden="true">↓</i></span></div>':'<div class="lq-lead">'+CQ.n+' tools in '+CQ.G.length+' areas</div>')+each(function(k,c){var p=CQ.P[k];return '<div class="lq-p'+c+'">'+(CS.hl===k?'<em class="lq-fit">Fits you</em>':'')+'<b><i style="background:'+p[2]+'"></i>'+esc(p[0])+'</b>'+cqPrice(k)+(k===5?'<span class="lq-sub" title="Equity portfolio + mutual funds + ETFs, plus five tools from Gold"><em>'+(LIVE?inr(CQ.P[1][4].y+CQ.P[2][4].y-COMBINED.y)+' less than both':'Both plans in one')+'</em></span>':'')+'<small>'+CQ.cnt[k]+' of '+CQ.n+' tools</small></div>'})+'</div>';
+ h+='<div class="lq-r lq-head"'+st+'>'+(CMB?'<div class="lq-lead lq-lead2"><p class="lq-lt">What each plan gives you</p><p class="lq-ls">'+(LIVE?'Yearly plans, shown per month. Prices before GST.':'Prices are announced when paid plans launch.')+'</p><p class="lq-key lq-key-in">'+KEY+'</p><span class="lq-lc">Tools by area <i aria-hidden="true">↓</i></span></div>':'<div class="lq-lead">'+CQ.n+' tools in '+CQ.G.length+' areas</div>')+each(function(k,c){var p=CQ.P[k];return '<div class="lq-p'+c+'">'+(CS.hl===k?'<em class="lq-fit">Fits you</em>':'')+'<b><i style="background:'+p[2]+'"></i>'+esc(p[0])+'</b>'+cqPrice(k)+(k===5?'<span class="lq-sub" title="Equity portfolio + mutual funds + ETFs, plus five tools from Gold"><em>'+(LIVE?inr(CQ.P[1][4].y+CQ.P[2][4].y-COMBINED.y)+' less than both':'Both plans in one')+'</em></span>':'')+'<small>'+CQ.cnt[k]+' of '+CQ.n+' tools</small></div>'})+'</div>';
  CQ.G.forEach(function(g){var open=!!CS.open[g.id];
   h+='<div class="lq-g'+(open?' on':'')+(g.addon?' lq-ao':'')+'"><button type="button" class="lq-r lq-gh"'+st+' data-cqg="'+g.id+'" aria-expanded="'+open+'"><span class="lq-gl"><span class="lq-ch">'+CHEV+'</span><span><b>'+esc(g.name)+'</b><small>'+(g.addon?g.rows.length+' add-ons · a yearly price each':g.rows.length+' tools · '+esc(g.line))+'</small></span></span>'+each(function(k,c){return '<span class="lq-s'+c+'">'+cqSum(g,k)+'</span>'})+'</button>';
   if(open){g.rows.forEach(function(r){var d=!!CS.det[r.n],has=r.subs.length>0,lab='<span class="lq-n"><b>'+esc(r.n)+(r.usp?CROWN:'')+(newSince(r.added)?'<em class="lq-new">New</em>':'')+'</b><small>'+esc(r.k||r.line)+'</small></span>';
@@ -115,17 +121,17 @@ function cqBundle(){var a=CQ.P[2],b=CQ.P[1],g=CQ.P[3],names=CQ_BUN.extras.map(fu
  CQ.G.forEach(function(gr){gr.rows.forEach(function(r){if(has(r.v[0])||has(r.v[1])||has(r.v[2])||names.indexOf(r.n)>=0)n++})});
  var save=a[4].y+b[4].y-CQ_BUN.y,ok='<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
  return '<section class="lq-bun" aria-label="Combined plan">'
-  +'<div class="lq-bun-a"><p class="lq-bun-k"><span class="lq-bun-tag">Combined plan</span><span class="lq-bun-save">'+inr(save)+' less than buying both</span></p>'
+  +'<div class="lq-bun-a"><p class="lq-bun-k"><span class="lq-bun-tag">Combined plan</span><span class="lq-bun-save">'+(LIVE?inr(save)+' less than buying both':'Both plans in one')+'</span></p>'
   +'<h3>Equity portfolio <span>+</span> mutual funds + ETFs</h3><p>For investors who hold both shares and funds: both one-area plans in one, plus five extras from Gold.</p></div>'
   +'<div class="lq-bun-in"><p class="lq-bun-l">Everything in both plans</p><p class="lq-bun-pl"><span style="--pc:'+a[2]+'"><i></i>'+esc(a[0])+'</span><span style="--pc:'+b[2]+'"><i></i>'+esc(b[0])+'</span></p>'
   +'<p class="lq-bun-l">Plus, from Gold</p><ul>'+CQ_BUN.extras.map(function(x){return '<li>'+ok+'<span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></span></li>'}).join('')+'</ul></div>'
-  +'<div class="lq-bun-p"><div class="lq-pr lq-bun-pr"><span class="lq-pm"><strong>'+inr(CQ_BUN.y/12)+'</strong><i>/month</i></span><em class="lq-py"><span class="lq-y1">'+inr(CQ_BUN.y)+' + GST</span> <span class="lq-y2">billed yearly</span></em></div>'
+  +'<div class="lq-bun-p">'+(LIVE?'<div class="lq-pr lq-bun-pr"><span class="lq-pm"><strong>'+inr(CQ_BUN.y/12)+'</strong><i>/month</i></span><em class="lq-py"><span class="lq-y1">'+inr(CQ_BUN.y)+' + GST</span> <span class="lq-y2">billed yearly</span></em></div>':'<div class="lq-pr lq-pr-soon lq-bun-pr"><em>Launching soon</em></div>')
   +'<span class="lq-bun-m" role="img" aria-label="'+n+' of '+CQ.n+' tools"><i style="width:'+Math.round(n/CQ.n*100)+'%"></i></span><small class="lq-bun-n">'+n+' of '+CQ.n+' tools</small>'
   +'<a class="btn lg hh-ghost" href="/login?mode=signup">Notify me</a></div>'
-  +'<p class="lq-bun-up">Need Discover, the chart builder, DCF or Results? '+esc(g[0])+' has '+CQ.cnt[3]+' of '+CQ.n+' tools for '+inr(g[4].y)+' a year.</p>'
+  +'<p class="lq-bun-up">Need Discover, the chart builder, DCF or Results? '+esc(g[0])+' has '+CQ.cnt[3]+' of '+CQ.n+' tools'+(LIVE?' for '+inr(g[4].y)+' a year':'')+'.</p>'
   +'</section>'}
 function cq(){var el=document.getElementById('lp-cq');if(!el)return;var m=cqMode(),allG=CQ.G.every(function(g){return CS.open[g.id]});
- el.className='lp-cq-'+m;el.innerHTML=(m==='small'?cqPhone():cqTable(COLS))+(CMB?'':cqBundle())+'<details class="lq-notes"'+(CS.notes?' open':'')+'><summary><span class="lq-ch">'+CHEV+'</span><b>About these plans</b><small>'+(LIVE?'One-area plans, do-it-yourself add-ons, prices and GST':'One-area plans, do-it-yourself add-ons and when plans open')+'</small></summary><div class="lq-notes-b"><p class="lq-foot">A one-area plan is added to your Free account, so its column shows everything you get, Free included. '+(LIVE?'Both one-area plans bought separately are '+inr(CQ.P[1][4].y+CQ.P[2][4].y)+' a year. The combined plan'+(CMB?'':' above')+' has both for '+inr(COMBINED.y)+', plus':'The combined plan has both, plus')+' All my investments, the full dashboard, watchlists, the forum and FinLit AI. Gold includes everything in it, and more.</p><p class="lq-room"><b>Do-it-yourself add-ons.</b> A tool marked <em class="lq-add">Add-on</em> is not in that plan, but you can buy just that tool and add it to your plan'+(LIVE?' for the yearly price shown under it. Any plan can also add more room for ₹199 a year each:':'. Any plan can also add more room:')+' 25 more watchlist stocks, 25 more holdings, 25 more alerts a week, or 10 more baskets. If your add-ons would cost more than the next plan, we offer you the plan instead.</p><p class="lq-n2">'+(LIVE?'Expected prices, before GST. Plans are yearly: the monthly figure is the yearly price spread over 12 months, and you pay for the year at once.':'Prices will be announced soon. Plans will be yearly.')+' Payments are not live yet: start on Free and ask for a plan from your account; the team switches it on and confirms by email. Features and limits can change. FinLit gives readings, not tips: it never tells you to buy or sell. FinLit Ventures is a technology company and is not registered with SEBI or AMFI as an adviser or research analyst.</p></div></details>';
+ el.className='lp-cq-'+m;el.innerHTML=(m==='small'?cqPhone():cqTable(COLS))+(CMB?'':cqBundle())+'<details class="lq-notes"'+(CS.notes?' open':'')+'><summary><span class="lq-ch">'+CHEV+'</span><b>About these plans</b><small>'+(LIVE?'One-area plans, do-it-yourself add-ons, prices and GST':'One-area plans, do-it-yourself add-ons and when plans open')+'</small></summary><div class="lq-notes-b"><p class="lq-foot">A one-area plan is added to your Free account, so its column shows everything you get, Free included. '+(LIVE?'Both one-area plans bought separately are '+inr(CQ.P[1][4].y+CQ.P[2][4].y)+' a year. The combined plan'+(CMB?'':' above')+' has both for '+inr(COMBINED.y)+', plus':'The combined plan has both one-area plans for less than the two bought apart, plus')+' All my investments, the full dashboard, watchlists, the forum and FinLit AI. Gold includes everything in it, and more.</p><p class="lq-room"><b>Do-it-yourself add-ons.</b> A tool marked <em class="lq-add">Add-on</em> is not in that plan, but you can buy just that tool and add it to your plan'+(LIVE?' for the yearly price shown under it. Any plan can also add more room for ₹199 a year each:':'. Any plan can also add more room:')+' 25 more watchlist stocks, 25 more holdings, 25 more alerts a week, or 10 more baskets. If your add-ons would cost more than the next plan, we offer you the plan instead.</p><p class="lq-n2">'+(LIVE?'Expected prices, before GST. Plans are yearly: the monthly figure is the yearly price spread over 12 months, and you pay for the year at once. Payments are not live yet: start on Free and ask for a plan from your account; the team switches it on and confirms by email.':'Paid plans are launching soon, and their prices will be shown here when they do. Plans will be yearly. Until then, start on Free; the team confirms by email when a plan opens.')+' Features and limits can change. FinLit gives readings, not tips: it never tells you to buy or sell. FinLit Ventures is a technology company and is not registered with SEBI or AMFI as an adviser or research analyst.</p></div></details>';
  var ld=document.querySelector('.lp-cq-lede');if(ld)ld.textContent=m==='small'?'Tap a plan to see what it gives you. Open an area to see every tool in it.':'Open an area to see its tools. Open a tool to see its parts and limits.';
  var kb=document.querySelector('.lq-bar');if(kb){kb.hidden=false;var kk=kb.querySelector('.lq-key');if(kk)kk.style.visibility=!CMB||m==='small'?'':'hidden'}
  document.querySelector('[data-cq=groups]').textContent=allG?'Close all areas':'Open all areas';
@@ -133,16 +139,20 @@ function cq(){var el=document.getElementById('lp-cq');if(!el)return;var m=cqMode
  var nd=el.querySelector('.lq-notes');if(nd)nd.addEventListener('toggle',function(){CS.notes=nd.open})}
 cq();var cqM=cqMode();
 /* 26 Nov: Where to begin. Each box names the plan that fits when pointed at (phones show it straight away),
-   and that plan lights up in the table below; a click still goes to it */
+   and that plan lights up in the table below; a click still goes to it.
+   Task #553 (LANDING-SPEC 5): the boxes run Gold, Platinum, Mutual Fund + ETF, Equity Portfolio (GoLiveMarkup), each in its plan's colour. Only a
+   mouse lights the plan's column (data-hl on the table's .lq-t; touch and pen ignore hover), and leaving clears it 90 ms later, so moving from box to
+   box does not flicker. Each box's hover label names its plan ("See the Gold plan"); it shows a price only while SHOW_PRICES is on, and no empty
+   element while it is off. */
 (function(){var gos=document.querySelectorAll('[data-goplan]');if(!gos.length)return;
- var fine=matchMedia('(hover:hover) and (pointer:fine)'),keep=null,saved=false,tm=null;
- gos.forEach(function(b){var k=+b.dataset.goplan,p=CQ.P[k],q=p[4],lb=b.querySelector('b');if(!lb||!p)return;
-  b.style.setProperty('--pc',p[2]);
+ var keep=null,saved=false,tm=null,QS={3:'See the Gold plan',4:'See the Platinum plan',1:'See the MF + ETF plan',2:'See the Equity Portfolio plan'};
+ gos.forEach(function(b){var k=+b.dataset.goplan,p=CQ.P[k],q=p&&p[4],lb=b.querySelector('b');if(!lb||!p)return;
+  b.style.setProperty('--pc',p[2]);if(QS[k])b.title=QS[k];
   var x=document.createElement('span');x.className='lp-go-x';lb.parentNode.insertBefore(x,lb);x.appendChild(lb);
-  x.insertAdjacentHTML('beforeend','<span class="lp-go-s"><span class="lp-go-q" aria-hidden="true">See the plan that fits</span><span class="lp-go-p"><i></i><span>'+esc(p[0])+'</span>'+(LIVE?(q?'<em>'+inr(q.y/12)+'/month</em>':''):(q?'':'<em>Free</em>'))+'</span></span>');
-  function on(){if(!fine.matches)return;clearTimeout(tm);if(!saved){keep=CS.hl;saved=true}if(CS.hl!==k){CS.hl=k;cq()}}
+  x.insertAdjacentHTML('beforeend','<span class="lp-go-s"><span class="lp-go-q" aria-hidden="true">'+(QS[k]||'See the plan that fits')+'</span><span class="lp-go-p"><i></i><span>'+esc(p[0])+'</span>'+(LIVE&&q?'<em>'+inr(q.y/12)+'/month</em>':'')+'</span></span>');
+  function on(){clearTimeout(tm);if(!saved){keep=CS.hl;saved=true}if(CS.hl!==k){CS.hl=k;cq()}}
   function off(){clearTimeout(tm);tm=setTimeout(function(){if(saved){saved=false;if(CS.hl!==keep){CS.hl=keep;cq()}}},90)}
-  b.addEventListener('mouseenter',on);b.addEventListener('mouseleave',off);
+  b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')on()});b.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')off()});
   b.addEventListener('focus',function(){try{if(b.matches(':focus-visible'))on()}catch(e){}});b.addEventListener('blur',off);
   b.addEventListener('click',function(){saved=false},true)});
 })();
@@ -156,7 +166,10 @@ on(window,'scroll',spy,{passive:true});
 on(document,'click',function(e){var b=e.target.closest('button,a');if(!b)return;
  if(b.dataset.plc){var li=b.closest('.lp-plan'),o=li.classList.toggle('open');b.setAttribute('aria-expanded',o);b.firstChild.nodeValue=o?'Hide the list ':'See what is in it ';return}
  if(b.dataset.aomore){var ao=b.closest('.lp-ao'),o2=ao.classList.toggle('open');b.setAttribute('aria-expanded',o2);b.firstChild.nodeValue=o2?'Show fewer add-ons ':'Show 6 more add-ons ';return}
- if(b.dataset.goplan!=null){e.preventDefault();var gk=+b.dataset.goplan;CS.hl=gk;CS.plan=gk;cq();document.querySelectorAll('[data-goplan]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var tg=cqMode()==='small'?document.querySelector('.lq-pv'):document.querySelector('.lq-head');if(tg){var hh=document.querySelector('header.top'),pp=cqMode()==='small'?document.querySelector('.lp-pp'):null,off=(hh?hh.offsetHeight:0)+(pp?pp.offsetHeight+12:0)+16;window.scrollTo({top:tg.getBoundingClientRect().top+scrollY-off,behavior:'smooth'})}return}
+ /* task #553 (LANDING-SPEC 5): a box marks its plan Fits you in the table, picks it in the phone's plan tabs and scrolls smoothly to the plans (#compare) */
+ if(b.dataset.goplan!=null){e.preventDefault();var gk=+b.dataset.goplan;CS.hl=gk;CS.plan=gk;cq();document.querySelectorAll('[data-goplan]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var cmp=document.getElementById('compare');if(cmp&&cmp.scrollIntoView)cmp.scrollIntoView({behavior:'smooth',block:'start'});return}
+ /* task #553 (LANDING-SPEC 2): Scroll to explore, at the bottom of the hero on computers */
+ if(b.classList.contains('fl-cue')){var pf=document.getElementById('platform');if(pf&&pf.scrollIntoView)pf.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(b.dataset.cqp!=null){CS.plan=+b.dataset.cqp;cq();var pb=document.querySelector('.lp-pp-b[aria-selected=true]');if(pb&&pb.scrollIntoView)pb.scrollIntoView({block:'nearest',inline:'center'});return}
  if(b.dataset.cqg){CS.open[b.dataset.cqg]=!CS.open[b.dataset.cqg];cq();return}
  if(b.dataset.cqd){CS.det[b.dataset.cqd]=!CS.det[b.dataset.cqd];cq();return}
@@ -164,15 +177,24 @@ on(document,'click',function(e){var b=e.target.closest('button,a');if(!b)return;
  if(b.dataset.hl!=null){var tb=b.closest('table'),k=b.dataset.hl,on=b.getAttribute('aria-pressed')!=='true';tb.querySelectorAll('.lp-ch').forEach(function(x){x.setAttribute('aria-pressed',on&&x===b)});tb.querySelectorAll('[data-c]').forEach(function(c){c.classList.toggle('lp-hl',on&&c.dataset.c===k)});return}
  if(b.dataset.area!=null){EX.a=+b.dataset.area;EX.t=0;EX.open=false;ex();if(exSmall()){var ab=document.querySelector('.lp-ex-a [aria-selected=true]');if(ab&&ab.scrollIntoView)ab.scrollIntoView({block:'nearest',inline:'center'})}return}
  if(b.dataset.tool!=null){var ti=+b.dataset.tool;EX.open=!(exSmall()&&EX.open&&EX.t===ti);EX.t=ti;ex();return}
- if(b.dataset.copy){var cp=b,txt=b.dataset.copy,done=function(ok){cp.textContent=ok?'Link copied':txt};try{navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)})}catch(err){done(false)}return}
+ /* task #553 (LANDING-SPEC 12): copies the landing page's address and reads "Link copied" for 2.2 s, then its own words again (a failed copy used to
+    print the address into the button and leave it there) */
+ if(b.dataset.copy){var cp=b,txt=b.dataset.copy,lab=cp.dataset.label||(cp.dataset.label=cp.textContent),done=function(){cp.textContent='Link copied';clearTimeout(cp._flT);cp._flT=setTimeout(function(){cp.textContent=lab},2200)},fall=function(){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(er){}document.body.removeChild(ta);if(ok)done()};try{navigator.clipboard.writeText(txt).then(done,fall)}catch(err){fall()}return}
  if(b.dataset.sh){var sf=b.closest('.lp-shots');sf.querySelectorAll('.lp-sh-tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});sf.querySelectorAll('.lp-sh').forEach(function(p){p.hidden=p.dataset.shp!==b.dataset.sh});return}
  if(b.dataset.fct){var sc=b.closest('.hpz');sc.querySelectorAll('.lp-fct button').forEach(function(x){x.setAttribute('aria-selected',x===b)});sc.querySelectorAll('.lp-fp').forEach(function(p){p.hidden=p.dataset.fp!==b.dataset.fct});return}
  if(b.dataset.score){var w=b.closest('.lp-scores');w.querySelectorAll('.lp-sw button').forEach(function(x){x.setAttribute('aria-selected',x===b)});w.querySelector('#prism').hidden=b.dataset.score!=='prism';w.querySelector('#mf-score').hidden=b.dataset.score!=='mf';return}
  if(b.dataset.all!=null){var li=b.closest('.lp-area'),o=li.classList.toggle('lp-open');b.setAttribute('aria-expanded',o);b.textContent=o?b.dataset.less:b.dataset.more;return}
  if(b.tagName==='A'){var h=b.getAttribute('href')||'';if(h.charAt(0)==='#'){var t=document.getElementById(h.slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}}return}
 });
-function exHover(e){var b=e.target&&e.target.closest&&e.target.closest('.lp-ex-t>button[data-tool]');if(!b||exSmall())return;var ti=+b.dataset.tool;if(ti===EX.t)return;EX.t=ti;var h=document.getElementById('lp-ex');if(!h)return;h.querySelectorAll('.lp-ex-t>button[data-tool]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});h.querySelector('.lp-ex-d').innerHTML=exDetail(B[EX.a].tools[ti])}
-on(document,'mouseover',exHover);on(document,'focusin',exHover);
+function exPick(b){var ti=+b.dataset.tool;if(ti===EX.t)return;EX.t=ti;var h=document.getElementById('lp-ex');if(!h)return;h.querySelectorAll('.lp-ex-t>button[data-tool]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});h.querySelector('.lp-ex-d').innerHTML=exDetail(B[EX.a].tools[ti])}
+function exTool(e){var b=e.target&&e.target.closest&&e.target.closest('.lp-ex-t>button[data-tool]');return b&&!exSmall()?b:null}
+/* task #553 (LANDING-SPEC 4): on a computer a tool is picked 90 ms after the mouse rests on it (a quick pass over the list does not flicker), at once
+   on click or keyboard focus; touch and pen ignore hover (pointerType), so a tap is only a tap */
+var exT=null,exB=null;
+on(document,'pointerover',function(e){if(e.pointerType!=='mouse'||Date.now()-vmShut<400)return;var b=exTool(e);if(!b||b===exB)return;clearTimeout(exT);exB=b;if(+b.dataset.tool===EX.t)return;exT=setTimeout(function(){if(b.isConnected)exPick(b)},90)});
+on(document,'pointerout',function(e){var b=exTool(e);if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget))){clearTimeout(exT);exB=null}});
+/* task #553: focus on a tool picks it, but not when the focus is its Video badge (a click on the badge plays the video and leaves the row as it was) */
+on(document,'focusin',function(e){var b=exTool(e);if(b&&!(e.target.closest&&e.target.closest('[data-rec]'))){clearTimeout(exT);exPick(b)}});
 on(document,'change',function(e){var t=e.target;if(t.dataset.diff==null)return;t.closest('.lp-cmp-d').querySelectorAll('table').forEach(function(tb){tb.classList.toggle('lp-diff',t.checked);diff(tb)})});
 function diff(tb){var on=tb.classList.contains('lp-diff');tb.querySelectorAll('tbody tr:not(.lp-grp)').forEach(function(tr){var v=[].slice.call(tr.querySelectorAll('td:not([hidden])')).map(function(c){return c.textContent.trim()});var same=v.every(function(x){return x===v[0]});tr.hidden=on&&same});
  tb.querySelectorAll('tr.lp-grp').forEach(function(g){var n=g.nextElementSibling,any=false;while(n&&!n.classList.contains('lp-grp')){if(!n.hidden)any=true;n=n.nextElementSibling}g.hidden=!any})}
@@ -234,9 +256,10 @@ function player(box,r,label){box.style.backgroundImage='url("'+r.p+'")';box.inne
  if(x.readyState>=1&&r.s)x.currentTime=r.s;var p=x.play();if(p&&p.catch)p.catch(function(){});return x}
 /* hover preview */
 var pop=document.createElement('div');pop.className='lp-pop';pop.hidden=true;pop.innerHTML='<div class="lp-pop-v"></div><p><b></b><span></span></p>';document.body.appendChild(pop);added.push(pop);var popFor=null,popT=null;
-function popShow(i){var n=i.dataset.rec,t=tool(n);if(!t||popFor===i)return;popFor=i;var r=recOf(n),bx=pop.querySelector('.lp-pop-v');
- if(r)player(bx,r,n);else{bx.style.backgroundImage='';bx.innerHTML='<div class="lp-rec-0"><b>Recording to be added</b></div>'}
- pop.querySelector('b').textContent=n;pop.querySelector('span').textContent=r?'Click the play button for a bigger view':'Not recorded yet';pop.hidden=false;
+/* task #553: every tool has a recording, so the preview always plays one (the "Recording to be added" card is gone) */
+function popShow(i){var n=i.dataset.rec,t=tool(n),r=recOf(n);if(!t||!r||popFor===i)return;popFor=i;var bx=pop.querySelector('.lp-pop-v');
+ player(bx,r,n);
+ pop.querySelector('b').textContent=n;pop.querySelector('span').textContent='Click Video for a bigger view';pop.hidden=false;
  var a=i.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,x=a.right+12,y=a.top+a.height/2-h/2;if(x+w>innerWidth-8)x=a.left-w-12;if(x<8)x=8;y=Math.max(8,Math.min(innerHeight-h-8,y));pop.style.left=x+'px';pop.style.top=y+'px'}
 function popHide(){clearTimeout(popT);popFor=null;if(!pop.hidden){pop.hidden=true;pop.querySelector('.lp-pop-v').innerHTML=''}}
 var canHover=window.matchMedia&&matchMedia('(hover:hover)').matches;
@@ -244,23 +267,45 @@ if(canHover){on(document,'mouseover',function(e){var i=e.target.closest&&e.targe
  on(document,'focusin',function(e){var i=e.target.closest&&e.target.closest('[data-rec]');if(i)popShow(i);else popHide()});on(window,'scroll',popHide,{passive:true})}
 /* full window */
 var plat=document.getElementById('platform');if(plat){var warmOnce=function(){window.recWarmOK=true;recWarm(B[EX.a].tools.map(function(x){return x[1]}));plat.removeEventListener('pointerenter',warmOnce);plat.removeEventListener('focusin',warmOnce)};plat.addEventListener('pointerenter',warmOnce);plat.addEventListener('focusin',warmOnce)}
+/* task #553 (06-tool-videos VIDEOS.md and clip-player.html): the Video badge opens the tool's player: a centred card on a computer, a sheet from the
+   bottom on a phone (landing-overrides.css). It shows the tool's name, its clip (autoplay, muted, loop, inline, with controls; a part of the tour
+   loops over its own seconds), its one-line description and the explorer's own button. It closes with the x, Esc or a click or tap outside the card,
+   and focus goes back to the badge. While it is open <html> carries data-fl-player="open" (the Launching soon pop-up waits for it to clear). */
+/* vmShut: when the player last closed. The page moves under a still mouse as it closes, and that is not a hover: for 400 ms after, the explorer's
+   hover picks wait (seen at 390px: the area tab under the x switched the area 140 ms later and took the focus away from the badge) */
+var vm=null,vmFrom=null,vmName='',vmV=null;
+var XSVG='<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
+function vmOpen(n,from){var t=tool(n),r=recOf(n);if(!t||!r)return;vmClose(true);popHide();vmFrom=from||document.activeElement;vmName=n;var free=t[2]==='Free';
+ var kick=r.src===TOUR?'From the FinLit tour':newSince(t[7])?'New clip · about 7 seconds':'Short video · about 7 seconds';
+ vm=document.createElement('div');vm.className='fl-vm';vm.setAttribute('role','dialog');vm.setAttribute('aria-modal','true');vm.setAttribute('aria-label',n+': a short video');
+ vm.innerHTML='<div class="fl-vm-c"><div class="fl-vm-h"><div class="fl-vm-t"><p class="fl-vm-k"><span class="fl-vm-dot" aria-hidden="true"></span>'+esc(kick)+'</p><h3>'+esc(n)+'</h3></div><button type="button" class="fl-vm-x" aria-label="Close the video">'+XSVG+'</button></div>'
+  +'<div class="fl-vm-v"><video src="'+r.src+'" poster="'+r.p+'" autoplay muted'+(r.e==null?' loop':'')+' playsinline controls preload="auto" aria-label="'+esc(n)+' on the live site"></video></div>'
+  +'<div class="fl-vm-b"><p>'+esc(t[3])+'</p><a class="fl-vm-go" href="'+(free?t[6]:'/plans')+'">'+(free?'Open '+esc(t[1]):'See what '+esc(t[2])+' includes')+' →</a></div></div>';
+ vm.addEventListener('click',function(e){if(e.target===vm||(e.target.closest&&e.target.closest('.fl-vm-x'))){e.stopPropagation();vmClose()}else if(e.target.closest&&e.target.closest('.fl-vm-go'))vmClose(true)});
+ document.body.appendChild(vm);document.documentElement.setAttribute('data-fl-player','open');
+ var x=vmV=vm.querySelector('video');x.muted=true;
+ if(r.e!=null){x.addEventListener('loadedmetadata',function(){x.currentTime=r.s});x.addEventListener('timeupdate',function(){if(x.currentTime>=r.e||x.currentTime<r.s-.3)x.currentTime=r.s})}
+ var pl=x.play();if(pl&&pl.catch)pl.catch(function(){});
+ var hv=document.querySelector('#lp-vid video');if(hv)hv.pause();
+ vm.querySelector('.fl-vm-x').focus()}
+/* `quiet`: no focus move (the player is being replaced, or a link in it is being followed) */
+function vmClose(quiet){if(!vm)return;if(vmV)vmV.pause();if(vm.parentNode)vm.parentNode.removeChild(vm);vm=null;vmV=null;document.documentElement.removeAttribute('data-fl-player');vmShut=Date.now();
+ var f=vmFrom;vmFrom=null;if(quiet)return;
+ /* the explorer may have redrawn its list while the player was open: then the same tool's badge takes the focus */
+ if(f&&!f.isConnected)f=[].filter.call(document.querySelectorAll('#lp-ex [data-rec]'),function(b){return b.dataset.rec===vmName})[0];
+ if(f&&f.focus)f.focus()}
 var dlg=document.createElement('div');dlg.className='lp-rec';dlg.hidden=true;dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-label','Recording from the live site');
 dlg.innerHTML='<div class="lp-rec-b"><header><div><p class="lp-rec-k">On the live site</p><h3>Short video</h3><p class="lp-rec-l"></p></div><button type="button" class="lp-rec-x" aria-label="Close">×</button></header><div class="lp-rec-v"></div><button type="button" class="lp-rec-fs" hidden>See it full screen</button><footer><a class="btn hh-go" href="/login?mode=signup">Start free →</a><span></span></footer></div>';
 document.body.appendChild(dlg);added.push(dlg);var rv=null,last=null;
-function open(n){var t=tool(n);if(!t)return;popHide();last=document.activeElement;var r=recOf(n),free=t[2]==='Free';
- dlg.querySelector('h3').innerHTML=esc(t[1])+' '+tag(t[2]);dlg.querySelector('.lp-rec-l').textContent=t[3];
- var box=dlg.querySelector('.lp-rec-v');
- box.classList.toggle('zoom',!!r&&r.src!==TOUR);if(r){rv=player(box,r,n);dlg.querySelector('footer span').textContent=r.src===TOUR?'Screen recording from the live site. It repeats.':'The live page, captured and scrolled. It repeats.'}
- else{rv=null;box.style.backgroundImage='';box.innerHTML='<div class="lp-rec-0"><b>Recording to be added</b><p>A short screen recording of '+esc(t[1])+' on the live site will play here.</p></div>';dlg.querySelector('footer span').textContent='Not recorded yet.'}
- var a=dlg.querySelector('footer a');a.href=''+(free?t[6]:'/plans');a.textContent=free?'Open '+t[1]+' →':'See what '+t[2]+' includes →';
- fsBtn(); dlg.hidden=false;document.documentElement.classList.add('lp-rec-on');dlg.querySelector('.lp-rec-x').focus();var hv=document.querySelector('#lp-vid video');if(hv)hv.pause()}
+/* the window below now plays only the product tour (the phone's "Watch FinLit in 40 seconds"); a tool's video opens the player above (task #553) */
 function openTour(){popHide();last=document.activeElement;dlg.querySelector('h3').textContent='FinLit in 40 seconds';dlg.querySelector('.lp-rec-l').textContent='Screener, company report, FinLit Prism, sector pages, Mutual Fund Score and portfolio.';
  var box=dlg.querySelector('.lp-rec-v');box.classList.remove('zoom');box.style.backgroundImage='url("'+G+'tour-poster.jpg")';box.innerHTML='<video src="'+TOUR+'" poster="'+G+'tour-poster.jpg" muted playsinline controls preload="auto" aria-label="A tour of FinLit"></video>';rv=box.querySelector('video');var p=rv.play();if(p&&p.catch)p.catch(function(){});
  dlg.querySelector('footer span').textContent='Screen recording from the live site.';var a=dlg.querySelector('footer a');a.href=START.to;a.textContent=START.label+' →';fsBtn();dlg.hidden=false;document.documentElement.classList.add('lp-rec-on');dlg.querySelector('.lp-rec-x').focus()}
 function fsBtn(){var f=dlg.querySelector('.lp-rec-fs');if(f)f.hidden=!(rv&&(rv.requestFullscreen||rv.webkitEnterFullscreen))}
 function close(){if(dlg.hidden)return;dlg.hidden=true;if(rv)rv.pause();dlg.querySelector('.lp-rec-v').innerHTML='';document.documentElement.classList.remove('lp-rec-on');if(last&&last.focus)last.focus()}
-on(document,'click',function(e){if(e.target.closest&&e.target.closest('[data-tour]')){e.preventDefault();openTour();return}if(e.target.closest&&e.target.closest('.lp-rec-fs')&&rv){try{var q=rv.requestFullscreen?rv.requestFullscreen():rv.webkitEnterFullscreen();if(q&&q.catch)q.catch(function(){})}catch(err){}return}var i=e.target.closest&&e.target.closest('[data-rec]');if(i){e.preventDefault();e.stopPropagation();open(i.dataset.rec);return}if(!dlg.hidden&&(e.target===dlg||e.target.closest('.lp-rec-x'))){e.stopPropagation();close()}},true);
-on(document,'keydown',function(e){if(e.key==='Escape'){close();popHide()}var i=e.target.closest&&e.target.closest('[data-rec]');if(i&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();open(i.dataset.rec)}},true);
+on(document,'click',function(e){if(e.target.closest&&e.target.closest('[data-tour]')){e.preventDefault();openTour();return}if(e.target.closest&&e.target.closest('.lp-rec-fs')&&rv){try{var q=rv.requestFullscreen?rv.requestFullscreen():rv.webkitEnterFullscreen();if(q&&q.catch)q.catch(function(){})}catch(err){}return}var i=e.target.closest&&e.target.closest('[data-rec]');if(i){e.preventDefault();e.stopPropagation();vmOpen(i.dataset.rec,i);return}   /* stopped here, so the row is not picked or opened too */if(!dlg.hidden&&(e.target===dlg||e.target.closest('.lp-rec-x'))){e.stopPropagation();close()}},true);
+on(document,'keydown',function(e){if(e.key==='Escape'){if(vm){e.preventDefault();vmClose()}close();popHide()}var i=e.target.closest&&e.target.closest('[data-rec]');if(i&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();vmOpen(i.dataset.rec,i)}},true);
+ends.push(function(){vmClose(true)});
 })();
 /* hover buttons inside the scores: point at one and its part of the card lights up */
 function lit(feat,on){var sec=feat.closest('.hpz');var cb=sec.querySelector('[data-fct=check]');if(on&&cb&&cb.getAttribute('aria-selected')!=='true')cb.click();var feats=[].slice.call(sec.querySelectorAll('.hpz-feat')),i=feats.indexOf(feat),id=feat.getAttribute('aria-describedby');
@@ -271,16 +316,22 @@ function lit(feat,on){var sec=feat.closest('.hpz');var cb=sec.querySelector('[da
 })();
 /* ===== laptop: the hero fills the first screen, scaled up to use the space; the section bar comes in on scroll ===== */
 (function(){
- /* task #436: the hero fills the first screen from 761px (tablets too); the content is scaled up only on laptops (1100px and wider) */
- var mq=window.matchMedia('(min-width:1100px)'),mf=window.matchMedia('(min-width:761px)'),hero=document.querySelector('main .hh .hh-top'),wrap=hero&&hero.querySelector(':scope>.wrap'),head=document.querySelector('header.top');
+ /* task #436: the hero fills the first screen from 761px (tablets too); the content is scaled up only on laptops (1100px and wider)
+    task #553 (LANDING-SPEC 2): exactly one screen under the header (--hero-h: 100svh less the header, 65px for the shared header), the strip and the
+    headline columns centred as one block and "Scroll to explore" at its foot (landing-overrides.css), so "The platform" starts below the fold. The
+    content is measured at its own height, before the fill stretches it, so it is still scaled up to the space and never past it. */
+ var mq=window.matchMedia('(min-width:1100px)'),mf=window.matchMedia('(min-width:761px)'),hero=document.querySelector('main .hh .hh-top'),wrap=hero&&hero.querySelector(':scope>.wrap'),
+     head=document.querySelector('header.top')||(function(){var l=document.querySelector('.flh-logo');return l&&l.closest('header')})();
  if(!hero||!wrap)return;
- function fit(){wrap.style.zoom='';hero.classList.remove('lp-fill');
+ function fit(){wrap.style.zoom='';hero.classList.remove('lp-fill');hero.style.removeProperty('--hero-h');
   if(!mf.matches||/^#view-/.test(location.hash))return;
+  var w0=wrap.offsetWidth,h0=wrap.offsetHeight;
   hero.classList.add('lp-fill');
   var h=head?head.offsetHeight:0;
   document.documentElement.style.setProperty('--lp-hdr',h+'px');
+  hero.style.setProperty('--hero-h','calc(100svh - '+(h||65)+'px)');
   if(!mq.matches)return;
-  var w0=wrap.offsetWidth,h0=wrap.offsetHeight,zw=(window.innerWidth*.94)/w0,zh=(window.innerHeight-h-48)/h0,z=Math.max(1,Math.min(zw,zh,1.5)*.9);
+  var zw=(window.innerWidth*.94)/w0,zh=(window.innerHeight-(h||65)-48)/h0,z=Math.max(1,Math.min(zw,zh,1.5)*.9);
   if(z>1.02)wrap.style.zoom=z.toFixed(3)}
  var t=0;on(window,'resize',function(){clearTimeout(t);t=setTimeout(fit,80)});
  on(window,'hashchange',function(){setTimeout(fit,30)});
@@ -316,7 +367,7 @@ var root=document.documentElement,home=fig.parentNode,next=fig.nextSibling,mq=ma
     still=matchMedia('(prefers-reduced-motion: reduce)').matches,
     slow=!!(navigator.connection&&navigator.connection.saveData);
 if(still){v.removeAttribute('autoplay');v.pause()}
-function go(){if(still||fig.hidden||root.classList.contains('lp-rec-on'))return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function go(){if(still||fig.hidden||root.classList.contains('lp-rec-on')||root.hasAttribute('data-fl-player'))return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
 function place(){
  if(mq.matches&&!slow){var aft=document.querySelector('.hh-top .cta-row')||lede;if(fig.previousElementSibling!==aft){aft.parentNode.insertBefore(fig,aft.nextSibling)}root.classList.add('lp-vph')}
  else{if(fig.parentNode!==home){home.insertBefore(fig,next)}root.classList.remove('lp-vph')}
@@ -348,16 +399,18 @@ v.addEventListener('webkitendfullscreen',function(){v.controls=false});
  add('#prism .nx','.nx-tech','Show the two technical views');
  add('#mf-score .nx','.nx-facts','Show how it compares with its group');
 })();
-/* 29 Nov pack, change 11: on screens with a mouse, pointing at an area opens it (after a short pause, so passing over does not switch) */
-(function(){var a=document.querySelector('#lp-ex .lp-ex-a');if(!a||!window.matchMedia)return;var fine=matchMedia('(hover:hover) and (pointer:fine)'),tmr=null;
- a.addEventListener('mouseover',function(e){if(!fine.matches)return;var b=e.target.closest&&e.target.closest('button[data-area]');if(!b||b.getAttribute('aria-selected')==='true')return;
-  clearTimeout(tmr);var i=b.getAttribute('data-area');tmr=setTimeout(function(){var nb=a.querySelector('button[data-area="'+i+'"]');if(nb&&nb.matches(':hover')&&nb.getAttribute('aria-selected')!=='true')nb.click()},140)});
- a.addEventListener('mouseleave',function(){clearTimeout(tmr)});
+/* 29 Nov pack, change 11: on screens with a mouse, pointing at an area opens it (after a short pause, so passing over does not switch)
+   task #553 (LANDING-SPEC 4): 140 ms, for a mouse only (pointerType: touch and pen ignore hover); leaving the tab before then cancels it */
+(function(){var a=document.querySelector('#lp-ex .lp-ex-a');if(!a)return;var tmr=null;
+ a.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse'||Date.now()-vmShut<400)return;var b=e.target.closest&&e.target.closest('button[data-area]');if(!b||b.getAttribute('aria-selected')==='true')return;
+  clearTimeout(tmr);var i=b.getAttribute('data-area');tmr=setTimeout(function(){var nb=a.querySelector('button[data-area="'+i+'"]');if(nb&&nb.getAttribute('aria-selected')!=='true')nb.click()},140)});
+ a.addEventListener('pointerout',function(e){var b=e.target.closest&&e.target.closest('button[data-area]');if(b&&!(e.relatedTarget&&b.contains(e.relatedTarget)))clearTimeout(tmr)});
 })();
 
 return function cleanup(){
  listeners.forEach(function(l){l[0].removeEventListener(l[1],l[2],l[3])});observers.forEach(function(o){o.disconnect()});
  added.forEach(function(el){if(el.parentNode)el.parentNode.removeChild(el)});
- var r=document.documentElement;r.classList.remove('lp-rec-on','lp-vph');r.style.removeProperty('--lp-top');r.style.removeProperty('--lp-hdr');try{delete window.recWarmOK}catch(e){}
+ ends.forEach(function(f){f()});
+ var r=document.documentElement;r.classList.remove('lp-rec-on','lp-vph');r.removeAttribute('data-fl-player');r.style.removeProperty('--lp-top');r.style.removeProperty('--lp-hdr');try{delete window.recWarmOK}catch(e){}
 };
 }

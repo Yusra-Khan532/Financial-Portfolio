@@ -1,13 +1,15 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DASHBOARD, MENU, MORE, PRICING, SECTIONS, isHere, menuMatch, sectionHere } from "./nav";
-const RESEARCH = SECTIONS.find((x) => x.id === "research")!;
+import { DASHBOARD, HEADER_ITEMS, HEADER_MENUS, MENU, MF_SCORE, headerHere, isHere, menuMatch } from "./nav";
 
-const all = [...SECTIONS, MORE].flatMap((s) => s.groups.flatMap((g) => g.items));
+// Task #553: the header's menus (HEADER_MENUS, header-menus.json) replace the old SECTIONS / MORE / PRICING; every page they list, once each
+const all = HEADER_ITEMS;
+const menuItems = (id: string) => HEADER_MENUS.find((m) => m.id === id)!.cols.flat().flatMap((g) => g.items);
 
 describe("site map", () => {
   it("task #282: one list of ten groups, each with a heading, a line under it and a folded word, Dashboard on its own above them", () => {
-    expect(MENU.map((g) => [g.title, g.short])).toEqual([["My portfolio & watchlists", "Portfolio"], ["Find stocks", "Find"], ["Analyse a company", "Company"], ["Compare & chart", "Compare"],
+    // task #553: Sectors (Sector Pulse, Sector Rotation) is its own group after Analyse a company
+    expect(MENU.map((g) => [g.title, g.short])).toEqual([["My portfolio & watchlists", "Portfolio"], ["Find stocks", "Find"], ["Analyse a company", "Company"], ["Sectors", "Sectors"], ["Compare & chart", "Compare"],
       ["Valuation & SIP calculators", "Calculators"], ["Markets & economy", "Markets"], ["Results, IPOs & news", "News"], ["Mutual funds & ETFs", "Funds"], ["Learn", "Learn"], ["Apps & add-ons", "Apps"]]);
     const names = (id: string) => MENU.find((g) => g.id === id)!.items.map((i) => i.label);
     expect(DASHBOARD.to).toBe("/dashboard");
@@ -17,24 +19,25 @@ describe("site map", () => {
     expect(names("company")).toEqual(["Company report", "News sentiments", "FinLit Prism", "Profit and revenue forecasting", "Stress Lab", "Annual reports & presentations"]);
     expect(names("compare")).toEqual(["Compare companies", "Chart builder", "Correlation charts"]);
     expect(names("calc")).toEqual(["P/E, EPS & PEG calculator", "DCF valuation calculator", "Reverse valuation", "SIP calculator", "Sharpe ratio calculator", "Sortino ratio calculator"]);   // tasks #439 and #474
-    expect(names("markets")).toEqual(["Sector Pulse", "Sector Rotation", "Market events & index", "FII & DII flows", "India economy"]);   // task #317: Commodity prices is off the site
+    expect(names("sectors")).toEqual(["Sector Pulse", "Sector Rotation"]);   // task #553: moved from Markets & economy
+    expect(names("markets")).toEqual(["Markets today", "Market events & index", "FII & DII flows", "India economy"]);   // task #317: Commodity prices is off the site; task #553: Markets today first
     expect(names("news")).toEqual(["Results", "Concall monitor", "IPOs", "News & filings", "News Journal"]);   // task #535: the News Journal after News & filings   // task #278 (after the pack): its line covers results and filings; task #329: one IPOs entry; task #330: one Results entry
-    expect(names("funds")).toEqual(["Mutual funds", "Mutual fund screener", "ETFs"]);
+    expect(names("funds")).toEqual(["Mutual funds", "Mutual fund screener", "ETFs", "SIP Pulse"]);   // task #550
     expect(names("learn")).toEqual(["Glossary", "F&O Academy", "Your bookmark", "Insights & blog", "Discussion forums"]);   // F&O Academy: MarketPulse ideas item 6 (26 Nov 2026)   // founder, 25 Nov 2026: the two sector guides are off the menu
     expect(names("apps")).toEqual(["Browser extension", "Connect AI assistants"]);
     // the rules for a heading: four words or fewer, one line under it, no plan names as headings
     for (const g of MENU) { expect(g.title.split(/\s+/).filter((w) => w !== "&").length, g.title).toBeLessThanOrEqual(4); expect(g.line.length, g.line).toBeLessThanOrEqual(59); expect(g.title).not.toMatch(/Gold|Silver|Basic/); }
-    // the top bar keeps its seven menus; the group titles inside are the side menu's headings, word for word
-    expect(SECTIONS.map((s) => s.label)).toEqual(["My portfolio", "Research", "Markets", "Results & news", "Funds"]);
-    const titles = [...SECTIONS, MORE].flatMap((s) => s.groups.map((g) => g.title).filter(Boolean));
-    expect(titles).toEqual(["My portfolio & watchlists", "Find stocks", "Analyse a company", "Compare & chart", "Valuation & SIP calculators", "Markets & economy", "Results, IPOs & news", "Mutual funds & ETFs", "Learn", "Apps & add-ons", "About FinLit"]);
+    // task #553: the header's seven menus (header-menus.json); the group titles inside are the side menu's headings, word for word
+    expect(HEADER_MENUS.map((s) => s.label)).toEqual(["My portfolio", "Research", "Markets", "Results & news", "MF & ETF", "Plans", "More"]);
+    const titles = HEADER_MENUS.flatMap((s) => s.cols.flat().map((g) => g.title).filter(Boolean));
+    expect(titles).toEqual(["My portfolio & watchlists", "Find stocks", "Analyse a company", "Sectors", "Compare & chart", "Valuation & SIP calculators", "Markets & economy", "Results, IPOs & news", "Mutual funds & ETFs", "Learn", "Apps & add-ons", "About FinLit"]);
     expect(titles).not.toContain("Gold dashboards");
   });
   it("marks the Gold tools, and every page of the old menu is in the new one", () => {
     expect(MENU.flatMap((g) => g.items).filter((i) => i.gold).map((i) => i.to).sort()).toEqual(["/advanced-score-screener", "/dcf", "/outlook", "/premium/markets", "/prism", "/reverse-valuation", "/sectors", "/sectors/rotation"]);   // the two sector pages: Gold since 5 Dec 2026 (owner)
     const inMenu = new Set([DASHBOARD.to, ...MENU.flatMap((g) => g.items.map((i) => i.to))]);
     for (const p of ["/dashboard", "/watchlist", "/my-investments", "/holdings", "/mf-portfolio", "/etf-portfolio", "/alerts", "/screener", "/advanced-score-screener", "/query-builder", "/discover", "/superinvestors",
-      "/research", "/compare", "/prism", "/outlook", "/research/stress-lab", "/eps-calculator", "/dcf", "/reverse-valuation", "/sip-calculator", "/sharpe-ratio-calculator", "/sortino-ratio-calculator", "/graphs", "/graphs/advanced", "/sectors", "/sectors/rotation", "/fii-dii", "/macro",
+      "/markets", "/research", "/compare", "/prism", "/outlook", "/research/stress-lab", "/eps-calculator", "/dcf", "/reverse-valuation", "/sip-calculator", "/sharpe-ratio-calculator", "/sortino-ratio-calculator", "/graphs", "/graphs/advanced", "/sectors", "/sectors/rotation", "/fii-dii", "/macro",
       "/results", "/concalls",   // task #330: /results/quarter redirects to /results?view=companies
       "/ipo", "/news", "/funds", "/funds/screener", "/etfs", "/premium/markets", "/glossary", "/browser-extension", "/blog", "/documents", "/forum",
       "/mcp"]) expect(inMenu.has(p), p).toBe(true);
@@ -66,8 +69,12 @@ describe("site map", () => {
     expect(menuMatch("glance", DASHBOARD)).toBe(true);
   });
   it("lists every address once, and every one of them is a real route", () => {
-    const paths = [...all.map((i) => i.to), PRICING.to];
+    const paths = all.map((i) => i.to);
     expect(new Set(paths).size).toBe(paths.length);
+    expect(paths).toContain("/plans");
+    // task #553: Mutual Fund Score is a second way to /funds, in the header's MF & ETF menu only (never in the side menu)
+    expect(menuItems("funds").filter((i) => i.to === "/funds").map((i) => i.label)).toEqual(["Mutual funds", "Mutual Fund Score"]);
+    expect(MENU.flatMap((g) => g.items)).not.toContain(MF_SCORE);
     const app = readFileSync(new URL("../App.tsx", import.meta.url), "utf8");
     const routes = [...app.matchAll(/path="([^"]+)"/g)].map((m) => "/" + m[1]);
     for (const p of paths.map((x) => x.split("#")[0])) expect(routes.some((r) => r === p || r === p + "/*"), p).toBe(true);   // task #315: "Your bookmark" is /dashboard#dsh-learn
@@ -75,15 +82,18 @@ describe("site map", () => {
   it("task #315: Learn has \"Your bookmark\", opening the dashboard's Learn card", () => {
     const bm = MENU.find((g) => g.id === "learn")!.items.find((it) => it.label === "Your bookmark")!;
     expect(bm.to).toBe("/dashboard#dsh-learn");
-    expect(MORE.groups[0].items.map((it) => it.label)).toContain("Your bookmark");   // the header's More → Learn too
+    expect(menuItems("more").map((it) => it.label)).toContain("Your bookmark");   // the header's More → Learn too
     expect(isHere("/dashboard", bm)).toBe(false);                                     // the Dashboard link stays the one marked as here
   });
-  it("knows which heading the visitor is under", () => {
-    const research = RESEARCH;
-    expect(sectionHere("/screener", research)).toBe(true);
-    expect(sectionHere("/graphs/advanced/valuation", research)).toBe(true);
-    expect(sectionHere("/funds/123", SECTIONS.find((x) => x.id === "funds")!)).toBe(true);
-    expect(sectionHere("/funds", research)).toBe(false);
+  it("knows which header menu the visitor is under (task #553: headerHere)", () => {
+    expect(headerHere("/screener")?.menu).toBe("research");
+    expect(headerHere("/graphs/advanced/valuation")?.menu).toBe("research");
+    expect(headerHere("/funds/123")).toEqual({ menu: "funds", to: "/funds" });
+    expect(headerHere("/funds")?.menu).not.toBe("research");
+    expect(headerHere("/sectors/banks")).toEqual({ menu: "research", to: "/sectors" });
+    expect(headerHere("/stocks/RELIANCE")).toEqual({ menu: "research", to: "/research" });
+    expect(headerHere("/plans")?.menu).toBe("plans");
+    expect(headerHere("/about")?.menu).toBe("more");
     expect(isHere("/results/quarter", all.find((i) => i.to === "/results")!)).toBe(false);   // "end" items match only themselves
     expect(isHere("/graphs/advanced", all.find((i) => i.to === "/graphs")!)).toBe(false);
   });
@@ -91,7 +101,6 @@ describe("site map", () => {
 
 describe("Premium reports tab (task #4)", () => {
   it("is no longer listed under Analyse a company, so no menu, rail or footer shows it", () => {
-    const all = [...SECTIONS, MORE].flatMap((s) => s.groups.flatMap((g) => g.items));
-    expect(all.some((i) => i.to === "/premium/report")).toBe(false);
+    expect(HEADER_ITEMS.some((i) => i.to === "/premium/report")).toBe(false);
   });
 });

@@ -3,6 +3,8 @@
 // - under 860px the site draws an app: a small top bar with a search box, five bottom tabs (Home, Markets, Discover, Portfolio, Menu), section chips
 //   on each tab's pages, a Menu sheet with every page, a floating Tools button (the team's suggestion) and a one-line footer; above 860px none of it,
 //   so "Desktop site" in a phone browser (about 980px wide) shows the desktop site;
+// - task #553 (developer files of 6 Dec 2026, HEADER-SPEC "Phone"): the top bar, the five tabs and the Menu sheet are the one header's (components/header):
+//   the 56px phone header, the bottom bar Home · Research · Markets · Portfolio · Menu (760px and narrower) and the full-screen phone menu;
 // - the questions of a page fold into one row on a phone;
 // - "/" on a phone opens Markets today for a visitor; /markets and /tools exist.
 import { readFileSync } from "node:fs";
@@ -19,7 +21,10 @@ vi.mock("../components/PageFeedback", () => ({ HelpActions: () => <button type="
 vi.mock("../components/SystemControl", () => ({ SystemControl: () => null }));
 
 import { HUBS, MOST_USED, TOOL_GROUPS, chipFor, tabFor, tabHome, toolsList } from "../lib/mobileNav";
-import { HubChips, MobileMenu, MobileTabs, OPEN_PHONE_MENU, ToolsButton } from "../components/mobile/MobileApp";
+import { HubChips, ToolsButton } from "../components/mobile/MobileApp";
+import { BottomBar } from "../components/header/BottomBar";
+import { OPEN_PHONE_MENU, PhoneMenu } from "../components/header/PhoneMenu";
+import { OPEN_SEARCH } from "../components/nav/parts";
 import { MENU } from "../lib/nav";
 
 const SRC = join(__dirname, "..");
@@ -87,23 +92,23 @@ describe("the Tools button's list", () => {
   });
 });
 
-describe("the bottom tabs", () => {
-  it("Home, Markets, Discover, Portfolio and Menu; the tab of the page is lit; Menu opens the Menu sheet", () => {
-    at("/sectors", <><MobileTabs /><MobileMenu /></>);
-    const nav = screen.getByRole("navigation", { name: "Main" });
-    expect([...nav.querySelectorAll(".ma-tab")].map((e) => e.textContent)).toEqual(["Home", "Markets", "Discover", "Portfolio", "Menu"]);
-    expect(nav.querySelector(".ma-tab.on")?.textContent).toBe("Markets");
+describe("the bottom bar (task #553: Home · Research · Markets · Portfolio · Menu)", () => {
+  it("Home, Research, Markets, Portfolio and Menu; the tab of the page's section is lit (aria-current); Menu opens the phone menu", () => {
+    at("/sectors", <><BottomBar /><PhoneMenu /></>);
+    const nav = screen.getByRole("navigation", { name: "Quick links" });
+    expect([...nav.querySelectorAll(".flh-bbt")].map((e) => e.textContent)).toEqual(["Home", "Research", "Markets", "Portfolio", "Menu"]);
+    expect(nav.querySelector('[aria-current="page"]')?.textContent).toBe("Research");   // the sector pages are Research's
     expect(nav.querySelector('a[href="/markets"]')).toBeTruthy();
     expect(screen.queryByRole("dialog", { name: "Menu" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     expect(screen.getByRole("dialog", { name: "Menu" })).toBeTruthy();
   });
-  it("a member's Home tab opens the landing page too; the landing offers the dashboard first", () => {
+  it("a member's Home tab opens the landing page too; the dashboard lights Portfolio", () => {
     signedIn = true;
-    at("/dashboard", <MobileTabs />);
-    const home = screen.getByRole("navigation", { name: "Main" }).querySelector(".ma-tab");
-    expect(home?.getAttribute("href")).toBe("/");
-    expect(home?.className).toContain("on");   // the dashboard still lights Home
+    at("/dashboard", <BottomBar />);
+    const nav = screen.getByRole("navigation", { name: "Quick links" });
+    expect(nav.querySelector(".flh-bbt")?.getAttribute("href")).toBe("/");
+    expect(nav.querySelector('[aria-current="page"]')?.textContent).toBe("Portfolio");
   });
 });
 
@@ -120,31 +125,36 @@ describe("the section chips", () => {
   });
 });
 
-describe("the Menu sheet", () => {
-  it("a visitor: Sign in, Create a free account, the theme and Tools button switches, Most used, every page of the menus by group, Desktop site", () => {
-    at("/", <MobileMenu />);
-    act(() => { dispatchEvent(new Event(OPEN_PHONE_MENU)); });
-    const d = screen.getByRole("dialog", { name: "Menu" });
-    expect(d.textContent).toContain("Sign in");
-    expect(screen.getByRole("link", { name: "Create a free account" })).toBeTruthy();
+describe("the phone menu (task #553: it replaces the Menu sheet)", () => {
+  const open = () => { act(() => { dispatchEvent(new Event(OPEN_PHONE_MENU)); }); return screen.getByRole("dialog", { name: "Menu" }); };
+  it("a visitor: Sign in, Start free, the theme and Tools button switches, every page of the menus by section, Desktop site", () => {
+    at("/", <PhoneMenu />);
+    const d = open();
+    expect(screen.getByRole("link", { name: "Sign in" }).getAttribute("href")).toBe("/login");
+    expect(screen.getByRole("link", { name: "Start free" }).getAttribute("href")).toBe("/login?mode=signup");
     expect(screen.getByRole("switch", { name: /Dark theme/ })).toBeTruthy();
     expect(screen.getByRole("switch", { name: /Tools button/ }).getAttribute("aria-checked")).toBe("true");
-    for (const g of MENU) for (const it of g.items) if (it.to !== "/blog") expect(d.querySelector(`a[href="${it.to}"]`), it.to).toBeTruthy();
-    expect(d.querySelector('a[href="/blog"]'), "task #542 item 4: no Blog link before the first post").toBeNull();
+    const seen = new Set<string>();
+    for (const h of [...d.querySelectorAll<HTMLButtonElement>(".flh-pms-h")]) {   // one section open at a time
+      fireEvent.click(h);
+      for (const a of d.querySelectorAll(".flh-pms a")) seen.add(a.getAttribute("href")!);
+    }
+    for (const g of MENU) for (const it of g.items) expect(seen.has(it.to), it.to).toBe(true);
+    expect(seen.has("/blog"), "founder, 6 Dec 2026: Insights & blog is listed with no posts too").toBe(true);
     expect(d.textContent).toContain("Desktop site");
     expect(d.textContent).toContain("not investment advice");
   });
   it("the Tools button switch hides the button and is remembered", () => {
-    at("/", <><MobileMenu /><ToolsButton /></>);
+    at("/", <><PhoneMenu /><ToolsButton /></>);
     expect(screen.getByRole("button", { name: "Tools" })).toBeTruthy();
-    act(() => { dispatchEvent(new Event(OPEN_PHONE_MENU)); });
+    open();
     fireEvent.click(screen.getByRole("switch", { name: /Tools button/ }));
     expect(screen.queryByRole("button", { name: "Tools" })).toBeNull();
     expect(localStorage.getItem("finlit.tools.button")).toBe("false");
   });
   it("Escape closes it", () => {
-    at("/", <MobileMenu />);
-    act(() => { dispatchEvent(new Event(OPEN_PHONE_MENU)); });
+    at("/", <PhoneMenu />);
+    open();
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog", { name: "Menu" })).toBeNull();
   });
@@ -174,14 +184,15 @@ describe("the Tools button", () => {
 
 describe("the styles: phone only, compact, 44px taps", () => {
   it("nothing of the phone app is drawn above 860px", () => {
-    expect(css).toMatch(/^\.ma-tabs, \.ma-hub, \.ma-fab, \.ma-fabp, \.ma-scrim, \.ma-menu, \.ma-foot, \.ma-doors \{ display: none; \}/m);
+    expect(css).toMatch(/^\.ma-hub, \.ma-fab, \.ma-fabp, \.ma-scrim, \.ma-foot, \.ma-doors \{ display: none; \}/m);   // task #553: the tabs and the Menu sheet are the header's
+    expect(css).toMatch(/@media \(min-width: 761px\) \{ :root \{ --ui-bar-h: 0px; \} \}/);   // 761 to 860px: no bottom bar, so nothing makes room for it
     expect(css).toMatch(/@media \(max-width: 860px\) \{/);
     const main = read("main.tsx");
     expect(main.indexOf('import "./styles/mobile-app.css"')).toBeGreaterThan(main.indexOf('import "./styles/phone310.css"'));
     expect(main.indexOf('import "./styles/mobile-app.css"')).toBeLessThan(main.indexOf('import "./styles/overlay.css"'));
   });
-  it("the tabs are 56px, the Tools button a 48px round icon (task #542, item 50) 16px from the edge and the tabs, chips have a 44px tap area", () => {
-    expect(css).toMatch(/\.ma-tab \{[^}]*min-height: var\(--ui-bar-h\);/);
+  it("the bottom bar's tabs are 48px taps, the Tools button a 48px round icon (task #542, item 50) 16px from the edge and the bar, chips have a 44px tap area", () => {
+    expect(read("styles/flh.css")).toMatch(/\.flh-bb \.flh-bbt \{[^}]*min-height: 48px;/);
     expect(css).toMatch(/\.ma-fab \{[^}]*right: 16px; bottom: calc\(var\(--ui-bar-h\) \+ 16px/);
     expect(css).toMatch(/\.ma-fab \{[^}]*width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;/);
     expect(css).not.toMatch(/\.ma-fab \{[^}]*height: 52px;/);   // it was a 52px-high pill with "Tools" written in it, at 820 px too
@@ -238,17 +249,16 @@ describe("upgrade rounds 2 to 5", () => {
   it("round 4: Markets today lists the latest filings", () => {
     expect(read("pages/MarketsToday.tsx")).toMatch(/<Sec title="Latest filings" to="\/news" link="All news"><LatestFilings \/><\/Sec>/);
   });
-  it("round 5: Find a page in the Menu filters every page by name, line, group and alias", () => {
-    at("/", <MobileMenu />);
+  it("round 5 (task #553): the phone menu's search opens the site's search, whose Pages tab finds every page by name, line, group and alias", async () => {
+    const opened = vi.fn();
+    addEventListener(OPEN_SEARCH, opened);
+    at("/dashboard", <PhoneMenu />);
     act(() => { dispatchEvent(new Event(OPEN_PHONE_MENU)); });
-    const box = screen.getByRole("searchbox", { name: "Find a page" });
-    fireEvent.change(box, { target: { value: "dcf" } });
-    const d = screen.getByRole("dialog", { name: "Menu" });
-    expect(d.querySelector('a[href="/dcf"]')).toBeTruthy();
-    expect(d.querySelector('a[href="/ipo"]')).toBeNull();
-    expect(d.textContent).not.toContain("Most used");
-    fireEvent.change(box, { target: { value: "zzzz" } });
-    expect(d.textContent).toContain("No page matches");
+    fireEvent.click(screen.getByRole("button", { name: "Search companies, funds and indices" }));
+    await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+    expect(screen.queryByRole("dialog", { name: "Menu" })).toBeNull();
+    expect(opened).toHaveBeenCalledTimes(1);
+    removeEventListener(OPEN_SEARCH, opened);
   });
 });
 

@@ -196,7 +196,11 @@ class Supervisor:
             # database only) did not run all night and still said 23 Nov on the 27th. A job marked deploy_hold_exempt is short and re-run by its probe if a
             # restart cuts it, so it goes on; the long ones still wait, as the gate intends (deploy_gate.py)
             return plan.deploy_hold           # the running long job finishes, the deploy goes in the gap, then this one starts on the new version
-        if job.cls == "bulk" or job.group == "funds":
+        # 6 Dec 2026: the audit lane waits too. It used to start 40 s after a restart while bulk jobs still waited for the web server; the next merge then
+        # found a long job running (finedge-capture, re-run every 5 minutes) and held its deploy, and a held deploy starts no bulk job. Restart after restart
+        # the audit capture (no time promise) took the gap and prune, late since 3 Dec, never started. Now every long job starts after the same settle,
+        # late bulk jobs first by priority, each lane at once
+        if job.cls in LONG_CLASSES or job.group == "funds":
             since = (now - self.started_at).total_seconds()
             if since < self.cfg.boot_delay_s:
                 return f"waiting for the web server to settle after the start ({int(self.cfg.boot_delay_s - since)} s)"
