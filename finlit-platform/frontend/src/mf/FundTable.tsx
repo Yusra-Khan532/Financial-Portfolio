@@ -81,11 +81,6 @@ function cell(c: ColDef, r: FundRow, peers?: Record<string, PeerStats>, scores?:
       return <span className="mf-rf" title={v == null ? undefined : tipOf(band && `Band: ${band.label} (a screening band, not a performance standard; compare a fund with its own category)`)}>
         <Fig v={v} why={tipOf(shortWhy(r.noReturns, "Insufficient history"), why || `Younger than ${years} year${years > 1 ? "s" : ""}, or no NAV near the start date.`)} /></span>;
     }
-    case "sip3y": case "sip5y": {
-      const years = c.id === "sip3y" ? 3 : 5;
-      const v = r[c.id] ?? null;
-      return <span className="mf-rf"><Fig v={v} why={tipOf(shortWhy(r.noReturns, "Insufficient history"), why || `Needs a month-end NAV for each of the last ${years * 12} months; younger schemes, and month-ends not loaded yet, have none.`)} /></span>;
-    }
     case "aum": {
       if (r.aum == null) return <span className="mf-na" title="Fund size is not in AMFI's latest quarterly AUM report or the fund house's month-end portfolio file loaded." aria-label="No fund size">—</span>;
       const when = r.aumAsOf ? dateIN(r.aumAsOf, { month: "short", year: "numeric" }) : "";
@@ -159,16 +154,16 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
   const showScore = defs.some((c) => c.id === "score");
   const sq = useScores(rows.map((r) => r.code), has("gold"));   // one batch request for the score column
   const scores: Scores = { map: new Map((sq.data?.items || []).map((i) => [i.code, i])), locked: showScore && (!has("gold") || !!sq.data?.locked), loading: sq.isLoading };
-  // the heading row above: neighbouring columns of one group share a heading ("Returns", "SIP returns")
+  // the heading row above: neighbouring columns of one group share a heading ("Returns")
   const runs: { group?: ColDef["group"]; n: number }[] = [];
   for (const c of defs) { const last = runs[runs.length - 1]; if (last && last.group === c.group) last.n++; else runs.push({ group: c.group, n: 1 }); }
   const sorted = (key: SortKey | null) => (key && q.sort === key ? (q.dir === "asc" ? "ascending" : "descending") : key ? "none" : undefined);
   const scale: Scale = {};
   // task #444: the figure a cell shows (an IDCW row's 1, 3 and 5-year cells show its Growth option's return), so that cell is tinted like a Growth row's
-  const shownFig = (r: FundRow, id: "r1y" | "r3y" | "r5y" | "sip3y" | "sip5y") => r[id] ?? (id === "sip3y" || id === "sip5y" ? null : growthFigure(r, id));
-  for (const id of ["r1y", "r3y", "r5y", "sip3y", "sip5y"] as const) scale[id] = Math.max(0, ...rows.map((r) => Math.abs(shownFig(r, id) ?? 0)));
+  const shownFig = (r: FundRow, id: "r1y" | "r3y" | "r5y") => r[id] ?? growthFigure(r, id);
+  for (const id of ["r1y", "r3y", "r5y"] as const) scale[id] = Math.max(0, ...rows.map((r) => Math.abs(shownFig(r, id) ?? 0)));
   const tint = (c: ColDef, r: FundRow): React.CSSProperties | undefined => {
-    if (c.id !== "r1y" && c.id !== "r3y" && c.id !== "r5y" && c.id !== "sip3y" && c.id !== "sip5y") return undefined;
+    if (c.id !== "r1y" && c.id !== "r3y" && c.id !== "r5y") return undefined;
     const t = tintOf(shownFig(r, c.id), scale[c.id] ?? 0);
     // task #310 G: the share runs through --ui-heat-scale (1 in light, .66 in dark), so green figures on the green tint keep 4.5:1 in dark (were 3.8 to 4.4)
     return t ? ({ "--tint": `color-mix(in srgb, var(${t.tone === "pos" ? "--gain" : "--loss"}) calc(${Math.round(8 + t.k * 22)}% * var(--ui-heat-scale)), transparent)` } as React.CSSProperties) : undefined;

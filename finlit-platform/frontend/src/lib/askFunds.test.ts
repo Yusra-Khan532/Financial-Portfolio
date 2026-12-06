@@ -62,7 +62,9 @@ describe("reading a question", () => {
     expect(metricOf({ src: "ter, terRegular, terDirect", text: "Which Multi Cap funds have the highest expense ratio?" })).toMatchObject({ sort: "ter", dir: "desc" });
     expect(metricOf({ src: "aum_lakh", text: "Which Large Cap funds are the smallest?" })).toMatchObject({ sort: "aum", dir: "asc" });
     expect(metricOf({ src: "fall3y", text: "Top 5 Large Cap funds by smallest 3-year fall" })).toMatchObject({ sort: "fall", dir: "asc" });
-    expect(metricOf({ src: "sip5y", text: "Top 5 Large Cap funds by best 5-year SIP return" })).toMatchObject({ sort: "sip5y", dir: "desc" });
+    // task #530 reopened: never ranked by SIP return (XIRR); the same period's return is read, and the answer says XIRR is in the MF portfolio
+    expect(metricOf({ src: "sip5y", text: "Top 5 Large Cap funds by best 5-year SIP return" })).toMatchObject({ sort: "r5y", dir: "desc", label: "5-year return (a year)" });
+    expect(metricOf({ src: "sip3y", text: "Best 3-year SIP return" }).label).not.toMatch(/XIRR|SIP/);
   });
   it("sends each question to the right kind of answer", () => {
     const k = (id: string) => kindOf(all.find((q) => q.id === id)!);

@@ -16,7 +16,7 @@ vi.mock("../lib/auth", async (orig) => ({ ...(await orig<typeof import("../lib/a
   useAuth: () => ({ ready: true, user: null, plan: "basic", limits: {}, isAdmin: false, seesAll: false, showcase: [], prismReportsPerDay: null, refresh: async () => {}, signOut: async () => {} }) }));
 
 const src = (f: string) => readFileSync(resolve(process.cwd(), "src", f), "utf8");
-const COLS: ColId[] = ["category", "score", "nav", "r1y", "r3y", "r5y", "sip3y", "sip5y", "aum"];
+const COLS: ColId[] = ["category", "score", "nav", "r1y", "r3y", "r5y", "aum"];
 const fetchMock = vi.fn(async () => new Response(JSON.stringify({ items: [] }), { status: 200, headers: { "content-type": "application/json" } }));
 beforeEach(() => { vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} }); vi.stubGlobal("fetch", fetchMock); fetchMock.mockClear(); });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });

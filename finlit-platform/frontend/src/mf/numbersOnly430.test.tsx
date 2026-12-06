@@ -24,7 +24,7 @@ const growth = { code: 122639, name: "Parag Parikh Flexi Cap Fund", amc: "PPFAS 
   ter: 0.63, noReturns: null } as unknown as FundRow;
 const idcw = { ...growth, code: 153964, option: "Monthly IDCW Payout", optionClass: "IDCW", r1y: null, r3y: null, r5y: null, sip3y: null, sip5y: null, noReturns: "idcw", growthReturns: G } as unknown as FundRow;
 const young = { ...growth, code: 150001, name: "Young Fund", r3y: null, r5y: null, sip5y: null, noReturns: "young" } as unknown as FundRow;
-const COLS: ColId[] = ["nav", "change", "r1y", "r3y", "r5y", "sip3y", "sip5y", "aum", "ter"];
+const COLS: ColId[] = ["nav", "change", "r1y", "r3y", "r5y", "aum", "ter"];
 
 beforeEach(() => { vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} }); vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ items: [] }), { status: 200, headers: { "content-type": "application/json" } }))); });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });

@@ -931,7 +931,7 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "How are the returns calculated?",
-    "a": "1 year is the total change in NAV. 3 and 5 years are yearly rates (CAGR), not totals. SIP returns are the yearly rate (XIRR) of investing the same amount every month for 3 or 5 years at each month-end NAV."
+    "a": "1 year is the total change in NAV. 3 and 5 years are yearly rates (CAGR), not totals. XIRR, the yearly rate of money put in on different dates such as SIP instalments, is shown in your MF portfolio for your own investments."
    },
    {
     "q": "What do the small words under a return mean?",

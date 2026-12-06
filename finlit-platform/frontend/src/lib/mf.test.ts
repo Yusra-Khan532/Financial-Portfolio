@@ -50,7 +50,7 @@ describe("list address", () => {
     expect(parseQuery(new URLSearchParams("tab=debt"))).toMatchObject({ tab: "debt", plan: "", option: "All", status: "" });
   });
   it("round-trips every field", () => {
-    const q = { ...PAGE_DEFAULTS, q: "hdfc mid", amc: "HDFC Mutual Fund", plan: "Regular", option: "IDCW", status: "active" as const, sort: "sip5y" as const,
+    const q = { ...PAGE_DEFAULTS, q: "hdfc mid", amc: "HDFC Mutual Fund", plan: "Regular", option: "IDCW", status: "active" as const, sort: "r5y" as const,
       dir: "desc" as const, page: 3, size: 25, min1y: "5", max1y: "40.5", min5y: "10", max5y: "30", view: "ready" as const, tab: "debt" as const, cats: ["corporate-bond", "money-market"] };
     expect(parseQuery(queryToParams(q))).toEqual(q);
     for (const extra of [{ plan: "" }, { option: "" }, { status: "stopped" as const }, { tab: "all" as const, cats: null }, { cats: [] as string[] }, { sort: "checklist" as const }]) {
@@ -111,17 +111,16 @@ describe("list address", () => {
     expect(activeFilterCount({ ...PAGE_DEFAULTS, plan: "Direct" })).toBe(1);
     expect(activeFilterCount({ ...PAGE_DEFAULTS, option: "" })).toBe(1);   // Growth chosen
   });
-  it("the table offers the owner's columns: returns over 1, 3 and 5 years, SIP over 3 and 5, fund size, expense ratio, health score, checklist", () => {
+  it("the table offers the owner's columns: returns over 1, 3 and 5 years, fund size, expense ratio, health score, checklist (task #530 reopened: no SIP XIRR)", () => {
     const ids = COLUMNS.map((c) => c.id);
-    expect(ids).toEqual(["amc", "category", "score", "plan", "option", "nav", "navDate", "change", "r1y", "r3y", "r5y", "sip3y", "sip5y", "aum", "ter", "checklist"]);
+    expect(ids).toEqual(["amc", "category", "score", "plan", "option", "nav", "navDate", "change", "r1y", "r3y", "r5y", "aum", "ter", "checklist"]);
     expect(COLUMNS.filter((c) => c.group === "ret").map((c) => c.id)).toEqual(["change", "r1y", "r3y", "r5y"]);
-    expect(COLUMNS.filter((c) => c.group === "sip").map((c) => c.id)).toEqual(["sip3y", "sip5y"]);
     expect(COLUMNS.every((c) => c.sort !== null || ["plan", "option"].includes(c.id))).toBe(true);
     expect(COLUMNS.find((c) => c.id === "r1y")!.label).toBe("1 year");
     expect(COLUMNS.find((c) => c.id === "r5y")!.hint).toMatch(/CAGR/);
   });
   it("the default columns are the dashboard's", () => {
-    expect(DEFAULT_COLS).toEqual(["category", "score", "nav", "r1y", "r3y", "r5y", "sip3y", "sip5y", "aum", "ter", "checklist"]); expect(readCols()).toEqual(DEFAULT_COLS);
+    expect(DEFAULT_COLS).toEqual(["category", "score", "nav", "r1y", "r3y", "r5y", "aum", "ter", "checklist"]); expect(readCols()).toEqual(DEFAULT_COLS);
   });
   it("fund size and expense ratio text", () => {
     expect(aumText(147064.25)).toBe("₹1,47,064 Cr"); expect(aumText(45.3)).toBe("₹45.30 Cr"); expect(aumText(null)).toBe("—");

@@ -20,7 +20,7 @@ export function SummaryCards({ items, total, plan = "Direct", scope = "in the ch
     { icon: "growth", value: <span className="pos">{s.up1y}<em> of {s.withR1y}</em></span>, label: "Rose over 1 year", sub: "on this page gained in a year" },
     { icon: "coins", value: s.median1y == null ? "—" : pctText(s.median1y, 1), label: "Median return",
       sub: <>a year{s.median3y != null && <> · 3Y {pctText(s.median3y, 1)}</>}{s.median5y != null && <> · 5Y {pctText(s.median5y, 1)}</>}</> },
-    { icon: "bars", value: s.medianSip3y == null ? "—" : pctText(s.medianSip3y, 1), label: "Median 3-year SIP", sub: s.withSip ? "a year, on monthly investing" : "still being worked out" },
+    // task #530 reopened: no "Median 3-year SIP" (an XIRR); XIRR is shown only in the MF portfolio, so the overview has five figures
     { icon: "pie", value: s.medianTer == null ? "—" : terText(s.medianTer), label: "Median expense", sub: s.withTer ? `a year, ${plans}` : "still being worked out" },
     { icon: "medal", value: s.largestAum ? aumText(s.largestAum.aum) : "—", label: "Largest fund", sub: s.largestAum ? displayName(s.largestAum.name) : "still being worked out", title: s.largestAum?.name },
   ];
@@ -62,7 +62,7 @@ export function SortPills({ q, onSort }: { q: ListQuery; onSort: (key: ListQuery
   );
 }
 
-/** Shown while fund size, expense ratio, SIP returns and the checklist are still being worked out after an update (they fill in on their own). */
+/** Shown while fund size, expense ratio and the checklist are still being worked out after an update (they fill in on their own). */
 export function LoadingNotice() {
-  return <p className="mf-note" role="status"><span><b>Fund size, expense ratio, SIP returns and the checklist are being worked out.</b> They fill in by themselves a little while after each update (the first run reads about five years of month-end NAVs). Returns and NAVs are shown now.</span></p>;
+  return <p className="mf-note" role="status"><span><b>Fund size, expense ratio and the checklist are being worked out.</b> They fill in by themselves a little while after each update (the first run reads about five years of month-end NAVs). Returns and NAVs are shown now.</span></p>;
 }

@@ -74,10 +74,8 @@ export type FundDetail = Facts & {
   notAvailable?: { items: string[]; reasons?: Record<string, string>; why: string } | null;   // task #281: only what is missing for this scheme; null when nothing is
   growthReturns?: GrowthReturns | null; growthReturnsWhy?: string | null;   // task #281: an IDCW option's same-plan Growth option, labelled
   etfSymbol?: string | null;   // task #542 (item 14): set when this scheme is an ETF; its one page is /etfs/<symbol>
-  /** task #484: the SIP return (XIRR) over 3 and 5 years (the Mutual funds list's figures; task #530 took them off the screener), each blank with its reason; absent in an older cached page */
-  sip?: { "3y": SipFig; "5y": SipFig; asOf: string | null } | null;
+  // task #530 reopened: the API still sends `sip` (the SIP return, XIRR, of task #484); the fund's page no longer shows it, so it is not read here
 };
-export type SipFig = { value: number | null; why: string | null };
 export type CompareFund = {
   code: number; name: string; amc: string; category: string; plan: string; option: string; optionClass: string; nav: number | null; navDate: string | null; change: Change | null;
   active: boolean; returns: FundDetail["returns"]; retDate?: string | null; risk: Risk; history: HistoryInfo;
@@ -165,11 +163,14 @@ export const terText = (v: number | null | undefined) => (v == null ? "—" : nf
 
 // ------------------------------------------------------------------------------------------------ list columns
 
-export type SortKey = "name" | "amc" | "category" | "nav" | "navDate" | "change" | "r1y" | "r3y" | "r5y" | "sip3y" | "sip5y" | "aum" | "ter" | "checklist" | "score";
-export type ColId = "amc" | "category" | "plan" | "option" | "nav" | "navDate" | "change" | "r1y" | "r3y" | "r5y" | "sip3y" | "sip5y" | "aum" | "ter" | "checklist" | "score";
-/** `group` puts neighbouring columns under one heading in the table ("Returns", "SIP returns"). */
-export type ColDef = { id: ColId; label: string; hint: string; sort: SortKey | null; num: boolean; group?: "ret" | "sip" };
-export const COL_GROUPS = { ret: "Returns", sip: "SIP returns (XIRR)" } as const;
+// Task #530 reopened (team, 6 Dec 2026: "Still present in screener"; the task: "remove xirr from mutual fund screener and it shall only be visibile in mf portfolio"):
+// the Mutual funds list (/funds, the page the team calls the screener) has no SIP returns (XIRR) columns, sort or summary tile any more, and a fund's
+// page has no SIP returns (XIRR) block. XIRR is shown only in the MF portfolio. An old link or saved choice with sip3y / sip5y opens without it.
+export type SortKey = "name" | "amc" | "category" | "nav" | "navDate" | "change" | "r1y" | "r3y" | "r5y" | "aum" | "ter" | "checklist" | "score";
+export type ColId = "amc" | "category" | "plan" | "option" | "nav" | "navDate" | "change" | "r1y" | "r3y" | "r5y" | "aum" | "ter" | "checklist" | "score";
+/** `group` puts neighbouring columns under one heading in the table ("Returns"). */
+export type ColDef = { id: ColId; label: string; hint: string; sort: SortKey | null; num: boolean; group?: "ret" };
+export const COL_GROUPS = { ret: "Returns" } as const;
 /** The name column (with the fund house, plan and option under it) is always shown and is the link; these can be switched on and off. */
 export const COLUMNS: ColDef[] = [
   { id: "amc", label: "Fund house", hint: "The company that runs the scheme (also shown under the scheme's name)", sort: "amc", num: false },
@@ -183,13 +184,11 @@ export const COLUMNS: ColDef[] = [
   { id: "r1y", label: "1 year", hint: "Total change in NAV over 1 year (not per year)", sort: "r1y", num: true, group: "ret" },
   { id: "r3y", label: "3 yrs p.a.", hint: "Yearly rate (CAGR) over 3 years, not the three-year total", sort: "r3y", num: true, group: "ret" },
   { id: "r5y", label: "5 yrs p.a.", hint: "Yearly rate (CAGR) over 5 years: the rate that, compounded for five years, gives the total change", sort: "r5y", num: true, group: "ret" },
-  { id: "sip3y", label: "3 yrs", hint: "Yearly rate (XIRR) of a monthly SIP of equal amounts over the last 3 years, valued at the latest NAV", sort: "sip3y", num: true, group: "sip" },
-  { id: "sip5y", label: "5 yrs", hint: "Yearly rate (XIRR) of a monthly SIP of equal amounts over the last 5 years, valued at the latest NAV", sort: "sip5y", num: true, group: "sip" },
   { id: "aum", label: "Fund size", hint: "Assets under management (AUM), all plans of the scheme together, rupees crore", sort: "aum", num: true },
   { id: "ter", label: "Expense ratio", hint: "Total expense ratio (TER) of this plan, percent a year", sort: "ter", num: true },
   { id: "checklist", label: "Checklist", hint: "How many of five plain checks the scheme passes against its category (see the legend below the table)", sort: "checklist", num: true },
 ];
-export const DEFAULT_COLS: ColId[] = ["category", "score", "nav", "r1y", "r3y", "r5y", "sip3y", "sip5y", "aum", "ter", "checklist"];
+export const DEFAULT_COLS: ColId[] = ["category", "score", "nav", "r1y", "r3y", "r5y", "aum", "ter", "checklist"];
 const COLS_KEY = "mf-cols";   // v4: Mutual Fund Score column moved up next to the scheme; older saved choices are not carried over, so everyone sees it where the eye lands
 const ALL_IDS = new Set<string>(COLUMNS.map((c) => c.id));
 

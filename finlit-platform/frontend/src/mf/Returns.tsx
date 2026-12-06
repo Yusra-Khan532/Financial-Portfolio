@@ -2,7 +2,7 @@
 import { Icon } from "../lib/icons";
 import { dateIN } from "../lib/format";
 import { Link } from "react-router";
-import { COL_GROUPS, GROWTH_RETURNS_LABEL, pctText, retTiles, tone, type FundDetail } from "../lib/mf";
+import { GROWTH_RETURNS_LABEL, pctText, retTiles, tone, type FundDetail } from "../lib/mf";
 import { GTerm } from "./Bits";
 
 export function ReturnsBlock({ d }: { d: FundDetail }) {
@@ -33,7 +33,6 @@ export function ReturnsBlock({ d }: { d: FundDetail }) {
           <p className="faint mf-fine">Of <Link to={`/funds/${d.growthReturns.code}`}>{d.growthReturns.name}</Link>, {d.plan} plan, Growth option{d.growthReturns.retDate ? `, NAV of ${dateIN(d.growthReturns.retDate)}` : ""}. This option's own NAV change is not shown: its payouts would make it wrong.</p>
         </div>)}
       {d.optionClass !== "Growth" && !d.growthReturns && d.growthReturnsWhy && <p className="mf-note" role="note"><Icon name="info" /><span>{d.growthReturnsWhy}</span></p>}
-      {d.sip && <SipBlock sip={d.sip} />}
       <p className="faint mf-fine">
         1 day is the change of the latest NAV against the one before it (the date is named: a scheme can skip days). 1 year is the total change over one year.
         5 year is a <GTerm id="cagr-compound-annual-growth-rate">yearly rate (CAGR)</GTerm>, not the total over five years: (latest NAV ÷ start NAV) ^ (365 ÷ days between the two NAVs) − 1.
@@ -43,24 +42,5 @@ export function ReturnsBlock({ d }: { d: FundDetail }) {
   );
 }
 
-/** Task #484 (team, 1 Dec 2026: "remove this calculator from here. just add it as a calculated column in mutual fund and mutual fund screener section and
- *  also in reports"; founder: the report is the fund's own page). The fund's SIP return (XIRR) over 3 and 5 years: the same stored figures as the Mutual
- *  funds list's and the screener's SIP columns, worked out by the nightly SIP job from month-end NAVs; a blank says why. */
-function SipBlock({ sip }: { sip: NonNullable<FundDetail["sip"]> }) {
-  const tiles = [["3y", "3 years, per year", 36], ["5y", "5 years, per year", 60]] as const;
-  return (
-    <div className="mf-grblock" data-testid="sip-returns">
-      <h4 className="mf-h4"><GTerm id="xirr">{COL_GROUPS.sip}</GTerm></h4>
-      <dl className="mf-ret3">
-        {tiles.map(([k, label]) => { const f = sip[k];
-          return <div key={k} className={"mf-tile" + (f.value == null ? " none" : "")}><dt>{label}</dt>
-            <dd>{f.value == null ? <span className="mf-bigna" aria-label={`No figure. ${f.why ?? ""}`}>—</span> : <span className={"mf-big " + tone(f.value)}>{pctText(f.value)}</span>}
-              <small className={f.value == null ? "mf-why" : "muted"}>{f.value == null ? f.why : "monthly SIP, equal amounts"}</small></dd></div>; })}
-      </dl>
-      <p className="faint mf-fine">
-        The same amount put in every month: one instalment at the last NAV of each of the last 36 (or 60) months, all the units valued at the
-        NAV{sip.asOf ? ` of ${dateIN(sip.asOf)}` : ""}. The figure is the yearly rate (XIRR) at which those instalments grow to that value, not a total.
-        Growth options only. The same figures are in the Mutual funds list and the Mutual fund screener.
-      </p>
-    </div>);
-}
+// Task #530 reopened (team, 6 Dec 2026; the task: "remove xirr from mutual fund screener and it shall only be visibile in mf portfolio"): the fund's
+// SIP returns (XIRR) block of task #484 is gone from its page; XIRR is shown only in the MF portfolio.

@@ -82,7 +82,9 @@ export function metricOf(q: Pick<FundQ, "src" | "text">): Metric {
   const t = q.text.toLowerCase(), s = q.src.toLowerCase(), low = /\b(lowest|least|smallest|cheapest|lower)\b/.test(t);
   const yrs = yearsOf(q.text);
   if (/\btoday\b/.test(t) && /\b(gained|rose|fell|lost|dropped)\b/.test(t)) return { sort: "change", dir: /\b(fell|lost|dropped)\b/.test(t) ? "asc" : "desc", field: "change" as keyof Row, label: "change on the last NAV day", unit: "pct" };
-  if (/sip/.test(s) || /\bsip\b/.test(t)) { const y = yrs === 3 ? 3 : 5; return { sort: `sip${y}y`, dir: "desc", field: `sip${y}y` as keyof Row, label: `${y}-year SIP return (XIRR, a year)`, unit: "pct" }; }
+  // task #530 reopened (team: XIRR "shall only be visibile in mf portfolio"): a fund list is never ranked by SIP return (XIRR); a SIP question reads the
+  // same period's return (CAGR), and the answer says where XIRR is (SIP_NOTE)
+  if (/sip/.test(s) || /\bsip\b/.test(t)) { const y = yrs === 3 ? 3 : 5; return { sort: `r${y}y`, dir: "desc", field: `r${y}y` as keyof Row, label: `${y}-year return (a year)`, unit: "pct" }; }
   if (/checklist|chk_pass/.test(s) || /checklist|checks/.test(t)) return { sort: "checklist", dir: "desc", field: "checklist", label: "checks passed (of 5)", unit: "chk" };
   if (/\bter\b|expense/.test(s + " " + t)) return { sort: "ter", dir: /\b(highest|most|largest)\b/.test(t) ? "desc" : "asc", field: "ter", label: "expense ratio (a year)", unit: "pct" };
   if (/aum/.test(s) || /\b(largest|biggest|fund size|aum)\b/.test(t)) return { sort: "aum", dir: low ? "asc" : "desc", field: "aum", label: "fund size", unit: "cr" };
@@ -93,6 +95,9 @@ export function metricOf(q: Pick<FundQ, "src" | "text">): Metric {
   if (y) return { sort: `r${y}y`, dir: low ? "asc" : "desc", field: `r${y}y` as keyof Row, label: y === 1 ? "1-year return" : `${y}-year return (CAGR, a year)`, unit: "pct" };
   return { sort: "aum", dir: "desc", field: "aum", label: "fund size", unit: "cr" };
 }
+
+/** Task #530 reopened: where a SIP's yearly return (XIRR) is shown on FinLit. */
+export const SIP_NOTE = "A SIP's yearly return (XIRR) is shown in your MF portfolio, for the instalments you put in. FinLit does not show it for a fund on its own.";
 
 // ---------------------------------------------------------------------------------------------------------------- data
 type Row = { change?: number | null; code: number; name: string; amc: string; category: string; plan: string; option: string; nav: number | null; navDate: string | null; r1y: number | null; r3y: number | null; r5y: number | null;
@@ -304,7 +309,8 @@ async function oneFund(q: FundQ, f: Picked): Promise<Answer> {
   }
   if (/sip/.test(s + " " + t)) {
     const r = await row(f.code, d.name);
-    return done([`• ${title}, monthly instalments (SIP) with the same amount each month:`, `• 3 years: ${pct(r?.sip3y)} a year (XIRR)`, `• 5 years: ${pct(r?.sip5y)} a year (XIRR)`, "• Worked out by FinLit from the fund's NAV on each month's date."], link);
+    // task #530 reopened: no fund's SIP return (XIRR) here; XIRR is shown only in the MF portfolio, for the member's own instalments
+    return done([`• ${title}: 3 years ${pct(r?.r3y)} a year, 5 years ${pct(r?.r5y)} a year (one lump sum, CAGR).`, `• ${SIP_NOTE}`], link);
   }
   if (/checklist|chk/.test(s + " " + t)) {
     const r = await row(f.code, d.name);

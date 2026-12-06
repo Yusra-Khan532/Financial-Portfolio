@@ -3,11 +3,15 @@
 // mutual fund and mutual fund screener section and also in reports". Founder (3 Dec): off the menus only; "reports" is a fund's own page.
 // The menus are checked in lib/nav.test.ts and pages/xirrCalculator439.test.tsx; here: the places that show the SIP return (XIRR).
 // Task #530 (team, 5 Dec 2026: "remove xirr from mutual fund screener and it shall only be visibile in mf portfolio"): the screener's SIP (XIRR) columns are
-// gone again (mf/screen/task530NoXirr.test.tsx); the Mutual funds list and a fund's own page are not part of that task and keep it.
+// gone again (mf/screen/task530NoXirr.test.tsx). Task #530 reopened (team, 6 Dec 2026: "Still present in screener"): the team's "screener" is the Mutual
+// funds list (/funds), and XIRR "shall only be visibile in mf portfolio": the list's SIP (XIRR) columns, sort and overview tile and a fund page's SIP
+// returns (XIRR) block are gone too. The MF portfolio keeps its XIRR.
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
-import { COLUMNS, COL_GROUPS, DEFAULT_COLS, type FundDetail } from "../lib/mf";
+import { COLUMNS, COL_GROUPS, DEFAULT_COLS, parseQuery as parseList, readCols, type FundDetail } from "../lib/mf";
+import { SORT_PILLS, summarise } from "../lib/mfSummary";
+import { saveUi } from "../lib/persist";
 import { parseQuery, type ScreenRow } from "../lib/mfScreen";
 import { ReturnsBlock } from "./Returns";
 import { columnsFor, ResultTable } from "./screen/Results";
@@ -21,14 +25,25 @@ const growth = { code: 122639, name: "Parag Parikh Flexi Cap Fund", amc: "PPFAS 
 const young = { ...growth, code: 150001, name: "A Young Fund", sip3y: null, sip5y: null } as unknown as ScreenRow;
 const idcw = { ...growth, code: 153964, option: "IDCW", optionClass: "IDCW", r1y: null, r3y: null, r5y: null, sip3y: null, sip5y: null } as unknown as ScreenRow;
 
-describe("task #484: SIP return (XIRR) as a calculated column", () => {
-  it("the Mutual funds list: both SIP columns are on by default, under 'SIP returns (XIRR)'", () => {
-    expect(DEFAULT_COLS).toEqual(expect.arrayContaining(["sip3y", "sip5y"]));
-    expect(COLUMNS.filter((c) => c.group === "sip").map((c) => c.id)).toEqual(["sip3y", "sip5y"]);
-    expect(COL_GROUPS.sip).toBe("SIP returns (XIRR)");
+describe("task #530 reopened: no SIP return (XIRR) on the fund pages; only the MF portfolio shows XIRR", () => {
+  it("the Mutual funds list has no SIP (XIRR) column, group, default or order button", () => {
+    expect(COLUMNS.map((c) => c.id as string)).not.toEqual(expect.arrayContaining(["sip3y"]));
+    expect(COLUMNS.map((c) => c.id as string)).not.toEqual(expect.arrayContaining(["sip5y"]));
+    expect(DEFAULT_COLS as string[]).not.toEqual(expect.arrayContaining(["sip3y"]));
+    expect(Object.values(COL_GROUPS)).toEqual(["Returns"]);
+    expect(COLUMNS.map((c) => c.hint).join(" ")).not.toMatch(/XIRR|SIP/);
+    expect(SORT_PILLS.map((p) => p.label).join(" ")).not.toMatch(/SIP/);
+    expect(Object.keys(summarise([growth as never]))).not.toContain("medianSip3y");
   });
 
-  it("task #530: the Mutual Fund Screener no longer has the SIP (XIRR) columns, even with the figures on the rows", () => {
+  it("an old link that sorted by a SIP return opens in the default order; a saved column choice with the SIP columns keeps the rest", () => {
+    expect(parseList(new URLSearchParams("sort=sip3y&dir=desc")).sort).toBe("");
+    expect(parseList(new URLSearchParams("sort=sip5y")).sort).toBe("");
+    saveUi("mf-cols", 5, ["category", "r1y", "sip3y", "sip5y", "aum"]);
+    expect(readCols()).toEqual(["category", "r1y", "aum"]);
+  });
+
+  it("task #530: the Mutual Fund Screener has no SIP (XIRR) columns, even with the figures on the rows", () => {
     const cols = columnsFor(parseQuery(new URLSearchParams()));
     expect(cols.map((c) => c.id)).not.toEqual(expect.arrayContaining(["sip3y"]));
     expect(cols.map((c) => c.id)).not.toEqual(expect.arrayContaining(["sip5y"]));
@@ -38,26 +53,15 @@ describe("task #484: SIP return (XIRR) as a calculated column", () => {
     expect(container.textContent).not.toMatch(/11\.4%|14\.1%/);
   });
 
-  const fund = (sip: FundDetail["sip"]) => ({ code: 122639, name: "Parag Parikh Flexi Cap Fund", optionClass: "Growth", option: "Growth", plan: "Direct", active: true,
-    navDate: "2026-12-02", retDate: "2026-12-02", change: null, returnsNote: null, growthReturns: null, growthReturnsWhy: null,
-    returns: { "1y": { value: 1.9, from: "2025-12-02", why: null }, "5y": { value: 17.1, from: "2021-12-02", why: null } }, sip }) as unknown as FundDetail;
-
-  it("a fund's own page (the report): SIP returns (XIRR) for 3 and 5 years, with the NAV date and how it is worked out", () => {
-    render(<MemoryRouter><ReturnsBlock d={fund({ "3y": { value: 11.42, why: null }, "5y": { value: 14.07, why: null }, asOf: "2026-12-02" })} /></MemoryRouter>);
-    const box = screen.getByTestId("sip-returns");
-    expect(box.textContent).toContain("SIP returns (XIRR)");
-    expect(within(box).getByText("3 years, per year").parentElement!.textContent).toMatch(/11\.4\d?%/);
-    expect(within(box).getByText("5 years, per year").parentElement!.textContent).toMatch(/14\.0\d?%|14\.1%/);
-    expect(box.textContent).toMatch(/2 Dec 2026/);
-    expect(box.textContent).toMatch(/last 36 \(or 60\) months/);
-  });
-
-  it("a blank on the fund page says why; an older cached page without the figures shows no empty box", () => {
-    const why = "Needs a month-end NAV for each of the last 60 months; younger schemes, and month-ends not loaded yet, have none.";
-    render(<MemoryRouter><ReturnsBlock d={fund({ "3y": { value: 11.42, why: null }, "5y": { value: null, why }, asOf: "2026-12-02" })} /></MemoryRouter>);
-    expect(screen.getByTestId("sip-returns").textContent).toContain(why);
-    cleanup();
-    render(<MemoryRouter><ReturnsBlock d={fund(undefined)} /></MemoryRouter>);
+  it("a fund's own page shows its returns and no SIP returns (XIRR) block, even when the API still sends the figures", () => {
+    const fund = { code: 122639, name: "Parag Parikh Flexi Cap Fund", optionClass: "Growth", option: "Growth", plan: "Direct", active: true,
+      navDate: "2026-12-02", retDate: "2026-12-02", change: null, returnsNote: null, growthReturns: null, growthReturnsWhy: null,
+      returns: { "1y": { value: 1.9, from: "2025-12-02", why: null }, "5y": { value: 17.1, from: "2021-12-02", why: null } },
+      sip: { "3y": { value: 11.42, why: null }, "5y": { value: 14.07, why: null }, asOf: "2026-12-02" } } as unknown as FundDetail;
+    const { container } = render(<MemoryRouter><ReturnsBlock d={fund} /></MemoryRouter>);
     expect(screen.queryByTestId("sip-returns")).toBeNull();
+    expect(container.textContent).not.toMatch(/XIRR|SIP returns/);
+    expect(container.textContent).not.toMatch(/11\.4\d?%|14\.0\d?%/);
+    expect(within(container).getByText(/17\.1/)).toBeTruthy();   // the fund's own 5-year return is still there
   });
 });

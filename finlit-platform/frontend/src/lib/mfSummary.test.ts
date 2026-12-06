@@ -11,7 +11,7 @@ describe("summarise", () => {
   });
   it("says the extras are still loading only when none of them is on any scheme", () => {
     expect(summarise([f({ r1y: 1 }), f({ r1y: 2 })]).extrasLoading).toBe(true);
-    expect(summarise([f({ sip3y: 11 })]).extrasLoading).toBe(false); expect(summarise([]).extrasLoading).toBe(false);
+    expect(summarise([f({ ter: 0.5 })]).extrasLoading).toBe(false); expect(summarise([]).extrasLoading).toBe(false);
     expect(summarise([f({})]).median1y).toBeNull();
   });
   it("sorts only by columns the table has, in neutral wording", () => {
