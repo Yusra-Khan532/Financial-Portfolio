@@ -33,7 +33,7 @@ function PhoneDoors() {
 type QuoteRows = { fields: string[]; rows: (string | number | null)[][] };
 
 /** Task #407: the landing page from the team's go-live pack (finlit-landing-golive-26nov.zip, 26 Nov 2026): hero with a company check and the product
- *  tour, "Six areas. 44 tools." (counted from the data), FinLit Scores (Prism and Mutual Fund Score), "Where would you like to begin?", the plans and the closing line. The
+ *  tour, "Six areas. N tools." (counted from goliveData since task #550), FinLit Scores (Prism and Mutual Fund Score), "Where would you like to begin?", the plans and the closing line. The
  *  markup is in landing/GoLiveMarkup.tsx; its interactive parts are run by landing/golive.js on the site's own data. */
 export function Home() {
   useDocTitle("Research deeper, invest with clarity", "Explore statistical scoring models, customizable analytical tools, comprehensive company reports, sector insights and much more for every listed Indian company, all in one platform. Information only, not investment advice.");

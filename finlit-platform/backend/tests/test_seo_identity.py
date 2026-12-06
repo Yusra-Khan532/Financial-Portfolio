@@ -17,7 +17,8 @@ def test_the_organization_says_what_finlit_is_the_same_way_everywhere():
     assert org["slogan"] == "Indian stock and mutual fund research platform" and org["description"].startswith("FinLit (finlitventures.com) is an Indian stock and mutual fund research platform.")
     assert org["areaServed"] == {"@type": "Country", "name": "India"} and org["founder"]["name"] == "Nishant Jain"
     assert org["contactPoint"]["email"] == "contact@finlitventures.com" and "gmail" not in json.dumps(org)
-    assert org["sameAs"] == ["https://www.linkedin.com/company/finlitventures/"]          # other profiles only once their links are confirmed
+    # other profiles only once their links are confirmed: Instagram was confirmed by the team in task #549 (6 Dec 2026, the footer's Follow buttons)
+    assert org["sameAs"] == ["https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/"]
     assert not re.search(r"\b(best|top pick|buy|sell|multibagger)\b", json.dumps(org).lower())
 
 

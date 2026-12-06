@@ -3,7 +3,7 @@
 // transparent background, a 1px green border, dark green text; light mint (#E5F3EC) on hover with a smooth transition; solid dark green when
 // pressed; opens the tool's walkthrough video; vertically centred at the right of the name, the same in every row, no taller rows; dark mode too.
 // The look is checked in the browser (4 views); these tests hold the markup, the click and the rules.
-// Task #553: every tool has a recording now (the (i) fallback is gone, 44 badges) and the badge opens the new player (.fl-vm, golive553.test.tsx).
+// Task #553: every tool has a recording now (the (i) fallback is gone, a badge on every tool) and the badge opens the new player (.fl-vm, golive553.test.tsx).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
@@ -35,7 +35,7 @@ function landing() {
 const rows = (c: HTMLElement) => [...c.querySelectorAll<HTMLButtonElement>("#lp-ex .lp-ex-t > button[data-tool]")];
 
 describe("task #531: the explorer's video badge", () => {
-  it("every row shows a ▶ Video pill after the name (play icon, then the word), still a keyboard button that names the tool (task #553: all 44 have a recording)", () => {
+  it("every row shows a ▶ Video pill after the name (play icon, then the word), still a keyboard button that names the tool (task #553: every tool has a recording)", () => {
     const { container, stop } = landing();
     const areas = () => [...container.querySelectorAll<HTMLButtonElement>("#lp-ex .lp-ex-a button")];   // the list is redrawn on each pick
     expect(areas()).toHaveLength(AREAS.length);
@@ -58,7 +58,7 @@ describe("task #531: the explorer's video badge", () => {
       }
     }
     expect(seen).toBe(AREAS.reduce((s, a) => s + a.tools.length, 0));
-    expect(badged).toHaveLength(44);                                                   // every tool (40 of 42 on 5 Dec; task #553 added the last four)
+    expect(badged).toHaveLength(seen);                                                 // every tool (40 of 42 on 5 Dec; tasks #550 and #553 added the rest)
     expect(badged).toEqual(expect.arrayContaining(["Advanced stock screener", "Company report", "FinLit Prism", "Sector Pulse", "Sector Rotation", "Mutual Fund Score", "Stress Lab"]));
     stop();
   });

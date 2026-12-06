@@ -5,6 +5,7 @@ export const COMPANY = {
   tagline: "Invest with clarity, not noise.",
   email: "contact@finlitventures.com", // the owner, 27 Nov 2026 (routed by Cloudflare Email Routing); internal alerts still go to the team's Gmail
   linkedin: "https://www.linkedin.com/company/finlitventures/",
+  instagram: "https://www.instagram.com/finlit.ventures/",   // task #549 (the team's link, without its share-tracking part)
   disclaimer:
     "FinLit Ventures is a technology company and is not registered with SEBI or AMFI. Research shown here is for information only and is not investment advice.",
 };

@@ -107,7 +107,7 @@ function SectorPulseBody() {
     {show === "sectors"
       ? <p className="sx-ml">{sectorsLine(b)}<Tip text="Each group is one of NSE's 22 sectors, read with all its industries together. A sector with too few actively traded stocks for a steady reading is listed under Too small." label="About “NSE sectors”" /></p>
       : <p className="sx-ml">{nseInd != null ? `${nseInd} NSE industries, read as ${b.rows.length} groups` : `${b.rows.length} groups`}<Tip label="About “NSE industries”" text={`NSE sorts listed companies into ${nseInd ?? "its"} industries. Many have only a few liquid stocks, so their reading would swing on one or two names. An industry with enough stocks is read on its own (${b.rows.filter((r) => r.kind !== "sector").length} of them). In ${b.rows.filter((r) => r.kind === "sector").length} sectors, the industries too small to read alone are read together under the sector's name, for example Telecom - Services and Telecom - Equipment as Telecommunication. That gives ${b.rows.length} groups with a reading; ${few.length} ${few.length === 1 ? "group is" : "groups are"} still too small for one.`} /></p>}
-    <BackdropLine pct={b.market?.pct_vs_200d ?? null} above={b.market?.above_200d ?? null} />
+    <BackdropLine pct={b.market?.pct_vs_200d ?? null} above={b.market?.above_200d ?? null} date={b.market?.date ?? null} level={b.market?.nifty50 ?? null} />
     {symbols.length > 0 && <p className="sx-ml sx-walkey"><Wallet spoken /> marks {show === "sectors" ? "a sector" : "an industry"} or a stock you hold shares in</p>}
   </> : null;
   const n = b?.rows.length ?? 0, sectorsView = show === "sectors";

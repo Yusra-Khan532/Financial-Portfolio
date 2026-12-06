@@ -1,10 +1,10 @@
 // Task #407: the data behind the landing page's interactive parts, from the team's go-live pack (finlit-landing-golive-26nov.zip, 26 Nov 2026).
-// AREAS: the six areas and their tools ("Six areas. 44 tools."; task #527 added the Sharpe and Sortino ratio calculators to Quant Lab, task #528 News sentiments to Company 360, task #553 News Journal to Follow the market); each tool is [icon, name, plan, line, parts, note, path, added, ownModel, tiles] (added: the day it was added, for its 14-day New tag, task #542).
-// PLANS: the plan comparison (plans P = [name, price text, colour, -, {y: yearly price}], groups G with rows and parts, tool counts cnt, total n,
+// AREAS: the six areas and their tools ("Six areas. 44 tools.", counted from these lists: AREA_COUNT, TOOL_COUNT; task #527 added the Sharpe and Sortino ratio calculators to Quant Lab, task #528 News sentiments to Company 360, task #550 SIP Pulse to Discover, task #553 News Journal to Follow the market); each tool is [icon, name, plan, line, parts, note, path, added, ownModel, tiles] (added: the day it was added, for its 14-day New tag, task #542).
+// PLANS: the plan comparison (plans P = [name, price text, colour, -, {y: yearly price}], groups G with rows and parts, tool counts cnt and total n (worked out from the rows since task #550),
 // add-on prices AP). CLIPS: the short recording of each tool. Change prices and plan contents here only; the page reads them from this file.
 // Task #411 (pack of 27 Nov 2026): every row's and part's v holds one value per plan in P's order, then a sixth value for the combined plan
 // (COMBINED below), which the landing page's table shows as its sixth column. The pack's rule: the better of the two one-area plans, plus five tools
-// from Gold (All my investments, the full Dashboard, 3 watchlists, Discussion forums, FinLit AI 60 questions a month): 27 of 40 tools (29 of 42 since task #527 added two free calculators, 30 of 43 since task #528 added the free News sentiments row, 31 of 44 since task #553 added the free News Journal row). The founder is
+// from Gold (All my investments, the full Dashboard, 3 watchlists, Discussion forums, FinLit AI 60 questions a month): 27 of 40 tools (29 of 42 since task #527 added two free calculators, 30 of 43 since task #528 added the free News sentiments row, 31 of 44 since task #550 added the free SIP Pulse row, 32 of 45 since task #553 added the free News Journal row). The founder is
 // to confirm these values before go-live.
 export const AREAS = [
  {
@@ -204,7 +204,7 @@ export const AREAS = [
     "Filter 8,500+ funds and 350+ ETFs by cost, holdings and returns.",
     [
      "Mutual fund screener: type, category, fund house, size, cost and risk",
-     "Returns, SIP returns and the worst fall for every scheme",
+     "Returns and the worst fall for every scheme",
      "Compare mutual funds head to head, and an ETF against an index fund"
     ],
     "",
@@ -224,7 +224,7 @@ export const AREAS = [
      ],
      [
       "Returns and falls",
-      "SIP returns, worst fall",
+      "1, 3 and 5-year returns, worst fall",
       "chart"
      ],
      [
@@ -267,6 +267,43 @@ export const AREAS = [
      [
       "From the data",
       "NAVs, costs and holdings",
+      "database"
+     ]
+    ]
+   ],
+   [
+    "sipp",
+    "SIP Pulse",
+    "Free",
+    "Where India's fund money went last month, and how every group of sector funds has done.",
+    [
+     "Equity fund inflow, folios and industry assets each month, from AMFI's data",
+     "Which equity categories gained or lost buyers: rotation, breadth and shares",
+     "Every sector and theme fund group: returns, falls, SIP return, cost and new launches"
+    ],
+    "",
+    "/sip-pulse",
+    "2026-12-06",
+    false,
+    [
+     [
+      "Money coming in",
+      "Equity inflow, run-rate, momentum",
+      "rupee"
+     ],
+     [
+      "Where it moved",
+      "13 equity categories, month on month",
+      "scale"
+     ],
+     [
+      "Sector map",
+      "Sector and theme fund groups",
+      "grid"
+     ],
+     [
+      "From AMFI",
+      "Monthly report, source and date shown",
       "database"
      ]
     ]
@@ -1997,6 +2034,23 @@ export const PLANS = {
      ],
      "ao": "",
      "subs": []
+    },
+    {
+     "n": "SIP Pulse",
+     "line": "Where India's fund money went last month, and how every group of sector funds has done.",
+     "k": "AMFI's monthly flows · sector fund groups",
+     "added": "2026-12-06",
+     "usp": false,
+     "v": [
+      "Y",
+      "Y",
+      "Y",
+      "Y",
+      "Y",
+      "Y"
+     ],
+     "ao": "",
+     "subs": []
     }
    ]
   },
@@ -2893,6 +2947,10 @@ export const PLANS = {
    ]
   }
  ],
+ // task #550: "cnt" (each plan's tool count) and "n" (all tools) are worked out from the rows just below, never typed: a tool added to a group
+ // changes every count on the landing page and /plans by itself
+ "cnt": [],
+ "n": 0,
  "AP": {
   "Full equity portfolio": "₹399",
   "Full company report": "₹499",
@@ -2905,11 +2963,15 @@ export const PLANS = {
   "More room": "₹199 each"
  }
 };
-
-// Task #553 (pack of 6 Dec 2026, News Journal as tool 44): the tool counts are worked out from the rows above, never typed in, so a new row moves every
-// plan's count and the total with it. A tool counts for a plan when its value there is not "N" (not in the plan) or "A" (an add-on only).
-PLANS.n = PLANS.G.reduce((n, g) => n + (g.addon ? 0 : g.rows.length), 0);
-PLANS.cnt = PLANS.P.map((_, k) => PLANS.G.reduce((n, g) => n + (g.addon ? 0 : g.rows.filter((r) => r.v[k] !== "N" && r.v[k] !== "A").length), 0));
+/** A plan has a tool when the tool's row says anything but "N" (not in the plan) or "A" (an add-on) for it: the rule the plans table already reads. */
+export const inPlan = (v) => v !== "N" && v !== "A";
+PLANS.n = PLANS.G.reduce((s, g) => s + g.rows.length, 0);
+PLANS.cnt = PLANS.P.map((_, k) => PLANS.G.reduce((s, g) => s + g.rows.filter((r) => inPlan(r.v[k])).length, 0));
+/** The landing page's heading ("Six areas. 45 tools." since task #553 added News Journal), from the six areas' own tool lists. */
+export const AREA_COUNT = AREAS.length;
+export const TOOL_COUNT = AREAS.reduce((s, a) => s + a.tools.length, 0);
+const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+export const countWord = (n) => WORDS[n] || String(n);
 
 /* Task #410: the combined plan (Equity Portfolio + Mutual Fund + ETF), shown under the plans table on the landing page and on /plans: its yearly
    price and the five extras it adds from Gold (moved here from golive.js, so both pages read one source). */
@@ -2960,5 +3022,6 @@ export const CLIPS = {
  "News sentiments": "/landing/golive/clips/news-sentiments.mp4",
  "Sharpe ratio calculator": "/landing/golive/clips/sharpe-ratio-calculator.mp4",
  "Sortino ratio calculator": "/landing/golive/clips/sortino-ratio-calculator.mp4",
- "News Journal": "/landing/golive/clips/news-journal.mp4"
+ "News Journal": "/landing/golive/clips/news-journal.mp4",
+ "SIP Pulse": "/landing/golive/clips/sip-pulse.mp4"
 };

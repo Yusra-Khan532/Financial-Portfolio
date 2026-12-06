@@ -154,7 +154,7 @@ def detect(rows: Sequence[Tuple[str, date, float, str, str]], asof: Optional[dat
         if len(gaps) < MIN_MONTHS:
             few_peers = len(peers) < MIN_PEERS
             v.why = (f"Not judged: fewer than {MIN_PEERS} similar funds in {f.grp_name}." if few_peers
-                     else f"Not judged yet: {len(gaps)} of the {MIN_MONTHS} months of AUM history it needs.")
+                     else f"Not judged yet: {len(gaps)} of the {MIN_MONTHS} monthly changes it needs are on file; more months load each night.")
             continue
         g = list(gaps.values())
         mid = median(g)
@@ -306,6 +306,19 @@ async def step_aum_history(pool, client, idx, today: date, *, get_json, url_perf
 
 # ------------------------------------------------------------------------------------------------------------------ reading (API)
 
+def figures(rows: Sequence, flag: Optional[dict]) -> dict:
+    """The brief's "All funds" row for one fund: its latest month-end AUM and the plain change in AUM over 1, 3 and 12 months (market moves included;
+    the red dot is judged after taking out what similar funds did), and the month an unusual run began. A change needs both months on file, else None."""
+    by = {r["month"]: float(r["aum_crore"]) for r in rows if r["aum_crore"] is not None}
+    last = max(by) if by else None
+
+    def chg(k: int) -> Optional[float]:
+        a = by.get(add_months(last, -k)) if last else None
+        return round((by[last] / a - 1) * 100, 2) if last and a and a > 0 else None
+    return {"month": last.isoformat() if last else None, "monthLabel": month_label(last) if last else None, "aumCrore": round(by[last], 2) if last else None,
+            "chg1": chg(1), "chg3": chg(3), "chg12": chg(12), "unusualSince": (flag or {}).get("sinceLabel")}
+
+
 async def watch_for_codes(conn, codes: Sequence[int]) -> Dict[int, dict]:
     """{scheme code: flag} for the codes whose family carries an alert."""
     if not codes:
@@ -342,7 +355,12 @@ async def watch_for_code(conn, code: int) -> dict:
     first = rows[0]["aum_crore"] or None
     flag = w["flag"]
     flag = json.loads(flag) if isinstance(flag, str) else flag
-    return {"status": "flag" if flag else "clear", "flag": flag, "why": w["why"], "asOf": w["asof_month"].isoformat(), "asOfLabel": month_label(w["asof_month"]),
-            "group": rows[-1]["grp_name"], "source": SOURCE, "sourceUrl": SOURCE_URL,
+    why = w["why"] or ""
+    # 6 Dec 2026 (the team's rework of #497): a fund that is not judged yet is "pending", never "clear" (which read as "checked, nothing unusual"), and every
+    # report shows the brief's row of figures for the fund (AUM, 1, 3 and 12 month change, unusual since), so the watch is visible before any alert
+    status = "flag" if flag else ("pending" if why.startswith("Not judged") else "clear")
+    return {"status": status, "flag": flag, "why": why or None, "asOf": w["asof_month"].isoformat(), "asOfLabel": month_label(w["asof_month"]),
+            "group": rows[-1]["grp_name"], "source": SOURCE, "sourceUrl": SOURCE_URL, "figures": figures(rows, flag),
+            "monthsLoaded": len(rows), "monthsNeeded": MIN_MONTHS + 1,
             "series": [{"month": r["month"].isoformat(), "crore": round(r["aum_crore"], 2), "index": round(r["aum_crore"] / first * 100, 2) if first else None,
                         "peerIndex": peer_idx[i]} for i, r in enumerate(rows)]}

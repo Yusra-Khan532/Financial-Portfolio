@@ -13,9 +13,9 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 const flag = vi.hoisted(() => ({ on: false }));
 vi.mock("../lib/config", () => ({ get SHOW_PRICES() { return flag.on; } }));
 
-import { GoLiveCompare, GoLiveMarkup, TOOL_COUNT } from "./GoLiveMarkup";
+import { GoLiveCompare, GoLiveMarkup } from "./GoLiveMarkup";
 import { initGoLive } from "./golive";
-import { AREAS, CLIPS, PLANS } from "./goliveData";
+import { AREAS, CLIPS, PLANS, TOOL_COUNT, inPlan } from "./goliveData";
 import { offerPriceText, planOffers, rupees } from "../lib/planOffer";
 import { plansDescription } from "../pages/Plans";
 import { priceText } from "./__fixtures__/priceText553";
@@ -177,7 +177,11 @@ describe("task #553 points 51-55, 75: one price switch, SHOW_PRICES", () => {
   });
 });
 
-describe("task #553 points 43-45: News Journal is tool 44", () => {
+// Tool counts are never pinned here: main added SIP Pulse (task #550) beside News Journal, and the totals are whatever the lists give (45 when this merged).
+const ALL = AREAS.flatMap((a) => a.tools.map((t) => t[1]));
+const ROWS = PLANS.G.flatMap((g) => g.rows);
+const CMB_N = ROWS.filter((r) => inPlan(r.v[5])).length;
+describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 with task #550's SIP Pulse)", () => {
   const market = AREAS.find((a) => a.name === "Follow the market")!;
   const nj = market.tools.find((t) => t[1] === "News Journal")!;
   it("under Follow the market, Free, /news/journal, added 5 Dec 2026 (its New tag, lib/nav's day), with the pack's description and four features", () => {
@@ -186,16 +190,21 @@ describe("task #553 points 43-45: News Journal is tool 44", () => {
     expect(MENU.flatMap((g) => g.items).find((i) => i.to === "/news/journal")?.added).toBe("2026-12-05");
     expect(nj[3]).toBe("World and market news written by the FinLit team: what happened, where, and what it means for Indian markets, with every source and its date.");
     expect(nj[9]!.map((f) => [f[0], f[1]])).toEqual([["Written by FinLit", "Our own team, not a feed"], ["Every source", "Named, with its date"], ["What it means", "For Indian markets"], ["Beside the filings", "Live from the exchanges"]]);
-    expect(TOOL_COUNT).toBe(44);
+    expect(TOOL_COUNT).toBe(ALL.length);
+    expect(ALL).toEqual(expect.arrayContaining(["News Journal", "SIP Pulse"]));
     expect(AREAS.flatMap((a) => a.tools.map((t) => t[1]))).not.toEqual(expect.arrayContaining([expect.stringMatching(/F&O|Academy/)]));   // F&O Academy stays off
   });
-  it("every plan's count is one more and comes from the rows: Free 18 of 44, Gold 40, Platinum 44, MF + ETF 22, Equity 25, Combined 31", () => {
-    expect([PLANS.n, ...PLANS.cnt]).toEqual([44, 18, 22, 25, 40, 44]);
-    expect(read("src/landing/goliveData.js")).not.toMatch(/"cnt": \[|"n": 4\d,/);   // no typed-in counts any more
+  it("every plan's count is one more for News Journal and comes from the rows (pack: Free 18 of 44 ... Combined 31; with SIP Pulse 19, 41, 45, 23, 26, 32 of 45)", () => {
+    expect(PLANS.n).toBe(ALL.length);
+    const without = PLANS.P.map((_, k) => ROWS.filter((r) => r.n !== "News Journal" && inPlan(r.v[k])).length);
+    expect(PLANS.cnt).toEqual(without.map((x) => x + 1));   // News Journal counts in every plan
+    expect(PLANS.cnt[4]).toBe(PLANS.n);   // Platinum has every tool
+    expect(read("src/landing/goliveData.js")).not.toMatch(/"cnt": \[\d|"n": [1-9]/);   // no typed-in counts any more
     const { container, stop } = landing();
-    expect([...container.querySelectorAll(".lq-head .lq-p small")].map((s) => s.textContent)).toEqual(["18 of 44 tools", "40 of 44 tools", "44 of 44 tools", "22 of 44 tools", "25 of 44 tools", "31 of 44 tools"]);
-    expect(container.querySelector("#xt-title")!.textContent).toBe("Six areas. 44 tools. One score underneath.");
-    expect(container.querySelector(".lq-band-l")!.textContent).toBe("Compare plans44 tools in 6 areas");
+    const n = PLANS.n, c = PLANS.cnt;
+    expect([...container.querySelectorAll(".lq-head .lq-p small")].map((s) => s.textContent)).toEqual([c[0], c[3], c[4], c[1], c[2], CMB_N].map((x) => `${x} of ${n} tools`));
+    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${n} tools. One score underneath.`);
+    expect(container.querySelector(".lq-band-l")!.textContent).toBe(`Compare plans${n} tools in 6 areas`);
     act(() => { (container.querySelector('.lp-ex-a [data-area="4"]') as HTMLElement).click(); });
     expect(container.querySelector(".lp-ex-k")!.textContent).toMatch(/^Follow the market · 10 tools/);
     stop();
@@ -211,8 +220,8 @@ describe("task #553 points 43-45: News Journal is tool 44", () => {
     expect(row.querySelectorAll(".lq-y")).toHaveLength(6);
     stop();
   });
-  it("'43' reads 44 wherever the site's copy said it (the heading is counted from the data)", () => {
-    expect(read("src/landing/GoLiveMarkup.tsx")).toContain("Six areas. {TOOL_COUNT} tools.");
+  it("'43' no longer appears in the site's copy (the heading is counted from the data)", () => {
+    expect(read("src/landing/GoLiveMarkup.tsx")).toContain("{countWord(AREA_COUNT)} areas. {TOOL_COUNT} tools.");
     for (const p of ["src/landing/GoLiveMarkup.tsx", "src/pages/Home.tsx", "public/llms.txt"]) expect(read(p), p).not.toMatch(/\b43 tools\b/);
   });
 });
@@ -228,14 +237,14 @@ describe("task #553 points 46, 66-69, 78: a video for every tool, and the player
     // the pack's clips-map: six tools play their part of the product tour, the rest a clip of their own
     expect(REC).toEqual({ "Advanced stock screener": [0, 6], "Company report": [6, 9.7], "FinLit Prism": [9.8, 17.7], "Sector Pulse": [17.8, 24], "Sector Rotation": [24, 28.9], "Mutual Fund Score": [29, 36.7] });
     const tools = AREAS.flatMap((a) => a.tools.map((t) => t[1]));
-    expect(tools).toHaveLength(44);
+    expect(tools).toHaveLength(TOOL_COUNT);
     for (const n of tools) {
       expect(!!REC[n] !== !!CLIPS[n], n).toBe(true);
       if (CLIPS[n]) expect(existsSync(join(FE, "public", CLIPS[n])), n).toBe(true);
       expect(existsSync(join(FE, "public/landing/golive/posters", slug(n) + ".jpg")), n).toBe(true);
     }
   });
-  it("all 44 tools show a Video badge in the explorer, on a computer and a phone; no (i) fallback is left", () => {
+  it("every tool (all 45 with SIP Pulse) shows a Video badge in the explorer, on a computer and a phone; no (i) fallback is left", () => {
     for (const w of [1440, 390]) {
       const { container, stop } = landing(w);
       let n = 0;
@@ -248,7 +257,7 @@ describe("task #553 points 46, 66-69, 78: a video for every tool, and the player
           n++;
         }
       }
-      expect(n, String(w)).toBe(44);
+      expect(n, String(w)).toBe(TOOL_COUNT);
       expect(container.querySelector(".lp-i:not(.has)")).toBeNull();
       stop(); cleanup();
     }

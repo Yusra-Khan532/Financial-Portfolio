@@ -26,13 +26,15 @@ import gzip
 import logging
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Any, Callable, Dict, Iterable, List, Optional, Set
+from typing import Any, Callable, Dict, Iterable, List, Optional, Set, Tuple
 
 log = logging.getLogger("finlit.sectors")
 
 SERIES = ("EQ", "BE", "BZ")           # the batch's main board (finlit_technicals/nse.py MAIN), best first
 MIN_SHARE = 0.9                       # a session is complete with at least this share of the stocks of the fullest session from LOOK_BACK_DAYS before it on
 LOOK_BACK_DAYS = 30                   # the window that fullest session is taken from: the last month the folder holds and everything after it
+SETTLE_AFTER = 2                      # a session still short after this many complete sessions after it will not be filled any more: it is settled (below)
+HALF_SHARE = 0.5                      # a settled session with at least this share is written as it is; below it, it is left out (never a near-empty day)
 MAX_NEW_DAYS = 60                     # never more sessions than this in one run (the folder was two weeks behind on 5 Dec 2026)
 COLS = ["date", "symbol", "series", "isin", "open", "high", "low", "close", "last", "prev_close", "volume", "value", "trades"]
 IDX_COLS = ["date", "index", "open", "high", "low", "close", "volume", "turnover_cr", "pe", "pb", "div_yield"]
@@ -133,19 +135,32 @@ def main_board_count(nse: Path, day: date) -> int:
 # ------------------------------------------------------------------------------------------------ choosing the sessions
 def complete_sessions(counts: Dict[date, int], after: date, upto: date) -> Dict[str, Any]:
     """The sessions after `after` (up to `upto`) the store holds completely, oldest first, stopping at the first that is not complete (a gap would be
-    read as a day nobody traded). {"days": [...], "reference": the fullest count, "waiting": (day, count) of the first incomplete session or None}."""
+    read as a day nobody traded). {"days": [...], "reference": the fullest count, "waiting": (day, count) of the first incomplete session or None,
+    "settled": [(day, count, "written" | "left out")]}.
+
+    A short session never stops the board for good (5 Dec 2026, owner: "it should not fail now in any condition"): once SETTLE_AFTER complete sessions
+    follow it, the store has moved on and will not fill it, so it is settled. With at least HALF_SHARE of the stocks it is written as it is (a few stocks
+    read as not traded that day); below that it is left out (one market day missing reads better than most stocks missing)."""
     ref = max(counts.values()) if counts else 0
     days: List[date] = []
+    settled: List[Tuple[date, int, str]] = []
     waiting = None
-    for d in sorted(x for x in counts if after < x <= upto):
-        if ref and counts[d] >= MIN_SHARE * ref:
-            days.append(d)
-            if len(days) >= MAX_NEW_DAYS:
+    order = sorted(x for x in counts if after < x <= upto)
+    full = {d for d in order if ref and counts[d] >= MIN_SHARE * ref}
+    for i, d in enumerate(order):
+        if d not in full:
+            if sum(1 for x in order[i + 1:] if x in full) < SETTLE_AFTER:
+                waiting = (d, counts[d])
                 break
-        else:
-            waiting = (d, counts[d])
+            if counts[d] >= HALF_SHARE * ref:
+                settled.append((d, counts[d], "written"))
+            else:
+                settled.append((d, counts[d], "left out"))
+                continue
+        days.append(d)
+        if len(days) >= MAX_NEW_DAYS:
             break
-    return {"days": days, "reference": ref, "waiting": waiting}
+    return {"days": days, "reference": ref, "waiting": waiting, "settled": settled}
 
 
 # ------------------------------------------------------------------------------------------------ writing the files
@@ -274,6 +289,8 @@ async def _bring(store: Any, nse: Path, upto: date, index_fn: Callable[..., Any]
                     written.append(d)
             res["stocks"] = len(by_day.get(written[-1], [])) if written else 0
             res["nseStocksLastHeld"] = main_board_count(nse, last)
+        if pick.get("settled"):
+            res["settled"] = [{"day": d.isoformat(), "stocks": n, "of": pick["reference"], "taken": how} for d, n, how in pick["settled"]]
         if pick["waiting"]:
             wd, wn = pick["waiting"]
             res["waiting"] = {"day": wd.isoformat(), "stocks": wn, "of": pick["reference"]}
@@ -309,6 +326,9 @@ async def _bring(store: Any, nse: Path, upto: date, index_fn: Callable[..., Any]
                           f"{w['of']} stocks); it is taken at the next run")
     else:
         res["message"] = f"no session after {newest:%d %b %Y} in FinLit's price store yet"
+    if res.get("settled"):
+        res["message"] += "; " + "; ".join(f"{date.fromisoformat(x['day']):%d %b} was never filled completely ({x['stocks']} of about {x['of']} stocks) and was "
+                                         f"{'taken as it is' if x['taken'] == 'written' else 'left out'}" for x in res["settled"])
     if need and len(idx_written) < len(need):
         res["message"] += f"; Dhan gave no Nifty 50 close for {len(need) - len(idx_written)} session(s) ({res.get('indexError') or 'tried again at the next run'})"
     return res
