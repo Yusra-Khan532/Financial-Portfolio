@@ -16,7 +16,9 @@ export type Mix = { fii: Partial<Record<Src, number>>; dii: Partial<Record<Src, 
 export type Basis = { mix?: Mix; basis?: string };
 export type Reconcile = { m: string; sessions: number; from: string; to: string; fii: number | null; dii: number | null; mix: Mix; matchesNse: boolean;
   other: { d: string; fii: Src | null; dii: Src | null; fiiRep: string | null; diiRep: string | null; fiiNet: number | null; diiNet: number | null }[]; note: string };
-export type Streak = { side: "buying" | "selling" | "flat"; days: number; since: string | null; sum: number; velocity: number | null };
+export type Streak = { side: "buying" | "selling" | "flat"; days: number; since: string | null; sum: number; velocity: number | null;
+  /** Task #564: what the streak's sum adds up (sessions, dates, sources); older payloads lack it. */
+  basis?: string };
 export type Period = { key: string; label: string; from: string; to: string; days: number; fii: number | null; diiNet: number | null; fiiBuy: number | null; fiiSell: number | null;
   /** Sessions in the window that have a DII figure (optional: older payloads lack it). */
   diiDays?: number;

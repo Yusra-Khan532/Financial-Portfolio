@@ -109,6 +109,17 @@ def test_monthly_reconciliation_against_nse():
     assert ok["matchesNse"] is True and ok["other"] == [] and ok["note"] == "All 18 sessions are NSE's own provisional figures, so this total is NSE's published month."
 
 
+def test_a_streak_says_what_it_sums_and_stops_at_a_session_without_a_figure():
+    nov, _, _ = november(kept=True)
+    want = flows.streak([(r.d, r.fn) for r in nov])
+    s = flows.side_streak(nov, "f")
+    assert {k: s[k] for k in want} == want and s["basis"].startswith(f"Sum of the FII daily net figures over {s['days']} session")
+    assert "FII: " in s["basis"] and "DII" not in s["basis"].split(". ")[-1]
+    lost, _, _ = november(kept=False)                       # 26 Nov has no figure yet: the streak cannot run back across it
+    g = flows.side_streak(lost, "f")
+    assert g["since"] > "2026-11-26" and g["days"] <= len([r for r in lost if r.d > D(2026, 11, 26)])
+
+
 def test_last30_and_periods_name_what_they_sum():
     nov, _, _ = november(kept=True)
     l30 = flows.last30(nov)
@@ -129,7 +140,7 @@ async def test_the_page_payload_labels_every_figure_and_total(fstore):  # noqa: 
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as api:
             body = (await api.get("/api/flows")).json()
-            await fstore.redis.hset(flows.KEY, mapping={"body": b'{"format":2,"days":[]}', "etag": b'"old"'})     # a copy published by older code
+            await fstore.redis.hset(flows.KEY, mapping={"body": b'{"format":3,"days":[]}', "etag": b'"old"'})     # a copy published by older code (format 3 of PR #1295)
             again = (await api.get("/api/flows")).json()
     assert again["format"] == flows.FORMAT and again["days"] == body["days"]                                   # rebuilt, never served as it was
     assert set(body["bases"]) == {"nse", "nsdl", "manual"} and "the working day after the trades" in body["bases"]["nsdl"]["basis"] and "trade day" in body["bases"]["nse"]["basis"]
@@ -154,8 +165,8 @@ async def test_the_ai_tool_hands_over_ready_labelled_totals(fstore):  # noqa: F8
             out = await mcp_tools.get_fii_dii_flows(GW(), {"days": 5, "month": "2026-10"})
             none = await mcp_tools.get_fii_dii_flows(GW(), {"days": 5, "month": "2019-01"})
     oct_ = next(m for m in page["monthly"] if m["m"] == "2026-10")
-    assert out.data["months"] == [{k: oct_[k] for k in ("m", "fii", "dii", "days", "from", "to", "basis")}]
+    assert out.data["monthly"] == [{k: oct_[k] for k in ("m", "fii", "dii", "days", "from", "to", "basis")}]
     assert all(d["d"].startswith("2026-10") for d in out.data["days"]) and len(out.data["days"]) == oct_["days"]
     assert any("Never add up the daily figures yourself" in n for n in out.notes) and "NSE's provisional" in out.source
     assert out.data["periods"] and all(p["basis"] for p in out.data["periods"]) and out.data["bases"]["nsdl"]
-    assert none.data["months"] == [] and any("No session of 2019-01" in n for n in none.notes)
+    assert none.data["monthly"] == [] and any("No session of 2019-01" in n for n in none.notes)

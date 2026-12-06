@@ -63,13 +63,16 @@ function Latest({ f, st }: Pick<Ctx, "f" | "st">) {
     </section>
   );
 }
-function StreakCard({ title, s, avail }: { title: string; s: Streak | null; avail: boolean }) {
+function StreakCard({ title, s, avail, days, k }: { title: string; s: Streak | null; avail: boolean; days: FlowDay[]; k: SideKey }) {
+  // task #564: the sessions the streak's sum adds up, with their sources (one side only)
+  const since = s?.since, run = since ? days.filter((d) => d.d >= since && d[k]?.net != null) : [], m = mixOf(run)[k], from = mixText({ fii: m, dii: m });
   return (
     <div className="fl-panel fl-st">
       <h2>{title}</h2>
       {!avail ? <p className="fl-na">Not published to us.</p> : !s || s.side === "flat" || !s.days ? <div className="v">—</div> : <>
         <div className="v"><span className={s.side === "buying" ? "gain" : "loss"}>{s.side === "buying" ? "▲" : "▼"} {s.days} {s.days === 1 ? "day" : "days"}</span>{" "}<small className={s.side === "buying" ? "gain" : "loss"}>{s.side}</small></div>
-        <p>{s.since ? <>Since {dateIN(s.since, { day: "numeric", month: "short" })} · </> : null}<b>{inr(s.sum, { sign: true })}</b> in total{s.velocity != null && <> · velocity <b>{inr(s.velocity, { d: 0, sign: true })}/day</b></>}</p></>}
+        <p>{s.since ? <>Since {dateIN(s.since, { day: "numeric", month: "short" })} · </> : null}<b>{inr(s.sum, { sign: true })}</b> in total{s.velocity != null && <> · velocity <b>{inr(s.velocity, { d: 0, sign: true })}/day</b></>}</p>
+        {from && <p className="fl-srcl" title={s.basis}>Sum of {k.toUpperCase()} net, cash market · {from}</p>}</>}
     </div>
   );
 }
@@ -460,7 +463,7 @@ export function FiiDiiPage() {
         {q.isError && <div className="fl-panel" role="alert"><h2>The flows data is not available yet</h2><p className="fl-note">It loads each trading evening from the exchanges' published files. {(q.error as { status?: number })?.status === 503 ? "The first load has not finished; please check back soon." : "Please try again in a moment."}</p><button type="button" className="btn" onClick={() => q.refetch()}>Try again</button></div>}
         {f && ctx && <>
           <div className="fl-top"><Latest f={f} st={st} />
-            <div className="fl-side"><StreakCard title="FII streak" s={f.streaks.fii} avail /><StreakCard title="DII streak" s={f.streaks.dii} avail={st !== "none"} />
+            <div className="fl-side"><StreakCard title="FII streak" s={f.streaks.fii} avail days={f.days} k="fii" /><StreakCard title="DII streak" s={f.streaks.dii} avail={st !== "none"} days={f.days} k="dii" />
               <div className="fl-panel fl-st"><h2>Last {f.last30.days} sessions · net flows</h2>
                 <div className="fl-30"><div><span>FII</span><b className={tone(f.last30.fii)}>{f.last30.fii == null ? "—" : <>{arrow(f.last30.fii)}{inr(f.last30.fii, { sign: true })}</>}</b></div><div><span>DII</span>{f.last30.dii == null ? <b>—</b> : <b className={tone(f.last30.dii)}>{arrow(f.last30.dii)}{inr(f.last30.dii, { sign: true })}</b>}</div></div>
                 <p className="fl-srcl" title={f.last30.basis}>{sumText(f.days.slice(-f.last30.days))}{f.last30.fii == null && f.days.slice(-f.last30.days).some((d) => d.gap) ? ". No total while a session has no figure yet." : ""}</p></div></div></div>

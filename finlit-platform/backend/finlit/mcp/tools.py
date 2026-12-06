@@ -376,7 +376,7 @@ async def get_fii_dii_flows(gw: Gateway, a: Dict[str, Any]) -> Out:
     notes = ["Rs crore, cash market (trades on the exchanges only; IPO and QIP allotments are not in these figures).",
              "Each day's figure is NSE's provisional FII/DII report for that trade day where FinLit could read it ('src': 'nse'), otherwise NSDL's figure for "
              "the same trades ('src': 'nsdl', 'rep' = the day NSDL reported it, the working day after the trades). Both are provisional and revised.",
-             "Quote totals from 'months', 'periods' and 'last30' exactly as given, with their 'basis' (what is summed, the sessions and dates, the sources). "
+             "Quote totals from 'monthly', 'periods' and 'last30' exactly as given, with their 'basis' (what is summed, the sessions and dates, the sources). "
              "Never add up the daily figures yourself. A total that is null has a session without a figure; say so and give the reason, never a part-sum.",
              "These totals can differ from NSDL's own monthly FPI figure (dated by reporting day, and it can include IPO and QIP allotments) and from NSE's "
              "published month on the sessions not taken from NSE ('reconcile' lists them); name the source when comparing with a figure in the news."]
@@ -387,13 +387,13 @@ async def get_fii_dii_flows(gw: Gateway, a: Dict[str, Any]) -> Out:
         else:
             days = [d for d in f.get("days") or [] if d.get("d", "").startswith(want)]
     else:
-        months = months[-3:]
+        months = months[-13:]
     if not days:
         notes.append("No daily flow figures are loaded right now.")
     keep = ("m", "fii", "dii", "days", "from", "to", "basis")
     rec = [r for r in f.get("reconcile") or [] if not want or r.get("m") == want][:3]
     return Out({"unit": "Rs crore", "latest": f.get("latest"), "last30": f.get("last30"),
-                "months": [{k: m.get(k) for k in keep} for m in months],
+                "monthly": [{k: m.get(k) for k in keep} for m in months],
                 "periods": [{k: p.get(k) for k in ("label", "from", "to", "days", "fii", "diiNet", "basis")} for p in f.get("periods") or []],
                 "days": days, "method": f.get("method"),
                 "bases": {k: v.get("basis") for k, v in (f.get("bases") or {}).items()},

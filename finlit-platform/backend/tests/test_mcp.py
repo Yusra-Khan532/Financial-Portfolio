@@ -479,6 +479,11 @@ async def test_markets_flows_ipos_equal_their_routes(app, markets):  # noqa: F81
             fl = await site(c, "/api/flows")
             f = await ok(c, "get_fii_dii_flows", {"days": 5})
             assert f["data"]["days"] == fl["days"][-5:] and f["data"]["latest"] == fl["latest"] and f["data"]["last30"] == fl["last30"]
+            # task #564: month and period totals come with their source and basis, so an answer quotes a labelled total and never sums the days itself
+            keep = ("m", "fii", "dii", "days", "from", "to", "basis")
+            assert f["data"]["monthly"] == [{k: m.get(k) for k in keep} for m in fl["monthly"][-13:]] and all(isinstance(m["basis"], str) for m in f["data"]["monthly"])
+            assert [p["basis"] for p in f["data"]["periods"]] == [p.get("basis") for p in fl["periods"]] and f["data"]["reconcile"] is not None
+            assert any("Never add up the daily figures yourself" in n for n in f["notes"]) and any("IPO and QIP allotments are not in these figures" in n for n in f["notes"])
             ix = await site(c, "/api/indices")
             m = await ok(c, "get_market_overview")
             by = {i["code"]: i for i in ix["items"]}

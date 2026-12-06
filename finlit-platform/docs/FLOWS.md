@@ -45,6 +45,8 @@ AMFI (no daily equity flow), `archives.nseindia.com` other paths (no cash-market
   +1,35,884). Aligned: FII +1,35,911.86, DII -61,084.83 (two sessions from NSDL).
 * Every day side carries `src` (and `rep`, NSDL's report date); every total (`last30`, `monthly`, `yearly`, `periods`) carries `mix` (source counts)
   and `basis` (what it sums, how many sessions, trade-date range, cash market secondary only, sources). `bases` and `method` describe each label.
+  `streaks.fii` / `streaks.dii` carry a `basis` too; a session without that side's figure ends a streak. Payload format 4 (PR #1297) replaces format 3
+  (PR #1295, the same day), whose per-total `basis` object labelled the date-mixed sums as "Mixed sources" without lining them up.
 * `reconcile`: per month, how many sessions are NSE's own figure and every other session by source. A month that is all NSE adds up to NSE's
   published month; NSDL's monthly FPI figure is by reporting day and can include IPO/QIP allotments, so it differs from both.
 * FinLit AI's `get_fii_dii_flows` returns these labelled totals (and a month's days with `month=YYYY-MM`) and tells the model never to add the days.
@@ -54,7 +56,7 @@ AMFI (no daily equity flow), `archives.nseindia.com` other paths (no cash-market
 * `python -m finlit.worker refresh-flows [--full] [--only fii dii oi nifty] [--max-age-hours N]`. The first run loads the missing months of FPI
   history (one request per month, paced 1 s; about 30 minutes) and every DII day since June. Boot step and 19:10 IST nightly + 21:30 retry in
   `deploy/scheduler.sh` and `backend/finlit/jobs/registry.py`.
-* Storage: `flows_daily` (per side `*_source` = `nse` | `nsdl` | `manual`; `nsdl_*` = NSDL's own figure as reported), `flows_oi`, `flows_index`, `flows_meta` (published payload, step runs). Redis hash `flows:v1`, ETag/304.
+* Storage: `flows_daily` (per side `*_source` = `nse` | `nsdl` | `manual`; `nsdl_*` = NSDL's own figure as reported), `flows_oi`, `flows_index`, `flows_meta` (published payload, step runs). Redis hash `flows:v4` (payload format 4), ETag/304.
 
 ## Manual entry (optional)
 Administrators (with MFA) can type in a day from the exchange's published FII/DII report:

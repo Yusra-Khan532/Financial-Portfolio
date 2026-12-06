@@ -71,6 +71,14 @@ describe("source and basis of every flow figure (task #564)", () => {
     expect(text).toMatch(/This month.*19 sessions · 17 NSE provisional, 2 NSDL/);
     expect(text).not.toMatch(/\b(buy now|sell now|target price|best)\b/i);
   });
+  it("a streak card says what its sum adds up", () => {
+    st.data = { ...payload(), streaks: { fii: { side: "buying", days: 3, since: "2026-11-26", sum: 150, velocity: 50, basis: "Sum of the FII daily net figures over 3 sessions" }, dii: null } };
+    const { container } = render(<MemoryRouter><FiiDiiPage /></MemoryRouter>);
+    const line = [...container.querySelectorAll(".fl-st .fl-srcl")].map((e) => e.textContent);
+    expect(line).toContain("Sum of FII net, cash market · 2 NSE provisional, 1 NSDL");       // 26 Nov (NSDL), 27 and 30 Nov (NSE)
+    expect(line.filter((t) => t?.startsWith("Sum of DII net"))).toEqual([]);                // no DII streak, no line
+    expect([...container.querySelectorAll(".fl-st .fl-srcl")].some((e) => e.getAttribute("title")?.includes("FII daily net figures over 3 sessions"))).toBe(true);
+  });
   it("an older payload without sources still renders, with no invented labels", () => {
     const old = payload() as Partial<Flows>;
     delete old.bases; delete old.method; delete old.reconcile;

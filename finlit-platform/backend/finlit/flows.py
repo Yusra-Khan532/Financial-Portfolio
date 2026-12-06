@@ -48,11 +48,12 @@ NSE_OI = "https://archives.nseindia.com/content/nsccl/fao_participant_oi_{:%d%m%
 USER_AGENT = "FinLit-data/1.0 (+https://finlitventures.com)"
 PAUSE = 1.0                                   # seconds between two requests to NSDL (a month of history is one request)
 OI_PAUSE = 0.4
-KEY = "flows:v2"   # v2 (task #542): the source notes read "126 sessions from 1 Jun 2026 to 4 Dec 2026"; a new key so no cached copy keeps the old text
-# the payload's text format; a stored or cached payload of another format is rebuilt when it is served (see flows()). 3 (task #564): every figure is
-# filed under its trade session and says where it comes from; every total says what it sums (basis, mix); the monthly check against NSE (reconcile)
-FORMAT = 3
-FORMAT_PREFIX = b'{"format":3,'   # the payload's first key (build() puts it first), so a cached body's format is read without parsing it
+KEY = "flows:v4"   # v4 (task #564, PR #1297): a new key, so no cached copy of an earlier format (v3 of PR #1295 included) is served
+# the payload's text format; a stored or cached payload of another format is rebuilt when it is served (see flows()). 3 (PR #1295): each total carried
+# a basis object. 4 (task #564, PR #1297): every figure is filed under its trade session and says where it comes from; every total says what it sums
+# (basis text, mix); the monthly check against NSE (reconcile)
+FORMAT = 4
+FORMAT_PREFIX = b'{"format":4,'   # the payload's first key (build() puts it first), so a cached body's format is read without parsing it
 REFILL_MARK = "nsdl_raw_refill"   # task #564: set after the first run that keeps NSDL's own figures beside NSE's (probe "flows" until then)
 CACHE = "public, max-age=600, stale-while-revalidate=3600"
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -761,6 +762,28 @@ def streak(series: List[Tuple[date, float]]) -> Optional[dict]:
     return {"side": "buying" if s > 0 else "selling" if s < 0 else "flat", "days": len(run), "since": run[-1][0].isoformat(), "sum": total, "velocity": round(total / len(run), 2)}
 
 
+def side_streak(rows: List[Row], pre: str) -> Optional[dict]:
+    """Task #564: one side's current streak over the shown sessions, with what its sum adds up. A session without that side's figure (a gap
+    awaiting NSDL) ends the streak, as the method says, so a streak never runs across a missing day; days before the side's first figure are skipped."""
+    vals = [r for r in rows if getattr(r, pre + "n") is not None or r.gap]
+    run: List[Row] = []
+    for r in reversed(vals):
+        if getattr(r, pre + "n") is None:
+            break
+        run.append(r)
+    s = streak([(r.d, getattr(r, pre + "n")) for r in reversed(run)])
+    if not s:
+        return None
+    used = sorted(run, key=lambda r: r.d)[-s["days"]:]
+    name = "FII" if pre == "f" else "DII"
+    counts = {}
+    for r in used:
+        k = getattr(r, pre + "src") or "nsdl"
+        counts[k] = counts.get(k, 0) + 1
+    span = f"{len(used)} session{'s' if len(used) != 1 else ''}, {day_text(used[0].d)} to {day_text(used[-1].d)}" if len(used) > 1 else f"1 session, {day_text(used[0].d)}"
+    return {**s, "basis": f"Sum of the {name} daily net figures over {span} (trade dates; {CASH}). {name}: {_count(counts)}."}
+
+
 def pearson(xs: List[float], ys: List[float]) -> Optional[float]:
     n = len(xs)
     if n < MIN_CORR:
@@ -1015,14 +1038,12 @@ async def build(store, today: date) -> dict:
         sells = last.fs is not None and last.ds is not None and (last.fs + last.ds) > 0
         latest = {"d": last.d.isoformat(), "fii": days[-1]["fii"], "dii": days[-1]["dii"], "combinedNet": r2(last.fn + last.dn) if both else None,
                   "fiiShareOfSelling": round(last.fs / (last.fs + last.ds), 4) if sells else None, "mood": mood_of(last.fn)}
-    fser = [(r.d, r.fn) for r in rows if r.fn is not None]
-    dser = [(r.d, r.dn) for r in rows if r.dn is not None]
     positions = positioning(oi)
     payload = {
         "format": FORMAT,
         "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "today": today.isoformat(),
         "latest": latest,
-        "streaks": {"fii": streak(fser), "dii": streak(dser)},
+        "streaks": {"fii": side_streak(rows, "f"), "dii": side_streak(rows, "d")},
         "last30": last30(rows),
         "days": days,
         "periods": periods(rows, today),
