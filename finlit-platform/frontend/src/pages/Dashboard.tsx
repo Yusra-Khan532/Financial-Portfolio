@@ -46,6 +46,7 @@ import { DashCardsProvider } from "../components/dashboard/DashCards";
 import { ShowingBar } from "../components/dashboard/ShowingBar";
 import { useDashPick, type PickKind } from "../lib/dashPick";
 import { PageFaqs } from "../components/PageFaqs";
+import { SwotTile } from "../swot/SwotBits";   // task #551: the AI portfolio summary's tile
 import "../styles/sectors-pack.css";
 import "../styles/dashboard.css";
 import "../styles/dash316.css";
@@ -205,6 +206,8 @@ export function Dashboard() {
       </header>
       {edit && <Customise layout={p.dashboard} plan={plan} onChange={(dashboard) => prefs.set({ dashboard })} onReset={() => prefs.set({ dashboard: [] })} onDone={() => setEdit(false)} />}
       <TodayStrip symbols={symbols} held={[...heldPick]} rows={rows} prism={has(PLAN_FOR_PRISM)} loading={loadingRows} />
+      {/* task #551: the headline of the member's AI portfolio summary and its top "Worth reviewing first" item, linking to the card */}
+      <SwotTile />
       <SectionFilter sections={groups.map((g) => ({ id: g.step.id as Exclude<Sec, "all">, title: g.step.title }))} />
       <div className="dsh-grid" id="dsh-grid" data-sec={ui.sec}>
         {visible.map((g, gi) => {

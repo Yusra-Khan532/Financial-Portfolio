@@ -25,8 +25,11 @@ describe("task #288: the i of a chip is outside the box", () => {
     expect(container.querySelector(".chip")).toBeNull();
     expect(container.querySelector(".mf-term")!.className).toBe("mf-term");
   });
-  it("uses the outside form for all three chips of the fund page, and lets a long chip wrap on a phone", () => {
-    expect(page.match(/<GTerm box="chip ghost"/g)).toHaveLength(3);
+  it("never puts an i inside a chip of the fund page, and lets a long chip wrap on a phone", () => {
+    // task #546: the fund page is the report pack, whose header chips are plain words (mf/report/FundReport.tsx); the list keeps the outside form
+    const report = readFileSync(join(process.cwd(), "src/mf/report/FundReport.tsx"), "utf8");
+    expect(report).toMatch(/className="msr-chip"/);
+    expect(report).not.toMatch(/className="msr-chip"><GTerm|className="chip ghost"><GTerm/);
     expect(page).not.toMatch(/className="chip ghost"><GTerm/);
     expect(css).toMatch(/@media \(max-width: 760px\) \{ \.mf-term-out > \.chip \{ white-space: normal; height: auto;/);
   });

@@ -246,7 +246,10 @@ async def test_an_etfs_fund_address_moves_for_good_to_its_one_etf_page(site):
 
 def test_the_organization_names_its_founder_and_linkedin_and_never_a_made_up_phone():
     org = seo.organization(BASE)[0]
-    assert org["sameAs"] == ["https://www.linkedin.com/company/finlitventures/"] and org["founder"]["name"] == "Nishant Jain"
+    # task #549: the footer's Follow on LinkedIn and Follow on Instagram name the same two profiles (frontend/src/content/site.ts COMPANY)
+    assert org["sameAs"] == ["https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/"] and org["founder"]["name"] == "Nishant Jain"
+    site = (Path(__file__).resolve().parents[2] / "frontend" / "src" / "content" / "site.ts").read_text(encoding="utf-8")
+    assert all(f'"{u}"' in site for u in org["sameAs"])
     assert "telephone" not in json.dumps(org) and "0000000" not in json.dumps(org)
 
 

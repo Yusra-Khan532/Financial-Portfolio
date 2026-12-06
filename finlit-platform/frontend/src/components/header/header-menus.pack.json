@@ -1,0 +1,582 @@
+{
+  "menus": [
+    {
+      "id": "mine",
+      "label": "My portfolio",
+      "line": "Your holdings, watchlists and alerts",
+      "panelWidth": 400,
+      "cols": [
+        [
+          {
+            "title": "",
+            "highlight": false,
+            "items": [
+              {
+                "label": "Dashboard",
+                "sub": "Your day at a glance: prices, alerts and scores of what you follow",
+                "href": "/dashboard",
+                "icon": "M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"
+              }
+            ]
+          },
+          {
+            "title": "My portfolio & watchlists",
+            "highlight": false,
+            "items": [
+              {
+                "label": "All my investments",
+                "sub": "Your shares, mutual funds and ETFs together, looked through to the companies inside",
+                "href": "/my-investments",
+                "icon": "M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"
+              },
+              {
+                "label": "Equity portfolio",
+                "sub": "Score and mix of the shares you hold",
+                "href": "/holdings",
+                "icon": "M12 3v9h9a9 9 0 1 1-9-9zM15 3.5A9 9 0 0 1 20.5 9H15z"
+              },
+              {
+                "label": "MF portfolio",
+                "sub": "Score, value and returns of the mutual funds you hold",
+                "href": "/mf-portfolio",
+                "icon": "M12 3v9h9a9 9 0 1 1-9-9zM15 3.5A9 9 0 0 1 20.5 9H15z"
+              },
+              {
+                "label": "ETF portfolio",
+                "sub": "What your ETFs track and cost, what sits inside them and how risky they are together",
+                "href": "/etf-portfolio",
+                "icon": "M12 3v9h9a9 9 0 1 1-9-9zM15 3.5A9 9 0 0 1 20.5 9H15z"
+              },
+              {
+                "label": "Watchlists",
+                "sub": "Follow stocks in named lists",
+                "href": "/watchlist",
+                "icon": "M3 7h16v12H3zM3 7l12-4v4M15 13h4"
+              },
+              {
+                "label": "Alerts",
+                "sub": "Price, signals, scores and filings",
+                "href": "/alerts",
+                "icon": "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "line": "Find stocks, read one company in depth, read the sectors, compare and value.",
+      "panelWidth": 1140,
+      "cols": [
+        [
+          {
+            "title": "Find stocks",
+            "highlight": false,
+            "items": [
+              {
+                "label": "Stock screener",
+                "sub": "Filter every listed company by size, valuation, growth and debt",
+                "href": "/screener",
+                "icon": "M3 5h18v14H3zM3 10h18M9 5v14"
+              },
+              {
+                "label": "Advanced stock screener",
+                "sub": "Every listed company with its Prism score: four financial-health parts and two technical views",
+                "href": "/advanced-score-screener",
+                "icon": "M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5",
+                "finlitModel": true,
+                "needsGold": true
+              },
+              {
+                "label": "Query builder",
+                "sub": "Type a rule like P/E < 15, get the companies; your baskets on the same page",
+                "href": "/query-builder",
+                "icon": "M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"
+              },
+              {
+                "label": "Discover",
+                "sub": "Companies by what they are building: themes, filings, sectors",
+                "href": "/discover",
+                "icon": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18",
+                "finlitModel": true
+              },
+              {
+                "label": "Superinvestor portfolios",
+                "sub": "What named investors of 1% or more hold, from company filings",
+                "href": "/superinvestors",
+                "icon": "M9 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 3.5a4 4 0 0 1 0 7.5M22 21c0-3-1.5-5-4-5.8"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Analyse a company",
+            "highlight": false,
+            "items": [
+              {
+                "label": "Company report",
+                "sub": "A report for every listed company: score, financials, ratios",
+                "href": "/research",
+                "icon": "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM20 20l-4-4"
+              },
+              {
+                "label": "News sentiments",
+                "sub": "Filings, news and presentations with filters, and their sentiment",
+                "href": "/timeline",
+                "icon": "M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3",
+                "isNew": true
+              },
+              {
+                "label": "FinLit Prism",
+                "sub": "A company’s financial health rated in four parts",
+                "href": "/prism",
+                "icon": "M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5",
+                "finlitModel": true,
+                "needsGold": true
+              },
+              {
+                "label": "Profit and revenue forecasting",
+                "sub": "Revenue and profit estimates from a company’s own history and its sector",
+                "href": "/outlook",
+                "icon": "M3 12h4l3-8 4 16 3-8h4",
+                "needsGold": true
+              },
+              {
+                "label": "Stress Lab",
+                "sub": "How a shock to crude, the rupee or rates would move a company’s earnings",
+                "href": "/research/stress-lab",
+                "icon": "M12 14l4-4M4 18a9 9 0 1 1 16 0"
+              },
+              {
+                "label": "Annual reports & presentations",
+                "sub": "Annual reports and investor presentations of listed companies",
+                "href": "/documents",
+                "icon": "M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Sectors",
+            "highlight": true,
+            "badge": "Moved here from Markets",
+            "items": [
+              {
+                "label": "Sector Pulse",
+                "sub": "Which NSE industries are below trend, bouncing back or losing steam, read by FinLit after every close",
+                "href": "/sectors",
+                "icon": "M3 12h4l3-8 4 16 3-8h4",
+                "finlitModel": true,
+                "needsGold": true
+              },
+              {
+                "label": "Sector Rotation",
+                "sub": "Which NSE industries are pulling ahead of the average industry, and which are falling behind",
+                "href": "/sectors/rotation",
+                "icon": "M3 12h4l3-8 4 16 3-8h4",
+                "finlitModel": true,
+                "needsGold": true
+              }
+            ]
+          },
+          {
+            "title": "Compare & chart",
+            "highlight": false,
+            "items": [
+              {
+                "label": "Compare companies",
+                "sub": "Two to four companies side by side, in charts",
+                "href": "/compare",
+                "icon": "M4 4h7v16H4zM13 4h7v16h-7z"
+              },
+              {
+                "label": "Chart builder",
+                "sub": "Combine metrics in side-by-side charts",
+                "href": "/graphs",
+                "icon": "M4 20V10M10 20V4M16 20v-7M22 20H2"
+              },
+              {
+                "label": "Correlation charts",
+                "sub": "How two measures move together, with tested trend lines",
+                "href": "/graphs/advanced",
+                "icon": "M12 3v6M12 15v6M3 12h6M15 12h6"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Valuation & SIP calculators",
+            "highlight": false,
+            "items": [
+              {
+                "label": "P/E, EPS & PEG calculator",
+                "sub": "Estimate earnings per share and explore P/E and PEG",
+                "href": "/eps-calculator",
+                "icon": "M12 14l4-4M4 18a9 9 0 1 1 16 0"
+              },
+              {
+                "label": "DCF valuation calculator",
+                "sub": "Estimate intrinsic value using projected future cash flows",
+                "href": "/dcf",
+                "icon": "M7 4h10M7 8h10M7 4c6 0 6 8 0 8l7 8",
+                "needsGold": true
+              },
+              {
+                "label": "Reverse valuation",
+                "sub": "Solve for the growth, margin, exit multiple or return today’s price assumes",
+                "href": "/reverse-valuation",
+                "icon": "M12 14l4-4M4 18a9 9 0 1 1 16 0",
+                "needsGold": true
+              },
+              {
+                "label": "SIP calculator",
+                "sub": "Project potential wealth creation through monthly investments",
+                "href": "/sip-calculator",
+                "icon": "M12 3v6M12 15v6M3 12h6M15 12h6"
+              },
+              {
+                "label": "Sharpe ratio calculator",
+                "sub": "Return above the risk-free rate for each unit of volatility",
+                "href": "/sharpe-ratio-calculator",
+                "icon": "M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 21h8",
+                "isNew": true
+              },
+              {
+                "label": "Sortino ratio calculator",
+                "sub": "Return above a minimum for each unit of downside, counting only the falls",
+                "href": "/sortino-ratio-calculator",
+                "icon": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
+                "isNew": true
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "markets",
+      "label": "Markets",
+      "line": "The index, institutional money and the economy.",
+      "panelWidth": 430,
+      "cols": [
+        [
+          {
+            "title": "Markets & economy",
+            "highlight": false,
+            "items": [
+              {
+                "label": "Markets today",
+                "sub": "The Nifty 50, India’s indices, sector mood, FII and DII money, IPOs and results this week",
+                "href": "/markets",
+                "icon": "M3 12h4l3-8 4 16 3-8h4"
+              },
+              {
+                "label": "Market events & index",
+                "sub": "Index moves and the events behind them",
+                "href": "/premium/markets",
+                "icon": "M3 12h4l3-8 4 16 3-8h4",
+                "needsGold": true
+              },
+              {
+                "label": "FII & DII flows",
+                "sub": "Institutional buying and selling, streaks and history",
+                "href": "/fii-dii",
+                "icon": "M4 20V10M10 20V4M16 20v-7M22 20H2"
+              },
+              {
+                "label": "India economy",
+                "sub": "Inflation, growth, interest rates and reserves",
+                "href": "/macro",
+                "icon": "M3 12h4l3-8 4 16 3-8h4"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "news",
+      "label": "Results & news",
+      "line": "Who reports when, the latest results, IPOs and filings",
+      "panelWidth": 430,
+      "cols": [
+        [
+          {
+            "title": "Results, IPOs & news",
+            "highlight": false,
+            "items": [
+              {
+                "label": "Results",
+                "sub": "Who reports when, how each industry did, every company’s results",
+                "href": "/results",
+                "icon": "M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"
+              },
+              {
+                "label": "Concall monitor",
+                "sub": "Earnings call recordings, transcripts, presentations and upcoming calls",
+                "href": "/concalls",
+                "icon": "M6 4l13 8-13 8z"
+              },
+              {
+                "label": "IPOs",
+                "sub": "Issues open now and upcoming, and every IPO since 2020: listing, subscription, GMP and returns",
+                "href": "/ipo",
+                "icon": "M3 12h4l3-8 4 16 3-8h4"
+              },
+              {
+                "label": "News & filings",
+                "sub": "Exchange filings and headlines",
+                "href": "/news",
+                "icon": "M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"
+              },
+              {
+                "label": "News Journal",
+                "sub": "World and market news written by the FinLit team, with sources",
+                "href": "/news/journal",
+                "icon": "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4",
+                "isNew": true
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "funds",
+      "label": "MF & ETF",
+      "line": "Find, screen and compare mutual funds and ETFs",
+      "panelWidth": 430,
+      "cols": [
+        [
+          {
+            "title": "Mutual funds & ETFs",
+            "highlight": false,
+            "items": [
+              {
+                "label": "Mutual funds",
+                "sub": "NAV, returns, fund size and risk for every scheme",
+                "href": "/funds",
+                "icon": "M12 3v9h9a9 9 0 1 1-9-9zM15 3.5A9 9 0 0 1 20.5 9H15z"
+              },
+              {
+                "label": "Mutual fund screener",
+                "sub": "Filter every fund by type, cost, returns, risk and portfolio",
+                "href": "/funds/screener",
+                "icon": "M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"
+              },
+              {
+                "label": "Mutual Fund Score",
+                "sub": "One score for every fund: performance, risk, cost and quality, against funds like it",
+                "href": "/funds",
+                "icon": "M12 3l2.5 5 5.5.8-4 3.9 1 5.5L12 15.6 7 18.2l1-5.5-4-3.9 5.5-.8z",
+                "finlitModel": true
+              },
+              {
+                "label": "ETFs",
+                "sub": "Exchange-traded funds: price, returns and risk",
+                "href": "/etfs",
+                "icon": "M4 20V10M10 20V4M16 20v-7M22 20H2"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "pricing",
+      "label": "Plans",
+      "line": "Free works today. Paid plans, and their prices, arrive at launch.",
+      "panelWidth": 900,
+      "cols": [
+        [
+          {
+            "title": "Standard plans",
+            "highlight": false,
+            "items": [
+              {
+                "label": "Free",
+                "sub": "Free for good · 18 of 44 tools",
+                "href": "/plans",
+                "plan": "Free"
+              },
+              {
+                "label": "Gold",
+                "sub": "Launching soon · 40 of 44 tools",
+                "href": "/plans",
+                "plan": "Gold"
+              },
+              {
+                "label": "Platinum",
+                "sub": "Launching soon · all 44 tools",
+                "href": "/plans",
+                "plan": "Platinum"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Plans for one need",
+            "highlight": false,
+            "items": [
+              {
+                "label": "Mutual Fund + ETF",
+                "sub": "Launching soon · 22 of 44 tools",
+                "href": "/plans",
+                "plan": "Mutual Fund + ETF"
+              },
+              {
+                "label": "Equity Portfolio",
+                "sub": "Launching soon · 25 of 44 tools",
+                "href": "/plans",
+                "plan": "Equity Portfolio"
+              },
+              {
+                "label": "Combined",
+                "sub": "Launching soon; both one-area plans for less · 31 of 44 tools",
+                "href": "/plans",
+                "plan": "Combined"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Choose a plan",
+            "highlight": false,
+            "items": [
+              {
+                "label": "Compare all plans",
+                "sub": "Every plan against all 44 tools, side by side",
+                "href": "/plans",
+                "icon": "M3 5h18v14H3zM3 10h18M9 5v14"
+              },
+              {
+                "label": "Add-ons",
+                "sub": "Buy just the one tool you need, on any plan",
+                "href": "/plans",
+                "icon": "M12 3v6M12 15v6M3 12h6M15 12h6"
+              },
+              {
+                "label": "FAQs",
+                "sub": "Prices, GST, billing and switching plans",
+                "href": "/faq",
+                "icon": "M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "more",
+      "label": "More",
+      "line": "Learn, apps and add-ons, and about FinLit",
+      "panelWidth": 900,
+      "cols": [
+        [
+          {
+            "title": "Learn",
+            "highlight": false,
+            "items": [
+              {
+                "label": "Glossary",
+                "sub": "Terms in plain words, with formulas",
+                "href": "/glossary",
+                "icon": "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7M8 11h5"
+              },
+              {
+                "label": "F&O Academy",
+                "sub": "Futures and options in short lessons, with quizzes, payoff diagrams and a costs calculator",
+                "href": "/learn/fno-academy",
+                "icon": "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7M8 11h5",
+                "isNew": true
+              },
+              {
+                "label": "Your bookmark",
+                "sub": "The words you bookmarked from Word of the Day, on your dashboard",
+                "href": "/dashboard#dsh-learn",
+                "icon": "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7M8 11h5"
+              },
+              {
+                "label": "Insights & blog",
+                "sub": "Research notes and explainers",
+                "href": null,
+                "icon": "M12 3v6M12 15v6M3 12h6M15 12h6"
+              },
+              {
+                "label": "Discussion forums",
+                "sub": "Information and opinion only, moderated",
+                "href": "/forum",
+                "icon": "M9 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 3.5a4 4 0 0 1 0 7.5M22 21c0-3-1.5-5-4-5.8"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Apps & add-ons",
+            "highlight": false,
+            "items": [
+              {
+                "label": "Browser extension",
+                "sub": "Look up terms and scores on any web page",
+                "href": "/browser-extension",
+                "icon": "M12 3v6M12 15v6M3 12h6M15 12h6"
+              },
+              {
+                "label": "Connect AI assistants",
+                "sub": "Free, read-only data for Claude, ChatGPT and Cursor",
+                "href": "/mcp",
+                "icon": "M12 3v6M12 15v6M3 12h6M15 12h6"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "About FinLit",
+            "highlight": false,
+            "items": [
+              {
+                "label": "About FinLit",
+                "sub": "Who we are and how we work",
+                "href": "/about",
+                "icon": "M9 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 3.5a4 4 0 0 1 0 7.5M22 21c0-3-1.5-5-4-5.8"
+              },
+              {
+                "label": "Why we exist",
+                "sub": "The problem we set out to fix",
+                "href": "/why-we-exist",
+                "icon": "M12 3l2.5 5 5.5.8-4 3.9 1 5.5L12 15.6 7 18.2l1-5.5-4-3.9 5.5-.8z"
+              },
+              {
+                "label": "Services",
+                "sub": "Portfolio reviews and financial planning",
+                "href": "/services",
+                "icon": "M3 7h16v12H3zM3 7l12-4v4M15 13h4"
+              },
+              {
+                "label": "Contact",
+                "sub": "Talk to the team",
+                "href": "/contact",
+                "icon": "M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"
+              },
+              {
+                "label": "Share feedback",
+                "sub": "Help us build a smarter FinLit",
+                "href": "/feedback",
+                "icon": "M12 3v6M12 15v6M3 12h6M15 12h6"
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

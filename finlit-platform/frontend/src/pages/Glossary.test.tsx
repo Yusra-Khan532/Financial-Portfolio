@@ -19,7 +19,7 @@ describe("Glossary, as the pack draws it", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Glossary" })).toBeTruthy();
     expect(screen.getByText("1,261 investing terms in plain words: what each means, why it matters, how to use it, and its formula.")).toBeTruthy();   // one line (founder, 22 Nov 2026)
     for (const l of ["FAQs →", "Company report →"]) expect(screen.getByRole("link", { name: l })).toBeTruthy();
-    expect(screen.queryByRole("link", { name: "Insights & blog →" })).toBeNull();   // task #542 item 4: no Blog link while no post is live (it showed on the live site)
+    expect(screen.getByRole("link", { name: "Insights & blog →" }).getAttribute("href")).toBe("/blog");   // founder, 6 Dec 2026: always listed, with or without posts
     expect(screen.getByPlaceholderText('Search 1,261 terms, for example "P/E", "Below trend" or "Company size"')).toBeTruthy();
     expect(screen.getByText("Ctrl K")).toBeTruthy();
     const tile = (k: string) => screen.getByText(k, { selector: ".gp-tile > span" }).parentElement!.textContent;
@@ -82,8 +82,8 @@ describe("Glossary, as the pack draws it", () => {
 });
 void rows;
 
-describe("task #542 item 4: the Glossary's Blog link follows the blog", () => {
-  it("shows \"Insights & blog →\" once a post is live, and not while every post is a draft", async () => {
+describe("founder, 6 Dec 2026: the Glossary's Blog link is always there", () => {
+  it("shows \"Insights & blog →\" with a live post and while every post is a draft", async () => {
     const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
     const at = (posts: { status: string }[]) => {
       const qc = new QueryClient(); qc.setQueryData(["content"], posts);
@@ -93,6 +93,6 @@ describe("task #542 item 4: the Glossary's Blog link follows the blog", () => {
     expect(screen.getByRole("link", { name: "Insights & blog →" }).getAttribute("href")).toBe("/blog");
     cleanup();
     at([{ status: "DRAFT" }]);
-    expect(screen.queryByRole("link", { name: "Insights & blog →" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Insights & blog →" }).getAttribute("href")).toBe("/blog");
   });
 });

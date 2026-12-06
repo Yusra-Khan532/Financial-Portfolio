@@ -14,12 +14,8 @@
 .form label.chk { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; line-height: 1.45; } .form label.chk input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--gold); }
 .linkbtn { border: 0; background: none; color: var(--gold); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
 .formok { margin-top: 10px; padding: 10px 12px; border-radius: var(--r-ctl); background: var(--gain-soft); color: var(--gain); font-size: var(--fs-14); }
-.signin-ph { display: inline-block; width: 150px; height: 40px; } .signin-ghost { background: transparent; }
 
 /* ---- account menu ---- */
-.acct-dd { margin-left: 4px; }
-.av-btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); background: var(--s1); border-radius: var(--ui-r-pill); padding: 4px 10px 4px 4px; cursor: pointer; }
-.av-btn:hover { border-color: var(--gold); } .av-btn .av.sm { width: 30px; height: 30px; border-radius: 50%; font-size: var(--fs-12); background: linear-gradient(135deg, var(--gold-2), var(--gold-deep)); color: var(--on-gold); }
 .ddm.right { left: auto; right: -8px; width: 250px; }
 .ddm button { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: var(--r-ctl); border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; width: 100%; } .ddm button:hover { background: var(--gold-soft); }
 .acct-who { padding: 8px 12px 10px; border-bottom: 1px solid var(--border); margin-bottom: 4px; } .acct-who b { display: block; font-size: var(--fs-14); } .acct-who small { color: var(--faint); font-size: var(--fs-12); word-break: break-all; }
@@ -95,7 +91,6 @@ ul.dv a { text-decoration: none; color: var(--text); display: grid; } ul.dv a sm
 :root[data-density="compact"] .block { margin-top: 28px; }
 :root[data-density="compact"] .dgrid { gap: 10px; }
 :root[data-density="compact"] body { font-size: var(--fs-14); }
-.av-btn .av.sm { line-height: 1; padding: 0; }
 
 /* ---- chart lab ---- */
 .cl-tabs { display: flex; flex-wrap: wrap; width: max-content; max-width: 100%; margin: 4px 0 16px; } .cl-tabs button { padding: 8px 14px; font-size: var(--fs-14); }
@@ -294,8 +289,6 @@ div.dn { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items
 .ddm.wide { width: min(820px, calc(100vw - 48px)); left: -90px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 14px; padding: 14px; } .ddm.wide.open, .dd:hover .ddm.wide, .dd:focus-within .ddm.wide { display: grid; }
 .ddg { display: grid; align-content: start; gap: 2px; } .ddt { font: 700 var(--fs-12) var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); padding: 4px 12px 6px; }
 .ddm .ddg a { padding: 9px 10px; } .ddm small { display: block; font-size: var(--fs-12); color: var(--faint); font-weight: 400; margin-top: 1px; }
-.topnav { gap: 4px; } .topnav > a, .topnav .ddb { padding: 8px 12px; border-radius: var(--r-ctl); opacity: 1; } .topnav > a:hover, .topnav .ddb:hover { background: var(--gold-soft); }
-.mnav .mg { display: grid; padding: 6px 0 10px; border-bottom: 1px solid var(--border); } .mnav .mg:last-child { border-bottom: 0; } .mnav .mt { font: 700 var(--fs-12) var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); padding: 6px 4px 2px; } .mnav .mg a { border-bottom: 0; padding: 9px 4px; }
 .fcols5 { grid-template-columns: 1.7fr repeat(4, minmax(0, 1fr)); gap: 28px; } .fbrand p { margin: 0 0 12px; font-size: var(--fs-14); line-height: 1.6; color: var(--muted); max-width: 34ch; } @media (max-width: 900px) { .fcols5 { grid-template-columns: 1fr 1fr 1fr; } .fbrand { grid-column: 1 / -1; } } @media (max-width: 560px) { .fcols5 { grid-template-columns: 1fr 1fr; } }
 .fcta .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
 
@@ -414,7 +407,7 @@ table.sr-only { display: block; max-width: 1px; max-height: 1px; contain: strict
 /* Slim footer (home page) */
 .fslim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding: 28px 0 20px; border-bottom: 1px solid var(--border); }
 .fslim h2 { margin: 10px 0 0; font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); } .fslim .lg-mark { height: 48px; }
-.fslim nav { display: flex; flex-wrap: wrap; gap: 8px 22px; } .fslim nav a { color: var(--muted); text-decoration: none; font-size: var(--fs-14); } .fslim nav a:hover { color: var(--text); text-decoration: underline; }
+/* the slim footer's links sit under its rule since task #549: styles/social-follow.css (.fslim-nav) */
 
 /* "Show the other N companies": the first rows stay in view, the rest open in place (9 Nov 2026 pages update) */
 .rc-more { margin-top: 8px; } .rc-more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: 600 var(--fs-14) var(--sans); }

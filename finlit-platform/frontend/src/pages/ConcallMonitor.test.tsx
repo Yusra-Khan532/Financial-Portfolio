@@ -209,8 +209,8 @@ describe("Concall Monitor", () => {
   });
 
   it("the menu lists the page under News & events, after Results (task #330: one page), marked new", async () => {
-    const { SECTIONS, isNew } = await import("../lib/nav");
-    const items = SECTIONS.find((s) => s.id === "news")!.groups.flatMap((g) => g.items);
+    const { HEADER_MENUS, isNew } = await import("../lib/nav");
+    const items = HEADER_MENUS.find((m) => m.id === "news")!.cols.flat().flatMap((g) => g.items);
     const at = items.findIndex((x) => x.to === "/concalls");
     expect(items[at - 1].to).toBe("/results");
     expect(items[at].label).toBe("Concall monitor");

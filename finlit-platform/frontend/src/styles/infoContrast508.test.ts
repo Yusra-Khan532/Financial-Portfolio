@@ -9,9 +9,9 @@ const rule = (text: string, sel: string) => { const i = text.indexOf("\n" + sel 
 
 // [file, selector] of every (i) button's resting style
 const ALL: [string, string][] = [
-  ["styles/finlit.css", ".info"], ["discovery/discover.css", ".dsc-ib"], ["styles/prism-card.css", ".pai2-i"], ["styles/fundcompare492.css", ".fcx .info"],
+  ["styles/finlit.css", ".info"], ["discovery/discover.css", ".dsc-ib"], ["styles/prism-card.css", ".pai2-i"], ["styles/fundcompare548.css", ".mfc .mfc-ib"],
   ["styles/task374.css", ".mf-na-i"], ["styles/qbuilder.css", ".qbv .info"], ["styles/revenue-cash.css", ".rcx-i"], ["styles/presets.css", ".psx-i"],
-  ["styles/presets.css", "button.psx-i"], ["styles/nav43.css", ".nv-i"], ["styles/sectors-pack.css", ".sp-i"], ["styles/dth.css", ".dth-i"], ["styles/tools.css", ".ddq-b"],
+  ["styles/presets.css", "button.psx-i"], ["styles/nav43.css", ".nv-i"], ["styles/sectors-pack.css", ".sp-i"], ["styles/dth.css", ".dth-i"],
 ];
 
 describe("task #508: every i button reads clearly", () => {
@@ -26,8 +26,8 @@ describe("task #508: every i button reads clearly", () => {
     if (sel !== ".dth-i") expect(r).toMatch(/color: var\(--ui-info-ink\)/);   // Discover themes' i already used the full text colour
     expect(r).not.toMatch(/color: var\(--faint\)/);
   });
-  it("the dropdown menu's i is no longer dimmed to 75% at rest", () => {
-    expect(rule(css("styles/tools.css"), ".ddq-b")).toMatch(/opacity: 1;/);
+  it("task #553: the old header menus' i (.ddq-b) is gone with them; the one header shows a row's line in its footer line", () => {
+    expect(css("styles/tools.css")).not.toMatch(/\.ddq-b/);
   });
   it("no other (i) button style is left on the faint colours", () => {
     for (const [f, sel] of ALL) expect(rule(css(f), sel)).not.toMatch(/border: 1px solid var\(--border(-strong)?\)[;,]/);

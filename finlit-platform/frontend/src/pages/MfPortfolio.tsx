@@ -70,6 +70,7 @@ import "../mf/pack/spacing389.css";   // task #389 (file 40 v4, Part D): the pag
 import { PLAN_FOR_FUND_PORTFOLIO, PLAN_FOR_PRISM } from "../lib/planGates";
 import { PageTabs } from "../components/PageTabs";
 import { planName } from "../lib/planNames";
+import { AiSummaryCard } from "../swot/AiSummaryCard";   // task #551: the AI summary (SWOT) of the member's own funds
 
 const errText = (e: unknown) => ((e as { body?: { detail?: string } })?.body?.detail) || (e instanceof Error ? e.message : "Something went wrong. Please try again.");
 
@@ -397,6 +398,9 @@ export function MfPortfolioPage() {
         {book.err && <p className="pfx-warn" role="alert">{book.err}</p>}
         {/* task #493 (A2, B3): the import goes to the "Add to" platform, and the page then opens that platform with the funds just imported */}
         {importing && <section className="sp-sec mfp-import" aria-label="Import a file"><ImportFile pf={goTo} pfName={pfName(goTo)} onDone={(m, to) => { toast(m); setImporting(false); setCur(pfList.length > 1 ? to : "all"); }} /></section>}
+        {/* task #551: the AI summary card at the top, above the funds table, over every platform's funds (Overall / Mutual funds / Stocks tabs) */}
+        {silver && <AiSummaryCard start="mf" sig={(qAll.data?.holdings ?? []).map((h) => `${h.id}:${h.units ?? ""}:${h.lots.length}`).join("|")}
+          addAction={<button type="button" className="btn" onClick={() => setImporting(true)}>Import a statement</button>} />}
 
         {q.isPending && silver && <div className="sp-sec" aria-busy="true"><b>Loading your funds…</b></div>}
         {q.isError && <div className="sp-sec" role="alert"><b>Your funds could not be loaded</b><p>{errText(q.error)}</p><button className="btn" onClick={() => q.refetch()}>Try again</button></div>}
