@@ -94,7 +94,7 @@ describe("the bar: logo, widths, theme, labels (points 1, 6 to 12)", () => {
   it("the seven menus in order, then the search, Ask FinLit AI, Word of the Day, the divider, the theme and Sign in / Start free for a visitor", () => {
     show("/");
     expect([...document.querySelectorAll(".flh-mb")].map((b) => b.textContent)).toEqual(["My portfolio", "Research", "Markets", "Results & news", "MF & ETF", "Plans", "More"]);
-    expect(document.querySelector(".flh-mb")!.textContent).not.toMatch(/Pricing|Funds$/);
+    for (const b of document.querySelectorAll(".flh-mb")) expect(b.textContent).not.toMatch(/^(?:Pricing|Funds)$/);   // no old "Pricing" link or "Funds" menu
     const right = document.querySelector(".flh-right")!;
     const parts = [...right.children].map((c) => (c.getAttribute("aria-label") ?? c.textContent)!.replace(/^Word of the Day.*/, "Word of the Day") || c.className);
     expect(parts).toEqual(["Ask FinLit AI", "Word of the Day", "flh-div", "Switch to dark theme", "Sign in", "Start free"]);
