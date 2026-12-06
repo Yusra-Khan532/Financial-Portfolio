@@ -20,6 +20,7 @@ from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
 from .normalize.glossary import TERMS
+from .report_format import day_text
 
 _SITE_ROOT = "https://finlitventures.com"
 BRAND = "FinLit"
@@ -398,7 +399,7 @@ def render_fund(base: str, code: int, row: Dict[str, Any]) -> Rendered:
     if len(title) > 70:
         title = f"{name[:46].rsplit(' ', 1)[0].rstrip(' &,-')} NAV and Returns | {BRAND}"      # cut at a whole word
     nav = row.get("nav")
-    nav_txt = f"Latest NAV Rs {nav:,.4f} on {row['nav_date'].isoformat()}." if nav and row.get("nav_date") else "The latest NAV is not available yet."
+    nav_txt = f"Latest NAV Rs {nav:,.4f} on {day_text(row['nav_date'])}." if nav and row.get("nav_date") else "The latest NAV is not available yet."
     desc = f"{name}: {cat} from {amc}. {nav_txt} Returns, risk and holdings described from public data. Information only, not investment advice."
     if len(desc) > 160:
         desc = desc[:157].rsplit(" ", 1)[0] + "..."
