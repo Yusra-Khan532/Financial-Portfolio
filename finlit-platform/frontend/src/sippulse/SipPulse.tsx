@@ -38,7 +38,7 @@ export function SipPulsePage() {
           <div className="state card" role="alert"><h2>SIP Pulse is unavailable right now</h2><p>The figures could not be fetched. Please try again in a moment.</p>
             <button className="btn" onClick={() => q.refetch()}>Try again</button></div>
         ) : !d ? (
-          <div aria-busy="true" aria-label="Loading SIP Pulse"><div className="skeleton" style={{ height: 120, borderRadius: 12 }} /><div className="skeleton" style={{ height: 420, borderRadius: 12, marginTop: 16 }} /></div>
+          <div aria-busy="true" aria-label="Loading SIP Pulse"><div className="skeleton" style={{ height: 120, borderRadius: "var(--r-ctl)" }} /><div className="skeleton" style={{ height: 420, borderRadius: "var(--r-ctl)", marginTop: 16 }} /></div>
         ) : <Body d={d} />}
       </div>
     </>

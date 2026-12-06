@@ -259,7 +259,7 @@ export function mountSipPulse(host, data, opts = {}) {
   <text x="${m.l - 10}" y="${yy + 4}" text-anchor="end" class="spl-lab">${esc(c.n)}</text>
   <line class="spl-dl" x1="${x(c.s)}" x2="${x(c.o)}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="3" stroke-linecap="round" pathLength="1"/>
   <circle cx="${x(c.s)}" cy="${yy}" r="4" fill="${C.card}" stroke="${C.t2}" stroke-width="2"/><circle class="spl-dot" cx="${x(c.o)}" cy="${yy}" r="5.5" fill="${col}" stroke="${C.card}" stroke-width="2"/>
-  <text x="${w - m.r + 8}" y="${yy + 4}" style="fill:${d >= 0 ? C.posL : C.weakL};font-weight:600">${d >= 0 ? "+" : MINUS}${inr(Math.abs(d))}</text></g>`;
+  <text x="${w - m.r + 8}" y="${yy + 4}" class="spl-w6" style="fill:${d >= 0 ? C.posL : C.weakL}">${d >= 0 ? "+" : MINUS}${inr(Math.abs(d))}</text></g>`;
     });
     el.innerHTML = s + "</svg>";
   }
@@ -332,7 +332,7 @@ export function mountSipPulse(host, data, opts = {}) {
       { l: "Hybrid fund net inflow", v: nm(M.hybrid) ? NA : cr(M.hybrid), s: M.hybridPrev == null ? "" : `after ${cr(M.hybridPrev)} in ${esc(pmoFull)}`, g: "hyb", sp: tail("hybrid") }]]];
   function tile(t) {
     const cnt = t.c ? `data-count="${t.c[0]}" data-dec="${t.c[1]}" data-pre="${t.c[2]}" data-suf="${t.c[3]}"` : "";
-    return `<div class="spl-kpi${t.warn ? " spl-warn" : ""}${t.na ? " spl-na" : ""}"><div class="spl-kl">${esc(t.l)}${ib(t.g)}</div><div class="spl-kvrow"><div class="spl-kv"${t.small ? ' style="font-size:17px"' : ""}><span ${cnt}>${t.v}</span></div>${t.sp ? spark(t.sp, t.warn ? C.warn : C.mint) : ""}</div><div class="spl-ks">${t.d != null ? dir(t.d, t.inv) : ""}${t.s}</div></div>`;
+    return `<div class="spl-kpi${t.warn ? " spl-warn" : ""}${t.na ? " spl-na" : ""}"><div class="spl-kl">${esc(t.l)}${ib(t.g)}</div><div class="spl-kvrow"><div class="spl-kv${t.small ? " spl-kvs" : ""}"><span ${cnt}>${t.v}</span></div>${t.sp ? spark(t.sp, t.warn ? C.warn : C.mint) : ""}</div><div class="spl-ks">${t.d != null ? dir(t.d, t.inv) : ""}${t.s}</div></div>`;
   }
 
   // ------------------------------------------------------------------------------------------ numbers most people miss
@@ -551,7 +551,7 @@ export function mountSipPulse(host, data, opts = {}) {
       const tip = `<b>${esc(r.s)}</b><div class="spl-trow"><span>1-year, size-weighted</span><b>${pc(r.r1)}</b></div>${r.hi != null ? `<div class="spl-trow"><span>Highest fund</span><b>${pc(r.hi)}</b></div><div class="spl-trow"><span>Lowest fund</span><b>${pc(r.lo)}</b></div>` : ""}`;
       s += `<g class="spl-db spl-rk" data-act="spick" data-v="${esc(r.s)}" data-tip="${esc(tip)}" style="--d:${i * 30}ms"><rect x="0" y="${yy - rowH / 2}" width="${w}" height="${rowH}" fill="transparent" class="spl-rowbg"/><text x="${m.l - 8}" y="${yy + 4}" text-anchor="end" class="spl-lab">${esc(shortS(r.s))}</text>
   ${r.hi != null ? `<line x1="${x(r.lo)}" x2="${x(r.hi)}" y1="${yy}" y2="${yy}" stroke="${C.t3}" stroke-width="1.5" opacity=".6"/>` : ""}<line class="spl-dl" x1="${x(0)}" x2="${x(r.r1)}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="8" pathLength="1"/>
-  <text x="${w - m.r + 8}" y="${yy + 4}" style="fill:${r.r1 < 0 ? C.weakL : C.posL};font-weight:600">${pc(r.r1)}</text></g>`;
+  <text x="${w - m.r + 8}" y="${yy + 4}" class="spl-w6" style="fill:${r.r1 < 0 ? C.weakL : C.posL}">${pc(r.r1)}</text></g>`;
     });
     el.innerHTML = s + "</svg>";
   }
