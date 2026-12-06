@@ -43,7 +43,7 @@
 /* Console > World sources (Part 22, components/admin/WorldSourcesAdmin.tsx). */
 .wd-adm { display: flex; flex-direction: column; gap: 16px; }
 .wd-adm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.wd-adm-head h3 { margin: 0; font-family: var(--font-mono, monospace); font-size: var(--fs-16); overflow-wrap: anywhere; }
+.wd-adm-head h3 { margin: 0; font-family: var(--font-mono, monospace); font-size: var(--ui-fs-h3); overflow-wrap: anywhere; }
 .wd-adm-head .btn { margin-left: auto; }
 .wd-adm-serving, .wd-adm-tried { margin: 8px 0 0; font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
 .wd-adm-tried { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
