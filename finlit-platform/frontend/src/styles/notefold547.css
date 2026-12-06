@@ -1,0 +1,15 @@
+/* Task #547: the shared "How to read this table" drop-down (components/NoteFold.tsx) for the long reading notes under a table. Closed on arrival: one
+   quiet row with the title, a line saying what is inside, and Show / Hide with a chevron. Every rule is under .nf547, so nothing else on a page changes. */
+.nf547 { margin: 10px 0 0; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); }
+.nf547 .nf547-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 6px 6px 12px; }
+.nf547 .nf547-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nf547 .nf547-t b { font: 600 var(--fs-14)/1.35 var(--sans); color: var(--text); }
+.nf547 .nf547-hint { font: 400 var(--fs-13)/1.4 var(--sans); color: var(--muted); }
+.nf547 .nf547-btn { flex: none; gap: 6px; padding: 0 12px; text-decoration: none; }
+.nf547 .nf547-btn:hover { border-color: var(--gold); }
+.nf547 .nf547-chev { width: 16px; height: 16px; flex: none; transition: transform .15s ease; }
+.nf547[data-open] .nf547-chev { transform: rotate(180deg); }
+.nf547 .nf547-body { padding: 0 12px 10px; border-top: 1px solid var(--border); }
+.nf547 .nf547-body[hidden] { display: none; }
+.nf547 .nf547-body > p { margin: 8px 0 0; font: 400 var(--fs-13)/1.55 var(--sans); color: var(--muted); max-width: 78ch; }
+@media (prefers-reduced-motion: reduce) { .nf547 .nf547-chev { transition: none; } }
