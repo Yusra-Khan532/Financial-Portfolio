@@ -86,7 +86,8 @@ def test_tailwinds_counts_four_facts():
 
 # ---------------------------------------------------------------------------------------------------------------- the six screens
 def test_six_sectors_screens_on_advanced_only_with_words_and_i_notes():
-    assert [p.id for p in SECTOR_ADV] == ["sector-leaders-leading", "sector-rebound-leaders", "sector-early-leaders", "sector-setups-behind", "sector-turning-up", "sector-results-leading"]
+    assert [p.id for p in SECTOR_ADV] == ["sector-strong-healthy",      # task #555 (pack v6, part B): the first card of the group
+                                          "sector-leaders-leading", "sector-rebound-leaders", "sector-early-leaders", "sector-setups-behind", "sector-turning-up", "sector-results-leading"]
     assert [p.id for p in ALL if p.group == "sectors"] == [p.id for p in SECTOR_ADV]
     for p in SECTOR_ADV:
         assert p.group == "sectors" and p.tab == "advanced" and p.card_text and p.how_it_works and len(p.about) == 2 and len(p.about[1]) == 3, p.id

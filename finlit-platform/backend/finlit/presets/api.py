@@ -437,9 +437,42 @@ async def listing(request: Request):
                     card["rulesUpdated"] = True      # the card shows "rules updated", never "+N joined", on that day
                 else:
                     card["joined"] = j
-    return _json({"tab": tab, "asOf": as_of, "groups": [{"id": g, "name": n, "featured": g in FEATURED_GROUPS, "presets": by_group[g], **GROUP_EXTRA.get(g, {}),
-                                                         "isNew": _new_since(GROUP_ADDED.get(g))}
-                                                        for g, n in GROUPS if by_group[g]]})
+    market = await _kept(store, "market_line") if gold else None      # task #555: the broad market line over the Sectors and Momentum cards (Gold, like the counts)
+    return _json({"tab": tab, "asOf": as_of, "market": market if isinstance(market, dict) else None,
+                  "groups": [{"id": g, "name": n, "featured": g in FEATURED_GROUPS, "presets": by_group[g], **GROUP_EXTRA.get(g, {}),
+                              "isNew": _new_since(GROUP_ADDED.get(g))}
+                             for g, n in GROUPS if by_group[g]]})
+
+
+# Task #555 (pack v6): what the nightly job keeps in preset_meta for the page (the lists each company is on, the broad market line), read at most once a minute
+_KEPT: Dict[str, tuple] = {}
+KEPT_TTL = 60.0
+NOT_ALSO_ON = ("gainers-day", "gainers-week", "gainers-month")      # A8: Top gainers is not counted in "Also on"
+
+
+async def _kept(store, key: str):
+    import time
+    hit = _KEPT.get(key)
+    if hit and time.monotonic() - hit[0] < KEPT_TTL:
+        return hit[1]
+    try:
+        v = await service.read_kept(store, key)
+    except Exception:
+        log.warning("preset_meta %s not read", key, exc_info=True)
+        return hit[1] if hit else None
+    _KEPT[key] = (time.monotonic(), v)
+    return v
+
+
+def with_also_on(rows: List[dict], pid: str, kept) -> None:
+    """Task #555 (pack v6, A8 "Also on"): each row's `also_on`, the ids of the other ready-made lists the company is on today (registry order), leaving
+    out the list shown and Top gainers; [] when none. Nothing is added while no night has kept the map (the page then shows no figure)."""
+    by = (kept or {}).get("by") if isinstance(kept, dict) else None
+    if not isinstance(by, dict):
+        return
+    for r in rows:
+        if isinstance(r, dict):
+            r["also_on"] = [x for x in by.get(r.get("symbol"), []) if x != pid and x not in NOT_ALSO_ON]
 
 
 # Task #243 (pack v4): the Sectors tab (Advanced only) has a one-line intro over its cards with an i. Task #542 item 17: its NEW tag follows the one
@@ -861,6 +894,8 @@ async def detail(request: Request, pid: str):
     except Exception:      # the summary then reads only the screen's own rows
         table = None
     body = _page(request, body, table)
+    if p.kind not in ("themes", "gainers"):
+        with_also_on(body.get("rows") or [], p.id, await _kept(request.app.state.store, "also_on"))
     await service.log_usage(request.app.state.store, p.id, "open")
     return _json({k: v for k, v in body.items() if k not in API_ONLY})
 

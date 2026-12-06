@@ -19,7 +19,8 @@ router = APIRouter(prefix="/api/screener/selfcheck")
 KEY = "presets:selfcheck:v2"
 TTL = 300
 # the same words live_check.py treats as model detail in a screen's texts
-LEAK = re.compile(r"cut-?off|percentile|weighted|\bfrom \d+ to \d+\b|view is -?\d+ or more|\b\d+ or more\b(?! ?(Cr|crore|%|companies|years|quarters|sessions|days))", re.I)
+# (task #555: a rupee amount, "priced ₹30 or more", is a plain rule like "Rs 1,000 Cr or more", not model detail)
+LEAK = re.compile(r"cut-?off|percentile|weighted|\bfrom \d+ to \d+\b|view is -?\d+ or more|(?<!₹)\b\d+ or more\b(?! ?(Cr|crore|%|companies|years|quarters|sessions|days))", re.I)
 
 
 def _check(cid: str, name: str, failing: List[str]) -> Dict[str, Any]:
@@ -51,7 +52,8 @@ async def run(request: Request) -> Dict[str, Any]:
             cnt_bad.append(f"{p.id}: {type(exc).__name__}")
             continue
         rows = body.get("exportRows") or body.get("rows") or []
-        asofs.add(body.get("asOf"))
+        if not p.fresh_sectors:     # task #555 (SPEC B3): a list held back for an old sector reading keeps its own date on purpose ("List as on")
+            asofs.add(body.get("asOf"))
         if card is not None and card.get("count") != body.get("count"):
             cnt_bad.append(f"{p.id}: card {card.get('count')} vs served {body.get('count')}")
         if p.kind not in ("themes",):

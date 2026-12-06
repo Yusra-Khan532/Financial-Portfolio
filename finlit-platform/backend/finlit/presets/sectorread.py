@@ -142,6 +142,16 @@ def load(rel: Optional[Path] = None) -> Optional[Dict[str, Any]]:
         return None
 
 
+def board_date(rel: Optional[Path] = None) -> Optional[str]:
+    """Task #555: the date of the live Sector Pulse board alone (the presets job's probe asks it), or None. Never raises."""
+    try:
+        rel = rel or sd.live_release()
+        board = sd.read_json(rel / "sectors" / "_board.json") if rel is not None else None
+        return str(board.get("date")) if isinstance(board, dict) and board.get("date") else None
+    except Exception:
+        return None
+
+
 def apply_labels(reading: Optional[Dict[str, Any]], labels: Optional[Dict[str, Optional[str]]]) -> int:
     """Task #409: the peer label (sr_peer, and sr_lead, which the four sector screens filter on) from the weekly record, the label the rest of the site
     shows, instead of the sector build's own. `labels` is symbol -> 'Leader' | 'In line' | 'Laggard' (None: no label); a company with no stored row has
