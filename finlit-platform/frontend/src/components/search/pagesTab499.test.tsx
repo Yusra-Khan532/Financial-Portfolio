@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Task #499 (developer file 43, Part I): the search box's Pages tab. Between News and Global with a NEW tag; Ctrl K opens All, Ctrl / opens Pages;
-// nothing typed: every page under its section's heading, its line as the second line, no PAGE tag, the footer counting the pages (48: task #550's SIP Pulse and task #553's Markets today);
+// nothing typed: every page under its section's heading, its line as the second line, no PAGE tag, the footer counting the pages (49: task #550's SIP Pulse, task #553's Markets today and task #568's Global Desk sources);
 // the All tab: a PAGES section (4 suggested pages; while typing up to 6 matches, with the section name and the PAGE tag); "xirr" + Enter opens XIRR calculator.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -35,19 +35,19 @@ describe("search: the Pages tab", () => {
     open();
     expect(screen.getByRole("tab", { name: /Pages/ }).textContent).toBe("PagesNew");
   });
-  it("nothing typed: 48 pages (task #484: the XIRR calculator is off the menus; task #535: the News Journal added; task #550: SIP Pulse added; task #553: Markets today added) under their section headings, each with its line; no PAGE tag; the footer says 48 pages; its own placeholder", () => {
+  it("nothing typed: 49 pages (task #484: the XIRR calculator is off the menus; task #535: the News Journal added; task #550: SIP Pulse added; task #553: Markets today added; task #568: Global Desk sources added) under their section headings, each with its line; no PAGE tag; the footer says 49 pages; its own placeholder", () => {
     const { container } = open("pages");
     expect(screen.getByRole("tab", { name: /Pages/ }).getAttribute("aria-selected")).toBe("true");
     expect((container.querySelector(".gs-q") as HTMLInputElement).placeholder).toBe("Find a page: screener, XIRR, results…");
     const rows = [...container.querySelectorAll(".gs-row.k-page")];
-    expect(rows).toHaveLength(48);
+    expect(rows).toHaveLength(49);
     expect(rows.map((r) => r.querySelector(".gs-t")!.textContent)).not.toContain("XIRR calculator");
     expect([...container.querySelectorAll(".gs-h span")].map((h) => h.textContent)).toEqual(["My portfolio & watchlists", "Find stocks", "Analyse a company", "Sectors", "Compare & chart", "Valuation & SIP calculators",
       "Markets & economy", "Results, IPO & news", "Mutual funds & ETFs", "Learn", "Apps & add-ons"]);
     expect(rows[0].querySelector(".gs-t")!.textContent).toBe("All my investments");
     expect(rows[0].querySelector(".gs-sub")!.textContent).toBe("Your shares, mutual funds and ETFs together, looked through to the companies inside");
     expect(container.querySelector(".gs-row.k-page .gs-tag")).toBeNull();
-    expect(container.querySelector(".gs-src")!.textContent).toBe("48 pages");
+    expect(container.querySelector(".gs-src")!.textContent).toBe("49 pages");
     // the preview: the page's name, section, full line and the gold Open button
     expect(container.querySelector(".gs-pre-page")!.textContent).toBe("All my investmentsMy portfolio & watchlistsYour shares, mutual funds and ETFs together, looked through to the companies insideOpen All my investments →");
   });
