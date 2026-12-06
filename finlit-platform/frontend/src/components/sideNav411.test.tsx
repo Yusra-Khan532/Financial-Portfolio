@@ -40,7 +40,7 @@ describe("task #411 bug 2: one current page in the menu on the sector pages", ()
   it("the side menu's flyout agrees", () => {
     localStorage.setItem(ALL_PAGES_KEY, "closed");
     render(<MemoryRouter initialEntries={["/sectors/rotation"]}><Routes><Route element={<AppShell />}><Route path="*" element={<p>page</p>} /></Route></Routes></MemoryRouter>);
-    fireEvent.click(screen.getByRole("button", { name: "Markets & economy" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sectors" }));   // task #553: the sector pages have their own group
     expect([...document.querySelectorAll('.nv-fly a[aria-current="page"]')].map((a) => a.textContent)).toEqual(["Sector Rotation"]);
   });
   it("the header's menus (lib/nav isHere) agree", () => {

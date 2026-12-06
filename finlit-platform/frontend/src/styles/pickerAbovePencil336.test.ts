@@ -9,7 +9,7 @@ const read = (f: string) => readFileSync(join(__dirname, f), "utf8").replace(/\/
 const z = (css: string, sel: string) => { const i = css.indexOf(sel + " {"); expect(i, sel).toBeGreaterThan(-1); return +(/z-index:\s*(\d+)/.exec(css.slice(i, css.indexOf("}", i)))?.[1] ?? NaN); };
 
 describe("company picker above the chart's pencil (task #336)", () => {
-  const adv = read("advcharts.css"), dl = read("drawlayer.css"), site = read("finlit.css");
+  const adv = read("advcharts.css"), dl = read("drawlayer.css"), flh = read("flh.css");
   it("lifts the picker while its Filters panel or list is open", () => {
     expect(adv).toMatch(/\.adv-combo:has\(\.sf-panel, ul\)\s*\{[^}]*z-index:\s*20/);
     expect(adv).toMatch(/\.adv-combo\s*\{[^}]*position:\s*relative/);
@@ -17,6 +17,9 @@ describe("company picker above the chart's pencil (task #336)", () => {
   it("sits above every draw-layer piece and below the header", () => {
     const lifted = 20;
     for (const s of [".dl-svg", ".dl-bar", ".dl-text", ".dlm"]) expect(z(dl, s), s).toBeLessThan(lifted);
-    expect(z(site, ".top")).toBeGreaterThan(lifted);
+    // task #553: the one header (styles/flh.css) sits on the site's header layer, --z-header (40)
+    expect(flh).toMatch(/^\.flh \{[^}]*z-index: var\(--z-header, 40\)/m);
+    expect(read("overlay.css")).toMatch(/--z-header: 40;/);
+    expect(40).toBeGreaterThan(lifted);
   });
 });

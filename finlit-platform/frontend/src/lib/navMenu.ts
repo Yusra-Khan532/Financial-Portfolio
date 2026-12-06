@@ -17,6 +17,7 @@ export const SECTION_ICON: Record<string, string> = {
   compare: "M4 17l5-5 4 3 7-8 M14 7h6v6",
   calc: "M6 3h12v18H6z M9 7h6 M9 12h.01 M12 12h.01 M15 12h.01 M9 16h.01 M12 16h.01 M15 16h.01",
   markets: "M3 12h4l3-7 4 14 3-7h4",
+  sectors: "M4 19V9 M9 19V5 M14 19v-7 M19 19v-4 M3 19h18",   // task #553: the Sectors group (Sector Pulse, Sector Rotation)
   news: "M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4",
   funds: "M12 3v9h9 M20.5 14A9 9 0 1 1 10 3.5",
   learn: "M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z",
@@ -51,7 +52,7 @@ export const HELP: MenuSection = { id: "help", title: "Help and feedback", line:
   { to: "#share-feedback", label: "Share feedback", sub: "Help us build a smarter FinLit", icon: "pencil", gid: "help", action: "feedback" },
 ] };
 
-/** The ten page sections in the pack's order (data/pages.json groups 2 to 11), then Help. Dashboard is its own item (no menu). */
+/** The page sections in the pack's order (data/pages.json groups 2 to 11; task #553 added Sectors after Analyse a company), then Help. Dashboard is its own item (no menu). */
 export const SECTIONS: MenuSection[] = MENU.map((g) => ({ id: g.id, title: g.title, line: g.line, short: g.short, pages: g.items.map((it) => ({ ...it, gid: g.id })) }));
 export const RAIL: MenuSection[] = [...SECTIONS, HELP];
 export const sectionById = (id: string): MenuSection | undefined => RAIL.find((s) => s.id === id);
@@ -98,27 +99,9 @@ export function currentPage(path: string): string | null {
   return isHere(path, DASHBOARD) ? DASHBOARD.to : null;
 }
 
-/** The top bar (pack Part F): seven items after the logo; Help is not in it (Raise a Query and Share feedback stay in the account menu). */
-export type TopItem = { id: string; label: string; to?: string; cols: string[] };
-export const TOP_BAR: TopItem[] = [
-  { id: "dash", label: "Dashboard", to: DASHBOARD.to, cols: [] },
-  { id: "mine", label: "My portfolio", cols: ["mine"] },
-  { id: "research", label: "Research", cols: ["find", "company", "compare", "calc"] },
-  { id: "markets", label: "Markets", cols: ["markets"] },
-  { id: "news", label: "Results & news", cols: ["news"] },
-  { id: "funds", label: "Funds", cols: ["funds"] },
-  { id: "learnapps", label: "Learn & apps", cols: ["learn", "apps"] },
-];
-/** When the bar does not fit (pack Part F): Funds and Learn & apps fold into More, a three-column menu. */
-export const TOP_MORE: TopItem = { id: "more", label: "More", cols: ["funds", "learn", "apps"] };
-export const TOP_FOLDED = ["funds", "learnapps"];
-export const topItemHere = (item: TopItem, path: string) => {
-  const s = sectionOf(path);
-  return item.id === "dash" ? s === "dash" : !!s && item.cols.includes(s);
-};
-
-/** Hover timings (pack Part D, E and F; reference/hover-intent.js). */
-export const TIMING = { openSide: 110, openTop: 120, restPreview: 150, restSlop: 5, scrollQuiet: 200, close: 300, tipHide: 160 } as const;
+/** Hover timings (pack Part D, E and F; reference/hover-intent.js). Task #553 (HEADER-SPEC "Menus"): the header's menus ("top:" ids) open after 90 ms,
+ *  close 160 ms after the pointer leaves the button and the panel, and ignore a click within 450 ms of a hover-open; the side menu keeps its own. */
+export const TIMING = { openSide: 110, openTop: 90, closeTop: 160, clickGuard: 450, restPreview: 150, restSlop: 5, scrollQuiet: 200, close: 300, tipHide: 160 } as const;
 
 /** Where a flyout goes: 8px right of the panel, its top 14px above the item's top, kept 70px from the window's top and 14px from its bottom (pack Part D). */
 export function placeFlyout(item: { top: number; right: number }, height: number, viewportH: number, o: { gap?: number; top?: number; bottom?: number } = {}) {

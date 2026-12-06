@@ -11,7 +11,7 @@ import { resolve } from "node:path";
 
 vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui")>()), useUI: () => ({ toast: () => undefined }) }));
 import { RATIO_DISCLAIMER_LEAD, RATIO_DISCLAIMER_REST, SharpeRatioCalculator, SortinoRatioCalculator, defaults, fromQuery, readRate, toQuery, work } from "./RiskRatioCalculators";
-import { MENU, SECTIONS, SIBLINGS } from "../lib/nav";
+import { HEADER_MENUS, MENU, SIBLINGS } from "../lib/nav";
 import { HUBS, TOOL_GROUPS, toolsForPage } from "../lib/mobileNav";
 import { PAGE_FAQS } from "../content/pageFaqs";
 import { faqForPath } from "../lib/pageFaqs";
@@ -172,9 +172,9 @@ describe("task #474: where the two calculators are listed", () => {
   it("on /tools (built from the same groups), in the footer's Research column, and under the All tools chip", () => {
     const tools = TOOL_GROUPS.find((g) => g.title === "Valuation & SIP calculators")!.items.map((i) => i.to);
     expect(tools).toEqual(expect.arrayContaining([SHARPE, SORTINO]));
-    const research = SECTIONS.find((s) => s.id === "research")!.groups.flatMap((g) => g.items.map((i) => i.to));
+    const research = HEADER_MENUS.find((m) => m.id === "research")!.cols.flat().flatMap((g) => g.items.map((i) => i.to));
     expect(research).toEqual(expect.arrayContaining([SHARPE, SORTINO]));
-    expect(src("components/Layout.tsx")).toMatch(/\{ title: "Research", items: pick\("research"\) \}/);   // the footer's Research column is that section
+    expect(src("components/Layout.tsx")).toMatch(/\{ title: "Research", items: once\(pick\("research"\)\) \}/);   // the footer's Research column is that section (task #553: the header's Research menu)
     const all = HUBS.discover.find((c) => c.to === "/tools")!;
     expect(all.also).toEqual(expect.arrayContaining([SHARPE, SORTINO]));
   });

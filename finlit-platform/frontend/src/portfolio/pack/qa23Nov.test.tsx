@@ -75,10 +75,11 @@ describe("item 15: several alerts at once are one card", () => {
 });
 
 describe("item 20: a menu row keeps room for its (i)", () => {
-  it("the row's link keeps 40px on the right even inside a titled group (.ddm .ddg a sets 10px)", () => {
-    const css = readFileSync(resolve(__dirname, "../../styles/tools.css"), "utf8");
-    expect(css).toMatch(/\.ddm \.ddg \.ddr > a \{ padding-right: 40px; \}/);
-    expect(css).toMatch(/\.ddr > a b \{ white-space: normal;/);   // a long label wraps inside the row
+  // task #553: the header menus' rows have no (i) any more (the line is in the panel's footer line); a long label still wraps inside its row
+  it("a long label wraps inside the row of the one header's menus", () => {
+    const css = readFileSync(resolve(__dirname, "../../styles/flh.css"), "utf8");
+    expect(css).toMatch(/\.flh \.flh-il \{ display: flex; align-items: center; flex-wrap: wrap;[^}]*min-width: 0;/);
+    expect(readFileSync(resolve(__dirname, "../../styles/tools.css"), "utf8")).not.toMatch(/\.ddr > a/);
   });
 });
 
