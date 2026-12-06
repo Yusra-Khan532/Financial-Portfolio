@@ -295,6 +295,15 @@ class Store:
         except Exception:
             log.exception("candles_5m: the hypertable could not be set up; it stays a plain table and lab-candles prunes it")
 
+    @staticmethod
+    async def _plan_per_call(conn) -> None:
+        """For the rest of this transaction every statement is planned with its own values (6 Dec 2026). asyncpg runs each SQL text as a prepared
+        statement, and after five runs Postgres may switch it to a generic plan, where `symbol = $1` is no longer a known value: TimescaleDB then cannot
+        narrow a DELETE on compressed price_daily days to that company's segments and unpacks the whole table. Past 100,000 rows it refuses
+        (tuple decompression limit). The prune's sixth batch of companies failed this way every night (445,389 rows unpacked). With a plan per call,
+        only the companies named are unpacked. SET LOCAL: it ends with the transaction, nothing else on the connection changes."""
+        await conn.execute("SET LOCAL plan_cache_mode = force_custom_plan")
+
     async def _compress_prices(self, conn) -> None:
         """Daily prices older than COMPRESS_AFTER days are kept compressed (TimescaleDB columnstore, one segment per company, newest day first): usually
         80 to 90% smaller, and every query reads them as before. TimescaleDB's own background job compresses each chunk once it is old enough. Set once,
@@ -701,6 +710,7 @@ class Store:
                 for i, t in enumerate(daily["t"]) if (d := date.fromisoformat(t)) >= since]
         if not rows:
             return 0
+        await self._plan_per_call(conn)   # the look-up and delete below name one company: only its compressed days are touched, on every save
         await conn.execute("CREATE TEMP TABLE IF NOT EXISTS _prices (LIKE price_daily) ON COMMIT DROP")
         await conn.copy_records_to_table("_prices", records=rows)
         written = await conn.execute(
@@ -1017,6 +1027,7 @@ class Store:
                             break
                         chunk = drop[i:i + self.PRUNE_CHUNK]
                         async with conn.transaction():   # per company the report and its prices go together; the small score row stays, so the screeners keep every company scored
+                            await self._plan_per_call(conn)   # only these companies' compressed days are unpacked, on every batch, not just the first five
                             out["snapshots"] += int((await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", chunk, timeout=T)).split()[-1])
                             await conn.execute("DELETE FROM price_daily WHERE symbol = ANY($1::text[])", chunk, timeout=T)
                         gone += chunk
