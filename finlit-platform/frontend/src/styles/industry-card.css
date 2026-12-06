@@ -105,7 +105,7 @@
 #aiq .aiq-tw { border: 1px solid var(--border); border-radius: var(--r-ctl); overflow-x: auto; }
 #aiq .aiq-t { width: 100%; min-width: 620px; border-collapse: separate; border-spacing: 0; font-size: var(--fs-13); }
 #aiq .aiq-t thead th { padding: 0; background: var(--s2); border-bottom: 1px solid var(--border); text-align: left; }
-#aiq .aiq-t thead th button { display: flex; align-items: center; gap: 6px; width: 100%; border: 0; background: none; padding: 9px 10px; font: 700 var(--fs-12) var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; text-align: left; }
+#aiq .aiq-t thead th button { display: flex; align-items: center; gap: 6px; width: 100%; border: 0; background: none; padding: 9px 10px; font: 600 var(--fs-12) var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; text-align: left; }   /* task #542 (R1): headers 12 px semibold */
 #aiq .aiq-t thead th[aria-sort="ascending"] button, #aiq .aiq-t thead th[aria-sort="descending"] button { color: var(--text); }
 #aiq .aiq-t .si { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: var(--ui-r-mark); font-size: var(--fs-12); opacity: .6; }
 #aiq .aiq-t th[aria-sort="ascending"] .si, #aiq .aiq-t th[aria-sort="descending"] .si { opacity: 1; background: var(--ui-on-bg); color: var(--ui-on-fg); }

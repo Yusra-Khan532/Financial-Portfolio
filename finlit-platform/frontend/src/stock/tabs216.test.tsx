@@ -67,10 +67,11 @@ describe("i buttons (README 1.4)", () => {
     expect(newInfo("Momentum")).toBeNull();
     expect(newInfo("P/E")).toBeNull();   // the site's own i buttons keep their own texts
   });
-  it("the key-figure tiles keep their i button inside, top right, and their notes wrap", () => {
+  it("the key-figure tiles keep their i button inside, 6 px after the name (task #542 R4: not pinned in the corner), and their notes wrap", () => {
     const r = css("report216.css");
-    expect(r).toMatch(/\.kpis \.kpi \.kl > button\.info \{ position: absolute; top: 10px; right: 10px;/);
-    expect(r).toMatch(/\.kpis \.kpi \.kl \{ padding-right: 26px;/);
+    expect(r).toMatch(/\.kpis \.kpi \.kl-end \{ white-space: nowrap; \}/);   // the i rides on the name's last word (Hero KpiLabel)
+    expect(r).not.toMatch(/\.kl > button\.info \{[^}]*position: absolute/);
+    expect(r).toMatch(/\.kpis \.kpi \.kl \{ white-space: normal;/);
     expect(r).toMatch(/\.kpis \.kpi \.s \{ white-space: normal; overflow: visible; text-overflow: clip;/);
   });
 });

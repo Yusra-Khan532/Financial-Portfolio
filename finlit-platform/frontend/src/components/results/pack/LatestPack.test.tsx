@@ -105,6 +105,9 @@ describe("the Industries table", () => {
     expect(rowOf("Finance").getAttribute("aria-expanded")).toBe("true");
     expect(rowOf("Finance").nextElementSibling!.className).toBe("rs-drawer");
     expect(rowOf("Finance").nextElementSibling!.textContent).toMatch(/How its companies did.*Typical company.*Biggest companies that declared.*All 60 companies in Finance →/);
+    const big = document.querySelector("table.rs-big");   // task #542 (R1): the Company column of "Biggest companies that declared" reads from the left
+    expect(big!.querySelector("thead th")!.classList.contains("fp-l")).toBe(true);
+    for (const tr of big!.querySelectorAll("tbody tr")) expect(tr.firstElementChild!.classList.contains("fp-l")).toBe(true);
     fireEvent.click(rowOf("IT - Software"));
     expect(rowOf("IT - Software").getAttribute("aria-expanded")).toBe("true");
     expect(rowOf("Finance").getAttribute("aria-expanded")).toBe("false");

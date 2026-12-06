@@ -175,7 +175,7 @@ abbr.qr-na:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; 
 .qr-t thead tr.qr-grp th.qg1 { color: var(--qg1); border-bottom: 2px solid var(--qg1); }
 .qr-t thead tr.qr-grp th.qg2 { color: var(--qg2); border-bottom: 2px solid var(--qg2); }
 .qr-t thead tr.qr-grp th.qg3 { color: var(--qg3); border-bottom: 2px solid var(--qg3); }
-.qr-t thead tr.qr-grp th { font-size: var(--fs-12); font-weight: 700; letter-spacing: .08em; }
+.qr-t thead tr.qr-grp th { font-size: var(--fs-12); font-weight: 600; letter-spacing: .08em; }   /* task #542 (R1): headers 12 px semibold */
 /* every column gets its own divider; the group starts keep the stronger one, and every second column in a group is a shade deeper */
 .qr-t thead tr:not(.qr-grp) th:not(:first-child), .qr-t tr.qr-r td.qg1, .qr-t tr.qr-r td.qg2, .qr-t tr.qr-r td.qg3, .qr-t tr.qr-r td.qgs { border-left: 1px solid var(--border); }
 .qr-t thead tr:not(.qr-grp) th.qgs, .qr-t tr.qr-r td.qgs { border-left: 2px solid var(--border-strong); }
@@ -218,7 +218,7 @@ abbr.qr-na:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; 
 /* ---- table redesign: one solid pinned company column, no see-through strip, clear groups, readable chips, row hover ---- */
 .qr-scroll.tw { margin: 0; padding: 0; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); scrollbar-gutter: stable; }
 .qr-t { border-collapse: separate; border-spacing: 0; }
-.qr-t thead th { color: var(--muted); font-weight: 700; padding-top: 10px; padding-bottom: 10px; background: var(--s2); border-bottom: 1px solid var(--border-strong); }
+.qr-t thead th { color: var(--muted); font-weight: 600; padding-top: 10px; padding-bottom: 10px; background: var(--s2); border-bottom: 1px solid var(--border-strong); }   /* task #542 (R1): headers 12 px semibold */
 .qr-t td:first-child, .qr-t th:first-child { z-index: 3; background: var(--s1); padding-left: 18px; box-shadow: 10px 0 14px -10px rgba(0,0,0,.28); }
 .qr-t thead th:first-child { z-index: 4; background: var(--s2); }
 .qr-t tr.qr-day td:first-child, .qr-t tr.qr-up td:first-child { box-shadow: none; }
@@ -231,7 +231,7 @@ abbr.qr-na:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; 
 .qr-t td.qg2, .qr-t th.qg2 { background-color: color-mix(in srgb, var(--qg2) 11%, var(--s1)); }
 .qr-t td.qg3, .qr-t th.qg3 { background-color: color-mix(in srgb, var(--qg3) 11%, var(--s1)); }
 .qr-t td.qg4, .qr-t th.qg4 { background-color: color-mix(in srgb, var(--qg4) 11%, var(--s1)); }
-.qr-t thead tr.qr-grp th { font-size: var(--fs-13); background-color: color-mix(in srgb, currentColor 14%, var(--s1)); border-bottom-width: 3px; }
+.qr-t thead tr.qr-grp th { font-size: var(--fs-12); background-color: color-mix(in srgb, currentColor 14%, var(--s1)); border-bottom-width: 3px; }
 .qr-t thead tr.qr-grp th:first-child { background: var(--s2); }
 .qr-t thead tr:not(.qr-grp) th { color: var(--text); }
 .qr-t td { font-size: var(--fs-14); }

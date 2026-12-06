@@ -50,7 +50,7 @@ describe("R13, 08 Ratios: the date on its own line under the value", () => {
     const { container } = render(<Meter m={meter("pe")} r={r} on={false} onSel={() => {}} />);
     expect(container.querySelector(".mtr-v")!.textContent).toBe("22.23×");
     expect(container.querySelector(".mtr-v em")).toBeNull();
-    expect(container.querySelector(".mtr-as")!.textContent).toBe("As of 02 Dec 2026");
+    expect(container.querySelector(".mtr-as")!.textContent).toBe("As of 2 Dec 2026");   // task #542 item 146: stored text in the house style, no leading zero
     expect(container.querySelector(".mtr-v")!.nextElementSibling!.className).toBe("mtr-as");
   });
 });

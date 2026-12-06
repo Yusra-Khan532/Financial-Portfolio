@@ -117,7 +117,7 @@ function ListedTable({ rows, onOpen, from }: { rows: Ipo[]; onOpen: (r: Ipo) => 
         const mv = listingMove(r), g = r.details?.gmp, ip = issuePriceOf(r), sub = r.details?.subscription?.overall, name = shortName(r.name);
         return (
           <tr key={r.id}>
-            <th scope="row">{r.recordId ? <Link to={`/ipo/${r.recordId}`} state={from}>{name}</Link> : name}<small>{[r.kind === "sme" ? "SME" : "Mainboard", r.sector].filter(Boolean).join(" · ")}</small></th>
+            <th scope="row" className="fp-l">{r.recordId ? <Link to={`/ipo/${r.recordId}`} state={from}>{name}</Link> : name}<small>{[r.kind === "sme" ? "SME" : "Mainboard", r.sector].filter(Boolean).join(" · ")}</small></th>
             <td>{r.status === "listed" ? full(r.listingDate) : STATUS[r.status].label}</td>
             <td className="r">{ip != null ? money(ip) : MINUS}</td>
             <td className="r">{r.issueSizeCr != null ? `₹${nf(r.issueSizeCr, r.issueSizeCr >= 100 ? 0 : 2)} Cr` : MINUS}</td>

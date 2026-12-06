@@ -1,6 +1,7 @@
 """FII / DII flows: parsers against recorded real answers (tests/fixtures/flows), streaks, moods, periods, correlation, publish-time checks,
 the nightly job end to end against a fake of NSDL and the NSE archive serving the recordings, manual entry and the admin route."""
 import json
+import re
 import time
 from datetime import date
 from pathlib import Path
@@ -280,6 +281,8 @@ async def test_nightly_refresh_builds_and_serves_the_page(fstore):
     src = {s["id"]: s for s in body["sources"]}
     assert src["fii"]["status"] == "ok" and src["fii"]["lastDate"] == "2026-10-23" and src["dii"]["status"] == "ok" and src["participant-oi"]["status"] == "ok"
     assert src["nse-cash"]["status"] == "ok" and "manual" not in src and "not investment advice" in body["disclaimer"]
+    # task #542 item 91: the panel's first date in the house style ("2 Oct 2026"), never ISO ("2026-10-02"), which the live page showed
+    assert re.search(r"^\d+ sessions from \d{1,2} [A-Z][a-z]{2} \d{4}\. ", src["fii"]["note"]) and not re.search(r"\d{4}-\d{2}-\d{2}", src["fii"]["note"])
 
 
 @pytest.mark.integration

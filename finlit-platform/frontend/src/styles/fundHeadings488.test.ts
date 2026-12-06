@@ -8,11 +8,11 @@ const css = read("styles/task488.css").replace(/\/\*[\s\S]*?\*\//g, "");
 const rule = (sel: string) => css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " \\{([^}]*)\\}"))?.[1] ?? "";
 
 describe("#488 the funds table's column names stand out", () => {
-  it("the names are in the strongest text colour, bold and 13px (were 12px in the faint or muted grey)", () => {
+  it("the names are in the strongest text colour, semibold 12 px (task #542 R1; were faint or muted grey)", () => {
     const r = rule(":root .mf-list .mf-table thead th");
     expect(r).toMatch(/color: var\(--text\);/);
-    expect(r).toMatch(/font-size: var\(--fs-13\);/);
-    expect(r).toMatch(/font-weight: 700;/);
+    expect(r).toMatch(/font-size: var\(--fs-12\);/);   // task #542 (R1): 12 px semibold, as every table heading
+    expect(r).toMatch(/font-weight: 600;/);
   });
   it("the head is a band one step deeper than the rows, with a firm rule under it, the frozen Scheme heading and the gap between the rows included", () => {
     expect(rule(":root .mf-list .mf-table thead th")).toMatch(/background: var\(--s3\);[^]*border-bottom: 2px solid var\(--border-strong\);/);

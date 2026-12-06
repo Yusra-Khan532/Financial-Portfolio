@@ -221,7 +221,7 @@
 .dcx-tw{max-width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:var(--r-ctl)}
 .dcx-t{width:100%;border-collapse:collapse;font:var(--fs-14) var(--sans);font-variant-numeric:tabular-nums}
 .dcx-t th,.dcx-t td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--dsc-line2,var(--border));white-space:nowrap;background:none!important;position:static!important;border-radius:0!important}
-.dcx-t thead th{font:700 var(--fs-12) var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--faint);background:var(--s2)!important}
+.dcx-t thead th{font:600 var(--fs-12) var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--faint);background:var(--s2)!important}   /* task #542 (R1): headers 12 px semibold */
 .dcx-t th:first-child{text-align:left}
 .dcx-t tbody th,.dcx-t tfoot th{font:600 var(--fs-14) var(--sans);letter-spacing:0;text-transform:none;color:var(--text)}
 .dcx-t tr.tv th,.dcx-t tr.tv td{color:var(--muted);font-style:italic}
@@ -235,8 +235,8 @@
 .dcx-sx{font:var(--fs-13) var(--sans);color:var(--faint)}
 .dcx-hm{width:100%;border-collapse:separate;border-spacing:3px;font:var(--fs-14) var(--sans);font-variant-numeric:tabular-nums}
 .dcx-hm th,.dcx-hm td{padding:9px 10px;text-align:center;border-radius:var(--ui-r-mark) !important;position:static!important}
-.dcx-hm thead th{font:600 var(--fs-13) var(--sans);color:var(--muted);background:none!important}
-.dcx-hm thead th:first-child{text-align:left;font-weight:700;font-size:var(--fs-12);letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+.dcx-hm thead th{font:600 var(--fs-12) var(--sans);color:var(--muted);background:none!important}   /* task #542 (R1): headers 12 px semibold */
+.dcx-hm thead th:first-child{text-align:left;font-weight:600;font-size:var(--fs-12);letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}   /* task #542 (R1): headers 12 px semibold */
 .dcx-hm tbody th{text-align:left;font:600 var(--fs-14) var(--sans);letter-spacing:0;text-transform:none;color:var(--muted);background:none!important}
 .dcx-hm .cur{color:var(--text)!important;font-weight:700 !important}
 .dcx-hm td{font-weight:600;color:var(--text)}

@@ -29,7 +29,8 @@ export function sectionOrder(status: Ipo["status"]) {
 /** The seven columns of "Listed in the last 30 days", sortable the way the all-IPOs table is (developer files 28 and 29): figures high to low first,
  *  text A to Z first, blanks last whichever way, and issues still in the market (no listing date) on top when sorted by Listed. */
 export type LSortKey = "name" | "date" | "issuePrice" | "issueSizeCr" | "subscription" | "gmp" | "listing";
-export const LSORT_COLS: [LSortKey, string, string?][] = [["name", "Company"], ["date", "Listed"], ["issuePrice", "Issue price", "r"], ["issueSizeCr", "Issue size", "r"],
+// task #542 (line 21, R1): the name column is fp-l, so it reads from the left like every other name column
+export const LSORT_COLS: [LSortKey, string, string?][] = [["name", "Company", "fp-l"], ["date", "Listed"], ["issuePrice", "Issue price", "r"], ["issueSizeCr", "Issue size", "r"],
   ["subscription", "Subscribed", "r"], ["gmp", "GMP said", "r"], ["listing", "At listing", "r"]];
 /** The direction a column sorts in on its first press: text A to Z, figures and dates high to low. */
 export const firstDir = (k: LSortKey): "asc" | "desc" => (k === "name" ? "asc" : "desc");

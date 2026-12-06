@@ -44,7 +44,7 @@
 .rs-ring { display: grid; justify-items: center; gap: 4px; text-align: center; } .rs-ring small { font-size: var(--fs-12); line-height: 1.2; color: var(--sp-mute); }
 .rs-ring-c { --c: #2F5A9E; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, var(--sp-panel) 76%, transparent 77% 100%), conic-gradient(var(--c) calc(var(--v) * 1%), var(--s2) 0); }
 .rs-ring-c.t { --c: #0E6471; } .rs-ring-c.o { --c: #B7791F; } .rs-ring-c.g { --c: #2E7D57; } .rs-ring-c b { font: 400 var(--fs-16) var(--serif); }
-.rs-typ th, .rs-typ td, .rs-big th, .rs-big td { padding: 5px 4px; font-size: var(--fs-13); } .rs-typ tbody th { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--sp-ink); text-align: left; }
+.rs-typ th, .rs-typ td, .rs-big th, .rs-big td { padding: 5px 4px; font-size: var(--fs-13); } .rs-typ thead th, .rs-big thead th { font-size: var(--fs-12); }   /* task #542 (R1): headers 12 px */ .rs-typ tbody th { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--sp-ink); text-align: left; }
 .rs-rvp { margin: 10px 0; padding: 10px 12px; border-radius: var(--r-ctl); background: var(--s2); font-size: var(--fs-13); } .rs-rvp p { margin: 0 0 4px; } .rs-rvp p:first-child { display: flex; align-items: center; gap: 4px; }
 .rs-big a { color: var(--sp-ink); text-decoration: none; }
 

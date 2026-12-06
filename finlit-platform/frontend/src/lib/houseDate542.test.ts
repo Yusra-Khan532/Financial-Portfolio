@@ -28,6 +28,8 @@ describe("task #542: the house date and time style", () => {
   });
   it("houseDate tidies text another formatter wrote", () => {
     expect(houseDate("Fri, 4 Dec, 2026")).toBe("Fri, 4 Dec 2026");
+    expect(houseDate("As of 04 Dec 2026")).toBe("As of 4 Dec 2026");   // no leading zero: the company card's stored "As of" text (seen live on /stocks/RELIANCE)
+    expect(houseDate("Q3 FY26 · 10 Dec 2026 · 2004 Dec")).toBe("Q3 FY26 · 10 Dec 2026 · 2004 Dec");   // only a day's leading zero goes
     expect(houseDate("14 Sept 2026, 03:59 PM")).toBe("14 Sep 2026, 03:59 pm");
   });
   it("missing or broken values never throw", () => {
@@ -63,5 +65,12 @@ describe("task #542 line 150: a value that shows as zero has no sign", () => {
     expect(signed(0.001, 1)).toBe("0.0%");
     expect(signed(-0.001, 2)).toBe("0.00%");
     expect(signed(1.234, 1)).toBe("▲ +1.2%");
+  });
+});
+
+describe("task #542 item 146: the company card's ratio dates go through houseDate", () => {
+  it("Sections3 prints a ratio's stored period in the house style", async () => {
+    const { readFileSync } = await import("node:fs"); const { join } = await import("node:path");
+    expect(readFileSync(join(__dirname, "..", "stock", "Sections3.tsx"), "utf8")).toContain('<div className="mtr-as">{houseDate(e.period)}</div>');
   });
 });

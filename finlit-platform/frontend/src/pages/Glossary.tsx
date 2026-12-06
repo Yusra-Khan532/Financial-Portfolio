@@ -9,6 +9,7 @@ import { Icon } from "../lib/icons";
 import { LETTERS, TERMS, TOPICS, search, type Term } from "../lib/glossary";
 import { DESC, EDU, FINLIT_WORDS, FOOT, SEARCH_HINT, badge, fmtCount, countLine, counts, firstLetter, letterCounts, pick, tabs, tiles, type Tab } from "../lib/glossaryPack";
 import { useDocTitle } from "../lib/title";
+import { useBlogLive } from "../lib/blogLive";
 import "../styles/sectors-pack.css";
 import "../styles/glossary-pack.css";
 
@@ -39,6 +40,7 @@ function Row({ t, open, onToggle, solo }: { t: Term; open: boolean; onToggle: ()
 export function GlossaryPage() {
   const { id } = useParams();                                   // /glossary/<term>: one term on its own address (searchable and shareable)
   const one = id ? TERMS.find((t) => t.id === id) : undefined;
+  const blogLive = useBlogLive();   // task #542 item 4: the Blog link only once a post is live, as in the menus and footers
   useDocTitle(one ? `${one.term}: meaning and formula` : "Glossary", one ? one.meaning.slice(0, 155) : `FinLit Glossary: ${fmtCount(TERMS.length)} investing terms in plain words, from A to Z, with formulas and how FinLit measures them.`);
   const nav = useNavigate();
   const [tab, setTab] = useState<Tab>("az"), [q, setQ] = useState(""), [topic, setTopic] = useState(""), [changed, setChanged] = useState(false);
@@ -77,7 +79,7 @@ export function GlossaryPage() {
       <header className="gp-head card" aria-labelledby="gp-title">
         <div className="gp-head-top">
           <div><p className="gp-eyebrow">Learn</p><h1 id="gp-title" className="ui-title ui-title--read">Glossary</h1><p className="gp-desc">{DESC(C.terms)}</p></div>
-          <nav className="gp-links" aria-label="Related pages"><Link to="/blog">Insights &amp; blog →</Link><Link to="/faq">FAQs →</Link><Link to="/stocks/RELIANCE">Company report →</Link></nav>
+          <nav className="gp-links" aria-label="Related pages">{blogLive && <Link to="/blog">Insights &amp; blog →</Link>}<Link to="/faq">FAQs →</Link><Link to="/stocks/RELIANCE">Company report →</Link></nav>
         </div>
         <label className="gp-search"><Icon name="search" /><input ref={box} type="search" value={q} onChange={(e) => { setQ(e.target.value); fresh(); if (one) nav("/glossary"); }} placeholder={SEARCH_HINT(C.terms)} aria-label="Search the glossary" /><kbd>Ctrl K</kbd></label>
         <div className="gp-tiles">{tiles(C).map((x) => <div key={x.k} className="gp-tile"><span>{x.k}</span><b>{fmtCount(x.v)}</b><small>{x.s}</small></div>)}</div>

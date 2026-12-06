@@ -211,7 +211,7 @@ a.mfm-chip.mfm-chip-a:focus-visible { outline: 2px solid var(--gold); outline-of
 .mft-t thead th:first-child { width: 104px; }
 .mft-ax { display: block; padding: 4px 12px; border-radius: var(--r-ctl); background: var(--s2); font-size: var(--fs-13); font-weight: 600; }
 .mft-ax-s { text-align: right; } .mft-ax-l { justify-self: start; }
-.mft-t thead th { text-align: left; padding: 8px 12px; font-size: var(--fs-12); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border-bottom: 3px solid var(--text); }
+.mft-t thead th { text-align: left; padding: 8px 12px; font-size: var(--fs-12); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; border-bottom: 3px solid var(--text); }   /* task #542 (R1): headers 12 px semibold */
 .mft-t thead th.mft-corner { text-transform: none; letter-spacing: 0; color: var(--muted); border-right: 3px solid var(--text); }
 .mft-t tbody th { text-align: left; padding: 8px 12px; font-size: var(--fs-12); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border-right: 3px solid var(--text); border-bottom: 1px solid var(--border); white-space: normal; overflow-wrap: anywhere; }
 .mft-c { vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }

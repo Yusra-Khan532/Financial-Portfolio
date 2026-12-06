@@ -47,7 +47,7 @@
 /* each share's risk: column groups with dividing lines, a group row per size, all columns on a laptop */
 .eq table.eqr-each { font-size: var(--fs-13); }
 .eq table.eqr-each .eqr-gs { border-left: 1px solid var(--border); }
-.eq table.eqr-each thead tr.eqr-thg th { padding: 10px 8px 2px; border-bottom: 0; font: 700 var(--fs-12)/1.2 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); text-align: center; white-space: nowrap; }
+.eq table.eqr-each thead tr.eqr-thg th { padding: 10px 8px 2px; border-bottom: 0; font: 600 var(--fs-12)/1.2 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); text-align: center; white-space: nowrap; }   /* task #542 (R1): headers 12 px semibold */
 .eq table.eqr-each thead tr.eqr-thg th.eqr-gs { border-top: 2px solid var(--border-strong); }
 .eq table.eqr-each thead tr:last-child th { vertical-align: bottom; white-space: normal; line-height: 1.25; }
 .eq table.eqr-each thead th .eqs-sort { text-align: inherit; }

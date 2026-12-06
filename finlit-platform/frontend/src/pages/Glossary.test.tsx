@@ -18,7 +18,8 @@ describe("Glossary, as the pack draws it", () => {
     expect(within(screen.getByRole("navigation", { name: "Breadcrumb" })).getByText("Glossary")).toBeTruthy();
     expect(screen.getByRole("heading", { level: 1, name: "Glossary" })).toBeTruthy();
     expect(screen.getByText("1,261 investing terms in plain words: what each means, why it matters, how to use it, and its formula.")).toBeTruthy();   // one line (founder, 22 Nov 2026)
-    for (const l of ["Insights & blog →", "FAQs →", "Company report →"]) expect(screen.getByRole("link", { name: l })).toBeTruthy();
+    for (const l of ["FAQs →", "Company report →"]) expect(screen.getByRole("link", { name: l })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Insights & blog →" })).toBeNull();   // task #542 item 4: no Blog link while no post is live (it showed on the live site)
     expect(screen.getByPlaceholderText('Search 1,261 terms, for example "P/E", "Below trend" or "Company size"')).toBeTruthy();
     expect(screen.getByText("Ctrl K")).toBeTruthy();
     const tile = (k: string) => screen.getByText(k, { selector: ".gp-tile > span" }).parentElement!.textContent;
@@ -80,3 +81,18 @@ describe("Glossary, as the pack draws it", () => {
   });
 });
 void rows;
+
+describe("task #542 item 4: the Glossary's Blog link follows the blog", () => {
+  it("shows \"Insights & blog →\" once a post is live, and not while every post is a draft", async () => {
+    const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
+    const at = (posts: { status: string }[]) => {
+      const qc = new QueryClient(); qc.setQueryData(["content"], posts);
+      return render(<QueryClientProvider client={qc}><MemoryRouter initialEntries={["/glossary"]}><Routes><Route path="/glossary" element={<GlossaryPage />} /></Routes></MemoryRouter></QueryClientProvider>);
+    };
+    at([{ status: "PUBLISHED" }]);
+    expect(screen.getByRole("link", { name: "Insights & blog →" }).getAttribute("href")).toBe("/blog");
+    cleanup();
+    at([{ status: "DRAFT" }]);
+    expect(screen.queryByRole("link", { name: "Insights & blog →" })).toBeNull();
+  });
+});

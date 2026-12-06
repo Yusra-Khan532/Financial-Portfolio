@@ -66,7 +66,7 @@
 .psx3-tw { max-height: min(78vh, 900px); }
 .psx3-t { border-collapse: separate; border-spacing: 0; }
 .psx3-t thead th { position: sticky; z-index: 2; background: var(--s1); }
-.psx3-t thead tr.psx3-g th { top: 0; height: 30px; padding: 6px 10px; font: 700 var(--fs-12)/1.2 var(--sans); letter-spacing: .05em; text-transform: uppercase; text-align: left; white-space: nowrap; }
+.psx3-t thead tr.psx3-g th { top: 0; height: 30px; padding: 6px 10px; font: 600 var(--fs-12)/1.2 var(--sans); letter-spacing: .05em; text-transform: uppercase; text-align: left; white-space: nowrap; }   /* task #542 (R1): headers 12 px semibold */
 .psx3-t thead tr.psx3-k th { top: 30px; height: 22px; padding: 2px 10px; font: 600 var(--fs-12)/1.2 var(--sans); font-style: italic; color: var(--muted); text-align: left; white-space: nowrap; }
 .psx3-t thead tr.psx3-c th { top: 52px; }
 .psx3-t .psx3-stk { position: sticky; left: 0; z-index: 3; }

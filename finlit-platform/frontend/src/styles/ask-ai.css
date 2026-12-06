@@ -326,7 +326,7 @@
 .aif-a-tw { overflow-x: auto; margin: 6px 0; border: 1px solid var(--border); border-radius: var(--r-ctl); -webkit-overflow-scrolling: touch; }
 .aif-a-tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-13, 13px); line-height: 1.4; }
 .aif-a-tbl th, .aif-a-tbl td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; white-space: nowrap; color: var(--text); }
-.aif-a-tbl thead th { background: var(--s2); font-weight: 700; }
+.aif-a-tbl thead th { background: var(--s2); font-weight: 600; }   /* task #542 (R1): headers 12 px semibold */
 .aif-a-tbl th[scope="row"], .aif-a-tbl thead th:first-child { text-align: left; font-weight: 600; white-space: normal; min-width: 8em; }
 .aif-a-tbl tbody tr:last-child th, .aif-a-tbl tbody tr:last-child td { border-bottom: 0; }
 /* the site's table headings are capitals with wide spacing: in an answer they read as plain words, and the row headings sit on the panel */

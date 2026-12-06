@@ -64,7 +64,7 @@
 .cx-t th, .cx-t td { padding: 9px 10px; vertical-align: middle; }
 .cx-t td.r, .cx-t th.r { text-align: right; }
 .cx-t th.r .ts-b { margin-left: auto; }
-.cx-t thead th { background: var(--s2); white-space: nowrap; font: 700 var(--fs-12)/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cx-t thead th { background: var(--s2); white-space: nowrap; font: 600 var(--fs-12)/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }   /* task #542 (R1): headers 12 px semibold */
 .cx-t thead tr.cx-bands th[rowspan] { vertical-align: bottom; border-bottom: 2px solid var(--border-strong); }
 .cx-t tbody tr { border-top: 1px solid var(--border); }
 .cx-t tbody tr.cx-r:hover { background: color-mix(in srgb, var(--text) 3%, transparent); }

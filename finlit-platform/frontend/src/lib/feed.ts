@@ -95,6 +95,7 @@ export function tidyTitle(raw: string, clipped = false): string {
   let t = String(raw || "").replace(/\s+/g, " ").trim();
   const q = t.match(/^['"‘“]\s*([\s\S]*?)\s*['"’”]\s*\.?$/);
   if (q && q[1]) t = q[1];
+  else if (/^['"‘“]/.test(t) && !/['"’”]/.test(t.slice(1))) t = t.slice(1).trim();   // task #542 item 23: a quote whose closing half the exchange cut away
   if (t.length > 3 && !/[a-z]/.test(t)) {   // filed in capitals
     t = t.split(" ").map((w) => (KEEP_CAPS.has(w.replace(/[^A-Z0-9]/g, "")) || /\d/.test(w) ? w : w.toLowerCase())).join(" ");
   } else {

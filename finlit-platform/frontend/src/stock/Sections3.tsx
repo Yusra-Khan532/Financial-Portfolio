@@ -8,7 +8,7 @@ import { ChartHelp } from "../components/ChartHelp";
 import { Plain } from "../components/Plain";
 import { Spark } from "../charts/Small";
 import { LineChart } from "../charts/LineChart";
-import { MINUS, fmtUnit, nf, num } from "../lib/format";
+import { MINUS, fmtUnit, houseDate, nf, num } from "../lib/format";
 import { Fragment } from "react";
 import { NotMeaningful, ReadingCell, ReadingFilter, ReadingMobileRow, useRatioReadings } from "./RatioReading";
 import type { Peers, Ratios, Segments, Summary } from "../lib/api";
@@ -66,7 +66,7 @@ export function Meter({ m, r, on, onSel }: { m: (typeof METERS)[number]; r: Rati
       <div className="mtr-h"><span className="label"><InfoTerm g={r.glossary[m.key]}>{e.label}</InfoTerm></span><span className="mtr-pill">{pill}</span></div>
       {/* task #502 (dev-44 R13): the date ("As of 02 Dec 2026", "TTM") has its own line under the value; beside it, it wrapped into the figure */}
       <div className="mtr-v">{fmtUnit(x, e.unit)}</div>
-      {e.period !== "latest" && <div className="mtr-as">{e.period}</div>}
+      {e.period !== "latest" && <div className="mtr-as">{houseDate(e.period)}</div>}
       {m.outcome && <div className="mtr-lv">Level: {m.words[zone].toLowerCase()}, {levelRange(m, zone, e.unit)}</div>}
       <div className="mtr-bar" role="img" aria-label={`${e.label} ${fmtUnit(x, e.unit)}, ${pill}${m.outcome ? `, level ${m.words[zone].toLowerCase()}` : ""}`}>
         <span style={{ left: 0, width: `${a}%`, background: v(zc[0]) }} /><span style={{ left: `${a}%`, width: `${b - a}%`, background: v(zc[1]) }} /><span style={{ left: `${b}%`, width: `${100 - b}%`, background: v(zc[2]) }} />

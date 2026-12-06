@@ -4,10 +4,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, render } from "@testing-library/react";
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, onTestFinished, vi } from "vitest";
 import { GoLiveMarkup } from "./GoLiveMarkup";
 import { initGoLive } from "./golive";
 import { AREAS, PLANS } from "./goliveData";
+import { MENU } from "../lib/nav";
 
 const src = (p: string) => readFileSync(join(__dirname, p), "utf8");
 const company = AREAS.find((a) => a.id === "company")!;
@@ -26,7 +27,7 @@ afterEach(() => cleanup());
 describe("task #528: News sentiments in Company 360", () => {
   it("Company 360 lists News sentiments: free, marked new, opening the page at /timeline, after Annual reports & presentations", () => {
     expect(company.tools.map((t) => t[1])).toEqual(["Company report", "FinLit Prism", "Annual reports & presentations", "News sentiments", "Compare companies", "Chart builder", "Correlation charts"]);
-    expect([tool[2], tool[6], tool[7], tool[8]]).toEqual(["Free", "/timeline", true, false]);
+    expect([tool[2], tool[6], tool[7], tool[8]]).toEqual(["Free", "/timeline", "2026-11-29", false]);   // task #542: its added day, not a fixed "new" flag
     expect(src("../App.tsx")).toContain('<Route path="timeline" element={<CompanyTimelinePage />} />');
     expect(src("../lib/nav.ts")).toMatch(/i\("\/timeline", "News sentiments"/);   // the same name the menu and the page use
   });
@@ -49,6 +50,8 @@ describe("task #528: News sentiments in Company 360", () => {
   });
 
   it("on the page: Company 360 says 7 tools, News sentiments carries its New tag, and its card opens /timeline", () => {
+    vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-30T12:00:00+05:30"));   // task #542: within its 14 days
+    onTestFinished(() => { vi.useRealTimers(); });
     const navigate = vi.fn();
     const { container } = render(<GoLiveMarkup tour={{ src: "/landing/finlit-tour-dark-720p.mp4", poster: "/landing/golive/tour-dark-poster.jpg" }} />);
     let stop = () => {};
@@ -65,5 +68,47 @@ describe("task #528: News sentiments in Company 360", () => {
       act(() => { go.click(); });
       expect(navigate).toHaveBeenCalledWith("/timeline");
     } finally { stop(); }
+  });
+});
+
+// Task #542 (live check, line 32): the home page's New tags follow the site's one rule, 14 days from the day a page was added (lib/nav newSince),
+// with the days lib/nav gives, so they drop by themselves instead of staying until someone flips a flag.
+describe("task #542: the home page's New tags follow the 14-day rule", () => {
+  const navAdded = new Map(MENU.flatMap((g) => g.items).filter((it) => it.added).map((it) => [it.to, it.added!]));
+  const tools = AREAS.flatMap((a) => a.tools);
+
+  it("every tool's added day is lib/nav's day for its page, and a tool without one has no day", () => {
+    for (const t of tools) expect(t[7], t[1]).toBe(navAdded.get(t[6]) ?? null);
+    expect(tool[7]).toBe("2026-11-29");
+    for (const n of ["Sharpe ratio calculator", "Sortino ratio calculator"]) expect(tools.find((t) => t[1] === n)![7], n).toBe("2026-11-29");
+  });
+
+  it("each plan row carries the added day of the tool of the same name, never a fixed new flag", () => {
+    const day = new Map(tools.map((t) => [t[1], t[7]]));
+    for (const g of PLANS.G) for (const r of g.rows) {
+      expect(r, r.n).not.toHaveProperty("new");
+      if (day.has(r.n)) expect(r.added ?? null, r.n).toBe(day.get(r.n));
+    }
+    expect(row.added).toBe("2026-11-29");
+    expect(src("./golive.js")).not.toMatch(/r\.new\b|x\[7\]\?/);
+    expect(src("./golive.js")).toMatch(/newSince\(x\[7\]\)/);
+  });
+
+  it("the tag shows on the day added and the 14 days after it, then drops by itself", () => {
+    const tagged = (when: string) => {
+      vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(when));
+      const { container, unmount } = render(<GoLiveMarkup tour={{ src: "/landing/finlit-tour-dark-720p.mp4", poster: "/landing/golive/tour-dark-poster.jpg" }} />);
+      let stop = () => {};
+      try {
+        act(() => { stop = initGoLive({ navigate: vi.fn(), searchIndex: async () => ({ rows: [], sectors: [], sec: [], mc: [] }), quote: async () => null }); });
+        act(() => { (container.querySelector('.lp-ex-a [data-area="1"]') as HTMLElement).click(); });
+        const btn = [...container.querySelectorAll(".lp-ex-t [data-tool]")].find((b) => b.textContent!.startsWith("News sentiments"))!;
+        return !!btn.querySelector(".lp-new");
+      } finally { stop(); unmount(); vi.useRealTimers(); }
+    };
+    expect(tagged("2026-11-29T09:00:00+05:30")).toBe(true);
+    expect(tagged("2026-12-13T23:00:00+05:30")).toBe(true);    // the 14th day after
+    expect(tagged("2026-12-14T09:00:00+05:30")).toBe(false);   // day 15: gone
+    expect(tagged("2026-11-28T09:00:00+05:30")).toBe(false);   // before it was added
   });
 });

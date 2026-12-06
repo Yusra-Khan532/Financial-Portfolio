@@ -26,7 +26,7 @@ const house = (opts: Intl.DateTimeFormatOptions): Intl.DateTimeFormatOptions => 
   return o;
 };
 /** The house text of a formatted date: "Sep" for "Sept", "Fri, 4 Dec 2026" (en-IN puts a comma before the year after a weekday), and a plain space before am / pm (some ICU versions put a narrow no-break space there). */
-export const houseDate = (s: string) => s.replace(/\bSept\b/g, "Sep").replace(/\b(\d{1,2} [A-Z][a-z]{2}), (\d{4})\b/g, "$1 $2").replace(/\u202f/g, " ").replace(/\b(am|pm|AM|PM)\b/g, (m) => m.toLowerCase());
+export const houseDate = (s: string) => s.replace(/\bSept\b/g, "Sep").replace(/\b0(\d) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, "$1 $2").replace(/\b(\d{1,2} [A-Z][a-z]{2}), (\d{4})\b/g, "$1 $2").replace(/\u202f/g, " ").replace(/\b(am|pm|AM|PM)\b/g, (m) => m.toLowerCase());
 /** An en-IN date formatter for these options in the house style, made once and reused. */
 const DF = new Map<string, Intl.DateTimeFormat>();
 export const dateFormat = (opts: Intl.DateTimeFormatOptions): { format: (d: Date | number) => string } => {

@@ -88,9 +88,12 @@ describe("2.2 Prism card", () => {
 });
 
 describe("2.4 key figures", () => {
-  it("a label with a \"/\" may wrap after it (DEBT/ EQUITY); the i button inside each tile; notes wrap", () => {
-    expect(src("Hero.tsx")).toContain('<span className="kl-t">{label.split("/").map((x, i) => <span key={i}>{i > 0 && <>/<wbr /></>}{x}</span>)}</span>');
-    expect(css("report216.css")).toMatch(/\.kpis \.kpi \.kl > button\.info \{ position: absolute; top: 10px; right: 10px;/);
+  it("a label with a \"/\" may wrap after it (DEBT/ EQUITY); the i button inside each tile, after its name; notes wrap", () => {
+    expect(src("Hero.tsx")).toContain('<span className="kl-t">{parts.map((x, n) => <Fragment key={n}>{n > 0 && <>/<wbr /></>}{n < parts.length - 1 ? <span>{x}</span> : <span className="kl-end">{x}{i}</span>}</Fragment>)}</span>');
+    expect(src("Hero.tsx")).toContain('<KpiLabel label={label} i={<Info g={ratios?.glossary[key]} />} />');
+    // task #542 R4: the i rides on the name's last word, 6 px after it, on its line at every width; no longer pinned top right
+    expect(css("report216.css")).toMatch(/\.kpis \.kpi \.kl-end \{ white-space: nowrap; \}/);
+    expect(css("report216.css")).not.toMatch(/\.kl > button\.info \{[^}]*position: absolute/);
   });
 });
 

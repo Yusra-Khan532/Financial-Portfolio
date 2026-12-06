@@ -1378,7 +1378,7 @@ html .wrap.sx.sp.sx-new .spx-sb-kpi b.spx-sb-k-n { font: 600 var(--ui-fs-15)/1.3
 html .wrap.sx.sp.sx-new .spx-sb-kpi span { display: block; margin-top: 4px; font: 400 var(--ui-fs-12-5)/1.35 var(--sans); color: var(--spx-mute); }
 html .wrap.sx.sp.sx-new table.spx-sb-t { width: 100%; table-layout: fixed; border-collapse: collapse; }
 html .wrap.sx.sp.sx-new table.spx-sb-t :is(th, td) { padding: 11px 12px !important; border-bottom: 1px solid var(--spx-line) !important; background: transparent !important; text-align: center !important; vertical-align: middle !important; font: 400 var(--fs-14)/1.35 var(--sans); color: var(--spx-ink); position: static !important; }
-html .wrap.sx.sp.sx-new table.spx-sb-t thead th { font: 600 var(--fs-13)/1.3 var(--sans) !important; color: var(--spx-ink); vertical-align: bottom !important; white-space: normal; }
+html .wrap.sx.sp.sx-new table.spx-sb-t thead th { font: 600 var(--fs-12)/1.3 var(--sans) !important; color: var(--spx-ink); vertical-align: bottom !important; white-space: normal; }   /* task #542 (R1): headers 12 px semibold */
 html .wrap.sx.sp.sx-new table.spx-sb-t thead small { display: block; margin-top: 2px; font: 400 var(--fs-12)/1.3 var(--sans); color: var(--spx-faint); }
 html .wrap.sx.sp.sx-new table.spx-sb-t :is(th, td):first-child { text-align: left !important; width: 25%; padding-left: 4px !important; }
 html .wrap.sx.sp.sx-new table.spx-sb-t :is(th, td):nth-child(2) { width: 7%; font-variant-numeric: tabular-nums; }
@@ -1557,7 +1557,7 @@ html .wrap.sx.sp.sx-new .spx-sf { display: flex; flex-wrap: wrap; align-items: c
 html .wrap.sx.sp.sx-new .spx-st-w { overflow-x: auto; }
 html .wrap.sx.sp.sx-new table.spx-st { width: 100%; border-collapse: collapse; }
 html .wrap.sx.sp.sx-new table.spx-st :is(th, td) { padding: 12px 12px; border-bottom: 1px solid var(--spx-line); text-align: center; vertical-align: middle; font: 400 var(--fs-14)/1.35 var(--sans); color: var(--spx-ink); background: transparent; white-space: nowrap; }
-html .wrap.sx.sp.sx-new table.spx-st thead th { position: sticky; top: 124px; z-index: 2; background: var(--spx-card); font: 600 var(--ui-fs-12-5)/1.3 var(--sans); color: var(--spx-mute); border-bottom-color: var(--spx-line-2, var(--spx-line)); }
+html .wrap.sx.sp.sx-new table.spx-st thead th { position: sticky; top: 124px; z-index: 2; background: var(--spx-card); font: 600 var(--fs-12)/1.3 var(--sans); color: var(--spx-mute); border-bottom-color: var(--spx-line-2, var(--spx-line)); }   /* task #542 (R1): headers 12 px semibold */
 html .wrap.sx.sp.sx-new table.spx-st :is(th, td):nth-child(2), html .wrap.sx.sp.sx-new table.spx-st td.spx-st-b { text-align: left; }
 html .wrap.sx.sp.sx-new table.spx-st td.spx-st-n { width: 44px; color: var(--spx-faint); font-variant-numeric: tabular-nums; }
 html .wrap.sx.sp.sx-new table.spx-st td.spx-st-b { color: var(--spx-mute); font-size: var(--ui-fs-13-5); white-space: normal; min-width: 160px; }
@@ -1600,7 +1600,7 @@ html .wrap.sx.sp.sx-new .spx-h9 .spx-h-text h2 { font-size: var(--ui-fs-26) !imp
 html .wrap.sx.sp.sx-new .spx-h9 .spx-h-text .sp-sub { font-size: var(--ui-fs-14-5) !important; color: var(--spx-mute) !important; }
 html .wrap.sx.sp.sx-new .spx-lead-l, html .wrap.sx.sp.sx-new .spx-lead-l b { font-size: var(--fs-18) !important; letter-spacing: -.003em; }
 /* tables: quiet headers, generous rows, a tint on hover */
-html .wrap.sx.sp.sx-new :is(table.sx-ft, table.sp-grp-t, table.r49-yt, table.sp-tb, table.rp-full) > thead th { font-size: var(--ui-fs-12-5) !important; font-weight: 600 !important; color: var(--spx-mute) !important; letter-spacing: 0 !important; text-transform: none !important; }
+html .wrap.sx.sp.sx-new :is(table.sx-ft, table.sp-grp-t, table.r49-yt, table.sp-tb, table.rp-full) > thead th { font-size: var(--fs-12) !important; font-weight: 600 !important; color: var(--spx-mute) !important; letter-spacing: 0 !important; text-transform: none !important; }   /* task #542 (R1): headers 12 px semibold */
 html .wrap.sx.sp.sx-new :is(table.sx-ft, table.sp-grp-t, table.r49-yt, table.sp-tb, table.rp-full) > tbody > tr:not(.sp-xrow):not(.spx-gh-off):hover > td { background: color-mix(in srgb, var(--spx-ink) 2.5%, transparent) !important; }
 html .wrap.sx.sp.sx-new :is(table.sx-ft, table.sp-grp-t, table.sp-tb) > tbody > tr > td { transition: background-color .15s ease; }
 /* pills and buttons: one height, one pressed look */

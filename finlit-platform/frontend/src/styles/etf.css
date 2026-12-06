@@ -29,9 +29,9 @@
 .etf-tw:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .etf-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--fs-14); min-width: 640px; }
 .etf-table th, .etf-table td { padding: 10px 12px; white-space: nowrap; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--border); background: var(--s1); font-weight: 400; }
-.etf-table thead th { font-size: var(--fs-13); font-weight: 600; color: var(--muted); position: sticky; top: 0; background: var(--s2); }
+.etf-table thead th { font-size: var(--fs-12); font-weight: 600; color: var(--muted); position: sticky; top: 0; background: var(--s2); }
 .etf-table .num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: var(--fs-14); }
-.etf-table thead .num { font-family: var(--sans); }
+.etf-table thead .num { font-family: var(--sans); font-size: var(--fs-12); letter-spacing: inherit; }   /* task #542 (R1): headers 12 px semibold, the figure columns' too */
 .etf-table td.etf-txt { font-size: var(--fs-13); color: var(--muted); max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
 .etf-table tbody tr:hover th, .etf-table tbody tr:hover td { background: var(--s2); }
 .etf-first { position: sticky; left: 0; z-index: 2; min-width: 190px; max-width: 280px; box-shadow: 1px 0 0 var(--border); }
@@ -46,6 +46,11 @@
 .etf-add:disabled { opacity: .45; cursor: not-allowed; }
 .etf-sort { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .etf-sort:hover { color: var(--gold); }
+/* task #542 (R4): a heading and its i share one row; the words wrap inside the button, right-aligned so the last word ends at the button's edge, and the i
+   sits on that last line, 6 px after it (InfoButton's margin), never alone on a line below */
+.etf-table thead .etf-hw { display: inline-flex; align-items: last baseline; max-width: 100%; vertical-align: middle; }
+.etf-table thead .etf-hw > :first-child { min-width: 0; text-align: right; }
+.etf-table thead .etf-hw > .info { flex: none; }
 .etf-sort:focus-visible, .etf-add:focus-visible, .etf-x:focus-visible, .etf-chips button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .etf-blank { color: var(--faint); cursor: help; }
 .etf-tone.up { color: var(--gain); } .etf-tone.down { color: var(--loss); }
@@ -95,7 +100,7 @@
 .etf-warn .ico, .etf-info .ico { width: 18px; height: 18px; flex: none; margin-top: 2px; }
 .etf-ret { width: 100%; border-collapse: collapse; font-size: var(--fs-16); }
 .etf-ret th, .etf-ret td { padding: 10px 6px; border-bottom: 1px solid var(--border); text-align: left; font-weight: 400; }
-.etf-ret thead th { font-size: var(--fs-13); color: var(--muted); font-weight: 600; } .etf-ret .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.etf-ret thead th { font-size: var(--fs-12); color: var(--muted); font-weight: 600; }   /* task #542 (R1): headers 12 px semibold */ .etf-ret .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .etf-ret thead .num { font-family: var(--sans); }
 .etf-why { margin: 10px 0 0; padding-left: 18px; font-size: var(--fs-13); color: var(--muted); line-height: 1.6; }
 .etf-h2 { font: 400 var(--fs-24) var(--serif); margin: 30px 0 4px; }
@@ -164,7 +169,7 @@
   .etf-table th, .etf-table td { padding: 8px 5px; }
   .etf-table th.etf-first, .etf-table td.etf-first { padding-left: 9px; }
   .etf-table .num { font-size: var(--fs-13); letter-spacing: -0.2px; }
-  .etf-table thead th.num { white-space: normal; line-height: 1.2; }     /* "5 years ⓘ" may take two lines */
+  .etf-table thead th.num { white-space: normal; line-height: 1.2; }     /* "Expense ratio" may take two lines; its i stays on the last word's line (.etf-hw) */
   .etf-first { min-width: 104px; max-width: 112px; width: 112px; }
   .etf-name a { font-size: var(--fs-13); }
   .etf-add { padding: 2px 8px; font-size: var(--fs-12); }

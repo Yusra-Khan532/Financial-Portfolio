@@ -38,6 +38,10 @@ describe("sign and rounding of operating cash flow / profit", () => {
     expect(html).toContain("Operating cash flow was negative over the 5 years (−26% of profit)");
     expect(html).toContain("Reported profit against normalized profit");   // data part still there
     expect(html.indexOf("Earnings Quality Intelligence")).toBeLessThan(html.indexOf("Reported profit against normalized profit"));
+    // task #542 (R1): the first column of each statement table ("Item", the row names) reads from the left: fp-l on its header and every row
+    const tables = html.match(/<table class="pr-t">[\s\S]*?<\/table>/g)!;
+    expect(tables.length).toBeGreaterThan(0);
+    for (const tb of tables) for (const row of tb.match(/<tr[^>]*>[\s\S]*?<\/tr>/g)!) expect(row, row.slice(0, 80)).toMatch(/^<tr[^>]*><t[hd] class="fp-l"/);
     vi.doUnmock("../lib/api"); vi.doUnmock("../components/ChartHelp");
   });
 });
