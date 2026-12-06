@@ -420,9 +420,13 @@
   .mfc .mfc-wv { min-width: 0; }
   .mfc .mfc-wv > :is(b, small) { flex: none; }
   .mfc .mfc-gwt { min-width: 0; }
-  .mfc .mfc-cm { min-width: 600px; }
-  .mfc .mfc-cm th[scope="row"], .mfc .mfc-cm thead th:first-child { width: 118px; min-width: 118px; }
+  .mfc .mfc-cm { min-width: 680px; }
+  .mfc .mfc-cm th[scope="row"], .mfc .mfc-cm thead th:first-child { width: 128px; min-width: 128px; }
   .mfc .mfc-cm th[scope="row"] { font-size: var(--fs-12); }
+  .mfc .mfc-cm tbody th[scope="row"] { overflow-wrap: normal; }
+  .mfc .mfc-ch .mfc-cht { align-items: flex-start; }
+  .mfc .mfc-ch .mfc-chn { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.3; }
+  .mfc .mfc-ptabs button { padding: 0 4px; }
   .mfc .mfc-cm thead th.mfc-corner .mfc-tiny { display: none; }
   .mfc .mfc-gall { display: none; }
   .mfc .mfc-learn, .mfc .mfc-dg { grid-template-columns: minmax(0, 1fr); }
@@ -440,7 +444,7 @@
   .mfc .mfc-psel select { height: 44px; }
   .mfc .mfc-pkx { width: 40px; height: 40px; }
   .mfc .mfc-garr { width: 40px; height: 40px; }
-  .mfc .mfc-rm { width: 44px; height: 44px; }
+  .mfc .mfc-rm { width: 32px; height: 44px; margin: -12px -8px -12px 0; }
   .mfc .mfc-zc { opacity: 1; }
   .mfc .mfc-zc button { min-width: 44px; height: 44px; }
 }
