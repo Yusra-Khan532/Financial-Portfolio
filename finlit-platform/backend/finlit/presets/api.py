@@ -484,7 +484,7 @@ GROUP_EXTRA: Dict[str, dict] = {"sectors": {
                        "Sector Pulse reads how many of an industry's stocks are rising: Below trend, Bouncing back, Bouncing back after a deep fall, Rising together, Losing steam or No clear signal. "
                        "The peer label compares a company with the others in its industry: Leader, In line or Laggard.",
               "use": ["Pick a screen by the question it answers: leaders in strong industries, the first stocks to rise in weak ones, or setups with the industry behind them.",
-                      "Columns, then Sector reading, adds the same five readings to any Advanced screen.",
+                      "Columns adds any of the five readings, one at a time, to any Advanced screen.",
                       "The sector reading comes from a weekly run: the page says which date it is from."]}}}
 
 
