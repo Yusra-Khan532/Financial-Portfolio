@@ -1,0 +1,36 @@
+/* Task #549 (6 Dec 2026, the team's picture of the home page footer): "add these buttons at the bottom", Follow on LinkedIn and Follow on Instagram.
+   The buttons are components/SocialFollow.tsx; class prefix fsoc- (checked unused elsewhere). The footer is a dark band in both themes, so the buttons
+   take its text colour and a hairline border of the same colour. Locked in by components/SocialFollow549.test.tsx. */
+
+.fsoc { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+footer.band .fsoc .fsoc-b {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px 8px 12px; box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--text) 26%, transparent); border-radius: var(--r-ctl); background: color-mix(in srgb, var(--text) 3%, transparent);
+  color: var(--text); font: var(--ui-fw-medium, 500) var(--fs-14)/1.2 var(--font-sans); text-decoration: none; white-space: nowrap;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+footer.band .fsoc .fsoc-b:hover { border-color: color-mix(in srgb, var(--gold) 70%, transparent); background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); text-decoration: none; }
+footer.band .fsoc .fsoc-b:focus-visible { outline: 2px solid var(--focus, var(--gold)); outline-offset: 2px; }
+.fsoc .fsoc-b > span { flex: 1 1 auto; text-align: left; }   /* the words beside the mark, the arrow at the far end (as in the picture) */
+.fsoc .fsoc-mk { width: 24px; height: 24px; flex: none; display: block; }
+.fsoc .fsoc-ext { width: 15px; height: 15px; flex: none; margin-left: 4px; color: var(--muted); }
+
+/* the home page's slim footer, as in the picture: the logo and line on the left, the two buttons on the right; under the rule, the links on the right */
+.fslim .fsoc { margin-top: 0; gap: 16px; }
+.fslim .fsoc .fsoc-b { min-width: 236px; }
+.fslim-nav { display: flex; justify-content: flex-end; padding: 16px 0 4px; }
+@media (min-width: 861px) { .foot-slim .ffine { border-top: 0; padding-top: 18px; } }   /* one rule, above the links, as in the picture (the fine print's own rule stays on the phone) */
+.fslim-nav nav { display: flex; flex-wrap: wrap; gap: 8px 22px; } .fslim-nav nav a { color: var(--muted); text-decoration: none; font-size: var(--fs-14); } .fslim-nav nav a:hover { color: var(--text); text-decoration: underline; }
+
+/* every other page's full footer: under the email, one above the other, the same width */
+.fbrand .fsoc { flex-direction: column; align-items: flex-start; gap: 10px; }
+footer.band .fbrand .fsoc .fsoc-b { min-width: 236px; }
+
+/* the phone footer (the desktop footer is not drawn under 860 px, styles/mobile-app.css): a smaller pair under the links */
+.fsoc-ph { display: none; }
+@media (max-width: 860px) {
+  .fsoc.fsoc-ph { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 4px 0 14px; }
+  footer.band .fsoc-ph .fsoc-b { min-height: 40px; min-width: 206px; padding: 6px 12px 6px 8px; gap: 8px; font-size: var(--fs-13); border-radius: var(--r-ctl); }
+  .fsoc-ph .fsoc-mk { width: 20px; height: 20px; }
+  .fsoc-ph .fsoc-ext { width: 13px; height: 13px; margin-left: 2px; }
+}
