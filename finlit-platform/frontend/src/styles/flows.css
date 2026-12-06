@@ -157,3 +157,12 @@ button.fl-chip { cursor: pointer; color: var(--text); } button.fl-chip:hover { b
 .fl-cal.fit .fl-cal-m { margin-bottom: 4px; }
 .fl-cal.fit .fl-cal-g { grid-template-rows: repeat(5, var(--fl-rh)); } .fl-cal.fit .fl-cal-wd { grid-template-rows: repeat(5, var(--fl-rh)); }
 .fl-cal.fit .fl-cell { aspect-ratio: auto; height: 100%; border-radius: var(--ui-r-mark); }
+/* Task #564: the source and basis line under every flow total */
+.fl-page .fl-basis { margin: 8px 0 0; color: var(--muted); font: 500 var(--fs-12)/1.45 var(--sans); }
+.fl-page .fl-msrc { margin-top: 10px; max-width: 90ch; }
+.fl-page .fl-msrc .mix { color: var(--text); }
+.fl-page .fl-srccell { color: var(--muted); font-size: var(--fs-12); white-space: nowrap; }
+.fl-page .fl-srcsm { display: none; }
+@media (max-width: 640px) { .fl-page .fl-srcsm { display: block; color: var(--muted); font: 500 var(--fs-12) var(--sans); } }
+.fl-page th.fp-l .fl-since { white-space: normal; max-width: 22ch; font-family: var(--sans); }
+@media (max-width: 640px) { .fl-page th.fp-l .fl-since { max-width: 15ch; } }

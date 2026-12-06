@@ -197,7 +197,7 @@ def test_the_answer_links_the_sector_pages():
 # Task #349 PR 5: adding the two tools changed the tool list once (deliberately). Task #410 changed it once more (the sector tool says "on the paid plans",
 # not "on Silver"). Bulk & Block Deals (27 Nov 2026) added get_bulk_block_deals. Task #495 follow-up (4 Dec 2026): the Discover tool's themes are the 35
 # of the Extended directory (a company can be placed in any of them). This is its hash now; it must be the same for every question.
-TOOLS_SHA256 = "5dc941f68da20e32f6fa839c17491f3c873438a2956686580401d99eb6e5907c"   # task #561: screen_shareholding added after the sector tools; was 8c90f4d2… (task #537, dev-47 G7), ed9b392f…
+TOOLS_SHA256 = "fd53f769ef4d9dcb034d9de4c483fd773b484135b40e628d048adad086f1ebce"   # task #561: screen_shareholding added after the sector tools; was 68457827… (task #564: get_fii_dii_flows gives month and period totals with their source), 8c90f4d2… (task #537), ed9b392f…
 
 
 def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
@@ -210,4 +210,4 @@ def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
     assert hashlib.sha256(service.SYSTEM.encode()).hexdigest() == SYSTEM_SHA256
 
 
-SYSTEM_SHA256 = "4d25a8f2c9da20f17a2276e7bb3bf65c4948c35a013b28ba19b7cc9dd43ffb50"   # service.SYSTEM since task #557 (6 Dec 2026): per-share figures are never adjusted again, and how a CAGR is worked out; was a4fbe273… (task #538, 5 Dec 2026), d06bbf26… (task #349, 29 Nov 2026)
+SYSTEM_SHA256 = "8ec11ad9811c847f9673e5e32cdd168fc2dae6992e479f61a8ec4fb4ac2c9f0a"   # service.SYSTEM since task #564 (6 Dec 2026): flow totals are quoted with their source, never summed from days; was ac2926c2… (task #559: before "not disclosed", read the three documents), 4d25a8f2… (task #557), a4fbe273… (task #538)
