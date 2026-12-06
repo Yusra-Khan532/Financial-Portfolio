@@ -98,6 +98,14 @@ describe("All IPOs, compact layout (task #308)", () => {
     expect(container.querySelector(".ia-foot")?.textContent).toMatch(/Describes the past; not a forecast or advice\./);
   });
 
+  it("task #542 (R1, seen live): the Company column reads from the left, header and every row (fp-l)", () => {
+    const { container } = page();
+    expect(container.querySelector(".ia-t thead th")!.classList.contains("fp-l")).toBe(true);
+    const names = [...container.querySelectorAll(".ia-t tbody th[scope=row]")];
+    expect(names.length).toBe(4);
+    expect(names.every((th) => th.classList.contains("fp-l"))).toBe(true);
+  });
+
   it("the table is part of the page: no box of its own, the header row sticks under the top nav, the first column is not pinned or shaded, the grid never pushes the page sideways", () => {
     const css = readFileSync(join(process.cwd(), "src/styles/ipo-all-compact.css"), "utf8");
     expect(css).toMatch(/\.p4 \.p4-iatw\{max-height:none;overflow:visible;padding:0\}/);

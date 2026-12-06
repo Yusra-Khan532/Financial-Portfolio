@@ -128,9 +128,9 @@ function ClientPanel({ k, onClose }: { k: string; onClose: () => void }) {
 }
 
 type Col = { k: SortKey | null; l: string; c?: string };
-const COLS: Col[] = [{ k: "symbol", l: "Stock" }, { k: "day", l: "Date" }, { k: "client", l: "Client" }, { k: null, l: "Action" }, { k: "qty", l: "Qty", c: "r" },
+const COLS: Col[] = [{ k: "symbol", l: "Stock", c: "fp-l" }, { k: "day", l: "Date" }, { k: "client", l: "Client", c: "fp-l" }, { k: null, l: "Action" }, { k: "qty", l: "Qty", c: "r" },
   { k: "price", l: "Avg price", c: "r" }, { k: "value", l: "Value ₹ Cr", c: "r" }, { k: "pct", l: "% of equity", c: "r" }, { k: null, l: "Close now, since deal", c: "r" }];
-const SHORT_COLS: Col[] = [{ k: "symbol", l: "Stock" }, { k: "day", l: "Date" }, { k: "qty", l: "Qty sold short", c: "r" }, { k: "pct", l: "% of equity", c: "r" }];
+const SHORT_COLS: Col[] = [{ k: "symbol", l: "Stock", c: "fp-l" }, { k: "day", l: "Date" }, { k: "qty", l: "Qty sold short", c: "r" }, { k: "pct", l: "% of equity", c: "r" }];
 
 function CoverageNote({ cov, f, total }: { cov: Coverage; f: DealFilters; total: number }) {
   if (!cov.first_day) return <p className="bbd-note" role="status">No deals are held yet: the first run of the deals job reads NSE's files after today's close (from 16:00 IST on trading days).</p>;
@@ -215,12 +215,12 @@ export function DealsView({ active = true }: { active?: boolean }) {
               <thead><tr>{cols.map((c) => <th key={c.l} scope="col" className={c.c} aria-sort={c.k && f.sort === c.k ? (f.dir === "asc" ? "ascending" : "descending") : c.k ? "none" : undefined}>
                 {c.k ? <button type="button" onClick={() => onSort(c.k!)}>{c.l}{f.sort === c.k ? (f.dir === "asc" ? " ▲" : " ▼") : ""}</button> : c.l}</th>)}</tr></thead>
               <tbody>{data.rows.map((d) => short ? (
-                <tr key={d.id}><th scope="row"><StockCell d={d} /></th><td>{dayIn(d.day)}</td><td className="r">{qtyIn(d.qty)}</td><td className="r">{d.pctEquity != null ? nf(d.pctEquity, 3) + "%" : MINUS}</td></tr>
+                <tr key={d.id}><th scope="row" className="fp-l"><StockCell d={d} /></th><td>{dayIn(d.day)}</td><td className="r">{qtyIn(d.qty)}</td><td className="r">{d.pctEquity != null ? nf(d.pctEquity, 3) + "%" : MINUS}</td></tr>
               ) : (
                 <tr key={d.id}>
-                  <th scope="row"><StockCell d={d} /></th>
+                  <th scope="row" className="fp-l"><StockCell d={d} /></th>
                   <td>{dayIn(d.day)}<small>{KIND_LABEL[d.kind]} · {d.exchange}</small></td>
-                  <td className="bbd-ct"><ClientLink d={d} onClient={onClient} /><Tags d={d} /></td>
+                  <td className="bbd-ct fp-l"><ClientLink d={d} onClient={onClient} /><Tags d={d} /></td>
                   <td><SideBadge d={d} /></td>
                   <td className="r">{qtyIn(d.qty)}</td>
                   <td className="r">{rupee(d.price)}</td>

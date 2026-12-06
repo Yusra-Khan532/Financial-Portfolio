@@ -245,13 +245,13 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
             <table className="ia-t p4-iat">
               <caption className="sr-only">IPOs matching the filters, {sort === "date" ? "newest first" : "sorted"}; select a company for its report</caption>
               <thead><tr>
-                <th scope="col" aria-sort={sort === "name" ? (dir === "asc" ? "ascending" : "descending") : "none"}><button type="button" onClick={() => onSort("name")}>Company{sort === "name" ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>
+                <th scope="col" className="fp-l" aria-sort={sort === "name" ? (dir === "asc" ? "ascending" : "descending") : "none"}><button type="button" onClick={() => onSort("name")}>Company{sort === "name" ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>
                 {COLS.map(([k, l, c]) => <th key={k} scope="col" className={c} aria-sort={sort === k ? (dir === "asc" ? "ascending" : "descending") : "none"}><button type="button" onClick={() => onSort(k)}>{l}{sort === k ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>)}
                 {dealsCol && <th scope="col" className="r">Deals since listing (₹ Cr, net)</th>}
               </tr></thead>
               <tbody>{shown.slice(0, n).map((r) => (
                 <tr key={r.id} onClick={(e) => { if (r.id > 0 && !(e.target as HTMLElement).closest("a")) nav(`/ipo/${r.id}`, { state: from }); }}>
-                  <th scope="row">{r.id > 0 ? <Link to={`/ipo/${r.id}`} state={from}>{r.name}</Link> : r.name}<small>{[r.board === "sme" ? "SME" : "Mainboard", r.symbol, r.sector].filter(Boolean).join(" · ")}</small></th>
+                  <th scope="row" className="fp-l">{r.id > 0 ? <Link to={`/ipo/${r.id}`} state={from}>{r.name}</Link> : r.name}<small>{[r.board === "sme" ? "SME" : "Mainboard", r.symbol, r.sector].filter(Boolean).join(" · ")}</small></th>
                   <td><When r={r} /></td>
                   <td className="r">{priceOf(r)}</td>
                   <td className="r">{crore(r.issueSizeCr)}</td>
