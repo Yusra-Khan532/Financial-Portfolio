@@ -104,6 +104,7 @@ const FundDetailPage = lazy(() => import("./pages/Funds").then((m) => ({ default
 const FundSimilarPage = lazy(() => import("./pages/FundSimilar").then((m) => ({ default: m.FundSimilarPage })));   // task #473
 const FundComparePage = lazy(() => import("./pages/Funds").then((m) => ({ default: m.FundComparePage })));
 const FundInsightsPage = lazy(() => import("./pages/FundInsights").then((m) => ({ default: m.FundInsightsPage })));
+const SipPulsePage = lazy(() => import("./sippulse/SipPulse").then((m) => ({ default: m.SipPulsePage })));   // task #550
 const Admin = lazy(() => import("./pages/Admin").then((m) => ({ default: m.Admin })));
 const AdminLogin = lazy(() => import("./pages/Admin").then((m) => ({ default: m.AdminLogin })));
 const FeedbackInbox = lazy(() => import("./pages/FeedbackInbox").then((m) => ({ default: m.FeedbackInbox })));
@@ -158,6 +159,7 @@ export default function App() {
             <Route path="funds/screener" element={<MfScreener />} />
             <Route path="funds/compare" element={<FundComparePage />} />
             <Route path="funds/insights" element={<FundInsightsPage />} />
+            <Route path="sip-pulse" element={<SipPulsePage />} />
             <Route path="funds/:id" element={<FundDetailPage />} />
             <Route path="funds/:id/similar" element={<FundSimilarPage />} />
             <Route path="watchlist" element={<WatchlistPage />} />

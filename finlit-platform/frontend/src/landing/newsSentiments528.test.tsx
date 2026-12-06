@@ -44,9 +44,9 @@ describe("task #528: News sentiments in Company 360", () => {
     const rows = PLANS.G.flatMap((g) => g.rows);
     expect(PLANS.n).toBe(rows.length);
     expect(PLANS.n).toBe(AREAS.flatMap((a) => a.tools).length);
-    expect(PLANS.n).toBe(43);
-    expect(PLANS.cnt).toEqual([17, 21, 24, 39, 43]);   // Gold 39 since 5 Dec 2026: Sector Pulse and Sector Rotation moved from Platinum to Gold (owner)
-    expect(src("GoLiveMarkup.tsx")).toContain("Six areas. 43 tools. <em>");
+    expect(PLANS.n).toBe(44);   // 44 since task #550 added SIP Pulse
+    expect(PLANS.cnt).toEqual([18, 22, 25, 40, 44]);   // task #550: SIP Pulse is free, so every plan counts it   // Gold 39 since 5 Dec 2026: Sector Pulse and Sector Rotation moved from Platinum to Gold (owner)
+    expect(src("GoLiveMarkup.tsx")).toContain("{countWord(AREA_COUNT)} areas. {TOOL_COUNT} tools. <em>");   // task #550: counted, never typed
   });
 
   it("on the page: Company 360 says 7 tools, News sentiments carries its New tag, and its card opens /timeline", () => {
