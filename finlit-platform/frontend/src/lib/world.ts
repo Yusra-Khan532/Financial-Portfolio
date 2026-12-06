@@ -8,6 +8,8 @@ export interface WorldSource {
   id: string; name: string; kind: string; uses: string[]; region: string; homepage: string; method: string; refresh: string; delay: string;
   limits: string; attribution: string; note: string; part: number; status: "planned" | "active"; health: SourceHealth;
   lastSuccess: string | null; newestItem: string | null;
+  /** Part 22: this source is the one serving its fallback group now. */
+  inUse?: boolean;
 }
 export interface WorldSources { sources: WorldSource[]; count: number; active: number; aiNote: string; disclaimer: string; asOf: string }
 export interface WorldStatus { desk: boolean; adminOnly: boolean }

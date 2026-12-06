@@ -5,19 +5,31 @@
                              Fetch addresses and key names are internal and not listed. Cached in Redis for 5 minutes.
     GET /api/world/status    whether the desk is shown to this caller: on for everyone once the owner turns on the world_desk switch in the Console,
                              always for administrators (who see it marked "Administrators only" while the switch is off).
+
+Part 22 (source adapters) adds the Console's World sources tab, administrators only (role, sign-in code, Origin and CSRF checked):
+    GET  /api/world/admin/sources            every fallback group: the source serving it, since when, what was tried on the last check, the newest
+                                             items, and each source's health, last success, newest item, last error, rest and adapter
+    PUT  /api/world/admin/sources/{id}       {"enabled": false} switches a source off (its group is checked again on the next job run, from the
+                                             next source); true switches it back on. Kept in the audit log.
+    POST /api/world/admin/groups/{grp}/check checks a group now (a resting source is asked too; a switched-off one never)
 Describes; never advises. Information only, not investment advice.
 """
 from __future__ import annotations
 
+import os
 import time
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
 import orjson
-from fastapi import APIRouter, Request, Response
+from fastapi import APIRouter, Depends, Request, Response
+from pydantic import BaseModel, Field
 
-from ..auth.service import current
-from . import register
+from ..auth.routes import Ctx, admin_ctx, fail, ip_of
+from ..auth.service import audit, current
+from . import register, resolver
+from .adapters import adapter_for
+from .adapters.http import Http
 
 router = APIRouter(prefix="/api/world")
 
@@ -71,12 +83,15 @@ def _iso(v: Optional[datetime]) -> Optional[str]:
     return v.astimezone(timezone.utc).isoformat() if v else None
 
 
-def public_row(r: Dict[str, Any], now: datetime) -> Dict[str, Any]:
+def public_row(r: Dict[str, Any], now: datetime, serving: Optional[set] = None) -> Dict[str, Any]:
+    """A source as the public Sources page shows it. A source not in use yet (planned) always reads "waiting", whatever a test check found."""
+    active = r["status"] == "active"
     return {"id": r["id"], "name": r["name"], "kind": r["kind"], "uses": [USES_LABEL.get(u, u) for u in (r.get("uses") or [])],
             "region": r["region"], "homepage": r["homepage"], "method": METHOD_LABEL.get(r["method"], r["method"]),
             "refresh": refresh_text(int(r["refresh_s"])), "delay": DELAY_LABEL.get(r["delay"], r["delay"]), "limits": r["limits"],
             "attribution": r["attribution"], "note": r["note"], "part": r["part"], "status": r["status"],
-            "health": register.health(r, now), "lastSuccess": _iso(r.get("last_success_at")), "newestItem": _iso(r.get("newest_item_at"))}
+            "health": register.health(r, now) if active else ("off" if not r.get("enabled", True) else "waiting"),
+            "inUse": bool(active and serving and r["id"] in serving), "lastSuccess": _iso(r.get("last_success_at")), "newestItem": _iso(r.get("newest_item_at"))}
 
 
 def _seed_rows() -> List[Dict[str, Any]]:
@@ -89,11 +104,12 @@ async def build(store) -> Dict[str, Any]:
     try:
         async with store.pool.acquire() as conn:
             rows = [dict(r) for r in await conn.fetch("SELECT * FROM world_sources WHERE status <> 'retired' ORDER BY status = 'active' DESC, part, grp, priority, name")]
+            serving = {r["serving"] for r in await conn.fetch("SELECT serving FROM world_groups WHERE serving IS NOT NULL")}
     except Exception:
-        rows = []
+        rows, serving = [], set()
     if not rows:
         rows = sorted(_seed_rows(), key=lambda r: (r["status"] != "active", r["part"], r["grp"], r["priority"], r["name"]))
-    items = [public_row(r, now) for r in rows]
+    items = [public_row(r, now, serving) for r in rows]
     return {"sources": items, "count": len(items), "active": sum(1 for i in items if i["status"] == "active"),
             "aiNote": AI_NOTE, "disclaimer": DISCLAIMER, "asOf": now.isoformat()}
 
@@ -128,3 +144,83 @@ async def status(request: Request) -> Response:
             admin = False
     body = {"desk": on or admin, "adminOnly": (not on) and admin}
     return Response(content=orjson.dumps(body), media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie"})
+
+
+# ---------------------------------------------------------------- Part 22: the Console's World sources tab (administrators only)
+
+def _admin_source(r: Dict[str, Any], now: datetime) -> Dict[str, Any]:
+    ad = adapter_for(r)
+    return {"id": r["id"], "name": r["name"], "priority": r["priority"], "status": r["status"], "part": r["part"], "method": METHOD_LABEL.get(r["method"], r["method"]),
+            "endpoint": r["endpoint"], "relay": r["relay"], "keyEnv": r["key_env"], "keySet": (bool(os.getenv(r["key_env"], "").strip()) if r["key_env"] else None),
+            "refresh": refresh_text(int(r["refresh_s"])), "delay": DELAY_LABEL.get(r["delay"], r["delay"]), "maxAgeH": r["max_age_h"],
+            "enabled": r["enabled"], "health": register.health(r, now), "adapter": ad.name if ad else None,
+            "lastSuccess": _iso(r.get("last_success_at")), "lastError": r.get("last_error"), "lastErrorAt": _iso(r.get("last_error_at")),
+            "lastAttempt": _iso(r.get("last_attempt_at")), "newestItem": _iso(r.get("newest_item_at")), "items": r.get("items_last"),
+            "failCount": r.get("fail_count") or 0, "retryAt": _iso(r.get("retry_at")), "backoffS": r.get("backoff_s"), "attribution": r["attribution"]}
+
+
+async def admin_view(store) -> Dict[str, Any]:
+    now = datetime.now(timezone.utc)
+    async with store.pool.acquire() as conn:
+        rows = [dict(r) for r in await conn.fetch("SELECT * FROM world_sources WHERE status <> 'retired' ORDER BY grp, priority, id")]
+        state = {r["grp"]: dict(r) for r in await conn.fetch("SELECT * FROM world_groups")}
+    groups: Dict[str, Dict[str, Any]] = {}
+    for r in rows:
+        g = groups.setdefault(r["grp"], {"group": r["grp"], "sources": []})
+        g["sources"].append(_admin_source(r, now))
+    out = []
+    for name, g in groups.items():
+        st = state.get(name) or {}
+        items = st.get("items") or []
+        items = orjson.loads(items) if isinstance(items, (str, bytes)) else items
+        tried = st.get("tried") or []
+        tried = orjson.loads(tried) if isinstance(tried, (str, bytes)) else tried
+        built = any(s["adapter"] for s in g["sources"])
+        active = any(s["status"] == "active" for s in g["sources"])
+        by_job = any(s["adapter"] and s["status"] == "active" for s in g["sources"])     # what the world-sources job serves (resolver.due_groups)
+        out.append({**g, "serving": st.get("serving"), "servingSince": _iso(st.get("serving_since")), "checkedAt": _iso(st.get("checked_at")),
+                    "newestAt": _iso(st.get("newest_at")), "note": st.get("note") or "", "tried": tried, "items": items[:5], "itemCount": len(items),
+                    "built": built, "active": active, "byJob": by_job})
+    out.sort(key=lambda g: (not g["byJob"], not g["built"], g["group"]))
+    return {"groups": out, "asOf": now.isoformat(), "counts": {"groups": len(out), "byJob": sum(g["byJob"] for g in out), "sources": len(rows),
+                                                              "withAdapter": sum(1 for g in out for s in g["sources"] if s["adapter"]),
+                                                              "off": sum(1 for g in out for s in g["sources"] if not s["enabled"])}}
+
+
+@router.get("/admin/sources")
+async def admin_sources(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
+    return Response(content=orjson.dumps(await admin_view(request.app.state.store)), media_type="application/json", headers={"Cache-Control": "no-store"})
+
+
+class SourceSwitch(BaseModel):
+    enabled: bool
+    note: str = Field("", max_length=300)
+
+
+@router.put("/admin/sources/{sid}")
+async def admin_switch(sid: str, body: SourceSwitch, request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
+    store = request.app.state.store
+    async with store.pool.acquire() as conn:
+        row = await conn.fetchrow("UPDATE world_sources SET enabled = $2, updated_at = now() WHERE id = $1 AND status <> 'retired' RETURNING grp, enabled", sid, body.enabled)
+        if row is None:
+            raise fail(404, "not_found", "No such source.")
+        await conn.execute("UPDATE world_groups SET checked_at = NULL WHERE grp = $1", row["grp"])     # checked again on the next run
+    await audit(store.pool, ctx.user_id, "world_source_on" if body.enabled else "world_source_off", sid, ip_of(request), note=body.note, group=row["grp"])
+    try:
+        await store.redis.delete(CACHE_KEY)
+    except Exception:
+        pass
+    return Response(content=orjson.dumps({"id": sid, "enabled": row["enabled"], "group": row["grp"]}), media_type="application/json")
+
+
+@router.post("/admin/groups/{grp}/check")
+async def admin_check(grp: str, request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
+    store = request.app.state.store
+    async with store.pool.acquire() as conn:
+        known = await conn.fetchval("SELECT count(*) FROM world_sources WHERE grp = $1 AND status <> 'retired'", grp)
+    if not known:
+        raise fail(404, "not_found", "No such group.")
+    async with Http(redis=getattr(store, "redis", None)) as http:
+        result = await resolver.resolve_group(store, http, grp, force=True)
+    await audit(store.pool, ctx.user_id, "world_group_check", grp, ip_of(request), serving=result["serving"], answered=result["answered"])
+    return Response(content=orjson.dumps(result), media_type="application/json", headers={"Cache-Control": "no-store"})
