@@ -44,9 +44,10 @@ describe("task #528: News sentiments in Company 360", () => {
     const rows = PLANS.G.flatMap((g) => g.rows);
     expect(PLANS.n).toBe(rows.length);
     expect(PLANS.n).toBe(AREAS.flatMap((a) => a.tools).length);
-    expect(PLANS.n).toBe(43);
-    expect(PLANS.cnt).toEqual([17, 21, 24, 39, 43]);   // Gold 39 since 5 Dec 2026: Sector Pulse and Sector Rotation moved from Platinum to Gold (owner)
-    expect(src("GoLiveMarkup.tsx")).toContain("Six areas. 43 tools. <em>");
+    // 44 and each count one more since task #553 added News Journal (free in every plan); the counts are worked out from the rows now
+    expect(PLANS.n).toBe(44);
+    expect(PLANS.cnt).toEqual([18, 22, 25, 40, 44]);   // Gold 40 (39 since 5 Dec 2026: Sector Pulse and Sector Rotation moved from Platinum to Gold, owner)
+    expect(src("GoLiveMarkup.tsx")).toContain("Six areas. {TOOL_COUNT} tools. <em>");
   });
 
   it("on the page: Company 360 says 7 tools, News sentiments carries its New tag, and its card opens /timeline", () => {

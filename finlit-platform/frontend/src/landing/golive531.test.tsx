@@ -3,6 +3,7 @@
 // transparent background, a 1px green border, dark green text; light mint (#E5F3EC) on hover with a smooth transition; solid dark green when
 // pressed; opens the tool's walkthrough video; vertically centred at the right of the name, the same in every row, no taller rows; dark mode too.
 // The look is checked in the browser (4 views); these tests hold the markup, the click and the rules.
+// Task #553: every tool has a recording now (the (i) fallback is gone, 44 badges) and the badge opens the new player (.fl-vm, golive553.test.tsx).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
@@ -13,7 +14,7 @@ import { AREAS } from "./goliveData";
 
 const css = readFileSync(join(__dirname, "golive.css"), "utf8");
 const TOUR = { src: "/landing/finlit-tour-dark-720p.mp4", poster: "/landing/golive/tour-dark-poster.jpg" };
-const noop = { navigate: () => {}, searchIndex: async () => ({ rows: [], sectors: [], sec: [], mc: [] }), quote: async () => null, pricesLive: true };
+const noop = { navigate: () => {}, searchIndex: async () => ({ rows: [], sectors: [], sec: [], mc: [] }), quote: async () => null };
 
 beforeAll(() => {
   window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })) as unknown as typeof window.matchMedia;
@@ -34,7 +35,7 @@ function landing() {
 const rows = (c: HTMLElement) => [...c.querySelectorAll<HTMLButtonElement>("#lp-ex .lp-ex-t > button[data-tool]")];
 
 describe("task #531: the explorer's video badge", () => {
-  it("every row with a recording shows a ▶ Video pill after the name (play icon, then the word), still a keyboard button that names the tool", () => {
+  it("every row shows a ▶ Video pill after the name (play icon, then the word), still a keyboard button that names the tool (task #553: all 44 have a recording)", () => {
     const { container, stop } = landing();
     const areas = () => [...container.querySelectorAll<HTMLButtonElement>("#lp-ex .lp-ex-a button")];   // the list is redrawn on each pick
     expect(areas()).toHaveLength(AREAS.length);
@@ -47,10 +48,6 @@ describe("task #531: the explorer's video badge", () => {
         const name = r.querySelector("span")!.textContent!.replace(/\s*New$/, "").trim();
         const b = r.lastElementChild as HTMLElement;
         seen++;
-        if (!b.classList.contains("has")) {                                            // no recording yet: the (i) stays, no badge
-          expect([b.className, b.textContent, b.getAttribute("aria-label")], name).toEqual(["lp-i", "i", `About ${name}`]);
-          continue;
-        }
         badged.push(name);
         expect(b.matches(".lp-i.has.lp-vb"), name).toBe(true);                       // the badge sits last in the row, right of the name
         expect(b.firstElementChild!.tagName.toLowerCase(), name).toBe("svg");          // ▶ first ...
@@ -61,14 +58,13 @@ describe("task #531: the explorer's video badge", () => {
       }
     }
     expect(seen).toBe(AREAS.reduce((s, a) => s + a.tools.length, 0));
-    expect(badged.length).toBeGreaterThanOrEqual(40);                                  // 40 of the 42 tools had a recording on 5 Dec (not yet Sharpe, Sortino)
+    expect(badged).toHaveLength(44);                                                   // every tool (40 of 42 on 5 Dec; task #553 added the last four)
     expect(badged).toEqual(expect.arrayContaining(["Advanced stock screener", "Company report", "FinLit Prism", "Sector Pulse", "Sector Rotation", "Mutual Fund Score", "Stress Lab"]));
     stop();
   });
 
-  it("clicking the badge, or its word, opens that tool's walkthrough video; Enter does too", () => {
+  it("clicking the badge, or its word, opens that tool's walkthrough video (task #553: in the new player); Enter does too", () => {
     const { container, stop } = landing();
-    const dlg = document.querySelector<HTMLElement>(".lp-rec")!;
     const withVideo = rows(container).filter((x) => x.querySelector(".lp-vb"));       // rows with a recording, in the area shown first
     expect(withVideo.length).toBeGreaterThanOrEqual(3);
     for (const [i, how] of [[0, "badge"], [1, "word"], [2, "enter"]] as const) {
@@ -80,11 +76,12 @@ describe("task #531: the explorer's video badge", () => {
         else if (how === "word") fireEvent.click(b.querySelector(".lp-vb-t")!);
         else { b.focus(); fireEvent.keyDown(b, { key: "Enter" }); }
       });
-      expect(dlg.hidden, how).toBe(false);
-      expect(dlg.querySelector("h3")!.textContent, how).toMatch(new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\&]/g, "\\$&")} `));
-      expect(dlg.querySelector(".lp-rec-v video"), how).not.toBeNull();
+      const vm = document.querySelector<HTMLElement>(".fl-vm");
+      expect(vm, how).not.toBeNull();
+      expect(vm!.querySelector("h3")!.textContent, how).toBe(name);
+      expect(vm!.querySelector(".fl-vm-v video"), how).not.toBeNull();
       act(() => { fireEvent.keyDown(document, { key: "Escape" }); });
-      expect(dlg.hidden).toBe(true);
+      expect(document.querySelector(".fl-vm")).toBeNull();
     }
     stop();
   });

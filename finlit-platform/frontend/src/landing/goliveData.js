@@ -1,10 +1,10 @@
 // Task #407: the data behind the landing page's interactive parts, from the team's go-live pack (finlit-landing-golive-26nov.zip, 26 Nov 2026).
-// AREAS: the six areas and their tools ("Six areas. 43 tools."; task #527 added the Sharpe and Sortino ratio calculators to Quant Lab, task #528 News sentiments to Company 360); each tool is [icon, name, plan, line, parts, note, path, added, ownModel, tiles] (added: the day it was added, for its 14-day New tag, task #542).
+// AREAS: the six areas and their tools ("Six areas. 44 tools."; task #527 added the Sharpe and Sortino ratio calculators to Quant Lab, task #528 News sentiments to Company 360, task #553 News Journal to Follow the market); each tool is [icon, name, plan, line, parts, note, path, added, ownModel, tiles] (added: the day it was added, for its 14-day New tag, task #542).
 // PLANS: the plan comparison (plans P = [name, price text, colour, -, {y: yearly price}], groups G with rows and parts, tool counts cnt, total n,
 // add-on prices AP). CLIPS: the short recording of each tool. Change prices and plan contents here only; the page reads them from this file.
 // Task #411 (pack of 27 Nov 2026): every row's and part's v holds one value per plan in P's order, then a sixth value for the combined plan
 // (COMBINED below), which the landing page's table shows as its sixth column. The pack's rule: the better of the two one-area plans, plus five tools
-// from Gold (All my investments, the full Dashboard, 3 watchlists, Discussion forums, FinLit AI 60 questions a month): 27 of 40 tools (29 of 42 since task #527 added two free calculators, 30 of 43 since task #528 added the free News sentiments row). The founder is
+// from Gold (All my investments, the full Dashboard, 3 watchlists, Discussion forums, FinLit AI 60 questions a month): 27 of 40 tools (29 of 42 since task #527 added two free calculators, 30 of 43 since task #528 added the free News sentiments row, 31 of 44 since task #553 added the free News Journal row). The founder is
 // to confirm these values before go-live.
 export const AREAS = [
  {
@@ -1410,6 +1410,44 @@ export const AREAS = [
       "spark"
      ]
     ]
+   ],
+   [
+    "nj",
+    "News Journal",
+    "Free",
+    "World and market news written by the FinLit team: what happened, where, and what it means for Indian markets, with every source and its date.",
+    [
+     "Written by FinLit: our own team, not a feed",
+     "Every source: named, with its date",
+     "What it means: for Indian markets",
+     "Beside the filings: live from the exchanges"
+    ],
+    "Free for everyone",
+    "/news/journal",
+    "2026-12-05",
+    false,
+    [
+     [
+      "Written by FinLit",
+      "Our own team, not a feed",
+      "news"
+     ],
+     [
+      "Every source",
+      "Named, with its date",
+      "link"
+     ],
+     [
+      "What it means",
+      "For Indian markets",
+      "globe"
+     ],
+     [
+      "Beside the filings",
+      "Live from the exchanges",
+      "doc"
+     ]
+    ]
    ]
   ]
  },
@@ -2725,6 +2763,23 @@ export const PLANS = {
      ],
      "ao": "",
      "subs": []
+    },
+    {
+     "n": "News Journal",
+     "line": "World and market news written by the FinLit team: what happened, where, and what it means for Indian markets, with every source and its date.",
+     "k": "Written by the FinLit team · every source dated",
+     "added": "2026-12-05",
+     "usp": false,
+     "v": [
+      "Y",
+      "Y",
+      "Y",
+      "Y",
+      "Y",
+      "Y"
+     ],
+     "ao": "",
+     "subs": []
     }
    ]
   },
@@ -2838,14 +2893,6 @@ export const PLANS = {
    ]
   }
  ],
- "cnt": [
-  17,
-  21,
-  24,
-  39,
-  43
- ],
- "n": 43,
  "AP": {
   "Full equity portfolio": "₹399",
   "Full company report": "₹499",
@@ -2859,6 +2906,11 @@ export const PLANS = {
  }
 };
 
+// Task #553 (pack of 6 Dec 2026, News Journal as tool 44): the tool counts are worked out from the rows above, never typed in, so a new row moves every
+// plan's count and the total with it. A tool counts for a plan when its value there is not "N" (not in the plan) or "A" (an add-on only).
+PLANS.n = PLANS.G.reduce((n, g) => n + (g.addon ? 0 : g.rows.length), 0);
+PLANS.cnt = PLANS.P.map((_, k) => PLANS.G.reduce((n, g) => n + (g.addon ? 0 : g.rows.filter((r) => r.v[k] !== "N" && r.v[k] !== "A").length), 0));
+
 /* Task #410: the combined plan (Equity Portfolio + Mutual Fund + ETF), shown under the plans table on the landing page and on /plans: its yearly
    price and the five extras it adds from Gold (moved here from golive.js, so both pages read one source). */
 // Task #411: `head` is the name and colour of its column in the landing page's table, written like PLANS.P's names and colours.
@@ -2867,6 +2919,8 @@ export const COMBINED = {head:[
  '#8a5a1c'
 ],y:4499,extras:[['All my investments','Shares, funds and ETFs in one view'],['Full dashboard','Shares, funds and alerts on one screen'],['Watchlists','3 lists of 20 stocks'],['Discussion forums','Moderated threads by company'],['FinLit AI','60 questions a month']]};
 
+// Task #553 (pack of 6 Dec 2026, 06-tool-videos): the four clips that were missing (News sentiments, the Sharpe and Sortino ratio calculators and
+// News Journal) are added, so every one of the 44 tools has a video: a clip here, or a part of the product tour (golive.js REC).
 export const CLIPS = {
  "Stock screener": "/landing/golive/clips/stock-screener.mp4",
  "Query builder": "/landing/golive/clips/query-builder.mp4",
@@ -2902,5 +2956,9 @@ export const CLIPS = {
  "Watchlists": "/landing/golive/clips/watchlists.mp4",
  "Alerts": "/landing/golive/clips/alerts.mp4",
  "Dashboard": "/landing/golive/clips/dashboard.mp4",
- "FinLit AI": "/landing/golive/clips/finlit-ai.mp4"
+ "FinLit AI": "/landing/golive/clips/finlit-ai.mp4",
+ "News sentiments": "/landing/golive/clips/news-sentiments.mp4",
+ "Sharpe ratio calculator": "/landing/golive/clips/sharpe-ratio-calculator.mp4",
+ "Sortino ratio calculator": "/landing/golive/clips/sortino-ratio-calculator.mp4",
+ "News Journal": "/landing/golive/clips/news-journal.mp4"
 };
