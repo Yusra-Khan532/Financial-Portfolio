@@ -327,12 +327,9 @@
   .fcx .fcx-pairs .fcx-pp .fcx-sw { margin: 0 4px 0 0; }
 }
 
-/* Founder, 3 Dec 2026: every number on this page in one upright font, no italics anywhere. An IDCW option's Growth-option return carries the Mutual funds
-   list's small "G" (styles/mf341.css), explained once in the table's notes. */
+/* Founder, 3 Dec 2026: every number on this page in one upright font, no italics anywhere. Task #519 reopened (6 Dec 2026): an IDCW option's Growth-option
+   return has no small "G"; the table's notes say whose figure it is. */
 .fcx :is(em, i, cite, var, address, dfn, .mf-gr, .mfs-inh) { font-style: normal; }   /* task #542 (M28): not the info button, whose i stays italic */
-.fcx .mf-gfig { display: inline-flex; align-items: flex-start; gap: 2px; }
-.fcx .mf-gmark { font-size: var(--fs-12); font-weight: 600; line-height: 1; color: var(--muted); vertical-align: baseline; position: static; cursor: help; }
-.fcx .fcx-gnote .mf-gmark { margin-right: 4px; }
 /* the detailed table's notes sit inside its enlarge wrapper (mf/compare492/Table.tsx), so they keep the section's spacing here */
 .fcx #fcx-table .cz :is(.fcx-fine, .fcx-notes) { margin: 12px 0 0; }
 /* Founder, 3 Dec 2026: one upright font for every number. The site's score figures (.mfs-pv) are set in the mono face elsewhere; on this page they take the

@@ -280,14 +280,16 @@ describe("7. the detailed table", () => {
     expect([...terRow.querySelectorAll("td")].map((c) => c.textContent)).toEqual(["0.05%", "0.68%", "1.64%"]);   // ETF: the one AMFI lists (as Regular); a Direct plan its Direct; a Regular plan its Regular
   });
 
-  it("an IDCW option's Growth-option return is upright with a small G, explained once; no figure is in italics", async () => {
+  it("an IDCW option's Growth-option return is upright with no G (task #519 reopened), explained once in words; no figure is in italics", async () => {
     await page("135106,122639,108467");
     const y1 = [...document.querySelectorAll("tr")].find((r) => r.querySelector("th")?.textContent?.startsWith("1 year"))!;
     const cell = y1.querySelectorAll("td")[2];
-    expect(cell.querySelector(".mf-gfig .mf-gmark")!.textContent).toBe("G");
+    expect(cell.querySelector(".mf-gmark, .mf-gfig, sup")).toBeNull();   // task #519 reopened: no small G
+    expect(cell.querySelector(".mf-grf")!.textContent).toMatch(/^[+−-]?\d/);   // the figure itself is still shown
     expect(cell.textContent).toContain("Growth option's returns");   // the sr-only label
     expect(cell.querySelector(".mf-gr, em, i")).toBeNull();
-    expect(document.querySelector(".fcx-gnote")!.textContent).toContain("an IDCW option's figure is its same-plan Growth option's return");
+    expect(document.querySelector(".fcx-gnote")!.textContent).toBe("On an IDCW (payout) option, the returns shown are the same plan's Growth option's, before payouts, because payouts change an IDCW option's own NAV.");
+    expect(document.querySelector(".fcx")!.textContent).not.toMatch(/\d%?G\b|\bG after/);
     expect(document.querySelectorAll(".fcx-gnote")).toHaveLength(1);
     expect(document.querySelector(".fcx-table em")).toBeNull();
     const css = readFileSync(join(process.cwd(), "src/styles/fundcompare492.css"), "utf8");
