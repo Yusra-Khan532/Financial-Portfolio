@@ -175,6 +175,11 @@ async def api():
     async with s.pool.acquire() as conn:
         await conn.execute("TRUNCATE mf_industry, mf_industry_months")
         await conn.execute("DELETE FROM mf_schemes WHERE code BETWEEN 955000 AND 955099")
+        # Order-independent: other test files leave active sector, thematic and index funds in the shared database, which made the page read "ok"
+        # before this test loaded anything (seen in CI, PR #1274). They are switched off for this test only and switched back on after it.
+        hidden = [r["code"] for r in await conn.fetch(
+            "UPDATE mf_schemes SET active = false WHERE active AND code NOT BETWEEN 955000 AND 955099 AND (category ~* '^equity schemes? - (sectoral|thematic)' "
+            "OR category IN ('Index Funds - Equity Funds', 'Other Scheme - Index Funds')) RETURNING code")]
     async for k in s.redis.scan_iter("sipp:*"):
         await s.redis.delete(k)
     app = FastAPI()
@@ -185,6 +190,8 @@ async def api():
         yield c, s
     async with s.pool.acquire() as conn:
         await conn.execute("DELETE FROM mf_schemes WHERE code BETWEEN 955000 AND 955099")
+        if hidden:
+            await conn.execute("UPDATE mf_schemes SET active = true WHERE code = ANY($1::int[])", hidden)
     await s.close()
 
 

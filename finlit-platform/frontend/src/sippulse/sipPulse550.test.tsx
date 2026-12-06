@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Task #550 (team, 6 Dec 2026): "add this in mutual fund and etf section naming it SIP pulse and add this in landing page accordingly with corrected
 // total number of tools and video shall also be attached in it" (the design pack FinLit-SIP-Pulse). The checks: the page sits in the Mutual funds &
-// ETFs menu group (and so on /tools), the landing page lists it with its recording, every tool count is worked out from the lists (44 now), and the
+// ETFs menu group (and so on /tools), the landing page lists it with its recording, every tool count is worked out from the lists (44 with it, 45 since task #553 added News Journal), and the
 // page draws AMFI's real figures from /api/mf/sip-pulse (fixture550.json: the answer built from AMFI's Oct 2025 to Oct 2026 files and the live fund
 // rows of 6 Dec 2026), with every blank saying why and no advice words.
 import { readFileSync, existsSync } from "node:fs";
@@ -44,15 +44,16 @@ describe("task #550: the landing page lists it, with the counts worked out and i
     expect([t[2], t[6], t[7]]).toEqual(["Free", "/sip-pulse", "2026-12-06"]);
     expect(t[9]).toHaveLength(4);
   });
-  it("the plans table has its row, in every plan; every count comes from the rows (44 tools, 18 on Free)", () => {
+  it("the plans table has its row, in every plan; every count comes from the rows (45 tools and 19 on Free once task #553 added News Journal)", () => {
     const rows = PLANS.G.flatMap((g) => g.rows);
     const r = rows.find((x) => x.n === "SIP Pulse")!;
     expect(r.v).toEqual(["Y", "Y", "Y", "Y", "Y", "Y"]);
     expect(PLANS.n).toBe(rows.length);
     expect(PLANS.n).toBe(TOOL_COUNT);
     for (let k = 0; k < PLANS.P.length; k++) expect(PLANS.cnt[k]).toBe(rows.filter((x) => inPlan(x.v[k])).length);
-    expect([TOOL_COUNT, AREA_COUNT, countWord(AREA_COUNT)]).toEqual([44, 6, "Six"]);
-    expect(PLANS.cnt).toEqual([18, 22, 25, 40, 44]);
+    expect([TOOL_COUNT, AREA_COUNT, countWord(AREA_COUNT)]).toEqual([AREAS.reduce((s, a) => s + a.tools.length, 0), 6, "Six"]);
+    // SIP Pulse counts in every plan: each count is one more than without it (task #553: the totals are never pinned, News Journal came after)
+    expect(PLANS.cnt).toEqual(PLANS.P.map((_, k) => rows.filter((x) => x.n !== "SIP Pulse" && inPlan(x.v[k])).length + 1));
     // the counts are no longer typed anywhere
     expect(readFileSync(resolve(root, "src/landing/goliveData.js"), "utf8")).not.toMatch(/"n": 4\d,/);
     expect(readFileSync(resolve(root, "src/landing/GoLiveMarkup.tsx"), "utf8")).not.toMatch(/Six areas\. \d+ tools/);

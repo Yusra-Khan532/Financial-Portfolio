@@ -31,19 +31,19 @@ describe("task #527: the Sharpe and Sortino ratio calculators in Quant Lab", () 
       expect(`${t[3]} ${t[4].join(" ")}`, name).not.toMatch(/\b(buy|sell|hold|target price|best)\b/i);   // describe, never advise
     }
   });
-  it("every tool total counts them: 44 tools since task #550 (42 + News sentiments + SIP Pulse), Quant Lab 8, and each plan's count matches its rows", () => {
-    expect(AREAS.reduce((s, a) => s + a.tools.length, 0)).toBe(44);
-    expect(PLANS.n).toBe(44);
+  it("every tool total counts them (the total is worked out from the lists: SIP Pulse, task #550, and News Journal, task #553, came after), Quant Lab 8, and each plan's count matches its rows", () => {
+    expect(AREAS.reduce((s, a) => s + a.tools.length, 0)).toBe(PLANS.G.flatMap((g) => g.rows).length);   // 45 with SIP Pulse and News Journal
+    expect(PLANS.n).toBe(AREAS.reduce((s, a) => s + a.tools.length, 0));
     const rows = PLANS.G.flatMap((g) => g.rows);
     for (const [name] of RATIOS) expect(rows.find((r) => r.n === name)?.v, name).toEqual(["Y", "Y", "Y", "Y", "Y", "Y"]);
     for (let k = 0; k < 5; k++) expect(rows.filter((r) => r.v[k] !== "N" && r.v[k] !== "A").length).toBe(PLANS.cnt[k]);
     expect(PLANS.G.find((g) => g.id === "quant")!.rows).toHaveLength(8);
   });
-  it("on the page: Quant Lab shows 8, the heading says 44 tools, and each calculator's panel opens its own page", () => {
+  it("on the page: Quant Lab shows 8, the heading says the counted total, and each calculator's panel opens its own page", () => {
     const { container } = render(<GoLiveMarkup tour={{ src: "/landing/finlit-tour-dark-720p.mp4", poster: "/landing/golive/tour-dark-poster.jpg" }} />);
     let stop = () => {};
-    act(() => { stop = initGoLive({ navigate: vi.fn(), searchIndex: async () => ({ rows: [], sectors: [], sec: [], mc: [] }), quote: vi.fn(), pricesLive: true }); });
-    expect(container.querySelector("#xt-title")!.textContent).toBe("Six areas. 44 tools. One score underneath.");
+    act(() => { stop = initGoLive({ navigate: vi.fn(), searchIndex: async () => ({ rows: [], sectors: [], sec: [], mc: [] }), quote: vi.fn() }); });
+    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${PLANS.n} tools. One score underneath.`);
     const quant = [...container.querySelectorAll<HTMLButtonElement>(".lp-ex-a button")].find((b) => /Quant Lab/.test(b.textContent!))!;
     expect(quant.textContent).toBe("Quant Lab8");
     act(() => { fireEvent.click(quant); });
