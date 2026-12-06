@@ -77,7 +77,7 @@ _SECTORS_Q = re.compile(r"\b(sectors?|sectoral|industries|industry groups?|secto
 # rupee: FinLit's risk tools first (ask/risk.py), never worked out from memory. "What is beta?" alone stays a concept question.
 _RISK = re.compile(r"\b(betas?|volatility|volatile|standard deviation|std\.? dev|correlations?|correlated|correlate|co-?variance|variance"
                    r"|risk contributions?|contribut(?:es|ion|ions) to (?:risk|variance|volatility)|diversification benefit)\b", re.I)
-_RISK_ON = re.compile(r"(\d+\s*%|\d+\s*/\s*\d+|\bportfolio|\bholdings?\b|\bnifty|\bsensex|\bindex|\bindices|\busd|\binr\b|\brupee|\bdollar)", re.I)
+_RISK_ON = re.compile(r"(\d ?%|\d ?/ ?\d|\bportfolio|\bholdings?\b|\bnifty|\bsensex|\bindex|\bindices|\busd|\binr\b|\brupee|\bdollar)", re.I)
 
 TYPES = ("company", "economy", "financials", "news", "concept", "valuation", "regulation", "funds", "sectors", "risk")
 # Task #254 rework (the owner, 19 Nov): the order a company question is answered from. The system prompt states it once; the note repeats it per question.
