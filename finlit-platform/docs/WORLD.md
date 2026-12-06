@@ -56,7 +56,7 @@ Rules every part obeys:
 | 22 | Source adapters: one interface, fallback groups, health | M | 0 | 0 | **Done** (task #567) |
 | 23 | Free-quota AI router | M | 1b | 0, 22 | To do |
 | 24 | Offload compute (GitHub Actions, Kaggle, optional Oracle) | M | 0 | 0 | To do |
-| 25 | Widget layer (live FX, crypto, CFD indices, calendar) | S | 0 | 0, 22 | To do |
+| 25 | Widget layer (live FX, crypto, CFD indices, calendar) | S | 0 | 0, 22 | **Done** (task #571) |
 | 26 | FinLit-computed gauges (overnight India proxy, dollar gauge, import basket, shipping stress) | M | 1b | 1, 22 | To do |
 
 Phase 0 (start now, nothing to sign up for): 0, 22, 24, 25, 1, 2, 3, 5, and the Lab ports below. Phase 1a, the feed: 4, 6, 9, 10. Phase 1b, markets
@@ -82,6 +82,9 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D14 | Back-off (Part 22) | A failing source rests 15 minutes after its first failure, doubling after each further one, at most 6 hours; every run starts again from priority 1, so a recovered primary takes back over on the first run that asks it. "Check now" asks a resting source too; a switched-off source is never asked | 22 |
 | D15 | Stale answers (Part 22) | A source that answers with items older than its `max_age_h` does not serve its group while a later source has something fresher; if none does, the freshest answer serves and the note says so | 22 |
 | D16 | Search feeds (Part 22) | A feed whose address holds a placeholder (Google News `{query}`) is not read by the generic feed adapter; Part 4 reads it with its search terms | 4, 22 |
+| D23 | Widget format and placement (Part 25) | TradingView's Web Component widgets (`tv-ticker-tape`, `tv-market-overview`, `tv-economic-calendar`, one shared loader from `widgets.tradingview-widget.com`), not the older iframe scripts; until Part 7 ships they sit on Markets today (`/markets`), whose World markets section becomes three tabs: Prices (the Live strip above FinLit's tiles), Live board, Calendar | 7, 8, 25 |
+| D24 | Loading and consent (Part 25) | Desktop: a widget's script loads when its place comes within 200 px of the screen. Phones and touch screens: only after a tap on "Show live prices", remembered for the visit (sessionStorage), after which the page's other widgets load as they come on screen. A widget that has not started in 12 s, or whose script errors or is blocked, shows FinLit's own figures with the reason and "Try again" | 7, 8, 25 |
+| D25 | Content-Security-Policy (Part 25) | Exactly the hosts a browser was seen to need on 6 Dec 2026: script-src `widgets.tradingview-widget.com`; frame-src that host and `www.tradingview-widget.com` (the calendar's frame); connect-src `snowplow-pixel.tradingview.com` (the widgets' usage count; blocked, it leaves a console error on every load); the symbol logos are images, already allowed | 25 |
 
 ## Part 0: what is in place
 
@@ -125,6 +128,24 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
   (SEC asks for a contact address in the User-Agent: Part 3); `imf-news` 403 (a relay source: Part 3 with the relay); `pib-rss` redirects to the
   Hindi feed and gives no dates (Part 3 reads it its own way); `nse-announcements` answers an empty feed and has moved to nsearchives.nseindia.in
   (Part 3); `ofac-recent`'s newest item is from March 2023 (the feed looks retired: Part 3 to replace it with OFAC's recent-actions page).
+
+## Part 25: what is in place
+
+- **The symbol map in the register**: migration 182 adds `world_sources.widget`; the seed's three widget rows (`tv-ticker-tape`, `tv-market-overview`,
+  `tv-economic-calendar`, now in use) carry their slot (strip, board, calendar), element, fixed attributes, symbols with FinLit's own labels (each seen
+  to show in the widget on 6 Dec 2026) and the keys of FinLit's own `/api/global-markets` rows for the fallback tile. `register.validate_widget`
+  checks them in CI. Widgets have no adapter, so the `world-sources` job never fetches them.
+- **Route**: `GET /api/world/widgets` (public, Redis 5 minutes; `world/widgets.py`): the widgets by slot with their delay label and credit line,
+  the script host and locale, and the partner referral id from `TRADINGVIEW_REFERRAL_ID` (unset: TradingView's own links; set: every symbol link
+  carries `aff_id`). Switching a widget off in Console > World sources serves it as off with its reason at once.
+- **One wrapper**, `components/world/LiveWidget.tsx` (helpers in `lib/liveWidgets.ts`): loads on screen (desktop) or on tap (phones), passes the
+  site theme and redraws on a switch, the symbols and the referral link; falls back to `components/world/LiveFallback.tsx` (world rows from
+  `/api/global-markets`; for the calendar, India's latest releases from `/api/macro`) with the as-of date and a one-line reason. Part 7 and Part 8
+  drop it in as it is.
+- **On the page**: Markets today's World markets section, tabs Prices (the Live strip above the tiles), Live board, Calendar; styles
+  `styles/live-widgets.css` (prefix `lw-`). CSP in `backend/finlit/web.py` (D25), pinned by `tests/test_world_widgets.py`.
+- **Proof**: `backend/tests/test_world_widgets.py`, `frontend/src/components/world/liveWidget571.test.tsx`, screenshots and the page-weight check
+  in `docs/tasks/571-checklist.md`.
 
 ## Lab branch triage (6 Dec 2026)
 

@@ -1,0 +1,50 @@
+/* The Global Desk's widget layer (Part 25, docs/WORLD.md): the one wrapper components/world/LiveWidget.tsx, its fallback tiles
+   (components/world/LiveFallback.tsx) and the world-markets tabs of Markets today. Class prefix lw- (checked unused elsewhere). Site tokens only, so
+   light and dark follow the theme; the widget itself gets the theme as an attribute and a transparent background, so it sits on the card below. */
+.lw { display: block; background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 10px 12px; color: var(--text); margin-bottom: 12px; }
+.lw-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 8px; }
+.lw-head b { font: 600 var(--fs-13)/1.3 var(--font-sans); }
+.lw-src { margin-left: auto; font-size: var(--fs-12); color: var(--faint); }
+.lw-live, .lw-own { display: inline-flex; align-items: center; gap: 5px; padding: 2px 6px; border-radius: var(--ui-r-mark); font: 700 var(--fs-12)/1.3 var(--font-sans);
+  letter-spacing: .05em; text-transform: uppercase; }
+.lw-live { background: var(--gain-soft); color: var(--gain); }
+.lw-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--gain); }
+.lw-own { background: var(--s2); color: var(--muted); }
+.lw-frame { position: relative; overflow: hidden; display: grid; }
+.lw-frame > * { grid-area: 1 / 1; }
+.lw-host { min-width: 0; height: 100%; }
+.lw-host > * { display: block; width: 100%; height: 100%; }
+.lw-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; align-self: center; }
+.lw-ask .lw-msg { flex: 1 1 200px; }
+.lw-msg { margin: 0; align-self: center; font-size: var(--fs-13); color: var(--muted); line-height: 1.45; }
+.lw-tap, .lw-retry { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: var(--r-ctl); border: 1px solid var(--border);
+  background: var(--s2); color: var(--text); font: 600 var(--fs-13)/1 var(--font-sans); cursor: pointer; }
+.lw-tap { background: var(--gold-soft); border-color: transparent; color: var(--gold); }
+.lw-tap:focus-visible, .lw-retry:focus-visible, .lw-tabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.lw-retry { margin-top: 10px; }
+.lw-note { margin: 8px 0 0; font-size: var(--fs-12); color: var(--faint); line-height: 1.45; }
+.lw-note a, .lw-msg a { color: var(--gold); }
+.lw-what { margin-top: 6px; font-size: var(--fs-12); color: var(--muted); line-height: 1.45; }
+.lw-what summary { cursor: pointer; color: var(--gold); font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.lw-what summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.lw-what p, .lw-what ul { margin: 4px 0 0; padding-left: 0; list-style: none; }
+.lw-what li + li { margin-top: 3px; }
+.lw-what b { color: var(--text); font-weight: 600; }
+
+/* the fallback tile: FinLit's own figures, with the reason and the as-of date */
+.lw-why { margin: 0 0 8px; font-size: var(--fs-13); color: var(--muted); line-height: 1.45; }
+.lw-why b { color: var(--text); font-weight: 600; }
+.lw-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 6px; }
+.lw-tiles.lw-row { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; padding-bottom: 2px; }
+.lw-tiles.lw-row > .lw-tile { flex: 0 0 140px; scroll-snap-align: start; }
+.lw-tile { display: grid; gap: 1px; padding: 8px 10px; border-radius: var(--r-ctl); background: var(--s2); min-width: 0; }
+.lw-tile small { font-size: var(--fs-12); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lw-tile b { font: 600 var(--fs-14)/1.3 var(--font-sans); font-variant-numeric: tabular-nums; }
+.lw-tile span { font-size: var(--fs-12); font-variant-numeric: tabular-nums; color: var(--muted); }
+.lw-tile .up { color: var(--gain); } .lw-tile .dn { color: var(--loss); }
+
+/* the world-markets tabs of Markets today: Prices (the Live strip above FinLit's tiles), Live board, Calendar */
+.lw-tabs { display: flex; gap: 4px; margin: 0 0 10px; padding: 3px; border-radius: var(--r-ctl); background: var(--s2); }
+.lw-tabs button { all: unset; box-sizing: border-box; flex: 1; text-align: center; min-height: 40px; padding: 8px 6px; border-radius: var(--r-ctl); cursor: pointer;
+  color: var(--muted); font: 600 var(--fs-13)/1.2 var(--font-sans); }
+.lw-tabs button[aria-selected="true"] { background: var(--s1); color: var(--text); box-shadow: 0 0 0 1px var(--border); }
