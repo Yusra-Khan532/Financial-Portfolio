@@ -19,7 +19,10 @@ describe("the fund pages' data date", () => {
     expect(render(<Foot facts={{ ...facts, dataDate: "2026-12-04" }} />).container.textContent).toContain("Data date: 4 Dec 2026 (the NAV in use).");
   });
   it("both fund pages pass the NAV they show", () => {
-    expect(readFileSync(join(process.cwd(), "src/pages/Funds.tsx"), "utf8")).toContain("<Foot facts={d} history={d.history} nav={d.navDate} />");
+    // task #546: the scheme page is the report; its facts and sources name the NAV in use (mf/report/fundReport546.test.tsx renders it)
+    const report = readFileSync(join(process.cwd(), "src/mf/report/sectionsB.tsx"), "utf8");
+    expect(report).toContain('<Row k="Data date" v={(d.navDate || d.dataDate) ? `${dateIN((d.navDate || d.dataDate)!)} (the NAV in use)` : null} />');
+    expect(report).not.toContain("dateIN(d.dataDate)");
     expect(readFileSync(join(process.cwd(), "src/pages/FundSimilar.tsx"), "utf8")).toContain("<Foot facts={d} nav={d?.navDate} />");
   });
 });

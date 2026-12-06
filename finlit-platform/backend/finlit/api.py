@@ -41,6 +41,7 @@ from . import etf as etf_api
 from . import mf as mf_api
 from .mfscreen import api as mf_screen_api
 from . import mf_insights
+from . import sip_pulse
 from .mfscore import api as mf_score_api
 from .mfscore import upgrade_api as mf_score_upgrade
 from .mfscore import admin as mf_score_admin
@@ -941,6 +942,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(mf_score_api.router)   # /api/mf/scores and /api/mf/{code}/score: before mf_api, whose /api/mf/{code} would otherwise claim /api/mf/scores
     app.include_router(mf_screen_api.router)   # /api/mf/screen/*: before mf_api, whose /api/mf/{code} would otherwise claim it
     app.include_router(mf_insights.router)   # before mf_api: its /api/mf/{code} would otherwise claim /api/mf/insights
+    app.include_router(sip_pulse.router)     # task #550 SIP Pulse: before mf_api too, for the same reason (/api/mf/sip-pulse)
     app.include_router(mf_api.router)
     app.include_router(search_api.router)
     app.include_router(__import__("finlit.isin", fromlist=["router"]).router)   # POST /api/isin/resolve: holdings files are read by ISIN (task #128)
