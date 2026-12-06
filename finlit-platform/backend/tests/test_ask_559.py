@@ -61,3 +61,92 @@ async def test_the_presentation_read_for_s10_has_page_56_and_says_where_each_ter
 def test_the_instructions_say_read_the_three_documents_before_not_disclosed():
     assert "Before saying a company's document does not give a figure, read the investor presentation, the results filing and the call transcript" in service.SYSTEM
     assert "termsOnPages" in service.SYSTEM
+
+
+# ------------------------------------------------------------------------------------------------------------------ "not disclosed" is checked
+import json  # noqa: E402
+
+from finlit.ask import api as ask_api, disclosed  # noqa: E402
+from test_ask import FakeClient, ask, enable, pg  # noqa: E402,F401
+from test_auth import anon, app, signed_in  # noqa: E402,F401
+from test_integration import ingested, make_settings, store  # noqa: E402,F401
+
+NOT_GIVEN = "Bajaj Finance's Q2 FY27 results filing does not give Stage 1, Stage 2 and Stage 3 assets or ECL provisions."
+RIGHT = "From the Q2 FY27 investor presentation (p.56): Stage 1 assets Rs 3,82,410 crore, ECL Rs 2,141 crore, coverage 0.56%; Stage 3 coverage 53.0%."
+PAGE56 = DECK[55]
+
+
+def fake_documents(monkeypatch, seen, terms=True):
+    real = ask_api.tools.run
+
+    async def run(gw, name, args):
+        if name != "read_company_document":
+            return await real(gw, name, args)
+        seen.append(args)
+        pres = args.get("document") == "investor_presentation" and terms
+        data = {"symbol": args["symbol"], "document": args.get("document"), "title": "Investor presentation Q2 FY27", "filed": "2026-10-28",
+                "link": "https://nsearchives.nseindia.com/bajfinance_ip.pdf", "pages": 60,
+                "text": [{"page": 56, "text": PAGE56}] if pres else [], "termsOnPages": {"stage 1": [56], "ecl": [56]} if pres else {}}
+        return {"text": json.dumps({"tool": name, "data": data}), "error": False}
+    monkeypatch.setattr(ask_api.tools, "run", run)
+
+
+def turns(*texts):
+    return [{"tools": [("read_company_document", {"symbol": "BAJFINANCE", "document": "results_filing", "question": S10})]},
+            *({"text": [t]} for t in texts)]
+
+
+def test_answers_that_say_a_figure_is_not_given_are_found_and_figures_are_not():
+    for t in (NOT_GIVEN, "The stage-wise ECL is not disclosed.", "I could not find the staging table.", "No breakdown is given for Stage 2."):
+        assert disclosed.says_not_given(t), t
+    for t in (RIGHT, "Revenue grew 12%, not including other income.", "GNPA was 1.24% in Q2 FY27."):
+        assert not disclosed.says_not_given(t), t
+
+
+@pg
+async def test_a_not_disclosed_answer_is_checked_against_the_three_documents_and_rewritten_from_page_56(app, monkeypatch):
+    seen = []
+    fake_documents(monkeypatch, seen)
+    client = FakeClient(turns(NOT_GIVEN, RIGHT))
+    enable(app, client)
+    m = await signed_in(app, "d559a@example.com", plan="gold")
+    _, ev = await ask(m, S10)
+    assert sorted(a["document"] for a in seen if a.get("max_chars") == disclosed.CHECK_CHARS) == sorted(disclosed.DOCS)      # every page of all three searched
+    retry = client.calls[2]["messages"]
+    assert retry[-2] == {"role": "assistant", "content": NOT_GIVEN}
+    assert "\"stage 1\" on page 56" in retry[-1]["content"] and "Stage 3 assets Rs 4,915 crore" in retry[-1]["content"]
+    assert ("status", {"text": "Searching every page of the company's documents"}) in ev and ("replace", {"text": RIGHT}) in ev and ev[-1][0] == "done"
+    assert (await m.get("/api/ask/quota")).json()["used"] == 1
+
+
+@pg
+async def test_when_no_document_names_the_terms_the_answer_stands(app, monkeypatch):
+    fake_documents(monkeypatch, [], terms=False)
+    client = FakeClient(turns(NOT_GIVEN))
+    enable(app, client)
+    m = await signed_in(app, "d559b@example.com", plan="gold")
+    _, ev = await ask(m, S10)
+    assert len(client.calls) == 2 and not [e for e, _ in ev if e == "replace" and _["text"]] and ev[-1][0] == "done"
+
+
+@pg
+async def test_with_no_time_for_a_rewrite_the_pages_that_name_the_terms_go_under_the_answer(app, monkeypatch):
+    monkeypatch.setattr(ask_api, "REWRITE_BY", 30.0)            # time to read the three documents, not to write the answer again
+    fake_documents(monkeypatch, [])
+    client = FakeClient(turns(NOT_GIVEN))
+    enable(app, client)
+    m = await signed_in(app, "d559c@example.com", plan="gold")
+    _, ev = await ask(m, S10)
+    shown = [d["text"] for e, d in ev if e == "replace"][-1]
+    assert len(client.calls) == 2 and shown.startswith(NOT_GIVEN) and "Also see the investor presentation" in shown and "\"ecl\" on page 56" in shown
+
+
+@pg
+async def test_an_answer_with_the_figures_reads_nothing_more(app, monkeypatch):
+    seen = []
+    fake_documents(monkeypatch, seen)
+    client = FakeClient(turns(RIGHT))
+    enable(app, client)
+    m = await signed_in(app, "d559d@example.com", plan="gold")
+    await ask(m, S10)
+    assert len(client.calls) == 2 and disclosed.CHECK_CHARS not in [a.get("max_chars") for a in seen]      # no check reads

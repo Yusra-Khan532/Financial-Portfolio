@@ -13,6 +13,7 @@ import re
 from typing import Any, Dict, List, Optional, Tuple
 
 DOCS = ("investor_presentation", "results_filing", "call_transcript")
+CHECK_CHARS = 4000          # each document's room in the check (three are read together)
 NOT_GIVEN = re.compile(
     r"\b(?:(?:is|are|was|were|has|have)\s+not\s+(?:been\s+)?(?:disclosed|given|provided|reported|published|shared|broken\s+(?:out|down)|available|mentioned)"
     r"|(?:not|never)\s+(?:separately\s+)?(?:disclosed|broken\s+(?:out|down))"
