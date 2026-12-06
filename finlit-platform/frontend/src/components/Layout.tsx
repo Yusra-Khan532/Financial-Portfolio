@@ -7,6 +7,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { COMPANY } from "../content/site";
 import { useUI } from "../lib/ui";
 import { Icon } from "../lib/icons";
+import { SocialFollow } from "./SocialFollow";
 import { Tape } from "./Tape";
 import { SearchPalette } from "./SearchPalette";
 import { useWarmMyCompanies } from "../lib/mycompanies";
@@ -177,9 +178,13 @@ function SlimFooter() {
       <div className="wrap">
         <div className="fslim">
           <div><span className="lg-mark" role="img" aria-label="FinLit Ventures" /><h2>Follow the numbers, not the noise.</h2></div>
+          <SocialFollow />
+        </div>
+        <div className="fslim-nav">
           <nav aria-label="Footer"><Link to="/about">About</Link><Link to="/plans">Pricing</Link>{blog && <Link to="/blog">Blog</Link>}<Link to="/faq">FAQs</Link><Link to="/browser-extension">Browser extension</Link><Link to="/contact">Contact</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><Link to="/legal/disclosures">Disclosures</Link><Link to="/status">Status</Link></nav>
         </div>
         <PhoneFootLinks />
+        <SocialFollow phone />
         {desktopSiteOn() && <p className="ma-back"><button type="button" className="btn" onClick={() => setDesktopSite(false)}>Back to the mobile site</button></p>}
         <div className="ffine"><span>{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span><span>© {new Date().getFullYear()} {COMPANY.name}</span></div>
       </div>
@@ -202,12 +207,13 @@ function Footer() {
         </div>
         <div className="fcols fcols5">
           <div className="fbrand"><b>{COMPANY.name}</b><p>Research and tools for Indian stocks and funds.</p>
-            <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><a href={COMPANY.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+            <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><SocialFollow /></div>
           {FOOT.map((col) => <div key={col.title}><b>{col.title}</b>{col.items.filter(offeredTo(gold)).filter(blogLinkShown(blog)).map((it) => <Link key={it.to} to={it.to}>{it.label}</Link>)}</div>)}
           <div><b>Company</b><Link to="/about">About</Link><Link to="/why-we-exist">Why we exist</Link><Link to="/browser-extension">Browser extension</Link><Link to="/services">Services</Link><Link to="/plans">Pricing</Link>{blog && <Link to="/blog">Blog</Link>}<Link to="/forum">Discussion forums</Link><Link to="/companies">All companies</Link><Link to="/glossary">Glossary</Link><Link to="/faq">FAQs</Link><Link to="/mcp">Connect AI</Link><Link to="/contact">Contact</Link>
             <Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><Link to="/legal/disclosures">Research disclosures</Link><Link to="/status">Status</Link>{!user && <Link to="/login">Sign in</Link>}</div>
         </div>
         <PhoneFootLinks />
+        <SocialFollow phone />
         {desktopSiteOn() && <p className="ma-back"><button type="button" className="btn" onClick={() => setDesktopSite(false)}>Back to the mobile site</button></p>}
         <div className="ffine">
           <span>{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span>

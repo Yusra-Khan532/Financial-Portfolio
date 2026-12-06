@@ -414,7 +414,7 @@ table.sr-only { display: block; max-width: 1px; max-height: 1px; contain: strict
 /* Slim footer (home page) */
 .fslim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding: 28px 0 20px; border-bottom: 1px solid var(--border); }
 .fslim h2 { margin: 10px 0 0; font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); } .fslim .lg-mark { height: 48px; }
-.fslim nav { display: flex; flex-wrap: wrap; gap: 8px 22px; } .fslim nav a { color: var(--muted); text-decoration: none; font-size: var(--fs-14); } .fslim nav a:hover { color: var(--text); text-decoration: underline; }
+/* the slim footer's links sit under its rule since task #549: styles/social-follow.css (.fslim-nav) */
 
 /* "Show the other N companies": the first rows stay in view, the rest open in place (9 Nov 2026 pages update) */
 .rc-more { margin-top: 8px; } .rc-more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: 600 var(--fs-14) var(--sans); }

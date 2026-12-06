@@ -88,7 +88,7 @@
   - The About page's crawler text opens with "FinLit (finlitventures.com) is an Indian stock and mutual fund research platform. It explains … 5,800+ listed companies and 1,700+ mutual funds …".
   - The About page's header line says "FinLit is an Indian stock and mutual fund research platform: company filings explained in plain English." It is kept within the founder's 110-character rule for header lines.
   - The site's public contact email (`content/site.ts` COMPANY.email: footer, Contact and legal pages) is contact@finlitventures.com. Internal alert and feedback mail still go to the team's Gmail.
-  - `sameAs`: LinkedIn only. Crunchbase, AlternativeTo and the others are added once the owner confirms their links open (those sites refuse automated checks).
+  - `sameAs`: LinkedIn, and since task #549 (6 Dec 2026) Instagram https://www.instagram.com/finlit.ventures/ (the team gave the link for the footer's Follow buttons). Crunchbase, AlternativeTo and the others are added once the owner confirms their links open (those sites refuse automated checks).
 - [ ] M2 category hub pages (screener, research reports, mutual funds, sectors, calculators)
 - [ ] M3 comparison pages (founder OK + lawyer read: ____)
 - [ ] M4 outreach list of 30–50 cited pages + pitch draft
@@ -98,6 +98,7 @@
   - AlternativeTo: submitted, waiting for review (as "FinLit" by FinLit Ventures). None of the 7 competitors is listed there, so no "alternative to" links yet.
   - X: @FinLitVentures exists (joined Nov 2026, 0 posts); the team confirms who owns it.
   - YouTube, Instagram and the Facebook page: not created yet (founder). @finlitventures looked free on YouTube and Instagram.
+  - Instagram (6 Dec 2026, task #549): live as @finlit.ventures (not @finlitventures), https://www.instagram.com/finlit.ventures/. In every footer (Follow on Instagram), on the Contact page and in `sameAs`. Crunchbase's Instagram link can now be added (founder).
   - Nishant's own LinkedIn experience and headline, Product Hunt maker account, Quora and Reddit: Nishant does them himself (texts in PROFILE-CHECKLIST-FILLED.md).
   - Handle: finlitventures on every platform.
   - Organization `sameAs` (M1) gets the LinkedIn and Crunchbase URLs now, and the others as they go live.

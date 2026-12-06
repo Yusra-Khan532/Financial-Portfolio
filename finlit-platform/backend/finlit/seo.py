@@ -212,7 +212,7 @@ def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]
     org: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "alternateName": SITE_NAME, "url": base + "/", "logo": base + "/icon-512.png",
                            "description": ABOUT_FIRST + " Information only, not investment advice.",
                            "slogan": IDENTITY, "areaServed": {"@type": "Country", "name": "India"},
-                           "sameAs": ["https://www.linkedin.com/company/finlitventures/"],
+                           "sameAs": ["https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/"],   # task #549: the footer's two profiles
                            "founder": {"@type": "Person", "name": "Nishant Jain", "sameAs": "https://www.linkedin.com/in/nishant-jain-1464071ab/"},
                            "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT_EMAIL, "areaServed": "IN", "availableLanguage": "English"}}
     if (today or date.today()) >= FOUNDED:

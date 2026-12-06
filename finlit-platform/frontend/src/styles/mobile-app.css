@@ -205,7 +205,7 @@
     .sp-link, .rp-ind, .sp-secbar-c, .fl-tog, .dtl-btn, .ld-fig, .dsc-ib, .p4-gl, .dbx-ddb)::after { content: ""; position: absolute; inset: -13px -4px; }
 
   /* ---- the foot of a page: the disclaimer and one line of links (the 2,300px desktop footer is not drawn on a phone) ---- */
-  :root:root footer.band :is(.fcta, .fcols, .fslim) { display: none; }
+  :root:root footer.band :is(.fcta, .fcols, .fslim, .fslim-nav) { display: none; }
   :root:root footer.band { padding-top: 14px; }
   .ma-foot { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 0 0 6px; }
   .ma-foot :is(a, button) { all: unset; display: inline-flex; align-items: center; min-height: 40px; color: var(--muted); font: var(--ui-fw-medium) var(--fs-13)/1 var(--font-sans); cursor: pointer; }

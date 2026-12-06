@@ -26,12 +26,12 @@ describe("Fund Market Overview (task #468)", () => {
     expect(panel.querySelector(".mf-ov468-meta")!.textContent).toBe("14,010 schemes • NAVs up to 29 Nov 2026");
   });
 
-  it("has six cells in the picture's order, each with an icon tile, number, label and grey line; no figure is dropped", () => {
+  it("has five cells in the picture's order (task #530 took the SIP one out), each with an icon tile, number, label and grey line", () => {
     render(<SummaryCards items={items} total={14010} plan="" scope="across all categories" />);
     const cells = [...document.querySelectorAll(".mf-ov468-row > .mf-ov468-cell")];
-    expect(cells).toHaveLength(6);
+    expect(cells).toHaveLength(5);
     expect(cells.map((c) => c.querySelector(".mf-ov468-l")!.textContent)).toEqual(
-      ["Schemes", "Rose over 1 year", "Median return", "Median 3-year SIP", "Median expense", "Largest fund"]);
+      ["Schemes", "Rose over 1 year", "Median return", "Median expense", "Largest fund"]);
     for (const c of cells) {
       expect(c.querySelector(".mf-ov468-ic svg.ico")).toBeTruthy();
       expect(c.querySelector(".mf-ov468-v")!.textContent).not.toBe("");
@@ -40,7 +40,8 @@ describe("Fund Market Overview (task #468)", () => {
     expect(cells[0].querySelector(".mf-ov468-v")!.textContent).toBe("14,010");
     expect(cells[1].querySelector(".mf-ov468-v .pos")!.textContent).toBe("2 of 3");   // the "17 of 21" figure keeps its green
     expect(cells[2].querySelector(".mf-ov468-s")!.textContent).toMatch(/a year · 3Y .* · 5Y /);
-    expect(cells[5].querySelector(".mf-ov468-s")!.textContent).toBe("SBI Nifty 50 ETF");
+    expect(cells[4].querySelector(".mf-ov468-s")!.textContent).toBe("SBI Nifty 50 ETF");
+    expect(document.querySelector(".mf-ov468")!.textContent).not.toMatch(/SIP|XIRR/);
   });
 
   it("the (i) keeps what the old count line said (publishing / stopped)", () => {
@@ -49,19 +50,19 @@ describe("Fund Market Overview (task #468)", () => {
     expect(html.container.querySelector("button.info")).toBeTruthy();
   });
 
-  it("CSS: one row of six with dividers on desktop, three then two across on narrower screens; the old count line kept only for screen readers", () => {
+  it("CSS: one row of five with dividers on desktop, three over two then the count across and two by two on narrower screens; the old count line kept only for screen readers", () => {
     const css = readFileSync(resolve(__dirname, "../styles/task468.css"), "utf8");
-    expect(css).toMatch(/\.mf-ov468-row \{ display: grid; grid-template-columns: repeat\(6, minmax\(0, 1fr\)\)/);
+    expect(css).toMatch(/\.mf-ov468-row \{ display: grid; grid-template-columns: repeat\(5, minmax\(0, 1fr\)\)/);
     expect(css).toMatch(/\.mf-ov468-cell \{[^}]*border-left: 1px solid var\(--border\)/);
     expect(css).toMatch(/container-type: inline-size/);
-    expect(css).toMatch(/@container \(max-width: 719px\)[\s\S]*repeat\(3, minmax\(0, 1fr\)\)/);
+    expect(css).toMatch(/@container \(max-width: 719px\)[\s\S]*repeat\(6, minmax\(0, 1fr\)\)[\s\S]*grid-column: span 2[\s\S]*nth-child\(n \+ 4\) \{ grid-column: span 3/);
     // review fix: six across holds at 1280 with the filters open (a 792px panel); the figure scales with the panel so the widest one fits its cell
     expect(css).toMatch(/--fs-ov468: clamp\(var\(--fs-14\), calc\(100cqi \/ 39 - 3\.4px\), var\(--fs-20\)\)/);
     expect(css).toMatch(/\.mf-ov468-v \{[^}]*font-size: var\(--fs-ov468\)/);
     // the site's H2 role (serif) and token radii: task #227 / #310 guard tests
     expect(css).toMatch(/\.mf-ov468-head h2 \{[^}]*var\(--ui-fs-h2\)[^}]*var\(--font-serif\)/);
     expect(css).not.toMatch(/border-radius: \d+px/);
-    expect(css).toMatch(/@container \(max-width: 520px\)[\s\S]*repeat\(2, minmax\(0, 1fr\)\)/);
+    expect(css).toMatch(/@container \(max-width: 520px\)[\s\S]*repeat\(2, minmax\(0, 1fr\)\)[\s\S]*\.mf-ov468-cell:first-child \{ grid-column: 1 \/ -1/);
     expect(css).not.toMatch(/\.mf-ov468-v \{[^}]*text-overflow: ellipsis/);   // a figure is never cut short
     expect(css).toMatch(/\.mf-count\.mf-count468 \{ position: absolute; width: 1px; height: 1px;/);
     const page = readFileSync(resolve(__dirname, "../pages/Funds.tsx"), "utf8");
