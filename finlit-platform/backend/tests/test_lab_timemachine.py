@@ -8,6 +8,8 @@ from datetime import date, datetime, timedelta
 
 import pytest
 
+from finlit.report_format import day_text
+
 from finlit.dhan import IST
 from finlit.lab import timemachine as T
 from test_auth import app, signed_in  # noqa: F401
@@ -317,7 +319,7 @@ async def test_the_route_states_invalid_not_listed_and_no_history(app):  # noqa:
     r = await post(price="abc")
     assert r.status_code == 422 and r.json()["field"] == "price"
     r = await post(date=days[10].isoformat())
-    assert r.status_code == 422 and r.json()["field"] == "date" and days[19].isoformat() in r.json()["detail"]
+    assert r.status_code == 422 and r.json()["field"] == "date" and day_text(days[19]) in r.json()["detail"] and days[19].isoformat() not in r.json()["detail"]   # task #542: the house date
     r = await post(symbol="NOTFNO")
     assert r.status_code == 404 and r.json()["status"] == "not_listed"
     r = await post(symbol="TMEMPTY")

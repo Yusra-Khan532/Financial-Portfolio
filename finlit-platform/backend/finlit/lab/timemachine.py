@@ -45,6 +45,7 @@ from pydantic import BaseModel, Field, ValidationError
 from ..auth.routes import ip_of
 from ..auth.service import Ctx
 from ..dhan import IST
+from ..report_format import day_text
 from .access import lab_ctx
 
 log = logging.getLogger("finlit.lab.timemachine")
@@ -158,7 +159,7 @@ def parse(body: PlanIn, today: date) -> Plan:
     if day.weekday() >= 5:
         raise Invalid("date", "Choose a weekday: NSE does not trade on Saturday or Sunday.")
     if day > today + timedelta(days=AHEAD_DAYS):
-        raise Invalid("date", f"Choose a date up to {AHEAD_DAYS} days ahead ({(today + timedelta(days=AHEAD_DAYS)).isoformat()} at the latest).")
+        raise Invalid("date", f"Choose a date up to {AHEAD_DAYS} days ahead ({day_text(today + timedelta(days=AHEAD_DAYS))} at the latest).")
     t0 = _minutes(body.start or "09:15", "start")
     if t0 < OPEN_MIN:
         raise Invalid("start", "The start time is 09:15 or later (the session opens at 09:15).")
@@ -413,14 +414,14 @@ async def timemachine(request: Request, ctx: Ctx = Depends(lab_ctx)):
     before = full_before(sessions, plan.day)
     if len(before) < MIN_SESSIONS:
         if len(full) > MIN_SESSIONS - 1 and plan.day <= full[MIN_SESSIONS - 1].day:
-            return _invalid("date", f"Choose a weekday after {full[MIN_SESSIONS - 1].day.isoformat()}: the replays need {MIN_SESSIONS} full sessions before the date.")
+            return _invalid("date", f"Choose a weekday after {day_text(full[MIN_SESSIONS - 1].day)}: the replays need {MIN_SESSIONS} full sessions before the date.")
         return _json({"status": "no_history", "symbol": plan.symbol, "sessions": len(before), "needed": MIN_SESSIONS,
                       "detail": f"{len(before)} full session{'' if len(before) == 1 else 's'} of 5-minute bars stored before {plan.day.isoformat()}; "
                                 f"the replays need {MIN_SESSIONS}. {FILL_NOTE}"})
     sample, dropped = history(sessions, plan.day)
     if len(sample) < MIN_SESSIONS:
         return _json({"status": "no_history", "symbol": plan.symbol, "sessions": len(sample), "needed": MIN_SESSIONS, "dropped": dropped,
-                      "detail": f"{len(sample)} usable sessions before {plan.day.isoformat()} ({dropped} left out for a corporate action); "
+                      "detail": f"{len(sample)} usable sessions before {day_text(plan.day)} ({dropped} left out for a corporate action); "
                                 f"the replays need {MIN_SESSIONS}. {FILL_NOTE}"})
     seed, digest = seed_of(plan, sample[-1].last_at)
     redis = store.redis

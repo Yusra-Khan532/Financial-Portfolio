@@ -82,6 +82,9 @@ describe("Time Machine, the checks (the server's rules)", () => {
   ] as [Partial<PlanForm>, keyof PlanForm][])("%j is a fault of %s", (kw, field) => {
     expect(Object.keys(checkPlan({ ...FORM, ...kw }, TODAY))).toEqual([field]);
   });
+  it("task #542: a date too far ahead names the last allowed day in the house date (3 Dec 2026), never ISO", () => {
+    expect(checkPlan({ ...FORM, date: "2026-12-07" }, TODAY).date).toBe("Choose a date up to 7 days ahead (3 Dec 2026 at the latest).");
+  });
   it("a stock outside the list is a fault once the list is known", () => {
     expect(checkPlan({ ...FORM, symbol: "ZZZ" }, TODAY, new Set(["RELIANCE"])).symbol).toMatch(/not in the F&O list/);
   });
@@ -203,10 +206,10 @@ describe("Time Machine, the tab", () => {
   });
 
   it("shows the server's field fault at its field, and the waiting and busy states", async () => {
-    answer = () => json(422, { status: "invalid", field: "date", detail: "Choose a weekday after 2026-09-01: the replays need 20 full sessions before the date." });
+    answer = () => json(422, { status: "invalid", field: "date", detail: "Choose a weekday after 1 Sep 2026: the replays need 20 full sessions before the date." });
     wrap(); await settle();
     await run();
-    expect(screen.getByText(/Choose a weekday after 2026-09-01/)).toBeTruthy();
+    expect(screen.getByText(/Choose a weekday after 1 Sep 2026/)).toBeTruthy();
     expect(input("date").getAttribute("aria-invalid")).toBe("true");
     cleanup();
     answer = () => json(200, { status: "no_history", symbol: "RELIANCE", sessions: 12, needed: 20, detail: "12 full sessions of 5-minute bars stored before 2026-11-27; the replays need 20. The 60-session store fills after the close each weekday." });

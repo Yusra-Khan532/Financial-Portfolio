@@ -139,7 +139,7 @@ html:has(.sx-stepbar) { scroll-padding-top: calc(70px + 72px + 12px); }   /* 07:
 @media (max-width: 860px) {
   .sx-stepbar { position: static; }
   .sx-stepnav { padding: 6px; }
-  .sx-stepnav ol { -webkit-mask-image: linear-gradient(90deg, transparent, black 18px, black calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, transparent, black 18px, black calc(100% - 18px), transparent); }
+  /* task #542 follow-up: no fade of its own on phones; the right edge fades only while steps are out of view (.sx-stepnav ol.is-ovf above) */
   .sx-step, .sx-allsec { min-height: 44px; }
   .sx-allsec { padding: 0 12px; }
   .sx-stepgo { min-height: 44px; }

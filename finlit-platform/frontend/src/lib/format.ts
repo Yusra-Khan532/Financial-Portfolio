@@ -26,6 +26,18 @@ const house = (opts: Intl.DateTimeFormatOptions): Intl.DateTimeFormatOptions => 
   return o;
 };
 /** The house text of a formatted date: "Sep" for "Sept", "Fri, 4 Dec 2026" (en-IN puts a comma before the year after a weekday), and a plain space before am / pm (some ICU versions put a narrow no-break space there). */
+/** Task #542: a title the exchange wraps in quote marks reads without them: straight or curly, single or double, and doubled ("''Regulation 8(2) of
+ *  ... 2015.''"). Only marks that wrap the whole title go (a full stop outside them is kept); a quote with its closing half cut away goes too. Quotes
+ *  inside the title ('the "Rule"', an apostrophe) stay. Shared by every place filing titles are cleaned (feed, filings, market events). */
+export function unwrapQuotes(raw: string): string {
+  const t = String(raw ?? "").trim();
+  const m = t.match(/^['"‘’“”`]+\s*([\s\S]*?)\s*(?:['"‘’“”`]+\s*(\.?)\s*)?$/);
+  if (!m || !m[1]) return t;
+  const inner = m[1], closed = m[2] !== undefined;
+  const marks = inner.replace(/(\w)['’](\w)/g, "$1$2").replace(/s['’](?=\s|$)/g, "s");   // apostrophes ("Company's", "investors'") are not quote marks
+  if (/['"‘’“”]/.test(marks)) return t;   // a quote inside: the marks at the ends belong to it, so the title is left as filed
+  return closed ? inner + (m[2] || "") : inner;
+}
 export const houseDate = (s: string) => s.replace(/\bSept\b/g, "Sep").replace(/\b0(\d) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, "$1 $2").replace(/\b(\d{1,2} [A-Z][a-z]{2}), (\d{4})\b/g, "$1 $2").replace(/\u202f/g, " ").replace(/\b(am|pm|AM|PM)\b/g, (m) => m.toLowerCase());
 /** An en-IN date formatter for these options in the house style, made once and reused. */
 const DF = new Map<string, Intl.DateTimeFormat>();

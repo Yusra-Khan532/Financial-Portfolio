@@ -16,6 +16,10 @@ def test_filing_titles_lose_the_exchange_boilerplate_and_a_cut_title_ends_with_a
     assert B.clean_title('a press release dated November 12, 2026, titled "LTM Brings AI-Powered Quantum Error Mitigat') == "LTM Brings AI-Powered Quantum Error Mitigat…"
     assert B.clean_title("1. To consider and approve the raising of funds") == "To consider and approve the raising of funds"
     assert B.clean_title("HCLTech and Cohere partner to build and deliver sovereign AI '.") == "HCLTech and Cohere partner to build and deliver sovereign AI"
+    # task #542 follow-up: the HGS filing seen live, wrapped in doubled quotes, reads without them on the Discover board too
+    hgs = "HGS (India) Limited has informed the Exchange regarding ''Regulation 8(2) of the SEBI (Prohibition of Insider Trading) Regulations, 2015.''"
+    assert B.clean_title(hgs, cut=999) == "Regulation 8(2) of the SEBI (Prohibition of Insider Trading) Regulations, 2015."
+    assert B.clean_title("“Outcome of Board Meeting”") == "Outcome of Board Meeting"
     assert B.clean_title("- order received worth Rs 120 crore") == "Order received worth Rs 120 crore"
     assert B.clean_title("Short and complete.") == "Short and complete."
     assert B.clean_title("HCL Technologies Limited has informed the Exchange regarding 'HCLTech and Cohere partner to build sovereign AI'") == "HCLTech and Cohere partner to build sovereign AI"

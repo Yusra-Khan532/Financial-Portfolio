@@ -281,8 +281,33 @@ async def test_nightly_refresh_builds_and_serves_the_page(fstore):
     src = {s["id"]: s for s in body["sources"]}
     assert src["fii"]["status"] == "ok" and src["fii"]["lastDate"] == "2026-10-23" and src["dii"]["status"] == "ok" and src["participant-oi"]["status"] == "ok"
     assert src["nse-cash"]["status"] == "ok" and "manual" not in src and "not investment advice" in body["disclaimer"]
-    # task #542 item 91: the panel's first date in the house style ("2 Oct 2026"), never ISO ("2026-10-02"), which the live page showed
-    assert re.search(r"^\d+ sessions from \d{1,2} [A-Z][a-z]{2} \d{4}\. ", src["fii"]["note"]) and not re.search(r"\d{4}-\d{2}-\d{2}", src["fii"]["note"])
+    # task #542 item 91 and the follow-up: both source cards read "126 sessions from 1 Jun 2026 to 4 Dec 2026", the house date, never ISO ("2026-06-01"),
+    # which the live page still showed on the FPI Monitor and DII report cards
+    for k in ("fii", "dii"):
+        assert re.search(r"^\d+ sessions from \d{1,2} [A-Z][a-z]{2} \d{4} to 23 Oct 2026\. ", src[k]["note"]), src[k]["note"]
+        assert not re.search(r"\d{4}-\d{2}-\d{2}", src[k]["note"])
+    assert body["format"] == flows.FORMAT
+
+
+@pytest.mark.integration
+async def test_a_payload_stored_in_the_old_text_format_is_rebuilt_when_served(fstore):
+    """The fault seen live after the fix shipped: the page served the payload stored before it, with "126 sessions from 2026-06-01"."""
+    await flows.refresh(fstore, transport=fake_sites()[0], today=D(2026, 10, 23), nifty=nifty)
+    async with fstore.pool.acquire() as conn:
+        old = await flows.get_meta(conn, "payload")
+        old.pop("format")
+        for s_ in old["sources"]:
+            if s_["id"] in ("fii", "dii"):
+                s_["note"] = "126 sessions from 2026-06-01. NSDL compiles the day's figures."
+        await flows.set_meta(conn, "payload", old)
+    await fstore.redis.delete(flows.KEY)
+    app = client(fstore)
+    async with app.router.lifespan_context(app):
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as api:
+            body = (await api.get("/api/flows")).json()
+    notes = [s_["note"] for s_ in body["sources"] if s_["id"] in ("fii", "dii")]
+    assert body["format"] == flows.FORMAT and len(notes) == 2
+    assert all(not re.search(r"\d{4}-\d{2}-\d{2}", n) and " to 23 Oct 2026. " in n for n in notes), notes
 
 
 @pytest.mark.integration

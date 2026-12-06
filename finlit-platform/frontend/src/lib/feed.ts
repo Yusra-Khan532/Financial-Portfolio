@@ -1,7 +1,7 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { apiGet } from "./api";
 import type { Sentiment } from "./sentiment";
-import { dateFormat } from "./format";
+import { dateFormat, unwrapQuotes } from "./format";
 
 export type FeedItem = { id: number; kind: "news" | "result" | "document"; title: string; symbol: string | null; company: string | null; source: string | null; link: string | null; date: string; category: string | null; period: string | null; summary: string | null; auto: boolean; topic?: FeedTopic;
   /** task #365: the sentiment of its wording (-1 .. +1 and its band), null while not scored yet */ sentiment?: Sentiment | null };
@@ -93,9 +93,7 @@ const KEEP_CAPS = new Set("SEBI NSE BSE LODR ESOP ESOS ESPS AGM EGM NCD NCDS IPO
  *  server already cut it (`clipped`). The full title stays in the link's tooltip. */
 export function tidyTitle(raw: string, clipped = false): string {
   let t = String(raw || "").replace(/\s+/g, " ").trim();
-  const q = t.match(/^['"‘“]\s*([\s\S]*?)\s*['"’”]\s*\.?$/);
-  if (q && q[1]) t = q[1];
-  else if (/^['"‘“]/.test(t) && !/['"’”]/.test(t.slice(1))) t = t.slice(1).trim();   // task #542 item 23: a quote whose closing half the exchange cut away
+  t = unwrapQuotes(t);   // task #542: wrapping quotes, doubled ones and one whose closing half the exchange cut away
   if (t.length > 3 && !/[a-z]/.test(t)) {   // filed in capitals
     t = t.split(" ").map((w) => (KEEP_CAPS.has(w.replace(/[^A-Z0-9]/g, "")) || /\d/.test(w) ? w : w.toLowerCase())).join(" ");
   } else {

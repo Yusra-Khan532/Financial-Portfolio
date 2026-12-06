@@ -48,7 +48,8 @@ NSE_OI = "https://archives.nseindia.com/content/nsccl/fao_participant_oi_{:%d%m%
 USER_AGENT = "FinLit-data/1.0 (+https://finlitventures.com)"
 PAUSE = 1.0                                   # seconds between two requests to NSDL (a month of history is one request)
 OI_PAUSE = 0.4
-KEY = "flows:v1"
+KEY = "flows:v2"   # v2 (task #542): the source notes read "126 sessions from 1 Jun 2026 to 4 Dec 2026"; a new key so no cached copy keeps the old text
+FORMAT = 2          # the payload's text format; a stored payload of another format is rebuilt when it is served (see flows())
 CACHE = "public, max-age=600, stale-while-revalidate=3600"
 IST = timezone(timedelta(hours=5, minutes=30))
 FIRST = date(2010, 1, 1)                      # the stock-exchange route is split out in NSDL's tables from at least 2010; before that the layout differs
@@ -741,7 +742,10 @@ def notes_for(rows: List[Row], issues: List[str], runs: Dict[str, dict], oi: Opt
     d_last = max((r.d for r in rows if r.dn is not None and r.dsrc in ("nsdl", "nse")), default=None)
     man = [r for r in rows if "manual" in (r.fsrc, r.dsrc)]
     n_fii, n_dii = sum(r.fn is not None for r in rows), sum(r.dn is not None for r in rows)
-    first_dii = min((r.d for r in rows if r.dn is not None), default=None)
+
+    def span(n: int, days: list) -> str:
+        """Task #542: "126 sessions from 1 Jun 2026 to 4 Dec 2026", the house date (never 2026-06-01), as in the page's own note."""
+        return f"{n} sessions from {day_text(min(days))} to {day_text(max(days))}" if days else f"{n} sessions"
 
     def run_note(key: str) -> str:
         r = runs.get(key) or {}
@@ -751,7 +755,7 @@ def notes_for(rows: List[Row], issues: List[str], runs: Dict[str, dict], oi: Opt
     out.append({"id": "fii", "label": "NSDL FPI Monitor: daily trends in FPI investments", "url": "https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
                 "covers": "FII (foreign portfolio investor) cash-market equity purchases, sales and net, stock-exchange route, Rs crore; the all-asset view (debt, hybrid) for the latest day",
                 "status": st, "lastDate": ld,
-                "note": f"{n_fii} sessions from {day_text(min((r.d for r in rows if r.fn is not None), default=today))}. NSDL compiles the day's provisional figures from the exchanges and revises them as custodians confirm; "
+                "note": span(n_fii, [r.d for r in rows if r.fn is not None]) + ". NSDL compiles the day's provisional figures from the exchanges and revises them as custodians confirm; "
                         "a day's report is posted in the evening." + run_note("fii") + (f" {len(issues)} day(s) left out by checks." if issues else "")})
     st, ld = source_status(d_last, today, runs.get("dii"))
     if d_last is None and not any(r.dsrc == "manual" for r in rows):
@@ -762,7 +766,7 @@ def notes_for(rows: List[Row], issues: List[str], runs: Dict[str, dict], oi: Opt
         out.append({"id": "dii", "label": "NSDL FPI Monitor: DII report", "url": "https://www.fpi.nsdl.co.in/web/Users/DIIGenerateReport.aspx?Rep=L",
                     "covers": "DII cash-market equity purchases, sales and net, stock-exchange route, Rs crore: banks, insurers, mutual funds, AIFs and others together",
                     "status": st if d_last else "ok", "lastDate": ld,
-                    "note": f"{n_dii} sessions" + (f" from {first_dii.isoformat()}" if first_dii else "") + ". NSDL began publishing this report on 1 June 2026, so there is no earlier DII history from a permitted source. "
+                    "note": span(n_dii, [r.d for r in rows if r.dn is not None]) + ". NSDL began publishing this report on 1 June 2026, so there is no earlier DII history from a permitted source. "
                             "Days before it are empty, and totals that span them show no DII figure rather than a part-sum." + run_note("dii")})
     if man:
         out.append({"id": "manual", "label": "Entered by FinLit from the exchange's published FII/DII report", "url": "https://www.nseindia.in/reports/fii-dii",
@@ -825,6 +829,7 @@ async def build(store, today: date) -> dict:
     dser = [(r.d, r.dn) for r in rows if r.dn is not None]
     positions = positioning(oi)
     payload = {
+        "format": FORMAT,
         "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "today": today.isoformat(),
         "latest": latest,
         "streaks": {"fii": streak(fser), "dii": streak(dser)},
@@ -870,6 +875,8 @@ async def flows(request: Request):
     if hit[0] is None:
         async with store.pool.acquire() as conn:
             payload = await get_meta(conn, "payload")
+        if payload and payload.get("format") != FORMAT:
+            payload = await publish(store, datetime.now(IST).date())   # stored before the text format changed: rebuilt from the stored days, once
         if not payload:
             return Response(content=dumps({"status": "loading", "detail": "Institutional flows have not been loaded yet. They load nightly; check back soon."}),
                             status_code=503, media_type="application/json", headers={"Cache-Control": "no-store", "Retry-After": "600"})

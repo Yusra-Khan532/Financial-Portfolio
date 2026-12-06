@@ -220,7 +220,7 @@ th[aria-sort] .r49-sa { opacity: 1; }
 @media (max-width: 620px) {
   .r49 .r49-barslot { top: 0; }
   .r49-bar { padding: 4px; border-radius: var(--r-ctl); }
-  .r49-steps { -webkit-mask-image: linear-gradient(90deg, transparent, black 14px, black calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, transparent, black 14px, black calc(100% - 14px), transparent); }
+  /* task #542 follow-up: no fade of its own on phones; the right edge fades only while steps are out of view (.r49-steps.is-ovf above) */
   .r49-st { min-height: 44px; }
   .r49-allb { min-height: 44px; padding: 0 10px; }
   .r49-fb, .r49-alert, .r49-nx-t, .r49-go, .r49-go2 { min-height: 44px; }

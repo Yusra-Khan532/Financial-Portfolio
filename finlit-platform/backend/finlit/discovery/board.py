@@ -44,7 +44,7 @@ QUOTES = 2
 _PRESS = re.compile(r"^a press release dated [^,]+, \d{4}, titled\s*[\"“']?", re.I)
 _LEAD = re.compile(r"^[\s\-–—·:'\"‘“]+")
 _NUMBERED = re.compile(r"^\d+[.)]\s+")
-_TRAIL = re.compile(r"\s*['\"’”]\s*\.?\s*$")
+_TRAIL = re.compile(r"\s*['\"’”]+\s*\.?\s*$")   # task #542: doubled closing quotes too ("...2015.''")
 
 
 def theme_of(name: Optional[str]) -> Optional[str]:

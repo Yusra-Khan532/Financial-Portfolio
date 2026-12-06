@@ -3,6 +3,8 @@
 .dtl { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; height: 100%; padding: 14px 16px 12px; border: 1px solid var(--border); border-top: 3px solid var(--dtl-accent, var(--text)); border-radius: var(--r-ctl); background: var(--s1); }
 .dtl-green { --dtl-accent: var(--gain); } .dtl-blue { --dtl-accent: #2F5A9E; } :root[data-theme="dark"] .dtl-blue { --dtl-accent: #9DB8E6; } .dtl-gold { --dtl-accent: var(--gold-deep, var(--gold)); } .dtl-red { --dtl-accent: var(--loss); } .dtl-ink { --dtl-accent: var(--text); }
 .dtl-k { margin: 0; font: 700 var(--fs-label)/var(--lh-12) var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.dtl-k .dtl-ke { white-space: nowrap; }   /* the name's i, in the text flow: 6 px after the last word (the .info margin), never on a line of its own */
+.dtl-k .dtl-ke::before { content: "\2060"; }   /* a word joiner: no break between the last word and its i */
 .dtl-v { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0; }
 .dtl-n { font: 600 var(--fs-kpi)/var(--lh-24) var(--sans); font-variant-numeric: tabular-nums; color: var(--text); }
 .dtl-n.dtl-good { color: var(--gain); } .dtl-n.dtl-mixed { color: var(--gold-deep, var(--gold)); } .dtl-n.dtl-bad { color: var(--loss); }

@@ -14,6 +14,7 @@ import "../../../styles/prism-compare.css";
 import "../../../styles/prism-card.css";
 import "../../../styles/prism-report.css";
 import { coLabel } from "../../../lib/companyLabel";
+import { planName } from "../../../lib/planNames";
 
 const STATUS_NOTE: Record<PrismReport["rating"]["status"], string> = {
   RATED: "Enough of the data was available for a full rating.",
@@ -21,7 +22,6 @@ const STATUS_NOTE: Record<PrismReport["rating"]["status"], string> = {
   "NOT RATED": "The overall rating is withheld.",
 };
 
-const PLAN_WORD: Record<string, string> = { basic: "Basic member", silver: "Silver member", gold: "Gold member", bronze: "Bronze member" };
 /** A short, stable reference for one calculation: FL-<first four letters of the symbol>-<day and month>-<four characters of its id>. */
 export function reportRef(report: Pick<PrismReport, "id" | "company" | "createdAt">): string {
   const d = new Date(report.createdAt), dm = Number.isNaN(d.getTime()) ? "0000" : `${String(d.getUTCDate()).padStart(2, "0")}${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
@@ -34,10 +34,11 @@ function useViewer(): ReturnType<typeof useAuth> | null {
 }
 /** "Prepared for Pranjal · Gold member · Report FL-RELI-0611-7Q2K · for personal use" under the header. Nothing for a visitor. */
 export function Viewer({ report }: { report: PrismReport }) {
-  const auth = useViewer(), user = auth?.user, plan = auth?.plan ?? "basic";
+  // task #542 follow-up (10): the member's own plan (Platinum, Combined...), not the access tier it opens (a Platinum account's tier is gold)
+  const auth = useViewer(), user = auth?.user, plan = auth?.planKey ?? auth?.plan ?? "free";
   if (!user) return null;
   const who = user.name?.trim() || user.email.split("@")[0];
-  return <p className="pzr-viewer">Prepared for <b>{who}</b> · {user.role === "admin" ? "Administrator" : PLAN_WORD[plan] ?? "Member"} · Report <b>{reportRef(report)}</b> · for personal use</p>;
+  return <p className="pzr-viewer">Prepared for <b>{who}</b> · {user.role === "admin" ? "Administrator" : `${planName(plan)} member`} · Report <b>{reportRef(report)}</b> · for personal use</p>;
 }
 
 export function CardTop({ report, actions, example = false }: { report: PrismReport; actions: ReportActions; example?: boolean }) {

@@ -1,3 +1,4 @@
+import { unwrapQuotes } from "./format";
 // Task #322 (developer file 24, 22 Nov 2026): Market events & index. The page's formatting in one place, as the pack's reference asks:
 // dates, index and company names in one style, the exchange boilerplate taken off an announcement, the routine notices, and the two
 // counts the top tiles show (worked out from the dates, not from the supplier's status word).
@@ -39,7 +40,7 @@ export const ROUTINE = /Analysts\/Institutional|Newspaper Publication|Trading Wi
 export function split(r: { description?: unknown; category?: unknown; symbol?: unknown }): { co: string; what: string } {
   const desc = String(r.description ?? "").trim(), cat = String(r.category ?? "").trim();
   const m = /^(.*?) has (?:informed|submitted to) the Exchange(?: about| regarding| that)?\s*(.*)$/is.exec(desc);
-  let what = m ? m[2].trim() : desc;
+  let what = unwrapQuotes(m ? m[2].trim() : desc);   // task #542: no wrapping quote marks
   const c = cat.toLowerCase();
   if (c && what.toLowerCase().startsWith(c) && what.length > c.length) what = what.slice(c.length).replace(/^[\s:,.-]+/, "");
   if (!what || what.toLowerCase() === c) what = "";

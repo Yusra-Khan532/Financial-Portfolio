@@ -1,6 +1,7 @@
 // Trading Lab > Order Flow > Time Machine: the plan sent to POST /api/lab/timemachine (backend finlit/lab/timemachine.py), the answer, and the
 // checks the form makes as you type (the same rules as the server). Describe, never advise: the page counts how the stock moved in the past.
 import { ApiError, apiSend } from "./api";
+import { fmtDate } from "./format";
 
 export type Outcome = "upper" | "lower" | "both" | "neither";
 export const OUTCOMES: Outcome[] = ["upper", "lower", "both", "neither"];
@@ -55,7 +56,7 @@ export function checkPlan(f: PlanForm, today: string, symbols?: Set<string>): Pa
   else if (symbols && symbols.size && !symbols.has(sym)) e.symbol = `${sym} is not in the F&O list.`;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date) || Number.isNaN(Date.parse(f.date + "T00:00:00Z"))) e.date = "Give the date as YYYY-MM-DD.";
   else if ([0, 6].includes(new Date(f.date + "T00:00:00Z").getUTCDay())) e.date = "Choose a weekday: NSE does not trade on Saturday or Sunday.";
-  else if (f.date > addDays(today, 7)) e.date = `Choose a date up to 7 days ahead (${addDays(today, 7)} at the latest).`;
+  else if (f.date > addDays(today, 7)) e.date = `Choose a date up to 7 days ahead (${fmtDate(addDays(today, 7))} at the latest).`;
   const t0 = mins(f.start || "09:15"), fl = mins(f.flatBy);
   if (t0 == null) e.start = "Give the time as HH:MM, for example 09:15.";
   else if (t0 < OPEN) e.start = "The start time is 09:15 or later (the session opens at 09:15).";

@@ -486,7 +486,8 @@ html .wrap.sx.sp.sx-new h2 .sp-i { vertical-align: 5px; }
   html .wrap.sx.sp.sx-new .sp-find-box, html .wrap.sx.sp.sx-new .sp-find input { width: 100% !important; }
   html .wrap.sx.sp.sx-new .sx-stepnav, html .wrap.sx.sp.sx-new .r49-bar { border-radius: var(--r-ctl) !important; padding: 5px !important; }
   html .wrap.sx.sp.sx-new .sx-stepnav::before, html .wrap.sx.sp.sx-new .r49-bar::before { display: none; }
-  html .wrap.sx.sp.sx-new .sx-stepnav ol, html .wrap.sx.sp.sx-new .r49-steps { -webkit-mask-image: linear-gradient(90deg, var(--spx-c6) 88%, transparent); mask-image: linear-gradient(90deg, var(--spx-c6) 88%, transparent); }
+  /* task #542 follow-up: the fade only while more steps are off to the right (.is-ovf, set by useMoreToTheRight), never once scrolled to the end */
+  html .wrap.sx.sp.sx-new .sx-stepnav ol.is-ovf, html .wrap.sx.sp.sx-new .r49-steps.is-ovf { -webkit-mask-image: var(--ui-more-right-mask); mask-image: var(--ui-more-right-mask); }
   html .wrap.sx.sp.sx-new .sx-allsec, html .wrap.sx.sp.sx-new .r49-allb { display: none !important; }
   html .wrap.sx.sp.sx-new .spx-h { margin-bottom: 20px !important; }
   html .wrap.sx.sp.sx-new .spx-h-bar { margin-top: 16px; }
