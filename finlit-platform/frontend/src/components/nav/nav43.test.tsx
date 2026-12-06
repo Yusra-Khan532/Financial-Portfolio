@@ -48,7 +48,7 @@ const NAME = (n: string) => T544(({ "Company timeline": "News sentiments", "Conc
 const OFF_MENU = new Set(["/xirr-calculator"]);
 const LINE = (l: string) => l.replace("SIP growth, XIRR, Sharpe", "SIP growth, Sharpe");
 /** Pages added to the menus after the pack, each by its own task: task #535 (5 Dec 2026) adds the News Journal under News & filings. */
-const ADDED = new Set(["/news/journal", "/sip-pulse"]);   // task #550: SIP Pulse added after the pack
+const ADDED = new Set(["/news/journal", "/sip-pulse", "/world/sources"]);   // task #550: SIP Pulse added after the pack; task #568: Global Desk sources
 /** Task #553 (header-menus.json, 6 Dec 2026, after the pack): Sector Pulse and Sector Rotation moved from Markets & economy to their own Sectors group
  *  (shown in Research, and after Analyse a company in the side menu); Markets today (/markets) joined Markets & economy as its first page, with the
  *  group's new line. Compared here without those changes, which are checked on their own below. */
@@ -104,11 +104,11 @@ describe("the pack's page list (data/pages.json), word for word", () => {
     expect(sectionById("sectors")!.pages.map((p) => [p.label, p.to, !!p.gold])).toEqual(packSectors.map((p) => [p.name, p.link, true]));
     expect(sectionById("markets")!.pages[0].to).toBe("/markets");
   });
-  it("48 pages with an address in the menus (the Pages tab's count; task #484: the XIRR calculator is off them; task #535: the News Journal added; task #550: SIP Pulse added; task #553: Markets today added), 50 to search with the Dashboard and the XIRR calculator; the four suggested pages", () => {
-    expect(PAGES).toHaveLength(48);
-    expect(PAGES.filter((p) => ADDED.has(p.to) || ADDED_553.has(p.to)).map((p) => p.label)).toEqual(["Markets today", "News Journal", "SIP Pulse"]);
+  it("49 pages with an address in the menus (the Pages tab's count; task #484: the XIRR calculator is off them; task #535: the News Journal added; task #550: SIP Pulse added; task #553: Markets today added; task #568: Global Desk sources added), 51 to search with the Dashboard and the XIRR calculator; the four suggested pages", () => {
+    expect(PAGES).toHaveLength(49);
+    expect(PAGES.filter((p) => ADDED.has(p.to) || ADDED_553.has(p.to)).map((p) => p.label)).toEqual(["Markets today", "Global Desk sources", "News Journal", "SIP Pulse"]);
     expect(PAGES.some((p) => p.to === "/xirr-calculator")).toBe(false);
-    expect(SEARCHABLE).toHaveLength(50);
+    expect(SEARCHABLE).toHaveLength(51);
     expect(SUGGESTED_PAGES.map((p) => p.to)).toEqual(["/mf-portfolio", "/research", "/screener", "/results"]);
     // every page of the old menu is still in it (task #499 keeps every page reachable): the recent /xirr-calculator, Sharpe, Sortino and /timeline too
     const before = MENU.flatMap((g) => g.items.map((i) => i.to));
