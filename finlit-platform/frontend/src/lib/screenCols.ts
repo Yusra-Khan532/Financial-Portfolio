@@ -1,0 +1,68 @@
+// Task #555 (advanced-screener v6, A8): the reader's own columns in a ready-made list's table. Single columns instead of the old bundles ("Returns and
+// 52-week high, +4 columns", "Sector reading, +5 columns"): each sector reading, Market cap and each return alone, plus three new ones (Prism change,
+// Sector, Also on), and what the table itself shows (Rank score, the trend readings, the 4 pillars, the 2 trends). One choice for the page: a column
+// switched on shows in every list that has a Columns menu, and it is kept for the next visit. The page keeps its other column choices in localStorage
+// (the main table's Columns menu does too), so this one is kept there as well.
+import { useSyncExternalStore } from "react";
+
+/** A column the reader adds. `spark` is the 3-month chart; the others are table columns. */
+export type OptCol = "spark" | "mcap" | "r3" | "r6" | "r12" | "hi" | "pchg" | "sec" | "ind" | "rot" | "pls" | "peer" | "tw" | "also";
+/** What the table shows of its own columns: Rank score (where the list has one), the number after each trend, the 4 pillars, the 2 trends. */
+export type ShowCol = "rank" | "trnum" | "fund" | "tech";
+export type ScreenCols = { on: OptCol[]; show: Record<ShowCol, boolean> };
+
+/** A8: nothing added; Rank score and the trend readings off; the 4 pillars and the 2 trends on. */
+export const COLS_START: ScreenCols = { on: [], show: { rank: false, trnum: false, fund: true, tech: true } };
+
+export type OptDef = { k: OptCol; key: string; label: string; say: string; section: "prism" | "sector" | "list" | "price" };
+/** Every column of the panel, in its section's order (A8's table, word for word). `key` is the row field the column shows; the three new ones read
+ *  fields the page puts on each row (fl_pchg, fl_sec, fl_also: ScreenView `withOwnFields`). */
+export const OPT_COLS: OptDef[] = [
+  { k: "pchg", key: "fl_pchg", label: "Prism change", say: "How the Prism Fundamental score moved in the last month", section: "prism" },
+  { k: "sec", key: "fl_sec", label: "Sector", say: "The broad sector above the industry, and its macro sector", section: "sector" },
+  { k: "ind", key: "sr_industry", label: "Industry", say: "Its industry on Sector Pulse, and the industry’s rank on Sector Rotation", section: "sector" },
+  { k: "rot", key: "sr_rotation", label: "Rotation", say: "Ahead or behind the average industry, gaining or slowing", section: "sector" },
+  { k: "pls", key: "sr_pulse", label: "Pulse", say: "The industry’s state on Sector Pulse: rising together, bouncing back…", section: "sector" },
+  { k: "peer", key: "sr_peer", label: "Vs peers", say: "Leader, In line or Laggard in its industry", section: "sector" },
+  { k: "tw", key: "sr_tailwinds", label: "Tailwinds", say: "How many of four facts line up for the company and its industry", section: "sector" },
+  { k: "also", key: "fl_also", label: "Also on", say: "The other ready-made lists the company is on today", section: "list" },
+  { k: "mcap", key: "market_cap", label: "Market cap", say: "What the whole company is worth on the stock market", section: "price" },
+  { k: "r3", key: "ret_3m", label: "3-month return", say: "Price change over the last 3 months", section: "price" },
+  { k: "r6", key: "ret_6m", label: "6-month return", say: "Price change over the last 6 months", section: "price" },
+  { k: "r12", key: "ret_1y", label: "1-year return", say: "Price change over the last year", section: "price" },
+  { k: "hi", key: "pct_from_high", label: "Down from 52-week high", say: "How far the price is below its 52-week high", section: "price" },
+  { k: "spark", key: "", label: "3-month chart", say: "A small chart of the last 3 months beside each company", section: "price" },
+];
+const OPT_KEYS = new Set<string>(OPT_COLS.map((o) => o.k));
+/** The table column a row field belongs to (market_cap → mcap ...); null for a column the reader cannot switch. */
+export const optOfKey = (key: string): OptCol | null => OPT_COLS.find((o) => o.key === key && o.key !== "")?.k ?? null;
+/** The five sector-reading columns: a Sectors list shows them as its own (ticked and greyed in the panel). */
+export const SECTOR_KEYS = ["sr_industry", "sr_rotation", "sr_pulse", "sr_peer", "sr_tailwinds"];
+
+const KEY = "fl.screenCols.v1";
+function read(): ScreenCols {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || "null") as Partial<ScreenCols> | null;
+    if (!raw || typeof raw !== "object") return COLS_START;
+    const on = Array.isArray(raw.on) ? [...new Set(raw.on.filter((k): k is OptCol => typeof k === "string" && OPT_KEYS.has(k)))] : [];
+    const s = (raw.show ?? {}) as Partial<Record<ShowCol, unknown>>;
+    const show = Object.fromEntries((Object.keys(COLS_START.show) as ShowCol[]).map((k) => [k, typeof s[k] === "boolean" ? s[k] : COLS_START.show[k]])) as Record<ShowCol, boolean>;
+    return { on, show };
+  } catch { return COLS_START; }
+}
+let state: ScreenCols | null = null;
+const listeners = new Set<() => void>();
+const current = () => (state ??= read());
+export function setScreenCols(next: ScreenCols): void {
+  state = next;
+  try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* a private window: the choice lasts for this visit */ }
+  listeners.forEach((f) => f());
+}
+/** Test hook: forget the cached choice so the next read starts from storage. */
+export const resetScreenColsCache = () => { state = null; };
+export function useScreenCols(): [ScreenCols, (f: (c: ScreenCols) => ScreenCols) => void] {
+  const c = useSyncExternalStore((f) => { listeners.add(f); return () => { listeners.delete(f); }; }, current, () => COLS_START);
+  return [c, (f) => setScreenCols(f(current()))];
+}
+export const toggleOpt = (c: ScreenCols, k: OptCol, on: boolean): ScreenCols => ({ ...c, on: on ? [...new Set([...c.on, k])] : c.on.filter((x) => x !== k) });
+export const toggleShow = (c: ScreenCols, k: ShowCol, on: boolean): ScreenCols => ({ ...c, show: { ...c.show, [k]: on } });

@@ -8,7 +8,8 @@ import { resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useState } from "react";
 import { DateBar, ExpandLayer, FilterChips, FilterMenus, LeftDrop, SelectionBar, statusLine } from "./ScreenParts";
-import { COLS_DEFAULT, TechPill, emptyColumns, shownColumns } from "./ScreenView";
+import { TechPill, emptyColumns, listColumns } from "./ScreenView";
+import { COLS_START } from "../../../lib/screenCols";
 import { NO_BAR, type BarFilter, type HistorySession, type PresetColumn, type PresetDetail } from "../../../lib/presets";
 
 afterEach(cleanup);
@@ -93,11 +94,11 @@ describe("P5: columns", () => {
   const C = (key: string, band: string, format = "score"): PresetColumn => ({ key, label: key, format: format as PresetColumn["format"], band });
   const cols = [C("price", "Price & size", "num2"), C("market_cap", "Price & size", "cr"), C("prism_final", "FinLit Prism"), C("prism_quality", "FinLit Prism"), C("prism_st_score", "Technical views"),
     C("ret_3m", "Returns", "pct"), C("added_on", "On this list", "date"), C("since_added_pct", "On this list", "since"), C("since_then_pct", "After this list", "since"), C("momentum", "This screen", "num1")];
-  it("the Columns switches: Market cap, the pillars and Returns; a past date can add Latest price after Since then; nothing else is ever dropped", () => {
-    // task #504 (S19): Market cap starts off (still in Columns); switched on it comes back in its place
-    expect(shownColumns(cols, COLS_DEFAULT, true).map((c) => c.key)).toEqual(["price", "prism_final", "prism_quality", "prism_st_score", "added_on", "since_added_pct", "since_then_pct", "momentum"]);
-    expect(shownColumns(cols, { ...COLS_DEFAULT, cap: true }, true).map((c) => c.key)).toEqual(["price", "market_cap", "prism_final", "prism_quality", "prism_st_score", "added_on", "since_added_pct", "since_then_pct", "momentum"]);
-    expect(shownColumns(cols, { ...COLS_DEFAULT, cap: false, fund: false, tech: false, returns: true, latest: true }, true).map((c) => c.key))
+  it("the Columns switches: Market cap, the pillars, the trends and each return; a past date can add Latest price after Since then; nothing else is ever dropped", () => {
+    // task #504 (S19): Market cap starts off (still in Columns); switched on it comes back in its place. Task #555 (A8): single columns
+    expect(listColumns(cols, COLS_START, { past: true }).map((c) => c.key)).toEqual(["price", "prism_final", "prism_quality", "prism_st_score", "added_on", "since_added_pct", "since_then_pct", "momentum"]);
+    expect(listColumns(cols, { ...COLS_START, on: ["mcap"] }, { past: true }).map((c) => c.key)).toEqual(["price", "market_cap", "prism_final", "prism_quality", "prism_st_score", "added_on", "since_added_pct", "since_then_pct", "momentum"]);
+    expect(listColumns(cols, { on: ["r3"], show: { ...COLS_START.show, fund: false, tech: false } }, { past: true, latest: true }).map((c) => c.key))
       .toEqual(["price", "prism_final", "ret_3m", "added_on", "since_added_pct", "since_then_pct", "price_latest", "momentum"]);
   });
   it("a column with no figure on the date is named (NOT SAVED), never dropped; the dates' own columns never count", () => {

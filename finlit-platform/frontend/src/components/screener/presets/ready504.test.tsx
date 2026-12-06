@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Task #504 (developer file 45): the Ready-made screens block on the Advanced stock screener. S5 even rows and 54 px cards with the "Top 10" tag (and its
 // crown) starting the count line and NEW ending it; S9 no "Updated after" pill; S11 the category row scrolls sideways up to 760 px; S16 / S18 in the stylesheet.
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -24,12 +24,13 @@ const Strip = () => { const r = usePresetRoute(); return <ScreensStrip route={r}
 const mount = () => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={["/advanced-score-screener"]}><Strip /></MemoryRouter></QueryClientProvider>);
 
 describe("task #542 (items 9, 42 and 46): the card is its name and →", () => {
-  it("no count line, Top 10 tag, crown, 'N pass' or NEW on a card; the name is the card's only text and its own text stays in its title", () => {
+  it("no count line, Top 10 tag, crown or 'N pass' on a card; the name and its pill are the card's text and its own text stays in its title", () => {
     render(<Card p={P("hl", "Highest-rated large caps", { top10: true, listText: "34 pass · the top 10 first", isNew: true })} group={G} on={false} planName="Gold" onPick={() => {}} />);
     const b = screen.getByRole("button");
-    expect(b.querySelector(".rms-m, .rms-tag, .rms-crown, .rms-new")).toBeNull();
-    expect(b.textContent).toBe("Highest-rated large caps→");
-    expect(b.querySelector(".rms-t")!.textContent).toBe("Highest-rated large caps");
+    expect(b.querySelector(".rms-m, .rms-tag, .rms-crown")).toBeNull();
+    // task #555 (B1.1): a new screen's card has its NEW badge again; (A2) the pill under the name says what a click does
+    expect(b.textContent).toBe("Highest-rated large capsNEWOpen listShowing→");
+    expect(b.querySelector(".rms-t")!.textContent).toBe("Highest-rated large capsNEW");
     expect(b.getAttribute("title")).toBe("Highest-rated large caps");
   });
   it("the card's CSS: one row (the arrow no longer spans a second, empty row), the name 15 px bold on a 52 px card, the featured cards in the tabs' gold frame with a gold arrow, 44 px on a phone", () => {
@@ -64,7 +65,7 @@ describe("the block", () => {
   it("S9: no 'Updated after' pill; tabs and cards laid out in even rows on a wide screen", async () => {
     window.innerWidth = 1440;
     mount();
-    await screen.findAllByRole("tab");
+    fireEvent.click((await screen.findAllByRole("tab"))[0]);   // task #555 (A1): no group is open until one is picked
     const s = screen.getByRole("region", { name: "Ready-made screens" });
     expect(s.querySelector(".rms-upd")).toBeNull();
     expect(s.textContent).not.toMatch(/Updated after/);
@@ -75,7 +76,7 @@ describe("the block", () => {
   it(`S11: up to ${PHONE_MAX} px the category row scrolls sideways and the cards leave the even rows`, async () => {
     window.innerWidth = 390;
     mount();
-    await screen.findAllByRole("tab");
+    fireEvent.click((await screen.findAllByRole("tab"))[0]);
     expect(document.querySelector(".rms-tabs")!.className).toContain("is-scroll");
     expect(document.querySelector(".rms-tabs")!.className).not.toContain("is-bal");
     expect(document.querySelector(".rms-cards")!.className).not.toContain("is-bal");

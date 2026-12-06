@@ -13,10 +13,14 @@
 //   category row scrolls sideways and the cards become one sideways row; featured tabs not picked are framed in gold instead of filled yellow (styles/rms45.css).
 // Task #542 (premium pass 5.4.2, items 9, 42 and 46, R3 and R7): no crown on the featured tabs and no count line on the cards (no "Top 10" tag, crown or
 //   "N pass"); the card is the name, centred in one row, and →; the featured cards carry the featured tabs' gold ring and a gold arrow (styles/rms45.css).
+// Task #555 (advanced-screener v6, A1 and A2): the page opens with no group lit and no cards row; one click on a group opens its first list at once (the
+//   first card that is not "None tonight") and lights its cards one after another, with a line that says how many lists the group has; each card says
+//   what a click does ("Open list", "● Showing", "None tonight"). A ?preset= link lights its group and card with no light-up. B1: a NEW tag on a new
+//   list's card, and the broad market line above the Sectors and Momentum cards.
 // Every figure comes from the stored lists the preset API serves; a card without a stored list says why. Describes the lists; never advises.
-import { useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from "react";
 import { nf, MINUS, dateFormat } from "../../../lib/format";
-import { PLAN_OF, type Preset, type PresetGroup } from "../../../lib/presets";
+import { PLAN_OF, type MarketLine, type Preset, type PresetGroup } from "../../../lib/presets";
 import { useUI } from "../../../lib/ui";
 import type { PresetRoute } from "./usePresetRoute";
 import { PsxInfo } from "./PsxInfo";
@@ -24,6 +28,7 @@ import { Icon } from "../../../lib/icons";
 import "../../../styles/presets.css";
 import "../../../styles/readyScreens.css";
 import "../../../styles/rms45.css";
+import "../../../styles/screener555.css";
 
 // task #542 R3: no crown on the ready-made screens (the shining crown on the featured lists, their top 10 rows and their titles is gone)
 
@@ -106,59 +111,105 @@ function useBalanced(tabs: RefObject<HTMLDivElement | null>, cards: RefObject<HT
   return l;
 }
 
-/** One card: the name and → (task #542, items 9, 42 and 46). No count line, "Top 10" tag, crown or "N pass": the name ("Highest-rated large caps")
- *  says what the list is, and the list itself gives the figures. The card's title still carries the screen's own text. A card that cannot show a list
- *  says why to a screen reader and in its title ("Coming soon", "Part of Gold", "Built after the close", "None tonight"); it is greyed (not built, empty)
- *  or shows a lock in place of the arrow (outside the member's plan). */
-export function Card({ p, group, on, planName, onPick }: { p: Preset; group: PresetGroup; on: boolean; planName: string; onPick: () => void }) {
-  const blocked = p.status === "blocked", feat = isFeatured(group);
+/** One card: the name, then a pill that says what a click does (task #555, A2): "Open list →", "● Showing" on the open list, "None tonight" on an empty
+ *  one (task #542 took the count line, the "Top 10" tag, the crown and "N pass" off the card). The card's title still carries the screen's own text. A card
+ *  that cannot show a list says why to a screen reader and in its title ("Coming soon", "Part of Gold", "Built after the close", "None tonight"); it is
+ *  greyed (not built, empty) or shows a lock in place of the pill (outside the member's plan). The card keeps aria-pressed; the pill is aria-hidden. */
+export function Card({ p, group, on, planName, onPick, i = 0 }: { p: Preset; group: PresetGroup; on: boolean; planName: string; onPick: () => void; /** its place, for the light-up's delay */ i?: number }) {
+  const blocked = p.status === "blocked", feat = isFeatured(group), empty = p.count === 0 && !blocked && !p.locked;
   const state = blocked ? "Coming soon" : p.locked ? `Part of ${planName}` : p.count == null ? "Built after the close" : p.count === 0 ? "None tonight" : null;
   return (
-    <button type="button" className={"rms-card" + (p.count === 0 && !blocked && !p.locked ? " is-empty" : "") + (feat ? " is-feat" : "") + (on ? " is-on" : "") + (blocked ? " is-blocked" : "")}
-      aria-pressed={blocked ? undefined : on} aria-disabled={blocked || undefined} title={blocked ? p.blockedReason || "Coming soon" : state ? `${state}. ${p.cardText}` : p.cardText} onClick={onPick}>
-      <span className="rms-t">{p.name}</span>
+    <button type="button" className={"rms-card" + (empty ? " is-empty" : "") + (feat ? " is-feat" : "") + (on ? " is-on" : "") + (blocked ? " is-blocked" : "")}
+      aria-pressed={blocked ? undefined : on} aria-disabled={blocked || undefined} title={blocked ? p.blockedReason || "Coming soon" : state ? `${state}. ${p.cardText}` : p.cardText} onClick={onPick}
+      style={{ "--i": i } as CSSProperties}>
+      <span className="rms-t">{p.name}{p.isNew && <span className="rms-new">NEW</span>}</span>
       {state && <span className="sr">{state}</span>}
-      {p.locked && !blocked ? <Icon name="lock" className="rms-go rms-lock" /> : <span className="rms-go" aria-hidden="true">{on ? "●" : "→"}</span>}
+      {p.locked && !blocked ? <Icon name="lock" className="rms-go rms-lock" />
+        : <span className={"rms-go fl-cta" + (blocked ? " is-off" : "")} aria-hidden="true"><span className="fl-cta-o">{blocked ? "Coming soon" : empty ? "None tonight" : "Open list"}</span><span className="fl-cta-s">Showing</span><span className="fl-cta-a">→</span></span>}
     </button>);
+}
+
+/** Task #555 (A1): the list a click on a group opens: its first card that has companies tonight and that the member can open. */
+export const firstList = (g: PresetGroup): Preset | null => g.presets.find((p) => p.status !== "blocked" && !p.locked && p.count !== 0) ?? null;
+
+/** Task #555 (A2): the light-up after a group click, kept outside the strip: opening the first list swaps the page (the main table for the list's page),
+ *  which mounts the strip again. `n` restarts the animation on every group click; `opened` is whether that click opened a list. */
+type Invite = { group: string; n: number; opened: boolean } | null;
+let invite: Invite = null;
+const inviteSubs = new Set<() => void>();
+export const setInvite = (v: Invite) => { invite = v; inviteSubs.forEach((f) => f()); };
+const useInvite = () => useSyncExternalStore((f) => { inviteSubs.add(f); return () => { inviteSubs.delete(f); }; }, () => invite, () => null);
+
+/** B1 (sector-screen/broad_market_line.json): the line above the Sectors and Momentum cards. It reads the whole market, not one list. */
+export const MARKET_GROUPS = ["sectors", "trend"];
+export function marketText(m: MarketLine): { strong: boolean; text: string; second: string } {
+  const v = m.median63, value = `${v > 0 ? "+" : v < 0 ? MINUS : ""}${nf(Math.abs(v), 1)}%`, strong = typeof m.strong === "boolean" ? m.strong : v > m.line;   // the server's rule (median above the line), worked out once
+  return { strong, text: `Broad market: ${strong ? "strong" : "weak"} · the middle stock is ${value} over 3 months (reads strong above +${nf(m.line, 0)}%)`,
+    second: "How the typical NSE stock is doing, beside the index. The lists below read each industry and company; this line reads the whole market." };
+}
+function MarketNote({ m }: { m: MarketLine }) {
+  const t = marketText(m);
+  return <p className="fl-mkt" role="note"><span className={"fl-mkt-d" + (t.strong ? " is-up" : "")} aria-hidden="true" /><span>{t.text}</span><small>{t.second}</small></p>;
 }
 
 export function ScreensStrip({ route }: { route: PresetRoute }) {
   const { upgrade } = useUI();
   const [picked, setPicked] = useState<string | null>(null);
+  const inv = useInvite();
   const plan = PLAN_OF[route.tab], planName = plan === "gold" ? "Gold" : "Silver";
   const groups = route.groups;
   const activeGroup = groups.find((g) => g.presets.some((p) => p.id === route.id))?.id ?? null;
-  const shown = groups.find((g) => g.id === (picked ?? activeGroup)) ?? groups.find(isFeatured) ?? groups[0];   // Top rated is open first
-  const pick = (p: Preset) => { if (p.status === "blocked") return; if (p.locked) upgrade(plan, `Prebuilt screens on this page are part of ${planName}.`); else route.choose(p.id); };
+  // A1: with no list open and no group picked, no group is lit and the cards row is hidden (Top rated used to be lit while the table showed every company)
+  const shown = groups.find((g) => g.id === (picked ?? activeGroup)) ?? null;
+  const lit = !!inv && !!shown && inv.group === shown.id;
+  // A1: Clear screen and Back to no list return to the first load: no group lit, no light-up. A list opened from elsewhere (Back to an earlier list)
+  // lights its own group.
+  useEffect(() => { if (!route.id) { if (invite) setInvite(null); setPicked(null); } else setPicked((g) => (g && groups.find((x) => x.id === g)?.presets.some((p) => p.id === route.id) ? g : null)); }, [route.id]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const pick = (p: Preset) => {
+    if (p.status === "blocked") return;
+    if (p.locked) { upgrade(plan, `Prebuilt screens on this page are part of ${planName}.`); return; }
+    setInvite(null);                                     // A1/A2: picking a card ends the light-up
+    route.choose(p.id);
+  };
+  // A1: one click on a group lights it, opens its first list at once and lights its cards
+  const pickGroup = (g: PresetGroup) => {
+    setPicked(g.id);
+    const first = firstList(g);
+    setInvite({ group: g.id, n: (invite?.n ?? 0) + 1, opened: !!first });
+    if (first && first.id !== route.id) route.choose(first.id);
+  };
   const tabsRef = useRef<HTMLDivElement>(null), cardsRef = useRef<HTMLDivElement>(null);
   // S9: the close the lists were built on is said once, in the page's status line, not again in a pill here
   const head = (
     <div className="rms-hd">
-      <div><h2>Ready-made screens</h2><p>Lists FinLit builds after every close. Pick one to see the companies on it and who joined.</p></div>
+      <div><h2>Ready-made screens</h2><p>{shown ? "Lists FinLit builds after every close." : "Lists FinLit builds after every close. Pick a group and its first list opens below."}</p></div>
     </div>);
-  const shownId = groups.find((g) => g.id === (picked ?? activeGroup))?.id ?? groups.find(isFeatured)?.id ?? groups[0]?.id ?? "";
+  const shownId = shown?.id ?? "";
   const lay = useBalanced(tabsRef, cardsRef, `${groups.length}:${shownId}`);
   if (route.list.isError) return <section className="card rms" aria-label="Ready-made screens">{head}<p className="psx-note" role="status">Ready-made screens are unavailable right now. Please try again in a minute.</p></section>;
   if (!groups.length) return route.list.isLoading ? <section className="card rms" aria-label="Ready-made screens">{head}<p className="psx-note" role="status">Loading ready-made screens…</p></section> : null;
   const tab = (g: PresetGroup) => {
     const feat = isFeatured(g), sel = shown?.id === g.id;
-    return <button key={g.id} type="button" role="tab" id={`rms-gt-${g.id}`} aria-selected={sel} aria-controls="rms-panel"
-      className={"rms-tab" + (feat ? " is-feat" : "") + (sel ? " is-on" : "") + (g.id === activeGroup ? " has-open" : "")} onClick={() => setPicked(g.id)}>
+    return <button key={g.id} type="button" role="tab" id={`rms-gt-${g.id}`} aria-selected={sel} aria-controls={sel ? "rms-panel" : undefined}
+      className={"rms-tab" + (feat ? " is-feat" : "") + (sel ? " is-on" : "") + (g.id === activeGroup ? " has-open" : "")} onClick={() => pickGroup(g)}>
       {!feat && <GroupIcon group={g} size={13} />}{g.name} <b>{g.presets.length}</b>{/* task #542 item 17: the server says (14 days from the day added), no fallback for ever */}{g.isNew && <span className="rms-newtab">New</span>}</button>;
   };
   const ordered = [...groups.filter(isFeatured), ...groups.filter((g) => !isFeatured(g))];
+  const market = route.list.data?.market ?? null, n = shown?.presets.length ?? 0;
   return (
-    <section className="card rms" aria-label="Ready-made screens">
+    <section className={"card rms" + (shown ? "" : " fl-none") + (lit ? " fl-invite" : "")} aria-label="Ready-made screens">
       {head}
       {/* task #325 (file 25, section 1 row 9): one row of the twelve groups, the featured first with their crowns; the "Featured / More" labels are gone */}
       <div ref={tabsRef} className={"rms-tabs rms-tabs1" + (lay.phone ? " is-scroll" + (lay.ovf ? " is-ovf" : "") : " is-bal")} role="tablist" aria-label="Screen groups"
-        style={lay.tabCols ? ({ "--cols": lay.tabCols } as React.CSSProperties) : undefined}>{ordered.map(tab)}</div>
+        style={lay.tabCols ? ({ "--cols": lay.tabCols } as CSSProperties) : undefined}>{ordered.map(tab)}</div>
       {shown?.intro && <p className="rms-intro">{shown.intro}{shown.about && <PsxInfo label={shown.name} text={
         <span className="psx3-about"><b>What it shows</b><span>{shown.about.shows}</span><b>How to use it</b>
           <span role="list">{shown.about.use.map((u) => <span role="listitem" key={u}>{u}</span>)}</span></span>} />}</p>}
-      {shown && <div ref={cardsRef} id="rms-panel" role="tabpanel" aria-labelledby={`rms-gt-${shown.id}`} className={"rms-cards" + (lay.phone ? "" : " is-bal")}
-        style={lay.cardCols ? ({ "--cols": lay.cardCols } as React.CSSProperties) : undefined}>
-        {shown.presets.map((p) => <Card key={p.id} p={p} group={shown} on={route.id === p.id} planName={planName} onPick={() => pick(p)} />)}
+      {shown && market && MARKET_GROUPS.includes(shown.id) && <MarketNote m={market} />}
+      {lit && inv.opened && <p className="fl-hint" role="status"><span className="fl-hint-d" aria-hidden="true" /><span><b>{shown.name}</b> has {n} {n === 1 ? "list: it is open below." : "lists: the first is open below. Pick another here."}</span></p>}
+      {shown && <div key={lit ? `lit-${inv.n}` : "rest"} ref={cardsRef} id="rms-panel" role="tabpanel" aria-labelledby={`rms-gt-${shown.id}`} className={"rms-cards" + (lay.phone ? "" : " is-bal") + (lit ? " fl-lit" : "")}
+        style={lay.cardCols ? ({ "--cols": lay.cardCols } as CSSProperties) : undefined}>
+        {shown.presets.map((p, i) => <Card key={p.id} p={p} group={shown} on={route.id === p.id} planName={planName} onPick={() => pick(p)} i={i} />)}
       </div>}
     </section>);
 }

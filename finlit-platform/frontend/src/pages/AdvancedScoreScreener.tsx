@@ -7,6 +7,7 @@ import { AdvancedUpgrade } from "../components/screener/AdvancedUpgrade";
 import { useScreener } from "../components/screener/useScreener";
 import { ColumnsMenu, PRICE_COL_COUNT, PriceCells, PriceHeads, usePriceColumns } from "../components/screener/PriceColumns";
 import { ScreensStrip, closeDay } from "../components/screener/presets/ScreensStrip";
+import { GroupTip, PRISM_TIP } from "../components/screener/GroupTip";
 import { PresetPage } from "../components/screener/presets/PresetPage";
 import { usePresetRoute } from "../components/screener/presets/usePresetRoute";
 import { useDocTitle } from "../lib/title";
@@ -62,27 +63,28 @@ function Advanced() {
       intro={ADVANCED_DESC}
       dateLine={dateLine} howTitle="How FinLit Prism works" columnsMenu={<ColumnsMenu on={priceCols} set={setPriceCols} />}
       leadTag={(r) => r.lead ? <span className={"sxl-tag " + r.lead} title={`${LEAD_WORD[r.lead]} among its peers on 52-week price performance${r.lead_line ? ` (${r.lead_line})` : ""}. Describes past price performance only.`}>{LEAD_WORD[r.lead]}</span> : null}
-      tier="gold" sortChoices={[{ key: "prism_final", label: "Prism score" }, ...PRISM_PARTS.map((x) => ({ key: x.col, label: x.label })), { key: "prism_st_score", label: "Short term" }, { key: "prism_lt_score", label: "Long term" }]}
+      tier="gold" sortChoices={[{ key: "prism_final", label: "Prism Fundamental" }, ...PRISM_PARTS.map((x) => ({ key: x.col, label: x.label })), { key: "prism_st_score", label: "Short term" }, { key: "prism_lt_score", label: "Long term" }]}
       presets={null} screens={<ScreensStrip route={route} />}
       filters={null} topFilters={<AdvFilterBar s={s} />} coLine={coLine}
       tiles={[]}
       groupHead={<GroupRow groups={[
-        // task #504 (file 45, S17): FinLit Prism is the score with its 4 fundamental and 2 technical pillars: one group, its parts named in a second row
-        { g: "prism", n: 7, label: prismAsOf ? `FinLit Prism · ${closeDay(prismAsOf)}` : "FinLit Prism", own: true,
-          parts: [{ k: "score", n: 1, label: "Score" }, { k: "fund", n: 4, label: "4 fundamental pillars", sub: "0–100" }, { k: "tech", n: 2, label: "2 technical pillars", sub: `${MINUS}100 to +100` }] },
+        // task #504 (file 45, S17): FinLit Prism is the score with its 4 fundamental and 2 technical pillars: one group. Task #555 (A3): no date, no second
+        // row of parts; the group's (i) says what it holds
+        { g: "prism", n: 7, label: "FinLit Prism", own: true, info: <GroupTip name="FinLit Prism" text={PRISM_TIP} /> },
         ...(priceCols ? [{ g: "range", n: PRICE_COL_COUNT, label: "52 weeks & returns" }] : [])]} />}
       columnHeads={<>
-        <SortTh s={s} k="prism_final" label="Prism score" cls="pzs-h" title={EXPLAIN.prism} />
-        {PRISM_PARTS.map((x) => <SortTh key={x.col} s={s} k={x.col} label={x.label} short={x.label.split(" & ")[0]} of="Prism" cls="ss-ph" title={"Prism " + x.label + ": " + x.say} />)}
-        <SortTh s={s} k="prism_st_score" label="Short term" of="Technical" cls="ss-ph sxp-tr1" title="Prism's short-term price-trend reading" />
+        {/* task #555 (A4): "Prism Fundamental", built from the 4 pillars beside it (one gold-bracketed set) */}
+        <SortTh s={s} k="prism_final" label="Prism Fundamental" cls="pzs-h fl-pf fl-gs" title={EXPLAIN.prism} after={<small className="fl-from">from the 4 pillars <span aria-hidden="true">→</span></small>} />
+        {PRISM_PARTS.map((x, i) => <SortTh key={x.col} s={s} k={x.col} label={x.label} short={x.label.split(" & ")[0]} of="Prism" cls={"ss-ph fl-pil" + (i === 0 ? " fl-pil-a" : "") + (i === PRISM_PARTS.length - 1 ? " fl-pil-z" : "")} title={"Prism " + x.label + ": " + x.say} />)}
+        <SortTh s={s} k="prism_st_score" label="Short term" of="Technical" cls="ss-ph sxp-tr1 fl-ss" title="Prism's short-term price-trend reading" />
         <SortTh s={s} k="prism_lt_score" label="Long term" of="Technical" cls="ss-ph" title="Prism's long-term price-trend reading" />
         {priceCols && <PriceHeads s={s} />}
       </>}
       colSpan={12 + (priceCols ? PRICE_COL_COUNT : 0)}
       cells={(r) => <>
-        <td className="pzs-c"><PrismScore r={r} gold /></td>
+        <td className="pzs-c fl-gs"><PrismScore r={r} gold /></td>
         {PRISM_PARTS.map((x) => <td key={x.col} className="ss-pc"><PrismPart r={r} v={r[x.col]} gold /></td>)}
-        <td className="sxp-tr1"><PrismTrend r={r} score={r.prism_st_score} gold col="st" /></td><td><PrismTrend r={r} score={r.prism_lt_score} gold col="lt" /></td>
+        <td className="sxp-tr1 fl-ss fl-trc"><PrismTrend r={r} score={r.prism_st_score} gold col="st" /></td><td className="fl-trc"><PrismTrend r={r} score={r.prism_lt_score} gold col="lt" /></td>
         {priceCols && <PriceCells r={r} />}
       </>}
       plain="A screen narrows a long list. FinLit Prism describes financial health and price trend from filings and prices; it is not a recommendation. Open a company's Prism page to see why a rating looks the way it does."

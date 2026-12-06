@@ -135,20 +135,24 @@ describe("S14 and S15 on an open screen", () => {
     expect(tt.querySelector("h2 + .psx3-date.psx3-meta")).toBeTruthy();
     expect(tt.querySelector(".psx3-meta > .psx-eyebrow")!.textContent).toBe("Advanced · Top rated");
     expect(document.querySelectorAll(".psx-eyebrow")).toHaveLength(1);
-    const strip = document.querySelector(".psx-screen > .psx3-strip")!;
-    expect(strip.querySelector(".psx3-sum")).toBeTruthy();
-    const g = [...table.querySelectorAll("thead tr.psx3-g th")], k = [...table.querySelectorAll("thead tr.psx3-k th")];
-    // task #504 (S19): Company spans # (with the tick box) and Company; Market cap and the 3-month chart start off; no Report column
+    // task #555 (A7): the "in brief" strip goes
+    expect(document.querySelector(".psx3-sum")).toBeNull();
+    const g = [...table.querySelectorAll("thead tr.psx3-g th")];
+    // task #504 (S19): Company spans # (with the tick box) and Company; Market cap and the 3-month chart start off; no Report column.
+    // Task #555 (A3): two heading rows; the groups have no date and an (i) each
     expect(g.map((th) => (th as HTMLTableCellElement).colSpan)).toEqual([2, 1, 2]);
-    expect(k.map((th) => (th as HTMLTableCellElement).colSpan)).toEqual([2, 1, 1, 1]);
-    expect(g[1].querySelector(".psx3-gl")!.textContent).toBe("Price · 2 Dec");
+    expect(table.querySelector("thead tr.psx3-k")).toBeNull(); expect(table.querySelectorAll("thead tr")).toHaveLength(2);
+    expect(g[1].querySelector(".psx3-gl")!.firstChild!.textContent).toBe("Price");
+    expect(g[1].querySelector("button[aria-label='About Price']")).toBeTruthy();
     const body = [...table.querySelectorAll("tbody tr")];
     expect(body.map((tr) => !!tr.querySelector("td.psx-n .psx-gold"))).toEqual([...Array(10).fill(true), false, false]);
     expect(table.querySelector(".rms-shine")).toBeNull();   // task #542 R3
     expect(within(body[11] as HTMLElement).queryByText(/[−-]0$/)).toBeNull();
-    expect(body[11].querySelector(".psx3-tp")!.className).toBe("psx3-tp flat");
-    expect(body[11].querySelector(".psx3-tpn")!.textContent).toBe("► 0");
-    expect(body[10].querySelector(".psx3-tp")!.className).toBe("psx3-tp flat");
+    // task #555 (A6): the trend's label only; the reading (rounded, no "−0") in the tooltip
+    expect(body[11].querySelector(".fl-tl")!.className).toBe("fl-tl flat");
+    expect(body[11].querySelector(".fl-tl")!.textContent).toBe("► Sideways");
+    expect(body[11].querySelector("td.fl-trc")!.getAttribute("title")).toMatch(/\(reading 0 on a scale/);
+    expect(body[10].querySelector(".fl-tl")!.className).toBe("fl-tl flat");
   });
   it("Top gainers: '2 companies · as of the 2 Dec close', the plain note, Joined as '1 Dec', and no 'as they stood' line", async () => {
     mount("?preset=gainers-day");

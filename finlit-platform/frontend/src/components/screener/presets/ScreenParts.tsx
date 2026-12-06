@@ -10,7 +10,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { nf, MINUS } from "../../../lib/format";
-import { NO_BAR, type BarFilter, type BoardChip, type HistorySession, type LeftMode, type LeftRow, type ListSummary, type PresetDetail, type Rating } from "../../../lib/presets";
+import { NO_BAR, type BarFilter, type BoardChip, type HistorySession, type LeftMode, type LeftRow, type PresetDetail, type Rating } from "../../../lib/presets";
 import { INFO_BOARD, PsxInfo } from "./PsxInfo";
 import { AdvScreenMenus, advChips } from "./AdvScreenFilters";
 import { pulseWord } from "../../../lib/pulseWords";
@@ -41,18 +41,6 @@ export const INFO_RULES = "The rules of this screen were updated at this close, 
 export const INFO_PAST = "A past date shows the list as it stood after that close: its companies, their price, market cap and scores that day. Added and Since added read as they did that day. Since then shows what happened after the list, to the latest list. Joined and left compare the list with the previous saved list.";
 
 /** P3: the date bar. `sessions` latest first; `asOn` null for the latest list. */
-/** Task #325 (file 25, section 1 row 7): what kind of list it is, before reading the rows, over the rows the filters leave. */
-export function SummaryLine({ s }: { s: ListSummary | undefined }) {
-  if (!s || !s.count) return null;
-  return (
-    <div className="psx3-sum" role="group" aria-label="This list in brief">
-      {s.held > 0 && <span><b>{nf(s.up, 0)}</b> of {nf(s.held, 0)} in a long-term uptrend</span>}
-      {s.held > 0 && <span><b>{nf(s.down, 0)}</b> in a downtrend</span>}
-      {s.highHeld > 0 && <span><b>{nf(s.nearHigh, 0)}</b> within 10% of the 52-week high</span>}
-      <span><b>{nf(s.sound, 0)}</b> rated Healthy or Strong</span>
-    </div>);
-}
-
 /** Task #504 (developer file 45, S14): the bar sits under the screen's title as one line with no box (`psx3-meta`), the eyebrow at its start; the facts
  *  ("in brief") moved to the strip under the header. For the latest list a green dot sits in the date button and the pill is hidden by CSS. */
 export function DateBar({ sessions, asOn, setAsOn, list, eyebrow }: { sessions: HistorySession[]; asOn: string | null; setAsOn: (d: string | null) => void; list: PresetDetail["list"]; eyebrow?: ReactNode }) {

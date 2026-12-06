@@ -394,6 +394,23 @@
    ]
   }
  },
+ "sector-strong-healthy": {
+  "text": "Stocks in a long-term uptrend near their 52-week high, in the top half of their industry over six months, in industries that are not among the weakest on Sector Rotation.",
+  "how": [
+   "NSE companies that trade ₹1.5 Cr or more a day, priced ₹30 or more, with a full year of prices.",
+   "In a long-term uptrend: the price above its 200-day average and the 50-day above the 200-day; within 25% of the 52-week high.",
+   "In the top half of its industry by 6-month return, and its industry is not in the bottom 30% on Sector Rotation.",
+   "Ordered by 6-month return, the largest first."
+  ],
+  "about": {
+   "shows": "Stocks in a firm uptrend that are ahead of at least half of their industry peers, in industries that are not lagging the market on Sector Rotation.",
+   "use": [
+    "Read the broad market line above the cards: it says whether the typical NSE stock is rising, which the index alone can hide.",
+    "Open the industry on Sector Pulse to see how many of its stocks share the move.",
+    "A sector reading describes prices; read the company's business scores beside it."
+   ]
+  }
+ },
  "sector-leaders-leading": {
   "text": "Peer leaders in industries that are ahead of the average industry and still gaining ground, with a firm long-term trend.",
   "how": [

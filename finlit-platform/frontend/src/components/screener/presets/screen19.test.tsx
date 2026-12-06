@@ -17,7 +17,8 @@ vi.mock("../../../lib/ui", async (o) => ({ ...(await o<object>()), useThemeKey: 
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
 import { PresetPage } from "./PresetPage";
 import { usePresetRoute } from "./usePresetRoute";
-import { COLS_DEFAULT, scoreWord, shownColumns, tableColumns } from "./ScreenView";
+import { listColumns, scoreWord, tableColumns } from "./ScreenView";
+import { COLS_START } from "../../../lib/screenCols";
 import { saveScreenView, type HistorySession, type PresetColumn } from "../../../lib/presets";
 
 const col = (key: string, label: string, format: string, band: string, align = "right") => ({ key, label, format, align, band });
@@ -52,10 +53,10 @@ const heads = (t: HTMLElement) => [...t.querySelectorAll("thead tr.psx3-c th but
 
 describe("S19 the columns", () => {
   it("Market cap and the 3-month chart start off; both stay in Columns", () => {
-    expect(COLS_DEFAULT.cap).toBe(false);
-    expect(COLS_DEFAULT.spark).toBe(false);
-    expect(shownColumns(COLS as PresetColumn[], COLS_DEFAULT, false).map((c) => c.key)).not.toContain("market_cap");
-    expect(shownColumns(COLS as PresetColumn[], { ...COLS_DEFAULT, cap: true }, false).map((c) => c.key)).toContain("market_cap");
+    // task #555 (A8): one column at a time; nothing is added at first
+    expect(COLS_START.on).toEqual([]);
+    expect(listColumns(COLS as PresetColumn[], COLS_START, { past: false }).map((c) => c.key)).not.toContain("market_cap");
+    expect(listColumns(COLS as PresetColumn[], { ...COLS_START, on: ["mcap"] }, { past: false }).map((c) => c.key)).toContain("market_cap");
   });
   it("the table drops the columns that repeat the row: Added (inside Since added), Prism rating and Rating status (under the score)", () => {
     const keys = tableColumns(COLS as PresetColumn[]).map((c) => c.key);

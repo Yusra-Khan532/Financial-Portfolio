@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Task #325 C (developer file 25, 2.1 rows 3 to 8 and section 1 row 9): the ready-made screen cards and the date bar.
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -23,15 +23,16 @@ const why = (name: string) => screen.getByText(name).closest("button")!.querySel
 
 describe("ready-made screen cards (task #325 C)", () => {
   it("show no count line (task #542, item 9: no 'N companies', '+N' or 'rules updated' on the card)", async () => {
-    mount(); await screen.findByText("Joined screen");
+    mount(); fireEvent.click(await screen.findByRole("tab", { name: /Top rated/ })); await screen.findByText("Joined screen");
     expect(line("Joined screen")).toBeNull(); expect(line("Rule day screen")).toBeNull();
     expect(why("Joined screen")).toBeNull();
   });
-  it("an empty list is greyed and says None tonight (to a screen reader and in its title); a new screen shows no NEW tag", async () => {
-    mount(); await screen.findByText("IPO base");
+  it("an empty list is greyed and says None tonight (to a screen reader and in its title); a new screen shows its NEW badge (task #555, B1.1)", async () => {
+    mount(); fireEvent.click(await screen.findByRole("tab", { name: /Top rated/ })); await screen.findByText("IPO base");
     const ipo = screen.getByText("IPO base").closest("button")!;
     expect(ipo.className).toContain("is-empty"); expect(why("IPO base")).toBe("None tonight");
-    expect(line("New one")).toBeNull(); expect(screen.getByText("New one").closest("button")!.querySelector(".rms-new")).toBeNull();
+    expect(ipo.querySelector(".fl-cta-o")!.textContent).toBe("None tonight");
+    expect(line("New one")).toBeNull(); expect(screen.getByText("New one").closest("button")!.querySelector(".rms-new")!.textContent).toBe("NEW");
   });
   it("the date list says why a close has no list, and the rule-update note is in words", () => {
     expect(statusLine({ date: "2026-11-12", count: null, rulesUpdated: false, status: "not_saved", saved: false } as never)).toBe("Not saved: the night's run did not store a list for this close");
