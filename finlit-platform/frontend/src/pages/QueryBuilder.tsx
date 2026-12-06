@@ -29,6 +29,7 @@ import { useDocTitle } from "../lib/title";
 import { TIER, useUI, type Plan } from "../lib/ui";
 import { PLAN_FOR_SCREENER } from "../lib/planGates";
 import { useDropPlace } from "../lib/dropPlace";
+import { syncMirror } from "../lib/mirrorMetrics";
 import "../styles/qbuilder.css";
 import { CoLogo } from "../components/CoLogo";
 import { Info } from "../components/Info";
@@ -329,7 +330,22 @@ export function QueryBuilder() {
     t.style.height = "auto"; t.style.height = Math.min(Math.max(t.scrollHeight, 116), 360) + "px";
   }, []);
   useEffect(grow, [text, grow]);
-  const syncScroll = () => { if (mirrorRef.current && taRef.current) { mirrorRef.current.scrollTop = taRef.current.scrollTop; } };
+  // task #554: the underline mirror takes its font, line height, padding, wrapping width and scroll position from the textarea's own computed
+  // style (lib/mirrorMetrics), so the red underline sits under the word on every line. It is laid out again when the text or the marks change,
+  // when the box changes size (typing, the drag handle, a breakpoint) and when the web font finishes loading.
+  const syncScroll = useCallback(() => { if (mirrorRef.current && taRef.current) syncMirror(taRef.current, mirrorRef.current); }, []);
+  useLayoutEffect(syncScroll, [text, val, hot, syncScroll]);
+  useEffect(() => {
+    const t = taRef.current;
+    if (!t) return;
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(syncScroll) : null;
+    ro?.observe(t);
+    const fonts = document.fonts as FontFaceSet | undefined;
+    fonts?.addEventListener?.("loadingdone", syncScroll);
+    void fonts?.ready?.then(syncScroll);
+    window.addEventListener("resize", syncScroll);
+    return () => { ro?.disconnect(); fonts?.removeEventListener?.("loadingdone", syncScroll); window.removeEventListener("resize", syncScroll); };
+  }, [syncScroll]);
 
   const onKey = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(0); return; }

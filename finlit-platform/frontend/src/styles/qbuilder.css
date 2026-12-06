@@ -7,17 +7,22 @@
 .qb-err { color: var(--loss); font-size: var(--fs-14); margin: 6px 0 0; } .qb-ok { color: var(--gain); }
 .qb-lab { font: 600 var(--fs-12) var(--sans); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
 
-/* editor: the textarea sits over a mirror that draws the underlines */
+/* editor: the textarea sits over a mirror that draws the underlines. Task #554: both are 16px (typescale.css sets every textarea to 16px !important), and
+   the page copies the textarea's computed font, line height, padding, width and scroll onto the mirror (lib/mirrorMetrics.ts), so the two cannot drift */
 .qb-ed { display: grid; gap: 12px; }
 .qb-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .qb-bar-b { display: flex; gap: 8px; flex-wrap: wrap; }
 .qb-bar-b .btn, .qb-opts-row .btn { height: 38px; }
 .qb-box { position: relative; border: 1.5px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); transition: border-color .15s, box-shadow .15s; }
 .qb-box:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
-.qb-box textarea, .qb-mirror { margin: 0; padding: 14px 16px; font: 500 var(--fs-14)/1.7 var(--mono); letter-spacing: 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; tab-size: 4; border: 0; box-sizing: border-box; width: 100%; }
+.qb-box textarea, .qb-mirror { margin: 0; padding: 14px 16px; font: 500 var(--fs-16)/1.7 var(--mono); letter-spacing: 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; tab-size: 4; border: 0; box-sizing: border-box; width: 100%; }
 .qb-box textarea { position: relative; z-index: 1; display: block; min-height: 116px; max-height: 360px; resize: vertical; background: transparent; color: var(--text); caret-color: var(--gold); outline: none; border-radius: var(--r-ctl); overflow: auto; }
 .qb-box textarea::placeholder { color: var(--faint); }
 .qb-mirror { position: absolute; inset: 0; z-index: 0; color: transparent; overflow: hidden; pointer-events: none; }
+/* task #554: the dark theme gives every textarea a solid --s2 well (theme.css), which hid the mirror and so every underline in dark. The textarea
+   stays see-through and the mirror right under it (same box, same rounded corners) paints that same --s2, so the box looks exactly as before. */
+:root:not([data-theme="light"]) .qb-box textarea { background-color: transparent; }
+:root:not([data-theme="light"]) .qb-mirror { background-color: var(--s2); border-radius: var(--r-ctl); }
 .qb-m { color: transparent; background: none; border-radius: var(--ui-r-mark); text-decoration: underline wavy; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
 .qb-m.error { text-decoration-color: var(--loss); background: var(--loss-soft); } .qb-m.warning { text-decoration-color: var(--warn); background: var(--warn-soft); }
 .qb-meta { display: flex; justify-content: space-between; gap: 10px; font-size: var(--fs-13); color: var(--muted); }
@@ -234,7 +239,7 @@
 .qbv .qb-bar { margin-bottom: 4px; }
 .qbv .qb-bar-b .btn { height: 36px; font-size: var(--fs-12); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; } .qbv .qb-bar-b .btn svg { width: 14px; height: 14px; }
 .qbv .qb-box { border-radius: var(--r-ctl); }
-.qbv .qb-box textarea, .qbv .qb-mirror { padding: 14px 14px 30px; font: 500 var(--fs-13)/1.7 var(--mono); }
+.qbv .qb-box textarea, .qbv .qb-mirror { padding: 14px 14px 30px; font: 500 var(--fs-16)/1.7 var(--mono); }   /* task #554: 16px, the size typescale.css gives every textarea (phones do not zoom); the mirror under it must match, and also copies the textarea at run time (lib/mirrorMetrics) */
 .qbv .qb-box textarea { min-height: 120px; }
 .qbv .qb-box .qb-count { position: absolute; right: 12px; bottom: 8px; z-index: 2; pointer-events: none; font-size: var(--fs-12); }
 .qb-syntax ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; font-size: var(--fs-13); line-height: 1.6; color: var(--muted); }
