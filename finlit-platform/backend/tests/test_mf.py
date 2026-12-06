@@ -17,6 +17,7 @@ import pytest
 from fastapi import FastAPI
 
 from finlit import mf
+from finlit.mfscreen import spec as screen_spec
 from finlit.config import Settings
 from finlit.store import Store
 
@@ -488,7 +489,7 @@ async def test_list_shape_count_filters_sort_and_paging(api):
     assert body["total"] == 7 and all(i["optionClass"] == "Growth" for i in body["items"]) and body["page"] == 1 and body["pages"] == 1   # Growth only by default; stopped schemes are left out
     full = (await api.get("/api/mf?option=All&sort=name")).json()
     assert full["total"] == 10
-    assert body["source"].startswith("AMFI") and body["disclaimer"].startswith("Information only. Not investment advice.") and body["dataDate"] == "2026-10-20"
+    assert body["source"].startswith("AMFI") and body["disclaimer"].startswith("Information only. Not investment advice.") and body["dataDate"] == "2026-10-19"   # the NAV in use (task #542)
     assert [i["name"] for i in full["items"]] == sorted(i["name"] for i in full["items"])
     allr = (await api.get("/api/mf?stopped=true&option=All")).json()
     assert allr["total"] == 13
@@ -532,7 +533,23 @@ async def test_filters_endpoint_counts(api):
     assert cats["ELSS"]["type"] == "Close Ended" and cats["Income"]["type"] == "Interval Fund" and cats["Income"]["active"] == 0 and cats["Income"]["total"] == 1
     amcs = {a["name"]: a for a in f["amcs"]}
     assert amcs["Axis Mutual Fund"] == {"name": "Axis Mutual Fund", "active": 8, "total": 8}
-    assert {o["name"] for o in f["options"]} == {"Growth", "IDCW", "Other"} and f["dataDate"] == "2026-10-20"
+    assert {o["name"] for o in f["options"]} == {"Growth", "IDCW", "Other"} and f["dataDate"] == "2026-10-19"
+
+
+@needs_db
+async def test_the_data_date_is_the_date_of_the_nav_in_use_not_a_liquid_funds_nav_dated_ahead(api, loaded):
+    """Task #542 (M62): "Data date: 6 Dec 2026" on 5 Dec beside NAVs of 3 and 4 Dec. The sample file has the real shape: the liquid fund and the overnight ETF
+    publish a NAV dated a day ahead (20 Oct) and every other scheme's latest NAV is of 19 Oct. The data date was max(nav_date), so it read 20 Oct."""
+    assert (await api.get("/api/mf")).json()["dataDate"] == "2026-10-19"
+    assert (await api.get("/api/mf/filters")).json()["dataDate"] == "2026-10-19"
+    large, liquid = (await api.get(f"/api/mf/{LARGE}")).json(), (await api.get(f"/api/mf/{LIQUID}")).json()
+    assert (large["navDate"], large["dataDate"]) == ("2026-10-19", "2026-10-19")     # a fund's page is dated by the NAV it shows
+    assert (liquid["navDate"], liquid["dataDate"]) == ("2026-10-20", "2026-10-20")
+    async with loaded.pool.acquire() as conn:
+        assert await conn.fetchval(f"SELECT {screen_spec.NAV_IN_USE}") == date(2026, 10, 19)   # nosec B608 - fixed constant
+        today = await conn.fetchval(f"SELECT count(*) FROM mf_schemes WHERE active AND nav_date >= {screen_spec.NAV_IN_USE}")   # nosec B608 - fixed constant
+        ahead = await conn.fetchval("SELECT count(*) FROM mf_schemes WHERE active AND nav_date >= (SELECT max(nav_date) FROM mf_schemes WHERE active)")
+    assert ahead == 2 and today == 10     # "NAV of today" in the screener matched only the two funds dated ahead; now every scheme with the latest NAV
 
 
 @needs_db

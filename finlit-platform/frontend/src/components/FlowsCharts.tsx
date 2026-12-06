@@ -76,7 +76,7 @@ export function LineChart({ series, height = 320, label, zero = true }: { series
       {anchor && (
         <div className="fl-tip" style={{ left: `${Math.min(86, Math.max(14, (X(anchor) / W) * 100))}%` }} role="status">
           <b>{dlabel(anchor)}</b>
-          {live.map((s, i) => { const v = m.maps[i].get(anchor); return <span key={s.key}><i style={{ background: s.color }} />{s.label}<em>{v == null ? (s.none ?? "—") : s.fmt ? s.fmt(v) : inr(v)}</em></span>; })}
+          {live.map((s, i) => { const v = m.maps[i].get(anchor); return <span key={s.key}><i style={{ background: s.color }} />{s.label}<em>{v == null ? (s.none ?? "—") : s.fmt ? s.fmt(v) : inr(v, { sign: true })}</em></span>; })}
         </div>
       )}
     </div>
@@ -116,8 +116,8 @@ export function BarChart({ rows, ma, maLabel, name, height = 300, none }: { rows
       {r && hover != null && (
         <div className="fl-tip" style={{ left: `${Math.min(86, Math.max(14, (X(hover) / W) * 100))}%` }} role="status">
           <b>{dlabel(r.d)}</b>
-          <span><i className={r.v != null && r.v >= 0 ? "up" : "dn"} />{name} net<em>{r.v == null ? (none ?? "—") : (r.v >= 0 ? "▲ " : "▼ ") + inr(r.v)}</em></span>
-          {ma && <span><i style={{ background: "var(--gold)" }} />{maLabel}<em>{ma[hover] == null ? "—" : inr(ma[hover])}</em></span>}
+          <span><i className={r.v != null && r.v >= 0 ? "up" : "dn"} />{name} net<em>{r.v == null ? (none ?? "—") : (r.v >= 0 ? "▲ " : "▼ ") + inr(r.v, { sign: true })}</em></span>
+          {ma && <span><i style={{ background: "var(--gold)" }} />{maLabel}<em>{ma[hover] == null ? "—" : inr(ma[hover], { sign: true })}</em></span>}
         </div>
       )}
     </div>
@@ -139,7 +139,7 @@ export function MiniBars({ rows, name }: { rows: { d: string; v: number | null }
         <line x1="0" x2={W} y1={mid} y2={mid} className="fl-zero" />
         {rows.map((q, i) => { if (q.v == null) return null; const h = Math.max(1, (Math.abs(q.v) / mx) * (mid - 2)); return <rect key={q.d} x={i * step + step * 0.15} width={step * 0.7} y={q.v >= 0 ? mid - h : mid} height={h} className={q.v >= 0 ? "fl-up" : "fl-dn"} opacity={hover == null || hover === i ? 1 : 0.5} />; })}
       </svg>
-      <span className="fl-mini-t" aria-live="polite">{r ? `${name} · ${dlabel(r.d)}: ${r.v == null ? "no figure" : (r.v >= 0 ? "▲ " : "▼ ") + inr(r.v)}` : `${name} · last ${n} sessions`}</span>
+      <span className="fl-mini-t" aria-live="polite">{r ? `${name} · ${dlabel(r.d)}: ${r.v == null ? "no figure" : (r.v >= 0 ? "▲ " : "▼ ") + inr(r.v, { sign: true })}` : `${name} · last ${n} sessions`}</span>
     </div>
   );
 }
@@ -152,8 +152,8 @@ export function CalendarHeat({ days, side, selected, onSelect, name, publishedFr
   const labels = useMemo(() => new Map(cal.cells.map((c) => {
     const un = c.v == null && side === "dii" && diiGap(c.d, publishedFrom) === "unpublished";
     if (un) return [c.d, { title: `${dlabel(c.d)}: No DII figure for this day: our daily DII feed starts on ${dlabel(publishedFrom!)}`, aria: `${dlabel(c.d)}: No ${name} figure for this day, our daily DII feed starts on ${dlabel(publishedFrom!)}` }] as const;
-    const w = `${dlabel(c.d)}: ${c.v == null ? "no figure" : (c.v > 0 ? "▲ " : c.v < 0 ? "▼ " : "") + inr(c.v)}`;
-    return [c.d, { title: w, aria: `${dlabel(c.d)}: ${name} ${c.v == null ? "no figure published" : (c.v > 0 ? "net buying " : c.v < 0 ? "net selling " : "flat ") + inr(c.v)}` }] as const;
+    const w = `${dlabel(c.d)}: ${c.v == null ? "no figure" : (c.v > 0 ? "▲ " : c.v < 0 ? "▼ " : "") + inr(c.v, { sign: true })}`;
+    return [c.d, { title: w, aria: `${dlabel(c.d)}: ${name} ${c.v == null ? "no figure published" : (c.v > 0 ? "net buying " : c.v < 0 ? "net selling " : "flat ") + inr(c.v, { sign: true })}` }] as const;
   })), [cal, name, side, publishedFrom]);
   const scroller = useRef<HTMLDivElement>(null), byDate = useMemo(() => new Map(cal.cells.map((c) => [c.d, c])), [cal]);
   useEffect(() => { const el = scroller.current; if (el) el.scrollLeft = el.scrollWidth; }, [cal]);

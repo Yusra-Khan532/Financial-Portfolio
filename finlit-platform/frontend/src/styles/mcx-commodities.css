@@ -8,4 +8,3 @@
 .mke .mcx-st-live, .mke .mcx-st-recent { background: var(--gain-soft); color: var(--gain); }
 .mke .mcx-st-delayed { background: var(--warn-soft); color: var(--warn); }
 .mke .mcx-hist { margin: 12px 0 0; }
-.mke .mcx-load { min-height: 200px; display: grid; place-items: center; }

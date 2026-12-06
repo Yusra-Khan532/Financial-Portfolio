@@ -73,6 +73,31 @@ def test_public_view_leaves_out_security_checks():
     assert len(rows) == 4                                                   # the admin rows keep every check
 
 
+# Task #542 item 1: the checks of the site's own machinery, as named and grouped in deploy/aws/gatus/config.yaml.
+JOBS = {"key": "jobs_background-jobs", "name": "Background jobs", "group": "jobs",
+        "results": [{"success": False, "duration": 90_000_000, "timestamp": "2026-12-05T21:18:46Z", "errors": ["[BODY].healthy (false) == true"]}], "events": []}
+SITE_HEALTH = {"key": "internal_site-health-(api)", "name": "Site health (API)", "group": "internal",
+               "results": [{"success": True, "duration": 40_000_000, "timestamp": "2026-12-05T21:22:48Z"}], "events": []}
+
+
+def test_internal_checks_are_for_admins_only_and_do_not_turn_the_public_page_red():
+    rows = M.summarize(RAW[1:] + [JOBS, SITE_HEALTH])
+    pub = M.public_view(rows)
+    assert [c["name"] for c in pub] == ["API health"]                       # the services a member uses
+    assert "Background jobs" not in json.dumps(pub) and "Site health" not in json.dumps(pub)
+    assert M.PRIVATE_GROUPS >= {"security", "jobs", "internal"}
+
+
+def test_the_gatus_config_puts_the_internal_checks_in_private_groups():
+    import pathlib
+    import re
+    cfg = (pathlib.Path(M.__file__).resolve().parents[2] / "deploy" / "aws" / "gatus" / "config.yaml").read_text()
+    groups = dict(re.findall(r"- name: (.+)\n\s+group: (\w+)", cfg))
+    assert groups["Background jobs"] in M.PRIVATE_GROUPS and groups["Site health (API)"] in M.PRIVATE_GROUPS
+    for name in ("Home page", "Company report data", "Mutual fund page data", "News and filings", "Stock screener data"):
+        assert groups[name] not in M.PRIVATE_GROUPS, name                    # what members use stays public
+
+
 def test_no_in_process_rate_limit_table():
     # The old per-IP dict grew with every new visitor (IPv6 rotation could fill memory); the limit now lives in Redis only.
     assert not hasattr(M, "_hits") and not hasattr(M, "_limited")
@@ -148,14 +173,14 @@ async def test_public_status_works_when_the_limiter_is_down(app, monkeypatch):  
 async def test_endpoints(app, monkeypatch):  # noqa: F811
     from finlit.auth import crypto
     M._cache.clear()
-    M._cache["gatus"] = (time.monotonic(), (M.summarize(RAW + [SECURITY]), None))
+    M._cache["gatus"] = (time.monotonic(), (M.summarize(RAW + [SECURITY, JOBS]), None))
     key = "m" * 40
     monkeypatch.setenv("MONITOR_INGEST_KEY", key)
     async with new_client(app) as anon:
         r = await anon.get("/api/status/public")
         assert r.status_code == 200 and "10.0.0.5" not in r.text and "connection refused" not in r.text
         assert [c["name"] for c in r.json()["checks"]] == ["Home page", "API health"] and r.json()["allUp"] is False
-        assert "Scores export" not in r.text and "security" not in r.text
+        assert "Scores export" not in r.text and "security" not in r.text and "Background jobs" not in r.text
         assert (await anon.get("/api/admin/monitoring")).status_code == 401
         body = {"kind": "outside", "outside": {"ok": True, "status": 200, "ms": 312, "version": "abc1234", "failsInARow": 0}}
         assert (await anon.post("/api/monitor/ingest", json=body)).status_code == 401
@@ -174,7 +199,9 @@ async def test_endpoints(app, monkeypatch):  # noqa: F811
     await boss.post("/api/me/mfa/enable", json={"code": crypto.totp_code(secret, int(time.time()) // 30)})
     m = (await boss.get("/api/admin/monitoring")).json()
     assert m["checks"][0]["errors"] and m["incidents"][0]["type"] == "UNHEALTHY"
-    assert [c["name"] for c in m["checks"]][-1] == "Scores export link locked" and m["checks"][-1]["group"] == "security"   # admins see it
+    assert [c["name"] for c in m["checks"]][-2] == "Scores export link locked" and m["checks"][-2]["group"] == "security"   # admins see it
+    assert {c["name"]: c["public"] for c in m["checks"]} == {"Home page": True, "API health": True, "Scores export link locked": False,
+                                                             "Background jobs": False}   # the Status page lists the private ones for admins only
     assert m["outside"]["ok"] is True and m["outside"]["ms"] == 312 and m["outsideRecent"][0]["version"] == "abc1234"
     assert m["k6"]["p95Ms"] == 512.3 and m["k6"]["run"] == "smoke"
     M._cache.clear()

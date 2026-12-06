@@ -37,7 +37,7 @@ afterEach(cleanup);
 
 describe("helpers", () => {
   it("commonSpan counts only sessions with both sides", () => {
-    expect(commonSpan(days)).toEqual({ from: first, to: last, n: 150, fii: -1500, dii: 600, overall: -900 });
+    expect(commonSpan(days)).toEqual({ from: first, to: last, n: 150, fii: -1500, dii: 600, overall: -900, gaps: [] });
     expect(commonSpan(days.slice(0, 250))).toBeNull();
   });
   it("Overall line starts at the first session with both and ends at the common total", () => {

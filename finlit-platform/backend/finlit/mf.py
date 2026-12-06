@@ -2184,9 +2184,9 @@ async def cached_json(request: Request, kind: str, key: str, build, ttl: int = 9
 
 
 async def _facts(conn) -> dict:
-    """The data date and last-updated time every page shows."""
+    """The data date and last-updated time every page shows. The data date is the date of the NAV in use (task #542, M62: see screen_spec.NAV_IN_USE)."""
     ref = await _meta(conn, "refresh") or {}
-    newest = await conn.fetchval("SELECT max(nav_date) FROM mf_schemes WHERE active")
+    newest = await conn.fetchval(f"SELECT {screen_spec.NAV_IN_USE}")  # nosec B608 - a fixed SQL constant, no input
     return {"dataDate": iso(newest) or ref.get("navDate"), "updatedAt": ref.get("at"), "source": SOURCE, "disclaimer": DISCLAIMER, "excludedAmcs": list(MF_EXCLUDED_AMCS)}
 
 
@@ -2481,7 +2481,8 @@ async def detail_payload(app, row) -> dict:
             "sip": sip_block(row),   # task #484: the SIP return (XIRR) on the fund's own page, the same figures as the list and the screener
             "notAvailable": await scheme_not_available(app, row),
             "etfSymbol": etf,   # task #542 (item 14): set for an ETF; the app opens /etfs/<symbol>, its one page
-            **facts}
+            **facts,
+            "dataDate": iso(row["nav_date"]) or facts["dataDate"]}   # task #542 (M62): a fund's page is dated by the NAV it shows
 
 
 # Task #542 (item 14): an ETF has one page, /etfs/<symbol>. AMFI files every ETF as a scheme too (NIFTYBEES is scheme 140084), so its scheme code is

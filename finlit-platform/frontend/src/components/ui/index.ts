@@ -11,3 +11,5 @@ export { Input, Select } from "./Input";
 export type { InputProps, SelectProps } from "./Input";
 export { Chip } from "./Chip";
 export type { ChipProps, ChipTone } from "./Chip";
+export { RowSkeleton } from "./RowSkeleton";
+export type { RowSkeletonProps } from "./RowSkeleton";

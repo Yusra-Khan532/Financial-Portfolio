@@ -590,3 +590,15 @@ def test_biggest_fall_against_the_category_median_depth():   # task #454: Bigges
     assert by[4] is None       # no 3-year fall figure: no comparison, never a guess
     assert by[5] is None       # Regular Growth has one fund only: fewer than the peer minimum
     assert by[6] is None       # an IDCW option is not a peer and gets no figure of its own
+
+
+def test_nav_of_today_is_measured_from_the_nav_in_use_not_the_newest_date_of_any_scheme():
+    """Task #542 (M62): liquid and overnight funds publish NAVs dated ahead (the weekend's on Friday night), so "NAV of today" against max(nav_date)
+    matched only those few funds. Both the filter and its count beside the chip read spec.NAV_IN_USE."""
+    for fresh, days in (("today", 0), ("week", 7)):
+        sql, _ = spec.where(parse(("fresh", fresh)).preds)
+        assert f"nav_date >= {spec.NAV_IN_USE} - {days}" in sql and "max(nav_date)" not in sql
+    assert "max(nav_date)" not in spec.NAV_IN_USE and "GROUP BY nav_date ORDER BY count(*) DESC" in spec.NAV_IN_USE
+    from pathlib import Path
+    facets = (Path(__file__).resolve().parents[1] / "finlit/mfscreen/facets.py").read_text()
+    assert "newest = spec.NAV_IN_USE" in facets and "max(nav_date)" not in facets
