@@ -72,6 +72,11 @@ function PptPanel({ c }: { c: Call }) {
     </div>);
 }
 
+/** Task #552: Hide / Show summary are small outlined buttons with a chevron, never an underlined link. */
+const TGL = "ui-btn ui-btn--secondary ui-btn--sm ccm-tgl";
+const Chev = ({ up = false }: { up?: boolean }) => <svg className={"ccm-chev" + (up ? " up" : "")} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+const Redo = () => <svg className="ccm-redo-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4.5h-4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+
 function SummaryPanel({ c, mine = false, onHide }: { c: Call; mine?: boolean; onHide?: () => void }) {
   const { user, plan } = useAuth();
   const [state, setState] = useState<{ s?: Summary; err?: string; again?: boolean; busy?: boolean }>({});
@@ -116,7 +121,7 @@ function SummaryPanel({ c, mine = false, onHide }: { c: Call; mine?: boolean; on
   return (
     <div className="ccm-sum">
       {onHide && <div className="ccm-sumbar"><span>{s.cached || mine ? "Your saved AI summary" : "Your AI summary"}</span>
-        <button type="button" className="ccm-link ccm-tgl" aria-expanded="true" onClick={onHide}>Hide summary <span aria-hidden="true">▴</span></button></div>}
+        <button type="button" className={TGL} aria-expanded="true" onClick={onHide}>Hide summary <Chev up /></button></div>}
       {summaryBlocks(s.text).map((b, i) => "h" in b ? (b.sub ? <h5 key={i}>{b.h}</h5> : <h4 key={i}>{b.h}</h4>)
         : <p key={i} className="ccm-li" dangerouslySetInnerHTML={{ __html: pageRefs(bold(b.li)) }} />)}
       <div className="ccm-dl">
@@ -125,15 +130,17 @@ function SummaryPanel({ c, mine = false, onHide }: { c: Call; mine?: boolean; on
           {pdf === "busy" ? "Preparing the PDF…" : "Download AI summary"}</button>
         <span className="ccm-dl-note">{pdf === "failed" ? "The PDF could not be made just now; try again." : "PDF · the whole summary with its page references"}</span>
       </div>
+      {/* Task #552: "Not satisfied with it?" is its own clear row right under the download, with a real button (it was 12px faint text with an underlined link) */}
+      {link && <div className={"ccm-redo" + (redo === "ask" ? " is-ask" : "")} role="group" aria-label="Write this summary again">{redo === "busy" ? <span className="ccm-redo-q" role="status">Writing a new summary…</span>
+        : redo === "ask" ? <><span className="ccm-redo-q">A new summary uses one of your {s.limit} this month ({s.left} left) and replaces this one.</span>
+            <span className="ccm-redo-acts"><button type="button" className="ui-btn ui-btn--primary ui-btn--sm ccm-rb" onClick={() => writeAgain(link)}><Redo />Write it again</button>
+              <button type="button" className="ui-btn ui-btn--secondary ui-btn--sm ccm-rb" onClick={() => setRedo("")}>Keep this one</button></span></>
+        : redo ? <span className="ccm-redo-q" role="note">{redo}</span>
+        : <><span className="ccm-redo-q">Not satisfied with it?</span><button type="button" className="ui-btn ui-btn--secondary ui-btn--sm ccm-rb" onClick={() => setRedo("ask")}><Redo />Write it again</button></>}</div>}
       <p className="ccm-src">Written by FinLit AI from the {s.source === "transcript" ? "call's transcript" : "investor presentation (no transcript filed yet)"}
         {s.rewritten ? " · rewritten in the new, fuller form; none of your summaries was used"
           : s.again ? ` · written again at your request · ${s.used} of ${s.limit} AI summaries used this month`
           : s.cached ? " · opened free (written earlier)" : ` · ${s.used} of ${s.limit} AI summaries used this month`}</p>
-      {link && <p className="ccm-redo">{redo === "busy" ? "Writing a new summary…"
-        : redo === "ask" ? <>A new summary uses one of your {s.limit} this month ({s.left} left) and replaces this one.{" "}
-            <button type="button" className="ccm-link" onClick={() => writeAgain(link)}>Write it again</button>{" · "}<button type="button" className="ccm-link" onClick={() => setRedo("")}>Keep this one</button></>
-        : redo ? <span role="note">{redo}</span>
-        : <>Not satisfied with it? <button type="button" className="ccm-link" onClick={() => setRedo("ask")}>Write it again</button></>}</p>}
       <p className="ccm-disc">{s.disclaimer}</p>
       {link && <AiFeedback surface="concall_summary" refKey={link} text={s.text} label="this summary" />}
     </div>);
@@ -206,7 +213,7 @@ export function CallCard({ c, az = false }: { c: Call; az?: boolean }) {
           {open === "ppt" ? <PptPanel c={c} /> : <SummaryPanel c={c} mine={mine !== undefined} onHide={() => showSummary(false)} />}
         </div>) : mine !== undefined ? (
         <div className="ccm-sumbar is-hidden"><span>Your AI summary is saved</span>
-          <button type="button" className="ccm-link ccm-tgl" aria-expanded="false" aria-controls={`${id}-p`} onClick={() => showSummary(true)}>Show summary <span aria-hidden="true">▾</span></button></div>) : null}
+          <button type="button" className={TGL} aria-expanded="false" aria-controls={`${id}-p`} onClick={() => showSummary(true)}>Show summary <Chev /></button></div>) : null}
     </article>
   );
 }
