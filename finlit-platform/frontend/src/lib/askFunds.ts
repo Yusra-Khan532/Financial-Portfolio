@@ -82,7 +82,6 @@ export function metricOf(q: Pick<FundQ, "src" | "text">): Metric {
   const t = q.text.toLowerCase(), s = q.src.toLowerCase(), low = /\b(lowest|least|smallest|cheapest|lower)\b/.test(t);
   const yrs = yearsOf(q.text);
   if (/\btoday\b/.test(t) && /\b(gained|rose|fell|lost|dropped)\b/.test(t)) return { sort: "change", dir: /\b(fell|lost|dropped)\b/.test(t) ? "asc" : "desc", field: "change" as keyof Row, label: "change on the last NAV day", unit: "pct" };
-  if (/sip/.test(s) || /\bsip\b/.test(t)) { const y = yrs === 3 ? 3 : 5; return { sort: `sip${y}y`, dir: "desc", field: `sip${y}y` as keyof Row, label: `${y}-year SIP return (XIRR, a year)`, unit: "pct" }; }
   if (/checklist|chk_pass/.test(s) || /checklist|checks/.test(t)) return { sort: "checklist", dir: "desc", field: "checklist", label: "checks passed (of 5)", unit: "chk" };
   if (/\bter\b|expense/.test(s + " " + t)) return { sort: "ter", dir: /\b(highest|most|largest)\b/.test(t) ? "desc" : "asc", field: "ter", label: "expense ratio (a year)", unit: "pct" };
   if (/aum/.test(s) || /\b(largest|biggest|fund size|aum)\b/.test(t)) return { sort: "aum", dir: low ? "asc" : "desc", field: "aum", label: "fund size", unit: "cr" };
@@ -302,10 +301,6 @@ async function oneFund(q: FundQ, f: Picked): Promise<Answer> {
   if (/\bnav\b/.test(s + " " + t) && !/return/.test(t)) {
     return done([`• ${title}: latest NAV ${rupee(d.nav)} on ${day(d.navDate)}.`, isNum(d.prevNav) ? `• Previous NAV ${rupee(d.prevNav)} on ${day(d.prevDate)}${isNum(d.change) ? `: a change of ${spct(d.change)}` : ""}.` : null, "• From AMFI's NAV file, loaded every evening after AMFI publishes."], link);
   }
-  if (/sip/.test(s + " " + t)) {
-    const r = await row(f.code, d.name);
-    return done([`• ${title}, monthly instalments (SIP) with the same amount each month:`, `• 3 years: ${pct(r?.sip3y)} a year (XIRR)`, `• 5 years: ${pct(r?.sip5y)} a year (XIRR)`, "• Worked out by FinLit from the fund's NAV on each month's date."], link);
-  }
   if (/checklist|chk/.test(s + " " + t)) {
     const r = await row(f.code, d.name);
     const l = await get<List>(`/api/mf?size=1`);
@@ -485,6 +480,14 @@ export function kindOf(q: FundQ): "written" | "fund" | "two" | "etf" | "rank" | 
   return "written";
 }
 
+/** Task #530 (team, 6 Dec 2026: "remove xirr from mutual fund screener and it shall only be visibile in mf portfolio"): a question about a fund's or a
+ *  list's SIP return (an XIRR) gets no figure and no ranking; it says the one place FinLit shows it, the member's MF portfolio. */
+export const SIP_ONLY: string[] = [
+  "• FinLit shows **SIP returns (XIRR)** only in your **MF portfolio**, worked out from your own instalments and their dates.",
+  "• For a fund, its page shows the 1-year return and the 3- and 5-year yearly returns (CAGR) of one lump sum.",
+];
+export const isSipReturnQ = (q: Pick<FundQ, "src" | "text">) => /\bsip[35]y\b/i.test(q.src) || /\bsip returns?\b/i.test(q.text);
+
 /** The answer to one listed question, from FinLit's data or its written text. `written` holds the written answers (askFundsText.ts, loaded with the theme). */
 export async function answerFundQ(q: FundQ, ctx: FundCtx, written: Record<string, { text: string; link?: Answer["link"] }>): Promise<Answer> {
   const w = written[q.id];
@@ -492,6 +495,7 @@ export async function answerFundQ(q: FundQ, ctx: FundCtx, written: Record<string
   if (w && (k === "written" || !["fund", "two", "etf"].includes(k) || /^guardrail|^not loaded/i.test(q.status))) {
     return { text: [w.text.replace(/\{fund2\}/g, ctx.fund2?.name ?? "the second fund").replace(/\{fund\}/g, ctx.fund?.name ?? "the fund").replace(/\{etf\}/g, ctx.etf?.symbol ?? "the ETF"), FUND_DISCLAIMER].join("\n"), link: w.link };
   }
+  if (isSipReturnQ(q)) return done(SIP_ONLY, { to: "/mf-portfolio", label: "Open my MF portfolio" });   // task #530
   switch (k) {
     case "two": if (ctx.fund && ctx.fund2) return twoFunds(q, ctx.fund, ctx.fund2); break;
     case "fund": if (ctx.fund) return oneFund(q, ctx.fund); break;

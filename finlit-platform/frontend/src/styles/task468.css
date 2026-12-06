@@ -7,7 +7,7 @@
 .mf-ov468-head .info { flex: none; }
 .mf-ov468-meta { margin: 0; font-size: var(--fs-14, 14px); color: var(--muted); }
 
-.mf-ov468-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2);
+.mf-ov468-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));   /* task #530: five cells (the SIP one is gone) */ border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2);
   /* six across down to a 720px container (the panel inside its padding; 1280 with the filters open gives 754px): the figure scales with the panel so the widest one ("₹2,12,777 Cr",
      about 6.3 × its font size) always fits its cell: cell text room = (panel − 2) / 6 − 21px, so size ≤ panel / 37.8 − 3.4px; 20px at most, 14px at least */
   --fs-ov468: clamp(var(--fs-14), calc(100cqi / 39 - 3.4px), var(--fs-20)); }
@@ -25,17 +25,19 @@
 /* the count line above the table: its words are in the panel's header, so it stays only for screen readers while the panel shows */
 .mf-count.mf-count468 { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-/* the panel's own width decides (the filters column beside it takes room): six across when every figure fits, else three, then two; the dividers follow */
+/* the panel's own width decides (the filters column beside it takes room): five across when every figure fits, else three over two, then the count across
+   the top and two by two below; the dividers follow. Task #530: five cells (the SIP one is gone), so the rows fill without an empty cell */
 @container (max-width: 719px) {
-  .mf-ov468-row { grid-template-columns: repeat(3, minmax(0, 1fr)); --fs-ov468: var(--fs-20); }   /* three across: each cell has room for the full size */
-  .mf-ov468-cell:nth-child(3n + 1) { border-left: 0; }
-  .mf-ov468-cell:nth-child(n + 4) { border-top: 1px solid var(--border); }
+  .mf-ov468-row { grid-template-columns: repeat(6, minmax(0, 1fr)); --fs-ov468: var(--fs-20); }   /* three over two: each cell has room for the full size */
+  .mf-ov468-cell { grid-column: span 2; }
+  .mf-ov468-cell:nth-child(n + 4) { grid-column: span 3; border-top: 1px solid var(--border); }
+  .mf-ov468-cell:nth-child(4) { border-left: 0; }
 }
 @container (max-width: 520px) {
   .mf-ov468-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mf-ov468-cell { padding: 12px; border-left: 1px solid var(--border); border-top: 0; }
-  .mf-ov468-cell:nth-child(2n + 1) { border-left: 0; }
-  .mf-ov468-cell:nth-child(n + 3) { border-top: 1px solid var(--border); }
+  .mf-ov468-cell, .mf-ov468-cell:nth-child(n + 4) { grid-column: auto; padding: 12px; border-left: 1px solid var(--border); border-top: 1px solid var(--border); }
+  .mf-ov468-cell:first-child { grid-column: 1 / -1; border-top: 0; }
+  .mf-ov468-cell:nth-child(2n) { border-left: 0; }
   .mf-ov468-ic { width: 34px; height: 34px; margin-bottom: 4px; }
 }
 @media (max-width: 560px) { .mf-ov468 { padding: 14px; gap: 12px; } }
