@@ -272,4 +272,39 @@ describe("Concall Monitor", () => {
       expect(st.summary.at(-1)).toBe(JSON.stringify({ link: LINK, again: true }));
     });
   });
+
+  describe("task #552: the summary's controls are clear buttons", () => {
+    const LINK = "https://nsearchives.nseindia.com/t.pdf";
+    const css = readFileSync(resolve(process.cwd(), "src/styles/concall.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    it("1. Hide summary and Show summary have no line under them: outlined buttons with a chevron, not underlined links", async () => {
+      st.user = { id: "u" }; st.plan = "silver"; st.mine = [{ link: LINK, shown: true }];
+      open();
+      const hide = await within(await waitFor(() => card("Acme Ltd"))).findByRole("button", { name: /Hide summary/ });
+      expect(hide.className).toContain("ui-btn ui-btn--secondary");
+      expect(hide.className).not.toContain("ccm-link");                                                   // .ccm-link is the underlined link style
+      expect(hide.querySelector("svg.ccm-chev.up")).toBeTruthy();
+      fireEvent.click(hide);
+      const show = await within(card("Acme Ltd")).findByRole("button", { name: /Show summary/ });
+      expect(show.className).toContain("ui-btn ui-btn--secondary");
+      expect(show.className).not.toContain("ccm-link");
+      expect(show.querySelector("svg.ccm-chev:not(.up)")).toBeTruthy();
+      expect(css).toMatch(/\.ccm \.ccm-sumbar \.ccm-tgl \{[^}]*text-decoration: none/);
+    });
+    it("2. Not satisfied with it? is its own row at reading size, right under the download, with a real Write it again button", async () => {
+      st.user = { id: "u" }; st.plan = "silver"; st.mine = [{ link: LINK, shown: true }];
+      open();
+      await waitFor(() => expect(card("Acme Ltd").textContent).toContain("What the quarter looked like"));
+      const row = card("Acme Ltd").querySelector(".ccm-redo") as HTMLElement;
+      expect(row.textContent).toContain("Not satisfied with it?");
+      expect(row.previousElementSibling?.className).toBe("ccm-dl");                                        // placed with the other action, the download
+      const again = within(row).getByRole("button", { name: "Write it again" });
+      expect(again.className).toContain("ui-btn ui-btn--secondary ui-btn--sm");
+      expect(css).toMatch(/\.ccm \.ccm-redo-q \{ font: 500 var\(--fs-14\)\/1\.45 var\(--sans\); color: var\(--text\); \}/);   // was 12px muted
+      fireEvent.click(again);
+      expect(within(row).getByRole("button", { name: "Write it again" }).className).toContain("ui-btn--primary");
+      fireEvent.click(within(row).getByRole("button", { name: "Keep this one" }));
+      expect(within(row).getByRole("button", { name: "Write it again" }).className).toContain("ui-btn--secondary");
+      expect(st.summary).toHaveLength(1);                                                                   // Keep this one writes nothing
+    });
+  });
 });
