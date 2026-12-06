@@ -122,8 +122,10 @@ async def test_sources_route_is_public_and_lists_the_register(app, anon):  # noq
     assert r.status_code == 200 and "public" in r.headers["cache-control"]
     b = r.json()
     assert b["count"] == len([s for s in register.seed() if s["status"] != "retired"]) and b["count"] >= 40
-    assert b["aiNote"].startswith("How FinLit uses AI") and "not investment advice" in b["disclaimer"]
+    assert b["aiNote"].startswith("Rules and FinLit's own data come first") and "not investment advice" in b["disclaimer"]
     assert all("endpoint" not in s and "key_env" not in s for s in b["sources"])
+    st = [x["status"] for x in b["sources"]]
+    assert st == sorted(st, key=lambda v: v != "active") and st[0] == "active"   # in use today first
     assert {"name", "uses", "region", "method", "refresh", "delay", "limits", "attribution", "health", "status"} <= set(b["sources"][0])
 
 

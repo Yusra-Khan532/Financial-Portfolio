@@ -31,7 +31,7 @@ Rules every part obeys:
 
 | # | Part | Size | Phase | Depends on | State |
 |---|---|---|---|---|---|
-| 0 | Foundations: source register, wording rules, this plan | S | 0 | — | **In progress** (task #556) |
+| 0 | Foundations: source register, wording rules, this plan | S | 0 | — | **Done** (task #556) |
 | 1 | World data store and clean-up of the public tracker | M | 0 | 0, 22, 25 | To do |
 | 2 | Entities, aliases and the driver/event taxonomy | M | 0 | 0 | To do |
 | 3 | Official wire and the news core tables | M | 0 | 0, 2, 22 | To do |

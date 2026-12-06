@@ -27,7 +27,7 @@ CACHE_KEY = "world:sources:v1"
 CACHE_SECONDS = 300
 DISCLAIMER = ("FinLit's Global Desk describes world events, markets and the routes by which they reach Indian sectors, from the sources listed here. "
               "It is not a recommendation. Information only, not investment advice.")
-AI_NOTE = ("How FinLit uses AI on the Global Desk: rules and FinLit's own data come first. Where a model helps (sorting stories, a one-line summary, "
+AI_NOTE = ("Rules and FinLit's own data come first. Where a model helps (sorting stories, a one-line summary, "
            "translation), its text is labelled \"AI-assisted\", every number in it comes from FinLit's database, it is checked against FinLit's "
            "no-advice word list before it is shown, and when no model is available a facts-only card is shown instead. No member's portfolio or "
            "question is sent to a service that keeps or trains on it.")
@@ -84,15 +84,15 @@ def _seed_rows() -> List[Dict[str, Any]]:
 
 
 async def build(store) -> Dict[str, Any]:
-    """Every non-retired source, primary first within its group. Falls back to the seed in code if the table cannot be read."""
+    """Every non-retired source: those in use today first, then by the part that brings them, primary first within its group. Falls back to the seed in code if the table cannot be read."""
     now = datetime.now(timezone.utc)
     try:
         async with store.pool.acquire() as conn:
-            rows = [dict(r) for r in await conn.fetch("SELECT * FROM world_sources WHERE status <> 'retired' ORDER BY part, grp, priority, name")]
+            rows = [dict(r) for r in await conn.fetch("SELECT * FROM world_sources WHERE status <> 'retired' ORDER BY status = 'active' DESC, part, grp, priority, name")]
     except Exception:
         rows = []
     if not rows:
-        rows = sorted(_seed_rows(), key=lambda r: (r["part"], r["grp"], r["priority"], r["name"]))
+        rows = sorted(_seed_rows(), key=lambda r: (r["status"] != "active", r["part"], r["grp"], r["priority"], r["name"]))
     items = [public_row(r, now) for r in rows]
     return {"sources": items, "count": len(items), "active": sum(1 for i in items if i["status"] == "active"),
             "aiNote": AI_NOTE, "disclaimer": DISCLAIMER, "asOf": now.isoformat()}

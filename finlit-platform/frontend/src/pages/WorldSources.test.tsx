@@ -17,7 +17,7 @@ const S = (o: Partial<WorldSource>): WorldSource => ({ id: "a", name: "Central b
   lastSuccess: null, newestItem: null, ...o });
 const ROWS = [S({}), S({ id: "b", name: "World crude prices", uses: ["World markets", "Economy"], region: "GLOBAL", method: "Data file (CSV)", refresh: "Once a day",
   delay: "Daily", attribution: "Source: Example Statistics Office (CC BY 4.0).", note: "Brent and gold for the world markets tiles.", status: "active", health: "ok" })];
-const AI = "How FinLit uses AI on the Global Desk: rules and FinLit's own data come first.";
+const AI = "Rules and FinLit's own data come first.";
 const DISC = "Information only, not investment advice.";
 const data = vi.hoisted(() => ({ fail: false }));
 vi.mock("../lib/api", async (orig) => {
