@@ -53,12 +53,13 @@ describe("task #430: numbers only in the Mutual funds table", () => {
     expect(titles).toMatch(/Insufficient history/);                   // the young fund's dashes
     expect(titles).toContain(GROWTH_RETURNS_LABEL);                    // the IDCW row's figures are its Growth option's, named on hover
   });
-  it("an IDCW row still shows its Growth option's return, never as its own: marked with a small G (task #444) and named for screen readers", () => {
+  it("an IDCW row still shows its Growth option's return, never as its own: named on hover and for screen readers, with no small G (task #519 reopened)", () => {
     const { container } = draw();
     const row = container.querySelectorAll("tbody tr")[1];
     const g = row.querySelector("td.mf-c-r3y .mf-grf")!;
     expect(g.textContent).toContain("+12.98%");
-    expect(g.querySelector(".mf-gmark")!.textContent).toBe("G");
+    expect(g.querySelector(".mf-gmark, sup")).toBeNull();
+    expect(g.textContent).not.toMatch(/%G/);
     expect(g.querySelector(".sr-only")!.textContent).toContain(GROWTH_RETURNS_LABEL);
   });
   it("the score cell on the list shows the figure and the four part letters, the word only for screen readers", () => {
@@ -82,6 +83,7 @@ describe("task #430: numbers only in the Mutual funds table", () => {
     expect(page).not.toContain("The small word under");
     expect(page).not.toContain("The word under the fund size");
     expect(page).toContain("The table shows figures only; hover or tap a return to see its band");
-    expect(page).toContain("with a small <b>G</b> after it");
+    expect(page).toContain("on an IDCW (payout) row, the returns and the score shown are the same plan's Growth option's, before payouts, named on hover.");
+    expect(page).not.toMatch(/small <b>G<\/b>/);   // task #519 reopened
   });
 });

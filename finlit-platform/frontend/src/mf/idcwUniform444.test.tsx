@@ -2,7 +2,7 @@
 // Task #444 (team, 28 Nov 2026): "as you can see in image 1 and image 2 the boxes have different colour for different filter chosen so uniformity in
 // this aspect is still missing". With Option = Growth the 1, 3 and 5-year cells were bold figures on a tinted cell; with Option = IDCW the same cells
 // (the Growth option's return, task #281) were italic, underlined and on a plain cell, because the tint read the row's own (empty) figure. Now both
-// look the same: same tint, weight and colour; only a small "G" (named on hover and to screen readers) says whose return an IDCW row shows.
+// look the same: same tint, weight and colour; the hover words and the screen-reader words say whose return an IDCW row shows (task #519 reopened: no small "G").
 import { cleanup, render } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { readFileSync } from "node:fs";
@@ -46,12 +46,12 @@ describe("task #444: an IDCW row's return cells look like a Growth row's", () =>
     const { container } = draw([idcw]);
     for (const td of cells(container, 0)) expect(td.classList.contains("mf-tinted")).toBe(true);
   });
-  it("no separate style: no italics or underline on the figure; a small muted G, hidden from screen readers that hear the full label instead", () => {
+  it("no separate style: no italics or underline on the figure, and no small G (task #519 reopened); screen readers hear the full label", () => {
     expect(css).not.toMatch(/\.mf-grf > span:first-child \{ font-style: italic/);
-    expect(css).toMatch(/\.mf-list \.mf-table td \.mf-gmark \{ font-size: var\(--fs-12\); font-weight: 600; line-height: 1; color: var\(--muted\);/);
+    expect(css).not.toMatch(/mf-gmark|mf-gfig/);
     const { container } = draw([idcw]);
-    const m = container.querySelector("td.mf-c-r1y .mf-gmark")!;
-    expect(m.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector("td.mf-c-r1y .mf-gmark, td.mf-c-r1y sup")).toBeNull();
+    expect(container.querySelector("td.mf-c-r1y .mf-grf")!.textContent!.startsWith(container.querySelector("td.mf-c-r1y .mf-grf .num, td.mf-c-r1y .mf-grf span")!.textContent!)).toBe(true);
     expect(container.querySelector("td.mf-c-r1y .sr-only")!.textContent).toContain(GROWTH_RETURNS_LABEL);
     expect(container.querySelector("td.mf-c-r1y .mf-grf")!.getAttribute("title")).toContain(GROWTH_RETURNS_LABEL);
   });

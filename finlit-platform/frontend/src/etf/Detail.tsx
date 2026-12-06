@@ -17,6 +17,7 @@ import { ChartZoom } from "../components/ChartZoom";
 import { Glance, SectionLinks, TrackingSection } from "./Tracking";
 import { useEtfTracking } from "../lib/etf";
 import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
+import { AumWatchPanel } from "../mf/AumWatch";      // task #497 rework: the AUM watch on the ETF report too, found by the ETF's ISIN
 
 const isRange = (v: string | null): v is RangeKey => !!v && (RANGES as readonly string[]).includes(v);
 
@@ -63,6 +64,7 @@ export function EtfDetailPage() {
       </header>
 
       <Glance d={d} t={tq.data} failed={tq.isError} />
+      {d.isin && <AumWatchPanel code={d.isin} />}
       <SectionLinks hasTracking={tq.isLoading || !!tq.data} />
 
       <ReturnsBlock head={d.headline} asOf={d.priceDate} />

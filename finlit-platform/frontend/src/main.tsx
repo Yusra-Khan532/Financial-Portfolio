@@ -47,6 +47,7 @@ import "./styles/task370.css";   // task #370: .btn.sm is the small button on ev
 import "./styles/phone310.css";   // task #310 part E: the phone layer under 860px (header, bottom bar, toasts, 44px taps)
 import "./styles/nav43.css";   // task #499 (developer file 43): the side menu, All pages, the top bar, the account menu and the signed-in header
 import "./styles/mobile-app.css";   // the phone app (docs/MOBILE-APP.md): tabs, section chips, Menu sheet, Tools button, slim footer, under 860px
+import "./styles/social-follow.css";   // task #549: Follow on LinkedIn and Follow on Instagram in every footer (after mobile-app.css)
 import "./styles/ask-check.css";
 import "./styles/ask-engine.css";
 import "./styles/overlay.css";
