@@ -569,7 +569,10 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # AWS and Cloudflare, so it failed every run. The `flows` job below keeps asking NSE on every run (its `nse` step: the same-day figure whenever
         # NSE answers) and NSDL gives the official figures every day; a refused NSE step leaves `flows` "partial", which is a success. docs/JOBS.md.
         Job("flows", ("refresh-flows",), priority=21, max_runtime_min=20, weight_mb=100, windows=(W("AFTER_CLOSE", 1.5, (19, 10)), W("MORNING", 6)),
-            sla=Sla("hours", 30), owns=("flows",), what="FII/DII flows: NSDL (official, every day), NSE's same-day report whenever NSE answers, NSE archive files"),
+            sla=Sla("hours", 30), owns=("flows",), what="FII/DII flows: NSDL (official, every day), NSE's same-day report whenever NSE answers, NSE archive files",
+            # task #564: one extra run as soon as this code reaches the jobs container, to keep NSDL's own figures beside NSE's (probe "flows" says yes
+            # only until that run has succeeded); the windows above are unchanged
+            probe="flows", min_gap_min=30),
         Job("history-probe", ("history-probe",), priority=85, max_runtime_min=15, weight_mb=100, windows=(W("NIGHT", 144),), sla=Sla("hours", 400),
             what="read-only count of yearly statements per source"),
         Job("dhan-check", ("dhan-check",), priority=85, max_runtime_min=5, weight_mb=60, windows=(W("NIGHT", 144), W("MORNING", 144)), sla=Sla("hours", 400),

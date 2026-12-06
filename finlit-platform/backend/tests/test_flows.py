@@ -125,9 +125,11 @@ def test_periods_sum_only_what_every_session_has():
     assert p["r30"]["fii"] is None and p["r30"]["days"] == 5 and p["r365"]["fii"] is None            # fewer sessions than the window: counted, not summed
     assert flows.periods([], D(2026, 10, 7))[0]["days"] == 0
     m = flows.grouped(rows, "%Y-%m", "m")
-    assert m[0] == {"m": "2026-09", "fii": -50.0, "dii": None, "days": 2} and m[1]["days"] == 3
+    assert {k: m[0][k] for k in ("m", "fii", "dii", "days")} == {"m": "2026-09", "fii": -50.0, "dii": None, "days": 2} and m[1]["days"] == 3
     only_dii = [row(D(2026, 10, 1), -10.0, 20.0), row(D(2026, 10, 5), 30.0, 5.0)]
-    assert flows.grouped(only_dii, "%Y", "y") == [{"y": "2026", "fii": 20.0, "dii": 25.0, "days": 2}]
+    y = flows.grouped(only_dii, "%Y", "y")
+    assert len(y) == 1 and {k: y[0][k] for k in ("y", "fii", "dii", "days", "from", "to")} == {"y": "2026", "fii": 20.0, "dii": 25.0, "days": 2, "from": "2026-10-01", "to": "2026-10-05"}
+    assert y[0]["basis"].startswith("Sum of the daily net figures over 2 sessions, 1 Oct 2026 to 5 Oct 2026 (trade dates; cash market")      # task #564: every total says what it sums
 
 
 def test_a_window_that_starts_before_the_dii_report_gives_the_common_period_and_never_a_part_sum():
@@ -234,6 +236,7 @@ async def fstore(monkeypatch):
         await conn.execute("DROP TABLE IF EXISTS flows_daily, flows_oi, flows_index, flows_meta")
         await conn.execute(sql)
         await conn.execute((Path(flows.__file__).parent / "migrations" / "058_flows_nse_source.sql").read_text())
+        await conn.execute((Path(flows.__file__).parent / "migrations" / "175_flows_nsdl_reporting.sql").read_text())
     await st.redis.flushdb()
     monkeypatch.setattr(flows, "PAUSE", 0)
     monkeypatch.setattr(flows, "OI_PAUSE", 0)
@@ -264,7 +267,7 @@ async def test_nightly_refresh_builds_and_serves_the_page(fstore):
             body = r.json()
             assert (await api.get("/api/flows", headers={"If-None-Match": r.headers["etag"]})).status_code == 304
     lt = body["latest"]
-    assert lt["d"] == "2026-10-23" and lt["fii"] == {"buy": 14445.54, "sell": 13557.89, "net": 887.65} and lt["dii"] == {"buy": 19232.31, "sell": 15996.95, "net": 3235.36}      # the exchange's figures win over NSDL's for the day
+    assert lt["d"] == "2026-10-23" and lt["fii"] == {"buy": 14445.54, "sell": 13557.89, "net": 887.65, "src": "nse"} and lt["dii"] == {"buy": 19232.31, "sell": 15996.95, "net": 3235.36, "src": "nse"}      # the exchange's figures win over NSDL's for the day
     assert lt["combinedNet"] == 4123.01 and lt["fiiShareOfSelling"] == round(13557.89 / (13557.89 + 15996.95), 4) and lt["mood"] == "Mild inflow"
     assert body["days"][-1]["d"] == "2026-10-23" and body["days"][0]["d"] == "2026-10-14"       # FII and DII start on the same day, NSDL's first DII report: earlier FII days are stored but not shown
     assert body["streaks"]["fii"]["side"] in ("selling", "buying") and body["streaks"]["dii"]["days"] >= 1

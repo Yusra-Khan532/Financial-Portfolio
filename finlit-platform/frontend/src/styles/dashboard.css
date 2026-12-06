@@ -109,6 +109,7 @@
 .dsh-tiles2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .dsh-big { padding: 12px 14px; border-radius: var(--r-ctl); background: var(--d-tile); min-width: 0; } .dsh-big span { display: block; font-size: var(--fs-12); font-weight: 600; color: var(--d-mut2); } .dsh-big b { display: block; font-size: var(--fs-24); font-weight: 600; margin-top: 2px; overflow-wrap: anywhere; } .dsh-big small { font-size: var(--fs-12); color: var(--d-mut); }
 .dsh-line { margin: 12px 0 0; font-size: var(--fs-13); color: var(--d-mut2); } .dsh-line b { font-weight: 600; }
+.dsh-line .dsh-fbasis { display: block; margin-top: 2px; font-size: var(--fs-12); color: var(--d-mut); }   /* task #564: what the 30-session total sums */
 
 /* blocks 7 */
 .dsh-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; position: relative; } .dsh-menu { position: relative; display: inline-block; }

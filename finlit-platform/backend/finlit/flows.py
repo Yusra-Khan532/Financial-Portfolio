@@ -49,7 +49,11 @@ USER_AGENT = "FinLit-data/1.0 (+https://finlitventures.com)"
 PAUSE = 1.0                                   # seconds between two requests to NSDL (a month of history is one request)
 OI_PAUSE = 0.4
 KEY = "flows:v2"   # v2 (task #542): the source notes read "126 sessions from 1 Jun 2026 to 4 Dec 2026"; a new key so no cached copy keeps the old text
-FORMAT = 2          # the payload's text format; a stored payload of another format is rebuilt when it is served (see flows())
+# the payload's text format; a stored or cached payload of another format is rebuilt when it is served (see flows()). 3 (task #564): every figure is
+# filed under its trade session and says where it comes from; every total says what it sums (basis, mix); the monthly check against NSE (reconcile)
+FORMAT = 3
+FORMAT_PREFIX = b'{"format":3,'   # the payload's first key (build() puts it first), so a cached body's format is read without parsing it
+REFILL_MARK = "nsdl_raw_refill"   # task #564: set after the first run that keeps NSDL's own figures beside NSE's (probe "flows" until then)
 CACHE = "public, max-age=600, stale-while-revalidate=3600"
 IST = timezone(timedelta(hours=5, minutes=30))
 FIRST = date(2010, 1, 1)                      # the stock-exchange route is split out in NSDL's tables from at least 2010; before that the layout differs
@@ -83,9 +87,11 @@ async def set_meta(conn, key: str, body) -> None:
 
 
 FII_SQL = """
-INSERT INTO flows_daily (d, fii_buy, fii_sell, fii_net, fii_source, fpi_equity_net, fpi_debt_net, fpi_hybrid_net, fpi_total_net, fpi_usd_mn, fpi_inr, updated_at)
-VALUES ($1, $2, $3, $4, 'nsdl', $5, $6, $7, $8, $9, $10, now())
+INSERT INTO flows_daily (d, fii_buy, fii_sell, fii_net, fii_source, fpi_equity_net, fpi_debt_net, fpi_hybrid_net, fpi_total_net, fpi_usd_mn, fpi_inr,
+                         nsdl_fii_buy, nsdl_fii_sell, nsdl_fii_net, updated_at)
+VALUES ($1, $2, $3, $4, 'nsdl', $5, $6, $7, $8, $9, $10, $2, $3, $4, now())
 ON CONFLICT (d) DO UPDATE SET
+  nsdl_fii_buy = EXCLUDED.nsdl_fii_buy, nsdl_fii_sell = EXCLUDED.nsdl_fii_sell, nsdl_fii_net = EXCLUDED.nsdl_fii_net,
   fii_buy    = CASE WHEN flows_daily.fii_source IN ('manual', 'nse') THEN flows_daily.fii_buy  ELSE EXCLUDED.fii_buy  END,
   fii_sell   = CASE WHEN flows_daily.fii_source IN ('manual', 'nse') THEN flows_daily.fii_sell ELSE EXCLUDED.fii_sell END,
   fii_net    = CASE WHEN flows_daily.fii_source IN ('manual', 'nse') THEN flows_daily.fii_net  ELSE EXCLUDED.fii_net  END,
@@ -93,8 +99,9 @@ ON CONFLICT (d) DO UPDATE SET
   fpi_equity_net = EXCLUDED.fpi_equity_net, fpi_debt_net = EXCLUDED.fpi_debt_net, fpi_hybrid_net = EXCLUDED.fpi_hybrid_net,
   fpi_total_net = EXCLUDED.fpi_total_net, fpi_usd_mn = EXCLUDED.fpi_usd_mn, fpi_inr = EXCLUDED.fpi_inr, updated_at = now()"""
 DII_SQL = """
-INSERT INTO flows_daily (d, dii_buy, dii_sell, dii_net, dii_source, updated_at) VALUES ($1, $2, $3, $4, 'nsdl', now())
+INSERT INTO flows_daily (d, dii_buy, dii_sell, dii_net, dii_source, nsdl_dii_buy, nsdl_dii_sell, nsdl_dii_net, updated_at) VALUES ($1, $2, $3, $4, 'nsdl', $2, $3, $4, now())
 ON CONFLICT (d) DO UPDATE SET
+  nsdl_dii_buy = EXCLUDED.nsdl_dii_buy, nsdl_dii_sell = EXCLUDED.nsdl_dii_sell, nsdl_dii_net = EXCLUDED.nsdl_dii_net,
   dii_buy    = CASE WHEN flows_daily.dii_source IN ('manual', 'nse') THEN flows_daily.dii_buy  ELSE EXCLUDED.dii_buy  END,
   dii_sell   = CASE WHEN flows_daily.dii_source IN ('manual', 'nse') THEN flows_daily.dii_sell ELSE EXCLUDED.dii_sell END,
   dii_net    = CASE WHEN flows_daily.dii_source IN ('manual', 'nse') THEN flows_daily.dii_net  ELSE EXCLUDED.dii_net  END,
@@ -102,8 +109,9 @@ ON CONFLICT (d) DO UPDATE SET
 # One row's buy, sell and net always come from the same source (a mix would not add up and the day would be left out at publish time).
 # The backfill never replaces a figure that exists: it fills only a day whose DII net is empty.
 DII_FILL_SQL = """
-INSERT INTO flows_daily (d, dii_buy, dii_sell, dii_net, dii_source, updated_at) VALUES ($1, $2, $3, $4, 'nsdl', now())
-ON CONFLICT (d) DO UPDATE SET dii_buy = EXCLUDED.dii_buy, dii_sell = EXCLUDED.dii_sell, dii_net = EXCLUDED.dii_net, dii_source = 'nsdl', updated_at = now()
+INSERT INTO flows_daily (d, dii_buy, dii_sell, dii_net, dii_source, nsdl_dii_buy, nsdl_dii_sell, nsdl_dii_net, updated_at) VALUES ($1, $2, $3, $4, 'nsdl', $2, $3, $4, now())
+ON CONFLICT (d) DO UPDATE SET dii_buy = EXCLUDED.dii_buy, dii_sell = EXCLUDED.dii_sell, dii_net = EXCLUDED.dii_net, dii_source = 'nsdl',
+  nsdl_dii_buy = EXCLUDED.nsdl_dii_buy, nsdl_dii_sell = EXCLUDED.nsdl_dii_sell, nsdl_dii_net = EXCLUDED.nsdl_dii_net, updated_at = now()
 WHERE flows_daily.dii_net IS NULL"""
 
 
@@ -359,6 +367,13 @@ async def step_fpi(src: Sources, conn, today: date, full: bool) -> dict:
     ends = month_ends(FIRST, today)
     prev_m = ends[-2]
     todo = [e for e in ends[:-2] if full or e.strftime("%Y-%m") not in have]
+    # Task #564: NSDL's own figure for a day whose published figure came from NSE was not kept before migration 175. Those months (from the month
+    # before the DII report began) are read once more, so NSDL's figure can stand in for every session NSE's report is missing.
+    done = set((await get_meta(conn, "nsdl_refilled") or {"months": []})["months"])
+    lost = {r["m"] for r in await conn.fetch("SELECT DISTINCT to_char(d, 'YYYY-MM') AS m FROM flows_daily WHERE d >= $1 AND fii_source IN ('nse', 'manual') "
+                                            "AND nsdl_fii_net IS NULL AND extract(isodow FROM d) < 6", DII_START - timedelta(days=31))}
+    refill = [e for e in ends[:-2] if e.strftime("%Y-%m") in lost - done and e not in todo]
+    todo += refill
     saved = failed = 0
     problems: List[str] = []
     for e in todo + [prev_m]:                                  # missing months, then last month again (NSDL confirms provisional figures later)
@@ -379,6 +394,8 @@ async def step_fpi(src: Sources, conn, today: date, full: bool) -> dict:
     if failed and not saved:
         raise RuntimeError(f"all {failed} NSDL archive requests failed")
     newest = max((x.d for x in cur + latest if x.equity), default=None)
+    if refill and not failed:
+        await set_meta(conn, "nsdl_refilled", {"months": sorted(done | {e.strftime("%Y-%m") for e in refill})})
     info = {"rows": saved, "months": len(todo) + 1, "failedMonths": failed, "latest": newest.isoformat() if newest else None, "problems": problems[:10]}
     return info
 
@@ -386,11 +403,13 @@ async def step_fpi(src: Sources, conn, today: date, full: bool) -> dict:
 async def step_dii(src: Sources, conn, today: date, full: bool) -> dict:
     empty = set((await get_meta(conn, "dii_empty") or {"dates": []})["dates"])
     have = {r["d"] for r in await conn.fetch("SELECT d FROM flows_daily WHERE dii_net IS NOT NULL")}
+    # task #564: a day is done once NSDL's OWN figure is kept (nsdl_dii_net), also on days whose published figure came from NSE
+    own = {r["d"] for r in await conn.fetch("SELECT d FROM flows_daily WHERE nsdl_dii_net IS NOT NULL")}
     manual = {r["d"] for r in await conn.fetch("SELECT d FROM flows_daily WHERE dii_source = 'manual'")}
-    sessions = {r["d"] for r in await conn.fetch("SELECT d FROM flows_daily WHERE d >= $1 AND fii_net IS NOT NULL", DII_START)}
+    sessions = {r["d"] for r in await conn.fetch("SELECT d FROM flows_daily WHERE d >= $1 AND fii_net IS NOT NULL AND extract(isodow FROM d) < 6", DII_START)}
     recent = weekdays(today - timedelta(days=7), today)
     cand = sorted((set(weekdays(DII_START, today)) | sessions | set(recent)) - manual)
-    todo = [d for d in cand if d in recent or (d not in have and d.isoformat() not in empty)]
+    todo = [d for d in cand if d in recent or (d not in own and d.isoformat() not in empty)]
     todo = todo if full or not have else todo[-40:]            # the first run reads every day since June; a nightly run never spends more than 40 requests here
     saved, notes = 0, []
     page = await src.get(f"{NSDL}/Users/DIIGenerateReport.aspx?Rep=L")
@@ -478,8 +497,9 @@ async def backfill_dii(store, start: date, end: Optional[date] = None, transport
 
 
 async def step_nse(src: Sources, conn, today: date, full: bool) -> dict:
-    """The exchange's own FII/DII cash-market report (provisional figures for the latest session): what news and other sites quote for the day.
-    It replaces NSDL's settlement-date figure for that day, which differs. Only the latest session is published, so older days stay as NSDL has them."""
+    """The exchange's own FII/DII cash-market report (provisional figures for the latest session, by trade date): what news and other sites quote for
+    the day. It is published for that session; NSDL's own figure is kept beside it (nsdl_* columns, by NSDL's reporting date) and stands in, under the
+    session its trades were made, only where NSE's report is missing (align(), task #564). NSE publishes only the latest session."""
     days = S.parse_nse(await src.nse_json())
     saved = 0
     for day in days:
@@ -555,6 +575,10 @@ async def refresh(store, transport: Optional[httpx.AsyncBaseTransport] = None, t
                 result[name] = info
     finally:
         await src.aclose()
+    if all((result.get(k) or {}).get("status") == "ok" for k in ("fii", "dii")):
+        async with store.pool.acquire() as conn:      # task #564: the one catch-up run that re-reads NSDL's own figures is done (probe "flows")
+            if await get_meta(conn, REFILL_MARK) is None:
+                await set_meta(conn, REFILL_MARK, {"at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     payload = await publish(store, today)
     bad = [k for k, v in result.items() if v["status"] == "failed"]
     return {"status": "ok" if not bad else "partial" if len(bad) < len(result) else "failed", "steps": result, "calls": src.calls,
@@ -563,14 +587,122 @@ async def refresh(store, transport: Optional[httpx.AsyncBaseTransport] = None, t
 
 # ---------------------------------------------------------------------------------------------------- the maths
 class Row:
-    __slots__ = ("d", "fb", "fs", "fn", "fsrc", "db", "ds", "dn", "dsrc")
+    """One trade session. `fsrc`/`dsrc` say where each side's figure comes from ('nse', 'nsdl', 'manual'); `frep`/`drep` the date NSDL reported
+    it (the working day after the trades) when it is NSDL's; `gap` is set on a session whose figure is still awaited (see align())."""
+    __slots__ = ("d", "fb", "fs", "fn", "fsrc", "db", "ds", "dn", "dsrc", "frep", "drep", "gap")
 
-    def __init__(self, d, fb=None, fs=None, fn=None, fsrc=None, db=None, ds=None, dn=None, dsrc=None):
+    def __init__(self, d, fb=None, fs=None, fn=None, fsrc=None, db=None, ds=None, dn=None, dsrc=None, frep=None, drep=None, gap=None):
         self.d, self.fb, self.fs, self.fn, self.fsrc, self.db, self.ds, self.dn, self.dsrc = d, fb, fs, fn, fsrc, db, ds, dn, dsrc
+        self.frep, self.drep, self.gap = frep, drep, gap
 
 
 def r2(v: Optional[float]) -> Optional[float]:
     return None if v is None else round(v + 0.0, 2)
+
+
+# Task #564: what each daily figure is. NSE's provisional report is dated by the trade day. NSDL dates its daily FPI and DII figures by the REPORTING
+# date, the working day after the trades (checked on November 2026: NSDL's figure for each day matches NSE's for the session before, for FII and
+# for DII). Before this, a day NSE's report was missing kept NSDL's figure under NSDL's own date, so a month that switched between the two counted
+# one session twice (NSE's 23 Nov and NSDL's 25 Nov report, which holds 23 Nov's trades) and skipped another (26 Nov's trades, in NSDL's 27 Nov
+# report, which NSE's 27 Nov figure had replaced). align() files every NSDL figure under the session its trades were made.
+BASES = {
+    "nse": {"label": "NSE provisional", "name": "NSE's provisional FII/DII report",
+            "basis": "The exchanges' own end-of-day FII/DII cash-market report (NSE, BSE and MSEI together), provisional, dated by the trade day: the figure "
+                     "news sites quote for the session. Secondary market (trades on the exchanges) only."},
+    "nsdl": {"label": "NSDL", "name": "NSDL's daily FPI and DII reports",
+             "basis": "NSDL's daily FPI report (equity, stock-exchange route: secondary market only, IPO and QIP allotments excluded) and its DII report. "
+                      "NSDL dates each figure by the day it was reported, the working day after the trades; FinLit files it under the session the trades "
+                      "were made, so it lines up with NSE's dates. Used for a session NSE's report could not be read for. Provisional, revised by NSDL."},
+    "manual": {"label": "Entered by FinLit", "name": "Typed in by FinLit from the exchange's published report",
+               "basis": "Typed in by a FinLit administrator from the exchanges' published FII/DII report for that trade day."},
+}
+CASH = "cash market, secondary (exchange) trades only; IPO and QIP allotments are not included"
+
+
+def _nsdl_leg(r, side: str) -> Optional[Tuple[Optional[float], Optional[float], float]]:
+    """NSDL's own figure on its reporting date r['d']: the kept nsdl_* columns, or, for a row stored before migration 175 with NSDL as its source,
+    the published columns (the migration copies them; this only covers a database where it has not run)."""
+    n = r.get(f"nsdl_{side}_net")
+    if n is not None:
+        return r.get(f"nsdl_{side}_buy"), r.get(f"nsdl_{side}_sell"), n
+    if r.get(f"{side}_source") == "nsdl" and r.get(f"{side}_net") is not None:
+        return r.get(f"{side}_buy"), r.get(f"{side}_sell"), r[f"{side}_net"]
+    return None
+
+
+def align(recs: List[dict]) -> Tuple[List[Row], List[date]]:
+    """Every stored figure filed under the trade session it describes. Sessions are the days NSE (or an administrator) published a figure for and the
+    weekdays NSDL reported on. A session takes NSE's (or the typed-in) figure when there is one, else NSDL's figure from NSDL's next reporting day
+    (its trades are that session's), labelled with that reporting date. A session in between with neither on a side is kept as a gap (no figure,
+    so no window total runs across it); sessions after the last one with any figure are only awaited (NSDL reports them the next working day)
+    and returned apart. Returns (rows, awaited)."""
+    import bisect
+    own: Dict[Tuple[str, date], tuple] = {}
+    nsdl: Dict[Tuple[str, date], tuple] = {}
+    cal = sorted({r["d"] for r in recs if r["d"].weekday() < 5 and (_nsdl_leg(r, "fii") or _nsdl_leg(r, "dii"))}
+                 | {r["d"] for r in recs for s in ("fii", "dii") if r.get(f"{s}_source") in ("nse", "manual") and r.get(f"{s}_net") is not None})
+    for r in recs:
+        for s in ("fii", "dii"):
+            if r.get(f"{s}_source") in ("nse", "manual") and r.get(f"{s}_net") is not None:
+                own[(s, r["d"])] = (r.get(f"{s}_buy"), r.get(f"{s}_sell"), r[f"{s}_net"], r[f"{s}_source"])
+            leg = _nsdl_leg(r, s)
+            if leg is None or r["d"].weekday() > 4:
+                continue
+            i = bisect.bisect_left(cal, r["d"])            # the session before the reporting day (weekend sessions, such as a Diwali session, are NSE's)
+            while i > 0 and cal[i - 1].weekday() > 4:
+                i -= 1
+            if i > 0:
+                nsdl[(s, cal[i - 1])] = (*leg, r["d"])
+    rows: List[Row] = []
+    for d in cal:
+        row = Row(d)
+        for s, pre in (("fii", "f"), ("dii", "d")):
+            got = own.get((s, d))
+            if got:
+                b, s_, n, src = got
+                rep = None
+            elif (s, d) in nsdl:
+                b, s_, n, rep = nsdl[(s, d)]
+                src = "nsdl"
+            else:
+                continue
+            setattr(row, pre + "b", b), setattr(row, pre + "s", s_), setattr(row, pre + "n", n), setattr(row, pre + "src", src), setattr(row, pre + "rep", rep)
+        rows.append(row)
+    last = max((i for i, r in enumerate(rows) if r.fn is not None or r.dn is not None), default=-1)
+    awaited = [r.d for r in rows[last + 1:]]
+    rows = rows[:last + 1]
+    for r in rows:
+        if r.fn is None and r.dn is None:
+            r.gap = "no figure yet: NSE's report for this session could not be read, and NSDL's figure for it is read at the next refresh"
+    return rows, awaited
+
+
+def mix(rows: List[Row]) -> dict:
+    """How many sessions of a window each side's figure came from, by source: {"fii": {"nse": 18, "nsdl": 2}, "dii": {...}, "missing": [...]}."""
+    out: dict = {"fii": {}, "dii": {}}
+    for r in rows:
+        for s, pre in (("fii", "f"), ("dii", "d")):
+            src = getattr(r, pre + "src") if getattr(r, pre + "n") is not None else None
+            if src:
+                out[s][src] = out[s].get(src, 0) + 1
+    out["missing"] = {"fii": [r.d.isoformat() for r in rows if r.fn is None], "dii": [r.d.isoformat() for r in rows if r.dn is None]}
+    return out
+
+
+def _count(m: Dict[str, int]) -> str:
+    parts = [f"{m[k]} from {BASES[k]['label'] if k != 'nse' else 'NSE'}" for k in ("nse", "nsdl", "manual") if m.get(k)]
+    return ", ".join(parts) if parts else "none"
+
+
+def basis_text(rows: List[Row], what: str = "Sum of the daily net figures") -> str:
+    """The label of a total: what it sums, over how many sessions and which dates, and where the figures come from."""
+    if not rows:
+        return "No sessions in this window."
+    m = mix(rows)
+    span = f"{len(rows)} session{'s' if len(rows) != 1 else ''}, {day_text(rows[0].d)} to {day_text(rows[-1].d)}" if len(rows) > 1 else f"1 session, {day_text(rows[0].d)}"
+    srcs = (f"FII and DII: {_count(m['fii'])}" if m["fii"] == m["dii"] else f"FII: {_count(m['fii'])}; DII: {_count(m['dii'])}")
+    miss = [f"{k.upper()} has no figure for {len(v)} of them, so no {k.upper()} total is given" for k, v in m["missing"].items() if v]
+    return f"{what} over {span} (trade dates; {CASH}). {srcs}." + (" " + "; ".join(miss) + "." if miss else "")
 
 
 def checked(rows: List[Row], today: date) -> Tuple[List[Row], List[str]]:
@@ -593,9 +725,9 @@ def checked(rows: List[Row], today: date) -> Tuple[List[Row], List[str]]:
                 why = f"{name} net is not purchases minus sales"
             if why:
                 issues.append(f"{r.d}: {why}")
-                for k in ("b", "s", "n"):
+                for k in ("b", "s", "n", "src", "rep"):
                     setattr(r, pre + k, None)
-        if r.fn is not None or r.dn is not None:
+        if r.fn is not None or r.dn is not None or r.gap:
             keep.append(r)
     return keep, issues
 
@@ -675,7 +807,7 @@ def common(rows: List[Row]) -> Optional[dict]:
 def period(key: str, label: str, rows: List[Row], start: Optional[date], today: date) -> dict:
     return {"key": key, "label": label, "from": (rows[0].d if rows else start or today).isoformat(), "to": (rows[-1].d if rows else today).isoformat(), "days": len(rows),
             "fii": total(rows, "fn"), "diiNet": total(rows, "dn"), "fiiBuy": total(rows, "fb"), "fiiSell": total(rows, "fs"),
-            "diiDays": sum(r.dn is not None for r in rows), "common": common(rows)}
+            "diiDays": sum(r.dn is not None for r in rows), "common": common(rows), "mix": mix(rows), "basis": basis_text(rows)}
 
 
 def rolling(n: int, rows: List[Row], today: date) -> dict:
@@ -699,11 +831,17 @@ def grouped(rows: List[Row], fmt: str, name: str) -> List[dict]:
     out: Dict[str, List[Row]] = {}
     for r in rows:
         out.setdefault(r.d.strftime(fmt), []).append(r)
-    return [{name: k, "fii": total(v, "fn"), "dii": total(v, "dn"), "days": len(v)} for k, v in sorted(out.items())]
+    return [{name: k, "fii": total(v, "fn"), "dii": total(v, "dn"), "days": len(v), "from": v[0].d.isoformat(), "to": v[-1].d.isoformat(),
+             "mix": mix(v), "basis": basis_text(v)} for k, v in sorted(out.items())]
 
 
-def side(b, s, n) -> dict:
-    return {"buy": r2(b), "sell": r2(s), "net": r2(n)}
+def side(b, s, n, src: Optional[str] = None, rep: Optional[date] = None) -> dict:
+    out = {"buy": r2(b), "sell": r2(s), "net": r2(n)}
+    if src:
+        out["src"] = src                              # task #564: where this day's figure comes from (BASES); rep = the day NSDL reported it
+        if rep:
+            out["rep"] = rep.isoformat()
+    return out
 
 
 def positioning(oi: List[dict]) -> Optional[dict]:
@@ -755,8 +893,9 @@ def notes_for(rows: List[Row], issues: List[str], runs: Dict[str, dict], oi: Opt
     out.append({"id": "fii", "label": "NSDL FPI Monitor: daily trends in FPI investments", "url": "https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
                 "covers": "FII (foreign portfolio investor) cash-market equity purchases, sales and net, stock-exchange route, Rs crore; the all-asset view (debt, hybrid) for the latest day",
                 "status": st, "lastDate": ld,
-                "note": span(n_fii, [r.d for r in rows if r.fn is not None]) + ". NSDL compiles the day's provisional figures from the exchanges and revises them as custodians confirm; "
-                        "a day's report is posted in the evening." + run_note("fii") + (f" {len(issues)} day(s) left out by checks." if issues else "")})
+                "note": span(n_fii, [r.d for r in rows if r.fn is not None]) + f". NSDL's figure is used for {sum(r.fsrc == 'nsdl' for r in rows if r.fn is not None)} of them (the sessions NSE's report could not be read for). "
+                        "NSDL compiles the day's provisional figures from the exchanges and revises them as custodians confirm; it posts a report in the evening, dated the day it "
+                        "was reported, and that report holds the previous session's trades, so FinLit files it under that session." + run_note("fii") + (f" {len(issues)} day(s) left out by checks." if issues else "")})
     st, ld = source_status(d_last, today, runs.get("dii"))
     if d_last is None and not any(r.dsrc == "manual" for r in rows):
         out.append({"id": "dii", "label": "NSDL FPI Monitor: DII report", "url": "https://www.fpi.nsdl.co.in/web/Users/DIIGenerateReport.aspx?Rep=L", "covers": "DII (domestic institutional investor) cash-market flows",
@@ -766,7 +905,8 @@ def notes_for(rows: List[Row], issues: List[str], runs: Dict[str, dict], oi: Opt
         out.append({"id": "dii", "label": "NSDL FPI Monitor: DII report", "url": "https://www.fpi.nsdl.co.in/web/Users/DIIGenerateReport.aspx?Rep=L",
                     "covers": "DII cash-market equity purchases, sales and net, stock-exchange route, Rs crore: banks, insurers, mutual funds, AIFs and others together",
                     "status": st if d_last else "ok", "lastDate": ld,
-                    "note": span(n_dii, [r.d for r in rows if r.dn is not None]) + ". NSDL began publishing this report on 1 June 2026, so there is no earlier DII history from a permitted source. "
+                    "note": span(n_dii, [r.d for r in rows if r.dn is not None]) + f". NSDL's figure is used for {sum(r.dsrc == 'nsdl' for r in rows if r.dn is not None)} of them, filed under the session before NSDL's reporting day, as for FII. "
+                            "NSDL began publishing this report on 1 June 2026, so there is no earlier DII history from a permitted source. "
                             "Days before it are empty, and totals that span them show no DII figure rather than a part-sum." + run_note("dii")})
     if man:
         out.append({"id": "manual", "label": "Entered by FinLit from the exchange's published FII/DII report", "url": "https://www.nseindia.in/reports/fii-dii",
@@ -785,8 +925,8 @@ def notes_for(rows: List[Row], issues: List[str], runs: Dict[str, dict], oi: Opt
         st, ld = source_status(max(r.d for r in nse), today, runs.get("nse"))
         out.append({"id": "nse-cash", "label": "NSE: FII/DII trading activity (cash market)", "url": "https://www.nseindia.in/reports/fii-dii", "covers": "The exchange's own daily FII and DII cash-market report, provisional",
                     "status": st, "lastDate": ld,
-                    "note": f"{len(nse)} session(s) read from the exchange's report; these are the figures news sites quote for the day, and they take the place of NSDL's settlement-date figure for that day. "
-                            "The exchange publishes only the latest session, so older days stay as NSDL has them." + run_note("nse")})
+                    "note": f"{len(nse)} session(s) read from the exchange's report, by trade date; these are the figures news sites quote for the day and are used wherever they exist. "
+                            "The exchange publishes only the latest session, so a session it could not be read for uses NSDL's figure for the same trades." + run_note("nse")})
     else:
         out.append({"id": "nse-cash", "label": "NSE and BSE: FII/DII trading activity (cash market)", "url": "https://www.nseindia.in/reports/fii-dii", "covers": "The exchanges' own daily FII and DII cash-market report",
                     "status": "unavailable", "lastDate": None,
@@ -802,22 +942,72 @@ def notes_for(rows: List[Row], issues: List[str], runs: Dict[str, dict], oi: Opt
     return out
 
 
+AWAITED_REASON = ("NSE's same-day report could not be read for these sessions, and NSDL reports a session's trades on the next working day, so their "
+                  "figures are added at the next refresh.")
+METHOD = ("Each day is a trade session. Its figure is NSE's provisional FII/DII report for that day where FinLit could read it (the figure news sites quote); "
+          "otherwise NSDL's figure for the same trades, from NSDL's report of the next working day. Every total is the sum of these daily net figures "
+          "over the sessions it names, " + CASH + ". It is not NSDL's own monthly FPI figure, which is dated by reporting day and can include IPO and "
+          "QIP allotments, so it can differ from it; it matches NSE's published month when every session in it is NSE's own figure.")
+
+
+def last30(rows: List[Row]) -> dict:
+    """The latest 30 sessions (gaps included, so a missing session gives no total rather than a part-sum), with what was summed."""
+    w = rows[-30:]
+    full = len(w) >= 30
+    return {"fii": total(w, "fn") if full else None, "dii": total(w, "dn") if full else None, "days": len(w),
+            "from": w[0].d.isoformat() if w else None, "to": w[-1].d.isoformat() if w else None, "mix": mix(w), "basis": basis_text(w)}
+
+
+def reconcile(rows: List[Row], issues: List[str]) -> List[dict]:
+    """Task #564, the monthly check against NSE: for each month, FinLit's total and how much of it is NSE's own provisional figure. A month whose
+    sessions are all NSE's adds up to NSE's published month (`matchesNse`); every other session is listed with where its figure comes from, so a
+    difference from NSE's published month is explained session by session. Newest month first, the last 12."""
+    by: Dict[str, List[Row]] = {}
+    for r in rows:
+        by.setdefault(r.d.strftime("%Y-%m"), []).append(r)
+    left: Dict[str, List[str]] = {}
+    for i in issues:
+        left.setdefault(i[:7], []).append(i)
+    out = []
+    for m in sorted(by, reverse=True)[:12]:
+        w = by[m]
+        mx = mix(w)
+        other = [{"d": r.d.isoformat(), "fii": r.fsrc, "dii": r.dsrc, "fiiRep": r.frep.isoformat() if r.frep else None, "diiRep": r.drep.isoformat() if r.drep else None,
+                  "fiiNet": r2(r.fn), "diiNet": r2(r.dn)} for r in w if r.fsrc != "nse" or r.dsrc != "nse"]
+        nse_all = not other
+        fi, di = total(w, "fn"), total(w, "dn")
+        if nse_all:
+            note = f"All {len(w)} sessions are NSE's own provisional figures, so this total is NSE's published month."
+        else:
+            note = (f"{len(w) - len(other)} of {len(w)} sessions are NSE's own figures. " + "; ".join(
+                f"{day_text(date.fromisoformat(o['d']))}: " + ("no figure yet" if o["fii"] is None and o["dii"] is None else
+                                                            ", ".join(f"{k.upper()} {BASES[o[k]]['label'] if o[k] else 'missing'}" for k in ("fii", "dii")))
+                for o in other) + ". These sessions are why the total can differ from NSE's published month.")
+        if left.get(m):
+            note += f" {len(left[m])} figure(s) were left out by checks: " + "; ".join(left[m][:5]) + "."
+        out.append({"m": m, "sessions": len(w), "from": w[0].d.isoformat(), "to": w[-1].d.isoformat(), "fii": fi, "dii": di, "mix": mx,
+                    "matchesNse": nse_all, "other": other, "note": note})
+    return out
+
+
 async def build(store, today: date) -> dict:
     async with store.pool.acquire() as conn:
         recs = await conn.fetch("SELECT * FROM flows_daily ORDER BY d")
         oi = [dict(r) for r in await conn.fetch("SELECT * FROM flows_oi WHERE d = (SELECT max(d) FROM flows_oi)")]
         closes = {r["d"]: r["close"] for r in await conn.fetch("SELECT d, close FROM flows_index WHERE code = $1 ORDER BY d", INDEX)}
         runs = {r["key"][4:]: (json.loads(r["body"]) if isinstance(r["body"], str) else r["body"]) for r in await conn.fetch("SELECT key, body FROM flows_meta WHERE key LIKE 'run:%'")}
-    rows = [Row(r["d"], r["fii_buy"], r["fii_sell"], r["fii_net"], r["fii_source"], r["dii_buy"], r["dii_sell"], r["dii_net"], r["dii_source"]) for r in recs]
-    rows = [r for r in rows if r.fn is not None or r.dn is not None]
+    rows, awaited = align([dict(r) for r in recs])       # task #564: every figure under the trade session it describes
     rows, issues = checked(rows, today)
     if issues:
         log.warning("flows checks left out %d days: %s", len(issues), "; ".join(issues[:5]))
-    pub_from = min([DII_START] + [r.d for r in rows if r.dn is not None and r.dsrc == "nsdl" and r.d < DII_START])   # NSDL's own earlier days (backfill-dii) move it back
-    rows = [r for r in rows if r.d >= pub_from]   # FII and DII are shown over the SAME days: nothing before the first day a DII report exists (the FII rows stay stored, only unshown)
+    # NSDL's first DII report (1 June 2026, or an earlier day backfill-dii found) holds the previous session's trades: the shown range starts there
+    pub_from = min([DII_START] + [r.drep for r in rows if r.dn is not None and r.dsrc == "nsdl" and r.drep and r.drep < DII_START])
+    show_from = min([pub_from] + [r.d for r in rows if r.dsrc == "nsdl" and r.drep == pub_from])
+    rows = [r for r in rows if r.d >= show_from]   # FII and DII are shown over the SAME days: nothing before the first day a DII report exists (the FII rows stay stored, only unshown)
     cut = (rows[-1].d - timedelta(days=round(365.25 * DAYS_SHOWN_YEARS))) if rows else today
     shown = [r for r in rows if r.d >= cut]
-    days = [{"d": r.d.isoformat(), "fii": side(r.fb, r.fs, r.fn), "dii": side(r.db, r.ds, r.dn) if r.dn is not None else None} for r in shown]
+    days = [{"d": r.d.isoformat(), "fii": side(r.fb, r.fs, r.fn, r.fsrc, r.frep), "dii": side(r.db, r.ds, r.dn, r.dsrc, r.drep) if r.dn is not None else None,
+             **({"gap": r.gap} if r.gap else {})} for r in shown]
     last = shown[-1] if shown else None
     latest = None
     if last:
@@ -833,7 +1023,7 @@ async def build(store, today: date) -> dict:
         "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "today": today.isoformat(),
         "latest": latest,
         "streaks": {"fii": streak(fser), "dii": streak(dser)},
-        "last30": {"fii": r2(sum(v for _, v in fser[-30:])) if len(fser) >= 30 else None, "dii": r2(sum(v for _, v in dser[-30:])) if len(dser) >= 30 else None, "days": min(30, len(fser))},
+        "last30": last30(rows),
         "days": days,
         "periods": periods(rows, today),
         "monthly": grouped(rows, "%Y-%m", "m"),
@@ -843,9 +1033,15 @@ async def build(store, today: date) -> dict:
         "correlation": correlation(shown, closes),
         "index": [{"d": r.d.isoformat(), "close": closes[r.d]} for r in shown if r.d in closes] or None,
         "coverage": {"from": days[0]["d"] if days else None, "to": days[-1]["d"] if days else None, "sessions": sum(r.fn is not None for r in shown), "diiSessions": sum(r.dn is not None for r in shown),
-                     "diiFrom": next((r.d.isoformat() for r in shown if r.dn is not None), None), "diiPublishedFrom": pub_from.isoformat(), "diiReason": dii_reason(pub_from)},
+                     "diiFrom": next((r.d.isoformat() for r in shown if r.dn is not None), None), "diiPublishedFrom": pub_from.isoformat(), "diiReason": dii_reason(pub_from),
+                     "awaited": [d.isoformat() for d in awaited if d >= show_from],
+                     "awaitedReason": AWAITED_REASON if awaited else None,
+                     "gaps": [r.d.isoformat() for r in shown if r.gap]},
+        "bases": BASES,
+        "method": METHOD,
+        "reconcile": reconcile(rows, issues),
         "sources": notes_for(rows, issues, runs, positions, closes, today),
-        "disclaimer": "Figures are reproduced from the official publishers (NSDL, NSE archives) in Rs crore, or worked out from them as described. NSDL's daily figures are provisional and are revised as custodians confirm trades. "
+        "disclaimer": "Figures are reproduced from the official publishers (NSE's provisional report, NSDL) in Rs crore, or worked out from them as described. Daily figures are provisional and are revised. "
                       "A figure no permitted source publishes is left empty, never estimated. Information only, not investment advice.",
     }
     return payload
@@ -872,6 +1068,8 @@ async def flows(request: Request):
         hit = await store.redis.hmget(KEY, ["body", "etag"])
     except Exception:
         hit = [None, None]
+    if hit[0] is not None and not bytes(hit[0]).startswith(FORMAT_PREFIX):
+        hit = [None, None]      # task #564: a copy in another format (e.g. published by a jobs container still on the older code) is rebuilt from the stored days
     if hit[0] is None:
         async with store.pool.acquire() as conn:
             payload = await get_meta(conn, "payload")
@@ -921,3 +1119,11 @@ async def admin_clear(request: Request, d: date, side: str = "both", ctx: Ctx = 
     await audit(store.pool, ctx.user_id, "admin_flows_manual_clear", d.isoformat(), ip_of(request), side=side, removed=n)
     await publish(store, datetime.now(IST).date())
     return Response(dumps({"ok": True, "removed": n}), media_type="application/json", headers=NO_STORE)
+
+
+async def needs_refill(store) -> bool:
+    """Task #564 (probe "flows"): True until one refresh has kept NSDL's own figures beside NSE's (REFILL_MARK); then False for good."""
+    async with store.pool.acquire() as conn:
+        if not await conn.fetchval("SELECT EXISTS (SELECT 1 FROM flows_daily)"):
+            return False                                   # nothing loaded yet: the job's own windows and catch-up load it
+        return await get_meta(conn, REFILL_MARK) is None

@@ -1,7 +1,7 @@
 // FII / DII page maths: pure functions over the Flows payload (ranges, cumulative lines, moving averages, percentile of a day, streak
 // history, absorption of selling, calendar grids, monthly tables, plain-language summary, CSV). Nothing here estimates a missing figure:
 // a null stays null, and every function says what it did with gaps. Tested in flowsMath.test.ts.
-import type { Flows, FlowDay, Period } from "./flows";
+import type { Flows, FlowDay, Mix, Period, Side, Src } from "./flows";
 import { MINUS, dateIN, dateFormat, fmtDate } from "./format";
 
 export type SideKey = "fii" | "dii";
@@ -52,6 +52,35 @@ export function availability(days: FlowDay[]): { fii: Window | null; dii: Window
 }
 const dshort = (d: string) => dateIN(d, { day: "numeric", month: "short", year: "numeric" });
 export const windowText = (w: Window | null) => (w ? `${dshort(w.from)} to ${dshort(w.to)}, ${w.n.toLocaleString("en-IN")} sessions` : "no sessions");
+
+// ------------------------------------------------------------------------------------------------------------- source and basis (task #564)
+export const SRC_SHORT: Record<Src, string> = { nse: "NSE provisional", nsdl: "NSDL", manual: "entered by FinLit" };
+/** "NSE provisional" / "NSDL, reported 26 Nov 2026" / "" (an older payload, or no figure). */
+export function srcText(s: Side | null | undefined): string {
+  if (!s || s.net == null || !s.src) return "";
+  return s.src === "nsdl" && s.rep ? `NSDL, reported ${dshort(s.rep)}` : SRC_SHORT[s.src];
+}
+/** Sessions per source, for each side, over some days (the client-side twin of the server's `mix`). */
+export function mixOf(days: FlowDay[]): Mix {
+  const out: Mix = { fii: {}, dii: {} };
+  for (const d of days) for (const k of ["fii", "dii"] as const) { const s = d[k]; if (s?.net != null && s.src) out[k][s.src] = (out[k][s.src] ?? 0) + 1; }
+  return out;
+}
+const countText = (m: Partial<Record<Src, number>>) => (["nse", "nsdl", "manual"] as const).filter((k) => m[k]).map((k) => `${m[k]} ${SRC_SHORT[k]}`).join(", ");
+/** "18 NSE provisional, 2 NSDL" when both sides agree, else "FII …; DII …"; "" when the payload says nothing about sources. */
+export function mixText(m: Mix | null | undefined): string {
+  if (!m) return "";
+  const f = countText(m.fii), d = countText(m.dii);
+  if (!f && !d) return "";
+  return f === d ? f : [f && `FII ${f}`, d && `DII ${d}`].filter(Boolean).join("; ");
+}
+/** The one-line label of a total over some days: "Sum of 30 sessions, 19 Oct to 4 Dec 2026 · 28 NSE provisional, 2 NSDL". */
+export function sumText(days: FlowDay[]): string {
+  if (!days.length) return "";
+  const span = days.length === 1 ? dshort(days[0].d) : `${dateIN(days[0].d, { day: "numeric", month: "short" })} to ${dshort(days[days.length - 1].d)}`;
+  const m = mixText(mixOf(days));
+  return `Sum of ${days.length.toLocaleString("en-IN")} session${days.length === 1 ? "" : "s"}, ${span}${m ? ` · ${m}` : ""}`;
+}
 /** The one sentence that says where the daily DII series begins (derived from the data, never typed in). */
 export const longDay = (iso: string) => dateIN(iso, { day: "numeric", month: "short", year: "numeric" });
 export const diiFeedText = (from: string | null | undefined) => (from ? `DII daily figures start on ${longDay(from)}.` : "No daily DII figures are available yet.");   // task #311
@@ -254,8 +283,9 @@ export function sortDays(days: FlowDay[], key: SortKey, asc: boolean): FlowDay[]
 }
 export function toCsv(days: FlowDay[]): string {
   const c = (v: number | null | undefined) => (v == null ? "" : String(v));
-  const rows = days.map((d) => [d.d, c(d.fii.buy), c(d.fii.sell), c(d.fii.net), c(d.dii?.buy), c(d.dii?.sell), c(d.dii?.net), c(combined(d))].join(","));
-  return ["Date,FII buy (Rs crore),FII sell (Rs crore),FII net (Rs crore),DII buy (Rs crore),DII sell (Rs crore),DII net (Rs crore),Combined net (Rs crore)", ...rows].join("\n") + "\n";
+  const src = (s: Side | null | undefined) => (s?.net == null || !s.src ? "" : s.src === "nsdl" && s.rep ? `NSDL (reported ${s.rep})` : SRC_SHORT[s.src]);   // task #564
+  const rows = days.map((d) => [d.d, c(d.fii.buy), c(d.fii.sell), c(d.fii.net), c(d.dii?.buy), c(d.dii?.sell), c(d.dii?.net), c(combined(d)), src(d.fii), src(d.dii)].join(","));
+  return ["Date (trade day),FII buy (Rs crore),FII sell (Rs crore),FII net (Rs crore),DII buy (Rs crore),DII sell (Rs crore),DII net (Rs crore),Combined net (Rs crore),FII source,DII source", ...rows].join("\n") + "\n";
 }
 
 // ------------------------------------------------------------------------------------------------------------- plain-language summary
@@ -293,7 +323,8 @@ export function summarize(f: Flows): string[] {
     out.push(s + ".");
   }
   if (f.last30.fii != null) {
-    let s = `Over the last ${f.last30.days} sessions FIIs were net ${verb(f.last30.fii, "buyers", "sellers")} of ${money(f.last30.fii)}`;
+    const span = f.last30.from && f.last30.to ? ` (${dateIN(f.last30.from, { day: "numeric", month: "short" })} to ${dshort(f.last30.to)}, the sum of each session's net)` : "";
+    let s = `Over the last ${f.last30.days} sessions${span} FIIs were net ${verb(f.last30.fii, "buyers", "sellers")} of ${money(f.last30.fii)}`;
     if (f.last30.dii != null) s += ` and DIIs net ${verb(f.last30.dii, "buyers", "sellers")} of ${money(f.last30.dii)}`;
     out.push(s + ".");
   }

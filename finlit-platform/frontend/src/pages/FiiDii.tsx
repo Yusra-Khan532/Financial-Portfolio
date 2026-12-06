@@ -13,6 +13,7 @@ import { useFlows, type Flows, type FlowDay, type Period, type Side, type Streak
 import {
   RANGES, absorption, longDay, togetherWords, ageLabel, availability, combined, diiFeedText, windowText, commonSpan, gapText, corrWords, cumulative, diiGap, diiState, filterDays, grp, indexCorrelation, inr, isRange, level, monthGrid,
   movingAverage, netOf, percentileOf, perDay, rangeRows, sinceMonths, sortDays, splitOf, summarize, toCsv, topRuns, totalSince, type RangeKey, type SideKey, type SortKey,
+  mixOf, mixText, srcText, sumText,
 } from "../lib/flowsMath";
 import { BarChart, CAL_LEGEND, CalendarHeat, LineChart } from "../components/FlowsCharts";
 import "../styles/flows.css";
@@ -30,12 +31,13 @@ type Ctx = { f: Flows; st: "full" | "partial" | "none"; range: RangeKey; setRang
 
 // ------------------------------------------------------------------------------------------------------------- latest session
 function SideFig({ name, s, word }: { name: string; s: Side | null; word: string }) {
-  const n = s?.net ?? null;
+  const n = s?.net ?? null, src = srcText(s);
   return (
     <div className="fl-fig">
       <div className="l"><span>{name}</span><span>{n == null ? "" : n > 0 ? "Net bought" : n < 0 ? "Net sold" : "Flat"}</span></div>
       <b className={"big " + tone(n)}>{n == null ? "—" : <>{arrow(n)}{inr(n, { sign: true })}</>}</b>
       <div className="w" style={{ color: "var(--muted)" }}>{word}</div>
+      {src && <div className="fl-srcl">Source: {src}</div>}
       <div className="g"><span>Buy <b>{inr(s?.buy ?? null)}</b></span><span>Sell <b>{inr(s?.sell ?? null)}</b></span></div>
     </div>
   );
@@ -57,7 +59,7 @@ function Latest({ f, st }: Pick<Ctx, "f" | "st">) {
           <div className="fl-split-b" aria-hidden="true"><i className={sp.left.side} style={{ width: `${sp.left.pct}%` }} /><i className={sp.right.side} style={{ width: `${sp.right.pct}%` }} /></div>
         </div>
       ) : st === "none" ? <p className="fl-na" style={{ marginTop: 14 }}>{NO_DII}</p> : null}
-      <p className="fl-foot">Provisional end-of-day figures in ₹ crore. Net = buy − sell. Green and ▲ is buying, red and ▼ is selling.</p>
+      <p className="fl-foot">Provisional end-of-day figures for the trade day, in ₹ crore, cash market (trades on the exchanges; IPO and QIP allotments are not included). Net = buy − sell. Green and ▲ is buying, red and ▼ is selling.{f.coverage.awaited?.length ? ` Not shown yet: ${f.coverage.awaited.map((d) => longDay(d)).join(", ")}. ${f.coverage.awaitedReason ?? ""}` : ""}</p>
     </section>
   );
 }
@@ -109,7 +111,7 @@ function Activities({ f, st, range, setRange, view, setView }: Ctx) {
         <span><i style={{ background: "var(--gold)" }} />Overall (FII + DII, only sessions with both): {windowText(av.both)}</span></> : <span>{side === "fii" ? "FII" : "DII"}: {windowText(side === "fii" ? av.fii : av.dii)}</span>}
         {st === "partial" && av.dii && av.dii.n < rows.length && <b>{diiFeedText(feedFrom)}</b>}</p>}
       <p className="fl-sum" aria-label="Totals for the range">
-        <span>{rows.length} sessions · {rows.length ? `${dateIN(rows[0].d, { day: "numeric", month: "short", year: "numeric" })} to ${dateIN(rows[rows.length - 1].d, { day: "numeric", month: "short", year: "numeric" })}` : ""}</span>
+        <span>{rows.length} sessions · {rows.length ? `${dateIN(rows[0].d, { day: "numeric", month: "short", year: "numeric" })} to ${dateIN(rows[rows.length - 1].d, { day: "numeric", month: "short", year: "numeric" })}` : ""}{mixText(mixOf(rows)) ? ` · sums of the daily nets; ${mixText(mixOf(rows))}` : ""}</span>
         <span>FII{st !== "none" && gapDays > 0 ? " (whole range)" : ""} <b className={tone(tot("fii"))}>{inr(tot("fii"), { sign: true })}</b></span>
         {st !== "none" && !gapDays && <><span>DII <b className={tone(tot("dii"))}>{inr(tot("dii"), { sign: true })}</b></span><span>Overall <b className={tone(both?.overall)}>{inr(both?.overall, { sign: true })}</b></span></>}
         {st !== "none" && gapDays > 0 && both && <span className="fl-sum-b"><em>Where DII exists, {short(both.from)} to {short(both.to)} ({both.n} sessions{both.gaps.length ? `; ${gapText(both.gaps)}` : ""}):</em> FII <b className={tone(both.fii)}>{inr(both.fii, { sign: true })}</b> · DII <b className={tone(both.dii)}>{inr(both.dii, { sign: true })}</b> · Overall <b className={tone(both.overall)}>{inr(both.overall, { sign: true })}</b></span>}
@@ -161,7 +163,8 @@ function DayDetail({ f, day }: { f: Flows; day: string }) {
   const pf = percentileOf(f.days, "fii", d.fii.net), pd = percentileOf(f.days, "dii", d.dii?.net ?? null);
   const box = (name: string, s: Side | null, p: ReturnType<typeof percentileOf>) => (
     <div><span>{name}</span><b className={tone(s?.net)}>{s?.net == null ? "—" : <>{arrow(s.net)}{inr(s.net, { sign: true })}</>}</b>
-      <small>{s ? `Buy ${inr(s.buy)} · Sell ${inr(s.sell)}` : name.startsWith("DII") && diiGap(d.d, f.coverage.diiPublishedFrom) === "unpublished" ? `Not published: the official DII report begins ${longDate(f.coverage.diiPublishedFrom!)}` : "No figure published"}</small>
+      <small>{s && s.net != null ? `Buy ${inr(s.buy)} · Sell ${inr(s.sell)}` : name.startsWith("DII") && diiGap(d.d, f.coverage.diiPublishedFrom) === "unpublished" ? `Not published: the official DII report begins ${longDate(f.coverage.diiPublishedFrom!)}` : d.gap ? `No figure yet: ${d.gap.replace(/^no figure yet: /, "")}` : "No figure published"}</small>
+      {srcText(s) && <small>Source: {srcText(s)}</small>}
       {p && <small>{s!.net! < 0 ? "Selling" : "Buying"} bigger than {p.pct.toFixed(0)}% of sessions</small>}</div>);
   const c = combined(d);
   return (
@@ -275,9 +278,9 @@ function Monthly({ f, st }: Ctx) {
         <thead><tr><th scope="col">Year</th>{MONTHS.map((m) => <th key={m} scope="col">{m}</th>)}<th scope="col">Year</th></tr></thead>
         <tbody>{g.years.map((y) => { const t = g.total(y); return (
           <tr key={y}><th scope="row">{y}</th>
-            {MONTHS.map((_, m) => { const v = g.cell(y, m); return v == null ? <td key={m} className="na" title="no figure">·</td> : <td key={m} data-l={level(v, g.maxAbs)} title={`${MONTHS[m]} ${y}: ${v > 0 ? "net buying " : v < 0 ? "net selling " : ""}${inr(v, { sign: true })}`}>{compactCr(v, true)}</td>; })}
+            {MONTHS.map((_, m) => { const v = g.cell(y, m), b = monthBasis(f, y, m); return v == null ? <td key={m} className="na" title={b ? `${MONTHS[m]} ${y}: no total. ${b}` : "no figure"}>·</td> : <td key={m} data-l={level(v, g.maxAbs)} title={`${MONTHS[m]} ${y}: ${v > 0 ? "net buying " : v < 0 ? "net selling " : ""}${inr(v, { sign: true })}${b ? `. ${b}` : ""}`}>{compactCr(v, true)}</td>; })}
             <td className={"tot " + tone(t)} title={`${y}: ${inr(t, { sign: true })}`}>{t == null ? "·" : <>{arrow(t)}{compactCr(t, true)}</>}</td></tr>); })}</tbody></table></div>
-      <p className="fl-foot">The current year is partial. Hover or focus a cell for the exact amount.</p>
+      <p className="fl-foot">Each month is the sum of its sessions' daily net figures, by trade date, in the cash market. The current year is partial. Hover or focus a cell for the exact amount, the sessions it sums and where their figures come from; the month check against NSE is under Sources and method.</p>
     </section>
   );
 }
@@ -289,7 +292,7 @@ function Periods({ f, st }: Ctx) {
   const pa = ps.find((p) => p.key === a) || ps[0], pb = ps.find((p) => p.key === b) || ps[0];
   const mx = Math.max(1, ...ps.flatMap((p) => [Math.abs(perDay(p, "fii") ?? 0), Math.abs(perDay(p, "dii") ?? 0)]));
   const card = (p: Period) => (
-    <div><h3>{p.label}</h3><small>{dateIN(p.from, { day: "numeric", month: "short" })} to {dateIN(p.to, { day: "numeric", month: "short", year: "numeric" })} · {p.days} sessions</small>
+    <div><h3>{p.label}</h3><small>{dateIN(p.from, { day: "numeric", month: "short" })} to {dateIN(p.to, { day: "numeric", month: "short", year: "numeric" })} · {p.days} sessions{mixText(p.mix) ? ` · ${mixText(p.mix)}` : ""}</small>
       <dl><div><dt>FII net</dt><dd className={tone(p.fii)}>{inr(p.fii, { sign: true })}</dd></div><div><dt>FII per session</dt><dd>{inr(perDay(p, "fii"), { sign: true })}</dd></div>
         {st !== "none" && <><div><dt>DII net</dt><dd className={tone(p.diiNet)}>{inr(p.diiNet, { sign: true })}</dd></div><div><dt>DII per session</dt><dd>{inr(perDay(p, "dii"), { sign: true })}</dd></div></>}
         {st !== "none" && p.diiNet == null && p.common && <div><dt>Where DII exists ({dateIN(p.common.from, { day: "numeric", month: "short" })} to {dateIN(p.common.to, { day: "numeric", month: "short", year: "numeric" })}, {p.common.days} sessions)</dt><dd>FII {inr(p.common.fii, { sign: true })} · DII {inr(p.common.dii, { sign: true })} · Overall {inr(p.common.overall, { sign: true })}</dd></div>}
@@ -298,12 +301,12 @@ function Periods({ f, st }: Ctx) {
   return (
     <section className="fl-panel" aria-labelledby="flPer">
       <div className="fl-ph"><h2 id="flPer">Compare periods</h2></div>
-      <p className="fl-note">Pick any two periods. Periods differ in length, so the per-session average is shown too. A DII total is given only when every session in the period has a DII figure; where the period starts before the DII report does, the DII figure beside it covers only the sessions from {f.coverage.diiPublishedFrom ? dateIN(f.coverage.diiPublishedFrom, { day: "numeric", month: "short", year: "numeric" }) : "its first day"}, and says so.</p>
+      <p className="fl-note">Each total is the sum of the daily net figures of the sessions it names (trade dates, cash market). Pick any two periods. Periods differ in length, so the per-session average is shown too. A DII total is given only when every session in the period has a DII figure; where the period starts before the DII report does, the DII figure beside it covers only the sessions from {f.coverage.diiPublishedFrom ? dateIN(f.coverage.diiPublishedFrom, { day: "numeric", month: "short", year: "numeric" }) : "its first day"}, and says so.</p>
       <div className="fl-pick">{sel(a, setA, "Period A")}{sel(b, setB, "Period B")}</div>
       <div className="fl-cmp">{card(pa)}{card(pb)}</div>
       <div className="fl-tw"><table className="fl-t"><thead><tr><th scope="col" className="fp-l">Period</th><th scope="col" className="fl-hide-sm">Sessions</th><th scope="col">FII net</th>{st !== "none" && <th scope="col">DII net</th>}<th scope="col" className="fl-hide-sm">FII per session</th></tr></thead>
         <tbody>{ps.map((p) => (
-          <tr key={p.key}><th scope="row" className="fp-l">{p.label}</th><td className="fl-hide-sm">{p.days}</td>
+          <tr key={p.key} title={p.basis}><th scope="row" className="fp-l">{p.label}</th><td className="fl-hide-sm">{p.days}</td>
             <td className={tone(p.fii)}>{arrow(p.fii)}{inr(p.fii, { sign: true })}</td>{st !== "none" && <td className={tone(p.diiNet)} title={p.diiNet == null && p.common ? `DII exists for ${p.common.days} of ${p.days} sessions, from ${p.common.from}; over those: FII ${inr(p.common.fii, { sign: true })}, DII ${inr(p.common.dii, { sign: true })}` : undefined}>{arrow(p.diiNet)}{inr(p.diiNet, { sign: true })}{p.diiNet == null && p.common ? <small className="fl-since"> {inr(p.common.dii, { sign: true })} since {dateIN(p.common.from, { day: "numeric", month: "short" })}</small> : null}</td>}
             <td className="fl-hide-sm">{inr(perDay(p, "fii"), { sign: true })}<i className="fl-dv" style={{ width: `${Math.max(2, (Math.abs(perDay(p, "fii") ?? 0) / mx) * 60)}px`, background: (p.fii ?? 0) >= 0 ? "var(--gain)" : "var(--loss)" }} /></td></tr>))}</tbody></table></div>
     </section>
@@ -362,14 +365,14 @@ function DayTable({ f, st }: Ctx) {
         <span className="fl-foot" style={{ margin: 0 }} aria-live="polite">{rows.length.toLocaleString("en-IN")} of {f.days.length.toLocaleString("en-IN")} sessions · ₹ crore</span></div>
       <div className="fl-tw"><table className="fl-t"><thead><tr>{th("d", "Date")}<th scope="col" className="fl-hide-sm">FII buy</th><th scope="col" className="fl-hide-sm">FII sell</th>{th("fii", "FII net")}{st !== "none" && <><th scope="col" className="fl-hide-sm">DII buy</th><th scope="col" className="fl-hide-sm">DII sell</th>{th("dii", "DII net")}{th("all", "Combined")}</>}</tr></thead>
         <tbody>{rows.slice(0, n).map((d: FlowDay) => { const c = combined(d); return (
-          <tr key={d.d}><th scope="row">{dateIN(d.d, { weekday: "short", day: "numeric", month: "short", year: "numeric" })}</th>
+          <tr key={d.d}><th scope="row">{dateIN(d.d, { weekday: "short", day: "numeric", month: "short", year: "numeric" })}{dayFrom(d) && <small className="fl-srcl">{dayFrom(d)}</small>}</th>
             <td className="fl-hide-sm">{d.fii.buy == null ? "—" : grp(d.fii.buy)}</td><td className="fl-hide-sm">{d.fii.sell == null ? "—" : grp(d.fii.sell)}</td>
             <td className={tone(d.fii.net)}>{d.fii.net == null ? "—" : <>{arrow(d.fii.net)}{neg(d.fii.net)}{grp(d.fii.net)}</>}</td>
             {st !== "none" && <><td className="fl-hide-sm">{d.dii?.buy == null ? "—" : grp(d.dii.buy)}</td><td className="fl-hide-sm">{d.dii?.sell == null ? "—" : grp(d.dii.sell)}</td>
               <td className={tone(d.dii?.net)}>{d.dii?.net == null ? "—" : <>{arrow(d.dii.net)}{neg(d.dii.net)}{grp(d.dii.net)}</>}</td><td className={tone(c)}>{c == null ? "—" : <>{arrow(c)}{neg(c)}{grp(c)}</>}</td></>}</tr>); })}</tbody></table></div>
       {rows.length === 0 && <p className="fl-empty">No session matches "{q}".</p>}
       {rows.length > n && <div className="fl-more"><button type="button" className="btn" onClick={() => setN(n + 40)}>Show 40 more</button><button type="button" className="btn" onClick={() => setN(rows.length)}>Show all {rows.length.toLocaleString("en-IN")}</button></div>}
-      <p className="fl-foot">Click a column heading to sort. The CSV holds the whole history, not just the rows matching your search; a blank means the figure was not published.</p>
+      <p className="fl-foot">Dates are trade days. Under each date: where its figures come from (NSE's provisional report, or NSDL's figure for the same trades, reported the next working day). Click a column heading to sort. The CSV holds the whole history with each figure's source, not just the rows matching your search; a blank means the figure was not published.</p>
     </section>
   );
 }
@@ -383,7 +386,10 @@ function Sources({ f, st }: Ctx) {
       <div className="fl-ph"><h2 id="flSrc">Sources and method</h2>{f.updatedAt && <span className="fl-chip">Refreshed {dateIN(f.updatedAt)}</span>}</div>
       <p className="fl-note">{c.sessions.toLocaleString("en-IN")} sessions{c.from && c.to ? ` from ${dateIN(c.from)} to ${dateIN(c.to)}` : ""}. {st === "full" ? "DII figures are present for every session." : st === "partial" ? `DII figures exist for ${c.diiSessions.toLocaleString("en-IN")} of them${c.diiFrom ? `, from ${dateIN(c.diiFrom)}` : ""}. ${c.diiReason ?? "The rest are shown as gaps, never as zero."}` : "No DII figures could be obtained from the sources we are allowed to use, so every DII view says so instead of showing a number."}</p>
       <ul>{f.sources.map((s) => (
-        <li key={s.id}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a><span><b className={`fl-badge ${s.status}`}>{STATUS[s.status]}</b>{s.lastDate ? ` · latest ${dateIN(s.lastDate)}` : ""}</span><span>{s.covers}{s.note ? ` ${s.note}` : ""}</span></li>))}</ul>
+        <li key={s.id}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a><span><b className={`fl-badge ${s.status}`}>{STATUS[s.status]}</b>{s.lastDate ? ` · latest ${dateIN(s.lastDate)}` : ""}</span><span>{s.covers}{s.note ? `${/[.!?]$/.test(s.covers ?? "") ? "" : "."} ${s.note}` : ""}</span></li>))}</ul>
+      {f.method && <p className="fl-note"><b>How each figure and total is made.</b> {f.method}</p>}
+      {f.bases && <div className="fl-bases" role="group" aria-label="What each source label means">{(["nse", "nsdl", "manual"] as const).map((k) => f.bases?.[k] && <p key={k}><b>{f.bases[k].label}</b>: {f.bases[k].basis}</p>)}</div>}
+      <Reconcile f={f} />
       <ol className="fl-method">
         <li><b>Net</b> is buy minus sell as published, in ₹ crore, for the cash market. Figures are provisional, end-of-day and can be revised.</li>
         <li><b>FII/FPI</b> are foreign portfolio investors; <b>DII</b> are domestic institutions (mutual funds, insurers, banks and similar).</li>
@@ -395,6 +401,30 @@ function Sources({ f, st }: Ctx) {
       </ol>
       <p className="fl-foot">{f.disclaimer}{/advice/i.test(f.disclaimer) ? "" : " Information only, not investment advice."} <Link to="/macro">India macro insights</Link> · <Link to="/screener">Screen companies</Link></p>
     </section>
+  );
+}
+
+// ------------------------------------------------------------------------------------------------------------- source and basis (task #564)
+const monthBasis = (f: Flows, y: string, m: number) => f.monthly.find((x) => x.m === `${y}-${String(m + 1).padStart(2, "0")}`)?.basis ?? "";
+/** Under a date in the day table: "NSE provisional", or the sources of each side when they differ. */
+function dayFrom(d: FlowDay): string {
+  if (d.gap) return "No figure yet";
+  const a = srcText(d.fii), b = srcText(d.dii);
+  return !a && !b ? "" : a === b || !b ? a : !a ? `DII: ${b}` : `FII: ${a} · DII: ${b}`;
+}
+function Reconcile({ f }: { f: Flows }) {
+  const r = f.reconcile;
+  if (!r?.length) return null;
+  return (
+    <div className="fl-rec" aria-labelledby="flRecon">
+      <h3 id="flRecon">Month check against NSE</h3>
+      <p className="fl-note">NSE publishes a provisional FII/DII figure for each trade day. A month whose sessions are all NSE's own figures adds up to NSE's published month; any other session is listed, with where its figure comes from, so a difference from NSE's or a news figure for the month can be traced. NSDL's own monthly FPI figure is dated by reporting day and can include IPO and QIP allotments, so it differs from both.</p>
+      <ul className="fl-rec-l">{r.slice(0, 6).map((x) => (
+        <li key={x.m}>
+          <div className="fl-rec-h"><b>{dateIN(`${x.m}-01`, { month: "long", year: "numeric" })}</b><span className={x.matchesNse ? "gain" : ""}>{x.matchesNse ? `All ${x.sessions} NSE provisional` : `${x.sessions - x.other.length} of ${x.sessions} NSE provisional`}</span></div>
+          <div className="fl-rec-v"><span>FII <b className={tone(x.fii)}>{inr(x.fii, { sign: true })}</b></span><span>DII <b className={tone(x.dii)}>{inr(x.dii, { sign: true })}</b></span></div>
+          <p>{x.note}</p></li>))}</ul>
+    </div>
   );
 }
 
@@ -432,7 +462,8 @@ export function FiiDiiPage() {
           <div className="fl-top"><Latest f={f} st={st} />
             <div className="fl-side"><StreakCard title="FII streak" s={f.streaks.fii} avail /><StreakCard title="DII streak" s={f.streaks.dii} avail={st !== "none"} />
               <div className="fl-panel fl-st"><h2>Last {f.last30.days} sessions · net flows</h2>
-                <div className="fl-30"><div><span>FII</span><b className={tone(f.last30.fii)}>{f.last30.fii == null ? "—" : <>{arrow(f.last30.fii)}{inr(f.last30.fii, { sign: true })}</>}</b></div><div><span>DII</span>{f.last30.dii == null ? <b>—</b> : <b className={tone(f.last30.dii)}>{arrow(f.last30.dii)}{inr(f.last30.dii, { sign: true })}</b>}</div></div></div></div></div>
+                <div className="fl-30"><div><span>FII</span><b className={tone(f.last30.fii)}>{f.last30.fii == null ? "—" : <>{arrow(f.last30.fii)}{inr(f.last30.fii, { sign: true })}</>}</b></div><div><span>DII</span>{f.last30.dii == null ? <b>—</b> : <b className={tone(f.last30.dii)}>{arrow(f.last30.dii)}{inr(f.last30.dii, { sign: true })}</b>}</div></div>
+                <p className="fl-srcl" title={f.last30.basis}>{sumText(f.days.slice(-f.last30.days))}{f.last30.fii == null && f.days.slice(-f.last30.days).some((d) => d.gap) ? ". No total while a session has no figure yet." : ""}</p></div></div></div>
           {summary.length > 0 && <section className="fl-panel fl-say" aria-labelledby="flSay"><div className="fl-ph"><h2 id="flSay">What the numbers say</h2><span className="fl-chip">Automatic reading · describes the past only</span></div><ul>{summary.map((s) => <li key={s}>{s}</li>)}</ul></section>}
           <Activities {...ctx} />
           <Calendars {...ctx} />

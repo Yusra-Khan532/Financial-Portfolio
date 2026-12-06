@@ -157,3 +157,12 @@ button.fl-chip { cursor: pointer; color: var(--text); } button.fl-chip:hover { b
 .fl-cal.fit .fl-cal-m { margin-bottom: 4px; }
 .fl-cal.fit .fl-cal-g { grid-template-rows: repeat(5, var(--fl-rh)); } .fl-cal.fit .fl-cal-wd { grid-template-rows: repeat(5, var(--fl-rh)); }
 .fl-cal.fit .fl-cell { aspect-ratio: auto; height: 100%; border-radius: var(--ui-r-mark); }
+/* task #564: where each figure comes from and what each total sums */
+.fl-srcl { display: block; margin: 4px 0 0; font-size: var(--fs-12); font-weight: 400; color: var(--faint); line-height: 1.4; }
+.fl-bases { margin: 10px 0 14px; color: var(--muted); font-size: var(--fs-13); line-height: 1.5; display: grid; gap: 6px; } .fl-bases p { margin: 0; } .fl-bases b { color: var(--ink); }
+.fl-rec { margin: 16px 0; } .fl-rec h3 { margin: 0 0 6px; font-size: var(--fs-14); }
+.fl-rec-l { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.fl-rec-l > li { padding: 10px 12px; border-radius: var(--r-ctl); background: var(--s2); min-width: 0; overflow-wrap: anywhere; }
+.fl-rec-h, .fl-rec-v { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; font-size: var(--fs-13); }
+.fl-rec-h span { color: var(--muted); } .fl-rec-h span.gain { color: var(--gain); } .fl-rec-v { margin-top: 4px; color: var(--muted); }
+.fl-rec-l p { margin: 6px 0 0; font-size: var(--fs-12); color: var(--muted); line-height: 1.45; }
