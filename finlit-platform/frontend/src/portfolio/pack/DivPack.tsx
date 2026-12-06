@@ -10,6 +10,7 @@ import { Insights, More } from "./EquityPack";
 import { averageLinkage, divKeyCards, effective, groupCard, heatOf, looserFamilies, pairsOf, sameVsDiff, sectorCards, sizeCards, sizeFigures, tiesOf, two, whereGrid, SIZES3, type Level, type Size3 } from "../../lib/eqDiv";
 import type { PageObject } from "../types";
 import "./div-pack.css";
+import { Icon } from "../../lib/icons";
 
 /** A cell's shade: deeper with a closer link (0 to 1). Task #388 (file 36, F3): its figure takes the ink that reads better on that shade, dark #10201c or
  *  white, worked out for the light and the dark heat colours (--eqd-ink-l, --eqd-ink-d; div385.css picks one by theme). */
@@ -40,7 +41,7 @@ export function WideBox({ title, children }: { title: string; children: ReactNod
         {(wide || big) && <button type="button" className="eqd-xbtn" onClick={() => setBig(!big)}>{big ? "Close ✕" : "Expand ⤢"}</button>}
       </div>
       <div ref={box} className="eqd-wide-box" tabIndex={0} role="region" aria-label={title} onScroll={(e) => { const el = e.currentTarget; const m = el.scrollWidth - el.clientWidth; setPos(m > 0 ? (el.scrollLeft / m) * 100 : 0); }}>{children}</div>
-      {wide && !big && <label className="eqd-slide"><span className="sr-only">Scroll {title} sideways</span><span aria-hidden="true">◀</span><input type="range" min={0} max={100} value={Math.round(pos)} onChange={(e) => slide(+e.target.value)} /><span aria-hidden="true">▶</span></label>}
+      {wide && !big && <label className="eqd-slide"><span className="sr-only">Scroll {title} sideways</span><Icon name="chevronLeft" inline /><input type="range" min={0} max={100} value={Math.round(pos)} onChange={(e) => slide(+e.target.value)} /><Icon name="chevronRight" inline /></label>}
     </div>
   );
 }

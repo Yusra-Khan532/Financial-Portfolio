@@ -69,7 +69,8 @@ describe("S: the Stock screener's three tabs", () => {
   it("Your rules · Ready-made · ✦ Custom ratio; the arrow keys, Home and End move and select", () => {
     render(<Tabs />);
     const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((t) => t.textContent)).toEqual(["Your rules", "Ready-made", "✦Custom ratio"]);
+    expect(tabs.map((t) => t.textContent)).toEqual(["Your rules", "Ready-made", "Custom ratio"]);
+    expect(tabs[2].querySelector(".xsp-spark svg.ico")).not.toBeNull();   // task #542 item 29: the site's spark icon in place of a typed ✦
     expect(tabs[0].getAttribute("aria-selected")).toBe("true");
     expect(tabs[1].getAttribute("title")).toBe("26 ready-made screens");
     expect(tabs[2].className).toContain("xsp-t-ratio");

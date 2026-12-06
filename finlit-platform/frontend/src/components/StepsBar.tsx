@@ -7,6 +7,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import "../styles/steps-bar.css";
 import { SECTION_BAR_MIN } from "../lib/nav";
 import { foldAnchor, revealAndScroll } from "./PhoneFold";
+import { Icon } from "../lib/icons";
 
 export type StepSection = { id: string; label: string };
 export type Step = { id: string; n: number; title: string; line?: string; sections: StepSection[]; /** task #277: a section the member has not seen (Key figures, What changed) carries a dot */ dot?: boolean };
@@ -109,7 +110,7 @@ export function StepsBar({ steps, label = "Sections", menu, lead, arrows = false
     <div className={"stb-wrap" + (one ? " stb-one" : "") + (arrows ? " stb-arw" + (edge.l ? " edge-l" : "") + (edge.r ? " edge-r" : "") : "")} style={{ top }}>
       {/* task #277 (QA of 21 Nov, item 13): with the arrows the switcher sits before the scrolling steps, not pinned over them (it hid the first steps) */}
       {arrows && lead && stuck && <div className="stb-lead sw-host x-sw-on">{lead}</div>}
-      {arrows && (edge.l || edge.r) && <button type="button" className="stb-sl l" aria-label="Earlier steps" disabled={!edge.l} onClick={() => slide(-1)}>‹</button>}
+      {arrows && (edge.l || edge.r) && <button type="button" className="stb-sl l" aria-label="Earlier steps" disabled={!edge.l} onClick={() => slide(-1)}><Icon name="chevronLeft" inline /></button>}
       <nav className={"stb sw-host" + (stuck && lead && !arrows ? " x-sw-on" : "")} ref={bar} aria-label={label}>
         {!arrows && lead}
         {one ? <button type="button" className="stb-all" aria-pressed={step === "all"} onClick={() => onStep!("all")}>
@@ -129,7 +130,7 @@ export function StepsBar({ steps, label = "Sections", menu, lead, arrows = false
           </span>
         ))}
       </nav>
-      {arrows && (edge.l || edge.r) && <button type="button" className="stb-sl r" aria-label="More steps" disabled={!edge.r} onClick={() => slide(1)}>›</button>}
+      {arrows && (edge.l || edge.r) && <button type="button" className="stb-sl r" aria-label="More steps" disabled={!edge.r} onClick={() => slide(1)}><Icon name="chevronRight" inline /></button>}
       {open && (
         <div className="stb-pop" id={popId} ref={pop} role="dialog" aria-label="All sections">
           {menu ? menu.map((g) => (

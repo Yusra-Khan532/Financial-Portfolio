@@ -215,7 +215,7 @@ describe("Stocks: the ticker rule (K1) and one stock cell (G3)", () => {
     fireEvent.mouseEnter(a);
     const card = document.getElementById(a.getAttribute("aria-describedby")!)!;
     expect(card.getAttribute("role")).toBe("tooltip");
-    expect([...card.children].map((c) => c.textContent)).toEqual(["S0", "Stock 0", "Realty · Alpha", "+60.0% in 6 months · Top quarter · Leader", "Opens the company report ↗"]);
+    expect([...card.children].map((c) => c.textContent)).toEqual(["S0", "Stock 0", "Realty · Alpha", "+60.0% in 6 months · Top quarter · Leader", "Opens the company report "]);
     fireEvent.mouseLeave(a);
     expect(document.querySelector(".spx-hc")).toBeNull();
     act(() => a.focus());

@@ -90,7 +90,7 @@ describe("IpoPage, the compact layout (task #307, developer file 17 v2)", () => 
     expect([...b.querySelectorAll(".na dd")].map((d) => d.textContent)).toEqual(["—", "—", "—", "—", "—", "—", "—"]);
     expect(within(r).getByText("₹15,000")).toBeTruthy(); expect(within(r).getByText("6.10x")).toBeTruthy();
     expect(within(r).getByRole("button", { name: "Details: Rich Foods Limited" }).textContent).toBe("Details →");
-    expect(within(r).getByRole("link", { name: "Full IPO report: Rich Foods Limited" }).textContent).toBe("Full report ↗");
+    expect(within(r).getByRole("link", { name: "Full IPO report: Rich Foods Limited" }).textContent).toBe("Full report ");
   });
   it("Listed in the last 30 days: a table, newest first, a link to the second view; the company name links to the IPO report", () => {
     const old = mk({ id: 5, name: "OLD LISTING LIMITED", status: "listed", openDate: "2026-08-01", closeDate: "2026-08-05", listingDate: "2026-08-10", priceHigh: 50, listingPrice: 40, recordId: 77 });

@@ -15,3 +15,13 @@
   body:has(.top:not(.top--tool) .avw) .avw-all { display: flex; padding: 4px 16px; }
   body:has(.top:not(.top--tool) .avw) .avw-mob { display: inline-flex; }
 }
+/* Task #542 (item 41): on a screen under 760 px the "View: Everything (admin)" strip took 60 px under the header on every page. The switch is in the account
+   part of the phone's Menu there (.ma-avw, admins only; the header's account button is not drawn under 860 px). While a plan is previewed the strip stays,
+   saying so, with Back to everything. */
+.avw.avw-acct, .ma-row.ma-avw { display: none; }
+@media (max-width: 759px) {
+  .avw-strip.avw-all { display: none; }
+  .avw-strip .avw-mob { display: none; }
+  .ma-row.ma-avw { display: flex; }
+  .avw.avw-acct { display: inline-flex; margin-left: auto; }
+}

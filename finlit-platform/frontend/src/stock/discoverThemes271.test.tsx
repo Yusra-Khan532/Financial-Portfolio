@@ -67,7 +67,7 @@ describe("20a: the header's themes", () => {
   it("a company Discover has not placed: the Not placed line and a link to Discover; task #532 (dev-44c P6): the short card, not no card", () => {
     mount(<><ThemeChips symbol="TECHM" name="Infosys Ltd" /><BuildCard symbol="TECHM" name="Infosys Ltd" /></>, null);
     expect(screen.getByRole("navigation", { name: "Discover themes" }).textContent)
-      .toBe("Discover themesInfosys is not in a Discover theme yet. Discover places a company from the words of its newest investor presentation. Open Discover ↗");
+      .toBe("Discover themesInfosys is not in a Discover theme yet. Discover places a company from the words of its newest investor presentation. Open Discover ");
     expect(document.getElementById("dth-card")).toBeNull();      // the header's "What it says ↓" is not drawn, so nothing links to an id
     const card = document.querySelector(".dtc-none")!;
     expect(card.className).toBe("card dth-card dtc dtc-none biz-dsc");
@@ -96,7 +96,7 @@ describe("20b: What it is building", () => {
     expect(card.querySelector("dl.dtc-ctx")).toBeNull();   // developer file 47: the four theme figures are not drawn (founder, 27 Nov 2026)
     expect(card.querySelector(".dtc-check")!.textContent).toBe("What to check: Look for quantified revenue contribution, order value and management commentary. A theme word alone is not proof of real business.");
     expect(screen.getByRole("link", { name: /See the theme in Discover/ }).getAttribute("href")).toBe("/discover/themes/ai-and-genai?q=Tech+Mahindra");
-    expect(screen.getByRole("link", { name: "Open the presentation ↗" }).getAttribute("href")).toBe("https://example.com/p.pdf");
+    expect(screen.getByRole("link", { name: "Open the presentation" }).getAttribute("href")).toBe("https://example.com/p.pdf");
     expect(card.querySelector(".dth-fine")).toBeNull();                                               // no figures, so no "as on Discover" line
     expect(card.textContent).not.toContain("Information only, not a recommendation.");   // task #311: said once, at the Prism card
   });

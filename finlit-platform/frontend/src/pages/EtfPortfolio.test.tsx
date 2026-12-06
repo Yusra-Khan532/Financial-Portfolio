@@ -326,8 +326,8 @@ describe("19 What changed at the companies inside your ETFs", () => {
     expect(rows.map((r) => r.querySelector(".wc-cow")!.textContent)).toEqual(["Welspun Corp0.36% of your ETFs · SMALL250", "GE Vernova T&D India0.33% of your ETFs · MID150BEES"]);
     expect(rows.map((r) => r.querySelector(".wc-k")!.textContent)).toEqual(["Order win · 3 filings", "Order win"]);   // E8a
     expect(rows.map((r) => r.querySelector(".wc-t")!.textContent!.replace(/New$/, ""))).toEqual(["3 order wins in 90 days · the subjects are in Discover", "1 order win in 90 days · the subjects are in Discover"]);
-    expect(within(rows[0] as HTMLElement).getByRole("link", { name: "Details in Discover ↗" }).getAttribute("href")).toBe("/discover/changes/order?q=Welspun%20Corp");
-    expect(within(rows[1] as HTMLElement).getByRole("link", { name: "Details in Discover ↗" }).getAttribute("href")).toBe("/discover/changes/order?q=GE%20Vernova%20T%26D%20India");
+    expect(within(rows[0] as HTMLElement).getByRole("link", { name: "Details in Discover" }).getAttribute("href")).toBe("/discover/changes/order?q=Welspun%20Corp");
+    expect(within(rows[1] as HTMLElement).getByRole("link", { name: "Details in Discover" }).getAttribute("href")).toBe("/discover/changes/order?q=GE%20Vernova%20T%26D%20India");
     expect(sec.querySelector(".wc-st")!.textContent).toBe("2 new since your last visit on 12 Nov");
     expect(sec.querySelector("details summary")!.textContent).toMatch(/^Not in Discover yet · 2/);   // E10: a closed list
     expect((sec.querySelector("details") as HTMLDetailsElement).open).toBe(false);

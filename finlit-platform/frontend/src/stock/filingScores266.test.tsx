@@ -31,7 +31,7 @@ describe("the three filings, point by point", () => {
     }
     expect(cards[0].querySelector(".fs-dot.big")!.textContent).toBe("67");                 // Tech Mahindra's presentation pages: 67.3
     expect(cards[2].querySelector(".fs-dot.big")!.className).toContain("b-yellow");          // its results pages: 60.7
-    expect(within(cards[0]).getByRole("link", { name: "PDF ↗" }).getAttribute("href")).toContain("nsearchives.nseindia.com");
+    expect(within(cards[0]).getByRole("link", { name: "PDF" }).getAttribute("href")).toContain("nsearchives.nseindia.com");
     // task #328 (developer file 27, C): the scoring rules stay off the page: no method PDF link, no theme weights, no "How the … is made"
     expect(screen.queryByRole("link", { name: /How the scores work/ })).toBeNull();
     expect(document.body.textContent).not.toMatch(/weight \d|is made|method PDF/);
