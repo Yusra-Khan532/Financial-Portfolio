@@ -64,7 +64,7 @@ def test_a_fund_is_not_judged_when_too_small_too_young_or_with_too_few_similar_f
     tiny = series(40, lambda m: 0.012 + (0.2 if m >= date(2026, 9, 1) else 0), seed=5)           # about Rs 80 Cr after its jumps
     assert verdict(group({"tiny": tiny}), "tiny").why == "Not judged: under ₹100 Cr, where one investor can move the fund."
     young = [(m, a) for m, a in series(4000, lambda m: 0.012, seed=6) if m >= date(2026, 1, 1)]
-    assert verdict(group({"young": young}), "young").why == "Not judged yet: 9 of the 12 months of AUM history it needs."
+    assert verdict(group({"young": young}), "young").why == "Not judged yet: 9 of the 12 monthly changes it needs are on file; more months load each night."
     lonely = group({"solo": series(3000, lambda m: 0.01, seed=8)}, n_peers=2, grp="2:3:9", name="Floater Fund")
     assert verdict(lonely, "solo").why == "Not judged: fewer than 4 similar funds in Floater Fund."
 
@@ -166,7 +166,14 @@ async def test_the_aum_history_step_fills_months_newest_first_and_the_watch_flag
         day = await c.fetchval("SELECT day FROM mf_aum_months WHERE month = '2026-11-01'")
         assert day == date(2026, 11, 30)                                                        # the last working day AMFI answers for
         assert await c.fetchval("SELECT count(*) FROM mf_aum_month WHERE month = '2026-11-01'") == 7     # the unknown house is left out
-        assert await c.fetchval("SELECT why FROM mf_aum_watch WHERE fkey = 'fam-osprey'") == "Not judged yet: 6 of the 12 months of AUM history it needs."
+        assert await c.fetchval("SELECT why FROM mf_aum_watch WHERE fkey = 'fam-osprey'") == "Not judged yet: 6 of the 12 monthly changes it needs are on file; more months load each night."
+    # 6 Dec 2026 (rework): a fund not judged yet reads "pending", never "clear", and its report already shows the brief's row of figures
+    cp = await signed_in(app, "aumwatch-pending@example.com", plan="free")
+    wp = (await cp.get("/api/mf/497001/aum-watch")).json()   # a fund the rest of this test does not read (the route keeps each answer for 15 minutes)
+    assert wp["status"] == "pending" and wp["why"].startswith("Not judged yet: 6 of the 12") and wp["monthsLoaded"] == 7 and wp["monthsNeeded"] == 13
+    assert wp["figures"]["monthLabel"] == "Nov 2026" and wp["figures"]["aumCrore"] == wp["series"][-1]["crore"] and wp["figures"]["unusualSince"] is None
+    assert wp["figures"]["chg1"] == round((wp["series"][-1]["crore"] / wp["series"][-2]["crore"] - 1) * 100, 2) and wp["figures"]["chg12"] is None   # 12 months not on file yet
+    await cp.aclose()
     r2 = await A.step_aum_history(pool, None, FakeIdx(), today, get_json=get_json, url_perf="https://x/fundperformance", url_sub="https://x/getsubcategory",
                                   parse=amfi.parse_performance, per_run=12)
     assert "Sep 2025: RuntimeError" in r2["failed"] and r2["status"] == "partial"             # one month failing never stops the others
@@ -182,8 +189,11 @@ async def test_the_aum_history_step_fills_months_newest_first_and_the_watch_flag
     w = (await c.get("/api/mf/497006/aum-watch")).json()
     assert w["status"] == "flag" and w["flag"]["sinceLabel"] == "Aug 2026" and w["source"].startswith("AMFI fund performance")
     assert w["series"][0]["index"] == 100.0 and w["series"][-1]["index"] > 140 and 115 < w["series"][-1]["peerIndex"] < 125
+    f = w["figures"]
+    assert f["unusualSince"] == "Aug 2026" and f["monthLabel"] == "Nov 2026" and f["chg12"] is not None and f["chg3"] > f["chg1"] > 0   # the brief's row: 1, 3, 12 months
     w0 = (await c.get("/api/mf/497000/aum-watch")).json()
     assert w0["status"] == "clear" and w0["why"].startswith("In line: its AUM moved with similar funds (Small Cap Fund)")
+    assert w0["figures"]["unusualSince"] is None and w0["figures"]["aumCrore"] > 0
     assert (await c.get("/api/mf/1/aum-watch")).json() == {"status": "none", "why": "This scheme is not matched to a fund in AMFI's fund-performance list, so its AUM is not watched."}
     await c.aclose()
 
