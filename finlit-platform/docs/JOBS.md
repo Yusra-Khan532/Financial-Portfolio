@@ -184,6 +184,7 @@ The owner wrote, 28 Nov 2026: "use NSDL as the one source for FII/DII and retire
   - NSDL's official figures come every day.
   - A refused NSE step leaves `flows` "partial", which exits as a success: no failure alert, and the other steps' data stays.
 - `macro-outlook` now waits for `macro` and `flows` only. The `flows` freshness check watches `flows` only.
+- **Probe `flows` (task #564, 6 Dec 2026):** after the deploy of task #564 the probe starts `flows` once (at least 30 min apart) until it has read NSDL's own figures for past months (`flows_meta` `nsdl_raw_refill`); then it is quiet. The windows, limits and retries are unchanged.
 
 ## 5. Data-freshness invariants (a job can "succeed" and still leave stale data)
 
