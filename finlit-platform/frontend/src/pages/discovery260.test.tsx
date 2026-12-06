@@ -14,6 +14,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { newSince } from "../lib/nav";
 import type { Board, BoardRow } from "../discovery/model";
 
 const st = vi.hoisted(() => ({ user: { id: 1 } as { id: number } | null, plan: "gold", toast: [] as string[], pagesKept: true }));
@@ -100,7 +101,7 @@ describe("#260: the page and its addresses", () => {
     const h = document.querySelector(".dsc-head")!;
     expect(h.querySelector(".sp-eyebrow")!.textContent).toBe("Research · Find stocks");
     expect(h.querySelector("h1")!.textContent).toBe("Discover");
-    expect(h.querySelector(".dsc-new")!.textContent).toBe("New");
+    expect(h.querySelector(".xsh-h1 > h1 + .dsc-new")?.textContent ?? null).toBe(newSince("2026-11-20") ? "New" : null);   // task #542 items 17 and 38: by the title, 14 days from the day added
     expect(h.querySelector(".xsh-date")!.textContent).toMatch(/^Presentations to 19 Nov 2026 · prices and scores: 19 Nov 2026 close$/);
     const links = [...h.querySelectorAll("a.xsh-link")].map((a) => [a.textContent, a.getAttribute("href")]);
     expect(links).toEqual([["How is a company placed? →", "/discover#faq-discover-1"], ["Does Discover tell me what to buy? →", "/discover#faq-discover-7"]]);

@@ -47,7 +47,7 @@ function PrismBox({ s, why }: { s: WStock; why: string }) {
 function Th({ c, rowSpan, sort, dir, onSort }: { c: Col; rowSpan?: number; sort: string | null; dir: 1 | -1; onSort: (k: string) => void }) {
   if (c.k === "ac") return <th scope="col" rowSpan={rowSpan}><span className="sr-only">Actions</span></th>;
   const cls = c.c?.split(" ") ?? [];
-  const cc = [cls.includes("r") ? "r" : "", cls.includes("wl-dv") ? "wl-dv" : "", c.hw ? "hw" : ""].join(" ").trim() || undefined;
+  const cc = [cls.includes("r") ? "r" : "", cls.includes("wl-dv") ? "wl-dv" : "", c.hw ? "hw" : "", c.k === "co" ? "fp-l" : ""].join(" ").trim() || undefined;   // task #542 (item 10): the Company column is left
   return (
     <th scope="col" rowSpan={rowSpan} className={cc} aria-sort={c.s ? (sort === c.s ? (dir > 0 ? "ascending" : "descending") : "none") : undefined}>
       <span className="wp-th">{c.s ? <button type="button" data-sort={c.s} title={c.title || `Sort by ${c.l || c.t}`} onClick={() => onSort(c.s!)}>{c.t}{sortI}</button> : c.t}
@@ -80,7 +80,7 @@ function Cell({ s, c, p }: { s: WStock; c: Col; p: TableProps }) {
   switch (c.k) {
     case "co": {
       const lg = p.logos.get(s.s);
-      return <td className="c-co"><div className="wp-co">
+      return <td className="c-co fp-l"><div className="wp-co">
         <input type="checkbox" data-cmp={s.s} aria-label={`Select ${s.s} to compare`} checked={p.cmp.has(s.s)} onChange={(e) => p.onCmp(s.s, e.target.checked)} />
         <span className="wl-mono"><Logo src={lg?.logo} name={s.name} kind="stock" size={28} /></span>
         <div className="wl-cn"><span className="wl-sym"><Link to={`/stocks/${encodeURIComponent(s.s)}`}><b>{titleOf({ symbol: s.s, name: s.name })}</b></Link>

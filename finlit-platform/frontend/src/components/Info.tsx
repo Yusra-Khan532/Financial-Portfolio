@@ -2,6 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ownField, placeFloating } from "../lib/floating";
 import type { Glossary } from "../lib/api";
+import { InfoButton } from "./InfoButton";
 
 type PopState = { g: Glossary; anchor: HTMLElement } | null;
 /** Task #418: the width a long explanation opens at when it would not fit whole beside its (i) at the usual 310px. */
@@ -99,9 +100,9 @@ export function Info({ g }: { g?: Glossary | null }) {
   const touch = useRef(false);   // task #398: the press that led to this click was a finger, so the popover stays open until a tap outside it
   if (!g || !g.what) return null;
   return (
-    <button className="info" aria-label={`What is ${g.label}?`} onPointerDown={(e) => { touch.current = e.pointerType === "touch"; }}
+    <InfoButton label={`What is ${g.label}?`} onPointerDown={(e) => { touch.current = e.pointerType === "touch"; }}
       onMouseEnter={(e) => show(g, e.currentTarget)} onMouseLeave={() => show(null)}
       onFocus={(e) => show(g, e.currentTarget)} onBlur={() => show(null)}
-      onClick={(e) => { e.stopPropagation(); show(g, e.currentTarget, touch.current); }}>i</button>
+      onClick={(e) => { e.stopPropagation(); show(g, e.currentTarget, touch.current); }} />
   );
 }

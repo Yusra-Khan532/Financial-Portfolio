@@ -112,18 +112,19 @@ describe("<ExploreTools />", () => {
     expect(dir.querySelectorAll(".xt-badge")).toHaveLength(0);
     for (const c of BUCKETS.flatMap((b) => b.cards)) {
       const a = dir.querySelector(`.xt-tool[href="${c.link}"], .xt-tool[title="${SHORT[c.id]}"]`)!;
-      expect(a.querySelectorAll(".xt-nm .xt-crown").length, c.id).toBe((c.crown === undefined ? c.badge !== "FREE" : c.crown !== false) ? 1 : 0);   // task #208: `crown` overrides
+      expect(a.querySelectorAll(".xt-nm .xt-plan").length, c.id).toBe((c.crown === undefined ? c.badge !== "FREE" : c.crown !== false) ? 1 : 0);   // task #208: `crown` overrides
     }
     for (const el of Array.from(dir.querySelectorAll(".xt-tool"))) {   // visible text: name, figure and the short line only, never the plan word
       const seen = Array.from(el.querySelectorAll("b, .xt-fig")).map((e) => e.textContent).join(" ");
       expect(seen).not.toMatch(/\b(Gold|Silver)\b/);
     }
-    expect(adv.querySelector(".xt-crown")!.textContent).toBe(", Gold plan");
+    expect(adv.querySelector(".xt-plan")!.textContent).toBe(", Gold plan");   // task #542 R3: the crown is gone, its plan text stays for screen readers
+    expect(dir.querySelector(".xt-crown, .xt-nm svg")).toBeNull();
     // task #208: a crown on Chart Builder (free to open, more with Silver) and on the new Correlation Chart; task #283: no Basic Stock Screener row any more
     const row = (name: RegExp) => screen.getAllByRole("link", { name }).find((l) => l.classList.contains("xt-tool"))!;
     expect(screen.queryAllByRole("link", { name: /^Basic Stock Screener/ })).toHaveLength(0);
-    expect(row(/^Chart Builder/).querySelector(".xt-crown")!.textContent).toBe(", free to open, more with every paid plan");
-    expect(row(/^Correlation Chart/).querySelector(".xt-crown")!.textContent).toBe(", Paid plan");
+    expect(row(/^Chart Builder/).querySelector(".xt-plan")!.textContent).toBe(", free to open, more with every paid plan");
+    expect(row(/^Correlation Chart/).querySelector(".xt-plan")!.textContent).toBe(", Paid plan");
     // follow-up: the crown is bound to the name's last word, so a wrapped name never leaves the crown alone on a line
     expect(adv.querySelector(".xt-tail")!.textContent).toBe("Screener, Gold plan");
     expect(adv.querySelector(".xt-nm")!.textContent).toBe("Advanced Stock Screener, Gold plan");
@@ -189,7 +190,7 @@ describe("task #169: Reverse Valuation in Quant Lab", () => {
     expect(within(learn).getByRole("link", { name: /Insights & Blog/ }).getAttribute("href")).toBe("/blog");   // the directory row says Insights & Blog; the card carries the team's title
     expect(within(learn).getByRole("link", { name: /Browser Extension/ }).getAttribute("href")).toBe("/browser-extension");
     const quant = document.querySelector('.xt-row[data-group="quant-lab"]') as HTMLElement;
-    expect(within(quant).getByRole("link", { name: /Stress Lab/ }).querySelector(".xt-crown")).toBeTruthy();
+    expect(within(quant).getByRole("link", { name: /Stress Lab/ }).querySelector(".xt-plan")).toBeTruthy();
   });
 });
 

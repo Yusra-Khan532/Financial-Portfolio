@@ -31,7 +31,7 @@
 .hs-bn { font: 400 var(--fs-20)/1 var(--serif); font-variant-numeric: tabular-nums; color: var(--band-ink, var(--text)); }
 .hs-badge.band-hi { --band-ink: var(--band-hi-ink); } .hs-badge.band-mid { --band-ink: var(--band-mid-ink); } .hs-badge.band-lo { --band-ink: var(--band-lo-ink); }
 /* the page is light in the light theme: darker ink and accents so the number and dots keep contrast */
-:root[data-theme="light"] .hs-sub, :root[data-theme="light"] .hs-grid, :root[data-theme="light"] .hs-dots { --band-hi: #1E9A60; --band-mid: #CC7A00; --band-lo: #D33A3F; --band-hi-ink: #11794D; --band-mid-ink: #8F5400; --band-lo-ink: #B82A30; }
+:root[data-theme="light"] .hs-sub, :root[data-theme="light"] .hs-grid, :root[data-theme="light"] .hs-dots { --band-hi: #1E9A60; --band-mid: #CC7A00; --band-lo: #D33A3F; --band-hi-ink: #0F6B44; --band-mid-ink: #8F5400; --band-lo-ink: #B82A30; }
 :root[data-theme="light"] .hs-dot { color: var(--text); } :root[data-theme="light"] .hs-dot.band-lo { color: #fff; } :root[data-theme="light"] .hs-dot.band-na { color: var(--muted); }
 .hs-bw { font-size: var(--fs-13); font-weight: 700; color: var(--text); } .hs-bl { font-size: var(--fs-13); font-weight: 600; color: var(--gold-2, var(--gold)); }
 

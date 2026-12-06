@@ -84,6 +84,18 @@
 .cx-na { color: var(--faint); }
 .cx-day td { background: var(--s2); padding: 8px 12px; font: 600 var(--fs-13)/1.2 var(--sans); color: var(--text); }
 .cx-day td small { font-weight: 400; color: var(--muted); margin-left: 8px; }
+/* task #542 item 44: this table used to lean on the Compare table's .cx-t floor, calc(190px + var(--n) * 150px), which never applied here (no --n,
+   and compare.css only loads with Compare), so 8 to 17 columns were squeezed into the card and figures printed over each other. Each column set
+   now has its own floor and the card scrolls sideways (the HScroll box around it); the pinned Company column is 250 px, clips its own text and
+   has a hairline where the scrolling columns pass under it; a date group row's label stays at the left while the table scrolls. */
+.cx-t[data-set="key"] { min-width: 900px; }
+.cx-t[data-set="price"] { min-width: 1060px; }
+.cx-t[data-set="margins"] { min-width: 1180px; }
+.cx-t[data-set="all"] { min-width: 1920px; }
+.cx-t[data-set] > thead > tr:first-child > th:first-child,
+.cx-t[data-set] > tbody > tr.cx-r > td:first-child { width: 250px; min-width: 250px; max-width: 250px; overflow: hidden; box-shadow: inset -1px 0 0 var(--border); }
+.cx-t[data-set] > tbody > tr.cx-day > td { position: static; text-align: left; }
+.cx-t[data-set] > tbody > tr.cx-day > td > span { position: sticky; left: 12px; display: inline-block; }
 .cx-vd { display: inline-flex; align-items: center; gap: 6px; }
 .cx-t .rs-vd { display: inline-flex; flex-wrap: wrap; gap: 3px 6px; align-items: center; }
 .cx-flag { font-size: var(--fs-12); color: var(--loss); cursor: help; }

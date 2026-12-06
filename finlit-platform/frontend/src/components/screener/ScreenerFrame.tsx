@@ -40,7 +40,7 @@ export function GroupRow({ groups }: { groups: { g: string; n: number; label: st
   return (<>
     <tr className="gh tg-row">
       <th aria-hidden="true" className="tg-none fz1" />
-      <th scope="colgroup" data-g="company" className="stick fz3 fz-last">Company</th>
+      <th scope="colgroup" data-g="company" className="stick fp-l fz3 fz-last">Company</th>
       {/* LTP and Market cap: two columns (a span of 3 pushed every band one column right, 14 Nov N-25 / N-37) */}<th scope="colgroup" colSpan={2} data-g="price"><span className="gh-lab">Price &amp; size</span></th>
       {groups.map((x) => <th key={x.g} scope="colgroup" colSpan={x.n} data-g={x.g}><span className="gh-lab">{x.label}{x.own && <OwnModelMark />}{x.sub && <span className="gh-sub">{x.sub}</span>}</span></th>)}
       <th aria-hidden="true" className="tg-none" />
@@ -203,7 +203,7 @@ export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, s
                   <thead>{groupHead}
                   <tr>
                     <th scope="col" className="fz1"><span className="sxp-n" aria-hidden="true">#</span><span className="sr">Rank</span><input ref={s.headBox} type="checkbox" checked={s.allOnPage} onChange={s.toggleAll} aria-label="Select all companies on this page" disabled={!pg.view.length} /></th>
-                    <SortTh s={s} k="name" label="Stock" cls="stick fz3 fz-last" /><SortTh s={s} k="price" label="LTP (₹)" cls="ss-px" /><SortTh s={s} k="market_cap" label="Market cap" cls="ss-mc" />
+                    <SortTh s={s} k="name" label="Stock" cls="stick fp-l fz3 fz-last" /><SortTh s={s} k="price" label="LTP (₹)" cls="ss-px" /><SortTh s={s} k="market_cap" label="Market cap" cls="ss-mc" />
                     {columnHeads}
                     <th scope="col" className="ss-act"><span className="sr">Actions</span></th></tr></thead>
                   <tbody>{pg.view.map((r, i) => {
@@ -211,7 +211,7 @@ export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, s
                     return (
                     <tr key={r.symbol} className={(on ? "sx-sel " : "") + (chart?.symbol === r.symbol ? "cp-row" : "")} onClick={(e) => { if (!(e.target as HTMLElement).closest("input,a,button,select")) setChart(r); }}>
                       <td className="fz1"><span className="sxp-n"><span className="sr">Rank </span>{pg.page * size + i + 1}</span><input type="checkbox" checked={on} onChange={() => s.togglePick(r.symbol)} aria-label={`Select ${r.symbol}`} /></td>
-                      <td className="stick fz3 fz-last"><Link to={`/stocks/${r.symbol}`} className="co"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><span className="sxp-top"><b title={codeNote(r)}>{titleOf(r)}</b>{leadTag?.(r)}</span>{coSub(r)}</span></Link></td>
+                      <td className="stick fp-l fz3 fz-last"><Link to={`/stocks/${r.symbol}`} className="co"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><span className="sxp-top"><b title={codeNote(r)}>{titleOf(r)}</b>{leadTag?.(r)}</span>{coSub(r)}</span></Link></td>
                       <td className="ss-px">{r.price != null ? nf(r.price) : <Dash why="no price yet" />}</td>
                       <td className="ss-mc">{r.market_cap != null ? <><span className="ss-mcv">₹{cr(r.market_cap)} Cr</span>{r.cap && <small className="sx-cap">{r.cap} cap</small>}</> : <Dash why="market value not available" />}</td>
                       {cells(r)}

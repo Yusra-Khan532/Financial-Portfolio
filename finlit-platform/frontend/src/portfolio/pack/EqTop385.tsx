@@ -20,7 +20,6 @@ import { dateFormat } from "../../lib/format";
 import "./eq385.css";
 import "./spacing388.css";   // task #388 reopened (developer file 38 v4, Part D): the page's spacing system
 
-const CROWN = <span className="eqc-crown" title="FinLit's own model"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M3 8.2l4.6 3.9L12 5l4.4 7.1L21 8.2 19.3 18H4.7z" fill="currentColor" /></svg></span>;
 /** Prism's five words, to the band each colours: good (Strong, Healthy), middle (Average), bad (Weak, Poor). */
 export const bandOf = (w: string | null | undefined): "hi" | "mid" | "lo" | "na" => { const x = (w ?? "").toLowerCase(); return /strong|healthy/.test(x) ? "hi" : /average|fair/.test(x) ? "mid" : /weak|poor/.test(x) ? "lo" : "na"; };
 const ACCENT: Record<View, string> = { portfolio: VIEW_COLOR.first, diversification: VIEW_COLOR.second, risk: VIEW_COLOR.risk };
@@ -53,7 +52,6 @@ export function ScoreCards({ c, view, onView, sixOpen, onSix }: { c: CardsInput;
       {...(on ? {} : { role: "link", tabIndex: 0, "aria-label": `Open the ${vn} view (${name} card)` })}
       onClick={on ? undefined : (e) => { if (inner(e.target)) return; onView(id); }}
       onKeyDown={on ? undefined : (e) => { if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return; e.preventDefault(); onView(id); }}>
-      {CROWN}
       <p className="eqc-k"><span className="eqc-ic">{ICON[id]}</span>{name}<Info about={name} text={about} />
         {on ? <em className="eqc-here">You are here</em> : <button type="button" className="eqc-open" id={`eq-tab-${id}`} tabIndex={-1} onClick={() => onView(id)} aria-label={`Open the ${vn} view`}>Open →</button>}</p>
       {body}</div>; };
@@ -61,8 +59,7 @@ export function ScoreCards({ c, view, onView, sixOpen, onSix }: { c: CardsInput;
   return (
     <section className="eqc-strip" aria-label="Your portfolio score and the three views">
       <div className={"eqc-c eqc-sc b-" + b}>
-        {CROWN}
-        {c.locked ? <><p className="eqc-k">Your portfolio score<Info about="Your portfolio score" text="One number from 0 to 100 that sums up how strong the shares are, how well spread, how risky against the index, the price trend, valuation and concentration." /></p>
+          {c.locked ? <><p className="eqc-k">Your portfolio score<Info about="Your portfolio score" text="One number from 0 to 100 that sums up how strong the shares are, how well spread, how risky against the index, the price trend, valuation and concentration." /></p>
           <p className="eqc-x">Worked out from FinLit Prism, part of the Gold plan. <Link to="/plans">See plans</Link></p></>
         : <>
           <div className="eqc-ring" role="img" aria-label={total == null ? "Score being worked out" : `${Math.round(total)} of 100`}>

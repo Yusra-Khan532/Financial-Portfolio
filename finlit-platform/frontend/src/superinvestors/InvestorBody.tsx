@@ -58,10 +58,10 @@ export function InvestorBody({ p, names }: { p: TrackedPage; names: Record<strin
           {FILTERS.map(([k, w]) => <button key={k} type="button" aria-pressed={f === k} onClick={() => setF(k)}>{w} <small>{held.filter(keep(k)).length}</small></button>)}</span></div>
         <div className="si-scroll" tabIndex={0} role="region" aria-label="Holdings table, scrolls sideways">
           <table className="si-t sx-t">
-            <thead><tr><th scope="col">Company</th><th scope="col" className="n">Stake</th><th scope="col" className="n">Value today</th><th scope="col">FinLit Prism</th><th scope="col">Technical</th><th scope="col">Peers</th><th scope="col" className="n">1-year move</th>{hasQ && <><th scope="col" className="n">Since first named</th><th scope="col">Stake, 8 quarters</th></>}<th scope="col">Also held by</th></tr></thead>
+            <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col" className="n">Stake</th><th scope="col" className="n" aria-sort="descending">Value today</th><th scope="col">FinLit Prism</th><th scope="col">Technical</th><th scope="col">Peers</th><th scope="col" className="n">1-year move</th>{hasQ && <><th scope="col" className="n">Since first named</th><th scope="col">Stake, 8 quarters</th></>}<th scope="col">Also held by</th></tr></thead>
             <tbody>{rows.map((h) => (
               <tr key={h.symbol}>
-                <th scope="row"><Co symbol={h.symbol} name={h.name} size={h.size} asOf={h.asOf} names={h.names} /></th>
+                <th scope="row" className="fp-l"><Co symbol={h.symbol} name={h.name} size={h.size} asOf={h.asOf} names={h.names} /></th>
                 <td className="n">{pct(h.stakeNow)}<small className={h.sourceError ? "si-why" : undefined}>{stakeLine(h, quarter)}</small></td>
                 <td className="n">{h.valueCr == null ? <span className="si-why" title="No market capitalisation in today's quote list">no price</span> : crore(h.valueCr)}{h.weightPct != null && <small>{pct(h.weightPct, 1)} of the value</small>}</td>
                 <td><PrismTag p={h.prism} /></td>
@@ -99,11 +99,11 @@ export function InvestorBody({ p, names }: { p: TrackedPage; names: Record<strin
         {p.moveList.length === 0 ? <p className="si-empty">No stake changed between the two filings.</p> :
           <div className="si-scroll" tabIndex={0} role="region" aria-label="Moves, scrolls sideways">
             <table className="si-t sx-t">
-              <thead><tr><th scope="col">Move</th><th scope="col">Company</th><th scope="col" className="n">Stake then → now</th><th scope="col" className="n">Value of the change</th><th scope="col">FinLit Prism</th></tr></thead>
+              <thead><tr><th scope="col">Move</th><th scope="col" className="fp-l">Company</th><th scope="col" className="n">Stake then → now</th><th scope="col" className="n" aria-sort="descending">Value of the change</th><th scope="col">FinLit Prism</th></tr></thead>
               <tbody>{p.moveList.map((h) => (
                 <tr key={h.symbol}>
                   <td><MoveTag m={h.move} /></td>
-                  <th scope="row"><Co symbol={h.symbol} name={h.name} size={h.size} asOf={h.asOf} /></th>
+                  <th scope="row" className="fp-l"><Co symbol={h.symbol} name={h.name} size={h.size} asOf={h.asOf} /></th>
                   <td className="n"><StakeThenNow then={h.stakeThen} now={h.stakeNow} move={h.move} change={h.changePts} /></td>
                   <td className="n">{h.changeAbout && h.changeValueCr != null ? "about " : ""}{crore(h.changeValueCr == null ? null : Math.abs(h.changeValueCr))}</td>
                   <td><PrismTag p={h.prism} /></td>

@@ -153,7 +153,7 @@ export function GrowthPanel({ state, onChange, summary, loading, price = DEFAULT
       </div>
       </FilterGroup>
       {onPrice && (
-        <FilterGroup id="qg-price" title="Price position" defaultOpen active={pOn.length} meta={<span className="qg-new">New filter</span>}>
+        <FilterGroup id="qg-price" title="Price position" defaultOpen active={pOn.length}>
         <div className="qg-blk qg-price" role="group" aria-label="Price position">
           <p className="muted qg-lead">Identify companies based on how far their current market price is below their highest recorded price.</p>
           {held && held.companies > 0 && <ul className="qg-held" aria-label="Highs on file">{priceHeldLines(held).map((l) => <li key={l}>{l}</li>)}</ul>}

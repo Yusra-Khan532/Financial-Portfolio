@@ -11,6 +11,8 @@
 //   worked out from the box width), cards in even rows too (minimum 236 px), 54 px cards (the name, then the count line), the "Top 10" tag with its crown at the
 //   start of the count line and NEW at its end; the "Updated after the {day} close" pill goes (the page's status line says that close once); up to 760 px the
 //   category row scrolls sideways and the cards become one sideways row; featured tabs not picked are framed in gold instead of filled yellow (styles/rms45.css).
+// Task #542 (premium pass 5.4.2, items 9, 42 and 46, R3 and R7): no crown on the featured tabs and no count line on the cards (no "Top 10" tag, crown or
+//   "N pass"); the card is the name, centred in one row, and →; the featured cards carry the featured tabs' gold ring and a gold arrow (styles/rms45.css).
 // Every figure comes from the stored lists the preset API serves; a card without a stored list says why. Describes the lists; never advises.
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { nf, MINUS, dateFormat } from "../../../lib/format";
@@ -18,24 +20,18 @@ import { PLAN_OF, type Preset, type PresetGroup } from "../../../lib/presets";
 import { useUI } from "../../../lib/ui";
 import type { PresetRoute } from "./usePresetRoute";
 import { PsxInfo } from "./PsxInfo";
+import { Icon } from "../../../lib/icons";
 import "../../../styles/presets.css";
 import "../../../styles/readyScreens.css";
 import "../../../styles/rms45.css";
 
-const CROWN_D = "M3 8.5l4.6 3.9L12 5l4.4 7.4L21 8.5 19.2 18H4.8z";
-export function Crown({ size }: { size: number }) {
-  return <svg className="rms-crown" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d={CROWN_D} /><path d="M5 20.5h14" /></svg>;
-}
-/** The shining crown (pack R2 and P2): gold, with a soft glow and a light that passes over it every few seconds; still for people who turn motion off. */
-export function Shine({ size = 16 }: { size?: number }) {
-  return <span className="rms-shine" style={{ width: size, height: size }} aria-hidden="true"><svg viewBox="0 0 24 24"><path d={CROWN_D} /></svg></span>;
-}
+// task #542 R3: no crown on the ready-made screens (the shining crown on the featured lists, their top 10 rows and their titles is gone)
 
 /** The featured groups (pack R2): the most used, first and crowned. Sectors is Advanced only and arrives with its screens. */
 export const FEATURED = ["top-rated", "trend", "growth", "themes", "sectors"];
 export const isFeatured = (g: { id: string; featured?: boolean }) => g.featured ?? FEATURED.includes(g.id);
 
-/** Each group's icon (the featured groups carry the crown instead). Keyed by the group's id and its name, so a renamed id keeps its icon. */
+/** Each group's icon (the featured groups have none: their gold frame marks them). Keyed by the group's id and its name, so a renamed id keeps its icon. */
 const GI: Record<string, string[]> = {
   "prism views": ["M12 3l9 16H3z", "M12 9v5"],
   setups: ["M5 20h14", "M12 16V4", "M7 9l5-5 5 5"],
@@ -110,31 +106,23 @@ function useBalanced(tabs: RefObject<HTMLDivElement | null>, cards: RefObject<HT
   return l;
 }
 
-/** The card's count line without what the "Top 10" tag now says (S5 / S13): "34 pass · the top 10 first" and "Top 10 of 131 that pass" read "34 pass", "131 that pass". */
-export const countText = (listText: string, top: boolean) => (top ? listText.replace(/\s*·\s*the top \d+ first$/i, "").replace(/^Top \d+ of /, "") : listText);
-
-/** One card: the name and one line of figures (pack R3). */
-export function Card({ p, group, on, planName, onPick, past }: { p: Preset; group: PresetGroup; on: boolean; planName: string; onPick: () => void;
-  /** On a past date, the open card names that day's list (pack R3, L2). */ past?: { day: string; count: number } | null }) {
-  const blocked = p.status === "blocked", top = isTop10(p), feat = isFeatured(group), n = p.count;
-  const line = blocked ? <>Coming soon</>
-    : p.locked ? <>Part of {planName}</>
-    : on && past ? <><b>{nf(past.count, 0)}</b> on {past.day} · past list</>
-    : n == null ? <>Built after the close</>
-    : n === 0 ? <>None tonight</>      /* task #325 (file 25, 2.1 row 6): an empty list (IPO base) is greyed and says so */
-    : p.listText ? <>{countText(p.listText, top)}</>
-    : <><b>{nf(n, 0)}</b> {n === 1 ? "company" : "companies"}{p.rulesUpdated ? <> · rules updated</> : p.joined ? <> · <span className="rms-cj">+{nf(p.joined, 0)}</span></> : null}</>;   /* task #325 (file 25, 1 row 9): "62 companies" and "+10"; no joined figure on a rule-update day */
+/** One card: the name and → (task #542, items 9, 42 and 46). No count line, "Top 10" tag, crown or "N pass": the name ("Highest-rated large caps")
+ *  says what the list is, and the list itself gives the figures. The card's title still carries the screen's own text. A card that cannot show a list
+ *  says why to a screen reader and in its title ("Coming soon", "Part of Gold", "Built after the close", "None tonight"); it is greyed (not built, empty)
+ *  or shows a lock in place of the arrow (outside the member's plan). */
+export function Card({ p, group, on, planName, onPick }: { p: Preset; group: PresetGroup; on: boolean; planName: string; onPick: () => void }) {
+  const blocked = p.status === "blocked", feat = isFeatured(group);
+  const state = blocked ? "Coming soon" : p.locked ? `Part of ${planName}` : p.count == null ? "Built after the close" : p.count === 0 ? "None tonight" : null;
   return (
-    <button type="button" className={"rms-card" + (p.count === 0 && !blocked && !p.locked ? " is-empty" : "") + (feat ? " is-feat" : "") + (top ? " is-top10" : "") + (on ? " is-on" : "") + (blocked ? " is-blocked" : "")}
-      aria-pressed={blocked ? undefined : on} aria-disabled={blocked || undefined} title={blocked ? p.blockedReason || "Coming soon" : p.cardText} onClick={onPick}>
+    <button type="button" className={"rms-card" + (p.count === 0 && !blocked && !p.locked ? " is-empty" : "") + (feat ? " is-feat" : "") + (on ? " is-on" : "") + (blocked ? " is-blocked" : "")}
+      aria-pressed={blocked ? undefined : on} aria-disabled={blocked || undefined} title={blocked ? p.blockedReason || "Coming soon" : state ? `${state}. ${p.cardText}` : p.cardText} onClick={onPick}>
       <span className="rms-t">{p.name}</span>
-      {/* S5 / S13 / S16: the "Top 10" tag (with the crown) starts the count line, NEW ends it (task #325: the NEW tag says "new screen") */}
-      <span className="rms-m">{top && <span className="rms-tag"><Crown size={11} />Top 10</span>}{line}{p.isNew && <span className="rms-new">NEW</span>}</span>
-      <span className="rms-go" aria-hidden="true">{on ? "●" : "→"}</span>
+      {state && <span className="sr">{state}</span>}
+      {p.locked && !blocked ? <Icon name="lock" className="rms-go rms-lock" /> : <span className="rms-go" aria-hidden="true">{on ? "●" : "→"}</span>}
     </button>);
 }
 
-export function ScreensStrip({ route, past }: { route: PresetRoute; past?: { day: string; count: number } | null }) {
+export function ScreensStrip({ route }: { route: PresetRoute }) {
   const { upgrade } = useUI();
   const [picked, setPicked] = useState<string | null>(null);
   const plan = PLAN_OF[route.tab], planName = plan === "gold" ? "Gold" : "Silver";
@@ -156,7 +144,7 @@ export function ScreensStrip({ route, past }: { route: PresetRoute; past?: { day
     const feat = isFeatured(g), sel = shown?.id === g.id;
     return <button key={g.id} type="button" role="tab" id={`rms-gt-${g.id}`} aria-selected={sel} aria-controls="rms-panel"
       className={"rms-tab" + (feat ? " is-feat" : "") + (sel ? " is-on" : "") + (g.id === activeGroup ? " has-open" : "")} onClick={() => setPicked(g.id)}>
-      {feat ? <Shine size={14} /> : <GroupIcon group={g} size={13} />}{g.name} <b>{g.presets.length}</b>{(g.isNew ?? g.id === "sectors") && <span className="rms-newtab">New</span>}</button>;
+      {!feat && <GroupIcon group={g} size={13} />}{g.name} <b>{g.presets.length}</b>{/* task #542 item 17: the server says (14 days from the day added), no fallback for ever */}{g.isNew && <span className="rms-newtab">New</span>}</button>;
   };
   const ordered = [...groups.filter(isFeatured), ...groups.filter((g) => !isFeatured(g))];
   return (
@@ -170,7 +158,7 @@ export function ScreensStrip({ route, past }: { route: PresetRoute; past?: { day
           <span role="list">{shown.about.use.map((u) => <span role="listitem" key={u}>{u}</span>)}</span></span>} />}</p>}
       {shown && <div ref={cardsRef} id="rms-panel" role="tabpanel" aria-labelledby={`rms-gt-${shown.id}`} className={"rms-cards" + (lay.phone ? "" : " is-bal")}
         style={lay.cardCols ? ({ "--cols": lay.cardCols } as React.CSSProperties) : undefined}>
-        {shown.presets.map((p) => <Card key={p.id} p={p} group={shown} on={route.id === p.id} planName={planName} past={route.id === p.id ? past : null} onPick={() => pick(p)} />)}
+        {shown.presets.map((p) => <Card key={p.id} p={p} group={shown} on={route.id === p.id} planName={planName} onPick={() => pick(p)} />)}
       </div>}
     </section>);
 }

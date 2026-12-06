@@ -1,5 +1,8 @@
 /* Task #224 (A1): sortable table headings. Scoped to .ts-th. */
 th.ts-th { white-space: nowrap; }
+/* task #542 R4: a heading with an i keeps the i beside its last word; where the table lets headings wrap, the words wrap inside the button */
+th.ts-th .ts-w { display: inline-flex; align-items: center; max-width: 100%; vertical-align: middle; }
+th.ts-th .ts-w > .ts-b { min-width: 0; }
 th.ts-th .ts-b { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: none; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
 th.ts-th.r .ts-b { flex-direction: row; }
 th.ts-th .ts-i { display: inline-grid; place-items: center; min-width: 16px; height: 16px; border-radius: var(--ui-r-mark); font-size: var(--fs-12, 12px); line-height: 1; color: var(--faint, var(--muted)); }

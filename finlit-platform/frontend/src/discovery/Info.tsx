@@ -3,6 +3,7 @@
 // on hover, keyboard focus or a click (task #265), closes on leaving it, a second click, a click outside or Escape, and gives focus back to the button.
 import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useHoverOpen } from "../lib/hoverOpen";
+import { InfoButton } from "../components/InfoButton";
 
 /** The Sector Rotation reading date the corner text names. */
 export const RotDate = createContext<string>("the latest reading");
@@ -70,8 +71,8 @@ export function I({ k, label = "What does this mean?" }: { k: InfoKey; label?: s
   const toggle = () => { if (open) { close(true); return; } openNow(); };
   const hover = useHoverOpen(open, openNow, () => close(false));    // task #265: it opens on hover and keyboard focus too, as every other i does
   return <span className="dsc-iw">
-    <button ref={btn} type="button" className="dsc-ib" aria-label={label} aria-expanded={open} aria-controls={open ? id : undefined} data-i={k} {...hover.trigger}
-      onClick={(e) => { e.preventDefault(); e.stopPropagation(); hover.click(toggle); }}>i</button>
+    <InfoButton ref={btn} className="dsc-ib" label={label} aria-expanded={open} aria-controls={open ? id : undefined} data-i={k} {...hover.trigger}
+      onClick={(e) => { e.preventDefault(); e.stopPropagation(); hover.click(toggle); }} />
     {open && <span ref={box} id={id} role="note" className="dsc-tip" {...hover.note}>{infoText(k, rotDate)}</span>}
   </span>;
 }

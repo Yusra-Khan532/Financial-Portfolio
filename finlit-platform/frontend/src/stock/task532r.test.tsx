@@ -47,14 +47,14 @@ describe("P6: 01 Company description", () => {
     const { container } = mount(undefined);
     expect(container.querySelector(".biz2")!.children).toHaveLength(1);
   });
-  it("side by side from 1,366 px screens (a container query on the section), stacked at 1,280 and narrower; the card's buttons at its foot; the lede 15 px", () => {
+  it("side by side from 1,366 px screens (a container query on the section), stacked at 1,280 and narrower; the card's buttons at its foot; the lede 16 px", () => {
     expect(css).toContain(".co-report section.block:has(> .biz2) { container: biz / inline-size; }");
     expect(css).toContain(".co-report .biz2 { grid-template-columns: minmax(0, 1fr); }");
     expect(css).toMatch(/@container biz \(min-width: 1180px\) \{\s*\.co-report \.biz2:has\(> \.dth-card\) \{ grid-template-columns: minmax\(0, 1\.5fr\) minmax\(0, 1fr\); \}/);   // 1,366 px screens side by side, 1,280 stacked
     expect(css).toContain(".co-report .biz2:has(> .dth-card) > .biz-main > .biz-actions { margin-top: auto; }");      // both cards' buttons level, at the foot
     expect(css).toContain(".co-report .biz2 > .dth-card { margin-top: 0; display: flex; flex-direction: column; }");
     expect(css).toContain(".co-report .biz2 > .dth-card .dtc-acts { margin-top: auto; }");
-    expect(css).toContain(".co-report .biz2 > .dth-card .dtc-lede { font-size: var(--ui-fs-15); }");
+    expect(css).toContain(".co-report .biz2 > .dth-card .dtc-lede { font-size: var(--fs-16); }");   // task #542 item 40: on the type scale (was 15 px)
   });
 });
 

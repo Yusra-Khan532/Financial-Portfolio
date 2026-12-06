@@ -76,8 +76,7 @@
 .nv-count { padding: 2px 7px; border-radius: var(--ui-r-pill); background: var(--ui-nv-count-bg); color: var(--ui-nv-white); font-size: var(--fs-12); letter-spacing: .2px; }
 .nv-gold { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--ui-nv-gold-dot); }
 /* the i: a 24px circle with a serif italic i; its glyph always readable, its ring quiet until the row is hovered or focused */
-.nv-i { flex: none; width: 24px; height: 24px; margin: 0 6px 0 4px; padding: 0; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
-  background: var(--s1); border: 1px solid var(--ui-info-ring); color: var(--ui-info-ink); font: italic 700 13px/1 var(--font-serif); transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
+.nv-i { margin-right: 6px; cursor: pointer; background: var(--s1); border: 1px solid var(--ui-info-ring); color: var(--ui-info-ink); transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
 .nv-item:hover .nv-i, .nv-item:focus-within .nv-i, .nv-i[aria-expanded="true"] { border-color: var(--ui-info-ink); color: var(--text); }   /* task #508: still stronger than the resting ring */
 .nv-i:hover { background: var(--ui-nv-tip-bg); border-color: var(--ui-nv-tip-bg); color: var(--ui-nv-tip-fg); }
 @media (hover: none) { .nv-i { border-color: var(--ui-info-ring); } }
@@ -113,7 +112,6 @@
 .nv-chev { flex: none; color: var(--faint); transition: transform 200ms var(--ui-nv-ease); }
 .nv-sec.is-open .nv-chev { transform: rotate(90deg); }
 .nv-sec-p { display: grid; gap: 2px; margin: 2px 0 8px 15px; padding-left: 2px; border-left: 1px solid var(--border); }
-.nv-sec-p .nv-i { margin: 0 2px 0 2px; }
 .nv-sec-p .nv-row { padding: 6px 8px; }
 .nv-sec-p .nv-row[aria-current="page"] { margin-left: -3px; }
 
@@ -134,7 +132,6 @@
 }
 .nv-mega { top: 56px; display: flex; padding: 16px 10px 14px; border-radius: var(--r-card); max-height: calc(100dvh - 72px); overflow-y: auto; }
 .nv-col { width: 276px; box-sizing: border-box; padding: 0 4px; }
-.nv-col .nv-i { margin: 0 2px; }
 .nv-col + .nv-col { border-left: 1px solid var(--ui-nv-hair); }
 .nv-mega.is-one .nv-col { width: 276px; }
 .nv-mega.is-one { width: 296px; }

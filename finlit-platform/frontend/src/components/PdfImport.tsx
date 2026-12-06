@@ -8,6 +8,7 @@ import { dayLabel } from "../lib/holdingsColumns";
 import type { Amounts, ImportOpts } from "../lib/importAdd";
 import type { EtfPlan } from "../lib/importFunds";
 import { previewFunds, sendFunds, type ImportAccount } from "../lib/importEtf";
+import { InfoButton } from "./InfoButton";
 
 const WHY: Record<Found["how"], { label: string }> = {
   exact: { label: "Exact match" },
@@ -125,7 +126,7 @@ export function PdfImport({ file, index, search, held, heldQty, room, etf = fals
         <span className="s">{cas ? head(cas) : finds.mode === "table" ? "Read from the statement's table" : "Found in the text of the statement"}</span></div>
       {rateOpt && <div className="pdfi-opt">
         <label className="pdfi-optl"><input type="checkbox" checked={rateAsBuy} onChange={(e) => setRateAsBuy(e.target.checked)} />Use the statement's {cas!.rate} as the buy price</label>
-        <button type="button" className="sp-i" aria-label={`About the statement's ${cas!.rate}`} title={`The ${cas!.rate} is each share's price on one day, not what you paid.`}>i</button>
+        <InfoButton className="sp-i" label={`About the statement's ${cas!.rate}`} title={`The ${cas!.rate} is each share's price on one day, not what you paid.`} />
         <p className="pdfi-note" role="note">This statement has no buy price column. Its {cas!.rate} is each share's price{dayLabel(cas!.rateOn) ? ` on ${dayLabel(cas!.rateOn)}` : " on the statement's date"}, not what you paid. Ticked: each buy price is set to that {cas!.rate}, so Invested is the value on that day and Gain or loss counts from that day. Untick to add the shares without a buy price and type what you paid under Edit.</p></div>}
       {notes.length > 0 && <p className="pdfi-note" role="note">{notes.join(" ")}</p>}
       {cas
@@ -144,7 +145,7 @@ export function PdfImport({ file, index, search, held, heldQty, room, etf = fals
       {missing.length > 0 && <details className="pdfi-miss"><summary>{missing.length} {missing.length === 1 ? "line" : "lines"} in the table not matched to a listed company</summary>
         <p>{missing.slice(0, 30).join(" · ")}{missing.length > 30 ? ` · and ${missing.length - 30} more` : ""}</p><p className="faint">Mutual funds, bonds and unlisted holdings are not scored. For a share that should be here, add it by its NSE ticker above.</p></details>}
       {etf && funds.length > 0 && <div className="pdfe">
-        <p className="pdfi-h">{funds.length} {funds.length === 1 ? "ETF or fund" : "ETFs or funds"} → your ETF portfolio <button type="button" className="sp-i" aria-label="About ETFs in this statement" title="ETF lines (ISIN INF…) are not company shares. They go to your ETF portfolio with their units, through that page's own import.">i</button></p>
+        <p className="pdfi-h">{funds.length} {funds.length === 1 ? "ETF or fund" : "ETFs or funds"} → your ETF portfolio <InfoButton className="sp-i" label="About ETFs in this statement" title="ETF lines (ISIN INF…) are not company shares. They go to your ETF portfolio with their units, through that page's own import." /></p>
         <p className="muted">These lines are not company shares, so the equity page does not score them. Ticked ETFs go to your ETF portfolio with the units the statement shows; one already there takes the statement's units.</p>
         {!plan && !etfErr && <p className="muted" role="status">Checking the ETF lines…</p>}
         {etfErr && <p className="pdfi-note" role="note">{etfErr}</p>}

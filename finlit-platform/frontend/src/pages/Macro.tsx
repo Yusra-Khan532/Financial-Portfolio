@@ -210,10 +210,10 @@ function Heatmap({ m }: { m: Macro }) {
       <div className="mc-ph"><h2 id="mcHeat">What is getting dearer</h2><span className="mc-chip">CPI by division, all India, year on year</span></div>
       <p className="mc-note">Each row is one group of household spending. Blue is below 2%, green is under the 4% target, amber is above target, red is above the 6% limit. Sorted by the latest month.</p>
       <ChartZoom label="What is getting dearer: CPI by division" className="cz-top"><div className={"mc-hw" + (zh > 0 ? " fit" : "")} data-chart ref={hw} style={zh > 0 ? { height: zh } : undefined}><table className="mc-heat">
-        <thead><tr><th>Division</th>{months.map((d) => <th key={d}>{dateIN(d, { month: "short" })}{" "}<small>{d.slice(2, 4)}</small></th>)}</tr></thead>
+        <thead><tr><th className="fp-l">Division</th>{months.map((d) => <th key={d}>{dateIN(d, { month: "short" })}{" "}<small>{d.slice(2, 4)}</small></th>)}</tr></thead>
         <tbody>{rank.map((d) => { const mp = new Map(d.points); return (
           <tr key={d.key} className={hot === d.key ? "on" : ""} onMouseEnter={() => setHot(d.key)} onMouseLeave={() => setHot(null)}>
-            <th scope="row">{short(d.label)}</th>{months.map((mo) => { const v = mp.get(mo) ?? null, h = heat(v); return <td key={mo} style={{ background: h.bg }} className={h.strong ? "s" : ""}>{v == null ? "·" : nf(v, 1)}</td>; })}</tr>); })}</tbody></table></div></ChartZoom>
+            <th scope="row" className="fp-l">{short(d.label)}</th>{months.map((mo) => { const v = mp.get(mo) ?? null, h = heat(v); return <td key={mo} style={{ background: h.bg }} className={h.strong ? "s" : ""}>{v == null ? "·" : nf(v, 1)}</td>; })}</tr>); })}</tbody></table></div></ChartZoom>
       <p className="mc-foot">Source: MoSPI. Change over the same month a year earlier.</p>
     </section>
   );
@@ -272,9 +272,9 @@ function Reserves({ m }: { m: Macro }) {
     <section className="mc-panel" aria-labelledby="mcRes">
       <div className="mc-ph"><h2 id="mcRes">What the reserves are made of</h2><span className="mc-chip">Week ended {dateIN(w.reservesAsOf)}</span></div>
       <div className="mc-stack" role="img" aria-label={parts.map(([k, l]) => `${l} ${nf((w.reserves[k].usd / t.usd) * 100, 1)} per cent`).join(", ")}>{parts.map(([k, , c]) => <i key={k} style={{ width: `${(w.reserves[k].usd / t.usd) * 100}%`, background: c }} />)}</div>
-      <div className="mc-tw"><table className="mc-t"><thead><tr><th>Component</th><th>US$ bn</th><th>Share</th><th>Week</th><th>Since end-March</th><th>Year</th></tr></thead>
-        <tbody>{parts.map(([k, l, c]) => { const x = w.reserves[k]; return <tr key={k}><th scope="row"><i style={{ background: c }} />{l}</th><td>{nf(x.usd / 1000, 2)}</td><td>{nf((x.usd / t.usd) * 100, 1)}%</td><td className={x.weekUsd < 0 ? "neg" : "pos"}>{x.weekUsd < 0 ? MINUS : "+"}{nf(Math.abs(x.weekUsd) / 1000, 2)}</td><td className={x.fyUsd < 0 ? "neg" : "pos"}>{x.fyUsd < 0 ? MINUS : "+"}{nf(Math.abs(x.fyUsd) / 1000, 2)}</td><td className={x.yearUsd < 0 ? "neg" : "pos"}>{x.yearUsd < 0 ? MINUS : "+"}{nf(Math.abs(x.yearUsd) / 1000, 2)}</td></tr>; })}
-          <tr className="tot"><th scope="row">Total reserves</th><td>{nf(t.usd / 1000, 2)}</td><td>100%</td><td className={t.weekUsd < 0 ? "neg" : "pos"}>{t.weekUsd < 0 ? MINUS : "+"}{nf(Math.abs(t.weekUsd) / 1000, 2)}</td><td className={t.fyUsd < 0 ? "neg" : "pos"}>{t.fyUsd < 0 ? MINUS : "+"}{nf(Math.abs(t.fyUsd) / 1000, 2)}</td><td className={t.yearUsd < 0 ? "neg" : "pos"}>{t.yearUsd < 0 ? MINUS : "+"}{nf(Math.abs(t.yearUsd) / 1000, 2)}</td></tr></tbody></table></div>
+      <div className="mc-tw"><table className="mc-t"><thead><tr><th className="fp-l">Component</th><th>US$ bn</th><th>Share</th><th>Week</th><th>Since end-March</th><th>Year</th></tr></thead>
+        <tbody>{parts.map(([k, l, c]) => { const x = w.reserves[k]; return <tr key={k}><th scope="row" className="fp-l"><i style={{ background: c }} />{l}</th><td>{nf(x.usd / 1000, 2)}</td><td>{nf((x.usd / t.usd) * 100, 1)}%</td><td className={x.weekUsd < 0 ? "neg" : "pos"}>{x.weekUsd < 0 ? MINUS : "+"}{nf(Math.abs(x.weekUsd) / 1000, 2)}</td><td className={x.fyUsd < 0 ? "neg" : "pos"}>{x.fyUsd < 0 ? MINUS : "+"}{nf(Math.abs(x.fyUsd) / 1000, 2)}</td><td className={x.yearUsd < 0 ? "neg" : "pos"}>{x.yearUsd < 0 ? MINUS : "+"}{nf(Math.abs(x.yearUsd) / 1000, 2)}</td></tr>; })}
+          <tr className="tot"><th scope="row" className="fp-l">Total reserves</th><td>{nf(t.usd / 1000, 2)}</td><td>100%</td><td className={t.weekUsd < 0 ? "neg" : "pos"}>{t.weekUsd < 0 ? MINUS : "+"}{nf(Math.abs(t.weekUsd) / 1000, 2)}</td><td className={t.fyUsd < 0 ? "neg" : "pos"}>{t.fyUsd < 0 ? MINUS : "+"}{nf(Math.abs(t.fyUsd) / 1000, 2)}</td><td className={t.yearUsd < 0 ? "neg" : "pos"}>{t.yearUsd < 0 ? MINUS : "+"}{nf(Math.abs(t.yearUsd) / 1000, 2)}</td></tr></tbody></table></div>
       <p className="mc-foot">Source: <a href={w.link} target="_blank" rel="noopener noreferrer">RBI, Weekly Statistical Supplement extract</a>. Changes are the RBI's own, in US$ billion. Differences in the totals are due to rounding.</p>
     </section>
   );
@@ -284,8 +284,8 @@ function Coverage({ m }: { m: Macro }) {
   return (
     <section className="mc-panel" aria-labelledby="mcCov">
       <div className="mc-ph"><h2 id="mcCov">Data coverage</h2><span className="mc-chip">Refreshed nightly · last run {dateIN(m.updatedAt)}</span></div>
-      <div className="mc-tw"><table className="mc-t"><thead><tr><th>Series</th><th>Source</th><th>From</th><th>Latest</th><th>Observations</th><th>Age</th></tr></thead>
-        <tbody>{m.coverage.map((c) => <tr key={c.key}><th scope="row">{c.label}</th><td>{c.source}</td><td>{dateIN(c.from, { month: "short", year: "numeric" })}</td><td>{dateIN(c.latest)}</td><td>{c.observations.toLocaleString("en-IN")}</td><td className={c.ageDays > 70 ? "neg" : ""}>{c.ageDays}d</td></tr>)}</tbody></table></div>
+      <div className="mc-tw"><table className="mc-t"><thead><tr><th className="fp-l">Series</th><th>Source</th><th>From</th><th>Latest</th><th>Observations</th><th>Age</th></tr></thead>
+        <tbody>{m.coverage.map((c) => <tr key={c.key}><th scope="row" className="fp-l">{c.label}</th><td>{c.source}</td><td>{dateIN(c.from, { month: "short", year: "numeric" })}</td><td>{dateIN(c.latest)}</td><td>{c.observations.toLocaleString("en-IN")}</td><td className={c.ageDays > 70 ? "neg" : ""}>{c.ageDays}d</td></tr>)}</tbody></table></div>
       {m.issues.length > 0 && <p className="mc-foot">{m.issues.length} early observations were left out by our range checks (see the notes under each chart).</p>}
     </section>
   );

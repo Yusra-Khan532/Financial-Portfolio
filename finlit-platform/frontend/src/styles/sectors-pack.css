@@ -47,7 +47,8 @@
 .sp-note { margin: 10px 0 0; font-size: var(--fs-13); line-height: 1.5; color: var(--sp-mute); }
 .sp-empty { margin: 6px 0 0; padding: 14px 16px; border-radius: var(--r-ctl); background: var(--s2); color: var(--sp-ink); font-size: var(--fs-16); }
 .sp-link { display: inline-flex; margin-top: 10px; color: var(--sp-info); font-weight: 600; text-decoration: none; } .sp-link:hover { text-decoration: underline; }
-.sp-i { display: inline-grid; place-items: center; flex: none; width: 18px; height: 18px; margin-left: 4px; padding: 0; border-radius: 50%; border: 1px solid var(--ui-info-ring); background: var(--s1); color: var(--ui-info-ink); font: italic 700 var(--fs-12)/1 Georgia, serif; cursor: help; vertical-align: middle; }   /* task #227: a solid disc, so the "i" reads on a coloured tile too */
+/* task #542 item 28: every i button is the same 18 px circle, 6 px from the word it explains, with the same italic i */
+.sp-i { border: 1px solid var(--ui-info-ring); background: var(--s1); color: var(--ui-info-ink); cursor: help; }   /* task #227: a solid disc, so the "i" reads on a coloured tile too */
 .sp-i:hover, .sp-i[aria-expanded="true"] { border-color: var(--sp-info); color: var(--sp-info); }
 .sp-i:focus-visible, .sp-vbtn:focus-visible, .sp-fbtn:focus-visible, .sp-exp:focus-visible, .sp-morebtn:focus-visible, .sp-dl:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .sp-pop { overflow-y: auto; overscroll-behavior: contain; position: fixed; z-index: var(--z-tip, 260); max-width: 320px; padding: 10px 12px; border: 1px solid var(--border-strong, var(--border)); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: 400 var(--fs-13)/1.45 var(--sans); box-shadow: 0 14px 34px -16px rgba(0, 0, 0, .4); }
@@ -223,7 +224,6 @@
   .sp-lead { font-size: var(--fs-20); } .sp-squares { grid-template-columns: repeat(10, minmax(0, 1fr)); } .sp-squares a { width: 100%; height: auto; aspect-ratio: 1; }
   .sp-cards-2, .sp-cycle, .sp-tiles { grid-template-columns: minmax(0, 1fr); } .sp-standlist, .sp-changed { columns: 1; }
   .sp-find input, .sp-find-box input { font-size: var(--fs-16); } .sp-vbtn, .sp-fbtn { min-height: 44px; }
-  .sp-i { width: 22px; height: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .sp * { transition: none !important; } }
 .sp-scroll { overflow-x: auto; max-width: 100%; } .sp-scroll:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

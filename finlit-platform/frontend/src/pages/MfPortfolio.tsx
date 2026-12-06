@@ -69,8 +69,7 @@ import "../mf/pack/mf-pack.css";
 import "../mf/pack/spacing389.css";   // task #389 (file 40 v4, Part D): the page's spacing, after the pack CSS
 import { PLAN_FOR_FUND_PORTFOLIO, PLAN_FOR_PRISM } from "../lib/planGates";
 import { PageTabs } from "../components/PageTabs";
-import { memberPlanName } from "../lib/planNames";
-import { planKeyOf } from "../lib/auth";
+import { planName } from "../lib/planNames";
 
 const errText = (e: unknown) => ((e as { body?: { detail?: string } })?.body?.detail) || (e instanceof Error ? e.message : "Something went wrong. Please try again.");
 
@@ -362,7 +361,7 @@ export function MfPortfolioPage() {
         {/* task #275 (change 2): the compact top: title, plan, as-of and the add box in one row; the money box that says what it covers, and Your portfolios */}
         <header className="ptk-head card" id="mfp-top">
           <div className="ptk-t1">
-            <div className="ptk-ht"><h1 className="ui-title">MF portfolio</h1><p className="ptk-plan mfp-plan"><span>{memberPlanName(planKeyOf(), plan)}</span></p>
+            <div className="ptk-ht"><h1 className="ui-title">MF portfolio</h1>{/* task #542 item 16: the plan tag only for a reader whose plan does not include the page, with a lock */}{!has(PLAN_FOR_FUND_PORTFOLIO) && <p className="ptk-plan mfp-plan"><span><Icon name="lock" />{planName(PLAN_FOR_FUND_PORTFOLIO)}</span></p>}
               <Tip text="How healthy your mutual funds are, what sits inside them, how alike they are, and how risky they are together." how="Start with names; add units when you want the figures to follow your money. Each fund is read by its ISIN, which names the exact plan and option." label="About the MF portfolio" />
               {d?.dataDate && <span className="ptk-asof">NAVs at close · {dm(d.dataDate)}</span>}</div>
             <AddBox placeholder="Add a fund by name or ISIN" noun={["fund", "funds"]} useResults={useFundGroupResults} full={full} fullWhy={`Your plan holds ${limit} funds. Remove one to add another.`}

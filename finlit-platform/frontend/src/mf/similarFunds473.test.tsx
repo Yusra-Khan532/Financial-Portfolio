@@ -32,7 +32,8 @@ describe("Other plans and similar funds", () => {
     const rows = screen.getAllByRole("row").slice(1);
     expect(rows).toHaveLength(5);
     expect(rows.map((r) => r.querySelector(".fsim-rel")!.textContent)).toEqual(["Same AMC", "Same AMC", "Same AMC", "Different AMC", "Different AMC"]);
-    expect(screen.getByText("Top 5")).toBeTruthy();
+    expect(screen.queryByText("Top 5")).toBeNull();   // task #542 R3: no TOP 5 badge on fund pages
+    expect(document.querySelector(".fsim-top")).toBeNull();
   });
   it("each row: fund name, plan and option, AMC, NAV, NAV date and Compare into the site's compare", () => {
     state.v = { ...state.v, data: data(SAME, DIFF) };
@@ -61,7 +62,7 @@ describe("Other plans and similar funds", () => {
   it("the (i) explains how the rows are chosen, and an empty Different AMC side says why", () => {
     state.v = { ...state.v, data: data(SAME, []) };
     show();
-    expect(screen.getByRole("img", { name: /closest in fund size/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /closest in fund size/ })).toBeTruthy();
     expect(screen.getByText("No fund from another fund house in Flexi Cap has this plan and option and is still publishing a NAV.")).toBeTruthy();
   });
   it("loading shows placeholders; a failure keeps this fund's plans and offers to try again", () => {

@@ -16,6 +16,7 @@ import "../styles/sectors-pack.css";
 import "../styles/sector-pages.css";
 import { SectorGoldOnly } from "../components/sectors/SectorGoldOnly";
 import "../styles/sectors-premium.css";   // task #537 (dev-47 4.4): the pages' design system, after every sheet it adjusts
+import "../styles/sectors-premium-4.4.2.css";   // task #542 (R10): the team's patch 4.4.2 (pinned Sector and Alert backgrounds, Sector column 200 px, phone cards, Today in one minute under 960 px)
 import { tw, useShowWords } from "../lib/groupWords";
 
 const DISCLAIMER = tw("Describes price data for NSE industries; not a recommendation to buy, sell or hold any security. Sources: NSE daily files and industry classification; company sizes by FinLit's rule (Large above ₹75,000 Cr, Mid ₹25,000–75,000 Cr, Small ₹10,000–25,000 Cr, Micro below ₹10,000 Cr). Prices adjusted for splits, bonuses and rights.");

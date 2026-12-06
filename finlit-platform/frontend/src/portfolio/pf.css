@@ -4,7 +4,7 @@
   --h1: color-mix(in srgb, var(--k2) 12%, var(--s1)); --h2: color-mix(in srgb, var(--k2) 28%, var(--s1)); --h3: color-mix(in srgb, var(--k2) 48%, var(--s1));
   --h4: color-mix(in srgb, var(--k2) 72%, var(--s1)); --h5: color-mix(in srgb, var(--k2) 100%, #000 18%); font-size: var(--fs-14); line-height: 20px; }
 .pfx { --band-hi: #2FBF7F; --band-mid: #F0A030; --band-lo: #E5484D; --band-hi-ink: #5FE0A5; --band-mid-ink: #FFB454; --band-lo-ink: #FF7A7F; }
-:root[data-theme="light"] .pfx { --band-hi: #1E9A60; --band-mid: #CC7A00; --band-lo: #D33A3F; --band-hi-ink: #11794D; --band-mid-ink: #8F5400; --band-lo-ink: #B82A30; }
+:root[data-theme="light"] .pfx { --band-hi: #1E9A60; --band-mid: #CC7A00; --band-lo: #D33A3F; --band-hi-ink: #0F6B44; --band-mid-ink: #8F5400; --band-lo-ink: #B82A30; }
 .pfx *, .pfx *::before, .pfx *::after { box-sizing: border-box; }
 .pfx-flow { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .pfx-flow > * { min-width: 0; }

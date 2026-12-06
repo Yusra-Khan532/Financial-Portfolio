@@ -33,7 +33,8 @@
 .kq2 summary::-webkit-details-marker{display:none}
 .kq2 summary .ci{flex:none}
 .kq2 summary .n{font:600 12px/1 var(--sans);color:var(--muted);border:1px solid var(--border);border-radius:var(--ui-r-pill);padding:4px 8px}
-.kq2 summary .lead{font:400 13px/1.3 var(--sans);color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+/* task #542 item 42: the bar's one-line finding is where the eye lands first: 14 px / 600 in the text colour (was 13 px / 400, muted) */
+.kq2 summary .lead{font:600 var(--fs-14)/1.3 var(--sans);color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .kq2 summary .cv{margin-left:auto;flex:none;width:24px;height:24px;border:1px solid var(--border-strong);border-radius:50%;display:grid;place-items:center;font-size:var(--fs-12);transition:transform .15s}
 .kq2 details[open] summary .cv{transform:rotate(180deg)}
 .kq2 details[open] summary .lead{visibility:hidden}

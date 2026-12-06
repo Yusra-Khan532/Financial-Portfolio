@@ -7,6 +7,7 @@ import { Icon } from "../../lib/icons";
 import { useAuth } from "../../lib/auth";
 import { useUI } from "../../lib/ui";
 import { useIsGold } from "../../lib/planGate";
+import { usePlanLocked } from "../Gate";
 import { blogLinkShown, useBlogLive } from "../../lib/blogLive";
 import { DASHBOARD, MENU, MORE, PRICING, isNew, menuMatch, offeredTo } from "../../lib/nav";
 import { HUBS, MOST_USED, chipFor, desktopSiteOn, freeAccountLine, setDesktopSite, tabFor, tabHome, toolsList, type TabId } from "../../lib/mobileNav";
@@ -76,7 +77,7 @@ export function MobileMenu() {
   const [open, setOpen] = useState(false);
   const { user, isAdmin, signOut, planKey } = useAuth();
   const { theme, toggleTheme, plan } = useUI();
-  const gold = useIsGold();
+  const gold = useIsGold(), goldLocked = usePlanLocked("gold");   // task #542 item 16: the Gold tag only where the page is locked
   const blog = blogLinkShown(useBlogLive());   // task #542 item 4: the Blog link only once a post is live
   const nav = useNavigate();
   const { pathname } = useLocation();
@@ -133,7 +134,7 @@ export function MobileMenu() {
               {g.items.filter(offeredTo(gold)).map((it) => (
                 <NavLink key={it.to} to={it.to} end={it.end} className={({ isActive }) => "ma-row ma-link" + (isActive ? " on" : "")} onClick={() => setOpen(false)}>
                   <span className="ma-ico"><Icon name={it.icon} /></span><span className="ma-rt"><b>{it.label}</b></span>
-                  {it.gold && <em className="ma-gold">Gold</em>}{isNew(it) && <em className="ma-new">New</em>}<Icon name="arrow" className="ma-chev" />
+                  {it.gold && goldLocked && <em className="ma-gold"><Icon name="lock" />Gold</em>}{isNew(it) && <em className="ma-new">New</em>}<Icon name="arrow" className="ma-chev" />
                 </NavLink>
               ))}
             </div>
@@ -211,7 +212,8 @@ export function ToolsButton() {
     </div>
     <button ref={btn} type="button" className={"ma-fab" + (open ? " open" : "") + ((hid || typing) && !open ? " hid" : "")} aria-expanded={open} aria-controls="ma-tools" aria-label={open ? "Close tools" : "Tools"}
       onClick={(e) => { kb.current = e.detail === 0; setOpen((v) => !v); }}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg><span>Tools</span>
+      {/* task #542 (item 50): a 48 px round icon wherever it shows (phones and the 820 px tablet layout); its name is the aria-label */}
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
     </button>
   </>;
 }

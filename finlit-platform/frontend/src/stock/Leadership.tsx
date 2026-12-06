@@ -10,6 +10,7 @@ import {
   type Direction, type LeadLabel, type LeadershipOn,
 } from "../lib/leadership";
 import { codeText } from "../lib/companyLabel";
+import { InfoButton } from "../components/InfoButton";
 import { dateFormat } from "../lib/format";
 
 /** Leader / In line / Laggard. Describes past relative price performance only; never a recommendation. */
@@ -51,7 +52,7 @@ function LeadTip({ text }: { text: string }) {
   const release = () => { clearTimeout(leave.current); leave.current = window.setTimeout(() => setOpen(false), 140); };
   return (
     <span className="ld-tipw" ref={box} onMouseEnter={hold} onMouseLeave={release}>
-      <button ref={btn} type="button" className="info" aria-label="What does this label mean?" aria-expanded={open} onClick={() => setOpen((o) => !o)} onFocus={hold}>i</button>
+      <InfoButton ref={btn} label="What does this label mean?" aria-expanded={open} onClick={() => setOpen((o) => !o)} onFocus={hold} />
       {open && createPortal(
         <span ref={tip} className="ld-tip" role="tooltip" onMouseEnter={hold} onMouseLeave={release}
           style={{ position: "fixed", left: pos?.left ?? 0, top: pos?.top ?? 0, maxHeight: pos?.maxH, overflowY: "auto", overscrollBehavior: "contain", visibility: pos ? "visible" : "hidden" }}>

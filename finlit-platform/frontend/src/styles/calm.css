@@ -76,7 +76,7 @@ code, pre, kbd, samp, .qb-box textarea, .qb-mirror { font-family: var(--code); }
 
 /* home hero card: five bars, one tone */
 :root .hh-bars b { background: var(--gold); }
-:root button.info, :root .rcx-i { font-family: var(--font-sans); font-style: normal; }
+/* task #542 (M28): the info button keeps the site's one italic i (InfoButton, .info in finlit.css) */
 :where(:root) svg text { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
 
 /* ---- the dashboard banner: the same light surface as every page header, not a separate dark block ---- */

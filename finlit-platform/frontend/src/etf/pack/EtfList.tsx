@@ -100,12 +100,12 @@ export function EtfsTable({ d, rk, rows, lots, view, sort, setSort, tools, actio
   // task #390 (developer file 39 v4, T2 / T2b; check-tables.js "lines"): the group heading, the first column heading and the first body column of each
   // group after the ETF carry mff-div, so every group (Price, Price returns, Cost) has its line on the left edge, in the heading and the body
   const th = (c: Col, div = false) => { const on = sort.k === c.k;
-    return <th key={c.k} scope="col" className={[c.num ? "r" : "", div ? "mff-div" : ""].filter(Boolean).join(" ") || undefined} aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
+    return <th key={c.k} scope="col" className={[c.num ? "r" : "", c.k === "name" || c.k === "tracks" ? "fp-l" : "", div ? "mff-div" : ""].filter(Boolean).join(" ") || undefined} aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
       <button type="button" className="mff-sort" onClick={() => setSort({ k: c.k, dir: on && sort.dir === 1 ? -1 : 1 })}>{c.label}{on ? (sort.dir === 1 ? " ▲" : " ▼") : ""}</button>{c.help && <Tip text={c.help[0]} how={c.help[1]} label={`About “${c.label}”`} />}</th>; };
   const etfCell = (e: EtfRow) => (<>
-    <th scope="row"><span className="x-nl"><Link to={`/etfs/${encodeURIComponent(e.symbol)}`} className="mfp-fund">{e.symbol}</Link></span><small className="mfp-sub">{e.name}</small>
+    <th scope="row" className="fp-l"><span className="x-nl"><Link to={`/etfs/${encodeURIComponent(e.symbol)}`} className="mfp-fund">{e.symbol}</Link></span><small className="mfp-sub">{e.name}</small>
       <small className="mfp-isin" title="ISIN: names the exact ETF">{e.isin ?? "No ISIN"}</small>{actions(e)}</th>
-    <td className="etp-tracks">{e.tracks.label ?? "–"}{e.twice && <span className="mff-tag etp-twice" title="Two ETFs in your list follow this index">TWICE</span>}<small className="mfp-sub">{typeLine(e)}</small></td></>);
+    <td className="etp-tracks fp-l">{e.tracks.label ?? "–"}{e.twice && <span className="mff-tag etp-twice" title="Two ETFs in your list follow this index">TWICE</span>}<small className="mfp-sub">{typeLine(e)}</small></td></>);
   const sortHead = (id: string, _label: string, cls: string) => { const c = cols.find((x) => x.k === id)!, on = sort.k === id;
     return <th key={id} scope="col" className={cls} aria-sort={on ? (sort.dir === 1 ? "ascending" : "descending") : "none"}>
       <button type="button" className="mff-sort" onClick={() => setSort({ k: id, dir: on && sort.dir === 1 ? -1 : 1 })}>{c.label}{on ? (sort.dir === 1 ? " ▲" : " ▼") : ""}</button></th>; };

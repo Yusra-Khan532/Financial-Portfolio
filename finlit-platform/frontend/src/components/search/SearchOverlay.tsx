@@ -40,7 +40,7 @@ const PLACEHOLDER: Record<Tab, string> = {
 
 const PAGE = 40;
 /** Task #499: the Pages tab carries a NEW tag for 30 days from launch (the site's rule for new things, task #136). */
-const PAGES_NEW_UNTIL = "2027-01-03";
+const PAGES_ADDED = "2026-12-04";   // task #542 item 17: the Pages tab's "New" shows for 14 days from the day it was added
 /** A page as a search row: under its section's heading (Pages tab, nothing typed) its line is the second line; elsewhere its section is, with the PAGE tag. */
 const pageItem = (p: MenuPage, grouped = false): Item => ({ kind: "page", key: "page:" + p.to, title: p.label, sub: grouped ? p.sub : sectionTitle(p.gid), href: p.to, gid: p.gid, desc: p.sub, grouped, tag: "Page" });
 /** Every listed company, largest first, those with a price ahead of those without (a preview build holds quotes for only a few). */
@@ -280,7 +280,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
               <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} className={tab === t.key ? "on" : ""} tabIndex={-1}
                 onClick={() => { setTab(t.key); input.current?.focus(); }}>
                 {t.key === "global" && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" /></svg>}
-                {t.label}{t.key === "global" && <em>Soon</em>}{t.key === "pages" && isNew({ newUntil: PAGES_NEW_UNTIL }) && <em className="gs-tab-new">New</em>}
+                {t.label}{t.key === "global" && <em>Soon</em>}{t.key === "pages" && isNew({ added: PAGES_ADDED }) && <em className="gs-tab-new">New</em>}
               </button>
             ))}
           </div>

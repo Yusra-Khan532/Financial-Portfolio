@@ -14,7 +14,7 @@ describe("task #299: header menu items are names with an i", () => {
     expect(layout).not.toMatch(/<small>\{it\.sub\}<\/small>/);
     expect(layout).toMatch(/role="tooltip" id=\{tip\} className="ddq-t">\{it\.sub\}</);
     expect(layout).toMatch(/aria-describedby=\{it\.sub \? tip : undefined\}/);
-    expect(layout).toMatch(/aria-label=\{`What is \$\{it\.label\}\?`\}/);
+    expect(layout).toMatch(/<InfoButton className="ddq-b" label=\{`What is \$\{it\.label\}\?`\}/);   // task #542 M28: the one InfoButton, named by its label
   });
   it("shows the tooltip on hover of the i and on keyboard focus of the item, hidden otherwise", () => {
     expect(css).toMatch(/\.ddq-t \{ display: none;/);

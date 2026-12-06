@@ -28,7 +28,7 @@ section.block .sh .sh-desc { margin: 2px 0 0; }
 .fin-top .fcst .fcst-g { grid-area: g; }
 .fin-top .fcst .fcst-h { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
 .fin-top .fcst .fcst-l { flex: 1 1 100%; order: 0; }
-.fin-top .fcst .fcst-v { order: 1; margin: 0; } .fin-top .fcst .fcst-v b { font-size: var(--fs-22, 22px); }
+.fin-top .fcst .fcst-v { order: 1; margin: 0; } .fin-top .fcst .fcst-v b { font-size: var(--fs-24); }   /* task #542 (item 40): 24 px, on the scale (was 22) */
 .fin-top .fcst .fcst-chips { order: 2; margin-left: auto; }
 .fin-top .fcst .fcst-y { order: 3; flex: 1 1 100%; margin: 0; }
 .fstrip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }

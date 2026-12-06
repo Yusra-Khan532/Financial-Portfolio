@@ -14,11 +14,13 @@ import { AlertComposer, type Preset } from "../components/AlertComposer";
 import { demoCheck, demoNudge, demoReset, noticeLabels, timeAgo, useAlertLists, useAlerts, useNotices, type AlertRow, type Channel } from "../lib/alerts";
 import { LIVE_NOTE, METRICS, closeness, describe, fixedTarget, fmtValue, isEvent, tierLocked } from "../lib/alertCatalog";
 import { codeText } from "../lib/companyLabel";
+import { newSince } from "../lib/nav";
 
+const QUICK_ADDED = "2026-11-20";   // task #542 item 17: NEW for 14 days from the day added (lib/nav newSince)
 // Task #272: two new ones first, marked New, from Discover's What changed: one alert on the member's companies (equity portfolio and every watchlist).
-const QUICK: { t: string; d: string; icon: string; p: Preset; isNew?: boolean }[] = [
-  { t: "Order win at my companies", d: "Any company in my equity portfolio or watchlists files an order win", icon: "medal", p: { metric: "discover_filing", op: "event", list: "mine", kinds: ["order"] }, isNew: true },
-  { t: "New capacity at my companies", d: "A new plant, line or capacity is filed", icon: "factory", p: { metric: "discover_filing", op: "event", list: "mine", kinds: ["capacity"] }, isNew: true },
+const QUICK: { t: string; d: string; icon: string; p: Preset; added?: string }[] = [
+  { t: "Order win at my companies", d: "Any company in my equity portfolio or watchlists files an order win", icon: "medal", p: { metric: "discover_filing", op: "event", list: "mine", kinds: ["order"] }, added: QUICK_ADDED },
+  { t: "New capacity at my companies", d: "A new plant, line or capacity is filed", icon: "factory", p: { metric: "discover_filing", op: "event", list: "mine", kinds: ["capacity"] }, added: QUICK_ADDED },
   { t: "Price target", d: "Tell me when the price reaches a level", icon: "rupee", p: { metric: "price", op: "above" } },
   { t: "Big move in a day", d: "5% or more, up or down", icon: "activity", p: { metric: "move_abs", op: "above", value: 5 } },
   { t: "Volume spike", d: "3× the 20-day average", icon: "bars", p: { metric: "volume_x", op: "above", value: 3 } },
@@ -209,9 +211,10 @@ export function AlertsPage() {
               <button className="alx-link" aria-expanded={allQuick} onClick={() => setAllQuick((v) => !v)}>{allQuick ? "Show fewer" : `View all (${QUICK.length})`} <Icon name="arrow" /></button></div>
             <div className="alx-qg">
               {(allQuick ? QUICK : QUICK.slice(0, QUICK_FIRST)).map((x) => {
+                const isNew = newSince(x.added);   // read at render, so a page left open still drops the tag on day 15
                 const lock = tierLocked(METRICS[x.p.metric!].tier, plan);
-                return <button key={x.t} className={"alx-q" + (x.isNew ? " is-new" : "")} onClick={() => { setPreset(x.p.list ? { ...x.p } : { ...x.p, symbol: preset.symbol }); setDrawer(true); }}>
-                  {x.isNew && <em className="alx-qn">New</em>}<span className="alx-qi"><Icon name={x.icon} /></span><span><b>{x.t}</b><small>{x.d}</small></span>{lock && <em>Silver</em>}
+                return <button key={x.t} className={"alx-q" + (isNew ? " is-new" : "")} onClick={() => { setPreset(x.p.list ? { ...x.p } : { ...x.p, symbol: preset.symbol }); setDrawer(true); }}>
+                  {isNew && <em className="alx-qn">New</em>}<span className="alx-qi"><Icon name={x.icon} /></span><span><b>{x.t}</b><small>{x.d}</small></span>{lock && <em>Silver</em>}
                 </button>;
               })}
             </div>

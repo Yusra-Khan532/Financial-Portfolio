@@ -27,7 +27,7 @@ describe("removals (README 0, 3.1, 3.6)", () => {
   it("the trend alignment tip has no band cut-offs: its text (and so its aria-label) is the pack's sentence", () => {
     expect(wording.alignment.rule).toBe("Each score falls in a band: up, sideways or down.");
     expect(src("stock/PrismCardView.tsx")).toContain("<InfoTip text={al.rule} />");
-    expect(src("stock/PrismCardView.tsx")).toMatch(/role="img" aria-label=\{text\}/);
+    expect(src("stock/PrismCardView.tsx")).toMatch(/<InfoButton ref=\{ref\} className=\{"pcx-i"[^\n]*label=\{text\}/);   // task #542 M28: the one InfoButton, named by the text
   });
   it("the three copies of the wording file stay identical (page, research API, site backend)", () => {
     const a = readFileSync(join(__dirname, "../../lib/technicalWording.json"));

@@ -19,7 +19,7 @@ vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/ap
   apiSend: vi.fn(async (_m: string, p: string) => (p === "/api/me/all-investments" ? st.answer : p.startsWith("/api/visits/") ? { previous: null } : {})),
   apiGet: vi.fn(async (p: string) => (p.startsWith("/api/discovery/changes") ? { days: 90, events: [], notPlaced: [], companies: [] } : { holdings: [] })) }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ has: () => true, upgrade: vi.fn(), toast: vi.fn() }), TIER: { silver: { name: "Silver" }, gold: { name: "Gold" } } }));
-vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
+vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</>, usePlanLocked: () => false }));
 import { portfolio } from "../lib/portfolio";
 import { MyInvestmentsPage } from "../pages/MyInvestments";
 import { headerStamp, priceWhen, pricesPart, sourcesLine, viewCard } from "../lib/mi391";

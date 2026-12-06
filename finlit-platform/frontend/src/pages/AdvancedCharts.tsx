@@ -34,6 +34,7 @@ import "../styles/advcharts.css";
 import { codeText } from "../lib/companyLabel";
 import { isOldSizeUniverse } from "../lib/advanced";
 import { SizeNote } from "../components/SizeNote";
+import { useMoreToTheRight } from "../components/sectors/pack/Steps";
 
 const PRIORITY_1 = ["1.2", "1.9", "1.13", "1.19", "1.17"];   // section 1 "Priority checks", in the doc's order
 const COLORS = ["var(--k1)", "var(--k2)", "var(--k3)", "var(--k4)", "var(--k5)", "var(--k7)"];
@@ -124,6 +125,7 @@ let refocusTab = false;
 function SectionTabs({ current }: { current: string }) {
   const nav = useNavigate();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const bar = useRef<HTMLDivElement>(null), more = useMoreToTheRight(bar, SECTIONS.length);   // task #542 R5: a fade only while tabs sit off to the right
   useEffect(() => { if (refocusTab) { refocusTab = false; refs.current[SECTIONS.findIndex((s) => s.slug === current)]?.focus(); } }, [current]);
   const go = (slug: string) => nav(`/graphs/advanced/${slug}`);
   const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
@@ -133,7 +135,7 @@ function SectionTabs({ current }: { current: string }) {
     e.preventDefault(); refs.current[j]?.focus(); refocusTab = true; go(SECTIONS[j].slug);
   };
   return <>
-    <div className="adv-tabs" role="tablist" aria-label="Chart sections">
+    <div ref={bar} className={"adv-tabs" + (more ? " is-ovf" : "")} role="tablist" aria-label="Chart sections">
       {SECTIONS.map((s, i) => <button key={s.slug} ref={(el) => { refs.current[i] = el; }} role="tab" id={`adv-tab-${s.slug}`} aria-selected={s.slug === current} aria-controls="adv-panel" tabIndex={s.slug === current ? 0 : -1}
         onClick={() => go(s.slug)} onKeyDown={(e) => onKey(e, i)}><span className="adv-tn">{s.n}</span>{s.label}</button>)}
     </div>

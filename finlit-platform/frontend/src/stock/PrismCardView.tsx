@@ -11,6 +11,7 @@ import { TICKS, zoneBg } from "../components/prism/shared/PartTile";
 import { LABEL, type PrismLatest } from "./PrismCard";
 import { PrismTechRow, TechAsOf } from "./PrismTechRow";
 import { PART_LINE, SCORE_NOTE_WITH_TECH, TECH_SUBTITLE, alignSentence, arcPath, basedOn, fmtNum, fundSubtitle, horizonCaption, horizonLabel, partTip, partWord, polar, ringArcs, signalsLine, techEdgePos, type CardPart } from "./prismCardLogic";
+import { InfoButton } from "../components/InfoButton";
 
 const SHAPE: Record<TrendTone, string> = { strongpos: "▲▲", pos: "▲", neutral: "◆", neg: "▼", strongneg: "▼▼", na: "–" };
 const VSHAPE: Record<VerdictTone, string> = { pos: "▲", mixed: "◆", neg: "▼", na: "–" };
@@ -30,11 +31,12 @@ export function clipRight(el: Element): number {
 }
 
 export function InfoTip({ text, end = false }: { text: string; end?: boolean }) {
-  const [near, setNear] = useState(false), ref = useRef<HTMLSpanElement>(null);
+  const [near, setNear] = useState(false), ref = useRef<HTMLButtonElement>(null);
   const check = () => { const el = ref.current; if (el && el.getBoundingClientRect().width) setNear(nearRightEdge(el.getBoundingClientRect().left, clipRight(el))); };
   // on load and resize as well as on hover: a hidden tip that opens to the right must never widen the page (README 1.5)
   useEffect(() => { check(); addEventListener("resize", check); return () => removeEventListener("resize", check); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
-  return <span ref={ref} className={"pcx-i" + (end || near ? " end" : "")} tabIndex={0} role="img" aria-label={text} onMouseEnter={check} onFocus={check}>i<span className="pcx-tip" aria-hidden="true">{text}</span></span>;
+  // task #542 (M28): the site's one info button; its tip is drawn by CSS on hover and focus, as before
+  return <InfoButton ref={ref} className={"pcx-i" + (end || near ? " end" : "")} label={text} onMouseEnter={check} onFocus={check} after={<span className="pcx-tip" aria-hidden="true">{text}</span>} />;
 }
 
 /* ------------------------------------------------------------------ the segmented ring */

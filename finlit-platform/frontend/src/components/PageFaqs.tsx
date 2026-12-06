@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { usePlanModel } from "../lib/planGate";
+import { Icon } from "../lib/icons";
+import { usePlanLocked } from "./Gate";
 import { reportFaqFor } from "../content/reportFaqPlan";
 import { Link, useLocation } from "react-router";
 import type { PageFaq } from "../content/pageFaqs";
@@ -67,7 +69,12 @@ export function FaqAccordion({ faq, openFirst = false, level = 3, only, force = 
   );
 }
 
-export const FaqPlan = ({ plan }: { plan?: string }) => plan ? <span className={"pfq-plan " + plan.split(/[ ,]/)[0].toLowerCase()}>Plan: {plan}</span> : null;
+/** Task #542 item 16: "Plan: Gold" on a questions card only for a reader whose plan does not include the page, with a lock; a Free page is open to all. */
+export function FaqPlan({ plan }: { plan?: string }) {
+  const k = plan ? plan.split(/[ ,]/)[0].toLowerCase() : "";
+  const locked = usePlanLocked(k === "gold" || k === "platinum" || k === "silver" ? k : null);
+  return plan && locked ? <span className={"pfq-plan " + k}><Icon name="lock" />Plan: {plan}</span> : null;
+}
 
 /** "Questions about this page": shown at the bottom of every page that has a set in content/pageFaqs.ts, chosen by the address. Nothing otherwise. */
 /** Pages that place their own "Questions about this page" (the dashboard puts it above its disclaimer, as the final pages pack draws it); the layout's copy skips them. */

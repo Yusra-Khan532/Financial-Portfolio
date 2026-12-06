@@ -56,7 +56,7 @@ export function SimilarFunds({ d }: { d: FundDetail }) {
       <div className="card-h fsim-h">
         <div>
           <h3><span className="ci"><Icon name="layers" /></span>Other plans and similar funds
-            {rows.length > 0 && <span className="fsim-top">{rows.length >= TOP_N ? `Top ${TOP_N}` : `${rows.length} shown`}</span>}
+            {/* task #542 R3: no "Top 5" badge (it read as a ranking); the table under it says how many funds it shows */}
             {s.data && <InfoTip text={basisText(s.data.basis)} end />}</h3>
           <p className="fsim-sub">Other plans of this fund from the same AMC, and comparable funds from different AMCs.</p>
         </div>

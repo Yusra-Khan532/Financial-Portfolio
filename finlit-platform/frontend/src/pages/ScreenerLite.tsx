@@ -112,7 +112,7 @@ export function ScreenerLite() {
                   return (
                     <div key={g.id} className={"scr-g" + (g.model ? " is-model" : "")}>
                       <button className="scr-gh" aria-expanded={isOpen} onClick={() => setOpen((o) => ({ ...o, [g.id]: !o[g.id] }))}>
-                        <span>{g.label}{g.model && <span className={"tier gold"} style={{ marginLeft: 8 }}><Icon name="crown" />Gold</span>}</span><span className="scr-n">{n}</span><Icon name="arrow" />
+                        <span>{g.label}{/* task #542 item 16: the plan tag only when locked, with a lock */}{locked && <span className={"tier gold"} style={{ marginLeft: 8 }}><Icon name="lock" />Gold</span>}</span><span className="scr-n">{n}</span><Icon name="arrow" />
                       </button>
                       {isOpen && (
                         <div className="scr-gb">
@@ -159,12 +159,12 @@ export function ScreenerLite() {
               <TableZoom label="Stock screener results"><HScroll className="scr-tw" label="results table"><table className="scr-t">
                 <thead>
                   <tr className="gh"><th />{COLS.map((g) => { const n = g.keys.filter((k) => cols.includes(k)).length; return n ? <th key={g.id} colSpan={n} className="grp">{g.label}</th> : null; })}</tr>
-                  <tr><th className="stick"><button onClick={() => sortBy("name")}>Company {sort.key === "name" ? (sort.dir > 0 ? "▲" : "▼") : "▾"}</button></th>
+                  <tr><th className="stick fp-l"><button onClick={() => sortBy("name")}>Company {sort.key === "name" ? (sort.dir > 0 ? "▲" : "▼") : "▾"}</button></th>
                     {COLS.flatMap((g) => g.keys).filter((k) => cols.includes(k)).map((k) => <th key={k}><button onClick={() => sortBy(k)} aria-label={`Sort by ${METRICS[k].label}`}>{METRICS[k].short} {sort.key === k ? (sort.dir > 0 ? "▲" : "▼") : "▾"}</button></th>)}</tr>
                 </thead>
                 <tbody>{result.slice(0, shown).map((r) => (
                   <tr key={r.symbol} tabIndex={0} onClick={() => openRow(r)} onKeyDown={(e) => e.key === "Enter" && openRow(r)}>
-                    <td className="stick"><span className="co"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><b title={codeNote(r)}>{titleOf(r)}</b>{subOf(r) && <small>{subOf(r)}</small>}</span></span></td>
+                    <td className="stick fp-l"><span className="co"><CoLogo symbol={r.symbol} name={r.name} size={24} /><span><b title={codeNote(r)}>{titleOf(r)}</b>{subOf(r) && <small>{subOf(r)}</small>}</span></span></td>
                     {COLS.flatMap((g) => g.keys).filter((k) => cols.includes(k)).map((k) => <td key={k} className={tone(k, r[k])}>{fmt(METRICS[k], r[k])}</td>)}
                   </tr>))}
                   {!result.length && <tr><td colSpan={cols.length + 1} className="empty">No companies match all of these filters. Try loosening one.</td></tr>}

@@ -43,8 +43,7 @@
 .rrc-learn:hover { text-decoration: underline; }
 .rrc-term { display: inline-flex; align-items: center; gap: 4px; }
 .rrc-what .rrc-term, .rrc-sec-h .rrc-term { display: inline; }
-.rrc-what .rrc-term .info, .rrc-sec-h .rrc-term .info { margin-left: 4px; }
-.rrc-page .info { width: 18px; height: 18px; transition: border-color 160ms ease, color 160ms ease; }
+.rrc-page .info { transition: border-color 160ms ease, color 160ms ease; }
 .rrc-page .info:hover, .rrc-page .info:focus-visible { border-color: var(--text); color: var(--text); }
 
 /* a chevron for every drop-down on the page */

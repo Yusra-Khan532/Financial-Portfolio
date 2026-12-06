@@ -47,7 +47,6 @@
 .etf-sort { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .etf-sort:hover { color: var(--gold); }
 .etf-sort:focus-visible, .etf-add:focus-visible, .etf-x:focus-visible, .etf-chips button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.etf-table th .info { margin-left: 5px; }
 .etf-blank { color: var(--faint); cursor: help; }
 .etf-tone.up { color: var(--gain); } .etf-tone.down { color: var(--loss); }
 .etf-foot { margin: 10px 2px 0; font-size: var(--fs-13); color: var(--muted); line-height: 1.5; max-width: 90ch; }

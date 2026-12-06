@@ -15,6 +15,7 @@ import { useUniverse } from "../lib/screener";
 import { BASE, fmtDate, joinRows, short, stat, themePath, useBoard, type BoardTheme, type DRow } from "../discovery/model";
 import { buttonClass } from "../components/ui";
 import "../styles/dth.css";
+import { InfoButton } from "../components/InfoButton";
 import { ExtMark } from "../lib/icons";
 
 export type DiscoverPassage = { t: string; kind?: string; about?: boolean };
@@ -79,8 +80,8 @@ function Tip() {
     return () => { document.removeEventListener("keydown", key); document.removeEventListener("mousedown", out); };
   }, [open]);
   const hover = useHoverOpen(open, () => setOpen(true), () => setOpen(false));   // task #265: hover and keyboard focus open it too
-  return <span className="dth-iw"><button ref={btn} type="button" className="dth-i" aria-label="About Discover themes" aria-expanded={open} aria-controls={open ? id : undefined} {...hover.trigger}
-    onClick={() => hover.click(() => setOpen(!open))}>i</button>
+  return <span className="dth-iw"><InfoButton ref={btn} className="dth-i" label="About Discover themes" aria-expanded={open} aria-controls={open ? id : undefined} {...hover.trigger}
+    onClick={() => hover.click(() => setOpen(!open))} />
     {open && <span ref={box} id={id} role="note" className="dth-pop" {...hover.note}>{TIP}</span>}</span>;
 }
 

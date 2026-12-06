@@ -13,9 +13,6 @@
 .psx-lc-list:has(.psx-gold) .psx-lc-r { justify-self: stretch; text-align: center; }
 /* one width for 1-10, so the badges line up */
 .psx-lc-r .psx-gold { display: flex; align-items: center; justify-content: center; gap: 3px; width: 100%; min-width: 0; padding: 3px 4px; font: 700 12px/1 var(--sans); }
-.psx-lc-r .psx-gold .rms-shine { width: 11px !important; height: 11px !important; vertical-align: 0; }
-/* the crown on the gold badge is drawn light, as on the selected category tab (gold on gold was hard to see, in the Table too) */
-:is(.psx-lc-r, table.psx3-t .psx-n) .psx-gold .rms-shine svg { fill: var(--ui-p45-crown-fill); stroke: var(--ui-p45-crown-edge); }
 
 /* the line after the top 10: drawn in the 30 px gap above the 11th row; its text is for the eye only (alt text "") */
 .psx-lc-list li.psx-lc-rest { position: relative; margin-top: 30px; border-top: 1px solid var(--border); }
@@ -36,12 +33,6 @@
 .psx-screen > .psx-top .psx-tt { display: grid; gap: 5px; }
 .psx-screen > .psx-top .psx-tt h2 { display: flex; flex-wrap: nowrap; align-items: center; margin: 0; font-size: var(--ui-fs-h2); line-height: 30px; gap: 10px; }
 .psx-screen > .psx-top .psx-tt h2 .psx-ib { margin-left: 0; }
-/* the crown becomes a small gold medallion, as on the selected "Top rated" tab */
-.psx-screen > .psx-top .psx-tt h2 > .rms-shine {
-  width: 30px !important; height: 30px !important; padding: 6px; border-radius: var(--r-ctl); flex: 0 0 auto; box-sizing: border-box;
-  background: linear-gradient(var(--ui-p45-medal-top), var(--ui-p45-medal-bot)); box-shadow: inset 0 0 0 1px var(--ui-p45-medal-ring), var(--ui-p45-medal-glow);
-}
-.psx-screen > .psx-top .psx-tt h2 > .rms-shine svg { width: 100%; height: 100%; fill: var(--ui-p45-crown-fill); stroke: var(--ui-p45-crown-edge); stroke-width: 1.4px; stroke-linejoin: round; }
 
 /* "List as on" under the title: one line, no box, the eyebrow at its start */
 .psx-tt .psx3-date.psx3-meta { margin: 0; padding: 0; border: 0; background: none; gap: 4px 10px; min-height: 28px; }
@@ -84,7 +75,6 @@
   .psx-screen.card { padding: 14px 14px 16px; }
   .psx-screen > .psx-top { --ui-fs-h2: var(--fs-20); }   /* a phone: 20 px title (the scale has no 21) */
   .psx-screen > .psx-top .psx-tt h2 { line-height: 26px; }
-  .psx-screen > .psx-top .psx-tt h2 > .rms-shine { width: 28px !important; height: 28px !important; padding: 5px; }
   .psx-screen > .psx-top > .psx-act { width: 100%; flex-wrap: nowrap; }
   .psx-screen > .psx-top > .psx-act .psx3-seg2 { flex: 1 1 auto; display: flex; }
   .psx-screen > .psx-top > .psx-act .psx3-seg2 button { flex: 1 1 auto; padding: 0 8px; }

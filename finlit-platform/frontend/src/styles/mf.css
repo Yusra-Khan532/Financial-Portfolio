@@ -413,7 +413,7 @@ h2.mf-h4 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-ser
   .mfs-cmpcard .mf-cmp { min-width: 0; } .mfs-cmpcard .mf-cmp thead th { min-width: 104px; } .mfs-cmpcard .mf-cmp tbody th { min-width: 88px; font-size: var(--fs-13); }
 }
 .mfs-card, .mfs-cmpcard, .mf-table, .mfs-method, .mf-cards { --band-hi: #2FBF7F; --band-mid: #F0A030; --band-lo: #E5484D; --band-hi-ink: #5FE0A5; --band-mid-ink: #FFB454; --band-lo-ink: #FF7A7F; }
-:root[data-theme="light"] .mfs-card, :root[data-theme="light"] .mfs-cmpcard, :root[data-theme="light"] .mf-table, :root[data-theme="light"] .mfs-method, :root[data-theme="light"] .mf-cards { --band-hi: #1E9A60; --band-mid: #CC7A00; --band-lo: #D33A3F; --band-hi-ink: #11794D; --band-mid-ink: #8F5400; --band-lo-ink: #B82A30; }
+:root[data-theme="light"] .mfs-card, :root[data-theme="light"] .mfs-cmpcard, :root[data-theme="light"] .mf-table, :root[data-theme="light"] .mfs-method, :root[data-theme="light"] .mf-cards { --band-hi: #1E9A60; --band-mid: #CC7A00; --band-lo: #D33A3F; --band-hi-ink: #0F6B44; --band-mid-ink: #8F5400; --band-lo-ink: #B82A30; }
 
 /* MF portfolio: one category filter (group tabs + tick boxes) that drives the single pie chart and the table */
 .mp-cat { display: grid; gap: 12px; }

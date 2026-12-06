@@ -142,14 +142,14 @@ function TrendTable({ rows, latest, sort, setSort }: { rows: TableRow[]; latest:
     <div className="mx-tw">
       <table className="mx-t">
         <thead><tr>
-          <th scope="col">Segment</th><th scope="col">Revenue {latest}</th>
+          <th scope="col" className="fp-l">Segment</th><th scope="col">Revenue {latest}</th>
           {th("share", "Share now")}<th scope="col">Share change</th>
           {th("growth", "Growth a year")}<th scope="col">Last year</th><th scope="col">Margin</th><th scope="col">Trend</th><th scope="col"><span className="sr-only">Revenue history</span></th>
         </tr></thead>
         <tbody>
           {sorted.map((r) => (
             <tr key={r.name} className={r.notReported ? "gone" : ""} style={{ "--bc": r.color } as React.CSSProperties}>
-              <th scope="row" data-l="Segment"><i className="mx-dot" aria-hidden="true" /><span>{r.name}</span>{r.flag && <small className="mx-fl" title={r.flag}><Icon name="alert" /> Definition may have changed</small>}</th>
+              <th scope="row" className="fp-l" data-l="Segment"><i className="mx-dot" aria-hidden="true" /><span>{r.name}</span>{r.flag && <small className="mx-fl" title={r.flag}><Icon name="alert" /> Definition may have changed</small>}</th>
               {r.notReported ? (
                 <td className="mx-gone" colSpan={7} data-l=""><span className="chip ghost">{r.trendLabel || "Discontinued / merged"}</span> Not reported in {latest}{r.lastReported ? `. Last reported in ${r.lastReported}${r.lastRevenue != null ? ` (${rs(r.lastRevenue)})` : ""}` : ""}.</td>
               ) : (<>
@@ -195,8 +195,8 @@ export function SegmentHistory({ seg }: { seg?: Segments }) {
           <MixKey model={model} mode={mode} hl={hl} setHl={setHl} />
           <div className="sr-only"><table>
             <caption>Revenue by segment and fiscal year, ₹ crore, with share of the sum of segment revenues</caption>
-            <thead><tr><th scope="col">Segment</th>{model.years.map((y) => <th scope="col" key={y}>{y}</th>)}</tr></thead>
-            <tbody>{model.series.map((s) => <tr key={s.key}><th scope="row">{s.label}</th>{model.years.map((y, i) => <td key={y}>{s.values[i] == null ? "not reported" : `${nf(s.values[i] as number, 0)} Cr, ${s.shares[i] == null ? "—" : nf(s.shares[i] as number, 1) + "%"}`}</td>)}</tr>)}</tbody>
+            <thead><tr><th scope="col" className="fp-l">Segment</th>{model.years.map((y) => <th scope="col" key={y}>{y}</th>)}</tr></thead>
+            <tbody>{model.series.map((s) => <tr key={s.key}><th scope="row" className="fp-l">{s.label}</th>{model.years.map((y, i) => <td key={y}>{s.values[i] == null ? "not reported" : `${nf(s.values[i] as number, 0)} Cr, ${s.shares[i] == null ? "—" : nf(s.shares[i] as number, 1) + "%"}`}</td>)}</tr>)}</tbody>
           </table></div>
         </>
       ) : null}

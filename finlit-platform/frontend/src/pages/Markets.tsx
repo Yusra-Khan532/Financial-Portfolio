@@ -94,14 +94,14 @@ function EventFeed({ kind, big }: { kind: "announcements" | "transcripts"; big: 
       </div>
       {isError ? <Problem e={error} retry={() => refetch()} /> : isLoading ? <Loading what={ann ? "this week's announcements" : "this week's call and meeting filings"} /> : <>
         <div className="mk-tw"><table className="pm-t mk-ann mk-stack">
-          <thead><tr><th scope="col">When</th><th scope="col">Company</th>{ann && <th scope="col">Category</th>}<th scope="col">{ann ? "Announcement" : "Call or meeting"}</th><th scope="col">Document</th></tr></thead>
+          <thead><tr><th scope="col">When</th><th scope="col" className="fp-l">Company</th>{ann && <th scope="col">Category</th>}<th scope="col" className="fp-l">{ann ? "Announcement" : "Call or meeting"}</th><th scope="col">Document</th></tr></thead>
           <tbody>{shown.map((r, i) => { const s = split(r), co = companyOf(r, names), bse = isBseCode(r.symbol); return (
             <tr key={i}>
               <td className="mk-nw" data-l="When">{when(r.date)}</td>
-              <td data-l="Company">{bse ? <><b>{co || `BSE ${r.symbol}`}</b><small className="faint mk-u">{co ? `BSE ${r.symbol}` : "BSE code; the company is not in our list yet"}</small></>
+              <td className="fp-l" data-l="Company">{bse ? <><b>{co || `BSE ${r.symbol}`}</b><small className="faint mk-u">{co ? `BSE ${r.symbol}` : "BSE code; the company is not in our list yet"}</small></>
                 : <><b>{txt(r.symbol)}</b>{co ? <small className="faint mk-u">{co}</small> : null}</>}</td>
               {ann && <td data-l="Category"><span className="chip mk-cat">{catLabel(r.category) || MINUS}</span></td>}
-              <td className="wrapc mk-what" data-l={ann ? "Announcement" : "Call or meeting"}>{s.what || <span className="faint">No detail given; see the document</span>}</td>
+              <td className="wrapc mk-what fp-l" data-l={ann ? "Announcement" : "Call or meeting"}>{s.what || <span className="faint">No detail given; see the document</span>}</td>
               <td className="mk-nw" data-l="Document">{(() => { const du = safeUrl(r.document_url); return du ? <a href={du} target="_blank" rel="noopener noreferrer">Open<ExtMark /></a> : MINUS; })()}</td>
             </tr>); })}
             {!shown.length && <tr><td colSpan={ann ? 5 : 4} className="mk-none">{who === "mine" && !mine.size ? "Add companies to a watchlist or your portfolio to see their filings here." : "Nothing matches. Clear the filter to see every row."}</td></tr>}</tbody>

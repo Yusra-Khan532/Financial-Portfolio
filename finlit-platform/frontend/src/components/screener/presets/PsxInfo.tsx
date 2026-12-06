@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PULSE_TOOLTIP } from "../../../lib/pulseWords";
 import { useHoverOpen } from "../../../lib/hoverOpen";
+import { InfoButton } from "../../InfoButton";
 
 /** The i beside a heading: a real button that opens a small popover on hover, keyboard focus, a click, a tap or Enter (task #265), and closes on leaving it,
  *  Escape, a tap outside or a second click. */
@@ -17,8 +18,8 @@ export function PsxInfo({ text, label }: { text: ReactNode; label?: string }) {
   const hover = useHoverOpen(open, () => setOpen(true), () => setOpen(false));
   return (
     <span className="psx-ib" ref={box}>
-      <button type="button" ref={btn} className="psx-i" aria-label={label ? `About ${label}` : "More about this"} aria-expanded={open} {...hover.trigger}
-        onClick={(e) => { e.stopPropagation(); hover.click(() => setOpen((v) => !v)); }}>i</button>
+      <InfoButton ref={btn} className="psx-i" label={label ? `About ${label}` : "More about this"} aria-expanded={open} {...hover.trigger}
+        onClick={(e) => { e.stopPropagation(); hover.click(() => setOpen((v) => !v)); }} />
       {open && <span className="psx-ip" role="note" {...hover.note}>{text}</span>}
     </span>);
 }

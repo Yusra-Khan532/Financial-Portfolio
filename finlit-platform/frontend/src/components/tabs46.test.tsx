@@ -73,6 +73,6 @@ describe("the nudge runs when the bar first comes into view, until it is used", 
     expect(css).toContain(".ctabs.nudge .ct-list button.up-next { animation: ctNudge 1.8s ease-in-out 3;");
     expect(css).not.toContain(".ctabs:not(.used) .ct-list button[aria-selected=\"true\"] + button");   // the old nudge ran on page load
     expect(css).toContain(".ctabs .ct-list button, .ctabs .ct-more span { animation: none; }");
-    expect(css).not.toMatch(/--gold/);
+    expect(css.replace(/\.ct-(crown|tcrown) \{[^}]*\}/g, "")).not.toMatch(/--gold/);   // task #542 item 47: only the "Key view" tag and its tab's dot are gold
   });
 });

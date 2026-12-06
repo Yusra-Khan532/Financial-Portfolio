@@ -30,7 +30,7 @@ vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/ap
   }),
   apiGet: vi.fn(async (p: string) => (p === "/api/me/mf-portfolio/book" ? structuredClone(st.mfBook) : p === "/api/me/etf-portfolio/book" ? structuredClone(st.etfBook) : {})) }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ has: () => true, upgrade: vi.fn(), toast: vi.fn() }), TIER: { silver: { name: "Silver" }, gold: { name: "Gold" } } }));
-vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
+vi.mock("../components/Gate", () => ({ Gate: ({ children }: { children: React.ReactNode }) => <>{children}</>, usePlanLocked: () => false }));
 import { portfolio } from "../lib/portfolio";
 import { rupees } from "../lib/myInvest";
 import { MyInvestmentsPage } from "./MyInvestments";

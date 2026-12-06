@@ -33,7 +33,7 @@ const TOP_CATS = 12;   // categories shown before "Show all" (the most used firs
 
 function Cell({ c, i }: { c: Col; i: EtfItem }) {
   const v = c.get(i);
-  const k = ` etf-c-${c.key}`;
+  const k = ` etf-c-${c.key}` + (c.key === "category" ? " fp-l" : "");   // task #542 (item 10): the name and Category columns are left
   if (v == null) { const why = whyBlank(i, c); return <td className={(c.num ? "num" : "") + k}><Blank why={why} short={shortWhy(why)} /></td>; }
   if (c.key === "change" || c.key.startsWith("ret") || c.key === "premium") return <td className={"num" + k}><Tone v={v as number}>{c.text(i)}</Tone></td>;
   return <td className={(c.num ? "num" : "etf-txt") + k}>{c.text(i)}</td>;
@@ -201,17 +201,17 @@ export function EtfListPage() {
                     <table className="etf-table">
                       <caption className="sr-only">Exchange-traded funds on the NSE. Returns are price returns.</caption>
                       <thead><tr>
-                        <th scope="col" className="etf-first" aria-sort={state.sort === "name" ? (state.order === "asc" ? "ascending" : "descending") : "none"}>
+                        <th scope="col" className="etf-first fp-l" aria-sort={state.sort === "name" ? (state.order === "asc" ? "ascending" : "descending") : "none"}>
                           <button className="etf-sort" onClick={() => update(nextSort(state, "name"))}>ETF{state.sort === "name" ? (state.order === "asc" ? " ▲" : " ▼") : ""}</button></th>
                         {shown.map((c) => (
-                          <th key={c.key} scope="col" className={(c.num ? "num" : "") + ` etf-c-${c.key}`} aria-sort={c.sort && state.sort === c.sort ? (state.order === "asc" ? "ascending" : "descending") : "none"}>
+                          <th key={c.key} scope="col" className={(c.num ? "num" : "") + ` etf-c-${c.key}` + (c.key === "category" ? " fp-l" : "")} aria-sort={c.sort && state.sort === c.sort ? (state.order === "asc" ? "ascending" : "descending") : "none"}>
                             {c.sort ? <button className="etf-sort" onClick={() => update(nextSort(state, c.sort!))} title={c.help}>{c.short}{state.sort === c.sort ? (state.order === "asc" ? " ▲" : " ▼") : ""}</button> : <span title={c.help}>{c.short}</span>}
                             {c.term && <GlossInfo name={c.term} fallback={c.help} />}
                           </th>))}
                       </tr></thead>
                       <tbody>{items.map((i) => (
                         <tr key={i.symbol} className={has(i.symbol) ? "is-picked" : undefined}>
-                          <th scope="row" className="etf-first etf-name">
+                          <th scope="row" className="etf-first etf-name fp-l">
                             <div className="etf-nm">
                               <label className="etf-cbl" title={!has(i.symbol) && full ? `You can compare up to ${MAX_COMPARE} ETFs` : `Add to compare (up to ${MAX_COMPARE})`}>
                                 <input type="checkbox" className="etf-cb" checked={has(i.symbol)} disabled={!has(i.symbol) && full} onChange={() => toggle(i.symbol)} aria-label={`Compare ${i.name}`} /></label>

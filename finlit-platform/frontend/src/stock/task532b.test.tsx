@@ -208,7 +208,7 @@ describe("B5: the FinLit Prism box, built from the card's own parts", () => {
     const s = container.querySelector("section.pzs")!;
     expect(s.className).toBe("pzs report dk-card");
     expect(s.getAttribute("aria-label")).toBe("FinLit Prism scores for Reliance Industries Ltd");
-    expect([...s.querySelectorAll(".pzs-hd .dk-ht > span")].map((x) => x.textContent)).toEqual(["FinLit Prism", "Gold", "Consolidated"]);
+    expect([...s.querySelectorAll(".pzs-hd .dk-ht > span")].map((x) => x.textContent)).toEqual(st.gold ? ["FinLit Prism", "Consolidated"] : ["FinLit Prism", "Gold", "Consolidated"]);   // task #542 item 16: Gold only when locked
     expect(within(s.querySelector(".pzs-hd") as HTMLElement).getByRole("link", { name: "What the score means" }).getAttribute("href")).toBe("/glossary#finlit-prism");
     expect(within(s as HTMLElement).getByTestId("ai")).toBeTruthy();
     const fund = s.querySelector(".pzs-fund")!;

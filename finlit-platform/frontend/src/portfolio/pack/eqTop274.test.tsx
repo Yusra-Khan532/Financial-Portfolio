@@ -121,3 +121,14 @@ describe("the score and the three views (change 16)", () => {
   });
 });
 import { useState } from "react";
+
+describe("task #542 item 16: the plan tag only where the page is locked", () => {
+  it("draws the tag with a lock when given the page's plan, and nothing when the reader's plan includes the page (null)", () => {
+    const { unmount } = wrap(<EqTitle plan="Equity" asOf={null} add={null} clear={null} />);
+    expect(document.querySelector(".eqx-plan svg")).toBeTruthy();
+    expect(document.querySelector(".eqx-plan")!.textContent).toBe("Equity");
+    unmount();
+    wrap(<EqTitle plan={null} asOf={null} add={null} clear={null} />);
+    expect(document.querySelector(".eqx-plan")).toBeNull();
+  });
+});

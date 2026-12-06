@@ -94,12 +94,12 @@ describe("page layout (C-5, C-6, C-12)", () => {
     expect(d).toBeGreaterThan(0);
     expect(src.slice(d, src.indexOf("/>", d))).toContain("frequent={{ onPick:");
   });
-  it("task #345: Fund industry trends and Import my funds are the header's first two buttons, gold-edged with a crown (list page only)", () => {
+  it("task #345: Fund industry trends and Import my funds are the header's first two buttons, gold-edged, no crown (list page only; task #542 R3)", () => {
     const lead = src.slice(src.indexOf("const GOLD_LEAD"), src.indexOf("const HEAD ="));
     const order = [...lead.matchAll(/to="([^"]+)"/g)].map((m) => m[1]);
     expect(order).toEqual(["/funds/insights", "/mf-portfolio?tab=import"]);
     expect((lead.match(/ph-lk ph-gold/g) || []).length).toBe(2);
-    expect((lead.match(/<Icon name="crown"/g) || []).length).toBe(2);
+    expect((lead.match(/<Icon name="crown"|ph-crown/g) || []).length).toBe(0);   // task #542 R3
     expect(src).toMatch(/lead=\{gold \? GOLD_LEAD : undefined\}/);
     expect(src).toMatch(/label: "With return history" \}\], true\)\}/);   // the list page asks for them; Fund compare keeps its own header
     expect(src).toMatch(/\{ to: "\/fund-score-screener", primary: true \}/);   // the score screener stays reachable from the header

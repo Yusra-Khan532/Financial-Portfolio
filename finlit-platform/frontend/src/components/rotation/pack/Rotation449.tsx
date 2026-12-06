@@ -12,6 +12,7 @@ import type { RotationMap, RotationRow } from "../../../lib/rotation";
 import type { GroupRow } from "../../../lib/sectors";
 import { BOXES, lastMonth, lastWeekBox, type Box } from "../../../lib/rotationPack";
 import { useBarTips } from "../../sectors/pack/TodayBrief";
+import { useMoreToTheRight } from "../../sectors/pack/Steps";
 import type { WhatNext } from "../../../lib/rotation332";
 import { gl } from "../../../lib/groupWords";
 import {
@@ -201,12 +202,13 @@ export function StepBar({ steps, cur, all, dots, onGo, onAll }: { steps: Step[];
     e.preventDefault(); onGo(steps[n].id);
     requestAnimationFrame(() => ol.current?.querySelector<HTMLElement>(`[data-step="${steps[n].id}"]`)?.focus());
   };
+  const more = useMoreToTheRight(ol, steps.length);   // task #542 (item 48): fade the right edge while steps are out of view
   const skip = () => { const h = document.querySelector<HTMLElement>(`[data-r49-step="${cur}"] h2`); if (h) { h.tabIndex = -1; h.focus(); } };
   return (
     <div className="r49-bar-w">
       <nav className="r49-bar" aria-label="Steps on this page">
         <a href={`#r49-${cur}`} className="r49-skip" onClick={(e) => { e.preventDefault(); skip(); }}>Skip to this step</a>
-        <ol ref={ol} className="r49-steps" onKeyDown={key}>
+        <ol ref={ol} className={"r49-steps" + (more ? " is-ovf" : "")} onKeyDown={key}>
           {steps.map((s, k) => { const on = s.id === cur, nw = dots.has(s.id), first = k > 0 && !s.quick && steps[k - 1].quick; return (
             <li key={s.id} className="r49-st-li">
               {k > 0 && (first ? <span className="r49-deeper" aria-hidden="true">Go deeper</span> : <span className="r49-ar" aria-hidden="true">→</span>)}

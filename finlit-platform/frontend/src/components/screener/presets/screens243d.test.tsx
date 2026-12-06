@@ -115,12 +115,12 @@ describe("The Sectors tab", () => {
     about: { shows: "Sector Rotation places each industry against the average industry.", use: ["One", "Two", "Three"] }, presets: [P("sector-leaders-leading", "Leaders in leading sectors")] as never };
   const TOP: PresetGroup = { id: "top-rated", name: "Top rated", featured: true, presets: [P("highest-rated-large", "Highest-rated large caps")] as never };
   const route = (groups: PresetGroup[]) => ({ id: null, tab: "advanced", groups, list: { data: { asOf: "2026-11-19" }, isError: false, isLoading: false }, choose: vi.fn() }) as never;
-  it("is the fifth featured tab, crowned and marked New; its intro shows over its cards with an i", () => {
+  it("is the fifth featured tab, framed in gold (no crown, task #542) and marked New; its intro shows over its cards with an i", () => {
     render(<ScreensStrip route={route([TOP, SECTORS])} />);
     const tab = screen.getByRole("tab", { name: /Sectors/ });
     expect(tab.className).toContain("is-feat");
     expect(tab.querySelector(".rms-newtab")!.textContent).toBe("New");
-    expect(tab.querySelector(".rms-shine, svg")).toBeTruthy();
+    expect(tab.querySelector(".rms-shine, svg")).toBeNull();
     fireEvent.click(tab);
     expect(document.querySelector(".rms-intro")!.textContent).toContain("Screens that read each company's industry.");
     fireEvent.click(screen.getByRole("button", { name: "About Sectors" }));

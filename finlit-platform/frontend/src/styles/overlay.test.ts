@@ -34,10 +34,10 @@ function translucentFloaters() {
 }
 
 describe("overlay surfaces", () => {
-  it("overlay.css is the last stylesheet main.tsx imports", () => {
+  it("overlay.css is the last stylesheet main.tsx imports, before only the premium layer (task #542 R9)", () => {
     const main = readFileSync(join(dir, "..", "main.tsx"), "utf8");
     const css = [...main.matchAll(/import "\.\/styles\/([\w-]+\.css)";/g)].map((m) => m[1]);
-    expect(css[css.length - 1]).toBe("overlay.css");
+    expect(css.slice(-2)).toEqual(["overlay.css", "finlit-premium.css"]);
   });
 
   it("defines the shared tokens for both themes and a z-index scale", () => {

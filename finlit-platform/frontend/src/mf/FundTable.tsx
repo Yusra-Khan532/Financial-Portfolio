@@ -171,7 +171,8 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
     // task #310 G: the share runs through --ui-heat-scale (1 in light, .66 in dark), so green figures on the green tint keep 4.5:1 in dark (were 3.8 to 4.4)
     return t ? ({ "--tint": `color-mix(in srgb, var(${t.tone === "pos" ? "--gain" : "--loss"}) calc(${Math.round(8 + t.k * 22)}% * var(--ui-heat-scale)), transparent)` } as React.CSSProperties) : undefined;
   };
-  const cls = (c: ColDef) => (c.num ? "num" : "txt") + (c.group ? ` mf-retcol mf-g-${c.group}` : "") + ` mf-c-${c.id}`;
+  // task #542 (item 10): the scheme name and the category are left (fp-l); every other column is centred by the site's table style
+  const cls = (c: ColDef) => (c.num ? "num" : "txt") + (c.id === "category" ? " fp-l" : "") + (c.group ? ` mf-retcol mf-g-${c.group}` : "") + ` mf-c-${c.id}`;
   // task #310 part E (05-phone.md, fix 6): on a phone the list shows its first 5 schemes and a Show all button; desktop shows every row
   const tref = useRef<HTMLTableElement>(null);
   useSnapColumns(tref, rows, cols);
@@ -189,7 +190,7 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
           {runs.some((r) => r.group) && (
             <tr className="mf-grouprow" aria-hidden="true"><th />{runs.map((r, i) => (r.group ? <th key={i} colSpan={r.n} className={`mf-retgrp mf-g-${r.group}`}>{COL_GROUPS[r.group]}</th> : <th key={i} colSpan={r.n} />))}</tr>)}
           <tr>
-            <th scope="col" aria-sort={sorted("name")}><button className="mf-sort" onClick={() => onSort("name")}>Scheme{q.sort === "name" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>
+            <th scope="col" className="fp-l" aria-sort={sorted("name")}><button className="mf-sort" onClick={() => onSort("name")}>Scheme{q.sort === "name" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>
             {defs.map((c) => (
               <th key={c.id} scope="col" aria-sort={sorted(c.sort)} className={cls(c)} title={c.hint}>
                 {c.sort && !(c.id === "score" && scores.locked) ? <button className="mf-sort" aria-label={c.group ? `${COL_GROUPS[c.group]}, ${c.label}` : undefined} onClick={() => onSort(c.sort!)}>{c.label}{q.sort === c.sort && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button> : c.label}
@@ -199,7 +200,7 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
         <tbody>
           {shown.map((r) => (
             <tr key={r.code} className={r.active ? "" : "mf-stopped"}>
-              <th scope="row" className="mf-name">
+              <th scope="row" className="mf-name fp-l">
                 {/* task #426: the cell stays a table cell (it was display:flex, so it was only as tall as its own text and its row's lines did not meet);
                     the tick, the star and the name sit side by side in this box instead */}
                 <span className="mf-namein">

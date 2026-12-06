@@ -14,6 +14,7 @@
 import { useId, type ReactNode } from "react";
 import { Link, useInRouterContext, useLocation } from "react-router";
 import { Icon } from "../lib/icons";
+import { usePlanLocked } from "./Gate";
 import { offeredTo } from "../lib/nav";
 import { useIsGold } from "../lib/planGate";
 import { faqForPath } from "../lib/pageFaqs";
@@ -54,12 +55,15 @@ export function PageHeader({ plan, title, description, eyebrow, stats, links, le
   const hasFaq = learn === true && !!faqForPath(pathname);
   const lo: PhLearn | null = learn === true ? (hasFaq ? {} : null) : learn ? learn : null;
   const label = lo?.label ?? "Learn more";
-  const p = plan && plan !== "free" && plan !== "basic" ? PLAN[plan] : undefined;   // free is the default: only Silver and Gold are marked (founder, 13 Nov 2026)
+  // free is the default: only Silver and Gold are marked (founder, 13 Nov 2026); task #542 item 16: and only for a reader whose plan does not include
+  // the page, with a lock (a Gold or Platinum member is never told a page is Gold)
+  const locked = usePlanLocked(plan === "free" ? "basic" : plan);
+  const p = plan && plan !== "free" && plan !== "basic" && locked ? PLAN[plan] : undefined;
   const sided = false;
   const titleCls = "ph-title ui-title" + (titleVariant === "read" ? " ui-title--read" : "");
   // the plan badge sits beside the title, as on the Equity portfolio header (founder, 22 Nov 2026), not on a line of its own above it
   const h1 = <h1 className={titleCls} id={tid}>{title}</h1>;
-  const heading = p ? <div className="ph-tline">{h1}<span className={"ph-plan " + p.cls}><Icon name={p.ic} />{p.n}</span></div> : h1;
+  const heading = p ? <div className="ph-tline">{h1}<span className={"ph-plan " + p.cls}><Icon name="lock" />{p.n}</span></div> : h1;
   const learnEl = !lo ? null : lo.to
     ? <HLink className="ph-learn" to={lo.to}><Icon name="info" />{label}</HLink>
     : lo.onClick
@@ -77,7 +81,7 @@ export function PageHeader({ plan, title, description, eyebrow, stats, links, le
           {lead}
           {btns.length > 0 ? <nav className="ph-links" aria-label="Related pages" style={{ display: "contents" }}>
             {btns.map((l) => l.gold
-              ? <HLink key={l.to} to={l.to} className={buttonClass("secondary", "sm", "ph-lk ph-gold")}><Icon name="crown" className="ph-crown" />{l.label}<span aria-hidden="true">→</span></HLink>   /* task #351: a Gold feature among the quick links */
+              ? <HLink key={l.to} to={l.to} className={buttonClass("secondary", "sm", "ph-lk ph-gold")}>{l.label}<span aria-hidden="true">→</span></HLink>   /* task #351: a Gold feature among the quick links */
               : <HLink key={l.to} to={l.to} className={buttonClass("secondary", "sm", "ph-lk")}>{l.label}<span aria-hidden="true">→</span></HLink>)}
           </nav> : null}
           {actions}{learnEl}

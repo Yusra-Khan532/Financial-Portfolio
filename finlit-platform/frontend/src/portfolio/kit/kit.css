@@ -16,6 +16,7 @@
 .ptk-t1 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; }
 .ptk-ht { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
 .ptk-ht h1 { margin: 0; color: var(--text); }
+.ptk-plan svg { width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; }   /* task #542 item 16: the lock on a plan tag (drawn only when locked) */
 .ptk-plan { display: inline-block; padding: 2px 10px; border-radius: var(--ui-r-pill); background: color-mix(in srgb, var(--gold) 22%, var(--s1)); font: 700 var(--fs-12)/1.6 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--text); }
 .ptk-asof { font-size: var(--fs-13); color: var(--muted); }
 .ptk-addc { flex: 1 1 520px; max-width: 720px; position: relative; }

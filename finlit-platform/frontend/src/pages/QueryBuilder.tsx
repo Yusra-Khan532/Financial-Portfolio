@@ -163,7 +163,7 @@ function RatioDrawer({ ratios, open, onClose, seed, onAdd, onInsert, ask }: { ra
         <ul className="qb-all">
           {list.map((r) => (
             <li key={r.key} className={r.locked ? "is-locked" : ""}>
-              <div className="qb-allh"><b>{r.label}</b><span className="qb-unit">{r.unitLabel}</span>{r.tier !== "basic" && <span className={"tier " + r.tier}><Icon name={r.locked ? "lock" : TIER[r.tier].ic} />{TIER[r.tier].n}</span>}</div>
+              <div className="qb-allh"><b>{r.label}</b><span className="qb-unit">{r.unitLabel}</span>{/* task #542 item 16: a ratio's plan tag only when it is locked */}{r.tier !== "basic" && r.locked && <span className={"tier " + r.tier}><Icon name="lock" />{TIER[r.tier].n}</span>}</div>
               {r.definition && <p>{r.definition}</p>}
               <small className="qb-names">You can also write: {r.names.slice(1, 6).join(", ") || r.label}</small>
               <div className="qb-allx"><code>{r.example}</code>

@@ -47,10 +47,10 @@ export function YourStocks() {
         : q.data.empty ? <p className="si-empty">Add stocks to your <Link to="/holdings">portfolio</Link> or a <Link to="/watchlist">watchlist</Link> to see who else holds them.</p>
         : <div className="si-scroll" tabIndex={0} role="region" aria-label="Your stocks they hold, scrolls sideways">
           <table className="si-t sx-t">
-            <thead><tr><th scope="col">Company</th><th scope="col">In your</th><th scope="col">Tracked investors and their latest move</th><th scope="col">FinLit Prism</th><th scope="col" className="n">1-year move</th></tr></thead>
+            <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">In your</th><th scope="col">Tracked investors and their latest move</th><th scope="col">FinLit Prism</th><th scope="col" className="n">1-year move</th></tr></thead>
             <tbody>{q.data.rows.map((r) => (
               <tr key={r.symbol}>
-                <th scope="row"><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}>{r.name.replace(/\s+(Ltd|Limited)\.?$/i, "")}</Link><small>{r.symbol}</small></th>
+                <th scope="row" className="fp-l"><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}>{r.name.replace(/\s+(Ltd|Limited)\.?$/i, "")}</Link><small>{r.symbol}</small></th>
                 <td>{r.in.join(", ")}</td>
                 <td className="sx-who">{r.investors.length ? r.investors.map((i) => <span key={i.key} className="sx-ov"><Link to={`/superinvestors/${i.key}`}>{i.name}</Link> <span className={"sx-mv " + (i.sourceError ? "unchanged" : i.move)}>{i.sourceError ? "No change" : i.moveText}</span></span>)
                   : <span className="sx-ts">No tracked investor named</span>}</td>

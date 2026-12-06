@@ -11873,7 +11873,10 @@ main .hh>#begin {
   font: 600 18px/1.2 var(--serif);   /* the pack's 17px, on the site's type scale */
   letter-spacing: 0;
   color: var(--text);
-  white-space: nowrap;
+  display: block;
+  white-space: normal;   /* task #542 (item 49): "Coming soon" wraps inside its plan's column; kept on one line it printed over the next plan's on tablets */
+  text-wrap: balance;
+  line-height: 1.15;
 }
 .lq-head .lq-pr.lq-soon .lq-py {
   font-size: var(--fs-12);
@@ -11881,6 +11884,8 @@ main .hh>#begin {
 }
 .lq-pr.lq-soon .lq-pm {
   justify-content: center;
+  white-space: normal;
+  max-width: 100%;
 }
 .lp-go-p em {
   font-style: normal;

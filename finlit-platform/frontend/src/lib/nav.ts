@@ -2,14 +2,22 @@
 // so a page is named, grouped and ordered the same way everywhere. Each entry is [path, label, one line about it, icon].
 // `gold` marks tools that need the Gold plan (shown as a small tag, never hidden: locked tools stay visible behind an unlock card).
 
-export type NavItem = { to: string; label: string; sub: string; icon: string; gold?: boolean; end?: boolean; not?: string; newUntil?: string };
+export type NavItem = { to: string; label: string; sub: string; icon: string; gold?: boolean; end?: boolean; not?: string; /** the day the page was added (IST) */ added?: string };
 export type NavGroup = { title?: string; items: NavItem[] };
 export type NavSection = { id: string; label: string; wide?: boolean; groups: NavGroup[] };
 
-const i = (to: string, label: string, sub: string, icon: string, o: { gold?: boolean; end?: boolean; not?: string; newUntil?: string } = {}): NavItem => ({ to, label, sub, icon, ...o });
+const i = (to: string, label: string, sub: string, icon: string, o: { gold?: boolean; end?: boolean; not?: string; added?: string } = {}): NavItem => ({ to, label, sub, icon, ...o });
 
-/** A page carries a "New" tag in the menus until its `newUntil` day (task #136: 30 days from launch). */
-export const isNew = (n: { newUntil?: string }, now: number = Date.now()) => !!n.newUntil && now < Date.parse(n.newUntil + "T00:00:00+05:30");
+/** Task #542 item 17: every "New" tag on the site shows for 14 days from the day the page or feature was added (India time): the day added and the
+ *  14 days after it, the rule the screens' cards already follow on the server (presets/api.py _new_since); then it drops by itself (task #136 used
+ *  30 days from launch, written as an end day). One rule, so a tag never outstays the others. */
+export const NEW_DAYS = 14;
+export const newSince = (added: string | null | undefined, now: number = Date.now()): boolean => {
+  const t = added ? Date.parse(added + "T00:00:00+05:30") : NaN;
+  return !Number.isNaN(t) && now >= t && now < t + (NEW_DAYS + 1) * 864e5;
+};
+/** A page carries a "New" tag in the menus for 14 days from its `added` day. */
+export const isNew = (n: { added?: string }, now: number = Date.now()) => newSince(n.added, now);
 
 /** Pages a Gold member is not offered (founder, 13 Nov 2026, task #100). Empty since task #283: the Basic stock screener, the one page listed, is retired with its
  *  score, and its address opens the Advanced stock screener for everyone. Menus, the left rail, page links and tool cards still pass through `offeredTo`. */
@@ -28,10 +36,10 @@ export const DASHBOARD: NavItem = i("/dashboard", "Dashboard", "Your day at a gl
 
 export const MENU: MenuGroup[] = [
   { id: "mine", title: "My portfolio & watchlists", line: "Your holdings, watchlists and alerts", short: "Portfolio", icon: "wallet", items: [
-    i("/my-investments", "All my investments", "Your shares, mutual funds and ETFs together, looked through to the companies inside", "layers"),   // task #137 (NEW tag in the rail)
+    i("/my-investments", "All my investments", "Your shares, mutual funds and ETFs together, looked through to the companies inside", "layers", { added: "2026-11-15" }),   // task #137 (NEW tag in the rail)
     i("/holdings", "Equity portfolio", "Score and mix of the shares you hold", "pie"),
     i("/mf-portfolio", "MF portfolio", "Score, value and returns of the mutual funds you hold", "pie"),
-    i("/etf-portfolio", "ETF portfolio", "What your ETFs track and cost, what sits inside them and how risky they are together", "pie", { newUntil: "2026-12-15" }),
+    i("/etf-portfolio", "ETF portfolio", "What your ETFs track and cost, what sits inside them and how risky they are together", "pie", { added: "2026-11-15" }),
     i("/watchlist", "Watchlists", "Follow stocks in named lists", "wallet"),
     i("/alerts", "Alerts", "Price, signals, scores and filings", "bell"),
     // founder, 25 Nov 2026: My baskets is part of the Query builder page now (/baskets opens it there)
@@ -41,13 +49,13 @@ export const MENU: MenuGroup[] = [
     i("/advanced-score-screener", "Advanced stock screener", "Every listed company with its Prism score: four financial-health parts and two technical views", "layers", { gold: true }),
     i("/query-builder", "Query builder", "Type a rule like P/E < 15, get the companies; your baskets on the same page", "notes"),
     // task #260 (SHARED §6 of the 20 Nov pack): Discover sits after Query builder, with the green New tag and the pack's line
-    i("/discover", "Discover", "Companies by what they are building: themes, filings, sectors", "globe", { newUntil: "2026-12-20" }),
-    i("/superinvestors", "Superinvestor portfolios", "What named investors of 1% or more hold, from company filings", "users", { newUntil: "2026-12-17" }),
+    i("/discover", "Discover", "Companies by what they are building: themes, filings, sectors", "globe", { added: "2026-11-20" }),
+    i("/superinvestors", "Superinvestor portfolios", "What named investors of 1% or more hold, from company filings", "users", { added: "2026-11-18" }),
   ] },
   { id: "company", title: "Analyse a company", line: "One company in depth: report, rating, financials, forecasts", short: "Company", icon: "layers", items: [
     i("/research", "Company report", "A report for every listed company: score, financials, ratios", "search", { not: "/research/stress-lab" }),   // task #411 (bug 2, the same cause): Stress Lab has its own item
     // task #470: the filings, news and presentations with their filters and the Sentiment analysis, moved here from the company report
-    i("/timeline", "News sentiments", "Filings, news and presentations with filters, and their sentiment", "notes", { newUntil: "2026-12-28" }),
+    i("/timeline", "News sentiments", "Filings, news and presentations with filters, and their sentiment", "notes", { added: "2026-11-29" }),
     i("/prism", "FinLit Prism", "A company's financial health rated in four parts", "layers", { gold: true }),
     i("/outlook", "Profit and revenue forecasting", "Revenue and profit estimates from a company's own history and its sector", "activity", { gold: true }),
     i("/research/stress-lab", "Stress Lab", "How a shock to crude, the rupee or rates would move a company's earnings", "gauge"),
@@ -67,8 +75,8 @@ export const MENU: MenuGroup[] = [
     // task #484 (team, 1 Dec 2026: "remove this calculator from here. just add it as a calculated column in mutual fund and mutual fund screener section and also
     // in reports"): the XIRR calculator is off every menu; the page still opens at /xirr-calculator (founder: menus only). SIP XIRR is a column instead.
     // task #474: two calculators from the team's method note, free like the SIP calculator
-    i("/sharpe-ratio-calculator", "Sharpe ratio calculator", "Return above the risk-free rate for each unit of volatility", "balance", { newUntil: "2026-12-28" }),
-    i("/sortino-ratio-calculator", "Sortino ratio calculator", "Return above a minimum for each unit of downside, counting only the falls", "shield", { newUntil: "2026-12-28" }),
+    i("/sharpe-ratio-calculator", "Sharpe ratio calculator", "Return above the risk-free rate for each unit of volatility", "balance", { added: "2026-11-29" }),
+    i("/sortino-ratio-calculator", "Sortino ratio calculator", "Return above a minimum for each unit of downside, counting only the falls", "shield", { added: "2026-11-29" }),
   ] },
   { id: "markets", title: "Markets & economy", line: "Sectors, FII and DII money, the economy, commodities", short: "Markets", icon: "activity", items: [
     // task #411 (bug 2): Sector Rotation (/sectors/rotation) has its own item, so Sector Pulse is not marked there; its industry pages stay under it
@@ -80,11 +88,11 @@ export const MENU: MenuGroup[] = [
   ] },
   { id: "news", title: "Results, IPOs & news", line: "Who reports when, the latest results, IPOs and filings", short: "News", icon: "bell", items: [
     i("/results", "Results", "Who reports when, how each industry did, every company's results", "calendar", { end: true }),   // task #330: one page
-    i("/concalls", "Concall monitor", "Earnings call recordings, transcripts, presentations and upcoming calls", "play", { newUntil: "2026-12-21" }),   // task #278 (after the pack): joins the group whose line describes it
+    i("/concalls", "Concall monitor", "Earnings call recordings, transcripts, presentations and upcoming calls", "play", { added: "2026-11-21" }),   // task #278 (after the pack): joins the group whose line describes it
     i("/ipo", "IPOs", "Issues open now and upcoming, and every IPO since 2020: listing, subscription, GMP and returns", "activity"),   // task #329: one page for the IPO calendar and All IPOs
     i("/news", "News & filings", "Exchange filings and headlines", "notes", { not: "/news/journal" }),   // task #535: the journal has its own item
     // task #535: world and market news written by the FinLit team, beside the live exchange feed
-    i("/news/journal", "News Journal", "World and market news written by the FinLit team, with sources", "notes", { newUntil: "2027-01-04" }),
+    i("/news/journal", "News Journal", "World and market news written by the FinLit team, with sources", "notes", { added: "2026-12-05" }),
   ] },
   { id: "funds", title: "Mutual funds & ETFs", line: "Find, screen and compare funds and ETFs", short: "Funds", icon: "pie", items: [
     i("/funds", "Mutual funds", "NAV, returns, fund size and risk for every scheme", "pie", { not: "/funds/screener" }),   // task #411 (bug 2, the same cause): the fund screener has its own item
@@ -94,7 +102,7 @@ export const MENU: MenuGroup[] = [
   { id: "learn", title: "Learn", line: "Glossary, F&O lessons, bookmarks, research notes, the forum", short: "Learn", icon: "book", items: [
     i("/glossary", "Glossary", "Terms in plain words, with formulas", "book"),
     // MarketPulse ideas, item 6 (founder, 26 Nov 2026): lessons with quizzes, inside Learn; open to everyone like the rest of Learn
-    i("/learn/fno-academy", "F&O Academy", "Futures and options in short lessons, with quizzes, payoff diagrams and a costs calculator", "book", { newUntil: "2026-12-27" }),
+    i("/learn/fno-academy", "F&O Academy", "Futures and options in short lessons, with quizzes, payoff diagrams and a costs calculator", "book", { added: "2026-11-29" }),
     i("/dashboard#dsh-learn", "Your bookmark", "The words you bookmarked from Word of the Day, on your dashboard", "book"),   // task #315 (the team's name)
     // founder, 25 Nov 2026: the two Sector Pulse and Sector Rotation guides are off the Learn menu (and Find a page); they stay at their
     // addresses and open from the "full guide" link on Sector Pulse and Sector Rotation
