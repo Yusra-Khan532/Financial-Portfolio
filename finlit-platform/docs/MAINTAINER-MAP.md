@@ -61,6 +61,7 @@ Written 17 Nov 2026 from a full read of the repository, the team workspace and t
   | Mutual funds | `mf.py`, `mfscore/`, `mfscreen/`, `mf_insights.py`, `amfi_import.py` |
   | ETF | `etf.py`, `etf_vs_index.py` |
   | Portfolios | `myinvest/`, `mfportfolio/`, `etfportfolio/`, `portfolio_page/`, `diversification/` |
+  | AI portfolio summary, SWOT (task #551, `docs/PORTFOLIO-SWOT.md`) | `swot/`: `swot_rules.json` (every check and threshold; the team tunes it without code), `metrics.py` (every figure, in code), `engine.py` (fires, ranks, limits), `writer.py` (the model only rewords, through the advice/number guard), `data.py` (the member's own holdings and FinLit data), `api.py` (`/api/me/portfolio-summary`, feedback in `swot_feedback`, migration 172), `ask.py` ("Summarise my portfolio (SWOT)" in FinLit AI); frontend `src/swot/` (card on `/mf-portfolio`, `/holdings`, `/my-investments`; Dashboard tile; "In your portfolio" strip on Fund and Stock pages) |
   | Sectors | `sector_*.py`, `taxonomy.py` |
   | Macro and flows | `macro*.py`, `flows*.py` |
   | Alerts | `alert*.py`, `notify.py` |

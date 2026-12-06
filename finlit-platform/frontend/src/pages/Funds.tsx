@@ -54,6 +54,7 @@ import "../styles/task375.css";
 import "../styles/task468.css";   // task #468: the six figures as one Fund Market Overview panel
 import "../styles/task481.css";   // task #481: an empty list keeps its card and column names
 import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
+import { SwotStrip } from "../swot/SwotBits";   // task #551: "In your portfolio", the member's own AI summary lines about this fund
 /** Task #311 (developer file 21, fund page row 1): the formula is off the page; one plain sentence behind the (i). */
 const VOL_TIP = "How much the NAV moves from day to day, shown as a yearly figure.";
 
@@ -460,6 +461,7 @@ export function FundDetailPage() {
         </div>
       </header>
       <FundGlance d={d} facts={facts.data} factsLoading={facts.isLoading} />
+      <SwotStrip code={d.code} />
       <AumWatchPanel code={d.code} />   {/* task #497: an unusual AUM move is shown directly on the report */}
       <FundSectionNav present={["fd-returns", "fd-score", "fd-chart", "fd-facts", "fd-risk", "fd-holdings", "fd-plans", "fd-about"]} />
 

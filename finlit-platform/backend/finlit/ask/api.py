@@ -267,6 +267,18 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                              "bank": qbank.classify(question).as_dict()}} if checking else {})})
         return StreamingResponse(guarded(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 
+    # Task #551: "Summarise my portfolio (SWOT)" answers with the same cached summary the portfolio pages show (computed figures, no model call, no
+    # question used), its figures handed back for follow-ups; an advice question right after it ("which fund should I exit?") is declined politely.
+    sw = await swot_lookup(request.app, ctx, question, body.history) if kind == "question" else None
+    if sw is not None:
+        n_s = await quota.used(store.pool, ctx.user_id, month, kind)
+
+        async def swot_answer() -> AsyncIterator[bytes]:
+            yield sse("meta", {**quota.status(cap, n_s, month), "cached": False, "subject": dict(MINE)})
+            yield sse("text", {"text": sw["text"]})
+            yield sse("done", {"disclaimer": sw["disclaimer"], "sources": [], "pages": sw["pages"], **({"figures": sw["figures"]} if sw.get("figures") else {})})
+        return StreamingResponse(swot_answer(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+
     # Task #349 PR 3: "since you last asked". A member with a question kept between 1 hour and 30 days ago: the question's subject is worked out
     # now, and the newest earlier answer on it is looked for. Anyone else is answered exactly as before (nothing more is read).
     started = time.monotonic()
@@ -665,6 +677,19 @@ async def since_lookup(request: Request, st, store, ctx: Ctx, body: AskIn, quest
         return out
     except Exception:
         log.warning("ask: the earlier answer could not be looked for", exc_info=True)
+        return None
+
+
+async def swot_lookup(app, ctx: Ctx, question: str, history: List[Any]) -> Optional[Dict[str, Any]]:
+    """Task #551: the portfolio summary answer for a SWOT question (or the polite decline of an advice question after it); None otherwise, for an
+    administrator's "view as" preview, or when it could not be read (then the question is answered as before)."""
+    from ..swot import ask as swot_ask
+    if not (swot_ask.asks_swot(question) or swot_ask.asks_advice_after(question, history)) or memory._viewing_as(ctx):
+        return None
+    try:
+        return await swot_ask.lookup(app, ctx, question, history)
+    except Exception:
+        log.warning("ask: the portfolio summary could not be read", exc_info=True)
         return None
 
 
