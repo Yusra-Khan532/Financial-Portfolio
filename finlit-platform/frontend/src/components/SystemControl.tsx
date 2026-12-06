@@ -4,8 +4,10 @@ import { fmtDateTime } from "../lib/format";
 import { systemLoads, systemRestart, systemStatus, type SystemStatus } from "../lib/account";
 import { loadsText, memoryText, PAUSE_CHOICES, uptimeText } from "../lib/systemStatus";
 
-/** Admin-only header control: pause or resume the heavy data loads, restart the site, and a plain status. Fetches only while open. */
-export function SystemControl() {
+/** Admin-only control: pause or resume the heavy data loads, restart the site, and a plain status. Fetches only while open.
+ *  Task #553 (HEADER-SPEC "Account menu"): it lives in the account menu's Admins only group and the phone menu now, not in the bar: `inline` draws it as
+ *  a "System controls" row that opens its panel below itself, in the menu's flow. */
+export function SystemControl({ inline = false, rowClass = "" }: { inline?: boolean; rowClass?: string } = {}) {
   const [open, setOpen] = useState(false);
   const [st, setSt] = useState<SystemStatus | null>(null);
   const [msg, setMsg] = useState("");
@@ -24,9 +26,10 @@ export function SystemControl() {
     try { await systemRestart(); setConfirm(false); setMsg("Restarting. The site is back in about a minute."); } catch { setMsg("Could not restart the site."); } finally { setBusy(false); }
   };
   return (
-    <div className="dd sys-dd" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
-      <button className="icon-btn" aria-haspopup="true" aria-expanded={open} aria-label="System controls" onClick={() => setOpen(!open)}><Icon name="lock" /></button>
-      <div className={"ddm right sys-pop" + (open ? " open" : "")} role="dialog" aria-label="System controls">
+    <div className={inline ? "sys-dd sys-dd-in" : "dd sys-dd"} onKeyDown={(e) => { if (e.key === "Escape" && open) { e.stopPropagation(); setOpen(false); } }}>
+      {inline ? <button type="button" className={rowClass} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(!open)}>System controls</button>
+        : <button className="icon-btn" aria-haspopup="true" aria-expanded={open} aria-label="System controls" onClick={() => setOpen(!open)}><Icon name="lock" /></button>}
+      <div className={(inline ? "sys-inline" : "ddm right") + " sys-pop" + (open ? " open" : "")} role="dialog" aria-label="System controls">
         <b>System</b>
         {st && <>
           <label className="sys-row"><span>Heavy data loads</span>

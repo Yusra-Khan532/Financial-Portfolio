@@ -12,7 +12,8 @@
    keeps the shared 12px top margin. !important because some page wrappers set their top padding inline (the stock screeners: 22px). Pages that open on a
    breadcrumb or back link, and full-width bands such as the stock page's hero, keep their own top; an outer page wrapper around such a wrapper adds none.
    Task #499: the box is the side menu (92px) or All pages (300px); its height stops 100px short of the window (file 43, Part D) and it scrolls inside. */
-.shell { --shell-top-h: 62px; --shell-gap: 22px; --shell-first: 18px; }
+/* Task #553: the one header is 65 px (64 px and its border, HEADER-SPEC "Where you are"), so the menu sits 3 px lower than under the 62 px bar. */
+.shell { --shell-top-h: 65px; --shell-gap: 22px; --shell-first: 18px; }
 @media (min-width: 861px) {
   .nv-panel { top: calc(var(--shell-top-h) + var(--shell-gap)); max-height: calc(100dvh - 100px); margin-top: var(--shell-gap); }
   .shell-main > :first-child:has(> :first-child:is(.card, .gate)) { padding-top: var(--shell-first) !important; }
