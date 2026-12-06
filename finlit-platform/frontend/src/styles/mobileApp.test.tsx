@@ -188,7 +188,7 @@ describe("the styles: phone only, compact, 44px taps", () => {
     expect(css).toMatch(/\.ma-fabp \{[^}]*bottom: calc\(var\(--ui-bar-h\) \+ 16px \+ 48px \+ 10px/);
     expect(css).toMatch(/\.ma-chip::after \{ content: ""; position: absolute; inset: -5px -2px; \}/);
     expect(css).toMatch(/\.ma-fab\.hid \{ transform: translateY\(90px\); opacity: 0; pointer-events: none; \}/);
-    expect(css).toMatch(/:root:root footer\.band :is\(\.fcta, \.fcols, \.fslim\) \{ display: none; \}/);
+    expect(css).toMatch(/:root:root footer\.band :is\(\.fcta, \.fcols, \.fslim, \.fslim-nav\) \{ display: none; \}/);
   });
   it("the questions fold into one row on a phone", () => {
     expect(read("components/PageFaqs.tsx")).toMatch(/const phone = typeof matchMedia === "function" && matchMedia\("\(max-width: 860px\)"\)\.matches;\s*if \(pathname === "\/dashboard" \|\| phone\) return \(/);

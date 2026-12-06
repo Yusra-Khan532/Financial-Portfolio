@@ -20,6 +20,18 @@
 .mf-awr-src a { color: inherit; }
 .mf-awr-more > summary, .mf-awr-tbl > summary { margin-top: 8px; cursor: pointer; font-size: var(--fs-13); font-weight: 600; }
 
+/* 6 Dec 2026 (#497 rework): the brief's row of figures, the verdict tag beside the heading and "How an alert is decided" */
+.mf-awr-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 12px 0 4px; }
+.mf-awr-row > div { padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); min-width: 0; }
+.mf-awr-row dt { font: 700 var(--fs-12)/var(--lh-12) var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mf-awr-row dd { margin: 4px 0 0; font: 600 var(--fs-16)/var(--lh-16) var(--sans); font-variant-numeric: tabular-nums; }
+.mf-awr-row small { display: block; margin-top: 2px; font: 400 var(--fs-12)/var(--lh-12) var(--sans); color: var(--muted); }
+.mf-awr-row > div.u { border-color: color-mix(in srgb, var(--band-lo) 45%, var(--border)); } .mf-awr-row > div.u dd { color: var(--band-lo); }
+.mf-awr-tag { margin-left: 4px; padding: 2px 8px; border: 1px solid var(--border); border-radius: var(--ui-r-pill); font: 600 var(--fs-12)/var(--lh-12) var(--sans); letter-spacing: 0; text-transform: none; color: var(--text); background: var(--s2, var(--s1)); }
+.mf-awr-tag.clear { border-color: color-mix(in srgb, var(--gain) 45%, var(--border)); }
+.mf-awr-how > summary { margin-top: 8px; cursor: pointer; font-size: var(--fs-13); font-weight: 600; }
+.mf-awr-how ul { margin: 6px 0 0; padding-left: 18px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text); }
+.mf-awr-how li + li { margin-top: 4px; }
 .mf-awr-fig { margin: 12px 0 0; }
 .mf-awr-cap { font-size: var(--fs-13); color: var(--muted); }
 .mf-awr-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0; padding: 0; list-style: none; font-size: var(--fs-12); color: var(--text); }
@@ -44,5 +56,6 @@
 @media (max-width: 760px) {
   .mf-awr { padding: 14px; }
   .mf-awr-figs { grid-template-columns: 1fr 1fr; }
+  .mf-awr-row { grid-template-columns: 1fr 1fr; } .mf-awr-row > div:first-child { grid-column: 1 / -1; }
   .mf-awr-tip { display: none; }
 }

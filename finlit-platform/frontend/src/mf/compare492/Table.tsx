@@ -21,12 +21,13 @@ const shortAmc = (a: string) => a.replace(/\s*mutual fund\s*$/i, "");
 const WORD = { ahead: "ahead", level: "level", behind: "behind", na: "" } as const;
 
 /** Task #281: an IDCW option compared shows its same-plan Growth option's return, marked as that option's (before payouts), never as its own. Founder, 3 Dec
- *  2026 (task #492): every number in one upright font, so the mark is the Mutual funds list's small "G" (mf/FundTable.tsx), explained once in the notes below. */
+ *  2026 (task #492): every number in one upright font. Task #519 reopened (team, 6 Dec 2026): no small "G" after it; the hover words, the screen-reader words and
+ *  the note under the table say whose figure it is. */
 function GrowthFig({ f, k }: { f: CompareFund; k: "r1y" | "r5y" }) {
   const g = f.growthReturns;
   if (!g || g[k] == null) return null;
   return <span className="mf-grf" title={`${GROWTH_RETURNS_LABEL}: ${g.name} (${f.plan}, Growth). This option's own NAV change is not shown because payouts would make it wrong.`}>
-    <span className="mf-gfig"><Fig v={g[k]} d={2} /><sup className="mf-gmark" aria-hidden="true">G</sup></span><span className="sr-only"> {GROWTH_RETURNS_LABEL}</span></span>;
+    <Fig v={g[k]} d={2} /><span className="sr-only"> {GROWTH_RETURNS_LABEL}</span></span>;
 }
 
 type Row = { label: ReactNode; tip?: TipText; key?: boolean; cell: (f: CompareFund, i: number) => ReactNode };
@@ -117,7 +118,7 @@ export function DetailTable({ funds, names, scores, locked }: { funds: CompareFu
       </div>
       {!locked && <p className="fcx-fine">Ahead, level or behind compares each scheme with the first one, part by part. The four parts are words: a higher word is ahead and the same word is level. The total score is level within {LEVEL_TOLERANCE} points. These are readings, not a verdict.</p>}
       <p className="fcx-fine">1 year is the total change in NAV over the year; 5 year is a yearly rate (CAGR), not the five-year total. Only Growth options have returns, because payouts change the NAV of IDCW options. Different plans of one fund differ only by cost. Marked rows are the ones the overview reads.</p>
-      {usedG && <p className="fcx-fine fcx-gnote"><b className="mf-gmark" aria-hidden="true">G</b> after a return: an IDCW option's figure is its same-plan Growth option's return (before payouts), because payouts change an IDCW option's own NAV.</p>}
+      {usedG && <p className="fcx-fine fcx-gnote">On an IDCW (payout) option, the returns shown are the same plan's Growth option's, before payouts, because payouts change an IDCW option's own NAV.</p>}
       {notes.length > 0 && <ol className="mf-notes faint fcx-notes" aria-label="Why some figures are blank">{notes.map((n, i) => <li key={i} value={i + 1}><sup>{String.fromCharCode(97 + (i % 26))}</sup> {n}</li>)}</ol>}
       </div></ChartZoom>
     </section>

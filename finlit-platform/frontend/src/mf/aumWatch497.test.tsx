@@ -50,16 +50,48 @@ describe("the fund report shows the issue directly (task #497)", () => {
     fireEvent.click(within(s).getByText("See the figures"));
     expect([...s.querySelectorAll(".mf-awr-tbl tbody tr")].map((r) => r.textContent)).toContain("Oct 2026₹24,867 Cr226.1145.6");
   });
-  it("a fund in line says so in one line, with the chart folded; a fund not watched yet shows no box", () => {
-    const { unmount } = render(<AumWatchView w={{ ...FULL, status: "clear", flag: null, why: "In line: its AUM moved with similar funds (Small Cap Fund); its usual month is within ±1.6%." }} />);
-    const s = screen.getByRole("region", { name: "AUM watch" });
+  // 6 Dec 2026 rework ("we are not able to see this feature anywhere"): a fund with no alert, or not judged yet, shows the full box, not a folded one-liner
+  const ROW = { month: "2026-11-01", monthLabel: "Nov 2026", aumCrore: 24867, chg1: 2.1, chg3: 6.4, chg12: 18.25, unusualSince: null };
+  it("a fund in line: its verdict, the row of figures, the chart open, how an alert is decided, what AUM cannot tell and the source", () => {
+    render(<AumWatchView w={{ ...FULL, status: "clear", flag: null, figures: ROW, monthsLoaded: 31, monthsNeeded: 13, why: "In line: its AUM moved with similar funds (Small Cap Fund); its usual month is within ±1.6%." }} />);
+    const s = screen.getByRole("region", { name: "AUM watch No unusual move" });
     expect(s.textContent).toContain("In line: its AUM moved with similar funds (Small Cap Fund)");
-    expect(s.querySelector("details.mf-awr-more")!.hasAttribute("open")).toBe(false);
+    expect([...s.querySelectorAll(".mf-awr-row > div")].map((d) => d.textContent)).toEqual([
+      "AUM, Nov 2026₹24,867 Cr", "1 month+2.1%", "3 months+6.4%", "12 months+18.3%", "Unusual since—no unusual move"]);
+    expect(within(s).getByRole("img").getAttribute("aria-label")).toContain("Month-end AUM of this fund against the median of similar funds");   // the chart, not folded
+    expect(s.querySelector("details.mf-awr-more")).toBeNull();
     expect(s.querySelector(".mf-awr-u")).toBeNull();                                            // no red stretch when there is no alert
-    unmount();
+    expect(s.querySelector("details.mf-awr-how summary")!.textContent).toBe("How an alert is decided");
+    expect(s.querySelector("details.mf-awr-how")!.textContent).toContain("no fund is judged tighter than ±1.5% a month");
+    expect(s.textContent).toContain("A screen, not a diagnosis, and not a recommendation.");
+    expect(within(s).getByRole("link", { name: "AMFI fund performance (Daily AUM, month end)" })).toBeTruthy();
+  });
+  it("a fund not judged yet says so, how many months are loaded, and still shows its figures and chart", () => {
+    render(<AumWatchView w={{ ...FULL, status: "pending", flag: null, monthsLoaded: 7, monthsNeeded: 13, figures: { ...ROW, chg12: null },
+      why: "Not judged yet: 6 of the 12 monthly changes it needs are on file; more months load each night." }} />);
+    const s = screen.getByRole("region", { name: "AUM watch Not judged yet" });
+    expect(s.querySelector(".mf-awr-lead")!.textContent).toBe("Not judged yet: 6 of the 12 monthly changes it needs are on file; more months load each night.");
+    expect(s.textContent).toContain("Month-end figures loaded: 7 of 13. A verdict shows once all 13 are in.");
+    expect([...s.querySelectorAll(".mf-awr-row > div")].map((d) => d.textContent)).toEqual([
+      "AUM, Nov 2026₹24,867 Cr", "1 month+2.1%", "3 months+6.4%", "12 months–not on file yet", "Unusual since—not judged yet"]);
+    expect(within(s).getByRole("img")).toBeTruthy();
+  });
+  it("the chart's end labels never print over each other when the two lines end close together", () => {
+    const close = FULL.series!.map((p, i, a) => (i === a.length - 1 ? { ...p, index: 107.5, peerIndex: 108.5 } : p));
+    render(<AumWatchView w={{ ...FULL, status: "pending", flag: null, series: close, why: "Not judged yet." }} />);
+    const [f, p] = ["This fund", "Similar funds"].map((t) => Number([...document.querySelectorAll("text.mf-awr-lab")].find((e) => e.textContent === t)!.getAttribute("y")));
+    expect(Math.abs(f - p)).toBeGreaterThanOrEqual(14);
+    expect(p).toBeLessThan(f);                                                                  // similar funds ended higher, so its label stays above
+  });
+  it("a flagged fund's row names the month the unusual run began", () => {
+    render(<AumWatchView w={{ ...FULL, figures: { ...ROW, unusualSince: "May 2026" } }} />);
+    const u = document.querySelector(".mf-awr-row > div.u")!;
+    expect(u.textContent).toBe("Unusual sinceMay 2026");
+  });
+  it("a fund with no AUM history on file shows no box", () => {
     const none = render(<AumWatchView w={{ status: "none", why: "AUM history for this fund is still being loaded from AMFI (a few months a night)." }} />);
     expect(none.container.innerHTML).toBe("");                                                  // task #542 (M6): no empty "AUM history" box
-    expect(screen.queryByRole("region", { name: "AUM watch" })).toBeNull();
+    expect(screen.queryByRole("region", { name: /AUM watch/ })).toBeNull();
   });
   it("describes and never advises", () => {
     render(<AumWatchView w={FULL} />);
@@ -87,5 +119,27 @@ describe("the screener's Size column carries the red dot (task #497)", () => {
     fireEvent.mouseEnter(dot);
     expect(document.body.textContent).toContain("Unusual AUM rise since May 2026");
     expect(sizeCell(1).querySelector("button.mf-aw")).toBeNull();
+  });
+});
+
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import * as api from "../lib/api";
+import { AumWatchPanel } from "./AumWatch";
+describe("the ETF report reads the AUM watch by the ETF's ISIN (task #497 rework)", () => {
+  const wrap = (el: React.ReactNode) => <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>{el}</QueryClientProvider>;
+  it("asks /api/mf/{isin}/aum-watch and shows the box", async () => {
+    const spy = vi.spyOn(api, "apiGet").mockResolvedValue({ ...FULL, status: "clear", flag: null, why: "In line." } as never);
+    render(wrap(<AumWatchPanel code="INF204KB15V2" />));
+    await screen.findByRole("region", { name: "AUM watch No unusual move" });
+    expect(spy).toHaveBeenCalledWith("/api/mf/INF204KB15V2/aum-watch");
+    spy.mockRestore();
+  });
+  it("an ETF not in the fund list (404) shows no box and no error", async () => {
+    const spy = vi.spyOn(api, "apiGet").mockRejectedValue(new api.ApiError(404, { detail: "not found" }));
+    const r = render(wrap(<AumWatchPanel code="INF000000000" />));
+    await waitFor(() => expect(spy).toHaveBeenCalled());
+    await new Promise((ok) => setTimeout(ok, 20));
+    expect(r.container.innerHTML).toBe("");
+    spy.mockRestore();
   });
 });
