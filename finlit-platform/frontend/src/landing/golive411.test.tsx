@@ -6,7 +6,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, render } from "@testing-library/react";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { GoLiveMarkup, GoLiveCompare } from "./GoLiveMarkup";
 import { initGoLive } from "./golive";
 import { AREAS, PLANS, COMBINED } from "./goliveData";
@@ -27,8 +27,10 @@ beforeAll(() => {
 });
 afterEach(() => { cleanup(); setWidth(1024); document.documentElement.removeAttribute("data-theme"); });
 
-// task #436: prices are hidden on the landing page until payments open (FL_PRICES_LIVE); the tests of the price figures pass pricesLive: true
-function landing(width = 1440, extra: { combinedCard?: boolean; pricesLive?: boolean } = {}) {
+// task #553: prices follow lib/config SHOW_PRICES (off until paid plans launch, golive553.test.tsx); these tests read the price figures, so they
+// draw the page as the switch brings them back
+vi.mock("../lib/config", () => ({ SHOW_PRICES: true }));
+function landing(width = 1440, extra: { combinedCard?: boolean } = {}) {
   setWidth(width);
   const { container } = render(<GoLiveMarkup tour={TOUR} />);
   let stop = () => {};
@@ -39,23 +41,28 @@ function landing(width = 1440, extra: { combinedCard?: boolean; pricesLive?: boo
 /** The pack's table "Combined plan values, tool by tool" (section 7): ✓ = "Y", — = "N". */
 const PACK_COMBINED: Record<string, string> = {
   "Stock screener": "No custom ratios", "Advanced stock screener": "Y", "Query builder & baskets": "200+ ratios · 15 baskets", "Discover": "N",
-  "Superinvestor portfolios": "Y", "Mutual funds & ETFs": "Y", "Mutual Fund Score": "Y",
+  "Superinvestor portfolios": "Y", "Mutual funds & ETFs": "Y", "Mutual Fund Score": "Y", "SIP Pulse": "Y",   // task #550: free, so in every plan
   "Company report": "No sector sections", "FinLit Prism": "10 a day", "Annual reports & presentations": "Y", "News sentiments": "Y", "Compare companies": "2 at once",
   "Chart builder": "N", "Correlation charts": "N",
   "DCF valuation calculator": "N", "Reverse valuation": "N", "Profit and revenue forecasting": "N", "P/E, EPS & PEG calculator": "Y", "SIP calculator": "Y", "Sharpe ratio calculator": "Y", "Sortino ratio calculator": "Y", "Stress Lab": "N",
   "All my investments": "Y", "Equity portfolio": "50 stocks", "MF portfolio": "30 funds", "ETF portfolio": "Y", "Watchlists": "3 lists", "Alerts": "20 a week",
   "Dashboard": "Full", "Sector Pulse": "N", "Sector Rotation": "N", "Market events & index": "N", "FII & DII flows and India economy": "Y", "Results": "N",
-  "Concall monitor": "Y", "IPOs": "Y", "News & filings": "Y",
+  "Concall monitor": "Y", "IPOs": "Y", "News & filings": "Y", "News Journal": "Y",
   "Glossary & guides": "Y", "Insights & blog": "Y", "Discussion forums": "Y", "FinLit AI": "60 questions a month", "Browser extension": "N", "Connect AI assistants": "N",
 };
 
+// the totals come from the lists (45 tools, 32 in the combined plan, once SIP Pulse and News Journal were both in): the combined count is the pack's
+// own table counted, the total the tools in the six areas
+const TOTAL = AREAS.reduce((s, a) => s + a.tools.length, 0);
+const CMB_N = Object.values(PACK_COMBINED).filter((v) => v !== "N").length;
+
 describe("task #411: the combined plan's data (goliveData.js, one source)", () => {
-  it("every row and part has a sixth value, the combined plan's; every row matches the pack's table and 30 of 43 are in the plan (27 of 40 + the two free ratio calculators, task #527, + News sentiments, task #528)", () => {
+  it("every row and part has a sixth value, the combined plan's; every row matches the pack's table and the combined count is worked out from the rows (27 of 40 + the two free ratio calculators, task #527, + News sentiments, task #528, + SIP Pulse, task #550, + News Journal, task #553)", () => {
     const rows = PLANS.G.flatMap((g) => g.rows);
-    expect(rows).toHaveLength(43);
+    expect(rows).toHaveLength(TOTAL);
     for (const r of rows) { expect(r.v, r.n).toHaveLength(6); for (const s of r.subs) expect(s.v, `${r.n} / ${s.n}`).toHaveLength(6); }
     expect(Object.fromEntries(rows.map((r) => [r.n, r.v[5]]))).toEqual(PACK_COMBINED);
-    expect(rows.filter((r) => r.v[5] !== "N" && r.v[5] !== "A")).toHaveLength(30);
+    expect(rows.filter((r) => r.v[5] !== "N" && r.v[5] !== "A")).toHaveLength(CMB_N);
     // the five plans keep their own counts (the table's other columns did not change)
     for (let k = 0; k < 5; k++) expect(rows.filter((r) => r.v[k] !== "N" && r.v[k] !== "A").length, PLANS.P[k][0]).toBe(PLANS.cnt[k]);
   });
@@ -149,26 +156,27 @@ describe("task #411: the explorer", () => {
 
 describe("task #411: the plans table", () => {
   const cells = (row: Element) => [...row.children];
-  it("six columns: Free · Gold · Platinum | Mutual Fund + ETF · Equity Portfolio · Combined; Combined is ₹375 a month, 30 of 43, ₹501 less than both", () => {
-    const { container, stop } = landing(1440, { pricesLive: true });
+  it("six columns: Free · Gold · Platinum | Mutual Fund + ETF · Equity Portfolio · Combined; Combined is ₹375 a month, its count of all tools, ₹501 less than both", () => {
+    const { container, stop } = landing(1440);
     const head = container.querySelector(".lq-head")!;
     const plans = cells(head).slice(1);
     expect(plans.map((p) => p.querySelector("b")!.textContent)).toEqual(["Free", "Gold", "Platinum", "Mutual Fund + ETF", "Equity Portfolio", "Combined"]);
     const c = plans[5];
     expect(c.classList.contains("k5")).toBe(true);
     expect(c.textContent).toContain("₹375/month"); expect(c.textContent).toContain("₹4,499 + GST"); expect(c.textContent).toContain("billed yearly");
-    expect(c.querySelector("small")!.textContent).toBe("30 of 43 tools");
+    expect(c.querySelector("small")!.textContent).toBe(`${CMB_N} of ${TOTAL} tools`);
     expect(c.querySelector(".lq-sub em")!.textContent).toBe("₹501 less than both");
     expect(container.querySelector(".lq-bun")).toBeNull();
     stop();
   });
   it("a band over the two groups (aligned to the columns), the solid line's column class, and the top-left cells filled", () => {
-    const { container, stop } = landing(1440, { pricesLive: true });
+    const { container, stop } = landing(1440);
     const band = container.querySelector(".lq-t > .lq-band")!;
-    expect(band.querySelector(".lq-band-l")!.textContent).toBe("Compare plans43 tools in 6 areas");
+    expect(band.querySelector(".lq-band-l")!.textContent).toBe(`Compare plans${TOTAL} tools in 6 areas`);
     const a = band.querySelector(".lq-band-a") as HTMLElement, b = band.querySelector(".lq-band-b") as HTMLElement;
     expect([a.textContent, a.style.gridColumn.replace(/ /g, "")]).toEqual(["Standard plansEverything grows with the plan", "2/5"]);
-    expect([b.textContent, b.style.gridColumn.replace(/ /g, "")]).toEqual(["Plans for one needPick by what you hold", "5/8"]);
+    // task #553: the 16px gap column after Platinum moves the one-need band one track on (6/9); golive553 holds the gap
+    expect([b.textContent, b.style.gridColumn.replace(/ /g, "")]).toEqual(["Plans for one needPick by what you hold", "6/9"]);
     // the line runs down the left edge of Mutual Fund + ETF in every row: the band, the header, the area rows and the button row
     act(() => { (container.querySelector("[data-cq=groups]") as HTMLElement).click(); });
     for (const row of container.querySelectorAll(".lq-head, .lq-gh, .lq-row, .lq-cta")) expect(cells(row)[4].classList.contains("k1"), row.className).toBe(true);
@@ -182,7 +190,7 @@ describe("task #411: the plans table", () => {
     expect(container.querySelector(".lq-bar [data-cq=groups]")).not.toBeNull();
     stop();
   });
-  it("the Combined column shows the pack's value in every row, and each area's count adds up to 30", () => {
+  it("the Combined column shows the pack's value in every row, and each area's count adds up to the combined plan's count", () => {
     const { container, stop } = landing();
     act(() => { (container.querySelector("[data-cq=groups]") as HTMLElement).click(); });
     for (const row of container.querySelectorAll(".lq-row:not(.lq-sub)")) {
@@ -192,11 +200,11 @@ describe("task #411: the plans table", () => {
       else expect(cell.textContent, name).toBe(want);
     }
     const sums = [...container.querySelectorAll(".lq-gh")].map((g) => +cells(g)[6].querySelector("b")!.textContent!);
-    expect(sums.reduce((x, y) => x + y, 0)).toBe(30);
+    expect(sums.reduce((x, y) => x + y, 0)).toBe(CMB_N);
     stop();
   });
   it("the notes say the combined plan has both (no longer 'above')", () => {
-    const { container, stop } = landing(1440, { pricesLive: true });
+    const { container, stop } = landing(1440);
     const t = container.querySelector(".lq-notes")!.textContent!;
     expect(t).toContain("The combined plan has both for ₹4,499");
     expect(t).not.toContain("combined plan above");
@@ -206,13 +214,13 @@ describe("task #411: the plans table", () => {
     stop();
   });
   it("phone: Combined is the sixth plan button; its line and its count", () => {
-    const { container, stop } = landing(390, { pricesLive: true });
+    const { container, stop } = landing(390);
     const tabs = [...container.querySelectorAll(".lp-pp-b")];
     expect(tabs.map((b) => b.textContent)).toEqual(["Free", "Gold", "Platinum", "MF + ETF", "Equity", "Combined"]);
     act(() => { (tabs[5] as HTMLElement).click(); });
     const pv = container.querySelector(".lq-pv")!;
     expect(pv.querySelector(".lq-pv-w")!.textContent).toBe("Equity portfolio + mutual funds + ETFs, plus five tools from Gold");
-    expect(pv.textContent).toContain("30 of 43 tools.");
+    expect(pv.textContent).toContain(`${CMB_N} of ${TOTAL} tools.`);
     expect(pv.textContent).toContain("₹375");
     expect((container.querySelector(".lq-bar .lq-key") as HTMLElement).style.visibility).toBe("");
     stop();
@@ -221,11 +229,11 @@ describe("task #411: the plans table", () => {
     setWidth(1440);
     const { container } = render(<GoLiveCompare />);
     let stop = () => {};
-    act(() => { stop = initGoLive({ ...noop, combinedCard: true, pricesLive: true }); });   // as pages/Plans.tsx starts it
+    act(() => { stop = initGoLive({ ...noop, combinedCard: true }); });   // as pages/Plans.tsx starts it
     expect([...container.querySelector(".lq-head")!.children].slice(1).map((p) => p.querySelector("b")!.textContent)).toEqual(["Free", "Gold", "Platinum", "Mutual Fund + ETF", "Equity Portfolio"]);
     expect(container.querySelector(".lq-band")).toBeNull();
     expect(container.querySelector(".lq-bun")!.textContent).toMatch(/₹375/);
-    expect(container.querySelector(".lq-bun")!.textContent).toMatch(/30 of 43 tools/);
+    expect(container.querySelector(".lq-bun")!.textContent).toContain(`${CMB_N} of ${TOTAL} tools`);
     expect(container.querySelector(".lq-notes")!.textContent).toContain("The combined plan above has both for ₹4,499");
     stop();
   });

@@ -31,7 +31,7 @@ describe("IDCW rows show the same plan's Growth option, labelled", () => {
     expect(screen.queryByText(GROWTH_SCORE_LABEL)).toBeNull();
   });
   it("the list, screener, compare table and fund page all use the label and never the bare figure", () => {
-    for (const f of ["mf/FundTable.tsx", "mf/screen/Results.tsx", "mf/compare492/Table.tsx" /* task #492: the compare table moved out of pages/Funds.tsx */, "mf/Returns.tsx", "mf/FundGlance.tsx"]) {
+    for (const f of ["mf/FundTable.tsx", "mf/screen/Results.tsx", "lib/fundCompare548.ts" /* task #548: the compare page names the Growth option's figure in an IDCW blank's reason */, "mf/Returns.tsx", "mf/FundGlance.tsx"]) {
       const s = src(f);
       expect(s, f).toMatch(/GROWTH_RETURNS_LABEL/);
       expect(s, f).toMatch(/growthReturns|growthFigure/);

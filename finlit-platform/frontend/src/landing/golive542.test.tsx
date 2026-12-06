@@ -2,6 +2,8 @@
 // Task #542 (batch "copy"), the home page:
 //   item 15 (lines 30, 126): signed in, the start buttons read "Go to dashboard" and go there; visitors keep "Start free" and sign-up;
 //   item 65 (lines 87, 144): the plan table shows the prices, from the same data as /plans, and says "Payments open soon. Start on Free today." once;
+//     since task #553 the prices follow lib/config SHOW_PRICES, the site's one switch: off until paid plans launch, each paid price reads
+//     "Launching soon" on the home page and /plans alike (golive553.test.tsx holds both states);
 //   line 149: the example's caption reads "From the report of 22 Nov 2026 · Reliance Industries".
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -28,7 +30,7 @@ function home(signedIn: boolean, width = 1440) {
   setWidth(width);
   const { container } = render(<main><GoLiveMarkup tour={TOUR} signedIn={signedIn} /></main>);
   let stop = () => {};
-  act(() => { stop = initGoLive({ ...noop, pricesLive: true, signedIn }); });
+  act(() => { stop = initGoLive({ ...noop, signedIn }); });
   return { container, stop: () => stop() };
 }
 const homeSrc = () => readFileSync(join(__dirname, "../pages/Home.tsx"), "utf8");
@@ -60,12 +62,12 @@ describe("task #542 item 15: the signed-in home page", () => {
   });
 });
 
-describe("task #542 item 65: the home plan table shows the prices", () => {
-  it("prices as on /plans, no Coming soon, and one payments line", () => {
-    expect(homeSrc()).toMatch(/pricesLive: true,/);
+describe("task #542 item 65: the home plan table follows the same prices as /plans (task #553: one switch, off until launch)", () => {
+  it("the same price cells as /plans (Launching soon while SHOW_PRICES is off), no Coming soon, and one payments line", () => {
+    expect(homeSrc()).not.toMatch(/pricesLive\s*:/);   // no page has its own price switch any more
     const { container, stop } = home(false);
-    const head = container.querySelector(".lq-head")!.textContent!;
-    for (const t of ["₹458", "₹833", "₹142", "₹275", "₹375"]) expect(head).toContain(t);
+    const head = container.querySelector(".lq-head")!;
+    expect([...head.querySelectorAll(".lq-pr")].map((p) => p.textContent)).toEqual(["₹0", "Launching soon", "Launching soon", "Launching soon", "Launching soon", "Launching soon"]);
     expect(container.querySelector(".lq-soon")).toBeNull();
     const t = container.querySelector("#lp-cq")!.textContent!;
     expect(t).not.toContain("Prices are coming soon");

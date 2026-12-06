@@ -11868,25 +11868,7 @@ main .hh>#begin {
   }
 }
 
-/* task #436 (change 11): "Coming soon" in place of plan prices while FL_PRICES_LIVE is false (see golive.js) */
-.lq-head .lq-pr.lq-soon .lq-pm strong {
-  font: 600 18px/1.2 var(--serif);   /* the pack's 17px, on the site's type scale */
-  letter-spacing: 0;
-  color: var(--text);
-  display: block;
-  white-space: normal;   /* task #542 (item 49): "Coming soon" wraps inside its plan's column; kept on one line it printed over the next plan's on tablets */
-  text-wrap: balance;
-  line-height: 1.15;
-}
-.lq-head .lq-pr.lq-soon .lq-py {
-  font-size: var(--fs-12);
-  color: var(--muted);
-}
-.lq-pr.lq-soon .lq-pm {
-  justify-content: center;
-  white-space: normal;
-  max-width: 100%;
-}
+/* task #553: task #436's "Coming soon" price block (.lq-soon) is replaced by the pack's "Launching soon" pill (.lq-pr-soon, landing-overrides.css) */
 .lp-go-p em {
   font-style: normal;
 }

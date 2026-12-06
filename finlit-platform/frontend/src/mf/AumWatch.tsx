@@ -1,18 +1,23 @@
 // Task #497: the AUM watch on the mutual fund report. When a fund's AUM moved far more than its own history and similar funds explain, the issue is shown
 // directly under the fund's glance (no hover): what moved, how much, since when, against similar funds, its usual month, still moving or held, a chart of
-// its month-end AUM against the similar funds' median, what AUM alone cannot tell, and the source with its date. A fund in line gets one quiet line (the
-// chart folded); a fund not watched says why. Figures: /api/mf/{code}/aum-watch (finlit/mfaum.py). Describes; never advice.
+// its month-end AUM against the similar funds' median, what AUM alone cannot tell, and the source with its date. A fund in line, or not judged yet, shows the
+// same box with its verdict, the brief's row of figures (AUM, 1, 3 and 12 months, unusual since) and the chart open (6 Dec 2026 rework); a fund with no AUM
+// history on file shows no box. The ETF report shows it too, by the ETF's ISIN. Figures: /api/mf/{code}/aum-watch (finlit/mfaum.py). Describes; never advice.
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { apiGet } from "../lib/api";
+import { ApiError, apiGet } from "../lib/api";
 import { useInfoPop } from "../components/Info";
 import type { AumWatch } from "../lib/mf";
 import { ChartZoom } from "../components/ChartZoom";
 import "./aumWatch.css";
 
 export type AumPoint = { month: string; crore: number; index: number | null; peerIndex: number | null };
+/** The brief's "All funds" row for this fund: its latest month-end AUM, the plain change in AUM over 1, 3 and 12 months, and the month an unusual run began. */
+export type AumFigures = { month: string | null; monthLabel: string | null; aumCrore: number | null; chg1: number | null; chg3: number | null; chg12: number | null; unusualSince: string | null };
 export type AumWatchFull = {
-  status: "flag" | "clear" | "none"; why?: string | null; asOf?: string; asOfLabel?: string; group?: string; source?: string; sourceUrl?: string; series?: AumPoint[];
+  /** "pending": the fund has too few months on file to be judged yet (6 Dec 2026: it used to read "clear") */
+  status: "flag" | "clear" | "pending" | "none"; why?: string | null; asOf?: string; asOfLabel?: string; group?: string; source?: string; sourceUrl?: string; series?: AumPoint[];
+  figures?: AumFigures; monthsLoaded?: number; monthsNeeded?: number;
   flag?: { dir: "up" | "down"; since: string; sinceLabel: string; months: number; fromMonth: string; aumFrom: number; aumNow: number; changeCrore: number; changePct: number;
     peerPct: number | null; peers: number; group: string; band: number; status: string; asOfLabel: string; text: string } | null;
 };
@@ -40,6 +45,14 @@ export function AumChart({ w }: { w: AumWatchFull }) {
   if (pts.length < 2) return null;
   const last = pts.length - 1, peerLast = [...pts].reverse().find((p) => p.peerIndex != null);
   const h = hi == null ? null : pts[hi];
+  // the two end labels sit at least 14 apart, in the order of their lines (6 Dec 2026: on a phone "This fund" and "Similar funds" printed over each other
+  // when the lines ended close together, because only the lower label was ever moved, and always downwards)
+  const ends = (() => {
+    const fund = y(pts[last].index as number), peer = peerLast ? y(peerLast.peerIndex as number) : fund + 14, gap = 14;
+    if (Math.abs(fund - peer) >= gap) return { fund, peer };
+    const mid = (fund + peer) / 2, up = fund <= peer ? "fund" : "peer";
+    return up === "fund" ? { fund: mid - gap / 2, peer: mid + gap / 2 } : { fund: mid + gap / 2, peer: mid - gap / 2 };
+  })();
   return (
     <figure className="mf-awr-fig">
       <figcaption className="mf-awr-cap">Month-end AUM, indexed to 100 in {monthLabel(pts[0].month)}{w.flag ? "; red marks the unusual stretch, the ring the month before it began" : ""}.</figcaption>
@@ -55,8 +68,8 @@ export function AumChart({ w }: { w: AumWatchFull }) {
           <path className="mf-awr-f" d={path(pts.map((p) => p.index))} />
           {from >= 0 && <path className="mf-awr-u" d={path(pts.map((p, i) => (i >= from ? p.index : null)))} />}
           {from >= 0 && <circle className="mf-awr-ring" cx={x(from)} cy={y(pts[from].index as number)} r={5} />}
-          <text className="mf-awr-lab" x={W - R + 8} y={y(pts[last].index as number) + 4}>This fund</text>
-          {peerLast && <text className="mf-awr-lab mute" x={W - R + 8} y={y(peerLast.peerIndex as number) + 4 + (Math.abs(y(peerLast.peerIndex as number) - y(pts[last].index as number)) < 14 ? 14 : 0)}>Similar funds</text>}
+          <text className="mf-awr-lab" x={W - R + 8} y={ends.fund + 4}>This fund</text>
+          {peerLast && <text className="mf-awr-lab mute" x={W - R + 8} y={ends.peer + 4}>Similar funds</text>}
           {h && <g><line className="mf-awr-cross" x1={x(hi as number)} x2={x(hi as number)} y1={T} y2={H - B} /><circle className="mf-awr-dot" cx={x(hi as number)} cy={y(h.index as number)} r={4} /></g>}
         </svg>
         {h && <div className="mf-awr-tip" role="presentation" style={{ left: `${(x(hi as number) / W) * 100}%` }}>
@@ -88,8 +101,40 @@ export function AumDot({ w }: { w: AumWatch }) {
 
 const CAVEAT = "AUM alone cannot separate money flowing in or out from the fund's own performance, a merger, a new offer or a reclassification; the fund house's factsheet says which. A screen, not a diagnosis, and not a recommendation.";
 
+/** The brief's "How an alert is decided" (task #497 document, page 5), folded under the box on every fund. */
+const HOW = [
+  "Each month's change in AUM is compared with the median change of the other funds in the same group, which takes out market movement.",
+  "Each fund is held to its own history: its usual month-to-month move sets the yardstick, and no fund is judged tighter than ±1.5% a month.",
+  "A fund gets a red dot when one month is far outside that yardstick, or when smaller moves in the same direction keep adding up.",
+  "“Since when” is the month that run of unusual moves began. “How much” is the change in AUM from the month before it began to the latest month.",
+  "An alert stays on for six months after the last unusual month. It reads “still moving” if the latest two months, taken together, are still out of line, and “moved, then held” if AUM has settled near its new level.",
+];
+function AumHow() {
+  return <details className="mf-awr-how"><summary>How an alert is decided</summary><ul>{HOW.map((t) => <li key={t}>{t}</li>)}</ul></details>;
+}
+
+const chg = (x: number | null | undefined) => (x == null ? null : signed(x));
+/** The row of the brief's "All funds" table for this fund: AUM at the latest month end, the 1, 3 and 12 month change (market moves included) and since when
+ *  it is unusual ("—" when it is not). A change with a month missing says why instead of a blank. */
+export function AumRow({ f, judged }: { f: AumFigures; judged: boolean }) {
+  const na = "not on file yet";
+  const cells: [string, string, string | null][] = [
+    [`AUM, ${f.monthLabel ?? "latest month"}`, f.aumCrore == null ? "–" : crore(f.aumCrore), f.aumCrore == null ? "no month-end figure" : null],
+    ["1 month", chg(f.chg1) ?? "–", f.chg1 == null ? na : null],
+    ["3 months", chg(f.chg3) ?? "–", f.chg3 == null ? na : null],
+    ["12 months", chg(f.chg12) ?? "–", f.chg12 == null ? na : null],
+    ["Unusual since", f.unusualSince ?? "—", f.unusualSince ? null : judged ? "no unusual move" : "not judged yet"],
+  ];
+  return (
+    <dl className="mf-awr-row" aria-label="Fund size and its change">
+      {cells.map(([k, v, note]) => <div key={k} className={k === "Unusual since" && f.unusualSince ? "u" : undefined}><dt>{k}</dt><dd>{v}{note && <small>{note}</small>}</dd></div>)}
+    </dl>
+  );
+}
+
 export function AumWatchView({ w }: { w: AumWatchFull }) {
   const src = w.source ? <p className="mf-awr-src">Source: <a href={w.sourceUrl} target="_blank" rel="noreferrer">{w.source}</a>{w.asOfLabel ? `, to ${w.asOfLabel}` : ""}.</p> : null;
+  const row = w.figures ? <AumRow f={w.figures} judged={w.status !== "pending"} /> : null;
   if (w.status === "flag" && w.flag) {
     const f = w.flag;
     return (
@@ -102,18 +147,28 @@ export function AumWatchView({ w }: { w: AumWatchFull }) {
           <div><dt>Similar funds</dt><dd>{f.peerPct == null ? "–" : signed(f.peerPct)}<small>median of {f.peers} {f.group} funds</small></dd></div>
           <div><dt>Its usual month</dt><dd>±{f.band.toFixed(1)}%<small>against similar funds, from its own history</small></dd></div>
         </dl>
+        {row}
         <AumChart w={w} />
         <p className="mf-awr-note">{CAVEAT}</p>
+        <AumHow />
         {src}
       </section>
     );
   }
-  if (w.status === "clear") {
+  if (w.status === "clear" || w.status === "pending") {
+    // 6 Dec 2026 (the team's rework: "we are not able to see this feature anywhere"): a fund with no alert, or not judged yet, shows the same box in full,
+    // not a folded one-liner: its verdict in words, the brief's row of figures, the chart against similar funds, how an alert is decided, the source and date
+    const pending = w.status === "pending";
+    const left = pending && w.monthsNeeded && w.monthsLoaded != null ? Math.max(0, w.monthsNeeded - w.monthsLoaded) : 0;
     return (
-      <section className="mf-awr clear" aria-labelledby="mf-awr-h" id="aum-watch">
-        <h2 id="mf-awr-h" className="mf-awr-h2">AUM watch</h2>
+      <section className={"mf-awr " + w.status} aria-labelledby="mf-awr-h" id="aum-watch">
+        <h2 id="mf-awr-h" className="mf-awr-h2">AUM watch{" "}<span className={"mf-awr-tag " + w.status}>{pending ? "Not judged yet" : "No unusual move"}</span></h2>
         <p className="mf-awr-lead">{w.why}</p>
-        <details className="mf-awr-more"><summary>Fund size over time</summary><AumChart w={w} /><p className="mf-awr-note">{CAVEAT}</p></details>
+        {pending && left > 0 && <p className="mf-awr-src">Month-end figures loaded: {w.monthsLoaded} of {w.monthsNeeded}. A verdict shows once all {w.monthsNeeded} are in.</p>}
+        {row}
+        <AumChart w={w} />
+        <p className="mf-awr-note">{CAVEAT}</p>
+        <AumHow />
         {src}
       </section>
     );
@@ -121,9 +176,12 @@ export function AumWatchView({ w }: { w: AumWatchFull }) {
   return null;   // task #542 (M6): no box while there is nothing to show (e.g. the fund's AUM history is still being loaded from AMFI)
 }
 
-export function AumWatchPanel({ code }: { code: number }) {
-  const q = useQuery<AumWatchFull>({ queryKey: ["mf", "aum-watch", code], queryFn: () => apiGet<AumWatchFull>(`/api/mf/${code}/aum-watch`), staleTime: 30 * 60_000, retry: 1 });
+/** `code`: the scheme code, or (the ETF page) the ETF's ISIN, which /api/mf/{isin}/aum-watch answers for its scheme. */
+export function AumWatchPanel({ code }: { code: number | string }) {
+  const q = useQuery<AumWatchFull>({ queryKey: ["mf", "aum-watch", code], queryFn: () => apiGet<AumWatchFull>(`/api/mf/${code}/aum-watch`), staleTime: 30 * 60_000, retry: (n, e) => !(e instanceof ApiError && e.status === 404) && n < 1 });
   if (q.isPending) return null;
+  // an ETF whose ISIN is not in the fund list (404) has no AUM history to show: no box, as for "none"
+  if (q.error instanceof ApiError && q.error.status === 404) return null;
   if (q.isError || !q.data) return <section className="mf-awr none" aria-labelledby="mf-awr-h"><h2 id="mf-awr-h" className="mf-awr-h2">AUM watch</h2><p className="mf-awr-lead">The AUM watch could not be read right now; the fund's other figures are not affected.</p></section>;
   return <AumWatchView w={q.data} />;
 }

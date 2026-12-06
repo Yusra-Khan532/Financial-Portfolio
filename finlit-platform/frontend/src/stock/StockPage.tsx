@@ -48,6 +48,7 @@ import { activeSection } from "../lib/scrollSpy";
 import "../styles/task532b.css";   // task #532 (dev pack 44c): the top area in two layouts, under .co-report (after every sheet it adjusts)
 import { PreparingReport, type PreparingMode } from "./PreparingReport";
 import { coTitle, shortLabel } from "../lib/companyLabel";
+import { SwotStrip } from "../swot/SwotBits";   // task #551: "In your portfolio", the member's own AI summary lines about this stock
 
 /** Task #502 R2: where a click lands a section's top (the site header, the sticky section bar and a gap): `jump` below scrolls the heading here, and the
  *  bar marks a section once its top passes the reading line a little below it (lib/scrollSpy), never only once the top reaches the bar. */
@@ -186,6 +187,7 @@ export function StockPage() {
     <OpenAccess.Provider value={showcase.includes(symbol)}>
     <>
       <Hero s={s} ratios={ratios} jump={jump} />
+      <SwotStrip symbol={s.meta.symbol} wrap="wrap" />
       {/* task #532 (developer file 44c, P1 and P2): "01 At a glance" (dev-44 R1) and the Community strip under the header are removed; "17 Discussions"
           in the section bar, with its count, still leads to the discussions */}
       <div className={"secnav" + (stuck ? " stuck" : "")} id="secnav">

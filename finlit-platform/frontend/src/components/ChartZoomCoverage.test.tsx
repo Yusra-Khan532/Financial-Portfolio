@@ -39,8 +39,7 @@ const ZOOM = [
   // markets, flows, macro, sectors
   "pages/marketsIndex.tsx", "components/FlowsCharts.tsx", "pages/Macro.tsx",
   // funds, MF, ETFs
-  "mf/FundChart.tsx", "mf/AumWatch.tsx", "mf/H2HChart.tsx", "mf/Radar.tsx", "mf/ScoreHistory.tsx", "mf/ScoreCompare.tsx", "mf/screen/Graphics.tsx", "pages/FundInsights.tsx", "pages/Funds.tsx",
-  "mf/compare492/Sections.tsx", "mf/compare492/CompareChart.tsx", "mf/compare492/Table.tsx" /* task #492: the Compare page's growth of ₹100 chart and detailed table */,
+  "mf/FundChart.tsx", "mf/AumWatch.tsx", "mf/H2HChart.tsx", "mf/Radar.tsx", "mf/ScoreHistory.tsx", "mf/ScoreCompare.tsx", "mf/screen/Graphics.tsx", "pages/FundInsights.tsx",
   "etf/EtfChart.tsx", "etf/Detail.tsx", "etf/Compare.tsx",
   // portfolio, dashboard, calculators, tools
   "pages/Portfolio.tsx", "holdings/HoldingsSection.tsx", "pages/SipCalculator.tsx", "pages/EpsCalculator.tsx", "pages/Dcf.tsx",
@@ -55,6 +54,7 @@ const OWN: { file: string; needle: RegExp; why: string }[] = [
 
 /** Drawings with nothing to enlarge: sparklines, gauges and rings that show one figure, decorative art, icons, tiny inline bars. */
 const EXEMPT: Record<string, string> = {
+  "components/SocialFollow.tsx": "icons only: the LinkedIn and Instagram marks on the footer's Follow buttons (task #549); no chart",
   "components/OwnModelMark.tsx": "icons only: the small crown that marks FinLit's own models (task #542, item 56); no chart",
   "components/sectors/pack/YourSectors.tsx": "icons only: the drawn bell of the alert buttons (task #448, 07 M8); no chart",
   "pages/XirrCalculator.tsx": "icons only: the up or down arrow beside the XIRR on the result card (task #439); no chart",
@@ -80,7 +80,6 @@ const EXEMPT: Record<string, string> = {
   "stock/IndustryCard.tsx": "section 05's Against its industry card (task #222): small bullet bars and table bars read with their printed figures, as the owner's pack draws them; no enlarge arrow in the pack",
   "landing/GoLiveMarkup.tsx": "the landing page from the go-live pack (task #407): pictures of the Prism and Mutual Fund Score cards (rings and part bars, each with its printed figure) and small icons; a sample, not a chart to study",
   "components/MfScoreShowcase.tsx": "the landing page's Mutual Fund Score card (task #239): small score rings and part bars, each read with its printed figure, as the Prism card above it; a sample, not a chart to study",
-  "mf/compare492/Score.tsx": "the Compare page's score rings and part bars (task #492): each shows one printed figure; the radar beside them is mf/Radar.tsx, which carries its own arrow",
   "components/AnswerText.tsx": "a small sketch of a series inside a FinLit AI answer (task #201); every figure is also in the answer's own text, so enlarging adds nothing",
   "components/ExploreTools.tsx": "decorative corner art on the six platform group cards; no data",
   "components/screener/presets/ScreensStrip.tsx": "the Ready-made screens strip's crown and group icons (task #64, N-38); no data",
@@ -118,8 +117,8 @@ const EXEMPT: Record<string, string> = {
   "components/GraphCharts.tsx": "chart builder primitives; the builder's cells have their own arrow (GraphStudio)",
   "components/DrawLayer.tsx": "drawing tool layer, not a chart",
   "components/Art.tsx": "decorative art", "components/BlogArt.tsx": "decorative art", "components/PageArt.tsx": "decorative art", "components/PageHeaderArt.tsx": "decorative art",
-  "components/LogoLoader.tsx": "logo animation", "components/Assistant.tsx": "icon in the chat header", "pages/Feedback.tsx": "a decorative line in the side panel, no data", "components/TierEmblem.tsx": "plan emblem", "lib/icons.tsx": "icons",
-  "components/AppShell.tsx": "icons", "components/Layout.tsx": "icons", "components/SheetTools.tsx": "the theme icons (task #310 part E)", "components/PageFaqs.tsx": "icon", "components/QueryRules.tsx": "icons", "components/BasketsView.tsx": "the drop-down's chevron (developer file 40)", "components/SearchFilters.tsx": "icons",
+  "components/LogoLoader.tsx": "logo animation", "landing/OpeningAnimation.tsx": "the opening animation of the logo (task #553), no data", "landing/LaunchSoon.tsx": "the logo mark in the Launching soon pop-up (task #553), no data", "components/Assistant.tsx": "icon in the chat header", "pages/Feedback.tsx": "a decorative line in the side panel, no data", "components/TierEmblem.tsx": "plan emblem", "lib/icons.tsx": "icons",
+  "components/AppShell.tsx": "icons", "components/Layout.tsx": "icons", "components/header/icons.tsx": "the icons of the header, its menus, the bottom bar and the phone menu, and FinLit's model mark (task #553)", "components/Notifications.tsx": "the bell icon of the header (task #553)", "components/PageFaqs.tsx": "icon", "components/QueryRules.tsx": "icons", "components/BasketsView.tsx": "the drop-down's chevron (developer file 40)", "components/SearchFilters.tsx": "icons",
   "components/SplitDivider.tsx": "panel divider handle", "components/screener/FilterGroup.tsx": "icons", "components/AiFeedback.tsx": "icons (copy, thumbs)", "components/screener/RuleTopics.tsx": "icons (chevrons)", "components/screener/PageParts.tsx": "small completeness ring in a summary strip", "components/screener/RatioDrawer.tsx": "small spread chart of one ratio inside the Custom ratio drawer",
   "components/search/SearchOverlay.tsx": "icons", "components/search/parts.tsx": "sparklines and icons in search rows", "components/search/prismParts.tsx": "score ring in a search row",
   "components/prism/pzr/Hero.tsx": "score ring and scale: one figure", "components/prism/pzr/Landing.tsx": "decorative mark", "components/prism/shared/PartTile.tsx": "score tile ring",
@@ -134,8 +133,15 @@ const EXEMPT: Record<string, string> = {
   "components/sectors/Parts.tsx": "three small bars inside a table cell", "components/sectors/pack/Guide.tsx": "only the icons of the page guide and the sections bar (task #192)", "components/dashboard/Flows.tsx": "30 small bars inside a dashboard card; the full charts are on the FII / DII page", "components/dashboard/Portfolio.tsx": "one colour strip and four short bars inside a dashboard card", "components/dashboard/parts.tsx": "only the chevron icon of the Show more button", "stock/DiscoverThemes.tsx": "only the spark and chevron icons of the Discover themes row and card (task #271), no chart", "myinvest/Top.tsx": "the check and arrow icons of the view tabs and a thin bar of shares under each (task #277, All my investments pack of 20 Nov), with the figures written beside it; no enlarge arrow in the pack", "components/prism/pzr/Parts.tsx": "a small score ring and one bar on each part card", "components/PrismShowcase.tsx": "the landing page's drawn sample of the FinLit Prism card (task #122): score rings and bars of one dated example, no enlarge arrow in the team's picture", "etf/common.tsx": "sparklines in list rows", "pages/ConcallMonitor.tsx": "only the icons of the four call buttons and the search button (task #278), no chart", "pages/News.tsx": "only the Date button's calendar icon (task #309), no chart","components/WordOfDayPanel.tsx": "only the calendar, bulb, bookmark and close icons of the Word of the Day panel (task #315), no chart","pages/Fundamentals.tsx.exempt": "", "portfolio/pack/Round388.tsx": "only the search icon of the peers Find box (task #388, developer file 36), no chart", "mf/pack/MfTop.tsx": "the Mutual Fund Score card's small ring and the crown icon (task #389, developer file 32), with the figure written inside; no enlarge arrow in the pack", "portfolio/pack/EqTop385.tsx": "the score card's small ring and the crown icon (task #385, developer file 33), with the figure written inside; no enlarge arrow in the pack", "watchlist/Chart.tsx": "the Watchlists Details block's small 3-month price line (task #408 pack, Details block 1) with its Added and target lines, in a 12-column grid; the company report holds the full chart; no enlarge arrow in the pack", "watchlist/Table.tsx": "the 72 x 26 rank line in a Sectors cell and the chevron, sort and note icons of the Watchlists table (task #408), no chart", "components/screener/ScreenerFrame.tsx": "only the chart, report and bookmark icons of the Advanced screener's action buttons (task #504, developer file 45, S3), no chart",
 };
 delete EXEMPT["pages/Fundamentals.tsx.exempt"];
+EXEMPT["pages/Funds.tsx"] = "the Mutual Funds list page: only the wishlist star icon of its Wishlist button; the scheme report (/funds/<code>) moved to mf/report (task #546)";
+EXEMPT["mf/report/charts.tsx"] = "the scheme report as the FinLit-MF-Report pack draws it (task #546): the NAV line, the weekly score lines, the top-10 map and the asset ring each sit in a collapsible section with every figure written beside them (range buttons, the week table, the names list, the legend); no enlarge arrow in the pack";
+EXEMPT["mf/report/ui.tsx"] = "the scheme report's score ring (one figure) and the lock icon (task #546); no chart";
 EXEMPT["pages/QueryBuilder.tsx"] = "only the chevrons of the guide toggle (task #501) and the icons of its steps and example cards, no chart";
+EXEMPT["swot/AiSummaryCard.tsx"] = "only the thumbs icons on each point of the AI portfolio summary (task #551), no chart";
 EXEMPT["pages/Outlook.tsx"] = "only the chevrons of the assumptions fold and the three methodology panels (task #395); its two charts are drawn by charts/OutlookChart.tsx, which has the arrow";
+// task #548: the compare page as the team's design pack "FinLit-MF-Compare" draws it: the Growth of ₹100 chart has the pack's own zoom (+, −, Reset, keys
+// + and −) and every panel chart sits in the chart panel beside the table, whose rows write every figure; the pack has no enlarge arrow
+for (const f of ["mf/compare548/charts.tsx", "mf/compare548/ui.tsx", "mf/compare548/Matrix.tsx", "mf/compare548/Page.tsx", "mf/compare548/Panel.tsx"]) EXEMPT[f] = "the compare page as the design pack FinLit-MF-Compare draws it (task #548): its own zoom on the ₹100 chart, the panel charts beside a table that writes every figure; no enlarge arrow in the pack";
 
 const files = (() => {
   const out: string[] = [];

@@ -234,6 +234,19 @@ async def test_bulk_jobs_wait_for_the_web_server_to_settle_after_a_start():
     assert "a" in sup.runner.started
 
 
+async def test_audit_jobs_wait_for_the_settle_too_so_a_late_bulk_job_gets_the_gap_after_a_restart():
+    """6 Dec 2026: after each deploy finedge-capture (audit, no time promise) started at once while prune (bulk, late since 3 Dec) waited for the settle; the
+    next merge found the capture running and held its deploy, and a held deploy starts no bulk job. Prune never got the gap. Now both lanes start together."""
+    sup, clock = make([bulk("prune", 5), audit("capture", 90, min_gap_min=5)], cfg=config(boot_delay_s=240))
+    await sup.step()
+    assert sup.runner.started == []
+    st = await sup.state.load_all()
+    assert "settle" in st["prune"].state_reason and "settle" in st["capture"].state_reason
+    clock.advance(seconds=241)
+    await sup.step()
+    assert sorted(sup.runner.started) == ["capture", "prune"]            # both lanes start in the same step: the capture no longer takes the gap alone
+
+
 # ------------------------------------------------------------------------------------------------ outcomes and retries
 async def run_to_failure(sup, clock, name, rc=1, out=""):
     sup.runner.of(name).finish(rc, out)

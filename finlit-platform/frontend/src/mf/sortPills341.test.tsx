@@ -24,7 +24,7 @@ describe("Order by (task #341 PR C)", () => {
   it("picking from the list or a quick button sorts the same way as before", () => {
     const onSort = vi.fn();
     render(<SortPills q={q("aum", "desc")} onSort={onSort} />);
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "5" } });
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "4" } });   // task #530: the SIP pill before it is gone
     expect(onSort).toHaveBeenLastCalledWith("ter", "asc");
     fireEvent.click(screen.getByRole("button", { name: "3Y return, highest first" }));
     expect(onSort).toHaveBeenLastCalledWith("r3y", "desc");

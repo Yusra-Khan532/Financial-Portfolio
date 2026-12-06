@@ -1,40 +1,34 @@
-// The FinLit Ventures logo (task #400), as vector shapes traced from the team's artwork (scripts/trace-logo.py), and its loading animation.
-//  <FinLitLogo/>   the logo as a still picture (the website header)
-//  <LogoLoader/>   the same logo building itself: the staircase draws, F and n appear, the person walks onto the first step and climbs to his place in
-//                  the "i", then L, i and t appear, the bars rise and the growth arrow sweeps up (about 3 s of a 3.6 s loop)
+// The FinLit mark and its loading animation. Task #553 (the team's developer pack of 6 Dec 2026, "the loading screen still shows the old logo"):
+// the mark of 01-logo/finlit-mark-{light,dark}.svg (shapes in ./markPaths.ts) replaces the 28 Nov 2026 logo with the walking figure.
+//  <FinLitLogo/>   the mark as a still picture
+//  <LogoLoader/>   the same mark building itself: the three faces of the prism come in one after another, then the gold arrow sweeps up across
+//                  them, as in the landing page's opening animation (about 1.6 s of a 2.4 s loop)
 // Pure CSS on inline SVG (src/styles/logo-loader.css, linked from index.html and bundled by Vite with a content hash in its file name, so a visitor can never
-// get an old copy of it next to new markup; the same logo also shows before any script has run). Colours follow the theme
-// (dark or white letters, yellow, teal). Reduced motion: the finished logo, still. The loader markup is checked against the splash in index.html by a test.
-import { LOGO_ARROW, LOGO_BAR1, LOGO_BAR2, LOGO_BAR3, LOGO_F, LOGO_HEAD, LOGO_IDOT, LOGO_ISTEM, LOGO_N, LOGO_PERSON, LOGO_STAIRSL_GOLD, LOGO_STAIRL_WHITE, LOGO_T, LOGO_VIEWBOX } from "./logoPaths";
+// get an old copy of it next to new markup; the same mark also shows before any script has run). Colours follow the theme: the pack's light and
+// dark files (--ll-f1/--ll-f2/--ll-f3/--ll-gold). Reduced motion: the finished mark, still. The loader markup is checked against the splash in index.html by a test.
+import { MARK_ARROW, MARK_BOTTOM, MARK_LEFT, MARK_RIGHT, MARK_VIEWBOX } from "./markPaths";
 
 export function LogoMark({ play = false, className = "" }: { play?: boolean; className?: string }) {
   return (
-    <svg className={("ll " + (play ? "ll-play " : "") + className).trim()} viewBox={LOGO_VIEWBOX} aria-hidden="true" focusable="false">
-      <defs><linearGradient id="ll-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1DBD9E" /><stop offset="1" stopColor="#0E7A62" /></linearGradient></defs>
+    <svg className={("ll " + (play ? "ll-play " : "") + className).trim()} viewBox={MARK_VIEWBOX} aria-hidden="true" focusable="false">
       <g className="ll-all">
-        <g className="ll-stairs"><path className="ll-gold" d={LOGO_STAIRSL_GOLD} /><path className="ll-ink" d={LOGO_STAIRL_WHITE} /></g>
-        <path className="ll-ink ll-F" d={LOGO_F} />
-        <path className="ll-ink ll-n" d={LOGO_N} />
-        <g className="ll-i"><circle className="ll-gold" cx={LOGO_IDOT.cx} cy={LOGO_IDOT.cy} r={LOGO_IDOT.r} /><path className="ll-gold" d={LOGO_ISTEM} /></g>
-        <path className="ll-gold ll-t" d={LOGO_T} />
-        <path className="ll-grad ll-b1" d={LOGO_BAR1} />
-        <path className="ll-grad ll-b2" d={LOGO_BAR2} />
-        <path className="ll-grad ll-b3" d={LOGO_BAR3} />
-        <path className="ll-grad ll-arrow" d={LOGO_ARROW} />
-        <g className="ll-person"><circle className="ll-ink" cx={LOGO_HEAD.cx} cy={LOGO_HEAD.cy} r={LOGO_HEAD.r} /><path className="ll-ink" d={LOGO_PERSON} /></g>
+        <polygon className="ll-f1" points={MARK_LEFT} />
+        <polygon className="ll-f3" points={MARK_RIGHT} />
+        <polygon className="ll-f2" points={MARK_BOTTOM} />
+        <path className="ll-gold ll-arrow" d={MARK_ARROW} />
       </g>
     </svg>
   );
 }
 
-/** The logo as a still picture, for the header and other places that show the brand. */
+/** The mark as a still picture. */
 export function FinLitLogo({ className = "" }: { className?: string }) {
   return <LogoMark className={className} />;
 }
 
 type Size = "sm" | "md" | "lg" | "xl";
 
-/** The logo building itself, with a line for screen readers. `size`: sm (beside a line of text), md, lg (a section), xl (the splash). */
+/** The mark building itself, with a line for screen readers. `size`: sm (beside a line of text), md, lg (a section), xl (the splash). */
 export function LogoLoader({ size = "md", label = "Loading", className = "" }: { size?: Size; label?: string; className?: string }) {
   return (
     <span className={("ll-stack " + className).trim()} role="status" aria-live="polite">
@@ -44,7 +38,7 @@ export function LogoLoader({ size = "md", label = "Loading", className = "" }: {
   );
 }
 
-/** A whole page or section that is still loading: the logo, centred. */
+/** A whole page or section that is still loading: the mark, centred. */
 export function PageLoading({ label = "Loading", size = "lg" }: { label?: string; size?: Size }) {
   return <div className="ll-full"><LogoLoader size={size} label={label} /></div>;
 }

@@ -38,6 +38,7 @@ import { SharesTable } from "../portfolio/SharesTable";
 import { sectorColors, sectorOrder, plural } from "../portfolio/derive";
 import { ADD_NOTE } from "../portfolio/words";
 import type { Mode } from "../portfolio/types";
+import { AiSummaryCard } from "../swot/AiSummaryCard";   // task #551: the AI summary (SWOT) of the member's own stocks
 import "../portfolio/pf.css";
 import { buttonClass } from "../components/ui";
 import { capBucket } from "../lib/capBuckets";
@@ -498,6 +499,10 @@ export function HoldingsPage() {
               onRename={renamePf} onRemove={(id) => { const name = pfName(id); portfolio.removePortfolio(id); setCur("all"); toast(`${name} removed.`); }} />
           </div>}
         </section>
+        {/* task #551: the AI summary card at the top, above the shares table, over every platform's shares (Overall / Mutual funds / Stocks tabs);
+            read again about 2.5 seconds after the list changes (it reaches the server about a second after a change) */}
+        {has(PLAN_FOR_PORTFOLIO) && <AiSummaryCard start="eq" sig={st.holdings.map((h) => `${h.id}:${h.qty}:${h.price}:${h.side ?? ""}`).join("|")}
+          addAction={<button type="button" className="btn" onClick={() => setAddWin({ tab: "upload", pre: null })}>Import a broker file or CAS</button>} />}
         {adding && <AddPortfolioDialog taken={pfList.map((x) => x.name)} onClose={() => setAdding(false)}
           onSave={({ name, broker, start }) => { if (!st.portfolios?.length) portfolio.replace({ ...portfolio.get(), portfolios: pfList.map((x) => ({ ...x })) });
             const id = portfolio.addPortfolio({ name, broker }); setAdding(false); setCur(id); setGoTo(id); toast(`${name} added.`);

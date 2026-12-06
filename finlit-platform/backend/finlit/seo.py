@@ -87,6 +87,9 @@ PUBLIC: Dict[str, Page] = {
     "funds": Page("Mutual Fund Screener India: Compare Fund Returns | FinLit", "Search and compare Indian mutual funds on returns, cost, size and risk, with Mutual Fund Score. Information only.", "Mutual funds", "Search and compare Indian mutual funds.", "Funds"),
     "fund-score-screener": Page("Mutual Fund Score: Filter Funds by Score | FinLit", "Filter Indian mutual funds by Mutual Fund Score and the four parts behind it: performance, risk, cost and quality.", "Fund score screener", "Filter mutual funds by Mutual Fund Score and its four parts.", "Fund score screener"),
     "etfs": Page("ETF List India: Compare ETFs and Index Funds | FinLit", "Indian ETFs and index funds with tracking difference, cost and size, and how each compares with its index.", "ETFs", "Indian ETFs with tracking, cost and size.", "ETFs"),
+    # task #550: SIP Pulse, AMFI's monthly flows and FinLit's sector fund groups (free)
+    "sip-pulse": Page("SIP Pulse: Mutual Fund Flows and Sector Funds | FinLit", "Where India's mutual fund money went last month, which equity categories gained or lost buyers, and how sector fund groups have done. AMFI data.",
+                      "SIP Pulse", "Where India's mutual fund money went last month and how every group of sector funds has done, from AMFI's data. Information only, not investment advice.", "SIP Pulse"),
     "news": Page("Market News: Indian Stocks and Economy | FinLit", "Market news for Indian stocks and the economy, collected in one place with links to the original sources.", "Market news", "Market news with links to the sources.", "News"),
     # task #535: the FinLit News Journal, world and market news written by the FinLit team; each post is /news/journal/<slug> (render_journal_post)
     "news/journal": Page("News Journal: World and Market News Explained | FinLit", "World and Indian market news written by the FinLit team in plain English, each post with its sources and dates, beside the live exchange filings.",
@@ -212,7 +215,7 @@ def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]
     org: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "alternateName": SITE_NAME, "url": base + "/", "logo": base + "/icon-512.png",
                            "description": ABOUT_FIRST + " Information only, not investment advice.",
                            "slogan": IDENTITY, "areaServed": {"@type": "Country", "name": "India"},
-                           "sameAs": ["https://www.linkedin.com/company/finlitventures/"],
+                           "sameAs": ["https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/"],   # task #549: the footer's two profiles
                            "founder": {"@type": "Person", "name": "Nishant Jain", "sameAs": "https://www.linkedin.com/in/nishant-jain-1464071ab/"},
                            "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT_EMAIL, "areaServed": "IN", "availableLanguage": "English"}}
     if (today or date.today()) >= FOUNDED:
