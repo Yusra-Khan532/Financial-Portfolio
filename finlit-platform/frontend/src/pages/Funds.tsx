@@ -9,8 +9,8 @@ import { visits } from "../lib/recentVisits";
 import { useDocTitle } from "../lib/title";
 import { dateIN, nf } from "../lib/format";
 import {
-  AUM_BUCKETS, CHECKS, PAGE_DEFAULTS, TRAY_MAX, catNames, categoryShort, compareUrl, effectiveQuery, etfAddress, navFull, navText, parseIds, parseQuery, pctText, queryToParams, readCols, rememberName, rowSortValue, subCats, tone, trayName,
-  useFundCompare, useFundDetail, useFundFacts, useFundFilters, useFundList, useFundPortfolio, useHotList, useTray, writeCols,
+  AUM_BUCKETS, CHECKS, PAGE_DEFAULTS, TRAY_MAX, catNames, categoryShort, compareUrl, effectiveQuery, etfAddress, navFull, navText, parseQuery, pctText, queryToParams, readCols, rememberName, rowSortValue, subCats, tone, trayName,
+  useFundDetail, useFundFacts, useFundFilters, useFundList, useFundPortfolio, useHotList, useTray, writeCols,
   tabDefaults, type ColId, type FundDetail, type FundRow, type ListQuery, type RangeKey, type SortKey,
 } from "../lib/mf";
 import { keyLabel, selectionTitle, tabLabel } from "../lib/mfCategories";
@@ -29,15 +29,9 @@ import { PageHeader, type PageHeaderProps } from "../components/PageHeader";
 import { HoldingsSection } from "../holdings";
 import { FundScoreCard } from "../mf/ScoreCard";
 import { MF_METHOD_URL, MF_SCORE_COMPLIANCE } from "../lib/mfScore";
-import { useScores } from "../lib/mfScore";
-import { overview } from "../lib/fundCompare492";
-import { ChartCard, Hero, HowTo, Method, Overview, RANGE_BUTTONS, Schemes } from "../mf/compare492/Sections";
-import { ScoreSection } from "../mf/compare492/Score";
-import { DetailTable } from "../mf/compare492/Table";
-import "../styles/fundcompare492.css";   // task #492: the compare page only (every rule under .fcx)
 import { FundHeadToHead } from "./FundHeadToHead";
+import { FundCompare548 } from "../mf/compare548/Page";
 import { SimilarFunds } from "../mf/SimilarFunds";
-import { FundOverlap } from "../mf/FundOverlap";   // task #491: Portfolio Overlap & Diversification, under the NAV chart
 import "../styles/mf.css";
 import "../styles/task354.css";   // task #354: the Hide filters outline
 import "../styles/prism-card.css";   // the (i) beside Volatility (task #311)
@@ -503,60 +497,5 @@ export function FundDetailPage() {
 /** /funds/compare: the head-to-head Fund Compare by default; the 2 to 4 scheme compare when the address has ?ids= (also empty, from its link). */
 export function FundComparePage() {
   const [sp] = useSearchParams();
-  return sp.has("ids") ? <FundMultiCompare /> : <FundHeadToHead />;
-}
-
-/** Task #492 (the team's redesign brief, 3 Dec 2026): hero, how to use, the schemes, an overview of what stands out, the Mutual Fund Score, the ₹100 chart,
- *  task #491's portfolio overlap, the grouped table, then methodology and questions. The figures are /api/mf/compare's, /api/mf/scores' and each scheme's
- *  facts and portfolio, as before; nothing is worked out anew. Styles: styles/fundcompare492.css, all under .fcx (this page only). */
-function FundMultiCompare() {
-  useDocTitle("Compare mutual funds", "Put 2 to 4 mutual fund schemes side by side: an overview, the Mutual Fund Score, growth of ₹100, returns, risk, costs and how much their holdings overlap. Information only.");
-  const { toast, has } = useUI();
-  const [sp, setSp] = useSearchParams();
-  const ids = useMemo(() => parseIds(sp.get("ids")), [sp]);
-  const rangeParam = sp.get("range");
-  const range: RangeKey = RANGE_BUTTONS.includes(rangeParam as RangeKey) ? (rangeParam as RangeKey) : "1Y";
-  const [tray] = useTray();
-  const { data, error, isFetching, refetch } = useFundCompare(ids, range);
-  const scoresQ = useScores(ids, ids.length >= 2);
-  const locked = !has("gold") || !!scoresQ.data?.locked;
-  const put = (next: number[], r: RangeKey = range) => setSp((() => { const p = new URLSearchParams(); p.set("ids", next.join(",")); if (r !== "1Y") p.set("range", r); return p; })(), { replace: true });
-  const [said, setSaid] = useState("");
-  const tell = (msg: string) => { setSaid(msg); toast(msg); };
-  const funds = (data?.funds.filter((f) => ids.includes(f.code)) ?? []).sort((a, b) => ids.indexOf(a.code) - ids.indexOf(b.code));
-  const names = funds.map((f) => f.name);   // complete names everywhere (the team: "show complete scheme names wherever possible")
-  const runDate = (scoresQ.data as { runDate?: string | null } | undefined)?.runDate ?? null;
-  const items = useMemo(() => overview(funds, names, locked ? null : scoresQ.data?.items ?? null, locked, runDate), [data, scoresQ.data, locked]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const ready = ids.length >= 2 && !!data;
-
-  return (
-    <div className="fcx">
-      <Hero />
-      <div className="wrap mf fcx-body">
-        <HowTo />
-        <Schemes ids={ids} funds={data?.funds} tray={tray} onUseTray={() => put(tray)}
-          onAdd={(c, name) => { put([...ids, c]); tell(`Added ${name} to the comparison.`); }}
-          onRemove={(c, name) => { put(ids.filter((x) => x !== c)); tell(`Removed ${name} from the comparison.`); }}
-          onCopy={() => { navigator.clipboard?.writeText(location.href).then(() => toast("Link to this comparison copied."), () => toast(location.href)); }} />
-        <p className="sr-only" aria-live="polite">{said}</p>
-
-        {ids.length >= 2 && error && !data && <Problem title="This comparison is unavailable right now" text={(error as { status?: number }).status === 404 ? "One of these schemes could not be found." : "Please try again in a moment."} retry={() => refetch()} />}
-        {ids.length >= 2 && !data && !error && <div className="card" aria-busy="true"><div className="skeleton" style={{ height: 360 }} /></div>}
-        {ready && (
-          <>
-            <Overview items={items} />
-            <ScoreSection codes={funds.map((f) => f.code)} names={names} items={scoresQ.data?.items ?? []} locked={locked} loading={scoresQ.isLoading} runDate={runDate} />
-            <ChartCard data={data} funds={funds} names={names} range={range} onRange={(k) => put(ids, k)} busy={isFetching} />
-            {/* task #491's Portfolio Overlap & Diversification: right under the ₹100 chart and before the detailed table, in the schemes' order (their colours) */}
-            <section className="fcx-sec fcx-mfo" aria-labelledby="fcx-mfo-h" id="fcx-overlap">
-              <div className="fcx-sh"><h2 id="fcx-mfo-h">Portfolio overlap &amp; diversification</h2></div>
-              <FundOverlap funds={funds} />
-            </section>
-            <DetailTable funds={funds} names={names} scores={scoresQ.data?.items ?? []} locked={locked} />
-          </>)}
-        <Method facts={data ?? null} mirror={!!data?.funds.some((f) => f.history.source === "mirror")} />
-        {ready ? <Foot facts={data} history={data.funds.find((f) => f.history.source === "mirror")?.history} /> : <Foot facts={null} />}
-      </div>
-    </div>
-  );
+  return sp.has("ids") ? <FundCompare548 /> : <FundHeadToHead />;   // task #548: the team's design pack (mf/compare548), for 2 to 4 schemes
 }

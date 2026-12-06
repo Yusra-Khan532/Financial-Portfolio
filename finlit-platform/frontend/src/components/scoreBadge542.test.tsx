@@ -54,8 +54,11 @@ describe("item 54: one score badge for FinLit Prism and the Mutual Fund Score", 
   it("no place keeps its own form: the old Prism figures (toFixed(1) beside the word, the capital word) are gone from the places the item lists", () => {
     for (const f of ["components/screener/cells.tsx", "superinvestors/parts.tsx", "pages/Research.tsx", "pages/Compare.tsx", "components/dashboard/MyStocks.tsx", "stock/HeaderScore.tsx", "stock/Hero.tsx"])
       expect(code(f), f).toContain("PrismBadge");
-    for (const f of ["pages/FundScoreScreener.tsx", "mf/compare492/Table.tsx", "mf/pack/MfFunds.tsx", "mf/ScoreCell.tsx", "components/dashboard/MyStocks.tsx"])
+    for (const f of ["pages/FundScoreScreener.tsx", "mf/pack/MfFunds.tsx", "mf/ScoreCell.tsx", "components/dashboard/MyStocks.tsx"])
       expect(code(f), f).toContain("FundScoreBadge");
+    // task #548: the compare page follows its design pack (FinLit-MF-Compare): the score with one decimal and its label chip, since the table ranks and
+    // subtracts the stored figure; it never shows the old capital word or an estimate
+    expect(code("mf/compare548/Matrix.tsx")).toMatch(/nf\(f\.score\.v!, 1\)/);
     expect(code("landing/GoLiveMarkup.tsx")).not.toMatch(/>57\.9<|>59\.0</);
   });
 });

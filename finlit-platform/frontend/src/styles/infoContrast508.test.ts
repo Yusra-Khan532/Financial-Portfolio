@@ -9,7 +9,7 @@ const rule = (text: string, sel: string) => { const i = text.indexOf("\n" + sel 
 
 // [file, selector] of every (i) button's resting style
 const ALL: [string, string][] = [
-  ["styles/finlit.css", ".info"], ["discovery/discover.css", ".dsc-ib"], ["styles/prism-card.css", ".pai2-i"], ["styles/fundcompare492.css", ".fcx .info"],
+  ["styles/finlit.css", ".info"], ["discovery/discover.css", ".dsc-ib"], ["styles/prism-card.css", ".pai2-i"], ["styles/fundcompare548.css", ".mfc .mfc-ib"],
   ["styles/task374.css", ".mf-na-i"], ["styles/qbuilder.css", ".qbv .info"], ["styles/revenue-cash.css", ".rcx-i"], ["styles/presets.css", ".psx-i"],
   ["styles/presets.css", "button.psx-i"], ["styles/nav43.css", ".nv-i"], ["styles/sectors-pack.css", ".sp-i"], ["styles/dth.css", ".dth-i"], ["styles/tools.css", ".ddq-b"],
 ];
