@@ -120,6 +120,8 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
 
   useEffect(() => { const o = () => setOpen(true); addEventListener(OPEN_AI, o); return () => removeEventListener(OPEN_AI, o); }, []);   // the "Ask FinLit AI" button in the header bar
   useEffect(() => () => run.current?.abort(), []);   // task #349: a written answer stops with the panel
+  // Task #565: a conversation is kept in this browser once its answer is complete, so a History click can open it as it was
+  useEffect(() => { if (!busy) saveChat(chatId.current, msgs as SavedMsg[]); }, [msgs, busy]);
   useEffect(() => {   // the conversation keeps its newest message in view; every other screen opens at its top (task #201: the start screen used to open scrolled down, its top cut off)
     const at = focusMsg.current;
     if (view === "chat" && at !== null) { focusMsg.current = null; (end.current?.closest(".ai-body")?.querySelector(`[data-msg="${at}"]`) as HTMLElement | null)?.scrollIntoView?.({ block: "start" }); return; }
@@ -305,8 +307,6 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     catch { setMsgs((m) => [...m, { role: "assistant", content: "This answer could not be put together just now. Please try again, or open the mutual funds list." , link: { to: "/funds", label: "Open the mutual funds list" } }]); }
     finally { setBusy(false); }
   };
-  // Task #565: a conversation is kept in this browser once its answer is complete, so a History click can open it as it was
-  useEffect(() => { if (!busy) saveChat(chatId.current, msgs as SavedMsg[]); }, [msgs, busy]);
   /** Task #565: a History click opens the saved conversation at that question; it never asks again (a new answer was written and one of
    *  the month's written answers used up). A written answer not saved on this device puts the question in the box and sends nothing.
    *  A listed question (answered at once, on every plan, never counted) is answered again as before. */
