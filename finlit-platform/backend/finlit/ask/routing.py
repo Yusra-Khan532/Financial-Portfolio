@@ -73,7 +73,13 @@ _ISSUE = re.compile(r"\b(issues?|problems?|red ?flags?|risks?|concerns?|worr(?:y
 _SECTORS_Q = re.compile(r"\b(sectors?|sectoral|industries|industry groups?|sector pulse|sector rotation|rotation|breadth|washout|thrust (?:c|cap)"
                         r"|leading (?:sectors?|industries)|lagging (?:sectors?|industries))\b", re.I)
 
-TYPES = ("company", "economy", "financials", "news", "concept", "valuation", "regulation", "funds", "sectors")
+# Task #563: a question asking for risk figures (beta, volatility, correlation, contribution to risk) of named shares, a portfolio, an index or the
+# rupee: FinLit's risk tools first (ask/risk.py), never worked out from memory. "What is beta?" alone stays a concept question.
+_RISK = re.compile(r"\b(betas?|volatility|volatile|standard deviation|std\.? dev|correlations?|correlated|correlate|co-?variance|variance"
+                   r"|risk contributions?|contribut(?:es|ion|ions) to (?:risk|variance|volatility)|diversification benefit)\b", re.I)
+_RISK_ON = re.compile(r"(\d+\s*%|\d+\s*/\s*\d+|\bportfolio|\bholdings?\b|\bnifty|\bsensex|\bindex|\bindices|\busd|\binr\b|\brupee|\bdollar)", re.I)
+
+TYPES = ("company", "economy", "financials", "news", "concept", "valuation", "regulation", "funds", "sectors", "risk")
 # Task #254 rework (the owner, 19 Nov): the order a company question is answered from. The system prompt states it once; the note repeats it per question.
 COMPANY_ORDER = ["the company's investor presentation", "its results (the results filing, with FinLit's results figures)",
                  "its earnings calls (the call transcript)", "news and the web pages of the team's directory (Moneycontrol first)",
@@ -119,8 +125,10 @@ def classify(question: str, named_company: bool = False, on_company_page: bool =
     named_sectors = [f"sector:{k}" for k, rx in _SECTORS.items() if rx.search(q)]
     if not named_sectors and _SECTORS_Q.search(q):
         got.add("sectors")
+    if _RISK.search(q) and (named_company or _RISK_ON.search(q)):          # task #563
+        got.add("risk")
     # A question for a meaning inside a field ("what is the repo rate", "SIP kya hai", "what is DCF") belongs to that field: its sites explain it.
-    if "concept" in got and got & {"economy", "valuation", "regulation", "funds", "sectors"}:
+    if "concept" in got and got & {"economy", "valuation", "regulation", "funds", "sectors", "risk"}:
         got.discard("concept")
     return [t for t in TYPES if t in got] + named_sectors
 
@@ -129,7 +137,7 @@ def classify(question: str, named_company: bool = False, on_company_page: bool =
 # questions and the company disclaimer, because a question naming no other company kept the page's company. A question about a field (the economy,
 # sectors, a named sector, the market, funds, rules, valuation methods, or what a term means) is not about the pinned company unless it points at
 # it ("this company", "here", "its margins").
-_FIELDS = {"economy", "sectors", "funds", "regulation", "valuation", "concept"}
+_FIELDS = {"economy", "sectors", "funds", "regulation", "valuation", "concept", "risk"}
 _MARKET_Q = re.compile(r"\b(nifty|sensex|the market|markets|stock market|share market|bazaar|bazar|indices|bank nifty|midcap index|smallcap index"
                        r"|fii flows?|dii flows?)\b", re.I)
 _ECONOMY_WORDS = re.compile(r"\b(rbi|reserve bank|repo|inflation|mehngai|mahangai|cpi|wpi|gdp|monetary policy|union budget|fiscal|rupee|bond yields?"
@@ -183,6 +191,11 @@ ROUTES: Dict[str, Dict[str, object]] = {
     "sectors": {"label": "sectors and industries",
                 "finlit": ["get_sector_pulse", "get_sector_rotation"],
                 "sites": ["nseindia.com", "business-standard.com", "economictimes.indiatimes.com", "livemint.com"]},
+    # task #563: beta, volatility and correlations are worked out by FinLit's risk tools from FinLit's own series
+    "risk": {"label": "risk figures (beta, volatility, correlation: work them out with these tools, never from memory, and give the lookback, "
+                      "frequency and as-of date the tool states)",
+             "finlit": ["portfolio_risk", "get_market_series", "get_my_portfolio"],
+             "sites": ["nseindia.com", "rbi.org.in"]},
 }
 # A sector question also reads the sector's own measures; its sites are the directory's sector sources, then the business press.
 SECTOR_FINLIT = ["get_sector_pulse", "get_sector_rotation", "get_finance_framework"]   # task #349 PR 5: the sector pages first
