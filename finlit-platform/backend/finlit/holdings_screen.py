@@ -79,9 +79,9 @@ class ScreenError(ValueError):
 def quarter_key(label: Any) -> Optional[Tuple[int, int]]:
     """"Sep 2026", "September 2026", "2026-09", "Q2 FY27" (the quarter to September 2026), "Q2FY2027" -> (2026, 9). None when not a quarter end."""
     s = str(label or "").strip()
-    if not s:
+    if not s or len(s) > 30:
         return None
-    m = re.fullmatch(r"(?i)q([1-4])\s*-?\s*fy\s*'?(\d{2}|\d{4})", s)
+    m = re.fullmatch(r"(?i)q([1-4])\s?(?:-\s?)?fy\s?'?(\d{2}|\d{4})", s)
     if m:
         q, fy = int(m[1]), int(m[2])
         fy = fy + 2000 if fy < 100 else fy
