@@ -60,6 +60,7 @@ from . import clienterrors as clienterrors_api
 from . import visits as visits_api
 from . import markets as markets_api
 from . import flows as flows_api
+from . import flows_sectors   # task #562: NSDL's fortnightly FPI flows by sector
 from . import fundjobs, sysctl, wake
 from . import options as options_api
 from .auth import routes as auth_routes
@@ -959,6 +960,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(clienterrors_api.router)
     app.include_router(visits_api.router)   # POST /api/visits (cookie-free page counter) and GET /api/admin/visitors (Console > Visitors)
     app.include_router(flows_api.router)
+    app.include_router(flows_sectors.router)
     app.include_router(flows_api.admin)
     app.include_router(fundjobs.router)
     app.include_router(sysctl.router)   # /api/admin/system: loads switch, restart, status

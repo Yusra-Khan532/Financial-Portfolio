@@ -1328,6 +1328,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_fl.add_argument("--full", action="store_true", help="reload the full FPI history, month by month (the first run does this by itself)")
     p_fl.add_argument("--only", nargs="*", default=None, help="steps: fii dii nse oi nifty")
     p_fl.add_argument("--max-age-hours", type=float, default=None, help="skip when this ran fine in the last N hours")
+    p_fs = sub.add_parser("refresh-fpi-sectors", help="nightly: NSDL's fortnightly sector-wise FPI report (task #562): the fortnights not yet read, newest first, a few pages a run")
+    p_fs.add_argument("--max-reports", type=int, default=8, help="at most this many report pages a run")
+    p_fs.add_argument("--max-minutes", type=float, default=4.0, help="no new request after this many minutes")
     p_bd = sub.add_parser("backfill-dii", help="resumable: fill earlier days of DII flows from NSDL's own DII date form (insert-only, strictly validated); stops where NSDL has nothing older")
     p_bd.add_argument("--from", dest="start", default="2025-04-01", help="oldest day to try (YYYY-MM-DD)")
     p_bd.add_argument("--to", dest="end", default=None, help="newest day to try (default: the day before NSDL's first known DII report)")
@@ -1518,6 +1521,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             result = await flows.refresh(store, full=args.full, only=args.only, settings=settings)
             await record_run(store, args.cmd, {"status": result["status"], "calls": result["calls"], "sessions": result["sessions"], "diiSessions": result["diiSessions"],
                                                "failed": [k for k, v in result["steps"].items() if v["status"] == "failed"]})
+            print(result)
+            return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-fpi-sectors":
+            from . import flows_sectors
+            from .mf import record_run
+            result = await flows_sectors.refresh(store, max_reports=args.max_reports, max_minutes=args.max_minutes)
+            await record_run(store, args.cmd, {**{k: result[k] for k in ("status", "calls", "listed", "notReached")}, "read": len(result["read"]), "failed": result["failed"]})
             print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
         if args.cmd == "backfill-dii":

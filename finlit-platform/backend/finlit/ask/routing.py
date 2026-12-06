@@ -181,11 +181,11 @@ ROUTES: Dict[str, Dict[str, object]] = {
               "finlit": ["search_funds", "get_fund_details", "get_my_funds"],
               "sites": ["amfiindia.com", "sebi.gov.in", "morningstar.com", "nism.ac.in"]},
     "sectors": {"label": "sectors and industries",
-                "finlit": ["get_sector_pulse", "get_sector_rotation"],
+                "finlit": ["get_sector_pulse", "get_sector_rotation", "get_sector_history"],
                 "sites": ["nseindia.com", "business-standard.com", "economictimes.indiatimes.com", "livemint.com"]},
 }
 # A sector question also reads the sector's own measures; its sites are the directory's sector sources, then the business press.
-SECTOR_FINLIT = ["get_sector_pulse", "get_sector_rotation", "get_finance_framework"]   # task #349 PR 5: the sector pages first
+SECTOR_FINLIT = ["get_sector_pulse", "get_sector_rotation", "get_sector_history", "get_finance_framework"]   # task #349 PR 5: the sector pages first; #562: their history
 SECTOR_PRESS = ["business-standard.com", "economictimes.indiatimes.com", "livemint.com"]
 SECTOR_LABEL = {"insurance": "insurance", "pharma": "pharma and healthcare", "energy_power": "power and energy", "metals_chemicals": "metals and mining",
                 "real_estate": "real estate and housing", "auto": "automobiles", "it": "IT services", "rural_agri": "rural and farm finance"}

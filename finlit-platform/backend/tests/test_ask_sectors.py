@@ -179,12 +179,12 @@ async def test_rotation_in_the_sectors_view():
 def test_sector_questions_go_to_the_sector_tools_first(q):
     kinds = R.classify(q)
     assert kinds == ["sectors"]
-    assert "sectors and industries: FinLit first (get_sector_pulse, get_sector_rotation)" in R.note(kinds)
+    assert "sectors and industries: FinLit first (get_sector_pulse, get_sector_rotation, get_sector_history)" in R.note(kinds)   # #562: and their history
 
 
 def test_a_named_sector_also_reads_the_sector_pages_first():
     assert R.classify("pharma sector outlook") == ["sector:pharma"]
-    assert "pharma and healthcare: FinLit first (get_sector_pulse, get_sector_rotation, get_finance_framework)" in R.note(["sector:pharma"])
+    assert "pharma and healthcare: FinLit first (get_sector_pulse, get_sector_rotation, get_sector_history, get_finance_framework)" in R.note(["sector:pharma"])
     assert R.classify("how is TCS doing") == [] and "sectors" not in R.classify("what is the repo rate")
 
 
@@ -197,7 +197,7 @@ def test_the_answer_links_the_sector_pages():
 # Task #349 PR 5: adding the two tools changed the tool list once (deliberately). Task #410 changed it once more (the sector tool says "on the paid plans",
 # not "on Silver"). Bulk & Block Deals (27 Nov 2026) added get_bulk_block_deals. Task #495 follow-up (4 Dec 2026): the Discover tool's themes are the 35
 # of the Extended directory (a company can be placed in any of them). This is its hash now; it must be the same for every question.
-TOOLS_SHA256 = "8c90f4d2979349e04befc80571cee48c004932f594010a43c3137bad3d36008b"   # task #537 (dev-47 G7): get_sector_rotation names the box Behind and slowing; was ed9b392f…
+TOOLS_SHA256 = "07680f79af839d35b06f43d92c3a01855af683336874c4ee75e7438e91a057f3"   # task #562: get_sector_history (Sector Pulse history and NSDL FPI flows by sector); was 8c90f4d2… (task #537, dev-47 G7), ed9b392f…
 
 
 def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
