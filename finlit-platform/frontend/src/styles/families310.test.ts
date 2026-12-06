@@ -208,7 +208,7 @@ describe("family 8: marketing and legal (task #310 F, pages/08)", () => {
 describe("shared sheets (task #310 F)", () => {
   it("the shared navigation and table pieces have no hand-typed corners, sizes or weights", () => {
     const files = ["styles/tabgroup.css", "styles/section-nav.css", "styles/tablesort.css", "styles/table-grid.css", "styles/theme.css", "styles/type227.css",
-      "styles/update-banner.css", "styles/logo-loader.css", "styles/frozen.css", "styles/headerlinks.css"];
+      "styles/update-banner.css", "styles/logo-loader.css", "styles/frozen.css"];   // task #553: headerlinks.css went with the old header
     expect(files.flatMap(shapeFindings)).toEqual([]);
   });
 

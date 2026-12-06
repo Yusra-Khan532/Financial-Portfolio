@@ -1,9 +1,9 @@
 // Task #136: "ETF portfolio" sits in the workspace menu right after MF portfolio, with a NEW tag (task #542 item 17: for 14 days from the day added).
 import { describe, expect, it } from "vitest";
-import { SECTIONS, isNew, newSince } from "./nav";
+import { HEADER_MENUS, isNew, newSince } from "./nav";
 
 describe("the ETF portfolio in the workspace menu", () => {
-  const items = SECTIONS.find((s) => s.id === "myfinlit")!.groups.flatMap((g) => g.items);
+  const items = HEADER_MENUS.find((m) => m.id === "mine")!.cols.flat().flatMap((g) => g.items);
   const at = items.findIndex((i) => i.to === "/etf-portfolio");
   it("comes right after MF portfolio", () => { expect(items[at - 1].to).toBe("/mf-portfolio"); expect(items[at].label).toBe("ETF portfolio"); });
   it("is tagged new from 15 Nov 2026, the day it was added, through the 14 days after it (India time), then not", () => {

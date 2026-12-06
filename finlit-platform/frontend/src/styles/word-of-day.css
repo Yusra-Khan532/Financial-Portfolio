@@ -1,29 +1,8 @@
 /* Task #315: Word of the Day. The header button (picture 1), its panel (picture 2) and the dashboard's "Your bookmark" list.
    Every class starts with wod- (not used anywhere else). Colours, corners and type come only from the tokens (ui-tokens.css, typescale.css). */
 
-/* The header button: the shared main button (ui-btn ui-btn--primary: green, mint in dark) with a book icon and a gold dot until today's word is opened */
-.top .wod-top { position: relative; flex: none; padding: 0 14px; }
-.top .wod-top svg { width: 16px; height: 16px; flex: none; }
-.wod-dot { position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold-2); box-shadow: 0 0 0 2px var(--header, var(--bg)); }   /* the header's own colour as a ring, so it reads on green and on mint */
-/* Icon only: on a phone (as Ask FinLit AI, under 860px: task #310 part E, phone310.css), and on a desktop whose header row has no room for the words
-   (WordOfDay.tsx measures it) */
-.top .wod-top.is-compact { width: 44px; padding: 0; justify-content: center; }
-.top .wrap:has(> .wod-top.is-compact) > .grow { min-width: 0; }   /* the 8px spacer may close up rather than push the account button into the edge */
-.top .wod-top.is-compact .wod-top-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-@media (max-width: 860px) {
-  .top .wod-top { width: 44px; height: 44px; padding: 0; justify-content: center; }
-  .top .wod-top .wod-top-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-}
-
-/* A desktop row with no room even for the book: tightened as on a phone (level 2), or out of the row and into "More" (level 3; WordOfDay.tsx) */
-.top .wod-top.is-tight { width: 40px; height: 40px; }
-.top .wrap:has(> .wod-top.is-tight) { gap: 2px; }
-.top .wrap:has(> .wod-top.is-tight) > .grow { min-width: 0; }
-.top .wod-top.is-menu { display: none; }
-.wod-mi-new { white-space: nowrap; margin-left: 8px; padding: 0 6px; border-radius: var(--ui-r-pill); background: var(--gold-soft); color: var(--gold); font: var(--ui-fw-semibold) var(--fs-12)/var(--lh-12) var(--font-sans); font-style: normal; }
-
-/* Phones (task #310 part E, 05-phone.md): under 860px the header has no Dashboard button, theme switch or burger, so the book keeps the full 44px
-   and the row its 8px gaps; the 500px rules that shrank it to 40px and closed the gaps to 2px are gone. */
+/* Task #553: the header button is the header's own 40 x 40 tile now (components/header, styles/flh.css: .flh-wod); the rules for the old green button,
+      its compact and tight steps and the "More" item went with the old bar. */
 
 /* The panel */
 .wod-scrim { position: fixed; inset: 0; z-index: 1250; }   /* clear on a desktop: the panel reads as a card under the button */

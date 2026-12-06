@@ -15,7 +15,7 @@ const walk = (d: string, re: RegExp, out: string[] = []): string[] => {
 const noComments = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "");
 
 /** The classes the old, separate info buttons used. They stay only as hooks for placement, colour on a dark card and what they open. */
-const INFO_HOOKS = ["sp-i", "chh-b", "dth-i", "pcx-i", "nv-i", "ddq-b", "psx-i", "pai2-i", "rcx-i", "cinf-tip", "mf-na-i", "dsc-ib"];
+const INFO_HOOKS = ["sp-i", "chh-b", "dth-i", "pcx-i", "nv-i", "psx-i", "pai2-i", "rcx-i", "cinf-tip", "mf-na-i", "dsc-ib"];
 
 afterEach(cleanup);
 

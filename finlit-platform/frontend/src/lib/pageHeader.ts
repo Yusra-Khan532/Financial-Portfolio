@@ -1,6 +1,6 @@
 // What the page header (components/PageHeader.tsx) needs from the site map: a quick link is only ever an address the site really has,
 // and it takes its name from lib/nav.ts, so a renamed page is renamed everywhere. Pages that are not in the menus are listed once in EXTRA.
-import { MORE, PRICING, SECTIONS, type NavItem } from "./nav";
+import { HEADER_ITEMS, type NavItem } from "./nav";
 
 /** Short names for the buttons ("Advanced screener", not "Advanced stock screener"). Anything not listed uses its menu name. */
 const SHORT: Record<string, string> = {
@@ -18,7 +18,8 @@ const EXTRA: Record<string, string> = {
   "/premium": "Gold dashboards", "/account": "Account", "/portfolio": "Portfolio report", "/leadership-label": "Leadership label",
 };
 
-const ALL: NavItem[] = [...SECTIONS, MORE].flatMap((s) => s.groups.flatMap((g) => g.items)).concat(PRICING);
+// Task #553: every page the header lists (lib/nav HEADER_ITEMS), the Plans page and FAQs among them.
+const ALL: NavItem[] = HEADER_ITEMS;
 const base = (to: string) => to.split(/[?#]/)[0].replace(/(.)\/+$/, "$1");
 
 export type PhLink = string | { to: string; label?: string; primary?: boolean; /** task #351: a Gold feature: gold border and tint with a crown */ gold?: boolean };
