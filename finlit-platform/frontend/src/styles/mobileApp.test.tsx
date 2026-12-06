@@ -139,8 +139,8 @@ describe("the phone menu (task #553: it replaces the Menu sheet)", () => {
       fireEvent.click(h);
       for (const a of d.querySelectorAll(".flh-pms a")) seen.add(a.getAttribute("href")!);
     }
-    for (const g of MENU) for (const it of g.items) if (it.to !== "/blog") expect(seen.has(it.to), it.to).toBe(true);
-    expect(seen.has("/blog"), "task #542 item 4: no Blog link before the first post").toBe(false);
+    for (const g of MENU) for (const it of g.items) expect(seen.has(it.to), it.to).toBe(true);
+    expect(seen.has("/blog"), "founder, 6 Dec 2026: Insights & blog is listed with no posts too").toBe(true);
     expect(d.textContent).toContain("Desktop site");
     expect(d.textContent).toContain("not investment advice");
   });
