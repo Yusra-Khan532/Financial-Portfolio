@@ -242,6 +242,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "alerts-live": "fixed: members' own alerts only; measured about 3 s",
     "market-mood": "fixed: eight Google News topics, about 100 new headlines scored by the sentiment model; measured about 30 s",
     "world-sources": "deadline: no new group after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host, at most 20 to a host a run; today 2 groups (RBI press releases; US yields from H.15, the Treasury second), about 3 small downloads, an unchanged feed answers 304",
+    "offload-dispatch": "deadline: no new task after --max-minutes 3 (limit 8); per task a few ledger reads, at most one GitHub call (20 s) and, only when the runner did not deliver, the reduced version on the server (world betas of the 100 largest companies: one export of about 25,000 closes and the arithmetic, measured in seconds)",
     "global-cues": "deadline: nothing more is asked after --max-minutes 2 (limit 5); each request has 15 s and a publisher that does not answer is not asked again that run, so a publisher that hangs costs 15 s, not 9 x 60 s as on 28 Nov 2026 when FRED stopped answering; about 6 small downloads from the Federal Reserve Board (H.15 and H.10), New York Fed and EIA (the US Treasury's yearly yield file, 1 or 2 more, only when the Board did not give the yields; FRED only for a series no publisher gave); measured from a cloud machine on 28 Nov 2026: about 1 s, 13 s while the Board was building its file",
     "lab-flow": "fixed: one Dhan quote call for every F&O stock and its two futures contracts; missing previous-session open interest is filled for at most 90 s a run, the rest next run (limit 4)",
     "lab-rsi": "deadline: stops starting Dhan calls after --max-minutes 6 (limit 9: the contract wants 3 minutes of room) and builds the grid from what is stored; stocks not reached keep their candles. Budget: about 27 runs a weekday x 210 F&O stocks, about 5,700 candle calls a day (about 6% of the 90,000 daily cap), at most 1 a second through the shared pacer (intraday.slot share=True); the 09:00 run and the runs after the closing pass make no call",
@@ -562,6 +563,14 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             sla=Sla("hours", 2), catchup=False,
             what="Global Desk sources: each fallback group (RBI press releases; US 2-year and 10-year yields from the Federal Reserve Board's H.15, "
                  "the US Treasury's file second) served from its first healthy source, every source's health recorded (world/resolver.py)"),
+        # Global Desk Part 24 (docs/WORLD.md): heavy batch work offloaded to free runners. This job only decides and asks: in the NIGHT window it
+        # sends each offloaded task to its runner (GitHub's workflow_dispatch), expires runs that miss their deadline and, when the runner had its
+        # chance and did not deliver (or no key is set), computes the task's reduced version here (world betas: the 100 largest companies, seconds).
+        # The offloaded tasks themselves show in /api/jobs/status beside this one (class "offload", world/offload/ledger.py).
+        Job("offload-dispatch", ("offload-dispatch", "--max-minutes", "3"), priority=26, max_runtime_min=8, weight_mb=150, interval_min=30,
+            sla=Sla("hours", 2), catchup=False, deploy_hold_exempt=True, honours_pause=False,
+            what="Global Desk offloaded compute: sends each offloaded task (world betas of Indian companies) to GitHub Actions in the NIGHT window, "
+                 "expires runs past their deadline and, when the runner did not deliver, computes the reduced version on the server (world/offload/dispatch.py)"),
         Job("macro-outlook", ("refresh-macro-outlook",), priority=22, max_runtime_min=10, weight_mb=100, windows=(W("AFTER_CLOSE", 8, (19, 40)), W("MORNING", 8)),
             interval_min=360, probe="macro-outlook", min_gap_min=20, prerequisites=("macro", "flows"), sla=Sla("hours", 30), owns=("macro_outlook",),
             what="Macro & Sector Outlook: sector scores from the stored macro, flows and commodity series (database only; also when new data arrives)"),

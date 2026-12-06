@@ -21,9 +21,9 @@
 .wd-src-name a { color: var(--text); text-decoration: none; }
 .wd-src-name a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .wd-state { flex: none; padding: 2px 10px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; border: 1px solid var(--border-strong); color: var(--muted); }
-.wd-state.wd-ok { color: var(--pos); border-color: color-mix(in srgb, var(--pos) 45%, transparent); }
+.wd-state.wd-ok { color: var(--gain); border-color: color-mix(in srgb, var(--gain) 45%, transparent); }
 .wd-state.wd-warn { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
-.wd-state.wd-bad { color: var(--neg); border-color: color-mix(in srgb, var(--neg) 45%, transparent); }
+.wd-state.wd-bad { color: var(--loss); border-color: color-mix(in srgb, var(--loss) 45%, transparent); }
 .wd-src-note, .wd-limits, .wd-credit { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--text); overflow-wrap: anywhere; }
 .wd-limits, .wd-credit { color: var(--muted); }
 .wd-limits b, .wd-credit b { color: var(--text); font-weight: 600; }
@@ -49,11 +49,31 @@
 .wd-adm-tried { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .wd-adm-try { padding: 1px 8px; border: 1px solid var(--border); border-radius: var(--ui-r-pill); font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
 .wd-adm-table td { vertical-align: top; }
-.wd-adm-table tr.wd-adm-in td { background: color-mix(in srgb, var(--pos) 8%, transparent); }
-.wd-adm-now { margin-top: 4px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--pos); font-weight: 600; }
+.wd-adm-table tr.wd-adm-in td { background: color-mix(in srgb, var(--gain) 8%, transparent); }
+.wd-adm-now { margin-top: 4px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--gain); font-weight: 600; }
 .wd-adm-sub { margin: 12px 0 4px; font-size: var(--fs-14); }
 .wd-adm-items { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
 .wd-adm-note { margin-top: 12px; max-width: 420px; display: grid; gap: 4px; font-size: var(--fs-14); }
 .wd-adm-note input { min-height: 40px; padding: 6px 10px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font-size: var(--fs-16); }
 .wd-adm-rest summary { cursor: pointer; font-weight: 600; }
-.wd-inuse { flex: none; padding: 2px 10px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--pos); background: color-mix(in srgb, var(--pos) 12%, transparent); }
+.wd-inuse { flex: none; padding: 2px 10px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--gain); background: color-mix(in srgb, var(--gain) 12%, transparent); }
+
+/* Console > Data health > Offloaded work (Part 24, components/admin/OffloadAdmin.tsx). */
+.wd-off-task .wd-adm-head h3 { font-family: inherit; }
+.wd-off-what { margin: 6px 0 0; font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
+.wd-off-facts { margin: 10px 0 0; display: grid; gap: 6px; font-size: var(--fs-14); line-height: var(--lh-14); }
+.wd-off-facts > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; }
+.wd-off-facts dt { color: var(--muted); font-weight: 600; }
+.wd-off-facts dd { margin: 0; overflow-wrap: anywhere; }
+.wd-off-actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.wd-off-setup { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
+.wd-off-runs td, .wd-off-examples td { overflow-wrap: anywhere; }
+.wd-off-runs .wd-state, .wd-off-runs td:first-child .mono { white-space: nowrap; }
+.wd-off .qtt td, .wd-off .qtt th { white-space: normal; vertical-align: top; }
+.wd-off-runs td.wd-off-why { min-width: 200px; }
+.wd-off-runs .muted { margin-top: 2px; font-size: var(--fs-12); line-height: var(--lh-12); }
+.wd-off-note { margin: 6px 0 0; font-size: var(--fs-12); line-height: var(--lh-12); }
+@media (max-width: 860px) {
+  .wd-off-facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .wd-off-actions .btn { flex: 1 1 100%; }
+}
