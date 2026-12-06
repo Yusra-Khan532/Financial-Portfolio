@@ -1,0 +1,395 @@
+# Global Desk Part 2 (task #569): 300 headlines in the patterns of Indian and world business news, each with the entities a careful reader links,
+# checked by hand. Format: headline ||| expected entity ids (space separated; empty when nothing should link).
+# Labelling rules: link every company (Indian or foreign), country (also its demonym or capital used for it), currency, commodity, central bank,
+# factor, NSE sector named as a market phrase ("IT stocks", "pharma"), index, person, body and place the headline names. Do not link a name that
+# could be several entities with nothing in the headline to choose ("Tata group", "Adani stocks"), a word used in its everyday sense ("lead",
+# "titan of industry"), or a name in an all-capitals headline whose capitals decide it.
+#
+# --- Indian companies
+Reliance Industries Q2 net profit rises 9% on retail, Jio growth ||| co:RELIANCE
+Infosys raises FY26 revenue guidance after strong deal wins ||| co:INFY
+TCS shares fall 2% after weak margins in September quarter ||| co:TCS
+HDFC Bank's loan growth slows to 7% as deposits catch up ||| co:HDFCBANK
+ICICI Bank posts record profit; asset quality stable ||| co:ICICIBANK
+SBI raises Rs 10,000 crore through infrastructure bonds ||| co:SBIN
+Bharti Airtel adds 4 million subscribers in October: TRAI ||| co:BHARTIARTL
+Hindustan Unilever volume growth flat as rural demand lags ||| co:HINDUNILVR
+HUL to acquire skincare brand Minimalist ||| co:HINDUNILVR
+Asian Paints faces margin pressure as crude-linked raw material costs rise ||| co:ASIANPAINT cmd:crude
+Maruti Suzuki November sales rise 12% on festive demand ||| co:MARUTI
+Mahindra & Mahindra SUV sales hit record in November ||| co:M&M
+M&M to invest Rs 12,000 crore in EV platform ||| co:M&M
+Bajaj Auto exports jump 20% as Africa, Latin America demand recovers ||| co:BAJAJ-AUTO
+Hero MotoCorp sales rise 15% in festive month ||| co:HEROMOTOCO
+Eicher Motors' Royal Enfield launches 750cc motorcycle ||| co:EICHERMOT
+TVS Motor reports highest-ever monthly two-wheeler sales ||| co:TVSMOTOR
+Ashok Leyland bags order for 2,000 buses from Tamil Nadu ||| co:ASHOKLEY
+Sun Pharma gets USFDA nod for psoriasis drug ||| co:SUNPHARMA body:usfda
+Dr Reddy's receives warning letter from US FDA for Srikakulam plant ||| co:DRREDDY body:usfda
+Cipla recalls 50,000 bottles of generic drug in US market ||| co:CIPLA cty:US
+Lupin launches generic inhaler in the United States ||| co:LUPIN cty:US
+Aurobindo Pharma unit receives Form 483 with five observations ||| co:AUROPHARMA
+Zydus Lifesciences gets approval for cancer drug biosimilar ||| co:ZYDUSLIFE
+Divi's Labs shares hit record high on strong Q2 results ||| co:DIVISLAB
+Biocon Biologics wins Canadian approval for denosumab biosimilar ||| co:BIOCON cty:CA
+Glenmark Pharmaceuticals settles US patent case ||| co:GLENMARK cty:US
+UltraTech Cement to add 20 mtpa capacity by FY27 ||| co:ULTRACEMCO
+Ambuja Cements completes merger of Sanghi and Penna ||| co:AMBUJACEM
+Shree Cement Q2 profit falls on lower realisations ||| co:SHREECEM
+JSW Steel crude steel output rises 8% in November ||| co:JSWSTEEL cmd:steel
+Tata Steel to cut 2,500 jobs at Netherlands plant ||| co:TATASTEEL cty:NL
+SAIL posts loss as steel prices slump on cheap Chinese imports ||| co:SAIL cmd:steel cty:CN
+Hindalco's Novelis hit by fire at New York aluminium plant ||| co:HINDALCO cmd:aluminium
+Vedanta demerger gets NCLT approval ||| co:VEDL
+Hindustan Zinc raises silver output guidance ||| co:HINDZINC cmd:silver
+Coal India output rises 5% in November ||| co:COALINDIA
+NMDC raises iron ore prices for December ||| co:NMDC cmd:iron-ore
+ONGC discovers new oil and gas field in Krishna-Godavari basin ||| co:ONGC cmd:crude cmd:natgas
+Oil India Q2 profit jumps on higher crude realisation ||| co:OIL cmd:crude
+BPCL, HPCL shares rise as crude prices fall ||| co:BPCL co:HINDPETRO cmd:crude
+Indian Oil to set up Rs 60,000 crore refinery expansion ||| co:IOC
+GAIL signs long-term LNG deal with ADNOC ||| co:GAIL cmd:lng
+NTPC commissions 500 MW solar project in Rajasthan ||| co:NTPC
+Power Grid wins transmission project worth Rs 3,000 crore ||| co:POWERGRID
+Tata Power to build 10 GW solar cell plant ||| co:TATAPOWER
+Adani Green Energy commissions world's largest renewable park in Khavda ||| co:ADANIGREEN
+Adani Ports handles record cargo volume in November ||| co:ADANIPORTS
+Adani Enterprises launches Rs 15,000 crore QIP ||| co:ADANIENT
+JSW Energy acquires 1.5 GW renewable portfolio ||| co:JSWENERGY
+Suzlon bags 400 MW wind turbine order ||| co:SUZLON
+Waaree Energies shares surge on US module order ||| co:WAAREEENER cty:US
+HAL bags Rs 62,000 crore order for 156 light combat helicopters ||| co:HAL
+BEL wins defence contracts worth Rs 1,640 crore ||| co:BEL
+BDL signs contract with defence ministry for missiles ||| co:BDL
+Mazagon Dock shares rise on submarine order hopes ||| co:MAZDOCK
+Cochin Shipyard bags European order for hybrid vessels ||| co:COCHINSHIP cty:EU
+BHEL wins Rs 6,700 crore order from NTPC ||| co:BHEL co:NTPC
+IRFC, RVNL shares rally on railway budget hopes ||| co:IRFC co:RVNL
+IRCTC Q2 profit rises 10% on catering revenue ||| co:IRCTC
+LIC raises stake in SBI to 9.5% ||| co:LICI co:SBIN
+Bajaj Finance AUM grows 25% to Rs 4.6 lakh crore ||| co:BAJFINANCE
+Bajaj Finserv's insurance arms post premium growth ||| co:BAJAJFINSV
+Kotak Mahindra Bank names new CEO ||| co:KOTAKBANK
+Axis Bank's net interest margin shrinks in Q2 ||| co:AXISBANK
+IndusInd Bank discloses accounting discrepancies in derivatives portfolio ||| co:INDUSINDBK
+Yes Bank shares jump after SMBC raises stake ||| co:YESBANK
+Bank of Baroda cuts lending rates by 25 basis points ||| co:BANKBARODA
+Punjab National Bank recovers Rs 2,000 crore from bad loans ||| co:PNB
+Canara Bank Q2 profit rises 20% ||| co:CANBK
+Indian Bank Q2 net profit up 30% ||| co:INDIANB
+Central Bank of India to raise Rs 5,000 crore via QIP ||| co:CENTRALBK
+SBI Life new business premium grows 14% ||| co:SBILIFE
+HDFC Life's VNB margin narrows in first half ||| co:HDFCLIFE
+ICICI Lombard Q2 profit rises on lower claims ||| co:ICICIGI
+Muthoot Finance gold loan book crosses Rs 1 lakh crore ||| co:MUTHOOTFIN
+Jio Financial Services gets RBI nod for core investment company ||| co:JIOFIN cb:rbi
+Paytm reports first quarterly profit ||| co:PAYTM
+Zomato parent Eternal reports loss widening as Blinkit expands ||| co:ETERNAL
+Swiggy's Instamart losses narrow in September quarter ||| co:SWIGGY
+Nykaa Q2 profit triples on beauty demand ||| co:NYKAA
+PB Fintech shares hit record high ||| co:POLICYBZR
+IndiGo to add 30 aircraft as travel demand rises ||| co:INDIGO
+InterGlobe Aviation reports Q2 loss on high fuel costs ||| co:INDIGO
+Avenue Supermarts revenue rises 15% in Q2 ||| co:DMART
+Trent's Zudio crosses 750 stores ||| co:TRENT
+Titan Company's jewellery sales grow 24% in festive quarter ||| co:TITAN
+Tanishq launches lightweight gold collection ||| co:TITAN cmd:gold
+Nestle India to set up new plant in Odisha ||| co:NESTLEIND
+Britannia raises prices to offset input cost inflation ||| co:BRITANNIA
+Dabur India's Q2 profit falls 17% ||| co:DABUR
+Marico raises prices as copra costs climb ||| co:MARICO
+Godrej Consumer Products to acquire Muuchstac ||| co:GODREJCP
+Varun Beverages to acquire South African bottler ||| co:VBL cty:ZA
+United Spirits profit rises on premium whisky sales ||| co:UNITDSPR
+ITC Hotels lists on NSE after demerger from ITC ||| co:ITCHOTELS body:nse co:ITC
+Wipro wins $500 million deal from European client ||| co:WIPRO cty:EU
+HCLTech raises revenue guidance for FY26 ||| co:HCLTECH
+Tech Mahindra's margin improves under turnaround plan ||| co:TECHM
+Coforge signs $1.5 billion deal with Sabre ||| co:COFORGE
+Persistent Systems Q2 revenue rises 18% ||| co:PERSISTENT
+Mphasis shares fall after client loss ||| co:MPHASIS
+Tata Elxsi revenue falls as auto design demand weakens ||| co:TATAELXSI
+Dixon Technologies to make laptops for HP in India ||| co:DIXON cty:IN
+Kaynes Technology plans semiconductor OSAT unit in Gujarat ||| co:KAYNES
+Polycab India Q2 profit up 30% on wires demand ||| co:POLYCAB
+Havells India shares slip after weak summer demand ||| co:HAVELLS
+Voltas AC sales fall 20% on cool summer ||| co:VOLTAS
+DLF sells luxury homes worth Rs 11,000 crore in three days ||| co:DLF
+Godrej Properties bookings rise 40% in first half ||| co:GODREJPROP
+Lodha Developers pre-sales rise 12% ||| co:LODHA
+Indian Hotels to add 30 new hotels in FY27 ||| co:INDHOTEL
+Apollo Hospitals to invest Rs 6,000 crore in new beds ||| co:APOLLOHOSP
+Apollo Tyres Q2 profit falls on high rubber costs ||| co:APOLLOTYRE cmd:rubber
+Max Healthcare to acquire Lucknow hospital ||| co:MAXHEALTH
+Vodafone Idea gets relief on AGR dues ||| co:IDEA
+UPL shares rise on agrochemical demand recovery ||| co:UPL
+Info Edge's Naukri billings grow 12% ||| co:NAUKRI
+Delhivery Q2 revenue rises on e-commerce shipments ||| co:DELHIVERY
+Hyundai Motor India shares fall after weak sales ||| co:HYUNDAI
+LG Electronics India IPO subscribed 54 times ||| co:LGEINDIA
+Larsen & Toubro wins 'mega' order in Middle East ||| co:LT place:middle-east
+Larsen and Toubro wins Rs 5,000 crore contract for hydro project ||| co:LT
+Grasim's paints business gains market share ||| co:GRASIM
+Aditya Birla Capital merges NBFC arm ||| co:ABCAPITAL
+Cholamandalam Investment & Finance Company disbursements rise 20% ||| co:CHOLAFIN
+Bandhan Bank's microfinance stress eases ||| co:BANDHANBNK
+AU Small Finance Bank gets RBI nod to become universal bank ||| co:AUBANK cb:rbi
+IDFC First Bank raises Rs 7,500 crore ||| co:IDFCFIRSTB
+Federal Bank Q2 profit falls 10% ||| co:FEDERALBNK
+CDSL shares slide as demat additions slow ||| co:CDSL
+Angel One clients rise despite F&O curbs ||| co:ANGELONE
+Siemens India shares rise 4% after power transmission orders ||| co:SIEMENS
+ABB India Q3 profit up 15% ||| co:ABB
+Bosch Ltd shares rise on strong auto parts demand ||| co:BOSCHLTD
+Cummins India raises export outlook ||| co:CUMMINSIND
+Hindustan Aeronautics delivers first Tejas Mk1A jet ||| co:HAL
+Bharat Electronics wins radar order ||| co:BEL
+Solar Industries bags Rs 3,000 crore defence export order ||| co:SOLARINDS
+Bharat Forge signs artillery shell export deal ||| co:BHARATFORG
+# --- ambiguity: names that need a context word
+ITC shares rise after hotel demerger record date ||| co:ITC
+ITC's cigarette volumes grow 6% in Q2 ||| co:ITC
+US ITC rules against Apple Watch imports in patent case ||| cty:US body:usitc xco:apple
+ITC opens anti-dumping probe on Indian shrimp ||| body:usitc cty:IN
+L&T bags mega order from NHAI for expressway project ||| co:LT
+L&T shares rise after Saudi Arabia order win ||| co:LT cty:SA
+L&T Finance disbursements grow 20% ||| co:LTF
+L&T Technology Services wins engineering deal from US carmaker ||| co:LTTS cty:US
+L&T group companies to shift headquarters |||
+Tata group plans semiconductor push |||
+Tata Sons chairman N Chandrasekaran outlines AI strategy ||| per:n-chandrasekaran
+Tata carmaker's JLR unit restarts production after cyberattack ||| co:TMPV
+Tata Steel's UK plant switches to electric arc furnace ||| co:TATASTEEL cty:GB
+Tata Motors Passenger Vehicles lists after demerger ||| co:TMPV
+Tata Motors truck sales rise 10% in November ||| co:TMCV
+Tata Consultancy Services wins UK pension deal ||| co:TCS cty:GB
+Titan Q2 profit rises 20% on strong jewellery demand ||| co:TITAN
+Titan submersible inquiry blames OceanGate safety culture |||
+Titan shares hit record on wedding season demand ||| co:TITAN
+NASA's Dragonfly mission to Saturn's moon Titan on track |||
+IOC cuts jet fuel prices by 3% ||| co:IOC cmd:atf
+IOC suspends Russian Olympic Committee ||| cty:RU
+Reliance shares rise as Jio tariff hike lifts margins ||| co:RELIANCE
+Reliance Power wins 500 MW battery storage project ||| co:RPOWER
+Anil Ambani's Reliance Infrastructure settles dispute ||| co:RELINFRA
+Mukesh Ambani says Reliance will list Jio in 2026 ||| per:mukesh-ambani co:RELIANCE
+Adani stocks fall after US indictment report ||| cty:US
+Adani Group's Gautam Adani meets Kenyan president ||| per:gautam-adani cty:KE
+Bajaj group firms see heavy buying |||
+Mahindra launches new electric SUV range ||| co:M&M
+Hero Electric files for insolvency |||
+Apollo Global Management raises private credit fund |||
+Max Verstappen wins Abu Dhabi Grand Prix ||| cty:AE
+Siemens to cut 6,000 jobs in Germany ||| xco:siemens-ag cty:DE
+Siemens shares rise 4% on NSE after order win ||| co:SIEMENS body:nse
+Nestle shares fall in Zurich after profit warning ||| xco:nestle
+Nestle India Q2 profit rises 5% on Maggi demand ||| co:NESTLEIND
+Suzuki Motor raises global output forecast ||| xco:suzuki
+Hyundai unveils hydrogen truck in Seoul ||| xco:hyundai cty:KR
+Unilever to spin off ice cream business ||| xco:unilever
+BSE shares hit record high on strong F&O volumes ||| co:BSE
+Sensex closes 400 points higher on the BSE ||| idx:SNSXSENSEX
+Shares of 300 companies hit upper circuit on BSE |||
+MCX shares slide after outage disrupts commodity trading ||| co:MCX
+Gold futures on MCX rise to record ||| cmd:gold
+Coal India seeks bids for coal gasification projects ||| co:COALINDIA cmd:coal
+India's thermal coal imports fall as domestic output rises ||| cty:IN cmd:coal
+Indian bank credit growth slows to 11% ||| cty:IN
+State Bank of India raises deposit rates ||| co:SBIN
+Bank of India Q2 profit rises 8% ||| co:BANKINDIA
+Federal Reserve Bank of New York runs reverse repo test ||| cb:fed
+Shell profit beats estimates on strong LNG trading ||| xco:shell cmd:lng
+Seashell exports from Kerala rise |||
+Apple to make 25% of iPhones in India ||| xco:apple cty:IN
+Apple prices soar in Kashmir after crop damage |||
+Infosys ADR falls 3% on NYSE after guidance cut ||| co:INFY body:nyse
+Wipro ADR jumps 5% in New York ||| co:WIPRO
+HDB, IBN ADRs gain in US premarket trade ||| co:HDFCBANK co:ICICIBANK cty:US
+Wit and humour mark Budget speech |||
+OIL INDIA SIGNS PACT WITH ONGC ||| co:ONGC
+# --- central banks, rates and currencies
+RBI keeps repo rate unchanged at 5.5%, Malhotra says inflation benign ||| cb:rbi fac:in-repo per:sanjay-malhotra
+RBI cuts CRR by 100 basis points to boost liquidity ||| cb:rbi
+Reserve Bank of India sells dollars to defend rupee ||| cb:rbi cur:USD cur:INR
+Fed holds rates steady; Powell signals patience on cuts ||| cb:fed per:jerome-powell
+Federal Reserve cuts rates by 25 basis points ||| cb:fed
+FOMC minutes show split over pace of easing ||| cb:fed
+US 10-year Treasury yield climbs to 4.6% ||| fac:us10y
+Treasury yields jump after strong US jobs data ||| fac:us10y cty:US
+Dollar index rises to two-month high ||| fac:dxy
+Rupee slips to record low against the dollar as FPIs pull out ||| cur:INR cur:USD fac:fpi-flows
+Rupee ends at 88.4 per dollar ||| cur:INR cur:USD
+FPIs sell Rs 12,000 crore of Indian equities in November ||| fac:fpi-flows cty:IN
+FIIs turn net buyers after three months ||| fac:fpi-flows
+India's forex reserves rise to $690 billion ||| fac:in-forex-reserves
+ECB holds rates, Lagarde says inflation near target ||| cb:ecb per:christine-lagarde
+Bank of Japan raises rates to 0.75%, yen strengthens ||| cb:boj cur:JPY
+Yen slides past 155 per dollar ||| cur:JPY cur:USD
+BoJ's Ueda signals more hikes if wages rise ||| cb:boj per:kazuo-ueda
+Bank of England cuts rates; Bailey warns on inflation ||| cb:boe per:andrew-bailey
+People's Bank of China cuts reserve requirement ratio ||| cb:pboc
+PBOC sets yuan midpoint stronger than expected ||| cb:pboc cur:CNY
+Swiss National Bank keeps rates at zero ||| cb:snb
+Turkish lira hits record low ||| cur:TRY
+Euro rises against dollar after German data ||| cur:EUR cur:USD cty:DE
+Pound sterling falls as UK inflation cools ||| cur:GBP cty:GB
+Bitcoin crosses $120,000 for the first time ||| cur:BTC
+India's 10-year bond yield falls to 6.3% ||| fac:in10y
+G-sec yields ease after RBI open market purchases ||| fac:in10y cb:rbi
+SEBI tightens F&O rules to curb retail losses ||| body:sebi
+Sebi chief Tuhin Kanta Pandey flags SME IPO risks ||| body:sebi per:tuhin-kanta-pandey
+Markets regulator SEBI bans five entities for front-running ||| body:sebi
+# --- macro data and fiscal
+India's CPI inflation eases to 0.3% in October ||| cty:IN
+India's GDP grows 8.2% in July-September quarter ||| cty:IN
+US inflation rises to 3.1% as tariffs lift goods prices ||| cty:US
+China's factory activity contracts for eighth month ||| cty:CN
+Japan's economy shrinks in third quarter ||| cty:JP
+Germany slips into recession as exports fall ||| cty:DE
+Eurozone inflation falls below ECB target ||| cty:EU cb:ecb
+UK economy grows 0.1% in September ||| cty:GB
+Nirmala Sitharaman to present Union Budget on February 1 ||| per:nirmala-sitharaman
+Finance Minister Sitharaman says fiscal deficit target on track ||| per:nirmala-sitharaman
+GST Council cuts rates on 175 items ||| body:gst-council
+IMF raises India growth forecast to 6.6% ||| body:imf cty:IN
+World Bank warns of slowing global trade ||| body:world-bank
+OECD cuts global growth outlook ||| body:oecd
+Moody's upgrades India's outlook to positive ||| body:moodys cty:IN
+S&P upgrades India's sovereign rating to BBB ||| body:sp-global cty:IN
+Fitch affirms India at BBB- with stable outlook ||| body:fitch cty:IN
+IMD forecasts above-normal monsoon rainfall ||| body:imd
+Monsoon deficit hits kharif sowing in Maharashtra |||
+# --- commodities
+Crude oil rises as OPEC+ weighs deeper output cuts ||| cmd:crude body:opec
+Brent crude climbs above $80 as Houthi attacks in Red Sea disrupt shipping ||| cmd:brent body:houthis place:red-sea
+Oil prices jump 4% after drone strike on Saudi Aramco facility ||| cmd:crude xco:aramco
+WTI falls below $60 as US inventories swell ||| cmd:wti cty:US
+Oil slides as Iran nuclear talks progress ||| cmd:crude cty:IR
+OPEC keeps output policy unchanged ||| body:opec
+Saudi Arabia cuts official selling prices for Asia ||| cty:SA
+Natural gas prices surge in Europe on cold snap ||| cmd:natgas cty:EU
+Spot LNG prices in Asia hit 18-month high ||| cmd:lng
+Gold hits record $4,300 an ounce as Fed cut bets rise ||| cmd:gold cb:fed
+Gold prices in India touch Rs 1.3 lakh per 10 grams ||| cmd:gold cty:IN
+Silver rallies 5% on industrial demand ||| cmd:silver
+Copper hits record on LME as supply tightens ||| cmd:copper body:lme
+Aluminium prices rise after China curbs smelter output ||| cmd:aluminium cty:CN
+Zinc and nickel fall on weak demand ||| cmd:zinc cmd:nickel
+Iron ore slumps as China steel output falls ||| cmd:iron-ore cty:CN cmd:steel
+China's steel exports hit record, prompting duties in India ||| cty:CN cmd:steel cty:IN
+Palm oil futures rise as Indonesia raises export levy ||| cmd:palm-oil cty:ID
+Malaysian palm oil stocks fall to six-month low ||| cty:MY cmd:palm-oil
+India cuts import duty on crude palm oil, soyoil ||| cty:IN cmd:palm-oil cmd:soyoil
+Wheat prices rise as Russia restricts exports ||| cmd:wheat cty:RU
+India extends ban on non-basmati rice exports ||| cty:IN cmd:rice
+Sugar prices fall on Brazil harvest outlook ||| cmd:sugar cty:BR
+Cotton prices rise on lower Indian crop estimate ||| cmd:cottoncandy cty:IN
+Coffee prices hit record as Brazil drought hurts crop ||| cmd:coffee cty:BR
+Rubber prices rise on Thai supply cuts ||| cmd:rubber cty:TH
+Urea prices jump after China halts exports ||| cmd:urea cty:CN
+Lithium prices rebound as Chinese mines cut output ||| cmd:lithium cty:CN
+Coking coal prices rise on Australian supply disruption ||| cmd:coking-coal cty:AU
+Jet fuel prices cut by 5% for December ||| cmd:atf
+Diesel sales rise 6% in November ||| cmd:diesel
+Lead-acid battery makers face cost pressure |||
+Gold loan companies lead rally in financial stocks |||
+Lead prices on LME fall to one-year low ||| cmd:lead body:lme
+# --- trade, tariffs and geopolitics
+Trump raises tariffs on Indian goods to 50% ||| per:donald-trump cty:IN
+US and India close in on trade deal, says Piyush Goyal ||| cty:US cty:IN per:piyush-goyal
+Goyal says India-EU free trade talks in final stage ||| per:piyush-goyal cty:IN cty:EU
+EU's carbon border tax to hit Indian steel exports ||| cty:EU cty:IN cmd:steel
+CBAM: European Union finalises default values for steel, aluminium ||| cty:EU cmd:steel cmd:aluminium
+China retaliates with tariffs on US farm goods ||| cty:CN cty:US
+Beijing curbs rare earth exports ||| cty:CN
+Washington adds Chinese chipmakers to entity list ||| cty:US cty:CN
+WTO panel rules against India's ICT tariffs ||| body:wto cty:IN
+USTR opens Section 301 probe into Brazil ||| body:ustr cty:BR
+Russia-Ukraine ceasefire talks resume in Istanbul ||| cty:RU cty:UA
+Putin says Russia will keep selling oil to India ||| per:vladimir-putin cty:RU cmd:crude cty:IN
+Israel strikes Iranian nuclear sites; oil jumps ||| cty:IL cty:IR cmd:crude
+Iran threatens to close Strait of Hormuz ||| cty:IR place:hormuz
+Houthis attack tanker near Bab-el-Mandeb ||| body:houthis place:bab-el-mandeb
+Shipping lines avoid Suez Canal as Red Sea attacks continue ||| place:suez place:red-sea
+Container freight rates jump 20% on Red Sea diversions ||| fac:wci place:red-sea
+Baltic Dry Index rises to 2,000 points ||| fac:bdi
+Gaza ceasefire holds as hostages released ||| place:gaza
+Taiwan Strait tensions rise after Chinese drills ||| place:taiwan-strait cty:CN
+Xi Jinping meets Trump in Busan; tariffs on agenda ||| per:xi-jinping per:donald-trump
+Pakistan, India agree to ceasefire along LoC ||| cty:PK cty:IN
+Bangladesh political crisis hits Indian textile exporters ||| cty:BD cty:IN sec:IN0203
+Sri Lanka secures IMF tranche ||| cty:LK body:imf
+Nepal protests turn violent in Kathmandu ||| cty:NP
+Moscow says new sanctions will not hurt oil exports ||| cty:RU cmd:crude
+Tokyo stocks rally as yen weakens ||| cty:JP cur:JPY
+UAE and India sign investment treaty ||| cty:AE cty:IN
+Qatar signs 20-year LNG supply deal with India ||| cty:QA cmd:lng cty:IN
+G20 leaders agree on debt relief framework ||| body:g20
+BRICS nations discuss local currency trade ||| body:brics
+NATO allies pledge higher defence spending ||| body:nato
+# --- markets, indices and sectors
+Nifty, Sensex end higher led by IT stocks ||| idx:NIF50 idx:SNSXSENSEX sec:IN0801
+Sensex falls 800 points as FPIs sell banks ||| idx:SNSXSENSEX fac:fpi-flows sec:IN050102
+Nifty 50 hits record high above 26,500 ||| idx:NIF50
+Bank Nifty slips as private lenders drag ||| idx:NIFBAN
+Nifty IT index rises 3% after Accenture results ||| idx:NIFIT xco:accenture
+India VIX jumps 10% ahead of US election ||| idx:INDVIX cty:US
+GIFT Nifty points to a flat start ||| idx:GIFTNIFTY
+Pharma stocks rally on US tariff exemption ||| sec:IN060101 cty:US
+Auto stocks gain on strong November sales ||| sec:IN0201
+Metal stocks fall as China demand worries grow ||| sec:IN0103 cty:CN
+PSU banks rally on strong Q2 results ||| sec:IN050102
+Oil marketing companies gain as crude falls ||| sec:IN030103 cmd:crude
+OMCs rise on fuel price cut hopes ||| sec:IN030103
+Realty stocks jump after RBI rate cut ||| sec:IN0205 cb:rbi
+FMCG stocks under pressure as rural demand slows ||| sec:IN0401
+Cement stocks rise on price hikes in south India ||| sec:IN010203 cty:IN
+Telecom stocks rise on tariff hike hopes ||| sec:IN1001
+Defence stocks surge after Rs 1 lakh crore procurement approval ||| sec:IN070201
+S&P 500 closes at record as Nvidia rallies ||| idx:sp500 xco:nvidia
+Nasdaq falls 2% as AI stocks slide ||| idx:nasdaq
+Dow Jones gains 500 points on rate cut hopes ||| idx:dow
+Nikkei hits record above 50,000 ||| idx:nikkei
+Hang Seng slumps on property worries ||| idx:hangseng
+FTSE 100 edges higher led by miners ||| idx:ftse
+DAX falls as German exports weaken ||| idx:dax cty:DE
+Kospi rallies on Samsung chip optimism ||| idx:kospi xco:samsung
+VIX jumps to 25 as stocks tumble ||| idx:usvix
+MSCI to raise India's weight in emerging markets index ||| cty:IN cty:EM
+Emerging markets see $3 billion outflows ||| cty:EM
+Wall Street rallies as Treasury yields fall ||| fac:us10y
+# --- world companies
+Nvidia's results beat estimates on AI chip demand ||| xco:nvidia
+Microsoft to spend $80 billion on AI data centres ||| xco:microsoft
+Alphabet's Google to invest $15 billion in Indian AI hub ||| xco:alphabet cty:IN
+Amazon Web Services announces India cloud investment ||| xco:amazon cty:IN
+Meta signs nuclear power deal for data centres ||| xco:meta
+OpenAI opens office in New Delhi ||| xco:openai cty:IN
+TSMC to raise prices for advanced chips ||| xco:tsmc
+Samsung Electronics profit jumps on memory prices ||| xco:samsung
+Foxconn expands iPhone production in Tamil Nadu ||| xco:foxconn
+Tesla begins India sales with Mumbai showroom ||| xco:tesla cty:IN
+Accenture cuts revenue outlook as clients delay spending ||| xco:accenture
+Cognizant raises full-year guidance ||| xco:cognizant
+IBM to acquire data firm Confluent ||| xco:ibm
+Boeing delivers 50 jets in November ||| xco:boeing
+Airbus wins IndiGo order for 30 widebody jets ||| xco:airbus co:INDIGO
+ExxonMobil and Chevron report lower profits ||| xco:exxonmobil xco:chevron
+Glencore cuts copper output guidance ||| xco:glencore cmd:copper
+BHP and Rio Tinto ship more iron ore to China ||| xco:bhp xco:rio-tinto cmd:iron-ore cty:CN
+ArcelorMittal to build Andhra steel plant ||| xco:arcelormittal cmd:steel
+Toyota raises profit forecast on weaker yen ||| xco:toyota cur:JPY
+Goldman Sachs raises Nifty target ||| xco:goldman-sachs idx:NIF50
+JPMorgan adds India bonds to emerging market index ||| xco:jpmorgan cty:IN cty:EM
+Morgan Stanley upgrades Indian equities ||| xco:morgan-stanley cty:IN
+BlackRock launches India fund ||| xco:blackrock cty:IN
+Novo Nordisk cuts Wegovy price in India ||| xco:novo-nordisk cty:IN
+Eli Lilly's weight-loss drug launched in India ||| xco:eli-lilly cty:IN
+Walmart's Flipkart files for IPO ||| xco:walmart
+Pfizer to cut prices of drugs in US deal with Trump ||| xco:pfizer cty:US per:donald-trump
+Huawei unveils new AI chip ||| xco:huawei
+# --- Hindi
+भारतीय रिज़र्व बैंक ने रेपो दर घटाई ||| cb:rbi
+सेंसेक्स 500 अंक चढ़ा, निफ्टी नए शिखर पर ||| idx:SNSXSENSEX idx:NIF50
+सोना और चांदी के दाम बढ़े ||| cmd:gold cmd:silver
+डॉलर के मुकाबले रुपया कमजोर ||| cur:USD cur:INR

@@ -1,0 +1,145 @@
+"""The `world-entities` job (worker refresh-world-entities; docs/JOBS.md): keeps the Global Desk's entity dictionary current (Part 2,
+docs/WORLD.md). Every night, in this order, each step on its own (one failing never stops the next):
+
+  1. NSE's name-change and symbol-change files, through the relay (NSE refuses some cloud addresses): stored in world_meta, so old names and
+     symbols become aliases (a story that still says "Zomato" links ETERNAL). Health on the `nse-name-changes` source row. When NSE does not
+     answer, the files stored last time are used.
+  2. The tables refresh (world/entities.py refresh): companies, NSE sectors, MCX commodities, indices and the curated file, rebuilt.
+  3. Wikidata (world/wikidata.py): the qid of every entity not yet found, then the names in 16 languages of entities not read in 30 days.
+     Health on the `wikidata` source row.
+  4. GDELT's latest 15-minute Global Knowledge Graph file: the organisation names in India stories. A name the dictionary knows is skipped;
+     one that is a near spelling of a known company or body becomes an alias candidate (source 'gdelt'); the rest go to the unresolved log.
+
+It stops starting steps 3 and 4 after --max-minutes (the Wikidata step also stops between batches); what was not reached goes first next night.
+The result is "ok" when the refresh (2) worked, whatever the outside sources did: their failures are recorded on their own rows.
+"""
+from __future__ import annotations
+
+import io
+import logging
+import time
+import zipfile
+from datetime import datetime, timezone
+from typing import Any, Callable, Dict, Optional
+
+from . import entities as E
+from . import matcher as M
+from . import wikidata as W
+from .adapters.base import SourceError
+from .adapters.http import Http
+from .resolver import _failed, _succeeded
+
+log = logging.getLogger("finlit.world.entities_job")
+
+NSE_NAMES = "https://nsearchives.nseindia.com/content/equities/namechange.csv"
+NSE_SYMBOLS = "https://nsearchives.nseindia.com/content/equities/symbolchange.csv"
+GDELT_LAST = "https://data.gdeltproject.org/gdeltv2/lastupdate.txt"
+GDELT_MAX_BYTES = 8_000_000
+HTTP_PER_RUN = 150
+
+
+async def _health(store, sid: str, ok: bool, n: int = 0, why: str = "") -> None:
+    now = datetime.now(timezone.utc)
+    try:
+        async with store.pool.acquire() as conn:
+            if ok:
+                await _succeeded(conn, sid, now, now, n)
+            else:
+                await _failed(conn, sid, now, why)
+    except Exception:
+        log.exception("world entities: could not record %s's health", sid)
+
+
+async def nse_changes(store, http: Http) -> Dict[str, Any]:
+    try:
+        names = E.parse_name_changes((await http.get(NSE_NAMES, relay=True)).text)
+        symbols = E.parse_symbol_changes((await http.get(NSE_SYMBOLS, relay=True)).text)
+    except (SourceError, ValueError) as e:
+        await _health(store, "nse-name-changes", False, why=str(e))
+        return {"status": "failed", "error": str(e)[:200]}
+    await E.store_changes(store.pool, names, symbols)
+    await _health(store, "nse-name-changes", True, len(names) + len(symbols))
+    return {"status": "ok", "names": len(names), "symbols": len(symbols)}
+
+
+async def wikidata(store, http: Http, deadline: float, clock: Callable[[], float]) -> Dict[str, Any]:
+    try:
+        q = await W.resolve_qids(store.pool, http, deadline, clock)
+        lab = await W.read_labels(store.pool, http, deadline, clock)
+    except (SourceError, ValueError) as e:
+        await _health(store, "wikidata", False, why=str(e))
+        return {"status": "failed", "error": str(e)[:200]}
+    await _health(store, "wikidata", True, lab["active"] + lab["candidate"])
+    return {"status": "ok", "qids": q, "labels": lab}
+
+
+async def gdelt_text(http: Http) -> str:
+    """The newest GKG file's text (the manifest's third line names it)."""
+    manifest = (await http.get(GDELT_LAST, conditional=False)).text
+    url = next((ln.split()[-1] for ln in manifest.splitlines() if ln.strip().endswith(".gkg.csv.zip")), None)
+    if not url:
+        raise ValueError("the GDELT manifest names no GKG file")
+    url = url.replace("http://", "https://", 1)
+    r = await http.client.get(url)
+    if r.status_code >= 400:
+        raise ValueError(f"GDELT answered HTTP {r.status_code}")
+    if len(r.content) > GDELT_MAX_BYTES:
+        raise ValueError("the GKG file is larger than expected")
+    with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+        return z.read(z.namelist()[0]).decode("utf-8", "replace")
+
+
+async def gdelt_names(store, text: str) -> Dict[str, Any]:
+    """Sort GDELT's organisation names: known (skipped), near a known name (alias candidate), unknown (the unresolved log)."""
+    d = await M.load(store.pool, force=True)
+    mentions = E.gdelt_org_mentions(text)
+    unknown, cands = [], []
+    for m in mentions:
+        found = d.lookup(m.text)
+        if found is None:
+            unknown.append(m)
+        elif found.method == "fuzzy":
+            cands.append((found.entity_id, m.text))
+    if cands:
+        async with store.pool.acquire() as conn:
+            await conn.executemany(
+                "INSERT INTO entity_aliases (entity_id, alias, norm, lang, source, confidence, status) VALUES ($1, $2, $3, 'en', 'gdelt', 0.7, 'candidate') "
+                "ON CONFLICT (entity_id, norm, lang) DO NOTHING", [(eid, t.title(), E.norm(t)) for eid, t in cands])
+    logged = await E.log_mentions(store.pool, unknown, "gdelt")
+    return {"status": "ok", "names": len(mentions), "known": len(mentions) - len(unknown) - len(cands), "candidates": len(cands), "logged": logged}
+
+
+async def run(store, max_minutes: float = 15.0, http: Optional[Http] = None, clock: Callable[[], float] = time.monotonic) -> Dict[str, Any]:
+    started = clock()
+    deadline = started + max_minutes * 60
+    own = http is None
+    http = http or Http(redis=getattr(store, "redis", None), per_run=HTTP_PER_RUN)
+    out: Dict[str, Any] = {}
+    try:
+        out["nse"] = await nse_changes(store, http)
+        try:
+            out["refresh"] = await E.refresh(store.pool)
+        except Exception as e:          # the database itself
+            log.exception("world entities: refresh failed")
+            out["refresh"] = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+        M.forget()
+        if clock() < deadline:
+            out["wikidata"] = await wikidata(store, http, deadline, clock)
+        else:
+            out["wikidata"] = {"status": "not reached"}
+        if clock() < deadline:
+            try:
+                out["gdelt"] = await gdelt_names(store, await gdelt_text(http))
+            except (SourceError, ValueError, zipfile.BadZipFile) as e:
+                out["gdelt"] = {"status": "failed", "error": str(e)[:200]}
+        else:
+            out["gdelt"] = {"status": "not reached"}
+        M.forget()
+    finally:
+        if own:
+            await http.close()
+    failed = out["refresh"].get("status") == "failed"
+    outside = [k for k in ("nse", "wikidata", "gdelt") if out.get(k, {}).get("status") != "ok"]
+    status = "failed" if failed else ("partial" if outside else "ok")
+    return {"status": status, "minutes": round((clock() - started) / 60, 2), **out,
+            **({"error": out["refresh"]["error"]} if failed else {}), **({"note": f"not ok: {', '.join(outside)}"} if outside else {})}

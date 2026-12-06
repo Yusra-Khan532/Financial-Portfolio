@@ -1286,6 +1286,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_lc.add_argument("--max-minutes", type=float, default=6.0, help="stop starting Dhan calls after this long; shares not reached go first next run")
     p_ws = sub.add_parser("refresh-world-sources", help="every 15 minutes: the Global Desk's fallback groups, each served from its first healthy source (world/resolver.py; docs/WORLD.md Part 22)")
     p_ws.add_argument("--max-minutes", type=float, default=3.0, help="stop starting groups after this long; the groups not reached go first next run")
+    p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
+    p_we.add_argument("--max-minutes", type=float, default=12.0, help="no new Wikidata batch and no GDELT step after this long; what was not reached goes first next night")
     p_gc = sub.add_parser("refresh-global-cues", help="twice a day: the Trading Lab's Global cues series from their publishers' own free files (Federal Reserve Board H.15 US yields, the US Treasury's file only when the Board does not give them, New York Fed EFFR, Federal Reserve Board H.10 dollar index and EUR/JPY/CNY, EIA WTI and Brent; FRED only as the last fallback; lab/global_cues.py)")
     p_gc.add_argument("--max-minutes", type=float, default=2.0, help="the whole run's deadline: nothing more is asked after this long, what came is saved (each request has 15 s)")
     sub.add_parser("refresh-lab-oi-flow", help="every 3 minutes in market hours: the Trading Lab's OI Flow snapshot of each index's nearest-expiry option chain (site-wide chain turns; lab/oiflow.py)")
@@ -1604,6 +1606,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             try:
                 result = await world_resolver.run_due(store, max_minutes=args.max_minutes)
             except Exception as e:      # the database itself: a source failing is recorded on the source, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-entities":
+            from .world import entities_job as world_entities_job
+            from .mf import record_run
+            try:
+                result = await world_entities_job.run(store, max_minutes=args.max_minutes)
+            except Exception as e:      # the database itself: an outside source failing is recorded on its source row, never a failed run
                 result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
             await record_run(store, args.cmd, result)
             print(result)

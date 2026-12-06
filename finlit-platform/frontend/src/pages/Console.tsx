@@ -28,6 +28,7 @@ import { AnswerCheck } from "../components/admin/AnswerCheck";
 import { AskEngine } from "../components/admin/AskEngine";
 import { LabAccess } from "../components/admin/LabAccess";
 import { WorldSourcesAdmin } from "../components/admin/WorldSourcesAdmin";   // Global Desk Part 22
+import { WorldNamesAdmin } from "../components/admin/WorldNamesAdmin";   // Global Desk Part 2
 import { fundJobLine, fundPollMs } from "../lib/fundJobs";
 import { codeText } from "../lib/companyLabel";
 import { dateFormat } from "../lib/format";
@@ -81,10 +82,10 @@ function Features() {
 export function Console() {
   useDocTitle("Admin console", "FinLit administrators: manage members, plans and the audit log.");
   const { user, ready, isAdmin } = useAuth();
-  type Tab = "users" | "requests" | "lab" | "content" | "data" | "storage" | "visitors" | "monitoring" | "macro" | "brief" | "history" | "journal" | "mail" | "source" | "world" | "ai" | "audit";
+  type Tab = "users" | "requests" | "lab" | "content" | "data" | "storage" | "visitors" | "monitoring" | "macro" | "brief" | "history" | "journal" | "mail" | "source" | "world" | "names" | "ai" | "audit";
   const [sp] = useSearchParams();   // task #281 round 7: /console?tab=data opens Data health directly (a link, or a browser assistant following steps)
   const asked = sp.get("tab");
-  const [tab, setTab] = useState<Tab>((["users", "requests", "lab", "content", "data", "storage", "visitors", "monitoring", "macro", "brief", "history", "journal", "mail", "source", "world", "ai", "audit"] as Tab[]).includes(asked as Tab) ? (asked as Tab) : "requests");
+  const [tab, setTab] = useState<Tab>((["users", "requests", "lab", "content", "data", "storage", "visitors", "monitoring", "macro", "brief", "history", "journal", "mail", "source", "world", "names", "ai", "audit"] as Tab[]).includes(asked as Tab) ? (asked as Tab) : "requests");
   if (!ready) return <div className="wrap state" role="status"><div className="skeleton" style={{ height: 14, width: 200, margin: "40px auto" }} /></div>;
   if (!user) return <Navigate to="/login?next=%2Fconsole" replace />;
   if (!isAdmin) return <div className="wrap state"><h1 className="ui-title">Administrators only</h1><p className="muted">This area is for the FinLit team.</p><Link className="btn" to="/dashboard">Back to your dashboard</Link></div>;
@@ -93,7 +94,7 @@ export function Console() {
     <div className="wrap console">
       <header className="dash-h"><div><div className="eyebrow">Admin</div><h1 className="ui-title">Console</h1><p className="muted">Members, plan requests and the audit trail. Blog posts and website enquiries are in the <Link to="/admin">content tools</Link> (no second sign-in).</p></div></header>
       <div className="seg" role="tablist" aria-label="Console sections" style={{ marginBottom: 18 }}>
-        {([["requests", "Plan requests"], ["users", "Members"], ["lab", "Trading Lab access"], ["content", "Calendar & news"], ["data", "Data health"], ["storage", "Storage"], ["visitors", "Visitors"], ["monitoring", "Monitoring"], ["macro", "Macro outlook"], ["brief", "Company brief"], ["history", "Company history"], ["journal", "News journal"], ["mail", "Email"], ["source", "Data source"], ["world", "World sources"], ["ai", "FinLit AI"], ["audit", "Audit log"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
+        {([["requests", "Plan requests"], ["users", "Members"], ["lab", "Trading Lab access"], ["content", "Calendar & news"], ["data", "Data health"], ["storage", "Storage"], ["visitors", "Visitors"], ["monitoring", "Monitoring"], ["macro", "Macro outlook"], ["brief", "Company brief"], ["history", "Company history"], ["journal", "News journal"], ["mail", "Email"], ["source", "Data source"], ["world", "World sources"], ["names", "World names"], ["ai", "FinLit AI"], ["audit", "Audit log"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
       </div>
       {tab === "requests" && <Requests />}
       {tab === "users" && <Users />}
@@ -110,6 +111,7 @@ export function Console() {
       {tab === "mail" && <MailAdmin />}
       {tab === "source" && <DataSourceAdmin />}
       {tab === "world" && <WorldSourcesAdmin />}
+      {tab === "names" && <WorldNamesAdmin />}
       {tab === "ai" && <><AskEngine /><AnswerCheck /></>}
       {tab === "audit" && <Audit />}
     </div>

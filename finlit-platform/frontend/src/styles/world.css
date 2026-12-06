@@ -57,3 +57,43 @@
 .wd-adm-note input { min-height: 40px; padding: 6px 10px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font-size: var(--fs-16); }
 .wd-adm-rest summary { cursor: pointer; font-weight: 600; }
 .wd-inuse { flex: none; padding: 2px 10px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--pos); background: color-mix(in srgb, var(--pos) 12%, transparent); }
+
+/* Console > World names (Part 2, components/admin/WorldNamesAdmin.tsx): the entity dictionary, alias candidates, unmatched names, drivers and events. */
+.wd-nm .fld { display: grid; gap: 4px; margin: 0; font-size: var(--fs-14); min-width: 0; }
+.wd-nm .fld input, .wd-nm .fld select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--ui-field-line); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font-size: var(--fs-16); }
+.wd-nm-seg { align-self: flex-start; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.wd-nm-seg::-webkit-scrollbar { display: none; }
+.wd-nm-seg button { flex: none; }
+.wd-nm-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px); gap: 12px; margin-bottom: 14px; }
+.wd-nm-tryf { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; }
+.wd-nm-res { margin-top: 12px; font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
+.wd-nm-links { margin: 0 0 6px; padding-left: 18px; display: grid; gap: 4px; }
+.wd-nm-amb { margin: 4px 0; color: var(--text); }
+.wd-nm-ents, .wd-nm-ments { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.wd-nm-ent, .wd-nm-ment { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); min-width: 0; }
+.wd-nm-ent-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.wd-nm-ent-top .btn { margin-left: auto; }
+.wd-nm-name { margin: 0; font-family: var(--font-sans, sans-serif); font-size: var(--ui-fs-h3); font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.wd-nm-kind { padding: 1px 8px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); line-height: var(--lh-12); color: var(--gold); background: var(--gold-soft); }
+.wd-nm-codes { margin: 6px 0 0; font-size: var(--fs-12); line-height: var(--lh-12); overflow-wrap: anywhere; }
+.wd-nm-chips { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.wd-nm-chip { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; max-width: 100%; padding: 2px 10px; border: 1px solid var(--border); border-radius: var(--ui-r-pill); font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
+.wd-nm-chip.wd-nm-candidate { border-style: dashed; }
+.wd-nm-chip.wd-nm-rejected { opacity: .6; text-decoration: line-through; }
+.wd-nm-lang, .wd-nm-tag { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wd-nm-lang { margin-left: 4px; font-family: var(--font-mono, monospace); }
+.wd-nm-tag { margin-left: 6px; text-transform: uppercase; letter-spacing: .04em; }
+.wd-nm-rules { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wd-nm-add { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) minmax(0, 90px) auto; gap: 10px; align-items: end; margin-top: 12px; }
+.wd-nm-add [role="status"], .wd-nm-add .formerr { grid-column: 1 / -1; margin: 0; }
+.wd-nm-ex { margin: 6px 0 0; font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
+.wd-nm-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+td.wd-nm-acts { margin: 0; }
+.wd-nm-pick { margin-top: 10px; display: grid; gap: 8px; max-width: 560px; }
+.wd-nm-opts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.wd-nm-opts .btn { max-width: 100%; height: auto; min-height: 36px; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.wd-nm-table td { vertical-align: top; }
+@media (max-width: 720px) {
+  .wd-nm-filters, .wd-nm-tryf, .wd-nm-add { grid-template-columns: minmax(0, 1fr); }
+  .wd-nm-ent-top .btn { margin-left: 0; }
+}
