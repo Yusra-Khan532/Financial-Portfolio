@@ -15,16 +15,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { filter: drop-shadow(0 0 2p
 .grow { flex: 1; }
 .hide-sm { }
 @media (max-width: 760px) { .hide-sm { display: none !important; } }
-.burger { display: none; }
-.mnav { display: none; }
-@media (max-width: 960px) {
-  .topnav { display: none; }
-  .burger { display: grid; }
-  .mnav { display: grid; max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 16px; border-top: 1px solid var(--border); background: var(--header); }
-  .mnav a { padding: 12px 4px; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); font-weight: 500; }
-  .mnav a.active { color: var(--gold); }
-  .mnav a.gold { color: var(--gold); border: 0; }
-}
+/* Task #553: the old header's menus, burger and phone sheet (.topnav, .burger, .mnav) are gone; the one header is styles/flh.css. */
 
 /* scroll reveal */
 /* visible by default; Reveal.tsx adds .rv-pre (hidden) only after mount for blocks below the fold, then swaps it for .in */
@@ -226,7 +217,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { filter: drop-shadow(0 0 2p
 .state { text-align: center; padding: 80px 20px; } .state h2 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); margin: 0 0 8px; } .state p { color: var(--muted); }
 .legal { max-width: 760px; margin: 0 auto; line-height: 1.75; } .legal h2 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); margin: 2em 0 .4em; } .legal p, .legal li { color: var(--muted); }
 .admin-t { width: 100%; border-collapse: collapse; } .admin-t td, .admin-t th { padding: 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: var(--fs-14); }
-@media print { .tape, .top, .ai-fab, .ai, footer { display: none !important; } }
+@media print { .tape, .ai-fab, .ai, footer { display: none !important; } }
 
 /* login page */
 .login { position: relative; min-height: calc(100dvh - 62px); display: grid; align-items: center; padding: 40px 0; isolation: isolate; overflow: hidden; }
@@ -237,9 +228,6 @@ input[type="range"]:focus-visible::-moz-range-thumb { filter: drop-shadow(0 0 2p
 @media (max-width: 900px) { .login-in { grid-template-columns: 1fr; } .login-l .trustl { display: none; } }
 .two { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 32px; } @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
 
-.top .search { flex: 0 1 240px; min-width: 44px; } .top .search .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 1180px) { .top .search .kbd { display: none; } }
-@media (max-width: 1100px) { .top .search { flex: 0 0 44px; justify-content: center; padding: 0; } .top .search .t { display: none; } }
 
 /* horizontal bars (portfolio, segments) */
 .hbar { display: grid; grid-template-columns: minmax(110px, 1.2fr) 2fr minmax(88px, auto); gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--border); font-size: var(--fs-14); }
@@ -253,7 +241,6 @@ input[type="range"]:focus-visible::-moz-range-thumb { filter: drop-shadow(0 0 2p
 .kpis-p { grid-template-columns: repeat(4, minmax(0, 1fr)); } @media (max-width: 900px) { .kpis-p { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .kp { min-width: 0; } .kp .v { overflow-wrap: anywhere; } @media (max-width: 480px) { .kp .v { font-size: var(--fs-20); } .kp { padding: 14px; } }
 @media (max-width: 760px) {
-  .top .wrap { gap: 6px; }
   .planseg { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 56; background: var(--s1); box-shadow: 0 10px 30px -8px rgba(0,0,0,.6); margin: 0; }
   .planseg .lbl { display: inline; }
   .ai-fab { bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }

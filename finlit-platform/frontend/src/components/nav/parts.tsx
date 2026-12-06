@@ -121,7 +121,7 @@ export function moveMenu(to: NavPosition) {
   const back = prefs.get().navPosition;
   if (back === to) return;
   prefs.set({ navPosition: to });
-  showToast(to === "top" ? "Menu moved to the top bar" : "Menu moved to the side", () => prefs.set({ navPosition: back }));
+  showToast(to === "top" ? "Page menu: top bar only" : "Page menu: at the side", () => prefs.set({ navPosition: back }));   // task #553: the Page menu's words
 }
 
 /* ---- the toast: bottom centre, 340px, a gold tick, Undo, 5 seconds (task #542, item 71: a caller may ask for longer, and for "text · Undo") ---- */
@@ -144,18 +144,20 @@ export function NavToast() {
   </div>;
 }
 
-/** The two picture cards of the account menu ("Side", "Top bar"), the current one pressed. */
+/** Task #553 (HEADER-SPEC "Where you are", screenshot 11b): the account menu's Page menu: two 52 x 32 picture buttons with their labels, At the side and
+ *  Top bar only, the chosen one pressed (--goldbg, --goldedge border). The new header lists every page in its menus, so "Top bar only" only hides the side
+ *  menu (the page takes the full width); the choice is saved as before (lib/prefs navPosition). */
 export function PositionCards({ onPick }: { onPick?: () => void }) {
   const { pos } = useNavPosition();
   const card = (v: NavPosition, label: string, pic: ReactNode) => (
-    <button type="button" className={"nv-pos-c" + (pos === v ? " is-on" : "")} aria-pressed={pos === v} onClick={() => { onPick?.(); moveMenu(v); }}>
-      <span className="nv-pos-pic" aria-hidden="true">{pic}</span><span>{label}</span>
+    <button type="button" className="flh-b flh-pos-c" aria-pressed={pos === v} onClick={() => { onPick?.(); moveMenu(v); }}>
+      <span className="flh-pos-pic" aria-hidden="true">{pic}</span>{label}
     </button>);
-  return <div className="nv-pos" role="group" aria-labelledby="nv-pos-t">
-    <span className="nv-acct-k" id="nv-pos-t">Menu position</span>
-    <div className="nv-pos-row">
-      {card("side", "Side", <><i className="is-bar-side" /><i className="is-line" /><i className="is-body" /></>)}
-      {card("top", "Top bar", <><i className="is-bar-top" /><i className="is-body is-wide" /></>)}
+  return <div className="flh-pos" role="group" aria-labelledby="flh-pos-t">
+    <p className="flh-ak" id="flh-pos-t">Page menu</p>
+    <div className="flh-pos-row">
+      {card("side", "At the side", <><i className="is-side" /><i className="is-line" /><i className="is-body" /></>)}
+      {card("top", "Top bar only", <><i className="is-top" /><i className="is-body is-wide" /></>)}
     </div>
   </div>;
 }
