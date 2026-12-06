@@ -262,7 +262,7 @@ async def test_basic_has_no_written_answers_only_the_listed_questions(app):
 @pg
 async def test_silver_uses_its_fifty_then_gets_a_clear_message(app):
     enable(app, FakeClient([{"text": ["Answer 49."]}, {"text": ["Answer 50."]}]))
-    m = await signed_in(app, "s49@example.com", plan="silver")
+    m = await signed_in(app, "s49@example.com", plan="equity")   # task #565: a one-area plan keeps Silver's 50 (a stored "silver" reads as Combined: 60)
     uid = (await m.get("/api/auth/me")).json()["user"]["id"]
     async with app.state.store.pool.acquire() as conn:          # 48 already asked this month
         await conn.execute("INSERT INTO ai_usage (user_id, month, used) VALUES ($1, $2, 48)", uid, quota.month_of())
@@ -281,7 +281,7 @@ async def test_silver_uses_its_fifty_then_gets_a_clear_message(app):
 @pg
 async def test_silver_and_gold_allowances(app):
     enable(app, FakeClient([]))
-    s = await signed_in(app, "s50@example.com", plan="silver")
+    s = await signed_in(app, "s50@example.com", plan="equity")   # task #565: a stored "silver" reads as Combined, which has 60
     g = await signed_in(app, "g100@example.com", plan="gold")
     assert (await s.get("/api/ask/quota")).json()["limit"] == 50
     assert (await g.get("/api/ask/quota")).json()["limit"] == 100
