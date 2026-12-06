@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { MORE, SECTIONS } from "./nav";
+import { HEADER_MENUS } from "./nav";
 import { PULSE_SAY, PULSE_TOOLTIP, PULSE_WORDS, pulseSay, pulseWord } from "./pulseWords";
 
 const SRC = resolve(__dirname, "..");
@@ -27,7 +27,7 @@ describe("Sector Pulse words", () => {
     expect(pulseSay("neutral")).toBeNull();
   });
   it("Research › Sector Pulse reads the new line in the menu", () => {
-    const item = JSON.stringify([SECTIONS, MORE]);
+    const item = JSON.stringify(HEADER_MENUS);
     expect(item).toContain("Which NSE industries are below trend, bouncing back or losing steam");
     expect(item).not.toContain("in a washout, a rebound or fading");
   });

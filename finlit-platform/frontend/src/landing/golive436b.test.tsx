@@ -45,7 +45,9 @@ describe("29 Nov pack: the top of the page", () => {
     expect(container.querySelector(".lp-cta .cta-row .hh-go")!.textContent!.trim()).toBe("Start free");
     act(() => { (container.querySelector("[data-cq=groups]") as HTMLElement).click(); });
     expect([...container.querySelectorAll("#lp-cq a, #lp-cq button")].some((b) => b.textContent!.trim() === "Start free")).toBe(true);
-    expect(src("../components/Layout.tsx")).toContain('{DEMO ? "Sign in" : "Start free"}');
+    // task #553: the one header's Start free (computer and phone bars, the phone menu) opens the sign-up form
+    expect(src("../components/header/SiteHeader.tsx").match(/to=\{DEMO \? "\/login" : "\/login\?mode=signup"\} className="flh-btn flh-free"[^>]*>Start free<\/Link>/g)).toHaveLength(2);
+    expect(src("../components/header/PhoneMenu.tsx")).toContain('<Link to="/login?mode=signup" className="flh-pm-free" onClick={close}>Start free</Link>');
     expect(src("golive.js")).toContain("a.textContent=START.label+' →';");   // task #542 item 15: a member reads "Go to dashboard" (golive542.test)
     expect(src("golive.js")).toContain("{to:'/login?mode=signup',label:'Start free'}");
     stop();

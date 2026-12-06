@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { PageHeader } from "./PageHeader";
 import { PH_ART_KINDS, PageArt } from "./PageHeaderArt";
 import { TitleCard } from "./screener/PageParts";
-import { SECTIONS, MORE, PRICING } from "../lib/nav";
+import { HEADER_ITEMS } from "../lib/nav";
 import { realValue, resolveLink, resolveLinks } from "../lib/pageHeader";
 
 afterEach(cleanup);
@@ -92,7 +92,7 @@ describe("page header helpers", () => {
     expect(shapes.size).toBe(12);
   });
   it("resolves links only to real pages", () => {
-    const all = [...SECTIONS, MORE].flatMap((s) => s.groups.flatMap((g) => g.items)).concat(PRICING);
+    const all = HEADER_ITEMS;   // task #553: every page the one header lists
     for (const it of all) expect(resolveLink(it.to), it.to).not.toBeNull();
     expect(resolveLink("/nope")).toBeNull();
     expect(resolveLink("/stocks/ABC")).toBeNull();   // a company page needs a label from the caller

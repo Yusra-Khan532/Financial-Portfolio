@@ -74,7 +74,6 @@
 .pl-cap { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; padding: 14px 16px; border-radius: var(--r-ctl); background: var(--gold-soft); border: 1px solid var(--gold); } .pl-cap > svg { width: 18px; height: 18px; color: var(--gold); flex: none; } .pl-cap span { flex: 1; min-width: 220px; font-size: var(--fs-14); line-height: 1.5; }
 .scr-tw.is-busy { opacity: .6; transition: opacity .15s; } .scr-t th button { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
 /* the header must fit a 390px phone for every plan name (Silver is wider than Gold) */
-@media (max-width: 430px) { .av-btn .tier { display: none; } .av-btn { padding-right: 6px; } }
 /* home: tagline, coming soon, features, comparison */
 .nf { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; } .nf input[type="email"] { flex: 1; min-width: 220px; height: 48px; padding: 0 16px; border-radius: var(--ui-r-pill); border: 1px solid var(--border); background: var(--s1); color: var(--text); font: var(--fs-16) var(--sans); } .nf input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .nf-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; } .nf-err { flex-basis: 100%; margin: 0; color: var(--loss); font-size: var(--fs-14); } .nf-done { display: flex; gap: 8px; align-items: center; margin: 0; color: var(--gain); font-weight: 600; } .nf-done svg { width: 18px; height: 18px; }
@@ -209,8 +208,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offs
 .tier.basic { color: var(--t-basic); } .tier.silver { color: var(--t-silver); } .tier.gold { color: var(--t-gold); }
 .badge, .mini .bd { background: var(--s3); color: var(--text); border: 1px solid var(--border-strong); box-shadow: none; border-radius: var(--r-ctl); font-family: var(--serif); font-weight: 500; }
 .badge { width: 56px; height: 56px; font-size: var(--fs-20); }
-.topnav a { border-radius: var(--ui-r-mark); }
-.topnav a.hl { color: var(--gold); }
 .search:hover, .icon-btn:hover { border-color: var(--text); }
 .search:hover { border-color: var(--border-strong); }
 .demo-bar { background: var(--s3); color: var(--text); border-bottom: 1px solid var(--border-strong); }
@@ -304,8 +301,6 @@ footer.band { border-top: 1px solid #3A362D; --band-a: #1B1915; }
 /* ---- overrides that must outrank account.css (loaded after this file): raised specificity via :root:root ---- */
 :root:root .ai-fab { border-radius: var(--r-ctl); background: var(--btn-bg); color: var(--btn-fg); box-shadow: 0 2px 8px rgba(0,0,0,.25); border: 1px solid var(--btn-bg); }
 :root:root .ai-fab:hover { transform: none; background: var(--btn-hover); }
-:root:root .av-btn { border-radius: var(--r-ctl); }
-:root:root .av-btn .av.sm { border-radius: 50%; background: var(--s3); color: var(--text); border: 1px solid var(--border-strong); }
 :root:root .av.lg, :root:root .av, :root:root .pm-co .av { border-radius: var(--r-ctl); background: var(--s3); color: var(--text); border: 1px solid var(--border-strong); }
 :root:root .cb-chip .av { background: var(--s3); color: var(--text); }
 :root:root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), :root:root select, :root:root textarea { border-radius: var(--r-ctl); }

@@ -6,7 +6,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 import { ConnectAIPage } from "./ConnectAI";
 import { MCP_DISCLAIMER, MCP_LIMITS, MCP_TOOLS, claudeCodeCommand, cursorConfig, mcpEndpoint } from "../lib/mcpTools";
-import { MORE } from "../lib/nav";
+import { HEADER_MENUS } from "../lib/nav";
 
 afterEach(cleanup);
 const show = () => render(<MemoryRouter initialEntries={["/mcp"]}><ConnectAIPage /></MemoryRouter>);
@@ -77,7 +77,7 @@ describe("Connect AI assistants page", () => {
   });
 
   it("is linked from the More menu", () => {
-    const item = MORE.groups.flatMap((g) => g.items).find((i) => i.to === "/mcp");
+    const item = HEADER_MENUS.find((m) => m.id === "more")!.cols.flat().flatMap((g) => g.items).find((i) => i.to === "/mcp");
     expect(item?.label).toBe("Connect AI assistants");
   });
 });

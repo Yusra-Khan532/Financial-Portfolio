@@ -2,11 +2,11 @@
 // so a page is named, grouped and ordered the same way everywhere. Each entry is [path, label, one line about it, icon].
 // `gold` marks tools that need the Gold plan (shown as a small tag, never hidden: locked tools stay visible behind an unlock card).
 
-export type NavItem = { to: string; label: string; sub: string; icon: string; gold?: boolean; end?: boolean; not?: string; /** the day the page was added (IST) */ added?: string };
+export type NavItem = { to: string; label: string; sub: string; icon: string; gold?: boolean; end?: boolean; not?: string; /** the day the page was added (IST) */ added?: string;
+  /** Task #553: one of FinLit's own models (header-menus.json `finlitModel`): the header menus draw the small prism mark after its name */ model?: boolean };
 export type NavGroup = { title?: string; items: NavItem[] };
-export type NavSection = { id: string; label: string; wide?: boolean; groups: NavGroup[] };
 
-const i = (to: string, label: string, sub: string, icon: string, o: { gold?: boolean; end?: boolean; not?: string; added?: string } = {}): NavItem => ({ to, label, sub, icon, ...o });
+const i = (to: string, label: string, sub: string, icon: string, o: { gold?: boolean; end?: boolean; not?: string; added?: string; model?: boolean } = {}): NavItem => ({ to, label, sub, icon, ...o });
 
 /** Task #542 item 17: every "New" tag on the site shows for 14 days from the day the page or feature was added (India time): the day added and the
  *  14 days after it, the rule the screens' cards already follow on the server (presets/api.py _new_since); then it drops by itself (task #136 used
@@ -32,7 +32,8 @@ export const offeredTo = (gold: boolean) => (n: { to: string }) => !(gold && NOT
 export type MenuGroup = { id: string; title: string; line: string; short: string; icon: string; items: NavItem[] };
 
 /** Dashboard sits on its own at the top of the menu, not in a group. */
-export const DASHBOARD: NavItem = i("/dashboard", "Dashboard", "Your day at a glance: prices, alerts and scores of what you follow", "table");
+// Task #553 (header-menus.json): the Dashboard's icon is the four-tile grid
+export const DASHBOARD: NavItem = i("/dashboard", "Dashboard", "Your day at a glance: prices, alerts and scores of what you follow", "grid");
 
 export const MENU: MenuGroup[] = [
   { id: "mine", title: "My portfolio & watchlists", line: "Your holdings, watchlists and alerts", short: "Portfolio", icon: "wallet", items: [
@@ -46,20 +47,27 @@ export const MENU: MenuGroup[] = [
   ] },
   { id: "find", title: "Find stocks", line: "Screeners, themes and what big investors hold", short: "Find", icon: "search", items: [
     i("/screener", "Stock screener", "Filter every listed company by size, valuation, growth and debt", "table"),
-    i("/advanced-score-screener", "Advanced stock screener", "Every listed company with its Prism score: four financial-health parts and two technical views", "layers", { gold: true }),
+    i("/advanced-score-screener", "Advanced stock screener", "Every listed company with its Prism score: four financial-health parts and two technical views", "layers", { gold: true, model: true }),
     i("/query-builder", "Query builder", "Type a rule like P/E < 15, get the companies; your baskets on the same page", "notes"),
     // task #260 (SHARED §6 of the 20 Nov pack): Discover sits after Query builder, with the green New tag and the pack's line
-    i("/discover", "Discover", "Companies by what they are building: themes, filings, sectors", "globe", { added: "2026-11-20" }),
+    i("/discover", "Discover", "Companies by what they are building: themes, filings, sectors", "globe", { added: "2026-11-20", model: true }),
     i("/superinvestors", "Superinvestor portfolios", "What named investors of 1% or more hold, from company filings", "users", { added: "2026-11-18" }),
   ] },
   { id: "company", title: "Analyse a company", line: "One company in depth: report, rating, financials, forecasts", short: "Company", icon: "layers", items: [
     i("/research", "Company report", "A report for every listed company: score, financials, ratios", "search", { not: "/research/stress-lab" }),   // task #411 (bug 2, the same cause): Stress Lab has its own item
     // task #470: the filings, news and presentations with their filters and the Sentiment analysis, moved here from the company report
     i("/timeline", "News sentiments", "Filings, news and presentations with filters, and their sentiment", "notes", { added: "2026-11-29" }),
-    i("/prism", "FinLit Prism", "A company's financial health rated in four parts", "layers", { gold: true }),
-    i("/outlook", "Profit and revenue forecasting", "Revenue and profit estimates from a company's own history and its sector", "activity", { gold: true }),
-    i("/research/stress-lab", "Stress Lab", "How a shock to crude, the rupee or rates would move a company's earnings", "gauge"),
+    i("/prism", "FinLit Prism", "A company’s financial health rated in four parts", "layers", { gold: true, model: true }),
+    i("/outlook", "Profit and revenue forecasting", "Revenue and profit estimates from a company’s own history and its sector", "activity", { gold: true }),
+    i("/research/stress-lab", "Stress Lab", "How a shock to crude, the rupee or rates would move a company’s earnings", "gauge"),
     i("/documents", "Annual reports & presentations", "Annual reports and investor presentations of listed companies", "layers"),
+  ] },
+  // Task #553 (header-menus.json, HEADER-SPEC "Research"): Sector Pulse and Sector Rotation moved from Markets to their own Sectors group, shown in
+  // Research (a soft green box with "Moved here from Markets"); one group, so the side menu, the header, the phone menu and the footer place them alike
+  { id: "sectors", title: "Sectors", line: "Industries below trend, recovering or pulling ahead", short: "Sectors", icon: "activity", items: [
+    // task #411 (bug 2): Sector Rotation (/sectors/rotation) has its own item, so Sector Pulse is not marked there; its industry pages stay under it
+    i("/sectors", "Sector Pulse", "Which NSE industries are below trend, bouncing back or losing steam, read by FinLit after every close", "activity", { not: "/sectors/rotation", gold: true, model: true }),
+    i("/sectors/rotation", "Sector Rotation", "Which NSE industries are pulling ahead of the average industry, and which are falling behind", "activity", { gold: true, model: true }),   // 5 Dec 2026 (owner): Gold and Platinum only
   ] },
   { id: "compare", title: "Compare & chart", line: "Companies side by side, and any figure on a chart", short: "Compare", icon: "line", items: [
     i("/compare", "Compare companies", "Two to four companies side by side, in charts", "compare"),
@@ -70,7 +78,7 @@ export const MENU: MenuGroup[] = [
   { id: "calc", title: "Valuation & SIP calculators", line: "Fair value, P/E, DCF, SIP growth, Sharpe and Sortino", short: "Calculators", icon: "gauge", items: [
     i("/eps-calculator", "P/E, EPS & PEG calculator", "Estimate earnings per share and explore P/E and PEG", "gauge"),
     i("/dcf", "DCF valuation calculator", "Estimate intrinsic value using projected future cash flows", "rupee", { gold: true }),
-    i("/reverse-valuation", "Reverse valuation", "Solve for the growth, margin, exit multiple or return today's price assumes", "gauge", { gold: true }),
+    i("/reverse-valuation", "Reverse valuation", "Solve for the growth, margin, exit multiple or return today’s price assumes", "gauge", { gold: true }),
     i("/sip-calculator", "SIP calculator", "Project potential wealth creation through monthly investments", "spark"),
     // task #484 (team, 1 Dec 2026: "remove this calculator from here. just add it as a calculated column in mutual fund and mutual fund screener section and also
     // in reports"): the XIRR calculator is off every menu; the page still opens at /xirr-calculator (founder: menus only). SIP XIRR is a column instead.
@@ -78,21 +86,20 @@ export const MENU: MenuGroup[] = [
     i("/sharpe-ratio-calculator", "Sharpe ratio calculator", "Return above the risk-free rate for each unit of volatility", "balance", { added: "2026-11-29" }),
     i("/sortino-ratio-calculator", "Sortino ratio calculator", "Return above a minimum for each unit of downside, counting only the falls", "shield", { added: "2026-11-29" }),
   ] },
-  { id: "markets", title: "Markets & economy", line: "Sectors, FII and DII money, the economy, commodities", short: "Markets", icon: "activity", items: [
-    // task #411 (bug 2): Sector Rotation (/sectors/rotation) has its own item, so Sector Pulse is not marked there; its industry pages stay under it
-    i("/sectors", "Sector Pulse", "Which NSE industries are below trend, bouncing back or losing steam", "activity", { not: "/sectors/rotation", gold: true }),   // SHARED §3 (20 Nov pack): the shared Pulse words
-    i("/sectors/rotation", "Sector Rotation", "Which NSE industries are pulling ahead of the average industry, and which are falling behind", "activity", { gold: true }),   // 5 Dec 2026 (owner): Gold and Platinum only
+  // Task #553 (header-menus.json): Markets today joins the group as its first page; the two sector pages moved to Sectors
+  { id: "markets", title: "Markets & economy", line: "The index, FII and DII money, the economy", short: "Markets", icon: "activity", items: [
+    i("/markets", "Markets today", "The Nifty 50, India’s indices, sector mood, FII and DII money, IPOs and results this week", "activity", { end: true }),
     i("/premium/markets", "Market events & index", "Index moves and the events behind them", "activity", { gold: true }),
     i("/fii-dii", "FII & DII flows", "Institutional buying and selling, streaks and history", "bars"),
     i("/macro", "India economy", "Inflation, growth, interest rates and reserves", "activity"),
   ] },
   { id: "news", title: "Results, IPOs & news", line: "Who reports when, the latest results, IPOs and filings", short: "News", icon: "bell", items: [
-    i("/results", "Results", "Who reports when, how each industry did, every company's results", "calendar", { end: true }),   // task #330: one page
+    i("/results", "Results", "Who reports when, how each industry did, every company’s results", "calendar", { end: true }),   // task #330: one page
     i("/concalls", "Concall monitor", "Earnings call recordings, transcripts, presentations and upcoming calls", "play", { added: "2026-11-21" }),   // task #278 (after the pack): joins the group whose line describes it
     i("/ipo", "IPOs", "Issues open now and upcoming, and every IPO since 2020: listing, subscription, GMP and returns", "activity"),   // task #329: one page for the IPO calendar and All IPOs
     i("/news", "News & filings", "Exchange filings and headlines", "notes", { not: "/news/journal" }),   // task #535: the journal has its own item
     // task #535: world and market news written by the FinLit team, beside the live exchange feed
-    i("/news/journal", "News Journal", "World and market news written by the FinLit team, with sources", "notes", { added: "2026-12-05" }),
+    i("/news/journal", "News Journal", "World and market news written by the FinLit team, with sources", "pencil", { added: "2026-12-05" }),   // task #553: the pen of header-menus.json
   ] },
   { id: "funds", title: "Mutual funds & ETFs", line: "Find, screen and compare funds and ETFs", short: "Funds", icon: "pie", items: [
     i("/funds", "Mutual funds", "NAV, returns, fund size and risk for every scheme", "pie", { not: "/funds/screener" }),   // task #411 (bug 2, the same cause): the fund screener has its own item
@@ -132,45 +139,68 @@ export function menuMatch(q: string, it: NavItem, g?: { title: string }): boolea
   return hay.includes(s);
 }
 
-/** The top bar's menus, built from the same groups (the pack keeps seven menus; only the group titles inside change). */
-export const SECTIONS: NavSection[] = [
-  { id: "myfinlit", label: "My portfolio", groups: [{ items: [DASHBOARD] }, titled("mine")] },
-  { id: "research", label: "Research", wide: true, groups: [titled("find"), titled("company"), titled("compare"), titled("calc")] },
-  { id: "markets", label: "Markets", groups: [titled("markets")] },
-  { id: "news", label: "Results & news", groups: [titled("news")] },
-  { id: "funds", label: "Funds", groups: [titled("funds")] },
-];
+/* Task #553 (developer files of 6 Dec 2026, 02-header/HEADER-SPEC.md and header-menus.json): the one header of every page has seven menus, My portfolio ·
+   Research · Markets · Results & news · MF & ETF · Plans · More, each a panel of columns of groups. They are built here from the same groups as the side
+   menu, so a page keeps one name, line, icon, Gold tag and New tag everywhere; only the menu's own line, width and placement come from the json. Plans
+   is drawn by the header from the plan data (landing/goliveData.js): `plans: true`, no columns here. */
+export type HeaderGroup = NavGroup & { /** the soft green box (Research: Sectors) */ highlight?: boolean; /** its small pill ("Moved here from Markets") */ badge?: string };
+export type HeaderMenu = { id: string; label: string; /** the panel's one-liner, shown in its footer line */ line: string; /** panel width in px */ width: number;
+  /** the panel's left edge from its button's (kept inside the window) */ left: number; cols: HeaderGroup[][];
+  /** Markets: the panel's footer points to the sector pages' new place */ movedOut?: boolean; plans?: boolean };
+const hg = (id: string, o: Partial<HeaderGroup> = {}): HeaderGroup => ({ ...titled(id), ...o });
 
-/** Everything else, under "More" in the header: learning, the apps and the company. */
-export const MORE: NavSection = { id: "more", label: "More", groups: [
-  titled("learn"),
-  titled("apps"),
-  { title: "About FinLit", items: [
-    i("/about", "About FinLit", "Who we are and how we work", "users"),
-    i("/why-we-exist", "Why we exist", "The problem we set out to fix", "quality"),
-    i("/services", "Services", "Portfolio reviews and financial planning", "wallet"),
-    i("/contact", "Contact", "Talk to the team", "notes"),
-    i("/feedback", "Share feedback", "Help us build a smarter FinLit", "spark"),
-  ] },
+/** header-menus.json's Mutual Fund Score: the score of every fund, read on Mutual funds (its json address, /funds, the page that shows it). It is a
+ *  second way to a page that has its own row, so it is listed in the header menus only (the side menu would show /funds twice) and never marks itself. */
+export const MF_SCORE: NavItem = i("/funds", "Mutual Fund Score", "One score for every fund: performance, risk, cost and quality, against funds like it", "quality", { model: true });
+const ABOUT: NavGroup = { title: "About FinLit", items: [
+  i("/about", "About FinLit", "Who we are and how we work", "users"),
+  i("/why-we-exist", "Why we exist", "The problem we set out to fix", "quality"),
+  i("/services", "Services", "Portfolio reviews and financial planning", "wallet"),
+  i("/contact", "Contact", "Talk to the team", "notes"),
+  i("/feedback", "Share feedback", "Help us build a smarter FinLit", "spark"),
 ] };
-MORE.wide = true;
+const withScore = (g: HeaderGroup): HeaderGroup => ({ ...g, items: g.items.flatMap((it) => (it.to === "/funds/screener" ? [it, MF_SCORE] : [it])) });
 
-/** Pricing sits in the header on its own. */
-export const PRICING: NavItem = i("/plans", "Pricing", "Free, Mutual Fund + ETF, Equity Portfolio, Gold and Platinum", "crown");
+export const HEADER_MENUS: HeaderMenu[] = [
+  { id: "mine", label: "My portfolio", line: G("mine").line, width: 400, left: -8, cols: [[{ items: [DASHBOARD] }, hg("mine")]] },
+  { id: "research", label: "Research", line: "Find stocks, read one company in depth, read the sectors, compare and value.", width: 1140, left: -140,
+    cols: [[hg("find")], [hg("company")], [hg("sectors", { highlight: true, badge: "Moved here from Markets" }), hg("compare")], [hg("calc")]] },
+  { id: "markets", label: "Markets", line: "The index, institutional money and the economy.", width: 430, left: -8, movedOut: true, cols: [[hg("markets")]] },
+  { id: "news", label: "Results & news", line: G("news").line, width: 430, left: -8, cols: [[hg("news")]] },
+  { id: "funds", label: "MF & ETF", line: "Find, screen and compare mutual funds and ETFs", width: 430, left: -8, cols: [[withScore(hg("funds"))]] },
+  { id: "plans", label: "Plans", line: "Free works today. Paid plans, and their prices, arrive at launch.", width: 900, left: -330, cols: [], plans: true },
+  { id: "more", label: "More", line: "Learn, apps and add-ons, and about FinLit", width: 900, left: -540, cols: [[hg("learn")], [hg("apps")], [ABOUT]] },
+];
+/** The plans page: the Plans menu's own address (task #553: "Pricing" is called "Plans" everywhere). */
+export const PLANS_PAGE: NavItem = i("/plans", "Plans", "Free, Mutual Fund + ETF, Equity Portfolio, Gold and Platinum", "crown");
+/** The Plans menu's FAQs row. */
+export const FAQS: NavItem = i("/faq", "FAQs", "Prices, GST, billing and switching plans", "notes");
+/** Every page the header lists, once each, in menu order (Plans' rows all open /plans, and FAQs /faq). */
+export const HEADER_ITEMS: NavItem[] = (() => {
+  const all = HEADER_MENUS.flatMap((m) => m.cols.flat().flatMap((g) => g.items)).concat(PLANS_PAGE, FAQS);
+  return all.filter((it, n) => all.findIndex((x) => x.to === it.to) === n);
+})();
 
 /** Does this address belong to the item (itself or a page under it)? `end` items match only themselves; `not` names a sibling page that has its own item. */
 export const isHere = (path: string, it: NavItem) => path === it.to || (!it.end && path.startsWith(it.to + "/") && !(it.not && (path === it.not || path.startsWith(it.not + "/"))));
-export const sectionHere = (path: string, s: NavSection) => s.groups.some((g) => g.items.some((it) => isHere(path, it)));
-
-/* Task #310 part D (the 22 Nov pack, 04-navigation.md): one layer per job. Signed in on a tool page, the left menu moves between pages and the top bar
-   keeps the logo, search, Ask FinLit AI, theme, notifications and account; marketing pages and signed-out visitors keep the top menus. */
+/** Task #553 ("Where you are"): the header menu and the row that hold this address. The first row in menu order that matches wins (a page listed twice,
+ *  /funds as Mutual funds and Mutual Fund Score, is marked once); a company's report is Research's Company report; /plans is Plans' "Compare all plans",
+ *  /faq its FAQs. Null for an address no menu lists (the landing page, sign-in, a guide). */
+export function headerHere(path: string): { menu: string; to: string } | null {
+  if (path.startsWith("/stocks/")) return { menu: "research", to: "/research" };
+  if (isHere(path, PLANS_PAGE)) return { menu: "plans", to: "/plans" };
+  if (isHere(path, FAQS)) return { menu: "plans", to: "/faq" };
+  for (const m of HEADER_MENUS) for (const it of m.cols.flat().flatMap((g) => g.items)) if (it !== MF_SCORE && isHere(path, it)) return { menu: m.id, to: it.to };
+  return null;
+}
 
 /** The ticker strip shows on the dashboard and the Markets pages only (the same values are on the dashboard); every other page gets its 34px back.
  *  Task #542, item 20 (M20, "on every market page or none"): the market pages are the menu's "Markets & economy" group (Sector Pulse, Sector Rotation,
  *  Market events & index, FII & DII flows, India economy) and Markets today (/markets, the Markets tab), which had none. On a phone the strip is hidden
  *  on every page (mobile-app.css), so there it is none. */
-export const MARKETS_TODAY: NavItem = i("/markets", "Markets today", "The Nifty 50, India's indices, sector mood, FII and DII money, IPOs and results this week", "activity", { end: true });
-export const TAPE_PAGES: NavItem[] = [DASHBOARD, MARKETS_TODAY, ...G("markets").items];
+/*  Task #553: Markets today is the Markets group's first page and the sector pages have their own group; the strip's pages are the same as before. */
+export const MARKETS_TODAY: NavItem = G("markets").items[0];
+export const TAPE_PAGES: NavItem[] = [DASHBOARD, ...G("markets").items, ...G("sectors").items];
 export const showsTape = (path: string) => TAPE_PAGES.some((it) => isHere(path, it));
 
 /** Sibling pages shown as page tabs (ui-tabs) directly under the title: the two sector pages and the three portfolios (the screeners have ScreenerHead). */
