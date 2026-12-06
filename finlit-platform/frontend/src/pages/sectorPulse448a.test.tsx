@@ -72,6 +72,9 @@ describe("task #448, header, menu and things to know (01 §2 to §5)", () => {
     expect(lines[1]).toBe("1,202 actively traded stocks");
     expect(document.querySelector(".sp-meta time.spx-date")?.getAttribute("datetime")).toBe("2026-11-06");
     expect(lines.some((l) => l.startsWith("Market backdrop: +4.6% Nifty 50 above its long-term average"))).toBe(true);
+    // 6 Dec 2026 (signed-in check): the Nifty 50 reading carries its own close date, so a reading a session behind the board shows at once
+    expect(lines).toContain("Market backdrop: +4.6% Nifty 50 above its long-term average, at the 6 Nov 2026 close");
+    expect(document.querySelector(".sp-meta .sx-ml time:not(.spx-date)")?.getAttribute("datetime")).toBe("2026-11-06");
     expect(lines.every((l) => !l.startsWith(" ·") && !l.startsWith("·"))).toBe(true);
     expect(screen.getByRole("button", { name: "About “Market backdrop”" })).toBeTruthy();
   });
@@ -135,3 +138,12 @@ describe("task #448, words and counts (03 §7, 05 §5)", () => {
   });
 });
 void B;
+
+describe("the Market backdrop's own close date (6 Dec 2026)", () => {
+  it("formats the reading's date and gives none when the board has none", async () => {
+    const { closeLabel } = await import("../components/sectors/pack/PulseHead");
+    expect(closeLabel("2026-12-04")).toBe("4 Dec 2026");
+    expect(closeLabel(null)).toBeNull();
+    expect(closeLabel("")).toBeNull();
+  });
+});
