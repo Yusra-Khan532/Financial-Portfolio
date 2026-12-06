@@ -291,6 +291,9 @@ html[data-plan="gold"] .btn .lk, html[data-plan="silver"] .btn .lk { display: no
 .lock-card li { display: flex; gap: 9px; align-items: flex-start; }
 .lock-card li svg { width: 16px; height: 16px; color: var(--tc); flex: none; margin-top: 3px; }
 .lock-card .btn { width: 100%; border: 0; color: #181714; background: linear-gradient(135deg, color-mix(in srgb, var(--tc) 45%, #fff), var(--tc)); box-shadow: 0 12px 26px -12px var(--tc); }
+/* task #542 follow-up: the lock card's "Unlock with" is the site's green main button in dark as in light, wherever the card sits (a page may set its own
+   dark --btn-bg, as the company report's gold, task #502 R7; the card keeps the site's) */
+:root[data-theme="dark"] .lock-card, :root:not([data-theme="light"]) .lock-card { --btn-bg: var(--mint); --btn-fg: var(--on-mint); --btn-hover: var(--mint-hover); }
 .lock-card .sub { display: block; margin-top: 10px; font-size: var(--fs-12); color: var(--faint); }
 .lock-card .sub a { color: var(--gold); font-weight: 600; text-decoration: none; }
 .more-gold { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 9px 12px; border-radius: var(--r-ctl); font-size: var(--fs-13); color: var(--muted); background: color-mix(in srgb, var(--t-gold) 9%, transparent); border: 1px dashed color-mix(in srgb, var(--t-gold) 45%, transparent); cursor: pointer; }

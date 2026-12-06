@@ -28,7 +28,9 @@ export function Gate({ tier, title, points, children }: { tier: PlanGate; title:
           <span className={"tier " + look}><Icon name="lock" />{t.n} plan</span>
           <h4 aria-level={2}>{title}</h4>
           <ul>{points.map((p) => <li key={p}><Icon name="check" /><span>{p}</span></li>)}</ul>
-          <button className="btn" onClick={() => upgrade(tier, `${title} is part of ${t.n}.`)}>
+          {/* task #542 follow-up: the card's one action is the main (primary) button, so dark mode keeps its green fill; as a plain .btn the dark theme's
+              .btn:not(.primary) rule painted it the card's own colour */}
+          <button type="button" className="btn primary" onClick={() => upgrade(tier, `${title} is part of ${t.n}.`)}>
             Unlock with {t.n} <Icon name="arrow" />
           </button>
           <span className="sub">Pricing at launch · <Link to="/plans">Compare plans</Link></span>
