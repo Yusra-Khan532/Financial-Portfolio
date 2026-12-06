@@ -7,19 +7,19 @@ const has = (v: number | null | undefined): v is number => typeof v === "number"
 export type Summary = {
   n: number;
   withR1y: number; up1y: number; down1y: number; median1y: number | null; median3y: number | null; median5y: number | null;
-  medianSip3y: number | null; withSip: number; medianTer: number | null; withTer: number; largestAum: { name: string; aum: number } | null; withAum: number;
-  /** true when none of fund size, expense ratio, SIP returns or checklist is on any scheme shown: they are still being loaded, not "missing". */
+  medianTer: number | null; withTer: number; largestAum: { name: string; aum: number } | null; withAum: number;
+  /** true when none of fund size, expense ratio or checklist is on any scheme shown (task #530: no SIP returns here): they are still being loaded, not "missing". */
   extrasLoading: boolean;
 };
 export function summarise(items: readonly FundRow[]): Summary {
   const r1 = items.map((r) => r.r1y).filter(has), r3 = items.map((r) => r.r3y).filter(has), r5 = items.map((r) => r.r5y).filter(has);
-  const sip = items.map((r) => r.sip3y).filter(has), ter = items.map((r) => r.ter).filter(has), aum = items.filter((r) => has(r.aum));
+  const ter = items.map((r) => r.ter).filter(has), aum = items.filter((r) => has(r.aum));
   const big = aum.reduce<FundRow | null>((b, r) => (b == null || (r.aum as number) > (b.aum as number) ? r : b), null);
   return {
     n: items.length, withR1y: r1.length, up1y: r1.filter((v) => v > 0).length, down1y: r1.filter((v) => v < 0).length,
-    median1y: median(r1), median3y: median(r3), median5y: median(r5), medianSip3y: median(sip), withSip: sip.length, medianTer: median(ter), withTer: ter.length,
+    median1y: median(r1), median3y: median(r3), median5y: median(r5), medianTer: median(ter), withTer: ter.length,
     largestAum: big ? { name: big.name, aum: big.aum as number } : null, withAum: aum.length,
-    extrasLoading: items.length > 0 && !aum.length && !ter.length && !sip.length && !items.some((r) => r.checklist),
+    extrasLoading: items.length > 0 && !aum.length && !ter.length && !items.some((r) => r.checklist),
   };
 }
 
@@ -29,7 +29,6 @@ export const SORT_PILLS: { key: SortKey; dir: "asc" | "desc"; label: string }[] 
   { key: "r1y", dir: "desc", label: "1Y return, highest first" },
   { key: "r3y", dir: "desc", label: "3Y return, highest first" },
   { key: "r5y", dir: "desc", label: "5Y return, highest first" },
-  { key: "sip3y", dir: "desc", label: "3Y SIP return, highest first" },
   { key: "ter", dir: "asc", label: "Lowest expense ratio" },
   { key: "checklist", dir: "desc", label: "Most checks passed" },
   { key: "name", dir: "asc", label: "A to Z" },
