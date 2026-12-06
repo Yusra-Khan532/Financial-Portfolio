@@ -27,6 +27,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from ..auth.routes import NO_STORE, fail, ip_of, limit, secure_ctx
 from ..auth.service import Ctx, current
 from . import service
+from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
 log = logging.getLogger("finlit.concall.api")
 router = APIRouter(prefix="/api/concalls")
@@ -341,7 +342,7 @@ async def _write_summary(request: Request, row: Dict[str, Any], pages: List[str]
         sent[i] = t
         used += len(t)
     what = "earnings-call transcript" if row["kind"] == "transcript" else "investor presentation"
-    system = PROMPT.format(what=what, name=name, symbol=row["symbol"], filed=row["filed"].strftime("%d %b %Y"))
+    system = PROMPT.format(what=what, name=name, symbol=row["symbol"], filed=day_text(row["filed"]))
 
     async def ask(extra: str = "") -> tuple:
         msg = await client_for(st.anthropic_api_key).messages.create(
@@ -606,7 +607,7 @@ async def summary(request: Request, body: SummaryIn, ctx: Ctx = Depends(secure_c
         raise fail(422, "no_text", "The file is a scan with no text, so FinLit cannot summarise it; none of your summaries was used.")
     n = await quota.take(store.pool, ctx.user_id, cap, month, "summary")
     if n is None:
-        nxt = quota.next_month(month).strftime("%d %b %Y")
+        nxt = day_text(quota.next_month(month))
         raise fail(429, "quota_used", f"You have used all {cap} AI summaries of this month. They renew on {nxt}. Summaries other members already opened "
                    "stay free.", **quota.status(cap, cap, month))
     try:
@@ -637,7 +638,7 @@ async def _write_again(request: Request, ctx: Ctx, row, kept, name: str, cap: in
         raise _again("not_given", "The file is not at hand just now, so no new summary was written and none of your summaries was used. Your summary is unchanged.")
     n = await quota.take(store.pool, ctx.user_id, cap, month, "summary")
     if n is None:
-        nxt = quota.next_month(month).strftime("%d %b %Y")
+        nxt = day_text(quota.next_month(month))
         raise fail(429, "quota_used", f"You have used all {cap} AI summaries of this month, so it cannot be written again until {nxt}. Your summary is unchanged.",
                    **quota.status(cap, cap, month))
     try:

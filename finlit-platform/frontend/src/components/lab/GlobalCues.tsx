@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "../../lib/api";
 import { useTip } from "./FlowTips";
 import { ChartZoom } from "../ChartZoom";
+import { dateFormat } from "../../lib/format";
 
 export type Cue = {
   key: string; label: string; unit: string; group: string; what: string; source: string; sourceUrl: string; value: number; prev: number | null;
@@ -28,7 +29,7 @@ export function changeText(c: Cue): string {
   return isRate(c) ? `${s}${nf(Math.abs(c.change), 2)} pts` : c.changePct != null ? `${s}${nf(Math.abs(c.changePct), 2)}%` : `${s}${nf(Math.abs(c.change), digits(c))}`;
 }
 const tone = (c: Cue) => (c.change == null || c.change === 0 ? "" : c.change > 0 ? "gain" : "loss");
-const day = (iso?: string | null) => (iso ? new Date(iso.slice(0, 10) + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "");
+const day = (iso?: string | null) => (iso ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso.slice(0, 10) + "T00:00:00")) : "");
 
 /** The day in one sentence: the moves that matter most to India, as facts. */
 export function cuesLine(a: GlobalCuesAnswer): string {

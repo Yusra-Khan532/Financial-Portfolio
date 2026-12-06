@@ -14,10 +14,11 @@ import { useDocTitle } from "../lib/title";
 import { PasswordField } from "./PasswordField";
 import { DEMO } from "../lib/demo";
 import { AccountAiHistory } from "../components/AccountAiHistory";   // task #349 PR 2: FinLit AI history
+import { dateFormat } from "../lib/format";
 
 const TABS = [["", "Profile", "users"], ["security", "Security", "lock"], ["appearance", "Appearance", "spark"], ["ai", "FinLit AI", "chat"], ["plan", "Plan", "crown"]] as const;
 const msg = (e: unknown) => e instanceof ApiError ? e.body.detail || "Something went wrong." : "We could not reach FinLit. Check your connection.";
-const when = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const when = (iso: string) => dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
 
 function Status({ m, ok }: { m: { isError: boolean; error: unknown; isSuccess: boolean }; ok?: string }) {
   return <>{m.isError && <div className="formerr" role="alert">{msg(m.error)}</div>}{m.isSuccess && ok && <div className="formok" role="status">{ok}</div>}</>;

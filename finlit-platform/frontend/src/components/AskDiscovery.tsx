@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { alsoWords } from "../discovery/words";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "../lib/api";
 import { Icon } from "../lib/icons";
 import { codeText } from "../lib/companyLabel";
+import { dateFormat } from "../lib/format";
 
 /** Discovery (task #221): companies grouped by the themes their newest investor presentation talks about (backend finlit/discovery, GET /api/discovery),
  *  bucketed as the Investor Presentation Keyword Directory (each keyword with its related terms and what to verify). Upgrade (owner, 18 Nov 2026):
@@ -26,7 +28,7 @@ export type Discovery = {
   sector: string | null; bySector: Record<string, Record<string, number>>;
 };
 
-const fmtDate = (d: string | null) => (d ? new Date(d + (d.length === 10 ? "T00:00:00" : "")).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "");
+const fmtDate = (d: string | null) => (d ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(d + (d.length === 10 ? "T00:00:00" : ""))) : "");
 /** Only the exchanges' own archive links are opened from here (the backend reads nothing else either). */
 const safeDoc = (u: string | null) => !!u && /^https:\/\/([a-z0-9-]+\.)*(nseindia\.(com|in)|bseindia\.com)\//i.test(u);
 const plural = (n: number, one: string, many = one + "s") => `${n.toLocaleString("en-IN")} ${n === 1 ? one : many}`;
@@ -68,7 +70,7 @@ export function AskDiscovery({ onLeave }: { onLeave?: () => void }) {
           {themes.map((t) => (
             <li key={t.name}><button type="button" onClick={() => open(t.name)} disabled={!t.primary && !t.secondary && !t.news?.filings}>
               <b>{t.name}</b>
-              <span className="aid-n">{t.primary ? plural(t.primary, "company", "companies") : "None yet"}{t.secondary ? ` · ${t.secondary} more mention it` : ""}</span>
+              <span className="aid-n">{t.primary ? plural(t.primary, "company", "companies") : "None yet"}{t.secondary ? ` · ${alsoWords(t.secondary)}` : ""}</span>
               {t.preview && t.preview.length > 0 && <small>{t.preview.join(", ")}</small>}
               {t.news && <small className="aid-tn"><FilingsLine f={t.news} /></small>}
               <Icon name="arrow" /></button></li>))}

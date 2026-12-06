@@ -79,8 +79,8 @@ export function NewsJournalPage() {
         <div className="nj-main">
           {total > 0 && regions.length > 1 && (
             <div className="nj-regions" role="group" aria-label="Region">
-              <button type="button" className={"ui-tab chip-b" + (!region ? " on" : "")} aria-pressed={!region} onClick={() => setRegion("")}>All<span>{nf(total)}</span></button>
-              {regions.map(([r, n]) => <button key={r} type="button" className={"ui-tab chip-b" + (region === r ? " on" : "")} aria-pressed={region === r} onClick={() => setRegion(r)}>{r}<span>{nf(n)}</span></button>)}
+              <button type="button" className={"ui-tab chip-b" + (!region ? " on" : "")} aria-pressed={!region} onClick={() => setRegion("")}>All{" "}<span>{nf(total)}</span></button>
+              {regions.map(([r, n]) => <button key={r} type="button" className={"ui-tab chip-b" + (region === r ? " on" : "")} aria-pressed={region === r} onClick={() => setRegion(r)}>{r}{" "}<span>{nf(n)}</span></button>)}
             </div>)}
           {list.isLoading ? <div className="skeleton" style={{ height: 260 }} />
             : list.isError ? <div className="formerr" role="alert">The journal could not be loaded. Please try again shortly.</div>

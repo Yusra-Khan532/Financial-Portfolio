@@ -30,7 +30,8 @@ import { PrismPage } from "./Prism";
 import { PrismReportView } from "../components/prism/ReportView";
 
 const page = (path: string) => renderToStaticMarkup(<StaticRouter location={path}><Routes><Route path="/prism" element={<PrismPage />} /><Route path="/prism/:symbol" element={<PrismPage />} /></Routes></StaticRouter>);
-const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ");
+// &amp; is decoded last, so "&amp;quot;" reads as "&quot;" (text), never as a quote mark (no double unescaping)
+const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ");
 // The PDF window is real time; keep it open for the tests that look at the download button.
 const R = { ...(report as unknown as PrismReport), pdfAvailableUntil: "2999-01-01T00:00:00+00:00" };
 const V = variants as unknown as { limited: PrismReport; notRated: PrismReport };
@@ -52,7 +53,7 @@ describe("Prism report", () => {
     expect(t).not.toContain("Technical indicators assess price trend and momentum separately");   // task #311: the grey note is gone
     expect(t).toContain("Price trend and momentum, shown separately from the score.");
     expect(t).not.toContain("Data completeness and freshness");
-    for (const k of ["Growth & Profitability", "Valuation", "Quality", "Risk"]) expect(html).toContain(`aria-label="${k.replace("&", "&amp;")} factors"`);
+    for (const k of ["Growth & Profitability", "Valuation", "Quality", "Risk"]) expect(html).toContain(`aria-label="${k.replaceAll("&", "&amp;")} factors"`);
     for (const w of ["Strengths", "Concerns", "Estimated or missing", "Reading", "Strongest first"]) expect(t).toContain(w);
     expect(t).not.toContain("What moved the score");
     expect(t).toContain("Period used: 2021 to 2026.");

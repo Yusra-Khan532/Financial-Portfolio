@@ -9,7 +9,7 @@ import { Icon } from "../lib/icons";
 import { useDocTitle } from "../lib/title";
 import { useUI } from "../lib/ui";
 import { apiUrl } from "../lib/api";
-import { nf } from "../lib/format";
+import { fmtDate, nf } from "../lib/format";
 import { OwnModelMark } from "../components/OwnModelMark";
 import { MF_METHOD_URL, MF_SCORE_COMPLIANCE, MF_SCORE_NAME, MF_SCORE_NOTE, scoreText, wordBand, wordPos } from "../lib/mfScore";
 import { bandVar } from "../lib/scoreBands";
@@ -138,7 +138,7 @@ function Screener() {
     <div className="wrap mf mfu-page scr-wrap">
       <p className="mf-back"><Link to="/funds">← All mutual fund schemes</Link></p>
       <TitleCard tier="gold" title="Fund score screener" learnTo={MF_METHOD_URL} learnLabel="What the score means" art="funds" links={["/funds", "/funds/compare", "/etfs"]}
-        stats={[{ icon: "layers", value: facets.data ? cats.length : null, label: "Categories" }, { icon: "calendar", value: list.data?.runDate, label: "Scores worked out" }]}
+        stats={[{ icon: "layers", value: facets.data ? cats.length : null, label: "Categories" }, { icon: "calendar", value: list.data?.runDate ? fmtDate(list.data.runDate) : null, label: "Scores worked out" }]}
         sub={<>Every scored fund's {MF_SCORE_NAME}, with its four parts.</>} meta={MF_SCORE_NOTE} />
       <div className="seg" role="tablist" aria-label="View">
         <button role="tab" aria-selected={q.tab === "table"} onClick={() => set({ tab: "table" })}>All funds</button>
@@ -148,7 +148,7 @@ function Screener() {
         <KpiStrip items={[
           { icon: "layers", label: "Funds found", value: list.data ? total.toLocaleString("en-IN") : "…", why: "Every scored fund that matches the filters" },
           ...(facets.data ? [{ icon: "building" as const, label: "Categories", value: String(cats.length), why: "Categories that have a scored fund in the chosen plan" }] : []),
-          ...(list.data?.runDate ? [{ icon: "layers" as const, label: "Scores worked out", value: list.data.runDate }] : []),
+          ...(list.data?.runDate ? [{ icon: "layers" as const, label: "Scores worked out", value: fmtDate(list.data.runDate) }] : []),
         ]} active={filterCount} filtersOpen={filtersOpen} onFilters={() => (narrow() ? setDrawer(true) : setCollapsed((c) => !c))} />
         <Toolbar q={q.q} setQ={(v) => set({ q: v })} searchLabel="Search in results by fund name" buttons={[
           { id: "category", label: "Category", active: q.subs.length, onClick: () => showPanel("category") },
@@ -198,7 +198,7 @@ function Screener() {
           <section className="mfu-main card scr-main" aria-label="Results">
             <div className="sx-top"><button type="button" className="btn sx-fbtn" onClick={() => setDrawer(true)} aria-haspopup="dialog">Filters{filterCount > 0 && <span className="dotn">{filterCount}</span>}</button></div>
             <div className="sx-bulk">
-              <p className="mf-count" role="status" aria-live="polite">{list.isLoading ? "Loading funds…" : list.isError ? "Could not load the funds." : <><b>{total.toLocaleString("en-IN")}</b> fund{total === 1 ? "" : "s"}{list.data?.runDate ? ` · scores worked out ${list.data.runDate}` : ""}</>}</p>
+              <p className="mf-count" role="status" aria-live="polite">{list.isLoading ? "Loading funds…" : list.isError ? "Could not load the funds." : <><b>{total.toLocaleString("en-IN")}</b> fund{total === 1 ? "" : "s"}{list.data?.runDate ? ` · scores worked out ${fmtDate(list.data.runDate)}` : ""}</>}</p>
               <span className="sx-bulkb">
                 <button type="button" className="btn sm" disabled={busy || !total} onClick={download}><Icon name="download" /> Download CSV</button>
                 <button type="button" className="btn sm" disabled={compareCodes.length < 2} onClick={() => nav(`/funds/compare?ids=${compareCodes.join(",")}`)}>Compare {compareCodes.length || ""} selected</button>

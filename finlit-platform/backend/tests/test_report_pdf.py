@@ -117,7 +117,7 @@ async def test_the_finedge_and_platform_reports_and_the_comparison(caplog):
     assert "Reliance Industries Ltd" in pages[0] and "₹1,184.00" in pages[0] and "▼ −1.21%" in pages[0] and "₹16.02 L Cr" in pages[0]
     assert "Total equity" in whole and "Operating profit (EBITDA)" in whole and "EPS (₹)" in whole and "Not in this report" in whole
     for p in pages:                                                                          # the footer on every page
-        assert "Source: FinEdge" in p and "Generated 1 Dec 2026, 15:00 IST" in p and "For internal comparison only" in p and "Data: price 29 Sept 2026" in p
+        assert "Source: FinEdge" in p and "Generated 1 Dec 2026, 3:00 pm IST" in p and "For internal comparison only" in p and "Data: price 29 Sep 2026" in p
     pf_text = "\n".join(_text(pf_pdf))
     assert "Source: FinLit Data Platform" in pf_text and "[X-FDP-Source: platform]" in pf_text and "[X-FDP-Source: mixed]" in pf_text
     assert re.search(r"bs_annual\s+200\s+finedge-copy", pf_text)                                         # every request with its status and source

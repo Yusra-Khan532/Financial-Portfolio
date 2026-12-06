@@ -1,5 +1,6 @@
 // Intraday chart helpers: Indian time whatever the visitor's own time zone, the 1D time axis, session breaks, and the status line.
 import type { Intraday } from "./api";
+import { dateFormat } from "./format";
 
 const TZ = "Asia/Kolkata";
 export const OPEN_MIN = 9 * 60 + 15, CLOSE_MIN = 15 * 60 + 30;   // the continuous session, minutes after midnight IST
@@ -14,7 +15,7 @@ export const istTime = (iso: string) => hhmm(istMinutes(iso));
 /** A trading day ("2026-10-23") or the date part of a time, as "Fri, 23 Oct" (with the year when asked). */
 export function istDay(isoOrDay: string, year = false) {
   const d = new Date(isoOrDay.length === 10 ? isoOrDay + "T12:00:00+05:30" : isoOrDay);
-  return Number.isNaN(d.getTime()) ? isoOrDay : d.toLocaleDateString("en-IN", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", ...(year ? { year: "numeric" } : {}) });
+  return Number.isNaN(d.getTime()) ? isoOrDay : dateFormat({ timeZone: TZ, weekday: "short", day: "numeric", month: "short", ...(year ? { year: "numeric" } : {}) }).format(d);
 }
 
 /** The Indian date ("2026-10-23") of a time. */
@@ -39,7 +40,7 @@ export const dayTicks = (width: number) => (width < 520 ? [555, 660, 780, 930] :
 /** A session's label on the multi-day axis: "Fri 23" for 5D, "23 Oct" for 1M. */
 export function axisDay(iso: string, range: string) {
   const d = new Date(iso);
-  return (range === "5D" ? d.toLocaleDateString("en-IN", { timeZone: TZ, weekday: "short", day: "numeric" }) : d.toLocaleDateString("en-IN", { timeZone: TZ, day: "numeric", month: "short" })).replace(",", "");
+  return (range === "5D" ? dateFormat({ timeZone: TZ, weekday: "short", day: "numeric" }).format(d) : dateFormat({ timeZone: TZ, day: "numeric", month: "short" }).format(d)).replace(",", "");
 }
 
 /** Index of the first bar of each session, for the multi-day axis (one label and a faint divider per session). */

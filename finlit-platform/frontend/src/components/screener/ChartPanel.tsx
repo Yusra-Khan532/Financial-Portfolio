@@ -11,7 +11,7 @@ import { ScoreChip, prismParts, scoreView, usePlanModel, usePlanPrism } from "..
 import "../../styles/chartpanel.css";
 import { DISC_EVENTS, type DiscEvent, type DiscLatest } from "../../lib/presets";
 import { themePath } from "../../discovery/model";
-import { dateIN } from "../../lib/format";
+import { dateIN, dateFormat } from "../../lib/format";
 import { EVENT_KEY, axisPrice, rightRoom, behindNote, changeTo, datedWeeks, eventLetter, factValue, factsHeading, levelTitle, legendHead, lineLabel, listClose, singleMark, todayIST, volumeLine, weekOf, weeklyEmas, type Bar } from "./chartPanelParts";
 
 /** The chart that opens from a row of the stock screeners, built to the 11 Nov design: candles, bars or a line, daily or weekly, volume in its own pane, an Indicators menu
@@ -88,7 +88,7 @@ export function DiscBlock({ d, name }: { d: PanelDisc; name: string }) {
  *  (about 745) in the panel's narrow plot showed only its newest ~15 months (HIKAL from 13 Jan 2025, SPORTKING from 2 May 2025) although all three
  *  years were sent. A smaller minimum lets every range fit its whole history; zooming in still works as before. */
 export const MIN_BAR_SPACING = 0.05;
-export const candleDay = (t: string): string => { const d = new Date(`${String(t).slice(0, 10)}T00:00:00Z`); return Number.isNaN(d.getTime()) ? String(t) : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); };
+export const candleDay = (t: string): string => { const d = new Date(`${String(t).slice(0, 10)}T00:00:00Z`); return Number.isNaN(d.getTime()) ? String(t) : dateFormat({ day: "numeric", month: "short", timeZone: "UTC" }).format(d); };
 
 /** Weekly candles from daily bars: first open, highest high, lowest low, last close, the week's volume, dated on the last trading day. */
 export function toWeekly(b: Bar[]): Bar[] {

@@ -25,6 +25,7 @@ from .analytics import derived, indicators, insights, pricestats, returns, scori
 from .normalize import events, market, ownership, ratios, statements
 from .normalize.common import parse_date
 from .normalize.glossary import describe
+from .report_format import day_text
 
 SNAPSHOT_VERSION = 6   # 6: weekly candles with open, high and low on 3Y, 5Y and MAX, and the 9-day and 20-day average series on every range (task 64, 12 Nov): reports built before are rebuilt when opened and by the nightly refresh. 5: FinEdge's own market cap (quote, else profile: one on the whole page), P/E, P/B, P/S and P/FCF are shown as sent; ours only as a labelled fallback. 4: since-listing return, profitability ratios filled on the provider's definitions, discontinued-operations profit kept out of P/E, ROE and margins. 3: profit and equity attributable to shareholders, lender handling, calendar return windows, one EV. Older reports are rebuilt first.
 SECTIONS = ("summary", "financials", "ratios", "price", "ownership", "events", "segments", "peers", "stats")
@@ -149,7 +150,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     }
     if growth_from_quarter:   # growth measured over one quarter says so, instead of passing for a full-year figure
         derived_periods.update({"sales_growth_latest": "Latest quarter vs year ago", "profit_growth_latest": "Latest quarter vs year ago"})
-    as_of_text = f"As of {provider_asof:%d %b %Y}" if provider_asof else "Latest"
+    as_of_text = f"As of {day_text(provider_asof)}" if provider_asof else "Latest"   # task #542: "As of 4 Dec 2026", not "As of 04 Dec 2026"
     provider_periods = {k: as_of_text for k in provider_val} | {"market_cap": "Today" if cap_source == "quote" else "Company profile"}
     notes_for = dict(fallback_notes)
     if computed.get("dividend_yield") is not None:   # FinEdge sends no yield for a company: it is worked out from FinEdge's own dividend history

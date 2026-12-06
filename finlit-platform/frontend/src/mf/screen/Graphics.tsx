@@ -10,7 +10,7 @@
 // flowHelp); the enlarged scatter still shows its note in full, as it has the room. The flow rows then fill the card's height beside the scatter.
 import { useState } from "react";
 import { Link } from "react-router";
-import { MINUS, nf } from "../../lib/format";
+import { MINUS, nf, dateFormat } from "../../lib/format";
 import type { FundType, ScreenFacets } from "../../lib/mfScreen";
 import { ChartZoom, useChartZoomed } from "../../components/ChartZoom";
 import type { Glossary } from "../../lib/api";
@@ -93,7 +93,7 @@ export function flowRows(flows: ScreenFacets["flows"]): FlowRow[] {
 const crore = (v: number) => (v > 0 ? "+" : v < 0 ? MINUS : "") + "₹" + nf(Math.abs(v), 0) + " Cr";
 
 /** "2026-10" as "Oct 2026" (other labels are returned as they are). */
-export const monthText = (m: string) => { const x = /^(\d{4})-(\d{2})$/.exec(m); return x ? new Date(Date.UTC(+x[1], +x[2] - 1, 1)).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" }) : m; };
+export const monthText = (m: string) => { const x = /^(\d{4})-(\d{2})$/.exec(m); return x ? dateFormat({ month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(+x[1], +x[2] - 1, 1))) : m; };
 
 /** Task #450: the flow bars' reading note (which months, and why a bar is cut), behind the (i) on "Where the money is moving"; null while there are no bars. */
 export function flowHelp(flows?: ScreenFacets["flows"]): Glossary | null {

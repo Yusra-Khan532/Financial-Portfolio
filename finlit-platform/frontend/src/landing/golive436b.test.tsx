@@ -46,7 +46,8 @@ describe("29 Nov pack: the top of the page", () => {
     act(() => { (container.querySelector("[data-cq=groups]") as HTMLElement).click(); });
     expect([...container.querySelectorAll("#lp-cq a, #lp-cq button")].some((b) => b.textContent!.trim() === "Start free")).toBe(true);
     expect(src("../components/Layout.tsx")).toContain('{DEMO ? "Sign in" : "Start free"}');
-    expect(src("golive.js")).toContain("a.textContent='Start free →';");
+    expect(src("golive.js")).toContain("a.textContent=START.label+' →';");   // task #542 item 15: a member reads "Go to dashboard" (golive542.test)
+    expect(src("golive.js")).toContain("{to:'/login?mode=signup',label:'Start free'}");
     stop();
   });
   it("2-3. the strip reads Quantify the market × Analyse every company × Track what matters; the headline has no full stops", () => {

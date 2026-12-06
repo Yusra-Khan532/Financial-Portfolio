@@ -6,7 +6,7 @@ import { badgeView, marketCapLine, marketCapText, type Plan, type PrismInput } f
 import { priceBand, useTrading } from "../lib/trading";
 import { Link } from "react-router";
 import { Icon } from "../lib/icons";
-import { MINUS, dateIN, fmtUnit, nf, signed } from "../lib/format";
+import { MINUS, fmtDateTime, fmtUnit, nf, signed } from "../lib/format";
 import { useUI } from "../lib/ui";
 import { ThemeChips } from "./DiscoverThemes";
 import { Spark } from "../charts/Small";
@@ -70,7 +70,8 @@ function PriceBlock({ s }: { s: Summary }) {
   );
 }
 
-const tradingLabel = (asOf: Date | null) => `Trading details · ${asOf && !Number.isNaN(+asOf) ? `NSE · ${dateIN(asOf.toISOString(), { day: "numeric", month: "short" })}, ${asOf.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST` : "NSE"}`;
+// task #542 (copy, item 145): the date and time in the house style, as "Last trade" writes them ("4 Dec, 3:59 pm IST", not "4 Dec, 03:59 pm IST")
+const tradingLabel = (asOf: Date | null) => `Trading details · ${asOf && !Number.isNaN(+asOf) ? `NSE · ${fmtDateTime(asOf, { year: false })}` : "NSE"}`;
 
 /** Task #532 B2: the industry path on one line, "Energy › Oil, Gas & Consumable Fuels › …", each level's name ("Macro sector", "Sector", …) on hover. */
 export function PathLine({ symbol, fallback }: { symbol: string; fallback?: string | null }) {
@@ -151,7 +152,7 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
           <ClassPath symbol={p.symbol} fallback={p.industry} />
           <ThemeChips symbol={p.symbol} name={p.name} jump={jump} />{/* task #271 (report pack 20 Nov, change 20a): Discover's themes for this company */}
           <TradingFacts s={s} part="warn" />
-          <details className="hxd-more xdd"><summary>Trading details · {asOf && !Number.isNaN(+asOf) ? `NSE · ${dateIN(asOf.toISOString(), { day: "numeric", month: "short" })}, ${asOf.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST` : "NSE"}<DropChev /></summary>
+          <details className="hxd-more xdd"><summary>{tradingLabel(asOf)}<DropChev /></summary>
             <TradingList s={s} /></details>
         </div>
 

@@ -12,6 +12,8 @@ import { useDsc } from "./ctx";
 import { CompanyTable, Evs, Locked, Prism, Stage, Trend, useStickyHead } from "./CompanyTable";
 import { feedFor } from "./bucket";
 import { Dd, Ico } from "./Toolbar";
+import { dateFormat } from "../lib/format";
+import { alsoWords, coWord } from "./words";
 import { ARROW, BASE, BRIEF_CARDS, CORNERS, EVENTS, RECORD_FROM, addMonthsLocal, fmtLocal, STAGES, STAGE_CLASS, VIEW_PATH, daysOld, evBiz, eventPath, filterRows, fmtDate, useFeed, industryPath, macroPath, pct,
   sectorPath, short, slug, stat, themePath, tone, type BoardTheme, type Corner as CornerT, type Filing, type DRow, type TState } from "./model";
 
@@ -89,7 +91,7 @@ function HBars({ items, unit, onPick, picked, href }: { items: [string, number, 
 const dshort = (d: string, now = new Date()) => {
   const x = new Date(d.length === 10 ? d + "T00:00:00" : d);
   if (Number.isNaN(x.getTime())) return "";
-  return x.getFullYear() === now.getFullYear() ? x.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : x.toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+  return x.getFullYear() === now.getFullYear() ? dateFormat({ day: "numeric", month: "short" }).format(x) : dateFormat({ month: "short", year: "numeric" }).format(x);
 };
 function FeedPanel({ title, list, filtered, total }: { title: string; list: Filing[]; filtered: boolean; total: number }) {
   const c = useDsc();
@@ -130,7 +132,7 @@ function ThemeCard({ t, rows }: { t: BoardTheme; rows: DRow[] }) {
   const c = useDsc(), s = stat(rows), yours = rows.filter((r) => c.onList(r.s)).length, top = highest(rows);
   return <Link className="dsc-cd" to={themePath(t.name)}>
     <div className="dsc-top"><h3>{t.label}</h3>{t.broad && <span className="dsc-flg">Broad</span>}</div>
-    <div className="n">{s.n}<small>companies{t.also ? ` · ${t.also} more mention it` : ""}</small></div>
+    <div className="n">{s.n}<small>{coWord(s.n)}{t.also ? ` · ${alsoWords(t.also)}` : ""}</small></div>
     <StageBar rows={rows} />
     <div className="dsc-kv"><Kv l="3-month median" v={pct(s.m3)} cls={tone(s.m3)} /><Kv l="1-year median" v={pct(s.m1y)} cls={tone(s.m1y)} />
       <Kv l="In a long-term uptrend" v={c.prismOpen ? `${s.up} of ${s.n}` : <Locked />} /><Kv l="Filings, 90 days" v={t.news.filings} /></div>
@@ -187,7 +189,7 @@ export function ThemePage({ theme }: { theme: string }) {
   return <>
     <Crumb trail={[[BASE, "Themes"]]} here={t.label} />
     <div className="dsc-dh"><div><h2>{t.label}{t.broad && <><span className="dsc-flg">Broad</span><I k="broad" /></>}</h2>
-      <p>{s.n} {s.n === 1 ? "company has" : "companies have"} this as their main theme{t.also ? <>, and {t.also} more mention it <I k="also" /></> : null}.</p></div>
+      <p>{s.n} {s.n === 1 ? "company has" : "companies have"} this as their main theme{t.also ? <>, and {alsoWords(t.also)} <I k="also" /></> : null}.</p></div>
       <div className="dsc-dha"><Jump />
         <Dd label="What to check" icon={Ico.list} title="What to check in this theme" wide right cls="dw-chk">{() => <>
           {t.verify.length ? <ol className="dbx-vl">{t.verify.slice(0, 5).map((v) => <li key={v}>{v}</li>)}</ol> : <p className="dbx-pn">No checklist for this theme yet.</p>}
@@ -221,7 +223,7 @@ export function EventsView() {
     <div className="dsc-grid">{EVENTS.map((e) => {
       const rows = c.d.rows.filter((r) => r.ev[e.k]), s = stat(rows), yours = rows.filter((r) => c.onList(r.s)).length;
       const ex = rows.slice().sort((x, y) => (y.ev[e.k] - x.ev[e.k]) || ((y.pr ?? 0) - (x.pr ?? 0))).slice(0, 3).map((r) => short(r.n)).join(", ");
-      return <Link key={e.k} className="dsc-cd" to={eventPath(e.k)}><h3>{e.t}</h3><div className="n">{s.n}<small>companies · {b.days} days</small></div>
+      return <Link key={e.k} className="dsc-cd" to={eventPath(e.k)}><h3>{e.t}</h3><div className="n">{s.n}<small>{coWord(s.n)} · {b.days} {b.days === 1 ? "day" : "days"}</small></div>
         <div className="dsc-kv"><Kv l="3-month median" v={pct(s.m3)} cls={tone(s.m3)} /><Kv l="In a long-term uptrend" v={c.prismOpen ? `${s.up} of ${s.n}` : <Locked />} /></div>
         <div className="dsc-ex">{yours ? <span className="dsc-yours">{yours} of yours · </span> : null}{ex || "No such filing in this window"}</div></Link>;
     })}</div>
@@ -277,7 +279,7 @@ function GroupCard({ name, rows, to }: { name: string; rows: DRow[]; to: string 
   const c = useDsc(), s = stat(rows), t3 = count(rows, (r) => r.th).slice(0, 3), rest = rows.length - t3.reduce((a, x) => a + x[1], 0);
   const { n, cc } = cornersOf(rows), nSec = new Set(rows.map((r) => r.sct).filter(Boolean)).size, lab = (t: string) => c.d.board?.themes.find((x) => x.name === t)?.short ?? t;
   return <Link className="dsc-cd" to={to}><h3>{name}</h3>
-    <div className="n">{s.n}<small>companies · {nSec ? `${nSec} ${nSec === 1 ? "sector" : "sectors"} · ` : ""}{n} {n === 1 ? "industry" : "industries"}</small></div>
+    <div className="n">{s.n}<small>{coWord(s.n)} · {nSec ? `${nSec} ${nSec === 1 ? "sector" : "sectors"} · ` : ""}{n} {n === 1 ? "industry" : "industries"}</small></div>
     <div className="dsc-bar mid" aria-hidden="true">{t3.map(([t, k], i) => <i key={t} style={{ flex: k, background: SECTOR_COLORS[i] }} />)}{rest > 0 ? <i style={{ flex: rest, background: "var(--border)" }} /> : null}</div>
     <div className="dsc-leg"><span className="dsc-leg-k">Biggest themes</span>{t3.map(([t, k], i) => <span key={t}><i style={{ background: SECTOR_COLORS[i] }} />{lab(t)} {k}</span>)}</div>
     <div className="dsc-kv"><Kv l="3-month median" v={pct(s.m3)} cls={tone(s.m3)} /><Kv l="In a long-term uptrend" v={c.prismOpen ? `${s.up} of ${s.n}` : <Locked />} /></div>
@@ -478,8 +480,8 @@ export function YourNames() {
   return <section className={"dsc-mine dsc-card" + (min ? " min" : "")} aria-labelledby="dsc-mine-h">
     <div className="dsc-mineh"><h2 id="dsc-mine-h">Your names in Discover <I k="mine" /></h2>
       <div className="right"><div className="dsc-seg" role="tablist" aria-label="Which list">
-        <button type="button" role="tab" aria-selected={tab === "held"} onClick={() => setTab("held")}>Portfolio<span className="n">{c.held.length}</span></button>
-        <button type="button" role="tab" aria-selected={tab === "watch"} onClick={() => setTab("watch")}>Watchlist<span className="n">{c.watched.length}</span></button></div>
+        <button type="button" role="tab" aria-selected={tab === "held"} onClick={() => setTab("held")}>Portfolio{" "}<span className="n">{c.held.length}</span></button>
+        <button type="button" role="tab" aria-selected={tab === "watch"} onClick={() => setTab("watch")}>Watchlist{" "}<span className="n">{c.watched.length}</span></button></div>
         <button type="button" className="dsc-btn sm" aria-expanded={!min} onClick={hide}>{min ? "Show ▾" : "Hide ▴"}</button></div></div>
     <p className="dsc-minesum">{pH} of your {c.held.length} portfolio holdings and {pW} of your {c.watched.length} watchlist names are placed in a theme.{tab === "watch" && !min ? " Add any company with ☆ in its details." : ""}</p>
     {!min && <div className="dsc-minebody">

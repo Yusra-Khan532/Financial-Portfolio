@@ -6,6 +6,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { apiGet, type Quote, type Summary } from "./api";
+import { fmtDateTime, fmtTime } from "./format";
 
 export type LiveQuote = Partial<Pick<Quote, "price" | "change" | "changePct" | "previousClose" | "open" | "high" | "low" | "volume" | "upperCircuit" | "lowerCircuit" | "asOf">>;
 
@@ -62,12 +63,11 @@ export function useWithLatest(s: Summary | undefined): Summary | undefined {
   }, [s, live]);
 }
 
-/** "10:47 IST" for a trade today, "21 Nov, 15:29 IST" for an earlier day; null without a time. */
+/** "10:47 am IST" for a trade today, "21 Nov, 3:29 pm IST" for an earlier day (task #542: the house time, as Trading details writes it); null without a time. */
 export function tradeTime(asOf: string | null | undefined, now = new Date()): string | null {
   const v = time(asOf);
   if (v == null) return null;
-  const at = new Date(v), opt = { timeZone: "Asia/Kolkata" } as const;
-  const hm = at.toLocaleTimeString("en-IN", { ...opt, hour: "2-digit", minute: "2-digit", hour12: false });
-  const day = (d: Date) => d.toLocaleDateString("en-CA", opt);
-  return day(at) === day(now) ? `${hm} IST` : `${at.toLocaleDateString("en-IN", { ...opt, day: "numeric", month: "short" })}, ${hm} IST`;
+  const at = new Date(v);
+  const day = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+  return day(at) === day(now) ? fmtTime(at) : fmtDateTime(at, { year: false });
 }

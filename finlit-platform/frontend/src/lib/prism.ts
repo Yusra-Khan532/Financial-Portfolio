@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "./api";
-import { MINUS, nf } from "./format";
+import { MINUS, nf, dateFormat } from "./format";
 import { FUND_PART_NAME } from "./prismNames";
 
 export const PRISM_NAME = "FinLit Prism";
@@ -388,7 +388,7 @@ export type Problem = { kind: "locked" | "missing" | "limit" | "unavailable" | "
   /** The visitor is not signed in: the page offers to sign in or sign up (free) and come back here, not "Try again" (task #207). */
   signIn?: boolean };
 const waitWords = (s: number) => (s < 60 ? "less than a minute" : s < 5400 ? `about ${Math.round(s / 60)} minute${Math.round(s / 60) === 1 ? "" : "s"}` : `about ${Math.round(s / 3600)} hours`);
-const clock = (d: Date) => d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
+const clock = (d: Date) => dateFormat({ hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(d);
 /** What to tell the member for a failed Prism request, in words. */
 export function prismProblem(err: unknown, now = Date.now()): Problem {
   const e = err instanceof ApiError ? err : null;

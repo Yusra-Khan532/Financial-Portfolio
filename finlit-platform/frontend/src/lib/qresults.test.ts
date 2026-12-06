@@ -106,7 +106,7 @@ describe("the line under a declared company without figures", () => {
     expect(awaitingNote({ ...r, awaitingStage: "recent" })).toBe("Declared on 29 Oct; the data provider has not published the figures yet. We check again every hour.");
   });
   it("declared on an earlier day: says it is still loading, when we last asked and what the provider holds", () => {
-    expect(awaitingNote({ ...r, awaitingStage: "late" })).toBe("Declared on 29 Oct; still loading, we are retrying. The data provider has not published this quarter (its newest is Jun 2026). Last checked 12:35 IST on 30 Oct.");
+    expect(awaitingNote({ ...r, awaitingStage: "late" })).toBe("Declared on 29 Oct; still loading, we are retrying. The data provider has not published this quarter (its newest is Jun 2026). Last checked 12:35 pm IST on 30 Oct.");
     expect(awaitingNote({ ...r, awaitingWhy: "ours", awaitingStage: "late", lastCheckedAt: null, providerLatest: null })).toBe("Declared on 29 Oct; still loading, we are retrying. Our report has not been rebuilt for this quarter yet. Not checked yet.");
   });
 });

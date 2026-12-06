@@ -32,22 +32,22 @@ const css = readFileSync(resolve(__dirname, "../styles/risk-ratios.css"), "utf8"
 beforeEach(() => { window.scrollTo = vi.fn() as never; toast.mockReset(); });
 afterEach(() => { cleanup(); localStorage.clear(); vi.restoreAllMocks(); });
 
-describe("task #487 section 2: Understanding the Sortino Ratio", () => {
+describe("task #487 section 2: Understanding the Sortino ratio", () => {
   it("sits directly under the page introduction (and its section bar), above the calculator, with the brief's heading", () => {
     page("sortino");
     const g = guide();
-    expect(within(g).getByRole("heading", { level: 2 }).textContent).toBe("Understanding the Sortino Ratio");
+    expect(within(g).getByRole("heading", { level: 2 }).textContent).toBe("Understanding the Sortino ratio");
     const order = [document.querySelector(".ph"), document.querySelector(".rrc-wrap > nav"), g, document.querySelector('[data-snav="calc"]')];
     for (let i = 1; i < order.length; i++) expect(order[i - 1]!.compareDocumentPosition(order[i]!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
-  it("has two clearly separated parts: A. What is it? (five points, each with a small icon) and B. How to use it (six numbered steps)", () => {
+  it("has two clearly separated parts: What it is (five points, each with a small icon) and How to use it (six numbered steps)", () => {
     page("sortino");
     const cols = guide().querySelectorAll(".rrc-guide-c");
     expect(cols).toHaveLength(2);
-    expect(cols[0].querySelector("h3")!.textContent).toBe("A. What is it?");
-    expect(cols[1].querySelector("h3")!.textContent).toBe("B. How to use it");
+    expect(cols[0].querySelector("h3")!.textContent).toBe("What it is");
+    expect(cols[1].querySelector("h3")!.textContent).toBe("How to use it");
     const what = [...cols[0].querySelectorAll("li")];
-    expect(what.map((l) => l.querySelector("b")!.textContent)).toEqual(["What it measures.", "Why downside risk matters.", "How it differs from the Sharpe Ratio.", "What the MAR means.", "Reading the result."]);
+    expect(what.map((l) => l.querySelector("b")!.textContent)).toEqual(["What it measures.", "Why downside risk matters.", "How it differs from the Sharpe ratio.", "What the MAR means.", "Reading the result."]);
     for (const l of what) expect(l.querySelector(".rrc-what-ic svg")).toBeTruthy();
     const steps = [...cols[1].querySelectorAll("ol.rrc-steps > li")];
     expect(steps.map((l) => l.querySelector(".rrc-step-n")!.textContent)).toEqual(["1", "2", "3", "4", "5", "6"]);
@@ -56,7 +56,7 @@ describe("task #487 section 2: Understanding the Sortino Ratio", () => {
       "Select the return frequency: Monthly, Weekly or Daily.",
       "Enter your Minimum Acceptable Return (MAR), as a yearly figure.",
       "Choose the downside deviation calculation method: all periods, or only the periods below the MAR (under Advanced options).",
-      "Review the Sortino Ratio and the supporting metrics beside it.",
+      "Review the Sortino ratio and the supporting metrics beside it.",
       "Inspect individual periods to understand which returns contribute to downside risk.",
     ]);
   });
@@ -65,7 +65,7 @@ describe("task #487 section 2: Understanding the Sortino Ratio", () => {
     const t = guide().textContent!;
     expect(t).toMatch(/for each unit of downside risk/);
     expect(t).toMatch(/only the periods that fall below the minimum count/);
-    expect(t).toMatch(/divides by all volatility, up and down\. The Sortino Ratio divides only by the downside part/);
+    expect(t).toMatch(/divides by all volatility, up and down\. The Sortino ratio divides only by the downside part/);
     expect(t).toMatch(/least return you would accept, for example 5% a year\. Any period that earns less counts as downside/);
     expect(t).toMatch(/Higher means more excess return for each unit of downside; near zero or negative means little or none/);
     const tips = within(guide()).getAllByRole("button", { name: /^What is / }).map((b) => b.getAttribute("aria-label"));
@@ -101,11 +101,11 @@ describe("task #487 section 2: Understanding the Sortino Ratio", () => {
 describe("task #487 section 3: the header", () => {
   it("the brief's title and description; the four related pages are navigation buttons, the page you are on marked, the inputs carried to the other ratio", () => {
     page("sortino", "?k=r&f=12&y=5&d=1,-2,3");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sortino Ratio Calculator");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sortino ratio calculator");
     expect(document.querySelector(".ph-desc")!.textContent).toBe("Measure how much return an investment generates for each unit of downside risk.");
     const nav = screen.getByRole("navigation", { name: "Risk-adjusted return calculators and related pages" });
     const links = within(nav).getAllByRole("link");
-    expect(links.map((l) => l.textContent)).toEqual(["Sharpe Ratio Calculator", "Sortino Ratio Calculator", "Mutual Funds", "SIP Calculator"]);
+    expect(links.map((l) => l.textContent)).toEqual(["Sharpe ratio calculator", "Sortino ratio calculator", "Mutual funds", "SIP calculator"]);
     for (const l of links) { expect(l.className).toMatch(/ui-btn/); expect(l.querySelector("svg")).toBeTruthy(); }
     expect(links[1].getAttribute("aria-current")).toBe("page");
     expect(links[0].getAttribute("href")).toMatch(/^\/sharpe-ratio-calculator\?k=r&f=12&y=5&d=1%2C-2%2C3/);
@@ -328,9 +328,9 @@ describe("task #487 sections 9 and 10: methodology, disclaimer and questions", (
 });
 
 describe("task #487: the Sharpe page, the same way", () => {
-  it("has Understanding the Sharpe Ratio with its own six steps, its own (i), its own method tips, and still gives 0.4755", () => {
+  it("has Understanding the Sharpe ratio with its own six steps, its own (i), its own method tips, and still gives 0.4755", () => {
     page("sharpe");
-    expect(within(guide()).getByRole("heading", { level: 2 }).textContent).toBe("Understanding the Sharpe Ratio");
+    expect(within(guide()).getByRole("heading", { level: 2 }).textContent).toBe("Understanding the Sharpe ratio");
     const steps = [...guide().querySelectorAll("ol.rrc-steps > li p")].map((p) => p.textContent);
     expect(steps[2]).toBe("Enter the risk-free rate, as a yearly figure.");
     expect(steps[3]).toBe("Choose the standard deviation method: sample (n − 1) or population (n) (under Advanced options).");
@@ -338,7 +338,7 @@ describe("task #487: the Sharpe page, the same way", () => {
     expect(screen.getByRole("button", { name: "What is Population (n)?" })).toBeTruthy();
     expect(res().querySelector(".rrc-val")!.textContent).toBe("0.4755");
     expect(res().querySelector(".rrc-m-card.key")!.textContent).toContain("Standard deviation a month");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sharpe Ratio Calculator");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Sharpe ratio calculator");
     expect(within(screen.getByRole("navigation", { name: "Risk-adjusted return calculators and related pages" })).getAllByRole("link")[0].getAttribute("aria-current")).toBe("page");
   });
 });

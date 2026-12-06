@@ -5,7 +5,7 @@
 //     with the period and source of every figure. A figure FinLit does not have is never guessed: the answer says plainly that it is not held.
 // Nothing here advises: figures are described, never judged as a reason to buy or sell.
 import { apiGet } from "./api";
-import { capSize, cr, dateIN, MINUS, nf } from "./format";
+import { capSize, cr, dateIN, MINUS, nf, dateFormat } from "./format";
 import suggestions from "../content/questionSuggestions.json";
 import { STARTERS, SECOND } from "./questionBank";
 import { RETIRED_SCORE_ANSWER, asksRetiredScore } from "./retiredScore";
@@ -72,7 +72,7 @@ const trendWord = (xs: { v: number }[]) => {
 const latest = (r: J, key: string): { value: number; period: string } | null => (isNum(r?.latest?.[key]?.value) ? r.latest[key] : null);
 const basis = (fin: J) => (fin?.meta?.statement === "standalone" ? "standalone" : "consolidated");
 const srcFin = (fin: J, kind = "statements") => `Source: FinLit, the company's ${basis(fin)} ${kind}.`;
-const priceAsOf = (s: J) => { const a = s?.quote?.asOf; return a ? new Date(a).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }) : null; };
+const priceAsOf = (s: J) => { const a = s?.quote?.asOf; return a ? dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }).format(new Date(a)) : null; };
 const notHeld = (what: string, sym: string, to: string, label: string): Answer => ({ text: `FinLit does not have ${what} for ${sym} yet, so this cannot be answered from its data. ${COMPANY_DISCLAIMER}`, link: { to, label } });
 const out = (lines: (string | number | false | null | undefined)[], link?: Answer["link"]): Answer => ({ text: [...lines.filter((l): l is string => typeof l === "string" && l.length > 0), COMPANY_DISCLAIMER].join("\n"), link });
 const cagr = (a: number, b: number, years: number) => (a > 0 && b > 0 && years > 0 ? (Math.pow(b / a, 1 / years) - 1) * 100 : null);

@@ -10,11 +10,12 @@ import { aggOf, pfOf, rowsOf, type BuyFig, type SaleFig } from "../lib/ledger";
 import { DEFAULT_PF, type Holding } from "../lib/portfolio";
 import type { LotsProps } from "./HoldingCells";
 import { inr, qf, sinr, tone } from "./money";
+import { dateFormat } from "../lib/format";
 import "./add-shares.css";
 
 const today = () => new Date().toISOString().slice(0, 10);
 const plural = (n: number, w: string) => `${qf(n)} ${w}${n === 1 ? "" : "s"}`;
-const dfmt = (d?: string) => (d ? new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "no date");
+const dfmt = (d?: string) => (d ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(d + "T00:00:00")) : "no date");
 
 /** The live dialog (acc-dlg) with focus kept inside, Esc to close and focus given back to the opener. */
 function Win({ title, sub, logo, wide, onClose, children, first = "input, select, button.go" }: { title: ReactNode; sub?: ReactNode; logo?: ReactNode; wide?: boolean; onClose: () => void; children: ReactNode;

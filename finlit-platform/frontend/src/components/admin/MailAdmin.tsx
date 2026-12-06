@@ -10,6 +10,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend, apiUrl } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
+import { dateFormat } from "../../lib/format";
 import "../../styles/mailadmin.css";
 
 type Campaign = { id: number; subject: string; body: string; why: string; button_text: string | null; button_url: string | null; format?: Format | null; from_name?: string | null; from_address?: string | null; created_at: string;
@@ -362,7 +363,7 @@ function Sent({ c, errors, onChange }: { c: Campaign; errors: Summary["errors"];
   const day = new Date(c.created_at);
   return (
     <div className="mla-camp">
-      <div className="mla-camp-h"><b>{c.subject}</b><span className="faint">{isNaN(+day) ? "" : day.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span></div>
+      <div className="mla-camp-h"><b>{c.subject}</b><span className="faint">{isNaN(+day) ? "" : dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(day)}</span></div>
       <dl className="mla-counts">
         <div><dt>Sent</dt><dd>{nf(c.sent)}</dd></div>{c.queued > 0 && <div><dt>Still to go</dt><dd>{nf(c.queued)}</dd></div>}
         <div><dt>Failed</dt><dd className={c.failed ? "bad" : ""}>{nf(c.failed)}</dd></div><div><dt>Skipped (unsubscribed)</dt><dd>{nf(c.skipped)}</dd></div>

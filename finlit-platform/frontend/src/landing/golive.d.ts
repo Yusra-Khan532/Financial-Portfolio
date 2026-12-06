@@ -12,6 +12,8 @@ export type GoLiveOptions = {
   combinedCard?: boolean;
   /** task #436: whether plan prices show; leave it out to follow FL_PRICES_LIVE (the landing page), /plans passes true and keeps its prices */
   pricesLive?: boolean;
+  /** task #542 (item 15): a signed-in member's start buttons read "Go to dashboard" and go there instead of to sign-up */
+  signedIn?: boolean;
 };
 /** Task #436: the one switch for the landing page's plan prices; false shows "Coming soon" until payments open. */
 export const FL_PRICES_LIVE: boolean;

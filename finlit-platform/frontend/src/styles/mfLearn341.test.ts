@@ -9,8 +9,10 @@ const css = readFileSync(join(__dirname, "mf341.css"), "utf8").replace(/\/\*[\s\
 
 describe("Mutual funds page, bottom (task #341 PR E)", () => {
   it("the nine cards, each once, in the three groups the reference shows", () => {
-    const groups = [...page.matchAll(/<h3 className="mf-ng-h" id="mf-ng-\d"><i aria-hidden="true">\d<\/i>([^<]+)<\/h3>/g)].map((m) => m[1]);
-    expect(groups).toEqual(["Understanding returns", "Understanding Mutual Fund Scores", "Fund data and methodology"]);
+    // task #542 (item 108): the step number is drawn in its own circle from data-step, so the heading's text is the title alone ("1Understanding returns" before)
+    const groups = [...page.matchAll(/<h3 className="mf-ng-h" id="mf-ng-(\d)" data-step=\{(\d)\}>([^<]+)<\/h3>/g)].map((m) => [m[1], m[2], m[3]]);
+    expect(groups).toEqual([["1", "1", "Understanding returns"], ["2", "2", "Understanding mutual fund scores"], ["3", "3", "Fund data and methodology"]]);
+    expect(css).toMatch(/\.mf-list \.mf-ng-h::before \{ content: attr\(data-step\);[^}]*border-radius: 50%/);
     const titles = [...page.matchAll(/<NoteCard title="([^"]+)"/g)].map((m) => m[1]);
     expect(titles).toEqual(["Returns", "Return and cost bands", "ELSS", "Mutual Fund Score", "The 5-check checklist", "Fund size bands", "Fund size and expense ratio", "Older schemes", "Source"]);
     expect(page).toContain("      <h4>{title}</h4>");

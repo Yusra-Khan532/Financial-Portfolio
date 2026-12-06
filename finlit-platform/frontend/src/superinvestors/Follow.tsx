@@ -6,6 +6,7 @@ import { ApiError, apiGet, apiSend } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { PrismTag, Ret } from "./parts";
 import type { Move, Prism } from "./types";
+import { dateFormat } from "../lib/format";
 
 type Prefs = Record<"new" | "added" | "reduced" | "exited", boolean>;
 export type FollowState = { follows: string[]; prefs: Prefs; feed: { title: string; body: string; link: string; at: string }[]; note: string };
@@ -75,7 +76,7 @@ export function FollowingAlerts({ f, names }: { f: ReturnType<typeof useFollows>
           {s.follows.length ? <span className="sx-mini">{s.follows.map((k) => <button key={k} type="button" className="sx-fol" aria-pressed aria-label={`Stop following ${names[k] ?? k}`} onClick={() => f.toggle(k, false)}>{names[k] ?? k} ×</button>)}</span>
             : <span className="sx-ts">No one yet.</span>}</div>
         <div><h3 className="sx-h3">Latest alerts</h3>
-          {s.feed.length ? <ul className="sx-feed">{s.feed.map((a) => <li key={a.at + a.title}><Link to={a.link}>{a.title}</Link><time dateTime={a.at}>{new Date(a.at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</time></li>)}</ul>
+          {s.feed.length ? <ul className="sx-feed">{s.feed.map((a) => <li key={a.at + a.title}><Link to={a.link}>{a.title}</Link><time dateTime={a.at}>{dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(a.at))}</time></li>)}</ul>
             : <p className="sx-note">No alert yet. They arrive when a company files a new shareholding pattern that changes a followed investor's stake.</p>}</div>
       </div>}
     </section>

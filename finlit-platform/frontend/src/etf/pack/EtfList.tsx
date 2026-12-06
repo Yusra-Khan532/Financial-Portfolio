@@ -10,7 +10,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { Tip } from "../../components/sectors/pack/Common";
-import { num } from "../../lib/format";
+import { num, dateFormat } from "../../lib/format";
 import { FrozenTable, ShowAll, andList, capRows, type CapRule } from "../../portfolio/shared";
 import { Section } from "../../portfolio/kit/KitSection";
 import { betaWindowText } from "../../lib/etfKeyFigs";
@@ -28,7 +28,7 @@ const pc = (x: number | null | undefined, d = 1) => (x == null ? "–" : `${x < 
 const b2 = (x: number | null | undefined) => (x == null ? "–" : num(x));   // task #390 (file 39 C3): "−0.04", never a hyphen
 const rupee = (v: number | null | undefined) => (v == null ? "–" : "₹" + v.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 const cr = (v: number | null | undefined) => (v == null ? null : (v / 1e7).toLocaleString("en-IN", { maximumFractionDigits: 1, minimumFractionDigits: 1 }));
-const shortDay = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+const shortDay = (iso: string) => dateFormat({ day: "numeric", month: "short" }).format(new Date(iso + "T00:00:00"));
 const house = (h: string | null | undefined) => (h || "").replace(/\s+mutual\s+fund$/i, "");
 const Dash = ({ why }: { why?: string | null }) => <span className="pf-dash" title={why || undefined} aria-label={why ? `Not shown. ${why}` : "Not available"} tabIndex={why ? 0 : undefined}>–</span>;
 const Ret = ({ v, why }: { v: number | null | undefined; why?: string | null }) => (v == null ? <Dash why={why} /> : <span className={v > 0 ? "sp-good" : v < 0 ? "sp-red" : ""}>{sp(v)}</span>);
@@ -119,7 +119,7 @@ export function EtfsTable({ d, rk, rows, lots, view, sort, setSort, tools, actio
   const own = rk?.own?.list;
   return (
     <Section id="etp-etfs" title="Your ETFs" help="Each ETF in your list: what it tracks, its price returns and cost, how it trades against its NAV, and its risk against the Nifty 500." how="Pick a view on the right; click a heading to sort, again to reverse. A TWICE tag: two ETFs follow the same index."
-      sub={`${d.count} ${d.count === 1 ? "ETF" : "ETFs"} · ${d.limit} on your plan.${d.asOf ? ` Prices of ${new Date(d.asOf + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}.` : ""} Click a column heading to sort.`}>
+      sub={`${d.count} ${d.count === 1 ? "ETF" : "ETFs"} · ${d.limit} on your plan.${d.asOf ? ` Prices of ${dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(d.asOf + "T00:00:00"))}.` : ""} Click a column heading to sort.`}>
       <div id="etp-zone">
       {tools}
       {!xs.length && <p className="sp-note" role="status">No ETF in your list matches the search and filters. Clear filters to see all {d.count}.</p>}
@@ -145,7 +145,7 @@ export function EtfsTable({ d, rk, rows, lots, view, sort, setSort, tools, actio
       {view === "risk" && <Frame label="risk of each ETF"><table className="sp-tb mff-t kit-grid">
         <thead><tr className="mff-groups"><th colSpan={2} /><th colSpan={2} className="mff-gh mff-div">3 years</th><th colSpan={2} className="mff-gh mff-div">Against the Nifty 500, 1 year</th><th className="mff-gh mff-div">Share</th></tr><tr>{cols.map((c, i) => th(c, i === 2 || i === 4 || i === 6))}</tr></thead>
         <tbody>{shownRows.map((e) => { const r = by.get(e.symbol); return <tr key={e.symbol}>{etfCell(e)}
-          <td className="r mff-div">{pc(r?.swing)}</td><td className="r sp-red">{r?.worstFall == null ? "–" : pc(r.worstFall)}{r?.years != null && r.years < 2.95 && r.from ? <small className="mfp-sub">since {new Date(r.from + "T00:00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" })}</small> : null}</td>
+          <td className="r mff-div">{pc(r?.swing)}</td><td className="r sp-red">{r?.worstFall == null ? "–" : pc(r.worstFall)}{r?.years != null && r.years < 2.95 && r.from ? <small className="mfp-sub">since {dateFormat({ month: "short", year: "numeric" }).format(new Date(r.from + "T00:00:00"))}</small> : null}</td>
           <td className="r mff-div">{r?.compared === false ? <span className="sp-note">Not compared</span> : r?.betaPast == null ? <span className="sp-note">{r?.betaWhy ?? "Under a year"}</span> : <><b>{b2(r.betaPast)}</b> {r.band && <span className={"mff-rd r-" + r.band.key}>{r.band.word}</span>}<small className="mfp-sub etp-win">{betaWindowText(r.betaWindow)}</small></>}</td>
           <td className="r">{r?.explained == null ? "–" : `${r.explained}%`}</td><td className="r mff-div">{r?.riskShare == null ? "–" : `${r.riskShare.toFixed(1)}%`}</td></tr>; })}</tbody>
         <tfoot><tr><th scope="row" colSpan={2}>Your list</th><td className="r">{pc(rk?.list.swing)}<small className="mfp-sub">3 years</small></td><td className="r sp-red">{pc(rk?.list.worstFall)}<small className="mfp-sub">3 years</small></td>

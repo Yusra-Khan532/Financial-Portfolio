@@ -23,6 +23,7 @@ import type { Band, EtfPortfolio, EtfRisk, Inside } from "../../lib/etfPortfolio
 import { live } from "../../lib/etfTop";
 import { benchText, benchWindow, betaWindowText, swingCheck } from "../../lib/etfKeyFigs";
 import type { ReactNode } from "react";
+import { dateFormat } from "../../lib/format";
 import "../../portfolio/pack/risk-pack.css";
 import "../../mf/pack/mf-risk389.css";
 import "./etf390.css";
@@ -39,7 +40,7 @@ const Chip = ({ band }: { band: Band | null | undefined }) => (band ? <span clas
 const BAR = ["#1f6b6b", "#b8892f", "#2E7D57", "#8fa8a6", "#B4362B", "#6b5ea8"];
 const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen"];
 const num = (n: number) => NUM[n] ?? String(n);
-const day = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const day = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00"));
 const TYPE_ORDER = ["indian", "gold", "silver", "abroad", "debt", "liquid"];
 const TYPE_LINE: Record<string, string> = { gold: "moves on the gold price", silver: "moves on the silver price", abroad: "moves on markets abroad", debt: "moves on interest rates", liquid: "overnight rate, counts as 0" };
 type P = { rk: EtfRisk; d: EtfPortfolio; ins?: Inside; value?: { now: number; name?: string } | null };
@@ -302,7 +303,7 @@ export function EachEtfSection({ rk, d, ins }: P) {
         <SortHead id="share" label="Share of risk" num sort={sort} /><SortHead id="notes" label="What stands out" sort={sort} /></tr></thead>
         <tbody>{c.shown.map((e) => <tr key={e.symbol}><th scope="row">{e.symbol}<small className="mfp-sub">{row(e.symbol)?.tracks.label}</small></th>
           <td>{e.compared === false ? <span className="sp-note">Not compared</span> : e.betaPast == null ? <span className="sp-note">Under a year</span> : <><b>{b2(e.betaPast)}×</b> <Chip band={e.band} /><small className="mfp-sub etp-win">{betaWindowText(e.betaWindow)}</small></>}</td>
-          <td className="r">{pc(e.swing)}</td><td className="r sp-red">{sp(e.worstFall)}{e.years != null && e.years < 2.95 && e.from ? <small className="mfp-sub">since {new Date(e.from + "T00:00:00").toLocaleDateString("en-IN", { month: "short", year: "numeric" })}</small> : null}</td>
+          <td className="r">{pc(e.swing)}</td><td className="r sp-red">{sp(e.worstFall)}{e.years != null && e.years < 2.95 && e.from ? <small className="mfp-sub">since {dateFormat({ month: "short", year: "numeric" }).format(new Date(e.from + "T00:00:00"))}</small> : null}</td>
           <td className="r">{sp(row(e.symbol)?.premium, 2)}</td><td className="r">{pc(e.riskShare)}</td><td>{standsOut(e, d, ins)}</td></tr>)}</tbody></table></Scroll>
       {c.capped && <ShowAll n={rk.etfs.length} noun="ETF" open={open} onToggle={() => setOpen(!open)} controls="etp-each-t" />}
       <p className="sp-note">"What stands out" describes the figures; it is not advice.</p>

@@ -302,7 +302,7 @@ function CostsPanel({ d, names }: { d: HeadToHead; names: Names }) {
 // ================================================================================================ the page
 
 export function FundHeadToHead() {
-  useDocTitle("Fund Compare", "Two mutual funds of the same category, head to head over 1, 3, 5 or 10 years: returns, risk, consistency and costs, each against the category average. Information only.");
+  useDocTitle("Fund compare", "Two mutual funds of the same category, head to head over 1, 3, 5 or 10 years: returns, risk, consistency and costs, each against the category average. Information only.");
   const [sp, setSp] = useSearchParams();
   const s = useMemo(() => parseH2H(sp), [sp]);
   const cats = useCompareCategories();

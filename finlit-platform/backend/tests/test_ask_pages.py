@@ -94,7 +94,7 @@ async def test_india_economy_gives_each_reading_with_its_period_and_publisher_no
 
 
 # ------------------------------------------------------------------------------------------------ Glossary
-@pytest.mark.parametrize("q, want", [("ROCE", "Return on Capital Employed (ROCE)"), ("finlit prism", "FinLit Prism"), ("Mutual Fund Score", "Mutual Fund Score")])
+@pytest.mark.parametrize("q, want", [("ROCE", "Return on capital employed (ROCE)"), ("finlit prism", "FinLit Prism"), ("Mutual Fund Score", "Mutual Fund Score")])
 async def test_glossary_answers_in_the_glossarys_own_words(q, want):
     _, out = await run(Gw({}), "lookup_glossary", {"term": q})
     terms = out["data"]["terms"]
@@ -260,7 +260,7 @@ def test_each_answer_links_the_finlit_pages_it_read_once_each_at_most_four():
     links = P.page_links([("get_company_card", {"symbol": "RELIANCE"}), ("get_finlit_prism", {"symbol": "reliance"}), ("get_company_card", {"symbol": "RELIANCE"}),
                           ("read_company_document", {"symbol": "RELIANCE"}), ("get_india_economy", {}), ("lookup_glossary", {"term": "P/E"})])
     assert links == [{"to": "/stocks/RELIANCE", "label": "RELIANCE company report"}, {"to": "/prism/RELIANCE", "label": "FinLit Prism report: RELIANCE"},
-                     {"to": "/documents", "label": "Documents"}, {"to": "/macro", "label": "India economy"}]
+                     {"to": "/documents", "label": "Annual reports & presentations"}, {"to": "/macro", "label": "India economy"}]
     assert P.page_links([("get_superinvestors", {}), ("screen_by_finlit_score", {}), ("screen_by_finlit_score", {"score": "iq"}),
                          ("get_fii_dii_flows", {})]) == [{"to": "/superinvestors", "label": "Superinvestor portfolios"},
                                                          {"to": "/advanced-score-screener", "label": "Advanced stock screener"},

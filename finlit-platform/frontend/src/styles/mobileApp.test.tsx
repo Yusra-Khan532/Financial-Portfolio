@@ -129,7 +129,8 @@ describe("the Menu sheet", () => {
     expect(screen.getByRole("link", { name: "Create a free account" })).toBeTruthy();
     expect(screen.getByRole("switch", { name: /Dark theme/ })).toBeTruthy();
     expect(screen.getByRole("switch", { name: /Tools button/ }).getAttribute("aria-checked")).toBe("true");
-    for (const g of MENU) for (const it of g.items) expect(d.querySelector(`a[href="${it.to}"]`), it.to).toBeTruthy();
+    for (const g of MENU) for (const it of g.items) if (it.to !== "/blog") expect(d.querySelector(`a[href="${it.to}"]`), it.to).toBeTruthy();
+    expect(d.querySelector('a[href="/blog"]'), "task #542 item 4: no Blog link before the first post").toBeNull();
     expect(d.textContent).toContain("Desktop site");
     expect(d.textContent).toContain("not investment advice");
   });

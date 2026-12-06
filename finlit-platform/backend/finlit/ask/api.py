@@ -45,6 +45,7 @@ from . import followup  # task #349 PR 5: follow-ups keep the figures the earlie
 from . import blueprints, shape, variant   # the answer style v2 (blueprints), the shape check, and its console switch
 from . import engine as engines   # Claude or ChatGPT (Console > FinLit AI > Engine)
 from . import guard, qbank         # task #538: the team's question bank (the note by bucket, intent and data code) and the secrets guard
+from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
 log = logging.getLogger("finlit.ask")
 router = APIRouter(prefix="/api/ask", tags=["ask"])
@@ -333,11 +334,11 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     took = not (checking or free_redo)                # a summary or question was taken from the month's allowance (given back on a failure)
     n = await quota.take(store.pool, ctx.user_id, cap, month, kind) if took else await quota.used(store.pool, ctx.user_id, month, kind)
     if n is None and kind == "summary":
-        nxt = quota.next_month(month).strftime("%d %b %Y")
+        nxt = day_text(quota.next_month(month))
         raise fail(429, "quota_used", f"You have used all {cap} AI summaries of this month. They renew on {nxt}. Your FinLit AI questions are counted "
                    "separately.", **quota.status(cap, cap, month))
     if n is None:
-        nxt = quota.next_month(month).strftime("%d %b %Y")
+        nxt = day_text(quota.next_month(month))
         more = " Gold includes 100 a month." if ctx.plan == "silver" else ""
         raise fail(429, "quota_used", f"You have used all {cap} FinLit AI questions of your plan this month. They renew on {nxt}.{more}",
                    **quota.status(cap, cap, month))

@@ -13,7 +13,7 @@ import { Icon } from "../lib/icons";
 import { useUI } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
 import { apiGet, useSection, type ApiError, type Financials, type Glossary } from "../lib/api";
-import { nf } from "../lib/format";
+import { nf, dateFormat, fmtDate } from "../lib/format";
 import { around, enterpriseValue, expectedValue, fairValue, growthMarginGrid, marketEv, missScenarios, priceOf, scenario, solve, terminalShare, tornado, upsideScenarios, validateInputs, type Miss, type RvInputs, type SolveMode } from "../lib/reverseVal";
 import "../styles/dcf.css";   // the company search bar and its result list are the DCF page's (task #111): this page showed them unstyled when opened first
 import "../styles/reverse.css";
@@ -29,7 +29,7 @@ const MODES: { id: SolveMode; label: string; field: keyof RvInputs }[] = [
 ];
 const num = (s: string) => { const t = s.replace(/[,\s%x]/g, ""); return t === "" ? NaN : Number(t); };
 const f1 = (v: number | null | undefined, d = 1) => (v == null || !Number.isFinite(v) ? "—" : (v < 0 ? "−" : "") + nf(Math.abs(v), d));
-const dayText = (iso: string) => { const d = new Date(iso.slice(0, 10) + "T00:00:00Z"); return Number.isNaN(d.getTime()) ? iso.slice(0, 10) : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
+const dayText = (iso: string) => { const d = new Date(iso.slice(0, 10) + "T00:00:00Z"); return Number.isNaN(d.getTime()) ? iso.slice(0, 10) : dateFormat({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d); };
 const rs = (v: number | null | undefined, d = 0) => (v == null || !Number.isFinite(v) ? "—" : (v < 0 ? "−₹" : "₹") + nf(Math.abs(v), d));
 const cagr = (a: number, b: number, n: number) => (a > 0 && b > 0 && n > 0 ? (Math.pow(b / a, 1 / n) - 1) * 100 : null);
 const last = (xs: (number | null)[]) => { for (let i = xs.length - 1; i >= 0; i--) if (xs[i] != null) return i; return -1; };
@@ -105,12 +105,12 @@ const METHOD = ["Revenue grows at the rate you set (or fades towards a long-run 
 type NavItem = { id: string; label: string; short: string; icon: string; sel: string; need: "company" | "solved"; about: string };
 const NAV: NavItem[] = [
   { id: "as", label: "Assumptions", short: "Inputs", icon: "pencil", sel: ".rv-as", need: "company", about: "Choose what to solve for and set growth, margin, exit multiple, discount rate and the other inputs. Each field shows the company's own history beside it." },
-  { id: "res", label: "Required Growth", short: "Required", icon: "growth", sel: ".rv-res", need: "company", about: "The answer: the revenue growth (or margin, multiple or return, if you solve for that) today's price needs, then how it compares with the company's own record and the implied return." },
-  { id: "miss", label: "Miss Scenarios", short: "Misses", icon: "decline", sel: ".rv-miss", need: "solved", about: "How the value per share and the return change if growth, margin, the exit multiple or the discount rate comes in below (or above) what the price needs." },
-  { id: "torn", label: "Price Drivers", short: "Drivers", icon: "bars", sel: ".rv-torn", need: "solved", about: "Which assumption the value depends on most: one shock at a time, ranked by how far it moves the value per share." },
-  { id: "ev", label: "Weighted Outcome", short: "Weighted", icon: "balance", sel: ".rv-ev", need: "solved", about: "A value per share weighted by how likely you think each case is. The weights are yours; the tool does not know the odds." },
-  { id: "gr", label: "Sensitivity Grid", short: "Grid", icon: "grid", sel: ".rv-gr", need: "solved", about: "Value per share for each pair of revenue growth and final EBITDA margin, with the cell the price needs outlined." },
-  { id: "dr", label: "Save & Export", short: "Export", icon: "download", sel: ".rv-dr", need: "company", about: "Every assumption with its source and date, a link that opens this exact view, and the working as a CSV." },
+  { id: "res", label: "Required growth", short: "Required", icon: "growth", sel: ".rv-res", need: "company", about: "The answer: the revenue growth (or margin, multiple or return, if you solve for that) today's price needs, then how it compares with the company's own record and the implied return." },
+  { id: "miss", label: "Miss scenarios", short: "Misses", icon: "decline", sel: ".rv-miss", need: "solved", about: "How the value per share and the return change if growth, margin, the exit multiple or the discount rate comes in below (or above) what the price needs." },
+  { id: "torn", label: "Price drivers", short: "Drivers", icon: "bars", sel: ".rv-torn", need: "solved", about: "Which assumption the value depends on most: one shock at a time, ranked by how far it moves the value per share." },
+  { id: "ev", label: "Weighted outcome", short: "Weighted", icon: "balance", sel: ".rv-ev", need: "solved", about: "A value per share weighted by how likely you think each case is. The weights are yours; the tool does not know the odds." },
+  { id: "gr", label: "Sensitivity grid", short: "Grid", icon: "grid", sel: ".rv-gr", need: "solved", about: "Value per share for each pair of revenue growth and final EBITDA margin, with the cell the price needs outlined." },
+  { id: "dr", label: "Save & export", short: "Export", icon: "download", sel: ".rv-dr", need: "company", about: "Every assumption with its source and date, a link that opens this exact view, and the working as a CSV." },
 ];
 const NAV_TOP = 64;   // the site header's height: the bar sticks just under it
 const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -445,7 +445,7 @@ export function ReverseValuationPage() {
                   <span className="sr-only" aria-live="polite">{saved ? "The working was downloaded as a CSV file." : copied ? "The link to this view was copied." : ""}</span></div>
                 <details><summary>Every assumption, its source and the date</summary>
                   <div className="tw"><table><thead><tr><th>Input</th><th className="r">Value</th><th>Source</th></tr></thead><tbody>
-                    <tr><th scope="row">Price</th><td className="r">{rs(price, 2)}</td><td>Latest price{c?.priceAsOf ? `, ${c.priceAsOf.slice(0, 10)}` : ""}</td></tr>
+                    <tr><th scope="row">Price</th><td className="r">{rs(price, 2)}</td><td>Latest price{c?.priceAsOf ? `, ${fmtDate(c.priceAsOf.slice(0, 10))}` : ""}</td></tr>
                     <tr><th scope="row">Market value</th><td className="r">{rs(c?.marketCap ?? null)} Cr</td><td>Price times shares</td></tr>
                     <tr><th scope="row">Net debt</th><td className="r">{rs(inputs.netDebt)} Cr</td><td>Borrowings less cash{c?.netDebt.period ? `, ${c.netDebt.period}` : ""}; leases are not added</td></tr>
                     <tr><th scope="row">Shares</th><td className="r">{f1(inputs.shares, 2)} crore</td><td>Diluted where reported</td></tr>

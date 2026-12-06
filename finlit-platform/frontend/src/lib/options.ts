@@ -1,6 +1,6 @@
 // Option chain (Gold): the shapes /api/options sends and the small pure helpers the page formats them with. Every figure (PCR, max pain,
 // OI change, build-up, ATM, ITM) is worked out by the server (backend/finlit/options.py); nothing here recomputes or rounds it differently.
-import { MINUS, nf } from "./format";
+import { MINUS, nf, dateFormat } from "./format";
 
 export type Buildup = "long_buildup" | "short_buildup" | "short_covering" | "long_unwinding";
 export type Side = {
@@ -83,7 +83,7 @@ export function matchUnderlyings<T extends { key: string; name: string }>(list: 
 export function istTime(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) + " IST";
+  return dateFormat({ timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(d) + " IST";
 }
 
 /** How old the data is, in words: "12 s", "4 min", "3 h", "2 days". */

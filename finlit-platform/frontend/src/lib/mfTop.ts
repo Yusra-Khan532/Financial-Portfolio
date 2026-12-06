@@ -4,6 +4,7 @@
 import type { KeyCard } from "./equityTop";
 import { typeOf, type Holding, type MfSpread } from "./mfPortfolio";
 import { mixName, shortFund, type MfRisk } from "./mfPack";
+import { dateFormat } from "./format";
 
 
 export type MfTab = "funds" | "mix" | "risk";
@@ -75,7 +76,7 @@ export function partsAverage(all: Holding[]): { k: (typeof PARTS)[number][0]; la
 /** Task #389 (Top 6, Data as of): the NAV dates of the funds, newest first ("23 Nov", "20 Nov"), from each row's own NAV date. */
 export function navDates(hs: Holding[]): string[] {
   const ds = [...new Set(hs.map((h) => h.navDate).filter((d): d is string => !!d))].sort().reverse();
-  return ds.map((d) => new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" }));
+  return ds.map((d) => dateFormat({ day: "numeric", month: "short" }).format(new Date(d + "T00:00:00")));
 }
 
 // ------------------------------------------------------------------------------------------------ Key figures, one row per tab

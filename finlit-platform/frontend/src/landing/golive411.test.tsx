@@ -45,7 +45,7 @@ const PACK_COMBINED: Record<string, string> = {
   "DCF valuation calculator": "N", "Reverse valuation": "N", "Profit and revenue forecasting": "N", "P/E, EPS & PEG calculator": "Y", "SIP calculator": "Y", "Sharpe ratio calculator": "Y", "Sortino ratio calculator": "Y", "Stress Lab": "N",
   "All my investments": "Y", "Equity portfolio": "50 stocks", "MF portfolio": "30 funds", "ETF portfolio": "Y", "Watchlists": "3 lists", "Alerts": "20 a week",
   "Dashboard": "Full", "Sector Pulse": "N", "Sector Rotation": "N", "Market events & index": "N", "FII & DII flows and India economy": "Y", "Results": "N",
-  "Concall Monitor": "Y", "IPOs": "Y", "News & filings": "Y",
+  "Concall monitor": "Y", "IPOs": "Y", "News & filings": "Y",
   "Glossary & guides": "Y", "Insights & blog": "Y", "Discussion forums": "Y", "FinLit AI": "60 questions a month", "Browser extension": "N", "Connect AI assistants": "N",
 };
 
@@ -94,7 +94,7 @@ describe("task #411: the markup", () => {
     expect(fund.textContent).toMatch(/higher = lower risk/);
     expect([...tech.querySelectorAll(".nx-th b")].map((b) => b.textContent)).toEqual(["+46", "−32"]);
     expect(tech.querySelector(".nx-al-b")!.textContent).toBe("Bounce in a downtrend");
-    expect(pz.querySelector(".lp-sh-cap")!.textContent).toBe("From the live report · Reliance Industries, 22 Nov 2026 · an example, not a recommendation");
+    expect(pz.querySelector(".lp-sh-cap")!.textContent).toBe("From the report of 22 Nov 2026 · Reliance Industries · an example, not a recommendation");   // task #542 line 149
   });
   it("the Mutual Fund Score is built on the page: ring 59 (a whole number), rank, four rows to light up, four facts and the caption", () => {
     const { container } = render(<GoLiveMarkup tour={TOUR} />);
@@ -105,7 +105,7 @@ describe("task #411: the markup", () => {
     expect([...mf.querySelectorAll(".nx-mbar")].map((r) => [r.getAttribute("data-hl"), r.querySelector("b")!.textContent, r.querySelector("em")!.textContent]))
       .toEqual([["performance", "40.2", "Weak"], ["risk", "86.6", "Strong"], ["cost", "71.5", "Strong"], ["quality", "41.0", "Weak"]]);
     expect([...mf.querySelectorAll(".nx-facts dd")].map((d) => d.textContent)).toEqual(["63% of the group", "53.1", "35 funds, same category and plan", "63 months"]);
-    expect(mf.querySelector(".lp-sh-cap")!.textContent).toMatch(/^From the live fund page · .* · an example, not a recommendation$/);
+    expect(mf.querySelector(".lp-sh-cap")!.textContent).toMatch(/^From the fund page of \d{1,2} [A-Z][a-z]{2} \d{4} · .* · an example, not a recommendation$/);   // task #542 line 149: the date first, then the name
   });
   it("no picture of the old shots/ folder is named anywhere, and the folder is gone", () => {
     for (const f of ["GoLiveMarkup.tsx", "golive.js", "golive.css", "goliveData.js"]) expect(src(f), f).not.toMatch(/golive\/shots|shots\/(x\/)?(p|mfs)-/);
@@ -211,7 +211,7 @@ describe("task #411: the plans table", () => {
     expect(tabs.map((b) => b.textContent)).toEqual(["Free", "Gold", "Platinum", "MF + ETF", "Equity", "Combined"]);
     act(() => { (tabs[5] as HTMLElement).click(); });
     const pv = container.querySelector(".lq-pv")!;
-    expect(pv.querySelector(".lq-pv-w")!.textContent).toBe("Equity Portfolio + Mutual Fund + ETF, plus five tools from Gold");
+    expect(pv.querySelector(".lq-pv-w")!.textContent).toBe("Equity portfolio + mutual funds + ETFs, plus five tools from Gold");
     expect(pv.textContent).toContain("30 of 43 tools.");
     expect(pv.textContent).toContain("₹375");
     expect((container.querySelector(".lq-bar .lq-key") as HTMLElement).style.visibility).toBe("");

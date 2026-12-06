@@ -74,10 +74,10 @@ describe("task #460: every MCX commodity on the markets page", () => {
     expect(document.querySelector(".mcx-hist .pm-chart svg")).toBeTruthy();                    // the stock page's price chart
     expect(screen.getAllByRole("button", { name: "Candles" }).length).toBeGreaterThan(0);
     const text = document.querySelector(".mcx-hist")!.textContent!;
-    expect(text).toContain("25 Nov 26 to 27 Nov 26");
-    expect(text).toContain("Latest close ₹12,748.50 on 27 Nov 26 (GOLD FEB FUT)");
+    expect(text).toContain("25 Nov 2026 to 27 Nov 2026");
+    expect(text).toContain("Latest close ₹12,748.50 on 27 Nov 2026 (GOLD FEB FUT)");
     expect(text).toContain("continuous near-month series");
-    expect(text).toContain("Contract changes: 26 Nov 26 to GOLD FEB FUT.");
+    expect(text).toContain("Contract changes: 26 Nov 2026 to GOLD FEB FUT.");
     fireEvent.click(screen.getAllByRole("button", { name: "3 years" })[0]);
     await vi.waitFor(() => expect(asked).toContain("/api/commodity-prices/history?code=gold&range=3Y"));
   });
@@ -113,8 +113,8 @@ describe("task #460: every MCX commodity on the markets page", () => {
   });
 
   it("writes chart dates as day, month and year", () => {
-    expect(dayLabel("2026-11-27")).toBe("27 Nov 26");
-    expect(dayLabel("2024-01-02")).toBe("2 Jan 24");
+    expect(dayLabel("2026-11-27")).toBe("27 Nov 2026");
+    expect(dayLabel("2024-01-02")).toBe("2 Jan 2024");   // task #542: a full year after a day
   });
   it("the source line has no stray separator: the label and the status are two items, the status starts with its own words", async () => {
     view();

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../../lib/api";
+import { dateFormat } from "../../lib/format";
 
 type Health = { indicator_code: string; name: string; source_name: string; frequency: string; value: number | null; unit: string; observation_date: string | null; publication_date: string | null; pub_date_basis: string | null; status: string; detail: string | null; rows: number; invalid: number; revised: number };
 type Overview = { config: { version: number; k: number; signalScale: number; minCoverage: number; staleAfterHours: number; note: string }; health: Health[]; versions: { model_version: number; active: boolean; k: number; min_coverage: number; change_note: string; created_by: string; effective_from: string }[];
@@ -10,7 +11,7 @@ type Overview = { config: { version: number; k: number; signalScale: number; min
 type Sens = { sector_code: string; sector: string; indicator_code: string; coefficient: number; weight: number; critical: boolean };
 type Audit = { events: { id: number; at: string; actor: string; action: string; entity_key: string; old_value: unknown; new_value: unknown; model_version: number | null; note: string | null }[] };
 const msg = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.body.status || "Failed" : "Could not reach the server.");
-const ts = (s: string) => new Date(s).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const ts = (s: string) => dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(s));
 const short = (v: unknown) => (v == null ? "—" : JSON.stringify(v).slice(0, 70));
 
 export function MacroAdmin() {

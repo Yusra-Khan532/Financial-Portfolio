@@ -21,6 +21,7 @@ import "../../../styles/table-grid.css";   // the shared grid table (kit-grid / 
 
 const n0 = (v: number) => v.toLocaleString("en-IN");
 import { coTitle, subLine, titleOf } from "../../../lib/companyLabel";
+import { dateFormat } from "../../../lib/format";
 const cr = (v: number | null | undefined) => (v == null ? "–" : Math.abs(v) >= 100 ? n0(Math.round(v)) : v.toFixed(1));
 const tone = (v: number | null | undefined) => (v == null ? "" : v > 0 ? "sp-good" : v < 0 ? "sp-red" : "");
 
@@ -56,7 +57,7 @@ export function ResultsHead({ title, desc, links, view, actions }: { title: stri
 export function KpiTiles({ r }: { r: QResp | undefined }) {
   if (!r?.quarter) return <div className="sx-skel sp-sec" role="status" aria-label="Loading the quarter's figures" />;
   const t = r.totals as VSummary, q = r.quarter;
-  const upd = r.updatedAt ? new Date(r.updatedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }) : null;
+  const upd = r.updatedAt ? dateFormat({ timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(r.updatedAt)) : null;
   return (
     <section className="rs-kpis" aria-label="The quarter so far">
       <div className="rs-tiles">{kpiTiles(t, !!r.locked).map((x) => <div key={x.k} className="ip-tile"><p className="sp-cap">{x.k}{x.help && <Tip text={x.help} label={`About “${x.k}”`} />}</p><b>{x.v}</b><small>{x.sub}</small></div>)}</div>
@@ -76,7 +77,7 @@ export function MonthCalendar({ month, setMonth, days, today, pick, onPick, only
   const cells = Array.from({ length: Math.ceil((pad + nDays) / 7) * 7 }, (_, i) => (i < pad || i >= pad + nDays ? null : new Date(month.getFullYear(), month.getMonth(), i - pad + 1)));
   return (
     <section className="sp-sec" aria-labelledby="rs-cal" id="rsc-cal">
-      <div className="sp-sec-h"><div><h2 id="rs-cal">{month.toLocaleDateString("en-IN", { month: "long", year: "numeric" })}</h2><p className="sp-sub">Board-meeting dates for quarterly results, as announced to the exchanges. Select a day to see its companies.</p></div>
+      <div className="sp-sec-h"><div><h2 id="rs-cal">{dateFormat({ month: "long", year: "numeric" }).format(month)}</h2><p className="sp-sub">Board-meeting dates for quarterly results, as announced to the exchanges. Select a day to see its companies.</p></div>
         <div className="rs-calnav"><label className="sw"><input type="checkbox" checked={onlyMine} onChange={(e) => setOnlyMine(e.target.checked)} /><span aria-hidden="true" /><b>Only my watchlist{mineCount ? ` (${mineCount})` : ""}</b></label>
           <button type="button" className="sp-fbtn" aria-label="Previous month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}>←</button>
           <button type="button" className="sp-fbtn" onClick={() => { const d = new Date(); setMonth(new Date(d.getFullYear(), d.getMonth(), 1)); }}>Today</button>

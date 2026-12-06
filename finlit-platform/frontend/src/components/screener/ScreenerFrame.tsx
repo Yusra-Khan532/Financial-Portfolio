@@ -202,7 +202,7 @@ export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, s
                   <caption className="sr">Companies matching the filters, sorted by {(choices.find((c) => c.key === sort.key)?.label ?? String(sort.key).replace(/_/g, " ")).toLowerCase()}. Select a column heading to sort.</caption>
                   <thead>{groupHead}
                   <tr>
-                    <th scope="col" className="fz1"><span className="sr">Rank. </span><input ref={s.headBox} type="checkbox" checked={s.allOnPage} onChange={s.toggleAll} aria-label="Select all companies on this page" disabled={!pg.view.length} /></th>
+                    <th scope="col" className="fz1"><span className="sxp-n" aria-hidden="true">#</span><span className="sr">Rank</span><input ref={s.headBox} type="checkbox" checked={s.allOnPage} onChange={s.toggleAll} aria-label="Select all companies on this page" disabled={!pg.view.length} /></th>
                     <SortTh s={s} k="name" label="Stock" cls="stick fz3 fz-last" /><SortTh s={s} k="price" label="LTP (₹)" cls="ss-px" /><SortTh s={s} k="market_cap" label="Market cap" cls="ss-mc" />
                     {columnHeads}
                     <th scope="col" className="ss-act"><span className="sr">Actions</span></th></tr></thead>

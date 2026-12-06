@@ -24,6 +24,7 @@ import { dayLabel, fileUrl, filedDay, setSummaryShown, shortDay, summaryBlocks, 
 import { downloadSummaryPdf } from "../lib/summaryPdf";
 import { PAGE_REF, pageItems } from "../lib/pageRefs";
 import { Chips, Dd, Ico, OptList, Sw, type Opt } from "../discovery/Toolbar";
+import { dateFormat } from "../lib/format";
 import "../styles/concall.css";
 import "../discovery/discover.css";
 import "../styles/concall-compact.css";
@@ -42,7 +43,7 @@ const ICON: Record<Panel, ReactNode> = {
   ppt: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H4z M12 15v4 M8 19h8 M8 12l3-3 2 2 3-3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round" /></svg>,
   summary: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>,
 };
-const LABEL: Record<Panel, string> = { ppt: "PPT", summary: "AI Summary" };
+const LABEL: Record<Panel, string> = { ppt: "PPT", summary: "AI summary" };
 
 function useNarrow(px = 640) {
   const [n, setN] = useState(() => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(`(max-width: ${px}px)`).matches);
@@ -121,7 +122,7 @@ function SummaryPanel({ c, mine = false, onHide }: { c: Call; mine?: boolean; on
       <div className="ccm-dl">
         <button type="button" className="btn primary ccm-dl-btn" disabled={pdf === "busy"} onClick={download}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          {pdf === "busy" ? "Preparing the PDF…" : "Download AI Summary"}</button>
+          {pdf === "busy" ? "Preparing the PDF…" : "Download AI summary"}</button>
         <span className="ccm-dl-note">{pdf === "failed" ? "The PDF could not be made just now; try again." : "PDF · the whole summary with its page references"}</span>
       </div>
       <p className="ccm-src">Written by FinLit AI from the {s.source === "transcript" ? "call's transcript" : "investor presentation (no transcript filed yet)"}
@@ -184,7 +185,9 @@ export function CallCard({ c, az = false }: { c: Call; az?: boolean }) {
         </div>
         <div className={"p4-when" + (time ? "" : " none")}>
           {az ? <b title={c.dateNote || undefined}>{shortDay(c.date) || "Date not stated"}</b> : null}
-          <span title={time ? "IST, as the company's letter states it" : c.timeNote || undefined}>{time ? `${time} IST` : (c.timeNote || "Time not stated in the filings")}</span>
+          {/* task #542 item 32: no time on the filings reads as a dash, with the reason in its tooltip and for screen readers (not repeated on every row) */}
+          {time ? <span title="IST, as the company's letter states it">{time} IST</span>
+            : <span className="ccm-nt" title={c.timeNote || "Time not stated in the filings"}><span aria-hidden="true">—</span><span className="sr">{c.timeNote || "Time not stated in the filings"}</span></span>}
           {c.upcoming ? <i className="ccm-up">Upcoming</i> : null}
         </div>
         <div className="p4-acts" role="group" aria-label={`${c.name}: presentation, AI summary`}>
@@ -222,7 +225,7 @@ function Days({ items, days, az }: { items: Call[]; days: Record<string, number>
 }
 
 export function ConcallMonitorPage() {
-  useDocTitle("Concall Monitor", SUBTITLE);
+  useDocTitle("Concall monitor", SUBTITLE);
   const { user } = useAuth();
   const [sp, setSp] = useSearchParams();
   const scope = (SCOPES.some(([k]) => k === sp.get("scope")) ? sp.get("scope") : "all") as Scope;
@@ -270,7 +273,7 @@ export function ConcallMonitorPage() {
   const have = d?.have;
   return (
     <div className="page ccm p4 ui-page">
-      <PageHeader title="Concall Monitor" description={HEAD_DESC} art="calendar" links={["/results", "/news"]} learn={false} />
+      <PageHeader title="Concall monitor" description={HEAD_DESC} art="calendar" links={["/results", "/news"]} learn={false} />
       <div className="p4-tools">
         <div className="ccm-seg" role="tablist" aria-label="Latest or upcoming calls">
           {(["latest", "upcoming"] as Tab[]).map((k) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? "is-on" : ""} onClick={() => set({ tab: k === "latest" ? null : k })}>
@@ -319,7 +322,7 @@ export function ConcallMonitorPage() {
             {r.hasNextPage ? <button className="ccm-more" onClick={() => r.fetchNextPage()} disabled={r.isFetchingNextPage}>{r.isFetchingNextPage ? "Loading…" : `Show more (${nf(total - shown)} left)`}</button> : null}
             {r.isFetchNextPageError ? <p className="ccm-why" role="alert">The next calls could not be loaded just now. The ones above stay; press Show more again.</p> : null}
           </>) : null}
-      {d ? <p className="ccm-foot">Source: {d.source}{d.readAt ? `, read ${new Date(d.readAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}` : ""}. Dates and times are as the companies' letters state them (IST). {d.disclaimer}</p> : null}
+      {d ? <p className="ccm-foot">Source: {d.source}{d.readAt ? `, read ${dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(d.readAt))}` : ""}. Dates and times are as the companies' letters state them (IST). {d.disclaimer}</p> : null}
     </div>
   );
 }

@@ -6,12 +6,13 @@
 import { useState } from "react";
 import { BAND_RANGE, KINDS, useFilingScores, type Band, type DocKind, type FsDoc, type FsPoint } from "../lib/filingScores";
 import { possessive } from "./DiscoverThemes";
+import { dateFormat } from "../lib/format";
 import "../styles/filing-scores.css";
 import { ExtMark } from "../lib/icons";
 
 const KIND_LINE: Record<DocKind, string> = { P: "Slides and their notes, split by slide, bullet and table row.", C: "What management said on the call; analysts' questions and the moderator are left out.",
   R: "The results, notes and auditor's report, split by line and paragraph." };
-const day = (iso?: string | null) => (iso ? new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "");
+const day = (iso?: string | null) => (iso ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00")) : "");
 
 function Dot({ b, v, big }: { b: Band | null | undefined; v: number | null | undefined; big?: boolean }) {
   if (v == null || !b) return <span className="fs-dot none">–</span>;

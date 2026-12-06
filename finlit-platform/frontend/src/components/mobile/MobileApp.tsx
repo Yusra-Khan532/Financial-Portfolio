@@ -7,6 +7,7 @@ import { Icon } from "../../lib/icons";
 import { useAuth } from "../../lib/auth";
 import { useUI } from "../../lib/ui";
 import { useIsGold } from "../../lib/planGate";
+import { blogLinkShown, useBlogLive } from "../../lib/blogLive";
 import { DASHBOARD, MENU, MORE, PRICING, isNew, menuMatch, offeredTo } from "../../lib/nav";
 import { HUBS, MOST_USED, chipFor, desktopSiteOn, freeAccountLine, setDesktopSite, tabFor, tabHome, toolsList, type TabId } from "../../lib/mobileNav";
 import { OPEN_AI } from "../assistantEvents";
@@ -76,6 +77,7 @@ export function MobileMenu() {
   const { user, isAdmin, signOut, planKey } = useAuth();
   const { theme, toggleTheme, plan } = useUI();
   const gold = useIsGold();
+  const blog = blogLinkShown(useBlogLive());   // task #542 item 4: the Blog link only once a post is live
   const nav = useNavigate();
   const { pathname } = useLocation();
   const panel = useRef<HTMLDivElement>(null);
@@ -96,7 +98,7 @@ export function MobileMenu() {
   const go = (to: string) => { setOpen(false); nav(to); };
   const flipFab = () => { const v = !fab; setFab(v); store.set("finlit.tools.button", v); dispatchEvent(new Event("finlit:tools-button")); };
   const all = [{ id: "dash", title: "Dashboard", items: user ? [DASHBOARD] : [] }, ...MENU, { id: "about", title: "About FinLit", items: [...MORE.groups[2].items, PRICING] }];
-  const groups = all.map((g) => ({ ...g, items: g.items.filter((it) => menuMatch(find, it, g)) })).filter((g) => g.items.length);
+  const groups = all.map((g) => ({ ...g, items: g.items.filter(blog).filter((it) => menuMatch(find, it, g)) })).filter((g) => g.items.length);
   const finding = find.trim().length > 0;
   return (
     <div className="ma-menu" role="dialog" aria-modal="true" aria-label="Menu">

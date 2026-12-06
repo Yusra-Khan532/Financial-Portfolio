@@ -29,7 +29,7 @@ from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Frame, NextPageT
 
 from . import compare_classify as cc
 from .dataplatform import redact_secrets
-from .report_format import BLANK, MINUS, cr, date_in, date_long, fmt_unit, nf, num, pct, signed
+from .report_format import BLANK, MINUS, cr, date_in, date_long, fmt_unit, nf, num, pct, signed, time_ist
 
 FONT_DIR = os.path.join(os.path.dirname(__file__), "assets", "fonts")
 FONT, BOLD = "FinLitSans", "FinLitSans-Bold"
@@ -161,7 +161,7 @@ def _pm(markup: str, style: ParagraphStyle) -> Paragraph:
 
 def _ist(dt: datetime) -> str:
     d = dt.astimezone(IST)
-    return f"{date_in(d.date().isoformat())}, {d:%H:%M} IST"
+    return f"{date_in(d.date().isoformat())}, {time_ist(d)}"   # task #542: "1 Dec 2026, 3:00 pm IST", the website's time
 
 
 # ------------------------------------------------------------------------------------------------ the document

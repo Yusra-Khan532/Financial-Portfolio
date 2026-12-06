@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "../../lib/api";
+import { dateFormat } from "../../lib/format";
 import "../../styles/visitors-admin.css";
 
 export type VisitorsReport = {
@@ -23,7 +24,7 @@ const SOURCE_NAMES: Record<string, string> = {
 };
 const AI = new Set(["chatgpt", "perplexity", "claude", "gemini", "copilot"]);
 const num = (n: number) => n.toLocaleString("en-IN");
-const day = (s: string) => new Date(s + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+const day = (s: string) => dateFormat({ weekday: "short", day: "numeric", month: "short" }).format(new Date(s + "T00:00:00"));
 const share = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "—");
 
 export function VisitorsAdmin() {

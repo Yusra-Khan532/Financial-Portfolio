@@ -126,12 +126,12 @@ export function QbGuide({ onTry }: { onTry: (q: string) => void }) {
   return (
     <section className="card qb-guide" aria-labelledby="qb-guide-h">
       <div className="qb-sec-h">
-        <div><h2 id="qb-guide-h">What is Query Builder &amp; How to use it?</h2>{open && <p className="qb-sub">A two-minute guide: combine a few conditions and let FinLit find the matching companies.</p>}</div>
+        <div><h2 id="qb-guide-h">What Query builder does, and how to use it</h2>{open && <p className="qb-sub">A two-minute guide: combine a few conditions and let FinLit find the matching companies.</p>}</div>
         <button type="button" className="btn sm qb-guide-t" aria-expanded={open} aria-controls="qb-guide-b" onClick={flip}>{open ? "Hide guide" : "Show guide"}<svg viewBox="0 0 24 24" aria-hidden="true"><path d={open ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} /></svg></button>
       </div>
       <div id="qb-guide-b" hidden={!open}>
         <div className="qb-what">
-          <div className="qb-what-t"><h3>What is it?</h3><p>Query Builder allows you to find stocks by combining multiple financial conditions. Instead of manually checking hundreds of companies, define your requirements and let FinLit identify the matching companies.</p></div>
+          <div className="qb-what-t"><h3>What is it?</h3><p>Query builder allows you to find stocks by combining multiple financial conditions. Instead of manually checking hundreds of companies, define your requirements and let FinLit identify the matching companies.</p></div>
           <div className="qb-what-x"><span className="qb-lbl">Example</span><code>{GUIDE_EXAMPLE}</code><button type="button" className="btn sm" onClick={() => onTry(GUIDE_EXAMPLE)}>Try this example</button></div>
         </div>
         <h3 className="qb-lbl qb-how-h">How to use it</h3>
@@ -402,7 +402,7 @@ export function QueryBuilder() {
   const saveBlock = !valid ? (text.trim() ? "Fix the problems above before saving." : "Write a query first.") : nameBad;
 
   if (DEMO) return (
-    <PageHeader wrap plan="free" title="Query Builder" art="search" links={[{ to: "/screener", primary: true, label: "Open the screener" }]} description="The query builder runs on the live site. It needs the server's data, so it is not part of this offline preview. The Screener works here." />
+    <PageHeader wrap plan="free" title="Query builder" art="search" links={[{ to: "/screener", primary: true, label: "Open the screener" }]} description="The query builder runs on the live site. It needs the server's data, so it is not part of this offline preview. The Screener works here." />
   );
 
   const underline = segments(text, problems);
@@ -423,7 +423,7 @@ export function QueryBuilder() {
       <div className="wrap qb">
         {/* task #542 (item 18): the screener family's header (the three screener pills and the one date line), in place of the page header's two buttons
             and the "Find stocks" tab strip under it */}
-        <ScreenerHead title="Query Builder" desc="Build custom stock filters using financial ratios, valuation metrics and business fundamentals. Find companies that match your investment criteria." date={dateLine} />
+        <ScreenerHead title="Query builder" desc="Build custom stock filters using financial ratios, valuation metrics and business fundamentals. Find companies that match your investment criteria." date={dateLine} />
         {/* task #501 order: the guide, the examples, your query, the results, save as a basket, my saved baskets, then the rules */}
         <QbGuide onTry={pickExample} />
 

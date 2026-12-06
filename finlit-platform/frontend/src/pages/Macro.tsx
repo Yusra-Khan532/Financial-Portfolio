@@ -8,7 +8,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useDocTitle } from "../lib/title";
 import { useUI } from "../lib/ui";
-import { dateIN, MINUS, nf } from "../lib/format";
+import { dateIN, fmtMonth, MINUS, nf } from "../lib/format";
 import { niceTicks } from "../lib/etf";
 import { RANGES, align, corrWords, correlation, cut, fmt, frac, heat, signed, toCsv, useMacro, type Card, type Macro, type Pt, type RangeKey, type SeriesOut } from "../lib/macro";
 import "../styles/macro.css";
@@ -165,7 +165,7 @@ function History({ m, openId, setOpenId }: { m: Macro; openId: string; setOpenId
       <div className="mc-tabs" role="tablist" aria-label="Which history">{TABS.map((t) => <button key={t.id} type="button" role="tab" aria-selected={tab.id === t.id} className={tab.id === t.id ? "on" : ""} onClick={() => setOpenId(t.id)}>{t.label}</button>)}</div>
       <p className="mc-note">{tab.note}</p>
       <Chart lines={lines} series={m.series} months={months} />
-      <ul className="mc-keys">{latest.map(({ l, s, last }) => <li key={l.key}><i style={{ background: l.color }} />{s.label}: <b>{fmt(last![1], s.unit)}</b> <small>latest, {last![0].slice(0, 7)}</small></li>)}</ul>
+      <ul className="mc-keys">{latest.map(({ l, s, last }) => <li key={l.key}><i style={{ background: l.color }} />{s.label}: <b>{fmt(last![1], s.unit)}</b> <small>latest, {fmtMonth(last![0].slice(0, 7))}</small></li>)}</ul>
       <ul className="mc-methods">{lines.map((l) => m.series[l.key]?.note && <li key={l.key}><b>{m.series[l.key].label}.</b> {m.series[l.key].note} <a href={m.series[l.key].sourceUrl || "#"} target="_blank" rel="noopener noreferrer">{m.series[l.key].source}</a></li>)}</ul>
       <div className="mc-acts"><button type="button" className="btn" onClick={csv}>Download these series (CSV)</button></div>
       </ChartZoom>
@@ -210,7 +210,7 @@ function Heatmap({ m }: { m: Macro }) {
       <div className="mc-ph"><h2 id="mcHeat">What is getting dearer</h2><span className="mc-chip">CPI by division, all India, year on year</span></div>
       <p className="mc-note">Each row is one group of household spending. Blue is below 2%, green is under the 4% target, amber is above target, red is above the 6% limit. Sorted by the latest month.</p>
       <ChartZoom label="What is getting dearer: CPI by division" className="cz-top"><div className={"mc-hw" + (zh > 0 ? " fit" : "")} data-chart ref={hw} style={zh > 0 ? { height: zh } : undefined}><table className="mc-heat">
-        <thead><tr><th>Division</th>{months.map((d) => <th key={d}>{dateIN(d, { month: "short" })}<small>{d.slice(2, 4)}</small></th>)}</tr></thead>
+        <thead><tr><th>Division</th>{months.map((d) => <th key={d}>{dateIN(d, { month: "short" })}{" "}<small>{d.slice(2, 4)}</small></th>)}</tr></thead>
         <tbody>{rank.map((d) => { const mp = new Map(d.points); return (
           <tr key={d.key} className={hot === d.key ? "on" : ""} onMouseEnter={() => setHot(d.key)} onMouseLeave={() => setHot(null)}>
             <th scope="row">{short(d.label)}</th>{months.map((mo) => { const v = mp.get(mo) ?? null, h = heat(v); return <td key={mo} style={{ background: h.bg }} className={h.strong ? "s" : ""}>{v == null ? "·" : nf(v, 1)}</td>; })}</tr>); })}</tbody></table></div></ChartZoom>

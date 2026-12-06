@@ -7,8 +7,9 @@ import { compact, strikeText } from "../../lib/options";
 import { WINDOW_NAME, flowLine, getOIFlow, heatMax, windowNote, type FlowStrike, type FlowWindow, type OIFlow as Flow } from "../../lib/oiflow";
 import { useTip } from "./FlowTips";
 import { ChartZoom } from "../ChartZoom";
+import { dateFormat } from "../../lib/format";
 
-const shortDay = (iso?: string) => (iso ? new Date(iso.slice(0, 10) + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "—");
+const shortDay = (iso?: string) => (iso ? dateFormat({ day: "numeric", month: "short" }).format(new Date(iso.slice(0, 10) + "T00:00:00")) : "—");
 const signed = (v: number | null | undefined) => (v == null ? "—" : `${v > 0 ? "+" : ""}${compact(v)}`);
 const tone = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "gain" : "loss");
 const WINDOWS: FlowWindow[] = ["m15", "m60", "day"];

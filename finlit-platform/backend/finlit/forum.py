@@ -28,6 +28,7 @@ from pydantic import BaseModel, Field
 from . import forum_rules as rules
 from .auth.routes import NO_STORE, SYMBOL, Ctx, admin_ctx, fail, ip_of, limit, secure_ctx
 from .auth.service import audit, current
+from .report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
 router = APIRouter(prefix="/api")
 
@@ -159,7 +160,7 @@ async def posting_member(request: Request, conn, ctx: Ctx, *, write: str = "post
     if prof is None:
         raise fail(403, "handle_required", "Choose a public name and accept the community guidelines before you post.")
     if prof["banned"] and write != "report":
-        raise fail(403, "banned", f"You cannot post in the forum until {prof['banned_until'].strftime('%d %b %Y')}." + (f" Reason: {prof['banned_reason']}" if prof["banned_reason"] else ""))
+        raise fail(403, "banned", f"You cannot post in the forum until {day_text(prof['banned_until'])}." + (f" Reason: {prof['banned_reason']}" if prof["banned_reason"] else ""))
     if write == "post" and MIN_ACCOUNT_AGE_SECONDS > 0:
         age = await conn.fetchval("SELECT extract(epoch FROM (now() - created_at)) FROM users WHERE id = $1", ctx.user_id)
         if age is not None and age < MIN_ACCOUNT_AGE_SECONDS:

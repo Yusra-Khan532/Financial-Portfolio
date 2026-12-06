@@ -12,7 +12,7 @@ import { feature } from "topojson-client";
 import type { Topology } from "topojson-specification";
 import land110 from "world-atlas/land-110m.json";
 import { apiGet } from "../../lib/api";
-import { MINUS, nf } from "../../lib/format";
+import { MINUS, nf, dateFormat } from "../../lib/format";
 import { Card } from "./parts";
 import { Dd, useDashUi, useExpanded } from "./dx";
 import { DASH_REGIONS } from "../../lib/prefs";
@@ -39,7 +39,7 @@ export const move = (v: number | null, unit: string) => v == null ? MINUS : `${v
 const tone = (v: number | null) => (v == null || v === 0 ? "" : v > 0 ? "up" : "down");
 const level = (r: GmRow) => r.last == null ? MINUS : r.unit === "₹" ? `₹${nf(r.last, 2)}` : r.unit === "%" ? `${nf(r.last, 2)}%` : r.unit.startsWith("US$") ? `$${nf(r.last, 2)}`
   : r.unit === "GBX" ? `${nf(r.last, 2)}p` : r.unit === "GBP" ? `£${nf(r.last, 2)}` : nf(r.last, 2);
-const day = (iso: string | null) => iso ? new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "";
+const day = (iso: string | null) => iso ? dateFormat({ day: "numeric", month: "short" }).format(new Date(iso + "T00:00:00")) : "";
 /** Pointing follows a mouse only: a tap (touch) sets the focus by its click, and the leave a touch screen sends after it must not undo that. */
 const mouse = (e: { pointerType?: string }) => !e.pointerType || e.pointerType === "mouse";
 const calm = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -14,7 +14,7 @@ import { FrozenTable, ShowAll, capRows, rankOf, type CapRule } from "../../portf
 import { Insights } from "../../portfolio/pack/EquityPack";
 import type { Card } from "../../lib/pulsePack";
 import { crores, pct1, rupees, typeOf, type Holding, type MfSpread } from "../../lib/mfPortfolio";
-import { dateIN } from "../../lib/format";
+import { dateIN, dateFormat } from "../../lib/format";
 import { fundName, type FundRisk, type MfRisk } from "../../lib/mfPack";
 import { GroupBand, HoldingHeads, HoldingRowCells, LotRows, LotToggle, TotalRow, holdingFigs, type LotsProps } from "../../portfolio/HoldingCells";
 import { keyOf } from "../../lib/mfBook";
@@ -36,7 +36,7 @@ const TONE = (w: string | null | undefined) => (/strong|healthy/i.test(w || "") 
 const cap = (w: string | null | undefined) => (w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : "");
 const STATUS = (s: string | null | undefined) => (s === "RATED" ? "Rated" : s === "PROVISIONAL" ? "Provisional" : s === "NOT RATED" ? "Not rated" : s === "NOT SCORED" ? "Not scored" : cap(s));
 const b2 = (x: number | null | undefined) => (x == null ? "–" : x.toFixed(2));
-const shortDate = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+const shortDate = (iso: string) => dateFormat({ day: "numeric", month: "short" }).format(new Date(iso + "T00:00:00"));
 export const isIdcw = (h: Holding) => /idcw|dividend/i.test(h.option || "");
 const shortHouse = (amc: string | null) => (amc || "").replace(/\s+mutual\s+fund$/i, "").replace(/^Jio BlackRock$/i, "Jio BlackRock");
 const optShort = (o: string | null) => (o || "").replace(/ option$/i, "").replace(/^(growth|idcw).*$/i, (m) => (/^idcw/i.test(m) ? "IDCW" : "Growth"));

@@ -29,6 +29,7 @@ import { TradingJournal } from "../components/lab/TradingJournal";
 import { MarketMood } from "../components/lab/MarketMood";
 import { SetupScanner } from "../components/lab/SetupScanner";
 import { BucketPop, Candles, DirectionPop, SectorPop, StockPop, TipLayer, tiltHandlers, useTip } from "../components/lab/FlowTips";
+import { dateFormat } from "../lib/format";
 import "../styles/portfolio-disc.css";
 import "../styles/tradinglab.css";
 import "../styles/orderflow.css";
@@ -675,12 +676,12 @@ function FlowSnapshotView({ view }: { view: string }) {
   if (!d.ready) return <div className="card oflow-wait" role="status"><span className="tlab-ic" aria-hidden="true"><Icon name="activity" /></span><div><h2>No snapshot yet</h2><p className="muted">{d.reason}</p></div></div>;
   const taken = new Date(d.takenAt);
   const today = new Date(Date.now() + (330 + new Date().getTimezoneOffset()) * 60_000).toISOString().slice(0, 10);
-  const day = new Date(d.tradeDay + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  const day = dateFormat({ weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date(d.tradeDay + "T00:00:00"));
   return (
     <TipLayer>
       <div className="oflow-stamp" role="status">
         <span className={`oflow-live ${live && d.tradeDay === today ? "on" : ""}`}><i aria-hidden="true" />{live && d.tradeDay === today ? "Live · every 3 minutes" : "Last session"}</span>
-        <span className="muted">{day} · snapshot at {taken.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST · {d.summary.stocks} F&O stocks</span>
+        <span className="muted">{day} · snapshot at {dateFormat({ hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(taken)} IST · {d.summary.stocks} F&O stocks</span>
       </div>
       {d.notes.map((n) => <p key={n} className="oflow-note muted">{n}</p>)}
       {view === "board" ? <FlowBoard d={d} /> : view === "money" ? <MoneyFlowView /> : view === "radar" ? <StockRadar stocks={d.stocks} lines={d.lines} /> : <Depth d={d} />}

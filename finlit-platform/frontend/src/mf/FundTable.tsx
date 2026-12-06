@@ -62,7 +62,7 @@ function cell(c: ColDef, r: FundRow, peers?: Record<string, PeerStats>, scores?:
     case "plan": return r.plan === "Unspecified" ? "—" : r.plan;
     case "option": return r.option || "—";
     case "nav": return r.nav == null ? <span className="mf-na" aria-label="No NAV">—</span> : <span title={navFull(r.nav)}>{navText(r.nav)}</span>;
-    case "navDate": return r.navDate ? dateIN(r.navDate, { day: "numeric", month: "short", year: "2-digit" }) : "—";
+    case "navDate": return r.navDate ? dateIN(r.navDate, { day: "numeric", month: "short", year: "numeric" }) : "—";
     case "change": return <span className="mf-rf"><Fig v={r.change} why={r.active ? "No previous NAV: it is not on file yet." : tipOf("Stopped", why)} /></span>;
     case "r1y": case "r3y": case "r5y": {
       const years = c.id === "r1y" ? 1 : c.id === "r3y" ? 3 : 5;

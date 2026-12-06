@@ -9,6 +9,7 @@ import { DASHBOARD } from "../../lib/nav";
 import {
   RAIL, UI_ICON, WIDE_Q, currentPage, isSectionOpen, placeFlyout, readAllPages, readOpenSections, sectionById, sectionOf, writeAllPages, writeOpenSections,
 } from "../../lib/navMenu";
+import { blogLinkShown, useBlogLive } from "../../lib/blogLive";
 import { useMenuIntent } from "./useMenuIntent";
 import { MenuHead, PageRow, SectionIcon, Svg, closeTip, openSearch, reducedMotion, tipOpen, useCloseOnSearch, useMoreBelow, useNavPosition } from "./parts";
 
@@ -26,6 +27,7 @@ function useMedia(q: string, d: boolean) {
 /** A flyout beside the side menu or All pages: the section's head and its pages, placed by the item's real position (the panel can scroll). */
 function Flyout({ id, anchor, current, counts, onEnter, onLeave, onPick }: { id: string; anchor: HTMLElement | null; current: string | null; counts: Record<string, number>; onEnter: () => void; onLeave: () => void; onPick: () => void }) {
   const s = sectionById(id)!;
+  const blog = blogLinkShown(useBlogLive());   // task #542 item 4
   const box = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
   useLayoutEffect(() => {
@@ -38,7 +40,7 @@ function Flyout({ id, anchor, current, counts, onEnter, onLeave, onPick }: { id:
     <div ref={box} className="nv-fly nv-in" role="group" aria-labelledby={hid} data-section={id} style={pos ?? { visibility: "hidden" }}
       onPointerEnter={onEnter} onPointerLeave={(e) => { if (e.pointerType === "mouse") onLeave(); }}>
       <MenuHead id={id} title={s.title} line={s.line} hid={hid} />
-      <div className="nv-rows">{s.pages.map((p) => <PageRow key={p.to} p={p} ctx="fly" current={current === p.to} counts={counts} onPick={onPick} />)}</div>
+      <div className="nv-rows">{s.pages.filter(blog).map((p) => <PageRow key={p.to} p={p} ctx="fly" current={current === p.to} counts={counts} onPick={onPick} />)}</div>
     </div>, document.body);
 }
 
@@ -48,6 +50,7 @@ export function SideNav({ unread }: { unread: number }) {
   const wide = useMedia(WIDE_Q, true);
   const here = sectionOf(pathname), page = currentPage(pathname);
   const counts = { "/alerts": unread };
+  const blog = blogLinkShown(useBlogLive());   // task #542 item 4
   const menu = useMenuIntent();
   const triggers = useRef<Record<string, HTMLElement | null>>({});
   const openBtn = useRef<HTMLButtonElement>(null);
@@ -173,7 +176,7 @@ export function SideNav({ unread }: { unread: number }) {
                   <span className="nv-st"><SectionIcon id={s.id} size={15} /></span><span className="nv-sn">{s.title}</span><Svg d={UI_ICON.chevron} size={14} className="nv-chev" />
                 </button>
                 {open && <div id={gid} className="nv-sec-p" role="group" aria-label={s.title}>
-                  {s.pages.map((p) => <PageRow key={p.to} p={p} ctx="exp" current={page === p.to} counts={counts} onPick={() => { if (!wide) setAll(false); }} />)}
+                  {s.pages.filter(blog).map((p) => <PageRow key={p.to} p={p} ctx="exp" current={page === p.to} counts={counts} onPick={() => { if (!wide) setAll(false); }} />)}
                 </div>}
               </div>);
           })}

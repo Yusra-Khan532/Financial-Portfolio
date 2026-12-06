@@ -2,7 +2,7 @@
 import { Icon } from "../lib/icons";
 import { TERMS, type Term } from "../lib/glossary";
 import { Info } from "../components/Info";
-import { dateIN } from "../lib/format";
+import { dateIN, dateFormat } from "../lib/format";
 import { AMFI_RISK_LINE, DISCLAIMER, MIRROR_LABEL, pctText, tone, type Facts, type FundDetail } from "../lib/mf";
 import "../styles/task373.css";   // task #377: the Disclaimer drop-down shares the screener's look (task #373)
 import "../styles/task377.css";   // task #377: the folded footer box on the Mutual funds list
@@ -37,7 +37,7 @@ export function Foot({ facts, history, fold = false, nav }: { facts?: Facts | nu
       <p>
         Source: {facts?.source || "AMFI (Association of Mutual Funds in India), official NAV files"}.
         {dataDate && <> Data date: {dateIN(dataDate)} (the NAV in use).</>}
-        {facts?.updatedAt && <> Last updated: {new Date(facts.updatedAt).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}.</>}
+        {facts?.updatedAt && <> Last updated: {dateFormat({ day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(new Date(facts.updatedAt))}.</>}
         {history?.source === "mirror" && <> {MIRROR_LABEL}.</>}
       </p>
       {history?.earlier && <p className="mf-earlier">{history.earlier.note} Earlier NAVs: AMFI data via its public mirror (api.mfapi.in), scheme code {history.earlier.oldCode}.</p>}

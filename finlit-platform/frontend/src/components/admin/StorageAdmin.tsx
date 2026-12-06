@@ -4,6 +4,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { adminStorage, type StorageReport } from "../../lib/account";
 import { ApiError } from "../../lib/api";
+import { dateFormat } from "../../lib/format";
 import "../../styles/storage-admin.css";
 
 export const bytes = (n: number | null | undefined): string => {
@@ -14,8 +15,8 @@ export const bytes = (n: number | null | undefined): string => {
   return mb >= 1 ? `${mb.toFixed(mb >= 10 ? 0 : 1)} MB` : `${Math.round(n / 1024)} KB`;
 };
 const pct = (a: number, b: number) => (b ? Math.round((a / b) * 1000) / 10 : 0);
-const day = (s: string) => new Date(s + (s.length === 10 ? "T00:00:00" : "")).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
-const when = (s: string) => new Date(s).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const day = (s: string) => dateFormat({ day: "numeric", month: "short" }).format(new Date(s + (s.length === 10 ? "T00:00:00" : "")));
+const when = (s: string) => dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(s));
 const COLOURS = ["var(--k-blue, #2c5d8a)", "#8fb0cf", "#b7791f", "#2f6f55", "#6b9e86", "#9a7bb0", "#a9b8b1"];
 
 export function Growth({ g, alertPct }: { g: StorageReport["growth"]; alertPct: number }) {

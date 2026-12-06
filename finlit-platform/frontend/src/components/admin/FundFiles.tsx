@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../../lib/api";
 import { useUI } from "../../lib/ui";
+import { dateFormat } from "../../lib/format";
 
 type HouseRow = { key: string; title: string; blocked: boolean; site: string; page: string; why: string; pdf: boolean; latest: string | null; latestLabel: string | null; needs: string | null };
 type Upload = { id: number; house: string; month: string; file: string; kind: string; sizeBytes: number; by: string | null; at: string; status: string; stored: number };
@@ -32,7 +33,7 @@ export function monthChoices(due: string): string[] {
   const [y, m] = due.split("-").map(Number);
   return Array.from({ length: 12 }, (_, i) => { const d = new Date(y, m - 1 - i, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; });
 }
-const monthText = (ym: string) => new Date(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)) - 1, 1).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+const monthText = (ym: string) => dateFormat({ month: "long", year: "numeric" }).format(new Date(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)) - 1, 1));
 
 export function FundFiles() {
   const { toast } = useUI();

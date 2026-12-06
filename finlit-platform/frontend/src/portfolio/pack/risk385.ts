@@ -5,6 +5,7 @@
 import type { RiskAnswer, RiskShare, RiskSize, RangeKey } from "../../lib/eqRisk";
 import { SIZE_C } from "../../lib/keyAnswers";
 import { BETA_RANGE_WORD, MINUS, andList, betaRangeWord, cap1, countOf, indexName, numWord, pctText, shareText, signedNum, times, type KeyFig } from "../shared";
+import { dateFormat } from "../../lib/format";
 
 export type Basis = "value" | "equal";
 /** The answer the page reads: by what is held now when the server sent it, else equal amounts. */
@@ -45,7 +46,7 @@ export function glanceLede(r: RiskAnswer, idx: { name: string; swing: number | n
   return { lead, rest: w == null ? "" : `Measuring each share against its own size index, the list has moved ${times(w)} as much as its markets${sw != null && idx.swing != null ? `, and over 3 years it has swung ${shareText(sw)} in a typical year against ${shareText(idx.swing)} for the ${idx.name}` : ""}.` };
 }
 
-const day = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+const day = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00"));
 
 /** The one small line under the four boxes: how they are measured, and to which week (open item 1: the list and the index the same way). */
 export function measureLine(r: RiskAnswer, basis: Basis, idxName: string) {

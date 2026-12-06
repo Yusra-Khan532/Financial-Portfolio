@@ -32,7 +32,8 @@ export function PlansPage() {
     combinedCard: true,
     // task #436 hides prices on the landing page only; /plans keeps showing them
     pricesLive: true,
-  }), [navigate]);
+    signedIn: !!user,   // task #542 item 15: a member's Free button reads "Go to dashboard"
+  }), [navigate, user]);
   return (
     <div className="pl410">
       <GoLiveCompare heading={<><h1 className="ui-title ui-title--marketing" id="plans-title">Plans and prices. <em>Start free.</em></h1>
