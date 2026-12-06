@@ -44,8 +44,10 @@ describe("task #528: News sentiments in Company 360", () => {
     const rows = PLANS.G.flatMap((g) => g.rows);
     expect(PLANS.n).toBe(rows.length);
     expect(PLANS.n).toBe(AREAS.flatMap((a) => a.tools).length);
-    expect(PLANS.n).toBe(44);   // 44 since task #550 added SIP Pulse
-    expect(PLANS.cnt).toEqual([18, 22, 25, 40, 44]);   // task #550: SIP Pulse is free, so every plan counts it   // Gold 39 since 5 Dec 2026: Sector Pulse and Sector Rotation moved from Platinum to Gold (owner)
+    // task #550 SIP Pulse and task #553 News Journal are free in every plan too; every count is worked out from the rows, never typed
+    expect(PLANS.cnt).toEqual(PLANS.P.map((_, k) => rows.filter((r) => r.v[k] !== "N" && r.v[k] !== "A").length));
+    expect(PLANS.cnt[4]).toBe(PLANS.n);   // Platinum has every tool
+    expect(rows.map((r) => r.n)).toEqual(expect.arrayContaining(["News sentiments", "SIP Pulse", "News Journal"]));
     expect(src("GoLiveMarkup.tsx")).toContain("{countWord(AREA_COUNT)} areas. {TOOL_COUNT} tools. <em>");   // task #550: counted, never typed
   });
 

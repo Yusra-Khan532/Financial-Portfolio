@@ -12,6 +12,7 @@ import "../styles/explore-tools.css";
 import "../styles/prism-showcase.css";
 import "../styles/mf-showcase.css";
 import "../landing/golive.css";
+import "../landing/landing-overrides.css";   // task #553: the pack's changes, loaded after the live landing CSS
 
 /** On a phone (mobile-app.css shows it under 860px only): the landing's first doors. A member sees "Continue to your dashboard" first; everyone sees
  *  the three places people start most (Markets today, a company, the screener). Owner, 25 Nov 2026: open on the landing, go on from there. */
@@ -54,8 +55,7 @@ export function Home() {
       const at = (f: string) => row[q.fields.indexOf(f)];
       return { price: (at("price") as number | null) ?? null, changePct: (at("changePct") as number | null) ?? null, priceDate: (at("priceDate") as string | null) ?? null };
     },
-    // task #542 item 65: the plan table shows the prices, from the same data as /plans; "Payments open soon. Start on Free today." is its one line
-    pricesLive: true,
+    // task #553: the plan table's prices follow the site's one switch (lib/config SHOW_PRICES), as /plans does; task #542's pricesLive is gone
     signedIn,
   }), [navigate, qc, signedIn]);
   return <GoLiveMarkup doors={<PhoneDoors />} tour={tour} signedIn={signedIn} />;
