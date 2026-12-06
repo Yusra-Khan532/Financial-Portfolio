@@ -59,7 +59,7 @@ describe("task #375: the wishlist", () => {
     expect(page).toMatch(/wish=\{wishProp\}/g);
     expect(page.match(/wish=\{wishProp\}/g)).toHaveLength(4);         // the Chosen categories, Ready list and Wishlist tables, and (task #481) the empty table
     expect(page).toMatch(/Sign in to keep a wishlist: it is free/);
-    expect(page).toMatch(/Add to wishlist/);                           // the scheme's own page
+    expect(src("mf/report/FundReport.tsx")).toMatch(/Add to wishlist/);   // the scheme's own page (task #546: the report)
     expect(page).toMatch(/to=\{`\/login\?next=\$\{encodeURIComponent\("\/funds\?view=wish"\)\}`\}/);
   });
 });

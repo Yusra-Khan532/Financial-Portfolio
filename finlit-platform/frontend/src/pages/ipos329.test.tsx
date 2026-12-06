@@ -25,7 +25,7 @@ import { IpoPage } from "./Ipo";
 import { IpoAllRedirect } from "./IpoHistory";
 import { sortListed } from "../lib/ipoCalendar";
 import { sortRows } from "../lib/ipoHistory";
-import { SECTIONS } from "../lib/nav";
+import { HEADER_ITEMS } from "../lib/nav";
 
 const mk = (o: Partial<Ipo>): Ipo => ({ id: 1, name: "Acme Ltd", symbol: null, kind: "mainboard", sector: null, status: "upcoming", openDate: "2026-11-03", closeDate: "2026-11-05", listingDate: null,
   priceLow: null, priceHigh: 100, lotSize: null, issueSizeCr: null, listingPrice: null, note: null, link: null, ...o });
@@ -234,7 +234,7 @@ describe("found while checking: Not listed", () => {
 
 describe("rule 6: the side menu", () => {
   it("one entry, IPO, in place of IPO calendar and All IPOs; it stays lit on an issue page", () => {
-    const items = SECTIONS.flatMap((s) => s.groups.flatMap((g) => g.items));
+    const items = HEADER_ITEMS;
     expect(items.filter((i) => i.to.startsWith("/ipo"))).toEqual([expect.objectContaining({ to: "/ipo", label: "IPO" })]);
     expect(items.find((i) => i.to === "/ipo")!.end).toBeFalsy();
     expect(items.some((i) => /IPO calendar|All IPOs/.test(i.label))).toBe(false);

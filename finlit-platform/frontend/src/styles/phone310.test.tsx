@@ -4,22 +4,27 @@
 //   system controls are not in it (theme and system controls are in the Menu sheet);
 // - what stays on screen is the header, the bottom bar (Dashboard, Research, Search, Screener, Menu) and a section bar; the floating Menu button and
 //   the report's edge tab are gone; toasts sit above the bar and close after 6 seconds;
+// - task #553 (developer files of 6 Dec 2026, HEADER-SPEC "Phone") replaces the header, the bar and the sheet's theme and system rows: at 760px and
+//   narrower the one header's 56px bar, its bottom bar (Home · Research · Markets · Portfolio · Menu) and the full-screen phone menu (components/header);
 // - tap targets are 44px; body text is 14px;
 // - long pages open on tap: the company report's sections, the dashboard's steps after the second, Sector Pulse's sections after the second and
 //   the funds table's notes are closed rows on a phone, remembered for the session; the funds list shows 5 schemes, then Show all.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const ui = { theme: "light" as "light" | "dark", toggleTheme: vi.fn() };
 let admin = false;
 vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui")>()), useUI: () => ui }));
-vi.mock("../lib/auth", () => ({ useAuth: () => ({ user: { email: "a@b.c" }, isAdmin: admin }) }));
+vi.mock("../lib/auth", async (orig) => ({ ...(await orig<typeof import("../lib/auth")>()),
+  useAuth: () => ({ user: { email: "a@b.c" }, isAdmin: admin, ready: true, planKey: "gold", signOut: async () => undefined }) }));
 vi.mock("../components/SystemControl", () => ({ SystemControl: () => <button type="button" aria-label="System controls">s</button> }));
+vi.mock("../components/PageFeedback", () => ({ HelpActions: () => null }));
 
 import { PhoneFold, PHONE_Q, PHONE_ROWS, foldAnchor, revealFold } from "../components/PhoneFold";
-import { SheetTools } from "../components/SheetTools";
+import { OPEN_PHONE_MENU, PhoneMenu } from "../components/header/PhoneMenu";
 import { TOAST_MS } from "../components/Notifications";
 import { NAV } from "../lib/sectionNav";
 import { foldText } from "../stock/StockPage";
@@ -48,58 +53,60 @@ describe("one phone width: 860px", () => {
     expect(at('import "./styles/phone310.css"')).toBeLessThan(at('import "./styles/overlay.css"'));
     expect(read("styles/ui-tokens.css")).toMatch(/--ui-bar-h: 56px;/);
   });
-  it("the header, the bottom bar and the admin's View switch all change at 860px, where the left menu becomes a sheet (no 760px step left)", () => {
+  it("task #553: the left menu becomes a sheet at 860px; the phone header and bottom bar come at 760px (HEADER-SPEC), with the desktop header and its menu button between", () => {
     expect(strip(read("styles/luxe.css"))).not.toMatch(/\.mtabs|\.mt-i|\.top \.burger|\.av-btn/);
-    expect(strip(read("styles/adminView.css"))).toMatch(/@media \(max-width: 860px\) \{ \.avw:not\(\.avw-mob\) \{ display: none; \}/);
-    expect(strip(read("styles/ai-top.css"))).toMatch(/@media \(max-width: 860px\) \{ \.top \.ai-top \{ width: 44px; height: 44px;/);
-    expect(strip(read("styles/headerlinks.css"))).toMatch(/@media \(max-width: 860px\) \{\s*\.mob-only\.mob-cta \{[^}]*min-height: var\(--ui-ctl-h\)/);
+    expect(strip(read("styles/adminView.css"))).not.toMatch(/\.avw[^-]/);   // the header's View select is gone (the account and phone menus have the switch)
+    expect(strip(read("styles/ai-top.css"))).not.toMatch(/\.ai-top\b/);
+    const flh = strip(read("styles/flh.css"));
+    expect(flh).toMatch(/\.flh-bb \{ display: none; \}\n@media \(max-width: 760px\) \{/);
+    expect(read("components/header/shared.tsx")).toContain('PHONE_Q = "(max-width: 760px)"');
     expect(read("components/AppShell.tsx")).toContain('DESKTOP_Q = "(min-width: 861px)"');
   });
 });
 
-describe("fixes 1 and 2: the header", () => {
-  it("under 860px: no Dashboard button, no theme switch, no system controls, no burger; search, Ask FinLit AI, bell and account are 44px", () => {
-    expect(block).toMatch(/:root \.top > \.wrap > :is\(\.burger, \.planseg, \.theme-btn, \.sys-dd, \.signin, \.signin-ghost\) \{ display: none !important; \}/);
-    expect(block).toMatch(/:root \.top > \.wrap > a\.mob-cta\[href="\/dashboard"\] \{ display: none !important; \}/);
-    expect(block).toMatch(/:root \.top \.search, :root \.top\.top--tool \.search \{ flex: 0 0 var\(--ui-ctl-h\); width: var\(--ui-ctl-h\);[^}]*height: var\(--ui-ctl-h\)/);
-    expect(block).toMatch(/:root \.top :is\(\.icon-btn, \.ai-top, \.wod-top\) \{ width: var\(--ui-ctl-h\); height: var\(--ui-ctl-h\);/);
-    expect(block).toMatch(/\.top \.wrap \{ min-height: 62px; gap: 8px;/);                 // the 8px gaps stay with the Word of the Day book in the row
-    const wod = strip(read("styles/word-of-day.css"));
-    expect(wod).not.toMatch(/max-width: 500px|gap: 2px; \}\s*\.top \.wrap:has\(> \.wod-top\) > \.grow/);   // no phone rule shrinks the book or closes the gaps
-    expect(wod).toMatch(/@media \(max-width: 860px\) \{\s*\.top \.wod-top \{ width: 44px; height: 44px;/);
-    expect(read("components/WordOfDay.tsx")).toContain('matchMedia("(max-width: 860px)").matches');   // the desktop fit logic runs from 861px up
-    expect(block).toMatch(/:root \.top \.av-btn \{ height: var\(--ui-ctl-h\);/);
-    expect(read("components/Layout.tsx")).toContain('className="icon-btn theme-btn" onClick={toggleTheme}');
+describe("fixes 1 and 2: the header (task #553: the one header's phone bar)", () => {
+  it("on a phone: the logo, Word of the Day, AI, search and Start free (or the bell); no theme switch, no system controls, no account, no burger", () => {
+    const header = read("components/header/SiteHeader.tsx");
+    const phoneBar = header.slice(header.indexOf("{phone ? <div className=\"flh-bar\">"), header.indexOf("</div> : <div className=\"flh-bar\">"));
+    expect(phoneBar).toMatch(/<Logo phone \/>\s*<WordOfDayButton phone \/>\s*<AskAI phone member=\{member\} \/>/);
+    expect(phoneBar).toMatch(/\{member \? <NotificationBell \/> : <Link/);
+    expect(phoneBar).not.toMatch(/ThemeTile|AccountMenu|SystemControl|Burger/);
+    const flh = strip(read("styles/flh.css"));
+    expect(flh).toMatch(/\.flh \.flh-tile \{[^}]*width: 40px; height: 40px;/);
+    expect(flh).toMatch(/\.flh\.is-phone \.flh-bar \{ height: 56px;/);
+    expect(block).not.toMatch(/\.top\b|\.av-btn|\.burger|\.wod-top/);   // the old header's phone rules are gone
+    expect(strip(read("styles/word-of-day.css"))).not.toMatch(/\.wod-top\b(?!ic)|\.top \.wod/);
+    expect(read("components/WordOfDay.tsx")).not.toContain('matchMedia("(max-width: 860px)").matches');   // no fit logic: the tile always fits
   });
-  it("the theme switch and the system controls are in the Menu sheets (task #499: the left menu's drawer, unreachable since the phone app's Menu sheet, is gone)", () => {
-    expect(read("components/Layout.tsx")).toMatch(/<HelpActions onPick=\{\(\) => setMenu\(false\)\} \/><\/div>\s*<SheetTools \/>/);
-    expect(read("components/mobile/MobileApp.tsx")).toContain('<Switch on={theme === "dark"} label="Dark theme"');   // the phone app's Menu sheet
-    expect(phone).toMatch(/^\.mtabs, \.sheet-tools \{ display: none; \}/m);   // wider screens keep both in the header
-    expect(block).toMatch(/\.sheet-tools \{ display: grid;/);
+  it("the theme switch and the system controls are in the phone menu (task #553: it replaces the Menu sheet and SheetTools)", () => {
+    expect(read("components/header/PhoneMenu.tsx")).toContain('role="switch" aria-checked={dark} onClick={toggleTheme}');
+    expect(phone).not.toMatch(/\.mtabs|\.sheet-tools/);
   });
-  it("SheetTools: Dark theme as a switch for everyone, System controls for an admin only", () => {
-    render(<SheetTools />);
-    const t = screen.getByRole("button", { name: /Dark theme/ });
-    expect(t.getAttribute("aria-pressed")).toBe("false");
+  it("the phone menu: Dark theme as a switch for everyone, System controls for an admin only", () => {
+    const open = () => { render(<MemoryRouter><PhoneMenu /></MemoryRouter>); act(() => { dispatchEvent(new Event(OPEN_PHONE_MENU)); }); };
+    open();
+    const t = screen.getByRole("switch", { name: /Dark theme/ });
+    expect(t.getAttribute("aria-checked")).toBe("false");
     fireEvent.click(t);
     expect(ui.toggleTheme).toHaveBeenCalledTimes(1);
     expect(screen.queryByText("System controls")).toBeNull();
+    expect(screen.queryByRole("button", { name: "System controls" })).toBeNull();
     cleanup(); admin = true; ui.theme = "dark";
-    render(<SheetTools />);
-    expect(screen.getByRole("button", { name: /Dark theme/ }).getAttribute("aria-pressed")).toBe("true");
-    expect(screen.getByText("System controls")).toBeTruthy();
+    open();
+    expect(screen.getByRole("switch", { name: /Dark theme/ }).getAttribute("aria-checked")).toBe("true");
+    expect(screen.getByRole("button", { name: "System controls" })).toBeTruthy();
   });
 });
 
 describe("fix 3: what stays on screen", () => {
-  it("the bottom bar is now the phone app's five tabs (owner, 25 Nov 2026: docs/MOBILE-APP.md; locked in by styles/mobileApp.test.tsx); 56px; the bar never covers the end of a page", () => {
+  it("task #553: the bottom bar is the one header's (Home · Research · Markets · Portfolio · Menu, locked in by header/header553.test.tsx); the bar never covers the end of a page", () => {
     const layout = read("components/Layout.tsx");
-    expect(layout).not.toContain('<nav className="mtabs"');
-    expect(layout).toContain("<MobileTabs /><MobileMenu /><ToolsButton />");
-    const app = strip(read("styles/mobile-app.css"));
-    expect(app).toMatch(/\.ma-tabs \{ display: grid; grid-template-columns: repeat\(5, minmax\(0, 1fr\)\); position: fixed; left: 0; right: 0; bottom: 0;/);
-    expect(app).toMatch(/\.ma-tab \{[^}]*min-height: var\(--ui-bar-h\);[^}]*font: var\(--ui-fw-medium\) var\(--fs-12\)/);
-    expect(block).toMatch(/main \{ padding-bottom: calc\(var\(--ui-bar-h\) \+ 16px/);
+    expect(layout).not.toMatch(/<nav className="mtabs"|<MobileTabs|<MobileMenu/);
+    expect(layout).toMatch(/<BottomBar \/>\s*<PhoneMenu \/>/);
+    const flh = strip(read("styles/flh.css"));
+    expect(flh).toMatch(/\.flh-bb \{ display: grid; grid-template-columns: repeat\(5, minmax\(0, 1fr\)\); position: fixed; left: 0; right: 0; bottom: 0;/);
+    expect(flh).toMatch(/html:has\(\.flh-bb\) body \{ padding-bottom: calc\(57px \+ env\(safe-area-inset-bottom, 0px\)\)/);
+    expect(block).toMatch(/main \{ padding-bottom: 16px; \}/);
   });
   it("nothing else floats: no floating Menu button anywhere, and no earnings-alert edge tab (task #542: the card opens from Show details only)", () => {
     for (const p of files(SRC, /\.(css|tsx?)$/)) expect(readFileSync(p, "utf8"), p).not.toMatch(/shell-fab|plf-edge/);

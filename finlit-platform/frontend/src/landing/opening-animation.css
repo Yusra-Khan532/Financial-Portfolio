@@ -1,0 +1,46 @@
+/* Task #553: the landing page's opening animation (the team's developer pack of 6 Dec 2026, 04-opening-animation/opening-animation.html; timings as
+   07-design-source/Splash.dc.html), about 4.7 s. Gold lines draw the prism as a soft light builds; the three faces swing in from depth; the gold arrow
+   rises with a bright tip; "FinLit Ventures" slides out beside the mark with a gold sheen; then the lockup glides onto the header logo (landing/
+   OpeningAnimation.tsx measures it and sets --fli-x, --fli-y, --fli-s) as the page appears. Everything is scoped to .fli (class names fli-*).
+   Differences from the standalone file, all on purpose: the words are the lockup's own outlines (not live text), so the last frame is the header logo
+   shape for shape; the header logo itself is hidden until the flying one has landed, instead of a coloured patch over it; prefers-reduced-motion
+   hides the flying logo (the standalone file's rule had a doubled selector and did not) and leaves a short fade. */
+.fli { position: fixed; inset: 0; z-index: 100001; overflow: hidden; pointer-events: auto; font-family: Inter, system-ui, sans-serif;
+  --fli-bg: var(--ui-fli-bg-l); --fli-glow: var(--ui-fli-glow-l); --fli-sheen: var(--ui-fli-sheen-l);   /* the pack's colours: styles/ui-tokens.css */
+  --fli-1: var(--ui-fli-1-l); --fli-2: var(--ui-fli-2-l); --fli-3: var(--ui-fli-3-l); --fli-a: var(--ui-fli-a-l); --fli-t: var(--ui-fli-t-l); --fli-v: var(--ui-fli-v-l); }
+.fli.fli-dark { --fli-bg: var(--ui-fli-bg-d); --fli-glow: var(--ui-fli-glow-d); --fli-sheen: var(--ui-fli-sheen-d);
+  --fli-1: var(--ui-fli-1-d); --fli-2: var(--ui-fli-2-d); --fli-3: var(--ui-fli-3-d); --fli-a: var(--ui-fli-a-d); --fli-t: var(--ui-fli-t-d); --fli-v: var(--ui-fli-v-d); }
+.fli-bg { position: absolute; inset: 0; z-index: 100; background: var(--fli-bg); animation: fli-out .85s cubic-bezier(.4, 0, .2, 1) 3.7s forwards; }
+@keyframes fli-out { to { opacity: 0; visibility: hidden; } }
+.fli-fly { position: absolute; left: 50%; top: min(50vh, 450px); z-index: 102; transform: translate(-50%, -50%) scale(var(--fli-s0, 1));
+  animation: fli-fly 1s cubic-bezier(.7, 0, .2, 1) 3.6s forwards, fli-out .08s linear 4.62s forwards; }
+@keyframes fli-fly { to { left: var(--fli-x, 86.75px); top: var(--fli-y, 32px); transform: translate(-50%, -50%) scale(var(--fli-s, .3457)); } }
+.fli-shift { position: relative; width: 363px; height: 110px; perspective: 800px; perspective-origin: 65px 55px; transform: translateX(116.8px); animation: fli-shift .9s cubic-bezier(.16, 1, .3, 1) 2s forwards; }
+@keyframes fli-shift { to { transform: none; } }
+.fli-glow { position: absolute; left: 64.8px; top: 55px; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; background: radial-gradient(closest-side, var(--fli-glow), transparent 72%); opacity: 0; animation: fli-glow 2.2s ease .5s forwards; }
+@keyframes fli-glow { 40% { opacity: 1; } to { opacity: .3; } }
+.fli-l { position: absolute; inset: 0; width: 363px; height: 110px; overflow: visible; }
+.fli-line { fill: none; stroke: var(--fli-a); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: fli-draw .85s cubic-bezier(.65, 0, .25, 1) .1s forwards, fli-fade .45s ease 1.6s forwards; }
+.fli-line2 { animation-delay: .3s, 1.6s; }
+@keyframes fli-draw { to { stroke-dashoffset: 0; } }
+@keyframes fli-fade { to { opacity: 0; } }
+.fli-f { opacity: 0; filter: brightness(1.9); animation: fli-face 1.2s cubic-bezier(.16, 1, .3, 1) forwards; }
+.fli-f1 { transform-origin: 57.9px 59.3px; transform: translate3d(-70px, 0, -160px) rotateY(58deg); animation-delay: .45s; }
+.fli-f3 { transform-origin: 95.5px 59.3px; transform: translate3d(70px, 0, -160px) rotateY(-58deg); animation-delay: .6s; }
+.fli-f2 { transform-origin: 76.4px 91.9px; transform: translate3d(0, 50px, -120px) rotateX(-65deg); animation-delay: .75s; }
+@keyframes fli-face { 55% { opacity: 1; filter: brightness(1.45); } to { opacity: 1; filter: none; transform: none; } }
+.fli-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: fli-draw 1s cubic-bezier(.5, 0, .15, 1) 1.2s forwards; }
+.fli-comet { stroke-dasharray: .07 1.2; stroke-dashoffset: .07; opacity: 0; animation: fli-comet 1s cubic-bezier(.5, 0, .15, 1) 1.2s forwards, fli-fade .45s ease 2.2s forwards; }
+@keyframes fli-comet { 0% { opacity: 1; } to { opacity: 1; stroke-dashoffset: -.95; } }
+.fli-tclip { clip-path: inset(0 0 0 39%); }
+.fli-t { transform: translateX(-260px); opacity: 0; animation: fli-text .9s cubic-bezier(.16, 1, .3, 1) 2.05s forwards; }
+@keyframes fli-text { to { transform: none; opacity: 1; } }
+.fli-sheen { transform: translateX(-500px); animation: fli-sheen .9s ease 2.85s forwards; }
+@keyframes fli-sheen { to { transform: translateX(1300px); } }
+.fli-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* reduced motion: a short fade of the cover only (no movement). finlit.css stops every animation then with "animation: none !important" on *, so
+   this one fade says !important too (a class beats the universal selector) */
+@media (prefers-reduced-motion: reduce) {
+  .fli > .fli-bg { animation: fli-out .2s ease .3s forwards !important; }
+  .fli-fly { display: none; }
+}

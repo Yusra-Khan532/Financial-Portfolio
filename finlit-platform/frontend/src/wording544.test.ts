@@ -4,8 +4,8 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { MENU, MORE, PRICING, SECTIONS, MARKETS_TODAY } from "./lib/nav";
-import { RAIL, TOP_BAR, TOP_MORE, PAGES, SEARCHABLE } from "./lib/navMenu";
+import { MENU, HEADER_MENUS, HEADER_ITEMS, PLANS_PAGE, FAQS, MF_SCORE, MARKETS_TODAY } from "./lib/nav";
+import { RAIL, PAGES, SEARCHABLE } from "./lib/navMenu";
 import { HUBS, MOST_USED, TOOLS, toolsList, TOOL_GROUPS } from "./lib/mobileNav";
 import { resolveLink, pageNameFor } from "./lib/pageHeader";
 import { WIDGETS as DASH_WIDGETS } from "./lib/prefs";
@@ -18,12 +18,14 @@ const IPOS = /\bIPOs\b/;
 const words = (x: unknown): string[] => (typeof x === "string" ? [x] : Array.isArray(x) ? x.flatMap(words) : x && typeof x === "object" ? Object.values(x).flatMap(words) : []);
 
 describe("task #544: IPO, never IPOs", () => {
-  it("every menu: the side menu, the rail, the top bar, More, Find a page, the phone app's chips and tools", () => {
-    const all = [MENU, SECTIONS, MORE, PRICING, MARKETS_TODAY, RAIL, TOP_BAR, TOP_MORE, PAGES, SEARCHABLE, HUBS, MOST_USED, TOOLS, TOOL_GROUPS,
+  it("every menu: the side menu, the rail, the header's seven menus (task #553), Find a page, the phone app's chips and tools", () => {
+    const all = [MENU, HEADER_MENUS, HEADER_ITEMS, PLANS_PAGE, FAQS, MF_SCORE, MARKETS_TODAY, RAIL, PAGES, SEARCHABLE, HUBS, MOST_USED, TOOLS, TOOL_GROUPS,
       ["/", "/ipo", "/markets", "/results"].map((p) => toolsList(p))];
     for (const w of words(all)) expect(w).not.toMatch(IPOS);
     expect(MENU.find((g) => g.id === "news")!.title).toBe("Results, IPO & news");
     expect(PAGES.find((p) => p.to === "/ipo")!.label).toBe("IPO");
+    expect(HEADER_ITEMS.find((p) => p.to === "/ipo")!.label).toBe("IPO");
+    expect(MARKETS_TODAY.sub).toContain("IPO and results this week");
     expect(HUBS.markets.find((c) => c.to === "/ipo")!.label).toBe("IPO");
   });
   it("page names, quick links, the dashboard's widgets, the landing page, the plans table, the FAQs and the glossary", () => {
@@ -35,7 +37,7 @@ describe("task #544: IPO, never IPOs", () => {
   });
   it("no visible text in the source says IPOs (comments, addresses and code names aside)", () => {
     const files: string[] = [];
-    const walk = (d: string) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "__fixtures__") walk(p); } else if (/\.(tsx?|jsx?|json)$/.test(n) && !/\.test\./.test(n) && n !== "glossary.json") files.push(p); } };
+    const walk = (d: string) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) { if (n !== "__fixtures__") walk(p); } else if (/\.(tsx?|jsx?|json)$/.test(n) && !/\.test\./.test(n) && !/\.pack\.json$/.test(n) && n !== "glossary.json") files.push(p); } };   // *.pack.json: a design pack kept as drawn, read by its own test only
     walk(new URL(".", import.meta.url).pathname);
     const hits = files.flatMap((f) => {
       const code = readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`])\/\/.*$/gm, "$1");
@@ -46,12 +48,12 @@ describe("task #544: IPO, never IPOs", () => {
 });
 
 describe("task #544: Mutual funds, never plain Funds", () => {
-  it("the top bar, the menus, the rail word, the phone app's chips and the footer column", () => {
-    expect(TOP_BAR.find((t) => t.id === "funds")!.label).toBe("Mutual funds");
-    expect(SECTIONS.find((s) => s.id === "funds")!.label).toBe("Mutual funds");
+  it("the header menus, the side menu, the rail word, the phone app's chips and the footer column", () => {
+    // task #553's header (header-menus.json) names the fund menu "MF & ETF": never plain "Funds"
+    expect(HEADER_MENUS.find((t) => t.id === "funds")!.label).toBe("MF & ETF");
     expect(RAIL.find((s) => s.id === "funds")!.short).toBe("Mutual funds");
     expect(HUBS.folio.find((c) => c.to === "/mf-portfolio")!.label).toBe("Mutual funds");
-    const labels = words([MENU, SECTIONS, MORE, RAIL.map((s) => [s.title, s.short]), TOP_BAR, TOP_MORE, HUBS, MOST_USED, TOOLS, TOOL_GROUPS]);
+    const labels = words([MENU, HEADER_MENUS, HEADER_ITEMS, RAIL.map((s) => [s.title, s.short]), HUBS, MOST_USED, TOOLS, TOOL_GROUPS]);
     expect(labels.filter((w) => /^Funds\b/.test(w))).toEqual([]);
     const layout = readFileSync(new URL("./components/Layout.tsx", import.meta.url), "utf8");
     expect(layout).toContain('{ title: "Mutual funds and Workspace"');
@@ -64,5 +66,16 @@ describe("task #544: Mutual funds, never plain Funds", () => {
     expect([...new Set(PAGE_FAQS.map((f) => f.section))]).not.toContain("Funds");
     expect(PAGE_FAQS.filter((f) => f.section === "Mutual funds & ETFs").map((f) => f.title)).toEqual(["Mutual funds", "ETFs", "Mutual fund industry trends"]);
     expect([...new Set(MCP_TOOLS.map((t) => t.group))]).not.toContain("Funds");
+  });
+  it("the pages that arrived after the task (#546 fund report, #550 SIP Pulse, #551 AI summary links) follow the same words", () => {
+    const src = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
+    const swot = src("./swot/api.ts"), sip = src("./sippulse/engine.js"), report = src("./mf/report/FundReport.tsx");
+    expect(swot).toContain('label: "Mutual fund page"');
+    expect(swot).toContain('funds: { to: "/funds", label: "Mutual funds" }');
+    expect(swot).not.toMatch(/label: "Funds"|label: "Fund page"/);
+    expect(sip).toContain('["n", "Mutual funds", 1]');
+    expect(sip).not.toMatch(/\["n", "Funds"|\["Funds", /);
+    expect(report).toContain(">Compare mutual funds</button>");
+    expect(report).not.toMatch(/>Compare funds<|under Mutual Funds,/);
   });
 });

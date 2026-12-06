@@ -27,6 +27,14 @@ def test_the_calendar_feed_and_the_digest_say_ipo():
     assert '"IPO: OPEN OR OPENING"' in src and "IPOs OPEN" not in src
 
 
+def test_the_ai_summary_links_name_mutual_funds():
+    """Task #551's AI portfolio summary (merged after this task) links to the fund pages by the same names as the menus."""
+    from finlit.swot import ask, engine
+    assert engine.PAGES["funds"] == "Mutual funds" and engine.PAGES["fund"] == "Mutual fund page"
+    assert ask.LINKS["funds"] == ("/funds", "Mutual funds")
+    assert not any(v == "Funds" or v.startswith("Fund page") for v in engine.PAGES.values())
+
+
 def test_the_glossary_says_ipo_and_names_mutual_funds():
     assert "IPO and new share issues" in GLOSSARY["topics"] and "Mutual funds, ETFs, bonds and derivatives" in GLOSSARY["topics"]
     assert not any(IPOS.search(t) or t.startswith("Funds") for t in GLOSSARY["topics"])

@@ -44,16 +44,19 @@ describe("task #400: no old FinLit logo anywhere on the site", () => {
     expect(css).toMatch(/:root\[data-theme="dark"\] \.lg-mark, footer \.lg-mark \{ background-image: url\("\/brand\/finlit-ventures-logo-dark\.webp"\)/);
   });
 
-  it("the loading animation (and the first-load splash) is the earlier one (owner, 28 Nov 2026: a new animation is made separately): no frame, no VENTURES", () => {
-    expect(read("src/components/logoPaths.ts")).not.toMatch(/LOGO_VENTURES|LOGO_PANEL/);
-    const paths = read("src/components/logoPaths.ts");
-    expect(paths).toContain("from scripts/assets/finlit-ventures-logo-source.webp");
-    expect(paths).not.toContain("LOGO_HAIR");
-    expect(existsSync(resolve(FE, "../scripts/assets/finlit-ventures-logo-source.webp"))).toBe(true);
-    const vb = paths.match(/LOGO_VIEWBOX = "([^"]+)"/)?.[1] ?? "";
-    expect(read("index.html")).toContain(`viewBox="${vb}"`);                    // the splash is the regenerated markup
-    expect(read("src/components/LogoLoader.tsx")).toMatch(/<g className="ll-person"><circle className="ll-ink"/);
-    expect(read("src/styles/logo-loader.css")).not.toContain("ll-hair");
+  // Task #553 (the team's developer pack of 6 Dec 2026: "the loading screen still shows the old logo today"): the loader and the first-load splash are
+  // the pack's mark (finlit-mark-<theme>.svg); the 28 Nov 2026 logo traced into shapes (the walking figure, the stairs, Fin) must not come back.
+  it("the loading animation and the first-load splash are the new mark, not the 28 Nov logo with the walking figure", () => {
+    expect(existsSync(resolve(FE, "src/components/logoPaths.ts"))).toBe(false);
+    expect(existsSync(resolve(FE, "../scripts/trace-logo.py"))).toBe(false);   // it wrote the old shapes back into the loader
+    const paths = read("src/components/markPaths.ts");
+    expect(paths).toContain("01-logo/finlit-mark-{light,dark}.svg");
+    const vb = paths.match(/MARK_VIEWBOX = "([^"]+)"/)?.[1] ?? "";
+    expect(vb).toBe("0 0 433 367");                                           // the viewBox of public/brand/finlit-mark-*.svg
+    expect(read("index.html")).toContain(`<svg class="ll ll-play ll-xl" viewBox="${vb}"`);   // the splash is the regenerated markup
+    for (const f of ["src/components/LogoLoader.tsx", "src/styles/logo-loader.css", "index.html", "src/lib/splash.tsx"]) {
+      expect(read(f), f).not.toMatch(/ll-person|ll-stairs|ll-walk|LOGO_PERSON|logoPaths|finlit-ventures-logo/);
+    }
   });
 
   it("both tours are the new recordings, and each section starts where the chapter buttons and the tool previews expect it", () => {

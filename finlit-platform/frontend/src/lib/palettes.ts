@@ -72,3 +72,7 @@ export function applyPalette(id: PaletteId, theme: Mode, root: HTMLElement = doc
   root.dataset.palette = id;
   try { localStorage.setItem("finlit-palette-vars", JSON.stringify({ id, theme, vars: paletteVars(id, theme) })); } catch { /* private mode */ } // read by theme-init.js before first paint
 }
+
+/** Fund compare (task #548, the team's design pack FinLit-MF-Compare): one colour per pick slot, the same in light and dark, each paired with a
+ *  marker shape in lib/fundCompare548.ts (circle, square, triangle, diamond), so colour never carries meaning alone. */
+export const FUND_SLOT_COLOURS = ["#4A90E8", "#E0703A", "#17A583", "#C78F1A"] as const;
