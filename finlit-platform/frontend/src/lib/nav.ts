@@ -105,6 +105,8 @@ export const MENU: MenuGroup[] = [
     i("/funds", "Mutual funds", "NAV, returns, fund size and risk for every scheme", "pie", { not: "/funds/screener" }),   // task #411 (bug 2, the same cause): the fund screener has its own item
     i("/funds/screener", "Mutual fund screener", "Filter every fund by type, cost, returns, risk and portfolio", "layers"),
     i("/etfs", "ETFs", "Exchange-traded funds: price, returns and risk", "bars"),
+    // task #550: where fund money went last month and how sector fund groups have done, from AMFI's data (free)
+    i("/sip-pulse", "SIP Pulse", "Where fund money went last month and how sector funds have done", "activity", { added: "2026-12-06" }),
   ] },
   { id: "learn", title: "Learn", line: "Glossary, F&O lessons, bookmarks, research notes, the forum", short: "Learn", icon: "book", items: [
     i("/glossary", "Glossary", "Terms in plain words, with formulas", "book"),

@@ -79,7 +79,8 @@ function PlanRowLink({ r, info, mine, onFoot, onPick }: { r: PlanRow; info: Plan
 }
 
 export const CHOOSE: NavItem[] = [
-  { to: "/plans", label: "Compare all plans", sub: "Every plan against all 44 tools, side by side", icon: "table" },
+  // task #553: the tool total is the plan data's (PLANS.n), never a typed number; until the data is in, the line names no number
+  { to: "/plans", label: "Compare all plans", sub: "Every plan against every tool, side by side", icon: "table" },
   { to: "/plans", label: "Add-ons", sub: "Buy just the one tool you need, on any plan", icon: "spark" },
   { to: "/faq", label: "FAQs", sub: "Prices, GST, billing and switching plans", icon: "notes" },
 ];

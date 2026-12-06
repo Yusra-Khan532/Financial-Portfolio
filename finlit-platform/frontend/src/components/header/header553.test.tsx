@@ -241,6 +241,8 @@ describe("Plans (points 18 to 21, 61)", () => {
     const src = readFileSync(join(__dirname, "plansMenu.ts"), "utf8");
     expect(src).toMatch(/import\("\.\.\/\.\.\/landing\/goliveData\.js"\)/);
     expect(src).not.toMatch(/^import [^t].*goliveData/m);
+    // the tool total is the data's (PLANS.n: 44 with task #550's SIP Pulse, 45 once the landing counts the News Journal), never a typed number
+    for (const f of ["plansMenu.ts", "Menus.tsx", "PhoneMenu.tsx"]) expect(readFileSync(join(__dirname, f), "utf8"), f).not.toMatch(/\b\d+ tools\b/);
   });
   it("prices hidden (SHOW_PRICES false): every paid plan reads 'Launching soon · N of T tools', no price shown", async () => {
     const info = await loadPlans();

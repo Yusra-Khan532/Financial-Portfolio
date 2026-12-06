@@ -15,6 +15,8 @@ const site = (id: string) => HEADER_MENUS.find((m) => m.id === (id === "pricing"
 const ROUTE: Record<string, string> = {
   "Insights & blog": "/blog",   // no address in the json ("no page yet: give it a URL or drop it"): /blog, listed only while a post is live (useBlogLive)
 };
+/** Pages added to the site after the json was written, each by its own task: they are in the menus but not in the json (checked on their own below). */
+const AFTER_JSON = new Set(["SIP Pulse"]);   // task #550 (6 Dec 2026)
 
 describe("task #553: the header menus are header-menus.json's", () => {
   it("the same seven menus, in the same order, with the same names, one-liners and panel widths", () => {
@@ -31,7 +33,7 @@ describe("task #553: the header menus are header-menus.json's", () => {
       const flat = (cols: { title?: string; items: unknown[] }[][]) => cols.map((c) => c.map((g) => g.title || ""));
       expect(flat(s.cols), "group titles per column").toEqual(flat(m.cols));
       m.cols.forEach((col, ci) => col.forEach((g, gi) => {
-        const sg = s.cols[ci][gi];
+        const sg = { ...s.cols[ci][gi], items: s.cols[ci][gi].items.filter((it) => !AFTER_JSON.has(it.label)) };
         expect(!!sg.highlight, g.title).toBe(g.highlight);
         expect(sg.badge, g.title).toBe(g.badge);
         expect(sg.items.map((it) => it.label), g.title).toEqual(g.items.map((it) => it.label));
@@ -45,6 +47,14 @@ describe("task #553: the header menus are header-menus.json's", () => {
       }));
     });
   }
+  it("task #550's SIP Pulse, added after the json, sits in MF & ETF after ETFs (so in the phone menu too), at /sip-pulse, New for 14 days from 6 Dec", () => {
+    const mf = site("funds").cols.flat().flatMap((g) => g.items);
+    expect(mf.map((it) => it.label)).toEqual(["Mutual funds", "Mutual fund screener", "Mutual Fund Score", "ETFs", "SIP Pulse"]);
+    const sip = mf.find((it) => it.label === "SIP Pulse")!;
+    expect(sip.to).toBe("/sip-pulse");
+    expect(isNew(sip, Date.parse("2026-12-06T12:00:00+05:30"))).toBe(true);
+    expect(isNew(sip, Date.parse("2026-12-21T12:00:00+05:30"))).toBe(false);
+  });
   it("New follows the site's 14-day rule (lib/nav isNew), not the json's flags: on the pack's date the json's New rows are new", () => {
     const packDay = Date.parse("2026-12-06T12:00:00+05:30");
     const jsonNew = J.flatMap((m) => m.cols.flat().flatMap((g) => g.items)).filter((it) => it.isNew).map((it) => it.label);

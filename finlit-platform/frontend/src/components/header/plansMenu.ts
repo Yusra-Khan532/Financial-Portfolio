@@ -1,7 +1,7 @@
 // Task #553 (HEADER-SPEC "Plans", header-menus.json "pricing"): the header's Plans menu, read from the one plan and price source (landing/goliveData.js),
 // never a copied number. The data (about 64 KB) is not in the first download: it loads the first time the Plans menu is about to open (a hover on its
 // button, a click, the phone menu's Plans section), and the menu shows its rows as soon as it is in.
-// While SHOW_PRICES (lib/config.ts) is false every paid plan reads "Launching soon · N of 44 tools"; with it true, "₹… + GST billed yearly" and "₹…/mo".
+// While SHOW_PRICES (lib/config.ts) is false every paid plan reads "Launching soon · N of <total> tools" (the total is PLANS.n, never typed); with it true, "₹… + GST billed yearly" and "₹…/mo".
 import type { PlanKey } from "../../lib/auth";
 import { SHOW_PRICES } from "../../lib/config";
 
@@ -36,7 +36,7 @@ export function loadPlans(): Promise<PlansInfo> {
 export const plansNow = (): PlansInfo | null => cache;
 
 const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
-/** "18 of 44 tools", or "all 44 tools" for the plan that has every tool. */
+/** "18 of <total> tools", or "all <total> tools" for the plan that has every tool; the total is the data's PLANS.n. */
 const toolsText = (r: PlanRow, total: number) => (r.tools >= total ? `all ${total} tools` : `${r.tools} of ${total} tools`);
 
 /** The row's line, shown in the menu's footer line while the row is hovered or focused (header-menus.json `sub`). */

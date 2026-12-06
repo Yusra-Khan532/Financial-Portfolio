@@ -22,7 +22,7 @@ describe("site map", () => {
     expect(names("sectors")).toEqual(["Sector Pulse", "Sector Rotation"]);   // task #553: moved from Markets & economy
     expect(names("markets")).toEqual(["Markets today", "Market events & index", "FII & DII flows", "India economy"]);   // task #317: Commodity prices is off the site; task #553: Markets today first
     expect(names("news")).toEqual(["Results", "Concall monitor", "IPOs", "News & filings", "News Journal"]);   // task #535: the News Journal after News & filings   // task #278 (after the pack): its line covers results and filings; task #329: one IPOs entry; task #330: one Results entry
-    expect(names("funds")).toEqual(["Mutual funds", "Mutual fund screener", "ETFs"]);
+    expect(names("funds")).toEqual(["Mutual funds", "Mutual fund screener", "ETFs", "SIP Pulse"]);   // task #550
     expect(names("learn")).toEqual(["Glossary", "F&O Academy", "Your bookmark", "Insights & blog", "Discussion forums"]);   // F&O Academy: MarketPulse ideas item 6 (26 Nov 2026)   // founder, 25 Nov 2026: the two sector guides are off the menu
     expect(names("apps")).toEqual(["Browser extension", "Connect AI assistants"]);
     // the rules for a heading: four words or fewer, one line under it, no plan names as headings
