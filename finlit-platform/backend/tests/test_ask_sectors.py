@@ -210,4 +210,4 @@ def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
     assert hashlib.sha256(service.SYSTEM.encode()).hexdigest() == SYSTEM_SHA256
 
 
-SYSTEM_SHA256 = "9f072c7658094871d5a379757ccf85df9d57219d8b165d80171c826b973ae20a"   # service.SYSTEM since task #560 (6 Dec 2026): search_company_filings for several quarters; was 4d25a8f2… (task #557, 6 Dec 2026: per-share figures are never adjusted again, and how a CAGR is worked out), a4fbe273… (task #538, 5 Dec 2026), d06bbf26… (task #349, 29 Nov 2026)
+SYSTEM_SHA256 = "1ba454f93c28f63794891cc324fa558a1c46dcffe0ef5f49c8dc8e4fc620e36e"   # service.SYSTEM since task #560 (6 Dec 2026): search_company_filings for several quarters; was ac2926c2… (task #559, 6 Dec 2026: before "not disclosed", read the three documents and their termsOnPages), 4d25a8f2… (task #557), a4fbe273… (task #538, 5 Dec 2026), d06bbf26… (task #349, 29 Nov 2026)
