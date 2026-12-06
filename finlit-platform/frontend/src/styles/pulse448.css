@@ -108,7 +108,7 @@
 .sx-stepnav ol::-webkit-scrollbar { display: none; }
 .sx-stepnav ol > li { flex: none; }
 /* task #542 (item 48): the steps that do not fit scroll; the right edge fades while more are out of view (Steps.tsx sets is-ovf) */
-.sx-stepnav ol.is-ovf { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+.sx-stepnav ol.is-ovf { -webkit-mask-image: var(--ui-more-right-mask); mask-image: var(--ui-more-right-mask); }
 .sx-step { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 14px 0 6px; border: 0; border-radius: var(--ui-r-pill); background: none;
   color: var(--sp-ink); font: 600 var(--fs-14)/1 var(--sans); white-space: nowrap; cursor: pointer; }
 .sx-step i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--s2); font: 700 var(--fs-13)/1 var(--sans); font-style: normal; }

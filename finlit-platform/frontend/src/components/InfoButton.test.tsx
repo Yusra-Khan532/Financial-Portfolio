@@ -78,3 +78,19 @@ describe("no ad-hoc info buttons", () => {
     expect(bad).toEqual([]);
   });
 });
+
+// Task #542 R4 ("one 18 px circle, 6 px from its word"): in a sortable table heading the i sat outside the sort button as its own box, so where the table
+// lets headings wrap (/results: Size, Market value, Typical profit growth) it dropped onto the line under its word. SortTh now keeps the button and
+// the i in one row (.ts-w), and the words wrap inside the button instead.
+describe("task #542 R4: a sortable heading keeps its i beside its word", () => {
+  it("SortTh puts the sort button and the i in one row; a heading without an i is unchanged", async () => {
+    const { SortTh } = await import("./SortTh");
+    const { render } = await import("@testing-library/react");
+    const at = (after?: React.ReactNode) => render(<table><thead><tr><SortTh k="mc" label="Market value" sort={{ key: "x", dir: "desc" } as never} onSort={() => {}} after={after} /></tr></thead></table>).container;
+    const w = at(<InfoButton label="About market value" />).querySelector("th > .ts-w")!;
+    expect([...w.children].map((c) => c.className)).toEqual(["ts-b", "info"]);
+    expect(at().querySelector(".ts-w")).toBeNull();
+    const css = readFileSync(join(__dirname, "..", "styles", "tablesort.css"), "utf8");
+    expect(css).toMatch(/th\.ts-th \.ts-w \{ display: inline-flex; align-items: center;/);
+  });
+});

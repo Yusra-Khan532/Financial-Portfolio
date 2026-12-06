@@ -121,7 +121,7 @@
    40 on reading pages, 64 on marketing pages. Nothing under 12 px.
    --------------------------------------------------------------------- */
 .is-side .shell-main h1.ui-title:not(.ui-title--read):not(.ui-title--marketing) {
-  font-size: 32px; line-height: 1.15; font-weight: 500; letter-spacing: -0.005em;
+  font-size: var(--fs-32); line-height: 1.15; font-weight: 500; letter-spacing: -0.005em;
 }
 /* section titles: Source Serif 24/500 */
 .is-side .shell-main :is(.qb-sec-h h2, h2.qrl-bar, h2.rrc-h, h2.ctl-h, .mf h2.ui-title-2) {
@@ -142,7 +142,7 @@
 /* lettered sub-heads on the ratio calculators */
 .is-side .shell-main h3.rrc-guide-h3 { font-size: var(--ui-fs-h3); }
 /* small text floor: 12 px */
-.is-side .shell-main :is(.sxl-tag, .pzs-st, .fsim-rel, .pcx-pk b, small.pzs-st) { font-size: 12px !important; }
+.is-side .shell-main :is(.sxl-tag, .pzs-st, .fsim-rel, .pcx-pk b, small.pzs-st) { font-size: var(--fs-12) !important; }
 .is-side .shell-main :is(h1, h2, h3, h4) { text-wrap: balance; }
 
 /* ---------------------------------------------------------------------
@@ -183,4 +183,4 @@
    the arrows sat low, under the labels; centre them, and say it is a loop
    --------------------------------------------------------------------- */
 ol.ws54-cycle > li::after { top: 50% !important; bottom: auto !important; transform: translateY(-50%) !important; }
-ol.ws54-cycle::after { content: "\21BB  Then back to below trend, and round again"; grid-column: 1 / -1; display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+ol.ws54-cycle::after { content: "\21BB  Then back to below trend, and round again"; grid-column: 1 / -1; display: block; margin-top: 2px; font-size: var(--fs-12); color: var(--muted); }

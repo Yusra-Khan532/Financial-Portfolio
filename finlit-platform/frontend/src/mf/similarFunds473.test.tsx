@@ -62,7 +62,7 @@ describe("Other plans and similar funds", () => {
   it("the (i) explains how the rows are chosen, and an empty Different AMC side says why", () => {
     state.v = { ...state.v, data: data(SAME, []) };
     show();
-    expect(screen.getByRole("img", { name: /closest in fund size/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /closest in fund size/ })).toBeTruthy();
     expect(screen.getByText("No fund from another fund house in Flexi Cap has this plan and option and is still publishing a NAV.")).toBeTruthy();
   });
   it("loading shows placeholders; a failure keeps this fund's plans and offers to try again", () => {

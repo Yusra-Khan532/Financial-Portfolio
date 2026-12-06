@@ -28,7 +28,8 @@ describe("sectors-premium.css (dev-47 4.4)", () => {
   it("both pages load it after every other sheet, and carry the scope class", () => {
     for (const f of ["SectorPulse.tsx", "SectorRotation.tsx"]) {
       const imports = page(f).split("\n").filter((l) => l.startsWith('import "../styles/'));
-      expect(imports.at(-1), f).toContain("sectors-premium.css");
+      // task #542 (R10): the team's 4.4.2 patch follows it, so the patch's fixes win
+      expect(imports.slice(-2).map((l) => l.match(/styles\/([\w.-]+\.css)/)?.[1]), f).toEqual(["sectors-premium.css", "sectors-premium-4.4.2.css"]);
       expect(page(f), f).toMatch(/className=\{?"wrap sx sp[^"]*sx-new/);
     }
   });
