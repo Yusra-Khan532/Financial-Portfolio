@@ -204,7 +204,7 @@ export const AREAS = [
     "Filter 8,500+ funds and 350+ ETFs by cost, holdings and returns.",
     [
      "Mutual fund screener: type, category, fund house, size, cost and risk",
-     "Returns, SIP returns and the worst fall for every scheme",
+     "Returns and the worst fall for every scheme",
      "Compare mutual funds head to head, and an ETF against an index fund"
     ],
     "",
@@ -224,7 +224,7 @@ export const AREAS = [
      ],
      [
       "Returns and falls",
-      "SIP returns, worst fall",
+      "1, 3 and 5-year returns, worst fall",
       "chart"
      ],
      [
