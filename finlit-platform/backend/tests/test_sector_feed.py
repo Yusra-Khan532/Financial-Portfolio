@@ -179,6 +179,20 @@ def test_complete_sessions_stop_at_the_first_gap():
     assert got["days"] == [d[0]] and got["waiting"] == (d[1], 40) and got["reference"] == 100
 
 
+def test_a_short_session_never_stops_the_board_for_good():
+    """5 Dec 2026 (owner: "it should not fail now in any condition"): a short session waits while it may still be filled, and is settled once two
+    complete sessions follow it: written as it is with half the stocks or more, left out below that. Later sessions are then taken."""
+    d = [date(2026, 11, 23) + timedelta(days=k) for k in range(6)]
+    start = date(2026, 11, 20)
+    one_after = sf.complete_sessions({start: 100, d[0]: 70, d[1]: 99}, start, d[5])
+    assert one_after["days"] == [] and one_after["waiting"] == (d[0], 70) and one_after["settled"] == []          # may still be filled: wait
+    two_after = sf.complete_sessions({start: 100, d[0]: 70, d[1]: 99, d[2]: 98}, start, d[5])
+    assert two_after["days"] == [d[0], d[1], d[2]] and two_after["waiting"] is None and two_after["settled"] == [(d[0], 70, "written")]
+    near_empty = sf.complete_sessions({start: 100, d[0]: 12, d[1]: 99, d[2]: 98, d[3]: 40}, start, d[5])
+    assert near_empty["days"] == [d[1], d[2]] and near_empty["settled"] == [(d[0], 12, "left out")] and near_empty["waiting"] == (d[3], 40)
+    assert sf.complete_sessions({start: 100, d[0]: 98}, start, d[5])["settled"] == []                              # the usual case is unchanged
+
+
 async def test_dhan_index_candles_maps_the_batch_names_to_dhan_ids_and_never_raises():
     from finlit.indices import DHAN_INDEX
     asked = []
