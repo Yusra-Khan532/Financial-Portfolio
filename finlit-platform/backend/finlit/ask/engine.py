@@ -138,19 +138,19 @@ def openai_client(key: str) -> openai.AsyncOpenAI:
 
 
 async def _run_one(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[str, Any]], emit, prefetched, effort: str,
-                   claude_client) -> Dict[str, Any]:
+                   claude_client, budget: Optional["service.Budget"] = None) -> Dict[str, Any]:
     if engine == "openai":
         return await openai_engine.answer(openai_client(st.openai_api_key), openai_model(st, cfg), gw, messages, emit, prefetched,
-                                          max_tokens=st.ask_max_tokens, effort=effort)
+                                          max_tokens=st.ask_max_tokens, effort=effort, budget=budget)
     return await service.answer(claude_client(st.anthropic_api_key), claude_model(st, cfg), gw, messages, emit, prefetched, max_tokens=st.ask_max_tokens,
-                                effort=effort)
+                                effort=effort, budget=budget)
 
 
 PROVIDER_ERRORS = (anthropic.APIError, openai.APIError)
 
 
 async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[str, Any]], emit, prefetched: Optional[List[Any]], effort: str,
-                 claude_client, allow_fallback: bool = True) -> Dict[str, Any]:
+                 claude_client, allow_fallback: bool = True, budget: Optional["service.Budget"] = None) -> Dict[str, Any]:
     """One answer by `engine`, with the other standing in when the switch allows it and nothing of the answer reached the member. Returns
     service.answer's result plus "engine" and "model"; a provider error that is not covered reaches the caller as before. `messages` ends as the
     engine that answered left it (its tool rounds, in Claude's shape, for the question memory)."""
@@ -164,7 +164,7 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
 
     first = copy.deepcopy(messages)
     try:
-        result = await _run_one(engine, st, cfg, gw, first, watched, prefetched, effort, claude_client)
+        result = await _run_one(engine, st, cfg, gw, first, watched, prefetched, effort, claude_client, budget)
     except PROVIDER_ERRORS as e:
         other = "claude" if engine == "openai" else "openai"
         if wrote or not allow_fallback or not cfg.get("fallback", True) or not keys(st).get(other):
@@ -172,7 +172,7 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
         log.warning("ask engine: %s failed (%s: %s); %s answers instead", engine, type(e).__name__, str(getattr(e, "message", e))[:200], other)
         await emit("status", {"text": "Answering another way"})
         second = copy.deepcopy(messages)
-        result = await _run_one(other, st, cfg, gw, second, emit, prefetched, effort, claude_client)
+        result = await _run_one(other, st, cfg, gw, second, emit, prefetched, effort, claude_client, budget)
         messages[:] = second
         return {**result, "engine": other, "model": model_of(other, st, cfg), "fellBack": engine}
     messages[:] = first

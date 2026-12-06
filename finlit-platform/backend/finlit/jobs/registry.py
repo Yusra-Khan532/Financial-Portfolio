@@ -241,6 +241,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "quotes": "deadline: no new slice after --max-minutes 7 (each slice followed up inside it), Dhan phase 90 s, a company 30 s (limit 10)",
     "alerts-live": "fixed: members' own alerts only; measured about 3 s",
     "market-mood": "fixed: eight Google News topics, about 100 new headlines scored by the sentiment model; measured about 30 s",
+    "world-sources": "deadline: no new group after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host, at most 20 to a host a run; today 2 groups (RBI press releases; US yields from H.15, the Treasury second), about 3 small downloads, an unchanged feed answers 304",
     "global-cues": "deadline: nothing more is asked after --max-minutes 2 (limit 5); each request has 15 s and a publisher that does not answer is not asked again that run, so a publisher that hangs costs 15 s, not 9 x 60 s as on 28 Nov 2026 when FRED stopped answering; about 6 small downloads from the Federal Reserve Board (H.15 and H.10), New York Fed and EIA (the US Treasury's yearly yield file, 1 or 2 more, only when the Board did not give the yields; FRED only for a series no publisher gave); measured from a cloud machine on 28 Nov 2026: about 1 s, 13 s while the Board was building its file",
     "lab-flow": "fixed: one Dhan quote call for every F&O stock and its two futures contracts; missing previous-session open interest is filled for at most 90 s a run, the rest next run (limit 4)",
     "lab-rsi": "deadline: stops starting Dhan calls after --max-minutes 6 (limit 9: the contract wants 3 minutes of room) and builds the grid from what is stored; stocks not reached keep their candles. Budget: about 27 runs a weekday x 210 F&O stocks, about 5,700 candle calls a day (about 6% of the 90,000 daily cap), at most 1 a second through the shared pacer (intraday.slot share=True); the 09:00 run and the runs after the closing pass make no call",
@@ -555,6 +556,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             sla=Sla("hours", 30), owns=("macro",), what="India macro data (MoSPI, RBI)"),
         Job("global-cues", ("refresh-global-cues", "--max-minutes", "2"), priority=21, max_runtime_min=5, weight_mb=60, windows=(W("MORNING", 6), W("AFTER_CLOSE", 6)),
             sla=Sla("hours", 30), what="Trading Lab Global cues: US 10-year and 2-year yields (Federal Reserve Board H.15; the US Treasury's file when the Board does not give them), Fed funds (New York Fed), dollar index and EUR/JPY/CNY (Federal Reserve Board H.10), WTI/Brent crude (EIA); FRED only as the last fallback (docs/TRADING-LAB.md)"),
+        # Global Desk Part 22 (docs/WORLD.md): each fallback group served from its first healthy source; a failing source is recorded on the source
+        # (Console > World sources) and the next one serves, so a source failing never fails the run.
+        Job("world-sources", ("refresh-world-sources", "--max-minutes", "3"), priority=24, max_runtime_min=8, weight_mb=80, interval_min=15,
+            sla=Sla("hours", 2), catchup=False,
+            what="Global Desk sources: each fallback group (RBI press releases; US 2-year and 10-year yields from the Federal Reserve Board's H.15, "
+                 "the US Treasury's file second) served from its first healthy source, every source's health recorded (world/resolver.py)"),
         Job("macro-outlook", ("refresh-macro-outlook",), priority=22, max_runtime_min=10, weight_mb=100, windows=(W("AFTER_CLOSE", 8, (19, 40)), W("MORNING", 8)),
             interval_min=360, probe="macro-outlook", min_gap_min=20, prerequisites=("macro", "flows"), sla=Sla("hours", 30), owns=("macro_outlook",),
             what="Macro & Sector Outlook: sector scores from the stored macro, flows and commodity series (database only; also when new data arrives)"),

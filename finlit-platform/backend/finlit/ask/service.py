@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import re
+from dataclasses import dataclass
 import time
 from datetime import datetime
 from typing import Any, Awaitable, Callable, Dict, List, Optional
@@ -31,6 +32,80 @@ TOOLS_UNTIL = 30.0      # task #349: after this many seconds no more tools; the 
 # Settings.ask_max_tokens (ASK_MAX_TOKENS) overrides it.
 MAX_TOKENS = 6000
 CUT_SHORT = "(cut short; ask for the rest)"
+# Task #558 (the 6 Dec head-to-head, S4 and S2): a heavy question (several companies or periods, a bridge, a reconciliation, a comparison, a stress
+# test) gets a longer deadline and more tool rounds; the rest keep DEADLINE, TOOLS_UNTIL and MAX_ROUNDS. Pre-reads (api.PREREAD_SECONDS, 15 s), the
+# heavy deadline, WRITE_RESERVE and a rewrite check all fit in the panel's 120 s (frontend askAi.ASK_TIMEOUT_MS).
+HEAVY_DEADLINE = 80.0
+HEAVY_TOOLS_UNTIL = 60.0
+HEAVY_ROUNDS = 7
+# When time runs out before any answer is written, one more request (no tools) writes the answer from what was read, in at most this many seconds,
+# labelled INCOMPLETE; if even that writes nothing, ran_out() says what was read. Never an empty "took too long".
+WRITE_RESERVE = 15.0
+INCOMPLETE = "(incomplete: FinLit AI ran out of time before it finished; this is what it found so far. Ask about one part at a time for the rest.)"
+WRITE_NOW = ("Time is up for reading more. Write the answer now from what you have read so far, in the usual shape. Say plainly which part of "
+             "the question you could not finish. Do not call any tool.")
+
+
+@dataclass(frozen=True)
+class Budget:
+    deadline: float
+    tools_until: float
+    rounds: int
+    heavy: bool = False
+
+
+def normal() -> Budget:
+    """The budget of every other question: DEADLINE, TOOLS_UNTIL and MAX_ROUNDS, read when the answer starts."""
+    return Budget(DEADLINE, TOOLS_UNTIL, MAX_ROUNDS)
+
+
+HEAVY = Budget(HEAVY_DEADLINE, HEAVY_TOOLS_UNTIL, HEAVY_ROUNDS, True)
+HEAVY_WORDS = re.compile(r"\b(bridge|reconcil\w*|compar\w*|versus|vs\.?|stress[- ]?test\w*|stress|like[- ]for[- ]like|excluding|walk|break ?down|"
+                         r"peers?|side by side|each of)\b", re.I)
+PERIOD = re.compile(r"\b(?:FY\s?'?(?:20)?\d{2}|Q[1-4]\s?(?:FY\s?'?(?:20)?\d{2})?|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s?(?:20)?\d{2})\b", re.I)
+LAST_N = re.compile(r"\b(?:last|past|over (?:the )?(?:last |past )?)\s?(\d+|two|three|four|five|six|eight|ten|twelve)\s+(?:quarters?|years?|months?)\b", re.I)
+WORD_N = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "eight": 8, "ten": 10, "twelve": 12}
+
+
+def heavy(question: str, companies: int = 0) -> bool:
+    """Task #558: a question that needs many reads: two or more companies, two or more periods named (FY24 and FY26, Q1 and Q2, "last 4 quarters"),
+    or a bridge, reconciliation, comparison, like-for-like or stress test."""
+    q = question or ""
+    if companies >= 2 or HEAVY_WORDS.search(q):
+        return True
+    if len({re.sub(r"\W", "", m.group(0)).lower() for m in PERIOD.finditer(q)}) >= 2:
+        return True
+    m = LAST_N.search(q)
+    n = (int(m.group(1)) if m.group(1).isdigit() else WORD_N.get(m.group(1).lower(), 0)) if m else 0
+    return n >= 2
+
+
+def budget_for(question: str, companies: int = 0) -> Budget:
+    return HEAVY if heavy(question, companies) else normal()
+
+
+def ran_out(calls: List[Any]) -> str:
+    """The answer when time ran out and not even the last request wrote anything: what was read, and how to ask. Never empty."""
+    read: List[str] = []
+    for name, args in calls:
+        what = T.label(name, args if isinstance(args, dict) else {})
+        if what not in read:
+            read.append(what)
+    said = ("It had read: " + "; ".join(read[:8]) + ". ") if read else ""
+    return ("FinLit AI ran out of time before it could write this answer. " + said +
+            "Ask about one part at a time (for example one company, or one year), and it will answer in full.")
+
+
+def with_write_now(messages: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """The conversation with WRITE_NOW added to its last turn (a member turn: the question, or the tool results of the last round)."""
+    out = list(messages)
+    if not out or out[-1].get("role") != "user":          # after a paused web search the last turn is the model's own
+        return out + [{"role": "user", "content": WRITE_NOW}]
+    last = dict(out[-1])
+    c = last.get("content")
+    last["content"] = (c + "\n\n" + WRITE_NOW) if isinstance(c, str) else [*(c or []), {"type": "text", "text": WRITE_NOW}]
+    out[-1] = last
+    return out
 STOPPED_EARLY = "(stopped early: FinLit AI could not finish this answer; ask again, or ask in other words)"
 DISCLAIMER = "Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice."
 # Task #349 fix C: an answer about the economy, a sector, the market, funds, the member's own holdings or a term carries its own describe-only line,
@@ -479,7 +554,7 @@ async def _run_tools(gw, calls: List[Any], timeout: float) -> List[Dict[str, Any
 
 
 async def answer(client: anthropic.AsyncAnthropic, model: str, gw, messages: List[Dict[str, Any]], emit: Emit,
-                 prefetched: Optional[List[Any]] = None, max_tokens: int = MAX_TOKENS, effort: str = "low") -> Dict[str, Any]:
+                 prefetched: Optional[List[Any]] = None, max_tokens: int = MAX_TOKENS, effort: str = "low", budget: Optional[Budget] = None) -> Dict[str, Any]:
     """Runs the conversation until Claude has written its answer. Emits ("status", {text}), ("text", {text}) and ("replace", {text}): a withdrawn
     answer, or "" to clear the lead-in words of a tool round ("Let me check ...") before the answer is written. Returns {"text", "tools", "calls",
     "usage", "stop"}; raises on an API failure (the caller decides what the member sees). `prefetched`: (name, arguments) of tools read before the
@@ -490,7 +565,12 @@ async def answer(client: anthropic.AsyncAnthropic, model: str, gw, messages: Lis
       room before any answer text, or with a tool call cut in half, is asked once more with no tools: the answer is written from what was read.
       An answer cut by the room, by the deadline or by a refusal ends with a plain marker (CUT_SHORT, STOPPED_EARLY), never as if it were whole.
     - Tools stop after TOOLS_UNTIL seconds or MAX_ROUNDS rounds, whichever is first; a paused web search (pause_turn) is not a round.
-    - Only the last round's words make the answer."""
+    - Only the last round's words make the answer.
+
+    Task #558: `budget` sets the deadline, the tool time and the rounds (HEAVY for a heavy question). When the time runs out before any word of the
+    answer, one more request with no tools writes it from what was read (WRITE_RESERVE seconds), labelled INCOMPLETE; if that writes nothing
+    either, ran_out() says what was read."""
+    budget = budget or normal()
     started = time.monotonic()
     current: List[str] = []           # the words of the turn being written (kept across a paused web search, cleared after a tool round)
     used_tools: List[str] = [n for n, _ in (prefetched or [])]
@@ -511,13 +591,13 @@ async def answer(client: anthropic.AsyncAnthropic, model: str, gw, messages: Lis
 
     while True:
         elapsed = time.monotonic() - started
-        left = DEADLINE - elapsed
+        left = budget.deadline - elapsed
         if left <= 2:
             stop = "deadline"
             break
         params: Dict[str, Any] = dict(model=model, max_tokens=max_tokens, system=system, tools=defs, messages=messages,
                                       output_config={"effort": effort}, cache_control={"type": "ephemeral"})
-        if rescue or rounds >= MAX_ROUNDS or elapsed >= TOOLS_UNTIL:
+        if rescue or rounds >= budget.rounds or elapsed >= budget.tools_until:
             params["tool_choice"] = {"type": "none"}          # out of rounds, time or room: write the answer from what has been read
         msg = None
         timed_out = False
@@ -544,7 +624,7 @@ async def answer(client: anthropic.AsyncAnthropic, model: str, gw, messages: Lis
         requests += 1
         if timed_out:
             stop = "deadline"
-            log.info("ask: request %d stopped by the %ss deadline", requests, int(DEADLINE))
+            log.info("ask: request %d stopped by the %ss deadline", requests, int(budget.deadline))
             break
         assert msg is not None  # nosec B101 - set by the loop above whenever it did not time out or raise
         rescue = False
@@ -587,14 +667,35 @@ async def answer(client: anthropic.AsyncAnthropic, model: str, gw, messages: Lis
         messages.append({"role": "assistant", "content": msg.content})
         for c in calls:
             await emit("status", {"text": T.label(c.name, c.input if isinstance(c.input, dict) else {})})
-        results = await _run_tools(gw, calls, started + TOOLS_UNTIL - time.monotonic())
+        results = await _run_tools(gw, calls, started + budget.tools_until - time.monotonic())
         rounds += 1
         used_tools += [c.name for c in calls]
         calls_made += [(c.name, c.input if isinstance(c.input, dict) else {}) for c in calls]
         messages.append({"role": "user", "content": [{"type": "tool_result", "tool_use_id": c.id, "content": r["text"], **({"is_error": True} if r["error"] else {})}
                                                      for c, r in zip(calls, results)]})
+    if stop == "deadline" and not "".join(current).strip():
+        # Task #558: time ran out before any word of the answer. One more request, with no tools, writes it from what was read.
+        await clear_lead_in()
+        await emit("status", {"text": "Writing the answer from what was read"})
+        params = dict(model=model, max_tokens=max_tokens, system=system, tools=defs, messages=with_write_now(messages), tool_choice={"type": "none"},
+                      output_config={"effort": "low"}, cache_control={"type": "ephemeral"})
+        try:
+            msg = await asyncio.wait_for(_stream_round(client, params, current, emit), timeout=WRITE_RESERVE)
+            requests += 1
+            usage["input"] += msg.usage.input_tokens or 0
+            usage["output"] += msg.usage.output_tokens or 0
+        except asyncio.TimeoutError:
+            log.warning("ask: the answer from what was read did not finish in %ss either", int(WRITE_RESERVE))
+        except anthropic.APIError as e:
+            log.warning("ask: the answer from what was read failed: %s", str(getattr(e, "message", e))[:200])
+        if "".join(current).strip():
+            marker = INCOMPLETE
+        else:
+            current[:] = [ran_out(calls_made)]
+            await emit("text", {"text": current[0]})
+        log.info("ask: time ran out (%s budget); answered from what was read", "heavy" if budget.heavy else "normal")
     text = "".join(current).strip()
-    if text and stop == "deadline":
+    if text and stop == "deadline" and not marker and not text.startswith("FinLit AI ran out of time"):
         marker = CUT_SHORT
     if text and reads_like_advice(text):
         log.warning("ask: an answer was withdrawn as advice-like")

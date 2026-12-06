@@ -20,6 +20,7 @@ function SourceRow({ s }: { s: WorldSource }) {
     <li className="wd-src">
       <div className="wd-src-top">
         <h3 className="wd-src-name">{href ? <a href={href} target="_blank" rel="noopener noreferrer">{s.name}</a> : s.name}</h3>
+        {s.inUse && <span className="wd-inuse">In use now</span>}
         <span className={`wd-state wd-${h.tone}`}>{h.label}</span>
       </div>
       <p className="wd-src-note">{s.note}</p>

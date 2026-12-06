@@ -53,7 +53,7 @@ Rules every part obeys:
 | 19 | Saved feeds, alerts and exposure digests | M | 3 | 6, 18 | To do |
 | 20 | FinLit AI and MCP integration | M | 3 | 6–18, 23 | To do |
 | 21 | Terminal layout, Hindi and phone polish | M | 3 | 6–18, 23, 24 | To do |
-| 22 | Source adapters: one interface, fallback groups, health | M | 0 | 0 | To do |
+| 22 | Source adapters: one interface, fallback groups, health | M | 0 | 0 | **Done** (task #567) |
 | 23 | Free-quota AI router | M | 1b | 0, 22 | To do |
 | 24 | Offload compute (GitHub Actions, Kaggle, optional Oracle) | M | 0 | 0 | To do |
 | 25 | Widget layer (live FX, crypto, CFD indices, calendar) | S | 0 | 0, 22 | To do |
@@ -78,6 +78,10 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D10 | Credits | Optional; applied for in the order of the zero-budget report | — |
 | D11 | World menu group (Part 0) | Added with Part 6, when the first desk page with content ships, behind the `world_desk` switch; not in Part 0, so no menu entry leads to an empty section and the header rework of task #553 is not touched while it is open | 6 |
 | D12 | "should" in FinLit's own text | Flagged when it is aimed at the reader ("investors should", "you should", "should buy"); a third party's expectation ("the deal should close in March") is description | 0 |
+| D13 | Which groups the job serves (Part 22) | Only groups with a source in use (status active) that has an adapter: today `rates-us` and `wire-in-rbi`. A planned source with an adapter can be checked by hand ("Check now") and is shown as "waiting" on the public page until its part ships | 22 |
+| D14 | Back-off (Part 22) | A failing source rests 15 minutes after its first failure, doubling after each further one, at most 6 hours; every run starts again from priority 1, so a recovered primary takes back over on the first run that asks it. "Check now" asks a resting source too; a switched-off source is never asked | 22 |
+| D15 | Stale answers (Part 22) | A source that answers with items older than its `max_age_h` does not serve its group while a later source has something fresher; if none does, the freshest answer serves and the note says so | 22 |
+| D16 | Search feeds (Part 22) | A feed whose address holds a placeholder (Google News `{query}`) is not read by the generic feed adapter; Part 4 reads it with its search terms | 4, 22 |
 
 ## Part 0: what is in place
 
@@ -95,6 +99,32 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 - **The Sources page**: `/world/sources` (`frontend/src/pages/WorldSources.tsx`, `styles/world.css`, prefix `wd-`): every source with its use,
   region, method, refresh, limits, credit line and state; filters by use and a search; "How FinLit uses AI"; "Report a problem" (contact@finlitventures.com).
 
+
+## Part 22: what is in place
+
+- **One interface**, `backend/finlit/world/adapters/`: `base.py` (`Adapter`: `fetch`, `normalise`, `health`, and `collect`, which turns an empty
+  answer or a parser crash into a `BadAnswer`; `Item`, the canonical row: source_id, kind, key, title, value, unit, as_of, delay, attribution,
+  url), `http.py` (one client and User-Agent; per host one request at a time, at least 1 s apart, at most 20 a run; ETag / Last-Modified kept in
+  Redis with the answer, so an unchanged feed answers 304; the relay for sources marked relay, via `AMFI_RELAY_URL` `/fetch?u=`, direct when the
+  relay is not set or refuses the host). Adapters: `feeds.py` (every RSS / Atom source with a fixed address: 26 in the register), `us_rates.py`
+  (`fed-h15` and `treasury-yield-curve`, with the Lab's parsers). `adapter_for(row)` picks the adapter; add a source's adapter there.
+- **Settings and health**, migration 174: `world_sources` gains `backoff_s` (900), `fail_after` (1), `fail_count`, `retry_at`,
+  `last_attempt_at`, `items_last`; `world_groups` holds, per group, the source serving it and since when, the items it gave (each with its
+  source_id), what the last check tried and a note.
+- **The resolver**, `world/resolver.py`: `resolve_group` (first healthy source of the group, D14, D15), `due_groups` and `run_due`, the
+  `world-sources` job (`refresh-world-sources --max-minutes 3`, every 15 minutes, limit 8; a failing source makes the run "partial", never failed).
+- **Console > World sources** (`components/admin/WorldSourcesAdmin.tsx`): each group with the source in use, last check, newest items, and per
+  source its state, last success, newest item, last error, rest and adapter, a switch (audit log) and "Check now". Routes `GET
+  /api/world/admin/sources`, `PUT /api/world/admin/sources/{id}`, `POST /api/world/admin/groups/{grp}/check` (admin, sign-in code, Origin,
+  CSRF). The public Sources page marks the source serving its group "In use now".
+- **Contract tests** replay recorded answers through each adapter (`tests/fixtures/world/`: RBI, Fed, ECB, Bank of England, SEBI, GOV.UK Atom;
+  `tests/fixtures/global/` for H.15 and the Treasury): `backend/tests/test_world_adapters.py`. **Weekly drift check**:
+  `.github/workflows/world-drift.yml` runs `python -m finlit.world.drift --all` every Monday from GitHub's machines; a source in use that can no
+  longer be read fails the run.
+- **First live drift check (6 Dec 2026, from a cloud machine)**: 22 of 28 sources with an adapter read. For their parts: `sec-8k` answers 403
+  (SEC asks for a contact address in the User-Agent: Part 3); `imf-news` 403 (a relay source: Part 3 with the relay); `pib-rss` redirects to the
+  Hindi feed and gives no dates (Part 3 reads it its own way); `nse-announcements` answers an empty feed and has moved to nsearchives.nseindia.in
+  (Part 3); `ofac-recent`'s newest item is from March 2023 (the feed looks retired: Part 3 to replace it with OFAC's recent-actions page).
 
 ## Lab branch triage (6 Dec 2026)
 

@@ -1,0 +1,27 @@
+"""Global Desk source adapters (docs/WORLD.md, Part 22). adapter_for(row) gives the adapter that reads a register row, or None when that source
+has no adapter yet (its part has not been built). A source written for by name wins over a generic adapter for its method.
+
+Built so far:
+    feeds.FeedAdapter         every "rss" / "atom" source with a fixed address (central banks, regulators, ministries, wires, media)
+    us_rates.FedH15Adapter    fed-h15 (US 2-year and 10-year yields), group rates-us, first
+    us_rates.TreasuryAdapter  treasury-yield-curve, group rates-us, second
+"""
+from __future__ import annotations
+
+from typing import Any, Dict, List, Optional
+
+from .base import Adapter, BadAnswer, Item, NoAnswer, SourceError
+from .feeds import FeedAdapter
+from .us_rates import FedH15Adapter, TreasuryAdapter
+
+ADAPTERS: List[Adapter] = [FedH15Adapter(), TreasuryAdapter(), FeedAdapter()]
+_BY_SOURCE = {sid: a for a in ADAPTERS for sid in a.sources}
+_BY_METHOD = {m: a for a in ADAPTERS for m in a.methods}
+
+
+def adapter_for(row: Dict[str, Any]) -> Optional[Adapter]:
+    ad = _BY_SOURCE.get(row.get("id", "")) or _BY_METHOD.get(row.get("method", ""))
+    return ad if ad is not None and ad.accepts(row) else None
+
+
+__all__ = ["ADAPTERS", "Adapter", "BadAnswer", "Item", "NoAnswer", "SourceError", "adapter_for"]
