@@ -336,6 +336,28 @@
    (sectors-premium.css, .gs-logo.spx-lg), so every corner on the page still comes from the four corner values. */
 :root { --ui-r-logo: 5px; }
 
+/* Task #553 (the team's developer pack of 6 Dec 2026): the landing page's opening animation (landing/opening-animation.css, --ui-fli-*) and the
+   Launching soon pop-up (landing/launch-soon.css, --ui-fls-*), in the pack's own colours. The animation has a light and a dark set (the page's theme
+   when it starts); the pop-up is the same deep green card in both themes. The pop-up's corners (card 20, mark tile 16 / 14 on a phone, close 8,
+   countdown line 2) are read only through --r-card, --r-ctl and --ui-r-mark on its own parts, as --ui-r-logo above. */
+:root {
+  --ui-fli-bg-l: #f7f3ea; --ui-fli-glow-l: rgba(201, 162, 78, .30); --ui-fli-sheen-l: #e9c977;
+  --ui-fli-1-l: #4FAE7F; --ui-fli-2-l: #2B8A5E; --ui-fli-3-l: #1F6B49; --ui-fli-a-l: #C9A24E; --ui-fli-t-l: #1C1A15; --ui-fli-v-l: #1F6B49;
+  --ui-fli-bg-d: radial-gradient(90% 70% at 70% 10%, rgba(93, 153, 127, .28), rgba(23, 49, 37, 0) 70%), #173125; --ui-fli-glow-d: rgba(212, 178, 106, .34); --ui-fli-sheen-d: #fff3cf;
+  --ui-fli-1-d: #8EDDB2; --ui-fli-2-d: #4FAE7F; --ui-fli-3-d: #2B8A5E; --ui-fli-a-d: #D4B26A; --ui-fli-t-d: #F3EEE2; --ui-fli-v-d: #8EDDB2;
+  --ui-fli-comet: #fff5d6;
+  --ui-fls-gold: #e2c27a; --ui-fls-ink: #f6f1e4; --ui-fls-mute: #c3cfc6; --ui-fls-btn-ink: #1d1608;
+  --ui-fls-m1: #8EDDB2; --ui-fls-m2: #4FAE7F; --ui-fls-m3: #2B8A5E; --ui-fls-ma: #E2C27A;
+  --ui-fls-card: radial-gradient(120% 140% at 0% 0%, rgba(226, 194, 122, .16), rgba(226, 194, 122, 0) 46%) padding-box, linear-gradient(160deg, #18352a 0%, #0e1f17 62%, #0b1812 100%) padding-box, linear-gradient(125deg, rgba(233, 201, 119, .95), rgba(233, 201, 119, .18) 38%, rgba(233, 201, 119, .1) 60%, rgba(233, 201, 119, .7)) border-box;
+  --ui-fls-shadow: 0 30px 70px -18px rgba(6, 18, 12, .6), 0 10px 24px -10px rgba(6, 18, 12, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
+  --ui-fls-sheen: linear-gradient(100deg, rgba(255, 240, 200, 0), rgba(255, 240, 200, .16), rgba(255, 240, 200, 0));
+  --ui-fls-mark-bg: radial-gradient(circle at 50% 40%, rgba(226, 194, 122, .22), rgba(226, 194, 122, 0) 70%), rgba(255, 255, 255, .04); --ui-fls-mark-edge: inset 0 0 0 1px rgba(226, 194, 122, .28);
+  --ui-fls-btn: linear-gradient(180deg, #f0d692, #d9b25e); --ui-fls-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 6px 16px -6px rgba(217, 178, 94, .7);
+  --ui-fls-btn-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, .55), 0 10px 22px -8px rgba(217, 178, 94, .85); --ui-fls-x-hover: rgba(255, 255, 255, .08);
+  --ui-fls-track: rgba(226, 194, 122, .14); --ui-fls-time: linear-gradient(90deg, #b8892b, #f0d692);
+  --ui-fls-r-card: 20px; --ui-fls-r-mark: 16px; --ui-fls-r-mark-ph: 14px; --ui-fls-r-x: 8px; --ui-fls-r-bar: 2px;
+}
+
 /* task #537 (T9, K9): text on a Today bar segment, the same in both themes (white on the dark state colours and every box colour, near-black on the rest) */
 :root { --ui-on-seg-light: #ffffff; --ui-on-seg-dark: #10140f; }
 /* Task #551 (AI portfolio summary, the brief's UI rules): the four SWOT quadrant colours, the same in both themes, each always shown with its icon and

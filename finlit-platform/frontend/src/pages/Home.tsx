@@ -7,6 +7,8 @@ import { useAuthMaybe } from "../lib/auth";
 import { apiGet, type SearchIndex } from "../lib/api";
 import { GoLiveMarkup } from "../landing/GoLiveMarkup";
 import { initGoLive } from "../landing/golive";
+import { OpeningAnimation } from "../landing/OpeningAnimation";
+import { LaunchSoon } from "../landing/LaunchSoon";
 import "../styles/human-home.css";
 import "../styles/explore-tools.css";
 import "../styles/prism-showcase.css";
@@ -58,5 +60,6 @@ export function Home() {
     // task #553: the plan table's prices follow the site's one switch (lib/config SHOW_PRICES), as /plans does; task #542's pricesLive is gone
     signedIn,
   }), [navigate, qc, signedIn]);
-  return <GoLiveMarkup doors={<PhoneDoors />} tour={tour} signedIn={signedIn} />;
+  // task #553: the opening animation (once per session) and the Launching soon pop-up (once per visit, after it), on the landing page only
+  return <><GoLiveMarkup doors={<PhoneDoors />} tour={tour} signedIn={signedIn} /><OpeningAnimation /><LaunchSoon signedIn={signedIn} /></>;
 }
