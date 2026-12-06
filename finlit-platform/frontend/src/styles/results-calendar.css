@@ -35,8 +35,10 @@
 /* ---- tables: the shared grid (styles/table-grid.css, kit-grid / kit-bands, task #194) and the shared dropdown cards (styles/dash-cards.css, imported by
    DashCards.tsx): one copy for every page, so this page keeps none of its own. */
 /* ---- Coming up this week: set column widths (the spare width goes to Company), Industry not set, the industry so far, the typical profit chip */
-.rsc .rsc-week-t { table-layout: fixed; width: 100%; min-width: 1004px; }
-.rsc .rsc-week-t td { overflow-wrap: anywhere; }
+/* task #542 follow-up: Company never gets less than 200 px (964 px of set columns + 200), so a phone scrolls the table sideways instead of squeezing names
+   to 100 px; and a cell breaks only between words, never inside one ("HAMP / TON") */
+.rsc .rsc-week-t { table-layout: fixed; width: 100%; min-width: 1164px; }
+.rsc .rsc-week-t td { overflow-wrap: normal; word-break: normal; }
 .rsc .rsc-week-t thead th { white-space: normal; vertical-align: bottom; }   /* the set widths keep every header whole by wrapping it, never cutting it */
 .rsc .rsc-ind-ns { display: grid; gap: 2px; } .rsc .rsc-ind-ns b { font-weight: 600; } .rsc .rsc-ind-ns small { font-size: var(--fs-caption); color: var(--muted); }
 .rsc .rsc-early { display: block; margin-top: 2px; font-size: var(--fs-caption); color: var(--muted); }

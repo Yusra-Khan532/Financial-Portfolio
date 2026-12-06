@@ -57,6 +57,9 @@ describe("A1: sort by any heading", () => {
 describe("A2 and A3", () => {
   it("A2: each Industries row starts with a chevron; the hint above the table says every row opens", () => {
     const iv = src("components/results/pack/IndustriesView.tsx");
+    // task #542 follow-up: the Group column holds industry names, so it reads from the left, header and rows (fp-l); the figures stay centred
+    expect(iv).toContain('{H("name", "Group", "fp-l")}');
+    expect(iv).toContain('<td className="fp-l"><span className="rs-iname">');
     expect(iv).toMatch(/<span className="rs-iname"><span className="rs-chev" aria-hidden="true">/);
     expect(iv).toContain("<b>Every row opens.</b> Click an industry to see how its companies did, the typical company against the market, and its biggest results. Click a heading to sort.");
     expect(src("styles/results224.css")).toMatch(/tr\.rs-ir\[aria-expanded="true"\] \.rs-chev \{ transform: rotate\(180deg\); background: #2a78d6;/);

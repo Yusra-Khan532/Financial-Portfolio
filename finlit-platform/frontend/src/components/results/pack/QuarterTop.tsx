@@ -63,7 +63,7 @@ const ACCENT: Record<KitTone, TileAccent> = { good: "green", bad: "red", mid: "g
 const PILL: Record<"up" | "down" | "flat", TileTone> = { up: "good", down: "bad", flat: "plain" };
 /** One quarter tile on the shared DropTile (task #193's tile with a dropdown): the (i), the bar, the pill and the By size table. */
 function QTile({ t }: { t: KitTileData }) {
-  return <DropTile testId={"qt-" + t.key} label={<>{t.label}{t.help && <Tip text={t.help} label={`About “${t.label}”`} />}</>} value={t.value} unit={t.of} sub={t.sub}
+  return <DropTile testId={"qt-" + t.key} label={t.label} info={t.help && <Tip text={t.help} label={`About “${t.label}”`} />} value={t.value} unit={t.of} sub={t.sub}
     tone={TONE[t.tone]} accent={ACCENT[t.tone]} pill={t.pill ? { text: t.pill.text, tone: PILL[t.pill.dir] } : null}
     bar={t.bar != null ? <span className="rs-qbarline" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, t.bar))}%` }} /></span> : undefined}
     moreLabel={t.detailLabel} more={t.detail ? <>

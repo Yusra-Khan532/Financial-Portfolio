@@ -88,9 +88,38 @@ describe("task #542 R4: a sortable heading keeps its i beside its word", () => {
     const { render } = await import("@testing-library/react");
     const at = (after?: React.ReactNode) => render(<table><thead><tr><SortTh k="mc" label="Market value" sort={{ key: "x", dir: "desc" } as never} onSort={() => {}} after={after} /></tr></thead></table>).container;
     const w = at(<InfoButton label="About market value" />).querySelector("th > .ts-w")!;
-    expect([...w.children].map((c) => c.className)).toEqual(["ts-b", "info"]);
+    // task #542 follow-up (seen live on /results: the i 27-59 px from its word, the arrow between them): label, then the i, then the arrow
+    expect([...w.children].map((c) => c.className)).toEqual(["ts-b", "info", "ts-i ts-ia"]);
+    expect(w.querySelector(".ts-b")!.textContent).toBe("Market value");          // the label button holds the label only, no arrow before the i
     expect(at().querySelector(".ts-w")).toBeNull();
+    expect([...at().querySelector("th > .ts-b")!.children].map((c) => c.className)).toEqual(["ts-l", "ts-i"]);   // without an i: unchanged
     const css = readFileSync(join(__dirname, "..", "styles", "tablesort.css"), "utf8");
-    expect(css).toMatch(/th\.ts-th \.ts-w \{ display: inline-flex; align-items: center;/);
+    expect(css).toMatch(/th\.ts-th \.ts-w \{ display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; \}/);   // one line at 390 too
+    expect(css).toMatch(/th\.ts-th \.ts-w \.ts-l \{ white-space: nowrap; \}/);
+  });
+  it("the arrow after the i still sorts", async () => {
+    const { SortTh } = await import("./SortTh");
+    const { render, fireEvent } = await import("@testing-library/react");
+    const seen: string[] = [];
+    const c = render(<table><thead><tr><SortTh k="mc" label="Market value" sort={null as never} onSort={(k) => seen.push(k)} after={<InfoButton label="About" />} /></tr></thead></table>).container;
+    fireEvent.click(c.querySelector(".ts-ia")!);
+    fireEvent.click(c.querySelector(".ts-b")!);
+    expect(seen).toEqual(["mc", "mc"]);
+    expect(c.querySelector(".ts-ia")!.getAttribute("aria-hidden")).toBe("true");   // the label button is the one control a screen reader meets
+  });
+});
+
+describe("task #542 follow-up: a tile's i rides on the last word of its name", () => {
+  it("DropTile puts the i in the name's text flow, glued to the last word; the results tiles are no longer a flex row", async () => {
+    const { DropTile } = await import("./DropTile");
+    const { render } = await import("@testing-library/react");
+    const k = render(<DropTile label="Typical revenue growth" info={<InfoButton label="About" />} value="9%" />).container.querySelector(".dtl-k")!;
+    expect(k.firstChild!.textContent).toBe("Typical revenue growth");
+    expect(k.querySelector(".dtl-ke > .info")).not.toBeNull();
+    const tile = readFileSync(join(__dirname, "..", "styles", "droptile.css"), "utf8");
+    expect(tile).toMatch(/\.dtl-k \.dtl-ke \{ white-space: nowrap; \}/);
+    expect(tile).toMatch(/\.dtl-k \.dtl-ke::before \{ content: "\\2060"; \}/);
+    const pack = readFileSync(join(__dirname, "..", "styles", "results-pack.css"), "utf8");
+    expect(pack).not.toMatch(/\.dtl-k \{ display: flex/);   // the flex row stretched a wrapped name across the tile and put the i 110 px away
   });
 });

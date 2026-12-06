@@ -229,8 +229,9 @@ export function ComingUp({ resp, inds, dueMine, followed, mine, locked }: { resp
       {!resp ? <div className="sx-skel" style={{ height: 120 }} role="status" aria-label="Loading the week ahead" /> : !shown.length ? <p className="sp-empty">No board meetings on results are announced for the next seven days.</p> : <>
         {cards.length > 0 && <div className="rsc-cards">{cards.length > 1 && <div className="rsc-openall"><OpenAll scope="rsc-week" n={cards.length} /></div>}<DashCards items={cards} scope="rsc-week" /></div>}
         <Scroll label="results due this week"><table className="sp-tb rs-t kit-grid rsc-week-t">
-          {/* task #542 (R4): Size is 92 px, room for the word, its sort arrow and its i 6 px after it (at 72 px the i sat over the arrow) */}
-          <colgroup><col style={{ width: 112 }} /><col /><col style={{ width: 200 }} /><col style={{ width: 92 }} /><col style={{ width: 120 }} /><col style={{ width: 230 }} /><col style={{ width: 150 }} /></colgroup>
+          {/* task #542 (R4 and the follow-up): each heading with an i is one line, the word, its i 6 px after it, then the sort arrow; the widths make
+              room for that line (Size 92, Market value 140, Typical profit growth 190); Company takes the rest, at least 200 px (results-calendar.css) */}
+          <colgroup><col style={{ width: 112 }} /><col /><col style={{ width: 200 }} /><col style={{ width: 92 }} /><col style={{ width: 140 }} /><col style={{ width: 230 }} /><col style={{ width: 190 }} /></colgroup>
           <thead><tr>{H("day", "Day")}{H("company", "Company", "fp-l")}{H("industry", "Industry")}{H("size", "Size", undefined, <Tip text={`FinLit's four sizes, by market value: ${SIZE_RULE_TEXT}.`} />)}
             {H("mcap", "Market value", "r", <Tip text="Market value. The price of one share times the number of shares: what the whole company is worth on the stock market." />)}
             {H("sofar", "Industry so far", undefined, <Tip text="So far. How many of the industry's companies have already declared this quarter. The picture can change as more of them report." />)}

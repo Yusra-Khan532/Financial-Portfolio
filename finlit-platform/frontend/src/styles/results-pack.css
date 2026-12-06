@@ -73,7 +73,6 @@
 @media (max-width: 1300px) { .rs-q6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .rs-q6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .rs-q6 { grid-template-columns: minmax(0, 1fr); } }
-.rs-q6 .dtl-k { display: flex; align-items: center; gap: 6px; }
 .rs-qbarline { display: block; height: 6px; border-radius: var(--ui-r-pill); background: var(--s2); overflow: hidden; } .rs-qbarline i { display: block; height: 100%; border-radius: var(--ui-r-pill); background: var(--gain); }
 .rs-qnote { font-size: var(--fs-small); line-height: var(--lh-13); color: var(--muted); }
 .rs-qchev { transition: transform .15s; } .rs-qbtn[aria-expanded="true"] .rs-qchev { transform: rotate(180deg); }
