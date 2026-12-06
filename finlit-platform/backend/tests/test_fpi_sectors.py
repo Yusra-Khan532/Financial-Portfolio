@@ -38,7 +38,7 @@ def cell(v, paren=False):
     return f"{v:,.0f}" if abs(v) >= 1000 else f"{v:.0f}"
 
 
-def page_now(end: D, net=None, total_delta=0.0, usd_rate=RATE, close=True):
+def page_now(end: D, net=None, total_delta=0.0, usd_rate=RATE, close=True, split=False):
     """Today's layout: AUC at the fortnight's end and the fortnight's net investment, each in INR Cr. and US$ Mn., 12 columns each."""
     net = net or nets()
     td = "</td>" if close else ""
@@ -50,6 +50,8 @@ def page_now(end: D, net=None, total_delta=0.0, usd_rate=RATE, close=True):
          "<tr>" + (f"<td rowspan=2>Equity{td}<td colspan=3>Debt{td}<td rowspan=2>Hybrid{td}<td colspan=5>Mutual Funds{td}<td rowspan=2>AIF{td}"
                    f"<td rowspan=2>Total{td}") * 4 + "</tr>",
          "<tr>" + (f"<td>General Limit{td}<td>VRR{td}<td>FAR{td}<td>Equity{td}<td>Debt{td}<td>Hybrid{td}<td>Solution Oriented{td}<td>Others{td}") * 4 + "</tr>"]
+    if split:                      # the headings in a table of their own, the rows in the next (some spreadsheet exports do this)
+        h.append("</table><table>")
     tot = [0.0] * 48
 
     def block(eq, extra):
@@ -123,6 +125,17 @@ def test_a_page_that_does_not_add_up_or_has_an_impossible_rate_is_refused_with_t
     assert any("not the fortnight's end" in p for p in wrong.problems)
     assert "Net Investment" in F.parse_report("<html><table><tr><td>Sectors</td></tr></table></html>", D(2026, 11, 30)).problems[0]
     assert F.parse_report("", D(2026, 11, 30)).problems
+
+
+def test_headings_in_a_table_of_their_own_are_read_by_position_with_every_check():
+    rep = F.parse_report(page_now(D(2026, 11, 30), split=True), D(2026, 11, 30))
+    assert rep.problems == [], rep.problems
+    hc = next(r for r in rep.rows if r.sector == "Healthcare")
+    assert (hc.equity_net_cr, hc.equity_auc_cr, hc.total_net_cr) == (4210, 50000 + 12 * 7919, 4212) and len(rep.rows) == 24
+    bad = F.parse_report(page_now(D(2026, 11, 30), split=True, total_delta=900), D(2026, 11, 30))
+    assert any("add up" in p for p in bad.problems)                                          # by position too, a total that does not add up is refused
+    other = F.parse_report(page_now(D(2026, 11, 15), split=True), D(2026, 11, 30))
+    assert any("does not show the date" in p for p in other.problems)                         # and a page for another fortnight
 
 
 def test_the_fortnight_list_and_the_report_addresses():

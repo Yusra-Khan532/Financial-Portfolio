@@ -228,7 +228,66 @@ def _is_label(t: str) -> bool:
 
 
 def parse_report(page: str, end: date) -> Report:
-    """The sectors of one fortnightly report, for the fortnight ending `end`. `problems` says why nothing could be read (layout, totals, rate)."""
+    """The sectors of one fortnightly report, for the fortnight ending `end`. `problems` says why nothing could be read (layout, totals, rate).
+    By the headings first; when the headings cannot be matched, by position in today's 50-cell layout, kept only if every check passes."""
+    rep = _by_headings(page, end)
+    if not rep.problems:
+        return rep
+    alt = _by_position(page, end)
+    if not alt.problems:
+        return alt
+    rep.problems.append("read by position: " + "; ".join(alt.problems))
+    return rep
+
+
+# Today's layout, cell by cell (50 cells a row): Sr. No., the sector, then AUC in INR Cr. (12: Equity, Debt general limit, VRR, FAR, Hybrid, MF equity,
+# debt, hybrid, solution oriented, others, AIF, Total), AUC in US$ Mn. (12), the fortnight's net investment in INR Cr. (12) and in US$ Mn. (12).
+POS = {"auc_inr": 2, "auc_usd": 14, "net_inr": 26, "net_total_inr": 37, "net_usd": 38}
+_KNOWN = {"sovereign", "others"}
+
+
+def _known() -> set:
+    if len(_KNOWN) == 2:
+        from . import taxonomy
+        _KNOWN.update(re.sub(r"[^a-z0-9]+", "", v["sector"].lower().replace("&", "and")) for v in taxonomy.tree()["by"]["industry"].values())
+    return _KNOWN
+
+
+def _by_position(page: str, end: date) -> Report:
+    rep = Report(*fortnight_of(end))
+    p = _Tables()
+    try:
+        p.feed(page or "")
+        p.close()
+    except Exception as exc:          # noqa: BLE001
+        rep.problems.append(f"the page could not be read ({type(exc).__name__})")
+        return rep
+    rows = [r for t in p.tables for r in _grid(t) if len(r) == 50 and _is_label(r[1]) and sum(S.num(x) is not None for x in r[2:]) >= 10]
+    known = _known()
+    hits = sum(re.sub(r"[^a-z0-9]+", "", r[1].lower().replace("&", "and")) in known for r in rows)
+    if hits < 15:
+        rep.problems.append(f"no table of 50-cell sector rows was found ({hits} known sector names)")
+        return rep
+    text = re.sub(r"<[^>]+>", " ", page or "")
+    seen = {d for d in (_as_on(m[0]) for m in _AS_ON.finditer(text)) if d} | {x[1] for x in (_date_in(m[0], end) for m in _RANGE.finditer(text)) if x}
+    if end not in seen:
+        rep.problems.append(f"the page does not show the date {end:%d %b %Y}")
+        return rep
+    num = S.num
+    for r in rows:
+        row = SectorRow(r[1].strip(), num(r[POS["net_inr"]]), num(r[POS["net_usd"]]), num(r[POS["auc_inr"]]), num(r[POS["net_total_inr"]]))
+        if _TOTAL.match(row.sector):
+            rep.total = row
+            auc_usd = num(r[POS["auc_usd"]])
+            if row.equity_auc_cr and auc_usd and not 50 <= row.equity_auc_cr * 10 / auc_usd <= 150:
+                rep.problems.append("the holdings in Rs crore and US$ million give an impossible rupee rate, so this is not today's layout")
+            break
+        rep.rows.append(row)
+    _check(rep)
+    return rep
+
+
+def _by_headings(page: str, end: date) -> Report:
     start = fortnight_of(end)[0]
     rep = Report(start, end)
     p = _Tables()
@@ -321,9 +380,15 @@ def parse_report(page: str, end: date) -> Report:
         if all(v is None for v in (row.equity_net_cr, row.equity_auc_cr, row.total_net_cr)):
             continue
         rep.rows.append(row)
+    _check(rep)
+    return rep
+
+
+def _check(rep: Report) -> None:
+    """The checks every read report passes: enough sectors, no sector twice, the sectors add up to NSDL's total, a believable rupee rate."""
     if len(rep.rows) < 10:
         rep.problems.append(f"only {len(rep.rows)} sector rows were read (NSDL lists about 24)")
-        return rep
+        return
     names = [x.sector.lower() for x in rep.rows]
     if len(set(names)) != len(names):
         rep.problems.append("a sector is listed twice")
@@ -339,7 +404,6 @@ def parse_report(page: str, end: date) -> Report:
         rate = t.equity_net_cr * 10 / t.equity_net_usd_mn
         if not 50 <= rate <= 150:
             rep.problems.append(f"Rs crore and US$ million give a rupee rate of {rate:.1f}, so the columns were misread")
-    return rep
 
 
 # ------------------------------------------------------------------------------------------------ storage
