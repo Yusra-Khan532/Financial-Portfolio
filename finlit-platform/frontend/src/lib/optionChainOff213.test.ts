@@ -2,14 +2,14 @@
 // the glossary does not offer it, and the old address lands on the Gold dashboards. The page, /api/options and the lot-size job stay.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { MORE, SECTIONS, PRICING } from "./nav";
+import { HEADER_ITEMS } from "./nav";
 import { BUCKETS } from "./platformTools";
 import { FEATURE_DEMO } from "./featureDemos";
 import glossary from "../content/glossary.json";
 import steps from "../content/featureSteps.json";
 
 const src = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
-const allNav = [...[...SECTIONS, MORE].flatMap((s) => s.groups.flatMap((g) => g.items)), PRICING];
+const allNav = HEADER_ITEMS;
 
 describe("task #213: option chain off", () => {
   it("is not in the menu, the sidebar or Find a page (all read lib/nav.ts)", () => {

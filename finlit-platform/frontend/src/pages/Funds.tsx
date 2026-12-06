@@ -1,55 +1,41 @@
 // Mutual funds: the scheme list, one scheme's page and the side-by-side comparison. Data is AMFI's own NAV files (see backend/finlit/mf.py); the section is free.
 // Information only: no ranking, no "best", no advice. Every page shows the source, the data date and the disclaimer.
 import { useEffect, useMemo, useState } from "react";
-import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { Icon } from "../lib/icons";
 import { RowSkeleton, buttonClass } from "../components/ui";
 import { useUI } from "../lib/ui";
-import { visits } from "../lib/recentVisits";
 import { useDocTitle } from "../lib/title";
-import { dateIN, nf } from "../lib/format";
+import { dateIN } from "../lib/format";
 import {
-  AUM_BUCKETS, CHECKS, PAGE_DEFAULTS, TRAY_MAX, catNames, categoryShort, compareUrl, effectiveQuery, etfAddress, navFull, navText, parseQuery, pctText, queryToParams, readCols, rememberName, rowSortValue, subCats, tone, trayName,
-  useFundDetail, useFundFacts, useFundFilters, useFundList, useFundPortfolio, useHotList, useTray, writeCols,
-  tabDefaults, type ColId, type FundDetail, type FundRow, type ListQuery, type RangeKey, type SortKey,
+  AUM_BUCKETS, CHECKS, PAGE_DEFAULTS, TRAY_MAX, catNames, compareUrl, effectiveQuery, parseQuery, queryToParams, readCols, rememberName, rowSortValue, subCats, trayName,
+  useFundFilters, useFundList, useHotList, useTray, writeCols,
+  tabDefaults, type ColId, type FundRow, type ListQuery, type SortKey,
 } from "../lib/mf";
 import { keyLabel, selectionTitle, tabLabel } from "../lib/mfCategories";
 import { ColumnPicker, Controls, Pager } from "../mf/Controls";
 import { CategoryPicker, cardOn } from "../mf/Dashboard";
-import { FundChart } from "../mf/FundChart";
 import { FundTable } from "../mf/FundTable";
 import { LoadingNotice, SortPills, SummaryCards } from "../mf/Summary";
 import { summarise } from "../lib/mfSummary";
-import { Fig, Foot, GTerm, planLabel } from "../mf/Bits";
-import { FactsCard } from "../mf/Facts";
-import { AumWatchPanel } from "../mf/AumWatch";
-import { FundGlance, FundSectionNav } from "../mf/FundGlance";
-import { ReturnsBlock } from "../mf/Returns";
+import { Foot, GTerm } from "../mf/Bits";
 import { PageHeader, type PageHeaderProps } from "../components/PageHeader";
-import { HoldingsSection } from "../holdings";
-import { FundScoreCard } from "../mf/ScoreCard";
 import { MF_METHOD_URL, MF_SCORE_COMPLIANCE } from "../lib/mfScore";
 import { FundHeadToHead } from "./FundHeadToHead";
 import { FundCompare548 } from "../mf/compare548/Page";
-import { SimilarFunds } from "../mf/SimilarFunds";
 import "../styles/mf.css";
 import "../styles/task354.css";   // task #354: the Hide filters outline
 import "../styles/prism-card.css";   // the (i) beside Volatility (task #311)
-import { InfoTip } from "../stock/PrismCardView";
 import "../styles/etfvs.css";
 import "../styles/mf341.css";   // task #341: the page refinement (after mf.css and etfvs.css)
 import "../styles/task355.css";   // task #355: the folded Show filters handle
 import "../styles/task363.css";   // task #363: the folded Show filters fits its words
 import "../styles/task374.css";   // task #374: the Ready list caption in line with Columns
 import "../styles/task376.css";   // task #376: How to read this table as a drop-down at the top; Reset filters beside Hide filters
-import { ChartZoom } from "../components/ChartZoom";
 import { useFundWishlist, useWishRows, WISH_MAX } from "../lib/fundWishlist";   // task #375: the Wishlist tab and the star on each scheme
 import "../styles/task375.css";
 import "../styles/task468.css";   // task #468: the six figures as one Fund Market Overview panel
 import "../styles/task481.css";   // task #481: an empty list keeps its card and column names
-import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
-/** Task #311 (developer file 21, fund page row 1): the formula is off the page; one plain sentence behind the (i). */
-const VOL_TIP = "How much the NAV moves from day to day, shown as a yearly figure.";
 
 /** Task #345 (23 Nov 2026, the team): on the list page "Fund industry trends" (it was a card under the categories) and "Import my funds" are the first two
  *  buttons, each with a gold edge and a crown; the Fund score screener card went too (the header's "Fund Screener" opens the same page). */
@@ -67,9 +53,6 @@ const HEAD = (title: string, lead: string, stats?: PageHeaderProps["stats"], gol
 const Problem = ({ title, text, retry }: { title: string; text: string; retry?: () => void }) => (
   <div className="wrap state" role="alert"><h2>{title}</h2><p>{text}</p>{retry && <button className="btn" onClick={retry}>Try again</button>} <Link className="btn" to="/funds">Back to all schemes</Link></div>
 );
-/** Periods that live in the Risk area of a scheme's page only (never as list or compare columns). */
-const OTHER_PERIODS: { k: "1m" | "6m" | "3y"; label: string }[] = [{ k: "1m", label: "1 month" }, { k: "6m", label: "6 months" }, { k: "3y", label: "3 years, per year" }];
-const axisFmt = (v: number) => nf(v, Math.abs(v) >= 1000 ? 0 : Math.abs(v) >= 100 ? 1 : 2);
 
 // ================================================================================================ list
 
@@ -358,138 +341,7 @@ export function FundListPage() {
 
 // ================================================================================================ one scheme
 
-function Risk({ d }: { d: FundDetail }) {
-  const { vol1y, vol3y, maxDrawdown: m } = d.risk;
-  return (
-    <div className="card mf-card">
-      <div className="card-h"><h3><span className="ci"><Icon name="gauge" /></span>Risk, from the NAV history</h3></div>
-      <div className="mf-risk">
-        <div><span className="label"><GTerm id="volatility">Volatility</GTerm> · 1 year<InfoTip text={VOL_TIP} /></span><b>{vol1y.value == null ? <Fig v={null} why={vol1y.why} /> : pctText(vol1y.value, 2, false)}</b>
-          <p className="muted">{vol1y.value == null ? vol1y.why : "How much the NAV swings, as a yearly figure. A fund at 14% typically moves about 14% either side of its average yearly path; one at 1% barely moves. It says how bumpy the ride was, not which way the NAV went."}</p></div>
-        <div><span className="label"><GTerm id="volatility">Volatility</GTerm> · 3 years<InfoTip text={VOL_TIP} /></span><b>{vol3y.value == null ? <Fig v={null} why={vol3y.why} /> : pctText(vol3y.value, 2, false)}</b>
-          <p className="muted">{vol3y.value == null ? vol3y.why : "The same measure over three years, so one calm or wild year counts for less."}</p></div>
-        <div><span className="label"><GTerm id="drawdown">Largest fall</GTerm> (maximum drawdown)</span><b>{m.value == null ? <Fig v={null} why={m.why} /> : <span className={tone(m.value)}>{pctText(m.value, 2, false)}</span>}</b>
-          <p className="muted">{m.value == null ? m.why : m.peak && m.trough && m.value < 0 ? `The deepest fall from a NAV high (${dateIN(m.peak)}) to a later low (${dateIN(m.trough)}) since ${dateIN(m.since || m.peak)}. It shows how deep the worst stretch was, not what comes next.` : "The NAV never fell below an earlier high in the history on file."}</p></div>
-      </div>
-      <h4 className="mf-h4">Other periods</h4>
-      <ul className="mf-other">{OTHER_PERIODS.map(({ k, label }) => { const r = d.returns[k]; return (
-        <li key={k}><span>{label}</span><b><Fig v={r.value} why={r.why} /></b><small className="muted">{r.value == null ? r.why : r.kind === "cagr" ? "per year" : "total change"}</small></li>); })}</ul>
-    </div>
-  );
-}
-
-// AMFI's NAV history starts on 1 April 2006 (task #162 keeps all of it): a series that starts later began with the fund's launch; one that starts then
-// only reaches back as far as AMFI's file, so "since launch" would not be true.
-export const maxLabel = (first?: string) => (first && first > "2006-04-15" ? "Since launch" : "Since 2006");
-
-function NavChart({ d }: { d: FundDetail }) {
-  const keys = (["1M", "6M", "1Y", "3Y", "5Y", "10Y", "MAX"] as RangeKey[]).filter((k) => d.series[k]);
-  const [range, setRange] = useState<RangeKey>(keys.includes("1Y") ? "1Y" : keys[keys.length - 1]);
-  if (!keys.length) return <div className="card mf-card"><div className="card-h"><h3><span className="ci"><Icon name="line" /></span>NAV chart</h3></div><p className="muted mf-pad">{d.returnsNote || d.history.note || "No NAV history is loaded for this scheme yet."}</p></div>;
-  const p = d.series[keys.includes(range) ? range : keys[0]]!;
-  const change = (p.v[p.v.length - 1] / p.v[0] - 1) * 100;
-  return (
-    <div className="card mf-card">
-      <ChartZoom label="NAV chart" className="cz-r">
-      <div className="card-h"><h3><span className="ci"><Icon name="line" /></span>NAV chart</h3>
-        <div className="seg" role="group" aria-label="Chart range">{keys.map((k) => <button key={k} aria-pressed={k === range} onClick={() => setRange(k)}>{k === "MAX" ? maxLabel(d.series.MAX?.t[0]) : k}</button>)}</div></div>
-      <FundChart series={[{ key: String(d.code), label: d.name, t: p.t, v: p.v }]} format={axisFmt} label={`NAV of ${d.name}, ${range === "MAX" ? "since the first NAV on file" : "last " + range}`} />
-      <p className="faint mf-fine">Total change over this range: <b className={tone(change)}>{pctText(change)}</b> (NAV of {dateIN(p.t[0])} to NAV of {dateIN(p.t[p.t.length - 1])}).
-        The chart shows NAV in rupees; the line is thinned to at most a few hundred points for long periods.</p>
-      </ChartZoom>
-    </div>
-  );
-}
-
-export function FundDetailPage() {
-  const { id = "" } = useParams();
-  const code = /^\d{1,7}$/.test(id) ? Number(id) : 0;
-  const { data: d, isLoading, error, refetch } = useFundDetail(code);
-  const nav = useNavigate();
-  const loc = useLocation();
-  const { toast } = useUI();
-  const [tray, toggle] = useTray();
-  const facts = useFundFacts(code), portfolio = useFundPortfolio(code);
-  const wish = useFundWishlist();   // task #375: add this scheme (a mutual fund or an ETF) to the wishlist on the Mutual Funds page
-  useDocTitle(d ? displayName(d.name) : "Mutual fund", d ? `${displayName(d.name)}: NAV, returns and risk from AMFI data. Information only.` : undefined);
-  useEffect(() => { if (d?.code && !d.etfSymbol) visits.add({ k: "mf", id: String(d.code), name: d.name.replace(/\s*[-–(]\s*(direct|regular)\b.*$/i, ""), sub: d.amc }); }, [d?.code]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  if (d?.etfSymbol) return <Navigate replace to={etfAddress(d.etfSymbol, loc.search, loc.hash)} />;   // task #542 (item 14): an ETF has one page
-  if (!code || (error && (error as { status?: number }).status === 404)) return <><div className="wrap state" role="alert"><h2>We could not find this scheme</h2><p>No mutual fund scheme has the code “{id}”.</p><Link className="btn primary" to="/funds">Search all schemes</Link></div></>;
-  if (error && !d) return <Problem title="This scheme is unavailable right now" text="Please try again in a moment." retry={() => refetch()} />;
-  if (isLoading || !d) return <div className="wrap mf" aria-busy="true"><div className="skeleton" style={{ height: 140, marginTop: 28 }} /><div className="skeleton" style={{ height: 320, marginTop: 16 }} /></div>;
-
-  const inTray = tray.includes(d.code);
-  const ch = d.change;
-  return (
-    <div className="wrap mf mf-detail">
-      <p className="mf-back"><Link to="/funds">← All mutual fund schemes</Link></p>
-      <header className="mf-head">
-        <div>
-          <span className="eyebrow">{d.categoryGroup}</span>
-          <h1 className="ui-title">{displayName(d.name)}</h1>
-          <ul className="mf-chips" aria-label="About this scheme">
-            <li><Link className="chip gold" to={`/funds?amc=${encodeURIComponent(d.amc)}`}>{d.amc}</Link></li>
-            <li><Link className="chip ghost" to={`/funds?category=${encodeURIComponent(d.category)}`}>{categoryShort(d.category)}</Link></li>
-            <li><GTerm box="chip ghost" id={d.plan === "Regular" ? "regular-plan" : "direct-plan"}>{d.plan === "Unspecified" ? planLabel(d.plan, d.category) : d.plan + " plan"}</GTerm></li>
-            <li><GTerm box="chip ghost" id={d.optionClass === "IDCW" ? "idcw-income-distribution-cum-capital-withdrawal" : "growth-option"}>{d.option}</GTerm></li>
-            <li><GTerm box="chip ghost" id="open-ended-and-closed-ended-funds">{d.schemeType}</GTerm></li>
-          </ul>
-          <p className="faint mf-ids">{d.isin ? <><GTerm id="isin">ISIN</GTerm> {d.isin} · </> : null}AMFI scheme code {d.code}{d.isinReinvest ? <> · reinvestment ISIN {d.isinReinvest}</> : null}</p>
-        </div>
-        <div className="mf-navbox card">
-          <span className="label"><GTerm id="net-asset-value-nav">NAV</GTerm> · {d.navDate ? dateIN(d.navDate) : "no date"}</span>
-          <b className="mf-nav" title={navFull(d.nav)}>{navText(d.nav)}</b>
-          {ch ? <span className={"mf-chg " + tone(ch.pct)}>{ch.abs > 0 ? "+" : ch.abs < 0 ? "−" : ""}₹{nf(Math.abs(ch.abs), 4)} ({pctText(ch.pct)}) <small className="muted">vs NAV of {ch.since ? dateIN(ch.since) : "the previous day"}</small></span>
-            : <span className="muted">Previous NAV not on file yet, so no day change is shown.</span>}
-          <div className="mf-acts">
-            <button className={"btn" + (inTray ? " on" : "")} aria-pressed={inTray} onClick={() => { if (!toggle(d.code)) toast(`You can compare up to ${TRAY_MAX} schemes at a time.`); }}><Icon name="compare" />{inTray ? "Chosen to compare" : "Add to compare"}</button>
-            {tray.length >= 2 && <button className="btn primary" onClick={() => nav(compareUrl(tray))}>Compare {tray.length}</button>}
-            <button className={"btn mf-wishbtn" + (wish.has(d.code) ? " on" : "")} aria-pressed={wish.has(d.code)} onClick={() => {
-              const r = wish.toggle(d.code);
-              toast(r === "added" ? "In your wishlist: see it under Mutual Funds, Wishlist." : r === "removed" ? "Out of your wishlist." : r === "full" ? `Your wishlist keeps up to ${WISH_MAX} schemes. Remove one to add another.` : "Sign in to keep a wishlist: it is free, and it follows you to every device.");
-            }}><Icon name="star" />{wish.has(d.code) ? "In your wishlist" : "Add to wishlist"}</button>
-            {wish.has(d.code) && <Link className="mf-wishlink" to="/funds?view=wish">Open wishlist →</Link>}
-          </div>
-        </div>
-      </header>
-      <FundGlance d={d} facts={facts.data} factsLoading={facts.isLoading} />
-      <AumWatchPanel code={d.code} />   {/* task #497: an unusual AUM move is shown directly on the report */}
-      <FundSectionNav present={["fd-returns", "fd-score", "fd-chart", "fd-facts", "fd-risk", "fd-holdings", "fd-plans", "fd-about"]} />
-
-      {!d.active && <p className="mf-note warn" role="note"><Icon name="alert" /><span>This scheme has stopped publishing NAVs{d.navDate ? `; its last NAV is dated ${dateIN(d.navDate)}` : ""}. Matured, merged and closed schemes stay in AMFI's file.</span></p>}
-      {d.history.source === "mirror" && <p className="mf-note" role="note"><Icon name="info" /><span>{d.history.note}. AMFI's own history for this scheme is not loaded yet; the mirror's newest NAV was checked against AMFI's.</span></p>}
-
-      {d.optionClass !== "Growth" && (() => {
-        const g = d.family.find((f) => f.optionClass === "Growth" && f.plan === d.plan && f.active) || d.family.find((f) => f.optionClass === "Growth" && f.active);
-        return g ? <p className="mf-note" role="note"><Icon name="info" /><span>Returns are shown for the Growth option of this fund: <Link to={`/funds/${g.code}`}>{g.name}</Link>.</span></p> : null;
-      })()}
-      <div id="fd-returns" className="fd-anchor"><ReturnsBlock d={d} /></div>
-      <div id="fd-score" className="fd-anchor"><FundScoreCard code={d.code} /></div>
-      <div id="fd-chart" className="fd-anchor"><NavChart key={d.code} d={d} /></div>
-      <div className="mf-grid">
-        <div id="fd-facts" className="fd-anchor"><FactsCard facts={facts.data} loading={facts.isLoading} failed={facts.isError} /></div>
-        <div id="fd-risk" className="fd-anchor"><Risk d={d} /></div>
-      </div>
-      <div id="fd-holdings" className="fd-anchor"><HoldingsSection portfolio={portfolio.data} title="What it invests in" unit="fund" layout="bars" fundPage /></div>
-
-      {/* task #473: other plans of this fund (Same AMC) and comparable funds of other houses (Different AMC), five rows and a link to the full list */}
-      <SimilarFunds d={d} />
-
-      <div className="mf-grid">
-        <div className="card mf-card fd-anchor" id="fd-about">
-          <div className="card-h"><h3><span className="ci"><Icon name="notes" /></span>About the data</h3></div>
-          <ul className="mf-facts">
-            <li><span>NAV history on file</span><b>{d.history.points ? `${d.history.points.toLocaleString("en-IN")} daily NAVs, ${dateIN(d.history.from!)} to ${dateIN(d.history.to!)}` : "None yet"}</b></li>
-            <li><span>History source</span><b>{d.history.source === "amfi" ? "AMFI's official NAV history" : d.history.source === "mirror" ? "Third-party mirror of AMFI data (api.mfapi.in)" : "—"}</b></li>
-            <li><span>Latest NAV source</span><b>AMFI NAVAll file</b></li>
-          </ul>
-        </div>
-      </div>
-      <Foot facts={d} history={d.history} nav={d.navDate} />
-    </div>
-  );
-}
+// Task #546: the scheme report (/funds/<code>) is mf/report/FundReport.tsx (the FinLit-MF-Report pack).
 
 // ================================================================================================ compare
 

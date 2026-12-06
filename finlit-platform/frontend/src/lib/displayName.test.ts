@@ -62,7 +62,7 @@ describe("where names from data are shown", () => {
     expect(titleOf({ symbol: "526775", name: "ADANI PORTS AND SPECIAL ECO" })).toBe("Adani Ports and Special Eco");
   });
   it("the fund and ETF lists, their pages, similar funds, the largest fund and Superinvestors use it", () => {
-    for (const f of ["mf/FundTable.tsx", "etf/List.tsx", "etf/Detail.tsx", "pages/Funds.tsx", "mf/SimilarFunds.tsx", "mf/Summary.tsx", "superinvestors/parts.tsx"])
+    for (const f of ["mf/FundTable.tsx", "etf/List.tsx", "etf/Detail.tsx", "mf/report/FundReport.tsx" /* task #546: the scheme page */, "mf/SimilarFunds.tsx", "mf/Summary.tsx", "superinvestors/parts.tsx"])
       expect(code(f), f).toContain("displayName(");
     expect(code("mf/FundTable.tsx")).toContain("{displayName(r.name)}</Link>");
     expect(code("etf/List.tsx")).toContain("{displayName(i.name)}</Link>");
