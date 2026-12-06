@@ -140,7 +140,7 @@ describe("B1.2: the broad market line over the Sectors and Momentum cards", () =
   it("a dot and the line from the server's reading, with its second line; weak in amber, strong in green; not over other groups", async () => {
     const market = { median63: -4.94, line: 5, strong: false, asOf: "2026-12-04" };
     const lists = { ...LIST, market, groups: [...LIST.groups, { id: "trend", name: "Momentum", presets: [P("up", "Momentum leaders", "trend")] }] };
-    vi.mocked(fetch).mockImplementation(async (u) => ({ ok: true, status: 200, headers: new Headers(), json: async () => (/\/presets\/[a-z-]+\?|\/presets\/(up|sl|hr)$/.test(String(u)) ? DETAIL("sl", "x") : lists) }) as unknown as Response);
+    vi.mocked(fetch).mockImplementation(async (u) => ({ ok: true, status: 200, headers: new Headers(), json: async () => (/\/presets\/(?:[a-z-]+\?|(?:up|sl|hr)$)/.test(String(u)) ? DETAIL("sl", "x") : lists) }) as unknown as Response);
     mount("?preset=sl");
     const note = await screen.findByText(/^Broad market:/);
     expect(note.textContent).toBe("Broad market: weak · the middle stock is −4.9% over 3 months (reads strong above +5%)");
@@ -152,7 +152,7 @@ describe("B1.2: the broad market line over the Sectors and Momentum cards", () =
     fireEvent.click(screen.getByRole("tab", { name: /Top rated/ }));
     expect(strip().querySelector(".fl-mkt")).toBeNull();
     cleanup();
-    vi.mocked(fetch).mockImplementation(async (u) => ({ ok: true, status: 200, headers: new Headers(), json: async () => (/\/presets\/[a-z-]+\?|\/presets\/(up|sl|hr)$/.test(String(u)) ? DETAIL("sl", "x") : { ...lists, market: { ...market, median63: 6.2, strong: true } }) }) as unknown as Response);
+    vi.mocked(fetch).mockImplementation(async (u) => ({ ok: true, status: 200, headers: new Headers(), json: async () => (/\/presets\/(?:[a-z-]+\?|(?:up|sl|hr)$)/.test(String(u)) ? DETAIL("sl", "x") : { ...lists, market: { ...market, median63: 6.2, strong: true } }) }) as unknown as Response);
     mount("?preset=sl");
     expect((await screen.findByText(/^Broad market:/)).textContent).toBe("Broad market: strong · the middle stock is +6.2% over 3 months (reads strong above +5%)");
     expect(document.querySelector(".fl-mkt-d")!.className).toBe("fl-mkt-d is-up");
