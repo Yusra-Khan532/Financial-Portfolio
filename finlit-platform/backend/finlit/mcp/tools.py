@@ -153,6 +153,12 @@ async def get_company_profile(gw: Gateway, a: Dict[str, Any]) -> Out:
                routes=[f"/api/stocks/{sym}"])
 
 
+# Task #557: the per-share figures come adjusted for every later split, bonus and rights issue (compare_classify: FinEdge's way), so FY21 and FY26
+# compare directly. Said with every financials result, so a model never halves or doubles them again for a bonus the figures already reflect.
+PER_SHARE = ("Per-share figures (eps) are already adjusted for every later split, bonus and rights issue, so any two periods compare directly. "
+             "Never adjust them again for a split or bonus.")
+
+
 async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
     sym = clean_symbol(a["symbol"])
     period, n = a["period"], a["limit"]
@@ -165,12 +171,13 @@ async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
             continue
         out[label] = {"periods": _tail(st.get("periods"), n), "periodEnds": _tail(st.get("periodEnds"), n),
                       "rows": {k: _tail(v, n) for k, v in (st.get("rows") or {}).items()}}
-    notes = ["Amounts are in the unit given (Cr = crore rupees; eps is rupees per share). null means the figure is not available for that period."]
+    notes = ["Amounts are in the unit given (Cr = crore rupees; eps is rupees per share). null means the figure is not available for that period.", PER_SHARE]
     missing = [name for code, name in (("pl", "profit and loss"), ("bs", "balance sheet"), ("cf", "cash flow")) if not block.get(code)]
     if missing:
         notes.append(f"Not available for the {period} view: {', '.join(missing)}.")
     last = ((out.get("profitAndLoss") or {}).get("periodEnds") or [None])[-1]
-    return Out({"symbol": sym, "period": period, "unit": f.get("unit"), "statementBasis": (f.get("meta") or {}).get("statement"), **out},
+    return Out({"symbol": sym, "period": period, "unit": f.get("unit"), "statementBasis": (f.get("meta") or {}).get("statement"),
+                "perShareBasis": "adjusted for every later split, bonus and rights issue", **out},
                as_of=last, routes=[f"/api/stocks/{sym}/financials"], notes=notes)
 
 
