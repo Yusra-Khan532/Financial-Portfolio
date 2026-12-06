@@ -68,11 +68,13 @@ function cell(c: ColDef, r: FundRow, peers?: Record<string, PeerStats>, scores?:
       const years = c.id === "r1y" ? 1 : c.id === "r3y" ? 3 : 5;
       const own = r[c.id] ?? null;
       const g = own == null ? growthFigure(r, c.id) : null;   // task #281: an IDCW row shows its Growth option's return, labelled; never as its own
-      if (g != null && r.growthReturns) {   // task #281: never shown as the IDCW option's own figure: a small "G" after it, named on hover and to screen readers
+      if (g != null && r.growthReturns) {   // task #281: never shown as the IDCW option's own figure: named on hover and to screen readers
         // task #444 (team, 28 Nov 2026: "the boxes have different colour for different filter chosen so uniformity in this aspect is still missing"): the
-        // figure looks exactly like a Growth row's (same tinted cell, weight and colour; see tint() below); only the small "G" tells it apart.
+        // figure looks exactly like a Growth row's (same tinted cell, weight and colour; see tint() below).
+        // Task #519 reopened (team, 6 Dec 2026: "G is still present like it was present before"): no small "G" after it on this list either, as on the
+        // screener; the hover words, the screen-reader words and the note above the table say whose figure it is.
         return <span className="mf-rf mf-grf" title={`${GROWTH_RETURNS_LABEL}: ${r.growthReturns.name} (${r.plan}, Growth). This option's own NAV change is not shown because payouts would make it wrong.`}>
-          <span className="mf-gfig"><Fig v={g} why="" /><sup className="mf-gmark" aria-hidden="true">G</sup></span><span className="sr-only"> {GROWTH_RETURNS_LABEL}</span></span>;
+          <Fig v={g} why="" /><span className="sr-only"> {GROWTH_RETURNS_LABEL}</span></span>;
       }
       const v = own;
       const band = returnBand(c.id, v);
