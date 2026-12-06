@@ -71,7 +71,10 @@ describe("task #519: no 'G' anywhere on the Mutual Fund Screener", () => {
     expect(IDCW_NOTE).toMatch(/IDCW \(payout\) row.*Growth option's, before payouts/);
   });
   it("no screener style or code is left for the G", () => {
-    for (const f of ["src/styles/task451.css", "src/mf/screen/Results.tsx", "src/mf/ScoreCell.tsx"]) {
+    // task #519 reopened (team, 6 Dec 2026: "G is still present like it was present before"): the Mutual funds list (/funds, the page in the team's
+    // screenshot) and Fund compare drew the same G (mf-gmark); none of the fund pages has one now
+    for (const f of ["src/styles/task451.css", "src/mf/screen/Results.tsx", "src/mf/ScoreCell.tsx", "src/mf/FundTable.tsx", "src/mf/compare492/Table.tsx", "src/pages/Funds.tsx",
+      "src/styles/mf341.css", "src/styles/fundcompare492.css"]) {
       const src = readFileSync(resolve(process.cwd(), f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
       expect(src, f).not.toMatch(/mf-gmark|>G</);
     }
