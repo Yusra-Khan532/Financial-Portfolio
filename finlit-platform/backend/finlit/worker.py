@@ -2028,8 +2028,23 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 await ingest_many(client, store, items)
                 print(len(items), "refreshed")
             elif args.cmd == "prune":
+                from .jobs.reasons import PARTIAL_EXIT
+                from .mf import record_run as prune_record
                 keep = args.keep or int(os.getenv("INGEST_LIMIT") or 0) or 500
-                print(await store.prune(keep))
+                try:
+                    res = await store.prune(keep)
+                except Exception as exc:
+                    await prune_record(store, "prune", {"status": "failed", "error": fail_reason(exc)})
+                    raise
+                failed, ok_steps = res.pop("failed", None) or {}, res.pop("okSteps", 0)
+                # each step's outcome is stored as run:prune (readable at /api/mf/status; the supervisor names the failed steps in the run history): a step
+                # that failed makes the run degraded, never the whole night lost; every step failing is a failure
+                info: Dict[str, Any] = {"status": ("partial" if ok_steps else "failed") if failed else "ok", "counts": res}
+                info.update({k: {"status": "failed", "error": v} for k, v in failed.items()})
+                await prune_record(store, "prune", info)
+                print(res, failed or "")
+                if failed:
+                    return 1 if info["status"] == "failed" else PARTIAL_EXIT
             elif args.cmd == "score-all":
                 limit = args.limit or int(os.getenv("SCORE_ALL_PER_RUN") or 0) or 1500
                 print(await score_all(client, store, limit, args.days, args.parallel, max_minutes=args.max_minutes))

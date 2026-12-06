@@ -180,13 +180,23 @@ function Find({ industries, hint = tw("An industry or a stock, e.g. INFY"), show
   );
 }
 
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "4 Dec 2026" from "2026-12-04" (the Nifty 50 reading's own close date); null when the board gives none. */
+export function closeLabel(iso: string | null | undefined): string | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso ?? "");
+  return m ? `${Number(m[3])} ${MON[Number(m[2]) - 1]} ${m[1]}` : null;
+}
+
 /** Task #448 (developer file 42, 01 §2): the Market backdrop as one line under the page's facts, "Market backdrop: +7.3% Nifty 50 above its long-term average",
- *  with an i that keeps the side box's own explanation. */
-export function BackdropLine({ pct, above }: { pct: number | null; above: boolean | null }) {
+ *  with an i that keeps the side box's own explanation. 6 Dec 2026 (founder's signed-in check): the reading's own close date is shown, "at the 4 Dec 2026 close",
+ *  so a Nifty 50 reading a session behind the board can be seen at once. */
+export function BackdropLine({ pct, above, date, level }: { pct: number | null; above: boolean | null; date?: string | null; level?: number | null }) {
+  const on = closeLabel(date);
   const help = "Market backdrop. Whether the Nifty 50 is above or below its long-term average price. Above it, the market as a whole is in an uptrend. " +
+    (on ? `Nifty 50 close of ${on}${level != null ? `: ${level.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : ""}. ` : "") +
     (above === false ? tw("The market as a whole is in a downtrend. Read each industry against it.") : tw("The market as a whole is in an uptrend. Read each industry against it."));
   if (pct == null) return <p className="sx-ml"><b>Market backdrop:</b> the Nifty 50 reading is not in this data set yet.</p>;
-  return <p className="sx-ml"><b>Market backdrop: {pct > 0 ? "+" : pct < 0 ? "−" : ""}{Math.abs(pct).toFixed(1)}%</b> Nifty 50 {pct >= 0 ? "above" : "below"} its long-term average<Tip text={help} label="About “Market backdrop”" /></p>;
+  return <p className="sx-ml"><b>Market backdrop: {pct > 0 ? "+" : pct < 0 ? "−" : ""}{Math.abs(pct).toFixed(1)}%</b> Nifty 50 {pct >= 0 ? "above" : "below"} its long-term average{on && <>, at the <time dateTime={date ?? undefined}>{on}</time> close</>}<Tip text={help} label="About “Market backdrop”" /></p>;
 }
 
 /** The Market backdrop card (Sector Pulse). */
