@@ -295,7 +295,7 @@ describe("All pages (Part E)", () => {
     const learn = screen.getByRole("button", { name: "Learn" });
     fireEvent.click(learn);
     expect(learn.getAttribute("aria-expanded")).toBe("true");
-    expect(screen.getByRole("group", { name: "Learn" }).querySelectorAll("a")).toHaveLength(4);   // task #542 item 4: the Blog link waits for the first post (no posts in this test)
+    expect(screen.getByRole("group", { name: "Learn" }).querySelectorAll("a")).toHaveLength(5);   // founder, 6 Dec 2026: Insights & blog is listed with no posts too
     expect(JSON.parse(sessionStorage.getItem(OPEN_SECTIONS_KEY)!)).toEqual(["learn"]);   // for this visit only
     expect(localStorage.getItem(ALL_PAGES_KEY)).toBe("open");                              // per device
     expect(all.querySelector(".nv-find")!.textContent).toContain("Find a page");

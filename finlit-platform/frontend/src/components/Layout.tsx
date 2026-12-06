@@ -26,7 +26,6 @@ import { HubChips, PhoneFootLinks, ToolsButton } from "./mobile/MobileApp";
 import { desktopSiteOn, setDesktopSite } from "../lib/mobileNav";
 import { NavToast, OPEN_SEARCH, TipLayer, openSearch, type SearchTab } from "./nav/parts";
 import { useRouteTop } from "../lib/keepPlace";
-import { blogLinkShown, useBlogLive } from "../lib/blogLive";
 import { SiteHeader } from "./header/SiteHeader";
 import { PhoneMenu } from "./header/PhoneMenu";
 import { BottomBar } from "./header/BottomBar";
@@ -51,7 +50,6 @@ function FootLogo({ small = false }: { small?: boolean }) {
 
 /** The home page's footer: the logo, one line, the disclosure and the main links. Every other page keeps the full footer. Task #553: "Pricing" reads "Plans". */
 function SlimFooter() {
-  const blog = useBlogLive();
   return (
     <footer className="band foot-slim">
       <div className="wrap">
@@ -60,7 +58,7 @@ function SlimFooter() {
           <SocialFollow />
         </div>
         <div className="fslim-nav">
-          <nav aria-label="Footer"><Link to="/about">About</Link><Link to="/plans">Plans</Link>{blog && <Link to="/blog">Blog</Link>}<Link to="/faq">FAQs</Link><Link to="/browser-extension">Browser extension</Link><Link to="/contact">Contact</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><Link to="/legal/disclosures">Disclosures</Link><Link to="/status">Status</Link></nav>
+          <nav aria-label="Footer"><Link to="/about">About</Link><Link to="/plans">Plans</Link><Link to="/blog">Blog</Link><Link to="/faq">FAQs</Link><Link to="/browser-extension">Browser extension</Link><Link to="/contact">Contact</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><Link to="/legal/disclosures">Disclosures</Link><Link to="/status">Status</Link></nav>
         </div>
         <PhoneFootLinks />
         <SocialFollow phone />
@@ -75,7 +73,6 @@ function Footer() {
   const enquire = useEnquiry();
   const { user } = useAuth();
   const gold = useIsGold();
-  const blog = useBlogLive();
   if (useLocation().pathname === "/") return <SlimFooter />;
   return (
     <footer className="band">
@@ -87,8 +84,8 @@ function Footer() {
         <div className="fcols fcols5">
           <div className="fbrand"><b>{COMPANY.name}</b><p>Research and tools for Indian stocks and funds.</p>
             <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><SocialFollow /></div>
-          {FOOT.map((col) => <div key={col.title}><b>{col.title}</b>{col.items.filter(offeredTo(gold)).filter(blogLinkShown(blog)).map((it) => <Link key={it.to} to={it.to}>{it.label}</Link>)}</div>)}
-          <div><b>Company</b><Link to="/about">About</Link><Link to="/why-we-exist">Why we exist</Link><Link to="/browser-extension">Browser extension</Link><Link to="/services">Services</Link><Link to="/plans">Plans</Link>{blog && <Link to="/blog">Blog</Link>}<Link to="/forum">Discussion forums</Link><Link to="/companies">All companies</Link><Link to="/glossary">Glossary</Link><Link to="/faq">FAQs</Link><Link to="/mcp">Connect AI</Link><Link to="/contact">Contact</Link>
+          {FOOT.map((col) => <div key={col.title}><b>{col.title}</b>{col.items.filter(offeredTo(gold)).map((it) => <Link key={it.to} to={it.to}>{it.label}</Link>)}</div>)}
+          <div><b>Company</b><Link to="/about">About</Link><Link to="/why-we-exist">Why we exist</Link><Link to="/browser-extension">Browser extension</Link><Link to="/services">Services</Link><Link to="/plans">Plans</Link><Link to="/blog">Blog</Link><Link to="/forum">Discussion forums</Link><Link to="/companies">All companies</Link><Link to="/glossary">Glossary</Link><Link to="/faq">FAQs</Link><Link to="/mcp">Connect AI</Link><Link to="/contact">Contact</Link>
             <Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><Link to="/legal/disclosures">Research disclosures</Link><Link to="/status">Status</Link>{!user && <Link to="/login">Sign in</Link>}</div>
         </div>
         <PhoneFootLinks />

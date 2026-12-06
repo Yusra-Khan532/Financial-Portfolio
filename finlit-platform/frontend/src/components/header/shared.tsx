@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import { useAuth } from "../../lib/auth";
-import { blogLinkShown, useBlogLive } from "../../lib/blogLive";
 import { useIsGold } from "../../lib/planGate";
 import { offeredTo, type NavItem } from "../../lib/nav";
 import { usePlanLocked } from "../Gate";
@@ -25,14 +24,13 @@ export function useMedia(q: string): boolean {
 }
 
 /** What the menus show for this reader: the Gold lock pill only for visitors and Free members whose plan does not open the page (HEADER-SPEC "Badges",
- *  standing rule S4), the member's own plan (YOUR PLAN), and which rows are listed (Insights & blog once a post is live, task #542 item 4). */
+ *  standing rule S4), the member's own plan (YOUR PLAN), and which rows are listed (Insights & blog is always listed: founder, 6 Dec 2026). */
 export function useMenuReader() {
   const { user, planKey } = useAuth();
   const locked = usePlanLocked("gold");
   const gold = useIsGold();
-  const blog = useBlogLive();
   const lockPill = locked && (!user || planKey === "free");
-  const shown = (it: NavItem) => offeredTo(gold)(it) && blogLinkShown(blog)(it);
+  const shown = (it: NavItem) => offeredTo(gold)(it);
   return { lockPill, myPlan: user ? planKey : null, shown, member: !!user };
 }
 
