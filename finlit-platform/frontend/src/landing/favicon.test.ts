@@ -39,11 +39,21 @@ function pixels(b: Buffer): number[][][] {
 
 describe("tab icon: the FinLit mark (task #553)", () => {
   it("index.html links favicon.ico and the 16, 32, 48 and 96 px icons, and each file is there at its size", () => {
-    expect(html).toContain('href="%BASE_URL%favicon.ico"');
+    expect(html).toContain('href="%BASE_URL%favicon.ico?v=553"');
     for (const n of [16, 32, 48, 96]) {
-      expect(html).toContain(`sizes="${n}x${n}" href="%BASE_URL%favicon-${n}.png"`);
+      expect(html).toContain(`sizes="${n}x${n}" href="%BASE_URL%favicon-${n}.png?v=553"`);
       expect(pngSize(bytes(`public/favicon-${n}.png`))).toEqual([n, n]);
     }
+  });
+
+  // The team saw the old icon in the browser tab after the new one shipped (6 Dec 2026): browsers keep favicons in their own cache, keyed by the
+  // address, so every icon address carries ?v=553 and a browser fetches the new mark instead of showing the one it cached.
+  it("every tab, home-screen and app icon address (and the manifest's) carries the cache key ?v=553", () => {
+    const links = [...html.matchAll(/<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
+    expect(links.length).toBe(8);
+    for (const h of links) expect(h).toMatch(/\?v=553$/);
+    const manifest = JSON.parse(read("public/manifest.webmanifest")) as { icons: { src: string }[] };
+    for (const i of manifest.icons) expect(i.src).toMatch(/\?v=553$/);
   });
 
   it("favicon.ico holds 16, 32 and 48 px images", () => {
@@ -54,7 +64,7 @@ describe("tab icon: the FinLit mark (task #553)", () => {
   });
 
   it("the SVG tab icon and the 32 px icon are the pack's files byte for byte; the other sizes are the same mark on a clear background", () => {
-    expect(html).toContain('type="image/svg+xml" sizes="any" href="%BASE_URL%favicon-theme.svg"');
+    expect(html).toContain('type="image/svg+xml" sizes="any" href="%BASE_URL%favicon-theme.svg?v=553"');
     expect(bytes("public/favicon-theme.svg").equals(bytes(PACK_SVG))).toBe(true);
     expect(bytes("public/favicon-32.png").equals(bytes("public/brand/favicon-32.png"))).toBe(true);
     expect(read("public/favicon-theme.svg")).not.toContain("data:image/png");   // the 28 Nov icon was the old logo as embedded pictures
@@ -79,7 +89,7 @@ describe("tab icon: the FinLit mark (task #553)", () => {
     const manifest = JSON.parse(read("public/manifest.webmanifest")) as { icons: { src: string; sizes: string }[] };
     const icons = [["apple-touch-icon.png", 180], ...manifest.icons.map((i) => [i.src, Number(i.sizes.split("x")[0])])] as [string, number][];
     for (const [f, n] of icons) {
-      const b = bytes(`public/${f}`);
+      const b = bytes(`public/${f.split("?")[0]}`);
       expect(pngSize(b)).toEqual([n, n]);
       expect(b.length).toBeGreaterThan(n * 8);                           // the mark, not an empty square
     }
