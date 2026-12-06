@@ -48,8 +48,8 @@ NSE_OI = "https://archives.nseindia.com/content/nsccl/fao_participant_oi_{:%d%m%
 USER_AGENT = "FinLit-data/1.0 (+https://finlitventures.com)"
 PAUSE = 1.0                                   # seconds between two requests to NSDL (a month of history is one request)
 OI_PAUSE = 0.4
-KEY = "flows:v2"   # v2 (task #542): the source notes read "126 sessions from 1 Jun 2026 to 4 Dec 2026"; a new key so no cached copy keeps the old text
-FORMAT = 2          # the payload's text format; a stored payload of another format is rebuilt when it is served (see flows())
+KEY = "flows:v3"   # v3 (task #564): every total states its source and basis; a new key so no cached copy lacks them
+FORMAT = 3          # the payload's text format; a stored payload of another format is rebuilt when it is served (see flows())
 CACHE = "public, max-age=600, stale-while-revalidate=3600"
 IST = timezone(timedelta(hours=5, minutes=30))
 FIRST = date(2010, 1, 1)                      # the stock-exchange route is split out in NSDL's tables from at least 2010; before that the layout differs
@@ -669,13 +669,13 @@ def common(rows: List[Row]) -> Optional[dict]:
     f, d = total(w, "fn"), total(w, "dn")
     if f is None or d is None:
         return None
-    return {"from": w[0].d.isoformat(), "to": w[-1].d.isoformat(), "days": len(w), "fii": f, "dii": d, "overall": r2(f + d)}
+    return {"from": w[0].d.isoformat(), "to": w[-1].d.isoformat(), "days": len(w), "fii": f, "dii": d, "overall": r2(f + d), "basis": basis(w)}
 
 
 def period(key: str, label: str, rows: List[Row], start: Optional[date], today: date) -> dict:
     return {"key": key, "label": label, "from": (rows[0].d if rows else start or today).isoformat(), "to": (rows[-1].d if rows else today).isoformat(), "days": len(rows),
             "fii": total(rows, "fn"), "diiNet": total(rows, "dn"), "fiiBuy": total(rows, "fb"), "fiiSell": total(rows, "fs"),
-            "diiDays": sum(r.dn is not None for r in rows), "common": common(rows)}
+            "diiDays": sum(r.dn is not None for r in rows), "common": common(rows), "basis": basis(rows)}
 
 
 def rolling(n: int, rows: List[Row], today: date) -> dict:
@@ -699,11 +699,64 @@ def grouped(rows: List[Row], fmt: str, name: str) -> List[dict]:
     out: Dict[str, List[Row]] = {}
     for r in rows:
         out.setdefault(r.d.strftime(fmt), []).append(r)
-    return [{name: k, "fii": total(v, "fn"), "dii": total(v, "dn"), "days": len(v)} for k, v in sorted(out.items())]
+    return [{name: k, "fii": total(v, "fn"), "dii": total(v, "dn"), "days": len(v), "from": v[0].d.isoformat(), "to": v[-1].d.isoformat(), "basis": basis(v)}
+            for k, v in sorted(out.items())]
 
 
-def side(b, s, n) -> dict:
-    return {"buy": r2(b), "sell": r2(s), "net": r2(n)}
+def side(b, s, n, src=None) -> dict:
+    out = {"buy": r2(b), "sell": r2(s), "net": r2(n)}
+    if src:
+        out["src"] = src
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------- what each total is (task #564)
+# A day's figure comes from one of three publishers, and they measure different things, so every total says which it adds up.
+MARKET = ("Cash market only: shares bought and sold on the exchanges. Buying through IPOs, QIPs and other primary-market issues is not included, "
+          "so these totals differ from NSDL's monthly FPI equity figure, which includes it.")
+SERIES = {
+    "nse": "NSE provisional: the exchange's own FII/DII cash-market report (NSE, BSE and MSEI together), by trade date",
+    "nsdl": "NSDL: FPI and DII equity, stock-exchange route only, by NSDL's reporting date",
+    "manual": "Entered by FinLit from the exchange's published FII/DII report",
+}
+SHORT = {"nse": "NSE provisional", "nsdl": "NSDL (stock-exchange route)", "manual": "entered from the exchange's report"}
+
+
+def basis_text(counts: Dict[str, int]) -> Optional[str]:
+    """'NSE provisional (NSE, BSE and MSEI), 20 sessions' for one source; for more than one, each with its count and a plain warning that the
+    total matches no publisher's own figure (NSE dates a trade the day it happens, NSDL the day it is reported)."""
+    got = [(k, n) for k, n in counts.items() if n]
+    if not got:
+        return None
+    if len(got) == 1:
+        k, n = got[0]
+        return f"{SHORT[k]}, {n} session{'s' if n != 1 else ''}"
+    parts = ", ".join(f"{SHORT[k]} for {n} session{'s' if n != 1 else ''}" for k, n in got)
+    return f"Mixed sources: {parts}. NSE dates a trade the day it happens and NSDL the day it is reported, so this total matches neither publisher's own figure."
+
+
+def last_basis(rows: List[Row], n_fii: int, n_dii: int) -> dict:
+    """The basis of a sum over the last n_fii sessions with an FII figure and the last n_dii with a DII figure (last 30 sessions, a streak):
+    each side counts its own days, as the sums do. A side with no sessions has no text."""
+    f = [r for r in rows if r.fn is not None][-n_fii:] if n_fii else []
+    d = [r for r in rows if r.dn is not None][-n_dii:] if n_dii else []
+    both = sorted({r.d: r for r in f + d}.values(), key=lambda r: r.d)
+    out = basis(both)
+    out["fii"], out["dii"] = basis(f)["fii"], basis(d)["dii"]
+    return out
+
+
+def with_basis(s: Optional[dict], b: dict) -> Optional[dict]:
+    return None if s is None else {**s, "basis": b}
+
+
+def basis(rows: List[Row]) -> dict:
+    """What a total over `rows` adds up: the sessions from each source, for FII and for DII, with the dates and the market covered."""
+    out = {"from": rows[0].d.isoformat() if rows else None, "to": rows[-1].d.isoformat() if rows else None, "market": "cash"}
+    for name, val, src in (("fii", "fn", "fsrc"), ("dii", "dn", "dsrc")):
+        counts = {k: sum(1 for r in rows if getattr(r, val) is not None and getattr(r, src) == k) for k in ("nse", "nsdl", "manual")}
+        out[name] = {"sessions": {k: n for k, n in counts.items() if n}, "text": basis_text(counts)}
+    return out
 
 
 def positioning(oi: List[dict]) -> Optional[dict]:
@@ -817,7 +870,7 @@ async def build(store, today: date) -> dict:
     rows = [r for r in rows if r.d >= pub_from]   # FII and DII are shown over the SAME days: nothing before the first day a DII report exists (the FII rows stay stored, only unshown)
     cut = (rows[-1].d - timedelta(days=round(365.25 * DAYS_SHOWN_YEARS))) if rows else today
     shown = [r for r in rows if r.d >= cut]
-    days = [{"d": r.d.isoformat(), "fii": side(r.fb, r.fs, r.fn), "dii": side(r.db, r.ds, r.dn) if r.dn is not None else None} for r in shown]
+    days = [{"d": r.d.isoformat(), "fii": side(r.fb, r.fs, r.fn, r.fsrc if r.fn is not None else None), "dii": side(r.db, r.ds, r.dn, r.dsrc) if r.dn is not None else None} for r in shown]
     last = shown[-1] if shown else None
     latest = None
     if last:
@@ -828,12 +881,15 @@ async def build(store, today: date) -> dict:
     fser = [(r.d, r.fn) for r in rows if r.fn is not None]
     dser = [(r.d, r.dn) for r in rows if r.dn is not None]
     positions = positioning(oi)
+    sf, sd = streak(fser), streak(dser)
     payload = {
         "format": FORMAT,
         "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "today": today.isoformat(),
         "latest": latest,
-        "streaks": {"fii": streak(fser), "dii": streak(dser)},
-        "last30": {"fii": r2(sum(v for _, v in fser[-30:])) if len(fser) >= 30 else None, "dii": r2(sum(v for _, v in dser[-30:])) if len(dser) >= 30 else None, "days": min(30, len(fser))},
+        "streaks": {"fii": with_basis(sf, last_basis(rows, sf["days"], 0) if sf else {}), "dii": with_basis(sd, last_basis(rows, 0, sd["days"]) if sd else {})},
+        "last30": {"fii": r2(sum(v for _, v in fser[-30:])) if len(fser) >= 30 else None, "dii": r2(sum(v for _, v in dser[-30:])) if len(dser) >= 30 else None, "days": min(30, len(fser)),
+                   "basis": last_basis(rows, 30, 30)},
+        "basis": {"market": MARKET, "series": SERIES},
         "days": days,
         "periods": periods(rows, today),
         "monthly": grouped(rows, "%Y-%m", "m"),

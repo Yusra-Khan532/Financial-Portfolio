@@ -369,11 +369,18 @@ async def get_market_overview(gw: Gateway, a: Dict[str, Any]) -> Out:
 async def get_fii_dii_flows(gw: Gateway, a: Dict[str, Any]) -> Out:
     f = await gw.json("/api/flows", subject="Institutional flows")
     days = _tail(f.get("days") or [], a["days"])
-    notes = ["Rs crore, cash market. NSDL's daily figures are provisional and are revised."]
+    # Task #564: totals come with what they add up (source, market, dates), worked out by the site, so an answer quotes a labelled figure and
+    # never a sum of its own over the listed days (the days mix NSE provisional and NSDL figures, which no publisher adds together).
+    notes = ["Rs crore, cash market only (exchange trades; IPO, QIP and other primary-market buying is not included). Each day's fii.src and dii.src say "
+             "whose figure it is: 'nse' = NSE provisional (NSE, BSE and MSEI together, trade date), 'nsdl' = NSDL stock-exchange route (reporting date), "
+             "'manual' = entered from the exchange's report. NSDL's daily figures are provisional and are revised.",
+             "For a month or period total, quote `monthly` or `periods` as given, with its basis.text, its dates and 'cash market only'; do not add up the "
+             "days yourself. Where basis.text says the sources are mixed, say so: the total then matches neither NSE's nor NSDL's own published figure."]
     if not days:
         notes.append("No daily flow figures are loaded right now.")
-    return Out({"unit": "Rs crore", "latest": f.get("latest"), "last30": f.get("last30"), "days": days,
-                "sources": [{k: s.get(k) for k in ("label", "status", "lastDate")} for s in f.get("sources", [])]},
+    return Out({"unit": "Rs crore", "basis": f.get("basis"), "latest": f.get("latest"), "last30": f.get("last30"), "days": days,
+                "monthly": (f.get("monthly") or [])[-13:], "periods": f.get("periods") or [],
+                "sources": [{k: s.get(k) for k in ("label", "covers", "status", "lastDate")} for s in f.get("sources", [])]},
                as_of=(f.get("latest") or {}).get("d") or f.get("updatedAt"), source="NSDL FPI Monitor and NSE archives, as shown on the FinLit flows page",
                routes=["/api/flows"], notes=notes)
 
@@ -522,7 +529,7 @@ def build_tools() -> List[Tool]:
               "sort_by": {"type": "string", "enum": ["market_cap", "price", "pe", "roe", "roce", "name", "symbol", *[k for k in keys if k not in ("market_cap", "price", "pe", "roe", "roce")]], "default": "market_cap"},
               "order": {"type": "string", "enum": ["asc", "desc"], "default": "desc"}, "limit": lim(10, 25, "How many rows (the free screener shows at most 25)")}, screen_stocks),
         Tool("get_market_overview", "Market overview", "Index levels and day change (Nifty, Sensex, sector indices) with their P/E and P/B, and the India economy headline figures (inflation, GDP, and others) the website shows.", {}, get_market_overview),
-        Tool("get_fii_dii_flows", "FII and DII flows", "Daily net buying and selling by foreign (FII) and domestic (DII) institutions in the cash market, in Rs crore.",
+        Tool("get_fii_dii_flows", "FII and DII flows", "Daily net buying and selling by foreign (FII) and domestic (DII) institutions in the cash market, in Rs crore, with month and period totals that each state their source (NSE provisional or NSDL) and dates.",
              {"days": {"type": "integer", "minimum": 1, "maximum": 90, "default": 10, "description": "How many recent sessions"}}, get_fii_dii_flows),
         Tool("get_ipo_calendar", "IPO calendar", "Upcoming, open, closed and listed public issues with price band, dates and issue size.",
              {"status": {"type": "string", "enum": ["upcoming", "open", "closed", "listed", "all"], "default": "all", "description": "Which issues"}, "limit": lim(20, 50)}, get_ipo_calendar),
