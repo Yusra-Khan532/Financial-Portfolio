@@ -127,10 +127,10 @@ const ST: Record<string, [string, string]> = { open: ["Open now", "var(--gain)"]
 function IpoCards() {
   const q = useIpos();
   const list = (q.data ?? []).filter((i: Ipo) => i.status === "open" || i.status === "upcoming").sort((a, b) => a.openDate.localeCompare(b.openDate)).slice(0, 8);
-  if (q.isLoading) return <Loading label="Loading the IPOs open or opening this week…" rows={3} />;
+  if (q.isLoading) return <Loading label="Loading every IPO open or opening this week…" rows={3} />;
   if (!list.length) return <p className="mkt-why">No IPO is open or about to open right now. <Link to="/ipo">Every IPO since 2020</Link></p>;
   return (
-    <div className="mkt-hs" role="list" aria-label="IPOs">
+    <div className="mkt-hs" role="list" aria-label="IPO">
       {list.map((i) => <Link role="listitem" key={i.id} to={`/ipo/${i.id}`} className="mkt-card mkt-ipo">
         <span className="mkt-st"><i style={{ background: ST[i.status]?.[1] }} />{ST[i.status]?.[0]}</span>
         <b>{i.name.replace(/\s+(Limited|Ltd\.?)$/i, "")}</b>
@@ -201,11 +201,11 @@ const Sec = ({ title, to, link, children }: { title: string; to?: string; link?:
   </section>
 );
 
-const DESC = "The Nifty 50, India's indices, sector mood, FII and DII money, IPOs and results this week, and world markets, from FinLit's live data.";
+const DESC = "The Nifty 50, India's indices, sector mood, FII and DII money, IPO and results this week, and world markets, from FinLit's live data.";
 
 /** The page. `home` draws it as the phone home for a visitor (a greeting line and the sign-up strip). */
 export function MarketsToday({ home = false }: { home?: boolean }) {
-  useDocTitle(home ? "FinLit: markets today" : "Markets today", "The Nifty 50, India's indices, sector mood, FII and DII money, IPOs and results this week, and world markets, from FinLit's live data. Information only, not investment advice.");
+  useDocTitle(home ? "FinLit: markets today" : "Markets today", "The Nifty 50, India's indices, sector mood, FII and DII money, IPO and results this week, and world markets, from FinLit's live data. Information only, not investment advice.");
   const ix = useIndices();
   const when = useMemo(() => ix.data?.asOf ? `${ix.data.marketOpen ? "Market open" : "Close"}, ${dm(ix.data.asOf)}` : "", [ix.data]);
   return (
@@ -218,7 +218,7 @@ export function MarketsToday({ home = false }: { home?: boolean }) {
           <IndexChips />
           <Sec title="Market mood" to="/sectors" link="Sectors"><MoodCard /></Sec>
           <Sec title="Money in and out" to="/fii-dii" link="FII & DII"><FlowsCard /></Sec>
-          <Sec title="IPOs this week" to="/ipo" link="All IPOs"><IpoCards /></Sec>
+          <Sec title="IPO this week" to="/ipo" link="Every IPO"><IpoCards /></Sec>
         </div>
         <div className="mkt-col">
           <Sec title="Results this week" to="/results" link="Calendar"><ResultsWeek /></Sec>

@@ -10,11 +10,11 @@ const { Ipos } = await import("./NewsBlocks");
 const show = () => render(<MemoryRouter><Ipos /></MemoryRouter>).container;
 afterEach(cleanup);
 
-describe("IPOs open now", () => {
+describe("IPO open now", () => {
   it("no IPO: a one-line strip with its reason and the calendar link", () => {
     state = { isLoading: false, isError: false, data: [] };
     const s = show().querySelector("section.dsh-strip1")!;
-    expect(s.querySelector("h2")!.textContent).toBe("IPOs open now");
+    expect(s.querySelector("h2")!.textContent).toBe("IPO open now");
     expect(s.querySelector(".m")!.textContent).toBe("No IPO is open or announced right now.");
     expect(s.querySelector("a")!.getAttribute("href")).toBe("/ipo");
   });

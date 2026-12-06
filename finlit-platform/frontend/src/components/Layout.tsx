@@ -167,7 +167,7 @@ const once = (items: { to: string; label: string }[]) => items.filter((it, i) =>
 const FOOT: { title: string; items: { to: string; label: string }[] }[] = [
   { title: "Research", items: pick("research") },
   { title: "Markets and news", items: once([...pick("markets"), ...pick("news"), { to: "/premium/markets", label: "Market events & index" }]) },
-  { title: "Funds and Workspace", items: once([...pick("funds"), { to: "/fund-score-screener", label: "Fund score screener" }, { to: "/funds/compare", label: "Compare funds" }, ...pick("myfinlit")]) },
+  { title: "Mutual funds and Workspace", items: once([...pick("funds"), { to: "/fund-score-screener", label: "Mutual Fund Score screener" }, { to: "/funds/compare", label: "Compare mutual funds" }, ...pick("myfinlit")]) },
 ];
 
 /** The home page's footer: the logo, one line, the disclosure and the main links. Every other page keeps the full footer. */

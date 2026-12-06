@@ -131,7 +131,7 @@ function ListedTable({ rows, onOpen, from }: { rows: Ipo[]; onOpen: (r: Ipo) => 
 }
 
 export function IpoPage() {
-  useDocTitle("IPOs", "Open, upcoming and recently listed IPOs in India, and every mainboard and SME IPO since 2020: dates, price band, lot size, subscription, GMP, listing price against issue price and return since IPO.");
+  useDocTitle("IPO", "Every open, upcoming and recently listed IPO in India, and every mainboard and SME IPO since 2020: dates, price band, lot size, subscription, GMP, listing price against issue price and return since IPO.");
   const { data, isLoading, isError } = useIpos();
   const hist = useIpoHistory();
   const [params, setParams] = useSearchParams();
@@ -258,7 +258,7 @@ export function IpoPage() {
   const nowPane = (
     <>
       <div className="p4-tools">
-        <label className="dbx-q">{Ico.search}<input type="search" placeholder="Search a company" aria-label="Search IPOs" value={q} autoComplete="off" onChange={(e) => setQ(e.target.value)} /></label>
+        <label className="dbx-q">{Ico.search}<input type="search" placeholder="Search a company" aria-label="Search the IPO list" value={q} autoComplete="off" onChange={(e) => setQ(e.target.value)} /></label>
         <div className="dbx-dds">
           <Dd label="Board" value={kind !== "all" ? (kind === "sme" ? "SME" : "Mainboard") : ""}>{(close) => <OptList title="Board" items={BOARD_OPTS.map(([v, t]) => ({ v, t, c: cntB(v), sel: kind === v }))} onPick={(v) => { setKind(v as BoardF); close(); }} />}</Dd>
         </div>
@@ -279,7 +279,7 @@ export function IpoPage() {
       {rows.length > 0 && (
         <section className="ipo-sec p4-sec" aria-label="Listed in the last 30 days">
           <h2 className="ipo-sec-h"><i style={{ background: STATUS.listed.colour }} />Listed in the last 30 days <span>{recentShown.length}</span>
-            <small><button type="button" className="mg-link" onClick={allListed}>{total != null ? `All ${nf(total, 0)} since 2020 →` : "All IPOs since 2020 →"}</button></small></h2>
+            <small><button type="button" className="mg-link" onClick={allListed}>{total != null ? `All ${nf(total, 0)} since 2020 →` : "Every IPO since 2020 →"}</button></small></h2>
           {recentShown.length ? <ListedTable rows={recentShown} onOpen={setOpen} from={from} />
             : <p className="muted p4-pad">{recent.length ? "No listing in the last 30 days matches these filters." : "No listing in the last 30 days."}</p>}
         </section>)}
@@ -290,7 +290,7 @@ export function IpoPage() {
 
   return (
     <div className="wrap ipo p4 ipv" ref={page}>
-      <PageHeader plan="free" title="IPOs" art="calendar" links={["/results", "/news", "/premium/markets"]} actions={<CalendarSync />}
+      <PageHeader plan="free" title="IPO" art="calendar" links={["/results", "/news", "/premium/markets"]} actions={<CalendarSync />}
         description="Open, upcoming and just-listed issues, and every IPO since 2020; the offer document is the final word." />
       <dl className="dw-kpis p4-kpis" aria-label="IPO counts">
         {([["open", "Open now", by("open").length], ["upcoming", "Upcoming", by("upcoming").length], ["closed", "Closed, listing soon", by("closed").length], ["listed", "Listed in the last 30 days", recent.length]] as const).map(([k, l, n]) =>
@@ -301,7 +301,7 @@ export function IpoPage() {
         aside={<><b>Showing:</b> {SHOWING[view]}</>}
         views={[
           { key: "now", label: "Open and upcoming", note: isLoading ? undefined : nf(liveN, 0), content: nowPane },
-          { key: "all", label: "All IPOs since 2020", note: total != null ? nf(total, 0) : undefined, content: <IpoAllView extra={extra} onGmp={openGmpBlock} /> },
+          { key: "all", label: "Every IPO since 2020", note: total != null ? nf(total, 0) : undefined, content: <IpoAllView extra={extra} onGmp={openGmpBlock} /> },
           { key: "deals", label: "Bulk & block deals", content: dealsSeen ? <Suspense fallback={<div className="skeleton" style={{ height: 420 }} role="status" aria-label="Loading the deals" />}>
             <DealsView active={view === "deals"} /></Suspense> : null },
         ]} />

@@ -24,7 +24,7 @@ export function ScoreAdminPanel() {
       <h3 className="mf-h4">Score distribution by group</h3>
       <div className="mfu-dist">{Object.entries(d.distribution.byGroup).map(([g, hh]) => <div key={g}><span className="mfu-spark" aria-label={`${g}: ${hh.join(", ")} funds per ten-point band`}>{bin(hh)}</span><small>{g}</small></div>)}</div>
       <h3 className="mf-h4">Measures that used the group value, by group</h3>
-      <div className="tw"><table className="mf-cmp"><thead><tr><th scope="col">Group</th><th scope="col" className="num">Funds</th><th scope="col" className="num">With a gap</th><th scope="col" className="num">Measures filled</th></tr></thead>
+      <div className="tw"><table className="mf-cmp"><thead><tr><th scope="col">Group</th><th scope="col" className="num">Mutual funds</th><th scope="col" className="num">With a gap</th><th scope="col" className="num">Measures filled</th></tr></thead>
         <tbody>{d.filled.map((r) => <tr key={r.group}><th scope="row">{r.group}</th><td className="num">{r.funds}</td><td className="num">{r.withAGap}</td><td className="num">{r.measuresFilled}</td></tr>)}</tbody></table></div>
       <h3 className="mf-h4">Zero-handling counters (last run)</h3>
       <p className="muted">{Object.keys(d.zeroCounters).length ? Object.entries(d.zeroCounters).map(([k, n]) => `${k}: ${n}`).join(" · ") : "No counters recorded yet."}</p>
@@ -39,7 +39,7 @@ export function ScoreAdminPanel() {
       <p className="muted">{c.data?.label ?? "Internal, descriptive, not a forecast. Do not publish."}</p>
       <label>Score stored <select value={m} onChange={(e) => setM(Number(e.target.value))}>{[6, 12, 18, 24].map((x) => <option key={x} value={x}>{x} months ago</option>)}</select></label>
       {c.data && (c.data.quintiles.length ? (
-        <div className="tw"><table className="mf-cmp"><thead><tr><th scope="col">Score group</th><th scope="col" className="num">Funds</th><th scope="col" className="num">Avg score</th><th scope="col" className="num">Avg later 1Y return %</th><th scope="col" className="num">Avg return rank (0 best)</th></tr></thead>
+        <div className="tw"><table className="mf-cmp"><thead><tr><th scope="col">Score group</th><th scope="col" className="num">Mutual funds</th><th scope="col" className="num">Avg score</th><th scope="col" className="num">Avg later 1Y return %</th><th scope="col" className="num">Avg return rank (0 best)</th></tr></thead>
           <tbody>{c.data.quintiles.map((r) => <tr key={r.quintile}><th scope="row">{r.quintile === 5 ? "Highest fifth" : r.quintile === 1 ? "Lowest fifth" : `Fifth ${r.quintile}`}</th><td className="num">{r.funds}</td><td className="num">{r.avgScore}</td><td className="num">{r.avgLaterReturn}</td><td className="num">{r.avgReturnRank}</td></tr>)}</tbody></table></div>
       ) : <p className="faint" role="status">{c.data.note}</p>)}
       {c.data && <p className="faint mf-fine">{c.data.how}</p>}

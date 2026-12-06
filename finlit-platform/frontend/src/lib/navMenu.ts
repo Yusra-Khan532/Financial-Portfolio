@@ -106,7 +106,7 @@ export const TOP_BAR: TopItem[] = [
   { id: "research", label: "Research", cols: ["find", "company", "compare", "calc"] },
   { id: "markets", label: "Markets", cols: ["markets"] },
   { id: "news", label: "Results & news", cols: ["news"] },
-  { id: "funds", label: "Funds", cols: ["funds"] },
+  { id: "funds", label: "Mutual funds", cols: ["funds"] },
   { id: "learnapps", label: "Learn & apps", cols: ["learn", "apps"] },
 ];
 /** When the bar does not fit (pack Part F): Funds and Learn & apps fold into More, a three-column menu. */

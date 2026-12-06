@@ -709,7 +709,7 @@ function RatioPage({ kind }: { kind: Kind }) {
 
         <section className="rrc-sec" data-snav="method" id="rrc-method" aria-labelledby="rrc-method-h">
           <Methodology kind={kind} onExample={example} />
-          <p className="rrc-more">Two funds' Sharpe ratios side by side, from their NAVs at an assumed 6% risk-free rate, are in <Link to="/funds/compare">Compare funds</Link>; every scheme's returns and risk are in the <Link to="/funds">mutual funds list</Link>. To see what a monthly amount could grow to, use the <Link to="/sip-calculator">SIP calculator</Link>.</p>
+          <p className="rrc-more">Two funds' Sharpe ratios side by side, from their NAVs at an assumed 6% risk-free rate, are in <Link to="/funds/compare">Compare mutual funds</Link>; every scheme's returns and risk are in the <Link to="/funds">mutual funds list</Link>. To see what a monthly amount could grow to, use the <Link to="/sip-calculator">SIP calculator</Link>.</p>
         </section>
 
         <Disclaimer />

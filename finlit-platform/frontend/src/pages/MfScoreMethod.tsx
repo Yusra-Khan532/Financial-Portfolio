@@ -58,7 +58,7 @@ export function MfScoreMethodPage() {
 
       <section className="card mf-card"><h2 className="mf-h4">Freshness</h2>
         <p>Scores are worked out every night after the portfolios load and stored once a week for the history chart.{runDate ? ` The latest run was on ${runDate}.` : " The date of the latest run shows here for Gold members once the first run is stored."}</p>
-        <p>Gold members can screen every scored fund in the <Link to="/fund-score-screener">Fund score screener</Link>.</p></section>
+        <p>Gold members can screen every scored fund in the <Link to="/fund-score-screener">Mutual Fund Score screener</Link>.</p></section>
 
       <section className="card mf-card" id="faq"><h2 className="mf-h4">Questions</h2>
         {FAQ.map(([q, a]) => <details key={q} className="mfu-faq"><summary>{q}</summary><FaqAnswer text={a} /></details>)}</section>

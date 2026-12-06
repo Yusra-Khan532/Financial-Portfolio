@@ -45,7 +45,7 @@ const PACK_COMBINED: Record<string, string> = {
   "DCF valuation calculator": "N", "Reverse valuation": "N", "Profit and revenue forecasting": "N", "P/E, EPS & PEG calculator": "Y", "SIP calculator": "Y", "Sharpe ratio calculator": "Y", "Sortino ratio calculator": "Y", "Stress Lab": "N",
   "All my investments": "Y", "Equity portfolio": "50 stocks", "MF portfolio": "30 funds", "ETF portfolio": "Y", "Watchlists": "3 lists", "Alerts": "20 a week",
   "Dashboard": "Full", "Sector Pulse": "N", "Sector Rotation": "N", "Market events & index": "N", "FII & DII flows and India economy": "Y", "Results": "N",
-  "Concall monitor": "Y", "IPOs": "Y", "News & filings": "Y",
+  "Concall monitor": "Y", "IPO": "Y", "News & filings": "Y",
   "Glossary & guides": "Y", "Insights & blog": "Y", "Discussion forums": "Y", "FinLit AI": "60 questions a month", "Browser extension": "N", "Connect AI assistants": "N",
 };
 

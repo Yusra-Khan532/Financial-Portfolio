@@ -71,13 +71,13 @@ describe("A1: the time of the prices, as the Equity page's priceStamp; each kind
     const d = D(OPEN);
     expect(headerStamp(d)).toBe(priceStamp(OPEN.sharesAt)); expect(headerStamp(d)).toBe("Prices at 10:16 · 26 Nov");
     expect(pricesPart(d)).toBe("Shares at 10:16 · funds NAV 25 Nov · ETFs close of 25 Nov");
-    expect(sourcesLine(d)).toMatch(/^Shares: NSE prices, the latest at 10:16 on 26 Nov\. ETFs: NSE closing prices to 25 Nov 2026\. Funds: NAVs and costs from AMFI to 25 Nov 2026;/);
+    expect(sourcesLine(d)).toMatch(/^Shares: NSE prices, the latest at 10:16 on 26 Nov\. ETFs: NSE closing prices to 25 Nov 2026\. Mutual funds: NAVs and costs from AMFI to 25 Nov 2026;/);
   });
   it("after the close: \"close of <date>\", one reading when every kind is on it", () => {
     const d = D(CLOSE);
     expect(headerStamp(d)).toBe("Prices at close · 26 Nov");
     expect(pricesPart(d)).toBe("close of 26 Nov");
-    expect(sourcesLine(d)).toMatch(/^Shares and ETFs: NSE closing prices to 26 Nov 2026\. Funds:/);
+    expect(sourcesLine(d)).toMatch(/^Shares and ETFs: NSE closing prices to 26 Nov 2026\. Mutual funds:/);
     expect(pricesPart(D({ ...CLOSE, navsTo: "2026-11-25" }))).toBe("Shares and ETFs close of 26 Nov · funds NAV 25 Nov");
   });
   it("the next morning before the session, the last trades of the day before read as its close", () => {
@@ -138,7 +138,7 @@ describe("E2 / E3: the shared bottom; the sources line names the funds only when
     expect(disc.querySelector("summary")!.textContent).toBe("DisclaimerWhat this page is, and is notShow ▾");
     expect(disc.textContent).toContain("This page describes your lists; it does not tell you what to do with them. Nothing is sent to a broker.");
     expect(document.querySelector(".mi-faq, details.mi-fold, .mi-src")).toBeNull();      // the page's own Questions card and round-chevron fold are gone
-    expect(pgb.querySelector(".pgb-src")!.textContent).toMatch(/Funds: NAVs and costs from AMFI to 13 Nov 2026/);
+    expect(pgb.querySelector(".pgb-src")!.textContent).toMatch(/Mutual funds: NAVs and costs from AMFI to 13 Nov 2026/);
   });
   it("no funds: no funds part (before: \"Funds: NAVs and costs from AMFI to —\")", () => {
     const d = D({ navsTo: null }); d.counts.funds = 0; d.funds = [];

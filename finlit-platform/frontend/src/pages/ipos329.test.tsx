@@ -71,10 +71,10 @@ describe("rules 1-3: the address, the redirect, which view opens", () => {
   it("/ipo/all lands on /ipo?view=all with its parameters, on the second view", () => {
     page("/ipo/all?board=sme&year=2026");
     expect(at()).toBe("/ipo?view=all&board=sme&year=2026");
-    expect(tab(/All IPOs since 2020/).getAttribute("aria-selected")).toBe("true");
+    expect(tab(/Every IPO since 2020/).getAttribute("aria-selected")).toBe("true");
     expect(within(panel("all")).getAllByRole("button", { name: /^Remove filter/ }).map((b) => b.textContent)).toEqual(["Board: SME", "Year: 2026"]);
   });
-  it("no view in the address: Open and upcoming; view=all: All IPOs since 2020", () => {
+  it("no view in the address: Open and upcoming; view=all: Every IPO since 2020", () => {
     page("/ipo");
     expect(tab(/Open and upcoming/).getAttribute("aria-selected")).toBe("true");
     expect(panel("now").hidden).toBe(false); expect(panel("all").hidden).toBe(true);
@@ -85,9 +85,9 @@ describe("rules 1-3: the address, the redirect, which view opens", () => {
     page();
     const bar = document.querySelector(".ctabs") as HTMLElement;
     expect(bar.querySelector(".ctabs-h")!.textContent).toBe("⇆3 viewsSee 2 more→")   // developer file 46: See N more stands in for the hint until each view was opened; Bulk & block deals is the third view
-    expect(within(bar).getAllByRole("tab").map((t) => t.textContent)).toEqual(["1Open and upcoming1", "2All IPOs since 202063", "3Bulk & block deals"]);
+    expect(within(bar).getAllByRole("tab").map((t) => t.textContent)).toEqual(["1Open and upcoming1", "2Every IPO since 202063", "3Bulk & block deals"]);
     expect(bar.querySelector(".ct-aside")!.textContent).toBe("Showing: Open, upcoming, about to list, and listed in the last 30 days");
-    fireEvent.click(tab(/All IPOs since 2020/));
+    fireEvent.click(tab(/Every IPO since 2020/));
     expect(bar.querySelector(".ct-aside")!.textContent).toBe("Showing: Every mainboard and SME issue: listing, subscription, GMP and return since");
   });
 });
@@ -95,33 +95,33 @@ describe("rules 1-3: the address, the redirect, which view opens", () => {
 describe("rule 5: switching views changes the address and keeps each view's state", () => {
   it("the tab changes the URL; filters, sort and rows loaded stay in each view", () => {
     page();
-    fireEvent.change(within(panel("now")).getByRole("searchbox", { name: "Search IPOs" }), { target: { value: "beta" } });
+    fireEvent.change(within(panel("now")).getByRole("searchbox", { name: "Search the IPO list" }), { target: { value: "beta" } });
     fireEvent.click(within(panel("now")).getByRole("button", { name: /^Issue size/ }));
-    fireEvent.click(tab(/All IPOs since 2020/));
+    fireEvent.click(tab(/Every IPO since 2020/));
     expect(at()).toBe("/ipo?view=all");
     fireEvent.click(within(panel("all")).getAllByRole("button", { name: /Issue price/ })[0]);
     expect(at()).toBe("/ipo?view=all&sort=issuePrice");
     fireEvent.click(within(panel("all")).getByRole("button", { name: /^Show 13 more/ }));
     fireEvent.click(tab(/Open and upcoming/));
     expect(at()).toBe("/ipo?view=now&sort=issuePrice");                                     // the second view's sort stays in the address
-    expect((within(panel("now")).getByRole("searchbox", { name: "Search IPOs" }) as HTMLInputElement).value).toBe("beta");
+    expect((within(panel("now")).getByRole("searchbox", { name: "Search the IPO list" }) as HTMLInputElement).value).toBe("beta");
     expect(panel("now").querySelector(".p4-lt th[aria-sort=descending]")!.textContent).toBe("Issue size ▼");
     // task #542 (line 21, R1): the Company column of "Listed in the last 30 days" reads from the left, header and rows (fp-l)
     expect(panel("now").querySelector(".p4-lt thead th")!.className).toBe("fp-l");
     expect([...panel("now").querySelectorAll(".p4-lt tbody th[scope=row]")].every((th) => th.classList.contains("fp-l"))).toBe(true);
-    fireEvent.click(tab(/All IPOs since 2020/));
+    fireEvent.click(tab(/Every IPO since 2020/));
     expect(panel("all").querySelectorAll(".ia-t tbody tr")).toHaveLength(63);                    // the 50 more loaded are still there
   });
   it("each view comes back where it was left", () => {
     page();
     const to = window.scrollTo as unknown as ReturnType<typeof vi.fn>;
     act(() => { Object.defineProperty(window, "scrollY", { value: 900, configurable: true }); window.dispatchEvent(new Event("scroll")); });
-    fireEvent.click(tab(/All IPOs since 2020/));
+    fireEvent.click(tab(/Every IPO since 2020/));
     act(() => { Object.defineProperty(window, "scrollY", { value: 2400, configurable: true }); window.dispatchEvent(new Event("scroll")); });
     to.mockClear();
     fireEvent.click(tab(/Open and upcoming/));
     expect(to).toHaveBeenLastCalledWith({ top: 900 });
-    fireEvent.click(tab(/All IPOs since 2020/));
+    fireEvent.click(tab(/Every IPO since 2020/));
     expect(to).toHaveBeenLastCalledWith({ top: 2400 });
     Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
   });
@@ -133,7 +133,7 @@ describe("the links between the views", () => {
     const sec = screen.getByRole("region", { name: "Listed in the last 30 days" });
     fireEvent.click(within(sec).getByRole("button", { name: "All 63 since 2020 →" }));
     expect(at()).toBe("/ipo?status=listed&view=all");
-    expect(tab(/All IPOs since 2020/).getAttribute("aria-selected")).toBe("true");
+    expect(tab(/Every IPO since 2020/).getAttribute("aria-selected")).toBe("true");
     expect(within(panel("all")).getAllByRole("button", { name: /^Remove filter/ }).map((b) => b.textContent)).toEqual(["Status: Listed"]);
   });
   it("'See the N →' opens the second view with that GMP range selected", () => {
@@ -151,7 +151,7 @@ describe("the links between the views", () => {
     expect((document.querySelector("#p4-gmp") as HTMLDetailsElement).open).toBe(true);
     expect(document.querySelector(".p4-grr.hl")!.getAttribute("data-grow")).toBe("r25");
     act(() => { const d = document.querySelector("#p4-gmp") as HTMLDetailsElement; d.open = false; d.dispatchEvent(new Event("toggle")); });
-    fireEvent.click(tab(/All IPOs since 2020/));
+    fireEvent.click(tab(/Every IPO since 2020/));
     const strip = panel("all").querySelector(".mg-strip") as HTMLElement;
     expect(strip.textContent).toContain("What GMP said vs what actually listed. Of 3 issues, 1 (33%) listed within 5 points of what the GMP said");
     expect(strip.compareDocumentPosition(panel("all").querySelector(".ia-foot")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();   // then the footnote
@@ -174,11 +174,11 @@ describe("the links between the views", () => {
 });
 
 describe("rule 7 and the header", () => {
-  it("Download CSV is in the All view only; the title is IPOs; no back link and no cross links between the old pages", () => {
+  it("Download CSV is in the All view only; the title is IPO (task #544: never IPOs); no back link and no cross links between the old pages", () => {
     page();
     expect(within(panel("all")).getByRole("button", { name: "Download CSV", hidden: true })).toBeTruthy();
     expect(within(panel("now")).queryByRole("button", { name: "Download CSV" })).toBeNull();
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("IPOs");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/^IPO(?!s)/);
     expect(document.body.textContent).not.toMatch(/← IPO calendar|in All IPOs →|IPO calendar/);
     expect(document.querySelectorAll('a[href="/ipo/all"]')).toHaveLength(0);
   });
@@ -220,7 +220,7 @@ describe("found while checking: Not listed", () => {
     st.data = [open, listedA, listedB, mk({ id: 50, name: "ACME UNIVERSAL SAFEZONE9 LIMITED", status: "not_listed", kind: "sme", openDate: "2026-09-26", closeDate: "2026-09-30", priceLow: 65, priceHigh: 71, issueSizeCr: 26 }),
       mk({ id: 51, name: "Matched Co", status: "not_listed", openDate: "2026-09-01", closeDate: "2026-09-03", recordId: 11 })];   // already in the IPO record: not added twice
     page("/ipo?view=all&status=not_listed");
-    expect(tab(/All IPOs since 2020/).textContent).toBe("2All IPOs since 202064");
+    expect(tab(/Every IPO since 2020/).textContent).toBe("2Every IPO since 202064");
     expect(tab(/Open and upcoming/).textContent).toBe("1Open and upcoming1");
     expect([...document.querySelectorAll(".dw-kpis.p4-kpis > div")].map((d) => d.textContent)[2]).toBe("Closed, listing soon0");
     const rows = [...panel("all").querySelectorAll(".ia-t tbody tr")];
@@ -233,9 +233,9 @@ describe("found while checking: Not listed", () => {
 });
 
 describe("rule 6: the side menu", () => {
-  it("one entry, IPOs, in place of IPO calendar and All IPOs; it stays lit on an issue page", () => {
+  it("one entry, IPO, in place of IPO calendar and All IPOs; it stays lit on an issue page", () => {
     const items = SECTIONS.flatMap((s) => s.groups.flatMap((g) => g.items));
-    expect(items.filter((i) => i.to.startsWith("/ipo"))).toEqual([expect.objectContaining({ to: "/ipo", label: "IPOs" })]);
+    expect(items.filter((i) => i.to.startsWith("/ipo"))).toEqual([expect.objectContaining({ to: "/ipo", label: "IPO" })]);
     expect(items.find((i) => i.to === "/ipo")!.end).toBeFalsy();
     expect(items.some((i) => /IPO calendar|All IPOs/.test(i.label))).toBe(false);
   });

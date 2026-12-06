@@ -122,13 +122,13 @@ describe("the all-IPOs view of the IPOs page (task #329)", () => {
     expect(screen.getAllByRole("link", { name: "BLS Polymers" })[0].getAttribute("href")).toBe("/ipo/1849");
   });
   it("the report's back link returns to the view the member came from", () => {
-    expect(backTo({ from: "/ipo?view=all&board=sme" })).toEqual({ to: "/ipo?view=all&board=sme", label: "IPOs: All IPOs since 2020" });
-    expect(backTo({ from: "/ipo" })).toEqual({ to: "/ipo", label: "IPOs: Open and upcoming" });
-    expect(backTo({ from: "/ipo?view=now" }).label).toBe("IPOs: Open and upcoming");
-    expect(backTo(null)).toEqual({ to: "/ipo?view=all", label: "IPOs: All IPOs since 2020" });          // opened directly: the list of every IPO
+    expect(backTo({ from: "/ipo?view=all&board=sme" })).toEqual({ to: "/ipo?view=all&board=sme", label: "IPO: Every IPO since 2020" });
+    expect(backTo({ from: "/ipo" })).toEqual({ to: "/ipo", label: "IPO: Open and upcoming" });
+    expect(backTo({ from: "/ipo?view=now" }).label).toBe("IPO: Open and upcoming");
+    expect(backTo(null)).toEqual({ to: "/ipo?view=all", label: "IPO: Every IPO since 2020" });          // opened directly: the list of every IPO
     expect(backTo({ from: "https://elsewhere.example/ipo" }).to).toBe("/ipo?view=all");                  // only an address on this page
     at("/ipo/1849", { from: "/ipo?view=now" });
-    expect(screen.getByRole("link", { name: "← IPOs: Open and upcoming" }).getAttribute("href")).toBe("/ipo?view=now");
+    expect(screen.getByRole("link", { name: "← IPO: Open and upcoming" }).getAttribute("href")).toBe("/ipo?view=now");
   });
   it("lists the issue, links to its report and uses no advice words", () => {
     at("/ipo?view=all");

@@ -32,7 +32,7 @@ async def build(conn, user_id, symbols: List[str], today: date, site_url: str) -
     if results:
         out += ["RESULTS THIS WEEK"] + [f"  {r['item_date']:%a %d %b}  {r['symbol'] or r['company']}  {r['period'] or ''}".rstrip() for r in results] + [""]
     if ipos:
-        out += ["IPOs OPEN OR OPENING"] + [f"  {r['name']}: {r['open_date']:%d %b} to {r['close_date']:%d %b}" + (f", up to ₹{float(r['price_high']):,.0f}, lot {r['lot_size']}" if r["price_high"] and r["lot_size"] else "") for r in ipos] + [""]
+        out += ["IPO: OPEN OR OPENING"] + [f"  {r['name']}: {r['open_date']:%d %b} to {r['close_date']:%d %b}" + (f", up to ₹{float(r['price_high']):,.0f}, lot {r['lot_size']}" if r["price_high"] and r["lot_size"] else "") for r in ipos] + [""]
     if moves:
         out += ["YOUR BIGGEST MOVERS"] + [f"  {r['symbol']:<12} {float(r['change_pct']):+.1f}% today" for r in moves] + [""]
     out += [f"Open your dashboard: {site_url}/dashboard", "", "You get this because you switched on the weekly email. Turn it off in Account → Appearance. Information only, not investment advice.", "", "FinLit Ventures"]

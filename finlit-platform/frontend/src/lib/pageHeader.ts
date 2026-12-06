@@ -5,15 +5,15 @@ import { MORE, PRICING, SECTIONS, type NavItem } from "./nav";
 /** Short names for the buttons ("Advanced screener", not "Advanced stock screener"). Anything not listed uses its menu name. */
 const SHORT: Record<string, string> = {
   "/screener": "Stock screener", "/advanced-score-screener": "Advanced screener", "/query-builder": "Query builder",
-  "/fund-score-screener": "Fund screener", "/research": "Company report", "/compare": "Compare", "/prism": "FinLit Prism", "/outlook": "Forecasting",
+  "/fund-score-screener": "Mutual Fund Score screener", "/research": "Company report", "/compare": "Compare", "/prism": "FinLit Prism", "/outlook": "Forecasting",
   "/premium/report": "Premium reports", "/eps-calculator": "P/E, EPS & PEG calculator", "/dcf": "DCF calculator", "/sip-calculator": "SIP calculator", "/xirr-calculator": "XIRR calculator",
   "/graphs": "Chart builder", "/graphs/advanced": "Correlation charts", "/fii-dii": "FII & DII", "/macro": "India economy",
-  "/results": "Results", "/results/quarter": "Results", "/ipo": "IPOs", "/news": "News & filings", "/news/journal": "News Journal",
+  "/results": "Results", "/results/quarter": "Results", "/ipo": "IPO", "/news": "News & filings", "/news/journal": "News Journal",
   "/funds/screener": "MF screener", "/funds": "Mutual funds", "/etfs": "ETFs", "/holdings": "Equity portfolio", "/mf-portfolio": "MF portfolio", "/etf-portfolio": "ETF portfolio", "/watchlist": "Watchlists",
 };
 /** Pages that exist but are not in the menus. */
 const EXTRA: Record<string, string> = {
-  "/fund-score-screener": "Fund score screener", "/funds/compare": "Fund compare", "/funds/insights": "Fund trends", "/etfs/compare": "Compare ETFs",
+  "/fund-score-screener": "Mutual Fund Score screener", "/funds/compare": "Mutual fund compare", "/funds/insights": "Mutual fund trends", "/etfs/compare": "Compare ETFs",
   "/etfs/compare-index-funds": "ETF vs index fund", "/plans": "Plans", "/faq": "FAQs", "/methodology/mf-score": "What the score means",
   "/premium": "Gold dashboards", "/account": "Account", "/portfolio": "Portfolio report", "/leadership-label": "Leadership label",
 };
@@ -51,7 +51,7 @@ export function pageNameFor(pathname: string): string {
   const exact = ALL.find((x) => x.to === b);
   if (exact) return exact.label;
   if (b in EXTRA) return EXTRA[b];
-  const dyn: [RegExp, string][] = [[/^\/stocks\/[^/]+$/, "Company report"], [/^\/prism\/[^/]+$/, "Prism report"], [/^\/outlook\/[^/]+$/, "Outlook"], [/^\/funds\/[^/]+$/, "Fund page"],
+  const dyn: [RegExp, string][] = [[/^\/stocks\/[^/]+$/, "Company report"], [/^\/prism\/[^/]+$/, "Prism report"], [/^\/outlook\/[^/]+$/, "Outlook"], [/^\/funds\/[^/]+$/, "Mutual fund page"],
     [/^\/etfs\/[^/]+$/, "ETF page"], [/^\/premium\/report\/[^/]+$/, "Premium report"], [/^\/sectors\/[^/]+$/, "Sector page"], [/^\/blog\/[^/]+$/, "Blog article"], [/^\/forum(\/.*)?$/, "Discussion forums"],
     [/^\/graphs\/advanced\/[^/]+$/, "Correlation charts"], [/^\/account(\/.*)?$/, "Account"], [/^\/legal\/[^/]+$/, "Legal"]];
   for (const [re, name] of dyn) if (re.test(b)) return name;

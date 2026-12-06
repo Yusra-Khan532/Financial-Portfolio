@@ -91,14 +91,14 @@ describe("1-2. order, hero and how to use", () => {
     ]);
   });
 
-  it("the hero: eyebrow, title, description, quick links incl. SIP Calculator, and Import My Funds", async () => {
+  it("the hero: eyebrow, title, description, quick links incl. SIP Calculator, and Import my mutual funds", async () => {
     await page("135106,122639");
     const hero = document.querySelector(".fcx-hero") as HTMLElement;
     expect(hero.textContent).toContain("Mutual funds · side by side");
     expect(hero.textContent).toContain("Understand performance, risk, consistency and fund quality in one place.");
     const links = within(hero).getAllByRole("link").map((a) => a.getAttribute("href"));
     expect(links).toEqual(expect.arrayContaining(["/fund-score-screener", "/funds/compare", "/etfs", "/sip-calculator", "/mf-portfolio?tab=import"]));
-    expect(within(hero).getByRole("link", { name: /Import My Funds/ }).getAttribute("href")).toBe("/mf-portfolio?tab=import");
+    expect(within(hero).getByRole("link", { name: /Import my mutual funds/ }).getAttribute("href")).toBe("/mf-portfolio?tab=import");
   });
 
   it("what is this & how to use: five steps, open at first, and it stays closed once closed", async () => {

@@ -218,7 +218,7 @@ export const AREAS = [
       "pie"
      ],
      [
-      "Fund screener",
+      "Mutual fund screener",
       "Category, cost, size, risk",
       "filter"
      ],
@@ -1338,7 +1338,7 @@ export const AREAS = [
    ],
    [
     "ipo",
-    "IPOs",
+    "IPO",
     "Free",
     "Every IPO from opening day to listing, with times subscribed and how close GMP came.",
     [
@@ -1628,7 +1628,7 @@ export const AREAS = [
       "building"
      ],
      [
-      "Fund data",
+      "Mutual fund data",
       "Right in your chat",
       "pie"
      ],
@@ -1929,7 +1929,7 @@ export const PLANS = {
        "ao": ""
       },
       {
-       "n": "Fund screener and fund comparison",
+       "n": "Mutual fund screener and comparison",
        "line": "Filter by category, cost and risk; compare funds head to head",
        "v": [
         "N",
@@ -2514,7 +2514,7 @@ export const PLANS = {
      "usp": false,
      "v": [
       "N",
-      "Funds only",
+      "Mutual funds & ETFs only",
       "Equity only",
       "Full",
       "Full",
@@ -2693,7 +2693,7 @@ export const PLANS = {
      "subs": []
     },
     {
-     "n": "IPOs",
+     "n": "IPO",
      "line": "Every IPO from opening day to listing, with times subscribed and how close GMP came.",
      "k": "Opening day to listing · subscription, GMP",
      "added": null,
@@ -2887,7 +2887,7 @@ export const CLIPS = {
  "FII & DII flows and India economy": "/landing/golive/clips/fii-dii-flows-and-india-economy.mp4",
  "Results": "/landing/golive/clips/results.mp4",
  "Concall monitor": "/landing/golive/clips/concall-monitor.mp4",
- "IPOs": "/landing/golive/clips/ipos.mp4",
+ "IPO": "/landing/golive/clips/ipos.mp4",
  "News & filings": "/landing/golive/clips/news-filings.mp4",
  "Glossary & guides": "/landing/golive/clips/glossary-guides.mp4",
  "Insights & blog": "/landing/golive/clips/insights-blog.mp4",

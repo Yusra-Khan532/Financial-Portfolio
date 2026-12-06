@@ -33,7 +33,7 @@ def test_ipo_days_and_results_become_all_day_events_with_stable_ids():
     assert len(res) == 1 and "SUMMARY:Results: Infosys" in res[0] and "UID:result-INFY-20261210@finlit" in res[0]
     cal = cf.calendar(evs + res)
     assert cal.startswith("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n") and cal.endswith("END:VCALENDAR\r\n") and cal.count("BEGIN:VEVENT") == 4
-    assert "X-WR-CALNAME:FinLit: IPOs and your results" in cal
+    assert "X-WR-CALNAME:FinLit: IPO and your results" in cal   # task #544: IPO, never IPOs
 
 
 def test_the_google_link_subscribes_in_the_sign_up_account():

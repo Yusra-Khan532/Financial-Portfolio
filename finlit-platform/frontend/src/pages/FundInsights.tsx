@@ -20,11 +20,11 @@ import { ChartZoom } from "../components/ChartZoom";
 const LEAD = "Where India's fund money sits and where it moved last month, from AMFI's monthly report.";
 
 const Head = () => (
-  <PageHeader wrap plan="free" title="Fund industry trends" art="chart" links={["/funds", "/fund-score-screener", "/etfs"]} description={LEAD} />
+  <PageHeader wrap plan="free" title="Mutual fund industry trends" art="chart" links={["/funds", "/fund-score-screener", "/etfs"]} description={LEAD} />
 );
 
 export function FundInsightsPage() {
-  useDocTitle("Fund industry trends", "India's mutual fund industry month by month from AMFI's monthly category report: total assets, net flows by category, the equity/debt/hybrid split and folios. Information only.");
+  useDocTitle("Mutual fund industry trends", "India's mutual fund industry month by month from AMFI's monthly category report: total assets, net flows by category, the equity/debt/hybrid split and folios. Information only.");
   const q = useMfInsights();
   const d = q.data;
   return (
