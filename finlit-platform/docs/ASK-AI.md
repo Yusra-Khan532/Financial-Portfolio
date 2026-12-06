@@ -557,3 +557,36 @@ The PDF "Finance and Economics Question Bank" (596 questions in 26 buckets, 10 i
   empty except the PDF's examples: experts write the static ones and live ones are retrieved at build time with their date. Fine-tuning was not run:
   OpenAI's supervised fine-tuning is closed to new users (existing eligible accounts until 15 Dec 2026), and there are no expert gold answers yet.
 - Tests: `backend/tests/test_ask_538.py`, `frontend/src/components/AnswerText538.test.tsx`, `frontend/src/components/admin/AnswerCheck538.test.tsx`.
+
+## Shareholding screen (task #561, 6 Dec 2026)
+
+The team's head-to-head of 6 Dec 2026 asked for lists across an index ("Nifty 50 stocks where MF ownership rose more than 1 pt and FPI fell more
+than 1 pt, Jun to Sep 2026", "Nifty 500 promoter pledge up more than 5 pts", "FII change in Nifty IT stocks"). FinLit stored every company's
+quarterly shareholding, but the AI could read it only one company at a time, so it said it could not produce the list. One read-only tool now
+screens a whole index, through one public route that reads what FinLit already stores (no provider call, no new job):
+
+| Tool | Reads | Gives |
+|---|---|---|
+| `screen_shareholding(index, from?, to?, conditions?, show?, limit?)` (`backend/finlit/ask/holdings.py`) | `GET /api/ownership/screen?index=&from=&to=&where=&show=&limit=` (`backend/finlit/holdings_screen.py`) | The quarters compared; each condition in words; the companies that meet all of them with `[older %, newer %, change in pts]` per holder, the largest move first; how many were checked, matched and not matched; `noData`: every company not checked, grouped by its reason; `acrossTheIndex`: per holder, how many rose, fell or stayed and the median change; `asOf`, `source` and notes |
+
+- **Index**: any list the nightly `indices` job keeps (`index_members`: Nifty 50, Next 50, 100, 200, 500, the midcap and smallcap lists, Bank, IT,
+  Pharma, FMCG, Auto, Metal, PSU Bank, Financial Services, Energy, Realty and the other sector lists), by name or code ("Nifty IT", "bank nifty").
+  FinLit keeps today's list only, so the screen runs on today's members and says so (membership at the quarter end is not stored).
+- **Quarters**: "Sep 2026", "2026-09" or "Q2 FY27". Without `to`, the newest quarter at least half the members have filed; without `from`, the
+  quarter before.
+- **Holders**: `promoter`, `fii` (FII/FPI), `dii`, `public`, `government` from the stored `ownership` section (the Ownership section of the company
+  page); `pledge` (% of promoter shares pledged) and `lock_in` (% of all shares under lock-in) from `ownership_insights.extra.structure`, the
+  provider's ownership structure kept by the nightly `ownership-insights` job. Pledge and lock-in are two separate figures, so a lock-in (for
+  example a strategic investor's after a share issue) is never counted as a pledge; non-disposal undertakings and other encumbrances are not in
+  FinLit's data and are never counted.
+- **Mutual funds alone are not stored**: FinLit keeps the filings' domestic institutions total (DII: mutual funds, insurers, banks, pension
+  funds). A condition on `mf` is listed under `notApplied` with the reason, the DII figure is shown under its own name, and the tool's note tells
+  the model never to put DII under a mutual fund label.
+- **Blanks say why, never 0**: "no filing / new listing: first filing Sep 2026", "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)",
+  "no shareholding filing in FinLit's data yet", "pledge and lock-in figures not fetched for this company yet" (or the provider's reason kept by the
+  ownership job). A category a company's filings never show (no promoter group, as at ITC) is 0% of the filing, a real figure.
+- **Routing**: a question about ownership moves across many companies (`routing._HOLDINGS` with an index or list word) is the kind `holdings`;
+  "MF ownership rose" there names a holder, so it is not a fund question. The note names `screen_shareholding` first, then NSE, BSE, Trendlyne
+  and Moneycontrol.
+- The tool list changed once, on purpose (`test_ask_sectors.TOOLS_SHA256`); the system prompt is unchanged.
+- Tests: `backend/tests/test_holdings_screen_561.py` (fixture: six Nifty 50 companies' last six quarters, read from the live site on 6 Dec 2026).

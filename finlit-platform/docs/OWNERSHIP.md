@@ -37,3 +37,9 @@ Per field: shareholders, pledge, share count, lock-in come from `ownershipStruct
 ## Page rules kept from the handover
 
 Group colours are the five fixed hexes; everything else uses the design tokens. Tone is icon plus word. Bought/Sold only when the share count for the two filings is known and moved less than 0.5%; otherwise Up/Down with a note; a missing count says so. Every chart label is page text (no text inside an SVG). Line charts: own y-scale, at least 4 pts tall, 8% padding, ticks every 1, 2, 5 or 10 (first step with at most four), hollow start dot, filled end dot, Government not charted (the note gives its share). No buy, sell or hold calls. Code: `frontend/src/stock/own/`, `frontend/src/lib/ownView.ts`.
+
+## Across an index (task #561)
+
+`GET /api/ownership/screen` (`backend/finlit/holdings_screen.py`) screens an index's members by the quarter-on-quarter change in promoter, FII/FPI,
+DII, public and government holdings (the stored `ownership` section) and in promoter pledge and lock-in (`ownership_insights.extra.structure`), for
+FinLit AI's `screen_shareholding` tool. It reads only what is stored here; see docs/ASK-AI.md "Shareholding screen".
