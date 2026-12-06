@@ -12,6 +12,11 @@ Part 22 (source adapters) adds the Console's World sources tab, administrators o
     PUT  /api/world/admin/sources/{id}       {"enabled": false} switches a source off (its group is checked again on the next job run, from the
                                              next source); true switches it back on. Kept in the audit log.
     POST /api/world/admin/groups/{grp}/check checks a group now (a resting source is asked too; a switched-off one never)
+
+Part 25 (widget layer) adds, public:
+    GET  /api/world/widgets                  the live widgets' symbol map by slot (strip, board, calendar) from the register's widget rows, the
+                                             TradingView partner referral id (TRADINGVIEW_REFERRAL_ID; unset = TradingView's own links), the script host
+                                             and locale; a widget switched off in the Console is served as off with its reason (world/widgets.py)
 Describes; never advises. Information only, not investment advice.
 """
 from __future__ import annotations
@@ -27,7 +32,7 @@ from pydantic import BaseModel, Field
 
 from ..auth.routes import Ctx, admin_ctx, fail, ip_of
 from ..auth.service import audit, current
-from . import register, resolver
+from . import register, resolver, widgets
 from .adapters import adapter_for
 from .adapters.http import Http
 
@@ -146,6 +151,38 @@ async def status(request: Request) -> Response:
     return Response(content=orjson.dumps(body), media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie"})
 
 
+# ---------------------------------------------------------------- Part 25: the widget layer's configuration (public)
+async def widget_config(request: Request) -> Dict[str, Any]:
+    """The widget rows of the register (the seed in code when the table cannot be read), with the referral id from the server's environment."""
+    store = request.app.state.store
+    try:
+        async with store.pool.acquire() as conn:
+            rows = [dict(r) for r in await conn.fetch("SELECT * FROM world_sources WHERE method = 'widget' AND status <> 'retired'")]
+    except Exception:
+        rows = []
+    if not rows or all(r.get("widget") is None for r in rows):     # table unreadable, or the start-up sync has not written the symbol map yet
+        rows = [r for r in _seed_rows() if r["method"] == "widget"]
+    return widgets.build(rows, DELAY_LABEL, widgets.referral_id(getattr(request.app.state, "settings", None)))
+
+
+@router.get("/widgets")
+async def widget_route(request: Request) -> Response:
+    store = request.app.state.store
+    try:
+        cached = await store.redis.get(widgets.CACHE_KEY)
+    except Exception:
+        cached = None
+    if cached:
+        body = cached if isinstance(cached, bytes) else str(cached).encode()
+    else:
+        body = orjson.dumps(await widget_config(request))
+        try:
+            await store.redis.set(widgets.CACHE_KEY, body, ex=widgets.CACHE_SECONDS)
+        except Exception:
+            pass
+    return Response(content=body, media_type="application/json", headers={"Cache-Control": "public, max-age=300, stale-while-revalidate=600"})
+
+
 # ---------------------------------------------------------------- Part 22: the Console's World sources tab (administrators only)
 
 def _admin_source(r: Dict[str, Any], now: datetime) -> Dict[str, Any]:
@@ -207,7 +244,7 @@ async def admin_switch(sid: str, body: SourceSwitch, request: Request, ctx: Ctx 
         await conn.execute("UPDATE world_groups SET checked_at = NULL WHERE grp = $1", row["grp"])     # checked again on the next run
     await audit(store.pool, ctx.user_id, "world_source_on" if body.enabled else "world_source_off", sid, ip_of(request), note=body.note, group=row["grp"])
     try:
-        await store.redis.delete(CACHE_KEY)
+        await store.redis.delete(CACHE_KEY, widgets.CACHE_KEY)      # the Sources page and (Part 25) the widget layer show the switch at once
     except Exception:
         pass
     return Response(content=orjson.dumps({"id": sid, "enabled": row["enabled"], "group": row["grp"]}), media_type="application/json")
