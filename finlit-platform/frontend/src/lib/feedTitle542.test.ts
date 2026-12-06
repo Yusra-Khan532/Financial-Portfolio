@@ -46,4 +46,12 @@ describe("task #542 item 23: tidyTitle", () => {
   it("a short whole title is never cut", () => {
     expect(headline({ title: "Allotment of 35000 securities pursuant to Non Convertible Securities", category: "Allotment" })).toBe("Allotment of 35000 securities pursuant to Non Convertible Securities");
   });
+  it("a title whose closing quote the exchange cut away loses its opening quote too (seen live on /timeline)", () => {
+    const desc = "'Disclosures under Regulation 29 of SEBI (Substantial acquisition of shares and takeovers) Regulations, 2011 for the sale of shares by the promoter group'";
+    const out = tidyTitle(desc.slice(0, TITLE_CLIP), true);
+    expect(out.startsWith("Disclosures under Regulation 29 of SEBI")).toBe(true);
+    expect(out.endsWith("…")).toBe(true);
+    expect(tidyTitle("'Board meeting outcome'")).toBe("Board meeting outcome");   // a whole quoted title is unchanged
+    expect(tidyTitle("Company's AGM notice")).toBe("Company's AGM notice");         // an apostrophe is never taken for a quote
+  });
 });

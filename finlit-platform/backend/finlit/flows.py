@@ -24,6 +24,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
 from . import flows_sources as S
+from .report_format import day_text   # task #542 item 91: the house date in the data sources panel
 from .auth.routes import NO_STORE, Ctx, admin_ctx, fail, ip_of
 from .auth.service import audit
 from .background import etag_matches
@@ -750,7 +751,7 @@ def notes_for(rows: List[Row], issues: List[str], runs: Dict[str, dict], oi: Opt
     out.append({"id": "fii", "label": "NSDL FPI Monitor: daily trends in FPI investments", "url": "https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
                 "covers": "FII (foreign portfolio investor) cash-market equity purchases, sales and net, stock-exchange route, Rs crore; the all-asset view (debt, hybrid) for the latest day",
                 "status": st, "lastDate": ld,
-                "note": f"{n_fii} sessions from {min((r.d for r in rows if r.fn is not None), default=today).isoformat()}. NSDL compiles the day's provisional figures from the exchanges and revises them as custodians confirm; "
+                "note": f"{n_fii} sessions from {day_text(min((r.d for r in rows if r.fn is not None), default=today))}. NSDL compiles the day's provisional figures from the exchanges and revises them as custodians confirm; "
                         "a day's report is posted in the evening." + run_note("fii") + (f" {len(issues)} day(s) left out by checks." if issues else "")})
     st, ld = source_status(d_last, today, runs.get("dii"))
     if d_last is None and not any(r.dsrc == "manual" for r in rows):
