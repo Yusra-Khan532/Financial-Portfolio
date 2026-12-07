@@ -235,7 +235,8 @@ def fuse(*ranked: Sequence[int], k: int = RRF_K) -> List[Tuple[int, float]]:
     return sorted(score.items(), key=lambda x: -x[1])
 
 
-def _filters(symbols: Optional[Sequence[str]], kinds: Optional[Sequence[str]], since: Optional[Any], start: int) -> Tuple[str, List[Any]]:
+def _filters(symbols: Optional[Sequence[str]], kinds: Optional[Sequence[str]], since: Optional[Any], start: int,
+             until: Optional[Any] = None, links: Optional[Sequence[str]] = None) -> Tuple[str, List[Any]]:
     where, args = [], []
     if symbols:
         args.append([s.upper() for s in symbols])
@@ -246,6 +247,12 @@ def _filters(symbols: Optional[Sequence[str]], kinds: Optional[Sequence[str]], s
     if since:
         args.append(since)
         where.append(f"filed >= ${start + len(args) - 1}")
+    if until:
+        args.append(until)
+        where.append(f"filed <= ${start + len(args) - 1}")
+    if links is not None:
+        args.append(list(links))
+        where.append(f"link = ANY(${start + len(args) - 1})")
     return (" AND " + " AND ".join(where)) if where else "", args
 
 
@@ -281,20 +288,32 @@ async def _keyword(conn: Any, q: str, flt: str, fargs: List[Any]) -> List[int]:
     return [pid for _, pid in scored[:CANDIDATES]]
 
 
+async def latest_links(conn: Any, symbols: Optional[Sequence[str]], kinds: Optional[Sequence[str]]) -> List[str]:
+    """The newest kept document of each company and kind (Multibagg's latest-document-per-group; task #618)."""
+    flt, fargs = _filters(symbols, kinds, None, 1)
+    rows = await conn.fetch(f"SELECT DISTINCT ON (symbol, kind) link FROM document_pages WHERE passages_at IS NOT NULL{flt} "   # nosec B608 - fixed fragments (the filters of _filters), every value bound
+                            "ORDER BY symbol, kind, filed DESC NULLS LAST", *fargs)
+    return [r["link"] for r in rows]
+
+
 async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None, kinds: Optional[Sequence[str]] = None, since: Optional[Any] = None,
-                 k: int = 6, key: str = "", qvec: Optional[np.ndarray] = None) -> Dict[str, Any]:
-    """The best pages for the question across the kept documents: keyword and meaning searches fused, grouped by page, each page whole."""
+                 k: int = 6, key: str = "", qvec: Optional[np.ndarray] = None, until: Optional[Any] = None, latest: bool = False) -> Dict[str, Any]:
+    """The best pages for the question across the kept documents: keyword and meaning searches fused, grouped by page, each page whole.
+    Narrowed first by company, kind of document, filing dates and (latest) the newest document of each company and kind (task #618)."""
     q = (query or "").strip()
     if store is None or not q:
         return {"pages": [], "searched": 0}
-    flt, fargs = _filters(symbols, kinds, since, 2)
     kw: List[int] = []
     dense: List[int] = []
     async with store.pool.acquire() as conn:
+        links = await latest_links(conn, symbols, kinds) if latest else None
+        if links is not None and not links:
+            return {"pages": [], "searched": 0, "keyword": 0, "meaning": 0}
+        flt, fargs = _filters(symbols, kinds, since, 2, until, links)
         kw = await _keyword(conn, q, flt, fargs)
         qv = qvec if qvec is not None else await embed_query(key, q)
         if qv is not None:
-            flt1, fargs1 = _filters(symbols, kinds, since, 1)
+            flt1, fargs1 = _filters(symbols, kinds, since, 1, until, links)
             rows = await conn.fetch(f"SELECT id, emb FROM doc_passages WHERE emb IS NOT NULL{flt1} ORDER BY filed DESC NULLS LAST LIMIT {DENSE_ROWS}", *fargs1)   # nosec B608 - fixed fragments (the filters of _filters, constants), every value bound
             if rows:
                 sims = as_matrix([bytes(r["emb"]) for r in rows]) @ qv
@@ -357,23 +376,49 @@ SOURCE = ("FinLit's Documents: the companies' own results filings, investor pres
           "by FinLit (finlitventures.com/documents)")
 
 
+async def funnel_search(store: Any, query: str, given: Dict[str, Any], key: str = "", k: int = 6,
+                        qvec: Optional[np.ndarray] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """The metadata-first funnel (task #618): the documents the question is about (ask/funnel.py), searched; when nothing matches there, wider
+    one step at a time (the period, then the kind of document; never another company). Returns the pages and what the search was narrowed by."""
+    from . import funnel as FN
+    p = FN.plan(query, given, await FN.known_companies(store))
+    got: Dict[str, Any] = {"pages": [], "searched": 0}
+    used, widened = p, []
+    for step, q in FN.steps(p):
+        if step:
+            widened.append(step)
+        used = q
+        got = await search(store, query, q["symbols"] or None, q["kinds"] or None, q["since"], k=k, key=key, qvec=qvec, until=q["until"],
+                           latest=q["latest"])
+        if got["pages"]:
+            break
+    out = FN.describe(used, widened if got["pages"] else [])
+    out["askedPeriod"] = p.get("period")
+    return got, out
+
+
 async def search_documents(gw: Any, a: Dict[str, Any]) -> Any:
     from ..mcp.tools import Out
     from . import docstore
     store = docstore.store_of(gw)
-    syms = [s.strip().upper() for s in str(a.get("symbols") or a.get("symbol") or "").split(",") if s.strip()][:5]
-    kinds = [a["document"]] if a.get("document") in KINDS else None
     key = str(getattr(getattr(getattr(getattr(gw, "app", None), "state", None), "settings", None), "perplexity_api_key", "") or "")
+    query = str(a.get("query") or "")
     try:
-        got = await search(store, str(a.get("query") or ""), syms or None, kinds, a.get("since"), k=int(a.get("limit") or 6), key=key)
+        got, funnel = await funnel_search(store, query, a, key=key, k=int(a.get("limit") or 6))
     except Exception:
         log.warning("passages: the search failed", exc_info=True)
-        got = {"pages": [], "searched": 0}
+        got, funnel = {"pages": [], "searched": 0}, None
+    period = (funnel or {}).get("askedPeriod")
     notes = ["Each page is the company's own text, as filed. Cite it as [<document>, <filed date>, p.<page>]. A figure is taken from the page, never "
              "worked out from memory."]
+    if funnel and funnel["widened"]:
+        notes.append("Nothing matched within " + ", ".join({"period": f"the period asked ({period})", "document": "the kind of document asked"}[w]
+                                                            for w in funnel["widened"])
+                     + "; these pages are from other documents. Say so in the answer and give each page's own date; never present them as the period asked.")
     if not got["pages"]:
         notes.append("No kept page matches; read_company_document reads a document whole, search_company_filings lists the filings by quarter.")
-    return Out({"query": a.get("query"), "companies": syms or "all", **got}, source=SOURCE, routes=["/documents"], notes=notes)
+    return Out({"query": query, "companies": (funnel or {}).get("companies", "all"), "narrowedBy": funnel, **got}, source=SOURCE, routes=["/documents"],
+               notes=notes)
 
 
 def tool() -> Any:
@@ -383,11 +428,14 @@ def tool() -> Any:
                 "and the two newest annual reports of each company) by keywords and by meaning, and returns the best pages whole, each with its "
                 "document, date and page number. Use it first for anything a company said or disclosed: guidance, segment figures, asset quality, "
                 "orders, capex, management commentary, risks, a number inside a filing; for one company (symbol), a few (symbols) or the whole "
-                "market (neither). Then read_company_document for a whole document if needed.",
+                "market (neither). It narrows first to the documents asked about (company, kind of document, quarter or year, or the latest), read "
+                "from the query when not given, and says when it had to look wider. Then read_company_document for a whole document if needed.",
                 {"query": {"type": "string", "minLength": 2, "maxLength": 300, "description": "What to find, in the words a filing would use"},
                  "symbol": {"type": "string", "maxLength": 24, "description": "One company's NSE symbol"},
                  "symbols": {"type": "string", "maxLength": 130, "description": "Up to 5 NSE symbols, comma separated, to search several companies"},
                  "document": {"type": "string", "enum": list(KINDS), "description": "Only this kind of document"},
+                 "period": {"type": "string", "maxLength": 40, "description": "The quarter or year asked about, as investors write it: Q2 FY27, FY26, "
+                            "H1 FY27, or latest (the newest document of each company and kind). Read from the query when left out"},
                  "since": {"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}$", "description": "Only documents filed on or after this day (YYYY-MM-DD)"},
                  "limit": {"type": "integer", "minimum": 1, "maximum": 10, "default": 6, "description": "How many pages"}},
                 search_documents, ["query"])
@@ -443,17 +491,20 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
         except Exception:
             log.warning("retrieval test: no question for %s p.%s", p["link"], p["page"], exc_info=True)
             continue
-        for mode, key in (("keywords", ""), ("both", perplexity_key)):
+        for mode, key in (("keywords", ""), ("both", perplexity_key), ("funnel", perplexity_key)):
             if mode == "both" and not perplexity_key:
                 continue
-            got = await search(store, question, symbols=[p["symbol"]], k=k, key=key)
+            if mode == "funnel":      # task #618: the company (and any kind or period) read from the question itself, nothing given
+                got, _ = await funnel_search(store, question, {}, key=key, k=k)
+            else:
+                got = await search(store, question, symbols=[p["symbol"]], k=k, key=key)
             pages = [(x["link"], x["page"]) for x in got["pages"]]
             t = res.setdefault(f"{mode}:{p['kind']}", {"asked": 0, "first": 0, "within": 0})
             t["asked"] += 1
             t["first"] += int(bool(pages) and pages[0] == (p["link"], p["page"]))
             t["within"] += int((p["link"], p["page"]) in pages)
     summary = {}
-    for mode in ("keywords", "both"):
+    for mode in ("keywords", "both", "funnel"):
         rows_ = [v for kk, v in res.items() if kk.startswith(mode + ":")]
         asked = sum(v["asked"] for v in rows_)
         if asked:

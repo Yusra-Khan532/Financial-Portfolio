@@ -601,6 +601,26 @@ company's documents (dense and BM25 search, fused, page-cited); FinLit AI read a
   of document, with keywords alone and with meaning (Multibagg reports 56% page accuracy at 30).
 - Tests: `backend/tests/test_ask_615.py`.
 
+## The metadata-first document funnel (task #618, the owner, 7 Dec 2026)
+
+The owner: "search the financial document funnel from web it can help a lot set it with ours ... make all everything perfect combinely". The
+research (Multibagg's engineering notes, the financial-RAG papers) agrees: narrow to the right documents by their metadata BEFORE searching text,
+so a page from the wrong quarter or the wrong company never reaches an answer.
+
+- **Reading the question** (`ask/funnel.py`, pure, tested): the company (an NSE symbol as a word, or the filed name: "HDFC Bank", "Larsen &
+  Toubro" / "Larsen and Toubro"; never a finance acronym such as EPS or PAT, never a plain word such as "reliance on debt"), the kind of document
+  (concall / earnings call / transcript, presentation / deck, annual report / AR, results filing, investor day) and the period in the Indian fiscal
+  year (Q2 FY27, Q2FY27, 2QFY27, "second quarter of FY 2026-27", H1 FY27, FY26, 2025-26) or "latest" / "last quarter" / "most recent".
+- **A period is a filing window**: a quarter's documents are filed within 80 days of its end (95 for the fourth quarter), a year's documents from
+  its second quarter to its annual report (about 200 days after the year ends); the annual report OF a year is the one filed after it ends.
+  "Latest" is the newest document of each company and kind (Multibagg's latest-document-per-group).
+- **What the model passes wins** (`symbol`, `symbols`, `document`, `period`, `since`); what it leaves out is read from the query.
+- **Widening**: when nothing matches, the period is dropped, then the kind of document; never the company. The tool returns `narrowedBy`
+  (companies, document, period, filing window, latest only, where each came from, what was widened) and, when it widened, a note that the pages
+  are from other documents and must never be presented as the period asked.
+- **The retrieval test** gains a `funnel` mode: the company (and any kind or period) read from the generated question, nothing given.
+- Tests: `backend/tests/test_ask_618.py`.
+
 ## FinLit AI reads every FinLit page (task #614, the owner, 7 Dec 2026)
 
 The owner: "our finlit AI not covering lot of pages on our website also as i tested now it didn't even read result page ... please solve these kind
