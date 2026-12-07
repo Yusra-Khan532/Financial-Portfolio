@@ -1206,6 +1206,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_dh.add_argument("--limit", type=int, default=300, help="filings read in this run")
     p_dh.add_argument("--max-minutes", type=float, default=25.0, help="start no new filing after this many minutes; the next run continues")
     p_dh.add_argument("symbols", nargs="*", help="only these companies")
+    p_di = sub.add_parser("index-documents", help="FinLit AI's document search (task #615; finlit/ask/passages.py): passages of every kept document, then their meaning (Perplexity embeddings)")
+    p_di.add_argument("--limit", type=int, default=400, help="documents indexed and embedded in this run")
+    p_di.add_argument("--max-minutes", type=float, default=25.0, help="stop after this many minutes; the next run continues")
+    p_de = sub.add_parser("eval-doc-search", help="the document search's retrieval test (task #615): questions written for sampled pages, then how often the search finds that page")
+    p_de.add_argument("--sample", type=int, default=60, help="pages tested")
     p_oi = sub.add_parser("refresh-ownership", help="nightly: ownership insights of every company (docs/OWNERSHIP.md): a row from the stored shareholding, then the premium filing details (shareholders, pledge, share count, lock-in, named holders) for the companies that lack them, bounded")
     p_oi.add_argument("--max-minutes", type=float, default=20.0, help="start no new premium call after this many minutes")
     p_oi.add_argument("--limit", type=int, default=120, help="premium calls per run")
@@ -2061,6 +2066,18 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             res = await dochistory.run(store, limit=args.limit, max_minutes=args.max_minutes, symbols=[x.upper() for x in args.symbols] or None)
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "index-documents":
+            from .ask import passages
+            from .mf import record_run
+            res = await passages.run(store, getattr(settings, "perplexity_api_key", ""), max_minutes=args.max_minutes, limit=args.limit)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "eval-doc-search":
+            from .ask import passages
+            res = await passages.evaluate(store, settings.anthropic_api_key, getattr(settings, "perplexity_api_key", ""), n=args.sample)
+            print(json.dumps(res, default=str)[:6000])
             return 0
         if args.cmd == "refresh-ownership":
             from . import ownership_insights

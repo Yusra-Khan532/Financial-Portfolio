@@ -579,6 +579,28 @@ answer while it was being written; and the panel stopped every answer at 120 s.
   words, 4 sections, 20-word points) are gone. Follow-ups keep up to 6,000 characters of each earlier answer.
 - Tests: `backend/tests/test_ask_613.py`, `frontend/src/components/AskDepth613.test.tsx`, `src/lib/askAi349.test.ts`.
 
+## Search every company document by keywords and meaning (task #615, the owner, 7 Dec 2026)
+
+The owner: "see as multibag has its proper strategies ... what about multibag strategies". Multibagg answers from passages found across all of a
+company's documents (dense and BM25 search, fused, page-cited); FinLit AI read at most three whole documents a question.
+
+- **Passages** (`ask/passages.py`, migration 195 `doc_passages`): every page of every kept document (`document_pages`: 8 quarters of results
+  filings, presentations and transcripts, the two newest annual reports), a long page in parts at paragraph breaks; made the moment a document is
+  kept (`docstore.put_pages`) and by the `doc-index` job for the rest. A passage goes when its document is pruned.
+- **Keywords**: Postgres full text; the passages holding any of the question's words, scored by the rarity of each word (BM25's idf, Multibagg's
+  lesson: without it "quarter" weighs as much as "GNPA"), a passage holding them all first.
+- **Meaning**: Perplexity's contextual embeddings (`pplx-embed-v2-context-0.6b`, each passage embedded in its document's context, 1,024 signed
+  bytes, $0.02 per million tokens) filled by the `doc-index` job (hourly, resumable), the question embedded as a query; cosine in numpy over the
+  company's passages. Without `PERPLEXITY_API_KEY` keywords answer alone.
+- **Fusion and pages**: the best 30 of each, reciprocal rank fusion, grouped by page; the best pages whole (a table stays whole) with document,
+  date, page, link and what found them.
+- **The tool** `search_documents(query, symbol | symbols, document, since, limit)`: first for anything a company said or disclosed; then
+  `read_company_document` for a whole document. "Read on FinLit" links the Documents page.
+- **The retrieval test** (`python -m finlit.worker eval-doc-search --sample 60`): Multibagg's page-hit test: pages a sixth, a half and five sixths
+  into each document, a question each page answers written by Claude, then how often the search returns that page first and within 6, by kind
+  of document, with keywords alone and with meaning (Multibagg reports 56% page accuracy at 30).
+- Tests: `backend/tests/test_ask_615.py`.
+
 ## FinLit AI reads every FinLit page (task #614, the owner, 7 Dec 2026)
 
 The owner: "our finlit AI not covering lot of pages on our website also as i tested now it didn't even read result page ... please solve these kind

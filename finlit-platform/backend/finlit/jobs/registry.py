@@ -489,6 +489,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "quarters) and read once each from the exchange archive, new filings first, then the largest companies; one request at a time with a "
                  "pause, robots.txt obeyed; starts only 21:30 to 08:30 IST and at weekends; ends its run at once when another job or a deploy waits for "
                  "it; stops downloading at 78% disk; resumable (progress: /api/jobs/doc-history)"),
+        # task #615: FinLit AI's document search (finlit/ask/passages.py). Light: database work and short calls to Perplexity's embeddings; runs
+        # round the clock in short runs, so a document kept by FinLit AI, the Concall Monitor, Discovery or doc-history is searchable by meaning soon
+        Job("doc-index", ("index-documents", "--max-minutes", "20", "--limit", "400"), cls="light", priority=60, max_runtime_min=30, weight_mb=200,
+            stall_min=15, interval_min=60, sla=Sla("hours", 12), resumable=True, catchup=True, max_attempts=5, probe="doc-index", min_gap_min=30,
+            what="FinLit AI's document search (task #615): every kept document (results filings, presentations, call transcripts, annual reports) "
+                 "split into page passages searchable by keyword, then each passage's meaning from Perplexity's contextual embeddings "
+                 "(pplx-embed-v2-context-0.6b, about $0.02 per million words of text; skipped until the Perplexity key is set); newest documents first; resumable"),
         Job("news-sentiment", ("score-sentiment", "--max-minutes", "30", "--limit", "40000"), cls="bulk", priority=44, max_runtime_min=40, weight_mb=350,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5,
             what="News sentiment (task #365): scores every news item and exchange filing not scored yet with the financial-news language model "
