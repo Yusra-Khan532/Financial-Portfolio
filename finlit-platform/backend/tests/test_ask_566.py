@@ -113,7 +113,7 @@ def test_the_answer_check_takes_the_iris_set():
     assert check.StartIn(style="v1", qset="iris").qset == "iris"
     with pytest.raises(Exception):
         check.StartIn(style="v1", qset="iris2")
-    mig = (Path(__file__).resolve().parents[1] / "finlit" / "migrations" / "175_ask_check_iris.sql").read_text()
+    mig = (Path(__file__).resolve().parents[1] / "finlit" / "migrations" / "184_ask_check_iris.sql").read_text()
     assert "'fixed', 'bank', 'iris'" in mig and "DROP CONSTRAINT IF EXISTS ask_check_runs_qset_check" in mig
 
 
