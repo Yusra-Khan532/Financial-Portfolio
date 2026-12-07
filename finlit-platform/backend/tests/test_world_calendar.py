@@ -3,6 +3,7 @@
 summer-time change (stored in UTC, shown in IST), FinLit's catalogue (importance, driver, event type, India angle), the forecast cell and the reason
 beside every blank, the merge (an editor's values are never overwritten, a Nasdaq row for an official meeting fills it), the job (release windows,
 the full read, a source that fails), and the routes (behind the world_desk switch; the Console's editor and yearly import)."""
+import asyncio
 import json
 import time
 from datetime import date, datetime, timedelta, timezone
@@ -213,7 +214,12 @@ def test_register_topics_and_the_job():
     assert job.sla.kind == "hours" and "world-calendar" in LIMIT_POLICY and LIMIT_POLICY["world-calendar"].startswith("deadline:")
     from finlit.jobs import probes
     assert "world-calendar" in probes.build(None)
-    assert C.UA.startswith("FinLit/1.0 (+https://finlitventures.com")
+    assert C.UA == "FinLit/1.0 (+https://finlitventures.com; market data)"
+    h = C.make_http()      # the job's own client: every request names FinLit in the product/version form
+    try:
+        assert h.client.headers["User-Agent"] == C.UA
+    finally:
+        asyncio.run(h.close())
 
 
 # ------------------------------------------------------------------------------------------------ the store: merge, fold, editors, release windows

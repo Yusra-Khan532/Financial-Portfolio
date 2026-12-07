@@ -39,7 +39,7 @@ Rules every part obeys:
 | 5 | GDELT coverage and tone (bulk files plus `lab-global-tone`) | S | 0 | 2 | To do |
 | 6 | Global Desk: feed, filters, reading pane, story pages (6a, 6b) | L | 1a | 3, 4 | To do |
 | 7 | World markets screen | M | 1b | 1, 25, 26 | To do |
-| 8 | Economic calendar and world macro tiles | M | 1b | 1, 2, 25 | To do |
+| 8 | Economic calendar and world macro tiles | M | 1b | 1, 2, 25 | **Done** (task #582) |
 | 9 | Driver library and channel rule base | M | 1a | 2 | To do |
 | 10 | Story impact cards v1 (rule-based): "how this reaches India" | M | 1a | 4, 9 | To do |
 | 11 | India pre-open brief and evening wrap | M | 1b | 1, 6, 8, 10, 25 | To do |
@@ -102,6 +102,10 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D34 | robots.txt (Part 3) | A source read as a web page (OFAC's recent actions, PIB's release pages, the PBoC) is read only where the host's robots.txt lets FinLit's reader in: robots.txt is read once a day per host; a 4xx answer means the host sets no rule; a 5xx or no answer means the page is not read that run. Feeds (RSS, Atom, JSON APIs) are published for readers and are read as they are. The PBoC's robots.txt turns away every reader but one search engine, so `pboc-news` stays planned | 3, 22 |
 | D35 | One item once (Part 3) | `news_items.dedup_hash` is SHA-256 of the publisher's own number where the address does not carry it (`fr:<document number>` for the Federal Register, whose two lists name one document twice; `pib:<PRID>`), or else of the item's address with its tracking parameters and fragment removed; a second answer with the same hash and a new headline from the same source updates the headline. Precision: `minute` where the publisher gives a time, `day` where it gives a date only (shown as the date, never a made-up time); PIB's feed has no dates, so its time comes from each release page ("Posted On"), at most 8 new pages a run. A time in the future is held at the moment it was read. SimHash of the headline is kept for Part 4's clustering. Items are kept 180 days, except one that leads or anchors a story | 3, 4 |
 | D36 | What the public route shows (Part 3) | `GET /api/world/wire`: the headline, the link to the publisher's page, the source's name and credit line, the time, the kind and the linked names; FinLit's own one-line summary only where the AI router (`ai.router.card`, task "card", story id `wire:<id>`) gave one that passed its checks and FinLit's word check, labelled "AI-assisted · not reviewed"; otherwise the facts-only line ("Official release from <source>. Names: …"). At most 6 summaries are asked a run, for items of the last 24 hours, each at most 3 times. At most 3 items from one source in an unfiltered list; headlines flagged as tips are never listed. Open to everyone once the `world_desk` switch is on, to administrators always (404 for anyone else); cached in Redis for a minute under a generation the job moves on when it stores items | 3, 6, 23 |
+| D49 | Where the calendar comes from and how rows merge (Part 8) | The official meeting pages, read by the job once a week: the FOMC calendar (federalreserve.gov), the ECB's meeting calendar and the Bank of Japan's schedule; each meeting is stored at its decision time (14:00 New York, 14:15 Frankfurt, around noon Tokyo with a "no fixed time" note), in UTC, shown in IST. Dates no page gives in a form a script can read (the RBI's MPC, MoSPI, BLS, the global peers' results) are entered by FinLit's editors in Console > World calendar from the official page, one at a time or as a yearly list, each with its source and link. Nasdaq's public economic-calendar JSON gives yesterday and the next 14 days with time, actual, consensus and previous; its Time column is New York time (seen 6 Dec 2026), "24H" means the day with no time. A Nasdaq row for a meeting already held from an official page or an editor fills that row's figures (one row, not two). A value an editor entered is never replaced by a job. Every request names FinLit's reader: "FinLit/1.0 (+https://finlitventures.com; market data)". Official meetings older than 60 days are not stored | 8, 11 |
+| D50 | Importance, category and India angle (Part 8) | FinLit's own catalogue (`world/calendar_data.py`), not the source's star rating: each known release (matched by country and title) carries its importance for India (3 high, 2 medium, 1 low), category, Part 2 driver, event type and a one-line India angle that describes how it reaches India. A release the catalogue does not know is stored at importance 1 with the line "No India angle written for this release yet"; the page shows importance 2 and up by default. The countries in focus are India, the US, the euro area, the UK, Japan and China; the rest sit under "Other countries" | 8, 9, 10 |
+| D51 | The forecast cell and the surprise (Part 8) | In this order: Nasdaq's consensus; else the Cleveland Fed's inflation nowcast (US CPI and PCE); else a survey median an editor entered with its source (the RBI's Survey of Professional Forecasters for Indian rows, the Philadelphia Fed's for US ones); else a dash with its reason. Every figure shows its source and when it was read. Blank actuals and priors show a dash with the reason ("Not released yet", "A speech: no figure", "Due at 18:00 IST; Nasdaq has not shown the figure yet", "Nasdaq gave no figure for this release"). The surprise is the actual against the consensus, or against the prior when there is none, only when both are numbers in the same unit; it is described, never judged | 8, 11 |
+| D52 | The job's rhythm and the macro tiles (Part 8) | `world-calendar` makes a full read in MORNING and AFTER_CLOSE (Nasdaq's 15 days, the meeting pages once a week, the nowcast file once a day); between them its probe wakes it only while a scheduled release is in its 35-minute window with no figure yet, at most every 5 minutes, one small request for that day. A Nasdaq day that does not answer ends the Nasdaq step for that run (partial, never failed). The world macro tiles (US 10-year yield, broad dollar, Fed funds, Brent, gold, rupee) are read from Part 1's store with its sources and reasons, not fetched again. The PMI tile is built from the PMI releases Nasdaq lists (S&P Global's HSBC India, HCOB, RatingDog and US PMIs; ISM; China's NBS), its history kept from the day FinLit began reading. Fed rate odds: a link to the Atlanta Fed's Market Probability Tracker for now; the figures come with Part 26's gauges | 8, 11, 26 |
 
 ## Part 0: what is in place
 
@@ -356,6 +360,46 @@ guarded upload route. The runner never connects to the database and never sees a
   `styles/live-widgets.css` (prefix `lw-`). CSP in `backend/finlit/web.py` (D25), pinned by `tests/test_world_widgets.py`.
 - **Proof**: `backend/tests/test_world_widgets.py`, `frontend/src/components/world/liveWidget571.test.tsx`, screenshots and the page-weight check
   in `docs/tasks/571-checklist.md`.
+
+## Part 8: what is in place
+
+- **The tables**: migration 192 (`backend/finlit/migrations/192_world_calendar.sql`) adds `econ_events` (one row per release or meeting: a
+  stable `key`, `country`, `code` and `title`, `scheduled_at` in UTC with `all_day` and a `time_note`, `importance`, `category`, `driver`,
+  `event_type`, `india_angle`; `actual`, `consensus` and `prior` as the source printed them, with `values_source` and `values_at`; the
+  forecast cell's `forecast`, `forecast_kind` (nowcast or survey), `forecast_source`, `forecast_as_of` and `forecast_url`; `source_id` and
+  `source_url` (a register row), `status` (scheduled, released, cancelled), `edited` and `updated_by`) and `econ_nowcasts` (the Cleveland Fed's
+  CPI and PCE nowcasts by target month and measure, with the day each was made).
+- **The sources** (register rows, Part 0): `nasdaq-econ-calendar`, `fomc-calendar`, `ecb-mpm-calendar`, `boj-mpm-schedule` and
+  `cleveland-fed-nowcast` in use; `rbi-mpc-schedule`, `bls-schedule` and `peer-results-ir` (new topic `calendar-peers`) entered by editors.
+- **The code**: `world/calendar_data.py` (the catalogue, D50: countries, categories, 111 release patterns with importance, driver, event type
+  and India angle, the official meetings with their local decision times, the peers, the macro tiles), `world/calendar.py` (the parsers for
+  Nasdaq's JSON, the three meeting pages and the nowcast file; New York and local times to UTC, tested across both daylight-saving changes; the
+  merge, D49; the forecast cell and blank reasons, D51; the job), `world/calendar_api.py` (the routes below).
+- **The job**: `world-calendar` (`refresh-world-calendar --max-minutes 3`; `jobs/registry.py`: priority 25, 120 MB, limit 6 minutes, MORNING and
+  AFTER_CLOSE plus the release-window probe every 5 minutes, SLA 30 hours; docs/JOBS.md; D52). Measured on the build machine: about 112 MB at
+  its peak and 18 s for a full read. A source that fails is recorded on its register row and the run is partial; the other steps carry on.
+  Freshness dataset `world_calendar` (14 hours, 30 hours late), from the last full read of Nasdaq's calendar.
+- **Routes**: `GET /api/world/calendar?from=&to=` (the events by IST day, each with its importance, category, driver link, India angle, actual,
+  forecast cell, prior, surprise, blank reasons, source and as-of; the countries found; the three tile groups; the sources' state; Redis 2
+  minutes), `GET /api/world/calendar/markers?from=&to=&min=` (high-importance events, one line each, for chart markers). Both open to everyone
+  once the `world_desk` switch is on and to administrators always (403 `desk_closed` for anyone else). Administrators:
+  `GET|POST /api/world/admin/calendar`, `PUT|DELETE /api/world/admin/calendar/{id}` (an editor's row is removed, a source's row is marked
+  cancelled) and `POST /api/world/admin/calendar/import` (a yearly list as CSV, at most 400 rows, checked first, then saved all or nothing);
+  every change audited; titles, angles and notes pass FinLit's word check.
+- **On the page**: `/world/calendar` (`frontend/src/pages/WorldCalendar.tsx`, `lib/worldCalendar.ts`, styles `styles/world-calendar.css`, prefix
+  `wdc-`), no menu entry until Part 6 (D11). Three tile groups: policy meetings (the Fed, ECB, Bank of Japan and RBI: next date in IST, last
+  decision, the Atlanta Fed odds link), business surveys (each PMI's latest reading, its change, above or below 50, a small line of the readings
+  kept, its credit) and world macro, read for India (Part 1's rows with source, delay, as-of, day and week change, the driver link
+  `/world/drivers/<code>` and the India angle). Then the calendar: filters for country, importance and category (kept in the address), a list of
+  each IST day's events (a table on desktop, cards on a phone) or a Monday-to-Sunday week, and a TradingView calendar tab (Part 25's wrapper).
+  Members see the "not open yet" card while the switch is off. Console > World calendar (`components/admin/WorldCalendarAdmin.tsx`): add or
+  edit one event, check and save a yearly list, the rows from yesterday to 13 days ahead with edit and remove or cancel.
+- **Chart markers**: `components/world/EventMarkers.tsx` places the markers route's events on a date range; it is not yet drawn on any chart.
+- **Not yet**: the Fed odds figures (Part 26); PMI history before FinLit began reading; India's activity pulse and the world factors in
+  `macro_indicator_defs`; the NY Fed Staff Nowcast and the Philadelphia Fed survey read by the job (entered by editors for now).
+- **Proof**: `backend/tests/test_world_calendar.py` (recorded answers in `tests/fixtures/world/calendar/`), `frontend/src/pages/WorldCalendar.test.tsx`,
+  `frontend/src/lib/worldCalendar.test.ts`, `frontend/src/components/admin/WorldCalendarAdmin.test.tsx`; `docs/tasks/582-checklist.md` and
+  `docs/tasks/582-shots/`.
 
 ## Lab branch triage (6 Dec 2026)
 
