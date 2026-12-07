@@ -1,0 +1,42 @@
+name: Offload world betas
+# Global Desk Part 24 (finlit-platform/docs/WORLD.md): heavy batch work runs here, on GitHub's free machines, not on the site's server.
+# The server's offload-dispatch job starts this in the NIGHT window (workflow_dispatch, with the run id it recorded); the schedule below is only a
+# backup and stops at once when the server already holds tonight's full results. The runner reads its inputs from a signed, short-lived export
+# address on the site, computes, and posts the results to the site's authenticated, idempotent results route. It never connects to the database.
+# Logs are public: the client prints counts and timings only, and the first step fails this workflow if any offload workflow could print rows.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: The run id the server recorded (empty for a run started by hand)
+        required: false
+        default: ""
+  schedule: [{cron: "41 21 * * *"}]     # 03:11 IST, backup only: the server dispatches at 23:00 IST
+permissions:
+  contents: read
+concurrency: {group: offload-world-betas, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: finlit-platform/backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            finlit-platform/backend/finlit/world/offload
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Lint the offload workflows (counts only in public logs)
+        run: python -m finlit.world.offload.lint
+      - name: Compute world betas and send the results
+        env:
+          OFFLOAD_SECRET: ${{ secrets.OFFLOAD_SECRET }}
+          OFFLOAD_BASE_URL: ${{ vars.FINLIT_SITE_URL }}
+          OFFLOAD_RUN_ID: ${{ github.event.inputs.run_id }}
+        run: python -m finlit.world.offload.client world-betas --runner github --skip-if-fresh-hours 20
