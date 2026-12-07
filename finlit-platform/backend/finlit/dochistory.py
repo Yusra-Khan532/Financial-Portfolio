@@ -34,6 +34,8 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
+from fastapi import Request    # at module level: with "from __future__ import annotations" the route's annotation is looked up here (task #560 fix)
+
 log = logging.getLogger("finlit.dochistory")
 
 JOB = "doc-history"
@@ -596,7 +598,7 @@ async def status(store: Any, today: Optional[date] = None) -> Dict[str, Any]:
 
 # ------------------------------------------------------------------------------------------------ GET /api/jobs/doc-history (public counts)
 def _router() -> Any:
-    from fastapi import APIRouter, Request
+    from fastapi import APIRouter
     from fastapi.responses import Response
 
     from .auth.routes import NO_STORE

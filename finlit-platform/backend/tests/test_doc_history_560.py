@@ -285,6 +285,16 @@ async def test_the_job_finds_reads_and_keeps_8_quarters_and_the_ai_searches_them
         q0 = st["byQuarter"][0]
         assert q0["period"] == d["periods"][0] and q0["Results filing"] == 1 and q0["Call transcript"] == 1
         assert st["failedReasons"][0]["n"] == 1 and st["lastRun"]["kept"] == 12
+
+        # the same counts over HTTP, as the public page serves them (live on 7 Dec the route asked for a "request" query field: a 422)
+        import httpx
+        from fastapi import FastAPI
+        app = FastAPI()
+        app.state.store = store
+        app.include_router(DH.router)
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
+            res = await c.get("/api/jobs/doc-history")
+        assert res.status_code == 200 and res.json()["states"]["kept"] == 12 and res.json()["universe"] == 2
     finally:
         DH._status_cache.clear()
         await _clean(store)
