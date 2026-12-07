@@ -13,6 +13,7 @@ from ..mcp.schema import SYMBOL_SCHEMA, ArgError, clean_symbol, validate
 from ..mcp.server import envelope
 from ..mcp.tools import TOOLS as MCP_TOOLS, Out, Tool
 from . import pages as P
+from . import filings as F    # task #560: a company's filing history, by period
 from . import prism_meaning   # task #382: what each FinLit Prism figure means
 from . import sectors as S   # task #349 PR 5: Sector Pulse and Sector Rotation
 from . import risk as R   # task #563: index and USD/INR series, portfolio risk
@@ -176,6 +177,7 @@ MINE = [
     Tool("get_my_watchlists", "My watchlists", "The names of this member's watchlists on FinLit and the companies in each.", {}, get_my_watchlists),
 ]
 TOOLS: List[Tool] = [*PAGE, *P.TOOLS, *S.TOOLS, *MCP_TOOLS, *MINE, *R.TOOLS]   # P: the other FinLit pages (task #218); S: Sector Pulse and Rotation (task #349); R: risk (task #563)
+TOOLS.insert(TOOLS.index(S.TOOLS[-1]) + 1, F.TOOL)   # task #560: a company's filing history by period
 BY_NAME: Dict[str, Tool] = {t.name: t for t in TOOLS}
 # What the panel says while a tool runs ("Reading RELIANCE's ratios…")
 DOING = {"search_stocks": "Finding the company", "get_stock_quote": "Reading the latest price", "get_batch_quotes": "Reading the latest prices",
@@ -186,7 +188,8 @@ DOING = {"search_stocks": "Finding the company", "get_stock_quote": "Reading the
          "search_funds": "Finding the fund", "get_fund_details": "Reading the fund details", "list_etfs": "Reading the ETF list", "get_etf": "Reading the ETF",
          "get_data_freshness": "Checking how fresh the data is", "get_my_portfolio": "Reading your portfolio", "get_my_funds": "Reading your mutual funds",
          "get_my_watchlists": "Reading your watchlists", "get_company_card": "Reading the company page", "get_finlit_prism": "Reading FinLit Prism",
-         "get_company_section": "Reading the company page", **P.DOING, **S.DOING, **R.DOING}
+         "get_company_section": "Reading the company page", **P.DOING, **S.DOING, **R.DOING,
+         "search_company_filings": "Reading the filing history"}   # task #560
 
 
 # The web, for what FinLit's data does not hold (founder, 18 Nov 2026: answer every question, as Claude does, in a few simple lines). Run by the provider;

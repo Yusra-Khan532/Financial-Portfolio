@@ -151,7 +151,7 @@ async def run(store, limit: int = 300, max_minutes: float = 40.0, symbols: Optio
     except Exception as e:                 # a fault here never stops the run or the presentations' result
         log.exception("discovery: calls and results not read")
         docs = {"error": type(e).__name__, "unreached": 0}
-    try:                                   # kept texts older than 400 days go, a bounded batch per run; a fault never stops the run
+    try:                                   # kept texts older than 800 days go (task #560), a bounded batch per run; a fault never stops the run
         from ..ask import docstore
         pruned = await docstore.prune(store)
     except Exception:

@@ -1,0 +1,68 @@
+{
+ "what": "/markets on load (and after the phone tap or the desktop scroll), measured with Playwright on 6 Dec 2026; bytes are decoded response bodies; API answers came from the live site",
+ "before_main": {
+  "label": "before",
+  "phone": {
+   "requests": 87,
+   "ownScriptBytes": 1133389,
+   "ownOtherBytes": 1185346,
+   "apiRequests": 9,
+   "tradingviewRequests": 0,
+   "tradingviewBytes": 0,
+   "totalBytes": 2680445
+  },
+  "desktop": {
+   "requests": 88,
+   "ownScriptBytes": 1133389,
+   "ownOtherBytes": 1190034,
+   "apiRequests": 9,
+   "tradingviewRequests": 0,
+   "tradingviewBytes": 0,
+   "totalBytes": 2685133,
+   "afterScroll": {
+    "tradingviewRequests": 0,
+    "tradingviewBytes": 0,
+    "hosts": []
+   }
+  }
+ },
+ "after_this_branch": {
+  "label": "after",
+  "phone": {
+   "requests": 89,
+   "ownScriptBytes": 1146503,
+   "ownOtherBytes": 1188762,
+   "apiRequests": 10,
+   "tradingviewRequests": 0,
+   "tradingviewBytes": 0,
+   "totalBytes": 2701180,
+   "afterTap": {
+    "tradingviewRequests": 46,
+    "tradingviewBytes": 221975,
+    "hosts": [
+     "widgets.tradingview-widget.com",
+     "widgetdata.tradingview.com",
+     "s3-symbol-logo.tradingview.com"
+    ]
+   }
+  },
+  "desktop": {
+   "requests": 136,
+   "ownScriptBytes": 1146503,
+   "ownOtherBytes": 1193450,
+   "apiRequests": 10,
+   "tradingviewRequests": 46,
+   "tradingviewBytes": 221975,
+   "totalBytes": 2927843,
+   "afterScroll": {
+    "tradingviewRequests": 46,
+    "tradingviewBytes": 221975,
+    "hosts": [
+     "widgets.tradingview-widget.com",
+     "widgetdata.tradingview.com",
+     "s3-symbol-logo.tradingview.com"
+    ]
+   }
+  }
+ }
+}
