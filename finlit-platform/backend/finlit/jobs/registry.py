@@ -258,6 +258,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "alerts-live": "fixed: members' own alerts only; measured about 3 s",
     "market-mood": "fixed: eight Google News topics, about 100 new headlines scored by the sentiment model; measured about 30 s",
     "world-entities": "deadline: no new Wikidata batch and no GDELT step after --max-minutes 12 (limit 18); each request has 15 s, at least 5 s apart to a host, at most 300 to a host a run; NSE's two rename files through the relay, the dictionary rebuilt from FinLit's own tables (seconds), Wikidata in batches of 100 codes and 80 items (the first nights about 140 queries each until every entity was tried, continuing where the last run stopped; then only entities not read in 30 days; a 429 ends the Wikidata step for that run), one GDELT file of about 2 MB",
+    "world-gdelt": "deadline: no new file and no DOC API call after --max-minutes 5 (limit 10); each request has 15 s, one at a time to a host, at least 1 s apart; per lane (English, translingual) one manifest and at most 4 files a run, newest first, only files from the last 12 hours not counted yet and never one newer than GDELT's manifest names (about 2.5 MB and 4 to 8 MB zipped, streamed to a temporary file and read line by line; measured 0.2 s and 0.3 s of counting a file on 7 Dec 2026); then at most 2 drivers' DOC API timelines (2 calls each, 7 s apart, one 30 s pause after a 429, then the rest wait for the next run)",
     "ai-canary": "deadline: no new provider after --max-minutes 4 (limit 8); one call per enabled provider with its key and model id (8 rows in the table, so at most 8 calls), each with 30 s; with no key set it records 'no provider configured' in a second",
     "world-sources": "deadline: no new group after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host, at most 20 to a host a run; today 1 group (US yields from H.15, the Treasury second; the wire groups moved to world-wire with Part 3), about 2 small downloads, an unchanged feed answers 304",
     "world-wire": "deadline: no new source after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host and at least 1 s apart, at most 20 to a host a run; 23 official sources, each only when its own interval has passed (5 minutes for the RBI, SEBI, PIB, NSE, the Fed, ECB, BoE, BoJ and SEC, 10 to 60 for the rest; at least 15 minutes from 00:00 to 06:00 IST), so a run asks about 8 small feeds (an unchanged one answers 304) plus up to 8 PIB release pages read once each for their time; then linking (at most 400 items against the in-memory dictionary), at most 6 one-line summaries through the AI router (none when no provider is ready) and, once a day, the 180-day prune in batches of 5,000",
@@ -610,6 +611,14 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="Global Desk official wire: the RBI, SEBI, PIB, NSE and BSE, the Fed, US trade and sanctions (Federal Register, USTR, OFAC), "
                  "SEC 8-Ks, EIA, the ECB and European Commission, the Bank of England and GOV.UK, the Bank of Japan, the WTO and PR Newswire, each "
                  "at its own pace, into news_items with their names linked (world/wire.py)"),
+        # Global Desk Part 5 (docs/WORLD.md): GDELT coverage and tone. GDELT writes a file every 15 minutes, so the job reads at that pace; a file
+        # GDELT names before it is up (the translingual one is about an hour behind) is asked again next run, and a missed hour is caught up in
+        # about two runs. Light: files are streamed, never held whole.
+        Job("world-gdelt", ("refresh-world-gdelt", "--max-minutes", "5"), priority=25, max_runtime_min=10, weight_mb=120, interval_min=15,
+            sla=Sla("hours", 2), catchup=False,
+            what="Global Desk coverage and tone (Part 5): GDELT's 15-minute Global Knowledge Graph files, English and translingual, streamed; each "
+                 "article linked to the entities and drivers; articles, outlets and tone per entity, driver and IST day (world_coverage_daily); the "
+                 "DOC API's 90-day context for two drivers a run; the day's India-story organisation names for the world-entities job (world/coverage.py)"),
         Job("world-entities", ("refresh-world-entities", "--max-minutes", "12"), priority=27, max_runtime_min=18, weight_mb=250, windows=(W("NIGHT", 20),),
             sla=Sla("hours", 30),
             what="Global Desk entity dictionary (Part 2): NSE's company rename files, the entities and aliases rebuilt from FinLit's tables and the curated "
