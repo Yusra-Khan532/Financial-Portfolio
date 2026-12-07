@@ -39,7 +39,7 @@ AMFI (no daily equity flow), `archives.nseindia.com` other paths (no cash-market
 * **Two publishers, two dates.** NSE's provisional FII/DII report (NSE, BSE and MSEI together) is dated by the **trade day**. NSDL's daily FPI and DII
   figures are dated by the **reporting day**: the evening report holds the previous session's trades. Each session's figure is NSE's where the
   `nse` step could read it (source `nse`), else NSDL's figure for the same trades, from NSDL's report of the next working day (source `nsdl`),
-  or an administrator's entry (`manual`). NSDL's own figures are kept in `flows_daily.nsdl_*` (migration 185) and filed under their trade session
+  or an administrator's entry (`manual`). NSDL's own figures are kept in `flows_daily.nsdl_*` (migration 186) and filed under their trade session
   at publish time (`flows.align`). A session with neither figure is a gap ("no figure yet", with the reason), never 0, and a window over it has no total.
 * Before this, NSDL rows were filed under NSDL's own date: November 2026 counted 23 Nov twice and lost 26 Nov (FII +1,36,451.24 against NSE's
   +1,35,884). Aligned: FII +1,35,911.86, DII -61,084.83 (two sessions from NSDL).

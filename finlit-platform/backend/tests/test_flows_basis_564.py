@@ -33,7 +33,7 @@ NSDL_NOV = {  # reporting date: (FII net, DII net), NSDL's FPI (stock-exchange r
 
 def recs(kept: bool):
     """flows_daily as stored: NSE's figure where it was read; NSDL's under its reporting date elsewhere. kept = NSDL's own figures are kept beside NSE's
-    (migration 185 and the refill); not kept = as stored before (NSE's figure replaced NSDL's and NSDL's was lost)."""
+    (migration 186 and the refill); not kept = as stored before (NSE's figure replaced NSDL's and NSDL's was lost)."""
     out = {}
     for md, (f, d) in NSDL_NOV.items():
         day = D(2026, int(md[:2]), int(md[3:]))

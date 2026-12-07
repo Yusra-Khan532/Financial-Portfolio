@@ -368,7 +368,7 @@ async def step_fpi(src: Sources, conn, today: date, full: bool) -> dict:
     ends = month_ends(FIRST, today)
     prev_m = ends[-2]
     todo = [e for e in ends[:-2] if full or e.strftime("%Y-%m") not in have]
-    # Task #564: NSDL's own figure for a day whose published figure came from NSE was not kept before migration 185. Those months (from the month
+    # Task #564: NSDL's own figure for a day whose published figure came from NSE was not kept before migration 186. Those months (from the month
     # before the DII report began) are read once more, so NSDL's figure can stand in for every session NSE's report is missing.
     done = set((await get_meta(conn, "nsdl_refilled") or {"months": []})["months"])
     lost = {r["m"] for r in await conn.fetch("SELECT DISTINCT to_char(d, 'YYYY-MM') AS m FROM flows_daily WHERE d >= $1 AND fii_source IN ('nse', 'manual') "
@@ -621,7 +621,7 @@ CASH = "cash market, secondary (exchange) trades only; IPO and QIP allotments ar
 
 
 def _nsdl_leg(r, side: str) -> Optional[Tuple[Optional[float], Optional[float], float]]:
-    """NSDL's own figure on its reporting date r['d']: the kept nsdl_* columns, or, for a row stored before migration 185 with NSDL as its source,
+    """NSDL's own figure on its reporting date r['d']: the kept nsdl_* columns, or, for a row stored before migration 186 with NSDL as its source,
     the published columns (the migration copies them; this only covers a database where it has not run)."""
     n = r.get(f"nsdl_{side}_net")
     if n is not None:
