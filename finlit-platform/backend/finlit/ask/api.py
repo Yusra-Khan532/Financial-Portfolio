@@ -44,6 +44,7 @@ from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's ow
 from . import followup  # task #349 PR 5: follow-ups keep the figures the earlier answers read
 from . import blueprints, shape, variant   # the answer style v2 (blueprints), the shape check, and its console switch
 from . import engine as engines   # Claude, ChatGPT or Perplexity (Console > FinLit AI > Engine)
+from . import depth                # the owner, 7 Dec 2026: answering levels (brief, standard, deep), no 200-word cap
 from . import guard, qbank         # task #538: the team's question bank (the note by bucket, intent and data code) and the secrets guard
 from . import growth               # task #557: a CAGR in the answer is worked out again from the financials tool's own figures
 from . import disclosed            # task #559: "not disclosed" is checked against every page of the three documents
@@ -104,6 +105,8 @@ class AskIn(BaseModel):
     check: bool = False
     # Administrators only (ignored for anyone else): ask one engine on purpose, whatever the Console's switch says (the Answer check does).
     engine: Optional[Literal["claude", "openai", "perplexity"]] = None
+    # The owner, 7 Dec 2026 (ask/depth.py): the member's answer level, from the panel's Auto / Brief / Detailed and Go deeper. Auto lets the question decide.
+    depth: Optional[Literal["auto", "brief", "standard", "deep"]] = None
 
     @model_validator(mode="after")
     def by_kind(self) -> "AskIn":
@@ -185,7 +188,9 @@ def cache_key(model: str, ctx: Ctx, body: AskIn) -> str:
     q = re.sub(r"\s+", " ", (service.summary_question(body.symbol or "") if body.kind == "summary" else body.question).strip().lower())
     h = hashlib.sha256(f"{q}|{body.symbol or ''}".encode()).hexdigest()[:32]
     kind = "summary:" if body.kind == "summary" else ""
-    return f"ask:answer:{kind}{model}:{plan_key(ctx)}:{datetime.now(service.IST).date().isoformat()}:{h}"
+    # the owner, 7 Dec 2026 (ask/depth.py): an answer level the member chose is its own answer; Auto keeps the key it always had
+    level = f":L{body.depth}" if body.depth in depth.LEVELS else ""
+    return f"ask:answer:{kind}{model}{level}:{plan_key(ctx)}:{datetime.now(service.IST).date().isoformat()}:{h}"
 
 
 async def subject_of(gw, body: "AskIn", question: str, kind: str, until: float) -> Tuple[List[str], Optional[str]]:
@@ -331,7 +336,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             yield sse("meta", {**quota.status(cap, n, month), "cached": True, **({"subject": subj} if subj else {})})
             yield sse("text", {"text": cached["text"]})
             yield sse("done", {"disclaimer": service.disclaimer_for((subj or {}).get("kind")), "sources": cached.get("tools", []), "pages": cached.get("pages", []),
-                               "engine": cached.get("engine") or eng, **({"figures": cached["figures"]} if cached.get("figures") else {})})
+                               "engine": cached.get("engine") or eng, **({"level": cached["level"]} if cached.get("level") else {}),
+                               **({"figures": cached["figures"]} if cached.get("figures") else {})})
             mem = cached.get("memory")              # task #349 PR 3: a replay is kept too, with the figures the first answer read
             if kind == "question" and isinstance(mem, dict) and isinstance(mem.get("topic"), list):
                 memory.keep(store.pool, ctx, question=question, result={"text": cached["text"], "stop": "end_turn"}, topic=mem["topic"],
@@ -586,14 +592,18 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             # the note says what that label needs: the intent's must and must-not, the freshness rule, the depth, the bucket's sources, an example.
             # A short follow-up ("and last year?") is labelled with the question before it. Not for a greeting or "what's new in my holdings".
             label = None
+            # The owner, 7 Dec 2026: the answering level (ask/depth.py): the member's choice, else the question's words, its kind and its weight.
+            level = depth.level_of(question, shape_kind, heavy=service.heavy(question, len(set(want))), chosen=body.depth) if kind == "question" else None
             if kind == "question" and wn is None and shape_kind != "greeting":
                 prior = next((t.content for t in reversed(body.history) if t.role == "user"), "") if body.history and len(question.split()) < 8 else ""
                 label = qbank.classify(f"{prior} {question}".strip() if prior else question)
                 if prior:
                     label.refusal = qbank.refusal_of(question)          # a refusal is read from the new words only
-                note = (note + "\n" if note else "") + qbank.note(label, kinds, question)
+                note = (note + "\n" if note else "") + qbank.note(label, kinds, question, level=level or "standard")
             if v2 and shape_kind:            # answer style v2: the shape of the answer for this kind of question (ask/blueprints.py)
-                note = (note + "\n" if note else "") + blueprints.blueprint(shape_kind)
+                note = (note + "\n" if note else "") + blueprints.blueprint(shape_kind, level or "standard")
+            if level:                        # the level's shape and reading plan, after the cached prefix (ask/depth.py)
+                note = (note + "\n" if note else "") + depth.note(level)
             extra_reads = [("get_news_and_filings", feed_args, feed)] if feed and not feed.get("error") else []
             if prev:
                 # Task #349 PR 3: what changed since the earlier answer, worked out without a model from what was read just now (the cards, the
@@ -624,16 +634,20 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 service.with_prefetches(messages, [(n, a, x) for (n, a), x in reads])
             # task #558: a heavy question (several companies or periods, a bridge, a reconciliation, a comparison, a stress test) gets more time and rounds
             budget = service.normal() if kind == "summary" else service.budget_for(question, len(set(want)))
+            effort = st.ask_effort_v2 if v2 else st.ask_effort
+            room = None
+            if level:                        # the level's time (writing may finish past the deadline), room and thinking
+                budget, room, effort = depth.budget(level, budget), depth.max_tokens(level, st), depth.effort(level, effort)
             if budget.heavy:
                 log.info("ask: a heavy question: %ss and %d tool rounds", int(budget.deadline), budget.rounds)
-            result = await engines.answer(eng, st, cfg, gw, messages, emit, prefetched, st.ask_effort_v2 if v2 else st.ask_effort, client_for,
-                                          budget=budget, spent=spent)
+            log.info("ask: level=%s deadline=%ss write_until=%ss room=%s effort=%s", level, int(budget.deadline), int(budget.write_until), room, effort)
+            result = await engines.answer(eng, st, cfg, gw, messages, emit, prefetched, effort, client_for, budget=budget, spent=spent, max_tokens=room)
             if kind == "summary":
                 result = await stance_checked(result, messages, gw, emit)
             else:
                 result = await disclosed_checked(result, messages, gw, emit, question, want)
                 result = await growth_checked(result, messages, gw, emit, question, want)
-            return {"result": result, "want": want, "named": named, "page": page, "kinds": kinds, "messages": messages, "shapeKind": shape_kind,
+            return {"result": result, "want": want, "named": named, "page": page, "kinds": kinds, "messages": messages, "shapeKind": shape_kind, "level": level,
                     "bank": label.as_dict() if label else None,
                     "cards": [(card_tool, {"symbol": s}, g) for s, g in zip(want[:2], got)] + extra_reads, "wnFigures": wn_figures}
 
@@ -701,6 +715,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             return
         assert result is not None
         shape_kind = done_.get("shapeKind")
+        level = done_.get("level")
         if result["text"]:                   # task #610: web sources as tidy links (no brackets around them, no tracking parameters), for every answer
             linked = shape.clean_links(result["text"])
             if linked != result["text"]:
@@ -713,12 +728,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 yield sse("replace", {"text": tidied})
         m = shape.measure(result["text"] or "")
         log.info("ask shape: style=%s kind=%s words=%s sections=%s points=%s figures=%s cited=%s problems=%s", "v2" if v2 else "v1", shape_kind,
-                 m["words"], m["sections"], m["points"], m["figures"], m["citedFigures"], "; ".join(shape.problems(m, shape_kind)) or "-")
+                 m["words"], m["sections"], m["points"], m["figures"], m["citedFigures"], "; ".join(shape.problems(m, shape_kind, level)) or "-")
         if checking:                         # a test question: the text and its measures, nothing kept, nothing counted
             state["delivered"] = True
             yield sse("done", {"disclaimer": service.disclaimer_for((subject or {}).get("kind")), "sources": sorted(set(result["tools"])), "pages": [],
                                "engine": result.get("engine") or eng,
-                               "check": {"style": "v2" if v2 else "v1", "engine": result.get("engine") or eng, "model": result.get("model"), "kind": shape_kind, "measures": m, "problems": shape.problems(m, shape_kind),
+                               "check": {"style": "v2" if v2 else "v1", "engine": result.get("engine") or eng, "model": result.get("model"), "kind": shape_kind, "level": level, "measures": m, "problems": shape.problems(m, shape_kind, level),
                                          "usage": result.get("usage"), "stop": result.get("stop"), "bank": done_.get("bank")}})
             return
         await record(store, result, ctx=ctx, kind=kind, qtypes=done_.get("kinds"), seconds=time.monotonic() - started)
@@ -736,14 +751,14 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         figs = followup.summary(memory.tool_results_of(done_["messages"], done_["cards"])) if kind == "question" else ""
         if key and result["text"] and result["stop"] in ("end_turn",) and not personal and not since_on and not rel_on:
             try:
-                await store.redis.set(key, json.dumps({"text": result["text"], "tools": result["tools"], "pages": links, "subject": subject, "engine": result.get("engine") or eng, **({"figures": figs} if figs else {}),
+                await store.redis.set(key, json.dumps({"text": result["text"], "tools": result["tools"], "pages": links, "subject": subject, "engine": result.get("engine") or eng, "level": level, **({"figures": figs} if figs else {}),
                                                        **({"memory": snap} if snap else {})}, default=str),
                                       ex=SUMMARY_CACHE_SECONDS if kind == "summary" else CACHE_SECONDS)
             except Exception:
                 pass
         state["delivered"] = True
         yield sse("done", {"disclaimer": service.disclaimer_for(subject.get("kind")), "sources": sorted(set(result["tools"])), "pages": links,
-                           "engine": result.get("engine") or eng, **({"figures": figs} if figs else {})})
+                           "engine": result.get("engine") or eng, **({"level": level} if level else {}), **({"figures": figs} if figs else {})})
 
     state = {"delivered": False, "returned": False}
 

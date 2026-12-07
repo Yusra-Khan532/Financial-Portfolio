@@ -91,6 +91,11 @@ def kind_of(question: str, kinds: Sequence[str] = (), bank: bool = False) -> Opt
 # ------------------------------------------------------------------------------------------------ the shapes
 # Each: the lead line, then the sections in order (title: what goes in it). "Stance" only where the question asks for a reading (service.stance_note).
 _SECTIONED = "Write it as: one lead line, then the numbered sections below in this order (leave out a section only when nothing was read for it; never add other sections):"
+# The owner, 7 Dec 2026 (ask/depth.py): at the Detailed level the sections below come first and the answer adds the ones a complete answer needs.
+_SECTIONED_DEEP = ("Write it as: one lead line, then \"Key takeaways\" (3 to 5 points), then the numbered sections below in this order, then any "
+                   "other section a complete answer to this question needs (for example what management said against what it delivered, risks, "
+                   "what to watch next); leave out a section only when nothing was read for it:")
+_POINTS = {"brief": "One or two points", "standard": "Two to five points", "deep": "Three to six points"}
 SHAPES: Dict[str, Dict[str, object]] = {
     "company": {"lead": "how the company is doing now, in one line, with its most telling figure",
                 "sections": [("Growth", "revenue and profit growth, year on year, latest year and latest quarter"),
@@ -160,6 +165,12 @@ SHAPES: Dict[str, Dict[str, object]] = {
     "news": {"lead": "the news in one line, with its date",
              "sections": [("What happened", "the facts, with dates and sources"),
                           ("Why it matters", "the figures it touches, described")]},
+    # The owner, 7 Dec 2026: a concept asked for more than a line (ask/depth.py, Standard or Detailed) is explained in full.
+    "concept_full": {"lead": "what it is, in one plain line",
+                     "sections": [("What it is", "the idea in everyday words, and why it exists"),
+                                  ("How it is worked out", "the formula in plain text, then one worked Indian example with figures"),
+                                  ("How to read it", "what a high or a low value says, typical ranges, and its limits"),
+                                  ("Related ideas", "the two or three terms it is often confused with or used alongside")]},
     "mine": {"lead": "the overall picture of their holdings, in one line",
              "sections": [("Overall", "value, change, the number of holdings"),
                           ("Biggest moves", "the holdings that moved most, with figures"),
@@ -173,18 +184,22 @@ _SHORT = {
 }
 
 
-def blueprint(kind: Optional[str]) -> str:
-    """The shape, as plain lines for the note with the question; empty for None."""
+def blueprint(kind: Optional[str], level: str = "standard") -> str:
+    """The shape, as plain lines for the note with the question; empty for None. `level` (ask/depth.py) sets how many points each section takes
+    and, at Detailed, adds key takeaways and the sections a complete answer needs."""
     if not kind:
         return ""
-    if kind in _SHORT:
+    if kind == "concept" and level in ("standard", "deep"):
+        kind = "concept_full"
+    elif kind in _SHORT:
         return "Answer shape: " + _SHORT[kind]
     s = SHAPES[kind]
-    lines = [f"Answer shape: {_SECTIONED}", f"- Lead line (at most 25 words): {s['lead']}."]
+    lines = [f"Answer shape: {_SECTIONED_DEEP if level == 'deep' else _SECTIONED}", f"- Lead line (at most 30 words): {s['lead']}."]
     if s.get("table"):                                       # task #601: the comparison table, right after the lead line
         lines.append(f"- Then {TABLE_RULE} Rows: {s['table']}.")
     for i, (title, what) in enumerate(s["sections"], 1):    # type: ignore[arg-type]
-        lines.append(f"- {i}. {title}: {what}. One to three points, each one fact with its figure, what it compares with, and [source, date].")
+        lines.append(f"- {i}. {title}: {what}. {_POINTS.get(level, _POINTS['standard'])}, each one fact with its figure, what it compares with, "
+                     "the reason where it matters, and [source, date].")
     if s.get("extra"):
         lines.append(f"- {s['extra']}")
     lines.append("- Use these section titles as written. A point you could not read a figure for is left out, never filled with a guess.")

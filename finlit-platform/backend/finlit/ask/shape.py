@@ -98,41 +98,45 @@ def measure(text: str) -> Dict[str, Any]:
     cited = [p for p in with_fig if _CITE.search(p) or "[" in p]
     words = len(re.findall(r"\S+", text or ""))
     longest = max((len(p.split()) for p in points), default=0)
-    paras = [l for l in body if not l.startswith("- ") and l != lead and len(l.split()) > 35]
+    paras = [l for l in body if not l.startswith("- ") and l != lead and len(l.split()) > 70]
     return {"words": words, "lead": bool(lead), "leadWords": len(lead.split()) if lead else 0, "sections": len(heads), "points": len(points),
             "figures": len(with_fig), "citedFigures": len(cited), "longestPoint": longest, "paragraphs": len(paras),
             "tables": tables, "tableRows": sum(1 for l in trows if not _TRULE.match(l)) - tables}
 
 
-def problems(m: Dict[str, Any], kind: str | None) -> List[str]:
-    """What is off in the shape, in words (empty when the shape is right for its blueprint)."""
+SHORT_KINDS = (None, "lookup", "concept", "howto", "greeting")
+
+
+def problems(m: Dict[str, Any], kind: str | None, level: str | None = None) -> List[str]:
+    """What is off in the shape, in words (empty when the shape is right for its blueprint). `level` is the answering level (ask/depth.py; the
+    owner, 7 Dec 2026: no 200-word cap, every part of the question covered): its limits replace the old 200 words in 2 to 4 sections."""
+    from .depth import LIMITS
+    level = level if level in LIMITS else ("brief" if kind in SHORT_KINDS else "standard")
+    lim = LIMITS[level]
     out: List[str] = []
-    sectioned = kind not in (None, "lookup", "concept", "howto", "greeting")
-    compare = kind in ("compare", "compare_concept")             # task #601: a comparison is a table, then at most two sections
+    sectioned = level != "brief" and kind not in (None, "lookup", "howto", "greeting")
+    compare = kind in ("compare", "compare_concept")             # task #601: a comparison is a table first
     if sectioned:
         if not m["lead"]:
             out.append("no lead line")
-        elif m["leadWords"] > 30:
-            out.append(f"lead line of {m['leadWords']} words (at most 25)")
+        elif m["leadWords"] > 40:
+            out.append(f"lead line of {m['leadWords']} words (at most 30)")
         if compare:
             if not m.get("tables"):
                 out.append("no comparison table")
-            elif m.get("tables", 0) > 1:
-                out.append(f"{m['tables']} tables (one expected)")
             elif m.get("tableRows", 0) < 3:
                 out.append(f"a table of {m.get('tableRows', 0)} rows (4 to 8 expected)")
-            if m["sections"] > 2:
-                out.append(f"{m['sections']} sections after the table (at most 2)")
-        elif m["sections"] < 2:
-            out.append(f"{m['sections']} sections (2 to 4 expected)")
-        elif m["sections"] > 4:
-            out.append(f"{m['sections']} sections (at most 4)")
+        least = 4 if level == "deep" else (0 if compare else 2)
+        if m["sections"] < least:
+            out.append(f"{m['sections']} sections (at least {least} at this level)")
+        elif m["sections"] > lim["sections"]:
+            out.append(f"{m['sections']} sections (at most {lim['sections']} at this level)")
     if m["figures"] and m["citedFigures"] < m["figures"]:
         out.append(f"{m['figures'] - m['citedFigures']} of {m['figures']} lines with a figure have no source")
-    if m["longestPoint"] > 30:
-        out.append(f"a point of {m['longestPoint']} words (at most 20)")
-    if m["paragraphs"]:
-        out.append(f"{m['paragraphs']} paragraph(s) instead of points")
-    if m["words"] > (260 if sectioned else 90):
-        out.append(f"{m['words']} words (at most {'200' if sectioned else '60'})")
+    if m["longestPoint"] > 60:
+        out.append(f"a point of {m['longestPoint']} words (one or two sentences expected)")
+    if m["paragraphs"] and sectioned:
+        out.append(f"{m['paragraphs']} long paragraph(s) instead of points")
+    if m["words"] > lim["words"]:
+        out.append(f"{m['words']} words (about {lim['words'] * 4 // 5} at most at this level)")
     return out

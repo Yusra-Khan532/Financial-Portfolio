@@ -181,7 +181,7 @@ def test_the_system_prompt_holds_the_banks_answer_rules():
                   "never mix annual and monthly rates", "the fees, deadlines and documents needed", "a screen is never a list of picks",
                   "insider-trading rules", "SEBI SCORES, cybercrime.gov.in, 1930", "offer the legal ways to reduce tax",
                   "ask for their goal, time horizon and risk tolerance", "Never ask for or accept account passwords, OTPs, PINs or card numbers",
-                  "No tables, except a comparison", "the comparison goes in one table right after the lead line"]:
+                  "when the question compares two or more things", "the comparison goes in one table right after the lead line"]:
         assert words in s, words
     assert "[Question type" not in s            # the per-question note never goes into the cached prompt
 

@@ -39,7 +39,8 @@ def test_the_comparison_shapes_put_the_table_first_then_at_most_two_sections():
 
 def test_the_system_prompt_allows_a_table_for_a_comparison_only():
     s = service.SYSTEM
-    assert "No tables, except a comparison" in s and "right after the lead line" in s and "a comparison table's cells not counted" in s
+    assert "the comparison goes in one table right after the lead line" in s and "Figures for three or more periods" in s      # 7 Dec 2026: data tables too
+    assert "A table never replaces the explanation" in s
     assert "one small comparison table" not in s
 
 

@@ -491,7 +491,7 @@ _ROUTED = {"company": {"COM", "BNK", "EST"}, "financials": {"COM", "BNK", "EST"}
            "sectors": {"MKT"}, "news": {"NEW"}, "regulation": {"REG"}, "concept": {"EDU"}, "valuation": {"EDU"}}
 
 
-def note(label: Label, kinds: Sequence[str] = (), question: str = "") -> str:
+def note(label: Label, kinds: Sequence[str] = (), question: str = "", level: str = "standard") -> str:
     """The note placed with the question (after the cached prefix): what the bank says this kind of question needs. Empty for a greeting."""
     b = bank()
     it, fr, pe = b["intents"][label.intent], b["freshness"][label.freshness], b["personas"].get(label.persona, b["personas"]["RI"])
@@ -506,9 +506,11 @@ def note(label: Label, kinds: Sequence[str] = (), question: str = "") -> str:
     if label.refusal:
         lines.append(f"- Refuse or redirect: {_REFUSE_NOTE[label.refusal]}")
     if _is_comparison(question) or (label.intent == "CMP" and not question):   # task #601: every comparison is answered with a table
+        after = ("then numbered sections that cover everything else the question asks (usually 3 to 6: what drives each difference, how each "
+                 "has changed over the last few years, what the difference means, a simple example, what to watch)"
+                 if level == "deep" else "then at most three numbered sections of 2 to 4 points (for example what the difference means, and a simple example)")
         lines.append("- This is a comparison. After the lead line, write " + _TABLE_RULE + " 4 to 8 rows. Then one line of sources if the table "
-                     "has figures, then at most two numbered sections of 1 to 3 points (for example what the difference means, and a simple example). "
-                     "No other tables.")
+                     "has figures, " + after + ". No other tables" + (" except one more for figures over several years" if level == "deep" else "") + ".")
     # The bank's "close any answer on a specific stock, fund or allocation with a one-line note that it is information, not investment advice": the
     # panel already shows that line under every answer (service.disclaimer_for), so the model is not asked to repeat it.
     routed = set().union(*[_ROUTED.get(k.split(":")[0], set()) for k in kinds]) if kinds else set()

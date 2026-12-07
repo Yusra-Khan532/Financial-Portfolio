@@ -555,6 +555,30 @@ multipl model working ... also its cost monitoring table" and "that should also 
 - **Owner step**: add `PERPLEXITY_API_KEY` to `/opt/finlit/.env.aws` (never in code or chat) and restart the API; then choose Perplexity in the
   Console. Tests: `backend/tests/test_ask_perplexity.py`, `frontend/src/components/admin/AskEngine.test.tsx`, `AskCost.test.tsx`.
 
+## Answering levels: complete answers, no 200-word cap (task #613, the owner, 7 Dec 2026)
+
+The owner: "remove the limit of answer content as in answers everything is not covered, think more how answer can be more best as multibag gives
+best answers and have proper strategies of answering level". Three things kept answers short or incomplete: the instructions capped every answer at
+about 200 words in 2 to 4 sections of 1 to 3 twenty-word points ("say less rather than stop half-way"); the model's deadline (40 s, 80 s heavy) cut an
+answer while it was being written; and the panel stopped every answer at 120 s.
+
+- **Levels** (`ask/depth.py`): brief (a figure, a definition, a how-to, a greeting: one to four sentences), standard (a focused question: a lead
+  line, then as many numbered sections as it needs, usually 3 to 6, 2 to 5 points each, about 250 to 600 words) and deep (an analysis, a company's
+  health or outlook, several companies or periods, a bridge, or detail asked for, in English or Hinglish: key takeaways, then complete sections
+  with tables for figures over several periods, about 600 to 1,500 words). Every level says first: list every part asked and answer each, or say
+  it is not available and why; never drop a part to keep it short. The level goes in the note with the question (never in the cached prompt).
+- **Strategy per level**: deep reads like a heavy question (7 tool rounds, 80 s of reading), thinks at medium effort at least, and gets 14,000
+  tokens of room (standard 8,000, brief the server's). The per-kind shapes (`blueprints.py`) and the comparison note (`qbank.py`) take the level.
+- **Writing is never cut**: the deadline bounds reading; an answer already being written may finish up to the level's limit (60 / 110 / 170 s),
+  as long as words keep coming (`service.bounded`; a stream silent for 12 s is still stopped). Both engines' loops use it. The panel waits 120 s
+  for the first word and up to 240 s once the answer is being written (`askAi.WRITING_TIMEOUT_MS`).
+- **The member's choice**: the panel's Answer: Auto / Brief / Detailed (remembered on the device; Auto lets the question decide) and "Go deeper"
+  under a Brief or Standard answer (the same question again at Detailed, with the answer so far; it uses one written answer). The choice is part
+  of the cache key (Auto keeps the old key). A Detailed answer's "Key takeaways" is drawn as its own highlighted box.
+- **Checks**: `shape.problems` and the Answer check judge an answer against its own level (the "done" event carries `level`). The old caps (200
+  words, 4 sections, 20-word points) are gone. Follow-ups keep up to 6,000 characters of each earlier answer.
+- Tests: `backend/tests/test_ask_613.py`, `frontend/src/components/AskDepth613.test.tsx`, `src/lib/askAi349.test.ts`.
+
 ## The team's question bank (task #538, PDF of 4 Dec 2026)
 
 The PDF "Finance and Economics Question Bank" (596 questions in 26 buckets, 10 intents, 3 data codes, 14 user types, a Resources table per bucket, a
