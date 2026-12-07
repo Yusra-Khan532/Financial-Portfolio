@@ -6,7 +6,7 @@ This task is Part 24 of docs/WORLD.md (the zero-budget plan): heavy Global Desk 
 Kaggle) and lands its results back through one guarded upload route.
 
 Part 24's table, word for word from the zero-budget plan ("Part 24 — Offload compute (M)"), each row split into its points, with the evidence.
-Tests are in `backend/tests/test_world_offload.py` (26) and `frontend/src/components/admin/OffloadAdmin.test.tsx` (4); shots in `570-shots/`.
+Tests are in `backend/tests/test_world_offload.py` (36) and `frontend/src/components/admin/OffloadAdmin.test.tsx` (4); shots in `570-shots/`.
 
 | # | Requirement (words of the plan) | Status | Evidence |
 |---|---|---|---|
@@ -67,7 +67,7 @@ GET /api/jobs/status                          world-betas degraded: "no-key: a k
 
 ## Tests run
 
-- Backend: `tests/test_world_offload.py` 26 passed; with `test_world_*.py`, `test_wording.py`, `tests/test_jobs*.py` and the files that read
+- Backend: `tests/test_world_offload.py` 36 passed (after the CI fix of 7 Dec: fixed clocks around 23:00 and 00:00 IST and 00:00 UTC, and a hostile-line lint test); with `test_world_*.py`, `test_wording.py`, `tests/test_jobs*.py` and the files that read
   the touched docs and config: 713 passed; a second shard (security, worker commands, auth, integration, ask, discovery, EOD, fund files, macro
   outlook, MF, SEO, prism, scorelive): 512 passed. bandit -ll on the changed code: no issues.
 - Frontend: `npx tsc -b` clean; vitest on `components/admin`, `src/styles`, `components/header`, `components/nav`, `src/lib`, `pages/Console`:
