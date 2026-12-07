@@ -495,7 +495,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             stall_min=15, interval_min=60, sla=Sla("hours", 12), resumable=True, catchup=True, max_attempts=5, probe="doc-index", min_gap_min=30,
             what="FinLit AI's document search (task #615): every kept document (results filings, presentations, call transcripts, annual reports) "
                  "split into page passages searchable by keyword, then each passage's meaning from Perplexity's contextual embeddings "
-                 "(pplx-embed-v2-context-0.6b, $0.02 per million tokens; skipped without PERPLEXITY_API_KEY); newest documents first; resumable"),
+                 "(pplx-embed-v2-context-0.6b, about $0.02 per million words of text; skipped until the Perplexity key is set); newest documents first; resumable"),
         Job("news-sentiment", ("score-sentiment", "--max-minutes", "30", "--limit", "40000"), cls="bulk", priority=44, max_runtime_min=40, weight_mb=350,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5,
             what="News sentiment (task #365): scores every news item and exchange filing not scored yet with the financial-news language model "

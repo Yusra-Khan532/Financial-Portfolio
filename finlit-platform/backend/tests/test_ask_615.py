@@ -106,6 +106,7 @@ async def _clean(store):
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM doc_passages")
         await conn.execute("DELETE FROM document_pages WHERE link LIKE 'https://test615/%'")
+        await conn.execute("UPDATE document_pages SET passages_at = now()")                     # other tests' documents count as done
 
 
 @pg
@@ -134,11 +135,12 @@ async def test_documents_kept_before_get_their_passages_from_the_job(store):
     async with store.pool.acquire() as conn:
         await conn.execute("INSERT INTO document_pages (link, symbol, kind, title, filed, pages) VALUES ('https://test615/old', 'INFY', 'Annual report', 'AR', "
                            "'2026-06-01', $1::jsonb)", json.dumps(["Infosys order book and capex plans for the coming year, in detail"]))
+        await conn.execute("INSERT INTO document_pages (link, symbol, kind, title, filed, pages) VALUES ('https://test615/scan', 'INFY', 'Annual report', 'scan', "
+                           "'2026-06-01', $1::jsonb)", json.dumps(["", " "]))                     # a scan: no searchable page
     assert await DP.has_work(store, "")
-    while await DP.has_work(store, ""):                                                              # the test database may keep other documents
-        await DP.index_missing(store, limit=500)
-    async with store.pool.acquire() as conn:
-        assert await conn.fetchval("SELECT count(*) FROM doc_passages WHERE link = 'https://test615/old'") == 1
+    made = await DP.index_missing(store)
+    assert made == {"documents": 2, "passages": 1} and not await DP.has_work(store, "")          # the scan is done too, never taken up again
+    assert (await DP.index_missing(store)) == {"documents": 0, "passages": 0}
     assert await DP.has_work(store, "pplx-key")                                                     # with the key: meaning still to fill
 
 
@@ -185,3 +187,15 @@ def test_the_retrieval_test_samples_pages_through_each_document_and_kind():
     assert len(picks) == 6 and {p["kind"] for p in picks} == {"Annual report", "Call transcript"}
     assert all(p["page"] != 1 for p in picks)                                   # never the cover of a long document
     assert sorted(p["page"] for p in picks if p["link"] == "d1") == [3, 7, 11]  # a sixth, a half and five sixths of the way in
+
+
+def test_every_passage_carries_its_context_header():
+    assert DP.header("HDFCBANK", "Investor presentation", date(2026, 10, 18), 4) == "HDFCBANK | Investor presentation | 18 Oct 2026 | page 4\n"
+
+
+@pg
+async def test_a_page_that_never_names_its_company_is_found_by_it(store):
+    await _clean(store)
+    await _keep(store, "https://test615/ctx", "BAJFINANCE", "Call transcript", date(2026, 10, 22), ["Stage 3 assets were 1.06% and the coverage was 52%"])
+    got = await DP.search(store, "Bajfinance stage 3 assets")
+    assert got["pages"] and got["pages"][0]["symbol"] == "BAJFINANCE" and got["pages"][0]["foundBy"] == "keywords"

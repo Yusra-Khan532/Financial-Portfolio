@@ -16,12 +16,18 @@ CREATE TABLE IF NOT EXISTS doc_passages (
     page      integer     NOT NULL,                 -- the page number in the document, from 1
     part      smallint    NOT NULL DEFAULT 0,       -- 0 for a whole page; 1, 2 ... for the parts of a long page
     text      text        NOT NULL,
-    tsv       tsvector    GENERATED ALWAYS AS (to_tsvector('english', text)) STORED,
+    -- the words of the page with its context header (company, kind of document, date: Anthropic's contextual retrieval, the research of
+    -- 7 Dec 2026), so a page that never names its company or quarter is still found by them
+    tsv       tsvector    GENERATED ALWAYS AS (to_tsvector('english', symbol || ' ' || kind || ' ' || coalesce('FY' || (extract(year from filed)::int + (extract(month from filed)::int >= 4)::int)::text || ' ' || extract(year from filed)::int::text, '') || ' ' || text)) STORED,
     emb       bytea,
     emb_model text,
     made_at   timestamptz NOT NULL DEFAULT now(),
     UNIQUE (link, page, part)
 );
+-- When a document's passages were last made (NULL: not yet). Set even when a document has no searchable page (a scan, an empty file), so the job
+-- never takes it up again and its probe never stays on for it.
+ALTER TABLE document_pages ADD COLUMN IF NOT EXISTS passages_at timestamptz;
+CREATE INDEX IF NOT EXISTS document_pages_unindexed ON document_pages (filed DESC) WHERE passages_at IS NULL;
 CREATE INDEX IF NOT EXISTS doc_passages_tsv ON doc_passages USING gin (tsv);
 CREATE INDEX IF NOT EXISTS doc_passages_symbol ON doc_passages (symbol, kind, filed DESC);
 CREATE INDEX IF NOT EXISTS doc_passages_pending ON doc_passages (id) WHERE emb IS NULL;

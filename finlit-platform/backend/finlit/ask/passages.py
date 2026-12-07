@@ -79,6 +79,7 @@ async def index_document(conn: Any, link: str, symbol: str, kind: str, filed: An
         if rows:
             await conn.executemany("INSERT INTO doc_passages (link, symbol, kind, filed, page, part, text) VALUES ($1, $2, $3, $4, $5, $6, $7)",
                                    [(link, (symbol or "").upper(), kind, filed, p, n, t) for p, n, t in rows])
+        await conn.execute("UPDATE document_pages SET passages_at = now() WHERE link = $1", link)   # done, even with no searchable page
     return len(rows)
 
 
@@ -86,8 +87,7 @@ async def index_missing(store: Any, limit: int = 200, deadline: Optional[float] 
     """Passages for the kept documents that have none yet (kept before task #615), newest first."""
     done = made = 0
     async with store.pool.acquire() as conn:
-        todo = await conn.fetch("SELECT d.link FROM document_pages d WHERE NOT EXISTS (SELECT 1 FROM doc_passages p WHERE p.link = d.link) "
-                                "ORDER BY d.filed DESC NULLS LAST LIMIT $1", limit)
+        todo = await conn.fetch("SELECT link FROM document_pages WHERE passages_at IS NULL ORDER BY filed DESC NULLS LAST LIMIT $1", limit)
         for r in todo:
             if deadline and time.monotonic() > deadline:
                 break
@@ -104,6 +104,12 @@ async def index_missing(store: Any, limit: int = 200, deadline: Optional[float] 
 
 
 # ---------------------------------------------------------------------------------------------------- meaning (Perplexity embeddings)
+def header(symbol: str, kind: str, filed: Any, page: int) -> str:
+    """The context line put before a passage for its meaning (and, in the database, for its keywords): Anthropic's contextual retrieval, a page
+    that never names its company or period still carries them. Pure: tested."""
+    when = filed.strftime("%d %b %Y") if hasattr(filed, "strftime") else ""
+    return f"{symbol} | {kind}{' | ' + when if when else ''} | page {page}\n"
+
 def decode(b64: str) -> bytes:
     """One embedding as Perplexity sends it (base64 of signed int8, one per dimension) -> the bytes kept in doc_passages.emb."""
     raw = base64.b64decode(b64)
@@ -177,8 +183,8 @@ async def embed_pending(store: Any, key: str, max_minutes: float = 20.0, max_doc
             if time.monotonic() > deadline:
                 break
             async with store.pool.acquire() as conn:
-                rows = await conn.fetch("SELECT id, text FROM doc_passages WHERE link = $1 AND emb IS NULL ORDER BY page, part", link)
-            for w in windows([(r["id"], r["text"]) for r in rows]):
+                rows = await conn.fetch("SELECT id, symbol, kind, filed, page, text FROM doc_passages WHERE link = $1 AND emb IS NULL ORDER BY page, part", link)
+            for w in windows([(r["id"], header(r["symbol"], r["kind"], r["filed"], r["page"]) + r["text"]) for r in rows]):
                 chars = sum(len(t) for _, t in w)
                 if batch and (size + chars > REQ_CHARS or len(batch) >= 500):
                     await flush()
@@ -322,7 +328,7 @@ async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None
 
 async def stats(store: Any) -> Dict[str, Any]:
     async with store.pool.acquire() as conn:
-        r = await conn.fetchrow("SELECT (SELECT count(*) FROM document_pages) AS documents, (SELECT count(DISTINCT link) FROM doc_passages) AS indexed, "
+        r = await conn.fetchrow("SELECT (SELECT count(*) FROM document_pages) AS documents, (SELECT count(*) FROM document_pages WHERE passages_at IS NOT NULL) AS indexed, "
                                 "count(*) AS passages, count(*) FILTER (WHERE emb IS NOT NULL) AS embedded FROM doc_passages")
     return {k: int(v or 0) for k, v in dict(r).items()}
 
@@ -330,7 +336,7 @@ async def stats(store: Any) -> Dict[str, Any]:
 async def has_work(store: Any, key: str) -> bool:
     """True when a kept document has no passages, or (with the key) a passage waits for its meaning. Database only, milliseconds."""
     async with store.pool.acquire() as conn:
-        if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM document_pages d WHERE NOT EXISTS (SELECT 1 FROM doc_passages p WHERE p.link = d.link))"):
+        if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM document_pages WHERE passages_at IS NULL)"):
             return True
         return bool(key) and bool(await conn.fetchval("SELECT EXISTS (SELECT 1 FROM doc_passages WHERE emb IS NULL)"))
 
