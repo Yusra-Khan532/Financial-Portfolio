@@ -104,10 +104,20 @@
 .mfc #mfc-pop .mfc-tt2 { display: block; color: var(--mfc-t1); font-size: var(--fs-16); margin-bottom: 4px; }
 .mfc #mfc-pop .mfc-tnav { display: flex; justify-content: space-between; margin-top: 12px; }
 .mfc .mfc-tour-hl { position: relative; z-index: 30; outline: 2px solid var(--mfc-mintt) !important; outline-offset: 4px; border-radius: var(--r-card); }
-.mfc .mfc-gtip { position: fixed; left: 0; top: 0; z-index: 65; min-width: 160px; max-width: 300px; background: var(--mfc-side); border: 1px solid var(--mfc-bdh); border-radius: var(--r-ctl); padding: 8px 12px; font-size: var(--fs-12); line-height: 1.5; pointer-events: none; opacity: 0; transition: opacity 120ms ease; box-shadow: var(--mfc-shadow); }
+.mfc .mfc-gtip { position: fixed; left: 0; top: 0; z-index: 65; min-width: 160px; width: max-content; max-width: min(300px, calc(100vw - 16px)); background: var(--mfc-side); border: 1px solid var(--mfc-bdh); border-radius: var(--r-ctl); padding: 8px 12px; font-size: var(--fs-12); line-height: 1.5; pointer-events: none; opacity: 0; transition: opacity 120ms ease; box-shadow: var(--mfc-shadow); }
 .mfc .mfc-gtip.mfc-on { opacity: 1; }
 .mfc .mfc-gtip .mfc-gt { display: block; font-size: var(--fs-13); margin-bottom: 2px; color: var(--mfc-t1); }
 .mfc .mfc-gtip .mfc-tnote { color: var(--mfc-t2); }
+/* Task #584: the tip's lines are one grid, names in the left column and figures in one right-aligned column, the same width on every row; a long name
+   wraps at a word break inside its column, a figure never wraps, and a sentence-long value (why a scheme is not counted) has a line of its own */
+.mfc .mfc-gtip .mfc-tg { display: grid; grid-template-columns: minmax(0, 1fr) max-content; column-gap: 16px; row-gap: 2px; align-items: baseline; }
+.mfc .mfc-gtip .mfc-tk { color: var(--mfc-t2); min-width: 0; overflow-wrap: anywhere; }
+.mfc .mfc-gtip .mfc-tv { color: var(--mfc-t1); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.mfc .mfc-gtip .mfc-tfull { grid-column: 1 / -1; }
+.mfc .mfc-gtip .mfc-tlong { margin: 0 0 4px; overflow-wrap: anywhere; }
+/* a tip with figures may widen so a long scheme name and its figure share one line; its notes and reasons wrap to that width and never set it */
+.mfc .mfc-gtip:has(.mfc-tv) { max-width: min(460px, calc(100vw - 16px)); }
+.mfc .mfc-gtip:has(.mfc-tv) .mfc-tg > .mfc-tnote { contain: inline-size; }
 .mfc .mfc-tl { display: flex; align-items: center; gap: 8px; }
 .mfc .mfc-tl span { color: var(--mfc-t2); }
 .mfc .mfc-tl b { margin-left: auto; padding-left: 12px; white-space: nowrap; color: var(--mfc-t1); }

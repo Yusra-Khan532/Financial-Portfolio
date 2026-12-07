@@ -139,7 +139,7 @@ async def refresh_world(store, client: Optional[httpx.AsyncClient] = None, score
     if scorer is None:
         return {"status": "skipped", "reason": "the sentiment model is not in this image"}
     own = client is None
-    client = client or httpx.AsyncClient(timeout=30, follow_redirects=True, headers={"User-Agent": "FinLit (finlitventures.com) market news"})
+    client = client or httpx.AsyncClient(timeout=30, follow_redirects=True, headers={"User-Agent": "FinLit/1.0 (+https://finlitventures.com; market news)"})   # product/version form, as the Global Desk names itself (task #587)
     async with store.pool.acquire() as conn:
         kept = (await get_meta(conn, WORLD_KEY)) or {}
     topics_out, failed, scored = {}, [], 0

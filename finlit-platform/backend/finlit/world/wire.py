@@ -205,19 +205,21 @@ async def read_source(store, http: Http, row: Dict[str, Any], now: datetime) -> 
 
 
 # ------------------------------------------------------------------------------------------------ linking
-async def link_pending(store, limit: int = LINK_PER_RUN, now: Optional[datetime] = None) -> Dict[str, int]:
-    """Links items not linked yet (newest first) to Part 2's entities, and logs what the matcher could not place."""
+async def link_pending(store, limit: int = LINK_PER_RUN, now: Optional[datetime] = None, extractor: str = "wire", media: bool = False) -> Dict[str, int]:
+    """Links items not linked yet (newest first) to Part 2's entities, and logs what the matcher could not place. The wire links its own kinds;
+    the media lane (Part 4) links its media items (media=True)."""
     from . import matcher
     now = now or datetime.now(timezone.utc)
     async with store.pool.acquire() as conn:
-        rows = await conn.fetch("SELECT id, source_id, title, extra FROM news_items WHERE linked_at IS NULL ORDER BY published_at DESC LIMIT $1", limit)
+        rows = await conn.fetch("SELECT id, source_id, title, extra FROM news_items WHERE linked_at IS NULL AND (kind = 'media') = $2 "
+                                "ORDER BY published_at DESC LIMIT $1", limit, media)
         known = {r["id"] for r in await conn.fetch("SELECT id FROM entities WHERE id = ANY($1::text[]) AND status = 'active'",
                                                    list(set(PUBLISHER.values()) | set(AGENCY_ENTITY.values())))}
     linked = links = 0
     for r in rows:
         best: Dict[str, Tuple[str, float]] = {}
         try:
-            res = await matcher.link_and_log(store.pool, r["title"], source_ref=f"news_item:{r['id']}", extractor="wire")
+            res = await matcher.link_and_log(store.pool, r["title"], source_ref=f"news_item:{r['id']}", extractor=extractor)
             for lk in res.links:
                 if lk.entity_id not in best or lk.confidence > best[lk.entity_id][1]:
                     best[lk.entity_id] = (lk.method, float(lk.confidence))
@@ -274,7 +276,7 @@ async def summarise(store, now: Optional[datetime] = None, limit: int = SUMMARY_
             "SELECT i.id, i.title, i.published_at, i.kind, s.name AS source, "
             "COALESCE((SELECT array_agg(e.entity_id) FROM news_item_entities e WHERE e.item_id = i.id), '{}') AS ents "
             "FROM news_items i JOIN world_sources s ON s.id = i.source_id WHERE i.summary IS NULL AND i.summary_tries < $1 AND i.published_at >= $2 "
-            "AND i.linked_at IS NOT NULL AND NOT i.tip_flag AND i.display_class = 'headline' ORDER BY i.published_at DESC LIMIT $3",
+            "AND i.linked_at IS NOT NULL AND NOT i.tip_flag AND i.display_class = 'headline' AND i.kind <> 'media' ORDER BY i.published_at DESC LIMIT $3",
             SUMMARY_TRIES, now - SUMMARY_MAX_AGE, limit)
     own = router is None
     router = router or Router(store)
@@ -302,7 +304,7 @@ async def summarise(store, now: Optional[datetime] = None, limit: int = SUMMARY_
 
 
 # ------------------------------------------------------------------------------------------------ the groups (Console, Sources page)
-async def write_groups(store, groups: Dict[str, List[Dict[str, Any]]], now: datetime) -> None:
+async def write_groups(store, groups: Dict[str, List[Dict[str, Any]]], now: datetime, label: str = "official wire") -> None:
     """For each wire group read in this run: its world_groups row (Part 22's table), so Console > World sources and the public Sources page show
     the wire like every other group. "serving" is the group's first source by priority that answered fresh."""
     async with store.pool.acquire() as conn:
@@ -318,7 +320,7 @@ async def write_groups(store, groups: Dict[str, List[Dict[str, Any]]], now: date
                        attribution=i["attribution"], url=i["url"]).to_json() for i in items]
             newest = items[0]["published_at"] if items else None
             ok = [t for t in tried if t["outcome"] in ("ok", "stale")]
-            note = (f"official wire: {len(ok)} of {len(tried)} source(s) read this run" if tried else "official wire")
+            note = (f"{label}: {len(ok)} of {len(tried)} source(s) read this run" if tried else label)
             await conn.execute(
                 "INSERT INTO world_groups (grp, serving, serving_since, checked_at, newest_at, items, tried, note) VALUES ($1, $2, $3, $3, $4, $5::jsonb, $6::jsonb, $7) "
                 "ON CONFLICT (grp) DO UPDATE SET serving = EXCLUDED.serving, serving_since = CASE WHEN world_groups.serving IS DISTINCT FROM EXCLUDED.serving "

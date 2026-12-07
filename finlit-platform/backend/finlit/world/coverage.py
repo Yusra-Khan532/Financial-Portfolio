@@ -18,6 +18,10 @@ The DOC API stays as the enrichment (D39): once a UTC day per driver, its search
 (world_tone_doc), at most DOC_PER_RUN drivers a run, PACE seconds apart (GDELT asks for one request every 5 s). It gives a driver its 90-day
 context from the first day; the two counts are never mixed.
 
+Part 4's media lane (task #587, D53) takes its GDELT articles from this same pass: each linked row is offered to world/media.GkgPicker while
+the file is counted, and once the file is stored (counted for the first time) the picked rows are written as media items (media.store_gkg).
+A failure there is noted on the lane's result and never fails the count.
+
 Tone is GDELT's machine score of an article's wording, from -100 (extremely negative) to +100, in practice mostly between -10 and +10. It
 describes what was published; it says nothing about where prices go next.
 
@@ -43,6 +47,7 @@ from fastapi import APIRouter, Request, Response
 from . import entity_data as D
 from . import gdelt as G
 from . import matcher as M
+from . import media
 from .adapters.base import SourceError
 from .adapters.http import Http
 from .entities import norm, phrase_in, tokens
@@ -255,12 +260,16 @@ class Tally:
                 self.domains.setdefault(k, set()).add(r.domain)
 
 
-def count_file(fileobj, linker: Linker, lane: str) -> Tally:
+def count_file(fileobj, linker: Linker, lane: str, picker: Any = None) -> Tally:
+    """One file's sums. With a picker (Part 4's media lane, world/media.GkgPicker), each linked row is also offered to it, so the media lane
+    takes its articles from this same pass over the file and nothing is downloaded twice."""
     t = Tally()
     for r in G.rows(fileobj):
         ents, drivers = linker.link(r)
         t.add(r, ents, drivers, lane)
         G.count_orgs((r,), into=t.orgs)
+        if picker is not None and (ents or drivers):
+            picker.offer(r, ents, drivers)
     return t
 
 
@@ -591,7 +600,7 @@ async def prune(pool, now: datetime) -> None:
 
 async def run(store, max_minutes: float = 5.0, http: Optional[Http] = None, doc_client: Optional[httpx.AsyncClient] = None,
               now: Optional[datetime] = None, clock: Callable[[], float] = time.monotonic, pace: float = PACE, backoff: float = BACKOFF,
-              doc: bool = True) -> Dict[str, Any]:
+              doc: bool = True, media_lane: bool = True) -> Dict[str, Any]:
     """The `world-gdelt` job: per lane, GDELT's manifest, then the files of the last WINDOW_H hours not counted yet (newest first, at most PER_LANE
     a lane), each streamed, linked and added once; then the DOC API's 90-day context for DOC_PER_RUN drivers. No new file and no DOC call after
     max_minutes. A lane GDELT does not answer makes the run partial (its health on its register row); only the database failing fails it."""
@@ -604,6 +613,7 @@ async def run(store, max_minutes: float = 5.0, http: Optional[Http] = None, doc_
     problems: List[str] = []
     try:
         linker = await load_linker(store.pool)
+        kinds = {eid: str(e.get("kind") or "") for eid, e in linker.d.entities.items()}
         for lane in LANES:
             res: Dict[str, Any] = {"files": 0, "rows": 0, "linked": 0, "notYet": 0}
             out["lanes"][lane] = res
@@ -641,8 +651,9 @@ async def run(store, max_minutes: float = 5.0, http: Optional[Http] = None, doc_
                         continue
                     errors.append(f"{G.stamp(at)}: {e}")
                     continue
+                picker = media.GkgPicker(kinds, lane) if media_lane else None
                 try:
-                    tally = count_file(sink, linker, lane)
+                    tally = count_file(sink, linker, lane, picker)
                 except Exception as e:              # a broken zip: recorded, the next file is still read
                     errors.append(f"{G.stamp(at)}: could not read the file ({type(e).__name__})")
                     continue
@@ -654,6 +665,12 @@ async def run(store, max_minutes: float = 5.0, http: Optional[Http] = None, doc_
                     res["linked"] += tally.linked
                     newest_read = max(newest_read or at, at)
                     await add_day_orgs(getattr(store, "redis", None), G.ist_day(at), tally.orgs)
+                    if picker is not None:      # Part 4: the file's media articles, once (the file is counted once); never a reason to fail
+                        try:
+                            got = await media.store_gkg(store.pool, picker, t_now)
+                            res["media"] = res.get("media", 0) + got["new"]
+                        except Exception as e:
+                            res["mediaError"] = type(e).__name__
             res["status"] = "ok" if not errors else ("partial" if res["files"] else "failed")
             if errors:
                 res["errors"] = errors[:4]

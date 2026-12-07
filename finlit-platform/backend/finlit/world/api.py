@@ -23,6 +23,13 @@ Part 3 (the official wire, task #578) adds, public once the desk is open (the wo
                                              facts-only line. ?region=in|us|eu|asia|global&kind=official|filing|press-release|all&source=&limit=.
                                              Cached in Redis for a minute (the wire job moves the copy's generation on when it stores items), and
                                              only privately in the browser, never at Cloudflare. 404 while the desk is closed to the caller.
+Part 4 (the media lane and stories, task #587) adds, on the same terms:
+    GET  /api/world/stories                  one story per event, most important first (world/stories_view.py): the lead headline, link and
+                                             outlet, FinLit's own summary where the AI router gave one (labelled) or the facts line, outlets and
+                                             first seen, the official anchor, the headlines held back under the no-advice rule (a count).
+                                             ?region=&hours=1-72&min_outlets=&limit=. Cached in Redis for a minute under the clusterer's and the
+                                             wire's generations.
+    GET  /api/world/stories/{id}             one story with its reports (headline, outlet, link, time; never an article's text)
 Describes; never advises. Information only, not investment advice.
 """
 from __future__ import annotations
@@ -38,7 +45,7 @@ from pydantic import BaseModel, Field
 
 from ..auth.routes import Ctx, admin_ctx, fail, ip_of
 from ..auth.service import audit, current
-from . import register, resolver, topics, widgets, wire, wire_view
+from . import cluster, media, register, resolver, stories_view, topics, widgets, wire, wire_view
 from .adapters import adapter_for
 from .adapters.http import Http
 
@@ -122,6 +129,8 @@ async def build(store) -> Dict[str, Any]:
     serving = set(served.values())
     # Part 3 (D33): the wire reads every source of a wire group, so each wire source that answered fresh is in use, not only the group's first
     serving |= {r["id"] for r in rows if register.is_wire(r) and r["status"] == "active" and register.health(r, now) == "ok"}
+    # Part 4 (D53): the same for the media lane, which reads every outlet of a media group side by side
+    serving |= {r["id"] for r in rows if register.is_media(r) and r["status"] == "active" and register.health(r, now) == "ok"}
     if not rows:
         rows = sorted(_seed_rows(), key=lambda r: (r["status"] != "active", r["part"], r["grp"], r["priority"], r["name"]))
     items = [public_row(r, now, serving) for r in rows]
@@ -206,6 +215,54 @@ async def wire_route(request: Request, region: str = "", kind: str = "official",
                     headers={"Cache-Control": "private, max-age=60" if who == "everyone" else "private, no-store", "Vary": "Cookie"})
 
 
+# ---------------------------------------------------------------- Part 4: stories (public once the desk is open)
+async def _stories_body(request: Request, key: str, **kw: Any) -> bytes:
+    store = request.app.state.store
+    try:
+        gen = f"{int(await store.redis.get(cluster.GEN_KEY) or 0)}.{int(await store.redis.get(wire.GEN_KEY) or 0)}"
+    except Exception:
+        gen = "0"
+    full = f"world:stories:v1:{gen}:{key}"
+    try:
+        cached = await store.redis.get(full)
+    except Exception:
+        cached = None
+    if cached:
+        return cached if isinstance(cached, bytes) else str(cached).encode()
+    body = orjson.dumps(await stories_view.latest(store, **kw))
+    try:
+        await store.redis.set(full, body, ex=stories_view.CACHE_S)
+    except Exception:
+        pass
+    return body
+
+
+@router.get("/stories")
+async def stories_route(request: Request, region: str = "", hours: int = 48, min_outlets: int = 1, limit: int = 20) -> Response:
+    who = await desk_for(request)
+    if who is None:
+        raise fail(404, "not_found", "The Global Desk is not open yet.")
+    region = region if region in wire_view.BANDS else ""
+    hours = max(1, min(stories_view.MAX_HOURS, hours))
+    min_outlets = max(1, min(20, min_outlets))
+    limit = max(1, min(stories_view.MAX_LIMIT, limit))
+    body = await _stories_body(request, f"list:{region}:{hours}:{min_outlets}:{limit}", region=region, hours=hours, min_outlets=min_outlets, limit=limit)
+    return Response(content=body, media_type="application/json",
+                    headers={"Cache-Control": "private, max-age=60" if who == "everyone" else "private, no-store", "Vary": "Cookie"})
+
+
+@router.get("/stories/{story_id}")
+async def story_route(story_id: int, request: Request) -> Response:
+    who = await desk_for(request)
+    if who is None or story_id <= 0:
+        raise fail(404, "not_found", "The Global Desk is not open yet." if who is None else "No such story.")
+    body = await _stories_body(request, f"one:{story_id}", story_id=story_id, limit=1, members=30)
+    if not orjson.loads(body).get("stories"):
+        raise fail(404, "not_found", "No such story.")
+    return Response(content=body, media_type="application/json",
+                    headers={"Cache-Control": "private, max-age=60" if who == "everyone" else "private, no-store", "Vary": "Cookie"})
+
+
 # ---------------------------------------------------------------- Part 25: the widget layer's configuration (public)
 async def widget_config(request: Request) -> Dict[str, Any]:
     """The widget rows of the register (the seed in code when the table cannot be read), with the referral id from the server's environment."""
@@ -251,6 +308,15 @@ def _admin_source(r: Dict[str, Any], now: datetime) -> Dict[str, Any]:
             "failCount": r.get("fail_count") or 0, "retryAt": _iso(r.get("retry_at")), "backoffS": r.get("backoff_s"), "attribution": r["attribution"]}
 
 
+def _group_job(grp: str) -> str:
+    """The job that reads a group: world-wire for a wire group (Part 3), world-news for a media group (Part 4), world-sources otherwise."""
+    if grp.startswith("wire-"):
+        return "world-wire"
+    if grp in register.MEDIA_GROUPS:
+        return "world-news"
+    return "world-sources"
+
+
 async def admin_view(store) -> Dict[str, Any]:
     now = datetime.now(timezone.utc)
     async with store.pool.acquire() as conn:
@@ -272,7 +338,7 @@ async def admin_view(store) -> Dict[str, Any]:
         by_job = any(s["adapter"] and s["status"] == "active" for s in g["sources"])     # served by a job: world-sources, or world-wire for a wire group (Part 3)
         out.append({**g, "serving": st.get("serving"), "servingSince": _iso(st.get("serving_since")), "checkedAt": _iso(st.get("checked_at")),
                     "newestAt": _iso(st.get("newest_at")), "note": st.get("note") or "", "tried": tried, "items": items[:5], "itemCount": len(items),
-                    "built": built, "active": active, "byJob": by_job, "job": ("world-wire" if name.startswith("wire-") else "world-sources") if by_job else None})
+                    "built": built, "active": active, "byJob": by_job, "job": _group_job(name) if by_job else None})
     out.sort(key=lambda g: (not g["byJob"], not g["built"], g["group"]))
     return {"groups": out, "asOf": now.isoformat(), "counts": {"groups": len(out), "byJob": sum(g["byJob"] for g in out), "sources": len(rows),
                                                               "withAdapter": sum(1 for g in out for s in g["sources"] if s["adapter"]),
@@ -315,6 +381,8 @@ async def admin_check(grp: str, request: Request, ctx: Ctx = Depends(admin_ctx))
     async with Http(redis=getattr(store, "redis", None)) as http:
         if grp.startswith("wire-"):            # Part 3: a wire group is read source by source (world/wire.py)
             result = await wire.check_group(store, http, grp)
+        elif grp in register.MEDIA_GROUPS:     # Part 4: so is a media group (world/media.py)
+            result = await media.check_group(store, http, grp)
         else:
             result = await resolver.resolve_group(store, http, grp, force=True)
     await audit(store.pool, ctx.user_id, "world_group_check", grp, ip_of(request), serving=result["serving"], answered=result["answered"])
