@@ -557,3 +557,21 @@ The PDF "Finance and Economics Question Bank" (596 questions in 26 buckets, 10 i
   empty except the PDF's examples: experts write the static ones and live ones are retrieved at build time with their date. Fine-tuning was not run:
   OpenAI's supervised fine-tuning is closed to new users (existing eligible accounts until 15 Dec 2026), and there are no expert gold answers yet.
 - Tests: `backend/tests/test_ask_538.py`, `frontend/src/components/AnswerText538.test.tsx`, `frontend/src/components/admin/AnswerCheck538.test.tsx`.
+
+## The Iris head-to-head as an Answer check set (task #566, 6 Dec 2026)
+
+On 6 Dec 2026 the team asked FinLit AI and Multibagg Iris the same 26 prompts: FinLit 7 pass, 9 partial, 10 fail; Iris 12, 9, 5. Tasks #557 to #565
+fix what FinLit missed. To re-run the prompts after those fixes in one click, Console > FinLit AI > Answer check has a third question set,
+"Iris head-to-head, 6 Dec".
+
+- `backend/finlit/ask/iris_h2h.json` holds the prompts, the 6 Dec totals and the pass rule. Each prompt has its ID, the task that names it, its
+  wording (`original` when a task quotes it word for word, `from the task text` when it is written from what the task says it asked), FinLit's grade
+  on 6 Dec, its group (company or market-wide) and, where the task states one, its own pass condition (`pass_if`, with `must` and `must_not`
+  patterns). The team's file (`claude/multibagg/07-finlit-vs-iris-head-to-head.md`) is not in the repository; the set holds the 13 prompts the fix
+  tasks name, and the others are added to the file with their IDs when it is shared.
+- `backend/finlit/ask/irischeck.py` scores each answer like the question bank's (bankcheck: code checks, then a grade by the other model, now told
+  the prompt's own pass condition), takes 20 off for each own check not met, and gives a verdict: pass at 75 or more with no advice-like wording and
+  the own checks met; partial from 45; otherwise fail. The team's rule is in its file; this one is used until then and is in the JSON (`rule`).
+- The run's page shows each prompt's verdict next to its 6 Dec grade (better in green, worse in red), the answer and notes, and the totals against
+  FinLit's 7 / 9 / 10 on the same prompts and Iris's 12 / 9 / 5 on all 26.
+- Migration `184_ask_check_iris.sql` allows `qset = 'iris'`. Tests: `tests/test_ask_566.py`, `frontend/src/components/admin/AnswerCheck566.test.tsx`.

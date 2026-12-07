@@ -22,6 +22,7 @@ import { Icon } from "../lib/icons";
 import { Link } from "react-router";
 import { clearRecent, loadNames, loadPinned, loadRecent, loadSaved, pushRecent, removeRecent, renameChat, sideList, toggleSaved, togglePinned } from "../lib/askExplorer";
 import { AskChatItem } from "./AskChatMenu";
+import { NOT_KEPT, clearChats, findChat, forgetQuestion, newChatId, saveChat, type SavedMsg } from "../lib/askChats";   // task #565
 import { STARTERS } from "../lib/questionBank";
 import "../styles/ask-ai.css";
 import { CoLogo } from "./CoLogo";
@@ -47,7 +48,7 @@ import { dateFormat } from "../lib/format";
 export { OPEN_AI };
 /** `ai`: a written answer from FinLit AI (task #211): what it is reading while the words have not come yet, the disclaimer once done, a refusal, or the note
  *  that written answers are part of Silver and Gold (Basic and visitors keep the listed questions: founder, 17 Nov 2026). */
-type Msg = { role: "user" | "assistant"; content: string; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; disclaimer?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine };
+type Msg = { role: "user" | "assistant"; content: string; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; disclaimer?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine };
   /** task #349 PR 3: "since you last asked" for this answer, and the question it answers (re-sent with `fresh` by "Full answer") */
   since?: AskSinceData; sinceQ?: string;
   /** task #349 PR 5: the figures this answer read, with their dates (the server's summary), sent back with it on a follow-up */
@@ -92,6 +93,8 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const [busy, setBusy] = useState(false);
   const run = useRef<AbortController | null>(null);           // task #349: the written answer being streamed, so Stop can end it
   const thread = useRef(0);                                   // task #349 fix B: bumped by "New chat", so an answer still arriving never lands in the new thread
+  const chatId = useRef(newChatId());                         // task #565: the conversation's key in the kept conversations (lib/askChats)
+  const focusMsg = useRef<number | null>(null);               // task #565: the question a History click opened, scrolled into view once
   const [streaming, setStreaming] = useState(false);
   const [find, setFind] = useState("");
   const [sgOpen, setSgOpen] = useState(false);              // task #268: the suggestion panel of the box being typed in
@@ -108,16 +111,20 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const [fundCtx, setFundCtx] = useState<FundCtx>({});   // task #203: the fund or ETF in context for the next fund question   // the question explorer of the full window
   const [recent, setRecent] = useState<string[]>(() => loadRecent()), [saved, setSaved] = useState<string[]>(() => loadSaved());
   const [pinned, setPinned] = useState<string[]>(() => loadPinned()), [names, setNames] = useState<Record<string, string>>(() => loadNames());   // the ⋯ menu on a History chat
-  const chatItem = (t: string) => <AskChatItem key={t} text={t} name={names[t]} pinned={pinned.includes(t)} saved={saved.includes(t)} onAsk={() => void ask(t, "home")}
+  const chatItem = (t: string) => <AskChatItem key={t} text={t} name={names[t]} pinned={pinned.includes(t)} saved={saved.includes(t)} onAsk={() => openChat(t)}
     onPin={() => setPinned((l) => togglePinned(l, t))} onRename={(n) => setNames((x) => renameChat(x, t, n))} onSave={() => setSaved((l) => toggleSaved(l, t))}
-    onDelete={() => { setRecent((l) => removeRecent(l, t)); setPinned((l) => (l.includes(t) ? togglePinned(l, t) : l)); setNames((x) => renameChat(x, t, "")); }} />;
+    onDelete={() => { forgetQuestion(t); setRecent((l) => removeRecent(l, t)); setPinned((l) => (l.includes(t) ? togglePinned(l, t) : l)); setNames((x) => renameChat(x, t, "")); }} />;
   const loc = useLocation();
   const pageCompany = companyOf(loc.pathname);
   const lender = isLenderSector(sector);
 
   useEffect(() => { const o = () => setOpen(true); addEventListener(OPEN_AI, o); return () => removeEventListener(OPEN_AI, o); }, []);   // the "Ask FinLit AI" button in the header bar
   useEffect(() => () => run.current?.abort(), []);   // task #349: a written answer stops with the panel
+  // Task #565: a conversation is kept in this browser once its answer is complete, so a History click can open it as it was
+  useEffect(() => { if (!busy) saveChat(chatId.current, msgs as SavedMsg[]); }, [msgs, busy]);
   useEffect(() => {   // the conversation keeps its newest message in view; every other screen opens at its top (task #201: the start screen used to open scrolled down, its top cut off)
+    const at = focusMsg.current;
+    if (view === "chat" && at !== null) { focusMsg.current = null; (end.current?.closest(".ai-body")?.querySelector(`[data-msg="${at}"]`) as HTMLElement | null)?.scrollIntoView?.({ block: "start" }); return; }
     if (view === "chat") end.current?.scrollIntoView?.({ block: "end" });
     else end.current?.closest(".ai-body")?.scrollTo?.({ top: 0 });
   }, [msgs, view, tab, open, busy, found]);
@@ -199,6 +206,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const newChat = () => {
     thread.current += 1;
     run.current?.abort();
+    chatId.current = newChatId();   // task #565
     setMsgs([]); setText(""); setSgOpen(false); setBack("home"); setCategory(null);
     setView(company && pageCompany === company ? "company" : "home");
   };
@@ -298,6 +306,24 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     try { const a = await answer; setMsgs((m) => [...m, { role: "assistant", content: a.text, link: a.link }]); }
     catch { setMsgs((m) => [...m, { role: "assistant", content: "This answer could not be put together just now. Please try again, or open the mutual funds list." , link: { to: "/funds", label: "Open the mutual funds list" } }]); }
     finally { setBusy(false); }
+  };
+  /** Task #565: a History click opens the saved conversation at that question; it never asks again (a new answer was written and one of
+   *  the month's written answers used up). A written answer not saved on this device puts the question in the box and sends nothing.
+   *  A listed question (answered at once, on every plan, never counted) is answered again as before. */
+  const openChat = (t: string) => {
+    const hit = findChat(t);
+    const leave = () => { thread.current += 1; run.current?.abort(); setSgOpen(false); setBack("home"); setView("chat"); setRecent((r) => pushRecent(r, t)); };
+    if (hit) {
+      leave(); chatId.current = hit.chat.id; focusMsg.current = hit.at;
+      setText(""); setMsgs(hit.chat.msgs as Msg[]);
+      return;
+    }
+    if (!generalAnswer(t) && !matchQuestion(t, company) && aiOn && !!user) {
+      leave(); chatId.current = newChatId();
+      setMsgs([{ role: "user", content: t }, { role: "assistant", content: NOT_KEPT, notKept: true }]); setText(t);
+      return;
+    }
+    void ask(t, "home");
   };
   const tapQ = (q: Q) => {
     if (q.needsSecondCompany) { setText(q.text); setPick((n) => n + 1); return; }   // the second company is the user's to name: nothing is sent yet
@@ -435,7 +461,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
               {moreThemes}
             </>}
 
-            {view === "history" && <AskHistoryView server={remembered} recent={recent} onAsk={(t) => void ask(t, "home")} onClearLocal={() => setRecent(clearRecent())} onLeave={() => setOpen(false)}
+            {view === "history" && <AskHistoryView server={remembered} recent={recent} onAsk={(t) => openChat(t)} onClearLocal={() => { clearChats(); setRecent(clearRecent()); }} onLeave={() => setOpen(false)}
               item={chatItem} order={sideList(recent, pinned, 50).map((x) => x.text)} />}
             {view === "saved" && <>
               <div className="aif-h"><h2>Saved Questions</h2><p>Questions you starred, kept in this browser only.</p></div>
@@ -526,7 +552,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
             </>}
 
             {view === "chat" && <>
-              {msgs.map((m, i) => <div key={i} className={"bub " + (m.role === "user" ? "me" : "bot") + (m.ai?.error ? " aif-bub-err" : "") + (big && m.role === "assistant" ? " aif-lab" : "")} style={m.role === "user" ? { whiteSpace: "pre-wrap" } : undefined} aria-busy={!!m.ai?.status || undefined}>{m.relation && <AskRelation tags={m.relation} signedIn={!!user} />}{m.since &&<AskSince data={m.since} busy={busy} onFull={m.sinceQ ? () => fullAnswer(m.sinceQ!) : undefined} onLeave={() => { if (!big) setOpen(false); }} />}{m.ai?.status && !m.content ? <span className="aif-reading" role="status"><i />{m.ai.status}…</span> : m.role === "assistant" ? <AnswerText text={m.content} /> : m.content}
+              {msgs.map((m, i) => <div key={i} data-msg={i} className={"bub " + (m.role === "user" ? "me" : "bot") + (m.ai?.error ? " aif-bub-err" : "") + (big && m.role === "assistant" ? " aif-lab" : "")} style={m.role === "user" ? { whiteSpace: "pre-wrap" } : undefined} aria-busy={!!m.ai?.status || undefined}>{m.relation && <AskRelation tags={m.relation} signedIn={!!user} />}{m.since &&<AskSince data={m.since} busy={busy} onFull={m.sinceQ ? () => fullAnswer(m.sinceQ!) : undefined} onLeave={() => { if (!big) setOpen(false); }} />}{m.ai?.status && !m.content ? <span className="aif-reading" role="status"><i />{m.ai.status}…</span> : m.role === "assistant" ? <AnswerText text={m.content} /> : m.content}
                 {m.ai?.disclaimer && <small className="aif-disc">{m.ai.disclaimer}</small>}
                 {m.role === "assistant" && m.ai && !m.ai.status && !m.ai.error && m.content && !(streaming && i === msgs.length - 1) && (() => {
                   const q = msgs.slice(0, i).reverse().find((x) => x.role === "user")?.content ?? "";   // task #366: copy and rate this answer
