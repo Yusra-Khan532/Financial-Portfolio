@@ -407,7 +407,7 @@ async def test_a_refusal_leaves_only_that_host_or_that_file_and_the_run_reads_on
         files = {link: make_pdf([["Earnings call"], ["CFO: margin 9%"]]) for link in nse + bse}
         f = FakeFetcher(files, refuse={"nsearchives.nseindia.com": "robots.txt refused (403)"})
         rep = await DH.run(store, fetcher=f, max_minutes=5, gap_s=0)
-        assert rep["kept"] == 2 and "nsearchives.nseindia.com" in rep["hostsLeft"] and rep["stoppedBecause"] is None
+        assert rep["kept"] == 2 and list(rep["hostsLeft"]) == ["nsearchives.nseindia.com"] and rep["stoppedBecause"] is None
         async with store.pool.acquire() as conn:
             states = {r["link"]: r["state"] for r in await conn.fetch("SELECT link, state FROM doc_history WHERE symbol = ANY($1::text[])", SYMS)}
         assert all(states[x] == "pending" for x in nse) and all(states[x] == "kept" for x in bse)     # NSE's files are not blamed
