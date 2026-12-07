@@ -601,6 +601,24 @@ was pointed to them.
   with its reason; every route a page reads is a real API route; every page is read through the real routes as a Gold member without a refused
   request (the test caught the quarter format of the latest results page).
 
+## The correctness test (task #617, the owner, 7 Dec 2026)
+
+Multibagg runs a weekly test against a fixed hand-checked set; FinLit's Answer check scored the shape and the wording, not whether an answer is right.
+Two sets in Console > FinLit AI > Answer check now score correctness (`ask/factcheck.py`, migration 196):
+
+- **Correctness: FinLit's own figures** (`facts`): about 120 questions on the 20 largest companies (latest yearly revenue and net profit, the
+  latest quarter's revenue growth year on year, ROE, P/E, promoter holding), each with its right answer read from FinLit's own data (the same
+  routes FinLit AI reads) when the run starts, so the test never goes stale and needs no hand-kept answers. The answer's figures are read with
+  Indian units (₹, Rs, crore, lakh crore, lakhs, million, billion, %, x) and matched within a tolerance (amounts 2%, percentages 0.6 point, P/E
+  10%).
+- **Correctness: IndFin-Bench** (`indfin`): the Indian filings benchmark (Cofacto; 100 questions over BSE/NSE companies, FY23 to FY26, four
+  tiers), downloaded from Hugging Face when the run starts; each answer judged by Claude against the benchmark's answer (right 100, partly right
+  50, wrong or missing 0). CC-BY-NC-4.0, evaluation only: its questions are never kept in the code, put in a prompt or cache, or used to tune
+  FinLit AI (keep tuning on the facts set and the question bank). Cofacto's published baselines without retrieval: GPT-5.4 57% right, Sonnet
+  4.6 31%.
+- The run's page shows the share right and partly right, by kind of figure (or IndFin-Bench tier), and each question with its verdict, the right
+  answer, why, and the answer. Tests: `backend/tests/test_ask_616.py`, `AnswerCheck.test.tsx`.
+
 ## The team's question bank (task #538, PDF of 4 Dec 2026)
 
 The PDF "Finance and Economics Question Bank" (596 questions in 26 buckets, 10 intents, 3 data codes, 14 user types, a Resources table per bucket, a

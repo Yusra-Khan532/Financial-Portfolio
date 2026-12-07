@@ -4,7 +4,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { AnswerCheck, engineLines, verdict, type CheckAnswer, type CheckRun } from "./AnswerCheck";
+import { AnswerCheck, engineLines, factLine, verdict, type CheckAnswer, type CheckRun } from "./AnswerCheck";
 
 const sent: unknown[][] = [];
 const run = (id: number, style: "v1" | "v2", score: number, status: CheckRun["status"] = "done"): CheckRun =>
@@ -71,5 +71,13 @@ describe("Console > FinLit AI", () => {
     await waitFor(() => expect(sent).toContainEqual(["POST", "/api/admin/ask-check", { style: "v1", engine: "openai" }]));
     fireEvent.click(screen.getByRole("button", { name: "Switch members to v2" }));
     await waitFor(() => expect(sent).toContainEqual(["PUT", "/api/admin/features/ask_answer_v2", { enabled: true }]));
+  });
+});
+
+describe("the correctness sets (task #617)", () => {
+  it("says the share right and partly right", () => {
+    expect(factLine({ overall: { n: 60, correctPct: 71.7, partialPct: 5, score: 74.2 }, byKind: {} }))
+      .toBe("71.7% right, 5% partly right, over 60 questions (score 74.2 of 100)");
+    expect(factLine(undefined)).toBe("not run yet");
   });
 });

@@ -14,7 +14,7 @@ import { useUI } from "../../lib/ui";
 import { dateFormat } from "../../lib/format";
 
 export type Engine = "claude" | "openai" | "perplexity";   // the owner, 7 Dec 2026: Perplexity too, checked on the same questions
-export type QSet = "fixed" | "bank" | "iris";
+export type QSet = "fixed" | "bank" | "iris" | "facts" | "indfin";   // task #617: the correctness sets
 export type CheckRun = { id: number; style: "v1" | "v2"; engine?: Engine; model?: string | null; qset?: QSet; started_at: string; finished_at: string | null; started_by: string | null; questions: number; done: number;
   score: number | string | null; status: "running" | "done" | "failed" | "stopped"; note: string | null };
 type Fixed = { score: number; notes: string[]; advice: boolean; problems: string[] };
@@ -32,7 +32,17 @@ export type IrisPrompt = { qid: string; question: string; group: string | null; 
   baseline: Verdict | null; verdict: Verdict; score: number | string | null; notes: string[]; change: "better" | "same" | "worse" | null };
 export type Iris = { prompts: IrisPrompt[]; now: Tally; baselineSame: Tally; baseline: { date: string; prompts: number; finlit: Tally; iris: Tally };
   groups: Record<string, { n: number; now: Tally; baseline: Tally }>; asked: number; inFile: number; inHeadToHead: number; target: string; rule: { pass: number; partial: number; note: string }; better: number; worse: number };
-type One = { run: CheckRun; answers: CheckAnswer[]; breakdown?: Breakdown; iris?: Iris };
+type Tally616 = { n: number; correctPct: number | null; partialPct: number | null; score: number | null };
+export type FactSummary = { overall: Tally616; byKind: Record<string, Tally616> };
+type One = { run: CheckRun; answers: CheckAnswer[]; breakdown?: Breakdown; iris?: Iris; facts?: FactSummary };
+type Fact = { score?: number; verdict?: string; why?: string; gold?: string };
+const SET_NAME: Record<QSet, string> = { fixed: "", bank: "question bank", iris: "Iris head-to-head", facts: "correctness: FinLit's own figures", indfin: "correctness: IndFin-Bench" };
+const VERDICT616: Record<string, string> = { correct: "Right", partial: "Partly right", wrong: "Wrong", missing: "No answer", unjudged: "Not judged" };
+/** Task #617: a correctness run in words: the share right and partly right, overall (pure: tested). */
+export function factLine(f: FactSummary | undefined): string {
+  if (!f || !f.overall.n) return "not run yet";
+  return `${f.overall.correctPct}% right, ${f.overall.partialPct}% partly right, over ${f.overall.n} questions (score ${f.overall.score} of 100)`;
+}
 
 const num = (v: number | string | null | undefined) => (v == null ? null : Number(v));
 const when = (iso: string) => dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
@@ -115,6 +125,8 @@ export function AnswerCheck() {
   const bc = useRun(lastBank("claude")?.id, false), bo = useRun(lastBank("openai")?.id, false), bp = useRun(lastBank("perplexity")?.id, false);
   const lastIris = runs.find((r) => setOf(r) === "iris" && engOf(r) === eng && finished(r));
   const ri = useRun(lastIris?.id, false), iris = ri.data?.iris;
+  const lastSet = (q: QSet) => runs.find((r) => setOf(r) === q && engOf(r) === eng && finished(r));
+  const rFacts = useRun(lastSet("facts")?.id, false), rIndfin = useRun(lastSet("indfin")?.id, false);   // task #617
   const start = useMutation({
     mutationFn: (style: "v1" | "v2") => apiSend<{ id: number; questions: number; minutes: number }>("POST", "/api/admin/ask-check", { style, engine: eng, ...(qset !== "fixed" ? { qset } : {}) }),
     onSuccess: (d) => { qc.invalidateQueries({ queryKey: ["ask-checks"] }); toast(`Started: ${d.questions} questions, about ${Math.ceil(d.minutes)} minutes.`); },
@@ -147,10 +159,12 @@ export function AnswerCheck() {
         <label className="ack-e">Questions <select value={qset} onChange={(e) => setQset(e.target.value as QSet)} aria-label="Questions for the check">
           <option value="fixed">The {sets?.fixed ?? 48} fixed questions</option>
           <option value="bank">Question bank test set ({sets?.bank ?? "about 100"})</option>
-          <option value="iris">Iris head-to-head, 6 Dec ({sets?.iris ?? "13"})</option></select></label>
+          <option value="iris">Iris head-to-head, 6 Dec ({sets?.iris ?? "13"})</option>
+          <option value="facts">Correctness: FinLit's own figures (about {sets?.facts ?? 120})</option>
+          <option value="indfin">Correctness: IndFin-Bench ({sets?.indfin ?? 100})</option></select></label>
         <button className="btn" disabled={!!running || start.isPending} onClick={() => start.mutate("v1")}>Check today's answers (v1)</button>
         <button className="btn" disabled={!!running || start.isPending} onClick={() => start.mutate("v2")}>Check the new shape (v2)</button>
-        {running && <span className="ack-run" role="status">Running {running.style} ({ENGINE[engOf(running)]}{setOf(running) === "bank" ? ", question bank" : setOf(running) === "iris" ? ", Iris head-to-head" : ""}): {rNow.data?.run.done ?? running.done} of {running.questions}
+        {running && <span className="ack-run" role="status">Running {running.style} ({ENGINE[engOf(running)]}{setOf(running) !== "fixed" ? `, ${SET_NAME[setOf(running)]}` : ""}): {rNow.data?.run.done ?? running.done} of {running.questions}
           <button className="btn" onClick={() => stop.mutate(running.id)} disabled={stop.isPending}>Stop</button></span>}
       </div>
       {v && <p className={"ack-v" + (v.better ? " ok" : "")} role="note">{ENGINE[eng]}: {v.line}</p>}
@@ -192,6 +206,22 @@ export function AnswerCheck() {
           <ul>{mine.breakdown.review.map((x) => { const a = mine.answers.find((y) => y.qid === x.qid); return <li key={x.qid}><details><summary>{x.question} · {num(x.score) ?? "—"}{x.refusal ? ` · ${x.refusal.replace(/_/g, " ")}` : ""}</summary>
             <pre>{a?.answer || a?.error || "(no answer)"}</pre>{(a?.checks?.fixed?.notes ?? []).length > 0 && <ul>{a!.checks.fixed!.notes.map((n) => <li key={n}>{n}</li>)}</ul>}</details></li>; })}</ul></details>}
       </div>}
+      {([["facts", rFacts.data, "Correctness: FinLit's own figures", "Questions on the 20 largest companies (latest yearly revenue and net profit, the latest quarter's growth, ROE, P/E, promoter holding), each answer checked against the figure FinLit's own data holds at the time of the run (amounts within 2%, percentages within 0.6 point, P/E within 10%)."],
+        ["indfin", rIndfin.data, "Correctness: IndFin-Bench", "100 questions over BSE/NSE companies' filings (FY23 to FY26), each answer judged by Claude against the benchmark's answer. Evaluation only (CC-BY-NC-4.0): the questions are never used to tune FinLit AI."]] as const)
+        .filter(([, d]) => d?.facts).map(([k, d, title, about]) => <div key={k} className="ack-bank ack-facts">
+          <h3>{title}: {ENGINE[eng]}'s latest run</h3>
+          <p className="muted">{about}</p>
+          <ul className="ack-bank-o"><li><b>{factLine(d!.facts)}</b></li>
+            {Object.entries(d!.facts!.byKind).map(([kind, t]) => <li key={kind}>{kind}: {t.correctPct}% right over {t.n}</li>)}</ul>
+          <div className="tw"><table className="acct-t ack-t">
+            <thead><tr><th>Question</th><th>Verdict</th><th>Right answer</th></tr></thead>
+            <tbody>{d!.answers.map((a) => { const f = ((a.checks as unknown as { fact?: Fact })?.fact) ?? {}, key = k + "-" + a.qid;
+              return [<tr key={a.qid}><td><button className="ack-q" aria-expanded={open === key} onClick={() => setOpen(open === key ? null : key)}>{a.question}</button></td>
+                <td className={f.verdict === "correct" ? "up" : f.verdict === "wrong" || f.verdict === "missing" ? "dn" : ""}>{VERDICT616[f.verdict ?? ""] ?? "—"}</td>
+                <td>{f.gold ?? "—"}</td></tr>,
+                open === key && <tr key={key + "-x"} className="ack-x"><td colSpan={3}><p className="muted">{f.why}</p><pre>{a.answer || a.error || "(no answer)"}</pre></td></tr>]; })}</tbody>
+          </table></div>
+        </div>)}
       {iris && <div className="ack-bank ack-iris">
         <h3>Iris head-to-head (6 Dec 2026): {ENGINE[eng]}'s latest run, prompt by prompt</h3>
         <p className="muted">Each answer is scored like the question bank's (code checks and a grade by the other model) plus the prompt's own pass condition.
@@ -210,7 +240,7 @@ export function AnswerCheck() {
               <pre>{a?.answer || a?.error || "(no answer)"}</pre>{p.notes.length > 0 && <ul>{p.notes.map((n) => <li key={n}>{n}</li>)}</ul>}</td></tr>];
           })}</tbody></table></div>
       </div>}
-      {runs.length > 0 && <details className="ack-h"><summary>Earlier runs</summary><ul>{runs.map((r) => <li key={r.id}>{when(r.started_at)} · {setOf(r) === "bank" ? "question bank" : setOf(r) === "iris" ? "Iris head-to-head" : r.style} · {ENGINE[engOf(r)]}{r.model ? ` (${r.model})` : ""} · {r.status} · {r.done} of {r.questions}
+      {runs.length > 0 && <details className="ack-h"><summary>Earlier runs</summary><ul>{runs.map((r) => <li key={r.id}>{when(r.started_at)} · {setOf(r) !== "fixed" ? SET_NAME[setOf(r)] : r.style} · {ENGINE[engOf(r)]}{r.model ? ` (${r.model})` : ""} · {r.status} · {r.done} of {r.questions}
         {num(r.score) != null ? ` · score ${num(r.score)}` : ""}{r.started_by ? ` · ${r.started_by}` : ""}{r.note ? ` · ${r.note}` : ""}</li>)}</ul></details>}
     </section>
   );
