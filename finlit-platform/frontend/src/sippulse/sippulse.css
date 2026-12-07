@@ -177,6 +177,19 @@
 .spl-na-card p { color: var(--spl-t2); font-size: var(--fs-12); margin-top: 4px; }
 .spl-na-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px !important; list-style: none; }
 .spl-na-list li { font-size: var(--fs-12); padding: 2px 8px; border-radius: var(--ui-r-pill); border: 1px dashed var(--spl-bdh); color: var(--spl-t2); }
+/* Task #586 (team, 7 Dec 2026, SIP health: "give this a drop down box"): the "SIP figures: not shown, and why" note folds into one line, closed at first;
+   its title, its warning mark and how many figures are left blank stay in view, and the reason, the list and AMFI's link open under it, as the page's
+   other drop-downs (Full sector table, the disclaimer) do with the same chevron */
+details.spl-na-dd { display: block; }
+details.spl-na-dd > summary { display: flex; align-items: center; gap: 12px; min-height: 32px; cursor: pointer; list-style: none; }
+details.spl-na-dd > summary::-webkit-details-marker { display: none; }
+details.spl-na-dd > summary .spl-ico { margin-top: 0; }
+details.spl-na-dd > summary b { color: var(--spl-t1); }
+details.spl-na-dd > summary .spl-na-n { color: var(--spl-t2); }
+details.spl-na-dd > summary:focus-visible { outline: 2px solid var(--spl-mint, var(--focus)); outline-offset: 4px; border-radius: var(--r-ctl); }
+details.spl-na-dd .spl-na-body { padding-left: 32px; }
+details.spl-na-dd[open] > summary { margin-bottom: 4px; }
+@media (max-width: 720px) { details.spl-na-dd > summary { min-height: 44px; flex-wrap: wrap; row-gap: 2px; } details.spl-na-dd > summary b { flex: 1 1 auto; min-width: 0; } details.spl-na-dd > summary .spl-na-n { order: 3; flex-basis: 100%; padding-left: 32px; } details.spl-na-dd .spl-na-body { padding-left: 0; } }
 
 .spl-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; font-size: var(--fs-12); color: var(--spl-t2); }
 .spl-legend > span { display: inline-flex; align-items: center; gap: 8px; }
