@@ -26,6 +26,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from .blueprints import COMPARE_CUE as _COMPARE_CUE, TABLE_RULE as _TABLE_RULE, is_comparison as _is_comparison
+
 DATA = Path(__file__).with_name("qbank.json")
 
 
@@ -168,7 +170,7 @@ _INTENT_CUES: List[Tuple[str, float, re.Pattern]] = [(c, w, re.compile(p, re.I))
     ("CALC", 1.2, r"\b(calculate|calculation|calculated (?:for|on)|compute|how much will|worth after|what will .{0,40} be worth|emi (?:on|for)|cagr if|cagr of|xirr|"
                   r"if i invest|if i put|grew to|break-?even|how many years (?:to|will)|future value|present value|reverse dcf|built into|implied|implying|"
                   r"how much do i need|how much (?:tax|interest|money) (?:will|would|do)|kitna (?:banega|milega|hoga|bachega)|for \\d+ (?:years|months) at|\\d+ (?:years|yrs) at \\d|\d+(?:\.\d+)?\s?% (?:for|over|a year for) \d+ years|at \d+(?:\.\d+)?\s?%)\b"),
-    ("CMP", 1.0, r"\b(vs\.?|versus|compare[ds]?|comparison|compared (?:to|with)|difference between|better than|or\b[^?]{1,40}\bwhich|which is better|which (?:is|are) (?:cheaper|safer|bigger))\b"),
+    ("CMP", 1.0, r"\b(?:" + _COMPARE_CUE + r")"),        # task #601: one comparison detector (ask/blueprints.py)
     ("HOW", 1.0, r"\b(how (?:do|can|to|should) (?:i|you|we|one|nris?)|steps? (?:to|for)|process (?:of|to|for)|how does one|where (?:do|can) i (?:apply|file|open|buy|check|complain|report)|"
                  r"apply for|open an? |file (?:an? |my )|how (?:are|is) .{1,60} (?:chosen|decided|selected|rebalanced|taxed|settled|allotted)|can nris?|what documents|how do nris?)\b"),
     ("SCR", 1.0, r"\b(list (?:of |the )?|screen (?:for)?|which (?:companies|stocks|funds|banks|etfs|sectors|shares|ipos) (?:have|are|with|trade|hit|gave|had|did|offer|pay)|"
@@ -503,9 +505,10 @@ def note(label: Label, kinds: Sequence[str] = (), question: str = "") -> str:
     lines.append(f"- Depth for a {pe['name'].lower()}: {pe['depth']}.")
     if label.refusal:
         lines.append(f"- Refuse or redirect: {_REFUSE_NOTE[label.refusal]}")
-    if label.intent == "CMP":
-        lines.append("- A comparison may be one small table (at most 5 rows and 4 columns: \"| measure | A | B |\" lines), the same measures, period and "
-                     "currency for every item, then one line of sources; no other tables.")
+    if _is_comparison(question) or (label.intent == "CMP" and not question):   # task #601: every comparison is answered with a table
+        lines.append("- This is a comparison. After the lead line, write " + _TABLE_RULE + " 4 to 8 rows. Then one line of sources if the table "
+                     "has figures, then at most two numbered sections of 1 to 3 points (for example what the difference means, and a simple example). "
+                     "No other tables.")
     # The bank's "close any answer on a specific stock, fund or allocation with a one-line note that it is information, not investment advice": the
     # panel already shows that line under every answer (service.disclaimer_for), so the model is not asked to repeat it.
     routed = set().union(*[_ROUTED.get(k.split(":")[0], set()) for k in kinds]) if kinds else set()
