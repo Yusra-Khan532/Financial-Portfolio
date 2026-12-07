@@ -115,6 +115,11 @@ def clean_budgets(v: Any) -> Dict[str, float]:
     return out
 
 
+def _one_line(text: str, limit: int = 200) -> str:
+    """A provider's words for the log: one line, no control characters, at most `limit` characters (no log line can be forged from them)."""
+    return "".join(ch if ch.isprintable() else " " for ch in text)[:limit]
+
+
 def reset() -> None:
     _cfg["at"] = 0.0
 
@@ -283,7 +288,8 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
             raise
         failed: Exception = e
         for other in stand_ins:
-            log.warning("ask engine: %s failed (%s: %s); %s answers instead", engine, type(failed).__name__, str(getattr(failed, "message", failed))[:200], other)
+            log.warning("ask engine: %s failed (%s: %s); %s answers instead", NAMES.get(engine, "an engine"), type(failed).__name__,
+                        _one_line(str(getattr(failed, "message", failed))), NAMES.get(other, "another engine"))
             await emit("status", {"text": "Answering another way"})
             second = copy.deepcopy(messages)
             try:
