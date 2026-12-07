@@ -3,8 +3,12 @@ regulators, ministries, exchanges, press-release wires, media). It reads only wh
 its time. Nothing from the item's body is kept.
 
 Times: a feed's date with no time zone (the RBI's, e.g. "Fri, 04 Dec 2026 19:20:00") is read in the publisher's own zone, India Standard Time for
-an Indian source and UTC otherwise; SEBI's "04 Dec, 2026 +0530" is read too. Items with no readable date are dropped, since the desk orders
-everything by time (PIB's feed gives no dates at all: Part 3 reads it its own way).
+an Indian source and UTC otherwise; SEBI's "04 Dec, 2026 +0530" and NSE's "07-Dec-2026 07:07:36" are read too. Items with no readable date are
+dropped, since the desk orders everything by time (PIB's feed gives no dates at all: Part 3 reads it its own way, world/adapters/official.py).
+
+Part 3 (task #578) adds two things to each parsed row, neither of them stored as text: `day` (the publisher gave a date only: no time, or midnight
+exactly, as SEBI, the WTO and NSE's circulars do), so the page prints the date alone and never a made-up time; and `desc`, the item's own
+description, which an adapter may read a label from (NSE's "SUBJECT:" line) and which is never kept.
 """
 from __future__ import annotations
 
@@ -33,6 +37,21 @@ def _local(tag: str) -> str:
 
 def when(value: str, region: str = "") -> Optional[datetime]:
     """An RSS (RFC 822) or Atom (ISO 8601) date as UTC; None when it cannot be read."""
+    d = _when_local(value, region)
+    return d.astimezone(timezone.utc) if d is not None else None
+
+
+def date_only(value: str, region: str = "") -> bool:
+    """Whether a feed's date gives a day but no time of day: no time written at all, or midnight exactly in the publisher's own zone."""
+    v = (value or "").strip()
+    if ":" not in v:
+        return True
+    d = _when_local(v, region)
+    return d is not None and (d.hour, d.minute, d.second) == (0, 0, 0)
+
+
+def _when_local(value: str, region: str = "") -> Optional[datetime]:
+    """The date in the zone the publisher wrote it in (its own zone when none is written)."""
     v = (value or "").strip()
     if not v:
         return None
@@ -48,14 +67,15 @@ def when(value: str, region: str = "") -> Optional[datetime]:
         return None
     if d.tzinfo is None:
         d = d.replace(tzinfo=IST if (region or "").upper() == "IN" else timezone.utc)
-    return d.astimezone(timezone.utc)
+    return d
 
 
-_LOOSE = ("%d %b %Y %H:%M:%S %z", "%d %b %Y %H:%M %z", "%d %b %Y %z", "%d %b %Y %H:%M:%S", "%d %b %Y %H:%M", "%d %b %Y", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d")
+_LOOSE = ("%d %b %Y %H:%M:%S %z", "%d %b %Y %H:%M %z", "%d %b %Y %z", "%d %b %Y %H:%M:%S", "%d %b %Y %H:%M", "%d %b %Y", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d",
+          "%d-%b-%Y %H:%M:%S", "%d-%b-%Y %H:%M", "%d-%b-%Y")
 
 
 def _loose(v: str) -> Optional[datetime]:
-    """The dates some publishers write their own way: SEBI's "04 Dec, 2026 +0530" (a comma after the day, no time)."""
+    """The dates some publishers write their own way: SEBI's "04 Dec, 2026 +0530" (a comma after the day, no time), NSE's "07-Dec-2026 07:07:36"."""
     t = re.sub(r"^[A-Za-z]{3},\s*", "", v).replace(",", " ")
     t = _SPACE.sub(" ", t).strip()
     for f in _LOOSE:
@@ -67,7 +87,7 @@ def _loose(v: str) -> Optional[datetime]:
 
 
 def parse(text: str, region: str = "") -> List[Dict[str, Any]]:
-    """[{title, url, at}] from an RSS 2.0 or Atom document, newest first. Raises BadAnswer when the answer is not a feed."""
+    """[{title, url, at, day, desc}] from an RSS 2.0 or Atom document, newest first. Raises BadAnswer when the answer is not a feed."""
     body = (text or "").lstrip("﻿ \r\n\t")
     if not body.startswith("<"):
         raise BadAnswer("answered, but not with a feed")
@@ -79,10 +99,11 @@ def parse(text: str, region: str = "") -> List[Dict[str, Any]]:
     if _local(root.tag) == "feed":                                          # Atom
         for e in root.iter(_ATOM + "entry"):
             link = next((l.get("href") for l in e.findall(_ATOM + "link") if l.get("rel") in (None, "alternate") and l.get("href")), None)
-            at = when(_text(e.find(_ATOM + "published")) or _text(e.find(_ATOM + "updated")), region)
+            raw = _text(e.find(_ATOM + "published")) or _text(e.find(_ATOM + "updated"))
+            at = when(raw, region)
             title = _text(e.find(_ATOM + "title"))
             if title and link and at:
-                out.append({"title": title, "url": link.strip(), "at": at})
+                out.append({"title": title, "url": link.strip(), "at": at, "day": date_only(raw, region), "desc": _text(e.find(_ATOM + "summary"))})
     elif _local(root.tag) in ("rss", "RDF"):                                # RSS 2.0 (and RSS 1.0, whose items sit beside the channel)
         for e in root.iter():
             if _local(e.tag) != "item":
@@ -90,9 +111,10 @@ def parse(text: str, region: str = "") -> List[Dict[str, Any]]:
             kids = {_local(c.tag): c for c in e}
             title = _text(kids.get("title"))
             link = _text(kids.get("link")) or _text(kids.get("guid"))
-            at = when(_text(kids.get("pubDate")) or _text(kids.get("date")), region)
+            raw = _text(kids.get("pubDate")) or _text(kids.get("date"))
+            at = when(raw, region)
             if title and link.startswith("http") and at:
-                out.append({"title": title, "url": link, "at": at})
+                out.append({"title": title, "url": link, "at": at, "day": date_only(raw, region), "desc": _text(kids.get("description"))})
     else:
         raise BadAnswer("answered, but not with an RSS or Atom feed")
     out.sort(key=lambda r: r["at"], reverse=True)
@@ -115,4 +137,5 @@ class FeedAdapter(Adapter):
         return (await http.get(src["endpoint"], relay=bool(src.get("relay")))).text
 
     def normalise(self, raw: Any, src: Dict[str, Any]) -> List[Item]:
-        return [self.item(src, kind="story", key=r["url"], title=r["title"], as_of=r["at"], url=r["url"]) for r in parse(raw, src.get("region", ""))]
+        return [self.item(src, kind="story", key=r["url"], title=r["title"], as_of=r["at"], url=r["url"], extra={"day": True} if r["day"] else {})
+                for r in parse(raw, src.get("region", ""))]

@@ -174,6 +174,25 @@ button.wd-cell[aria-pressed="true"] { border-color: var(--text); box-shadow: ins
 .wd-row-more td { background: var(--s2); }
 .wd-row-more .wd-det { background: var(--s1); }
 
+/* Part 3 (task #578): Latest from official sources (components/world/WireLatest.tsx), shown while the desk is open to the reader */
+.wd-wire { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.wd-wire-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.wd-wire-head h2 { margin: 0; }
+.wd-wire-admin { padding: 2px 10px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong); font-size: var(--fs-12); line-height: var(--lh-12);
+  font-weight: 600; color: var(--muted); background: var(--s2); }
+.wd-wire-line { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); }
+.wd-wire-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.wd-wire-item { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--border); min-width: 0; }
+.wd-wire-item:first-child { border-top: 0; padding-top: 4px; }
+.wd-wire-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wd-wire-src { font-weight: 600; color: var(--text); }
+.wd-wire-kind { margin-left: 4px; padding: 1px 8px; border-radius: var(--ui-r-pill); border: 1px solid var(--border); font-weight: 600; }
+.wd-wire-h { margin: 0; font-size: var(--fs-16); line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }
+.wd-wire-h a { color: var(--text); text-decoration: none; }
+.wd-wire-h a:hover, .wd-wire-h a:focus-visible { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.wd-wire-sum, .wd-wire-facts { margin: 0; font-size: var(--fs-13, 13px); line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+.wd-wire-label { display: inline-block; margin-left: 4px; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--gold); }
+
 /* side column */
 .wd-box { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
 .wd-box h2 { margin: 0; }
