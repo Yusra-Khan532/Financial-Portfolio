@@ -26,7 +26,7 @@ H15 = (FIX / "global" / "frb_h15_tcm.csv").read_text()
 TSY = (FIX / "global" / "treasury_yield_curve_2026.csv").read_text()
 RBI = (WORLD / "rbi_press.xml").read_text(encoding="utf-8")
 SEED = {s["id"]: {**s, "grp": s["group"], "enabled": True} for s in register.seed()}
-NOW = datetime(2026, 12, 2, 12, 0, tzinfo=timezone.utc)      # the H.15 file's last day is 1 Dec 2026 (fresh); the Treasury's is 27 Nov (older than 96 h)
+NOW = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)      # Thursday: the H.15 file's last day is 1 Dec 2026 (60 weekday hours, fresh); the Treasury's is Friday 27 Nov (108 weekday hours, older than 96 h; weekend hours do not count, task #567 follow-up)
 
 
 class FakeRedis:
