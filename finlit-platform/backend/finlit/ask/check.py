@@ -200,6 +200,9 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
     writing a little: read the answers side by side as well)."""
     st, pool = app.state.settings, app.state.store.pool
     client = anthropic.AsyncAnthropic(api_key=st.anthropic_api_key) if st.anthropic_api_key else None
+    if qset in FACT_SETS:             # task #617: the correctness sets (live gold, IndFin-Bench)
+        await run_facts(app, run_id, style, cookie, csrf, origin, host, only, engine, qset, limit, client)
+        return
     if qset in ("bank", "iris"):
         rows = bank_rows(limit, only) if qset == "bank" else irischeck.rows(only)
         qs = [(r["id"], r["question"], None, [], []) for r in rows]
@@ -269,12 +272,72 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                                "score = $3 WHERE id = $1", run_id, type(e).__name__, round(sum(scores) / len(scores), 1) if scores else None)
 
 
+FACT_SETS = ("facts", "indfin")
+FACTS_SIZE = {"facts": 120, "indfin": 100}       # an estimate before the run (the facts set is read from FinLit's data when the run starts)
+
+
+async def run_facts(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, origin: str, host: str, only: Optional[List[str]], engine: str,
+                    qset: str, limit: Optional[int], client: Any) -> None:
+    """Task #617: the correctness test. Each answer is scored for being RIGHT (ask/factcheck.py): the figure FinLit's own data holds now (facts),
+    or IndFin-Bench's answer judged by Claude (indfin)."""
+    from . import factcheck
+    pool = app.state.store.pool
+    scores: List[float] = []
+    transport = httpx.ASGITransport(app=app, client=("ask-check", 0))
+    try:
+        async with httpx.AsyncClient(transport=transport, base_url=f"http://{host}", cookies={cookie[0]: cookie[1]},
+                                     headers={"origin": origin, "x-csrf-token": csrf, "accept": "text/event-stream"}, timeout=QUESTION_SECONDS) as http:
+            async def get(path: str) -> Any:
+                r = await http.get(path, headers={"accept": "application/json"})
+                return r.json() if r.status_code == 200 else None
+            if qset == "facts":
+                rows = await factcheck.live_rows(get)
+            else:
+                async with httpx.AsyncClient() as web:
+                    rows = await factcheck.fetch_indfin(web)
+            rows = [r for r in rows if not only or r["id"] in only][: limit or None]
+            async with pool.acquire() as conn:
+                await conn.execute("UPDATE ask_check_runs SET questions = $2 WHERE id = $1", run_id, len(rows))
+            for i, row in enumerate(rows):
+                started = time.monotonic()
+                try:
+                    async with http.stream("POST", "/api/ask", json={"question": row["question"], "variant": style, "check": True, "engine": engine}) as resp:
+                        got = await read_stream(resp) if resp.status_code == 200 else {"text": "", "done": None, "error": f"HTTP {resp.status_code}"}
+                except Exception as e:
+                    got = {"text": "", "done": None, "error": type(e).__name__}
+                seconds = round(time.monotonic() - started, 1)
+                info = ((got.get("done") or {}).get("check") or {})
+                res = await factcheck.score(row, got["text"], got["error"], client)
+                scores.append(res["score"])
+                usage = info.get("usage") or {}
+                async with pool.acquire() as conn:
+                    await conn.execute(
+                        "INSERT INTO ask_check_answers (run_id, qid, question, kind, answer, score, checks, seconds, tokens_in, tokens_out, error) "
+                        "VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11) ON CONFLICT (run_id, qid) DO NOTHING",
+                        run_id, row["id"], row["question"], row["kind"], got["text"], res["score"],
+                        json.dumps({"fact": res, "tier": row.get("tier"), "engine": info.get("engine"), "model": info.get("model"), "level": info.get("level")}),
+                        seconds, usage.get("input"), usage.get("output"), got["error"])
+                    await conn.execute("UPDATE ask_check_runs SET done = done + 1 WHERE id = $1", run_id)
+                    if await conn.fetchval("SELECT status FROM ask_check_runs WHERE id = $1", run_id) == "stopped":
+                        break
+                if i < len(rows) - 1:
+                    await asyncio.sleep(max(0.0, GAP_SECONDS - (time.monotonic() - started)))
+        async with pool.acquire() as conn:
+            await conn.execute("UPDATE ask_check_runs SET status = CASE WHEN status = 'stopped' THEN 'stopped' ELSE 'done' END, finished_at = now(), "
+                               "score = $2 WHERE id = $1", run_id, round(sum(scores) / len(scores), 1) if scores else None)
+    except Exception as e:
+        log.exception("ask check: correctness run %s failed", run_id)
+        async with pool.acquire() as conn:
+            await conn.execute("UPDATE ask_check_runs SET status = 'failed', finished_at = now(), note = $2, score = $3 WHERE id = $1", run_id,
+                               type(e).__name__, round(sum(scores) / len(scores), 1) if scores else None)
+
+
 class StartIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     style: str = Field(pattern="^(v1|v2)$")
     only: Optional[List[str]] = Field(default=None, max_length=120)
     engine: str = Field(default="claude", pattern="^(claude|openai|perplexity)$")
-    qset: str = Field(default="fixed", pattern="^(fixed|bank|iris)$")    # task #538: the 48 fixed questions, or the question bank's test set; #566: Iris head-to-head
+    qset: str = Field(default="fixed", pattern="^(fixed|bank|iris|facts|indfin)$")    # task #538: the 48 fixed questions, or the question bank's test set; #566: Iris head-to-head
     limit: Optional[int] = Field(default=None, ge=5, le=200)
 
 
@@ -291,7 +354,7 @@ async def runs(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
     from . import engine as engines
     st = request.app.state.settings
     return _reply({"runs": rows, "questions": len(QUESTIONS), "styleOn": "v2" if await answer_v2_on(request.app.state.store.pool) else "v1",
-                   "gapSeconds": GAP_SECONDS, "engines": engines.keys(st), "sets": {"fixed": len(QUESTIONS), "bank": len(bank_rows()), "iris": len(irischeck.rows())}})
+                   "gapSeconds": GAP_SECONDS, "engines": engines.keys(st), "sets": {"fixed": len(QUESTIONS), "bank": len(bank_rows()), "iris": len(irischeck.rows()), **FACTS_SIZE}})
 
 
 @admin.get("/{run_id}")
@@ -310,6 +373,10 @@ async def one(request: Request, run_id: int, ctx: Ctx = Depends(admin_ctx)) -> R
     elif (dict(r).get("qset") or "fixed") == "iris":        # task #566: pass / partial / fail per prompt next to the 6 Dec baseline and Iris
         out["breakdown"] = bankcheck.breakdown(answers)
         out["iris"] = irischeck.breakdown(answers)
+    elif (dict(r).get("qset") or "fixed") in FACT_SETS:     # task #617: right, partly right, wrong; by kind of figure (or IndFin-Bench tier)
+        from . import factcheck
+        facts = [{**((a.get("checks") or {}).get("fact") or {}), "kind": ((a.get("checks") or {}).get("tier") or a.get("kind"))} for a in answers]
+        out["facts"] = factcheck.summary([f for f in facts if "verdict" in f])
     return _reply(out)
 
 
@@ -324,7 +391,7 @@ async def start(request: Request, body: StartIn, ctx: Ctx = Depends(admin_ctx)) 
     async with app.state.store.pool.acquire() as conn:
         if await conn.fetchval("SELECT count(*) FROM ask_check_runs WHERE status = 'running' AND started_at > now() - interval '2 hours'"):
             return _reply({"status": "busy", "detail": "A check is already running. Wait for it, or stop it."}, 409)
-        n = (len(bank_rows(body.limit, body.only)) if body.qset == "bank" else len(irischeck.rows(body.only)) if body.qset == "iris"
+        n = (FACTS_SIZE[body.qset] if body.qset in FACT_SETS else len(bank_rows(body.limit, body.only)) if body.qset == "bank" else len(irischeck.rows(body.only)) if body.qset == "iris"
              else len([q for q in QUESTIONS if not body.only or q[0] in body.only]))
         run_id = await conn.fetchval("INSERT INTO ask_check_runs (style, started_by, questions, engine, model, qset) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id",
                                      body.style, ctx.email, n, body.engine, model, body.qset)
