@@ -113,10 +113,11 @@ class Result:
                 "unresolved": self.unresolved, "candidateIds": self.candidate_ids}
 
 
-def only_candidates(chosen: Iterable[str], result: Result) -> Tuple[List[str], List[str]]:
-    """The guardrail for any later model call: of the entity ids a model chose, keep those the matcher offered for this text and drop the rest
-    (returned second, to be logged). A model never adds an entity the dictionary did not give."""
-    allowed = set(result.candidate_ids)
+def only_candidates(chosen: Iterable[str], result: Any) -> Tuple[List[str], List[str]]:
+    """The guardrail for any later model call: of the entity ids a model chose, keep those the matcher offered for this text (once each, in
+    order) and drop the rest (returned second, to be logged). A model never adds an entity the dictionary did not give. `result` is the
+    matcher's Result, or a plain list of ids (the AI router's canary, ai/canary.py); None offers nothing."""
+    allowed = set(getattr(result, "candidate_ids", result) or ())
     keep, dropped = [], []
     for c in chosen:
         (keep if c in allowed and c not in keep else dropped).append(c)
