@@ -188,6 +188,12 @@ async def sync(pool, sources: Optional[Iterable[Dict[str, Any]]] = None) -> int:
         return 0
 
 
+def is_wire(row: Dict[str, Any]) -> bool:
+    """A source the official wire reads (Part 3, world/wire.py, decision D33) rather than the resolver: a member of a wire group read for
+    announcements. Every such source in use is read on its own; the resolver serves only the other groups."""
+    return str(row.get("grp") or row.get("group") or "").startswith("wire-") and "wire" in (row.get("uses") or ())
+
+
 BUSINESS_DAY_DELAYS = frozenset({"daily", "eod"})
 
 

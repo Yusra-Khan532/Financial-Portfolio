@@ -17,6 +17,12 @@ Part 25 (widget layer) adds, public:
     GET  /api/world/widgets                  the live widgets' symbol map by slot (strip, board, calendar) from the register's widget rows, the
                                              TradingView partner referral id (TRADINGVIEW_REFERRAL_ID; unset = TradingView's own links), the script host
                                              and locale; a widget switched off in the Console is served as off with its reason (world/widgets.py)
+Part 3 (the official wire, task #578) adds, public once the desk is open (the world_desk switch; administrators always):
+    GET  /api/world/wire                     the newest items of the official wire (world/wire_view.py): headline, link, source name and credit,
+                                             time, linked names, FinLit's own one-line summary only where the AI router gave one, otherwise the
+                                             facts-only line. ?region=in|us|eu|asia|global&kind=official|filing|press-release|all&source=&limit=.
+                                             Cached in Redis for a minute (the wire job moves the copy's generation on when it stores items), and
+                                             only privately in the browser, never at Cloudflare. 404 while the desk is closed to the caller.
 Describes; never advises. Information only, not investment advice.
 """
 from __future__ import annotations
@@ -32,7 +38,7 @@ from pydantic import BaseModel, Field
 
 from ..auth.routes import Ctx, admin_ctx, fail, ip_of
 from ..auth.service import audit, current
-from . import register, resolver, topics, widgets
+from . import register, resolver, topics, widgets, wire, wire_view
 from .adapters import adapter_for
 from .adapters.http import Http
 
@@ -114,6 +120,8 @@ async def build(store) -> Dict[str, Any]:
     except Exception:
         rows, served = [], {}
     serving = set(served.values())
+    # Part 3 (D33): the wire reads every source of a wire group, so each wire source that answered fresh is in use, not only the group's first
+    serving |= {r["id"] for r in rows if register.is_wire(r) and r["status"] == "active" and register.health(r, now) == "ok"}
     if not rows:
         rows = sorted(_seed_rows(), key=lambda r: (r["status"] != "active", r["part"], r["grp"], r["priority"], r["name"]))
     items = [public_row(r, now, serving) for r in rows]
@@ -154,6 +162,48 @@ async def status(request: Request) -> Response:
             admin = False
     body = {"desk": on or admin, "adminOnly": (not on) and admin}
     return Response(content=orjson.dumps(body), media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie"})
+
+
+# ---------------------------------------------------------------- Part 3: the official wire (public once the desk is open)
+async def desk_for(request: Request) -> Optional[str]:
+    """"everyone" when the world_desk switch is on, "admin" for an administrator while it is off, None for anyone else."""
+    if await desk_on(request.app.state.store):
+        return "everyone"
+    try:
+        return "admin" if (await current(request)).role == "admin" else None
+    except Exception:
+        return None
+
+
+@router.get("/wire")
+async def wire_route(request: Request, region: str = "", kind: str = "official", source: str = "", limit: int = 20) -> Response:
+    who = await desk_for(request)
+    if who is None:
+        raise fail(404, "not_found", "The Global Desk is not open yet.")
+    region = region if region in wire_view.BANDS else ""
+    kind = kind if kind in wire_view.KINDS else "official"
+    source = source if register._ID.match(source or "") else ""
+    limit = max(1, min(wire_view.MAX_LIMIT, limit))
+    store = request.app.state.store
+    try:
+        gen = int(await store.redis.get(wire.GEN_KEY) or 0)
+    except Exception:
+        gen = 0
+    key = f"world:wire:v1:{gen}:{region}:{kind}:{source}:{limit}"
+    try:
+        cached = await store.redis.get(key)
+    except Exception:
+        cached = None
+    if cached:
+        body = cached if isinstance(cached, bytes) else str(cached).encode()
+    else:
+        body = orjson.dumps(await wire_view.latest(store, region=region, kind=kind, source=source, limit=limit))
+        try:
+            await store.redis.set(key, body, ex=wire_view.CACHE_S)
+        except Exception:
+            pass
+    return Response(content=body, media_type="application/json",
+                    headers={"Cache-Control": "private, max-age=60" if who == "everyone" else "private, no-store", "Vary": "Cookie"})
 
 
 # ---------------------------------------------------------------- Part 25: the widget layer's configuration (public)
@@ -219,10 +269,10 @@ async def admin_view(store) -> Dict[str, Any]:
         tried = orjson.loads(tried) if isinstance(tried, (str, bytes)) else tried
         built = any(s["adapter"] for s in g["sources"])
         active = any(s["status"] == "active" for s in g["sources"])
-        by_job = any(s["adapter"] and s["status"] == "active" for s in g["sources"])     # what the world-sources job serves (resolver.due_groups)
+        by_job = any(s["adapter"] and s["status"] == "active" for s in g["sources"])     # served by a job: world-sources, or world-wire for a wire group (Part 3)
         out.append({**g, "serving": st.get("serving"), "servingSince": _iso(st.get("serving_since")), "checkedAt": _iso(st.get("checked_at")),
                     "newestAt": _iso(st.get("newest_at")), "note": st.get("note") or "", "tried": tried, "items": items[:5], "itemCount": len(items),
-                    "built": built, "active": active, "byJob": by_job})
+                    "built": built, "active": active, "byJob": by_job, "job": ("world-wire" if name.startswith("wire-") else "world-sources") if by_job else None})
     out.sort(key=lambda g: (not g["byJob"], not g["built"], g["group"]))
     return {"groups": out, "asOf": now.isoformat(), "counts": {"groups": len(out), "byJob": sum(g["byJob"] for g in out), "sources": len(rows),
                                                               "withAdapter": sum(1 for g in out for s in g["sources"] if s["adapter"]),
@@ -263,6 +313,9 @@ async def admin_check(grp: str, request: Request, ctx: Ctx = Depends(admin_ctx))
     if not known:
         raise fail(404, "not_found", "No such group.")
     async with Http(redis=getattr(store, "redis", None)) as http:
-        result = await resolver.resolve_group(store, http, grp, force=True)
+        if grp.startswith("wire-"):            # Part 3: a wire group is read source by source (world/wire.py)
+            result = await wire.check_group(store, http, grp)
+        else:
+            result = await resolver.resolve_group(store, http, grp, force=True)
     await audit(store.pool, ctx.user_id, "world_group_check", grp, ip_of(request), serving=result["serving"], answered=result["answered"])
     return Response(content=orjson.dumps(result), media_type="application/json", headers={"Cache-Control": "no-store"})

@@ -60,6 +60,7 @@ from . import clienterrors as clienterrors_api
 from . import visits as visits_api
 from . import markets as markets_api
 from . import flows as flows_api
+from . import flows_sectors   # task #562: NSDL's fortnightly FPI flows by sector
 from . import fundjobs, sysctl, wake
 from . import options as options_api
 from .auth import routes as auth_routes
@@ -520,6 +521,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world.router)   # /api/world/*: the Global Desk (docs/WORLD.md); Part 0: the source register and the desk switch
     from .world import entities_api as _world_entities
     app.include_router(_world_entities.router)   # /api/world/admin/entities, aliases, mentions, taxonomy: Part 2's Console tab World names
+    from .world import coverage as _world_coverage
+    app.include_router(_world_coverage.router)   # /api/world/tone: Part 5, GDELT coverage and tone per driver and entity (public, Redis 5 min)
     from .world import channels_api as _world_channels
     app.include_router(_world_channels.router)   # /api/world/drivers, channels, sectors and /api/world/admin/rules*: Part 9, the driver library and its editor
     from .ai import api as _ai_router
@@ -972,6 +975,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(clienterrors_api.router)
     app.include_router(visits_api.router)   # POST /api/visits (cookie-free page counter) and GET /api/admin/visitors (Console > Visitors)
     app.include_router(flows_api.router)
+    app.include_router(flows_sectors.router)
     app.include_router(flows_api.admin)
     app.include_router(fundjobs.router)
     app.include_router(sysctl.router)   # /api/admin/system: loads switch, restart, status

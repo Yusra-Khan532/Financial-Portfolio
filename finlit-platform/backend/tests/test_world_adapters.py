@@ -26,6 +26,9 @@ H15 = (FIX / "global" / "frb_h15_tcm.csv").read_text()
 TSY = (FIX / "global" / "treasury_yield_curve_2026.csv").read_text()
 RBI = (WORLD / "rbi_press.xml").read_text(encoding="utf-8")
 SEED = {s["id"]: {**s, "grp": s["group"], "enabled": True} for s in register.seed()}
+# The groups a job serves (Console's "byJob"): the resolver's rates-us and, since Part 3 (task #578), every wire group with a source in use, which the
+# world-wire job reads source by source.
+JOB_GROUPS = len({s["grp"] for s in SEED.values() if s["status"] == "active" and adapter_for(s) is not None})
 NOW = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)      # Thursday: the H.15 file's last day is 1 Dec 2026 (60 weekday hours, fresh); the Treasury's is Friday 27 Nov (108 weekday hours, older than 96 h; weekend hours do not count, task #567 follow-up)
 
 
@@ -333,17 +336,15 @@ async def test_the_job_serves_only_groups_in_use_when_due(app):  # noqa: F811
     store = app.state.store
     await _reset(store.pool)
     due = await resolver.due_groups(store, NOW)
-    assert set(due) == {"wire-in-rbi", "rates-us"}                        # active sources with an adapter; planned groups wait for their part
-    answers = {**rates(), "rbi.org.in": (200, RBI)}
-    async with mock_http(answers) as http:
+    assert set(due) == {"rates-us"}           # active sources with an adapter; planned groups wait for their part; the wire groups are world-wire's (Part 3)
+    async with mock_http(rates()) as http:
         out = await resolver.run_due(store, http=http, now=NOW)
-    assert out["status"] == "ok" and set(out["groups"]) == {"wire-in-rbi", "rates-us"} and out["requests"] == 2
+    assert out["status"] == "ok" and set(out["groups"]) == {"rates-us"} and out["requests"] == 1
     assert await resolver.due_groups(store, NOW + timedelta(minutes=4)) == []
-    assert await resolver.due_groups(store, NOW + timedelta(minutes=15)) == ["wire-in-rbi"]      # RBI every 5 min (the job's 15-minute clock)
-    assert set(await resolver.due_groups(store, NOW + timedelta(hours=6))) == {"wire-in-rbi", "rates-us"}
-    async with mock_http({**rates(), "rbi.org.in": (500, "")}) as http:
-        out = await resolver.run_due(store, http=http, now=NOW + timedelta(minutes=15))
-    assert out["status"] == "partial" and out["unanswered"] == ["wire-in-rbi"]   # a failing source is a partial run, never a failed one
+    assert await resolver.due_groups(store, NOW + timedelta(hours=6)) == ["rates-us"]
+    async with mock_http(rates(h15=(500, ""), tsy=(500, ""))) as http:
+        out = await resolver.run_due(store, http=http, now=NOW + timedelta(hours=6))
+    assert out["status"] == "partial" and out["unanswered"] == ["rates-us"]   # a failing source is a partial run, never a failed one
 
 
 def test_the_world_sources_job():
@@ -371,8 +372,8 @@ async def test_the_console_routes(app, anon, monkeypatch):  # noqa: F811
         assert (await c.put("/api/world/admin/sources/fed-h15", json={"enabled": False})).status_code in (401, 403)
     admin = await _mfa_admin(app, "world-console@example.com")
     v = (await admin.get("/api/world/admin/sources")).json()
-    assert v["counts"]["sources"] == len(SEED) and v["counts"]["byJob"] == 2
-    assert [g["group"] for g in v["groups"][:2]] == ["rates-us", "wire-in-rbi"] and all(g["byJob"] for g in v["groups"][:2])
+    assert v["counts"]["sources"] == len(SEED) and v["counts"]["byJob"] == JOB_GROUPS
+    assert v["groups"][0]["group"] == "rates-us" and all(g["byJob"] for g in v["groups"][:JOB_GROUPS])
     rates_g = v["groups"][0]
     assert [s["id"] for s in rates_g["sources"]] == ["fed-h15", "treasury-yield-curve"] and rates_g["sources"][0]["adapter"].startswith("Federal Reserve")
     assert rates_g["serving"] is None and rates_g["sources"][0]["health"] == "waiting"

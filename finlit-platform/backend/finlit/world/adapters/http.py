@@ -4,7 +4,8 @@
   * per-host caps: one request at a time to a host, at least GAP_S between two requests to it, and at most PER_RUN requests to it in one run
     (a run that needs more stops asking that host and says so);
   * conditional requests: the ETag and Last-Modified a source sent are kept in Redis with the answer, so an unchanged feed answers 304 and costs
-    it almost nothing; the kept copy is used as the answer;
+    it almost nothing; the kept copy is used as the answer. A request made with conditional=False is neither sent conditionally nor kept (Part 3:
+    a one-off page such as a PIB release, read once for its time, never fills Redis);
   * the relay: a source whose register row says relay (its host refuses the AWS server's address) is asked through FinLit's Cloudflare Worker
     (deploy/amfi-relay/, GET /fetch?u=<address>, X-Relay-Key) when AMFI_RELAY_URL is set; when the relay is not set, or refuses, it is asked
     directly.
@@ -22,9 +23,9 @@ from urllib.parse import quote, urlsplit
 import httpx
 import orjson
 
-from .base import NoAnswer
+from .base import BadAnswer, NoAnswer
 
-UA = "FinLit (finlitventures.com) Global Desk"
+UA = "FinLit/1.0 (+https://finlitventures.com; Global Desk)"   # product/version first: FRED drops a request without it (world/series.py)
 REQUEST_S = 15.0
 GAP_S = 1.0
 PER_RUN = 20
@@ -112,6 +113,41 @@ class Http:
             finally:
                 h.last = time.monotonic()
 
+    async def download(self, url: str, sink: Any, max_bytes: int) -> int:
+        """A bulk file (Part 5: GDELT's 15-minute zips) streamed into `sink`, a file object, in 64 KB pieces, so it never sits in memory whole;
+        the same per-host manners as get() (one at a time, GAP_S apart, PER_RUN a run), never kept in Redis. Returns the bytes written. An HTTP
+        error raises NoAnswer with `.status` set (GDELT answers 404 for a file its manifest names before it is up); more than max_bytes raises
+        BadAnswer."""
+        host = urlsplit(url).hostname or ""
+        h = self.hosts.setdefault(host, _Host())
+        async with h.lock:
+            if h.count >= self.per_run:
+                raise NoAnswer(f"not asked: {host} already had {self.per_run} requests this run (the per-host cap)")
+            wait = self.gap_s - (time.monotonic() - h.last)
+            if wait > 0:
+                await asyncio.sleep(wait)
+            h.count += 1
+            self.calls += 1
+            n = 0
+            try:
+                async with self.client.stream("GET", url) as r:
+                    if r.status_code >= 400:
+                        e = NoAnswer(f"answered HTTP {r.status_code}")
+                        e.status = r.status_code        # type: ignore[attr-defined]
+                        raise e
+                    async for chunk in r.aiter_bytes(65536):
+                        n += len(chunk)
+                        if n > max_bytes:
+                            raise BadAnswer(f"the file is larger than {max_bytes:,} bytes")
+                        sink.write(chunk)
+            except httpx.TimeoutException:
+                raise NoAnswer(f"no answer within {REQUEST_S:g} s") from None
+            except httpx.HTTPError as e:
+                raise NoAnswer(f"could not connect ({type(e).__name__})") from None
+            finally:
+                h.last = time.monotonic()
+            return n
+
     async def _ask(self, url: str, relay: bool, conditional: bool, headers: Dict[str, str]) -> Answer:
         kept = await self._kept(url) if conditional else None
         hdr = dict(headers)
@@ -139,6 +175,7 @@ class Http:
         if r.status_code == 304 and kept:
             return Answer(url, 304, kept.get("text") or "", {"content-type": kept.get("ct") or ""}, True, via)
         if r.status_code >= 400:
-            raise NoAnswer(f"answered HTTP {r.status_code}")
-        await self._keep(url, r)
+            raise NoAnswer(f"answered HTTP {r.status_code}", status=r.status_code)
+        if conditional:
+            await self._keep(url, r)
         return Answer(url, r.status_code, r.text, {k.lower(): v for k, v in r.headers.items()}, False, via)

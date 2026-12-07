@@ -28,7 +28,7 @@ import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple, Union
 
 import orjson
 
@@ -723,13 +723,13 @@ async def log_mentions(pool, mentions: Iterable[Mention], extractor: str) -> int
 GKG_ORGS, GKG_LOCATIONS, GKG_URL = 13, 9, 4         # GKG 2.1 columns: V1Organizations, V1Locations, DocumentIdentifier
 
 
-def gdelt_org_mentions(gkg_text: str, about: Tuple[str, ...] = ("IN",), limit: int = 300) -> List[Mention]:
-    """GDELT's organisation names from a GKG 2.1 file (tab-separated), counted, from articles with a location in a country of `about` (GDELT's
-    FIPS codes; India, "IN", by default, so the log holds names Indian stories carry; "Indiana, United States" is US). GDELT writes the names in
-    lower case; the most frequent `limit` come back as mentions."""
+def gdelt_org_mentions(gkg_text: Union[str, Iterable[str]], about: Tuple[str, ...] = ("IN",), limit: int = 300) -> List[Mention]:
+    """GDELT's organisation names from a GKG 2.1 file (tab-separated; its text, or its lines as world/gdelt.lines streams them), counted, from
+    articles with a location in a country of `about` (GDELT's FIPS codes; India, "IN", by default, so the log holds names Indian stories carry;
+    "Indiana, United States" is US). GDELT writes the names in lower case; the most frequent `limit` come back as mentions."""
     counts: Counter = Counter()
     example: Dict[str, str] = {}
-    for line in (gkg_text or "").splitlines():
+    for line in ((gkg_text or "").splitlines() if isinstance(gkg_text, str) else gkg_text):
         cols = line.split("\t")
         if len(cols) <= GKG_ORGS:
             continue
@@ -740,3 +740,10 @@ def gdelt_org_mentions(gkg_text: str, about: Tuple[str, ...] = ("IN",), limit: i
             counts[org] += 1
             example.setdefault(org, cols[GKG_URL])
     return [Mention(o, reason="unmatched", kind_hint="organisation", weight=n, source_ref=example.get(o, "")) for o, n in counts.most_common(limit)]
+
+
+def org_mentions_from_counts(counts: Dict[str, Any], limit: int = 300) -> List[Mention]:
+    """The same mentions from counts the coverage job kept over a whole day of GDELT files (world/gdelt.count_orgs: {name: [articles, example
+    address]}, Part 5), so the nightly job reads 96 files' names without fetching any file again."""
+    top = sorted(counts.items(), key=lambda kv: (-int(kv[1][0]), kv[0]))[:limit]
+    return [Mention(o, reason="unmatched", kind_hint="organisation", weight=int(v[0]), source_ref=str(v[1] or "")) for o, v in top]

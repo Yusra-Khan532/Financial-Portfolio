@@ -1290,8 +1290,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_lc.add_argument("--max-minutes", type=float, default=6.0, help="stop starting Dhan calls after this long; shares not reached go first next run")
     p_ws = sub.add_parser("refresh-world-sources", help="every 15 minutes: the Global Desk's fallback groups, each served from its first healthy source (world/resolver.py; docs/WORLD.md Part 22)")
     p_ws.add_argument("--max-minutes", type=float, default=3.0, help="stop starting groups after this long; the groups not reached go first next run")
+    p_ww = sub.add_parser("refresh-world-wire", help="every 5 minutes: the Global Desk's official wire; every official source in use read at its own pace into news_items, each new item linked to the entity dictionary, one-line summaries through the AI router where a provider is ready (world/wire.py; docs/WORLD.md Part 3)")
+    p_ww.add_argument("--max-minutes", type=float, default=3.0, help="ask no new source after this long; the sources not reached are due first next run")
     p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
     p_we.add_argument("--max-minutes", type=float, default=12.0, help="no new Wikidata batch and no GDELT step after this long; what was not reached goes first next night")
+    p_wg = sub.add_parser("refresh-world-gdelt", help="every 15 minutes: GDELT coverage and tone; GDELT's 15-minute GKG files (English and translingual) streamed, each article linked to the Global Desk's entities and drivers, articles, outlets and tone per entity, driver and IST day; the DOC API's 90-day context for two drivers a run (world/coverage.py; docs/WORLD.md Part 5)")
+    p_wg.add_argument("--max-minutes", type=float, default=5.0, help="no new file and no DOC API call after this long; files not reached go first next run")
     p_ac = sub.add_parser("run-ai-canary", help="daily: the AI router's canary, a small fixed set through each enabled provider, one batched call each; a provider whose score drops is demoted (ai/canary.py; docs/WORLD.md Part 23)")
     p_ac.add_argument("--max-minutes", type=float, default=4.0, help="ask no new provider after this long; the run is recorded with what it has")
     p_od = sub.add_parser("offload-dispatch", help="every 30 minutes: Global Desk offloaded compute; sends each offloaded task to its free runner in the NIGHT window (GitHub workflow_dispatch), expires runs past their deadline, runs the reduced version on the server when a runner did not deliver (world/offload/dispatch.py; docs/WORLD.md Part 24)")
@@ -1342,6 +1346,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_fl.add_argument("--full", action="store_true", help="reload the full FPI history, month by month (the first run does this by itself)")
     p_fl.add_argument("--only", nargs="*", default=None, help="steps: fii dii nse oi nifty")
     p_fl.add_argument("--max-age-hours", type=float, default=None, help="skip when this ran fine in the last N hours")
+    p_fs = sub.add_parser("refresh-fpi-sectors", help="nightly: NSDL's fortnightly sector-wise FPI report (task #562): the fortnights not yet read, newest first, a few pages a run")
+    p_fs.add_argument("--max-reports", type=int, default=8, help="at most this many report pages a run")
+    p_fs.add_argument("--max-minutes", type=float, default=4.0, help="no new request after this many minutes")
     p_bd = sub.add_parser("backfill-dii", help="resumable: fill earlier days of DII flows from NSDL's own DII date form (insert-only, strictly validated); stops where NSDL has nothing older")
     p_bd.add_argument("--from", dest="start", default="2025-04-01", help="oldest day to try (YYYY-MM-DD)")
     p_bd.add_argument("--to", dest="end", default=None, help="newest day to try (default: the day before NSDL's first known DII report)")
@@ -1534,6 +1541,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                                                "failed": [k for k, v in result["steps"].items() if v["status"] == "failed"]})
             print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-fpi-sectors":
+            from . import flows_sectors
+            from .mf import record_run
+            result = await flows_sectors.refresh(store, max_reports=args.max_reports, max_minutes=args.max_minutes)
+            await record_run(store, args.cmd, {**{k: result[k] for k in ("status", "calls", "listed", "notReached")}, "read": len(result["read"]), "failed": result["failed"]})
+            print(result)
+            return 0 if result["status"] in ("ok", "partial") else 1
         if args.cmd == "backfill-dii":
             from datetime import date as _date
             from . import flows
@@ -1632,6 +1646,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-wire":
+            from .world import wire as world_wire
+            from .mf import record_run
+            try:
+                result = await world_wire.run(store, max_minutes=args.max_minutes)
+            except Exception as e:      # the database itself: a source failing is recorded on the source, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] in ("ok", "partial") else 1
         if args.cmd == "refresh-world-markets":
             from .world import markets as world_markets
             from .mf import record_run
@@ -1641,6 +1665,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
             await record_run(store, args.cmd, result)
             print(result)
+            return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-gdelt":
+            from .world import coverage as world_coverage
+            from .mf import record_run
+            try:
+                result = await world_coverage.run(store, max_minutes=args.max_minutes)
+            except Exception as e:      # the database itself: GDELT not answering is recorded on its source rows, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print({k: v for k, v in result.items() if k != "lanes"}, {k: (v.get("status"), v.get("files")) for k, v in (result.get("lanes") or {}).items()})
             return 0 if result["status"] in ("ok", "partial") else 1
         if args.cmd == "refresh-world-entities":
             from .world import entities_job as world_entities_job

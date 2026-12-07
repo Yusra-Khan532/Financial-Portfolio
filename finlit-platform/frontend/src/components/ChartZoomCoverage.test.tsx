@@ -139,6 +139,7 @@ EXEMPT["mf/report/ui.tsx"] = "the scheme report's score ring (one figure) and th
 EXEMPT["pages/QueryBuilder.tsx"] = "only the chevrons of the guide toggle (task #501) and the icons of its steps and example cards, no chart";
 EXEMPT["swot/AiSummaryCard.tsx"] = "only the thumbs icons on each point of the AI portfolio summary (task #551), no chart";
 EXEMPT["pages/Outlook.tsx"] = "only the chevrons of the assumptions fold and the three methodology panels (task #395); its two charts are drawn by charts/OutlookChart.tsx, which has the arrow";
+EXEMPT["components/world/Sparkline.tsx"] = "the Global Desk's small coverage bars (240 x 40, one bar a day) inside the How widely a story is covered card (task #579), with the day's article count and tone written beside them; nothing to enlarge";
 // task #548: the compare page as the team's design pack "FinLit-MF-Compare" draws it: the Growth of ₹100 chart has the pack's own zoom (+, −, Reset, keys
 // + and −) and every panel chart sits in the chart panel beside the table, whose rows write every figure; the pack has no enlarge arrow
 for (const f of ["mf/compare548/charts.tsx", "mf/compare548/ui.tsx", "mf/compare548/Matrix.tsx", "mf/compare548/Page.tsx", "mf/compare548/Panel.tsx"]) EXEMPT[f] = "the compare page as the design pack FinLit-MF-Compare draws it (task #548): its own zoom on the ₹100 chart, the panel charts beside a table that writes every figure; no enlarge arrow in the pack";

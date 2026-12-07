@@ -34,9 +34,9 @@ Rules every part obeys:
 | 0 | Foundations: source register, wording rules, this plan | S | 0 | — | **Done** (task #556) |
 | 1 | World data store and clean-up of the public tracker | M | 0 | 0, 22, 25 | **Done** (task #576) |
 | 2 | Entities, aliases and the driver/event taxonomy | M | 0 | 0 | **Done** (task #569) |
-| 3 | Official wire and the news core tables | M | 0 | 0, 2, 22 | To do |
+| 3 | Official wire and the news core tables | M | 0 | 0, 2, 22 | **Done** (task #578) |
 | 4 | Media lane, advice filter and story clustering | M | 1a | 3, 22 | To do |
-| 5 | GDELT coverage and tone (bulk files plus `lab-global-tone`) | S | 0 | 2 | To do |
+| 5 | GDELT coverage and tone (bulk files plus `lab-global-tone`) | S | 0 | 2 | **Done** (task #579) |
 | 6 | Global Desk: feed, filters, reading pane, story pages (6a, 6b) | L | 1a | 3, 4 | To do |
 | 7 | World markets screen | M | 1b | 1, 25, 26 | To do |
 | 8 | Economic calendar and world macro tiles | M | 1b | 1, 2, 25 | To do |
@@ -98,6 +98,14 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D30 | Which source feeds which row (Part 1) | Index levels: S&P 500, Nasdaq Composite, Dow Jones and Nikkei 225 from FRED's index series (end of day); FTSE 100, DAX, CAC 40, Hang Seng and Shanghai Composite from Twelve Data (`TWELVEDATA_API_KEY`), else EODHD (`EODHD_API_KEY`), both end of day; the FTSE 100 from EODHD through a tracker fund (ISF, then VUKE), priced in pence or pounds and labelled "via ISF fund" with its note. World gold (US$/oz): Twelve Data XAU/USD, else EODHD XAUUSD, end of day. Brent and WTI: EIA (end of day, published weekly). The rupee: FBIL's reference rate (13:30 IST), FRED's DEXINUS second. Dollar index and euro: Federal Reserve H.10. US 10-year and 2-year yields: Federal Reserve H.15, then the US Treasury's file, FRED last. Every row shows "source · delay · as of date", the delay as its source gives it ("End of day", "Delayed 15 min") | 1, 7 |
 | D31 | When a row shows a dash (Part 1) | Only when its data is missing: no key set on the server for every source in its chain ("Not connected yet: this series needs a market-data key on the server (EODHD or Twelve Data)."), the fetch failed (the job's reason, kept in `macro_meta` `world.quotes`), the source is paused in the Console, or the newest close is older than its limit (10 days; weekly sources 21, monthly 50, EIA 16). The reason is shown beside the dash, one line per reason | 1 |
 | D32 | The store and its job (Part 1) | `world_quotes_daily` keeps each day under the register id that gave it (key symbol, date, source), so a row's figure always names the source that gave it, and each day of a row comes from one source with one symbol (an index and its tracker fund never mix). The `world-markets` job runs every hour: it asks an official series not fetched in the last 3 hours (the Lab's global-cues job often has) and a market series not fetched in the last 45 minutes, both at once, keeps EODHD's answers 12 hours, copies about 430 days back, and clears the shared copy of `/api/global-markets` | 1 |
+| D33 | Who reads the wire groups (Part 3) | The `world-wire` job reads every active source of a wire group (`wire-in-rbi`, `wire-in-sebi`, `wire-in-pib`, `wire-in-exchange`, `wire-us-fed`, `wire-us-trade`, `wire-us-sec`, `wire-energy`, `wire-eu`, `wire-uk`, `wire-jp`, `wire-multilateral`, `wire-world-policy`, `wire-press-release`), each at its own pace (its register refresh, never under 5 minutes; every 15 minutes or more between 00:00 and 06:00 IST), one request at a time per host. The Part 22 resolver skips the wire groups: a wire is many publishers side by side, not one figure from a first choice and its backups | 3, 22 |
+| D34 | robots.txt (Part 3) | A source read as a web page (OFAC's recent actions, PIB's release pages, the PBoC) is read only where the host's robots.txt lets FinLit's reader in: robots.txt is read once a day per host; a 4xx answer means the host sets no rule; a 5xx or no answer means the page is not read that run. Feeds (RSS, Atom, JSON APIs) are published for readers and are read as they are. The PBoC's robots.txt turns away every reader but one search engine, so `pboc-news` stays planned | 3, 22 |
+| D35 | One item once (Part 3) | `news_items.dedup_hash` is SHA-256 of the publisher's own number where the address does not carry it (`fr:<document number>` for the Federal Register, whose two lists name one document twice; `pib:<PRID>`), or else of the item's address with its tracking parameters and fragment removed; a second answer with the same hash and a new headline from the same source updates the headline. Precision: `minute` where the publisher gives a time, `day` where it gives a date only (shown as the date, never a made-up time); PIB's feed has no dates, so its time comes from each release page ("Posted On"), at most 8 new pages a run. A time in the future is held at the moment it was read. SimHash of the headline is kept for Part 4's clustering. Items are kept 180 days, except one that leads or anchors a story | 3, 4 |
+| D36 | What the public route shows (Part 3) | `GET /api/world/wire`: the headline, the link to the publisher's page, the source's name and credit line, the time, the kind and the linked names; FinLit's own one-line summary only where the AI router (`ai.router.card`, task "card", story id `wire:<id>`) gave one that passed its checks and FinLit's word check, labelled "AI-assisted · not reviewed"; otherwise the facts-only line ("Official release from <source>. Names: …"). At most 6 summaries are asked a run, for items of the last 24 hours, each at most 3 times. At most 3 items from one source in an unfiltered list; headlines flagged as tips are never listed. Open to everyone once the `world_desk` switch is on, to administrators always (404 for anyone else); cached in Redis for a minute under a generation the job moves on when it stores items | 3, 6, 23 |
+| D37 | Where coverage is counted (Part 5) | From GDELT's own 15-minute Global Knowledge Graph files (`lastupdate.txt` for English, `lastupdate-translation.txt` for the 65 machine-translated languages), streamed: each zip goes to a temporary file (1 MB in memory, then disk) and is read line by line, so a 2.5 MB or 8 MB file never sits whole in memory. One GKG row is one article: its outlet (domain), title, themes, places, organisations and tone. The events export is not used for counts (it lists events, many per article, and has no tone spread); its row is in the register as planned for Part 4. The DOC API is not the count source: it answers one query every 5 seconds and refuses often from a shared address | 5 |
+| D38 | How an article is linked (Part 5) | To an entity: a name in its English title found by Part 2's matcher (exact and normalised steps only, no fuzzy step, so a translated title never links by a near spelling); a GDELT organisation name that is an exact or normalised alias of exactly one entity without context or avoid words; and its main country (the most named place, FIPS to ISO, `cty:<ISO>`). To a driver: through a title entity of kind company, central bank, body or factor that Part 2 links to the driver (a country never makes a driver link); a phrase from the driver's rule in an English title (a "strict" driver also needs its place among the article's places); or one of the driver's GDELT themes named at least 3 times in the article, in its place. Tuned on 7 Dec 2026's files: "Brent Venables", the Gold Cup, "gas pedal", a basketball "Border War" and Italian "ai" no longer link | 5, 9 |
+| D39 | The DOC API and the Lab's `lab-global-tone` (Part 5) | Ported as enrichment only: the Lab's queries become one per driver (27, English-language sources), its pacer (one call every 7 s, one 30 s pause after a 429 or a dropped connection, then the rest wait), its percentile (ties count half) and its 90-day context. Each driver's `timelinetone` and `timelinevolraw` are asked once a UTC day, at most 2 drivers a run, and kept in `world_tone_doc`. They stand in only while FinLit's own file counts have fewer than 7 complete days, are labelled with the DOC API's own credit line, and the two counts are never added together. The Lab branch itself was never merged, so this is its only copy on main (its Redis key `lab:gtone` and its page `WorldTone.tsx` were not brought over) | 5 |
+| D40 | Days, comparisons and the register (Part 5) | A day is the IST day of each 15-minute file (IST midnight is 18:30 UTC, a file boundary). A day counts as complete when at least 90 of its 96 English files were read; today is shown as "so far" with its files read. The comparison is the latest complete day against the mean of the complete days in the 30 days before it (a complete day with no article counts as 0), only with at least 7 such days; the tone percentile uses the last 90 complete days. Outlets are distinct domains a day (kept for the two open days, then only the count). The GKG rows move in the register from "World events" to their own topic "How widely a story is covered" (English first, translingual second, the DOC API third, BigQuery fourth), and the events export is listed under "World events" for Part 4 | 4, 5 |
 | D41 | Rule shape and direction words (Part 9) | One rule is a driver, a channel, one NSE target (sector, industry or basic industry, stored by NSE code and level, so a rename in NSE's list never orphans it), a direction (tailwind, headwind or mixed: the words the site's macro backdrop already uses, each shown with its own mark, so colour is never the only signal), "tends to ..." and a one-line why, a strength (direct, clear or indirect link) and an optional "keep in mind" line. The page reads it as one sentence, "When {the driver's move}, companies in {target} tend to {...}", always for the driver's rise, with the note that a fall tends to work the other way. Twelve channels in six mechanisms (input cost, realisation, export demand, domestic demand, flows and rates, regulation) | 9, 10 |
 | D42 | Sources, the publish check, seed and editor (Part 9) | Every driver card has at least two dated https sources; a rule cites the card's sources unless it carries its own; a company note always carries its own. A rule is published only when its sentence passes `finlit.wording.problems`, its target exists in NSE's lists at its level, and its channel and driver exist; anything else can be kept as a draft. The reviewed seed (`world/channel_data.py`) is written on every start only when it changed; a row an editor touched is never overwritten; every change keeps an immutable version (`driver_rule_versions`) and an audit entry | 9 |
 | D43 | Company notes and the reading (Part 9) | Company-level notes only where FinLit holds the fact (an importer, an exporter, a plant overseas, a business tied to the driver), eight to start, each with its own dated source; no stock-level statistics (world betas stay with Parts 14 and 16). A driver with a market series shows its latest close from `world_quotes_daily` (Part 1) with the change over about a month, the source, the delay and the as-of date | 9, 13, 14 |
@@ -153,6 +161,45 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
   dash; the chain, the switch to the next source and the age limit; the job; freshness; the job and the endpoint against a fake network),
   `test_global_markets_294.py`, `frontend/src/components/world/worldRows576.test.tsx`, `components/dashboard/ftseTracker.test.tsx`;
   `docs/tasks/576-checklist.md` and its shots.
+- **The User-Agent (fix of 7 Dec 2026, after Part 1 went live)**: the first live run left the S&P 500, Nasdaq, Dow and Nikkei 225 rows with a dash
+  ("FRED could not be reached (no answer within 15 s)") although FRED had their closes. FRED drops a request whose User-Agent has no
+  product/version token, and the shared fetcher sent "FinLit (finlitventures.com) market data" (the tracker before Part 1 sent httpx's own name, so
+  it worked). `series.UA` and the adapters' `UA` are now "FinLit/1.0 (+https://finlitventures.com; ...)", which FRED, the Federal Reserve, the US
+  Treasury, the New York Fed and EIA all answered in under a second; `backend/tests/test_world_user_agent.py` keeps that form and checks the FRED
+  request carries it. The Lab's global-cues job imports the same name, so its FRED fallback is fixed too.
+
+## Part 3: what is in place
+
+- **The tables**: migration 189 (`backend/finlit/migrations/189_news_core.sql`; 186 was taken on main by task #564 before this part merged, and
+  187-188 are held by the parts in flight) adds `news_items` (one row per item: `source_id` (a register row), `title`, `url`, `published_at` and
+  `time_precision` (minute or day), `fetched_at`, `kind` (official, filing, press-release, news), `language`, `country`, `region`, `dedup_hash`
+  (unique, D35), `dedup_key`, `title_simhash`, `display_class`, `tip_flag` and `tip_reason`, `story_id`, `summary` with its label, and `extra`),
+  `news_item_entities` (item, entity, method, confidence; from `matcher.link_and_log`, plus the publisher's own entity) and `news_stories` (the
+  table Part 4 fills; an item that leads or anchors a story is never pruned).
+- **The sources**: every official source in the register with an adapter is in use: the RBI, SEBI, PIB, NSE (announcements and the new
+  `nse-circulars`), BSE (through the exchange relay), the Fed, the Federal Register (public inspection and documents, filtered to the trade
+  agencies), USTR, OFAC (its recent-actions page; the old RSS file stopped in 2023), the SEC (8-K filings; routine items dropped), EIA, the ECB,
+  the European Commission press corner, the Bank of England, GOV.UK (HM Treasury and the Department for Business and Trade), the Bank of Japan, the
+  WTO and PR Newswire (press releases, kept apart by kind). New adapters in `world/adapters/official.py`; robots.txt in `world/adapters/robots.py`
+  (D34); the feed reader now reads NSE's dates and marks date-only items. Still planned: `imf-news` (the IMF answers 403 to the server; the relay
+  carries only the exchange hosts) and `pboc-news` (D34).
+- **The job**: `world-wire` (`refresh-world-wire --max-minutes 3`; `jobs/registry.py`: priority 23, 150 MB, limit 8 minutes, every 5 minutes, SLA
+  1 hour; docs/JOBS.md; `backend/finlit/world/wire.py`). Each run reads the sources that are due (D33), stores new items (D35), links names
+  through Part 2's matcher (at most 400 a run), asks the AI router for summaries (D36), and once a day removes items older than 180 days. A source
+  that fails is rested by Part 22's back-off and the run is "partial", never failed; the other sources carry on. Console > World sources'
+  "Check now" on a wire group reads that group's sources at once. Freshness dataset `world_wire` (1 hour, 3 hours late).
+- **Route**: `GET /api/world/wire` (`world/wire_view.py`, D36), filters `region`, `kind`, `source`, `limit`.
+- **On the page**: "Latest from official sources" on `/world/sources` (`frontend/src/components/world/WireLatest.tsx`, styles `wd-wire-*` in
+  `styles/world.css`): the newest 8 items, each with its source, time, kind, the headline linked to the publisher's page and the summary or the
+  facts line. Shown while the desk is open to the reader (administrators see it marked "Administrators only"); nobody else asks the route. Part 6
+  builds the real desk on the same route.
+- **Not yet**: tone is not scored (the news-sentiment job scores only article text; Part 4 and Part 5 add it); the BSE feed's live shape is read
+  through the relay and was not seen from the build machine (BSE turns it away); `SEC_CONTACT_EMAIL` (optional) sets the contact address the SEC
+  asks for, otherwise FinLit's own.
+- **Proof**: `backend/tests/test_world_wire.py` (recorded answers in `tests/fixtures/world/`: every adapter, dates and precision, robots.txt, the
+  de-duplication, the job end to end with the per-host gap and each source's pace, failing sources, summaries through a stand-in router, the route,
+  prune, Check now, the job's declaration and freshness), `frontend/src/components/world/wireLatest578.test.tsx`; `docs/tasks/578-checklist.md`
+  and `docs/tasks/578-shots/`.
 
 ## Part 22: what is in place
 
@@ -318,6 +365,47 @@ guarded upload route. The runner never connects to the database and never sees a
 - **Proof**: `backend/tests/test_world_widgets.py`, `frontend/src/components/world/liveWidget571.test.tsx`, screenshots and the page-weight check
   in `docs/tasks/571-checklist.md`.
 
+## Part 5: what is in place
+
+- **Tables**, migration 187: `world_coverage_daily` (kind entity or driver, key, IST day: articles, translated articles, outlets, the tone's sum
+  and sum of squares, with the average and the spread (population standard deviation) as generated columns, so every added file keeps them
+  exact), `world_coverage_domains` (the outlets of the two open days), `world_gdelt_slices` (each 15-minute file read once per lane: rows,
+  linked rows, bytes, milliseconds; it is written in the same transaction as the counts, so a file is never counted twice) and
+  `world_tone_doc` (the DOC API's daily counts and tone per driver, D39).
+- **The shared reader**, `backend/finlit/world/gdelt.py`: GDELT's two manifests, the file names, a streamed download (`Http.download`, 64 KB
+  chunks, a size cap, one request at a time to a host), the line reader and the GKG row parser (outlet, title, language, tone, themes, places,
+  organisations). Part 2's `world-entities` job now uses it too.
+- **The `world-gdelt` job** (`world/coverage.py`, `refresh-world-gdelt --max-minutes 5`, every 15 minutes, light, limit 10, SLA 2 hours;
+  docs/JOBS.md): per lane, the manifest, then the files of the last 12 hours not read yet, newest first, at most 4 a lane a run, never one newer
+  than the manifest names (a translingual file GDELT names before it is up answers 404 and is asked again next run); each file is counted and
+  linked (D38) and added in one transaction; then the DOC API for 2 drivers (D39). Health goes on the register rows `gdelt-gkg-en`,
+  `gdelt-gkg-translingual` and `gdelt-doc-api` (a source's newest item is the newest file read so far, so filling an older gap never makes it
+  look behind), and the job records the topic's serving source in `world_groups` as Part 22's resolver does (English first, translingual when
+  only it answered), so the Sources page says "Read from ... last read ... ago". Rows older than 400 days are removed. On 7 Dec 2026 a run read
+  4 English and 3 translingual files in about 1.5 minutes, most of it the DOC API's pauses; the whole worker process peaked at 107 MB.
+- **Part 2 reads the same files, not a second copy**: each file's India-story organisation names are added to a Redis hash for its IST day
+  (`world:gdelt:orgs:<day>`, 4 days); the nightly `world-entities` job takes yesterday's whole day once (about 96 files instead of the newest
+  one) and downloads the newest file itself only when the hash is missing.
+- **Route**: `GET /api/world/tone` (public, Redis 5 minutes, `Cache-Control: public, max-age=300`; the job clears it): every driver with today
+  so far, the latest complete day (articles, outlets, translated articles, average tone, spread), the 30-day comparison and its basis, the tone
+  percentile and a 30-day line, plus the files read today, the credit line, what the figures mean and the describe-only line;
+  `?entity=<id>` gives one entity (400 for a malformed id, 404 for an unknown one).
+- **Proof view**: on `/world/sources`, the topic "How widely a story is covered" spans its row and holds the coverage-and-tone strip
+  (`frontend/src/components/world/CoverageStrip.tsx`, data `lib/world.ts` `useWorldTone`; `useEntityTone` is ready for later parts): a driver
+  choice (opening on the driver furthest above its usual coverage), four figures, the comparison or why there is none yet, today so far, a 30-day
+  bar line with a label for screen readers, the credit line and the describe-only line. The bar line is its own component,
+  `components/world/Sparkline.tsx`, for the side rail (Part 6), driver pages (Part 9) and the terminal layout (Part 21).
+- **Measured** on 6 and 7 Dec 2026's files (a local copy): an English file is about 2 MB zipped with 300 to 800 articles and takes about
+  0.3 s with its download, a translingual one about 4 MB with about 1,000 articles and 1.5 s; counting and linking alone is 0.2 s and 0.3 s.
+  Reading 6.7 MB of rows peaks under 1.5 MB of Python memory (a test pins it).
+- **Proof**: `backend/tests/test_world_coverage.py` (24 tests: the rules for every driver, the reader on trimmed real files
+  `tests/fixtures/world/gdelt_gkg_*_sample.tsv.gz`, linking and its false hits, exact sums, the pacer (at least 5 s between calls), the
+  comparisons, the job end to end with a late file and a gap, the serving source, Part 2's hand-over, the route and its cache),
+  `frontend/src/components/world/coverageStrip579.test.tsx` (7 tests), and the screenshots in `docs/tasks/579-checklist.md`.
+- **Open**: Part 4 reads the same GKG rows for its news lane and should take them from this job's reader rather than download them again
+  (zero.md: "from the GKG rows Part 4 already downloads"); the side rail and driver pages that show the strip come with Parts 6 and 9; the
+  BigQuery history (`gdelt-history`) is for Parts 9, 14 and 17.
+
 ## Part 9: what is in place
 
 - **Tables**, migration 190: `world_channels` (12 channels, each in one of six mechanisms), `driver_library` (one card per world driver: the move
@@ -384,7 +472,7 @@ Paths below are under `finlit-platform/backend/finlit/` (backend) or `finlit-pla
 4. **lab-global-trade-map**: `trade.py` and `wto.py` (parts 1 and 22, and the import weights for the part 26 commodity basket).
 5. **lab-global-companies**: `companies.py`, the SEC XBRL adapter (parts 13, 22).
 6. **lab-global-mood**: the US-edition Google News topics in `mood.py` (part 4).
-7. **lab-global-tone**: `gtone.py`, GDELT tone (part 5). It goes last because it is an untested work-in-progress snapshot.
+7. **lab-global-tone**: `gtone.py`, GDELT tone (part 5). It goes last because it is an untested work-in-progress snapshot. Ported in Part 5 (task #579) as the DOC API enrichment of `world/coverage.py` (D39).
 
 Drop lab-global-options and lab-global-trade. Nothing is left to port from lab-global, fix/global-cues-sources, fix/global-cues-h15, task/294-global-markets or task/298-global-markets-rework.
 
