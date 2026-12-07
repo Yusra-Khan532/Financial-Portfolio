@@ -253,7 +253,7 @@ async def test_basic_has_no_written_answers_only_the_listed_questions(app):
     m = await signed_in(app, "b0@example.com")
     r, _ = await ask(m)
     d = r.json()["detail"]
-    assert r.status_code == 403 and d["status"] == "plan_required" and d["plan"] == "silver" and "every paid plan (50 a month" in d["detail"] and "100 a month on Gold and Platinum" in d["detail"]
+    assert r.status_code == 403 and d["status"] == "plan_required" and d["plan"] == "silver" and "60 a month on Combined, 100 on Gold and 300 on Platinum" in d["detail"]   # task #565: as the Plans page states them
     assert client.calls == []                                                    # nothing reached the model
     q = (await m.get("/api/ask/quota")).json()
     assert q["enabled"] and (q["limit"], q["used"], q["left"]) == (0, 0, 0)
@@ -262,7 +262,7 @@ async def test_basic_has_no_written_answers_only_the_listed_questions(app):
 @pg
 async def test_silver_uses_its_fifty_then_gets_a_clear_message(app):
     enable(app, FakeClient([{"text": ["Answer 49."]}, {"text": ["Answer 50."]}]))
-    m = await signed_in(app, "s49@example.com", plan="silver")
+    m = await signed_in(app, "s49@example.com", plan="equity")   # task #565: a one-area plan keeps Silver's 50 (a stored "silver" reads as Combined: 60)
     uid = (await m.get("/api/auth/me")).json()["user"]["id"]
     async with app.state.store.pool.acquire() as conn:          # 48 already asked this month
         await conn.execute("INSERT INTO ai_usage (user_id, month, used) VALUES ($1, $2, 48)", uid, quota.month_of())
@@ -281,10 +281,15 @@ async def test_silver_uses_its_fifty_then_gets_a_clear_message(app):
 @pg
 async def test_silver_and_gold_allowances(app):
     enable(app, FakeClient([]))
-    s = await signed_in(app, "s50@example.com", plan="silver")
+    s = await signed_in(app, "s50@example.com", plan="equity")   # task #565: a stored "silver" reads as Combined, which has 60
     g = await signed_in(app, "g100@example.com", plan="gold")
     assert (await s.get("/api/ask/quota")).json()["limit"] == 50
     assert (await g.get("/api/ask/quota")).json()["limit"] == 100
+    # task #565: a Platinum member was shown (and given) Gold's 100; the Plans page states 300 for Platinum and 60 for Combined
+    p = await signed_in(app, "p300@example.com", plan="platinum")
+    c = await signed_in(app, "c60@example.com", plan="combined")
+    assert (await p.get("/api/ask/quota")).json()["limit"] == 300
+    assert (await c.get("/api/ask/quota")).json()["limit"] == 60
 
 
 async def summary(c, symbol="RELIANCE"):

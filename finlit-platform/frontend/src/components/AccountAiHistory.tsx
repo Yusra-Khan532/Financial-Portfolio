@@ -7,6 +7,7 @@ import { clearAskHistory, loadAskHistory, memoryApplies, RETENTION_DAYS } from "
 import { useAuth } from "../lib/auth";
 import { loadRecent } from "../lib/askExplorer";
 import { onDevice } from "./AskHistory";
+import { clearChats } from "../lib/askChats";   // task #565: the conversations kept on this device go with the history
 import "../styles/ask-memory.css";
 
 export function AccountAiHistory() {
@@ -29,6 +30,7 @@ export function AccountAiHistory() {
     setBusy(true); setMsg(null);
     try {
       const r = await clearAskHistory();
+      clearChats();
       setCount(0); setConfirm(false);
       setMsg({ ok: true, text: r.deleted === 1 ? "1 question was deleted." : `${r.deleted} questions were deleted.` });
     } catch {

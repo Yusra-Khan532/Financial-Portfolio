@@ -253,7 +253,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     if cap <= 0 and kind == "summary":
         raise fail(403, "plan_required", "AI summaries from FinLit AI are part of every paid plan (10 a month).", plan="silver")
     if cap <= 0:      # Basic (founder, 17 Nov 2026): the listed questions only, which answer in the browser and never reach this endpoint
-        raise fail(403, "plan_required", "Written answers from FinLit AI are part of every paid plan (50 a month; 100 a month on Gold and Platinum). "
+        raise fail(403, "plan_required", "Written answers from FinLit AI are part of the paid plans (60 a month on Combined, 100 on Gold and 300 on Platinum). "
                    "The listed questions answer at once on every plan.", plan="silver")
     await limit(request, "ask:min", f"u:{ctx.user_id}", 6, 60)          # at most 6 questions a minute, whatever the allowance
     if kind == "question" and guard.find(question):
@@ -567,6 +567,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             extra: List[Any] = []
             if doc_sym and "company" in kinds and service.ISSUE_WORDS.search(question):
                 extra = [("get_finlit_prism", {"symbol": doc_sym}), ("get_company_section", {"symbol": doc_sym, "section": "ownership_insights"})]
+            n_q = service.quarters_asked(question) if doc_sym and kind == "question" else 0
+            if n_q:          # task #560: a question over several quarters reads the filing history of each of them before the model starts
+                extra.append(("search_company_filings", {"symbol": doc_sym, "query": question[:200], "quarters": n_q}))
             for d in doc_reads:
                 await emit("status", {"text": tools.label("read_company_document", d)})
             asked = [("read_company_document", d) for d in doc_reads] + extra

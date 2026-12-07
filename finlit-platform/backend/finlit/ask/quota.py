@@ -11,7 +11,7 @@ from datetime import date, datetime
 from typing import Any, Dict, Literal, Optional
 from zoneinfo import ZoneInfo
 
-from ..auth.entitlements import LIMITS, sees_all
+from ..auth.entitlements import AI_QUESTIONS_BY_PLAN, LIMITS, sees_all
 
 IST = ZoneInfo("Asia/Kolkata")
 Kind = Literal["question", "summary"]
@@ -43,9 +43,14 @@ def next_month(m: date) -> date:
 
 
 def allowance(ctx, kind: Kind = "question") -> int:
-    """Questions (or AI summaries) a month for this member's plan. An administrator counts as Gold (or as the plan being previewed with "view as")."""
-    plan = "gold" if sees_all(ctx) else ctx.plan
-    return int(LIMITS.get(plan, LIMITS["basic"])[_LIMIT_KEY[kind]])
+    """Questions (or AI summaries) a month for this member's plan. An administrator counts as Gold (or as the plan being previewed with "view as").
+    Task #565: questions follow the plan itself where the Plans page gives it its own figure (Combined 60, Platinum 300; AI_QUESTIONS_BY_PLAN)."""
+    if sees_all(ctx):
+        return int(LIMITS["gold"][_LIMIT_KEY[kind]])
+    tier_cap = int(LIMITS.get(ctx.plan, LIMITS["basic"])[_LIMIT_KEY[kind]])
+    if kind == "question" and tier_cap > 0:
+        return int(AI_QUESTIONS_BY_PLAN.get(getattr(ctx, "plan_key", "") or "", tier_cap))
+    return tier_cap
 
 
 async def used(pool, user_id: str, month: date, kind: Kind = "question") -> int:

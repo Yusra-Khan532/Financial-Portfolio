@@ -1202,6 +1202,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_dc.add_argument("--limit", type=int, default=300, help="presentations read in this run")
     p_dc.add_argument("--max-minutes", type=float, default=40.0, help="start no new presentation after this many minutes")
     p_dc.add_argument("symbols", nargs="*", help="only these companies")
+    p_dh = sub.add_parser("refresh-doc-history", help="nightly, off-peak: FinLit AI's filing history, 8 quarters of results, presentations and transcripts plus annual reports and investor-day decks of the 500 largest companies (task #560; finlit/dochistory.py)")
+    p_dh.add_argument("--limit", type=int, default=300, help="filings read in this run")
+    p_dh.add_argument("--max-minutes", type=float, default=25.0, help="start no new filing after this many minutes; the next run continues")
+    p_dh.add_argument("symbols", nargs="*", help="only these companies")
     p_oi = sub.add_parser("refresh-ownership", help="nightly: ownership insights of every company (docs/OWNERSHIP.md): a row from the stored shareholding, then the premium filing details (shareholders, pledge, share count, lock-in, named holders) for the companies that lack them, bounded")
     p_oi.add_argument("--max-minutes", type=float, default=20.0, help="start no new premium call after this many minutes")
     p_oi.add_argument("--limit", type=int, default=120, help="premium calls per run")
@@ -1924,6 +1928,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .discovery import service as discovery_service
             from .mf import record_run
             res = await discovery_service.run(store, limit=args.limit, max_minutes=args.max_minutes, symbols=[x.upper() for x in args.symbols] or None)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "refresh-doc-history":
+            from . import dochistory
+            from .mf import record_run
+            res = await dochistory.run(store, limit=args.limit, max_minutes=args.max_minutes, symbols=[x.upper() for x in args.symbols] or None)
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0

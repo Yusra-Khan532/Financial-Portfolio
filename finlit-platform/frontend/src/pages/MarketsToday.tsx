@@ -17,6 +17,8 @@ import { useFeed } from "../lib/feed";
 import { MINUS, nf, dateFormat } from "../lib/format";
 import { Icon } from "../lib/icons";
 import { ChartZoom } from "../components/ChartZoom";
+import { LiveWidget } from "../components/world/LiveWidget";
+import { CalendarFallback, MarketsFallback } from "../components/world/LiveFallback";
 import { PageHeader } from "../components/PageHeader";
 import { MOST_USED, freeAccountLine, planAddsLine } from "../lib/mobileNav";
 import { COMPANY } from "../content/site";
@@ -191,6 +193,33 @@ function World() {
   );
 }
 
+/** Global Desk Part 25 (docs/WORLD.md): the world markets section in three tabs. Prices: the Live strip (TradingView's ticker tape: live FX, crypto
+ *  and CFD world indices) above FinLit's own tiles; Live board: India ETFs and ADRs abroad, index CFDs, FX, commodities and crypto; Calendar: the
+ *  economic calendar. Each widget goes through the one wrapper (components/world/LiveWidget.tsx): it loads only when on screen, or on a tap on a phone,
+ *  follows the theme, and shows FinLit's own figures with the reason when it cannot load. Only the open tab is drawn, so a closed tab costs nothing. */
+const WTABS = [["prices", "Prices"], ["board", "Live board"], ["calendar", "Calendar"]] as const;
+type WTab = (typeof WTABS)[number][0];
+function WorldSec() {
+  const [tab, setTab] = useState<WTab>("prices");
+  const id = (k: string) => `mkt-world-${k}`;
+  return (
+    <section className="mkt-sec" aria-label="World markets">
+      <div className="mkt-sh"><h2>World markets</h2><Link to="/world/sources">Sources</Link></div>
+      <div className="lw-tabs" role="tablist" aria-label="World markets views">
+        {WTABS.map(([k, l]) => <button key={k} type="button" role="tab" id={id(k) + "-tab"} aria-selected={tab === k} aria-controls={id(k)} tabIndex={tab === k ? 0 : -1}
+          onClick={() => setTab(k)}
+          onKeyDown={(e) => { const i = WTABS.findIndex((x) => x[0] === tab), d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+            if (d) { e.preventDefault(); const n = WTABS[(i + d + WTABS.length) % WTABS.length][0]; setTab(n); document.getElementById(id(n) + "-tab")?.focus(); } }}>{l}</button>)}
+      </div>
+      <div role="tabpanel" id={id(tab)} aria-labelledby={id(tab) + "-tab"}>
+        {tab === "prices" && <><LiveWidget slot="strip" height={46} fallback={(why, keys) => <MarketsFallback why={why} keys={keys} row />} /><World /></>}
+        {tab === "board" && <LiveWidget slot="board" height={560} fallback={(why, keys) => <MarketsFallback why={why} keys={keys} />} />}
+        {tab === "calendar" && <LiveWidget slot="calendar" height={560} fallback={(why) => <CalendarFallback why={why} />} />}
+      </div>
+    </section>
+  );
+}
+
 /** Task #542 (M9b): a card that is loading shows grey rows with what is coming, in words; it was an empty box (Market mood stayed so about 5 s). */
 const Loading = ({ label, rows }: { label: string; rows: number }) => <RowSkeleton label={label} rows={rows} rowHeight={20} />;
 
@@ -223,7 +252,7 @@ export function MarketsToday({ home = false }: { home?: boolean }) {
         <div className="mkt-col">
           <Sec title="Results this week" to="/results" link="Calendar"><ResultsWeek /></Sec>
           <Sec title="Latest filings" to="/news" link="All news"><LatestFilings /></Sec>
-          <Sec title="World markets"><World /></Sec>
+          <WorldSec />
         </div>
       </div>
       {home && <Sec title="Explore">

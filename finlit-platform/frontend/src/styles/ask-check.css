@@ -17,3 +17,16 @@
 .ack-bank h3 { margin: 0 0 4px; font-size: var(--ui-fs-h3); color: var(--text); }
 .ack-bank-o { margin: 8px 0; padding-left: 18px; color: var(--text); font-size: var(--fs-14); }
 .ack-bank pre { white-space: pre-wrap; font: var(--fs-13) var(--sans); color: var(--text); margin: 6px 0; }
+/* Task #566: the Iris head-to-head, prompt by prompt (the prompt wraps so the verdict columns stay in view; the answer reads left to right) */
+.ack-iris .ack-t td, .ack-iris .ack-t th { white-space: normal; text-align: left; vertical-align: top; }
+.ack-iris .ack-t td:first-child { min-width: 200px; width: 70%; }
+.ack-iris .ack-q { white-space: normal; text-align: left; }
+.ack-iris .ack-x td { text-align: left; }
+.ack-iris .ack-x pre { text-align: left; word-break: break-word; max-height: 320px; overflow: auto; }
+.ack-iris .ack-x ul { margin: 4px 0; padding-left: 18px; color: var(--loss); font-size: var(--fs-13); }
+.ack-iris .ack-x p { margin: 0 0 6px; padding: 0; text-indent: 0; max-width: none; text-align: left; }
+@media (max-width: 560px) {
+  .ack-iris .ack-t th:nth-child(2), .ack-iris .ack-t td:nth-child(2) { display: none; }
+  .ack-iris .ack-t td:first-child { min-width: 0; }
+  .ack-iris .ack-t td, .ack-iris .ack-t th { padding-left: 6px; padding-right: 6px; }
+}

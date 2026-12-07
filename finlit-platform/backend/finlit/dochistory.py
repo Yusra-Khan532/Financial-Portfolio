@@ -1,0 +1,619 @@
+"""FinLit AI's filing history (task #560, 6 Dec 2026): the last 8 quarters of results filings, investor presentations and call transcripts, plus the
+annual reports and investor-day / analyst-meet decks, of the 500 largest companies, kept so FinLit AI can read and search them by company and period.
+
+Why: FinLit AI read only each company's newest results filing, presentation and transcript (document_pages kept one of each kind), so questions over
+several quarters or companies failed (the 6 Dec head-to-head: Q7 JLR guidance against the actual over four quarters, S2 HDFC Bank's margin over six
+quarters, S3 four life insurers side by side).
+
+Two steps a run (the nightly job `doc-history`, finlit/jobs/registry.py):
+  1. Index (database only, no request to anyone): the filings FinLit already stores are sorted into the five kinds and given their period: the
+     Documents and News & filings feed (feed_items), the market-wide weekly announcements and call transcripts in the provider's stored copy
+     (finedge_raw; the provider keeps one year), and the earnings-call list (earnings_calls). The newest few of each kind per company and quarter
+     go into doc_history as 'pending'. Older quarters than the provider's year are asked of NSE's announcement list, a few companies a run, once a
+     week each; NSE refuses the server's listing requests at times, and then the reason is shown and nothing is invented.
+  2. Read (gentle): each pending filing once from the exchange archive with the earnings-call reader's polite fetcher (robots.txt, one request at a
+     time with a pause, back-off on 429/503, a refused host left alone for the run, a byte cap), its text kept in document_pages. New filings (the
+     last 3 days) first, so a new filing is kept on the first run after FinLit stores it (within 24 hours); then the largest companies first, newest
+     quarter first.
+
+Gentle and never in the way (the founder's rule: jobs never stop, and a new job never slows the others): it starts only off-peak (DOC_HOURS), it is
+the last of the bulk jobs by priority, and while it runs it checks every half minute whether any other job is waiting for it (or for the memory or
+the CPU it uses) or a deploy is waiting, and ends its run at once if so (resumable: the next run continues). It stops starting new downloads at
+DISK_STOP_PERCENT of the disk and at STORE_CAP_MB of kept text. Progress: GET /api/jobs/doc-history (public counts) and the job's line on
+/api/jobs/status."""
+
+from __future__ import annotations
+
+import asyncio
+import gzip
+import json
+import logging
+import os
+import re
+import time
+from datetime import date, datetime, timedelta, timezone
+from typing import Any, Dict, Iterable, List, Optional, Tuple
+
+log = logging.getLogger("finlit.dochistory")
+
+JOB = "doc-history"
+COMMAND = "refresh-doc-history"
+META_LAST = "doc-history:last"          # flows_meta: the last run's summary
+META_CURSOR = "doc-history:cursor"      # flows_meta: how far the index step has read (feed_items id, finedge_raw id, NSE lookups)
+QUARTERS = 8
+TOP = 500
+HISTORY_DAYS = 800                      # docstore.HISTORY_DAYS: 8 quarters and the two months a quarter's filings take
+ANNUAL_YEARS = 2                        # the two newest annual reports
+PER_PERIOD = 2                          # at most this many filings of one kind per company and quarter (a results filing and its revision ...)
+NEW_DAYS = 3                            # a filing this new is read first (the 24-hour promise)
+MAX_ATTEMPTS = 3                        # a file the exchange does not give is tried again after 3, then 6 days, then left with its reason
+DISK_STOP_PERCENT = 78.0                # the server's own clean-up starts at 78% (deploy/aws/auto-deploy.sh); the alert is at 85%
+STORE_CAP_MB = 4000                     # kept text (document_pages) at most this size: the history is about 1 GB; a cap keeps a surprise bounded
+GAP_S = 2.0                             # a pause between two documents, beside the fetcher's own pause between requests
+CHECK_EVERY_S = 30.0                    # how often a run looks for a job or a deploy waiting for it
+FEED_BATCH = 50000                      # stored filings read at a time by the index
+RAW_BATCH = 8                          # stored weekly answers decompressed at a time
+NSE_LOOKUPS = 12                        # companies asked of NSE's announcement list a run (older quarters than the provider's year)
+NSE_EVERY_DAYS = 7
+MAX_PAGES = 120                         # ask/pages.MAX_PAGES_READ: FinLit AI reads at most this many pages of a document
+KINDS = ("Results filing", "Investor presentation", "Call transcript", "Annual report", "Investor day")
+RAW_PATHS = ("/corp-announcements", "/investor-call-transcripts")
+
+
+def env_int(name: str, default: int) -> int:
+    try:
+        return max(0, int(os.environ.get(name, default)))
+    except (TypeError, ValueError):
+        return default
+
+
+# ------------------------------------------------------------------------------------------------ what a filing is, and its period
+INVESTOR_DAY = re.compile(r"investor(?:s)?[' ]*\s*day|analyst(?:s)?[' ]*\s*day|capital markets? day|strategy day|analysts?\s*(?:and|&)\s*investors?\s*(?:meet|day)"
+                          r"|investors?\s*(?:and|&)\s*analysts?\s*(?:meet|day)|analysts?\s+meet\b|investor\s+meet\b|investor conference|\bagm presentation", re.I)
+ANNUAL_AVOID = re.compile(r"intimation|notice of (?:agm|annual general)|book closure|record date|newspaper|dispatch|web ?link|cut-?off", re.I)
+
+
+def kind_of(category: Optional[str], title: str, link: str, feed_kind: Optional[str] = None) -> Optional[str]:
+    """One of KINDS for a filing, or None (not a document the history keeps). The Documents page's own rule (ask/pages.doc_type), the results
+    rule (pages.is_results_filing, plus the word "result"), a transcript must carry the call (not a notice that it will be filed), and an
+    investor-day or analyst-meet deck is a presentation whose own words say so (the exchange files every meeting notice under "Analysts/Institutional
+    Investor Meet", so the category is not used for it)."""
+    from .ask import pages as P
+    from .earnings import transcripts as T
+    if not str(link or "").startswith("https://"):
+        return None
+    if feed_kind is None:
+        from .feed import classify
+        feed_kind = classify(category or "", title or "")
+    text = f"{category or ''} {title or ''}"
+    if feed_kind == "result":
+        ok = P.is_results_filing({"category": category, "title": title, "link": link}) and re.search(r"result", text, re.I)
+        return "Results filing" if ok else None
+    dt = P.doc_type(category, title or "")
+    if dt == "Annual report":
+        return None if ANNUAL_AVOID.search(text) else "Annual report"
+    if dt == "Call transcript":
+        return "Call transcript" if T.is_transcript(text, link) else None
+    if dt == "Investor presentation":
+        return "Investor day" if INVESTOR_DAY.search(title or "") else "Investor presentation"
+    if dt == "Results filing" and P.is_results_filing({"category": category, "title": title, "link": link}):
+        return "Results filing"
+    return None
+
+
+def _ar_year(title: str) -> Optional[int]:
+    from .company_brief.discovery import _year
+    return _year(title)
+
+
+def period_of(kind: str, title: str, filed: date) -> Tuple[int, int]:
+    """(fiscal year, quarter) the filing is about; quarter 0 for an annual report. The period the title names when it is plausible for the filing
+    date (a quarter that ended before it, at most 400 days before), else the last quarter that ended before the filing day (results, calls and decks
+    are filed after the quarter ends); an annual report is of the year that ended before it was filed."""
+    from .earnings import transcripts as T
+    if kind == "Annual report":
+        fy = T.fiscal(filed)[0] - 1
+        y = _ar_year(title or "")
+        return (y if y in (fy, fy + 1) and date(y, 3, 31) < filed else fy), 0
+    per = T.period_from_text(title or "")
+    if per is not None:
+        end = T.quarter_end(*per)
+        if end < filed and (filed - end).days <= 400:
+            return per
+    return T.quarter_for_call(filed)
+
+
+def period_label(fy: Optional[int], q: Optional[int]) -> Optional[str]:
+    if not fy:
+        return None
+    return f"FY{fy % 100:02d}" if not q else f"Q{q} FY{fy % 100:02d}"
+
+
+def wanted(today: date) -> Tuple[List[Tuple[int, int]], List[int]]:
+    """The 8 quarters (newest first) and the annual-report years the history holds as of `today`."""
+    from .earnings import transcripts as T
+    qs = T.recent_quarters(today, QUARTERS)
+    fy_now = T.fiscal(today)[0]
+    return qs, [fy_now - 1 - i for i in range(ANNUAL_YEARS)]
+
+
+def candidate(symbol: str, category: Optional[str], title: str, link: str, filed: Optional[date], source: str, today: date,
+              feed_kind: Optional[str] = None, period: Optional[Tuple[int, int]] = None) -> Optional[Dict[str, Any]]:
+    """One filing -> a history row, or None when it is not one of the kinds, has no date, or is outside the 8 quarters (the 2 annual reports)."""
+    if not symbol or filed is None or filed > today or (today - filed).days > HISTORY_DAYS:
+        return None
+    link = str(link or "").strip()
+    kind = kind_of(category, title, link, feed_kind)
+    if kind is None:
+        return None
+    fy, q = period or period_of(kind, title, filed)
+    quarters, years = wanted(today)
+    if (kind == "Annual report" and fy not in years) or (kind != "Annual report" and (fy, q) not in quarters):
+        return None
+    return {"link": link, "symbol": symbol.upper(), "kind": kind, "title": (title or "")[:300], "filed": filed, "fy": fy, "quarter": q, "source": source}
+
+
+def _title(category: str, description: str) -> str:
+    """The title the feed would store (feed.rows_from_announcements)."""
+    d = " ".join((description or "").split())
+    return d if 10 <= len(d) <= 160 else f"{category}: {d[:140]}".strip(": ")
+
+
+def _day(v: Any) -> Optional[date]:
+    if isinstance(v, datetime):
+        return v.date()
+    if isinstance(v, date):
+        return v
+    s = str(v or "").strip()
+    for fmt, n in (("%Y-%m-%d", 10), ("%d-%b-%Y", 11), ("%d-%m-%Y", 10)):
+        try:
+            return datetime.strptime(s[:n], fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def from_provider(payload: Any, symbols: Optional[set], today: date, path: str = "/corp-announcements") -> List[Dict[str, Any]]:
+    """The history rows in one stored provider answer: the announcements shape (stock_symbol / nse_code, category, description, announcement_date,
+    pdf_file_link) or the call-transcripts shape (a symbol, a date and an https link under any name). Only the companies asked for."""
+    from .finedge_capture import _longest_list
+    out: List[Dict[str, Any]] = []
+    for a in _longest_list(payload) or []:
+        if not isinstance(a, dict):
+            continue
+        sym = str(a.get("nse_code") or a.get("stock_symbol") or a.get("symbol") or a.get("nse_symbol") or "").strip().upper()
+        if not sym or (symbols is not None and sym not in symbols):
+            continue
+        link = a.get("pdf_file_link") or a.get("pdf_file_link_hist") or next(
+            (str(v) for k, v in a.items() if isinstance(v, str) and v.startswith("https://") and re.search(r"link|url|pdf|file|attach", k, re.I)), "")
+        when = _day(a.get("announcement_date") or a.get("date") or a.get("call_date") or a.get("filing_date") or a.get("published_date"))
+        if path == "/investor-call-transcripts":
+            cat, desc = "Call transcript", str(a.get("description") or a.get("title") or a.get("subject") or "Transcript of the earnings call")
+            if "transcript" not in desc.lower():
+                desc = f"Transcript: {desc}"
+            c = candidate(sym, cat, desc[:300], link, when, "provider-transcripts", today, feed_kind="document")
+        else:
+            cat, desc = str(a.get("category") or "General"), str(a.get("description") or "")
+            c = candidate(sym, cat, _title(cat, desc), link, when, "provider-weekly", today)
+        if c:
+            out.append(c)
+    return out
+
+
+def from_nse(items: Iterable[dict], symbol: str, today: date) -> List[Dict[str, Any]]:
+    """NSE's announcement list shape (desc, attchmntText, attchmntFile, an_dt)."""
+    out = []
+    for a in items or []:
+        if not isinstance(a, dict) or str(a.get("symbol") or symbol).upper() != symbol.upper():
+            continue
+        cat, text = str(a.get("desc") or ""), " ".join(str(a.get("attchmntText") or "").split())
+        c = candidate(symbol, cat, _title(cat, text or cat), str(a.get("attchmntFile") or ""), _day(a.get("an_dt") or a.get("sort_date")), "nse", today)
+        if c:
+            out.append(c)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ the index (database only)
+INSERT_SQL = """
+INSERT INTO doc_history (link, symbol, kind, title, filed, fy, quarter, source)
+SELECT $1, $2, $3, $4, $5, $6, $7, $8
+WHERE (SELECT count(*) FROM doc_history WHERE symbol = $2 AND kind = $3 AND fy = $6 AND quarter = $7) < $9
+ON CONFLICT (link) DO NOTHING
+"""
+
+
+async def universe(conn: Any, n: int) -> List[str]:
+    """The n largest companies by market cap (the earnings-call job's own list)."""
+    from .earnings.service import universe as top
+    return await top(conn, n)
+
+
+async def save_rows(conn: Any, rows: List[Dict[str, Any]]) -> int:
+    """New history rows, newest first so the newest filings of a period are the ones kept when a period is full. Returns the rows added."""
+    if not rows:
+        return 0
+    rows = sorted({r["link"]: r for r in rows}.values(), key=lambda r: (r["filed"], r["link"]), reverse=True)
+    before = await conn.fetchval("SELECT count(*) FROM doc_history")
+    await conn.executemany(INSERT_SQL, [(r["link"], r["symbol"], r["kind"], r["title"], r["filed"], r["fy"], r["quarter"], r["source"],
+                                         PER_PERIOD) for r in rows])
+    return int(await conn.fetchval("SELECT count(*) FROM doc_history") - before)
+
+
+async def _meta(conn: Any, key: str) -> Dict[str, Any]:
+    from .flows import get_meta
+    return dict(await get_meta(conn, key) or {})
+
+
+async def _set_meta(conn: Any, key: str, body: Dict[str, Any]) -> None:
+    from .flows import set_meta
+    await set_meta(conn, key, body)
+
+
+async def index(store: Any, symbols: List[str], today: date, deadline: float) -> Dict[str, Any]:
+    """Step 1: new history rows from what FinLit already stores. Continues where the last run stopped (META_CURSOR)."""
+    want = set(symbols)
+    rep: Dict[str, Any] = {"feed": 0, "providerAnswers": 0, "provider": 0, "earningsCalls": 0, "added": 0}
+    async with store.pool.acquire() as conn:
+        cur = await _meta(conn, META_CURSOR)
+        # the stored feed: documents and results of the companies, newer than the last id read
+        last_feed = int(cur.get("feedId") or 0)
+        top_id = int(await conn.fetchval("SELECT coalesce(max(id), 0) FROM feed_items") or 0)
+        rows = await conn.fetch("SELECT id, kind, symbol, title, category, link, item_date FROM feed_items WHERE id > $1 AND id <= $4 "
+                                "AND kind IN ('document', 'result') AND symbol = ANY($2::text[]) AND link LIKE 'https://%' "
+                                "AND item_date >= current_date - $3::int ORDER BY id LIMIT $5", last_feed, symbols, HISTORY_DAYS, top_id, FEED_BATCH)
+        found = [c for r in rows if (c := candidate(r["symbol"], r["category"], r["title"] or "", r["link"], r["item_date"], "feed", today, feed_kind=r["kind"]))]
+        rep["feed"] = len(found)
+        rep["added"] += await save_rows(conn, found)
+        cur["feedId"] = rows[-1]["id"] if len(rows) >= FEED_BATCH else top_id      # every filing up to the newest is read (other companies' too)
+        # the earnings-call list: transcripts with their quarter already worked out
+        ec = await conn.fetch("SELECT symbol, fiscal_year, quarter, transcript_url, filed_at, call_date FROM earnings_calls "
+                              "WHERE symbol = ANY($1::text[]) AND transcript_url LIKE 'https://%'", symbols)
+        calls = [c for r in ec if (c := candidate(r["symbol"], "Call transcript", f"Transcript of the earnings call Q{r['quarter']} FY{r['fiscal_year'] % 100:02d}",
+                                                  r["transcript_url"], _day(r["filed_at"]) or r["call_date"], "earnings-calls", today, feed_kind="document",
+                                                  period=(r["fiscal_year"], r["quarter"])))]
+        rep["earningsCalls"] = len(calls)
+        rep["added"] += await save_rows(conn, calls)
+        await _set_meta(conn, META_CURSOR, cur)
+    # the provider's stored copy: market-wide weekly announcements and call transcripts (one year), one answer at a time
+    last_raw = int(cur.get("rawId") or 0)
+    while time.monotonic() < deadline:
+        try:
+            async with store.pool.acquire() as conn:
+                raw = await conn.fetch("SELECT id, path, body_gz FROM finedge_raw WHERE id > $1 AND path = ANY($2::text[]) AND http_status = 200 "
+                                       "AND (rows IS NULL OR rows > 0) ORDER BY id LIMIT $3", last_raw, list(RAW_PATHS), RAW_BATCH)
+        except Exception as e:                     # no stored copy on this server (a test database): the feed alone
+            rep["providerError"] = type(e).__name__
+            break
+        if not raw:
+            break
+        found = []
+        for r in raw:
+            try:
+                payload = await asyncio.to_thread(lambda b=r["body_gz"]: json.loads(gzip.decompress(b)))
+            except Exception:                      # nosec B112 - one unreadable stored answer never stops the index
+                continue
+            found += from_provider(payload, want, today, r["path"])
+            rep["providerAnswers"] += 1
+        last_raw = max(r["id"] for r in raw)
+        async with store.pool.acquire() as conn:
+            rep["provider"] += len(found)
+            rep["added"] += await save_rows(conn, found)
+            cur["rawId"] = last_raw
+            await _set_meta(conn, META_CURSOR, cur)
+        print(json.dumps({"index": {k: rep[k] for k in ("providerAnswers", "provider", "added")}}), flush=True)
+    return rep
+
+
+# ------------------------------------------------------------------------------------------------ never in the way
+async def waiting_for_me(store: Any) -> Optional[str]:
+    """The reason to end the run now, or None: another job waits for this one (the bulk lane), for memory or for the CPU, or a deploy waits."""
+    try:
+        async with store.pool.acquire() as conn:
+            r = await conn.fetchrow("SELECT job, state_reason FROM job_state WHERE job <> $1 AND state = 'waiting' AND (state_reason LIKE $2 "
+                                    "OR state_reason LIKE 'waiting for memory%' OR state_reason LIKE 'waiting for the CPU%') LIMIT 1", JOB, f"waiting for {JOB}%")
+        if r:
+            return f"{r['job']} was waiting ({r['state_reason'][:80]})"
+    except Exception:   # nosec B110 - without the job table the run goes on; the supervisor still runs one bulk job at a time
+        pass
+    try:
+        from .jobs.deploy_gate import read_hold
+        hold = await read_hold(store.redis)
+        if hold and (JOB in (hold.get("waitingFor") or []) or hold.get("deploying")):
+            return "a deploy was waiting"
+    except Exception:   # nosec B110 - no Redis, no hold
+        pass
+    return None
+
+
+def disk_full() -> Optional[str]:
+    from .jobs.resources import disk_percent
+    pct = disk_percent("/")
+    return f"the disk is {pct:.0f}% full (new downloads stop at {DISK_STOP_PERCENT:.0f}%)" if pct is not None and pct >= DISK_STOP_PERCENT else None
+
+
+async def store_mb(store: Any) -> Optional[float]:
+    try:
+        async with store.pool.acquire() as conn:
+            return round(float(await conn.fetchval("SELECT pg_total_relation_size('document_pages')")) / 1048576, 1)
+    except Exception:
+        return None
+
+
+# ------------------------------------------------------------------------------------------------ the read (gentle)
+TODO_SQL = """
+SELECT h.link, h.symbol, h.kind, h.title, h.filed, h.fy, h.quarter, h.attempts FROM doc_history h
+JOIN unnest($1::text[]) WITH ORDINALITY AS u(symbol, rank) ON u.symbol = h.symbol
+WHERE h.state = 'pending'
+   OR (h.state = 'failed' AND h.attempts < $2 AND h.tried_at < now() - make_interval(days => 3 * h.attempts))
+ORDER BY (h.filed >= current_date - $3::int) DESC, u.rank, h.fy DESC, h.quarter DESC, h.filed DESC
+LIMIT $4
+"""
+
+
+async def _mark(store: Any, link: str, state: str, reason: Optional[str] = None, pages: Optional[int] = None, chars: Optional[int] = None,
+                tried: bool = True) -> None:
+    async with store.pool.acquire() as conn:
+        await conn.execute("UPDATE doc_history SET state = $2, reason = $3, pages = coalesce($4, pages), chars = coalesce($5, chars), "
+                           "attempts = attempts + $6, tried_at = CASE WHEN $6 = 1 THEN now() ELSE tried_at END, "
+                           "kept_at = CASE WHEN $2 IN ('kept', 'letter') THEN now() ELSE kept_at END WHERE link = $1",
+                           link, state, reason, pages, chars, 1 if tried else 0)
+
+
+async def read_one(store: Any, fetcher: Any, row: Dict[str, Any]) -> str:
+    """One history filing: its kept text when FinLit already has it, else downloaded and kept. Returns the new state."""
+    from .ask import docstore
+    from .ask.pages import is_cover_letter
+    from .earnings.transcripts import DOC_PDF_BYTES, Blocked, FetchFailed, extract_pages
+    link = row["link"]
+    have = await docstore.get_pages(store, link)
+    if have:
+        await _mark(store, link, "kept", None, len(have), sum(len(p) for p in have), tried=False)
+        return "kept"
+    try:
+        pdf = await fetcher.pdf(link, DOC_PDF_BYTES)
+    except FetchFailed as e:
+        await _mark(store, link, "failed", str(e)[:200])
+        return "failed"
+    except Blocked as e:
+        await _mark(store, link, "failed", str(e)[:200])
+        raise
+    pages = await asyncio.to_thread(extract_pages, pdf, MAX_PAGES)
+    del pdf
+    if not pages:
+        await _mark(store, link, "failed", "the file does not open as a PDF (cut off or broken); tried again later")
+        return "failed"
+    if not any(p.strip() for p in pages):
+        await _mark(store, link, "scan", f"a scan: {len(pages)} pages with no text layer", len(pages), 0)
+        return "scan"
+    letter = is_cover_letter(pages)
+    if not await docstore.put_pages(store, link, row["symbol"], docstore.doc_kind(row["kind"]), row.get("title"), row.get("filed"), pages):
+        await _mark(store, link, "failed", "the text could not be kept (database)")
+        return "failed"
+    state = "letter" if letter else "kept"
+    await _mark(store, link, state, "only the company's covering letter to the exchange" if letter else None, len(pages), sum(len(p) for p in pages))
+    return state
+
+
+async def nse_older(store: Any, fetcher: Any, symbols: List[str], today: date, cur: Dict[str, Any], rep: Dict[str, Any]) -> None:
+    """The quarters older than the provider's one year, from NSE's announcement list: a few companies a run, each once a week, the largest first.
+    The first refusal ends the lookups for the run, and its reason is kept for the status (nothing is guessed in its place)."""
+    from .earnings.transcripts import Blocked, BudgetSpent, FetchFailed
+    seen = dict(cur.get("nse") or {})
+    since, until = today - timedelta(days=HISTORY_DAYS), today - timedelta(days=330)
+    asked = 0
+    for sym in symbols:
+        if asked >= NSE_LOOKUPS:
+            break
+        last = _day(seen.get(sym))
+        if last and (today - last).days < NSE_EVERY_DAYS:
+            continue
+        asked += 1
+        seen[sym] = today.isoformat()
+        try:
+            items = await fetcher.nse_announcements(sym, since, until)
+        except (Blocked, BudgetSpent) as e:
+            rep["nseRefused"] = str(e)[:200] or type(e).__name__
+            break
+        except FetchFailed as e:
+            rep.setdefault("nseErrors", []).append(f"{sym}: {e}"[:120])
+            continue
+        rows = from_nse(items, sym, today)
+        async with store.pool.acquire() as conn:
+            rep["nseAdded"] = rep.get("nseAdded", 0) + await save_rows(conn, rows)
+    rep["nseAsked"] = asked
+    cur["nse"] = seen
+    cur["nseState"] = {"at": today.isoformat(), "refused": rep.get("nseRefused"), "asked": asked}
+
+
+async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: Optional[List[str]] = None, fetcher: Any = None,
+              top: Optional[int] = None, today: Optional[date] = None, gap_s: float = GAP_S) -> Dict[str, Any]:
+    from .earnings.transcripts import Blocked, BudgetSpent, Fetcher
+    started = time.monotonic()
+    deadline = started + max_minutes * 60
+    today = today or date.today()
+    n = top if top is not None else env_int("DOC_HISTORY_TOP", TOP)
+    async with store.pool.acquire() as conn:
+        uni = await universe(conn, n)
+    if symbols:
+        want = {s.upper() for s in symbols}
+        uni = [s for s in uni if s in want] or sorted(want)
+    if not symbols:                             # a company no longer among the largest: its unread filings are left, with the reason
+        async with store.pool.acquire() as conn:
+            await conn.execute("UPDATE doc_history SET state = 'skipped', reason = $2 WHERE state IN ('pending', 'failed') AND NOT (symbol = ANY($1::text[]))",
+                               uni, f"no longer among the {n} largest companies")
+    rep: Dict[str, Any] = {"companies": len(uni), "read": 0, "kept": 0, "letters": 0, "scans": 0, "failed": 0, "fromKeptText": 0, "stoppedBecause": None}
+    try:
+        rep["index"] = await index(store, uni, today, started + max_minutes * 60 * 0.4)
+    except Exception as e:                      # the index never stops the read of what is already found
+        log.exception("doc-history: index failed")
+        rep["index"] = {"error": type(e).__name__}
+    stop = disk_full()
+    mb = await store_mb(store)
+    cap = env_int("DOC_HISTORY_STORE_CAP_MB", STORE_CAP_MB)
+    if stop is None and mb is not None and mb >= cap:
+        stop = f"the kept text is {mb:.0f} MB, at its cap of {cap} MB (DOC_HISTORY_STORE_CAP_MB)"
+    rep["storeMb"] = mb
+    own = fetcher is None
+    f = fetcher or Fetcher(budget=limit * 3 + 40)
+    last_check = 0.0
+    try:
+        if stop is None:
+            stop = await waiting_for_me(store)
+        if stop is None:
+            async with store.pool.acquire() as conn:
+                todo = [dict(r) for r in await conn.fetch(TODO_SQL, uni, MAX_ATTEMPTS, NEW_DAYS, limit)]
+            rep["todo"] = len(todo)
+            for row in todo:
+                if time.monotonic() >= deadline:
+                    stop = f"reached its {max_minutes:g}-minute run; the next run continues"
+                    break
+                if time.monotonic() - last_check >= CHECK_EVERY_S:
+                    last_check = time.monotonic()
+                    stop = await waiting_for_me(store) or disk_full()
+                    if stop:
+                        rep["yielded"] = True
+                        break
+                try:
+                    state = await read_one(store, f, row)
+                except Blocked as e:
+                    stop = f"the exchange archive refused the server ({str(e)[:120]}); the next run tries again"
+                    break
+                except BudgetSpent:
+                    stop = "the run's request budget is spent; the next run continues"
+                    break
+                except Exception as e:          # one broken file never stops the run
+                    log.warning("doc-history: %s %s: %s", row["symbol"], row["kind"], type(e).__name__)
+                    await _mark(store, row["link"], "failed", f"could not be read ({type(e).__name__})")
+                    state = "failed"
+                rep["read"] += 1
+                rep[{"kept": "kept", "letter": "letters", "scan": "scans"}.get(state, "failed")] += 1
+                if rep["read"] % 10 == 0:                # a line now and then: the supervisor sees the run is alive (stall_min)
+                    print(json.dumps({"progress": {k: rep[k] for k in ("read", "kept", "letters", "scans", "failed")}}), flush=True)
+                if gap_s and own:
+                    await asyncio.sleep(gap_s)
+            if stop is None and time.monotonic() < deadline and not symbols:
+                async with store.pool.acquire() as conn:
+                    cur = await _meta(conn, META_CURSOR)
+                await nse_older(store, f, uni, today, cur, rep)
+                async with store.pool.acquire() as conn:
+                    await _set_meta(conn, META_CURSOR, cur)
+    finally:
+        if own:
+            await f.aclose()
+    rep["stoppedBecause"] = stop
+    rep["requests"] = getattr(f, "requests", None)
+    rep["minutes"] = round((time.monotonic() - started) / 60, 2)
+    rep["at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    try:
+        async with store.pool.acquire() as conn:
+            await _set_meta(conn, META_LAST, rep)
+    except Exception:
+        log.warning("doc-history: the run summary was not kept", exc_info=True)
+    return rep
+
+
+# ------------------------------------------------------------------------------------------------ for the supervisor and the status page
+async def has_work(store: Any) -> Optional[bool]:
+    """True when a filing waits to be read (pending, or a failed read due again), the stored feed holds documents newer than the index has read,
+    or the job never ran. Database only, milliseconds."""
+    async with store.pool.acquire() as conn:
+        cur = await _meta(conn, META_CURSOR)
+        if not cur:
+            return True
+        if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM doc_history WHERE state = 'pending' OR (state = 'failed' AND attempts < $1 "
+                               "AND tried_at < now() - make_interval(days => 3 * attempts)))", MAX_ATTEMPTS):
+            last = await _meta(conn, META_LAST)
+            # a run that stopped only because the disk or the store cap is full has nothing it can do until that changes
+            why = str(last.get("stoppedBecause") or "")
+            return not (why.startswith("the disk is") or why.startswith("the kept text is"))
+        return bool(await conn.fetchval("SELECT EXISTS (SELECT 1 FROM feed_items WHERE id > $1 AND kind IN ('document', 'result') "
+                                        "AND link LIKE 'https://%')", int(cur.get("feedId") or 0)))
+
+
+STATUS_TTL_S = 60.0
+_status_cache: Dict[str, Any] = {}
+
+
+async def status(store: Any, today: Optional[date] = None) -> Dict[str, Any]:
+    """Counts only, for GET /api/jobs/doc-history: how far the history is, per state, kind and quarter; the last run; what is left and the time left at
+    the last run's pace; why older quarters are missing when they are."""
+    today = today or date.today()
+    hit = _status_cache.get("v")
+    if hit and time.monotonic() - hit[0] < STATUS_TTL_S:
+        return hit[1]
+    quarters, years = wanted(today)
+    async with store.pool.acquire() as conn:
+        n = env_int("DOC_HISTORY_TOP", TOP)
+        uni = await universe(conn, n)
+        by_state = {r["state"]: r["n"] for r in await conn.fetch("SELECT state, count(*) AS n FROM doc_history WHERE symbol = ANY($1::text[]) GROUP BY 1", uni)}
+        by_kind = await conn.fetch("SELECT kind, state, count(*) AS n FROM doc_history WHERE symbol = ANY($1::text[]) GROUP BY 1, 2", uni)
+        by_q = await conn.fetch("SELECT fy, quarter, kind, count(DISTINCT symbol) AS companies FROM doc_history WHERE symbol = ANY($1::text[]) "
+                                "AND state IN ('kept', 'letter') GROUP BY 1, 2, 3", uni)
+        companies = await conn.fetchval("SELECT count(DISTINCT symbol) FROM doc_history WHERE symbol = ANY($1::text[]) AND state IN ('kept', 'letter')", uni)
+        reasons = await conn.fetch("SELECT reason, count(*) AS n FROM doc_history WHERE symbol = ANY($1::text[]) AND state IN ('failed', 'scan') "
+                                   "GROUP BY 1 ORDER BY 2 DESC LIMIT 5", uni)
+        fresh = await conn.fetchrow("SELECT count(*) FILTER (WHERE state IN ('kept', 'letter')) AS kept, count(*) FILTER (WHERE state = 'pending') AS pending, "
+                                    "max(extract(epoch FROM (now() - found_at)) / 3600) FILTER (WHERE state = 'pending') AS oldest_pending_h "
+                                    "FROM doc_history WHERE filed >= current_date - $1::int", NEW_DAYS)
+        last = await _meta(conn, META_LAST)
+        cur = await _meta(conn, META_CURSOR)
+    kinds: Dict[str, Dict[str, int]] = {}
+    for r in by_kind:
+        kinds.setdefault(r["kind"], {})[r["state"]] = r["n"]
+    grid: Dict[str, Dict[str, int]] = {}
+    for r in by_q:
+        grid.setdefault(period_label(r["fy"], r["quarter"]) or "?", {})[r["kind"]] = r["companies"]
+    q_rows = [{"period": period_label(fy, q), **{k: grid.get(period_label(fy, q), {}).get(k, 0) for k in ("Results filing", "Investor presentation",
+                                                                                                         "Call transcript", "Investor day")}}
+              for fy, q in quarters]
+    ar_rows = [{"year": period_label(y, 0), "companies": grid.get(period_label(y, 0), {}).get("Annual report", 0)} for y in years]
+    left = int(by_state.get("pending", 0))
+    per_min = (float(last.get("read") or 0) / float(last.get("minutes") or 0)) if last.get("minutes") else None
+    oldest_held = next((r["period"] for r in reversed(q_rows) if any(r[k] for k in ("Results filing", "Investor presentation", "Call transcript"))), None)
+    nse = cur.get("nseState") or {}
+    out = {
+        "job": JOB, "asOf": datetime.now(timezone.utc).isoformat(timespec="seconds"), "universe": len(uni), "companiesWithHistory": companies,
+        "quarters": [period_label(fy, q) for fy, q in quarters], "annualReportYears": [period_label(y, 0) for y in years],
+        "states": by_state, "kinds": kinds, "byQuarter": q_rows, "annualReports": ar_rows,
+        "pending": left, "etaHours": round(left / per_min / 60, 1) if per_min else None,
+        "newFilings": {"days": NEW_DAYS, "kept": int(fresh["kept"] or 0), "pending": int(fresh["pending"] or 0),
+                       "oldestPendingHours": round(float(fresh["oldest_pending_h"]), 1) if fresh["oldest_pending_h"] is not None else None},
+        "failedReasons": [{"reason": r["reason"], "n": r["n"]} for r in reasons],
+        "olderQuarters": {"oldestQuarterHeld": oldest_held, "nseLookup": nse or None,
+                          "note": ("The provider's stored copy holds one year of filings (about the last 4 quarters); older quarters come from NSE's own "
+                                   "announcement list, asked a few companies a night" + (f" (last answer: refused, {nse.get('refused')})" if nse.get("refused") else "")
+                                   + ". The history fills to 8 quarters as new filings are kept: nothing is removed before it is 8 quarters old.")},
+        "lastRun": {k: last.get(k) for k in ("at", "minutes", "read", "kept", "letters", "scans", "failed", "todo", "requests", "stoppedBecause", "yielded",
+                                             "storeMb", "nseAsked", "nseRefused")} if last else None,
+        "lastIndex": (last or {}).get("index"),
+        "rules": {"hours": "starts only 21:30 to 08:30 IST, and at weekends", "lane": "the last bulk job; ends its run at once when another job or a deploy "
+                  "waits for it", "pace": "one request at a time with a pause, robots.txt obeyed", "diskStopPercent": DISK_STOP_PERCENT,
+                  "storeCapMb": env_int("DOC_HISTORY_STORE_CAP_MB", STORE_CAP_MB)},
+    }
+    _status_cache["v"] = (time.monotonic(), out)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ GET /api/jobs/doc-history (public counts)
+def _router() -> Any:
+    from fastapi import APIRouter, Request
+    from fastapi.responses import Response
+
+    from .auth.routes import NO_STORE
+    r = APIRouter(prefix="/api")
+
+    @r.get("/jobs/doc-history")
+    async def public_status(request: Request) -> Response:
+        """Counts only (like /api/jobs/status): the history's progress per state, kind and quarter, the last run and the time left; never a
+        document's text."""
+        try:
+            body = await status(request.app.state.store)
+        except Exception as e:                  # a missing table before the migration, a database fault: said plainly, never a 500 page
+            log.warning("doc-history status not read: %s", type(e).__name__)
+            body = {"job": JOB, "error": f"the history's status could not be read just now ({type(e).__name__})"}
+        return Response(content=json.dumps(body, default=str), media_type="application/json", headers=NO_STORE)
+
+    return r
+
+
+router = _router()

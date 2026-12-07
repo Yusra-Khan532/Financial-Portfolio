@@ -75,7 +75,7 @@ NSDL publishes, every fortnight (1st to 15th, 16th to the month's end), what FPI
   posted is recorded as missing with that reason (NSDL usually posts it a few days after the fortnight ends). If the list page does not answer,
   each fortnight is tried at its usual addresses.
 * Storage: `fpi_sector_reports` (one row per fortnight looked for: ok, missing or failed, with the reason and when it was checked) and
-  `fpi_sector_flows` (the sectors and NSDL's total). Migration `175_fpi_sector_flows.sql`.
+  `fpi_sector_flows` (the sectors and NSDL's total). Migration `183_fpi_sector_flows.sql`.
 * Route: `GET /api/flows/sectors` (open to every plan, like `/api/flows`): `fortnights` newest first, each with `status` and either `sectors`
   (`equityNetCr`, `equityNetUsdMn`, `equityHoldingsCr`, `allAssetsNetCr`) and `total`, or `reason`; `dii` says why there is no DII figure by sector.
 * DIIs by sector: not published by any official source (NSDL's DII report is one market-wide figure a day; AMFI's monthly data is by scheme
