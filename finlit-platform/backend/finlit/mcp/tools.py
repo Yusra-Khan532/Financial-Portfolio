@@ -367,21 +367,41 @@ async def get_market_overview(gw: Gateway, a: Dict[str, Any]) -> Out:
 
 
 async def get_fii_dii_flows(gw: Gateway, a: Dict[str, Any]) -> Out:
+    """Task #564: every figure says where it comes from and every total what it sums. The page's own month and period totals are passed as they are,
+    each with its basis (sessions, dates, sources), so a total is quoted, never added up from the daily list by the model."""
     f = await gw.json("/api/flows", subject="Institutional flows")
     days = _tail(f.get("days") or [], a["days"])
-    # Task #564: totals come with what they add up (source, market, dates), worked out by the site, so an answer quotes a labelled figure and
-    # never a sum of its own over the listed days (the days mix NSE provisional and NSDL figures, which no publisher adds together).
-    notes = ["Rs crore, cash market only (exchange trades; IPO, QIP and other primary-market buying is not included). Each day's fii.src and dii.src say "
-             "whose figure it is: 'nse' = NSE provisional (NSE, BSE and MSEI together, trade date), 'nsdl' = NSDL stock-exchange route (reporting date), "
-             "'manual' = entered from the exchange's report. NSDL's daily figures are provisional and are revised.",
-             "For a month or period total, quote `monthly` or `periods` as given, with its basis.text, its dates and 'cash market only'; do not add up the "
-             "days yourself. Where basis.text says the sources are mixed, say so: the total then matches neither NSE's nor NSDL's own published figure."]
+    months = f.get("monthly") or []
+    want = a.get("month")
+    notes = ["Rs crore, cash market (trades on the exchanges only; IPO and QIP allotments are not in these figures).",
+             "Each day's figure is NSE's provisional FII/DII report for that trade day where FinLit could read it ('src': 'nse'), otherwise NSDL's figure for "
+             "the same trades ('src': 'nsdl', 'rep' = the day NSDL reported it, the working day after the trades). Both are provisional and revised.",
+             "Quote totals from 'monthly', 'periods' and 'last30' exactly as given, with their 'basis' (what is summed, the sessions and dates, the sources). "
+             "Never add up the daily figures yourself. A total that is null has a session without a figure; say so and give the reason, never a part-sum.",
+             "These totals can differ from NSDL's own monthly FPI figure (dated by reporting day, and it can include IPO and QIP allotments) and from NSE's "
+             "published month on the sessions not taken from NSE ('reconcile' lists them); name the source when comparing with a figure in the news."]
+    if want:
+        months = [m for m in months if m.get("m") == want]
+        if not months:
+            notes.append(f"No session of {want} is held: FinLit's flows start on {(f.get('coverage') or {}).get('from') or 'a later date'}.")
+        else:
+            days = [d for d in f.get("days") or [] if d.get("d", "").startswith(want)]
+    else:
+        months = months[-13:]
     if not days:
         notes.append("No daily flow figures are loaded right now.")
-    return Out({"unit": "Rs crore", "basis": f.get("basis"), "latest": f.get("latest"), "last30": f.get("last30"), "days": days,
-                "monthly": (f.get("monthly") or [])[-13:], "periods": f.get("periods") or [],
-                "sources": [{k: s.get(k) for k in ("label", "covers", "status", "lastDate")} for s in f.get("sources", [])]},
-               as_of=(f.get("latest") or {}).get("d") or f.get("updatedAt"), source="NSDL FPI Monitor and NSE archives, as shown on the FinLit flows page",
+    keep = ("m", "fii", "dii", "days", "from", "to", "basis")
+    rec = [r for r in f.get("reconcile") or [] if not want or r.get("m") == want][:3]
+    return Out({"unit": "Rs crore", "latest": f.get("latest"), "last30": f.get("last30"),
+                "monthly": [{k: m.get(k) for k in keep} for m in months],
+                "periods": [{k: p.get(k) for k in ("label", "from", "to", "days", "fii", "diiNet", "basis")} for p in f.get("periods") or []],
+                "days": days, "method": f.get("method"),
+                "bases": {k: v.get("basis") for k, v in (f.get("bases") or {}).items()},
+                "reconcile": [{k: r.get(k) for k in ("m", "sessions", "matchesNse", "note")} for r in rec],
+                "pending": {k: (f.get("coverage") or {}).get(k) for k in ("awaited", "awaitedReason", "gaps")},
+                "sources": [{k: s.get(k) for k in ("label", "status", "lastDate")} for s in f.get("sources", [])]},
+               as_of=(f.get("latest") or {}).get("d") or f.get("updatedAt"),
+               source="FinLit FII & DII flows page: NSE's provisional FII/DII report (by trade date), and NSDL's daily FPI and DII reports where NSE's is missing",
                routes=["/api/flows"], notes=notes)
 
 
@@ -529,8 +549,11 @@ def build_tools() -> List[Tool]:
               "sort_by": {"type": "string", "enum": ["market_cap", "price", "pe", "roe", "roce", "name", "symbol", *[k for k in keys if k not in ("market_cap", "price", "pe", "roe", "roce")]], "default": "market_cap"},
               "order": {"type": "string", "enum": ["asc", "desc"], "default": "desc"}, "limit": lim(10, 25, "How many rows (the free screener shows at most 25)")}, screen_stocks),
         Tool("get_market_overview", "Market overview", "Index levels and day change (Nifty, Sensex, sector indices) with their P/E and P/B, and the India economy headline figures (inflation, GDP, and others) the website shows.", {}, get_market_overview),
-        Tool("get_fii_dii_flows", "FII and DII flows", "Daily net buying and selling by foreign (FII) and domestic (DII) institutions in the cash market, in Rs crore, with month and period totals that each state their source (NSE provisional or NSDL) and dates.",
-             {"days": {"type": "integer", "minimum": 1, "maximum": 90, "default": 10, "description": "How many recent sessions"}}, get_fii_dii_flows),
+        Tool("get_fii_dii_flows", "FII and DII flows", "Daily net buying and selling by foreign (FII) and domestic (DII) institutions in the cash market, in Rs crore, "
+             "with ready month and period totals; each figure names its source (NSE provisional or NSDL) and each total what it sums.",
+             {"days": {"type": "integer", "minimum": 1, "maximum": 90, "default": 10, "description": "How many recent sessions"},
+              "month": {"type": "string", "pattern": r"^\d{4}-(0[1-9]|1[0-2])$", "maxLength": 7, "description": "One calendar month, for example 2026-11: its total and every session in it"}},
+             get_fii_dii_flows),
         Tool("get_ipo_calendar", "IPO calendar", "Upcoming, open, closed and listed public issues with price band, dates and issue size.",
              {"status": {"type": "string", "enum": ["upcoming", "open", "closed", "listed", "all"], "default": "all", "description": "Which issues"}, "limit": lim(20, 50)}, get_ipo_calendar),
         Tool("get_bulk_block_deals", "Bulk and block deals", "NSE's bulk, block and short-selling deals: one share's deals (give symbol), or the largest deals in the market over the last N days. Each trade counted once.",

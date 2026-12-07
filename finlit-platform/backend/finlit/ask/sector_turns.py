@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from ..mcp.gateway import Gateway, ToolError
 from ..mcp.tools import Out, Tool
-from ..flows import MARKET, basis_text
+from ..flows import Row, basis_text
 from ..sector_history import week_ends
 
 SOURCE = ("FinLit's Sector Pulse history (NSE daily prices, equal-weighted sector and industry groups; finlitventures.com/sectors), NSDL's fortnightly "
@@ -152,21 +152,23 @@ def _fpi_cell(f: Optional[Dict[str, Any]], sector: str, d: date) -> Dict[str, An
 
 
 def _market(days: List[Dict[str, Any]], start: str, end: str) -> Dict[str, Any]:
-    """Market-wide FII and DII net over [start, end] from the flows page's daily figures (all sectors together, cash market), each total with
-    its source (NSE provisional, NSDL or entered from the exchange's report, as /api/flows marks each day) and its first and last session."""
+    """Market-wide FII and DII net over [start, end] from the flows page's daily figures (all sectors together), with the flows page's own label
+    for the total (task #564: sessions, trade dates, cash market, and how many sessions came from NSE provisional, NSDL or a manual entry)."""
     span = sorted((x for x in days if isinstance(x, dict) and start <= str(x.get("d")) <= end), key=lambda x: str(x.get("d")))
     if not span:
         return {"status": "missing", "reason": "No daily FII/DII figure is stored for these days."}
-    out: Dict[str, Any] = {"sessions": len(span), "from": str(span[0].get("d")), "to": str(span[-1].get("d"))}
-    for side, key in (("fii", "fiiNetCr"), ("dii", "diiNetCr")):
-        cells = [x.get(side) or {} for x in span]
-        vals = [c.get("net") for c in cells]
-        out[key] = round(sum(vals)) if all(isinstance(v, (int, float)) for v in vals) else None
-        srcs = [(c.get("src") if c.get("src") in ("nse", "nsdl", "manual") else "nsdl") for c in cells if isinstance(c.get("net"), (int, float))]
-        counts = {k: srcs.count(k) for k in ("nse", "nsdl", "manual")}       # the order /api/flows uses
-        out[side + "Source"] = basis_text(counts)
-    if out["fiiNetCr"] is None or out["diiNetCr"] is None:
-        out["reason"] = "A day inside the fortnight has no FII or DII figure, so no total is given rather than a part-sum."
+    rows = []
+    for x in span:
+        f, dd = x.get("fii") or {}, x.get("dii") or {}
+        fn, dn = f.get("net"), dd.get("net")
+        fn = fn if isinstance(fn, (int, float)) else None
+        dn = dn if isinstance(dn, (int, float)) else None
+        rows.append(Row(date.fromisoformat(str(x["d"])), fn=fn, fsrc=(f.get("src") or "nsdl") if fn is not None else None,
+                        dn=dn, dsrc=(dd.get("src") or "nsdl") if dn is not None else None))
+    out: Dict[str, Any] = {"sessions": len(rows), "from": rows[0].d.isoformat(), "to": rows[-1].d.isoformat()}
+    out["fiiNetCr"] = round(sum(r.fn for r in rows)) if all(r.fn is not None for r in rows) else None
+    out["diiNetCr"] = round(sum(r.dn for r in rows)) if all(r.dn is not None for r in rows) else None
+    out["basis"] = basis_text(rows)
     return out
 
 
@@ -249,7 +251,6 @@ async def get_sector_history(gw: Gateway, a: Dict[str, Any]) -> Out:
         "shiftsIntoBroadStrength": shifts,
         "weakToBroadStrength": sorted({s["group"] for s in shifts if s["fromWeak"]}),
         "fpiBasis": FPI_BASIS,
-        "marketWideBasis": MARKET,
         "fpiFlowsBySector": flows_table or [{"status": "missing", "reason": fwhy or "No NSDL fortnight overlaps this window."}],
         "marketWideByFortnight": market_by or {"status": "missing", "reason": mwhy or "No daily FII/DII figure is stored for these days."},
         "diiBySector": {"available": False, "reason": dii_note},
@@ -264,7 +265,7 @@ async def get_sector_history(gw: Gateway, a: Dict[str, Any]) -> Out:
               "trend at that close. " + NO_READING_WHY,
               "Answer in one dated reply: which groups shifted (state names with the first day), the NSDL fortnight that holds that day with FPIs' net "
               "buying of the sector (Rs crore, and % of their holdings), the market-wide FII and DII figures for the same days; name each figure's source, "
-              "basis and dates (fpiBasis; marketWideBasis with fiiSource/diiSource and from/to), and say plainly that DII "
+              "basis and dates (fpiBasis; each market-wide total's basis), and say plainly that DII "
               "flows by sector are not published, so the rest of the move cannot be split. Call a move FII-led only when FPIs were net buyers of that "
               "sector in that fortnight; never call it DII-led by sector. Describe; never advise."]
     return Out(data, as_of=hist.get("date"), source=SOURCE, routes=["/api/sector-history", "/api/flows/sectors", "/api/flows"], notes=notes)

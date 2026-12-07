@@ -140,12 +140,13 @@ async def test_t1_november_shifts_with_their_first_day_fortnight_flows_and_the_d
     assert s["fortnightBeforeFpi"] == {"fortnight": "1–15 Nov 2026", "status": "ok", "fpiEquityNetCr": -850, "netAsPctOfFpiHoldings": -0.2}
     p = shifts["Power"]
     assert p["firstDay"] == "2026-11-04" and p["turnFortnightFpi"]["fpiEquityNetCr"] == 1200.0 and p["turnFortnightFpi"]["netAsPctOfFpiHoldings"] == 0.48
-    assert d["marketWideByFortnight"]["1–15 Nov 2026"] == {"sessions": 10, "from": "2026-11-02", "to": "2026-11-13", "fiiNetCr": -10000,
-                                                            "fiiSource": "NSDL (stock-exchange route), 10 sessions", "diiNetCr": 15000,
-                                                            "diiSource": "NSDL (stock-exchange route), 10 sessions"}
-    late = d["marketWideByFortnight"]["16–30 Nov 2026"]                      # mixed sources: each total says so, with its counts
-    assert late["fiiSource"].startswith("Mixed sources: NSE provisional for 2 sessions, NSDL (stock-exchange route) for 9 sessions")
-    assert "Cash market only" in d["marketWideBasis"] and "all routes" in d["fpiBasis"] and "fortnight's dates" in d["fpiBasis"]
+    early = d["marketWideByFortnight"]["1–15 Nov 2026"]
+    assert {k: early[k] for k in ("sessions", "from", "to", "fiiNetCr", "diiNetCr")} == {"sessions": 10, "from": "2026-11-02", "to": "2026-11-13",
+                                                                                         "fiiNetCr": -10000, "diiNetCr": 15000}
+    assert "10 sessions" in early["basis"] and "trade dates" in early["basis"] and "cash market" in early["basis"] and "10 from NSDL" in early["basis"]
+    late = d["marketWideByFortnight"]["16–30 Nov 2026"]                      # mixed sources: the total's label counts each (task #564's basis_text)
+    assert "2 from NSE" in late["basis"] and "9 from NSDL" in late["basis"]
+    assert "all routes" in d["fpiBasis"] and "fortnight's dates" in d["fpiBasis"]
     assert list(d["marketWideByFortnight"]) == ["16–31 Oct 2026", "1–15 Nov 2026", "16–30 Nov 2026"]
     assert "DII buying by sector is not published" in d["unexplained"] and "cannot be split by sector" in d["unexplained"]
     assert d["diiBySector"]["available"] is False and "not reported by sector" in d["diiBySector"]["reason"]

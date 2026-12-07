@@ -8,7 +8,7 @@ import { useQuotesFor } from "../../lib/api";
 import { quoteMap } from "../../lib/globalSearch";
 import { useIndices } from "../../lib/indices";
 import { useFlows, type Streak } from "../../lib/flows";
-import { inr } from "../../lib/flowsMath";
+import { inr, srcText } from "../../lib/flowsMath";
 import { MINUS, dateIN, nf } from "../../lib/format";
 import { dayWord } from "../../lib/dashPack";
 import { DASH_SECS } from "../../lib/prefs";
@@ -62,7 +62,7 @@ export function TodayStrip({ symbols, held, rows, prism, loading = false }: { sy
         small={nifty?.close != null ? breadth : idx.isLoading ? "Loading…" : "Not in today's index feed"} />
       <Tile to="dsh-b-flows" k={`FII · DII${l ? `, ${dateIN(l.d).replace(/ \d{4}$/, "")}` : ""}`}
         v={l ? <><i className={tone(l.fii.net)}>{signedCr(l.fii.net)}</i> · <i className={tone(l.dii?.net)}>{l.dii?.net != null ? signedCr(l.dii.net) : MINUS}</i></> : MINUS}
-        small={l ? (fiiRun ? `FII: ${fiiRun}` : "₹ crore, net") : "Loads after each trading day"} />
+        small={l ? `${fiiRun ? `FII: ${fiiRun}` : "₹ crore, net"}${srcText(l.fii) ? ` · ${srcText(l.fii)}` : ""}` : "Loads after each trading day"} />
     </nav>
   );
 }

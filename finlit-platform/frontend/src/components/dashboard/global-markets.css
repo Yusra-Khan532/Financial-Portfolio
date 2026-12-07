@@ -81,3 +81,6 @@
 }
 /* the founder, 22 Nov 2026: a row shown through a tracker fund says so beside its name */
 .gm-t th .gm-trk { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); color: var(--muted); font: 600 var(--fs-12)/18px var(--sans); vertical-align: 1px; white-space: nowrap; }
+/* Global Desk Part 1: every row's source, delay and as-of date, on its own line under the market; a dashed index row links to the Live strip */
+.gm-t tbody th small.gm-sl { font-size: var(--fs-12); }
+.gm-t tr.gm-why a { color: var(--gold); font-weight: 600; white-space: nowrap; }

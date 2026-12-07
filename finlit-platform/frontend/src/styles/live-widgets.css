@@ -42,6 +42,10 @@
 .lw-tile b { font: 600 var(--fs-14)/1.3 var(--font-sans); font-variant-numeric: tabular-nums; }
 .lw-tile span { font-size: var(--fs-12); font-variant-numeric: tabular-nums; color: var(--muted); }
 .lw-tile .up { color: var(--gain); } .lw-tile .dn { color: var(--loss); }
+/* Global Desk Part 1: a tile's source, delay and as-of date wraps (two short lines); a row with no figure is one line per reason under the tiles */
+.lw-tile small.lw-src { white-space: normal; line-height: 1.35; color: var(--muted); }
+.lw-dash { margin-top: 6px; font-size: var(--fs-12); }
+.lw-dash b { color: var(--text); font-weight: 600; }
 
 /* the world-markets tabs of Markets today: Prices (the Live strip above FinLit's tiles), Live board, Calendar */
 .lw-tabs { display: flex; gap: 4px; margin: 0 0 10px; padding: 3px; border-radius: var(--r-ctl); background: var(--s2); }

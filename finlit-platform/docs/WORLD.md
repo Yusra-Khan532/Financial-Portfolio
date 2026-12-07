@@ -32,7 +32,7 @@ Rules every part obeys:
 | # | Part | Size | Phase | Depends on | State |
 |---|---|---|---|---|---|
 | 0 | Foundations: source register, wording rules, this plan | S | 0 | — | **Done** (task #556) |
-| 1 | World data store and clean-up of the public tracker | M | 0 | 0, 22, 25 | To do |
+| 1 | World data store and clean-up of the public tracker | M | 0 | 0, 22, 25 | **Done** (task #576) |
 | 2 | Entities, aliases and the driver/event taxonomy | M | 0 | 0 | **Done** (task #569) |
 | 3 | Official wire and the news core tables | M | 0 | 0, 2, 22 | To do |
 | 4 | Media lane, advice filter and story clustering | M | 1a | 3, 22 | To do |
@@ -95,6 +95,9 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D27 | Provider addresses and keys (Part 23) | Fixed per provider kind in `ai/providers.py`; the Console edits only the model id, caps, clock, data class, places, on/off and note, so no Console edit can send a key to another address. Key names: `GROQ_API_KEY`, `WORLD_GEMINI_API_KEY` (the desk's own Gemini project, as in the register), `CLOUDFLARE_AI_TOKEN` with `CLOUDFLARE_ACCOUNT_ID`, `SAMBANOVA_API_KEY`, `OPENROUTER_API_KEY`, `ANTHROPIC_API_KEY` (already set). FinLit AI's own engine, with no model id in its row, uses the model chosen in Console > FinLit AI | 23 |
 | D28 | Canary set and demotion (Part 23) | Until Part 12's gold set exists: five fixed headlines (oil, the repo rate, the rupee, gold, the Nifty) in one call per provider at 14:10 IST, after Gemini's day has turned. Demoted below 60% or on a drop of 40 points; back in place at 80%. A provider that does not answer keeps its standing | 12, 23 |
 | D29 | Card cache (Part 23) | One stored answer per story, version and task (`ai_cards`); a facts-only card is asked again after an hour, an AI card only when the story's version changes | 10, 23 |
+| D30 | Which source feeds which row (Part 1) | Index levels: S&P 500, Nasdaq Composite, Dow Jones and Nikkei 225 from FRED's index series (end of day); FTSE 100, DAX, CAC 40, Hang Seng and Shanghai Composite from Twelve Data (`TWELVEDATA_API_KEY`), else EODHD (`EODHD_API_KEY`), both end of day; the FTSE 100 from EODHD through a tracker fund (ISF, then VUKE), priced in pence or pounds and labelled "via ISF fund" with its note. World gold (US$/oz): Twelve Data XAU/USD, else EODHD XAUUSD, end of day. Brent and WTI: EIA (end of day, published weekly). The rupee: FBIL's reference rate (13:30 IST), FRED's DEXINUS second. Dollar index and euro: Federal Reserve H.10. US 10-year and 2-year yields: Federal Reserve H.15, then the US Treasury's file, FRED last. Every row shows "source · delay · as of date", the delay as its source gives it ("End of day", "Delayed 15 min") | 1, 7 |
+| D31 | When a row shows a dash (Part 1) | Only when its data is missing: no key set on the server for every source in its chain ("Not connected yet: this series needs a market-data key on the server (EODHD or Twelve Data)."), the fetch failed (the job's reason, kept in `macro_meta` `world.quotes`), the source is paused in the Console, or the newest close is older than its limit (10 days; weekly sources 21, monthly 50, EIA 16). The reason is shown beside the dash, one line per reason | 1 |
+| D32 | The store and its job (Part 1) | `world_quotes_daily` keeps each day under the register id that gave it (key symbol, date, source), so a row's figure always names the source that gave it, and each day of a row comes from one source with one symbol (an index and its tracker fund never mix). The `world-markets` job runs every hour: it asks an official series not fetched in the last 3 hours (the Lab's global-cues job often has) and a market series not fetched in the last 45 minutes, both at once, keeps EODHD's answers 12 hours, copies about 430 days back, and clears the shared copy of `/api/global-markets` | 1 |
 
 ## Part 0: what is in place
 
@@ -121,6 +124,31 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
   sources by priority), `areas`, and on each source its `topic` and `priority`. `tests/test_world_topics.py` fails when a group in the register
   has no name, so a new source never reaches the page under a code. Console > World sources shows the same names, with the code beside them.
 
+## Part 1: what is in place
+
+- **One set of fetchers**: `backend/finlit/world/series.py` holds the official series fetchers moved out of `lab/global_cues.py` (Fed H.15 and
+  H.10, US Treasury, New York Fed, EIA, then FRED), unchanged; the Trading Lab, its job and `world/adapters/us_rates.py` import them from there. The
+  `macro_points` `glob.*` keys and the `glob.sources` note stay (the note now also records when each series was fetched). `series.REGISTER` maps each
+  publisher to its register row.
+- **The market feeds**: `backend/finlit/world/quotes.py` holds the fetches that fed the public tracker before Part 1, moved out of
+  `global_markets.py`: FRED's index series (SP500, NASDAQCOM, DJIA, NIKKEI225) and the rupee (DEXINUS), Twelve Data (indices and XAU/USD) and
+  EODHD (index codes, XAUUSD and the FTSE 100 tracker funds ISF and VUKE). Keys: `TWELVEDATA_API_KEY`, `EODHD_API_KEY` in `/opt/finlit/.env.aws`.
+- **The store**: migration 183 adds `world_quotes_daily` (symbol, date, close, prev, source, class; key symbol, date, source; class index, fund,
+  commodity, fx or rate). `backend/finlit/world/markets.py` fills it and reads it back: `pick` takes the first source in a row's chain that has
+  figures (D30), skips a source paused or retired in the Console, and gives the row's source, delay ("End of day", "Delayed 15 min", from the
+  register) and as-of date, or a dash and the reason (D31).
+- **The job**: `world-markets` (`refresh-world-markets --max-minutes 2`, `jobs/registry.py`: priority 21, 60 MB, limit 5 minutes, every hour,
+  SLA 3 hours; docs/JOBS.md; D32). Freshness datasets `world_indices` (S&P 500), `world_rates` (US 10-year) and `world_crude` (Brent) in
+  `jobs/freshness.py`.
+- **The public tracker**: `backend/finlit/global_markets.py` reads only the store and the register (no fetch, no key); every row carries `source`,
+  `sourceId`, `sourceName`, `delay`, `as_of` and `class`, or `why`; the FTSE 100 also its `tracker`. The Live strip's fallback keys are these rows.
+- **On the pages**: the Dashboard's Global markets card, Markets today's World markets tiles and the Live strip's fallback tiles show each row's
+  "source · delay · as of date" (`frontend/src/lib/worldRows.ts`); rows with no figure show a dash and the reason, one line per reason. The
+  Dashboard's default US region shows the S&P 500, Nasdaq Composite and Dow Jones with "FRED · End of day · as of <date>".
+- **Proof**: `backend/tests/test_world_markets.py` (every public row maps to a register row and carries its source, delay and as_of; the no-key
+  dash; the chain, the switch to the next source and the age limit; the job; freshness; the job and the endpoint against a fake network),
+  `test_global_markets_294.py`, `frontend/src/components/world/worldRows576.test.tsx`, `components/dashboard/ftseTracker.test.tsx`;
+  `docs/tasks/576-checklist.md` and its shots.
 
 ## Part 22: what is in place
 

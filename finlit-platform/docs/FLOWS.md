@@ -34,20 +34,29 @@ AMFI (no daily equity flow), `archives.nseindia.com` other paths (no cash-market
 * NSDL's daily figures are provisional and revised; the job re-reads the current and previous month nightly. Rows with a net that is not
   purchases minus sales, out-of-range amounts or future dates are left out at publish time.
 * No number is ever estimated; unavailable = null and `sources[]` says so.
-* **Source and basis of every figure (task #564).** A day's side is the exchange's provisional report (`src: "nse"`, NSE, BSE and MSEI together, by
-  trade date; only the latest session is published, so it replaces NSDL's figure for that day), NSDL's stock-exchange route (`src: "nsdl"`, by
-  reporting date) or typed in (`src: "manual"`). Every total (`periods[]`, `periods[].common`, `monthly[]`, `yearly[]`, `last30`, `streaks.*`) carries
-  `basis`: `{from, to, market: "cash", fii: {sessions: {nse, nsdl, manual}, text}, dii: {...}}`; a total over more than one source says "Mixed sources"
-  and that it matches neither publisher's own figure. The payload's `basis` has the market wording (cash market only, IPO/QIP buying not included, so it
-  differs from NSDL's monthly FPI equity figure) and what each source measures. The page shows the source under every total and beside every day, and the
-  CSV has an FII source and a DII source column. FinLit AI's `get_fii_dii_flows` returns `monthly` (last 13) and `periods` with their basis and is told to
-  quote them, never to add up days itself.
+
+## Source and basis of every figure (task #564, 6 Dec 2026)
+* **Two publishers, two dates.** NSE's provisional FII/DII report (NSE, BSE and MSEI together) is dated by the **trade day**. NSDL's daily FPI and DII
+  figures are dated by the **reporting day**: the evening report holds the previous session's trades. Each session's figure is NSE's where the
+  `nse` step could read it (source `nse`), else NSDL's figure for the same trades, from NSDL's report of the next working day (source `nsdl`),
+  or an administrator's entry (`manual`). NSDL's own figures are kept in `flows_daily.nsdl_*` (migration 186) and filed under their trade session
+  at publish time (`flows.align`). A session with neither figure is a gap ("no figure yet", with the reason), never 0, and a window over it has no total.
+* Before this, NSDL rows were filed under NSDL's own date: November 2026 counted 23 Nov twice and lost 26 Nov (FII +1,36,451.24 against NSE's
+  +1,35,884). Aligned: FII +1,35,911.86, DII -61,084.83 (two sessions from NSDL).
+* Every day side carries `src` (and `rep`, NSDL's report date); every total (`last30`, `monthly`, `yearly`, `periods`) carries `mix` (source counts)
+  and `basis` (what it sums, how many sessions, trade-date range, cash market secondary only, sources). `bases` and `method` describe each label.
+  `streaks.fii` / `streaks.dii` carry a `basis` too; a session without that side's figure ends a streak. Payload format 4 (PR #1297) replaces format 3
+  (PR #1295, the same day), whose per-total `basis` object labelled the date-mixed sums as "Mixed sources" without lining them up.
+* `reconcile`: per month, how many sessions are NSE's own figure and every other session by source. A month that is all NSE adds up to NSE's
+  published month; NSDL's monthly FPI figure is by reporting day and can include IPO/QIP allotments, so it differs from both.
+* FinLit AI's `get_fii_dii_flows` returns these labelled totals (and a month's days with `month=YYYY-MM`) and tells the model never to add the days.
+* The `flows` job's probe (`flows.needs_refill`) runs it once after the deploy to read NSDL's own figures for past months; `meta nsdl_raw_refill` marks it done.
 
 ## Running
 * `python -m finlit.worker refresh-flows [--full] [--only fii dii oi nifty] [--max-age-hours N]`. The first run loads the missing months of FPI
   history (one request per month, paced 1 s; about 30 minutes) and every DII day since June. Boot step and 19:10 IST nightly + 21:30 retry in
   `deploy/scheduler.sh` and `backend/finlit/jobs/registry.py`.
-* Storage: `flows_daily` (per side `*_source` = `nsdl` | `manual`), `flows_oi`, `flows_index`, `flows_meta` (published payload, step runs). Redis hash `flows:v1`, ETag/304.
+* Storage: `flows_daily` (per side `*_source` = `nse` | `nsdl` | `manual`; `nsdl_*` = NSDL's own figure as reported), `flows_oi`, `flows_index`, `flows_meta` (published payload, step runs). Redis hash `flows:v4` (payload format 4), ETag/304.
 
 ## Manual entry (optional)
 Administrators (with MFA) can type in a day from the exchange's published FII/DII report:
@@ -75,7 +84,7 @@ NSDL publishes, every fortnight (1st to 15th, 16th to the month's end), what FPI
   posted is recorded as missing with that reason (NSDL usually posts it a few days after the fortnight ends). If the list page does not answer,
   each fortnight is tried at its usual addresses.
 * Storage: `fpi_sector_reports` (one row per fortnight looked for: ok, missing or failed, with the reason and when it was checked) and
-  `fpi_sector_flows` (the sectors and NSDL's total). Migration `183_fpi_sector_flows.sql`.
+  `fpi_sector_flows` (the sectors and NSDL's total). Migration `188_fpi_sector_flows.sql`.
 * Route: `GET /api/flows/sectors` (open to every plan, like `/api/flows`): `fortnights` newest first, each with `status` and either `sectors`
   (`equityNetCr`, `equityNetUsdMn`, `equityHoldingsCr`, `allAssetsNetCr`) and `total`, or `reason`; `dii` says why there is no DII figure by sector.
 * DIIs by sector: not published by any official source (NSDL's DII report is one market-wide figure a day; AMFI's monthly data is by scheme

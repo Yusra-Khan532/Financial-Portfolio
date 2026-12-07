@@ -187,7 +187,7 @@ async def fstore():
         pytest.skip(f"postgres/redis not available: {exc}")
     async with st.pool.acquire() as conn:
         await conn.execute("DROP TABLE IF EXISTS fpi_sector_flows, fpi_sector_reports")
-        await conn.execute((Path(F.__file__).parent / "migrations" / "183_fpi_sector_flows.sql").read_text())
+        await conn.execute((Path(F.__file__).parent / "migrations" / "188_fpi_sector_flows.sql").read_text())
     yield st
     await st.close()
 

@@ -10,11 +10,13 @@ import { apiGet } from "../lib/api";
 import { useIndices } from "../lib/indices";
 import { useLevels } from "../lib/markets";
 import { useFlows } from "../lib/flows";
+import { srcText } from "../lib/flowsMath";
 import { useIpos, type Ipo } from "../lib/ipo";
 import { useSectorBoard, useSectorsOpen } from "../lib/sectors";
 import { useResultsCalendar } from "../lib/resultsCalendar";
 import { useFeed } from "../lib/feed";
 import { MINUS, nf, dateFormat } from "../lib/format";
+import { level, names, sourceLine, splitRows, type WorldRow } from "../lib/worldRows";
 import { Icon } from "../lib/icons";
 import { ChartZoom } from "../components/ChartZoom";
 import { LiveWidget } from "../components/world/LiveWidget";
@@ -121,6 +123,7 @@ function FlowsCard() {
         <div><small>Domestic (DII) net</small><b className={"num" + tone(l.dii?.net)}>{l.dii ? crore(l.dii.net) : "Not published yet"}</b></div>
       </div>
       {(s.fii || s.dii) && <p className="mkt-note">{s.fii && `FII ${s.fii.side} ${s.fii.days} session${s.fii.days === 1 ? "" : "s"} in a row`}{s.fii && s.dii && " · "}{s.dii && `DII ${s.dii.side} ${s.dii.days}`}</p>}
+      {srcText(l.fii) && <p className="mkt-note">₹ crore, cash market · {srcText(l.fii) === srcText(l.dii) || !l.dii ? srcText(l.fii) : `FII ${srcText(l.fii)}, DII ${srcText(l.dii)}`}</p>}
     </Link>
   );
 }
@@ -176,19 +179,26 @@ function LatestFilings() {
   );
 }
 
-type Gm = { rows: { key: string; label: string; group: string; last: number | null; asOf: string | null; d1: number | null; unit: string }[] };
-function World() {
+/** World markets tiles. Global Desk Part 1 (docs/WORLD.md): the figures come from FinLit's world data store; each row names its source, its delay
+ *  and the date of its figure; markets whose data is missing (no key on the server, a failed fetch, a close older than its limit) show a dash with
+ *  the reason, one line per reason, after the rows with figures (index levels are also live in the strip just above). */
+type Gm = { rows: WorldRow[] };
+export function World() {
   const q = useQuery<Gm>({ queryKey: ["global-markets"], queryFn: () => apiGet("/api/global-markets"), staleTime: 300_000, retry: 1 });
   const [all, setAll] = useState(false);
   const rows = q.data?.rows ?? [];
   if (q.isLoading) return <Loading label="Loading world market prices…" rows={3} />;
   if (!rows.length) return <p className="mkt-why">World market prices are not available right now.</p>;
+  const { shown, dashes } = splitRows(rows);
   return (
-    <div className="mkt-list">
-      {(all ? rows : rows.slice(0, 6)).map((r) => <div key={r.key} className="mkt-row">
-        <span className="mkt-rm"><b>{r.label}</b><small>{r.group}{r.asOf ? ` · ${dm(r.asOf)}` : ""}</small></span>
-        <span className="mkt-rv"><b className="num">{r.last != null ? nf(r.last, 2) : "—"}</b><small className={"num" + tone(r.d1)}>{r.d1 == null ? "—" : r.unit === "%" ? sgn(r.d1, 2, " pts") : sgn(r.d1)}</small></span></div>)}
-      {rows.length > 6 && <button type="button" className="mkt-more" onClick={() => setAll((v) => !v)}>{all ? "Show fewer" : `Show all ${rows.length}`}</button>}
+    <div className="mkt-list mkt-world">
+      {(all ? shown : shown.slice(0, 6)).map((r) => <div key={r.key} className="mkt-row" data-key={r.key}>
+        <span className="mkt-rm"><b>{r.label}</b><small className="mkt-src" title={r.sourceName ?? undefined}>{sourceLine(r)}</small></span>
+        <span className="mkt-rv"><b className="num">{level(r)}</b><small className={"num" + tone(r.d1)}>{r.d1 == null ? "—" : r.unit === "%" ? sgn(r.d1, 2, " pts") : sgn(r.d1)}</small></span></div>)}
+      {shown.length > 6 && <button type="button" className="mkt-more" onClick={() => setAll((v) => !v)}>{all ? "Show fewer" : `Show all ${shown.length}`}</button>}
+      {dashes.map((g) => <div key={g.why} className="mkt-row mkt-dash" data-keys={g.rows.map((r) => r.key).join(" ")}>
+        <span className="mkt-rm"><b>{names(g.rows)}</b><small className="mkt-src">{g.why}</small></span>
+        <span className="mkt-rv"><b className="num" aria-label="No figure">—</b></span></div>)}
     </div>
   );
 }
