@@ -518,6 +518,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_nj.admin)   # /api/admin/news-journal*
     from .world import api as _world
     app.include_router(_world.router)   # /api/world/*: the Global Desk (docs/WORLD.md); Part 0: the source register and the desk switch
+    from .ai import api as _ai_router
+    app.include_router(_ai_router.admin)   # /api/admin/ai-router*: Console > AI quotas, the free-quota AI router (Global Desk Part 23)
     from .world.offload import api as _offload
     app.include_router(_offload.router)   # /api/world/offload/* and /api/world/admin/offload: Part 24, offloaded compute (signed export, guarded results)
     from .macro_outlook import api as _mo

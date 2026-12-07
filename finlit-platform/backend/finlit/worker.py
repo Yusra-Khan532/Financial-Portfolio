@@ -1290,6 +1290,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_lc.add_argument("--max-minutes", type=float, default=6.0, help="stop starting Dhan calls after this long; shares not reached go first next run")
     p_ws = sub.add_parser("refresh-world-sources", help="every 15 minutes: the Global Desk's fallback groups, each served from its first healthy source (world/resolver.py; docs/WORLD.md Part 22)")
     p_ws.add_argument("--max-minutes", type=float, default=3.0, help="stop starting groups after this long; the groups not reached go first next run")
+    p_ac = sub.add_parser("run-ai-canary", help="daily: the AI router's canary, a small fixed set through each enabled provider, one batched call each; a provider whose score drops is demoted (ai/canary.py; docs/WORLD.md Part 23)")
+    p_ac.add_argument("--max-minutes", type=float, default=4.0, help="ask no new provider after this long; the run is recorded with what it has")
     p_od = sub.add_parser("offload-dispatch", help="every 30 minutes: Global Desk offloaded compute; sends each offloaded task to its free runner in the NIGHT window (GitHub workflow_dispatch), expires runs past their deadline, runs the reduced version on the server when a runner did not deliver (world/offload/dispatch.py; docs/WORLD.md Part 24)")
     p_od.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
     p_od.add_argument("--task", default=None, help="only this offloaded task")
@@ -1606,6 +1608,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] == "ok" else 1
+        if args.cmd == "run-ai-canary":
+            from .ai import canary as ai_canary
+            from .mf import record_run
+            try:
+                result = await ai_canary.run(store, max_minutes=args.max_minutes)
+            except Exception as e:      # the database itself: a provider failing is recorded on its row, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] in ("ok", "partial") else 1
         if args.cmd == "refresh-world-sources":
             from .world import resolver as world_resolver
             from .mf import record_run
