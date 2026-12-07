@@ -8,6 +8,7 @@ import httpx
 import pytest
 
 from finlit.lab import global_cues as G
+from finlit.world import series as S
 from test_auth import app, signed_in  # noqa: F401
 from test_integration import ingested, make_settings, store  # noqa: F401
 from test_lab_access import admin_with_mfa
@@ -261,7 +262,7 @@ async def test_the_treasury_gives_the_yields_when_the_board_does_not_and_fred_is
 
 
 async def test_fred_is_asked_for_the_yields_only_when_neither_the_board_nor_the_treasury_gives_them(monkeypatch):
-    monkeypatch.setattr(G, "FRB_RETRY_S", 0.0)
+    monkeypatch.setattr(S, "FRB_RETRY_S", 0.0)          # the fetchers live in world/series.py (Part 1)
 
     async def h15_empty(req):     # the Board still building the file at the last try
         return httpx.Response(200, text="") if _package(req, "h15_tcm") else _frb_answer(req)
@@ -347,7 +348,7 @@ async def test_nothing_saved_is_a_failed_run_with_every_reason():
 
 
 async def test_the_board_is_asked_again_while_it_builds_a_new_file(monkeypatch):
-    monkeypatch.setattr(G, "FRB_RETRY_S", 0.0)
+    monkeypatch.setattr(S, "FRB_RETRY_S", 0.0)          # the fetchers live in world/series.py (Part 1)
     seen = {"n": 0}
 
     async def builds(req):

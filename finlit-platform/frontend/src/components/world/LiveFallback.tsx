@@ -8,8 +8,9 @@ import { Link } from "react-router";
 import { apiGet } from "../../lib/api";
 import { useMacro } from "../../lib/macro";
 import { MINUS, fmtDate, nf } from "../../lib/format";
+import { level, names, sourceLine, splitRows, type WorldRow } from "../../lib/worldRows";
 
-type GmRow = { key: string; label: string; group: string; unit: string; last: number | null; asOf: string | null; d1: number | null; why?: string | null };
+type GmRow = WorldRow;   // Part 1: each row names its source, delay and as-of date (lib/worldRows.ts)
 type Gm = { rows: GmRow[]; sources?: string; builtAt?: string };
 /** The same query (and cache) as the page's own world-markets tiles. */
 export const useGlobalMarkets = () => useQuery<Gm>({ queryKey: ["global-markets"], queryFn: () => apiGet<Gm>("/api/global-markets"), staleTime: 300_000, retry: 1 });
@@ -26,20 +27,22 @@ export function MarketsFallback({ why, keys = [], row = false }: { why: string; 
   const all = q.data?.rows ?? [];
   const rows = keys.length ? keys.map((k) => all.find((r) => r.key === k)).filter((r): r is GmRow => !!r) : all;
   const asOf = newest(rows.map((r) => r.asOf));
+  const { shown, dashes } = splitRows(rows);   // Part 1: tiles for the rows with a figure; one line per reason for the rest
   return (
     <div className="lw-fb" data-testid="lw-fallback">
       <Why why={why} asOf={asOf} />
       {q.isLoading ? <p className="lw-msg" role="status">Loading FinLit's world market figures…</p>
         : !rows.length ? <p className="lw-msg">FinLit's own world market figures are not available right now either.</p>
-        : <div className={"lw-tiles" + (row ? " lw-row" : "")} role="list" aria-label="World markets, FinLit's own figures">
-            {rows.map((r) => <div role="listitem" key={r.key} className="lw-tile">
+        : shown.length > 0 && <div className={"lw-tiles" + (row ? " lw-row" : "")} role="list" aria-label="World markets, FinLit's own figures">
+            {shown.map((r) => <div role="listitem" key={r.key} className="lw-tile" data-key={r.key}>
               <small>{r.label}</small>
-              <b className="num">{r.last != null ? nf(r.last, 2) : "—"}</b>
-              <span className={"num" + tone(r.d1)}>{r.last == null ? (r.why ? "No close yet" : "—") : r.unit === "%" ? sgn(r.d1, " pts") : sgn(r.d1)}</span>
-              {r.asOf && <small>{fmtDate(r.asOf, { year: false })} close</small>}
+              <b className="num">{level(r)}</b>
+              <span className={"num" + tone(r.d1)}>{r.unit === "%" ? sgn(r.d1, " pts") : sgn(r.d1)}</span>
+              <small className="lw-src" title={r.sourceName ?? undefined}>{sourceLine(r)}</small>
             </div>)}
           </div>}
-      {q.data?.sources && <p className="lw-note">Sources: {q.data.sources}. Daily closes, not live prices.</p>}
+      {dashes.map((g) => <p key={g.why} className="lw-msg lw-dash" data-keys={g.rows.map((r) => r.key).join(" ")}><b>{MINUS} {names(g.rows)}:</b> {g.why}</p>)}
+      {q.data?.sources && <p className="lw-note">Sources: {q.data.sources}. End-of-day figures, not live prices.</p>}
     </div>
   );
 }

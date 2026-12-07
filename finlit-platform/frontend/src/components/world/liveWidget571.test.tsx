@@ -23,7 +23,7 @@ const CAL = { ...STRIP, id: "tv-economic-calendar", slot: "calendar", element: "
   attrs: { countries: "in,us,eu,gb,jp,cn" }, attribution: "Economic calendar by TradingView.", fallback: [] };
 const config = (o: Partial<LiveWidgets> = {}): LiveWidgets => ({ widgets: { strip: { ...STRIP }, board: { ...BOARD }, calendar: { ...CAL } } as unknown as LiveWidgets["widgets"],
   referral: null, symbolUrl: null, scriptHost: "https://widgets.tradingview-widget.com", locale: "en", asOf: "2026-12-06T12:00:00Z", ...o });
-const GM = { rows: [{ key: "sp500", label: "S&P 500", group: "US", unit: "pts", last: 7405.98, asOf: "2026-12-03", d1: 0.06 },
+const GM = { rows: [{ key: "sp500", label: "S&P 500", group: "US", unit: "pts", last: 7405.98, asOf: "2026-12-03", d1: 0.06, source: "FRED", delay: "End of day", as_of: "2026-12-03" },
   { key: "usdinr", label: "Rupee per US dollar", group: "Currency and yields", unit: "₹", last: 93.0431, asOf: "2026-12-04", d1: -0.12 },
   { key: "dow", label: "Dow Jones", group: "US", unit: "pts", last: 50760.79, asOf: "2026-12-04", d1: -0.77 }], sources: "FRED (St. Louis Fed); FBIL reference rate", builtAt: "2026-12-06T22:24:44+00:00" };
 const MACRO = { cards: [{ key: "cpi", label: "CPI inflation", value: 6.09, unit: "%", period: "Oct 2026", date: "2026-10-31", source: "MoSPI" },
@@ -157,8 +157,8 @@ describe("task #571 (Part 25): the fallback tile", () => {
     expect(document.body.textContent).toMatch(/Live widget not shown: the live widget could not be loaded \(a content blocker, a network filter or the provider may be stopping it\)\. FinLit's own figures are shown instead, as of 4 Dec\./);
     expect(screen.getByText("Rupee per US dollar")).toBeTruthy();
     expect(screen.queryByText("Dow Jones")).toBeNull();                       // only the register's fallback keys for this widget
-    expect(screen.getByText("3 Dec close")).toBeTruthy();
-    expect(screen.getByText(/Sources: FRED \(St\. Louis Fed\); FBIL reference rate\. Daily closes, not live prices\./)).toBeTruthy();
+    expect(screen.getByText("FRED · End of day · as of 3 Dec")).toBeTruthy();                  // Part 1: each tile names its source, delay and as-of date
+    expect(screen.getByText(/Sources: FRED \(St\. Louis Fed\); FBIL reference rate\. End-of-day figures, not live prices\./)).toBeTruthy();
     expect(document.querySelector(".lw-own")!.textContent).toBe("FinLit data");
     expect(script()).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Try the live widget again" }));

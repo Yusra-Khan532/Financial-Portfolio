@@ -1,10 +1,13 @@
 // Task #294 ("we need to make this on dashboard", the team's pictures of a Global Markets Tracker, 21 Nov 2026): the overnight and intraday context Indian
 // markets open against. A world view (each overseas market where it is, coloured by its last day's move, open or closed now) and a table of US, Europe
 // and Asia indices, gold, crude, the rupee and the US 10-year yield with the 1-day, 1-week and 1-month moves and a 1-month line. Data: GET /api/global-markets
-// (backend/finlit/global_markets.py: FRED, the site's FBIL rupee, Twelve Data where connected). A row without data says why. Describes; never advises.
+// (backend/finlit/global_markets.py, read from the world data store since Global Desk Part 1). A row without data says why. Describes; never advises.
 // Task #298 (the team, 21 Nov): no white space under the globe: the globe and one tile per continent share the top band, the table runs the full width
 // below it with every column lined up; continent headings in bold; pointing at a continent (its tile or its rows) turns the globe to it and lifts its
 // markets' pins, pointing at a row lifts that one market. Markets without data say so once per continent, not once per row.
+// Global Desk Part 1 (docs/WORLD.md, 7 Dec 2026): the rows come from FinLit's world data store, and every row says its source, its delay ("End of day",
+// "Delayed 15 min") and the date of its figure (`source`, `delay`, `as_of`). A row whose data is missing (no key on the server, the fetch failed, the
+// newest close older than its limit) shows a dash and the reason; an index row then links to the Live strip on Markets today (Part 25).
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { geoGraticule10, geoOrthographic, geoPath } from "d3-geo";
@@ -12,15 +15,20 @@ import { feature } from "topojson-client";
 import type { Topology } from "topojson-specification";
 import land110 from "world-atlas/land-110m.json";
 import { apiGet } from "../../lib/api";
-import { MINUS, nf, dateFormat } from "../../lib/format";
+import { MINUS, nf } from "../../lib/format";
+import { level, sourceLine } from "../../lib/worldRows";
 import { Card } from "./parts";
 import { Dd, useDashUi, useExpanded } from "./dx";
 import { DASH_REGIONS } from "../../lib/prefs";
 import "./global-markets.css";
 
 type Place = { city: string; lat: number; lon: number; open?: boolean; local?: string; hours?: string };
-export type GmRow = { key: string; label: string; group: string; unit: string; source: string; last: number | null; asOf: string | null; d1: number | null; w1: number | null; m1: number | null;
+export type GmRow = { key: string; label: string; group: string; unit: string; last: number | null; asOf: string | null; d1: number | null; w1: number | null; m1: number | null;
   line: [string, number][]; why: string | null; place: Place | null;
+  /** Part 1: the source's short name, its register id and full name, the delay ("End of day", "Delayed 15 min") and the figure's date; null on a dash row */
+  source: string | null; sourceId?: string | null; sourceName?: string | null; delay?: string | null; as_of?: string | null;
+  /** where the row's figures show live (index levels: the Live strip on Markets today) */
+  live?: string | null;
   /** the founder, 22 Nov 2026: the FTSE 100 shown through a fund that tracks it, labelled so (its price is the fund's, in pence or pounds) */
   tracker?: { name: string; code: string; unit: string; note: string } | null };
 export type GmData = { rows: GmRow[]; home: Place & { open?: boolean }; asOfIst: string; summary: { open: number; markets: number; indices: number; down: number; up: number };
@@ -37,9 +45,6 @@ export type Focus = { group: string; key?: string } | null;
 /** A move: % for prices, percentage points for a yield; a real minus sign. */
 export const move = (v: number | null, unit: string) => v == null ? MINUS : `${v > 0 ? "+" : v < 0 ? MINUS : ""}${nf(Math.abs(v), 2)}${unit === "%" ? " pts" : "%"}`;
 const tone = (v: number | null) => (v == null || v === 0 ? "" : v > 0 ? "up" : "down");
-const level = (r: GmRow) => r.last == null ? MINUS : r.unit === "₹" ? `₹${nf(r.last, 2)}` : r.unit === "%" ? `${nf(r.last, 2)}%` : r.unit.startsWith("US$") ? `$${nf(r.last, 2)}`
-  : r.unit === "GBX" ? `${nf(r.last, 2)}p` : r.unit === "GBP" ? `£${nf(r.last, 2)}` : nf(r.last, 2);
-const day = (iso: string | null) => iso ? dateFormat({ day: "numeric", month: "short" }).format(new Date(iso + "T00:00:00")) : "";
 /** Pointing follows a mouse only: a tap (touch) sets the focus by its click, and the leave a touch screen sends after it must not undo that. */
 const mouse = (e: { pointerType?: string }) => !e.pointerType || e.pointerType === "mouse";
 const calm = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -124,10 +129,11 @@ function Spark({ line }: { line: [string, number][] }) {
 }
 
 const avgOf = (rows: GmRow[]) => { const d1s = rows.filter((r) => r.last != null).map((r) => r.d1).filter((v): v is number => v != null); return { avg: d1s.length ? d1s.reduce((a, b) => a + b, 0) / d1s.length : null, n: d1s.length }; };
-const short = (r: GmRow) => r.label.replace(/ \(.*\)$/, "").replace("Rupee per US dollar", "Rupee").replace("US 10-year yield", "US 10Y").replace("Brent crude", "Brent");   // task #316 rework: fits a page tile
+const short = (r: GmRow) => r.label.replace(/ \(.*\)$/, "").replace("Rupee per US dollar", "Rupee").replace("US 10-year yield", "US 10Y").replace("US 2-year yield", "US 2Y")
+  .replace("US dollar index", "Dollar index").replace("Brent crude", "Brent").replace("WTI crude", "WTI");   // task #316 rework: fits a page tile
 /** Task #316: a region's 1-day summary in the Region dropdown (the tile's figure as text). */
 export function regionLine(g: string, rows: GmRow[]): string {
-  if (INDEX_GROUPS.has(g)) { const { avg } = avgOf(rows); return avg == null ? "No data yet" : `${move(avg, "pts")} average 1D`; }
+  if (INDEX_GROUPS.has(g)) { const { avg } = avgOf(rows); return avg == null ? (rows.some((r) => r.live) ? "No figures here; live on Markets today" : "No data yet") : `${move(avg, "pts")} average 1D`; }
   return rows.map((r) => `${short(r)} ${r.last == null ? MINUS : move(r.d1, r.unit)}`).join(" · ");
 }
 /** The saved region (prefs.dashUi.region) and the table group it names. */
@@ -139,13 +145,14 @@ function RegionTile({ g, rows, focus, setFocus, pick }: { g: string; rows: GmRow
   const { avg, n: nd } = avgOf(rows), d1s = { length: nd };
   const opened = rows.filter((r) => r.place?.open).length, places = new Set(rows.map((r) => r.place?.city).filter(Boolean)).size;
   const on = pick ? pick.on : focus?.group === g && !focus.key;
+  const live = rows.some((r) => r.live);   // Part 1: an index row with no figure points to the Live strip on Markets today
   return <button type="button" className={"gm-rg" + (on ? " on" : "")} aria-pressed={on} data-group={g}
     onPointerEnter={(e) => mouse(e) && setFocus({ group: g })} onPointerLeave={(e) => mouse(e) && setFocus(null)} onFocus={() => setFocus({ group: g })} onBlur={() => setFocus(null)}
     onClick={() => pick ? pick.choose() : setFocus({ group: g })}>
     <b>{g}</b>
     {INDEX_GROUPS.has(g)
-      ? <><span className={"gm-rv " + tone(avg)}>{avg == null ? "No data yet" : move(avg, "pts")}</span>
-          <small>{avg == null ? `${rows.length} ${rows.length === 1 ? "index" : "indices"} not connected` : `average 1D of ${d1s.length} of ${rows.length} ${rows.length === 1 ? "index" : "indices"}`}{places ? ` · ${opened ? `${opened} open` : "closed"}` : ""}</small></>
+      ? <><span className={"gm-rv " + tone(avg)}>{avg == null ? (live ? MINUS : "No data yet") : move(avg, "pts")}</span>
+          <small>{avg == null ? `${rows.length} ${rows.length === 1 ? "index" : "indices"}${live ? ", live on Markets today" : ", no figures yet"}` : `average 1D of ${d1s.length} of ${rows.length} ${rows.length === 1 ? "index" : "indices"}`}{places ? ` · ${opened ? `${opened} open` : "closed"}` : ""}</small></>
       : <span className="gm-ri">{rows.map((r) => <span key={r.key}>{short(r)} <span className={tone(r.d1)}>{r.last == null ? MINUS : move(r.d1, r.unit)}</span></span>)}</span>}
   </button>;
 }
@@ -163,14 +170,14 @@ export function GlobalMarkets() {
   const cols = xp ? 6 : 5;
   return (
     <Card id="globalmarkets" title="Global markets" className={"gm" + (xp ? "" : " dx-card-gm")}
-      sub={xp ? "The overnight and intraday context Indian markets open against: US, Europe and Asia indices, gold, crude, the rupee and the US 10-year yield. 1-month trend with 1-day, 1-week and 1-month moves." : undefined}
-      right={d && <span className="gm-now"><b>{d.asOfIst}</b> IST · {s!.open} of {s!.markets} open · {s!.indices} overseas {s!.indices === 1 ? "index" : "indices"}: {s!.down ? <span className="down">{s!.down} down</span> : null}{s!.down && s!.up ? ", " : ""}{s!.up ? <span className="up">{s!.up} up</span> : null}{!s!.down && !s!.up ? "no change" : ""}</span>}>
+      sub={xp ? "The overnight and intraday context Indian markets open against: US, Europe and Asia indices, gold, crude, the rupee, the dollar and US Treasury yields. 1-month trend with 1-day, 1-week and 1-month moves; each row names its source, delay and date." : undefined}
+      right={d && <span className="gm-now"><b>{d.asOfIst}</b> IST · {s!.open} of {s!.markets} open{s!.indices > 0 && <> · {s!.indices} overseas {s!.indices === 1 ? "index" : "indices"}: {s!.down ? <span className="down">{s!.down} down</span> : null}{s!.down && s!.up ? ", " : ""}{s!.up ? <span className="up">{s!.up} up</span> : null}{!s!.down && !s!.up ? "no change" : ""}</>}</span>}>
       {q.isPending ? <p className="dsh-note" role="status">Loading world markets…</p>
         : q.isError || !d ? <p className="dsh-note" role="alert">World markets could not be loaded just now. Please try again in a moment.</p>
         : <div className="gm-body">
           <div className="gm-top">
             {xp && <figure className="gm-world"><Globe d={d} focus={focus} />
-              <figcaption>Dot colour is each market’s latest 1-day move; a bigger dot is open now. Point at a continent to turn the globe to it.</figcaption></figure>}
+              <figcaption>{s!.indices > 0 ? "Dot colour is each market’s latest 1-day move; a bigger dot is open now." : "A bigger dot is a market open now; index moves are in the Live strip on Markets today."} Point at a continent to turn the globe to it.</figcaption></figure>}
             <div className="gm-regions dx-only-l" role="group" aria-label={xp ? "Continents: point at one to show it on the globe" : "Region to show"}>
               {GROUPS.map((g) => <RegionTile key={g} g={g} rows={d.rows.filter((r) => r.group === g)} focus={focus} setFocus={setFocus} pick={xp ? undefined : { on: g === region, choose: () => setUi({ region: keyOf(g) }) }} />)}
             </div>
@@ -193,7 +200,8 @@ export function GlobalMarkets() {
                   {rows.map((r) => (
                     <tr key={r.key} className={focus?.key === r.key ? "on" : undefined} onPointerEnter={(e) => mouse(e) && r.place && setFocus({ group: g, key: r.key })}
                       onPointerLeave={(e) => mouse(e) && r.place && setFocus({ group: g })}>
-                      <th scope="row">{r.label}{r.tracker ? <span className="gm-trk" title={r.tracker.note}>via {r.tracker.code} fund</span> : null}<small>{r.place ? `${r.place.city}${r.place.open != null ? (r.place.open ? " · open" : " · closed") : ""}` : r.unit}{r.asOf ? ` · ${day(r.asOf)}` : ""}</small></th>
+                      <th scope="row">{r.label}{r.tracker ? <span className="gm-trk" title={r.tracker.note}>via {r.tracker.code} fund</span> : null}<small>{r.place ? `${r.place.city}${r.place.open != null ? (r.place.open ? " · open" : " · closed") : ""}` : r.unit}</small>
+                        {r.last != null && <small className="gm-sl" title={r.sourceName ?? undefined}>{sourceLine(r)}</small>}</th>
                       <td className="n">{level(r)}</td>
                       <td className={"n " + tone(r.d1)}>{move(r.d1, r.unit)}</td>
                       <td className={"n " + tone(r.w1)}>{move(r.w1, r.unit)}</td>
@@ -202,8 +210,9 @@ export function GlobalMarkets() {
                     </tr>))}
                   {rows.filter((r) => r.tracker && r.last != null).map((r) => <tr key={r.key + "-trk"} className="gm-why"><td colSpan={cols}>{r.label}: {r.tracker!.note.replace(/^./, (c) => c.toLowerCase())}</td></tr>)}
                   {empty.length > 0 && whys.map((w) => {
-                    const names = empty.filter((r) => (r.why || "No close from the source yet.") === w).map((r) => r.label);
-                    return <tr key={w} className="gm-why"><td colSpan={cols}>{names.length === rows.length ? "No figures for these markets yet" : `No figures yet for ${names.join(", ").replace(/, ([^,]*)$/, " and $1")}`}: {w.replace(/^Not connected yet: /, "").replace(/^./, (c) => c.toLowerCase())}</td></tr>;
+                    const these = empty.filter((r) => (r.why || "No close from the source yet.") === w), names = these.map((r) => r.label), live = these.find((r) => r.live)?.live;
+                    return <tr key={w} className="gm-why"><td colSpan={cols}>{names.length === rows.length ? "No figures for these markets yet" : `No figures yet for ${names.join(", ").replace(/, ([^,]*)$/, " and $1")}`}: {w.replace(/^Not connected yet: /, "").replace(/^(?!FinLit)./, (c) => c.toLowerCase())}
+                      {live && <> <a href={live}>Open Markets today →</a></>}</td></tr>;
                   })}
                 </tbody>;
               })}
