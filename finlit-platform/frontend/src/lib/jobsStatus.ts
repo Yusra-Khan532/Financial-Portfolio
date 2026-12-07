@@ -3,7 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "./api";
 
 /** What GET /api/jobs/status says (public, read-only): every background job, every dataset's freshness, the admin pause. */
-export type JobRow = { name: string; state: string; reason: string | null; ageHours: number | null; slaHours: number | null; late: boolean; overdue: boolean; consecutiveFailures: number; disabledByConfig: boolean; disabledReason: string | null; lastSuccessAt: string | null; nextDueAt: string | null; description?: string };
+export type JobRow = { name: string; state: string; reason: string | null; ageHours: number | null; slaHours: number | null; late: boolean; overdue: boolean; consecutiveFailures: number; disabledByConfig: boolean; disabledReason: string | null; lastSuccessAt: string | null; nextDueAt: string | null; description?: string;
+  /** Global Desk Part 24: a task that runs on a free runner (class "offload"), shown here like any other job from the run ledger. */
+  class?: string; runner?: string; offloaded?: boolean };
 export type ResultBucket = { count: number; oldest: string | null };
 /** Quarterly results only: who holds the companies that declared but have no figures yet (waiting_for_provider and gave_up are information, ours_to_fix is the alarm). */
 export type ResultBuckets = { filled: ResultBucket; waiting_for_provider: ResultBucket; queued: ResultBucket; gave_up: ResultBucket; ours_to_fix: ResultBucket; oursReasons?: Record<string, number>; oursSample?: { symbol: string; declared: string; reason: string }[] };
@@ -17,6 +19,8 @@ export type JobsStatus = {
   /** Jobs that are getting close to their time limit (they are not failing yet): the early warning. */
   nearLimit?: { name: string; usePct: number; limitMin: number; timedOut: boolean }[];
   jobs: JobRow[];
+  /** The names of the offloaded tasks among `jobs` (Part 24). */
+  offloaded?: string[];
   data: { checkedAt: string | null; dataFresh: boolean | null; datasets: Dataset[]; system?: { diskPercent?: number | null; diskOk?: boolean } };
   canary: { checkedAt: string | null; ok: boolean | null; mismatches: { symbol: string; field: string; ours: number; provider: number; diffPercent: number; message?: string; probablyRight?: string }[]; watching?: { symbol: string; field: string; diffPercent: number }[]; skipped?: string[] };
   credentials?: { provider: string; detail: string }[];
