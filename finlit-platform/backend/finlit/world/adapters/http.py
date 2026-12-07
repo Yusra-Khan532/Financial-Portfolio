@@ -22,7 +22,7 @@ from urllib.parse import quote, urlsplit
 import httpx
 import orjson
 
-from .base import NoAnswer
+from .base import BadAnswer, NoAnswer
 
 UA = "FinLit (finlitventures.com) Global Desk"
 REQUEST_S = 15.0
@@ -111,6 +111,41 @@ class Http:
                 return await self._ask(full, relay, conditional, headers or {})
             finally:
                 h.last = time.monotonic()
+
+    async def download(self, url: str, sink: Any, max_bytes: int) -> int:
+        """A bulk file (Part 5: GDELT's 15-minute zips) streamed into `sink`, a file object, in 64 KB pieces, so it never sits in memory whole;
+        the same per-host manners as get() (one at a time, GAP_S apart, PER_RUN a run), never kept in Redis. Returns the bytes written. An HTTP
+        error raises NoAnswer with `.status` set (GDELT answers 404 for a file its manifest names before it is up); more than max_bytes raises
+        BadAnswer."""
+        host = urlsplit(url).hostname or ""
+        h = self.hosts.setdefault(host, _Host())
+        async with h.lock:
+            if h.count >= self.per_run:
+                raise NoAnswer(f"not asked: {host} already had {self.per_run} requests this run (the per-host cap)")
+            wait = self.gap_s - (time.monotonic() - h.last)
+            if wait > 0:
+                await asyncio.sleep(wait)
+            h.count += 1
+            self.calls += 1
+            n = 0
+            try:
+                async with self.client.stream("GET", url) as r:
+                    if r.status_code >= 400:
+                        e = NoAnswer(f"answered HTTP {r.status_code}")
+                        e.status = r.status_code        # type: ignore[attr-defined]
+                        raise e
+                    async for chunk in r.aiter_bytes(65536):
+                        n += len(chunk)
+                        if n > max_bytes:
+                            raise BadAnswer(f"the file is larger than {max_bytes:,} bytes")
+                        sink.write(chunk)
+            except httpx.TimeoutException:
+                raise NoAnswer(f"no answer within {REQUEST_S:g} s") from None
+            except httpx.HTTPError as e:
+                raise NoAnswer(f"could not connect ({type(e).__name__})") from None
+            finally:
+                h.last = time.monotonic()
+            return n
 
     async def _ask(self, url: str, relay: bool, conditional: bool, headers: Dict[str, str]) -> Answer:
         kept = await self._kept(url) if conditional else None
