@@ -29,6 +29,7 @@ import { AskEngine } from "../components/admin/AskEngine";
 import { LabAccess } from "../components/admin/LabAccess";
 import { WorldSourcesAdmin } from "../components/admin/WorldSourcesAdmin";   // Global Desk Part 22
 import { WorldNamesAdmin } from "../components/admin/WorldNamesAdmin";   // Global Desk Part 2
+import { OffloadAdmin } from "../components/admin/OffloadAdmin";   // Global Desk Part 24: offloaded work, in Data health beside the jobs
 import { fundJobLine, fundPollMs } from "../lib/fundJobs";
 import { codeText } from "../lib/companyLabel";
 import { dateFormat } from "../lib/format";
@@ -100,7 +101,7 @@ export function Console() {
       {tab === "users" && <Users />}
       {tab === "lab" && <LabAccess />}
       {tab === "content" && <ContentAdmin />}
-      {tab === "data" && <><Health /><ScoreAdminPanel /><FundLoads /><AmfiImport /><FundFiles /><LogoCoverage /><Features /><NotifyList /></>}
+      {tab === "data" && <><Health /><OffloadAdmin /><ScoreAdminPanel /><FundLoads /><AmfiImport /><FundFiles /><LogoCoverage /><Features /><NotifyList /></>}
       {tab === "storage" && <StorageAdmin />}
       {tab === "visitors" && <VisitorsAdmin />}
       {tab === "monitoring" && <Monitoring />}

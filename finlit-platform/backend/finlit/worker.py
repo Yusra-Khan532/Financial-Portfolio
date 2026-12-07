@@ -1292,6 +1292,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_ws.add_argument("--max-minutes", type=float, default=3.0, help="stop starting groups after this long; the groups not reached go first next run")
     p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
     p_we.add_argument("--max-minutes", type=float, default=12.0, help="no new Wikidata batch and no GDELT step after this long; what was not reached goes first next night")
+    p_od = sub.add_parser("offload-dispatch", help="every 30 minutes: Global Desk offloaded compute; sends each offloaded task to its free runner in the NIGHT window (GitHub workflow_dispatch), expires runs past their deadline, runs the reduced version on the server when a runner did not deliver (world/offload/dispatch.py; docs/WORLD.md Part 24)")
+    p_od.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
+    p_od.add_argument("--task", default=None, help="only this offloaded task")
+    p_od.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the NIGHT window too), or run the reduced version on the server now")
     p_gc = sub.add_parser("refresh-global-cues", help="twice a day: the Trading Lab's Global cues series from their publishers' own free files (Federal Reserve Board H.15 US yields, the US Treasury's file only when the Board does not give them, New York Fed EFFR, Federal Reserve Board H.10 dollar index and EUR/JPY/CNY, EIA WTI and Brent; FRED only as the last fallback; lab/global_cues.py)")
     p_gc.add_argument("--max-minutes", type=float, default=2.0, help="the whole run's deadline: nothing more is asked after this long, what came is saved (each request has 15 s)")
     sub.add_parser("refresh-lab-oi-flow", help="every 3 minutes in market hours: the Trading Lab's OI Flow snapshot of each index's nearest-expiry option chain (site-wide chain turns; lab/oiflow.py)")
@@ -1624,6 +1628,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "offload-dispatch":
+            from .world.offload import dispatch as offload_dispatch
+            from .mf import record_run
+            from .jobs.reasons import PARTIAL_EXIT
+            try:
+                result = await offload_dispatch.run(store, max_minutes=args.max_minutes, only=args.task, force=args.force)
+            except Exception as e:      # the database itself: a runner failing is recorded in the ledger, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print({k: v for k, v in result.items() if k != "tasks"}, {n: t.get("action") for n, t in (result.get("tasks") or {}).items()})
+            return 0 if result["status"] == "ok" else PARTIAL_EXIT if result["status"] == "partial" else 1
         if args.cmd == "refresh-global-cues":
             from .lab import global_cues
             from .mf import record_run

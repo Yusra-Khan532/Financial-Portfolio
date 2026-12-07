@@ -98,3 +98,23 @@
   .wd-nm-filters, .wd-nm-tryf, .wd-nm-add { grid-template-columns: minmax(0, 1fr); }
   .wd-nm-ent-top .btn { margin-left: 0; }
 }
+
+/* Console > Data health > Offloaded work (Part 24, components/admin/OffloadAdmin.tsx). */
+.wd-off-task .wd-adm-head h3 { font-family: inherit; }
+.wd-off-what { margin: 6px 0 0; font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
+.wd-off-facts { margin: 10px 0 0; display: grid; gap: 6px; font-size: var(--fs-14); line-height: var(--lh-14); }
+.wd-off-facts > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; }
+.wd-off-facts dt { color: var(--muted); font-weight: 600; }
+.wd-off-facts dd { margin: 0; overflow-wrap: anywhere; }
+.wd-off-actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.wd-off-setup { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
+.wd-off-runs td, .wd-off-examples td { overflow-wrap: anywhere; }
+.wd-off-runs .wd-state, .wd-off-runs td:first-child .mono { white-space: nowrap; }
+.wd-off .qtt td, .wd-off .qtt th { white-space: normal; vertical-align: top; }
+.wd-off-runs td.wd-off-why { min-width: 200px; }
+.wd-off-runs .muted { margin-top: 2px; font-size: var(--fs-12); line-height: var(--lh-12); }
+.wd-off-note { margin: 6px 0 0; font-size: var(--fs-12); line-height: var(--lh-12); }
+@media (max-width: 860px) {
+  .wd-off-facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .wd-off-actions .btn { flex: 1 1 100%; }
+}

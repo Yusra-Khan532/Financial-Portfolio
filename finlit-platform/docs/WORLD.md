@@ -55,7 +55,7 @@ Rules every part obeys:
 | 21 | Terminal layout, Hindi and phone polish | M | 3 | 6–18, 23, 24 | To do |
 | 22 | Source adapters: one interface, fallback groups, health | M | 0 | 0 | **Done** (task #567) |
 | 23 | Free-quota AI router | M | 1b | 0, 22 | To do |
-| 24 | Offload compute (GitHub Actions, Kaggle, optional Oracle) | M | 0 | 0 | To do |
+| 24 | Offload compute (GitHub Actions, Kaggle, optional Oracle) | M | 0 | 0 | **Done** (task #570) |
 | 25 | Widget layer (live FX, crypto, CFD indices, calendar) | S | 0 | 0, 22 | **Done** (task #571) |
 | 26 | FinLit-computed gauges (overnight India proxy, dollar gauge, import basket, shipping stress) | M | 1b | 1, 22 | To do |
 
@@ -85,6 +85,9 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D17 | Short and shared names (Part 2) | A name that is also an everyday word or belongs to more than one entity (ITC, L&T, Tata, Titan, IOC, BSE, Siemens, Bosch, "real", "gold") carries context words and "avoid" words in `world/entity_data.py`: it links only when a context word is in the text and no avoid word is. When a name could still be more than one entity, nothing is linked: the candidates are logged as an ambiguous mention for an editor. A missed link is preferred to a wrong one | 2, 3, 5, 10 |
 | D18 | Outside names (Part 2) | Wikidata's labels and GDELT's organisation names are alias candidates until an editor approves them, except two kinds that are safe: a label in a non-Latin script (Hindi, Tamil, Arabic ...) that clashes with no other entity, and an entity's main English label of two or more words that clashes with nothing and is not a sector or everyday word. Anything any extractor (the matcher, GDELT, a later NER step) could not place goes to the one unresolved log | 2, 5 |
 | D19 | Entity ids and renames (Part 2) | Ids are built from codes, never from names: `co:<NSE symbol>` (or the BSE code when there is no NSE symbol), `xco:` for a foreign company, `cty:<ISO 3166>`, `cur:<ISO 4217>`, `cmd:`, `idx:`, `sec:<NSE code>`, `cb:`, `fac:`, `body:`, `per:`, `place:`. A rename keeps the id; NSE's name-change and symbol-change files (through the relay) add the old name and symbol as aliases, so older stories still link. Wikidata ids are found from codes only, in this order: NSE ticker, ISIN, ISO code, English Wikipedia title; a code that finds two items is not used | 2, 3, 9 |
+| D20 | First offloaded task (Part 24) | World betas of Indian companies (each company's daily price against the US 10-year yield, the dollar index, Brent and the rupee, over 60 and 250 sessions), not the 30-minute model benchmark: the betas need only data FinLit already holds and give Parts 7, 13 and 26 a figure to show, while the models to benchmark arrive with Parts 4 and 15. The ledger records each run's compute seconds on the runner and on the server, so the benchmark is a ledger report once a model task exists | 7, 13, 26 |
+| D21 | The offload contract (Part 24) | One shared secret, `OFFLOAD_SECRET` (at least 32 characters), on the server and in the runner. The runner signs its own export address (HMAC-SHA256 over task, run id and expiry; at most 6 hours ahead) and signs its results over the task, run id, a timestamp and the SHA-256 of the body as sent; the server takes results only within 5 minutes of that timestamp, once per run id (a repeat answers "duplicate" and changes nothing), after a schema check, in one transaction. A run that covers fewer than half of the companies it was given is refused as partial; an older run's results never replace a newer run's. A runner that fails says so (a failure report), and one that finds tonight's results already in place says "skipped" | 24 |
+| D22 | Dispatch and fallback (Part 24) | The server's `offload-dispatch` job (every 30 minutes, works only in the NIGHT window, 23:00 to 05:00 IST) sends each task to its runner once a night with GitHub's workflow_dispatch (`OFFLOAD_GH_TOKEN`), with the run id it recorded and a 3-hour deadline; the workflow's own schedule (03:11 IST) is a backup that stops at once when the results are fresh. A run past its deadline, a refused dispatch or no key means the server computes the reduced version itself (the 100 largest companies by market value) and the job finishes degraded; the public status names no key, Console names it | 24 |
 | D23 | Widget format and placement (Part 25) | TradingView's Web Component widgets (`tv-ticker-tape`, `tv-market-overview`, `tv-economic-calendar`, one shared loader from `widgets.tradingview-widget.com`), not the older iframe scripts; until Part 7 ships they sit on Markets today (`/markets`), whose World markets section becomes three tabs: Prices (the Live strip above FinLit's tiles), Live board, Calendar | 7, 8, 25 |
 | D24 | Loading and consent (Part 25) | Desktop: a widget's script loads when its place comes within 200 px of the screen. Phones and touch screens: only after a tap on "Show live prices", remembered for the visit (sessionStorage), after which the page's other widgets load as they come on screen. A widget that has not started in 12 s, or whose script errors or is blocked, shows FinLit's own figures with the reason and "Try again" | 7, 8, 25 |
 | D25 | Content-Security-Policy (Part 25) | Exactly the hosts a browser was seen to need on 6 Dec 2026: script-src `widgets.tradingview-widget.com`; frame-src that host and `www.tradingview-widget.com` (the calendar's frame); connect-src `snowplow-pixel.tradingview.com` (the widgets' usage count; blocked, it leaves a console error on every load); the symbol logos are images, already allowed | 25 |
@@ -166,6 +169,59 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 - **First live run (6 Dec 2026, from a cloud machine)**: 45 s, 131 MB; NSE gave 2,349 renames and 1,089 symbol changes; Wikidata found 345
   items (143 companies) and 6,457 names; GDELT's file had 55 organisation names in India stories (3 known, 52 logged). Later runs from the same
   shared address got 429 from Wikidata (the step ends for that run and continues next night).
+
+## Part 24: what is in place
+
+Heavy batch work runs on free machines (GitHub Actions first; Kaggle and an optional Oracle VM on the same contract) and comes back through one
+guarded upload route. The runner never connects to the database and never sees a database password; it holds only the shared secret.
+
+- **The contract**, `backend/finlit/world/offload/contract.py` (standard library only, shared by the server and every runner): signed, expiring
+  export addresses and signed results (D21). `client.py` is the runner side: `python -m finlit.world.offload.client <task> --runner
+  github|kaggle|oracle|manual [--run-id] [--skip-if-fresh-hours 20]`. It fetches the export, computes, gzips and posts the results (four tries on
+  a network error or a 5xx), and on a compute error posts a failure report. Its only output is counts and timings ("export symbols=2140
+  days=251", "stored rows=17120"): never a row, a figure, an address or the secret. Exit 0 stored / duplicate / skipped, 1 failed, 2 not set up.
+- **The first task, world betas** (D20), `world/offload/betas.py`: log returns of each company against the world series' moves: the US 10-year
+  yield (change in points), the broad dollar index and Brent (log moves) from FRED, taken from the US session before the Indian one (lag 1), and
+  FBIL's rupee rate the same day (lag 0). A world holiday is left out, not counted as no change. Windows of 60 and 250 sessions, beta,
+  correlation and the number of pairs. The export (`world/offload/tasks.py`) is the last 251 full sessions of every company with at least 31
+  closes, largest first, and the four series from `macro_points`. Results go to migration 181's `world_betas` (symbol, factor, window, beta,
+  corr, n, as_of, run_id, scope); a full run replaces every row, a reduced run only its own companies.
+- **Routes** (`world/offload/api.py`): `GET /api/world/offload/export/{task}?run&exp&fmt=json|csv&sig` (gzip, no-store; 403 tampered, 410
+  expired, 503 no secret on the server) and `POST /api/world/offload/results/{task}` (headers `X-Offload-Run`, `X-Offload-Time`,
+  `X-Offload-Signature`; gzip body up to 8 MB, inflated at most 64 MB; 401 unsigned, stale or replayed, 400 a body for another task or run,
+  422 refused by the schema or partial, 409 older than results in place, 200 stored / duplicate / recorded). Admin: `GET
+  /api/world/admin/offload` and `POST /api/world/admin/offload/{task}/dispatch|fallback` (admin, sign-in code, Origin, CSRF; audit log).
+- **The run ledger**, migration 181's `offload_runs` (`world/offload/ledger.py`): one row per run id (runner, scope full or reduced, status,
+  dispatched, deadline, exported, inputs, finished, rows, compute seconds, error, note). It feeds `/api/jobs/status` (each task is a row there
+  with `class: "offload"`, the same states, SLA (30 h), late and overdue as every job, and `offloaded: [...]`), the freshness report (dataset
+  `offload_world_betas`: late after a failed or reduced run, stale after 54 h) and the admin bell (a failed, refused, expired or unsent run
+  while no full results came since; it says the previous results stay in place).
+- **The job**, `offload-dispatch` (`worker.py offload-dispatch --max-minutes 3`, every 30 minutes, limit 8, docs/JOBS.md): D22. Statuses: ok,
+  partial (a reduced version was computed: degraded, the last good figures stay in use), failed (only when even the reduced version failed).
+- **The workflow**, `.github/workflows/offload-world-betas.yml`: workflow_dispatch with `run_id`, backup schedule 03:11 IST, `permissions:
+  contents: read`, a sparse checkout of the offload folder only, pinned actions, 30-minute limit. Its first step, `python -m
+  finlit.world.offload.lint`, fails the run when any `offload-*.yml` could print rows: only the client, the lint and `pip install -r` may run;
+  no `${{ }}` inside a command, secrets only as single environment entries, no artifact upload, no debug logging, read-only permissions; the
+  client must have no `print` and one output line; the Kaggle and Oracle runners no `print`, `echo`, `cat` or `set -x`.
+- **Kaggle and Oracle**, `world/offload/runners/`: `kaggle_notebook.py` (one cell; reads `OFFLOAD_SECRET` from Kaggle's secrets, sparse-clones
+  the repository and runs the client with `--runner kaggle`; for the annual-report task of Part 15, not run yet) and `oracle_helper.sh` (a cron
+  line on an Always Free VM, `--runner oracle`, after the NIGHT dispatch; never load-bearing).
+- **Console > Data health > Offloaded work** (`components/admin/OffloadAdmin.tsx`, `styles/world.css` `wd-off-`): whether the secret and the
+  dispatch key are set, and per task where it runs, its state (the jobs row), the results held, every run with its reason, a look at the
+  results, and two buttons: send it to its runner now, or run the reduced version on the server now.
+- **Switching it on** (the owner, once): (1) make a random secret of at least 32 characters; put it in `/opt/finlit/.env.aws` as
+  `OFFLOAD_SECRET=...` and in the repository's Settings > Secrets and variables > Actions as the secret `OFFLOAD_SECRET`. (2) Make a
+  fine-grained GitHub token for `Yusra-Khan532/Financial-Portfolio` with "Actions: Read and write" only and put it in `/opt/finlit/.env.aws` as
+  `OFFLOAD_GH_TOKEN=...` (optional: `OFFLOAD_GH_REPO`, `OFFLOAD_GH_REF`, default `main`). (3) Optional: the Actions variable `FINLIT_SITE_URL`
+  (default https://finlitventures.com). (4) In the day, outside the NIGHT window, recreate both containers so they read the keys: `bash
+  /opt/finlit/src/finlit-platform/deploy/aws/deploy.sh compose up -d app jobs` (`deploy/aws/.env.aws.example` lists the keys). Console > Data health > Offloaded work shows both as set; the
+  first run goes out at 23:00 IST, or press "Send to GitHub Actions now". Without the token the server computes the reduced version every
+  night; without the secret nothing is offloaded and the routes answer 503. Kaggle: add `OFFLOAD_SECRET` as a Kaggle secret and paste the
+  notebook. Oracle: the steps at the top of `oracle_helper.sh`.
+- **Tests**: `backend/tests/test_world_offload.py` (signing, expiry and tampering; the five-minute window; the betas recovering known values
+  and the lag; holidays; the lint on the real workflow and ten bad ones; counts-only output; the export; idempotency; schema and partial
+  refusals; an atomic write that fails half-way; the NIGHT window, no key and the deadline fallback; workflow_dispatch against a fake GitHub;
+  the ledger in jobs status, freshness and alerts; the Console view), `frontend/src/components/admin/OffloadAdmin.test.tsx`.
 
 ## Part 25: what is in place
 

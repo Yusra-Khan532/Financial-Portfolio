@@ -96,6 +96,8 @@ ADMIN_FILE_PREFIXES = ("/api/admin/amfi/", "/api/admin/fund-files")
 MAX_ADMIN_FILE_BODY = 36 * 1024 * 1024
 LOGO_MANUAL_PATH = "/api/logos/admin/manual"
 MAX_LOGO_BODY = 192 * 1024   # logos.ManualLogoIn: a file of at most 128 KB, as base64 in JSON
+OFFLOAD_RESULTS_PREFIX = "/api/world/offload/results/"   # Global Desk Part 24: a runner's signed results (gzip JSON); the route checks the signature
+MAX_OFFLOAD_BODY = 8 * 1024 * 1024
 CACHE_PRIVATE = "private, no-cache"  # the browser keeps a copy but asks (cheap 304) every time, so a new plan shows at once
 
 
@@ -146,6 +148,8 @@ class BodyLimitMiddleware:
             limit = MAX_ADMIN_FILE_BODY
         elif scope["method"] == "POST" and scope.get("path", "") == LOGO_MANUAL_PATH and headers.get(b"cookie"):
             limit = MAX_LOGO_BODY   # an administrator's hand-set logo: a 128 KB image is about 175 KB as base64, over the 64 KB JSON cap
+        elif scope["method"] == "POST" and scope.get("path", "").startswith(OFFLOAD_RESULTS_PREFIX) and headers.get(b"x-offload-signature"):
+            limit = MAX_OFFLOAD_BODY   # Part 24: an offloaded run's results; the route refuses an unsigned or out-of-window post before reading it
         too_big = JSONResponse({"status": "too_large", "detail": "Request is too large."}, status_code=413,
                                headers={"Cache-Control": "no-store"})
         if declared and declared.isdigit() and int(declared) > limit:
@@ -515,6 +519,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world.router)   # /api/world/*: the Global Desk (docs/WORLD.md); Part 0: the source register and the desk switch
     from .world import entities_api as _world_entities
     app.include_router(_world_entities.router)   # /api/world/admin/entities, aliases, mentions, taxonomy: Part 2's Console tab World names
+    from .world.offload import api as _offload
+    app.include_router(_offload.router)   # /api/world/offload/* and /api/world/admin/offload: Part 24, offloaded compute (signed export, guarded results)
     from .macro_outlook import api as _mo
     app.include_router(_mo.router)   # /api/stocks/{symbol}/macro-outlook: before the generic section route too
 
