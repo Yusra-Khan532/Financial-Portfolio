@@ -1,0 +1,6 @@
+{"status": "ok", "news": [
+  {"id": "c1", "title": "Reliance Industries to invest in new green hydrogen plant in Gujarat", "description": "(not kept)", "url": "https://www.business-standard.com/companies/news/reliance-green-hydrogen-plant-gujarat-126120700101_1.html?utm_source=currents", "author": "BS Reporter", "image": "None", "language": "en", "category": ["business"], "published": "2026-12-07 04:10:00 +0000"},
+  {"id": "c2", "title": "Stocks to buy today: three picks from an analyst for the week", "description": "(not kept)", "url": "https://www.financialexpress.com/market/stocks-to-buy-today-3999001/", "author": "FE Online", "image": "None", "language": "en", "category": ["finance"], "published": "2026-12-07 03:45:00 +0000"},
+  {"id": "c3", "title": "Japan's exports rise for a third month as chip demand holds up", "description": "(not kept)", "url": "https://www.japantimes.co.jp/business/2026/12/07/economy/exports-rise/", "author": "Kyodo", "image": "None", "language": "en", "category": ["business"], "published": "2026-12-07 02:30:00 +0000"},
+  {"id": "c4", "title": "", "description": "an item without a headline is left out", "url": "https://example.com/x", "language": "en", "published": "2026-12-07 02:00:00 +0000"}
+], "page": 1}

@@ -2,7 +2,7 @@
 // everything with data-tip, and drop-downs. The i note and the hover tip are one element each, placed by the page's own listeners (useOverlays), as in the
 // pack: a note opens on hover and on click (click pins), Esc closes, and it sits 8px under its button, left-aligned with the heading it belongs to.
 import { useEffect, type ReactNode } from "react";
-import type { Fund, Shape } from "../../lib/fundCompare548";
+import type { Fund, Quick, Shape } from "../../lib/fundCompare548";
 import { InfoButton } from "../../components/InfoButton";
 
 /** One marker per fund (circle, square, triangle, diamond), so colour never carries meaning alone. */
@@ -22,6 +22,13 @@ export const FName = ({ f, full }: { f: Fund; full?: boolean }) => (
 
 /** Hover text: first line the title, then "label\tvalue" lines (the pack's tp()). */
 export const tip = (title: string, ...lines: (string | null | undefined | false)[]) => ({ "data-tip": [title, ...lines.filter(Boolean)].join("\n") });
+
+/** A Quick take card's tip: the schemes in rank order with their figures, then each scheme not counted, on its own row ("not counted" in the figure
+ *  column), with the reason as a full-width line under it (said once when the schemes next to each other share it). Task #584: the reason used to sit
+ *  in the figure column, where it squeezed the name and ran past the box. */
+export const quickTip = (q: Pick<Quick, "title" | "order" | "missing" | "locked">) =>
+  tip(q.title, ...q.order.map((o, j) => `${j + 1}. ${o.f.short}\t${o.text}`), q.locked ? "The Mutual Fund Score is part of the Gold plan" : null,
+    ...q.missing.flatMap((m, j) => [`${m.f.short}\tnot counted`, q.missing[j + 1]?.why === m.why ? null : m.why]));
 
 // ------------------------------------------------------------------------------------------------ i buttons
 
@@ -66,6 +73,23 @@ export const TOUR: Tour = [
   { sel: ".mfc-cm tr.mfc-grp", title: "Open a group to see its chart", text: "Click a group such as Returns or Risk. Its rows open, and the chart for them opens beside the table. Click any row, or its → arrow, to chart that row. “Close chart” hides it again." },
 ];
 
+/** Task #584 (team, 7 Dec 2026, the Quick take's "Highest health score" tip: "bigger name mutual funds have issue kindly adjust the size of the box and
+ *  make things uniform"). The hover tip as HTML: the title, then every "label\tvalue" line in one two-column grid, so each name gets the same width and
+ *  every figure lines up in one right-hand column (names wrap at word breaks; a figure never does). A value too long for the figure column (a sentence,
+ *  such as why a scheme is not counted) goes on its own full-width line under its label instead of pushing the name into a sliver and running past the
+ *  box, which is what happened before. Lines without a tab are notes across the full width. */
+export const TIP_LONG = 32;
+export function tipHtml(data: string): string {
+  const [t, ...ls] = data.split("\n");
+  const rows = ls.map((l) => {
+    const [k, v] = l.split("\t");
+    if (v == null) return `<span class="mfc-tnote mfc-tfull">${esc(k)}</span>`;
+    if (v.length > TIP_LONG) return `<span class="mfc-tk mfc-tfull">${esc(k)}</span><span class="mfc-tnote mfc-tfull mfc-tlong">${esc(v)}</span>`;
+    return `<span class="mfc-tk">${esc(k)}</span><b class="mfc-tv">${esc(v)}</b>`;
+  });
+  return `<b class="mfc-gt">${esc(t)}</b>` + (rows.length ? `<div class="mfc-tg">${rows.join("")}</div>` : "");
+}
+
 /** Installs the page's listeners for the i notes, the hover tip and the tour. `root` holds the page; `pop` and `gtip` are the two floating elements. */
 export function useOverlays(root: React.RefObject<HTMLElement | null>, pop: React.RefObject<HTMLDivElement | null>, gtip: React.RefObject<HTMLDivElement | null>) {
   useEffect(() => {
@@ -107,8 +131,7 @@ export function useOverlays(root: React.RefObject<HTMLElement | null>, pop: Reac
     const gPlace = (x: number, y: number) => { const w = G.offsetWidth, h = G.offsetHeight; G.style.left = Math.max(8, Math.min(innerWidth - w - 8, x + 14)) + "px"; G.style.top = Math.max(8, y + 18 + h > innerHeight - 8 ? y - h - 14 : y + 18) + "px"; };
     const gShow = (el: HTMLElement, x: number, y: number) => {
       gcur = el;
-      const [t, ...ls] = (el.getAttribute("data-tip") || "").split("\n");
-      G.innerHTML = `<b class="mfc-gt">${esc(t)}</b>` + ls.map((l) => { const [k, v] = l.split("\t"); return v == null ? `<div class="mfc-tnote">${esc(k)}</div>` : `<div class="mfc-tl"><span>${esc(k)}</span><b>${esc(v)}</b></div>`; }).join("");
+      G.innerHTML = tipHtml(el.getAttribute("data-tip") || "");
       G.classList.add("mfc-on"); gPlace(x, y);
     };
     const onClick = (e: MouseEvent) => {

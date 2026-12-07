@@ -45,6 +45,34 @@ export const useWorldWire = (enabled: boolean, limit = 8) => useQuery<WireLatest
   queryKey: ["world", "wire", limit], queryFn: () => apiGet<WireLatest>(`/api/world/wire?limit=${limit}`), staleTime: 60_000, enabled,
 });
 
+/** Part 4 (task #587): one story of the desk (backend finlit/world/stories_view.py): one event, from the official wire and the press. The headline
+ * is the lead report's (the official release where one anchors it); summary is FinLit's own, only where the AI router gave one that passed its
+ * checks; otherwise facts is the line shown. hiddenText counts the tip or brokerage-call headlines held back under the no-advice rule. */
+export interface StoryReport {
+  id: number; title: string; url: string; outlet: string; kind: string; kindLabel: string; credit: string; publishedAt: string; when: string;
+  language: string; translation: string | null; how: string | null;
+}
+export interface Story {
+  id: number; title: string;
+  lead: { url: string; outlet: string; kind: string; kindLabel: string; credit: string; publishedAt: string; language: string; translation: string | null };
+  summary: { text: string; label: string } | null; facts: string; outlets: number; items: number; outletsText: string;
+  firstSeen: string; lastSeen: string; firstSeenText: string; official: boolean; officialSource: string | null;
+  hiddenTips: number; hiddenText: string | null; languages: string[]; region: string | null; status: string; version: number;
+  entities: { id: string; name: string; kind: string }[]; reports?: StoryReport[];
+}
+export interface StoriesLatest {
+  stories: Story[]; count: number; filters: { region: string | null; hours: number; minOutlets: number; limit: number };
+  totals: { open: number; mediaItems24h: number; outlets24h: number; heldBack24h: number; updated: string | null }; note: string; asOf: string;
+}
+/** The desk's stories, most important first; asked only while the desk is open to this reader (the route answers 404 otherwise). */
+export const useWorldStories = (enabled: boolean, limit = 6) => useQuery<StoriesLatest, ApiError>({
+  queryKey: ["world", "stories", limit], queryFn: () => apiGet<StoriesLatest>(`/api/world/stories?limit=${limit}`), staleTime: 60_000, enabled,
+});
+/** One story with its reports (headline, outlet, link, time each), asked when the reader opens it. */
+export const useWorldStory = (id: number | null) => useQuery<StoriesLatest, ApiError>({
+  queryKey: ["world", "story", id], queryFn: () => apiGet<StoriesLatest>(`/api/world/stories/${id}`), staleTime: 60_000, enabled: id != null,
+});
+
 /** What a reader is told about a source's state, in plain words. */
 export function healthText(s: Pick<WorldSource, "health" | "status">): { label: string; tone: "ok" | "warn" | "bad" | "idle" } {
   switch (s.health) {
