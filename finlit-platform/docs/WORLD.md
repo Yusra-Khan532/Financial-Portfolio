@@ -57,7 +57,7 @@ Rules every part obeys:
 | 23 | Free-quota AI router | M | 1b | 0, 22 | **Done** (task #577) |
 | 24 | Offload compute (GitHub Actions, Kaggle, optional Oracle) | M | 0 | 0 | **Done** (task #570) |
 | 25 | Widget layer (live FX, crypto, CFD indices, calendar) | S | 0 | 0, 22 | **Done** (task #571) |
-| 26 | FinLit-computed gauges (overnight India proxy, dollar gauge, import basket, shipping stress) | M | 1b | 1, 22 | To do |
+| 26 | FinLit-computed gauges (overnight India proxy, dollar gauge, import basket, shipping stress) | M | 1b | 1, 22 | **Done** (task #581) |
 
 Phase 0 (start now, nothing to sign up for): 0, 22, 24, 25, 1, 2, 3, 5, and the Lab ports below. Phase 1a, the feed: 4, 6, 9, 10. Phase 1b, markets
 and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phase 3: 19–21.
@@ -98,6 +98,10 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D30 | Which source feeds which row (Part 1) | Index levels: S&P 500, Nasdaq Composite, Dow Jones and Nikkei 225 from FRED's index series (end of day); FTSE 100, DAX, CAC 40, Hang Seng and Shanghai Composite from Twelve Data (`TWELVEDATA_API_KEY`), else EODHD (`EODHD_API_KEY`), both end of day; the FTSE 100 from EODHD through a tracker fund (ISF, then VUKE), priced in pence or pounds and labelled "via ISF fund" with its note. World gold (US$/oz): Twelve Data XAU/USD, else EODHD XAUUSD, end of day. Brent and WTI: EIA (end of day, published weekly). The rupee: FBIL's reference rate (13:30 IST), FRED's DEXINUS second. Dollar index and euro: Federal Reserve H.10. US 10-year and 2-year yields: Federal Reserve H.15, then the US Treasury's file, FRED last. Every row shows "source · delay · as of date", the delay as its source gives it ("End of day", "Delayed 15 min") | 1, 7 |
 | D31 | When a row shows a dash (Part 1) | Only when its data is missing: no key set on the server for every source in its chain ("Not connected yet: this series needs a market-data key on the server (EODHD or Twelve Data)."), the fetch failed (the job's reason, kept in `macro_meta` `world.quotes`), the source is paused in the Console, or the newest close is older than its limit (10 days; weekly sources 21, monthly 50, EIA 16). The reason is shown beside the dash, one line per reason | 1 |
 | D32 | The store and its job (Part 1) | `world_quotes_daily` keeps each day under the register id that gave it (key symbol, date, source), so a row's figure always names the source that gave it, and each day of a row comes from one source with one symbol (an index and its tracker fund never mix). The `world-markets` job runs every hour: it asks an official series not fetched in the last 3 hours (the Lab's global-cues job often has) and a market series not fetched in the last 45 minutes, both at once, keeps EODHD's answers 12 hours, copies about 430 days back, and clears the shared copy of `/api/global-markets` | 1 |
+| D45 | The overnight India signal (Part 26) | The move of the India funds (INDA, EPI) and five Indian ADRs (HDB, IBN, INFY, WIT, RDY) from the US open to the US close, or their latest price while New York trades, put in rupees with the rupee's move over the same hours: (close ÷ open) × (rupee at the close ÷ rupee at the open) − 1. The instruments are grouped by the Nifty 50 sector they stand for, and each group's average is weighted by that sector's share in NSE Indices' Nifty 50 factsheet of 30 Nov 2026 (financial services 39.18, IT 7.91, healthcare 4.52, the rest of the market 48.39, read by INDA and EPI); the weights are scaled to 100 over the groups that have a price. A day needs the broad group and at least 75% of the weight, else a dash with the reason. SMIN (smaller companies) is shown beside the figure, not in it. Worked out every hour while New York trades; it describes these prices, and the GIFT Nifty comparison joins when the GIFT Nifty source (D3) is read | 11, 26 |
+| D46 | The India import basket (Part 26) | Each good's monthly Pink Sheet price ÷ its 2025 average × 100, weighted by India's 2025 import bill for that good in UN Comtrade's public preview (US$ million, HS codes): crude 2709 (Brent, 138,860), gold 7108 (58,902), coal 2701 (the Australian price, 26,819), palm oil 1511 (8,309), DAP and mixed fertilisers 3105 (7,147), soybean oil 1507 (6,495), urea and nitrogen fertilisers 3102 (5,074), sunflower oil 1512 (3,460), potash 3104 (1,320). 2025 = 100; a base needs all twelve months of 2025; the weights stay fixed until a new version. The Pink Sheet is read at most every 20 hours (it is monthly) | 26 |
+| D47 | Shipping-lane stress (Part 26) | The average, over Hormuz, Bab el-Mandeb, Suez and Malacca, of how many fewer ships a day passed in the last seven days of IMF PortWatch than on an average day of 2025 (a lane needs five of the seven days; a 2025 base needs 330 days). Drewry's World Container Index (the freight price of a 40 ft box) and GDELT's shipping coverage (when Part 5 stores it) are shown beside the figure, not in it, as they measure prices and news, not ships | 5, 26 |
+| D48 | The dollar gauge, the ADR premium, realised volatility and storage (Part 26) | The dollar gauge's headline is the average US rate lead: the effective Fed funds rate minus the ECB deposit rate, the Bank of England Bank Rate and the Bank of Japan's overnight call rate, each the latest on or before the day; the Fed's broad dollar index (H.10) and its one-month change are shown beside it. The ADR premium is the average of (ADR price × rupee ÷ shares per ADR) ÷ NSE close − 1, with the ratios INFY 1, WIT 1, HDB 3, IBN 2, RDY 1 (checked against both prices on 4 Dec 2026), at least three of five. The India VIX stand-in is the Nifty 50's realised volatility: the sample standard deviation of the last 20 daily log returns × √252, labelled realised, not implied. Every gauge is stored in `world_gauges` (gauge, date, version) with its inputs and sources, so any day can be worked out again by hand; a new formula version is saved beside the old one, never over it; `world_quotes_daily` gains the class `stock` for the ADRs | 7, 11, 14, 26 |
 
 ## Part 0: what is in place
 
@@ -319,6 +323,50 @@ guarded upload route. The runner never connects to the database and never sees a
   `styles/live-widgets.css` (prefix `lw-`). CSP in `backend/finlit/web.py` (D25), pinned by `tests/test_world_widgets.py`.
 - **Proof**: `backend/tests/test_world_widgets.py`, `frontend/src/components/world/liveWidget571.test.tsx`, screenshots and the page-weight check
   in `docs/tasks/571-checklist.md`.
+
+## Part 26: what is in place
+
+- **The formulas** (`backend/finlit/world/gauges.py`, decisions D45-D48): six pure, versioned formulas, each a function of the inputs stored with
+  it, in order of value: the overnight India signal (`overnight_india`), the Indian ADR premium in rupees (`adr_premium`), the dollar gauge
+  (`dollar`: the US rate lead over the ECB, the Bank of England and the Bank of Japan, the H.10 broad dollar index beside it), the India import
+  basket (`import_basket`, 2025 = 100), shipping-lane stress (`shipping_stress`, PortWatch against 2025, the Drewry WCI and GDELT beside it) and
+  the India VIX stand-in, the Nifty 50's realised volatility (`nifty_realised_vol`, stated as realised, not implied). A formula never fills a
+  value in: a missing or too-old input gives a dash and the reason ("Only 2 of the five ADRs have both an ADR price and an NSE close ...").
+- **The store**: migration 191 adds `world_gauges` (gauge, date, version, value, inputs as JSON, sources, computed_at); each row is enough to work
+  the day out again by hand. It also widens `world_quotes_daily`'s class to `stock` (the ADRs).
+- **The readers** (`backend/finlit/world/gauge_feeds.py`, through the adapters' paced `Http`): Yahoo's chart data for INDA, EPI, SMIN and the five
+  ADRs (daily bars, the rupee every 30 minutes for its rate at the US open and close); the ECB's deposit rate (data-api.ecb.europa.eu), the Bank
+  of England's Bank Rate (IADB), the Bank of Japan's overnight call rate (its time-series API); IMF PortWatch's daily chokepoint counts (ArcGIS);
+  the Drewry WCI headline; the World Bank Pink Sheet (monthly xlsx, unit-checked columns). The prices go into `world_quotes_daily` under the
+  source that gave them. The Nifty 50 closes come from FinLit's own `flows_index`, the NSE closes from `daily_candles`, EFFR and the H.10 index
+  from the `world-markets` job's rows.
+- **The register**: `boj-api`, `finlit-overnight-proxy`, `imf-portwatch` and `drewry-wci` are now in use; new rows `ecb-policy-rates` and
+  `boe-bank-rate` (group `rates-world-policy`, "Central bank rates abroad") and the two weight references `nse-indices-factsheet` and
+  `un-comtrade-preview` (group `reference-weights`, "Weights behind FinLit's gauges"); `topics.py` names both groups.
+- **The job** `world-gauges` (`refresh-world-gauges --max-minutes 3`; every hour, SLA 3 hours, 150 MB, priority 25; docs/JOBS.md): reads only the
+  feeds that are due (Yahoo each hour, the rates, PortWatch and Drewry twice a day, the Pink Sheet every 20 hours), skips a source switched off in
+  Console > World sources with the reason, works every gauge out for every day it has inputs for (the last 400 days) and writes only rows that
+  changed. Measured on a local copy with live sources: 9.4 s, 131 MB.
+- **Routes** (`backend/finlit/world/gauges_api.py`, public for every plan, D4): `GET /api/world/gauges` (every gauge: figure, unit, change from the
+  figure before, as-of date, "Computed by FinLit from <sources>", the method, the latest day's inputs worked through, or the reason it is blank;
+  plus the gauges not built yet; cached like `/api/global-markets`: a minute in the process, 5 minutes in Redis, cleared by the job) and
+  `GET /api/world/gauges/{id}?date=YYYY-MM-DD` (its history and one day's inputs with the sum written out).
+- **The page** `/world/gauges` ("FinLit gauges", `frontend/src/pages/WorldGauges.tsx`): one tile per gauge, two a row from 760 px. The tile
+  (`components/world/GaugeTile.tsx`, reusable; `compact` keeps the figure, as-of, credit line and method link for Part 7) shows the label, the
+  figure and its change, the as-of date, the credit line, and "How it is computed" with the latest day's sum; opened, each input, the method, the
+  sources with their credit lines and the history, where any stored day can be picked and worked out again. `/world/gauges#<id>` opens that
+  gauge's method. Linked from the Sources page's side column and the Markets menu (next to Global Desk sources, New for 14 days). Styles
+  `styles/world.css` (`wd-g-`).
+- **Not built yet, with the reason on the page**: the policy path (the Atlanta Fed tracker, FOMC projections, a T-bill path and RBI's T-bill
+  auctions have no reader yet; Part 8 brings them) and the India activity pulse (only IIP is stored; GST, power demand and vehicle sales have no
+  reader yet; Part 8).
+- **Lab branches**: nothing was ported. The import weights are the 2025 figures read from UN Comtrade's public preview by hand and fixed in the
+  formula (D46), so `lab/trade.py` is not needed for them; the GIFT Nifty functions in lab-global-nonus are left for D3.
+- **Proof**: `backend/tests/test_world_gauges.py` (gold tests with at least three hand-worked dates for each formula, the blanks and their
+  reasons, the parsers on saved answers in `tests/fixtures/world/gauges/`, the job against fake sources, a silent and a switched-off source, the
+  routes, staleness, the register and the wording), `frontend/src/pages/WorldGauges.test.tsx`, screenshots in `docs/tasks/581-checklist.md`.
+- **Open**: the GIFT Nifty comparison for the overnight signal (D3); the rupee rate from Yahoo barely moves in US hours, so the rupee part of the
+  overnight move is small; GDELT shipping coverage waits for Part 5; the policy path and the activity pulse wait for Part 8.
 
 ## Lab branch triage (6 Dec 2026)
 

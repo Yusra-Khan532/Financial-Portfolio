@@ -30,10 +30,10 @@ import orjson
 
 from .adapters.base import NoAnswer
 from .adapters.http import Http
+from .series import UA   # noqa: F401  (the world data jobs' one User-Agent, product/version first: FRED and others drop requests without it)
 
 log = logging.getLogger("finlit.world.gauge_feeds")
 
-UA = "FinLit/1.0 (+https://finlitventures.com; market data)"       # product/version form (FRED and others drop requests without one)
 NY = ZoneInfo("America/New_York")
 SESSION_MIN = 390                                                   # a regular US session: 09:30 to 16:00 New York time
 

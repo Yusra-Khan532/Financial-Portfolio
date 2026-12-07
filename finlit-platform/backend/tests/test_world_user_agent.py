@@ -10,13 +10,13 @@ import httpx
 import pytest
 
 from finlit.lab import global_cues
-from finlit.world import markets, quotes, series
+from finlit.world import gauge_feeds, markets, quotes, series
 from finlit.world.adapters import http as adapters_http
 
 PRODUCT = re.compile(r"^[A-Za-z][A-Za-z0-9._-]*/\d[A-Za-z0-9._-]*( \(.+\))?$")
 
 
-@pytest.mark.parametrize("ua", [series.UA, adapters_http.UA, global_cues.UA])
+@pytest.mark.parametrize("ua", [series.UA, adapters_http.UA, global_cues.UA, gauge_feeds.UA])   # task #581: the world-gauges job
 def test_every_world_data_user_agent_starts_with_product_and_version(ua):
     assert PRODUCT.match(ua), ua
     contact = ua.split("(+", 1)[1].split(";")[0].rstrip(")")          # the address after "(+", up to ";" or ")"
