@@ -17,6 +17,8 @@ _BULLET = re.compile(r"^\s*(?:[•*·▪–]|-(?=\S))\s*")
 _SOURCES = re.compile(r"^\s*sources?\s*:", re.I)
 _FIG = re.compile(r"(?:₹\s?[\d,]+(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:%|×|x\b|crore|cr\b|lakh|bps|pts?\b))", re.I)
 _CITE = re.compile(r"\[[^\]\n]{3,120}\]\s*\.?\s*$")
+_TROW = re.compile(r"^\s*\|.*\|\s*$")                                  # task #601: a comparison table's line ("| aspect | A | B |", "|---|")
+_TRULE = re.compile(r"^\s*\|(?:\s*:?-{2,}:?\s*\|)+\s*$")
 
 
 def tidy(text: str) -> str:
@@ -45,7 +47,13 @@ def tidy(text: str) -> str:
 
 
 def measure(text: str) -> Dict[str, Any]:
-    lines = [l.strip() for l in (text or "").split("\n") if l.strip()]
+    """Task #601: a comparison table counts as one block ("tables", its rows in "tableRows"); its cells are not counted as words, points or
+    paragraphs, so a comparison answer is measured on the lead line and the points around the table."""
+    every = [l.strip() for l in (text or "").split("\n") if l.strip()]
+    trows = [l for l in every if _TROW.match(l)]
+    tables = sum(1 for i, l in enumerate(every) if _TROW.match(l) and (i == 0 or not _TROW.match(every[i - 1])))
+    lines = [l for l in every if not _TROW.match(l)]
+    text = "\n".join(lines)
     heads = [l for l in lines if re.match(r"^\d{1,2}\.\s+\S", l) and not _FIG.search(l)]
     points = [l for l in lines if l.startswith("- ")]
     body = [l for l in lines if l not in heads and not _SOURCES.match(l)]
@@ -56,19 +64,30 @@ def measure(text: str) -> Dict[str, Any]:
     longest = max((len(p.split()) for p in points), default=0)
     paras = [l for l in body if not l.startswith("- ") and l != lead and len(l.split()) > 35]
     return {"words": words, "lead": bool(lead), "leadWords": len(lead.split()) if lead else 0, "sections": len(heads), "points": len(points),
-            "figures": len(with_fig), "citedFigures": len(cited), "longestPoint": longest, "paragraphs": len(paras)}
+            "figures": len(with_fig), "citedFigures": len(cited), "longestPoint": longest, "paragraphs": len(paras),
+            "tables": tables, "tableRows": sum(1 for l in trows if not _TRULE.match(l)) - tables}
 
 
 def problems(m: Dict[str, Any], kind: str | None) -> List[str]:
     """What is off in the shape, in words (empty when the shape is right for its blueprint)."""
     out: List[str] = []
     sectioned = kind not in (None, "lookup", "concept", "howto", "greeting")
+    compare = kind in ("compare", "compare_concept")             # task #601: a comparison is a table, then at most two sections
     if sectioned:
         if not m["lead"]:
             out.append("no lead line")
         elif m["leadWords"] > 30:
             out.append(f"lead line of {m['leadWords']} words (at most 25)")
-        if m["sections"] < 2:
+        if compare:
+            if not m.get("tables"):
+                out.append("no comparison table")
+            elif m.get("tables", 0) > 1:
+                out.append(f"{m['tables']} tables (one expected)")
+            elif m.get("tableRows", 0) < 3:
+                out.append(f"a table of {m.get('tableRows', 0)} rows (4 to 8 expected)")
+            if m["sections"] > 2:
+                out.append(f"{m['sections']} sections after the table (at most 2)")
+        elif m["sections"] < 2:
             out.append(f"{m['sections']} sections (2 to 4 expected)")
         elif m["sections"] > 4:
             out.append(f"{m['sections']} sections (at most 4)")

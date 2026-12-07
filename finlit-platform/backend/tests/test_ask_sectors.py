@@ -210,4 +210,4 @@ def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
     assert hashlib.sha256(service.SYSTEM.encode()).hexdigest() == SYSTEM_SHA256
 
 
-SYSTEM_SHA256 = "43cd9cb0f9f4824c383cbf58cce95b59ddb32db0ce25f4543bb3c0ce5c102d9f"   # service.SYSTEM since task #574 (7 Dec 2026): formulas in plain text, never LaTeX; was 1fe5de83… (task #560: search_company_filings for several quarters), 8ec11ad9… (task #564: flow totals are quoted with their source, never summed from days), ac2926c2… (task #559: before "not disclosed", read the three documents), 4d25a8f2… (task #557), a4fbe273… (task #538)
+SYSTEM_SHA256 = "43649169aa8b92cd7d0493bcadcb71a5f170200d8f5039141260272e2dd219db"   # service.SYSTEM since task #601 (7 Dec 2026): every comparison in one table; was 43cd9cb0… (task #574: formulas in plain text, never LaTeX), 1fe5de83… (task #560: search_company_filings for several quarters), 8ec11ad9… (task #564: flow totals are quoted with their source, never summed from days), ac2926c2… (task #559: before "not disclosed", read the three documents), 4d25a8f2… (task #557), a4fbe273… (task #538)

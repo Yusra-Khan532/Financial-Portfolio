@@ -55,7 +55,8 @@ def test_a_blueprint_names_a_short_lead_and_its_sections_in_order_and_never_invi
     assert b.startswith("Answer shape:") and "Lead line (at most 25 words)" in b
     assert b.index("1. Business growth") < b.index("2. Asset quality") < b.index("3. Margins and costs") < b.index("4. Capital")
     assert "GNPA" in b and "never filled with a guess" in b and "[source, date]" in b
-    assert "side by side" in blueprints.blueprint("compare") and "Every point names both" in blueprints.blueprint("compare")
+    c = blueprints.blueprint("compare")                       # task #601: a comparison is a table first, then at most two sections
+    assert "one comparison table" in c and "| Aspect |" in c and "ROE (FY26)" in c and c.index("comparison table") < c.index("1. What stands out")
     assert "one sentence" in blueprints.blueprint("lookup") and "No sections" in blueprints.blueprint("lookup")
     assert blueprints.blueprint(None) == ""
     for k in blueprints.kinds_list():                    # every shape is written in the site's voice: describe, never advise

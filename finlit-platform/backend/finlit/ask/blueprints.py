@@ -18,7 +18,26 @@ _METRIC = (r"(?:current |latest |today'?s )?(?:price|share price|stock price|mar
            r"debt to equity|52[- ]week (?:high|low))")
 _LOOKUP = re.compile(r"\b(what(?:'s| is| was) (?:the )?(?:[\w&.-]+(?:'s|s')? ){0,4}?" + _METRIC + r"\b|price of|share price|stock price|\bnav of|market cap of|"
                      r"when (?:is|are|was|were) .{0,40}(?:results?|agm|dividend|record date|ex[- ]date|listing))", re.I)
-_COMPARE = re.compile(r"\b(compare|comparison|versus|vs\.?|better than|worse than|difference between|or\b.{1,40}\?$)\b", re.I)
+# Task #601 (owner, 7 Dec 2026: "whatever the comparing things, that should be shown into table format"): one detector for every wording that compares
+# two or more things, in English and Hinglish. "how is auto ancillary different from automobile companies" was read as an explanation, so it was answered
+# in sections with no table. "different types of funds" is not a comparison (it lists kinds), so a bare "different" never counts.
+COMPARE_CUE = (r"vs\.?|versus|compare[ds]?|comparing|comparison|compared (?:to|with)|differences? (?:between|in|of)|different (?:from|than|to)|"
+               r"\bdiffer(?:s|ed)?\b|how (?:does|do|is|are|did) .{1,60}?\bdiffer|distinguish|contrast|similarit(?:y|ies)|better than|worse than|"
+               r"or\b[^?]{1,40}\bwhich|which (?:is|one is|of (?:them|the two|these) is) (?:better|cheaper|safer|bigger|riskier|costlier)|which is better|"
+               r"pros and cons of .{1,60}?\b(?:and|vs|or)\b|farak|fark|antar|\bya\b[^?]{1,40}\b(?:kaun|konsa|kaunsa|kya behtar)")
+_COMPARE = re.compile(r"\b(?:" + COMPARE_CUE + r")", re.I)
+
+
+# One thing against its own past ("TCS's valuation compared to its history", "Nifty P/E vs its 10-year average") is a valuation or history question,
+# answered by its own shape, not a comparison of two things.
+_SELF = re.compile(r"\b(?:compared (?:to|with)|vs\.?|versus|against) (?:its|their|his|her|the stock's|the company's) (?:own )?(?:\d+-year )?"
+                   r"(?:history|historical|past|average|median|range|record|long-term|usual|levels?)\b", re.I)
+
+
+def is_comparison(question: str) -> bool:
+    """Task #601: the question compares two or more things (companies, funds, sectors, products, ideas, taxes ...)."""
+    q = question or ""
+    return bool(_COMPARE.search(q)) and not _SELF.search(q)
 _RESULTS = re.compile(r"\b(results?|quarter|q[1-4]\b|q[1-4]fy|earnings|profit (?:this|last) quarter|nat(?:i)?ja)\b", re.I)
 _MOVE = re.compile(r"\b(why (?:did|is|are|was|were|has|have) .{0,50}\b(?:fall|fell|falling|drop|dropped|down|crash|crashed|rise|rose|rising|up|jump|jumped|"
                    r"rally|rallied|surge|surged|gain|gained)|kyun (?:gira|badha|upar|neeche))\b", re.I)
@@ -42,8 +61,8 @@ def kind_of(question: str, kinds: Sequence[str] = (), bank: bool = False) -> Opt
         return "mine"
     if _MOVE.search(q):
         return "move"
-    if _COMPARE.search(q) and ("company" in kinds or "funds" in kinds):
-        return "compare"
+    if is_comparison(q):                                 # task #601: every comparison, with a table; figures when companies or funds are compared
+        return "compare" if ("company" in kinds or "funds" in kinds) else "compare_concept"
     if "company" in kinds or "financials" in kinds:
         if _RISK.search(q):
             return "bank_risk" if bank else "risks"
@@ -108,12 +127,18 @@ SHAPES: Dict[str, Dict[str, object]] = {
                                ("Against its own history", "the same multiples against the five-year median or range"),
                                ("Against peers", "the same multiple for two or three NSE peers"),
                                ("What the price assumes", "the growth that today's price builds in, from FinLit's reading")]},
+    # Task #601: a comparison is one table first (a row per measure or aspect, a column per thing compared), then at most two short sections.
     "compare": {"lead": "the main difference between them, in one line",
-                "sections": [("Growth", "each one's revenue and profit growth, side by side in one point each"),
-                             ("Profitability", "margins and ROE or ROCE, side by side"),
-                             ("Balance sheet", "debt and cash flow, side by side"),
-                             ("Valuation", "P/E or P/B, side by side")],
-                "extra": "Every point names both, for example \"- ROE: A 18.2% vs B 12.4% in FY2026 [FinLit company pages, 20 Nov 2026]\"."},
+                "table": "one row per measure, for companies: revenue growth (year on year), net profit growth, operating margin, ROE or ROCE, debt to "
+                         "equity, P/E; for funds: 1, 3 and 5-year return, expense ratio, worst fall, fund size; every figure with its period, "
+                         "for example \"| ROE (FY26) | 18.2% | 12.4% |\"; one line under the table: \"Sources: ...\"",
+                "sections": [("What stands out", "the one or two differences that matter most, described, never advised"),
+                             ("What to keep in mind", "what makes them hard to compare (size, business mix, a one-off), if anything")]},
+    "compare_concept": {"lead": "how they differ, in one line",
+                        "table": "4 to 8 rows, one per aspect that matters for this question, for example what it is, how it earns or works, who uses "
+                                 "or buys it, what drives it, risks, costs or tax, liquidity, Indian examples",
+                        "sections": [("Simple example", "one everyday Indian example that shows the difference"),
+                                     ("What it means for an investor", "how the difference shows up in returns, risk or cost, described, never advised")]},
     "fund": {"lead": "what the fund is and how it has done, in one line",
              "sections": [("Returns", "1, 3 and 5-year returns against its category and benchmark"),
                           ("Risk", "volatility or worst fall, against the category"),
@@ -156,12 +181,21 @@ def blueprint(kind: Optional[str]) -> str:
         return "Answer shape: " + _SHORT[kind]
     s = SHAPES[kind]
     lines = [f"Answer shape: {_SECTIONED}", f"- Lead line (at most 25 words): {s['lead']}."]
+    if s.get("table"):                                       # task #601: the comparison table, right after the lead line
+        lines.append(f"- Then {TABLE_RULE} Rows: {s['table']}.")
     for i, (title, what) in enumerate(s["sections"], 1):    # type: ignore[arg-type]
         lines.append(f"- {i}. {title}: {what}. One to three points, each one fact with its figure, what it compares with, and [source, date].")
     if s.get("extra"):
         lines.append(f"- {s['extra']}")
     lines.append("- Use these section titles as written. A point you could not read a figure for is left out, never filled with a guess.")
     return "\n".join(lines)
+
+
+# Task #601: how a comparison table is written (the panel draws "| ... |" lines as a table: components/AnswerText.tsx). One place, used by the
+# question bank's note for every comparison and by the comparison shapes.
+TABLE_RULE = ("one comparison table: a header line \"| Aspect | <first> | <second> |\" (one column for each thing compared, 2 to 4, named as the "
+              "member would know them), then \"|---|---|---|\", then one line per row \"| <aspect> | <cell> | <cell> |\"; every cell at most 12 words, "
+              "a figure with its period; the same measures, period and currency for every column; nothing else in the table.")
 
 
 def kinds_list() -> List[str]:

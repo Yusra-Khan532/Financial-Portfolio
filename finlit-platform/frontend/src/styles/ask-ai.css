@@ -325,14 +325,23 @@
 /* Task #538: a comparison drawn as a small table; it scrolls on its own when wider than the panel (never the page) */
 .aif-a-tw { overflow-x: auto; margin: 6px 0; border: 1px solid var(--border); border-radius: var(--r-ctl); -webkit-overflow-scrolling: touch; }
 .aif-a-tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-13, 13px); line-height: 1.4; }
-.aif-a-tbl th, .aif-a-tbl td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; white-space: nowrap; color: var(--text); }
+.aif-a-tbl th, .aif-a-tbl td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; white-space: normal; color: var(--text); min-width: 9em; }
+/* task #601: a column of figures stays right-aligned on one line; a column of words wraps and reads left to right; every row is set off by a light band */
+.aif-a-tbl th.num, .aif-a-tbl td.num { text-align: right; white-space: nowrap; min-width: 0; }
+.aif .aif-a-tbl tbody tr:nth-child(even) > th, .aif .aif-a-tbl tbody tr:nth-child(even) > td { background: color-mix(in srgb, var(--s2) 55%, transparent); }
+.aif-a-tblw { position: relative; margin: 6px 0 10px; min-width: 0; max-width: 100%; }   /* a grid item: may shrink below the table, which then scrolls inside .aif-a-tw */
+.aif .bub.bot:has(.aif-a-tblw) { width: 100%; }   /* task #601: an answer with a table takes the bubble's whole allowed width (78% to 92%), so its columns have room */
+.aif-a-tblw .aif-a-tw { margin: 0; }
+.aif-a-tcopy { display: inline-flex; align-items: center; margin-top: 4px; padding: 2px 8px; min-height: 26px; border: 1px solid var(--border); border-radius: var(--r-ctl);
+  background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-12, 12px); cursor: pointer; }
+.aif-a-tcopy:hover, .aif-a-tcopy:focus-visible { color: var(--text); border-color: var(--text); }
 .aif-a-tbl thead th { background: var(--s2); font-weight: 600; }   /* task #542 (R1): headers 12 px semibold */
 .aif-a-tbl th[scope="row"], .aif-a-tbl thead th:first-child { text-align: left; font-weight: 600; white-space: normal; min-width: 8em; }
 .aif-a-tbl tbody tr:last-child th, .aif-a-tbl tbody tr:last-child td { border-bottom: 0; }
 /* the site's table headings are capitals with wide spacing: in an answer they read as plain words, and the row headings sit on the panel */
 .aif .aif-a-tbl th, .aif .aif-a-tbl td { text-transform: none; letter-spacing: normal; font-size: inherit; font-family: inherit; }
 .aif .aif-a-tbl tbody th { background: transparent; }
-@media (max-width: 520px) { .aif-a-tbl th, .aif-a-tbl td { padding: 6px 8px; white-space: normal; } .aif-a-tbl th[scope="row"], .aif-a-tbl thead th:first-child { min-width: 6.5em; } }
+@media (max-width: 520px) { .aif-a-tbl th, .aif-a-tbl td { padding: 6px 8px; white-space: normal; min-width: 0; } .aif-a-tbl th[scope="row"], .aif-a-tbl thead th:first-child { min-width: 5.5em; } .aif-a-tbl th.num, .aif-a-tbl td.num, .aif-a-tbl .aif-a-n { white-space: normal; } }   /* task #601: a three-column comparison fits a phone without sideways scrolling */
 
 /* ---- Task #305 (the team, 22 Nov 2026: "no need to scroll in order to see those 4 preset list ... use better colours and adjustments so to ease out
    the UI/UX of the bot"). The four "Questions about this page" now come right under the ask box (Assistant.tsx), and the hero, the ask row and the theme
