@@ -8,9 +8,8 @@ then to the facts-only result (router.py).
   * expected values: fields fixed by FinLit's own rules (the sign or direction a driver rule gives) must come back unchanged;
   * wording: every string passes finlit.wording.problems (describe, never advise).
 
-`only_candidates` is written here because Part 2's dictionary (`world/matcher.py`, PR #1307) is not on main yet. It has the same contract as
-Part 2's `matcher.only_candidates(chosen, result)`: it keeps the ids that were offered and returns the rest second. It also takes Part 2's match
-result (anything with `candidate_ids`), so when Part 2 merges, its version replaces this one and callers pass the matcher's result unchanged.
+`only_candidates` is Part 2's guardrail, `world/matcher.py`: it keeps the ids that were offered (once each, in order) and returns the rest second.
+It takes the matcher's result (its `candidate_ids`) or a plain list of ids.
 """
 from __future__ import annotations
 
@@ -22,17 +21,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 import orjson
 
 from .. import wording
-
-
-def only_candidates(chosen: Iterable[str], candidates: Any) -> Tuple[List[str], List[str]]:
-    """Of the entity ids a model chose, keep those on the candidate list (once each, in order) and return the rest second, to be logged.
-    `candidates` is a list of ids or Part 2's match result (its `candidate_ids`)."""
-    allowed = set(getattr(candidates, "candidate_ids", candidates) or ())
-    keep: List[str] = []
-    dropped: List[str] = []
-    for c in chosen:
-        (keep if c in allowed and c not in keep else dropped).append(c)
-    return keep, dropped
+from ..world.matcher import only_candidates
 
 
 @dataclass
