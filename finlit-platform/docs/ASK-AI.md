@@ -601,6 +601,28 @@ company's documents (dense and BM25 search, fused, page-cited); FinLit AI read a
   of document, with keywords alone and with meaning (Multibagg reports 56% page accuracy at 30).
 - Tests: `backend/tests/test_ask_615.py`.
 
+## FinLit AI reads every FinLit page (task #614, the owner, 7 Dec 2026)
+
+The owner: "our finlit AI not covering lot of pages on our website also as i tested now it didn't even read result page ... please solve these kind
+of issues on very high level". The audit: 232 of the 257 data routes the website's pages read were read by no FinLit AI tool (tools had been added
+by hand, a few pages at a time); the results tools read `/api/results/quarter` without the calendar or the day's declared results, and no question
+was pointed to them.
+
+- **One registry** (`ask/site_pages.py`): 34 pages (results calendar, latest results, markets, index valuations, global markets, commodities, FII
+  and DII, deals, IPOs and GMP, options, the trading lab, a sector's page, the sector map, macro outlook, the world desk, the news journal,
+  concalls, a company's brief, ownership, screens and leadership, timeline, Stress Lab, DCF, Prism history, technicals, Discovery, tracked
+  superinvestors, ready-made screens, the classification, funds, fund scores, fund insights, SIP Pulse, fund compare, ETFs, ETF against index
+  fund), each with what it shows, the website routes it reads, its link and the words that point to it.
+- **One tool, `read_finlit_page(page, symbol, id, query, date, verdict)`**: reads a page's routes as the member (the plan decides, as on the page),
+  makes big answers small, passes on a plan lock, says what was not read without a symbol or id, and links the page ("Read on FinLit").
+- **The page the member asked from**: the panel sends `page` (location.pathname); the note names it, and a question about it ("these results",
+  "this IPO", or a short question) reads it before the model starts. The address is part of the cache key.
+- **Pages for the question**: the note names the registry pages whose words the question uses (results, GMP, concall, bulk deals, gold ...),
+  to read before the web; the instructions say so too.
+- **For good** (`tests/test_ask_614.py`): every page of the website (App.tsx) is read by a registry page or another tool, or is in `NOT_READ`
+  with its reason; every route a page reads is a real API route; every page is read through the real routes as a Gold member without a refused
+  request (the test caught the quarter format of the latest results page).
+
 ## The team's question bank (task #538, PDF of 4 Dec 2026)
 
 The PDF "Finance and Economics Question Bank" (596 questions in 26 buckets, 10 intents, 3 data codes, 14 user types, a Resources table per bucket, a

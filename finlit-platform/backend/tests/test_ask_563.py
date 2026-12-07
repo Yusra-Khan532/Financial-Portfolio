@@ -290,7 +290,7 @@ def test_the_risk_patterns_stay_fast_on_long_runs_of_digits():
 
 def test_the_two_tools_are_in_the_one_fixed_list_with_labels():
     names = [d["name"] for d in T.definitions()]
-    assert names[-3:] == ["get_market_series", "portfolio_risk", "web_search"] and len(names) == len(set(names))
+    assert names[-4:] == ["get_market_series", "portfolio_risk", "read_finlit_page", "web_search"] and len(names) == len(set(names))   # task #614: the page reader after them
     assert T.label("portfolio_risk", {}) == "Working out the portfolio's risk" and T.label("get_market_series", {}) == "Reading index and rupee prices"
 
 

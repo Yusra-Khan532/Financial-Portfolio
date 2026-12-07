@@ -245,7 +245,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
         else if (e.type === "done") patch((m) => { const pages = pagesFor(m.subject, safePages(e.pages)), figures = safeFigures(e.figures); return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(e.level ? { level: e.level } : {}) }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}) }; });   // task #218: the FinLit pages the answer read; task #349 fix C: by subject
         else if (e.type === "error") patch((m) => ({ ...m, content: m.content ? `${m.content}\n\n${e.text}` : e.text,
           ai: { error: true, ...(e.code === INTERRUPTED || e.code === TIMED_OUT ? { retry: q } : {}) } }));   // task #349: an interrupted answer can be asked again
-      }, ctl.signal, undefined, { fresh, depth: level ?? depthPref });
+      }, ctl.signal, undefined, { fresh, depth: level ?? depthPref, page: loc.pathname });   // task #614: the page asked from
     } catch (err) {
       if (ctl.signal.aborted) patch((m) => ({ ...m, content: m.content ? `${m.content}\n\nYou stopped this answer.` : "You stopped this answer.", ai: { error: true, retry: q } }));
       else {
