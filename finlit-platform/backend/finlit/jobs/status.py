@@ -109,14 +109,21 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
     out["supervisor"] = {"alive": alive, "heartbeatAgeSeconds": int(age) if age is not None else None, "heartbeatAt": _iso(datetime.fromtimestamp(beat["at"], timezone.utc)) if beat.get("at") else None,
                          "running": beat.get("running", []), "dbOk": beat.get("dbOk"), "startedAt": _iso(datetime.fromtimestamp(beat["startedAt"], timezone.utc)) if beat.get("startedAt") else None}
     rows = [job_row(j, states.get(j.name) or JobState(job=j.name), now, env, bool(pause)) for j in jobs]
+    try:   # Global Desk Part 24: each offloaded task is a row like any other (class "offload"), from the run ledger; a failed read only leaves them out
+        from ..world.offload.ledger import status_rows
+        rows += await status_rows(store.pool, now)
+    except Exception:   # nosec B110
+        pass
     out["jobs"] = rows
+    out["offloaded"] = [r["name"] for r in rows if r.get("offloaded")]
     overdue = [r["name"] for r in rows if r["overdue"]]
     failing = [r["name"] for r in rows if r["consecutiveFailures"] >= 3]
     out["overdue"] = overdue
     out["failing"] = failing
     out["degraded"] = [{"name": r["name"], "reason": r["reason"]} for r in rows if r["state"] == "degraded"]   # finished with the essential step done; an optional step did not work (not a failure)
     out["nearLimit"] = [w for w in (near_limit(j, recent_runs.get(j.name, [])) for j in jobs if not disabled_reason(j, env)) if w]
-    out["disabledByConfig"] = [{"name": r["name"], "reason": r["disabledReason"]} for r in rows if r["disabledByConfig"] and not next(j for j in jobs if j.name == r["name"]).external]
+    external = {j.name for j in jobs if j.external}
+    out["disabledByConfig"] = [{"name": r["name"], "reason": r["disabledReason"]} for r in rows if r["disabledByConfig"] and r["name"] not in external]
     try:   # a deploy waiting for a long job to finish (deploy_gate.py): shown so a held deploy is never a mystery
         from .deploy_gate import read_hold
         hold = await read_hold(redis)
