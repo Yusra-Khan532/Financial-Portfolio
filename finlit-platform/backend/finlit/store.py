@@ -272,6 +272,8 @@ class Store:
         await world_register.sync(self.pool)   # Global Desk Part 0: world_sources kept in step with world/register_data.py (never raises)
         from .world import entities as world_entities
         await world_entities.sync_seed(self.pool)   # Global Desk Part 2: drivers, event types and the curated entities (never raises)
+        from .world import channels as world_channels
+        await world_channels.sync_seed(self.pool)   # Global Desk Part 9: channels, driver cards and the seeded rules; an editor's rule stands (never raises)
 
     async def _enable_timescale(self, conn) -> bool:
         available = await conn.fetchval("SELECT count(*) FROM pg_available_extensions WHERE name = 'timescaledb'")

@@ -40,7 +40,7 @@ Rules every part obeys:
 | 6 | Global Desk: feed, filters, reading pane, story pages (6a, 6b) | L | 1a | 3, 4 | To do |
 | 7 | World markets screen | M | 1b | 1, 25, 26 | To do |
 | 8 | Economic calendar and world macro tiles | M | 1b | 1, 2, 25 | To do |
-| 9 | Driver library and channel rule base | M | 1a | 2 | To do |
+| 9 | Driver library and channel rule base | M | 1a | 2 | **Done** (task #580) |
 | 10 | Story impact cards v1 (rule-based): "how this reaches India" | M | 1a | 4, 9 | To do |
 | 11 | India pre-open brief and evening wrap | M | 1b | 1, 6, 8, 10, 25 | To do |
 | 12 | Quality harness, gold set and freshness monitoring | M | 1b | 3, 10, 24 | To do |
@@ -106,6 +106,10 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D38 | How an article is linked (Part 5) | To an entity: a name in its English title found by Part 2's matcher (exact and normalised steps only, no fuzzy step, so a translated title never links by a near spelling); a GDELT organisation name that is an exact or normalised alias of exactly one entity without context or avoid words; and its main country (the most named place, FIPS to ISO, `cty:<ISO>`). To a driver: through a title entity of kind company, central bank, body or factor that Part 2 links to the driver (a country never makes a driver link); a phrase from the driver's rule in an English title (a "strict" driver also needs its place among the article's places); or one of the driver's GDELT themes named at least 3 times in the article, in its place. Tuned on 7 Dec 2026's files: "Brent Venables", the Gold Cup, "gas pedal", a basketball "Border War" and Italian "ai" no longer link | 5, 9 |
 | D39 | The DOC API and the Lab's `lab-global-tone` (Part 5) | Ported as enrichment only: the Lab's queries become one per driver (27, English-language sources), its pacer (one call every 7 s, one 30 s pause after a 429 or a dropped connection, then the rest wait), its percentile (ties count half) and its 90-day context. Each driver's `timelinetone` and `timelinevolraw` are asked once a UTC day, at most 2 drivers a run, and kept in `world_tone_doc`. They stand in only while FinLit's own file counts have fewer than 7 complete days, are labelled with the DOC API's own credit line, and the two counts are never added together. The Lab branch itself was never merged, so this is its only copy on main (its Redis key `lab:gtone` and its page `WorldTone.tsx` were not brought over) | 5 |
 | D40 | Days, comparisons and the register (Part 5) | A day is the IST day of each 15-minute file (IST midnight is 18:30 UTC, a file boundary). A day counts as complete when at least 90 of its 96 English files were read; today is shown as "so far" with its files read. The comparison is the latest complete day against the mean of the complete days in the 30 days before it (a complete day with no article counts as 0), only with at least 7 such days; the tone percentile uses the last 90 complete days. Outlets are distinct domains a day (kept for the two open days, then only the count). The GKG rows move in the register from "World events" to their own topic "How widely a story is covered" (English first, translingual second, the DOC API third, BigQuery fourth), and the events export is listed under "World events" for Part 4 | 4, 5 |
+| D41 | Rule shape and direction words (Part 9) | One rule is a driver, a channel, one NSE target (sector, industry or basic industry, stored by NSE code and level, so a rename in NSE's list never orphans it), a direction (tailwind, headwind or mixed: the words the site's macro backdrop already uses, each shown with its own mark, so colour is never the only signal), "tends to ..." and a one-line why, a strength (direct, clear or indirect link) and an optional "keep in mind" line. The page reads it as one sentence, "When {the driver's move}, companies in {target} tend to {...}", always for the driver's rise, with the note that a fall tends to work the other way. Twelve channels in six mechanisms (input cost, realisation, export demand, domestic demand, flows and rates, regulation) | 9, 10 |
+| D42 | Sources, the publish check, seed and editor (Part 9) | Every driver card has at least two dated https sources; a rule cites the card's sources unless it carries its own; a company note always carries its own. A rule is published only when its sentence passes `finlit.wording.problems`, its target exists in NSE's lists at its level, and its channel and driver exist; anything else can be kept as a draft. The reviewed seed (`world/channel_data.py`) is written on every start only when it changed; a row an editor touched is never overwritten; every change keeps an immutable version (`driver_rule_versions`) and an audit entry | 9 |
+| D43 | Company notes and the reading (Part 9) | Company-level notes only where FinLit holds the fact (an importer, an exporter, a plant overseas, a business tied to the driver), eight to start, each with its own dated source; no stock-level statistics (world betas stay with Parts 14 and 16). A driver with a market series shows its latest close from `world_quotes_daily` (Part 1) with the change over about a month, the source, the delay and the as-of date | 9, 13, 14 |
+| D44 | Who sees it and how it is served (Part 9) | `/world/drivers` behind the `world_desk` switch for members (403 `desk_closed` and a plain "not open yet" card until the owner turns it on), always for administrators; no menu entry until Part 6 adds the World group (D11). The public routes are one library copy in Redis for 10 minutes, served private with a 60-second browser cache; a Console edit clears it at once. A card not reviewed for 180 days raises an admin bell; readers see "the FinLit team", never a reviewer's address | 6, 9 |
 
 ## Part 0: what is in place
 
@@ -401,6 +405,39 @@ guarded upload route. The runner never connects to the database and never sees a
 - **Open**: Part 4 reads the same GKG rows for its news lane and should take them from this job's reader rather than download them again
   (zero.md: "from the GKG rows Part 4 already downloads"); the side rail and driver pages that show the strip come with Parts 6 and 9; the
   BigQuery history (`gdelt-history`) is for Parts 9, 14 and 17.
+
+## Part 9: what is in place
+
+- **Tables**, migration 190: `world_channels` (12 channels, each in one of six mechanisms), `driver_library` (one card per world driver: the move
+  the rules read from, a note, the market series it shows, two or more dated sources, version, reviewer and review date), `driver_sector_rules`
+  (driver, channel, level, NSE code, direction, tends, why, strength, caveat, own sources, status active / draft / retired, version, seed or
+  editor; one rule per driver, channel and target), `driver_company_rules` (the same for an NSE symbol, with its basis: importer, exporter, overseas
+  plant or business) and `driver_rule_versions` (every version of every rule and card; a trigger refuses any change or delete).
+- **The reviewed seed**, `backend/finlit/world/channel_data.py` (version 2026-12-07.2): 27 driver cards with 54 sources, 116 rules and 8 company
+  notes (Tata Motors and Hindalco on the rupee through their overseas plants, Muthoot and Manappuram on gold, Reliance on crude as an exporter,
+  Welspun Living on US tariffs, Divi's on China API supply, Tata Steel on the EU CBAM). Every source answered on 7 Dec 2026. Written on every
+  start by `world/channels.py` `sync_seed` when it changed (D42).
+- **Routes** (`world/channels_api.py`): public `GET /api/world/drivers` (the drivers with counts, sectors and their reading), `/api/world/drivers/{code}`
+  (one driver's flow: channels, rules, company notes, sources, related event types), `/api/world/channels`, `/api/world/sectors` (the reverse
+  index: every rule that reaches each NSE sector); behind `world_desk` (D44). Admin (role, sign-in code, Origin, CSRF; audited):
+  `/api/world/admin/rules` (cards, rules, company notes, channels, NSE targets), `rules/check` (the sentence and its problems as you type), `rules`
+  and `company-rules` (POST, PUT), `drivers/{code}/card` (PUT), `drivers/{code}/reviewed` (POST), `versions`.
+- **The page**, `/world/drivers` and `/world/drivers/:code` (`frontend/src/pages/WorldDrivers.tsx`, `lib/worldDrivers.ts`, styles
+  `styles/world-drivers.css`, prefix `wdl-`): the library at a glance; a driver picker (a select on phones, family chips from 720 px); the driver
+  card with its market reading; the flow, driver -> channel -> sector cards (direction, "tends to", why, strength, listed companies, the Sector
+  Pulse group when the live board has one, own sources) and company notes; a direction filter kept in the address; "By sector" (every driver that
+  reaches one NSE sector); the card's sources, the events that move it and its review date; how to read it and the disclaimer.
+- **Console > Driver rules** (`components/admin/DriverRulesAdmin.tsx`): pick a driver; edit its card and mark it reviewed; list its rules and
+  company notes by status with any problem; add or edit with the NSE target picker, the sources editor, the live check and a reason; the version
+  history of each rule and card.
+- **The review reminder**: `world/channels.py` `alerts()` in the admin bell (`jobs/cli.py`), for cards not reviewed in 180 days. No new job.
+- **Proof**: `backend/tests/test_world_channels.py` (every driver has a channel; every named target exists at its level; every line passes the
+  wording check; sources dated https; sync once and keeps edits; versions immutable; the reading; the switch and the cache; the editor end to end
+  with its audit entries), `frontend/src/pages/WorldDrivers.test.tsx`, `frontend/src/components/admin/DriverRulesAdmin.test.tsx`, screenshots
+  in `docs/tasks/580-checklist.md`.
+- **Open**: dated episodes per driver (from GDELT history through BigQuery, Part 5 and the zero-budget report), the calendar dates of related
+  events (Part 8), freight and chokepoint readings (PortWatch, Part 26), stock-level evidence (Parts 14 and 16), the menu entry (Part 6) and the
+  story cards that use these rules (Part 10).
 
 ## Lab branch triage (6 Dec 2026)
 
