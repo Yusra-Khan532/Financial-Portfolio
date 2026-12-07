@@ -1089,6 +1089,11 @@ def page_links(calls: Iterable[Tuple[str, Dict[str, Any]]]) -> List[Dict[str, st
             add("/documents" if args.get("kind") == "documents" else "/news", "Annual reports & presentations" if args.get("kind") == "documents" else "News & filings")
         elif name in ("read_company_document", "search_company_filings"):     # task #560: the filing history is the same Documents page
             add("/documents", "Annual reports & presentations")
+        elif name == "read_finlit_page":     # task #614: any FinLit page, linked by its own address
+            from .site_pages import BY_KEY, link_of
+            pg = BY_KEY.get(str(args.get("page") or ""))
+            if pg:
+                add(link_of(pg, {**args, "symbol": sym}), pg.title)
         elif name == "get_sector_pulse":     # task #349 PR 5
             add("/sectors" + ("?show=sectors" if args.get("show", "sectors") == "sectors" else "?show=industries"), "Sector Pulse")
         elif name == "get_sector_rotation":
