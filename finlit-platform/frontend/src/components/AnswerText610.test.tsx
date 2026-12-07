@@ -3,7 +3,7 @@
 // or a bare address is drawn as a small source label that opens the page; never raw. Copy gives "site (address)".
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { AnswerText } from "./AnswerText";
+import { AnswerText, tableText } from "./AnswerText";
 import { linkLabel, plainLinks, safeHref } from "../lib/answerLinks";
 
 afterEach(cleanup);
@@ -53,5 +53,12 @@ describe("task #610: web sources as labels, never raw links", () => {
     expect(plainLinks("Held at 4%. ([federalreserve.gov](https://www.federalreserve.gov/a.pdf#page=1))"))
       .toBe("Held at 4%. Federal Reserve (https://www.federalreserve.gov/a.pdf#page=1)");
     expect(plainLinks("No links here [results filing, 17 Oct 2026]")).toBe("No links here [results filing, 17 Oct 2026]");
+  });
+  it("a link in a comparison table shows the source's name, and Copy table gives name (address)", () => {
+    const md = "RBI vs Fed.\n\n| Measure | RBI | Fed |\n|---|---|---|\n| Policy rate | 5.25% | 3.75%–4.00% |\n| Source | [rbi.org.in](https://www.rbi.org.in/a) | [federalreserve.gov](https://www.federalreserve.gov/b) |\n| Next meeting | Feb | Dec |";
+    const { container } = render(<AnswerText text={md} />);
+    expect([...container.querySelectorAll("table a.aif-a-link")].map((a) => a.textContent)).toEqual(["RBI", "Federal Reserve"]);
+    expect(tableText({ start: 0, end: 1, head: ["Measure", "RBI"], rows: [["Source", "[rbi.org.in](https://www.rbi.org.in/a)"]] }))
+      .toBe("Measure\tRBI\nSource\tRBI (https://www.rbi.org.in/a)");
   });
 });

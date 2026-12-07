@@ -15,7 +15,7 @@
 // Task #574: LaTeX math in an answer ("\((\text{FY26 EPS} ÷ \text{FY24 EPS} − 1) × 100\)") is turned into plain text first (lib/plainMath).
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { plainMath } from "../lib/plainMath";
-import { LINK, linkLabel, safeHref } from "../lib/answerLinks";
+import { LINK, linkLabel, plainLinks, safeHref } from "../lib/answerLinks";
 
 const MINUS = "−";
 /** A figure worth bold: money, a percentage, a multiple or a crore/lakh amount (a bare year or count is left plain). */
@@ -175,7 +175,7 @@ export function figureColumns(t: Table): boolean[] {
 
 /** Task #601: the table as tab-separated lines, the way a spreadsheet pastes it (markdown bold and the source brackets left out). */
 export function tableText(t: Table): string {
-  const clean = (c: string) => c.replace(/\*\*/g, "").replace(/\t/g, " ").trim();
+  const clean = (c: string) => plainLinks(c.replace(/\*\*/g, "")).replace(/\t/g, " ").trim();   // task #610: a link as "name (address)"
   return [t.head, ...t.rows].map((r) => r.map(clean).join("\t")).join("\n");
 }
 
