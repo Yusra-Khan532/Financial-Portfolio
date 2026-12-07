@@ -4,6 +4,7 @@
 had the closes, while the same request with a product/version name answered in half a second."""
 import re
 from datetime import date
+from urllib.parse import urlparse
 
 import httpx
 import pytest
@@ -18,7 +19,8 @@ PRODUCT = re.compile(r"^[A-Za-z][A-Za-z0-9._-]*/\d[A-Za-z0-9._-]*( \(.+\))?$")
 @pytest.mark.parametrize("ua", [series.UA, adapters_http.UA, global_cues.UA])
 def test_every_world_data_user_agent_starts_with_product_and_version(ua):
     assert PRODUCT.match(ua), ua
-    assert "finlitventures.com" in ua
+    contact = ua.split("(+", 1)[1].split(";")[0].rstrip(")")          # the address after "(+", up to ";" or ")"
+    assert urlparse(contact).hostname == "finlitventures.com", ua
 
 
 def test_the_old_name_fred_dropped_is_gone():
