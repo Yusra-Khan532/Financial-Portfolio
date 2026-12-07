@@ -1,0 +1,659 @@
+<?xml version="1.0"?>
+<rss version="2.0" xml:base="link" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:fb="http://www.facebook.com/2008/fbml" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:media="http://www.rssboard.org/media-rss" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <channel>
+    <title>News - South China Morning Post</title>
+    <link>https://www.scmp.com/rss/91/feed</link>
+    <description>All the latest breaking news from Hong Kong, China and around the world</description>
+    <language>en</language>
+    <image>
+      <url>https://assets-v2.i-scmp.com/production/static/img/icons/scmp-meta-1200x630.png</url>
+      <title>News - South China Morning Post</title>
+      <link>https://www.scmp.com</link>
+    </image>
+    <atom:link href="https://www.scmp.com/rss/91/feed" rel="self" type="application/rss+xml"/>
+    <item>
+      <author>Kyodo</author>
+      <dc:creator>Kyodo</dc:creator>
+      <description>Shokugan collectibles packaged with sweets saw the fastest sales growth among a range of goods in Japan in the first 10 months of 2026 as fans sought out merchandise featuring their favourite characters, a survey showed on Monday.
+The boom in oshikatsu – purchases allowing fans to engage with characters and performers – helped drive sales of the sweets-and-toy products offered by toymakers up by about 47 per cent from a year earlier, marketing firm Intage Inc said.
+Flavoured malt milk drinks...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/asia/east-asia/article/3377082/japans-biggest-retail-hit-2026-collectible-toys-packaged-sweets</guid>
+      <link>https://www.scmp.com/news/asia/east-asia/article/3377082/japans-biggest-retail-hit-2026-collectible-toys-packaged-sweets</link>
+      <pubDate>Mon, 07 Dec 2026 04:44:05 +0000</pubDate>
+      <title>Japan’s biggest retail hit of 2026? Collectible toys packaged with sweets</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/d2b54549-a2ba-4fc7-9c24-b5860b4ce5d4_48479a16.jpg?itok=H0uVDtr-&amp;v=1796618642"/>
+      <media:content height="2730" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/d2b54549-a2ba-4fc7-9c24-b5860b4ce5d4_48479a16.jpg?itok=H0uVDtr-&amp;v=1796618642" width="4095"/>
+    </item>
+    <item>
+      <author>Advertising partner</author>
+      <dc:creator>Advertising partner</dc:creator>
+      <description>[The content of this article has been produced by our advertising partner.]
+From world-class sporting events and cultural performances to immersive entertainment, Hong Kong is diversifying its tourism offerings to attract visitors seeking memorable experiences.
+At the heart of this evolving landscape, Hong Kong Disneyland Resort (HKDL) is drawing on Disney’s storytelling capabilities, iconic brands and unique setting to create experiences beyond the theme park, while contributing to Hong Kong’s...</description>
+      <guid isPermaLink="true">https://www.scmp.com/presented/news/hong-kong/topics/hong-kong-disneyland-latest-development/article/3377068/where-disney-magic-meets-sports-and-culture-how-hong-kong-disneyland-creating-unique-experiences-and</guid>
+      <link>https://www.scmp.com/presented/news/hong-kong/topics/hong-kong-disneyland-latest-development/article/3377068/where-disney-magic-meets-sports-and-culture-how-hong-kong-disneyland-creating-unique-experiences-and</link>
+      <pubDate>Mon, 07 Dec 2026 04:43:16 +0000</pubDate>
+      <title>Where Disney Magic Meets Sports and Culture: How Hong Kong Disneyland Is Creating Unique Experiences and Boosting Tourism</title>
+      <enclosure length="3600" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/2026/12/07/HKDL_A-Disney-Christmas-2026_Event-Photo_Winter-Market_01.jpg?itok=R-D6bgQ5"/>
+      <media:content height="2401" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/2026/12/07/HKDL_A-Disney-Christmas-2026_Event-Photo_Winter-Market_01.jpg?itok=R-D6bgQ5" width="3600"/>
+    </item>
+    <item>
+      <author>Matthew Cheng</author>
+      <dc:creator>Matthew Cheng</dc:creator>
+      <description>Hong Kong is expected to record an overall fiscal surplus this financial year, despite a continued deficit in its capital account, the finance chief has said, pledging to strictly control government spending and formulate appropriate measures in his final budget amid a volatile external environment.
+Financial Secretary Paul Chan Mo-po also cautioned on Monday that uncertainty surrounding global artificial intelligence (AI) development and persistent geopolitical tensions could affect the local...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3377080/hong-kong-track-surplus-despite-capital-account-deficit-paul-chan-says</guid>
+      <link>https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3377080/hong-kong-track-surplus-despite-capital-account-deficit-paul-chan-says</link>
+      <pubDate>Mon, 07 Dec 2026 04:32:15 +0000</pubDate>
+      <title>Hong Kong on track for surplus despite capital-account deficit, Paul Chan says</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/9698992c-19b2-46c6-bbf5-8ba4e8cb88df_43089f03.jpg?itok=NImxa33m&amp;v=1796617923"/>
+      <media:content height="2730" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/9698992c-19b2-46c6-bbf5-8ba4e8cb88df_43089f03.jpg?itok=NImxa33m&amp;v=1796617923" width="4095"/>
+    </item>
+    <item>
+      <author>Iman Muttaqin Yusof</author>
+      <dc:creator>Iman Muttaqin Yusof</dc:creator>
+      <description>A fun run near the Malaysian capital’s main international airport left travellers stuck in traffic on Sunday and prompted calls for the cinema chain behind it to cover the cost of flights social media users claimed they missed.
+Malaysian cinema chain Golden Screen Cinemas and event manager Runrio held the GSC x Alliance Bank Popcorn Run at Mitsui Outlet Park, a shopping centre near both terminals of Kuala Lumpur International Airport.
+The Marvel-themed event featured a 5km (3.1-mile) fun run...</description>
+      <guid isPermaLink="true">https://www.scmp.com/week-asia/people/article/3377077/travellers-miss-flights-after-malaysian-fun-run-chokes-airport-roads</guid>
+      <link>https://www.scmp.com/week-asia/people/article/3377077/travellers-miss-flights-after-malaysian-fun-run-chokes-airport-roads</link>
+      <pubDate>Mon, 07 Dec 2026 04:31:16 +0000</pubDate>
+      <title>Travellers miss flights after Malaysian fun run chokes airport roads</title>
+      <enclosure length="4096" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/9929d31e-e1a5-4bdd-8058-a8467321c0a0_a24fc953.jpg?itok=K41IukyL&amp;v=1796617371"/>
+      <media:content height="3072" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/9929d31e-e1a5-4bdd-8058-a8467321c0a0_a24fc953.jpg?itok=K41IukyL&amp;v=1796617371" width="4096"/>
+    </item>
+    <item>
+      <author>SCMP</author>
+      <dc:creator>SCMP</dc:creator>
+      <description>We have put together stories from our coverage last weekend to help you stay informed about news across Asia and beyond. If you would like to see more of our reporting, please consider subscribing.
+1. Chinese chef’s New York subway killing sparks widespread grief and anger online
+
+2. ‘Justice finally served’: Abby Choi’s close friend hails sentences for murderers
+
+2. ICE releases Chinese Princeton PhD student after judge’s ruling
+
+4. New chief of outlying Taiwanese island wastes no time in...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/world/article/3377058/chinese-chef-killed-us-subway-abby-choi-friend-hails-ruling-5-weekend-reads-you-missed</guid>
+      <link>https://www.scmp.com/news/world/article/3377058/chinese-chef-killed-us-subway-abby-choi-friend-hails-ruling-5-weekend-reads-you-missed</link>
+      <pubDate>Mon, 07 Dec 2026 04:15:06 +0000</pubDate>
+      <title>Chinese chef killed in US subway, Abby Choi friend hails ruling: 5 weekend reads you missed</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/e8819228-305e-4342-807c-13d154f950b6_0ddc8898.jpg?itok=1ikhmTVf&amp;v=1796611197"/>
+      <media:content height="2730" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/e8819228-305e-4342-807c-13d154f950b6_0ddc8898.jpg?itok=1ikhmTVf&amp;v=1796611197" width="4095"/>
+    </item>
+    <item>
+      <author>Seong Hyeon Choi</author>
+      <dc:creator>Seong Hyeon Choi</dc:creator>
+      <description>Combined revenues of eight Chinese companies ranked among the world’s top 100 arms contractors rose in 2025, recovering from the previous year’s notable dip linked to Beijing’s corruption investigations, according to a Swedish think tank.
+The annual report released by the Stockholm International Peace Research Institute (SIPRI) on Monday said global arms revenues among the top 100 producers rose by 7.7 per cent in 2025 to a record US$766 billion. Some 85 firms reported increases, fuelled by...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/china/military/article/3377074/chinese-arms-makers-rebound-corruption-probes-global-revenues-hit-record</guid>
+      <link>https://www.scmp.com/news/china/military/article/3377074/chinese-arms-makers-rebound-corruption-probes-global-revenues-hit-record</link>
+      <pubDate>Mon, 07 Dec 2026 04:12:36 +0000</pubDate>
+      <title>Chinese arms makers rebound from corruption probes as global revenues hit record</title>
+      <enclosure length="4096" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/6ee72687-497e-4bb5-9521-c2c31c887859_056dabbc.jpg?itok=SBrVrAOj&amp;v=1796616712"/>
+      <media:content height="2613" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/6ee72687-497e-4bb5-9521-c2c31c887859_056dabbc.jpg?itok=SBrVrAOj&amp;v=1796616712" width="4096"/>
+    </item>
+    <item>
+      <author>Ben Jiang</author>
+      <dc:creator>Ben Jiang</dc:creator>
+      <description>China has issued its first dedicated standards framework for reusable rockets, stepping up efforts to build a commercial capability that has transformed launch economics for US rival SpaceX but remains at an early stage at home.
+Released on Sunday by the China National Space Administration (CNSA), the inaugural guidelines cover the full life cycle of reusable launch vehicles – from development and manufacturing to launch, recovery and reuse – to promote the sector’s “high-quality development”,...</description>
+      <guid isPermaLink="true">https://www.scmp.com/tech/tech-trends/article/3377069/china-sets-its-first-reusable-rocket-standards-race-catch-spacex</guid>
+      <link>https://www.scmp.com/tech/tech-trends/article/3377069/china-sets-its-first-reusable-rocket-standards-race-catch-spacex</link>
+      <pubDate>Mon, 07 Dec 2026 04:00:24 +0000</pubDate>
+      <title>China sets its first reusable rocket standards in race to catch up with SpaceX</title>
+      <enclosure length="1750" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/f2b6176c-2bf2-44fc-83da-878c8864087e_bd0449e1.jpg?itok=Mn0ESjoh&amp;v=1796614816"/>
+      <media:content height="1162" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/f2b6176c-2bf2-44fc-83da-878c8864087e_bd0449e1.jpg?itok=Mn0ESjoh&amp;v=1796614816" width="1750"/>
+    </item>
+    <item>
+      <author>The Korea Times</author>
+      <dc:creator>The Korea Times</dc:creator>
+      <description>South Korea’s civil rights watchdog intervened on Monday to restore the legal status of a Sri Lankan fisherman who was almost deported over a paperwork error made by his employer.
+The Anti-Corruption and Civil Rights Commission urged labour and immigration officials to void a mistaken termination notice filed during the winter off-season and reinstate the worker’s original visa expiration date, which had been abruptly cut short by 20 months.
+The case highlights the administrative pitfalls...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/asia/east-asia/article/3377062/south-korean-watchdog-saves-sri-lankan-fisherman-deportation-over-employers-error</guid>
+      <link>https://www.scmp.com/news/asia/east-asia/article/3377062/south-korean-watchdog-saves-sri-lankan-fisherman-deportation-over-employers-error</link>
+      <pubDate>Mon, 07 Dec 2026 03:32:06 +0000</pubDate>
+      <title>South Korean watchdog saves Sri Lankan fisherman from deportation over employer’s error</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/7b936339-a247-4c93-ba49-639446c0b898_19dac325.jpg?itok=kfIHX8Yv&amp;v=1796613290"/>
+      <media:content height="2730" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/7b936339-a247-4c93-ba49-639446c0b898_19dac325.jpg?itok=kfIHX8Yv&amp;v=1796613290" width="4095"/>
+    </item>
+    <item>
+      <author>Ambrose Li</author>
+      <dc:creator>Ambrose Li</dc:creator>
+      <description>Standard Chartered has resumed its mobile banking services in Hong Kong, days after the platform was suspended as a precautionary measure “in light of the evolving cybersecurity environment”.
+A notice on the bank’s website said the suspension had been imposed in several markets and also covered online banking services. It apologised for the inconvenience.
+“Our mobile banking services in Hong Kong [have] resumed normal operations. We are conducting testing of the additional security measures for...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/hong-kong/law-and-crime/article/3377067/standard-chartered-resumes-hong-kong-mobile-banking-after-precautionary-suspension</guid>
+      <link>https://www.scmp.com/news/hong-kong/law-and-crime/article/3377067/standard-chartered-resumes-hong-kong-mobile-banking-after-precautionary-suspension</link>
+      <pubDate>Mon, 07 Dec 2026 03:29:14 +0000</pubDate>
+      <title>Standard Chartered resumes Hong Kong mobile banking after precautionary suspension</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/678e23ae-b9b4-4b1e-a276-1d4c6b29686a_0b1e9c84.jpg?itok=Lae75-93&amp;v=1796614150"/>
+      <media:content height="2801" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/678e23ae-b9b4-4b1e-a276-1d4c6b29686a_0b1e9c84.jpg?itok=Lae75-93&amp;v=1796614150" width="4095"/>
+    </item>
+    <item>
+      <author>The Star</author>
+      <dc:creator>The Star</dc:creator>
+      <description>Malaysia confirmed on Monday the resumption of deep-sea search operations for the wreckage of Malaysia Airlines flight MH370, more than 12 years after the aircraft disappeared.
+The Transport Ministry said the search, which commenced on Sunday, would be conducted intermittently over a cumulative period of 60 days.
+“The operations will be executed by the deep-sea search vessel Armada 86-05 within a designated target area in the Southern Indian Ocean, identified through technical assessments as...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/asia/southeast-asia/article/3377065/deep-sea-search-resumes-malaysia-airlines-flight-mh370</guid>
+      <link>https://www.scmp.com/news/asia/southeast-asia/article/3377065/deep-sea-search-resumes-malaysia-airlines-flight-mh370</link>
+      <pubDate>Mon, 07 Dec 2026 03:23:50 +0000</pubDate>
+      <title>Deep-sea search resumes for Malaysia Airlines flight MH370</title>
+      <enclosure length="4000" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/31b8bf3a-e444-4f0f-897c-6a387239083a_ff22a1ba.jpg?itok=Vb2BI0NZ&amp;v=1796613694"/>
+      <media:content height="2670" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/31b8bf3a-e444-4f0f-897c-6a387239083a_ff22a1ba.jpg?itok=Vb2BI0NZ&amp;v=1796613694" width="4000"/>
+    </item>
+    <item>
+      <author>Zoey Zhang</author>
+      <dc:creator>Zoey Zhang</dc:creator>
+      <description>A growing wave of oversized food is reshaping the eating and social habits of young consumers in China.
+In November, a Haidilao hotpot restaurant in Wuhan, central China, launched an “ultra-long milk tea” served in a half-metre cup as long as an adult’s arm.
+Available in six flavours, the 650ml drink was quickly followed by similar offerings at tea shops across Beijing’s university campuses. Some cups held up to one litre and sold for 15 to 30 yuan (US$2.2 to US$4.4).
+Many students joked that...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/people-culture/trending-china/article/3377064/move-over-60cm-egg-tarts-half-metre-milk-tea-cups-are-chinas-latest-viral-food-trend</guid>
+      <link>https://www.scmp.com/news/people-culture/trending-china/article/3377064/move-over-60cm-egg-tarts-half-metre-milk-tea-cups-are-chinas-latest-viral-food-trend</link>
+      <pubDate>Mon, 07 Dec 2026 03:20:39 +0000</pubDate>
+      <title>Move over, 60cm egg tarts, half-metre milk tea cups are China’s latest viral food trend</title>
+      <enclosure length="3000" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/403a5017-7217-4767-9f91-7a6beb3acaed_9a7bc7e4.jpg?itok=T7gP6zLI&amp;v=1796613633"/>
+      <media:content height="1688" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/403a5017-7217-4767-9f91-7a6beb3acaed_9a7bc7e4.jpg?itok=T7gP6zLI&amp;v=1796613633" width="3000"/>
+    </item>
+    <item>
+      <author>Chao Kong</author>
+      <dc:creator>Chao Kong</dc:creator>
+      <description>China has sent four mice into orbit – two carrying wireless brain implants – in what researchers describe as the world’s first experiment to record brain activity wirelessly from animals in space.
+The mission is aimed at helping scientists understand how prolonged exposure to microgravity affects the human brain as China prepares for longer crewed space flights.
+The mice were launched at 7.56pm on Wednesday aboard a Kuaizhou-11 Y10 carrier rocket from the Jiuquan Satellite Launch Centre in...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/china/science/article/3377020/china-sends-mice-orbit-world-first-wireless-brain-experiment</guid>
+      <link>https://www.scmp.com/news/china/science/article/3377020/china-sends-mice-orbit-world-first-wireless-brain-experiment</link>
+      <pubDate>Mon, 07 Dec 2026 03:00:10 +0000</pubDate>
+      <title>China sends mice into orbit for world-first wireless brain experiment</title>
+      <enclosure length="4096" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/1c8119c8-5e0d-4860-afcb-06bcf3725958_05c1c0c3.jpg?itok=5hxjc-9G&amp;v=1796550513"/>
+      <media:content height="2381" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/1c8119c8-5e0d-4860-afcb-06bcf3725958_05c1c0c3.jpg?itok=5hxjc-9G&amp;v=1796550513" width="4096"/>
+    </item>
+    <item>
+      <author>Johannes Nugroho</author>
+      <dc:creator>Johannes Nugroho</dc:creator>
+      <description>Deadly unrest in Indonesia’s Papuan provinces has exposed the risks of President Prabowo Subianto’s drive to harness the resource-rich region for federal priorities, raising questions over whether Jakarta’s development strategy could undermine its national unity efforts.
+Clashes between indigenous Papuans and non-Papuan residents last week left at least 62 people dead, 69 injured and around 11,000 displaced. Authorities blamed them on online disinformation but analysts pointed to deeper...</description>
+      <guid isPermaLink="true">https://www.scmp.com/week-asia/health-environment/article/3377060/deadly-unrest-indonesias-papua-tests-prabowos-push-food-energy-security</guid>
+      <link>https://www.scmp.com/week-asia/health-environment/article/3377060/deadly-unrest-indonesias-papua-tests-prabowos-push-food-energy-security</link>
+      <pubDate>Mon, 07 Dec 2026 02:55:28 +0000</pubDate>
+      <title>Deadly unrest in Indonesia’s Papua tests Prabowo’s push for food, energy security</title>
+      <enclosure length="1280" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/9dc251b1-b35c-4ec8-91a8-7d0b454f10e9_d50d242b.jpg?itok=yqW2b-fd&amp;v=1796612117"/>
+      <media:content height="720" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/9dc251b1-b35c-4ec8-91a8-7d0b454f10e9_d50d242b.jpg?itok=yqW2b-fd&amp;v=1796612117" width="1280"/>
+    </item>
+    <item>
+      <author>Enoch Yiu</author>
+      <dc:creator>Enoch Yiu</dc:creator>
+      <description>Hong Kong investors may increase trading in US stocks after the New York Stock Exchange (NYSE) and Nasdaq begin offering 23-hour trading on Monday, adding pressure on the local bourse operator, according to brokers.
+From 9pm on Sunday in New York, or 10am on Monday in Hong Kong, Nasdaq and NYSE Arca – the NYSE’s all-electronic trading platform – are scheduled to offer trading during Asian market hours as they expand operations to 23 hours a day, from 16 hours previously.
+The move allows...</description>
+      <guid isPermaLink="true">https://www.scmp.com/business/markets/article/3377023/nyse-and-nasdaq-kick-asian-time-zone-trading-adding-pressure-hong-kong</guid>
+      <link>https://www.scmp.com/business/markets/article/3377023/nyse-and-nasdaq-kick-asian-time-zone-trading-adding-pressure-hong-kong</link>
+      <pubDate>Mon, 07 Dec 2026 02:44:23 +0000</pubDate>
+      <title>NYSE and Nasdaq kick off Asian time-zone trading, adding pressure on Hong Kong</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/907fe9fb-14e5-4048-9249-ad99ac3a0386_fd91f394.jpg?itok=pP--gCxX&amp;v=1796612127"/>
+      <media:content height="2730" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/907fe9fb-14e5-4048-9249-ad99ac3a0386_fd91f394.jpg?itok=pP--gCxX&amp;v=1796612127" width="4095"/>
+    </item>
+    <item>
+      <author>Frank Chen</author>
+      <dc:creator>Frank Chen</dc:creator>
+      <description>Lars-Hendrik Roller is the chairman and founder of the Berlin Global Dialogue think tank and served as former German Chancellor Angela Merkel’s director general for economic and financial policy between 2011 and 2021. Before that, he was president of the European School of Management and Technology (ESMT) in Berlin and the chief competition economist at the European Commission.
+In this Open Questions interview with the South China Morning Post, Roller explains why he’s relatively optimistic as...</description>
+      <guid isPermaLink="true">https://www.scmp.com/plus/economy/china-economy/article/3377057/ex-merkel-adviser-how-avoid-eu-china-trade-war</guid>
+      <link>https://www.scmp.com/plus/economy/china-economy/article/3377057/ex-merkel-adviser-how-avoid-eu-china-trade-war</link>
+      <pubDate>Mon, 07 Dec 2026 02:35:49 +0000</pubDate>
+      <title>Ex-Merkel adviser on how to avoid an EU-China trade war</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/51e22bbc-1369-4725-961f-a00355f14efc_a07705df.jpg?itok=W4hiGAe6&amp;v=1796610822"/>
+      <media:content height="3783" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/51e22bbc-1369-4725-961f-a00355f14efc_a07705df.jpg?itok=W4hiGAe6&amp;v=1796610822" width="4095"/>
+    </item>
+    <item>
+      <author>Associated Press</author>
+      <dc:creator>Associated Press</dc:creator>
+      <description>Gambia’s President Adama Barrow secured a third term on Sunday in the West African country’s election, despite voter concerns over stalled democratic reforms and economic hardship that pushed many young Gambians to risk dangerous sea crossings to Europe.
+Barrow, who was facing six challengers, won about 39 per cent of the vote in Saturday’s election, according to results from the Independent Electoral Commission announced Sunday. The main opposition candidate, Ousainou Darboe of the United...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/world/africa/article/3377054/gambias-president-clinches-controversial-third-term</guid>
+      <link>https://www.scmp.com/news/world/africa/article/3377054/gambias-president-clinches-controversial-third-term</link>
+      <pubDate>Mon, 07 Dec 2026 02:01:27 +0000</pubDate>
+      <title>Gambia’s president clinches controversial third term</title>
+      <enclosure length="4096" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/cd5e0384-4c20-4f7e-b095-6cf1c8f2e5fe_43b75575.jpg?itok=b67hKYB4&amp;v=1796608886"/>
+      <media:content height="2731" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/cd5e0384-4c20-4f7e-b095-6cf1c8f2e5fe_43b75575.jpg?itok=b67hKYB4&amp;v=1796608886" width="4096"/>
+    </item>
+    <item>
+      <author>Jess Ma</author>
+      <dc:creator>Jess Ma</dc:creator>
+      <description>Hong Kong police officers must take ultimate accountability for the legality and ethics of decisions made with drones and surveillance cameras, because technology can never replace empathy on the front line, a retiring senior officer has said.
+David Jordan, outgoing assistant commissioner for operations, told the South China Morning Post in an exclusive interview that the force had also been testing hi-tech tools such as smart glasses for operational use, though he cautioned that they must prove...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/hong-kong/law-and-crime/article/3377030/no-robot-can-replace-human-touch-retiring-hong-kong-police-stalwart-warns</guid>
+      <link>https://www.scmp.com/news/hong-kong/law-and-crime/article/3377030/no-robot-can-replace-human-touch-retiring-hong-kong-police-stalwart-warns</link>
+      <pubDate>Mon, 07 Dec 2026 02:00:17 +0000</pubDate>
+      <title>No robot can replace human touch, retiring Hong Kong police stalwart warns</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/2eff3dee-1e34-4a63-b3a4-8f5f8a2a5ff4_7f080009.jpg?itok=7Gi45dpL&amp;v=1796559329"/>
+      <media:content height="2840" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/2eff3dee-1e34-4a63-b3a4-8f5f8a2a5ff4_7f080009.jpg?itok=7Gi45dpL&amp;v=1796559329" width="4095"/>
+    </item>
+    <item>
+      <author>Ben Jiang</author>
+      <dc:creator>Ben Jiang</dc:creator>
+      <description>As a new space race gathers pace between the US and China, a leading industry figure has urged the world not to lose sight of “space diplomacy” in maintaining dialogues and fostering collaboration – even between countries with competing interests.
+“Space is an area of fierce competition,” Christian Feichtinger, executive director of the International Astronautical Federation (IAF), said in a recent interview. “But it is also an area where countries that compete, have unfriendly relations or are...</description>
+      <guid isPermaLink="true">https://www.scmp.com/tech/article/3376916/can-space-diplomacy-hold-us-and-china-race-back-moon</guid>
+      <link>https://www.scmp.com/tech/article/3376916/can-space-diplomacy-hold-us-and-china-race-back-moon</link>
+      <pubDate>Mon, 07 Dec 2026 02:00:13 +0000</pubDate>
+      <title>Can ‘space diplomacy’ hold as the US and China race back to the moon?</title>
+      <enclosure length="2756" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/04/acf3b072-5c13-478c-9242-32637844f50f_bd4a1277.jpg?itok=aRN-Ws-E&amp;v=1796388272"/>
+      <media:content height="1838" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/04/acf3b072-5c13-478c-9242-32637844f50f_bd4a1277.jpg?itok=aRN-Ws-E&amp;v=1796388272" width="2756"/>
+    </item>
+    <item>
+      <author>Alyssa Chen</author>
+      <dc:creator>Alyssa Chen</dc:creator>
+      <description>Meng Qingfeng, a former vice-minister of public security who oversaw Beijing’s campaign to track down fugitive officials, is under investigation for suspected “serious violations of discipline and the law” – a phrase often used to signal a corruption probe.
+Meng, who retired six years ago, is undergoing a disciplinary review and supervisory investigation, the Central Commission for Discipline Inspection and the National Supervisory Commission announced on Sunday.
+It comes as China’s leadership...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/china/politics/article/3377050/ex-public-security-official-meng-qingfeng-who-led-operation-fox-hunt-under-investigation</guid>
+      <link>https://www.scmp.com/news/china/politics/article/3377050/ex-public-security-official-meng-qingfeng-who-led-operation-fox-hunt-under-investigation</link>
+      <pubDate>Mon, 07 Dec 2026 01:32:35 +0000</pubDate>
+      <title>Ex-public security official Meng Qingfeng, who led Operation Fox Hunt, under investigation</title>
+      <enclosure length="1920" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/acf7b98d-9212-4185-9768-0f13270106a9_f5a5096d.jpg?itok=zC17e-Xt&amp;v=1796607151"/>
+      <media:content height="1081" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/acf7b98d-9212-4185-9768-0f13270106a9_f5a5096d.jpg?itok=zC17e-Xt&amp;v=1796607151" width="1920"/>
+    </item>
+    <item>
+      <author>Agence France-Presse</author>
+      <dc:creator>Agence France-Presse</dc:creator>
+      <description>Yemen’s Houthis struck a landmark skyscraper in the heart of the Saudi capital on Sunday and a power plant on Saudi Arabia’s Farasan Island in the Red Sea, officials said.
+The attack on Faisaliah Tower in Riyadh, the fifth Houthi strike on an office tower in the Saudi capital since November, caused a blast to ring out around the city centre, with police cordoning off the surrounding area and only allowing ambulances to approach the tower.
+The Iran-backed Houthis, who are fighting the...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/world/middle-east/article/3377049/houthis-strike-landmark-saudi-skyscraper-power-plant-yemen-conflict-escalates</guid>
+      <link>https://www.scmp.com/news/world/middle-east/article/3377049/houthis-strike-landmark-saudi-skyscraper-power-plant-yemen-conflict-escalates</link>
+      <pubDate>Mon, 07 Dec 2026 01:13:09 +0000</pubDate>
+      <title>Houthis strike landmark Saudi skyscraper and power plant as conflict escalates</title>
+      <enclosure length="900" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/bc8131c1-a1ca-44c2-9690-dfd66e3d8d31_9591bdc9.jpg?itok=LGut0MVD&amp;v=1796605984"/>
+      <media:content height="1600" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/bc8131c1-a1ca-44c2-9690-dfd66e3d8d31_9591bdc9.jpg?itok=LGut0MVD&amp;v=1796605984" width="900"/>
+    </item>
+    <item>
+      <author>Associated Press</author>
+      <dc:creator>Associated Press</dc:creator>
+      <description>One hundred days since devastating flooding killed thousands of people in Nepal, survivors were still waiting to rebuild their homes and lives as many expressed frustration with the government’s response.
+Suresh Babu Dangol, who built a four-storey house on the banks of the Trishuli River, was digging through debris and mud on Saturday as he tried to make the house habitable again for his family.
+“The people here are really angry at the government. Authorities came here initially to give some...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/asia/south-asia/article/3377048/anger-grows-nepal-over-sluggish-flood-rebuilding-aid-we-dont-need-bags-rice</guid>
+      <link>https://www.scmp.com/news/asia/south-asia/article/3377048/anger-grows-nepal-over-sluggish-flood-rebuilding-aid-we-dont-need-bags-rice</link>
+      <pubDate>Mon, 07 Dec 2026 01:05:00 +0000</pubDate>
+      <title>Anger grows in Nepal over sluggish flood rebuilding aid: ‘we don’t need bags of rice’</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/68d27fe7-7979-48e4-baa6-c52d44a91570_b99a72cd.jpg?itok=0J9FLCDM&amp;v=1796605489"/>
+      <media:content height="2730" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/68d27fe7-7979-48e4-baa6-c52d44a91570_b99a72cd.jpg?itok=0J9FLCDM&amp;v=1796605489" width="4095"/>
+    </item>
+    <item>
+      <author>Shi Huang</author>
+      <dc:creator>Shi Huang</dc:creator>
+      <description>It can survive the scorching heat of the Gobi Desert, the freezing wastelands of Antarctica and temperatures as low as minus 196 degrees Celsius (minus 320.8 degrees Fahrenheit). Now, a single gene from one of Earth’s toughest organisms – a humble desert lichen – is helping the world’s staple crops defy drought.
+“The lichen fungus gene enhances plot yields of five wheat cultivars under water deficit by 19.4 to 32.8 per cent, and per-plant yields of rice and maize by 19.7 to 42.4 per cent in the...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/china/science/article/3376642/diehard-desert-lichen-gene-boosts-wheat-yield-one-third-western-china-trial</guid>
+      <link>https://www.scmp.com/news/china/science/article/3376642/diehard-desert-lichen-gene-boosts-wheat-yield-one-third-western-china-trial</link>
+      <pubDate>Mon, 07 Dec 2026 01:00:17 +0000</pubDate>
+      <title>Diehard desert lichen gene boosts wheat yield by one-third in western China trial</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/03/ccaa8a6c-3460-4df7-a081-afad01023383_3527ea5a.jpg?itok=nKr66IBs&amp;v=1796261797"/>
+      <media:content height="2730" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/03/ccaa8a6c-3460-4df7-a081-afad01023383_3527ea5a.jpg?itok=nKr66IBs&amp;v=1796261797" width="4095"/>
+    </item>
+    <item>
+      <author>Lam Ka-sing</author>
+      <dc:creator>Lam Ka-sing</dc:creator>
+      <description>The Hong Kong Gold Exchange will open an unlimited tier of associate membership to mainland Chinese and overseas firms by April next year, a break from its traditionally closed structure as the city speeds up commodity trading reforms.
+Haywood Cheung, the exchange’s chairman, told the South China Morning Post that shareholder seats would remain capped at 172. However, the new associate members would be allowed to stand for election to the board once eligibility thresholds were set.
+“Whether you...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3377010/hong-kong-gold-exchange-admit-chinese-overseas-firms-associate-members</guid>
+      <link>https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3377010/hong-kong-gold-exchange-admit-chinese-overseas-firms-associate-members</link>
+      <pubDate>Mon, 07 Dec 2026 00:30:10 +0000</pubDate>
+      <title>Hong Kong Gold Exchange to admit mainland Chinese, overseas firms as associate members</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/ef6f1a5d-5fc5-4f07-9790-a41636c30cc8_eedddf24.jpg?itok=QIp0mMdD&amp;v=1796540494"/>
+      <media:content height="2722" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/ef6f1a5d-5fc5-4f07-9790-a41636c30cc8_eedddf24.jpg?itok=QIp0mMdD&amp;v=1796540494" width="4095"/>
+    </item>
+    <item>
+      <author>Daniel Ren</author>
+      <dc:creator>Daniel Ren</dc:creator>
+      <description>Speculation about the fate of Tesla’s Shanghai Gigafactory has resurfaced amid a potential merger between the carmaker and SpaceX as Elon Musk consolidates his business empire.
+Industry officials and analysts said chances were slim that the world’s richest man would close down or sell the assembly given its important role in production, and all signs were showing that Tesla remained adamant in propelling its China business ahead of an official roll-out of its Full Self-Driving (FSD) navigation...</description>
+      <guid isPermaLink="true">https://www.scmp.com/business/china-evs/article/3376966/does-tesla-have-dispose-its-shanghai-assembly-amid-merger-talks-spacex</guid>
+      <link>https://www.scmp.com/business/china-evs/article/3376966/does-tesla-have-dispose-its-shanghai-assembly-amid-merger-talks-spacex</link>
+      <pubDate>Mon, 07 Dec 2026 00:00:16 +0000</pubDate>
+      <title>Does Tesla have to dispose of its Shanghai assembly amid merger talks with SpaceX?</title>
+      <enclosure length="4096" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/05/eff67429-f94b-4ad8-8371-cf1734f25a52_56093cfd.jpg?itok=OKOSoBmp&amp;v=1796452582"/>
+      <media:content height="2735" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/05/eff67429-f94b-4ad8-8371-cf1734f25a52_56093cfd.jpg?itok=OKOSoBmp&amp;v=1796452582" width="4096"/>
+    </item>
+    <item>
+      <author>Vincent Tan</author>
+      <dc:creator>Vincent Tan</dc:creator>
+      <description>After working Jakarta’s roads until 11pm, ride-hailing driver Dedi, 38, often takes home just 30,000-50,000 rupiah (US$1.60 to US$2.70) a day once fuel, meals and coffee are paid for.
+That leaves him hard-pressed to cover the 36,800 rupiah for work-accident, death and old-age savings coverage he owes each month to BPJS Ketenagakerjaan, Indonesia’s state-run social insurance scheme for workers.
+He has skipped payments for months at a time. “I prioritise food and daily working capital,” said Dedi,...</description>
+      <guid isPermaLink="true">https://www.scmp.com/week-asia/economics/article/3376882/who-pays-when-gig-workers-crash-indonesias-new-law-leaves-void</guid>
+      <link>https://www.scmp.com/week-asia/economics/article/3376882/who-pays-when-gig-workers-crash-indonesias-new-law-leaves-void</link>
+      <pubDate>Mon, 07 Dec 2026 00:00:14 +0000</pubDate>
+      <title>Who pays when gig workers crash? Indonesia’s new law leaves a void</title>
+      <enclosure length="4096" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/04/0149ecb5-eff0-4e04-a351-a59b05c5b783_238ee293.jpg?itok=TzQ43hJq&amp;v=1796376820"/>
+      <media:content height="2725" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/04/0149ecb5-eff0-4e04-a351-a59b05c5b783_238ee293.jpg?itok=TzQ43hJq&amp;v=1796376820" width="4096"/>
+    </item>
+    <item>
+      <author>Chris Tsang</author>
+      <dc:creator>Chris Tsang</dc:creator>
+      <description>Rents for student housing in Hong Kong have outpaced those in major global markets such as London and Sydney, with annual growth hitting 9 per cent, as the sector emerges as an increasingly lucrative segment for investors, according to a new report.
+By contrast, student housing rents rose just 1.5 per cent in London over the past year and 1.4 per cent in Sydney. Growth was 1.1 per cent in the US, while Dublin recorded no real rental growth because of its 2 per cent annual rent cap, according to...</description>
+      <guid isPermaLink="true">https://www.scmp.com/business/article/3377009/can-hong-kongs-student-housing-boom-keep-growing-supply-starts-build</guid>
+      <link>https://www.scmp.com/business/article/3377009/can-hong-kongs-student-housing-boom-keep-growing-supply-starts-build</link>
+      <pubDate>Sun, 06 Dec 2026 23:00:17 +0000</pubDate>
+      <title>Can Hong Kong’s student housing boom keep growing as supply starts to build?</title>
+      <enclosure length="4096" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/ae24ae36-cdae-42aa-8bf5-6a5abdd982a1_a2c0afa6.jpg?itok=AdwdAxII&amp;v=1796540440"/>
+      <media:content height="2732" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/ae24ae36-cdae-42aa-8bf5-6a5abdd982a1_a2c0afa6.jpg?itok=AdwdAxII&amp;v=1796540440" width="4096"/>
+    </item>
+    <item>
+      <author>Associated Press</author>
+      <dc:creator>Associated Press</dc:creator>
+      <description>The US military said Sunday it blew up a boat accused of smuggling drugs in the Caribbean Sea, killing two people as the Trump administration wages a campaign against suspected drug traffickers in Latin America.
+The latest attack on Saturday brings the number of people who have been killed in such boat strikes to at least 248 since the Trump administration began targeting those it calls “narco-terrorists” in September 2025.
+As with most of the military’s statements on attacks in the Caribbean...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/world/americas/article/3377047/us-military-kills-2-narco-terrorists-caribbean-boat-strike</guid>
+      <link>https://www.scmp.com/news/world/americas/article/3377047/us-military-kills-2-narco-terrorists-caribbean-boat-strike</link>
+      <pubDate>Sun, 06 Dec 2026 22:53:08 +0000</pubDate>
+      <title>US military kills 2 in strike on alleged drug boat in Caribbean</title>
+      <enclosure length="2287" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/cacc1f9a-856f-4d7c-855a-c1459165cb4c_f7d063ac.jpg?itok=rhWN6lLK&amp;v=1796607056"/>
+      <media:content height="1262" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/cacc1f9a-856f-4d7c-855a-c1459165cb4c_f7d063ac.jpg?itok=rhWN6lLK&amp;v=1796607056" width="2287"/>
+    </item>
+    <item>
+      <author>Agence France-Presse</author>
+      <dc:creator>Agence France-Presse</dc:creator>
+      <description>The US military said on Sunday that one of its F-16 fighter jets downed near Iran two days ago was likely to have been mistakenly targeted by its own side but did not say whether it had been shot down.
+The American fighter jet went down on Friday and the pilot was rescued.
+“CENTCOM’s preliminary assessment indicates that a US Air Force F-16 pilot conducted an emergency ejection on December 4 due to incorrect targeting by another US aircraft,” US Central Command said on Sunday, referencing its...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/world/middle-east/article/3377046/us-says-downed-f-16-fighter-jet-incorrectly-targeted-own-side</guid>
+      <link>https://www.scmp.com/news/world/middle-east/article/3377046/us-says-downed-f-16-fighter-jet-incorrectly-targeted-own-side</link>
+      <pubDate>Sun, 06 Dec 2026 22:08:05 +0000</pubDate>
+      <title>US military says downed F-16 ‘incorrectly targeted’ by own side near Iran</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/093a7d5f-34cc-4804-ae26-d52788134630_0975ce68.jpg?itok=4LqZgqKf&amp;v=1796610619"/>
+      <media:content height="2730" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/093a7d5f-34cc-4804-ae26-d52788134630_0975ce68.jpg?itok=4LqZgqKf&amp;v=1796610619" width="4095"/>
+    </item>
+    <item>
+      <author>Agence France-Presse</author>
+      <dc:creator>Agence France-Presse</dc:creator>
+      <description>Ukrainian President Volodymyr Zelensky confirmed that he had not been invited to the G20 summit in the United States and wondered out loud whether it was Donald Trump or Vladimir Putin who was calling the shots.
+Zelensky’s comments, made in an interview published on Sunday, risk further angering Trump, with whom he has long had a fraught relationship, as US envoys seek to broker peace talks with Russia, which invaded Ukraine in 2022.
+“Who is [the] boss in the room? Putin or Trump?” Zelensky said...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/world/europe/article/3377045/responding-g20-snub-zelensky-expresses-doubt-over-trumps-stance-putin</guid>
+      <link>https://www.scmp.com/news/world/europe/article/3377045/responding-g20-snub-zelensky-expresses-doubt-over-trumps-stance-putin</link>
+      <pubDate>Sun, 06 Dec 2026 21:30:07 +0000</pubDate>
+      <title>Responding to G20 snub, Zelensky expresses doubt over Trump’s stance on Putin</title>
+      <enclosure length="4096" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/06df631c-1953-4389-9f45-08680aeefa66_87cc9314.jpg?itok=yQf1ZoaI&amp;v=1796592436"/>
+      <media:content height="2732" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/06df631c-1953-4389-9f45-08680aeefa66_87cc9314.jpg?itok=yQf1ZoaI&amp;v=1796592436" width="4096"/>
+    </item>
+    <item>
+      <author>Wang Xiangwei</author>
+      <dc:creator>Wang Xiangwei</dc:creator>
+      <description>Back in September, historian Xu Guoqi told me Beijing would go big in November for the 160th anniversary of Sun Yat-sen’s birth. He was right.
+On November 12, President Xi Jinping led a grand ceremony at the Great Hall of the People to honour Sun. Xi hailed him as “a great national hero, a great patriot, and a great pioneer of China’s democratic revolution”.
+Chinese Communists, he said, are “the most steadfast supporters, the most loyal collaborators and the most faithful successors” to Sun’s...</description>
+      <guid isPermaLink="true">https://www.scmp.com/opinion/china-opinion/article/3376604/what-will-future-china-look</guid>
+      <link>https://www.scmp.com/opinion/china-opinion/article/3376604/what-will-future-china-look</link>
+      <pubDate>Sun, 06 Dec 2026 21:30:06 +0000</pubDate>
+      <title>What will a future China look like?</title>
+      <enclosure length="2757" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/04/0b5ff887-2440-4575-9c98-961c10144a32_fd0eb629.jpg?itok=EPgJDoX2&amp;v=1796374394"/>
+      <media:content height="1837" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/04/0b5ff887-2440-4575-9c98-961c10144a32_fd0eb629.jpg?itok=EPgJDoX2&amp;v=1796374394" width="2757"/>
+    </item>
+    <item>
+      <author>Reuters</author>
+      <dc:creator>Reuters</dc:creator>
+      <description>Reserved, media-shy ⁠and a relative political newcomer, Israel’s former military chief Gadi Eisenkot presents a clear contrast to Benjamin Netanyahu, the veteran leader he is poised to unseat.
+His image as a straight-talking security hawk from humble roots resonated among voters at the polls in October. The 66-year-old served in the Israeli military for four decades, rising through the ranks to become chief of staff from 2015 to 2019.
+Eisenkot’s public standing is also bound up with the personal...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/world/middle-east/article/3377044/israels-gadi-eisenkot-ex-military-chief-set-unseat-netanyahu</guid>
+      <link>https://www.scmp.com/news/world/middle-east/article/3377044/israels-gadi-eisenkot-ex-military-chief-set-unseat-netanyahu</link>
+      <pubDate>Sun, 06 Dec 2026 20:33:37 +0000</pubDate>
+      <title>Who is Gadi Eisenkot, the ex-general ready for power in Israel?</title>
+      <enclosure length="2596" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/d8c7e815-d06c-4c33-a6c1-f04d1fcc1f8a_af5f1ea1.jpg?itok=jtVf72Bj&amp;v=1796615857"/>
+      <media:content height="1731" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/d8c7e815-d06c-4c33-a6c1-f04d1fcc1f8a_af5f1ea1.jpg?itok=jtVf72Bj&amp;v=1796615857" width="2596"/>
+    </item>
+    <item>
+      <author>Reuters</author>
+      <dc:creator>Reuters</dc:creator>
+      <description>Gadi Eisenkot, the ⁠ex-military chief seeking to oust Prime Minister Benjamin Netanyahu, informed Israel’s president on Sunday that he has formed a government, with a confidence vote on the new government expected within days.
+“I wish you every success”, President Isaac Herzog told Eisenkot by phone, reminding him of his vow that the government would be for “all the citizens of Israel”.
+The confidence vote by the parliament, or Knesset, must be held within a week and will determine whether...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/world/middle-east/article/3377043/israels-eisenkot-announces-new-government-set-unseat-netanyahu</guid>
+      <link>https://www.scmp.com/news/world/middle-east/article/3377043/israels-eisenkot-announces-new-government-set-unseat-netanyahu</link>
+      <pubDate>Sun, 06 Dec 2026 20:01:43 +0000</pubDate>
+      <title>Eisenkot announces new government in Israel, set to unseat Netanyahu</title>
+      <enclosure length="2490" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/ff54556e-ff3e-4351-9018-15d58a665720_f3764b33.jpg?itok=7Txam27s&amp;v=1796613063"/>
+      <media:content height="3735" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/ff54556e-ff3e-4351-9018-15d58a665720_f3764b33.jpg?itok=7Txam27s&amp;v=1796613063" width="2490"/>
+    </item>
+    <item>
+      <author>Reuters</author>
+      <dc:creator>Reuters</dc:creator>
+      <description>Manchester City board member Simon Pearce and chief ⁠executive Ferran Soriano misled an independent commission ⁠investigating the club’s finances, according to a 958-page ruling published ⁠by the Premier League on Sunday.
+The Premier League released the independent commission’s full decision and 37 appendices weeks after announcing that City had been found guilty of 114 breaches of its financial rules over a nine-season period, accusing the club of using “sham contracts” to artificially inflate...</description>
+      <guid isPermaLink="true">https://www.scmp.com/sport/football/article/3377042/manchester-city-officials-misled-inquiry-club-finances-commission-says</guid>
+      <link>https://www.scmp.com/sport/football/article/3377042/manchester-city-officials-misled-inquiry-club-finances-commission-says</link>
+      <pubDate>Sun, 06 Dec 2026 19:10:10 +0000</pubDate>
+      <title>Manchester City officials misled inquiry into club finances, commission says</title>
+      <enclosure length="3468" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/ff942b56-1737-4fa0-91f7-eff3f07b4c5b_76674f5e.jpg?itok=pQUbk5uM&amp;v=1796583973"/>
+      <media:content height="2312" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/ff942b56-1737-4fa0-91f7-eff3f07b4c5b_76674f5e.jpg?itok=pQUbk5uM&amp;v=1796583973" width="3468"/>
+    </item>
+    <item>
+      <author>Agence France-Presse</author>
+      <dc:creator>Agence France-Presse</dc:creator>
+      <description>Brazil’s Supreme Court on Sunday moved closer to upholding a law that would reduce prison sentences for former president Jair Bolsonaro and others convicted over the 2022 coup attempt.
+A majority of justices voted to uphold the constitutionality of the law, passed in 2025, which reduces sentences and expedites the transition to lighter prison regimes for those who sought to prevent left-wing President Luiz Inacio Lula da Silva’s inauguration after his victory over Bolsonaro in the October 2022...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/world/americas/article/3377041/brazil-court-backs-law-could-cut-ex-president-jair-bolsonaros-27-year-sentence</guid>
+      <link>https://www.scmp.com/news/world/americas/article/3377041/brazil-court-backs-law-could-cut-ex-president-jair-bolsonaros-27-year-sentence</link>
+      <pubDate>Sun, 06 Dec 2026 18:14:26 +0000</pubDate>
+      <title>Majority of Brazil’s top court backs law that could cut Bolsonaro’s sentence</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/d57ca2c9-efca-4f7b-a60f-9f89a68fab2f_5813115f.jpg?itok=JYo1JbZK&amp;v=1796611337"/>
+      <media:content height="2730" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/d57ca2c9-efca-4f7b-a60f-9f89a68fab2f_5813115f.jpg?itok=JYo1JbZK&amp;v=1796611337" width="4095"/>
+    </item>
+    <item>
+      <author>Associated Press</author>
+      <dc:creator>Associated Press</dc:creator>
+      <description>Italian Prime Minister Giorgia Meloni and front-running French presidential candidate Marine Le Pen met on Sunday in Rome as Europe’s emboldened conservative and far-right parties look to build their influence and explore possible alliances.
+Le Pen posted a short video of the meeting on social media, saying she was “deeply honoured” to be received by Meloni.
+Later on Sunday, Le Pen addressed several thousand people at a conservative gathering in Rome where Meloni had spoken the day before.
+With...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/world/europe/article/3377040/le-pen-meets-meloni-rome-europes-conservatives-and-far-right-weigh-their-next-moves</guid>
+      <link>https://www.scmp.com/news/world/europe/article/3377040/le-pen-meets-meloni-rome-europes-conservatives-and-far-right-weigh-their-next-moves</link>
+      <pubDate>Sun, 06 Dec 2026 17:43:05 +0000</pubDate>
+      <title>Le Pen and Meloni meet as European right eyes gains</title>
+      <enclosure length="3072" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/f877dcd1-6834-4150-96c8-ec7fe6d5b9a5_43badae1.jpg?itok=93un4V2J&amp;v=1796614909"/>
+      <media:content height="2277" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/f877dcd1-6834-4150-96c8-ec7fe6d5b9a5_43badae1.jpg?itok=93un4V2J&amp;v=1796614909" width="3072"/>
+    </item>
+    <item>
+      <author>Jess Ma</author>
+      <dc:creator>Jess Ma</dc:creator>
+      <description>Hong Kong has slammed a joint statement on human rights in China issued by the United States and 12 other countries accusing the city of “harsh sentences” on activists, saying it contained “untrue and biased” accusations against the government’s efforts to safeguard national security and protect human rights.
+A government spokesman said on Sunday evening that city authorities safeguarded national sovereignty, security and development interests while also firmly adhering to the rule of law and...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/hong-kong/law-and-crime/article/3377038/hong-kong-slams-us-led-accusations-activists-jail-terms-untrue-and-biased</guid>
+      <link>https://www.scmp.com/news/hong-kong/law-and-crime/article/3377038/hong-kong-slams-us-led-accusations-activists-jail-terms-untrue-and-biased</link>
+      <pubDate>Sun, 06 Dec 2026 17:09:14 +0000</pubDate>
+      <title>Hong Kong slams US-led accusations on activists’ jail terms as ‘untrue and biased’</title>
+      <enclosure length="4096" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/d96c0a48-974c-417a-8e17-ffac70502dc8_57897bce.jpg?itok=UQCF_Cvq&amp;v=1796576677"/>
+      <media:content height="2732" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/d96c0a48-974c-417a-8e17-ffac70502dc8_57897bce.jpg?itok=UQCF_Cvq&amp;v=1796576677" width="4096"/>
+    </item>
+    <item>
+      <author>Reuters</author>
+      <dc:creator>Reuters</dc:creator>
+      <description>US Senator Chuck Schumer, a New York Democrat, announced on Sunday he would not seek re-election in 2028, ending what would be a nearly five-decade career in Congress and capping it with the next two years as Senate majority leader.
+“This morning, I am announcing I will not be running for reelection in 2028,” Schumer posted on social media.
+Schumer, the top Senate Democrat since 2016, released the news days after his party colleagues ‌chose him for another term as their Senate leader. In another...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/world/united-states-canada/article/3377039/us-senate-democratic-leader-chuck-schumer-retire-2028</guid>
+      <link>https://www.scmp.com/news/world/united-states-canada/article/3377039/us-senate-democratic-leader-chuck-schumer-retire-2028</link>
+      <pubDate>Sun, 06 Dec 2026 17:08:19 +0000</pubDate>
+      <title>US Senate Democratic leader Schumer to retire in 2028</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/fa82432d-0727-43f6-bce3-bc107e819067_2fda7ee5.jpg?itok=rBVb9ZYY&amp;v=1796614020"/>
+      <media:content height="2730" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/fa82432d-0727-43f6-bce3-bc107e819067_2fda7ee5.jpg?itok=rBVb9ZYY&amp;v=1796614020" width="4095"/>
+    </item>
+    <item>
+      <author>Agence France-Presse</author>
+      <dc:creator>Agence France-Presse</dc:creator>
+      <description>Ukrainian President Volodymyr Zelensky arrived Sunday in Britain for a visit aimed at “strengthening” cooperation with London that will include a Downing Street meeting with Prime Minister Andy Burnham.
+Zelensky was met on the tarmac by UK defence minister Wes Streeting and other senior British officials, after landing at Brize Norton Royal Air Force (RAF) base northwest of London.
+“We are working on strengthening our cooperation and preparing very important decisions,” the Ukrainian leader said...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/world/europe/article/3377037/ukraines-zelensky-uk-surprise-visit-aimed-strengthening-cooperation</guid>
+      <link>https://www.scmp.com/news/world/europe/article/3377037/ukraines-zelensky-uk-surprise-visit-aimed-strengthening-cooperation</link>
+      <pubDate>Sun, 06 Dec 2026 16:38:27 +0000</pubDate>
+      <title>Ukraine’s Zelensky in UK for visit aimed at ‘strengthening’ cooperation</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/7622f07a-5025-46bd-9107-5028e2ab6f8e_2d3afecd.jpg?itok=us_8_3Rg&amp;v=1796618809"/>
+      <media:content height="2710" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/7622f07a-5025-46bd-9107-5028e2ab6f8e_2d3afecd.jpg?itok=us_8_3Rg&amp;v=1796618809" width="4095"/>
+    </item>
+    <item>
+      <author>Liu Zhen</author>
+      <dc:creator>Liu Zhen</dc:creator>
+      <description>Beijing’s recently upgraded Dongfeng-17 (DF-17) hypersonic missile could easily reduce the missile defence networks of the United States and Japan across the first island chain “to ashes”, according to a recent analysis.
+However, its prohibitive cost will limit large-scale deployments and Beijing must pair it with low-cost munitions to sustain high-intensity area denial operations, according to the article published in the Chinese journal Ordnance Industry Science Technology last...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/china/military/article/3377027/chinas-upgraded-df-17-missiles-could-reduce-us-bases-japan-ashes-report-says</guid>
+      <link>https://www.scmp.com/news/china/military/article/3377027/chinas-upgraded-df-17-missiles-could-reduce-us-bases-japan-ashes-report-says</link>
+      <pubDate>Sun, 06 Dec 2026 14:00:10 +0000</pubDate>
+      <title>China’s upgraded DF-17 missiles could reduce US bases in Japan ‘to ashes’, report says</title>
+      <enclosure length="1024" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/81832b96-caba-4d7b-b745-9dca929f4e85_96b68b39.jpg?itok=d8oSKcje&amp;v=1796556092"/>
+      <media:content height="664" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/81832b96-caba-4d7b-b745-9dca929f4e85_96b68b39.jpg?itok=d8oSKcje&amp;v=1796556092" width="1024"/>
+    </item>
+    <item>
+      <author>Agence France-Presse</author>
+      <dc:creator>Agence France-Presse</dc:creator>
+      <description>After months of demanding better learning conditions at protests, some of France’s high-school students want the law changed so 16- and 17-year-olds can vote in presidential polls next year.
+At a demonstration in Paris, 17-year-old Brune said she was frustrated she could not cast a ballot in the two-round election to replace President Emmanuel Macron.
+“It also affects my future,” she said, as voting intention surveys suggest the far-right will lead in the first round.
+“The people making...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/world/europe/article/3377034/french-teens-demand-right-vote-16-over-lack-school-funding</guid>
+      <link>https://www.scmp.com/news/world/europe/article/3377034/french-teens-demand-right-vote-16-over-lack-school-funding</link>
+      <pubDate>Sun, 06 Dec 2026 13:00:40 +0000</pubDate>
+      <title>French teens demand right to vote at 16 over lack of school funding</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/997f3f7a-654d-4e89-9f1d-d7c32e807842_e24859c7.jpg?itok=DPidvqn5&amp;v=1796562031"/>
+      <media:content height="2730" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/997f3f7a-654d-4e89-9f1d-d7c32e807842_e24859c7.jpg?itok=DPidvqn5&amp;v=1796562031" width="4095"/>
+    </item>
+    <item>
+      <author>Wendy Wu</author>
+      <dc:creator>Wendy Wu</dc:creator>
+      <description>China has unveiled a counter-drone machine shotgun ahead of its flagship air show, which opens on Monday with an extensive line-up of uncrewed systems and anti-drone defences.
+It is China’s first such weapon, according to state broadcaster CCTV, which aired footage on Sunday of the shotgun displayed in one of the exhibition halls for the week-long Zhuhai air show.
+The belt-fed system acted as a “drone terminator” within 100 metres (328 feet), the broadcaster said, firing shells at machine-gun...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/china/military/article/3377033/china-unveils-drone-terminator-machine-shotgun-eve-zhuhai-air-show</guid>
+      <link>https://www.scmp.com/news/china/military/article/3377033/china-unveils-drone-terminator-machine-shotgun-eve-zhuhai-air-show</link>
+      <pubDate>Sun, 06 Dec 2026 12:30:37 +0000</pubDate>
+      <title>China unveils ‘drone terminator’ machine shotgun on eve of Zhuhai air show</title>
+      <enclosure length="795" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/fc771652-e24a-409e-9db5-b1ca903702ca_26a8f6a8.jpg?itok=rbL-59kb&amp;v=1796559525"/>
+      <media:content height="1048" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/fc771652-e24a-409e-9db5-b1ca903702ca_26a8f6a8.jpg?itok=rbL-59kb&amp;v=1796559525" width="795"/>
+    </item>
+    <item>
+      <author>Gabriela Bernal</author>
+      <dc:creator>Gabriela Bernal</dc:creator>
+      <description>North Korean leader Kim Jong-un’s visit to Beijing last week is the latest manifestation of increasingly warming ties between China and North Korea, described as having “entered a new phase of vitality”.
+The timing is notable, with Kim arriving less than two weeks after Chinese President Xi Jinping hosted US President Donald Trump and Russian President Vladimir Putin in Shenzhen for their first-ever three-way talks, held on the sidelines of the Asia-Pacific Economic Cooperation summit.
+Despite...</description>
+      <guid isPermaLink="true">https://www.scmp.com/opinion/china-opinion/article/3376775/china-has-little-lose-and-much-gain-if-it-connects-kim-and-trump</guid>
+      <link>https://www.scmp.com/opinion/china-opinion/article/3376775/china-has-little-lose-and-much-gain-if-it-connects-kim-and-trump</link>
+      <pubDate>Sun, 06 Dec 2026 12:30:08 +0000</pubDate>
+      <title>China has little to lose and much to gain if it connects Kim and Trump</title>
+      <enclosure length="4095" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/03/d8d084d5-cf27-40bb-935b-28c9977fe2a0_6dfef2b3.jpg?itok=A5zhQ66d&amp;v=1796310071"/>
+      <media:content height="2730" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/03/d8d084d5-cf27-40bb-935b-28c9977fe2a0_6dfef2b3.jpg?itok=A5zhQ66d&amp;v=1796310071" width="4095"/>
+    </item>
+    <item>
+      <author>Vivian Au</author>
+      <dc:creator>Vivian Au</dc:creator>
+      <description>At least 12 people were injured on Sunday afternoon when a minibus collided with a private car at a roundabout in Hong Kong’s San Tin before veering into roadside bushes.
+Video footage circulating online showed the green minibus wedged in the bushes near the roundabout along San Tam Road towards Yuen Long near Fairview Park, with front-end damaged and its bumper detached.
+Police said on Sunday that they received reports about the accident at around 5pm and confirmed that 12 people on board were...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/hong-kong/law-and-crime/article/3377031/12-injured-after-minibus-and-car-collide-hong-kongs-san-tin</guid>
+      <link>https://www.scmp.com/news/hong-kong/law-and-crime/article/3377031/12-injured-after-minibus-and-car-collide-hong-kongs-san-tin</link>
+      <pubDate>Sun, 06 Dec 2026 12:16:14 +0000</pubDate>
+      <title>12 injured after minibus and car collide in Hong Kong’s San Tin</title>
+      <enclosure length="1800" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/20825ae0-b74b-46c1-b62b-92f2fb876f74_4f8a0b07.jpg?itok=a-F0vBCz&amp;v=1796559372"/>
+      <media:content height="1163" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/20825ae0-b74b-46c1-b62b-92f2fb876f74_4f8a0b07.jpg?itok=a-F0vBCz&amp;v=1796559372" width="1800"/>
+    </item>
+    <item>
+      <author>Associated Press</author>
+      <dc:creator>Associated Press</dc:creator>
+      <description>A senior Hamas official confirmed the death of the militant group’s military chief in an Israeli strike.
+Bassem Naim, a senior Hamas official, said that Nafez Sbeih was killed in the strike early on Sunday along with other leaders.
+Earlier on Sunday, Israeli Prime Minister Benjamin Netanyahu and Defence Minister Israel Katz announced the strike in Gaza in a joint statement. They identified the militant as Sbeih and said he was head of Hamas’ military wing.
+Sbeih is the third Hamas military...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/world/middle-east/article/3377029/hamas-confirms-israeli-strike-killed-military-chief-gaza</guid>
+      <link>https://www.scmp.com/news/world/middle-east/article/3377029/hamas-confirms-israeli-strike-killed-military-chief-gaza</link>
+      <pubDate>Sun, 06 Dec 2026 12:14:41 +0000</pubDate>
+      <title>Hamas confirms Israeli strike killed military chief in Gaza</title>
+      <enclosure length="3531" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/69150477-537f-45f8-8524-44d339f0f960_b6c43e16.jpg?itok=XMJSpEZm&amp;v=1796559274"/>
+      <media:content height="2354" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/69150477-537f-45f8-8524-44d339f0f960_b6c43e16.jpg?itok=XMJSpEZm&amp;v=1796559274" width="3531"/>
+    </item>
+    <item>
+      <author>Chao Kong</author>
+      <dc:creator>Chao Kong</dc:creator>
+      <description>Researchers in China have identified a vast, previously unknown reserve of tungsten – one of the world’s most strategically important yet overlooked metals, with applications ranging from artificial intelligence (AI) chips to advanced weapons.
+Confirmation of the world-class tungsten belt straddling northern Jiangxi and southern Anhui provinces in central China could strengthen the country’s position as the world’s largest producer of the metal and holder of the biggest reserves.
+China’s known...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/china/science/article/3376838/huge-new-tungsten-belt-could-double-chinas-reserves-vital-ai-chips-and-weapons</guid>
+      <link>https://www.scmp.com/news/china/science/article/3376838/huge-new-tungsten-belt-could-double-chinas-reserves-vital-ai-chips-and-weapons</link>
+      <pubDate>Sun, 06 Dec 2026 12:00:11 +0000</pubDate>
+      <title>Huge new tungsten belt could double China’s reserves vital to AI chips and weapons</title>
+      <enclosure length="1024" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/04/d9f187b3-0a13-4f23-bddd-171b7c2f6229_60181a86.jpg?itok=Cmk_dtcu&amp;v=1796367932"/>
+      <media:content height="958" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/04/d9f187b3-0a13-4f23-bddd-171b7c2f6229_60181a86.jpg?itok=Cmk_dtcu&amp;v=1796367932" width="1024"/>
+    </item>
+    <item>
+      <author>Alcott Wei</author>
+      <dc:creator>Alcott Wei</dc:creator>
+      <description>The top US commander in the Indo-Pacific has criticised China’s unprecedented test of a weapon fired from an orbiting satellite, warning that growing Chinese space warfare capabilities pose a new military challenge that Washington must address.
+Reuters reported on Friday that China had conducted a groundbreaking weapons test in late October, trying to intercept a missile launched from Earth using a projectile fired from a satellite orbiting hundreds of kilometres above the planet.
+“I was...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/china/military/article/3377024/chinas-brazen-satellite-weapon-test-poses-challenge-us-pacific-commander-paparo</guid>
+      <link>https://www.scmp.com/news/china/military/article/3377024/chinas-brazen-satellite-weapon-test-poses-challenge-us-pacific-commander-paparo</link>
+      <pubDate>Sun, 06 Dec 2026 11:00:15 +0000</pubDate>
+      <title>China’s ‘brazen’ satellite weapon test poses a challenge: US Pacific commander Paparo</title>
+      <enclosure length="4096" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/c7b6f3c1-eb86-4e61-a86a-4a163b364559_599998f5.jpg?itok=a8w0VZE8&amp;v=1796553082"/>
+      <media:content height="2766" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/c7b6f3c1-eb86-4e61-a86a-4a163b364559_599998f5.jpg?itok=a8w0VZE8&amp;v=1796553082" width="4096"/>
+    </item>
+    <item>
+      <author>Agence France-Presse</author>
+      <dc:creator>Agence France-Presse</dc:creator>
+      <description>Spanish police have seized 98 elephant ivory items put up for sale online and are investigating two people suspected of trafficking in protected species, the Guardia Civil said on Sunday.
+The items were advertised on internet portals, with investigators identifying up to 116 listings for figurines, some painted and decorated with Asian motifs, the force said in a statement.
+After examining the objects and accompanying documentation, investigators established that 98 were made from elephant ivory...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/world/europe/article/3377026/spanish-police-seize-elephant-ivory-investigate-animal-trafficking</guid>
+      <link>https://www.scmp.com/news/world/europe/article/3377026/spanish-police-seize-elephant-ivory-investigate-animal-trafficking</link>
+      <pubDate>Sun, 06 Dec 2026 10:56:48 +0000</pubDate>
+      <title>Spanish police seize elephant ivory, investigate animal trafficking</title>
+      <enclosure length="2700" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/b770945c-4195-4635-b03b-c8f5d50ab669_e6872df9.jpg?itok=uFXuWot8&amp;v=1796554599"/>
+      <media:content height="1730" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/b770945c-4195-4635-b03b-c8f5d50ab669_e6872df9.jpg?itok=uFXuWot8&amp;v=1796554599" width="2700"/>
+    </item>
+    <item>
+      <author>Kristen Cheung</author>
+      <dc:creator>Kristen Cheung</dc:creator>
+      <description>Falling vacancy rates for prime offices and street shops in major retail districts over recent months point to an improving business environment and economy in Hong Kong, the finance chief has said.
+Financial Secretary Paul Chan Mo-po also said he would lead a 20-member delegation on a five-day visit to Xian, Chongqing and Chengdu in mainland China from Monday, as the government stepped up efforts to attract higher-value-added operations and help companies expand in the city.
+In his weekly...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3377022/falling-office-and-shop-vacancies-signal-improving-hong-kong-economy-paul-chan-says</guid>
+      <link>https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3377022/falling-office-and-shop-vacancies-signal-improving-hong-kong-economy-paul-chan-says</link>
+      <pubDate>Sun, 06 Dec 2026 10:39:42 +0000</pubDate>
+      <title>Falling office and shop vacancies signal improving Hong Kong economy, Paul Chan says</title>
+      <enclosure length="4096" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/c3a07a74-ed7e-4c69-ae01-1ce1ccc11a95_11433792.jpg?itok=2aEX_EDR&amp;v=1796552848"/>
+      <media:content height="2732" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/c3a07a74-ed7e-4c69-ae01-1ce1ccc11a95_11433792.jpg?itok=2aEX_EDR&amp;v=1796552848" width="4096"/>
+    </item>
+    <item>
+      <author>Danny Mok</author>
+      <dc:creator>Danny Mok</dc:creator>
+      <description>A 62-year-old hiker has died in hospital after collapsing while trekking with friends in Hong Kong’s Tai Tam Country Park.
+Police received a report at about 11.30am on Sunday that the man had suddenly fallen ill near the Twins – a pair of hills on southern Hong Kong Island – while hiking along Section 1 of the Wilson Trail with two friends, all aged in their sixties.
+The group had reportedly set off from Stanley when the man began to feel dizzy and vomit. He later lost consciousness, prompting...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/hong-kong/society/article/3377021/hiker-65-dies-after-collapsing-hong-kongs-wilson-trail</guid>
+      <link>https://www.scmp.com/news/hong-kong/society/article/3377021/hiker-65-dies-after-collapsing-hong-kongs-wilson-trail</link>
+      <pubDate>Sun, 06 Dec 2026 10:22:40 +0000</pubDate>
+      <title>Hiker, 62, dies after collapsing on Hong Kong’s Wilson Trail</title>
+      <enclosure length="1485" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/84c6002e-76b1-40d6-b0f6-801133e861ef_e989f9c9.jpg?itok=lGf2SeNX&amp;v=1796552552"/>
+      <media:content height="991" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/84c6002e-76b1-40d6-b0f6-801133e861ef_e989f9c9.jpg?itok=lGf2SeNX&amp;v=1796552552" width="1485"/>
+    </item>
+    <item>
+      <author>Fran Lu</author>
+      <dc:creator>Fran Lu</dc:creator>
+      <description>A 92-year-old man has spent two decades selling books he wrote for his wife on the street, honouring her memory and moving many people to tears.
+Recently, an influencer posted a video of an elderly man selling books at a metro station in Guangzhou, in southern China’s Guangdong province. Though his street stall is modest, it has drawn many customers who make a special trip to visit him.
+For the past 22 years, Lin Baoshan has taken a suitcase of books to metro stations, parks and streets, selling...</description>
+      <guid isPermaLink="true">https://www.scmp.com/news/people-culture/trending-china/article/3377019/chinese-man-92-honours-late-wife-selling-books-translated-her-hospital-bedside</guid>
+      <link>https://www.scmp.com/news/people-culture/trending-china/article/3377019/chinese-man-92-honours-late-wife-selling-books-translated-her-hospital-bedside</link>
+      <pubDate>Sun, 06 Dec 2026 10:00:17 +0000</pubDate>
+      <title>Chinese man, 92, honours late wife by selling books translated at her hospital bedside</title>
+      <enclosure length="3000" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/57a3f45d-5698-466c-93cd-ebd0f3d01094_00b6fcc6.jpg?itok=bcRDjJNF&amp;v=1796550021"/>
+      <media:content height="1688" medium="image" type="image/jpeg" url="https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/57a3f45d-5698-466c-93cd-ebd0f3d01094_00b6fcc6.jpg?itok=bcRDjJNF&amp;v=1796550021" width="3000"/>
+    </item>
+  </channel>
+</rss>

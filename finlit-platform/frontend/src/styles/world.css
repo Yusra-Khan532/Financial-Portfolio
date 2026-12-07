@@ -220,6 +220,30 @@ button.wd-cell[aria-pressed="true"] { border-color: var(--text); box-shadow: ins
 .wd-wire-sum, .wd-wire-facts { margin: 0; font-size: var(--fs-13, 13px); line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
 .wd-wire-label { display: inline-block; margin-left: 4px; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--gold); }
 
+/* Part 4 (task #587): Stories in the news (components/world/StoriesLatest.tsx), shown while the desk is open to the reader */
+.wd-story { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.wd-story-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.wd-story-head h2 { margin: 0; }
+.wd-story-line { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); }
+.wd-story-list, .wd-story-reps { list-style: none; margin: 0; padding: 0; display: grid; min-width: 0; }
+.wd-story-item { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--border); min-width: 0; }
+.wd-story-item:first-child { border-top: 0; padding-top: 4px; }
+.wd-story-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wd-story-src { font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.wd-story-pill { margin-left: 4px; padding: 1px 8px; border-radius: var(--ui-r-pill); border: 1px solid var(--border); font-weight: 600; }
+.wd-story-h { margin: 0; font-size: var(--fs-16); line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }
+.wd-story-h a, .wd-story-rh a { color: var(--text); text-decoration: none; }
+.wd-story-h a:hover, .wd-story-h a:focus-visible, .wd-story-rh a:hover, .wd-story-rh a:focus-visible { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.wd-story-sum, .wd-story-facts { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); overflow-wrap: anywhere; }
+.wd-story-label { display: inline-block; margin-left: 4px; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--gold); }
+.wd-story-held, .wd-story-mt { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
+.wd-story-more { justify-self: start; margin-top: 2px; padding: 4px 0; border: 0; background: none; color: var(--gold); font: inherit; font-size: var(--fs-13, 13px);
+  font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.wd-story-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--r-ctl); }
+.wd-story-reps { margin-top: 4px; padding-left: 12px; border-left: 2px solid var(--border); }
+.wd-story-rep { display: grid; gap: 2px; padding: 8px 0; min-width: 0; }
+.wd-story-rh { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: 600; overflow-wrap: anywhere; }
+
 /* side column */
 .wd-box { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
 .wd-box h2 { margin: 0; }

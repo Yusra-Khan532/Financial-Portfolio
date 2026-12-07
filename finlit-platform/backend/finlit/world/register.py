@@ -194,6 +194,15 @@ def is_wire(row: Dict[str, Any]) -> bool:
     return str(row.get("grp") or row.get("group") or "").startswith("wire-") and "wire" in (row.get("uses") or ())
 
 
+MEDIA_GROUPS = ("news-india-media", "news-global-media", "news-discovery")
+
+
+def is_media(row: Dict[str, Any]) -> bool:
+    """A source the media lane reads (Part 4, world/media.py, decision D53) rather than the resolver: a publisher's feed or a news aggregator in
+    a media group. Like the wire, a media group lists outlets side by side, so each source in use is read on its own pace."""
+    return str(row.get("grp") or row.get("group") or "") in MEDIA_GROUPS and "news" in (row.get("uses") or ()) and not is_wire(row)
+
+
 BUSINESS_DAY_DELAYS = frozenset({"daily", "eod"})
 
 
