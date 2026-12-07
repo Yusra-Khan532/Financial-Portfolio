@@ -99,8 +99,17 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
   never overwritten). Add a source by adding an entry to the seed; the test fails until every field is right.
 - **Routes**: `GET /api/world/sources` (public; fetch addresses and key names are not listed) and `GET /api/world/status` (the desk switch).
 - **The switch**: `world_desk` in `feature_flags` (off), labelled in Console > Features. Administrators always see the desk.
-- **The Sources page**: `/world/sources` (`frontend/src/pages/WorldSources.tsx`, `styles/world.css`, prefix `wd-`): every source with its use,
-  region, method, refresh, limits, credit line and state; filters by use and a search; "How FinLit uses AI"; "Report a problem" (contact@finlitventures.com).
+- **The Sources page**: `/world/sources` (`frontend/src/pages/WorldSources.tsx`, pieces in `components/world/SourcesParts.tsx`,
+  `styles/world.css`, prefix `wd-`; rebuilt by task #572 on 7 Dec 2026, plan in `docs/tasks/572-checklist.md`). In order: at a glance (live,
+  coming, topics, regions; each tile filters; the last read), how the desk reads the world (Read, Check, Show), the coverage map (six areas by
+  five regions; a square filters), and the explorer, by topic (each topic with its first choice and backups; a source opens in place with its
+  use, limits, credit and last read) or as one sortable table. Filters (state, area, region, search, view) live in the address. One set of states
+  with a legend: Serving now, Standing by, Read today, Behind schedule, Not answering, Paused, Coming. Side column: the legend, "How FinLit uses
+  AI", "Report a problem" (contact@finlitventures.com).
+- **Topics and areas**: `world/topics.py` names every fallback group of the register in plain words (46 topics, for example "US 2-year and
+  10-year yields") and places it in one of six areas. `/api/world/sources` carries `topics` (name, line, area, the source serving it now, its
+  sources by priority), `areas`, and on each source its `topic` and `priority`. `tests/test_world_topics.py` fails when a group in the register
+  has no name, so a new source never reaches the page under a code. Console > World sources shows the same names, with the code beside them.
 
 
 ## Part 22: what is in place
@@ -119,7 +128,7 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 - **Console > World sources** (`components/admin/WorldSourcesAdmin.tsx`): each group with the source in use, last check, newest items, and per
   source its state, last success, newest item, last error, rest and adapter, a switch (audit log) and "Check now". Routes `GET
   /api/world/admin/sources`, `PUT /api/world/admin/sources/{id}`, `POST /api/world/admin/groups/{grp}/check` (admin, sign-in code, Origin,
-  CSRF). The public Sources page marks the source serving its group "In use now".
+  CSRF). The public Sources page marks the source serving its topic "Serving now".
 - **Contract tests** replay recorded answers through each adapter (`tests/fixtures/world/`: RBI, Fed, ECB, Bank of England, SEBI, GOV.UK Atom;
   `tests/fixtures/global/` for H.15 and the Treasury): `backend/tests/test_world_adapters.py`. **Weekly drift check**:
   `.github/workflows/world-drift.yml` runs `python -m finlit.world.drift --all` every Monday from GitHub's machines; a source in use that can no

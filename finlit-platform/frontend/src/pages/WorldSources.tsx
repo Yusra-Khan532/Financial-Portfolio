@@ -1,84 +1,154 @@
-// Global Desk Part 0 (docs/WORLD.md, 6 Dec 2026): /world/sources, the public list of every source the Global Desk reads or will read, with what it
-// is used for, how and how often it is read, its practical limits, the credit line printed under its data, and its state. Also the two notes every
-// desk page links to: "How FinLit uses AI" and "Report a problem". Data: lib/world.ts (backend finlit/world/api.py, register finlit/world/register_data.py).
-// Styles: styles/world.css (every class starts with wd-).
-import { useState } from "react";
+// Global Desk sources (/world/sources; Part 0, docs/WORLD.md, rebuilt for task #572 on 7 Dec 2026: the owner asked for "a proper structure of the
+// page" that is "more interactive" and "more good to understand and see"). The plan is in docs/tasks/572-checklist.md. In order: at a glance (four
+// tiles that filter), how the desk reads the world (three steps), the coverage map (areas x regions; a square filters), and the explorer: by topic
+// (each topic with its backup chain; a source opens in place) or as one sortable table. The filters live in the address, so a view can be shared
+// and Back works. Side column: what the states mean, How FinLit uses AI, Report a problem. Data: lib/world.ts (backend finlit/world/api.py,
+// topics finlit/world/topics.py). Pieces: components/world/SourcesParts.tsx. Styles: styles/world.css (every class starts with wd-).
+import { useMemo } from "react";
+import { useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
+import { CoverageMap, Glance, HowItWorks, Legend, SourceTable, TopicCard } from "../components/world/SourcesParts";
 import { COMPANY } from "../content/site";
-import { safeUrl } from "../lib/safe";
 import { useDocTitle } from "../lib/title";
-import { filterSources, healthText, regionName, useCounts, useWorldSources, type WorldSource } from "../lib/world";
+import { BANDS, bandOf, coverage, isLive, sourceMatches, topicsOf, useWorldSources, type BandId, type SourceFilter, type WorldSource, type WorldTopic } from "../lib/world";
 import "../styles/world.css";
 
-export const SOURCES_LINE = "Every source behind FinLit's Global Desk: what it is used for, how often it is read, its limits and the credit shown with its data.";
+export const SOURCES_LINE = "Every source behind FinLit's Global Desk: what it is read for, whether it is working now, the backups behind it and the credit shown with its data.";
 const nf = (n: number) => n.toLocaleString("en-IN");
+const STATE_WORD = { live: "Live now", coming: "Coming" } as const;
 
-function SourceRow({ s }: { s: WorldSource }) {
-  const h = healthText(s);
-  const href = safeUrl(s.homepage);
-  return (
-    <li className="wd-src">
-      <div className="wd-src-top">
-        <h3 className="wd-src-name">{href ? <a href={href} target="_blank" rel="noopener noreferrer">{s.name}</a> : s.name}</h3>
-        {s.inUse && <span className="wd-inuse">In use now</span>}
-        <span className={`wd-state wd-${h.tone}`}>{h.label}</span>
-      </div>
-      <p className="wd-src-note">{s.note}</p>
-      <dl className="wd-facts">
-        <div><dt>Used for</dt><dd>{s.uses.join(", ")}</dd></div>
-        <div><dt>Region</dt><dd>{regionName(s.region)}</dd></div>
-        <div><dt>Read as</dt><dd>{s.method}</dd></div>
-        <div><dt>How often</dt><dd>{s.refresh} · {s.delay}</dd></div>
-      </dl>
-      <p className="wd-limits"><b>Limits:</b> {s.limits}</p>
-      <p className="wd-credit"><b>Credit shown with its data:</b> {s.attribution}</p>
-    </li>
-  );
+function jump(id: string) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 export function WorldSourcesPage() {
   useDocTitle("Global Desk sources", SOURCES_LINE);
   const q = useWorldSources();
-  const [use, setUse] = useState("");
-  const [search, setSearch] = useState("");
-  const all = q.data?.sources || [];
-  const counts = useCounts(all);
-  const shown = filterSources(all, use, search);
+  const [params, setParams] = useSearchParams();
+  const f: SourceFilter = {
+    state: (["live", "coming"].includes(params.get("state") || "") ? params.get("state") : "") as SourceFilter["state"],
+    band: (BANDS.some((b) => b.id === params.get("region")) ? params.get("region") : "") as SourceFilter["band"],
+    area: params.get("area") || "",
+    q: params.get("q") || "",
+  };
+  const view = params.get("view") === "table" ? "table" : "topics";
+  const set = (patch: Record<string, string>) => {
+    const next = new URLSearchParams(params);
+    for (const [k, v] of Object.entries(patch)) { if (v) next.set(k, v); else next.delete(k); }
+    setParams(next, { replace: "q" in patch });   // typing does not fill the history; a click does, so Back undoes it
+  };
+
+  const all = useMemo(() => q.data?.sources || [], [q.data]);
+  const topics = useMemo(() => topicsOf(q.data), [q.data]);
+  const areas = useMemo(() => q.data?.areas || [], [q.data]);
+  const byId = useMemo(() => new Map(all.map((s) => [s.id, s])), [all]);
+  const topicOf = useMemo(() => { const m = new Map<string, WorldTopic>(); for (const t of topics) for (const id of t.sources) m.set(id, t); return m; }, [topics]);
+  const cells = useMemo(() => coverage(all, topicOf), [all, topicOf]);
+  const areaName = (id: string) => areas.find((a) => a.id === id)?.name || "";
+
+  const match = (s: WorldSource) => sourceMatches(s, topicOf.get(s.id), f);
+  const shownSources = all.filter(match);
+  const shownTopics = topics.filter((t) => t.sources.some((id) => { const s = byId.get(id); return !!s && match(s); }));
+  const live = all.filter(isLive).length;
+  const liveTopics = topics.filter((t) => t.sources.some((id) => byId.get(id)?.status === "active")).length;
+  const regions = new Set(all.map((s) => bandOf(s.region))).size;
+  const newest = all.filter((s) => s.lastSuccess).sort((a, b) => (b.lastSuccess! > a.lastSuccess! ? 1 : -1))[0] || null;
+  const anyFilter = !!(f.state || f.band || f.area || f.q);
+  const chips: [string, string, Record<string, string>][] = [
+    ...(f.state ? [[STATE_WORD[f.state], "state", { state: "" }] as [string, string, Record<string, string>]] : []),
+    ...(f.area ? [[areaName(f.area) || f.area, "area", { area: "" }] as [string, string, Record<string, string>]] : []),
+    ...(f.band ? [[BANDS.find((b) => b.id === f.band)!.name, "region", { region: "" }] as [string, string, Record<string, string>]] : []),
+    ...(f.q ? [[`“${f.q}”`, "search", { q: "" }] as [string, string, Record<string, string>]] : []),
+  ];
+
+  const explore = (
+    <section className="wd-explore" id="wd-explore" aria-labelledby="wd-ex-h">
+      <div className="wd-sec-head">
+        <h2 id="wd-ex-h">Explore the sources</h2>
+        <p>Each topic is something the desk reads, with its first choice and the backups behind it. Choose a source to see its limits and credit line.</p>
+      </div>
+      <div className="wd-tools">
+        <label className="wd-search"><span className="sr-only">Search the sources</span>
+          <input type="search" value={f.q} onChange={(e) => set({ q: e.target.value })} placeholder="Search: RBI, crude, rupee, Japan…" /></label>
+        <div className="wd-tool-row">
+          <div className="seg wd-seg" role="group" aria-label="State">
+            {([["", "All"], ["live", "Live now"], ["coming", "Coming"]] as const).map(([v, l]) => (
+              <button key={l} type="button" aria-pressed={f.state === v} onClick={() => set({ state: v })}>{l}</button>))}
+          </div>
+          <label className="wd-sel"><span>Area</span>
+            <select value={f.area} onChange={(e) => set({ area: e.target.value })}>
+              <option value="">Every area</option>
+              {areas.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+            </select></label>
+          <label className="wd-sel"><span>Region</span>
+            <select value={f.band} onChange={(e) => set({ region: e.target.value })}>
+              <option value="">Every region</option>
+              {BANDS.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+            </select></label>
+          <div className="seg wd-seg wd-view" role="group" aria-label="View">
+            <button type="button" aria-pressed={view === "topics"} onClick={() => set({ view: "" })}>By topic</button>
+            <button type="button" aria-pressed={view === "table"} onClick={() => set({ view: "table" })}>Table</button>
+          </div>
+        </div>
+      </div>
+      <div className="wd-result" aria-live="polite">
+        <p className="wd-count"><b>{nf(shownTopics.length)}</b> topic{shownTopics.length === 1 ? "" : "s"} · <b>{nf(shownSources.length)}</b> source{shownSources.length === 1 ? "" : "s"}{anyFilter ? ` of ${nf(all.length)}` : ""}</p>
+        {chips.length > 0 && <ul className="wd-fchips" aria-label="Filters in use">
+          {chips.map(([label, kind, patch]) => <li key={kind}><button type="button" className="wd-fchip" onClick={() => set(patch)} aria-label={`Remove the ${kind} filter: ${label}`}>{label}<span aria-hidden="true">×</span></button></li>)}
+          <li><button type="button" className="wd-clear" onClick={() => setParams(view === "table" ? new URLSearchParams({ view: "table" }) : new URLSearchParams())}>Clear all</button></li>
+        </ul>}
+      </div>
+      {!shownSources.length ? <p className="wd-none">No source matches these filters. Remove one above, or choose Clear all.</p>
+        : view === "table" ? <SourceTable rows={shownSources} topicOf={topicOf} areaName={areaName} />
+        : <div className="wd-areas">
+            {(areas.length ? areas : [{ id: "", name: "", line: "" }]).map((a) => {
+              const ts = shownTopics.filter((t) => (areas.length ? t.area === a.id : true))
+                .sort((x, y) => Number(!x.sources.some((id) => byId.get(id)?.status === "active")) - Number(!y.sources.some((id) => byId.get(id)?.status === "active")) || x.name.localeCompare(y.name));
+              if (!ts.length) return null;
+              return (
+                <section key={a.id || "all"} className="wd-area" aria-labelledby={a.id ? `wd-a-${a.id}` : undefined}>
+                  {a.id && <div className="wd-area-head"><h3 id={`wd-a-${a.id}`}>{a.name}</h3><span className="wd-area-n">{ts.length} topic{ts.length === 1 ? "" : "s"}</span><p>{a.line}</p></div>}
+                  <ul className="wd-topics">
+                    {ts.map((t) => <TopicCard key={t.id} t={t} area={undefined} srcs={t.sources.map((id) => byId.get(id)).filter((s): s is WorldSource => !!s)} match={match} />)}
+                  </ul>
+                </section>);
+            })}
+          </div>}
+    </section>
+  );
+
   return (
     <div className="wrap wd">
       <PageHeader plan="free" title="Global Desk sources" art="news" description={SOURCES_LINE} links={["/markets", "/news", "/news/journal"]} learn={false} />
-      <div className="wd-grid">
-        <div className="wd-main">
-          {q.isLoading ? <div className="skeleton" style={{ height: 320 }} />
-            : q.isError ? <div className="formerr" role="alert">The list of sources could not be loaded. Please try again shortly.</div>
-            : !all.length ? <div className="card wd-empty"><h2>No sources listed yet</h2><p>The register is filled when the server starts; please try again in a minute.</p></div>
-            : (<>
-              <p className="wd-count"><b>{nf(q.data!.count)}</b> sources · <b>{nf(q.data!.active)}</b> in use on FinLit today · the rest arrive as the Global Desk is built, part by part.</p>
-              <div className="wd-tools">
-                <label className="wd-search"><span className="sr-only">Search the sources</span>
-                  <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search: RBI, crude, shipping, Japan…" /></label>
-                <div className="wd-chips" role="group" aria-label="Used for">
-                  <button type="button" className="chip-b" aria-pressed={!use} onClick={() => setUse("")}>All <span>{nf(all.length)}</span></button>
-                  {counts.map(([u, n]) => <button key={u} type="button" className="chip-b" aria-pressed={use === u} onClick={() => setUse(use === u ? "" : u)}>{u} <span>{nf(n)}</span></button>)}
-                </div>
-              </div>
-              {shown.length ? <ul className="wd-list">{shown.map((s) => <SourceRow key={s.id} s={s} />)}</ul>
-                : <p className="wd-none">No source matches “{search}”{use ? ` in ${use}` : ""}. Clear the search or choose All.</p>}
-            </>)}
-        </div>
-        <aside className="wd-side">
-          <section className="card wd-box" aria-labelledby="wd-ai-h">
-            <h2 id="wd-ai-h">How FinLit uses AI</h2>
-            <p>{q.data?.aiNote || "Rules and FinLit's own data come first. Any AI-written line is labelled, its numbers come from FinLit's database, and it is checked against FinLit's no-advice word list before it is shown."}</p>
-          </section>
-          <section className="card wd-box" aria-labelledby="wd-rp-h">
-            <h2 id="wd-rp-h">Report a problem</h2>
-            <p>If a source, a credit line or a story on the Global Desk is wrong, or a publisher wants its items shown differently or removed, write to us. We reply within two working days.</p>
-            <a className="wd-mail" href={`mailto:${COMPANY.email}?subject=${encodeURIComponent("Global Desk: report a problem")}`}>{COMPANY.email}</a>
-          </section>
-          <p className="wd-disc">{q.data?.disclaimer || "Information only, not investment advice."}</p>
-        </aside>
-      </div>
+      {q.isLoading ? <div className="skeleton" style={{ height: 320 }} />
+        : q.isError ? <div className="formerr" role="alert">The list of sources could not be loaded. Please try again shortly.</div>
+        : !all.length ? <div className="card wd-empty"><h2>No sources listed yet</h2><p>The register is filled when the server starts; please try again in a minute.</p></div>
+        : (<>
+          <Glance live={live} coming={all.length - live} topics={topics.length} liveTopics={liveTopics} regions={regions} newest={newest}
+            state={f.state} onState={(v) => { set({ state: v }); jump("wd-explore"); }} onTopics={() => jump("wd-explore")} onRegions={() => jump("wd-map")} />
+          <div className="wd-grid">
+            <div className="wd-main">
+              <HowItWorks />
+              {areas.length > 0 && <CoverageMap areas={areas} cells={cells} area={f.area} band={f.band}
+                onPick={(area: string, band: BandId) => { const same = f.area === area && f.band === band; set({ area: same ? "" : area, region: same ? "" : band }); if (!same) jump("wd-explore"); }} />}
+              {explore}
+            </div>
+            <aside className="wd-side">
+              <Legend />
+              <section className="card wd-box" aria-labelledby="wd-ai-h">
+                <h2 id="wd-ai-h">How FinLit uses AI</h2>
+                <p>{q.data?.aiNote || "Rules and FinLit's own data come first. Any AI-written line is labelled, its numbers come from FinLit's database, and it is checked against FinLit's no-advice word list before it is shown."}</p>
+              </section>
+              <section className="card wd-box" aria-labelledby="wd-rp-h">
+                <h2 id="wd-rp-h">Report a problem</h2>
+                <p>If a source, a credit line or a story on the Global Desk is wrong, or a publisher wants its items shown differently or removed, write to us. We reply within two working days.</p>
+                <a className="wd-mail" href={`mailto:${COMPANY.email}?subject=${encodeURIComponent("Global Desk: report a problem")}`}>{COMPANY.email}</a>
+              </section>
+              <p className="wd-disc">{q.data?.disclaimer || "Information only, not investment advice."}</p>
+            </aside>
+          </div>
+        </>)}
     </div>
   );
 }
