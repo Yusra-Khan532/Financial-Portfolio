@@ -56,7 +56,7 @@ Rules every part obeys:
 | 22 | Source adapters: one interface, fallback groups, health | M | 0 | 0 | **Done** (task #567) |
 | 23 | Free-quota AI router | M | 1b | 0, 22 | To do |
 | 24 | Offload compute (GitHub Actions, Kaggle, optional Oracle) | M | 0 | 0 | **Done** (task #570) |
-| 25 | Widget layer (live FX, crypto, CFD indices, calendar) | S | 0 | 0, 22 | To do |
+| 25 | Widget layer (live FX, crypto, CFD indices, calendar) | S | 0 | 0, 22 | **Done** (task #571) |
 | 26 | FinLit-computed gauges (overnight India proxy, dollar gauge, import basket, shipping stress) | M | 1b | 1, 22 | To do |
 
 Phase 0 (start now, nothing to sign up for): 0, 22, 24, 25, 1, 2, 3, 5, and the Lab ports below. Phase 1a, the feed: 4, 6, 9, 10. Phase 1b, markets
@@ -76,7 +76,7 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D8 | Server | Stay on the t3.small in standard credit mode; heavy work offloaded | 24 |
 | D9 | AI providers and member data | The router chain; member text only to providers that do not keep or train on it | 15, 20, 23 |
 | D10 | Credits | Optional; applied for in the order of the zero-budget report | — |
-| D11 | World menu group (Part 0) | Added with Part 6, when the first desk page with content ships, behind the `world_desk` switch; not in Part 0, so no menu entry leads to an empty section and the header rework of task #553 is not touched while it is open | 6 |
+| D11 | World menu group (Part 0) | Added with Part 6, when the first desk page with content ships, behind the `world_desk` switch; not in Part 0, so no menu entry leads to an empty section and the header rework of task #553 is not touched while it is open The public Sources page is in the Markets menu from 7 Dec 2026 (task #568, the owner: "We want to put the global desk sources here in this market option"): the Markets group's last row, "Global Desk sources" | 6 |
 | D12 | "should" in FinLit's own text | Flagged when it is aimed at the reader ("investors should", "you should", "should buy"); a third party's expectation ("the deal should close in March") is description | 0 |
 | D13 | Which groups the job serves (Part 22) | Only groups with a source in use (status active) that has an adapter: today `rates-us` and `wire-in-rbi`. A planned source with an adapter can be checked by hand ("Check now") and is shown as "waiting" on the public page until its part ships | 22 |
 | D14 | Back-off (Part 22) | A failing source rests 15 minutes after its first failure, doubling after each further one, at most 6 hours; every run starts again from priority 1, so a recovered primary takes back over on the first run that asks it. "Check now" asks a resting source too; a switched-off source is never asked | 22 |
@@ -85,6 +85,9 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D20 | First offloaded task (Part 24) | World betas of Indian companies (each company's daily price against the US 10-year yield, the dollar index, Brent and the rupee, over 60 and 250 sessions), not the 30-minute model benchmark: the betas need only data FinLit already holds and give Parts 7, 13 and 26 a figure to show, while the models to benchmark arrive with Parts 4 and 15. The ledger records each run's compute seconds on the runner and on the server, so the benchmark is a ledger report once a model task exists | 7, 13, 26 |
 | D21 | The offload contract (Part 24) | One shared secret, `OFFLOAD_SECRET` (at least 32 characters), on the server and in the runner. The runner signs its own export address (HMAC-SHA256 over task, run id and expiry; at most 6 hours ahead) and signs its results over the task, run id, a timestamp and the SHA-256 of the body as sent; the server takes results only within 5 minutes of that timestamp, once per run id (a repeat answers "duplicate" and changes nothing), after a schema check, in one transaction. A run that covers fewer than half of the companies it was given is refused as partial; an older run's results never replace a newer run's. A runner that fails says so (a failure report), and one that finds tonight's results already in place says "skipped" | 24 |
 | D22 | Dispatch and fallback (Part 24) | The server's `offload-dispatch` job (every 30 minutes, works only in the NIGHT window, 23:00 to 05:00 IST) sends each task to its runner once a night with GitHub's workflow_dispatch (`OFFLOAD_GH_TOKEN`), with the run id it recorded and a 3-hour deadline; the workflow's own schedule (03:11 IST) is a backup that stops at once when the results are fresh. A run past its deadline, a refused dispatch or no key means the server computes the reduced version itself (the 100 largest companies by market value) and the job finishes degraded; the public status names no key, Console names it | 24 |
+| D23 | Widget format and placement (Part 25) | TradingView's Web Component widgets (`tv-ticker-tape`, `tv-market-overview`, `tv-economic-calendar`, one shared loader from `widgets.tradingview-widget.com`), not the older iframe scripts; until Part 7 ships they sit on Markets today (`/markets`), whose World markets section becomes three tabs: Prices (the Live strip above FinLit's tiles), Live board, Calendar | 7, 8, 25 |
+| D24 | Loading and consent (Part 25) | Desktop: a widget's script loads when its place comes within 200 px of the screen. Phones and touch screens: only after a tap on "Show live prices", remembered for the visit (sessionStorage), after which the page's other widgets load as they come on screen. A widget that has not started in 12 s, or whose script errors or is blocked, shows FinLit's own figures with the reason and "Try again" | 7, 8, 25 |
+| D25 | Content-Security-Policy (Part 25) | Exactly the hosts a browser was seen to need on 6 Dec 2026: script-src `widgets.tradingview-widget.com`; frame-src that host and `www.tradingview-widget.com` (the calendar's frame); connect-src `snowplow-pixel.tradingview.com` (the widgets' usage count; blocked, it leaves a console error on every load); the symbol logos are images, already allowed | 25 |
 
 ## Part 0: what is in place
 
@@ -181,6 +184,24 @@ guarded upload route. The runner never connects to the database and never sees a
   and the lag; holidays; the lint on the real workflow and ten bad ones; counts-only output; the export; idempotency; schema and partial
   refusals; an atomic write that fails half-way; the NIGHT window, no key and the deadline fallback; workflow_dispatch against a fake GitHub;
   the ledger in jobs status, freshness and alerts; the Console view), `frontend/src/components/admin/OffloadAdmin.test.tsx`.
+
+## Part 25: what is in place
+
+- **The symbol map in the register**: migration 182 adds `world_sources.widget`; the seed's three widget rows (`tv-ticker-tape`, `tv-market-overview`,
+  `tv-economic-calendar`, now in use) carry their slot (strip, board, calendar), element, fixed attributes, symbols with FinLit's own labels (each seen
+  to show in the widget on 6 Dec 2026) and the keys of FinLit's own `/api/global-markets` rows for the fallback tile. `register.validate_widget`
+  checks them in CI. Widgets have no adapter, so the `world-sources` job never fetches them.
+- **Route**: `GET /api/world/widgets` (public, Redis 5 minutes; `world/widgets.py`): the widgets by slot with their delay label and credit line,
+  the script host and locale, and the partner referral id from `TRADINGVIEW_REFERRAL_ID` (unset: TradingView's own links; set: every symbol link
+  carries `aff_id`). Switching a widget off in Console > World sources serves it as off with its reason at once.
+- **One wrapper**, `components/world/LiveWidget.tsx` (helpers in `lib/liveWidgets.ts`): loads on screen (desktop) or on tap (phones), passes the
+  site theme and redraws on a switch, the symbols and the referral link; falls back to `components/world/LiveFallback.tsx` (world rows from
+  `/api/global-markets`; for the calendar, India's latest releases from `/api/macro`) with the as-of date and a one-line reason. Part 7 and Part 8
+  drop it in as it is.
+- **On the page**: Markets today's World markets section, tabs Prices (the Live strip above the tiles), Live board, Calendar; styles
+  `styles/live-widgets.css` (prefix `lw-`). CSP in `backend/finlit/web.py` (D25), pinned by `tests/test_world_widgets.py`.
+- **Proof**: `backend/tests/test_world_widgets.py`, `frontend/src/components/world/liveWidget571.test.tsx`, screenshots and the page-weight check
+  in `docs/tasks/571-checklist.md`.
 
 ## Lab branch triage (6 Dec 2026)
 

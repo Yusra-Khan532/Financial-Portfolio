@@ -80,6 +80,26 @@ def heavy(question: str, companies: int = 0) -> bool:
     return n >= 2
 
 
+EACH_QUARTER = re.compile(r"\b(each|every|all(?: the)?|successive|consecutive)\s+quarters?\b|\bquarter[- ](?:by|on|over)[- ]quarter\b|\bqoq\b|\bsequential(?:ly)?\b"
+                          r"|\bguidance (?:vs\.?|versus|against|and) (?:the )?actual", re.I)
+
+
+def quarters_asked(question: str) -> int:
+    """Task #560: how many quarters of a company's documents a question needs (0 for one): "last 6 quarters" 6, "last 2 years" 8, two or more periods
+    named or "each quarter" / "quarter on quarter" / "guidance vs actual" 4, or the span between the periods named when it is longer. At most 8."""
+    q = question or ""
+    m = LAST_N.search(q)
+    if m:
+        n = int(m.group(1)) if m.group(1).isdigit() else WORD_N.get(m.group(1).lower(), 0)
+        unit = m.group(0).lower()
+        n = n * 4 if "year" in unit else -(-n // 3) if "month" in unit else n
+        return min(8, n) if n >= 2 else 0
+    named = {re.sub(r"\W", "", x.group(0)).lower() for x in PERIOD.finditer(q)}
+    if len(named) >= 2 or EACH_QUARTER.search(q):
+        return 8 if any(re.match(r"fy", p) and not re.search(r"q", p) for p in named) and len(named) >= 2 else 4
+    return 0
+
+
 def budget_for(question: str, companies: int = 0) -> Budget:
     return HEAVY if heavy(question, companies) else normal()
 
@@ -145,10 +165,11 @@ FinLit's pages (task #218: answer as the website does, from the page that shows 
 - Superinvestor portfolios (named investors holding 1% or more): get_superinvestors.
 - Equity portfolio, mutual fund portfolio, watchlists (the member's own): get_my_portfolio, get_my_funds, get_my_watchlists.
 - India economy (inflation, GDP, IIP, jobs, RBI rates, rupee, reserves, crude): get_india_economy.
-- FII & DII flows: get_fii_dii_flows. Results calendar and quarter results: get_results_calendar, get_quarter_results.
+- FII & DII flows: get_fii_dii_flows. Quote its month and period totals as given, each with its source (NSE provisional or NSDL), 'cash market only' and its dates; never add up the days yourself. Results calendar and quarter results: get_results_calendar, get_quarter_results.
 - Glossary (what a term means, in FinLit's words): lookup_glossary. Insights & blog: get_insights_and_blogs.
 - News & filings and Documents (announcements, results filings, annual reports, investor presentations, call transcripts): get_news_and_filings.
 - What a company's investor presentation, earnings-call transcript, annual report or results filing says (also its own guidance, plans, capex, order book, segments, what management said on the call, its strategy and risks): read_company_document, with the document and the period asked. When its result is already in the conversation, answer from it. Quote what it says with the document, the page number, the date it was filed and its link; for a call, name the speaker as the page shows it, and never present an analyst's question as management's view. For a quarter's numbers use FinLit's own results and name the filing as their source. When read_company_document returned the document's text, never say you cannot open or access it.
+- A company's documents over several quarters or years (how guidance, margins, a segment or management's words moved; guidance against what was delivered; the last N quarters; the same measure for several companies): search_company_filings with the query, once per company (8 quarters of results filings, presentations and transcripts, plus annual reports and investor-day decks), then read_company_document with a period for more of one document. Give each quarter from its own document, with the page and the date it was filed, and say plainly which quarters FinLit holds no document for.
 - Discovery (companies by the themes their investor presentations talk about: AI, defence, solar, batteries, data centres, EV, nuclear, drones ...): get_discovery. Say that a keyword mention alone is not proof of a material business.
 - Use FinLit's page before the web for anything one of these pages shows. Name the page in plain words when it helps ("FinLit's India economy page shows ...").
 
@@ -161,6 +182,7 @@ Answer every question (founder, 18 Nov 2026)
 
 A question about a company (the owner, 19 Nov 2026): the order of sources
 - Answer from these sources in this order: (1) the company's investor presentation, (2) its results (the results filing, with FinLit's results figures), (3) its earnings calls (the call transcript), (4) news and the web pages of the team's directory (Moneycontrol first), (5) FinLit's company report (the company card, its sections, FinLit Prism), (6) any other FinLit page.
+- Before saying a company's document does not give a figure, read the investor presentation, the results filing and the call transcript of that period (read_company_document, with the question) and look at each one's termsOnPages: a page listed there names it, so read it and give the figure.
 - The company's own documents are read before you start and come with the question (read_company_document results). Lead with what they say, then the results, then the call, then the news, then FinLit's reading. Add the web and FinLit's pages for what the documents do not hold.
 - A filing that is only a covering letter (the tool says coverLetterOnly) is not the presentation: never quote it or call it the presentation. Say in a short clause that the exchange filing held only the covering letter, and use the results filing, the call transcript and the web instead.
 - Never send the member to "go and check" or "look for" a figure you were able to read: give the figure, with its source and date.

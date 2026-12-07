@@ -34,6 +34,14 @@ AMFI (no daily equity flow), `archives.nseindia.com` other paths (no cash-market
 * NSDL's daily figures are provisional and revised; the job re-reads the current and previous month nightly. Rows with a net that is not
   purchases minus sales, out-of-range amounts or future dates are left out at publish time.
 * No number is ever estimated; unavailable = null and `sources[]` says so.
+* **Source and basis of every figure (task #564).** A day's side is the exchange's provisional report (`src: "nse"`, NSE, BSE and MSEI together, by
+  trade date; only the latest session is published, so it replaces NSDL's figure for that day), NSDL's stock-exchange route (`src: "nsdl"`, by
+  reporting date) or typed in (`src: "manual"`). Every total (`periods[]`, `periods[].common`, `monthly[]`, `yearly[]`, `last30`, `streaks.*`) carries
+  `basis`: `{from, to, market: "cash", fii: {sessions: {nse, nsdl, manual}, text}, dii: {...}}`; a total over more than one source says "Mixed sources"
+  and that it matches neither publisher's own figure. The payload's `basis` has the market wording (cash market only, IPO/QIP buying not included, so it
+  differs from NSDL's monthly FPI equity figure) and what each source measures. The page shows the source under every total and beside every day, and the
+  CSV has an FII source and a DII source column. FinLit AI's `get_fii_dii_flows` returns `monthly` (last 13) and `periods` with their basis and is told to
+  quote them, never to add up days itself.
 
 ## Running
 * `python -m finlit.worker refresh-flows [--full] [--only fii dii oi nifty] [--max-age-hours N]`. The first run loads the missing months of FPI

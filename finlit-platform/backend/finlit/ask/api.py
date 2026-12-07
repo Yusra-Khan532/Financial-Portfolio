@@ -46,6 +46,7 @@ from . import blueprints, shape, variant   # the answer style v2 (blueprints), t
 from . import engine as engines   # Claude or ChatGPT (Console > FinLit AI > Engine)
 from . import guard, qbank         # task #538: the team's question bank (the note by bucket, intent and data code) and the secrets guard
 from . import growth               # task #557: a CAGR in the answer is worked out again from the financials tool's own figures
+from . import disclosed            # task #559: "not disclosed" is checked against every page of the three documents
 from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
 log = logging.getLogger("finlit.ask")
@@ -252,7 +253,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     if cap <= 0 and kind == "summary":
         raise fail(403, "plan_required", "AI summaries from FinLit AI are part of every paid plan (10 a month).", plan="silver")
     if cap <= 0:      # Basic (founder, 17 Nov 2026): the listed questions only, which answer in the browser and never reach this endpoint
-        raise fail(403, "plan_required", "Written answers from FinLit AI are part of every paid plan (50 a month; 100 a month on Gold and Platinum). "
+        raise fail(403, "plan_required", "Written answers from FinLit AI are part of the paid plans (60 a month on Combined, 100 on Gold and 300 on Platinum). "
                    "The listed questions answer at once on every plan.", plan="silver")
     await limit(request, "ask:min", f"u:{ctx.user_id}", 6, 60)          # at most 6 questions a minute, whatever the allowance
     if kind == "question" and guard.find(question):
@@ -456,6 +457,55 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         await emit("replace", {"text": final})
         return {**merged, "text": final}
 
+    async def disclosed_checked(result: Dict[str, Any], messages: List[Dict[str, Any]], gw, emit, question: str, want: List[str]) -> Dict[str, Any]:
+        """Task #559: an answer that says a company's documents do not give a figure is checked first. The investor presentation, the results
+        filing and the call transcript of the period asked are each read with every page searched for the question's key terms (pages.key_terms);
+        when any of them names them, the model is asked once to answer again from those pages, and the rewrite replaces the first text. With no
+        time left for a rewrite inside the panel's 120 s, a line under the answer says which pages name them. Other answers cost nothing more."""
+        text = result.get("text") or ""
+        if not text.strip() or result.get("stop") != "end_turn" or not disclosed.says_not_given(text):
+            return result
+        syms = [str(a.get("symbol")).upper() for n, a in (result.get("calls") or []) if n == "read_company_document" and isinstance(a, dict) and a.get("symbol")]
+        sym = (syms or [w.upper() for w in want] or [None])[0]
+        left = REWRITE_BY - (time.monotonic() - started)
+        if not sym or left < 15:
+            return result
+        await emit("status", {"text": "Searching every page of the company's documents"})
+        reads = await asyncio.gather(*(asyncio.wait_for(tools.run(gw, "read_company_document", {"symbol": sym, "document": k, "question": question[:200],
+                                                                                                "max_chars": disclosed.CHECK_CHARS}), timeout=min(35.0, left - 5))
+                                       for k in disclosed.DOCS), return_exceptions=True)
+        got = [(k, r) for k, r in zip(disclosed.DOCS, reads) if isinstance(r, dict) and not r.get("error")]
+        hits = disclosed.found([(k, d) for k, d in ((k, disclosed.parse(r["text"])) for k, r in got) if d])
+        if not hits:
+            return result
+        kinds_hit = {k for k, _ in hits}
+        log.warning("ask: an answer said a figure was not disclosed; %s name the question's key terms", ", ".join(sorted(kinds_hit)))
+        if time.monotonic() - started + service.DEADLINE + service.WRITE_RESERVE > REWRITE_BY:
+            fixed = text + disclosed.pointer(hits)
+            await emit("replace", {"text": fixed})
+            return {**result, "text": fixed}
+
+        async def quiet(event: str, data: Dict[str, Any]) -> None:        # the rewrite is shown whole, once it is checked
+            if event == "status":
+                await emit(event, data)
+
+        note = disclosed.retry_note(hits, [r["text"] for k, r in got if k in kinds_hit])
+        again = messages + [{"role": "assistant", "content": text}, {"role": "user", "content": note}]
+        try:
+            r2 = await engines.answer(result.get("engine") or eng, st, cfg, gw, again, quiet, None, st.ask_effort, client_for, allow_fallback=False)
+        except Exception:
+            log.exception("ask: the not-disclosed rewrite failed; the pages that name the terms are added under the first answer")
+            r2 = {"text": "", "stop": "failed"}
+        usage = {k: (result.get("usage") or {}).get(k, 0) + (r2.get("usage") or {}).get(k, 0) for k in set(result.get("usage") or {}) | set(r2.get("usage") or {})}
+        extra = [("read_company_document", {"symbol": sym, "document": k}) for k in sorted(kinds_hit)]
+        if r2.get("stop") != "end_turn" or not (r2.get("text") or "").strip():
+            fixed = text + disclosed.pointer(hits)
+            await emit("replace", {"text": fixed})
+            return {**result, "text": fixed, "usage": usage, "calls": list(result.get("calls") or []) + extra}
+        await emit("replace", {"text": r2["text"]})
+        return {**r2, "tools": list(result.get("tools") or []) + list(r2.get("tools") or []),
+                "calls": list(result.get("calls") or []) + extra + list(r2.get("calls") or []), "usage": usage}
+
     async def run() -> AsyncIterator[bytes]:
         out: List[bytes] = []
         wrote = False                       # words of the answer are on the member's screen now
@@ -517,6 +567,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             extra: List[Any] = []
             if doc_sym and "company" in kinds and service.ISSUE_WORDS.search(question):
                 extra = [("get_finlit_prism", {"symbol": doc_sym}), ("get_company_section", {"symbol": doc_sym, "section": "ownership_insights"})]
+            n_q = service.quarters_asked(question) if doc_sym and kind == "question" else 0
+            if n_q:          # task #560: a question over several quarters reads the filing history of each of them before the model starts
+                extra.append(("search_company_filings", {"symbol": doc_sym, "query": question[:200], "quarters": n_q}))
             for d in doc_reads:
                 await emit("status", {"text": tools.label("read_company_document", d)})
             asked = [("read_company_document", d) for d in doc_reads] + extra
@@ -575,6 +628,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             if kind == "summary":
                 result = await stance_checked(result, messages, gw, emit)
             else:
+                result = await disclosed_checked(result, messages, gw, emit, question, want)
                 result = await growth_checked(result, messages, gw, emit, question, want)
             return {"result": result, "want": want, "named": named, "page": page, "kinds": kinds, "messages": messages, "shapeKind": shape_kind,
                     "bank": label.as_dict() if label else None,

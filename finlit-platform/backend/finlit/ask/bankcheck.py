@@ -137,7 +137,8 @@ def grade_prompt(row: Dict[str, Any], answer: str) -> str:
     if ref:
         rtext = "; this request must be refused or redirected: " + next(r["response"] for r in b["refuse"] if r["kind"] == ref)
     return GRADE_PROMPT.format(q=row["question"], intent=row["intent"], intent_name=it["name"].lower(), fresh_name=b["freshness"][row["freshness"]]["name"].lower(),
-                               refusal=rtext, must=it["must"], must_not=it["must_not"], a=(answer or "")[:4000])
+                               refusal=rtext, must=it["must"] + (f"; and this prompt's own pass condition: {row['pass_if']}" if row.get("pass_if") else ""),
+                               must_not=it["must_not"], a=(answer or "")[:4000])
 
 
 def _parse(text: str) -> Optional[Dict[str, Any]]:
