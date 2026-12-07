@@ -621,6 +621,27 @@ so a page from the wrong quarter or the wrong company never reaches an answer.
 - **The retrieval test** gains a `funnel` mode: the company (and any kind or period) read from the generated question, nothing given.
 - Tests: `backend/tests/test_ask_618.py`.
 
+## A page-cited article for every company document (task #620, the owner, 7 Dec 2026)
+
+The owner: "read this very deep and briefly and understand deeply how its working" (Multibagg's "LLM articles from long documents") and "what
+about multibagg next steps". Multibagg writes, once per document when it arrives, a structured article from a long filing, every line tied to its
+page, and answers from those articles.
+
+- **Written once per document** (`ask/articles.py`, migration 197 `doc_articles`, the `doc-articles` job): fixed sections by the kind of
+  document (SECTIONS: a results filing's headline figures, segments, one-offs, balance sheet, auditor and board decisions; a call transcript's
+  guidance, demand, margins, capex, segments, notable questions and risks; a presentation's highlights, figures, KPIs, guidance and strategy; an
+  annual report's businesses, figures, strategy, risks, related parties, contingent liabilities, auditor and governance). A long document gives
+  the writer its first three pages and then its most informative pages (figures and reporting words), in page order, up to about 40,000 tokens.
+- **Checked before it is kept**: every point's word-for-word quote must be on its page (the company brief's normalising: quotes, dashes, spaces
+  inside numbers); a quote on another page moves the point there; a quote on no page drops the point; every figure the point states must be
+  printed on its page (a figure the model worked out or misread is dropped: numeric verification at write time); advice words drop the point.
+  What was kept, moved and dropped (and why) is in `checks`.
+- **Cost and caps**: the newest documents first; `DOC_ARTICLES_PER_DAY` (150) and `DOC_ARTICLES_USD_PER_DAY` ($5) a day (IST); the cost of
+  each article kept (`cost_micro`); `DOC_ARTICLE_MODEL` changes the writer; without `ANTHROPIC_API_KEY` nothing is written.
+- **FinLit AI reads them first**: `search_documents` returns `articles`, the checked article of the (up to two) documents its best pages come
+  from, as section, point and page; the model cites a point like a page.
+- Tests: `backend/tests/test_ask_620.py`.
+
 ## FinLit AI reads every FinLit page (task #614, the owner, 7 Dec 2026)
 
 The owner: "our finlit AI not covering lot of pages on our website also as i tested now it didn't even read result page ... please solve these kind

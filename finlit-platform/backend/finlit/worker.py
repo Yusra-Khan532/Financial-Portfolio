@@ -1209,6 +1209,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_di = sub.add_parser("index-documents", help="FinLit AI's document search (task #615; finlit/ask/passages.py): passages of every kept document, then their meaning (Perplexity embeddings)")
     p_di.add_argument("--limit", type=int, default=400, help="documents indexed and embedded in this run")
     p_di.add_argument("--max-minutes", type=float, default=25.0, help="stop after this many minutes; the next run continues")
+    p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
+    p_da.add_argument("--limit", type=int, default=60, help="documents written in this run")
+    p_da.add_argument("--max-minutes", type=float, default=25.0, help="start no new article after this many minutes; the next run continues")
     p_de = sub.add_parser("eval-doc-search", help="the document search's retrieval test (task #615): questions written for sampled pages, then how often the search finds that page")
     p_de.add_argument("--sample", type=int, default=60, help="pages tested")
     p_oi = sub.add_parser("refresh-ownership", help="nightly: ownership insights of every company (docs/OWNERSHIP.md): a row from the stored shareholding, then the premium filing details (shareholders, pledge, share count, lock-in, named holders) for the companies that lack them, bounded")
@@ -2071,6 +2074,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .ask import passages
             from .mf import record_run
             res = await passages.run(store, getattr(settings, "perplexity_api_key", ""), max_minutes=args.max_minutes, limit=args.limit)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "write-doc-articles":
+            from .ask import articles
+            from .mf import record_run
+            res = await articles.run(store, settings.anthropic_api_key, max_minutes=args.max_minutes, limit=args.limit)
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0
