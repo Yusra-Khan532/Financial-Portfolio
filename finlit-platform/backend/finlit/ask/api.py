@@ -567,6 +567,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             extra: List[Any] = []
             if doc_sym and "company" in kinds and service.ISSUE_WORDS.search(question):
                 extra = [("get_finlit_prism", {"symbol": doc_sym}), ("get_company_section", {"symbol": doc_sym, "section": "ownership_insights"})]
+            n_q = service.quarters_asked(question) if doc_sym and kind == "question" else 0
+            if n_q:          # task #560: a question over several quarters reads the filing history of each of them before the model starts
+                extra.append(("search_company_filings", {"symbol": doc_sym, "query": question[:200], "quarters": n_q}))
             for d in doc_reads:
                 await emit("status", {"text": tools.label("read_company_document", d)})
             asked = [("read_company_document", d) for d in doc_reads] + extra

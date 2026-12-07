@@ -221,7 +221,7 @@ async def test_the_tool_turns_conditions_into_the_routes_where():
 
 def test_the_tool_is_in_the_ai_list_with_its_label():
     names = [d["name"] for d in T.definitions()]
-    assert names.index("screen_shareholding") == names.index("get_sector_rotation") + 1
+    assert names.index("get_sector_rotation") < names.index("screen_shareholding") < names.index("search_stocks")   # after the sector tools, before the MCP tools
     assert T.label("screen_shareholding", {"index": "Nifty 50"}) == "Screening the index by shareholding"
 
 

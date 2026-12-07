@@ -167,7 +167,7 @@ def off_company(question: str) -> bool:
 # ------------------------------------------------------------------------------------------------ 2. where each kind is answered from
 ROUTES: Dict[str, Dict[str, object]] = {
     "company": {"label": "a company",
-                "finlit": ["read_company_document", "get_company_card", "get_company_section", "get_finlit_prism"],
+                "finlit": ["read_company_document", "search_company_filings", "get_company_card", "get_company_section", "get_finlit_prism"],
                 "sites": COMPANY_SITES},
     "economy": {"label": "the economy",
                 "finlit": ["get_india_economy"],
