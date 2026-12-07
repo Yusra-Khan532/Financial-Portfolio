@@ -157,11 +157,11 @@ def test_freshness_judges_the_store():
 
 # ------------------------------------------------------------------------------------------------ the store, filled and read
 def _transport(calls, answers=None):
-    """Every host answers 503, except the URLs given (path or host -> body)."""
+    """Every host answers 503, except the requests given ((exact host, a part of the path or query) -> body). `calls` gets each request's host."""
     async def h(req: httpx.Request):
         calls.append(req.url.host)
-        for k, body in (answers or {}).items():
-            if k in str(req.url):
+        for (host, part), body in (answers or {}).items():
+            if req.url.host == host and (part in req.url.path or part in req.url.query.decode()):
                 return httpx.Response(200, text=body) if isinstance(body, str) else httpx.Response(200, json=body)
         return httpx.Response(503)
     return httpx.MockTransport(h)
@@ -202,14 +202,15 @@ async def test_the_job_fills_the_store_with_every_row_and_the_page_shows_them(ap
         await _clean(conn, st.redis)
         await _seed_macro(conn, now - timedelta(hours=1))
     eod = [{"date": d.isoformat(), "close": 900.0 + i} for i, d in enumerate(RDAYS)]
-    answers = {"id=SP500": _fred_csv("SP500", 7400), "id=NASDAQCOM": _fred_csv("NASDAQCOM", 24000), "id=DJIA": _fred_csv("DJIA", 50000),
-               "id=NIKKEI225": _fred_csv("NIKKEI225", 59000), "id=DEXINUS": _fred_csv("DEXINUS", 88),
-               "eod/GDAXI.INDX": eod, "eod/FCHI.INDX": eod, "eod/HSI.INDX": eod, "eod/SSEC.INDX": eod, "eod/XAUUSD.FOREX": eod, "eod/ISF.LSE": eod}
+    fred, eodhd = "fred.stlouisfed.org", "eodhd.com"
+    answers = {(fred, "id=SP500"): _fred_csv("SP500", 7400), (fred, "id=NASDAQCOM"): _fred_csv("NASDAQCOM", 24000),
+               (fred, "id=DJIA"): _fred_csv("DJIA", 50000), (fred, "id=NIKKEI225"): _fred_csv("NIKKEI225", 59000),
+               (fred, "id=DEXINUS"): _fred_csv("DEXINUS", 88),
+               **{(eodhd, f"/eod/{code}"): eod for code in ("GDAXI.INDX", "FCHI.INDX", "HSI.INDX", "SSEC.INDX", "XAUUSD.FOREX", "ISF.LSE")}}
     calls: list = []
     async with httpx.AsyncClient(transport=_transport(calls, answers)) as c:
         out = await wm.refresh(st, client=c, now=now, env={"EODHD_API_KEY": "k", "TWELVEDATA_API_KEY": ""})
-    assert out["asked"] == [] and "www.federalreserve.gov" not in calls                     # the official series were fetched an hour ago
-    assert set(calls) == {"fred.stlouisfed.org", "eodhd.com"} and out["status"] == "ok", out
+    assert out["asked"] == [] and set(calls) == {fred, eodhd} and out["status"] == "ok", out   # the official series were fetched an hour ago
     async with st.pool.acquire() as conn:
         rows = {(r["symbol"], r["date"], r["source"]): r for r in await conn.fetch("SELECT * FROM world_quotes_daily")}
     r = rows[("us10y", LAST, "fed-h15")]
@@ -249,8 +250,8 @@ async def test_the_job_asks_only_for_series_not_fetched_lately_and_a_silent_sour
     async with httpx.AsyncClient(transport=_transport(calls)) as c:
         out = await wm.refresh(st, client=c, now=now, max_minutes=0.2, request_s=1.0, env={})
     assert set(out["asked"]) == {"brent", "us2y"}                              # us2y has no fetch time (stored before Part 1)
-    assert set(calls) <= {"www.eia.gov", "www.federalreserve.gov", "home.treasury.gov", "fred.stlouisfed.org"} and "www.eia.gov" in calls
-    assert "eodhd.com" not in calls and "api.twelvedata.com" not in calls     # no key: the market-data feeds are not asked
+    hosts = set(calls)                                                         # each request's parsed host (httpx.URL.host), compared exactly
+    assert {"www.eia.gov"} <= hosts <= {"www.eia.gov", "www.federalreserve.gov", "home.treasury.gov", "fred.stlouisfed.org"}   # no key: the market-data feeds are not asked
     assert out["status"] == "partial" and {"brent", "us2y", "sp500"} <= set(out["failed"]) and "brent" in out["stored"]   # what is held keeps serving
     assert out["marketWhy"]["dax"] == "Not connected yet: this series needs a market-data key on the server (EODHD or Twelve Data)."
     assert "dax" not in out["failed"]                                         # a key not set is not a failure of the run
