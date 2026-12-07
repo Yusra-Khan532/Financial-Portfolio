@@ -197,7 +197,7 @@ def test_the_answer_links_the_sector_pages():
 # Task #349 PR 5: adding the two tools changed the tool list once (deliberately). Task #410 changed it once more (the sector tool says "on the paid plans",
 # not "on Silver"). Bulk & Block Deals (27 Nov 2026) added get_bulk_block_deals. Task #495 follow-up (4 Dec 2026): the Discover tool's themes are the 35
 # of the Extended directory (a company can be placed in any of them). This is its hash now; it must be the same for every question.
-TOOLS_SHA256 = "ad1b77cbcb12f0a5027b68f22af8d4540625383b84c8589f23bc88ef3a998bd9"   # task #564 (PR #1297): get_fii_dii_flows gives NSDL figures by trade date, labelled month and period totals, a month's days and the month check against NSE; was 98812dfb… (task #561: screen_shareholding), d44de85b… (task #560), 68457827… (PR #1295), 8c90f4d2… (task #537), ed9b392f…
+TOOLS_SHA256 = "4d2d97eea56ed7576f970c1c1cd6b6588860ad189ca74bc2afb15bdc18b79661"   # task #564 (PR #1297): get_fii_dii_flows gives NSDL figures by trade date, labelled month and period totals, a month's days and the month check against NSE; was ad464402… (task #563: get_market_series, portfolio_risk), 98812dfb… (task #561: screen_shareholding), d44de85b… (task #560), 68457827… (PR #1295), 8c90f4d2… (task #537), ed9b392f…
 
 
 def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():

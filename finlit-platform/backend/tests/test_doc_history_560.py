@@ -150,14 +150,18 @@ SYMS = ["ZZH560A", "ZZH560B"]
 
 
 class FakeFetcher:
-    def __init__(self, files: Dict[str, bytes], broken: tuple = (), nse: Any = None):
+    def __init__(self, files: Dict[str, bytes], broken: tuple = (), nse: Any = None, refuse: Any = None):
         self.files, self.broken, self.nse, self.requests, self.asked = files, broken, nse, 0, []
+        self.refuse = refuse or {}            # link (or host) -> the refusal it raises
 
     async def pdf(self, link: str, cap: Any = None) -> bytes:
         self.requests += 1
         self.asked.append(link)
         if link in self.broken:
             raise TR.FetchFailed("HTTP 404")
+        why = self.refuse.get(link) or self.refuse.get(link.split("/")[2])
+        if why:
+            raise TR.Blocked(why)
         return self.files[link]
 
     async def nse_announcements(self, symbol: str, since: date, until: date) -> List[dict]:
@@ -380,4 +384,46 @@ async def test_a_period_holds_at_most_two_filings_of_a_kind_the_newest(store):  
             got = sorted(r["link"] for r in await conn.fetch("SELECT link FROM doc_history WHERE symbol = $1", SYMS[0]))
         assert got == ["https://x/zz560cap0.pdf", "https://x/zz560cap1.pdf"]
     finally:
+        await _clean(store)
+
+
+@pg
+async def test_a_refusal_leaves_only_that_host_or_that_file_and_the_run_reads_on(store, monkeypatch):  # noqa: F811
+    """Live 7 Dec 2026: NSE's archive refused robots.txt once and the first run ended after one file. robots.txt refused leaves that host for the
+    run (its files stay pending, not blamed); a refused file is failed (asked again in 3 days) and the next file of the host is still asked."""
+    await _clean(store)
+
+    async def uni(conn, n):
+        return list(SYMS)
+    monkeypatch.setattr(DH, "universe", uni)
+    monkeypatch.setattr("finlit.jobs.resources.disk_percent", lambda path="/": 50.0)
+    nse = [f"https://nsearchives.nseindia.com/corporate/zz560r{k}.pdf" for k in range(3)]
+    bse = [f"https://www.bseindia.com/xml-data/corpfiling/AttachLive/zz560r{k}.pdf" for k in range(2)]
+    try:
+        async with store.pool.acquire() as conn:
+            for k, link in enumerate(nse + bse):
+                await conn.execute("INSERT INTO doc_history (link, symbol, kind, title, filed, fy, quarter, source) VALUES "
+                                   "($1, $2, 'Call transcript', 'Transcript', current_date - $3::int, 2027, 2, 'feed')", link, SYMS[k % 2], 5 + k)
+        files = {link: make_pdf([["Earnings call"], ["CFO: margin 9%"]]) for link in nse + bse}
+        f = FakeFetcher(files, refuse={"nsearchives.nseindia.com": "robots.txt refused (403)"})
+        rep = await DH.run(store, fetcher=f, max_minutes=5, gap_s=0)
+        assert rep["kept"] == 2 and list(rep["hostsLeft"]) == ["nsearchives.nseindia.com"] and rep["stoppedBecause"] is None
+        async with store.pool.acquire() as conn:
+            states = {r["link"]: r["state"] for r in await conn.fetch("SELECT link, state FROM doc_history WHERE symbol = ANY($1::text[])", SYMS)}
+        assert all(states[x] == "pending" for x in nse) and all(states[x] == "kept" for x in bse)     # NSE's files are not blamed
+
+        f2 = FakeFetcher(files, refuse={nse[0]: "nsearchives.nseindia.com refused the request (403)"})   # one file refused, the next ones read
+        rep2 = await DH.run(store, fetcher=f2, max_minutes=5, gap_s=0)
+        assert rep2["refused"] == 1 and rep2["kept"] == 2 and not rep2.get("hostsLeft")
+        async with store.pool.acquire() as conn:
+            assert await conn.fetchval("SELECT state FROM doc_history WHERE link = $1", nse[0]) == "failed"
+            assert await conn.fetchval("SELECT count(*) FROM doc_history WHERE link = ANY($1::text[]) AND state = 'kept'", nse[1:]) == 2
+
+        f3 = FakeFetcher(files, refuse={"nsearchives.nseindia.com": "robots.txt refused (403)"})       # only NSE left, and it refuses: said so
+        async with store.pool.acquire() as conn:
+            await conn.execute("UPDATE doc_history SET state = 'pending', attempts = 0 WHERE link = ANY($1::text[])", nse)
+        rep3 = await DH.run(store, fetcher=f3, max_minutes=5, gap_s=0)
+        assert rep3["stoppedBecause"].startswith("every archive host refused this run")
+    finally:
+        DH._status_cache.clear()
         await _clean(store)

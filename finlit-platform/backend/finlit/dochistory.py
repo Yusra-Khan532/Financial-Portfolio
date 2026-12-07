@@ -57,6 +57,7 @@ FEED_BATCH = 50000                      # stored filings read at a time by the i
 RAW_BATCH = 8                          # stored weekly answers decompressed at a time
 NSE_LOOKUPS = 12                        # companies asked of NSE's announcement list a run (older quarters than the provider's year)
 NSE_EVERY_DAYS = 7
+HOST_REFUSALS = 5                       # filing_text.HOST_REFUSALS: an archive host is left for the run after this many files refused in a row
 MAX_PAGES = 120                         # ask/pages.MAX_PAGES_READ: FinLit AI reads at most this many pages of a document
 KINDS = ("Results filing", "Investor presentation", "Call transcript", "Annual report", "Investor day")
 RAW_PATHS = ("/corp-announcements", "/investor-call-transcripts")
@@ -361,6 +362,16 @@ async def _mark(store: Any, link: str, state: str, reason: Optional[str] = None,
                            link, state, reason, pages, chars, 1 if tried else 0)
 
 
+def _host(fetcher: Any, link: str) -> str:
+    """The archive host a link is fetched from (the fetcher's canonical address when it has one)."""
+    from urllib.parse import urlsplit
+    canon = getattr(fetcher, "canonical", None)
+    try:
+        return urlsplit(canon(link) if callable(canon) else link).hostname or ""
+    except Exception:
+        return urlsplit(link).hostname or ""
+
+
 async def read_one(store: Any, fetcher: Any, row: Dict[str, Any]) -> str:
     """One history filing: its kept text when FinLit already has it, else downloaded and kept. Returns the new state."""
     from .ask import docstore
@@ -377,7 +388,8 @@ async def read_one(store: Any, fetcher: Any, row: Dict[str, Any]) -> str:
         await _mark(store, link, "failed", str(e)[:200])
         return "failed"
     except Blocked as e:
-        await _mark(store, link, "failed", str(e)[:200])
+        if "robots.txt" not in str(e):          # this file refused (401/403): asked again after 3, 6 days; robots.txt is the host's word, not the file's
+            await _mark(store, link, "failed", str(e)[:200])
         raise
     pages = await asyncio.to_thread(extract_pages, pdf, MAX_PAGES)
     del pdf
@@ -429,7 +441,7 @@ async def nse_older(store: Any, fetcher: Any, symbols: List[str], today: date, c
 
 async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: Optional[List[str]] = None, fetcher: Any = None,
               top: Optional[int] = None, today: Optional[date] = None, gap_s: float = GAP_S) -> Dict[str, Any]:
-    from .earnings.transcripts import Blocked, BudgetSpent, Fetcher
+    from .earnings.transcripts import ARCHIVE_MIRROR, Blocked, BudgetSpent, Fetcher
     started = time.monotonic()
     deadline = started + max_minutes * 60
     today = today or date.today()
@@ -443,7 +455,9 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
         async with store.pool.acquire() as conn:
             await conn.execute("UPDATE doc_history SET state = 'skipped', reason = $2 WHERE state IN ('pending', 'failed') AND NOT (symbol = ANY($1::text[]))",
                                uni, f"no longer among the {n} largest companies")
-    rep: Dict[str, Any] = {"companies": len(uni), "read": 0, "kept": 0, "letters": 0, "scans": 0, "failed": 0, "fromKeptText": 0, "stoppedBecause": None}
+    rep: Dict[str, Any] = {"companies": len(uni), "read": 0, "kept": 0, "letters": 0, "scans": 0, "failed": 0, "fromKeptText": 0, "refused": 0, "stoppedBecause": None}
+    given_up: Dict[str, str] = {}               # archive hosts left for this run, with the reason
+    refusals: Dict[str, int] = {}               # files refused in a row, per host
     try:
         rep["index"] = await index(store, uni, today, started + max_minutes * 60 * 0.4)
     except Exception as e:                      # the index never stops the read of what is already found
@@ -475,11 +489,30 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
                     if stop:
                         rep["yielded"] = True
                         break
+                host = _host(f, row["link"])
+                if host in given_up:            # left for this run: the row stays as it is for the next run
+                    continue
                 try:
                     state = await read_one(store, f, row)
+                    refusals.pop(host, None)
                 except Blocked as e:
-                    stop = f"the exchange archive refused the server ({str(e)[:120]}); the next run tries again"
-                    break
+                    # Live 7 Dec 2026: NSE's archive refused robots.txt once and the whole run ended after one file. As filing_text does: robots.txt
+                    # refused leaves that host for this run (the file is not blamed); a refused file is kept as failed and the host is asked for the
+                    # next file, left only after HOST_REFUSALS refusals in a row. The other hosts (BSE's archive) are still read.
+                    msg = str(e)[:160]
+                    if "robots.txt" in msg:
+                        given_up[host] = msg
+                        continue
+                    blocked = getattr(f, "blocked", None)
+                    if isinstance(blocked, dict):
+                        for h in (host, ARCHIVE_MIRROR.get(host)):
+                            if h and "robots.txt" not in blocked.get(h, ""):
+                                blocked.pop(h, None)
+                    refusals[host] = refusals.get(host, 0) + 1
+                    rep["refused"] += 1
+                    if refusals[host] >= HOST_REFUSALS:
+                        given_up[host] = f"{host} refused {HOST_REFUSALS} files in a row ({msg})"
+                    state = "failed"
                 except BudgetSpent:
                     stop = "the run's request budget is spent; the next run continues"
                     break
@@ -493,6 +526,10 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
                     print(json.dumps({"progress": {k: rep[k] for k in ("read", "kept", "letters", "scans", "failed")}}), flush=True)
                 if gap_s and own:
                     await asyncio.sleep(gap_s)
+            if given_up:
+                rep["hostsLeft"] = given_up
+                if stop is None and len(given_up) >= len({_host(f, r["link"]) for r in todo}):
+                    stop = "every archive host refused this run (" + "; ".join(given_up.values())[:200] + "); the next run tries again"
             if stop is None and time.monotonic() < deadline and not symbols:
                 async with store.pool.acquire() as conn:
                     cur = await _meta(conn, META_CURSOR)
@@ -586,7 +623,7 @@ async def status(store: Any, today: Optional[date] = None) -> Dict[str, Any]:
                                    "announcement list, asked a few companies a night" + (f" (last answer: refused, {nse.get('refused')})" if nse.get("refused") else "")
                                    + ". The history fills to 8 quarters as new filings are kept: nothing is removed before it is 8 quarters old.")},
         "lastRun": {k: last.get(k) for k in ("at", "minutes", "read", "kept", "letters", "scans", "failed", "todo", "requests", "stoppedBecause", "yielded",
-                                             "storeMb", "nseAsked", "nseRefused")} if last else None,
+                                             "storeMb", "nseAsked", "nseRefused", "refused", "hostsLeft")} if last else None,
         "lastIndex": (last or {}).get("index"),
         "rules": {"hours": "starts only 21:30 to 08:30 IST, and at weekends", "lane": "the last bulk job; ends its run at once when another job or a deploy "
                   "waits for it", "pace": "one request at a time with a pause, robots.txt obeyed", "diskStopPercent": DISK_STOP_PERCENT,
