@@ -415,6 +415,13 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
         log.warning("fund-house months fact failed: %s", type(exc).__name__)
         f["fund_houses"] = None
     f["expected"] = expected
+    try:   # Global Desk Part 24: the results of each offloaded task (the run ledger)
+        from ..world.offload.ledger import freshness_facts
+        async with store.pool.acquire() as conn:
+            f["offload"] = await freshness_facts(conn)
+    except Exception as exc:     # the freshness report never breaks on one fact
+        log.warning("offload fact failed: %s", type(exc).__name__)
+        f["offload"] = None
     try:
         raw = await store.redis.get("prism:tech:target")
         got = json.loads(raw) if raw else None
@@ -492,6 +499,9 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     ticker = judge_quotes(f.get("listing_newest"), now, f.get("found_target"), exp)
     ticker.key, ticker.label = "ticker", "Ticker quotes"
     ds.append(ticker)
+    if f.get("offload"):   # Global Desk Part 24: offloaded results (a failed run keeps the previous results and makes the dataset late at once)
+        from ..world.offload.ledger import judge as judge_offload
+        ds.extend(judge_offload(f["offload"], now))
     sysd = judge_system(disk if disk is not None else disk_percent(), f.get("db_mb"))
     return assemble(ds, sysd, credentials or [], now)
 
