@@ -1294,6 +1294,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_ww.add_argument("--max-minutes", type=float, default=3.0, help="ask no new source after this long; the sources not reached are due first next run")
     p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
     p_we.add_argument("--max-minutes", type=float, default=12.0, help="no new Wikidata batch and no GDELT step after this long; what was not reached goes first next night")
+    p_wg = sub.add_parser("refresh-world-gdelt", help="every 15 minutes: GDELT coverage and tone; GDELT's 15-minute GKG files (English and translingual) streamed, each article linked to the Global Desk's entities and drivers, articles, outlets and tone per entity, driver and IST day; the DOC API's 90-day context for two drivers a run (world/coverage.py; docs/WORLD.md Part 5)")
+    p_wg.add_argument("--max-minutes", type=float, default=5.0, help="no new file and no DOC API call after this long; files not reached go first next run")
     p_ac = sub.add_parser("run-ai-canary", help="daily: the AI router's canary, a small fixed set through each enabled provider, one batched call each; a provider whose score drops is demoted (ai/canary.py; docs/WORLD.md Part 23)")
     p_ac.add_argument("--max-minutes", type=float, default=4.0, help="ask no new provider after this long; the run is recorded with what it has")
     p_od = sub.add_parser("offload-dispatch", help="every 30 minutes: Global Desk offloaded compute; sends each offloaded task to its free runner in the NIGHT window (GitHub workflow_dispatch), expires runs past their deadline, runs the reduced version on the server when a runner did not deliver (world/offload/dispatch.py; docs/WORLD.md Part 24)")
@@ -1304,6 +1306,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_gc.add_argument("--max-minutes", type=float, default=2.0, help="the whole run's deadline: nothing more is asked after this long, what came is saved (each request has 15 s)")
     p_wm = sub.add_parser("refresh-world-markets", help="every hour: the Global Desk's world data store (world_quotes_daily): the official series not fetched in the last 3 hours (world/series.py), the FBIL rupee and the market feeds (FRED index series, Twelve Data, EODHD; world/quotes.py) not fetched in the last 45 minutes, each day under its register source (world/markets.py; docs/WORLD.md Part 1)")
     p_wm.add_argument("--max-minutes", type=float, default=2.0, help="the fetch's deadline: nothing more is asked after this long, what came is stored (each request has 15 s)")
+    p_wg = sub.add_parser("refresh-world-gauges", help="every hour: FinLit-computed gauges (Global Desk Part 26, world/gauges.py): reads the inputs that are due (Yahoo Finance every run; ECB, Bank of England, Bank of Japan, IMF PortWatch and Drewry twice a day; the World Bank Pink Sheet once a day) into world_quotes_daily, then works out every gauge with its inputs into world_gauges (docs/WORLD.md Part 26)")
+    p_wg.add_argument("--max-minutes", type=float, default=3.0, help="the fetch's deadline: nothing more is asked after this long, what came is stored and the gauges are worked out")
     p_wc = sub.add_parser("refresh-world-calendar", help="twice a day and in each release's 35-minute window: the Global Desk's economic calendar (econ_events): Nasdaq's economic calendar, the Fed, ECB and Bank of Japan meeting pages, the Cleveland Fed's inflation nowcast (world/calendar.py; docs/WORLD.md Part 8)")
     p_wc.add_argument("--max-minutes", type=float, default=3.0, help="nothing more is asked after this long; what came is stored")
     p_wc.add_argument("--full", action="store_true", help="do the full read now (Nasdaq's 15 days, the meeting pages and the nowcast when they are due)")
@@ -1666,6 +1670,26 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
             await record_run(store, args.cmd, result)
             print(result)
+            return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-gdelt":
+            from .world import coverage as world_coverage
+            from .mf import record_run
+            try:
+                result = await world_coverage.run(store, max_minutes=args.max_minutes)
+            except Exception as e:      # the database itself: GDELT not answering is recorded on its source rows, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print({k: v for k, v in result.items() if k != "lanes"}, {k: (v.get("status"), v.get("files")) for k, v in (result.get("lanes") or {}).items()})
+            return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-gauges":
+            from .world import gauges as world_gauges
+            from .mf import record_run
+            try:
+                result = await world_gauges.refresh(store, max_minutes=args.max_minutes)
+            except Exception as e:      # the database itself: a source not answering is a reason in the result, never an exception
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print({k: v for k, v in result.items() if k != "why"})
             return 0 if result["status"] in ("ok", "partial") else 1
         if args.cmd == "refresh-world-calendar":
             from .world import calendar as world_calendar

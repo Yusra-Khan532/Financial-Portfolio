@@ -95,6 +95,7 @@ export const MENU: MenuGroup[] = [
     // Task #568 (the owner, 7 Dec 2026: "We want to put the global desk sources here in this market option"): the Global Desk's public Sources page
     // (docs/WORLD.md, Part 0) as the group's last row; New for 14 days. The World menu group itself still comes with Part 6 (decision D11).
     i("/world/sources", "Global Desk sources", "Where FinLit's world news and market data come from, and how often each is read", "globe", { added: "2026-12-07" }),
+    i("/world/gauges", "FinLit gauges", "Overnight India, the dollar, import prices, shipping lanes and Nifty volatility, worked out with their inputs", "gauge", { added: "2026-12-07" }),   // task #581 (Part 26)
   ] },
   { id: "news", title: "Results, IPO & news", line: "Who reports when, the latest results, IPO and filings", short: "News", icon: "bell", items: [
     i("/results", "Results", "Who reports when, how each industry did, every company’s results", "calendar", { end: true }),   // task #330: one page

@@ -124,7 +124,8 @@ export function SourceDetails({ s, topic }: { s: WorldSource; topic?: WorldTopic
 }
 
 // ------------------------------------------------------------------------------------------------ by topic: one card per topic with its backup chain
-export function TopicCard({ t, srcs, area, match }: { t: WorldTopic; srcs: WorldSource[]; area?: WorldArea; match: (s: WorldSource) => boolean }) {
+/** A topic with its backup chain; `extra` is shown under the chain across the full width (Part 5: the coverage-and-tone strip). */
+export function TopicCard({ t, srcs, area, match, extra }: { t: WorldTopic; srcs: WorldSource[]; area?: WorldArea; match: (s: WorldSource) => boolean; extra?: ReactNode }) {
   const [open, setOpen] = useState<string | null>(null);
   const serving = srcs.find((s) => s.id === t.serving) || srcs.find((s) => s.inUse);
   const live = srcs.some((s) => s.status === "active");
@@ -134,7 +135,7 @@ export function TopicCard({ t, srcs, area, match }: { t: WorldTopic; srcs: World
   else if (live) status = <>FinLit reads {srcs.filter((s) => s.status === "active").length === 1 ? "this source" : "these sources"} today; the Global Desk will serve this topic from the first that answers.</>;
   else status = <>Arrives as the Global Desk is built, part by part.</>;
   return (
-    <li className={`wd-topic${live ? " wd-topic-live" : ""}`}>
+    <li className={`wd-topic${live ? " wd-topic-live" : ""}${extra ? " wd-topic-wide" : ""}`}>
       <div className="wd-topic-head">
         <h4 className="wd-topic-name">{t.name}</h4>
         <span className={`wd-pill ${live ? "wd-t-ok2" : "wd-t-idle"}`}><i aria-hidden="true" />{live ? "Live" : "Coming"}</span>
@@ -161,6 +162,7 @@ export function TopicCard({ t, srcs, area, match }: { t: WorldTopic; srcs: World
             </li>);
         })}
       </ol>
+      {extra}
     </li>
   );
 }

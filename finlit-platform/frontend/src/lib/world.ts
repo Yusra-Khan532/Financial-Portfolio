@@ -154,3 +154,56 @@ export function coverage(sources: WorldSource[], topicOf: Map<string, WorldTopic
   }
   return m;
 }
+
+// ------------------------------------------------------------------------------------------------ Part 5 (task #579): coverage and tone
+/** One day's coverage: articles GDELT saw naming the driver or company, the outlets (web sites) they came from, how many were translated from
+ * another language, and GDELT's tone score of their wording (average, and the spread across articles). */
+export interface ToneFig { day: string; articles: number; sources: number; otherLanguages: number; tone: number | null; spread: number | null }
+/** A driver's or company's figures (backend world/coverage.py series_view). basis: "files" when the comparison comes from FinLit's own counts of
+ * GDELT's 15-minute files, "doc" while those have under 7 complete days and the GDELT DOC API's daily counts stand in, null when neither has enough. */
+export interface ToneSeries {
+  today: ToneFig; latest: ToneFig | null; basis: "files" | "doc" | null; avg30: number | null; ratio: number | null; historyDays: number;
+  tonePct: number | null; spark: [string, number, number | null][]; doc?: { day: string; articles: number; tone: number | null };
+}
+export interface ToneDriver extends ToneSeries { code: string; name: string; family: string; what: string }
+export interface ToneMeta {
+  asOf: string; lastFile: string | null; files: { day: string; en: number; tl: number; expected: number }; complete: number; historyDays: number;
+  credit: string; docCredit: string; about: string; disclaimer: string;
+}
+export interface WorldTone extends ToneMeta { drivers: ToneDriver[] }
+export interface WorldEntityTone extends ToneMeta { entity: ToneSeries & { id: string; name: string; kind: string } }
+
+export const useWorldTone = () => useQuery<WorldTone, ApiError>({
+  queryKey: ["world", "tone"], queryFn: () => apiGet<WorldTone>("/api/world/tone"), staleTime: 5 * 60_000,
+});
+/** One company or other entity (Part 2's ids, such as "co:RELIANCE"); later parts show it on their pages. */
+export const useEntityTone = (id: string | null) => useQuery<WorldEntityTone, ApiError>({
+  queryKey: ["world", "tone", id], queryFn: () => apiGet<WorldEntityTone>(`/api/world/tone?entity=${encodeURIComponent(id || "")}`),
+  enabled: !!id, staleTime: 5 * 60_000,
+});
+
+/** The driver shown first: the one furthest above its usual coverage, then the most covered on the latest day, then the first listed. */
+export function pickDriver(ds: ToneDriver[]): string {
+  if (!ds.length) return "";
+  const n = (d: ToneDriver) => d.latest?.articles ?? d.today.articles;
+  return [...ds].sort((a, b) => (b.ratio ?? -1) - (a.ratio ?? -1) || n(b) - n(a))[0].code;
+}
+
+const SHORT = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
+/** "6 Dec" for an ISO day. */
+export const dayText = (iso: string) => { const d = new Date(iso.slice(0, 10) + "T00:00:00Z"); return Number.isNaN(d.getTime()) ? iso : SHORT.format(d); };
+/** A tone score with its sign ("+1.2", "−3.4", "0.0"); a dash when there is none. */
+export const toneText = (v: number | null | undefined) => (v == null ? "–" : v > 0 ? `+${v.toFixed(1)}` : v < 0 ? `−${Math.abs(v).toFixed(1)}` : "0.0");
+
+/** The comparison line under the figures, in plain words (it describes coverage; it never says what to do). */
+export function compareText(s: ToneSeries, minHistory = 7): string {
+  const src = s.basis === "doc" ? " (from the GDELT DOC API's daily counts while FinLit's own file counts build up)" : "";
+  if (s.basis && s.avg30 != null) {
+    if (s.ratio == null) return `No articles on any of the days it is compared with${src}.`;
+    const x = s.ratio >= 10 ? s.ratio.toFixed(0) : s.ratio.toFixed(1);
+    const on = s.basis === "doc" && s.doc ? ` on ${dayText(s.doc.day)}` : "";
+    return `Coverage${on} ${x}× its 30-day average of ${s.avg30.toLocaleString("en-IN")} articles a day${src}.`;
+  }
+  if (!s.latest) return "No complete day yet: a day counts once at least 90 of GDELT's 96 files for it are read.";
+  return `No 30-day comparison yet: it needs at least ${minHistory} complete days, and there ${s.historyDays === 1 ? "is" : "are"} ${s.historyDays} so far.`;
+}

@@ -120,6 +120,33 @@ button.wd-cell[aria-pressed="true"] { border-color: var(--text); box-shadow: ins
 .wd-topic-line { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--text); }
 .wd-topic-meta { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
 .wd-topic-status { margin: 2px 0 0; padding: 8px 10px; border-radius: var(--r-ctl); background: var(--s2); font-size: var(--fs-13, 13px); line-height: 1.45; color: var(--text); }
+/* Part 5 (task #579, components/world/CoverageStrip.tsx): the coverage-and-tone strip inside "How widely a story is covered"; that topic spans the row */
+.wd-topic-wide { grid-column: 1 / -1; }
+.wd-cv { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--border); display: grid; gap: 8px; min-width: 0; }
+.wd-cv-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.wd-cv-pick select { max-width: 320px; }
+.wd-cv-head h5 { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: 600; }
+.wd-cv-what, .wd-cv-day, .wd-cv-today, .wd-cv-cmp { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); overflow-wrap: anywhere; }
+.wd-cv-cmp { color: var(--text); }
+.wd-cv-day { font-weight: 600; color: var(--text); }
+.wd-cv-figs { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.wd-cv-figs > div { display: grid; align-content: start; gap: 2px; padding: 8px 10px; border-radius: var(--r-ctl); background: var(--s2); min-width: 0; }
+.wd-cv-figs dt { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); font-weight: 600; }
+.wd-cv-figs dd { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+.wd-cv-figs span { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wd-spark { margin: 0; display: grid; gap: 2px; max-width: 480px; }
+.wd-spark svg { display: block; width: 100%; height: 40px; }
+.wd-spark-bar { fill: color-mix(in srgb, var(--gold) 45%, transparent); }
+.wd-spark-0 { fill: var(--border); }
+.wd-spark-last { fill: var(--gold); }
+.wd-spark figcaption { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wd-cv-about summary { cursor: pointer; font-size: var(--fs-13); line-height: var(--lh-13); font-weight: 600; color: var(--text); }
+.wd-cv-about p { margin: 4px 0 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wd-cv-credit, .wd-cv-disc, .wd-cv-none { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .wd-cv-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wd-cv-head .wd-sel { flex: 1 1 100%; }
+}
 .wd-chain { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; position: relative; }
 .wd-chain-many::before { content: ""; position: absolute; left: 13px; top: 18px; bottom: 18px; width: 2px; background: var(--border); }
 .wd-link { position: relative; min-width: 0; }
@@ -318,4 +345,71 @@ button.wd-cell[aria-pressed="true"] { border-color: var(--text); box-shadow: ins
 @media (max-width: 720px) {
   .wd-nm-filters, .wd-nm-tryf, .wd-nm-add { grid-template-columns: minmax(0, 1fr); }
   .wd-nm-ent-top .btn { margin-left: 0; }
+}
+
+/* Part 26 (task #581): FinLit gauges (pages/WorldGauges.tsx, the tile components/world/GaugeTile.tsx, reused compact by Part 7). Two tiles a row
+   from 760 px, one below. The figure is large; its change carries an arrow and a word in the text colour (up is not good or bad for a stress gauge); a blank figure is a dash
+   with its reason beside a warning-coloured rule, never a guess. The sum is written in the mono face so each term can be followed by hand. */
+.wd-g-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 760px) { .wd-g-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wd-g { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; scroll-margin-top: 84px; }
+.wd-g-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 10px; }
+.wd-g-name { margin: 0; font-size: var(--fs-16); line-height: 1.35; font-weight: 600; min-width: 0; }
+.wd-g-line { margin: 0; font-size: var(--fs-13, 13px); line-height: 1.45; color: var(--muted); }
+.wd-g-fig { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 2px; }
+.wd-g-val { font: 500 var(--fs-32, 32px)/1.1 var(--serif, serif); font-variant-numeric: tabular-nums; color: var(--text); }
+.wd-g-blank .wd-g-val { color: var(--muted); }
+.wd-g-chg { display: inline-flex; align-items: baseline; gap: 4px; font-size: var(--fs-13, 13px); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
+.wd-g-chg > span[aria-hidden] { font-size: var(--fs-12); }
+.wd-g-up, .wd-g-down { color: var(--text); }   /* a rise is not good or bad in itself (a higher stress or volatility reading), so the arrow and word carry it, in the text colour */
+.wd-g-why { margin: 0; padding: 8px 10px; border-left: 3px solid var(--warn); background: var(--s2); font-size: var(--fs-13, 13px); line-height: 1.45; color: var(--text); }
+.wd-g-note { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wd-g-meta { margin: 0; font-size: var(--fs-13, 13px); line-height: 1.4; color: var(--muted); }
+.wd-g-meta b { color: var(--text); font-weight: 600; }
+.wd-g-credit { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); overflow-wrap: anywhere; }
+.wd-g-link { align-self: flex-start; font-size: var(--fs-13, 13px); font-weight: 600; color: var(--gold); }
+.wd-g-how { display: grid; gap: 6px; margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--border); min-width: 0; }
+.wd-g-how-h { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); }
+.wd-g-sum { margin: 0; font-family: var(--mono, monospace); font-size: var(--fs-12); line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+.wd-g-sum-none { font-family: inherit; font-size: var(--fs-13, 13px); color: var(--muted); }
+.wd-g-aside { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wd-g-more { min-width: 0; }
+.wd-g-more summary { cursor: pointer; font-size: var(--fs-13, 13px); font-weight: 600; color: var(--gold); padding: 4px 0; }
+.wd-g-more summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wd-g-body { display: grid; gap: 10px; min-width: 0; margin-top: 6px; }
+.wd-g-rows { margin: 0; display: grid; }
+.wd-g-rows > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4px 10px; padding: 6px 0; border-top: 1px solid var(--border); }
+.wd-g-rows > div:first-child { border-top: 0; }
+.wd-g-rows dt { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.wd-g-rows dd { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.wd-g-method { margin: 0; font-size: var(--fs-13, 13px); line-height: 1.5; color: var(--text); }
+.wd-g-formula { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wd-g-formula code { font-family: var(--mono, monospace); font-size: var(--fs-12); color: var(--text); }
+.wd-g-srcs { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wd-g-srcs a, .wd-g-srcs b { font-weight: 600; color: var(--text); }
+.wd-g-srcs a:hover, .wd-g-srcs a:focus-visible { color: var(--gold); }
+.wd-g-hist { display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.wd-g-skel { height: 96px; }
+.wd-g-spark { margin: 0; display: grid; gap: 4px; }
+.wd-g-spark-cap { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--text); font-variant-numeric: tabular-nums; }
+.wd-g-spark-cap span { color: var(--muted); }
+.wd-g-plot { position: relative; height: 64px; cursor: crosshair; touch-action: pan-y; }
+.wd-g-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.wd-g-path { fill: none; stroke: var(--gold); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.wd-g-zero { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+.wd-g-cross { stroke: var(--border-strong); stroke-width: 1; }
+.wd-g-dot { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px var(--s1); pointer-events: none; }
+.wd-g-pick { display: grid; gap: 4px; justify-items: start; }
+.wd-g-pick select { width: 100%; max-width: 360px; }
+.wd-g-day { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s2); }
+.wd-g-planned ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.wd-g-planned li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; align-items: start; font-size: var(--fs-13, 13px); line-height: 1.45; color: var(--muted); }
+.wd-g-planned li b { color: var(--text); font-weight: 600; }
+.wd-g-planned li > span:last-child { grid-column: 2; }
+.wd-g-compact { gap: 6px; padding: 14px 16px; }
+.wd-g-compact .wd-g-val { font-size: var(--fs-24, 24px); }
+@media (max-width: 640px) {
+  .wd-g { padding: 14px; }
+  .wd-g-val { font-size: var(--fs-28, 28px); }
+  .wd-g-rows > div { grid-template-columns: minmax(0, 1fr); }
 }

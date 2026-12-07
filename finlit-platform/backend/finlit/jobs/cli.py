@@ -75,6 +75,11 @@ async def build_supervisor(settings: Any, store: Any, dry_run: bool = False) -> 
             out += await offload_alerts(store.pool, now)
         except Exception:   # nosec B110 - an alert check never stops the supervisor
             pass
+        try:   # Global Desk Part 9: a driver card not reviewed for 180 days (the review reminder for stale rules)
+            from ..world.channels import alerts as driver_review_alerts
+            out += await driver_review_alerts(store.pool, now)
+        except Exception:   # nosec B110 - an alert check never stops the supervisor
+            pass
         c = await signals.get_json(CANARY_KEY)
         if c and c.get("ok") is False:
             ms = canary_mod.alert_text(c)

@@ -36,9 +36,11 @@ Rules every part obeys:
 | 2 | Entities, aliases and the driver/event taxonomy | M | 0 | 0 | **Done** (task #569) |
 | 3 | Official wire and the news core tables | M | 0 | 0, 2, 22 | **Done** (task #578) |
 | 4 | Media lane, advice filter and story clustering | M | 1a | 3, 22 | To do |
-| 5 | GDELT coverage and tone (bulk files plus `lab-global-tone`) | S | 0 | 2 | To do |
+| 5 | GDELT coverage and tone (bulk files plus `lab-global-tone`) | S | 0 | 2 | **Done** (task #579) |
 | 6 | Global Desk: feed, filters, reading pane, story pages (6a, 6b) | L | 1a | 3, 4 | To do |
 | 7 | World markets screen | M | 1b | 1, 25, 26 | To do |
+| 8 | Economic calendar and world macro tiles | M | 1b | 1, 2, 25 | To do |
+| 9 | Driver library and channel rule base | M | 1a | 2 | **Done** (task #580) |
 | 8 | Economic calendar and world macro tiles | M | 1b | 1, 2, 25 | **Done** (task #582) |
 | 9 | Driver library and channel rule base | M | 1a | 2 | To do |
 | 10 | Story impact cards v1 (rule-based): "how this reaches India" | M | 1a | 4, 9 | To do |
@@ -57,7 +59,7 @@ Rules every part obeys:
 | 23 | Free-quota AI router | M | 1b | 0, 22 | **Done** (task #577) |
 | 24 | Offload compute (GitHub Actions, Kaggle, optional Oracle) | M | 0 | 0 | **Done** (task #570) |
 | 25 | Widget layer (live FX, crypto, CFD indices, calendar) | S | 0 | 0, 22 | **Done** (task #571) |
-| 26 | FinLit-computed gauges (overnight India proxy, dollar gauge, import basket, shipping stress) | M | 1b | 1, 22 | To do |
+| 26 | FinLit-computed gauges (overnight India proxy, dollar gauge, import basket, shipping stress) | M | 1b | 1, 22 | **Done** (task #581) |
 
 Phase 0 (start now, nothing to sign up for): 0, 22, 24, 25, 1, 2, 3, 5, and the Lab ports below. Phase 1a, the feed: 4, 6, 9, 10. Phase 1b, markets
 and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phase 3: 19–21.
@@ -102,6 +104,18 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D34 | robots.txt (Part 3) | A source read as a web page (OFAC's recent actions, PIB's release pages, the PBoC) is read only where the host's robots.txt lets FinLit's reader in: robots.txt is read once a day per host; a 4xx answer means the host sets no rule; a 5xx or no answer means the page is not read that run. Feeds (RSS, Atom, JSON APIs) are published for readers and are read as they are. The PBoC's robots.txt turns away every reader but one search engine, so `pboc-news` stays planned | 3, 22 |
 | D35 | One item once (Part 3) | `news_items.dedup_hash` is SHA-256 of the publisher's own number where the address does not carry it (`fr:<document number>` for the Federal Register, whose two lists name one document twice; `pib:<PRID>`), or else of the item's address with its tracking parameters and fragment removed; a second answer with the same hash and a new headline from the same source updates the headline. Precision: `minute` where the publisher gives a time, `day` where it gives a date only (shown as the date, never a made-up time); PIB's feed has no dates, so its time comes from each release page ("Posted On"), at most 8 new pages a run. A time in the future is held at the moment it was read. SimHash of the headline is kept for Part 4's clustering. Items are kept 180 days, except one that leads or anchors a story | 3, 4 |
 | D36 | What the public route shows (Part 3) | `GET /api/world/wire`: the headline, the link to the publisher's page, the source's name and credit line, the time, the kind and the linked names; FinLit's own one-line summary only where the AI router (`ai.router.card`, task "card", story id `wire:<id>`) gave one that passed its checks and FinLit's word check, labelled "AI-assisted · not reviewed"; otherwise the facts-only line ("Official release from <source>. Names: …"). At most 6 summaries are asked a run, for items of the last 24 hours, each at most 3 times. At most 3 items from one source in an unfiltered list; headlines flagged as tips are never listed. Open to everyone once the `world_desk` switch is on, to administrators always (404 for anyone else); cached in Redis for a minute under a generation the job moves on when it stores items | 3, 6, 23 |
+| D37 | Where coverage is counted (Part 5) | From GDELT's own 15-minute Global Knowledge Graph files (`lastupdate.txt` for English, `lastupdate-translation.txt` for the 65 machine-translated languages), streamed: each zip goes to a temporary file (1 MB in memory, then disk) and is read line by line, so a 2.5 MB or 8 MB file never sits whole in memory. One GKG row is one article: its outlet (domain), title, themes, places, organisations and tone. The events export is not used for counts (it lists events, many per article, and has no tone spread); its row is in the register as planned for Part 4. The DOC API is not the count source: it answers one query every 5 seconds and refuses often from a shared address | 5 |
+| D38 | How an article is linked (Part 5) | To an entity: a name in its English title found by Part 2's matcher (exact and normalised steps only, no fuzzy step, so a translated title never links by a near spelling); a GDELT organisation name that is an exact or normalised alias of exactly one entity without context or avoid words; and its main country (the most named place, FIPS to ISO, `cty:<ISO>`). To a driver: through a title entity of kind company, central bank, body or factor that Part 2 links to the driver (a country never makes a driver link); a phrase from the driver's rule in an English title (a "strict" driver also needs its place among the article's places); or one of the driver's GDELT themes named at least 3 times in the article, in its place. Tuned on 7 Dec 2026's files: "Brent Venables", the Gold Cup, "gas pedal", a basketball "Border War" and Italian "ai" no longer link | 5, 9 |
+| D39 | The DOC API and the Lab's `lab-global-tone` (Part 5) | Ported as enrichment only: the Lab's queries become one per driver (27, English-language sources), its pacer (one call every 7 s, one 30 s pause after a 429 or a dropped connection, then the rest wait), its percentile (ties count half) and its 90-day context. Each driver's `timelinetone` and `timelinevolraw` are asked once a UTC day, at most 2 drivers a run, and kept in `world_tone_doc`. They stand in only while FinLit's own file counts have fewer than 7 complete days, are labelled with the DOC API's own credit line, and the two counts are never added together. The Lab branch itself was never merged, so this is its only copy on main (its Redis key `lab:gtone` and its page `WorldTone.tsx` were not brought over) | 5 |
+| D40 | Days, comparisons and the register (Part 5) | A day is the IST day of each 15-minute file (IST midnight is 18:30 UTC, a file boundary). A day counts as complete when at least 90 of its 96 English files were read; today is shown as "so far" with its files read. The comparison is the latest complete day against the mean of the complete days in the 30 days before it (a complete day with no article counts as 0), only with at least 7 such days; the tone percentile uses the last 90 complete days. Outlets are distinct domains a day (kept for the two open days, then only the count). The GKG rows move in the register from "World events" to their own topic "How widely a story is covered" (English first, translingual second, the DOC API third, BigQuery fourth), and the events export is listed under "World events" for Part 4 | 4, 5 |
+| D41 | Rule shape and direction words (Part 9) | One rule is a driver, a channel, one NSE target (sector, industry or basic industry, stored by NSE code and level, so a rename in NSE's list never orphans it), a direction (tailwind, headwind or mixed: the words the site's macro backdrop already uses, each shown with its own mark, so colour is never the only signal), "tends to ..." and a one-line why, a strength (direct, clear or indirect link) and an optional "keep in mind" line. The page reads it as one sentence, "When {the driver's move}, companies in {target} tend to {...}", always for the driver's rise, with the note that a fall tends to work the other way. Twelve channels in six mechanisms (input cost, realisation, export demand, domestic demand, flows and rates, regulation) | 9, 10 |
+| D42 | Sources, the publish check, seed and editor (Part 9) | Every driver card has at least two dated https sources; a rule cites the card's sources unless it carries its own; a company note always carries its own. A rule is published only when its sentence passes `finlit.wording.problems`, its target exists in NSE's lists at its level, and its channel and driver exist; anything else can be kept as a draft. The reviewed seed (`world/channel_data.py`) is written on every start only when it changed; a row an editor touched is never overwritten; every change keeps an immutable version (`driver_rule_versions`) and an audit entry | 9 |
+| D43 | Company notes and the reading (Part 9) | Company-level notes only where FinLit holds the fact (an importer, an exporter, a plant overseas, a business tied to the driver), eight to start, each with its own dated source; no stock-level statistics (world betas stay with Parts 14 and 16). A driver with a market series shows its latest close from `world_quotes_daily` (Part 1) with the change over about a month, the source, the delay and the as-of date | 9, 13, 14 |
+| D44 | Who sees it and how it is served (Part 9) | `/world/drivers` behind the `world_desk` switch for members (403 `desk_closed` and a plain "not open yet" card until the owner turns it on), always for administrators; no menu entry until Part 6 adds the World group (D11). The public routes are one library copy in Redis for 10 minutes, served private with a 60-second browser cache; a Console edit clears it at once. A card not reviewed for 180 days raises an admin bell; readers see "the FinLit team", never a reviewer's address | 6, 9 |
+| D45 | The overnight India signal (Part 26) | The move of the India funds (INDA, EPI) and five Indian ADRs (HDB, IBN, INFY, WIT, RDY) from the US open to the US close, or their latest price while New York trades, put in rupees with the rupee's move over the same hours: (close ÷ open) × (rupee at the close ÷ rupee at the open) − 1. The instruments are grouped by the Nifty 50 sector they stand for, and each group's average is weighted by that sector's share in NSE Indices' Nifty 50 factsheet of 30 Nov 2026 (financial services 39.18, IT 7.91, healthcare 4.52, the rest of the market 48.39, read by INDA and EPI); the weights are scaled to 100 over the groups that have a price. A day needs the broad group and at least 75% of the weight, else a dash with the reason. SMIN (smaller companies) is shown beside the figure, not in it. Worked out every hour while New York trades; it describes these prices, and the GIFT Nifty comparison joins when the GIFT Nifty source (D3) is read | 11, 26 |
+| D46 | The India import basket (Part 26) | Each good's monthly Pink Sheet price ÷ its 2025 average × 100, weighted by India's 2025 import bill for that good in UN Comtrade's public preview (US$ million, HS codes): crude 2709 (Brent, 138,860), gold 7108 (58,902), coal 2701 (the Australian price, 26,819), palm oil 1511 (8,309), DAP and mixed fertilisers 3105 (7,147), soybean oil 1507 (6,495), urea and nitrogen fertilisers 3102 (5,074), sunflower oil 1512 (3,460), potash 3104 (1,320). 2025 = 100; a base needs all twelve months of 2025; the weights stay fixed until a new version. The Pink Sheet is read at most every 20 hours (it is monthly) | 26 |
+| D47 | Shipping-lane stress (Part 26) | The average, over Hormuz, Bab el-Mandeb, Suez and Malacca, of how many fewer ships a day passed in the last seven days of IMF PortWatch than on an average day of 2025 (a lane needs five of the seven days; a 2025 base needs 330 days). Drewry's World Container Index (the freight price of a 40 ft box) and GDELT's shipping coverage (when Part 5 stores it) are shown beside the figure, not in it, as they measure prices and news, not ships | 5, 26 |
+| D48 | The dollar gauge, the ADR premium, realised volatility and storage (Part 26) | The dollar gauge's headline is the average US rate lead: the effective Fed funds rate minus the ECB deposit rate, the Bank of England Bank Rate and the Bank of Japan's overnight call rate, each the latest on or before the day; the Fed's broad dollar index (H.10) and its one-month change are shown beside it. The ADR premium is the average of (ADR price × rupee ÷ shares per ADR) ÷ NSE close − 1, with the ratios INFY 1, WIT 1, HDB 3, IBN 2, RDY 1 (checked against both prices on 4 Dec 2026), at least three of five. The India VIX stand-in is the Nifty 50's realised volatility: the sample standard deviation of the last 20 daily log returns × √252, labelled realised, not implied. Every gauge is stored in `world_gauges` (gauge, date, version) with its inputs and sources, so any day can be worked out again by hand; a new formula version is saved beside the old one, never over it; `world_quotes_daily` gains the class `stock` for the ADRs | 7, 11, 14, 26 |
 | D49 | Where the calendar comes from and how rows merge (Part 8) | The official meeting pages, read by the job once a week: the FOMC calendar (federalreserve.gov), the ECB's meeting calendar and the Bank of Japan's schedule; each meeting is stored at its decision time (14:00 New York, 14:15 Frankfurt, around noon Tokyo with a "no fixed time" note), in UTC, shown in IST. Dates no page gives in a form a script can read (the RBI's MPC, MoSPI, BLS, the global peers' results) are entered by FinLit's editors in Console > World calendar from the official page, one at a time or as a yearly list, each with its source and link. Nasdaq's public economic-calendar JSON gives yesterday and the next 14 days with time, actual, consensus and previous; its Time column is New York time (seen 6 Dec 2026), "24H" means the day with no time. A Nasdaq row for a meeting already held from an official page or an editor fills that row's figures (one row, not two). A value an editor entered is never replaced by a job. Every request names FinLit's reader: "FinLit/1.0 (+https://finlitventures.com; market data)". Official meetings older than 60 days are not stored | 8, 11 |
 | D50 | Importance, category and India angle (Part 8) | FinLit's own catalogue (`world/calendar_data.py`), not the source's star rating: each known release (matched by country and title) carries its importance for India (3 high, 2 medium, 1 low), category, Part 2 driver, event type and a one-line India angle that describes how it reaches India. A release the catalogue does not know is stored at importance 1 with the line "No India angle written for this release yet"; the page shows importance 2 and up by default. The countries in focus are India, the US, the euro area, the UK, Japan and China; the rest sit under "Other countries" | 8, 9, 10 |
 | D51 | The forecast cell and the surprise (Part 8) | In this order: Nasdaq's consensus; else the Cleveland Fed's inflation nowcast (US CPI and PCE); else a survey median an editor entered with its source (the RBI's Survey of Professional Forecasters for Indian rows, the Philadelphia Fed's for US ones); else a dash with its reason. Every figure shows its source and when it was read. Blank actuals and priors show a dash with the reason ("Not released yet", "A speech: no figure", "Due at 18:00 IST; Nasdaq has not shown the figure yet", "Nasdaq gave no figure for this release"). The surprise is the actual against the consensus, or against the prior when there is none, only when both are numbers in the same unit; it is described, never judged | 8, 11 |
@@ -361,6 +375,124 @@ guarded upload route. The runner never connects to the database and never sees a
 - **Proof**: `backend/tests/test_world_widgets.py`, `frontend/src/components/world/liveWidget571.test.tsx`, screenshots and the page-weight check
   in `docs/tasks/571-checklist.md`.
 
+## Part 5: what is in place
+
+- **Tables**, migration 187: `world_coverage_daily` (kind entity or driver, key, IST day: articles, translated articles, outlets, the tone's sum
+  and sum of squares, with the average and the spread (population standard deviation) as generated columns, so every added file keeps them
+  exact), `world_coverage_domains` (the outlets of the two open days), `world_gdelt_slices` (each 15-minute file read once per lane: rows,
+  linked rows, bytes, milliseconds; it is written in the same transaction as the counts, so a file is never counted twice) and
+  `world_tone_doc` (the DOC API's daily counts and tone per driver, D39).
+- **The shared reader**, `backend/finlit/world/gdelt.py`: GDELT's two manifests, the file names, a streamed download (`Http.download`, 64 KB
+  chunks, a size cap, one request at a time to a host), the line reader and the GKG row parser (outlet, title, language, tone, themes, places,
+  organisations). Part 2's `world-entities` job now uses it too.
+- **The `world-gdelt` job** (`world/coverage.py`, `refresh-world-gdelt --max-minutes 5`, every 15 minutes, light, limit 10, SLA 2 hours;
+  docs/JOBS.md): per lane, the manifest, then the files of the last 12 hours not read yet, newest first, at most 4 a lane a run, never one newer
+  than the manifest names (a translingual file GDELT names before it is up answers 404 and is asked again next run); each file is counted and
+  linked (D38) and added in one transaction; then the DOC API for 2 drivers (D39). Health goes on the register rows `gdelt-gkg-en`,
+  `gdelt-gkg-translingual` and `gdelt-doc-api` (a source's newest item is the newest file read so far, so filling an older gap never makes it
+  look behind), and the job records the topic's serving source in `world_groups` as Part 22's resolver does (English first, translingual when
+  only it answered), so the Sources page says "Read from ... last read ... ago". Rows older than 400 days are removed. On 7 Dec 2026 a run read
+  4 English and 3 translingual files in about 1.5 minutes, most of it the DOC API's pauses; the whole worker process peaked at 107 MB.
+- **Part 2 reads the same files, not a second copy**: each file's India-story organisation names are added to a Redis hash for its IST day
+  (`world:gdelt:orgs:<day>`, 4 days); the nightly `world-entities` job takes yesterday's whole day once (about 96 files instead of the newest
+  one) and downloads the newest file itself only when the hash is missing.
+- **Route**: `GET /api/world/tone` (public, Redis 5 minutes, `Cache-Control: public, max-age=300`; the job clears it): every driver with today
+  so far, the latest complete day (articles, outlets, translated articles, average tone, spread), the 30-day comparison and its basis, the tone
+  percentile and a 30-day line, plus the files read today, the credit line, what the figures mean and the describe-only line;
+  `?entity=<id>` gives one entity (400 for a malformed id, 404 for an unknown one).
+- **Proof view**: on `/world/sources`, the topic "How widely a story is covered" spans its row and holds the coverage-and-tone strip
+  (`frontend/src/components/world/CoverageStrip.tsx`, data `lib/world.ts` `useWorldTone`; `useEntityTone` is ready for later parts): a driver
+  choice (opening on the driver furthest above its usual coverage), four figures, the comparison or why there is none yet, today so far, a 30-day
+  bar line with a label for screen readers, the credit line and the describe-only line. The bar line is its own component,
+  `components/world/Sparkline.tsx`, for the side rail (Part 6), driver pages (Part 9) and the terminal layout (Part 21).
+- **Measured** on 6 and 7 Dec 2026's files (a local copy): an English file is about 2 MB zipped with 300 to 800 articles and takes about
+  0.3 s with its download, a translingual one about 4 MB with about 1,000 articles and 1.5 s; counting and linking alone is 0.2 s and 0.3 s.
+  Reading 6.7 MB of rows peaks under 1.5 MB of Python memory (a test pins it).
+- **Proof**: `backend/tests/test_world_coverage.py` (24 tests: the rules for every driver, the reader on trimmed real files
+  `tests/fixtures/world/gdelt_gkg_*_sample.tsv.gz`, linking and its false hits, exact sums, the pacer (at least 5 s between calls), the
+  comparisons, the job end to end with a late file and a gap, the serving source, Part 2's hand-over, the route and its cache),
+  `frontend/src/components/world/coverageStrip579.test.tsx` (7 tests), and the screenshots in `docs/tasks/579-checklist.md`.
+- **Open**: Part 4 reads the same GKG rows for its news lane and should take them from this job's reader rather than download them again
+  (zero.md: "from the GKG rows Part 4 already downloads"); the side rail and driver pages that show the strip come with Parts 6 and 9; the
+  BigQuery history (`gdelt-history`) is for Parts 9, 14 and 17.
+
+## Part 9: what is in place
+
+- **Tables**, migration 190: `world_channels` (12 channels, each in one of six mechanisms), `driver_library` (one card per world driver: the move
+  the rules read from, a note, the market series it shows, two or more dated sources, version, reviewer and review date), `driver_sector_rules`
+  (driver, channel, level, NSE code, direction, tends, why, strength, caveat, own sources, status active / draft / retired, version, seed or
+  editor; one rule per driver, channel and target), `driver_company_rules` (the same for an NSE symbol, with its basis: importer, exporter, overseas
+  plant or business) and `driver_rule_versions` (every version of every rule and card; a trigger refuses any change or delete).
+- **The reviewed seed**, `backend/finlit/world/channel_data.py` (version 2026-12-07.2): 27 driver cards with 54 sources, 116 rules and 8 company
+  notes (Tata Motors and Hindalco on the rupee through their overseas plants, Muthoot and Manappuram on gold, Reliance on crude as an exporter,
+  Welspun Living on US tariffs, Divi's on China API supply, Tata Steel on the EU CBAM). Every source answered on 7 Dec 2026. Written on every
+  start by `world/channels.py` `sync_seed` when it changed (D42).
+- **Routes** (`world/channels_api.py`): public `GET /api/world/drivers` (the drivers with counts, sectors and their reading), `/api/world/drivers/{code}`
+  (one driver's flow: channels, rules, company notes, sources, related event types), `/api/world/channels`, `/api/world/sectors` (the reverse
+  index: every rule that reaches each NSE sector); behind `world_desk` (D44). Admin (role, sign-in code, Origin, CSRF; audited):
+  `/api/world/admin/rules` (cards, rules, company notes, channels, NSE targets), `rules/check` (the sentence and its problems as you type), `rules`
+  and `company-rules` (POST, PUT), `drivers/{code}/card` (PUT), `drivers/{code}/reviewed` (POST), `versions`.
+- **The page**, `/world/drivers` and `/world/drivers/:code` (`frontend/src/pages/WorldDrivers.tsx`, `lib/worldDrivers.ts`, styles
+  `styles/world-drivers.css`, prefix `wdl-`): the library at a glance; a driver picker (a select on phones, family chips from 720 px); the driver
+  card with its market reading; the flow, driver -> channel -> sector cards (direction, "tends to", why, strength, listed companies, the Sector
+  Pulse group when the live board has one, own sources) and company notes; a direction filter kept in the address; "By sector" (every driver that
+  reaches one NSE sector); the card's sources, the events that move it and its review date; how to read it and the disclaimer.
+- **Console > Driver rules** (`components/admin/DriverRulesAdmin.tsx`): pick a driver; edit its card and mark it reviewed; list its rules and
+  company notes by status with any problem; add or edit with the NSE target picker, the sources editor, the live check and a reason; the version
+  history of each rule and card.
+- **The review reminder**: `world/channels.py` `alerts()` in the admin bell (`jobs/cli.py`), for cards not reviewed in 180 days. No new job.
+- **Proof**: `backend/tests/test_world_channels.py` (every driver has a channel; every named target exists at its level; every line passes the
+  wording check; sources dated https; sync once and keeps edits; versions immutable; the reading; the switch and the cache; the editor end to end
+  with its audit entries), `frontend/src/pages/WorldDrivers.test.tsx`, `frontend/src/components/admin/DriverRulesAdmin.test.tsx`, screenshots
+  in `docs/tasks/580-checklist.md`.
+- **Open**: dated episodes per driver (from GDELT history through BigQuery, Part 5 and the zero-budget report), the calendar dates of related
+  events (Part 8), freight and chokepoint readings (PortWatch, Part 26), stock-level evidence (Parts 14 and 16), the menu entry (Part 6) and the
+  story cards that use these rules (Part 10).
+
+## Part 26: what is in place
+
+- **The formulas** (`backend/finlit/world/gauges.py`, decisions D45-D48): six pure, versioned formulas, each a function of the inputs stored with
+  it, in order of value: the overnight India signal (`overnight_india`), the Indian ADR premium in rupees (`adr_premium`), the dollar gauge
+  (`dollar`: the US rate lead over the ECB, the Bank of England and the Bank of Japan, the H.10 broad dollar index beside it), the India import
+  basket (`import_basket`, 2025 = 100), shipping-lane stress (`shipping_stress`, PortWatch against 2025, the Drewry WCI and GDELT beside it) and
+  the India VIX stand-in, the Nifty 50's realised volatility (`nifty_realised_vol`, stated as realised, not implied). A formula never fills a
+  value in: a missing or too-old input gives a dash and the reason ("Only 2 of the five ADRs have both an ADR price and an NSE close ...").
+- **The store**: migration 191 adds `world_gauges` (gauge, date, version, value, inputs as JSON, sources, computed_at); each row is enough to work
+  the day out again by hand. It also widens `world_quotes_daily`'s class to `stock` (the ADRs).
+- **The readers** (`backend/finlit/world/gauge_feeds.py`, through the adapters' paced `Http`): Yahoo's chart data for INDA, EPI, SMIN and the five
+  ADRs (daily bars, the rupee every 30 minutes for its rate at the US open and close); the ECB's deposit rate (data-api.ecb.europa.eu), the Bank
+  of England's Bank Rate (IADB), the Bank of Japan's overnight call rate (its time-series API); IMF PortWatch's daily chokepoint counts (ArcGIS);
+  the Drewry WCI headline; the World Bank Pink Sheet (monthly xlsx, unit-checked columns). The prices go into `world_quotes_daily` under the
+  source that gave them. The Nifty 50 closes come from FinLit's own `flows_index`, the NSE closes from `daily_candles`, EFFR and the H.10 index
+  from the `world-markets` job's rows.
+- **The register**: `boj-api`, `finlit-overnight-proxy`, `imf-portwatch` and `drewry-wci` are now in use; new rows `ecb-policy-rates` and
+  `boe-bank-rate` (group `rates-world-policy`, "Central bank rates abroad") and the two weight references `nse-indices-factsheet` and
+  `un-comtrade-preview` (group `reference-weights`, "Weights behind FinLit's gauges"); `topics.py` names both groups.
+- **The job** `world-gauges` (`refresh-world-gauges --max-minutes 3`; every hour, SLA 3 hours, 150 MB, priority 25; docs/JOBS.md): reads only the
+  feeds that are due (Yahoo each hour, the rates, PortWatch and Drewry twice a day, the Pink Sheet every 20 hours), skips a source switched off in
+  Console > World sources with the reason, works every gauge out for every day it has inputs for (the last 400 days) and writes only rows that
+  changed. Measured on a local copy with live sources: 9.4 s, 131 MB.
+- **Routes** (`backend/finlit/world/gauges_api.py`, public for every plan, D4): `GET /api/world/gauges` (every gauge: figure, unit, change from the
+  figure before, as-of date, "Computed by FinLit from <sources>", the method, the latest day's inputs worked through, or the reason it is blank;
+  plus the gauges not built yet; cached like `/api/global-markets`: a minute in the process, 5 minutes in Redis, cleared by the job) and
+  `GET /api/world/gauges/{id}?date=YYYY-MM-DD` (its history and one day's inputs with the sum written out).
+- **The page** `/world/gauges` ("FinLit gauges", `frontend/src/pages/WorldGauges.tsx`): one tile per gauge, two a row from 760 px. The tile
+  (`components/world/GaugeTile.tsx`, reusable; `compact` keeps the figure, as-of, credit line and method link for Part 7) shows the label, the
+  figure and its change, the as-of date, the credit line, and "How it is computed" with the latest day's sum; opened, each input, the method, the
+  sources with their credit lines and the history, where any stored day can be picked and worked out again. `/world/gauges#<id>` opens that
+  gauge's method. Linked from the Sources page's side column and the Markets menu (next to Global Desk sources, New for 14 days). Styles
+  `styles/world.css` (`wd-g-`).
+- **Not built yet, with the reason on the page**: the policy path (the Atlanta Fed tracker, FOMC projections, a T-bill path and RBI's T-bill
+  auctions have no reader yet; Part 8 brings them) and the India activity pulse (only IIP is stored; GST, power demand and vehicle sales have no
+  reader yet; Part 8).
+- **Lab branches**: nothing was ported. The import weights are the 2025 figures read from UN Comtrade's public preview by hand and fixed in the
+  formula (D46), so `lab/trade.py` is not needed for them; the GIFT Nifty functions in lab-global-nonus are left for D3.
+- **Proof**: `backend/tests/test_world_gauges.py` (gold tests with at least three hand-worked dates for each formula, the blanks and their
+  reasons, the parsers on saved answers in `tests/fixtures/world/gauges/`, the job against fake sources, a silent and a switched-off source, the
+  routes, staleness, the register and the wording), `frontend/src/pages/WorldGauges.test.tsx`, screenshots in `docs/tasks/581-checklist.md`.
+- **Open**: the GIFT Nifty comparison for the overnight signal (D3); the rupee rate from Yahoo barely moves in US hours, so the rupee part of the
+  overnight move is small; GDELT shipping coverage waits for Part 5; the policy path and the activity pulse wait for Part 8.
+
 ## Part 8: what is in place
 
 - **The tables**: migration 192 (`backend/finlit/migrations/192_world_calendar.sql`) adds `econ_events` (one row per release or meeting: a
@@ -434,7 +566,7 @@ Paths below are under `finlit-platform/backend/finlit/` (backend) or `finlit-pla
 4. **lab-global-trade-map**: `trade.py` and `wto.py` (parts 1 and 22, and the import weights for the part 26 commodity basket).
 5. **lab-global-companies**: `companies.py`, the SEC XBRL adapter (parts 13, 22).
 6. **lab-global-mood**: the US-edition Google News topics in `mood.py` (part 4).
-7. **lab-global-tone**: `gtone.py`, GDELT tone (part 5). It goes last because it is an untested work-in-progress snapshot.
+7. **lab-global-tone**: `gtone.py`, GDELT tone (part 5). It goes last because it is an untested work-in-progress snapshot. Ported in Part 5 (task #579) as the DOC API enrichment of `world/coverage.py` (D39).
 
 Drop lab-global-options and lab-global-trade. Nothing is left to port from lab-global, fix/global-cues-sources, fix/global-cues-h15, task/294-global-markets or task/298-global-markets-rework.
 

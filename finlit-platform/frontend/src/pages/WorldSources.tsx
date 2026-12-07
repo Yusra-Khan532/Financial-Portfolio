@@ -3,10 +3,12 @@
 // tiles that filter), how the desk reads the world (three steps), the coverage map (areas x regions; a square filters), and the explorer: by topic
 // (each topic with its backup chain; a source opens in place) or as one sortable table. The filters live in the address, so a view can be shared
 // and Back works. Side column: what the states mean, How FinLit uses AI, Report a problem. Data: lib/world.ts (backend finlit/world/api.py,
-// topics finlit/world/topics.py). Pieces: components/world/SourcesParts.tsx. Styles: styles/world.css (every class starts with wd-).
+// topics finlit/world/topics.py). Pieces: components/world/SourcesParts.tsx; Part 5 (task #579) puts the coverage-and-tone strip
+// (components/world/CoverageStrip.tsx) inside the topic "How widely a story is covered". Styles: styles/world.css (every class starts with wd-).
 import { useMemo } from "react";
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
+import { CoverageStrip } from "../components/world/CoverageStrip";
 import { CoverageMap, Glance, HowItWorks, Legend, SourceTable, TopicCard } from "../components/world/SourcesParts";
 import { WireLatest } from "../components/world/WireLatest";
 import { COMPANY } from "../content/site";
@@ -111,7 +113,8 @@ export function WorldSourcesPage() {
                 <section key={a.id || "all"} className="wd-area" aria-labelledby={a.id ? `wd-a-${a.id}` : undefined}>
                   {a.id && <div className="wd-area-head"><h3 id={`wd-a-${a.id}`}>{a.name}</h3><span className="wd-area-n">{ts.length} topic{ts.length === 1 ? "" : "s"}</span><p>{a.line}</p></div>}
                   <ul className="wd-topics">
-                    {ts.map((t) => <TopicCard key={t.id} t={t} area={undefined} srcs={t.sources.map((id) => byId.get(id)).filter((s): s is WorldSource => !!s)} match={match} />)}
+                    {ts.map((t) => <TopicCard key={t.id} t={t} area={undefined} srcs={t.sources.map((id) => byId.get(id)).filter((s): s is WorldSource => !!s)} match={match}
+                      extra={t.id === "coverage-gdelt" ? <CoverageStrip /> : undefined} />)}
                   </ul>
                 </section>);
             })}
@@ -138,6 +141,11 @@ export function WorldSourcesPage() {
             </div>
             <aside className="wd-side">
               <Legend />
+              <section className="card wd-box" aria-labelledby="wd-gg-h">{/* Part 26 (task #581) */}
+                <h2 id="wd-gg-h">FinLit gauges</h2>
+                <p>Gauges FinLit works out itself from these sources: overnight India, the dollar, import prices, shipping lanes and Nifty volatility, each with its inputs.</p>
+                <Link className="wd-mail" to="/world/gauges">See the gauges</Link>
+              </section>
               <section className="card wd-box" aria-labelledby="wd-ai-h">
                 <h2 id="wd-ai-h">How FinLit uses AI</h2>
                 <p>{q.data?.aiNote || "Rules and FinLit's own data come first. Any AI-written line is labelled, its numbers come from FinLit's database, and it is checked against FinLit's no-advice word list before it is shown."}</p>
