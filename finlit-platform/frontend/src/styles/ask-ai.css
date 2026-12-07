@@ -496,3 +496,6 @@
 .aif-hist-page .aif-hi { border: 1px solid var(--border); background: var(--s1); }
 .aif-hist-page .aif-hq { padding: 10px 12px; font-size: var(--fs-14); color: var(--text); }
 .aif-hist-page .aif-hm { opacity: 1; width: 40px; min-height: 40px; }
+/* task #610: a web source in an answer is a small muted label that opens the page, never a raw Markdown link */
+.aif-a-link { margin-left: 4px; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 2px; white-space: nowrap; }
+.aif-a-link:hover, .aif-a-link:focus-visible { color: var(--text); text-decoration-color: currentColor; }

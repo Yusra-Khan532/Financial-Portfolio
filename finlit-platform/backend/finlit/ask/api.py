@@ -698,6 +698,11 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             return
         assert result is not None
         shape_kind = done_.get("shapeKind")
+        if result["text"]:                   # task #610: web sources as tidy links (no brackets around them, no tracking parameters), for every answer
+            linked = shape.clean_links(result["text"])
+            if linked != result["text"]:
+                result["text"] = linked
+                yield sse("replace", {"text": linked})
         if v2 and result["text"] and result["stop"] == "end_turn":   # answer style v2: small slips mended without a model (ask/shape.py)
             tidied = shape.tidy(result["text"])
             if tidied != result["text"]:

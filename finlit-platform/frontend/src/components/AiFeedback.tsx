@@ -2,6 +2,7 @@
 // learn which answers help). Pressing a pressed thumb withdraws the vote. Works for visitors too; nothing personal is sent.
 import { useState } from "react";
 import { plainMath } from "../lib/plainMath";   // task #574: Copy gives the formula as it reads, not its LaTeX
+import { plainLinks } from "../lib/answerLinks";   // task #610: Copy gives each web source as "site (address)", not Markdown
 import { rememberVote, sendVote, storedVote, type AiEngine, type AiSurface, type Vote } from "../lib/aiFeedback";
 import "../styles/aifeedback.css";
 
@@ -14,7 +15,7 @@ export function AiFeedback({ surface, refKey, text, getText, question, label = "
   surface: AiSurface; /** which answer: stable for the same text */ refKey: string; /** what Copy copies, and the start of it is kept with a vote */ text?: string;
   /** or read it when needed (a long rendered block) */ getText?: () => string; question?: string; label?: string; /** Ask answers: who wrote it */ engine?: AiEngine;
 }) {
-  const body = () => plainMath((getText ? getText() : text) || "");
+  const body = () => plainLinks(plainMath((getText ? getText() : text) || ""));
   const [vote, setVote] = useState<Vote>(() => storedVote(surface, refKey));
   const [copied, setCopied] = useState(false), [note, setNote] = useState<string | null>(null);
   const copy = async () => {
