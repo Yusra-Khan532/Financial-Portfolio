@@ -133,7 +133,8 @@ async def put_pages(store: Any, link: str, symbol: str, kind: str, title: Option
         async with store.pool.acquire() as conn:
             await index_document(conn, link, sym, kind, day, pages)
     except Exception:
-        log.warning("document passages not made for %s; the doc-index job makes them", link, exc_info=True)
+        safe = "".join(ch if ch.isprintable() else " " for ch in str(link))[:300]     # one printable line in the log
+        log.warning("document passages not made for %s; the doc-index job makes them", safe, exc_info=True)
     return True
 
 
