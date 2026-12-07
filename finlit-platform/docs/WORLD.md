@@ -54,7 +54,7 @@ Rules every part obeys:
 | 20 | FinLit AI and MCP integration | M | 3 | 6–18, 23 | To do |
 | 21 | Terminal layout, Hindi and phone polish | M | 3 | 6–18, 23, 24 | To do |
 | 22 | Source adapters: one interface, fallback groups, health | M | 0 | 0 | **Done** (task #567) |
-| 23 | Free-quota AI router | M | 1b | 0, 22 | To do |
+| 23 | Free-quota AI router | M | 1b | 0, 22 | **Done** (task #577) |
 | 24 | Offload compute (GitHub Actions, Kaggle, optional Oracle) | M | 0 | 0 | **Done** (task #570) |
 | 25 | Widget layer (live FX, crypto, CFD indices, calendar) | S | 0 | 0, 22 | **Done** (task #571) |
 | 26 | FinLit-computed gauges (overnight India proxy, dollar gauge, import basket, shipping stress) | M | 1b | 1, 22 | To do |
@@ -88,6 +88,10 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D23 | Widget format and placement (Part 25) | TradingView's Web Component widgets (`tv-ticker-tape`, `tv-market-overview`, `tv-economic-calendar`, one shared loader from `widgets.tradingview-widget.com`), not the older iframe scripts; until Part 7 ships they sit on Markets today (`/markets`), whose World markets section becomes three tabs: Prices (the Live strip above FinLit's tiles), Live board, Calendar | 7, 8, 25 |
 | D24 | Loading and consent (Part 25) | Desktop: a widget's script loads when its place comes within 200 px of the screen. Phones and touch screens: only after a tap on "Show live prices", remembered for the visit (sessionStorage), after which the page's other widgets load as they come on screen. A widget that has not started in 12 s, or whose script errors or is blocked, shows FinLit's own figures with the reason and "Try again" | 7, 8, 25 |
 | D25 | Content-Security-Policy (Part 25) | Exactly the hosts a browser was seen to need on 6 Dec 2026: script-src `widgets.tradingview-widget.com`; frame-src that host and `www.tradingview-widget.com` (the calendar's frame); connect-src `snowplow-pixel.tradingview.com` (the widgets' usage count; blocked, it leaves a console error on every load); the symbol logos are images, already allowed | 25 |
+| D26 | Morning reserve (Part 23) | 20% of each provider's calls a day (rounded up) are kept for the brief until the brief has run in that provider's day; if no brief has run by 09:00 IST (the brief window is 06:30-08:00), the reserve is released for the rest of that day, so a missed brief never leaves quota unused | 11, 23 |
+| D27 | Provider addresses and keys (Part 23) | Fixed per provider kind in `ai/providers.py`; the Console edits only the model id, caps, clock, data class, places, on/off and note, so no Console edit can send a key to another address. Key names: `GROQ_API_KEY`, `WORLD_GEMINI_API_KEY` (the desk's own Gemini project, as in the register), `CLOUDFLARE_AI_TOKEN` with `CLOUDFLARE_ACCOUNT_ID`, `SAMBANOVA_API_KEY`, `OPENROUTER_API_KEY`, `ANTHROPIC_API_KEY` (already set). FinLit AI's own engine, with no model id in its row, uses the model chosen in Console > FinLit AI | 23 |
+| D28 | Canary set and demotion (Part 23) | Until Part 12's gold set exists: five fixed headlines (oil, the repo rate, the rupee, gold, the Nifty) in one call per provider at 14:10 IST, after Gemini's day has turned. Demoted below 60% or on a drop of 40 points; back in place at 80%. A provider that does not answer keeps its standing | 12, 23 |
+| D29 | Card cache (Part 23) | One stored answer per story, version and task (`ai_cards`); a facts-only card is asked again after an hour, an AI card only when the story's version changes | 10, 23 |
 
 ## Part 0: what is in place
 
@@ -140,6 +144,38 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
   (SEC asks for a contact address in the User-Agent: Part 3); `imf-news` 403 (a relay source: Part 3 with the relay); `pib-rss` redirects to the
   Hindi feed and gives no dates (Part 3 reads it its own way); `nse-announcements` answers an empty feed and has moved to nsearchives.nseindia.in
   (Part 3); `ofac-recent`'s newest item is from March 2023 (the feed looks retired: Part 3 to replace it with OFAC's recent-actions page).
+
+## Part 23: what is in place
+
+- **The package** `backend/finlit/ai/` (task #577). `router.py`: `Router.call(task, prompt, spec, member_data=...)` walks the order for the task
+  (Console priority, demoted providers last), skips a row that is off, has no key, no model id or no client, or is public-only on a member call, takes
+  one call from the quota, asks the provider and checks the answer. Tasks: `card`, `classify`, `brief`, `extract`, `ask` (member text). The result
+  carries "AI-assisted · not reviewed", or is the facts-only result ("Summary unavailable right now; the facts below are complete") with every
+  provider tried and why. `card(router, story_id, version, ...)` keeps one answer per story version in `ai_cards`; a facts-only card is asked again
+  after an hour (D29). `brief_done()` is what Part 11 calls once the morning brief has run (it releases the reserve).
+- **The provider table**, migration 185 (`ai_providers`): provider kind, label, model id (Console data only; empty in the seed), calls a day and a
+  minute, reset clock (midnight Pacific, midnight UTC = 05:30 IST, midnight IST, or the provider's response headers), data class (public only, or
+  member data too), a place per task, on/off, a note, the canary score and demotion, who changed it last. Seeded rows: Groq, Gemini (a light model
+  and a card model, separate quotas), Cloudflare Workers AI, SambaNova, OpenRouter, FinLit AI's own engine (off) and Amazon Bedrock (off; its client
+  is not built yet). Each kind's address and key names are fixed in `ai/providers.py` (D27); member data needs both the kind and the row to allow it:
+  Gemini, OpenRouter, Workers AI and SambaNova never get member text (D9).
+- **Quota**, `ai/quota.py`: one Redis counter per provider per provider-day (`ai:q:{id}:{day}`) and per minute, the outcomes of the day (ok, quota,
+  error, failed a check), the provider's own `x-ratelimit-*` headers, a "day's calls used" mark on a daily quota error and a short rest on a minute
+  limit. The morning reserve: 20% of each provider's calls a day are kept for the `brief` task until the brief has run in that provider day, or until
+  09:00 IST has passed in it (D26).
+- **Failures and checks**: a 429, a 402 or a quota message (Gemini's `QuotaFailure`, `quotaValue` and `retryDelay` are read) moves the call to the next
+  provider and is never retried on the same one. `ai/validators.py` checks every answer: the JSON schema, entities only from the candidate list
+  (`only_candidates`; Part 2's `matcher.only_candidates` replaces it when it lands), every number against the given facts, the direction against
+  FinLit's rule, and `finlit.wording.problems`. A failed check retries once on the next provider, then the facts-only result.
+- **Canary**, `ai/canary.py`, job `ai-canary` (daily 14:10 IST, `run-ai-canary --max-minutes 4`, limit 8): five fixed headlines in one call per ready
+  provider, scored on the schema, the candidates, the direction and the wording; demoted below 60% or on a drop of 40 points, back at 80% (D28). No
+  provider ready: the run records "no provider configured" and completes. Table `ai_canary_runs`.
+- **Console > AI quotas** (`components/admin/AiQuotasAdmin.tsx`, `styles/ai-quotas.css`, prefix `aqp-`): the keys set on the server (names only),
+  calls used and left per provider in its own day (the reserve shown apart), the minute, the next reset in IST, the order per task with the provider in
+  use, the canary runs, and the editor per provider (audited as `ai_provider_edit`, with a reason). Routes `GET /api/admin/ai-router`, `PUT
+  /api/admin/ai-router/providers/{id}`, `POST /api/admin/ai-router/canary` (admin, sign-in code, Origin, CSRF).
+- **Proof**: `backend/tests/test_world_ai_router.py` (no real provider is called), `frontend/src/components/admin/AiQuotasAdmin.test.tsx`, shots in
+  `docs/tasks/577-checklist.md`.
 
 ## Part 24: what is in place
 
