@@ -12,7 +12,7 @@ from finlit.world import register, widgets
 from finlit.wording import problems
 from test_auth import anon, app, make_admin  # noqa: F401  (fixtures and helpers)
 from test_integration import ingested, make_settings, store  # noqa: F401  (fixtures)
-from test_world_adapters import _mfa_admin
+from test_world_adapters import JOB_GROUPS, _mfa_admin  # JOB_GROUPS: rates-us and, since Part 3, the wire groups
 
 NOW = datetime(2026, 12, 6, 12, 0, tzinfo=timezone.utc)
 WIDGETS = [s for s in register.seed() if s["method"] == "widget"]
@@ -148,7 +148,8 @@ async def test_the_widgets_route_is_public_and_follows_the_console_switch(app, a
     assert (await admin.put("/api/world/admin/sources/tv-ticker-tape", json={"enabled": True})).status_code == 200
     assert (await anon.get("/api/world/widgets")).json()["widgets"]["strip"]["on"] is True
     v = (await admin.get("/api/world/admin/sources")).json()
-    assert v["counts"]["byJob"] == 2                                          # widgets have no adapter: the world-sources job never fetches them
+    assert not any(g["group"] == "widget-live" and g["byJob"] for g in v["groups"])   # widgets have no adapter: no job ever fetches them
+    assert v["counts"]["byJob"] == JOB_GROUPS
     pub = {s["id"]: s for s in (await anon.get("/api/world/sources")).json()["sources"]}
     assert pub["tv-ticker-tape"]["status"] == "active" and pub["tv-ticker-tape"]["method"] == "Embedded widget"
 
