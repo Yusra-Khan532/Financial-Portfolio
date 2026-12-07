@@ -197,7 +197,7 @@ def test_the_answer_links_the_sector_pages():
 # Task #349 PR 5: adding the two tools changed the tool list once (deliberately). Task #410 changed it once more (the sector tool says "on the paid plans",
 # not "on Silver"). Bulk & Block Deals (27 Nov 2026) added get_bulk_block_deals. Task #495 follow-up (4 Dec 2026): the Discover tool's themes are the 35
 # of the Extended directory (a company can be placed in any of them). This is its hash now; it must be the same for every question.
-TOOLS_SHA256 = "4028d6b7fb86be6c44c515d8cc990c09352ad8e258b8148dd2c46321f02a2da0"   # task #562: get_sector_history (Sector Pulse history and NSDL FPI flows by sector), on top of task #560; was d44de85b… (task #560: search_company_filings), 68457827… (task #564: get_fii_dii_flows gives month and period totals with their source), 8c90f4d2… (task #537), ed9b392f…
+TOOLS_SHA256 = "47b895cce473be8a0422b4b45089eeae952f93bf397e71b1d1492a2b8efb0f89"   # task #562: get_sector_history (Sector Pulse history and NSDL FPI flows by sector), after the sector tools, on top of task #561; was 98812dfb… (task #561: screen_shareholding), d44de85b… (task #560: search_company_filings), 68457827… (task #564), 8c90f4d2… (task #537), ed9b392f…
 
 
 def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
@@ -210,4 +210,4 @@ def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
     assert hashlib.sha256(service.SYSTEM.encode()).hexdigest() == SYSTEM_SHA256
 
 
-SYSTEM_SHA256 = "1fe5de83b72acd8b0712193a6861e4c78ea1984c0b500b200de73dcae728d3a4"   # service.SYSTEM since task #560 (6 Dec 2026): search_company_filings for several quarters; was 8ec11ad9… (task #564: flow totals are quoted with their source, never summed from days), ac2926c2… (task #559: before "not disclosed", read the three documents), 4d25a8f2… (task #557), a4fbe273… (task #538)
+SYSTEM_SHA256 = "43cd9cb0f9f4824c383cbf58cce95b59ddb32db0ce25f4543bb3c0ce5c102d9f"   # service.SYSTEM since task #574 (7 Dec 2026): formulas in plain text, never LaTeX; was 1fe5de83… (task #560: search_company_filings for several quarters), 8ec11ad9… (task #564: flow totals are quoted with their source, never summed from days), ac2926c2… (task #559: before "not disclosed", read the three documents), 4d25a8f2… (task #557), a4fbe273… (task #538)

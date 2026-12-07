@@ -418,7 +418,7 @@ export function matchQuestion(text: string, company?: string | null): Match | nu
   return null;
 }
 
-const ALL_GENERAL: Q[] = [...TOPICS.flatMap((x) => x.questions), ...STARTERS.map((s, i) => ({ id: "s" + i, text: s.q })), ...MARKET_QUESTIONS]
+const ALL_GENERAL: Q[] = [...TOPICS.flatMap((x) => x.questions), ...STARTERS.map((s, i) => ({ id: "s" + i, text: s.q })).filter((q) => !asksRetiredScore(q.text)), ...MARKET_QUESTIONS]   // task #575: never offered
   .filter((q, i, a) => a.findIndex((y) => y.text === q.text) === i);
 /** The listed questions whose words match what was typed (all words, any order): the general ones, and the company's own when a company is chosen. */
 const STOP = new Set(("is are was were be been the a an of in on at to for and or with it its it's how what which who whom does do did has have had this that these those me my i "
