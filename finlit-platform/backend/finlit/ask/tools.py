@@ -18,6 +18,7 @@ from . import prism_meaning   # task #382: what each FinLit Prism figure means
 from . import sectors as S   # task #349 PR 5: Sector Pulse and Sector Rotation
 from . import holdings as H   # task #561: an index screened by shareholding change
 from . import risk as R   # task #563: index and USD/INR series, portfolio risk
+from . import site_pages as SP   # task #614: every other FinLit page, read as the member (read_finlit_page)
 
 # A tool result is kept under about 3,000 tokens (the MCP server allows 100 KB): smaller is faster and cheaper, and the biggest list is cut with a note.
 RESULT_CAP = 12_000
@@ -177,7 +178,7 @@ MINE = [
     Tool("get_my_funds", "My mutual funds", "This member's own mutual fund portfolio on FinLit: the funds, units, value, and how the funds are spread and overlap, as their plan shows it.", {}, get_my_funds),
     Tool("get_my_watchlists", "My watchlists", "The names of this member's watchlists on FinLit and the companies in each.", {}, get_my_watchlists),
 ]
-TOOLS: List[Tool] = [*PAGE, *P.TOOLS, *S.TOOLS, *H.TOOLS, *MCP_TOOLS, *MINE, *R.TOOLS]   # P: the other FinLit pages (task #218); S: Sector Pulse and Rotation (task #349); H: task #561; R: risk (task #563)
+TOOLS: List[Tool] = [*PAGE, *P.TOOLS, *S.TOOLS, *H.TOOLS, *MCP_TOOLS, *MINE, *R.TOOLS, SP.tool()]   # P: the other FinLit pages (task #218); S: Sector Pulse and Rotation (task #349); H: task #561; R: risk (task #563)
 TOOLS.insert(TOOLS.index(S.TOOLS[-1]) + 1, F.TOOL)   # task #560: a company's filing history by period
 BY_NAME: Dict[str, Tool] = {t.name: t for t in TOOLS}
 # What the panel says while a tool runs ("Reading RELIANCE's ratios…")
@@ -213,6 +214,8 @@ def definitions() -> List[Dict[str, Any]]:
 
 
 def label(name: str, args: Dict[str, Any]) -> str:
+    if name == "read_finlit_page":                       # task #614: which page
+        return SP.label(args if isinstance(args, dict) else {})
     what = DOING.get(name, "Reading FinLit data")
     if name == "read_company_document" and isinstance(args, dict) and args.get("document") in P.DOC_KINDS:   # task #254: which document
         what = f"Reading the {P.DOC_KINDS[args['document']].lower()}"

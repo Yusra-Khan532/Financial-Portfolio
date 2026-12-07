@@ -45,6 +45,7 @@ from . import followup  # task #349 PR 5: follow-ups keep the figures the earlie
 from . import blueprints, shape, variant   # the answer style v2 (blueprints), the shape check, and its console switch
 from . import engine as engines   # Claude, ChatGPT or Perplexity (Console > FinLit AI > Engine)
 from . import depth                # the owner, 7 Dec 2026: answering levels (brief, standard, deep), no 200-word cap
+from . import site_pages           # task #614: every FinLit page, the page the member is on, and the pages a question points to
 from . import guard, qbank         # task #538: the team's question bank (the note by bucket, intent and data code) and the secrets guard
 from . import growth               # task #557: a CAGR in the answer is worked out again from the financials tool's own figures
 from . import disclosed            # task #559: "not disclosed" is checked against every page of the three documents
@@ -107,6 +108,8 @@ class AskIn(BaseModel):
     engine: Optional[Literal["claude", "openai", "perplexity"]] = None
     # The owner, 7 Dec 2026 (ask/depth.py): the member's answer level, from the panel's Auto / Brief / Detailed and Go deeper. Auto lets the question decide.
     depth: Optional[Literal["auto", "brief", "standard", "deep"]] = None
+    # Task #614: the address of the FinLit page the member asked from (location.pathname), so "these results" or "this page" is read from it.
+    page: Optional[str] = Field(default=None, max_length=200, pattern=r"^/[A-Za-z0-9/_&.%-]*$")
 
     @model_validator(mode="after")
     def by_kind(self) -> "AskIn":
@@ -186,7 +189,8 @@ def cache_key(model: str, ctx: Ctx, body: AskIn) -> str:
     if body.kind == "summary":   # task #312: one summary per company per score day (scores are worked out once a night), the same for every plan
         return f"ask:answer:summary:{service.SUMMARY_VERSION}:{model}:{(body.symbol or '').upper()}:{datetime.now(service.IST).date().isoformat()}"
     q = re.sub(r"\s+", " ", (service.summary_question(body.symbol or "") if body.kind == "summary" else body.question).strip().lower())
-    h = hashlib.sha256(f"{q}|{body.symbol or ''}".encode()).hexdigest()[:32]
+    page = f"|{body.page}" if body.page else ""      # task #614: "these results" asked on another page is another answer
+    h = hashlib.sha256(f"{q}|{body.symbol or ''}{page}".encode()).hexdigest()[:32]
     kind = "summary:" if body.kind == "summary" else ""
     # the owner, 7 Dec 2026 (ask/depth.py): an answer level the member chose is its own answer; Auto keeps the key it always had
     level = f":L{body.depth}" if body.depth in depth.LEVELS else ""
@@ -582,11 +586,18 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             for d in doc_reads:
                 await emit("status", {"text": tools.label("read_company_document", d)})
             asked = [("read_company_document", d) for d in doc_reads] + extra
+            # Task #614: a question about the page the member asked from ("these results", "what does this page show") reads that page first.
+            pnote, here = site_pages.page_note(body.page, question) if kind == "question" else ("", None)
+            if here:
+                asked.append(("read_finlit_page", {"page": here[0], **here[1]}))
+                await emit("status", {"text": site_pages.label({"page": here[0]})})
             res = await within([tools.run(gw, n, a) for n, a in asked], until) if asked else []
             reads = [(r, x) for r, x in zip(asked, res) if x is not None]          # a read not finished in time is left out
             if len(reads) < len(asked):
                 log.warning("ask: %d of %d reads before the model were not finished in %ss", len(asked) - len(reads), len(asked), int(PREREAD_SECONDS))
             note = routing.note(kinds) + ("\n" + service.stance_note(question) if kind == "question" and service.stance_note(question) else "")   # task #270
+            if pnote:                         # task #614: the page the member is on, and the FinLit pages the question points to
+                note = (note + "\n" if note else "") + pnote
             shape_kind = blueprints.kind_of(question, kinds, bank=lens != question) if kind == "question" and wn is None else None
             # Task #538: the team's question bank. The question is labelled like the bank's 596 (bucket, intent, data code, user type, refusal) and
             # the note says what that label needs: the intent's must and must-not, the freshness rule, the depth, the bucket's sources, an example.

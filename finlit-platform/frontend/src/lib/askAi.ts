@@ -148,6 +148,9 @@ export const DEPTHS: { id: AnswerDepth; label: string; hint: string }[] = [
   { id: "brief", label: "Brief", hint: "The short answer, in a few lines" },
   { id: "deep", label: "Detailed", hint: "A full analysis: key takeaways, every part covered, tables" },
 ];
+/** Task #614: the address of the FinLit page the question was asked from (location.pathname), so FinLit AI reads "these results" from it.
+ *  Only a plain site path of at most 200 characters is sent. Pure: tested. */
+export const pageOf = (p?: string): string | undefined => (p && p.length <= 200 && /^\/[A-Za-z0-9/_&.%-]*$/.test(p) ? p : undefined);
 export const isDepth = (v: unknown): v is AnswerDepth => v === "auto" || v === "brief" || v === "standard" || v === "deep";
 /** The codes of the error events the browser makes itself (task #349): the stream ended with no "done" or "error", or the answer took too long. */
 export const INTERRUPTED = "interrupted", TIMED_OUT = "timeout";
@@ -166,7 +169,7 @@ export const safeFigures = (x: unknown): string | undefined => {
  *  reason when `signal` stops it (the Stop button). Task #349: the answer always ends with "done" or "error": a stream that ends without either is
  *  reported as an error event with code INTERRUPTED, and an answer still running after `timeoutMs` is stopped and reported with code TIMED_OUT. */
 export async function askAi(question: string, history: AskTurn[], symbol: string | null, on: (e: AskEvent) => void, signal?: AbortSignal,
-  timeoutMs = ASK_TIMEOUT_MS, opts: { fresh?: boolean; depth?: AnswerDepth; writingMs?: number } = {}): Promise<void> {
+  timeoutMs = ASK_TIMEOUT_MS, opts: { fresh?: boolean; depth?: AnswerDepth; writingMs?: number; page?: string } = {}): Promise<void> {
   const ctl = new AbortController();
   const stop = () => ctl.abort(signal?.reason);
   if (signal?.aborted) stop(); else signal?.addEventListener("abort", stop, { once: true });
@@ -184,7 +187,7 @@ export async function askAi(question: string, history: AskTurn[], symbol: string
   try {
     // task #349 PR 3: `fresh` asks for the full answer, without "since you last asked"; task #613: `depth`, the answer level the member chose
     await send({ question, history: history.slice(-6).map(trimTurn), ...(symbol ? { symbol } : {}), ...(opts.fresh ? { fresh: true } : {}),
-      ...(opts.depth && opts.depth !== "auto" ? { depth: opts.depth } : {}) }, seen, ctl.signal);
+      ...(opts.depth && opts.depth !== "auto" ? { depth: opts.depth } : {}), ...(pageOf(opts.page) ? { page: pageOf(opts.page) } : {}) }, seen, ctl.signal);
   } catch (err) {
     if (!late || signal?.aborted) throw err;              // a refusal, a network failure, or the member's Stop
   } finally {
