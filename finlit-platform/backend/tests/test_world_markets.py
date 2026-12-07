@@ -1,6 +1,7 @@
 """Global Desk Part 1 (docs/WORLD.md): the world data store (world/markets.py, table world_quotes_daily, migration 183), the shared official
-fetchers (world/series.py, moved from lab/global_cues.py), the register's display class (world_sources.display), the world-markets job and its
-freshness datasets, and the public tracker (/api/global-markets): every row with its source, delay and as-of date, or a dash and the reason."""
+fetchers (world/series.py, moved from lab/global_cues.py), the market-data feeds (world/quotes.py, moved from global_markets.py), the world-markets
+job and its freshness datasets, and the public tracker (/api/global-markets): every row with its source, delay and as-of date, or a dash and the
+reason when its data is missing."""
 import json
 from datetime import date, datetime, timedelta, timezone
 
@@ -13,7 +14,7 @@ from finlit.jobs import freshness
 from finlit.jobs.registry import LIMIT_POLICY, build_jobs
 from finlit.lab import global_cues as G
 from finlit.world import markets as wm
-from finlit.world import register, series
+from finlit.world import quotes, register, series
 from finlit.world.adapters import us_rates
 from finlit.world.register_data import SOURCES
 from test_auth import anon, app  # noqa: F401  (fixtures)
@@ -21,6 +22,10 @@ from test_integration import ingested, make_settings, store  # noqa: F401  (fixt
 
 SEED = {s["id"]: s for s in SOURCES}
 NOW = datetime(2026, 12, 7, 2, 0, tzinfo=timezone.utc)
+DAYS = [date(2026, 12, 2), date(2026, 12, 3), date(2026, 12, 4)]
+NO_KEYS = {"TWELVEDATA_API_KEY": "", "EODHD_API_KEY": ""}
+RDAYS = [date.today() - timedelta(days=k) for k in (5, 4, 3)]     # the integration tests: closes a few days old, inside every age limit
+LAST = RDAYS[-1]
 
 
 # ------------------------------------------------------------------------------------------------ the fetchers moved, nothing else changed
@@ -34,121 +39,140 @@ def test_the_lab_and_the_adapters_read_the_one_set_of_fetchers():
     assert series._source_of("us10y", "frb_h15", 2026)["sourceId"] == "fed-h15" and series._source_of("brent", "fred", 2026)["sourceId"] == "fred-csv"
 
 
-# ------------------------------------------------------------------------------------------------ the register says where figures may appear
-def test_the_register_says_where_each_source_may_appear():
-    assert register.validate(SOURCES) == []
-    assert {register.display_of(SEED[s]) for s in ("yahoo-chart", "twelvedata-free", "eodhd-free", "alphavantage-free")} == {"lab"}
-    for s in ("fed-h15", "fed-h10", "treasury-yield-curve", "nyfed-effr", "eia-spot-hist", "fbil-ref-rate", "fred-csv", "tv-ticker-tape"):
-        assert register.display_of(SEED[s]) == "public", s
-    assert register.display_of(SEED["coinbase-ticker"]) == "internal"           # a market source shows nothing until its entry says so
-    assert SEED["twelvedata-free"]["status"] == SEED["eodhd-free"]["status"] == "planned"   # the public card no longer reads them
-    bad = [{**SEED["fed-h15"], "display": "everywhere"}]
-    assert register.validate(bad) == ["fed-h15: display 'everywhere'"]
-    from finlit.world import api as world_api                                   # the public /world/sources list says where each one is shown
-    assert world_api.SHOWN_LABEL[register.display_of(SEED["fed-h15"])] == "On FinLit's public pages"
-    assert world_api.SHOWN_LABEL[register.display_of(SEED["yahoo-chart"])] == "Trading Lab only"
-    assert set(world_api.SHOWN_LABEL) == set(register.DISPLAYS)
+def test_the_market_feeds_parse_as_before():
+    assert quotes.parse_twelve({"values": [{"datetime": "2026-12-04", "close": "8100.5"}, {"datetime": "2026-12-03", "close": "8090"}]}) == \
+        ({date(2026, 12, 3): 8090.0, date(2026, 12, 4): 8100.5}, None)
+    assert quotes.parse_twelve({"status": "error", "message": "plan"})[1] == "Twelve Data did not return this series: plan"
+    assert quotes.parse_eodhd([{"date": "2026-12-04", "close": 921.4}, {"date": "2026-12-03", "close": None}]) == ({date(2026, 12, 4): 921.4}, None)
+    assert quotes.parse_eodhd({"message": "no"})[1] == "EODHD did not return this series: no"
+    assert {s["key"] for s in quotes.MARKET} >= {"sp500", "nasdaq", "dow", "nikkei", "ftse", "dax", "cac", "hangseng", "shanghai", "gold"}
+    assert all(sym in wm.ALIASES["ftse"] for sym in quotes.TRACKERS) and wm.class_of("ftse_isf") == "fund" and wm.class_of("gold") == "commodity"
 
 
-def test_every_public_row_maps_to_a_register_row_that_allows_display():
-    """Every source a tracker row may be drawn from is a register row; a row is drawn only from one whose display is public, never from a Lab
-    source, even when the store holds closes from it."""
+# ------------------------------------------------------------------------------------------------ every public row: a register row, source, delay, as-of
+def _all_stored(symbols):
+    pts = [(d, 1.0 + i / 10) for i, d in enumerate(DAYS)]
+    return {sym: {sid: pts for sid in SEED} for sym in symbols}
+
+
+def test_every_public_row_maps_to_a_register_row():
+    """Every source of every tracker row is a register row, and every row with a figure carries its source, delay and as-of date. The rows shown
+    on the live site on 7 Dec 2026 (index levels, gold, the FTSE 100 through its tracker fund) all keep their figures."""
     reg = wm.seed_register()
     for s in gm.SERIES:
-        assert s["chain"] and all(c in SEED for c in s["chain"]), s["key"]
-        assert s.get("why") or any(reg[c]["display"] == "public" for c in s["chain"]), s["key"]
-    # every source of every chain has closes stored: only public ones may show
-    pts = [(date(2026, 12, 3), 1.0), (date(2026, 12, 4), 1.1)]
-    out = gm.build({s["key"]: wm.pick(s["chain"], {c: pts for c in s["chain"]}, reg, s.get("why")) for s in gm.SERIES}, NOW)
-    shown = [r for r in out["rows"] if r["last"] is not None]
-    assert {r["key"] for r in shown} == {"brent", "wti", "usdinr", "dxy", "eurusd", "us10y", "us2y"}
-    for r in shown:
-        src = SEED[r["sourceId"]]
-        assert register.display_of(src) == "public" and src["status"] == "active" and r["class"] == "public", r["key"]
-        assert r["source"] and r["delay"] in ("End of day", "End of day, published weekly", "Daily reference rate, 13:30 IST") and r["as_of"] == "2026-12-04"
+        assert s["chain"] and all(sid in SEED for sid, _ in s["chain"]), s["key"]
+    stored = _all_stored({sym for s in gm.SERIES for _, sym in s["chain"]})
+    out = gm.build({s["key"]: wm.pick(s["chain"], stored, reg, env=NO_KEYS, fred_of=gm.FRED_OF.get(s["key"]), now=NOW) for s in gm.SERIES}, NOW)
+    assert all(r["last"] is not None for r in out["rows"]), [r["key"] for r in out["rows"] if r["last"] is None]
     for r in out["rows"]:
-        if r["last"] is None:
-            assert r["source"] is None and r["why"] in (gm.NO_INDEX, gm.NO_GOLD) and r["d1"] is None and r["line"] == []
-    # the register's widget fallback keys are tracker rows with a public source
-    strip = SEED["tv-ticker-tape"]["widget"]["fallback"]
-    assert set(strip) <= {r["key"] for r in shown}
+        assert r["sourceId"] in SEED and r["source"] and r["delay"] and r["as_of"] == "2026-12-04" and r["why"] is None, r["key"]
+        assert r["delay"] in ("End of day", "End of day, published weekly", "Daily reference rate, 13:30 IST"), r
+    rows = {r["key"]: r for r in out["rows"]}
+    assert rows["sp500"]["source"] == "FRED" and rows["dax"]["source"] == "Twelve Data" and rows["us10y"]["source"] == "Federal Reserve (H.15)"
+    assert out["summary"]["indices"] == 9
+    # the FTSE 100 through its fund when only EODHD has it: labelled so, priced in pence
+    ftse = next(s for s in gm.SERIES if s["key"] == "ftse")
+    fund = gm.row(ftse, wm.pick(ftse["chain"], {"ftse_isf": {"eodhd-free": [(d, 900.0 + i) for i, d in enumerate(DAYS)]}}, reg, env=NO_KEYS, now=NOW), NOW)
+    assert fund["unit"] == "GBX" and fund["tracker"]["code"] == "ISF" and fund["source"] == "EODHD" and fund["delay"] == "End of day"
+    assert fund["tracker"]["note"].startswith("Shown through iShares Core FTSE 100 UCITS ETF (ISF), a fund that tracks the FTSE 100")
 
 
-@pytest.mark.parametrize("keys", [{}, {"TWELVEDATA_API_KEY": "x", "EODHD_API_KEY": "y"}], ids=["no keys", "keys set"])
+@pytest.mark.parametrize("keys", [NO_KEYS, {"TWELVEDATA_API_KEY": "x", "EODHD_API_KEY": "y"}], ids=["no keys", "keys set"])
 def test_the_no_key_dash(keys):
-    """Index levels and gold read free-key feeds before Part 1. Whether or not those keys are set on the server, the rows show a dash and the
-    reason; and a public source that needs a key the server does not have says so."""
+    """A row with nothing stored: with no market-data key on the server it says so; with a key, the last fetch's reason or that nothing is stored
+    yet. What is stored keeps showing after a key is removed."""
     reg = wm.seed_register()
-    for key in ("sp500", "ftse", "nikkei", "gold"):
+    for key in ("ftse", "dax", "hangseng", "gold"):
         s = next(x for x in gm.SERIES if x["key"] == key)
-        got = wm.pick(s["chain"], {}, reg, s.get("why"), env=keys)
-        assert got["points"] == [] and got["source"] is None and got["why"] == s["why"]
-    keyed = {"kx": {"id": "kx", "name": "Example data service", "status": "active", "enabled": True, "display": "public", "key_env": "EXAMPLE_KEY",
-                    "delay": "eod"}}
-    assert wm.pick(("kx",), {}, keyed, env={})["why"] == "Not connected yet: Example data service needs a key on the server, which is not set."
-    assert wm.pick(("kx",), {}, keyed, env={"EXAMPLE_KEY": "set"})["why"] == wm.NO_DATA
-    got = wm.pick(("kx",), {"kx": [(date(2026, 12, 4), 2.0)]}, keyed, env={})
-    assert got["points"] == [(date(2026, 12, 4), 2.0)] and got["why"] is None   # what is stored still shows after a key is removed
+        got = wm.pick(s["chain"], {}, reg, env=keys, now=NOW)
+        assert got["points"] == [] and got["source"] is None
+        if keys is NO_KEYS:
+            assert got["why"] == "Not connected yet: this series needs a market-data key on the server (EODHD or Twelve Data)."
+        else:
+            assert got["why"] == wm.NO_DATA
+    dax = next(x for x in gm.SERIES if x["key"] == "dax")
+    assert wm.pick(dax["chain"], {}, reg, env=keys, reason="EODHD could not be read (answered HTTP 500); the next run asks again.",
+                   now=NOW)["why"].startswith("EODHD could not be read")
+    got = wm.pick(dax["chain"], {"dax": {"eodhd-free": [(date(2026, 12, 4), 24000.0)]}}, reg, env=NO_KEYS, now=NOW)
+    assert got["points"] == [(date(2026, 12, 4), 24000.0)] and got["why"] is None and got["source"] == "EODHD"
+    assert gm.row(dax, wm.pick(dax["chain"], {}, reg, env=NO_KEYS), NOW)["live"] == "/markets"   # a dashed index row links to the Live strip
 
 
-def test_pick_follows_the_chain_the_console_switch_and_the_newest_day():
+def test_pick_follows_the_chain_the_console_switch_the_newest_day_and_the_age_limit():
     reg = wm.seed_register()
     h15 = [(date(2026, 12, 2), 4.10), (date(2026, 12, 3), 4.12)]
     tsy = [(date(2026, 12, 3), 4.99), (date(2026, 12, 4), 4.15)]               # the Treasury has a newer day
-    got = wm.pick(gm.RATES, {"fed-h15": h15, "treasury-yield-curve": tsy}, reg)
+    rates = gm._chain(gm.RATES, "us10y")
+    got = wm.pick(rates, {"us10y": {"fed-h15": h15, "treasury-yield-curve": tsy}}, reg)
     assert got["points"] == [(date(2026, 12, 2), 4.10), (date(2026, 12, 3), 4.12), (date(2026, 12, 4), 4.15)]   # H.15 wins a day both have
-    assert got["sourceId"] == "treasury-yield-curve" and got["source"] == "US Treasury"
+    assert got["sourceId"] == "treasury-yield-curve" and got["source"] == "US Treasury" and got["class"] == "rate"
     reg["fed-h15"] = {**reg["fed-h15"], "enabled": False}                    # switched off in Console > World sources
-    assert wm.pick(gm.RATES, {"fed-h15": h15}, reg)["why"] == "FinLit has paused Federal Reserve H.15 data download for now."
-    fred = wm.pick(gm.CRUDE, {"fred-csv": h15}, reg, fred_of="U.S. EIA")
+    assert wm.pick(rates, {"us10y": {"fed-h15": h15}}, reg)["why"] == "FinLit has paused Federal Reserve H.15 data download for now."
+    fred = wm.pick(gm._chain(gm.CRUDE, "brent"), {"brent": {"fred-csv": h15}}, reg, fred_of="U.S. EIA")
     assert fred["source"] == "FRED (copy of U.S. EIA)" and fred["delay"] == "End of day"
-    assert wm.pick(("fed-h10",), {"fed-h10": h15}, reg)["delay"] == "End of day, published weekly"
-    assert wm.pick(("fbil-ref-rate",), {"fbil-ref-rate": h15}, reg)["delay"] == "Daily reference rate, 13:30 IST"
+    assert wm.pick((("fed-h10", "dxy"),), {"dxy": {"fed-h10": h15}}, reg)["delay"] == "End of day, published weekly"
+    assert wm.pick((("fbil-ref-rate", "usdinr"),), {"usdinr": {"fbil-ref-rate": h15}}, reg)["delay"] == "Daily reference rate, 13:30 IST"
+    # the age limit: a daily close 10 days old still shows; 11 days old is a dash with the reason (a weekly release has 21 days, EIA 16)
+    old = [(date(2026, 11, 26), 7000.0)]
+    sp = (("fred-csv", "sp500"),)
+    assert wm.pick(sp, {"sp500": {"fred-csv": old}}, reg, now=datetime(2026, 12, 6, 2, 0, tzinfo=timezone.utc))["why"] is None
+    late = wm.pick(sp, {"sp500": {"fred-csv": old}}, reg, now=NOW)
+    assert late["points"] == [] and late["why"] == ("The newest close from FRED is from 26 Nov 2026, more than 10 days old; the row shows figures "
+                                                     "again when a newer one arrives.")
+    assert wm.pick((("fed-h10", "eurusd"),), {"eurusd": {"fed-h10": [(date(2026, 11, 23), 1.09)]}}, reg, now=NOW)["why"] is None
+    assert wm.pick((("eia-spot-hist", "brent"),), {"brent": {"eia-spot-hist": [(date(2026, 11, 24), 63.0)]}}, reg, now=NOW)["why"] is None
+    # the FTSE 100: the index when Twelve Data has it, the fund only otherwise; an index and its fund are never mixed
+    ftse = next(s for s in gm.SERIES if s["key"] == "ftse")["chain"]
+    both = {"ftse": {"twelvedata-free": [(date(2026, 12, 3), 9700.0)]}, "ftse_isf": {"eodhd-free": [(date(2026, 12, 4), 921.4)]}}
+    got = wm.pick(ftse, both, reg, now=NOW)
+    assert got["points"] == [(date(2026, 12, 3), 9700.0)] and got["tracker"] is None
 
 
 def test_the_words_describe_and_never_advise():
-    text = [gm.NO_INDEX, gm.NO_GOLD, gm.DISCLAIMER, wm.NO_DATA, wm.no_key("X"), wm.paused("X"), *wm.DELAY.values(), *wm.DELAY_OF.values(),
-            *wm.SHORT.values(), *(s["label"] for s in gm.SERIES), series.__doc__, wm.__doc__, gm.__doc__]
+    text = [gm.DISCLAIMER, wm.NO_DATA, wm.no_key(["X"]), wm.paused("X"), wm.stale("X", date(2026, 12, 1), 10), quotes.no_key(["eodhd-free"]),
+            *wm.DELAY.values(), *wm.DELAY_OF.values(), *wm.SHORT.values(), *(s["label"] for s in gm.SERIES),
+            series.__doc__, wm.__doc__, gm.__doc__, quotes.__doc__]
     for t in text:
         assert not wording.problems(t), (t, wording.problems(t))
-    page = " ".join([gm.NO_INDEX, gm.NO_GOLD, gm.DISCLAIMER, wm.NO_DATA, wm.no_key("X"), wm.paused("X")]).lower()
-    assert not any(w in page for w in ("licen", "permission", "allowed to"))
 
 
 # ------------------------------------------------------------------------------------------------ the job and its datasets
 def test_the_world_markets_job_is_declared():
     job = next(j for j in build_jobs({}) if j.name == "world-markets")
     assert job.args == ("refresh-world-markets", "--max-minutes", "2") and job.cls == "light" and job.max_runtime_min == 5 and job.weight_mb == 60
-    assert job.sla.kind == "hours" and job.sla.hours == 30 and {w.window for w in job.windows} == {"MORNING", "AFTER_CLOSE"}
-    assert job.owns == ("world_rates", "world_crude") and LIMIT_POLICY["world-markets"].startswith("deadline")
+    assert job.interval_min == 60 and job.sla.kind == "hours" and job.sla.hours == 3
+    assert job.owns == ("world_rates", "world_crude", "world_indices") and LIMIT_POLICY["world-markets"].startswith("deadline")
     assert next(j for j in build_jobs({}) if j.name == "global-cues").args == ("refresh-global-cues", "--max-minutes", "2")   # the Lab's job unchanged
 
 
 def test_freshness_judges_the_store():
-    fresh, crude = freshness.judge_world(date(2026, 12, 4), date(2026, 11, 28), datetime(2026, 12, 8, 23, 0, tzinfo=timezone.utc))
+    ix, fresh, crude = freshness.judge_world(date(2026, 12, 4), date(2026, 11, 28), datetime(2026, 12, 8, 23, 0, tzinfo=timezone.utc), date(2026, 12, 4))
     assert fresh.key == "world_rates" and fresh.status == "fresh" and fresh.jobs == ["world-markets"]       # Friday's close on Tuesday night
-    assert crude.key == "world_crude" and crude.status == "fresh"
+    assert crude.key == "world_crude" and crude.status == "fresh" and ix.key == "world_indices" and ix.status == "fresh"
     late = freshness.judge_world(date(2026, 11, 27), None, datetime(2026, 12, 4, 23, 0, tzinfo=timezone.utc))
-    assert late[0].status == "stale" and late[1].status == "unknown"
+    assert late[1].status == "stale" and late[2].status == "unknown" and late[0].status == "unknown"
     rep = freshness.evaluate_facts({"world_rates_newest": date(2026, 12, 4)}, datetime(2026, 12, 7, 2, 0, tzinfo=timezone.utc), disk=10.0)
-    assert {"world_rates", "world_crude"} <= {d["key"] for d in rep["datasets"]}
+    assert {"world_rates", "world_crude", "world_indices"} <= {d["key"] for d in rep["datasets"]}
 
 
 # ------------------------------------------------------------------------------------------------ the store, filled and read
-def _fail_transport(calls):
+def _transport(calls, answers=None):
+    """Every host answers 503, except the URLs given (path or host -> body)."""
     async def h(req: httpx.Request):
         calls.append(req.url.host)
+        for k, body in (answers or {}).items():
+            if k in str(req.url):
+                return httpx.Response(200, text=body) if isinstance(body, str) else httpx.Response(200, json=body)
         return httpx.Response(503)
     return httpx.MockTransport(h)
 
 
 async def _seed_macro(conn, fetched: datetime, keys=None):
-    days = [date(2026, 12, 2), date(2026, 12, 3), date(2026, 12, 4)]
     for key in keys or series.FRED:
         await conn.executemany("INSERT INTO macro_points (series, d, v) VALUES ($1, $2, $3) ON CONFLICT (series, d) DO UPDATE SET v = EXCLUDED.v",
-                               [(series.SERIES[key], d, 4.0 + i / 100) for i, d in enumerate(days)])
+                               [(series.SERIES[key], d, 4.0 + i / 100) for i, d in enumerate(RDAYS)])
     await conn.executemany("INSERT INTO macro_points (series, d, v) VALUES ('usdinr_d', $1, $2) ON CONFLICT (series, d) DO UPDATE SET v = EXCLUDED.v",
-                           [(d, 90.0 + i / 10) for i, d in enumerate(days)])
+                           [(d, 90.0 + i / 10) for i, d in enumerate(RDAYS)])
     meta = {k: {"via": "frb_h15" if k in ("us10y", "us2y") else "eia" if k in ("brent", "wti") else "nyfed" if k == "fedfunds" else "frb_h10",
                 "fetchedAt": fetched.isoformat()} for k in series.FRED}
     meta["us2y"] = {"via": "fred", "fetchedAt": fetched.isoformat()}  # FRED gave it (its publishers did not answer)
@@ -156,62 +180,82 @@ async def _seed_macro(conn, fetched: datetime, keys=None):
                        series.SOURCES_META, json.dumps(meta))
 
 
-async def _clean(conn):
+async def _clean(conn, redis=None):
     await conn.execute("DELETE FROM world_quotes_daily")
     await conn.execute("DELETE FROM macro_points WHERE series LIKE 'glob.%' OR series = 'usdinr_d'")
-    await conn.execute("DELETE FROM macro_meta WHERE key = $1", series.SOURCES_META)
+    await conn.execute("DELETE FROM macro_meta WHERE key = ANY($1::text[])", [series.SOURCES_META, wm.QUOTES_META])
+    if redis is not None:
+        for k in await redis.keys("world-quotes:eod:*"):
+            await redis.delete(k)
+
+
+def _fred_csv(sid: str, base: float) -> str:
+    return f"observation_date,{sid}\n" + "".join(f"{d.isoformat()},{base + i}\n" for i, d in enumerate(RDAYS))
 
 
 @pytest.mark.integration
-async def test_the_job_fills_the_store_without_asking_again_what_global_cues_just_fetched(app, anon):  # noqa: F811
+async def test_the_job_fills_the_store_with_every_row_and_the_page_shows_them(app, anon):  # noqa: F811
     st = app.state.store
     await register.sync(st.pool)
     now = datetime.now(timezone.utc)
     async with st.pool.acquire() as conn:
-        await _clean(conn)
+        await _clean(conn, st.redis)
         await _seed_macro(conn, now - timedelta(hours=1))
+    eod = [{"date": d.isoformat(), "close": 900.0 + i} for i, d in enumerate(RDAYS)]
+    answers = {"id=SP500": _fred_csv("SP500", 7400), "id=NASDAQCOM": _fred_csv("NASDAQCOM", 24000), "id=DJIA": _fred_csv("DJIA", 50000),
+               "id=NIKKEI225": _fred_csv("NIKKEI225", 59000), "id=DEXINUS": _fred_csv("DEXINUS", 88),
+               "eod/GDAXI.INDX": eod, "eod/FCHI.INDX": eod, "eod/HSI.INDX": eod, "eod/SSEC.INDX": eod, "eod/XAUUSD.FOREX": eod, "eod/ISF.LSE": eod}
     calls: list = []
-    async with httpx.AsyncClient(transport=_fail_transport(calls)) as c:
-        out = await wm.refresh(st, client=c, now=now)
-    assert calls == [] and out["asked"] == [] and out["status"] == "ok" and set(out["stored"]) == set(wm.SYMBOLS)
-    assert out["latest"]["usdinr"] == "2026-12-04"
+    async with httpx.AsyncClient(transport=_transport(calls, answers)) as c:
+        out = await wm.refresh(st, client=c, now=now, env={"EODHD_API_KEY": "k", "TWELVEDATA_API_KEY": ""})
+    assert out["asked"] == [] and "www.federalreserve.gov" not in calls                     # the official series were fetched an hour ago
+    assert set(calls) == {"fred.stlouisfed.org", "eodhd.com"} and out["status"] == "ok", out
     async with st.pool.acquire() as conn:
-        rows = {(r["symbol"], r["date"]): r for r in await conn.fetch("SELECT * FROM world_quotes_daily")}
-    r = rows[("us10y", date(2026, 12, 4))]
-    assert r["source"] == "fed-h15" and r["class"] == "public" and r["close"] == 4.02 and r["prev"] == 4.01
-    assert rows[("us2y", date(2026, 12, 4))]["source"] == "fred-csv" and rows[("usdinr", date(2026, 12, 4))]["source"] == "fbil-ref-rate"
-    assert rows[("brent", date(2026, 12, 2))]["prev"] is None
-    # a second run writes nothing new (an unchanged row is not rewritten) and still says ok
-    assert (await wm.refresh(st, client=None, now=now))["status"] == "ok"
-    # the public answer, rebuilt from the store at once
+        rows = {(r["symbol"], r["date"], r["source"]): r for r in await conn.fetch("SELECT * FROM world_quotes_daily")}
+    r = rows[("us10y", LAST, "fed-h15")]
+    assert r["class"] == "rate" and r["close"] == 4.02 and r["prev"] == 4.01
+    assert rows[("sp500", LAST, "fred-csv")]["class"] == "index" and rows[("ftse_isf", LAST, "eodhd-free")]["class"] == "fund"
+    assert rows[("gold", LAST, "eodhd-free")]["class"] == "commodity" and ("usdinr", LAST, "fbil-ref-rate") in rows
+    # a second run within the hour asks nothing and still says ok
+    calls.clear()
+    async with httpx.AsyncClient(transport=_transport(calls)) as c:
+        assert (await wm.refresh(st, client=c, now=now + timedelta(minutes=10), env={"EODHD_API_KEY": "k"}))["status"] == "ok" and calls == []
+    # the public answer, rebuilt from the store at once: every row with its figure, source, delay and as-of date
     b = (await anon.get("/api/global-markets")).json()
     rows = {x["key"]: x for x in b["rows"]}
+    assert all(x["last"] is not None and x["source"] and x["delay"] and x["as_of"] == LAST.isoformat() for x in b["rows"]), \
+        [(x["key"], x["why"]) for x in b["rows"] if x["last"] is None]
+    assert rows["sp500"]["last"] == 7402 and rows["sp500"]["source"] == "FRED" and rows["dax"]["source"] == "EODHD"
+    assert rows["ftse"]["unit"] == "GBX" and rows["ftse"]["tracker"]["code"] == "ISF" and rows["gold"]["last"] == 902
     assert rows["usdinr"]["last"] == 90.2 and rows["usdinr"]["source"] == "FBIL" and rows["usdinr"]["delay"] == "Daily reference rate, 13:30 IST"
     assert rows["us2y"]["source"] == "FRED (copy of Federal Reserve (H.15))" and rows["dxy"]["delay"] == "End of day, published weekly"
-    assert all(x["as_of"] == "2026-12-04" for x in b["rows"] if x["last"] is not None)
-    assert all(x["last"] is None and x["why"] for x in b["rows"] if x["key"] in ("sp500", "dax", "hangseng", "gold"))
     async with st.pool.acquire() as conn:
-        await _clean(conn)
+        await _clean(conn, st.redis)
     gm.forget()
 
 
 @pytest.mark.integration
-async def test_the_job_asks_only_for_series_not_fetched_lately_and_a_silent_publisher_leaves_it_partial(app):  # noqa: F811
+async def test_the_job_asks_only_for_series_not_fetched_lately_and_a_silent_source_leaves_it_partial(app):  # noqa: F811
     st = app.state.store
     now = datetime.now(timezone.utc)
     async with st.pool.acquire() as conn:
-        await _clean(conn)
+        await _clean(conn, st.redis)
         await _seed_macro(conn, now - timedelta(hours=1))
         meta = json.loads(await conn.fetchval("SELECT body FROM macro_meta WHERE key = $1", series.SOURCES_META))
         meta["brent"]["fetchedAt"] = (now - timedelta(hours=8)).isoformat()   # global-cues fetched it this morning, 8 hours ago
         del meta["us2y"]["fetchedAt"]                                          # stored before Part 1: no fetch time
         await conn.execute("UPDATE macro_meta SET body = $2::jsonb WHERE key = $1", series.SOURCES_META, json.dumps(meta))
     calls: list = []
-    async with httpx.AsyncClient(transport=_fail_transport(calls)) as c:
-        out = await wm.refresh(st, client=c, now=now, max_minutes=0.2, request_s=1.0)
-    assert out["asked"] == ["brent", "us2y"] or set(out["asked"]) == {"brent", "us2y"}     # us2y has no fetch time (stored before Part 1)
+    async with httpx.AsyncClient(transport=_transport(calls)) as c:
+        out = await wm.refresh(st, client=c, now=now, max_minutes=0.2, request_s=1.0, env={})
+    assert set(out["asked"]) == {"brent", "us2y"}                              # us2y has no fetch time (stored before Part 1)
     assert set(calls) <= {"www.eia.gov", "www.federalreserve.gov", "home.treasury.gov", "fred.stlouisfed.org"} and "www.eia.gov" in calls
-    assert out["status"] == "partial" and set(out["failed"]) == {"brent", "us2y"} and "brent" in out["stored"]   # what is held keeps serving
+    assert "eodhd.com" not in calls and "api.twelvedata.com" not in calls     # no key: the market-data feeds are not asked
+    assert out["status"] == "partial" and {"brent", "us2y", "sp500"} <= set(out["failed"]) and "brent" in out["stored"]   # what is held keeps serving
+    assert out["marketWhy"]["dax"] == "Not connected yet: this series needs a market-data key on the server (EODHD or Twelve Data)."
+    assert "dax" not in out["failed"]                                         # a key not set is not a failure of the run
     async with st.pool.acquire() as conn:
-        await _clean(conn)
+        why = await wm.reasons(conn)
+        await _clean(conn, st.redis)
+    assert why["sp500"].startswith("FRED ") and why["dax"].startswith("Not connected yet")
     gm.forget()

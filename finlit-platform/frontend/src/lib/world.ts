@@ -10,8 +10,6 @@ export interface WorldSource {
   lastSuccess: string | null; newestItem: string | null;
   /** Part 22: this source is the one serving its fallback group now. */
   inUse?: boolean;
-  /** Part 1: where its figures appear ("On FinLit's public pages", "Trading Lab only", "Used inside FinLit; not shown as figures") */
-  shown?: string;
 }
 export interface WorldSources { sources: WorldSource[]; count: number; active: number; aiNote: string; disclaimer: string; asOf: string }
 export interface WorldStatus { desk: boolean; adminOnly: boolean }

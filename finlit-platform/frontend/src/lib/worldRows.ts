@@ -1,6 +1,6 @@
 // Global Desk Part 1 (docs/WORLD.md): the world-market rows of GET /api/global-markets, as every screen that shows them reads them (the Dashboard's
 // Global markets card, Markets today's World markets tiles and the Live strip's fallback tiles). Each row with a figure names its source, its delay
-// ("End of day", "Delayed 15 min") and the date of its figure; a row with no source FinLit shows on a public page has no figure and says why.
+// ("End of day", "Delayed 15 min") and the date of its figure; a row whose data is missing has no figure and says why.
 // Small on purpose: Markets today imports it without the dashboard card's globe and map data. Describes; never advises.
 import { MINUS, nf, dateFormat } from "./format";
 
@@ -23,13 +23,15 @@ export function sourceLine(r: Pick<WorldRow, "source" | "delay" | "as_of" | "asO
   return [r.source, r.delay, when ? `as of ${day(when)}` : ""].filter(Boolean).join(" · ");
 }
 
-/** A row's figure in its unit: ₹93.04, 4.12%, $1.0842 (a dollar rate to 4 decimals), $63.10 (a price per barrel), 120.35 (an index). */
+/** A row's figure in its unit: ₹93.04, 4.12%, $1.0842 (a dollar rate to 4 decimals), $63.10 (a price per barrel), 921.40p (a fund in pence), 120.35 (an index). */
 export function level(r: Pick<WorldRow, "last" | "unit">): string {
   if (r.last == null) return MINUS;
   if (r.unit === "₹") return `₹${nf(r.last, 2)}`;
   if (r.unit === "%") return `${nf(r.last, 2)}%`;
   if (r.unit === "US$") return `$${nf(r.last, 4)}`;
   if (r.unit.startsWith("US$")) return `$${nf(r.last, 2)}`;
+  if (r.unit === "GBX") return `${nf(r.last, 2)}p`;      // a fund that tracks the FTSE 100, priced in pence
+  if (r.unit === "GBP") return `£${nf(r.last, 2)}`;
   return nf(r.last, 2);
 }
 

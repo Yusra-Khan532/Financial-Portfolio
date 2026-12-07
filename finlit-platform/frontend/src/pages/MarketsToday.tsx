@@ -178,8 +178,8 @@ function LatestFilings() {
 }
 
 /** World markets tiles. Global Desk Part 1 (docs/WORLD.md): the figures come from FinLit's world data store; each row names its source, its delay
- *  and the date of its figure, and the markets with no source FinLit shows on a public page (index levels, the world gold price) show a dash with the
- *  reason, one line per reason (index levels are live in the strip just above). */
+ *  and the date of its figure; markets whose data is missing (no key on the server, a failed fetch, a close older than its limit) show a dash with
+ *  the reason, one line per reason, after the rows with figures (index levels are also live in the strip just above). */
 type Gm = { rows: WorldRow[] };
 export function World() {
   const q = useQuery<Gm>({ queryKey: ["global-markets"], queryFn: () => apiGet("/api/global-markets"), staleTime: 300_000, retry: 1 });

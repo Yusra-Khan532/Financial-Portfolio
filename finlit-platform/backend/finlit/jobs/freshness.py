@@ -101,12 +101,15 @@ def _us_close(d: Any) -> Optional[datetime]:
     return datetime.combine(d, time(21, 0), timezone.utc) if d else None
 
 
-def judge_world(rates: Any, crude: Any, now: datetime) -> List[Dataset]:
+def judge_world(rates: Any, crude: Any, now: datetime, indices: Any = None) -> List[Dataset]:
     """Global Desk Part 1: the world data store (world_quotes_daily) that the public world tracker reads. The US 10-year yield: the Federal Reserve
     Board publishes a day's yield the next US business day, and the world-markets job stores it the next IST morning, so a Friday close is the newest
     until about Wednesday morning IST (about 102 h), a US holiday adds a day: fresh within 120 h of the close, stale after 168 h. Brent: EIA publishes
-    its daily spot prices once a week, so the newest close can be about 12 days old: fresh within 312 h, stale after 408 h."""
-    return [judge_age("world_rates", "World markets: US yields and dollar (official, end of day)", ["world-markets"], _us_close(rates), now, 120.0, 168.0,
+    its daily spot prices once a week, so the newest close can be about 12 days old: fresh within 312 h, stale after 408 h. The S&P 500 (FRED's
+    daily close, posted the next US business day; the job asks every hour): the same rhythm as the yields, fresh within 120 h, stale after 168 h."""
+    return [judge_age("world_indices", "World markets: index levels (end of day)", ["world-markets"], _us_close(indices), now, 120.0, 168.0,
+                      "newest S&P 500 close in world_quotes_daily (FRED)"),
+            judge_age("world_rates", "World markets: US yields and dollar (official, end of day)", ["world-markets"], _us_close(rates), now, 120.0, 168.0,
                       "newest US 10-year close in world_quotes_daily (Federal Reserve H.15)"),
             judge_age("world_crude", "World markets: Brent and WTI crude (EIA, end of day)", ["world-markets"], _us_close(crude), now, 312.0, 408.0,
                       "newest Brent close in world_quotes_daily (EIA publishes weekly)")]
@@ -358,9 +361,10 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
                 pass
         f["results_upcoming"] = int(await _one(conn, "SELECT count(*) FROM feed_items WHERE kind = 'result' AND item_date >= $1", today) or 0)
         f["ipo_updated"] = await _one(conn, "SELECT max(updated_at) FROM ipos")
-        # Global Desk Part 1: the world data store's newest public close of the US 10-year yield (H.15) and of Brent (EIA)
-        f["world_rates_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'us10y' AND class = 'public'")
-        f["world_crude_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'brent' AND class = 'public'")
+        # Global Desk Part 1: the world data store's newest close of the US 10-year yield (H.15), of Brent (EIA) and of the S&P 500 (FRED)
+        f["world_rates_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'us10y'")
+        f["world_crude_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'brent'")
+        f["world_indices_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'sp500'")
         f["macro_outlook_run"] = await _one(conn, "SELECT max(finished_at) FROM macro_run_log WHERE status IN ('ok', 'partial')")
         f["flows_newest"] = await _one(conn, "SELECT max(d) FROM flows_daily")
         f["mf_nav"] = await _one(conn, "SELECT max(nav_date) FROM mf_schemes WHERE active")
@@ -494,7 +498,7 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     flows = judge_session("flows", "FII / DII flows", ["flows"], f.get("flows_newest"), exp, now, 3.0, 16.0)
     ds.append(flows)
     ds.append(judge_age("macro_outlook", "Macro & Sector Outlook", ["macro-outlook"], f.get("macro_outlook_run"), now, 30.0, 54.0, "last successful scoring run"))
-    ds.extend(judge_world(f.get("world_rates_newest"), f.get("world_crude_newest"), now))
+    ds.extend(judge_world(f.get("world_rates_newest"), f.get("world_crude_newest"), now, f.get("world_indices_newest")))
     ds.append(judge_nav(f.get("mf_nav"), now))
     ds.append(judge_age("fund_scores", "Fund scores", ["score-mf"], datetime.combine(_d(f["mf_score_run"]), time(12, 0), IST) if f.get("mf_score_run") else None, now, 40.0, 80.0))
     ds.append(judge_session("etf_prices", "ETF prices", ["etf"], f.get("etf_price"), exp, now, 3.0, 16.0))

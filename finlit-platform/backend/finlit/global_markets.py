@@ -6,12 +6,15 @@ yields, each with its latest value, the 1-day, 1-week and 1-month moves and a 1-
 closed now) for the world view on the dashboard. Every row says its source, its delay ("End of day", "Delayed 15 min") and the date of its latest
 figure (`source`, `delay`, `as_of`).
 
-Where the figures come from: the world data store (world/markets.py, table world_quotes_daily), filled by the `world-markets` job from the official
-publishers (Federal Reserve Board H.15 and H.10, the US Treasury, EIA; FRED's copy of the same series only as their fallback) and the FBIL rupee.
-Nothing is fetched when a page asks. A row is drawn only from a source the register (world_sources) shows on public pages; index levels and the world
-gold price have no such source yet, so their rows show a dash with the reason, and the Live strip on Markets today (Part 25) shows them live. The
-free Twelve Data and EODHD keys and FRED's index series that the card read before Part 1 are no longer read here.
-Describes; never advises. Information only, not investment advice.
+Where the figures come from: the world data store (world/markets.py, table world_quotes_daily), filled every hour by the `world-markets` job:
+  * S&P 500, Nasdaq Composite, Dow Jones and Nikkei 225: FRED's daily closes;
+  * FTSE 100, DAX, CAC 40, Hang Seng, Shanghai Composite and gold: Twelve Data when its key is set, else EODHD (the FTSE 100 through a fund that
+    tracks it, labelled so), daily closes (world/quotes.py);
+  * Brent and WTI: EIA, then FRED's copy; the dollar index and the euro: the Federal Reserve's H.10, then FRED's copy; the US 10-year and 2-year
+    yields: the Federal Reserve's H.15, the US Treasury, then FRED's copy (world/series.py);
+  * the rupee: FBIL's daily reference rate (the macro job), with FRED's copy of the Federal Reserve's rate for the days before it.
+Nothing is fetched when a page asks. A row shows a dash with the reason only when its data is missing: FinLit paused the source, the server has no
+key for it, its last fetch failed, or its newest close is older than its limit. Describes; never advises. Information only, not investment advice.
 """
 from __future__ import annotations
 
@@ -26,52 +29,61 @@ import orjson
 from fastapi import APIRouter, Request, Response
 
 from .world import markets as store_
-from .world.series import FRED as OFFICIAL
+from .world.series import FRED as OFFICIAL, H10
 
 log = logging.getLogger("finlit.global_markets")
 router = APIRouter()
 
 CACHE_KEY = "global-markets:v4"   # v4: read from the world data store (Part 1), every row with its source, delay and as-of date
-CACHE_SECONDS = 300               # the store changes twice a day; the job clears the shared Redis copy, so every API process answers from the new figures within 5 minutes
-DISCLAIMER = ("Information only, not investment advice. Each figure is its publisher's latest daily value, so it can be a day or more old; "
+CACHE_SECONDS = 300               # the job runs hourly and clears the shared Redis copy, so every API process answers from new figures within 5 minutes
+DISCLAIMER = ("Information only, not investment advice. Each figure is its source's latest daily close, so it can be a day or more old; "
               "the date beside it says how old.")
 
-# The tracker's rows: key (the store's symbol), label, group, unit, chain (register ids, first choice first), and for an index its place and session.
-# An index level and the world gold price have no source FinLit can show on a public page yet (their free feeds are for the Trading Lab only,
-# docs/GLOBAL-MARKETS.md): their chain lists only Lab sources, so the row shows a dash with its reason, and `live` points to the Live strip.
-LAB_ONLY = ("yahoo-chart", "twelvedata-free", "eodhd-free")
-NO_INDEX = "FinLit has no source it can show for index levels yet; live index prices are in the Live strip on Markets today."
-NO_GOLD = "FinLit has no source it can show for the world gold price yet; MCX gold futures in rupees are in the Commodities tab of Market events."
+# The tracker's rows: key, label, group, unit, chain ((register id, store symbol), first choice first), and for an index its place and session.
+# `live`: where an index's prices show live (the Live strip on Markets today, Part 25), linked when its row has no figure.
+FRED_IX = "fred-csv"
+MARKET = ("twelvedata-free", "eodhd-free")
 RATES = ("fed-h15", "treasury-yield-curve", "fred-csv")
 FX = ("fed-h10", "fred-csv")
 CRUDE = ("eia-spot-hist", "fred-csv")
 
 
-def _ix(key: str, label: str, group: str, city: str, lat: float, lon: float, tz: str, session: Tuple[str, str]) -> Dict[str, Any]:
-    return {"key": key, "label": label, "group": group, "unit": "pts", "chain": LAB_ONLY, "why": NO_INDEX, "live": "/markets",
+def _chain(sources: Tuple[str, ...], symbol: str) -> Tuple[Tuple[str, str], ...]:
+    return tuple((sid, symbol) for sid in sources)
+
+
+def _ix(key: str, label: str, group: str, chain, city: str, lat: float, lon: float, tz: str, session: Tuple[str, str]) -> Dict[str, Any]:
+    return {"key": key, "label": label, "group": group, "unit": "pts", "chain": chain, "live": "/markets",
             "city": city, "lat": lat, "lon": lon, "tz": tz, "session": session}
 
 
+NY = ("New York", 40.71, -74.01, "America/New_York", ("09:30", "16:00"))
 SERIES: List[Dict[str, Any]] = [
-    _ix("sp500", "S&P 500", "US", "New York", 40.71, -74.01, "America/New_York", ("09:30", "16:00")),
-    _ix("nasdaq", "Nasdaq Composite", "US", "New York", 40.71, -74.01, "America/New_York", ("09:30", "16:00")),
-    _ix("dow", "Dow Jones", "US", "New York", 40.71, -74.01, "America/New_York", ("09:30", "16:00")),
-    _ix("ftse", "FTSE 100", "Europe", "London", 51.51, -0.13, "Europe/London", ("08:00", "16:30")),
-    _ix("dax", "DAX", "Europe", "Frankfurt", 50.11, 8.68, "Europe/Berlin", ("09:00", "17:30")),
-    _ix("cac", "CAC 40", "Europe", "Paris", 48.86, 2.35, "Europe/Paris", ("09:00", "17:30")),
-    _ix("nikkei", "Nikkei 225", "Asia", "Tokyo", 35.68, 139.69, "Asia/Tokyo", ("09:00", "15:30")),
-    _ix("hangseng", "Hang Seng", "Asia", "Hong Kong", 22.32, 114.17, "Asia/Hong_Kong", ("09:30", "16:00")),
-    _ix("shanghai", "Shanghai Composite", "Asia", "Shanghai", 31.23, 121.47, "Asia/Shanghai", ("09:30", "15:00")),
-    {"key": "gold", "label": "Gold", "group": "Commodities", "unit": "US$/oz", "chain": LAB_ONLY, "why": NO_GOLD},
-    {"key": "brent", "label": "Brent crude", "group": "Commodities", "unit": "US$/bbl", "chain": CRUDE},
-    {"key": "wti", "label": "WTI crude", "group": "Commodities", "unit": "US$/bbl", "chain": CRUDE},
-    {"key": "usdinr", "label": "Rupee per US dollar", "group": "Currency and yields", "unit": "₹", "chain": ("fbil-ref-rate",)},
-    {"key": "dxy", "label": "US dollar index (broad)", "group": "Currency and yields", "unit": "index", "chain": FX},
-    {"key": "eurusd", "label": "Euro (US$ per €)", "group": "Currency and yields", "unit": "US$", "chain": FX},
-    {"key": "us10y", "label": "US 10-year yield", "group": "Currency and yields", "unit": "%", "chain": RATES},
-    {"key": "us2y", "label": "US 2-year yield", "group": "Currency and yields", "unit": "%", "chain": RATES},
+    _ix("sp500", "S&P 500", "US", _chain((FRED_IX,), "sp500"), *NY),
+    _ix("nasdaq", "Nasdaq Composite", "US", _chain((FRED_IX,), "nasdaq"), *NY),
+    _ix("dow", "Dow Jones", "US", _chain((FRED_IX,), "dow"), *NY),
+    # The FTSE 100 index has no closes on EODHD's free plan, so the row shows a fund that tracks it, said as such (the founder, 22 Nov 2026: "use
+    # the labelled tracker fund for FTSE 100"). Its moves follow the index; its price is the fund's. Twelve Data (when its key is set) gives the index.
+    _ix("ftse", "FTSE 100", "Europe", (("twelvedata-free", "ftse"), ("eodhd-free", "ftse_isf"), ("eodhd-free", "ftse_vuke")),
+        "London", 51.51, -0.13, "Europe/London", ("08:00", "16:30")),
+    _ix("dax", "DAX", "Europe", _chain(MARKET, "dax"), "Frankfurt", 50.11, 8.68, "Europe/Berlin", ("09:00", "17:30")),
+    _ix("cac", "CAC 40", "Europe", _chain(MARKET, "cac"), "Paris", 48.86, 2.35, "Europe/Paris", ("09:00", "17:30")),
+    _ix("nikkei", "Nikkei 225", "Asia", _chain((FRED_IX,), "nikkei"), "Tokyo", 35.68, 139.69, "Asia/Tokyo", ("09:00", "15:30")),
+    _ix("hangseng", "Hang Seng", "Asia", _chain(MARKET, "hangseng"), "Hong Kong", 22.32, 114.17, "Asia/Hong_Kong", ("09:30", "16:00")),
+    _ix("shanghai", "Shanghai Composite", "Asia", _chain(MARKET, "shanghai"), "Shanghai", 31.23, 121.47, "Asia/Shanghai", ("09:30", "15:00")),
+    {"key": "gold", "label": "Gold", "group": "Commodities", "unit": "US$/oz", "chain": _chain(MARKET, "gold")},
+    {"key": "brent", "label": "Brent crude", "group": "Commodities", "unit": "US$/bbl", "chain": _chain(CRUDE, "brent")},
+    {"key": "wti", "label": "WTI crude", "group": "Commodities", "unit": "US$/bbl", "chain": _chain(CRUDE, "wti")},
+    {"key": "usdinr", "label": "Rupee per US dollar", "group": "Currency and yields", "unit": "₹", "chain": (("fbil-ref-rate", "usdinr"), ("fred-csv", "usdinr"))},
+    {"key": "dxy", "label": "US dollar index (broad)", "group": "Currency and yields", "unit": "index", "chain": _chain(FX, "dxy")},
+    {"key": "eurusd", "label": "Euro (US$ per €)", "group": "Currency and yields", "unit": "US$", "chain": _chain(FX, "eurusd")},
+    {"key": "us10y", "label": "US 10-year yield", "group": "Currency and yields", "unit": "%", "chain": _chain(RATES, "us10y")},
+    {"key": "us2y", "label": "US 2-year yield", "group": "Currency and yields", "unit": "%", "chain": _chain(RATES, "us2y")},
 ]
+# The original publisher of a FRED copy, named with it ("FRED (copy of Federal Reserve (H.15))"); FRED's index series are FRED's own.
+FRED_OF = {**{k: v[5] for k, v in OFFICIAL.items()}, "usdinr": H10}
 HOME = {"city": "Mumbai", "lat": 19.08, "lon": 72.88, "tz": "Asia/Kolkata", "session": ("09:15", "15:30")}
+
 
 
 # ------------------------------------------------------------------------------------------------------------------ pure parts
@@ -116,20 +128,25 @@ def session_now(s: Dict[str, Any], now: datetime) -> Optional[Dict[str, Any]]:
 
 def row(s: Dict[str, Any], got: Dict[str, Any], now: datetime) -> Dict[str, Any]:
     """One tracker row from what world/markets.pick chose for it: its figures with source, delay and as-of date, or a dash and the reason."""
-    m = moves(got.get("points") or [], s["unit"])
+    trk = got.get("tracker")
+    unit = trk["unit"] if trk else s["unit"]
+    m = moves(got.get("points") or [], unit)
     shown = m["last"] is not None
-    return {"key": s["key"], "label": s["label"], "group": s["group"], "unit": s["unit"],
+    return {"key": s["key"], "label": s["label"], "group": s["group"], "unit": unit,
             "source": got.get("source") if shown else None, "sourceId": got.get("sourceId") if shown else None,
             "sourceName": got.get("sourceName") if shown else None, "sourceUrl": got.get("sourceUrl") if shown else None,
             "attribution": got.get("attribution") if shown else None, "delay": got.get("delay") if shown else None,
             "as_of": m["asOf"], "class": got.get("class") if shown else None, **m,
             "why": None if shown else (got.get("why") or store_.NO_DATA), "live": s.get("live"),
+            # the FTSE 100 shown through a fund that tracks it (the founder, 22 Nov 2026): its name, code and unit, and the note under the rows
+            "tracker": {**trk, "note": f"Shown through {trk['name']}, a fund that tracks the {s['label']}: the moves follow the index; the price "
+                                       f"is the fund's ({'pence' if unit == 'GBX' else 'pounds'}), not the index level."} if trk and shown else None,
             "place": {"city": s["city"], "lat": s["lat"], "lon": s["lon"], **(session_now(s, now) or {})} if s.get("city") else None}
 
 
 def build(picked: Dict[str, Dict[str, Any]], now: datetime) -> Dict[str, Any]:
     """picked: {key: world/markets.pick(...)}. The answer the dashboard and Markets today read."""
-    rows = [row(s, picked.get(s["key"]) or {"why": s.get("why")}, now) for s in SERIES]
+    rows = [row(s, picked.get(s["key"]) or {}, now) for s in SERIES]
     overseas = [r for r in rows if r["place"] and r["group"] in ("US", "Europe", "Asia")]
     valued = [r for r in overseas if r["d1"] is not None]
     return {"rows": rows, "home": {**HOME, **(session_now(HOME, now) or {})}, "asOfIst": now.astimezone(ZoneInfo("Asia/Kolkata")).strftime("%H:%M"),
@@ -153,10 +170,10 @@ async def collect(app, now: Optional[datetime] = None) -> Dict[str, Any]:
     now = now or datetime.now(timezone.utc)
     since = now.date() - timedelta(days=45)
     async with app.state.store.pool.acquire() as conn:
-        stored = await store_.load(conn, [s["key"] for s in SERIES], since)
+        stored = await store_.load(conn, {sym for s in SERIES for _, sym in s["chain"]}, since)
         reg = await store_.register(conn)
-    picked = {s["key"]: store_.pick(s["chain"], stored.get(s["key"], {}), reg, s.get("why"),
-                                    fred_of=OFFICIAL[s["key"]][5] if s["key"] in OFFICIAL else None) for s in SERIES}
+        why = await store_.reasons(conn)
+    picked = {s["key"]: store_.pick(s["chain"], stored, reg, fred_of=FRED_OF.get(s["key"]), reason=why.get(s["key"]), now=now) for s in SERIES}
     return build(picked, now)
 
 

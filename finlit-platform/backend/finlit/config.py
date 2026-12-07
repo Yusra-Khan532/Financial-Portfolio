@@ -79,8 +79,8 @@ class Settings:
     # the page then shows the MCX price alone and says the international price is not connected. Secrets: set only in the host's dashboard.
     metals_dev_api_key: str = field(default_factory=lambda: os.getenv("METALS_DEV_API_KEY", "").strip())
     metalprice_api_key: str = field(default_factory=lambda: os.getenv("METALPRICEAPI_KEY", "").strip())
-    twelvedata_api_key: str = field(default_factory=lambda: os.getenv("TWELVEDATA_API_KEY", "").strip())       # task #294; since Global Desk Part 1 not read by the public card (Trading Lab only, register status planned; docs/WORLD.md D26)
-    eodhd_api_key: str = field(default_factory=lambda: os.getenv("EODHD_API_KEY", "").strip())             # task #298; since Part 1 not read by the public card (Trading Lab only, planned; D26)
+    twelvedata_api_key: str = field(default_factory=lambda: os.getenv("TWELVEDATA_API_KEY", "").strip())       # task #294: the global markets card's Europe and Asia indices, gold and same-day moves (optional; set in .env.aws)
+    eodhd_api_key: str = field(default_factory=lambda: os.getenv("EODHD_API_KEY", "").strip())             # task #298: the free EODHD plan for the Europe and Asia indices and gold (set in .env.aws)
     # Global Desk Part 25 (world/widgets.py): the TradingView partner referral id carried by the live widgets' symbol links (not a secret; optional,
     # set in .env.aws once FinLit has joined the partner programme). Empty = the widgets keep TradingView's own links.
     tradingview_referral_id: str = field(default_factory=lambda: os.getenv("TRADINGVIEW_REFERRAL_ID", "").strip())

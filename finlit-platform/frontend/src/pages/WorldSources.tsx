@@ -29,7 +29,6 @@ function SourceRow({ s }: { s: WorldSource }) {
         <div><dt>Region</dt><dd>{regionName(s.region)}</dd></div>
         <div><dt>Read as</dt><dd>{s.method}</dd></div>
         <div><dt>How often</dt><dd>{s.refresh} · {s.delay}</dd></div>
-        {s.shown && <div><dt>Shown</dt><dd>{s.shown}</dd></div>}{/* Part 1: where its figures appear (public pages, Trading Lab only, or inside FinLit) */}
       </dl>
       <p className="wd-limits"><b>Limits:</b> {s.limits}</p>
       <p className="wd-credit"><b>Credit shown with its data:</b> {s.attribution}</p>

@@ -6,8 +6,8 @@
 // below it with every column lined up; continent headings in bold; pointing at a continent (its tile or its rows) turns the globe to it and lifts its
 // markets' pins, pointing at a row lifts that one market. Markets without data say so once per continent, not once per row.
 // Global Desk Part 1 (docs/WORLD.md, 7 Dec 2026): the rows come from FinLit's world data store, and every row says its source, its delay ("End of day",
-// "Delayed 15 min") and the date of its figure (`source`, `delay`, `as_of`). A row with no source FinLit can show on a public page (index levels, the
-// world gold price) shows a dash and the reason, as the India 10-year tile does; the Live strip on Markets today shows index levels live (Part 25).
+// "Delayed 15 min") and the date of its figure (`source`, `delay`, `as_of`). A row whose data is missing (no key on the server, the fetch failed, the
+// newest close older than its limit) shows a dash and the reason; an index row then links to the Live strip on Markets today (Part 25).
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { geoGraticule10, geoOrthographic, geoPath } from "d3-geo";
@@ -28,7 +28,9 @@ export type GmRow = { key: string; label: string; group: string; unit: string; l
   /** Part 1: the source's short name, its register id and full name, the delay ("End of day", "Delayed 15 min") and the figure's date; null on a dash row */
   source: string | null; sourceId?: string | null; sourceName?: string | null; delay?: string | null; as_of?: string | null;
   /** where the row's figures show live (index levels: the Live strip on Markets today) */
-  live?: string | null };
+  live?: string | null;
+  /** the founder, 22 Nov 2026: the FTSE 100 shown through a fund that tracks it, labelled so (its price is the fund's, in pence or pounds) */
+  tracker?: { name: string; code: string; unit: string; note: string } | null };
 export type GmData = { rows: GmRow[]; home: Place & { open?: boolean }; asOfIst: string; summary: { open: number; markets: number; indices: number; down: number; up: number };
   disclaimer: string; sources: string };
 
@@ -143,7 +145,7 @@ function RegionTile({ g, rows, focus, setFocus, pick }: { g: string; rows: GmRow
   const { avg, n: nd } = avgOf(rows), d1s = { length: nd };
   const opened = rows.filter((r) => r.place?.open).length, places = new Set(rows.map((r) => r.place?.city).filter(Boolean)).size;
   const on = pick ? pick.on : focus?.group === g && !focus.key;
-  const live = rows.some((r) => r.live);   // Part 1: index levels have no source FinLit shows here; the Live strip on Markets today has them
+  const live = rows.some((r) => r.live);   // Part 1: an index row with no figure points to the Live strip on Markets today
   return <button type="button" className={"gm-rg" + (on ? " on" : "")} aria-pressed={on} data-group={g}
     onPointerEnter={(e) => mouse(e) && setFocus({ group: g })} onPointerLeave={(e) => mouse(e) && setFocus(null)} onFocus={() => setFocus({ group: g })} onBlur={() => setFocus(null)}
     onClick={() => pick ? pick.choose() : setFocus({ group: g })}>
@@ -168,7 +170,7 @@ export function GlobalMarkets() {
   const cols = xp ? 6 : 5;
   return (
     <Card id="globalmarkets" title="Global markets" className={"gm" + (xp ? "" : " dx-card-gm")}
-      sub={xp ? "The overnight context Indian markets open against: where the US, Europe and Asia trade and whether they are open, crude, the rupee, the dollar and US Treasury yields. 1-month trend with 1-day, 1-week and 1-month moves; each row names its source, delay and date." : undefined}
+      sub={xp ? "The overnight and intraday context Indian markets open against: US, Europe and Asia indices, gold, crude, the rupee, the dollar and US Treasury yields. 1-month trend with 1-day, 1-week and 1-month moves; each row names its source, delay and date." : undefined}
       right={d && <span className="gm-now"><b>{d.asOfIst}</b> IST · {s!.open} of {s!.markets} open{s!.indices > 0 && <> · {s!.indices} overseas {s!.indices === 1 ? "index" : "indices"}: {s!.down ? <span className="down">{s!.down} down</span> : null}{s!.down && s!.up ? ", " : ""}{s!.up ? <span className="up">{s!.up} up</span> : null}{!s!.down && !s!.up ? "no change" : ""}</>}</span>}>
       {q.isPending ? <p className="dsh-note" role="status">Loading world markets…</p>
         : q.isError || !d ? <p className="dsh-note" role="alert">World markets could not be loaded just now. Please try again in a moment.</p>
@@ -198,7 +200,7 @@ export function GlobalMarkets() {
                   {rows.map((r) => (
                     <tr key={r.key} className={focus?.key === r.key ? "on" : undefined} onPointerEnter={(e) => mouse(e) && r.place && setFocus({ group: g, key: r.key })}
                       onPointerLeave={(e) => mouse(e) && r.place && setFocus({ group: g })}>
-                      <th scope="row">{r.label}<small>{r.place ? `${r.place.city}${r.place.open != null ? (r.place.open ? " · open" : " · closed") : ""}` : r.unit}</small>
+                      <th scope="row">{r.label}{r.tracker ? <span className="gm-trk" title={r.tracker.note}>via {r.tracker.code} fund</span> : null}<small>{r.place ? `${r.place.city}${r.place.open != null ? (r.place.open ? " · open" : " · closed") : ""}` : r.unit}</small>
                         {r.last != null && <small className="gm-sl" title={r.sourceName ?? undefined}>{sourceLine(r)}</small>}</th>
                       <td className="n">{level(r)}</td>
                       <td className={"n " + tone(r.d1)}>{move(r.d1, r.unit)}</td>
@@ -206,6 +208,7 @@ export function GlobalMarkets() {
                       <td className={"n " + tone(r.m1)}>{move(r.m1, r.unit)}</td>
                       {xp && <td>{r.last == null ? <span className="gm-dash" title={r.why ?? undefined}>{MINUS}</span> : <Spark line={r.line} />}</td>}
                     </tr>))}
+                  {rows.filter((r) => r.tracker && r.last != null).map((r) => <tr key={r.key + "-trk"} className="gm-why"><td colSpan={cols}>{r.label}: {r.tracker!.note.replace(/^./, (c) => c.toLowerCase())}</td></tr>)}
                   {empty.length > 0 && whys.map((w) => {
                     const these = empty.filter((r) => (r.why || "No close from the source yet.") === w), names = these.map((r) => r.label), live = these.find((r) => r.live)?.live;
                     return <tr key={w} className="gm-why"><td colSpan={cols}>{names.length === rows.length ? "No figures for these markets yet" : `No figures yet for ${names.join(", ").replace(/, ([^,]*)$/, " and $1")}`}: {w.replace(/^Not connected yet: /, "").replace(/^(?!FinLit)./, (c) => c.toLowerCase())}

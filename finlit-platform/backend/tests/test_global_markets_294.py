@@ -32,17 +32,21 @@ def test_rows_say_their_source_delay_and_date_or_why_they_are_empty():
     now = datetime(2026, 11, 21, 9, 0, tzinfo=timezone.utc)
     reg = wm.seed_register()
     rates = [(date(2026, 11, 18), 5.07), (date(2026, 11, 19), 5.04)]
-    picked = {s["key"]: wm.pick(s["chain"], {"fed-h15": rates} if s["key"] == "us10y" else {}, reg, s.get("why")) for s in gm.SERIES}
+    stored = {"us10y": {"fed-h15": rates}, "sp500": {"fred-csv": PTS}}
+    no_keys = {"TWELVEDATA_API_KEY": "", "EODHD_API_KEY": ""}
+    picked = {s["key"]: wm.pick(s["chain"], stored, reg, env=no_keys, now=now) for s in gm.SERIES}
     out = gm.build(picked, now)
     rows = {r["key"]: r for r in out["rows"]}
     us10y = rows["us10y"]
     assert us10y["last"] == 5.04 and us10y["source"] == "Federal Reserve (H.15)" and us10y["sourceId"] == "fed-h15"
-    assert us10y["delay"] == "End of day" and us10y["as_of"] == "2026-11-19" == us10y["asOf"] and us10y["class"] == "public"
-    assert rows["sp500"]["last"] is None and rows["sp500"]["why"] == gm.NO_INDEX and rows["sp500"]["source"] is None and rows["sp500"]["live"] == "/markets"
-    assert rows["sp500"]["place"]["city"] == "New York" and rows["gold"]["why"] == gm.NO_GOLD and rows["gold"]["place"] is None
-    assert rows["brent"]["why"] == wm.NO_DATA                                 # a public source, nothing stored yet
-    assert out["summary"]["indices"] == 0 and out["summary"]["markets"] == 7 and "not investment advice" in out["disclaimer"]
-    assert out["sources"] == "Federal Reserve H.15 data download"
+    assert us10y["delay"] == "End of day" and us10y["as_of"] == "2026-11-19" == us10y["asOf"] and us10y["class"] == "rate"
+    sp = rows["sp500"]
+    assert sp["last"] == 7175.83 and sp["source"] == "FRED" and sp["delay"] == "End of day" and sp["as_of"] == "2026-11-19" and sp["class"] == "index"
+    assert sp["place"]["city"] == "New York" and rows["gold"]["place"] is None
+    assert rows["dax"]["last"] is None and rows["dax"]["why"].startswith("Not connected yet") and rows["dax"]["live"] == "/markets"
+    assert rows["brent"]["why"] == wm.NO_DATA                                 # nothing stored yet
+    assert out["summary"]["indices"] == 1 and out["summary"]["markets"] == 7 and "not investment advice" in out["disclaimer"]
+    assert out["sources"].startswith("FRED graph CSV") and "Federal Reserve H.15 data download" in out["sources"]
 
 
 async def test_the_endpoint_answers_everyone_from_the_store(app, anon):  # noqa: F811
@@ -55,8 +59,8 @@ async def test_the_endpoint_answers_everyone_from_the_store(app, anon):  # noqa:
     async with st.pool.acquire() as conn:
         await conn.execute("DELETE FROM world_quotes_daily WHERE symbol IN ('us10y', 'sp500')")
         await conn.executemany("INSERT INTO world_quotes_daily (symbol, date, close, prev, source, class) VALUES ($1, $2, $3, $4, $5, $6)",
-                               [("us10y", day - timedelta(days=1), 4.10, None, "fed-h15", "public"), ("us10y", day, 4.12, 4.10, "fed-h15", "public"),
-                                ("sp500", day, 7000.0, None, "yahoo-chart", "lab")])          # a Lab-only close is never shown
+                               [("us10y", day - timedelta(days=1), 4.10, None, "fed-h15", "rate"), ("us10y", day, 4.12, 4.10, "fed-h15", "rate"),
+                                ("sp500", day, 7000.0, None, "fred-csv", "index")])
     try:
         r = await anon.get("/api/global-markets")
         assert r.status_code == 200 and "public" in r.headers["cache-control"]
@@ -64,7 +68,8 @@ async def test_the_endpoint_answers_everyone_from_the_store(app, anon):  # noqa:
         rows = {x["key"]: x for x in b["rows"]}
         assert rows["us10y"]["last"] == 4.12 and rows["us10y"]["source"] == "Federal Reserve (H.15)" and rows["us10y"]["delay"] == "End of day"
         assert rows["us10y"]["as_of"] == day.isoformat() and rows["us10y"]["d1"] == 0.02
-        assert rows["sp500"]["last"] is None and rows["sp500"]["why"] == gm.NO_INDEX and "open" in b["home"] and b["summary"]["markets"] == 7
+        assert rows["sp500"]["last"] == 7000.0 and rows["sp500"]["source"] == "FRED" and rows["sp500"]["as_of"] == day.isoformat()
+        assert "open" in b["home"] and b["summary"]["markets"] == 7
     finally:
         async with st.pool.acquire() as conn:
             await conn.execute("DELETE FROM world_quotes_daily WHERE symbol IN ('us10y', 'sp500')")
