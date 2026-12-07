@@ -41,6 +41,15 @@ export function linkLabel(label: string | undefined, url: string): string {
   return sourceName(url);
 }
 
+/** The address a link may open: only an http or https page, normalised by the browser's URL parser, with no HTML meta-characters left in it;
+ *  anything else gives null and stays plain text. */
+export function safeHref(raw: string): string | null {
+  let u: URL;
+  try { u = new URL(raw); } catch { return null; }
+  if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+  return u.href.replace(/[<>"'`\s]/g, "");
+}
+
 /** The answer as plain text for Copy: each link as "site (address)", without the brackets around it. */
 export function plainLinks(text: string): string {
   return text.replace(LINK, (m, label: string | undefined, url: string | undefined) => {

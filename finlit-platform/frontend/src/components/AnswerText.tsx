@@ -11,7 +11,7 @@
 // Task #574: LaTeX math in an answer ("\((\text{FY26 EPS} ÷ \text{FY24 EPS} − 1) × 100\)") is turned into plain text first (lib/plainMath).
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { plainMath } from "../lib/plainMath";
-import { LINK, linkLabel } from "../lib/answerLinks";
+import { LINK, linkLabel, safeHref } from "../lib/answerLinks";
 
 const MINUS = "−";
 /** A figure worth bold: money, a percentage, a multiple or a crore/lakh amount (a bare year or count is left plain). */
@@ -58,7 +58,8 @@ function inline(text: string, key: string): ReactNode[] {
   const out: ReactNode[] = [];
   let last = 0, n = 0;
   for (const m of text.matchAll(LINK)) {
-    const href = m[2] || m[0].trim(), at = m.index ?? 0;
+    const href = safeHref(m[2] || m[0].trim()), at = m.index ?? 0;
+    if (!href) continue;                                                         // not a web page: left as it is, plain text
     out.push(...cited(text.slice(last, at).replace(/\s+$/, ""), `${key}x${n}`));   // the label keeps its own small gap
     out.push(<a key={`${key}l${n}`} className="aif-a-cite aif-a-link" href={href} target="_blank" rel="noopener noreferrer nofollow" title={href}>{linkLabel(m[1], href)}</a>);
     last = at + m[0].length; n++;

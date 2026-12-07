@@ -4,7 +4,7 @@
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { AnswerText } from "./AnswerText";
-import { linkLabel, plainLinks } from "../lib/answerLinks";
+import { linkLabel, plainLinks, safeHref } from "../lib/answerLinks";
 
 afterEach(cleanup);
 const FED = [
@@ -37,6 +37,9 @@ describe("task #610: web sources as labels, never raw links", () => {
   it("never makes a link of anything but a web address", () => {
     const { container } = render(<AnswerText text={"- Bad [click](javascript:alert(1)) and [file](ftp://x.y/z) stay text."} />);
     expect(container.querySelector("a")).toBeNull();
+    expect(safeHref("javascript:alert(1)")).toBeNull();
+    expect(safeHref("https://x.org/a?q=\"><b>")).toBe("https://x.org/a?q=%22%3E%3Cb%3E");
+    expect(safeHref("https://www.rbi.org.in/x#p")).toBe("https://www.rbi.org.in/x#p");
   });
 
   it("shows the source's name, never an address or a domain, and Copy gives name (address)", () => {
