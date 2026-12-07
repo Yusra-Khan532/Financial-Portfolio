@@ -73,7 +73,14 @@ _ISSUE = re.compile(r"\b(issues?|problems?|red ?flags?|risks?|concerns?|worr(?:y
 _SECTORS_Q = re.compile(r"\b(sectors?|sectoral|industries|industry groups?|sector pulse|sector rotation|rotation|breadth|washout|thrust (?:c|cap)"
                         r"|leading (?:sectors?|industries)|lagging (?:sectors?|industries))\b", re.I)
 
-TYPES = ("company", "economy", "financials", "news", "concept", "valuation", "regulation", "funds", "sectors")
+# Task #561: a screen across many companies by who owns them ("Nifty 50 stocks where MF ownership rose and FPI fell", "promoter pledge up 5 pts
+# in the Nifty 500"): the shareholding screen first. "MF ownership" there is a holder, not a fund question, so it does not make it one.
+_HOLDINGS = re.compile(
+    r"\b(?:promoters?|fiis?|fpis?|diis?|mfs?|mutual funds?|institutional|foreign|domestic|retail|public)\s+(?:holdings?|ownership|stakes?|shareholding)"
+    r"|\b(?:promoters?\s+)?pledges?d?\b|\bencumbr|\bshareholding (?:change|changes|moves?|screen|pattern)|\block-?ins?\b", re.I)
+_MANY = re.compile(r"\b(nifty|sensex|index|stocks|companies|names|which|list|screen|across)\b", re.I)
+_FUND_ONLY = re.compile(r"\b(?:mfs?|mutual funds?)\s+(?:holdings?|ownership|stakes?|shareholding)\b", re.I)
+TYPES = ("company", "economy", "financials", "news", "concept", "valuation", "regulation", "funds", "sectors", "holdings")
 # Task #254 rework (the owner, 19 Nov): the order a company question is answered from. The system prompt states it once; the note repeats it per question.
 COMPANY_ORDER = ["the company's investor presentation", "its results (the results filing, with FinLit's results figures)",
                  "its earnings calls (the call transcript)", "news and the web pages of the team's directory (Moneycontrol first)",
@@ -116,6 +123,10 @@ def classify(question: str, named_company: bool = False, on_company_page: bool =
         got.add("concept")
     if named_company:
         got.discard("concept")
+    if _HOLDINGS.search(q) and _MANY.search(q):
+        got.add("holdings")
+        if "funds" in got and not _FUNDS.search(_FUND_ONLY.sub(" ", q)):
+            got.discard("funds")                               # "MF ownership rose" names a holder, not a fund question
     named_sectors = [f"sector:{k}" for k, rx in _SECTORS.items() if rx.search(q)]
     if not named_sectors and _SECTORS_Q.search(q):
         got.add("sectors")
@@ -180,6 +191,9 @@ ROUTES: Dict[str, Dict[str, object]] = {
     "funds": {"label": "mutual funds",
               "finlit": ["search_funds", "get_fund_details", "get_my_funds"],
               "sites": ["amfiindia.com", "sebi.gov.in", "morningstar.com", "nism.ac.in"]},
+    "holdings": {"label": "ownership moves across an index",
+                 "finlit": ["screen_shareholding", "get_shareholding", "get_company_section"],
+                 "sites": ["nseindia.com", "bseindia.com", "trendlyne.com", "moneycontrol.com"]},
     "sectors": {"label": "sectors and industries",
                 "finlit": ["get_sector_pulse", "get_sector_rotation"],
                 "sites": ["nseindia.com", "business-standard.com", "economictimes.indiatimes.com", "livemint.com"]},

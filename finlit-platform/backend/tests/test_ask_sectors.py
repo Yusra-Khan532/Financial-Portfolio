@@ -197,7 +197,7 @@ def test_the_answer_links_the_sector_pages():
 # Task #349 PR 5: adding the two tools changed the tool list once (deliberately). Task #410 changed it once more (the sector tool says "on the paid plans",
 # not "on Silver"). Bulk & Block Deals (27 Nov 2026) added get_bulk_block_deals. Task #495 follow-up (4 Dec 2026): the Discover tool's themes are the 35
 # of the Extended directory (a company can be placed in any of them). This is its hash now; it must be the same for every question.
-TOOLS_SHA256 = "d44de85b3e28c68dc52055776d56cfafa1a22d526ab70644ae3820d8c69237e4"   # task #560 (6 Dec 2026): search_company_filings (a company's filings by period); was 68457827… (task #564: get_fii_dii_flows gives month and period totals with their source), 8c90f4d2… (task #537), ed9b392f…
+TOOLS_SHA256 = "98812dfb8e3164b5a3e0419a2b9f4dc0f87cbb4f5b24fb131a0609b09bf5f9ed"   # task #561: screen_shareholding after the sector tools and #560's search_company_filings; was d44de85b… (task #560 (6 Dec 2026): search_company_filings), 68457827… (task #564), 8c90f4d2… (task #537), ed9b392f…
 
 
 def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
