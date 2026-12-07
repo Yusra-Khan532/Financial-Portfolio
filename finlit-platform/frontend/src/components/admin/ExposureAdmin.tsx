@@ -49,17 +49,17 @@ function QuoteBlock({ quote, context }: { quote: string | null; context: Context
   if (!context) return <blockquote className="wex-quote">“{quote}”</blockquote>;
   return (
     <blockquote className="wex-quote" aria-label="The quote on the stored page, with the text around it">
-      {context.before ? "…" + context.before + " " : ""}<mark>{context.quote}</mark>{context.after ? " " + context.after + "…" : ""}
+      {context.before ? "…" + context.before : ""}<mark>{context.quote}</mark>{context.after ? context.after + "…" : ""}
     </blockquote>
   );
 }
 
-function CheckLine({ state, label, figure }: { state: QuoteState; label: string; figure: boolean | null }) {
+function CheckLine({ state, label, figure, note }: { state: QuoteState; label: string; figure: boolean | null; note?: boolean }) {
   const ok = state === "found";
   return (
     <span className="wex-meta">
       <span className="wex-chk" data-ok={ok ? "true" : "false"}>{ok ? "✓" : "✗"} {label}</span>
-      {figure !== null && <span>{figure ? "The figure is written in the quote" : "The figure is not written in the quote: the note gives the working"}</span>}
+      {figure !== null && <span>{figure ? "The figure is written in the quote" : `The figure is not written in digits in the quote: ${note ? "the note gives the working" : "read it against the words"}`}</span>}
     </span>
   );
 }
@@ -142,7 +142,7 @@ function Correct({ f, cat, done }: { f: Figure; cat: Catalogue; done: () => void
   const check = useCheck(d);
   const save = useMutation({ mutationFn: () => apiSend("POST", `/api/world/admin/exposure/${f.id}/correct`, { ...body(d), reason: d.reason }), onSuccess: done });
   return (
-    <div className="wex-wide" aria-label="Correct this figure">
+    <div className="wex-wide" role="group" aria-label="Correct this figure">
       <FigureFields cat={cat} d={d} set={set} withSource={null} />
       <Field label="Reason for the correction (kept with the figure and in the audit log)" wide><input value={d.reason} onChange={(e) => set({ ...d, reason: e.target.value })} maxLength={300} /></Field>
       <CheckResult c={check.data} />
@@ -165,7 +165,7 @@ function Item({ f, cat, done }: { f: Figure; cat: Catalogue; done: () => void })
       <div className="wex-head"><b>{f.name}</b><span>{f.symbol}</span><span>{f.fyLabel}</span><span>{f.typeLabel}</span><span>{f.statusLabel}</span></div>
       <p className="wex-fig">{f.label}: {f.shown}</p>
       <QuoteBlock quote={f.source.quote} context={f.context} />
-      <CheckLine state={f.quoteCheck} label={f.quoteLabel} figure={f.figureInQuote} />
+      <CheckLine state={f.quoteCheck} label={f.quoteLabel} figure={f.figureInQuote} note={!!f.note} />
       <div className="wex-meta">
         {f.source.page && <span>Page {f.source.page}{f.source.pages ? ` of ${f.source.pages}` : ""}</span>}
         {f.source.url && <a href={f.source.url} target="_blank" rel="noopener noreferrer">{f.source.title ? `The ${f.source.title}` : "The report"} (opens the filing)</a>}
@@ -242,7 +242,7 @@ export function ExposureAdmin() {
     <div className="wex">
       <section className="card acct-c">
         <h2>Company exposure</h2>
-        <p className="muted">{c.pending} waiting for review, {c.verified} accepted as company facts ({v.companies} companies), {c.rejected} rejected, {c.superseded} replaced;
+        <p className="muted">{c.pending} waiting for review, {c.verified} accepted as company facts ({v.companies} {v.companies === 1 ? "company" : "companies"}), {c.rejected} rejected, {c.superseded} replaced;
           {" "}{c.default} industry defaults from the Stress Lab's table. The Stress Lab uses a company's accepted figure before its industry's.</p>
         <ul className="wex-lines"><li>{v.labels.fact}</li><li>{v.labels.default}</li></ul>
       </section>
