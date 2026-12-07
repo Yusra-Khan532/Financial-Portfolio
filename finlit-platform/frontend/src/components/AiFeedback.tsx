@@ -2,7 +2,7 @@
 // learn which answers help). Pressing a pressed thumb withdraws the vote. Works for visitors too; nothing personal is sent.
 import { useState } from "react";
 import { plainMath } from "../lib/plainMath";   // task #574: Copy gives the formula as it reads, not its LaTeX
-import { plainLinks } from "../lib/answerLinks";   // task #610: Copy gives each web source as "site (address)", not Markdown
+import { plainLinks } from "../lib/answerLinks";   // task #610: Copy gives each web source as "name (address)", not Markdown
 import { rememberVote, sendVote, storedVote, type AiEngine, type AiSurface, type Vote } from "../lib/aiFeedback";
 import "../styles/aifeedback.css";
 

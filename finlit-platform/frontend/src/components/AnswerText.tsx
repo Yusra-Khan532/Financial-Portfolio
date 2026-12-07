@@ -53,7 +53,7 @@ const CITE_LIKE = /\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w
 export const isCite = (bracketed: string): boolean => CITE_LIKE.test(bracketed);
 
 /** Task #610: a web source written as a link ("[federalreserve.gov](https://...)", in brackets or not) or a bare address is drawn as a small source
- *  label that opens the page in a new tab, never as raw Markdown; the rest of the line as before. */
+ *  label, the source's name ("Federal Reserve"), that opens the page in a new tab; never raw Markdown, an address or a domain. */
 function inline(text: string, key: string): ReactNode[] {
   const out: ReactNode[] = [];
   let last = 0, n = 0;

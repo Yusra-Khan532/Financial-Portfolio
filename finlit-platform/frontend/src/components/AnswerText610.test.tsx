@@ -21,13 +21,14 @@ describe("task #610: web sources as labels, never raw links", () => {
   it("draws every link as a small label that opens the page, with no Markdown left", () => {
     const { container } = render(<AnswerText text={FED} />);
     const links = [...container.querySelectorAll("a.aif-a-link")] as HTMLAnchorElement[];
-    expect(links.map((a) => a.textContent)).toEqual(["federalreserve.gov", "federalreserve.gov", "federalreserve.gov"]);
+    expect(links.map((a) => a.textContent)).toEqual(["Federal Reserve", "Federal Reserve", "Federal Reserve"]);
     expect(links[0].href).toBe("https://www.federalreserve.gov/monetarypolicy/files/monetary20261028a1.pdf#page=1");
     expect(links.every((a) => a.target === "_blank" && a.rel.includes("noopener") && a.rel.includes("noreferrer"))).toBe(true);
     const text = container.textContent!;
     expect(text).not.toContain("](");
     expect(text).not.toContain("https://");
     expect(text).not.toContain("([");
+    expect(text).not.toContain("federalreserve.gov");                                    // the source's name, never its address or domain
     expect(text).toContain("on 28 Oct 2026.");
     expect(text).toContain("3.75%–4.00%");
     expect(container.querySelectorAll("section.aif-a-sec")).toHaveLength(2);            // the sections are kept
@@ -38,11 +39,16 @@ describe("task #610: web sources as labels, never raw links", () => {
     expect(container.querySelector("a")).toBeNull();
   });
 
-  it("names the site when the label is only the address, and Copy gives site (address)", () => {
-    expect(linkLabel("https://www.rbi.org.in/x", "https://www.rbi.org.in/x")).toBe("rbi.org.in");
+  it("shows the source's name, never an address or a domain, and Copy gives name (address)", () => {
+    expect(linkLabel("https://www.rbi.org.in/x", "https://www.rbi.org.in/x")).toBe("RBI");
+    expect(linkLabel("rbi.org.in", "https://www.rbi.org.in/x")).toBe("RBI");
+    expect(linkLabel("economictimes.indiatimes.com", "https://economictimes.indiatimes.com/a")).toBe("Economic Times");
+    expect(linkLabel("moneycontrol.com", "https://www.moneycontrol.com/news/x")).toBe("Moneycontrol");
+    expect(linkLabel(undefined, "https://www.somebank.co.in/report")).toBe("Somebank");
+    expect(linkLabel(undefined, "https://abcd.com/x")).toBe("ABCD");
     expect(linkLabel("RBI policy", "https://www.rbi.org.in/x")).toBe("RBI policy");
     expect(plainLinks("Held at 4%. ([federalreserve.gov](https://www.federalreserve.gov/a.pdf#page=1))"))
-      .toBe("Held at 4%. federalreserve.gov (https://www.federalreserve.gov/a.pdf#page=1)");
+      .toBe("Held at 4%. Federal Reserve (https://www.federalreserve.gov/a.pdf#page=1)");
     expect(plainLinks("No links here [results filing, 17 Oct 2026]")).toBe("No links here [results filing, 17 Oct 2026]");
   });
 });
