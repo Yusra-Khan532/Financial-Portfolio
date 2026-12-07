@@ -153,7 +153,7 @@ async def refresh(store, dhan, codes: Optional[List[str]] = None, days: int = HI
         asked = near.get(sym)
         if asked is None:      # not in today's instrument file (MCX lists no contract for it now): nothing to ask, and not a failure
             out["noContract"].append(code)
-            await _state(store, code, ok=True, rows=0, note="no contract in the instrument file")
+            await _state(store, code, ok=True, rows=0, note="no contract in the instrument file", at=now)
             continue
         prev_day = last.get(code)
         start = prev_day - timedelta(days=OVERLAP_DAYS) if prev_day else today - timedelta(days=days)
@@ -165,7 +165,7 @@ async def refresh(store, dhan, codes: Optional[List[str]] = None, days: int = HI
         except Exception as e:     # DhanError or a network fault: counted, retried on the next run (the probe still sees the commodity as not done)
             log.warning("commodity history: %s (%s) not loaded: %s", code, asked["display_name"], e)
             out["failed"].append(code)
-            await _state(store, code, ok=False, rows=0, note=str(e)[:160])
+            await _state(store, code, ok=False, rows=0, note=str(e)[:160], at=now)
             continue
         rows = shape_rows(code, asked, candles, seen.get(sym, []), today)
         rolled = 0
@@ -184,17 +184,19 @@ async def refresh(store, dhan, codes: Optional[List[str]] = None, days: int = HI
         out["written"] += len(rows)
         out["codes"][code] = {"contract": asked["display_name"], "rows": len(rows), "from": rows[0][1].isoformat() if rows else None,
                               "continuous": sum(1 for r in rows if r[10] == SOURCE_CONTINUOUS), "rollsStored": rolled}
-        await _state(store, code, ok=True, rows=len(rows), note=None if rows else "Dhan returned no finished session")
+        await _state(store, code, ok=True, rows=len(rows), note=None if rows else "Dhan returned no finished session", at=now)
     if out["written"]:
         await _bump(store)
     return out
 
 
-async def _state(store, code: str, ok: bool, rows: int, note: Optional[str]) -> None:
+async def _state(store, code: str, ok: bool, rows: int, note: Optional[str], at: datetime) -> None:
+    """The run's own clock (refresh's `now`), not the database's: the job day it records is the one has_work and done_today compare with. With the database
+    clock a run given another time (a test, a replay) was stamped with the real date, so from 8 Dec 2026 the test's "night 2" read as already done."""
     async with store.pool.acquire() as conn:
-        await conn.execute("INSERT INTO commodity_history_state (code, last_try, last_ok, rows, note) VALUES ($1, now(), CASE WHEN $2 THEN now() END, $3, $4) "
-                           "ON CONFLICT (code) DO UPDATE SET last_try = now(), last_ok = CASE WHEN $2 THEN now() ELSE commodity_history_state.last_ok END, "
-                           "rows = $3, note = $4", code, ok, rows, note)
+        await conn.execute("INSERT INTO commodity_history_state (code, last_try, last_ok, rows, note) VALUES ($1, $5::timestamptz, CASE WHEN $2 THEN $5::timestamptz END, $3, $4) "
+                           "ON CONFLICT (code) DO UPDATE SET last_try = $5::timestamptz, last_ok = CASE WHEN $2 THEN $5::timestamptz ELSE commodity_history_state.last_ok END, "
+                           "rows = $3, note = $4", code, ok, rows, note, at)
 
 
 async def has_work(store, now: Optional[datetime] = None) -> bool:
