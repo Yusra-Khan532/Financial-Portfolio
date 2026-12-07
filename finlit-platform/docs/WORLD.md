@@ -54,7 +54,7 @@ Rules every part obeys:
 | 20 | FinLit AI and MCP integration | M | 3 | 6–18, 23 | To do |
 | 21 | Terminal layout, Hindi and phone polish | M | 3 | 6–18, 23, 24 | To do |
 | 22 | Source adapters: one interface, fallback groups, health | M | 0 | 0 | **Done** (task #567) |
-| 23 | Free-quota AI router | M | 1b | 0, 22 | To do |
+| 23 | Free-quota AI router | M | 1b | 0, 22 | **Done** (task #577) |
 | 24 | Offload compute (GitHub Actions, Kaggle, optional Oracle) | M | 0 | 0 | **Done** (task #570) |
 | 25 | Widget layer (live FX, crypto, CFD indices, calendar) | S | 0 | 0, 22 | **Done** (task #571) |
 | 26 | FinLit-computed gauges (overnight India proxy, dollar gauge, import basket, shipping stress) | M | 1b | 1, 22 | To do |
@@ -88,6 +88,10 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D23 | Widget format and placement (Part 25) | TradingView's Web Component widgets (`tv-ticker-tape`, `tv-market-overview`, `tv-economic-calendar`, one shared loader from `widgets.tradingview-widget.com`), not the older iframe scripts; until Part 7 ships they sit on Markets today (`/markets`), whose World markets section becomes three tabs: Prices (the Live strip above FinLit's tiles), Live board, Calendar | 7, 8, 25 |
 | D24 | Loading and consent (Part 25) | Desktop: a widget's script loads when its place comes within 200 px of the screen. Phones and touch screens: only after a tap on "Show live prices", remembered for the visit (sessionStorage), after which the page's other widgets load as they come on screen. A widget that has not started in 12 s, or whose script errors or is blocked, shows FinLit's own figures with the reason and "Try again" | 7, 8, 25 |
 | D25 | Content-Security-Policy (Part 25) | Exactly the hosts a browser was seen to need on 6 Dec 2026: script-src `widgets.tradingview-widget.com`; frame-src that host and `www.tradingview-widget.com` (the calendar's frame); connect-src `snowplow-pixel.tradingview.com` (the widgets' usage count; blocked, it leaves a console error on every load); the symbol logos are images, already allowed | 25 |
+| D26 | Morning reserve (Part 23) | 20% of each provider's calls a day (rounded up) are kept for the brief until the brief has run in that provider's day; if no brief has run by 09:00 IST (the brief window is 06:30-08:00), the reserve is released for the rest of that day, so a missed brief never leaves quota unused | 11, 23 |
+| D27 | Provider addresses and keys (Part 23) | Fixed per provider kind in `ai/providers.py`; the Console edits only the model id, caps, clock, data class, places, on/off and note, so no Console edit can send a key to another address. Key names: `GROQ_API_KEY`, `WORLD_GEMINI_API_KEY` (the desk's own Gemini project, as in the register), `CLOUDFLARE_AI_TOKEN` with `CLOUDFLARE_ACCOUNT_ID`, `SAMBANOVA_API_KEY`, `OPENROUTER_API_KEY`, `ANTHROPIC_API_KEY` (already set). FinLit AI's own engine, with no model id in its row, uses the model chosen in Console > FinLit AI | 23 |
+| D28 | Canary set and demotion (Part 23) | Until Part 12's gold set exists: five fixed headlines (oil, the repo rate, the rupee, gold, the Nifty) in one call per provider at 14:10 IST, after Gemini's day has turned. Demoted below 60% or on a drop of 40 points; back in place at 80%. A provider that does not answer keeps its standing | 12, 23 |
+| D29 | Card cache (Part 23) | One stored answer per story, version and task (`ai_cards`); a facts-only card is asked again after an hour, an AI card only when the story's version changes | 10, 23 |
 | D30 | Which source feeds which row (Part 1) | Index levels: S&P 500, Nasdaq Composite, Dow Jones and Nikkei 225 from FRED's index series (end of day); FTSE 100, DAX, CAC 40, Hang Seng and Shanghai Composite from Twelve Data (`TWELVEDATA_API_KEY`), else EODHD (`EODHD_API_KEY`), both end of day; the FTSE 100 from EODHD through a tracker fund (ISF, then VUKE), priced in pence or pounds and labelled "via ISF fund" with its note. World gold (US$/oz): Twelve Data XAU/USD, else EODHD XAUUSD, end of day. Brent and WTI: EIA (end of day, published weekly). The rupee: FBIL's reference rate (13:30 IST), FRED's DEXINUS second. Dollar index and euro: Federal Reserve H.10. US 10-year and 2-year yields: Federal Reserve H.15, then the US Treasury's file, FRED last. Every row shows "source · delay · as of date", the delay as its source gives it ("End of day", "Delayed 15 min") | 1, 7 |
 | D31 | When a row shows a dash (Part 1) | Only when its data is missing: no key set on the server for every source in its chain ("Not connected yet: this series needs a market-data key on the server (EODHD or Twelve Data)."), the fetch failed (the job's reason, kept in `macro_meta` `world.quotes`), the source is paused in the Console, or the newest close is older than its limit (10 days; weekly sources 21, monthly 50, EIA 16). The reason is shown beside the dash, one line per reason | 1 |
 | D32 | The store and its job (Part 1) | `world_quotes_daily` keeps each day under the register id that gave it (key symbol, date, source), so a row's figure always names the source that gave it, and each day of a row comes from one source with one symbol (an index and its tracker fund never mix). The `world-markets` job runs every hour: it asks an official series not fetched in the last 3 hours (the Lab's global-cues job often has) and a market series not fetched in the last 45 minutes, both at once, keeps EODHD's answers 12 hours, copies about 430 days back, and clears the shared copy of `/api/global-markets` | 1 |
@@ -105,8 +109,17 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
   never overwritten). Add a source by adding an entry to the seed; the test fails until every field is right.
 - **Routes**: `GET /api/world/sources` (public; fetch addresses and key names are not listed) and `GET /api/world/status` (the desk switch).
 - **The switch**: `world_desk` in `feature_flags` (off), labelled in Console > Features. Administrators always see the desk.
-- **The Sources page**: `/world/sources` (`frontend/src/pages/WorldSources.tsx`, `styles/world.css`, prefix `wd-`): every source with its use,
-  region, method, refresh, limits, credit line and state; filters by use and a search; "How FinLit uses AI"; "Report a problem" (contact@finlitventures.com).
+- **The Sources page**: `/world/sources` (`frontend/src/pages/WorldSources.tsx`, pieces in `components/world/SourcesParts.tsx`,
+  `styles/world.css`, prefix `wd-`; rebuilt by task #572 on 7 Dec 2026, plan in `docs/tasks/572-checklist.md`). In order: at a glance (live,
+  coming, topics, regions; each tile filters; the last read), how the desk reads the world (Read, Check, Show), the coverage map (six areas by
+  five regions; a square filters), and the explorer, by topic (each topic with its first choice and backups; a source opens in place with its
+  use, limits, credit and last read) or as one sortable table. Filters (state, area, region, search, view) live in the address. One set of states
+  with a legend: Serving now, Standing by, Read today, Behind schedule, Not answering, Paused, Coming. Side column: the legend, "How FinLit uses
+  AI", "Report a problem" (contact@finlitventures.com).
+- **Topics and areas**: `world/topics.py` names every fallback group of the register in plain words (46 topics, for example "US 2-year and
+  10-year yields") and places it in one of six areas. `/api/world/sources` carries `topics` (name, line, area, the source serving it now, its
+  sources by priority), `areas`, and on each source its `topic` and `priority`. `tests/test_world_topics.py` fails when a group in the register
+  has no name, so a new source never reaches the page under a code. Console > World sources shows the same names, with the code beside them.
 
 ## Part 1: what is in place
 
@@ -150,7 +163,7 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 - **Console > World sources** (`components/admin/WorldSourcesAdmin.tsx`): each group with the source in use, last check, newest items, and per
   source its state, last success, newest item, last error, rest and adapter, a switch (audit log) and "Check now". Routes `GET
   /api/world/admin/sources`, `PUT /api/world/admin/sources/{id}`, `POST /api/world/admin/groups/{grp}/check` (admin, sign-in code, Origin,
-  CSRF). The public Sources page marks the source serving its group "In use now".
+  CSRF). The public Sources page marks the source serving its topic "Serving now".
 - **Contract tests** replay recorded answers through each adapter (`tests/fixtures/world/`: RBI, Fed, ECB, Bank of England, SEBI, GOV.UK Atom;
   `tests/fixtures/global/` for H.15 and the Treasury): `backend/tests/test_world_adapters.py`. **Weekly drift check**:
   `.github/workflows/world-drift.yml` runs `python -m finlit.world.drift --all` every Monday from GitHub's machines; a source in use that can no
@@ -159,6 +172,38 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
   (SEC asks for a contact address in the User-Agent: Part 3); `imf-news` 403 (a relay source: Part 3 with the relay); `pib-rss` redirects to the
   Hindi feed and gives no dates (Part 3 reads it its own way); `nse-announcements` answers an empty feed and has moved to nsearchives.nseindia.in
   (Part 3); `ofac-recent`'s newest item is from March 2023 (the feed looks retired: Part 3 to replace it with OFAC's recent-actions page).
+
+## Part 23: what is in place
+
+- **The package** `backend/finlit/ai/` (task #577). `router.py`: `Router.call(task, prompt, spec, member_data=...)` walks the order for the task
+  (Console priority, demoted providers last), skips a row that is off, has no key, no model id or no client, or is public-only on a member call, takes
+  one call from the quota, asks the provider and checks the answer. Tasks: `card`, `classify`, `brief`, `extract`, `ask` (member text). The result
+  carries "AI-assisted · not reviewed", or is the facts-only result ("Summary unavailable right now; the facts below are complete") with every
+  provider tried and why. `card(router, story_id, version, ...)` keeps one answer per story version in `ai_cards`; a facts-only card is asked again
+  after an hour (D29). `brief_done()` is what Part 11 calls once the morning brief has run (it releases the reserve).
+- **The provider table**, migration 185 (`ai_providers`): provider kind, label, model id (Console data only; empty in the seed), calls a day and a
+  minute, reset clock (midnight Pacific, midnight UTC = 05:30 IST, midnight IST, or the provider's response headers), data class (public only, or
+  member data too), a place per task, on/off, a note, the canary score and demotion, who changed it last. Seeded rows: Groq, Gemini (a light model
+  and a card model, separate quotas), Cloudflare Workers AI, SambaNova, OpenRouter, FinLit AI's own engine (off) and Amazon Bedrock (off; its client
+  is not built yet). Each kind's address and key names are fixed in `ai/providers.py` (D27); member data needs both the kind and the row to allow it:
+  Gemini, OpenRouter, Workers AI and SambaNova never get member text (D9).
+- **Quota**, `ai/quota.py`: one Redis counter per provider per provider-day (`ai:q:{id}:{day}`) and per minute, the outcomes of the day (ok, quota,
+  error, failed a check), the provider's own `x-ratelimit-*` headers, a "day's calls used" mark on a daily quota error and a short rest on a minute
+  limit. The morning reserve: 20% of each provider's calls a day are kept for the `brief` task until the brief has run in that provider day, or until
+  09:00 IST has passed in it (D26).
+- **Failures and checks**: a 429, a 402 or a quota message (Gemini's `QuotaFailure`, `quotaValue` and `retryDelay` are read) moves the call to the next
+  provider and is never retried on the same one. `ai/validators.py` checks every answer: the JSON schema, entities only from the candidate list
+  (`only_candidates`; Part 2's `matcher.only_candidates` replaces it when it lands), every number against the given facts, the direction against
+  FinLit's rule, and `finlit.wording.problems`. A failed check retries once on the next provider, then the facts-only result.
+- **Canary**, `ai/canary.py`, job `ai-canary` (daily 14:10 IST, `run-ai-canary --max-minutes 4`, limit 8): five fixed headlines in one call per ready
+  provider, scored on the schema, the candidates, the direction and the wording; demoted below 60% or on a drop of 40 points, back at 80% (D28). No
+  provider ready: the run records "no provider configured" and completes. Table `ai_canary_runs`.
+- **Console > AI quotas** (`components/admin/AiQuotasAdmin.tsx`, `styles/ai-quotas.css`, prefix `aqp-`): the keys set on the server (names only),
+  calls used and left per provider in its own day (the reserve shown apart), the minute, the next reset in IST, the order per task with the provider in
+  use, the canary runs, and the editor per provider (audited as `ai_provider_edit`, with a reason). Routes `GET /api/admin/ai-router`, `PUT
+  /api/admin/ai-router/providers/{id}`, `POST /api/admin/ai-router/canary` (admin, sign-in code, Origin, CSRF).
+- **Proof**: `backend/tests/test_world_ai_router.py` (no real provider is called), `frontend/src/components/admin/AiQuotasAdmin.test.tsx`, shots in
+  `docs/tasks/577-checklist.md`.
 
 ## Part 24: what is in place
 

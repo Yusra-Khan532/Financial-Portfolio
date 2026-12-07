@@ -23,7 +23,7 @@ import { Link } from "react-router";
 import { clearRecent, loadNames, loadPinned, loadRecent, loadSaved, pushRecent, removeRecent, renameChat, sideList, toggleSaved, togglePinned } from "../lib/askExplorer";
 import { AskChatItem } from "./AskChatMenu";
 import { NOT_KEPT, clearChats, findChat, forgetQuestion, newChatId, saveChat, type SavedMsg } from "../lib/askChats";   // task #565
-import { STARTERS } from "../lib/questionBank";
+import { SHOWN_STARTERS } from "../lib/questionBank";
 import "../styles/ask-ai.css";
 import { CoLogo } from "./CoLogo";
 import { AskSuggest, suggestCount, useSuggestKeys } from "./AskSuggest";
@@ -403,7 +403,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
             {/* task #349 fix E: the side list shows the newest 5; every earlier question is one tap away in Chat History, never gone */}
             {(recent.length > 5 || remembered) && <button type="button" className="aif-va" onClick={() => setView("history")}>All your questions <Icon name="arrow" /></button>}
             <p className="aif-sl"><Icon name="spark" /> Popular Questions</p>
-            <ul className="aif-pop">{STARTERS.slice(0, 4).map((x) => <li key={x.q}><button type="button" title={x.q} onClick={() => void ask(x.q, "home")}><Icon name="chat" /><span>{x.q}</span></button></li>)}</ul>
+            <ul className="aif-pop">{SHOWN_STARTERS.slice(0, 4).map((x) => <li key={x.q}><button type="button" title={x.q} onClick={() => void ask(x.q, "home")}><Icon name="chat" /><span>{x.q}</span></button></li>)}</ul>
             <button type="button" className="aif-va" onClick={() => setView("home")}>View all <Icon name="arrow" /></button>
             {aiOn && user && qd && (qd.limit ?? 0) > 0 && <div className={"aif-quota" + ((qd.left ?? 0) <= Math.max(3, Math.round((qd.limit ?? 0) / 10)) ? " low" : "")} aria-label="Written answers left this month">
               <span>Answers left <b>{qd.left} of {qd.limit}</b></span>

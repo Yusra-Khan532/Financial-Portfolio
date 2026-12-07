@@ -1,5 +1,5 @@
 import suggestions from "../content/questionSuggestions.json";
-import { RETIRED_SCORE_ANSWER, RETIRED_SCORE_NAME } from "./retiredScore";
+import { RETIRED_SCORE_ANSWER, RETIRED_SCORE_NAME, asksRetiredScore } from "./retiredScore";
 
 export type BankSuggestion = { id: string; text: string };
 
@@ -56,3 +56,6 @@ export const STARTERS: { q: string; a: string }[] = [
     a: "On every company page FinLit Prism (Gold) goes into growth and profitability, valuation, quality and risk with the reasons, with two technical views beside it. The Advanced stock screener lists companies by their Prism score, and Compare puts companies side by side. They describe a company's financial health; they are not recommendations." },
 ];
 export const STARTER_QUESTIONS: string[] = STARTERS.map((x) => x.q);
+/** Task #575 (the 7 Dec live test): the starters a member is shown (Popular Questions). The retired score's question is never offered; a member who
+ *  types it still gets its written answer from STARTERS. */
+export const SHOWN_STARTERS: { q: string; a: string }[] = STARTERS.filter((x) => !asksRetiredScore(x.q));
