@@ -3,7 +3,8 @@ step with it.
 
   * validate(sources) -> the problems in the seed (empty when it is sound): every field present and of the allowed kind, ids unique, https addresses,
     one priority per place in a fallback group. tests/test_world_register.py runs it on the real seed, so a bad entry fails CI, not production.
-    A widget (method "widget", Part 25) also carries `widget`, its symbol map (validate_widget); no other source may.
+    A widget (method "widget", Part 25) also carries `widget`, its symbol map (validate_widget); no other source may. Any source may carry
+    `display` (Part 1: public, lab or internal; display_of gives the default).
   * sync(pool) -> upserts the configuration columns of every entry on each start (store.migrate, after the SQL files). It never touches the health
     columns the fetchers write, nor an administrator's enabled switch, and marks a row that left the seed as retired instead of deleting its history.
     It never raises: a failure is logged and the site starts as before.
@@ -27,7 +28,11 @@ DELAYS = ("realtime", "intraday", "delayed-15m", "eod", "daily", "weekly", "mont
 STATUSES = ("planned", "active", "retired")
 FIELDS = ("id", "name", "kind", "uses", "region", "homepage", "endpoint", "method", "relay", "key_env", "refresh_s", "delay", "limits", "group",
           "priority", "max_age_h", "attribution", "evidence", "part", "status", "note")
-OPTIONAL = ("widget",)          # Part 25 (migration 182): a widget's symbol map; absent (None) for every other source
+OPTIONAL = ("widget", "display")   # Part 25 (migration 182): a widget's symbol map; Part 1 (migration 183): where its figures may appear
+# Part 1 (migration 183): where a source's figures may appear. public: FinLit's public pages, each figure with its source, delay and as-of date;
+# lab: only the invite-only Trading Lab (docs/GLOBAL-MARKETS.md, the owner's decision of 26 Nov 2026); internal: FinLit's own computations, never shown
+# as a number. A source that does not say is public, except a market-price source (kind "market"), which is internal until its entry says otherwise.
+DISPLAYS = ("public", "lab", "internal")
 SLOTS = ("strip", "board", "calendar")   # where on the page a widget goes: the Live strip above the tiles, the live board, the calendar tab
 RESERVED_ATTRS = ("theme", "transparent", "symbols", "symbol-sectors", "symbol-url", "locale")   # set by the page's wrapper, never by the seed
 _ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
@@ -36,6 +41,11 @@ _ATTR = re.compile(r"^[a-z][a-z-]*$")
 _SYMBOL = re.compile(r"^[A-Z0-9_]+:[A-Z0-9_.!]+$")
 _KEY = re.compile(r"^[a-z0-9_]+$")
 _ENV = re.compile(r"^[A-Z][A-Z0-9_]*$")
+
+
+def display_of(s: Dict[str, Any]) -> str:
+    """Where a seed entry's figures may appear (DISPLAYS): its own `display`, else public, or internal for a market-price source."""
+    return s.get("display") or ("internal" if s.get("kind") == "market" else "public")
 
 
 def seed() -> tuple:
@@ -86,6 +96,8 @@ def validate(sources: Iterable[Dict[str, Any]]) -> List[str]:
         for f in ("name", "region", "group", "attribution", "limits", "note"):
             if not (isinstance(s[f], str) and s[f].strip()):
                 out.append(f"{sid}: {f} is empty")
+        if "display" in s and s["display"] not in DISPLAYS:
+            out.append(f"{sid}: display {s['display']!r}")
         if s.get("method") == "widget" or s.get("widget") is not None:
             out.extend(f"{sid}: {p}" for p in validate_widget(s.get("widget"), s.get("method")))
         place = (s["group"], s["priority"])
@@ -142,28 +154,28 @@ def widget_json(w: Optional[Dict[str, Any]]) -> Optional[str]:
 
 _UPSERT = """
 INSERT INTO world_sources (id, name, kind, uses, region, homepage, endpoint, method, relay, key_env, refresh_s, delay, limits, grp, priority,
-                           max_age_h, attribution, evidence, part, status, note, widget, updated_at)
-VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22::jsonb, now())
+                           max_age_h, attribution, evidence, part, status, note, widget, display, updated_at)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22::jsonb, $23, now())
 ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, kind = EXCLUDED.kind, uses = EXCLUDED.uses, region = EXCLUDED.region,
     homepage = EXCLUDED.homepage, endpoint = EXCLUDED.endpoint, method = EXCLUDED.method, relay = EXCLUDED.relay, key_env = EXCLUDED.key_env,
     refresh_s = EXCLUDED.refresh_s, delay = EXCLUDED.delay, limits = EXCLUDED.limits, grp = EXCLUDED.grp, priority = EXCLUDED.priority,
     max_age_h = EXCLUDED.max_age_h, attribution = EXCLUDED.attribution, evidence = EXCLUDED.evidence, part = EXCLUDED.part,
-    status = EXCLUDED.status, note = EXCLUDED.note, widget = EXCLUDED.widget, updated_at = now()
+    status = EXCLUDED.status, note = EXCLUDED.note, widget = EXCLUDED.widget, display = EXCLUDED.display, updated_at = now()
 WHERE (world_sources.name, world_sources.kind, world_sources.uses, world_sources.region, world_sources.homepage, world_sources.endpoint,
        world_sources.method, world_sources.relay, world_sources.key_env, world_sources.refresh_s, world_sources.delay, world_sources.limits,
        world_sources.grp, world_sources.priority, world_sources.max_age_h, world_sources.attribution, world_sources.evidence, world_sources.part,
-       world_sources.status, world_sources.note, world_sources.widget)
+       world_sources.status, world_sources.note, world_sources.widget, world_sources.display)
   IS DISTINCT FROM
       (EXCLUDED.name, EXCLUDED.kind, EXCLUDED.uses, EXCLUDED.region, EXCLUDED.homepage, EXCLUDED.endpoint, EXCLUDED.method, EXCLUDED.relay,
        EXCLUDED.key_env, EXCLUDED.refresh_s, EXCLUDED.delay, EXCLUDED.limits, EXCLUDED.grp, EXCLUDED.priority, EXCLUDED.max_age_h,
-       EXCLUDED.attribution, EXCLUDED.evidence, EXCLUDED.part, EXCLUDED.status, EXCLUDED.note, EXCLUDED.widget)
+       EXCLUDED.attribution, EXCLUDED.evidence, EXCLUDED.part, EXCLUDED.status, EXCLUDED.note, EXCLUDED.widget, EXCLUDED.display)
 """
 
 
 def _args(s: Dict[str, Any]) -> tuple:
     return (s["id"], s["name"], s["kind"], list(s["uses"]), s["region"], s["homepage"], s["endpoint"], s["method"], s["relay"], s["key_env"],
             s["refresh_s"], s["delay"], s["limits"], s["group"], s["priority"], s["max_age_h"], s["attribution"], s["evidence"], s["part"],
-            s["status"], s["note"], widget_json(s.get("widget")))
+            s["status"], s["note"], widget_json(s.get("widget")), display_of(s))
 
 
 async def sync(pool, sources: Optional[Iterable[Dict[str, Any]]] = None) -> int:

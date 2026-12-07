@@ -53,7 +53,7 @@ describe("Global markets on the page: one region at a time (point 10)", () => {
     expect(screen.getByRole("rowheader", { name: /Nikkei 225/ })).toBeTruthy(); expect(screen.getByRole("rowheader", { name: /Brent crude/ })).toBeTruthy();
     expect(document.querySelector(".gm-world svg")).toBeTruthy();
     expect(screen.getByRole("columnheader", { name: "1 month" })).toBeTruthy();
-    expect(screen.getByText(/overnight and intraday context/)).toBeTruthy();
+    expect(screen.getByText(/overnight context/)).toBeTruthy();
     expect(screen.getByText(/Sources: FRED/)).toBeTruthy();
   });
 });

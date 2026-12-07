@@ -1,6 +1,6 @@
 """US Treasury yields, fallback group "rates-us" (docs/WORLD.md, Part 22): the Federal Reserve Board's H.15 first, the US Treasury's own daily
 par yield curve second. Both give the 2-year and 10-year yields (the same numbers on every day both publish; checked on 296 days, 3 Dec 2026).
-The parsers are the Trading Lab's (lab/global_cues.py), so the two readers can never disagree about a file.
+The parsers are the shared world series' (world/series.py, also the Trading Lab's), so the readers can never disagree about a file.
 
 Each figure is one Item: key "us10y" / "us2y", the latest day's yield in percent, with the previous published day's in extra.
 """
@@ -10,7 +10,7 @@ import asyncio
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 
-from ...lab.global_cues import FRB_PACKAGES, FRB_RETRY_S, FRB_TRIES, parse_frb, parse_treasury
+from ..series import FRB_PACKAGES, FRB_RETRY_S, FRB_TRIES, parse_frb, parse_treasury
 from .base import Adapter, BadAnswer, Item, NoAnswer
 
 FIGURES = {"us10y": ("US 10-year Treasury yield", "RIFLGFCY10_N.B", "10 Yr"), "us2y": ("US 2-year Treasury yield", "RIFLGFCY02_N.B", "2 Yr")}

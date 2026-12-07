@@ -59,6 +59,10 @@ DELAY_LABEL = {"realtime": "Live", "intraday": "During the session", "delayed-15
                "weekly": "Weekly", "monthly": "Monthly", "release": "On release", "static": "Reference"}
 
 
+# Part 1 (migration 183): where a source's figures appear (world_sources.display).
+SHOWN_LABEL = {"public": "On FinLit's public pages", "lab": "Trading Lab only", "internal": "Used inside FinLit; not shown as figures"}
+
+
 async def desk_on(store) -> bool:
     """Whether the world_desk switch is on for everyone. Read from the database at most every 20 seconds."""
     if time.monotonic() - _flag["at"] > 20:
@@ -95,6 +99,7 @@ def public_row(r: Dict[str, Any], now: datetime, serving: Optional[set] = None) 
             "region": r["region"], "homepage": r["homepage"], "method": METHOD_LABEL.get(r["method"], r["method"]),
             "refresh": refresh_text(int(r["refresh_s"])), "delay": DELAY_LABEL.get(r["delay"], r["delay"]), "limits": r["limits"],
             "attribution": r["attribution"], "note": r["note"], "part": r["part"], "status": r["status"],
+            "shown": SHOWN_LABEL.get(r.get("display") or register.display_of(r), ""),
             "health": register.health(r, now) if active else ("off" if not r.get("enabled", True) else "waiting"),
             "inUse": bool(active and serving and r["id"] in serving), "lastSuccess": _iso(r.get("last_success_at")), "newestItem": _iso(r.get("newest_item_at"))}
 

@@ -16,7 +16,7 @@ const S = (o: Partial<WorldSource>): WorldSource => ({ id: "a", name: "Central b
   attribution: "Source: Example Central Bank.", note: "Rate decisions and statements for the breaking strip.", part: 3, status: "planned", health: "waiting",
   lastSuccess: null, newestItem: null, ...o });
 const ROWS = [S({}), S({ id: "b", name: "World crude prices", uses: ["World markets", "Economy"], region: "GLOBAL", method: "Data file (CSV)", refresh: "Once a day",
-  delay: "Daily", attribution: "Source: Example Statistics Office (CC BY 4.0).", note: "Brent and gold for the world markets tiles.", status: "active", health: "ok", inUse: true })];
+  delay: "Daily", attribution: "Source: Example Statistics Office (CC BY 4.0).", note: "Brent and gold for the world markets tiles.", status: "active", health: "ok", inUse: true, shown: "On FinLit's public pages" })];
 const AI = "Rules and FinLit's own data come first.";
 const DISC = "Information only, not investment advice.";
 const data = vi.hoisted(() => ({ fail: false }));
@@ -102,5 +102,12 @@ describe("lib/world helpers", () => {
     expect(app).toMatch(/<Route path="world\/sources" element=\{<WorldSourcesPage \/>\} \/>/);
     const css = readFileSync(join(__dirname, "../styles/world.css"), "utf8");
     for (const sel of css.match(/^\.[a-z][\w-]*/gm) || []) expect(sel.startsWith(".wd")).toBe(true);
+  });
+  it("task #576 (Part 1): a source says where its figures are shown, when the register says so", async () => {
+    show();
+    const b = (await screen.findByRole("heading", { name: "World crude prices" })).closest("li")!;
+    expect(within(b).getByText("Shown").nextElementSibling!.textContent).toBe("On FinLit's public pages");
+    const a = screen.getAllByRole("listitem").find((li) => li !== b && li.classList.contains("wd-src"))!;
+    expect(within(a).queryByText("Shown")).toBeNull();
   });
 });
