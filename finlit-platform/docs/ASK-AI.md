@@ -595,4 +595,4 @@ fix what FinLit missed. To re-run the prompts after those fixes in one click, Co
   the own checks met; partial from 45; otherwise fail. The team's rule is in its file; this one is used until then and is in the JSON (`rule`).
 - The run's page shows each prompt's verdict next to its 6 Dec grade (better in green, worse in red), the answer and notes, and the totals against
   FinLit's 7 / 9 / 10 on the same prompts and Iris's 12 / 9 / 5 on all 26.
-- Migration `175_ask_check_iris.sql` allows `qset = 'iris'`. Tests: `tests/test_ask_566.py`, `frontend/src/components/admin/AnswerCheck566.test.tsx`.
+- Migration `184_ask_check_iris.sql` allows `qset = 'iris'`. Tests: `tests/test_ask_566.py`, `frontend/src/components/admin/AnswerCheck566.test.tsx`.
