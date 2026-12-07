@@ -138,6 +138,7 @@ EXEMPT["mf/report/charts.tsx"] = "the scheme report as the FinLit-MF-Report pack
 EXEMPT["mf/report/ui.tsx"] = "the scheme report's score ring (one figure) and the lock icon (task #546); no chart";
 EXEMPT["pages/QueryBuilder.tsx"] = "only the chevrons of the guide toggle (task #501) and the icons of its steps and example cards, no chart";
 EXEMPT["swot/AiSummaryCard.tsx"] = "only the thumbs icons on each point of the AI portfolio summary (task #551), no chart";
+EXEMPT["components/world/GaugeTile.tsx"] = "a 64 px history line inside an opened gauge tile (task #581): the day under the pointer, the low, the high and the count are written above it, and every stored day is in the picker below it";
 EXEMPT["pages/Outlook.tsx"] = "only the chevrons of the assumptions fold and the three methodology panels (task #395); its two charts are drawn by charts/OutlookChart.tsx, which has the arrow";
 EXEMPT["components/world/Sparkline.tsx"] = "the Global Desk's small coverage bars (240 x 40, one bar a day) inside the How widely a story is covered card (task #579), with the day's article count and tone written beside them; nothing to enlarge";
 // task #548: the compare page as the team's design pack "FinLit-MF-Compare" draws it: the Growth of ₹100 chart has the pack's own zoom (+, −, Reset, keys
