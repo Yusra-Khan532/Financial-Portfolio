@@ -17,6 +17,7 @@
 .wd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .wd-src { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); min-width: 0; }
 .wd-src-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+.wd-src-top .wd-inuse { margin-left: auto; }   /* task #567 follow-up: the In use now pill sits beside the state pill, at the right */
 .wd-src-name { margin: 0; font: var(--ui-fw-semibold) var(--fs-16)/var(--lh-16) var(--font-sans, sans-serif); overflow-wrap: anywhere; }
 .wd-src-name a { color: var(--text); text-decoration: none; }
 .wd-src-name a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
