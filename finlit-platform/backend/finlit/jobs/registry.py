@@ -257,6 +257,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "quotes": "deadline: no new slice after --max-minutes 7 (each slice followed up inside it), Dhan phase 90 s, a company 30 s (limit 10)",
     "alerts-live": "fixed: members' own alerts only; measured about 3 s",
     "market-mood": "fixed: eight Google News topics, about 100 new headlines scored by the sentiment model; measured about 30 s",
+    "ai-canary": "deadline: no new provider after --max-minutes 4 (limit 8); one call per enabled provider with its key and model id (8 rows in the table, so at most 8 calls), each with 30 s; with no key set it records 'no provider configured' in a second",
     "world-sources": "deadline: no new group after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host, at most 20 to a host a run; today 2 groups (RBI press releases; US yields from H.15, the Treasury second), about 3 small downloads, an unchanged feed answers 304",
     "global-cues": "deadline: nothing more is asked after --max-minutes 2 (limit 5); each request has 15 s and a publisher that does not answer is not asked again that run, so a publisher that hangs costs 15 s, not 9 x 60 s as on 28 Nov 2026 when FRED stopped answering; about 6 small downloads from the Federal Reserve Board (H.15 and H.10), New York Fed and EIA (the US Treasury's yearly yield file, 1 or 2 more, only when the Board did not give the yields; FRED only for a series no publisher gave); measured from a cloud machine on 28 Nov 2026: about 1 s, 13 s while the Board was building its file",
     "lab-flow": "fixed: one Dhan quote call for every F&O stock and its two futures contracts; missing previous-session open interest is filled for at most 90 s a run, the rest next run (limit 4)",
@@ -588,6 +589,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             sla=Sla("hours", 2), catchup=False,
             what="Global Desk sources: each fallback group (RBI press releases; US 2-year and 10-year yields from the Federal Reserve Board's H.15, "
                  "the US Treasury's file second) served from its first healthy source, every source's health recorded (world/resolver.py)"),
+        # Global Desk Part 23 (docs/WORLD.md): the AI router's daily canary. 14:10 IST is early in every provider's day (Gemini turns over at 13:30 IST
+        # in winter, 12:30 in summer; Workers AI at 05:30) and after the morning brief, so the one call a provider costs never touches the brief's reserve.
+        Job("ai-canary", ("run-ai-canary", "--max-minutes", "4"), priority=62, max_runtime_min=8, weight_mb=60, daily_at=(14, 10),
+            sla=Sla("hours", 30),
+            what="AI router canary: a fixed set of five headlines through each enabled provider (one batched call each), scored; a provider whose "
+                 "score drops is demoted to the end of every order (ai/canary.py). With no key set it records \"no provider configured\""),
         Job("macro-outlook", ("refresh-macro-outlook",), priority=22, max_runtime_min=10, weight_mb=100, windows=(W("AFTER_CLOSE", 8, (19, 40)), W("MORNING", 8)),
             interval_min=360, probe="macro-outlook", min_gap_min=20, prerequisites=("macro", "flows"), sla=Sla("hours", 30), owns=("macro_outlook",),
             what="Macro & Sector Outlook: sector scores from the stored macro, flows and commodity series (database only; also when new data arrives)"),
