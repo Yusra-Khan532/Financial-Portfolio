@@ -236,7 +236,7 @@ async def fstore(monkeypatch):
         await conn.execute("DROP TABLE IF EXISTS flows_daily, flows_oi, flows_index, flows_meta")
         await conn.execute(sql)
         await conn.execute((Path(flows.__file__).parent / "migrations" / "058_flows_nse_source.sql").read_text())
-        await conn.execute((Path(flows.__file__).parent / "migrations" / "175_flows_nsdl_reporting.sql").read_text())
+        await conn.execute((Path(flows.__file__).parent / "migrations" / "185_flows_nsdl_reporting.sql").read_text())
     await st.redis.flushdb()
     monkeypatch.setattr(flows, "PAUSE", 0)
     monkeypatch.setattr(flows, "OI_PAUSE", 0)
