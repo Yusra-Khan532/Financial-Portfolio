@@ -68,3 +68,26 @@ Administrators (with MFA) can type in a day from the exchange's published FII/DI
 Write a pure parser in `flows_sources.py` returning `Leg(buy, sell, net)` per day, add a step to `STEPS` in `flows.py` that saves with a new
 source label (extend the `CHECK` constraints in a new migration), and add a `sources[]` note. Only permitted official sources; if a feed needs
 a captcha, bot-check bypass or a browser disguise, do not use it.
+
+## FPI flows by sector (task #562, 6 Dec 2026)
+NSDL publishes, every fortnight (1st to 15th, 16th to the month's end), what FPIs bought and sold in each sector: the exchanges' 22 sectors
+(the same names NSE uses) plus Sovereign and Others, net investment in the fortnight and holdings (AUC) at its end, Rs crore and US$ million.
+* Source: the list `https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx`; each report a static page
+  `StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_<Mon><dd><yyyy>.html` (month spelt Nov, November or NOV over the years).
+* Code: `backend/finlit/flows_sectors.py` (parser, job, payload, route). The header is a grid of merged cells (period, currency, asset class,
+  sub-class), so each column is named by the headings above it and found by name, never by position; when a page shows two fortnights the one
+  ending on the report's date is taken. A report is kept only when its sectors add up to NSDL's Total row and Rs crore against US$ million give
+  a rupee rate between 50 and 150; otherwise it is recorded as failed with the reason and asked again on the next run.
+* Job `fpi-sectors` (`python -m finlit.worker refresh-fpi-sectors --max-reports 8 --max-minutes 4`): its own small job, never part of `flows`;
+  after the close from 20:30 IST and in the MORNING window. One list page, then at most 8 fortnights a run, newest first, 2 s apart, never a
+  report already read; about 13 months are kept (not before April 2022, when the 22-sector classification began). A fortnight NSDL has not
+  posted is recorded as missing with that reason (NSDL usually posts it a few days after the fortnight ends). If the list page does not answer,
+  each fortnight is tried at its usual addresses.
+* Storage: `fpi_sector_reports` (one row per fortnight looked for: ok, missing or failed, with the reason and when it was checked) and
+  `fpi_sector_flows` (the sectors and NSDL's total). Migration `188_fpi_sector_flows.sql`.
+* Route: `GET /api/flows/sectors` (open to every plan, like `/api/flows`): `fortnights` newest first, each with `status` and either `sectors`
+  (`equityNetCr`, `equityNetUsdMn`, `equityHoldingsCr`, `allAssetsNetCr`) and `total`, or `reason`; `dii` says why there is no DII figure by sector.
+* DIIs by sector: not published by any official source (NSDL's DII report is one market-wide figure a day; AMFI's monthly data is by scheme
+  category). Never estimated; the payload and FinLit AI say so.
+* Tests: `backend/tests/test_fpi_sectors.py` (the report pages are built in NSDL's layouts, because NSDL could not be reached from the sandbox that
+  wrote them; the first live run is checked at `/api/flows/sectors`).

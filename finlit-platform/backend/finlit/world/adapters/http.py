@@ -24,7 +24,7 @@ import orjson
 
 from .base import NoAnswer
 
-UA = "FinLit (finlitventures.com) Global Desk"
+UA = "FinLit/1.0 (+https://finlitventures.com; Global Desk)"   # product/version first: FRED drops a request without it (world/series.py)
 REQUEST_S = 15.0
 GAP_S = 1.0
 PER_RUN = 20
