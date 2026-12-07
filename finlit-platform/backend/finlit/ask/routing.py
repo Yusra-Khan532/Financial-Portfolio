@@ -203,7 +203,7 @@ ROUTES: Dict[str, Dict[str, object]] = {
                  "finlit": ["screen_shareholding", "get_shareholding", "get_company_section"],
                  "sites": ["nseindia.com", "bseindia.com", "trendlyne.com", "moneycontrol.com"]},
     "sectors": {"label": "sectors and industries",
-                "finlit": ["get_sector_pulse", "get_sector_rotation"],
+                "finlit": ["get_sector_pulse", "get_sector_rotation", "get_sector_history"],
                 "sites": ["nseindia.com", "business-standard.com", "economictimes.indiatimes.com", "livemint.com"]},
     # task #563: beta, volatility and correlations are worked out by FinLit's risk tools from FinLit's own series
     "risk": {"label": "risk figures (beta, volatility, correlation: work them out with these tools, never from memory, and give the lookback, "
@@ -212,7 +212,7 @@ ROUTES: Dict[str, Dict[str, object]] = {
              "sites": ["nseindia.com", "rbi.org.in"]},
 }
 # A sector question also reads the sector's own measures; its sites are the directory's sector sources, then the business press.
-SECTOR_FINLIT = ["get_sector_pulse", "get_sector_rotation", "get_finance_framework"]   # task #349 PR 5: the sector pages first
+SECTOR_FINLIT = ["get_sector_pulse", "get_sector_rotation", "get_sector_history", "get_finance_framework"]   # task #349 PR 5: the sector pages first; #562: their history
 SECTOR_PRESS = ["business-standard.com", "economictimes.indiatimes.com", "livemint.com"]
 SECTOR_LABEL = {"insurance": "insurance", "pharma": "pharma and healthcare", "energy_power": "power and energy", "metals_chemicals": "metals and mining",
                 "real_estate": "real estate and housing", "auto": "automobiles", "it": "IT services", "rural_agri": "rural and farm finance"}

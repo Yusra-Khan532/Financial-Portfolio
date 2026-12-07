@@ -153,6 +153,12 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
   dash; the chain, the switch to the next source and the age limit; the job; freshness; the job and the endpoint against a fake network),
   `test_global_markets_294.py`, `frontend/src/components/world/worldRows576.test.tsx`, `components/dashboard/ftseTracker.test.tsx`;
   `docs/tasks/576-checklist.md` and its shots.
+- **The User-Agent (fix of 7 Dec 2026, after Part 1 went live)**: the first live run left the S&P 500, Nasdaq, Dow and Nikkei 225 rows with a dash
+  ("FRED could not be reached (no answer within 15 s)") although FRED had their closes. FRED drops a request whose User-Agent has no
+  product/version token, and the shared fetcher sent "FinLit (finlitventures.com) market data" (the tracker before Part 1 sent httpx's own name, so
+  it worked). `series.UA` and the adapters' `UA` are now "FinLit/1.0 (+https://finlitventures.com; ...)", which FRED, the Federal Reserve, the US
+  Treasury, the New York Fed and EIA all answered in under a second; `backend/tests/test_world_user_agent.py` keeps that form and checks the FRED
+  request carries it. The Lab's global-cues job imports the same name, so its FRED fallback is fixed too.
 
 ## Part 3: what is in place
 
