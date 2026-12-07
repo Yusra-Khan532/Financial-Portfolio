@@ -7,6 +7,7 @@ import { Icon } from "../lib/icons";
 import { Button } from "./ui";
 import { usePrefs } from "../lib/prefs";
 import { ACCOUNT_AI_PATH, MEMORY_NOTICE, askedOn, deleteAskHistoryItem, loadAskHistory, subjectLabel, type AskHistory as History } from "../lib/askMemory";
+import { forgetQuestion } from "../lib/askChats";   // task #565: deleting a question also drops its saved answer on this device
 import "../styles/ask-memory.css";
 
 type Props = {
@@ -52,7 +53,8 @@ export function AskHistoryView({ server, recent, onAsk, onClearLocal, onLeave, i
   const deviceOnly = onDevice(recent, data.items);
   const remove = (id: number) => {
     setDelErr("");
-    deleteAskHistoryItem(id).then(() => setGone((g) => [...g, id])).catch(() => setDelErr("That question could not be deleted just now. Please try again."));
+    const q = items.find((x) => x.id === id)?.question;
+    deleteAskHistoryItem(id).then(() => { if (q) forgetQuestion(q); setGone((g) => [...g, id]); }).catch(() => setDelErr("That question could not be deleted just now. Please try again."));
   };
   return <>
     <div className="aif-h"><h2>Chat History</h2>
@@ -61,7 +63,7 @@ export function AskHistoryView({ server, recent, onAsk, onClearLocal, onLeave, i
     {delErr && <p className="aif-err" role="alert">{delErr}</p>}
     {items.length ? <ul className="aif-qs" aria-label="Your FinLit AI questions">{items.map((i) => (
       <li key={i.id} className="aif-sv">
-        <button type="button" className="aif-q" onClick={() => onAsk(i.question)} title="Ask again"><Icon name="chat" />
+        <button type="button" className="aif-q" onClick={() => onAsk(i.question)} title="Open this conversation"><Icon name="chat" />
           <span className="aim-q"><span>{i.question}</span><small className="aim-meta">{askedOn(i.askedAt)} · {subjectLabel(i)}</small></span><Icon name="arrow" /></button>
         <button type="button" className="aif-unsave" aria-label={`Delete from history: ${i.question}`} title="Delete" onClick={() => remove(i.id)}>×</button>
       </li>))}</ul>
@@ -69,7 +71,7 @@ export function AskHistoryView({ server, recent, onAsk, onClearLocal, onLeave, i
     {deviceOnly.length > 0 && <section className="aim-dev" aria-label="Asked on this device">
       <p className="aif-label">On this device</p>
       <p className="aim-off">Earlier questions kept in this browser only (listed answers, and questions from before FinLit AI kept them for you).</p>
-      <ul className="aif-qs" aria-label="Questions asked on this device">{deviceOnly.map((t) => <li key={t}><button type="button" className="aif-q" onClick={() => onAsk(t)} title="Ask again"><Icon name="chat" />
+      <ul className="aif-qs" aria-label="Questions asked on this device">{deviceOnly.map((t) => <li key={t}><button type="button" className="aif-q" onClick={() => onAsk(t)} title="Open this conversation"><Icon name="chat" />
         <span className="aim-q"><span>{t}</span><small className="aim-meta">On this device</small></span><Icon name="arrow" /></button></li>)}</ul>
       <button type="button" className="aif-clear" onClick={onClearLocal}>Clear this device's list</button>
     </section>}

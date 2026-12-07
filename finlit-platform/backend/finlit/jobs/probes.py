@@ -95,6 +95,10 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from .. import finedge_capture as fc   # an export is half-way, or the capture queue is empty with answers newer than the last export
         return await fc.export_due(store)
 
+    async def doc_history() -> Optional[bool]:
+        from .. import dochistory   # task #560: a history filing waits to be read, or the stored feed holds filings the index has not read
+        return await dochistory.has_work(store)
+
     async def data_shadow() -> Optional[bool]:
         from .. import data_source   # Part 13: a dataset is in shadow, the platform key is set, it is night and tonight's comparison is not finished
         return await data_source.has_work(store)
@@ -107,4 +111,4 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from .. import flows as flows_mod   # task #564: one catch-up run keeps NSDL's own figures beside NSE's; afterwards the probe says no for good
         return await flows_mod.needs_refill(store)
 
-    return {"flows": flows, "report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner}
+    return {"flows": flows, "report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner}

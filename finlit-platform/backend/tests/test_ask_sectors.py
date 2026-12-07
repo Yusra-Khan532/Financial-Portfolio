@@ -197,7 +197,7 @@ def test_the_answer_links_the_sector_pages():
 # Task #349 PR 5: adding the two tools changed the tool list once (deliberately). Task #410 changed it once more (the sector tool says "on the paid plans",
 # not "on Silver"). Bulk & Block Deals (27 Nov 2026) added get_bulk_block_deals. Task #495 follow-up (4 Dec 2026): the Discover tool's themes are the 35
 # of the Extended directory (a company can be placed in any of them). This is its hash now; it must be the same for every question.
-TOOLS_SHA256 = "f76c48c59354ed5192141fdaf601765ea56a558e8e7b6e36990d9148df8a61c0"   # task #564 (PR #1297): get_fii_dii_flows gives NSDL figures by trade date, labelled month and period totals, a month's days and the month check against NSE; was 68457827… (PR #1295), 8c90f4d2… (task #537), ed9b392f…
+TOOLS_SHA256 = "87f2d1a835543d4a906b182dd7dfe2073684d03e5ddcc3c4d9d096b488c581fa"   # task #564 (PR #1297): get_fii_dii_flows gives NSDL figures by trade date, labelled month and period totals, a month's days and the month check against NSE; was d44de85b… (task #560, 6 Dec 2026: search_company_filings), 68457827… (PR #1295), 8c90f4d2… (task #537), ed9b392f…
 
 
 def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
@@ -210,4 +210,4 @@ def test_the_tool_list_is_one_fixed_list_with_the_sector_tools():
     assert hashlib.sha256(service.SYSTEM.encode()).hexdigest() == SYSTEM_SHA256
 
 
-SYSTEM_SHA256 = "8ec11ad9811c847f9673e5e32cdd168fc2dae6992e479f61a8ec4fb4ac2c9f0a"   # service.SYSTEM since task #564 (6 Dec 2026): flow totals are quoted with their source, never summed from days; was ac2926c2… (task #559: before "not disclosed", read the three documents), 4d25a8f2… (task #557), a4fbe273… (task #538)
+SYSTEM_SHA256 = "1fe5de83b72acd8b0712193a6861e4c78ea1984c0b500b200de73dcae728d3a4"   # service.SYSTEM since task #560 (6 Dec 2026): search_company_filings for several quarters; was 8ec11ad9… (task #564: flow totals are quoted with their source, never summed from days), ac2926c2… (task #559: before "not disclosed", read the three documents), 4d25a8f2… (task #557), a4fbe273… (task #538)

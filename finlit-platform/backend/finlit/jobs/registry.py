@@ -121,6 +121,22 @@ SECTOR_HOURS = TimeRule(_sector_hours, _sector_hours_next,
                         "also on weekend nights (Saturday 23:00 to Sunday 08:00, Sunday 23:00 to Monday 03:30)")
 
 
+# Task #560 (6 Dec 2026): the filing history's downloads start only off-peak: every night from 21:30 IST (after the evening's results) to 08:30 (before
+# the market opens), and all of Saturday and Sunday.
+def _doc_hours(t: datetime) -> bool:
+    hm = (t.hour, t.minute)
+    return t.weekday() >= 5 or hm >= (21, 30) or hm < (8, 30)
+
+
+def _doc_hours_next(t: datetime) -> datetime:
+    if _doc_hours(t):
+        return t
+    return t.replace(hour=21, minute=30, second=0, microsecond=0)
+
+
+DOC_HOURS = TimeRule(_doc_hours, _doc_hours_next, "starts only off-peak: every night 21:30 to 08:30 IST, and all of Saturday and Sunday")
+
+
 @dataclass(frozen=True)
 class Job:
     name: str
@@ -452,6 +468,16 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="Concall Monitor (task #278): new earnings-call filings (schedule, recording, transcript, presentation) from the stored announcements; reads each "
                  "letter once from the exchange (the call's date and time, the audio link), keeps a transcript's text for the page and FinLit AI; 160 letters a run, "
                  "newest first, none started after 20 min; a file the exchange does not give is tried again on later runs (three tries, the reason kept) (docs/CONCALLS.md)"),
+        # task #560: FinLit AI's filing history (finlit/dochistory.py). The last of the bulk jobs before the sector job, off-peak only, short runs that end
+        # at once when another job or a deploy waits for it: it fills the gaps and never holds anything up
+        Job("doc-history", ("refresh-doc-history", "--max-minutes", "25", "--limit", "300"), cls="bulk", priority=94, max_runtime_min=35, weight_mb=250,
+            stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), time_rule=DOC_HOURS, sla=Sla("hours", 30), resumable=True, catchup=True,
+            max_attempts=5, probe="doc-history", min_gap_min=10,
+            what="FinLit AI's filing history (task #560): the last 8 quarters of results filings, investor presentations and call transcripts, plus annual "
+                 "reports and investor-day / analyst-meet decks, of the 500 largest companies, found in the filings FinLit stores (and NSE's list for older "
+                 "quarters) and read once each from the exchange archive, new filings first, then the largest companies; one request at a time with a "
+                 "pause, robots.txt obeyed; starts only 21:30 to 08:30 IST and at weekends; ends its run at once when another job or a deploy waits for "
+                 "it; stops downloading at 78% disk; resumable (progress: /api/jobs/doc-history)"),
         Job("news-sentiment", ("score-sentiment", "--max-minutes", "30", "--limit", "40000"), cls="bulk", priority=44, max_runtime_min=40, weight_mb=350,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5,
             what="News sentiment (task #365): scores every news item and exchange filing not scored yet with the financial-news language model "
