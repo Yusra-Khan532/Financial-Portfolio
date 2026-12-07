@@ -6,6 +6,17 @@
 .tw-tall thead tr:nth-child(2) th { top: var(--hr1, 0px); }
 .tw-tall thead .gh.tg-row th { background: var(--s1); }
 .tw-tall thead tr:last-child th { box-shadow: 0 1px 0 var(--col-line, var(--border)); }
+/* Task #583 (team, 7 Dec 2026, the fund list: "a slight gap and is transparent completely"): the header rows stick one by one (the second at
+   --hr1), and where a row ends part-way through a screen pixel (a 45.19 px row; Windows at 125 or 150 %) the soft edges of the two rows left a
+   thin slit between them, through which the rows scrolling underneath showed (up to 56/255 bright on /funds, 33/255 on the stock screener).
+   The same way Discover closed it (discover.css, task #505): each upper row is raised over the row below it (one stacking layer per row, so the
+   frozen first column keeps its own order inside the row), and each lower row lays a strip of its own colour from 3 px above its top edge to
+   3 px inside it, under the raised row. The slit then shows header colour, never a fund row; no row moves and nothing visible is covered (the gold
+   "Returns" underline and the screener's band border sit on the raised row). */
+.tw-tall thead tr { position: relative; z-index: 3; }
+.tw-tall thead tr:nth-last-child(2) { z-index: 4; }
+.tw-tall thead tr:nth-last-child(3) { z-index: 5; }
+.tw-tall thead tr + tr th::after { content: ""; position: absolute; left: 0; right: 0; top: -3px; height: 6px; background: inherit; pointer-events: none; }
 /* the frozen columns: select box, then #, then Company, each at the width of the one before; headers above bodies, all opaque */
 .tw-tall table .fz1, .tw-tall table .fz2, .tw-tall table .fz3 { position: sticky; z-index: 2; background: var(--s1); }
 .tw-tall table thead .fz1, .tw-tall table thead .fz2, .tw-tall table thead .fz3 { z-index: 5; }
