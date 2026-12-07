@@ -5,9 +5,10 @@ Every 30 minutes, for each task in tasks.TASKS:
   1. a run still waiting after its deadline becomes 'expired';
   2. a run that is still inside its deadline is left alone;
   3. full results newer than the task's every_h (20 h): nothing to do;
-  4. the runner was tried within every_h (expired, failed, refused, or could not be sent) and no results of any scope are that new: the server
-     computes the reduced version (world betas: the 100 largest companies), so the page never waits on a runner's queue;
-  5. otherwise, inside the NIGHT window (23:00 to 05:00 IST): workflow_dispatch on GitHub with a new run id, recorded first. Without a key
+  4. the runner was tried tonight (since the last 23:00 IST; expired, failed, refused, or could not be sent) and no results of any scope came
+     since: the server computes the reduced version (world betas: the 100 largest companies), so the page never waits on a runner's queue;
+  5. otherwise, inside the NIGHT window (23:00 to 05:00 IST) and when the runner was not tried tonight: workflow_dispatch on GitHub with a new
+     run id, recorded first (one runner attempt a night, never a second dispatch after a miss). Without a key
      (OFFLOAD_GH_TOKEN, or OFFLOAD_SECRET, which the runner needs to answer) nothing is sent: the run is recorded 'not-sent' with the reason
      ("no-key: ..."), and step 4 runs at once.
 Scheduled workflows in a public repository are switched off after 60 days without activity, so the server dispatches; each workflow keeps a cron
@@ -37,8 +38,19 @@ def new_run_id(prefix: str, now: datetime) -> str:
     return f"{prefix}-{now.strftime('%Y%m%d%H%M')}-{secrets.token_hex(3)}"
 
 
+def night_start(now: datetime) -> datetime:
+    """The 23:00 IST that began the current night: today's once it has passed, else yesterday's. The day after a night (05:00 to 23:00 IST)
+    belongs to that night, so a run that expired at 02:00 IST is still tonight's at noon, and the next dispatch waits for 23:00."""
+    from ...jobs.schedule import IST, WINDOWS, ist
+    i, start = ist(now), WINDOWS["NIGHT"].start
+    day = i.date() if i.time() >= start else i.date() - timedelta(days=1)
+    return datetime.combine(day, start, IST)
+
+
 def decide(spec: OffloadTask, f: Dict[str, Any], now: datetime, night: bool, force: Optional[str] = None) -> str:
-    """dispatch | fallback | outstanding | fresh | wait. Pure, from the ledger facts (ledger.facts)."""
+    """dispatch | fallback | outstanding | fresh | wait. Pure, from the ledger facts (ledger.facts) and the job's own clock `now`: every time it
+    compares was written with that same clock (ledger._clock), never the database's. One runner attempt a night (night_start): a run that
+    failed, was refused, expired or could not be sent tonight is followed by the server's reduced version, never by a second dispatch."""
     if f.get("open") is not None and (f["open"]["deadline_at"] is None or f["open"]["deadline_at"] > now):
         return "outstanding"
     if force in ("dispatch", "fallback"):
@@ -47,10 +59,11 @@ def decide(spec: OffloadTask, f: Dict[str, Any], now: datetime, night: bool, for
     full, ok = f.get("lastFull"), f.get("lastOk")
     if full and full["finished_at"] and full["finished_at"] >= since:
         return "fresh"
-    tried = next((r for r in f.get("runs", []) if r["runner"] != "server" and r["status"] in ledger.FAILED and r["created_at"] >= since), None)
-    if tried and not (ok and ok["finished_at"] and ok["finished_at"] >= since):
+    tonight = night_start(now)
+    tried = next((r for r in f.get("runs", []) if r["runner"] != "server" and r["status"] in ledger.FAILED and r["created_at"] >= tonight), None)
+    if tried and not (ok and ok["finished_at"] and ok["finished_at"] >= tonight):
         return "fallback"
-    attempted = any(r["runner"] != "server" and r["status"] != "skipped" and r["created_at"] >= since for r in f.get("runs", []))
+    attempted = any(r["runner"] != "server" and r["status"] != "skipped" and r["created_at"] >= tonight for r in f.get("runs", []))
     if night and not attempted and spec.runner == "github":
         return "dispatch"
     return "wait"
@@ -95,9 +108,9 @@ async def fallback(store: Any, spec: OffloadTask, now: datetime, why: str) -> Di
     payload.update(status="ok", computeSeconds=round(time.monotonic() - t1, 3))
     rid = new_run_id("server", now)
     async with store.pool.acquire() as conn:
-        await conn.execute("INSERT INTO offload_runs (run_id, task, runner, scope, status, exported_at, inputs_n, note) VALUES ($1, $2, 'server', 'reduced', 'running', now(), $3, $4)",
-                           rid, spec.name, meta.get("symbols"), f"fallback: {why}"[:300])
-        code, answer = await ledger.apply(conn, spec, rid, payload, runner="server")
+        await conn.execute("INSERT INTO offload_runs (run_id, task, runner, scope, status, created_at, exported_at, inputs_n, note) "
+                           "VALUES ($1, $2, 'server', 'reduced', 'running', $5, $5, $3, $4)", rid, spec.name, meta.get("symbols"), f"fallback: {why}"[:300], now)
+        code, answer = await ledger.apply(conn, spec, rid, payload, runner="server", now=now)
     return {"runId": rid, "status": answer.get("status"), "rows": answer.get("rows"), "detail": answer.get("detail"), "seconds": round(time.monotonic() - t0, 2)}
 
 
@@ -124,7 +137,7 @@ async def run(store: Any, now: Optional[datetime] = None, env: Optional[Mapping[
         if action == "dispatch":
             rid = new_run_id(spec.runner, now)
             async with store.pool.acquire() as conn:
-                await conn.execute("INSERT INTO offload_runs (run_id, task, runner, status, dispatched_at, deadline_at) VALUES ($1, $2, $3, 'dispatched', $4, $5)",
+                await conn.execute("INSERT INTO offload_runs (run_id, task, runner, status, created_at, dispatched_at, deadline_at) VALUES ($1, $2, $3, 'dispatched', $4, $4, $5)",
                                    rid, spec.name, spec.runner, now, now + timedelta(minutes=spec.deadline_min))
             why = await send(spec, rid, env, client)
             out["runId"] = rid

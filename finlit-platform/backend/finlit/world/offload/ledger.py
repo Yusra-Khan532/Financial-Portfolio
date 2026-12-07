@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import logging
 import re
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 from .tasks import TASKS, OffloadTask, Rejected
@@ -40,27 +40,37 @@ def runner_of(run_id: str) -> str:
 
 
 async def runs(conn: Any, task: str, limit: int = 30) -> List[Dict[str, Any]]:
-    return [dict(r) for r in await conn.fetch("SELECT * FROM offload_runs WHERE task = $1 ORDER BY created_at DESC, run_id LIMIT $2", task, limit)]
+    # newest first; the job stamps a runner attempt and the server's reduced run that follows it with the same clock reading, so on a tie the
+    # server's run is the later one
+    return [dict(r) for r in await conn.fetch("SELECT * FROM offload_runs WHERE task = $1 ORDER BY created_at DESC, (runner = 'server') DESC, run_id DESC "
+                                              "LIMIT $2", task, limit)]
 
 
-async def record_export(conn: Any, spec: OffloadTask, run_id: str, inputs_n: int) -> Optional[str]:
+def _clock(now: Optional[datetime]) -> datetime:
+    """Every time the ledger writes comes from one clock, the caller's (the job passes its own `now`), never the database's now(): the
+    decisions in dispatch.decide compare these times with that same `now`."""
+    return now or datetime.now(timezone.utc)
+
+
+async def record_export(conn: Any, spec: OffloadTask, run_id: str, inputs_n: int, now: Optional[datetime] = None) -> Optional[str]:
     """The runner fetched its inputs: the run is 'running' (a run the server never dispatched, such as the backup schedule or a Kaggle notebook, is
     entered now, with the task's deadline from now). Returns a reason when the run id belongs to another task."""
     row = await conn.fetchrow(
-        "INSERT INTO offload_runs (run_id, task, runner, status, deadline_at, exported_at, inputs_n) VALUES ($1, $2, $3, 'running', now() + $4 * interval '1 minute', now(), $5) "
-        "ON CONFLICT (run_id) DO UPDATE SET exported_at = now(), inputs_n = EXCLUDED.inputs_n, "
+        "INSERT INTO offload_runs (run_id, task, runner, status, created_at, deadline_at, exported_at, inputs_n) VALUES ($1, $2, $3, 'running', $4, $5, $4, $6) "
+        "ON CONFLICT (run_id) DO UPDATE SET exported_at = $4, inputs_n = EXCLUDED.inputs_n, "
         "status = CASE WHEN offload_runs.status = 'dispatched' THEN 'running' ELSE offload_runs.status END "
-        "RETURNING task", run_id, spec.name, runner_of(run_id), spec.deadline_min, inputs_n)
+        "RETURNING task", run_id, spec.name, runner_of(run_id), _clock(now), _clock(now) + timedelta(minutes=spec.deadline_min), inputs_n)
     return None if row["task"] == spec.name else "this run id belongs to another task"
 
 
-async def apply(conn: Any, spec: OffloadTask, run_id: str, payload: Dict[str, Any], runner: Optional[str] = None) -> Tuple[int, Dict[str, Any]]:
+async def apply(conn: Any, spec: OffloadTask, run_id: str, payload: Dict[str, Any], runner: Optional[str] = None,
+                now: Optional[datetime] = None) -> Tuple[int, Dict[str, Any]]:
     """Applies one run's post (results, or a failure / skip report). (HTTP status, answer). Opens its own transaction."""
-    st = payload.get("status", "ok")
+    st, now = payload.get("status", "ok"), _clock(now)
     runner = runner or (payload.get("runner") if payload.get("runner") in RUNNERS else runner_of(run_id))
     async with conn.transaction():
-        await conn.execute("INSERT INTO offload_runs (run_id, task, runner, status, scope) VALUES ($1, $2, $3, 'running', $4) ON CONFLICT (run_id) DO NOTHING",
-                           run_id, spec.name, runner, payload.get("scope") if payload.get("scope") in ("full", "reduced") else "full")
+        await conn.execute("INSERT INTO offload_runs (run_id, task, runner, status, scope, created_at) VALUES ($1, $2, $3, 'running', $4, $5) ON CONFLICT (run_id) DO NOTHING",
+                           run_id, spec.name, runner, payload.get("scope") if payload.get("scope") in ("full", "reduced") else "full", now)
         row = await conn.fetchrow("SELECT * FROM offload_runs WHERE run_id = $1 FOR UPDATE", run_id)
         if row["task"] != spec.name:
             return 409, {"status": "conflict", "detail": "this run id belongs to another task"}
@@ -68,35 +78,35 @@ async def apply(conn: Any, spec: OffloadTask, run_id: str, payload: Dict[str, An
             return 200, {"status": "duplicate", "runId": run_id, "rows": row["rows"], "detail": "this run's results are already stored; nothing changed"}
         if st in ("failed", "skipped"):
             err = str(payload.get("error") or ("the runner reported a failure" if st == "failed" else ""))[:300]
-            await conn.execute("UPDATE offload_runs SET status = $2, error = $3, finished_at = now(), runner = $4 WHERE run_id = $1", run_id, st, err, runner)
+            await conn.execute("UPDATE offload_runs SET status = $2, error = $3, finished_at = $5, runner = $4 WHERE run_id = $1", run_id, st, err, runner, now)
             return 200, {"status": "recorded", "runId": run_id, "outcome": st}
         if st != "ok":
             return 422, {"status": "rejected", "detail": "status must be ok, failed or skipped"}
         try:
             rows, as_of, scope = spec.validate(payload, row["inputs_n"])
         except Rejected as e:
-            await conn.execute("UPDATE offload_runs SET status = 'rejected', error = $2, finished_at = now(), runner = $3 WHERE run_id = $1", run_id, str(e)[:300], runner)
+            await conn.execute("UPDATE offload_runs SET status = 'rejected', error = $2, finished_at = $4, runner = $3 WHERE run_id = $1", run_id, str(e)[:300], runner, now)
             return 422, {"status": "rejected", "runId": run_id, "detail": str(e)[:300]}
         if scope == "full":
             newer = await conn.fetchval("SELECT run_id FROM offload_runs WHERE task = $1 AND status = 'ok' AND scope = 'full' AND created_at > $2 LIMIT 1",
                                         spec.name, row["created_at"])
             if newer:
-                await conn.execute("UPDATE offload_runs SET status = 'rejected', error = $2, finished_at = now() WHERE run_id = $1", run_id,
-                                   "a newer run's results are already in place")
+                await conn.execute("UPDATE offload_runs SET status = 'rejected', error = $2, finished_at = $3 WHERE run_id = $1", run_id,
+                                   "a newer run's results are already in place", now)
                 return 409, {"status": "rejected", "runId": run_id, "detail": "a newer run's results are already in place"}
         try:
             async with conn.transaction():          # a savepoint: a write that fails half-way leaves every previous row as it was
                 n = await spec.write(conn, rows, as_of, run_id, scope)
         except Exception as e:
             log.warning("offload write failed for %s (%s)", run_id, type(e).__name__)
-            await conn.execute("UPDATE offload_runs SET status = 'failed', error = $2, finished_at = now(), runner = $3 WHERE run_id = $1", run_id,
-                               f"the write failed ({type(e).__name__}); the previous results stay in place"[:300], runner)
+            await conn.execute("UPDATE offload_runs SET status = 'failed', error = $2, finished_at = $4, runner = $3 WHERE run_id = $1", run_id,
+                               f"the write failed ({type(e).__name__}); the previous results stay in place"[:300], runner, now)
             return 500, {"status": "failed", "runId": run_id, "detail": "the write failed; the previous results stay in place"}
         late = row["deadline_at"] is not None and row["status"] == "expired"
         cs = payload.get("computeSeconds")
-        await conn.execute("UPDATE offload_runs SET status = 'ok', rows = $2, scope = $3, finished_at = now(), runner = $4, compute_s = $5, error = '', note = $6 "
+        await conn.execute("UPDATE offload_runs SET status = 'ok', rows = $2, scope = $3, finished_at = $7, runner = $4, compute_s = $5, error = '', note = $6 "
                            "WHERE run_id = $1", run_id, n, scope, runner, float(cs) if isinstance(cs, (int, float)) and not isinstance(cs, bool) else None,
-                           "arrived after the deadline" if late else row["note"])
+                           "arrived after the deadline" if late else row["note"], now)
     return 200, {"status": "stored", "runId": run_id, "rows": n, "scope": scope}
 
 

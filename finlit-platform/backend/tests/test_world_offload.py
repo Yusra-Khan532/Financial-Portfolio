@@ -137,6 +137,26 @@ def test_the_lint_fails_a_workflow_that_could_print_rows(bad, why, tmp_path):
     assert problems and any(why in p for p in problems), problems
 
 
+def test_the_lint_reads_commands_token_by_token_and_a_hostile_line_is_answered_at_once(tmp_path):
+    ok = lint.ALLOWED[0]
+    assert ok("python -m finlit.world.offload.client world-betas --runner github --skip-if-fresh-hours 20")
+    assert ok("python3 -m finlit.world.offload.client world-betas --dry-run --runner kaggle")
+    for bad in ("python -m finlit.world.offload.client world-betas --runner github extra",       # a value with no flag before it
+                "python -m finlit.world.offload.client world-betas --runner -x",                  # a value that reads as a flag
+                "python -m finlit.world.offload.client world-betas  --runner github",             # a double space
+                "python -m finlit.world.offload.client world-betas --runner $(cat rows)",
+                "python -m finlit.world.offload.client world-betas; cat rows.json",
+                "python -m finlit.world.offload.client"):
+        assert not ok(bad), bad
+    # the string the code scanner named: under the earlier single regex this took exponential time
+    hostile = ["python -m finlit.world.offload.client a- ---" + " --- ---" * n + suffix for n in (25, 5_000) for suffix in ("", " !", "\x00")]
+    t0 = time.perf_counter()
+    for h in hostile:
+        assert not ok(h)
+        assert lint.check_workflow(tmp_path / "offload-x.yml", f"on: workflow_dispatch\npermissions:\n  contents: read\njobs:\n  r:\n    steps:\n      - run: {h}\n")
+    assert time.perf_counter() - t0 < 1.0
+
+
 def test_the_client_prints_counts_only():
     assert lint.check_client(Path(client.__file__)) == []
     bad = Path(client.__file__).read_text().replace("def run(", "def other():\n    print(1)\n\n\ndef run(", 1)
@@ -342,8 +362,11 @@ async def test_the_results_route_refuses_unsigned_replayed_and_mismatched_posts(
 
 
 # ------------------------------------------------------------------------------------------------ the dispatcher
-NIGHT = datetime(2026, 12, 7, 18, 0, tzinfo=timezone.utc)     # 23:30 IST
-DAY = datetime(2026, 12, 7, 6, 30, tzinfo=timezone.utc)       # 12:00 IST
+# Fixed clocks: nothing below reads the wall clock (CI ran at 00:00 UTC on 7 Dec 2026 while an earlier version of the dispatch test took
+# today at 17:40 UTC; the ledger then stamped created_at with the database's clock, so the expired run looked 18 hours old and was dispatched again).
+NIGHT = datetime(2026, 12, 7, 21, 0, tzinfo=timezone.utc)     # 02:30 IST on 8 Dec; tonight began at 23:00 IST (17:30 UTC)
+DAY = datetime(2026, 12, 8, 6, 30, tzinfo=timezone.utc)       # 12:00 IST, the day after that night
+NEXT_NIGHT = datetime(2026, 12, 8, 17, 31, tzinfo=timezone.utc)   # 23:01 IST on 8 Dec
 
 
 def _f(runs=(), now=NIGHT):
@@ -361,6 +384,8 @@ def _r(status, hours_ago, runner="github", scope="full", deadline_h=None, now=NI
 
 def test_dispatch_only_in_the_night_window_once_a_night_and_fallback_after_the_runner_had_its_chance():
     spec = tasks.TASKS["world-betas"]
+    assert dispatch.night_start(NIGHT) == datetime(2026, 12, 7, 17, 30, tzinfo=timezone.utc) == dispatch.night_start(DAY)
+    assert dispatch.night_start(NEXT_NIGHT) == datetime(2026, 12, 8, 17, 30, tzinfo=timezone.utc)
     assert dispatch.decide(spec, _f(), NIGHT, night=True) == "dispatch"
     assert dispatch.decide(spec, _f(), DAY, night=False) == "wait"                                   # never by day
     assert dispatch.decide(spec, _f([_r("ok", 4)]), NIGHT, True) == "fresh"
@@ -370,7 +395,45 @@ def test_dispatch_only_in_the_night_window_once_a_night_and_fallback_after_the_r
     assert dispatch.decide(spec, _f([_r("not-sent", 0.1)]), NIGHT, True) == "fallback"
     assert dispatch.decide(spec, _f([_r("ok", 2, runner="server", scope="reduced"), _r("expired", 3)]), NIGHT, True) == "wait"   # fallback done
     assert dispatch.decide(spec, _f([_r("skipped", 1)]), NIGHT, True) == "dispatch"                  # a skipped backup run is no attempt
+    assert dispatch.decide(spec, _f([_r("expired", 4)]), NIGHT, True) == "dispatch"                  # 22:30 IST: last night's attempt
+    # the day after: last night's miss still gets its reduced version, and nothing is dispatched until 23:00 IST
+    missed = _r("expired", 3)
+    assert dispatch.decide(spec, _f([missed], DAY), DAY, False) == "fallback"
+    reduced = {**_r("ok", 0, runner="server", scope="reduced", now=DAY), "run_id": "server-x"}
+    assert dispatch.decide(spec, _f([reduced, missed], DAY), DAY, False) == "wait"
+    assert dispatch.decide(spec, _f([reduced, missed], NEXT_NIGHT), NEXT_NIGHT, True) == "dispatch"   # the next night: the runner again
     assert dispatch.decide(spec, _f(), DAY, False, force="dispatch") == "dispatch"
+
+
+@pytest.mark.parametrize("start", [
+    datetime(2026, 12, 7, 17, 30, tzinfo=timezone.utc),    # 23:00 IST, the window opens
+    datetime(2026, 12, 7, 18, 29, tzinfo=timezone.utc),    # 23:59 IST
+    datetime(2026, 12, 7, 18, 31, tzinfo=timezone.utc),    # 00:01 IST
+    datetime(2026, 12, 7, 21, 0, tzinfo=timezone.utc),     # 02:30 IST: the deadline falls just after 00:00 UTC
+    datetime(2026, 12, 7, 23, 29, tzinfo=timezone.utc),    # 04:59 IST: the last minute of the window
+    datetime(2027, 3, 1, 18, 0, tzinfo=timezone.utc),      # another month, far from the clock the suite runs at
+], ids=["2300ist", "2359ist", "0001ist", "0230ist", "0459ist", "march"])
+def test_a_missed_deadline_falls_back_once_and_the_runner_is_not_sent_again_that_night(start):
+    from finlit.jobs.schedule import window_open
+    spec = tasks.TASKS["world-betas"]
+    runs = []
+    assert window_open("NIGHT", start) and dispatch.decide(spec, _f(runs, start), start, True) == "dispatch"
+    sent = {"run_id": "github-1", "status": "dispatched", "runner": "github", "scope": "full", "created_at": start, "finished_at": None,
+            "deadline_at": start + timedelta(minutes=spec.deadline_min)}
+    runs.append(sent)
+    for later in (30, 179):
+        t = start + timedelta(minutes=later)
+        assert dispatch.decide(spec, _f(runs, t), t, window_open("NIGHT", t)) == "outstanding"
+    t = start + timedelta(minutes=spec.deadline_min + 1)
+    runs[0] = {**sent, "status": "expired", "finished_at": t}
+    assert dispatch.decide(spec, _f(runs, t), t, window_open("NIGHT", t)) == "fallback"
+    runs.append({"run_id": "server-1", "status": "ok", "runner": "server", "scope": "reduced", "created_at": t, "finished_at": t, "deadline_at": None})
+    nxt = dispatch.night_start(start) + timedelta(days=1)            # 23:00 IST the next evening
+    u = t
+    while u < nxt:                                                   # every job run until then: nothing more
+        assert dispatch.decide(spec, _f(runs, u), u, window_open("NIGHT", u)) == "wait", u
+        u += timedelta(minutes=30)
+    assert dispatch.decide(spec, _f(runs, nxt), nxt, True) == "dispatch"
 
 
 def test_the_job_is_registered_with_its_limit_policy_and_command():
@@ -396,35 +459,40 @@ class FakeGitHub:
 async def test_no_key_is_reported_cleanly_and_the_server_runs_the_reduced_version(store, monkeypatch):  # noqa: F811
     await seed(store)
     monkeypatch.setitem(tasks.TASKS, "world-betas", replace(tasks.TASKS["world-betas"], fallback_limit=2))
-    res = await dispatch.run(store, now=datetime.now(timezone.utc).replace(hour=18, minute=0), env={"OFFLOAD_SECRET": KEY})
+    res = await dispatch.run(store, now=NIGHT, env={"OFFLOAD_SECRET": KEY})
     t = res["tasks"]["world-betas"]
     assert res["status"] == "partial" and t["sent"] is False and t["why"].startswith("no-key: OFFLOAD_GH_TOKEN is not set")
     assert "no-key" in res["error"] and "the server computed" in res["error"]
     assert t["fallback"]["status"] == "stored" and t["fallback"]["rows"] == 2 * 4 * 2
     async with store.pool.acquire() as conn:
-        rows = await conn.fetch("SELECT runner, scope, status, error FROM offload_runs ORDER BY created_at")
+        rows = await conn.fetch("SELECT runner, scope, status, error FROM offload_runs ORDER BY created_at, (runner = 'server'), run_id")
         held = {r["symbol"] for r in await conn.fetch("SELECT DISTINCT symbol FROM world_betas")}
     assert [(r["runner"], r["status"]) for r in rows] == [("github", "not-sent"), ("server", "ok")] and rows[1]["scope"] == "reduced"
     assert held == {"RELIANCE", "TCS"}                                    # the two largest by market value
     # the public jobs page says so as degraded, without the setting's name (the Console and the admin alert name it)
-    body = await jobs_status.build(store, store.redis, datetime.now(timezone.utc), {})
+    body = await jobs_status.build(store, store.redis, NIGHT + timedelta(minutes=5), {})
     row = {j["name"]: j for j in body["jobs"]}["world-betas"]
     assert row["state"] == "degraded" and row["reason"].startswith("no-key: a key is not set on the server") and "the server computed" in row["reason"]
     assert "token" not in json.dumps(body).lower() and "secret" not in json.dumps(body).lower()
-    assert "OFFLOAD_GH_TOKEN" in (await ledger.alerts(store.pool, datetime.now(timezone.utc)))[0][2]
+    assert "OFFLOAD_GH_TOKEN" in (await ledger.alerts(store.pool, NIGHT + timedelta(minutes=5)))[0][2]
     # the next run of the job the same night: nothing more to do
-    res = await dispatch.run(store, now=datetime.now(timezone.utc).replace(hour=18, minute=30), env={"OFFLOAD_SECRET": KEY})
+    res = await dispatch.run(store, now=NIGHT + timedelta(minutes=30), env={"OFFLOAD_SECRET": KEY})
     assert res["tasks"]["world-betas"]["action"] == "wait" and res["status"] == "ok"
     # no secret either: the same clean reason names it
     assert (await dispatch.send(tasks.TASKS["world-betas"], "github-1-abcdef", {"OFFLOAD_GH_TOKEN": "t"})).startswith("no-key: OFFLOAD_SECRET")
 
 
 @pytest.mark.asyncio
-async def test_dispatch_calls_workflow_dispatch_with_the_run_id_and_a_missed_deadline_falls_back(store):  # noqa: F811
+@pytest.mark.parametrize("now", [
+    datetime(2026, 12, 7, 17, 40, tzinfo=timezone.utc),    # 23:10 IST (the clock CI ran this with, at 00:00 UTC)
+    datetime(2026, 12, 7, 18, 29, tzinfo=timezone.utc),    # 23:59 IST
+    datetime(2026, 12, 7, 18, 31, tzinfo=timezone.utc),    # 00:01 IST
+    datetime(2026, 12, 7, 21, 0, tzinfo=timezone.utc),     # 02:30 IST: the deadline passes just after 00:00 UTC
+], ids=["2310ist", "2359ist", "0001ist", "0230ist"])
+async def test_dispatch_calls_workflow_dispatch_with_the_run_id_and_a_missed_deadline_falls_back(store, now):  # noqa: F811
     await seed(store)
     gh = FakeGitHub(204)
     env = {"OFFLOAD_SECRET": KEY, "OFFLOAD_GH_TOKEN": "ghp_test"}
-    now = datetime.now(timezone.utc).replace(hour=17, minute=40)     # 23:10 IST
     async with gh.transport() as cl:
         res = await dispatch.run(store, now=now, env=env, client=cl)
     t = res["tasks"]["world-betas"]
@@ -442,6 +510,13 @@ async def test_dispatch_calls_workflow_dispatch_with_the_run_id_and_a_missed_dea
     t2 = res["tasks"]["world-betas"]
     assert t2["expired"] == [t["runId"]] and t2["action"] == "fallback" and t2["fallback"]["status"] == "stored" and res["status"] == "partial"
     assert (await ledger_row(store, t["runId"]))["status"] == "expired"
+    assert (await ledger_row(store, t["runId"]))["created_at"] == now                 # the job's clock, not the database's
+    # the next job runs that night and the day after: the runner is not sent again, the reduced version is not recomputed
+    for later in (211, 241, 600, 900):
+        async with gh.transport() as cl:
+            r = await dispatch.run(store, now=now + timedelta(minutes=later), env=env, client=cl)
+        assert r["tasks"]["world-betas"]["action"] == "wait" and r["status"] == "ok", later
+    assert len(gh.calls) == 1
     # GitHub refusing the token: not sent, with the reason, and the fallback
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM offload_runs")

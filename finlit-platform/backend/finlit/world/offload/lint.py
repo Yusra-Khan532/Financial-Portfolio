@@ -20,10 +20,33 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 
+_TASK = re.compile(r"[a-z][a-z0-9-]+")
+_FLAG = re.compile(r"--[a-z][a-z-]*")
+_VALUE = re.compile(r"[A-Za-z0-9_.\"$][A-Za-z0-9_.\"$-]*")       # never starts with "-", so a value can never be read as a flag
+
+
+def _client_command(cmd: str) -> bool:
+    """`python[3] -m finlit.world.offload.client <task> [--flag [value]]...`, checked token by token (single spaces): each token is matched on
+    its own with an anchored pattern that has no nested repetition, so no input can make the check backtrack (an earlier single regex,
+    `( --[a-z-]+( [...-]+)?)*`, could read "---" as a flag or a value and took exponential time on a long run of them)."""
+    tok = cmd.split(" ")
+    if len(tok) < 4 or tok[0] not in ("python", "python3") or tok[1:3] != ["-m", "finlit.world.offload.client"] or not _TASK.fullmatch(tok[3]):
+        return False
+    after_flag = False
+    for t in tok[4:]:
+        if _FLAG.fullmatch(t):
+            after_flag = True
+        elif after_flag and _VALUE.fullmatch(t):
+            after_flag = False                                      # one value per flag
+        else:
+            return False
+    return True
+
+
 ALLOWED = (
-    re.compile(r"^python3? -m finlit\.world\.offload\.client [a-z][a-z0-9-]+( --[a-z-]+( [A-Za-z0-9_.\"$-]+)?)*$"),
-    re.compile(r"^python3? -m finlit\.world\.offload\.lint$"),
-    re.compile(r"^(python3? -m )?pip install( -q)?( --quiet)? -r [A-Za-z0-9_./-]+$"),
+    _client_command,
+    re.compile(r"^python3? -m finlit\.world\.offload\.lint$").match,
+    re.compile(r"^(python3? -m )?pip install( -q)?( --quiet)? -r [A-Za-z0-9_./-]+$").match,
 )
 BANNED = (
     (re.compile(r"upload-artifact"), "uploads an artifact (no data artifacts)"),
@@ -61,7 +84,7 @@ def check_workflow(path: Path, text: Optional[str] = None) -> List[str]:
     text = path.read_text() if text is None else text
     name, out = path.name, []
     for n, cmd in _run_commands(text):
-        if not any(p.match(cmd) for p in ALLOWED):
+        if not any(ok(cmd) for ok in ALLOWED):
             out.append(f"{name}:{n}: `{cmd[:80]}` is not an allowed command (an offload workflow runs only the client, the lint and pip install)")
         if "${{" in cmd:
             out.append(f"{name}:{n}: an expression inside a command line (pass it through env:)")
