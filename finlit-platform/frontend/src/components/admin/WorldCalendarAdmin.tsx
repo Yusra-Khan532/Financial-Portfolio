@@ -7,6 +7,7 @@
 import { useState, type ChangeEvent, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../../lib/api";
+import { dateFormat } from "../../lib/format";
 import type { CalEvent } from "../../lib/worldCalendar";
 import "../../styles/world-calendar.css";
 
@@ -129,7 +130,7 @@ export function WorldCalendarAdmin() {
       <section className="card acct-c">
         <h2>World calendar</h2>
         <p className="muted">{v.counts.total} rows stored, {v.counts.ahead} ahead, {v.counts.edited} entered or changed by an editor. The world-calendar job reads Nasdaq's
-          calendar and the Fed, ECB and Bank of Japan pages twice a day and again in each release's window{v.ran ? `; it last ran ${new Date(v.ran).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST` : ""}.
+          calendar and the Fed, ECB and Bank of Japan pages twice a day and again in each release's window{v.ran ? `; it last ran ${dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date(v.ran))} IST` : ""}.
           Public page: <a href="/world/calendar">/world/calendar</a>.</p>
         {v.problems.length > 0 && <ul className="wdc-adm-probs">{v.problems.map((p) => <li key={p}>{p}</li>)}</ul>}
       </section>

@@ -89,24 +89,24 @@
 .wdc-today { padding: 0 8px; border-radius: var(--ui-r-pill); background: var(--gold); color: var(--on-gold); font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; }
 .wdc-t-wrap { min-width: 0; }
 .wdc-t { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.wdc-t th { text-align: left; padding: 8px 10px; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--border); }
+.wdc-t th { padding: 8px 10px; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--border); }
 .wdc-t th:nth-child(1) { width: 78px; } .wdc-t th:nth-child(2) { width: 64px; } .wdc-t th:nth-child(4), .wdc-t th:nth-child(6) { width: 108px; }
 .wdc-t th:nth-child(5) { width: 150px; } .wdc-t th:nth-child(7) { width: 130px; }
-.wdc-t td { padding: 10px; vertical-align: top; border-bottom: 1px solid var(--border); font-size: var(--fs-14); line-height: var(--lh-14); min-width: 0; overflow-wrap: anywhere; }
+.wdc-t td { padding: 10px; vertical-align: top; border-bottom: 1px solid var(--border); font-size: var(--fs-14); line-height: var(--lh-14); min-width: 0; overflow-wrap: anywhere; white-space: normal; }
 .wdc-t tr:last-child td { border-bottom: 0; }
 .wdc-r-3 td:first-child { box-shadow: inset 3px 0 0 var(--gold); }
 .wdc-r-off td { color: var(--muted); }
 .wdc-c-time b { font-variant-numeric: tabular-nums; }
 .wdc-allday { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
 .wdc-c-cty abbr { text-decoration: none; font-weight: 600; }
-.wdc-ev-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.wdc-ev-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; justify-content: center; }
 .wdc-ev-t { font-weight: 600; }
 .wdc-cat, .wdc-cancel { padding: 0 8px; border: 1px solid var(--border); border-radius: var(--ui-r-pill); font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
 .wdc-cancel { border-color: var(--loss); color: var(--loss); }
 .wdc-angle { margin: 4px 0 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text); }
 .wdc-angle span { font-size: var(--fs-12); font-weight: 600; color: var(--muted); margin-right: 4px; }
 .wdc-angle-none { color: var(--muted); }
-.wdc-ev-meta { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wdc-ev-meta { margin: 4px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
 .wdc-c-num .wdc-v { font-size: var(--fs-14); }
 .wdc-fc { display: grid; gap: 2px; }
 .wdc-sup { margin-top: 2px; }
@@ -164,6 +164,7 @@
 /* Console > World calendar (components/admin/WorldCalendarAdmin.tsx) */
 .wdc-adm { display: flex; flex-direction: column; gap: 16px; }
 .wdc-adm h3 { margin: 0 0 6px; }
+.wdc-adm p, .wdc-adm code { overflow-wrap: anywhere; }
 .wdc-adm-ed { display: grid; gap: 10px; }
 .wdc-adm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px 12px; }
 .wdc-adm-f { display: grid; gap: 4px; font-size: var(--fs-13); line-height: var(--lh-13); min-width: 0; }
