@@ -16,7 +16,8 @@ CREATE TABLE IF NOT EXISTS entities (
     drivers         text[]      NOT NULL DEFAULT '{}',             -- world_drivers codes the entity belongs to
     wiki            text,                                           -- English Wikipedia title, to find the Wikidata id when no code does
     qid             text        CHECK (qid IS NULL OR qid ~ '^Q[0-9]+$'),
-    qid_checked_at  timestamptz,
+    qid_checked_at  timestamptz,                                    -- every way of finding the qid was tried (again after 30 days)
+    qid_tries       smallint    NOT NULL DEFAULT 0,                 -- how many of those ways were tried since (world/wikidata.py choices)
     wikidata_at     timestamptz,                                    -- when Wikidata's labels were last read for it
     source          text        NOT NULL,
     status          text        NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'retired')),

@@ -247,8 +247,9 @@ _LEAD_THE = re.compile(r"^the\s+", re.I)
 
 
 def company_aliases(symbol: str, name: str, nse_code: Optional[str], generic: frozenset) -> List[Alias]:
-    """The aliases a company's own name gives. Never a lone everyday word; a name of only everyday words matches only as written and with company words
-    around it ("Indian Bank"), or as written when it is three words or more ("Bank of India")."""
+    """The aliases a company's own name gives. Never a lone everyday word, never a name cut to end in "of" or "and"; a name of only everyday words
+    matches only as written and with company words around it ("Indian Bank"), or as written when it is three words or more ("Bank of India") or
+    one of its two words is a group name ("Tata Steel", entity_data.GROUP_WORDS)."""
     eid = f"co:{symbol}"
     out: List[Alias] = []
     full = (name or "").strip()
@@ -275,7 +276,9 @@ def company_aliases(symbol: str, name: str, nse_code: Optional[str], generic: fr
             else:
                 out.append(Alias(eid, text, conf=conf, case=True, source="companies"))
             return
-        if all_generic and len(words) <= 2:
+        if toks[-1].norm in ("of", "and", "&", "the"):     # "Bank of India" cut to "Bank of": not a name
+            return
+        if all_generic and len(words) <= 2 and not any(t.norm in D.GROUP_WORDS for t in words):
             out.append(Alias(eid, text, conf=conf, case=True, ctx=("@corp",), source="companies"))
         elif all_generic:
             out.append(Alias(eid, text, conf=conf, case=True, source="companies"))

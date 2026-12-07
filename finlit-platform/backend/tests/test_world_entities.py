@@ -100,6 +100,9 @@ def test_the_build_makes_one_entity_per_listed_company_with_its_codes(built):
     assert "sec:IN0801" in built.entities and "cmd:gold" in built.entities and "idx:NIF50" in built.entities
     by = built.by_entity()
     assert not any(a.norm in D.NEVER_ALIASES for a in built.aliases if a.source == "companies")
+    assert not [a.text for a in built.aliases if a.source == "companies" and a.norm.split()[-1] in ("of", "and", "the")]
+    boi = E.company_aliases("BANKINDIA", "Bank of India Ltd", "BANKINDIA", E.generic_words(["Bank of India"] * 8))
+    assert [a.text for a in boi] == ["Bank of India Ltd"]                     # never cut to "Bank of"
     assert {"ITC"} <= {a.text for a in by["co:ITC"]} and all(a.ctx for a in by["co:ITC"] if a.text == "ITC")
 
 
@@ -132,6 +135,12 @@ def test_normalising_text():
     ("Sensex closes 400 points higher on the BSE", {"idx:SNSXSENSEX"}, False),
     ("Siemens to cut 6,000 jobs in Germany", {"xco:siemens-ag", "cty:DE"}, False),
     ("Siemens shares rise 4% on NSE after order win", {"co:SIEMENS", "body:nse"}, False),
+    # a two-word name with a group name links as written, with no market word (seen in the Console, 6 Dec 2026: it came back ambiguous)
+    ("Tata Steel and JSW Steel sign pact with Odisha", {"co:TATASTEEL", "co:JSWSTEEL"}, False),
+    ("Bajaj Finance raises home loan rates", {"co:BAJFINANCE"}, False),
+    ("Indian Bank opens new branches in Kerala", set(), True),                     # two everyday words still need one
+    # a name cut short to end in "of" is no alias: "Bank of India" had been cut to "Bank Of" (seen on a local copy, 6 Dec 2026)
+    ("Bank Of Ireland Shares Fall After Results", {"cty:IE"}, False),
 ])
 def test_short_names_link_only_with_a_context_word(d, text, expect, ambiguous):
     r = d.match(text)
@@ -228,6 +237,11 @@ def test_wikidata_queries_and_answers():
     lk = W.lookups([{"id": "co:RELIANCE", "codes": {"isin": "INE002A01018"}}, {"id": "cty:IN", "codes": {"iso2": "IN"}, "wiki": "India"},
                     {"id": "cb:rbi", "codes": {}, "wiki": "Reserve Bank of India"}])
     assert lk == {"P946": {"INE002A01018": "co:RELIANCE"}, "P297": {"IN": "cty:IN"}, "wiki": {"Reserve Bank of India": "cb:rbi"}}
+    titan = {"id": "co:TITAN", "codes": {"isin": "INE280A01028", "nse": "TITAN"}}
+    assert W.choices(titan) == [("NSE", "TITAN"), ("P946", "INE280A01028")]           # the NSE symbol first, then the ISIN
+    assert W.lookups([titan], 1) == {"P946": {"INE280A01028": "co:TITAN"}} and W.lookups([titan], 2) == {}
+    q = W.ticker_query(["TITAN"])
+    assert "ps:P414 wd:Q638740" in q and "pq:P249" in q and '"TITAN"' in q
 
 
 def test_wikidata_names_become_aliases_or_candidates_by_rule():

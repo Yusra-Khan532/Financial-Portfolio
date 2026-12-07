@@ -129,19 +129,18 @@ function Candidates() {
       {review.error && <div className="formerr" role="alert">{msg(review.error)}</div>}
       {v.isError && <div className="formerr">{msg(v.error)}</div>}
       {v.data && (v.data.aliases.length === 0 ? <p className="muted">No candidates waiting.</p> : (
-        <div className="tw"><table className="qtt wd-nm-table">
-          <thead><tr><th>Alias</th><th>Entity</th><th>From</th><th>Review</th></tr></thead>
-          <tbody>{v.data.aliases.map((a) => (
-            <tr key={a.id}>
-              <td><b>{a.alias}</b>{a.lang !== "en" && <span className="wd-nm-lang">{a.lang}</span>}</td>
-              <td>{a.entityName}<div className="muted mono">{a.entityId}</div></td>
-              <td>{a.source}</td>
-              <td className="wd-nm-acts">
-                <button className="btn" disabled={review.isPending} onClick={() => review.mutate({ id: a.id, status: "active" })} aria-label={`Approve ${a.alias} for ${a.entityName ?? a.entityId}`}>Approve</button>
-                <button className="btn" disabled={review.isPending} onClick={() => review.mutate({ id: a.id, status: "rejected" })} aria-label={`Reject ${a.alias} for ${a.entityName ?? a.entityId}`}>Reject</button>
-              </td>
-            </tr>))}</tbody>
-        </table></div>))}
+        <ul className="wd-nm-ments">{v.data.aliases.map((a) => (
+          <li key={a.id} className="wd-nm-ment">
+            <div className="wd-nm-ent-top">
+              <h3 className="wd-nm-name">{a.alias}{a.lang !== "en" && <span className="wd-nm-lang">{a.lang}</span>}</h3>
+              <span className="wd-nm-kind">{a.source}</span>
+            </div>
+            <p className="wd-nm-ex">For {a.entityName ?? a.entityId} <span className="muted mono">{a.entityId}</span></p>
+            <div className="wd-nm-acts">
+              <button className="btn" disabled={review.isPending} onClick={() => review.mutate({ id: a.id, status: "active" })} aria-label={`Approve ${a.alias} for ${a.entityName ?? a.entityId}`}>Approve</button>
+              <button className="btn" disabled={review.isPending} onClick={() => review.mutate({ id: a.id, status: "rejected" })} aria-label={`Reject ${a.alias} for ${a.entityName ?? a.entityId}`}>Reject</button>
+            </div>
+          </li>))}</ul>))}
       {v.data && v.data.total > v.data.aliases.length && <p className="muted">The newest {v.data.aliases.length} of {v.data.total} are shown.</p>}
     </section>
   );
@@ -230,15 +229,15 @@ function TaxonomyView() {
     <>
       <section className="card acct-c" aria-labelledby="wd-nm-drv">
         <h2 id="wd-nm-drv">World drivers ({v.data.drivers.length})</h2>
-        <div className="tw"><table className="qtt wd-nm-table"><thead><tr><th>Code</th><th>Driver</th><th>Family</th><th>How often</th></tr></thead>
-          <tbody>{v.data.drivers.map((d) => <tr key={d.code}><td className="mono">{d.code}</td><td><b>{d.name}</b><div className="muted">{d.what}</div></td><td>{d.family}</td><td>{d.cadence}</td></tr>)}</tbody>
+        <div className="tw"><table className="qtt wd-nm-table"><thead><tr><th className="fp-l">Code</th><th className="fp-l">Driver</th><th>Family</th><th>How often</th></tr></thead>
+          <tbody>{v.data.drivers.map((d) => <tr key={d.code}><td className="mono fp-l">{d.code}</td><td className="fp-l wd-nm-long"><b>{d.name}</b><div className="muted">{d.what}</div></td><td>{d.family}</td><td>{d.cadence}</td></tr>)}</tbody>
         </table></div>
       </section>
       <section className="card acct-c" aria-labelledby="wd-nm-evt">
         <h2 id="wd-nm-evt">Event types ({v.data.eventTypes.length})</h2>
-        <div className="tw"><table className="qtt wd-nm-table"><thead><tr><th>Code</th><th>Event type</th><th>Family</th><th>CAMEO</th><th>ACLED</th><th>Drivers</th></tr></thead>
-          <tbody>{v.data.eventTypes.map((t) => <tr key={t.code}><td className="mono">{t.code}</td><td><b>{t.name}</b>{t.priority && <span className="wd-nm-tag">priority</span>}</td><td>{t.family}</td>
-            <td className="mono">{t.cameo.join(", ") || "—"}</td><td>{t.acled.join(", ") || "—"}</td><td className="mono">{t.drivers.join(", ") || "—"}</td></tr>)}</tbody>
+        <div className="tw"><table className="qtt wd-nm-table"><thead><tr><th className="fp-l">Code</th><th className="fp-l">Event type</th><th>Family</th><th>CAMEO</th><th>ACLED</th><th>Drivers</th></tr></thead>
+          <tbody>{v.data.eventTypes.map((t) => <tr key={t.code}><td className="mono fp-l">{t.code}</td><td className="fp-l"><b>{t.name}</b>{t.priority && <span className="wd-nm-tag">priority</span>}</td><td>{t.family}</td>
+            <td className="mono">{t.cameo.join(", ") || "—"}</td><td className="wd-nm-long">{t.acled.join(", ") || "—"}</td><td className="mono wd-nm-long">{t.drivers.join(", ") || "—"}</td></tr>)}</tbody>
         </table></div>
       </section>
     </>

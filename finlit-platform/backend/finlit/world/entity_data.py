@@ -46,6 +46,11 @@ schaeffler siemens singer skipper sonam sportking suraj symphony take timken tit
 capital finance energy steel bank gold silver star sun vision future mercury ocean alpha united national general standard royal crown
 """.split())
 
+# Group and family names: common across company names only because a group lists many companies, never an everyday word. A two-word name with one
+# of them ("Tata Steel", "Bajaj Finance", "Bharat Forge") links as written, capitals and all, with no market word needed; alone they still never
+# become an alias ("Tata" is curated with context words).
+GROUP_WORDS = frozenset("tata bajaj birla mahindra jindal hindustan bharat aditya godrej kirloskar".split())
+
 # ------------------------------------------------------------------------------------------------ the world drivers (about 25)
 # The 12 drivers of the Impact guide the founder pointed to, then the 15 the plan adds (docs/WORLD.md, Part 9). `entities` are the entity ids a
 # story names when it touches the driver; `terms` are the words Part 10 tags with. Cadence is how often the driver's news comes.

@@ -33,7 +33,7 @@ Rules every part obeys:
 |---|---|---|---|---|---|
 | 0 | Foundations: source register, wording rules, this plan | S | 0 | — | **Done** (task #556) |
 | 1 | World data store and clean-up of the public tracker | M | 0 | 0, 22, 25 | To do |
-| 2 | Entities, aliases and the driver/event taxonomy | M | 0 | 0 | To do |
+| 2 | Entities, aliases and the driver/event taxonomy | M | 0 | 0 | **Done** (task #569) |
 | 3 | Official wire and the news core tables | M | 0 | 0, 2, 22 | To do |
 | 4 | Media lane, advice filter and story clustering | M | 1a | 3, 22 | To do |
 | 5 | GDELT coverage and tone (bulk files plus `lab-global-tone`) | S | 0 | 2 | To do |
@@ -82,6 +82,9 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D14 | Back-off (Part 22) | A failing source rests 15 minutes after its first failure, doubling after each further one, at most 6 hours; every run starts again from priority 1, so a recovered primary takes back over on the first run that asks it. "Check now" asks a resting source too; a switched-off source is never asked | 22 |
 | D15 | Stale answers (Part 22) | A source that answers with items older than its `max_age_h` does not serve its group while a later source has something fresher; if none does, the freshest answer serves and the note says so | 22 |
 | D16 | Search feeds (Part 22) | A feed whose address holds a placeholder (Google News `{query}`) is not read by the generic feed adapter; Part 4 reads it with its search terms | 4, 22 |
+| D17 | Short and shared names (Part 2) | A name that is also an everyday word or belongs to more than one entity (ITC, L&T, Tata, Titan, IOC, BSE, Siemens, Bosch, "real", "gold") carries context words and "avoid" words in `world/entity_data.py`: it links only when a context word is in the text and no avoid word is. When a name could still be more than one entity, nothing is linked: the candidates are logged as an ambiguous mention for an editor. A missed link is preferred to a wrong one | 2, 3, 5, 10 |
+| D18 | Outside names (Part 2) | Wikidata's labels and GDELT's organisation names are alias candidates until an editor approves them, except two kinds that are safe: a label in a non-Latin script (Hindi, Tamil, Arabic ...) that clashes with no other entity, and an entity's main English label of two or more words that clashes with nothing and is not a sector or everyday word. Anything any extractor (the matcher, GDELT, a later NER step) could not place goes to the one unresolved log | 2, 5 |
+| D19 | Entity ids and renames (Part 2) | Ids are built from codes, never from names: `co:<NSE symbol>` (or the BSE code when there is no NSE symbol), `xco:` for a foreign company, `cty:<ISO 3166>`, `cur:<ISO 4217>`, `cmd:`, `idx:`, `sec:<NSE code>`, `cb:`, `fac:`, `body:`, `per:`, `place:`. A rename keeps the id; NSE's name-change and symbol-change files (through the relay) add the old name and symbol as aliases, so older stories still link. Wikidata ids are found from codes only, in this order: NSE ticker, ISIN, ISO code, English Wikipedia title; a code that finds two items is not used | 2, 3, 9 |
 | D23 | Widget format and placement (Part 25) | TradingView's Web Component widgets (`tv-ticker-tape`, `tv-market-overview`, `tv-economic-calendar`, one shared loader from `widgets.tradingview-widget.com`), not the older iframe scripts; until Part 7 ships they sit on Markets today (`/markets`), whose World markets section becomes three tabs: Prices (the Live strip above FinLit's tiles), Live board, Calendar | 7, 8, 25 |
 | D24 | Loading and consent (Part 25) | Desktop: a widget's script loads when its place comes within 200 px of the screen. Phones and touch screens: only after a tap on "Show live prices", remembered for the visit (sessionStorage), after which the page's other widgets load as they come on screen. A widget that has not started in 12 s, or whose script errors or is blocked, shows FinLit's own figures with the reason and "Try again" | 7, 8, 25 |
 | D25 | Content-Security-Policy (Part 25) | Exactly the hosts a browser was seen to need on 6 Dec 2026: script-src `widgets.tradingview-widget.com`; frame-src that host and `www.tradingview-widget.com` (the calendar's frame); connect-src `snowplow-pixel.tradingview.com` (the widgets' usage count; blocked, it leaves a console error on every load); the symbol logos are images, already allowed | 25 |
@@ -128,6 +131,41 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
   (SEC asks for a contact address in the User-Agent: Part 3); `imf-news` 403 (a relay source: Part 3 with the relay); `pib-rss` redirects to the
   Hindi feed and gives no dates (Part 3 reads it its own way); `nse-announcements` answers an empty feed and has moved to nsearchives.nseindia.in
   (Part 3); `ofac-recent`'s newest item is from March 2023 (the feed looks retired: Part 3 to replace it with OFAC's recent-actions page).
+
+## Part 2: what is in place
+
+- **Tables**, migration 180: `entities` (id, kind, name, codes such as NSE / BSE / ISIN / ISO, sector, country, drivers, Wikidata id and how far
+  its lookup got), `entity_aliases` (alias, its normalised form, language, case rule, context and avoid words, source, confidence, status
+  active / candidate / rejected, who reviewed it), `world_drivers` (27), `event_types` (74, in 16 families, each with its CAMEO and ACLED codes and
+  the drivers it moves), `unresolved_mentions` (the names nothing matched or that were ambiguous, from any extractor, with a count and the latest
+  text) and `world_meta` (NSE's rename files as last read).
+- **Where the rows come from** (`backend/finlit/world/entities.py`, the curated file `world/entity_data.py`): listed companies from `companies`,
+  `company_classification` and `dhan_instruments` (ISINs); NSE sectors and industries; MCX commodities; Indian and world indices; and, by hand,
+  ADRs (INFY, WIT, HDB, IBN, RDY), PSU abbreviations (HAL, BEL, BDL ...), brands mapped to their listed parent, foreign parents, countries (FinLit
+  AI's table), currencies, international commodities, central banks, factors, people and bodies. On a local copy, 6 Dec 2026: 6,321 entities
+  (5,825 companies, 193 indices, 80 sectors, 67 countries, 41 commodities, 31 bodies, 25 currencies, 19 people, 16 central banks, 12 factors,
+  12 places) and 15,114 aliases (6,457 from Wikidata, 1,881 of them candidates). The curated part is written on every start (`sync_seed`, only
+  when it changed); an alias an editor reviewed is never changed by a refresh.
+- **The matcher**, `world/matcher.py`: exact, then normalised, then a bounded fuzzy step, longest name first; context and avoid words (D17);
+  ambiguous names link nothing and are logged. `link_and_log(pool, text)` links a text and logs what it could not place; `lookup(name)` places
+  one organisation name. **The guardrail** for every later model call: `only_candidates(chosen, result)` keeps only ids the matcher offered for
+  that text.
+- **The `world-entities` job** (`world/entities_job.py`, `refresh-world-entities --max-minutes 12`, nightly, limit 18; docs/JOBS.md): NSE's
+  rename files through the relay, the rebuild, Wikidata (`world/wikidata.py`: items from codes, D19, then labels in 16 languages, D18; at least
+  5 s between requests, continuing next night where it stopped) and GDELT's newest GKG file (organisation names in India stories: a near spelling
+  of a known name becomes a candidate, the rest go to the unresolved log).
+- **Console > World names** (`frontend/src/components/admin/WorldNamesAdmin.tsx`): counts, "Try the matcher" on any text, entities with their
+  aliases (add an alias with its case rule and context words), alias candidates to approve or reject, the unresolved log (link a name to an
+  entity, which adds the alias, or dismiss it), and the drivers and event types. Routes under `/api/world/admin` (`entities`, `aliases`,
+  `mentions`, `entities/match`, `taxonomy`; admin, sign-in code, Origin, CSRF; every change in the audit log).
+- **Proof**, `backend/tests/test_world_entities.py`: a 300-headline fixture (`tests/fixtures/world/headlines_300.txt`; exact-match precision at
+  least 0.95, overall precision 0.95 and recall 0.9 required, 1.0 measured), a held-out set written after the rules
+  (`headlines_heldout.txt`: 0.935 precision and 0.886 recall on first sight, 1.0 after the fixes), the ambiguity cases (ITC, L&T, Tata, Titan
+  and more link only with context words), the guardrail, renames, Wikidata and GDELT parsing on recorded answers, the job end to end with mocked
+  sources, and the Console routes.
+- **First live run (6 Dec 2026, from a cloud machine)**: 45 s, 131 MB; NSE gave 2,349 renames and 1,089 symbol changes; Wikidata found 345
+  items (143 companies) and 6,457 names; GDELT's file had 55 organisation names in India stories (3 known, 52 logged). Later runs from the same
+  shared address got 429 from Wikidata (the step ends for that run and continues next night).
 
 ## Part 25: what is in place
 

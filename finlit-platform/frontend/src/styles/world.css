@@ -88,11 +88,11 @@
 .wd-nm-add [role="status"], .wd-nm-add .formerr { grid-column: 1 / -1; margin: 0; }
 .wd-nm-ex { margin: 6px 0 0; font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
 .wd-nm-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-td.wd-nm-acts { margin: 0; }
+.wd-nm-table td { vertical-align: top; }
+.wd-nm-table td.wd-nm-long { white-space: normal; min-width: 220px; overflow-wrap: anywhere; }
 .wd-nm-pick { margin-top: 10px; display: grid; gap: 8px; max-width: 560px; }
 .wd-nm-opts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .wd-nm-opts .btn { max-width: 100%; height: auto; min-height: 36px; white-space: normal; text-align: left; overflow-wrap: anywhere; }
-.wd-nm-table td { vertical-align: top; }
 @media (max-width: 720px) {
   .wd-nm-filters, .wd-nm-tryf, .wd-nm-add { grid-template-columns: minmax(0, 1fr); }
   .wd-nm-ent-top .btn { margin-left: 0; }

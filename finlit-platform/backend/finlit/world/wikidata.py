@@ -2,9 +2,11 @@
 
 Two steps, both through Wikidata's public SPARQL endpoint (query.wikidata.org), a few hundred entities per request:
 
-  1. Find each entity's Wikidata id (qid) from a code, never typed by hand: a listed company by its ISIN (P946), a country by its ISO 3166 code
-     (P297), a currency by its ISO 4217 code (P498), anything else by its English Wikipedia title (entities.wiki). An entity whose code finds no
-     item, or more than one, keeps no qid and is tried again after RECHECK_DAYS.
+  1. Find each entity's Wikidata id (qid) from a code, never typed by hand, each code in turn until one finds the item: a listed company by its
+     NSE symbol (the ticker, P249, on its NSE listing, P414), then by its ISIN (P946; Wikidata has far fewer of these: on 6 Dec 2026 the ISINs
+     found 60 of 5,578 listed companies), a country by its ISO 3166 code (P297), a currency by its ISO 4217 code (P498), anything
+     else by its English Wikipedia title (entities.wiki). A code that finds two items is not used. An entity no code finds keeps no qid and is
+     tried again after RECHECK_DAYS.
   2. Read the labels and "also known as" names of every entity with a qid in LANGS, and write them as aliases with source 'wikidata':
        * active (the matcher uses it) when it is safe on its own: a name in Latin letters that is the item's main label, of two words or
          more and at least five letters, that no other entity already uses and that is not an everyday word; a name in another script
@@ -34,13 +36,14 @@ log = logging.getLogger("finlit.world.wikidata")
 
 ENDPOINT = "https://query.wikidata.org/sparql"
 LANGS = ("en", "hi", "mr", "gu", "bn", "ta", "te", "kn", "ml", "pa", "ur", "ar", "ru", "de", "fr", "es")
-QID_BATCH = 200
+QID_BATCH = 100
 LABEL_BATCH = 80
 RECHECK_DAYS = 30
 MAX_LEN = 80
 
 # which code finds an entity's item, by kind and the code's key in entities.codes
-CODE_PROPS = (("isin", "P946"), ("iso2", "P297"), ("iso4217", "P498"))
+CODE_PROPS = (("nse", "NSE"), ("isin", "P946"), ("iso2", "P297"), ("iso4217", "P498"))      # tried in this order, then the Wikipedia title
+NSE_ITEM = "Q638740"                    # National Stock Exchange of India
 
 
 def _lit(s: str) -> str:
@@ -52,6 +55,12 @@ def qid_query(prop: str, values: Sequence[str]) -> str:
     """Items whose `prop` (ISIN, ISO code) is one of `values`."""
     vals = " ".join(_lit(v) for v in values)
     return f"SELECT ?item ?code WHERE {{ VALUES ?code {{ {vals} }} ?item wdt:{prop} ?code . }}"
+
+
+def ticker_query(symbols: Sequence[str], exchange: str = NSE_ITEM) -> str:
+    """Items listed on `exchange` (P414) under one of `symbols` (the qualifier P249, ticker symbol)."""
+    vals = " ".join(_lit(v) for v in symbols)
+    return f"SELECT ?item ?code WHERE {{ VALUES ?code {{ {vals} }} ?item p:P414 ?st . ?st ps:P414 wd:{exchange} ; pq:P249 ?code . }}"
 
 
 def wiki_query(titles: Sequence[str]) -> str:
@@ -78,22 +87,30 @@ def parse_qids(payload: Any) -> Dict[str, str]:
     return {c: next(iter(qs)) for c, qs in found.items() if len(qs) == 1}
 
 
-def lookups(entities: Iterable[Dict[str, Any]]) -> Dict[str, Dict[str, str]]:
-    """{property or "wiki": {code: entity id}} for the entities still without a qid."""
+def choices(e: Dict[str, Any]) -> List[Tuple[str, str]]:
+    """The (property, code) pairs that can find an entity's item, in the order they are tried."""
+    codes = e.get("codes") or {}
+    if isinstance(codes, (str, bytes)):
+        codes = orjson.loads(codes)
+    out = [(prop, codes[key]) for key, prop in CODE_PROPS if isinstance(codes.get(key), str) and codes[key]]
+    if e.get("wiki"):
+        out.append(("wiki", e["wiki"]))
+    return out
+
+
+def lookups(entities: Iterable[Dict[str, Any]], turn: int = 0) -> Dict[str, Dict[str, str]]:
+    """{property, "NSE" or "wiki": {code: entity id}}: each entity's `turn`-th way of being found (0: the first)."""
     out: Dict[str, Dict[str, str]] = {}
     for e in entities:
-        codes = e.get("codes") or {}
-        if isinstance(codes, (str, bytes)):
-            codes = orjson.loads(codes)
-        for key, prop in CODE_PROPS:
-            v = codes.get(key)
-            if isinstance(v, str) and v:
-                out.setdefault(prop, {})[v] = e["id"]
-                break
-        else:
-            if e.get("wiki"):
-                out.setdefault("wiki", {})[e["wiki"]] = e["id"]
+        ch = choices(e)
+        if turn < len(ch):
+            prop, code = ch[turn]
+            out.setdefault(prop, {})[code] = e["id"]
     return out
+
+
+def _query(prop: str, part: Sequence[str]) -> str:
+    return wiki_query(part) if prop == "wiki" else ticker_query(part) if prop == "NSE" else qid_query(prop, part)
 
 
 # ------------------------------------------------------------------------------------------------ step 2: the labels
@@ -163,27 +180,47 @@ def _chunks(xs: Sequence[Any], n: int) -> Iterable[Sequence[Any]]:
 
 
 async def resolve_qids(pool, http, deadline: float, clock) -> Dict[str, int]:
-    """Step 1 for every active entity without a qid that was not checked in RECHECK_DAYS. Stops at the deadline."""
+    """Step 1 for every active entity without a qid that was not checked in RECHECK_DAYS: each entity's next untried way (entities.qid_tries),
+    a batch at a time, until every way was tried or the deadline. What a run did not reach continues from there next run."""
     cutoff = datetime.now(timezone.utc) - timedelta(days=RECHECK_DAYS)
     async with pool.acquire() as conn:
+        await conn.execute("UPDATE entities SET qid_tries = 0 WHERE qid IS NULL AND qid_checked_at < $1 AND qid_tries > 0", cutoff)
         rows = [dict(r) for r in await conn.fetch(
-            "SELECT id, codes, wiki FROM entities WHERE status = 'active' AND qid IS NULL AND (qid_checked_at IS NULL OR qid_checked_at < $1) "
+            "SELECT id, codes, wiki, qid_tries FROM entities WHERE status = 'active' AND qid IS NULL AND (qid_checked_at IS NULL OR qid_checked_at < $1) "
             "ORDER BY kind <> 'company', id", cutoff)]
     found = asked = 0
-    for prop, by_code in lookups(rows).items():
-        codes = sorted(by_code)
-        for part in _chunks(codes, QID_BATCH):
-            if clock() > deadline:
-                return {"asked": asked, "found": found, "stopped": 1}
-            q = wiki_query(part) if prop == "wiki" else qid_query(prop, part)
-            got = parse_qids(await _sparql(http, q))
-            asked += len(part)
+    left = {e["id"]: e for e in rows}
+    while left:
+        by: Dict[str, Dict[str, str]] = {}
+        spent = []
+        for e in left.values():
+            ch = choices(e)
+            if e["qid_tries"] >= len(ch):
+                spent.append(e["id"])
+            else:
+                prop, code = ch[e["qid_tries"]]
+                by.setdefault(prop, {})[code] = e["id"]
+        if spent:                               # every way was tried: looked up again after RECHECK_DAYS
             async with pool.acquire() as conn:
-                await conn.executemany("UPDATE entities SET qid = $2, qid_checked_at = now() WHERE id = $1",
-                                       [(by_code[c], got[c]) for c in part if c in got])
-                await conn.execute("UPDATE entities SET qid_checked_at = now() WHERE id = ANY($1::text[]) AND qid IS NULL",
-                                   [by_code[c] for c in part if c not in got])
-            found += sum(1 for c in part if c in got)
+                await conn.execute("UPDATE entities SET qid_checked_at = now(), qid_tries = 0 WHERE id = ANY($1::text[])", spent)
+            for eid in spent:
+                left.pop(eid)
+        for prop, by_code in by.items():
+            for part in _chunks(sorted(by_code), QID_BATCH):
+                if clock() > deadline:
+                    return {"asked": asked, "found": found, "stopped": 1}
+                got = parse_qids(await _sparql(http, _query(prop, part)))
+                asked += len(part)
+                hits = [(by_code[c], got[c]) for c in part if c in got]
+                misses = [by_code[c] for c in part if c not in got]
+                async with pool.acquire() as conn:
+                    await conn.executemany("UPDATE entities SET qid = $2, qid_checked_at = now(), qid_tries = 0 WHERE id = $1", hits)
+                    await conn.execute("UPDATE entities SET qid_tries = qid_tries + 1 WHERE id = ANY($1::text[])", misses)
+                for eid, _ in hits:
+                    left.pop(eid, None)
+                for eid in misses:
+                    left[eid]["qid_tries"] += 1
+                found += len(hits)
     return {"asked": asked, "found": found, "stopped": 0}
 
 

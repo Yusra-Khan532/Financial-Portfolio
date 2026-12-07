@@ -35,7 +35,8 @@ NSE_NAMES = "https://nsearchives.nseindia.com/content/equities/namechange.csv"
 NSE_SYMBOLS = "https://nsearchives.nseindia.com/content/equities/symbolchange.csv"
 GDELT_LAST = "https://data.gdeltproject.org/gdeltv2/lastupdate.txt"
 GDELT_MAX_BYTES = 8_000_000
-HTTP_PER_RUN = 150
+HTTP_PER_RUN = 300
+GAP_S = 5.0                 # Wikidata answered 429 and 502 to a client that asked every 1-2 s for a minute (seen 6 Dec 2026)
 
 
 async def _health(store, sid: str, ok: bool, n: int = 0, why: str = "") -> None:
@@ -113,7 +114,7 @@ async def run(store, max_minutes: float = 15.0, http: Optional[Http] = None, clo
     started = clock()
     deadline = started + max_minutes * 60
     own = http is None
-    http = http or Http(redis=getattr(store, "redis", None), per_run=HTTP_PER_RUN)
+    http = http or Http(redis=getattr(store, "redis", None), per_run=HTTP_PER_RUN, gap_s=GAP_S)
     out: Dict[str, Any] = {}
     try:
         out["nse"] = await nse_changes(store, http)
