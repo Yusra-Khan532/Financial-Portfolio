@@ -38,7 +38,7 @@ Rules every part obeys:
 | 4 | Media lane, advice filter and story clustering | M | 1a | 3, 22 | To do |
 | 5 | GDELT coverage and tone (bulk files plus `lab-global-tone`) | S | 0 | 2 | **Done** (task #579) |
 | 6 | Global Desk: feed, filters, reading pane, story pages (6a, 6b) | L | 1a | 3, 4 | To do |
-| 7 | World markets screen | M | 1b | 1, 25, 26 | To do |
+| 7 | World markets screen | M | 1b | 1, 25, 26 | **Done** (task #588) |
 | 8 | Economic calendar and world macro tiles | M | 1b | 1, 2, 25 | To do |
 | 9 | Driver library and channel rule base | M | 1a | 2 | **Done** (task #580) |
 | 10 | Story impact cards v1 (rule-based): "how this reaches India" | M | 1a | 4, 9 | To do |
@@ -114,6 +114,10 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D46 | The India import basket (Part 26) | Each good's monthly Pink Sheet price ÷ its 2025 average × 100, weighted by India's 2025 import bill for that good in UN Comtrade's public preview (US$ million, HS codes): crude 2709 (Brent, 138,860), gold 7108 (58,902), coal 2701 (the Australian price, 26,819), palm oil 1511 (8,309), DAP and mixed fertilisers 3105 (7,147), soybean oil 1507 (6,495), urea and nitrogen fertilisers 3102 (5,074), sunflower oil 1512 (3,460), potash 3104 (1,320). 2025 = 100; a base needs all twelve months of 2025; the weights stay fixed until a new version. The Pink Sheet is read at most every 20 hours (it is monthly) | 26 |
 | D47 | Shipping-lane stress (Part 26) | The average, over Hormuz, Bab el-Mandeb, Suez and Malacca, of how many fewer ships a day passed in the last seven days of IMF PortWatch than on an average day of 2025 (a lane needs five of the seven days; a 2025 base needs 330 days). Drewry's World Container Index (the freight price of a 40 ft box) and GDELT's shipping coverage (when Part 5 stores it) are shown beside the figure, not in it, as they measure prices and news, not ships | 5, 26 |
 | D48 | The dollar gauge, the ADR premium, realised volatility and storage (Part 26) | The dollar gauge's headline is the average US rate lead: the effective Fed funds rate minus the ECB deposit rate, the Bank of England Bank Rate and the Bank of Japan's overnight call rate, each the latest on or before the day; the Fed's broad dollar index (H.10) and its one-month change are shown beside it. The ADR premium is the average of (ADR price × rupee ÷ shares per ADR) ÷ NSE close − 1, with the ratios INFY 1, WIT 1, HDB 3, IBN 2, RDY 1 (checked against both prices on 4 Dec 2026), at least three of five. The India VIX stand-in is the Nifty 50's realised volatility: the sample standard deviation of the last 20 daily log returns × √252, labelled realised, not implied. Every gauge is stored in `world_gauges` (gauge, date, version) with its inputs and sources, so any day can be worked out again by hand; a new formula version is saved beside the old one, never over it; `world_quotes_daily` gains the class `stock` for the ADRs | 7, 11, 14, 26 |
+| D57 | Tiles and their sources (Part 7) | One screen of 63 tiles in eight tabs (world indices, US index futures, funds and ADRs, currencies, rates, commodities, crypto, volatility) plus GIFT Nifty, FinLit's computed gauges and India beside sixteen emerging economies. Each tile has a chain of sources, first choice first, and shows the first one FinLit has not paused that has a fresh figure: a live price read within 30 minutes, else a daily close within its limit (10 days; the Pink Sheet's monthly prices 75 days; the EIA's weekly posting 16). Prices from Yahoo Finance's chart data (delayed 15 min, about 64 symbols in 4 spark calls every 10 minutes; its second host when the first answers 429), the official closes behind them (FRED, the Federal Reserve's H.15 and H.10, the US Treasury, the New York Fed, the EIA, FBIL, Twelve Data, EODHD); GIFT Nifty from NSE IX's market watch, then its daily settlement (bhavcopy); bitcoin and ether from Coinbase (the 24-hour move), their week and month from Yahoo's daily closes; the US VIX from Yahoo with Cboe's official close behind it; India's 10-year from CCIL (the central government bond of the 9 to 10 year bucket, never a state bond); the World Bank's WDI for the emerging-market figures. A future and its spot price are two store symbols (brent_f and brent); the ICE dollar index (DXY) and the Fed's broad dollar index (H.10) are two tiles, each named for what it is. Each tile says what its figure is (index, future, fund, ADR, currency, rate, commodity, crypto, volatility index); `world_quotes_daily` keeps its seven classes (an index future and GIFT Nifty as index, a commodity future or crypto price as commodity), so no stored class changes | 7, 11 |
+| D58 | The India line (Part 7) | Every tile, blank or not, carries one fixed line written by FinLit on how that market reaches India (the import bill, foreign money, peers of Indian companies, input costs), at most 240 characters, linked to the Part 9 driver behind it where there is one (27 codes checked against the driver library); the link shows only while the driver pages are open (`world_desk`, D44), the line always. The lines describe a channel and never what to do: `finlit.wording.problems` runs over every line, label and note in the tests. GIFT Nifty's line calls its price a market-implied level for the Nifty, not a forecast of its open | 7, 9, 10 |
+| D59 | Freshness, open or closed, and GIFT Nifty's 15-minute rule (Part 7) | A Yahoo price is "trading" when the time is inside its market's regular hours and the price is under an hour old; inside the hours with an older price (a holiday, or a weekend for crypto's peers) it is "closed", and a session's price becomes a stored close only once that session is over (a later session has a price, the next trading period has begun, or its own has ended). GIFT Nifty: a last trade more than 15 minutes old, a settlement only, or no figure shows "Overnight India proxies" beside it: FinLit's overnight India signal (compact gauge, D45) and the last price and move of INDA, EPI, SMIN and the five ADRs; the gap to the Nifty 50's last close in FinLit's index store is shown with the caveat that a futures price carries the cost of carry. The job `world-screen` (`refresh-world-screen --max-minutes 2`, every 5 minutes, SLA 1 hour, 70 MB, limit 5): NSE IX and Coinbase every run, Yahoo every 10 minutes, NSE IX's bhavcopy when a recent trading day is missing (at most 2 files), Cboe and CCIL every 6 hours, the World Bank weekly; a feed that gives nothing is asked again within half an hour; a source paused in the Console is not asked and its reason is shown. NSE IX's firewall drops a User-Agent that carries a web address, so its requests send FinLit's product/version name without the scheme (`series.UA_PLAIN`); every other request sends `series.UA` | 7, 11 |
+| D60 | Who sees it and how it is served (Part 7) | `/world/markets` is public for every plan and signed-out readers, and indexed (seo.py): market figures with their sources, like Markets today's World markets section and the gauges (D4), not part of the members' desk behind `world_desk`. `GET /api/world/markets` is one cached answer for everyone (a minute in the process, 5 minutes in Redis, cleared by the job; `Cache-Control: public, max-age=60`) with every tile, GIFT Nifty, the ADR table (each ADR in rupees per Indian share beside its NSE close, from the ADR premium gauge's stored inputs), the gauges without their worked inputs (on `/world/gauges`) and the emerging-markets table. Latest prices live in `world_quotes_live` (migration 194: one row per symbol and source, overwritten); daily closes stay in `world_quotes_daily`. Linked from Markets today ("All world markets", beside Sources) and the Markets menu | 7 |
 
 ## Part 0: what is in place
 
@@ -486,6 +490,51 @@ guarded upload route. The runner never connects to the database and never sees a
   routes, staleness, the register and the wording), `frontend/src/pages/WorldGauges.test.tsx`, screenshots in `docs/tasks/581-checklist.md`.
 - **Open**: the GIFT Nifty comparison for the overnight signal (D3); the rupee rate from Yahoo barely moves in US hours, so the rupee part of the
   overnight move is small; GDELT shipping coverage waits for Part 5; the policy path and the activity pulse wait for Part 8.
+
+## Part 7: what is in place
+
+- **The tiles** (`backend/finlit/world/screen.py`, decisions D57-D60): 63 tiles in eight tabs, each with its chain of (register source, store
+  symbol, what that source quotes) and FinLit's India line with its Part 9 driver. Indices: S&P 500, Nasdaq, Dow, Russell 2000, FTSE 100, DAX,
+  CAC 40, Euro Stoxx 50, Nikkei 225, Hang Seng, Shanghai, KOSPI, Taiwan, ASX 200, Straits Times. US futures: S&P 500, Nasdaq 100 and Dow
+  E-minis. Funds and ADRs: INDA, EPI, SMIN, the INFY, WIT, HDB, IBN and RDY ADRs, SPY, QQQ, EEM, EWJ, EWT, EWY, FXI, XLE, SOXX, and a table of each
+  ADR beside its NSE close in rupees. Currencies: the rupee (Yahoo, then FBIL, then FRED), the ICE dollar index, the Fed's broad dollar index,
+  euro, pound, yen, yuan. Rates: US 2-year and 10-year, Fed funds, India 10-year (CCIL), the ECB, Bank of England and Bank of Japan rates.
+  Commodities: Brent, WTI, natural gas, gold, silver, copper (futures, with the EIA and the keyed spot prices behind Brent, WTI and gold) and the
+  Pink Sheet's monthly palm oil, soybean oil, coal, urea and DAP (change from the month before and the year before). Crypto: bitcoin and ether.
+  Volatility: the US VIX. Each tile shows its value, its change (percentage points for a yield, 24 hours for crypto, a month for a monthly
+  price), the week's and month's moves, the month's closes as a small line, the source, its delay, the time (India time) or day it is for,
+  whether the market is trading, what the figure is, and the India line; a blank one shows a dash and the reason (paused, no key, the last read
+  failed and why, too old with its date, or nothing stored yet naming the job that fills it).
+- **The readers** (`backend/finlit/world/screen_feeds.py`, through the adapters' paced `Http`): Yahoo Finance's spark list (20 symbols a call,
+  three months of daily bars), NSE IX's market watch, status and daily-reports list and its futures bhavcopy, Cboe's VIX history, CCIL's
+  tenor-wise yields page (through the relay), Coinbase's 24-hour stats and the World Bank's API. Each gives its reason when it does not answer.
+- **The store**: migration 194 adds `world_quotes_live` (symbol, source, price, the close before and its date, the price's time, open or closed,
+  extra such as GIFT Nifty's contract, when it was read). Finished sessions go into `world_quotes_daily` under the source that gave them, so the
+  public tracker, the gauges and the screen read one store.
+- **The register**: `cboe-vix-csv`, `ccil-yields`, `coinbase-ticker`, `nseix-live` and `nseix-bhavcopy` are now in use (Part 7), with their
+  endpoints and notes brought up to date; new row `worldbank-wdi` (group `em-economies`, "Emerging economies beside India", named in `topics.py`).
+- **The job** `world-screen` (`refresh-world-screen --max-minutes 2`; every 5 minutes, SLA 1 hour, 70 MB, priority 26; docs/JOBS.md): reads only
+  the feeds that are due, records each source's health on its register row (Console > World sources), keeps every reason in `macro_meta`
+  `world.screen`, and clears the cached answer. Measured from a cloud machine on 7 Dec 2026 with every feed due: 5.7 s; a run with NSE IX and
+  Coinbase only: under 3 s.
+- **The route** (`backend/finlit/world/screen_api.py`): `GET /api/world/markets`, public, one cached answer (D60).
+- **The page** `/world/markets` ("World markets", `frontend/src/pages/WorldMarkets.tsx`; tile `components/world/MarketTile.tsx`; data
+  `lib/worldMarkets.ts`; styles `styles/world-markets.css`, prefix `wmk-`): how many markets have a figure and how many trade now, GIFT Nifty with
+  its contract, last trade, NSE IX's session line and the gap to the Nifty 50's close, the overnight India proxies when it is stale, then the
+  tabs (the address keeps the tab: `/world/markets?tab=crypto`), FinLit gauges as compact tiles ("Computed by FinLit ...", each linking its
+  method) and the emerging-markets table (index level and move, GDP growth, inflation, current account, reserves, each with its year; India's
+  row marked). Side column: how to read a tile, every credit line in use, Report a problem, the disclaimer. Linked from Markets today's World
+  markets section ("All world markets") and the Markets menu (New for 14 days); classified public and indexed in `seo.py`.
+- **Lab branches, ported by hand**: lab-global-nonus's `gift_cue` and `parse_nseix` (GIFT Nifty from NSE IX; NSE's own market status was not
+  ported, as nseindia.com refuses FinLit's server addresses) and lab-global-em's country list and `latest_two` (the World Bank figures) with its
+  Yahoo index symbols. Not ported: lab-global-flow's `global_flow.py` and lab-global-nonus's `world_flow.py`, which are company-by-company flow
+  boards for the Trading Lab (Nasdaq's screener, a hundred home-market companies), not the cross-asset screen.
+- **Proof**: `backend/tests/test_world_screen.py` (the readers on answers saved in `tests/fixtures/world/screen/`, each tile's source choice and
+  its dash with the reason, a holiday and a weekend, the 15-minute rule, the ADR table, the job against fake sources with the User-Agent of every
+  request, a paused and a silent source, Yahoo's 429, the route and its cache, the register, the job's declaration, the wording of every line),
+  `frontend/src/pages/WorldMarkets.test.tsx`, screenshots in `docs/tasks/588-checklist.md`.
+- **Open**: Chile's IPSA has no free index source read yet (its row says so); the policy path and the macro tiles wait for Part 8; the pre-open
+  brief (Part 11) can read GIFT Nifty and the proxies from this answer.
 
 ## Lab branch triage (6 Dec 2026)
 
