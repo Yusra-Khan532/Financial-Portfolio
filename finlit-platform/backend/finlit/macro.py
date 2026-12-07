@@ -24,7 +24,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 
 import certifi
 import httpx
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Query, Request
 from fastapi.responses import Response
 
 from . import macro_sources as S
@@ -38,6 +38,11 @@ MOSPI = "https://api.mospi.gov.in"
 RBI_HOME = "https://www.rbi.org.in/"
 RBI_ARCHIVE = "https://www.rbi.org.in/scripts/ReferenceRateArchive.aspx"
 FX_BACKFILL_DAYS = 430                      # the Stress Lab base window (12 months) plus a margin: the monthly rupee series must have no hole inside it
+# Task #563: the daily FBIL rupee rate, kept three years back (FinLit AI's risk tools read up to three years of daily USD/INR). Series
+# `usdinr_fbil`, not `usdinr_d...`: load_points matches by prefix, and usdinr_d feeds the macro page's rupee card, which stays as it is.
+FX_DAILY = "usdinr_fbil"
+FX_DAILY_DAYS = 1130
+FX_DAILY_MONTHS_A_RUN = 12                  # gentle: at most 12 months of the RBI archive a run (two requests each), newest first
 RBI_RSS = "https://rbi.org.in/pressreleases_rss.xml"
 EIA_URL = "https://api.eia.gov/v2/petroleum/pri/spt/data/"   # U.S. Energy Information Administration open data, series RBRTE (public domain)
 EIA_NO_KEY = "Brent: source key not set"
@@ -383,6 +388,36 @@ async def step_rbi_fx_archive(src: Sources, conn, today: date, full: bool) -> di
     return {"points": saved, "months_read": len(months)} if months else {"skipped": "no month is missing"}
 
 
+def fx_daily_months(have: S.Points, today: date) -> List[Tuple[date, date]]:
+    """Task #563: the months of the daily rupee series still to read, newest first: the month in progress always (its new days), and every
+    completed month inside FX_DAILY_DAYS with fewer than 10 rates or none in its last five days (read before it ended)."""
+    first = today - timedelta(days=FX_DAILY_DAYS)
+    cur, out = date(first.year, first.month, 1), []
+    while cur <= today:
+        end = S.month_end(cur.year, cur.month)
+        days = [d for d in have if cur <= d <= end]
+        if end >= today or len(days) < 10 or max(days) < end - timedelta(days=4):
+            out.append((cur, min(end, today)))
+        cur = date(cur.year + (cur.month == 12), cur.month % 12 + 1, 1)
+    return out[::-1]
+
+
+async def step_rbi_fx_daily(src: Sources, conn, today: date, full: bool) -> dict:
+    """Task #563: the FBIL US dollar reference rate for every working day of the last three years (series FX_DAILY), from the RBI's Reference
+    Rate Archive, the source the archive step already reads. At most FX_DAILY_MONTHS_A_RUN months a run, newest first, paced; once filled, a run
+    reads only the month in progress. Rates are kept as published: a day with no rate (a holiday) is never filled in."""
+    have = (await load_points(conn, FX_DAILY)).get(FX_DAILY, {})
+    todo = fx_daily_months(have, today)
+    months, left = todo[:FX_DAILY_MONTHS_A_RUN], max(0, len(todo) - FX_DAILY_MONTHS_A_RUN)
+    saved = 0
+    for i, (start, end) in enumerate(months):
+        if i:
+            await asyncio.sleep(PAUSE * 4)
+        daily = await src.rbi_reference_rates(start, end)
+        saved += await save_points(conn, FX_DAILY, {d: v for d, v in daily.items() if start <= d <= end})
+    return {"points": saved, "months_read": len(months), "months_left": left}
+
+
 async def step_eia_brent(src: Sources, conn, today: date, full: bool) -> dict:
     """Brent crude (EIA series RBRTE, US$ a barrel, daily). Needs the free EIA key in EIA_API_KEY; without it nothing is loaded and the page says the key is not set
     (a price is never filled in). The first run loads about 5 years, later runs the last 60 days."""
@@ -536,7 +571,7 @@ async def step_rbi_wss(src: Sources, conn, today: date, full: bool) -> dict:
 
 
 STEPS: List[Tuple[str, Callable]] = [("cpi", step_cpi), ("wpi", step_wpi), ("gdp", step_gdp), ("iip", step_iip), ("plfs", step_plfs),
-                                    ("rbi_tables", step_rbi_tables), ("rbi_fx_archive", step_rbi_fx_archive), ("rbi_home", step_rbi_home), ("rbi_wss", step_rbi_wss), ("eia_brent", step_eia_brent), ("eia_steo", step_eia_steo), ("worldbank", step_worldbank)]
+                                    ("rbi_tables", step_rbi_tables), ("rbi_fx_archive", step_rbi_fx_archive), ("rbi_fx_daily", step_rbi_fx_daily), ("rbi_home", step_rbi_home), ("rbi_wss", step_rbi_wss), ("eia_brent", step_eia_brent), ("eia_steo", step_eia_steo), ("worldbank", step_worldbank)]
 
 
 def load_decisions() -> List[S.Decision]:
@@ -959,3 +994,31 @@ async def macro(request: Request):
     if etag_matches(request.headers.get("if-none-match"), etag):
         return Response(status_code=304, headers=headers)
     return Response(content=body, media_type="application/json", headers=headers)
+
+
+# ---------------------------------------------------------------------------------------------------- task #563: the daily rupee series
+FX_NAME, FX_UNIT = "US dollar in rupees (FBIL reference rate)", "₹ per US$"
+FX_SOURCE = "FBIL reference rate, as published by the RBI (rbi.org.in: Reference Rate Archive and Current Rates)"
+
+
+@router.get("/usdinr/daily")
+async def usdinr_daily(request: Request, years: int = Query(1, ge=1, le=3)):
+    """The FBIL US dollar reference rate (rupees for one US dollar) for every working day, up to three years back, oldest first, in the shape of
+    /api/indices/{code}/history (`rows` of {d, c}): the archive series (FX_DAILY) with the RBI home page's daily reading (usdinr_d) on top, the
+    same FBIL rate. Public, like the macro page. 503 with the reason while the series is still being filled."""
+    since = datetime.now(IST).date() - timedelta(days=round(365.25 * years) + 7)
+    async with request.app.state.store.pool.acquire() as conn:
+        rows = await conn.fetch("SELECT series, d, v FROM macro_points WHERE series = ANY($1::text[]) AND d >= $2", [FX_DAILY, "usdinr_d"], since)
+    pts: Dict[date, float] = {}
+    for r in sorted(rows, key=lambda r: r["series"] == "usdinr_d"):        # the home page's reading last, so it wins on a shared day
+        if r["v"] is not None:
+            pts[r["d"]] = float(r["v"])
+    if len(pts) < 20:
+        return Response(content=dumps({"status": "loading", "detail": "FinLit's daily USD/INR series (the FBIL reference rate) is still being filled "
+                                       "from the RBI's archive by the nightly macro run."}),
+                        status_code=503, media_type="application/json", headers={"Cache-Control": "no-store"})
+    days = sorted(pts)
+    cut = days[-1] - timedelta(days=round(365.25 * years))
+    out = [{"d": d.isoformat(), "c": pts[d]} for d in days if d >= cut]
+    body = {"code": "USDINR", "name": FX_NAME, "unit": FX_UNIT, "years": years, "source": FX_SOURCE, "rows": out, "from": out[0]["d"], "to": out[-1]["d"]}
+    return Response(content=dumps(body), media_type="application/json", headers={"Cache-Control": "public, max-age=1800"})
