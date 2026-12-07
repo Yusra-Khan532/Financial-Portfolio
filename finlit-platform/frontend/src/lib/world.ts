@@ -10,8 +10,14 @@ export interface WorldSource {
   lastSuccess: string | null; newestItem: string | null;
   /** Part 22: this source is the one serving its fallback group now. */
   inUse?: boolean;
+  /** Task #572: the topic (fallback group) the source belongs to, and its place in that topic's backup chain (1 = first choice). */
+  topic?: string; priority?: number;
 }
-export interface WorldSources { sources: WorldSource[]; count: number; active: number; aiNote: string; disclaimer: string; asOf: string }
+/** Task #572: what the desk reads (a fallback group under a plain name), its area and the source serving it now. */
+export interface WorldTopic { id: string; name: string; line: string; area: string; serving: string | null; sources: string[] }
+export interface WorldArea { id: string; name: string; line: string }
+export interface WorldSources { sources: WorldSource[]; count: number; active: number; aiNote: string; disclaimer: string; asOf: string;
+  topics?: WorldTopic[]; areas?: WorldArea[] }
 export interface WorldStatus { desk: boolean; adminOnly: boolean }
 
 export const useWorldSources = () => useQuery<WorldSources, ApiError>({
@@ -49,4 +55,84 @@ export function useCounts(all: WorldSource[]): [string, number][] {
   const m = new Map<string, number>();
   for (const x of all) for (const u of x.uses) m.set(u, (m.get(u) || 0) + 1);
   return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+// ------------------------------------------------------------------------------------------------ task #572: the page's new structure
+/** The five regions of the coverage map. Every register region falls in one; anything not listed counts as Global. */
+export const BANDS = [
+  { id: "in", name: "India", short: "India" },
+  { id: "us", name: "United States", short: "US" },
+  { id: "eu", name: "Europe", short: "Europe" },
+  { id: "asia", name: "Asia", short: "Asia" },
+  { id: "global", name: "Global", short: "Global" },
+] as const;
+export type BandId = (typeof BANDS)[number]["id"];
+const BAND_OF: Record<string, BandId> = { IN: "in", US: "us", EU: "eu", UK: "eu", GB: "eu", DE: "eu", FR: "eu", CH: "eu",
+  JP: "asia", CN: "asia", HK: "asia", SG: "asia", KR: "asia", TW: "asia", AU: "asia", ID: "asia" };
+export const bandOf = (region: string): BandId => BAND_OF[region] || "global";
+
+/** One set of plain states for the page (task #572), each with a word, a tone and a line for the legend. Colour is never the only signal. */
+export type StateKey = "serving" | "standby" | "today" | "stale" | "failing" | "off" | "coming";
+export const STATES: Record<StateKey, { label: string; tone: "ok" | "ok2" | "info" | "warn" | "bad" | "idle"; line: string }> = {
+  serving: { label: "Serving now", tone: "ok", line: "The source its topic is read from right now." },
+  standby: { label: "Standing by", tone: "ok2", line: "A working backup; it takes over if the source above it stops answering." },
+  today: { label: "Read today", tone: "info", line: "FinLit reads it today for its pages; the Global Desk will read it too." },
+  stale: { label: "Behind schedule", tone: "warn", line: "It answered, but its newest item is older than expected." },
+  failing: { label: "Not answering", tone: "bad", line: "Its last read failed; the next source in its topic serves meanwhile." },
+  off: { label: "Paused", tone: "idle", line: "Switched off by FinLit for now." },
+  coming: { label: "Coming", tone: "idle", line: "Arrives as the Global Desk is built, part by part." },
+};
+export function stateOf(s: Pick<WorldSource, "status" | "health" | "inUse">): StateKey {
+  if (s.status !== "active") return "coming";
+  if (s.inUse) return "serving";
+  switch (s.health) {
+    case "ok": return "standby";
+    case "stale": return "stale";
+    case "failing": return "failing";
+    case "off": return "off";
+    default: return "today";
+  }
+}
+export const isLive = (s: Pick<WorldSource, "status">) => s.status === "active";
+
+/** "12 min ago", "3 h ago", "2 days ago"; "just now" under a minute. */
+export function agoText(iso: string | null | undefined, now = Date.now()): string {
+  if (!iso) return "";
+  const ms = now - new Date(iso).getTime();
+  if (Number.isNaN(ms)) return "";
+  if (ms < 60_000) return "just now";
+  const m = Math.round(ms / 60_000);
+  return m < 60 ? `${m} min ago` : m < 48 * 60 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`;
+}
+
+/** The topics, from the answer; an older answer without them gets one topic per source (so the page never breaks during a deploy). */
+export function topicsOf(d: WorldSources | undefined): WorldTopic[] {
+  if (!d) return [];
+  if (d.topics?.length) return d.topics;
+  return d.sources.map((s) => ({ id: s.id, name: s.name, line: s.note, area: "", serving: s.inUse ? s.id : null, sources: [s.id] }));
+}
+
+export interface SourceFilter { state: "" | "live" | "coming"; band: "" | BandId; area: string; q: string }
+/** Does a source pass the explorer's filters? Its topic's name and area count for the search and the area choice. */
+export function sourceMatches(s: WorldSource, t: WorldTopic | undefined, f: SourceFilter): boolean {
+  if (f.state === "live" && !isLive(s)) return false;
+  if (f.state === "coming" && isLive(s)) return false;
+  if (f.band && bandOf(s.region) !== f.band) return false;
+  if (f.area && t?.area !== f.area) return false;
+  const q = f.q.trim().toLowerCase();
+  if (!q) return true;
+  return [s.name, s.note, s.attribution, s.method, regionName(s.region), ...s.uses, t?.name || "", t?.line || ""].join(" ").toLowerCase().includes(q);
+}
+
+/** The coverage map: for each area and region, how many sources and how many of them FinLit reads today. */
+export function coverage(sources: WorldSource[], topicOf: Map<string, WorldTopic>): Map<string, { all: number; live: number }> {
+  const m = new Map<string, { all: number; live: number }>();
+  for (const s of sources) {
+    const area = topicOf.get(s.id)?.area || "";
+    const k = `${area}|${bandOf(s.region)}`;
+    const c = m.get(k) || { all: 0, live: 0 };
+    c.all += 1; if (isLive(s)) c.live += 1;
+    m.set(k, c);
+  }
+  return m;
 }
