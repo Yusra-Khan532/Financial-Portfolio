@@ -18,6 +18,7 @@ from finlit.world import register, resolver, wire, wire_view
 from finlit.world.adapters import BadAnswer, adapter_for, robots
 from finlit.world.adapters import official as O
 from finlit.world.adapters.base import Item
+from finlit.world.adapters.http import UA
 from finlit.world.adapters.feeds import date_only, parse, when
 from test_auth import anon, app, make_admin, signed_in  # noqa: F401  (fixtures and helpers)
 from test_integration import ingested, make_settings, store  # noqa: F401  (fixtures)
@@ -118,7 +119,7 @@ async def test_sec_is_asked_with_a_contact_mailbox(monkeypatch):
     seen = []
     async with mock_http({"www.sec.gov": (200, fx("sec_8k.atom"))}, seen) as http:
         await O.SecFilingsAdapter().collect(http, SEED["sec-8k"])
-    assert seen[0].headers["user-agent"] == "FinLit (finlitventures.com) Global Desk desk@example.com"
+    assert seen[0].headers["user-agent"] == f"{UA} desk@example.com"
 
 
 def test_nse_announcements_carry_the_subject():
