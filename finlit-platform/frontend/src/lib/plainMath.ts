@@ -31,7 +31,7 @@ export function plainMath(text: string): string {
     .replace(/\$\$([\s\S]*?)\$\$/g, "$1")                                   // $$ … $$
     .replace(/\$(?!\d)([^$\n]*\\[a-zA-Z][^$\n]*)\$/g, "$1")                 // $ … $ holding a command (a price such as "$5" is left alone)
     .replace(/\\[()[\]]/g, "")                                              // \( \) \[ \]
-    .replace(/\\(?:left|right|big|Big|bigg|Bigg)(?![a-zA-Z])\s*([()[\]|.]|\\[{}])?/g, (_m, d: string | undefined) => (d === "." || !d ? "" : d.replace("\\", "")));
+    .replace(/\\(?:left|right|big|Big|bigg|Bigg)(?![a-zA-Z])\s*([()[\]|.]|\\[{}])?/g, (_m, d: string | undefined) => (d === "." || !d ? "" : d.replace(/\\/g, "")));
   // the commands with arguments, innermost first, until nothing changes (a \frac inside a \text, and so on)
   for (let i = 0; i < 8; i++) {
     const before = s;
