@@ -104,7 +104,7 @@ export function flowsCard(f: Flows | undefined): Card | null {
   if (s.side === "selling" && s.days >= 3 && s.since) return { kind: "watch", title: "Foreign money is leaving", text: `FIIs sold in each of the last ${NUM[s.days] ?? s.days} sessions, since ${dm(s.since)}${d?.side === "buying" ? ", while Indian institutions bought" : ""}.` };
   const a = f.last30.fii, b = f.last30.dii;
   if (a == null || b == null) return null;
-  return { kind: "insight", title: a < 0 && b > 0 ? "Indian institutions have been the buyers" : a > 0 && b < 0 ? "Foreign money has been the buyer" : "Both sides in step", text: `Over the last ${f.last30.days} sessions FIIs ${a >= 0 ? "bought" : "sold"} a net ₹${n0(Math.round(Math.abs(a)))} Cr and DIIs ${b >= 0 ? "bought" : "sold"} ₹${n0(Math.round(Math.abs(b)))} Cr.` };
+  return { kind: "insight", title: a < 0 && b > 0 ? "Indian institutions have been the buyers" : a > 0 && b < 0 ? "Foreign money has been the buyer" : "Both sides in step", text: `Over the last ${f.last30.days} sessions${f.last30.from && f.last30.to ? ` (${dm(f.last30.from)} to ${dm(f.last30.to)})` : ""} FIIs ${a >= 0 ? "bought" : "sold"} a net ₹${n0(Math.round(Math.abs(a)))} Cr and DIIs ${b >= 0 ? "bought" : "sold"} ₹${n0(Math.round(Math.abs(b)))} Cr, the sum of each session's net.` };
 }
 export type Parts = { growth: number | null; valuation: number | null; quality: number | null; risk: number | null };
 const PART_NAME = { growth: "growth", valuation: "valuation", quality: "quality", risk: "risk" } as const;

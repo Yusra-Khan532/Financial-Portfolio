@@ -10,6 +10,7 @@ import { apiGet } from "../lib/api";
 import { useIndices } from "../lib/indices";
 import { useLevels } from "../lib/markets";
 import { useFlows } from "../lib/flows";
+import { srcText } from "../lib/flowsMath";
 import { useIpos, type Ipo } from "../lib/ipo";
 import { useSectorBoard, useSectorsOpen } from "../lib/sectors";
 import { useResultsCalendar } from "../lib/resultsCalendar";
@@ -121,6 +122,7 @@ function FlowsCard() {
         <div><small>Domestic (DII) net</small><b className={"num" + tone(l.dii?.net)}>{l.dii ? crore(l.dii.net) : "Not published yet"}</b></div>
       </div>
       {(s.fii || s.dii) && <p className="mkt-note">{s.fii && `FII ${s.fii.side} ${s.fii.days} session${s.fii.days === 1 ? "" : "s"} in a row`}{s.fii && s.dii && " · "}{s.dii && `DII ${s.dii.side} ${s.dii.days}`}</p>}
+      {srcText(l.fii) && <p className="mkt-note">₹ crore, cash market · {srcText(l.fii) === srcText(l.dii) || !l.dii ? srcText(l.fii) : `FII ${srcText(l.fii)}, DII ${srcText(l.dii)}`}</p>}
     </Link>
   );
 }
