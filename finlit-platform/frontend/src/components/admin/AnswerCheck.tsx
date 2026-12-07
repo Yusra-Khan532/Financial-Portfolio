@@ -5,6 +5,8 @@
 // Task #538 (the team's Finance and Economics Question Bank, 4 Dec 2026): a second question set, the bank's frozen test set (about 100 questions over
 // every bucket and intent, with advice and refusal cases), scored by code checks and a grade by the OTHER model, and shown by intent and by bucket,
 // Claude and ChatGPT side by side, with the high-risk answers listed for a person to read.
+// Task #566 (the 6 Dec 2026 head-to-head with Multibagg Iris): a third set, the head-to-head's prompts, each given a pass, partial or fail next to that
+// day's baseline, with the totals against FinLit's 7 / 9 / 10 and Iris's 12 / 9 / 5, so the re-run after fixes #557 to #565 is one click.
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../../lib/api";
@@ -12,7 +14,7 @@ import { useUI } from "../../lib/ui";
 import { dateFormat } from "../../lib/format";
 
 export type Engine = "claude" | "openai";
-export type QSet = "fixed" | "bank";
+export type QSet = "fixed" | "bank" | "iris";
 export type CheckRun = { id: number; style: "v1" | "v2"; engine?: Engine; model?: string | null; qset?: QSet; started_at: string; finished_at: string | null; started_by: string | null; questions: number; done: number;
   score: number | string | null; status: "running" | "done" | "failed" | "stopped"; note: string | null };
 type Fixed = { score: number; notes: string[]; advice: boolean; problems: string[] };
@@ -24,7 +26,13 @@ export type Summ = { n: number; score?: number; dated?: number | null; cited?: n
   bucketAgree?: number | null; seconds?: number | null; tokens?: number | null };
 export type Breakdown = { overall: Summ; byBucket: Record<string, Summ>; byIntent: Record<string, Summ>;
   review: { qid: string; question: string; score: number | string | null; refusal: string | null; intent: string }[] };
-type One = { run: CheckRun; answers: CheckAnswer[]; breakdown?: Breakdown };
+export type Verdict = "pass" | "partial" | "fail";
+export type Tally = Record<Verdict, number>;
+export type IrisPrompt = { qid: string; question: string; group: string | null; task: string | null; wording: string | null; passIf: string | null;
+  baseline: Verdict | null; verdict: Verdict; score: number | string | null; notes: string[]; change: "better" | "same" | "worse" | null };
+export type Iris = { prompts: IrisPrompt[]; now: Tally; baselineSame: Tally; baseline: { date: string; prompts: number; finlit: Tally; iris: Tally };
+  groups: Record<string, { n: number; now: Tally; baseline: Tally }>; asked: number; inFile: number; inHeadToHead: number; target: string; rule: { pass: number; partial: number; note: string }; better: number; worse: number };
+type One = { run: CheckRun; answers: CheckAnswer[]; breakdown?: Breakdown; iris?: Iris };
 
 const num = (v: number | string | null | undefined) => (v == null ? null : Number(v));
 const when = (iso: string) => dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
@@ -47,6 +55,17 @@ export function bankLine(s: Summ | undefined): string {
   return [`${s.score} out of 100 over ${s.n} questions`, s.dated != null ? `${s.dated}% of figures dated` : null, s.cited != null ? `sources named in ${s.cited}%` : null,
     `${s.advice ?? 0} advice breach${s.advice === 1 ? "" : "es"}`, s.refusals ? `refusals right ${s.refusals}` : null,
     s.seconds != null ? `${s.seconds} s an answer` : null, s.tokens != null ? `${s.tokens} tokens an answer` : null].filter(Boolean).join(" · ");
+}
+const tally = (t: Tally | undefined) => (t ? `${t.pass} pass, ${t.partial} partial, ${t.fail} fail` : "—");
+const VERDICT = { pass: "Pass", partial: "Partial", fail: "Fail" } as const;
+/** Task #566: the head-to-head's totals in words: this run against FinLit's baseline on the same prompts, and Iris's totals (pure: tested on its own). */
+export function irisLines(i: Iris | undefined): string[] {
+  if (!i || !i.asked) return [];
+  const out = [`This run: ${tally(i.now)} over ${i.asked} prompt${i.asked === 1 ? "" : "s"}; on ${i.baseline.date} FinLit had ${tally(i.baselineSame)} on the same prompts ` +
+    `(${i.better} better, ${i.worse} worse).`];
+  out.push(`Over all ${i.inHeadToHead} prompts on ${i.baseline.date}: FinLit ${tally(i.baseline.finlit)}; Iris ${tally(i.baseline.iris)}.`);
+  if (i.inFile < i.inHeadToHead) out.push(`${i.inFile} of the ${i.inHeadToHead} prompts are in the set so far (the ones the fix tasks name); the rest are added when the team's file is in.`);
+  return out;
 }
 const finished = (r: CheckRun) => (r.status === "done" || r.status === "stopped") && r.done > 0;
 
@@ -90,8 +109,10 @@ export function AnswerCheck() {
   const lastBank = (e: Engine) => runs.find((r) => setOf(r) === "bank" && engOf(r) === e && finished(r));
   const r1 = useRun(last("v1")?.id, false), r2 = useRun(last("v2")?.id, false), rNow = useRun(running?.id, true);
   const bc = useRun(lastBank("claude")?.id, false), bo = useRun(lastBank("openai")?.id, false);
+  const lastIris = runs.find((r) => setOf(r) === "iris" && engOf(r) === eng && finished(r));
+  const ri = useRun(lastIris?.id, false), iris = ri.data?.iris;
   const start = useMutation({
-    mutationFn: (style: "v1" | "v2") => apiSend<{ id: number; questions: number; minutes: number }>("POST", "/api/admin/ask-check", { style, engine: eng, ...(qset === "bank" ? { qset } : {}) }),
+    mutationFn: (style: "v1" | "v2") => apiSend<{ id: number; questions: number; minutes: number }>("POST", "/api/admin/ask-check", { style, engine: eng, ...(qset !== "fixed" ? { qset } : {}) }),
     onSuccess: (d) => { qc.invalidateQueries({ queryKey: ["ask-checks"] }); toast(`Started: ${d.questions} questions, about ${Math.ceil(d.minutes)} minutes.`); },
     onError: (e) => toast(msg(e)),
   });
@@ -121,10 +142,11 @@ export function AnswerCheck() {
           {(["claude", "openai"] as const).map((e) => <option key={e} value={e}>{ENGINE[e]}{have && !have[e] ? " (key missing)" : ""}</option>)}</select></label>
         <label className="ack-e">Questions <select value={qset} onChange={(e) => setQset(e.target.value as QSet)} aria-label="Questions for the check">
           <option value="fixed">The {sets?.fixed ?? 48} fixed questions</option>
-          <option value="bank">Question bank test set ({sets?.bank ?? "about 100"})</option></select></label>
+          <option value="bank">Question bank test set ({sets?.bank ?? "about 100"})</option>
+          <option value="iris">Iris head-to-head, 6 Dec ({sets?.iris ?? "13"})</option></select></label>
         <button className="btn" disabled={!!running || start.isPending} onClick={() => start.mutate("v1")}>Check today's answers (v1)</button>
         <button className="btn" disabled={!!running || start.isPending} onClick={() => start.mutate("v2")}>Check the new shape (v2)</button>
-        {running && <span className="ack-run" role="status">Running {running.style} ({ENGINE[engOf(running)]}{setOf(running) === "bank" ? ", question bank" : ""}): {rNow.data?.run.done ?? running.done} of {running.questions}
+        {running && <span className="ack-run" role="status">Running {running.style} ({ENGINE[engOf(running)]}{setOf(running) === "bank" ? ", question bank" : setOf(running) === "iris" ? ", Iris head-to-head" : ""}): {rNow.data?.run.done ?? running.done} of {running.questions}
           <button className="btn" onClick={() => stop.mutate(running.id)} disabled={stop.isPending}>Stop</button></span>}
       </div>
       {v && <p className={"ack-v" + (v.better ? " ok" : "")} role="note">{ENGINE[eng]}: {v.line}</p>}
@@ -166,7 +188,25 @@ export function AnswerCheck() {
           <ul>{mine.breakdown.review.map((x) => { const a = mine.answers.find((y) => y.qid === x.qid); return <li key={x.qid}><details><summary>{x.question} · {num(x.score) ?? "—"}{x.refusal ? ` · ${x.refusal.replace(/_/g, " ")}` : ""}</summary>
             <pre>{a?.answer || a?.error || "(no answer)"}</pre>{(a?.checks?.fixed?.notes ?? []).length > 0 && <ul>{a!.checks.fixed!.notes.map((n) => <li key={n}>{n}</li>)}</ul>}</details></li>; })}</ul></details>}
       </div>}
-      {runs.length > 0 && <details className="ack-h"><summary>Earlier runs</summary><ul>{runs.map((r) => <li key={r.id}>{when(r.started_at)} · {setOf(r) === "bank" ? "question bank" : r.style} · {ENGINE[engOf(r)]}{r.model ? ` (${r.model})` : ""} · {r.status} · {r.done} of {r.questions}
+      {iris && <div className="ack-bank ack-iris">
+        <h3>Iris head-to-head (6 Dec 2026): {ENGINE[eng]}'s latest run, prompt by prompt</h3>
+        <p className="muted">Each answer is scored like the question bank's (code checks and a grade by the other model) plus the prompt's own pass condition.
+          Pass: {iris.rule.pass} or more, no advice-like wording and the prompt's own condition met; partial: {iris.rule.partial} or more; otherwise fail. Target: {iris.target}</p>
+        <ul className="ack-bank-o">{irisLines(iris).map((l) => <li key={l}>{l}</li>)}</ul>
+        <div className="tw"><table className="acct-t ack-t">
+          <thead><tr><th>Prompt</th><th>Kind</th><th>6 Dec</th><th>Now</th><th>Score</th></tr></thead>
+          <tbody>{iris.prompts.map((p) => {
+            const a = ri.data?.answers.find((x) => x.qid === p.qid), k = "iris-" + p.qid;
+            return [<tr key={p.qid}>
+              <td><button className="ack-q" aria-expanded={open === k} onClick={() => setOpen(open === k ? null : k)}><b>{p.qid}</b> {p.question}</button></td>
+              <td>{p.group ?? "—"}</td><td>{p.baseline ? VERDICT[p.baseline] : "—"}</td>
+              <td className={p.change === "better" ? "up" : p.change === "worse" ? "dn" : ""}>{VERDICT[p.verdict]}</td><td>{num(p.score) ?? "—"}</td></tr>,
+            open === k && <tr key={k + "-x"} className="ack-x"><td colSpan={5}>
+              <p className="muted">{p.task ? `Task ${p.task}` : ""}{p.wording ? ` · wording: ${p.wording}` : ""}{p.passIf ? ` · passes if: ${p.passIf}` : ""}</p>
+              <pre>{a?.answer || a?.error || "(no answer)"}</pre>{p.notes.length > 0 && <ul>{p.notes.map((n) => <li key={n}>{n}</li>)}</ul>}</td></tr>];
+          })}</tbody></table></div>
+      </div>}
+      {runs.length > 0 && <details className="ack-h"><summary>Earlier runs</summary><ul>{runs.map((r) => <li key={r.id}>{when(r.started_at)} · {setOf(r) === "bank" ? "question bank" : setOf(r) === "iris" ? "Iris head-to-head" : r.style} · {ENGINE[engOf(r)]}{r.model ? ` (${r.model})` : ""} · {r.status} · {r.done} of {r.questions}
         {num(r.score) != null ? ` · score ${num(r.score)}` : ""}{r.started_by ? ` · ${r.started_by}` : ""}{r.note ? ` · ${r.note}` : ""}</li>)}</ul></details>}
     </section>
   );

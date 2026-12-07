@@ -226,7 +226,7 @@ async def test_a_document_read_from_the_exchange_is_kept_under_its_own_kind(exch
                                                  "item_date": "2025-08-01", "link": link}]}
     r = await T.run(gw_feed({}, store_with(db)), "read_company_document", {"symbol": "ZZ", "document": "annual_report", "question": "risks"})
     assert json.loads(r["text"])["data"]["read"] == "exchange" and exchange.asked == [link]
-    assert db["pages"][link]["kind"] == "Annual report" and "DELETE" in db["sql"]       # kept, and older ones of its kind cleared
+    assert db["pages"][link]["kind"] == "Annual report" and "DELETE" not in db["sql"]   # kept; task #560: older ones of its kind stay too (pruned only after 800 days)
 
 
 # ------------------------------------------------------------------------------------------------ 4. pages by kind: a call's management first, an annual report's sections
@@ -313,29 +313,39 @@ from test_integration import ingested, make_settings, store  # noqa: E402,F401
 
 
 @pg
-async def test_the_newest_document_of_each_kind_is_kept_per_company_and_an_annual_report_stays_until_the_next(store):  # noqa: F811
+async def test_every_quarter_of_each_kind_is_kept_per_company_and_the_two_newest_annual_reports_stay(store):  # noqa: F811
+    """Task #560 (it replaces task #254's rule, which kept only the newest document of each kind): the older quarters stay, so FinLit AI can read
+    the filing history; the prune removes what is older than 800 days (8 quarters), except each company's two newest annual reports."""
+    from datetime import date, timedelta
+    today = date.today()
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM document_pages WHERE symbol = 'ZZKEEP'")
     put = docstore.put_pages
-    assert await put(store, "https://x/zz_call_old.pdf", "ZZKEEP", "Call transcript", "old", "2026-08-10", ["a"])
-    assert await put(store, "https://x/zz_ip.pdf", "ZZKEEP", "Investor presentation", "deck", "2026-08-01", ["b"])
-    assert await put(store, "https://x/zz_call_new.pdf", "ZZKEEP", "Call transcript", "new", "2026-11-04", ["c"])
+    old_call, new_call = today - timedelta(days=120), today - timedelta(days=30)
+    assert await put(store, "https://x/zz_call_old.pdf", "ZZKEEP", "Call transcript", "old", old_call.isoformat(), ["a"])
+    assert await put(store, "https://x/zz_ip.pdf", "ZZKEEP", "Investor presentation", "deck", (today - timedelta(days=125)).isoformat(), ["b"])
+    assert await put(store, "https://x/zz_call_new.pdf", "ZZKEEP", "Call transcript", "new", new_call.isoformat(), ["c"])
     assert await put(store, "https://x/zz_ar_2023.pdf", "ZZKEEP", "Annual report", "AR 2023", "2023-08-01", ["d"])
     async with store.pool.acquire() as conn:
         rows = await conn.fetch("SELECT link, kind FROM document_pages WHERE symbol = 'ZZKEEP' ORDER BY link")
-    assert [r["link"] for r in rows] == ["https://x/zz_ar_2023.pdf", "https://x/zz_call_new.pdf", "https://x/zz_ip.pdf"]   # the older call went
+    assert [r["link"] for r in rows] == ["https://x/zz_ar_2023.pdf", "https://x/zz_call_new.pdf", "https://x/zz_call_old.pdf", "https://x/zz_ip.pdf"]
     await docstore.prune(store)
     async with store.pool.acquire() as conn:
         left = [r["link"] for r in await conn.fetch("SELECT link FROM document_pages WHERE symbol = 'ZZKEEP' ORDER BY link")]
-    assert "https://x/zz_ar_2023.pdf" in left                    # three years old, but the company's newest annual report: kept
-    async with store.pool.acquire() as conn:            # an older annual report beside a newer one, both past the window: the older goes
+    assert "https://x/zz_ar_2023.pdf" in left and "https://x/zz_call_old.pdf" in left   # an old annual report (the newest) and an older quarter: kept
+    async with store.pool.acquire() as conn:            # three annual reports past the window: the two newest stay; a call past 800 days goes
         await conn.execute("INSERT INTO document_pages (link, symbol, kind, filed, pages) VALUES ('https://x/zz_ar_2022.pdf','ZZKEEP','Annual report','2022-08-01','[]')")
-        await conn.execute("INSERT INTO document_pages (link, symbol, kind, filed, pages) VALUES ('https://x/zz_call_2024.pdf','ZZKEEP','Call transcript','2024-05-01','[]')")
+        await conn.execute("INSERT INTO document_pages (link, symbol, kind, filed, pages) VALUES ('https://x/zz_ar_2021.pdf','ZZKEEP','Annual report','2021-08-01','[]')")
+        await conn.execute("INSERT INTO document_pages (link, symbol, kind, filed, pages) VALUES ('https://x/zz_call_far.pdf','ZZKEEP','Call transcript',$1,'[]')",
+                           today - timedelta(days=docstore.HISTORY_DAYS + 5))
+        await conn.execute("INSERT INTO document_pages (link, symbol, kind, filed, pages) VALUES ('https://x/zz_call_q8.pdf','ZZKEEP','Call transcript',$1,'[]')",
+                           today - timedelta(days=docstore.HISTORY_DAYS - 20))
     await docstore.prune(store)
     async with store.pool.acquire() as conn:
         left = [r["link"] for r in await conn.fetch("SELECT link FROM document_pages WHERE symbol = 'ZZKEEP' ORDER BY link")]
         await conn.execute("DELETE FROM document_pages WHERE symbol = 'ZZKEEP'")
-    assert left == ["https://x/zz_ar_2023.pdf", "https://x/zz_call_new.pdf", "https://x/zz_ip.pdf"]
+    assert left == ["https://x/zz_ar_2022.pdf", "https://x/zz_ar_2023.pdf", "https://x/zz_call_new.pdf", "https://x/zz_call_old.pdf",
+                    "https://x/zz_call_q8.pdf", "https://x/zz_ip.pdf"]
 
 
 @pg

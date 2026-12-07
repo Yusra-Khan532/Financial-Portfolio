@@ -13,6 +13,9 @@ A run of the 48 questions costs about what 48 member questions cost, plus the gr
 Task #538 (the team's question bank, 4 Dec 2026): a second set of questions, "bank": the bank's frozen test split (qbank.test_set, about 100
 questions across every bucket and intent, with advice and refusal cases), scored by ask/bankcheck.py (code checks by intent and data code, a rubric
 graded by the OTHER model) and broken down by bucket and intent, so Claude and ChatGPT are compared on the same frozen set.
+
+Task #566: a third set, "iris": the prompts of the 6 Dec 2026 head-to-head with Multibagg Iris (ask/iris_h2h.json), scored like the bank and
+given a pass / partial / fail per prompt next to that day's baseline (ask/irischeck.py).
 """
 from __future__ import annotations
 
@@ -31,7 +34,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ..auth.routes import NO_STORE, Ctx, admin_ctx
 from ..background import spawn
-from . import bankcheck, qbank, shape
+from . import bankcheck, irischeck, qbank, shape
 from .service import ADVICE
 
 log = logging.getLogger("finlit.ask.check")
@@ -196,8 +199,8 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
     writing a little: read the answers side by side as well)."""
     st, pool = app.state.settings, app.state.store.pool
     client = anthropic.AsyncAnthropic(api_key=st.anthropic_api_key) if st.anthropic_api_key else None
-    if qset == "bank":
-        rows = bank_rows(limit, only)
+    if qset in ("bank", "iris"):
+        rows = bank_rows(limit, only) if qset == "bank" else irischeck.rows(only)
         qs = [(r["id"], r["question"], None, [], []) for r in rows]
         by_id = {r["id"]: r for r in rows}
         from . import engine as engines
@@ -219,9 +222,11 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                     got = {"text": "", "done": None, "error": type(e).__name__}
                 seconds = round(time.monotonic() - started, 1)
                 info = ((got.get("done") or {}).get("check") or {})
-                if qset == "bank":
+                if qset in ("bank", "iris"):
                     row = by_id[qid]
                     fixed = bankcheck.fixed(got["text"], got["error"], row, info.get("engine"))
+                    if qset == "iris":
+                        fixed = irischeck.adjust(fixed, got["text"], row)
                     g = await bankcheck.grade(st, grader, o_model, row, got["text"]) if got["text"] and info.get("engine") != "guard" else None
                     score = bankcheck.total(fixed["score"], g) if got["text"] else 0.0
                     lab = info.get("bank") or {}
@@ -230,6 +235,9 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                                                    "bucket": lab.get("bucket") == row["bucket"] or row["bucket"] in [c.split("-")[0] for c in lab.get("bucket_secondary") or []]}
                              if lab else None}
                     kind_expected = row["intent"]
+                    if qset == "iris":      # task #566: the verdict against the 6 Dec head-to-head
+                        extra["iris"] = {k: row.get(k) for k in ("task", "wording", "group", "baseline", "pass_if")}
+                        extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"])
                 else:
                     fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid)
                     g = await grade(client, st.ask_model, question, got["text"]) if client and got["text"] else None
@@ -241,7 +249,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                     await conn.execute(
                         "INSERT INTO ask_check_answers (run_id, qid, question, kind, answer, score, checks, seconds, tokens_in, tokens_out, error) "
                         "VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11) ON CONFLICT (run_id, qid) DO NOTHING",
-                        run_id, qid, question, kind_expected if qset == "bank" else (info.get("kind") or kind_expected), got["text"], score,
+                        run_id, qid, question, kind_expected if qset in ("bank", "iris") else (info.get("kind") or kind_expected), got["text"], score,
                         json.dumps({"fixed": fixed, "grade": g, "expectedKind": kind_expected, "stop": info.get("stop"), "engine": info.get("engine"),
                                     "model": info.get("model"), **extra}),
                         seconds, usage.get("input"), usage.get("output"), got["error"])
@@ -265,7 +273,7 @@ class StartIn(BaseModel):
     style: str = Field(pattern="^(v1|v2)$")
     only: Optional[List[str]] = Field(default=None, max_length=120)
     engine: str = Field(default="claude", pattern="^(claude|openai)$")
-    qset: str = Field(default="fixed", pattern="^(fixed|bank)$")         # task #538: the 48 fixed questions, or the question bank's test set
+    qset: str = Field(default="fixed", pattern="^(fixed|bank|iris)$")    # task #538: the 48 fixed questions, or the question bank's test set; #566: Iris head-to-head
     limit: Optional[int] = Field(default=None, ge=5, le=200)
 
 
@@ -282,7 +290,7 @@ async def runs(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
     from . import engine as engines
     st = request.app.state.settings
     return _reply({"runs": rows, "questions": len(QUESTIONS), "styleOn": "v2" if await answer_v2_on(request.app.state.store.pool) else "v1",
-                   "gapSeconds": GAP_SECONDS, "engines": engines.keys(st), "sets": {"fixed": len(QUESTIONS), "bank": len(bank_rows())}})
+                   "gapSeconds": GAP_SECONDS, "engines": engines.keys(st), "sets": {"fixed": len(QUESTIONS), "bank": len(bank_rows()), "iris": len(irischeck.rows())}})
 
 
 @admin.get("/{run_id}")
@@ -298,6 +306,9 @@ async def one(request: Request, run_id: int, ctx: Ctx = Depends(admin_ctx)) -> R
     out: Dict[str, Any] = {"run": dict(r), "answers": answers}
     if (dict(r).get("qset") or "fixed") == "bank":           # task #538: scores by bucket and intent, and the high-risk answers to review
         out["breakdown"] = bankcheck.breakdown(answers)
+    elif (dict(r).get("qset") or "fixed") == "iris":        # task #566: pass / partial / fail per prompt next to the 6 Dec baseline and Iris
+        out["breakdown"] = bankcheck.breakdown(answers)
+        out["iris"] = irischeck.breakdown(answers)
     return _reply(out)
 
 
@@ -312,7 +323,8 @@ async def start(request: Request, body: StartIn, ctx: Ctx = Depends(admin_ctx)) 
     async with app.state.store.pool.acquire() as conn:
         if await conn.fetchval("SELECT count(*) FROM ask_check_runs WHERE status = 'running' AND started_at > now() - interval '2 hours'"):
             return _reply({"status": "busy", "detail": "A check is already running. Wait for it, or stop it."}, 409)
-        n = len(bank_rows(body.limit, body.only)) if body.qset == "bank" else len([q for q in QUESTIONS if not body.only or q[0] in body.only])
+        n = (len(bank_rows(body.limit, body.only)) if body.qset == "bank" else len(irischeck.rows(body.only)) if body.qset == "iris"
+             else len([q for q in QUESTIONS if not body.only or q[0] in body.only]))
         run_id = await conn.fetchval("INSERT INTO ask_check_runs (style, started_by, questions, engine, model, qset) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id",
                                      body.style, ctx.email, n, body.engine, model, body.qset)
     from ..auth.service import cookie_name
