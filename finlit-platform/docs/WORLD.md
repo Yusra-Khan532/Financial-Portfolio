@@ -88,9 +88,9 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D23 | Widget format and placement (Part 25) | TradingView's Web Component widgets (`tv-ticker-tape`, `tv-market-overview`, `tv-economic-calendar`, one shared loader from `widgets.tradingview-widget.com`), not the older iframe scripts; until Part 7 ships they sit on Markets today (`/markets`), whose World markets section becomes three tabs: Prices (the Live strip above FinLit's tiles), Live board, Calendar | 7, 8, 25 |
 | D24 | Loading and consent (Part 25) | Desktop: a widget's script loads when its place comes within 200 px of the screen. Phones and touch screens: only after a tap on "Show live prices", remembered for the visit (sessionStorage), after which the page's other widgets load as they come on screen. A widget that has not started in 12 s, or whose script errors or is blocked, shows FinLit's own figures with the reason and "Try again" | 7, 8, 25 |
 | D25 | Content-Security-Policy (Part 25) | Exactly the hosts a browser was seen to need on 6 Dec 2026: script-src `widgets.tradingview-widget.com`; frame-src that host and `www.tradingview-widget.com` (the calendar's frame); connect-src `snowplow-pixel.tradingview.com` (the widgets' usage count; blocked, it leaves a console error on every load); the symbol logos are images, already allowed | 25 |
-| D26 | Where a source's figures appear (Part 1) | Each register row has a display class, `world_sources.display`: `public` (FinLit's public pages), `lab` (Trading Lab only) or `internal` (used inside FinLit, never shown as figures). Following docs/GLOBAL-MARKETS.md, Yahoo chart, the free Twelve Data, EODHD and Alpha Vantage keys are `lab`; FRED is public only as a public-domain copy of an official series ("FRED (copy of …)"); a market source with no class is `internal`. This narrows D1 for public pages: their chain is the official series, then FRED | 1, 7, 11 |
-| D27 | Index levels and the world gold price (Part 1) | No source FinLit shows on a public page has them, so their rows show a dash and the reason, pointing to the Live strip on Markets today (Part 25) for live index prices and to MCX gold in rupees; the FTSE 100 tracker-fund row (22 Nov 2026) is gone with them. A clean source, once found, is one register row with `display` public and one chain entry in `global_markets.py` | 1, 7 |
-| D28 | The store and its job (Part 1) | `world_quotes_daily` keeps each day under the register id that gave it (key symbol, date, source), so a source switched off in the Console stops showing at once and its days stay for the record; the `world-markets` job runs in the morning window (05:00 to 08:00 IST, after the US close) and the evening window (18:30 to 21:30 IST, after FBIL's 13:30 rate), asks only for a series not fetched in the last 3 hours (the Lab's global-cues job often has), and copies about 430 days back from the series it holds | 1 |
+| D30 | Which source feeds which row (Part 1) | Index levels: S&P 500, Nasdaq Composite, Dow Jones and Nikkei 225 from FRED's index series (end of day); FTSE 100, DAX, CAC 40, Hang Seng and Shanghai Composite from Twelve Data (`TWELVEDATA_API_KEY`), else EODHD (`EODHD_API_KEY`), both end of day; the FTSE 100 from EODHD through a tracker fund (ISF, then VUKE), priced in pence or pounds and labelled "via ISF fund" with its note. World gold (US$/oz): Twelve Data XAU/USD, else EODHD XAUUSD, end of day. Brent and WTI: EIA (end of day, published weekly). The rupee: FBIL's reference rate (13:30 IST), FRED's DEXINUS second. Dollar index and euro: Federal Reserve H.10. US 10-year and 2-year yields: Federal Reserve H.15, then the US Treasury's file, FRED last. Every row shows "source · delay · as of date", the delay as its source gives it ("End of day", "Delayed 15 min") | 1, 7 |
+| D31 | When a row shows a dash (Part 1) | Only when its data is missing: no key set on the server for every source in its chain ("Not connected yet: this series needs a market-data key on the server (EODHD or Twelve Data)."), the fetch failed (the job's reason, kept in `macro_meta` `world.quotes`), the source is paused in the Console, or the newest close is older than its limit (10 days; weekly sources 21, monthly 50, EIA 16). The reason is shown beside the dash, one line per reason | 1 |
+| D32 | The store and its job (Part 1) | `world_quotes_daily` keeps each day under the register id that gave it (key symbol, date, source), so a row's figure always names the source that gave it, and each day of a row comes from one source with one symbol (an index and its tracker fund never mix). The `world-markets` job runs every hour: it asks an official series not fetched in the last 3 hours (the Lab's global-cues job often has) and a market series not fetched in the last 45 minutes, both at once, keeps EODHD's answers 12 hours, copies about 430 days back, and clears the shared copy of `/api/global-markets` | 1 |
 
 ## Part 0: what is in place
 
@@ -114,22 +114,25 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
   H.10, US Treasury, New York Fed, EIA, then FRED), unchanged; the Trading Lab, its job and `world/adapters/us_rates.py` import them from there. The
   `macro_points` `glob.*` keys and the `glob.sources` note stay (the note now also records when each series was fetched). `series.REGISTER` maps each
   publisher to its register row.
-- **The store**: migration 183 adds `world_quotes_daily` (symbol, date, close, prev, source, class; key symbol, date, source) and
-  `world_sources.display` (D26). `backend/finlit/world/markets.py` fills it from the official series and the FBIL rupee (`usdinr_d`), each day under
-  its register id, and reads it back: `pick` takes each day from the first public source in a row's chain that has it, skips a source switched off
-  or retired, and gives the row's source, delay ("End of day", "Delayed 15 min", from the register's delay) and as-of date, or a dash and the reason
-  (no source FinLit shows; a key not set on the server; FinLit has paused the source; no close stored yet).
-- **The job**: `world-markets` (`refresh-world-markets --max-minutes 2`, `jobs/registry.py`: priority 21, 60 MB, limit 5 minutes, the morning
-  and evening windows, SLA 30 hours; docs/JOBS.md). It clears the shared copy of `/api/global-markets`. Freshness datasets `world_rates`
-  (US 10-year) and `world_crude` (Brent) in `jobs/freshness.py`.
+- **The market feeds**: `backend/finlit/world/quotes.py` holds the fetches that fed the public tracker before Part 1, moved out of
+  `global_markets.py`: FRED's index series (SP500, NASDAQCOM, DJIA, NIKKEI225) and the rupee (DEXINUS), Twelve Data (indices and XAU/USD) and
+  EODHD (index codes, XAUUSD and the FTSE 100 tracker funds ISF and VUKE). Keys: `TWELVEDATA_API_KEY`, `EODHD_API_KEY` in `/opt/finlit/.env.aws`.
+- **The store**: migration 183 adds `world_quotes_daily` (symbol, date, close, prev, source, class; key symbol, date, source; class index, fund,
+  commodity, fx or rate). `backend/finlit/world/markets.py` fills it and reads it back: `pick` takes the first source in a row's chain that has
+  figures (D30), skips a source paused or retired in the Console, and gives the row's source, delay ("End of day", "Delayed 15 min", from the
+  register) and as-of date, or a dash and the reason (D31).
+- **The job**: `world-markets` (`refresh-world-markets --max-minutes 2`, `jobs/registry.py`: priority 21, 60 MB, limit 5 minutes, every hour,
+  SLA 3 hours; docs/JOBS.md; D32). Freshness datasets `world_indices` (S&P 500), `world_rates` (US 10-year) and `world_crude` (Brent) in
+  `jobs/freshness.py`.
 - **The public tracker**: `backend/finlit/global_markets.py` reads only the store and the register (no fetch, no key); every row carries `source`,
-  `sourceId`, `sourceName`, `delay`, `as_of` and `class`, or `why`. Rows: index levels and gold (dash, D27), Brent, WTI, the rupee (FBIL), the
-  dollar index and the euro (Fed H.10), the US 10-year and 2-year yields (Fed H.15, then Treasury). The Live strip's fallback keys are these rows.
+  `sourceId`, `sourceName`, `delay`, `as_of` and `class`, or `why`; the FTSE 100 also its `tracker`. The Live strip's fallback keys are these rows.
 - **On the pages**: the Dashboard's Global markets card, Markets today's World markets tiles and the Live strip's fallback tiles show each row's
-  "source · delay · as of date" (`frontend/src/lib/worldRows.ts`); rows with no figure show a dash and the reason, one line per reason. The Sources
-  page says where each source's figures are shown.
-- **Proof**: `backend/tests/test_world_markets.py` (every public row maps to a register row whose display is public; the no-key dash; the job;
-  freshness), `test_global_markets_294.py`, `frontend/src/components/world/worldRows576.test.tsx`; `docs/tasks/576-checklist.md` and its shots.
+  "source · delay · as of date" (`frontend/src/lib/worldRows.ts`); rows with no figure show a dash and the reason, one line per reason. The
+  Dashboard's default US region shows the S&P 500, Nasdaq Composite and Dow Jones with "FRED · End of day · as of <date>".
+- **Proof**: `backend/tests/test_world_markets.py` (every public row maps to a register row and carries its source, delay and as_of; the no-key
+  dash; the chain, the switch to the next source and the age limit; the job; freshness; the job and the endpoint against a fake network),
+  `test_global_markets_294.py`, `frontend/src/components/world/worldRows576.test.tsx`, `components/dashboard/ftseTracker.test.tsx`;
+  `docs/tasks/576-checklist.md` and its shots.
 
 ## Part 22: what is in place
 

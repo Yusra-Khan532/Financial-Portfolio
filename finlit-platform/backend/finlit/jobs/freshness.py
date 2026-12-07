@@ -103,7 +103,7 @@ def _us_close(d: Any) -> Optional[datetime]:
 
 def judge_world(rates: Any, crude: Any, now: datetime, indices: Any = None) -> List[Dataset]:
     """Global Desk Part 1: the world data store (world_quotes_daily) that the public world tracker reads. The US 10-year yield: the Federal Reserve
-    Board publishes a day's yield the next US business day, and the world-markets job stores it the next IST morning, so a Friday close is the newest
+    Board publishes a day's yield the next US business day, and the hourly world-markets job stores it within the hour, so a Friday close is the newest
     until about Wednesday morning IST (about 102 h), a US holiday adds a day: fresh within 120 h of the close, stale after 168 h. Brent: EIA publishes
     its daily spot prices once a week, so the newest close can be about 12 days old: fresh within 312 h, stale after 408 h. The S&P 500 (FRED's
     daily close, posted the next US business day; the job asks every hour): the same rhythm as the yields, fresh within 120 h, stale after 168 h."""
