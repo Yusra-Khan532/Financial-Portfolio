@@ -17,13 +17,6 @@ vi.mock("@tanstack/react-query", async (orig) => ({ ...(await orig<typeof import
 beforeAll(() => { Element.prototype.scrollIntoView = () => {}; });
 afterEach(() => { cleanup(); ai.calls = []; ai.runs = []; try { localStorage.clear(); } catch { /* none */ } });
 
-const answer = (text: string, level?: string) => [{ type: "text", text }, { type: "done", disclaimer: "Information only, not investment advice.", sources: [], ...(level ? { level } : {}) }];
-const open = () => { render(<MemoryRouter initialEntries={["/stocks/reliance"]}><Assistant /></MemoryRouter>); act(() => { dispatchEvent(new Event(OPEN_AI)); }); };
-const askIt = async (q: string) => {
-  const box = screen.getByLabelText("Your question for FinLit AI");
-  fireEvent.change(box, { target: { value: q } });
-  await act(async () => { fireEvent.submit(box.closest("form")!); });
-};
 
 import { pageOf } from "../lib/askAi";
 
