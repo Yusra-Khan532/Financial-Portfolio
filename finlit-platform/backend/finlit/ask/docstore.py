@@ -125,10 +125,16 @@ async def put_pages(store: Any, link: str, symbol: str, kind: str, title: Option
                 "INSERT INTO document_pages (link, symbol, kind, title, filed, pages, read_at) VALUES ($1,$2,$3,$4,$5,$6::jsonb,now()) "
                 "ON CONFLICT (link) DO UPDATE SET symbol=$2, kind=$3, title=$4, filed=$5, pages=$6::jsonb, read_at=now()",
                 link, sym, kind, title, day, json.dumps(pages))
-        return True
     except Exception:
         log.warning("document pages not kept for %s", link, exc_info=True)
         return False
+    try:                              # task #615: its passages, searchable by keyword at once (the doc-index job adds their meaning)
+        from .passages import index_document
+        async with store.pool.acquire() as conn:
+            await index_document(conn, link, sym, kind, day, pages)
+    except Exception:
+        log.warning("document passages not made for %s; the doc-index job makes them", link, exc_info=True)
+    return True
 
 
 async def discovery_presentation(store: Any, symbol: str) -> Optional[Dict[str, Any]]:
