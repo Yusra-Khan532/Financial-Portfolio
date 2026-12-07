@@ -19,7 +19,7 @@ The month is the calendar month in India; the count renews on the 1st. An admini
    migration 107), then streams the answer as Server-Sent Events: `meta` (questions left), `status` ("Reading the ratios (TCS)"), `relation` (task #349 PR 4: how the member is linked to the company, right after `meta`), `since` (task #349 PR 3: what changed since the member last asked, before the words), `text` (the words as
    they are written), `replace` (an answer withdrawn as advice-like, or `""` to clear the words written before a tool round), `ping` (a keep-alive
    after 10 s of quiet), `done` (the disclaimer) or `error`. A stream that ends with neither `done` nor `error` is shown as interrupted (task #349).
-3. `ask/service.py` runs Claude (the Console's Claude model, else `ASK_MODEL`, default `claude-sonnet-5-5`) with 39 read-only tools (`ask/tools.py`; task #349 PR 5 added Sector Pulse and Sector Rotation, task #562 their history and FPI flows by sector) and the web search: the company
+3. `ask/service.py` runs Claude (the Console's Claude model, else `ASK_MODEL`, default `claude-sonnet-5-5`) with 44 read-only tools (`ask/tools.py`; task #349 PR 5 added Sector Pulse and Sector Rotation, task #562 their history and FPI flows by sector) and the web search: the company
    page tools, the page tools of `ask/pages.py`, the FinLit MCP tools (quotes, statements, ratios, shareholding, price history, FinLit Prism, results,
    results calendar, screener, market overview, FII/DII flows, IPOs, funds, ETFs, data freshness) and the member's own Equity portfolio, mutual funds
    and watchlists.
@@ -578,6 +578,35 @@ failed: the AI read only today's Sector Pulse. A third sector tool, `get_sector_
 - A plan without Sector Pulse still gets the flows, with the reason the history is missing. Routing: sector questions list it third
   (`routing.ROUTES["sectors"]`, `SECTOR_FINLIT`); the answer links Sector Pulse and FII & DII flows.
 - Tests: `backend/tests/test_ask_sector_turns.py` (T1 end to end through a fake gateway, N3's 3 Dec turn, a locked plan, missing flows).
+
+## Index prices and the risk engine (task #563, 6 Dec 2026)
+
+The 6 Dec FinLit vs Multibagg head-to-head (prompts T4, N5, N6): FinLit AI could not work out a portfolio's beta (no Nifty 50 return series in its
+tools) or the Nifty IT vs USD/INR correlation (no rupee series). Two read-only tools in `backend/finlit/ask/risk.py`, reading the website's own routes:
+
+- `get_market_series(series, lookback, frequency, include_levels)`: the Nifty 50, sector indices and any other index FinLit carries
+  (`/api/indices/{code}/history`, FinEdge's daily closes, five years) and USD/INR (`/api/macro/usdinr/daily`, the FBIL reference rate): each
+  series' change, volatility and worst fall over the window, their correlations and each one's beta against the first. Names or codes ("Nifty IT",
+  "bank nifty", NIFPSUBAN, "usd/inr").
+- `portfolio_risk(holdings | use_my_portfolio, compare_with, benchmark, also_correlate, lookback, frequency)`: for given weights (shares by NSE
+  symbol, or an index; or the member's own Equity portfolio, weighted by saved quantity x latest price, a share without a quantity named as left out),
+  the portfolio's beta and volatility, each holding's beta, volatility, correlation and share of the portfolio's variance, the correlation matrix,
+  the beta working ("0.4 x 1.272 + 0.3 x 0.954 + 0.3 x 0.747 = 1.019"), and with `compare_with` the second set of weights and the difference. An
+  index can be a holding with negative weights on its members, so "the Nifty 50 with 5% moved from TCS, Infosys and HCLTech into SBI, Bank of
+  Baroda and PNB" is `NIF50 100, TCS/INFY/HCLTECH -1.67, SBIN/BANKBARODA/PNB +1.67`.
+- Every result states its `basis`: lookback (6m, 1y default, 2y, 3y), frequency (daily default, or weekly by each ISO week's last close), the
+  first and last dates, the number of returns and the as-of date (the last date every series shares). Share prices: `/api/stocks/{s}/price`
+  (NSE closes adjusted for splits and bonuses; three years on daily candles with `grain=daily`). The sums: simple returns on the shared dates,
+  sample variances, volatility x sqrt(252) or sqrt(52), beta = cov / var(benchmark), a holding's share of variance = weight x cov(holding,
+  portfolio) / var(portfolio) (the shares add up to 100%). A short history is said with its dates, never filled. The tools describe: every
+  result says it is not a suggestion of weights, and the tool texts pass the advice check.
+- Routing (`ask/routing.py`): a question with beta, volatility, correlation or variance and a portfolio, weights, an index or the rupee (or a named
+  company) is of the kind `risk`, whose note sends it to these tools first ("never from memory"). "What is beta?" stays a concept question.
+- The rupee series: the macro job's step `rbi_fx_daily` keeps the FBIL rate for every working day of the last three years (series
+  `usdinr_fbil` in `macro_points`) from the RBI's Reference Rate Archive (the source the monthly archive step already reads): at most 12 months a
+  run, newest first, paced; once filled, a run reads only the month in progress. The route adds the home page's daily reading (`usdinr_d`) on top.
+  The macro page's own rupee card is unchanged.
+- Tests: `backend/tests/test_ask_563.py` (hand-worked figures, numpy on the live site's closes, the rupee step and route, routing).
 
 ## The Iris head-to-head as an Answer check set (task #566, 6 Dec 2026)
 

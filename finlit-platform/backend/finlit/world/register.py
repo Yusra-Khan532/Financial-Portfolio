@@ -7,7 +7,10 @@ step with it.
   * sync(pool) -> upserts the configuration columns of every entry on each start (store.migrate, after the SQL files). It never touches the health
     columns the fetchers write, nor an administrator's enabled switch, and marks a row that left the seed as retired instead of deleting its history.
     It never raises: a failure is logged and the site starts as before.
-  * health(row, now) -> "ok", "stale" (newest item older than max_age_h), "failing" (the last attempt failed after the last success), "off"
+  * age_h(row, newest, now) -> how old the newest item is, in hours. A source published on business days (delay "daily" or "eod") counts only
+    Monday-to-Friday hours (UTC), so Thursday's H.15 figure read on Monday morning is about 49 h old, not 97 (task #567 follow-up, seen live
+    on Monday 7 Dec 2026: every business-day source turned "stale" over each weekend).
+  * health(row, now) -> "ok", "stale" (newest item older than max_age_h by age_h), "failing" (the last attempt failed after the last success), "off"
     (switched off by an administrator) or "waiting" (no fetch yet, as for every source until its part ships).
 """
 from __future__ import annotations
@@ -185,6 +188,35 @@ async def sync(pool, sources: Optional[Iterable[Dict[str, Any]]] = None) -> int:
         return 0
 
 
+BUSINESS_DAY_DELAYS = frozenset({"daily", "eod"})
+
+
+def weekday_hours(start: datetime, end: datetime) -> float:
+    """Hours between start and end that fall on Monday to Friday (UTC)."""
+    if end <= start:
+        return 0.0
+    start, end = start.astimezone(timezone.utc), end.astimezone(timezone.utc)
+    total = 0.0
+    t = start
+    while t < end:
+        nxt = min(end, datetime(t.year, t.month, t.day, tzinfo=timezone.utc) + timedelta(days=1))
+        if t.weekday() < 5:
+            total += (nxt - t).total_seconds()
+        t = nxt
+    return total / 3600
+
+
+def age_h(row: Dict[str, Any], newest: datetime, now: datetime) -> float:
+    """How old the newest item is, in hours; weekend hours are not counted for a source published on business days."""
+    if row.get("delay") in BUSINESS_DAY_DELAYS:
+        return weekday_hours(newest, now)
+    return (now - newest).total_seconds() / 3600
+
+
+def is_fresh(row: Dict[str, Any], newest: datetime, now: datetime) -> bool:
+    return age_h(row, newest, now) <= int(row.get("max_age_h") or 24)
+
+
 def health(row: Dict[str, Any], now: Optional[datetime] = None) -> str:
     now = now or datetime.now(timezone.utc)
     if not row.get("enabled", True):
@@ -194,6 +226,6 @@ def health(row: Dict[str, Any], now: Optional[datetime] = None) -> str:
         return "waiting"
     if err is not None and (ok is None or err > ok):
         return "failing"
-    if newest is not None and now - newest > timedelta(hours=int(row.get("max_age_h") or 24)):
+    if newest is not None and not is_fresh(row, newest, now):
         return "stale"
     return "ok"

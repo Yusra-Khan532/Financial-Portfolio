@@ -25,6 +25,7 @@ from typing import Any, Dict, List, Optional
 
 import orjson
 
+from . import register
 from .adapters import SourceError, adapter_for
 from .adapters.http import Http
 
@@ -88,7 +89,7 @@ async def resolve_group(store, http: Http, grp: str, now: Optional[datetime] = N
         newest = max(i.as_of for i in items)
         async with store.pool.acquire() as conn:
             await _succeeded(conn, sid, now, newest, len(items))
-        fresh = now - newest <= timedelta(hours=int(row["max_age_h"]))
+        fresh = register.is_fresh(row, newest, now)     # weekend hours do not count for a business-day source
         tried.append({"id": sid, "outcome": "ok" if fresh else "stale", "detail": f"{len(items)} item(s), newest {_ist(newest)}" + ("" if fresh else f"; older than {row['max_age_h']} h")})
         if fresh:
             chosen = (row, items, newest)
