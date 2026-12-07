@@ -1,0 +1,87 @@
+# Global Desk Part 2 (task #569): a second set of headlines, written after the dictionary was tuned on headlines_300.txt and scored once before
+# any change (the first score is in docs/tasks/569-checklist.md). Same format and labelling rules as headlines_300.txt. Gujarat Gas was renamed
+# Gujarat Energy in July 2026; without NSE's name-change file its line expects nothing (the matcher must not read its "Gas" as natural gas),
+# and tests/test_world_entities.py checks that with the file it links co:GUJENERGY.
+Tata Chemicals soda ash prices fall on Chinese supply ||| co:TATACHEM cty:CN
+Tata Consumer Products buys Capital Foods ||| co:TATACONSUM
+Hindustan Unilver posts weak quarter as soap prices fall ||| co:HINDUNILVR
+Kotak Mahindra Bnak shares slide after RBI curbs ||| co:KOTAKBANK cb:rbi
+Bharti Airtel and Vodafone Idea raise tariffs ||| co:BHARTIARTL co:IDEA
+Sun Pharmaceutical Industries to buy US firm Checkpoint ||| co:SUNPHARMA cty:US
+Wipro, Infosys, TCS fall as US visa fee rises ||| co:WIPRO co:INFY co:TCS cty:US
+Adani Total Gas cuts CNG prices in Ahmedabad ||| co:ATGL
+Adani Energy Solutions wins transmission project ||| co:ADANIENSOL
+NHPC commissions Subansiri hydro unit ||| co:NHPC
+REC and PFC shares rise on lending growth ||| co:RECLTD co:PFC
+IREDA raises Rs 2,000 crore through bonds ||| co:IREDA
+Hindustan Copper raises output as copper prices climb ||| co:HINDCOPPER cmd:copper
+National Aluminium's profit jumps on alumina prices ||| co:NATIONALUM
+Tata Communications signs AI cloud deal ||| co:TATACOMM
+Zee Entertainment shares fall after merger talks end ||| co:ZEEL
+PVR Inox opens 20 new screens ||| co:PVRINOX
+Jubilant FoodWorks same-store sales grow 5% ||| co:JUBLFOOD
+Page Industries posts higher profit on Jockey demand ||| co:PAGEIND
+Pidilite Industries raises Fevicol prices ||| co:PIDILITIND
+Berger Paints volume growth slows ||| co:BERGEPAINT
+Torrent Pharma to acquire JB Chemicals ||| co:TORNTPHARM co:JBCHEPHARM
+Mankind Pharma completes Bharat Serums buy ||| co:MANKIND
+Alkem Laboratories gets USFDA nod ||| co:ALKEM body:usfda
+Container Corporation of India volumes rise ||| co:CONCOR
+Shriram Finance AUM crosses Rs 2.5 lakh crore ||| co:SHRIRAMFIN
+Bajaj Housing Finance shares jump on debut ||| co:BAJAJHFL
+Union Bank of India cuts MCLR ||| co:UNIONBANK
+Indian Overseas Bank Q2 profit rises 30% ||| co:IOB
+Gujarat Gas volumes rise as industrial demand recovers |||
+Petronet LNG to expand Dahej terminal ||| co:PETRONET
+Indraprastha Gas cuts CNG price in Delhi ||| co:IGL
+Reliance Jio files draft papers for IPO ||| co:RELIANCE
+Jio Platforms adds 8 million users ||| co:RELIANCE
+Oberoi Realty sells homes worth Rs 1,500 crore ||| co:OBEROIRLTY
+Prestige Estates launches Bengaluru project ||| co:PRESTIGE
+Phoenix Mills rental income rises 15% ||| co:PHOENIXLTD
+Ola Electric shares fall as market share drops ||| co:OLAELEC
+Exide Industries starts lithium cell plant ||| co:EXIDEIND cmd:lithium
+Amara Raja Energy to make lithium cells in Telangana ||| co:ARE&M cmd:lithium
+Fed's Waller backs another rate cut ||| cb:fed
+Bank of Canada holds rates at 2.25% ||| cb:boc
+Reserve Bank of Australia raises rates ||| cb:rba
+Chinese yuan weakens past 7.3 per dollar ||| cur:CNY cur:USD
+Euro zone growth stalls in third quarter ||| cty:EU
+Brazil's real slides as fiscal worries mount ||| cty:BR cur:BRL
+South Korea's exports to US fall on tariffs ||| cty:KR cty:US
+Vietnam overtakes China in US furniture imports ||| cty:VN cty:CN cty:US
+Indonesia bans bauxite exports ||| cty:ID
+Mexico raises tariffs on Chinese cars ||| cty:MX cty:CN
+Platinum prices hit 10-year high ||| cmd:platinum
+Cardamom prices rise in Kerala auctions ||| cmd:cardamom
+Mentha oil futures fall on MCX ||| cmd:menthaoil
+Crude palm oil imports by India jump 30% ||| cmd:palm-oil cty:IN
+Natural gas futures climb on cold forecast ||| cmd:natgas
+Silver futures on MCX cross Rs 1.5 lakh per kg ||| cmd:silver
+Jerome Powell says job market is cooling ||| per:jerome-powell
+Scott Bessent says US-China deal near ||| per:scott-bessent cty:US cty:CN
+Elon Musk's xAI raises $20 billion ||| per:elon-musk
+Sanjay Malhotra says RBI watching rupee closely ||| per:sanjay-malhotra cb:rbi cur:INR
+Shaktikanta Das joins PMO as principal secretary ||| per:shaktikanta-das
+Nvidia's Jensen Huang visits India ||| xco:nvidia per:jensen-huang cty:IN
+Intel cuts 15% of staff ||| xco:intel
+Qualcomm opens chip design centre in Chennai ||| xco:qualcomm
+Sony to spin off financial arm ||| xco:sony
+Volkswagen recalls 200,000 cars ||| xco:volkswagen
+Netflix raises prices in India ||| xco:netflix cty:IN
+Saudi Aramco cuts January prices for Asia ||| xco:aramco
+Rio Tinto to invest in Guinea iron ore mine ||| xco:rio-tinto cmd:iron-ore
+Nifty Midcap 100 hits record ||| idx:NIFMID100
+Nifty Bank index falls 1% ||| idx:NIFBAN
+Sensex, Nifty snap four-day losing streak ||| idx:SNSXSENSEX idx:NIF50
+Shanghai Composite rises on stimulus hopes ||| idx:shanghai
+Brent jumps after OPEC+ surprises with output cut ||| cmd:brent body:opec
+Red Sea attacks push up freight rates ||| place:red-sea fac:wci
+Strait of Hormuz tanker traffic falls ||| place:hormuz
+Ukraine drone strikes hit Russian refineries ||| cty:UA cty:RU
+NSE gets SEBI nod for IPO ||| body:nse body:sebi
+LIC Housing Finance cuts home loan rates ||| co:LICHSGFIN
+Coal India's subsidiary BCCL files for IPO ||| co:COALINDIA
+Titan of industry Ratan Tata remembered |||
+Oil and gas stocks rise as crude climbs ||| sec:IN0301 cmd:crude
+Bank stocks gain as RBI cuts rates ||| sec:IN050102 cb:rbi

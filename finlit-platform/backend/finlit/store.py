@@ -270,6 +270,8 @@ class Store:
         await iq_retire.run_once(self.pool, applied)   # task #283 PR D: members' saved items on the retired FinLit IQ, converted to FinLit Prism
         from .world import register as world_register
         await world_register.sync(self.pool)   # Global Desk Part 0: world_sources kept in step with world/register_data.py (never raises)
+        from .world import entities as world_entities
+        await world_entities.sync_seed(self.pool)   # Global Desk Part 2: drivers, event types and the curated entities (never raises)
 
     async def _enable_timescale(self, conn) -> bool:
         available = await conn.fetchval("SELECT count(*) FROM pg_available_extensions WHERE name = 'timescaledb'")

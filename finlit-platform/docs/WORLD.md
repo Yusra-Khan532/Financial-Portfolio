@@ -33,7 +33,7 @@ Rules every part obeys:
 |---|---|---|---|---|---|
 | 0 | Foundations: source register, wording rules, this plan | S | 0 | — | **Done** (task #556) |
 | 1 | World data store and clean-up of the public tracker | M | 0 | 0, 22, 25 | **Done** (task #576) |
-| 2 | Entities, aliases and the driver/event taxonomy | M | 0 | 0 | To do |
+| 2 | Entities, aliases and the driver/event taxonomy | M | 0 | 0 | **Done** (task #569) |
 | 3 | Official wire and the news core tables | M | 0 | 0, 2, 22 | To do |
 | 4 | Media lane, advice filter and story clustering | M | 1a | 3, 22 | To do |
 | 5 | GDELT coverage and tone (bulk files plus `lab-global-tone`) | S | 0 | 2 | To do |
@@ -82,6 +82,9 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D14 | Back-off (Part 22) | A failing source rests 15 minutes after its first failure, doubling after each further one, at most 6 hours; every run starts again from priority 1, so a recovered primary takes back over on the first run that asks it. "Check now" asks a resting source too; a switched-off source is never asked | 22 |
 | D15 | Stale answers (Part 22) | A source that answers with items older than its `max_age_h` does not serve its group while a later source has something fresher; if none does, the freshest answer serves and the note says so | 22 |
 | D16 | Search feeds (Part 22) | A feed whose address holds a placeholder (Google News `{query}`) is not read by the generic feed adapter; Part 4 reads it with its search terms | 4, 22 |
+| D17 | Short and shared names (Part 2) | A name that is also an everyday word or belongs to more than one entity (ITC, L&T, Tata, Titan, IOC, BSE, Siemens, Bosch, "real", "gold") carries context words and "avoid" words in `world/entity_data.py`: it links only when a context word is in the text and no avoid word is. When a name could still be more than one entity, nothing is linked: the candidates are logged as an ambiguous mention for an editor. A missed link is preferred to a wrong one | 2, 3, 5, 10 |
+| D18 | Outside names (Part 2) | Wikidata's labels and GDELT's organisation names are alias candidates until an editor approves them, except two kinds that are safe: a label in a non-Latin script (Hindi, Tamil, Arabic ...) that clashes with no other entity, and an entity's main English label of two or more words that clashes with nothing and is not a sector or everyday word. Anything any extractor (the matcher, GDELT, a later NER step) could not place goes to the one unresolved log | 2, 5 |
+| D19 | Entity ids and renames (Part 2) | Ids are built from codes, never from names: `co:<NSE symbol>` (or the BSE code when there is no NSE symbol), `xco:` for a foreign company, `cty:<ISO 3166>`, `cur:<ISO 4217>`, `cmd:`, `idx:`, `sec:<NSE code>`, `cb:`, `fac:`, `body:`, `per:`, `place:`. A rename keeps the id; NSE's name-change and symbol-change files (through the relay) add the old name and symbol as aliases, so older stories still link. Wikidata ids are found from codes only, in this order: NSE ticker, ISIN, ISO code, English Wikipedia title; a code that finds two items is not used | 2, 3, 9 |
 | D20 | First offloaded task (Part 24) | World betas of Indian companies (each company's daily price against the US 10-year yield, the dollar index, Brent and the rupee, over 60 and 250 sessions), not the 30-minute model benchmark: the betas need only data FinLit already holds and give Parts 7, 13 and 26 a figure to show, while the models to benchmark arrive with Parts 4 and 15. The ledger records each run's compute seconds on the runner and on the server, so the benchmark is a ledger report once a model task exists | 7, 13, 26 |
 | D21 | The offload contract (Part 24) | One shared secret, `OFFLOAD_SECRET` (at least 32 characters), on the server and in the runner. The runner signs its own export address (HMAC-SHA256 over task, run id and expiry; at most 6 hours ahead) and signs its results over the task, run id, a timestamp and the SHA-256 of the body as sent; the server takes results only within 5 minutes of that timestamp, once per run id (a repeat answers "duplicate" and changes nothing), after a schema check, in one transaction. A run that covers fewer than half of the companies it was given is refused as partial; an older run's results never replace a newer run's. A runner that fails says so (a failure report), and one that finds tonight's results already in place says "skipped" | 24 |
 | D22 | Dispatch and fallback (Part 24) | The server's `offload-dispatch` job (every 30 minutes, works only in the NIGHT window, 23:00 to 05:00 IST) sends each task to its runner once a night with GitHub's workflow_dispatch (`OFFLOAD_GH_TOKEN`), with the run id it recorded and a 3-hour deadline; the workflow's own schedule (03:11 IST) is a backup that stops at once when the results are fresh. A run past its deadline, a refused dispatch or no key means the server computes the reduced version itself (the 100 largest companies by market value) and the job finishes degraded; the public status names no key, Console names it | 24 |
@@ -173,6 +176,41 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
   Hindi feed and gives no dates (Part 3 reads it its own way); `nse-announcements` answers an empty feed and has moved to nsearchives.nseindia.in
   (Part 3); `ofac-recent`'s newest item is from March 2023 (the feed looks retired: Part 3 to replace it with OFAC's recent-actions page).
 
+## Part 2: what is in place
+
+- **Tables**, migration 180: `entities` (id, kind, name, codes such as NSE / BSE / ISIN / ISO, sector, country, drivers, Wikidata id and how far
+  its lookup got), `entity_aliases` (alias, its normalised form, language, case rule, context and avoid words, source, confidence, status
+  active / candidate / rejected, who reviewed it), `world_drivers` (27), `event_types` (74, in 16 families, each with its CAMEO and ACLED codes and
+  the drivers it moves), `unresolved_mentions` (the names nothing matched or that were ambiguous, from any extractor, with a count and the latest
+  text) and `world_meta` (NSE's rename files as last read).
+- **Where the rows come from** (`backend/finlit/world/entities.py`, the curated file `world/entity_data.py`): listed companies from `companies`,
+  `company_classification` and `dhan_instruments` (ISINs); NSE sectors and industries; MCX commodities; Indian and world indices; and, by hand,
+  ADRs (INFY, WIT, HDB, IBN, RDY), PSU abbreviations (HAL, BEL, BDL ...), brands mapped to their listed parent, foreign parents, countries (FinLit
+  AI's table), currencies, international commodities, central banks, factors, people and bodies. On a local copy, 6 Dec 2026: 6,321 entities
+  (5,825 companies, 193 indices, 80 sectors, 67 countries, 41 commodities, 31 bodies, 25 currencies, 19 people, 16 central banks, 12 factors,
+  12 places) and 15,114 aliases (6,457 from Wikidata, 1,881 of them candidates). The curated part is written on every start (`sync_seed`, only
+  when it changed); an alias an editor reviewed is never changed by a refresh.
+- **The matcher**, `world/matcher.py`: exact, then normalised, then a bounded fuzzy step, longest name first; context and avoid words (D17);
+  ambiguous names link nothing and are logged. `link_and_log(pool, text)` links a text and logs what it could not place; `lookup(name)` places
+  one organisation name. **The guardrail** for every later model call: `only_candidates(chosen, result)` keeps only ids the matcher offered for
+  that text.
+- **The `world-entities` job** (`world/entities_job.py`, `refresh-world-entities --max-minutes 12`, nightly, limit 18; docs/JOBS.md): NSE's
+  rename files through the relay, the rebuild, Wikidata (`world/wikidata.py`: items from codes, D19, then labels in 16 languages, D18; at least
+  5 s between requests, continuing next night where it stopped) and GDELT's newest GKG file (organisation names in India stories: a near spelling
+  of a known name becomes a candidate, the rest go to the unresolved log).
+- **Console > World names** (`frontend/src/components/admin/WorldNamesAdmin.tsx`): counts, "Try the matcher" on any text, entities with their
+  aliases (add an alias with its case rule and context words), alias candidates to approve or reject, the unresolved log (link a name to an
+  entity, which adds the alias, or dismiss it), and the drivers and event types. Routes under `/api/world/admin` (`entities`, `aliases`,
+  `mentions`, `entities/match`, `taxonomy`; admin, sign-in code, Origin, CSRF; every change in the audit log).
+- **Proof**, `backend/tests/test_world_entities.py`: a 300-headline fixture (`tests/fixtures/world/headlines_300.txt`; exact-match precision at
+  least 0.95, overall precision 0.95 and recall 0.9 required, 1.0 measured), a held-out set written after the rules
+  (`headlines_heldout.txt`: 0.935 precision and 0.886 recall on first sight, 1.0 after the fixes), the ambiguity cases (ITC, L&T, Tata, Titan
+  and more link only with context words), the guardrail, renames, Wikidata and GDELT parsing on recorded answers, the job end to end with mocked
+  sources, and the Console routes.
+- **First live run (6 Dec 2026, from a cloud machine)**: 45 s, 131 MB; NSE gave 2,349 renames and 1,089 symbol changes; Wikidata found 345
+  items (143 companies) and 6,457 names; GDELT's file had 55 organisation names in India stories (3 known, 52 logged). Later runs from the same
+  shared address got 429 from Wikidata (the step ends for that run and continues next night).
+
 ## Part 23: what is in place
 
 - **The package** `backend/finlit/ai/` (task #577). `router.py`: `Router.call(task, prompt, spec, member_data=...)` walks the order for the task
@@ -193,7 +231,7 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
   09:00 IST has passed in it (D26).
 - **Failures and checks**: a 429, a 402 or a quota message (Gemini's `QuotaFailure`, `quotaValue` and `retryDelay` are read) moves the call to the next
   provider and is never retried on the same one. `ai/validators.py` checks every answer: the JSON schema, entities only from the candidate list
-  (`only_candidates`; Part 2's `matcher.only_candidates` replaces it when it lands), every number against the given facts, the direction against
+  (`only_candidates`, Part 2's guardrail from `world/matcher.py`), every number against the given facts, the direction against
   FinLit's rule, and `finlit.wording.problems`. A failed check retries once on the next provider, then the facts-only result.
 - **Canary**, `ai/canary.py`, job `ai-canary` (daily 14:10 IST, `run-ai-canary --max-minutes 4`, limit 8): five fixed headlines in one call per ready
   provider, scored on the schema, the candidates, the direction and the wording; demoted below 60% or on a drop of 40 points, back at 80% (D28). No

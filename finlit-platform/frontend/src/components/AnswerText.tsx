@@ -8,7 +8,9 @@
 // filing, 17 Oct 2026, p.26]") is drawn small and muted after it. An answer without numbered headings is drawn as before.
 // Task #538 (the team's question bank: a comparison "on the same measures, same period and same currency, ideally in a table"): lines written as a
 // small table ("| measure | A | B |", its "|---|" line) are drawn as a compact table that scrolls on its own on a phone; nothing else changes.
+// Task #574: LaTeX math in an answer ("\((\text{FY26 EPS} ÷ \text{FY24 EPS} − 1) × 100\)") is turned into plain text first (lib/plainMath).
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { plainMath } from "../lib/plainMath";
 
 const MINUS = "−";
 /** A figure worth bold: money, a percentage, a multiple or a crore/lakh amount (a bare year or count is left plain). */
@@ -156,7 +158,8 @@ export function stanceOf(lines: string[]): { at: number; word: string; why: stri
 }
 
 /** The answer, drawn: points, then the stance and its summary line (task #270), then the source and the disclaimer. */
-export function AnswerText({ text, plain = false }: { text: string; plain?: boolean }) {
+export function AnswerText({ text: raw, plain = false }: { text: string; plain?: boolean }) {
+  const text = plainMath(raw);   // task #574: a formula reads as plain text, never as LaTeX markup
   const lines0 = text.split("\n").map((l) => l.trim()).filter(Boolean), cut = lines0.filter((l) => CUT.test(l));
   // Task #404: the FinLit Prism card's AI summary is a 3-4 sentence stance, read as one short paragraph, never cut into points.
   if (plain) return <div className="aif-a"><div className="aif-a-lead">{lines0.map((l, i) => <p key={i}>{inline(l, "p" + i)}</p>)}</div></div>;
