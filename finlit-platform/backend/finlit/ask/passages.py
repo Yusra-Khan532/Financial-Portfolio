@@ -265,11 +265,11 @@ async def _keyword(conn: Any, q: str, flt: str, fargs: List[Any]) -> List[int]:
     if not words:
         return []
     anyq = " | ".join("'" + w.replace("'", "''") + "'" for w in words)
-    n = await conn.fetchval(f"SELECT count(*) FROM doc_passages WHERE length($1::text) >= 0{flt}", q, *fargs) or 1   # the filters number from $2
+    n = await conn.fetchval(f"SELECT count(*) FROM doc_passages WHERE length($1::text) >= 0{flt}", q, *fargs) or 1   # the filters number from $2   # nosec B608 - fixed fragments (the filters of _filters, constants), every value bound
     df = {}
     for w in words:
-        df[w] = await conn.fetchval(f"SELECT count(*) FROM doc_passages WHERE tsv @@ to_tsquery('simple', $1){flt}", "'" + w.replace("'", "''") + "'", *fargs)
-    rows = await conn.fetch(f"SELECT id, tsvector_to_array(tsv) AS lex, ts_rank_cd(tsv, to_tsquery('simple', $1)) AS r FROM doc_passages "
+        df[w] = await conn.fetchval(f"SELECT count(*) FROM doc_passages WHERE tsv @@ to_tsquery('simple', $1){flt}", "'" + w.replace("'", "''") + "'", *fargs)   # nosec B608 - fixed fragments (the filters of _filters, constants), every value bound
+    rows = await conn.fetch(f"SELECT id, tsvector_to_array(tsv) AS lex, ts_rank_cd(tsv, to_tsquery('simple', $1)) AS r FROM doc_passages "   # nosec B608 - fixed fragments (the filters of _filters, constants), every value bound
                             f"WHERE tsv @@ to_tsquery('simple', $1){flt} ORDER BY r DESC, filed DESC NULLS LAST LIMIT {KW_POOL}", anyq, *fargs)
     weight = {w: idf(int(n), int(df[w] or 0)) for w in words}
     scored = []
@@ -295,7 +295,7 @@ async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None
         qv = qvec if qvec is not None else await embed_query(key, q)
         if qv is not None:
             flt1, fargs1 = _filters(symbols, kinds, since, 1)
-            rows = await conn.fetch(f"SELECT id, emb FROM doc_passages WHERE emb IS NOT NULL{flt1} ORDER BY filed DESC NULLS LAST LIMIT {DENSE_ROWS}", *fargs1)
+            rows = await conn.fetch(f"SELECT id, emb FROM doc_passages WHERE emb IS NOT NULL{flt1} ORDER BY filed DESC NULLS LAST LIMIT {DENSE_ROWS}", *fargs1)   # nosec B608 - fixed fragments (the filters of _filters, constants), every value bound
             if rows:
                 sims = as_matrix([bytes(r["emb"]) for r in rows]) @ qv
                 top = np.argsort(-sims)[:CANDIDATES]
