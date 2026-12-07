@@ -137,6 +137,7 @@ PRIVATE = ("account", "dashboard", "console", "admin", "login", "verify-email", 
            "funds/insights", "etfs/compare", "etfs/compare-index-funds", "sectors/rotation", "sectors/capital-goods", "research/stress-lab", "reverse-valuation",
            "discovery",      # task #260: the old address of Discover, now a redirect to /discover
            "world/drivers",  # Global Desk driver library (task #580): behind the world_desk switch until the desk opens (Part 6), never indexed before
+           "world/calendar",  # Global Desk calendar (task #582): behind the world_desk switch until the desk opens (Part 6), never indexed before
            "lab", "lab/flow")   # Trading Lab and its Order Flow page: open only to members an administrator names (docs/TRADING-LAB.md), never indexed
 # Addresses that carry a value in the last part and are answered with a generic head (their content is checked in the app).
 PARAM_PREFIXES = ("learn/fno-academy", "ipo", "funds", "etfs", "prism", "sectors", "blog", "legal", "outlook", "premium/report", "graphs/advanced", "account", "forum", "research/stress-lab", "superinvestors", "superinvestors/name", "timeline")   # timeline: one company's timeline (task #470); superinvestors/name: one filed name as written (task #289)

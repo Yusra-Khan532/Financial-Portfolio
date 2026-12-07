@@ -130,7 +130,7 @@ class Http:
             self.calls += 1
             n = 0
             try:
-                async with self.client.stream("GET", url) as r:
+                async with self.client.stream("GET", url, headers={"User-Agent": UA}) as r:
                     if r.status_code >= 400:
                         e = NoAnswer(f"answered HTTP {r.status_code}")
                         e.status = r.status_code        # type: ignore[attr-defined]
@@ -150,7 +150,7 @@ class Http:
 
     async def _ask(self, url: str, relay: bool, conditional: bool, headers: Dict[str, str]) -> Answer:
         kept = await self._kept(url) if conditional else None
-        hdr = dict(headers)
+        hdr = {"User-Agent": UA, **dict(headers)}     # FinLit names itself on every request, a client handed in (tests, a shared one) too
         if kept:
             if kept.get("etag"):
                 hdr["If-None-Match"] = kept["etag"]

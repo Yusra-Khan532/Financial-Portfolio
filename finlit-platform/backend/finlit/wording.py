@@ -65,8 +65,9 @@ TIP = re.compile(
     r"^\s*(?:buy|sell|accumulate|reduce|add|hold|neutral|book profits?(?: in)?|short)\b(?! (?:now|back)\b)[^;:|]{1,90}[;:|]"     # "Buy Syrma SGS Technology; target ..."
     r"|\btargets? (?:price )?(?:of |at |to |is |was )?" + _RS + r"|\btarget price\b|\bprice target\b|\btgt\b"
     r"|\bstop[- ]?loss\b|\b(?:buy|sell|hold|accumulate|reduce|add|outperform|underperform|overweight|underweight) (?:rating|call|recommendation)s?\b"
-    r"|\b(?:upgrade[sd]?|downgrade[sd]?|initiates?|initiated|maintains?|reiterates?|retains?)\b[^.;:]{0,40}\b(?:to |at |with |as )?(?:an? )?(?:strong )?"
-    r"(?:buy|sell|accumulate|reduce|add|outperform|underperform|overweight|underweight)\b"
+    r"|\b(?:upgrade[sd]?|downgrade[sd]?|initiates?|initiated|maintains?|reiterates?|retains?)\b[^.;:]{0,40}\b(?:(?:to |at |with |as )(?:an? )?(?:strong )?"
+    r"(?:buy|sell|accumulate|reduce|add|outperform|underperform|overweight|underweight)|(?:strong )?(?:buy|sell|accumulate|outperform|underperform|"
+    r"overweight|underweight))\b"     # "reduce" and "add" only after "to/at/with/as": "upgraded missiles could reduce US bases" is news (task #587)
     r"|\b(?:stocks?|shares?|scrips?|counters?) to (?:buy|sell|watch|bet on|accumulate|add|pick)\b"
     r"|\bmulti-?baggers?\b|\bbuy or sell\b|\bbuy,\s?sell\b|\bstock picks?\b|\btop picks?\b|\btechnical picks?\b|\bshould you (?:buy|sell|invest|hold)\b"
     r"|\btrading ideas?\b|\bintraday (?:picks?|tips?|calls?|stocks?|trades?|trading (?:ideas?|guide|strategy|setup))\b|\btrade setup\b"

@@ -1292,6 +1292,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_ws.add_argument("--max-minutes", type=float, default=3.0, help="stop starting groups after this long; the groups not reached go first next run")
     p_ww = sub.add_parser("refresh-world-wire", help="every 5 minutes: the Global Desk's official wire; every official source in use read at its own pace into news_items, each new item linked to the entity dictionary, one-line summaries through the AI router where a provider is ready (world/wire.py; docs/WORLD.md Part 3)")
     p_ww.add_argument("--max-minutes", type=float, default=3.0, help="ask no new source after this long; the sources not reached are due first next run")
+    p_wn = sub.add_parser("refresh-world-news", help="every 10 minutes: the Global Desk's media lane; publisher feeds, Google News searches and Currents read at their own pace into news_items as media items, tip and brokerage-call headlines held back with their reason, names linked (world/media.py; docs/WORLD.md Part 4)")
+    p_wn.add_argument("--max-minutes", type=float, default=3.0, help="ask no new source after this long; the sources not reached are due first next run")
+    p_wc = sub.add_parser("refresh-world-cluster", help="every 10 minutes: the Global Desk's stories; the last 72 hours of wire and media items grouped into one story per event, each story's figures, FinLit's own summaries through the AI router (world/cluster.py; docs/WORLD.md Part 4)")
+    p_wc.add_argument("--max-minutes", type=float, default=4.0, help="ask no summary after this long; the stories not reached are asked next run")
     p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
     p_we.add_argument("--max-minutes", type=float, default=12.0, help="no new Wikidata batch and no GDELT step after this long; what was not reached goes first next night")
     p_wg = sub.add_parser("refresh-world-gdelt", help="every 15 minutes: GDELT coverage and tone; GDELT's 15-minute GKG files (English and translingual) streamed, each article linked to the Global Desk's entities and drivers, articles, outlets and tone per entity, driver and IST day; the DOC API's 90-day context for two drivers a run (world/coverage.py; docs/WORLD.md Part 5)")
@@ -1310,6 +1314,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_wg.add_argument("--max-minutes", type=float, default=3.0, help="the fetch's deadline: nothing more is asked after this long, what came is stored and the gauges are worked out")
     p_ws = sub.add_parser("refresh-world-screen", help="every 5 minutes: the world markets screen (Global Desk Part 7, world/screen.py): GIFT Nifty (NSE IX) and bitcoin and ether (Coinbase) every run, about 64 Yahoo Finance symbols every 10 minutes in 4 calls, the NSE IX settlement when a trading day is missing, Cboe's VIX and CCIL's India 10-year every 6 hours, the World Bank's emerging-market figures weekly; latest prices into world_quotes_live, finished sessions into world_quotes_daily (docs/WORLD.md Part 7)")
     p_ws.add_argument("--max-minutes", type=float, default=2.0, help="the reads' deadline: nothing more is asked after this long, what came is stored")
+    p_wc = sub.add_parser("refresh-world-calendar", help="twice a day and in each release's 35-minute window: the Global Desk's economic calendar (econ_events): Nasdaq's economic calendar, the Fed, ECB and Bank of Japan meeting pages, the Cleveland Fed's inflation nowcast (world/calendar.py; docs/WORLD.md Part 8)")
+    p_wc.add_argument("--max-minutes", type=float, default=3.0, help="nothing more is asked after this long; what came is stored")
+    p_wc.add_argument("--full", action="store_true", help="do the full read now (Nasdaq's 15 days, the meeting pages and the nowcast when they are due)")
     sub.add_parser("refresh-lab-oi-flow", help="every 3 minutes in market hours: the Trading Lab's OI Flow snapshot of each index's nearest-expiry option chain (site-wide chain turns; lab/oiflow.py)")
     p_ls = sub.add_parser("refresh-lab-scanner", help="weekday evenings, after the day's candles: which NSE stocks' latest daily bar matches each of the Trading Lab's 23 fixed rules (lab/scanner.py; stored candles only)")
     p_ls.add_argument("--max-minutes", type=float, default=12.0, help="no new batch of stocks after this long; the result says it stopped early, after how many of how many")
@@ -1650,6 +1657,26 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-news":
+            from .world import media as world_media
+            from .mf import record_run
+            try:
+                result = await world_media.run(store, max_minutes=args.max_minutes)
+            except Exception as e:      # the database itself: a source failing is recorded on the source, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-cluster":
+            from .world import cluster as world_cluster
+            from .mf import record_run
+            try:
+                result = await world_cluster.run(store, max_minutes=args.max_minutes)
+            except Exception as e:      # the database itself: the model or the AI router missing never fails the run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] in ("ok", "partial") else 1
         if args.cmd == "refresh-world-wire":
             from .world import wire as world_wire
             from .mf import record_run
@@ -1699,6 +1726,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
             await record_run(store, args.cmd, result)
             print({k: v for k, v in result.items() if k != "why"}, result.get("why") or "")
+        if args.cmd == "refresh-world-calendar":
+            from .world import calendar as world_calendar
+            from .mf import record_run
+            try:
+                result = await world_calendar.refresh(store, max_minutes=args.max_minutes, full=True if args.full else None)
+            except Exception as e:      # the database itself: a source not answering is recorded on its register row, never an exception
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
         if args.cmd == "refresh-world-entities":
             from .world import entities_job as world_entities_job

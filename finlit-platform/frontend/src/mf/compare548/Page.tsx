@@ -16,7 +16,7 @@ import { GROUPS, RANGES, RANGE_NAME, SLOTS, buildFunds, fullWindow, groupOf, isZ
 import { LineChart } from "./charts";
 import { Matrix } from "./Matrix";
 import { Panel } from "./Panel";
-import { Chev, Dd, Dot, FName, Info, tip, useOverlays } from "./ui";
+import { Chev, Dd, Dot, FName, Info, quickTip, tip, useOverlays } from "./ui";
 import "../../styles/fundcompare548.css";
 
 const ICON: Record<string, React.ReactNode> = {
@@ -291,7 +291,7 @@ export function FundCompare548() {
             <div className="mfc-hd"><h2>Quick take</h2><span className="mfc-hr"><span className="mfc-tiny">past figures, in plain words · tap a card to see its chart</span></span></div>
             <div className="mfc-qcards">{qt.map((q) => { const w = q.leaders[0]; return (
               <button type="button" key={q.key} className="mfc-qcard" style={{ ["--fc" as string]: w?.color ?? "var(--mfc-t3)" }} onClick={() => { openRow(q.row); }}
-                {...tip(q.title, ...q.order.map((o, j) => `${j + 1}. ${o.f.short}\t${o.text}`), q.locked ? "The Mutual Fund Score is part of the Gold plan" : null, ...q.missing.map((m) => `${m.f.short}: not counted\t${m.why}`))}>
+                {...quickTip(q)}>
                 <span className="mfc-qic"><Ico k={q.icon} /></span><span className="mfc-qt">{q.title}</span>
                 {q.locked ? <><b className="mfc-qlock">Gold plan</b><span className="mfc-qv">Scores are part of the Gold plan</span></>
                   : w ? <><b>{q.leaders.map((x) => <FName key={x.code} f={x} />)}</b><span className="mfc-qv">{q.text}</span></>

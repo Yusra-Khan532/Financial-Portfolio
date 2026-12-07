@@ -111,4 +111,8 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from .. import flows as flows_mod   # task #564: one catch-up run keeps NSDL's own figures beside NSE's; afterwards the probe says no for good
         return await flows_mod.needs_refill(store)
 
-    return {"flows": flows, "report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner}
+    async def world_calendar() -> Optional[bool]:
+        from ..world import calendar as world_cal   # Part 8: a scheduled release is inside its 35-minute window and its figure is not stored yet
+        return await world_cal.has_work(store)
+
+    return {"world-calendar": world_calendar, "flows": flows,"report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner}
