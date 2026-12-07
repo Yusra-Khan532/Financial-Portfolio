@@ -66,7 +66,7 @@ export const MARKET_QUESTIONS: Q[] = [
 const starter = (i: number): Q => ({ id: "s" + i, text: STARTERS[i].q });
 /** Investment concepts and Platform & tools answer at once from the written starters (no model call). */
 export const CONCEPT_QUESTIONS: Q[] = [starter(3), starter(2), starter(4)];
-export const PLATFORM_QUESTIONS: Q[] = [starter(0), starter(1), starter(5)];
+export const PLATFORM_QUESTIONS: Q[] = [starter(1), starter(5)];     // task #575: never starter(0), the retired score's question
 /** Task #138: the general market questions answer at once from written text too (they describe how things work, so no live figure is needed and no model call is made).
  *  Questions about a company still go to the assistant, which uses FinLit's data; the site keeps those answers for a while, so a repeat is instant. */
 export const MARKET_ANSWERS: Record<string, string> = {
