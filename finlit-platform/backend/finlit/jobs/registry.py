@@ -291,6 +291,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "macro": "measured: about 50 s against a 20-minute limit; the early warning watches it",
     "macro-outlook": "database: scores 35 sectors from tables already held, no provider calls; measured about 5 s",
     "flows": "measured: about 20 s against a 20-minute limit; the early warning watches it",
+    "fpi-sectors": "deadline: no new request after --max-minutes 4 and at most --max-reports 8 report pages a run (plus the list page), two seconds apart (limit 8)",
     "history-probe": "measured: a read-only count per source; the early warning watches it",
     "dhan-check": "fixed: a handful of calls that prove the credentials; limit 5 minutes",
     "canary": "fixed: a few reference companies; measured about 6 s",
@@ -630,6 +631,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             # task #564: one extra run as soon as this code reaches the jobs container, to keep NSDL's own figures beside NSE's (probe "flows" says yes
             # only until that run has succeeded); the windows above are unchanged
             probe="flows", min_gap_min=30),
+        # Task #562 (6 Dec 2026): NSDL's fortnightly sector-wise FPI report, for FinLit AI's "which sector turned, and who bought". Its own small job so
+        # the `flows` job's daily run is never longer or riskier: one list page and at most 8 report pages a run, newest first, two seconds apart,
+        # none already read; after the evening flows run and again in the morning. A failure leaves every other job (flows included) untouched.
+        Job("fpi-sectors", ("refresh-fpi-sectors", "--max-reports", "8", "--max-minutes", "4"), priority=84, max_runtime_min=8, weight_mb=80,
+            windows=(W("AFTER_CLOSE", 20, (20, 30)), W("MORNING", 20)), sla=Sla("hours", 72),
+            what="FPI flows by sector: NSDL's fortnightly sector-wise report, the fortnights not yet read (about 13 months kept), newest first, a few pages a run"),
         Job("history-probe", ("history-probe",), priority=85, max_runtime_min=15, weight_mb=100, windows=(W("NIGHT", 144),), sla=Sla("hours", 400),
             what="read-only count of yearly statements per source"),
         Job("dhan-check", ("dhan-check",), priority=85, max_runtime_min=5, weight_mb=60, windows=(W("NIGHT", 144), W("MORNING", 144)), sla=Sla("hours", 400),

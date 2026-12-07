@@ -246,3 +246,8 @@ TOOLS: List[Tool] = [
          {"show": SHOW, "slug": SLUG}, get_sector_rotation),
 ]
 DOING = {"get_sector_pulse": "Reading Sector Pulse", "get_sector_rotation": "Reading Sector Rotation"}
+
+# Task #562: Sector Pulse history and NSDL's FPI flows by sector (ask/sector_turns.py), listed right after the two sector tools.
+from .sector_turns import DOING as _TURNS_DOING, TOOLS as _TURNS  # noqa: E402
+TOOLS += _TURNS
+DOING.update(_TURNS_DOING)
