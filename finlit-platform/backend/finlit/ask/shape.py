@@ -46,6 +46,42 @@ def tidy(text: str) -> str:
     return "\n".join(out)
 
 
+# Task #610 (owner, 7 Dec 2026: "why the links are been showing into chat ... seems too bad"): the ChatGPT engine's web search writes each source
+# into the text as a Markdown link in brackets, "([federalreserve.gov](https://www.federalreserve.gov/...pdf?utm_source=openai))", and the panel showed
+# it raw. clean_links() keeps the link (the panel draws it as a small clickable source label, components/AnswerText.tsx) and drops what is noise:
+# the brackets around it, tracking parameters, and the same link again in the same line. Every answer goes through it, whichever engine wrote it.
+_MDLINK = r"\[([^\]\n]{1,120})\]\((https?://[^\s()]+(?:\([^\s()]*\)[^\s()]*)*)\)"
+_WRAPPED = re.compile(r"\(\s*((?:" + _MDLINK + r"[\s,;]*)+)\s*\)")
+_LINK = re.compile(_MDLINK)
+_TRACKING = re.compile(r"^(?:utm_[a-z_]+|fbclid|gclid|mc_[a-z]+|ref|ref_src|srsltid)$", re.I)
+
+
+def _plain_url(url: str) -> str:
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+    try:
+        u = urlsplit(url)
+    except ValueError:
+        return url
+    q = [(k, v) for k, v in parse_qsl(u.query, keep_blank_values=True) if not _TRACKING.match(k)]
+    return urlunsplit((u.scheme, u.netloc, u.path, urlencode(q), u.fragment))
+
+
+def clean_links(text: str) -> str:
+    def one_line(line: str) -> str:
+        line = _WRAPPED.sub(lambda m: " " + m.group(1).strip().rstrip(",;"), line)
+        seen: set = set()
+
+        def link(m: "re.Match[str]") -> str:
+            url = _plain_url(m.group(2))
+            if url in seen:
+                return ""
+            seen.add(url)
+            return f"[{m.group(1).strip()}]({url})"
+        line = _LINK.sub(link, line)
+        return re.sub(r"[ \t]{2,}", " ", line).rstrip()
+    return "\n".join(one_line(l) for l in (text or "").split("\n"))
+
+
 def measure(text: str) -> Dict[str, Any]:
     """Task #601: a comparison table counts as one block ("tables", its rows in "tableRows"); its cells are not counted as words, points or
     paragraphs, so a comparison answer is measured on the lead line and the points around the table."""

@@ -15,6 +15,7 @@
 // Task #574: LaTeX math in an answer ("\((\text{FY26 EPS} ÷ \text{FY24 EPS} − 1) × 100\)") is turned into plain text first (lib/plainMath).
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { plainMath } from "../lib/plainMath";
+import { LINK, linkLabel, plainLinks, safeHref } from "../lib/answerLinks";
 
 const MINUS = "−";
 /** A figure worth bold: money, a percentage, a multiple or a crore/lakh amount (a bare year or count is left plain). */
@@ -55,8 +56,24 @@ const CITE_ANY = /(\s*\[[^\]\n]{3,120}\](?!\())/g;
 const CITE_LIKE = /\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{4}|\b(?:19|20)\d{2}\b|\b(?:FinLit|page|filing|report|card|disclosure|transcript|presentation|call|NSE|BSE|RBI|MoSPI|AMFI|SEBI|Sector Pulse|Sector Rotation|Prism|Moneycontrol|source)\b/i;
 export const isCite = (bracketed: string): boolean => CITE_LIKE.test(bracketed);
 
-/** **bold** marked by the answer itself, then the figures; a source in square brackets is drawn small and muted, wherever it sits. */
+/** Task #610: a web source written as a link ("[federalreserve.gov](https://...)", in brackets or not) or a bare address is drawn as a small source
+ *  label, the source's name ("Federal Reserve"), that opens the page in a new tab; never raw Markdown, an address or a domain. */
 function inline(text: string, key: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  let last = 0, n = 0;
+  for (const m of text.matchAll(LINK)) {
+    const href = safeHref(m[2] || m[0].trim()), at = m.index ?? 0;
+    if (!href) continue;                                                         // not a web page: left as it is, plain text
+    out.push(...cited(text.slice(last, at).replace(/\s+$/, ""), `${key}x${n}`));   // the label keeps its own small gap
+    out.push(<a key={`${key}l${n}`} className="aif-a-cite aif-a-link" href={href} target="_blank" rel="noopener noreferrer nofollow" title={href}>{linkLabel(m[1], href)}</a>);
+    last = at + m[0].length; n++;
+  }
+  out.push(...cited(text.slice(last), `${key}x${n}`));
+  return out;
+}
+
+/** **bold** marked by the answer itself, then the figures; a source in square brackets is drawn small and muted, wherever it sits. */
+function cited(text: string, key: string): ReactNode[] {
   const out: ReactNode[] = [];
   text.split(CITE_ANY).forEach((seg, c) => {
     const inner = c % 2 ? seg.trim().slice(1, -1) : "";
@@ -158,7 +175,7 @@ export function figureColumns(t: Table): boolean[] {
 
 /** Task #601: the table as tab-separated lines, the way a spreadsheet pastes it (markdown bold and the source brackets left out). */
 export function tableText(t: Table): string {
-  const clean = (c: string) => c.replace(/\*\*/g, "").replace(/\t/g, " ").trim();
+  const clean = (c: string) => plainLinks(c.replace(/\*\*/g, "")).replace(/\t/g, " ").trim();   // task #610: a link as "name (address)"
   return [t.head, ...t.rows].map((r) => r.map(clean).join("\t")).join("\n");
 }
 
