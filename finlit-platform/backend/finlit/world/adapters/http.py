@@ -4,7 +4,8 @@
   * per-host caps: one request at a time to a host, at least GAP_S between two requests to it, and at most PER_RUN requests to it in one run
     (a run that needs more stops asking that host and says so);
   * conditional requests: the ETag and Last-Modified a source sent are kept in Redis with the answer, so an unchanged feed answers 304 and costs
-    it almost nothing; the kept copy is used as the answer;
+    it almost nothing; the kept copy is used as the answer. A request made with conditional=False is neither sent conditionally nor kept (Part 3:
+    a one-off page such as a PIB release, read once for its time, never fills Redis);
   * the relay: a source whose register row says relay (its host refuses the AWS server's address) is asked through FinLit's Cloudflare Worker
     (deploy/amfi-relay/, GET /fetch?u=<address>, X-Relay-Key) when AMFI_RELAY_URL is set; when the relay is not set, or refuses, it is asked
     directly.
@@ -24,7 +25,7 @@ import orjson
 
 from .base import NoAnswer
 
-UA = "FinLit (finlitventures.com) Global Desk"
+UA = "FinLit/1.0 (+https://finlitventures.com; Global Desk)"   # product/version first: FRED drops a request without it (world/series.py)
 REQUEST_S = 15.0
 GAP_S = 1.0
 PER_RUN = 20
@@ -139,6 +140,7 @@ class Http:
         if r.status_code == 304 and kept:
             return Answer(url, 304, kept.get("text") or "", {"content-type": kept.get("ct") or ""}, True, via)
         if r.status_code >= 400:
-            raise NoAnswer(f"answered HTTP {r.status_code}")
-        await self._keep(url, r)
+            raise NoAnswer(f"answered HTTP {r.status_code}", status=r.status_code)
+        if conditional:
+            await self._keep(url, r)
         return Answer(url, r.status_code, r.text, {k.lower(): v for k, v in r.headers.items()}, False, via)
