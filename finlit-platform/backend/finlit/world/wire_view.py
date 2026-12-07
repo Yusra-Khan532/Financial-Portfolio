@@ -48,7 +48,7 @@ WITH pick AS (
     SELECT i.*, s.name AS source_name, s.attribution, s.region AS source_region, s.homepage,
            row_number() OVER (PARTITION BY i.source_id ORDER BY i.published_at DESC, i.id DESC) AS nth
     FROM news_items i JOIN world_sources s ON s.id = i.source_id
-    WHERE NOT i.tip_flag AND i.display_class = 'headline' AND s.status <> 'retired'
+    WHERE NOT i.tip_flag AND i.display_class = 'headline' AND s.status <> 'retired' AND i.kind <> 'media'
       AND ($1::text[] IS NULL OR s.region = ANY($1::text[]))
       AND ($2::text IS NULL OR i.kind = $2)
       AND ($3::text IS NULL OR i.source_id = $3)

@@ -4,12 +4,14 @@
 // (each topic with its backup chain; a source opens in place) or as one sortable table. The filters live in the address, so a view can be shared
 // and Back works. Side column: what the states mean, How FinLit uses AI, Report a problem. Data: lib/world.ts (backend finlit/world/api.py,
 // topics finlit/world/topics.py). Pieces: components/world/SourcesParts.tsx; Part 5 (task #579) puts the coverage-and-tone strip
-// (components/world/CoverageStrip.tsx) inside the topic "How widely a story is covered". Styles: styles/world.css (every class starts with wd-).
+// (components/world/CoverageStrip.tsx) inside the topic "How widely a story is covered"; Part 4 (task #587) adds "Stories in the news"
+// (components/world/StoriesLatest.tsx) under the wire. Styles: styles/world.css (every class starts with wd-).
 import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { CoverageStrip } from "../components/world/CoverageStrip";
 import { CoverageMap, Glance, HowItWorks, Legend, SourceTable, TopicCard } from "../components/world/SourcesParts";
+import { StoriesLatest } from "../components/world/StoriesLatest";
 import { WireLatest } from "../components/world/WireLatest";
 import { COMPANY } from "../content/site";
 import { useDocTitle } from "../lib/title";
@@ -135,6 +137,7 @@ export function WorldSourcesPage() {
             <div className="wd-main">
               <HowItWorks />
               <WireLatest />{/* Part 3 (task #578): shown only while the desk is open to the reader */}
+              <StoriesLatest />{/* Part 4 (task #587): the same */}
               {areas.length > 0 && <CoverageMap areas={areas} cells={cells} area={f.area} band={f.band}
                 onPick={(area: string, band: BandId) => { const same = f.area === area && f.band === band; set({ area: same ? "" : area, region: same ? "" : band }); if (!same) jump("wd-explore"); }} />}
               {explore}
