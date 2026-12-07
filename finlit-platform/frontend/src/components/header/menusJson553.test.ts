@@ -19,7 +19,7 @@ const ROUTE: Record<string, string> = {
   "Insights & blog": "/blog",   // no address in the json ("no page yet: give it a URL or drop it"): /blog, always listed (founder, 6 Dec 2026)
 };
 /** Pages added to the site after the json was written, each by its own task: they are in the menus but not in the json (checked on their own below). */
-const AFTER_JSON = new Set(["SIP Pulse", "Global Desk sources"]);   // task #550 (6 Dec 2026); task #568 (7 Dec 2026)
+const AFTER_JSON = new Set(["SIP Pulse", "Global Desk sources", "FinLit gauges"]);   // task #550 (6 Dec 2026); task #568 (7 Dec 2026); task #581 (7 Dec 2026)
 
 describe("task #553: the header menus are header-menus.json's", () => {
   it("the same seven menus, in the same order, with the same names, one-liners and panel widths", () => {
@@ -58,14 +58,17 @@ describe("task #553: the header menus are header-menus.json's", () => {
     expect(isNew(sip, Date.parse("2026-12-06T12:00:00+05:30"))).toBe(true);
     expect(isNew(sip, Date.parse("2026-12-21T12:00:00+05:30"))).toBe(false);
   });
-  it("task #568's Global Desk sources, added after the json, is the Markets group's last row (so in the phone menu too), at /world/sources, New for 14 days from 7 Dec", () => {
+  it("task #568's Global Desk sources, added after the json, ends the Markets group (so in the phone menu too) with task #581's FinLit gauges after it, New for 14 days from 7 Dec", () => {
     const mk = site("markets").cols.flat().flatMap((g) => g.items);
-    expect(mk.map((it) => it.label)).toEqual(["Markets today", "Market events & index", "FII & DII flows", "India economy", "Global Desk sources"]);
+    expect(mk.map((it) => it.label)).toEqual(["Markets today", "Market events & index", "FII & DII flows", "India economy", "Global Desk sources", "FinLit gauges"]);   // task #581 adds the gauges after it
     const gd = mk.find((it) => it.label === "Global Desk sources")!;
     expect([gd.to, gd.icon, !!gd.gold]).toEqual(["/world/sources", "globe", false]);
     expect(gd.sub).toBe("Where FinLit's world news and market data come from, and how often each is read");
     expect(isNew(gd, Date.parse("2026-12-07T12:00:00+05:30"))).toBe(true);
     expect(isNew(gd, Date.parse("2026-12-22T12:00:00+05:30"))).toBe(false);
+    const fg = mk.find((it) => it.label === "FinLit gauges")!;   // task #581 (Global Desk Part 26): the one line next to Global Desk sources
+    expect([fg.to, fg.icon, !!fg.gold]).toEqual(["/world/gauges", "gauge", false]);
+    expect(isNew(fg, Date.parse("2026-12-07T12:00:00+05:30"))).toBe(true);
   });
   it("New follows the site's 14-day rule (lib/nav isNew), not the json's flags: on the pack's date the json's New rows are new", () => {
     const packDay = Date.parse("2026-12-06T12:00:00+05:30");

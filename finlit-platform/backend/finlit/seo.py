@@ -97,6 +97,9 @@ PUBLIC: Dict[str, Page] = {
     # Global Desk Part 0 (task #556, docs/WORLD.md): every source the Global Desk reads, with its credit line, the AI note and Report a problem
     "world/sources": Page("Global Desk Sources: World News and Market Data | FinLit", "Every source behind FinLit's Global Desk: central banks, exchanges, news coverage and world market data, how often each is read, its limits and its credit line.",
                           "Global Desk sources", "Every source behind FinLit's Global Desk, with what it is used for, how often it is read, its limits and the credit shown with its data. Information only, not investment advice.", "Global Desk sources"),
+    # Global Desk Part 26 (task #581, docs/WORLD.md D45-D48): the gauges FinLit works out from public sources, each with its inputs and method
+    "world/gauges": Page("FinLit Gauges: Overnight India, Dollar, Import Prices, Shipping | FinLit", "Gauges FinLit works out from public sources: the overnight India signal, Indian ADR premium, the dollar gauge, India's import basket, shipping-lane stress and Nifty 50 realised volatility, each with its inputs.",
+                         "FinLit gauges", "Gauges FinLit works out itself from public sources, each with its as-of date, its sources and the day's inputs worked through. Information only, not investment advice.", "FinLit gauges"),
     "documents": Page("Company Documents: Annual Reports and Filings | FinLit", "Annual reports, presentations and filings of listed Indian companies, collected in one place.", "Company documents", "Annual reports, presentations and filings.", "Documents"),
     # task #470 (28 Nov 2026): the filings, news and presentations with their filters and the Sentiment analysis, moved out of the company report;
     # /timeline/<SYMBOL> is one company's timeline (PARAM_PREFIXES)

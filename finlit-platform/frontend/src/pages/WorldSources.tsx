@@ -5,7 +5,7 @@
 // and Back works. Side column: what the states mean, How FinLit uses AI, Report a problem. Data: lib/world.ts (backend finlit/world/api.py,
 // topics finlit/world/topics.py). Pieces: components/world/SourcesParts.tsx. Styles: styles/world.css (every class starts with wd-).
 import { useMemo } from "react";
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { CoverageMap, Glance, HowItWorks, Legend, SourceTable, TopicCard } from "../components/world/SourcesParts";
 import { COMPANY } from "../content/site";
@@ -136,6 +136,11 @@ export function WorldSourcesPage() {
             </div>
             <aside className="wd-side">
               <Legend />
+              <section className="card wd-box" aria-labelledby="wd-gg-h">{/* Part 26 (task #581) */}
+                <h2 id="wd-gg-h">FinLit gauges</h2>
+                <p>Gauges FinLit works out itself from these sources: overnight India, the dollar, import prices, shipping lanes and Nifty volatility, each with its inputs.</p>
+                <Link className="wd-mail" to="/world/gauges">See the gauges</Link>
+              </section>
               <section className="card wd-box" aria-labelledby="wd-ai-h">
                 <h2 id="wd-ai-h">How FinLit uses AI</h2>
                 <p>{q.data?.aiNote || "Rules and FinLit's own data come first. Any AI-written line is labelled, its numbers come from FinLit's database, and it is checked against FinLit's no-advice word list before it is shown."}</p>
