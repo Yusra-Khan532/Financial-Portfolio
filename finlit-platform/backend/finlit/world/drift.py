@@ -32,7 +32,7 @@ async def check(include_planned: bool = False) -> List[Dict[str, Any]]:
             try:
                 items = await adapter_for(r).collect(http, r)
                 newest = max(i.as_of for i in items)
-                age_h = (now - newest).total_seconds() / 3600
+                age_h = register.age_h(r, newest, now)    # weekend hours do not count for a business-day source
                 out.append({"id": r["id"], "status": r["status"], "ok": True, "items": len(items), "newest": newest.isoformat(timespec="minutes"),
                             "note": "" if age_h <= r["max_age_h"] else f"newest item {age_h:.0f} h old (stale after {r['max_age_h']} h)"})
             except Exception as e:
