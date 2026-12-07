@@ -1308,6 +1308,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_wm.add_argument("--max-minutes", type=float, default=2.0, help="the fetch's deadline: nothing more is asked after this long, what came is stored (each request has 15 s)")
     p_wg = sub.add_parser("refresh-world-gauges", help="every hour: FinLit-computed gauges (Global Desk Part 26, world/gauges.py): reads the inputs that are due (Yahoo Finance every run; ECB, Bank of England, Bank of Japan, IMF PortWatch and Drewry twice a day; the World Bank Pink Sheet once a day) into world_quotes_daily, then works out every gauge with its inputs into world_gauges (docs/WORLD.md Part 26)")
     p_wg.add_argument("--max-minutes", type=float, default=3.0, help="the fetch's deadline: nothing more is asked after this long, what came is stored and the gauges are worked out")
+    p_wc = sub.add_parser("refresh-world-calendar", help="twice a day and in each release's 35-minute window: the Global Desk's economic calendar (econ_events): Nasdaq's economic calendar, the Fed, ECB and Bank of Japan meeting pages, the Cleveland Fed's inflation nowcast (world/calendar.py; docs/WORLD.md Part 8)")
+    p_wc.add_argument("--max-minutes", type=float, default=3.0, help="nothing more is asked after this long; what came is stored")
+    p_wc.add_argument("--full", action="store_true", help="do the full read now (Nasdaq's 15 days, the meeting pages and the nowcast when they are due)")
     sub.add_parser("refresh-lab-oi-flow", help="every 3 minutes in market hours: the Trading Lab's OI Flow snapshot of each index's nearest-expiry option chain (site-wide chain turns; lab/oiflow.py)")
     p_ls = sub.add_parser("refresh-lab-scanner", help="weekday evenings, after the day's candles: which NSE stocks' latest daily bar matches each of the Trading Lab's 23 fixed rules (lab/scanner.py; stored candles only)")
     p_ls.add_argument("--max-minutes", type=float, default=12.0, help="no new batch of stocks after this long; the result says it stopped early, after how many of how many")
@@ -1687,6 +1690,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
             await record_run(store, args.cmd, result)
             print({k: v for k, v in result.items() if k != "why"})
+            return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-calendar":
+            from .world import calendar as world_calendar
+            from .mf import record_run
+            try:
+                result = await world_calendar.refresh(store, max_minutes=args.max_minutes, full=True if args.full else None)
+            except Exception as e:      # the database itself: a source not answering is recorded on its register row, never an exception
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
         if args.cmd == "refresh-world-entities":
             from .world import entities_job as world_entities_job

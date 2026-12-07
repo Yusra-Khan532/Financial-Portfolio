@@ -1,0 +1,454 @@
+{
+"data": {
+"asOf": "Sun, Dec 6, 2026",
+"headers": {
+"gmt": "Time",
+"country": "Country",
+"eventName": "Event",
+"actual": "Actual",
+"consensus": "Consensus",
+"previous": "Previous",
+"description": "Description"
+},
+"rows": [
+{
+"gmt": "24H",
+"country": "India",
+"eventName": "HSBC India Services PMI",
+"actual": "56.0",
+"consensus": "55.3",
+"previous": "55.8"
+},
+{
+"gmt": "24H",
+"country": "India",
+"eventName": "HSBC Manufacturing & Services PMI",
+"actual": "56.60",
+"consensus": "56.30",
+"previous": "56.20"
+},
+{
+"gmt": "01:00",
+"country": "Russia",
+"eventName": "S&P Global Services PMI",
+"actual": "49.2",
+"consensus": " ",
+"previous": "50.1"
+},
+{
+"gmt": "02:15",
+"country": "South Africa",
+"eventName": "S&P Global Manufacturing PMI",
+"actual": "48.8",
+"consensus": " ",
+"previous": "49.0"
+},
+{
+"gmt": "03:15",
+"country": "Spain",
+"eventName": "HCOB Spain Services PMI",
+"actual": "51.5",
+"consensus": "56.1",
+"previous": "57.2"
+},
+{
+"gmt": "03:45",
+"country": "Italy",
+"eventName": "HCOB Italy Composite PMI",
+"actual": "49.2",
+"consensus": " ",
+"previous": "50.8"
+},
+{
+"gmt": "03:45",
+"country": "Italy",
+"eventName": "HCOB Italy Services PMI",
+"actual": "49.1",
+"consensus": "51.8",
+"previous": "52.0"
+},
+{
+"gmt": "03:50",
+"country": "France",
+"eventName": "HCOB France Composite PMI",
+"actual": "47.1",
+"consensus": "46.2",
+"previous": "46.6"
+},
+{
+"gmt": "03:50",
+"country": "France",
+"eventName": "HCOB France Services PMI",
+"actual": "47.7",
+"consensus": "46.6",
+"previous": "46.2"
+},
+{
+"gmt": "03:55",
+"country": "Germany",
+"eventName": "HCOB Germany Composite PMI",
+"actual": "55.9",
+"consensus": "55.0",
+"previous": "53.4"
+},
+{
+"gmt": "03:55",
+"country": "Germany",
+"eventName": "HCOB Germany Services PMI",
+"actual": "55.1",
+"consensus": "54.0",
+"previous": "52.5"
+},
+{
+"gmt": "04:00",
+"country": "Russia",
+"eventName": "Russian Forex Intervention",
+"actual": "176.5B",
+"consensus": " ",
+"previous": "312.6B"
+},
+{
+"gmt": "04:00",
+"country": "Euro Zone",
+"eventName": "ECB President Lagarde Speaks",
+"actual": "&nbsp;",
+"consensus": " ",
+"previous": "&nbsp;"
+},
+{
+"gmt": "04:00",
+"country": "Euro Zone",
+"eventName": "HCOB Eurozone Composite PMI",
+"actual": "51.9",
+"consensus": "51.7",
+"previous": "51.7"
+},
+{
+"gmt": "04:00",
+"country": "Euro Zone",
+"eventName": "HCOB Eurozone Services PMI",
+"actual": "51.4",
+"consensus": "51.2",
+"previous": "51.4"
+},
+{
+"gmt": "04:00",
+"country": "South Africa",
+"eventName": "Current Account",
+"actual": "-1.5B",
+"consensus": " ",
+"previous": "-217.2B"
+},
+{
+"gmt": "04:00",
+"country": "South Africa",
+"eventName": "Current Account % of GDP",
+"actual": "0.00%",
+"consensus": " ",
+"previous": "-2.60%"
+},
+{
+"gmt": "04:30",
+"country": "United Kingdom",
+"eventName": "S&P Global Composite PMI",
+"actual": "53.4",
+"consensus": "52.3",
+"previous": "52.9"
+},
+{
+"gmt": "04:30",
+"country": "United Kingdom",
+"eventName": "S&P Global Services PMI",
+"actual": "53.3",
+"consensus": "52.0",
+"previous": "52.8"
+},
+{
+"gmt": "05:00",
+"country": "Euro Zone",
+"eventName": "PPI",
+"actual": "1.7%",
+"consensus": "1.5%",
+"previous": "2.6%"
+},
+{
+"gmt": "05:00",
+"country": "Euro Zone",
+"eventName": "PPI",
+"actual": "13.1%",
+"consensus": "12.6%",
+"previous": "11.2%"
+},
+{
+"gmt": "05:30",
+"country": "United States",
+"eventName": "Challenger Job Cuts",
+"actual": "5.6%",
+"consensus": " ",
+"previous": "-71.3%"
+},
+{
+"gmt": "05:30",
+"country": "United States",
+"eventName": "Challenger Job Cuts",
+"actual": "75.321K",
+"consensus": " ",
+"previous": "43.994K"
+},
+{
+"gmt": "07:00",
+"country": "Brazil",
+"eventName": "Industrial Production",
+"actual": "-2.8%",
+"consensus": "-1.8%",
+"previous": "-2.6%"
+},
+{
+"gmt": "07:00",
+"country": "Brazil",
+"eventName": "Industrial Production",
+"actual": "-0.2%",
+"consensus": "0.5%",
+"previous": "-0.9%"
+},
+{
+"gmt": "08:00",
+"country": "Brazil",
+"eventName": "S&P Global Composite PMI",
+"actual": "45.5",
+"consensus": " ",
+"previous": "44.4"
+},
+{
+"gmt": "08:00",
+"country": "Brazil",
+"eventName": "S&P Global Services PMI",
+"actual": "46.8",
+"consensus": " ",
+"previous": "44.5"
+},
+{
+"gmt": "08:00",
+"country": "Russia",
+"eventName": "Central Bank reserves (USD)",
+"actual": "678.1B",
+"consensus": " ",
+"previous": "699.4B"
+},
+{
+"gmt": "08:15",
+"country": "Canada",
+"eventName": "Reserve Assets Total",
+"actual": "123.5B",
+"consensus": " ",
+"previous": "126.2B"
+},
+{
+"gmt": "08:30",
+"country": "United States",
+"eventName": "Continuing Jobless Claims",
+"actual": "1,730K",
+"consensus": "1,720K",
+"previous": "1,686K"
+},
+{
+"gmt": "08:30",
+"country": "United States",
+"eventName": "Initial Jobless Claims",
+"actual": "181K",
+"consensus": "192K",
+"previous": "191K"
+},
+{
+"gmt": "08:30",
+"country": "United States",
+"eventName": "Jobless Claims 4-Week Avg.",
+"actual": "194.00K",
+"consensus": " ",
+"previous": "196.50K"
+},
+{
+"gmt": "08:30",
+"country": "Canada",
+"eventName": "Labor Productivity",
+"actual": "-0.6%",
+"consensus": "-0.3%",
+"previous": "1.2%"
+},
+{
+"gmt": "09:30",
+"country": "Canada",
+"eventName": "S&P Global Services PMI",
+"actual": "47.70",
+"consensus": " ",
+"previous": "48.10"
+},
+{
+"gmt": "09:45",
+"country": "United States",
+"eventName": "S&P Global Composite PMI",
+"actual": "53.7",
+"consensus": "54.6",
+"previous": "55.9"
+},
+{
+"gmt": "09:45",
+"country": "United States",
+"eventName": "S&P Global Services PMI",
+"actual": "53.8",
+"consensus": "54.7",
+"previous": "56.1"
+},
+{
+"gmt": "10:00",
+"country": "United States",
+"eventName": "Durables Excluding Defense",
+"actual": "0.4%",
+"consensus": " ",
+"previous": "0.4%"
+},
+{
+"gmt": "10:00",
+"country": "United States",
+"eventName": "Durables Excluding Transport",
+"actual": "0.5%",
+"consensus": "0.5%",
+"previous": "0.5%"
+},
+{
+"gmt": "10:00",
+"country": "United States",
+"eventName": "Factory Orders",
+"actual": "1.0%",
+"consensus": "0.4%",
+"previous": "2.0%"
+},
+{
+"gmt": "10:00",
+"country": "United States",
+"eventName": "Factory orders ex transportation",
+"actual": "1.3%",
+"consensus": " ",
+"previous": "1.4%"
+},
+{
+"gmt": "10:00",
+"country": "United States",
+"eventName": "ISM Non-Manufacturing Business Activity",
+"actual": "59.4",
+"consensus": " ",
+"previous": "53.8"
+},
+{
+"gmt": "10:00",
+"country": "United States",
+"eventName": "ISM Non-Manufacturing Employment",
+"actual": "48.9",
+"consensus": "51.4",
+"previous": "51.4"
+},
+{
+"gmt": "10:00",
+"country": "United States",
+"eventName": "ISM Non-Manufacturing New Orders",
+"actual": "61.9",
+"consensus": "56.1",
+"previous": "55.9"
+},
+{
+"gmt": "10:00",
+"country": "United States",
+"eventName": "ISM Non-Manufacturing PMI",
+"actual": "55.8",
+"consensus": "54.6",
+"previous": "54.5"
+},
+{
+"gmt": "10:00",
+"country": "United States",
+"eventName": "ISM Non-Manufacturing Prices",
+"actual": "68.5",
+"consensus": "70.8",
+"previous": "73.0"
+},
+{
+"gmt": "10:30",
+"country": "United States",
+"eventName": "Natural Gas Storage",
+"actual": "-24B",
+"consensus": "-22B",
+"previous": "-24B"
+},
+{
+"gmt": "11:30",
+"country": "United States",
+"eventName": "4-Week Bill Auction",
+"actual": "4.100%",
+"consensus": " ",
+"previous": "4.115%"
+},
+{
+"gmt": "11:30",
+"country": "United States",
+"eventName": "8-Week Bill Auction",
+"actual": "4.160%",
+"consensus": " ",
+"previous": "4.120%"
+},
+{
+"gmt": "16:30",
+"country": "United States",
+"eventName": "Fed's Balance Sheet",
+"actual": "6,738B",
+"consensus": " ",
+"previous": "6,732B"
+},
+{
+"gmt": "16:30",
+"country": "United States",
+"eventName": "Reserve Balances with Federal Reserve Banks",
+"actual": "2.911T",
+"consensus": " ",
+"previous": "2.928T"
+},
+{
+"gmt": "19:30",
+"country": "Germany",
+"eventName": "German Buba President Nagel Speaks",
+"actual": "&nbsp;",
+"consensus": " ",
+"previous": "&nbsp;"
+},
+{
+"gmt": "23:30",
+"country": "India",
+"eventName": "Cash Reserve Ratio",
+"actual": "3.00%",
+"consensus": "3.00%",
+"previous": "3.00%"
+},
+{
+"gmt": "23:30",
+"country": "India",
+"eventName": "Interest Rate Decision",
+"actual": "6.00%",
+"consensus": "5.75%",
+"previous": "5.50%"
+},
+{
+"gmt": "23:30",
+"country": "India",
+"eventName": "Reverse REPO Rate",
+"actual": "3.35%",
+"consensus": " ",
+"previous": "3.35%"
+}
+]
+},
+"message": null,
+"status": {
+"rCode": 200,
+"bCodeMessage": null,
+"developerMessage": null
+}
+}
