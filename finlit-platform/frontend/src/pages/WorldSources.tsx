@@ -10,6 +10,7 @@ import { useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { CoverageStrip } from "../components/world/CoverageStrip";
 import { CoverageMap, Glance, HowItWorks, Legend, SourceTable, TopicCard } from "../components/world/SourcesParts";
+import { WireLatest } from "../components/world/WireLatest";
 import { COMPANY } from "../content/site";
 import { useDocTitle } from "../lib/title";
 import { BANDS, bandOf, coverage, isLive, sourceMatches, topicsOf, useWorldSources, type BandId, type SourceFilter, type WorldSource, type WorldTopic } from "../lib/world";
@@ -133,6 +134,7 @@ export function WorldSourcesPage() {
           <div className="wd-grid">
             <div className="wd-main">
               <HowItWorks />
+              <WireLatest />{/* Part 3 (task #578): shown only while the desk is open to the reader */}
               {areas.length > 0 && <CoverageMap areas={areas} cells={cells} area={f.area} band={f.band}
                 onPick={(area: string, band: BandId) => { const same = f.area === area && f.band === band; set({ area: same ? "" : area, region: same ? "" : band }); if (!same) jump("wd-explore"); }} />}
               {explore}

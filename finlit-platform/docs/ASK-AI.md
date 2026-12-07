@@ -19,7 +19,7 @@ The month is the calendar month in India; the count renews on the 1st. An admini
    migration 107), then streams the answer as Server-Sent Events: `meta` (questions left), `status` ("Reading the ratios (TCS)"), `relation` (task #349 PR 4: how the member is linked to the company, right after `meta`), `since` (task #349 PR 3: what changed since the member last asked, before the words), `text` (the words as
    they are written), `replace` (an answer withdrawn as advice-like, or `""` to clear the words written before a tool round), `ping` (a keep-alive
    after 10 s of quiet), `done` (the disclaimer) or `error`. A stream that ends with neither `done` nor `error` is shown as interrupted (task #349).
-3. `ask/service.py` runs Claude (the Console's Claude model, else `ASK_MODEL`, default `claude-sonnet-5-5`) with 37 read-only tools (`ask/tools.py`; task #349 PR 5 added Sector Pulse and Sector Rotation) and the web search: the company
+3. `ask/service.py` runs Claude (the Console's Claude model, else `ASK_MODEL`, default `claude-sonnet-5-5`) with 44 read-only tools (`ask/tools.py`; task #349 PR 5 added Sector Pulse and Sector Rotation, task #562 their history and FPI flows by sector) and the web search: the company
    page tools, the page tools of `ask/pages.py`, the FinLit MCP tools (quotes, statements, ratios, shareholding, price history, FinLit Prism, results,
    results calendar, screener, market overview, FII/DII flows, IPOs, funds, ETFs, data freshness) and the member's own Equity portfolio, mutual funds
    and watchlists.
@@ -557,6 +557,27 @@ The PDF "Finance and Economics Question Bank" (596 questions in 26 buckets, 10 i
   empty except the PDF's examples: experts write the static ones and live ones are retrieved at build time with their date. Fine-tuning was not run:
   OpenAI's supervised fine-tuning is closed to new users (existing eligible accounts until 15 Dec 2026), and there are no expert gold answers yet.
 - Tests: `backend/tests/test_ask_538.py`, `frontend/src/components/AnswerText538.test.tsx`, `frontend/src/components/admin/AnswerCheck538.test.tsx`.
+
+## Sector Pulse history and sector flows (task #562, 6 Dec 2026)
+
+The 6 Dec head-to-head prompt T1 ("Which NSE sectors shifted from weak to broad-based strength during November 2026? Was the move FII- or DII-led?")
+failed: the AI read only today's Sector Pulse. A third sector tool, `get_sector_history(show, month? | start? end?, slug?)`
+(`backend/finlit/ask/sector_turns.py`, listed right after `get_sector_rotation`), reads three routes in-process as the member:
+
+| Reads | Gives |
+|---|---|
+| `/api/sector-history?show=` (Gold and Platinum, like the page) | each group's state at every week close of the window (Washout, Fading, Neutral, Thrust C, Thrust CAP, Confirmed) and at the close before it, with how many of every 100 stocks were above their near-term trend; every shift into broad strength (Confirmed or a broad rebound) with its first day, the state before and whether the group was weak (Washout or Fading) in the 20 sessions before; weeks with no stored session, with the reason |
+| `/api/flows/sectors` (NSDL fortnightly, docs/FLOWS.md) | for each shift: the fortnight that holds its first day and the one before, FPIs' net equity investment in that sector (Rs crore, US$ million, % of their holdings); every fortnight of the window plus the run-up, each sector's figure, or the reason it is missing |
+| `/api/flows` (the FII & DII page's daily figures) | the market-wide FII and DII net over the same fortnight (all sectors together, cash market), each total with its first and last session and the flows page's own label (`basis`, task #564: sessions, trade dates, cash market, how many from NSE provisional or NSDL) |
+
+- `diiBySector` always says that DII flows by sector are not published, and `unexplained` says the part of each move not explained by
+  FPI flows cannot be split by sector. The notes tell the model to call a move FII-led only when FPIs were net buyers of that sector in that
+  fortnight, and never DII-led by sector. `fpiBasis` (NSDL's sector report: net equity investment, all routes, the fortnight's dates) and each market-wide
+  total's `basis` let the answer name each figure's source, basis and dates, as the head-to-head check asks.
+- Default window: the last 8 weeks; `month` = YYYY-MM. The Industries view maps each industry to its NSE sector for the flows.
+- A plan without Sector Pulse still gets the flows, with the reason the history is missing. Routing: sector questions list it third
+  (`routing.ROUTES["sectors"]`, `SECTOR_FINLIT`); the answer links Sector Pulse and FII & DII flows.
+- Tests: `backend/tests/test_ask_sector_turns.py` (T1 end to end through a fake gateway, N3's 3 Dec turn, a locked plan, missing flows).
 
 ## Index prices and the risk engine (task #563, 6 Dec 2026)
 

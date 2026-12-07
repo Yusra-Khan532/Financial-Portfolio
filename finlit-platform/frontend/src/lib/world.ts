@@ -27,6 +27,24 @@ export const useWorldStatus = () => useQuery<WorldStatus, ApiError>({
   queryKey: ["world", "status"], queryFn: () => apiGet<WorldStatus>("/api/world/status"), staleTime: 60_000,
 });
 
+/** Part 3 (task #578): one item of the official wire (backend finlit/world/wire_view.py). summary is FinLit's own one-line summary, only where the AI
+ * router gave one that passed its checks, with its label; otherwise facts is the line shown. dateOnly: the publisher gave a date, not a time. */
+export interface WireItem {
+  id: number; title: string; url: string; kind: string; kindLabel: string;
+  source: { id: string; name: string; credit: string; region: string };
+  publishedAt: string; dateOnly: boolean; when: string;
+  summary: { text: string; label: string } | null; facts: string;
+  entities: { id: string; name: string; kind: string }[];
+}
+export interface WireLatest {
+  items: WireItem[]; count: number; filters: { region: string | null; kind: string; source: string | null; limit: number };
+  sources: { inUse: number; answered24h: number; lastRead: string | null }; note: string; asOf: string;
+}
+/** The newest items of the official wire; asked only while the desk is open to this reader (the route answers 404 otherwise). */
+export const useWorldWire = (enabled: boolean, limit = 8) => useQuery<WireLatest, ApiError>({
+  queryKey: ["world", "wire", limit], queryFn: () => apiGet<WireLatest>(`/api/world/wire?limit=${limit}`), staleTime: 60_000, enabled,
+});
+
 /** What a reader is told about a source's state, in plain words. */
 export function healthText(s: Pick<WorldSource, "health" | "status">): { label: string; tone: "ok" | "warn" | "bad" | "idle" } {
   switch (s.health) {

@@ -13,7 +13,8 @@ again from priority 1, the primary takes over again on the first run after it re
 The group's state goes in world_groups: which source serves it, since when, the items it gave (each with its source_id), and what was tried.
 If nothing answers, the last items stay (with their own times), and the note says nothing answered.
 
-run_due() is the `world-sources` job (worker command refresh-world-sources): every group with an active source that has an adapter, when the
+run_due() is the `world-sources` job (worker command refresh-world-sources): every group with an active source that has an adapter (except the
+wire groups, which the world-wire job reads source by source since Part 3, world/wire.py), when the
 group's shortest refresh interval has passed; it stops starting groups after --max-minutes. A source failing is recorded, never a failed run.
 """
 from __future__ import annotations
@@ -131,6 +132,8 @@ async def due_groups(store, now: Optional[datetime] = None, everything: bool = F
         checked = {r["grp"]: r["checked_at"] for r in await conn.fetch("SELECT grp, checked_at FROM world_groups")}
     every: Dict[str, int] = {}
     for r in rows:
+        if register.is_wire(r):        # Part 3: the world-wire job reads every wire source on its own pace (world/wire.py, D33)
+            continue
         if adapter_for(r) is not None:
             every[r["grp"]] = min(every.get(r["grp"], 10 ** 9), max(MIN_REFRESH_S, int(r["refresh_s"]) or MIN_REFRESH_S))
     due = []

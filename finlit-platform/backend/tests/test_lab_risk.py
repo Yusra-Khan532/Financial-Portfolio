@@ -250,27 +250,37 @@ async def _seed(app, symbol="RISKCO"):
 
 @pg
 async def test_the_route_is_for_lab_members_and_reads_the_stored_closes(app):  # noqa: F811
-    d = await _seed(app)
-    async with new_client(app) as anon:
-        assert (await anon.get("/api/lab/risk/RISKCO")).status_code == 401
-    member = await signed_in(app, "risk-member@example.com", plan="gold")
-    assert (await member.get("/api/lab/risk/RISKCO")).status_code == 403
-    admin = await admin_with_mfa(app, "risk-boss@example.com")
-    r = await admin.get("/api/lab/risk/riskco")
-    body = r.json()
-    assert r.status_code == 200 and r.headers["cache-control"] == "no-store"
-    assert body["symbol"] == "RISKCO" and body["name"] == "Risk Co Ltd" and body["asOf"] == d[-1]
-    assert body["source"]["table"] == "daily_candles" and body["source"]["closes"] == 800 and body["source"]["label"] == "Exchange daily candles (Dhan), NSE"
-    assert body["source"]["other"] == {"price_daily": {"closes": 400, "to": d[-1]}}
-    assert body["index"]["table"] == "flows_index" and body["index"]["closes"] == 799
-    assert body["beta"]["value"] == pytest.approx(1.3, rel=0.01) and body["beta"]["aligned"] == 251 and body["beta"]["onlyStock"] == 1
-    assert body["stock"]["drawdown3y"]["window"]["label"] == "3 years" and body["nifty"]["vol1y"]["window"]["returns"] == 252
-    again = await admin.get("/api/lab/risk/RISKCO")
-    assert again.content == r.content and again.headers["cache-control"] == "no-store"                   # the Redis copy
-    assert (await admin.get("/api/lab/risk/NOSUCH")).status_code == 404
-    nop = await admin.get("/api/lab/risk/NOPRICE")
-    assert nop.status_code == 404 and nop.json()["status"] == "no_prices"
-    assert (await admin.get("/api/lab/risk/bad%20sym")).status_code == 400
+    # this test owns Nifty 50's closes: another file of the same CI shard may have stored years of them (the count below is the seed's own), so
+    # they are put aside here and put back at the end, as test_lab_journal does for its window
+    async with app.state.store.pool.acquire() as conn:
+        kept = await conn.fetch("SELECT d, close FROM flows_index WHERE code = 'NIF50'")
+        await conn.execute("DELETE FROM flows_index WHERE code = 'NIF50'")
+    try:
+        d = await _seed(app)
+        async with new_client(app) as anon:
+            assert (await anon.get("/api/lab/risk/RISKCO")).status_code == 401
+        member = await signed_in(app, "risk-member@example.com", plan="gold")
+        assert (await member.get("/api/lab/risk/RISKCO")).status_code == 403
+        admin = await admin_with_mfa(app, "risk-boss@example.com")
+        r = await admin.get("/api/lab/risk/riskco")
+        body = r.json()
+        assert r.status_code == 200 and r.headers["cache-control"] == "no-store"
+        assert body["symbol"] == "RISKCO" and body["name"] == "Risk Co Ltd" and body["asOf"] == d[-1]
+        assert body["source"]["table"] == "daily_candles" and body["source"]["closes"] == 800 and body["source"]["label"] == "Exchange daily candles (Dhan), NSE"
+        assert body["source"]["other"] == {"price_daily": {"closes": 400, "to": d[-1]}}
+        assert body["index"]["table"] == "flows_index" and body["index"]["closes"] == 799
+        assert body["beta"]["value"] == pytest.approx(1.3, rel=0.01) and body["beta"]["aligned"] == 251 and body["beta"]["onlyStock"] == 1
+        assert body["stock"]["drawdown3y"]["window"]["label"] == "3 years" and body["nifty"]["vol1y"]["window"]["returns"] == 252
+        again = await admin.get("/api/lab/risk/RISKCO")
+        assert again.content == r.content and again.headers["cache-control"] == "no-store"                   # the Redis copy
+        assert (await admin.get("/api/lab/risk/NOSUCH")).status_code == 404
+        nop = await admin.get("/api/lab/risk/NOPRICE")
+        assert nop.status_code == 404 and nop.json()["status"] == "no_prices"
+        assert (await admin.get("/api/lab/risk/bad%20sym")).status_code == 400
+    finally:
+        async with app.state.store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM flows_index WHERE code = 'NIF50'")
+            await conn.executemany("INSERT INTO flows_index (code, d, close) VALUES ('NIF50', $1, $2)", [(r["d"], r["close"]) for r in kept])
 
 
 def test_the_symbol_pattern_refuses_a_trailing_newline():

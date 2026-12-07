@@ -49,7 +49,9 @@ FRED: dict[str, tuple[str, str, str, str, str, str]] = {
 }
 
 # ---- the official publishers (all free and key-less; checked from a cloud machine on 28 Nov 2026: each answered in under a second)
-UA = "FinLit (finlitventures.com) market data"
+# The product/version form (RFC 9110 10.1.5). FRED drops a request whose User-Agent has none ("FinLit (finlitventures.com) market data" got no
+# answer, from the server or a cloud machine, 7 Dec 2026), while every publisher here answers this one; tests/test_world_user_agent.py keeps it so.
+UA = "FinLit/1.0 (+https://finlitventures.com; market data)"
 REQUEST_S = 15.0        # one request, connect to last byte; a publisher that does not answer in time is not asked again this run
 DEADLINE_MIN = 2.0      # the whole run (worker --max-minutes; the job's limit is 5 minutes, tests/test_jobs_limits.py wants 3 of room)
 # The US Treasury's par yield curve, one CSV a year. Since early Dec 2026 its old download (daily-treasury-rates.csv/<year>/all?type=

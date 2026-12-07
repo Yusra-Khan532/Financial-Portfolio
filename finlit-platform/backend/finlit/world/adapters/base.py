@@ -28,7 +28,11 @@ class SourceError(Exception):
 
 
 class NoAnswer(SourceError):
-    """No answer in time, a refused connection, or an HTTP error."""
+    """No answer in time, a refused connection, or an HTTP error (`status`, when the source answered with one; Part 3's robots.txt check reads it)."""
+
+    def __init__(self, message: str = "", status: Optional[int] = None):
+        super().__init__(message)
+        self.status = status
 
 
 class BadAnswer(SourceError):
