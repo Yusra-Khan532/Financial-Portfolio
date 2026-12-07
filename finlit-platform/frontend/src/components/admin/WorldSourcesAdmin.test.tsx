@@ -15,7 +15,7 @@ const src = (o: Record<string, unknown>) => ({ id: "fed-h15", name: "Federal Res
 const VIEW = {
   asOf: iso(0), counts: { groups: 3, byJob: 1, sources: 4, withAdapter: 2, off: 0 },
   groups: [
-    { group: "rates-us", serving: "treasury-yield-curve", servingSince: iso(15), checkedAt: iso(15), newestAt: iso(60 * 50), note: "US Treasury daily par yield curve took over from fed-h15",
+    { group: "rates-us", topic: "US 2-year and 10-year yields", area: "rates", serving: "treasury-yield-curve", servingSince: iso(15), checkedAt: iso(15), newestAt: iso(60 * 50), note: "US Treasury daily par yield curve took over from fed-h15",
       tried: [{ id: "fed-h15", outcome: "failed", detail: "answered HTTP 500" }, { id: "treasury-yield-curve", outcome: "ok", detail: "2 item(s)" }],
       items: [{ source_id: "treasury-yield-curve", kind: "value", key: "us10y", title: "US 10-year Treasury yield", value: 4.94, unit: "%", as_of: iso(60 * 50), extra: { prev: 4.85 } }],
       itemCount: 2, built: true, active: true, byJob: true,
@@ -42,7 +42,7 @@ describe("Console > World sources (Part 22)", () => {
     show();
     expect(await screen.findByRole("heading", { level: 2, name: "World sources" })).toBeTruthy();
     expect(screen.getByText(/1 group\(s\) are\s+served by the world-sources job every 15 minutes; 2 of 4 sources have an adapter; 0 switched off/)).toBeTruthy();
-    const box = screen.getByRole("region", { name: "rates-us" }), g = within(box);
+    const box = screen.getByRole("region", { name: "US 2-year and 10-year yields rates-us" }), g = within(box);
     expect(box.querySelector(".wd-adm-serving")!.textContent).toMatch(/^In use: US Treasury daily par yield curve since .+ · last checked 15 min ago · US Treasury daily par yield curve took over from fed-h15$/);
     expect(g.getByText("fed-h15: failed").getAttribute("title")).toBe("answered HTTP 500");
     expect(g.getByText("treasury-yield-curve: answered")).toBeTruthy();
@@ -70,7 +70,7 @@ describe("Console > World sources (Part 22)", () => {
 
   it("switches a source off with the reason, and checks a group now", async () => {
     show();
-    const g = within(await screen.findByRole("region", { name: "rates-us" }));
+    const g = within(await screen.findByRole("region", { name: "US 2-year and 10-year yields rates-us" }));
     fireEvent.change(g.getByLabelText("Reason for a switch (kept in the audit log)"), { target: { value: "drill" } });
     fireEvent.click(g.getByRole("button", { name: "Switch off Federal Reserve H.15 data download" }));
     await waitFor(() => expect(calls).toContainEqual(["PUT", "/api/world/admin/sources/fed-h15", { enabled: false, note: "drill" }]));

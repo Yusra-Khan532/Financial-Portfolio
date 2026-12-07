@@ -27,6 +27,38 @@ COMMON = set("""indian india national state bank banks life insurance general po
 pharma chemical chemicals textile textiles sugar paper tea coal gold silver sun star new global united central union city first max money housing home
 infra infrastructure industries industrial engineering electric electricals construction realty estate investment investments services tech technologies
 software systems solutions products foods agro paints tyres motors ports airlines hotels hospital hospitals healthcare health bharat hindustan of & co""".split())
+# Task #573 (the 7 Dec live test, prompt S2): "HDFC Bank's net interest margin bridge" also read Bridge Securities (530249), because "bridge" is the
+# first word only one listed company starts with (the task #255 rule). These are ordinary words people write in questions; as a company's one-word
+# short name they count only when written with a capital letter inside a sentence ("How did Persistent do?"), never "persistent margin pressure" or
+# "margin bridge". A company's full name ("bridge securities") and its NSE symbol in capitals still match as before.
+ORDINARY = set("""accent accuracy action advanced advent affordable alkali alliance ambassador ambitious amiable anthem armour arrowhead artefact artificial
+aspire austere available avatar avenue beacon benchmark bridge brilliant broach butterfly caliber campus candour canopy career carnation celebrity channel
+charms choice chrome citadel citizen coffee command commercial committed competent complete comrade consecutive container control corona corporate cranes
+crayons crimson cryogenic cubical current decipher decorous destiny devoted diamond diffusion dollar dredging eighty elevate elixir embassy empire empower
+encash encode encompass endurance engineers enterprise entertainment equilateral esprit esquire esteem euphoria excellent explicit falcon family fascinate
+fertilizers fervent fortune foundry fourth fruition garden garment gateway gemstone generic genomic glance goblin goodluck gourmet grandma graphite gravity
+happiest harmony hemisphere heritage hercules hexagon highness highway humming hybrid identical incredible infinity inflame influx informed inland
+innovators insecticides insolation inspire integrity intense interactive interiors invigorated ironwood jungle keynote keystone knowledge lactose latent
+leading leapfrog liberty lovable luxury maestros magnanimous magnum maiden makers marathon marble marine market marvel mercantile metropolis millennium
+mobilise moving multipurpose mystic nectar network nouveau nucleus nurture oceanic omnipotent onward orchid panacea panache panorama panther patron
+peninsula pentagon peoples permanent persistent pervasive phantom photon platinum positron prestige prince priority prospect prudent prudential pulsar
+punctual purity pyramid quantum quasar radiant recode refractory regent renaissance resonance resourceful response responsive restaurant retina robust
+rubicon safari safety saffron sapphire scooters seasons service shining signature signet singer smarten snowman solitaire sovereign sparkle spectra square
+stallion stellar storage strides string studio sturdy summit switching sylvan synergy systematic thinking thrive tomorrow tourism transformers transport
+travel travels trinity triumph unified unique unison valley vantage vertex vibrant victory virtuoso waterways wealth wheels womens wonder workmates
+worldwide""".split())
+
+
+def written_as_name(question: str, word: str) -> bool:
+    """Task #573: `word` is written with a capital letter and not at the start of the question or of a sentence ("How did Persistent do?")."""
+    for m in re.finditer(r"\b" + re.escape(word) + r"\b", question or "", re.I):
+        tok = m.group(0)
+        before = (question[:m.start()]).rstrip()
+        if tok[:1].isupper() and before and before[-1] not in ".!?:;\n\"'(":
+            return True
+    return False
+
+
 _SAME = {"pharmaceutical": "pharma", "pharmaceuticals": "pharma", "and": "&"}     # words people shorten ("Sun Pharma", "Adani Ports & SEZ")
 
 
@@ -107,6 +139,8 @@ def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit:
             break
         needle = f" {key} "
         hit = (needle in exact and not loose) or ((needle in plural or needle in exact) and distinctive(key))
+        if hit and loose and key in ORDINARY and not written_as_name(question, key):     # task #573: "margin bridge" is not Bridge Securities
+            hit = False
         if hit and not any(key in t for t in taken) and sym not in found:
             found.append(sym)
             taken.append(key)

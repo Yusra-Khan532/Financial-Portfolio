@@ -32,7 +32,7 @@ from pydantic import BaseModel, Field
 
 from ..auth.routes import Ctx, admin_ctx, fail, ip_of
 from ..auth.service import audit, current
-from . import register, resolver, widgets
+from . import register, resolver, topics, widgets
 from .adapters import adapter_for
 from .adapters.http import Http
 
@@ -96,7 +96,8 @@ def public_row(r: Dict[str, Any], now: datetime, serving: Optional[set] = None) 
             "refresh": refresh_text(int(r["refresh_s"])), "delay": DELAY_LABEL.get(r["delay"], r["delay"]), "limits": r["limits"],
             "attribution": r["attribution"], "note": r["note"], "part": r["part"], "status": r["status"],
             "health": register.health(r, now) if active else ("off" if not r.get("enabled", True) else "waiting"),
-            "inUse": bool(active and serving and r["id"] in serving), "lastSuccess": _iso(r.get("last_success_at")), "newestItem": _iso(r.get("newest_item_at"))}
+            "inUse": bool(active and serving and r["id"] in serving), "lastSuccess": _iso(r.get("last_success_at")), "newestItem": _iso(r.get("newest_item_at")),
+            "topic": r.get("grp") or r.get("group"), "priority": r.get("priority")}   # task #572: the topic (fallback group) and its place in the backup chain
 
 
 def _seed_rows() -> List[Dict[str, Any]]:
@@ -109,13 +110,17 @@ async def build(store) -> Dict[str, Any]:
     try:
         async with store.pool.acquire() as conn:
             rows = [dict(r) for r in await conn.fetch("SELECT * FROM world_sources WHERE status <> 'retired' ORDER BY status = 'active' DESC, part, grp, priority, name")]
-            serving = {r["serving"] for r in await conn.fetch("SELECT serving FROM world_groups WHERE serving IS NOT NULL")}
+            served = {r["grp"]: r["serving"] for r in await conn.fetch("SELECT grp, serving FROM world_groups WHERE serving IS NOT NULL")}
     except Exception:
-        rows, serving = [], set()
+        rows, served = [], {}
+    serving = set(served.values())
     if not rows:
         rows = sorted(_seed_rows(), key=lambda r: (r["status"] != "active", r["part"], r["grp"], r["priority"], r["name"]))
     items = [public_row(r, now, serving) for r in rows]
+    # task #572: the page is organised by topic (what the desk reads) and area (the coverage map's rows); a topic's serving source must be one shown
+    shown = {i["id"] for i in items}
     return {"sources": items, "count": len(items), "active": sum(1 for i in items if i["status"] == "active"),
+            "topics": topics.topics(rows, {g: s for g, s in served.items() if s in shown}), "areas": topics.areas(),
             "aiNote": AI_NOTE, "disclaimer": DISCLAIMER, "asOf": now.isoformat()}
 
 
@@ -203,7 +208,7 @@ async def admin_view(store) -> Dict[str, Any]:
         state = {r["grp"]: dict(r) for r in await conn.fetch("SELECT * FROM world_groups")}
     groups: Dict[str, Dict[str, Any]] = {}
     for r in rows:
-        g = groups.setdefault(r["grp"], {"group": r["grp"], "sources": []})
+        g = groups.setdefault(r["grp"], {"group": r["grp"], "topic": topics.topic(r["grp"])[1], "area": topics.topic(r["grp"])[0], "sources": []})   # task #572
         g["sources"].append(_admin_source(r, now))
     out = []
     for name, g in groups.items():

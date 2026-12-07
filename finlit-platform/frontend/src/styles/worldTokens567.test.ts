@@ -1,6 +1,7 @@
-// Task #567 follow-up (seen live on 7 Dec 2026 after Part 22 shipped): world.css coloured the Sources page's state pills and the "In use now" pill
-// with --pos and --neg, which no stylesheet defines, so every pill showed in plain text colour; and the "In use now" pill floated in the middle of
-// the row. Guard: every custom property world.css reads without a fallback is defined in a site stylesheet, and the In use now pill sits at the right.
+// Task #567 follow-up (seen live on 7 Dec 2026 after Part 22 shipped): world.css coloured the Sources page's state pills with --pos and --neg,
+// which no stylesheet defines, so every pill showed in plain text colour. Guard: every custom property world.css reads without a fallback is
+// defined in a site stylesheet, and the state tones use the site's gain and loss colours. Task #572 rebuilt the page (tones wd-t-ok, wd-t-bad;
+// the Console keeps .wd-inuse).
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -21,12 +22,11 @@ describe("world.css (Global Desk pages)", () => {
     expect(used.length).toBeGreaterThan(10);
     expect([...new Set(used.filter((v) => !defined.has(v)))]).toEqual([]);
   });
-  it("working and failing pills use the site's gain and loss colours", () => {
-    expect(world).toMatch(/\.wd-state\.wd-ok \{ color: var\(--gain\)/);
-    expect(world).toMatch(/\.wd-state\.wd-bad \{ color: var\(--loss\)/);
+  it("working and failing states use the site's gain and loss colours", () => {
+    expect(world).toMatch(/\.wd-t-ok \{ color: var\(--gain\)/);
+    expect(world).toMatch(/\.wd-t-ok2 \{ color: var\(--gain\)/);
+    expect(world).toMatch(/\.wd-t-bad \{ color: var\(--loss\)/);
     expect(world).toMatch(/\.wd-inuse \{[^}]*color: var\(--gain\)/);
-  });
-  it("the In use now pill sits at the right, beside the state pill", () => {
-    expect(world).toMatch(/\.wd-src-top \.wd-inuse \{ margin-left: auto; \}/);
+    expect(world).not.toMatch(/var\(--(pos|neg)\)/);
   });
 });

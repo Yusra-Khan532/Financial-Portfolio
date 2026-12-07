@@ -15,7 +15,7 @@ type Src = { id: string; name: string; priority: number; status: "planned" | "ac
   keyEnv: string | null; keySet: boolean | null; refresh: string; delay: string; maxAgeH: number; enabled: boolean; health: SourceHealth; adapter: string | null;
   lastSuccess: string | null; lastError: string | null; lastErrorAt: string | null; lastAttempt: string | null; newestItem: string | null; items: number | null;
   failCount: number; retryAt: string | null; backoffS: number; attribution: string };
-type Group = { group: string; sources: Src[]; serving: string | null; servingSince: string | null; checkedAt: string | null; newestAt: string | null; note: string;
+type Group = { group: string; topic?: string; area?: string; sources: Src[]; serving: string | null; servingSince: string | null; checkedAt: string | null; newestAt: string | null; note: string;
   tried: Tried[]; items: Item[]; itemCount: number; built: boolean; active: boolean; byJob: boolean };
 type View = { groups: Group[]; asOf: string; counts: { groups: number; byJob: number; sources: number; withAdapter: number; off: number } };
 type Check = { group: string; serving: string | null; answered: boolean; switched: boolean; note: string };
@@ -55,7 +55,7 @@ function GroupCard({ g }: { g: Group }) {
   return (
     <section className="card acct-c wd-adm-group" aria-labelledby={`wg-${g.group}`}>
       <div className="wd-adm-head">
-        <h3 id={`wg-${g.group}`}>{g.group}</h3>
+        <h3 id={`wg-${g.group}`}>{g.topic || g.group}{g.topic && g.topic !== g.group && <code className="wd-adm-code">{g.group}</code>}</h3>   {/* task #572: the topic's plain name, its code beside it */}
         <span className="muted">{g.byJob ? "Served by the world-sources job" : g.built ? "Not in use yet (check by hand)" : "No adapter yet"}</span>
         {g.built && <button className="btn" disabled={check.isPending} onClick={() => check.mutate()}>{check.isPending ? "Checking…" : "Check now"}</button>}
       </div>
