@@ -41,6 +41,8 @@ Rules every part obeys:
 | 7 | World markets screen | M | 1b | 1, 25, 26 | To do |
 | 8 | Economic calendar and world macro tiles | M | 1b | 1, 2, 25 | To do |
 | 9 | Driver library and channel rule base | M | 1a | 2 | **Done** (task #580) |
+| 8 | Economic calendar and world macro tiles | M | 1b | 1, 2, 25 | **Done** (task #582) |
+| 9 | Driver library and channel rule base | M | 1a | 2 | To do |
 | 10 | Story impact cards v1 (rule-based): "how this reaches India" | M | 1a | 4, 9 | To do |
 | 11 | India pre-open brief and evening wrap | M | 1b | 1, 6, 8, 10, 25 | To do |
 | 12 | Quality harness, gold set and freshness monitoring | M | 1b | 3, 10, 24 | To do |
@@ -57,7 +59,7 @@ Rules every part obeys:
 | 23 | Free-quota AI router | M | 1b | 0, 22 | **Done** (task #577) |
 | 24 | Offload compute (GitHub Actions, Kaggle, optional Oracle) | M | 0 | 0 | **Done** (task #570) |
 | 25 | Widget layer (live FX, crypto, CFD indices, calendar) | S | 0 | 0, 22 | **Done** (task #571) |
-| 26 | FinLit-computed gauges (overnight India proxy, dollar gauge, import basket, shipping stress) | M | 1b | 1, 22 | To do |
+| 26 | FinLit-computed gauges (overnight India proxy, dollar gauge, import basket, shipping stress) | M | 1b | 1, 22 | **Done** (task #581) |
 
 Phase 0 (start now, nothing to sign up for): 0, 22, 24, 25, 1, 2, 3, 5, and the Lab ports below. Phase 1a, the feed: 4, 6, 9, 10. Phase 1b, markets
 and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phase 3: 19–21.
@@ -110,6 +112,14 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D42 | Sources, the publish check, seed and editor (Part 9) | Every driver card has at least two dated https sources; a rule cites the card's sources unless it carries its own; a company note always carries its own. A rule is published only when its sentence passes `finlit.wording.problems`, its target exists in NSE's lists at its level, and its channel and driver exist; anything else can be kept as a draft. The reviewed seed (`world/channel_data.py`) is written on every start only when it changed; a row an editor touched is never overwritten; every change keeps an immutable version (`driver_rule_versions`) and an audit entry | 9 |
 | D43 | Company notes and the reading (Part 9) | Company-level notes only where FinLit holds the fact (an importer, an exporter, a plant overseas, a business tied to the driver), eight to start, each with its own dated source; no stock-level statistics (world betas stay with Parts 14 and 16). A driver with a market series shows its latest close from `world_quotes_daily` (Part 1) with the change over about a month, the source, the delay and the as-of date | 9, 13, 14 |
 | D44 | Who sees it and how it is served (Part 9) | `/world/drivers` behind the `world_desk` switch for members (403 `desk_closed` and a plain "not open yet" card until the owner turns it on), always for administrators; no menu entry until Part 6 adds the World group (D11). The public routes are one library copy in Redis for 10 minutes, served private with a 60-second browser cache; a Console edit clears it at once. A card not reviewed for 180 days raises an admin bell; readers see "the FinLit team", never a reviewer's address | 6, 9 |
+| D45 | The overnight India signal (Part 26) | The move of the India funds (INDA, EPI) and five Indian ADRs (HDB, IBN, INFY, WIT, RDY) from the US open to the US close, or their latest price while New York trades, put in rupees with the rupee's move over the same hours: (close ÷ open) × (rupee at the close ÷ rupee at the open) − 1. The instruments are grouped by the Nifty 50 sector they stand for, and each group's average is weighted by that sector's share in NSE Indices' Nifty 50 factsheet of 30 Nov 2026 (financial services 39.18, IT 7.91, healthcare 4.52, the rest of the market 48.39, read by INDA and EPI); the weights are scaled to 100 over the groups that have a price. A day needs the broad group and at least 75% of the weight, else a dash with the reason. SMIN (smaller companies) is shown beside the figure, not in it. Worked out every hour while New York trades; it describes these prices, and the GIFT Nifty comparison joins when the GIFT Nifty source (D3) is read | 11, 26 |
+| D46 | The India import basket (Part 26) | Each good's monthly Pink Sheet price ÷ its 2025 average × 100, weighted by India's 2025 import bill for that good in UN Comtrade's public preview (US$ million, HS codes): crude 2709 (Brent, 138,860), gold 7108 (58,902), coal 2701 (the Australian price, 26,819), palm oil 1511 (8,309), DAP and mixed fertilisers 3105 (7,147), soybean oil 1507 (6,495), urea and nitrogen fertilisers 3102 (5,074), sunflower oil 1512 (3,460), potash 3104 (1,320). 2025 = 100; a base needs all twelve months of 2025; the weights stay fixed until a new version. The Pink Sheet is read at most every 20 hours (it is monthly) | 26 |
+| D47 | Shipping-lane stress (Part 26) | The average, over Hormuz, Bab el-Mandeb, Suez and Malacca, of how many fewer ships a day passed in the last seven days of IMF PortWatch than on an average day of 2025 (a lane needs five of the seven days; a 2025 base needs 330 days). Drewry's World Container Index (the freight price of a 40 ft box) and GDELT's shipping coverage (when Part 5 stores it) are shown beside the figure, not in it, as they measure prices and news, not ships | 5, 26 |
+| D48 | The dollar gauge, the ADR premium, realised volatility and storage (Part 26) | The dollar gauge's headline is the average US rate lead: the effective Fed funds rate minus the ECB deposit rate, the Bank of England Bank Rate and the Bank of Japan's overnight call rate, each the latest on or before the day; the Fed's broad dollar index (H.10) and its one-month change are shown beside it. The ADR premium is the average of (ADR price × rupee ÷ shares per ADR) ÷ NSE close − 1, with the ratios INFY 1, WIT 1, HDB 3, IBN 2, RDY 1 (checked against both prices on 4 Dec 2026), at least three of five. The India VIX stand-in is the Nifty 50's realised volatility: the sample standard deviation of the last 20 daily log returns × √252, labelled realised, not implied. Every gauge is stored in `world_gauges` (gauge, date, version) with its inputs and sources, so any day can be worked out again by hand; a new formula version is saved beside the old one, never over it; `world_quotes_daily` gains the class `stock` for the ADRs | 7, 11, 14, 26 |
+| D49 | Where the calendar comes from and how rows merge (Part 8) | The official meeting pages, read by the job once a week: the FOMC calendar (federalreserve.gov), the ECB's meeting calendar and the Bank of Japan's schedule; each meeting is stored at its decision time (14:00 New York, 14:15 Frankfurt, around noon Tokyo with a "no fixed time" note), in UTC, shown in IST. Dates no page gives in a form a script can read (the RBI's MPC, MoSPI, BLS, the global peers' results) are entered by FinLit's editors in Console > World calendar from the official page, one at a time or as a yearly list, each with its source and link. Nasdaq's public economic-calendar JSON gives yesterday and the next 14 days with time, actual, consensus and previous; its Time column is New York time (seen 6 Dec 2026), "24H" means the day with no time. A Nasdaq row for a meeting already held from an official page or an editor fills that row's figures (one row, not two). A value an editor entered is never replaced by a job. Every request names FinLit's reader: "FinLit/1.0 (+https://finlitventures.com; market data)". Official meetings older than 60 days are not stored | 8, 11 |
+| D50 | Importance, category and India angle (Part 8) | FinLit's own catalogue (`world/calendar_data.py`), not the source's star rating: each known release (matched by country and title) carries its importance for India (3 high, 2 medium, 1 low), category, Part 2 driver, event type and a one-line India angle that describes how it reaches India. A release the catalogue does not know is stored at importance 1 with the line "No India angle written for this release yet"; the page shows importance 2 and up by default. The countries in focus are India, the US, the euro area, the UK, Japan and China; the rest sit under "Other countries" | 8, 9, 10 |
+| D51 | The forecast cell and the surprise (Part 8) | In this order: Nasdaq's consensus; else the Cleveland Fed's inflation nowcast (US CPI and PCE); else a survey median an editor entered with its source (the RBI's Survey of Professional Forecasters for Indian rows, the Philadelphia Fed's for US ones); else a dash with its reason. Every figure shows its source and when it was read. Blank actuals and priors show a dash with the reason ("Not released yet", "A speech: no figure", "Due at 18:00 IST; Nasdaq has not shown the figure yet", "Nasdaq gave no figure for this release"). The surprise is the actual against the consensus, or against the prior when there is none, only when both are numbers in the same unit; it is described, never judged | 8, 11 |
+| D52 | The job's rhythm and the macro tiles (Part 8) | `world-calendar` makes a full read in MORNING and AFTER_CLOSE (Nasdaq's 15 days, the meeting pages once a week, the nowcast file once a day); between them its probe wakes it only while a scheduled release is in its 35-minute window with no figure yet, at most every 5 minutes, one small request for that day. A Nasdaq day that does not answer ends the Nasdaq step for that run (partial, never failed). The world macro tiles (US 10-year yield, broad dollar, Fed funds, Brent, gold, rupee) are read from Part 1's store with its sources and reasons, not fetched again. The PMI tile is built from the PMI releases Nasdaq lists (S&P Global's HSBC India, HCOB, RatingDog and US PMIs; ISM; China's NBS), its history kept from the day FinLit began reading. Fed rate odds: a link to the Atlanta Fed's Market Probability Tracker for now; the figures come with Part 26's gauges | 8, 11, 26 |
 | D53 | Where the media lane reads from (Part 4) | The `world-news` job reads every active source of the media groups (`news-india-media`: The Economic Times, Mint, The Hindu, BusinessLine, NDTV Profit; `news-global-media`: the BBC, the FT, Bloomberg, the South China Morning Post, Al Jazeera; `news-discovery`: Google News's search feeds and Currents) each at its own pace, as the wire job does (D33); the Part 22 resolver skips them. Google News (D16): 16 searches (`world/media_data.py`), India and US editions, every 30 minutes; each item names its outlet from Google's own `<source>`. Currents only when `CURRENTS_API_KEY` is set. GDELT's articles (English and translingual) come from the rows Part 5's `world-gdelt` job already streams, never a second download: a row is kept only from one of the 389 outlets FinLit lists, with a title of 20 characters or more, naming a company, central bank, public body, commodity, index or currency or one of Part 2's drivers; at most 60 English and 30 translingual rows a file, the most strongly linked first. Every request names itself with FinLit's reader (`FinLit/1.0 (+https://finlitventures.com; Global Desk)`). Stored: the headline, the address, the time, the outlet and its domain, the language; never an article's text. An address is made canonical (https, no www./m./amp., the AMP page mapped to the article, no fragment, tracking parameters dropped, query sorted, no trailing slash) and is one row; the same headline from the same outlet within 72 hours is one row. Items older than 72 hours are not stored; media items are kept 30 days unless they lead or anchor a story. A translingual item is marked translated and shows "In <language>, found through GDELT's machine translation" | 4, 5, 22 |
 | D54 | The advice filter on third-party headlines (Part 4) | Every media headline is checked when it is stored (`world/advice.py`), first match wins: Part 0's tip list (`wording.tip_reason`), the desk's own list of what Indian business feeds carry (broker's calls, "'Buy' these stocks", stock recommendations, "% upside", "is bullish on", penny and festival stocks, "maintains reduce on <company>"), then FinLit's word check (`wording.problems`) counting only the phrases that make a call or a forecast. A flagged headline is stored with `tip_flag`, its reason and its rule, never deleted on that account and never shown; it may join a story it names (to be counted) but never starts one, and the story says how many were held back ("1 tip or brokerage-call headline held back under FinLit's no-advice rule"). Tuned on the feeds of 7 Dec 2026: "upgraded missiles could reduce US bases", "retains neutral stance on rates" and "Walmart offers to buy" stay news | 4, 16 |
 | D55 | How a story is formed (Part 4) | FinLit's own clustering on the server (`world/cluster.py`, job `world-cluster` every 10 minutes), no outside service. Blocking by a 32-value MinHash of the headline words in 8 bands of 4 and by shared named entities; then, in order: near-duplicate (SimHash within 3 bits or word Jaccard 0.6); entity agreement (two shared entities: Jaccard 0.2 or headline cosine 0.80; one: Jaccard 0.34 or cosine 0.82; a commodity, index or currency counts half; a headline in another language joins on two shared entities); embedding alone (cosine 0.88 and Jaccard 0.2; bge-small, int8 ONNX, made at image build, read with onnxruntime on one thread; without it the cosine checks are skipped and the job says so). Guards: two items naming companies with none in common never join; headlines naming different calendar days never join; an item joins only within 48 hours of the story's last item and 72 of its first. An official item that joins becomes the anchor and lead; otherwise the earliest item leads. Company filings and tip headlines join only. Stories with nothing new for 72 hours are closed. Measured on the recorded feeds of 7 Dec 2026: 431 items in 2.9 s with the model | 4, 6, 10 |
@@ -474,6 +484,90 @@ guarded upload route. The runner never connects to the database and never sees a
 - **Open**: dated episodes per driver (from GDELT history through BigQuery, Part 5 and the zero-budget report), the calendar dates of related
   events (Part 8), freight and chokepoint readings (PortWatch, Part 26), stock-level evidence (Parts 14 and 16), the menu entry (Part 6) and the
   story cards that use these rules (Part 10).
+
+## Part 26: what is in place
+
+- **The formulas** (`backend/finlit/world/gauges.py`, decisions D45-D48): six pure, versioned formulas, each a function of the inputs stored with
+  it, in order of value: the overnight India signal (`overnight_india`), the Indian ADR premium in rupees (`adr_premium`), the dollar gauge
+  (`dollar`: the US rate lead over the ECB, the Bank of England and the Bank of Japan, the H.10 broad dollar index beside it), the India import
+  basket (`import_basket`, 2025 = 100), shipping-lane stress (`shipping_stress`, PortWatch against 2025, the Drewry WCI and GDELT beside it) and
+  the India VIX stand-in, the Nifty 50's realised volatility (`nifty_realised_vol`, stated as realised, not implied). A formula never fills a
+  value in: a missing or too-old input gives a dash and the reason ("Only 2 of the five ADRs have both an ADR price and an NSE close ...").
+- **The store**: migration 191 adds `world_gauges` (gauge, date, version, value, inputs as JSON, sources, computed_at); each row is enough to work
+  the day out again by hand. It also widens `world_quotes_daily`'s class to `stock` (the ADRs).
+- **The readers** (`backend/finlit/world/gauge_feeds.py`, through the adapters' paced `Http`): Yahoo's chart data for INDA, EPI, SMIN and the five
+  ADRs (daily bars, the rupee every 30 minutes for its rate at the US open and close); the ECB's deposit rate (data-api.ecb.europa.eu), the Bank
+  of England's Bank Rate (IADB), the Bank of Japan's overnight call rate (its time-series API); IMF PortWatch's daily chokepoint counts (ArcGIS);
+  the Drewry WCI headline; the World Bank Pink Sheet (monthly xlsx, unit-checked columns). The prices go into `world_quotes_daily` under the
+  source that gave them. The Nifty 50 closes come from FinLit's own `flows_index`, the NSE closes from `daily_candles`, EFFR and the H.10 index
+  from the `world-markets` job's rows.
+- **The register**: `boj-api`, `finlit-overnight-proxy`, `imf-portwatch` and `drewry-wci` are now in use; new rows `ecb-policy-rates` and
+  `boe-bank-rate` (group `rates-world-policy`, "Central bank rates abroad") and the two weight references `nse-indices-factsheet` and
+  `un-comtrade-preview` (group `reference-weights`, "Weights behind FinLit's gauges"); `topics.py` names both groups.
+- **The job** `world-gauges` (`refresh-world-gauges --max-minutes 3`; every hour, SLA 3 hours, 150 MB, priority 25; docs/JOBS.md): reads only the
+  feeds that are due (Yahoo each hour, the rates, PortWatch and Drewry twice a day, the Pink Sheet every 20 hours), skips a source switched off in
+  Console > World sources with the reason, works every gauge out for every day it has inputs for (the last 400 days) and writes only rows that
+  changed. Measured on a local copy with live sources: 9.4 s, 131 MB.
+- **Routes** (`backend/finlit/world/gauges_api.py`, public for every plan, D4): `GET /api/world/gauges` (every gauge: figure, unit, change from the
+  figure before, as-of date, "Computed by FinLit from <sources>", the method, the latest day's inputs worked through, or the reason it is blank;
+  plus the gauges not built yet; cached like `/api/global-markets`: a minute in the process, 5 minutes in Redis, cleared by the job) and
+  `GET /api/world/gauges/{id}?date=YYYY-MM-DD` (its history and one day's inputs with the sum written out).
+- **The page** `/world/gauges` ("FinLit gauges", `frontend/src/pages/WorldGauges.tsx`): one tile per gauge, two a row from 760 px. The tile
+  (`components/world/GaugeTile.tsx`, reusable; `compact` keeps the figure, as-of, credit line and method link for Part 7) shows the label, the
+  figure and its change, the as-of date, the credit line, and "How it is computed" with the latest day's sum; opened, each input, the method, the
+  sources with their credit lines and the history, where any stored day can be picked and worked out again. `/world/gauges#<id>` opens that
+  gauge's method. Linked from the Sources page's side column and the Markets menu (next to Global Desk sources, New for 14 days). Styles
+  `styles/world.css` (`wd-g-`).
+- **Not built yet, with the reason on the page**: the policy path (the Atlanta Fed tracker, FOMC projections, a T-bill path and RBI's T-bill
+  auctions have no reader yet; Part 8 brings them) and the India activity pulse (only IIP is stored; GST, power demand and vehicle sales have no
+  reader yet; Part 8).
+- **Lab branches**: nothing was ported. The import weights are the 2025 figures read from UN Comtrade's public preview by hand and fixed in the
+  formula (D46), so `lab/trade.py` is not needed for them; the GIFT Nifty functions in lab-global-nonus are left for D3.
+- **Proof**: `backend/tests/test_world_gauges.py` (gold tests with at least three hand-worked dates for each formula, the blanks and their
+  reasons, the parsers on saved answers in `tests/fixtures/world/gauges/`, the job against fake sources, a silent and a switched-off source, the
+  routes, staleness, the register and the wording), `frontend/src/pages/WorldGauges.test.tsx`, screenshots in `docs/tasks/581-checklist.md`.
+- **Open**: the GIFT Nifty comparison for the overnight signal (D3); the rupee rate from Yahoo barely moves in US hours, so the rupee part of the
+  overnight move is small; GDELT shipping coverage waits for Part 5; the policy path and the activity pulse wait for Part 8.
+
+## Part 8: what is in place
+
+- **The tables**: migration 192 (`backend/finlit/migrations/192_world_calendar.sql`) adds `econ_events` (one row per release or meeting: a
+  stable `key`, `country`, `code` and `title`, `scheduled_at` in UTC with `all_day` and a `time_note`, `importance`, `category`, `driver`,
+  `event_type`, `india_angle`; `actual`, `consensus` and `prior` as the source printed them, with `values_source` and `values_at`; the
+  forecast cell's `forecast`, `forecast_kind` (nowcast or survey), `forecast_source`, `forecast_as_of` and `forecast_url`; `source_id` and
+  `source_url` (a register row), `status` (scheduled, released, cancelled), `edited` and `updated_by`) and `econ_nowcasts` (the Cleveland Fed's
+  CPI and PCE nowcasts by target month and measure, with the day each was made).
+- **The sources** (register rows, Part 0): `nasdaq-econ-calendar`, `fomc-calendar`, `ecb-mpm-calendar`, `boj-mpm-schedule` and
+  `cleveland-fed-nowcast` in use; `rbi-mpc-schedule`, `bls-schedule` and `peer-results-ir` (new topic `calendar-peers`) entered by editors.
+- **The code**: `world/calendar_data.py` (the catalogue, D50: countries, categories, 111 release patterns with importance, driver, event type
+  and India angle, the official meetings with their local decision times, the peers, the macro tiles), `world/calendar.py` (the parsers for
+  Nasdaq's JSON, the three meeting pages and the nowcast file; New York and local times to UTC, tested across both daylight-saving changes; the
+  merge, D49; the forecast cell and blank reasons, D51; the job), `world/calendar_api.py` (the routes below).
+- **The job**: `world-calendar` (`refresh-world-calendar --max-minutes 3`; `jobs/registry.py`: priority 25, 120 MB, limit 6 minutes, MORNING and
+  AFTER_CLOSE plus the release-window probe every 5 minutes, SLA 30 hours; docs/JOBS.md; D52). Measured on the build machine: about 112 MB at
+  its peak and 18 s for a full read. A source that fails is recorded on its register row and the run is partial; the other steps carry on.
+  Freshness dataset `world_calendar` (14 hours, 30 hours late), from the last full read of Nasdaq's calendar.
+- **Routes**: `GET /api/world/calendar?from=&to=` (the events by IST day, each with its importance, category, driver link, India angle, actual,
+  forecast cell, prior, surprise, blank reasons, source and as-of; the countries found; the three tile groups; the sources' state; Redis 2
+  minutes), `GET /api/world/calendar/markers?from=&to=&min=` (high-importance events, one line each, for chart markers). Both open to everyone
+  once the `world_desk` switch is on and to administrators always (403 `desk_closed` for anyone else). Administrators:
+  `GET|POST /api/world/admin/calendar`, `PUT|DELETE /api/world/admin/calendar/{id}` (an editor's row is removed, a source's row is marked
+  cancelled) and `POST /api/world/admin/calendar/import` (a yearly list as CSV, at most 400 rows, checked first, then saved all or nothing);
+  every change audited; titles, angles and notes pass FinLit's word check.
+- **On the page**: `/world/calendar` (`frontend/src/pages/WorldCalendar.tsx`, `lib/worldCalendar.ts`, styles `styles/world-calendar.css`, prefix
+  `wdc-`), no menu entry until Part 6 (D11). Three tile groups: policy meetings (the Fed, ECB, Bank of Japan and RBI: next date in IST, last
+  decision, the Atlanta Fed odds link), business surveys (each PMI's latest reading, its change, above or below 50, a small line of the readings
+  kept, its credit) and world macro, read for India (Part 1's rows with source, delay, as-of, day and week change, the driver link
+  `/world/drivers/<code>` and the India angle). Then the calendar: filters for country, importance and category (kept in the address), a list of
+  each IST day's events (a table on desktop, cards on a phone) or a Monday-to-Sunday week, and a TradingView calendar tab (Part 25's wrapper).
+  Members see the "not open yet" card while the switch is off. Console > World calendar (`components/admin/WorldCalendarAdmin.tsx`): add or
+  edit one event, check and save a yearly list, the rows from yesterday to 13 days ahead with edit and remove or cancel.
+- **Chart markers**: `components/world/EventMarkers.tsx` places the markers route's events on a date range; it is not yet drawn on any chart.
+- **Not yet**: the Fed odds figures (Part 26); PMI history before FinLit began reading; India's activity pulse and the world factors in
+  `macro_indicator_defs`; the NY Fed Staff Nowcast and the Philadelphia Fed survey read by the job (entered by editors for now).
+- **Proof**: `backend/tests/test_world_calendar.py` (recorded answers in `tests/fixtures/world/calendar/`), `frontend/src/pages/WorldCalendar.test.tsx`,
+  `frontend/src/lib/worldCalendar.test.ts`, `frontend/src/components/admin/WorldCalendarAdmin.test.tsx`; `docs/tasks/582-checklist.md` and
+  `docs/tasks/582-shots/`.
 
 ## Lab branch triage (6 Dec 2026)
 

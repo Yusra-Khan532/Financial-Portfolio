@@ -7,7 +7,7 @@
 // (components/world/CoverageStrip.tsx) inside the topic "How widely a story is covered"; Part 4 (task #587) adds "Stories in the news"
 // (components/world/StoriesLatest.tsx) under the wire. Styles: styles/world.css (every class starts with wd-).
 import { useMemo } from "react";
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { CoverageStrip } from "../components/world/CoverageStrip";
 import { CoverageMap, Glance, HowItWorks, Legend, SourceTable, TopicCard } from "../components/world/SourcesParts";
@@ -144,6 +144,11 @@ export function WorldSourcesPage() {
             </div>
             <aside className="wd-side">
               <Legend />
+              <section className="card wd-box" aria-labelledby="wd-gg-h">{/* Part 26 (task #581) */}
+                <h2 id="wd-gg-h">FinLit gauges</h2>
+                <p>Gauges FinLit works out itself from these sources: overnight India, the dollar, import prices, shipping lanes and Nifty volatility, each with its inputs.</p>
+                <Link className="wd-mail" to="/world/gauges">See the gauges</Link>
+              </section>
               <section className="card wd-box" aria-labelledby="wd-ai-h">
                 <h2 id="wd-ai-h">How FinLit uses AI</h2>
                 <p>{q.data?.aiNote || "Rules and FinLit's own data come first. Any AI-written line is labelled, its numbers come from FinLit's database, and it is checked against FinLit's no-advice word list before it is shown."}</p>

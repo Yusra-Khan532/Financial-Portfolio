@@ -77,6 +77,9 @@ describe("task #571 (Part 25): lazy loading", () => {
     intersect();
     await new Promise((r) => setTimeout(r, 20));
     expect(script()).toBeNull();
+    const frame = screen.getByRole("button", { name: "Show live prices" }).closest(".lw-frame") as HTMLElement;
+    expect(frame.style.height).toBe("");                       // the ask grows the box: the strip's 46 px is a floor, never a cap (7 Dec 2026)
+    expect(frame.style.minHeight).toBe("46px");
     fireEvent.click(screen.getByRole("button", { name: "Show live prices" }));
     await waitFor(() => expect(script()).not.toBeNull());
     expect(sessionStorage.getItem(CONSENT_KEY)).toBe("1");

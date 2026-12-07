@@ -99,7 +99,9 @@ export function LiveWidget({ slot, height, fallback, title, timeoutMs = LOAD_TIM
   return (
     <div className="lw" data-slot={slot} data-phase={phase} ref={box}>
       {head(true)}
-      <div className="lw-frame" style={{ height }}>
+      {/* the widget's own height once it is drawn; before that the box is at least that tall and grows with its message, so on a phone the
+          ask and its button are never cut off (the 46 px strip held three lines of text and hid "Show live prices", seen live 7 Dec 2026) */}
+      <div className="lw-frame" style={phase === "ready" ? { height } : { minHeight: height }}>
         {phase !== "ready" && (q.isLoading || !w ? <p className="lw-msg" role="status">Loading the live widget settings…</p>
           : phone && !consent ? (
             <div className="lw-ask">

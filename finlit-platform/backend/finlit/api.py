@@ -519,12 +519,16 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_nj.admin)   # /api/admin/news-journal*
     from .world import api as _world
     app.include_router(_world.router)   # /api/world/*: the Global Desk (docs/WORLD.md); Part 0: the source register and the desk switch
+    from .world import gauges_api as _world_gauges
+    app.include_router(_world_gauges.router)   # /api/world/gauges: Part 26, FinLit-computed gauges (public)
     from .world import entities_api as _world_entities
     app.include_router(_world_entities.router)   # /api/world/admin/entities, aliases, mentions, taxonomy: Part 2's Console tab World names
     from .world import coverage as _world_coverage
     app.include_router(_world_coverage.router)   # /api/world/tone: Part 5, GDELT coverage and tone per driver and entity (public, Redis 5 min)
     from .world import channels_api as _world_channels
     app.include_router(_world_channels.router)   # /api/world/drivers, channels, sectors and /api/world/admin/rules*: Part 9, the driver library and its editor
+    from .world import calendar_api as _world_calendar
+    app.include_router(_world_calendar.router)   # /api/world/calendar (+ markers) and /api/world/admin/calendar: Part 8's economic calendar and macro tiles
     from .ai import api as _ai_router
     app.include_router(_ai_router.admin)   # /api/admin/ai-router*: Console > AI quotas, the free-quota AI router (Global Desk Part 23)
     from .world.offload import api as _offload

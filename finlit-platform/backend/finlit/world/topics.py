@@ -56,9 +56,11 @@ TOPICS: Dict[str, Tuple[str, str, str]] = {
     "rates-fed-funds": ("rates", "US Fed funds rate", "The overnight rate the Federal Reserve targets"),
     "india-10y": ("rates", "India 10-year bond yield", "India's benchmark government bond yield"),
     "fed-odds": ("rates", "Expected Fed rate path", "Where markets and Fed officials expect US rates to go"),
+    "rates-world-policy": ("rates", "Central bank rates abroad", "The ECB, Bank of England and Bank of Japan rates behind FinLit's dollar gauge"),
     # economy and calendar
     "calendar-official": ("economy", "Official release calendars", "When central banks and statistics offices publish next"),
     "widget-calendar": ("economy", "Live economic calendar", "Upcoming releases with forecasts and previous figures"),
+    "calendar-peers": ("economy", "Global peer results dates", "When the world's IT services and chip companies report, read for Indian IT and electronics"),
     "india-activity": ("economy", "India activity data", "Official Indian statistics, GST collections and vehicle sales"),
     "consensus-india": ("economy", "Forecasts for India", "Professional forecasters' views on India's growth and inflation"),
     "consensus": ("economy", "Forecasts for the US and the world", "What forecasters expect before a release"),
@@ -71,6 +73,7 @@ TOPICS: Dict[str, Tuple[str, str, str]] = {
     "translation": ("scenes", "Translation", "Hindi and other Indian languages, and stories written in other languages"),
     "compute-batch": ("scenes", "Heavy computing", "Statistics too heavy for the website's own server, run elsewhere at night"),
     "vector-store": ("scenes", "Story search index", "Finds earlier stories like the one in front of a reader"),
+    "reference-weights": ("scenes", "Weights behind FinLit's gauges", "The Nifty 50's sector shares and India's import bill that weight FinLit's computed gauges"),
 }
 
 AREA_IDS = [a[0] for a in AREAS]

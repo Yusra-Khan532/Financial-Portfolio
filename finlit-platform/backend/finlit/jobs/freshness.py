@@ -365,6 +365,12 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
         f["world_rates_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'us10y'")
         f["world_crude_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'brent'")
         f["world_indices_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'sp500'")
+        # Global Desk Part 8: the economic calendar's last full read of Nasdaq's calendar (macro_meta world.calendar, set only when Nasdaq answered)
+        raw = await _one(conn, "SELECT body->>'full' FROM macro_meta WHERE key = 'world.calendar'")
+        try:
+            f["world_calendar_full"] = datetime.fromisoformat(raw) if raw else None
+        except ValueError:
+            f["world_calendar_full"] = None
         # Global Desk Part 3: the last time any official wire source in use answered (world/wire.py, job world-wire)
         f["world_wire_read"] = await _one(conn, "SELECT max(last_success_at) FROM world_sources WHERE grp LIKE 'wire-%' AND status = 'active'")
         # Global Desk Part 4: the last time a media source in use answered (world/media.py, job world-news), and the last item the clusterer
@@ -515,6 +521,9 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     ds.extend(judge_world(f.get("world_rates_newest"), f.get("world_crude_newest"), now, f.get("world_indices_newest")))
     ds.append(judge_age("world_wire", "Global Desk: official wire (central banks, regulators, exchanges)", ["world-wire"], f.get("world_wire_read"),
                         now, 1.0, 3.0, "the last time an official wire source answered (world_sources)"))
+    # Part 8: a full read in MORNING and AFTER_CLOSE, so at most about 11 h apart; a day without one is stale
+    ds.append(judge_age("world_calendar", "World economic calendar (Nasdaq, Fed, ECB, BoJ)", ["world-calendar"], f.get("world_calendar_full"), now, 14.0, 30.0,
+                        "last full read of Nasdaq's economic calendar"))
     ds.append(judge_age("world_news", "Global Desk: media lane (publisher feeds, Google News, Currents)", ["world-news"], f.get("world_news_read"),
                         now, 1.0, 3.0, "the last time a media source answered (world_sources)"))
     ds.append(judge_age("world_stories", "Global Desk: stories (clustering)", ["world-cluster"], f.get("world_stories_placed"),
