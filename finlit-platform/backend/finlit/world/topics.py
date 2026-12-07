@@ -59,6 +59,7 @@ TOPICS: Dict[str, Tuple[str, str, str]] = {
     # economy and calendar
     "calendar-official": ("economy", "Official release calendars", "When central banks and statistics offices publish next"),
     "widget-calendar": ("economy", "Live economic calendar", "Upcoming releases with forecasts and previous figures"),
+    "calendar-peers": ("economy", "Global peer results dates", "When the world's IT services and chip companies report, read for Indian IT and electronics"),
     "india-activity": ("economy", "India activity data", "Official Indian statistics, GST collections and vehicle sales"),
     "consensus-india": ("economy", "Forecasts for India", "Professional forecasters' views on India's growth and inflation"),
     "consensus": ("economy", "Forecasts for the US and the world", "What forecasters expect before a release"),

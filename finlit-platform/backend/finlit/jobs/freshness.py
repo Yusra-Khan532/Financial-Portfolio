@@ -365,7 +365,13 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
         f["world_rates_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'us10y'")
         f["world_crude_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'brent'")
         f["world_indices_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'sp500'")
-        f["macro_outlook_run"] = await _one(conn, "SELECT max(finished_at) FROM macro_run_log WHERE status IN ('ok', 'partial')")
+        # Global Desk Part 8: the economic calendar's last full read of Nasdaq's calendar (macro_meta world.calendar, set only when Nasdaq answered)
+        raw = await _one(conn, "SELECT body->>'full' FROM macro_meta WHERE key = 'world.calendar'")
+        try:
+            f["world_calendar_full"] = datetime.fromisoformat(raw) if raw else None
+        except ValueError:
+            f["world_calendar_full"] = None
+        f["macro_outlook_run"] = await _one(conn,"SELECT max(finished_at) FROM macro_run_log WHERE status IN ('ok', 'partial')")
         f["flows_newest"] = await _one(conn, "SELECT max(d) FROM flows_daily")
         f["mf_nav"] = await _one(conn, "SELECT max(nav_date) FROM mf_schemes WHERE active")
         f["mf_score_run"] = await _one(conn, "SELECT max(run_date) FROM mf_scores")
@@ -506,6 +512,9 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     ds.append(flows)
     ds.append(judge_age("macro_outlook", "Macro & Sector Outlook", ["macro-outlook"], f.get("macro_outlook_run"), now, 30.0, 54.0, "last successful scoring run"))
     ds.extend(judge_world(f.get("world_rates_newest"), f.get("world_crude_newest"), now, f.get("world_indices_newest")))
+    # Part 8: a full read in MORNING and AFTER_CLOSE, so at most about 11 h apart; a day without one is stale
+    ds.append(judge_age("world_calendar", "World economic calendar (Nasdaq, Fed, ECB, BoJ)", ["world-calendar"], f.get("world_calendar_full"), now, 14.0, 30.0,
+                        "last full read of Nasdaq's economic calendar"))
     ds.append(judge_nav(f.get("mf_nav"), now))
     ds.append(judge_age("fund_scores", "Fund scores", ["score-mf"], datetime.combine(_d(f["mf_score_run"]), time(12, 0), IST) if f.get("mf_score_run") else None, now, 40.0, 80.0))
     ds.append(judge_session("etf_prices", "ETF prices", ["etf"], f.get("etf_price"), exp, now, 3.0, 16.0))

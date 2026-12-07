@@ -259,6 +259,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "market-mood": "fixed: eight Google News topics, about 100 new headlines scored by the sentiment model; measured about 30 s",
     "world-entities": "deadline: no new Wikidata batch and no GDELT step after --max-minutes 12 (limit 18); each request has 15 s, at least 5 s apart to a host, at most 300 to a host a run; NSE's two rename files through the relay, the dictionary rebuilt from FinLit's own tables (seconds), Wikidata in batches of 100 codes and 80 items (the first nights about 140 queries each until every entity was tried, continuing where the last run stopped; then only entities not read in 30 days; a 429 ends the Wikidata step for that run), one GDELT file of about 2 MB",
     "ai-canary": "deadline: no new provider after --max-minutes 4 (limit 8); one call per enabled provider with its key and model id (8 rows in the table, so at most 8 calls), each with 30 s; with no key set it records 'no provider configured' in a second",
+    "world-calendar": "deadline: nothing more is asked after --max-minutes 3 (limit 6); each request has 15 s, at least 1 s apart to a host, at most 20 to a host a run, and a Nasdaq day that does not answer ends the Nasdaq step for that run; a release-window run asks one Nasdaq day (one small JSON); the full read asks 15 Nasdaq days, the three meeting pages once a week and the Cleveland Fed file (about 8 MB, of which only the last three months are decoded) once a day",
     "world-sources": "deadline: no new group after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host, at most 20 to a host a run; today 2 groups (RBI press releases; US yields from H.15, the Treasury second), about 3 small downloads, an unchanged feed answers 304",
     "offload-dispatch": "deadline: no new task after --max-minutes 3 (limit 8); per task a few ledger reads, at most one GitHub call (20 s) and, only when the runner did not deliver, the reduced version on the server (world betas of the 100 largest companies: one export of about 25,000 closes and the arithmetic, measured in seconds)",
     "global-cues": "deadline: nothing more is asked after --max-minutes 2 (limit 5); each request has 15 s and a publisher that does not answer is not asked again that run, so a publisher that hangs costs 15 s, not 9 x 60 s as on 28 Nov 2026 when FRED stopped answering; about 6 small downloads from the Federal Reserve Board (H.15 and H.10), New York Fed and EIA (the US Treasury's yearly yield file, 1 or 2 more, only when the Board did not give the yields; FRED only for a series no publisher gave); measured from a cloud machine on 28 Nov 2026: about 1 s, 13 s while the Board was building its file",
@@ -602,6 +603,14 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             sla=Sla("hours", 2), catchup=False,
             what="Global Desk sources: each fallback group (RBI press releases; US 2-year and 10-year yields from the Federal Reserve Board's H.15, "
                  "the US Treasury's file second) served from its first healthy source, every source's health recorded (world/resolver.py)"),
+        # Global Desk Part 8 (docs/WORLD.md D52): the economic calendar. A full read twice a day (MORNING and AFTER_CLOSE: Nasdaq's 15 days, the
+        # official meeting pages once a week, the nowcast file once a day); between them the probe wakes it only while a scheduled release is in its
+        # 35-minute window without its figure, at most every 5 minutes, one small request per day in a window: light on the 2 GB server.
+        Job("world-calendar", ("refresh-world-calendar", "--max-minutes", "3"), priority=25, max_runtime_min=6, weight_mb=120,
+            windows=(W("MORNING", 6), W("AFTER_CLOSE", 6)), probe="world-calendar", min_gap_min=5, sla=Sla("hours", 30), owns=("world_calendar",),
+            what="Global Desk economic calendar (Part 8): Nasdaq's economic calendar (yesterday and the next 14 days, actual, consensus and prior), the "
+                 "Fed, ECB and Bank of Japan meeting dates from their own pages, and the Cleveland Fed's inflation nowcast, into econ_events; "
+                 "release-day reads for the figures as they come (world/calendar.py)"),
         Job("world-entities", ("refresh-world-entities", "--max-minutes", "12"), priority=27, max_runtime_min=18, weight_mb=250, windows=(W("NIGHT", 20),),
             sla=Sla("hours", 30),
             what="Global Desk entity dictionary (Part 2): NSE's company rename files, the entities and aliases rebuilt from FinLit's tables and the curated "
