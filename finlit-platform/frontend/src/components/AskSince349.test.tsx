@@ -90,12 +90,12 @@ describe("in the panel", () => {
     await act(async () => { fireEvent.submit(box.closest("form")!); });
     expect(screen.getByRole("heading", { name: /^Since you last asked · / })).toBeTruthy();
     expect(screen.getByText(SINCE.changes[0])).toBeTruthy();
-    expect(ai.sent[0][3]).toEqual({ fresh: false });
+    expect(ai.sent[0][3]).toEqual({ fresh: false, depth: "auto" });            // task #613: the answer level goes too (Auto)
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Full answer" })); });
     expect(ai.sent.length).toBe(2);
     expect(ai.sent[1][0]).toBe(Q);
     expect(ai.sent[1][1]).toEqual([]);                                                    // a first question again, not a follow-up
-    expect(ai.sent[1][3]).toEqual({ fresh: true });
+    expect(ai.sent[1][3]).toEqual({ fresh: true, depth: "auto" });
     expect(document.body.textContent).toContain("Reliance traded at ₹2,950 on 23 Nov 2026.");
     expect(screen.getAllByRole("heading", { name: /^Since you last asked · / }).length).toBe(1);   // the full answer has no card
   });

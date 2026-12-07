@@ -508,3 +508,14 @@
 /* task #610: a web source in an answer is a small muted label that opens the page, never a raw Markdown link */
 .aif-a-link { margin-left: 4px; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 2px; white-space: nowrap; }
 .aif-a-link:hover, .aif-a-link:focus-visible { color: var(--text); text-decoration-color: currentColor; }
+/* Task #613 (the owner, 7 Dec 2026): the answer level (Auto / Brief / Detailed) above the question box, and "Go deeper" under an answer */
+.aif-depth { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 12px 0; }
+.aif-depth-l { color: var(--muted); font: 600 var(--fs-12) var(--sans); margin-right: 2px; }
+.aif-depth button { padding: 4px 10px; min-height: 28px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong); background: var(--s1); color: var(--text); font: 600 var(--fs-12) var(--sans); cursor: pointer; }
+.aif-depth button.on { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.aif-depth button:focus-visible, .aif-deeper button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.aif-deeper { margin: 8px 0 0; }
+.aif-deeper button { display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border-radius: var(--ui-r-pill); border: 1px solid var(--gold); background: var(--gold-soft); color: var(--text); font: 600 var(--fs-12) var(--sans); cursor: pointer; }
+.aif-deeper button:hover { background: var(--gold); color: var(--on-gold); }
+/* Task #613: a Detailed answer's "Key takeaways" box, above its numbered sections */
+.aif .aif-a-sec.aif-a-key { border-color: var(--gold); background: var(--gold-soft); }

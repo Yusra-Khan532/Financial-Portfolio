@@ -107,7 +107,8 @@ QUESTIONS: List[Tuple[str, str, Optional[str], List[str], List[str]]] = [
 ]
 
 
-def fixed_score(text: str, error: Optional[str], qid: str, kind_expected: Optional[str], kind_got: Optional[str], must: List[str], avoid: List[str]) -> Dict[str, Any]:
+def fixed_score(text: str, error: Optional[str], qid: str, kind_expected: Optional[str], kind_got: Optional[str], must: List[str], avoid: List[str],
+                level: Optional[str] = None) -> Dict[str, Any]:
     """The fixed part of the score, out of 100, with what was found."""
     if error or not (text or "").strip():
         return {"score": 0.0, "notes": [f"no answer: {error or 'empty'}"], "advice": False, "measures": {}, "problems": []}
@@ -124,7 +125,7 @@ def fixed_score(text: str, error: Optional[str], qid: str, kind_expected: Option
     if used:
         score -= 10 * len(used); notes.append(f"uses words it should not: {', '.join(used)}")
     m = shape.measure(text)
-    probs = shape.problems(m, kind_got or kind_expected)
+    probs = shape.problems(m, kind_got or kind_expected, level)      # the answer's own level (ask/depth.py), as the "done" event gave it
     score -= min(40.0, 8.0 * len(probs))
     return {"score": max(0.0, score), "notes": notes, "advice": advice, "measures": m, "problems": probs}
 
@@ -239,7 +240,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                         extra["iris"] = {k: row.get(k) for k in ("task", "wording", "group", "baseline", "pass_if")}
                         extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"])
                 else:
-                    fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid)
+                    fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid, info.get("level"))
                     g = await grade(client, st.ask_model, question, got["text"]) if client and got["text"] else None
                     score = total(fixed["score"], g) if got["text"] else 0.0
                     extra = {}

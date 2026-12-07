@@ -221,7 +221,8 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
         for attempt in range(4 + len(flavour.optional)):
             had = len(current)
             try:
-                resp = await asyncio.wait_for(_stream_round(client, params, current, emit, flavour), timeout=left)
+                resp = await S.bounded(_stream_round(client, params, current, emit, flavour), current, had, left,
+                                       max(0.0, budget.write_until - (time.monotonic() - started)))
                 break
             except asyncio.TimeoutError:
                 timed_out = True

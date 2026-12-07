@@ -250,14 +250,15 @@ def openai_client(key: str) -> openai.AsyncOpenAI:
 
 
 async def _run_one(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[str, Any]], emit, prefetched, effort: str,
-                   claude_client, budget: Optional["service.Budget"] = None) -> Dict[str, Any]:
+                   claude_client, budget: Optional["service.Budget"] = None, max_tokens: Optional[int] = None) -> Dict[str, Any]:
+    room = max_tokens or st.ask_max_tokens          # the answering level's room (ask/depth.py), else the server's ASK_MAX_TOKENS
     if engine == "openai":
         return await openai_engine.answer(openai_client(st.openai_api_key), openai_model(st, cfg), gw, messages, emit, prefetched,
-                                          max_tokens=st.ask_max_tokens, effort=effort, budget=budget)
+                                          max_tokens=room, effort=effort, budget=budget)
     if engine == "perplexity":
         return await perplexity_engine.answer(perplexity_engine.client(st.perplexity_api_key), perplexity_model(st, cfg), gw, messages, emit, prefetched,
-                                              max_tokens=st.ask_max_tokens, effort=effort, budget=budget)
-    return await service.answer(claude_client(st.anthropic_api_key), claude_model(st, cfg), gw, messages, emit, prefetched, max_tokens=st.ask_max_tokens,
+                                              max_tokens=room, effort=effort, budget=budget)
+    return await service.answer(claude_client(st.anthropic_api_key), claude_model(st, cfg), gw, messages, emit, prefetched, max_tokens=room,
                                 effort=effort, budget=budget)
 
 
@@ -266,7 +267,7 @@ PROVIDER_ERRORS = (anthropic.APIError, openai.APIError)
 
 async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[str, Any]], emit, prefetched: Optional[List[Any]], effort: str,
                  claude_client, allow_fallback: bool = True, budget: Optional["service.Budget"] = None,
-                 spent: Optional[Dict[str, float]] = None) -> Dict[str, Any]:
+                 spent: Optional[Dict[str, float]] = None, max_tokens: Optional[int] = None) -> Dict[str, Any]:
     """One answer by `engine`, with the next engine of the fallback order standing in when the switch allows it and nothing of the answer
     reached the member (each stand-in tried once, in turn). Returns service.answer's result plus "engine" and "model" (and "fellBack", the
     engine that failed first); a provider error that is not covered reaches the caller as before. `messages` ends as the engine that answered
@@ -281,7 +282,7 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
 
     first = copy.deepcopy(messages)
     try:
-        result = await _run_one(engine, st, cfg, gw, first, watched, prefetched, effort, claude_client, budget)
+        result = await _run_one(engine, st, cfg, gw, first, watched, prefetched, effort, claude_client, budget, max_tokens)
     except PROVIDER_ERRORS as e:
         stand_ins = [x for x in usable(st, cfg, spent) if x != engine]
         if wrote or not allow_fallback or not cfg.get("fallback", True) or not stand_ins:
@@ -293,7 +294,7 @@ async def answer(engine: str, st, cfg: Dict[str, Any], gw, messages: List[Dict[s
             await emit("status", {"text": "Answering another way"})
             second = copy.deepcopy(messages)
             try:
-                result = await _run_one(other, st, cfg, gw, second, watched, prefetched, effort, claude_client, budget)
+                result = await _run_one(other, st, cfg, gw, second, watched, prefetched, effort, claude_client, budget, max_tokens)
             except PROVIDER_ERRORS as e2:
                 if wrote or other == stand_ins[-1]:
                     raise

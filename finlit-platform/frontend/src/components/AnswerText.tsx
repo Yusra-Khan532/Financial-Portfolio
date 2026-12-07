@@ -33,14 +33,18 @@ const CITE = /\s*\[([^\]\n]{3,120})\]\s*\.?\s*$/;
 
 export type Section = { n: string; title: string; points: string[] };
 /** Split the answer's points into a lead (lines before the first heading) and numbered sections; null when there are fewer than two headings. */
+/** Task #613: the unnumbered summary heading a Detailed answer opens with ("Key takeaways"), drawn as its own highlighted section. */
+const KEY_HEAD = /^(?:#{1,4}\s*)?\**\s*(key takeaways|key points|takeaways|at a glance|in short|bottom line)\s*\**\s*:?\s*$/i;
 export function sectionsOf(lines: string[], min = 2): { lead: string[]; sections: Section[] } | null {
   const lead: string[] = [], sections: Section[] = [];
   for (const l of lines) {
+    const k = l.match(KEY_HEAD);
+    if (k) { sections.push({ n: "", title: k[1][0].toUpperCase() + k[1].slice(1).toLowerCase(), points: [] }); continue; }
     const h = l.match(HEAD);
     if (h && !/^[•\-*]\s/.test(l)) { sections.push({ n: h[1], title: h[2].replace(/\*\*/g, "").trim(), points: [] }); continue; }
     if (sections.length) sections[sections.length - 1].points.push(l); else lead.push(l);
   }
-  return sections.length >= min ? { lead, sections } : null;
+  return sections.filter((x) => x.n).length >= min || (sections.length >= min && sections.some((x) => x.n)) ? { lead, sections } : null;
 }
 
 /** One point: its text, its source (if bracketed at the end) small after it, and a small chart for a series of periods. */
@@ -255,8 +259,8 @@ export function AnswerText({ text: raw, plain = false }: { text: string; plain?:
       {secs ? <>
         {lead(secs.lead)}
         {secs.sections.map((sec, i) => (
-          <section key={i} className="aif-a-sec" aria-label={`${sec.n}. ${sec.title}`}>
-            <h4 className="aif-a-h">{sec.n}. {sec.title}</h4>
+          <section key={i} className={"aif-a-sec" + (sec.n ? "" : " aif-a-key")} aria-label={sec.n ? `${sec.n}. ${sec.title}` : sec.title}>
+            <h4 className="aif-a-h">{sec.n ? `${sec.n}. ${sec.title}` : sec.title}</h4>
             {sec.points.length > 0 && items(sec.points, "s" + i + ".")}
           </section>))}
       </> : mk.tables.length ? lead(mk.lines) : points.length > 0 && <ul className="aif-a-pts">{points.map((l, i) => <Point key={i} line={l} k={String(i)} />)}</ul>}
