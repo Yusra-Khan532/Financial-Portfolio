@@ -145,15 +145,21 @@ def _sec_due(t, last_success_hours_ago, env=SEC_ENV, technicals_ok=True):
     return evaluate(j, st, Ctx(now=t, env=env, probes={}))
 
 
-def test_the_sector_job_is_a_daily_bulk_job_after_technicals_at_the_lowest_priority_and_on_unless_switched_off():
-    # 5 Dec 2026: it reads FinLit's own price store (finlit/sector_feed.py), so it builds every morning on the previous session's close, after every other job
+def test_the_sector_job_is_a_daily_bulk_job_after_technicals_and_the_nights_daily_jobs_and_on_unless_switched_off():
+    # 5 Dec 2026: it reads FinLit's own price store (finlit/sector_feed.py), so it builds every morning on the previous session's close, after the night's daily jobs
     from finlit.jobs.registry import SECTOR_HOURS, WEEKEND_NIGHTS
     j = JOBS["sectors"]
     assert j.cls == "bulk" and j.command == "refresh-sectors" and j.prerequisites == ("technicals",) and j.owns == ("sectors",)
     assert j.sla.kind == "session" and j.sla.hours == 16 and j.max_runtime_min == 90 and 364 <= j.weight_mb <= 600 and j.honours_pause
     assert [(w.window, w.min_age_h) for w in j.windows] == [("NIGHT", 0), ("MORNING", 0)] and j.time_rule is SECTOR_HOURS and j.first_in is WEEKEND_NIGHTS
     assert j.resumable                                                        # longer than one run on the server: it continues where it stopped
-    assert all(o.priority < j.priority for o in JOBS.values() if o.cls == "bulk" and o.name != "sectors")    # every other bulk job of the night goes first
+    # 8 Dec 2026 (owner: "it should be updated daily"): in its morning hours it is the one long job with a hard deadline (last start 07:30), so only the
+    # session chain it reads (or jobs that never run in the morning) go before it; everything that can still start later in the day waits for it
+    bulk = [o for o in JOBS.values() if o.cls == "bulk" and o.name != "sectors"]
+    ahead = [o for o in bulk if o.priority < j.priority]
+    assert {"technicals", "candles"} <= {o.name for o in ahead}
+    assert all(o.sla.kind == "session" or "MORNING" not in [w.window for w in o.windows] for o in ahead)
+    assert {"ingest", "score", "prism", "portfolios", "score-mf", "mf-screen", "discovery", "backfill-mf", "backfill-history", "doc-history"} <= {o.name for o in bulk if o.priority > j.priority}
     assert disabled_reason(j, {}) is None and disabled_reason(j, SEC_ENV) is None
     assert "SECTORS_JOB=off" in disabled_reason(j, {"SECTORS_JOB": "off"})         # the line still switches it off
     assert evaluate(j, JobState(job="sectors", first_seen_at=ist(2026, 10, 1)), Ctx(now=ist(*SAT, 23, 30), env={"SECTORS_JOB": "off"}, probes={})).state == "disabled"
