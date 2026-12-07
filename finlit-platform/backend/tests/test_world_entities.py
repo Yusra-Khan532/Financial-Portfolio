@@ -335,6 +335,19 @@ async def test_the_unresolved_log_counts_and_merges_extractors(store):  # noqa: 
     assert await E.log_mentions(store.pool, [E.Mention("x")], "matcher") == 0      # too short to be a name
 
 
+def FROZEN():                       # noqa: N802  a clock that never reaches the deadline, so a slow machine runs every step
+    return 0.0
+
+
+def test_isins_come_from_the_exchange_and_must_check_out():
+    assert E.valid_isin("INE002A01018") and E.valid_isin("INE154A01025") and E.valid_isin("US0378331005")
+    assert not E.valid_isin("INE000000A01") and not E.valid_isin("INE002A01019") and not E.valid_isin(None) and not E.valid_isin("ine002a01018")
+    exchange = [{"symbol": "RELIANCE", "isin": "INE002A01018"}, {"symbol": "RELIANCE", "isin": "INE002A08534"}, {"symbol": "ITC", "isin": "INE000000A01"}]
+    classification = [{"symbol": "RELIANCE", "isin": "INE000000A01"},       # a made-up code another test left (CI shard 0, 7 Dec 2026)
+                      {"symbol": "ITC", "isin": "INE154A01025"}, {"symbol": "TITAN", "isin": None}]
+    assert E.pick_isins(exchange, classification) == {"RELIANCE": "INE002A01018", "ITC": "INE154A01025"}
+
+
 def _zip(text):
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
@@ -380,8 +393,9 @@ async def test_the_world_entities_job(ingested):  # noqa: F811
                                [("wt-1", "RELIANCE", "INE002A01018"), ("wt-2", "ITC", "INE154A01025"), ("wt-3", "TITAN", "INE280A01028")])
     seen = []
     async with _job_http(seen) as http:
-        r = await J.run(store, max_minutes=5, http=http)
+        r = await J.run(store, max_minutes=5, http=http, clock=FROZEN)
     assert r["status"] == "ok", r
+    assert r["wikidata"]["qids"]["stopped"] == 0
     assert r["nse"]["names"] > 30 and r["refresh"]["entities"] > 5000
     assert r["wikidata"]["qids"]["found"] >= 6 and r["wikidata"]["labels"]["active"] > 20 and r["gdelt"]["logged"] > 20
     assert {q.url.host for q in seen} == {"nsearchives.nseindia.com", "query.wikidata.org", "data.gdeltproject.org"}
@@ -402,14 +416,14 @@ async def test_the_world_entities_job(ingested):  # noqa: F811
     # a second night asks Wikidata nothing: every entity was looked up and read within 30 days
     seen.clear()
     async with _job_http(seen) as http:
-        r = await J.run(store, max_minutes=5, http=http)
+        r = await J.run(store, max_minutes=5, http=http, clock=FROZEN)
     assert r["status"] == "ok" and not any(q.url.host == "query.wikidata.org" for q in seen) and r["wikidata"]["labels"]["entities"] == 0
     # NSE and Wikidata refusing: recorded on their rows; the refresh still runs; the stored rename files still give old names
     async with store.pool.acquire() as conn:
         await conn.execute("UPDATE entities SET wikidata_at = NULL WHERE qid IS NOT NULL")
     seen.clear()
     async with _job_http(seen, nse=403, wd=503) as http:
-        r = await J.run(store, max_minutes=5, http=http)
+        r = await J.run(store, max_minutes=5, http=http, clock=FROZEN)
     assert r["status"] == "partial" and r["nse"]["status"] == "failed" and r["wikidata"]["status"] == "failed" and "error" not in r
     async with store.pool.acquire() as conn:
         h = {r["id"]: dict(r) for r in await conn.fetch("SELECT * FROM world_sources WHERE id IN ('wikidata', 'nse-name-changes')")}

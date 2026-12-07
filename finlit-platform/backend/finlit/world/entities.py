@@ -3,7 +3,8 @@ event types the later parts tag against. Tables (migration 180): `entities`, `en
 nothing matched, `unresolved_mentions`.
 
 Where the rows come from (nothing is typed twice):
-  * listed companies: `companies` (name, NSE and BSE codes) and `company_classification` (ISIN, NSE sector): one entity `co:<symbol>` each, with
+  * listed companies: `companies` (name, NSE and BSE codes), the ISIN from the exchange's listing (`dhan_instruments`; `company_classification`
+    only where the exchange gives none; a code whose check digit fails is never used) and the NSE sector: one entity `co:<symbol>` each, with
     aliases cut from the name (legal suffix off, "(India)" off, a single word only when it is not an everyday word);
   * NSE's sectors and industries: data/nse_classification.json (taxonomy.py), `sec:<NSE code>`;
   * MCX commodities: commodity_specs.CARDS, `cmd:<card code>`; Indian indices: indices.DHAN_INDEX, `idx:<code>`; world indices: lab/global_cues.YAHOO;
@@ -242,6 +243,7 @@ def generic_words(names: Iterable[str], at: int = 8) -> frozenset:
     return frozenset(D.COMMON_WORDS | {w for w, k in c.items() if k >= at} | {"of", "the", "and", "&", "co", "company"})
 
 
+_ISIN = re.compile(r"[A-Z]{2}[A-Z0-9]{9}[0-9]")
 _TRAIL_INDIA = re.compile(r"\s*(\((india|i)\)|\bindia)\s*$", re.I)
 _LEAD_THE = re.compile(r"^the\s+", re.I)
 
@@ -585,7 +587,8 @@ async def sync_seed(pool) -> int:
         b = build()          # everything but the listed companies, which need the companies table (refresh, the world-entities job)
         ents = [_entity_args(e) for e in b.entities.values()]
         als = [_alias_args(a, SYSTEM_SOURCES) for a in b.aliases]
-        stamp = D.VERSION + ":" + hashlib.sha1(orjson.dumps([ents, als, D.DRIVERS, D.EVENT_TYPES], default=list)).hexdigest()[:16]
+        stamp = D.VERSION + ":" + hashlib.sha1(orjson.dumps([ents, als, D.DRIVERS, D.EVENT_TYPES], default=list),     # a change stamp, not security
+                                               usedforsecurity=False).hexdigest()[:16]
         async with pool.acquire() as conn:
             if await conn.fetchval("SELECT value FROM world_meta WHERE key = 'seed_version'") == stamp:
                 return 0          # nothing changed in the curated file since the last start
@@ -601,12 +604,37 @@ async def sync_seed(pool) -> int:
         return 0
 
 
+def valid_isin(code: Any) -> bool:
+    """An ISIN whose ISO 6166 check digit holds (letters as 10 to 35, then the Luhn sum). A made-up or mistyped code finds nothing in Wikidata."""
+    if not isinstance(code, str) or not _ISIN.fullmatch(code):
+        return False
+    digits = "".join(str(int(ch, 36)) for ch in code)
+    total = 0
+    for i, ch in enumerate(reversed(digits)):
+        d = int(ch) * (2 if i % 2 else 1)
+        total += d - 9 if d > 9 else d
+    return total % 10 == 0
+
+
+def pick_isins(exchange: Iterable[Any], classification: Iterable[Any]) -> Dict[str, str]:
+    """symbol -> ISIN: the exchange's listing first (Dhan's NSE instrument file, its rows in order of preference, EQ first), FinLit's classification
+    only for a company the exchange gives none; an ISIN whose check digit fails is never used (a test fixture's "INE000000A01" once stood in for
+    Reliance's in the classification and its Wikidata item was never found, 7 Dec 2026)."""
+    out: Dict[str, str] = {}
+    for rows in (exchange, classification):
+        for r in rows:
+            sym, code = r["symbol"], r["isin"]
+            if sym not in out and valid_isin(code):
+                out[sym] = code
+    return out
+
+
 async def load_tables(pool) -> Dict[str, Any]:
     async with pool.acquire() as conn:
         companies = [dict(r) for r in await conn.fetch("SELECT symbol, name, nse_code, bse_code FROM companies")]
         cls = await conn.fetch("SELECT symbol, isin, industry FROM company_classification")
-        dhan = await conn.fetch("SELECT DISTINCT ON (c.symbol) c.symbol, n.isin FROM dhan_instruments n JOIN companies c ON c.nse_code = n.symbol "
-                                "WHERE n.exch = 'NSE' AND n.isin LIKE 'IN%' ORDER BY c.symbol, (n.series = 'EQ') DESC")
+        dhan = await conn.fetch("SELECT c.symbol, n.isin FROM dhan_instruments n JOIN companies c ON c.nse_code = n.symbol "
+                                "WHERE n.exch = 'NSE' AND n.isin LIKE 'IN%' ORDER BY c.symbol, (n.series = 'EQ') DESC, n.security_id")
         renames = await conn.fetchval("SELECT value FROM world_meta WHERE key = 'nse_name_changes'")
         symchanges = await conn.fetchval("SELECT value FROM world_meta WHERE key = 'nse_symbol_changes'")
     from .. import taxonomy
@@ -616,8 +644,7 @@ async def load_tables(pool) -> Dict[str, Any]:
         hit = ind.get(taxonomy.key(r["industry"])) if r["industry"] else None
         if hit:
             sectors[r["symbol"]] = hit["industry_code"]
-    isins = {r["symbol"]: r["isin"] for r in dhan}                  # the exchange's list (Dhan's instrument file), then the classification's
-    isins.update({r["symbol"]: r["isin"] for r in cls if r["isin"]})
+    isins = pick_isins(dhan, cls)
     return {"companies": companies, "isins": isins, "sectors": sectors,
             "renames": orjson.loads(renames) if renames else [], "symbol_changes": orjson.loads(symchanges) if symchanges else []}
 
