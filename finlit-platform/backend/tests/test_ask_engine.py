@@ -142,7 +142,7 @@ async def test_chatgpt_reads_a_tool_as_the_member_then_streams_the_answer_with_t
 async def test_usage_is_counted_as_claudes_is_fresh_input_apart_from_cache_reads_and_web_searches():
     client = OAClient([{"text": ["From the web."], "web": 2, "usage": (5000, 120, 4000)}])
     res, events, _ = await oa_collect(client, FakeGateway({}), "What happened at the RBI meeting?")
-    assert res["usage"] == {"input": 1000, "output": 120, "cache_read": 4000, "cache_write": 0, "web_searches": 2}
+    assert res["usage"] == {"input": 1000, "output": 120, "cache_read": 4000, "cache_write": 0, "web_searches": 2, "cost_micro": 0}
     assert ("status", {"text": "Searching the web"}) in events
 
 
@@ -345,7 +345,7 @@ async def test_the_console_switch_is_for_administrators_audited_and_needs_the_ch
     assert (await m.get("/api/admin/ask-engine")).status_code in (401, 403)
     a = await admin_with_mfa(app, "eng-admin2@example.com")
     g = (await a.get("/api/admin/ask-engine")).json()
-    assert g["mode"] == "claude" and g["keys"] == {"claude": True, "openai": False} and g["openaiModels"][0] == "gpt-6-luna"
+    assert g["mode"] == "claude" and g["keys"] == {"claude": True, "openai": False, "perplexity": False} and g["openaiModels"][0] == "gpt-6-luna"
     r = await a.put("/api/admin/ask-engine", json={"mode": "both", "share": 30, "fallback": True, "openaiModel": ""})
     assert r.status_code == 409 and "OPENAI_API_KEY" in r.json()["detail"]
     enable_both(app, FakeClient([]), OAClient([]))
@@ -385,7 +385,7 @@ async def test_the_answer_check_cannot_ask_chatgpt_without_its_key(app):
     a = await admin_with_mfa(app, "eng-admin4@example.com")
     r = await a.post("/api/admin/ask-check", json={"style": "v1", "engine": "openai"})
     assert r.status_code == 503 and "OPENAI_API_KEY" in r.json()["detail"]
-    assert (await a.get("/api/admin/ask-check")).json()["engines"] == {"claude": True, "openai": False}
+    assert (await a.get("/api/admin/ask-check")).json()["engines"] == {"claude": True, "openai": False, "perplexity": False}
 
 
 # ------------------------------------------------------------------------------------------------------------------ the Claude model (5 Dec 2026)

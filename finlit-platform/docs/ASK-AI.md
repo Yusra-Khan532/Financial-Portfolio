@@ -154,6 +154,8 @@ FinLit AI's summary has no scores.
 | `ASK_MAX_TOKENS` | Optional. The room for one request's output (thinking, tool calls and the answer), 2,000 to 16,000. Default 6,000. |
 | `OPENAI_API_KEY` | Optional. The OpenAI key for ChatGPT as a second engine (see "Two engines"). Empty = Claude only. |
 | `ASK_OPENAI_MODEL` | Optional. The ChatGPT model when the Console leaves it on the server default. Default `gpt-6-luna`. |
+| `PERPLEXITY_API_KEY` | Optional. The Perplexity API key (starts `pplx-`) for Perplexity as a third engine (see "Three engines"). Empty = Claude and ChatGPT only. |
+| `ASK_PERPLEXITY_MODEL` | Optional. The Perplexity model when the Console leaves it on the server default. Default `perplexity/sonar`. |
 
 ## Tests
 
@@ -522,6 +524,36 @@ The founder asked for a Console button to try ChatGPT (Luna) beside Claude. **Co
   answers are by Claude must be changed if ChatGPT answers members.
 - Tests: `backend/tests/test_ask_engine.py`, `frontend/src/components/admin/AskEngine.test.tsx`, `AnswerCheck.test.tsx`,
   `frontend/src/components/aiFeedbackEngine.test.tsx`.
+
+## Three engines: Perplexity, the split, routes, budgets and the cost table (the owner, 7 Dec 2026)
+
+The owner: "i have to also check the perpexility in our AI so we can check if it can work more better ... put option in backend of switching and
+multipl model working ... also its cost monitoring table" and "that should also work on our rules which are set over others".
+
+- **Perplexity under FinLit's rules** (`ask/perplexity_engine.py`). Perplexity's Agent API (`https://api.perplexity.ai/v1`, the `/responses` alias;
+  its older Sonar chat API ended on 27 Sep 2026) takes the Responses format, so the ChatGPT engine's loop (`ask/openai_engine.py`) writes its
+  answers too, with a `Flavour` for what is Perplexity's own. The instructions (`service.SYSTEM`), the note with the question, FinLit's tools run as
+  the member, the limits, the no-advice check and the markers are the same, and so is everything `ask/api.py` does after the answer (growth and
+  "not disclosed" checks, links, the answer shape, comparison tables). Its own: the address and key, its web search (Indian results first, 8
+  results, $2.50 per 1,000), the exact price it reports per request (`usage.cost.total_cost`), the raw event stream, settings it may refuse
+  (dropped once and asked again), and a model that takes no custom tools answering from what FinLit read before the model and the web. Its models
+  in the Console: `perplexity/sonar` (default) and other companies' models Perplexity serves through the same key. Nothing is stored there.
+- **The switch** (`ask/engine.py`, migration 194). Modes: Claude, ChatGPT or Perplexity only; **split** (shares per engine, each member kept on
+  one engine by a hash of their id; the older "both" reads as a split); **route** (the engine by `routing.classify`'s kind of question, with a
+  default; suggested: news, economy and rules to Perplexity, the rest to Claude). The **fallback order** names who stands in, in turn, when an
+  engine fails before any word reached the member. A **daily budget** (US dollars, India time) per engine: at its cap the engine is skipped until
+  midnight; when every engine is at its cap the first in the order still answers. Never an engine without its key. Saved by administrators only,
+  checked first (shares add up to 100%, known models and kinds, keys set), audited.
+- **The cost table** (`ask_cost_log`, Console > FinLit AI > Cost). One row per answer written fresh for a member: engine, model, the engine that
+  failed first, the kind of question, tokens, web searches, the cost (Perplexity's own price; Claude's and ChatGPT's from the price lists),
+  seconds, how it ended. No question text. The card shows today, 7 days, the month and its projection, each engine side by side (per answer,
+  thumbs up, stand-ins, budget), day by day with the model, by kind of question, the members who cost the most, and a CSV. `GET
+  /api/admin/ask-engine/costs?days=N` and `/costs.csv` give the same. The daily Redis counters (`ask:usage:<day>:<engine>`) gain `spent_micro`,
+  which the budgets read.
+- **The Answer check** asks Perplexity too (graded by Claude) and compares it with Claude on the same questions; members' thumbs keep
+  `perplexity` as the engine. The Global Desk router (`finlit/ai/providers.py`) lists Perplexity, switched off, for public text only.
+- **Owner step**: add `PERPLEXITY_API_KEY` to `/opt/finlit/.env.aws` (never in code or chat) and restart the API; then choose Perplexity in the
+  Console. Tests: `backend/tests/test_ask_perplexity.py`, `frontend/src/components/admin/AskEngine.test.tsx`, `AskCost.test.tsx`.
 
 ## The team's question bank (task #538, PDF of 4 Dec 2026)
 

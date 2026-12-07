@@ -43,6 +43,13 @@ describe("Claude against ChatGPT", () => {
     expect(engineLines([r(5, "v2", "openai", 90, "running"), r(3, "v2", "claude", 84)])).toEqual([]);   // a run still going is not compared
     expect(engineLines([run(1, "v1", 70)])).toEqual([]);                                                // older runs (no engine) count as Claude
   });
+  it("compares Perplexity with Claude too (the owner, 7 Dec 2026)", () => {
+    const p = (id: number, engine: "claude" | "openai" | "perplexity", score: number): CheckRun =>
+      ({ ...run(id, "v2", score, "done"), engine, model: engine === "perplexity" ? "perplexity/sonar" : engine === "claude" ? "claude-haiku-5-5" : "gpt-6-luna" });
+    expect(engineLines([p(6, "perplexity", 86), p(4, "openai", 80), p(3, "claude", 84)])).toEqual([
+      "v2: Claude 84 (claude-haiku-5-5) against ChatGPT 80 (gpt-6-luna), Claude ahead by 4.0.",
+      "v2: Claude 84 (claude-haiku-5-5) against Perplexity 86 (perplexity/sonar), Perplexity ahead by 2.0."]);
+  });
 });
 
 describe("Console > FinLit AI", () => {
