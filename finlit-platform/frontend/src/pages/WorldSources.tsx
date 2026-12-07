@@ -3,11 +3,14 @@
 // tiles that filter), how the desk reads the world (three steps), the coverage map (areas x regions; a square filters), and the explorer: by topic
 // (each topic with its backup chain; a source opens in place) or as one sortable table. The filters live in the address, so a view can be shared
 // and Back works. Side column: what the states mean, How FinLit uses AI, Report a problem. Data: lib/world.ts (backend finlit/world/api.py,
-// topics finlit/world/topics.py). Pieces: components/world/SourcesParts.tsx. Styles: styles/world.css (every class starts with wd-).
+// topics finlit/world/topics.py). Pieces: components/world/SourcesParts.tsx; Part 5 (task #579) puts the coverage-and-tone strip
+// (components/world/CoverageStrip.tsx) inside the topic "How widely a story is covered". Styles: styles/world.css (every class starts with wd-).
 import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
+import { CoverageStrip } from "../components/world/CoverageStrip";
 import { CoverageMap, Glance, HowItWorks, Legend, SourceTable, TopicCard } from "../components/world/SourcesParts";
+import { WireLatest } from "../components/world/WireLatest";
 import { COMPANY } from "../content/site";
 import { useDocTitle } from "../lib/title";
 import { BANDS, bandOf, coverage, isLive, sourceMatches, topicsOf, useWorldSources, type BandId, type SourceFilter, type WorldSource, type WorldTopic } from "../lib/world";
@@ -110,7 +113,8 @@ export function WorldSourcesPage() {
                 <section key={a.id || "all"} className="wd-area" aria-labelledby={a.id ? `wd-a-${a.id}` : undefined}>
                   {a.id && <div className="wd-area-head"><h3 id={`wd-a-${a.id}`}>{a.name}</h3><span className="wd-area-n">{ts.length} topic{ts.length === 1 ? "" : "s"}</span><p>{a.line}</p></div>}
                   <ul className="wd-topics">
-                    {ts.map((t) => <TopicCard key={t.id} t={t} area={undefined} srcs={t.sources.map((id) => byId.get(id)).filter((s): s is WorldSource => !!s)} match={match} />)}
+                    {ts.map((t) => <TopicCard key={t.id} t={t} area={undefined} srcs={t.sources.map((id) => byId.get(id)).filter((s): s is WorldSource => !!s)} match={match}
+                      extra={t.id === "coverage-gdelt" ? <CoverageStrip /> : undefined} />)}
                   </ul>
                 </section>);
             })}
@@ -130,6 +134,7 @@ export function WorldSourcesPage() {
           <div className="wd-grid">
             <div className="wd-main">
               <HowItWorks />
+              <WireLatest />{/* Part 3 (task #578): shown only while the desk is open to the reader */}
               {areas.length > 0 && <CoverageMap areas={areas} cells={cells} area={f.area} band={f.band}
                 onPick={(area: string, band: BandId) => { const same = f.area === area && f.band === band; set({ area: same ? "" : area, region: same ? "" : band }); if (!same) jump("wd-explore"); }} />}
               {explore}

@@ -365,6 +365,8 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
         f["world_rates_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'us10y'")
         f["world_crude_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'brent'")
         f["world_indices_newest"] = await _one(conn, "SELECT max(date) FROM world_quotes_daily WHERE symbol = 'sp500'")
+        # Global Desk Part 3: the last time any official wire source in use answered (world/wire.py, job world-wire)
+        f["world_wire_read"] = await _one(conn, "SELECT max(last_success_at) FROM world_sources WHERE grp LIKE 'wire-%' AND status = 'active'")
         f["macro_outlook_run"] = await _one(conn, "SELECT max(finished_at) FROM macro_run_log WHERE status IN ('ok', 'partial')")
         f["flows_newest"] = await _one(conn, "SELECT max(d) FROM flows_daily")
         f["mf_nav"] = await _one(conn, "SELECT max(nav_date) FROM mf_schemes WHERE active")
@@ -506,6 +508,8 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     ds.append(flows)
     ds.append(judge_age("macro_outlook", "Macro & Sector Outlook", ["macro-outlook"], f.get("macro_outlook_run"), now, 30.0, 54.0, "last successful scoring run"))
     ds.extend(judge_world(f.get("world_rates_newest"), f.get("world_crude_newest"), now, f.get("world_indices_newest")))
+    ds.append(judge_age("world_wire", "Global Desk: official wire (central banks, regulators, exchanges)", ["world-wire"], f.get("world_wire_read"),
+                        now, 1.0, 3.0, "the last time an official wire source answered (world_sources)"))
     ds.append(judge_nav(f.get("mf_nav"), now))
     ds.append(judge_age("fund_scores", "Fund scores", ["score-mf"], datetime.combine(_d(f["mf_score_run"]), time(12, 0), IST) if f.get("mf_score_run") else None, now, 40.0, 80.0))
     ds.append(judge_session("etf_prices", "ETF prices", ["etf"], f.get("etf_price"), exp, now, 3.0, 16.0))

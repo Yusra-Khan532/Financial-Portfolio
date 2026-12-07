@@ -7,22 +7,24 @@ docs/WORLD.md). Every night, in this order, each step on its own (one failing ne
   2. The tables refresh (world/entities.py refresh): companies, NSE sectors, MCX commodities, indices and the curated file, rebuilt.
   3. Wikidata (world/wikidata.py): the qid of every entity not yet found, then the names in 16 languages of entities not read in 30 days.
      Health on the `wikidata` source row.
-  4. GDELT's latest 15-minute Global Knowledge Graph file: the organisation names in India stories. A name the dictionary knows is skipped;
-     one that is a near spelling of a known company or body becomes an alias candidate (source 'gdelt'); the rest go to the unresolved log.
+  4. GDELT's organisation names in India stories: the whole last IST day of them as the world-gdelt job counted them from every 15-minute
+     file (Part 5, world/coverage.py), or, when that job has none to give, GDELT's newest English GKG file through the shared reader
+     (world/gdelt.py). A name the dictionary knows is skipped; one that is a near spelling of a known company or body becomes an alias candidate
+     (source 'gdelt'); the rest go to the unresolved log.
 
 It stops starting steps 3 and 4 after --max-minutes (the Wikidata step also stops between batches); what was not reached goes first next night.
 The result is "ok" when the refresh (2) worked, whatever the outside sources did: their failures are recorded on their own rows.
 """
 from __future__ import annotations
 
-import io
 import logging
 import time
 import zipfile
 from datetime import datetime, timezone
-from typing import Any, Callable, Dict, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from . import entities as E
+from . import gdelt as G
 from . import matcher as M
 from . import wikidata as W
 from .adapters.base import SourceError
@@ -33,8 +35,6 @@ log = logging.getLogger("finlit.world.entities_job")
 
 NSE_NAMES = "https://nsearchives.nseindia.com/content/equities/namechange.csv"
 NSE_SYMBOLS = "https://nsearchives.nseindia.com/content/equities/symbolchange.csv"
-GDELT_LAST = "https://data.gdeltproject.org/gdeltv2/lastupdate.txt"
-GDELT_MAX_BYTES = 8_000_000
 HTTP_PER_RUN = 300
 GAP_S = 5.0                 # Wikidata answered 429 and 502 to a client that asked every 1-2 s for a minute (seen 6 Dec 2026)
 
@@ -74,26 +74,27 @@ async def wikidata(store, http: Http, deadline: float, clock: Callable[[], float
     return {"status": "ok", "qids": q, "labels": lab}
 
 
-async def gdelt_text(http: Http) -> str:
-    """The newest GKG file's text (the manifest's third line names it)."""
-    manifest = (await http.get(GDELT_LAST, conditional=False)).text
-    url = next((ln.split()[-1] for ln in manifest.splitlines() if ln.strip().endswith(".gkg.csv.zip")), None)
-    if not url:
+async def gdelt_mentions(store, http: Http) -> Tuple[List[E.Mention], str]:
+    """The organisation names in India stories: a whole day of them when the world-gdelt job (Part 5, world/coverage.py) kept the last complete
+    IST day's counts and they have not been read yet, so no file is fetched twice; otherwise the newest English GKG file, streamed through the
+    shared reader (world/gdelt.py)."""
+    from . import coverage as C
+    kept = await C.take_day_orgs(getattr(store, "redis", None))
+    if kept is not None:
+        return E.org_mentions_from_counts(kept["counts"]), f"the world-gdelt job's counts for {kept['day']} ({kept.get('files', 0)} files)"
+    newest = await G.latest(http, "en")
+    if newest is None:
         raise ValueError("the GDELT manifest names no GKG file")
-    url = url.replace("http://", "https://", 1)
-    r = await http.client.get(url)
-    if r.status_code >= 400:
-        raise ValueError(f"GDELT answered HTTP {r.status_code}")
-    if len(r.content) > GDELT_MAX_BYTES:
-        raise ValueError("the GKG file is larger than expected")
-    with zipfile.ZipFile(io.BytesIO(r.content)) as z:
-        return z.read(z.namelist()[0]).decode("utf-8", "replace")
+    sink, _n = await G.download(http, "en", newest.at)
+    try:
+        return E.gdelt_org_mentions(G.lines(sink)), f"the newest file ({G.stamp(newest.at)})"
+    finally:
+        sink.close()
 
 
-async def gdelt_names(store, text: str) -> Dict[str, Any]:
+async def gdelt_names(store, mentions: List[E.Mention]) -> Dict[str, Any]:
     """Sort GDELT's organisation names: known (skipped), near a known name (alias candidate), unknown (the unresolved log)."""
     d = await M.load(store.pool, force=True)
-    mentions = E.gdelt_org_mentions(text)
     unknown, cands = [], []
     for m in mentions:
         found = d.lookup(m.text)
@@ -130,7 +131,8 @@ async def run(store, max_minutes: float = 15.0, http: Optional[Http] = None, clo
             out["wikidata"] = {"status": "not reached"}
         if clock() < deadline:
             try:
-                out["gdelt"] = await gdelt_names(store, await gdelt_text(http))
+                mentions, read_from = await gdelt_mentions(store, http)
+                out["gdelt"] = {**await gdelt_names(store, mentions), "from": read_from}
             except (SourceError, ValueError, zipfile.BadZipFile) as e:
                 out["gdelt"] = {"status": "failed", "error": str(e)[:200]}
         else:

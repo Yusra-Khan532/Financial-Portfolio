@@ -375,7 +375,7 @@ def _job_http(seen, nse=200, wd=200):
             return httpx.Response(200, json={"results": {"bindings": []}})
         if host == "data.gdeltproject.org":
             if url.endswith("lastupdate.txt"):
-                return httpx.Response(200, text="1 a http://data.gdeltproject.org/gdeltv2/x.export.CSV.zip\n2 b http://data.gdeltproject.org/gdeltv2/x.gkg.csv.zip\n")
+                return httpx.Response(200, text="1 a http://data.gdeltproject.org/gdeltv2/20261206233000.export.CSV.zip\n2 b http://data.gdeltproject.org/gdeltv2/20261206233000.gkg.csv.zip\n")
             return httpx.Response(200, content=zipped)
         return httpx.Response(404, text="no route")
     return Http(client=httpx.AsyncClient(transport=httpx.MockTransport(handle)), gap_s=0, per_run=500)
