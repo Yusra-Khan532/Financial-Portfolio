@@ -43,7 +43,7 @@ from . import mine     # task #349 PR 4: how the member is linked to the company
 from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's own companies
 from . import followup  # task #349 PR 5: follow-ups keep the figures the earlier answers read
 from . import blueprints, shape, variant   # the answer style v2 (blueprints), the shape check, and its console switch
-from . import engine as engines   # Claude or ChatGPT (Console > FinLit AI > Engine)
+from . import engine as engines   # Claude, ChatGPT or Perplexity (Console > FinLit AI > Engine)
 from . import guard, qbank         # task #538: the team's question bank (the note by bucket, intent and data code) and the secrets guard
 from . import growth               # task #557: a CAGR in the answer is worked out again from the financials tool's own figures
 from . import disclosed            # task #559: "not disclosed" is checked against every page of the three documents
@@ -103,7 +103,7 @@ class AskIn(BaseModel):
     variant: Optional[Literal["v1", "v2"]] = None
     check: bool = False
     # Administrators only (ignored for anyone else): ask one engine on purpose, whatever the Console's switch says (the Answer check does).
-    engine: Optional[Literal["claude", "openai"]] = None
+    engine: Optional[Literal["claude", "openai", "perplexity"]] = None
 
     @model_validator(mode="after")
     def by_kind(self) -> "AskIn":
@@ -226,17 +226,17 @@ async def get_quota(request: Request):
     st = request.app.state.settings
     ctx = await current(request)
     if not ctx.authed:
-        return JSONResponse({"enabled": bool(st.anthropic_api_key or getattr(st, "openai_api_key", "")), "signedIn": False}, headers=NO_STORE)
+        return JSONResponse({"enabled": any_key(st), "signedIn": False}, headers=NO_STORE)
     m, pool = quota.month_of(), request.app.state.store.pool
     n, ns = await quota.used(pool, ctx.user_id, m), await quota.used(pool, ctx.user_id, m, "summary")
-    return JSONResponse({"enabled": bool(st.anthropic_api_key or getattr(st, "openai_api_key", "")), "signedIn": True, "plan": ctx.plan, **quota.status(quota.allowance(ctx), n, m),
+    return JSONResponse({"enabled": any_key(st), "signedIn": True, "plan": ctx.plan, **quota.status(quota.allowance(ctx), n, m),
                          "summary": quota.status(quota.allowance(ctx, "summary"), ns, m)}, headers=NO_STORE)   # task #228: AI summaries, counted apart
 
 
 @router.post("")
 async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   # signed in, Origin + CSRF checked
     st = request.app.state.settings
-    if not (st.anthropic_api_key or getattr(st, "openai_api_key", "")):
+    if not any_key(st):
         raise fail(503, "not_enabled", "FinLit AI's written answers are not switched on yet. The listed questions still answer at once.")
     store = request.app.state.store
     kind = body.kind
@@ -247,7 +247,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     v2 = (body.variant == "v2") if (body.variant and is_admin) else await variant.answer_v2_on(request.app.state.store.pool)
     # Which engine writes this answer (ask/engine.py): the Console's switch, a member kept on one engine; never one without its key.
     cfg = await engines.setting(store.pool)
-    eng = engines.choose(st, cfg, ctx.user_id, body.engine if is_admin else None) or "claude"
+    spent = await engines.spent_today(store.redis) if cfg.get("budgets") else None     # a daily budget per engine (Console), at most every 30 s
+    # "route": the engine by the kind of question (ask/routing.py); a card summary is a company question
+    qtypes = (["company"] if kind == "summary" else routing.classify(question, bool(body.symbol))) if cfg.get("mode") == "route" else None
+    eng = engines.choose(st, cfg, ctx.user_id, body.engine if is_admin else None, qtypes=qtypes, spent=spent) or "claude"
     if checking:
         body = body.model_copy(update={"fresh": True})          # a test question: the full answer, never "since you last asked"
     if cap <= 0 and kind == "summary":
@@ -312,7 +315,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # A repeated first question (same words, same page, same plan, same day) is answered from the cache, at once and without using the allowance.
     # Not when "since you last asked" applies: that answer is the member's own (task #349 PR 3), like the answers about their own lists; nor when
     # the answer carries the member's own holdings (task #349 PR 4).
-    key = cache_key((engines.model_of(eng, st, cfg) if eng == "claude" else f"openai:{engines.model_of(eng, st, cfg)}") + (":v2" if v2 else ""), ctx, body) if not body.history and wn is None and not checking else None
+    key = cache_key((engines.model_of(eng, st, cfg) if eng == "claude" else f"{eng}:{engines.model_of(eng, st, cfg)}") + (":v2" if v2 else ""), ctx, body) if not body.history and wn is None and not checking else None
     hit = None
     if key and not since_on and not rel_on:
         try:
@@ -624,7 +627,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             if budget.heavy:
                 log.info("ask: a heavy question: %ss and %d tool rounds", int(budget.deadline), budget.rounds)
             result = await engines.answer(eng, st, cfg, gw, messages, emit, prefetched, st.ask_effort_v2 if v2 else st.ask_effort, client_for,
-                                          budget=budget)
+                                          budget=budget, spent=spent)
             if kind == "summary":
                 result = await stance_checked(result, messages, gw, emit)
             else:
@@ -658,7 +661,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         except (anthropic.RateLimitError, openai.RateLimitError):
             err = {"code": "busy", "text": "FinLit AI is answering many questions right now. Please try again in a minute."}
         except (anthropic.AuthenticationError, openai.AuthenticationError):
-            log.error("ask: the %s API key was refused", "OpenAI" if eng == "openai" else "Anthropic")
+            log.error("ask: the %s API key was refused", {"openai": "OpenAI", "perplexity": "Perplexity"}.get(eng, "Anthropic"))
             err = {"code": "not_configured", "text": "FinLit AI is not set up correctly right now. The team has been told."}
         except (anthropic.APIConnectionError, anthropic.APITimeoutError, openai.APIConnectionError, openai.APITimeoutError):
             err = {"code": "unavailable", "text": "FinLit AI could not be reached just now. Please try again."}
@@ -718,7 +721,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                "check": {"style": "v2" if v2 else "v1", "engine": result.get("engine") or eng, "model": result.get("model"), "kind": shape_kind, "measures": m, "problems": shape.problems(m, shape_kind),
                                          "usage": result.get("usage"), "stop": result.get("stop"), "bank": done_.get("bank")}})
             return
-        await record(store, result)
+        await record(store, result, ctx=ctx, kind=kind, qtypes=done_.get("kinds"), seconds=time.monotonic() - started)
         personal = any(t.startswith("get_my_") for t in result["tools"])
         # "aligned with the web pages" (task #218): the FinLit pages this answer read, as links under it; the companies read before the model started count first
         links = pages.page_links([("get_company_card", {"symbol": s}) for s in want[:2]] + list(result.get("calls") or []))
@@ -869,21 +872,35 @@ async def _give_back(store, user_id: str, month, kind: str) -> None:
         log.exception("ask: could not give the summary back")
 
 
-async def record(store, result: Dict[str, Any]) -> None:
-    """Daily totals for the Console (questions, tokens): the cost of FinLit AI can be watched without the provider's dashboard. Kept in all and per
-    engine (ask:usage:<day>:claude / :openai, with the model that answered), for Console > FinLit AI > Engine."""
+def any_key(st) -> bool:
+    """FinLit AI writes answers when any engine has its key (Claude, ChatGPT or Perplexity; ask/engine.py)."""
+    return any(engines.keys(st).values())
+
+
+async def record(store, result: Dict[str, Any], ctx: Any = None, kind: str = "question", qtypes: Optional[List[str]] = None,
+                 seconds: Optional[float] = None) -> None:
+    """Daily totals for the Console (questions, tokens, dollars): the cost of FinLit AI can be watched without the providers' dashboards. Kept in
+    all and per engine (ask:usage:<day>:claude / :openai / :perplexity, with the model that answered; spent_micro is the day's cost in millionths
+    of a dollar, which the daily budgets read), and one row per answer in ask_cost_log (Console > FinLit AI > Cost)."""
     try:
         day = datetime.now(service.IST).date().isoformat()
         u = result["usage"]
         eng = result.get("engine") or "claude"
+        spent = int(round(engines.cost(str(result.get("model") or ""), u) * 1e6))
         async with store.redis.pipeline(transaction=False) as p:
             for k in (f"ask:usage:{day}", f"ask:usage:{day}:{eng}"):
                 p.hincrby(k, "questions", 1)
-                for f in ("input", "output", "cache_read", "cache_write", "web_searches"):
+                for f in ("input", "output", "cache_read", "cache_write", "web_searches", "cost_micro"):
                     p.hincrby(k, f, int(u.get(f, 0)))
+                p.hincrby(k, "spent_micro", spent)
                 p.expire(k, 120 * 86400)
             if result.get("model"):
                 p.hincrby(f"ask:usage:{day}:{eng}", f"model:{result['model']}", 1)
+            if result.get("fellBack"):
+                p.hincrby(f"ask:usage:{day}:{eng}", "fell_back", 1)
             await p.execute()
     except Exception:   # nosec B110 - a counter must never break an answer
         pass
+    if ctx is not None and getattr(store, "pool", None) is not None:
+        await engines.log_cost(store.pool, result, str(ctx.user_id) if getattr(ctx, "user_id", None) else None, getattr(ctx, "plan", None), kind,
+                               qtypes, seconds)

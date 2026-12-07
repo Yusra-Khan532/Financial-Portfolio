@@ -194,7 +194,7 @@ def bank_rows(limit: Optional[int] = None, only: Optional[List[str]] = None) -> 
 
 async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, origin: str, host: str, only: Optional[List[str]] = None,
               engine: str = "claude", qset: str = "fixed", limit: Optional[int] = None) -> None:
-    """One run, question by question, kept as it goes (a run that stops half-way keeps what it answered). `engine`: Claude or ChatGPT answers
+    """One run, question by question, kept as it goes (a run that stops half-way keeps what it answered). `engine`: Claude, ChatGPT or Perplexity answers
     (ask/engine.py); the grade is always by the same Claude model, so both engines are graded alike (a judge may favour its own family's
     writing a little: read the answers side by side as well)."""
     st, pool = app.state.settings, app.state.store.pool
@@ -272,7 +272,7 @@ class StartIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     style: str = Field(pattern="^(v1|v2)$")
     only: Optional[List[str]] = Field(default=None, max_length=120)
-    engine: str = Field(default="claude", pattern="^(claude|openai)$")
+    engine: str = Field(default="claude", pattern="^(claude|openai|perplexity)$")
     qset: str = Field(default="fixed", pattern="^(fixed|bank|iris)$")    # task #538: the 48 fixed questions, or the question bank's test set; #566: Iris head-to-head
     limit: Optional[int] = Field(default=None, ge=5, le=200)
 
@@ -317,8 +317,8 @@ async def start(request: Request, body: StartIn, ctx: Ctx = Depends(admin_ctx)) 
     app, st = request.app, request.app.state.settings
     from . import engine as engines
     if not engines.keys(st).get(body.engine):
-        return _reply({"status": "not_enabled", "detail": "ChatGPT's key (OPENAI_API_KEY) is not set on this server." if body.engine == "openai"
-                       else "FinLit AI's key is not set on this server."}, 503)
+        return _reply({"status": "not_enabled", "detail": f"{engines.NAMES[body.engine]}'s key ({engines.KEY_NAMES[body.engine]}) is not set on this server."
+                       if body.engine != "claude" else "FinLit AI's key is not set on this server."}, 503)
     model = engines.model_of(body.engine, st, await engines.setting(app.state.store.pool))
     async with app.state.store.pool.acquire() as conn:
         if await conn.fetchval("SELECT count(*) FROM ask_check_runs WHERE status = 'running' AND started_at > now() - interval '2 hours'"):

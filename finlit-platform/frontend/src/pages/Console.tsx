@@ -26,6 +26,7 @@ import { MailAdmin } from "../components/admin/MailAdmin";
 import { DataSourceAdmin } from "../components/admin/DataSourceAdmin";
 import { AnswerCheck } from "../components/admin/AnswerCheck";
 import { AskEngine } from "../components/admin/AskEngine";
+import { AskCost } from "../components/admin/AskCost";
 import { LabAccess } from "../components/admin/LabAccess";
 import { WorldSourcesAdmin } from "../components/admin/WorldSourcesAdmin";   // Global Desk Part 22
 import { WorldNamesAdmin } from "../components/admin/WorldNamesAdmin";   // Global Desk Part 2
@@ -118,7 +119,7 @@ export function Console() {
       {tab === "names" && <WorldNamesAdmin />}
       {tab === "rules" && <DriverRulesAdmin />}
       {tab === "wcal" && <WorldCalendarAdmin />}
-      {tab === "ai" && <><AskEngine /><AnswerCheck /></>}
+      {tab === "ai" && <><AskEngine /><AskCost /><AnswerCheck /></>}
       {tab === "aiq" && <AiQuotasAdmin />}
       {tab === "audit" && <Audit />}
     </div>
