@@ -199,3 +199,60 @@ async def test_a_page_that_never_names_its_company_is_found_by_it(store):
     await _keep(store, "https://test615/ctx", "BAJFINANCE", "Call transcript", date(2026, 10, 22), ["Stage 3 assets were 1.06% and the coverage was 52%"])
     got = await DP.search(store, "Bajfinance stage 3 assets")
     assert got["pages"] and got["pages"][0]["symbol"] == "BAJFINANCE" and got["pages"][0]["foundBy"] == "keywords"
+
+
+# ------------------------------------------------------------------------------------------------------------------ refusals (the first live run, 8 Dec 2026)
+def refusing(seen, refuse):
+    """A stand-in that refuses (status) any request holding a document whose first passage contains a word in `refuse`."""
+    ok = fake_perplexity(seen)
+
+    async def handler_wrap(req):
+        body = json.loads(req.content)
+        for doc in body["input"] if isinstance(body["input"], list) else []:
+            for word, status in refuse.items():
+                if any(word in t for t in doc):
+                    seen.append({"refused": status, "docs": len(body["input"])})
+                    return httpx.Response(status, json={"error": "refused"})
+        return await ok._transport.handle_async_request(req)
+    return httpx.AsyncClient(transport=httpx.MockTransport(handler_wrap))
+
+
+@pg
+async def test_a_refused_document_is_sent_alone_and_then_skipped_never_the_whole_run(store):
+    await _clean(store)
+    await _keep(store, "https://test615/a", "LT", "Call transcript", date(2026, 10, 20), ["Order inflow rose 22% to Rs 65,000 crore this quarter"])
+    await _keep(store, "https://test615/b", "TCS", "Call transcript", date(2026, 10, 19), ["POISON page that Perplexity refuses for its size, say"])
+    seen: list = []
+    client = refusing(seen, {"POISON": 400})
+    res = await DP.embed_pending(store, "pplx-key", client=client)
+    assert res["embedded"] == 1 and res["skipped"] == 1 and "error" not in res
+    assert [s.get("docs") for s in seen if "refused" in s] == [2, 1]                     # the pair refused, then the bad one alone
+    assert not await DP.has_work(store, "pplx-key")                                         # the skipped passage is never asked again
+    assert (await DP.search(store, "POISON refuses", key=""))["pages"]                      # and still found by keywords
+    await client.aclose()
+
+
+@pg
+async def test_a_refused_key_ends_the_run_as_partial_and_keeps_what_was_done(store):
+    await _clean(store)
+    await _keep(store, "https://test615/k", "ITC", "Results filing", date(2026, 10, 25), ["KEYFAIL the board declared a dividend of Rs 7.85 per share"])
+    client = refusing([], {"KEYFAIL": 401})
+    res = await DP.embed_pending(store, "pplx-key", client=client)
+    assert res["error"] == "the Perplexity key was refused (401)" and res["embedded"] == 0 and res["skipped"] == 0
+    assert await DP.has_work(store, "pplx-key")                                             # tried again on the next run
+    await client.aclose()
+
+
+@pg
+async def test_the_job_says_partial_when_the_meaning_step_failed(store, monkeypatch):
+    await _clean(store)
+
+    async def boom(*a, **k):
+        return {"embedded": 0, "error": "Perplexity asked for fewer requests (429)"}
+    monkeypatch.setattr(DP, "embed_pending", boom)
+    res = await DP.run(store, "pplx-key", max_minutes=1)
+    assert res["status"] == "partial" and res["reason"].endswith("(429)")
+
+
+def test_a_window_stays_well_under_the_per_document_limit_even_for_figure_dense_text():
+    assert DP.DOC_CHARS / 3 < 32_768 * 0.7 and DP.REQ_CHARS / 3 < 120_000 * 0.7
