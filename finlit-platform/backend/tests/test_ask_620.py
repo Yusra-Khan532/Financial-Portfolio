@@ -66,6 +66,16 @@ def test_only_points_whose_quote_and_figures_are_on_their_page_are_kept():
     assert rep["dropped"] == {"no_quote": 1, "quote_not_found": 1, "figure_not_on_page": 1, "advice": 1, "unknown_section": 1}
 
 
+def test_a_reply_cut_off_by_the_output_limit_keeps_its_whole_points():
+    cut = ('{"sections": {"figures": [{"point": "Deposits grew 15.1%.", "page": 2, "quote": "Deposits grew 15.1% year on year to Rs 27.1 lakh crore"}, '
+           '{"point": "Gross NPA 1.24%.", "page": 3, "quote": "Gross NPA was 1.24% and net NPA 0.42%"}], "guidance": [{"point": "Loan growth in line", '
+           '"page": 4, "quo')
+    assert A.parse(cut) is None
+    got = A.salvage(cut)
+    assert [p["page"] for p in got["sections"]["figures"]] == [2, 3] and "guidance" not in got["sections"]
+    assert A.salvage("no points at all") is None
+
+
 def test_a_year_a_quarter_or_a_lone_digit_is_not_a_figure_to_check():
     assert A._figures("In Q2 FY27 (2026) revenue rose 12.5% to Rs 1,234 crore in 3 segments") == ["12.5", "1234"]
 
@@ -138,7 +148,7 @@ async def test_a_failed_reply_is_tried_again_after_a_day_and_a_new_prompt_rewrit
     await _clean(store)
     await _keep(store, "d", date(2026, 10, 18), PAGES)
     res = await A.run(store, "key", client=FakeClient("sorry, no JSON"))
-    assert res["failed"] == 1 and not await A.has_work(store, "key")                          # not again the same day
+    assert res["failed"] == 1 and res["failedBecause"] == {"the reply was not the JSON asked for": 1} and not await A.has_work(store, "key")                          # not again the same day
     async with store.pool.acquire() as conn:
         await conn.execute("UPDATE doc_articles SET made_at = now() - interval '2 days' WHERE link = 'https://test620/d'")
     assert await A.has_work(store, "key")
