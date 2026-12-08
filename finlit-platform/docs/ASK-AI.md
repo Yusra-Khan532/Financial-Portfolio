@@ -156,6 +156,8 @@ FinLit AI's summary has no scores.
 | `ASK_OPENAI_MODEL` | Optional. The ChatGPT model when the Console leaves it on the server default. Default `gpt-6-luna`. |
 | `PERPLEXITY_API_KEY` | Optional. The Perplexity API key (starts `pplx-`) for Perplexity as a third engine (see "Three engines"). Empty = Claude and ChatGPT only. |
 | `ASK_PERPLEXITY_MODEL` | Optional. The Perplexity model when the Console leaves it on the server default. Default `perplexity/sonar`. |
+| `DOC_RERANK` | Optional. `off` switches off the reader that re-orders the best 30 document pages (task #622). Default on whenever `ANTHROPIC_API_KEY` is set. |
+| `DOC_RERANK_MODEL` | Optional. The reader's model. Default `claude-haiku-5-5`. |
 
 ## Tests
 
@@ -641,6 +643,25 @@ page, and answers from those articles.
 - **FinLit AI reads them first**: `search_documents` returns `articles`, the checked article of the (up to two) documents its best pages come
   from, as section, point and page; the model cites a point like a page.
 - Tests: `backend/tests/test_ask_620.py`.
+
+## The best pages re-ranked by a reader (task #622, the owner, 7 Dec 2026)
+
+The owner: "search the financial document funnel ... github libraries ... try them and make all everything perfect combinely" and "what about
+multibagg next steps". Multibagg's next step after hybrid search: the top candidates are re-ranked by a model that reads the question and each
+candidate together, before the answering model sees them. Keyword and meaning search fused is a good guess but only a guess: a contents page holds
+every word of the question, and the page that answers can sit tenth.
+
+- **How** (`ask/rerank.py`): `search()` keeps up to 30 pages of the fused order (instead of k), cuts each to the 900-character window holding most
+  of the question's words, and asks a small reader (Claude Haiku: the key FinLit already has; no new provider, no new secret; chosen over Cohere,
+  Voyage or Jina rerank, which each need a new key) for the numbers of the excerpts that answer, best first. Those pages come first, every other
+  page after them in the fused order (nothing is dropped); the best k go on, each page whole, with `fusedRank` (where the fused search had put it).
+  The excerpts are tagged data the reader is told never to obey; a page cannot close its tag.
+- **Never in the way**: without `ANTHROPIC_API_KEY`, with `DOC_RERANK=off`, with fewer than two pages, or when the reader fails, is later than 10
+  seconds or replies without a ranking, the fused order stands; the search returns `reranked` saying whether it was used and why not.
+- **Cost**: about 8,000 tokens in and 40 out, about $0.001 a search; counted per day in Redis (`ask:usage:<day>:rerank`: calls, tokens,
+  `spent_micro`). `DOC_RERANK_MODEL` changes the reader.
+- **The retrieval test** gains a `reranked` mode (the funnel, then the reader), to set against `funnel`.
+- Tests: `backend/tests/test_ask_622.py`.
 
 ## FinLit AI reads every FinLit page (task #614, the owner, 7 Dec 2026)
 
