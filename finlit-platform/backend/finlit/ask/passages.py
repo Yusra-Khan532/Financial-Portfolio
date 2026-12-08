@@ -408,6 +408,14 @@ async def search_documents(gw: Any, a: Dict[str, Any]) -> Any:
     except Exception:
         log.warning("passages: the search failed", exc_info=True)
         got, funnel = {"pages": [], "searched": 0}, None
+    arts: List[Dict[str, Any]] = []
+    if got["pages"] and store is not None:
+        try:     # task #620: the checked article of the documents the best pages come from, read before the pages
+            from .articles import articles_for
+            async with store.pool.acquire() as conn:
+                arts = await articles_for(conn, list(dict.fromkeys(p["link"] for p in got["pages"])), limit=2)
+        except Exception:
+            log.warning("passages: the articles could not be read", exc_info=True)
     period = (funnel or {}).get("askedPeriod")
     notes = ["Each page is the company's own text, as filed. Cite it as [<document>, <filed date>, p.<page>]. A figure is taken from the page, never "
              "worked out from memory."]
@@ -415,10 +423,14 @@ async def search_documents(gw: Any, a: Dict[str, Any]) -> Any:
         notes.append("Nothing matched within " + ", ".join({"period": f"the period asked ({period})", "document": "the kind of document asked"}[w]
                                                             for w in funnel["widened"])
                      + "; these pages are from other documents. Say so in the answer and give each page's own date; never present them as the period asked.")
+    if arts:
+        notes.append("articles: FinLit's article of each document the pages come from, in sections, every point checked word for word against its "
+                     "page. Use them for the document's overview, guidance, segments and risks; cite a point as [<document>, <filed date>, p.<page>] "
+                     "like a page.")
     if not got["pages"]:
         notes.append("No kept page matches; read_company_document reads a document whole, search_company_filings lists the filings by quarter.")
-    return Out({"query": query, "companies": (funnel or {}).get("companies", "all"), "narrowedBy": funnel, **got}, source=SOURCE, routes=["/documents"],
-               notes=notes)
+    return Out({"query": query, "companies": (funnel or {}).get("companies", "all"), "narrowedBy": funnel, **({"articles": arts} if arts else {}), **got},
+               source=SOURCE, routes=["/documents"], notes=notes)
 
 
 def tool() -> Any:
