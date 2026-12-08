@@ -1213,7 +1213,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_da.add_argument("--limit", type=int, default=60, help="documents written in this run")
     p_da.add_argument("--max-minutes", type=float, default=25.0, help="start no new article after this many minutes; the next run continues")
     p_de = sub.add_parser("eval-doc-search", help="the document search's retrieval test (task #615): questions written for sampled pages, then how often the search finds that page")
-    p_de.add_argument("--sample", type=int, default=60, help="pages tested")
+    p_de.add_argument("--sample", type=int, default=60, help="questions in the frozen set (task #623: kept between runs; a pruned page is replaced)")
+    p_de.add_argument("--max-minutes", type=float, default=25.0, help="test no new question after this many minutes")
     p_oi = sub.add_parser("refresh-ownership", help="nightly: ownership insights of every company (docs/OWNERSHIP.md): a row from the stored shareholding, then the premium filing details (shareholders, pledge, share count, lock-in, named holders) for the companies that lack them, bounded")
     p_oi.add_argument("--max-minutes", type=float, default=20.0, help="start no new premium call after this many minutes")
     p_oi.add_argument("--limit", type=int, default=120, help="premium calls per run")
@@ -2095,7 +2096,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             return 0
         if args.cmd == "eval-doc-search":
             from .ask import passages
-            res = await passages.evaluate(store, settings.anthropic_api_key, getattr(settings, "perplexity_api_key", ""), n=args.sample)
+            from .mf import record_run
+            if not settings.anthropic_api_key:      # the questions are written by the model: nothing to test without its key (not a fault)
+                res = {"status": "skipped", "reason": "ANTHROPIC_API_KEY is not set"}
+            else:
+                try:
+                    res = await passages.evaluate(store, settings.anthropic_api_key, getattr(settings, "perplexity_api_key", ""), n=args.sample,
+                                                  max_minutes=args.max_minutes)
+                except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                    await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                    raise
+            await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:6000])
             return 0
         if args.cmd == "refresh-ownership":
