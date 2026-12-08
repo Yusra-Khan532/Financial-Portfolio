@@ -636,7 +636,7 @@ page, and answers from those articles.
   inside numbers); a quote on another page moves the point there; a quote on no page drops the point; every figure the point states must be
   printed on its page (a figure the model worked out or misread is dropped: numeric verification at write time); advice words drop the point.
   What was kept, moved and dropped (and why) is in `checks`.
-- **Cost and caps**: the newest documents first; `DOC_ARTICLES_PER_DAY` (150) and `DOC_ARTICLES_USD_PER_DAY` ($5) a day (IST); the cost of
+- **Cost and caps**: the newest documents first; `DOC_ARTICLES_PER_DAY` (600; about $0.004 an article on the first live run, 8 Dec 2026) and `DOC_ARTICLES_USD_PER_DAY` ($5) a day (IST); a reply cut off by the output limit (16,000) keeps its whole points, each checked; why an article failed is counted in the run record (`/api/mf/status`, `run:write-doc-articles`); the cost of
   each article kept (`cost_micro`); `DOC_ARTICLE_MODEL` changes the writer; without `ANTHROPIC_API_KEY` nothing is written.
 - **FinLit AI reads them first**: `search_documents` returns `articles`, the checked article of the (up to two) documents its best pages come
   from, as section, point and page; the model cites a point like a page.

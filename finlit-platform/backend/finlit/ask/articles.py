@@ -30,8 +30,8 @@ PROMPT_VERSION = "article-1"
 MODEL_DEFAULT = "claude-haiku-5-5"   # DOC_ARTICLE_MODEL changes it
 DOC_CHARS = 150_000                  # the pages handed to the writer (about 40,000 tokens); a longer document gives its most informative pages
 MAX_POINTS = 8                       # per section
-MAX_TOKENS = 8000
-PER_DAY = 150                        # DOC_ARTICLES_PER_DAY
+MAX_TOKENS = 16000                   # a ten-section annual report runs past 8,000 (the first live run, 8 Dec: 19 of 51 replies unusable)
+PER_DAY = 600                        # DOC_ARTICLES_PER_DAY (about $0.004 an article on the first live run: about $2.40 a day; 7,230 documents in ~12 days)
 USD_PER_DAY = 5.0                    # DOC_ARTICLES_USD_PER_DAY
 MAX_TRIES = 3
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -171,6 +171,29 @@ def parse(text: str) -> Optional[Dict[str, Any]]:
     return obj if isinstance(obj, dict) and isinstance(obj.get("sections"), dict) else None
 
 
+SECTION_OPEN = re.compile(r'"([a-z_]+)"\s*:\s*\[')
+POINT_OBJ = re.compile(r"\{[^{}]*\}")
+
+
+def salvage(text: str) -> Optional[Dict[str, Any]]:
+    """The complete points of a reply cut off mid-way (the output limit): every whole {"point", "page", "quote"} object, under the section it was
+    written in. None when not one whole point is there. Pure: tested."""
+    t = text or ""
+    opens = [(m.end(), m.group(1)) for m in SECTION_OPEN.finditer(t) if m.group(1) != "sections"]
+    out: Dict[str, List[Dict[str, Any]]] = {}
+    for m in POINT_OBJ.finditer(t):
+        sec = next((name for pos, name in reversed(opens) if pos <= m.start()), None)
+        if sec is None:
+            continue
+        try:
+            obj = json.loads(m.group(0))
+        except ValueError:
+            continue
+        if isinstance(obj, dict) and "point" in obj and "quote" in obj:
+            out.setdefault(sec, []).append(obj)
+    return {"sections": out} if out else None
+
+
 def _norm(text: str) -> str:
     from ..company_brief.core import norm
     return norm(text)
@@ -262,9 +285,16 @@ async def write_one(client: Any, model: str, doc: Dict[str, Any]) -> Tuple[str, 
     micro = int(round(cost(model, usage) * 1e6))
     text = "".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "") == "text")
     got = parse(text)
+    cut = False
     if got is None:
-        return "failed", None, {"reason": "the reply was not the JSON asked for", "stop": getattr(msg, "stop_reason", None)}, micro
+        got, cut = salvage(text), True
+    if got is None:
+        stop = getattr(msg, "stop_reason", None)
+        why = "the reply was cut off before one whole point" if stop == "max_tokens" else ("the model declined" if stop == "refusal" else "the reply was not the JSON asked for")
+        return "failed", None, {"reason": why, "stop": stop}, micro
     art, report = check(got, pages, doc["kind"])
+    if cut:
+        report["cutOff"] = True          # kept: the whole points before the cut, each checked like any other
     if not report["kept"]:
         return "failed", None, {**report, "reason": "no point survived the checks"}, micro
     return "ok", art, report, micro
@@ -332,6 +362,11 @@ async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 60, 
                                doc["link"], doc["symbol"], doc["kind"], doc["filed"], status, json.dumps(art) if art else None, json.dumps(checks),
                                s["model"], PROMPT_VERSION, micro)
         res[{"ok": "written", "empty": "empty", "failed": "failed"}[status]] += 1
+        if status == "failed":           # why, counted: readable at /api/mf/status (run:write-doc-articles)
+            why = str(checks.get("reason") or "unknown")[:80]
+            res.setdefault("failedBecause", {})[why] = res.setdefault("failedBecause", {}).get(why, 0) + 1
+        if checks.get("cutOff"):
+            res["cutOffKept"] = res.get("cutOffKept", 0) + 1
         res["costUsd"] = round(res["costUsd"] + micro / 1e6, 4)
         res["kept"] += int(checks.get("kept", 0) or 0)
         res["dropped"] += int(checks.get("dropped_total", 0) or 0)
