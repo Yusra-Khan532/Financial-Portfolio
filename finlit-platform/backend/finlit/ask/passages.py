@@ -336,9 +336,12 @@ async def latest_links(conn: Any, symbols: Optional[Sequence[str]], kinds: Optio
 
 
 async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None, kinds: Optional[Sequence[str]] = None, since: Optional[Any] = None,
-                 k: int = 6, key: str = "", qvec: Optional[np.ndarray] = None, until: Optional[Any] = None, latest: bool = False) -> Dict[str, Any]:
+                 k: int = 6, key: str = "", qvec: Optional[np.ndarray] = None, until: Optional[Any] = None, latest: bool = False,
+                 rerank_key: str = "", rerank_client: Any = None, redis: Any = None, env: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
     """The best pages for the question across the kept documents: keyword and meaning searches fused, grouped by page, each page whole.
-    Narrowed first by company, kind of document, filing dates and (latest) the newest document of each company and kind (task #618)."""
+    Narrowed first by company, kind of document, filing dates and (latest) the newest document of each company and kind (task #618).
+    With the Anthropic key (rerank_key), the 30 best pages are re-ordered by a reader before the best k are kept (task #622, ask/rerank.py)."""
+    from . import rerank as RR
     q = (query or "").strip()
     if store is None or not q:
         return {"pages": [], "searched": 0}
@@ -362,26 +365,40 @@ async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None
         if not fused:
             return {"pages": [], "searched": 0, "keyword": 0, "meaning": len(dense)}
         found_by = {pid: ("keywords and meaning" if pid in kw and pid in dense else "keywords" if pid in kw else "meaning") for pid, _ in fused}
-        hits = await conn.fetch("SELECT id, link, symbol, kind, filed, page FROM doc_passages WHERE id = ANY($1)", [pid for pid, _ in fused])
+        hits = await conn.fetch("SELECT id, link, symbol, kind, filed, page, text FROM doc_passages WHERE id = ANY($1)", [pid for pid, _ in fused])
         by_id = {r["id"]: r for r in hits}
+        reading = (rerank_key or rerank_client is not None) and RR.settings_of(env)["on"]
+        pool = max(k, RR.POOL) if reading else k
         pages: "OrderedDict[Tuple[str, int], Dict[str, Any]]" = OrderedDict()
+        best_text: Dict[Tuple[str, int], str] = {}
         for pid, sc in fused:
             r = by_id.get(pid)
             if r is None:
                 continue
             key2 = (r["link"], r["page"])
             if key2 not in pages:
-                if len(pages) >= k:
+                if len(pages) >= pool:
                     continue
                 pages[key2] = {"symbol": r["symbol"], "document": r["kind"], "filed": r["filed"].isoformat() if r["filed"] else None, "page": r["page"],
                                "link": r["link"], "score": round(sc, 4), "foundBy": found_by[pid]}
+                best_text[key2] = r["text"] or ""
+        reranked: Optional[Dict[str, Any]] = None
+        if reading:      # task #622: the reader re-orders the pool; every page is kept in the order, the best k go on
+            keys = list(pages)
+            items = [{**pages[x], "excerpt": RR.excerpt(best_text[x], q)} for x in keys]
+            new, reranked = await RR.rerank(q, items, k, rerank_key, client=rerank_client, env=env, redis=redis)
+            if new is not None:
+                for i in new:
+                    pages[keys[i]]["fusedRank"] = i + 1      # where the fused search had put it
+                pages = OrderedDict((keys[i], pages[keys[i]]) for i in new)
+        pages = OrderedDict(list(pages.items())[:k])
         titles = {r["link"]: r["title"] for r in await conn.fetch("SELECT link, title FROM document_pages WHERE link = ANY($1)", list({l for l, _ in pages}))}
         for (link, page), p in pages.items():
             parts = await conn.fetch("SELECT text FROM doc_passages WHERE link = $1 AND page = $2 ORDER BY part", link, page)
             text = "\n".join(x["text"] for x in parts)
             p["title"] = titles.get(link)
             p["text"] = text[:PAGE_CHARS] + ("…" if len(text) > PAGE_CHARS else "")
-    return {"pages": list(pages.values()), "searched": len(fused), "keyword": len(kw), "meaning": len(dense)}
+    return {"pages": list(pages.values()), "searched": len(fused), "keyword": len(kw), "meaning": len(dense), **({"reranked": reranked} if reranked else {})}
 
 
 async def stats(store: Any) -> Dict[str, Any]:
@@ -417,8 +434,8 @@ SOURCE = ("FinLit's Documents: the companies' own results filings, investor pres
           "by FinLit (finlitventures.com/documents)")
 
 
-async def funnel_search(store: Any, query: str, given: Dict[str, Any], key: str = "", k: int = 6,
-                        qvec: Optional[np.ndarray] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+async def funnel_search(store: Any, query: str, given: Dict[str, Any], key: str = "", k: int = 6, qvec: Optional[np.ndarray] = None,
+                        rerank_key: str = "", rerank_client: Any = None, env: Optional[Dict[str, str]] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """The metadata-first funnel (task #618): the documents the question is about (ask/funnel.py), searched; when nothing matches there, wider
     one step at a time (the period, then the kind of document; never another company). Returns the pages and what the search was narrowed by."""
     from . import funnel as FN
@@ -430,7 +447,7 @@ async def funnel_search(store: Any, query: str, given: Dict[str, Any], key: str 
             widened.append(step)
         used = q
         got = await search(store, query, q["symbols"] or None, q["kinds"] or None, q["since"], k=k, key=key, qvec=qvec, until=q["until"],
-                           latest=q["latest"])
+                           latest=q["latest"], rerank_key=rerank_key, rerank_client=rerank_client, redis=getattr(store, "redis", None), env=env)
         if got["pages"]:
             break
     out = FN.describe(used, widened if got["pages"] else [])
@@ -442,10 +459,12 @@ async def search_documents(gw: Any, a: Dict[str, Any]) -> Any:
     from ..mcp.tools import Out
     from . import docstore
     store = docstore.store_of(gw)
-    key = str(getattr(getattr(getattr(getattr(gw, "app", None), "state", None), "settings", None), "perplexity_api_key", "") or "")
+    settings = getattr(getattr(getattr(gw, "app", None), "state", None), "settings", None)
+    key = str(getattr(settings, "perplexity_api_key", "") or "")
+    reader = str(getattr(settings, "anthropic_api_key", "") or "")       # task #622: the reranker uses the key FinLit already has
     query = str(a.get("query") or "")
     try:
-        got, funnel = await funnel_search(store, query, a, key=key, k=int(a.get("limit") or 6))
+        got, funnel = await funnel_search(store, query, a, key=key, k=int(a.get("limit") or 6), rerank_key=reader)
     except Exception:
         log.warning("passages: the search failed", exc_info=True)
         got, funnel = {"pages": [], "searched": 0}, None
@@ -544,11 +563,13 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
         except Exception:
             log.warning("retrieval test: no question for %s p.%s", p["link"], p["page"], exc_info=True)
             continue
-        for mode, key in (("keywords", ""), ("both", perplexity_key), ("funnel", perplexity_key)):
+        for mode, key in (("keywords", ""), ("both", perplexity_key), ("funnel", perplexity_key), ("reranked", perplexity_key)):
             if mode == "both" and not perplexity_key:
                 continue
             if mode == "funnel":      # task #618: the company (and any kind or period) read from the question itself, nothing given
                 got, _ = await funnel_search(store, question, {}, key=key, k=k)
+            elif mode == "reranked":  # task #622: the funnel, then the reader re-orders the 30 best pages
+                got, _ = await funnel_search(store, question, {}, key=key, k=k, rerank_key=anthropic_key)
             else:
                 got = await search(store, question, symbols=[p["symbol"]], k=k, key=key)
             pages = [(x["link"], x["page"]) for x in got["pages"]]
@@ -557,7 +578,7 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
             t["first"] += int(bool(pages) and pages[0] == (p["link"], p["page"]))
             t["within"] += int((p["link"], p["page"]) in pages)
     summary = {}
-    for mode in ("keywords", "both", "funnel"):
+    for mode in ("keywords", "both", "funnel", "reranked"):
         rows_ = [v for kk, v in res.items() if kk.startswith(mode + ":")]
         asked = sum(v["asked"] for v in rows_)
         if asked:
