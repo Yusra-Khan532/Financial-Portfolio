@@ -663,6 +663,20 @@ every word of the question, and the page that answers can sit tenth.
 - **The retrieval test** gains a `reranked` mode (the funnel, then the reader), to set against `funnel`.
 - Tests: `backend/tests/test_ask_622.py`.
 
+## The retrieval test every week (task #623, the owner, 7 Dec 2026)
+
+The retrieval test (#615; Multibagg's "page hit", 56% on their first try) could only be run by hand on the server. The `doc-search-test` job
+(docs/JOBS.md) now runs it every Sunday, and once at once after it ships:
+
+- **A frozen question set**: 60 questions, each written once for one sampled page and kept (`mf_meta` `doc-search-testset`), so one week's
+  numbers compare with the last; a question whose page was pruned is replaced. Pages are sampled from passages that have their meaning when any
+  has it, so the test measures the search and not how far the embedding job has got (`coverage` beside the numbers says that).
+- **Every mode**: keywords alone, keywords and meaning, the funnel (company, kind and period read from the question, nothing given) and the
+  funnel re-ranked by the reader (#622); first and within six, by kind of document. The question's meaning is fetched once for all modes.
+- **Where**: `/api/mf/status`, `run:eval-doc-search` (`summary`, `byKind`, `previous`, `coverage`); the last 26 runs in `mf_meta`
+  `doc-search-history`. By hand on the server: `python -m finlit.worker eval-doc-search --sample 60`.
+- Tests: `backend/tests/test_ask_623.py`.
+
 ## FinLit AI reads every FinLit page (task #614, the owner, 7 Dec 2026)
 
 The owner: "our finlit AI not covering lot of pages on our website also as i tested now it didn't even read result page ... please solve these kind

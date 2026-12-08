@@ -546,42 +546,122 @@ def sample_pages(rows: List[Dict[str, Any]], n: int) -> List[Dict[str, Any]]:
     return out
 
 
-async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int = 60, model: str = "claude-haiku-5-5", k: int = 6) -> Dict[str, Any]:
-    """The retrieval test: for sampled pages, a question that page answers, then the search; how often the page comes back first and within k,
-    by kind of document, with keywords alone and with meaning too. No answer is written; only the search is tested."""
-    import anthropic
+TESTSET_KEY = "doc-search-testset"       # mf_meta: the frozen questions, so one week's numbers compare with the last (task #623)
+HISTORY_KEY = "doc-search-history"       # mf_meta: the summary of the last HISTORY_RUNS runs
+HISTORY_RUNS = 26
+MODES = ("keywords", "both", "funnel", "reranked")
+
+
+async def _write_question(client: Any, model: str, p: Dict[str, Any]) -> Optional[str]:
+    try:
+        msg = await client.messages.create(model=model, max_tokens=120, messages=[{"role": "user", "content": EVAL_PROMPT.format(symbol=p["symbol"], text=p["text"][:3000])}])
+    except Exception:
+        log.warning("retrieval test: no question for %s p.%s", p["link"], p["page"], exc_info=True)
+        return None
+    q = " ".join("".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "text") == "text").split())
+    return q[:400] or None
+
+
+async def frozen_questions(store: Any, client: Any, model: str, n: int, deadline: Optional[float] = None) -> Tuple[List[Dict[str, Any]], int]:
+    """The frozen questions (task #623): those kept from earlier runs whose page still exists, topped up to n with questions written for newly
+    sampled pages. Pages are sampled from passages that have their meaning when any has (the test then measures the search, not how far the
+    embedding job has got), spread over documents by a stable hash of the link (not the alphabet). Returns (items, how many were new)."""
+    from ..mf import _meta, _set_meta
     async with store.pool.acquire() as conn:
-        rows = [dict(r) for r in await conn.fetch("SELECT DISTINCT ON (link, page) link, symbol, kind, page, part, text FROM doc_passages "
-                                                  "WHERE length(text) > 400 ORDER BY link, page, part LIMIT 20000")]
-    picks = sample_pages(rows, n)
-    client = anthropic.AsyncAnthropic(api_key=anthropic_key)
+        saved = (await _meta(conn, TESTSET_KEY) or {}).get("items") or []
+        live = set()
+        if saved:
+            live = {(r["link"], r["page"]) for r in await conn.fetch(
+                "SELECT DISTINCT link, page FROM doc_passages WHERE (link, page) IN (SELECT * FROM unnest($1::text[], $2::int[]))",
+                [x["link"] for x in saved], [int(x["page"]) for x in saved])}
+    keep = [x for x in saved if (x["link"], int(x["page"])) in live][:n]
+    made = 0
+    if len(keep) < n:
+        async with store.pool.acquire() as conn:
+            dense = bool(await conn.fetchval("SELECT EXISTS (SELECT 1 FROM doc_passages WHERE emb IS NOT NULL)"))
+            rows = [dict(r) for r in await conn.fetch(
+                "SELECT * FROM (SELECT DISTINCT ON (link, page) link, symbol, kind, page, part, text FROM doc_passages WHERE length(text) > 400 "
+                "AND ($1 = false OR emb IS NOT NULL) ORDER BY link, page, part) x ORDER BY md5(link), page LIMIT 20000", dense)]
+        used = {(x["link"], int(x["page"])) for x in keep}
+        for p in sample_pages(rows, 3 * n):
+            if len(keep) >= n or (deadline is not None and time.monotonic() > deadline):
+                break
+            if (p["link"], p["page"]) in used:
+                continue
+            q = await _write_question(client, model, p)
+            if q:
+                keep.append({"link": p["link"], "page": int(p["page"]), "symbol": p["symbol"], "kind": p["kind"], "question": q})
+                used.add((p["link"], p["page"]))
+                made += 1
+    if made or len(keep) != len(saved):
+        async with store.pool.acquire() as conn:
+            await _set_meta(conn, TESTSET_KEY, {"items": keep, "model": model})
+    return keep, made
+
+
+async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int = 60, model: str = "claude-haiku-5-5", k: int = 6,
+                   max_minutes: Optional[float] = None, client: Any = None) -> Dict[str, Any]:
+    """The retrieval test: for each frozen question (written for one page), the search in each mode; how often that page comes back first and
+    within k, by kind of document: keywords alone, keywords and meaning, the funnel (#618: the company, kind and period read from the question,
+    nothing given) and the funnel re-ranked by the reader (#622). No answer is written; only the search is tested. Kept with the last runs'
+    summaries so a change shows week on week (task #623)."""
+    from ..mf import _meta, _set_meta
+    started = time.monotonic()
+    deadline = started + max_minutes * 60 if max_minutes else None
+    if client is None:
+        import anthropic
+        client = anthropic.AsyncAnthropic(api_key=anthropic_key, max_retries=2, timeout=60.0)
+    items, made = await frozen_questions(store, client, model, n, deadline)
     res: Dict[str, Dict[str, int]] = {}
-    for p in picks:
-        try:
-            msg = await client.messages.create(model=model, max_tokens=120, messages=[{"role": "user", "content": EVAL_PROMPT.format(symbol=p["symbol"], text=p["text"][:3000])}])
-            question = "".join(getattr(b, "text", "") for b in msg.content).strip()
-        except Exception:
-            log.warning("retrieval test: no question for %s p.%s", p["link"], p["page"], exc_info=True)
-            continue
-        for mode, key in (("keywords", ""), ("both", perplexity_key), ("funnel", perplexity_key), ("reranked", perplexity_key)):
+    errors, tested, stopped = 0, 0, None
+    for p in items:
+        if deadline is not None and time.monotonic() > deadline:
+            stopped = f"time: {tested} of {len(items)} questions tested"
+            break
+        tested += 1
+        target = (p["link"], int(p["page"]))
+        qv = await embed_query(perplexity_key, p["question"]) if perplexity_key else None     # the question's meaning once, for every mode that uses it
+        for mode in MODES:
             if mode == "both" and not perplexity_key:
                 continue
-            if mode == "funnel":      # task #618: the company (and any kind or period) read from the question itself, nothing given
-                got, _ = await funnel_search(store, question, {}, key=key, k=k)
-            elif mode == "reranked":  # task #622: the funnel, then the reader re-orders the 30 best pages
-                got, _ = await funnel_search(store, question, {}, key=key, k=k, rerank_key=anthropic_key)
-            else:
-                got = await search(store, question, symbols=[p["symbol"]], k=k, key=key)
+            try:
+                if mode == "funnel":
+                    got, _ = await funnel_search(store, p["question"], {}, key=perplexity_key, k=k, qvec=qv)
+                elif mode == "reranked":
+                    got, _ = await funnel_search(store, p["question"], {}, key=perplexity_key, k=k, qvec=qv, rerank_key=anthropic_key)
+                else:
+                    got = await search(store, p["question"], symbols=[p["symbol"]], k=k, key=perplexity_key if mode == "both" else "",
+                                       qvec=qv if mode == "both" else None)
+            except Exception:
+                log.warning("retrieval test: the %s search failed", mode, exc_info=True)
+                errors += 1
+                continue
             pages = [(x["link"], x["page"]) for x in got["pages"]]
             t = res.setdefault(f"{mode}:{p['kind']}", {"asked": 0, "first": 0, "within": 0})
             t["asked"] += 1
-            t["first"] += int(bool(pages) and pages[0] == (p["link"], p["page"]))
-            t["within"] += int((p["link"], p["page"]) in pages)
+            t["first"] += int(bool(pages) and pages[0] == target)
+            t["within"] += int(target in pages)
     summary = {}
-    for mode in ("keywords", "both", "funnel", "reranked"):
+    for mode in MODES:
         rows_ = [v for kk, v in res.items() if kk.startswith(mode + ":")]
         asked = sum(v["asked"] for v in rows_)
         if asked:
             summary[mode] = {"asked": asked, "firstPct": round(100 * sum(v["first"] for v in rows_) / asked, 1),
                              f"within{k}Pct": round(100 * sum(v["within"] for v in rows_) / asked, 1)}
-    return {"summary": summary, "byKind": res, "sampled": len(picks)}
+    out: Dict[str, Any] = {"status": "ok" if tested else "partial", "summary": summary, "byKind": res, "questions": len(items), "tested": tested,
+                           "newQuestions": made, "errors": errors, "coverage": await stats(store), "seconds": round(time.monotonic() - started, 1),
+                           **({"stopped": stopped} if stopped else {})}
+    if not items:
+        out["reason"] = "no page to test yet (the doc-index job has not split any document)"
+    try:
+        async with store.pool.acquire() as conn:
+            hist = (await _meta(conn, HISTORY_KEY) or {}).get("runs") or []
+            if hist:
+                out["previous"] = hist[-1]
+            if summary:
+                from datetime import datetime, timezone
+                hist = (hist + [{"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "tested": tested, "summary": summary}])[-HISTORY_RUNS:]
+                await _set_meta(conn, HISTORY_KEY, {"runs": hist})
+    except Exception:
+        log.warning("retrieval test: the history could not be kept", exc_info=True)
+    return out
