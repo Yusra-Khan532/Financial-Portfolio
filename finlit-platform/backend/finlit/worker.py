@@ -2073,14 +2073,23 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if args.cmd == "index-documents":
             from .ask import passages
             from .mf import record_run
-            res = await passages.run(store, getattr(settings, "perplexity_api_key", ""), max_minutes=args.max_minutes, limit=args.limit)
+            try:
+                res = await passages.run(store, getattr(settings, "perplexity_api_key", ""), max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why (the host's logs are not reachable from outside), then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
-            return 0
+            from .jobs.reasons import PARTIAL_EXIT
+            return PARTIAL_EXIT if res.get("status") == "partial" else 0
         if args.cmd == "write-doc-articles":
             from .ask import articles
             from .mf import record_run
-            res = await articles.run(store, settings.anthropic_api_key, max_minutes=args.max_minutes, limit=args.limit)
+            try:
+                res = await articles.run(store, settings.anthropic_api_key, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0

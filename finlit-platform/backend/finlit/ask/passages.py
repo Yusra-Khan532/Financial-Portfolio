@@ -38,8 +38,9 @@ MIN_CHARS = 40               # a near-empty page (a cover, a blank) is not a pas
 CANDIDATES = 30              # from each search, as Multibagg's prefetch
 RRF_K = 60
 PAGE_CHARS = 3500            # a page handed to the model is cut at this length
-REQ_CHARS = 300_000          # one embedding request: about 75,000 tokens (the API allows 120,000)
-DOC_CHARS = 100_000          # one "document" in a request: about 25,000 tokens (the API allows 32,768); a longer one is sent in windows
+REQ_CHARS = 200_000          # one embedding request: at most about 70,000 tokens even for figure-dense text (3 characters a token; the API allows 120,000)
+DOC_CHARS = 60_000           # one "document" in a request: at most about 20,000 tokens (the API allows 32,768); a longer one is sent in windows
+PENDING = "emb IS NULL AND emb_model IS NULL"   # waiting for its meaning (a passage Perplexity refused alone is marked 'skipped:<status>', never asked again)
 DENSE_ROWS = 60_000          # a meaning search with no company named looks at the newest this many passages
 
 
@@ -85,7 +86,7 @@ async def index_document(conn: Any, link: str, symbol: str, kind: str, filed: An
 
 async def index_missing(store: Any, limit: int = 200, deadline: Optional[float] = None) -> Dict[str, int]:
     """Passages for the kept documents that have none yet (kept before task #615), newest first."""
-    done = made = 0
+    done = made = failed = 0
     async with store.pool.acquire() as conn:
         todo = await conn.fetch("SELECT link FROM document_pages WHERE passages_at IS NULL ORDER BY filed DESC NULLS LAST LIMIT $1", limit)
         for r in todo:
@@ -98,9 +99,14 @@ async def index_missing(store: Any, limit: int = 200, deadline: Optional[float] 
             if isinstance(pages, str):
                 import json
                 pages = json.loads(pages)
-            made += await index_document(conn, d["link"], d["symbol"], d["kind"], d["filed"], pages or [])
+            try:
+                made += await index_document(conn, d["link"], d["symbol"], d["kind"], d["filed"], pages or [])
+            except Exception as e:   # one unreadable document never stops the others: it is marked done without passages (keyword search skips it)
+                log.warning("passages: a document could not be split (%s)", type(e).__name__)
+                await conn.execute("UPDATE document_pages SET passages_at = now() WHERE link = $1", d["link"])
+                failed += 1
             done += 1
-    return {"documents": done, "passages": made}
+    return {"documents": done, "passages": made, **({"failed": failed} if failed else {})}
 
 
 # ---------------------------------------------------------------------------------------------------- meaning (Perplexity embeddings)
@@ -126,12 +132,21 @@ def as_matrix(rows: Sequence[bytes]) -> np.ndarray:
     return m / n
 
 
+class EmbedError(RuntimeError):
+    def __init__(self, status: int, text: str):
+        super().__init__(f"embeddings answered {status}: {text[:200]}")
+        self.status = status
+
+
 async def _embed(client: httpx.AsyncClient, key: str, inputs: Any, kind: str) -> Any:
     r = await client.post(EMBED_URL, headers={"Authorization": f"Bearer {key}"},
                           json={"model": EMBED_MODEL, "input": inputs, "input_type": kind, "encoding_format": "base64_int8"})
     if r.status_code != 200:
-        raise RuntimeError(f"embeddings answered {r.status_code}: {r.text[:200]}")
+        raise EmbedError(r.status_code, r.text)
     return r.json()
+
+
+STOP = {401: "the Perplexity key was refused (401)", 403: "the Perplexity key may not use embeddings (403)", 429: "Perplexity asked for fewer requests (429)"}
 
 
 def windows(passages: List[Tuple[int, str]], limit: int = DOC_CHARS) -> List[List[Tuple[int, str]]]:
@@ -154,36 +169,56 @@ async def embed_pending(store: Any, key: str, max_minutes: float = 20.0, max_doc
     deadline = time.monotonic() + max_minutes * 60
     own = client is None
     client = client or httpx.AsyncClient(timeout=120.0)
-    embedded = requests = docs = 0
+    embedded = requests = docs = skipped = 0
+    error: Optional[str] = None
     try:
         async with store.pool.acquire() as conn:
             links = [r["link"] for r in await conn.fetch(
-                "SELECT link FROM doc_passages WHERE emb IS NULL GROUP BY link ORDER BY max(filed) DESC NULLS LAST LIMIT $1", max_docs)]
+                f"SELECT link FROM doc_passages WHERE {PENDING} GROUP BY link ORDER BY max(filed) DESC NULLS LAST LIMIT $1", max_docs)]   # nosec B608 - a constant
         batch: List[List[Tuple[int, str]]] = []
         size = 0
 
-        async def flush() -> None:
-            nonlocal batch, size, embedded, requests
-            if not batch:
+        async def send(group: List[List[Tuple[int, str]]]) -> None:
+            """One request; when Perplexity refuses a group of documents, each is sent alone, and one refused alone is marked skipped."""
+            nonlocal embedded, requests, skipped
+            try:
+                got = await _embed(client, key, [[t for _, t in w] for w in group], "document")
+            except EmbedError as e:
+                requests += 1
+                if e.status in STOP or e.status >= 500:
+                    raise
+                if len(group) > 1:
+                    for w in group:
+                        await send([w])
+                    return
+                async with store.pool.acquire() as conn2:
+                    await conn2.executemany("UPDATE doc_passages SET emb_model = $1 WHERE id = $2", [(f"skipped:{e.status}", pid) for pid, _ in group[0]])
+                skipped += len(group[0])
+                log.warning("passages: Perplexity refused one document window (%s); its passages stay keyword-only", e.status)
                 return
-            got = await _embed(client, key, [[t for _, t in w] for w in batch], "document")
             requests += 1
             updates = []
             for i, item in enumerate(got.get("data") or []):
                 vecs = item.get("data") if isinstance(item, dict) and isinstance(item.get("data"), list) else [item]
                 for j, v in enumerate(vecs):
-                    pid = batch[i][j][0]
+                    pid = group[i][j][0]
                     updates.append((decode(v["embedding"]), EMBED_MODEL, pid))
             async with store.pool.acquire() as conn2:
                 await conn2.executemany("UPDATE doc_passages SET emb = $1, emb_model = $2 WHERE id = $3", updates)
             embedded += len(updates)
-            batch, size = [], 0
+
+        async def flush() -> None:
+            nonlocal batch, size
+            if not batch:
+                return
+            group, batch, size = batch, [], 0
+            await send(group)
 
         for link in links:
             if time.monotonic() > deadline:
                 break
             async with store.pool.acquire() as conn:
-                rows = await conn.fetch("SELECT id, symbol, kind, filed, page, text FROM doc_passages WHERE link = $1 AND emb IS NULL ORDER BY page, part", link)
+                rows = await conn.fetch(f"SELECT id, symbol, kind, filed, page, text FROM doc_passages WHERE link = $1 AND {PENDING} ORDER BY page, part", link)   # nosec B608 - a constant
             for w in windows([(r["id"], header(r["symbol"], r["kind"], r["filed"], r["page"]) + r["text"]) for r in rows]):
                 chars = sum(len(t) for _, t in w)
                 if batch and (size + chars > REQ_CHARS or len(batch) >= 500):
@@ -192,10 +227,14 @@ async def embed_pending(store: Any, key: str, max_minutes: float = 20.0, max_doc
                 size += chars
             docs += 1
         await flush()
+    except EmbedError as e:          # the key refused, too many requests, or Perplexity down: what is embedded stays; the next run continues
+        error = STOP.get(e.status) or f"Perplexity answered {e.status}"
+    except httpx.HTTPError as e:
+        error = f"Perplexity could not be reached ({type(e).__name__})"
     finally:
         if own:
             await client.aclose()
-    return {"embedded": embedded, "documents": docs, "requests": requests, "model": EMBED_MODEL}
+    return {"embedded": embedded, "documents": docs, "requests": requests, "skipped": skipped, "model": EMBED_MODEL, **({"error": error} if error else {})}
 
 
 _QCACHE: "OrderedDict[str, np.ndarray]" = OrderedDict()
@@ -357,7 +396,7 @@ async def has_work(store: Any, key: str) -> bool:
     async with store.pool.acquire() as conn:
         if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM document_pages WHERE passages_at IS NULL)"):
             return True
-        return bool(key) and bool(await conn.fetchval("SELECT EXISTS (SELECT 1 FROM doc_passages WHERE emb IS NULL)"))
+        return bool(key) and bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 FROM doc_passages WHERE {PENDING})"))   # nosec B608 - a constant
 
 
 async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 400) -> Dict[str, Any]:
@@ -366,7 +405,9 @@ async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 400)
     made = await index_missing(store, limit=limit, deadline=started + max_minutes * 60 * 0.4)
     left = max(1.0, max_minutes - (time.monotonic() - started) / 60)
     emb = await embed_pending(store, key, max_minutes=left, max_docs=limit)
-    return {"indexed": made, "embedded": emb, "totals": await stats(store), "seconds": round(time.monotonic() - started, 1)}
+    status = "partial" if emb.get("error") else "ok"     # the passages (keyword search) are the essential step; their meaning is the optional one
+    return {"status": status, **({"reason": emb["error"]} if emb.get("error") else {}), "indexed": made, "embedded": emb, "totals": await stats(store),
+            "seconds": round(time.monotonic() - started, 1)}
 
 
 
