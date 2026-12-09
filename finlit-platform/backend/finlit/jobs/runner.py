@@ -123,6 +123,28 @@ class ShardHandle:
         return self.parts[0].tail()
 
 
+LIGHT_NICE = 10   # every other job (light, hourly ones such as doc-index and doc-articles) below the website too, just above the bulk loads (9 Dec 2026)
+JOB_DB_POOL_MAX = int(os.environ.get("JOB_DB_POOL_MAX") or 4)   # database connections one job process may hold at once (the website keeps 10)
+
+
+def job_nice(cls: str, bulk_nice: int) -> int:
+    """CPU priority of a job process. When the server's two CPUs are busy the website is served first (9 Dec 2026: pages took 3 to 6 s while the jobs
+    ran at the website's own priority): bulk and audit loads at `bulk_nice` (15), every other job at LIGHT_NICE. Only an on-demand build, which a member
+    is waiting for on the page, keeps the website's priority. A lower priority never stops or skips a job: it only waits for idle CPU first."""
+    if cls == "ondemand":
+        return 0
+    return bulk_nice if cls in ("bulk", "audit") else LIGHT_NICE
+
+
+def job_env(job_name: str, cls: str) -> Dict[str, str]:
+    """What a job process gets beyond the container's environment. FINLIT_DB_POOL_MAX caps its database pool (Store.connect) so a few job processes
+    cannot take the connections and the database's attention the website needs; an on-demand build keeps the full pool."""
+    env = {"FINLIT_JOB_NAME": job_name}
+    if cls != "ondemand":
+        env["FINLIT_DB_POOL_MAX"] = str(max(2, JOB_DB_POOL_MAX))
+    return env
+
+
 class ProcessRunner:
     def __init__(self, python: Optional[str] = None, log_dir: str = "/tmp", nice: int = 15, oom_adj: int = 500, cwd: Optional[str] = None) -> None:  # nosec B108 - the container's own /tmp, where the job logs have always been
         self.python, self.log_dir, self.nice, self.oom_adj, self.cwd = python or os.environ.get("PYTHON") or sys.executable, Path(log_dir), nice, oom_adj, cwd
@@ -153,14 +175,14 @@ class ProcessRunner:
             except OSError:
                 pass
             hb_path.touch()
-            env = {**os.environ, "MALLOC_ARENA_MAX": os.environ.get("MALLOC_ARENA_MAX", "2"), "FINLIT_JOB_NAME": job.name, "FINLIT_JOB_HEARTBEAT": str(hb_path), **(extra_env or {})}
+            env = {**os.environ, "MALLOC_ARENA_MAX": os.environ.get("MALLOC_ARENA_MAX", "2"), **job_env(job.name, job.cls), "FINLIT_JOB_HEARTBEAT": str(hb_path), **(extra_env or {})}
             args = [self.python, *job.argv]
             if job.shards > 1:
                 args += ["--shard", f"{k}/{job.shards}"]
             with open(log_path, "ab") as out:
                 out.write(f"\n--- {time.strftime('%F %T')} start {job.name}\n".encode())
                 proc = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT, env=env, cwd=self.cwd,  # nosec B603 - fixed list, no shell
-                                        start_new_session=True, preexec_fn=self._preexec(self.nice if job.cls in ("bulk", "audit") else 0, self.oom_adj))  # nosec B602
+                                        start_new_session=True, preexec_fn=self._preexec(job_nice(job.cls, self.nice), self.oom_adj))  # nosec B602
             parts.append(ProcHandle(proc, log_path, hb_path))
         return parts[0] if len(parts) == 1 else ShardHandle(parts)
 

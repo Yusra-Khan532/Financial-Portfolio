@@ -87,6 +87,9 @@ services:
       db: {condition: service_healthy}
       redis: {condition: service_healthy}
     mem_limit: ${JOBS_MEM_LIMIT:-800m}        # the supervisor's memory gate reads this limit (finlit/jobs/resources.py); a sector job needs more (docs/SECTORS.md)
+    # CPU weight when the two CPUs are busy (9 Dec 2026): the website (app, default 1024) gets four times the jobs' share, so pages stay quick while jobs
+    # run. Only a weight, never a cap: on an idle server the jobs still use all the CPU they want, so no job is slowed down when nothing else is running.
+    cpu_shares: ${JOBS_CPU_SHARES:-256}
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     init: true

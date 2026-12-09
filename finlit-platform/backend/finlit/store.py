@@ -172,6 +172,24 @@ REDIS_MAX_CONNECTIONS = int(os.getenv("REDIS_MAX_CONNECTIONS", "40"))   # below 
 REDIS_TIMEOUT = 3.0   # seconds: a hung Redis must fail a request quickly (it is a cache: callers fall back to Postgres), not hold it for 15 s
 
 
+POOL_MAX = 10   # connections the website's pool may hold
+
+
+def pool_size() -> int:
+    """The pool's size: POOL_MAX, or less where FINLIT_DB_POOL_MAX says so. The job runner sets it for every job process (finlit/jobs/runner.py,
+    job_env) so the jobs share the database with the website instead of crowding it (9 Dec 2026). Never more than POOL_MAX, never below 2."""
+    raw = os.getenv("FINLIT_DB_POOL_MAX", "").strip()
+    try:
+        return max(2, min(POOL_MAX, int(raw))) if raw else POOL_MAX
+    except ValueError:
+        return POOL_MAX
+
+
+def connection_label() -> str:
+    """application_name of each connection, so the database's own activity view shows which job (or the website) runs a query."""
+    return ("finlit-job:" + os.getenv("FINLIT_JOB_NAME", "").strip())[:63] if os.getenv("FINLIT_JOB_NAME", "").strip() else "finlit"
+
+
 class _Pool(asyncpg.pool.Pool):
     """asyncpg's pool, but a request waiting for a free connection gives up after `acquire_timeout` seconds instead of waiting forever."""
     __slots__ = ("acquire_timeout",)
@@ -236,8 +254,9 @@ class Store:
         # min_size=0 and a 30 s idle lifetime: asyncpg never closes the last "floor" connection of a pool (min_size>=1), so a web server or a job pool with
         # min_size=1 kept one connection open for ever and a serverless database (Neon) could not suspend. Now the pool holds no connection while nothing runs,
         # and nothing connects at start-up (the first query does).
-        pool = _Pool(dsn, connection_class=asyncpg.Connection, record_class=asyncpg.Record, init_size=None, min_size=0, max_size=10, max_queries=50000,
-                     loop=None, connect=None, setup=None, init=None, reset=None, max_inactive_connection_lifetime=idle_seconds, command_timeout=10, timeout=15, **extra)
+        pool = _Pool(dsn, connection_class=asyncpg.Connection, record_class=asyncpg.Record, init_size=None, min_size=0, max_size=pool_size(), max_queries=50000,
+                     loop=None, connect=None, setup=None, init=None, reset=None, max_inactive_connection_lifetime=idle_seconds, command_timeout=10, timeout=15,
+                     server_settings={**extra.pop("server_settings", {}), "application_name": connection_label()}, **extra)
         pool.acquire_timeout = acquire_timeout
         await pool
         redis = _redis(settings.redis_url)
