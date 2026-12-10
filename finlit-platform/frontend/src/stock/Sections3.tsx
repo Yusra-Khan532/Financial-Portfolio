@@ -88,6 +88,10 @@ export function ratioChange(unit: string | null | undefined, last: number, prev:
   return { delta: d, text: unit === "days" ? `${sg}${nf(a, 0)} days` : unit === "x" ? `${sg}${nf(a, 2)}×` : `${sg}${nf(a, 2)} pts` };
 }
 
+/** Task #621 (pack 06): each ratio row of "All ratios today" carries an id, so the glossary's "Where to find it" opens the report on that row
+ *  (/stocks/TCS#ratios-pe). The pack's names: ratios-pe, -peg, -roe, -roce, -de, -icr; every other ratio is its key with hyphens. */
+export const ratioAnchor = (k: string) => "ratios-" + (({ debt_to_equity: "de", interest_coverage: "icr" } as Record<string, string>)[k] ?? k.replace(/_/g, "-"));
+
 /** The ratios the history shows first (task #37): the rest are one tap away ("Show all"). */
 const HEAD_RATIOS = ["roe", "roce", "net_margin", "debt_to_equity", "interest_coverage", "current_ratio", "asset_turnover", "debtor_days"];
 const rank = (k: string) => { const i = HEAD_RATIOS.indexOf(k); return i < 0 ? 99 : i; };
@@ -206,7 +210,7 @@ export function RatiosSection({ r, lender = false, sector, industry, labels }: {
               {rows.map((k) => {
                 const e = r.latest[k], gl = r.glossary[k];
                 return (
-                  <div className="mrow" key={k}><span className="k"><i className={"bttr " + (e.better || "")} title={e.better ? `${e.better === "higher" ? "Higher" : "Lower"} is usually better` : ""}>{e.better === "higher" ? "▲" : e.better === "lower" ? "▼" : "•"}</i><InfoTerm g={gl}>{e.label}</InfoTerm></span><span className="v">{fmtUnit(e.value, e.unit)}<span className="unit" style={{ marginLeft: 6, fontSize: "var(--fs-12)" }}>{e.period === "latest" ? "" : e.period}</span></span></div>
+                  <div className="mrow" key={k} id={ratioAnchor(k)}><span className="k"><i className={"bttr " + (e.better || "")} title={e.better ? `${e.better === "higher" ? "Higher" : "Lower"} is usually better` : ""}>{e.better === "higher" ? "▲" : e.better === "lower" ? "▼" : "•"}</i><InfoTerm g={gl}>{e.label}</InfoTerm></span><span className="v">{fmtUnit(e.value, e.unit)}<span className="unit" style={{ marginLeft: 6, fontSize: "var(--fs-12)" }}>{e.period === "latest" ? "" : e.period}</span></span></div>
                 );
               })}
               {gold && keys.length > 2 && <div className="more-gold" role="button" tabIndex={0} onClick={() => upgrade("gold", "Detailed ratio analysis is a Gold feature.")} onKeyDown={(e) => e.key === "Enter" && upgrade("gold", "Detailed ratio analysis is a Gold feature.")}><Icon name="lock" /><span><b>+{keys.length - 2} more ratios</b> in detailed ratio analysis · Gold</span></div>}

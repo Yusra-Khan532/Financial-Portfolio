@@ -161,6 +161,14 @@ export function StockPage() {
 
   // The Prism section hides itself when there is nothing to show; its links then open the Prism page instead.
   const jump = (id: string, tries = 0) => { const t = document.getElementById(id); if (t && tries === 0) revealFold(t);   /* a phone: open the closed section first (PhoneFold) */ if (t && t.closest("[hidden]") && tries < 4) { requestAnimationFrame(() => requestAnimationFrame(() => jump(id, tries + 1))); return; }   /* a target inside a tab group's hidden panel (17's "Announcements"): the group opens that panel on the click; scroll once it is drawn */ if (!t && id !== "prism" && !opened.current) { opened.current = true; setOpenAll(true); setTimeout(() => jump(id), 80); setTimeout(() => jump(id), 600); return; } if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - LAND, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); else if (id === "prism") nav(`/prism/${encodeURIComponent(symbol)}`); };
+  // task #621 (pack 06): a link from the glossary's "Where to find it" (/stocks/TCS#ratios-pe) opens the report on that ratio row: the sections
+  // below the top load as they come into view, so the row is found the way a section link finds it (jump opens them all, then the tab holding it)
+  useEffect(() => {
+    const h = decodeURIComponent(location.hash.slice(1)); if (!s || !/^ratios-[a-z0-9-]+$/.test(h)) return;
+    let n = 0; const t = setTimeout(() => jump(h), 300);   // opens the sections; the ratios answer can come later, so look again until the row is there (20 s at most)
+    const iv = setInterval(() => { const el = document.getElementById(h); if (el || ++n > 50) { clearInterval(iv); if (el) { jump(h); el.setAttribute("data-hit", ""); setTimeout(() => el.removeAttribute("data-hit"), 6000); } } }, 400);   // the row a link opened is marked for 6 s (:target misses a row drawn after load)
+    return () => { clearTimeout(t); clearInterval(iv); };
+  }, [!!s]);   // eslint-disable-line react-hooks/exhaustive-deps
   const q = useMemo(() => s?.quote, [s]);
 
   const err = (sum.error ?? sum.failureReason) as ApiError | null;   // while it retries, the last answer is the failure reason (it carries the progress)
