@@ -500,7 +500,7 @@ h2.mf-h4 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-ser
 .mf-sc b em { font-style: normal; font-size: var(--fs-14); color: var(--muted); font-weight: 500; }
 
 /* the frozen Scheme column casts a soft edge while the table scrolls sideways (no column slider) */
-.mf-table tbody th.mf-name, .mf-table thead th:first-child { box-shadow: 6px 0 8px -6px rgba(0, 0, 0, .28), 1px 0 0 var(--border); }
+.mf-table tbody th.mf-name, .mf-table thead th:first-child, .mfu-table > thead > tr > th.fp-l { box-shadow: 6px 0 8px -6px rgba(0, 0, 0, .28), 1px 0 0 var(--border); }
 .mf-table thead th:first-child { position: sticky; left: 0; z-index: 3; background: var(--s1); }
 
 /* the compare bar under the table */

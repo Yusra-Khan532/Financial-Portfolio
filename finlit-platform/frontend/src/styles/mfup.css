@@ -62,3 +62,6 @@
 .mfu-lines .mfu-leg { margin-top: 8px; }
 .mfu-leg i.mfu-sw { width: 18px; height: 0; border: 0; border-top: 3px solid; border-radius: 0; background: none; }
 .mfu-lines > .mfu-lt, .mfu-lines > .mfu-lt + .mfu-ld { padding-right: 48px; }   /* clear of the enlarge button in the corner */
+/* task #625: the fund names stay put when the table slides sideways (mf.css pins th.mf-name), so their "Fund" heading does too, with the same edge;
+   it scrolled away, leaving the names under the empty Compare cell or the Score heading */
+.mfu-table > thead > tr > th.fp-l { position: sticky; left: 0; z-index: 4; background: var(--s1); }   /* its edge: mf.css, with the names' */
