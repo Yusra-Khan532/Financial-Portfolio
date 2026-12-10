@@ -10,7 +10,7 @@ const css = readFileSync(join(process.cwd(), "src/styles/task373.css"), "utf8");
 describe("task #379: the screener's Disclaimer drop-down, closed, the full width of the page", () => {
   it("is a closed details box named Disclaimer", () => {
     const f = src.slice(src.indexOf('<footer className="mfs-fine'), src.indexOf("</footer>"));
-    expect(f).toMatch(/<details className="mfs-disc">/); expect(f).not.toMatch(/<details[^>]*\bopen\b/);
+    expect(f).toMatch(/<details className="mfs-disc"( data-own-disc="")?>/); expect(f).not.toMatch(/<details[^>]*\bopen\b/);
     expect(f).toMatch(/className="mfs-disc-k">Disclaimer</);
   });
   it("sits after the two-column layout (filters + results), not inside the results card", () => {

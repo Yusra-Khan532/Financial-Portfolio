@@ -116,7 +116,7 @@ export function EtfComparePage() {
                   <ul>{blanks.map((b) => <li key={b.sym + b.label}><b>{b.sym}</b>, {b.label}: {b.why}</li>)}</ul></details>)}
             </section>
           </>)}
-        <DataNote asOf={data?.asOf} updatedAt={data?.updatedAt} source={data?.source} />
+        <DataNote asOf={data?.asOf} updatedAt={data?.updatedAt} source={data?.source} fold />   {/* tasks #593 / #627: the Disclaimer drop-down, as on every page */}
       </div>
     </>
   );

@@ -515,7 +515,7 @@ function Disclaimer() {
   const member = useAuthMaybe()?.user?.id ?? null;
   const { open, set } = useOpenPref("finlit.ratios.disc", member);
   return (
-    <details className="sip-dsc" open={open} onToggle={(e) => { const v = (e.currentTarget as HTMLDetailsElement).open; if (v !== open) set(v); }}>
+    <details className="sip-dsc" data-own-disc="" open={open} onToggle={(e) => { const v = (e.currentTarget as HTMLDetailsElement).open; if (v !== open) set(v); }}>
       <summary>
         <h2 className="sip-dsc-t">Disclaimer</h2>
         <span className="sip-dsc-l">{RATIO_DISCLAIMER_LEAD}</span>

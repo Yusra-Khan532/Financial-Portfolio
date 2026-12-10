@@ -108,7 +108,7 @@ const METHOD: [string, React.ReactNode][] = [
 
 function Disclaimer({ dates }: { dates: string }) {
   return (
-    <details className="mfc-disc">
+    <details className="mfc-disc" data-own-disc="">
       <summary><span className="mfc-ic mfc-w" aria-hidden="true">!</span><span className="mfc-dsum"><b>Disclaimer</b><span>Mutual fund investments are subject to market risks. Read all scheme-related documents carefully. Information only, not advice.</span></span><Chev /></summary>
       <div className="mfc-dg">
         <div><h3>Market risk</h3><p>{AMFI_RISK_LINE} Past returns do not guarantee future returns.</p></div>
