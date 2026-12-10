@@ -197,6 +197,38 @@ def test_a_retry_or_a_continuation_of_the_sector_job_waits_for_the_weekend_night
     assert evaluate(j, st, Ctx(now=ist(*SUN, 23, 1), env=SEC_ENV, probes={})).due
 
 
+def test_the_sector_run_that_reached_its_time_cap_continues_after_the_last_start_until_the_close():
+    # 10 Dec 2026 (owner, 8 Dec: "it should be updated daily"): the morning's run started at 06:42 IST, reached its 90-minute cap at 08:12 and its
+    # continuation (due 08:14) waited for the next morning, so the board kept the older session all day (as on 8 Dec). It now continues until 15:30.
+    from finlit.jobs.due import continues_after_hours
+    from finlit.jobs.registry import SECTOR_HOURS
+    assert SECTOR_HOURS.continue_until == (15, 30) and "continues until 15:30" in SECTOR_HOURS.text
+    j = by_name(SEC_ENV)["sectors"]
+    day = (2026, 12, 10)
+    def st(status, started, retry_in_min=2, failures=0):
+        return JobState(job="sectors", first_seen_at=ist(*day, 0, 0) - timedelta(days=30), last_success_at=ist(*day, 0, 0) - timedelta(hours=21),
+                        last_attempt_at=started, last_status=status, consecutive_failures=failures, retry_at=started + timedelta(minutes=90 + retry_in_min))
+    capped = st("timeout", ist(*day, 6, 42))                                  # 06:42 start, cap at 08:12, continuation due at 08:14
+    v = evaluate(j, capped, Ctx(now=ist(*day, 8, 20), env=SEC_ENV, probes={}))
+    assert v.due and "retrying after timeout" in v.reason
+    assert continues_after_hours(j, capped, ist(*day, 15, 29)) and evaluate(j, capped, Ctx(now=ist(*day, 15, 29), env=SEC_ENV, probes={})).due
+    assert not continues_after_hours(j, capped, ist(*day, 15, 30))           # the close: the next session's build takes over the next morning
+    v = evaluate(j, capped, Ctx(now=ist(*day, 15, 31), env=SEC_ENV, probes={}))
+    assert not v.due and v.next_due_at == ist(2026, 12, 11, 3, 30)
+    again = st("timeout", ist(*day, 8, 14))                                   # the continuation reached the cap too: it goes on again
+    assert evaluate(j, again, Ctx(now=ist(*day, 9, 50), env=SEC_ENV, probes={})).due
+    restarted = st("killed", ist(*day, 7, 10))                                # stopped by a restart (a deploy): continues as well
+    assert evaluate(j, restarted, Ctx(now=ist(*day, 9, 0), env=SEC_ENV, probes={})).due
+    failed = st("failed", ist(*day, 6, 42), failures=1)                       # a failure is not a continuation: it waits for the next hours
+    assert not evaluate(j, failed, Ctx(now=ist(*day, 8, 20), env=SEC_ENV, probes={})).due
+    yesterday = st("timeout", ist(2026, 12, 9, 6, 42))                        # only today's run continues
+    assert not continues_after_hours(j, yesterday, ist(*day, 8, 20))
+    # a new build still starts only in the hours: no run today, after 07:30, is not due however old the board is
+    assert not _sec_due(ist(*day, 8, 20), 30).due and not _sec_due(ist(*day, 12, 0), 300).due
+    # every other job with a time rule keeps the old behaviour (no continue_until)
+    assert all(o.time_rule.continue_until is None for o in JOBS.values() if o.time_rule is not None and o.name != "sectors")
+
+
 def test_the_presets_job_always_has_time_to_finish_after_waiting_for_candles():
     # 13 Nov 2026: the pattern scan waited up to 30 minutes for candles inside a 20-minute job, so every run timed out and no list was stored
     from finlit.jobs.registry import build_jobs
