@@ -24,7 +24,7 @@ export function PageBottom({ kind, sources, faq: own, disclaimer }: { kind?: Bot
   useEffect(() => { if (hash.startsWith("#faq")) setFaq(true); }, [hash, setFaq]);
   const fold = { open: disc, onOpen: setDisc };
   return (
-    <div className="pgb">
+    <div className="pgb" data-p1-keep="">{/* task #621 (pack 04): questions, disclaimer and sources are fixed text; "Hide amounts" leaves their examples */}
       <PageFaqs fold={{ open: faq, onOpen: setFaq }} faq={own} />
       {disclaimer !== undefined ? <PortfolioDisclaimer kind="all" fold={fold}>{disclaimer}</PortfolioDisclaimer> : <PortfolioDisclaimer kind={kind} fold={fold} />}
       <p className="mfp-foot pgb-src">{sources}</p>
