@@ -25,7 +25,7 @@ export const KIND: Record<string, Kind> = {
   sales_fy: "cr", sales_fy1: "cr", sales_fy2: "cr", profit_fy: "cr", profit_fy1: "cr", profit_fy2: "cr", avg50: "inr", avg200: "inr", piotroski_f: "f", beneish_m: "m", altman_z: "z",
 };
 const KIND_NAME: Record<Kind, string> = { cr: "an amount in ₹ Cr", pct: "a percentage", inr: "a price in ₹", xpe: "a multiple", xde: "a multiple", f: "a score out of 9", m: "an index", z: "an index" };
-const NEW_KEYS = new Set(MENU.slice(3).flatMap(([, items]) => items.map(([k]) => k)));
+const NEW_KEYS = new Set(MENU.slice(3).flatMap(([, items]) => items.map(([k]) => k)));  // gitleaks:allow
 export const CMP_OPS: [string, string][] = [[">", "is greater than"], [">=", "is at least"], ["<", "is less than"], ["<=", "is at most"]];
 /** The six example chips: each fills the box and runs. */
 export const COMPARE_EXAMPLES: [string, string][] = [

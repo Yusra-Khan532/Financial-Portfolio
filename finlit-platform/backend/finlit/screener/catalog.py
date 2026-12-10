@@ -296,7 +296,7 @@ P2_CHECKS: List[Metric] = [
     M("beneish_m", "Beneish M", "checks", "n", "none", "silver", "Whether the accounts look like those of companies that later restated profit. The study’s line is −1.78; higher looks more like them.", 2),
     M("altman_z", "Altman Z", "checks", "n", "none", "silver", "How stretched the balance sheet is. In the study, below 1.81 often meant trouble within two years; above 2.99 rarely did.", 2),
 ]
-P2_CHECK_KEYS = tuple(m.key for m in P2_CHECKS)
+P2_CHECK_KEYS = tuple(m.key for m in P2_CHECKS)  # gitleaks:allow
 P2_CHECKS_GROUP = ("checks", "Accounting checks")
 BY_KEY.update({m.key: m for m in P2_CHECKS})
 # Phase 2 pack 04 (flag p2_compare): eight new Query builder fields (finlit/compare_fields.py), also outside CATALOG for the same reason. With the three
@@ -311,7 +311,7 @@ P2_COMPARE: List[Metric] = [
     M("avg50", "50-day average", "p2new", "Rs", "none", "silver", "The plain average of the share's closing prices over the past 50 sessions.", 2),
     M("avg200", "200-day average", "p2new", "Rs", "none", "silver", "The plain average of the share's closing prices over the past 200 sessions.", 2),
 ]
-P2_COMPARE_KEYS = tuple(m.key for m in P2_COMPARE)
+P2_COMPARE_KEYS = tuple(m.key for m in P2_COMPARE)  # gitleaks:allow
 BY_KEY.update({m.key: m for m in P2_COMPARE})
 GROUP_LABEL["p2new"] = "New fields"   # not in GROUPS, so no list shows it while the flag is off
 # The fixed scale of each score (task #144): the page's From and To boxes keep a value inside it, and say so. A score never leaves its scale, so a range

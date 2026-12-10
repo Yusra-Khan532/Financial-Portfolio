@@ -9,7 +9,7 @@ import { nf } from "../../lib/format";
 import { InfoButton } from "../../components/InfoButton";
 import "../../styles/p2-checks.css";
 
-export const P2_KEYS = ["piotroski_f", "beneish_m", "altman_z"] as const;
+export const P2_KEYS = ["piotroski_f", "beneish_m", "altman_z"] as const;  // gitleaks:allow
 export type P2Key = (typeof P2_KEYS)[number];
 export const isP2 = (k: string): k is P2Key => (P2_KEYS as readonly string[]).includes(k);
 export type ChipId = "f7" | "m" | "z";

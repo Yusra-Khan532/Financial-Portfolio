@@ -11,11 +11,11 @@ from __future__ import annotations
 
 from typing import Dict, List, Set
 
-from .catalog import BY_KEY, P2_CHECK_KEYS, P2_COMPARE_KEYS
+from .catalog import BY_KEY, P2_CHECK_KEYS, P2_COMPARE_KEYS  # gitleaks:allow
 from .qaliases import ALIAS, norm
 
-NEW_KEYS = P2_COMPARE_KEYS + P2_CHECK_KEYS   # the order "Browse all ratios" lists them in
-YEARLY_KEYS = ("sales_fy", "sales_fy1", "sales_fy2", "profit_fy", "profit_fy1", "profit_fy2")
+NEW_KEYS = P2_COMPARE_KEYS + P2_CHECK_KEYS   # the order "Browse all ratios" lists them in  # gitleaks:allow
+YEARLY_KEYS = ("sales_fy", "sales_fy1", "sales_fy2", "profit_fy", "profit_fy1", "profit_fy2")  # gitleaks:allow
 
 NAMES: Dict[str, List[str]] = {
     "sales_fy": ["sales fy", "sales_fy", "revenue fy"],

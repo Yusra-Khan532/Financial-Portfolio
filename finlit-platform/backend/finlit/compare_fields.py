@@ -20,8 +20,8 @@ from typing import Any, Dict, List, Optional, Sequence
 
 IST = timezone(timedelta(hours=5, minutes=30))
 FY_LABEL = re.compile(r"^FY(\d{2})$")
-YEARLY_KEYS = ("sales_fy", "sales_fy1", "sales_fy2", "profit_fy", "profit_fy1", "profit_fy2")
-AVERAGE_KEYS = ("avg50", "avg200")
+YEARLY_KEYS = ("sales_fy", "sales_fy1", "sales_fy2", "profit_fy", "profit_fy1", "profit_fy2")  # gitleaks:allow
+AVERAGE_KEYS = ("avg50", "avg200")  # gitleaks:allow
 
 Num = Optional[float]
 
