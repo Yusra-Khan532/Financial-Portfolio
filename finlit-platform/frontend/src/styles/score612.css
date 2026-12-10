@@ -1,0 +1,6 @@
+/* Task #612 (team, 8 Dec 2026, the Mutual fund screener's score column): "the number shall be bigger and properly shown like it was before; this seems
+   very small". Task #542 (item 54) made the column's score the one shared badge, number then word, at the small size: a 12px number. Before it, the
+   number was 20px (task #378: "larger again, 18 -> 20px"; styles/task371.css) over its word. The badge stays (number then word, the band's colours);
+   in this column the number is 20px again and the word 13px, so the figure is read first and the word still reads as a word. */
+:root .mfs-table td.mfs-hs .mfs-cell .sbx { padding: 3px 10px; gap: 6px; font-size: var(--fs-13); line-height: 1.2; }
+:root .mfs-table td.mfs-hs .mfs-cell .sbx .sbx-n { font-size: var(--fs-20); line-height: 1.1; }
