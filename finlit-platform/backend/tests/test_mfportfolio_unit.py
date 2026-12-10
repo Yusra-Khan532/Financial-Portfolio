@@ -261,17 +261,18 @@ def test_xirr_matches_a_known_spreadsheet_answer():
     assert v["xirrKind"] == "xirr" and v["xirr"] == pytest.approx(15.83, abs=0.01)
 
 
+# task #629: a holding under a year now has its XIRR (it said "Held for under a year" before); under a week it does not; the reasons name the buy's date or NAV
 @pytest.mark.parametrize("lots,nav_date,frag", [
-    ([lot(10, 100, None)], date(2026, 10, 29), "purchase date"),
-    ([lot(10, 100, date(2020, 1, 1)), lot(10, 100, None)], date(2026, 10, 29), "every purchase"),
-    ([lot(10, None, date(2020, 1, 1))], date(2026, 10, 29), "not known"),
-    ([lot(10, 100, date(2026, 6, 1))], date(2026, 10, 29), "under a year"),
+    ([lot(10, 100, None)], date(2026, 10, 29), "date of this buy"),
+    ([lot(10, 100, date(2020, 1, 1)), lot(10, 100, None)], date(2026, 10, 29), "date of every buy"),
+    ([lot(10, None, date(2020, 1, 1))], date(2026, 10, 29), "buy NAV of this buy"),
+    ([lot(10, 100, date(2026, 10, 25))], date(2026, 10, 29), "under a week"),
     ([lot(10, 100, date(2026, 11, 1))], date(2026, 10, 29), "after the latest NAV"),
     ([lot(10, 0, date(2020, 1, 1))], date(2026, 10, 29), "Nothing was paid"),
 ])
 def test_xirr_is_blank_with_a_reason(lots, nav_date, frag):
     v = calc.value_holding({"id": "a", "code": 1, "folio": "", "lots": lots}, scheme(nav_date=nav_date), nav_date)
-    assert v["xirr"] is None and frag in v["xirrWhy"]
+    assert v["xirr"] is None and frag in v["xirrWhy"] and v["xirrCode"]
 
 
 def test_summary_totals_cover_only_comparable_funds_and_say_so():
