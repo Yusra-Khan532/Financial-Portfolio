@@ -225,6 +225,7 @@ button.wd-cell[aria-pressed="true"] { border-color: var(--text); box-shadow: ins
 .wd-story-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .wd-story-head h2 { margin: 0; }
 .wd-story-line { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); }
+.wd-story-more { margin: 10px 0 0; font-size: var(--fs-14); }
 .wd-story-list, .wd-story-reps { list-style: none; margin: 0; padding: 0; display: grid; min-width: 0; }
 .wd-story-item { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--border); min-width: 0; }
 .wd-story-item:first-child { border-top: 0; padding-top: 4px; }

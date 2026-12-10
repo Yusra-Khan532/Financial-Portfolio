@@ -1,0 +1,16 @@
+/* Task #621, pack 04 (Hide amounts): the eye switch and the bar. Only .p1- classes inside .p1-root (the packs' COMMON-RULES); colours from the site's
+   tokens, so light and dark follow the theme. */
+.p1-root.p1-inline { display: contents; }
+.p1-root .p1-btn { appearance: none; border: 1px solid var(--border-strong); background: var(--s1); color: var(--text); border-radius: var(--r-ctl); padding: 9px 14px; font: 600 var(--fs-14, 14px)/1 var(--sans, inherit); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; min-height: 38px; }
+.p1-root .p1-btn:hover { border-color: var(--text); }
+.p1-root .p1-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.p1-root .p1-eye[aria-pressed="true"] { background: var(--text); color: var(--s1); border-color: var(--text); }
+.p1-root .p1-eye[aria-pressed="true"] .p1-new { color: var(--s1); background: transparent; border-color: color-mix(in srgb, var(--s1) 55%, transparent); }
+.p1-root .p1-hidebar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--border)); background: var(--gold-soft); color: var(--text); border-radius: var(--r-ctl); padding: 9px 14px; margin: 0 0 14px; font-size: var(--fs-14, 14px); line-height: 1.45; }
+.p1-root .p1-hidebar > svg { flex: none; color: var(--gold); }
+.p1-root .p1-hidebar > span { flex: 1 1 260px; min-width: 0; }
+@media (max-width: 760px) {
+  .p1-root .p1-btn { min-height: 44px; }
+  .p1-root .p1-hidebar { padding: 10px 12px; }
+  .p1-root .p1-hidebar .p1-btn { width: 100%; justify-content: center; }
+}

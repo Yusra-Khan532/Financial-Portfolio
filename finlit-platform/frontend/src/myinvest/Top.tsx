@@ -18,6 +18,7 @@ import "../styles/mi7.css";
 import "../styles/mi391.css";
 import { capFirst } from "../lib/dots";
 import { Icon } from "../lib/icons";
+import { HideAmountsButton } from "../p1/hide/HideAmounts";   // task #621 (pack 04): the eye switch, first in the header's buttons
 
 export const VIEW_ORDER: Tab[] = ["all", "equity", "mf", "etf"];
 export const VIEW_NAME: Record<Tab, string> = { all: "All together", equity: "Equity", mf: "Mutual funds", etf: "ETFs" };
@@ -81,6 +82,7 @@ export function TopCard({ d, money, allMoney, accs, cur, onPick, openQty, loadin
           {d && headerStamp(d) && <span className="mi7-asof">{headerStamp(d)}</span>}
         </div>
         <div className="mi7-acts">
+          <HideAmountsButton />
           <button type="button" className="btn primary" disabled={!d} onClick={openQty}>{d?.byValue ? "Edit quantities" : "Add quantities"}</button>
           <Menu label="Import ▾" items={[{ to: "/holdings", text: "Shares: broker file on the Equity portfolio" }, { to: "/mf-portfolio?tab=import", text: "Mutual funds: CAS or statement on the MF portfolio" }, { to: "/etf-portfolio?tab=import", text: "ETFs: broker file on the ETF portfolio" }]} />
           <Menu label="⋯" more items={[{ to: "/holdings", text: "Equity portfolio" }, { to: "/mf-portfolio", text: "MF portfolio" }, { to: "/etf-portfolio", text: "ETF portfolio" }, { to: "#faq", text: "How it is counted" }]} />
