@@ -19,7 +19,9 @@ export type AskEvent =
   | { type: "text"; text: string }
   | { type: "replace"; text: string }
   | { type: "done"; disclaimer: string; sources: string[]; pages?: AskPage[]; figures?: string; /** who wrote it (Console > FinLit AI > engine) */ engine?: string;
-      /** task #613: the answering level it was written at (brief, standard, deep) */ level?: string }
+      /** task #613: the answering level it was written at (brief, standard, deep) */ level?: string;
+      /** task #621 (pack 07): an advice question answered with the fixed reply, before the model; not counted in the member's answers */
+      refusal?: boolean; note?: string; fixed?: string; counted?: boolean }
   | { type: "error"; code: string; text: string };
 
 /** A FinLit page an answer read (task #218): shown under the answer as "Read on FinLit" links. */

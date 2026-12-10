@@ -32,6 +32,8 @@ from .data import Table, get_table
 from .qaliases import ALIAS, definition, display_names
 from .ql import MAX_CHARS, MAX_CONDITIONS, Analysis, Problem, analyze, canonical, count_conditions, fmt_in, metrics_in, reading
 from .qeval import data_warnings, run
+from .. import p2a_flags
+from . import qcompare
 
 router = APIRouter(prefix="/api/screener")
 # Per visitor IP / per signed-in member. /ql/run is sent on Run, a sort or a page turn (not while typing: that is /ql/validate); the CSV per 10 minutes.
@@ -58,6 +60,16 @@ EXAMPLES = [
 
 def plan_of(ctx) -> str:
     return ctx.plan if ctx.authed else "basic"
+
+
+async def compare_on(request: Request, ctx=None) -> bool:
+    """Phase 2 pack 04: whether this caller gets the 11 new fields (the p2_compare switch is on, or the caller is an administrator)."""
+    return await p2a_flags.shown(request, p2a_flags.COMPARE, ctx)
+
+
+def _known(key: str, extra: bool) -> bool:
+    """A column or sort key the caller may use: today's catalogue, plus the new fields while p2_compare is shown."""
+    return key in BY_KEY and (extra or key not in qcompare.NEW_KEYS)
 
 
 async def _table(request: Request) -> Table:
@@ -110,24 +122,25 @@ class RunIn(QueryIn):
 
 @router.post("/ql/validate")
 async def validate(request: Request, body: QueryIn):
-    plan = plan_of(await current(request))
-    return _json(describe(analyze(body.query, plan), plan))
+    ctx = await current(request)
+    plan = plan_of(ctx)
+    return _json(describe(analyze(body.query, plan, await compare_on(request, ctx)), plan))
 
 
 def _problem(code: str, message: str) -> dict:
     return {"code": code, "severity": "error", "message": message, "start": 0, "end": 0, "line": 1, "col": 1, "text": "", "fixes": []}
 
 
-def _prepare(t: Table, body: RunIn, plan: str):
+def _prepare(t: Table, body: RunIn, plan: str, extra: bool = False):
     """(analysis, columns, sort key, descending, error list). Errors are returned, never raised: the page shows them next to the query."""
-    a = analyze(body.query, plan)
+    a = analyze(body.query, plan, extra)
     errors = [p.to_dict(a.text) for p in a.problems if p.severity == "error"]
     warnings = [p.to_dict(a.text) for p in a.problems if p.severity != "error"]
     cols: List[str] = []
     if a.ok:
         cols = list(DEFAULT_COLUMNS) + [k for k in metrics_in(a.root) if k not in DEFAULT_COLUMNS]
     for k in body.columns:
-        if k not in BY_KEY:
+        if not _known(k, extra):
             errors.append(_problem("unknown_column", f"We don't have a column called '{k}'."))
         elif BY_KEY[k].group == "model" and not offered(plan, "model"):   # task #283: the retired score is offered to no plan
             errors.append(_problem("plan_score", "That column is not offered: queries use the FinLit Prism score and its parts."))
@@ -137,7 +150,7 @@ def _prepare(t: Table, body: RunIn, plan: str):
         elif k not in cols:
             cols.append(k)
     sort = body.sort or Sort()
-    if sort.key not in ("name", "symbol") and sort.key not in BY_KEY:
+    if sort.key not in ("name", "symbol") and not _known(sort.key, extra):
         errors.append(_problem("unknown_sort", "We can't sort by that."))
     elif sort.key in BY_KEY and BY_KEY[sort.key].group == "model" and not offered(plan, "model"):
         errors.append(_problem("plan_score", "That sort is not offered: queries use the FinLit Prism score and its parts."))
@@ -148,9 +161,9 @@ def _prepare(t: Table, body: RunIn, plan: str):
     return a, cols, sort, errors, warnings
 
 
-def _execute(t: Table, body: RunIn, plan: str) -> Dict[str, Any]:
+def _execute(t: Table, body: RunIn, plan: str, extra: bool = False) -> Dict[str, Any]:
     started = time.perf_counter()
-    a, cols, sort, errors, warnings = _prepare(t, body, plan)
+    a, cols, sort, errors, warnings = _prepare(t, body, plan, extra)
     if errors or not a.ok:
         return {"ok": False, "errors": errors, "warnings": warnings}
     res = run(t, a.root, body.recent)
@@ -167,6 +180,10 @@ def _execute(t: Table, body: RunIn, plan: str) -> Dict[str, Any]:
         "leftOut": {"total": len(res.unknown), "divisionByZero": res.divzero, "metrics": res.per_metric},
         "recent": res.recent, "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t.loaded)),
     }
+    if extra and any(k in qcompare.YEARLY_KEYS for k in cols):   # Phase 2 pack 04: which year FY is for each company ("FY26"), shown under its symbol
+        for r, i in zip(out["rows"], idx[off: off + lim]):
+            y = t.p2_fy[i]
+            r["fy"] = f"FY{int(y) % 100:02d}" if y == y else None
     out["took"] = round((time.perf_counter() - started) * 1000, 1)
     return out
 
@@ -177,7 +194,7 @@ async def run_query(request: Request, body: RunIn):
     await read_limit(request, ctx, "ql_run", RUN_VISITOR, RUN_MEMBER)
     plan = plan_of(ctx)
     t = await _table(request)
-    return _json(await asyncio.to_thread(_execute, t, body, plan))
+    return _json(await asyncio.to_thread(_execute, t, body, plan, await compare_on(request, ctx)))
 
 
 def _cell(v: Any) -> Any:
@@ -192,7 +209,7 @@ async def export(request: Request, body: RunIn):
     if not allowed(plan, "silver"):
         raise fail(403, "plan_required", "Downloading results is part of every paid plan.", plan="silver")
     t = await _table(request)
-    a, cols, sort, errors, _ = _prepare(t, body, plan)
+    a, cols, sort, errors, _ = _prepare(t, body, plan, await compare_on(request, ctx))
     if errors or not a.ok:
         raise fail(422, "invalid_query", "Fix the problems in the query first.", errors=errors)
     res = await asyncio.to_thread(run, t, a.root, body.recent)
@@ -232,9 +249,11 @@ _ratios_cache: Dict[Any, Any] = {}
 @router.get("/ql/ratios")
 async def ratios(request: Request):
     """Every ratio a query can use, for the 'Show all ratios' drawer, the autocomplete and the 'Add a condition' helper."""
-    plan = plan_of(await current(request))
+    ctx = await current(request)
+    plan = plan_of(ctx)
+    extra = await compare_on(request, ctx)
     t = await _table(request)
-    ck = (plan, t.loaded)
+    ck = (plan, t.loaded, extra)
     if ck not in _ratios_cache:
         _ratios_cache.clear()
         items = []
@@ -243,6 +262,12 @@ async def ratios(request: Request):
                 continue
             items.append({**_metric_info(m.key, plan), "group": m.group, "groupLabel": GROUP_LABEL[m.group], "better": m.better, "names": display_names(m.key),
                           "definition": definition(m.key), "example": _example(m.key, t), "stats": ({k: t.stats[m.key][k] for k in ("min", "p10", "p50", "p90", "max")} if m.key in t.stats else None)})
+        if extra:   # Phase 2 pack 04: the 11 new fields, as one "New fields" group with new: true
+            for k in qcompare.NEW_KEYS:
+                m = BY_KEY[k]
+                items.append({**_metric_info(k, plan), "group": "p2new", "groupLabel": GROUP_LABEL["p2new"], "better": m.better, "names": qcompare.display_names(k),
+                              "definition": m.say, "example": _example(k, t), "stats": ({x: t.stats[k][x] for x in ("min", "p10", "p50", "p90", "max")} if k in t.stats else None),
+                              "new": True})
         q = t.latest_quarter()
         examples = []
         for ex in EXAMPLES:
@@ -250,11 +275,13 @@ async def ratios(request: Request):
             need = max((BY_KEY[k].tier for k in metrics_in(a.root)), key=lambda x: ["basic", "silver", "gold"].index(x)) if a.root else "basic"
             examples.append({**ex, "plan": need, "locked": not allowed(plan, need)})
         _ratios_cache[ck] = {
-            "ratios": items, "operators": OPERATORS, "examples": examples, "plan": plan, "aliases": len(ALIAS),
+            "ratios": items, "operators": OPERATORS, "examples": examples, "plan": plan, "aliases": len(qcompare.ALIAS_X if extra else ALIAS),
             "limits": {"chars": MAX_CHARS, "conditions": MAX_CONDITIONS, "rows": BASIC_ROWS if plan == "basic" else None, "export": allowed(plan, "silver")},
             "recentResults": {"available": q is not None, "quarterEnd": q, "companies": sum(1 for x in t.q_end if q is not None and x == q)},
             "total": t.n, "withReport": t.n_full, "defaultColumns": DEFAULT_COLUMNS,
         }
+        if extra:
+            _ratios_cache[ck]["p2Compare"] = True   # Phase 2 pack 04: the page shows Compare two figures
     return _json(_ratios_cache[ck])
 
 
@@ -293,10 +320,10 @@ def clean_name(name: str) -> str:
     return name
 
 
-def _check_columns(cols: List[str], plan: str) -> List[str]:
+def _check_columns(cols: List[str], plan: str, extra: bool = False) -> List[str]:
     out: List[str] = []
     for k in cols:
-        if k not in BY_KEY:
+        if not _known(k, extra):
             raise fail(422, "bad_column", f"We don't have a column called '{k}'.")
         if not allowed(plan, BY_KEY[k].tier):
             raise fail(403, "plan_required", f"The column {BY_KEY[k].label} is part of {part_of(BY_KEY[k].tier)}.", plan=BY_KEY[k].tier)
@@ -305,8 +332,8 @@ def _check_columns(cols: List[str], plan: str) -> List[str]:
     return out
 
 
-def _check_query(query: str, plan: str) -> None:
-    a = analyze(query, plan)
+def _check_query(query: str, plan: str, extra: bool = False) -> None:
+    a = analyze(query, plan, extra)
     if not a.ok:
         errs = [p.to_dict(a.text) for p in a.problems if p.severity == "error"]
         locked = [e for e in errs if e["code"] == "plan_locked"]
@@ -321,11 +348,11 @@ def _parse_json(v: Any, default: Any) -> Any:
     return json.loads(v) if isinstance(v, str) else v
 
 
-def _count_one(t: Table, plan: str, query: str, recent: bool) -> Dict[str, Any]:
-    key = (t.loaded, plan, query, recent)
+def _count_one(t: Table, plan: str, query: str, recent: bool, extra: bool = False) -> Dict[str, Any]:
+    key = (t.loaded, plan, query, recent, extra)
     if key in _counts:
         return _counts[key]
-    a = analyze(query, plan)
+    a = analyze(query, plan, extra)
     if not a.ok:
         locked = any(p.code == "plan_locked" for p in a.problems)
         out = {"status": "locked" if locked else "invalid", "count": None, "problems": len([p for p in a.problems if p.severity == "error"])}
@@ -366,12 +393,13 @@ async def _owned(conn, ctx: Ctx, basket_id: str):
 @router.get("/baskets")
 async def list_baskets(request: Request, ctx: Ctx = Depends(secure_ctx)):
     t = await _table(request)
+    extra = await compare_on(request, ctx)
     async with request.app.state.store.pool.acquire() as conn:
         rows = await conn.fetch(f"SELECT {COLS} FROM query_baskets WHERE user_id = $1 ORDER BY updated_at DESC", ctx.user_id)  # nosec B608 - COLS is a fixed constant; every value is a bound parameter
         started, out, fresh = time.perf_counter(), [], []
         for r in rows:
             over = time.perf_counter() - started > COUNT_BUDGET
-            c = None if over else await asyncio.to_thread(_count_one, t, ctx.plan, r["query"], r["recent"])
+            c = None if over else await asyncio.to_thread(_count_one, t, ctx.plan, r["query"], r["recent"], extra)
             v = _view(r, c, stale=over)
             if c and c["status"] == "ok" and c["count"] != r["last_count"]:
                 fresh.append((r["id"], c["count"]))
@@ -386,7 +414,7 @@ async def get_basket(request: Request, basket_id: str, ctx: Ctx = Depends(secure
     t = await _table(request)
     async with request.app.state.store.pool.acquire() as conn:
         r = await _owned(conn, ctx, basket_id)
-    return _json({"basket": _view(r, await asyncio.to_thread(_count_one, t, ctx.plan, r["query"], r["recent"]))})
+    return _json({"basket": _view(r, await asyncio.to_thread(_count_one, t, ctx.plan, r["query"], r["recent"], await compare_on(request, ctx)))})
 
 
 async def _insert(conn, ctx: Ctx, name: str, query: str, note: Optional[str], columns: List[str], sort: Optional[dict], recent: bool):
@@ -405,24 +433,26 @@ async def _insert(conn, ctx: Ctx, name: str, query: str, note: Optional[str], co
 @router.post("/baskets")
 async def create_basket(request: Request, body: BasketIn, ctx: Ctx = Depends(secure_ctx)):
     name = clean_name(body.name)
-    _check_query(body.query, ctx.plan)
-    cols = _check_columns(body.columns, ctx.plan)
+    extra = await compare_on(request, ctx)
+    _check_query(body.query, ctx.plan, extra)
+    cols = _check_columns(body.columns, ctx.plan, extra)
     t = await _table(request)
     async with request.app.state.store.pool.acquire() as conn:
         r = await _insert(conn, ctx, name, body.query, (body.note or "").strip() or None, cols, body.sort.model_dump() if body.sort else None, body.recent)
-    return _json({"basket": _view(r, await asyncio.to_thread(_count_one, t, ctx.plan, r["query"], r["recent"]))}, 201)
+    return _json({"basket": _view(r, await asyncio.to_thread(_count_one, t, ctx.plan, r["query"], r["recent"], extra))}, 201)
 
 
 @router.put("/baskets/{basket_id}")
 async def update_basket(request: Request, basket_id: str, body: BasketPatch, ctx: Ctx = Depends(secure_ctx)):
     t = await _table(request)
+    extra = await compare_on(request, ctx)
     async with request.app.state.store.pool.acquire() as conn:
         cur = await _owned(conn, ctx, basket_id)
         name = clean_name(body.name) if body.name is not None else cur["name"]
         query = body.query if body.query is not None else cur["query"]
         if body.query is not None:
-            _check_query(query, ctx.plan)
-        cols = _check_columns(body.columns, ctx.plan) if body.columns is not None else _parse_json(cur["columns"], [])
+            _check_query(query, ctx.plan, extra)
+        cols = _check_columns(body.columns, ctx.plan, extra) if body.columns is not None else _parse_json(cur["columns"], [])
         note = ((body.note or "").strip() or None) if body.note is not None else cur["note"]
         sort = body.sort.model_dump() if body.sort else _parse_json(cur["sort"], None)
         recent = cur["recent"] if body.recent is None else body.recent
@@ -431,7 +461,7 @@ async def update_basket(request: Request, basket_id: str, body: BasketPatch, ctx
         r = await conn.fetchrow(
             f"UPDATE query_baskets SET name = $3, query = $4, note = $5, columns = $6::jsonb, sort = $7::jsonb, recent = $8, updated_at = now() "  # nosec B608 - COLS is a fixed constant; every value is a bound parameter
             f"WHERE id = $1 AND user_id = $2 RETURNING {COLS}", basket_id, ctx.user_id, name, query, note, json.dumps(cols), json.dumps(sort) if sort else None, recent)
-    return _json({"basket": _view(r, await asyncio.to_thread(_count_one, t, ctx.plan, r["query"], r["recent"]))})
+    return _json({"basket": _view(r, await asyncio.to_thread(_count_one, t, ctx.plan, r["query"], r["recent"], extra))})
 
 
 @router.post("/baskets/{basket_id}/duplicate")
@@ -449,7 +479,7 @@ async def duplicate_basket(request: Request, basket_id: str, body: DuplicateIn, 
                 n += 1
                 name = f"{base} ({n})"
         r = await _insert(conn, ctx, name, cur["query"], cur["note"], _parse_json(cur["columns"], []), _parse_json(cur["sort"], None), cur["recent"])
-    return _json({"basket": _view(r, await asyncio.to_thread(_count_one, t, ctx.plan, r["query"], r["recent"]))}, 201)
+    return _json({"basket": _view(r, await asyncio.to_thread(_count_one, t, ctx.plan, r["query"], r["recent"], await compare_on(request, ctx)))}, 201)
 
 
 @router.delete("/baskets/{basket_id}")

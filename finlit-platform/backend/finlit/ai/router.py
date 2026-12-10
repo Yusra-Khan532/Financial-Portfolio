@@ -57,6 +57,7 @@ class Result:
     tried: List[Dict[str, str]] = field(default_factory=list)
     problems: List[str] = field(default_factory=list)
     cached: bool = False
+    tokens: Dict[str, int] = field(default_factory=dict)     # {"in", "out", "calls"}: every answer of this call, checked or not (Part 13b)
 
     def to_dict(self) -> Dict[str, Any]:
         d = asdict(self)
@@ -64,8 +65,10 @@ class Result:
         return d
 
 
-def facts_only(task: str, facts: Optional[Mapping[str, Any]], tried: List[Dict[str, str]], problems: Optional[List[str]] = None) -> Result:
-    return Result(task=task, ok=False, facts_only=True, label=FACTS_ONLY_NOTE, facts=dict(facts or {}), tried=tried, problems=problems or [])
+def facts_only(task: str, facts: Optional[Mapping[str, Any]], tried: List[Dict[str, str]], problems: Optional[List[str]] = None,
+               tokens: Optional[Dict[str, int]] = None) -> Result:
+    return Result(task=task, ok=False, facts_only=True, label=FACTS_ONLY_NOTE, facts=dict(facts or {}), tried=tried, problems=problems or [],
+                  tokens=dict(tokens or {}))
 
 
 class Router:
@@ -122,6 +125,7 @@ class Router:
         shown = dict(facts if facts is not None else (spec.facts or {}))     # the facts the card shows (and the facts-only floor)
         tried: List[Dict[str, str]] = []
         problems: List[str] = []
+        spent: Dict[str, int] = {}
         invalid = 0
         started = time.monotonic()
         try:
@@ -166,6 +170,9 @@ class Router:
                 continue
             if self.quota.redis is not None:
                 await self.quota.note_headers(row, reply.headers, now)
+            spent["calls"] = spent.get("calls", 0) + 1
+            for k, v in (getattr(reply, "usage", None) or {}).items():
+                spent[k] = spent.get(k, 0) + int(v or 0)
             checked = validators.check(reply.text, spec)
             if checked.problems:
                 invalid += 1
@@ -178,8 +185,10 @@ class Router:
             await self._outcome(row, now, "ok")
             note(row, "ok")
             return Result(task=task, ok=True, facts_only=False, label=AI_LABEL, data=checked.data, text=reply.text, provider=str(row["id"]),
-                          facts=shown, tried=tried)
-        return facts_only(task, shown, tried, problems)
+                          facts=shown, tried=tried, tokens=spent)
+        if self.quota.redis is not None:      # Part 12: the day's facts-only results, for Console > World health
+            await self.quota.facts_only(task, self.now())
+        return facts_only(task, shown, tried, problems, spent)
 
     async def _outcome(self, row, now, what) -> None:
         if self.quota.redis is not None:
