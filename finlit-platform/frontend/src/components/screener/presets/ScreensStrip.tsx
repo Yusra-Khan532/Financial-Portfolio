@@ -37,20 +37,21 @@ export const FEATURED = ["top-rated", "trend", "growth", "themes", "sectors"];
 export const isFeatured = (g: { id: string; featured?: boolean }) => g.featured ?? FEATURED.includes(g.id);
 
 /** Each group's icon (the featured groups have none: their gold frame marks them). Keyed by the group's id and its name, so a renamed id keeps its icon. */
-const GI: Record<string, string[]> = {
-  "prism views": ["M12 3l9 16H3z", "M12 9v5"],
-  setups: ["M5 20h14", "M12 16V4", "M7 9l5-5 5 5"],
-  "new highs": ["M5 20h14", "M12 16V4", "M7 9l5-5 5 5"],
-  "chart patterns": ["M7 4v16", "M17 4v16", "M5 8h4v7H5z", "M15 6h4v9h-4z"],
-  "value and income": ["M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z", "M9 8h6", "M9 12h6", "M11 8c3 0 3 4 0 4l4 4"],
-  safety: ["M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6z", "M9 12l2 2 4-4"],
-  ownership: ["M9 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8z", "M2 21c0-4 3-6 7-6s7 2 7 6", "M17 4a3 3 0 0 1 0 6", "M22 21c0-3-2-5-4-5.5"],
-  "top gainers": ["M7 17L17 7", "M9 7h8v8", "M12 21a9 9 0 1 1 0-18a9 9 0 0 1 0 18z"],
+/** Task #626: each group's icon from the shared set (lib/icons); the size snaps to the set's 16 / 20 / 24. */
+const GI: Record<string, string> = {
+  "prism views": "prism",
+  setups: "growth",
+  "new highs": "growth",
+  "chart patterns": "bars",
+  "value and income": "coins",
+  safety: "quality",
+  ownership: "users",
+  "top gainers": "arrowUpRight",
 };
 export function GroupIcon({ group, size = 15 }: { group: PresetGroup; size?: number }) {
-  const d = GI[group.name.trim().toLowerCase()];
-  if (!d) return null;
-  return <svg className="rms-gic" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">{d.map((x) => <path key={x} d={x} />)}</svg>;
+  const name = GI[group.name.trim().toLowerCase()];
+  if (!name) return null;
+  return <Icon name={name} size={size} className="rms-gic" />;
 }
 
 /** "12 Nov" from "2026-11-12". */

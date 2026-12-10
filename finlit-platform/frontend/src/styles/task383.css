@@ -27,7 +27,7 @@
   .wrap.ssw .ssw-showf:hover, .wrap.ssw .ssw-showf:focus-visible { border-color: var(--text); background: var(--s2); }
   .wrap.ssw .ssw-showf:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .wrap.ssw .ssw-showf span { writing-mode: vertical-rl; transform: rotate(180deg); line-height: 1; }
-  .wrap.ssw .ssw-showf .ico { width: 16px; height: 16px; color: var(--text); }
+  .wrap.ssw .ssw-showf .ico { width: 16px; height: 16px; --flic-w: 1.5px; color: var(--text); }
   .wrap.ssw .ssw-showf b { min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--ui-r-pill); background: var(--gold); color: var(--on-gold); font: var(--ui-fw-medium) var(--fs-12)/20px var(--sans); text-align: center; }
 }
 

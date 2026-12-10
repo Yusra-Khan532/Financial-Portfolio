@@ -22,8 +22,8 @@ export function BottomBar() {
   const on = tabOf(pathname);
   return (
     <nav className="flh-bb" aria-label="Quick links">
-      {TABS.map((t) => <Link key={t.id} to={t.to} className="flh-bbt" aria-current={on === t.id ? "page" : undefined}><HIcon name={t.icon} size={20} sw={1.9} />{t.label}</Link>)}
-      <button type="button" className="flh-b flh-bbt" onClick={() => dispatchEvent(new Event(OPEN_PHONE_MENU))} aria-haspopup="dialog"><HIcon name="burger" size={20} sw={1.9} />Menu</button>
+      {TABS.map((t) => <Link key={t.id} to={t.to} className="flh-bbt" aria-current={on === t.id ? "page" : undefined}><HIcon name={t.icon} size={20} />{t.label}</Link>)}
+      <button type="button" className="flh-b flh-bbt" onClick={() => dispatchEvent(new Event(OPEN_PHONE_MENU))} aria-haspopup="dialog"><HIcon name="burger" size={20} />Menu</button>
     </nav>
   );
 }

@@ -2,20 +2,20 @@
    styles/ui-tokens.css (--ui-swot-s/w/o/t and the site's surfaces); cards use --r-card, controls --r-ctl; controls are 44 px tall on phones. */
 .aisw { display: grid; gap: 12px; padding: 16px 20px; margin: 16px 0; border-radius: var(--r-card); }
 .aisw h2, .aisw-strip h2, .aisw-tile h2 { display: flex; align-items: center; gap: 8px; margin: 0; font: var(--ui-fw-semibold) var(--ui-fs-h2-compact)/var(--lh-20) var(--serif, inherit); color: var(--text); }
-.aisw h2 svg, .aisw-strip h2 svg, .aisw-tile h2 svg { width: 18px; height: 18px; color: var(--gold); }
+.aisw h2 svg, .aisw-strip h2 svg, .aisw-tile h2 svg { width: 20px; height: 20px; --flic-w: 1.6px; color: var(--gold); }
 .aisw-body { display: grid; gap: 12px; }
 .aisw-top { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
 .aisw-upd { font-size: var(--fs-12); color: var(--faint); }
 .aisw-pend { color: var(--muted); }
 .aisw-fold { margin-left: auto; }
-.aisw-fold svg { width: 14px; height: 14px; transition: transform .15s; }
+.aisw-fold svg { width: 16px; height: 16px; --flic-w: 1.5px; transition: transform .15s; }
 .aisw-fold[aria-expanded="true"] svg { transform: rotate(180deg); }
 
 .aisw-b { display: inline-flex; align-items: center; gap: 6px; min-height: var(--ui-ctl-h-sm); padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r-ctl);
   background: var(--s1); color: var(--text); font-size: var(--fs-13); cursor: pointer; }
 .aisw-b:hover { border-color: var(--border-strong); background: var(--s2); }
 .aisw-b:focus-visible, .aisw-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.aisw-b svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.aisw-b svg { width: 16px; height: 16px; --flic-w: 1.5px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .aisw-b[aria-pressed="true"] { background: var(--sel); border-color: var(--border-strong); }
 .aisw-ic { width: var(--ui-ctl-h-sm); justify-content: center; padding: 0; }
 .aisw-down { transform: rotate(180deg); }
@@ -31,7 +31,7 @@
 .aisw-few { padding: 8px 12px; border-radius: var(--r-ctl); background: var(--s2); }
 .aisw-counts { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: center; font-size: var(--fs-14); color: var(--muted); }
 .aisw-cnt { display: inline-flex; align-items: center; gap: 6px; }
-.aisw-cnt svg, .aisw-tag svg { width: 12px; height: 12px; padding: 3px; box-sizing: content-box; border-radius: 50%; background: var(--aisw-c); color: var(--ui-swot-ink); }
+.aisw-cnt svg, .aisw-tag svg { width: 16px; height: 16px; --flic-w: 1.5px; padding: 3px; box-sizing: content-box; border-radius: 50%; background: var(--aisw-c); color: var(--ui-swot-ink); }
 
 .aisw-goal { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; }
 .aisw-goal label { display: grid; gap: 4px; font-size: var(--fs-12); color: var(--muted); }
@@ -45,7 +45,7 @@
   background: color-mix(in srgb, var(--aisw-c) 7%, var(--s1)); }
 .aisw-qh { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: var(--ui-fs-h3); font-weight: var(--ui-fw-semibold); color: var(--text); }
 .aisw-dot { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--aisw-c); color: var(--ui-swot-ink); }
-.aisw-dot svg { width: 14px; height: 14px; }
+.aisw-dot svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .aisw-qn { margin-left: auto; font-size: var(--fs-13); color: var(--muted); }
 .aisw-q ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .aisw-none { margin: 0; font-size: var(--fs-14); color: var(--muted); }
@@ -54,7 +54,7 @@
 .aisw-name { font-weight: var(--ui-fw-semibold); color: var(--text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--aisw-c, var(--gold)) 80%, transparent); text-underline-offset: 3px; }
 .aisw-acts { display: flex; flex-wrap: wrap; gap: 6px; }
 .aisw-acts .aisw-b { background: transparent; }
-.aisw-howb svg { width: 14px; height: 14px; }
+.aisw-howb svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .aisw-how { display: grid; gap: 4px; margin: 0; padding: 8px 12px; border-radius: var(--r-ctl); background: var(--s2); font-size: var(--fs-13); }
 .aisw-how div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px; }
 .aisw-how dt { color: var(--faint); } .aisw-how dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }

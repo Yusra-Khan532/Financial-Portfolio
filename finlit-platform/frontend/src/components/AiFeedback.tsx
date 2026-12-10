@@ -5,11 +5,11 @@ import { plainMath } from "../lib/plainMath";   // task #574: Copy gives the for
 import { plainLinks } from "../lib/answerLinks";   // task #610: Copy gives each web source as "name (address)", not Markdown
 import { rememberVote, sendVote, storedVote, type AiEngine, type AiSurface, type Vote } from "../lib/aiFeedback";
 import "../styles/aifeedback.css";
+import { Icon } from "../lib/icons";
 
-const Copy = () => <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></svg>;
-const Thumb = ({ down }: { down?: boolean }) => <svg viewBox="0 0 24 24" aria-hidden="true" style={down ? { transform: "rotate(180deg)" } : undefined}>
-  <path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3zm0 0 4-7a2 2 0 0 1 3 1.7V9h5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 16.8 20H7" /></svg>;
-const Tick = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>;
+const Copy = () => <Icon name="copy" size={16} />;
+const Thumb = ({ down }: { down?: boolean }) => <Icon name="thumbUp" size={16} className={down ? "aifb-dn" : ""} />;   // thumbs down: the same icon turned over (aifeedback.css)
+const Tick = () => <Icon name="check" size={16} />;
 
 export function AiFeedback({ surface, refKey, text, getText, question, label = "this answer", engine }: {
   surface: AiSurface; /** which answer: stable for the same text */ refKey: string; /** what Copy copies, and the start of it is kept with a vote */ text?: string;

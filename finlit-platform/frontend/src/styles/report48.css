@@ -6,7 +6,7 @@
 section.block .card p, section.block .sh p, section.block .dp-head p, section.block p.faint, section.block p.cl-note { max-width: none; }
 section.block .dp-top { margin-bottom: 12px; }
 section.block .dp-formula { display: flex; align-items: center; gap: 8px; margin: 0; }
-section.block .dp-formula svg { flex: none; width: 15px; height: 15px; color: var(--gold); }
+section.block .dp-formula svg { flex: none; width: 16px; height: 16px; --flic-w: 1.5px; color: var(--gold); }
 /* 09's four figures: the icon beside the name, not on a row of its own (each tile was about 170 px, now about 100) */
 section.block .dp-sc { grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; row-gap: 0; padding: 10px 14px; }
 section.block .dp-sc > .dp-sci { grid-column: 1; grid-row: 1 / span 2; margin: 0; align-self: start; }

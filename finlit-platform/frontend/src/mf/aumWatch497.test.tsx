@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Task #497: the AUM watch. A red dot beside a flagged fund's size in the MF screener and list (hover, focus or tap shows what is wrong), and the fund
+// Task #497: the AUM watch. A red dot beside a flagged fund's name (task #636; it was beside the size) in the MF screener and list (hover, focus or tap shows what is wrong), and the fund
 // report showing the issue directly. Figures of the shape /api/mf and /api/mf/{code}/aum-watch return (finlit/mfaum.py).
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
@@ -18,20 +18,26 @@ const FULL: AumWatchFull = {
     group: "Small Cap Fund", band: 1.6, status: "still moving", asOfLabel: "Oct 2026", text: TEXT },
 };
 
-describe("the red dot in the screener (task #497)", () => {
-  it("names the issue to a screen reader and opens what is wrong on hover, focus and tap", async () => {
-    render(<InfoProvider><AumDot w={W} /></InfoProvider>);
+describe("the red dot in the screener (task #497; task #636: a brief note, and it blinks)", () => {
+  it("names the issue to a screen reader and opens a brief note on hover, focus and tap", async () => {
+    render(<AumDot w={W} />);
     const dot = screen.getByRole("button", { name: `Unusual AUM move. ${TEXT}` });
+    expect(dot.querySelector(".mf-aw-d.mf-aw-blink")).toBeTruthy();
     fireEvent.mouseEnter(dot);
-    expect(document.body.textContent).toContain("Unusual AUM rise since May 2026");
-    expect(document.body.textContent).toContain(TEXT);
-    expect(document.body.textContent).toContain("AUM alone cannot separate money flowing in or out from performance, a merger, a new offer or a reclassification");
+    const tip = () => document.querySelector(".mf-awt");
+    expect(tip()!.getAttribute("role")).toBe("tooltip");
+    expect(tip()!.textContent).toBe("Unusual AUM rise since May 2026Since May 2026 its AUM is up 55.8% (₹8,903 Cr); similar funds (Small Cap Fund) +16.5%. Its usual month stays within ±1.6%. Still moving."
+      + "Month-end AUM from AMFI, to Oct 2026. The fund's page has the chart and figures.");
     fireEvent.mouseLeave(dot);
-    await waitFor(() => expect(document.body.textContent).not.toContain("Unusual AUM rise since May 2026"));   // the shared pop-up closes after a short grace
+    await waitFor(() => expect(tip()).toBeNull());
     fireEvent.focus(dot);
-    expect(document.body.textContent).toContain("Unusual AUM rise since May 2026");
+    expect(tip()).toBeTruthy();
     fireEvent.blur(dot); fireEvent.click(dot);
-    expect(document.body.textContent).toContain("Unusual AUM rise since May 2026");
+    expect(tip()).toBeTruthy();
+    fireEvent.pointerDown(document.body);                                                          // a tap elsewhere closes it
+    expect(tip()).toBeNull();
+    fireEvent.click(dot); fireEvent.keyDown(window, { key: "Escape" });
+    expect(tip()).toBeNull();
   });
 });
 
@@ -107,18 +113,22 @@ vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect()
 const srow = (over: Partial<ScreenRow>): ScreenRow => ({ code: 1, name: "Alpha Small Cap Fund", amc: "Alpha Mutual Fund", category: "Equity Scheme - Small Cap Fund", plan: "Direct",
   option: "Growth", nav: 58, navDate: "2026-12-02", active: true, r1y: 0.2, r3y: 0.2, r5y: 0.2, aum: 15129, ...over } as unknown as ScreenRow);
 
-describe("the screener's Size column carries the red dot (task #497)", () => {
-  it("a flagged fund shows its size and the dot; a fund in line shows only its size", () => {
+describe("the screener's red dot sits right after the fund's name (task #636; it was beside the size, task #497)", () => {
+  it("a flagged fund shows the dot after its name and only its size in the Size column; a fund in line shows no dot", () => {
     render(<InfoProvider><MemoryRouter><ResultTable rows={[srow({ code: 1, aumWatch: W }), srow({ code: 2, name: "Beta Small Cap Fund" })]} q={DEFAULTS} onSort={() => {}} loading={false}
       score={{ gold: true, items: new Map(), loading: false }} pick={{ picked: [], onPick: () => {} }} /></MemoryRouter></InfoProvider>);
     const heads = [...document.querySelectorAll(".mfs-table thead th")].map((th) => th.textContent!.trim());
     const at = heads.findIndex((h) => /^Size/.test(h));
-    const sizeCell = (i: number) => document.querySelectorAll(".mfs-table tbody tr")[i].querySelectorAll("th, td")[at];
+    const rows = document.querySelectorAll(".mfs-table tbody tr");
+    const sizeCell = (i: number) => rows[i].querySelectorAll("th, td")[at];
     expect(sizeCell(0).textContent).toBe("₹15,129 Cr");
-    const dot = within(sizeCell(0) as HTMLElement).getByRole("button", { name: `Unusual AUM move. ${TEXT}` });
+    expect(sizeCell(0).querySelector("button.mf-aw")).toBeNull();
+    const name = rows[0].querySelector(".mfs-nm") as HTMLElement;
+    const dot = within(name).getByRole("button", { name: `Unusual AUM move. ${TEXT}` });
+    expect(dot.previousElementSibling!.textContent).toBe("Alpha Small Cap Fund");                // right after the name's link
     fireEvent.mouseEnter(dot);
-    expect(document.body.textContent).toContain("Unusual AUM rise since May 2026");
-    expect(sizeCell(1).querySelector("button.mf-aw")).toBeNull();
+    expect(document.querySelector(".mf-awt")!.textContent).toContain("Unusual AUM rise since May 2026");
+    expect(rows[1].querySelector("button.mf-aw")).toBeNull();
   });
 });
 

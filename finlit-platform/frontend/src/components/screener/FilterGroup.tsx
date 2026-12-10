@@ -6,7 +6,7 @@ import { createContext, useContext, useEffect, useId, useRef, useState, type Rea
 /** Asking a group to open and scroll into view (the toolbar buttons use this). `n` changes on every request. */
 export const FgxFocus = createContext<{ id: string | null; n: number }>({ id: null, n: 0 });
 
-export const Chev = () => <svg className="fgx-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
+export const Chev = () => <Icon name="chevronDown" size={16} className="fgx-chev" />;
 
 type GroupProps = { id: string; title: ReactNode; icon?: string; active?: number; hint?: ReactNode; meta?: ReactNode; defaultOpen?: boolean; open?: boolean; onOpenChange?: (o: boolean) => void; className?: string; children: ReactNode;
   /** The word after the count in the badge ("3 active" by default; the Mutual Fund Screener says "3 on", task #131). */
@@ -99,7 +99,7 @@ export function SearchBox({ value, onChange, placeholder, label, delay = 0 }: { 
     pending.current = v; if (timer.current) clearTimeout(timer.current); timer.current = setTimeout(flush, delay);
   };
   return (
-    <label className="fgx-find"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+    <label className="fgx-find"><Icon name="search" size={16} />
       <input type="search" value={draft} onChange={(e) => change(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); flush(); } }}
         onFocus={() => { focused.current = true; }} onBlur={() => { focused.current = false; flush(); }} placeholder={placeholder} aria-label={label} /></label>);
 }

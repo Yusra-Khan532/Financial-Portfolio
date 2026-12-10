@@ -21,7 +21,7 @@
 .rms-tab { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong);
   background: var(--s1); color: var(--muted); font: 600 var(--fs-13) var(--sans); cursor: pointer; }
 .rms-tab b { font: 600 var(--fs-12) var(--sans); color: var(--muted); background: var(--s2); border-radius: var(--ui-r-pill); padding: 1px 6px; }
-.rms-tab .rms-gic { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rms-tab .rms-gic { width: 16px; height: 16px; --flic-w: 1.5px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 .rms-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 /* a selected tab in MORE: gold-tinted, so it never looks like a featured tab */
 .rms-tab:not(.is-feat).is-on { background: color-mix(in srgb, var(--gold) 16%, var(--s1)); color: var(--text); border-color: var(--gold-deep, var(--gold)); }

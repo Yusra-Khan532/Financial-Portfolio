@@ -33,11 +33,11 @@ import { WatchTable } from "../watchlist/Table";
 import "../styles/sectors-pack.css";
 import "../styles/watchlist-pack.css";
 import "../styles/watchlist-408.css";
-import { ExtMark } from "../lib/icons";
+import { ExtMark, Icon } from "../lib/icons";
 import { showToast } from "../components/nav/parts";
 import { capFirst } from "../lib/dots";
 
-const chev = <svg aria-hidden="true" className="wl-chev" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>;
+const chev = <Icon name="chevronDown" size={16} className="wl-chev" />;
 
 /** "Add a stock to this list": type a name or symbol, pick it from the list (the live search combobox, unchanged). */
 function Add({ rows, taken, onAdd, full }: { rows: Row[]; taken: string[]; onAdd: (r: Row) => void; full: string | null }) {
