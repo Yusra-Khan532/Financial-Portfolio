@@ -47,6 +47,20 @@ rubicon safari safety saffron sapphire scooters seasons service shining signatur
 stallion stellar storage strides string studio sturdy summit switching sylvan synergy systematic thinking thrive tomorrow tourism transformers transport
 travel travels trinity triumph unified unique unison valley vantage vertex vibrant victory virtuoso waterways wealth wheels womens wonder workmates
 worldwide""".split())
+# Task #628 (the team's chatbot review of 8 Dec 2026, issue 6): "Explain options Greeks …" linked "DELTACORP company report", because Delta Corp's
+# whole name, legal ending dropped, is the one word "delta". A company whose WHOLE name is one ordinary word now follows the same rule as a short
+# name: it counts only when written as a name inside a sentence. These are such one-word names in the live company list (8 Dec 2026).
+ORDINARY |= set("""coastal cupid ethos flora frontline janus kaiser maharashtra midwest odyssey phosphate premier skipper symphony trident urban
+vision""".split())
+# The words of finance itself (option Greeks, a fund's alpha and beta) are written with capitals in a question ("Delta, Gamma, Theta"), so as a
+# company's one-word name they count only with the company's ending beside them ("Delta Corp") or as the NSE symbol in capitals (DELTACORP).
+CONCEPT_WORDS = set("delta gamma theta vega rho alpha beta sigma omega kappa lambda".split())
+_ENDING = r"\s+(?:corp|corporation|ltd|limited|inc)\b\.?"
+
+
+def written_with_ending(question: str, word: str) -> bool:
+    """Task #628: `word` followed by a company's ending ("Delta Corp", "delta corp ltd")."""
+    return bool(re.search(r"\b" + re.escape(word) + _ENDING, question or "", re.I))
 
 
 def written_as_name(question: str, word: str) -> bool:
@@ -139,8 +153,11 @@ def find(question: str, names: List[Tuple[str, str, bool]], symbols: set, limit:
             break
         needle = f" {key} "
         hit = (needle in exact and not loose) or ((needle in plural or needle in exact) and distinctive(key))
-        if hit and loose and key in ORDINARY and not written_as_name(question, key):     # task #573: "margin bridge" is not Bridge Securities
+        one = " " not in key
+        if hit and one and key in CONCEPT_WORDS and not written_with_ending(question, key):    # task #628: option Greeks are not Delta Corp
             hit = False
+        elif hit and (loose or one) and key in ORDINARY and not written_as_name(question, key) and not written_with_ending(question, key):
+            hit = False                                  # task #573: "margin bridge" is not Bridge Securities; task #628: a one-word whole name too
         if hit and not any(key in t for t in taken) and sym not in found:
             found.append(sym)
             taken.append(key)

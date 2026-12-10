@@ -1,5 +1,5 @@
 // Account calls. Each returns plain data or throws ApiError (with the server's code in `.body.status`).
-import { apiGet, apiSend } from "./api";
+import { ApiError, apiGet, apiSend } from "./api";
 import type { Holding, Portfolio } from "./portfolio";
 import type { User } from "./auth";
 import type { Prefs } from "./prefs";
@@ -29,6 +29,12 @@ export const mfaEnable = (code: string) => apiSend("POST", "/api/me/mfa/enable",
 export const mfaDisable = (code: string) => apiSend("POST", "/api/me/mfa/disable", { code });
 export const deleteAccount = (password: string) => apiSend("DELETE", "/api/me", { password });
 export const requestPlan = (plan: "mfetf" | "equity" | "combined" | "gold" | "platinum" | "free", note?: string) => apiSend("POST", "/api/me/plan-request", { plan, note });
+/** Task #631 H11: the plan table's "Notify me" for a signed-in member registers in place (landing/golive.js notifyA): the same plan request as the
+ *  account's Plan tab, noted as coming from the table. "included" when the member's plan already has it (the server's 409); "failed" otherwise, and
+ *  the table then opens the Plan tab instead. */
+export const notifyPlan = (plan: string): Promise<"requested" | "included" | "failed"> =>
+  requestPlan(plan as Parameters<typeof requestPlan>[0], "Notify me, from the plan table")
+    .then(() => "requested" as const, (e: unknown) => (e instanceof ApiError && e.status === 409 ? "included" as const : "failed" as const));
 
 export type SavedState = { portfolio?: { holdings?: Holding[]; portfolios?: Portfolio[] }; watchlist: { lists?: { id: string; name: string; symbols: string[] }[]; meta?: Record<string, { note?: string; target?: number; added: number }> }; screens: { name: string; state: unknown }[]; prefs: Partial<Prefs> };
 export const loadState = () => apiGet<SavedState>("/api/me/state");

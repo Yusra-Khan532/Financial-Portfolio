@@ -11,7 +11,9 @@ const ITEM = 56, VIEW = 336;
 const POPULAR: string[][] = [["TCS", "INFY"], ["INFY", "WIPRO"], ["TCS", "HCLTECH"], ["WIPRO", "TECHM"], ["HDFCBANK", "ICICIBANK"], ["ICICIBANK", "SBIN"], ["HDFCBANK", "KOTAKBANK"], ["SBIN", "PNB"], ["AXISBANK", "KOTAKBANK"], ["RELIANCE", "ONGC"], ["MARUTI", "TATAMOTORS"], ["HINDUNILVR", "ITC"], ["SUNPHARMA", "CIPLA"], ["BAJFINANCE", "BAJAJFINSV"]];
 
 /** One field for the whole comparison: picked companies are chips with a cross, and the box beside them searches every listed company. */
-export function CompareBar({ rows, ids, max, onChange, onLimit }: { rows: Row[]; ids: string[]; max: number; onChange: (ids: string[]) => void; onLimit: () => void }) {
+// task #631 R2: `listed` is the screener's own count of companies (one per company, as the Company report and the Stock screener say it); the
+// universe has a few extra rows for one company, so `rows.length` read 5,864 where every other page said 5,859.
+export function CompareBar({ rows, ids, max, onChange, onLimit, listed }: { rows: Row[]; ids: string[]; max: number; onChange: (ids: string[]) => void; onLimit: () => void; listed?: number }) {
   const [open, setOpen] = useState(false), [q, setQ] = useState(""), [active, setActive] = useState(0), [top, setTop] = useState(0);
   const box = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null), scroller = useRef<HTMLDivElement>(null);
   const bySym = useMemo(() => new Map(rows.map((r) => [r.symbol, r])), [rows]);
@@ -64,7 +66,7 @@ export function CompareBar({ rows, ids, max, onChange, onLimit }: { rows: Row[];
           aria-activedescendant={open && list[active] ? `cb-o-${list[active].symbol}` : undefined} aria-label="Search a company to compare" placeholder={ids.length ? (ids.length >= max ? `You are comparing ${max}` : "Add another company: name or ticker") : "Search a stock: name or ticker"} />
         {ids.length > 0 && <button className="cb-clear" aria-label="Remove all companies" onClick={(e) => { e.stopPropagation(); onChange([]); }}>Clear</button>}
       </div>
-      <p className="cb-count" aria-live="polite">Compare 2 to {max} stocks · {ids.length} chosen{rows.length ? ` · ${capFirst(nf(rows.length, 0))} companies to choose from` : ""}</p>
+      <p className="cb-count" aria-live="polite">Compare 2 to {max} stocks · {ids.length} chosen{rows.length ? ` · ${capFirst(nf(listed || rows.length, 0))} companies to choose from` : ""}</p>
       {open && (
         <div className="cb-menu">
           <div className="cb-tools"><SearchFilters variant="panel" facets={sf.facets} value={sf.filter} onChange={sf.setFilter} count={sf.count} />

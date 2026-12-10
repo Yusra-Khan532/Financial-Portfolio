@@ -7,6 +7,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MemoryRouter } from "react-router";
 
 const calls: string[] = [];
 let status = { desk: false, adminOnly: false };
@@ -50,7 +51,7 @@ const REPORTS = [
     translation: "In Hindi, found through GDELT's machine translation", how: "entities" },
 ];
 
-const show = () => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><StoriesLatest /></QueryClientProvider>);
+const show = () => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter><StoriesLatest /></MemoryRouter></QueryClientProvider>);
 
 describe("Stories in the news (task #587)", () => {
   beforeEach(() => { calls.length = 0; stories = DATA; one = { ...DATA, stories: [{ ...S1, reports: REPORTS }], count: 1 }; });
@@ -69,6 +70,7 @@ describe("Stories in the news (task #587)", () => {
     show();
     const sec = await screen.findByRole("region", { name: "Stories in the news" });
     expect(within(sec).getByText("Administrators only")).toBeTruthy();
+    expect(within(sec).getByRole("link", { name: "Open the Global Desk" }).getAttribute("href")).toBe("/world");   // Part 6 (task #591)
     const items = (await within(sec).findAllByRole("listitem"));
     expect(items).toHaveLength(2);
     const a = within(items[0]).getAllByRole("link")[0];
@@ -82,7 +84,7 @@ describe("Stories in the news (task #587)", () => {
     expect(items[0].textContent).toContain("1 tip or brokerage-call headline held back under FinLit's no-advice rule.");
     expect(items[1].textContent).toContain("Reported by 1 outlet since 07:50 IST. Names: Federal Reserve.");
     expect(items[1].textContent).not.toContain("AI-assisted");
-    expect(within(items[1]).queryByRole("button")).toBeNull();                       // a story of one report has nothing more to show
+    expect(within(items[1]).queryByRole("button", { name: /reports/ })).toBeNull();  // a story of one report has no more reports to show (task #592's card button stays)
     expect(sec.textContent).toContain("431 reports from 73 outlets in the last day");
   });
 

@@ -52,7 +52,8 @@ describe("C: the pinned company stays out of field answers", () => {
     expect(bot.textContent).toContain("The RBI kept the repo rate at 5.25%.");
     expect(bot.textContent).not.toContain("In your portfolio list");
     expect([...bot.querySelectorAll(".aif-acts a")].map((a) => a.getAttribute("href"))).toEqual(["/macro"]);
-    expect(bot.querySelector(".aif-disc")?.textContent).toBe(FIELD_ASK_DISCLAIMER);
+    expect(bot.querySelector(".aif-disc")).toBeNull();                                     // task #628: the disclaimer stands once, in the footer
+    expect(document.querySelector(".aif-fdisc")?.getAttribute("title")).toBe(FIELD_ASK_DISCLAIMER);
     expect(screen.queryByRole("list", { name: "Related questions" })).toBeNull();
   });
   it("a BSE answer keeps BSE's tag, link, related questions and the company disclaimer", async () => {
@@ -63,7 +64,8 @@ describe("C: the pinned company stays out of field answers", () => {
     const bot = lastBot();
     expect(bot.textContent).toContain("In your portfolio list");
     expect(bot.querySelector(".aif-acts a")?.getAttribute("href")).toBe("/stocks/BSE");
-    expect(bot.querySelector(".aif-disc")?.textContent).toBe(COMPANY_ASK_DISCLAIMER);
+    expect(bot.querySelector(".aif-disc")).toBeNull();
+    expect(document.querySelector(".aif-fdisc")?.getAttribute("title")).toBe(COMPANY_ASK_DISCLAIMER);
     expect(screen.getByRole("list", { name: "Related questions" })).toBeTruthy();
   });
   it("reads the subject safely", () => {

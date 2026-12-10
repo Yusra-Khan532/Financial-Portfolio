@@ -61,7 +61,7 @@ describe("task #544: Mutual funds, never plain Funds", () => {
   });
   it("page names and the sections of the FAQs page and Connect AI", () => {
     expect([pageNameFor("/funds/compare"), pageNameFor("/funds/insights"), pageNameFor("/fund-score-screener"), pageNameFor("/funds/119551")])
-      .toEqual(["Mutual fund compare", "Mutual fund trends", "Mutual Fund Score screener", "Mutual fund page"]);
+      .toEqual(["Mutual fund compare", "Mutual fund industry trends", "Mutual Fund Score screener", "Mutual fund page"]);
     expect(resolveLink("/fund-score-screener")!.label).toBe("Mutual Fund Score screener");
     expect([...new Set(PAGE_FAQS.map((f) => f.section))]).not.toContain("Funds");
     expect(PAGE_FAQS.filter((f) => f.section === "Mutual funds & ETFs").map((f) => f.title)).toEqual(["Mutual funds", "ETFs", "Mutual fund industry trends"]);

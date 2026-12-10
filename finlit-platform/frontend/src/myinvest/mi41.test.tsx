@@ -129,13 +129,14 @@ describe("E2 / E3: the shared bottom; the sources line names the funds only when
   it("Questions about this page · 8 (fold), then the Disclaimer fold, then the sources line; both closed; the eight questions and the text unchanged", async () => {
     mount(); await screen.findByText("Where your money sits");
     const pgb = document.querySelector(".wrap.mi .pgb")!;
-    expect([...pgb.children].map((e) => e.className.split(" ")[0])).toEqual(["pfq", "sp-sec", "mfp-foot"]);
+    expect([...pgb.children].map((e) => e.className.split(" ")[0])).toEqual(["pfq", "mfs-disc", "mfp-foot"]);
     const faq = pgb.querySelector("details.pfq-fold") as HTMLDetailsElement, disc = pgb.querySelector("details.pgb-disc") as HTMLDetailsElement;
     expect(faq.open).toBe(false); expect(disc.open).toBe(false);
     expect(faq.querySelector("summary")!.textContent).toBe("Questions about this page · 8");
     expect(faq.querySelectorAll(".pfq-q")).toHaveLength(8);
     expect(faq.textContent).toContain("Is anything sent to my broker?");
-    expect(disc.querySelector("summary")!.textContent).toBe("DisclaimerWhat this page is, and is notShow ▾");
+    expect(disc.querySelector("summary")!.textContent).toBe("DisclaimerInformation only, not investment advice.Details");   // task #634: the dashboard's drop-down, once
+    expect(disc.querySelectorAll("h2")).toHaveLength(1);
     expect(disc.textContent).toContain("This page describes your lists; it does not tell you what to do with them. Nothing is sent to a broker.");
     expect(document.querySelector(".mi-faq, details.mi-fold, .mi-src")).toBeNull();      // the page's own Questions card and round-chevron fold are gone
     expect(pgb.querySelector(".pgb-src")!.textContent).toMatch(/Mutual funds: NAVs and costs from AMFI to 13 Nov 2026/);

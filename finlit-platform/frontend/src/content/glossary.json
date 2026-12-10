@@ -1386,6 +1386,19 @@
    "finlit": "FinLit shows the EPS the company reports; the calculator lets you enter your own figures.",
    "aliases": [
     "basic eps"
+   ],
+   "where": [
+    {
+     "label": "EPS calculator",
+     "text": "enter a company's profit, preference dividends and shares to work it out.",
+     "href": "/eps-calculator"
+    }
+   ],
+   "example": [
+    "Net profit: ₹500 Cr.",
+    "Preference dividends: ₹20 Cr.",
+    "Weighted average ordinary shares: 40 Cr.",
+    "Basic EPS = (₹500 Cr − ₹20 Cr) ÷ 40 Cr = **₹12**."
    ]
   },
   {
@@ -2166,7 +2179,31 @@
     "sales cagr 3y",
     "sales cagr 5y"
    ],
-   "change": "updated"
+   "change": "updated",
+   "where": [
+    {
+     "label": "Company report",
+     "text": "the 3- and 5-year growth rates in the Ratios section.",
+     "href": "/stocks/{company}#ratios-revenue-cagr-5y"
+    },
+    {
+     "label": "Query builder",
+     "code": "Sales growth 5 years > 10",
+     "text": "type it to list every company at a level you choose.",
+     "href": "/query-builder?q=Sales%20growth%205%20years%20%3E%2010"
+    },
+    {
+     "label": "Compare companies",
+     "text": "put two or more companies' sales and profit growth side by side.",
+     "href": "/compare"
+    }
+   ],
+   "example": [
+    "Sales: ₹1,000 Cr five years ago, ₹1,611 Cr now.",
+    "₹1,611 Cr ÷ ₹1,000 Cr = 1.611.",
+    "CAGR = 1.611^(1 ÷ 5) − 1 = **10.0%** a year.",
+    "Had the starting year been a loss (below zero), there is no CAGR to work out; FinLit leaves it blank."
+   ]
   },
   {
    "term": "Calendar-year return",
@@ -4249,7 +4286,25 @@
    "letter": "C",
    "finlit": "",
    "aliases": [],
-   "change": "updated"
+   "change": "updated",
+   "where": [
+    {
+     "label": "Company report",
+     "text": "Current ratio in the Ratios section, with its past years.",
+     "href": "/stocks/{company}#ratios-current-ratio"
+    },
+    {
+     "label": "Query builder",
+     "code": "Current ratio > 1.5",
+     "text": "type it to list every company at a level you choose.",
+     "href": "/query-builder?q=Current%20ratio%20%3E%201.5"
+    }
+   ],
+   "example": [
+    "Current assets (cash, money owed by customers, stock): ₹900 Cr.",
+    "Current liabilities (due within a year): ₹600 Cr.",
+    "Current ratio = ₹900 Cr ÷ ₹600 Cr = **1.5**."
+   ]
   },
   {
    "term": "Customer acquisition cost (CAC)",
@@ -4738,7 +4793,31 @@
     "Debt-to-equity ratio",
     "debt to equity"
    ],
-   "change": "updated"
+   "change": "updated",
+   "where": [
+    {
+     "label": "Company report",
+     "text": "Debt to equity in the Ratios section, with its past years.",
+     "href": "/stocks/{company}#ratios-de"
+    },
+    {
+     "label": "Query builder",
+     "code": "Debt to equity < 1",
+     "text": "type it to list every company at a level you choose.",
+     "href": "/query-builder?q=Debt%20to%20equity%20%3C%201"
+    },
+    {
+     "label": "Compare companies",
+     "text": "put two or more companies' debt to equity side by side.",
+     "href": "/compare"
+    }
+   ],
+   "example": [
+    "Borrowings: loans of ₹300 Cr and debentures of ₹100 Cr, ₹400 Cr in all.",
+    "Shareholders' equity: ₹1,000 Cr.",
+    "D/E = ₹400 Cr ÷ ₹1,000 Cr = **0.4**.",
+    "Money owed to suppliers (₹250 Cr) is not borrowing, so it is left out."
+   ]
   },
   {
    "term": "Debt/EBITDA",
@@ -5447,6 +5526,24 @@
     "Payout ratio",
     "Share of profit paid out",
     "Payout ratio over time"
+   ],
+   "where": [
+    {
+     "label": "Company report",
+     "text": "Dividend payout in the Ratios section.",
+     "href": "/stocks/{company}#ratios-dividend-payout"
+    },
+    {
+     "label": "Query builder",
+     "code": "Dividend payout between 20 and 60",
+     "text": "type it to list every company at a level you choose.",
+     "href": "/query-builder?q=Dividend%20payout%20between%2020%20and%2060"
+    }
+   ],
+   "example": [
+    "Dividend per share for the year: ₹12.",
+    "Earnings per share (EPS) for the year: ₹30.",
+    "Payout ratio = ₹12 ÷ ₹30 × 100 = **40%**; the other 60% stays in the business."
    ]
   },
   {
@@ -5495,7 +5592,30 @@
    "letter": "D",
    "finlit": "",
    "aliases": [],
-   "change": "updated"
+   "change": "updated",
+   "where": [
+    {
+     "label": "Company report",
+     "text": "Dividend yield in the Ratios section.",
+     "href": "/stocks/{company}#ratios-dividend-yield"
+    },
+    {
+     "label": "Query builder",
+     "code": "Dividend yield > 2",
+     "text": "type it to list every company at a level you choose.",
+     "href": "/query-builder?q=Dividend%20yield%20%3E%202"
+    },
+    {
+     "label": "Compare companies",
+     "text": "put two or more companies' dividend yield side by side.",
+     "href": "/compare"
+    }
+   ],
+   "example": [
+    "Dividends paid per share over the last year: ₹12.",
+    "Share price: ₹400.",
+    "Dividend yield = ₹12 ÷ ₹400 × 100 = **3.0%**."
+   ]
   },
   {
    "term": "Dollar-cost averaging",
@@ -5854,6 +5974,25 @@
     "eps",
     "q eps",
     "Trailing EPS"
+   ],
+   "where": [
+    {
+     "label": "EPS calculator",
+     "text": "enter a company's profit, preference dividends and shares to work it out.",
+     "href": "/eps-calculator"
+    },
+    {
+     "label": "Query builder",
+     "code": "EPS growth 5 years > 10",
+     "text": "type it to list the companies whose EPS grew faster than the rate you choose.",
+     "href": "/query-builder?q=EPS%20growth%205%20years%20%3E%2010"
+    }
+   ],
+   "example": [
+    "Net profit: ₹500 Cr.",
+    "Preference dividends: ₹20 Cr.",
+    "Weighted average shares: 40 Cr.",
+    "EPS = (₹500 Cr − ₹20 Cr) ÷ 40 Cr = **₹12**."
    ]
   },
   {
@@ -6140,7 +6279,20 @@
     "Enterprise value",
     "enterprise value"
    ],
-   "change": "updated"
+   "change": "updated",
+   "where": [
+    {
+     "label": "Query builder",
+     "code": "Enterprise value > 10000 Cr",
+     "text": "type it to list every company above a size you choose.",
+     "href": "/query-builder?q=Enterprise%20value%20%3E%2010000%20Cr"
+    }
+   ],
+   "example": [
+    "Market cap: ₹10,000 Cr. Borrowings: ₹2,500 Cr. Cash and cash equivalents: ₹500 Cr.",
+    "EV = ₹10,000 Cr + ₹2,500 Cr − ₹500 Cr = **₹12,000 Cr**.",
+    "FinLit subtracts only the cash line. Had investments of ₹800 Cr been subtracted too, EV would be **₹11,200 Cr**. The two differ by those investments."
+   ]
   },
   {
    "term": "Enterprise value bridge",
@@ -6171,7 +6323,27 @@
    "aliases": [
     "EBITDA multiple"
    ],
-   "change": "new"
+   "change": "new",
+   "where": [
+    {
+     "label": "Company report",
+     "text": "EV/EBITDA in the Ratios section.",
+     "href": "/stocks/{company}#ratios-ev-ebitda"
+    },
+    {
+     "label": "Query builder",
+     "code": "EV/EBITDA < 15",
+     "text": "type it to list every company at a level you choose.",
+     "href": "/query-builder?q=EV%2FEBITDA%20%3C%2015"
+    }
+   ],
+   "example": [
+    "Market cap: ₹10,000 Cr. Borrowings: ₹2,500 Cr. Cash and cash equivalents: ₹500 Cr.",
+    "EV = ₹10,000 Cr + ₹2,500 Cr − ₹500 Cr = **₹12,000 Cr**.",
+    "EBITDA over the last 12 months: ₹1,000 Cr.",
+    "EV/EBITDA = ₹12,000 Cr ÷ ₹1,000 Cr = **12.0**.",
+    "FinLit subtracts only the cash line. Had investments of ₹800 Cr been subtracted too, EV would be ₹11,200 Cr and the multiple **11.2**."
+   ]
   },
   {
    "term": "Enterprise value to EBITDAR",
@@ -6444,6 +6616,26 @@
    "finlit": "",
    "aliases": [
     "ev ebitda"
+   ],
+   "where": [
+    {
+     "label": "Company report",
+     "text": "EV/EBITDA in the Ratios section.",
+     "href": "/stocks/{company}#ratios-ev-ebitda"
+    },
+    {
+     "label": "Query builder",
+     "code": "EV/EBITDA < 15",
+     "text": "type it to list every company at a level you choose.",
+     "href": "/query-builder?q=EV%2FEBITDA%20%3C%2015"
+    }
+   ],
+   "example": [
+    "Market cap: ₹10,000 Cr. Borrowings: ₹2,500 Cr. Cash and cash equivalents: ₹500 Cr.",
+    "EV = ₹10,000 Cr + ₹2,500 Cr − ₹500 Cr = **₹12,000 Cr**.",
+    "EBITDA over the last 12 months: ₹1,000 Cr.",
+    "EV/EBITDA = ₹12,000 Cr ÷ ₹1,000 Cr = **12.0**.",
+    "FinLit subtracts only the cash line. Had investments of ₹800 Cr been subtracted too, EV would be ₹11,200 Cr and the multiple **11.2**."
    ]
   },
   {
@@ -6787,6 +6979,24 @@
     "Total expense ratio",
     "Expense ratio (a year)",
     "Expense ratio against similar funds"
+   ],
+   "where": [
+    {
+     "label": "Mutual funds",
+     "text": "each plan's expense ratio, from AMFI's TER file.",
+     "href": "/funds"
+    },
+    {
+     "label": "Compare funds",
+     "text": "put two or more funds' expense ratios side by side.",
+     "href": "/funds/compare"
+    }
+   ],
+   "example": [
+    "The fund's yearly running costs: ₹12 Cr.",
+    "Its average net assets over the year: ₹800 Cr.",
+    "Expense ratio = ₹12 Cr ÷ ₹800 Cr × 100 = **1.5%**.",
+    "On ₹10,000 invested for the year, that is about **₹150**, taken from the fund's value, not billed separately."
    ]
   },
   {
@@ -7700,7 +7910,20 @@
     "fcf",
     "free cash flow"
    ],
-   "change": "updated"
+   "change": "updated",
+   "where": [
+    {
+     "label": "Query builder",
+     "code": "Free cash flow > 0",
+     "text": "type it to list the companies whose free cash flow was above zero.",
+     "href": "/query-builder?q=Free%20cash%20flow%20%3E%200"
+    }
+   ],
+   "example": [
+    "Cash from operations: ₹700 Cr.",
+    "Purchase of property, plant and equipment: ₹250 Cr; of intangibles: ₹50 Cr. Capital expenditure: ₹300 Cr.",
+    "FCF = ₹700 Cr − ₹300 Cr = **₹400 Cr**."
+   ]
   },
   {
    "term": "Free cash flow to equity (FCFE)",
@@ -9348,6 +9571,24 @@
     "Interest coverage",
     "finance costs",
     "interest coverage"
+   ],
+   "where": [
+    {
+     "label": "Company report",
+     "text": "Interest coverage in the Ratios section, with its past years.",
+     "href": "/stocks/{company}#ratios-icr"
+    },
+    {
+     "label": "Query builder",
+     "code": "Interest coverage > 3",
+     "text": "type it to list every company at a level you choose.",
+     "href": "/query-builder?q=Interest%20coverage%20%3E%203"
+    }
+   ],
+   "example": [
+    "Profit before interest and tax (EBIT): ₹250 Cr.",
+    "Interest paid in the year: ₹50 Cr.",
+    "Interest coverage = ₹250 Cr ÷ ₹50 Cr = **5.0 times**."
    ]
   },
   {
@@ -11872,6 +12113,20 @@
    "aliases": [
     "Net debt to equity",
     "net debt to equity"
+   ],
+   "where": [
+    {
+     "label": "Query builder",
+     "code": "Net debt < 0",
+     "text": "type it to list the companies holding more cash than borrowings.",
+     "href": "/query-builder?q=Net%20debt%20%3C%200"
+    }
+   ],
+   "example": [
+    "Borrowings: ₹2,500 Cr.",
+    "Cash and cash equivalents: ₹500 Cr.",
+    "Net debt = ₹2,500 Cr − ₹500 Cr = **₹2,000 Cr**.",
+    "FinLit does not subtract investments. Had ₹800 Cr of investments been subtracted too, net debt would be **₹1,200 Cr**."
    ]
   },
   {
@@ -12015,6 +12270,25 @@
     "npmChange",
     "profit margin",
     "q npm"
+   ],
+   "where": [
+    {
+     "label": "Company report",
+     "text": "Net margin in the Ratios section, with its past years.",
+     "href": "/stocks/{company}#ratios-net-margin"
+    },
+    {
+     "label": "Query builder",
+     "code": "Net margin > 10",
+     "text": "type it to list every company at a level you choose.",
+     "href": "/query-builder?q=Net%20margin%20%3E%2010"
+    }
+   ],
+   "example": [
+    "Sales: ₹2,000 Cr. Other income: ₹100 Cr. Total income: ₹2,100 Cr.",
+    "Net profit: ₹210 Cr.",
+    "Net margin on sales, as the formula and FinLit's screener read it: ₹210 Cr ÷ ₹2,000 Cr × 100 = **10.5%**.",
+    "On total income, as the provider's figure reads it: ₹210 Cr ÷ ₹2,100 Cr × 100 = **10.0%**. The two differ because other income is added to the base."
    ]
   },
   {
@@ -12613,6 +12887,30 @@
     "opm 3y",
     "opm change",
     "q opm"
+   ],
+   "where": [
+    {
+     "label": "Company report",
+     "text": "Operating margin in the Ratios section, with its past years.",
+     "href": "/stocks/{company}#ratios-operating-margin"
+    },
+    {
+     "label": "Query builder",
+     "code": "Operating margin > 15",
+     "text": "type it to list every company at a level you choose.",
+     "href": "/query-builder?q=Operating%20margin%20%3E%2015"
+    },
+    {
+     "label": "Compare companies",
+     "text": "put two or more companies' operating margin side by side.",
+     "href": "/compare"
+    }
+   ],
+   "example": [
+    "Sales: ₹2,000 Cr. Operating costs: ₹1,600 Cr. Operating profit: ₹400 Cr.",
+    "Depreciation: ₹80 Cr. Other income: ₹50 Cr, so total income is ₹2,050 Cr.",
+    "On the statements, as FinLit's screener reads it: ₹400 Cr ÷ ₹2,000 Cr × 100 = **20.0%**.",
+    "The provider's: (₹400 Cr − ₹80 Cr + ₹50 Cr) ÷ ₹2,050 Cr × 100 = **18.0%**. The two differ because depreciation and other income change both the profit and the base."
    ]
   },
   {
@@ -13083,7 +13381,26 @@
    "aliases": [
     "peg"
    ],
-   "change": "updated"
+   "change": "updated",
+   "where": [
+    {
+     "label": "Query builder",
+     "code": "PEG between 1 and 2",
+     "text": "type it to list the companies whose PEG falls in the range you type.",
+     "href": "/query-builder?q=PEG%20between%201%20and%202"
+    },
+    {
+     "label": "Stock screener",
+     "text": "PEG is one of the screener's valuation measures, as a column or a filter.",
+     "href": "/screener"
+    }
+   ],
+   "example": [
+    "P/E: 30.",
+    "Net profit grew from ₹100 Cr to ₹249 Cr over 5 years: (₹249 Cr ÷ ₹100 Cr)^(1 ÷ 5) − 1 = 20% a year.",
+    "PEG the way FinLit shows it, on profit growth: 30 ÷ 20 = **1.5**.",
+    "Say new shares were issued, so EPS grew only 15% a year. PEG by the formula, on EPS growth: 30 ÷ 15 = **2.0**. The two differ because the share count grew, so each share's earnings grew less than profit."
+   ]
   },
   {
    "term": "PEGY ratio",
@@ -13746,6 +14063,30 @@
     "pb avg 5y",
     "pb avg 7y",
     "price to tangible"
+   ],
+   "where": [
+    {
+     "label": "Company report",
+     "text": "P/B in the Ratios section, worked out at the latest price.",
+     "href": "/stocks/{company}#ratios-pb"
+    },
+    {
+     "label": "Query builder",
+     "code": "P/B < 3",
+     "text": "type it to list every company at a level you choose.",
+     "href": "/query-builder?q=P%2FB%20%3C%203"
+    },
+    {
+     "label": "Compare companies",
+     "text": "put two or more companies' P/B side by side.",
+     "href": "/compare"
+    }
+   ],
+   "example": [
+    "Shareholders' equity: ₹3,000 Cr; shares: 20 Cr.",
+    "Book value per share = ₹3,000 Cr ÷ 20 Cr = ₹150.",
+    "Share price: ₹450.",
+    "P/B = ₹450 ÷ ₹150 = **3.0**."
    ]
   },
   {
@@ -13797,7 +14138,31 @@
     "pe avg 5y",
     "pe avg 7y"
    ],
-   "change": "updated"
+   "change": "updated",
+   "where": [
+    {
+     "label": "Company report",
+     "text": "P/E in the Ratios section, worked out at the latest price.",
+     "href": "/stocks/{company}#ratios-pe"
+    },
+    {
+     "label": "Query builder",
+     "code": "P/E < 20",
+     "text": "type it to list every company at a level you choose.",
+     "href": "/query-builder?q=P%2FE%20%3C%2020"
+    },
+    {
+     "label": "Compare companies",
+     "text": "put two or more companies' P/E side by side.",
+     "href": "/compare"
+    }
+   ],
+   "example": [
+    "Share price: ₹600.",
+    "Earnings per share (EPS) over the last four quarters: ₹40.",
+    "P/E = ₹600 ÷ ₹40 = **15**.",
+    "Had the company made a loss, EPS would be below zero and P/E would not mean anything; FinLit leaves it blank then."
+   ]
   },
   {
    "term": "Price-to-earnings-to-growth (PEG)",
@@ -15468,7 +15833,31 @@
     "roce",
     "roce 3y"
    ],
-   "change": "updated"
+   "change": "updated",
+   "where": [
+    {
+     "label": "Company report",
+     "text": "ROCE in the Ratios section, with its past years.",
+     "href": "/stocks/{company}#ratios-roce"
+    },
+    {
+     "label": "Query builder",
+     "code": "ROCE > 15",
+     "text": "type it to list every company at a level you choose.",
+     "href": "/query-builder?q=ROCE%20%3E%2015"
+    },
+    {
+     "label": "Compare companies",
+     "text": "put two or more companies' ROCE side by side.",
+     "href": "/compare"
+    }
+   ],
+   "example": [
+    "Profit before interest and tax (EBIT): ₹300 Cr.",
+    "Shareholders' equity ₹1,200 Cr and debt ₹300 Cr: ₹1,500 Cr together.",
+    "ROCE by the formula: ₹300 Cr ÷ ₹1,500 Cr × 100 = **20.0%**.",
+    "Where FinLit works it out itself, on total assets ₹2,000 Cr less current liabilities ₹400 Cr = ₹1,600 Cr: ₹300 Cr ÷ ₹1,600 Cr × 100 = **18.8%**. The two differ because that base also counts other long-term liabilities (₹100 Cr here, such as deferred tax)."
+   ]
   },
   {
    "term": "Return on equity (ROE)",
@@ -15489,7 +15878,32 @@
     "ROE (reported)",
     "Return on book equity"
    ],
-   "change": "updated"
+   "change": "updated",
+   "where": [
+    {
+     "label": "Company report",
+     "text": "the ratios of any company, with its past years.",
+     "href": "/stocks/{company}#ratios-roe"
+    },
+    {
+     "label": "Query builder",
+     "code": "ROE > 15",
+     "text": "type it to list every company at a level you choose.",
+     "href": "/query-builder?q=ROE%20%3E%2015"
+    },
+    {
+     "label": "Compare companies",
+     "text": "put two or more companies' ROE side by side.",
+     "href": "/compare"
+    }
+   ],
+   "example": [
+    "Net profit for the year: ₹120 Cr.",
+    "Shareholders' equity: ₹900 Cr at the start of the year, ₹1,100 Cr at the end.",
+    "Average equity: (₹900 Cr + ₹1,100 Cr) ÷ 2 = ₹1,000 Cr.",
+    "ROE by the formula: ₹120 Cr ÷ ₹1,000 Cr × 100 = **12.0%**.",
+    "The way FinLit shows it, on year-end equity: ₹120 Cr ÷ ₹1,100 Cr × 100 = **10.9%**. The two differ because equity grew during the year."
+   ]
   },
   {
    "term": "Return on equity DuPont analysis",
@@ -19715,6 +20129,19 @@
     "XIRR (a year)",
     "SIP return, 3 years",
     "SIP return, 5 years"
+   ],
+   "where": [
+    {
+     "label": "XIRR calculator",
+     "text": "enter each amount and its date to work it out.",
+     "href": "/xirr-calculator"
+    }
+   ],
+   "example": [
+    "You put in ₹10,000 on 1 Jan 2025.",
+    "It is worth ₹11,000 on 1 Jan 2026, 365 days later.",
+    "XIRR: ₹10,000 × (1 + r)^(365 ÷ 365) = ₹11,000, so r = **10.0%** a year.",
+    "With several amounts on different dates, each is counted for the days it was invested, which is why XIRR suits a SIP."
    ]
   },
   {

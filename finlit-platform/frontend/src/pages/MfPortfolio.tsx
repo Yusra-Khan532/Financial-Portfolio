@@ -74,6 +74,7 @@ import { AiSummaryCard } from "../swot/AiSummaryCard";   // task #551: the AI su
 
 const errText = (e: unknown) => ((e as { body?: { detail?: string } })?.body?.detail) || (e instanceof Error ? e.message : "Something went wrong. Please try again.");
 import { afterDot, capFirst } from "../lib/dots";
+import { HiddenAmountsBar, HideAmountsButton } from "../p1/hide/HideAmounts";   // task #621 (pack 04): the eye switch and its bar
 
 /* --------------------------------------------------------------- fund search */
 function FundSearch({ onPick, placeholder = "Search a fund by name or ISIN…" }: { onPick: (f: Fund) => void; placeholder?: string }) {
@@ -358,14 +359,16 @@ export function MfPortfolioPage() {
   return (
     // task #389 (developer file 40 v4, D1 / SHARED.md SP1): `pfx`, as on the Equity and ETF pages, so the page has their width (with funds and without);
     // A2: VisitFolds keeps Key figures (and the bottom's two folds) open for the rest of the visit once opened, closed on every new visit
-    <KnowPop.Provider value={true}><VisitFolds><div className="wrap ipo mp sp mfp pfx">
+    <KnowPop.Provider value={true}><VisitFolds><div className="wrap ipo mp sp mfp pfx" data-p1-hide="">
       <Gate tier={PLAN_FOR_FUND_PORTFOLIO} title="Track your mutual funds" points={["How healthy each fund is: the Mutual Fund Score and its four parts", "What sits inside your funds, and how alike they are", "Each fund against its own benchmark, and the list together", "Import your CAS PDF, or Excel / CSV statements, read by ISIN"]}>
         {/* task #275 (change 2): the compact top: title, plan, as-of and the add box in one row; the money box that says what it covers, and Your portfolios */}
+        <HiddenAmountsBar />
         <header className="ptk-head card" id="mfp-top">
           <div className="ptk-t1">
             <div className="ptk-ht"><h1 className="ui-title">MF portfolio</h1>{/* task #542 item 16: the plan tag only for a reader whose plan does not include the page, with a lock */}{!has(PLAN_FOR_FUND_PORTFOLIO) && <p className="ptk-plan mfp-plan"><span><Icon name="lock" inline />{planName(PLAN_FOR_FUND_PORTFOLIO)}</span></p>}
               <Tip text="How healthy your mutual funds are, what sits inside them, how alike they are, and how risky they are together." how="Start with names; add units when you want the figures to follow your money. Each fund is read by its ISIN, which names the exact plan and option." label="About the MF portfolio" />
               {d?.dataDate && <span className="ptk-asof">NAVs at close · {capFirst(dm(d.dataDate))}</span>}</div>
+            <HideAmountsButton />{/* task #621 (pack 04): the eye switch, first in the header's buttons (before the add box, as on the Equity page) */}
             <AddBox placeholder="Add a fund by name or ISIN" noun={["fund", "funds"]} useResults={useFundGroupResults} full={full} fullWhy={`Your plan holds ${limit} funds. Remove one to add another.`}
               resolve={async () => null} onSeveral={async () => undefined} onSeveralOpen={() => setSeveral(true)}
               onAdd={(sg) => { const g = groupOf(sg.id); if (g) setPicked(g); }}

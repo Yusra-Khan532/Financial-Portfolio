@@ -140,3 +140,14 @@ main .hh>#platform,main .hh>#compare{scroll-margin-top:0}
    portfolio, Research, Markets, Results & news, MF & ETF, Plans) show their names without the drop-down arrow; More keeps its arrow (not marked).
    The menus still open on hover, click and the keyboard. The :has() guard keeps it off every other page after the app moves on (this sheet stays loaded). */
 :root:has(main .hh>.hh-top) .flh .flh-mb:is([data-menu=mine],[data-menu=research],[data-menu=markets],[data-menu=news],[data-menu=funds],[data-menu=plans]) .flh-chev{display:none}
+
+/* Task #631 H8 (UI/UX audit, 9 Dec 2026: "In the plan table, the 'Go to dashboard' button in the Free column has no side padding; the text touches the
+   pill edges"): the table's buttons keep 12px each side and wrap onto a second line inside the pill instead of reaching its edge. H11: a plan the member
+   has asked for ("We'll email you when Gold opens") reads as done: plain text colour, no hover lift, not pressable again. */
+#lp-cq .lq-cta .btn{height:auto!important;padding:6px 12px!important;white-space:normal;line-height:1.25;text-align:center;overflow-wrap:anywhere}
+#lp-cq .btn.lq-sent{height:auto!important;pointer-events:none;cursor:default;box-shadow:none;color:var(--muted);white-space:normal;line-height:1.25;text-align:center}
+/* Task #631 H1: the "Where to begin" card's second line, under the plan's name: how many of the tools that plan has */
+#begin .lp-go-p .lp-go-n{display:block;padding-left:14px;font:400 12px/1.35 var(--sans);color:var(--muted)}
+/* Task #631 DS5 (same cause elsewhere): the "New" badge is white 12px text on the dark theme's mint (#4fc08c), 2.27:1; the dark theme's text on
+   its mint buttons (--action-on-primary, #0D1B15) reads 7.8:1 on it (AA needs 4.5:1). The light theme's badge already passes and is unchanged. */
+:root[data-theme="dark"] .lp-new{color:var(--action-on-primary)}

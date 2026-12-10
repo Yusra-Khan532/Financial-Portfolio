@@ -77,7 +77,8 @@ _PLAN = ("Before you write, list to yourself every part the question asks (each 
          "needs. Every part gets an answer, or a plain line saying it is not available and why. Never drop a part to keep the answer short.")
 NOTES = {
     "brief": ("Answer level: Brief. Answer in one to four sentences (or up to five numbered steps for a how-to): the direct answer first, with its "
-              "figure, date and [source]. No sections. If the question has more than one part, answer each part in its own sentence."),
+              "figure, date and [source]. No sections. If the question has more than one part, answer each part in its own sentence. A comparison "
+              "with a table (task #628): the one-line answer comes first, then the table, as at every level."),
     "standard": ("Answer level: Standard. " + _PLAN + " Write one lead line that answers the question directly, then as many numbered sections as "
                  "the question needs, usually 3 to 6, each with 2 to 5 points; a point may be one or two sentences when the reason behind a figure "
                  "matters. About 250 to 600 words. A table when you give the same figures for three or more periods or two or more companies."),
