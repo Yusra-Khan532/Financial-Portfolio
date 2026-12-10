@@ -934,6 +934,19 @@ def majority_quarter(decls: Dict[str, Dict[str, Decl]], lo: date, hi: date) -> O
     return best[0] if best[1] else None
 
 
+def day_quarters(decls: Dict[str, Dict[str, Decl]], lo: date, hi: date) -> Dict[date, str]:
+    """majority_quarter(decls, day, day) for every day of [lo, hi] that has announcements, in one pass (task #631 RS1). Calling majority_quarter once per
+    announcement re-counted every announcement each time: about 3,000 x 10,000 steps for a three-month calendar, 8 s with the server's event loop held, so
+    every other request waited. Same rule and tie-break: the quarter with the most announcements that day, ties to the later quarter."""
+    per: Dict[date, Dict[str, int]] = {}
+    for qk, by_sym in decls.items():
+        for d in by_sym.values():
+            if lo <= d.date <= hi:
+                c = per.setdefault(d.date, {})
+                c[qk] = c.get(qk, 0) + 1
+    return {day: max(c.items(), key=lambda kv: (kv[1], kv[0]))[0] for day, c in per.items()}
+
+
 def date_facts(decls: Dict[str, Dict[str, Decl]], rng: Tuple[date, date], qkey: Optional[str]) -> Dict[str, Any]:
     """What the date filter found in the declarations (before any other filter): per quarter in range, and the nearest days with results around it."""
     lo, hi = rng
@@ -1087,10 +1100,10 @@ def calendar_days(decls: Dict[str, Dict[str, Decl]], entries: Dict[str, "Entry"]
     """Each day of [lo, hi] with companies on it: how many, the three biggest by market value, and whether the date has passed. A day's companies are the rows
     its list (`/quarter?date=<day>`) shows, from the same quarter chosen by the same rule (majority_quarter), so the two counts agree by construction.
     `entries`: quarter key -> its rows (get_entry); a quarter missing from it is skipped. `symbols`: only these companies (the watchlist switch)."""
-    days = sorted({d.date for by in decls.values() for d in by.values() if lo <= d.date <= hi})
+    by_day = day_quarters(decls, lo, hi)   # task #631 RS1: each day's quarter in one pass
     out: List[Dict[str, Any]] = []
-    for day in days:
-        qk = majority_quarter(decls, day, day)
+    for day in sorted(by_day):
+        qk = by_day[day]
         entry = entries.get(qk or "")
         if entry is None:
             continue
@@ -1121,7 +1134,7 @@ async def results_calendar(request: Request, from_: str = Query(..., alias="from
         if len(own) > 500 or not all(re.fullmatch(r"[A-Z0-9&_.-]{1,20}", s) for s in own):
             raise fail(400, "bad_request", "symbols is a comma-separated list of up to 500 NSE symbols or BSE codes.")
         syms = own if syms is None else syms & own
-    wanted = {majority_quarter(decls, d.date, d.date) for by in decls.values() for d in by.values() if lo <= d.date <= hi}
+    wanted = set(day_quarters(decls, lo, hi).values())   # task #631 RS1: was majority_quarter once per announcement (8 s for three months)
     entries = {qk: await get_entry(store, qk) for qk in sorted(k for k in wanted if k and parse_quarter(k) is not None)}
     return _dump({"today": today.isoformat(), "from": lo.isoformat(), "to": hi.isoformat(), "days": calendar_days(decls, entries, lo, hi, today, syms),
                   "meaning": "Board-meeting dates for quarterly results as announced to the exchanges; a passed date counts as declared."})
