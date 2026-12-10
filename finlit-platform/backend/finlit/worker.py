@@ -347,6 +347,21 @@ QUOTES_COMPANY_S = 30          # one company (read, live score, write); a slower
 QUOTES_PROGRESS_S = 60         # a progress line this often in a scheduled run, so the supervisor's hang check (it reads the log) sees it working
 
 
+def one_market_cap(summary: Dict[str, Any]) -> None:
+    """The stored summary's market caps follow its live quote. The profile card always did; since task #631 DC1 (UI/UX audit, 9 Dec 2026: "Reliance market
+    cap shows three values: 17.83 L Cr (page header), 17.90 L Cr (screener), 18,08,624 crore (page meta description)") the key metric marked "Today"
+    does too. It is what the company page's description and questions (seo.py), the PDF and FinLit AI's company card read, and it had kept the
+    figure of the day the report was built while the header moved with the price. A key metric with any other period is left as it is."""
+    cap = (summary.get("quote") or {}).get("marketCapCr")
+    if not cap:
+        return
+    if isinstance(summary.get("profile"), dict):
+        summary["profile"]["marketCapCr"], summary["profile"]["marketCapSource"] = cap, "quote"
+    for m in summary.get("keyMetrics") or []:
+        if isinstance(m, dict) and m.get("key") == "market_cap" and m.get("period") == "Today":
+            m["value"] = cap
+
+
 async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[List[Tuple[str, str]]] = None, dhan_client=None,
                          budget_s: Optional[float] = None) -> int:
     """Patch the live quote into each summary without re-fetching fundamentals.
@@ -433,8 +448,7 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
         if old.get("price") == live["price"]:   # unchanged price: nothing to rewrite (the trade time alone is not worth a write)
             return
         summary["quote"] = {**old, **{k: v for k, v in live.items() if v is not None}}
-        if summary["quote"].get("marketCapCr") and isinstance(summary.get("profile"), dict):   # one market cap on the page: the profile card follows the quote
-            summary["profile"]["marketCapCr"], summary["profile"]["marketCapSource"] = summary["quote"]["marketCapCr"], "quote"
+        one_market_cap(summary)   # one market cap on the page: the profile card and the "Today" key metric follow the quote
         for k in ("upperCircuit", "lowerCircuit"):   # a price band belongs to the quote it came with: never an older day's band beside a newer price
             if live.get(k) is None:
                 summary["quote"].pop(k, None)
