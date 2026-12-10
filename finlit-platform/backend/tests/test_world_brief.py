@@ -7,6 +7,7 @@ stores) and missing data (each source absent: every figure a dash with its reaso
 so). The wording check over every line FinLit writes and over the AI's text (an opening call or a forecast is refused, the template stays); the AI's
 prose through the router with the template as its floor; the route's gate (world_desk, sign-in) and plans (headlines for every member, the full
 edition for Gold and Platinum); the job's declaration, probe and freshness. Every clock is fixed."""
+from urllib.parse import urlparse
 import json
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -241,7 +242,7 @@ async def test_a_weekday_morning_brief_with_gift_nifty_trading(store, monkeypatc
     assert len(st["items"]) == 3 and st["why"] is None and st["items"][0]["how"]["drivers"][0]["lines"][0]["name"] == "Paints"
     assert st["items"][0]["how"]["drivers"][0]["lines"][0]["sector"] == "Chemicals" and st["items"][0]["summary"]
     gauges = {g["key"]: g for g in body["gauges"]["items"]}
-    assert gauges["fed_odds"]["value"] is None and "Atlanta Fed" in gauges["fed_odds"]["why"] and gauges["fed_odds"]["link"].startswith("https://www.atlantafed.org")
+    assert gauges["fed_odds"]["value"] is None and "Atlanta Fed" in gauges["fed_odds"]["why"] and urlparse(gauges["fed_odds"]["link"]).hostname == "www.atlantafed.org"
     assert gauges["shipping_stress"]["value"] == 12.5
     ids = [h["id"] for h in heads]
     assert ids == ["gift", "us", "india-ny", "asia", "markets", "flows", "stories", "calendar"]
