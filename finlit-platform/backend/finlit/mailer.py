@@ -865,6 +865,34 @@ async def record_stop(request: Request, body: StopIn, _ctx=Depends(admin_ctx)):
     return out({"status": "unsubscribed", "email": e, "droppedFromQueue": dropped})
 
 
+BLOG_LIST = "Blog newsletter"   # task #594: the list the blog's "One clear read on the market, every week" box fills (the admin's mail screen sends to it)
+SIGNUP_LIMIT = (5, 3600)        # sign-ups a visitor's address may make in an hour
+
+
+class SignupIn(BaseModel):
+    email: str = Field(max_length=254)
+
+
+@router.post("/mail/subscribe")
+async def blog_subscribe(request: Request, body: SignupIn):
+    """Task #594: the blog's newsletter box. A valid address goes on the mail list under "Blog newsletter"; an address already there keeps its row
+    and its status, so a person who unsubscribed is never put back by someone else typing their address. The answer is the same whether the
+    address was new or not (nobody learns who is on the list). Five sign-ups an hour from one visitor."""
+    ip = getattr(request.state, "client_ip", None) or (request.client.host if request.client else "unknown")
+    allowed, _retry = await request.app.state.limiter.hit("mail-signup", ip, SIGNUP_LIMIT[0], SIGNUP_LIMIT[1], fail_open=False)
+    if not allowed:
+        return out({"detail": "Too many sign-ups from here. Please try again in an hour."}, 429)
+    c = clean([{"email": body.email}])
+    if c["typos"]:
+        return out({"detail": "That address looks misspelt. Check the part after the @."}, 422)
+    if not c["good"]:
+        return out({"detail": "Enter a full email address, like you@example.com."}, 422)
+    e = next(iter(c["good"]))
+    async with request.app.state.store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO mail_contacts (email, source) VALUES ($1, $2) ON CONFLICT (email) DO NOTHING", e, BLOG_LIST)
+    return out({"status": "subscribed"})
+
+
 @router.post("/admin/mail/resume")
 async def resume(request: Request, _ctx=Depends(admin_ctx)):
     """Carry on after a stop (test mode left, the daily limit reset, the key fixed): the queued mail goes again."""
