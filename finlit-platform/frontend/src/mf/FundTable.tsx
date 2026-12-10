@@ -18,6 +18,7 @@ import "../styles/fundRows426.css";   // task #426: the frozen Scheme column (fu
 import "../styles/task488.css";   // task #488: the column names stand out (strongest colour, bold, 13px, on a deeper band)
 import { AumDot } from "./AumWatch";   // task #497: the AUM watch's red dot
 import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
+import "../styles/mfaudit624.css";   // task #624 (MF-10): the pinned column names
 
 const shortAmc = (a: string) => a.replace(/\s*mutual fund\s*$/i, "");
 const MARK = { pass: "✓", fail: "✗", unknown: "–" } as const;
@@ -180,7 +181,9 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
   const shown = cut ? rows.slice(0, PHONE_ROWS) : rows;
   return (
     <>
-    <HScroll label="schemes table" controls={false} tall>{/* task #341: the header stays in view while the list scrolls down (styles/frozen.css) */}
+    <HScroll label="schemes table" className="mf-tw" pinBelow="header.top, .ma-hub" pinCells>{/* task #341: the header stays in view while the list scrolls down. Task #624 (MF-10): it now follows the
+      page under the site's top bar (pinBelow) instead of a 712px inner scroll box, so there is one scroll; the ◀ ▶ buttons and the slider show when the
+      columns do not fit (at 1150px only Scheme to NAV fitted and the return columns were cut at the edge with no cue) */}
       <table className="mf-table" ref={tref}>
         <caption className="sr-only">Mutual fund schemes. Use the column buttons to sort.</caption>
         <thead>

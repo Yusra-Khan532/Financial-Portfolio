@@ -79,7 +79,7 @@ describe("tasks #593 / #627: a Disclaimer drop-down on every feature page", () =
     expect(read("../pages/FundHeadToHead.tsx")).toMatch(/<Foot [^>]*\bfold \/>/);
   });
   it("the layout places it under the page, above the questions", () => {
-    expect(read("./Layout.tsx")).toContain("<Outlet /></ErrorBoundary><PageDisclaimer /><PageFaqs />");
+    expect(read("./Layout.tsx")).toContain("<Outlet /></Suspense></ErrorBoundary><PageDisclaimer /><PageFaqs />");
   });
   it("the four pages that had an open box (Prism report, Mutual fund report, Trading Lab, Order Flow) use the drop-down, with the risk line in its closed row", () => {
     expect(read("./prism/ReportView.tsx")).toMatch(/<DiscDrop className="pzr-disc" tag="h4" lead="Information only, not investment advice\.">\s*<p>\{PRISM_DISCLAIMER\}<\/p><p className="pzr-disc-n">\{PRISM_NOTE\} Information only, not investment advice\.<\/p><\/DiscDrop>/);

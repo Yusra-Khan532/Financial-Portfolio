@@ -1,6 +1,6 @@
 import { AdminViewStrip } from "./AdminViewSwitch";
 import { ExtensionBanner } from "./ExtensionBanner";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";   // task #624 (MF-04): Suspense, so a page that is still loading waits inside the header and menus
 import { initDepth } from "../lib/depth";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { Link, Outlet, useLocation } from "react-router";
@@ -12,6 +12,7 @@ import { useWarmMyCompanies } from "../lib/mycompanies";
 import { AccountNotice, AlertToasts } from "./Notifications";
 import { AssistantLauncher } from "./AssistantLauncher";
 import { PageFaqs } from "./PageFaqs";
+import { PageLoading } from "./LogoLoader";
 import { PageDisclaimer } from "./PageDisclaimer";   // tasks #593 / #627: the Disclaimer drop-down under every feature page
 import { LogoCredit } from "./CoLogo";
 import { EnquiryProvider, useEnquiry } from "./Enquiry";
@@ -143,7 +144,7 @@ export function Layout() {
         <SiteHeader onSearch={() => openSearch("all")} />
         {!bare && <ExtensionBanner />}
         <AdminViewStrip />
-        <main id="main">{!bare && <HubChips />}{!onAuth && <AccountNotice />}<ErrorBoundary key={loc.pathname}><Outlet /></ErrorBoundary><PageDisclaimer /><PageFaqs /></main>
+        <main id="main">{!bare && <HubChips />}{!onAuth && <AccountNotice />}<ErrorBoundary key={loc.pathname}><Suspense fallback={<PageLoading label="Loading the page" />}><Outlet /></Suspense></ErrorBoundary><PageDisclaimer /><PageFaqs /></main>
         {!bare && <Footer />}
         <SearchPalette open={search} onClose={() => setSearch(false)} tab={searchTab.tab} req={searchTab.n} />
         <AlertToasts />
