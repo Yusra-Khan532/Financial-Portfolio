@@ -335,7 +335,13 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         if store is None and os.environ.get("JOBS_WATCH", "1") == "1":   # the supervisor cannot report its own death: the web process watches its heartbeat (docs/JOBS.md)
             from .jobs.alerts import watch_supervisor
             jobs_watch = asyncio.create_task(watch_supervisor(app))
+        loop_watch = None
+        if store is None and os.environ.get("LOOP_WATCH", "1") == "1":   # task #631 PF1: log what holds the event loop for 2 s or more
+            from .looplag import LoopWatch
+            loop_watch = LoopWatch().start()
         yield
+        if loop_watch:
+            loop_watch.stop()
         lists.cancel()
         if jobs_watch:
             jobs_watch.cancel()

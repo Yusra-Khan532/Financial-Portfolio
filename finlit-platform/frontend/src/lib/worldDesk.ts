@@ -1,0 +1,107 @@
+// The Global Desk itself (/world and /world/story/:id; Global Desk Part 6, docs/WORLD.md D69-D72, task #591). Backend: finlit/world/desk.py (what
+// each story is about, importance v1, the filters and the chip counts) and finlit/world/stories_view.py (GET /api/world/stories, /stories/{id},
+// /counts). Behind the world_desk switch like the driver library: members get 403 desk_closed until the owner opens the desk; administrators always.
+// The filters live in the page's address (one comma list per filter), so a filtered desk can be shared and Back works; the member's own watchlist
+// is sent as NSE symbols only when the member turns the Watchlist chip on (it never leaves the browser otherwise).
+import { useQuery } from "@tanstack/react-query";
+import { apiGet, type ApiError } from "./api";
+import type { Story, StoryReport } from "./world";
+
+export type Level = "high" | "medium" | "low";
+export interface Importance { score: number; level: Level; label: string; parts: { official: number; coverage: number; india: number; recency: number } }
+export interface Named { code: string; name: string }
+export interface DeskReport extends StoryReport { detail?: string[] }
+export interface TimelineStep { at: string; when: string; text: string; outlet: string; kind: string; outlets: number; reportId: number }
+export interface DeskStory extends Omit<Story, "reports"> {
+  importance: Importance; driver: Named | null; drivers: Named[]; sectors: Named[]; countries: string[]; tabs: string[]; markets: string[];
+  corporate: string[]; outletNames: string[]; lastSeenText: string; lastSeenFull: string;
+  reports?: DeskReport[]; timeline?: { steps: TimelineStep[]; more: number; moreText: string | null };
+}
+export interface DeskTotals { open: number; mediaItems24h: number; outlets24h: number; heldBack24h: number; heldBackText: string; updated: string | null; updatedText: string | null }
+export interface DeskList { stories: DeskStory[]; count: number; total: number; offset: number; totals: DeskTotals; note: string; asOf: string }
+export interface DeskOne { stories: DeskStory[]; totals: DeskTotals; note: string; asOf: string }
+export interface Chip { id: string; label: string; n: number }
+export interface DeskCounts {
+  total: number; tabs: Chip[]; markets: Chip[]; corporate: Chip[]; countries: { code: string; name: string; n: number }[]; top20: number;
+  outlets: { name: string; n: number }[]; drivers: (Named & { n: number })[]; sectors: (Named & { n: number })[]; importance: Chip[]; official: number;
+  languages: (Named & { n: number })[]; top20Codes: string[]; totals: DeskTotals; asOf: string;
+}
+
+/** The filters the address carries, exactly as the routes read them. */
+export const LIST_KEYS = ["market", "corporate", "country", "outlet", "driver", "sector", "lang"] as const;
+export type ListKey = (typeof LIST_KEYS)[number];
+export const FILTER_KEYS = ["tab", ...LIST_KEYS, "importance", "official", "q", "hours"] as const;
+export const HOURS = [6, 24, 48, 72] as const;
+export const DESK_LINE = "World news grouped into stories and ranked for India: official releases first, then how widely a story is covered, how it touches India and how recent it is.";
+export const DISCLAIMER = "FinLit's Global Desk describes world events and how they are reported. It is not a recommendation. Information only, not investment advice.";
+export const AI_NOTE = "A one-line summary marked \"AI-assisted\" was written with FinLit's AI writing help from the outlets' headlines only, checked against FinLit's no-advice word list, and not reviewed by a person; otherwise the line of facts FinLit holds is shown.";
+export const MEDIA_NOTE = "Each outlet's report shows its own headline, its name, the time and a link to read it at the publisher; FinLit never copies an article's text.";
+
+export const listOf = (p: URLSearchParams, k: string): string[] => (p.get(k) || "").split(",").map((x) => x.trim()).filter(Boolean);
+
+/** The address after one chip is pressed: the value is added to or taken out of its filter's list. */
+export function toggle(p: URLSearchParams, key: ListKey, value: string): URLSearchParams {
+  const n = new URLSearchParams(p);
+  const cur = listOf(p, key);
+  const next = cur.includes(value) ? cur.filter((x) => x !== value) : [...cur, value];
+  if (next.length) n.set(key, next.join(",")); else n.delete(key);
+  n.delete("story");
+  return n;
+}
+
+/** The query string for the routes: the address's filters, plus the member's symbols when the Watchlist chip is on or an instrument is chosen. */
+export function apiQuery(p: URLSearchParams, symbols: string[] = []): string {
+  const q = new URLSearchParams();
+  for (const k of FILTER_KEYS) { const v = p.get(k); if (v) q.set(k, v); }
+  if (symbols.length) q.set("symbols", symbols.slice(0, 60).join(","));
+  return q.toString();
+}
+
+/** How many filters are in use (the region tab and the time window are not counted: they always have a value). */
+export function activeCount(p: URLSearchParams, symbols = 0): number {
+  return LIST_KEYS.reduce((n, k) => n + listOf(p, k).length, 0) + (p.get("importance") ? 1 : 0) + (p.get("official") ? 1 : 0) + (p.get("q") ? 1 : 0) + (symbols ? 1 : 0);
+}
+
+export const useDeskStories = (on: boolean, qs: string, limit = 50) => useQuery<DeskList, ApiError>({
+  queryKey: ["world", "desk", qs, limit], queryFn: () => apiGet<DeskList>(`/api/world/stories?${qs}${qs ? "&" : ""}limit=${limit}`),
+  staleTime: 60_000, refetchInterval: 120_000, enabled: on, placeholderData: (prev) => prev,
+});
+export const useDeskCounts = (on: boolean, qs: string) => useQuery<DeskCounts, ApiError>({
+  queryKey: ["world", "desk-counts", qs], queryFn: () => apiGet<DeskCounts>(`/api/world/counts${qs ? "?" + qs : ""}`), staleTime: 60_000,
+  refetchInterval: 120_000, enabled: on, placeholderData: (prev) => prev,
+});
+export const useDeskStory = (id: number | null) => useQuery<DeskOne, ApiError>({
+  queryKey: ["world", "desk-story", id], queryFn: () => apiGet<DeskOne>(`/api/world/stories/${id}`), staleTime: 60_000, enabled: id != null && id > 0,
+});
+
+/** The desk's keys (the design's shortcuts): "/" search, j and k move, Enter opens, Alt+Shift+F filters, Esc closes. Letters and Enter are left
+ *  alone while the reader types in a field or uses a control's own Enter. */
+export type DeskKey = "search" | "next" | "prev" | "open" | "filters" | "close" | null;
+export function deskKey(e: { key: string; code?: string; altKey?: boolean; shiftKey?: boolean; ctrlKey?: boolean; metaKey?: boolean; target?: EventTarget | null }): DeskKey {
+  const t = e.target as HTMLElement | null;
+  const tag = (t?.tagName || "").toLowerCase();
+  const typing = tag === "input" || tag === "textarea" || tag === "select" || !!t?.isContentEditable;
+  if (e.key === "Escape") return "close";
+  if (e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey && (e.code === "KeyF" || e.key.toLowerCase() === "f")) return "filters";
+  if (typing || e.ctrlKey || e.metaKey || e.altKey) return null;
+  if (e.key === "/") return "search";
+  if (e.key === "j") return "next";
+  if (e.key === "k") return "prev";
+  if (e.key === "Enter" && !(tag === "a" || tag === "button")) return "open";
+  return null;
+}
+
+/** "12 min ago", "3 h ago", "2 days ago"; "just now" under a minute (the table's relative time beside the IST time). */
+export function ago(iso: string, now = Date.now()): string {
+  const ms = now - new Date(iso).getTime();
+  if (Number.isNaN(ms)) return "";
+  if (ms < 60_000) return "just now";
+  const m = Math.round(ms / 60_000);
+  return m < 60 ? `${m} min ago` : m < 48 * 60 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`;
+}
+
+/** Filled dots out of three for an importance level, with the words for a screen reader. */
+export const DOTS: Record<Level, number> = { high: 3, medium: 2, low: 1 };
+export const importanceText = (i: Importance) => `Importance ${i.label.toLowerCase()}, ${Math.round(i.score)} of 100`;
+export const partsText = (i: Importance) =>
+  `Official release ${i.parts.official} · Coverage ${i.parts.coverage} · India ${i.parts.india} · Recency ${i.parts.recency} = ${i.score} of 100`;
