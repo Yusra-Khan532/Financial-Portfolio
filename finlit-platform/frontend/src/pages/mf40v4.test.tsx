@@ -105,7 +105,7 @@ describe("A2: Key figures closed on every visit, open for the visit once opened"
   });
   it("the page wraps itself in VisitFolds and every view's Key figures passes `visit`; the ETF page does the same (task #390, file 39 v4 A2)", () => {
     const page = src("pages/MfPortfolio.tsx");
-    expect(page).toMatch(/<KnowPop\.Provider value=\{true\}><VisitFolds><div className="wrap ipo mp sp mfp pfx">/);
+    expect(page).toMatch(/<KnowPop\.Provider value=\{true\}><VisitFolds><div className="wrap ipo mp sp mfp pfx"( data-p1-hide="")?>/);   // task #621: the Hide amounts scope may follow the classes
     expect(page).toMatch(/<KeyFigsBox id=\{`mfp-kf-\$\{v\}`\}[^\n]*onGo=\{onGo\} visit \/>/);
     expect(src("pages/EtfPortfolio.tsx")).toMatch(/KeyFigsBox[^\n]* visit \/>/);
   });

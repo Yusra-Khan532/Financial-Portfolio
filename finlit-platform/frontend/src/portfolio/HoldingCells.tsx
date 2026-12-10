@@ -67,7 +67,7 @@ export function HoldingRowCells({ p, symbol, priceCell, changeCell }: { p: LotsP
   return <>
     {/* task #249: the buys open from the drop-down next to the name (LotToggle); the quantity cell is plain text in the old button's box */}
     <td className="r x-qty x-c1 x-gs cg-h"><span className="x-ro x-qtyt"><b>{a.qty == null ? MINUS : uq(p, a.qty)}</b><small>{a.nBuys ? lbl : "no buys"}</small></span></td>
-    <td className="r x-avg x-c1 cg-h">{a.qty === 0 ? <span className="x-ro"><b>{MINUS}</b><small>all sold</small></span>
+    <td className="r x-avg x-c1 cg-h" data-p1-keep="">{a.qty === 0 ? <span className="x-ro"><b>{MINUS}</b><small>all sold</small></span>
       : a.avg != null ? <span className="x-ro"><b>{inr(a.avg, 2)}</b><small>{a.nSales ? "average of what is left" : `average of ${a.nBuys}`}</small></span>
       : a.nBuys ? <button type="button" className={buttonClass("quiet", "sm", "x-need-b")} onClick={() => p.onOpen(symbol, true)} title={priceMissing ? "A buy has no price yet" : undefined}>{p.mf ? "add a buy NAV" : "add a buy price"}</button>
       : <button type="button" className={buttonClass("quiet", "sm", "x-need-b")} onClick={() => { p.add(symbol, p.cur === "all" ? (a.pfs[0] ?? p.goTo) : p.cur, "buy"); p.onOpen(symbol, true); }}>add a buy</button>}</td>
