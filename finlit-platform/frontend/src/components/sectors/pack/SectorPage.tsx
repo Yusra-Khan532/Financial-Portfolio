@@ -17,7 +17,8 @@ import { sharesBody } from "../../../lib/myInvest";
 import { quoteMap } from "../../../lib/globalSearch";
 import { prefs, usePrefs } from "../../../lib/prefs";
 import { useClassifications } from "../../../lib/taxonomy";
-import { BARS_MOVED, usePinnedHead } from "../../../lib/pinnedHead";
+import { usePinnedHead } from "../../../lib/pinnedHead";
+import { useStuckBand } from "../../../lib/stuckBand";   // 4.3e / task #625: the nav's solid band once it sticks under the site header
 import { showQuery, useSectorBoard, type GroupRow, type IndustryPage, type RankedStock, type Show } from "../../../lib/sectors";
 import type { IndustryYear } from "../../../lib/sectorExtra";
 import type { RankPoint, RotationCard } from "../../../lib/rotation";
@@ -129,35 +130,6 @@ function useWidth(ref: RefObject<HTMLElement | null>): number {
     return () => ro.disconnect();
   }, [ref]);
   return w || 960;
-}
-/** 4.3e: the page's nav has no fill at rest; once it sticks under the site header it takes the header's own colour, from the main column's edge to the
- *  window's edge and up to the header (the pack's .spx-stuck::before reads --spx-bt, --spx-bl, --spx-br, --spx-bbg). On a phone it does not stick. */
-function useStuckBand(ref: RefObject<HTMLElement | null>) {
-  useEffect(() => {
-    const band = ref.current;
-    if (!band || typeof window === "undefined") return;
-    let raf = 0;
-    const one = () => {
-      raf = 0;
-      const cs = getComputedStyle(band);
-      if (cs.position !== "sticky" || !band.getClientRects().length) { if (band.classList.contains("spx-stuck")) { band.classList.remove("spx-stuck"); window.dispatchEvent(new Event(BARS_MOVED)); } return; }
-      const r = band.getBoundingClientRect(), stuck = r.top <= (parseFloat(cs.top) || 0) + 0.5 && r.bottom > 0 && window.scrollY > 0;
-      if (band.classList.contains("spx-stuck") !== stuck) { band.classList.toggle("spx-stuck", stuck); window.dispatchEvent(new Event(BARS_MOVED)); }
-      if (!stuck) return;
-      const hd = document.querySelector<HTMLElement>("header.top"), hs = hd ? getComputedStyle(hd) : null, hr = hd?.getBoundingClientRect();
-      const main = band.closest(".shell-main") ?? band.closest(".wrap") ?? document.body, mr = main.getBoundingClientRect(), vw = document.documentElement.clientWidth, st = band.style;
-      st.setProperty("--spx-bt", `${Math.max(0, Math.round(r.top - (hr && hs && hs.position !== "static" ? hr.bottom : 0)))}px`);
-      st.setProperty("--spx-bl", `${Math.max(0, Math.round(r.left - Math.max(0, mr.left)))}px`);
-      st.setProperty("--spx-br", `${Math.max(0, Math.round(vw - r.right))}px`);
-      if (hs) { st.setProperty("--spx-bbg", hs.backgroundColor); st.setProperty("--spx-bsh", hs.boxShadow === "none" ? "0 0 0 transparent" : hs.boxShadow); }
-    };
-    const ask = () => { if (!raf) raf = requestAnimationFrame(one); };
-    one();
-    addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
-    const mo = typeof MutationObserver !== "undefined" ? new MutationObserver(ask) : null;
-    mo?.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
-    return () => { removeEventListener("scroll", ask); removeEventListener("resize", ask); mo?.disconnect(); if (raf) cancelAnimationFrame(raf); };
-  }, [ref]);
 }
 
 // ------------------------------------------------------------------------------------------------ K1: the ticker card

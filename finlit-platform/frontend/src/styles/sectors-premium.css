@@ -1789,7 +1789,10 @@ html[data-theme=dark] .wrap.sx.sp.sx-new .is-up .spx-rmv-t i.to { background: va
    Resting, they have no fill, so the page background (with its glow) shows round them.
    Stuck under the header, they get the header's own colour, read from the header in each theme, edge to edge of the main column. */
 html .wrap.sx.sp.sx-new :is(.sx-stepbar, .r49-barslot, .spx-snavw) { background: transparent !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-html .wrap.sx.sp.sx-new :is(.sx-stepbar, .r49-barslot, .spx-snavw).spx-stuck::before { content: ""; position: absolute; z-index: -1; pointer-events: none; top: calc(-1 * var(--spx-bt, 8px)); bottom: -8px; left: calc(-1 * var(--spx-bl, 0px)); right: calc(-1 * var(--spx-br, 0px)); background: var(--spx-bbg, var(--bg)); box-shadow: var(--spx-bsh, none); }
+/* Task #625: lib/stuckBand.ts now adds .spx-stuck to all three bars (it was only on the industry pages' nav, so on Sector Pulse and Sector Rotation rows
+   showed through the 5 px under the header and round the pill). The band runs from the header's bottom edge to the bar's own bottom edge, so a table
+   header pinned just under the bar (lib/pinnedHead.ts) is never covered. */
+html .wrap.sx.sp.sx-new :is(.sx-stepbar, .r49-barslot, .spx-snavw).spx-stuck::before { content: ""; position: absolute; z-index: -1; pointer-events: none; top: calc(-1 * var(--stuck-t, 5px) - 1px); bottom: 0; left: calc(-1 * var(--stuck-l, 0px)); right: calc(-1 * var(--stuck-r, 0px)); background: var(--stuck-bg, var(--bg)); box-shadow: var(--stuck-sh, none); }
 html .wrap.sx.sp.sx-new .spx-snavw { position: sticky; top: 70px; z-index: 20; margin: 16px 0 0; }
 html .wrap.sx.sp.sx-new .spx-snavw > .spx-snav { position: relative !important; top: auto !important; margin: 0 !important; }
 
@@ -1941,11 +1944,14 @@ html .wrap.sx.sp.sx-new table.r49-yt.spx-boxcol > tbody > tr.spx-gfirst > td { b
 html .wrap.sx.sp.sx-new .sx-yours > .sx-why-x { margin: 0 0 16px; padding: 10px 14px; border-left: 3px solid var(--gold); background: var(--spx-well); border-radius: var(--ui-r-mark); font-size: var(--fs-14); line-height: 1.5; }
 /* Task #537 part C (charts): on a phone a long one-word name in Rank moves (Telecommunication) wraps inside its column instead of running over the line */
 @media (max-width: 480px) { html .wrap.sx.sp.sx-new .spx-rmv-n { overflow-wrap: anywhere; } }
-/* Task #537 T (K4): a header pinned under the bars (lib/pinnedHead.ts and lib/stickyHeads.ts move the real <thead>) is opaque, the opened row's list included, whose cells are clear */
-html .wrap.sx.sp.sx-new table.sx-ft > thead.sx-pinned > tr > th, html .wrap.sx.sp.sx-new .sp-xrow .spx-xtb > thead.sx-pinned > tr > th,
+/* Task #537 T (K4): a header pinned under the bars (lib/pinnedHead.ts and lib/stickyHeads.ts move the real <thead>) is opaque, the opened row's list included, whose cells are clear; task #625: the group row's empty cells (over "Vs other sectors") too, or a 26 px band of rows showed through */
+html .wrap.sx.sp.sx-new table.sx-ft > thead.sx-pinned > tr > :is(th, td), html .wrap.sx.sp.sx-new .sp-xrow .spx-xtb > thead.sx-pinned > tr > :is(th, td),
 html .wrap.sx.sp.sx-new table.rp-full.th-float > thead > tr > :is(th, td) { background: var(--bg, var(--spx-c8)) !important; }
-html[data-theme=dark] .wrap.sx.sp.sx-new table.sx-ft > thead.sx-pinned > tr > th, html[data-theme=dark] .wrap.sx.sp.sx-new .sp-xrow .spx-xtb > thead.sx-pinned > tr > th,
+html[data-theme=dark] .wrap.sx.sp.sx-new table.sx-ft > thead.sx-pinned > tr > :is(th, td), html[data-theme=dark] .wrap.sx.sp.sx-new .sp-xrow .spx-xtb > thead.sx-pinned > tr > :is(th, td),
 html[data-theme=dark] .wrap.sx.sp.sx-new table.rp-full.th-float > thead > tr > :is(th, td) { background: var(--s1) !important; }
+/* task #625: the pinned header itself is filled too, so the sub-pixel seam between its two rows never shows a hairline of the rows behind it */
+html .wrap.sx.sp.sx-new :is(table.sx-ft, .sp-xrow .spx-xtb) > thead.sx-pinned { background: var(--bg, var(--spx-c8)); }
+html[data-theme=dark] .wrap.sx.sp.sx-new :is(table.sx-ft, .sp-xrow .spx-xtb) > thead.sx-pinned { background: var(--s1); }
 /* Task #537 T (J3, H4): on a phone, All sectors by state reads as cards: the state chip sits under the name (no label), the 6-month squares take the card's width */
 @media (max-width: 620px) {
   html .wrap.sx.sp.sx-new table.sp-grp-t.spx-statecol > tbody > tr > td.spx-td-state, html .wrap.sx.sp.sx-new table.sp-grp-t.spx-statecol > tbody > tr > td.spx-td-strip { grid-column: 1 / -1; }
@@ -2004,6 +2010,10 @@ html .wrap.sx.sp.sx-new .spx-ytip { width: 190px; box-sizing: border-box; pointe
 /* Its stocks: the header pinned under the bars (lib/pinnedHead.ts moves the real <thead>) is opaque; Sub-industry heads its column on the left */
 html .wrap.sx.sp.sx-new table.spx-st > thead.sx-pinned > tr > th { background: var(--bg, var(--spx-c8)) !important; position: relative; z-index: 3; }
 html[data-theme=dark] .wrap.sx.sp.sx-new table.spx-st > thead.sx-pinned > tr > th { background: var(--s1) !important; }
+/* task #625: the "#" column stays put when the table scrolls sideways (finlit.css pins every first cell), so its heading does too, pinned or not, one layer
+   above the other headings; it was forced static above and slid away, leaving the ranks under the Stock or 6 months heading */
+html .wrap.sx.sp.sx-new table.spx-st > thead > tr > th:first-child { position: sticky !important; top: auto; left: 0; z-index: 4; }   /* top: auto, not the old 124 px */
+html .wrap.sx.sp.sx-new table.spx-st > thead.sx-pinned { position: relative; z-index: 5; }   /* pinned, the header sits above the pinned "#" cells of the rows (z-index 1) */
 html .wrap.sx.sp.sx-new table.spx-st th.spx-st-bh { text-align: left; }
 html .wrap.sx.sp.sx-new table.spx-st .spx-st-s .sp-wal { margin-left: 8px; }
 html .wrap.sx.sp.sx-new table.spx-st .spx-st-s a.spx-sym { vertical-align: middle; }   /* the ticker on the same line as the cells beside it */
