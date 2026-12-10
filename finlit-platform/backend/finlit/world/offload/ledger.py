@@ -208,6 +208,9 @@ def judge(all_facts: Dict[str, Any], now: datetime) -> list:
             detail = ("no results yet: the last run " + STATUS_TEXT.get(outcome["status"], outcome["status"]) + f" ({outcome['error'] or 'no reason given'})"
                       if outcome and outcome["status"] in FAILED else "no results yet: the first run is sent in the NIGHT window (from 23:00 IST)")
             ds = judge_age(key, label, [spec.job], None, now, spec.fresh_h, spec.stale_h, detail)
+            # Part 12 (D79): never "unknown". A run that failed with nothing to keep is stale (the supervisor then forces the job, whose server
+            # fallback computes the reduced results); before the first run it is late, with the reason
+            ds.status = "stale" if outcome and outcome["status"] in FAILED else "late"
             ds.detail = public(ds.detail)
             out.append(ds)
             continue

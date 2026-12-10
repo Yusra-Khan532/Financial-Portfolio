@@ -93,6 +93,7 @@ const WorldSourcesPage = lazy(() => import("./pages/WorldSources").then((m) => (
 const WorldDriversPage = lazy(() => import("./pages/WorldDrivers").then((m) => ({ default: m.WorldDriversPage })));   // Global Desk Part 9 (docs/WORLD.md, task #580)
 const WorldGaugesPage = lazy(() => import("./pages/WorldGauges").then((m) => ({ default: m.WorldGaugesPage })));   // Global Desk Part 26 (task #581)
 const WorldMarketsPage = lazy(() => import("./pages/WorldMarkets").then((m) => ({ default: m.WorldMarketsPage })));   // Global Desk Part 7 (task #588)
+const WorldMethodologyPage = lazy(() => import("./pages/WorldMethodology").then((m) => ({ default: m.WorldMethodologyPage })));   // Global Desk Part 12 (task #637)
 const WorldCalendarPage = lazy(() => import("./pages/WorldCalendar").then((m) => ({ default: m.WorldCalendarPage })));   // Global Desk Part 8 (docs/WORLD.md, task #582)
 const WorldDeskPage = lazy(() => import("./pages/WorldDesk").then((m) => ({ default: m.WorldDeskPage })));   // Global Desk Part 6 (docs/WORLD.md, task #591)
 const WorldStoryPage = lazy(() => import("./pages/WorldStory").then((m) => ({ default: m.WorldStoryPage })));
@@ -223,6 +224,7 @@ export default function App() {
             <Route path="world/sources" element={<WorldSourcesPage />} />{/* Global Desk Part 0: every source the desk reads, the AI note and Report a problem */}
             <Route path="world/drivers" element={<WorldDriversPage />} />{/* Global Desk Part 9: the driver library (behind world_desk for members) */}
             <Route path="world/drivers/:code" element={<WorldDriversPage />} />
+            <Route path="world/methodology" element={<WorldMethodologyPage />} />{/* Global Desk Part 12: methodology, lane freshness, the gold set's scores and the corrections log */}
             <Route path="world/gauges" element={<WorldGaugesPage />} />{/* Global Desk Part 26: the gauges FinLit works out, each with its inputs */}
             <Route path="world/markets" element={<WorldMarketsPage />} />{/* Global Desk Part 7: the world markets screen, public */}
             <Route path="world/calendar" element={<WorldCalendarPage />} />{/* Global Desk Part 8: the economic calendar and world macro tiles (behind world_desk for members) */}

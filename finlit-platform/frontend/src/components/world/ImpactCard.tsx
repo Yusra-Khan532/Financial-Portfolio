@@ -112,6 +112,7 @@ export function ImpactView({ impact, heading = 3 }: { impact: StoryImpact; headi
       <p className="wim-asof">
         {when ? `Read by FinLit's rules on ${when}` : "Not read by FinLit's rules yet"}{impact.asOf.rules ? ` · rules ${impact.asOf.rules}` : ""}.
         {" "}{impact.disclaimer}
+        {" "}<Link to="/world/methodology">How the tags are checked</Link>{/* Part 12 (task #637): the gold set's scores and the corrections log */}
       </p>
     </section>
   );
