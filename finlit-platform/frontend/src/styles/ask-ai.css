@@ -573,7 +573,15 @@
    and tooltips (beside "Change company" their words pushed the name under the buttons) */
 .aif:not(.full) header .aif-new-l, .aif:not(.full) header .aim-hist-l { display: none; }
 .aif:not(.full) header .aif-new, .aif:not(.full) header .aim-hist { min-width: 32px; padding: 0; justify-content: center; }
-@media (max-width: 480px) { .aif:not(.full) header .aif-new, .aif:not(.full) header .aim-hist { min-width: 44px; } }
+@media (max-width: 480px) {
+  .aif:not(.full) header .aif-new, .aif:not(.full) header .aim-hist { min-width: 44px; }
+  /* a phone: "Change company" stays under the answer (and on the company screen), so the header has room for the name */
+  .aif:not(.full) header .aif-change { display: none; }
+  /* a phone's footer is two short lines, never a cut disclaimer: the disclaimer, then the answers left and ⓘ */
+  .aif:not(.full) .aif-foot-l { flex-wrap: wrap; row-gap: 0; }
+  .aif:not(.full) .aif-foot-l .aif-fdisc { flex-basis: 100%; text-align: center; white-space: normal; overflow: visible; }
+  .aif:not(.full) .aif-foot-l .aif-left::before { content: none; }
+}
 .aif header .aif-title b { white-space: nowrap; }
 /* issue 10: the page behind the full window is dimmed and blurred, so none of its words ("SCROLL TO EXPLORE") read through */
 .aif-scrim { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
