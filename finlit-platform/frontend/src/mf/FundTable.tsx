@@ -21,6 +21,7 @@ import { displayName } from "../lib/displayName";   // task #542 (item 12): name
 import "../styles/mfaudit624.css";   // task #624 (MF-10): the pinned column names
 
 const shortAmc = (a: string) => a.replace(/\s*mutual fund\s*$/i, "");
+import { Icon } from "../lib/icons";
 const MARK = { pass: "✓", fail: "✗", unknown: "–" } as const;
 
 /** "3/5": checks passed of those that could be worked out. Hover, focus or tap shows each check with the figures behind it. */
@@ -210,7 +211,7 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
                 </label>
                   {wish && <button type="button" className="mf-wish" aria-pressed={wish.has(r.code)} onClick={() => wish.toggle(r.code, r.name)}
                     aria-label={wish.has(r.code) ? `Remove ${r.name} from your wishlist` : `Add ${r.name} to your wishlist`} title={wish.has(r.code) ? "In your wishlist: press to remove" : "Add to your wishlist"}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" /></svg></button>}
+                    <Icon name="star" size={16} /></button>}
                 </span>
                 <span className="mf-nm">
                   {/* task #304 (the team, 22 Nov 2026): no score chip beside the name: the Mutual Fund Score column already gives it ("2 times score") */}

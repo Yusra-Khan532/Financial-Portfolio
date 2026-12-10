@@ -66,7 +66,7 @@
 .dcf-status { grid-column: 1 / -1; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 16px 20px; border-radius: var(--r-ctl); border: 1px solid var(--st); background: var(--st-soft); color: var(--ink); }
 .dcf-status.st-buy { --st: var(--gain); --st-soft: var(--gain-soft); } .dcf-status.st-overvalued { --st: var(--loss); --st-soft: var(--loss-soft); } .dcf-status.st-fair { --st: #d9822b; --st-soft: rgba(217,130,43,.13); } .dcf-status.st-not-meaningful { --st: var(--line); --st-soft: var(--s3); }
 .dcf-st-ico { width: 44px; height: 44px; border-radius: var(--r-ctl); display: grid; place-items: center; background: var(--st); color: #fff; flex: none; }
-.dcf-st-ico svg { width: 24px; height: 24px; }
+.dcf-st-ico svg { width: 24px; height: 24px; --flic-w: 1.75px; }
 .dcf-st-body { flex: 1 1 280px; min-width: 0; display: grid; gap: 4px; }
 .dcf-st-body b { font-size: var(--fs-18); letter-spacing: .03em; text-transform: uppercase; color: var(--st); }
 .dcf-st-body p { margin: 0; font-size: var(--fs-16); } .dcf-st-body small { color: var(--mute, var(--ink)); font-size: var(--fs-13); }
@@ -178,7 +178,7 @@
 .dcf-grp { margin-top: 16px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); overflow: hidden; }
 .dcf-grp > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 18px; font: 600 var(--fs-20)/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: var(--text); background: color-mix(in srgb, var(--gold) 5%, var(--s1)); }
 .dcf-grp > summary::-webkit-details-marker { display: none; }
-.dcf-grp > summary > svg { width: 22px; height: 22px; flex: none; color: var(--gold); }
+.dcf-grp > summary > svg { width: 24px; height: 24px; --flic-w: 1.75px; flex: none; color: var(--gold); }
 .dcf-grp > summary::after { content: ""; margin-left: auto; width: 9px; height: 9px; flex: none; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s; }
 .dcf-grp[open] > summary { border-bottom: 1px solid var(--border); }
 .dcf-grp[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }

@@ -16,7 +16,7 @@
 .dcx-cot{display:flex;align-items:center;gap:8px;font:600 var(--fs-14) var(--sans);color:var(--text)}
 .dcx-search{min-width:0;display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:var(--r-ctl);background:var(--bg);color:var(--faint)}
 .dcx-search:focus-within{border-color:var(--dcx-acc);box-shadow:0 0 0 3px var(--dcx-acc-b)}
-.dcx-search svg{width:16px;height:16px;flex:none}
+.dcx-search svg{width: 16px; height: 16px; --flic-w: 1.5px;flex:none}
 .dcx-search input{flex:1;min-width:0;height:40px;min-height:0;margin:0;padding:0;border:0!important;box-shadow:none!important;background:none!important;color:var(--text);outline:0;font:var(--fs-16) var(--sans)}
 .dcx-dd{display:flex;flex-direction:column;gap:5px;font:600 var(--fs-12) var(--sans);color:var(--muted)}
 .dcx-dd select{height:42px;min-width:190px;padding:0 32px 0 12px;border:1px solid var(--border);border-radius:var(--r-ctl);background:var(--s1);color:var(--text);font:var(--fs-14) var(--sans)}
@@ -28,7 +28,7 @@
 .dcx-pickb b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .dcx-pks{flex:none;color:var(--muted);font-size:var(--fs-12)}
 .dcx-sel{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:4px;color:var(--gain);font:600 var(--fs-12) var(--sans)}
-.dcx-sel svg{width:14px;height:14px}
+.dcx-sel svg{width: 16px; height: 16px; --flic-w: 1.5px;}
 .dcx-x{appearance:none;flex:none;width:40px;height:100%;border:0;border-left:1px solid var(--border);background:none;cursor:pointer;color:var(--muted);font:600 var(--fs-18)/1 var(--sans)}
 .dcx-x:hover,.dcx-pickb:hover b{color:var(--text)}
 .dcx-pickb:focus-visible,.dcx-x:focus-visible,.dcx-more:focus-visible{outline:2px solid var(--dcx-acc);outline-offset:-2px;border-radius:var(--r-ctl)}
@@ -43,7 +43,7 @@
 .dcx-sumt .dcx-sump{color:var(--faint)}
 .dcx-got{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:var(--ui-r-pill);background:var(--gain-soft);color:var(--gain);font:600 var(--fs-12)/1.3 var(--sans);white-space:nowrap}
 .dcx-got.part{background:var(--s2);color:var(--muted)}
-.dcx-got svg{width:13px;height:13px}
+.dcx-got svg{width: 16px; height: 16px; --flic-w: 1.5px;}
 .dcx-more{appearance:none;display:flex;align-items:center;gap:6px;width:100%;padding:9px 14px;border:0;border-top:1px solid var(--border);background:none;cursor:pointer;color:var(--dcx-acc);font:600 var(--fs-13) var(--sans);text-align:left}
 .dcx-chev{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .16s ease}
 .dcx-chev.up{transform:translateY(1px) rotate(-135deg)}
@@ -97,7 +97,7 @@
 .dcx-lk{appearance:none;border:0;background:none;padding:0;cursor:pointer;color:var(--dcx-acc);font:600 var(--fs-13) var(--sans);text-decoration:underline;text-underline-offset:3px}
 .dcx-ih .dcx-lk{font-size:var(--fs-13)}
 .dcx-ih .dcx-reset{margin-left:auto;display:inline-flex;align-items:center;gap:6px;align-self:center}
-.dcx-reset svg{width:14px;height:14px}
+.dcx-reset svg{width: 16px; height: 16px; --flic-w: 1.5px;}
 .dcx-ask{margin:10px 0 2px;padding:10px 12px;border:1px solid var(--warn);border-radius:var(--r-ctl);background:var(--s2);font:var(--fs-13)/1.45 var(--sans);color:var(--text)}
 .dcx-ask p{margin:0 0 8px}.dcx-ask div{display:flex;flex-wrap:wrap;gap:8px}
 .dcx-seg{display:flex;border:1px solid var(--border);border-radius:var(--r-ctl);overflow:hidden;margin-bottom:12px}

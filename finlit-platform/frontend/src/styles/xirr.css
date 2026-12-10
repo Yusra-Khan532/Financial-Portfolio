@@ -62,7 +62,7 @@
 .xir-rate.pos, .xir-kv dd.pos, .xir-sum dd.pos { color: var(--gain); }
 .xir-rate.neg, .xir-sum dd.neg { color: var(--loss); }
 .xir-rate.none { color: var(--faint); }
-.xir-arr { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.xir-arr { width: 24px; height: 24px; --flic-w: 1.75px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; } .xir-arr.dn { transform: rotate(90deg); }
 .xir-why-inline { font: var(--ui-fw-regular) var(--fs-13) var(--font-sans); color: var(--muted); }
 .xir-why { margin: 0; padding: 12px 14px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s1); font-size: var(--fs-14); line-height: 1.5; color: var(--text); }
 .xir-sum { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }

@@ -41,13 +41,13 @@
   border-left: 4px solid #2a78d6; border-radius: var(--r-ctl); background: color-mix(in srgb, #2a78d6 5%, var(--s1)); font: 400 var(--fs-14, 14px)/1.5 var(--sans); color: var(--text); }
 .pz-prop b { font-weight: 600; }
 .pz-prop-ic { flex: 0 0 auto; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: var(--r-ctl); background: color-mix(in srgb, #2a78d6 12%, var(--s1)); color: #2a78d6; }
-.pz-prop-ic svg { width: 15px; height: 15px; }
+.pz-prop-ic svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 
 /* ===== 2.1 the disclaimer at the top: a boxed drop-down, closed on load ===== */
 .pz-tdisc { margin: 4px 0 18px; border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: var(--r-ctl); background: var(--card, var(--s1)); box-shadow: 0 1px 0 rgba(0, 0, 0, .02); }
 .pz-tdisc > summary.xdd-s { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 12px; min-height: 44px; padding: 12px 16px; }
 .pz-tdisc-ic { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: color-mix(in srgb, var(--gold) 14%, transparent); color: var(--gold); }
-.pz-tdisc-ic svg { width: 16px; height: 16px; }
+.pz-tdisc-ic svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .pz-tdisc-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: var(--fs-14, 14px); line-height: 1.45; color: var(--muted); }
 .pz-tdisc-t b { font: 700 var(--fs-13, 13px)/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--text); }
 .pz-tdisc-b { max-width: 860px; padding: 0 16px 14px 60px; }
@@ -121,7 +121,7 @@
 .pzr-ch-in figcaption small { font: 500 var(--fs-12, 12px) var(--sans); color: var(--faint); }
 .cz-modal .pzr-ch-in { padding: 4px 2px; }
 .pzr-rep .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.pzr-rep .pzt-prov { display: flex; gap: 6px; align-items: flex-start; } .pzr-rep .pzt-prov svg { flex: none; width: 14px; height: 14px; margin-top: 2px; }
+.pzr-rep .pzt-prov { display: flex; gap: 6px; align-items: flex-start; } .pzr-rep .pzt-prov svg { flex: none; width: 16px; height: 16px; --flic-w: 1.5px; margin-top: 2px; }
 /* Task #293 (21 Nov 2026, the team's Prism report pack): the trend map inside the report (the rest of its rules are in prism-technical.css).
    1. On phones the label column is 78px and the label wraps after the hyphen (SHORT- / TERM). */
 @media (max-width: 560px) {

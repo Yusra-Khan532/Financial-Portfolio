@@ -41,19 +41,19 @@ function ThemeTile() {
   const { theme, toggleTheme } = useUI();
   const to = theme === "dark" ? "light" : "dark";
   const label = `Switch to ${to} theme`;   // the label names the theme it switches TO (HEADER-SPEC "Labels")
-  return <button type="button" className="flh-b flh-tile" onClick={toggleTheme} aria-label={label} title={label}><HIcon name={theme === "dark" ? "sun" : "moon"} size={18} sw={1.9} /></button>;
+  return <button type="button" className="flh-b flh-tile" onClick={toggleTheme} aria-label={label} title={label}><HIcon name={theme === "dark" ? "sun" : "moon"} size={20} /></button>;
 }
 
 function AskAI({ phone, member }: { phone: boolean; member: boolean }) {
   return <button type="button" className={"flh-b flh-ai" + (member ? " is-member" : "") + (phone ? " is-phone" : "")} onClick={() => dispatchEvent(new Event(OPEN_AI))} aria-label="Ask FinLit AI" aria-haspopup="dialog">
-    <HIcon name="spark4" size={phone ? 18 : 16} sw={2} />{phone ? <span>AI</span> : <><span className="flh-ai-t">Ask FinLit AI</span><span className="flh-ai-s" aria-hidden="true">AI</span></>}
+    <HIcon name="spark4" size={phone ? 20 : 16} />{phone ? <span>AI</span> : <><span className="flh-ai-t">Ask FinLit AI</span><span className="flh-ai-s" aria-hidden="true">AI</span></>}
   </button>;
 }
 
 function SearchField({ onSearch }: { onSearch: () => void }) {
   const key = isMac() ? "⌘K" : "Ctrl K";
   return <button type="button" className="flh-b flh-search" onClick={onSearch} aria-label={`Search companies, funds and indices (${key})`} aria-keyshortcuts={isMac() ? "Meta+K" : "Control+K"}>
-    <HIcon name="lens" size={16} sw={2} /><span className="flh-long">Search companies, funds, indices</span><span className="flh-short">Search</span><kbd>{key}</kbd>
+    <HIcon name="lens" size={16} /><span className="flh-long">Search companies, funds, indices</span><span className="flh-short">Search</span><kbd>{key}</kbd>
   </button>;
 }
 
@@ -74,7 +74,7 @@ function NavMenu({ m, open, here, intent, btnRef, counts, myPlan }: { m: HeaderM
       aria-haspopup="true" aria-expanded={open} aria-current={cur ? "true" : undefined}
       onClick={(e) => { warm(); kb.current = e.detail === 0; intent.click(key); }}
       onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); warm(); kb.current = true; if (!open) intent.click(key); else btn.current?.parentElement?.querySelector<HTMLElement>("[role=menuitem]")?.focus(); } }}>
-      {m.label}<HIcon name="chevron" size={12} sw={2.4} className="flh-chev" />
+      {m.label}<HIcon name="chevron" size={16} className="flh-chev" />
     </button>
     {open && <MenuPanel m={m} btn={btn.current} here={here?.to ?? null} counts={counts} myPlan={myPlan} onPick={intent.closeAll} onKeys={(e) => panelKeys(e, e.currentTarget)} />}
   </div>;
@@ -89,7 +89,7 @@ function Burger({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => voi
     addEventListener("pointerdown", away); return () => removeEventListener("pointerdown", away);
   }, [open, setOpen]);
   return <div className="flh-m flh-bw" ref={wrap}>
-    <button type="button" className="flh-b flh-tile flh-burger" aria-label="Menu" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(!open)}><HIcon name="burger" size={18} sw={2} /></button>
+    <button type="button" className="flh-b flh-tile flh-burger" aria-label="Menu" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(!open)}><HIcon name="burger" size={20} /></button>
     {open && <div className="flh-pnl flh-fold"><MenuSections onPick={() => setOpen(false)} /></div>}
   </div>;
 }
@@ -137,7 +137,7 @@ export function SiteHeader({ onSearch }: { onSearch?: () => void }) {
         <Logo phone />
         <WordOfDayButton phone />
         <AskAI phone member={member} />
-        <button type="button" className="flh-b flh-tile flh-find" onClick={searchAction} aria-label="Search"><HIcon name="lens" size={18} sw={2} /></button>
+        <button type="button" className="flh-b flh-tile flh-find" onClick={searchAction} aria-label="Search"><HIcon name="lens" size={20} /></button>
         {member ? <NotificationBell /> : <Link to={DEMO ? "/login" : "/login?mode=signup"} className="flh-btn flh-free" aria-hidden={signIn ? undefined : true} tabIndex={signIn ? undefined : -1}>Start free</Link>}
       </div> : <div className="flh-bar">
         <Logo phone={false} />
