@@ -38,9 +38,9 @@ describe("EPS calculator top part (task #155)", () => {
 
   it("builds the growth/PEG table from the quick picks plus the user's own rate, and the P/E/price table around today's P/E", () => {
     open();
-    fireEvent.click(screen.getByRole("tab", { name: /Valuation/ }));   // task #184: the scenario tables are in the Valuation tab
+    fireEvent.click(screen.getByRole("tab", { name: /Scenarios & valuation/ }));   // task #184: the scenario tables are in the Valuation tab (task #630: "Scenarios & valuation")
     expect(rows("EPS growth and PEG")).toEqual([
-      ["5%", "14.04", "5.45x"], ["10%", "17.72", "2.73x"], ["14% (Base)", "21.18", "1.95x"], ["15%", "22.12", "1.82x"], ["20%", "27.37", "1.36x"], ["25%", "33.57", "1.09x"],
+      ["5%", "14.04", "5.45"], ["10%", "17.72", "2.73"], ["14% (Base)", "21.18", "1.95"], ["15%", "22.12", "1.82"], ["20%", "27.37", "1.36"], ["25%", "33.57", "1.09"],   // task #630: PEG is a ratio, no "x"
     ]);
     expect(rows("P/E and implied price")).toEqual([
       ["15.00x", "165.00", "−45.00%"], ["20.00x", "220.00", "−26.67%"], ["25.00x", "275.00", "−8.33%"], ["27.27x (Current)", "300.00", "—"], ["30.00x", "330.00", "+10.00%"], ["35.00x", "385.00", "+28.33%"],
@@ -70,6 +70,6 @@ describe("EPS calculator top part (task #155)", () => {
     expect(screen.queryByText(/Growth, PEG and the reverse question/)).toBeNull();
     expect(screen.queryByLabelText(/Target price/)).toBeNull();
     expect(screen.queryByText(/EPS growth needed a year/)).toBeNull();
-    expect(screen.getByRole("heading", { name: /3\. Future EPS & valuation/, hidden: true })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /^Future EPS & valuation$/, hidden: true })).toBeTruthy();   // task #630: no "3." beside tab 3
   });
 });

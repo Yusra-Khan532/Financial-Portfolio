@@ -1,6 +1,6 @@
 // P/E, EPS & PEG calculator (free; named so in task #156, was "EPS & P/E calculator"): earnings per share and P/E from four inputs, PEG and 5-year growth
 // scenarios, then a future-EPS and price scenario with Bear/Base/Bull cases, a sensitivity grid and year-by-year charts. All arithmetic lives in lib/epsCalc.ts (pure, tested).
-// Task #184: the page is five tabs (Inputs & scenarios, Valuation, Sensitivity, Charts, Export) under a sticky bar, with a key-results strip under it and a
+// Task #184: the page is five tabs (Inputs, Scenarios & valuation, Sensitivity, Charts, Export; renamed in task #630) under a sticky bar, with a key-results strip under it and a
 // "How to use" dropdown beside the title. Every panel stays mounted (only hidden), so typed values and results are the same in every tab.
 // A company can be loaded from our stored annual figures (net profit attributable to owners, diluted weighted shares, price); every field stays editable.
 import { PageHeader } from "../components/PageHeader";
@@ -15,8 +15,9 @@ import { csvText, dateIN, nf } from "../lib/format";
 import { TERMS } from "../lib/glossary";
 import { Info } from "../components/Info";
 import {
-  LIMITS, MINUS, around, checkCase, eps as epsOf, fix2, parseNum, path, pctText, pe as peOf, peg as pegOf, project, sensitivity, futureEps, priceReturn, type Case,
+  LIMITS, around, checkCase, checkInputs, eps as epsOf, fix2, isGrowthValid, parseNum, path, pctText, pe as peOf, peg as pegOf, project, sensitivity, futureEps, priceReturn, type Case,
 } from "../lib/epsCalc";
+import { multText, numText, rateText, ratioText, rupees, supText } from "../lib/epsFormat";
 import "../styles/dcf.css";
 import "../styles/eps.css";
 import { ChartZoom } from "../components/ChartZoom";
@@ -49,18 +50,25 @@ const PICKS = [5, 10, 15, 20, 25];
 const PE_ROWS = [15, 20, 25, 30, 35];
 
 // ------------------------------------------------------------------------------------------------------------- formatting
-const rs = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? "—" : (v < 0 ? MINUS + "₹" : "₹") + nf(Math.abs(Number(fix2(v))), 2));
-const mult = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? "—" : nf(Number(fix2(v)), 2) + "x");
+// task #630: one formatter for every figure (lib/epsFormat): en-IN grouping, 4 significant digits under ₹1, compact when huge, "<0.01" for a tiny ratio
+const rs = rupees, mult = multText;
 
 // ------------------------------------------------------------------------------------------------------------- help (glossary mechanism)
 const term = (id: string, label?: string): Glossary | undefined => {
   const t = TERMS.find((x) => x.id === id);
-  return t ? ({ key: t.id, label: label ?? t.term, what: t.meaning, read: t.how, formula: t.formula || undefined, note: t.finlit || undefined } as Glossary) : undefined;
+  return t ? ({ key: t.id, label: label ?? t.term, what: t.meaning, read: t.how, formula: t.formula ? supText(t.formula) : undefined, note: t.finlit || undefined } as Glossary) : undefined;
 };
+// Task #630 (point 1): every field's (i) explains its own term: net profit, the share price, diluted shares, annual growth and the implied 5Y EPS had none of
+// their own (net profit's (i) opened EPS).
 const HELP = {
   eps: term("earnings-per-share-eps"), basic: term("basic-eps"), diluted: term("diluted-eps"), shares: term("weighted-average-shares"), pe: term("price-to-earnings-ratio-p-e"),
   target: term("target-pe"), implied: term("implied-future-price"), peg: term("peg-ratio"),
-  cagr: { key: "cagr", label: "Expected EPS growth (CAGR)", what: "The rate a year at which you assume earnings per share will grow, compounded over the next 5 years. It is your assumption, not a forecast; the scenario tables below show how the results change at other rates.", formula: "EPS in 5 years = EPS today × (1 + growth)^5" } as Glossary,
+  cagr: { key: "cagr", label: "Expected EPS growth (CAGR)", what: "The rate a year at which you assume earnings per share will grow, compounded over the next 5 years. It is your assumption, not a forecast; the scenario tables in the Scenarios & valuation tab show how the results change at other rates.", formula: "EPS in 5 years = EPS today × (1 + growth)⁵" } as Glossary,
+  np: { key: "net-profit", label: "Net profit (attributable to owners)", what: "The company's profit for the year after all expenses, interest and tax, counting only the part that belongs to the owners of the company, not the share of subsidiaries that others own. Enter it in ₹ crore, and a loss as a negative number.", formula: "EPS = (Net profit − Preference dividends) ÷ Weighted average shares" } as Glossary,
+  dshares: { key: "diluted-shares", label: "Diluted weighted average shares", what: "The weighted average number of shares plus the shares that options, warrants and convertible securities could add. It is the share count for diluted EPS, in crore.", formula: "Diluted EPS = (Net profit − Preference dividends) ÷ Diluted weighted average shares" } as Glossary,
+  px: { key: "share-price", label: "Current share price", what: "The price of one share today, in ₹. With EPS it gives the P/E ratio, and the scenario tables compare each implied price with it.", formula: "P/E = Share price ÷ EPS" } as Glossary,
+  growth: { key: "annual-growth", label: "Annual EPS growth", what: "The rate a year at which you assume EPS grows over the projection period. It is the same figure as the expected growth in the Inputs tab, so changing one changes the other. A scenario assumption, from −50% to 100%.", formula: "Projected EPS = EPS today × (1 + growth)ⁿ" } as Glossary,
+  eps5: { key: "eps5", label: "Implied 5Y EPS", what: "Today's EPS grown at your expected growth rate for 5 years. It shows what your growth assumption implies, not a forecast.", formula: "Implied 5Y EPS = EPS today × (1 + growth)⁵" } as Glossary,
   pref: { key: "pref", label: "Preference dividends", what: "Dividends owed to preference shareholders. They are paid before ordinary shareholders, so they come off profit when working out EPS. Enter 0 if the company has no preference shares.", formula: "Profit for ordinary shareholders = Net profit − Preference dividends" } as Glossary,
 };
 
@@ -138,18 +146,22 @@ function CompanyLoader({ initial, loaded, onLoad, onClear }: { initial: string |
 }
 
 // ------------------------------------------------------------------------------------------------------------- inputs
+/** Task #630 (points 9, 12 and 20): the (i) sits outside the <label>, straight after the label text and its * (a word joiner keeps it on the last word's line); required inputs say so (aria-required); an
+ *  invalid input has a red border and aria-invalid, and its message line is always reserved, so an error never pushes the fields below it down. The
+ *  field (.eps-f) is what the explanation keeps clear of (lib/floating ownField). */
 function Field({ id, label, help, value, onChange, unit, error, hint, required = true }: {
   id: string; label: string; help?: Glossary; value: string; onChange: (v: string) => void; unit?: string; error?: string; hint?: string; required?: boolean;
 }) {
+  const msgId = error ? `eps-${id}-err` : hint ? `eps-${id}-hint` : undefined;
   return (
-    <div className={"dcf-f" + (error ? " has-err" : "")}>
-      <label htmlFor={"eps-" + id}>{label}{required && <span className="req" aria-hidden="true">*</span>}{help && <Info g={help} />}</label>
+    <div className={"dcf-f eps-f" + (error ? " has-err" : "")}>
+      <div className="eps-lab"><label htmlFor={"eps-" + id}>{label}{required && <span className="req" aria-hidden="true">*</span>}</label>{help && <>{"\u2060"}<Info g={help} /></>}</div>
       <div className="dcf-in">
-        <input id={"eps-" + id} inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={!!error} aria-describedby={error ? `eps-${id}-err` : hint ? `eps-${id}-hint` : undefined}
+        <input id={"eps-" + id} inputMode="decimal" value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={!!error} aria-required={required || undefined} aria-describedby={msgId}
           autoComplete="off" spellCheck={false} maxLength={24} />
         {unit && <span className="unit">{unit}</span>}
       </div>
-      {error ? <p className="dcf-err" id={`eps-${id}-err`} role="alert">{error}</p> : hint ? <p className="dcf-hint faint" id={`eps-${id}-hint`}>{hint}</p> : null}
+      <div className="eps-msg">{error ? <p className="dcf-err" id={msgId} role="alert">{error}</p> : hint ? <p className="dcf-hint faint" id={msgId}>{hint}</p> : null}</div>
     </div>
   );
 }
@@ -201,8 +213,9 @@ function exportCsv(f: Form, rows: (string | number)[][]) {
 
 // ------------------------------------------------------------------------------------------------------------- tabs and how to use (task #184)
 const TABS = [
-  { id: "inputs", label: "Inputs & scenarios", about: "Enter the company's net profit, preference dividends, share count and price, plus your expected EPS growth. Calculates EPS, P/E, PEG and the implied 5-year EPS." },
-  { id: "valuation", label: "Valuation", about: "Shows what the price implies: PEG at different growth rates, the indicative price at different P/E multiples, and the projected EPS and implied price at your target P/E." },
+  // task #630 (point 3): tab 1 holds no scenario tables, so it is "Inputs"; the two Scenario analysis tables are in tab 2, now "Scenarios & valuation"
+  { id: "inputs", label: "Inputs", about: "Enter the company's net profit, preference dividends, share count and price, plus your expected EPS growth. Calculates EPS, P/E, PEG and the implied 5-year EPS." },
+  { id: "valuation", label: "Scenarios & valuation", about: "The two scenario tables (PEG at other EPS growth rates, and the indicative price at other P/E multiples), then the projected EPS and implied price at your target P/E." },
   { id: "sensitivity", label: "Sensitivity", about: "Shows how the implied price and return move when growth or the target P/E changes, so you can see which input matters most." },
   { id: "charts", label: "Charts", about: "Turns the same numbers into charts of EPS and the implied price year by year, and sets the Bear, Base and Bull cases side by side." },
   { id: "export", label: "Export", about: "Copy a link that opens these inputs, download the results as a CSV for Excel, or print them or save them as a PDF." },
@@ -231,7 +244,7 @@ export function HowToUse() {
 /** "What your growth assumption tells you" (task #205): collapsed by default, directly under the results tiles. One row per result: whether growth moves it,
  *  which way from the previous rate, the change, and why in one line. Updates as the inputs change. */
 const ARROW = { up: "▲ Increases", down: "▼ Decreases", same: "= Unchanged", na: "" } as const;
-export function GrowthTells({ t }: { t: Tells }) {
+export function GrowthTells({ t }: { t: Tells }) {   // task #630: the count comes from the rows shown, and `basis` says what they are compared with
   const [open, setOpen] = useState(false);
   return (
     <div className={"eps-gt" + (open ? " on" : "")}>
@@ -239,6 +252,7 @@ export function GrowthTells({ t }: { t: Tells }) {
         <Icon name="info" /><span>What your growth assumption tells you</span><span className="eps-caret" aria-hidden="true">▾</span></button>
       <div id="eps-gt-p" className="eps-gtp" hidden={!open} aria-live="polite">
         <p className="eps-gth">{t.headline}</p>
+        {t.basis && <p className="eps-gtbase">{t.basis}</p>}
         <ul className="eps-gtl">
           {t.rows.map((r) => (
             <li key={r.key} className={"eps-gtr " + (r.affected ? "aff" : "fix")} data-dir={r.dir}>
@@ -298,15 +312,9 @@ export function EpsCalculatorPage() {
   // ---- section 1
   const a = useMemo(() => {
     const np = parseNum(form.np), pd = form.pd.trim() === "" ? 0 : parseNum(form.pd), sh = parseNum(diluted ? form.ds : form.sh), px = parseNum(form.px);
-    const errs: Partial<Record<"np" | "pd" | "sh" | "px", string>> = {};
-    if (!Number.isFinite(np)) errs.np = "Enter net profit as a number (negative for a loss).";
-    if (!Number.isFinite(pd) || pd < 0) errs.pd = "Enter preference dividends as 0 or more.";
-    if (!Number.isFinite(sh)) errs.sh = `Enter the ${diluted ? "diluted " : ""}weighted average shares in crore.`;
-    else if (sh <= 0) errs.sh = "Shares must be above zero.";
-    if (!Number.isFinite(px)) errs.px = "Enter the current share price.";
-    else if (px <= 0) errs.px = "The share price must be above zero.";
+    const errs = checkInputs(np, pd, sh, px, diluted);   // task #630: caps per field (point 7), one message per rule (point 12)
     const e = errs.np || errs.pd || errs.sh ? null : epsOf(np, pd, sh);
-    return { np, pd, sh, px, errs, e, pe: peOf(px, e) };
+    return { np, pd, sh, px, errs, e, pe: errs.px ? { value: null, reason: errs.px } : peOf(px, e) };
   }, [form.np, form.pd, form.sh, form.ds, form.px, diluted]);
 
   // ---- section 2
@@ -316,21 +324,26 @@ export function EpsCalculatorPage() {
   const chk = checkCase(base, n);
   const proj = project(a.e, a.px, base, n);
   const cases = [{ k: "bear", label: "Bear", c: bear, gk: "bg", pk: "bp" }, { k: "base", label: "Base", c: base, gk: "g", pk: "pe" }, { k: "bull", label: "Bull", c: bull, gk: "ug", pk: "up" }] as const;
-  const whyNone = a.e == null ? "Complete the four company inputs in Inputs & scenarios first." : a.e <= 0 ? "Not meaningful: EPS is zero or negative, so growing it by a percentage does not describe a business." : !(a.px > 0) ? "Enter a share price above zero." : !chk.ok ? "Fix the assumptions to see the scenario." : "";
+  const whyNone = a.e == null ? "Complete the four company inputs in the Inputs tab first." : a.e <= 0 ? "Not meaningful: EPS is zero or negative, so growing it by a percentage does not describe a business." : !(a.px > 0) ? "Enter a share price above zero." : !chk.ok ? "Fix the assumptions to see the scenario." : "";
   const pts = useMemo(() => (proj && a.e ? path(a.e, base, n) : null), [proj, a.e, base.growth, base.targetPe, n]);   // eslint-disable-line react-hooks/exhaustive-deps
   const selYear = Math.min(sel, Number.isInteger(n) ? n : 0);
+  const gOk = isGrowthValid(base.growth);   // task #630 (point 2): the one growth check, for PEG, the 5Y EPS, the tables, the cases and the explainer
   const peg = pegOf(a.pe.value, base.growth);
-  const eps5 = a.e != null && a.e > 0 && !chk.growth ? futureEps(a.e, base.growth, 5) : null;
+  const eps5 = a.e != null && a.e > 0 && gOk ? futureEps(a.e, base.growth, 5) : null;
   // task #205: the previous growth rate is the last one that stayed put for half a second, so typing "15" is not read as a change to "1" first
-  const gNow = Number.isFinite(base.growth) && !chk.growth ? base.growth : null;
+  const gNow = gOk ? base.growth : null;
   const [gSet, setGSet] = useState<{ cur: number | null; prev: number | null }>(() => ({ cur: gNow, prev: null }));
   useEffect(() => { if (gNow == null || gNow === gSet.cur) return; const h = window.setTimeout(() => setGSet((s) => ({ cur: gNow, prev: s.cur })), 500); return () => window.clearTimeout(h); }, [gNow, gSet.cur]);
-  const tells = growthTells(a.e, a.pe.value, gNow, gNow != null && gNow !== gSet.cur ? gSet.cur : gSet.prev);
+  // task #630 (point 5): before any change the comparison is against 0% growth, and the panel says so
+  const tells = growthTells(a.e, a.pe.value, gNow, (gNow != null && gNow !== gSet.cur ? gSet.cur : gSet.prev) ?? 0);
   // scenario tables (task #155): growth rows are the quick picks plus the user's own rate; P/E rows are fixed multiples plus today's P/E
   const scenOk = a.e != null && a.e > 0 && a.px > 0 && !a.errs.px;
   const scenWhy = a.e == null || a.errs.px ? "Complete the company inputs to see the scenarios." : "Not meaningful: EPS is zero or negative, so growth rates and P/E multiples do not describe a price.";
-  const gScen = [...new Set([...PICKS, ...(Number.isFinite(base.growth) && !chk.growth ? [base.growth] : [])])].sort((x, y) => x - y);
-  const peScen = [...PE_ROWS.map((m) => ({ m, cur: false })), ...(a.pe.value != null ? [{ m: a.pe.value, cur: true }] : [])].sort((x, y) => x.m - y.m || Number(x.cur) - Number(y.cur));
+  const gScen = [...new Set([...PICKS, ...(gOk ? [base.growth] : [])])].sort((x, y) => x - y);
+  // task #630 (point 4): today's P/E is marked on its grid step when it rounds to one (30.00x) instead of a second 30.00x row
+  const peNow = a.pe.value, peStep = peNow == null ? undefined : PE_ROWS.find((m) => Math.abs(m - peNow) < 0.005);
+  const peScen = [...PE_ROWS.map((m) => (m === peStep ? { m: peNow as number, cur: true } : { m, cur: false })), ...(peNow != null && peStep == null ? [{ m: peNow, cur: true }] : [])]
+    .sort((x, y) => x.m - y.m || Number(x.cur) - Number(y.cur));
   const gCols = around(base.targetPe, base.targetPe >= 20 ? 5 : 2.5, 5, 0.5, LIMITS.peMax), gRows = around(base.growth, 3, 5, LIMITS.growthMin, LIMITS.growthMax);
   const grid = useMemo(() => (proj ? sensitivity(a.e, a.px, gRows, gCols, n) : null), [proj, a.e, a.px, n, base.growth, base.targetPe]);   // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -350,18 +363,34 @@ export function EpsCalculatorPage() {
   const slider = Number.isInteger(n) ? Math.min(LIMITS.yearsMax, Math.max(LIMITS.yearsMin, n)) : 5;
   const Pc = (v: number, k: string) => <span className={k}>{pctText(v)}</span>;
 
-  const kp = [
-    { k: "EPS", v: a.e == null ? null : rs(a.e), why: "Complete the inputs", neg: a.e != null && a.e < 0 },
-    { k: "P/E", v: a.pe.value == null ? null : mult(a.pe.value), why: a.e == null ? "Complete the inputs" : "Not meaningful" },
-    { k: "PEG", v: peg.value == null ? null : fix2(peg.value), why: a.e == null ? "Complete the inputs" : "Not meaningful" },
-    { k: "5Y EPS", v: eps5 == null ? null : rs(eps5), why: a.e == null ? "Complete the inputs" : a.e <= 0 ? "Not meaningful" : "Check the growth" },
-  ];
+  // Task #630 (points 2, 6, 7, 12, 13, 15): the four results as data. Each is a figure, or "—" with one short reason (the field's own message when a field is
+  // wrong); the working uses the precision the figure shows. The cards, the key-results strip and the explainer's count all read this.
+  const epsErr = a.errs.np || a.errs.pd || a.errs.sh;
+  const results = [
+    { k: "eps", strip: "EPS", value: a.e == null ? null : rs(a.e), neg: a.e != null && a.e < 0, short: "Complete the inputs",
+      reason: epsErr ?? "Complete the inputs", working: a.e == null ? null : `(${numText(a.np)} − ${numText(a.pd)}) ÷ ${numText(a.sh)} · ${diluted ? "Diluted" : "Basic"}${a.e < 0 ? ", a loss per share" : ""}` },
+    { k: "pe", strip: "P/E", value: a.pe.value == null ? null : mult(a.pe.value), neg: false, short: a.e == null || a.errs.px ? "Complete the inputs" : "Not meaningful",
+      reason: epsErr ?? a.errs.px ?? (a.e != null && a.e < 0 ? "Not meaningful: EPS is negative (a loss per share)." : a.e === 0 ? "Not meaningful: EPS is zero." : a.pe.reason ?? ""),
+      working: a.pe.value == null ? null : `Price ÷ EPS (${numText(a.px)} ÷ ${numText(a.e)})` },
+    { k: "peg", strip: "PEG", value: peg.value == null ? null : ratioText(peg.value), neg: false,
+      short: a.e == null || a.errs.px ? "Complete the inputs" : a.pe.value != null && !gOk ? "Check the growth" : "Not meaningful",
+      reason: epsErr ?? a.errs.px ?? peg.reason ?? "", working: peg.value == null ? null : `P/E ÷ growth (${ratioText(a.pe.value)} ÷ ${rateText(base.growth)})` },
+    { k: "eps5", strip: "5Y EPS", value: eps5 == null ? null : rs(eps5), neg: false, short: a.e == null ? "Complete the inputs" : a.e <= 0 ? "Not meaningful" : "Check the growth",
+      reason: epsErr ?? (a.e != null && a.e <= 0 ? "Not meaningful: EPS is zero or negative." : chk.growth ?? ""), working: eps5 == null ? null : <>{numText(a.e)} × (1 + {rateText(base.growth)}%)<sup>5</sup></> },
+  ] as const;
+  const card = (k: (typeof results)[number]["k"]) => results.find((r) => r.k === k)!;
+  const out = (k: (typeof results)[number]["k"]) => {
+    const r = card(k);
+    return r.value == null ? <><b className="na">—</b><small className="eps-why">{r.reason}</small></> : <><b className={r.neg ? "down" : ""}>{r.value}</b><small>{r.working}</small></>;
+  };
   return (
     <>
       <PageHeader wrap plan="free" title="P/E, EPS & PEG calculator" art="calculator" links={["/dcf", "/sip-calculator", "/research"]} titleAside={<HowToUse />}
         description="EPS, P/E and PEG from four numbers, and the price a future EPS and target P/E would imply." />
       <div className="wrap dcf eps">
         <div ref={top} className="eps-anchor" aria-hidden="true" />
+        {/* task #630 (point 11): the tab bar sticks only inside the calculator (tabs, strip and panels); it lets go before the disclaimer and the FAQ */}
+        <div className="eps-calc">
         <div ref={bar} className={"eps-tabs" + (edge.l ? " fl" : "") + (edge.r ? " fr" : "")} role="tablist" aria-label="Calculator sections" onKeyDown={onTabKey} onScroll={edges}>
           {TABS.map((t, i) => (
             <div key={t.id} className={"eps-tab" + (tab === t.id ? " on" : "")} role="presentation">
@@ -371,7 +400,7 @@ export function EpsCalculatorPage() {
             </div>))}
         </div>
         <ul className="eps-kpis" aria-label="Key results">
-          {kp.map((x) => <li key={x.k}><span>{x.k}</span>{x.v == null ? <b className="na">—<small>{x.why}</small></b> : <b className={x.neg ? "down" : ""}>{x.v}</b>}</li>)}
+          {results.map((x) => <li key={x.k}><span>{x.strip}</span>{x.value == null ? <b className="na">—<small>{x.short}</small></b> : <b className={x.neg ? "down" : ""}>{x.value}</b>}</li>)}
         </ul>
 
         <div role="tabpanel" id="eps-p-inputs" aria-labelledby="eps-t-inputs" className="eps-panel" hidden={tab !== "inputs"}>
@@ -391,12 +420,12 @@ export function EpsCalculatorPage() {
                 </div>
               </div>
               <div className="dcf-grid eps-ingrid">
-                <Field id="np" label="Net profit (₹ crore)" help={HELP.eps} value={form.np} onChange={set("np")} error={a.errs.np} />
+                <Field id="np" label="Net profit (₹ crore)" help={HELP.np} value={form.np} onChange={set("np")} error={a.errs.np} />
                 <Field id="pd" label="Preference dividends (₹ crore)" help={HELP.pref} value={form.pd} onChange={set("pd")} error={a.errs.pd} required={false} />
                 {diluted
-                  ? <Field id="ds" label="Diluted weighted average shares (crore)" help={HELP.shares} value={form.ds} onChange={set("ds")} error={a.errs.sh} />
+                  ? <Field id="ds" label="Diluted weighted average shares (crore)" help={HELP.dshares} value={form.ds} onChange={set("ds")} error={a.errs.sh} />
                   : <Field id="sh" label="Weighted average shares (crore)" help={HELP.shares} value={form.sh} onChange={set("sh")} error={a.errs.sh} />}
-                <Field id="px" label="Current share price (₹)" value={form.px} onChange={set("px")} error={a.errs.px} />
+                <Field id="px" label="Current share price (₹)" help={HELP.px} value={form.px} onChange={set("px")} error={a.errs.px} />
               </div>
               <p className="faint eps-inote">Net profit is profit attributable to the owners of the company (negative for a loss). Leave preference dividends at 0 if there are none. {diluted ? "Diluted shares include shares that options and convertibles could create." : "Shares are ordinary shares, each counted for the part of the year it existed."}</p>
             </section>
@@ -410,21 +439,18 @@ export function EpsCalculatorPage() {
                   {PICKS.map((v) => <button key={v} type="button" className={base.growth === v ? "on" : ""} aria-pressed={base.growth === v} onClick={() => set("g")(String(v))}>{v}%</button>)}
                 </div>
               </div>
-              <p className="faint eps-inote">A scenario assumption, not a forecast. It is also the Base growth in the Valuation tab, so changing one changes the other.</p>
+              <p className="faint eps-inote">A scenario assumption, not a forecast. It is also the Base growth in the Scenarios & valuation tab, so changing one changes the other.</p>
             </section>
           </div>
 
           <section className="card" aria-labelledby="eps-r-h">
             <h2 id="eps-r-h"><span className="eps-ico" aria-hidden="true"><Icon name="bars" /></span>Calculated results</h2>
             <div className="eps-res" aria-live="polite">
-              <div className="eps-tile"><span className="eps-ti" aria-hidden="true"><Icon name="coins" /></span><div><span>EPS (₹) <Info g={HELP.eps} /></span><b className={a.e != null && a.e < 0 ? "down" : ""}>{a.e == null ? "—" : rs(a.e)}</b>
-                <small>{a.e == null ? "Complete the inputs" : <>({nf(a.np, 2)} − {nf(a.pd, 2)}) ÷ {nf(a.sh, 2)} · {diluted ? "Diluted" : "Basic"}{a.e < 0 ? ", a loss per share" : ""}</>}</small></div></div>
-              <div className="eps-tile"><span className="eps-ti" aria-hidden="true"><Icon name="bars" /></span><div><span>P/E ratio <Info g={HELP.pe} /></span><b>{a.pe.value == null ? "Not meaningful" : mult(a.pe.value)}</b>
-                <small>{a.pe.value == null ? a.pe.reason : <>Price ÷ EPS ({nf(a.px, 2)} ÷ {fix2(a.e as number)})</>}</small></div></div>
-              <div className="eps-tile"><span className="eps-ti" aria-hidden="true"><Icon name="growth" /></span><div><span>PEG ratio <Info g={HELP.peg} /></span><b>{peg.value == null ? "Not meaningful" : fix2(peg.value)}</b>
-                <small>{peg.value == null ? peg.reason : <>P/E ÷ growth ({fix2(a.pe.value as number)} ÷ {nf(base.growth, 1)})</>}</small></div></div>
-              <div className="eps-tile alt"><span className="eps-ti" aria-hidden="true"><Icon name="spark" /></span><div><span>Implied 5Y EPS (₹)</span><b>{eps5 == null ? "—" : rs(eps5)}</b>
-                <small>{eps5 == null ? (a.e == null ? "Complete the inputs" : a.e <= 0 ? "Not meaningful: EPS is zero or negative" : chk.growth) : <>{fix2(a.e as number)} × (1 + {nf(base.growth, 1)}%)<sup>5</sup></>}</small></div></div>
+              <div className="eps-tile"><span className="eps-ti" aria-hidden="true"><Icon name="coins" /></span><div><span>EPS (₹) <Info g={HELP.eps} /></span>{out("eps")}</div></div>
+              <div className="eps-tile"><span className="eps-ti" aria-hidden="true"><Icon name="bars" /></span><div><span>P/E ratio <Info g={HELP.pe} /></span>{out("pe")}</div></div>
+              <div className="eps-tile"><span className="eps-ti" aria-hidden="true"><Icon name="growth" /></span><div><span>PEG ratio <Info g={HELP.peg} /></span>{out("peg")}</div></div>
+              {/* task #630 (point 14): a calendar, not the spinner-like spark; its own (i); the same background as the other three */}
+              <div className="eps-tile"><span className="eps-ti" aria-hidden="true"><Icon name="calendar" /></span><div><span>Implied 5Y EPS (₹) <Info g={HELP.eps5} /></span>{out("eps5")}</div></div>
             </div>
             <GrowthTells t={tells} />
             {a.e != null && a.pd > 0 && a.np - a.pd < 0 && a.np >= 0 && <p className="dcf-note" role="note"><Icon name="info" />Preference dividends are larger than net profit, so nothing is left for ordinary shareholders and EPS is negative.</p>}
@@ -439,16 +465,16 @@ export function EpsCalculatorPage() {
               {scenOk ? <div className="eps-tw"><table className="eps-st"><caption className="sr-only">Implied EPS in year 5 and PEG for each EPS growth rate</caption>
                 <thead><tr><th scope="col">EPS growth (CAGR, 5Y)</th><th scope="col" className="num">Implied EPS (₹, year 5)</th><th scope="col" className="num">PEG ratio</th></tr></thead>
                 <tbody>{gScen.map((r) => { const pg = pegOf(a.pe.value, r), on = r === base.growth; return (
-                  <tr key={r} className={on ? "cur" : ""}><th scope="row">{nf(r, r % 1 ? 1 : 0)}%{on && " (Base)"}</th><td className="num">{nf(Number(fix2(futureEps(a.e as number, r, 5))), 2)}</td>
-                    <td className="num"><span className="eps-pill">{pg.value == null ? "—" : fix2(pg.value) + "x"}</span></td></tr>); })}</tbody></table></div>
+                  <tr key={r} className={on ? "cur" : ""}><th scope="row">{nf(r, r % 1 ? 1 : 0)}%{on && " (Base)"}</th><td className="num">{numText(futureEps(a.e as number, r, 5))}</td>
+                    <td className="num"><span className="eps-pill">{pg.value == null ? "—" : ratioText(pg.value)}</span></td></tr>); })}</tbody></table></div>
                 : <p className="dcf-note" role="note"><Icon name="info" />{scenWhy}</p>}
             </section>
             <section className="card" aria-labelledby="eps-s2-h">
               <h2 id="eps-s2-h"><span className="eps-ico" aria-hidden="true"><Icon name="layers" /></span><span>Scenario analysis: P/E and implied price<small className="faint">Indicative share price at different P/E multiples{a.e != null && a.e > 0 ? ` (EPS = ${rs(a.e)})` : ""}</small></span></h2>
               {scenOk ? <div className="eps-tw"><table className="eps-st"><caption className="sr-only">Implied share price at each P/E multiple and its difference from today's price</caption>
-                <thead><tr><th scope="col">P/E multiple</th><th scope="col" className="num">Implied price (₹)</th><th scope="col" className="num">Upside / downside vs {rs(a.px)}</th></tr></thead>
+                <thead><tr><th scope="col">P/E multiple</th><th scope="col" className="num">Implied price (₹)</th><th scope="col" className="num">vs current {rs(a.px)}</th></tr></thead>
                 <tbody>{peScen.map(({ m, cur }) => { const price = m * (a.e as number), d = priceReturn(price, a.px); return (
-                  <tr key={m + (cur ? "c" : "")} className={cur ? "cur" : ""}><th scope="row">{mult(m)}{cur && " (Current)"}</th><td className="num">{nf(Number(fix2(price)), 2)}</td>
+                  <tr key={m + (cur ? "c" : "")} className={cur ? "cur" : ""}><th scope="row">{mult(m)}{cur && " (Current)"}</th><td className="num">{numText(price)}</td>
                     <td className="num">{cur ? "—" : <span className={"eps-pill " + (d > 0 ? "up" : d < 0 ? "down" : "")}>{pctText(d)}</span>}</td></tr>); })}</tbody></table></div>
                 : <p className="dcf-note" role="note"><Icon name="info" />{scenWhy}</p>}
             </section>
@@ -456,22 +482,23 @@ export function EpsCalculatorPage() {
           <p className="faint eps-scnote">Both tables apply simple arithmetic to your inputs: they describe what each assumption implies, not what will happen. Prices exclude dividends, taxes and costs.</p>
 
           <section className="card" aria-labelledby="eps-2-h">
-            <h2 id="eps-2-h">3. Future EPS & valuation</h2>
+            {/* task #630 (point 18): no "3." here; the tab numbers are the only numbering, and this heading matches the two above it */}
+            <h2 id="eps-2-h"><span className="eps-ico" aria-hidden="true"><Icon name="calendar" /></span>Future EPS & valuation</h2>
             <div className="dcf-grid">
-              <Field id="g" label="Annual EPS growth (%)" value={form.g} onChange={set("g")} unit="%" error={chk.growth} hint={`A scenario assumption, from ${LIMITS.growthMin}% to ${LIMITS.growthMax}%.`} />
+              <Field id="g" label="Annual EPS growth (%)" help={HELP.growth} value={form.g} onChange={set("g")} unit="%" error={chk.growth} hint={`A scenario assumption, from ${LIMITS.growthMin}% to ${LIMITS.growthMax}%.`} />
               <Field id="pe" label="Target P/E multiple (x)" help={HELP.target} value={form.pe} onChange={set("pe")} unit="x" error={chk.targetPe} hint="The multiple assumed at the end of the period." />
-              <div className={"dcf-f" + (chk.years ? " has-err" : "")}>
-                <label htmlFor="eps-n">Projection period (years)<span className="req" aria-hidden="true">*</span></label>
+              <div className={"dcf-f eps-f" + (chk.years ? " has-err" : "")}>
+                <div className="eps-lab"><label htmlFor="eps-n">Projection period (years)<span className="req" aria-hidden="true">*</span></label></div>
                 <div className="eps-years">
                   <input type="range" min={LIMITS.yearsMin} max={LIMITS.yearsMax} step={1} value={slider} aria-label="Projection period in years, slider" onChange={(e) => set("n")(e.target.value)} />
-                  <div className="dcf-in"><input id="eps-n" inputMode="numeric" value={form.n} onChange={(e) => set("n")(e.target.value)} aria-invalid={!!chk.years} aria-describedby={chk.years ? "eps-n-err" : undefined} maxLength={3} /><span className="unit">yrs</span></div>
+                  <div className="dcf-in"><input id="eps-n" inputMode="numeric" value={form.n} onChange={(e) => set("n")(e.target.value)} aria-invalid={!!chk.years} aria-required="true" aria-describedby={chk.years ? "eps-n-err" : undefined} maxLength={3} /><span className="unit">yrs</span></div>
                 </div>
-                {chk.years && <p className="dcf-err" id="eps-n-err" role="alert">{chk.years}</p>}
+                <div className="eps-msg">{chk.years && <p className="dcf-err" id="eps-n-err" role="alert">{chk.years}</p>}</div>
               </div>
             </div>
             {whyNone && <p className="dcf-note" role="note"><Icon name="info" />{whyNone}</p>}
             <div className="dcf-sum eps-sum eps-sum3" aria-live="polite">
-              <div className="dcf-k"><span>Projected EPS after {Number.isInteger(n) ? n : "—"} years</span><b>{proj ? rs(proj.eps) : "—"}</b><small>current EPS × (1 + g)^n</small></div>
+              <div className="dcf-k"><span>Projected EPS after {Number.isInteger(n) ? n : "—"} years</span><b>{proj ? rs(proj.eps) : "—"}</b><small>current EPS × (1 + g)<sup>n</sup></small></div>
               <div className="dcf-k"><span>Implied future share price <Info g={HELP.implied} /></span><b>{proj ? rs(proj.price) : "—"}</b><small>projected EPS × target P/E</small></div>
               <div className="dcf-k"><span>Potential price return</span><b className={proj ? (proj.returnPct >= 0 ? "up" : "down") : ""}>{proj ? pctText(proj.returnPct) : "—"}</b><small>over the whole period</small></div>
             </div>
@@ -516,16 +543,16 @@ export function EpsCalculatorPage() {
                   const cc = checkCase(c, n), p = project(a.e, a.px, c, n), pg = pegOf(a.pe.value, c.growth);
                   return (
                     <div key={k} className={"eps-case " + k} role="group" aria-label={`${label} case`}>
-                      <h3>{label}{k === "base" && <span className="faint"> (your Valuation inputs)</span>}</h3>
+                      <h3>{label}{k === "base" && <span className="faint"> (your Scenarios & valuation inputs)</span>}</h3>
                       <label>Growth (%)<input inputMode="decimal" value={form[gk]} onChange={(e) => set(gk)(e.target.value)} aria-invalid={!!cc.growth} /></label>
                       <label>Target P/E (x)<input inputMode="decimal" value={form[pk]} onChange={(e) => set(pk)(e.target.value)} aria-invalid={!!cc.targetPe} /></label>
                       {(cc.growth || cc.targetPe) && <p className="dcf-err" role="alert">{cc.growth || cc.targetPe}</p>}
                       <dl><dt>Projected EPS</dt><dd>{p ? rs(p.eps) : "—"}</dd><dt>Implied price</dt><dd>{p ? rs(p.price) : "—"}</dd>
-                        <dt>Price return</dt><dd>{p ? Pc(p.returnPct, p.returnPct >= 0 ? "up" : "down") : "—"}</dd><dt>PEG <Info g={HELP.peg} /></dt><dd>{pg.value == null ? "—" : fix2(pg.value)}</dd></dl>
+                        <dt>Price return</dt><dd>{p ? Pc(p.returnPct, p.returnPct >= 0 ? "up" : "down") : "—"}</dd><dt>PEG <Info g={HELP.peg} /></dt><dd>{pg.value == null ? "—" : ratioText(pg.value)}</dd></dl>
                     </div>);
                 })}
               </div>
-              <p className="faint">The Base case is the growth and target P/E in the Valuation tab (section 3); edit it here or there. Bear and Bull are yours to set.</p>
+              <p className="faint">The Base case is the growth and target P/E in the Scenarios & valuation tab (Future EPS & valuation); edit it here or there. Bear and Bull are yours to set.</p>
             </section>
 
           </>) : (
@@ -542,6 +569,7 @@ export function EpsCalculatorPage() {
           </section>
         </div>
 
+        </div>
         <p className="faint dcf-disc">Information only, not investment advice. Results are scenarios from the numbers you enter, not forecasts. <Link to="/glossary#earnings-per-share-eps">What is EPS?</Link></p>
       </div>
     </>

@@ -125,6 +125,13 @@ def _when(t: Optional[datetime]) -> str:
     return fmt_ist(t) if t else "never"
 
 
+def no_key(run: Any) -> bool:
+    """A run that was not sent because a key is not set on the server: an owner step (the job row's reason and the admin alert name it, and the
+    server's reduced run fills in), not a runner failing, so it never counts towards `failing` (found live on 10 Dec 2026: world-betas showed as
+    failing after four nights without the GitHub key, while every night's reduced results were stored)."""
+    return run["status"] == "not-sent" and str(run["error"] or "").startswith("no-key")
+
+
 def job_row(spec: OffloadTask, f: Dict[str, Any], now: datetime, public_view: bool = False) -> Dict[str, Any]:
     """The task as a row of /api/jobs/status, with the same fields and the same late / overdue rules as every registry job (its SLA is fresh_h)."""
     from ...jobs.due import JobState, sla_status
@@ -150,7 +157,7 @@ def job_row(spec: OffloadTask, f: Dict[str, Any], now: datetime, public_view: bo
     for r in f["runs"]:
         if r["status"] == "ok" and r["scope"] == "full":
             break
-        if r["status"] in FAILED and r["runner"] != "server":
+        if r["status"] in FAILED and r["runner"] != "server" and not no_key(r):
             fails += 1
     return {"name": spec.name, "class": "offload", "runner": spec.runner, "workflow": spec.workflow, "offloaded": True,
             "description": f"{spec.title}: {spec.what}. Offloaded to {where}; results come back through the guarded upload route",
@@ -201,6 +208,9 @@ def judge(all_facts: Dict[str, Any], now: datetime) -> list:
             detail = ("no results yet: the last run " + STATUS_TEXT.get(outcome["status"], outcome["status"]) + f" ({outcome['error'] or 'no reason given'})"
                       if outcome and outcome["status"] in FAILED else "no results yet: the first run is sent in the NIGHT window (from 23:00 IST)")
             ds = judge_age(key, label, [spec.job], None, now, spec.fresh_h, spec.stale_h, detail)
+            # Part 12 (D79): never "unknown". A run that failed with nothing to keep is stale (the supervisor then forces the job, whose server
+            # fallback computes the reduced results); before the first run it is late, with the reason
+            ds.status = "stale" if outcome and outcome["status"] in FAILED else "late"
             ds.detail = public(ds.detail)
             out.append(ds)
             continue

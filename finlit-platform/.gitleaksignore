@@ -38,3 +38,7 @@ f00b5ae2bf16a44913da3100ea42a8c700bd81ae:finlit-platform/frontend/src/lib/__fixt
 9dc6be62a2979a5512f34198ce413dd7daa09676:finlit-platform/frontend/src/lib/__fixtures__/ql-ratio-names-522.json:generic-api-key:1
 # The same fixture again in the squash-merge commit b3d4a6ac of PR #1240 (task #522, 5 Dec): a new commit id gives new fingerprints.
 b3d4a6acdeb64936575a1ccb392cc6d44844a800:finlit-platform/frontend/src/lib/__fixtures__/ql-ratio-names-522.json:generic-api-key:1
+# Reviewed false positive in commit 0faa6915 on branch claude/task-632-p2a (task #632, 10 Dec): qcompare.py names lists of ratio field names
+# (P2_COMPARE_KEYS, P2_CHECK_KEYS, YEARLY_KEYS = ("sales_fy", ...)), not credentials; the lines carry gitleaks:allow from the next commit on.
+0faa69159ecd34251f4d38cd15102d95d7d7ab6a:finlit-platform/backend/finlit/screener/qcompare.py:generic-api-key:14
+0faa69159ecd34251f4d38cd15102d95d7d7ab6a:finlit-platform/backend/finlit/screener/qcompare.py:generic-api-key:17

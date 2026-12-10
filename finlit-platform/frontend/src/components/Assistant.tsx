@@ -52,13 +52,15 @@ const KEY_FIGURE_QS = ["C.6.Q22", "C.5.Q18"];   // valuation ratios, then ROE / 
 const NEAR_END = 80;
 
 import { OPEN_AI } from "./assistantEvents";
+import { AiCanCard, FixedReplyNote } from "../p1/ai/AiCard";   // task #621, pack 07: the can / cannot card and the fixed reply's line
 import { coTitle, subLine, titleOf } from "../lib/companyLabel";
 import { dateFormat } from "../lib/format";
 export { OPEN_AI };
 /** `ai`: a written answer from FinLit AI (task #211): what it is reading while the words have not come yet, the disclaimer once done, a refusal, or the note
  *  that written answers are part of Silver and Gold (Basic and visitors keep the listed questions: founder, 17 Nov 2026). */
 type Msg = { role: "user" | "assistant"; content: string; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; disclaimer?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string;
-    /** task #628: the answer was withdrawn as advice (no "Go deeper") */ refusal?: boolean };
+    /** task #628: the answer was withdrawn as advice (no "Go deeper") */ refusal?: boolean;
+    /** task #621 (pack 07): the fixed reply to an advice question, its note and "not counted" line */ fixedNote?: string; fixed?: string };
   /** task #349 PR 3: "since you last asked" for this answer, and the question it answers (re-sent with `fresh` by "Full answer") */
   since?: AskSinceData; sinceQ?: string;
   /** task #349 PR 5: the figures this answer read, with their dates (the server's summary), sent back with it on a follow-up */
@@ -301,8 +303,9 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
         // "" clears the words written before FinLit AI read more data (task #349): the bubble goes back to "Reading…"
         else if (e.type === "replace") patch((m) => ({ ...m, content: e.text, ai: { ...m.ai, status: e.text ? undefined : m.ai?.status || "Reading FinLit's data" } }));
         else if (e.type === "done") patch((m) => {
-          const pages = pagesFor(m.subject, safePages(e.pages)), figures = safeFigures(e.figures), refusal = m.content.startsWith(WITHDRAWN_START);
-          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}) }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}) };
+          const pages = pagesFor(m.subject, safePages(e.pages)), figures = safeFigures(e.figures), refusal = m.content.startsWith(WITHDRAWN_START) || e.refusal === true;
+          const fixed = e.refusal === true ? { fixedNote: typeof e.note === "string" ? e.note.slice(0, 200) : undefined, fixed: typeof e.fixed === "string" ? e.fixed.slice(0, 200) : undefined } : {};
+          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}) };
         });   // task #218: the FinLit pages the answer read; task #349 fix C: by subject
         else if (e.type === "error") patch((m) => ({ ...m, content: m.content ? `${m.content}\n\n${e.text}` : e.text,
           ai: { error: true, ...(e.code === INTERRUPTED || e.code === TIMED_OUT ? { retry: q } : {}) } }));   // task #349: an interrupted answer can be asked again
@@ -539,6 +542,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                 <circle cx="48" cy="53" r="6.5" fill="currentColor" /><circle cx="72" cy="53" r="6.5" fill="currentColor" />
                 <rect x="14" y="44" width="8" height="18" rx="4" fill="currentColor" fillOpacity=".7" /><rect x="98" y="44" width="8" height="18" rx="4" fill="currentColor" fillOpacity=".7" /></svg>
                 <h2>Hi, I’m <em>FinLit AI</em></h2><p>Your investing &amp; market research assistant</p></div>
+              <AiCanCard />{/* task #621, pack 07: under the greeting, above the ask box (p1_ai_card) */}
               {askBox}
               {/* task #305: the four questions about this page come right under the ask box, so they show without scrolling */}
               {pageFaq && <section className="aif-pq" aria-label="Questions about this page"><p className="aif-label">Questions about this page</p><ul className="aif-qs" aria-label={`Questions about ${pageFaq.title}`}>
@@ -553,6 +557,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
             </>}
             {view === "home" && !big && <>
               <div className="bub bot aif-hi"><b>Hi, I'm FinLit AI</b><span>How can I help you today?</span></div>
+              <AiCanCard narrow />{/* task #621, pack 07 */}
               {askBox}
               {/* task #305: the four questions about this page come right under the ask box, so they show without scrolling */}
               {pageFaq && <section className="aif-pq" aria-label="Questions about this page"><p className="aif-label">Questions about this page</p><ul className="aif-qs" aria-label={`Questions about ${pageFaq.title}`}>
@@ -664,6 +669,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                   return <>{m.ai.level && m.ai.level !== "deep" && !m.ai.refusal && !busy && <p className="aif-deeper"><button type="button" onClick={() => goDeeper(q)}
                     title="Ask the same question again for a full analysis (uses one written answer)">Go deeper <Icon name="arrow" /></button></p>}
                     <AiFeedback surface="ask" refKey={askRef(company, q)} text={m.content} question={q} engine={m.ai.engine} reasons /></>; })()}
+                {m.ai?.refusal && (m.ai.fixedNote || m.ai.fixed) && <FixedReplyNote note={m.ai.fixedNote} fixed={m.ai.fixed} />}
                 {m.ai?.retry && i === msgs.length - 1 && !busy && <p className="aif-retry"><Button size="sm" onClick={() => retry(i, m.ai!.retry!)}>Ask again</Button></p>}
                 {m.ai?.plans && <Link className="aif-ans-link" to="/plans" onClick={() => { if (!big) setOpen(false); }}>See the plans <Icon name="arrow" /></Link>}{m.role === "user" && <button type="button" className={"aif-save" + (saved.includes(m.content) ? " on" : "")} aria-pressed={saved.includes(m.content)} aria-label={saved.includes(m.content) ? "Remove this question from saved" : "Save this question"} title={saved.includes(m.content) ? "Saved" : "Save this question"} onClick={() => setSaved((l) => toggleSaved(l, m.content))}><Icon name="star" /></button>}
                 {m.link && <Link className="aif-ans-link" to={m.link.to} onClick={() => { if (!big) setOpen(false); }}>{m.link.label} <Icon name="arrow" /></Link>}
