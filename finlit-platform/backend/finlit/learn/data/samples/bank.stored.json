@@ -1,0 +1,204 @@
+{
+ "doc_id": "A-IN050102002",
+ "title": "Private Sector Bank",
+ "eb": "Sub-industry · Quick view",
+ "sub": "Banks owned mainly by private shareholders: how they make money, where they stand now, and the companies in them.",
+ "meta": "<span><span class=\"kd-dot\"></span>Data as of <b>9 Dec 2026 close</b></span><span>Updated nightly · business text reviewed <b><span class=\"kd-s\" title=\"Sample value in this preview\">1 Dec 2026</span></b></span>",
+ "bc": [
+  [
+   "Learn",
+   "/learn"
+  ],
+  [
+   "Financial Services",
+   "/learn/sectors/financial-services"
+  ],
+  [
+   "Banks",
+   "/learn/sectors/financial-services/banks"
+  ]
+ ],
+ "type": "quick",
+ "sections": [
+  {
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "lead": "Private banks earn mostly from the gap between what they charge on loans and pay on deposits. The Banks industry has been ahead of the average industry and gaining for 5 weeks, and the RBI raised the repo rate to 6.00% on 4 Dec 2026.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Companies</small><b>20</b><span>Listed private sector banks</span></div><div class=\"kd-tile\"><small>Total market value</small><b>₹35.8 lakh Cr</b><span>Largest 5 shown here · 9 Dec close</span></div><div class=\"kd-tile\"><small>Sector Rotation<button type=\"button\" class=\"kd-i\" data-g=\"Sector Rotation\" aria-label=\"What is Sector Rotation?\">i</button></small><b><span class=\"kd-chip kd-g\" style=\"font-size:13px\">Ahead and gaining</span></b><span>Banks industry · week 5 · rank 7 of 37</span></div><div class=\"kd-tile\"><small>Sector Pulse<button type=\"button\" class=\"kd-i\" data-g=\"Sector Pulse\" aria-label=\"What is Sector Pulse?\">i</button></small><b>Below trend</b><span>Banks industry · since 23 Nov</span></div><div class=\"kd-tile\"><small>Median 1-year move</small><b><span class=\"kd-up\">+19.9%</span></b><span>Largest 5 · to 9 Dec</span></div><div class=\"kd-tile\"><small>Median <span class=\"kd-term\">P/E</span><button type=\"button\" class=\"kd-i\" data-g=\"P/E\" aria-label=\"What is P/E?\">i</button></small><b>16.8×</b><span>Largest 5 · <span class=\"kd-term\">P/B</span><button type=\"button\" class=\"kd-i\" data-g=\"P/B\" aria-label=\"What is P/B?\">i</button> on the live page</span></div></div>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "lead": "Three things moved in the last month: the RBI raised rates, inflation crossed 6%, and banks stayed ahead on the rotation map while their daily breadth weakened.",
+   "body_html": "<p class=\"kd-xs kh-since\"><span class=\"kh-new kh-newg\">2 new</span> since your last visit on 1 Dec (<span class=\"kd-s\" title=\"Sample value in this preview\">sample</span>)</p><ul class=\"kd-chg\"><li><time>8 Dec<span class=\"kh-new\">New</span></time><span>The Banks industry stayed <b>Ahead and gaining</b> on Sector Rotation for a 5th week, but slipped two places to 7th of 37 industries. On Sector Pulse, most Banks stocks have been <b>below trend</b> since 23 Nov.</span></li><li><time>4 Dec<span class=\"kh-new\">New</span></time><span>The RBI raised the <span class=\"kd-term\">repo rate</span><button type=\"button\" class=\"kd-i\" data-g=\"Repo rate\" aria-label=\"What is Repo rate?\">i</button> by 0.50 point to <b>6.00%</b>, by a 5–1 vote. <span class=\"kd-term\">Repo-linked loans</span><button type=\"button\" class=\"kd-i\" data-g=\"Repo-linked loans\" aria-label=\"What is Repo-linked loans?\">i</button> reprice up within months; deposits reprice as they mature. <a class=\"kd-lk2\" href=\"https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116\" target=\"_blank\" rel=\"noopener\">RBI resolution</a></span></li><li><time>12 Nov</time><span>Retail inflation rose to <b>6.09%</b> in October, above the RBI's 6% upper limit. <button type=\"button\" class=\"kd-lk2\" data-go=\"cpi\">Read the CPI doc</button></span></li></ul>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "what",
+   "title": "What this business is",
+   "short": null,
+   "access": "free",
+   "lead": "A private sector bank is owned mainly by private shareholders. It takes deposits, lends them out, and earns fees.",
+   "body_html": "<ul><li><b>Takes deposits:</b> current and savings accounts (<span class=\"kd-term\">CASA</span><button type=\"button\" class=\"kd-i\" data-g=\"CASA\" aria-label=\"What is CASA?\">i</button>), the cheapest money a bank gets, and fixed deposits, which cost more.</li><li><b>Lends:</b> to households (home, vehicle, gold and personal loans, credit cards), small businesses (<span class=\"kd-term\">MSME</span><button type=\"button\" class=\"kd-i\" data-g=\"MSME\" aria-label=\"What is MSME?\">i</button>) and large companies.</li><li><b>Earns fees:</b> on cards, payments and distributing insurance and mutual funds, and through subsidiaries in insurance, fund management and broking.</li></ul><p class=\"kd-mut kd-sm\">In the same industry (Banks) sit Public Sector Banks, owned by the government, and Other Banks. Private banks usually rely more on retail loans and fees.</p>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "money",
+   "title": "How it makes money",
+   "short": null,
+   "access": "paid",
+   "lead": "Profit = interest earned − interest paid + fees − running costs − provisions for bad loans − tax. Five things decide it.",
+   "body_html": "<ol><li><b>Cost of deposits.</b> A higher <span class=\"kd-term\">CASA</span><button type=\"button\" class=\"kd-i\" data-g=\"CASA\" aria-label=\"What is CASA?\">i</button> share means cheaper money and a wider margin.</li><li><b>Loan mix.</b> Unsecured loans (cards, personal loans) pay more but go bad more often.</li><li><b>How fast loan rates reset.</b> <span class=\"kd-term\">Repo-linked loans</span><button type=\"button\" class=\"kd-i\" data-g=\"Repo-linked loans\" aria-label=\"What is Repo-linked loans?\">i</button> reprice within months, deposits slowly. So margins usually widen for a while after rate rises and narrow after cuts.</li><li><b>Bad-loan costs.</b> <span class=\"kd-term\">Provisions</span><button type=\"button\" class=\"kd-i\" data-g=\"Provisions\" aria-label=\"What is Provisions?\">i</button> can swing profit more than any other line.</li><li><b>Running costs,</b> measured as <span class=\"kd-term\">cost-to-income</span><button type=\"button\" class=\"kd-i\" data-g=\"Cost-to-income\" aria-label=\"What is Cost-to-income?\">i</button>.</li></ol><p class=\"kd-sm\"><b>Normal ranges across the 20 banks:</b> <span class=\"kd-term\">NIM</span><button type=\"button\" class=\"kd-i\" data-g=\"NIM\" aria-label=\"What is NIM?\">i</button> <span class=\"kd-s\" title=\"Sample value in this preview\">3.0–4.5%</span> · cost-to-income <span class=\"kd-s\" title=\"Sample value in this preview\">40–55%</span> · <span class=\"kd-term\">RoA</span><button type=\"button\" class=\"kd-i\" data-g=\"RoA\" aria-label=\"What is RoA?\">i</button> <span class=\"kd-s\" title=\"Sample value in this preview\">1.0–2.0%</span></p>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "ind",
+   "title": "Indicators to watch",
+   "short": null,
+   "access": "paid",
+   "lead": "Rates and inflation matter most now: the repo rate is 6.00% after the 4 Dec rise, and retail inflation is 6.09%.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>As of</th><th>What it means here</th></tr></thead><tbody><tr><td><span class=\"kd-term\">RBI repo rate</span><button type=\"button\" class=\"kd-i\" data-g=\"Repo rate\" aria-label=\"What is Repo rate?\">i</button></td><td class=\"kd-r\"><b>6.00%</b></td><td>4 Dec 2026 · <a class=\"kd-lk2\" href=\"https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116\" target=\"_blank\" rel=\"noopener\">RBI</a></td><td>Up 0.50 point. Loan yields reset up faster than deposit costs, for a while.</td></tr><tr><td><button type=\"button\" class=\"kd-lk2\" data-go=\"cpi\">CPI inflation</button></td><td class=\"kd-r\"><b>6.09%</b></td><td>Oct 2026 · <a class=\"kd-lk2\" href=\"https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf\" target=\"_blank\" rel=\"noopener\">MoSPI</a></td><td>Above the RBI's 6% limit; the reason for the rate rise.</td></tr><tr><td>RBI forecast, FY27 CPI</td><td class=\"kd-r\"><b>5.3%</b></td><td>4 Dec 2026 · <a class=\"kd-lk2\" href=\"https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116\" target=\"_blank\" rel=\"noopener\">RBI</a></td><td>Raised from 5.2%; the RBI sees Q3 at 6.3% and Q4 at 6.1%.</td></tr><tr><td>Bank credit growth</td><td class=\"kd-r\"><span class=\"kd-s\" title=\"Sample value in this preview\">14.8%</span></td><td><span class=\"kd-s\" title=\"Sample value in this preview\">20 Nov 2026</span> · RBI</td><td>Demand for loans.</td></tr><tr><td>10-year government bond yield</td><td class=\"kd-r\"><span class=\"kd-s\" title=\"Sample value in this preview\">6.85%</span></td><td><span class=\"kd-s\" title=\"Sample value in this preview\">7 Dec 2026</span> · FBIL</td><td>Rising yields mean losses on banks' bond holdings.</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "read",
+   "title": "How to read a bank",
+   "short": null,
+   "access": "paid",
+   "lead": "P/E and debt ratios say little for banks. Check margin, deposit mix, bad loans, capital and return on assets instead.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Check</th><th>What it tells you</th><th class=\"kd-r\">Range across peers</th></tr></thead><tbody><tr><td><span class=\"kd-term\">NIM</span><button type=\"button\" class=\"kd-i\" data-g=\"NIM\" aria-label=\"What is NIM?\">i</button></td><td>Earning power of the loan book</td><td class=\"kd-r\"><span class=\"kd-s\" title=\"Sample value in this preview\">3.0–4.5%</span></td></tr><tr><td><span class=\"kd-term\">CASA</span><button type=\"button\" class=\"kd-i\" data-g=\"CASA\" aria-label=\"What is CASA?\">i</button></td><td>How cheap the deposits are</td><td class=\"kd-r\"><span class=\"kd-s\" title=\"Sample value in this preview\">25–45%</span></td></tr><tr><td><span class=\"kd-term\">GNPA</span><button type=\"button\" class=\"kd-i\" data-g=\"GNPA\" aria-label=\"What is GNPA?\">i</button></td><td>Share of loans gone bad, before provisions</td><td class=\"kd-r\"><span class=\"kd-s\" title=\"Sample value in this preview\">1–4%</span></td></tr><tr><td><span class=\"kd-term\">PCR</span><button type=\"button\" class=\"kd-i\" data-g=\"PCR\" aria-label=\"What is PCR?\">i</button></td><td>How much of the bad loans is already set aside</td><td class=\"kd-r\"><span class=\"kd-s\" title=\"Sample value in this preview\">60–85%</span></td></tr><tr><td><span class=\"kd-term\">CRAR</span><button type=\"button\" class=\"kd-i\" data-g=\"CRAR\" aria-label=\"What is CRAR?\">i</button></td><td>Cushion against losses</td><td class=\"kd-r\"><span class=\"kd-s\" title=\"Sample value in this preview\">15–22%</span></td></tr><tr><td><span class=\"kd-term\">RoA</span><button type=\"button\" class=\"kd-i\" data-g=\"RoA\" aria-label=\"What is RoA?\">i</button></td><td>Profit per rupee of assets</td><td class=\"kd-r\"><span class=\"kd-s\" title=\"Sample value in this preview\">1.0–2.0%</span></td></tr><tr><td><span class=\"kd-term\">P/B</span><button type=\"button\" class=\"kd-i\" data-g=\"P/B\" aria-label=\"What is P/B?\">i</button></td><td>Valuation for banks</td><td class=\"kd-r\"><span class=\"kd-s\" title=\"Sample value in this preview\">1.0–4.0×</span></td></tr></tbody></table></div><p class=\"kd-sm\"><b>Warning signs:</b> loans growing much faster than deposits for several quarters; fast growth in cards, personal loans or microfinance; falling provision coverage; profit lifted by one-off bond gains.</p><button type=\"button\" class=\"kd-btn\" data-live=\"/screener\">Open Stock screener with Private Sector Bank selected</button>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "now",
+   "title": "Where it stands now",
+   "short": null,
+   "access": "paid",
+   "lead": "All of the 5 largest private banks trade above their 200-day average, and the Banks industry has been ahead and gaining for 5 weeks.",
+   "body_html": "<div class=\"kd-tiles\" style=\"grid-template-columns:repeat(auto-fit,minmax(150px,1fr))\"><div class=\"kd-tile\"><small>Above <span class=\"kd-term\">200-day average</span><button type=\"button\" class=\"kd-i\" data-g=\"200-day average\" aria-label=\"What is 200-day average?\">i</button></small><b>5 of 5</b><span>Largest 5 · 9 Dec close</span></div><div class=\"kd-tile\"><small>Median 1-year move</small><b><span class=\"kd-up\">+19.9%</span></b><span>Largest 5</span></div><div class=\"kd-tile\"><small>Median <span class=\"kd-term\">P/E</span><button type=\"button\" class=\"kd-i\" data-g=\"P/E\" aria-label=\"What is P/E?\">i</button></small><b>16.8×</b><span>Largest 5</span></div><div class=\"kd-tile\"><small>Foreign institutions</small><b>−1.0 pts</b><span>Largest 5 · Jun → Sep 2026, by value</span></div></div><!--block:b1--><!--block:b2-->",
+   "blocks": [
+    {
+     "id": "b1",
+     "title": "Sector Rotation: Banks industry, last 8 weeks",
+     "access": "plat",
+     "html": "<div class=\"kd-blk\"><div class=\"kd-bh\"><b>Sector Rotation: Banks industry, last 8 weeks</b><span class=\"kd-acc kd-plat\">Platinum</span></div><p class=\"kd-sm kd-mut\" style=\"margin:0 0 4px\">Rotation is measured for industries. Banks has been <b>Ahead and gaining</b> for 5 weeks; rank 7 of 37 in the 8 Dec run, down 2 places on the week; 38 companies; breadth broad.</p><div class=\"kd-ch\" id=\"kd-rot\"><svg viewBox=\"0 0 640 307\" role=\"img\" aria-label=\"Banks on the rotation map, last 8 weekly runs, ending in Ahead and gaining\" style=\"max-width: 640px; margin: 0px auto;\"><line class=\"kd-ax\" x1=\"30\" x2=\"610\" y1=\"146\" y2=\"146\"></line><line class=\"kd-ax\" x1=\"320\" x2=\"320\" y1=\"15\" y2=\"277\"></line><text x=\"600.9375\" y=\"25.48000000000001\" text-anchor=\"end\">Ahead and gaining</text><text x=\"600.9375\" y=\"269.14\" text-anchor=\"end\">Ahead but slowing</text><text x=\"39.0625\" y=\"269.14\" text-anchor=\"start\">Behind and slowing</text><text x=\"39.0625\" y=\"25.48000000000001\" text-anchor=\"start\">Behind but gaining</text><text x=\"610\" y=\"303\" text-anchor=\"end\">Strength against the market →</text><text x=\"326\" y=\"19\">↑ Momentum</text><path d=\"M320.0 110.6L314.6 101.5L359.9 140.8L439.6 91.0L548.4 59.5L481.3 56.9L452.3 55.6L426.9 104.1\" fill=\"none\" stroke=\"var(--kdlk)\" stroke-width=\"2\" stroke-dasharray=\"1 0\"></path><circle cx=\"320\" cy=\"110.63\" r=\"3.5\" fill=\"var(--s1)\" stroke=\"var(--kdlk)\" stroke-width=\"2\"><title>23 Oct: strength 0, momentum 2.7</title></circle><circle cx=\"314.5625\" cy=\"101.46\" r=\"3.5\" fill=\"var(--s1)\" stroke=\"var(--kdlk)\" stroke-width=\"2\"><title>30 Oct: strength -0.3, momentum 3.4</title></circle><circle cx=\"359.875\" cy=\"140.76\" r=\"3.5\" fill=\"var(--s1)\" stroke=\"var(--kdlk)\" stroke-width=\"2\"><title>8 Nov: strength 2.2, momentum 0.4</title></circle><circle cx=\"439.625\" cy=\"90.97999999999999\" r=\"3.5\" fill=\"var(--s1)\" stroke=\"var(--kdlk)\" stroke-width=\"2\"><title>13 Nov: strength 6.6, momentum 4.2</title></circle><circle cx=\"548.375\" cy=\"59.540000000000006\" r=\"3.5\" fill=\"var(--s1)\" stroke=\"var(--kdlk)\" stroke-width=\"2\"><title>20 Nov: strength 12.6, momentum 6.6</title></circle><circle cx=\"481.3125\" cy=\"56.92\" r=\"3.5\" fill=\"var(--s1)\" stroke=\"var(--kdlk)\" stroke-width=\"2\"><title>27 Nov: strength 8.9, momentum 6.8</title></circle><circle cx=\"452.3125\" cy=\"55.61\" r=\"3.5\" fill=\"var(--s1)\" stroke=\"var(--kdlk)\" stroke-width=\"2\"><title>4 Dec: strength 7.3, momentum 6.9</title></circle><circle cx=\"426.9375\" cy=\"104.08\" r=\"7\" fill=\"var(--kdlk)\" stroke=\"var(--kdlk)\" stroke-width=\"2\"><title>8 Dec: strength 5.9, momentum 3.2</title></circle><text x=\"138.75\" y=\"161\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:var(--s1);stroke-width:4px\">−10</text><text x=\"229.375\" y=\"161\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:var(--s1);stroke-width:4px\">−5</text><text x=\"410.625\" y=\"161\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:var(--s1);stroke-width:4px\">+5</text><text x=\"501.25\" y=\"161\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:var(--s1);stroke-width:4px\">+10</text><text x=\"430.9375\" y=\"128.07999999999998\" style=\"fill:var(--text);font-weight:700\">Banks · 8 Dec</text><text x=\"320\" y=\"100.63\" text-anchor=\"middle\">23 Oct</text></svg></div></div>"
+    },
+    {
+     "id": "b2",
+     "title": "Sector Pulse: Banks industry, last few days",
+     "access": "plat",
+     "html": "<div class=\"kd-blk\"><div class=\"kd-bh\"><b>Sector Pulse: Banks industry, last few days</b><span class=\"kd-acc kd-plat\">Platinum</span></div>[object Object]</div>"
+    }
+   ],
+   "lenses": null
+  },
+  {
+   "key": "q",
+   "title": "This quarter's big question: what will the new bad-loan rules cost?",
+   "short": "Big question",
+   "access": "paid",
+   "lead": "From 1 April 2027 banks must set money aside for expected losses, not only for loans that have already gone bad.",
+   "body_html": "<p>RBI's final directions of 27 April 2026 replace provisioning for actual losses with an <span class=\"kd-term\">expected credit loss (ECL)</span><button type=\"button\" class=\"kd-i\" data-g=\"ECL\" aria-label=\"What is ECL?\">i</button> model. Loans are sorted into three stages by risk, with more set aside as risk rises. The rules apply to commercial banks, not to small finance banks, payments banks or local area banks. <a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13400\" target=\"_blank\" rel=\"noopener\">RBI directions</a></p><p><b>What to look for in each bank:</b> the extra provision management says it needs, whether it is building that buffer now, and how much the first-day change would cut its capital ratio. Each bank's stated estimate is in the Companies table, linked to its call.</p>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "res",
+   "title": "Latest results season",
+   "short": null,
+   "access": "paid",
+   "lead": "Q2 FY27 (Jul–Sep 2026): profit grew at 14 of the 16 private banks reviewed, and bad loans stayed low at most. These results came before the October and December rate rises.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Banks reviewed</small><b>16</b><span>Results 12–28 Oct</span></div><div class=\"kd-tile\"><small>Profit grew</small><b>14 of 16</b><span>Year on year</span></div><div class=\"kd-tile\"><small>Median profit growth</small><b>+37.2%</b><span>15 banks</span></div><div class=\"kd-tile\"><small>Median NII growth</small><b>+20.0%</b><span>Net interest income</span></div><div class=\"kd-tile\"><small>Median <span class=\"kd-term\">NIM</span><button type=\"button\" class=\"kd-i\" data-g=\"NIM\" aria-label=\"What is NIM?\">i</button></small><b>3.99%</b><span>14 banks</span></div><div class=\"kd-tile\"><small>Median <span class=\"kd-term\">GNPA</span><button type=\"button\" class=\"kd-i\" data-g=\"GNPA\" aria-label=\"What is GNPA?\">i</button></small><b>1.20%</b><span>14 banks</span></div></div><p class=\"kd-sm\" style=\"margin-top:10px\">IndusInd Bank returned to profit after a loss. IDBI Bank's profit fell 31.4% because last year held a one-off gain; the bank says standalone profit rose 14% without it. Profit is shown as on each company page. The Full report has every bank side by side, with what management said and the risks.</p><button type=\"button\" class=\"kd-btn\" data-go=\"bankf\">Read the full report</button>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "cos",
+   "title": "Companies",
+   "short": null,
+   "access": "paid",
+   "lead": "The five largest by market value, with FinLit scores, their latest quarter and the last full year. Tap a column to sort.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\" id=\"kd-cos\"><thead><tr><th class=\"kd-frz\">Company</th><th class=\"kd-r\" data-k=\"prism\"><button type=\"button\" data-arrow=\"\">Prism</button><button type=\"button\" class=\"kd-i\" data-g=\"Prism\" aria-label=\"What is Prism?\">i</button></th><th class=\"kd-r\" data-k=\"label\"><button type=\"button\" data-arrow=\"\">Label</button><button type=\"button\" class=\"kd-i\" data-g=\"Label\" aria-label=\"What is Label?\">i</button></th><th class=\"kd-r\" data-k=\"vs200\"><button type=\"button\" data-arrow=\"\">vs 200-day</button><button type=\"button\" class=\"kd-i\" data-g=\"200-day average\" aria-label=\"What is 200-day average?\">i</button></th><th class=\"kd-r\" data-k=\"pe\"><button type=\"button\" data-arrow=\"\">P/E</button><button type=\"button\" class=\"kd-i\" data-g=\"P/E\" aria-label=\"What is P/E?\">i</button></th><th class=\"kd-r\" data-k=\"roe\"><button type=\"button\" data-arrow=\"\">ROE</button><button type=\"button\" class=\"kd-i\" data-g=\"ROE\" aria-label=\"What is ROE?\">i</button></th><th class=\"kd-r\" data-k=\"q2p\"><button type=\"button\" data-arrow=\"\">Profit Q2 YoY</button></th><th class=\"kd-r\" data-k=\"gnpa\"><button type=\"button\" data-arrow=\"\">GNPA</button><button type=\"button\" class=\"kd-i\" data-g=\"GNPA\" aria-label=\"What is GNPA?\">i</button></th><th class=\"kd-r\" data-k=\"rev\"><button type=\"button\" data-arrow=\"\">Revenue FY26</button></th><th class=\"kd-r\" data-k=\"pat\"><button type=\"button\" data-arrow=\"\">Profit FY26</button></th><th class=\"kd-r\" data-k=\"r1\"><button type=\"button\" data-arrow=\"\">1 year</button></th><th class=\"kd-r\" data-k=\"mcap\" aria-sort=\"descending\"><button type=\"button\" data-arrow=\" ▼\">Value ₹ Cr</button></th></tr></thead><tbody><tr><td class=\"kd-frz kd-co\"><b>HDFC Bank<span class=\"kd-wal\" title=\"In your portfolio (sample)\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"></rect><path d=\"M16 12h3\"></path></svg></span></b><span>Large · HDFCBANK · on your watchlist</span></td><td class=\"kd-r\"><span class=\"kd-sc kd-a\">59.9</span></td><td class=\"kd-r\"><span class=\"kd-chip kd-r\">Laggard</span></td><td class=\"kd-r kd-up\">+11.9%</td><td class=\"kd-r\">16.7×</td><td class=\"kd-r\">13.3%</td><td class=\"kd-r\"><span class=\"kd-up\">+5.6%</span></td><td class=\"kd-r\">1.11%</td><td class=\"kd-r kd-up\">+3.6%</td><td class=\"kd-r kd-up\">+7.4%</td><td class=\"kd-r kd-dn\">−13.2%</td><td class=\"kd-r\">13,36,021</td></tr><tr><td class=\"kd-frz kd-co\"><b>ICICI Bank</b><span>Large · ICICIBANK · on your watchlist</span></td><td class=\"kd-r\"><span class=\"kd-sc kd-g\">65.1</span></td><td class=\"kd-r\"><span class=\"kd-chip kd-g\">Leader</span></td><td class=\"kd-r kd-up\">+20.5%</td><td class=\"kd-r\">20.1×</td><td class=\"kd-r\">14.4%</td><td class=\"kd-r\"><span class=\"kd-up\">+22.3%</span></td><td class=\"kd-r\">1.20%</td><td class=\"kd-r kd-up\">+4.8%</td><td class=\"kd-r kd-up\">+6.2%</td><td class=\"kd-r kd-up\">+19.9%</td><td class=\"kd-r\">11,95,477</td></tr><tr><td class=\"kd-frz kd-co\"><b>Kotak Mahindra Bank</b><span>Large · KOTAKBANK · on your watchlist</span></td><td class=\"kd-r\"><span class=\"kd-sc kd-a\">59.3</span></td><td class=\"kd-r\"><span class=\"kd-chip kd-g\">Leader</span></td><td class=\"kd-r kd-up\">+25.8%</td><td class=\"kd-r\">23.9×</td><td class=\"kd-r\">11.0%</td><td class=\"kd-r\"><span class=\"kd-up\">+26.3%</span></td><td class=\"kd-r\">1.04%</td><td class=\"kd-r kd-up\">+6.3%</td><td class=\"kd-r kd-dn\">−12.8%</td><td class=\"kd-r kd-up\">+21.9%</td><td class=\"kd-r\">5,14,305</td></tr><tr><td class=\"kd-frz kd-co\"><b>Axis Bank</b><span>Large · AXISBANK · on your watchlist</span></td><td class=\"kd-r\"><span class=\"kd-sc kd-a\">63.8</span></td><td class=\"kd-r\"><span class=\"kd-chip kd-a\">In line</span></td><td class=\"kd-r kd-up\">+10.4%</td><td class=\"kd-r\">14.8×</td><td class=\"kd-r\">13.0%</td><td class=\"kd-r\"><span class=\"kd-up\">+39.4%</span></td><td class=\"kd-r\">1.16%</td><td class=\"kd-r kd-up\">+4.1%</td><td class=\"kd-r kd-dn\">−6.0%</td><td class=\"kd-r kd-up\">+11.2%</td><td class=\"kd-r\">4,43,078</td></tr><tr><td class=\"kd-frz kd-co\"><b>Federal Bank<span class=\"kd-wal\" title=\"In your portfolio (sample)\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"></rect><path d=\"M16 12h3\"></path></svg></span></b><span>Large · FEDERALBNK · on your watchlist</span></td><td class=\"kd-r\"><span class=\"kd-sc kd-a\">59.6</span></td><td class=\"kd-r\"><span class=\"kd-chip kd-g\">Leader</span></td><td class=\"kd-r kd-up\">+10.1%</td><td class=\"kd-r\">16.8×</td><td class=\"kd-r\">11.8%</td><td class=\"kd-r\"><span class=\"kd-up\">+51.1%</span></td><td class=\"kd-r\">1.32%</td><td class=\"kd-r kd-up\">+5.6%</td><td class=\"kd-r kd-up\">+4.5%</td><td class=\"kd-r kd-up\">+35.6%</td><td class=\"kd-r\">87,471</td></tr></tbody></table></div><details class=\"kd-dd\"><summary>11 more private banks, latest quarter</summary><div><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th class=\"kd-frz\">Bank</th><th class=\"kd-r\">Profit ₹ Cr</th><th class=\"kd-r\">Profit YoY</th><th class=\"kd-r\">NIM</th><th class=\"kd-r\">GNPA</th></tr></thead><tbody><tr><td class=\"kd-frz\"><button type=\"button\" class=\"kd-lk2\" data-live=\"/stocks/IDBI\">IDBI Bank</button></td><td class=\"kd-r\">2,214</td><td class=\"kd-r\"><span class=\"kd-dn\">−31.4%</span></td><td class=\"kd-r\">4.11%</td><td class=\"kd-r\"><span class=\"kd-mut\">—</span></td></tr><tr><td class=\"kd-frz\"><button type=\"button\" class=\"kd-lk2\" data-live=\"/stocks/INDUSINDBK\">IndusInd Bank</button></td><td class=\"kd-r\">1,242</td><td class=\"kd-r\"><span class=\"kd-mut\">from loss</span></td><td class=\"kd-r\">3.23%</td><td class=\"kd-r\">2.73%</td></tr><tr><td class=\"kd-frz\"><button type=\"button\" class=\"kd-lk2\" data-live=\"/stocks/YESBANK\">YES Bank</button></td><td class=\"kd-r\">1,084</td><td class=\"kd-r\"><span class=\"kd-up\">+63.2%</span></td><td class=\"kd-r\">2.60%</td><td class=\"kd-r\">1.20%</td></tr><tr><td class=\"kd-frz\"><button type=\"button\" class=\"kd-lk2\" data-live=\"/stocks/IDFCFIRSTB\">IDFC FIRST Bank</button></td><td class=\"kd-r\">1,049</td><td class=\"kd-r\"><span class=\"kd-up\">+201.7%</span></td><td class=\"kd-r\">5.58%</td><td class=\"kd-r\">1.32%</td></tr><tr><td class=\"kd-frz\"><button type=\"button\" class=\"kd-lk2\" data-live=\"/stocks/KARURVYSYA\">Karur Vysya Bank</button></td><td class=\"kd-r\">788</td><td class=\"kd-r\"><span class=\"kd-up\">+37.2%</span></td><td class=\"kd-r\">4.26%</td><td class=\"kd-r\">0.69%</td></tr><tr><td class=\"kd-frz\"><button type=\"button\" class=\"kd-lk2\" data-live=\"/stocks/BANDHANBNK\">Bandhan Bank</button></td><td class=\"kd-r\">622</td><td class=\"kd-r\"><span class=\"kd-up\">+455.8%</span></td><td class=\"kd-r\"><span class=\"kd-mut\">—</span></td><td class=\"kd-r\">3.10%</td></tr><tr><td class=\"kd-frz\"><button type=\"button\" class=\"kd-lk2\" data-live=\"/stocks/J%26KBANK\">Jammu &amp; Kashmir Bank</button></td><td class=\"kd-r\">553</td><td class=\"kd-r\"><span class=\"kd-up\">+11.7%</span></td><td class=\"kd-r\"><span class=\"kd-mut\">—</span></td><td class=\"kd-r\">2.23%</td></tr><tr><td class=\"kd-frz\"><button type=\"button\" class=\"kd-lk2\" data-live=\"/stocks/RBLBANK\">RBL Bank</button></td><td class=\"kd-r\">482</td><td class=\"kd-r\"><span class=\"kd-up\">+170.0%</span></td><td class=\"kd-r\">4.61%</td><td class=\"kd-r\">1.02%</td></tr><tr><td class=\"kd-frz\"><button type=\"button\" class=\"kd-lk2\" data-live=\"/stocks/TMB\">Tamilnad Mercantile Bank</button></td><td class=\"kd-r\">451</td><td class=\"kd-r\"><span class=\"kd-up\">+42.1%</span></td><td class=\"kd-r\">4.19%</td><td class=\"kd-r\">0.61%</td></tr><tr><td class=\"kd-frz\"><button type=\"button\" class=\"kd-lk2\" data-live=\"/stocks/SOUTHBANK\">South Indian Bank</button></td><td class=\"kd-r\">426</td><td class=\"kd-r\"><span class=\"kd-up\">+21.3%</span></td><td class=\"kd-r\">3.33%</td><td class=\"kd-r\"><span class=\"kd-mut\">—</span></td></tr><tr><td class=\"kd-frz\"><button type=\"button\" class=\"kd-lk2\" data-live=\"/stocks/CUB\">City Union Bank</button></td><td class=\"kd-r\">416</td><td class=\"kd-r\"><span class=\"kd-up\">+26.6%</span></td><td class=\"kd-r\">3.87%</td><td class=\"kd-r\">1.44%</td></tr></tbody></table></div><p class=\"kd-mut kd-xs\" style=\"margin:6px 0 0\">On the live page this list holds every listed private bank. Notes on each bank are in the Full report.</p></div></details><p class=\"kd-xs kd-mut\" style=\"margin-top:8px\">Profit Q2: July–September 2026 against a year earlier, as on each company page (consolidated for these five). GNPA: each bank's results release, standalone. Revenue and profit: FY25 to FY26 (Apr 2025–Mar 2026). Prices and value: 9 Dec 2026 close. Prism: 9 Dec. Label: weekly run of 27 Nov.</p>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "buy",
+   "title": "Who's buying",
+   "short": null,
+   "access": "paid",
+   "lead": "Foreign institutions cut their share of private banks by 2.1 points in the year to September 2026, and domestic institutions added 2.9 points.",
+   "body_html": "<div class=\"kd-tiles\" style=\"grid-template-columns:repeat(auto-fit,minmax(150px,1fr))\"><div class=\"kd-tile\"><small>Tracked investors holding</small><b><span class=\"kd-s\" title=\"Sample value in this preview\">4</span></b><span>Superinvestor pages</span></div><div class=\"kd-tile\"><small>Latest move</small><b><span class=\"kd-s\" title=\"Sample value in this preview\">1 added</span></b><span><span class=\"kd-s\" title=\"Sample value in this preview\">Federal Bank · Q2 FY27</span></span></div><div class=\"kd-tile\"><small>Foreign institutions</small><b>39.2%</b><span>−2.1 pts in a year</span></div><div class=\"kd-tile\"><small>Domestic institutions</small><b>40.6%</b><span>+2.9 pts in a year</span></div></div><p class=\"kd-xs kd-mut\" style=\"margin-top:8px\">Institutions: Sep 2026 shareholding of 15 private banks, weighted by market value. Tracked investors: sample values in this preview.</p><p style=\"margin-top:10px\"><button type=\"button\" class=\"kd-lk2\" data-live=\"/superinvestors\">Open Superinvestor portfolios</button></p>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "pol",
+   "title": "Policy and regulation",
+   "short": null,
+   "access": "paid",
+   "lead": "Two rules matter most now: the 4 Dec rate rise and the expected-loss rules from 1 April 2027.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Rule</th><th>Effective</th><th>What it changes</th><th>Source</th></tr></thead><tbody><tr><td>Repo rate raised to 6.00%</td><td>4 Dec 2026</td><td>Higher policy rate; stance \"calibrated tightening\"</td><td><a class=\"kd-lk2\" href=\"https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116\" target=\"_blank\" rel=\"noopener\">RBI</a></td></tr><tr><td>Expected credit loss provisioning</td><td>1 Apr 2027</td><td>Provisions for expected losses, in three risk stages</td><td><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13400\" target=\"_blank\" rel=\"noopener\">RBI, 27 Apr 2026</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "risk",
+   "title": "Risks and shocks",
+   "short": null,
+   "access": "paid",
+   "lead": "Deposit costs, unsecured loans and the switch to expected-loss rules on 1 April 2027 are the risks to watch. Each comes with the number that would show it early.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Risk</th><th>The number that would show it</th></tr></thead><tbody><tr><td><b>Deposit competition</b></td><td>Cost of deposits up, CASA ratio down</td></tr><tr><td><b>Unsecured loans going bad</b></td><td>Slippages in cards, personal loans, microfinance</td></tr><tr><td><b>Rates move</b></td><td>NIM changes for 2–3 quarters after each RBI move</td></tr><tr><td><b>Bond yields rise</b></td><td>Treasury losses in other income</td></tr><tr><td><b>ECL transition</b></td><td>Extra provisions and capital ratio change on 1 Apr 2027</td></tr><tr><td><b>Technology or cyber failure</b></td><td>RBI limits on new customers or launches</td></tr></tbody></table></div><!--block:b1-->",
+   "blocks": [
+    {
+     "id": "b1",
+     "title": "Stress Lab: a typical private bank under preset shocks",
+     "access": "plat",
+     "html": "<div class=\"kd-blk\"><div class=\"kd-bh\"><b>Stress Lab: a typical private bank under preset shocks</b><span class=\"kd-acc kd-plat\">Platinum</span></div><div class=\"kd-tw\"><table class=\"kd-t\"><thead><tr><th>Preset shock</th><th class=\"kd-r\">Profit, year one</th></tr></thead><tbody><tr><td>Rates up 1 point</td><td class=\"kd-r\"><span class=\"kd-s\" title=\"Sample value in this preview\">+4%</span></td></tr><tr><td>Rates down 1 point</td><td class=\"kd-r\"><span class=\"kd-s\" title=\"Sample value in this preview\">−6%</span></td></tr><tr><td>Demand down</td><td class=\"kd-r\"><span class=\"kd-s\" title=\"Sample value in this preview\">−9%</span></td></tr></tbody></table></div><button type=\"button\" class=\"kd-btn\" data-live=\"/stress-lab\">Open in Stress Lab</button></div>"
+    }
+   ],
+   "lenses": null
+  },
+  {
+   "key": "you",
+   "title": "For you",
+   "short": null,
+   "access": "paid",
+   "lead": "Private banks are <span class=\"kd-s\" title=\"Sample value in this preview\">14%</span> of your equity portfolio: you hold HDFC Bank and Federal Bank, and you watch ICICI Bank.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Your holdings here</th><th class=\"kd-r\">Shares</th><th class=\"kd-r\">Value</th><th>Label</th></tr></thead><tbody><tr><td class=\"kd-co\"><b>HDFC Bank<span class=\"kd-wal\" title=\"In your portfolio (sample)\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"></rect><path d=\"M16 12h3\"></path></svg></span></b></td><td class=\"kd-r\"><span class=\"kd-s\" title=\"Sample value in this preview\">40</span></td><td class=\"kd-r\"><span class=\"kd-s\" title=\"Sample value in this preview\">₹34,660</span></td><td><span class=\"kd-chip kd-r\">Laggard</span></td></tr><tr><td class=\"kd-co\"><b>Federal Bank<span class=\"kd-wal\" title=\"In your portfolio (sample)\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"></rect><path d=\"M16 12h3\"></path></svg></span></b></td><td class=\"kd-r\"><span class=\"kd-s\" title=\"Sample value in this preview\">300</span></td><td class=\"kd-r\"><span class=\"kd-s\" title=\"Sample value in this preview\">₹1,06,125</span></td><td><span class=\"kd-chip kd-g\">Leader</span></td></tr></tbody></table></div><p class=\"kd-sm\" style=\"margin-top:8px\">Private banks are <span class=\"kd-s\" title=\"Sample value in this preview\">14%</span> of your equity portfolio. You watch <b>ICICI Bank</b>. Your fund <span class=\"kd-s\" title=\"Sample value in this preview\">Sample Flexi Cap Fund</span> has <span class=\"kd-s\" title=\"Sample value in this preview\">22%</span> in private banks.</p><button type=\"button\" class=\"kd-btn\" data-toast=\"On the live site this adds an alert for Private Sector Bank, within your plan's weekly limit.\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15Z\"></path><path d=\"M10 20a2 2 0 0 0 4 0\"></path></svg>Alert me when this sub-industry changes state</button>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "lead": "Short answers to what investors ask most about private banks.",
+   "body_html": "<details class=\"kd-dd\" open=\"\"><summary>Why do bank margins move after the RBI changes rates?</summary><div><p>Most loans now reset with the repo rate within months, while fixed deposits keep their old rate until they mature. So after a rate rise, earnings usually rise faster than costs for a few quarters; after a cut, the reverse.</p></div></details><details class=\"kd-dd\"><summary>Why is P/B used for banks instead of P/E?</summary><div><p>A bank's assets and liabilities are mostly money, so book value is a fair measure of what it owns, while profit swings with provisions.</p></div></details><details class=\"kd-dd\"><summary>What is a good CASA ratio?</summary><div><p>Higher is better. Compare it with peers in \"How to read a bank\" rather than against a fixed number.</p></div></details><details class=\"kd-dd\"><summary>What is ECL and when does it start?</summary><div><p>A rule to set aside money for likely loan losses in advance. It starts on 1 April 2027.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between private and public sector banks?</summary><div><p>Ownership, and usually the loan mix and fee income. The Banks industry doc compares them side by side.</p></div></details><details class=\"kd-dd\"><summary>How do I find banks with low bad loans and cheap deposits?</summary><div><p>Use the Stock screener link in \"How to read a bank\", which opens with this sub-industry selected.</p></div></details>",
+   "blocks": [],
+   "lenses": null
+  },
+  {
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "lead": "Every figure on this page, where it comes from and when.",
+   "body_html": "<ol class=\"kd-src\"><li>RBI, <a class=\"kd-lk2\" href=\"https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116\" target=\"_blank\" rel=\"noopener\">Resolution of the Monetary Policy Committee, 2–4 Dec 2026</a></li><li>RBI, <a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13400\" target=\"_blank\" rel=\"noopener\">Asset Classification, Provisioning and Income Recognition Directions, 2026</a>, 27 Apr 2026</li><li>MoSPI, <a class=\"kd-lk2\" href=\"https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf\" target=\"_blank\" rel=\"noopener\">CPI release for October 2026</a>, 12 Nov 2026</li><li>Each bank's results release for July–September 2026, filed 12–28 Oct 2026; the Full report lists them</li><li>FinLit price, fundamentals, shareholding and Prism data, 9 Dec 2026 close; Sector Rotation run of 8 Dec; Sector Pulse, 9 Dec</li></ol><p class=\"kd-xs kd-mut\" style=\"margin-top:8px\">Values with a dashed underline are sample values in this preview.</p>",
+   "blocks": [],
+   "lenses": null
+  }
+ ]
+}

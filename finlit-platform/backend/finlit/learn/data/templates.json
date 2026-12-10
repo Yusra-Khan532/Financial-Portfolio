@@ -1,0 +1,1662 @@
+{
+ "templates": {
+  "T1": {
+   "name": "Sector, industry, sub-industry: Quick view",
+   "sections": [
+    {
+     "no": 1,
+     "key": "glance",
+     "title": "At a glance",
+     "access": "free",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "doc_tiles",
+      "sector_pulse_state",
+      "sector_rotation_point"
+     ],
+     "note": "One-line answer plus 6 tiles: companies, total value, Rotation, Pulse, median 1-year move, median valuation against its own 5 years."
+    },
+    {
+     "no": 2,
+     "key": "changed",
+     "title": "What changed",
+     "access": "free",
+     "layer": "live",
+     "words": 120,
+     "live_blocks": [
+      "doc_changes"
+     ],
+     "note": "Dated lines, newest first, 3 to 6. Marks lines newer than the member's last visit."
+    },
+    {
+     "no": 3,
+     "key": "what",
+     "title": "What this business is",
+     "access": "free",
+     "layer": "primer",
+     "words": 180,
+     "live_blocks": [],
+     "note": "Plain description; for industries, a \"who makes what\" table linking each company."
+    },
+    {
+     "no": 4,
+     "key": "money",
+     "title": "How it makes money",
+     "access": "paid",
+     "layer": "primer",
+     "words": 180,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 5,
+     "key": "ind",
+     "title": "Indicators to watch",
+     "access": "paid",
+     "layer": "live",
+     "words": 120,
+     "live_blocks": [
+      "series_latest*"
+     ],
+     "note": "Each row links its economy doc."
+    },
+    {
+     "no": 6,
+     "key": "read",
+     "title": "How to read a company here",
+     "access": "paid",
+     "layer": "primer",
+     "words": 150,
+     "live_blocks": [
+      "peer_ranges"
+     ],
+     "note": "Title may name the business: \"How to read a bank\"."
+    },
+    {
+     "no": 7,
+     "key": "now",
+     "title": "Where it stands now",
+     "access": "paid",
+     "layer": "live",
+     "words": 80,
+     "live_blocks": [
+      "industry_breadth",
+      "sector_rotation_trail:plat",
+      "sector_pulse_detail:plat"
+     ],
+     "note": ""
+    },
+    {
+     "no": 8,
+     "key": "q",
+     "title": "This quarter's big question",
+     "access": "paid",
+     "layer": "quarterly",
+     "words": 200,
+     "live_blocks": [],
+     "note": "One question for the quarter, written by an analyst."
+    },
+    {
+     "no": 9,
+     "key": "res",
+     "title": "Latest results season",
+     "access": "paid",
+     "layer": "quarterly",
+     "words": 120,
+     "live_blocks": [
+      "results_rollup"
+     ],
+     "note": ""
+    },
+    {
+     "no": 10,
+     "key": "cos",
+     "title": "Companies",
+     "access": "paid",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "industry_companies"
+     ],
+     "note": "Every company in a sub-industry doc: 5 largest shown, the rest in a closed drop-down."
+    },
+    {
+     "no": 11,
+     "key": "ob",
+     "title": "Order book and order wins",
+     "access": "paid",
+     "layer": "live",
+     "words": 80,
+     "live_blocks": [
+      "order_book"
+     ],
+     "note": "Only in order-driven industries (see rule O). Takes slot 11; Policy and regulation then moves to the Full report."
+    },
+    {
+     "no": 11,
+     "key": "buy",
+     "title": "Who's buying",
+     "access": "paid",
+     "layer": "live",
+     "words": 80,
+     "live_blocks": [
+      "ownership_shift",
+      "superinvestor_moves",
+      "fpi_sector_flow"
+     ],
+     "note": ""
+    },
+    {
+     "no": 12,
+     "key": "pol",
+     "title": "Policy and regulation",
+     "access": "paid",
+     "layer": "primer",
+     "words": 150,
+     "live_blocks": [
+      "policy_rules"
+     ],
+     "note": ""
+    },
+    {
+     "no": 13,
+     "key": "risk",
+     "title": "Risks and shocks",
+     "access": "paid",
+     "layer": "primer",
+     "words": 150,
+     "live_blocks": [
+      "stress_preset:plat"
+     ],
+     "note": "Each risk paired with the number that would show it early."
+    },
+    {
+     "no": 14,
+     "key": "you",
+     "title": "For you",
+     "access": "paid",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "for_you"
+     ],
+     "note": "Signed out: one line asking to sign in. Never shows another member's data."
+    },
+    {
+     "no": 15,
+     "key": "faq",
+     "title": "Questions people ask",
+     "access": "free",
+     "layer": "primer",
+     "words": 300,
+     "live_blocks": [],
+     "note": "5 to 8 questions, each answer under 60 words, each from a section above. FAQ structured data."
+    },
+    {
+     "no": 16,
+     "key": "src",
+     "title": "Sources and dates",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "doc_sources"
+     ],
+     "note": ""
+    }
+   ],
+   "rule": "Always 16 sections. Slot 11 is \"Who's buying\", or \"Order book and order wins\" for order-driven industries (rule O), which then also keep \"Who's buying\" at 12 and move \"Policy and regulation\" to the Full report."
+  },
+  "T1-M": {
+   "name": "Macro-sector map",
+   "sections": [
+    {
+     "no": 1,
+     "key": "glance",
+     "title": "At a glance",
+     "access": "free",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "doc_tiles"
+     ],
+     "note": ""
+    },
+    {
+     "no": 2,
+     "key": "inside",
+     "title": "Sectors inside",
+     "access": "free",
+     "layer": "live",
+     "words": 80,
+     "live_blocks": [
+      "doc_children",
+      "sector_pulse_state"
+     ],
+     "note": ""
+    },
+    {
+     "no": 3,
+     "key": "money",
+     "title": "Where money is moving",
+     "access": "paid",
+     "layer": "live",
+     "words": 80,
+     "live_blocks": [
+      "rotation_summary",
+      "fpi_sector_flow"
+     ],
+     "note": ""
+    },
+    {
+     "no": 4,
+     "key": "faq",
+     "title": "Questions people ask",
+     "access": "free",
+     "layer": "primer",
+     "words": 200,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 5,
+     "key": "src",
+     "title": "Sources and dates",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "doc_sources"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "T1-D": {
+   "name": "Full report (sub-industry and industry docs)",
+   "sections": [
+    {
+     "no": 1,
+     "key": "key",
+     "title": "Key findings",
+     "access": "free",
+     "layer": "quarterly",
+     "words": 250,
+     "live_blocks": [],
+     "note": "Six findings, each with its source line."
+    },
+    {
+     "no": 2,
+     "key": "num",
+     "title": "The quarter in numbers",
+     "access": "paid",
+     "layer": "quarterly",
+     "words": 80,
+     "live_blocks": [
+      "results_rollup",
+      "metric_bars"
+     ],
+     "note": ""
+    },
+    {
+     "no": 3,
+     "key": "peer",
+     "title": "Full peer table",
+     "access": "paid",
+     "layer": "live",
+     "words": 40,
+     "live_blocks": [
+      "peer_table"
+     ],
+     "note": ""
+    },
+    {
+     "no": 4,
+     "key": "guide",
+     "title": "Growth and what management said",
+     "access": "paid",
+     "layer": "quarterly",
+     "words": 200,
+     "live_blocks": [
+      "guidance_rows"
+     ],
+     "note": "Reports statements with call links; never forecasts."
+    },
+    {
+     "no": 5,
+     "key": "val",
+     "title": "Valuation",
+     "access": "paid",
+     "layer": "live",
+     "words": 80,
+     "live_blocks": [
+      "valuation_band",
+      "valuation_rows"
+     ],
+     "note": ""
+    },
+    {
+     "no": 6,
+     "key": "own",
+     "title": "Ownership and flows",
+     "access": "paid",
+     "layer": "live",
+     "words": 80,
+     "live_blocks": [
+      "ownership_shift",
+      "fpi_sector_flow"
+     ],
+     "note": ""
+    },
+    {
+     "no": 7,
+     "key": "size",
+     "title": "Size and concentration",
+     "access": "paid",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "size_rows"
+     ],
+     "note": ""
+    },
+    {
+     "no": 8,
+     "key": "px",
+     "title": "Price action",
+     "access": "paid",
+     "layer": "live",
+     "words": 80,
+     "live_blocks": [
+      "price_rows",
+      "results_day_moves"
+     ],
+     "note": ""
+    },
+    {
+     "no": 9,
+     "key": "prof",
+     "title": "Company by company",
+     "access": "paid",
+     "layer": "quarterly",
+     "words": 1500,
+     "live_blocks": [
+      "company_cards"
+     ],
+     "note": "Under 120 words a company, closed drop-downs."
+    },
+    {
+     "no": 10,
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "access": "paid",
+     "layer": "primer",
+     "words": 200,
+     "live_blocks": [
+      "risk_exposure"
+     ],
+     "note": ""
+    },
+    {
+     "no": 11,
+     "key": "cal",
+     "title": "Dates ahead",
+     "access": "paid",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "doc_calendar"
+     ],
+     "note": ""
+    },
+    {
+     "no": 12,
+     "key": "gloss",
+     "title": "The terms used here",
+     "access": "free",
+     "layer": "primer",
+     "words": 300,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 13,
+     "key": "meth",
+     "title": "Method and sources",
+     "access": "free",
+     "layer": "live",
+     "words": 250,
+     "live_blocks": [
+      "doc_sources"
+     ],
+     "note": ""
+    }
+   ],
+   "extras": {
+    "banks": [
+     {
+      "no": null,
+      "key": "rates",
+      "title": "Rates and funding after the rate rises",
+      "access": "paid",
+      "layer": "quarterly",
+      "words": 200,
+      "live_blocks": [],
+      "note": ""
+     },
+     {
+      "no": null,
+      "key": "aq",
+      "title": "Bad loans and readiness for the new rules",
+      "access": "paid",
+      "layer": "quarterly",
+      "words": 200,
+      "live_blocks": [
+       "metric_bars"
+      ],
+      "note": ""
+     }
+    ],
+    "order_driven": [
+     {
+      "no": null,
+      "key": "seg",
+      "title": "Who makes what",
+      "access": "free",
+      "layer": "primer",
+      "words": 150,
+      "live_blocks": [],
+      "note": ""
+     },
+     {
+      "no": null,
+      "key": "budget",
+      "title": "Budget, approvals and the rules",
+      "access": "paid",
+      "layer": "primer",
+      "words": 250,
+      "live_blocks": [],
+      "note": ""
+     },
+     {
+      "no": null,
+      "key": "pipe",
+      "title": "Programmes in the pipeline",
+      "access": "paid",
+      "layer": "primer",
+      "words": 250,
+      "live_blocks": [],
+      "note": ""
+     },
+     {
+      "no": null,
+      "key": "ob",
+      "title": "Order books and years of work",
+      "access": "paid",
+      "layer": "live",
+      "words": 80,
+      "live_blocks": [
+       "order_book"
+      ],
+      "note": ""
+     },
+     {
+      "no": null,
+      "key": "mwc",
+      "title": "Margins and working capital",
+      "access": "paid",
+      "layer": "quarterly",
+      "words": 150,
+      "live_blocks": [],
+      "note": ""
+     }
+    ]
+   },
+   "rule": "13 core sections in this order. Up to 5 industry extras go after \"The quarter in numbers\" (banks: rates, bad loans; order-driven: who makes what is section 2 and free, then budget, pipeline, order books, margins). \"Read as\" lenses fold sections per reader."
+  },
+  "T2": {
+   "name": "Economic indicator",
+   "sections": [
+    {
+     "no": 1,
+     "key": "glance",
+     "title": "At a glance",
+     "access": "free",
+     "layer": "live",
+     "words": 50,
+     "live_blocks": [
+      "series_latest",
+      "release_next"
+     ],
+     "note": "Latest, previous, a year ago, direction, release date, next release."
+    },
+    {
+     "no": 2,
+     "key": "changed",
+     "title": "What changed this release",
+     "access": "free",
+     "layer": "live",
+     "words": 80,
+     "live_blocks": [
+      "doc_changes"
+     ],
+     "note": ""
+    },
+    {
+     "no": 3,
+     "key": "what",
+     "title": "What it measures",
+     "access": "free",
+     "layer": "primer",
+     "words": 150,
+     "live_blocks": [],
+     "note": "Publisher, base year, coverage, weights."
+    },
+    {
+     "no": 4,
+     "key": "read",
+     "title": "How to read it",
+     "access": "paid",
+     "layer": "primer",
+     "words": 150,
+     "live_blocks": [],
+     "note": "Reference points: RBI target for CPI, 50 line for PMI, long-run average."
+    },
+    {
+     "no": 5,
+     "key": "brk",
+     "title": "Latest breakdown",
+     "access": "paid",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "series_breakdown"
+     ],
+     "note": ""
+    },
+    {
+     "no": 6,
+     "key": "hist",
+     "title": "History",
+     "access": "paid",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "series_history"
+     ],
+     "note": "36-month chart, table behind a toggle."
+    },
+    {
+     "no": 7,
+     "key": "sec",
+     "title": "What it means for sectors",
+     "access": "paid",
+     "layer": "primer",
+     "words": 200,
+     "live_blocks": [
+      "linked_industries"
+     ],
+     "note": "Describes links; no calls."
+    },
+    {
+     "no": 8,
+     "key": "next",
+     "title": "What to watch next",
+     "access": "paid",
+     "layer": "live",
+     "words": 80,
+     "live_blocks": [
+      "release_next",
+      "official_projection"
+     ],
+     "note": ""
+    },
+    {
+     "no": 9,
+     "key": "faq",
+     "title": "Questions people ask",
+     "access": "free",
+     "layer": "primer",
+     "words": 250,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 10,
+     "key": "src",
+     "title": "Sources and dates",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "doc_sources"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "T3": {
+   "name": "RBI monetary policy",
+   "sections": [
+    {
+     "no": 1,
+     "key": "glance",
+     "title": "At a glance",
+     "access": "free",
+     "layer": "live",
+     "words": 50,
+     "live_blocks": [
+      "policy_latest"
+     ],
+     "note": ""
+    },
+    {
+     "no": 2,
+     "key": "changed",
+     "title": "What changed at the last meeting",
+     "access": "free",
+     "layer": "event",
+     "words": 120,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 3,
+     "key": "how",
+     "title": "How the MPC works",
+     "access": "free",
+     "layer": "primer",
+     "words": 150,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 4,
+     "key": "hist",
+     "title": "Rate and stance history",
+     "access": "paid",
+     "layer": "live",
+     "words": 40,
+     "live_blocks": [
+      "series_history"
+     ],
+     "note": ""
+    },
+    {
+     "no": 5,
+     "key": "fcst",
+     "title": "RBI's forecasts",
+     "access": "paid",
+     "layer": "live",
+     "words": 80,
+     "live_blocks": [
+      "rbi_forecasts"
+     ],
+     "note": ""
+    },
+    {
+     "no": 6,
+     "key": "liq",
+     "title": "Liquidity and other tools",
+     "access": "paid",
+     "layer": "live",
+     "words": 120,
+     "live_blocks": [
+      "liquidity"
+     ],
+     "note": ""
+    },
+    {
+     "no": 7,
+     "key": "sec",
+     "title": "What it means for sectors",
+     "access": "paid",
+     "layer": "primer",
+     "words": 200,
+     "live_blocks": [
+      "linked_industries"
+     ],
+     "note": ""
+    },
+    {
+     "no": 8,
+     "key": "cal",
+     "title": "Meeting calendar and notes",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "event_list"
+     ],
+     "note": ""
+    },
+    {
+     "no": 9,
+     "key": "faq",
+     "title": "Questions people ask",
+     "access": "free",
+     "layer": "primer",
+     "words": 250,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 10,
+     "key": "src",
+     "title": "Sources and dates",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "doc_sources"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "T4": {
+   "name": "RBI meeting note (event doc)",
+   "sections": [
+    {
+     "no": 1,
+     "key": "decision",
+     "title": "Decision in one line",
+     "access": "free",
+     "layer": "event",
+     "words": 40,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 2,
+     "key": "votes",
+     "title": "Votes and stance",
+     "access": "free",
+     "layer": "event",
+     "words": 80,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 3,
+     "key": "fcst",
+     "title": "Forecast changes",
+     "access": "paid",
+     "layer": "event",
+     "words": 60,
+     "live_blocks": [
+      "rbi_forecasts"
+     ],
+     "note": ""
+    },
+    {
+     "no": 4,
+     "key": "other",
+     "title": "Other announcements",
+     "access": "paid",
+     "layer": "event",
+     "words": 200,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 5,
+     "key": "reaction",
+     "title": "Market reaction the next day",
+     "access": "paid",
+     "layer": "live",
+     "words": 40,
+     "live_blocks": [
+      "event_reaction"
+     ],
+     "note": ""
+    },
+    {
+     "no": 6,
+     "key": "sec",
+     "title": "Sectors most affected",
+     "access": "paid",
+     "layer": "event",
+     "words": 150,
+     "live_blocks": [
+      "linked_industries"
+     ],
+     "note": ""
+    },
+    {
+     "no": 7,
+     "key": "src",
+     "title": "Sources",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "doc_sources"
+     ],
+     "note": "Minutes added about two weeks later."
+    }
+   ]
+  },
+  "T5": {
+   "name": "Union Budget",
+   "sections": [
+    {
+     "no": 1,
+     "key": "glance",
+     "title": "At a glance",
+     "access": "free",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "budget_headline"
+     ],
+     "note": ""
+    },
+    {
+     "no": 2,
+     "key": "changed",
+     "title": "What changed from last year",
+     "access": "free",
+     "layer": "event",
+     "words": 150,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 3,
+     "key": "tax",
+     "title": "Tax changes that touch investors",
+     "access": "paid",
+     "layer": "event",
+     "words": 250,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 4,
+     "key": "spend",
+     "title": "Spending by sector",
+     "access": "paid",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "budget_by_sector"
+     ],
+     "note": ""
+    },
+    {
+     "no": 5,
+     "key": "ind",
+     "title": "Announcements by industry",
+     "access": "paid",
+     "layer": "event",
+     "words": 400,
+     "live_blocks": [
+      "linked_industries"
+     ],
+     "note": ""
+    },
+    {
+     "no": 6,
+     "key": "track",
+     "title": "Tracking during the year",
+     "access": "paid",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "series_latest"
+     ],
+     "note": ""
+    },
+    {
+     "no": 7,
+     "key": "faq",
+     "title": "Questions people ask",
+     "access": "free",
+     "layer": "primer",
+     "words": 250,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 8,
+     "key": "src",
+     "title": "Sources",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "doc_sources"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "T6": {
+   "name": "Indian economy hub",
+   "sections": [
+    {
+     "no": 1,
+     "key": "tiles",
+     "title": "Latest value of each indicator",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "econ_tiles"
+     ],
+     "note": ""
+    },
+    {
+     "no": 2,
+     "key": "changed",
+     "title": "What changed this month",
+     "access": "free",
+     "layer": "live",
+     "words": 120,
+     "live_blocks": [
+      "hub_feed"
+     ],
+     "note": ""
+    },
+    {
+     "no": 3,
+     "key": "next",
+     "title": "Next 7 days of releases",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "calendar"
+     ],
+     "note": ""
+    },
+    {
+     "no": 4,
+     "key": "table",
+     "title": "Full table",
+     "access": "paid",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "econ_table"
+     ],
+     "note": ""
+    },
+    {
+     "no": 5,
+     "key": "quad",
+     "title": "Growth and inflation view",
+     "access": "paid",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "growth_inflation_point"
+     ],
+     "note": ""
+    },
+    {
+     "no": 6,
+     "key": "src",
+     "title": "Sources",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "doc_sources"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "T7": {
+   "name": "Economic calendar",
+   "sections": [
+    {
+     "no": 1,
+     "key": "up",
+     "title": "Upcoming releases and events",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "calendar",
+      "official_projection"
+     ],
+     "note": ""
+    },
+    {
+     "no": 2,
+     "key": "last",
+     "title": "Last week's releases",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "calendar_past"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "T8": {
+   "name": "Market state",
+   "sections": [
+    {
+     "no": 1,
+     "key": "glance",
+     "title": "At a glance",
+     "access": "free",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "market_tiles"
+     ],
+     "note": ""
+    },
+    {
+     "no": 2,
+     "key": "changed",
+     "title": "What changed this week",
+     "access": "free",
+     "layer": "live",
+     "words": 120,
+     "live_blocks": [
+      "doc_changes"
+     ],
+     "note": ""
+    },
+    {
+     "no": 3,
+     "key": "breadth",
+     "title": "Breadth detail",
+     "access": "paid",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "market_breadth"
+     ],
+     "note": ""
+    },
+    {
+     "no": 4,
+     "key": "pulse",
+     "title": "Sector Pulse summary",
+     "access": "paid",
+     "layer": "live",
+     "words": 40,
+     "live_blocks": [
+      "pulse_table:plat"
+     ],
+     "note": ""
+    },
+    {
+     "no": 5,
+     "key": "rot",
+     "title": "Rotation map",
+     "access": "paid",
+     "layer": "live",
+     "words": 40,
+     "live_blocks": [
+      "rotation_map:plat"
+     ],
+     "note": ""
+    },
+    {
+     "no": 6,
+     "key": "val",
+     "title": "Valuation bands for the main indices",
+     "access": "paid",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "index_valuation_band"
+     ],
+     "note": ""
+    },
+    {
+     "no": 7,
+     "key": "flows",
+     "title": "Flows detail",
+     "access": "paid",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "fpi_dii_flows"
+     ],
+     "note": ""
+    },
+    {
+     "no": 8,
+     "key": "faq",
+     "title": "Questions people ask",
+     "access": "free",
+     "layer": "primer",
+     "words": 200,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 9,
+     "key": "src",
+     "title": "Sources",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "doc_sources"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "T9": {
+   "name": "Market index",
+   "sections": [
+    {
+     "no": 1,
+     "key": "glance",
+     "title": "At a glance",
+     "access": "free",
+     "layer": "live",
+     "words": 50,
+     "live_blocks": [
+      "index_tiles"
+     ],
+     "note": ""
+    },
+    {
+     "no": 2,
+     "key": "what",
+     "title": "What it is and how stocks get in",
+     "access": "free",
+     "layer": "primer",
+     "words": 200,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 3,
+     "key": "top",
+     "title": "Largest companies and weights",
+     "access": "paid",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "index_constituents"
+     ],
+     "note": ""
+    },
+    {
+     "no": 4,
+     "key": "mix",
+     "title": "Sector mix",
+     "access": "paid",
+     "layer": "live",
+     "words": 40,
+     "live_blocks": [
+      "index_sector_mix"
+     ],
+     "note": ""
+    },
+    {
+     "no": 5,
+     "key": "val",
+     "title": "Valuation history",
+     "access": "paid",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "index_valuation_band"
+     ],
+     "note": ""
+    },
+    {
+     "no": 6,
+     "key": "ret",
+     "title": "Returns history",
+     "access": "paid",
+     "layer": "live",
+     "words": 40,
+     "live_blocks": [
+      "index_returns"
+     ],
+     "note": ""
+    },
+    {
+     "no": 7,
+     "key": "faq",
+     "title": "Questions people ask",
+     "access": "free",
+     "layer": "primer",
+     "words": 200,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 8,
+     "key": "src",
+     "title": "Sources",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "doc_sources"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "T10": {
+   "name": "FinLit tool guide",
+   "sections": [
+    {
+     "no": 1,
+     "key": "shows",
+     "title": "What the tool shows",
+     "access": "free",
+     "layer": "primer",
+     "words": 150,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 2,
+     "key": "read",
+     "title": "How to read it",
+     "access": "free",
+     "layer": "primer",
+     "words": 250,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 3,
+     "key": "plan",
+     "title": "Which plan has it",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "plan_matrix_row"
+     ],
+     "note": ""
+    },
+    {
+     "no": 4,
+     "key": "faq",
+     "title": "Common questions",
+     "access": "free",
+     "layer": "primer",
+     "words": 250,
+     "live_blocks": [],
+     "note": ""
+    }
+   ]
+  },
+  "T11": {
+   "name": "Trade policy and tariffs",
+   "sections": [
+    {
+     "no": 1,
+     "key": "glance",
+     "title": "At a glance",
+     "access": "free",
+     "layer": "live",
+     "words": 40,
+     "live_blocks": [
+      "trade_tiles"
+     ],
+     "note": ""
+    },
+    {
+     "no": 2,
+     "key": "changed",
+     "title": "What changed",
+     "access": "free",
+     "layer": "event",
+     "words": 150,
+     "live_blocks": [
+      "doc_changes"
+     ],
+     "note": ""
+    },
+    {
+     "no": 3,
+     "key": "how",
+     "title": "Who sets what",
+     "access": "free",
+     "layer": "primer",
+     "words": 150,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 4,
+     "key": "us",
+     "title": "US tariffs on Indian goods",
+     "access": "paid",
+     "layer": "event",
+     "words": 200,
+     "live_blocks": [
+      "policy_timeline"
+     ],
+     "note": "In force and proposed kept apart, each with status."
+    },
+    {
+     "no": 5,
+     "key": "fta",
+     "title": "Trade agreements",
+     "access": "paid",
+     "layer": "event",
+     "words": 200,
+     "live_blocks": [
+      "agreements"
+     ],
+     "note": ""
+    },
+    {
+     "no": 6,
+     "key": "data",
+     "title": "Trade data",
+     "access": "paid",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "series_latest",
+      "series_history"
+     ],
+     "note": ""
+    },
+    {
+     "no": 7,
+     "key": "duties",
+     "title": "India's own duties and trade remedies",
+     "access": "paid",
+     "layer": "event",
+     "words": 150,
+     "live_blocks": [
+      "policy_rules"
+     ],
+     "note": ""
+    },
+    {
+     "no": 8,
+     "key": "curbs",
+     "title": "Export and import curbs",
+     "access": "paid",
+     "layer": "event",
+     "words": 120,
+     "live_blocks": [
+      "policy_rules"
+     ],
+     "note": ""
+    },
+    {
+     "no": 9,
+     "key": "sect",
+     "title": "Sectors affected",
+     "access": "paid",
+     "layer": "primer",
+     "words": 200,
+     "live_blocks": [
+      "linked_industries"
+     ],
+     "note": ""
+    },
+    {
+     "no": 10,
+     "key": "cal",
+     "title": "Dates ahead",
+     "access": "paid",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "doc_calendar"
+     ],
+     "note": ""
+    },
+    {
+     "no": 11,
+     "key": "faq",
+     "title": "Questions people ask",
+     "access": "free",
+     "layer": "primer",
+     "words": 250,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 12,
+     "key": "src",
+     "title": "Sources and dates",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "doc_sources"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "T12": {
+   "name": "Order books and order wins (cross-industry tracker)",
+   "sections": [
+    {
+     "no": 1,
+     "key": "glance",
+     "title": "At a glance",
+     "access": "free",
+     "layer": "live",
+     "words": 50,
+     "live_blocks": [
+      "orderbook_tiles"
+     ],
+     "note": ""
+    },
+    {
+     "no": 2,
+     "key": "changed",
+     "title": "What changed",
+     "access": "free",
+     "layer": "live",
+     "words": 120,
+     "live_blocks": [
+      "order_wins_recent"
+     ],
+     "note": ""
+    },
+    {
+     "no": 3,
+     "key": "what",
+     "title": "What an order book is",
+     "access": "free",
+     "layer": "primer",
+     "words": 150,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 4,
+     "key": "byind",
+     "title": "Order books by industry",
+     "access": "paid",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "orderbook_by_industry"
+     ],
+     "note": ""
+    },
+    {
+     "no": 5,
+     "key": "wins",
+     "title": "Largest orders this month",
+     "access": "paid",
+     "layer": "live",
+     "words": 40,
+     "live_blocks": [
+      "order_wins_recent"
+     ],
+     "note": ""
+    },
+    {
+     "no": 6,
+     "key": "years",
+     "title": "Years of work, company by company",
+     "access": "paid",
+     "layer": "live",
+     "words": 40,
+     "live_blocks": [
+      "order_book"
+     ],
+     "note": ""
+    },
+    {
+     "no": 7,
+     "key": "pipe",
+     "title": "Government approvals in the pipeline",
+     "access": "paid",
+     "layer": "event",
+     "words": 150,
+     "live_blocks": [
+      "approvals"
+     ],
+     "note": ""
+    },
+    {
+     "no": 8,
+     "key": "faq",
+     "title": "Questions people ask",
+     "access": "free",
+     "layer": "primer",
+     "words": 200,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 9,
+     "key": "src",
+     "title": "Sources and dates",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "doc_sources"
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "T13": {
+   "name": "Forecasts for India's economy",
+   "sections": [
+    {
+     "no": 1,
+     "key": "glance",
+     "title": "At a glance",
+     "access": "free",
+     "layer": "live",
+     "words": 50,
+     "live_blocks": [
+      "forecast_tiles"
+     ],
+     "note": ""
+    },
+    {
+     "no": 2,
+     "key": "changed",
+     "title": "What changed",
+     "access": "free",
+     "layer": "live",
+     "words": 120,
+     "live_blocks": [
+      "forecast_changes"
+     ],
+     "note": ""
+    },
+    {
+     "no": 3,
+     "key": "who",
+     "title": "Who forecasts, and how",
+     "access": "free",
+     "layer": "primer",
+     "words": 200,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 4,
+     "key": "table",
+     "title": "Latest forecasts side by side",
+     "access": "paid",
+     "layer": "live",
+     "words": 40,
+     "live_blocks": [
+      "forecast_table"
+     ],
+     "note": ""
+    },
+    {
+     "no": 5,
+     "key": "moves",
+     "title": "How the forecasts moved",
+     "access": "paid",
+     "layer": "live",
+     "words": 40,
+     "live_blocks": [
+      "forecast_history"
+     ],
+     "note": ""
+    },
+    {
+     "no": 6,
+     "key": "actual",
+     "title": "Forecasts against what happened",
+     "access": "paid",
+     "layer": "live",
+     "words": 60,
+     "live_blocks": [
+      "forecast_vs_actual"
+     ],
+     "note": ""
+    },
+    {
+     "no": 7,
+     "key": "faq",
+     "title": "Questions people ask",
+     "access": "free",
+     "layer": "primer",
+     "words": 200,
+     "live_blocks": [],
+     "note": ""
+    },
+    {
+     "no": 8,
+     "key": "src",
+     "title": "Sources and dates",
+     "access": "free",
+     "layer": "live",
+     "words": 0,
+     "live_blocks": [
+      "doc_sources"
+     ],
+     "note": ""
+    }
+   ]
+  }
+ },
+ "order_driven_industries": [
+  "Aerospace & Defense",
+  "Construction",
+  "Electrical Equipment",
+  "Industrial Manufacturing",
+  "Industrial Products (power and rail equipment only)",
+  "Transport Infrastructure",
+  "IT - Software and IT - Services (deal wins)",
+  "Ship Building & Allied Services",
+  "Railway Wagons"
+ ]
+}

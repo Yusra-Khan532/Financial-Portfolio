@@ -228,6 +228,13 @@ PAGES: Tuple[Page, ...] = (
     Page("etf_vs_index", "ETF against index fund", "/etfs/compare-index-funds",
          "the indices that ETFs and index funds follow, with the products of each, so an ETF and an index fund on the same index can be compared",
          (R("/api/etf-vs-index/options", rows=40),), r"\b(etf (?:vs|or|against) index fund|index fund (?:vs|or) etf)\b", (r"^/etfs/compare-index-funds/?$",)),
+    # ---------------------------------------------------------------------------------------------------- FinLit Learn docs (task #640)
+    Page("learn_docs", "FinLit Learn docs", "/learn",
+         "FinLit Learn's sector, industry and economy docs: each section's one-line answer, text and tables as this member's plan opens them, with the "
+         "doc, section and as-of date to cite; with id, one doc (its address, for example /learn/economy/cpi-inflation)",
+         (R("/api/learn/ai", id="{id}", q="{query}", rows=20),),
+         r"\b(finlit learn|learn docs?|sector docs?|industry docs?|economy docs?)\b",
+         (r"^/learn/?$", r"^(?P<id>/learn/(?:sectors|economy)/[A-Za-z0-9/_-]+?)/?$"), "the doc's address, for example /learn/economy/cpi-inflation"),
 )
 
 BY_KEY: Dict[str, Page] = {p.key: p for p in PAGES}
@@ -362,8 +369,8 @@ def page_note(path: Optional[str], question: str) -> Tuple[str, Optional[Tuple[s
         call = ", ".join([f'page="{page.key}"'] + [f'{k}="{v}"' for k, v in args.items()])
         lines.append(f"The member asked from FinLit's {page.title} page ({link_of(page, args)}). If the question is about what that page shows, read it "
                      f"first with read_finlit_page({call}).")
-        if ON_PAGE.search(question or "") or len((question or "").split()) <= 6:
-            first = (page.key, args)
+        if ON_PAGE.search(question or "") or len((question or "").split()) <= 6 or page.key == "learn_docs":
+            first = (page.key, {**args, "query": (question or "")[:80]} if page.key == "learn_docs" else args)   # task #640: asked from a doc, the doc is read first
     for p in pages_for(question):
         if here and p.key == here[0].key:
             continue
