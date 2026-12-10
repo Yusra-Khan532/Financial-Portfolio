@@ -15,3 +15,7 @@ main:has(.nv-side.is-all) > .pgd593 { padding-left: 320px; }
 main:has([data-own-disc]:not(.gate.is-locked [data-own-disc])) > .pgd593 { display: none; }
 /* no questions panel below it: clear space so the box never touches the footer */
 main > .pgd593:last-child { margin-bottom: 48px; }
+/* Task #607: on the dashboard the box is drawn by the page, straight under its questions and the same width (the column's), 16px apart (the
+   dashboard's gap), as the Mutual fund and portfolio pages' bottom; the layout's copy below the page hides (data-own-disc, above). */
+.pgd593.is-in { margin: 0; max-width: none; }
+.pgd593.is-in .pgd593-in { width: auto; }

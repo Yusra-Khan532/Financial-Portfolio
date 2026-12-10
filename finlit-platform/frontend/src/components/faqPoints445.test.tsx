@@ -71,7 +71,8 @@ describe("an answer as points (task #445)", () => {
     expect(rule(".pfq-pts")).toMatch(/list-style: disc/);
     expect(rule(".pfq-pts")).not.toMatch(/max-width/);
     // on a phone the folded card is the only frame: the box inside it keeps no border, background or side gutter of its own
-    const phone = css.match(/@media \(max-width: 860px\) \{ \.pfq-fold\.pfq-card \.pfq-in \{([^}]*)\}/);
+    // (task #607: the rule now holds at every width, so it is no longer inside the phone media query; on a phone it applies as before)
+    const phone = css.match(/(?:^|\n)\.pfq-fold\.pfq-card \.pfq-in \{([^}]*)\}/);
     expect(phone, "phone rule for the box inside the folded card").not.toBeNull();
     expect(phone![1]).toMatch(/width: auto/);
     expect(phone![1]).toMatch(/padding: 0 0 16px/);
