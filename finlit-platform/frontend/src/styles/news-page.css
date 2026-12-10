@@ -35,7 +35,7 @@
 .p4 .p4-tp.t-results { color: var(--gold); }
 .p4 .p4-open { display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--r-ctl); color: var(--muted); }
 .p4 .p4-open:hover { background: var(--s2); color: var(--text); }
-.p4 .p4-open svg { width: 15px; height: 15px; }
+.p4 .p4-open svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 
 .p4 .p4-more { display: block; margin: 4px auto 18px; min-height: 40px; padding: 0 18px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: 600 var(--fs-14) var(--sans); cursor: pointer; }
 .p4 .p4-more:hover:not(:disabled) { border-color: var(--gold); }

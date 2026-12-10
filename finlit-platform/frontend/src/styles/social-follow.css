@@ -13,7 +13,7 @@ footer.band .fsoc .fsoc-b:hover { border-color: color-mix(in srgb, var(--gold) 7
 footer.band .fsoc .fsoc-b:focus-visible { outline: 2px solid var(--focus, var(--gold)); outline-offset: 2px; }
 .fsoc .fsoc-b > span { flex: 1 1 auto; text-align: left; }   /* the words beside the mark, the arrow at the far end (as in the picture) */
 .fsoc .fsoc-mk { width: 24px; height: 24px; flex: none; display: block; }
-.fsoc .fsoc-ext { width: 15px; height: 15px; flex: none; margin-left: 4px; color: var(--muted); }
+.fsoc .fsoc-ext { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; margin-left: 4px; color: var(--muted); }
 
 /* the home page's slim footer, as in the picture: the logo and line on the left, the two buttons on the right; under the rule, the links on the right */
 .fslim .fsoc { margin-top: 0; gap: 16px; }
@@ -32,5 +32,5 @@ footer.band .fbrand .fsoc .fsoc-b { min-width: 236px; }
   .fsoc.fsoc-ph { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 4px 0 14px; }
   footer.band .fsoc-ph .fsoc-b { min-height: 40px; min-width: 206px; padding: 6px 12px 6px 8px; gap: 8px; font-size: var(--fs-13); border-radius: var(--r-ctl); }
   .fsoc-ph .fsoc-mk { width: 20px; height: 20px; }
-  .fsoc-ph .fsoc-ext { width: 13px; height: 13px; margin-left: 2px; }
+  .fsoc-ph .fsoc-ext { width: 16px; height: 16px; --flic-w: 1.5px; margin-left: 2px; }
 }

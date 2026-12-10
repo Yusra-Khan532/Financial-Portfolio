@@ -16,6 +16,7 @@ import { csvText, dateIN, nf, num } from "../lib/format";
 import { checkRows, dayNumber, monthlyDates, parsePasted, summarise, todayIso, xirr, type Flow } from "../lib/xirr";
 import "../styles/sip.css";    // the disclaimer drop-down is the SIP calculator's (task #424), the same pattern on both fund calculators
 import "../styles/xirr.css";
+import { Icon } from "../lib/icons";
 
 type Mode = "sip" | "lump" | "flows";
 type Kind = "in" | "out";
@@ -195,7 +196,7 @@ function FlowTable({ rows, set }: { rows: Row[]; set: (rows: Row[]) => void }) {
 
 // ------------------------------------------------------------------------------------------------------------- the result card
 function Arrow({ up }: { up: boolean }) {
-  return <svg className="xir-arr" viewBox="0 0 24 24" aria-hidden="true">{up ? <path d="M7 17 17 7M9 7h8v8" /> : <path d="M7 7l10 10M17 9v8H9" />}</svg>;
+  return <Icon name="arrowUpRight" size={24} className={"xir-arr" + (up ? "" : " dn")} />;   // down: the same arrow turned a quarter (xirr.css)
 }
 
 function ResultCard({ s, flows, problem }: { s: State; flows: Flow[]; problem: string | null }) {

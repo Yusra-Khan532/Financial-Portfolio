@@ -46,7 +46,7 @@
   .mfp button.px-vw .px-k em, .mfp button.px-vw .px-x { display: none; }
   .mfp button.px-vw .px-v { grid-column: 2; font-size: var(--fs-20); justify-self: end; text-align: right; }
   .mfp .px-crown { width: 20px; height: 20px; top: -9px; left: 10px; }
-  .mfp .px-crown svg { width: 12px; height: 12px; }
+  .mfp .px-crown svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 }
 
 /* ===== the four Score parts ===== */

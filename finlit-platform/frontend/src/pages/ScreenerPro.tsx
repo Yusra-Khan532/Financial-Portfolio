@@ -409,7 +409,7 @@ export function ScreenerPro() {
             {/* task #383: on a wide screen "Hide filters", as on the Mutual Fund Screener; on a phone the drawer keeps its × */}
             <div className="ssw-rh xsp-rh"><h2>Filters</h2>
               <button type="button" className="btn sm ssw-hidef" onClick={minimizeRules} aria-controls="ssw-rules" aria-expanded={rulesOpen} title="Hide the filters (your rules stay on)">Hide filters</button>
-              <button type="button" className="ssw-rmin" onClick={minimizeRules} aria-controls="ssw-rules" aria-expanded={rulesOpen} aria-label="Minimize filters" title="Minimize filters (your rules stay on)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
+              <button type="button" className="ssw-rmin" onClick={minimizeRules} aria-controls="ssw-rules" aria-expanded={rulesOpen} aria-label="Minimize filters" title="Minimize filters (your rules stay on)"><Icon name="close" size={16} /></button></div>
             <SizeNote link={!!init.current.moved} saved={saved.some((x) => !!x.sizesMoved)} />
             <PanelTabs tab={ptab} setTab={setPtab} nOn={onScreens.length} nReady={ready.data?.screens.length ?? null} />
             <div role="tabpanel" id="xsp-p-rules" aria-labelledby="xsp-t-rules" hidden={ptab !== "rules"} className="xsp-panel">
@@ -441,8 +441,8 @@ export function ScreenerPro() {
               {/* task #364: quick shortlist: the ready-made screens and the member's saved screens, one tap from here */}
               <p className="srt-grp">Quick shortlist</p>
               <div className="srt-quick">
-                <button type="button" className="srt-qrow" onClick={() => setPtab("ready")}><span><b>Ready-made screens</b><small>{ready.data ? `${ready.data.screens.length} screens · Pick one to apply` : "Pick one to apply"}{onScreens.length ? ` · ${capFirst(onScreens.length)} on` : ""}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
-                <button type="button" className="srt-qrow" onClick={() => setPtab("ready")}><span><b>Saved screens</b><small>{saved.length ? `${saved.length} saved` : "None saved yet"}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+                <button type="button" className="srt-qrow" onClick={() => setPtab("ready")}><span><b>Ready-made screens</b><small>{ready.data ? `${ready.data.screens.length} screens · Pick one to apply` : "Pick one to apply"}{onScreens.length ? ` · ${capFirst(onScreens.length)} on` : ""}</small></span><Icon name="chevronRight" size={16} /></button>
+                <button type="button" className="srt-qrow" onClick={() => setPtab("ready")}><span><b>Saved screens</b><small>{saved.length ? `${saved.length} saved` : "None saved yet"}</small></span><Icon name="chevronRight" size={16} /></button>
               </div>
               <div className="ssw-sec ssw-rulesec"><h3 className="sr">Rules on numbers</h3>
                 {onScreens.filter((x) => !x.state).map((x) => <div key={x.id} className="ssr-rule ssr-model" role="group" aria-label={`Screen on FinLit Prism: ${x.label}`}><div className="ssr-rt"><b>{x.label}</b>

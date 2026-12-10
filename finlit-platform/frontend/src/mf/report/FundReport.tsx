@@ -15,7 +15,7 @@ import { categoryShort, etfAddress, navFull, navText } from "../../lib/mf";
 import { displayName } from "../../lib/displayName";
 import { useFundWishlist, WISH_MAX } from "../../lib/fundWishlist";
 import { croreOfText, croreText, glancePoints, ordinal, pctOfText, pctS, pctU, romLevel, toneOf } from "../../lib/mfReport";
-import { AumWatchPanel } from "../AumWatch";
+import { AumAlert, AumWatchPanel } from "../AumWatch";
 import { SwotStrip } from "../../swot/SwotBits";
 import { AmcMark } from "../SimilarFunds";
 import { planLabel } from "../Bits";
@@ -182,7 +182,7 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
       <div className="msr-htop">
         <div className="msr-hid">
           <div className="msr-who"><AmcMark amc={d.amc} /><span><Link to={`/funds?amc=${encodeURIComponent(d.amc)}`}>{d.amc}</Link><small>{d.categoryGroup}, {categoryShort(d.category)}</small></span></div>
-          <h1 className="ui-title">{displayName(d.name)}</h1>
+          <h1 className="ui-title">{displayName(d.name)}<AumAlert code={d.code} /></h1>{/* task #636: a flagged fund's blinking red dot and its alert pop-up */}
           <ul className="msr-chips" aria-label="About this scheme" style={{ listStyle: "none" }}>
             <li><span className="msr-chip">{d.plan === "Unspecified" ? planLabel(d.plan, d.category) : `${d.plan} plan`}</span></li>
             <li><span className="msr-chip on">{d.option}</span></li>

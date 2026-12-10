@@ -17,7 +17,7 @@ export function LockedBlock({ plan, title, children, name }: { plan: Plan; title
   const t = { ...TIER[plan], n: name ?? TIER[plan].n };   // `name`: the plan's name as the page words it (task #333: Silver is retired, the sector pages say Platinum)
   return (
     <div className="sx-lock" role="note">
-      <b><Icon name="lock" /> {title}</b>
+      <b><Icon name="lock" inline /> {title}</b>
       <p>{children}</p>
       <button type="button" className="btn" onClick={() => upgrade(plan, `${title} is part of the ${t.n} plan.`)}>See {t.n}</button>
     </div>

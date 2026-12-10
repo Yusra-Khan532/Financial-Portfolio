@@ -34,7 +34,7 @@
 
 :root .fsim a.fsim-cmp.btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; min-width: 0; padding: 0 12px; white-space: nowrap; color: var(--gain); border: 1px solid color-mix(in srgb, var(--gain) 55%, transparent); background: transparent; box-shadow: none; border-radius: var(--r-ctl); }
 :root .fsim a.fsim-cmp.btn:hover { background: var(--gain-soft); color: var(--gain); border-color: var(--gain); }
-.fsim-cmp .ico { width: 15px; height: 15px; }
+.fsim-cmp .ico { width: 16px; height: 16px; --flic-w: 1.5px; }
 
 .fsim-skel { display: grid; gap: 8px; } .fsim-skel .skeleton { height: 52px; }
 .fsim-empty, .fsim-note { margin: 10px 0 0; font-size: var(--fs-13); }

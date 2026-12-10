@@ -15,6 +15,7 @@ import "@fontsource-variable/inter/wght.css";
 import "@fontsource-variable/source-serif-4/wght.css";
 import "./styles/typescale.css";
 import "./styles/finlit.css";
+import "./styles/icons.css";   // task #626: the icon set's one rule set (sizes 16 / 20 / 24, one weight, whole pixels)
 import "./styles/site.css";
 import "./styles/stock2.css";
 import "./styles/ownership.css";

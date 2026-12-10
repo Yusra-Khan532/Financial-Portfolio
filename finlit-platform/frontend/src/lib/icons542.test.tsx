@@ -18,8 +18,10 @@ describe("task #542 item 29: icons, not typed characters", () => {
     const svg = container.querySelector("svg.ico")!;
     expect(container.textContent).toBe("Open the report ");
     expect(svg.getAttribute("aria-hidden")).toBe("true");
-    expect(svg.querySelector("path")!.getAttribute("d")).toBe("M14 4h6v6M20 4l-9 9");
-    expect((svg as SVGElement).style.width).toBe("0.95em");
+    // task #626 (icons v2): the set's redrawn external mark, 16 px on the text line (.flic-inline) in place of .95em
+    expect(svg.querySelector("path")!.getAttribute("d")).toBe("M13.75 4.25h6v6M19.75 4.25l-8.5 8.5");
+    expect(svg.getAttribute("class")).toContain("flic-inline");
+    expect(svg.getAttribute("width")).toBe("16");
   });
   it("the icon set has the new marks; Icon without inline keeps its old size", () => {
     for (const k of ["external", "chevronLeft", "chevronRight", "chevronDown", "sort", "sortDown", "sortUp", "spark"]) expect(ICONS[k], k).toBeTruthy();

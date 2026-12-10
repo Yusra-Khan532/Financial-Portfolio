@@ -16,11 +16,12 @@ import { useScores, type ScoreItem } from "../lib/mfScore";
 import { isEtfCategory, ScoreCell } from "./ScoreCell";
 import "../styles/fundRows426.css";   // task #426: the frozen Scheme column (full row height, solid, snaps to column edges while the table slides)
 import "../styles/task488.css";   // task #488: the column names stand out (strongest colour, bold, 13px, on a deeper band)
-import { AumDot } from "./AumWatch";   // task #497: the AUM watch's red dot
+import { AumDot } from "./AumWatch";   // task #497: the AUM watch's red dot (task #636: beside the name)
 import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 import "../styles/mfaudit624.css";   // task #624 (MF-10): the pinned column names
 
 const shortAmc = (a: string) => a.replace(/\s*mutual fund\s*$/i, "");
+import { Icon } from "../lib/icons";
 const MARK = { pass: "✓", fail: "✗", unknown: "–" } as const;
 
 /** "3/5": checks passed of those that could be worked out. Hover, focus or tap shows each check with the figures behind it. */
@@ -87,8 +88,8 @@ function cell(c: ColDef, r: FundRow, peers?: Record<string, PeerStats>, scores?:
       const when = r.aumAsOf ? dateIN(r.aumAsOf, { month: "short", year: "numeric" }) : "";
       const src = r.aumKind === "m" ? `Net assets at the end of ${when}, all plans together (fund house's portfolio file)` : `Average for the quarter to ${when}, all plans together (AMFI)`;
       const size = aumBucket(r.aum);
-      return <span className="mf-aw-cell"><span className="mf-aum" title={tipOf(src, size && `Size: ${size.label} (${size.range}); size says how big the fund is, not how good it is`)}>{aumText(r.aum)}</span>
-        {r.aumWatch && <AumDot w={r.aumWatch} />}</span>;
+      // task #636: the AUM watch's red dot moved from here to beside the fund's name
+      return <span className="mf-aum" title={tipOf(src, size && `Size: ${size.label} (${size.range}); size says how big the fund is, not how good it is`)}>{aumText(r.aum)}</span>;
     }
     case "ter": return r.ter == null
       ? <span className="mf-na" title="This plan is not in AMFI's latest expense ratio (TER) file." aria-label="No expense ratio">—</span>
@@ -215,11 +216,13 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
                 </label>
                   {wish && <button type="button" className="mf-wish" aria-pressed={wish.has(r.code)} onClick={() => wish.toggle(r.code, r.name)}
                     aria-label={`${wish.has(r.code) ? "Remove" : "Add"} ${rowLabel(r)}, ${wish.has(r.code) ? "from" : "to"} your wishlist`} title={wish.has(r.code) ? "In your wishlist: press to remove" : "Add to your wishlist"}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" /></svg></button>}
+                    <Icon name="star" size={16} /></button>}
                 </span>
                 <span className="mf-nm">
                   {/* task #304 (the team, 22 Nov 2026): no score chip beside the name: the Mutual Fund Score column already gives it ("2 times score") */}
-                  <Link to={`/funds/${r.code}`} title={displayName(r.name)}>{displayName(r.name)}</Link>
+                  {r.aumWatch /* task #636: the blinking red dot of the AUM watch sits right after the name */
+                    ? <span className="mf-awn"><Link to={`/funds/${r.code}`} title={displayName(r.name)}>{displayName(r.name)}</Link><AumDot w={r.aumWatch} /></span>
+                    : <Link to={`/funds/${r.code}`} title={displayName(r.name)}>{displayName(r.name)}</Link>}
                   <small><span className="mf-house">{shortAmc(r.amc)}</span><PlanChip plan={r.plan} option={r.option} category={r.category} />{!r.active && <span className="chip ghost">Stopped publishing</span>}</small>
                   {r.nav != null && <small className="mf-navm">NAV <span className="mono" title={navFull(r.nav)}>{navText(r.nav)}</span></small>}
                 </span>

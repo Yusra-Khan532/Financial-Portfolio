@@ -62,7 +62,7 @@
 .wl-ev i{width:7px;height:7px;border-radius:50%;background:currentColor}
 .wl-t td.wl-ac{white-space:nowrap;text-align:right;width:84px}
 .wl-xb{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--sp-line);border-radius:var(--r-ctl);background:var(--sp-panel);color:var(--sp-ink);cursor:pointer;vertical-align:middle}
-.wl-xb svg{width:16px;height:16px;transition:transform .15s}
+.wl-xb svg{width: 16px; height: 16px; --flic-w: 1.5px;transition:transform .15s}
 .wl-xb[aria-expanded=true] svg{transform:rotate(180deg)}
 .wl-xb .wl-xl{display:none}
 .wl-t.v-price .vb,.wl-t.v-biz .vp{display:none}
@@ -220,7 +220,7 @@
 .wp .wl-t tr.wp-grp:first-child th{padding-top:6px}
 .wp-grp th>.wl-gb{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:var(--r-ctl);background:var(--wp-chip-off);color:var(--sp-ink);font:inherit;text-align:left;cursor:pointer}
 .wp-grp.good th>.wl-gb{background:var(--sp-good-bg)}.wp-grp.bad th>.wl-gb{background:var(--sp-bad-bg)}.wp-grp.mid th>.wl-gb{background:var(--sp-info-bg)}
-.wl-gb svg,.wl-chev{width:18px;height:18px;flex:none;transition:transform .15s}
+.wl-gb svg,.wl-chev{width:16px;height:16px;--flic-w:1.5px;flex:none;transition:transform .15s}
 .wl-gb svg{margin-left:auto;color:var(--sp-mute)}
 .wl-gb[aria-expanded=false] svg{transform:rotate(-90deg)}
 .wl-gb:focus-visible,.wl-al-s:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
@@ -231,7 +231,7 @@
 .wl-al-s::-webkit-details-marker{display:none}
 .wl-al-t{display:grid;gap:4px;min-width:0}
 .wl-al-now{font-size:var(--fs-13);color:var(--sp-mute)}
-.wl-al-s .wl-chev{margin-left:auto;width:22px;height:22px;color:var(--sp-ink)}
+.wl-al-s .wl-chev{margin-left:auto;width:16px;height:16px;--flic-w:1.5px;color:var(--sp-ink)}
 .wl-al[open] .wl-al-s .wl-chev{transform:rotate(180deg)}
 .wl-al-b{padding:0 24px 20px}
 .wl-al:not([open]) .wl-al-b,.wl-today:not([open]) .wl-td-b{display:none}
@@ -298,7 +298,7 @@
 .wl-t.v-sec thead th.hw .wl-hsub{max-width:90px}
 .wl-t td .wl-b .wl-ev{margin:0 0 0 8px;vertical-align:1px}
 .wl-ntb{display:inline-grid;place-items:center;width:22px;height:22px;margin:0;padding:0;border:0;border-radius:var(--ui-r-mark);background:var(--sp-info-bg);color:var(--sp-info);cursor:pointer}
-.wl-ntb svg{width:13px;height:13px}
+.wl-ntb svg{width:16px;height:16px;--flic-w:1.5px}
 .wl-t tr.wl-r td .wl-s{white-space:nowrap}
 .wl-t tr.wl-r td .wp-chip+.wl-s{margin-top:3px}
 .wp .wl-t input.wp-tg{height:30px;width:92px;-moz-appearance:textfield;appearance:textfield}
@@ -438,7 +438,7 @@
 /* Task #542 (item 71): Remove on the row, between the bell and Details: the bell's size, muted grey, red on hover and focus, 44px on a touch screen. */
 .wl-t td.wl-ac{width:120px}
 .wl-t .fp-wl-rm{display:inline-grid;place-items:center;width:32px;height:32px;margin-left:2px;padding:0;border:1px solid transparent;border-radius:var(--r-ctl);background:transparent;color:var(--sp-mute);cursor:pointer;vertical-align:middle;transition:color .15s,background-color .15s}
-.wl-t .fp-wl-rm svg{width:16px;height:16px}
+.wl-t .fp-wl-rm svg{width: 16px; height: 16px; --flic-w: 1.5px;}
 .wl-t .fp-wl-rm:hover,.wl-t .fp-wl-rm:focus-visible{color:var(--sp-bad);background:var(--sp-bad-bg)}
 .wl-t .fp-wl-rm:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
 @media (pointer:coarse){.wl-t .fp-wl-rm{width:44px;height:44px}}

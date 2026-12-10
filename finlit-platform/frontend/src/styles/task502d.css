@@ -17,7 +17,7 @@
   text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; cursor: pointer; }
 .up-line:hover { text-decoration-thickness: 2px; }
 .up-line:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.up-line svg { width: 14px; height: 14px; flex: none; }
+.up-line svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 #aiq .aiq-lock1 { margin: 0; padding: 12px 18px; font-size: var(--fs-14); color: var(--muted); line-height: 1.5; }
 
 /* ---------- R10 / B5 · Plain tabs ----------
