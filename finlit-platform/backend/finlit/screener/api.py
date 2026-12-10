@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 from ..auth.routes import NO_STORE, fail, read_limit
 from ..auth.service import current
 from .. import p2a_flags
-from .catalog import BY_KEY, CAPS, CATALOG, GROUP_LABEL, GROUPS, GROUP_TIER, HIDDEN, INDEX_LISTS, P2_CHECK_KEYS, P2_CHECKS, P2_CHECKS_GROUP, SCALE, VARIANTS, allowed, family, offered, ratioable
+from .catalog import BY_KEY, CAPS, CATALOG, GROUP_LABEL, GROUPS, GROUP_TIER, HIDDEN, INDEX_LISTS, P2_CHECK_KEYS, P2_CHECKS, P2_CHECKS_GROUP, P2_COMPARE_KEYS, SCALE, VARIANTS, allowed, family, offered, ratioable
 from .data import get_table, nse_levels
 from .ready import BY_ID as READY_BY_ID, READY, public as ready_public, shown_to
 
@@ -336,15 +336,19 @@ async def ready(request: Request):
 
 def uses_checks(body: "Query_") -> bool:
     """Whether a query names one of the accounting checks (Phase 2 pack 05) as a filter, a column or the sort."""
-    keys = set(body.filters) | set(body.columns) | {body.sort.key} | {k for rt in body.ratios for k in (rt.num, rt.den)}
-    return bool(keys & set(P2_CHECK_KEYS))
+    return bool(_keys(body) & set(P2_CHECK_KEYS))
+
+
+def _keys(body: "Query_") -> set:
+    return set(body.filters) | set(body.columns) | {body.sort.key} | {k for rt in body.ratios for k in (rt.num, rt.den)}
 
 
 def _run(t, body: Query_, plan: str, checks: bool = False):
     filters = {k: v.model_dump() for k, v in body.filters.items() if v.min is not None or v.max is not None}
     cols = [c for c in (body.columns or DEFAULT_COLUMNS)]
     bad = [c for c in cols if c not in BY_KEY]
-    if bad or (not checks and uses_checks(body)):      # the accounting checks exist only for a caller the p2_checks switch is shown to
+    # the accounting checks exist only for a caller the p2_checks switch is shown to; pack 04's Query builder fields are never the screener's
+    if bad or (not checks and uses_checks(body)) or _keys(body) & set(P2_COMPARE_KEYS):
         raise fail(400, "bad_request", "Unknown column.")
     if body.ratios and not is_gold(plan):        # task #64, CR-0 (13 Nov): custom ratios are Gold and Platinum only; the page leaves them out on Silver
         raise fail(403, "plan_required", RATIO_PLAN_LINE, plan="gold")
