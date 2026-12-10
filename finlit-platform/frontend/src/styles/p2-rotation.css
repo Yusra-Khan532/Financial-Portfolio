@@ -1,0 +1,88 @@
+/* Phase 2 pack 02 (task #632): Company size and My stocks on the Sector Rotation map (step 3, Map view). Every rule is tied to .p2-root and p2 classes (COMMON-RULES:
+   do not disturb the rest of the site); colours are the site's tokens, plus the pack's pill track and map text colours, held as custom properties. Colours follow
+   the site's own theme (:root[data-theme]; dark is the default), never the browser's. Sizes use the site's type-scale and radius variables (the UI build check).
+   These rules only exist on the page while the p2_rotation_sets switch is on: every one of them needs a .p2-root the page draws only then. */
+.p2-root[data-p2="rotation"] {
+  --p2sh: 0 8px 24px rgba(0, 0, 0, .12);
+  --p2t: var(--s2);
+  --p2on: var(--s1);
+  color: var(--text); min-width: 0; font-size: var(--fs-14);
+}
+:root[data-theme="light"] .p2-root[data-p2="rotation"] {
+  --p2t: #efe8d7;
+  --p2on: #fff;
+}
+.p2-root[data-p2="rotation"] button, .p2-root[data-p2="rotation"] select { font-family: inherit; }
+.p2-root[data-p2="rotation"] :focus-visible { outline: 2px solid var(--focus, var(--gold)); outline-offset: 2px; }
+
+/* "On the map": the live view-switch style (a pill track, the chosen one a white pill); on a phone the switch scrolls sideways in its own track */
+.p2-root .p2m-onmap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 2px 0 14px; min-width: 0; }
+.p2-root .p2m-oml { display: inline-flex; align-items: center; font-size: var(--fs-13); color: var(--muted); white-space: nowrap; }
+.p2-root .p2m-track { min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; border-radius: var(--ui-r-pill); }
+.p2-root .p2m-track::-webkit-scrollbar { display: none; }
+.p2-root .p2m-seg { display: inline-flex; flex-wrap: nowrap; gap: 2px; padding: 3px; border-radius: var(--ui-r-pill); background: var(--p2t); }
+.p2-root .p2m-sb { appearance: none; display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; min-height: 32px; padding: 0 13px; border: 0; border-radius: var(--ui-r-pill); background: transparent; color: var(--muted); font-size: var(--fs-13); font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; }
+.p2-root .p2m-sb[aria-pressed="true"] { background: var(--p2on); color: var(--text); box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 14%, transparent); }
+.p2-root .p2m-lbl { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-13); color: var(--muted); max-width: 100%; }
+.p2-root .p2m-sel { min-height: 34px; max-width: min(320px, 70vw); padding: 0 10px; border: 1px solid var(--border-strong, var(--border)); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font-size: var(--fs-14); }
+.p2-root .p2-new { display: inline-block; font-weight: 700; font-size: var(--fs-12); line-height: 1; letter-spacing: .07em; color: var(--gold); background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: var(--ui-r-mark); padding: 3px 6px; text-transform: uppercase; white-space: nowrap; }
+
+/* the i (the same look as Sector Pulse's Phase 2 one, and the site's InfoButton) */
+.p2-root[data-p2="rotation"] .p2-iw { position: relative; display: inline-flex; align-items: center; }
+.p2-root[data-p2="rotation"] .p2-i { appearance: none; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1.5px solid var(--muted); border-radius: 50%; font: italic 700 var(--fs-12)/1 var(--serif); color: var(--muted); margin-left: 6px; background: none; cursor: help; padding: 0; flex: none; text-transform: none; letter-spacing: 0; }
+.p2-root[data-p2="rotation"] .p2-i::before { content: "i"; }
+.p2-root[data-p2="rotation"] .p2-pop { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; width: max-content; max-width: min(280px, 80vw); background: var(--pop-bg, var(--s1)); color: var(--text); border: 1px solid var(--border); border-radius: var(--r-ctl); box-shadow: var(--lift, var(--p2sh)); padding: 8px 11px; font: 400 var(--fs-13)/1.45 var(--sans, Inter, system-ui, sans-serif); text-align: left; white-space: normal; }
+
+/* under the map; My stocks with nothing to draw */
+.p2-root .p2m-note { margin: 6px 0 0; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); }
+.p2-root .p2m-empty { margin: 4px 0 8px; padding: 14px 16px; border: 1px dashed var(--border-strong, var(--border)); border-radius: var(--r-ctl); font-size: var(--fs-14); line-height: 1.5; color: var(--muted); }
+.p2-root .p2m-lk { display: inline-block; min-height: 32px; line-height: 32px; color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }   /* a tap target of 32 px at least, also on desktop */
+
+/* FINDINGS 2 (owner's decision of 9 Dec): the chips' tick is drawn here, not written in their text; the state is the button's aria-pressed */
+.p2-root.p2-ck[data-p2="rotation"] {
+  --p2w: #fff;
+  --p2ck-mine: #1d3f7a;
+}
+.p2-root.p2-ck[data-p2="rotation"] { position: relative; display: inline-block; flex: none; box-sizing: border-box; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--sp-line, var(--border)); background: transparent; }
+.p2-root.p2-ck[data-t="good"] { --p2ck: var(--rp-ag); }
+.p2-root.p2-ck[data-t="watch"] { --p2ck: var(--rp-as); }
+.p2-root.p2-ck[data-t="info"] { --p2ck: var(--rp-bg); }
+.p2-root.p2-ck[data-t="bad"] { --p2ck: var(--rp-bs); }
+.p2-root.p2-ck[data-t="mine"] { --p2ck: var(--p2ck-mine); }
+.p2-root.p2-ck[data-t="path"] { --p2ck: var(--sp-ink, var(--text)); }
+[aria-pressed="true"] > .p2-root.p2-ck[data-p2="rotation"] { background: var(--p2ck); border-color: var(--p2ck); }
+[aria-pressed="true"] > .p2-root.p2-ck[data-p2="rotation"]::after { content: ""; position: absolute; left: 4.6px; top: 1.6px; width: 4px; height: 8px; border: solid var(--p2w); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+/* Map text (the pack's fix for every map view, from the "On the map" row on): ticks and axis titles in the ink colour, names with their 3 px halo (the live map's own, in the card's colour);
+   in the dark theme the four box names in lighter tones */
+html .p2-root.p2-root[data-p2="rotation"] ~ .rp-mapwrap {
+  --p2ink: #1c1a15;
+  --p2q-ag: #0f6b3a;
+  --p2q-as: #8f5400;
+  --p2q-bg: #2f5a9e;
+  --p2q-bs: #a8342b;
+}
+:root:not([data-theme="light"]) .p2-root.p2-root[data-p2="rotation"] ~ .rp-mapwrap {
+  --p2ink: var(--text);
+  --p2q-ag: #7fd6a2;
+  --p2q-as: #e9be6a;
+  --p2q-bg: #9dbaf0;
+  --p2q-bs: #f29a90;
+}
+html .p2-root.p2-root[data-p2="rotation"] ~ .rp-mapwrap .spx-mt { font: 400 var(--fs-12) var(--sans, Inter, system-ui, sans-serif); fill: var(--p2ink); }
+html .p2-root.p2-root[data-p2="rotation"] ~ .rp-mapwrap .spx-mat { font: 600 var(--fs-13) var(--sans, Inter, system-ui, sans-serif); fill: var(--p2ink); }
+html .p2-root.p2-root[data-p2="rotation"] ~ .rp-mapwrap .spx-ml { font: 500 var(--fs-12) var(--sans, Inter, system-ui, sans-serif); fill: var(--p2ink); stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; }
+html .p2-root.p2-root[data-p2="rotation"] ~ .rp-mapwrap .rp-ql-ahead_gaining { fill: var(--p2q-ag); }
+html .p2-root.p2-root[data-p2="rotation"] ~ .rp-mapwrap .rp-ql-ahead_slowing { fill: var(--p2q-as); }
+html .p2-root.p2-root[data-p2="rotation"] ~ .rp-mapwrap .rp-ql-behind_gaining { fill: var(--p2q-bg); }
+html .p2-root.p2-root[data-p2="rotation"] ~ .rp-mapwrap .rp-ql-behind_slipping { fill: var(--p2q-bs); }
+
+@media (max-width: 760px) {
+  .p2-root .p2m-onmap { flex-wrap: wrap; }
+  .p2-root .p2m-track { flex: 1 1 100%; }
+  .p2-root .p2m-sb { min-height: 34px; }
+  .p2-root .p2m-lbl { flex: 1 1 100%; }
+  .p2-root .p2m-sel { flex: 1 1 auto; min-height: 40px; }
+  .p2-root[data-p2="rotation"] .p2-i { width: 24px; height: 24px; }
+  .p2-root .p2m-lk { min-height: 44px; line-height: 44px; }
+}

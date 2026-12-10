@@ -246,6 +246,7 @@ class JobsConfig:
 
 SECTORS_WEIGHT_MB = 450         # measured on a synthetic folder of the real size (docs/SECTORS.md, section 8): the staged job's largest moment was 364 MB (job process + the stage working), 450 leaves a margin for real NSE files having more securities
 BREADTH_WEIGHT_MB = 400        # the sector job's prepare stage (panel memory-mapped + the universe: 268 MB measured, docs/SECTORS.md section 8) plus the counted stocks' prices for two years
+ROTATION_SETS_WEIGHT_MB = 600   # measured on big_fixture.py's real-size folder (2,820 stocks): 459 MB at its peak and 98 s on a busy machine (the industry rotation as the sector job builds it, the four size groups, then 300 one-stock groups at a time); 600 leaves a margin
 FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: set FUND_LOADS_ENABLED=1 in /opt/finlit/.env.aws and restart", wants="1", default="1", forced=True)
 
 
@@ -284,6 +285,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "lab-rsi": "deadline: stops starting Dhan calls after --max-minutes 6 (limit 9: the contract wants 3 minutes of room) and builds the grid from what is stored; stocks not reached keep their candles. Budget: about 27 runs a weekday x 210 F&O stocks, about 5,700 candle calls a day (about 6% of the 90,000 daily cap), at most 1 a second through the shared pacer (intraday.slot share=True); the 09:00 run and the runs after the closing pass make no call",
     "lab-candles": "deadline: stops starting Dhan calls after --max-minutes 6 (limit 10) and keeps what it stored; shares not reached go first next run (the fewest stored sessions, then the oldest last bar). Budget: about 210 calls for the first fill (one 89-day call per F&O share), then about 210 a weekday (one per share, the 19:30 run only for shares the 15:55 run missed), at most 1 a second through the shared pacer (intraday.slot share=True), well inside the 90,000 daily cap",
     "lab-oi-flow": "fixed: at most five option-chain calls (one per index), each in the site-wide chain turn of 3.1 s, an index whose turn is more than 15 s away skipped until the next run; about 20 s (limit 4)",
+    "rotation-sets": "fixed: one pass of the rotation engine on the sector job's cached price panel: the industry rotation (the yardstick), four size groups and every stock with a close as its own group, 300 at a time; no provider calls; an unchanged board ends at once",
     "breadth": "fixed: one pass over the stocks Sector Pulse scans (about 1,300) on the sector job's cached price panel, two years of sessions each, then only the sessions not stored yet are written; no provider calls; an unchanged board ends at once",
     "listing": "fixed: two provider calls for the whole market list; measured about 13 s",
     "lab-scanner": "deadline: no new batch of stocks after --max-minutes 12 (limit 16); what it checked is stored with a 'stopped early after N of M stocks' note; stored candles only; measured 26 s and 229 MB at its peak for 2,300 stocks on one core",
@@ -457,6 +459,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("breadth", ("refresh-breadth",), cls="bulk", priority=16, max_runtime_min=30, weight_mb=BREADTH_WEIGHT_MB, stall_min=20, prerequisites=("sectors",),
             probe="breadth", min_gap_min=30, windows=(W("MORNING", 20),),
             what="Market breadth on Sector Pulse: how many of the stocks the page scans closed above their simple 20/50/200-day averages, rose or fell, made a new 52-week high or low, each session of the past year and by company size (finlit/breadth_job.py; new sessions only, a stored one is never recounted)"),
+        # Phase 2 pack 02 (task #632): Company size and My stocks on the rotation map. The rotation engine run on four size groups and on every stock as a group
+        # of one, against the Industries view's average group, right after each sector build (probe: the board holds a session the tables do not; prerequisite:
+        # never beside a running sector build). A new job: no existing job's schedule, limit or retries changed.
+        Job("rotation-sets", ("refresh-rotation-sets",), cls="bulk", priority=17, max_runtime_min=45, weight_mb=ROTATION_SETS_WEIGHT_MB, stall_min=30,
+            prerequisites=("sectors",), probe="rotation-sets", min_gap_min=30, windows=(W("MORNING", 25),),
+            what="Sector Rotation map, Company size and My stocks: the rotation engine on four company-size groups and on every NSE stock as its own group, against the average group (finlit/rotation_sets_job.py); the website draws a person's portfolio, watchlist or basket from the stored rows"),
         Job("ingest-flagship", ("ingest", "RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK", "SBIN", "ITC", "LT", "BHARTIARTL", "HINDUNILVR"), cls="bulk",
             priority=15, max_runtime_min=30, weight_mb=300, windows=(W("NIGHT", 144),), sla=Sla("hours", 400), boot=True, resumable=True,
             what="the ten flagship companies first (first start: visitors see them before the long load)"),

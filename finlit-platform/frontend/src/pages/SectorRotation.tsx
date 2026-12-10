@@ -49,6 +49,11 @@ import "../styles/sectors-premium-4.4.2.css";   // task #542 (R10): the team's p
 import { showQuery, type Show } from "../lib/sectors";
 import { tw, useShow, useShowWords } from "../lib/groupWords";
 import { rw, rwCards } from "../lib/rotationWords";
+import { useBaskets } from "../lib/query";
+import { dotRadius, dotSub, isSet, listNotes, pageNote, pickFrom, setInsight, setWords, stockAxes, useListSet, useSizeSet, type MapSet, type SetRow } from "../lib/p2rotation";
+import { MapNotes, NoStocks, OnMap, type ListOption } from "../components/p2/rotation/OnMap";
+import type { MapP2 } from "../components/rotation/pack/RotationSimple";
+import type { RotationMap, RotationRow } from "../lib/rotation";
 
 const TITLE = "Sector Rotation";
 const DESC = ("Money moves from one industry to another over months. This page shows which industries are leading the market, which are falling behind, and which are changing places.");   // the page's search description
@@ -172,6 +177,55 @@ function SectorRotationBody() {
   const disclaimer = m ? tw(`Describes past prices of NSE industry groups against the average group; not a forecast and not a recommendation to buy, sell or hold any security. NSE daily data, equal-weighted industry groups, the same counted stocks as Sector Pulse. Data as of ${d ? `${WEEKDAY[d.getUTCDay()]} ${m.date_label ?? m.date}` : m.date}, after the close.`) : "";
   const allName = sectors ? "All sectors" : "All groups";                  // 05 §1: never "19 sectors" for NSE's sectors
   const hover = m ? hoverCard(m, pulse, mine, watchedOnly) : undefined;
+
+  // ---------------------------------------------------------------------------------------------- task #632, Phase 2 pack 02: Company size and My stocks on the map
+  // The "On the map" row appears only when GET /api/rotation?show=size answers with rows (the p2_rotation_sets switch on); otherwise the map is the live map.
+  // Sectors and Industries in it are the header's Show switch (one state, both ways); Company size and My stocks leave the header as it is.
+  const [mapSet, setMapSet] = useState<"size" | "list" | null>(null);
+  const [pickKey, setPickKey] = useState<string | null>(null);
+  const sizeQ = useSizeSet(!!m && view === "simple");
+  const setsOn = isSet(sizeQ.data) && sizeQ.data.rows.length > 0;
+  const basketsQ = useBaskets(setsOn && !!user && mapSet === "list");
+  const lists = wl.lists.filter((l) => l.symbols.length > 0), baskets = basketsQ.data?.baskets ?? [];
+  const options: ListOption[] = [{ key: "portfolio:all", label: "Portfolio · All accounts" }, ...wl.lists.map((l) => ({ key: `watchlist:${l.id}`, label: `Watchlist · ${l.name}` })),
+    ...baskets.map((b) => ({ key: `basket:${b.id}`, label: `Basket · ${b.name}` }))];
+  // Portfolio first (most people ask this first); with no holdings, the first watchlist with stocks, then the first basket
+  const pick = pickKey ?? (heldSyms.length ? "portfolio:all" : lists[0] ? `watchlist:${lists[0].id}` : baskets[0] ? `basket:${baskets[0].id}` : "portfolio:all");
+  const onlyBaskets = heldSyms.length === 0 && lists.length === 0, nothing = onlyBaskets && baskets.length === 0 && !basketsQ.isLoading;
+  const listQ = useListSet(pickFrom(pick), setsOn && !!user && mapSet === "list" && !nothing && !(onlyBaskets && basketsQ.isLoading));   // no holdings or lists: the baskets decide the default first
+  const onMapSet = (k: MapSet) => { if (k === "sectors" || k === "industries") { setMapSet(null); if (k !== show) setShow(k); } else setMapSet(k); };
+  const onHeaderShow = (s2: Show) => { setMapSet(null); setShow(s2); };
+  const asOfOf = (x: { date: string; date_label?: string }) => { const dd = new Date(x.date + "T00:00:00Z"); return `${WEEKDAY[dd.getUTCDay()]} ${x.date_label ?? x.date}`; };
+  let p2: MapP2 | undefined, mapOf: RotationMap | undefined = m, setNote: string | null = null;
+  if (m && setsOn) {
+    const onMap = <OnMap set={mapSet ?? show} onSet={onMapSet} options={user && !nothing ? options : []} pick={pick} onPick={setPickKey} />;   // no lists to choose from: no Show menu, just the one line
+    if (mapSet === "size" && isSet(sizeQ.data)) {
+      const sm = sizeQ.data, w = setWords("size", false);
+      p2 = { onMap, set: { words: w, label: (n) => n, sub: (r) => dotSub(r as SetRow, "size", false), cards: setInsight(sm.rows, "size", (r) => r.name) } };
+      mapOf = sm as unknown as RotationMap;
+      setNote = pageNote(w, asOfOf(sm));
+    } else if (mapSet === "list") {
+      const portfolio = pickFrom(pick).kind === "portfolio", w = setWords("list", portfolio);
+      const lm = isSet(listQ.data) ? listQ.data : null;
+      const label = (n: string) => shortName(n) || n;
+      if (!user) p2 = { onMap, empty: { title: w.title, sub: w.sub, help: w.help, body: <NoStocks signedIn={false} /> } };
+      else if (nothing) p2 = { onMap, empty: { title: w.title, sub: w.sub, help: w.help, body: <NoStocks signedIn /> } };
+      else if (!lm) p2 = { onMap, empty: { title: w.title, sub: w.sub, help: w.help, body: <NoStocks signedIn why={listQ.isError ? "Your stocks could not be read just now. Try again in a minute." : "Working out where your stocks stand…"} /> } };
+      else if (!lm.rows.length) p2 = { onMap, empty: { title: w.title, sub: w.sub, help: w.help, body: <><NoStocks signedIn why={lm.list?.companies ? "None of the stocks in this list has enough price history for the map yet. Choose another list in Show." : portfolio ? undefined : "This list has no stocks yet. Choose another list in Show."} /><MapNotes lines={listNotes(lm, portfolio)} /></> } };
+      else {
+        p2 = { onMap, set: {
+          words: w, label, sub: (r) => dotSub(r as SetRow, "list", portfolio), radius: portfolio ? (r) => dotRadius((r as SetRow).weight_pct) : undefined,
+          axes: (pts) => stockAxes(pts.flatMap((q) => [q.x, ...q.path.map((z) => z[0])]), pts.flatMap((q) => [q.y, ...q.path.map((z) => z[1])])),
+          href: (r: RotationRow) => ((r as SetRow).symbol ? `/stocks/${encodeURIComponent((r as SetRow).symbol!)}` : null),
+          cards: setInsight(lm.rows, "list", (r) => label(r.name)), notes: <MapNotes lines={listNotes(lm, portfolio)} />,
+        } };
+        mapOf = lm as unknown as RotationMap;
+      }
+      if (lm) setNote = pageNote(w, asOfOf(lm));
+    } else p2 = { onMap };
+  }
+  const mapKey = mapSet ? `${mapSet}:${mapSet === "list" ? pick : ""}` : "live";
+  const shownDisclaimer = setNote && allTab === "map" && view === "simple" ? setNote : disclaimer;
   const bell = (r: { slug: string; name: string }) => <AlertBell slug={r.slug} name={short(r.name)} compact />;
   const more = m ? <MoreMenu ask={ask} onAsked={() => setAsk(null)} items={[
     { key: "guide", label: "How to read and use this page", content: <RotationGuide inPanel ranked={nRanked} yardstick={sectors ? indRot.data?.rows.length ?? null : m.rows.length} sectors={sectors} /> },
@@ -218,7 +272,7 @@ function SectorRotationBody() {
 
   return (
     <SpxHeads.Provider value={true}><div ref={pageRef} className={"wrap sx sp rp sx-new r49" + (m && view === "full" ? " spx-fullbar-on" : "")} data-testid="sector-rotation">
-      <PackHead page="rotation" title={TITLE} desc={rw(HEAD_DESC)} meta={meta} view={view} onView={setView} industries={m?.rows ?? []} show={show} onShow={setShow} findHint={sectors ? "A sector, e.g. Healthcare" : "An industry, e.g. Banks"} side={null} more={more} />
+      <PackHead page="rotation" title={TITLE} desc={rw(HEAD_DESC)} meta={meta} view={view} onView={setView} industries={m?.rows ?? []} show={show} onShow={setsOn ? onHeaderShow : setShow} findHint={sectors ? "A sector, e.g. Healthcare" : "An industry, e.g. Banks"} side={null} more={more} />
       {pending && show === "industries" && <p className="sp-note sp-pending">{pending}</p>}
       {(q.isLoading || !ready) && <div className="sx-skel sp-sec" role="status" aria-label="Loading the rotation readings" />}
       {q.isError && <div className="sp-sec"><Blank title={sectors ? "The Sectors view is not available right now" : "Sector Rotation is not available right now"} reason={failureText(q.error)}>
@@ -230,7 +284,7 @@ function SectorRotationBody() {
         <Step {...sp} id="all"><div className="sx-box" data-box="all" id="sx-all">
           <TabGroup inHead className="sx-bar" title={allName} noun="ways to look" hint="press one" label={allName} next={false} value={allTab} onChange={setAllTab} views={[
             { key: "four", label: "Four boxes", content: <FourBoxes m={m} mine={mine} wal={wal} /> },
-            { key: "map", label: "Map", content: <MapRot m={m} mine={mine} pulse={pulse} watched={watchedOnly} cards={1} hover={hover} /> },
+            { key: "map", label: "Map", content: p2 ? <MapRot key={mapKey} m={mapOf ?? m} mine={mine} pulse={pulse} watched={watchedOnly} cards={1} hover={hover} p2={p2} /> : <MapRot m={m} mine={mine} pulse={pulse} watched={watchedOnly} cards={1} hover={hover} /> },
             { key: "ahead", label: "Who is ahead", content: <AheadRot m={m} cards={2} wal={wal} /> },
             { key: "moves", label: "Rank moves", content: <RankMovesRot m={m} mine={mine} cards={1} wal={wal} /> },
           ]} />
@@ -262,7 +316,7 @@ function SectorRotationBody() {
           ]} />
         </div>
       </>}
-      {m && <p className="sp-disclaimer">{disclaimer}</p>}
+      {m && <p className="sp-disclaimer">{shownDisclaimer}</p>}
     </div></SpxHeads.Provider>
   );
 }

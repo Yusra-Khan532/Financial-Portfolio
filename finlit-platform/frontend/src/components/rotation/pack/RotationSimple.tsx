@@ -17,6 +17,7 @@ import { gl, wordsShow } from "../../../lib/groupWords";
 import { changedLead, noun, onPulse, type OnPulse } from "../../../lib/rotation449";
 import { Wallet } from "./Rotation449";
 import { rw, rwCards } from "../../../lib/rotationWords";
+import type { Axes } from "../../../lib/p2rotation";
 
 export const BOX_COLOUR: Record<Box, string> = { ahead_gaining: "#0F6B3A", ahead_slowing: "#8F5400", behind_gaining: "#2F5A9E", behind_slipping: "#A8342B" };   // the pack's dot colours
 const Yours = () => <Wallet />;   // task #449 (04 §1): the wallet mark, "in your portfolio", in place of the YOURS tag
@@ -37,22 +38,34 @@ function RankLine({ r, w = 100, h = 28 }: { r: RotationRow; w?: number; h?: numb
 export { RankLine };
 // ------------------------------------------------------------------------------------------------ The map
 /** One dot of the Rotation map: where it sits (6-month and last-month figures against the average group), its box, rank and 8-week path. */
-export type RotPt = { slug: string; name: string; x: number; y: number; box: Box; rank: number | null; of: number; mine: boolean; path: [number, number][] };
+export type RotPt = { slug: string; name: string; x: number; y: number; box: Box; rank: number | null; of: number; mine: boolean; path: [number, number][]; r?: number };
 /** Task #537 (dev pack 47 J6): the Rotation map drawn at its box's real width. Axes fitted to the dots and paths (±5 % steps across, ±2.5 % up and down), a grid,
  *  the four boxes' names in their corners, names placed beside the dots without overlapping (mine first, then by rank; a name with no free place is left off). */
-export function rotMapLayout(pts: RotPt[], w: number, names: boolean, family?: string) {
+/** Task #632: fixed round ticks across a narrow box: every 2nd (4th…) step while two labels would sit closer than 44 px, keeping 0 and the ends. */
+function thinTicks(t: number[], len: number): number[] {
+  if (t.length < 3) return t;
+  const step = t[1] - t[0];
+  let k = 1;
+  while (len / ((t.length - 1) / k) < 44 && k < t.length) k *= 2;
+  if (k === 1) return t;
+  return t.includes(0) ? t.filter((v) => Math.round(v / step) % k === 0) : t.filter((_, i) => i === 0 || i === t.length - 1);
+}
+export function rotMapLayout(pts: RotPt[], w: number, names: boolean, family?: string, axes?: Axes, label: (name: string) => string = short) {
   const narrow = w < 640, L = narrow ? 40 : 52, R = 14, T = 30, B = 46;
   const H = Math.round(Math.max(narrow ? 320 : 380, Math.min(520, w * 0.42))), pw = w - L - R, ph = H - T - B;
   const allx = [0, ...pts.flatMap((p) => [p.x, ...p.path.map((q) => q[0])])], ally = [0, ...pts.flatMap((p) => [p.y, ...p.path.map((q) => q[1])])];
-  const xm = Math.max(10, Math.ceil((Math.max(...allx.map(Math.abs)) + 1.5) / 5) * 5), ym = Math.max(2.5, Math.ceil((Math.max(...ally.map(Math.abs)) + 0.6) / 2.5) * 2.5);
-  const sx = (v: number) => L + ((v + xm) / (2 * xm)) * pw, sy = (v: number) => T + ((ym - v) / (2 * ym)) * ph;
+  const xm = axes ? axes.xm : Math.max(10, Math.ceil((Math.max(...allx.map(Math.abs)) + 1.5) / 5) * 5), ym = axes ? axes.ym : Math.max(2.5, Math.ceil((Math.max(...ally.map(Math.abs)) + 0.6) / 2.5) * 2.5);
+  // task #632 (Phase 2 pack 02, stocks): with fixed axes a dot outside them sits on the edge
+  const cx = (v: number) => (axes ? Math.max(-xm, Math.min(xm, v)) : v), cy = (v: number) => (axes ? Math.max(-ym, Math.min(ym, v)) : v);
+  const sx = (v: number) => L + ((cx(v) + xm) / (2 * xm)) * pw, sy = (v: number) => T + ((ym - cy(v)) / (2 * ym)) * ph;
   let xstep = xm > 20 ? 10 : 5;
   while (pw / ((2 * xm) / xstep) < 44) xstep *= 2;   // a narrow box: fewer ticks, so their labels never touch
   let ystep = ym > 5 ? 2.5 : ym > 2.5 ? 1 : 0.5;
   if (ym / ystep > 8) ystep = 2.5;
-  const xTicks: number[] = [], yTicks: number[] = [];
+  let xTicks: number[] = [], yTicks: number[] = [];
   for (let v = -xm; v <= xm + 1e-9; v += xstep) xTicks.push(+v.toFixed(2));
   for (let v = -ym; v <= ym + 1e-9; v += ystep) yTicks.push(+v.toFixed(2));
+  if (axes) { xTicks = thinTicks(axes.xTicks, pw); yTicks = axes.yTicks; }   // a narrow box: every other round step, so the labels never touch
   const taken: Box2[] = [], ql: { box: Box; text: string; lines: string[]; x: number; y: number; anchor: "start" | "end" }[] = [];
   const Q: [Box, number, number, "start" | "end"][] = [["behind_gaining", L + 8, T + 17, "start"], ["ahead_gaining", L + pw - 8, T + 17, "end"], ["behind_slipping", L + 8, T + ph - 9, "start"], ["ahead_slowing", L + pw - 8, T + ph - 9, "end"]];
   // a box's name goes on two lines when one would run into the next box's name (a narrow map)
@@ -65,14 +78,30 @@ export function rotMapLayout(pts: RotPt[], w: number, names: boolean, family?: s
     lines.forEach((l, i) => { const qw = textW(l, 600, family); taken.push({ x: a === "end" ? x - qw : x, y: top + 14 * i - 12, w: qw, h: 16 }); });
   }
   const r = 6, dots = pts.map((p) => ({ ...p, cx: sx(p.x), cy: sy(p.y) }));
-  for (const d of dots) taken.push({ x: d.cx - r - 3, y: d.cy - r - 3, w: 2 * r + 6, h: 2 * r + 6 });
+  for (const d of dots) { const rr = d.r ?? r; taken.push({ x: d.cx - rr - 3, y: d.cy - rr - 3, w: 2 * rr + 6, h: 2 * rr + 6 }); }
   const order = [...dots].sort((a, b) => Number(b.mine) - Number(a.mine) || (a.rank ?? 999) - (b.rank ?? 999));
-  const placed = names ? placeNames(order.map((d) => ({ id: d.slug, text: short(d.name), cx: d.cx, cy: d.cy, strong: d.mine })), r + 1, { left: L, right: L + pw, top: T, bottom: T + ph }, taken, family) : { labels: [], hidden: 0 };
+  const placed = names ? placeNames(order.map((d) => ({ id: d.slug, text: label(d.name), cx: d.cx, cy: d.cy, strong: d.mine })), Math.max(r, ...dots.map((d) => d.r ?? r)) + 1, { left: L, right: L + pw, top: T, bottom: T + ph }, taken, family) : { labels: [], hidden: 0 };
   return { w, H, L, T, pw, ph, xm, ym, r, sx, sy, x0: sx(0), y0: sy(0), xTicks, yTicks, ql, dots, labels: placed.labels, hidden: placed.hidden };
 }
 const sgnPc = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${+Math.abs(v).toFixed(1)}%`;
-export function MapRot({ m, mine, pulse, watched, cards = 99, hover }: { m: RotationMap; mine: Set<string>; pulse?: Map<string, GroupRow>; watched?: Set<string>; cards?: number; hover?: (slug: string) => ReactNode }) {
-  const rows = useMemo(() => ranked(m), [m]);
+/** Task #632 (Phase 2 pack 02, switch p2_rotation_sets): what the map takes when the switch is on. `onMap` is the "On the map" row, drawn between the sub-line
+ *  and the box chips; with it the chips draw their tick by CSS (state in aria-pressed, no "✓" in their text: FINDINGS 2). `set` draws a new set (Company size or
+ *  My stocks) with the same boxes, colours, paths, Play and slider: its own words, no Ring chip, every row a dot, optional fixed axes and dot sizes. Without
+ *  `p2` the map is exactly the live map. */
+export type MapP2 = {
+  onMap: ReactNode;
+  set?: {
+    words: { title: string; sub: string; help: string; aria: string; noun: string; plural: string };
+    label: (name: string) => string; sub: (r: RotationRow) => string; radius?: (r: RotationRow) => number | undefined;
+    axes?: (pts: RotPt[]) => Axes; href?: (r: RotationRow) => string | null; cards: Card[]; notes?: ReactNode;
+  };
+  empty?: { title: string; sub: string; help: string; body: ReactNode };
+};
+/** The chip's tick, drawn by CSS (styles/p2-rotation.css): a filled circle with a white tick when on, an empty circle when off. */
+const P2Tick = ({ tone }: { tone: string }) => <span className="p2-root p2-ck" data-p2="rotation" data-t={tone} aria-hidden="true" />;
+export function MapRot({ m, mine, pulse, watched, cards = 99, hover, p2 }: { m: RotationMap; mine: Set<string>; pulse?: Map<string, GroupRow>; watched?: Set<string>; cards?: number; hover?: (slug: string) => ReactNode; p2?: MapP2 }) {
+  const set = p2?.set;
+  const rows = useMemo(() => (set ? m.rows : ranked(m)), [m, set]);
   const [on, setOn] = useState<Record<Box, boolean>>({ ahead_gaining: true, ahead_slowing: true, behind_gaining: true, behind_slipping: true });
   const [ring, setRing] = useState(true), [paths, setPaths] = useState(false);
   // task #332, playback: 8 weekly closes (the 8-week paths' weeks); the slider opens on the latest close; labels hide while it is off the latest week
@@ -91,35 +120,48 @@ export function MapRot({ m, mine, pulse, watched, cards = 99, hover }: { m: Rota
   // second polish pass 1: pressing a dot (or Enter on it) still opens the sector's or industry's page
   const navigate = useNavigate();
   void pulse; void watched; void hover;   // J6: the map's own hover card (name, box and rank, the two figures, in your portfolio) replaces the page's card
+  const byslug = new Map(rows.map((r) => [r.slug, r]));
   const pts: RotPt[] = rows.filter((r) => on[r.corner as Box]).map((r) => {
     const f = atLast ? null : frame?.dots[r.slug];
     if (!atLast && !f) return null;                                          // no reading at that weekly close
     const x = f ? f.strength : r.strength_pts ?? 0, y = f ? f.change : r.change_pts ?? 0, box = ((f ? f.corner : r.corner) as Box) in BOX ? ((f ? f.corner : r.corner) as Box) : (r.corner as Box);
     const path: [number, number][] = paths ? [...r.tail.slice(-8).filter((p) => p.strength != null && p.change != null).map((p) => [p.strength as number, p.change as number] as [number, number]), [x, y]] : [];
-    return { slug: r.slug, name: r.name, x, y, box, rank: r.rank, of: r.ranked, mine: ring && mine.has(r.slug), path };
+    const pt: RotPt = { slug: r.slug, name: r.name, x, y, box, rank: r.rank, of: r.ranked, mine: !set && ring && mine.has(r.slug), path };
+    const rad = set?.radius?.(r);
+    if (rad != null) pt.r = rad;
+    return pt;
   }).filter((p): p is RotPt => !!p);
   const family = boxEl && typeof getComputedStyle === "function" ? getComputedStyle(boxEl).fontFamily || undefined : undefined;
-  const g = rotMapLayout(pts, W, atLast, family);
+  const g = set ? rotMapLayout(pts, W, atLast, family, set.axes?.(pts), set.label) : rotMapLayout(pts, W, atLast, family);
   const f1 = (n: number) => n.toFixed(1);
   const count = (b: Box) => rows.filter((r) => r.corner === b).length;
   const cur = tip ? g.dots.find((d) => d.slug === tip) : undefined;
   const tipAt = cur ? { left: cur.cx + 14 + 250 > W ? Math.max(0, cur.cx - 14 - 250) : cur.cx + 14, top: Math.max(0, cur.cy - 50) } : null;
+  const tick = (tone: string) => (p2 ? <P2Tick tone={tone} /> : <span className="rp-tick" aria-hidden="true">✓</span>);
+  const words = set?.words;
+  if (p2?.empty) return (
+    <Section id="rp-map" title={p2.empty.title} help={p2.empty.help} sub={p2.empty.sub}>
+      {p2.onMap}
+      {p2.empty.body}
+    </Section>
+  );
   return (
-    <Section id="rp-map" title={rw("The map: where every industry stands")}
-      help={rw("The map. Each dot is an industry. Across: how far it is ahead of or behind the average group over 6 months. Up: whether it has been gaining on the average group over the last month. The four boxes are the four parts of the map. Right of the middle line: ahead of the average group over 6 months. Above the middle line: gaining on it over the last month. So the top-right box holds the leaders still pulling ahead; bottom-left, the laggards still falling back. A path is the route over the last 8 weeks; industries usually move round the boxes clockwise: up-left, up-right, down-right, down-left. Point at a dot for its name and rank; the buttons above the map hide or show each box.")}
-      sub={rw("Each dot is an industry. Choose which boxes to show.")}>
+    <Section id="rp-map" title={words ? words.title : rw("The map: where every industry stands")}
+      help={words ? words.help : rw("The map. Each dot is an industry. Across: how far it is ahead of or behind the average group over 6 months. Up: whether it has been gaining on the average group over the last month. The four boxes are the four parts of the map. Right of the middle line: ahead of the average group over 6 months. Above the middle line: gaining on it over the last month. So the top-right box holds the leaders still pulling ahead; bottom-left, the laggards still falling back. A path is the route over the last 8 weeks; industries usually move round the boxes clockwise: up-left, up-right, down-right, down-left. Point at a dot for its name and rank; the buttons above the map hide or show each box.")}
+      sub={words ? words.sub : rw("Each dot is an industry. Choose which boxes to show.")}>
+      {p2?.onMap}
       <div className="rp-toggles" role="group" aria-label="What the map shows">
-        {BOXES.map((b) => <button key={b} type="button" className={"rp-tg rp-tg-" + BOX[b].tone + (on[b] ? " on" : "")} aria-pressed={on[b]} onClick={() => setOn({ ...on, [b]: !on[b] })}><span className="rp-tick" aria-hidden="true">✓</span>{BOX[b].word}<span className="r49-tn"> {count(b)}</span></button>)}
+        {BOXES.map((b) => <button key={b} type="button" className={"rp-tg rp-tg-" + BOX[b].tone + (on[b] ? " on" : "")} aria-pressed={on[b]} onClick={() => setOn({ ...on, [b]: !on[b] })}>{tick(BOX[b].tone)}{BOX[b].word}<span className="r49-tn"> {count(b)}</span></button>)}
         <span className="rp-sep" aria-hidden="true" />
-        <button type="button" className={"rp-tg rp-tg-mine" + (ring ? " on" : "")} aria-pressed={ring} onClick={() => setRing(!ring)}><span className="rp-tick" aria-hidden="true">✓</span>{rw("Ring my industries")}</button>
-        <button type="button" className={"rp-tg rp-tg-path" + (paths ? " on" : "")} aria-pressed={paths} onClick={() => setPaths(!paths)}><span className="rp-tick" aria-hidden="true">✓</span>Show 8-week paths</button>
+        {!set && <button type="button" className={"rp-tg rp-tg-mine" + (ring ? " on" : "")} aria-pressed={ring} onClick={() => setRing(!ring)}>{tick("mine")}{rw("Ring my industries")}</button>}
+        <button type="button" className={"rp-tg rp-tg-path" + (paths ? " on" : "")} aria-pressed={paths} onClick={() => setPaths(!paths)}>{tick("path")}Show 8-week paths</button>
       </div>
       <div className="rp-mapwrap spx-rmapw">
         <div className="rp-mapbox" role="region" aria-label="the map">
           <div className="spx-map9 spx-rmap9">
             <div className="spx-map9-c" ref={boxRef}>
               <svg className="spx-map9-svg" width={g.w} height={g.H} viewBox={`0 0 ${g.w} ${g.H}`} role="group" data-testid="rot-map"
-                aria-label={rw("Each dot is an industry: across, how it did against the average group over 6 months; up, over the last month") + (atLast ? "" : `, at the close of ${frame?.label ?? ""}`)}>
+                aria-label={(words ? words.aria : rw("Each dot is an industry: across, how it did against the average group over 6 months; up, over the last month")) + (atLast ? "" : `, at the close of ${frame?.label ?? ""}`)}>
                 <rect className="rp-q rp-q-behind_gaining" x={g.L} y={g.T} width={f1(g.x0 - g.L)} height={f1(g.y0 - g.T)} />
                 <rect className="rp-q rp-q-ahead_gaining" x={f1(g.x0)} y={g.T} width={f1(g.L + g.pw - g.x0)} height={f1(g.y0 - g.T)} />
                 <rect className="rp-q rp-q-behind_slipping" x={g.L} y={f1(g.y0)} width={f1(g.x0 - g.L)} height={f1(g.T + g.ph - g.y0)} />
@@ -134,34 +176,50 @@ export function MapRot({ m, mine, pulse, watched, cards = 99, hover }: { m: Rota
                 {g.ql.map((q) => <text key={q.box} className={"rp-ql rp-ql-" + q.box + " spx-rql"} x={q.x} y={q.y} textAnchor={q.anchor} aria-label={q.lines.length > 1 ? q.text : undefined}>{q.lines.length > 1 ? q.lines.map((l, i) => <tspan key={i} x={q.x} dy={i ? 14 : 0}>{l}</tspan>) : q.text}</text>)}
                 {g.dots.filter((d) => d.path.length > 1).map((d) => <path key={"p" + d.slug} className="spx-rpath" d={d.path.map((q, i) => `${i ? "L" : "M"}${f1(g.sx(q[0]))} ${f1(g.sy(q[1]))}`).join("")} style={{ stroke: BOX_COLOUR[d.box] }} />)}
                 {g.labels.map((l) => <text key={"l" + l.id} className={"spx-ml" + (l.strong ? " is-mine" : "") + (tip === l.id ? " is-on" : "")} x={f1(l.x)} y={f1(l.y)} textAnchor={l.anchor}>{l.text}</text>)}
-                {[...g.dots].sort((a, b) => Number(a.mine) - Number(b.mine)).map((d) => (
+                {[...g.dots].sort((a, b) => Number(a.mine) - Number(b.mine)).map((d) => {
+                  if (set) {
+                    const r = byslug.get(d.slug)!, href = set.href?.(r) ?? null, rr = d.r ?? g.r;
+                    const label = `${set.label(d.name)}: ${BOX[d.box].word}, ${set.sub(r) ? set.sub(r) + ", " : ""}${pc(d.x)} over 6 months, ${pc(d.y)} over the last month`;
+                    const ev = { onMouseEnter: () => setTip(d.slug), onMouseLeave: () => setTip(null), onFocus: () => setTip(d.slug), onBlur: () => setTip(null) };
+                    const inner = <><circle className="spx-md-hit" cx={f1(d.cx)} cy={f1(d.cy)} r={Math.max(12, rr + 2)} /><circle className="spx-md-d" cx={f1(d.cx)} cy={f1(d.cy)} r={f1(rr)} style={{ fill: BOX_COLOUR[d.box] }} /></>;
+                    return href
+                      ? <a key={d.slug} className={"spx-md" + (tip === d.slug ? " is-on" : "")} href={href} data-slug={d.slug} data-box={BOX[d.box].word} aria-label={"Open " + label} onClick={(e) => { e.preventDefault(); navigate(href); }} {...ev}>{inner}</a>
+                      : <g key={d.slug} className={"spx-md" + (tip === d.slug ? " is-on" : "")} data-slug={d.slug} data-box={BOX[d.box].word} tabIndex={0} role="img" aria-label={label} {...ev}>{inner}</g>;
+                  }
+                  return (
                   <a key={d.slug} className={"spx-md" + (d.mine ? " is-mine" : "") + (tip === d.slug ? " is-on" : "")} href={gl(d.slug)} data-slug={d.slug} data-box={BOX[d.box].word}
                     aria-label={`Open ${short(d.name)}: ${BOX[d.box].word}, rank ${d.rank ?? "–"} of ${d.of}, ${pc(d.x)} over 6 months, ${pc(d.y)} over the last month${mine.has(d.slug) ? ", in your portfolio" : ""}`}
                     onClick={(e) => { e.preventDefault(); navigate(gl(d.slug)); }} onMouseEnter={() => setTip(d.slug)} onMouseLeave={() => setTip(null)} onFocus={() => setTip(d.slug)} onBlur={() => setTip(null)}>
                     <circle className="spx-md-hit" cx={f1(d.cx)} cy={f1(d.cy)} r={12} />
                     {d.mine && <circle className="spx-md-ring sx-mdot" cx={f1(d.cx)} cy={f1(d.cy)} r={g.r + 3.5} />}
                     <circle className="spx-md-d" cx={f1(d.cx)} cy={f1(d.cy)} r={g.r} style={{ fill: BOX_COLOUR[d.box] }} />
-                  </a>))}
+                  </a>);
+                })}
               </svg>
             </div>
-            {cur && tipAt && <div className="spx-map9-tip" role="tooltip" style={tipAt}>
+            {cur && tipAt && (set ? <div className="spx-map9-tip" role="tooltip" style={tipAt}>
+              <b>{set.label(cur.name)}</b>{set.sub(byslug.get(cur.slug)!) && <span>{set.sub(byslug.get(cur.slug)!)}</span>}
+              <span className="spx-mtip-st"><i className="spx-sw" style={{ background: BOX_COLOUR[cur.box] }} aria-hidden="true" />{BOX[cur.box].word}</span>
+              <span>{sgnPc(cur.x)} against the average over 6 months</span><span>{sgnPc(cur.y)} over the last month</span></div>
+              : <div className="spx-map9-tip" role="tooltip" style={tipAt}>
               <b>{short(cur.name)}</b><span className="spx-mtip-st"><i className="spx-sw" style={{ background: BOX_COLOUR[cur.box] }} aria-hidden="true" />{BOX[cur.box].word} · Rank {cur.rank ?? "–"} of {cur.of}</span>
               <span>{sgnPc(cur.x)} against the average over 6 months</span><span>{sgnPc(cur.y)} over the last month</span>
-              {mine.has(cur.slug) && <span className="spx-mtip-me">In your portfolio</span>}</div>}
+              {mine.has(cur.slug) && <span className="spx-mtip-me">In your portfolio</span>}</div>)}
             {g.hidden > 0 && <p className="spx-map9-note">{leftOff(g.hidden)}</p>}
           </div>
+          {set?.notes}
         </div>
         <aside className="rp-howmap spx-howmap-l">
-          <p className="spx-mk-a"><b>→</b> ahead of the average over 6 months <b>↑</b> gaining on it over the last month <b>↻</b> {rw("industries usually go round clockwise")}</p>
+          <p className="spx-mk-a"><b>→</b> ahead of the average over 6 months <b>↑</b> gaining on it over the last month <b>↻</b> {words ? `${words.plural} usually go round clockwise` : rw("industries usually go round clockwise")}</p>
         </aside>
       </div>
       {frames.length > 1 && <div className="sx-play">
         <button type="button" className="sx-pb" aria-label={playing ? "Pause" : "Play the weeks"} onClick={() => { if (!playing && atLast) setWk(0); setPlaying(!playing); }}>{playing ? "❚❚ Pause" : "▶ Play"}</button>
         <label>Week <input type="range" min={0} max={lastF} step={1} value={wk} aria-valuetext={frame?.label} onChange={(e) => { setPlaying(false); setWk(Number(e.target.value)); }} /></label>
         <b className="sx-pd" aria-live="polite">{frame?.label}</b>
-        <span className="sx-pn">{rw(`Drag to see where every industry stood at each of the last ${frames.length} weekly closes.`)}{!atLast && " Names come back at the latest week."}</span>
+        <span className="sx-pn">{words ? `Drag to see where every ${words.noun} stood at each of the last ${frames.length} weekly closes.` : rw(`Drag to see where every industry stood at each of the last ${frames.length} weekly closes.`)}{!atLast && " Names come back at the latest week."}</span>
       </div>}
-      <Cards items={rwCards(mapCards(m).slice(0, cards))} />
+      <Cards items={set ? set.cards : rwCards(mapCards(m).slice(0, cards))} />
     </Section>
   );
 }
