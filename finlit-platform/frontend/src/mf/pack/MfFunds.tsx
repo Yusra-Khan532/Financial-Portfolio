@@ -21,6 +21,7 @@ import { keyOf } from "../../lib/mfBook";
 import { betaRangeWord } from "../../portfolio/shared/words";   // task #389: the range names by their key (file 32, Risk 1)
 import { partLine } from "../../lib/mfScore";   // task #403: one wording for the Score parts everywhere
 import "./task403.css";
+import { XIRR_HOW, XIRR_TIP, XirrCell } from "./MfXirr";   // task #629: each fund's XIRR, worked out by the server
 import { afterDot } from "../../lib/dots";
 
 export type FundsView = "overview" | "returns" | "risk" | "type";
@@ -99,7 +100,8 @@ function Frame({ label, children }: { label: string; children: ReactNode }) {
   return <FrozenTable label={label} pinBelow=".ptk-frow.stuck, .ptk-bar:not(.away)" pinWatch=".ptk-bar, .ptk-frow" className="mff-frz">{children}</FrozenTable>;
 }
 
-export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, after }: { hs: Holding[]; rk: MfRisk | undefined; sp: MfSpread | undefined; actions: (h: Holding) => ReactNode; listLabel: string | null; lots?: LotsProps;
+export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, after, busy }: { hs: Holding[]; rk: MfRisk | undefined; sp: MfSpread | undefined; actions: (h: Holding) => ReactNode; listLabel: string | null; lots?: LotsProps;
+  /** task #629: a fund whose change is being saved (its XIRR reads "Working out…" until the server's new figure is back) */ busy?: (h: Holding) => boolean;
   /** task #275 (change 11): inside the long table the filter row takes the view bar's place, with the picker, the views and Sections ▾ first */ stuck?: boolean; lead?: ReactNode;
   /** task #389: what sits after the table inside the section (Sold) */ after?: ReactNode }) {
   const [capOpen, setCapOpen] = useState(false);
@@ -132,6 +134,8 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
     COLS.overview = [COLS.overview[0], COLS.overview[1], { k: "qty", label: "Units", num: true, get: (h) => f(h).a?.qty ?? null }, { k: "avg", label: "Avg buy NAV", num: true, get: (h) => f(h).a?.avg ?? null },
       { k: "invested", label: "Invested", num: true, get: (h) => f(h).a?.invested ?? null }, { k: "price", label: "Latest NAV", num: true, get: (h) => h.nav },
       { k: "now", label: "Value now", num: true, get: (h) => f(h).now }, { k: "gain", label: "₹", num: true, get: (h) => f(h).gain }, { k: "gainPct", label: "%", num: true, get: (h) => f(h).gainPct },
+      // task #629: the fund's XIRR, after Gain or loss (the server's figure for the account picked)
+      { k: "xirr", label: "XIRR", num: true, hint: "a year, on your dated buys", help: [XIRR_TIP, XIRR_HOW], get: (h) => h.xirr },
       ...COLS.overview.slice(3)];
   }
   const cols = COLS[view];
@@ -160,13 +164,13 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
   const overviewRow = (h: Holding) => { const s = h.score; const row = (
     <tr key={h.id} className={TONE(s.label) === "b" ? "mff-weak" : undefined}>{fundCell(h, true)}
       {catCell(h, true)}
-      {lots ? <HoldingRowCells p={lots} symbol={keyOf(h.id)} priceCell={navCell(h, "r x-c2 x-gs cg-h")} changeCell={null} /> : navCell(h)}
+      {lots ? <><HoldingRowCells p={lots} symbol={keyOf(h.id)} priceCell={navCell(h, "r x-c2 x-gs cg-h")} changeCell={null} /><XirrCell h={h} busy={busy?.(h)} /></> : navCell(h)}
       <td className="mff-sc mff-div">{s.final == null ? <span className="sp-note" title={s.reason || undefined}>{STATUS(s.status) || "No score"}</span> : <FundScoreBadge score={s.final} label={s.label} size="sm" />}</td>
       {PARTS.map(([k], i) => <td key={k} className={"c" + (i === 0 ? " mff-div" : "")}>{s.parts ? <Word w={s.words?.[k] ?? null} n={s.parts[k]} /> : "–"}</td>)}
       <td className="mff-st mff-div">{s.status ? <span className={"mff-status " + (s.status === "RATED" ? "g" : "m")}>{STATUS(s.status)}</span> : "–"}
         {s.rank && <small className="mfp-sub">{s.rank.rank} of {s.rank.of} in category</small>}{s.inherited && <small className="mfp-sub">Growth plan's score</small>}</td>
       </tr>);
-    return lots ? [row, lots.open.has(keyOf(h.id)) && <LotRows key={h.id + ":lots"} p={lots} symbol={keyOf(h.id)} lead={2} rest={6} />] : row; };
+    return lots ? [row, lots.open.has(keyOf(h.id)) && <LotRows key={h.id + ":lots"} p={lots} symbol={keyOf(h.id)} lead={2} rest={7} />] : row; };
   const avg = (xs: (number | null | undefined)[]) => { const v = xs.filter((x): x is number => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
   const listAvg = avg(hs.map((h) => h.score.final)), labelOf = () => listLabel;
   const risk = rk?.own?.list;
@@ -183,11 +187,11 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
       {/* task #389 (developer file 40 v4, M2 / SHARED.md F4): every column group has its line, as Score parts has: Mutual Fund Score and Score had none
           (check-tables.js "lines"); the group heading, the column heading and the body column each carry mff-div */}
       {view === "overview" && <Frame label="your funds"><table className={"sp-tb mff-t kit-grid" + (lots ? " x-grp" : "")}>
-        <thead><tr className="mff-groups">{lots ? <><th colSpan={2} /><GroupBand mf /></> : <th colSpan={3} />}<th className="mff-gh mff-div">Mutual Fund Score</th><th colSpan={4} className="mff-gh mff-div">Score parts<Tip text="Each part of the Mutual Fund Score against funds in the same category: performance, risk, cost and quality." how="Strong, Fair or Weak, with the part's number under it. Higher is better on all four: a strong Risk part means a calmer ride, smaller falls; a strong Cost part means lower costs." label="About “Score parts”" /></th><th className="mff-gh mff-div">Score</th><th /></tr>
-          {lots ? <tr>{cols.slice(0, 2).map((c) => th(c))}<HoldingHeads mf sortHead={(id, _l, cls) => th(cols.find((c) => c.k === id)!, cls)} />{th(cols[9], "mff-sc mff-div")}{cols.slice(10, 14).map((c, i) => th(c, "c" + (i === 0 ? " mff-div" : "")))}{th(cols[14], "mff-div")}</tr>
+        <thead><tr className="mff-groups">{lots ? <><th colSpan={2} /><GroupBand mf /><th className="mff-gh mff-div mfx-g">Your return</th></> : <th colSpan={3} />}<th className="mff-gh mff-div">Mutual Fund Score</th><th colSpan={4} className="mff-gh mff-div">Score parts<Tip text="Each part of the Mutual Fund Score against funds in the same category: performance, risk, cost and quality." how="Strong, Fair or Weak, with the part's number under it. Higher is better on all four: a strong Risk part means a calmer ride, smaller falls; a strong Cost part means lower costs." label="About “Score parts”" /></th><th className="mff-gh mff-div">Score</th><th /></tr>
+          {lots ? <tr>{cols.slice(0, 2).map((c) => th(c))}<HoldingHeads mf sortHead={(id, _l, cls) => th(cols.find((c) => c.k === id)!, cls)} />{th(cols[9], "mfx-h mff-div")}{th(cols[10], "mff-sc mff-div")}{cols.slice(11, 15).map((c, i) => th(c, "c" + (i === 0 ? " mff-div" : "")))}{th(cols[15], "mff-div")}</tr>
             : <tr>{cols.slice(0, 3).map((c) => th(c))}{th(cols[3], "mff-sc mff-div")}{cols.slice(4, 8).map((c, i) => th(c, "c" + (i === 0 ? " mff-div" : "")))}{th(cols[8], "mff-div")}</tr>}</thead>
         <tbody>{shownRows.map(overviewRow)}</tbody>
-        <tfoot>{lots && <TotalRow p={lots} symbols={hs.map((h) => keyOf(h.id))} lead={2} rest={6} noun={["fund", "funds"]} />}<tr><th scope="row" colSpan={lots ? 9 : 3}>List average</th><td className="mff-sc mff-div">{listAvg == null ? "–" : <span className="mff-score"><b className={"mff-num " + TONE(labelOf())}>{Math.round(listAvg)}</b> <span className={"mff-w " + TONE(labelOf())}>{cap(labelOf())}</span></span>}</td>
+        <tfoot>{lots && <TotalRow p={lots} symbols={hs.map((h) => keyOf(h.id))} lead={2} rest={7} noun={["fund", "funds"]} />}<tr><th scope="row" colSpan={lots ? 10 : 3}>List average</th><td className="mff-sc mff-div">{listAvg == null ? "–" : <span className="mff-score"><b className={"mff-num " + TONE(labelOf())}>{Math.round(listAvg)}</b> <span className={"mff-w " + TONE(labelOf())}>{cap(labelOf())}</span></span>}</td>
           {PARTS.map(([k], i) => { const v = avg(hs.map((h) => h.score.parts?.[k])); return <td key={k} className={"c" + (i === 0 ? " mff-div" : "")}><b>{v == null ? "–" : Math.round(v)}</b></td>; })}<td className="mff-div" /></tr></tfoot>
       </table></Frame>}
       {view === "returns" && <Frame label="returns and costs"><table className="sp-tb mff-t kit-grid"><thead><tr>{cols.map((c) => th(c))}</tr></thead>

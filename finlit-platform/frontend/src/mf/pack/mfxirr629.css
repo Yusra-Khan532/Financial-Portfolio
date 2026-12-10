@@ -1,0 +1,16 @@
+/* Task #629: the MF portfolio's XIRR (mf/pack/MfXirr.tsx), on this page only: a fourth figure in the FUNDS card and a column in Your funds. */
+.mfp .ptk-sub3.ptk-sub4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mfp .mfx-tile .ptk-k { display: inline-flex; align-items: center; gap: 4px; }
+.mfp .mfx-tile small { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  /* four figures read as two rows of two at phone width */
+  .mfp .ptk-sub3.ptk-sub4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
+  .mfp .ptk-sub3.ptk-sub4 > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .mfp .ptk-sub3.ptk-sub4 > div:nth-child(n + 3) { border-top: 1px solid var(--border); padding-top: 10px; }
+}
+/* position: relative keeps the read-out reason (.sr-only, absolute) inside the table's own scroller: without it, it widened the phone page */
+.mfp .mfx-c { white-space: nowrap; position: relative; }
+.mfp .mfx-v, .mfp .mfx-none { display: inline-grid; justify-items: end; gap: 1px; }
+.mfp .mfx-v b { font-weight: 700; }
+.mfp .mfx-v small, .mfp .mfx-none small, .mfp .mfx-busy { font-size: var(--fs-12); color: var(--muted); font-weight: 400; }
+.mfp .mfx-none { cursor: help; } .mfp .mfx-none b { color: var(--muted); font-weight: 600; }
