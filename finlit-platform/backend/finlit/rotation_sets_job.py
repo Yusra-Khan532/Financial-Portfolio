@@ -34,7 +34,7 @@ log = logging.getLogger("finlit.rotation_sets")
 SIZE_GROUPS = (("large", "Large caps"), ("mid", "Mid caps"), ("small", "Small caps"), ("micro", "Micro caps"))
 STOCK_SESSIONS = 420           # sessions read for a stock's own group: the year the engine's longest look-back needs, plus the warm-up of its weekly boxes
 CHUNK = 300                    # stocks passed through the engine at a time (memory)
-ROW_KEYS = ("name", "slug", "kind", "corner", "corner_name", "corner_since", "weeks_in_corner", "previous_corner", "previous_corner_name",
+ROW_KEYS = ("name", "slug", "kind", "corner", "corner_name", "corner_since", "weeks_in_corner", "previous_corner", "previous_corner_name",  # gitleaks:allow (field names, not a secret)
             "this_week_reading", "this_week_reading_name", "strength_pts", "change_pts", "vs_average", "tail")
 
 
