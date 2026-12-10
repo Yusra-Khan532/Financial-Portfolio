@@ -149,6 +149,15 @@ export function IpoPage() {
   const [goRow, setGoRow] = useState(0);                                  // bumped by "How close GMP came ↓": scroll to the highlighted row once it is drawn
   const setGmP = useCallback((p: Partial<GState>) => setGm((s) => ({ ...s, ...p })), []);
   const closeDrawer = useCallback(() => setOpen(null), []);
+  // Task #631 IP1 (UI/UX audit, 9 Dec 2026): an IPO with no report yet is linked here as /ipo?open=<id> (Markets cards, the calendar feed): its
+  // Details open at once, and the parameter goes, so closing the drawer and going back do not open it again.
+  const openId = Number(params.get("open"));
+  useEffect(() => {
+    if (!openId || !data) return;
+    const hit = data.find((r) => r.id === openId);
+    if (hit) setOpen(hit);
+    setParams((p) => { const n = new URLSearchParams(p); n.delete("open"); return n; }, { replace: true });
+  }, [openId, data, setParams]);
   const setKind = (k: BoardF) => { setKindRaw(k); setGmP({ board: k }); };   // the toolbar's Board also sets the GMP section's Board
   const rows = useMemo(() => data || [], [data]);
   const by = (s: Ipo["status"]) => rows.filter((r) => r.status === s);

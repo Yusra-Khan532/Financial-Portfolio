@@ -82,7 +82,9 @@ def ipo_events(ipos: Iterable[Dict[str, Any]], site: str, stamp: datetime) -> Li
                  f"Issue size ₹{float(r['issue_size_cr']):,.0f} cr" if r.get("issue_size_cr") else None,
                  f"Bidding {r['open_date']:%d %b} to {r['close_date']:%d %b %Y}", f"Listing {r['listing_date']:%d %b %Y}" if r.get("listing_date") else None]
         desc = ". ".join(f for f in facts if f) + ". " + DISCLAIMER
-        url = f"{site}/ipo/{r['id']}"
+        # task #631 IP1 (UI/UX audit, 9 Dec 2026): /ipo/<n> is an IPO report, found by its record's id, not by this calendar row's id, so the
+        # old link opened "This IPO is not in our records". The IPOs page opens this IPO's Details (and its report, where one exists).
+        url = f"{site}/ipo?open={r['id']}"
         out.append(event(f"ipo-{r['id']}-open@finlit", r["open_date"], f"IPO opens: {r['name']}{tag}", desc, url, stamp))
         out.append(event(f"ipo-{r['id']}-close@finlit", r["close_date"], f"IPO closes: {r['name']}{tag}", desc, url, stamp))
         if r.get("listing_date"):

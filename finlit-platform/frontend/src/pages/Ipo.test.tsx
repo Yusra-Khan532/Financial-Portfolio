@@ -232,3 +232,21 @@ describe("What GMP said vs what actually listed (task #307)", () => {
     expect(screen.getByText(/No listed issues with a GMP on record yet\./)).toBeTruthy();
   });
 });
+
+// Task #631 IP1 (UI/UX audit, 9 Dec 2026: "IPO cards on the Markets page open pages that say 'This IPO is not in our records'"): an IPO with no report
+// yet is linked as /ipo?open=<id> (Markets cards, the calendar feed); its Details open at once, and the parameter goes.
+describe("task #631: /ipo?open=<id> opens that IPO's Details", () => {
+  it("opens the drawer for the IPO named in the link", () => {
+    render(<MemoryRouter initialEntries={["/ipo?open=2"]}><IpoPage /></MemoryRouter>);
+    const dr = screen.getByRole("dialog");
+    expect(dr.textContent).toContain("Rich Co");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();                  // closed, and not opened again (the parameter is gone)
+  });
+  it("an IPO that is not in the list leaves the page as it was, with no drawer and no error", () => {
+    render(<MemoryRouter initialEntries={["/ipo?open=999"]}><IpoPage /></MemoryRouter>);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByRole("button", { name: "Details: Rich Co" })).toBeTruthy();
+  });
+});
+
