@@ -9,4 +9,4 @@
 .mhbar-wl { margin-left: auto; flex: none; }
 @media (max-width: 760px) { .mhbar-px { display: none; } .mhbar .hs-bk { display: none; } .mhbar-dots { display: none; } .mhbar-nm { font-size: var(--fs-16); } }
 @media (max-width: 480px) { .mhbar-chg { display: none; } }
-.mhbar-wl { height: 34px; min-height: 0; padding: 0 14px; gap: 6px; font-size: var(--fs-14); } .mhbar-wl svg { width: 16px; height: 16px; flex: none; }
+.mhbar-wl { height: 34px; min-height: 0; padding: 0 14px; gap: 6px; font-size: var(--fs-14); } .mhbar-wl svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }

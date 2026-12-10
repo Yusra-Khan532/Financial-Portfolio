@@ -115,10 +115,10 @@ export function StepsBar({ steps, label = "Sections", menu, lead, arrows = false
       <nav className={"stb sw-host" + (stuck && lead && !arrows ? " x-sw-on" : "")} ref={bar} aria-label={label}>
         {!arrows && lead}
         {one ? <button type="button" className="stb-all" aria-pressed={step === "all"} onClick={() => onStep!("all")}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>
+          <Icon name="grid" size={16} />
           All sections
         </button> : <button type="button" ref={btn} className="stb-all" aria-haspopup="true" aria-expanded={open} aria-controls={popId} onClick={() => setOpen(!open)}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>
+          <Icon name="grid" size={16} />
           All sections
         </button>}
         <span className="stb-sep" aria-hidden="true" />

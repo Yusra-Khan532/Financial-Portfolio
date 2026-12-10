@@ -24,9 +24,10 @@ import { shortName } from "../../../lib/companyLabel";
 import { BoxChip, StateChip, Tip, Wallet } from "./Common";
 import { useBarTips } from "./TodayBrief";
 import { afterDot, capFirst } from "../../../lib/dots";
+import { Icon } from "../../../lib/icons";
 
 // ------------------------------------------------------------------------------------------------ the drawn bell (07 M8: one bell icon everywhere)
-export const BellIcon = () => <svg className="sx-bell" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>;
+export const BellIcon = () => <Icon name="bell" size={16} className="sx-bell" />;
 
 // ------------------------------------------------------------------------------------------------ one alert for all your sectors
 const MINE_KINDS = [{ k: "state", label: "When one changes state on Sector Pulse" }, { k: "box", label: "When one changes box on Sector Rotation" }] as const;

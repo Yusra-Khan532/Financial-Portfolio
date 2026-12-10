@@ -99,7 +99,7 @@ export function ToolsButton() {
     <button ref={btn} type="button" className={"ma-fab" + (open ? " open" : "") + ((hid || typing) && !open ? " hid" : "")} aria-expanded={open} aria-controls="ma-tools" aria-label={open ? "Close tools" : "Tools"}
       onClick={(e) => { kb.current = e.detail === 0; setOpen((v) => !v); }}>
       {/* task #542 (item 50): a 48 px round icon wherever it shows (phones and the 820 px tablet layout); its name is the aria-label */}
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      <Icon name="plus" size={24} />
     </button>
   </>;
 }

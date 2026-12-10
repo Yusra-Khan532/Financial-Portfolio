@@ -16,7 +16,7 @@
 
 /* The header's History button, in every window (task #628: it no longer hides beside the full window's side menu) */
 .ai header .aim-hist { width: auto; height: auto; min-height: 32px; padding: 0 10px; gap: 6px; font-size: var(--fs-13); }
-.ai header .aim-hist svg { width: 16px; height: 16px; }
+.ai header .aim-hist svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .ai header .aim-hist .aim-hist-l { font-size: inherit; color: inherit; }
 /* task #628 (issue 10): History stays in the header in every mode, the full window with its side menu too */
 @media (max-width: 480px) { .ai header .aim-hist { padding: 0; width: 44px; min-height: 44px; } .ai header .aim-hist .aim-hist-l { display: none; } }

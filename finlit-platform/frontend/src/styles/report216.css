@@ -117,7 +117,7 @@ section.block .own-chip:focus-visible { outline: 2px solid var(--focus); }
 .hx-d .hx-acts .actions { flex-wrap: nowrap; gap: 8px; }
 .hx-d .hx-acts .actions > :is(a, button) { position: relative; gap: 6px; }
 .hx-d .hx-acts .actions > :is(a, button) svg { width: 16px; height: 16px; flex: none; }
-.hx-d .hx-acts .actions > :is(a, button) .lk { width: 12px; height: 12px; opacity: .7; }
+.hx-d .hx-acts .actions > :is(a, button) .lk { width: 16px; height: 16px; --flic-w: 1.5px; opacity: .7; }
 @media (max-width: 860px) { .hx-d .hx-acts .actions { flex-wrap: wrap; } }
 .hx-d .hx-k { display: block; margin-bottom: 6px; font: 700 var(--fs-12, 12px) var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .hx-d .hxd-strip { display: grid; grid-template-columns: auto minmax(0, 2fr) minmax(0, 1fr) auto; margin-top: 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); overflow: hidden; }

@@ -22,6 +22,7 @@ import "../styles/news-page.css";
 import { JournalStrip } from "./NewsJournal";   // task #535: the newest News Journal posts above the filings
 import { dateFormat } from "../lib/format";
 import { capFirst } from "../lib/dots";
+import { Icon } from "../lib/icons";
 
 const KIND = "news,result" as const;
 const PAGE = 60;
@@ -137,5 +138,5 @@ export function NewsPage() {
 }
 
 function CalIcon() {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 11h18" /></svg>;
+  return <Icon name="calendar" size={16} />;
 }

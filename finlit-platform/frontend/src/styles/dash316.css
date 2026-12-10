@@ -13,7 +13,7 @@
    No underline on any part of the figure; an arrow at the right, always shown, slides right and takes the gold on hover and keyboard focus. */
 .dsh .dx-td { position: relative; padding-right: 44px; }
 .dsh .dx-td, .dsh .dx-td:hover, .dsh .dx-td:focus-visible, .dsh .dx-td :is(span, b, small) { text-decoration: none; }
-.dsh .dx-td .dx-td-go { position: absolute; top: 50%; right: 16px; width: 18px; height: 18px; margin-top: -9px; color: var(--muted); transition: transform .22s cubic-bezier(.2, .8, .2, 1), color .22s ease; }
+.dsh .dx-td .dx-td-go { position: absolute; top: 50%; right: 16px; width: 20px; height: 20px; --flic-w: 1.6px; margin-top: -9px; color: var(--muted); transition: transform .22s cubic-bezier(.2, .8, .2, 1), color .22s ease; }
 .dsh .dx-td:hover .dx-td-go, .dsh .dx-td:focus-visible .dx-td-go { transform: translateX(5px); color: var(--gold); }
 @media (prefers-reduced-motion: reduce) { .dsh .dx-td .dx-td-go { transition: none; } .dsh .dx-td:hover .dx-td-go, .dsh .dx-td:focus-visible .dx-td-go { transform: none; } }
 .dsh .dx-td:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

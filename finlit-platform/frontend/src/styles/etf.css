@@ -6,7 +6,7 @@
 .etf-search { flex: 1 1 280px; min-width: 0; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); color: var(--muted); }
 .etf-search:focus-within { border-color: var(--gold); outline: 2px solid var(--focus); outline-offset: 2px; }
 .etf-search input { flex: 1; min-width: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); outline: none; height: 100%; }
-.etf-search .ico { width: 18px; height: 18px; flex: none; }
+.etf-search .ico { width: 20px; height: 20px; --flic-w: 1.6px; flex: none; }
 .etf-colwrap { position: relative; }
 .etf-pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: min(380px, calc(100vw - 32px)); max-height: 70vh; overflow: auto; padding: 14px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); box-shadow: var(--lift); }
 .etf-pop-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
@@ -97,7 +97,7 @@
 .etf-cap { font-size: var(--fs-13); margin: 10px 0 0; line-height: 1.5; }
 .etf-warn, .etf-info { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 0; padding: 10px 12px; border-radius: var(--r-ctl); font-size: var(--fs-14); line-height: 1.5; }
 .etf-warn { background: var(--warn-soft); color: var(--text); } .etf-info { background: var(--info-soft); color: var(--text); }
-.etf-warn .ico, .etf-info .ico { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+.etf-warn .ico, .etf-info .ico { width: 20px; height: 20px; --flic-w: 1.6px; flex: none; margin-top: 2px; }
 .etf-ret { width: 100%; border-collapse: collapse; font-size: var(--fs-16); }
 .etf-ret th, .etf-ret td { padding: 10px 6px; border-bottom: 1px solid var(--border); text-align: left; font-weight: 400; }
 .etf-ret thead th { font-size: var(--fs-12); color: var(--muted); font-weight: 600; }   /* task #542 (R1): headers 12 px semibold */ .etf-ret .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }

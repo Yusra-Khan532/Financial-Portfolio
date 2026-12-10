@@ -141,7 +141,7 @@
 .dsh-drawer ol { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .dsh-drawer li { display: grid; grid-template-columns: 24px 1fr; gap: 4px 12px; padding: 12px; border: 1px solid var(--d-line2); border-radius: var(--r-ctl); } .dsh-drawer li .dsh-btn { grid-column: 2; justify-self: start; margin-top: 8px; text-decoration: none; }
 .dsh-drawer li div { display: flex; flex-direction: column; } .dsh-drawer li div span { font-size: var(--fs-13); color: var(--d-mut2); }
-.dsh-drawer .c { width: 20px; height: 20px; margin-top: 2px; border-radius: var(--ui-r-pill); border: 1.5px solid var(--d-mut); display: inline-flex; align-items: center; justify-content: center; } .dsh-drawer .is-done .c { background: var(--d-up); border-color: var(--d-up); color: #fff; } .dsh-drawer .c svg { width: 12px; height: 12px; }
+.dsh-drawer .c { width: 20px; height: 20px; margin-top: 2px; border-radius: var(--ui-r-pill); border: 1.5px solid var(--d-mut); display: inline-flex; align-items: center; justify-content: center; } .dsh-drawer .is-done .c { background: var(--d-up); border-color: var(--d-up); color: #fff; } .dsh-drawer .c svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .dsh-drawer a.dsh-btn { color: var(--d-ink); }
 
 /* Customise */

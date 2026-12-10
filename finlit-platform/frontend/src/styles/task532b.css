@@ -221,7 +221,7 @@
 /* section headers: the card's icon and title, the range beside it, the card's sentence in an i */
 .co-report .pzs .pcx-sh { display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; }
 .co-report .pzs .pcx-sh .pcx-ic { width: 30px; height: 30px; }
-.co-report .pzs .pcx-sh .pcx-ic svg { width: 16px; height: 16px; }
+.co-report .pzs .pcx-sh .pcx-ic svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .co-report .pzs .pcx-ht { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 .co-report .pzs .pcx-ht h3 { margin: 0; font-size: var(--ui-fs-15); }
 .co-report .pzs .pcx-ht p { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: var(--ui-fs-12-5); color: var(--faint); }

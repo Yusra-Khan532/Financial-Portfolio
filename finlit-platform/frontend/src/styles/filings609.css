@@ -3,7 +3,7 @@
 .dsh-fk { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 8px 14px; border: 1px solid var(--d-line); border-radius: var(--r-ctl);
   font: 500 var(--fs-12)/1.4 var(--sans); color: var(--d-mut2); }
 .dsh-fk-h { display: inline-flex; align-items: center; gap: 6px; } .dsh-fk-h b { color: var(--d-ink); font-weight: 600; }
-.dsh-fk svg, .dsh-ft-sh svg { width: 14px; height: 14px; flex: none; }
+.dsh-fk svg, .dsh-ft-sh svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .dsh-fk-i { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .dsh-fk-i i { width: 8px; height: 8px; border-radius: 50%; }
 .dsh-fk-i.p i { background: var(--gain); } .dsh-fk-i.n i { background: var(--muted); } .dsh-fk-i.m i { background: var(--loss); }

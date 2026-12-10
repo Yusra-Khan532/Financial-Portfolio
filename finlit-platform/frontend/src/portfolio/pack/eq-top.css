@@ -10,7 +10,7 @@
 .eqx-t1 { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
 .eqx-ht { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .eqx-ht h1 { margin: 0; color: var(--text); }
-.eqx-plan svg { width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; }   /* task #542 item 16: the lock on a plan tag (drawn only when locked) */
+.eqx-plan svg { width: 16px; height: 16px; --flic-w: 1.5px; margin-right: 5px; vertical-align: -1px; }   /* task #542 item 16: the lock on a plan tag (drawn only when locked) */
 .eqx-plan { padding: 2px 9px; border-radius: var(--ui-r-mark); border: 1px solid color-mix(in srgb, var(--gold) 50%, var(--border)); background: color-mix(in srgb, var(--gold) 14%, var(--s1)); font: 700 var(--fs-12) var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--text); }
 .eqx-asof { font: 500 var(--fs-13) var(--sans); color: var(--muted); }
 .eqx-acts { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; flex: 1 1 520px; }

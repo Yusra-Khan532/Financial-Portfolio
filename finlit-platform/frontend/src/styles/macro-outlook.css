@@ -17,7 +17,7 @@
 /* A */
 .mo-bar-a { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); }
 .mo-k { font: 700 var(--fs-12) var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
-.mo-sector { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; } .mo-sector .ico, .mo-h .ico, .mo-grp h4 .ico, .mo-col h4 .ico, .mo-map .ico, .mo-note .ico, .mo-stale .ico, .mo-miss .ico { width: 16px; height: 16px; flex: none; }
+.mo-sector { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; } .mo-sector .ico, .mo-h .ico, .mo-grp h4 .ico, .mo-col h4 .ico, .mo-map .ico, .mo-note .ico, .mo-stale .ico, .mo-miss .ico { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .mo-score { display: inline-flex; align-items: baseline; gap: 4px; min-width: 150px; } .mo-score b { font: 700 var(--fs-24) var(--sans); font-variant-numeric: tabular-nums; } .mo-score small { color: var(--muted); margin-right: 8px; } .mo-score .mo-bar { align-self: center; width: 90px; }
 .mo-drivers { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; flex: 1 1 160px; min-width: 0; }
 .mo .mo-more:focus-visible, .mo .mo-seg button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

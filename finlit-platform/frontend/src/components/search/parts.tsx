@@ -6,6 +6,7 @@ import { altOf, isCdnLogo } from "../../lib/logoCdn";
 import { MINUS, dateIN, initials, nf } from "../../lib/format";
 import { BAND_LABEL, highlight, type Band, type Kind } from "../../lib/globalSearch";
 import { capFirst } from "../../lib/dots";
+import { Icon } from "../../lib/icons";
 
 const TINTS = ["#2A4E8A", "#7A5B16", "#2E6B57", "#7B3F5E", "#4B4A8C", "#8A4B2A", "#3E5F73", "#6B5A2E"];
 const tint = (s: string) => TINTS[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % TINTS.length];
@@ -18,7 +19,7 @@ export function Logo({ src, name, kind, size = 40 }: { src?: string | null; name
   const [onAlt, setOnAlt] = useState(false);   // Logo.dev had no image: our own small logo instead (lib/logoCdn.ts logoFor)
   const alt = src ? altOf(src) : null;
   const style = { width: size, height: size, borderRadius: Math.round(size * 0.28) };
-  if (kind === "news") return <span className="gs-logo gs-logo-news" style={style} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h11v16H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1Zm11 5h3a1 1 0 0 1 1 1v8a2 2 0 0 1-4 0M8 8h5M8 12h5M8 16h3" /></svg></span>;
+  if (kind === "news") return <span className="gs-logo gs-logo-news" style={style} aria-hidden="true"><Icon name="navNews" size={24} /></span>;
   if (src && !broken) {
     const cur = onAlt && alt ? alt : src;
     return <span className="gs-logo gs-logo-img" style={style}><img key={cur} src={logoSrc(cur)} alt="" loading="lazy" decoding="async" width={size} height={size} onError={() => (alt && !onAlt ? setOnAlt(true) : setBroken(true))} referrerPolicy={isCdnLogo(cur) ? "strict-origin" : "no-referrer"} /></span>;
@@ -42,7 +43,7 @@ export function ScoreRing({ score, band, size = 38, word = true }: { score?: num
   if (band === "locked") {
     return (
       <span className="gs-score gs-lock" title="FinLit Prism, FinLit's only company score, comes with a plan that has it. See plans.">
-        <span className="gs-ring" style={{ width: size, height: size }}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg></span>
+        <span className="gs-ring" style={{ width: size, height: size }}><Icon name="lock" size={20} /></span>
         {word && <span className="gs-band">FinLit Prism</span>}
       </span>
     );

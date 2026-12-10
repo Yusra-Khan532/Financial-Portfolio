@@ -14,7 +14,7 @@ import { GROWTH_RETURNS_LABEL, PLAN_SCORE_NOTE, aumText, categoryShort, growthFi
 import { figureOf, type ScreenRow, type SQ } from "../../lib/mfScreen";
 import { NUM_BY, unitText } from "../../lib/mfScreenDefs";
 import { PlanChip } from "../Bits";
-import { AumDot } from "../AumWatch";   // task #497: the red dot of the AUM watch
+import { AumDot } from "../AumWatch";   // task #497: the red dot of the AUM watch (task #636: beside the name)
 import { isEtfCategory, ScoreCell } from "../ScoreCell";
 import type { ScoreItem } from "../../lib/mfScore";
 import "../../styles/task451.css";   // task #451: an IDCW row's Growth-option figures with no words under them, upright like every figure (task #519: no "G" mark)
@@ -61,8 +61,7 @@ export const BASE_COLS: Col[] = [
   // task #530 (team, 5 Dec 2026: "remove xirr from mutual fund screener and it shall only be visibile in mf portfolio"): the SIP 3 yrs / 5 yrs (XIRR) columns
   // that task #484 added here are gone, with the SIP return (XIRR) filter and sorts (Panel.tsx, mfScreenDefs.ts, mfScreen.ts). The MF portfolio keeps its XIRR.
   { id: "ter", label: "Expense", sort: "ter", field: "ter", hint: "Total expense ratio of this plan, percent a year", cell: (r) => (r.ter == null ? "" : terText(r.ter)), why: () => "This plan is not in AMFI's latest expense-ratio file." },
-  { id: "aum", label: "Size", sort: "aum", field: "aum", hint: "Fund size (AUM), all plans together", cell: (r) => (r.aum == null ? "" : aumText(r.aum)), why: () => "No fund size from AMFI or the fund house's portfolio file.",
-    after: (r) => (r.aumWatch ? <AumDot w={r.aumWatch} /> : null) },
+  { id: "aum", label: "Size", sort: "aum", field: "aum", hint: "Fund size (AUM), all plans together", cell: (r) => (r.aum == null ? "" : aumText(r.aum)), why: () => "No fund size from AMFI or the fund house's portfolio file." },   // task #636: its red dot is beside the name now
   { id: "vol3", label: "Volatility 3 yrs", sort: "vol", field: "vol3", hint: "How much returns moved from month to month over 3 years, shown as a yearly figure", cell: (r) => (r.x?.risk.vol3 == null ? "" : nf(r.x.risk.vol3, 1) + "%"), why: () => noRisk, tone: (r) => volTone(r.x?.risk.volRel) },
   { id: "fall", label: "Biggest fall", sort: "fall", field: "fall", hint: "Largest drop between month-end NAVs in the last 36 months", cell: (r) => (r.fall3y == null ? "" : pctText(r.fall3y, 1, false)), why: () => noRisk, tone: (r) => fallTone(r.x?.risk.fallRel) },
   { id: "rank3", label: "Rank 3 yrs", sort: "rank3y", hint: "Rank of the 3-year return among funds of the same category and plan (1 = highest)", cell: (r) => (r.x?.rank["3y"] ? `${r.x.rank["3y"]!.rank} of ${r.x.rank["3y"]!.of}` : ""), why: () => "Needs at least three funds of the same category and plan with a 3-year return.", tone: (r) => rankTone(r.x?.rank["3y"]) },
@@ -141,7 +140,7 @@ export function ResultTable({ rows, q, onSort, loading, score, pick }: { rows: S
             <tr key={r.code} className={[r.active ? "" : "mf-stopped", pick.picked.includes(r.code) ? "is-picked" : ""].filter(Boolean).join(" ") || undefined}>
               <th scope="row" className="mfs-n">
                 <span className="mfs-nrow"><input type="checkbox" className="mfs-tick" checked={pick.picked.includes(r.code)} onChange={() => pick.onPick(r.code)} aria-label={`Compare ${r.name}`} />
-                <span className="mfs-nm"><Link to={`/funds/${r.code}`}>{r.name}</Link>
+                <span className="mfs-nm"><Link to={`/funds/${r.code}`}>{r.name}</Link>{r.aumWatch && <AumDot w={r.aumWatch} />}{/* task #636: the blinking red dot right after the name */}
                 <small><span className="mf-house">{r.amc}</span><PlanChip plan={r.plan} option={r.option} category={r.category} />
                   {!r.active && <span className="chip ghost">Stopped publishing</span>}</small>
                 <small className="mfs-nav"><span className="mfs-cat" title={r.category}>{categoryShort(r.category)}</span></small></span></span>

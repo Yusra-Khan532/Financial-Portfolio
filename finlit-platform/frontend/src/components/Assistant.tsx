@@ -522,7 +522,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
             {company && view !== "home" && <button type="button" className="aif-change" onClick={() => { setCompany(null); setView("segments"); }}>Change company</button>}
             {msgs.length > 0 && <button type="button" className="aif-new" onClick={newChat} aria-label="New chat" title="Start a new chat (earlier questions stay in Chat History)"><Icon name="pencil" /><span className="aif-new-l">New chat</span></button>}
             {view !== "history" && <AskHistoryButton onOpen={() => setView("history")} />}
-            <button type="button" className="aif-full" onClick={toggleBig} aria-pressed={big} aria-label={big ? "Back to the small window" : "Open in a full window"} title={big ? "Back to the small window" : "Full window"}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{big ? <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}</svg></button>
+            <button type="button" className="aif-full" onClick={toggleBig} aria-pressed={big} aria-label={big ? "Back to the small window" : "Open in a full window"} title={big ? "Back to the small window" : "Full window"}><Icon name={big ? "collapse" : "expand"} size={16} /></button>
             {big && <Link className="aif-help" to="/faq" onClick={() => setOpen(false)} aria-label="Help and frequently asked questions" title="Help"><Icon name="info" /></Link>}
             <button type="button" onClick={() => setOpen(false)} aria-label="Close">×</button>
           </header>
