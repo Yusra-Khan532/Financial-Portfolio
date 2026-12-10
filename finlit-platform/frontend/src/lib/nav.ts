@@ -94,6 +94,7 @@ export const MENU: MenuGroup[] = [
     i("/macro", "India economy", "Inflation, growth, interest rates and reserves", "activity"),
     // Task #568 (the owner, 7 Dec 2026: "We want to put the global desk sources here in this market option"): the Global Desk's public Sources page
     // (docs/WORLD.md, Part 0) as the group's last row; New for 14 days. The World menu group itself still comes with Part 6 (decision D11).
+    i("/world/markets", "World markets", "World indices, US futures, GIFT Nifty, the rupee, yields, crude, gold and crypto, each with its source and time", "globe", { added: "2026-12-07" }),   // task #588 (Part 7)
     i("/world/sources", "Global Desk sources", "Where FinLit's world news and market data come from, and how often each is read", "globe", { added: "2026-12-07" }),
     i("/world/gauges", "FinLit gauges", "Overnight India, the dollar, import prices, shipping lanes and Nifty volatility, worked out with their inputs", "gauge", { added: "2026-12-07" }),   // task #581 (Part 26)
   ] },
