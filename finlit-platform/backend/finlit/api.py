@@ -531,6 +531,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world.router)   # /api/world/*: the Global Desk (docs/WORLD.md); Part 0: the source register and the desk switch
     from .world import gauges_api as _world_gauges
     app.include_router(_world_gauges.router)   # /api/world/gauges: Part 26, FinLit-computed gauges (public)
+    from .world import screen_api as _world_screen
+    app.include_router(_world_screen.router)   # /api/world/markets: Part 7, the world markets screen (public, one cached answer)
     from .world import entities_api as _world_entities
     app.include_router(_world_entities.router)   # /api/world/admin/entities, aliases, mentions, taxonomy: Part 2's Console tab World names
     from .world import coverage as _world_coverage

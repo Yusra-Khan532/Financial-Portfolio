@@ -77,6 +77,13 @@ PAGES: Tuple[Page, ...] = (
          "FinLit's world figures from its own store, each with its source, delay and time: US, European and Asian indices, bond yields, crude, gold, "
          "the dollar index and currencies", (R("/api/global-markets"),),
          r"\b(global|world|us|american|european|china|japan) (?:markets?|stocks|indices|yields?)\b|\b(crude|brent|dollar index|dxy|us 10[- ]year)\b"),
+    Page("world_markets", "World markets screen", "/world/markets",
+         "every world market on one screen, each tile with its source, delay, time and whether its market is open: world indices, US index futures, "
+         "India funds and ADRs abroad, currencies, rates, commodities, crypto and volatility, GIFT Nifty (with the overnight India proxies when its "
+         "price is old), the ADR table in rupees beside the NSE close, FinLit's gauges and India beside sixteen emerging economies, each with how "
+         "that market reaches India", (R("/api/world/markets", rows=80),),
+         r"\b(gift nifty|sgx nifty|adrs?|us futures|dow futures|nasdaq futures|emerging markets?|world markets? screen|overnight (?:cues?|markets?)|"
+         r"bitcoin|ether(?:eum)?|vix)\b", (r"^/world/markets/?$",)),
     Page("commodities", "Commodities", "/premium/markets",
          "MCX commodity prices (gold, silver, crude, natural gas, base metals) with their day change; with id, one commodity's history",
          (R("/api/commodity-prices"), R("/api/commodity-prices/history", needs="id", code="{id}", range="1Y", rows=30), R("/api/premium/commodities")),
