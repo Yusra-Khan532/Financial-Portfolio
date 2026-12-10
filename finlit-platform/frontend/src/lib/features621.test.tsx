@@ -5,6 +5,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { useFeature } from "./features";
 
 function Probe() { return <p>{useFeature("p1_hide") ? "on" : "off"}</p>; }
@@ -29,5 +31,14 @@ describe("useFeature", () => {
     render(<QueryClientProvider client={qc}><Probe /></QueryClientProvider>);
     await waitFor(() => expect(qc.getQueryState(["features"])?.status).toBe("error"), { timeout: 4000 });
     expect(screen.getByText("off")).toBeTruthy();
+  });
+});
+
+describe("the Console's Features list", () => {
+  it("names every phase 1 switch in words, so the team can tell what it turns on", () => {
+    const flags = readFileSync(resolve(__dirname, "features.ts"), "utf8").match(/export type P1Flag = ([^;]+);/)![1].match(/p1_[a-z_]+/g)!;
+    const console_ = readFileSync(resolve(__dirname, "..", "pages", "Console.tsx"), "utf8");
+    expect(flags.length).toBe(8);
+    for (const f of flags) expect(console_, f).toMatch(new RegExp(`\\b${f}: "[^"]{12,}"`));
   });
 });
