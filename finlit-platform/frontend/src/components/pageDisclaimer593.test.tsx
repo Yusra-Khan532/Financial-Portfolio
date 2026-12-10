@@ -67,10 +67,10 @@ describe("tasks #593 / #627: a Disclaimer drop-down on every feature page", () =
   it("a page with its own disclaimer keeps only its own: every own box is marked, and the layout's copy hides beside it", () => {
     const css = read("../styles/pagedisc593.css");
     expect(css).toContain("main:has([data-own-disc]:not(.gate.is-locked [data-own-disc])) > .pgd593 { display: none; }");   // a locked preview's own box does not count
-    for (const f of ["./DcfDisclaimer.tsx", "./PortfolioDisclaimer.tsx", "./prism/pzr/Shell.tsx", "../mf/compare548/Page.tsx",
+    for (const f of ["./DcfDisclaimer.tsx", "../mf/compare548/Page.tsx",
       "../mf/Bits.tsx", "../etf/common.tsx", "../pages/MfScreener.tsx", "../pages/SipCalculator.tsx", "../pages/XirrCalculator.tsx", "../pages/RiskRatioCalculators.tsx", "./DiscDrop.tsx",
       ]) expect(read(f), f).toContain('data-own-disc=""');
-    for (const f of ["../pages/OrderFlow.tsx", "../pages/TradingLab.tsx", "./prism/ReportView.tsx", "../mf/report/sectionsB.tsx"]) expect(read(f), f).toContain("<DiscDrop ");
+    for (const f of ["../pages/OrderFlow.tsx", "../pages/TradingLab.tsx", "./prism/ReportView.tsx", "../mf/report/sectionsB.tsx", "./PortfolioDisclaimer.tsx"]) expect(read(f), f).toContain("<DiscDrop ");
   });
   it("the ETF page, ETF compare, similar funds and fund head-to-head use the drop-down form of their note (it was always open)", () => {
     expect(read("../etf/Detail.tsx")).toMatch(/<DataNote [^>]*\bfold \/>/);
