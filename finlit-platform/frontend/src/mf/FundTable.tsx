@@ -9,7 +9,7 @@ import {
   type ColDef, type ColId, type FundRow, type ListQuery, type PeerStats, type SortKey,
 } from "../lib/mf";
 import { dateIN } from "../lib/format";
-import { Fig, PlanChip } from "./Bits";
+import { Fig, PlanChip, planWords } from "./Bits";
 import { tintOf } from "../lib/mfSummary";
 import { useUI } from "../lib/ui";
 import { useScores, type ScoreItem } from "../lib/mfScore";
@@ -158,6 +158,11 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
   // the heading row above: neighbouring columns of one group share a heading ("Returns"; task #530: no SIP returns (XIRR) group)
   const runs: { group?: ColDef["group"]; n: number }[] = [];
   for (const c of defs) { const last = runs[runs.length - 1]; if (last && last.group === c.group) last.n++; else runs.push({ group: c.group, n: 1 }); }
+  // task #624 MF-37: a row's name for screen readers is its name and plan; where two rows on the page still read the same (AMFI lists some old plans,
+  // such as SBI Liquid Fund's two "Regular · Growth" schemes, with nothing else to tell them apart), the scheme code is added so each label is its own
+  const baseLabel = (r: FundRow) => `${displayName(r.name)}, ${planWords(r.plan, r.option, r.category)}`;
+  const seen = new Map<string, number>(); for (const r of rows) seen.set(baseLabel(r), (seen.get(baseLabel(r)) ?? 0) + 1);
+  const rowLabel = (r: FundRow) => (seen.get(baseLabel(r))! > 1 ? `${baseLabel(r)}, scheme ${r.code}` : baseLabel(r));
   const sorted = (key: SortKey | null) => (key && q.sort === key ? (q.dir === "asc" ? "ascending" : "descending") : key ? "none" : undefined);
   const scale: Scale = {};
   // task #444: the figure a cell shows (an IDCW row's 1, 3 and 5-year cells show its Growth option's return), so that cell is tinted like a Growth row's
@@ -206,10 +211,10 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
                 <span className="mf-namein">
                 <span className="mf-rowacts">{/* task #375: the compare tick and, under it, the wishlist star */}
                 <label className="mf-pickbox" title={picked.includes(r.code) ? "Remove from comparison" : "Add to comparison"}>
-                  <input type="checkbox" checked={picked.includes(r.code)} onChange={() => onPick(r.code, r.name)} aria-label={`Compare ${r.name}`} />
+                  <input type="checkbox" checked={picked.includes(r.code)} onChange={() => onPick(r.code, `${displayName(r.name)} · ${planWords(r.plan, r.option, r.category)}`)} aria-label={`Compare ${rowLabel(r)}`} />
                 </label>
                   {wish && <button type="button" className="mf-wish" aria-pressed={wish.has(r.code)} onClick={() => wish.toggle(r.code, r.name)}
-                    aria-label={wish.has(r.code) ? `Remove ${r.name} from your wishlist` : `Add ${r.name} to your wishlist`} title={wish.has(r.code) ? "In your wishlist: press to remove" : "Add to your wishlist"}>
+                    aria-label={`${wish.has(r.code) ? "Remove" : "Add"} ${rowLabel(r)}, ${wish.has(r.code) ? "from" : "to"} your wishlist`} title={wish.has(r.code) ? "In your wishlist: press to remove" : "Add to your wishlist"}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" /></svg></button>}
                 </span>
                 <span className="mf-nm">

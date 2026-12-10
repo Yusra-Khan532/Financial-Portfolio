@@ -6,11 +6,13 @@ import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { PageHeader } from "../components/PageHeader";
+import { InlineLoading } from "../components/LogoLoader";
 import { apiGet, type ApiError } from "../lib/api";
 import { DEMO } from "../lib/demo";
 import { useDocTitle } from "../lib/title";
 import { mountSipPulse, type SipPulseData } from "./engine.js";
 import "./sippulse.css";
+import "../styles/mfaudit624b.css";   // task #624 (MF-35): the loading box
 
 export const SIP_PULSE_LEAD = "Where India's mutual fund money went last month, which kinds of equity funds gained or lost buyers, and how every group of sector funds has done. From AMFI's data.";
 export const SIP_PULSE_NOTE = "Describes how money moved and how fund groups have done; not a recommendation. Information only, not investment advice.";
@@ -38,7 +40,9 @@ export function SipPulsePage() {
           <div className="state card" role="alert"><h2>SIP Pulse is unavailable right now</h2><p>The figures could not be fetched. Please try again in a moment.</p>
             <button className="btn" onClick={() => q.refetch()}>Try again</button></div>
         ) : !d ? (
-          <div aria-busy="true" aria-label="Loading SIP Pulse"><div className="skeleton" style={{ height: 120, borderRadius: "var(--r-ctl)" }} /><div className="skeleton" style={{ height: 420, borderRadius: "var(--r-ctl)", marginTop: 16 }} /></div>
+          // task #624 (the Mutual funds QA audit, MF-35): the first box says what is loading, with the site's loader (the boxes were blank for the 5-10 s
+          // AMFI's figures take; the site keeps skeletons still, so a box alone looked empty)
+          <div aria-busy="true" aria-label="Loading SIP Pulse"><div className="skeleton spl-wait" style={{ height: 120, borderRadius: "var(--r-ctl)" }}><InlineLoading>Loading SIP data…</InlineLoading></div><div className="skeleton" style={{ height: 420, borderRadius: "var(--r-ctl)", marginTop: 16 }} /></div>
         ) : <Body d={d} />}
       </div>
     </>

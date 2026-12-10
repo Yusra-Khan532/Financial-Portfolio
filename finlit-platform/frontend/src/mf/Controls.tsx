@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "../lib/icons";
 import { COLUMNS, DEFAULT_COLS, SIZES, tabDefaults, activeFilterCount, cleanNum, pageWindow, type ColId, type FundFilters, type ListQuery } from "../lib/mf";
 import { Pick, type PickItem } from "./Pick";
+import "../styles/mfaudit624b.css";   // task #624 (the Mutual funds QA audit, part 2)
 
 const RANGES: { k: "1y" | "5y"; label: string }[] = [{ k: "1y", label: "1 year return (total)" }, { k: "5y", label: "5 year return, per year (CAGR)" }];
 
@@ -13,18 +14,26 @@ function Seg({ label, value, options, onChange }: { label: string; value: string
   );
 }
 
-function RangeBox({ label, lo, hi, onLo, onHi }: { label: string; lo: string; hi: string; onLo: (v: string) => void; onHi: (v: string) => void }) {
+function RangeBox({ label, lo, hi, onPair }: { label: string; lo: string; hi: string; onPair: (lo: string, hi: string) => void }) {
   // typed text is kept locally and applied when the box loses focus or Enter is pressed, so every keystroke does not reload the list
-  const [a, setA] = useState(lo), [b, setB] = useState(hi);
+  const [a, setA] = useState(lo), [b, setB] = useState(hi), [bad, setBad] = useState(false);
   useEffect(() => setA(lo), [lo]);
   useEffect(() => setB(hi), [hi]);
-  const go = (v: string, cur: string, f: (v: string) => void) => { const c = cleanNum(v); if (c !== cur) f(c); };
+  // task #624 (MF-15): a "from" above the "to" (50 to 10) is not applied (it could only give an empty list); the boxes say so until it is put right
+  const go = () => {
+    const x = cleanNum(a), y = cleanNum(b);
+    if (x !== "" && y !== "" && Number(x) > Number(y)) { setBad(true); return; }
+    setBad(false);
+    if (x !== lo || y !== hi) onPair(x, y);
+  };
+  const id = "mf-rg-" + label.replace(/\W+/g, "");
   return (
-    <fieldset className="mf-range"><legend>{label}</legend>
-      <label><span className="sr-only">{label}, at least</span><input inputMode="decimal" value={a} placeholder="from" onChange={(e) => setA(e.target.value)} onBlur={() => go(a, lo, onLo)} onKeyDown={(e) => e.key === "Enter" && go(a, lo, onLo)} /></label>
+    <fieldset className={"mf-range" + (bad ? " is-bad" : "")}><legend>{label}</legend>
+      <label><span className="sr-only">{label}, at least</span><input inputMode="decimal" value={a} placeholder="from" aria-invalid={bad || undefined} aria-describedby={bad ? id : undefined} onChange={(e) => setA(e.target.value)} onBlur={go} onKeyDown={(e) => e.key === "Enter" && go()} /></label>
       <span aria-hidden="true">to</span>
-      <label><span className="sr-only">{label}, at most</span><input inputMode="decimal" value={b} placeholder="to" onChange={(e) => setB(e.target.value)} onBlur={() => go(b, hi, onHi)} onKeyDown={(e) => e.key === "Enter" && go(b, hi, onHi)} /></label>
+      <label><span className="sr-only">{label}, at most</span><input inputMode="decimal" value={b} placeholder="to" aria-invalid={bad || undefined} aria-describedby={bad ? id : undefined} onChange={(e) => setB(e.target.value)} onBlur={go} onKeyDown={(e) => e.key === "Enter" && go()} /></label>
       <span aria-hidden="true">%</span>
+      {bad && <p className="mf-range-err" id={id} role="alert">“From” is above “to”. Set a lower “from” or a higher “to”; the list is unchanged until then.</p>}
     </fieldset>
   );
 }
@@ -60,11 +69,12 @@ export function Controls({ q, text, onText, set, filters, loading, part }: { q: 
         <button type="button" className={"btn mf-rangebtn" + (ranged ? " on" : "")} aria-expanded={more} aria-controls="mf-ranges" onClick={() => setMore((m) => !m)}>Return range{ranged ? " · On" : ""} <span aria-hidden="true">{more ? "▴" : "▾"}</span></button>
         {/* task #369: every scheme is listed on arrival; still publishing or stopped is a filter the user chooses (it was a tick box that added the stopped ones) */}
         <Seg label="Status" value={q.status} onChange={(v) => set({ status: v as ListQuery["status"] })} options={[["active", "Still publishing"], ["stopped", "Stopped"], ["", "All"]]} />
-        {n > 0 && <button type="button" className="mf-linkbtn" onClick={() => set({ amc: "", ...tabDefaults(q.tab), status: "", min1y: "", max1y: "", min5y: "", max5y: "" })}>Clear {n} filter{n > 1 ? "s" : ""}</button>}
+        {/* task #624 (MF-15): the link keeps its place while no filter is set (hidden), so it does not push the boxes down the moment one is typed */}
+        <button type="button" className="mf-linkbtn" data-idle={n === 0 || undefined} aria-hidden={n === 0 || undefined} tabIndex={n === 0 ? -1 : undefined} onClick={() => set({ amc: "", ...tabDefaults(q.tab), status: "", min1y: "", max1y: "", min5y: "", max5y: "" })}>Clear {Math.max(n, 1)} filter{n > 1 ? "s" : ""}</button>
       </div>
       {more && (
         <div className="mf-ranges" id="mf-ranges">
-          {RANGES.map((r) => <RangeBox key={r.k} label={r.label} lo={q[`min${r.k}` as "min1y"]} hi={q[`max${r.k}` as "max1y"]} onLo={(v) => set({ [`min${r.k}`]: v } as Partial<ListQuery>)} onHi={(v) => set({ [`max${r.k}`]: v } as Partial<ListQuery>)} />)}
+          {RANGES.map((r) => <RangeBox key={r.k} label={r.label} lo={q[`min${r.k}` as "min1y"]} hi={q[`max${r.k}` as "max1y"]} onPair={(lo, hi) => set({ [`min${r.k}`]: lo, [`max${r.k}`]: hi } as Partial<ListQuery>)} />)}
           <p className="faint">Schemes without a figure for a period (younger funds, IDCW options) are left out while a range is set for it.</p>
         </div>)}
     </section>
