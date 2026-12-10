@@ -110,12 +110,13 @@ def test_a_world_holiday_is_left_out_not_counted_as_no_change():
 # ------------------------------------------------------------------------------------------------ the public-logs lint
 def test_every_offload_workflow_passes_the_lint_and_one_exists():
     flows = sorted((ROOT / ".github" / "workflows").glob("offload-*.yml"))
-    assert [f.name for f in flows] == ["offload-factor-betas.yml", "offload-world-betas.yml"]     # Part 14a added the second
+    assert [f.name for f in flows] == ["offload-analog-stats.yml", "offload-factor-betas.yml", "offload-world-betas.yml"]   # Part 14a added factor-betas, 14b analog-stats
     assert lint.check_all(ROOT) == []
     for f in flows:
         text = f.read_text()
         assert "python -m finlit.world.offload.lint" in text and "workflow_dispatch" in text and "OFFLOAD_SECRET: ${{ secrets.OFFLOAD_SECRET }}" in text
-    assert tasks.TASKS["world-betas"].workflow == flows[1].name and tasks.TASKS["factor-betas"].workflow == flows[0].name
+    assert tasks.TASKS["world-betas"].workflow == flows[2].name and tasks.TASKS["factor-betas"].workflow == flows[1].name
+    assert tasks.TASKS["analog-stats"].workflow == flows[0].name
 
 
 GOOD = (ROOT / ".github" / "workflows" / "offload-world-betas.yml").read_text()
@@ -534,7 +535,7 @@ async def test_offloaded_tasks_appear_in_jobs_status_with_freshness_and_alerts(o
     now = datetime.now(timezone.utc)
     body = await jobs_status.build(store, store.redis, now, {})
     row = {j["name"]: j for j in body["jobs"]}["world-betas"]
-    assert row["class"] == "offload" and row["runner"] == "github" and row["offloaded"] and body["offloaded"] == ["world-betas", "factor-betas"]
+    assert row["class"] == "offload" and row["runner"] == "github" and row["offloaded"] and body["offloaded"] == ["world-betas", "factor-betas", "analog-stats"]
     assert row["state"] == "idle" and "first run" in row["reason"] and not row["overdue"] and "world-betas" not in body["overdue"]
     assert {j["name"] for j in body["jobs"]} >= {"offload-dispatch", "world-sources"}
     async with http(oapp) as c:

@@ -56,7 +56,7 @@ async def export(task: str, request: Request, run: str = "", exp: str = "", sig:
         meta = {"runId": run, "lastOkAt": last["finished_at"].isoformat(timespec="seconds") if last else None,
                 "lastOkScope": last["scope"] if last else None,
                 "lastOkAgeHours": round((datetime.now(timezone.utc) - last["finished_at"]).total_seconds() / 3600, 2) if last else None}
-        raw, counts = await spec.export(conn, meta=meta)
+        raw, counts = await spec.export(conn, meta=meta, **({"store": store} if spec.needs_store else {}))
         why = await ledger.record_export(conn, spec, run, counts["symbols"])
     if why:
         return _no(409, why)
