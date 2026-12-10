@@ -20,4 +20,10 @@ describe("task #631 S2: stock screener filter panel", () => {
     expect(page).not.toContain("Search filters, e.g. debt, ROE, promoter");
     expect("Search filters: debt, ROE…".length).toBeLessThanOrEqual(26);   // about 7.5px a character at 15px, plus the box's padding and icon
   });
+  it("AS1: the advanced screener's peer tag and 'Provisional' note are 12px (were 11px and 11.5px)", () => {
+    const css = read("styles/sx45.css");
+    expect(css).toMatch(/--ui-fs-sx45-tag: 12px;/);
+    expect(css).toMatch(/--ui-fs-sx45-note: 12px;/);
+    expect(css).not.toMatch(/--ui-fs-sx45-[a-z]+: (?:[0-9]|1[01])(?:\.\d+)?px/);
+  });
 });
