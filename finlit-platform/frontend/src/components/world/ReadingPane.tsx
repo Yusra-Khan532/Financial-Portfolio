@@ -1,6 +1,6 @@
 // The Global Desk's reading pane (Global Desk Part 6, docs/WORLD.md D69-D72, task #591): one story, shown beside the desk's table on a computer,
 // as a full-screen sheet on a phone, and as the body of the story page (/world/story/:id). In the zero-budget design's order: FinLit's one-line
-// summary on top (labelled "AI-assisted · Not reviewed" when FinLit's AI writing help wrote it, otherwise the line of facts FinLit holds), the lead
+// summary on top (labelled "AI-assisted · not reviewed" when FinLit's AI writing help wrote it, otherwise the line of facts FinLit holds), the lead
 // headline with its source, time and "Read at publisher", the names, driver and sectors, an official release's details, then every outlet's report
 // (its own headline as a link, its name and time; never an article's text, never a publisher's picture) and the story's timeline.
 // No NewsArticle markup: a story is grouped by FinLit from many outlets, so it carries no author's article data.
