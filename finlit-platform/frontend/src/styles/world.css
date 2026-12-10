@@ -240,6 +240,8 @@ button.wd-cell[aria-pressed="true"] { border-color: var(--text); box-shadow: ins
 .wd-story-more { justify-self: start; margin-top: 2px; padding: 4px 0; border: 0; background: none; color: var(--gold); font: inherit; font-size: var(--fs-13, 13px);
   font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .wd-story-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--r-ctl); }
+.wd-story-acts { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.wd-story-impact { margin-top: 6px; min-width: 0; }
 .wd-story-reps { margin-top: 4px; padding-left: 12px; border-left: 2px solid var(--border); }
 .wd-story-rep { display: grid; gap: 2px; padding: 8px 0; min-width: 0; }
 .wd-story-rh { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: 600; overflow-wrap: anywhere; }

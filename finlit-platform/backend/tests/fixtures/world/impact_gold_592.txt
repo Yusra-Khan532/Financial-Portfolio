@@ -1,0 +1,199 @@
+# Global Desk Part 10 (task #592): the hand-labelled set the story tag rules are measured on (tests/test_world_impact.py).
+# Format: [in] (an Indian outlet or publisher) [src:<register id>] (the publisher, for its own topic) headline ||| drivers (space separated; empty: none).
+# Labelling rule: label every world driver (world/entity_data.py DRIVERS) whose move, decision, release or event the headline reports or names as a
+# cause; a passing word is not a label ("Oil Firm With Indian Roots ..." is about a company, not the oil price). A US inflation print is not India's
+# CPI; a tariff outside the United States is not a US tariff; a Pakistani rupee is not the rupee. Labelled by reading each headline, before the
+# rules were run on the set.
+# The first part is real: headlines recorded from the publisher feeds and Google News on 6-7 Dec 2026 (tests/fixtures/world/*.xml), the outlet's
+# " - Outlet" suffix dropped; tip and brokerage-call headlines (which the desk holds back and never tags) left out. The second part is written in
+# the patterns of Indian and world business news, with the misfires the plan names (palm oil against crude, a gold medal, a telecom tariff).
+# ---------------------------------------------------------------------------------------------------------------- recorded, 6-7 Dec 2026
+[in] Rupee gains 14 paise to 92.89 against US dollar in early trade ||| rupee
+[in] Sensex, Nifty open higher as IT stocks lead; Fed meet in focus ||| us-fed
+[in] Rupee poised for further support on US payrolls drop and RBI rate hike ||| rupee rbi-policy
+[in] HealthQuad leads ₹105-cr funding in PathnSitu Biotechnologies |||
+[in] Mutual Funds raise banking bets as credit growth, asset quality improve |||
+[in] SEBI eases voting norms as private InvITs look to tap public markets ||| sebi-rules
+[in] Oil futures may stay under pressure next week amid geopolitical tensions: Analysts ||| crude-oil
+[in] Today's Gold Rate in India December 6: Gold prices steady in Coimbatore, Nagpur, Visakhapatnam, Surat, Jaipur ||| gold
+[in] Seven IPOs to hit primary market next week to raise ₹6,000 crore |||
+[in] Crude Check: Sideways trend may persist ||| crude-oil
+[in] Banks shrug off RBI's 50 bps hike, lead market recovery ||| rbi-policy
+[in] BIS moves to ban Rhenium, Tungsten in gold jewellery amid concerns over adulteration |||
+[in] SEBI initiates prosecution against Avadhut Sathe Trading Academy |||
+[in] More market hours, more questions: Is India ready? |||
+[in] Veritas Finance IPO to open on December 9, price band set at ₹333–351 |||
+[in] Shalimar Paints gets exchange nod for Infra.Market share swap |||
+[in] Rupee falls 3 paise to close at 93 against US dollar after RBI policy decision ||| rupee rbi-policy
+[in] Tata Sons row: RBI lays out virtues of listing, says will enforce rules as per laid-out statutes |||
+[in] Banks lift markets after RBI's surprise 50 bps rate hike ||| rbi-policy
+[in] Rupee gets immediate lift from RBI's rate surprise, traders look beyond initial reaction ||| rupee rbi-policy
+[in] India's foreign exchange reserves fall below $700 billion in week ended November 27 ||| rupee
+[in] RBI's first outsized rate hike in 4 years drags Indian bonds lower ||| rbi-policy
+Ringgit Seen Extending Slide as Chip Curbs, Fed Worries Mount ||| us-fed
+UK watchdogs to set out rules for tokenised markets by 2028 |||
+US markets week ahead: Federal Reserve rate decision, November inflation data, Broadcom results to drive Wall Street ||| us-fed
+Emerging-Market Investors Are Getting Less Afraid of the Dollar ||| broad-dollar
+[in] Gold price prediction: How Fed rate hike will affect gold rates in India? Impact on yellow metal decoded here ||| gold us-fed
+[in] How Fed rate hike will affect Indian stock market? Impact on Sensex, Nifty decoded here ||| us-fed
+Bitcoin prices plunge below $42,000 for first time in 3 yrs on AI-driven threats; Standard Chartered cuts forecast |||
+[in] Stock market outlook: US Fed meeting to FII flows - 5 factors that will dictate Sensex, Nifty next week ||| us-fed fpi-flows
+[in] Oil Firm With Indian Roots Is Quietly Building A Nigerian Empire |||
+[in] Gold, Silver Rates Live Updates: Gold Prices Shine, Silver Slips; Check Rates In Mumbai, Delhi Chennai, Hyderabad ||| gold
+[in] ICICI Bank Vs HDFC Bank Vs Axis Bank: Morgan Stanley Sees Strong Earnings Growth Ahead |||
+[in] Nipah Virus Scare: Telangana Issues Health Advisory; Check Symptoms, Precautions, Dos And Don'ts |||
+Rupee, bonds to take cues from Fed rate call, portfolio flows ||| rupee us-fed fpi-flows
+RBI Hikes Repo Rate to 6.00% as India Battles Broad-Based Inflation Pressures ||| rbi-policy india-cpi
+RBI Unveils New Omnibus Framework for Bank Bond Issuance in India |||
+Union Bank, IDFC First eye cheaper dollar funding as RBI hedging facility nears expiry |||
+How far will RBI go? Banks divided on future rate action ||| rbi-policy
+[in] RBI raises repo rate to 6%, economists debate future tightening cycle and inflation forecasts ||| rbi-policy
+[in] Currency Check | Rupee opens marginally higher at 92.94 per dollar ||| rupee
+[in] Banks raise repo linked lending rates by 50 bps after RBI's December rate hike ||| rbi-policy
+RBI revises forex reserve rules for import hedges ||| rupee
+Stock markets fall for second day; Sensex dives 852 points amid rising oil prices, RBI rate hike fears ||| crude-oil rbi-policy
+Rupee Defies Strong Dollar for Rare Third Time Since 2000, but Gains Fade ||| rupee broad-dollar
+[in] Costlier EMIs, Better FDs: Decoding the RBI's 50 bps Hike ||| rbi-policy
+[in] RBI's general-purpose bonds for banks to be costlier, carry refinancing risks: Experts |||
+[in] RBI's account aggregator expansion may help small businesses cross loan approval hurdle |||
+Rupee Remains Rangebound Amid Tighter Monetary Policy And Softer Crude Oil Prices ||| rupee crude-oil rbi-policy
+Flipkart seeks RBI nod to hand its lending licence to PhonePe |||
+[in] Do not see inflation as a worry, Govt, RBI working to address it: FM Nirmala Sitharaman ||| india-cpi
+[in] Gold price crosses ₹1.30 lakh again despite RBI rate hike: Why bullion prices are rising ||| gold rbi-policy
+RBI sees no major impact of 50 bps rate hike on GDP growth: Governor Malhotra ||| rbi-policy india-gdp
+[in] RBI raises FY27 GDP growth forecast to 7.5% from 7.1% on economic resilience ||| rbi-policy india-gdp
+Razorpay discloses Rs 58 crore security losses |||
+'Policy Error' to 'More to Come' - Here's what economists said after Friday's RBI rate hike ||| rbi-policy
+Speed, candour and trust: Inside Sanjay Malhotra's two years at RBI |||
+Real Estate Braces For Higher Borrowing Costs After RBI's 50 Bps Repo Rate Hike ||| rbi-policy
+RBI Freezes Withdrawals at Nirmal UCB; Manmode Family in Focus |||
+AEPC seeks policy support as RBI raises repo rate ||| rbi-policy
+Rupee report: Weekly rupee-dollar parity |||
+Iran war live: US says F-16 downed near Hormuz hit by another US aircraft ||| geopolitical-shock shipping-chokepoints
+Trump calls for 'giant' rate cut ahead of Federal Reserve meeting ||| us-fed
+Pakistan says huge car bomb used in mine attack, blames India ||| geopolitical-shock
+Houthi drone strikes iconic Riyadh tower ||| geopolitical-shock
+Surfer dies in shark attack in eastern Australia |||
+US military executes Fort Hood attacker by firing squad |||
+Hezbollah says it is launching political campaign to defend its existence |||
+Highway tunnel fire in China kills 26, state media reports |||
+Hamas military chief killed in overnight Gaza strike, says IDF ||| geopolitical-shock
+India wants to be a chip powerhouse. What's standing in its way? |||
+China's Copper Spread Flares Again in Warning of Tight Market ||| base-metals
+Stocks Slip as AI Trade Faces Scrutiny, Bonds Fall: Markets Wrap ||| ai-capex
+India Private Banks Narrow Gap With State Lenders as Rates Rise ||| rbi-policy
+Ingenia Shares Sink as Warburg Pincus Drops Takeover Plan |||
+'Buying a fire extinguisher from the arsonists': Bankers fume about Big Tech's AI risk ||| ai-capex
+[in] India, U.S. hold 'positive, forward-looking' discussions on trade pact ||| us-tariffs
+[in] Commercial LPG prices hiked ₹20 per cylinder, ATF slashed ₹23.58 per litre ||| crude-oil
+[in] IIP growth surges to series-high of 13.2% in October 2026 on low-base effect ||| india-gdp
+[in] Explained | Will new U.S. tariffs speed up India-U.S. trade deal talks? ||| us-tariffs
+[in] The fiscal cost of cash-transfer schemes ||| union-budget
+[in] Broad-based pressure on food prices continues: RBI Bulletin ||| india-cpi
+[in] Air passenger services see 35% inflation in Q2; banking, securities transaction witness deflation ||| india-cpi
+[in] Oil and gas production to pick up in 4-5 years as recent measures take effect, Petroleum Ministry says ||| crude-oil gas-lng
+[in] OMCs achieve 0.08% biodiesel blending in H1, lower than target; cite feedstock shortage |||
+[in] India-U.S. trade deal signing will still 'take some time', says Commerce Secretary Rajesh Agrawal ||| us-tariffs
+[in] Rising prices reflect government's economic mismanagement: Congress ||| india-cpi
+[in] Export duty on diesel hiked ₹2.5/litre, ATF ₹1.5/litre, petrol remains nil ||| crude-oil union-budget
+Hong Kong Gold Exchange to admit mainland Chinese, overseas firms as associate members |||
+Houthis strike landmark Saudi skyscraper and power plant as conflict escalates ||| geopolitical-shock
+Hamas confirms Israeli strike killed military chief in Gaza ||| geopolitical-shock
+Responding to G20 snub, Zelensky expresses doubt over Trump's stance on Putin |||
+Trump demanded 50% cut of Nvidia China chip sales, Huang testifies ||| ai-capex
+Taiwan Stocks Tumble 5% as Nvidia Reviews Chip Shipments ||| ai-capex
+U.S. stock index futures fall as markets weigh rate hike risks, Nvidia relief ||| us-fed ai-capex
+Apple could build an App Store for AI agents |||
+Stock Futures Edge Higher Ahead of Historic 23-Hour Trading Launch and Fed Week ||| us-fed
+Asia shares edge down, with wary eye on Nvidia ||| ai-capex
+A higher-stakes Fed meeting, chip earnings, and more Nvidia fallout: What to watch this week ||| us-fed ai-capex
+Chinese tech giants rent banned Nvidia chips in US data centers as the loophole stays open ||| ai-capex
+Nvidia CEO Repeatedly Says "I Do Not Recall" to Congress |||
+DOJ investigates Alice Huang over potential foreign-agent violations |||
+[in][src:rbi-press] Auction of State Government Securities |||
+[in][src:rbi-press] Rate of interest on Government of India Floating Rate Bond 2031 |||
+[in][src:sebi-rss] Exemption Order in the matter of Kirloskar Industries Limited |||
+[in][src:sebi-rss] Review of threshold for unitholder approval for conversion of Private Listed InvIT into Public InvIT and Review of Framework related to InvITs ||| sebi-rules
+[in][src:sebi-rss] Settlement Order in the matter of Augusta Investments I Pte.Ltd., Marina IV LP and Marina V Holdings LP |||
+[in][src:pib-rss] Khelo India National Conclave for Sports Academies to be Held on December 8 |||
+[src:fed-press] Minutes of the Board's discount rate meetings on October 19 and October 28, 2026 ||| us-fed
+[src:fed-press] Federal Reserve Board issues enforcement action with former employee of First Security Bancorp |||
+[src:fed-press] Federal Reserve issues FOMC statement ||| us-fed
+[src:fed-press] Federal Reserve Board releases results of the 2025 Survey of Consumer Finances |||
+[src:ustr-press] American Farmers, Manufacturers, and Producers Praise the Trump Administration's Proposed Tariff Action to Chart a More Sustainable Course for the World Economy ||| us-tariffs
+[src:ustr-press] Serbia |||
+[src:eia-today-in-energy] Oil flows through Middle East chokepoints increased in the third quarter ||| crude-oil shipping-chokepoints
+[src:eia-today-in-energy] Refineries have shifted production away from gasoline to middle distillates |||
+[src:eia-today-in-energy] U.S. natural gas inventories end injection season above normal levels ||| gas-lng
+[src:eia-today-in-energy] EIA forecasts Alaskan crude oil production to grow 13% in 2027 ||| crude-oil
+[src:eia-today-in-energy] Hydropower generation in the Southwest fell to record lows this summer |||
+[src:ecb-press] Philip R. Lane: The euro yield curve: 2026 versus 2019 |||
+[src:ecb-press] Boris Vujčić: The AI opportunity for the euro area and the ECB |||
+Wall Street begins 23-hour trading |||
+Gambian president wins third term in tight election |||
+# ---------------------------------------------------------------------------------------------------------------- written in the patterns of the press
+Crude palm oil futures rise on Bursa Malaysia as Indonesia curbs exports ||| palm-oil
+[in] India cuts import duty on crude palm oil, soyoil to ease edible oil prices ||| palm-oil
+Brent crude climbs above $82 a barrel after OPEC+ extends output cuts ||| crude-oil opec
+Oil prices fall as US crude inventories build ||| crude-oil
+[in] Indian shooter wins gold at Asian Games |||
+[in] Gold Cup final: India to face Japan on Sunday |||
+[in] Gold rate today: yellow metal slips ₹600 on MCX as dollar firms ||| gold broad-dollar
+[in] Monsoon session of Parliament to begin on July 21 |||
+[in] IMD forecasts above-normal monsoon rainfall for 2027 ||| monsoon
+[in] Kharif sowing lags as rain deficit widens in central India ||| monsoon
+[in] Jio, Airtel announce mobile tariff hikes of up to 20% |||
+Trump announces 25% tariffs on Indian goods from August 1 ||| us-tariffs
+EU imposes tariffs on Chinese electric vehicles |||
+[in] Sun Pharma's Halol plant gets warning letter from USFDA ||| usfda
+[in] USFDA issues Form 483 with three observations to Aurobindo Pharma unit ||| usfda
+[in] Lupin gets USFDA nod for generic diabetes drug ||| usfda
+[in] China curbs exports of key starting materials, Indian API makers face cost pressure ||| china-api
+[in] Government extends PLI scheme for bulk drugs by two years ||| china-api
+[in] NPCI launches new UPI API for developers |||
+[in] Steel ministry seeks safeguard duty on cheap Chinese imports ||| china-steel
+Iron ore prices slide as China's steel output falls ||| china-steel
+Copper hits record on LME as supply tightens ||| base-metals
+[in] Hindalco's aluminium output rises 8% in Q2 ||| base-metals
+[in] Indian exporters brace for EU carbon border tax from January ||| eu-cbam
+Houthi attacks force ships away from Red Sea, container rates jump ||| shipping-chokepoints geopolitical-shock
+Freight rates on Asia-Europe route double in a month ||| shipping-chokepoints
+[in] FPIs pull out ₹12,000 crore from Indian equities in November ||| fpi-flows
+[in] FIIs turn net buyers for third straight session ||| fpi-flows
+[in] Retail inflation eases to 0.25% in October on cheaper vegetables ||| india-cpi
+US CPI rises 0.3% in November, core inflation steady |||
+[in] India's GDP grows 8.2% in Q2, fastest in six quarters ||| india-gdp
+China's economy grew 4.8% in third quarter |||
+[in] Fiscal deficit at 52% of full-year target by October ||| union-budget
+[in] Union Budget 2027: Sitharaman raises capex to ₹12 lakh crore ||| union-budget
+Accenture cuts revenue guidance as clients pull back discretionary spending ||| it-peers
+Cognizant beats Q3 estimates, raises full-year outlook ||| it-peers
+[in] TCS Q3 net profit rises 9% as deal wins grow ||| earnings-season
+[in] Infosys shares fall after Q2 results miss estimates ||| earnings-season
+Microsoft to spend $80 billion on AI data centres this year ||| ai-capex
+Treasury yields climb as traders price fewer Fed cuts ||| us-yields us-fed
+US 10-year yield hits 4.6%, highest since May ||| us-yields
+[in] Indian bond yields rise after RBI rate hike ||| rbi-policy
+Dollar index slips to three-month low ahead of Fed meeting ||| broad-dollar us-fed
+OPEC+ agrees to raise oil output from January ||| opec crude-oil
+[in] Qatar signs 20-year LNG supply deal with GAIL ||| gas-lng
+[in] CNG prices hiked by ₹2 per kg in Delhi ||| gas-lng
+Greenhouse gas emissions hit record, UN says |||
+Israel strikes Iranian nuclear sites; oil jumps 8% ||| geopolitical-shock crude-oil
+Russia launches massive missile attack on Ukraine's power grid ||| geopolitical-shock
+Trade war fears weigh on Asian markets ||| us-tariffs
+[in] SEBI tightens F&O rules, raises contract size for index derivatives ||| sebi-rules
+[in] SEBI bars five entities for front-running |||
+[in] Bank sanctions ₹500 crore loan to Adani Ports |||
+US imposes new sanctions on Russian oil producers ||| geopolitical-shock crude-oil
+[in] Rupee hits record low of 93.5 against the dollar ||| rupee
+Pakistan rupee weakens past 300 per dollar |||
+[in] Petrol, diesel prices unchanged for 200th day ||| crude-oil
+MSCI India weight rises in emerging markets index review ||| fpi-flows
+[in] Sugar output seen down 8% on weak monsoon ||| monsoon
+Nickel prices jump after Indonesia ore export curbs ||| base-metals
+[in] Strike by bank unions on Dec 16 against privatisation |||
+Powell says Fed in no hurry to cut rates ||| us-fed
+[in] Box office: war drama crosses ₹300 crore |||
+[in] Budget airlines add 40 routes for winter schedule |||
+[in] GST Council cuts rates on 30 items ||| union-budget
