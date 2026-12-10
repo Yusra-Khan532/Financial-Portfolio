@@ -148,3 +148,6 @@ main .hh>#platform,main .hh>#compare{scroll-margin-top:0}
 #lp-cq .btn.lq-sent{height:auto!important;pointer-events:none;cursor:default;box-shadow:none;color:var(--muted);white-space:normal;line-height:1.25;text-align:center}
 /* Task #631 H1: the "Where to begin" card's second line, under the plan's name: how many of the tools that plan has */
 #begin .lp-go-p .lp-go-n{display:block;padding-left:14px;font:400 12px/1.35 var(--sans);color:var(--muted)}
+/* Task #631 DS5 (same cause elsewhere): the "New" badge is white 12px text on the dark theme's mint (#4fc08c), 2.27:1; the dark theme's text on
+   its mint buttons (--action-on-primary, #0D1B15) reads 7.8:1 on it (AA needs 4.5:1). The light theme's badge already passes and is unchanged. */
+:root[data-theme="dark"] .lp-new{color:var(--action-on-primary)}
