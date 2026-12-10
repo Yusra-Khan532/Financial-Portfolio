@@ -52,6 +52,9 @@ import "../styles/sectors-pack.css";
 import "../styles/dashboard.css";
 import "../styles/dash316.css";
 import { afterDot } from "../lib/dots";
+import { HiddenAmountsBar, HideAmountsButton } from "../p1/hide/HideAmounts";   // task #621 (pack 04): the eye switch and its bar
+/** Task #621 (pack 04): the blocks that hold the member's own money, where "Hide amounts" masks rupee amounts; market blocks keep theirs. */
+const OWN = new Set(["glance", "portfolio", "mfglance", "etfglance", "mystocks"]);
 
 /** Task #248: the Step 1 blocks that read the member's portfolios; the Showing bar sits above them when any is on. */
 const PICKED = new Set(["mystocks", "say", "portfolio", "mfglance", "etfglance"]);
@@ -195,7 +198,7 @@ export function Dashboard() {
       </Card>);
     if (c.key === "watch") return <WatchToday items={items} loading={loadingFollowed || (followed.length > 0 && loadingRows)} plan={plan}
       parts={{ movers: c.ids.includes("movers") ? meta.movers.min : null, second: c.ids.includes("second") ? meta.second.min : null, buckets: c.ids.includes("buckets") ? meta.buckets.min : null }} />;
-    if (c.key === "stack") return <>{c.ids.map((id) => <div key={id} className="dx-stack-i" id={`dsh-b-${id}`} data-block={id}><XSlot>{body(id)}</XSlot></div>)}</>;
+    if (c.key === "stack") return <>{c.ids.map((id) => <div key={id} className="dx-stack-i" id={`dsh-b-${id}`} data-block={id} data-p1-hide={OWN.has(id) ? "" : undefined}><XSlot>{body(id)}</XSlot></div>)}</>;
     return body(c.ids[0]);
   };
   const visible = groups.filter((g) => ui.sec === "all" || g.step.id === ui.sec || !groups.some((x) => x.step.id === ui.sec));
@@ -205,22 +208,23 @@ export function Dashboard() {
     <DashCardsProvider userId={user.id}>
     <DxProvider>
     <div className="wrap dsh">
+      <HiddenAmountsBar />
       <header className="dsh-head card">
         <div><div className="dsh-kicker">Dashboard</div><h1 className="ui-title">{greetingWord(istHour())}{name ? `, ${name}` : ""}</h1><p className="dsh-meta">{sub}</p></div>
-        <div className="dsh-actions"><SetupChip steps={setup.steps} n={setup.n} />
+        <div className="dsh-actions"><HideAmountsButton /><SetupChip steps={setup.steps} n={setup.n} />
           <button type="button" className="dsh-btn" aria-pressed={edit} onClick={() => { setEdit(!edit); if (params.has("edit")) setParams({}, { replace: true }); }}>{edit ? "Done" : "Customise"}</button></div>
       </header>
       {edit && <Customise layout={p.dashboard} plan={plan} onChange={(dashboard) => prefs.set({ dashboard })} onReset={() => prefs.set({ dashboard: [] })} onDone={() => setEdit(false)} />}
       <TodayStrip symbols={symbols} held={[...heldPick]} rows={rows} prism={has(PLAN_FOR_PRISM)} loading={loadingRows} />
       {/* task #551: the headline of the member's AI portfolio summary and its top "Worth reviewing first" item, linking to the card */}
-      <SwotTile />
+      <div className="p1-root p1-inline" data-p1="hide" data-p1-hide=""><SwotTile /></div>
       <SectionFilter sections={groups.map((g) => ({ id: g.step.id as Exclude<Sec, "all">, title: g.step.title }))} />
       <div className="dsh-grid" id="dsh-grid" data-sec={ui.sec}>
         {visible.map((g, gi) => {
           const cells = [
             <SectionHead key={"step-" + g.step.id} id={`dsh-s-${g.step.id}`} title={g.step.title} line={g.step.line}>{fromNews(g)}</SectionHead>,
             ...(g.blocks.some((b) => PICKED.has(b.id)) ? [<div key="dsh-show" className="dsh-cell full" data-block="show"><ShowingBar pick={pick} kinds={kinds} /></div>] : []),
-            ...cellsOf(g.blocks).map((c) => <div key={c.key} id={c.key === "stack" ? "dsh-b-stack" : `dsh-b-${c.key}`} className={"dsh-cell " + c.size + (c.key === "stack" ? " dx-stack" : "")} data-block={c.key}>{c.key === "stack" ? cell(c) : <XSlot>{cell(c)}</XSlot>}</div>),
+            ...cellsOf(g.blocks).map((c) => <div key={c.key} id={c.key === "stack" ? "dsh-b-stack" : `dsh-b-${c.key}`} className={"dsh-cell " + c.size + (c.key === "stack" ? " dx-stack" : "")} data-block={c.key} data-p1-hide={OWN.has(c.key) ? "" : undefined}>{c.key === "stack" ? cell(c) : <XSlot>{cell(c)}</XSlot>}</div>),
           ];
           // task #310 part E (05-phone.md, fix 6): with "All sections" chosen, a phone shows the sections after the second as closed rows (name and line).
           // One section picked in the section filter is already short, so it is drawn open. Desktop unchanged (PhoneFold draws nothing of its own there).

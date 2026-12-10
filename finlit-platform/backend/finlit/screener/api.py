@@ -161,7 +161,9 @@ async def catalog(request: Request):
         "groups": groups,
         # NSE sectors only: the ones an NSE industry sits under (task #64, file 04, data fix 2); a stray label held by one or two companies is not a sector to filter by
         "sectors": [{"name": n, "n": c} for n, c in t.sectors if n in {s for _, s, _ in t.industries if s}],
-        "industries": [{"name": n, "sector": s, "nseSector": nse_levels(n, s)[0], "n": c} for n, s, c in t.industries],
+        # task #631 R2: only industries that sit under an NSE sector are listed, so the list matches NSE's; a stray label held by one company ("Machinery &
+        # Equipment") made it read "All 60". The company keeps its label and stays in every other list.
+        "industries": [{"name": n, "sector": s, "nseSector": ns, "n": c} for n, s, c in t.industries if (ns := nse_levels(n, s)[0])],
         # task #259 (pack 03 §3): NSE's macro sectors (12) and sectors (22) for the linked lists; "sectors" above stays for older links
         "macros": [{"name": n, "n": c} for n, c in t.macros],
         "nseSectors": [{"name": n, "macro": m, "n": c} for n, m, c in t.nsectors],

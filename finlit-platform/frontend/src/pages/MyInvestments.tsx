@@ -32,6 +32,7 @@ import { planName, plansFromText } from "../lib/planNames";
 import { EQ_SECTIONS, EQ_STEPS, ETF_SECTIONS, ETF_STEPS, EquityTab, EtfTab, MF_SECTIONS, MF_STEPS, MfTab } from "../myinvest/KindTabs";
 import { StepCtx } from "../portfolio/pack/EqSteps385";
 import { QtyDialog } from "../myinvest/QtyDialog";
+import { HiddenAmountsBar } from "../p1/hide/HideAmounts";   // task #621 (pack 04): the bar while amounts are hidden
 import "../styles/myinvest.css";
 import { PageBottom } from "../portfolio/shared/PageBottom";
 import { VisitFolds } from "../portfolio/shared/VisitFold";
@@ -79,7 +80,7 @@ export function MyInvestmentsPage() {
     // from the `pfx` class: pf.css, bundled with the Equity page, gives every .pfx page base type (14/20), a p/h2/ul margin reset and a .tw max-width, so
     // after a visit to the Equity page 1,277 of this page's 1,350 boxes moved and the Every company frame lost its F1 bleed (measured at 1,440 px).
     // VisitFolds (K1, E2): Key figures and the bottom's two folds closed on every visit, open for the rest of the visit once opened
-    <VisitFolds><div className="wrap mi">
+    <VisitFolds><div className="wrap mi" data-p1-hide="">
       <Gate tier={PLAN_FOR_ALL_INVESTMENTS} title="See all your investments together" points={["Your shares, mutual funds and ETFs in one place, valued from your quantities", "Every company you own, counted once, looking through your funds and ETFs", "Each kind's beta against the Nifty 500, and beta together"]}>
         <Body />
       </Gate>
@@ -170,6 +171,7 @@ function Body() {
     <>
       {/* task #277 (changes 1, 2): the compact top: title row, the money box that says what it covers, Your portfolios (they replace the header card,
           the accounts bar and the dark summary box) */}
+      <HiddenAmountsBar />
       <TopCard d={d} money={money} allMoney={moneyAll} accs={accRows} cur={acc?.id ?? "all"} onPick={setAcc} openQty={() => setQty(true)} loading={q.isLoading} />
       {/* task #551: the AI summary card, Overall (funds and stocks together) when both are held, else the side that is */}
       {silver && <AiSummaryCard start="combined" sig={holdings.map((h) => `${h.id}:${h.qty}:${h.price}:${h.side ?? ""}`).join("|") + "#" + (mfB.dataUpdatedAt || 0)}

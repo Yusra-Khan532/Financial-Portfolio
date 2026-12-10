@@ -27,6 +27,7 @@ import "./eq-top.css";
 import { PageTabs } from "../../components/PageTabs";
 import { dateFormat } from "../../lib/format";
 import { capFirst } from "../../lib/dots";
+import { HideAmountsButton } from "../../p1/hide/HideAmounts";
 
 export const EQ_VIEWS: View[] = ["portfolio", "diversification", "risk"];
 export const EQ_VIEW_NAME: Record<View, string> = { portfolio: "Portfolio", diversification: "Diversification", risk: "Risk" };
@@ -79,6 +80,7 @@ export function EqTitle({ plan, asOf, loading = false, add, clear, more }: { /**
         {stamp && <span className="eqx-asof" aria-live="polite">{stamp}</span>}
       </div>
       <div className="eqx-acts">
+        <HideAmountsButton />{/* task #621 (pack 04): the eye switch, first in the header's buttons */}
         {add}
         <span className="eqx-menu" ref={m.box}>
           <button type="button" className="pfx-btn eqx-more" aria-haspopup="menu" aria-expanded={m.open} aria-label="More: related pages and Clear portfolio" onClick={() => m.setOpen(!m.open)}>⋯</button>

@@ -165,10 +165,10 @@ describe("Chat History on phones and narrow windows (the header's History button
     fireEvent.click(screen.getByRole("button", { name: "Chat History" }));
     expect(screen.getByText("Your recent questions, kept in this browser only.")).toBeTruthy();
   });
-  it("the stylesheet hides the header button only where the full window's side menu shows (981px and up, menu open)", async () => {
+  it("task #628: the stylesheet keeps the header button in every window (it no longer hides beside the side menu)", async () => {
     const { readFileSync } = await import("node:fs");
     const css = readFileSync(`${process.cwd()}/src/styles/ask-memory.css`, "utf8");
-    expect(css).toMatch(/@media \(min-width: 981px\) \{ \.aif\.full:not\(\.nomenu\) \.aim-hist \{ display: none; \} \}/);
+    expect(css).not.toMatch(/\.aim-hist \{ display: none/);
     expect(css).not.toMatch(/:[^;{}\n]*#[0-9a-f]{3,8}\b/i);                                       // tokens only
   });
 });
