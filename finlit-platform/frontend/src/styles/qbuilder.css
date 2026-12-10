@@ -59,7 +59,7 @@
 .qb-undo, .qb-stale { margin: 0; font-size: var(--fs-13); color: var(--muted); }
 .qb-opts-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
 .qb-opts-row .scr-cm { margin-left: auto; } .qb-run { min-width: 160px; }
-.qb-check { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-14); cursor: pointer; max-width: 440px; } .qb-check input { margin-top: 4px; } .qb-check small { display: block; color: var(--muted); font-size: var(--fs-13); margin-top: 2px; }
+.qb-check { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-14); cursor: pointer; max-width: 440px; } .qb-check input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--gold); }   /* task #631 Q1: was the browser's 13px box; 18px as the site's forms */ .qb-check small { display: block; color: var(--muted); font-size: var(--fs-13); margin-top: 2px; }
 /* task #521: the Columns menu opens DOWNWARDS under its button; .qb-cm-up (set by lib/dropPlace.ts only when there is no room below) opens it upwards.
    When it fits neither way it gets a max height from the same script and scrolls inside, so it never goes off screen. */
 .qb-colmenu { position: absolute; right: 0; top: calc(100% + 8px); bottom: auto; z-index: 30; width: min(340px, 86vw); display: grid; gap: 10px; padding: 14px; overflow: auto; overscroll-behavior: contain; }

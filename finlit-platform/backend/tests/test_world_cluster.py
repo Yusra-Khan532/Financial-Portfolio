@@ -277,8 +277,8 @@ async def test_the_stories_route_behind_the_desk_switch(app, anon):  # noqa: F81
             sid = await conn.fetchval("SELECT id FROM news_stories WHERE first_seen BETWEEN '2031-04-01' AND '2031-05-31' ORDER BY id LIMIT 1")
             await conn.execute("UPDATE feature_flags SET enabled = false WHERE name = 'world_desk'")
         wapi._flag["at"] = 0.0
-        assert (await anon.get("/api/world/stories")).status_code == 404
-        assert (await anon.get(f"/api/world/stories/{sid}")).status_code == 404
+        assert (await anon.get("/api/world/stories")).json()["detail"]["status"] == "desk_closed"      # Part 6 (D71): like Part 9
+        assert (await anon.get(f"/api/world/stories/{sid}")).status_code == 403
         admin = await make_admin(app, "stories-admin@example.com")
         r = await admin.get(f"/api/world/stories/{sid}")
         assert r.status_code == 200 and r.headers["cache-control"] == "private, no-store"
@@ -291,7 +291,7 @@ async def test_the_stories_route_behind_the_desk_switch(app, anon):  # noqa: F81
             await conn.execute("UPDATE feature_flags SET enabled = true WHERE name = 'world_desk'")
         wapi._flag["at"] = 0.0
         r = await anon.get(f"/api/world/stories/{sid}")
-        assert r.status_code == 200 and r.headers["cache-control"] == "private, max-age=60"
+        assert r.status_code == 200 and r.headers["cache-control"] == "public, max-age=60"          # Part 6 (D71): one answer for everyone
     finally:
         async with store.pool.acquire() as conn:
             await conn.execute("UPDATE feature_flags SET enabled = false WHERE name = 'world_desk'")
@@ -344,3 +344,52 @@ def test_a_dated_daily_column_is_a_new_story_each_day_and_broad_names_count_half
     assert cluster.match(b, s2) is None                                                               # gold alone is half a name: cosine 0.83 is not enough
     b.broad = frozenset()
     assert cluster.match(b, s2) == ("entities", 0.83)
+
+
+# ------------------------------------------------------------------------------------------------ memory (10 Dec 2026: three runs killed in a row)
+def test_stored_vectors_are_kept_as_4_byte_floats_and_compare_the_same():
+    from array import array
+    a, b = [0.6, 0.8, 0.0], [0.8, 0.6, 0.0]
+    ca, cb = cluster.compact(a), cluster.compact(b)
+    assert isinstance(ca, array) and ca.typecode == "f" and len(ca) == 3
+    assert abs(embed.cosine(ca, cb) - embed.cosine(a, b)) < 1e-6 and abs(embed.cosine(ca, b) - 0.96) < 1e-6
+    assert cluster.compact(None) == () and cluster.compact([]) == () and embed.cosine(cluster.compact(None), cb) == 0.0
+
+
+def test_an_open_storys_member_takes_a_few_kb_not_a_list_of_python_floats():
+    import random
+    import tracemalloc
+    rnd = random.Random(7)
+    rows = [{"id": i, "kind": "media", "tip_flag": False, "published_at": T, "title": f"Aether and BASF form specialty chemicals venture {i}",
+             "title_simhash": rnd.getrandbits(63), "language": "en", "story_id": i // 5, "ents": [f"{i % 50}|company"],
+             "vec": [round(rnd.uniform(-0.1, 0.1), 5) for _ in range(embed.DIMS)]} for i in range(1000)]
+    tracemalloc.start()
+    try:
+        before = tracemalloc.get_traced_memory()[0]
+        its = [cluster._it(r) for r in rows]
+        per_item = (tracemalloc.get_traced_memory()[0] - before) / len(its)
+    finally:
+        tracemalloc.stop()
+    assert per_item < 5000, per_item          # a list of 384 Python floats alone is about 12 KB
+    assert all(len(it.vec) == embed.DIMS for it in its)
+
+
+@pytest.mark.asyncio
+async def test_open_stories_read_in_small_chunks_place_a_late_report_the_same_way(monkeypatch, store):  # noqa: F811
+    await _clean(store)
+
+    def fake(texts):
+        return [[1.0, 0.0] if "BASF" in t or "Aether" in t else [0.0, 1.0] for t in texts]
+    fake.version = "fake-v1"
+    try:
+        ids = await _seed(store, EVENT + OTHERS)
+        await cluster.run(store, now=T, embedder=fake, summaries=False)
+        s = await _story(store, ids[EVENT[0][4]])
+        monkeypatch.setattr(cluster, "OLD_CHUNK", 1)          # every member read on its own: the chunks must add up to the whole
+        late = await _seed(store, [(301, "scmp", "South China Morning Post", "scmp.com", "BASF picks India's Aether for specialty chemicals joint venture", "media", (AETHER, BASF), "en")])
+        out = await cluster.run(store, now=T, embedder=fake, summaries=False)
+        assert out["status"] == "ok" and out["items"] == 1
+        s2 = await _story(store, next(iter(late.values())))
+        assert s2["id"] == s["id"] and s2["outlets"] == s["outlets"] + 1
+    finally:
+        await _clean(store)

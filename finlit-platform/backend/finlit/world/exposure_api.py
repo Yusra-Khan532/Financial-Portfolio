@@ -8,6 +8,8 @@ Administrators only (role, sign-in code, Origin and CSRF checked); every change 
     GET  /api/world/admin/exposure?status=&symbol=   the review queue (pending by default): each figure with its quote, page, the quote check, the page
                                                      text around the quote, and the counts; the catalogue of types, metrics and units; the defaults
     GET  /api/world/admin/exposure/documents?symbol= the company's stored documents (annual reports first) to quote from
+    GET  /api/world/admin/exposure/extraction        Part 13b's extraction status: last run, reports read, figures proposed / held / rejected /
+                                                     accepted, the free calls used per provider, the queue and the next window
     POST /api/world/admin/exposure/check             the quote check of a figure being written (nothing saved)
     POST /api/world/admin/exposure                   add one figure from a stored report; it waits for review like any other
     POST /api/world/admin/exposure/{id}/accept       make a pending figure a company fact (its quote must be on the stored page)
@@ -27,6 +29,7 @@ from pydantic import BaseModel, Field
 from ..auth.routes import Ctx, admin_ctx, fail, ip_of
 from ..auth.service import audit, current
 from . import exposure as X
+from . import exposure_extract as XE
 from .api import desk_on
 
 router = APIRouter(prefix="/api/world")
@@ -95,7 +98,7 @@ class FigureIn(BaseModel):
     metric: str = Field(..., max_length=48)
     value: Optional[float] = None
     value_text: Optional[str] = Field(None, max_length=X.TEXT_MAX)
-    unit: str = Field(..., pattern="^(pct|inr_cr|usd_mn|count|text)$")
+    unit: str = Field(..., pattern="^(pct|inr_cr|inr_mn|inr_lakh|usd_mn|count|text)$")
     source_doc_url: str = Field(..., max_length=800)
     page: Optional[int] = Field(None, ge=1, le=5000)
     cited_text: Optional[str] = Field(None, max_length=X.QUOTE_MAX)
@@ -108,7 +111,7 @@ class CheckIn(BaseModel):
     page: Optional[int] = Field(None, ge=1, le=5000)
     cited_text: Optional[str] = Field(None, max_length=X.QUOTE_MAX)
     value: Optional[float] = None
-    unit: str = Field("pct", pattern="^(pct|inr_cr|usd_mn|count|text)$")
+    unit: str = Field("pct", pattern="^(pct|inr_cr|inr_mn|inr_lakh|usd_mn|count|text)$")
 
 
 class ReviewIn(BaseModel):
@@ -122,7 +125,7 @@ class CorrectIn(BaseModel):
     metric: Optional[str] = Field(None, max_length=48)
     value: Optional[float] = None
     value_text: Optional[str] = Field(None, max_length=X.TEXT_MAX)
-    unit: Optional[str] = Field(None, pattern="^(pct|inr_cr|usd_mn|count|text)$")
+    unit: Optional[str] = Field(None, pattern="^(pct|inr_cr|inr_mn|inr_lakh|usd_mn|count|text)$")
     source_doc_url: Optional[str] = Field(None, max_length=800)
     page: Optional[int] = Field(None, ge=1, le=5000)
     cited_text: Optional[str] = Field(None, max_length=X.QUOTE_MAX)
@@ -133,7 +136,8 @@ def _who(ctx: Ctx) -> str:
     return str(ctx.email or ctx.user_id or "admin")
 
 
-def _admin_row(r: Dict[str, Any], names: Dict[str, str], context: Optional[Dict[str, str]], pages: Optional[int], changes: int) -> Dict[str, Any]:
+def _admin_row(r: Dict[str, Any], names: Dict[str, str], context: Optional[Dict[str, str]], pages: Optional[int], changes: int,
+               extraction: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     v = X._num(r["value"])
     return {"id": r["id"], "symbol": r["symbol"], "name": names.get(r["symbol"]) or r["symbol"], "fy": r["fy"], "fyLabel": X.fy_label(r["fy"]),
             "type": r["type"], "typeLabel": X.TYPES[r["type"]]["label"], "metric": r["metric"], "label": X.metric_label(r["type"], r["metric"]),
@@ -143,7 +147,7 @@ def _admin_row(r: Dict[str, Any], names: Dict[str, str], context: Optional[Dict[
             "figureInQuote": X.figure_in_quote(v, r["unit"], r["cited_text"]), "note": r["note"],
             "extractedBy": r["extracted_by"], "extractedAt": X._iso(r["extracted_at"]), "confidence": X._num(r["confidence"]),
             "verifiedBy": r["verified_by"], "verifiedAt": X._iso(r["verified_at"]), "status": r["status"], "statusLabel": X.STATUS_LABEL[r["status"]],
-            "reason": r["reason"], "version": r["version"], "changes": changes}
+            "reason": r["reason"], "version": r["version"], "changes": changes, "extraction": extraction}
 
 
 def _catalogue() -> Dict[str, Any]:
@@ -158,6 +162,7 @@ async def _rows_out(conn, rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     names = {r["symbol"]: r["name"] for r in await conn.fetch("SELECT symbol, name FROM companies WHERE symbol = ANY($1::text[])", syms)}
     counts = {r["exposure_id"]: r["n"] for r in await conn.fetch(
         "SELECT exposure_id, count(*) AS n FROM company_exposure_changes WHERE exposure_id = ANY($1::bigint[]) GROUP BY 1", [r["id"] for r in rows])}
+    extracted = await XE.item_info(conn, [r["id"] for r in rows if str(r.get("extracted_by") or "").startswith(XE.ACTOR_PREFIX)])
     out = []
     for r in rows:
         context, pages = None, None
@@ -166,7 +171,7 @@ async def _rows_out(conn, rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             pages = doc["pages"] if doc else None
             if r["status"] == "pending" and state != r["quote_check"]:      # the report was stored (or replaced) since: the queue shows today's check
                 r = {**r, "quote_check": state}
-        out.append(_admin_row(r, names, context, pages, counts.get(r["id"], 0)))
+        out.append(_admin_row(r, names, context, pages, counts.get(r["id"], 0), extracted.get(r["id"])))
     return out
 
 
@@ -208,6 +213,13 @@ async def admin_documents(request: Request, symbol: str, ctx: Ctx = Depends(admi
             "ORDER BY (kind = 'Annual report') DESC, filed DESC NULLS LAST, link LIMIT 40", sym)
     docs = [{"link": r["link"], "kind": r["kind"], "title": r["title"], "filed": X._iso(r["filed"]), "pages": r["pages"]} for r in rows]
     return Response(content=orjson.dumps({"symbol": sym, "name": name, "documents": docs}), media_type="application/json", headers=NO_STORE)
+
+
+@router.get("/admin/exposure/extraction")
+async def admin_extraction(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
+    """The Extraction block (Part 13b): the last run, reports read, figures proposed, held, rejected and accepted, the free calls used, the queue."""
+    body = await XE.status(request.app.state.store)
+    return Response(content=orjson.dumps(body), media_type="application/json", headers=NO_STORE)
 
 
 @router.post("/admin/exposure/check")

@@ -5,7 +5,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 src = json.loads((ROOT / "backend/finlit/normalize/glossary_data.json").read_text(encoding="utf-8"))
-web = {"version": src["version"], "source": src["source"], "topics": src["topics"], "terms": src["terms"]}
+# Task #621 (pack 06): the save check of the Where to find it and Worked example parts; nothing is written while a term fails it
+import sys as _sys
+_sys.path.insert(0, str(ROOT / "backend"))
+from finlit.normalize.glossary_parts import check_all  # noqa: E402
+problems = check_all(src["terms"])
+if problems:
+    raise SystemExit("Glossary not saved; fix these first:\n  " + "\n  ".join(problems))
+web ={"version": src["version"], "source": src["source"], "topics": src["topics"], "terms": src["terms"]}
 (ROOT / "frontend/src/content/glossary.json").write_text(json.dumps(web, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 fx = ROOT / "frontend/public/demo/RELIANCE/ratios.json"
 if fx.exists():

@@ -335,7 +335,13 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         if store is None and os.environ.get("JOBS_WATCH", "1") == "1":   # the supervisor cannot report its own death: the web process watches its heartbeat (docs/JOBS.md)
             from .jobs.alerts import watch_supervisor
             jobs_watch = asyncio.create_task(watch_supervisor(app))
+        loop_watch = None
+        if store is None and os.environ.get("LOOP_WATCH", "1") == "1":   # task #631 PF1: log what holds the event loop for 2 s or more
+            from .looplag import LoopWatch
+            loop_watch = LoopWatch().start()
         yield
+        if loop_watch:
+            loop_watch.stop()
         lists.cancel()
         if jobs_watch:
             jobs_watch.cancel()
@@ -524,6 +530,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world.router)   # /api/world/*: the Global Desk (docs/WORLD.md); Part 0: the source register and the desk switch
     from .world import gauges_api as _world_gauges
     app.include_router(_world_gauges.router)   # /api/world/gauges: Part 26, FinLit-computed gauges (public)
+    from .world import screen_api as _world_screen
+    app.include_router(_world_screen.router)   # /api/world/markets: Part 7, the world markets screen (public, one cached answer)
     from .world import entities_api as _world_entities
     app.include_router(_world_entities.router)   # /api/world/admin/entities, aliases, mentions, taxonomy: Part 2's Console tab World names
     from .world import coverage as _world_coverage
@@ -540,6 +548,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_ai_router.admin)   # /api/admin/ai-router*: Console > AI quotas, the free-quota AI router (Global Desk Part 23)
     from .world import betas_api as _world_betas
     app.include_router(_world_betas.router)   # /api/world/betas: Part 14a, factor statistics of sectors and companies (behind world_desk; administrators always)
+    from .world import analogs_api as _world_analogs
+    app.include_router(_world_analogs.router)   # /api/world/analogs and /api/world/events: Part 14b, analogs and event studies (gated like /api/world/betas)
     from .world.offload import api as _offload
     app.include_router(_offload.router)   # /api/world/offload/* and /api/world/admin/offload: Part 24, offloaded compute (signed export, guarded results)
     from .macro_outlook import api as _mo

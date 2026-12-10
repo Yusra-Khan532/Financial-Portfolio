@@ -384,6 +384,7 @@ h2 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); m
 .rtrack b { position: absolute; top: 4px; height: 12px; border-radius: var(--ui-r-mark); }
 .mrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--border); align-items: center; }
 .mrow:first-child { border-top: 0; padding-top: 0; }
+.mrow[id^="ratios-"][data-hit], .mrow[id^="ratios-"]:target { background: color-mix(in srgb, var(--gold) 24%, transparent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 24%, transparent); border-radius: var(--ui-r-mark); scroll-margin-top: 120px; }   /* task #621: the row a glossary link opened */
 .mrow .k { font-size: var(--fs-14); display: flex; align-items: center; gap: 6px; min-width: 0; }
 .mrow .v { font-size: var(--fs-16); font-weight: 600; text-align: right; white-space: nowrap; }
 .mrow .d { grid-column: 1 / -1; font-size: var(--fs-13); color: var(--faint); }
