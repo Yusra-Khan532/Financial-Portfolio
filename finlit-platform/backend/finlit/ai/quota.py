@@ -247,6 +247,27 @@ class Quota:
         except Exception:
             pass
 
+    # ------------------------------------------------------------------------------------------ the facts-only floor (Part 12's usage panel)
+    @staticmethod
+    def _fo_key(now: datetime) -> str:
+        return f"ai:fo:{now.astimezone(IST).date().isoformat()}"
+
+    async def facts_only(self, task: str, now: datetime) -> None:
+        """A call that ended on the facts-only result (every provider tried or skipped), counted per task for FinLit's own IST day."""
+        try:
+            k = self._fo_key(now)
+            await self.redis.hincrby(k, task, 1)
+            await self.redis.expire(k, DAY_TTL)
+        except Exception:   # nosec B110 - a counter for the Console only
+            pass
+
+    async def facts_only_today(self, now: datetime) -> Optional[Dict[str, int]]:
+        try:
+            raw = await self.redis.hgetall(self._fo_key(now)) or {}
+        except Exception:
+            return None
+        return {_s(k): int(_s(v) or 0) for k, v in raw.items()}
+
     # ------------------------------------------------------------------------------------------ the Console's view
     async def usage(self, row: Mapping[str, Any], now: datetime, brief_last: Optional[datetime]) -> Dict[str, Any]:
         clock = row.get("reset_clock") or "utc-midnight"

@@ -1,0 +1,79 @@
+/* Global Desk Part 12 (task #637, docs/WORLD.md D77 to D80): the page /world/methodology and Console > World health. Prefix wq-. Builds on
+   world.css (wd-box, wd-pill and its tones). A table becomes one card a row below 760 px, with each cell's label, so nothing scrolls sideways on a
+   phone. Sizes from the type scale only; radii from the site's tokens. */
+.wq-sec { gap: 10px; }
+.wq-asof, .wq-note, .wq-floor, .wq-empty { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wd-box p.wq-asof, .wd-box p.wq-note, .wd-box p.wq-floor, .wd-box p.wq-empty { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wq-h3 { margin: 6px 0 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+
+/* tables */
+.wq-t { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.wq-t thead th { padding: 8px 10px; text-align: left; white-space: normal; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--border); }
+.wq-t td, .wq-t tbody th { padding: 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); font-size: var(--fs-14); line-height: var(--lh-14);
+  font-weight: 400; min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+.wq-t tbody tr:last-child td, .wq-t tbody tr:last-child th { border-bottom: 0; }
+.wq-t .wq-c-name { font-weight: 600; }
+.wq-detail { display: block; margin-top: 4px; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 400; color: var(--muted); }
+.wq-t-lanes thead th:nth-child(1) { width: 34%; }
+.wq-t-lanes thead th:nth-child(5) { width: 128px; }
+.wq-num { font-variant-numeric: tabular-nums; }
+
+/* the three scores */
+.wq-scores { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 760px) { .wq-scores { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.wq-score { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); min-width: 0; }
+.wq-score h3 { margin: 0; font-size: var(--ui-fs-h3); }
+.wq-score dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.wq-score dt { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wq-score dd { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; font-variant-numeric: tabular-nums; }
+.wd-box .wq-score p { font-size: var(--fs-13); line-height: var(--lh-13); }
+.wq-below { color: var(--loss); }
+
+/* corrections */
+.wq-cors { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.wq-cor { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); display: grid; gap: 6px; min-width: 0; }
+.wq-cor-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.wq-kind { padding: 0 8px; border: 1px solid var(--border); border-radius: var(--ui-r-pill); font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wq-cor-b { margin: 0; display: grid; gap: 6px; }
+.wq-cor-b dt { font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); }
+.wq-cor-b dd { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); overflow-wrap: anywhere; }
+.wd-box p.wq-cor-m { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wq-cor-off { opacity: .7; }
+.wq-toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: var(--fs-14); line-height: var(--lh-14); }
+
+/* Console > World health */
+.wq-adm { display: grid; gap: 16px; }
+.wq-adm-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.wq-adm-head h3 { margin: 0; }
+.wq-adm-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 14px; }
+@media (min-width: 760px) { .wq-adm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wq-adm-wide { grid-column: 1 / -1; } }
+.wq-adm-grid textarea { min-height: 72px; }
+.wq-adm .fld { display: grid; gap: 4px; font-size: var(--fs-13); line-height: var(--lh-13); min-width: 0; }
+.wq-adm .fld input, .wq-adm .fld select, .wq-adm .fld textarea { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--ui-field-line);
+  border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font-size: var(--fs-16); font-family: inherit; }
+.wq-adm .wq-nav .fld { flex: 1 1 220px; }
+.wq-adm fieldset.wq-label legend { padding: 0 4px; font-size: var(--fs-14); line-height: var(--lh-14); font-weight: 600; }
+.wq-msg { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); }
+.wq-msg-bad { color: var(--loss); }
+.wq-label { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-ctl); min-width: 0; }
+.wq-label-t { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: 600; overflow-wrap: anywhere; }
+.wq-label-meta { margin: 0; font-size: var(--fs-12); line-height: var(--lh-12); color: var(--muted); }
+.wq-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.wq-chip { padding: 2px 10px; border: 1px solid var(--border); border-radius: var(--ui-r-pill); background: var(--s1); color: var(--text); font-size: var(--fs-12); line-height: var(--lh-12); cursor: pointer; }
+.wq-chip[aria-pressed="true"] { border-color: var(--ui-on-bg); background: var(--ui-on-bg); color: var(--ui-on-fg); font-weight: 600; }
+.wq-first { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
+.wq-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wq-misses { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 360px; overflow-y: auto; }
+.wq-misses li { font-size: var(--fs-13); line-height: var(--lh-13); overflow-wrap: anywhere; }
+.wq-misses code { font-size: var(--fs-12); }
+
+@media (max-width: 759px) {
+  .wq-t thead { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wq-t thead tr { display: block; padding: 0; border: 0; }
+  .wq-t, .wq-t tbody { display: block; }
+  .wq-t tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .wq-t tbody tr:last-child { border-bottom: 0; }
+  .wq-t td, .wq-t tbody th { display: block; padding: 0; border: 0; }
+  .wq-t td::before { content: attr(data-l); display: block; font-size: var(--fs-12); line-height: var(--lh-12); font-weight: 600; color: var(--muted); }
+  .wq-t .wq-c-name { grid-column: 1 / -1; }
+}

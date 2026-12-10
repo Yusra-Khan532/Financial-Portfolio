@@ -145,7 +145,7 @@ async def test_every_blank_has_its_reason(app):
     body = (await c.get(URL)).json()
     flexi = next(h for h in body["holdings"] if h["code"] == BASE + 3)
     assert flexi["invested"] is None and "not known" in flexi["investedWhy"] and flexi["gain"] is None and flexi["gainWhy"]
-    assert flexi["xirr"] is None and "purchase date" in flexi["xirrWhy"]
+    assert flexi["xirr"] is None and "date of this buy" in flexi["xirrWhy"] and flexi["xirrCode"] == "no_date"     # task #629: the buy's words
     assert flexi["returns"]["r1y"] is None and flexi["returns"]["why"] and flexi["terWhy"] and flexi["aumWhy"]
     assert flexi["current"] == 805.0 and flexi["weight"] == 100.0
     liquid = next(h for h in body["holdings"] if h["code"] == BASE + 4)
