@@ -1,7 +1,6 @@
 -- Global Desk Part 15 (docs/WORLD.md, task #643; D97 to D104): the impact engine v2. Event typing instead of keyword tags, entity linking limited
--- to Part 2's candidates, an importance gate, and evidenced sector and company cards for the stories that pass it. Number 213, as the coordinator
--- assigned on 10 Dec 2026: 204 to 208 are taken (204 Part 12, 205 Part 13b, 206 Part 14b, 207 Part 7, 208 FinLit AI's advice refusals on main),
--- 209 and 210 are used on open branches (task #621), 211 is Part 11's, 212 is held for Part 17 and 220 is on main.
+-- to Part 2's candidates, an importance gate, and evidenced sector and company cards for the stories that pass it. Number 216 (moved from 213 on 10 Dec 2026: 209 to 213 are
+-- held by task #621's branches, 211 is also Part 11's on main, 214 and 215 are held for Parts 16 and #646, 218 to 224 by other tasks).
 --
 -- story_events: one row per story, rewritten by the world-classify job when the story's version or the engine's version changes. The event type
 -- (Part 2's taxonomy, event_types.code, or 'none'), who decided it (FinLit's rules, the AI router's classify task, or the rules alone while the

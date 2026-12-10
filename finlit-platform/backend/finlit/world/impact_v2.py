@@ -21,7 +21,7 @@ the rule is written for). FinLit's checks, in order:
   4. causal and forecast words (will, likely, cause, rally, ...): the line is dropped (no causal claim beyond the rule's mechanism);
   5. the linter again on every string of the built card; a slip makes the card lint_failed, never shown.
 Status: published ("AI-assisted · not reviewed"), review (top-tier events wait for an administrator; readers see the v1 card meanwhile), approved
-("AI-assisted · reviewed"), rejected (with the reason), insufficient, lint_failed. Every card is kept in impact_cards (migration 213) with the engine
+("AI-assisted · reviewed"), rejected (with the reason), insufficient, lint_failed. Every card is kept in impact_cards (migration 216) with the engine
 version, provider, prompt hash, evidence ids and evidence, the answer, the card, the lint result, the status and the reviewer.
 
 Confidence tiers (D101), per sector line, from explicit criteria; the card's tier is its lowest line's:
