@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import type { Holding, Portfolio } from "../holdings/types";
 import {
-  glancePoints, holdingName, holdingsModel, kindOf, maxLabel, moveCounts, movesOf, nameGroups, ordinal, parseExitLoad, pctS, ranked, romLevel, shortHolding, squarify, stepText, topMoves,
+  glancePoints, holdingName, holdingsModel, kindOf, maxLabel, moveCounts, movesOf, ordinal, parseExitLoad, pctS, ranked, romLevel, shortHolding, squarify, stepText, topMoves,
 } from "./mfReport";
 
 const H = (name: string, isin: string | null, industry: string | null, assetClass: string, pct: number, prevPct: number | null, change: string, stockSymbol: string | null = null): Holding =>
@@ -33,9 +33,10 @@ const PF: Portfolio = {
 const PPFAS_EXIT = "10% of the units may be redeemed without any exit load from the date of allotment. Any redemption or switch-out in excess of the limit shall be subject to the following exit load: 2.00 % if the investment is redeemed on or before 365 days from the date of allotment of units.1.00 % if the investment is redeemed after 365 days but on or before 730 days from the date of allotment of units.No Exit Load will be charged if investment is redeemed after 730 days from the date of allotment of units";
 
 describe("names as shown", () => {
-  it("drops Limited, keeps the publisher's code beside the words for a tri-party repo", () => {
+  it("drops Limited; a tri-party repo by its clearing name (task #635's PDF), net receivables in sentence case", () => {
     expect(holdingName("HDFC Bank Limited")).toBe("HDFC Bank");
-    expect(holdingName("TRP_021126")).toBe("Tri-party repo (TRP_021126 as published)");
+    expect(holdingName("TRP_021126")).toBe("Tri-party repo (TREPS)");
+    expect(holdingName("Net Receivables / (Payables)")).toBe("Net receivables / (payables)");
     expect(shortHolding("Meta Platforms Registered Shares A")).toBe("Meta Platforms");
     expect(shortHolding("Power Grid Corporation of India Limited")).toBe("Power Grid");
   });
@@ -67,11 +68,9 @@ describe("section 06: every count and total from the disclosure", () => {
     expect(m.industries.find((x) => x.name === "Listed abroad")!.holdings).toHaveLength(2);
     expect(m.industries[0].pct).toBeGreaterThanOrEqual(m.industries[1].pct);
   });
-  it("the name buttons count only the other holdings", () => {
-    const g = nameGroups(m.rest);
-    expect(g.size[0].label).toBe("All 4");
-    expect(m.rest.filter(g.size[2].test)).toHaveLength(3);
-    expect(g.type.map((x) => x.key)).toEqual(["other", "debt", "cash"]);
+  it("the other holdings are the lines after the 10 largest (grouped by task #635: mfOtherHoldings635.test.ts)", () => {
+    expect(m.rest.map((r) => r.kind)).toEqual(["other", "cash", "debt", "debt"]);
+    expect(m.rest[0].isin).toBe("INE041025011");
   });
   it("draws the 10 largest as boxes that fill the space exactly", () => {
     const boxes = squarify(m.top.map((r) => ({ v: r.pct, item: r })), 0, 0, 800, 340);

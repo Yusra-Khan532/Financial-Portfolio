@@ -5,8 +5,9 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { dateIN, nf } from "../../lib/format";
 import { categoryShort, compareUrl } from "../../lib/mf";
-import { fundShort, holdingsModel, KIND_NAME, shortHolding, moveCounts, movesOf, nameGroups, ordinal, pctS, pctU, ptsS, ranked, toneOf, type CmpItem, type HRow, type Move, type MoveKind, type RankKey } from "../../lib/mfReport";
+import { fundShort, holdingsModel, shortHolding, moveCounts, movesOf, ordinal, pctS, pctU, ptsS, ranked, toneOf, type CmpItem, type Move, type MoveKind, type RankKey } from "../../lib/mfReport";
 import { Donut, Treemap } from "./charts";
+import { OtherHoldings } from "./OtherHoldings";
 import { fact, type Report } from "./data";
 import { figures } from "./FundReport";
 import { Dd, GoldLock, HBar, Lead, Fig, Seg, labelCls, tip } from "./ui";
@@ -14,9 +15,6 @@ import { DiscDrop } from "../../components/DiscDrop";
 
 /** The fund house as the disclosure names it ("PPFAS Mutual Fund, monthly portfolio disclosure" → "PPFAS Mutual Fund"). */
 const house = (p: { source?: string | null }) => (p.source || "Fund house").replace(/,?\s*monthly portfolio disclosure\s*$/i, "").trim() || "Fund house";
-const sumPct = (xs: { pct: number }[]) => xs.reduce((a, x) => a + x.pct, 0);
-const holdTip = (h: HRow, count: number) => tip(h.name, `Share of the fund\t${nf(h.pct, 2)}%`, h.industry ? `Industry\t${h.industry}` : `Type\t${KIND_NAME[h.kind]}`,
-  h.valueLakh != null ? `Value\t₹${nf(h.valueLakh, 2)} lakh` : null, `Size rank\t${h.rank} of ${count}`);
 const top10Metric = (r: Report) => (r.score && !r.score.locked ? r.score.metrics?.find((m) => m.id === "TOP10_CONC_REL" && m.peer != null) ?? null : null);
 function useNarrow(q = "(max-width: 720px)") {
   const get = () => typeof window !== "undefined" && !!window.matchMedia && window.matchMedia(q).matches;
@@ -58,26 +56,6 @@ export function peekFacts(r: Report) {
 
 // ------------------------------------------------------------------------------------------------ 06 What it invests in
 
-function Names({ rest, count }: { rest: HRow[]; count: number }) {
-  const groups = useMemo(() => nameGroups(rest), [rest]);
-  const [g, setG] = useState("all");
-  const cur = [...groups.size, ...groups.type].find((x) => x.key === g) || groups.size[0];
-  const list = rest.filter(cur.test);
-  const pill = (x: (typeof groups.size)[number]) => (
-    <button type="button" key={x.key} className="msr-pill" aria-pressed={g === x.key} onClick={() => setG(x.key)}>
-      {x.kind && <span className={"msr-dot k-" + x.kind} />}{x.label}<span className="msr-pc">{rest.filter(x.test).length}</span></button>);
-  return (<>
-    <div className="msr-pills" style={{ display: "block" }}>
-      <div className="msr-pg" role="group" aria-label="By size"><span className="msr-pl">By size</span>{groups.size.map(pill)}</div>
-      {groups.type.length > 1 && <div className="msr-pg" role="group" aria-label="By type"><span className="msr-pl">By type</span>{groups.type.map(pill)}</div>}
-    </div>
-    <p className="msr-tcount" role="status"><b>{list.length} holding{list.length === 1 ? "" : "s"}</b> in this group, together {nf(sumPct(list), 2)}% of the fund. Point at a name to see its share.</p>
-    <ul className="msr-names">{list.map((h) => (
-      <li key={h.i} {...holdTip(h, count)} tabIndex={h.symbol ? undefined : 0}><span className={"msr-dot k-" + h.kind} />
-        {h.symbol ? <Link className="msr-co" to={`/stocks/${encodeURIComponent(h.symbol)}`}>{h.name}</Link> : <span>{h.name}</span>}</li>))}</ul>
-  </>);
-}
-
 export function HoldingsSec({ r }: { r: Report }) {
   const p = r.portfolio;
   const m = useMemo(() => (p ? holdingsModel(p) : null), [p]);
@@ -101,11 +79,7 @@ export function HoldingsSec({ r }: { r: Report }) {
     <div className="msr-maphead"><h3 className="msr-h3">10 largest holdings</h3><span className="msr-scalekey" aria-hidden="true">Smaller share<i />Bigger share</span></div>
     <p className="msr-small msr-muted">Box size and shade both show the share of the fund. Point at a box to see its industry; boxes in the same industry light up together. Select a box to open the company page.</p>
     <Treemap top={m.top} count={m.count} />
-    {m.rest.length > 0 && <>
-      <h3 className="msr-h3 msr-mt">The other {m.rest.length} holdings</h3>
-      <p className="msr-small msr-muted" style={{ marginBottom: 12 }}>Choose a group. Names only, largest first.</p>
-      <Names rest={m.rest} count={m.count} />
-    </>}
+    {m.rest.length > 0 && <OtherHoldings rest={m.rest} count={m.count} asOf={p.asOf} />}
     <div className="msr-ia">
       <div className="msr-panel msr-ip"><h3 className="msr-h3">By industry</h3>
         {m.industries.length ? <div className="msr-bars">{m.industries.slice(0, 10).map(indBar)}</div> : <p className="msr-empty">The disclosure gives no industry for these holdings.</p>}</div>

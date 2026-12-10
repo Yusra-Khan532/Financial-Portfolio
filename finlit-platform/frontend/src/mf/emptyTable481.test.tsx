@@ -28,9 +28,13 @@ const draw = () => render(
 describe("#481 an empty Mutual funds list keeps its columns and its edges", () => {
   it("the column names are still there (Scheme, Category, Mutual Fund Score, NAV, the returns), with the Returns group heading", () => {
     const { container } = draw();
-    const heads = [...container.querySelectorAll("thead tr:last-child th")].map((t) => t.textContent!.trim());
-    expect(heads.slice(0, 7)).toEqual(["Scheme", "Category", "Mutual Fund Score", "NAV", "1 year", "3 yrs p.a.", "5 yrs p.a."]);
+    // task #624 MF-11: the first row holds Scheme and the columns outside a group (each over both rows) and the Returns heading over its three
+    // columns; the second row holds those three
+    const [top, sub] = [...container.querySelectorAll("thead tr")].map((r) => [...r.querySelectorAll("th")].map((t) => t.textContent!.trim()));
+    expect(top.slice(0, 5)).toEqual(["Scheme", "Category", "Mutual Fund Score", "NAV", "Returns"]);
+    expect(sub).toEqual(["1 year", "3 yrs p.a.", "5 yrs p.a."]);
     expect(container.querySelector(".mf-retgrp")!.textContent).toBe("Returns");
+    expect(container.querySelector<HTMLTableCellElement>(".mf-retgrp")!.colSpan).toBe(3);
     expect(container.querySelectorAll("tbody tr")).toHaveLength(0);
   });
   it("the reason is said under the head, as a status, and no score note or score request is made for an empty list", () => {

@@ -65,7 +65,7 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
   });
   it("C-2 'Find a filter' at the top of the panel jumps to the matching group and opens it", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
-    const find = within(panel()).getByPlaceholderText("Find a filter, e.g. expense, ELSS, worst fall…");
+    const find = within(panel()).getByPlaceholderText("Find a filter, e.g. ELSS");
     expect(panel().querySelector(".mfs-find")!.compareDocumentPosition(panel().querySelector('[data-fgx="type"]')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const costBtn = () => within(panel()).getByRole("button", { name: /^Cost/ });
     expect(costBtn().getAttribute("aria-expanded")).toBe("false");

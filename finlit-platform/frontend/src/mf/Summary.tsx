@@ -1,4 +1,6 @@
 // The overview panel and quick-sort pills above the scheme table: how the schemes shown did, in one glance, and a way to read the table in a chosen order.
+import { SortMenu } from "../components/screener/PageParts";   // task #624 MF-09: the screeners' Sort menu
+import "../styles/sortmenu.css";
 import type { ReactNode } from "react";
 import { SORT_PILLS, summarise } from "../lib/mfSummary";
 import { aumText, pctText, terText, type FundRow, type ListQuery } from "../lib/mf";
@@ -44,21 +46,15 @@ export function SummaryCards({ items, total, plan = "Direct", scope = "in the ch
   );
 }
 
-/** Task #341 (prompt section 13): one "Order by" list holding every order, and the first three as quick buttons beside it (it was eight pills in a
- *  row that wrapped). The same eight orders and the same sorting; a column heading's own sort shows as "Sorted by a column heading" in the list. */
-export const QUICK_SORTS = 3;
+/** Task #341 (prompt section 13): one list holding every order (it was eight pills in a row that wrapped). Task #624 MF-09: the list is the
+ *  screeners' own Sort menu (SortMenu), not a native select, and the three quick buttons that repeated its first three orders are gone (the audit:
+ *  "keep either the dropdown or the chips, not both"). The same eight orders and the same sorting; a column heading's own sort shows as "the column
+ *  picked in the table". */
 export function SortPills({ q, onSort }: { q: ListQuery; onSort: (key: ListQuery["sort"], dir: "asc" | "desc") => void }) {
   const cur = SORT_PILLS.findIndex((p) => q.sort === p.key && q.dir === p.dir);
   return (
     <div className="mf-pills" role="group" aria-label="Read the table in this order">
-      <label className="mf-sortsel"><span className="mf-pl">Order by</span>
-        <select value={cur < 0 ? "" : String(cur)} onChange={(e) => { const p = SORT_PILLS[+e.target.value]; if (p) onSort(p.key, p.dir); }}>
-          {cur < 0 && <option value="" disabled>Sorted by a column heading</option>}
-          {SORT_PILLS.map((p, i) => <option key={p.key + p.dir} value={String(i)}>{p.label}</option>)}
-        </select></label>
-      <span className="mf-qsorts" role="group" aria-label="Quick orders">
-        {SORT_PILLS.slice(0, QUICK_SORTS).map((p) => { const on = q.sort === p.key && q.dir === p.dir; return <button key={p.key} type="button" className={on ? "on" : ""} aria-pressed={on} onClick={() => onSort(p.key, p.dir)}>{p.label}</button>; })}
-      </span>
+      <SortMenu value={cur < 0 ? "" : String(cur)} options={SORT_PILLS.map((p, i) => ({ v: String(i), label: p.label }))} onPick={(v) => { const p = SORT_PILLS[+v]; if (p) onSort(p.key, p.dir); }} />
     </div>
   );
 }

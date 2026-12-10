@@ -9,11 +9,11 @@ const SHORT: Record<string, string> = {
   "/premium/report": "Premium reports", "/eps-calculator": "P/E, EPS & PEG calculator", "/dcf": "DCF calculator", "/sip-calculator": "SIP calculator", "/xirr-calculator": "XIRR calculator",
   "/graphs": "Chart builder", "/graphs/advanced": "Correlation charts", "/fii-dii": "FII & DII", "/macro": "India economy",
   "/results": "Results", "/results/quarter": "Results", "/ipo": "IPO", "/news": "News & filings", "/news/journal": "News Journal",
-  "/funds/screener": "MF screener", "/funds": "Mutual funds", "/etfs": "ETFs", "/holdings": "Equity portfolio", "/mf-portfolio": "MF portfolio", "/etf-portfolio": "ETF portfolio", "/watchlist": "Watchlists",
+  "/funds/screener": "Mutual fund screener", "/funds": "Mutual funds", "/etfs": "ETFs", "/holdings": "Equity portfolio", "/mf-portfolio": "MF portfolio", "/etf-portfolio": "ETF portfolio", "/watchlist": "Watchlists",
 };
 /** Pages that exist but are not in the menus. */
 const EXTRA: Record<string, string> = {
-  "/fund-score-screener": "Mutual Fund Score screener", "/funds/compare": "Mutual fund compare", "/funds/insights": "Mutual fund trends", "/etfs/compare": "Compare ETFs",
+  "/fund-score-screener": "Mutual Fund Score screener", "/funds/compare": "Mutual fund compare", "/funds/insights": "Mutual fund industry trends", "/etfs/compare": "Compare ETFs",
   "/etfs/compare-index-funds": "ETF vs index fund", "/plans": "Plans", "/faq": "FAQs", "/methodology/mf-score": "What the score means",
   "/premium": "Gold dashboards", "/account": "Account", "/portfolio": "Portfolio report", "/leadership-label": "Leadership label",
 };
