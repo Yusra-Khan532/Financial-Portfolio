@@ -74,7 +74,8 @@ import "../portfolio/pack/equity-pack.css";
 import { coTitle, subLine, titleOf } from "../lib/companyLabel";
 import { PLAN_FOR_PORTFOLIO, PLAN_FOR_PRISM } from "../lib/planGates";
 import { planName } from "../lib/planNames";   // task #388 (file 36, B2): plan names from the plan list
-import { KnowPop, closePops } from "../portfolio/pack/Round388";   // task #388 part A (developer file 36)
+import { KnowPop, closePops } from "../portfolio/pack/Round388";
+import { HiddenAmountsBar } from "../p1/hide/HideAmounts";   // task #621 (pack 04): the bar while amounts are hidden   // task #388 part A (developer file 36)
 
 /** Equity portfolio: give it the names of the shares you own (typed, pasted or from a broker file) and it describes the list: how strong each share is, where the list sits by
  *  sector and size, what moves together, where the risk comes from and how the list has moved against the NIFTY 50. Names are enough; task #217 adds each share's buy history
@@ -438,9 +439,10 @@ export function HoldingsPage() {
 
   const switcher = <StickySwitch list={pfList} cur={cur} onPick={(id) => { setCur(id); setOpenLots(new Set()); }} figs={pfFigs} defs={eqViews(lines.length)} view={view} onView={(v) => setView(v)} tabsId="eq-tabs" fresh={[]} />;
   return (
-    <HideSlim.Provider value={true}><HideButtons.Provider value={false}><KnowPop.Provider value={true}><VisitFolds><div className="wrap ipo pfx sp eq">
+    <HideSlim.Provider value={true}><HideButtons.Provider value={false}><KnowPop.Provider value={true}><VisitFolds><div className="wrap ipo pfx sp eq" data-p1-hide="">
       <Gate tier={PLAN_FOR_PORTFOLIO} title="Score your portfolio" points={[`FinLit Prism for every share you own (${planName(PLAN_FOR_PRISM)})`, "How spread out the list is, and what moves together", "Share of risk and the NIFTY 50 comparison", "Import Excel, CSV or PDF statements"]}>
         <div className="pfx-flow">
+        <HiddenAmountsBar />
         <section className="card eqx-top" aria-label="Equity portfolio">
           {/* task #388 reopened (developer file 38, E3): the date of the shares' own prices only; while they load, "Loading prices…" (the index's last
               close stood in for about 5 seconds and showed an older day). An empty list has no prices, so no date. */}

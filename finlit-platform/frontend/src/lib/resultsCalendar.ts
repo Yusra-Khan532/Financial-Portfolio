@@ -84,12 +84,18 @@ export function lastDayLine(verdicts: Record<Verdict, number> | null | undefined
   return { sub: `${n0(good)} Strong or Good · ${capFirst(n0(bad))} Poor or loss · ${capFirst(n0(none))} without figures yet`, parts: VERDICTS.map((k) => ({ k, n: verdicts[k] })) };
 }
 
-/** The Your companies tile: how many of the member's companies (held or followed) have reported this quarter, and how many are due this week. */
-export function yoursTile(held: number, followed: number, reported: number, inQuarter: number, dueThisWeek: number): { value: string; unit: string; sub: string; tone: "good" | "mixed" | "plain" } {
+/** The Your companies tile: how many of the member's companies (held or followed) have reported this quarter, and how many are due this week.
+ *  Task #631 RS2: while their dates are being read, or when they could not be read, or when none of them has a date this quarter, the tile says
+ *  so; it never reads "0 of 0 reported" above "5 you hold · 2 you follow". */
+export type DatesState = "ready" | "loading" | "error";
+export function yoursTile(held: number, followed: number, reported: number, inQuarter: number, dueThisWeek: number, state: DatesState = "ready"): { value: string; unit: string; sub: string; tone: "good" | "mixed" | "plain" } {
   const total = held + followed;
   if (!total) return { value: "None", unit: "added yet", sub: "Add shares to your portfolio or a watchlist to follow their dates here.", tone: "plain" };
   const due = dueThisWeek ? `${n0(dueThisWeek)} due this week` : "none due this week";
   const who = [held ? `${n0(held)} you hold` : "", followed ? `${n0(followed)} you follow` : ""].filter(Boolean).map(afterDot).join(" · ");
+  if (state === "loading") return { value: "…", unit: "reading dates", sub: `${who} · Reading their result dates…`, tone: "plain" };
+  if (state === "error") return { value: "–", unit: "dates not read", sub: `${who} · Their result dates could not be read just now`, tone: "plain" };
+  if (!inQuarter) return { value: "No dates", unit: "this quarter yet", sub: `${who} · None has a results date announced for this quarter yet`, tone: "plain" };
   const all = inQuarter > 0 && reported >= inQuarter;
   return { value: all ? `All ${n0(inQuarter)}` : `${n0(reported)} of ${n0(inQuarter)}`, unit: "reported", sub: `${who} · ${capFirst(due)}`, tone: all ? "good" : reported ? "mixed" : "plain" };
 }

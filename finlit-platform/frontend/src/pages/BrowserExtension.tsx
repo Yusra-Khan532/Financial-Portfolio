@@ -17,16 +17,17 @@ function WhatYouGet() {
   return <ul className="ext-gets" aria-label="What the extension does">{rows.map(([i, t, d]) => <li key={t}><span className="ext-gi" aria-hidden="true"><Icon name={i} /></span><span><b>{t}</b>{d}</span></li>)}</ul>;
 }
 
-/** What the card looks like, with example figures (it is a picture of the extension, not live data). Task #283: the company score is FinLit Prism, FinLit's
+/** What the card looks like, with example figures (it is a picture of the extension, not live data). Task #631 BE1: the company is a made-up one,
+ *  "Example Industries Ltd", so made-up figures are never read as a real company's (it showed Reliance at 78 Healthy while its report said 58 Average). Task #283: the company score is FinLit Prism, FinLit's
  *  only company score, on a plan that has it; other plans see the key figures and "FinLit Prism · see plans". */
 function Preview() {
   const label = "FinLit Prism 78 out of 100, Healthy, with its four parts";
   return (
     <div className="ext-pv">
-      <div className="ext-demo" role="img" aria-label={`Example of the FinLit card: Reliance Industries, ${label}, and key figures`}>
+      <div className="ext-demo" role="img" aria-label={`Example of the FinLit card for a made-up company, Example Industries: ${label}, and key figures`}>
         <div className="eh"><Icon name="bars" />FinLit Ventures</div>
         <div className="eb">
-          <h4>Reliance Industries Ltd</h4><small>RELIANCE · Oil &amp; Gas · Example</small>
+          <h4>Example Industries Ltd</h4><small>EXAMPLE · Industrials · Made-up company and figures</small>
           <div className="ep">
             <div className="ephd"><b>FinLit Prism</b><span><strong>78</strong> <small>/100</small><i>Healthy</i></span></div>
             <div className="eb2">
@@ -34,7 +35,7 @@ function Preview() {
             </div>
             <small className="epn">The card shows FinLit Prism and its four parts on a plan that has it (Gold); other plans see the key figures.</small>
           </div>
-          <div className="ef"><div><small>MCap</small><b>₹19.6 L Cr</b></div><div><small>PE</small><b>26.4</b></div><div><small>ROE</small><b>9.8%</b></div><div><small>Debt/Equity</small><b>0.41</b></div></div>
+          <div className="ef"><div><small>MCap</small><b>₹1.2 L Cr</b></div><div><small>PE</small><b>26.4</b></div><div><small>ROE</small><b>9.8%</b></div><div><small>Debt/Equity</small><b>0.41</b></div></div>
           <span className="eo">Open full analysis on FinLit</span>
         </div>
         <div className="ex">Describes; not a recommendation. Information only, not investment advice.</div>
