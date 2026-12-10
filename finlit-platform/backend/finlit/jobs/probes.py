@@ -115,6 +115,10 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from ..world import calendar as world_cal   # Part 8: a scheduled release is inside its 35-minute window and its figure is not stored yet
         return await world_cal.has_work(store)
 
+    async def world_brief() -> Optional[bool]:
+        from ..world import brief as world_brief_mod   # Part 11: an edition is owed now (morning 07:50-15:30, evening from 20:30 IST) and not stored
+        return await world_brief_mod.has_work(store)
+
     async def doc_index() -> Optional[bool]:
         from ..ask import passages   # task #615: a kept document without passages, or (with the key) a passage without its meaning
         from ..config import get_settings
@@ -125,4 +129,4 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from ..config import get_settings
         return await articles.has_work(store, getattr(get_settings(), "anthropic_api_key", ""))
 
-    return {"doc-articles": doc_articles, "world-calendar": world_calendar, "flows": flows,"report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "doc-index": doc_index, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner}
+    return {"doc-articles": doc_articles, "world-calendar": world_calendar, "world-brief": world_brief, "flows": flows,"report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "doc-index": doc_index, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner}
