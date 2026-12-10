@@ -212,6 +212,8 @@ export default function App() {
             <Route path="learn/fno-academy" element={<FnoAcademyPage />} />   {/* Learn > F&O Academy (docs/TRADING-LAB.md "F&O Academy") */}
             <Route path="learn/fno-academy/:slug" element={<FnoAcademyPage />} />
             <Route path="learn" element={<LearnHubPage />} />   {/* task #640: FinLit Learn docs (learn/) */}
+            <Route path="learn/sectors" element={<Navigate to="/learn" replace />} />{/* task #640: a family has no page of its own (seo.REDIRECTS) */}
+            <Route path="learn/economy" element={<Navigate to="/learn" replace />} />
             <Route path="learn/sectors/*" element={<LearnDocPage />} />
             <Route path="learn/economy/*" element={<LearnDocPage />} />
             <Route path="fii-dii" element={<FiiDiiPage />} />

@@ -179,6 +179,9 @@ REDIRECTS: Dict[str, str] = {
     "premium/fundamentals": "/research",     # Company financials -> the Company report (its Financials section carries a company's financials)
     # task #449 Gold check (29 Nov 2026): the stock page's "Open Sector Rotation" link (task #390, PR #963) pointed here; the page is /sectors/rotation
     "sector-rotation": "/sectors/rotation",
+    # task #640: the two Learn doc families have no page of their own; their bare addresses open the Learn hub
+    "learn/sectors": "/learn",
+    "learn/economy": "/learn",
 }
 
 

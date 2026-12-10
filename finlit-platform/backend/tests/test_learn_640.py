@@ -401,3 +401,13 @@ async def test_crawlers_get_the_free_sections_with_faq_data_and_the_sitemap_list
         assert "/learn/sectors/financial-services/banks/private-sector-bank</loc>" in sm and "/learn/economy/cpi-inflation</loc>" in sm
         assert "/learn/economy/wpi-inflation<" not in sm and "/learn</loc>" in sm
     shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_the_bare_family_addresses_open_the_hub_and_never_a_soft_404():
+    """/learn/sectors and /learn/economy have no page of their own: a 301 to the hub (seo.REDIRECTS) and a client redirect in App.tsx."""
+    from finlit import seo
+    for p in ("learn/sectors", "learn/economy"):
+        assert seo.redirect_for(p) == "/learn" and seo.is_known(p) is True
+        assert f'<Route path="{p}" element={{<Navigate to="/learn" replace />}} />' in (ROOT / "frontend" / "src" / "App.tsx").read_text()
+    assert seo.is_known("learn/sectors/financial-services/banks/private-sector-bank") is None     # a doc: looked up, not redirected
+    assert seo.redirect_for("learn/sectors/financial-services") is None
