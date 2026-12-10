@@ -9,6 +9,7 @@ import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffe
 import { Link } from "react-router";
 import { prefs, usePrefs, type DashUi } from "../../lib/prefs";
 import { capFirst } from "../../lib/dots";
+import { Icon } from "../../lib/icons";
 
 /* ------------------------------------------------------------------ the dashboard's saved choices */
 export function useDashUi(): [DashUi, (patch: Partial<DashUi>) => void] {
@@ -71,9 +72,9 @@ export const InCardCtx = createContext(false);
 export const CARD_NAME: Record<string, string> = { flows: "FII / DII flows", snapshot: "Market snapshot", portfolio: "Your equity at a glance", mfglance: "Your mutual funds at a glance", globalmarkets: "Global markets", heatmap: "Index heatmap" };
 
 /* ------------------------------------------------------------------ icons */
-const Chev = () => <svg className="dx-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>;
-const ExpandIc = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7" /></svg>;
-const Dots = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>;
+const Chev = () => <Icon name="chevronDown" size={16} className="dx-chev" />;
+const ExpandIc = () => <Icon name="expand" size={20} />;
+const Dots = () => <Icon name="more" size={20} />;
 
 /** Close a popup on a press outside it. */
 function useOutside(open: boolean, box: React.RefObject<HTMLElement | null>, close: () => void) {

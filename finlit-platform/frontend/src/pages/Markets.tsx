@@ -160,7 +160,7 @@ export function MarketsPage() {
         {x.open && <div className="dx-hold mk-hold" style={{ height: x.hold ?? undefined }} aria-hidden="true" />}
         <section ref={x.panelRef} className={"mk-panel" + (x.open ? " dx-xp" : "")} aria-label={label} {...(x.open ? { role: "dialog", "aria-modal": true } : {})}>
           {x.bar}
-          <div className="mk-ph"><h2 className="mk-pt">{label}</h2>{!x.open && <button ref={x.btnRef} type="button" className="dx-xb mk-xb" aria-label={`Expand: ${label}`} title="Expanded view, 50 rows a page" onClick={x.expand}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7" /></svg></button>}</div>
+          <div className="mk-ph"><h2 className="mk-pt">{label}</h2>{!x.open && <button ref={x.btnRef} type="button" className="dx-xb mk-xb" aria-label={`Expand: ${label}`} title="Expanded view, 50 rows a page" onClick={x.expand}><Icon name="expand" size={20} /></button>}</div>
           {body}
         </section>
         {x.backdrop}

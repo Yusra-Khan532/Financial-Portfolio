@@ -7,6 +7,7 @@ import { Info } from "../Info";
 import { rankMetrics } from "../../lib/metricSearch";
 import { TIER, type Plan } from "../../lib/ui";
 import type { GroupInfo, MetricInfo } from "../../lib/proscreen";
+import { Icon } from "../../lib/icons";
 
 /** The topic headings and, in order, the catalogue groups under each (ids from /api/screener/catalog). */
 export const TOPICS: { id: string; label: string; groups: string[] }[] = [
@@ -85,7 +86,7 @@ export function RuleTopics({ groups, q, has, show, hide, range, ask, rangedKeys 
                   <span className="srt-at">{g.label}</span>
                   {on > 0 && <em className="srt-on">{on} on</em>}
                   <small className="srt-n" aria-label={t ? `${list.length} of ${all.length} filters match` : `${all.length} filters`}>{t ? `${list.length} of ${all.length}` : all.length}</small>
-                  <svg className="srt-car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                  <Icon name="chevronDown" size={16} className="srt-car" />
                 </button>
                 {isOpen && <ul className="srt-b" id={`srt-b-${g.id}`} role="region" aria-labelledby={`srt-a-${g.id}`}>
                   {list.map((m) => {
@@ -103,7 +104,7 @@ export function RuleTopics({ groups, q, has, show, hide, range, ask, rangedKeys 
                           </span>
                           <button type="button" className="srt-rng" aria-expanded={rOpen} aria-controls={rid} aria-label={`${rOpen ? "Close" : "Set"} a range for ${m.label}`}
                             onClick={() => setRanged((x) => ({ ...x, [m.key]: !x[m.key] }))}>
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                            <Icon name="chevronDown" size={16} />
                           </button>
                           {rOpen && <div className="srt-rbox" id={rid}>{range(m)}</div>}
                         </>}

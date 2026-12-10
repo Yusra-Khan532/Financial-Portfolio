@@ -25,7 +25,7 @@
 .p4-tools .ccm-seg{flex:none}
 .p4-tools .ccm-seg button{min-height:40px;padding:0 14px}
 .p4-tl{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:0 4px;color:var(--gold);font:600 var(--fs-14) var(--sans);text-decoration:none;white-space:nowrap}
-.p4-tl svg{width:16px;height:16px}
+.p4-tl svg{width: 16px; height: 16px; --flic-w: 1.5px;}
 .p4-tl:hover{text-decoration:underline}
 .p4 .dbx-rbar{margin:14px 0 10px}
 .p4 .dbx-cnt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}

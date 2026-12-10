@@ -33,7 +33,7 @@
 .pfa-ent select.pfa-in { min-width: 140px; }
 .pfa-ta { min-height: 120px; padding: 10px; }
 .pfa-cs { display: flex; align-items: center; gap: 8px; min-width: 220px; height: 40px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); color: var(--muted); }
-.pfa-cs svg { width: 16px; height: 16px; flex: none; }
+.pfa-cs svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .pfa-cs input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: var(--fs-16) var(--sans); outline: none; }
 .pfa-cs:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
 .pfa-picked { display: flex; align-items: center; gap: 10px; min-width: 220px; }

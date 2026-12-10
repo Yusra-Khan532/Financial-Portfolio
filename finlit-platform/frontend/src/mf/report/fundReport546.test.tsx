@@ -25,7 +25,7 @@ vi.mock("../../lib/mfScoreUp", async (orig) => ({ ...(await orig<typeof import("
   useScoreHistory: () => ({ data: S.hist ?? undefined, isLoading: false }) }));
 vi.mock("../../lib/mfSimilar", async (orig) => ({ ...(await orig<typeof import("../../lib/mfSimilar")>()),
   useSimilar: () => ({ data: { same: [], diff: [], basis: null, truncated: false }, loading: false, failed: false, retry: () => {} }) }));
-vi.mock("../AumWatch", () => ({ AumWatchPanel: ({ code }: { code: number }) => <p>AUM watch for {code}</p> }));
+vi.mock("../AumWatch", () => ({ AumWatchPanel: ({ code }: { code: number }) => <p>AUM watch for {code}</p>, AumAlert: () => null }));
 vi.mock("../ScoreAlertButton", () => ({ ScoreAlertButton: () => <button type="button">Follow this score</button> }));
 vi.mock("../../lib/fundWishlist", () => ({ WISH_MAX: 50, useFundWishlist: () => ({ has: () => false, toggle: () => "sign-in" }) }));
 vi.mock("../../lib/auth", async (orig) => ({ ...(await orig<typeof import("../../lib/auth")>()),
