@@ -26,6 +26,7 @@ import { GTip, LockIcon, Ring, BAND_COLOR, labelCls, tip } from "./ui";
 import { ScoreSec, TrendSec, ReturnsSec, RiskSec, CostSec, peekScore, peekTrend, peekReturns, peekRisk, peekCost } from "./sectionsA";
 import { HoldingsSec, MovesSec, CompareSec, FactsSec, Disclaimer, peekHoldings, peekMoves, peekCompare, peekFacts } from "./sectionsB";
 import "../../styles/mfreport546.css";
+import "../../styles/mfaudit624b.css";   // task #624 (MF-21): the glance points fill their row
 
 /** The figures of the report that several parts share. */
 export function figures(r: Report) {
@@ -80,9 +81,20 @@ function Report({ r }: { r: Report }) {
   const [open, setOpen] = useState<Record<string, boolean>>(() => Object.fromEntries(SECS.map((s) => [s.k, OPEN.includes(s.k)])));
   const [on, setOn] = useState<SecKey>("score");
   const loc = useLocation();
+  // task #624 (the Mutual funds QA audit, MF-23): the picked section is marked at once and kept marked until the reader scrolls; while charts and
+  // tables above it finish drawing (they grow after the jump, which left the section 130px lower and the one above it marked), it is put back in place
+  const hold = useRef<string | null>(null);
   const go = useCallback((k: string) => {
     setOpen((o) => ({ ...o, [k]: true }));
-    requestAnimationFrame(() => document.getElementById("s-" + k)?.scrollIntoView({ block: "start" }));
+    if (SECS.some((s) => s.k === k)) { hold.current = k; setOn(k as SecKey); }
+    const until = Date.now() + 1200;
+    const place = () => {
+      const el = document.getElementById("s-" + k); if (!el) return;
+      const off = el.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+      if (Math.abs(off) > 4 && !(off > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2)) el.scrollIntoView({ block: "start" });
+      if (hold.current === k && Date.now() < until) requestAnimationFrame(place);
+    };
+    requestAnimationFrame(place);
   }, []);
   // an address with a section (#fd-score from older links, or #s-score) opens that section
   useEffect(() => {
@@ -93,13 +105,16 @@ function Report({ r }: { r: Report }) {
   // the section bar follows the reader (scroll-spy)
   useEffect(() => {
     const spy = () => {
+      if (hold.current) return;   // MF-23: a picked section stays marked until the reader scrolls
       let cur: SecKey = "score";
       for (const s of SECS) { const el = document.getElementById("s-" + s.k); if (el && el.getBoundingClientRect().top < 180) cur = s.k; }
       if (innerHeight + scrollY >= document.body.scrollHeight - 4) cur = "facts";
       setOn(cur);
     };
+    const mine = () => { hold.current = null; };   // the reader's own wheel, touch or key ends the hold
     addEventListener("scroll", spy, { passive: true });
-    return () => removeEventListener("scroll", spy);
+    for (const t of ["wheel", "touchstart", "keydown"] as const) addEventListener(t, mine, { passive: true });
+    return () => { removeEventListener("scroll", spy); for (const t of ["wheel", "touchstart", "keydown"] as const) removeEventListener(t, mine); };
   }, []);
   const barRef = useRef<HTMLElement>(null);
   useEffect(() => { const b = barRef.current?.querySelector<HTMLElement>(".on"); const p = barRef.current; if (b && p && p.scrollWidth > p.clientWidth) p.scrollLeft = b.offsetLeft - p.clientWidth / 2 + b.offsetWidth / 2; }, [on]);

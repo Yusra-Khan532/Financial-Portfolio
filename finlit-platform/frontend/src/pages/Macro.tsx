@@ -42,7 +42,7 @@ function StatCard({ c, onOpen }: { c: Card; onOpen: (k: string) => void }) {
       <span className="mc-chg" style={{ color }}>
         {c.change != null ? <><Arrow d={d} />{signed(c.change, c.changeUnit)}{c.changePct != null && c.key !== "repo" ? ` (${signed(c.changePct, "%")})` : ""}<em> vs {c.prevPeriod}</em></> : <em>{c.period}</em>}
       </span>
-      <span className="mc-per">{c.change != null ? c.period : ""}{c.yearAgo != null ? ` · a year earlier ${fmt(c.yearAgo, c.unit)}` : ""}</span>
+      <span className="mc-per">{c.change != null ? c.period : ""}{c.yearAgo != null ? ` · A year earlier ${fmt(c.yearAgo, c.unit)}` : ""}</span>
       {c.lag && <span className="mc-per mc-lag">{c.lag}</span>}
       <Spark pts={c.spark} color={color} />
     </button>
@@ -283,7 +283,7 @@ function Reserves({ m }: { m: Macro }) {
 function Coverage({ m }: { m: Macro }) {
   return (
     <section className="mc-panel" aria-labelledby="mcCov">
-      <div className="mc-ph"><h2 id="mcCov">Data coverage</h2><span className="mc-chip">Refreshed nightly · last run {dateIN(m.updatedAt)}</span></div>
+      <div className="mc-ph"><h2 id="mcCov">Data coverage</h2><span className="mc-chip">Refreshed nightly · Last run {dateIN(m.updatedAt)}</span></div>
       <div className="mc-tw"><table className="mc-t"><thead><tr><th className="fp-l">Series</th><th>Source</th><th>From</th><th>Latest</th><th>Observations</th><th>Age</th></tr></thead>
         <tbody>{m.coverage.map((c) => <tr key={c.key}><th scope="row" className="fp-l">{c.label}</th><td>{c.source}</td><td>{dateIN(c.from, { month: "short", year: "numeric" })}</td><td>{dateIN(c.latest)}</td><td>{c.observations.toLocaleString("en-IN")}</td><td className={c.ageDays > 70 ? "neg" : ""}>{c.ageDays}d</td></tr>)}</tbody></table></div>
       {m.issues.length > 0 && <p className="mc-foot">{m.issues.length} early observations were left out by our range checks (see the notes under each chart).</p>}

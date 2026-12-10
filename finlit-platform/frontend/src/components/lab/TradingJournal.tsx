@@ -10,6 +10,7 @@ import { CSV_SAMPLE, calendar, fromInput, latestReflections, money, nowIst, toIn
 import { useTip } from "./FlowTips";
 import { ChartZoom } from "../ChartZoom";
 import { dateFormat } from "../../lib/format";
+import { capFirst } from "../../lib/dots";
 
 const KEY = ["lab-journal"];
 const PAGE = 25;          // trades listed at first; the numbers above always use every trade
@@ -20,8 +21,8 @@ const errText = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.mess
 
 function Tiles({ s }: { s: JStats }) {
   const tiles: [string, string, string, string?][] = [
-    ["Net P&L", money(s.net), tone(s.net), `${s.closed} closed · ${s.open} open · fees ${money(s.fees, false)}`],
-    ["Win rate", s.winRate == null ? "—" : `${s.winRate}%`, "", `${s.wins} won · ${s.losses} lost`],
+    ["Net P&L", money(s.net), tone(s.net), `${s.closed} closed · ${capFirst(s.open)} open · Fees ${money(s.fees, false)}`],
+    ["Win rate", s.winRate == null ? "—" : `${s.winRate}%`, "", `${s.wins} won · ${capFirst(s.losses)} lost`],
     ["Profit factor", s.profitFactor == null ? "—" : s.profitFactor.toFixed(2), "", "gross won ÷ gross lost"],
     ["Expectancy", money(s.expectancy), tone(s.expectancy), "net P&L per closed trade"],
     ["Average win", money(s.avgWin), "gain", s.largestWin != null ? `largest ${money(s.largestWin)}` : ""],
@@ -97,7 +98,7 @@ const sideWord = (t: JTrade) => (t.side === "long" ? "Long" : "Short");
 function ReflectionPop({ t }: { t: JTrade }) {
   return (
     <>
-      <header className="oflow-pop-h"><div><b>{t.symbol}</b><small>{sideWord(t)} · closed {t.exitAt ? `${dmy(t.exitAt)} ${t.exitAt.slice(11, 16)}` : ""}</small></div>
+      <header className="oflow-pop-h"><div><b>{t.symbol}</b><small>{sideWord(t)} · Closed {t.exitAt ? `${dmy(t.exitAt)} ${t.exitAt.slice(11, 16)}` : ""}</small></div>
         <div className="r"><small>net P&L</small><b className={tone(t.pnl)}>{money(t.pnl)}</b></div></header>
       <div className="jr-pop-refl"><b>Reflection</b>{t.reflection!.sentences.map((x, i) => <p key={i}>{x}</p>)}</div>
     </>
@@ -113,7 +114,7 @@ export function Reflections({ trades }: { trades: JTrade[] }) {
       <h3>Reflections</h3>
       <p className="muted jr-refls-sub">The latest closed trades, newest first: what happened, Nifty 50 over the same period, and the level you noted.</p>
       <ol aria-label="Reflections on the latest closed trades">{list.map((t) => (
-        <li key={t.id}><div className="jr-refls-h"><b>{t.symbol}</b><small className="muted">{sideWord(t)} · closed {dmy(t.exitAt!)} {t.exitAt!.slice(11, 16)}</small>
+        <li key={t.id}><div className="jr-refls-h"><b>{t.symbol}</b><small className="muted">{sideWord(t)} · Closed {dmy(t.exitAt!)} {t.exitAt!.slice(11, 16)}</small>
           <span className={tone(t.pnl)}>{money(t.pnl)}</span></div><p>{t.reflection!.text}</p></li>))}</ol>
     </div>
   );
@@ -193,7 +194,7 @@ export function TradingJournal({ today = new Date().toISOString().slice(0, 10) }
   return (
     <section className="card oflow-board jr" aria-labelledby="jr-h">
       <div className="oflow-hero-h"><div><h2 id="jr-h">Trading journal</h2>
-        {j && <p className="oflow-money-line">{j.stats.closed ? `${money(j.stats.net)} over ${j.stats.closed} closed trade${j.stats.closed === 1 ? "" : "s"}${j.stats.winRate != null ? ` · ${j.stats.winRate}% won` : ""}` : "Your own record of your trades. Only you can see it."}</p>}</div>
+        {j && <p className="oflow-money-line">{j.stats.closed ? `${money(j.stats.net)} over ${j.stats.closed} closed trade${j.stats.closed === 1 ? "" : "s"}${j.stats.winRate != null ? ` · ${capFirst(j.stats.winRate)}% won` : ""}` : "Your own record of your trades. Only you can see it."}</p>}</div>
         <div className="jr-acts">
           <button type="button" className="oflow-bchip" aria-pressed={mode === "add"} onClick={() => setMode(mode === "add" ? "none" : "add")}>Add a trade</button>
           <button type="button" className="oflow-bchip" aria-pressed={mode === "import"} onClick={() => setMode(mode === "import" ? "none" : "import")}>Import CSV</button>

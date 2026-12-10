@@ -19,7 +19,7 @@ describe("the ranking table on the stock page (the indicator's peer list)", () =
   it("header, status sentence and what the figures are measured against", () => {
     expect(t).toContain("How it ranks among 11 IT peers");
     expect(t).toContain("12-month return against Nifty IT");
-    expect(t).toContain("6th of 11 IT peers · +14.0 pts vs Nifty IT · −6.8 pts vs Nifty 50 (12 months) · gaining over 3 months");
+    expect(t).toContain("6th of 11 IT peers · +14.0 pts vs Nifty IT · −6.8 pts vs Nifty 50 (12 months) · Gaining over 3 months");
     expect(t).toContain("The 12-month and 3-month figures are against Nifty IT; the market figure is against Nifty 50.");
     expect(t).toContain("The top 4 of 11 can be Leaders (12-month figure above 0) and the bottom 4 Laggards (below 0); the rest are In line.");
   });
@@ -69,7 +69,7 @@ describe("older answers and other kinds of group", () => {
   });
   it("the status block (task #216, README 3.13): the chip alone, then 'Rank, gaps and this week's reading' and 'How this label works · 5 facts'", () => {
     const t = strip(renderToStaticMarkup(<MemoryRouter><RankingStatus lead={LEAD} /></MemoryRouter>));
-    expect(t).toMatch(/^ ?Leader Rank, gaps and this week's reading 6th of 11 IT peers · \+14\.0 pts vs Nifty IT · −6\.8 pts vs Nifty 50 \(12 months\) · gaining over 3 months This week the ranking says In line\./);
+    expect(t).toMatch(/^ ?Leader Rank, gaps and this week's reading 6th of 11 IT peers · \+14\.0 pts vs Nifty IT · −6\.8 pts vs Nifty 50 \(12 months\) · Gaining over 3 months This week the ranking says In line\./);
     expect(t).toContain("How this label works · 5 facts");
   });
 });

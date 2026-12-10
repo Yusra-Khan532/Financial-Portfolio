@@ -61,7 +61,7 @@ function FromLinks({ onDone }: { onDone: () => void }) {
   });
   return (
     <div className="lg-links">
-      <label htmlFor="lg-links-box"><b>Set logos from links</b> · one per line: the NSE symbol, a space, then the link to the official logo image (PNG, JPEG or WebP; not SVG). Up to 60 at a time.</label>
+      <label htmlFor="lg-links-box"><b>Set logos from links</b> · One per line: the NSE symbol, a space, then the link to the official logo image (PNG, JPEG or WebP; not SVG). Up to 60 at a time.</label>
       <textarea id="lg-links-box" rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder={"TCS https://www.tcs.com/…/tcs-logo.png\nLTTS https://www.ltts.com/…/logo.png"} spellCheck={false} />
       <div><button type="button" className="btn primary" disabled={!items.length || send.isPending} onClick={() => send.mutate()}>{send.isPending ? "Setting…" : `Set ${items.length || ""} logo${items.length === 1 ? "" : "s"}`}</button>
         {send.isError && <span className="formerr"> {msg(send.error)}</span>}</div>

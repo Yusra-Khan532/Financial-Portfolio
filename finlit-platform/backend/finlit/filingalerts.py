@@ -84,12 +84,19 @@ def lists_of(watchlist: Any, portfolio: Any, invest: Any = None) -> List[Dict[st
     if isinstance(inv.get("direct"), list) and isinstance(inv.get("through"), list):
         clean = lambda xs: list(dict.fromkeys(str(x).upper() for x in xs if isinstance(x, str) and x))   # noqa: E731
         d, t = clean(inv["direct"]), clean(inv["through"])
-        out.append({"ref": "invest", "label": "All my investments · the companies you own", "symbols": list(dict.fromkeys(d + t)),
+        out.append({"ref": "invest", "label": "All my investments · The companies you own", "symbols": list(dict.fromkeys(d + t)),
                     "where": "At the companies you own"})
-        out.append({"ref": "invest:through", "label": "All my investments · through funds and ETFs", "symbols": t, "where": "At the companies you own through funds and ETFs"})
+        out.append({"ref": "invest:through", "label": "All my investments · Through funds and ETFs", "symbols": t, "where": "At the companies you own through funds and ETFs"})
     out.append({"ref": "mine", "label": "Everything I own and watch (equity portfolio and watchlists)", "symbols": list(dict.fromkeys(eq + wl_all))})
     return out
 
+
+
+def _mid_sentence(label: str) -> str:
+    """A list's name inside a sentence ("On your watchlist · ..."): only its first word goes to lowercase, and not when it is
+    an abbreviation (ETF, MF), so the capital after each " · " and names like ETF stay as written (task #599)."""
+    first = label.split(" ", 1)[0]
+    return label if not label or first.isupper() else label[:1].lower() + label[1:]
 
 async def etf_list(conn, user_id: str) -> Optional[Dict[str, Any]]:
     """Task #276: the companies inside the member's ETFs (each ETF's latest monthly file), weighted as the ETF page weights them (by value when every
@@ -116,7 +123,7 @@ async def etf_list(conn, user_id: str) -> Optional[Dict[str, Any]]:
             if h.isin in sym:
                 total[sym[h.isin]] = total.get(sym[h.isin], 0.0) + w[r["symbol"]] * float(h.pct_nav) / 100
     syms = [s for s, v in sorted(total.items(), key=lambda kv: -kv[1]) if v >= ETF_MIN]
-    return {"ref": "etf", "label": "ETF portfolio · companies inside your ETFs", "symbols": syms}
+    return {"ref": "etf", "label": "ETF portfolio · Companies inside your ETFs", "symbols": syms}
 
 
 async def mf_list(conn, user_id: str) -> Optional[Dict[str, Any]]:
@@ -143,7 +150,7 @@ async def mf_list(conn, user_id: str) -> Optional[Dict[str, Any]]:
             if h.isin in sym:
                 total[sym[h.isin]] = total.get(sym[h.isin], 0.0) + w * float(h.pct_nav) / 100
     syms = [s for s, v in sorted(total.items(), key=lambda kv: -kv[1]) if v >= ETF_MIN]
-    return {"ref": "mf", "label": "MF portfolio · companies inside your funds", "symbols": syms}
+    return {"ref": "mf", "label": "MF portfolio · Companies inside your funds", "symbols": syms}
 
 
 async def fund_list(conn, user_id: str, ref: str) -> Optional[Dict[str, Any]]:
@@ -177,7 +184,7 @@ def bell_one(hit: Dict[str, Any], where: str) -> Tuple[str, str, str]:
     name = hit.get("name") or hit["symbol"]
     subject = (hit.get("title") or "").strip()
     what = f"{subject[:140]} ({_day(hit['item_date'])})" if subject else _day(hit["item_date"])
-    body = " · ".join(x for x in (where, what, "sent on the evening of the day it is filed") if x)
+    body = " · ".join(x for x in (where, what, "Sent on the evening of the day it is filed") if x)
     return f"{KINDS.get(hit['event'], 'Filing')} · {name}", body, details_link(hit["event"], name)
 
 
@@ -186,7 +193,7 @@ def bell_summary(hits: List[Dict[str, Any]], since: Optional[date], link: str) -
     n = len(hits)
     head = f"{n} filing{'s' if n != 1 else ''} at your companies" + (f" since {_day(since)}" if since else "")
     parts = [f"{h.get('name') or h['symbol']}: {LOWER.get(h['event'], 'filing')} ({_day(h['item_date'])})" for h in hits[:8]]
-    more = f" · and {n - 8} more" if n > 8 else ""
+    more = f" · And {n - 8} more" if n > 8 else ""
     return head, " · ".join(parts) + more, link
 
 
@@ -239,7 +246,7 @@ async def run_alert(conn, deliver, mailer, site_url: str, user: Dict[str, Any], 
         lst = (await fund_list(conn, user["id"], a["list_ref"]) if a["list_ref"] in ("etf", "mf")
                else resolve((state or {}).get("watchlist"), (state or {}).get("portfolio"), a["list_ref"], (state or {}).get("invest")))
         symbols = lst["symbols"] if lst else []
-        where = (lst.get("where") or f"On your {lst['label'].lower()}") if lst else ""
+        where = (lst.get("where") or f"On your {_mid_sentence(lst['label'])}") if lst else ""
     else:
         symbols = [a["symbol"]]
     if a.get("digest") and a.get("last_fired_at") is not None and a["last_fired_at"].date() == date.today():

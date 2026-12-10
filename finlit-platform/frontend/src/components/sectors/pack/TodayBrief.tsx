@@ -8,6 +8,7 @@ import { useCallback, useState, type FocusEvent, type MouseEvent, type ReactNode
 import { Link } from "react-router";
 import type { Card } from "../../../lib/pulsePack";
 import { useKindWord } from "./Common";
+import { capFirst } from "../../../lib/dots";
 
 const KIND_CLASS: Record<Card["kind"], string> = { good: "spx-n-good", warning: "spx-n-bad", watch: "spx-n-watch", insight: "spx-n-good" };
 
@@ -72,7 +73,7 @@ export function WkBars({ parts, noun, ns, label, tips }: { parts: WkPart[]; noun
       if (!v) return null;
       const d = p.was == null ? null : p.now - p.was;
       const ch = which === "now" && d != null ? <em className={d === 0 ? undefined : (d > 0) === (p.up === "good") ? "up" : "dn"}>{d === 0 ? "same as last week" : `${d > 0 ? "▲" : "▼"}${Math.abs(d)} on last week`}</em> : null;
-      const body = <><b>{which === "now" ? "This week" : "Last week"} · {p.word}</b><span className="spx-tt-n">{count(v)}{ch && <> {ch}</>}</span>
+      const body = <><b>{which === "now" ? "This week" : "Last week"} · {capFirst(p.word)}</b><span className="spx-tt-n">{count(v)}{ch && <> {ch}</>}</span>
         <span className="spx-tt-l">{names8(which === "now" ? p.namesNow : p.namesWas)}</span>{which === "now" && p.yours?.length ? <span className="spx-tt-me">Yours: {p.yours.join(", ")}</span> : null}</>;
       return <i key={p.key} style={{ flex: `${v} 1 0`, background: p.colour, color: p.ink }} {...tips.part(`wk-${which}:${p.key}`, `${p.word}: ${v}`, body)}>{v / Math.max(1, parts.reduce((a, x) => a + (which === "now" ? x.now : x.was ?? 0), 0)) >= 0.08 ? v : ""}</i>;
     })}</div>
@@ -101,7 +102,7 @@ export function IndexMeter({ pct, rising, counted, help }: { pct: number; rising
       <figcaption>{head}{help}</figcaption>
       <div className="spx-br-a"><b className={up ? "spx-up" : "spx-dn"}>{up ? "+" : "−"}{Math.abs(pct).toFixed(1)}%</b><span>Nifty 50 against its<br />200-day average</span></div>
       <div className="spx-br-b"><div className="spx-meter" role="img" aria-label={`${rising} of every 100 stocks rising`}><i style={{ width: `${rising}%` }} /><em aria-hidden="true" /></div>
-        <span><b>{rising}</b> of every 100 stocks rising <small>· {counted.toLocaleString("en-IN")} counted</small></span></div>
+        <span><b>{rising}</b> of every 100 stocks rising <small>· {capFirst(counted.toLocaleString("en-IN"))} counted</small></span></div>
     </figure>
   );
 }

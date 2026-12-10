@@ -227,7 +227,7 @@ async def test_a_story_summary_only_from_the_router_and_only_when_it_passes(stor
         out = await cluster.summarise(store, T, router=good)
         assert out == {"asked": 1, "written": 1} and good.calls[0][0] == "card"
         s = await _story(store, ids[EVENT[0][4]])
-        assert s["summary"].startswith("BASF and Aether") and s["summary_label"] == "AI-assisted · not reviewed" and s["summary_version"] == s["version"]
+        assert s["summary"].startswith("BASF and Aether") and s["summary_label"] == "AI-assisted · Not reviewed" and s["summary_version"] == s["version"]
         assert not wording.problems(s["summary"])
         assert (await cluster.summarise(store, T, router=good))["asked"] == 0                         # one summary a version
         prompt = good.calls[0][1]
@@ -248,7 +248,7 @@ async def test_the_stories_view_shows_headline_link_outlet_and_never_a_tip(store
         assert top["title"] == EVENT[0][4] and top["official"] and top["officialSource"] == {x["id"]: x for x in register.seed()}["bse-notices"]["name"]
         assert top["lead"]["kind"] == "official" and top["lead"]["url"].startswith("https://") and top["summary"] is None
         assert top["facts"].startswith(f"Reported by {len(EVENT)} outlets since 05:30 IST. Official release from ") and "Aether Industries" in top["facts"]
-        assert top["outletsText"] == f"{len(EVENT)} outlets · first reported 05:30 IST" and top["hiddenTips"] == 1
+        assert top["outletsText"] == f"{len(EVENT)} outlets · First reported 05:30 IST" and top["hiddenTips"] == 1
         assert top["hiddenText"] == "1 tip or brokerage-call headline held back under FinLit's no-advice rule"
         titles = [s["title"] for s in v["stories"]]
         assert not any(t.startswith("Buy Aether") or t.startswith("Stocks to buy") for t in titles)

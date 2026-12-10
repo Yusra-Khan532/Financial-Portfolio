@@ -102,7 +102,7 @@ describe("#260: the page and its addresses", () => {
     expect(h.querySelector(".sp-eyebrow")!.textContent).toBe("Research · Find stocks");
     expect(h.querySelector("h1")!.textContent).toBe("Discover");
     expect(h.querySelector(".xsh-h1 > h1 + .dsc-new")?.textContent ?? null).toBe(newSince("2026-11-20") ? "New" : null);   // task #542 items 17 and 38: by the title, 14 days from the day added
-    expect(h.querySelector(".xsh-date")!.textContent).toMatch(/^Presentations to 19 Nov 2026 · prices and scores: 19 Nov 2026 close$/);
+    expect(h.querySelector(".xsh-date")!.textContent).toMatch(/^Presentations to 19 Nov 2026 · Prices and scores: 19 Nov 2026 close$/);
     const links = [...h.querySelectorAll("a.xsh-link")].map((a) => [a.textContent, a.getAttribute("href")]);
     expect(links).toEqual([["How is a company placed? →", "/discover#faq-discover-1"], ["Does Discover tell me what to buy? →", "/discover#faq-discover-7"]]);
     expect([...document.querySelectorAll(".dw-meta > span")].map((c) => c.textContent)).toEqual(["5 companies placedi", "4 themes", "Filings of the last 90 days"]);
@@ -132,7 +132,7 @@ describe("#260: the page and its addresses", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Aerospace & Defense" })).toBeTruthy();
     expect([...screen.getByRole("navigation", { name: "Breadcrumb" }).querySelectorAll("a")].map((a) => a.textContent)).toEqual(["Sectors", "Industrials", "Capital Goods"]);
     expect(screen.getByRole("heading", { name: "This industry today" })).toBeTruthy();
-    expect(document.querySelector(".dsc-tb thead")!.textContent).not.toMatch(/Sector · industry/);   // hidden on industry pages
+    expect(document.querySelector(".dsc-tb thead")!.textContent).not.toMatch(/Sector · Industry/);   // hidden on industry pages
     cleanup(); await show("/discover/changes/order");
     expect(screen.getByRole("heading", { level: 2, name: "Order wins" })).toBeTruthy();
     expect(parseRoute("/discover/nothing", { themes: ["A"], macros: ["B"], sectors: [], industries: [] })).toEqual({ view: "themes" });
@@ -163,7 +163,7 @@ describe("#260: the page and its addresses", () => {
     expect(loc).toBe("/discover/themes/defence-and-aerospace?ind=Aerospace+%26+Defense");
     expect(dd(/^What to check/).textContent).toMatch(/A theme word or a filing alone is not proof of real business\. Check the figures, orders and status in the company’s own documents\./);
     expect(screen.getByRole("heading", { name: "Latest filings in this theme" }).closest("section")!.textContent).toMatch(/Bharat Shield Order worth Rs 400 crore for radar systems/);
-    expect(document.querySelector(".dsc-tb thead")!.textContent).not.toMatch(/Theme · stage/);   // hidden on theme pages
+    expect(document.querySelector(".dsc-tb thead")!.textContent).not.toMatch(/Theme · Stage/);   // hidden on theme pages
   });
   it("§6 an event page lists three of its filings, then 'Show all N' (task #303, version 3)", async () => {
     await show("/discover/changes/order");
@@ -210,7 +210,7 @@ describe("#251/#260: your names", () => {
     expect(watch.has("BSHIELD")).toBe(true);
     expect(screen.getByRole("button", { name: "★ On your watchlist" }).getAttribute("aria-pressed")).toBe("true");
     expect(document.querySelector(".dsc-minesum")!.textContent).toMatch(/2 of your 2 watchlist names/);
-    expect((await screen.findByText(/“We won radar orders worth Rs 400 crore\.”/)).textContent).toMatch(/page 7/);
+    expect((await screen.findByText(/“We won radar orders worth Rs 400 crore\.”/)).textContent).toMatch(/Page 7/);
     fireEvent.click(screen.getByRole("button", { name: "★ On your watchlist" }));
     expect(watch.has("BSHIELD")).toBe(false);
   });
@@ -299,8 +299,8 @@ describe("#260: the rev 4 filter box, the columns and the company panel", () => 
     expect((screen.getByRole("searchbox", { name: "Filter this list by company name or ticker" }) as HTMLInputElement).placeholder).toBe("Filter this list");   // task #505 (D12)
     expect([...screen.getByRole("group", { name: "Filters" }).querySelectorAll(".dbx-ddb .dbx-ddl")].map((b) => b.textContent))
       .toEqual(["Theme", "Stage", "Sector", "Industry", "Size", "More filters", "My names"]);
-    expect(within(dd(/^Size/)).getAllByRole("option").map((o) => o.textContent)).toEqual(["Any size5", "Large · above ₹75,000 cr1", "Mid · ₹25,000–75,000 cr1",
-      "Small · ₹10,000–25,000 cr0", "Micro · below ₹10,000 cr3"]);
+    expect(within(dd(/^Size/)).getAllByRole("option").map((o) => o.textContent)).toEqual(["Any size5", "Large · Above ₹75,000 cr1", "Mid · ₹25,000–75,000 cr1",
+      "Small · ₹10,000–25,000 cr0", "Micro · Below ₹10,000 cr3"]);
     fireEvent.keyDown(document, { key: "Escape" });
     expect([...(within(dd(/^More filters/)).getByRole("combobox", { name: "Sector Rotation" }) as HTMLSelectElement).options].map((o) => o.text))
       .toEqual(["Any box", "↗ Ahead and gaining (2)", "→ Ahead but slowing (0)", "↑ Behind but gaining (0)", "↘ Behind and slowing (0)"]);
@@ -325,7 +325,7 @@ describe("#260: the rev 4 filter box, the columns and the company panel", () => 
   it("twelve columns (task #303: Short-term trend after Prism); filings as two chips then a dashed '+N more' with the rest in its hover text; sizes on the shared scale", async () => {
     await show("/discover/companies");
     // developer file 53: under a group a column keeps a short name ("Short term" under "FinLit's reading"); its full name is its hover text
-    expect([...document.querySelectorAll(".dsc-tb thead th .dsc-sb")].map((b) => b.textContent)).toEqual(["Company", "Sector · industry", "Theme · stage", "Last 90 days", "Prism",
+    expect([...document.querySelectorAll(".dsc-tb thead th .dsc-sb")].map((b) => b.textContent)).toEqual(["Company", "Sector · Industry", "Theme · Stage", "Last 90 days", "Prism",
       "Short term", "Long term", "3 months", "1 year", "Below 52-wk high", "Market cap", "Rotation · Pulse"]);
     expect([...document.querySelectorAll(".dsc-tb thead th .dsc-sb")].map((b) => b.getAttribute("title")).filter(Boolean)).toEqual(["Filings, 90 days", "Short-term trend", "Long-term trend", "Industry: Rotation · Pulse"]);
     const forge = [...document.querySelectorAll(".dsc-tb tbody tr")].find((r) => /Forge Co/.test(r.textContent || ""))!;
@@ -346,7 +346,7 @@ describe("#260: the rev 4 filter box, the columns and the company panel", () => 
     expect([...px.querySelectorAll(".dsc-path a")].map((a) => [a.textContent, a.getAttribute("href")])).toEqual([["Macro sectorIndustrials", "/discover/sectors/industrials"],
       ["SectorCapital Goods", "/discover/sectors/industrials/capital-goods"], ["IndustryAerospace & Defense", "/discover/industries/aerospace-and-defense"]]);
     expect(px.querySelector(".dsc-pmore summary")!.textContent).toMatch(/^1 more passage from this presentation/);
-    expect(px.querySelector(".dsc-pmore li em")!.textContent).toBe("Does not name the theme · page 9");
+    expect(px.querySelector(".dsc-pmore li em")!.textContent).toBe("Does not name the theme · Page 9");
     expect([...px.querySelectorAll(".dsc-words .dsc-chip")].map((x) => x.textContent)).toEqual(["Defence orders", "Radar"]);
     expect(px.textContent).toMatch(/Tone of the presentation.*Positive\+0\.40 on −1 to \+1/);
     expect(within(px as HTMLElement).getByRole("link", { name: "Read the presentation" }).getAttribute("href")).toBe("https://nsearchives.nseindia.com/x.pdf");

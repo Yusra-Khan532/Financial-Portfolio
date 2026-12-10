@@ -73,3 +73,13 @@ def _no_instant_fill(monkeypatch):
     except Exception:
         return
     monkeypatch.setattr(mf_fill, "BACKGROUND", False)
+
+
+@pytest.fixture(autouse=True)
+def _fresh_hot_cache():
+    """The website's short-lived answer cache (finlit/hotcache.py) lives in the process: each test starts with it empty, so a list one test read is never
+    the answer another test (another database) gets."""
+    from finlit.hotcache import CACHE
+    CACHE.clear()
+    yield
+    CACHE.clear()

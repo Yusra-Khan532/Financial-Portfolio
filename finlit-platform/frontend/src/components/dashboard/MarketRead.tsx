@@ -41,7 +41,7 @@ export function MarketRead({ rows, loading }: { rows: Row[]; loading: boolean })
   const read = useMemo(() => marketRead({ day, adv: data.adv, dec: data.dec, total: data.total, niftyChg, midChg: cards[3]?.row?.changePct ?? null, smallChg: cards[4]?.row?.changePct ?? null, big: data.big, size: data.size, board }), [data, cards, board, day]);
   // task #195: retitled "What the market adds up to", with the date in the sub-line ("Friday, 13 Nov · each reading says which stocks it is based on.")
   const asOf = idx.data?.asOf?.slice(0, 10) ?? null, title = "What the market adds up to";
-  const sub = `${asOf ? `${weekdayOf(asOf)}, ${dayMonth(asOf)} · each` : "Each"} reading says which stocks it is based on.`;
+  const sub = `${asOf ? `${weekdayOf(asOf)}, ${dayMonth(asOf)} · Each` : "Each"} reading says which stocks it is based on.`;
   const xp = useExpanded(), [fold, setFold] = useState(false);
   const tabs: [Tab, string, string][] = [["read", "The market read", "Six readings: good signs, mixed and warnings"], ["breadth", "Breadth, sizes and movers", "How many stocks rose, and which sizes led"]];
   const tops = useMemo(() => { const m = data.moves.filter((r) => (r.market_cap ?? 0) >= 1000); return { up: [...m].sort((a, b) => (b.change_pct as number) - (a.change_pct as number)).slice(0, 5), down: [...m].sort((a, b) => (a.change_pct as number) - (b.change_pct as number)).slice(0, 5) }; }, [data.moves]);

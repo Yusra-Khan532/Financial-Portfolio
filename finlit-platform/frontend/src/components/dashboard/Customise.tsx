@@ -6,6 +6,7 @@ import { RANK, TIER, type Plan } from "../../lib/ui";
 import { WIDGETS, type WidgetPref, type WidgetSize } from "../../lib/prefs";
 import { moveBlock } from "../../lib/dashboard";
 import { buttonClass } from "../ui";
+import { capFirst } from "../../lib/dots";
 
 const SIZES: [WidgetSize, string][] = [["quarter", "Quarter"], ["third", "Third"], ["half", "Half"], ["full", "Full"]];
 
@@ -23,7 +24,7 @@ export function Customise({ layout, plan, onChange, onReset, onDone }: { layout:
           onDrop={(e) => { e.preventDefault(); if (drag != null) move(drag, i); setDrag(null); setOver(null); }} onDragEnd={() => { setDrag(null); setOver(null); }} className={(drag === i ? "dragging " : "") + (over === i && drag !== i ? "over" : "")}>
           <span className="grip" aria-hidden="true" title="Drag to move">⋮⋮</span>
           <label className="dsh-sw"><input type="checkbox" checked={w.on} onChange={(e) => patch(w.id, { on: e.target.checked })} /><span aria-hidden="true" /><b>{m.label}</b></label>
-          <small>{m.blurb}{RANK[plan] < RANK[m.min] ? ` · ${TIER[m.min].n}` : ""}</small>
+          <small>{m.blurb}{RANK[plan] < RANK[m.min] ? ` · ${capFirst(TIER[m.min].n)}` : ""}</small>
           <div className="dsh-seg" role="group" aria-label={`${m.label} width`}>{SIZES.map(([s, l]) => <button key={s} type="button" aria-pressed={w.size === s} onClick={() => patch(w.id, { size: s })}>{l}</button>)}</div>
           <span className="mv"><button type="button" className="dsh-ib" aria-label={`Move ${m.label} up`} disabled={i === 0} onClick={() => move(i, i - 1)}>↑</button><button type="button" className="dsh-ib" aria-label={`Move ${m.label} down`} disabled={i === layout.length - 1} onClick={() => move(i, i + 1)}>↓</button></span>
         </li>); })}</ul>

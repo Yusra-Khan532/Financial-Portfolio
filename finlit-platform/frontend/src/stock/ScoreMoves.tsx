@@ -117,12 +117,12 @@ export function ScoreMoves({ points: all, range }: { points: HistPoint[]; range:
       {few ? <p className="faint scm-empty">Only one recorded day falls in this period, so there is no line to draw yet. Try a longer period.</p> : (
         <ChartZoom label="How the scores have moved" className="cz-r"><div className="scm-two">
           <section className="scm-c" aria-label="Business scores, 0 to 100">
-            <h4>Business scores <small>0 to 100 · higher is better</small>{pill}</h4>
+            <h4>Business scores <small>0 to 100 · Higher is better</small>{pill}</h4>
             <Panel points={base} history={all} series={BUSINESS} lo={0} hi={100} ticks={[0, 25, 50, 75, 100]} h={250} marks={[]} label="Business scores over time" signed={false} mid={50} day={day} setDay={setDay} />
             <Legend series={BUSINESS} all={all} moves={moves} hp={hp} />
           </section>
           <section className="scm-c" aria-label="Technical views, −100 to +100">
-            <h4>Technical views <small>−100 to +100 · above 0 leans up</small>{pill}</h4>
+            <h4>Technical views <small>−100 to +100 · Above 0 leans up</small>{pill}</h4>
             <Panel points={base} history={all} series={TECHNICAL} lo={-100} hi={100} ticks={[-100, -50, 0, 50, 100]} h={250} marks={[]} label="Technical views over time" signed mid={0} day={day} setDay={setDay} />
             <Legend series={TECHNICAL} all={all} moves={moves} hp={hp} />
           </section>
@@ -143,9 +143,9 @@ export function ScoreMovesCard({ symbol, statement }: { symbol: string; statemen
       <header className="scm-h">
         <span className="scm-hi" aria-hidden="true"><Icon name="growth" /></span>
         <div className="scm-ht">
-          <p className="scm-eb">FinLit Prism · score history</p>
+          <p className="scm-eb">FinLit Prism · Score history</p>
           <h3>How the scores have moved</h3>
-          {w.start && w.end && <p className="scm-dl">{short(w.start)} to {dateIN(w.end)} · As of {dateIN(w.end)}{first && w.start < first ? ` · recording began ${dateIN(first)}` : ""}</p>}
+          {w.start && w.end && <p className="scm-dl">{short(w.start)} to {dateIN(w.end)} · As of {dateIN(w.end)}{first && w.start < first ? ` · First day recorded ${dateIN(first)}` : ""}</p>}
         </div>
         <div className="scm-rng" role="group" aria-label="Period">{RANGES.map((r) => <button key={r.id} type="button" aria-pressed={range === r.id} onClick={() => setRange(r.id)}>{r.label}</button>)}</div>
       </header>

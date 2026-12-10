@@ -7,6 +7,7 @@ import { PrismBadge, sentenceWord } from "../components/ScoreBadge";
 import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 
 export const MOVE_WORD: Record<Move, string> = { new: "New stake", added: "Stake up", reduced: "Stake cut", exited: "No longer named", unchanged: "No change" };
+import { afterDot } from "../lib/dots";
 
 export const crore = (v: number | null | undefined) => v == null ? "—" : `₹${v >= 100 ? Math.round(v).toLocaleString("en-IN") : v.toLocaleString("en-IN", { maximumFractionDigits: 1 })} cr`;
 export const pct = (v: number | null | undefined, d = 2) => v == null ? "—" : `${v.toFixed(d)}%`;
@@ -45,7 +46,7 @@ export function Ret({ v }: { v: number | null }) {
 
 export function Co({ symbol, name, size, asOf, names }: { symbol: string; name: string; size?: Size | null; asOf?: string | null; names?: number }) {
   return <><Link to={`/stocks/${encodeURIComponent(symbol)}`}>{shortName(name)}</Link>
-    <small>{[symbol, size, asOf ? `filing ${asOf}` : null, names && names > 1 ? `${names} names` : null].filter(Boolean).join(" · ")}</small></>;
+    <small>{[symbol, size, asOf ? `filing ${asOf}` : null, names && names > 1 ? `${names} names` : null].filter(Boolean).map(afterDot).join(" · ")}</small></>;
 }
 
 /** "Mukul Agrawal, Ashish Kacholia, Vijay Kedia +2" with each name linked. */

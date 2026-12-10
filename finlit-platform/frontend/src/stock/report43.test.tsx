@@ -103,7 +103,7 @@ describe("5 · Inside its industry: one strip of dots, the ranked list in a drop
     expect(me.getAttribute("aria-label")).toBe("10. RELIANCE +2.1%");
     expect(c.querySelector(".ws6-lab")!.textContent).toBe("RELIANCE +2.1% 10th of 12");
     expect(c.querySelector(".ws6-ends")!.textContent).toBe("Lowest VEEDOL −6.8%Highest GANDHAR +53.2%");
-    expect(c.querySelector(".ws-sum")!.textContent).toBe("RELIANCE 10th of 12 · +2.1% · industry median +12.0%");
+    expect(c.querySelector(".ws-sum")!.textContent).toBe("RELIANCE 10th of 12 · +2.1% · Industry median +12.0%");
     expect(c.querySelector(".ws6")!.getAttribute("aria-label")).toBe("6-month returns of the 12 counted Petroleum Products stocks, from −6.8% to +53.2%; Reliance +2.1%, 10th");
     expect(c.querySelector(".ws6-med")).not.toBeNull(); expect(c.querySelector(".ws6-zero")).not.toBeNull();
     expect(c.textContent!.toLowerCase()).not.toMatch(/\bbest\b/);

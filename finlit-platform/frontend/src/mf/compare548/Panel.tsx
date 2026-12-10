@@ -9,6 +9,7 @@ import type { Overlap } from "../../lib/fundOverlap";
 import type { ManyHistory } from "../../lib/mfScoreUp";
 import { Bars, CostBars, Ladder, LineChart, PartsLanes, Scatter } from "./charts";
 import { Dot, FName, Hd, tip } from "./ui";
+import { afterDot } from "../../lib/dots";
 
 export type PanelProps = {
   picked: Fund[]; row: string; hl: number[]; overlap: Overlap;
@@ -101,7 +102,7 @@ export function Panel(p: PanelProps) {
     <Hd title={PARTS[r.part][1]} right={<span className="mfc-tiny">{PART_MEANS[PARTS[r.part][0]].toLowerCase()}</span>} />
     <Bars funds={f} get={(x) => ({ v: x.score.parts[r.part!].v, why: x.score.why ?? "This part has no figure in the stored score." })} fmt={(v) => nf(v, 1)} label={PARTS[r.part][1]} sort extra={(x) => (x.score.parts[r.part!].word ? `Reads\t${x.score.parts[r.part!].word}` : null)} /></>;
   else if (r.viz === "cost") body = <><Hd title="What it costs on ₹1 lakh, each year" k="cost" /><CostBars funds={f} />
-    <p className="mfc-tiny">{f.map((x) => `${x.short}: compared on its ${x.plan === "ETF" ? "ETF expense ratio" : x.plan + " plan"}`).join(" · ")}</p>
+    <p className="mfc-tiny">{f.map((x) => `${x.short}: compared on its ${x.plan === "ETF" ? "ETF expense ratio" : x.plan + " plan"}`).map(afterDot).join(" · ")}</p>
     {r.k === "aum" && <><Hd title="Fund size" k="aum" /><Bars funds={f} get={(x) => x.aum} fmt={(v) => `₹${nf(v, 0)} Cr`} label="Fund size" sort leadWord={null} extra={(x) => (x.aum.asOf ? `As of\t${dateIN(x.aum.asOf)}` : null)} /></>}
     <Hd title="Exit load" /><div className="mfc-exits">{f.map((x) => <span key={x.code}><FName f={x} /><small>{x.exit.v ?? <>Not in our data: {x.exit.why}</>}</small></span>)}</div></>;
   else if (r.viz === "hold") body = <HoldPanel picked={f} overlap={p.overlap} />;

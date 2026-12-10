@@ -1,0 +1,51 @@
+/* Task #609: the dashboard's "Filings and news" as the team's picture: the score key in the card's head, then a table (Company / Update, Sentiment,
+   Time). Colours are the sentiment chip's (styles/sentiment365.css); the arrow says the direction before the colour does. Classes: dsh-fk, dsh-ft. */
+.dsh-fk { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 8px 14px; border: 1px solid var(--d-line); border-radius: var(--r-ctl);
+  font: 500 var(--fs-12)/1.4 var(--sans); color: var(--d-mut2); }
+.dsh-fk-h { display: inline-flex; align-items: center; gap: 6px; } .dsh-fk-h b { color: var(--d-ink); font-weight: 600; }
+.dsh-fk svg, .dsh-ft-sh svg { width: 14px; height: 14px; flex: none; }
+.dsh-fk-i { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.dsh-fk-i i { width: 8px; height: 8px; border-radius: 50%; }
+.dsh-fk-i.p i { background: var(--gain); } .dsh-fk-i.n i { background: var(--muted); } .dsh-fk-i.m i { background: var(--loss); }
+.dsh-card[data-card="filings"] > .dsh-ch { align-items: center; }
+
+.dsh-ft { width: 100%; border-collapse: collapse; table-layout: fixed; }
+/* the site's plain-table rules (finlit.css: a sticky, painted first column; a header fill) are for scrolling data tables; this one does not scroll */
+.dsh-ft th, .dsh-ft td { position: static; background: none; }
+.dsh-ft th { padding: 0 8px 10px; border-bottom: 1px solid var(--d-line); font: 600 var(--fs-13) var(--sans); color: var(--d-mut2); }
+.dsh-ft th:nth-child(1) { width: auto; } .dsh-ft th:nth-child(2) { width: 200px; } .dsh-ft th:nth-child(3) { width: 112px; }
+.dsh-ft-sh { display: inline-flex; align-items: center; gap: 6px; }
+.dsh-ft td { padding: 10px 8px; border-bottom: 1px solid var(--d-line3); vertical-align: middle; }
+.dsh-ft tbody tr { cursor: pointer; } .dsh-ft tbody tr:hover { background: var(--d-tile); } .dsh-ft tbody tr:hover td { background: none; }   /* the row is the fill, not each cell (finlit.css paints cells) */
+.dsh-ft-co { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--d-ink) !important; text-decoration: none !important; }
+.dsh-ft-co .lg { flex: none; width: 28px; display: inline-flex; }
+.dsh-ft-co .nm { display: grid; gap: 2px; min-width: 0; }
+.dsh-ft-co .hd { display: flex; align-items: center; gap: 8px; min-width: 0; } .dsh-ft-co .hd b { font: 600 var(--fs-14) var(--sans); }
+.dsh-ft-co .tx { font-size: var(--fs-14); color: var(--d-mut2); }
+.dsh-ft-co:focus-visible { outline: 2px solid var(--focus, var(--gold)); outline-offset: 2px; border-radius: var(--ui-r-mark); }
+.dsh-ft-t { font-size: var(--fs-13); color: var(--d-mut2); white-space: nowrap; }
+.dsh-ft-none { color: var(--d-mut); }
+/* the score: a bigger pill with its direction arrow (▲ up, – level, ▼ down) */
+.dsh-ft .snt { min-height: 28px; padding: 0 12px; gap: 8px; font-size: var(--fs-13); }
+.dsh-ft .snt:not(.snt-routine) b::before { display: inline-block; width: 1em; margin-right: 4px; text-align: center; }
+.dsh-ft .snt-positive b::before, .dsh-ft .snt-clearly_positive b::before { content: "▲"; }
+.dsh-ft .snt-neutral b::before { content: "–"; }
+.dsh-ft .snt-negative b::before, .dsh-ft .snt-clearly_negative b::before { content: "▼"; }
+/* a half-width card (a member's own choice): the key moves under the heading and the score column narrows */
+.dsh-cell.half .dsh-ft th:nth-child(2) { width: 150px; } .dsh-cell.half .dsh-ft th:nth-child(3) { width: 84px; }
+.dsh-cell.half .dsh-ft .snt-w { display: none; }
+/* a phone: each filing stacks: logo, name and tag, the day at the right; the summary; the score. The column heads hide (the key above says it). */
+@media (max-width: 760px) {
+  .dsh-fk { gap: 4px 12px; padding: 8px 10px; }
+  .dsh-card[data-card="filings"] > .dsh-ch > .dsh-chr { width: 100%; justify-content: flex-end; }
+  .dsh-card[data-card="filings"] > .dsh-ch > .dsh-chr > .dsh-fk { order: 9; flex: 1 1 100%; }   /* the key under the card's two buttons, the full width */
+  .dsh-ft, .dsh-ft tbody { display: block; }
+  .dsh-ft thead { display: none; }
+  .dsh-ft tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "co t" "s s"; gap: 6px 10px; padding: 10px 0; border-bottom: 1px solid var(--d-line3); }
+  .dsh-ft td { display: block; padding: 0; border: 0; }
+  .dsh-ft tbody tr:hover > td:first-child { box-shadow: none; }
+  :root .dsh .dsh-ft tbody tr:nth-child(n) > td { background-image: none; }   /* the dark theme's zebra (theme.css) paints each cell, which showed as patches between a stacked row's parts */   /* the site's gold edge marks a table row; here the row is a stacked card line */
+  .dsh-ft td.fp-l { grid-area: co; } .dsh-ft-t { grid-area: t; } .dsh-ft-s { grid-area: s; text-align: left !important; padding-left: 40px !important; }
+  .dsh-cell.half .dsh-ft .snt-w { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) { .dsh-ft tbody tr { transition: none; } }

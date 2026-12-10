@@ -43,7 +43,7 @@ describe("Console > Email: Send an email", () => {
   it("one screen: who gets it with counts (all members ticked first), subject, message, the mail beside it, and two buttons", async () => {
     wrap(<MailAdmin />);
     expect(await screen.findByText("Ready to send")).toBeTruthy();
-    expect(screen.getByText(/Daily limit:/).textContent).toMatch(/Daily limit: 50,000 mails · sent in the last 24 hours: 120/);
+    expect(screen.getByText(/Daily limit:/).textContent).toMatch(/Daily limit: 50,000 mails · Sent in the last 24 hours: 120/);
     const to = screen.getByRole("group", { name: "To" });
     const all = within(to).getByRole("checkbox", { name: /All FinLit members/ }) as HTMLInputElement;
     expect(all.checked).toBe(true);
@@ -57,7 +57,7 @@ describe("Console > Email: Send an email", () => {
     expect(screen.getByRole("button", { name: "Send to 1,235 people" })).toBeTruthy();
     expect(await screen.findByTitle("How the mail looks")).toBeTruthy();
     expect(screen.queryByRole("spinbutton")).toBeNull();                                 // no batch-count field unless "Send in steps" is chosen
-    expect(screen.getByText(/Still needed: a subject · the message/)).toBeTruthy();
+    expect(screen.getByText(/Still needed: a subject · The message/)).toBeTruthy();
   });
 
   it("ticking a list counts everyone once and the footer line follows who it goes to", async () => {
@@ -210,7 +210,7 @@ describe("Console > Email: Send an email", () => {
     expect(screen.getByText("Add a link line")).toBeTruthy();                                       // text only: the button is a line
     const addr = screen.getByRole("textbox", { name: /From address/ }) as HTMLInputElement;
     fireEvent.change(addr, { target: { value: "Pranshu Me" } });
-    expect(screen.getByText(/a From address of letters, digits, dots or dashes before @finlitventures.com/)).toBeTruthy();
+    expect(screen.getByText(/A From address of letters, digits, dots or dashes before @finlitventures.com/)).toBeTruthy();
     fireEvent.change(addr, { target: { value: "pranshu" } });
     fireEvent.change(screen.getByRole("textbox", { name: /From name/ }), { target: { value: "Pranshu from FinLit Ventures" } });
     fireEvent.change(screen.getByRole("textbox", { name: "Subject" }), { target: { value: "FinLit is open" } });

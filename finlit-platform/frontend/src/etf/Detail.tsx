@@ -18,6 +18,7 @@ import { Glance, SectionLinks, TrackingSection } from "./Tracking";
 import { useEtfTracking } from "../lib/etf";
 import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 import { AumWatchPanel } from "../mf/AumWatch";      // task #497 rework: the AUM watch on the ETF report too, found by the ETF's ISIN
+import { capFirst } from "../lib/dots";
 
 const isRange = (v: string | null): v is RangeKey => !!v && (RANGES as readonly string[]).includes(v);
 
@@ -56,7 +57,7 @@ export function EtfDetailPage() {
         <div className="etf-quote">
           <div className="etf-price">{rupee(d.price)}</div>
           <div className={"etf-chg"}><Tone v={d.changePct}>{move(d.changePct)}</Tone><span className="faint"> vs previous close {rupee(d.previousClose)}</span></div>
-          <div className="faint etf-asof">Close on {day(d.priceDate)}{d.priceNote ? ` · ${d.priceNote}` : ""}</div>
+          <div className="faint etf-asof">Close on {day(d.priceDate)}{d.priceNote ? ` · ${capFirst(d.priceNote)}` : ""}</div>
           <button className={"btn" + (tray.has(d.symbol) ? " on" : "")} aria-pressed={tray.has(d.symbol)} disabled={!tray.has(d.symbol) && tray.full} onClick={() => tray.toggle(d.symbol)}>
             <Icon name="compare" />{tray.has(d.symbol) ? "In your comparison" : tray.full ? `Compare is full (${MAX_COMPARE})` : "Add to compare"}</button>
           {tray.tray.length >= 2 && tray.has(d.symbol) && <Link className="etf-link" to={`/etfs/compare?symbols=${tray.tray.join(",")}`}>Compare {tray.tray.length} ETFs →</Link>}
@@ -149,7 +150,7 @@ export function EtfDetailPage() {
       </div>
 
 
-      <DataNote asOf={d.asOf} updatedAt={d.updatedAt} source={d.source} />
+      <DataNote asOf={d.asOf} updatedAt={d.updatedAt} source={d.source} fold />   {/* tasks #593 / #627: the Disclaimer drop-down, as on every page */}
     </div>
   );
 }

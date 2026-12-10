@@ -9,6 +9,13 @@
 .dsh .dx-today { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
 .dsh .dx-td { display: grid; align-content: start; gap: 2px; min-width: 0; padding: 12px 16px; border: 1px solid var(--d-line, var(--border)); border-radius: var(--r-ctl); background: var(--d-card, var(--s1)); color: var(--d-ink, var(--text)); text-decoration: none; }
 .dsh .dx-td:hover { border-color: var(--border-strong); }
+/* task #603 (Chinmay, 7 Dec 2026): "rather than underlining this give a side ways arrow so a user knows we can click it give proper animation to it".
+   No underline on any part of the figure; an arrow at the right, always shown, slides right and takes the gold on hover and keyboard focus. */
+.dsh .dx-td { position: relative; padding-right: 44px; }
+.dsh .dx-td, .dsh .dx-td:hover, .dsh .dx-td:focus-visible, .dsh .dx-td :is(span, b, small) { text-decoration: none; }
+.dsh .dx-td .dx-td-go { position: absolute; top: 50%; right: 16px; width: 18px; height: 18px; margin-top: -9px; color: var(--muted); transition: transform .22s cubic-bezier(.2, .8, .2, 1), color .22s ease; }
+.dsh .dx-td:hover .dx-td-go, .dsh .dx-td:focus-visible .dx-td-go { transform: translateX(5px); color: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .dsh .dx-td .dx-td-go { transition: none; } .dsh .dx-td:hover .dx-td-go, .dsh .dx-td:focus-visible .dx-td-go { transform: none; } }
 .dsh .dx-td:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .dsh .dx-td span { font-size: var(--fs-12); color: var(--muted); }
 .dsh .dx-td b { color: var(--d-ink, var(--text)); font-size: var(--fs-18); font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -175,7 +182,7 @@
   .dsh .dx-dd.dx-wide { display: block !important; width: 100%; } .dsh .dx-wide .dx-dd-b { width: 100%; justify-content: space-between; }
   .dsh .dx-wide .dx-dd-b b { flex: 1; text-align: left; }
   .dsh .dx-wide .dx-dd-m { right: 0; max-width: none; }
-  .dsh .dx-td { padding: 10px 12px; } .dsh .dx-td b { font-size: var(--fs-16); }
+  .dsh .dx-td { padding: 10px 36px 10px 12px; } .dsh .dx-td b { font-size: var(--fs-16); } .dsh .dx-td .dx-td-go { right: 12px; }
   .dsh .dx-dd-b { min-height: 44px; } .dsh .dx-mn-b, .dsh .dx-xb { width: 44px; height: 44px; } .dsh .dx-fold > summary { min-height: 44px; }
   .dsh .dx-dd-m li, .dsh .dx-mn-m a, .dsh .dx-mn-m button, .dsh .dx-restore, .dsh .dx-x-c { min-height: 44px; }
   .dsh .dsh-card > .dsh-ch { flex-wrap: wrap; } .dsh .dsh-card > .dsh-ch > div:first-child { flex: 1 1 55%; } .dsh .dsh-card > .dsh-ch > .dsh-chr { flex-wrap: wrap; justify-content: flex-end; max-width: 100%; min-width: 0; }

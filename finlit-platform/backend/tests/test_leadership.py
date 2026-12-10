@@ -154,7 +154,7 @@ def test_display_strings():
     d = L.display(label="laggard", rank=11, ranked=13, group_short="IT", sector_name="Nifty IT", market_name="Nifty 50", rel52=-0.072,
                   rel52_market=-0.101, direction="weakening", fundamental="stronger_than_price", fund_rank=3, fund_n=13)
     assert d["chip"] == "Laggard"
-    assert d["line"] == "11th of 13 IT peers · −7.2 pts vs Nifty IT · −10.1 pts vs Nifty 50 (12 months) · weakening over 3 months"
+    assert d["line"] == "11th of 13 IT peers · −7.2 pts vs Nifty IT · −10.1 pts vs Nifty 50 (12 months) · Weakening over 3 months"
     assert d["note"] == "Growth & Profitability score ranks 3rd of 13, stronger than the price"
     blob = " ".join(str(v) for v in d.values()).lower()
     assert not any(w in blob for w in ("buy", "sell", "avoid"))

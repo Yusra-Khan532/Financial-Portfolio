@@ -16,6 +16,7 @@
  *  When one situation is a sharper version of another in the same period only the sharper one is shown (5 over 1 and 2, 4 over 3,
  *  8 over 2 and 3 for quarters), so a member gets one message, not three. */
 import type { Table } from "./api";
+import { capFirst } from "./dots";
 
 export const T = {
   deadBand: 0.5,          // per cent: smaller moves count as flat
@@ -278,7 +279,7 @@ export const CASE_SHORT: Record<CaseNo, string> = {
 /** The chip text of one insight: "Revenue up, profit down · Jun 2026 quarter" (the period part is unique within the same situation). */
 export function insightChip(f: Pick<Insight, "case" | "headline" | "views">): string {
   const v = f.views[f.headline];
-  return `${CASE_SHORT[f.case]} · ${v?.period ?? ""} ${f.headline === "quarterly" ? "quarter" : "year"}`.replace(/\s+/g, " ").trim();
+  return `${CASE_SHORT[f.case]} · ${capFirst(v?.period ?? "")} ${f.headline === "quarterly" ? "quarter" : "year"}`.replace(/\s+/g, " ").trim();
 }
 
 const iso = (t: Table, i: number): string | null => (typeof t.periodEnds?.[i] === "string" && day(t.periodEnds[i]) != null ? t.periodEnds[i] : null);

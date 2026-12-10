@@ -92,7 +92,7 @@ export function QuarterSection({ f }: { f?: Financials }) {
         </div>))}</div>
       <IndustryCard read={ind} />
       <div className="card acc acc-key qtab">
-        <div className="card-h"><h3><span className="ci"><Icon name="table" /></span>Profit and loss for the quarter<ChartHelp id="quarter-table" /></h3><span className="s">₹ Crore · the latest quarter’s change in its own two columns</span></div>
+        <div className="card-h"><h3><span className="ci"><Icon name="table" /></span>Profit and loss for the quarter<ChartHelp id="quarter-table" /></h3><span className="s">₹ Crore · The latest quarter’s change in its own two columns</span></div>
         {/* task #502 (dev-44 R12): the two changes of each latest figure were two lines under it, so every row was three lines tall and the changes
             could not be read down a column; they are two narrow columns now, right after the latest figure */}
         <HScroll className="" label="table"><table className="qtt qtt-chg"><thead><tr><th className="fp-l">Line</th>{cols.map((i, j) => j === 0

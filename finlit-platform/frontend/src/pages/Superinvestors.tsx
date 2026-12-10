@@ -19,6 +19,7 @@ import { Cards, LatestMoves, TheyAgree, Tiles } from "../superinvestors/TrackedT
 import { InvestorBody } from "../superinvestors/InvestorBody";
 import { FollowButton, FollowingAlerts, YourStocks, useFollows } from "../superinvestors/Follow";
 import { dateFormat, shownSign } from "../lib/format";
+import { afterDot, capFirst } from "../lib/dots";
 
 export type SiStatus = "new" | "added" | "reduced" | "exited" | "unchanged";
 export type SiHolding = { symbol: string; name: string; industry: string | null; sector: string | null; stakeNow: number | null; stakeYearAgo: number | null; changePts: number | null;
@@ -45,7 +46,7 @@ const shortName = (n: string) => n.replace(/\s+(Ltd|Limited)\.?$/i, "");
 /** "2 newly named · 1 up · 1 down · 1 no longer named", or "No changes in the year". */
 export function changesLine(c: SiSummary["changes"]): string {
   const parts = [[c.new, "newly named"], [c.added, "up"], [c.reduced, "down"], [c.exited, "no longer named"]].filter(([n]) => (n as number) > 0).map(([n, w]) => `${n} ${w}`);
-  return parts.length ? parts.join(" · ") : "No changes in the year";
+  return parts.length ? parts.map(afterDot).join(" · ") : "No changes in the year";
 }
 
 function Source({ m, covered, tracked }: { m: Meta; covered?: number; companies?: number | null; tracked?: string }) {
@@ -53,7 +54,7 @@ function Source({ m, covered, tracked }: { m: Meta; covered?: number; companies?
     <div className="si-src">
       {/* task #311: what it is, how many companies and the dates; no fetch window or method */}
       <p><b>Source.</b> {m.source}{covered != null && <> <b>{covered.toLocaleString("en-IN")}</b> companies covered.</>}
-        {(m.asOf || m.pricesAt) && <> {[m.asOf ? `Latest quarter ${m.asOf}` : null, m.pricesAt ? `${m.asOf ? "prices" : "Prices"} of ${day(m.pricesAt)}` : null].filter(Boolean).join(" · ")}.</>}</p>
+        {(m.asOf || m.pricesAt) && <> {[m.asOf ? `Latest quarter ${m.asOf}` : null, m.pricesAt ? `${m.asOf ? "prices" : "Prices"} of ${day(m.pricesAt)}` : null].filter(Boolean).map(afterDot).join(" · ")}.</>}</p>
       {tracked ? <p><b>{tracked.split(". ")[0]}.</b> {tracked.split(". ").slice(1).join(". ")}</p> : <p><b>Who is listed.</b> {m.rule} {m.noteNames}</p>}
       <p className="si-disc">{m.disclaimer}</p>
     </div>
@@ -147,7 +148,7 @@ function AllNamed({ q }: { q: ReturnType<typeof useQuery<SiList, ApiError>> }) {
           <span className="si-rank" aria-hidden="true">{i + 1}</span>
           <div className="si-who">
             <span><Link to={`${BASE}/name/${r.key}`} className="si-name">{r.name}</Link>{r.tracked && <Link className="sx-trk" to={`${BASE}/${r.tracked.key}`}>Tracked: {r.tracked.name}</Link>}</span>
-            <span className="si-sub">{r.companies} {r.companies === 1 ? "company" : "companies"} · {changesLine(r.changes)}</span>
+            <span className="si-sub">{r.companies} {r.companies === 1 ? "company" : "companies"} · {capFirst(changesLine(r.changes))}</span>
             <span className="si-top">{r.top.map((h) => <span key={h.symbol} className="si-chip" title={coTitle(h) ?? h.name}>{shortLabel(h)}{h.weightPct != null && <small> {h.weightPct.toFixed(0)}%</small>}</span>)}</span>
           </div>
           <div className="si-val"><b>{crore(r.valueCr)}</b><small>{r.valueCr == null ? "No market values today" : "value of the stakes today"}</small>{r.valueNote && <small className="si-note">{r.valueNote}</small>}</div>
@@ -237,7 +238,7 @@ function Portfolio({ p, brief }: { p?: SiPortfolio; brief?: SiSummary }) {
             <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">Industry</th><th scope="col" className="n">Stake</th><th scope="col" className="n">A year ago</th><th scope="col" className="n">Change</th><th scope="col" className="n" aria-sort="descending">Value today</th><th scope="col" className="n">Weight</th></tr></thead>
             <tbody>{(p?.holdings ?? brief?.top.map((t) => ({ symbol: t.symbol, name: t.name, weightPct: t.weightPct } as SiHolding)) ?? []).map((h) => (
               <tr key={h.symbol}>
-                <th scope="row" className="fp-l"><Link to={`/stocks/${h.symbol}`}>{shortName(h.name)}</Link><small>{h.symbol}{h.asOf ? ` · filing ${h.asOf}` : ""}</small></th>
+                <th scope="row" className="fp-l"><Link to={`/stocks/${h.symbol}`}>{shortName(h.name)}</Link><small>{h.symbol}{h.asOf ? ` · Filing ${h.asOf}` : ""}</small></th>
                 <td title={h.sectorWhy ?? undefined}>{h.industry ?? (p ? <span className="si-why">Not classified</span> : "—")}</td>
                 <td className="n">{pct(h.stakeNow)}</td>
                 <td className="n">{h.stakeYearAgo == null && p ? <span className="si-why" title="The filing a year ago did not name this investor">not named</span> : pct(h.stakeYearAgo)}</td>

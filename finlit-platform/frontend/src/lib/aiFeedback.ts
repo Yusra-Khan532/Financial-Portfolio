@@ -5,8 +5,8 @@ import { apiSend } from "./api";
 export type AiSurface = "ask" | "prism_summary" | "concall_summary" | "company_brief";
 export type Vote = -1 | 0 | 1;
 /** Which engine wrote an Ask answer (the `done` event's engine), kept with the vote so the team can compare Claude and ChatGPT. */
-export type AiEngine = "claude" | "openai";
-export const engineOf = (v: unknown): AiEngine | undefined => (v === "claude" || v === "openai" ? v : undefined);
+export type AiEngine = "claude" | "openai" | "perplexity";
+export const engineOf = (v: unknown): AiEngine | undefined => (v === "claude" || v === "openai" || v === "perplexity" ? v : undefined);
 
 const key = (s: AiSurface, ref: string) => `finlit.aifb.${s}.${ref}`;
 export function storedVote(s: AiSurface, ref: string): Vote {

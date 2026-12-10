@@ -189,7 +189,7 @@ export function EtfListPage() {
 
             <div className="etf-countrow">
               <p className="etf-count" role="status" aria-live="polite">
-                {isLoading ? "Loading ETFs…" : data ? <>Showing <b>{from}–{to}</b> of <b>{data.total}</b> ETFs{data.total < data.universe ? <> (filtered from {data.universe})</> : null}{data.asOf ? <> · prices are NSE closes of {day(data.asOf)}</> : null}{isFetching ? " · updating…" : ""}</> : ""}
+                {isLoading ? "Loading ETFs…" : data ? <>Showing <b>{from}–{to}</b> of <b>{data.total}</b> ETFs{data.total < data.universe ? <> (filtered from {data.universe})</> : null}{data.asOf ? <> · Prices are NSE closes of {day(data.asOf)}</> : null}{isFetching ? " · Updating…" : ""}</> : ""}
               </p>
               {filtered && <button type="button" className="fgx-link" onClick={() => { setTyped(""); setSp(toParams({ ...DEFAULT_STATE, sort: state.sort, order: state.order }), { replace: true }); }}>Clear search and filters</button>}
             </div>

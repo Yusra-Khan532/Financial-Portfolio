@@ -74,7 +74,7 @@ describe("Compare: Prism's two technical readings (task #123)", () => {
     const { container } = view();
     const card = container.querySelector(".cmp-pil") as HTMLElement;
     expect(card.textContent).toContain("Price trend");
-    expect(card.textContent).toContain("not part of the Prism score");
+    expect(card.textContent).toContain("Not part of the Prism score");
     const rows = [...card.querySelectorAll(".cmp-trend")].map((r) => r.textContent);
     expect(rows).toHaveLength(2);
     expect(rows[0]).toContain("Short term trend"); expect(rows[0]).toContain("+34"); expect(rows[0]).toContain("—");

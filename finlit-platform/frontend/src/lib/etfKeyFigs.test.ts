@@ -60,7 +60,7 @@ describe("Key figures of each view (the README's table)", () => {
   it("Risk: beta with its window, where the swings come from, how much it swings against the Nifty 500 with the index's window", () => {
     const cs = etfKeyFigures("risk", { d: d(), ins: ins(), rk: rk() });
     expect(cs.map((c) => say(c))).toEqual(["0.54×: it has moved about 5% when the Nifty 500 moved 10%.", "SILVERBEES: 54% of the swings, from 25% of the list.", "17.0% in a typical year, against 14.4% for the Nifty 500."]);
-    expect(cs[0].from).toBe("vs Nifty 500 · weekly · past year");
+    expect(cs[0].from).toBe("vs Nifty 500 · Weekly · Past year");
     expect(cs[0].line).toBe(1);
     expect(cs[2].from).toBe("Nifty 500 14.4% · 3 yrs, daily");
   });
@@ -68,8 +68,8 @@ describe("Key figures of each view (the README's table)", () => {
 
 describe("Windows and the list's swing (fixes 3, 4, 5)", () => {
   it("prints the window under each beta and beside the index figure, with or without the server's fields", () => {
-    expect(betaWindowText(rk().etfs[0].betaWindow)).toBe("vs Nifty 500 · weekly · past year");
-    expect(betaWindowText(undefined)).toBe("vs Nifty 500 · weekly · past year");
+    expect(betaWindowText(rk().etfs[0].betaWindow)).toBe("vs Nifty 500 · Weekly · Past year");
+    expect(betaWindowText(undefined)).toBe("vs Nifty 500 · Weekly · Past year");
     expect(benchText(rk().bench)).toBe("Nifty 500: 14.4% (3 yrs, daily)");
     const b = rk().bench as EtfRisk["bench"]; delete b.years; delete b.grain;
     expect(benchText(b)).toBe("Nifty 500: 14.4% (3 yrs, daily)");

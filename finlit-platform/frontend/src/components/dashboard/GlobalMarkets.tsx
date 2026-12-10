@@ -21,6 +21,7 @@ import { Card } from "./parts";
 import { Dd, useDashUi, useExpanded } from "./dx";
 import { DASH_REGIONS } from "../../lib/prefs";
 import "./global-markets.css";
+import { afterDot } from "../../lib/dots";
 
 type Place = { city: string; lat: number; lon: number; open?: boolean; local?: string; hours?: string };
 export type GmRow = { key: string; label: string; group: string; unit: string; last: number | null; asOf: string | null; d1: number | null; w1: number | null; m1: number | null;
@@ -134,7 +135,7 @@ const short = (r: GmRow) => r.label.replace(/ \(.*\)$/, "").replace("Rupee per U
 /** Task #316: a region's 1-day summary in the Region dropdown (the tile's figure as text). */
 export function regionLine(g: string, rows: GmRow[]): string {
   if (INDEX_GROUPS.has(g)) { const { avg } = avgOf(rows); return avg == null ? (rows.some((r) => r.live) ? "No figures here; live on Markets today" : "No data yet") : `${move(avg, "pts")} average 1D`; }
-  return rows.map((r) => `${short(r)} ${r.last == null ? MINUS : move(r.d1, r.unit)}`).join(" · ");
+  return rows.map((r) => `${short(r)} ${r.last == null ? MINUS : move(r.d1, r.unit)}`).map(afterDot).join(" · ");
 }
 /** The saved region (prefs.dashUi.region) and the table group it names. */
 export const REGION_GROUP: Record<(typeof DASH_REGIONS)[number], string> = { us: "US", europe: "Europe", asia: "Asia", commod: "Commodities", fx: "Currency and yields" };
@@ -152,7 +153,7 @@ function RegionTile({ g, rows, focus, setFocus, pick }: { g: string; rows: GmRow
     <b>{g}</b>
     {INDEX_GROUPS.has(g)
       ? <><span className={"gm-rv " + tone(avg)}>{avg == null ? (live ? MINUS : "No data yet") : move(avg, "pts")}</span>
-          <small>{avg == null ? `${rows.length} ${rows.length === 1 ? "index" : "indices"}${live ? ", live on Markets today" : ", no figures yet"}` : `average 1D of ${d1s.length} of ${rows.length} ${rows.length === 1 ? "index" : "indices"}`}{places ? ` · ${opened ? `${opened} open` : "closed"}` : ""}</small></>
+          <small>{avg == null ? `${rows.length} ${rows.length === 1 ? "index" : "indices"}${live ? ", live on Markets today" : ", no figures yet"}` : `average 1D of ${d1s.length} of ${rows.length} ${rows.length === 1 ? "index" : "indices"}`}{places ? ` · ${opened ? `${opened} open` : "Closed"}` : ""}</small></>
       : <span className="gm-ri">{rows.map((r) => <span key={r.key}>{short(r)} <span className={tone(r.d1)}>{r.last == null ? MINUS : move(r.d1, r.unit)}</span></span>)}</span>}
   </button>;
 }
@@ -200,7 +201,7 @@ export function GlobalMarkets() {
                   {rows.map((r) => (
                     <tr key={r.key} className={focus?.key === r.key ? "on" : undefined} onPointerEnter={(e) => mouse(e) && r.place && setFocus({ group: g, key: r.key })}
                       onPointerLeave={(e) => mouse(e) && r.place && setFocus({ group: g })}>
-                      <th scope="row">{r.label}{r.tracker ? <span className="gm-trk" title={r.tracker.note}>via {r.tracker.code} fund</span> : null}<small>{r.place ? `${r.place.city}${r.place.open != null ? (r.place.open ? " · open" : " · closed") : ""}` : r.unit}</small>
+                      <th scope="row">{r.label}{r.tracker ? <span className="gm-trk" title={r.tracker.note}>via {r.tracker.code} fund</span> : null}<small>{r.place ? `${r.place.city}${r.place.open != null ? (r.place.open ? " · Open" : " · Closed") : ""}` : r.unit}</small>
                         {r.last != null && <small className="gm-sl" title={r.sourceName ?? undefined}>{sourceLine(r)}</small>}</th>
                       <td className="n">{level(r)}</td>
                       <td className={"n " + tone(r.d1)}>{move(r.d1, r.unit)}</td>

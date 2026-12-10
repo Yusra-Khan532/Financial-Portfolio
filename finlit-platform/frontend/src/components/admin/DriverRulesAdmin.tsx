@@ -197,8 +197,8 @@ function CardEditor({ c, v }: { c: AdminCard; v: AdminView }) {
       <p className="muted">{c.what}</p>
       <p><span className="muted">The move the rules read from: </span><b>{c.move ? `When ${c.move} …` : "none yet"}</b></p>
       {c.note && <p className="muted">{c.note}</p>}
-      <p className="muted">{c.rules.active} published, {c.rules.draft} drafts, {c.rules.retired} retired · {c.sources.length} sources · reading: {v.series.find((s) => s.key === c.series)?.label ?? "none"}</p>
-      <p className={late ? "wdl-ed-late" : "muted"}>Last reviewed {day(c.reviewedAt)}{c.reviewedAt && c.reviewedBy ? ` by ${c.reviewedBy}` : ""}{late ? ` · due (every ${v.reviewDays} days)` : ""}</p>
+      <p className="muted">{c.rules.active} published, {c.rules.draft} drafts, {c.rules.retired} retired · {c.sources.length} sources · Reading: {v.series.find((s) => s.key === c.series)?.label ?? "none"}</p>
+      <p className={late ? "wdl-ed-late" : "muted"}>Last reviewed {day(c.reviewedAt)}{c.reviewedAt && c.reviewedBy ? ` by ${c.reviewedBy}` : ""}{late ? ` · Due (every ${v.reviewDays} days)` : ""}</p>
       {c.problems.length > 0 && <ul className="wdl-ed-probs" aria-label="Problems of the card">{c.problems.map((p) => <li key={p}>{p}</li>)}</ul>}
       <div className="wdl-ed-acts">
         <button className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Close" : "Edit the card"}</button>

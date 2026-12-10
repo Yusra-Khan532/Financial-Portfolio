@@ -86,10 +86,14 @@ export function findPages(q: string, list: MenuPage[] = SEARCHABLE): MenuPage[] 
 export const nameHit = (q: string, p: MenuPage) => !!q.trim() && p.label.toLowerCase().includes(q.trim().toLowerCase());
 
 /** The section the address belongs to ("dash" for the dashboard; a company's report is Analyse a company), or null. */
+/** Task #624 (the Mutual funds QA audit, MF-24): pages that belong to a section without a row of their own, so the section is marked while one is
+ *  open (the phone's bottom menu counts the same pages under Mutual funds, lib/mobileNav.ts `also`). */
+export const SECTION_ALSO: Record<string, string> = { "/fund-score-screener": "funds", "/methodology/mf-score": "funds" };
 export function sectionOf(path: string): string | null {
   if (isHere(path, DASHBOARD)) return "dash";
   if (path.startsWith("/stocks/")) return "company";
   for (const s of SECTIONS) if (s.pages.some((p) => isHere(path, p))) return s.id;
+  for (const [to, id] of Object.entries(SECTION_ALSO)) if (path === to || path.startsWith(to + "/")) return id;
   return null;
 }
 /** The page row that is the current page (a company's report is "Company report"), or null. */

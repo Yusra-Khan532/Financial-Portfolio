@@ -98,7 +98,7 @@ const LINES: [string, string][] = [
   ["pages/ConnectAI.tsx", "A free, read-only connection that lets AI assistants look up FinLit's Indian market data."],
   ["pages/LeadershipLabel.tsx", "How a stock's last 12 months compare with similar companies. It looks back; it does not predict."],
   ["pages/Contact.tsx", "Tell us what you need. A person reads every message; we usually reply within one working day."],
-  ["pages/Blog.tsx", "Explainers, myth-busters and thought pieces on investing, in plain language; never a recommendation."],
+  ["pages/Blog594.tsx", "Explainers, myth-busters and thought pieces on investing, in plain language; never a recommendation."],   // task #594: the handoff's blog home
   ["pages/Plans.tsx", "Free to start; Mutual Fund + ETF and Equity Portfolio open one area each; Gold and Platinum open everything."],   // task #410
 ];
 

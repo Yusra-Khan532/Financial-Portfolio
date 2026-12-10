@@ -143,7 +143,7 @@ describe("B1.2: the broad market line over the Sectors and Momentum cards", () =
     vi.mocked(fetch).mockImplementation(async (u) => ({ ok: true, status: 200, headers: new Headers(), json: async () => (/\/presets\/(?:[a-z-]+\?|(?:up|sl|hr)$)/.test(String(u)) ? DETAIL("sl", "x") : lists) }) as unknown as Response);
     mount("?preset=sl");
     const note = await screen.findByText(/^Broad market:/);
-    expect(note.textContent).toBe("Broad market: weak · the middle stock is −4.9% over 3 months (reads strong above +5%)");
+    expect(note.textContent).toBe("Broad market: weak · The middle stock is −4.9% over 3 months (reads strong above +5%)");
     const p = note.closest(".fl-mkt")!;
     expect(p.querySelector(".fl-mkt-d")!.className).toBe("fl-mkt-d");
     expect(p.querySelector("small")!.textContent).toBe("How the typical NSE stock is doing, beside the index. The lists below read each industry and company; this line reads the whole market.");
@@ -154,7 +154,7 @@ describe("B1.2: the broad market line over the Sectors and Momentum cards", () =
     cleanup();
     vi.mocked(fetch).mockImplementation(async (u) => ({ ok: true, status: 200, headers: new Headers(), json: async () => (/\/presets\/(?:[a-z-]+\?|(?:up|sl|hr)$)/.test(String(u)) ? DETAIL("sl", "x") : { ...lists, market: { ...market, median63: 6.2, strong: true } }) }) as unknown as Response);
     mount("?preset=sl");
-    expect((await screen.findByText(/^Broad market:/)).textContent).toBe("Broad market: strong · the middle stock is +6.2% over 3 months (reads strong above +5%)");
+    expect((await screen.findByText(/^Broad market:/)).textContent).toBe("Broad market: strong · The middle stock is +6.2% over 3 months (reads strong above +5%)");
     expect(document.querySelector(".fl-mkt-d")!.className).toBe("fl-mkt-d is-up");
   });
 });

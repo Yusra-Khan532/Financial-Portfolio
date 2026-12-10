@@ -67,7 +67,7 @@ def item_json(r: Dict[str, Any]) -> Dict[str, Any]:
     names = [e["name"] for e in ents]
     summary = None
     if r.get("summary") and not wording.problems(r["summary"]):
-        summary = {"text": r["summary"], "label": r.get("summary_label") or "AI-assisted · not reviewed"}
+        summary = {"text": r["summary"], "label": r.get("summary_label") or "AI-assisted · Not reviewed"}
     return {"id": r["id"], "title": r["title"], "url": r["url"], "kind": r["kind"], "kindLabel": KIND_LABEL.get(r["kind"], r["kind"]),
             "source": {"id": r["source_id"], "name": r["source_name"], "credit": r["attribution"], "region": r["source_region"]},
             "publishedAt": r["published_at"].astimezone(timezone.utc).isoformat(), "dateOnly": day,

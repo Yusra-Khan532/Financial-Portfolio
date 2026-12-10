@@ -43,7 +43,7 @@ export function ScoreLocked() {
     <div className="eqt-score eqt-locked">
       <p className="eqt-score-k">Your portfolio score</p>
       <p className="eqt-score-v"><b>—</b> / 100</p>
-      <p className="eqt-score-x">Worked out from FinLit Prism, part of the Gold plan. <Link to="/plans">FinLit Prism · see plans</Link></p>
+      <p className="eqt-score-x">Worked out from FinLit Prism, part of the Gold plan. <Link to="/plans">FinLit Prism · See plans</Link></p>
     </div>
   );
 }
@@ -209,7 +209,7 @@ export function SectionsMenu({ secs, here, isHidden, show, onAll }: { secs: Sec[
   return <span className="eqt-secw" ref={box}><button type="button" className="eqt-secb" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>Sections <i aria-hidden="true">▾</i></button>
     {open && <span className="eqt-secm" role="menu">{secs.map(([id, label, badge], i) => { const h = isHidden(id);
       return <button key={id} type="button" role="menuitem" onClick={() => { setOpen(false); if (h) show(id); setTimeout(() => jumpTo(id), h ? 120 : 0); }}>
-        <span className="eqt-n">{i + 1}</span><b>{label}{badge && <span className="eqt-badge">{badge}</span>}</b>{id === here ? <small>You are here</small> : h ? <small>Hidden · opens it</small> : null}</button>; })}
+        <span className="eqt-n">{i + 1}</span><b>{label}{badge && <span className="eqt-badge">{badge}</span>}</b>{id === here ? <small>You are here</small> : h ? <small>Hidden · Opens it</small> : null}</button>; })}
       <button type="button" role="menuitem" className="eqt-secall" onClick={() => { setOpen(false); onAll(); }}>All sections</button></span>}</span>;
 }
 

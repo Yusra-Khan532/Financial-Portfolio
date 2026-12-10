@@ -342,7 +342,7 @@ class _Report:
                 pairs.append((label, f"{shown}\n{why}"))
             else:
                 sub = "Latest" if period == "latest" else (period or "")
-                pairs.append((label, f"{shown}  ({sub}{' · reported, year-end equity' if key == 'roe' else ''})" if sub or key == "roe" else shown))
+                pairs.append((label, f"{shown}  ({sub}{' · Reported, year-end equity' if key == 'roe' else ''})" if sub or key == "roe" else shown))
         self.story.append(_p("Headline figures", self.st["h3"]))
         self.kv(pairs, 4)
 
@@ -639,7 +639,7 @@ class _Report:
             self.story.append(_table(rows, [48 * mm] + [15 * mm] * len(per) + [20 * mm], self.st, latest_col=len(per), tones=tones, size=7.0))
         vh = r.get("valuationHistory") or {}
         if vh.get("periods"):
-            self.story.append(_p("Valuation history · how much investors paid over the years", self.st["h3"]))
+            self.story.append(_p("Valuation history · How much investors paid over the years", self.st["h3"]))
             names = {"pe": "P/E", "pb": "P/B", "ps": "P/S", "average_price": "Average price (₹)"}
             rows = [["Measure"] + list(vh["periods"]) + ["Average"]]
             for k, lab in names.items():
@@ -893,8 +893,8 @@ def render_comparison_pdf(cmp: Dict[str, Any], *, generated_at: datetime, fe: Op
     name = (((fe or {}).get("sections") or {}).get("summary") or {}).get("profile", {}).get("name") or cmp.get("symbol")
     basis = cmp.get("statement") or "consolidated"
     story.append(_p(f"{name}: FinEdge vs FinLit Data Platform", st["title"]))
-    story.append(_p(f"{basis.capitalize()} accounts · every figure of {len(cmp.get('parts') or [])} requests compared with FinLit's 0.5% rule · as of {date_in(cmp.get('asOf'))}"
-                    + (f" · the platform settled on {pf.get('statementUsed')} accounts" if pf and pf.get("statementUsed") and pf.get("statementUsed") != basis else ""),
+    story.append(_p(f"{basis.capitalize()} accounts · Every figure of {len(cmp.get('parts') or [])} requests compared with FinLit's 0.5% rule · As of {date_in(cmp.get('asOf'))}"
+                    + (f" · The platform settled on {pf.get('statementUsed')} accounts" if pf and pf.get("statementUsed") and pf.get("statementUsed") != basis else ""),
                     st["small"]))
     cats = cmp.get("categories") or {}
     story.append(Spacer(1, 4))

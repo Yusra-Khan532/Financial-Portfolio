@@ -10,6 +10,7 @@ import { GROUP_ICON, arrow, companyRows, driverText, indicatorsForReasons, insuf
   MACRO_RANGES, macroSummary, macroWindow, readings, type MacroRange, type HistoryPoint,
   type CompanyMacro, type Driver, type Indicator, type Item, type Reason, type SectorRow, type Tone } from "../lib/macroOutlook";
 import { ChartZoom, useZoomHeight } from "../components/ChartZoom";
+import { capFirst } from "../lib/dots";
 
 
 export function Chip({ label, tone }: { label: string; tone: Tone }) { return <span className={"mo-chip " + tone}>{label}</span>; }
@@ -22,7 +23,7 @@ const when = (iso?: string | null) => (iso ? dateIN(iso) : "—");
 /** Task #311 (developer file 21, row 12): one line, no drop-down. The reading is not validated yet, so it is called an estimate; how it is made
     (coverage, model version, segment weights) is not shown. */
 export function estimateLine(c: Pick<CompanyMacro, "snapshotDate" | "mapping">): string {
-  return `An early estimate for the company's ${c.mapping?.basis && c.mapping.basis !== "primary" ? "sectors" : "main sector"} · ${when(c.snapshotDate)}`;
+  return `An early estimate for the company's ${c.mapping?.basis && c.mapping.basis !== "primary" ? "sectors" : "main sector"} · ${capFirst(when(c.snapshotDate))}`;
 }
 
 /* A: the backdrop (task #216, README 3.2): a score ring (84 px, the score in the middle, "/100" under it, a tick at 50), the eyebrow, the outlook group, the word
@@ -48,9 +49,9 @@ function Backdrop({ c }: { c: CompanyMacro }) {
       <Ring score={ok ? c.score ?? null : null} tone={tone} />
       <div className="mo-bd-t">
         <p className="mo-bd-k">Macro backdrop</p>
-        <p className="mo-bd-n">{c.mapping?.sectorName && <span className="mo-sector" title="FinLit's Macro & Sector Outlook groups its companies in 18 outlook groups of its own; NSE's sector of this company is in the header"><Icon name="layers" />Outlook group · {c.mapping.sectorName}</span>}
+        <p className="mo-bd-n">{c.mapping?.sectorName && <span className="mo-sector" title="FinLit's Macro & Sector Outlook groups its companies in 18 outlook groups of its own; NSE's sector of this company is in the header"><Icon name="layers" />Outlook group · {capFirst(c.mapping.sectorName)}</span>}
           <Chip label={ok ? c.label! : "Insufficient Data"} tone={ok ? c.tone ?? "flat" : "none"} /></p>
-        <p className="mo-bd-l">{ok ? "50 is neutral · above 50 helps the sector, below 50 weighs on it" : insufficientText(c)}</p>
+        <p className="mo-bd-l">{ok ? "50 is neutral · Above 50 helps the sector, below 50 weighs on it" : insufficientText(c)}</p>
       </div>
       {ok && (lift.length > 0 || weigh.length > 0) ? <div className="mo-bd-r">
         {lift.length > 0 && <p><span className="mo-bd-k">Lifting the score</span>{lift.map((d) => <Pill key={d.code} d={d} />)}</p>}
@@ -64,7 +65,7 @@ function Backdrop({ c }: { c: CompanyMacro }) {
 export function SectorTable({ rows }: { rows: SectorRow[] }) {
   return (
     <div className="mo-panel">
-      <div className="mo-h"><h3><Icon name="bars" />Sector impact</h3><span className="faint">{rows.length > 1 ? "50 is neutral · sorted by score" : "50 is neutral"}</span></div>
+      <div className="mo-h"><h3><Icon name="bars" />Sector impact</h3><span className="faint">{rows.length > 1 ? "50 is neutral · Sorted by score" : "50 is neutral"}</span></div>
       <table className="mo-t"><thead><tr><th scope="col">Outlook group</th><th scope="col">Score <span className="faint">(line at 50)</span></th><th scope="col" className="num">Score</th><th scope="col">Sentiment</th><th scope="col">Top reasons</th></tr></thead>
         <tbody>{rows.map((r) => (
           <tr key={r.sector.code} className="me" aria-current="true">
@@ -94,7 +95,7 @@ function Tile({ i, why }: { i: Indicator; why: Reason }) {
           <div className="mo-val"><b>{i.valueText}</b>{i.direction !== "none" && <span className={"mo-ch " + i.direction}>{arrow(i.direction)} <small>vs {i.prevText}</small></span>}</div>
           <SignalBar v={i.signal} />
         </>)}
-      <p className="mo-src">{i.observationDate ? `${dateIN(i.observationDate)} · ` : ""}{i.source}{i.status === "Revised" ? " · revised" : ""}</p>
+      <p className="mo-src">{i.observationDate ? `${dateIN(i.observationDate)} · ` : ""}{i.source}{i.status === "Revised" ? " · Revised" : ""}</p>
     </li>);
 }
 /** Only the indicators behind the reasons Sector impact gives, each under its group and tied to its reason. */
@@ -167,13 +168,13 @@ function HistoryPanel({ c }: { c: CompanyMacro }) {
   return (
     <div className="mo-panel mo-hist">
       <div className="mo-h"><h3><Icon name="line" />Score history</h3>
-        {win.length > 0 && <span className="mo-dchip">{short(win[0].date)} – {dateIN(win[win.length - 1].date)} · daily</span>}</div>
+        {win.length > 0 && <span className="mo-dchip">{short(win[0].date)} – {dateIN(win[win.length - 1].date)} · Daily</span>}</div>
       {all.length > 7 && <div className="mo-rng" role="group" aria-label="Period">{MACRO_RANGES.map((r) => <button key={r.id} type="button" aria-pressed={range === r.id} onClick={() => setRange(r.id)}>{r.label}</button>)}</div>}
       {c.mapping?.basis !== "primary" ? <p className="faint">History is shown per outlook group; this company is weighted across several outlook groups.</p>
         : !win.length ? <p className="faint">{q.isLoading ? "Loading…" : "No history yet."}</p> : <>
           {sum && <div className="mo-sum">
             <p><b className="mo-big">{sum.score}</b><small>/100</small> <Chip label={sum.label} tone={c.tone ?? "flat"} />{win.length > 1 && <span className={"mo-chg " + (sum.change > 0 ? "pos" : sum.change < 0 ? "neg" : "")}>{sum.change > 0 ? "▲" : sum.change < 0 ? "▼" : "•"} {Math.abs(sum.change)} pts since {short(sum.since)}</span>}</p>
-            {win.length > 1 && <p className="mo-was">was {sum.first} ({sum.firstLabel}) · {sum.label} for the last {sum.streak} reading{sum.streak === 1 ? "" : "s"}</p>}
+            {win.length > 1 && <p className="mo-was">was {sum.first} ({sum.firstLabel}) · {capFirst(sum.label)} for the last {sum.streak} reading{sum.streak === 1 ? "" : "s"}</p>}
           </div>}
           <ChartZoom label={"Macro score history"} className="cz-r"><Chart points={win} /></ChartZoom>
           <p className="mo-foot"><span className="mo-dot lv" /> calculated on the day <span className="mo-dot rcd" /> reconstructed from stored data</p>

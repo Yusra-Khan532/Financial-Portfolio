@@ -72,7 +72,7 @@ export function ScoreChip({ v, className = "" }: { v: ScoreView; className?: str
 
 /** For a plan without Prism: a locked chip that says where the score is ("FinLit Prism · see plans"). */
 export function PrismLockChip({ className = "" }: { className?: string }) {
-  return <a className={`plan-chip b-na plan-lock${className ? " " + className : ""}`} href="/plans" title="FinLit Prism, FinLit's only company score, comes with a plan that has it.">FinLit Prism · see plans</a>;
+  return <a className={`plan-chip b-na plan-lock${className ? " " + className : ""}`} href="/plans" title="FinLit Prism, FinLit's only company score, comes with a plan that has it.">FinLit Prism · See plans</a>;
 }
 
 /** The Prism score straight from a screener-universe row (Prism fields are absent for a plan without Prism). */

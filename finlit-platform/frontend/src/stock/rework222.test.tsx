@@ -92,7 +92,7 @@ describe("14 Inside its industry (B2)", () => {
     const { container: c } = render(<MemoryRouter><IndustryList stocks={stocks} symbol="TDPOWERSYS" name="TD Power Systems" ind="Electrical Equipment" max={75} /></MemoryRouter>);
     const ranks = () => [...c.querySelectorAll(".ws-bars li")].map((li) => li.classList.contains("rk-gap") ? li.textContent : li.querySelector(".ws-rk")!.textContent);
     expect(ranks()).toEqual(["1", "2", "3", "4", "5", "10 more", "16", "17", "18", "19", "20", "25 more", "46", "47", "48", "49", "50"]);
-    expect(c.querySelector(".ws-sum")!.textContent).toBe("TDPOWERSYS 18th of 50 · +7.5% · industry median −11.3%");
+    expect(c.querySelector(".ws-sum")!.textContent).toBe("TDPOWERSYS 18th of 50 · +7.5% · Industry median −11.3%");
     fireEvent.click(screen.getByText("Show all 50"));
     expect(c.querySelectorAll(".ws-bars li:not(.rk-gap)").length).toBe(50); expect(c.querySelector(".ws-bars")!.className).toContain("all");
     fireEvent.click(screen.getByText("Show fewer")); expect(c.querySelectorAll(".ws-bars li").length).toBe(17);

@@ -32,6 +32,7 @@ import { BoxChip, SECTOR_KIND_WORD, StateChip, Tip, Wallet } from "./Common";
 import { FewInds, LETTER, OneSub, PEER_ORDER, fewIn, type Few, QUARTER_ORDER, Rb, SIZE_ORDER, SubPanel, maxAbs, signedPct, subReading, useSort, type SortCol } from "./FullParts";
 import { AlertBell } from "./SectorAlert";
 import { ExtMark } from "../../../lib/icons";
+import { afterDot, capFirst } from "../../../lib/dots";
 
 // ------------------------------------------------------------------------------------------------ kinds, links and words
 export type Kind = "sector" | "industry";
@@ -193,8 +194,8 @@ function TickerCard({ info, root }: { info: Map<string, CardInfo>; root: RefObje
   return (
     <div ref={box} className="spx-hc" role="tooltip" id="spx-hc" hidden={!c}>
       {c && <><b>{s?.tick ?? c.sym.replace(/^\d+$/, "")}</b>{s?.name && <span className="spx-hc-n">{s.name}</span>}
-        {s && <span className="spx-hc-r">{s.group}{s.sub ? ` · ${s.sub}` : ""}</span>}
-        {s && s.r6 != null && <span className="spx-hc-f"><em className={s.r6 >= 0 ? "up" : "dn"}>{signedPct(s.r6)}</em> in 6 months{s.q ? ` · ${s.q}` : ""}{s.peer ? ` · ${s.peer}` : ""}</span>}
+        {s && <span className="spx-hc-r">{s.group}{s.sub ? ` · ${capFirst(s.sub)}` : ""}</span>}
+        {s && s.r6 != null && <span className="spx-hc-f"><em className={s.r6 >= 0 ? "up" : "dn"}>{signedPct(s.r6)}</em> in 6 months{s.q ? ` · ${capFirst(s.q)}` : ""}{s.peer ? ` · ${capFirst(s.peer)}` : ""}</span>}
         <span className="spx-hc-go">Opens the company report<ExtMark /></span></>}
     </div>
   );
@@ -226,14 +227,14 @@ function Head({ p, rot, kind, show, mine, parent, inds }: { p: IndustryPage; rot
     <header className="spx-sh card">
       <div className="spx-sh-top"><div className="spx-sh-id">
         <p className="spx-sh-k">{kind === "industry"
-          ? <>NSE industry{p.sector && <> · in {parent ? <Link to={pageLink(parent.slug, "sector")}>{parent.name}</Link> : p.sector}</>}{inds2 > 1 && ` · ${inds2} NSE industries read together`}</>
-          : `NSE sector · ${plural(inds2, "industry", "industries")}`} · {cnt} counted stocks · data to <time dateTime={p.date}>{longDay(p.date)}</time></p>
+          ? <>NSE industry{p.sector && <> · In {parent ? <Link to={pageLink(parent.slug, "sector")}>{parent.name}</Link> : p.sector}</>}{inds2 > 1 && ` · ${capFirst(inds2)} NSE industries read together`}</>
+          : `NSE sector · ${capFirst(plural(inds2, "industry", "industries"))}`} · {cnt} counted stocks · Data to <time dateTime={p.date}>{longDay(p.date)}</time></p>
         <h1 className="ui-title">{name}</h1>
         <div className="spx-sh-chips">
           <StateChip k={k} help />{weeks != null && p.since && <span className="spx-sh-m">for {plural(weeks, "week")}, since {day(p.since)}</span>}
           <i className="spx-sh-sep" aria-hidden="true" />
           {corner ? <><BoxChip corner={corner} help />{rot?.rank != null && <span className="spx-sh-m">rank <b>{rot.rank}</b> of {rot.ranked}</span>}</> : <span className="spx-sh-m">{rot ? "No box yet" : "Not ranked on Sector Rotation yet"}</span>}
-          {mine.here.length > 0 && <><i className="spx-sh-sep" aria-hidden="true" /><span className="spx-sh-mine"><Wallet />{mine.weight != null ? `${weightPct(mine.weight)} of your portfolio · ${plural(mine.here.length, "share")}` : `${mine.here.length} of your shares`}</span></>}
+          {mine.here.length > 0 && <><i className="spx-sh-sep" aria-hidden="true" /><span className="spx-sh-mine"><Wallet />{mine.weight != null ? `${weightPct(mine.weight)} of your portfolio · ${capFirst(plural(mine.here.length, "share"))}` : `${mine.here.length} of your shares`}</span></>}
         </div>
       </div>
         <div className="spx-sh-act">
@@ -259,12 +260,12 @@ function Head({ p, rot, kind, show, mine, parent, inds }: { p: IndustryPage; rot
             <span className="spx-sk-bar is-below" aria-hidden="true"><s style={{ width: `${Math.min(100, (Math.abs(Math.min(0, hi)) / 40) * 100).toFixed(0)}%` }} /></span><span className="spx-sk-sc" aria-hidden="true"><span>at its high</span><span>40% below</span></span></>
             : <><b>–</b><span className="spx-sk-s">no 1-year index for it yet</span></>}</div>
         <div className="spx-sk-t"><span className="spx-sk-k">Rank among {W.many}</span>
-          {rot?.rank != null ? <><b>{rot.rank}<small> of {rot.ranked}</small></b><span className="spx-sk-s">{[moveText(rot.rank_change_1w, "on the week") ?? "same as last week", moveText(rot.rank_change_4w, "in 4 weeks")].filter(Boolean).join(" · ")}</span>
+          {rot?.rank != null ? <><b>{rot.rank}<small> of {rot.ranked}</small></b><span className="spx-sk-s">{[moveText(rot.rank_change_1w, "on the week") ?? "same as last week", moveText(rot.rank_change_4w, "in 4 weeks")].filter(Boolean).map(afterDot).join(" · ")}</span>
             <RankChart rot={rot} spark /></>
             : <><b>–</b><span className="spx-sk-s">not ranked on Sector Rotation this week</span></>}</div>
         <div className="spx-sk-t"><span className="spx-sk-k">{W.Avg}</span>
           {rot?.strength_pts != null ? <><b className={rot.strength_pts >= 0 ? "up" : "dn"}>{pts(rot.strength_pts)}<small> pts</small></b>
-            <span className="spx-sk-s">over 6 months{rot.change_pts != null && <> · last month <b className={rot.change_pts >= 0 ? "up" : "dn"}>{pts(rot.change_pts)}</b></>}</span>
+            <span className="spx-sk-s">over 6 months{rot.change_pts != null && <> · Last month <b className={rot.change_pts >= 0 ? "up" : "dn"}>{pts(rot.change_pts)}</b></>}</span>
             <span className="spx-sk-dv" aria-hidden="true"><DvBar v={rot.strength_pts} max={20} /></span></>
             : <><b>–</b><span className="spx-sk-s">no Sector Rotation reading this week</span></>}</div>
       </div>
@@ -280,10 +281,10 @@ function IndustriesHere({ sector, here, rows, few }: { sector: string; here: str
   if (list.length < 2) return null;
   return (
     <div className="spx-indl spx-indl-page">
-      <p className="spx-indl-k">{list.length} industries in {short(sector)}<small>{here ? "this industry and the others in its sector · " : ""}each with its own state this week and its box on the Industries ranking · select one to open its page</small></p>
+      <p className="spx-indl-k">{list.length} industries in {short(sector)}<small>{here ? "this industry and the others in its sector · " : ""}each with its own state this week and its box on the Industries ranking · Select one to open its page</small></p>
       <ul>{list.map((g) => { const me = g.slug === here, rk = g.rotation?.rank; return (
         <li key={g.slug} className={me ? "is-here" : undefined} aria-current={me ? "page" : undefined}>
-          <Link to={pageLink(g.slug, "industry")} data-ind={g.slug}><b>{short(g.name)}</b><small>{g.stocks_counted} stocks{rk != null ? ` · rank ${rk}` : ""}{me ? " · this page" : ""}</small></Link>
+          <Link to={pageLink(g.slug, "industry")} data-ind={g.slug}><b>{short(g.name)}</b><small>{g.stocks_counted} stocks{rk != null ? ` · Rank ${rk}` : ""}{me ? " · This page" : ""}</small></Link>
           <span className="spx-indl-c"><StateChip k={keyOf(g)} />{g.rotation?.corner && g.rotation.corner !== "middle" ? <BoxChip corner={g.rotation.corner} /> : <span className="sp-nil">No box yet</span>}</span></li>); })}</ul>
       <FewInds few={few} />
     </div>
@@ -442,7 +443,7 @@ function RotSec({ p, rot, rotNote, W, name }: { p: IndustryPage; rot: RotationCa
               <div key={k} className="spx-va-r"><span>{label}</span><span className="spx-va-b" aria-hidden="true">{v != null && <DvBar v={v} max={vaMax} />}</span><b className={v == null ? undefined : v >= 0 ? "up" : "dn"}>{v == null ? "–" : pts(v)}</b></div>); })}</div>
             <p className="spx-rg-tp"><b>Stocks taking part:</b> {rot.breadth_name ? `${rot.breadth_name}, ` : ""}{rot.breadth_above_50 != null ? `${Math.round(rot.breadth_above_50)}% above their longer trend` : "no reading"}</p>
           </div>
-          <div className="spx-rg-r"><h3>Rank over {rot.rank_history?.length ?? 26} weeks <small>1 is the strongest{rot.rank_best_26w != null ? ` · best ${rot.rank_best_26w}, worst ${rot.rank_worst_26w}` : ""}</small></h3>
+          <div className="spx-rg-r"><h3>Rank over {rot.rank_history?.length ?? 26} weeks <small>1 is the strongest{rot.rank_best_26w != null ? ` · Best ${rot.rank_best_26w}, worst ${rot.rank_worst_26w}` : ""}</small></h3>
             <RankChart rot={rot} />
             <ul className="spx-yk">{(Object.keys(BOX) as (keyof typeof BOX)[]).map((c) => <li key={c}><i className="spx-sw" style={{ background: BOX_INK[BOX[c].tone] }} />{BOX[c].word}</li>)}</ul></div>
         </div>)}

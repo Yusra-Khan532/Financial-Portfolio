@@ -76,7 +76,7 @@ describe("Global Desk sources page (task #572 structure)", () => {
     await screen.findByRole("heading", { level: 4, name: "Two-year and ten-year yields" });
     expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Official announcements", "News coverage", "Interest rates"]);
     const card = within(topicCard("Two-year and ten-year yields"));
-    expect(card.getByText(/^Read from/).textContent).toBe("Read from Bond yields file · last read 12 min ago");
+    expect(card.getByText(/^Read from/).textContent).toBe("Read from Bond yields file · Last read 12 min ago");
     expect(card.getByText("Live")).toBeTruthy();
     const links = card.getAllByRole("button");
     expect(links.map((b) => b.querySelector(".wd-link-role")!.textContent)).toEqual(["First choice", "Backup 1"]);

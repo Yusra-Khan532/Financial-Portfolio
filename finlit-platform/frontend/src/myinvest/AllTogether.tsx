@@ -23,6 +23,7 @@ import "../portfolio/pack/eq385.css";   // task #391: the things-to-know pop-up'
 
 /** The seven stops of All together, as the section bar and the All sections menu list them (task #391: Key figures inside stop 1, What changed stop 5). */
 export const ALL_SECTIONS = MI_STEPS.map((s) => ({ id: s.id, label: s.label }));
+import { afterDot, capFirst } from "../lib/dots";
 const TOP = 10;
 /** Task #137's four "Show" choices, kept for the summary counts and old links; task #277 (change 18) filters Step 4 with the row in EveryFilters. */
 type Filter = "all" | "twice" | "through" | "direct";
@@ -133,7 +134,7 @@ function MadeOf({ d }: { d: AllInvestments }) {
         </table>
       </HScroll>
       {m.each.length > 0 && <details className="mi-dd"><summary>How each fund and ETF splits<span className="mi-chev" aria-hidden="true" /></summary>
-        <ul className="mi-each">{m.each.map((x) => <li key={x.kind + x.name}><span className="mi-each-n"><b>{x.name}</b><small>{x.kind === "funds" ? "Mutual fund" : "ETF"} · {x.how === "file" ? `file of ${x.asOf ?? "—"}` : x.how === "type" ? "by its type" : "file not loaded yet"}</small></span>
+        <ul className="mi-each">{m.each.map((x) => <li key={x.kind + x.name}><span className="mi-each-n"><b>{x.name}</b><small>{x.kind === "funds" ? "Mutual fund" : "ETF"} · {capFirst(x.how === "file" ? `File of ${x.asOf ?? "—"}` : x.how === "type" ? "By its type" : "File not loaded yet")}</small></span>
           <Stack label={x.name} keyed={false} segs={rows.map((r) => ({ key: r.key, label: r.label, v: x.mix[r.key] ?? 0, cls: MIX_CLS[r.key] }))} /></li>)}</ul></details>}
     </section>
   );
@@ -211,7 +212,7 @@ function Every({ d, filter, setFilter }: { d: AllInvestments; filter: EveryFilte
           <tbody>{!shown.length && <tr><td colSpan={scored ? 9 : 8} className="mi7-none">No company matches these filters. <button type="button" className="mi7-lnk" onClick={() => set(NO_FILTER)}>Clear filters</button></td></tr>}{shown.map((c) => (
             <tr key={(c.symbol ?? "") + c.name}>
               {/* task #391 (Sections 1, fault 10): the company's name first, its share code under it */}
-              <th scope="row">{c.symbol ? <Link to={`/stocks/${encodeURIComponent(c.symbol)}`}><b title={holdingName(c.name) || c.symbol}>{coLabel(c)}</b></Link> : <b title={holdingName(c.name)}>{coLabel(c)}</b>}<small>{c.symbol && coLabel(c) !== c.symbol ? `${c.symbol} · ` : ""}{c.macro}</small>{c.via.length > 0 && <small className="mi-via">{c.via.join(" · ")}</small>}</th>
+              <th scope="row">{c.symbol ? <Link to={`/stocks/${encodeURIComponent(c.symbol)}`}><b title={holdingName(c.name) || c.symbol}>{coLabel(c)}</b></Link> : <b title={holdingName(c.name)}>{coLabel(c)}</b>}<small>{c.symbol && coLabel(c) !== c.symbol ? `${c.symbol} · ` : ""}{c.macro}</small>{c.via.length > 0 && <small className="mi-via">{c.via.map(afterDot).join(" · ")}</small>}</th>
               <td className="mi-allc"><span className="mi-mini"><i style={{ width: `${(c.all / max) * 100}%` }} /></span><b>{pctOf(c.all, 2)}</b></td>
               <td>{(() => { const h = heldTips(c, fundNames, etfNames, (v) => pctOf(v, 2)); return <span className="mi-held" role="img" aria-label={h.label}>{(["D", "F", "E"] as const).map((m) => <i key={m} ref={tip.reg(h.tip[m])} data-tip="" aria-hidden={c.held.includes(m) ? undefined : true} className={c.held.includes(m) ? "on m" + m : ""} title={{ D: "Direct", F: "Through a fund", E: "Through an ETF" }[m]}>{m}</i>)}</span>; })()}</td>
               <td className="r">{c.direct ? pctOf(c.direct, 2) : "—"}</td><td className="r">{c.funds ? pctOf(c.funds, 2) : "—"}</td><td className="r">{c.etfs ? pctOf(c.etfs, 2) : "—"}</td>
@@ -260,12 +261,12 @@ function HealthStep({ d }: { d: AllInvestments }) {
       <div className="mi-three">
         {h.shares && <article className="mi-hc"><p className="mi-cap">Shares · {model}</p><p className="mi-hv"><ScoreWord v={h.shares.score} label={h.shares.label} /></p>
           <BandStrip label={`Shares by ${model}`} bands={h.shares.bands} notRated={h.shares.notRated} />
-          <p className="mi-small">{h.shares.bands.filter((b) => b.count).map((b) => `${b.count} ${b.label.toLowerCase()}`).join(" · ")}{h.shares.notRated.count ? ` · ${h.shares.notRated.count} not rated` : ""}. {d.byValue ? "Weighted by value" : "Each counts the same"}: {pctOf(h.shares.topTwoShare)} in the top two bands.</p></article>}
+          <p className="mi-small">{h.shares.bands.filter((b) => b.count).map((b) => `${b.count} ${b.label.toLowerCase()}`).map(afterDot).join(" · ")}{h.shares.notRated.count ? ` · ${capFirst(h.shares.notRated.count)} not rated` : ""}. {d.byValue ? "Weighted by value" : "Each counts the same"}: {pctOf(h.shares.topTwoShare)} in the top two bands.</p></article>}
         {h.funds && <article className="mi-hc"><p className="mi-cap">Mutual funds · Mutual Fund Score</p>{h.funds.locked ? <p className="mi-small">Mutual Fund Score is part of the Gold plan. <Link to="/plans">Compare plans</Link></p> : <>
           <p className="mi-hv"><ScoreWord v={h.funds.score} label={d.funds.length === 1 ? d.funds[0].label : h.funds.label} /></p>
           <BandStrip label="Mutual funds by Mutual Fund Score" bands={h.funds.bands} notRated={h.funds.notRated} />
-          <p className="mi-small">{h.funds.bands.filter((b) => b.count).map((b) => `${b.count} ${b.label.toLowerCase()}`).join(" · ") || "No fund rated yet"}.{h.funds.lowest ? ` Lowest: ${h.funds.lowest.name}, ${nf(h.funds.lowest.score, 0)}${h.funds.lowest.label ? " · " + h.funds.lowest.label : ""}.` : ""}</p></>}</article>}
-        {h.etfs && <article className="mi-hc"><p className="mi-cap">ETFs · cost and price</p><p className="mi-hv"><b>{h.etfs.ter != null ? pctOf(h.etfs.ter, 2) : "—"}</b> <small>a year</small></p>
+          <p className="mi-small">{h.funds.bands.filter((b) => b.count).map((b) => `${b.count} ${b.label.toLowerCase()}`).map(afterDot).join(" · ") || "No fund rated yet"}.{h.funds.lowest ? ` Lowest: ${h.funds.lowest.name}, ${nf(h.funds.lowest.score, 0)}${h.funds.lowest.label ? " · " + h.funds.lowest.label : ""}.` : ""}</p></>}</article>}
+        {h.etfs && <article className="mi-hc"><p className="mi-cap">ETFs · Cost and price</p><p className="mi-hv"><b>{h.etfs.ter != null ? pctOf(h.etfs.ter, 2) : "—"}</b> <small>a year</small></p>
           <p className="mi-small">{h.etfs.costPerLakh != null ? `About ₹${nf(h.etfs.costPerLakh, 0)} a year on ₹1 lakh.` : "No yearly cost published yet."}{h.etfs.widestGap ? ` Widest price against value: ${h.etfs.widestGap.symbol} ${chg(h.etfs.widestGap.premium, 2)}.` : ""}</p></article>}
       </div>
       {h.underneath && <div className="mi-under"><p className="mi-cap">The companies underneath, by {model} band</p><BandStrip label="The companies underneath" bands={h.underneath.bands} notRated={h.underneath.notRated} />
@@ -299,7 +300,7 @@ function RiskStep({ d }: { d: AllInvestments; money?: MoneyAll }) {
       <SecHead id="mi-risk" n={7} title="How risky it is, all together" line="Against the Nifty 500, over the past year." info={["How sensitive everything is to the market: each kind's beta against the Nifty 500, and beta together.", "Beta together = the sum of each kind's share of money × its beta. A kind's share of the market risk = its share × its beta ÷ beta together."]}
         know={{ scope: "risk", items: notes }} />
       <div className="mi-riskhead">
-        <article className="mi-rh-dark"><p className="mi-cap">All together · Beta against the Nifty 500</p><p className="mi-rh-v">{betaTxt(r.beta)}{band ? <small> · {band}</small> : null}</p>
+        <article className="mi-rh-dark"><p className="mi-cap">All together · Beta against the Nifty 500</p><p className="mi-rh-v">{betaTxt(r.beta)}{band ? <small> · {capFirst(band)}</small> : null}</p>
           <p>{r.beta != null ? <>Together it {movesAsMuchNifty(r.beta)}.{says ? <> {says.split(". ")[0].replace(/\.$/, "")}.</> : null}</> : r.why}</p></article>
         {kinds.map((k) => { const x = r.kinds[k], p = r.parts.find((q) => q.kind === k), w = riskWord(p?.band, p?.beta ?? x?.beta, p?.bandKey ?? x?.bandKey); return (
           <article key={k} className="mi-rh-k"><p className="mi-cap"><i className={"mi-dot k-" + k} aria-hidden="true" />{KIND_NAME[k]}</p><p className="mi-rh-v">{betaTxt(x?.beta)}</p>
@@ -312,7 +313,7 @@ function RiskStep({ d }: { d: AllInvestments; money?: MoneyAll }) {
           <SortHead s={sort} />
           <tbody>{sort.sort(kinds).map((k) => { const p = r.parts.find((x) => x.kind === k), x = r.kinds[k]; return (
             <tr key={k} className={p?.red ? "hot" : ""}><th scope="row"><i className={"mi-dot k-" + k} aria-hidden="true" />{KIND_NAME[k]}</th><td className="r">{pctOf(p?.money)}</td><td className="r">{betaTxt(x?.beta)}</td>
-              <td className="mi-rs">{p?.riskShare != null ? <><span className="mi-rsb"><i className={"r k-" + k} style={{ width: `${(p.riskShare / max) * 100}%` }} /><i className="m" style={{ width: `${((p.money ?? 0) / max) * 100}%` }} /></span><small><b className={p.red ? "mi-down" : ""}>{pctOf(p.riskShare)}</b> of the risk · {pctOf(p.money)} of the money</small></> : <span className="mi-muted">—</span>}</td>
+              <td className="mi-rs">{p?.riskShare != null ? <><span className="mi-rsb"><i className={"r k-" + k} style={{ width: `${(p.riskShare / max) * 100}%` }} /><i className="m" style={{ width: `${((p.money ?? 0) / max) * 100}%` }} /></span><small><b className={p.red ? "mi-down" : ""}>{pctOf(p.riskShare)}</b> of the risk · {capFirst(pctOf(p.money))} of the money</small></> : <span className="mi-muted">—</span>}</td>
               <td className="r">{x?.swing != null ? pctOf(x.swing) : "—"}</td><td className="r mi-down">{x?.worstFall != null ? pctOf(x.worstFall) : "—"}</td></tr>); })}</tbody>
         </table>
       </HScroll>

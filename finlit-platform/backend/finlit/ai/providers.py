@@ -65,6 +65,9 @@ KINDS: Dict[str, Kind] = {
                        why="OpenRouter's free models may route to providers that keep inputs: public text only."),
     "anthropic": Kind("anthropic", "FinLit AI's engine", "anthropic", "https://api.anthropic.com/v1", ("ANTHROPIC_API_KEY",), True,
                       why="The engine FinLit AI already uses for members' questions."),
+    "perplexity": Kind("perplexity", "Perplexity", "openai", "https://api.perplexity.ai", ("PERPLEXITY_API_KEY",), False,
+                       why="The same key as FinLit AI's Perplexity engine (ask/perplexity_engine.py); here public text only (the plan's data rule): "
+                           "member questions reach Perplexity only through FinLit AI's own engine, under its rules."),
     "bedrock": Kind("bedrock", "Amazon Bedrock", "none", "", (), True, why="Client not built yet."),
 }
 

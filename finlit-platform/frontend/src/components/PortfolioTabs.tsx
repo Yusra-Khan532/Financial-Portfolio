@@ -13,6 +13,7 @@ import {
 } from "../lib/portfolioOverview";
 import "../styles/scorescreen.css";
 import { CoLogo } from "./CoLogo";
+import { afterDot, capFirst } from "../lib/dots";
 
 /** The imported holdings as three tabs over one table: Overview (share, price, size and the plan's score model), Ratios and Financials.
  *  Gold sees FinLit Prism (four parts and two technical views); a plan without Prism sees no company score (task #283). Information only, not advice. */
@@ -41,7 +42,7 @@ function ScoreBadge({ l, model }: { l: Line; model: Model }) {
 
 function ShareCell({ l, flag }: { l: Line; flag?: string }) {
   const h = isReady(l.ov) ? l.ov : null;
-  const where = h ? [h.sector, h.industry && h.industry !== h.sector ? h.industry : null].filter(Boolean).join(" · ") : "";
+  const where = h ? [h.sector, h.industry && h.industry !== h.sector ? h.industry : null].filter(Boolean).map(afterDot).join(" · ") : "";
   return <><Link to={`/stocks/${l.symbol}`}><b title={codeNote({ symbol: l.symbol, name: l.name || h?.name })}><CoLogo symbol={l.symbol} name={l.name || h?.name} size={20} inline />{titleOf({ symbol: l.symbol, name: l.name || h?.name })}</b></Link>{subOf({ symbol: l.symbol, name: l.name || h?.name }) && <small className="muted">{subOf({ symbol: l.symbol, name: l.name || h?.name })}</small>}{where && <small className="faint">{where}</small>}
     {flag && <small className="down" title={flag}> ⚑ {flag}</small>}</>;
 }
@@ -140,7 +141,7 @@ export function PortfolioTable({ lines, model, tab, period, limit, state, errorT
 
   return (
     <section className="card hold-card pf-tabs-card"><div className="card-h"><h3><span className="ci"><Icon name="table" /></span>Your shares</h3>
-      <span className="s">{shown.length === lines.length ? lines.length : `${shown.length} of ${lines.length}`} · limit {limit}</span></div>
+      <span className="s">{shown.length === lines.length ? lines.length : `${shown.length} of ${lines.length}`} · Limit {limit}</span></div>
         <div className="hold-bar">
           <div className="hold-chips" role="group" aria-label={`Filter by ${unit} score colour`}>
             <button type="button" className={"hchip" + (band == null ? " on" : "")} aria-pressed={band == null} onClick={() => setBand(null)}>All <b>{lines.length}</b></button>
@@ -189,7 +190,7 @@ export function SummaryTiles({ lines, model, limit }: { lines: Line[]; model: Mo
         <small>{sum.scored ? `average of ${sum.scored} scored ${sum.scored === 1 ? "share" : "shares"}` : "no share is scored yet"}</small></div>
       <div className="card ipo-t" style={tile("var(--band-hi)")}><span>Score colours</span>
         <b className="pf-mix" aria-label={`${sum.bands.hi} green, ${sum.bands.mid} orange, ${sum.bands.lo} red`}><i className="hi">{sum.bands.hi}</i><i className="mid">{sum.bands.mid}</i><i className="lo">{sum.bands.lo}</i></b>
-        <small>green 70+ · orange 50 to 69 · red under 50{sum.bands.na ? ` · ${sum.bands.na} not scored` : ""}</small></div>
+        <small>green 70+ · Orange 50 to 69 · Red under 50{sum.bands.na ? ` · ${capFirst(sum.bands.na)} not scored` : ""}</small></div>
       <div className="card ipo-t" style={tile("var(--k4)")}><span>Sectors</span><b>{sum.sectors.length || MINUS}</b>
         <small>{top ? `largest: ${top.name} (${top.count} of ${sum.shares})` : "sectors appear as the reports are ready"}</small></div>
     </div>

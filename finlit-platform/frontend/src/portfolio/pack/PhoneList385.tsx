@@ -10,6 +10,7 @@ import { holdingFigs, type LotsProps } from "../HoldingCells";
 import { PEER_WORD, type Share } from "../../lib/equityPack";
 import { titleOf } from "../../lib/companyLabel";
 import { MINUS, Pct, RECORD_SALE, ShowAll, capRows, nameCase, pointsLine, rupees, rupeesSigned, signedNum, sortRows, trendReading, trendTone, type CapRule } from "../shared";
+import { capFirst } from "../../lib/dots";
 
 type Key = "value" | "today" | "gain" | "prism";
 const CHIPS: [Key, string][] = [["value", "Value"], ["today", "Today"], ["gain", "Gain or loss"], ["prism", "Prism"]];
@@ -33,7 +34,7 @@ export function PhoneList({ lines, total, lots, peerOf, model, rule, onEdit, onS
         return <li key={l.symbol} className={on ? "on" : undefined}>
           <button type="button" className="eqp-row" aria-expanded={on} aria-controls={`eqp-d-${l.symbol}`} onClick={() => setOpen(on ? null : l.symbol)}>
             <b className="eqp-sym">{titleOf({ symbol: l.symbol, name: l.name || null })}</b><span className="eqp-v">{f.now == null ? MINUS : rupees(f.now)}</span>
-            <small className="eqp-nm">{nameCase(name) || l.symbol}{f.a?.qty != null ? ` · ${f.a.qty.toLocaleString("en-IN")} ${f.a.qty === 1 ? "share" : "shares"}` : ""}</small>
+            <small className="eqp-nm">{nameCase(name) || l.symbol}{f.a?.qty != null ? ` · ${capFirst(f.a.qty.toLocaleString("en-IN"))} ${f.a.qty === 1 ? "share" : "shares"}` : ""}</small>
             <span className="eqp-g">{f.gain == null ? MINUS : <><span className={Math.round(f.gain) > 0 ? "up" : Math.round(f.gain) < 0 ? "dn" : "flat"}>{rupeesSigned(f.gain)}</span> · <Pct v={f.gainPct} /></>}</span>
             <span className="eqp-tags">{model === "prism" && sc != null && <PrismBadge score={sc} label={h?.prism?.label} size="sm" />}
               {r && <span className={"eqp-chip t-" + trendTone(r)}><i aria-hidden="true" />{r}</span>}
@@ -44,12 +45,12 @@ export function PhoneList({ lines, total, lots, peerOf, model, rule, onEdit, onS
             {acc && <div><dt>Accounts</dt><dd>{acc}</dd></div>}
             <div><dt>Average buy price</dt><dd>{f.a?.avg == null ? MINUS : rupees(f.a.avg, 2)}</dd></div>
             <div><dt>Latest price</dt><dd>{h?.price == null ? MINUS : rupees(h.price, 2)}</dd></div>
-            {pk?.peer && <div><dt>Against its peers</dt><dd>{PEER_WORD[pk.peer.label]}, {pk.peer.rank} of {pk.peer.of}{pk.peer.vs != null ? ` · ${pointsLine(pk.peer.vs, pk.peer.bench)}` : ""}{pk.peer.direction ? ` · ${pk.peer.direction === "gaining" ? "gaining" : "weakening"} lately` : ""}</dd></div>}
-            {model === "prism" && h && <div><dt>Technical view</dt><dd>{r ?? MINUS}<small> · short {signedNum(h.prism?.shortTerm?.score, 0)}, long {signedNum(h.prism?.longTerm?.score, 0)}{pk?.below52 != null ? ` · ${pk.below52.toFixed(1)}% below its 1-year high` : ""}</small></dd></div>}
+            {pk?.peer && <div><dt>Against its peers</dt><dd>{PEER_WORD[pk.peer.label]}, {pk.peer.rank} of {pk.peer.of}{pk.peer.vs != null ? ` · ${capFirst(pointsLine(pk.peer.vs, pk.peer.bench))}` : ""}{pk.peer.direction ? ` · ${pk.peer.direction === "gaining" ? "Gaining" : "Weakening"} lately` : ""}</dd></div>}
+            {model === "prism" && h && <div><dt>Technical view</dt><dd>{r ?? MINUS}<small> · Short {signedNum(h.prism?.shortTerm?.score, 0)}, long {signedNum(h.prism?.longTerm?.score, 0)}{pk?.below52 != null ? ` · ${capFirst(pk.below52.toFixed(1))}% below its 1-year high` : ""}</small></dd></div>}
           </dl>
           <div className="eqp-a"><button type="button" onClick={() => onEdit(l.symbol)}>Edit buys</button><button type="button" onClick={() => onSell(l.symbol)}>{RECORD_SALE}</button><Link to={`/stocks/${encodeURIComponent(l.symbol)}`}>Open report</Link></div></>}</div>
         </li>; })}
-        <li className="eqp-tot"><span>Total · {lines.length === total ? `${total} ${total === 1 ? "share" : "shares"}` : `${lines.length} of ${total} shares`}</span><span>{rupees(sum)}</span></li>
+        <li className="eqp-tot"><span>Total · {capFirst(lines.length === total ? `${total} ${total === 1 ? "share" : "shares"}` : `${lines.length} of ${total} shares`)}</span><span>{rupees(sum)}</span></li>
       </ul>
       {cap.capped && <ShowAll n={rows.length} open={all} onToggle={() => setAll(!all)} controls="eqp-list" />}
     </div>);

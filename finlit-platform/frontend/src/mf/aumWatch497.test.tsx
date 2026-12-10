@@ -41,7 +41,7 @@ describe("the fund report shows the issue directly (task #497)", () => {
     const s = screen.getByRole("region", { name: "Unusual AUM rise since May 2026" });
     expect(within(s).getByText(TEXT)).toBeTruthy();
     expect([...s.querySelectorAll(".mf-awr-figs > div")].map((d) => d.textContent)).toEqual([
-      "How much+₹8,903 Cr+55.8% since Apr 2026", "SinceMay 20266 months · still moving", "Similar funds+16.5%median of 23 Small Cap Fund funds", "Its usual month±1.6%against similar funds, from its own history"]);
+      "How much+₹8,903 Cr+55.8% since Apr 2026", "SinceMay 20266 months · Still moving", "Similar funds+16.5%median of 23 Small Cap Fund funds", "Its usual month±1.6%against similar funds, from its own history"]);
     expect(within(s).getByRole("img").getAttribute("aria-label")).toBe("Month-end AUM of this fund against the median of similar funds, indexed to 100 in May 2024: this fund 226, similar funds 146 in Oct 2026.");
     expect(s.querySelector(".mf-awr-ring")).toBeTruthy();                                       // the month before the move began
     expect(s.textContent).toContain("A screen, not a diagnosis, and not a recommendation.");

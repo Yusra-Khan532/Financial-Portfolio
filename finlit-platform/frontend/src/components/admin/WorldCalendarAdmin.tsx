@@ -144,7 +144,7 @@ export function WorldCalendarAdmin() {
           <tbody>{v.events.map((e) => (
             <tr key={e.id}>
               <td>{e.ist}</td><td>{e.country}</td>
-              <td><b>{e.title}</b><div className="muted">{e.importanceLabel} · {e.categoryLabel}{e.edited ? " · editor's row" : ""}{e.status === "cancelled" ? " · cancelled" : ""}</div></td>
+              <td><b>{e.title}</b><div className="muted">{e.importanceLabel} · {e.categoryLabel}{e.edited ? " · Editor's row" : ""}{e.status === "cancelled" ? " · Cancelled" : ""}</div></td>
               <td>{e.actual || "—"}</td><td>{e.source.name}</td>
               <td className="wdc-adm-btns">
                 <button type="button" className="btn sm" onClick={() => { setDraft(draftOf(e)); setEditing(e.id); document.getElementById("wdc-adm-ed-h")?.scrollIntoView?.({ behavior: "smooth", block: "start" }); }}>Edit</button>

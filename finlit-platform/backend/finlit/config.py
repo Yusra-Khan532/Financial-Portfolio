@@ -139,6 +139,10 @@ class Settings:
     # Console's switch says. ASK_OPENAI_MODEL is the default ChatGPT model (gpt-6-luna: the same price as Haiku); the Console can pick another.
     openai_api_key: str = field(default_factory=lambda: os.getenv("OPENAI_API_KEY", "").strip())
     ask_openai_model: str = field(default_factory=lambda: os.getenv("ASK_OPENAI_MODEL", "").strip() or "gpt-6-luna")
+    # FinLit AI on Perplexity (ask/perplexity_engine.py; the owner, 7 Dec 2026): Perplexity's API key, only in /opt/finlit/.env.aws. Empty = the
+    # Console offers Claude and ChatGPT only. ASK_PERPLEXITY_MODEL is the default Perplexity model (perplexity/sonar); the Console can pick another.
+    perplexity_api_key: str = field(default_factory=lambda: os.getenv("PERPLEXITY_API_KEY", "").strip())
+    ask_perplexity_model: str = field(default_factory=lambda: os.getenv("ASK_PERPLEXITY_MODEL", "").strip() or "perplexity/sonar")
     # Task #349: the room for one request's output (the model's thinking, its tool calls and the answer; not the answer's length, which the
     # instructions set). Optional ASK_MAX_TOKENS, kept between 2,000 and 16,000; default 6,000.
     ask_max_tokens: int = field(default_factory=lambda: _ask_max_tokens(os.getenv("ASK_MAX_TOKENS", "")))

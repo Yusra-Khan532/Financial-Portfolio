@@ -49,7 +49,7 @@ describe("Build your own growth model: each input's own growth rate (task #146)"
     expect(s[0].value).toBe("18.4"); expect(s[1].value).toBe("12.1");
     const box = screen.getByRole("heading", { name: /Build your own growth model: assumptions/ }).closest("section")!;
     expect(box.textContent).toContain("Company figure +18.4%");
-    expect(screen.getByRole("group", { name: "Profit assumptions" }).textContent).toContain("Company figure +18.4%"); expect(box.textContent).toContain("counts 35%");
+    expect(screen.getByRole("group", { name: "Profit assumptions" }).textContent).toContain("Company figure +18.4%"); expect(box.textContent).toContain("Counts 35%");
     expect(box.textContent).toContain("No company figure; type a rate to use your own");   // margin has no figure: the box says why
     expect(s[6].value).toBe(""); expect(s[6].placeholder).toBe("—");                         // and shows a dash, not a 0.0% that looks like a real figure
     expect(box.textContent).toContain("any figure from −99% to +999%");

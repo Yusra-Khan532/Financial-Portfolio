@@ -109,7 +109,7 @@ describe("the header (K5): facts, chips and the four figures", () => {
   it("names the sector with its facts, its state for how long, its box and rank", () => {
     sector();
     expect(screen.getByRole("heading", { level: 1, name: "Financial Services" })).toBeTruthy();
-    expect(text(".spx-sh-k")).toBe("NSE sector · 4 industries · 20 counted stocks · data to Fri 6 Nov 2026");
+    expect(text(".spx-sh-k")).toBe("NSE sector · 4 industries · 20 counted stocks · Data to Fri 6 Nov 2026");
     const chips = text(".spx-sh-chips");
     expect(chips).toContain("Bouncing back after a deep fall"); expect(chips).toContain("for 1 week, since 5 Nov");
     expect(chips).toContain("Behind and slowing"); expect(chips).toContain("rank 27 of 37");
@@ -128,7 +128,7 @@ describe("the header (K5): facts, chips and the four figures", () => {
     expect(t[2].textContent).toContain("▲3 on the week · ▲3 in 4 weeks");
     expect(t[2].querySelector("[data-chart=rankspark] svg")).not.toBeNull();
     expect(t[3].querySelector(":scope > b")!.textContent).toBe("−4.1 pts");
-    expect(t[3].textContent).toContain("over 6 months · last month +2.1");
+    expect(t[3].textContent).toContain("over 6 months · Last month +2.1");
   });
   it("a figure it cannot show says why (blanks say why)", () => {
     st.rot = null; st.page = { ...SECTOR, index_vs_52w_high: null }; st.yearErr = true;
@@ -213,7 +213,7 @@ describe("Against other sectors / industries (K5)", () => {
     expect($$("#spx-s-rotation .spx-va-r").map((r) => r.textContent)).toEqual(["Last month+2.1", "3 months−4.0", "6 months−4.1", "12 months−4.9"]);
     expect($$("#spx-s-rotation .spx-va-r i.dn").length).toBe(3);
     expect(text("#spx-s-rotation .spx-rg-tp")).toBe("Stocks taking part: In between, 45% above their longer trend");
-    expect($$("#spx-s-rotation h3").pop()!.textContent!.replace(/\s+/g, " ")).toContain("Rank over 26 weeks 1 is the strongest · best 9, worst 32");
+    expect($$("#spx-s-rotation h3").pop()!.textContent!.replace(/\s+/g, " ")).toContain("Rank over 26 weeks 1 is the strongest · Best 9, worst 32");
     const dots = $$("#spx-s-rotation [data-chart=rank] circle.spx-rk-d");
     expect(dots.length).toBe(26);
     expect(dots[dots.length - 1].getAttribute("style")).toContain("var(--ui-r49-bad)");      // Behind and slowing
@@ -362,7 +362,7 @@ describe("the sector's industries (L3 up, L7)", () => {
     expect(text(".spx-indl-page .spx-indl-k")).toMatch(/^4 industries in Financial Services/);
     const li = $$(".spx-indl-page li");
     expect(li.map((x) => x.querySelector("a")!.getAttribute("href"))).toEqual(["/sectors/finance?show=industries", "/sectors/banks?show=industries", "/sectors/capital-markets?show=industries", "/sectors/insurance?show=industries"]);
-    expect(li[1].textContent).toContain("40 stocks · rank 3");
+    expect(li[1].textContent).toContain("40 stocks · Rank 3");
     expect(li[1].textContent).toContain("Below trend"); expect(li[1].textContent).toContain("Ahead and gaining");
     expect(li[3].textContent).toContain("No box yet");
     expect($(".spx-indl-page li.is-here")).toBeNull();
@@ -380,7 +380,7 @@ describe("the industry page (L7)", () => {
     industry();
     expect(screen.getByRole("heading", { level: 1, name: "Finance" })).toBeTruthy();
     await waitFor(() => expect($(".spx-sh-k a")).not.toBeNull());
-    expect(text(".spx-sh-k")).toBe("NSE industry · in Financial Services · 4 NSE industries read together · 20 counted stocks · data to Fri 6 Nov 2026");
+    expect(text(".spx-sh-k")).toBe("NSE industry · In Financial Services · 4 NSE industries read together · 20 counted stocks · Data to Fri 6 Nov 2026");
     expect($(".spx-sh-k a")!.getAttribute("href")).toBe("/sectors/financial-services?show=sectors");
   });
   it("its breadcrumb: Markets › Sector Pulse · Industries › {sector} › {industry}", async () => {
@@ -399,7 +399,7 @@ describe("the industry page (L7)", () => {
     await waitFor(() => expect($$(".spx-indl-page li").length).toBe(4));
     const here = $(".spx-indl-page li.is-here")!;
     expect(here.getAttribute("aria-current")).toBe("page");
-    expect(here.textContent).toContain("this page");
+    expect(here.textContent).toContain("This page");
     expect(here.querySelector("a")!.getAttribute("href")).toBe("/sectors/finance?show=industries");
   });
   it("its select switches between the industries", async () => {

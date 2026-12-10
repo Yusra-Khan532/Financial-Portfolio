@@ -160,7 +160,7 @@ describe("Key figures, Portfolio (file 33)", () => {
     const shares = [sh("A", { peer: { label: "leader", raw: null, rank: 1, of: 9, group: "G", vs: 3, bench: "x", direction: null } }), sh("B", { peer: { label: "laggard", raw: null, rank: 9, of: 9, group: "G", vs: -3, bench: "x", direction: null }, st: -30, lt: -30, valuation: 20 }), sh("C")];
     const k = portfolioKeyFigs(shares, true, (s) => (s === "B" ? 100 : 50));
     expect(k.map((c) => c.q)).toEqual(["Do your shares beat similar companies?", "Are their prices rising?", "Are you paying a lot for them?"]);
-    expect([k[0].big, k[0].ans, k[0].sub]).toEqual(["1 of 3", "lead their peer group", "1 trails it · 1 in the middle · over the last 12 months"]);
+    expect([k[0].big, k[0].ans, k[0].sub]).toEqual(["1 of 3", "lead their peer group", "1 trails it · 1 in the middle · Over the last 12 months"]);
     expect(k[0].worth!.names[0]).toEqual({ symbol: "B", label: "B Industries", note: "9th of 9" });
     expect([k[1].big, k[1].ans, k[1].sub]).toEqual(["2 of 3", "in a long-term uptrend", "1 falling"]);
     expect(k[1].worth!.label).toBe("Falling on both trends");
@@ -171,7 +171,7 @@ describe("Key figures, Portfolio (file 33)", () => {
     expect(`${two[1].big} ${two[1].ans}`).toBe("1 of 2 is in a long-term uptrend");
     const one = portfolioKeyFigs([sh("A", { peer: { label: "leader", raw: null, rank: 1, of: 5, group: "G", vs: 2, bench: "x", direction: null } })], true);
     expect(`${one[0].big} ${one[0].ans}`).toBe("1 of 1 leads its peer group");
-    expect(one[0].sub).toBe("0 trail it · 0 in the middle · over the last 12 months");
+    expect(one[0].sub).toBe("0 trail it · 0 in the middle · Over the last 12 months");
   });
   it("Silver sees the peers card only", () => { expect(portfolioKeyFigs([sh("A")], false).length).toBe(1); });
 });
