@@ -22,11 +22,12 @@ import { planLabel } from "../Bits";
 import { ScoreAlertButton } from "../ScoreAlertButton";
 import { AreaChart } from "./charts";
 import { fact, useReport, type Report } from "./data";
-import { GTip, LockIcon, Ring, BAND_COLOR, labelCls, tip } from "./ui";
+import { GTip, LockIcon, Ring, Seg, BAND_COLOR, labelCls, tip } from "./ui";
 import { ScoreSec, TrendSec, ReturnsSec, RiskSec, CostSec, peekScore, peekTrend, peekReturns, peekRisk, peekCost } from "./sectionsA";
 import { HoldingsSec, MovesSec, CompareSec, FactsSec, Disclaimer, peekHoldings, peekMoves, peekCompare, peekFacts } from "./sectionsB";
 import "../../styles/mfreport546.css";
 import "../../styles/mfaudit624b.css";   // task #624 (MF-21): the glance points fill their row
+import "../../styles/mfaudit624c.css";   // task #624 part 3 (MF-19, MF-20): the NAV chart tip and the stats strip
 
 /** The figures of the report that several parts share. */
 export function figures(r: Report) {
@@ -168,8 +169,14 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
   const bench = fact(r.facts, "benchmark");
   // the header chart: this option's NAV since its first NAV; a payout (IDCW) option shows its Growth option's (payouts lower the NAV)
   const src = f.idcw ? r.g : d;
-  const max = src?.series.MAX;
-  const since = max && max.t[0] > "2006-04-15" ? "since launch" : "since 2006";
+  const all = src?.series.MAX;
+  const since = all && all.t[0] > "2006-04-15" ? "since launch" : "since 2006";
+  // task #624 MF-19: period chips on the header chart (1Y, 3Y, 5Y, All), only for the ranges on file; All (the whole history) is the default
+  const hks = (["1Y", "3Y", "5Y", "MAX"] as const).filter((k) => src?.series[k] && src.series[k]!.v.length > 1);
+  const [hk, setHk] = useState<(typeof hks)[number]>("MAX");
+  const k = hks.includes(hk) ? hk : "MAX";
+  const max = src?.series[k];
+  const span = k === "MAX" ? since : `over ${({ "1Y": "1 year", "3Y": "3 years", "5Y": "5 years" } as const)[k]}`;
   const total = max && max.v.length > 1 ? (max.v[max.v.length - 1] / max.v[0] - 1) * 100 : null;
   const ch = d.change;
   const shown = !!s && !s.locked && s.final != null;
@@ -205,10 +212,11 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
           <p className="msr-codes">{d.isin && <span>ISIN {d.isin}</span>}{d.isinReinvest && <span>Reinvestment ISIN {d.isinReinvest}</span>}<span>AMFI code {d.code}</span></p>
         </div>
         <figure className="msr-hchart">
-          <figcaption><span>{f.idcw ? `NAV of the Growth option ${since}` : `NAV ${since}`}</span>{total != null && <b className={"msr-" + (toneOf(total) || "muted")}>{pctS(total)} in total</b>}</figcaption>
+          <figcaption><span>{f.idcw ? `NAV of the Growth option ${span}` : `NAV ${span}`}</span>{total != null && <b className={"msr-" + (toneOf(total) || "muted")}>{pctS(total)} in total</b>}
+            {hks.length > 1 && <Seg value={k} label="Chart period" onChange={setHk} options={hks.map((x) => [x, x === "MAX" ? "All" : x] as [typeof x, string])} />}</figcaption>
           {max && max.v.length > 1
-            ? <AreaChart t={max.t} v={max.v} hero height={typeof window !== "undefined" && innerWidth < 720 ? 180 : typeof window !== "undefined" && innerWidth < 1100 ? 220 : 270}
-              aria={`NAV ${since}, from ₹${nf(max.v[0], 2)} on ${dateIN(max.t[0])} to ₹${nf(max.v[max.v.length - 1], 2)} on ${dateIN(max.t[max.t.length - 1])}`} />
+            ? <AreaChart t={max.t} v={max.v} hero zero={k === "MAX"} height={typeof window !== "undefined" && innerWidth < 720 ? 180 : typeof window !== "undefined" && innerWidth < 1100 ? 220 : 270}
+              aria={`NAV ${span}, from ₹${nf(max.v[0], 2)} on ${dateIN(max.t[0])} to ₹${nf(max.v[max.v.length - 1], 2)} on ${dateIN(max.t[max.t.length - 1])}`} />
             : <p className="msr-empty">{f.idcw && !r.g ? "The Growth option of this fund and plan is not on file, so no NAV line is drawn for this payout option." : d.history.note || d.returnsNote || "No NAV history is loaded for this scheme yet."}</p>}
         </figure>
       </div>
@@ -230,7 +238,7 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
           {cell("1 year", f.ret("1y") == null ? null : pctS(f.ret("1y")), f.idcw ? "Growth option" : "total", "msr-" + (toneOf(f.ret("1y")) || "muted"), f.ret("1y") == null ? f.retWhy("1y") : null)}
           {cell("3 years", f.ret("3y") == null ? null : pctS(f.ret("3y")), f.idcw ? "Growth option, a year" : "a year", "msr-" + (toneOf(f.ret("3y")) || "muted"), f.ret("3y") == null ? f.retWhy("3y") : null)}
           {cell("5 years", f.ret("5y") == null ? null : pctS(f.ret("5y")), f.idcw ? "Growth option, a year" : "a year", "msr-" + (toneOf(f.ret("5y")) || "muted"), f.ret("5y") == null ? f.retWhy("5y") : null)}
-          {cell("Expense a year", f.ter == null ? null : pctU(f.ter), d.plan === "Regular" && dirTer != null ? `Direct plan ${pctU(dirTer)}` : d.plan === "Direct" && regTer != null ? `Regular plan ${pctU(regTer)}` : "this plan", "", f.ter == null ? fact(r.facts, d.plan === "Direct" ? "terDirect" : "terRegular").why || "Not in AMFI's TER file for this scheme." : null)}
+          {cell("Expense ratio", f.ter == null ? null : pctU(f.ter), d.plan === "Regular" && dirTer != null ? `Direct plan ${pctU(dirTer)}` : d.plan === "Direct" && regTer != null ? `Regular plan ${pctU(regTer)}` : "this plan", "", f.ter == null ? fact(r.facts, d.plan === "Direct" ? "terDirect" : "terRegular").why || "Not in AMFI's TER file for this scheme." : null)}
           {cell("Fund size", f.aum == null ? null : <>{croreText(f.aum)}<small> Cr</small></>, "average AUM", "", f.aum == null ? fact(r.facts, "aum").why || "Not in AMFI's AUM file for this scheme." : null)}
           <div {...(f.rom ? tip("SEBI risk-o-meter", `Level\t${f.level ?? "—"} of 6`, f.rom) : tip("SEBI risk-o-meter", f.romWhy || "Not in AMFI's file for this scheme."))}>
             <span className="msr-fl">Risk-o-meter</span>{f.rom ? <b>{f.rom}</b> : <b className="msr-muted">—</b>}

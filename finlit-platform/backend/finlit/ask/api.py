@@ -57,6 +57,9 @@ CACHE_SECONDS = 30 * 60          # the same first question on the same page and 
 SUMMARY_CACHE_SECONDS = 26 * 3600   # task #312: a card's summary is kept for its score day; a second press that day is instant and free
 PING_SECONDS = 10                   # task #312: a keep-alive every 10 s of quiet, so a quiet stream is never taken for a dead one (task #349: questions too)
 PREREAD_SECONDS = 15.0              # task #349: one budget for everything read before the model starts (the companies named, cards, documents)
+# Task #628 (issue 5: "Tata Motors vs Maruti vs M&M" showed M&M "Not verified"): up to three companies named in a question are found and their
+# cards read before the model starts (read side by side, within the same budget); two left the third to chance.
+READ_FIRST = 3
 REWRITE_BY = 105.0                  # task #558: a rewrite check (ask/growth) starts only if it can finish by then; the panel waits 120 s (askAi.ASK_TIMEOUT_MS)
 NO_STORE = {"Cache-Control": "no-store"}
 STREAM_HEADERS = {"Cache-Control": "no-store, no-cache", "X-Accel-Buffering": "no"}
@@ -96,7 +99,7 @@ class AskIn(BaseModel):
     question (service.summary_question), so it takes no question and no history."""
     model_config = ConfigDict(extra="forbid")
     kind: Literal["question", "summary"] = "question"
-    question: str = Field(default="", max_length=500)
+    question: str = Field(default="", max_length=1000)     # task #628: the panel's box takes 1,000 characters (it took 300 and cut questions)
     history: List[Turn] = Field(default_factory=list, max_length=12)
     symbol: Optional[str] = Field(default=None, max_length=20)
     fresh: bool = False     # task #349 PR 3: the full answer, without "since you last asked"
@@ -202,7 +205,7 @@ async def subject_of(gw, body: "AskIn", question: str, kind: str, until: float) 
     # The company of the page, and the companies the question names: their cards first (what the page shows, as this member), so the
     # model starts with the facts whatever the wording, and answers in one round. Task #254 rework: the company list unreadable means none
     # named, never a failed answer.
-    named = ((await within([companies.named_in(gw, question, 2, skip=body.symbol)], until))[0] or []) if kind == "question" else []
+    named = ((await within([companies.named_in(gw, question, READ_FIRST, skip=body.symbol)], until))[0] or []) if kind == "question" else []
     # Task #279 (the team, 20 Nov 2026: "read the question clearly and not only the company report from where chatbot is opened"): the
     # page's company is read only when the question is about it: it points at it ("this company", "this stock", "here"), or names no
     # other company. A question naming another company ("why is icici low", asked on HCLTECH's page), or a word that starts several
@@ -543,7 +546,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             # Task #312 (developer file 20): a summary is written from the FinLit Prism card's own figures, not the whole company page (which
             # took 6 to 7 s to read before anything was written, and the text drifted).
             card_tool = "get_finlit_prism" if kind == "summary" else "get_company_card"
-            for sym in want[:2]:
+            for sym in want[:READ_FIRST]:
                 await emit("status", {"text": "Reading the FinLit Prism card" if kind == "summary" else tools.label("get_company_card", {"symbol": sym})})
             # Task #349 PR 3: with an earlier answer to compare, the company's filings since then are read with the cards (one call).
             prev = early.get("prev") if early else None
@@ -551,10 +554,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             feed_args = {"kind": "news", "symbol": subj, "limit": 12}
             if subj:
                 await emit("status", {"text": tools.label("get_news_and_filings", feed_args)})
-            both = await within([tools.run(gw, card_tool, {"symbol": s}) for s in want[:2]] + ([tools.run(gw, "get_news_and_filings", feed_args)] if subj else []),
+            both = await within([tools.run(gw, card_tool, {"symbol": s}) for s in want[:READ_FIRST]] + ([tools.run(gw, "get_news_and_filings", feed_args)] if subj else []),
                                 until)
-            got = [g or LATE for g in both[:len(want[:2])]]
-            feed = both[len(want[:2])] if subj else None
+            got = [g or LATE for g in both[:len(want[:READ_FIRST])]]
+            feed = both[len(want[:READ_FIRST])] if subj else None
             cards = [g["text"] for g in got if not g["error"]]
             card = "\n".join(cards) or None
             # Task #253: the kind of question (a company, the economy, a company's financials, daily news, a term, valuation, rules, funds, a
@@ -573,7 +576,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             if carried and doc_sym and followup.about(carried, doc_sym) and not service.document_intents(question):
                 doc_kinds = []
             lens = question
-            if doc_sym and service.bank_like(got[want.index(doc_sym)]["text"] if doc_sym in want[:2] and not got[want.index(doc_sym)]["error"] else None):
+            if doc_sym and service.bank_like(got[want.index(doc_sym)]["text"] if doc_sym in want[:READ_FIRST] and not got[want.index(doc_sym)]["error"] else None):
                 lens = f"{question[:150]} {pages.BANK_TERMS}"          # a bank, an NBFC or an insurer is read for its own measures
             doc_reads = [{"symbol": doc_sym, "document": k, "question": lens[:200], "max_chars": c}
                          for k, c in zip(doc_kinds, service.document_shares(doc_kinds, lens != question))] if doc_sym else []
@@ -619,7 +622,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             if prev:
                 # Task #349 PR 3: what changed since the earlier answer, worked out without a model from what was read just now (the cards, the
                 # documents) and the filings since then. The facts go in the note with the question, after the cached prefix.
-                now_reads = [(card_tool, {"symbol": s}, g) for s, g in zip(want[:2], got)] + [(n, a, x) for (n, a), x in reads]
+                now_reads = [(card_tool, {"symbol": s}, g) for s, g in zip(want[:READ_FIRST], got)] + [(n, a, x) for (n, a), x in reads]
                 now = memory.tool_results_of([], now_reads)
                 facts = memory.diff(prev["figures"], memory.extract_figures(now), asked_at=prev["askedAt"], subject=subj,
                                     prev_plan=prev["plan"], now_plan=plan_key(ctx), locked=memory.locked_of(now))
@@ -660,7 +663,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 result = await growth_checked(result, messages, gw, emit, question, want)
             return {"result": result, "want": want, "named": named, "page": page, "kinds": kinds, "messages": messages, "shapeKind": shape_kind, "level": level,
                     "bank": label.as_dict() if label else None,
-                    "cards": [(card_tool, {"symbol": s}, g) for s, g in zip(want[:2], got)] + extra_reads, "wnFigures": wn_figures}
+                    "cards": [(card_tool, {"symbol": s}, g) for s, g in zip(want[:READ_FIRST], got)] + extra_reads, "wnFigures": wn_figures}
 
         yield sse("meta", {**quota.status(cap, n, month), "cached": False, "subject": subject})
         if rel_on:                           # task #349 PR 4: the tags on the answer ("You hold this", "In 2 of your funds" ...)
@@ -728,7 +731,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         shape_kind = done_.get("shapeKind")
         level = done_.get("level")
         if result["text"]:                   # task #610: web sources as tidy links (no brackets around them, no tracking parameters), for every answer
-            linked = shape.clean_links(result["text"])
+            linked = shape.plain_words(shape.clean_links(result["text"]))     # task #628: no "supplied excerpts", one "Sources:" line
             if linked != result["text"]:
                 result["text"] = linked
                 yield sse("replace", {"text": linked})
@@ -750,7 +753,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         await record(store, result, ctx=ctx, kind=kind, qtypes=done_.get("kinds"), seconds=time.monotonic() - started)
         personal = any(t.startswith("get_my_") for t in result["tools"])
         # "aligned with the web pages" (task #218): the FinLit pages this answer read, as links under it; the companies read before the model started count first
-        links = pages.page_links([("get_company_card", {"symbol": s}) for s in want[:2]] + list(result.get("calls") or []))
+        links = pages.page_links([("get_company_card", {"symbol": s}) for s in want[:READ_FIRST]] + list(result.get("calls") or []))
         if subject.get("kind") != "company":  # task #349 fix C: no company report or Prism link under an economy, sector or market answer
             links = [x for x in links if not x["to"].startswith(("/stocks/", "/prism/"))]
         if wn is not None:                  # task #349 PR 5: the answer is about the member's own companies

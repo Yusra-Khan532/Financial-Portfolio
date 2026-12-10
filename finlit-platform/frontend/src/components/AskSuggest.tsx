@@ -9,7 +9,7 @@ import { fallbackLine, groupSuggestions } from "../lib/askSuggest";
 export function useSuggestKeys(count: number, open: boolean, pick: (i: number) => void, close: () => void) {
   const [active, setActive] = useState(-1);
   useEffect(() => { setActive(-1); }, [count, open]);
-  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     if (!open || !count) return;
     if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => (a + 1) % count); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => (a <= 0 ? count - 1 : a - 1)); }

@@ -529,6 +529,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world_coverage.router)   # /api/world/tone: Part 5, GDELT coverage and tone per driver and entity (public, Redis 5 min)
     from .world import channels_api as _world_channels
     app.include_router(_world_channels.router)   # /api/world/drivers, channels, sectors and /api/world/admin/rules*: Part 9, the driver library and its editor
+    from .world import impact_api as _world_impact
+    app.include_router(_world_impact.router)   # /api/world/stories/{id}/impact: Part 10, the story impact card "How this reaches India"
     from .world import calendar_api as _world_calendar
     app.include_router(_world_calendar.router)   # /api/world/calendar (+ markers) and /api/world/admin/calendar: Part 8's economic calendar and macro tiles
     from .world import exposure_api as _world_exposure

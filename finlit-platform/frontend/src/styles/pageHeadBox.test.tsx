@@ -99,7 +99,7 @@ const LINES: [string, string][] = [
   ["pages/LeadershipLabel.tsx", "How a stock's last 12 months compare with similar companies. It looks back; it does not predict."],
   ["pages/Contact.tsx", "Tell us what you need. A person reads every message; we usually reply within one working day."],
   ["pages/Blog594.tsx", "Explainers, myth-busters and thought pieces on investing, in plain language; never a recommendation."],   // task #594: the handoff's blog home
-  ["pages/Plans.tsx", "Free to start; Mutual Fund + ETF and Equity Portfolio open one area each; Gold and Platinum open everything."],   // task #410
+  ["pages/Plans.tsx", "<p className=\"pl410-lede\">{plansLede()}</p>"],   // task #410; since task #631 PL2 the line is written from the plan data
 ];
 
 describe("page headers are boxed again (founder, 22 Nov 2026)", () => {

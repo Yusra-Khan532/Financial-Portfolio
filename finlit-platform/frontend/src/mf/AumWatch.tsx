@@ -12,6 +12,7 @@ import { ApiError, apiGet } from "../lib/api";
 import type { AumWatch } from "../lib/mf";
 import { ChartZoom } from "../components/ChartZoom";
 import "./aumWatch.css";
+import "../styles/mfaudit624c.css";   // task #624 (MF-22): a chevron on the fold-outs
 import { capFirst } from "../lib/dots";
 
 export type AumPoint = { month: string; crore: number; index: number | null; peerIndex: number | null };

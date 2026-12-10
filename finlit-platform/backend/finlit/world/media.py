@@ -322,6 +322,21 @@ class GkgPicker:
         return sorted(self.rows, key=lambda x: (-x[0], -x[1].at.timestamp(), x[1].url))[: self.cap]
 
 
+def gkg_tags(r: Any) -> Dict[str, Any]:
+    """What Part 10's tagger (world/impact.py, D74) reads from a GDELT article: its theme mentions among the themes the drivers' rules name
+    (world/coverage.py DRIVER_RULES; a few dozen codes, so the item stays small) and the FIPS codes of its places (at most 12)."""
+    from .coverage import DRIVER_RULES      # coverage imports this module: read at call time
+    wanted = {t for rule in DRIVER_RULES.values() for t in rule["themes"]}
+    themes = {t: int(n) for t, n in (getattr(r, "themes", None) or {}).items() if t in wanted and n}
+    out: Dict[str, Any] = {}
+    if themes:
+        out["themes"] = dict(sorted(themes.items()))
+    where = sorted(getattr(r, "where", None) or ())[:12]
+    if where:
+        out["where"] = where
+    return out
+
+
 async def store_gkg(pool, picker: GkgPicker, now: datetime) -> Dict[str, int]:
     """Writes the picked GDELT rows as media items of the lane's register row, already linked (the coverage linker's entities, method
     'normalised'), so the clusterer can use them at once."""
@@ -337,7 +352,7 @@ async def store_gkg(pool, picker: GkgPicker, now: datetime) -> Dict[str, int]:
         for _, r, ents, drivers in picker.picked():
             async with conn.transaction():
                 what, iid = await store_one(conn, row, url=r.url, title=r.title, at=r.at, now=now, hint_lang=r.lang, translated=picker.lane == "tl",
-                                            extra={"via": "gdelt", "drivers": sorted(drivers)[:8], "tone": r.tone}, linked=True)
+                                            extra={"via": "gdelt", "drivers": sorted(drivers)[:8], "tone": r.tone, **gkg_tags(r)}, linked=True)
                 got[what] += 1
                 if iid is not None:
                     ids = [e for e in ents if e in known]

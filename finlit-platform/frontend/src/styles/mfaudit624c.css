@@ -1,0 +1,91 @@
+/* Task #624 part 3 (the Mutual funds audit's P3 items). Presentation only. */
+
+/* MF-07: between 520 and 719px of panel the overview's five cells were "three over two" on a six-column grid, so the second row's two cells were
+   wider and the columns did not line up. Three equal columns now: the second row's two cells sit under the first row's, at the same widths.
+   :root: this sheet can load before task468.css, so the rules carry one more level. */
+@container (max-width: 719px) {
+  :root .mf-ov468-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :root .mf-ov468-cell, :root .mf-ov468-cell:nth-child(n + 4) { grid-column: auto; }
+}
+@container (max-width: 520px) {
+  :root .mf-ov468-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root .mf-ov468-cell:first-child { grid-column: 1 / -1; }
+}
+
+/* MF-11: the header's first row now holds Scheme and the columns outside a group (each spanning both rows) beside the "Returns" heading, and the
+   second row holds only the grouped columns. The rules meant for the old all-empty group row must not reach those real headings. */
+:root .mf-list .mf-table thead .mf-grouprow.mf-g2 > th[rowspan] { border-bottom: 2px solid var(--border-strong); padding-bottom: 12px; }
+.mf-table .mf-grouprow.mf-g2 > th[rowspan] { padding-bottom: 12px; }
+/* the second row's first cell is a Returns column, not the Scheme heading: it scrolls with the figures (only Scheme stays at the left) */
+.mf-table thead tr.mf-sub > th:first-child { position: relative; left: auto; z-index: auto; box-shadow: none; }
+:root .mf-list .mf-table thead tr.mf-sub > th:first-child { background: var(--s3); text-align: center; border-left: 1px solid var(--border-strong); }
+.mf-tw thead.is-pinned > tr.mf-sub > :first-child { z-index: 5; }
+/* phones hid the old group row; this one holds the headings, so it stays (only the small "Returns" heading over its own columns is extra) */
+@media (max-width: 640px) { .mf-table .mf-grouprow.mf-g2 { display: table-row; } }
+/* the sideways stops (task #426) were the last header row's cells; with the two-row header those are only the grouped columns, so every column
+   heading but Scheme is a stop again (without this the list opened scrolled to 3 yrs) */
+.mf-list .mf-table thead tr.mf-g2 > th[scope=col]:not(:first-child), .mf-list .mf-table thead tr.mf-sub > th { scroll-snap-align: start; }
+/* the group's name stays in view while any of its columns is on screen (it is centred over all three, so it went off to the side first) */
+.mf-retgrp-t { position: sticky; left: calc(var(--mf-fz, 0px) + 8px); right: 8px; display: inline-block; }
+
+/* MF-12: the line under a scheme's name. Each piece stays whole; the dot sits in front of each piece, and the row is moved left by one dot's width
+   inside a clipping box, so the dot of a piece that starts a line is out of sight (no "PPFAS ·" left at a line's end, no line starting with "·"). */
+.mf-nm small.mf-meta, .mfs-nm small.mf-meta { display: block; overflow: hidden; }
+.mf-meta-in { display: flex; flex-wrap: wrap; align-items: center; row-gap: 2px; margin-left: -14px; }
+.mf-mp { white-space: nowrap; }
+.mf-mp::before { content: "·"; display: inline-block; width: 14px; text-align: center; color: var(--faint); }
+.mf-mp-house { color: var(--muted); }
+.mf-mp-x::before { visibility: hidden; }
+.mfs-table th.mfs-n small.mf-meta { display: block; }
+
+/* MF-30: on the fund screener the name was centred (it wraps over two lines) while the lines under it were left-aligned; the whole cell reads left */
+.mfs-table tbody th.mfs-n, .mfs-table tbody th.mfs-n .mfs-nm, .mfs-table tbody th.mfs-n .mfs-nm > a { text-align: left; }
+
+/* MF-32: the filter panel stays sticky and no taller than the window; its own scrollbar is thin and only shows while the pointer or focus
+   is in the panel, so a reader no longer sees three scrollbars side by side. The width is kept steady with a stable gutter. */
+@media (min-width: 901px) {
+  .mfs-side:not(.is-shut) { scrollbar-width: thin; scrollbar-color: transparent transparent; scrollbar-gutter: stable; }
+  .mfs-side:not(.is-shut):hover, .mfs-side:not(.is-shut):focus-within { scrollbar-color: var(--border-strong) transparent; }
+}
+
+/* MF-14: the Columns menu. A header with Reset, compact one-line rows with the description behind an (i), a thin scrollbar and a Done footer;
+   header and footer stay put while the list scrolls. */
+:root .mf-cols-pop { display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden; max-height: min(70vh, 560px); }
+.mf-cols-hd, .mf-cols-ft { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; flex: none; }
+.mf-cols-hd { border-bottom: 1px solid var(--border); font-size: var(--fs-14); }
+.mf-cols-hd .mf-linkbtn:disabled { color: var(--faint); cursor: default; text-decoration: none; }
+.mf-cols-ft { justify-content: flex-end; border-top: 1px solid var(--border); }
+.mf-cols-list { overflow-y: auto; padding: 6px; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; overscroll-behavior: contain; }
+.mf-cols-list::-webkit-scrollbar { width: 8px; } .mf-cols-list::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: var(--ui-r-pill); }
+.mf-cols-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-radius: var(--r-ctl); }
+.mf-cols-row:hover { background: var(--s3); }
+:root .mf-cols-pop .mf-cols-row label { padding: 6px 8px; align-items: center; }
+:root .mf-cols-pop .mf-cols-row label:hover { background: none; }
+.mf-cols-i { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-right: 2px; border: 0; border-radius: var(--r-ctl); background: none; color: var(--faint); cursor: pointer; }
+.mf-cols-i:hover, .mf-cols-i[aria-expanded="true"] { color: var(--gold); }
+.mf-cols-i:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.mf-cols-i .ico, .mf-cols-i svg { width: 16px; height: 16px; }   /* task #626: icon sizes are 16, 20 or 24 */
+:root .mf-cols-pop small.mf-cols-w { grid-column: 1 / -1; padding: 0 10px 8px 35px; line-height: 1.4; }
+@media (max-width: 760px) { .mf-cols-i { width: 40px; height: 40px; } }
+
+/* MF-20: the stats strip under the fund page's hero. Every cell starts at the top and its label is one line ("Expense ratio", was "Expense a year",
+   which wrapped), so the figures and the lines under them sit on the same baselines across the row. */
+:root .msr .msr-bgrid > div { justify-content: flex-start; }   /* :root: this sheet can load before mfreport546.css */
+:root .msr .msr-bgrid > div > .msr-fl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.35em; }
+
+/* MF-22: AUM Watch's fold-outs ("See the figures", "How an alert is decided") show a chevron that turns when open and underline on hover, so they read as
+   controls, not headings. */
+:is(.mf-awr-more, .mf-awr-tbl, .mf-awr-how) > summary { display: inline-flex; align-items: center; gap: 8px; list-style: none; min-height: 32px; text-underline-offset: 3px; }
+:is(.mf-awr-more, .mf-awr-tbl, .mf-awr-how) > summary::-webkit-details-marker { display: none; }
+:is(.mf-awr-more, .mf-awr-tbl, .mf-awr-how) > summary::before { content: ""; flex: none; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 160ms ease; }
+:is(.mf-awr-more, .mf-awr-tbl, .mf-awr-how)[open] > summary::before { transform: rotate(45deg); }
+:is(.mf-awr-more, .mf-awr-tbl, .mf-awr-how) > summary:hover { text-decoration: underline; }
+:is(.mf-awr-more, .mf-awr-tbl, .mf-awr-how) > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--r-ctl); }
+@media (prefers-reduced-motion: reduce) { :is(.mf-awr-more, .mf-awr-tbl, .mf-awr-how) > summary::before { transition: none; } }
+
+/* MF-19: the fund page's header chart. Past 70% of the width the hover tip sits to the left of the point; the period chips (1Y, 3Y, 5Y, All) sit at
+   the end of the caption row, and wrap under it on a narrow card. */
+.msr .msr-ctip.flip { transform: translate(calc(-100% - 12px), -50%); }
+.msr .msr-hchart figcaption { align-items: center; }
+.msr .msr-hchart figcaption .msr-seg { margin-left: auto; }
+.msr .msr-hchart figcaption .msr-seg button { height: 26px; min-width: 32px; padding: 0 8px; }

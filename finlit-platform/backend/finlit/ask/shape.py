@@ -82,6 +82,32 @@ def clean_links(text: str) -> str:
     return "\n".join(one_line(l) for l in (text or "").split("\n"))
 
 
+# Task #628 (the team's chatbot review of 8 Dec 2026, issues 4 and 5): words about how the model was given its facts reached members ("The supplied
+# excerpts substantiate …"), and a Brief comparison printed "Sources: FinLit company pages, 8 Dec 2026." twice. plain_words() names FinLit's
+# sources instead and keeps one copy of a repeated "Sources:" line. Every answer goes through it, whichever engine and style wrote it.
+_INNER = re.compile(r"\b(?:the|these|those)\s+(?:(?:supplied|provided|given|retrieved|attached|shared)\s+)"
+                    r"(excerpts?|passages?|snippets?|chunks?|extracts?|documents?|data|context|tool (?:results?|outputs?)|cards?)\b", re.I)
+_INNER_BARE = re.compile(r"\b(?:the|these|those)\s+(excerpts|snippets|chunks|tool (?:results|outputs))\b", re.I)
+
+
+def plain_words(text: str) -> str:
+    def name(m: "re.Match[str]") -> str:
+        word = m.group(1).lower()
+        if word in ("data", "context"):
+            return "FinLit's data"
+        return "FinLit's sources" if word.endswith("s") else "FinLit's source"
+    out: List[str] = []
+    seen: set = set()
+    for line in (text or "").split("\n"):
+        if _SOURCES.match(line):
+            k = re.sub(r"[\s.]+", " ", line.lower()).strip()
+            if k in seen:
+                continue                                                 # the same "Sources:" line twice
+            seen.add(k)
+        out.append(_INNER_BARE.sub(name, _INNER.sub(name, line)))
+    return "\n".join(out)
+
+
 def measure(text: str) -> Dict[str, Any]:
     """Task #601: a comparison table counts as one block ("tables", its rows in "tableRows"); its cells are not counted as words, points or
     paragraphs, so a comparison answer is measured on the lead line and the points around the table."""
