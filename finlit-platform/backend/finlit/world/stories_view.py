@@ -90,10 +90,28 @@ JOIN news_items li ON li.id = s.lead_item
 JOIN world_sources ls ON ls.id = li.source_id
 LEFT JOIN news_items ai ON ai.id = s.anchor_item
 WHERE s.status IN ('open', 'closed') AND s.last_seen >= $1 AND NOT li.tip_flag
-  AND ($2::bigint IS NULL OR s.id = $2)
+  AND ($2::bigint IS NULL OR s.id = $2) AND ($4::bigint[] IS NULL OR s.id = ANY($4::bigint[]))
 ORDER BY s.last_seen DESC, s.id DESC
 LIMIT $3
 """
+
+# Part 17 (task #642, D95): Part 10's drivers of each story read (the card's threshold), and each driver's NSE sectors through Part 9's active rules.
+_TAGGED = "SELECT story_id, driver, score FROM story_drivers WHERE story_id = ANY($1::bigint[]) AND score >= $2 ORDER BY story_id, score DESC, driver"
+_REACH = ("SELECT r.driver, r.level, r.nse_code FROM driver_sector_rules r JOIN world_channels c ON c.code = r.channel AND c.status = 'active' "
+          "WHERE r.status = 'active'")
+
+
+async def driver_reach(conn) -> Dict[str, List[str]]:
+    """Each driver's NSE sector codes through Part 9's active rules (a rule on an industry or basic industry reaches the sector above it), in
+    NSE's order. Only rules whose target exists at its level count, as in the driver library (world/channels.py library)."""
+    from .channels import nodes
+    ns = nodes()
+    out: Dict[str, set] = {}
+    for r in await conn.fetch(_REACH):
+        n = ns.get(r["nse_code"])
+        if n and n["level"] == r["level"]:
+            out.setdefault(r["driver"], set()).add(n["sectorCode"])
+    return {d: sorted(v) for d, v in out.items()}
 
 # Every shown report of the stories read (Part 6): its headline (for the driver phrases and corporate words), outlet, and the countries it names
 # (a story's countries are not in news_stories.entities, which keeps the names a story is about, not the places).
@@ -161,13 +179,24 @@ def held_back_text(n: int) -> str:
     return f"{n} tip or brokerage-call headline{'s' if n != 1 else ''} held back in the last 24 hours under FinLit's no-advice rule"
 
 
-async def collect(conn, now: datetime, story_id: Optional[int] = None, cap: int = desk.BASE_CAP, ctx: Optional[desk.Context] = None) -> List[Dict[str, Any]]:
-    """The stories of the last 72 hours (or one story, whenever it was seen), each as story_json gives it plus the desk's fields (world/desk.py)."""
-    since = now - timedelta(hours=desk.WINDOW_H) if story_id is None else EPOCH
-    rows = [dict(r) for r in await conn.fetch(_STORIES, since, story_id, cap)]
+async def collect(conn, now: datetime, story_id: Optional[int] = None, cap: int = desk.BASE_CAP, ctx: Optional[desk.Context] = None,
+                  hours: int = desk.WINDOW_H, ids: Optional[List[int]] = None) -> List[Dict[str, Any]]:
+    """The stories of the last 72 hours (or one story, whenever it was seen), each as story_json gives it plus the desk's fields (world/desk.py).
+    Part 17: `hours` and `ids` read the given stories of a longer window (the sector heat map's 7 days) with the same fields."""
+    since = now - timedelta(hours=hours) if story_id is None else EPOCH
+    rows = [dict(r) for r in await conn.fetch(_STORIES, since, story_id, cap, ids)]
     if not rows:
         return []
     ctx = ctx or await desk.load_context(conn)
+    from .tag_data import SHOW_MIN
+    tagged: Dict[int, List[Dict[str, Any]]] = {}
+    reach_of: Dict[str, List[str]] = {}
+    try:
+        for t in await conn.fetch(_TAGGED, [r["id"] for r in rows], SHOW_MIN):
+            tagged.setdefault(int(t["story_id"]), []).append({"code": t["driver"], "score": round(float(t["score"]), 2)})
+        reach_of = await driver_reach(conn) if tagged else {}
+    except Exception:   # nosec B110 - Part 10's tags are an addition here: the desk reads without them
+        tagged = {}
     shown: Dict[int, List[Dict[str, Any]]] = {}
     for m in await conn.fetch(_SHOWN, [r["id"] for r in rows]):
         shown.setdefault(m["story_id"], []).append(dict(m))
@@ -183,7 +212,12 @@ async def collect(conn, now: datetime, story_id: Optional[int] = None, cap: int 
         s = story_json(r)
         s["lastSeenText"] = desk.hhmm_day(r["last_seen"], now)
         s["lastSeenFull"] = when_text(r["last_seen"])
-        out.append(desk.enrich(s, ents + places, titles, outlets, r.get("lead_country"), r.get("lead_region"), ctx))
+        s = desk.enrich(s, ents + places, titles, outlets, r.get("lead_country"), r.get("lead_region"), ctx)
+        tags = tagged.get(int(r["id"])) or []
+        s["tagged"] = [{"code": t["code"], "name": (ctx.drivers.get(t["code"]) or {}).get("name", t["code"]), "score": t["score"]} for t in tags]
+        _ind, sec_names = desk.sectors_map()
+        s["reach"] = [{"code": c, "name": sec_names.get(c, c)} for c in sorted({c for t in tags for c in reach_of.get(t["code"], ())})]
+        out.append(s)
     return out
 
 
@@ -210,7 +244,7 @@ async def build_base(store, now: Optional[datetime] = None) -> Dict[str, Any]:
 def _desk_echo(f: desk.Filters) -> Dict[str, Any]:
     return {"tab": f.tab, "market": list(f.market), "corporate": list(f.corporate), "country": list(f.country), "outlet": list(f.outlet),
             "driver": list(f.driver), "sector": list(f.sector), "importance": f.importance or None, "official": f.official, "lang": list(f.lang),
-            "symbols": len(f.symbols), "q": f.q or None}
+            "symbols": len(f.symbols), "q": f.q or None, "tagged": list(f.tagged), "reach": list(f.reach)}
 
 
 async def latest(store, region: str = "", hours: int = 48, min_outlets: int = 1, limit: int = 20, now: Optional[datetime] = None,

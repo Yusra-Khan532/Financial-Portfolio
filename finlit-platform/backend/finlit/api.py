@@ -546,6 +546,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world_impact_v2.router)   # /api/world/admin/impact-cards*: Part 15, the v2 cards' review queue, spend and kill switch
     from .world import calendar_api as _world_calendar
     app.include_router(_world_calendar.router)   # /api/world/calendar (+ markers) and /api/world/admin/calendar: Part 8's economic calendar and macro tiles
+    from .world import brief_api as _world_brief
+    app.include_router(_world_brief.router)   # /api/world/brief: Part 11, the India pre-open brief and evening wrap (behind world_desk; full edition for Gold and Platinum)
     from .world import exposure_api as _world_exposure
     app.include_router(_world_exposure.router)   # /api/world/exposure/{symbol} and /api/world/admin/exposure*: Part 13a, company exposure and its review queue
     from .ai import api as _ai_router
@@ -554,6 +556,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world_betas.router)   # /api/world/betas: Part 14a, factor statistics of sectors and companies (behind world_desk; administrators always)
     from .world import analogs_api as _world_analogs
     app.include_router(_world_analogs.router)   # /api/world/analogs and /api/world/events: Part 14b, analogs and event studies (gated like /api/world/betas)
+    from .world import sector_heat_api as _world_heat
+    app.include_router(_world_heat.router)   # /api/world/sector-heat: Part 17, sector heat from world events (world_desk, then Gold and Platinum)
     from .world.offload import api as _offload
     app.include_router(_offload.router)   # /api/world/offload/* and /api/world/admin/offload: Part 24, offloaded compute (signed export, guarded results)
     from .world import quality_api as _world_quality

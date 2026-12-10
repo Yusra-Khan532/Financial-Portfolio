@@ -17,8 +17,13 @@ generations) with what the desk needs to sort and filter it:
   importance  v1 (D69): official anchor + coverage + India relevance + recency, out of 100, worked out when it is read (recency moves with the
               clock), with its parts, so the page can say why a story sits where it does
 
+  tagged      Part 10's world drivers for it (story_drivers at the card's SHOW_MIN; world/impact.py), strongest first
+  reach       the NSE sectors those drivers reach through Part 9's active channel rules (world/channels.py)
+
 select() applies the filters (each a list: any value of one filter, every filter at once) and ranks India-first: importance, then the latest
-report, then the newest story. facets() counts the same stories for the filter chips. Describes; never advises.
+report, then the newest story. facets() counts the same stories for the filter chips. Part 17 (task #642, D95) adds two filters read from the
+address, `tagged` (a Part 10 driver) and `reach` (an NSE sector reached through Part 9's rules), so a cell of the sector heat map
+(/world/sectors) opens the desk on exactly the stories behind it. Describes; never advises.
 """
 from __future__ import annotations
 
@@ -38,7 +43,7 @@ from .wire_view import IST
 
 WINDOW_H = 72
 BASE_CAP = 1500                 # the newest stories read into the shared copy; a busy 72 hours has a few hundred
-BASE_KEY = "world:desk:base:v1:"
+BASE_KEY = "world:desk:base:v2:"     # v2 (Part 17): each story carries its Part 10 drivers (tagged) and the sectors they reach
 BASE_S = 60
 
 # ------------------------------------------------------------------------------------------------ importance v1 (D69)
@@ -292,6 +297,8 @@ class Filters:
     lang: Tuple[str, ...] = ()
     symbols: Tuple[str, ...] = ()       # NSE symbols: a member's watchlist, or one instrument
     q: str = ""
+    tagged: Tuple[str, ...] = ()        # Part 17 (D95): Part 10's drivers (story_drivers at the card's SHOW_MIN)
+    reach: Tuple[str, ...] = ()         # Part 17 (D95): NSE sector codes those drivers reach through Part 9's active rules
 
     def key(self) -> str:
         return orjson.dumps(self.__dict__, option=orjson.OPT_SORT_KEYS).decode()
@@ -321,7 +328,7 @@ def _list(raw: Optional[str], ok, limit: int = 12, upper: bool = False) -> Tuple
 
 def parse(tab: str = "", region: str = "", hours: int = 48, min_outlets: int = 1, market: str = "", corporate: str = "", country: str = "",
           outlet: str = "", driver: str = "", sector: str = "", importance: str = "", official: Any = "", lang: str = "", symbols: str = "",
-          q: str = "", bands: Sequence[str] = ()) -> Filters:
+          q: str = "", bands: Sequence[str] = (), tagged: str = "", reach: str = "") -> Filters:
     """Query parameters to a Filters, every value checked against what the desk knows; anything else is dropped."""
     return Filters(
         tab=tab if tab in TAB_IDS else "world", region=region if region in bands else "",
@@ -332,6 +339,7 @@ def parse(tab: str = "", region: str = "", hours: int = 48, min_outlets: int = 1
         sector=_list(sector, lambda v: bool(_SEC.fullmatch(v)), upper=True), importance=importance if importance in ("high", "medium") else "",
         official=str(official).lower() in ("1", "true", "yes", "on"), lang=_list(lang, lambda v: len(v) in (2, 3) and v.isalpha()),
         symbols=_list(symbols, lambda v: bool(_SYMBOL.fullmatch(v)), limit=60, upper=True), q=" ".join((q or "").split())[:80],
+        tagged=_list(tagged, lambda v: bool(_CODE.fullmatch(v))), reach=_list(reach, lambda v: bool(_SEC.fullmatch(v)), upper=True),
     )
 
 
@@ -361,6 +369,10 @@ def matches(s: Dict[str, Any], f: Filters, now: datetime, bands: Dict[str, List[
     if f.driver and skip != "driver" and not set(f.driver) & {d["code"] for d in s["drivers"]}:
         return False
     if f.sector and skip != "sector" and not set(f.sector) & {x["code"] for x in s["sectors"]}:
+        return False
+    if f.tagged and skip != "tagged" and not set(f.tagged) & {d["code"] for d in s.get("tagged") or ()}:
+        return False
+    if f.reach and skip != "reach" and not set(f.reach) & {x["code"] for x in s.get("reach") or ()}:
         return False
     if f.importance and skip != "importance":
         level = s["importance"]["level"]
@@ -424,6 +436,9 @@ def facets(base: List[Dict[str, Any]], f: Filters, now: datetime, bands: Dict[st
     drivers = count("driver", lambda s: [d["code"] for d in s["drivers"]])
     dnames = {d["code"]: d["name"] for s in ss for d in s["drivers"]}
     sectors = count("sector", lambda s: [x["code"] for x in s["sectors"]])
+    tagged = count("tagged", lambda s: [d["code"] for d in s.get("tagged") or ()])
+    tnames = {d["code"]: d["name"] for s in ss for d in s.get("tagged") or ()}
+    reach = count("reach", lambda s: [x["code"] for x in s.get("reach") or ()])
     levels = count("importance", lambda s: [s["importance"]["level"]])
     official = count("official", lambda s: ["yes"] if s["official"] else [])
     langs = count("lang", lambda s: s["languages"])
@@ -442,6 +457,8 @@ def facets(base: List[Dict[str, Any]], f: Filters, now: datetime, bands: Dict[st
         "outlets": [{"name": o, "n": n} for o, n in ranked(outlets, 40)],
         "drivers": [{"code": d, "name": dnames.get(d, d), "n": n} for d, n in ranked(drivers)],
         "sectors": [{"code": c, "name": sec_names.get(c, c), "n": n} for c, n in ranked(sectors)],
+        "tagged": [{"code": d, "name": tnames.get(d, d), "n": n} for d, n in ranked(tagged)],
+        "reach": [{"code": c, "name": sec_names.get(c, c), "n": n} for c, n in sorted(reach.items())],
         "importance": [{"id": lv, "label": f"{LEVEL_LABEL[lv]} and above" if lv == "medium" else LEVEL_LABEL[lv],
                         "n": levels.get("high", 0) + (levels.get("medium", 0) if lv == "medium" else 0)} for lv in ("high", "medium")],
         "official": official.get("yes", 0),

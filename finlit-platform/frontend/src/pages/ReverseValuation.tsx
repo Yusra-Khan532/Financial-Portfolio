@@ -23,6 +23,9 @@ import { QUICK_PICKS, pushRvRecent, readRvRecent, type Recent } from "../lib/rvP
 import { codeText } from "../lib/companyLabel";
 import { activeSection } from "../lib/scrollSpy";
 import { capFirst } from "../lib/dots";
+import { useFeature } from "../lib/features";
+import { AssumePanel } from "../p1/assume/AssumePanel";
+import { reverseRows } from "../p1/assume/rows";
 
 type Company = { symbol: string; name: string | null; sector: string | null; price: number | null; priceAsOf: string | null; marketCap: number | null; shares: { diluted: number | null; implied: number | null }; netDebt: { value: number | null; period: string | null } };
 const MODES: { id: SolveMode; label: string; field: keyof RvInputs }[] = [
@@ -36,6 +39,12 @@ const cagr = (a: number, b: number, n: number) => (a > 0 && b > 0 && n > 0 ? (Ma
 const last = (xs: (number | null)[]) => { for (let i = xs.length - 1; i >= 0; i--) if (xs[i] != null) return i; return -1; };
 
 type Hist = { rev0: number; margin0: number; margin3: number | null; cagr5: number | null; period: string; years: number };
+/** The company's own figures the fields start from (and the page's fixed starting values): one place, used to fill the fields and to tell which ones the member changed. */
+function companyDefaults(c: Company, hist: Hist) {
+  const ev = (c.marketCap ?? 0) + (c.netDebt.value ?? 0), ebitda = hist.rev0 * (hist.margin0 / 100);
+  return { rev0: String(Math.round(hist.rev0)), margin0: f1(hist.margin0, 1).replace("−", "-"), marginN: f1(hist.margin3 ?? hist.margin0, 1).replace("−", "-"), exitMultiple: ebitda > 0 && ev > 0 ? f1(Math.min(60, Math.max(3, ev / ebitda)), 1) : "12", g: f1(hist.cagr5 ?? 10, 1).replace("−", "-") };
+}
+const FIXED_START = { r: "12", years: "10", taxPct: "25", depPct: "3", capexPct: "4", nwcPct: "10" };
 function historyOf(f: Financials | undefined): Hist | null {
   const pl = f?.yearly.pl; if (!pl) return null;
   const rev = pl.rows.revenue as (number | null)[] | undefined, op = pl.rows.operating_profit as (number | null)[] | undefined; if (!rev || !op) return null;
@@ -225,6 +234,8 @@ export function ReverseValuationPage() {
   const [cell, setCell] = useState<{ ri: number; ci: number } | null>(null);   // task #398: a tapped grid cell's detail (a phone has no hover)
   const restored = useRef<Record<string, string> | null>(null);
   const [v, setV] = useState({ marginN: "", exitMultiple: "", r: "12", g: "", years: "10", margin0: "", rev0: "", taxPct: "25", depPct: "3", capexPct: "4", nwcPct: "10" });
+  const assumeOn = useFeature("p1_assume");   // task #621, pack 05: "What this number assumes" with the result (off: the page exactly as before)
+  const srcRef = useRef<HTMLDetailsElement>(null);
   const set = (k: keyof typeof v) => (x: string) => setV((s) => ({ ...s, [k]: x }));
   useEffect(() => { setSp((p) => { const n = new URLSearchParams(p); if (sym) n.set("sym", sym); else n.delete("sym"); return n; }, { replace: true }); }, [sym]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {      // a shared link brings the assumptions back
@@ -236,8 +247,7 @@ export function ReverseValuationPage() {
   useEffect(() => {
     if (!c || !hist) return;
     if (restored.current) { restored.current = null; return; }      // the first load after a shared link keeps the link's own assumptions
-    const ev = (c.marketCap ?? 0) + (c.netDebt.value ?? 0), ebitda = hist.rev0 * (hist.margin0 / 100);
-    setV((s) => ({ ...s, rev0: String(Math.round(hist.rev0)), margin0: f1(hist.margin0, 1).replace("−", "-"), marginN: f1(hist.margin3 ?? hist.margin0, 1).replace("−", "-"), exitMultiple: ebitda > 0 && ev > 0 ? f1(Math.min(60, Math.max(3, ev / ebitda)), 1) : "12", g: f1(hist.cagr5 ?? 10, 1).replace("−", "-") }));
+    setV((s) => ({ ...s, ...companyDefaults(c, hist) }));
   }, [c?.symbol, hist?.period]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   const shares = c ? (c.shares.diluted ?? c.shares.implied ?? NaN) : NaN;
@@ -366,6 +376,13 @@ export function ReverseValuationPage() {
                       <div><b>{N} years</b><small>Forecast window <Tip k="window" /></small></div>
                     </div></> : <p className="rv-none" role="status">{out?.why ?? (problems.length ? problems.map((p) => p.text).join(" ") : "Fill in the assumptions to see the result.")}</p>}
                 </section>
+                {assumeOn && c && hist && solvedInputs && need != null && (() => {
+                  const def: Record<string, string> = { ...FIXED_START, ...companyDefaults(c, hist) }, mineK = (k: keyof typeof v) => num(v[k]) !== num(def[k]);
+                  const rows = reverseRows({ name: c.name ?? c.symbol, price, priceAsOf: c.priceAsOf, marketCap: c.marketCap, netDebt: solvedInputs.netDebt, netDebtPeriod: c.netDebt.period, shares: solvedInputs.shares, period: hist.period, mode, need, reqLabel, reqUnit,
+                    s: solvedInputs, terminal: opt.terminal, termG, growthPath: opt.growthPath, marginPath: opt.marginPath, f1, rs, day: fmtDate,
+                    yours: { rev0: mineK("rev0"), margin0: mineK("margin0"), marginN: mineK("marginN"), g: mineK("g"), exitMultiple: mineK("exitMultiple"), r: mineK("r"), years: mineK("years"), taxPct: mineK("taxPct"), depPct: mineK("depPct"), capexPct: mineK("capexPct"), nwcPct: mineK("nwcPct") } });
+                  return <AssumePanel rows={rows} tool="reverse" target={() => srcRef.current} before={() => { if (srcRef.current) srcRef.current.open = true; }} />;
+                })()}
 
                 {solvedInputs && (
                   <>
@@ -444,7 +461,7 @@ export function ReverseValuationPage() {
                 <div className="rv-share"><button type="button" className="btn primary" onClick={exportCsv} disabled={!solvedInputs}><Icon name="download" /> {saved ? "Working downloaded" : "Download working CSV"}</button>
                   <button type="button" className="btn" onClick={copy}><Icon name="clipboard" /> {copied ? "Link copied" : "Copy a link to this view"}</button>
                   <span className="sr-only" aria-live="polite">{saved ? "The working was downloaded as a CSV file." : copied ? "The link to this view was copied." : ""}</span></div>
-                <details><summary>Every assumption, its source and the date</summary>
+                <details ref={srcRef}><summary>Every assumption, its source and the date</summary>
                   <div className="tw"><table><thead><tr><th>Input</th><th className="r">Value</th><th>Source</th></tr></thead><tbody>
                     <tr><th scope="row">Price</th><td className="r">{rs(price, 2)}</td><td>Latest price{c?.priceAsOf ? `, ${fmtDate(c.priceAsOf.slice(0, 10))}` : ""}</td></tr>
                     <tr><th scope="row">Market value</th><td className="r">{rs(c?.marketCap ?? null)} Cr</td><td>Price times shares</td></tr>

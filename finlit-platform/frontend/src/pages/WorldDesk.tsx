@@ -25,7 +25,7 @@ import "../styles/world-desk.css";
 const PHONE = "(max-width: 899px)";
 const SYMBOL = /^[A-Z0-9][A-Z0-9&_.-]{0,19}$/;
 const GROUP_LABEL: Record<ListKey, string> = { market: "Market", corporate: "Corporate activity", country: "Country", outlet: "Provider", driver: "Driver",
-  sector: "Indian sector", lang: "Language" };
+  sector: "Indian sector", lang: "Language", tagged: "Matched driver", reach: "Sector reached" };
 
 function Breaking({ on, onOpen }: { on: boolean; onOpen: (id: number) => void }) {
   const q = useWorldWire(on, 6);
@@ -128,6 +128,8 @@ function Active({ params, set, counts, wl, setWl, sym, setSym, clearQ }: {
     counts?.drivers.forEach((x) => m.set(`driver:${x.code}`, x.name));
     counts?.sectors.forEach((x) => m.set(`sector:${x.code}`, x.name));
     counts?.languages.forEach((x) => m.set(`lang:${x.code}`, x.name));
+    counts?.tagged?.forEach((x) => m.set(`tagged:${x.code}`, `Matched: ${x.name}`));
+    counts?.reach?.forEach((x) => m.set(`reach:${x.code}`, `Reaches: ${x.name}`));
     return m;
   }, [counts]);
   const chips: { key: string; label: string; drop: () => void }[] = [];
@@ -261,6 +263,7 @@ export function WorldDeskPage() {
             <p className="wdk-upd">
               {totals?.updatedText && <span className="wdk-upd-t">{totals.updatedText}</span>}
               {totals && <span className="wdk-held-n" title={totals.heldBackText}><b>{totals.heldBack24h}</b> {totals.heldBack24h === 1 ? "tip headline" : "tip headlines"} held back in 24 hours</span>}
+              <Link className="wdk-brief" to="/world/brief">India pre-open brief <span aria-hidden="true">→</span></Link>{/* task #641: Part 11 */}
             </p>
             <div className="wdk-tools">
               <label className="wdk-search"><span className="sr-only">Search the stories</span>

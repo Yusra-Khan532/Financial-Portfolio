@@ -1359,6 +1359,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_wc = sub.add_parser("refresh-world-calendar", help="twice a day and in each release's 35-minute window: the Global Desk's economic calendar (econ_events): Nasdaq's economic calendar, the Fed, ECB and Bank of Japan meeting pages, the Cleveland Fed's inflation nowcast (world/calendar.py; docs/WORLD.md Part 8)")
     p_wc.add_argument("--max-minutes", type=float, default=3.0, help="nothing more is asked after this long; what came is stored")
     p_wc.add_argument("--full", action="store_true", help="do the full read now (Nasdaq's 15 days, the meeting pages and the nowcast when they are due)")
+    p_wb = sub.add_parser("refresh-world-brief", help="at 07:50 and 20:30 IST: the India pre-open brief and the evening wrap (Global Desk Part 11, world/brief.py), built from FinLit's own stored figures, stories and calendar into world_briefs; the optional AI-assisted summary through the AI router's brief task; releases the router's morning reserve (docs/WORLD.md Part 11)")
+    p_wb.add_argument("--max-minutes", type=float, default=3.0, help="the whole run's deadline (the AI summary is given what is left, less 30 s)")
+    p_wb.add_argument("--edition", choices=("auto", "morning", "evening"), default="auto", help="auto: the edition owed now (morning from 07:50 IST, evening from 20:30 IST)")
+    p_wb.add_argument("--date", default=None, help="the IST day of the edition (YYYY-MM-DD; default today)")
+    p_wb.add_argument("--force", action="store_true", help="build the edition again even when it is already stored")
+    p_wb.add_argument("--no-ai", action="store_true", help="the template only; the AI router is not asked")
     sub.add_parser("refresh-lab-oi-flow", help="every 3 minutes in market hours: the Trading Lab's OI Flow snapshot of each index's nearest-expiry option chain (site-wide chain turns; lab/oiflow.py)")
     p_ls = sub.add_parser("refresh-lab-scanner", help="weekday evenings, after the day's candles: which NSE stocks' latest daily bar matches each of the Trading Lab's 23 fixed rules (lab/scanner.py; stored candles only)")
     p_ls.add_argument("--max-minutes", type=float, default=12.0, help="no new batch of stocks after this long; the result says it stopped early, after how many of how many")
@@ -1816,6 +1822,21 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             try:
                 result = await world_calendar.refresh(store, max_minutes=args.max_minutes, full=True if args.full else None)
             except Exception as e:      # the database itself: a source not answering is recorded on its register row, never an exception
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-brief":
+            from datetime import date as _date
+            from .world import brief as world_brief
+            from .mf import record_run
+            try:
+                result = await asyncio.wait_for(world_brief.refresh(store, edition=args.edition, day=_date.fromisoformat(args.date) if args.date else None,
+                                                                    force=args.force, max_minutes=args.max_minutes, ai=not args.no_ai),
+                                                timeout=args.max_minutes * 60)
+            except asyncio.TimeoutError:
+                result = {"status": "failed", "error": f"not finished within {args.max_minutes} minutes"}
+            except Exception as e:      # the database itself: a part that cannot be read is a reason in the edition, never an exception
                 result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
             await record_run(store, args.cmd, result)
             print(result)

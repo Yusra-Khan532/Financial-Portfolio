@@ -12,7 +12,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../../lib/api";
 import { fmtDateTime } from "../../lib/format";
 import {
-  PARTS, PART_NAME, labellerLine, laneState, share, type Agreement, type Correction, type GoldSummary, type LaneState, type LiveRun, type Part,
+  PARTS, PART_NAME, labellerLine, labellerName, laneState, share, type Agreement, type Correction, type GoldSummary, type LaneState, type LiveRun, type Part,
 } from "../../lib/worldQuality";
 import "../../styles/world.css";
 import "../../styles/world-quality.css";
@@ -183,7 +183,7 @@ function Labeller() {
     const now = cur("drivers");
     setDraft({ ...draft, drivers: now.includes(code) ? now.filter((c) => c !== code) : [...now, code] });
   };
-  const first = (p: Part) => (s.first[p] ? <p className="wq-first">First label ({s.firstBy[p]}): <code>{s.first[p]!.join(" ") || "none"}</code></p> : null);
+  const first = (p: Part) => (s.first[p] ? <p className="wq-first">First label ({labellerName(s.firstBy[p])}): <code>{s.first[p]!.join(" ") || "none"}</code></p> : null);
   return (
     <Box id="wq-a-label" title="Label the gold set" aside={<span className="wq-asof">{b.done} of {b.stories.length} stories fully labelled by you</span>}>
       <p className="wq-asof">Label each part by the rules at the top of finlit/world/gold_set.txt. The first label is shown only after you save your own, so the two stay independent.</p>
