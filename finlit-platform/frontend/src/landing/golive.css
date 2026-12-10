@@ -11412,6 +11412,10 @@ main .hh>#begin {
   font: 600 16px/1.3 var(--sans);
   color: var(--text);
 }
+/* task #631 H7: the alignment's mark sat alone at the right of the heading, where the other two cards show their number; it now leads the verdict,
+   as the Prism report's chip draws it (shape, then word). The rotated 12px square reaches 2.5px past its box, hence the 3px start. */
+.lp-sh2 .nx-al-b { display: flex; align-items: center; gap: 10px; }
+.lp-sh2 .nx-al-b .nx-dia { margin-left: 3px; }
 .lp-sh2 .nx-al-s {
   display: block;
   font: 400 13px/1.4 var(--sans);
@@ -11512,6 +11516,8 @@ main .hh>#begin {
   font: 600 14px/1.3 var(--sans);
   color: var(--text);
 }
+/* task #631 H6: "35 funds, same category and plan" left "plan" alone on a second line in a quarter-width column */
+.lp-sh2 .nx-facts dd { text-wrap: pretty; }
 @media (min-width:761px) {
   .lp-sh2 .nx-mf-in {
     grid-template-columns: 170px minmax(0,1fr);

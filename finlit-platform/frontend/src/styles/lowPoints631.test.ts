@@ -1,7 +1,7 @@
 // Task #631 (UI/UX audit, 9 Dec 2026), Low and Medium points still seen on live on 10 Dec:
 // H3 off-scale home type (11.5px "Scroll to explore" and the Combined chip, the launch card's 21px and 13.5px), H10 the sample report offered two ways,
 // M2 the Markets rows' hidden scrollbar with no sign of more, M4 a 16px "Open my alerts", S3 "₹ Cr" above "₹17.31 L Cr", S4 17px sort buttons,
-// SIP3 three SIP boxes of three widths.
+// SIP3 three SIP boxes of three widths; H6 "plan" alone on a line, H7 the trend alignment mark alone with no word beside it.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -77,5 +77,16 @@ describe("task #631 SIP3: the three SIP boxes are one width", () => {
     expect(css).toContain(".sip-page .sip-f-h .sip-box { box-sizing: border-box; width: 224px; flex: none; }");
     expect(css).toContain('.sip-page .sip-f-h .sip-box input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) { flex: 1 1 0; width: auto; min-width: 0; }');
     expect(css).toContain("@media (max-width: 720px) { .sip-page .sip-f-h .sip-box { width: 168px; } }");
+  });
+});
+
+describe("task #631 H6, H7: the home page's example scores", () => {
+  const markup = read("landing/GoLiveMarkup.tsx"), css = read("landing/golive.css");
+  it("H7: the trend alignment's mark leads its verdict, not alone at the right of the heading", () => {
+    expect(markup).toContain('<span className="nx-pn">Trend alignment<small>Short against long</small></span></div><p className="nx-al-b"><i className="nx-dia" aria-hidden="true"></i>Bounce in a downtrend</p>');
+    expect(css).toContain(".lp-sh2 .nx-al-b { display: flex; align-items: center; gap: 10px; }");
+  });
+  it("H6: a fact's last word does not wrap alone", () => {
+    expect(css).toContain(".lp-sh2 .nx-facts dd { text-wrap: pretty; }");
   });
 });
