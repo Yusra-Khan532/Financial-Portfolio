@@ -1,3 +1,5 @@
+import { useFeature } from "../lib/features";
+import { BasketAlertsNote } from "../p1/baskets/BasketLog";
 import { PageHeader } from "../components/PageHeader";
 import { CoLogo } from "../components/CoLogo";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -122,7 +124,8 @@ export function AlertsPage() {
   const [params] = useSearchParams();
   const { data } = useUniverse(DEMO);   // the company list is only needed by the demo (no server to ask)
   const rows = data?.rows || [];
-  const { alerts, limit, loading, error, patch, remove } = useAlerts(rows);
+  const { alerts, limit, basketAlerts, loading, error, patch, remove } = useAlerts(rows);
+  const basketN = useFeature("p1_baskets_log") ? basketAlerts : 0;   // task #621 part F: a saved basket's alert counts as one of the plan's alerts
   const { items, unread, markRead, clear } = useNotices();
   const { lists } = useAlertLists(alerts.some((a) => !!a.list));
   const listLabel = (ref?: string | null) => lists.find((l) => l.ref === ref)?.label;
@@ -138,7 +141,7 @@ export function AlertsPage() {
   const counts = useMemo(() => ({ all: alerts.length, active: alerts.filter((a) => a.status === "active").length, paused: alerts.filter((a) => a.status === "paused").length, done: alerts.filter((a) => a.status === "done").length }), [alerts]);
   const week = items.filter((n) => Date.now() - new Date(n.createdAt).getTime() < 7 * 86_400_000).length;
   const shown = alerts.filter((a) => (f === "all" || a.status === f) && (!q.trim() || a.symbol.includes(q.trim().toUpperCase()) || a.label.toLowerCase().includes(q.trim().toLowerCase())));
-  const used = counts.active + counts.paused;
+  const used = counts.active + counts.paused + basketN;
   const fail = (e: unknown) => toast((e as { body?: { detail?: string } })?.body?.detail || "That did not work. Please try again.");
 
   if (!user && !DEMO) {
@@ -154,7 +157,7 @@ export function AlertsPage() {
       <PageHeader plan="free" title="Alerts" art="calendar" links={["/watchlist", "/holdings", "/results"]}
         description="Be told in the app or browser when a stock meets your price, technical, ratio, score or news rule."
         actions={<div className="alx-ha">
-          <span className="alx-used" title={`${plan[0].toUpperCase() + plan.slice(1)} plan`}><b>{used}</b> / {limit} alerts used{plan !== "gold" && used >= limit - 1 && <button className="alx-link" onClick={() => upgrade(plan === "basic" ? "silver" : "gold", "More alerts")}>Get more</button>}</span>
+          <span className="alx-used" title={`${plan[0].toUpperCase() + plan.slice(1)} plan`}><b>{used}</b> / {limit} alerts used{basketN > 0 && <BasketAlertsNote n={basketN} />}{plan !== "gold" && used >= limit - 1 && <button className="alx-link" onClick={() => upgrade(plan === "basic" ? "silver" : "gold", "More alerts")}>Get more</button>}</span>
           <button className="btn primary alx-new-btn" onClick={() => setDrawer(true)}><span aria-hidden="true">+</span> Create alert</button>
         </div>} />
 
