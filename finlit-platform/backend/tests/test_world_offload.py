@@ -110,11 +110,12 @@ def test_a_world_holiday_is_left_out_not_counted_as_no_change():
 # ------------------------------------------------------------------------------------------------ the public-logs lint
 def test_every_offload_workflow_passes_the_lint_and_one_exists():
     flows = sorted((ROOT / ".github" / "workflows").glob("offload-*.yml"))
-    assert [f.name for f in flows] == ["offload-world-betas.yml"]
+    assert [f.name for f in flows] == ["offload-factor-betas.yml", "offload-world-betas.yml"]     # Part 14a added the second
     assert lint.check_all(ROOT) == []
-    text = flows[0].read_text()
-    assert "python -m finlit.world.offload.lint" in text and "workflow_dispatch" in text and "OFFLOAD_SECRET: ${{ secrets.OFFLOAD_SECRET }}" in text
-    assert tasks.TASKS["world-betas"].workflow == flows[0].name
+    for f in flows:
+        text = f.read_text()
+        assert "python -m finlit.world.offload.lint" in text and "workflow_dispatch" in text and "OFFLOAD_SECRET: ${{ secrets.OFFLOAD_SECRET }}" in text
+    assert tasks.TASKS["world-betas"].workflow == flows[1].name and tasks.TASKS["factor-betas"].workflow == flows[0].name
 
 
 GOOD = (ROOT / ".github" / "workflows" / "offload-world-betas.yml").read_text()
@@ -459,7 +460,7 @@ class FakeGitHub:
 async def test_no_key_is_reported_cleanly_and_the_server_runs_the_reduced_version(store, monkeypatch):  # noqa: F811
     await seed(store)
     monkeypatch.setitem(tasks.TASKS, "world-betas", replace(tasks.TASKS["world-betas"], fallback_limit=2))
-    res = await dispatch.run(store, now=NIGHT, env={"OFFLOAD_SECRET": KEY})
+    res = await dispatch.run(store, now=NIGHT, env={"OFFLOAD_SECRET": KEY}, job="offload-dispatch")
     t = res["tasks"]["world-betas"]
     assert res["status"] == "partial" and t["sent"] is False and t["why"].startswith("no-key: OFFLOAD_GH_TOKEN is not set")
     assert "no-key" in res["error"] and "the server computed" in res["error"]
@@ -476,7 +477,7 @@ async def test_no_key_is_reported_cleanly_and_the_server_runs_the_reduced_versio
     assert "token" not in json.dumps(body).lower() and "secret" not in json.dumps(body).lower()
     assert "OFFLOAD_GH_TOKEN" in (await ledger.alerts(store.pool, NIGHT + timedelta(minutes=5)))[0][2]
     # the next run of the job the same night: nothing more to do
-    res = await dispatch.run(store, now=NIGHT + timedelta(minutes=30), env={"OFFLOAD_SECRET": KEY})
+    res = await dispatch.run(store, now=NIGHT + timedelta(minutes=30), env={"OFFLOAD_SECRET": KEY}, job="offload-dispatch")
     assert res["tasks"]["world-betas"]["action"] == "wait" and res["status"] == "ok"
     # no secret either: the same clean reason names it
     assert (await dispatch.send(tasks.TASKS["world-betas"], "github-1-abcdef", {"OFFLOAD_GH_TOKEN": "t"})).startswith("no-key: OFFLOAD_SECRET")
@@ -494,7 +495,7 @@ async def test_dispatch_calls_workflow_dispatch_with_the_run_id_and_a_missed_dea
     gh = FakeGitHub(204)
     env = {"OFFLOAD_SECRET": KEY, "OFFLOAD_GH_TOKEN": "ghp_test"}
     async with gh.transport() as cl:
-        res = await dispatch.run(store, now=now, env=env, client=cl)
+        res = await dispatch.run(store, now=now, env=env, client=cl, job="offload-dispatch")
     t = res["tasks"]["world-betas"]
     assert res["status"] == "ok" and t["action"] == "dispatch" and t["sent"] is True
     url, headers, body = gh.calls[0]
@@ -504,9 +505,9 @@ async def test_dispatch_calls_workflow_dispatch_with_the_run_id_and_a_missed_dea
     assert row["status"] == "dispatched" and row["deadline_at"] - row["dispatched_at"] == timedelta(minutes=180)
     # within the deadline: left alone (no second dispatch)
     async with gh.transport() as cl:
-        assert (await dispatch.run(store, now=now + timedelta(minutes=30), env=env, client=cl))["tasks"]["world-betas"]["action"] == "outstanding"
+        assert (await dispatch.run(store, now=now + timedelta(minutes=30), env=env, client=cl, job="offload-dispatch"))["tasks"]["world-betas"]["action"] == "outstanding"
     # after the deadline with no results: expired, and the reduced version runs on the server
-    res = await dispatch.run(store, now=now + timedelta(minutes=181), env=env)
+    res = await dispatch.run(store, now=now + timedelta(minutes=181), env=env, job="offload-dispatch")
     t2 = res["tasks"]["world-betas"]
     assert t2["expired"] == [t["runId"]] and t2["action"] == "fallback" and t2["fallback"]["status"] == "stored" and res["status"] == "partial"
     assert (await ledger_row(store, t["runId"]))["status"] == "expired"
@@ -514,14 +515,14 @@ async def test_dispatch_calls_workflow_dispatch_with_the_run_id_and_a_missed_dea
     # the next job runs that night and the day after: the runner is not sent again, the reduced version is not recomputed
     for later in (211, 241, 600, 900):
         async with gh.transport() as cl:
-            r = await dispatch.run(store, now=now + timedelta(minutes=later), env=env, client=cl)
+            r = await dispatch.run(store, now=now + timedelta(minutes=later), env=env, client=cl, job="offload-dispatch")
         assert r["tasks"]["world-betas"]["action"] == "wait" and r["status"] == "ok", later
     assert len(gh.calls) == 1
     # GitHub refusing the token: not sent, with the reason, and the fallback
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM offload_runs")
     async with FakeGitHub(401).transport() as cl:
-        res = await dispatch.run(store, now=now, env=env, client=cl)
+        res = await dispatch.run(store, now=now, env=env, client=cl, job="offload-dispatch")
     assert "HTTP 401" in res["tasks"]["world-betas"]["why"] and res["tasks"]["world-betas"]["fallback"]["status"] == "stored"
 
 
@@ -533,7 +534,7 @@ async def test_offloaded_tasks_appear_in_jobs_status_with_freshness_and_alerts(o
     now = datetime.now(timezone.utc)
     body = await jobs_status.build(store, store.redis, now, {})
     row = {j["name"]: j for j in body["jobs"]}["world-betas"]
-    assert row["class"] == "offload" and row["runner"] == "github" and row["offloaded"] and body["offloaded"] == ["world-betas"]
+    assert row["class"] == "offload" and row["runner"] == "github" and row["offloaded"] and body["offloaded"] == ["world-betas", "factor-betas"]
     assert row["state"] == "idle" and "first run" in row["reason"] and not row["overdue"] and "world-betas" not in body["overdue"]
     assert {j["name"] for j in body["jobs"]} >= {"offload-dispatch", "world-sources"}
     async with http(oapp) as c:
