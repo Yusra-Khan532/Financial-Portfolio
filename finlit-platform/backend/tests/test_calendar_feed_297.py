@@ -28,7 +28,7 @@ def test_ipo_days_and_results_become_all_day_events_with_stable_ids():
     assert "DTSTART;VALUE=DATE:20261124" in evs[0] and "DTEND;VALUE=DATE:20261125" in evs[0] and "UID:ipo-7-open@finlit" in evs[0]
     desc = next(x for x in evs[0] if x.startswith("DESCRIPTION:"))
     assert "Price band ₹95 to ₹100" in desc and "Lot 1200 shares" in desc and "Issue size ₹52 cr" in desc and "not investment advice" in desc
-    assert "URL:https://finlitventures.com/ipo/7" in evs[0]
+    assert "URL:https://finlitventures.com/ipo?open=7" in evs[0]    # task #631 IP1: the IPOs page with its Details, not /ipo/7 (a report id)
     res = cf.result_events([{"symbol": "INFY", "company": "Infosys Ltd", "item_date": date(2026, 12, 10)}] * 2, "https://finlitventures.com", STAMP)
     assert len(res) == 1 and "SUMMARY:Results: Infosys" in res[0] and "UID:result-INFY-20261210@finlit" in res[0]
     cal = cf.calendar(evs + res)
