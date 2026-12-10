@@ -5,7 +5,9 @@
 // It describes; it never advises: no buy, sell, hold, switch, target or "best" anywhere in this file.
 import { displayName } from "./displayName";
 import { nf } from "./format";
-import type { Holding, Portfolio } from "../holdings/types";
+import type { Holding, Portfolio } from "../holdings/types";/** Task #624 (MF-21): the least gap, in percentage points, between a fund's biggest fall and its similar funds' median for either to be flagged. */
+export const FALL_GAP_PP = 0.5;
+
 
 // ------------------------------------------------------------------------------------------------ numbers as text
 
@@ -231,9 +233,14 @@ export function glancePoints(g: GlanceIn): GlancePoint[] {
     else if (rel < -0.1) watch.push({ go: "cost", tone: "watch", title: "Costs more", text: `${nf(g.ter, 2)}% a year, median of similar ${plan} ${nf(g.terMedian, 2)}%`, weight: -rel * 10 });
   }
   if (g.fall != null && g.fallMedian != null && g.fallMedian < 0 && g.downCapture == null) {
-    const rel = g.fall / g.fallMedian;
-    if (rel < 0.8) good.push({ go: "risk", tone: "good", title: "Smaller falls", text: `Biggest month-end fall ${pctU(g.fall, 1)}, similar median ${pctU(g.fallMedian, 1)}`, weight: (1 - rel) * 10 });
-    else if (rel > 1.2) watch.push({ go: "risk", tone: "watch", title: "Deeper falls", text: `Biggest month-end fall ${pctU(g.fall, 1)}, similar median ${pctU(g.fallMedian, 1)}`, weight: (rel - 1) * 10 });
+    // task #624 (the Mutual funds QA audit, MF-21): a fall is "deeper" or "smaller" only when it differs by at least half a percentage point as well as
+    // by a fifth (an arbitrage fund's -0.13% against a median -0.08% is 1.6 times but no real difference, and both read "-0.1%"); when one decimal
+    // would show the two as equal, two are shown
+    const rel = g.fall / g.fallMedian, gap = Math.abs(g.fall - g.fallMedian) >= FALL_GAP_PP;
+    const dp = pctU(g.fall, 1) === pctU(g.fallMedian, 1) ? 2 : 1;
+    const text = `Biggest month-end fall ${pctU(g.fall, dp)}, similar median ${pctU(g.fallMedian, dp)}`;
+    if (rel < 0.8 && gap) good.push({ go: "risk", tone: "good", title: "Smaller falls", text, weight: (1 - rel) * 10 });
+    else if (rel > 1.2 && gap) watch.push({ go: "risk", tone: "watch", title: "Deeper falls", text, weight: (rel - 1) * 10 });
   }
   const long = g.r5 != null && g.r5Median != null ? { v: g.r5, m: g.r5Median, y: 5 } : g.r3 != null && g.r3Median != null ? { v: g.r3, m: g.r3Median, y: 3 } : null;
   if (long) {

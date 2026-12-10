@@ -9,7 +9,7 @@ import {
   type ColDef, type ColId, type FundRow, type ListQuery, type PeerStats, type SortKey,
 } from "../lib/mf";
 import { dateIN } from "../lib/format";
-import { Fig, PlanChip } from "./Bits";
+import { Fig, PlanChip, planWords } from "./Bits";
 import { tintOf } from "../lib/mfSummary";
 import { useUI } from "../lib/ui";
 import { useScores, type ScoreItem } from "../lib/mfScore";
@@ -203,10 +203,10 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
                 <span className="mf-namein">
                 <span className="mf-rowacts">{/* task #375: the compare tick and, under it, the wishlist star */}
                 <label className="mf-pickbox" title={picked.includes(r.code) ? "Remove from comparison" : "Add to comparison"}>
-                  <input type="checkbox" checked={picked.includes(r.code)} onChange={() => onPick(r.code, r.name)} aria-label={`Compare ${r.name}`} />
+                  <input type="checkbox" checked={picked.includes(r.code)} onChange={() => onPick(r.code, `${displayName(r.name)} · ${planWords(r.plan, r.option, r.category)}`)} aria-label={`Compare ${displayName(r.name)}, ${planWords(r.plan, r.option, r.category)}`} />
                 </label>
                   {wish && <button type="button" className="mf-wish" aria-pressed={wish.has(r.code)} onClick={() => wish.toggle(r.code, r.name)}
-                    aria-label={wish.has(r.code) ? `Remove ${r.name} from your wishlist` : `Add ${r.name} to your wishlist`} title={wish.has(r.code) ? "In your wishlist: press to remove" : "Add to your wishlist"}>
+                    aria-label={`${wish.has(r.code) ? "Remove" : "Add"} ${displayName(r.name)}, ${planWords(r.plan, r.option, r.category)}, ${wish.has(r.code) ? "from" : "to"} your wishlist`} title={wish.has(r.code) ? "In your wishlist: press to remove" : "Add to your wishlist"}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" /></svg></button>}
                 </span>
                 <span className="mf-nm">
