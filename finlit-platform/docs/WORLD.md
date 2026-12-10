@@ -46,7 +46,7 @@ Rules every part obeys:
 | 10 | Story impact cards v1 (rule-based): "how this reaches India" | M | 1a | 4, 9 | **Done** (task #592) |
 | 11 | India pre-open brief and evening wrap | M | 1b | 1, 6, 8, 10, 25 | To do |
 | 12 | Quality harness, gold set and freshness monitoring | M | 1b | 3, 10, 24 | To do |
-| 13 | Company exposure data layer (13a, 13b) | L | 2 | 2, 23, 24 | **Done** 13a (task #589); 13b to do |
+| 13 | Company exposure data layer (13a, 13b) | L | 2 | 2, 23, 24 | **Done** 13a (task #589), 13b (task #638) |
 | 14 | Factor statistics: betas, analogs, event studies (14a, 14b) | L | 2 | 1, 24, 26 | **Done** (task #590: 14a, the betas; 14b, analogs and event studies, is next) |
 | 15 | Impact engine v2: classification, linking, gated reasoning | L | 2 | 10, 12, 13, 14, 23 | To do |
 | 16 | Wording hardening and release flags | S | 2 | 0, 15 | To do |
@@ -136,6 +136,10 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D74 | The job and its inputs (Part 10) | `world-tag` (`refresh-world-tag --max-minutes 2`, every 10 minutes, light, limit 5 minutes): the stories of the last 7 days whose version moved since they were last read, or that older rules read, newest first, at most 600 a run, 50 to a batch, each batch rewritten in `story_drivers` (migration 203) in one transaction with what matched; `news_stories.tagged_version`, `tagged_rules` and `tagged_at` say what read them. The rules' version is their date and a hash of every rule, weight and theme, so any edit reads the open stories again. GDELT's theme counts (only the themes the drivers name) and places are kept on each GDELT media item by `world/media.py` `gkg_tags`, so no second download. No outside request and no AI: the zero-budget plan's rule-only tagger | 4, 5, 10 |
 | D75 | What the card shows (Part 10) | "How this reaches India": for each matched driver, its name (linked to its library card), how strong the match is (strong, clear, some) and "Matched because" (the headline words, the names, GDELT's themes or the publisher, at most six each), then each channel and the NSE sectors, industries and basic industries Part 9's rules name, with the rule's line, why, caveat, strength, listed-company count and Sector Pulse link. The names of the companies classified in a sector (company_classification, largest by market value first, at most 8) are shown to signed-in members only; a visitor reads the count and a sign-in note. Part 9's company notes are never shown here, so the card carries no company-level direction. Nothing matched: "No India link found" with the reason; not read yet: "Not read yet". Always the caveats (the rules can miss or misread; each line reads for the driver's rise; the reverse note), the as-of (when the rules read it and their version) and the library's disclaimer. One reusable component, `components/world/ImpactCard.tsx` (a story id or the payload), for Parts 6, 11, 17 and 18 | 6, 10, 11, 17, 18 |
 | D76 | Who sees it and how it is served (Part 10) | `GET /api/world/stories/{id}/impact` is gated like the driver library (D44): 403 `desk_closed` for everyone but administrators until the owner turns the `world_desk` switch on; 404 for an unknown story or one whose lead is a held-back tip. Cached in Redis for a minute under the tag job's generation and the reader's signed-in state; `Cache-Control: private, max-age=60` once the desk is open, `private, no-store` for an administrator before; `Vary: Cookie`. Shown today under each story of "Stories in the news" on `/world/sources` behind "How this reaches India", asked only when opened | 6, 9, 10 |
+| D81 | The extraction job and its rhythm (Part 13b) | `exposure-extract` (`exposure-extract --max-minutes 10`, light, priority 27, limit 15 minutes, 150 MB, SLA 96 h) every 30 minutes on weekday nights only (time rule `WEEKDAY_NIGHTS`, as impact-stats: Monday to Friday, 23:00 to 03:30 IST; the sector job keeps the mornings and the weekend nights). It reads the annual reports FinLit already stores (`document_pages`, kind "Annual report", filled by doc-history for the 500 largest companies: the two newest reports, the first 120 pages of each): first each report stored in the last 30 days, newest first, so a new report is read within a month; then the rest by market value (`listing_quotes.market_cap`), largest first. At most 40 reports a run, no new report after 10 minutes. It never stops: a used-up free quota, a provider with no key or no model id, or a rate limit makes the run stop and wait for the next window (run status `waiting`, the job's own status ok), never a failed run. No offload runner exists for extraction (Part 24 has none), and the status says so | Part 13b |
+| D82 | Page pre-selection and units (Part 13b) | No model chooses the pages. Each page is scored for the eight types by cue phrases (`world/exposure_extract.py` CUES: a key phrase of the disclosure itself, 8 points; a strong phrase, 3; up to 3 weak words, 1 each; whole words only), times 1.5 for a table of figures (at least 12 numbers, a year heading and a unit) and 0.3 for a table of contents. The best 2 pages of each type are taken round-robin (each type's best page first), at most 12 pages and 60,000 characters (6,000 a page). The chosen pages, their score, types and cues are stored with the pass (`exposure_extract_reports.selection`) and shown to the reviewer as "Chosen for ...". The cues come from the standards and forms (Ind AS 108 entity-wide and major-customer disclosures, the BRSR's export share, Schedule III / CARO imported and indigenous materials and CIF value of imports, Ind AS 107 currency risk, US FDA, ECB and foreign-currency loans, DPCO/NLEM and pass-through) and were tuned on the evaluation set (D84): 25 of the 27 pages its figures are on are chosen. A figure is stored in the unit the page prints, never converted: two units are added (`inr_mn` ₹ million, `inr_lakh` ₹ lakh; migration 205 widens the unit check) and money metrics take ₹ crore, ₹ million, ₹ lakh or US$ million; a new customer metric, revenue from the largest customer (Ind AS 108 para 34) | Part 13b |
+| D83 | The router call, the quote rules and idempotence (Part 13b) | One call per report through Part 23's router, task `extract` (seeded order: Gemini's light model, Workers AI, Groq), JSON only, temperature 0, at most 2,000 tokens out; the pages are sent inside `<page n="N">` tags that a page cannot close. The answer must match a strict schema (each figure: type, metric, value, unit, fy, page, quote of 8 to 600 characters, confidence; optional statement; and the types not disclosed); a failed answer moves to the next provider once (the router's rule), then the pass is `failed` and asked again after a day, three times in all. The extraction takes only spare calls: a provider with a quarter of its day or less left (after the brief's reserve) is passed over (`ExtractRouter`). Each figure is then judged by Part 13a's quote check on the page it names: a quote not on that page (or a page not sent, or a year other than the report's or the one before, or a figure that fails 13a's checks) is rejected and logged with the reason in `exposure_extract_items`; a figure not written in its quote is held: stored waiting with a note "Held: ... Check the working"; the rest is proposed. Proposed and held figures go into `company_exposure` as waiting rows (extracted_by "AI extraction: " + the provider's label, with the confidence) and never become facts until an administrator accepts them (D61/D63). A pass is keyed by (report link, SHA-256 of the chosen pages' text, prompt version, rule version): the same pages are never sent twice for the same versions; a report stored again with the same text is not sent again, and one with new text is. Each run, pass and figure is recorded with the provider, calls, tokens (the provider's own count, else characters / 4, marked estimated) and the outcome | Part 13b |
+| D84 | The hand-checked evaluation set (Part 13b) | `backend/tests/fixtures/world/exposure_eval/`: 16 real annual reports of FY25 (NSE's own archive, read with pypdf as the server reads them), 44 figures hand-checked against the pages in 14 of them (exports, forex earnings, revenue within and outside India, revenue from the largest customer, in %, ₹ crore, ₹ million and ₹ lakh) and 2 with none of the figures asked, 16 types marked not disclosed; each with its page and exact quote. Only the pages needed are kept (the figures' pages and the pages the selection reads). The harness (`exposure_extract.evaluate`) runs selection, prompt, judging and scoring without the database: accuracy on the figures kept (proposed or held) and on the proposed alone, recall, and correct rejection of what is not disclosed. The plan's 50 companies and its 95% bar are measured with a live provider key, which the owner sets; until then the tests prove the pipeline with a stubbed model | Part 13b |
 
 ## Part 0: what is in place
 
@@ -603,7 +607,7 @@ guarded upload route. The runner never connects to the database and never sees a
 
 ## Part 13: what is in place
 
-13a, the data layer, is in place; 13b, reading the figures out of annual reports with the AI router, is next.
+13a, the data layer, is in place; 13b, reading the figures out of annual reports with the AI router, is in place too ("Part 13b: what is in place" below).
 
 - **The tables**: migration 200 (`backend/finlit/migrations/200_company_exposure.sql`) adds `company_exposure` (D61: one row per company
   figure or industry default, with its basis, source address, page, quoted text, quote check, note, extractor and time, confidence, reviewer
@@ -631,16 +635,56 @@ guarded upload route. The runner never connects to the database and never sees a
 - **The Stress Lab** (D64): `finlit_technicals/stress.py` `lookup(company=...)`, `finlit/stress/service.py` and `stress/page.py`'s source
   labels. This closes the Stress Lab's 50-company to-do in the code: the 50 rows are now entered as quoted figures in the Console, and the
   older CSV loader (`docs/stress/README.md`) still works for the table's company rows.
-- **No new job** (13b adds `exposure-extract`). No member page yet: the figures reach members through the Stress Lab now and through
+- **No new job in 13a** (13b adds `exposure-extract`). No member page yet: the figures reach members through the Stress Lab now and through
   Part 18's global links later.
-- **Not yet (13b)**: reading the figures out of each stored annual report through the AI router (Part 23) on GitHub Actions or Kaggle
-  (Part 24), into the same waiting queue with the extractor's name and confidence; the hand-checked accuracy set of 50 companies (Part 12's
-  gold set) and the extraction score against it; US FDA site status from the agency's own lists.
+- **Not yet**: US FDA site status from the agency's own lists. Reading the figures out of the stored annual reports is 13b (below).
 - **Proof**: `backend/tests/test_world_exposure.py` (the catalogue and its wording; the defaults equal the Stress Lab's lookup for every
   sector, industry and basic industry; the quote and figure checks; the Stress Lab hook; the seed once and its changes; propose, accept,
   correct, reject and replace with the change rows and audit entries; the database's own refusals; the Stress Lab reads accepted figures; the
   route's gate and cache; the Console routes), `frontend/src/components/admin/ExposureAdmin.test.tsx`; `docs/tasks/589-checklist.md` and
   `docs/tasks/589-shots/`.
+
+## Part 13b: what is in place
+
+Task #638, decisions D81-D84. Cited extraction: figures read out of the annual reports FinLit stores, each with its page and exact quote, into
+Part 13a's waiting queue. Nothing becomes a company fact without an administrator.
+
+- **The job** `exposure-extract` (D81; docs/JOBS.md): weekday nights, every 30 minutes, new reports within a month, then the largest companies.
+  `python -m finlit.worker exposure-extract --max-minutes 10 [--limit 40] [--symbol SYM]` (`--symbol` reads one company's reports only).
+- **The code**: `backend/finlit/world/exposure_extract.py`: page pre-selection (D82), the prompt and strict schema, the quote judge, the
+  spare-call router (`ExtractRouter`), the queue, one report's pass, the run, the Console status, and the evaluation harness (D84).
+  `ai/clients.py` now reads each provider's token counts (`Reply.usage`) and `ai/router.py` returns them (`Result.tokens`).
+- **The tables** (migration 205, `migrations/205_exposure_extract.sql`): `exposure_extract_runs` (each run: status ok / waiting / failed, the
+  wait's reason, reports read and sent, calls, tokens, proposed, held, rejected, duplicates, providers, prompt and rule versions),
+  `exposure_extract_reports` (each report pass: link, symbol, year, the stored copy's time and page count, the chosen pages' hash, pages and
+  why each was chosen, state done / no_pages / failed, attempts, provider, calls, tokens, the outcomes and the types the answer says are not
+  disclosed; unique on link, hash, prompt and rule version) and `exposure_extract_items` (each figure the model gave, with its outcome and
+  reason, and the waiting row it became). The unit check of `company_exposure` takes `inr_mn` and `inr_lakh`.
+- **Route**: `GET /api/world/admin/exposure/extraction` (administrators): the last run and the last 10, the totals of the current versions
+  (reports read, figures proposed, held, rejected, duplicates, accepted and rejected by a reviewer, waiting), the reasons figures were
+  rejected, the reports still to read (new and older), each provider serving extraction (state, calls used and left today, the spare floor,
+  extraction calls today, its reset, its key names with set or not set; never a value), the window and whether it is open, and the offload
+  line. The queue's rows (`GET /api/world/admin/exposure`) carry `extraction` for a figure the job added: provider, run, held, and why its
+  page was chosen.
+- **Console > Company exposure**: each waiting extracted figure shows who added it ("AI extraction: " and the provider), its run, held or
+  not, "Page N: Chosen for ..." and the quote marked in the text around it on the stored page (13a's view); the block "Extraction from
+  annual reports" shows the last run, the totals, the reports to read and each provider's free calls with its key names.
+- **Keys** (owner steps; names only, values only in `/opt/finlit/.env.aws`): `WORLD_GEMINI_API_KEY` (Gemini's light model, first),
+  `CLOUDFLARE_AI_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (Workers AI, second), `GROQ_API_KEY` (Groq, third); each provider's model id in Console >
+  AI quotas. Listed in `deploy/aws/.env.aws.example`. With none set, every run waits and says which key is not set.
+- **The evaluation set** (D84): 16 real reports, 44 hand-checked figures in 14 companies, 2 companies with none. With a model that copies
+  the hand-checked figures exactly, the pipeline keeps 41 of the 44 (the 3 others are on pages the selection does not send) at 100%
+  accuracy and rejects every type not disclosed; a careless model's wrong page, invented quote and misread figure are rejected or held.
+- **Open**: (1) the live score: the plan's 50 companies and its 95% bar need a provider key on the server, then `evaluate` with the router
+  (the set has 16 reports today); (2) **18 of the 44 hand-checked figures sit after page 120** (mostly the segment notes of the financial
+  statements, Ind AS 108), and doc-history keeps the first 120 pages of a report, so the job cannot read them until more pages are stored;
+  (3) the selection misses 2 of 27 fact pages (a directors' report line in ₹ lakh and an MD&A sentence); (4) no offload runner for
+  extraction (Part 24), so a used-up quota waits for the next weekday night.
+- **Proof**: `backend/tests/test_world_exposure_extract.py` (selection on the real pages; every quote on its page; the judge's outcomes; the
+  harness with stubbed models; end to end through the router into the queue with runs, pages, provider, tokens and outcomes; idempotence;
+  a used quota, a rest, no key and a minute cap as waits; a failed answer retried after a day, three times; the spare floor; the Console
+  routes; the job, the migration, the key names and the wording), `frontend/src/components/admin/ExposureAdmin.test.tsx`;
+  `docs/tasks/638-checklist.md` and `docs/tasks/638-shots/`.
 
 ## Part 14: what is in place
 

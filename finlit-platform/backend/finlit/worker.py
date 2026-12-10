@@ -1334,6 +1334,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_is = sub.add_parser("impact-stats", help="every 30 minutes on weekday nights: Global Desk factor statistics (Part 14a); sends the factor-betas task to GitHub Actions (workflow_dispatch), expires a run past its deadline and, when the runner did not deliver, computes the 35 sectors and the 100 largest companies on the server (world/offload/factors.py; docs/WORLD.md Part 14)")
     p_is.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
     p_is.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the night too), or run the reduced version on the server now")
+    p_xe = sub.add_parser("exposure-extract", help="every 30 minutes on weekday nights: Global Desk cited extraction (Part 13b); reads stored annual reports (each new one within a month, then the 500 largest companies), chooses pages by keyword and table cues, asks the AI router's extract task for figures with exact quotes and keeps only quote-checked figures as waiting rows for review (world/exposure_extract.py; docs/WORLD.md Part 13b)")
+    p_xe.add_argument("--max-minutes", type=float, default=10.0, help="no new report after this long")
+    p_xe.add_argument("--limit", type=int, default=40, help="at most this many reports a run")
+    p_xe.add_argument("--symbol", action="append", default=None, help="read only this company's reports (may be given more than once)")
     p_gc = sub.add_parser("refresh-global-cues", help="twice a day: the Trading Lab's Global cues series from their publishers' own free files (Federal Reserve Board H.15 US yields, the US Treasury's file only when the Board does not give them, New York Fed EFFR, Federal Reserve Board H.10 dollar index and EUR/JPY/CNY, EIA WTI and Brent; FRED only as the last fallback; lab/global_cues.py)")
     p_gc.add_argument("--max-minutes", type=float, default=2.0, help="the whole run's deadline: nothing more is asked after this long, what came is saved (each request has 15 s)")
     p_wm = sub.add_parser("refresh-world-markets", help="every hour: the Global Desk's world data store (world_quotes_daily): the official series not fetched in the last 3 hours (world/series.py), the FBIL rupee and the market feeds (FRED index series, Twelve Data, EODHD; world/quotes.py) not fetched in the last 45 minutes, each day under its register source (world/markets.py; docs/WORLD.md Part 1)")
@@ -1797,6 +1801,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print({k: v for k, v in result.items() if k != "tasks"}, {n: t.get("action") for n, t in (result.get("tasks") or {}).items()})
             return 0 if result["status"] == "ok" else PARTIAL_EXIT if result["status"] == "partial" else 1
+        if args.cmd == "exposure-extract":
+            from .world import exposure_extract
+            from .mf import record_run
+            try:
+                result = await exposure_extract.run(store, max_minutes=args.max_minutes, limit=args.limit, only=args.symbol)
+            except Exception as e:      # the database itself: a provider failing or a used-up quota is recorded per report, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] == "ok" else 1
         if args.cmd == "refresh-global-cues":
             from .lab import global_cues
             from .mf import record_run
