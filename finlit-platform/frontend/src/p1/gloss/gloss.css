@@ -1,0 +1,16 @@
+/* Task #621, pack 06 (Glossary parts): Where to find it on FinLit and Worked example on a term card. Only .p1- classes inside .p1-root
+   (the packs' COMMON-RULES); colours and sizes from the site's tokens, so light and dark follow the theme. */
+.p1-root[data-p1="gloss"] { display: grid; gap: 10px; margin-top: 10px; }
+.p1-root .p1-gp { border: 1.5px solid color-mix(in srgb, var(--gold) 45%, var(--border)); border-radius: var(--r-ctl); padding: 10px 12px; min-width: 0; }
+.p1-root .p1-gk { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font: 700 var(--fs-12) var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.p1-root .p1-gp ul, .p1-root .p1-gp ol { margin: 4px 0 0; padding-left: 20px; font-size: var(--fs-14); line-height: 1.6; color: var(--text); }
+.p1-root .p1-gp li { overflow-wrap: anywhere; }
+.p1-root .p1-gp li + li { margin-top: 2px; }
+.p1-root .p1-gc { font: 600 var(--fs-13)/1.3 var(--mono, ui-monospace, monospace); background: var(--s2); border-radius: var(--ui-r-mark); padding: 2px 6px; color: var(--text); white-space: nowrap; }
+.p1-root .p1-gl { font-weight: 600; color: var(--sp-info, var(--accent)); text-decoration: none; white-space: nowrap; }
+.p1-root .p1-gl:hover { text-decoration: underline; }
+.p1-root .p1-gl:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--ui-r-mark); }
+.p1-root .p1-gnote { margin: 6px 0 0; font-size: var(--fs-13); color: var(--muted); }
+@media (max-width: 760px) {
+  .p1-root .p1-gl { display: inline-block; padding: 12px 0; margin: -12px 0; }   /* a 44 px tap row on a phone, without spreading the lines */
+}
