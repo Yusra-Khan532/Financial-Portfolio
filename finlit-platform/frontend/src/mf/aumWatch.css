@@ -99,7 +99,7 @@ h1 > .mf-aw.mf-aw-h1 .mf-aw-d { width: 11px; height: 11px; }
 /* the alert: grows out of its dot (transform-origin set from the dot), sits at the right, centred below the 62px header; the cross, Esc or a scroll
    outside it shrinks it back into the dot */
 .mf-awr.flag.mf-awp { position: fixed; z-index: 75; right: 16px; top: calc(50% + 31px); width: min(800px, calc(100vw - 32px)); max-height: calc(100vh - 94px); max-height: calc(100dvh - 94px);
-  overflow: auto; overscroll-behavior: contain; margin: 0; padding: 0 20px 18px; border: 1.5px solid var(--band-lo); border-radius: 14px; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .55);
+  overflow: auto; overscroll-behavior: contain; margin: 0; padding: 0 20px 18px; border: 1.5px solid var(--band-lo); border-radius: var(--r-card); box-shadow: var(--ui-pop-shadow);
   transform: translateY(-50%) scale(.96); opacity: 0; transition: transform .24s ease, opacity .24s ease; }
 .mf-awr.flag.mf-awp.show { transform: translateY(-50%) scale(1); opacity: 1; }
 .mf-awr.flag.mf-awp.to-dock { transform: translateY(-50%) scale(.03); opacity: 0; }
@@ -113,6 +113,5 @@ h1 > .mf-aw.mf-aw-h1 .mf-aw-d { width: 11px; height: 11px; }
   /* clear of the phone's 57px bottom bar (.flh-bb) as well as the header */
   .mf-awr.flag.mf-awp { padding: 0 14px 14px; top: calc(50% + 2px - env(safe-area-inset-bottom, 0px) / 2); max-height: calc(100vh - 143px); max-height: calc(100dvh - 143px - env(safe-area-inset-bottom, 0px)); }
   .mf-awp-head { margin: 0 -14px 4px; padding: 6px 4px 4px 14px; }
-  .mf-awp-head h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
 }
 @media (prefers-reduced-motion: reduce) { .mf-aw-blink { animation: none; } .mf-awr.flag.mf-awp { transition: none; } }
