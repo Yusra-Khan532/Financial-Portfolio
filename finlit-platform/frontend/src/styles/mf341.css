@@ -151,7 +151,7 @@
 .mf-list .mf-side-b { display: grid; gap: 12px; }
 .mf-list .mf-showf { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 44px; min-height: 180px; padding: 12px 0; border: 1px solid var(--border-strong); border-radius: var(--r-card); background: var(--s1); color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer; }
 .mf-list .mf-showf span { writing-mode: vertical-rl; transform: rotate(180deg); }
-.mf-list .mf-showf svg { width: 18px; height: 18px; }
+.mf-list .mf-showf svg { width: 20px; height: 20px; --flic-w: 1.6px; }
 .mf-list .mf-showf:hover, .mf-list .mf-showf:focus-visible { border-color: var(--gold); }
 /* inside the panel: one column */
 .mf-list .mf-side .mf-ctl { padding: 0; border: 0; background: none; box-shadow: none; }

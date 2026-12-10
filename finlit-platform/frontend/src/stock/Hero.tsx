@@ -58,9 +58,9 @@ export function LayoutPick({ value, onPick, hidden }: { value: ReportLayout; onP
     <div className="lay-pick" role="group" aria-label="Layout of the top of the report" hidden={hidden || undefined}>
       <span className="lay-k">Layout</span>
       <button type="button" data-layout-pick="full" aria-pressed={value === "full"} title="The company box, then the full FinLit Prism card and the score history" onClick={() => onPick("full")}>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="6" rx="1.5" /><rect x="4" y="14" width="16" height="6" rx="1.5" /></svg>Full view</button>
+        <Icon name="table" size={16} />Full view</button>
       <button type="button" data-layout-pick="side" aria-pressed={value === "side"} title="The company box and the FinLit Prism scores side by side; the full card opens on request" onClick={() => onPick("side")}>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="16" rx="1.5" /><rect x="13" y="4" width="7" height="16" rx="1.5" /></svg>Side by side</button>
+        <Icon name="compare" size={16} />Side by side</button>
     </div>
   );
 }

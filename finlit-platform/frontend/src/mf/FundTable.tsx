@@ -9,18 +9,20 @@ import {
   type ColDef, type ColId, type FundRow, type ListQuery, type PeerStats, type SortKey,
 } from "../lib/mf";
 import { dateIN } from "../lib/format";
-import { Fig, PlanChip, planWords } from "./Bits";
+import { Fig, MetaLine, planWords } from "./Bits";
 import { tintOf } from "../lib/mfSummary";
 import { useUI } from "../lib/ui";
 import { useScores, type ScoreItem } from "../lib/mfScore";
 import { isEtfCategory, ScoreCell } from "./ScoreCell";
 import "../styles/fundRows426.css";   // task #426: the frozen Scheme column (full row height, solid, snaps to column edges while the table slides)
 import "../styles/task488.css";   // task #488: the column names stand out (strongest colour, bold, 13px, on a deeper band)
-import { AumDot } from "./AumWatch";   // task #497: the AUM watch's red dot
+import { AumDot } from "./AumWatch";   // task #497: the AUM watch's red dot (task #636: beside the name)
 import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 import "../styles/mfaudit624.css";   // task #624 (MF-10): the pinned column names
+import "../styles/mfaudit624c.css";   // task #624 part 3: the header rows (MF-11)
 
 const shortAmc = (a: string) => a.replace(/\s*mutual fund\s*$/i, "");
+import { Icon } from "../lib/icons";
 const MARK = { pass: "✓", fail: "✗", unknown: "–" } as const;
 
 /** "3/5": checks passed of those that could be worked out. Hover, focus or tap shows each check with the figures behind it. */
@@ -87,8 +89,8 @@ function cell(c: ColDef, r: FundRow, peers?: Record<string, PeerStats>, scores?:
       const when = r.aumAsOf ? dateIN(r.aumAsOf, { month: "short", year: "numeric" }) : "";
       const src = r.aumKind === "m" ? `Net assets at the end of ${when}, all plans together (fund house's portfolio file)` : `Average for the quarter to ${when}, all plans together (AMFI)`;
       const size = aumBucket(r.aum);
-      return <span className="mf-aw-cell"><span className="mf-aum" title={tipOf(src, size && `Size: ${size.label} (${size.range}); size says how big the fund is, not how good it is`)}>{aumText(r.aum)}</span>
-        {r.aumWatch && <AumDot w={r.aumWatch} />}</span>;
+      // task #636: the AUM watch's red dot moved from here to beside the fund's name
+      return <span className="mf-aum" title={tipOf(src, size && `Size: ${size.label} (${size.range}); size says how big the fund is, not how good it is`)}>{aumText(r.aum)}</span>;
     }
     case "ter": return r.ter == null
       ? <span className="mf-na" title="This plan is not in AMFI's latest expense ratio (TER) file." aria-label="No expense ratio">—</span>
@@ -127,7 +129,8 @@ function useSnapColumns(tref: React.RefObject<HTMLTableElement | null>, rows: un
     const t = tref.current, sc = t?.parentElement;
     if (!t || !sc || typeof ResizeObserver === "undefined") return;
     const fit = () => {
-      const heads = [...t.querySelectorAll<HTMLElement>("thead tr:last-child > th")];
+      // task #624 MF-11: the columns outside a group span both header rows, so every column heading is read (not only the last row's), left to right
+      const heads = [...t.querySelectorAll<HTMLElement>("thead th[scope=col]")].filter((h) => h.offsetParent !== null).sort((a, b) => a.offsetLeft - b.offsetLeft);   // hidden on a phone: left out
       if (heads.length < 2) return;
       const fz = heads[0].getBoundingClientRect().width;
       sc.style.setProperty("--mf-fz", `${fz}px`);
@@ -176,6 +179,12 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
   };
   // task #542 (item 10): the scheme name and the category are left (fp-l); every other column is centred by the site's table style
   const cls = (c: ColDef) => (c.num ? "num" : "txt") + (c.id === "category" ? " fp-l" : "") + (c.group ? ` mf-retcol mf-g-${c.group}` : "") + ` mf-c-${c.id}`;
+  // one header cell: the Scheme heading (c null) or a column's; rowSpan 2 when the header has a group row and this column is outside any group
+  const head = (c: ColDef | null, rowSpan?: number) => c == null
+    ? <th key="scheme" scope="col" rowSpan={rowSpan} className="fp-l" aria-sort={sorted("name")}><button className="mf-sort" onClick={() => onSort("name")}>Scheme{q.sort === "name" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>
+    : <th key={c.id} scope="col" rowSpan={rowSpan} aria-sort={sorted(c.sort)} className={cls(c)} title={c.hint}>
+        {c.sort && !(c.id === "score" && scores.locked) ? <button className="mf-sort" aria-label={c.group ? `${COL_GROUPS[c.group]}, ${c.label}` : undefined} onClick={() => onSort(c.sort!)}>{c.label}{q.sort === c.sort && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button> : c.label}
+      </th>;
   // task #310 part E (05-phone.md, fix 6): on a phone the list shows its first 5 schemes and a Show all button; desktop shows every row
   const tref = useRef<HTMLTableElement>(null);
   useSnapColumns(tref, rows, cols);
@@ -192,15 +201,17 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
       <table className="mf-table" ref={tref}>
         <caption className="sr-only">Mutual fund schemes. Use the column buttons to sort.</caption>
         <thead>
-          {runs.some((r) => r.group) && (
-            <tr className="mf-grouprow" aria-hidden="true"><th />{runs.map((r, i) => (r.group ? <th key={i} colSpan={r.n} className={`mf-retgrp mf-g-${r.group}`}>{COL_GROUPS[r.group]}</th> : <th key={i} colSpan={r.n} />))}</tr>)}
-          <tr>
-            <th scope="col" className="fp-l" aria-sort={sorted("name")}><button className="mf-sort" onClick={() => onSort("name")}>Scheme{q.sort === "name" && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button></th>
-            {defs.map((c) => (
-              <th key={c.id} scope="col" aria-sort={sorted(c.sort)} className={cls(c)} title={c.hint}>
-                {c.sort && !(c.id === "score" && scores.locked) ? <button className="mf-sort" aria-label={c.group ? `${COL_GROUPS[c.group]}, ${c.label}` : undefined} onClick={() => onSort(c.sort!)}>{c.label}{q.sort === c.sort && <i aria-hidden="true">{q.dir === "asc" ? "▲" : "▼"}</i>}</button> : c.label}
-              </th>))}
-          </tr>
+          {/* task #624 MF-11: the group heading ("Returns") sits only over its own columns; Scheme and every column outside a group span both rows, so
+              there is no empty band above them (it read as a broken row while "Returns" was off to the side) */}
+          {runs.some((r) => r.group) ? <>
+            <tr className="mf-grouprow mf-g2">
+              {head(null, 2)}
+              {runs.map((r, i, all) => { const start = all.slice(0, i).reduce((n, x) => n + x.n, 0); return r.group
+                ? <th key={"g" + i} colSpan={r.n} scope="colgroup" aria-hidden="true" className={`mf-retgrp mf-g-${r.group}`}><span className="mf-retgrp-t">{COL_GROUPS[r.group]}</span></th>
+                : defs.slice(start, start + r.n).map((c) => head(c, 2)); })}
+            </tr>
+            <tr className="mf-sub">{defs.filter((c) => c.group).map((c) => head(c))}</tr>
+          </> : <tr>{head(null)}{defs.map((c) => head(c))}</tr>}
         </thead>
         <tbody>
           {shown.map((r) => (
@@ -215,12 +226,14 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
                 </label>
                   {wish && <button type="button" className="mf-wish" aria-pressed={wish.has(r.code)} onClick={() => wish.toggle(r.code, r.name)}
                     aria-label={`${wish.has(r.code) ? "Remove" : "Add"} ${rowLabel(r)}, ${wish.has(r.code) ? "from" : "to"} your wishlist`} title={wish.has(r.code) ? "In your wishlist: press to remove" : "Add to your wishlist"}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" /></svg></button>}
+                    <Icon name="star" size={16} /></button>}
                 </span>
                 <span className="mf-nm">
                   {/* task #304 (the team, 22 Nov 2026): no score chip beside the name: the Mutual Fund Score column already gives it ("2 times score") */}
-                  <Link to={`/funds/${r.code}`} title={displayName(r.name)}>{displayName(r.name)}</Link>
-                  <small><span className="mf-house">{shortAmc(r.amc)}</span><PlanChip plan={r.plan} option={r.option} category={r.category} />{!r.active && <span className="chip ghost">Stopped publishing</span>}</small>
+                  {r.aumWatch /* task #636: the blinking red dot of the AUM watch sits right after the name */
+                    ? <span className="mf-awn"><Link to={`/funds/${r.code}`} title={displayName(r.name)}>{displayName(r.name)}</Link><AumDot w={r.aumWatch} /></span>
+                    : <Link to={`/funds/${r.code}`} title={displayName(r.name)}>{displayName(r.name)}</Link>}
+                  <MetaLine house={shortAmc(r.amc)} plan={r.plan} option={r.option} category={r.category} extra={!r.active && <span className="chip ghost">Stopped publishing</span>} />
                   {r.nav != null && <small className="mf-navm">NAV <span className="mono" title={navFull(r.nav)}>{navText(r.nav)}</span></small>}
                 </span>
                 </span>

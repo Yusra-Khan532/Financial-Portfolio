@@ -9,6 +9,7 @@ import { searchStocks } from "../lib/globalSearch";
 import { NO_FILTER, facetsOf, filterNoun, filterOn, filterParts, filteredRows, hasFilterData, hiddenMatches, indexFacets, passes, passesValues, relaxed, type Facets, type HiddenHit, type Sized, type StockFilter } from "../lib/searchFilters";
 import "../styles/searchfilters.css";
 import { afterDot, capFirst } from "../lib/dots";
+import { Icon } from "../lib/icons";
 
 /** State for a picker that searches the search index: the filter, the facets of the real data, and the rows that pass (the index rows untouched while no filter is on). */
 export function useIndexFilter(enabled = true) {
@@ -76,7 +77,7 @@ export function FilterMenu({ name, value, options, open, onOpen, onPick, note, k
         onKeyDown={(e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); onOpen(true); } }}>
         <span className="sf-k">{name}</span>
         <b>{chosen ? chosen.label : value ?? "All"}</b>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        <Icon name="chevronDown" size={16} />
       </button>
       {open && (
         <div className="sf-fp">
@@ -140,7 +141,7 @@ export function SearchFilters({ facets, value, onChange, variant = "bar", count,
     return (
       <div className={`sf-panelwrap ${className || ""}`} ref={wrap} onKeyDown={(e) => { if (e.key === "Escape" && panel) { e.preventDefault(); e.stopPropagation(); setPanel(false); btn.current?.focus(); } }}>
         <button ref={btn} type="button" className={`sf-btn${on ? " on" : ""}`} aria-haspopup="dialog" aria-expanded={panel} aria-label={on ? `Filters: ${active} active. ${filterParts(value).join(", ")}` : "Filters: none active"} title={on ? `${filterParts(value).map(afterDot).join(" · ")}. Click to change.` : hasInd ? "Filter companies by sector, industry or market cap" : "Filter companies by sector or market cap"} onClick={() => setPanel((p) => !p)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg><span>Filters</span>{on && <em>{active}</em>}
+          <Icon name="filter" size={16} /><span>Filters</span>{on && <em>{active}</em>}
         </button>
         {panel && (
           <div className="sf-panel" role="dialog" aria-label="Filter companies">

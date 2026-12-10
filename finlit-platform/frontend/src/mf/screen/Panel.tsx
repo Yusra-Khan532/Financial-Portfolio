@@ -166,7 +166,7 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
     <div className="mfs-panel" ref={box}>
       <div className="mfs-find" role="search">
         <label className="sr-only" htmlFor="mfs-find-in">Find a filter</label>
-        <input id="mfs-find-in" type="search" className="mfs-find-in" placeholder="Find a filter, e.g. expense, ELSS, worst fall…" value={find} autoComplete="off"
+        <input id="mfs-find-in" type="search" className="mfs-find-in" placeholder="Find a filter, e.g. ELSS" value={find} autoComplete="off"
           onChange={(e) => setFind(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && hit) { e.preventDefault(); reveal(hit.id, true); } }} aria-describedby="mfs-find-say" />
         <p id="mfs-find-say" className="mfs-find-say" role="status">{find.trim().length >= 2 ? (hit ? <>Opened <b>{hit.title}</b>. Press Enter to go to it.</> : <>No filter matches “{find.trim()}”.</>) : null}</p>
       </div>

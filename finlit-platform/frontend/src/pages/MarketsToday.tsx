@@ -129,15 +129,20 @@ function FlowsCard() {
   );
 }
 
+/** Task #631 IP1 (UI/UX audit, 9 Dec 2026: "IPO cards on Markets open pages that say 'This IPO is not in our records'"): a card linked the IPO
+ *  calendar's own id (/ipo/128036), but the IPO report is found by its record's id (recordId, /ipo/1929). An IPO with a report opens it; one without a
+ *  report yet opens the IPOs page with its Details. */
+export const ipoHref = (i: Pick<Ipo, "id" | "recordId">): string => (i.recordId ? `/ipo/${i.recordId}` : `/ipo?open=${i.id}`);
+
 const ST: Record<string, [string, string]> = { open: ["Open now", "var(--gain)"], upcoming: ["Upcoming", "var(--gold)"], closed: ["Closed, listing soon", "var(--faint)"] };
-function IpoCards() {
+export function IpoCards() {   // exported for its test (task #631)
   const q = useIpos();
   const list = (q.data ?? []).filter((i: Ipo) => i.status === "open" || i.status === "upcoming").sort((a, b) => a.openDate.localeCompare(b.openDate)).slice(0, 8);
   if (q.isLoading) return <Loading label="Loading every IPO open or opening this week…" rows={3} />;
   if (!list.length) return <p className="mkt-why">No IPO is open or about to open right now. <Link to="/ipo">Every IPO since 2020</Link></p>;
   return (
     <div className="mkt-hs" role="list" aria-label="IPO">
-      {list.map((i) => <Link role="listitem" key={i.id} to={`/ipo/${i.id}`} className="mkt-card mkt-ipo">
+      {list.map((i) => <Link role="listitem" key={i.id} to={ipoHref(i)} className="mkt-card mkt-ipo">
         <span className="mkt-st"><i style={{ background: ST[i.status]?.[1] }} />{ST[i.status]?.[0]}</span>
         <b>{i.name.replace(/\s+(Limited|Ltd\.?)$/i, "")}</b>
         <small>{i.kind === "sme" ? "SME" : "Mainboard"} · {capFirst(dm(i.openDate))} – {dm(i.closeDate)}</small>

@@ -146,6 +146,28 @@ def _doc_hours_next(t: datetime) -> datetime:
 DOC_HOURS = TimeRule(_doc_hours, _doc_hours_next, "starts only off-peak: every night 21:30 to 08:30 IST, and all of Saturday and Sunday")
 
 
+# Global Desk Part 14a (task #590): the factor statistics are dispatched on weekday nights only, Monday to Friday from 23:00 IST until 03:30 the next
+# morning, so the sector job keeps its mornings (from 03:30) and its weekend nights (Saturday 23:00 to Monday 03:30) to itself (section 4b).
+def _weekday_nights(t: datetime) -> bool:
+    wd, hm = t.weekday(), (t.hour, t.minute)
+    return (wd <= 4 and hm >= (23, 0)) or (1 <= wd <= 5 and hm < (3, 30))
+
+
+def _weekday_nights_next(t: datetime) -> datetime:
+    if _weekday_nights(t):
+        return t
+    for k in range(8):
+        c = (t + timedelta(days=k)).replace(hour=23, minute=0, second=0, microsecond=0)
+        if c >= t and c.weekday() <= 4:
+            return c
+    return t + timedelta(days=7)
+
+
+WEEKDAY_NIGHTS = TimeRule(_weekday_nights, _weekday_nights_next,
+                          "starts only on weekday nights, Monday to Friday from 23:00 IST to 03:30 the next morning (the sector job has the mornings "
+                          "and the weekend nights)")
+
+
 @dataclass(frozen=True)
 class Job:
     name: str
@@ -273,9 +295,11 @@ LIMIT_POLICY: Dict[str, str] = {
     "world-calendar": "deadline: nothing more is asked after --max-minutes 3 (limit 6); each request has 15 s, at least 1 s apart to a host, at most 20 to a host a run, and a Nasdaq day that does not answer ends the Nasdaq step for that run; a release-window run asks one Nasdaq day (one small JSON); the full read asks 15 Nasdaq days, the three meeting pages once a week and the Cleveland Fed file (about 8 MB, of which only the last three months are decoded) once a day",
     "world-news": "deadline: no new source after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host and at least 1 s apart, at most 20 to a host a run; 12 media sources, each only when its own interval has passed (10 minutes for the ten publisher feeds, 30 for Google News, whose 16 searches go one at a time, 6 for Currents when its key is set; at least 15 minutes from 00:00 to 06:00 IST), so a run asks about 10 small feeds (an unchanged one answers 304); then linking (at most 400 items against the in-memory dictionary) and, once a day, the 30-day prune of media items in batches of 5,000",
     "world-cluster": "deadline: no summary is asked after --max-minutes 4 (limit 9); one pass over at most 3,000 unclustered items of the last 72 hours against the open stories' members, in memory (measured on 7 Dec 2026 feeds: about 600 items a day; the headline model embeds 14 headlines in 0.04 s and holds about 130 MB), then at most 6 story summaries through the AI router, each call under the router's own time limit",
+    "world-tag": "deadline: no new batch after --max-minutes 2 (limit 5); no outside request at all; at most 600 stories of the last 7 days a run (only those new or changed since they were last read, or read by an older version of the rules), 50 to a batch, each batch one read of at most 40 reports a story and one transaction; the rules are held in memory (27 drivers, the dictionary's names that carry a driver; measured on 7 Dec 2026: the 188-headline gold set in about 0.1 s)",
     "world-sources": "deadline: no new group after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host, at most 20 to a host a run; today 1 group (US yields from H.15, the Treasury second; the wire groups moved to world-wire with Part 3), about 2 small downloads, an unchanged feed answers 304",
     "world-wire": "deadline: no new source after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host and at least 1 s apart, at most 20 to a host a run; 23 official sources, each only when its own interval has passed (5 minutes for the RBI, SEBI, PIB, NSE, the Fed, ECB, BoE, BoJ and SEC, 10 to 60 for the rest; at least 15 minutes from 00:00 to 06:00 IST), so a run asks about 8 small feeds (an unchanged one answers 304) plus up to 8 PIB release pages read once each for their time; then linking (at most 400 items against the in-memory dictionary), at most 6 one-line summaries through the AI router (none when no provider is ready) and, once a day, the 180-day prune in batches of 5,000",
     "offload-dispatch": "deadline: no new task after --max-minutes 3 (limit 8); per task a few ledger reads, at most one GitHub call (20 s) and, only when the runner did not deliver, the reduced version on the server (world betas of the 100 largest companies: one export of about 25,000 closes and the arithmetic, measured in seconds)",
+    "impact-stats": "deadline: no new task after --max-minutes 3 (limit 8); a few ledger reads, at most one GitHub call (20 s) and, only when the runner did not deliver, the reduced version on the server (the 35 sectors and the 100 largest companies over 751 sessions: one export and the arithmetic; measured on 7 Dec 2026 with a production-sized store of 1,200 companies over 1,150 sessions: 7.2 s and a peak of 164 MB for the whole job process)",
     "global-cues": "deadline: nothing more is asked after --max-minutes 2 (limit 5); each request has 15 s and a publisher that does not answer is not asked again that run, so a publisher that hangs costs 15 s, not 9 x 60 s as on 28 Nov 2026 when FRED stopped answering; about 6 small downloads from the Federal Reserve Board (H.15 and H.10), New York Fed and EIA (the US Treasury's yearly yield file, 1 or 2 more, only when the Board did not give the yields; FRED only for a series no publisher gave); measured from a cloud machine on 28 Nov 2026: about 1 s, 13 s while the Board was building its file",
     "world-gauges": "deadline: nothing more is asked after --max-minutes 3 (limit 8); each request has 15 s, one request at a time per host at least 1 s apart and at most 20 a host a run; Yahoo Finance (9 small answers) every run, the ECB, Bank of England and Bank of Japan rates and IMF PortWatch and Drewry twice a day, the World Bank Pink Sheet (one 0.6 MB workbook, read-only) once a day; then six formulas over at most 400 days each from tables already held, an unchanged row not rewritten",
     "world-screen": "deadline: nothing more is asked after --max-minutes 2 (limit 5); each request has 15 s, one request at a time per host at least 1 s apart and at most 20 a host a run; every run NSE IX (2 small JSON answers) and Coinbase (2), every 10 minutes Yahoo Finance (4 spark answers of at most 20 symbols), when a trading day is missing NSE IX's report list and at most 2 bhavcopy files, every 6 hours Cboe's VIX history (one CSV) and CCIL's yields page (through the relay), weekly the World Bank (6 calls); then at most a few hundred rows written, an unchanged daily row not rewritten",
@@ -679,6 +703,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="Global Desk stories (Part 4): the wire's and the press's items of the last 72 hours grouped into one story per event "
                  "(near-duplicates, shared names, then a small headline-embedding model on the server), each story's outlets, first and last "
                  "seen and official anchor, and FinLit's own one-line summary through the AI router for at most 6 stories a run (world/cluster.py)"),
+        # Global Desk Part 10 (docs/WORLD.md D74): the story impact tags. Rules only, no outside request, so light; it follows the clusterer's pace.
+        Job("world-tag", ("refresh-world-tag", "--max-minutes", "2"), priority=26, max_runtime_min=5, weight_mb=120, interval_min=10,
+            sla=Sla("hours", 1), catchup=False, owns=("world_tags",),
+            what="Global Desk story impact tags (Part 10): the world drivers each new or changed story of the last 7 days is about, by FinLit's rules "
+                 "(headline words with their context, the names linked in its reports, GDELT's article themes, the publisher's own topic), each "
+                 "with what matched, into story_drivers for the card \"How this reaches India\" (world/impact.py)"),
         # Global Desk Part 5 (docs/WORLD.md): GDELT coverage and tone. GDELT writes a file every 15 minutes, so the job reads at that pace; a file
         # GDELT names before it is up (the translingual one is about an hour behind) is asked again next run, and a missed hour is caught up in
         # about two runs. Light: files are streamed, never held whole.
@@ -714,6 +744,16 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             sla=Sla("hours", 2), catchup=False, deploy_hold_exempt=True, honours_pause=False,
             what="Global Desk offloaded compute: sends each offloaded task (world betas of Indian companies) to GitHub Actions in the NIGHT window, "
                  "expires runs past their deadline and, when the runner did not deliver, computes the reduced version on the server (world/offload/dispatch.py)"),
+        # Global Desk Part 14a (docs/WORLD.md D65-D68, task #590): factor statistics. Like offload-dispatch it only decides and asks, for one task,
+        # factor-betas: on weekday nights it sends the task to GitHub Actions, expires a run past its deadline and, when the runner did not deliver,
+        # computes the reduced version here (the 35 sectors and the 100 largest companies). Its promise is one snapshot after each trading day.
+        # weight_mb 200: the reduced run's measured peak was 164 MB for the whole job process (7.2 s) on a production-sized store (LIMIT_POLICY).
+        Job("impact-stats", ("impact-stats", "--max-minutes", "3"), priority=26, max_runtime_min=8, weight_mb=200, interval_min=30,
+            time_rule=WEEKDAY_NIGHTS, sla=Sla("session", 16), catchup=False, deploy_hold_exempt=True, honours_pause=False,
+            what="Global Desk factor statistics (Part 14a): sends the factor-betas task (how the 35 sectors and the 500 largest companies moved with "
+                 "15 world series over 250 and 750 sessions, with Newey-West errors, R squared, sign stability, N and sample period) to GitHub Actions "
+                 "on weekday nights, expires a run past its deadline and, when the runner did not deliver, computes the sectors and the 100 largest "
+                 "companies on the server (world/offload/factors.py)"),
         Job("macro-outlook", ("refresh-macro-outlook",), priority=22, max_runtime_min=10, weight_mb=100, windows=(W("AFTER_CLOSE", 8, (19, 40)), W("MORNING", 8)),
             interval_min=360, probe="macro-outlook", min_gap_min=20, prerequisites=("macro", "flows"), sla=Sla("hours", 30), owns=("macro_outlook",),
             what="Macro & Sector Outlook: sector scores from the stored macro, flows and commodity series (database only; also when new data arrives)"),

@@ -33,6 +33,7 @@ import "../../styles/mfup.css";   // task #287: the score chip's band colours (t
 
 type News = { id: number; title: string; symbol: string | null; company: string | null; source: string | null; link: string | null; date: string; category: string | null; sentiment?: Sentiment | null };
 import { afterDot, capFirst } from "../../lib/dots";
+import { Icon } from "../../lib/icons";
 const PLACEHOLDER: Record<Tab, string> = {
   all: "Search stocks, mutual funds, ETFs, news and pages", stocks: "Company name, NSE symbol or BSE code", mf: "Fund name or fund house, e.g. flexi cap, SBI",
   pages: "Find a page: screener, XIRR, results…",   // task #499 (developer file 43, Part I)
@@ -268,7 +269,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
       <div className="gs" role="dialog" aria-modal="true" aria-label="Search stocks, funds, ETFs, news and pages" onKeyDown={(e) => { if (e.key === "Escape" && e.target !== input.current) onClose(); }}>
         <div className="gs-top">
           <div className="gs-in">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <Icon name="search" size={20} />
             <input ref={input} className="gs-q" value={q} placeholder={PLACEHOLDER[tab]} autoComplete="off" spellCheck={false} readOnly={tab === "global"}
               role="combobox" aria-expanded={n > 0} aria-controls="gsList" aria-autocomplete="list" aria-activedescendant={cur ? `gs-o-${sel}` : undefined}
               onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} />
@@ -280,7 +281,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
             {TABS.map((t) => (
               <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} className={tab === t.key ? "on" : ""} tabIndex={-1}
                 onClick={() => { setTab(t.key); input.current?.focus(); }}>
-                {t.key === "global" && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" /></svg>}
+                {t.key === "global" && <Icon name="globe" size={16} />}
                 {t.label}{t.key === "global" && <em>Soon</em>}{t.key === "pages" && isNew({ added: PAGES_ADDED }) && <em className="gs-tab-new">New</em>}
               </button>
             ))}
@@ -325,7 +326,7 @@ function Row({ fs, fsBusy = false, it, gold, prism, q, today, id, active, index,
   if (it.kind === "page") return (
     <div id={id} data-i={index} role="option" aria-selected={active} className={`gs-row k-page${it.grouped ? " is-grouped" : ""}${active ? " on" : ""}`} onMouseMove={active ? undefined : onHover}
       onClick={(e) => onPick(it, e.ctrlKey || e.metaKey)} onAuxClick={(e) => { if (e.button === 1) onPick(it, true); }}>
-      <span className="gs-ptile" aria-hidden="true"><SectionIcon id={it.gid ?? "help"} size={17} /></span>
+      <span className="gs-ptile" aria-hidden="true"><SectionIcon id={it.gid ?? "help"} size={16} /></span>
       <span className="gs-main"><span className="gs-t"><Hl text={it.title} q={q} /></span><span className="gs-s"><span className="gs-sub">{it.sub}</span></span></span>
       {!it.grouped && <span className="gs-tag t-page">Page</span>}
     </div>
@@ -346,7 +347,7 @@ function Row({ fs, fsBusy = false, it, gold, prism, q, today, id, active, index,
       {it.kind !== "news" && <PriceChange price={it.price} chg={it.chg} date={it.date} today={today} unit={it.kind === "mf" ? "NAV ₹" : "₹"} />}
       {gold && it.kind === "mf" && <FundScoreCol item={fs} busy={fsBusy} />}
       {it.kind === "stock" ? (gold ? <PrismChips state={stateOf(prism, it.sub)} /> : <ScoreRing band="locked" />) : it.kind !== "news" ? <span className="gs-score gs-none gs-metric">{metricBadge(it)}</span> : null}
-      <span className={`gs-tag t-${it.kind}`}>{it.kind === "news" ? (it.tag || "News") : KIND_LABEL[it.kind]}{it.external && <svg viewBox="0 0 24 24" aria-label="opens the source"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>}</span>
+      <span className={`gs-tag t-${it.kind}`}>{it.kind === "news" ? (it.tag || "News") : KIND_LABEL[it.kind]}{it.external && <Icon name="external" size={16} title="opens the source" />}</span>
     </div>
   );
 }
@@ -404,7 +405,7 @@ function Preview({ it, gold, prism, today, onOpen, onClose }: { it: Item; gold: 
 function PagePreview({ it, onOpen }: { it: Item; onOpen: () => void }) {
   return (
     <aside className="gs-pre gs-pre-page" aria-label="Preview">
-      <div className="gs-pre-h"><span className="gs-ptile is-big" aria-hidden="true"><SectionIcon id={it.gid ?? "help"} size={22} /></span><div><b>{it.title}</b><small>{sectionTitle(it.gid ?? "")}</small></div></div>
+      <div className="gs-pre-h"><span className="gs-ptile is-big" aria-hidden="true"><SectionIcon id={it.gid ?? "help"} size={24} /></span><div><b>{it.title}</b><small>{sectionTitle(it.gid ?? "")}</small></div></div>
       <p className="gs-pre-desc">{it.desc}</p>
       <button type="button" className="gs-open" onClick={onOpen}>Open {it.title} <span aria-hidden="true">→</span></button>
     </aside>

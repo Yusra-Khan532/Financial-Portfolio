@@ -492,7 +492,7 @@ describe("L4 and K4 on a phone: the pack's rules are in the stylesheet the table
     expect(css).toMatch(/\.spx-xfloat-x::before \{ content: "×"/);
   });
   it("a pinned header is opaque, the opened row's list and Rotation's ranking included", () => {
-    expect(css).toContain("html .wrap.sx.sp.sx-new .sp-xrow .spx-xtb > thead.sx-pinned > tr > th,");
+    expect(css).toContain("html .wrap.sx.sp.sx-new .sp-xrow .spx-xtb > thead.sx-pinned > tr > :is(th, td),");   // task #625: its empty cells too
     expect(css).toMatch(/table\.rp-full\.th-float > thead > tr > :is\(th, td\) \{ background: var\(--bg, var\(--spx-c8\)\) !important; \}/);
   });
 });

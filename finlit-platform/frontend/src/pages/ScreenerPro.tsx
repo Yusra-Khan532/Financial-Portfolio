@@ -96,6 +96,12 @@ export function bandsOf(keys: string[]): Band[] {
   for (const k of keys) { const kind = kindOf(k), last = out[out.length - 1]; if (last && last.kind === kind) last.n++; else out.push({ kind, n: 1 }); }
   return out;
 }
+/** Task #631 S1 (UI/UX audit, 9 Dec 2026: "Screener results show only 2 columns at 1,023px …; the header row is duplicated"): the band row above the
+ *  column names shows only when it says something they do not: a band over two or more columns, the technical pillars' scale (−100 to +100), the
+ *  rule columns or the custom ratios. With the standard Market cap column alone it read "Company · Market cap" over "Company · Market cap". */
+export function bandRowShows(bands: Band[], ruleCount: number, ratioCount: number): boolean {
+  return ruleCount > 0 || ratioCount > 0 || bands.some((b) => b.n > 1 || b.kind === "tech");
+}
 const BAND_WORD: Record<string, string> = { strong: "Strong", healthy: "Healthy", average: "Average", weak: "Weak", poor: "Poor" };   // FinLit Prism's words (task #283)
 /** A Prism rating word on the site's three chip colours (green, amber, red). */
 const PRISM_CLASS: Record<string, string> = { strong: "strong", healthy: "healthy", average: "mixed", weak: "watch", poor: "watch" };
@@ -403,7 +409,7 @@ export function ScreenerPro() {
             {/* task #383: on a wide screen "Hide filters", as on the Mutual Fund Screener; on a phone the drawer keeps its × */}
             <div className="ssw-rh xsp-rh"><h2>Filters</h2>
               <button type="button" className="btn sm ssw-hidef" onClick={minimizeRules} aria-controls="ssw-rules" aria-expanded={rulesOpen} title="Hide the filters (your rules stay on)">Hide filters</button>
-              <button type="button" className="ssw-rmin" onClick={minimizeRules} aria-controls="ssw-rules" aria-expanded={rulesOpen} aria-label="Minimize filters" title="Minimize filters (your rules stay on)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
+              <button type="button" className="ssw-rmin" onClick={minimizeRules} aria-controls="ssw-rules" aria-expanded={rulesOpen} aria-label="Minimize filters" title="Minimize filters (your rules stay on)"><Icon name="close" size={16} /></button></div>
             <SizeNote link={!!init.current.moved} saved={saved.some((x) => !!x.sizesMoved)} />
             <PanelTabs tab={ptab} setTab={setPtab} nOn={onScreens.length} nReady={ready.data?.screens.length ?? null} />
             <div role="tabpanel" id="xsp-p-rules" aria-labelledby="xsp-t-rules" hidden={ptab !== "rules"} className="xsp-panel">
@@ -435,8 +441,8 @@ export function ScreenerPro() {
               {/* task #364: quick shortlist: the ready-made screens and the member's saved screens, one tap from here */}
               <p className="srt-grp">Quick shortlist</p>
               <div className="srt-quick">
-                <button type="button" className="srt-qrow" onClick={() => setPtab("ready")}><span><b>Ready-made screens</b><small>{ready.data ? `${ready.data.screens.length} screens · Pick one to apply` : "Pick one to apply"}{onScreens.length ? ` · ${capFirst(onScreens.length)} on` : ""}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
-                <button type="button" className="srt-qrow" onClick={() => setPtab("ready")}><span><b>Saved screens</b><small>{saved.length ? `${saved.length} saved` : "None saved yet"}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+                <button type="button" className="srt-qrow" onClick={() => setPtab("ready")}><span><b>Ready-made screens</b><small>{ready.data ? `${ready.data.screens.length} screens · Pick one to apply` : "Pick one to apply"}{onScreens.length ? ` · ${capFirst(onScreens.length)} on` : ""}</small></span><Icon name="chevronRight" size={16} /></button>
+                <button type="button" className="srt-qrow" onClick={() => setPtab("ready")}><span><b>Saved screens</b><small>{saved.length ? `${saved.length} saved` : "None saved yet"}</small></span><Icon name="chevronRight" size={16} /></button>
               </div>
               <div className="ssw-sec ssw-rulesec"><h3 className="sr">Rules on numbers</h3>
                 {onScreens.filter((x) => !x.state).map((x) => <div key={x.id} className="ssr-rule ssr-model" role="group" aria-label={`Screen on FinLit Prism: ${x.label}`}><div className="ssr-rt"><b>{x.label}</b>
@@ -528,8 +534,8 @@ export function ScreenerPro() {
                     <button type="button" className="btn" onClick={() => removeStep(tight.key)}>Remove {stepName(tight.key)}</button></div>}
                   <TableZoom label="Stock screener results"><HScroll className={"scr-tw ssw-tw" + (res.isFetching ? " is-busy" : "")} label="results table" tall><table className="scr-t ssw-t">
                     <thead>
-                      <tr className="ssw-band"><th className="stick fp-l">Company</th>{bandsOf(shown.filter((k) => base.includes(k))).map((b, i) => <th key={i} colSpan={b.n} className={"xst-b-" + b.kind}>{
-                        b.kind === "size" ? "Market cap" : b.kind === "tech" ? <>{prismOnly ? "FinLit Prism · " : ""}{b.n} technical {b.n === 1 ? "pillar" : "pillars"}<small>−100 to +100</small></> : b.kind === "score" ? "FinLit Prism" : `${b.n} ${b.n === 1 ? "column" : "columns"}`}</th>)}{ruleCount > 0 && <th colSpan={ruleCount} className="rb">Your rules</th>}{ratios.length > 0 && <th colSpan={ratios.length} className="cr-th">Custom ratios</th>}<th aria-label="Report" /></tr>
+                      {bandRowShows(bandsOf(shown.filter((k) => base.includes(k))), ruleCount, ratios.length) && <tr className="ssw-band"><th className="stick fp-l">Company</th>{bandsOf(shown.filter((k) => base.includes(k))).map((b, i) => <th key={i} colSpan={b.n} className={"xst-b-" + b.kind}>{
+                        b.kind === "size" ? "Market cap" : b.kind === "tech" ? <>{prismOnly ? "FinLit Prism · " : ""}{b.n} technical {b.n === 1 ? "pillar" : "pillars"}<small>−100 to +100</small></> : b.kind === "score" ? "FinLit Prism" : `${b.n} ${b.n === 1 ? "column" : "columns"}`}</th>)}{ruleCount > 0 && <th colSpan={ruleCount} className="rb">Your rules</th>}{ratios.length > 0 && <th colSpan={ratios.length} className="cr-th">Custom ratios</th>}<th aria-label="Report" /></tr>}
                       <tr className="ssw-hd"><th className="stick fp-l" aria-sort={sort.key === "name" ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}><button onClick={() => sortBy("name")}>Company <span className="ar">{sort.key === "name" ? (sort.dir === "asc" ? "▲" : "▼") : "▾"}</span></button><small>Name · Size</small></th>
                         {shown.map((k) => { const m = byKey.get(k), isRule = !base.includes(k); return <th key={k} className={isRule ? "rb" : "xst-c-" + kindOf(k)} aria-sort={sort.key === k ? (sort.dir === "asc" ? "ascending" : "descending") : undefined}>
                           <button onClick={() => sortBy(k)} title={m?.say} aria-label={`Sort by ${m?.label}`}>{SHORT[k] ?? TECH_HEAD[k] ?? m?.label} <span className="ar">{sort.key === k ? (sort.dir === "asc" ? "▲" : "▼") : "▾"}</span></button><small>{unitLine(k, m)}</small></th>; })}

@@ -3,7 +3,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "../lib/icons";
 import { COLUMNS, DEFAULT_COLS, SIZES, tabDefaults, activeFilterCount, cleanNum, pageWindow, type ColId, type FundFilters, type ListQuery } from "../lib/mf";
 import { Pick, type PickItem } from "./Pick";
+import { buttonClass } from "../components/ui";
 import "../styles/mfaudit624b.css";   // task #624 (the Mutual funds QA audit, part 2)
+import "../styles/mfaudit624c.css";   // task #624 part 3: the Columns menu (MF-14)
 
 const RANGES: { k: "1y" | "5y"; label: string }[] = [{ k: "1y", label: "1 year return (total)" }, { k: "5y", label: "5 year return, per year (CAGR)" }];
 
@@ -53,7 +55,7 @@ export function Controls({ q, text, onText, set, filters, loading, part }: { q: 
   const search = (
         <div className="mf-search-w"><span className="label" aria-hidden="true">Search</span>
         <label className="mf-search"><Icon name="search" /><span className="sr-only">Search schemes by name or fund house</span>
-          <input type="search" value={text} onChange={(e) => onText(e.target.value)} placeholder="Search a scheme or fund house…" autoComplete="off" spellCheck={false} />
+          <input type="search" value={text} onChange={(e) => onText(e.target.value)} placeholder="Scheme or fund house" autoComplete="off" spellCheck={false} />
           {loading && <span className="mf-busy" role="status">Loading…</span>}
         </label></div>);
   if (part === "search") return <div className="mf-ctl mf-ctl-search" role="search" aria-label="Search schemes">{search}</div>;
@@ -81,25 +83,40 @@ export function Controls({ q, text, onText, set, filters, loading, part }: { q: 
   );
 }
 
+/** The Columns menu. Task #624 (MF-14): a header with "Reset to default", one compact line per column with its description behind an (i), a thin
+ *  scrollbar, and a "Done" footer that closes the menu and puts focus back on the Columns button. */
 export function ColumnPicker({ cols, onChange }: { cols: ColId[]; onChange: (c: ColId[]) => void }) {
   const [open, setOpen] = useState(false);
+  const [why, setWhy] = useState<ColId | null>(null);
   const ref = useRef<HTMLDivElement>(null);
+  const btn = useRef<HTMLButtonElement>(null);
+  const close = (focus: boolean) => { setOpen(false); setWhy(null); if (focus) btn.current?.focus(); };
   useEffect(() => {
     if (!open) return;
-    const out = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const out = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) { setOpen(false); setWhy(null); } };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); setWhy(null); btn.current?.focus(); } };
     document.addEventListener("mousedown", out); document.addEventListener("keydown", esc);
     return () => { document.removeEventListener("mousedown", out); document.removeEventListener("keydown", esc); };
   }, [open]);
+  const isDefault = cols.length === DEFAULT_COLS.length && DEFAULT_COLS.every((c) => cols.includes(c));
   return (
     <div className="mf-cols" ref={ref}>
-      <button type="button" className="btn" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((o) => !o)}><Icon name="table" />Columns</button>
+      <button ref={btn} type="button" className="btn" aria-haspopup="true" aria-expanded={open} onClick={() => (open ? close(false) : setOpen(true))}><Icon name="table" />Columns</button>
       {open && (
-        <div className="mf-cols-pop" role="group" aria-label="Choose columns">
-          {COLUMNS.map((c) => (
-            <label key={c.id}><input type="checkbox" checked={cols.includes(c.id)} onChange={() => onChange(cols.includes(c.id) ? cols.filter((x) => x !== c.id) : COLUMNS.map((d) => d.id).filter((id) => id === c.id || cols.includes(id)))} />
-              <span>{c.label}<small>{c.hint}</small></span></label>))}
-          <button type="button" className="mf-linkbtn" onClick={() => onChange(DEFAULT_COLS)}>Back to the default columns</button>
+        <div className="mf-cols-pop" role="group" aria-labelledby="mf-cols-h">
+          <div className="mf-cols-hd"><b id="mf-cols-h">Choose columns</b>
+            <button type="button" className="mf-linkbtn" disabled={isDefault} onClick={() => onChange(DEFAULT_COLS)}>Reset to default</button></div>
+          <div className="mf-cols-list">
+            {COLUMNS.map((c) => (
+              <div className="mf-cols-row" key={c.id}>
+                <label><input type="checkbox" checked={cols.includes(c.id)} onChange={() => onChange(cols.includes(c.id) ? cols.filter((x) => x !== c.id) : COLUMNS.map((d) => d.id).filter((id) => id === c.id || cols.includes(id)))} />
+                  <span>{c.label}</span></label>
+                {c.hint ? <button type="button" className="mf-cols-i" aria-expanded={why === c.id} aria-controls={"mf-cols-w-" + c.id} aria-label={`What ${c.label} shows`}
+                  onClick={() => setWhy((w) => (w === c.id ? null : c.id))}><Icon name="info" /></button> : null}
+                {c.hint && why === c.id ? <small id={"mf-cols-w-" + c.id} className="mf-cols-w">{c.hint}</small> : null}
+              </div>))}
+          </div>
+          <div className="mf-cols-ft"><button type="button" className={buttonClass("secondary", "sm")} onClick={() => close(true)}>Done</button></div>
         </div>)}
     </div>
   );

@@ -347,6 +347,21 @@ QUOTES_COMPANY_S = 30          # one company (read, live score, write); a slower
 QUOTES_PROGRESS_S = 60         # a progress line this often in a scheduled run, so the supervisor's hang check (it reads the log) sees it working
 
 
+def one_market_cap(summary: Dict[str, Any]) -> None:
+    """The stored summary's market caps follow its live quote. The profile card always did; since task #631 DC1 (UI/UX audit, 9 Dec 2026: "Reliance market
+    cap shows three values: 17.83 L Cr (page header), 17.90 L Cr (screener), 18,08,624 crore (page meta description)") the key metric marked "Today"
+    does too. It is what the company page's description and questions (seo.py), the PDF and FinLit AI's company card read, and it had kept the
+    figure of the day the report was built while the header moved with the price. A key metric with any other period is left as it is."""
+    cap = (summary.get("quote") or {}).get("marketCapCr")
+    if not cap:
+        return
+    if isinstance(summary.get("profile"), dict):
+        summary["profile"]["marketCapCr"], summary["profile"]["marketCapSource"] = cap, "quote"
+    for m in summary.get("keyMetrics") or []:
+        if isinstance(m, dict) and m.get("key") == "market_cap" and m.get("period") == "Today":
+            m["value"] = cap
+
+
 async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[List[Tuple[str, str]]] = None, dhan_client=None,
                          budget_s: Optional[float] = None) -> int:
     """Patch the live quote into each summary without re-fetching fundamentals.
@@ -433,8 +448,7 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
         if old.get("price") == live["price"]:   # unchanged price: nothing to rewrite (the trade time alone is not worth a write)
             return
         summary["quote"] = {**old, **{k: v for k, v in live.items() if v is not None}}
-        if summary["quote"].get("marketCapCr") and isinstance(summary.get("profile"), dict):   # one market cap on the page: the profile card follows the quote
-            summary["profile"]["marketCapCr"], summary["profile"]["marketCapSource"] = summary["quote"]["marketCapCr"], "quote"
+        one_market_cap(summary)   # one market cap on the page: the profile card and the "Today" key metric follow the quote
         for k in ("upperCircuit", "lowerCircuit"):   # a price band belongs to the quote it came with: never an older day's band beside a newer price
             if live.get(k) is None:
                 summary["quote"].pop(k, None)
@@ -1305,6 +1319,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_wn.add_argument("--max-minutes", type=float, default=3.0, help="ask no new source after this long; the sources not reached are due first next run")
     p_wc = sub.add_parser("refresh-world-cluster", help="every 10 minutes: the Global Desk's stories; the last 72 hours of wire and media items grouped into one story per event, each story's figures, FinLit's own summaries through the AI router (world/cluster.py; docs/WORLD.md Part 4)")
     p_wc.add_argument("--max-minutes", type=float, default=4.0, help="ask no summary after this long; the stories not reached are asked next run")
+    p_wt = sub.add_parser("refresh-world-tag", help="every 10 minutes: the Global Desk's story impact tags; each new or changed story of the last 7 days matched to the world drivers by FinLit's rules, with what matched, into story_drivers (world/impact.py; docs/WORLD.md Part 10)")
+    p_wt.add_argument("--max-minutes", type=float, default=2.0, help="start no new batch after this long; the stories not reached go first next run")
     p_we = sub.add_parser("refresh-world-entities", help="nightly: the Global Desk's entity dictionary: NSE rename files, entities and aliases from FinLit's tables, Wikidata names, GDELT organisation names (world/entities_job.py; docs/WORLD.md Part 2)")
     p_we.add_argument("--max-minutes", type=float, default=12.0, help="no new Wikidata batch and no GDELT step after this long; what was not reached goes first next night")
     p_wg = sub.add_parser("refresh-world-gdelt", help="every 15 minutes: GDELT coverage and tone; GDELT's 15-minute GKG files (English and translingual) streamed, each article linked to the Global Desk's entities and drivers, articles, outlets and tone per entity, driver and IST day; the DOC API's 90-day context for two drivers a run (world/coverage.py; docs/WORLD.md Part 5)")
@@ -1315,6 +1331,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_od.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
     p_od.add_argument("--task", default=None, help="only this offloaded task")
     p_od.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the NIGHT window too), or run the reduced version on the server now")
+    p_is = sub.add_parser("impact-stats", help="every 30 minutes on weekday nights: Global Desk factor statistics (Part 14a); sends the factor-betas task to GitHub Actions (workflow_dispatch), expires a run past its deadline and, when the runner did not deliver, computes the 35 sectors and the 100 largest companies on the server (world/offload/factors.py; docs/WORLD.md Part 14)")
+    p_is.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
+    p_is.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the night too), or run the reduced version on the server now")
     p_gc = sub.add_parser("refresh-global-cues", help="twice a day: the Trading Lab's Global cues series from their publishers' own free files (Federal Reserve Board H.15 US yields, the US Treasury's file only when the Board does not give them, New York Fed EFFR, Federal Reserve Board H.10 dollar index and EUR/JPY/CNY, EIA WTI and Brent; FRED only as the last fallback; lab/global_cues.py)")
     p_gc.add_argument("--max-minutes", type=float, default=2.0, help="the whole run's deadline: nothing more is asked after this long, what came is saved (each request has 15 s)")
     p_wm = sub.add_parser("refresh-world-markets", help="every hour: the Global Desk's world data store (world_quotes_daily): the official series not fetched in the last 3 hours (world/series.py), the FBIL rupee and the market feeds (FRED index series, Twelve Data, EODHD; world/quotes.py) not fetched in the last 45 minutes, each day under its register source (world/markets.py; docs/WORLD.md Part 1)")
@@ -1676,6 +1695,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] in ("ok", "partial") else 1
+        if args.cmd == "refresh-world-tag":
+            from .world import impact as world_impact
+            from .mf import record_run
+            try:
+                result = await world_impact.run(store, max_minutes=args.max_minutes)
+            except Exception as e:      # the database itself; no outside service is asked
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print(result)
+            return 0 if result["status"] in ("ok", "partial") else 1
         if args.cmd == "refresh-world-cluster":
             from .world import cluster as world_cluster
             from .mf import record_run
@@ -1760,7 +1789,20 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .mf import record_run
             from .jobs.reasons import PARTIAL_EXIT
             try:
-                result = await offload_dispatch.run(store, max_minutes=args.max_minutes, only=args.task, force=args.force)
+                result = await offload_dispatch.run(store, max_minutes=args.max_minutes, only=args.task, force=args.force, job="offload-dispatch")
+            except Exception as e:      # the database itself: a runner failing is recorded in the ledger, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print({k: v for k, v in result.items() if k != "tasks"}, {n: t.get("action") for n, t in (result.get("tasks") or {}).items()})
+            return 0 if result["status"] == "ok" else PARTIAL_EXIT if result["status"] == "partial" else 1
+        if args.cmd == "impact-stats":
+            from .world.offload import dispatch as offload_dispatch
+            from .world.offload.factors import TASK as FACTOR_TASK
+            from .mf import record_run
+            from .jobs.reasons import PARTIAL_EXIT
+            try:
+                result = await offload_dispatch.run(store, max_minutes=args.max_minutes, only=FACTOR_TASK if args.force else None, force=args.force,
+                                                    job="impact-stats")
             except Exception as e:      # the database itself: a runner failing is recorded in the ledger, never a failed run
                 result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
             await record_run(store, args.cmd, result)

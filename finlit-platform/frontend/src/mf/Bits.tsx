@@ -90,4 +90,11 @@ export function optionWords(option: string): string {
   return ["IDCW", f && capFirst(f.toLowerCase().replace(/^half[- ]?yearly$/, "half-yearly")), pay && re ? "Payout & Reinvestment" : pay ? "Payout" : re ? "Reinvestment" : null]
     .filter(Boolean).join(" · ");
 }
+/** Task #624 MF-12: the line under a scheme's name (fund house · plan · option …). Each piece is kept whole, and the dot in front of each piece is
+ *  hidden when that piece starts a line (the row is moved left by a dot's width inside a clipping box), so no line ends or starts with a "·"
+ *  ("PPFAS ·" stood alone on its line before). The words are the same as before. */
+export function MetaLine({ house, plan, option, category, extra }: { house?: string | null; plan: string; option: string; category?: string | null; extra?: React.ReactNode }) {
+  const parts = [house, ...planWords(plan, option, category).split(" · ")].filter(Boolean) as string[];
+  return <small className="mf-meta"><span className="mf-meta-in">{parts.map((w, i) => <span key={i} className={"mf-mp" + (i === 0 && house ? " mf-mp-house" : " mf-plan")}>{w}</span>)}{extra && <span className="mf-mp mf-mp-x">{extra}</span>}</span></small>;
+}
 export const PlanChip = ({ plan, option, category }: { plan: string; option: string; category?: string | null }) => <span className="mf-plan">{planWords(plan, option, category)}</span>;

@@ -76,7 +76,7 @@
 .ssw-rl { display: grid; gap: 6px; margin: 12px 0 4px; padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s2); }
 .ssw-rl b { font: 600 var(--fs-14) var(--sans); } .ssw-rl small { color: var(--muted); font-size: var(--fs-13); line-height: 1.4; }
 .ssw-rb { width: 100%; justify-content: center; gap: 8px; min-height: 40px; padding-inline: 10px; font-size: var(--fs-13); white-space: nowrap; }
-.ssw-rb .ico { width: 16px; height: 16px; flex: none; }
+.ssw-rb .ico { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 
 /* a rule card */
 .ssr-rule { border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); padding: 10px 12px; margin-bottom: 10px; }
@@ -276,7 +276,7 @@
 /* Minimize Your rules (task #140): the × in the panel's heading hides the panel; the toggle above brings it back (on a wide screen the results then use the full width). */
 .ssw-rmin { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: 0 0 auto; border: 1px solid var(--border); border-radius: var(--r-ctl); background: transparent; color: var(--muted); cursor: pointer; }
 .ssw-rmin:hover, .ssw-rmin:focus-visible { color: var(--text); border-color: var(--text); }
-.ssw-rmin svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.ssw-rmin svg { width: 16px; height: 16px; --flic-w: 1.5px; fill: none; stroke: currentColor; stroke-linecap: round; }
 .ssw-rdone { display: none; }
 .ssw-work.rules-min { grid-template-columns: minmax(0, 1fr); }
 .ssw-work.rules-min .ssw-rules { display: none; }

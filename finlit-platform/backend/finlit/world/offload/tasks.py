@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Sequence, Tuple
 
-from . import betas
+from . import betas, factors
 
 
 class Rejected(ValueError):
@@ -42,6 +42,11 @@ class OffloadTask:
     fallback_text: str = ""
     min_coverage: float = 0.5        # a full run must cover at least this share of the companies it was given, or it is partial
     part: int = 24
+    job: str = "offload-dispatch"    # the registry job that dispatches it, expires its runs and runs its fallback (and that freshness forces)
+    sla_kind: str = "hours"          # the job row's promise: hours (sla_h hours) or session (a success after each trading day's data is final,
+    sla_h: Optional[float] = None    # overdue sla_h hours after the first session missed); sla_h defaults to fresh_h
+    weekday_age: bool = False        # freshness counts Monday-to-Friday hours only (a task that runs on weekday nights only)
+    when: str = "Sent in the NIGHT window (from 23:00 IST) by the offload-dispatch job"
 
 
 # ------------------------------------------------------------------------------------------------ world betas: the export
@@ -168,8 +173,8 @@ def validate_betas(p: Dict[str, Any], inputs_n: Optional[int]) -> Tuple[list, Op
     return out, as_of, scope
 
 
-def p_min(inputs_n: int) -> int:
-    return int(math.ceil(inputs_n * TASKS[betas.TASK].min_coverage)) if betas.TASK in TASKS else inputs_n
+def p_min(inputs_n: int, task: str = betas.TASK) -> int:
+    return int(math.ceil(inputs_n * TASKS[task].min_coverage)) if task in TASKS else inputs_n
 
 
 async def write_betas(conn: Any, rows: Sequence[tuple], as_of: date, run_id: str, scope: str) -> int:
@@ -201,6 +206,314 @@ async def summary_betas(conn: Any) -> Dict[str, Any]:
                     "A description of the past, not a forecast."}
 
 
+# ------------------------------------------------------------------------------------------------ factor betas (Part 14a): the export
+SECTOR_CODE = re.compile(r"^[a-z0-9_]{1,40}$")
+FB_HISTORY_DAYS = 1150               # calendar days read back to find the last 751 sessions (daily_candles keeps 1,200)
+KEEP_SNAPSHOTS = 15                  # snapshots kept (about three weeks of weekday nights); the newest full one is always kept
+FB_MAX_ROWS = 60_000
+IST_OFFSET = timedelta(hours=5, minutes=30)
+
+
+def ist_today(now: Optional[datetime] = None) -> date:
+    return ((now or datetime.now(timezone.utc)) + IST_OFFSET).date()
+
+
+def _macro_source(meta: Dict[str, Any], ref: str) -> str:
+    """The register id of a stored macro series (macro_meta glob.sources names the publisher of each latest download)."""
+    if ref == "usdinr_d":
+        return "fbil-ref-rate"
+    from .. import series
+    from ..markets import source_of
+    key = next((k for k, s in series.SERIES.items() if s == ref), None)
+    return source_of(meta.get(key) if key else None)
+
+
+async def known_series(conn: Any, as_of: date, since: date) -> Dict[str, Dict[str, Any]]:
+    """Every factor series as it was known on `as_of` (decision D67): only observations dated on or after `since` and published by `as_of`
+    (date + the factor's publication lag <= as_of). A market series held from more than one source takes the one source with the most days in the
+    sample (never a mix of sources inside one series); a gauge takes its newest formula version. Each series carries its source and settings."""
+    from ...macro import get_meta
+    try:
+        gmeta = (await get_meta(conn, "glob.sources")) or {}
+    except Exception:   # the source note is a label; the figures do not depend on it
+        gmeta = {}
+    out: Dict[str, Dict[str, Any]] = {}
+    for k, f in factors.FACTORS.items():
+        hi = as_of - timedelta(days=f.pub_lag)
+        pts: List[list] = []
+        source = ""
+        if f.store == "macro":
+            pts = [[r["d"], r["v"]] for r in await conn.fetch("SELECT d, v FROM macro_points WHERE series = $1 AND d >= $2 AND d <= $3 ORDER BY d",
+                                                             f.ref, since, hi)]
+            source = _macro_source(gmeta, f.ref) if pts else ""
+        elif f.store == "quotes":
+            by: Dict[str, List[list]] = {}
+            for r in await conn.fetch("SELECT date, close, source FROM world_quotes_daily WHERE symbol = $1 AND date >= $2 AND date <= $3 ORDER BY date",
+                                      f.ref, since, hi):
+                by.setdefault(r["source"], []).append([r["date"], r["close"]])
+            if by:
+                source = sorted(by, key=lambda s: (-len(by[s]), s))[0]
+                pts = by[source]
+        else:
+            ver = await conn.fetchval("SELECT max(version) FROM world_gauges WHERE gauge = $1", f.ref)
+            if ver is not None:
+                pts = [[r["date"], r["value"]] for r in await conn.fetch(
+                    "SELECT date, value FROM world_gauges WHERE gauge = $1 AND version = $2 AND date >= $3 AND date <= $4 ORDER BY date", f.ref, ver, since, hi)]
+                source = f"finlit-gauge:{f.ref}:v{ver}" if pts else ""
+        pts = factors.known(pts, as_of, f.pub_lag)
+        out[k] = {"label": f.label, "source": source, "kind": f.kind, "lag": f.lag, "pubLag": f.pub_lag, "unit": f.unit, "points": pts}
+    return out
+
+
+SECTOR_SQL = """
+WITH cal AS (SELECT d, lag(d) OVER (ORDER BY d) AS pd FROM unnest($1::date[]) AS d),
+pool AS (SELECT symbol FROM listing_quotes WHERE market_cap > 0 ORDER BY market_cap DESC, symbol LIMIT $2),
+m AS (SELECT csm.symbol, sm.sector_code FROM company_sector_mapping csm JOIN sector_master sm ON sm.id = csm.sector_id JOIN pool USING (symbol)
+      WHERE csm.is_primary AND csm.effective_to IS NULL AND sm.active),
+c AS (SELECT dc.symbol, dc.day, dc.close, lag(dc.close) OVER w AS pc, lag(dc.day) OVER w AS pday
+      FROM daily_candles dc WHERE dc.symbol IN (SELECT symbol FROM m) AND dc.day = ANY($1::date[]) AND dc.close > 0
+      WINDOW w AS (PARTITION BY dc.symbol ORDER BY dc.day))
+SELECT m.sector_code, c.day, avg(c.close / c.pc - 1) AS r, count(*) AS n
+FROM c JOIN m USING (symbol) JOIN cal ON cal.d = c.day AND cal.pd = c.pday
+WHERE c.pc > 0 AND abs(ln(c.close / c.pc)) <= $3
+GROUP BY m.sector_code, c.day HAVING count(*) >= $4
+"""
+
+
+async def sector_returns(conn: Any, days: Sequence[date]) -> Dict[str, Dict[str, Any]]:
+    """Each active FinLit sector's equal-weighted daily return (Sector Pulse's method: a move beyond the corporate-action guard left out, at least
+    6 members with a move that day, else no return), from its companies among the 1,000 largest by market value (current primary mapping), each
+    member's move from one session's close to the next (a member that did not trade the session before adds nothing that day)."""
+    sectors = {r["sector_code"]: {"label": r["name"], "members": int(r["members"] or 0), "ret": [None] * len(days)} for r in await conn.fetch(
+        "WITH pool AS (SELECT symbol FROM listing_quotes WHERE market_cap > 0 ORDER BY market_cap DESC, symbol LIMIT $1) "
+        "SELECT sm.sector_code, sm.name, count(p.symbol) AS members FROM sector_master sm "
+        "LEFT JOIN company_sector_mapping csm ON csm.sector_id = sm.id AND csm.is_primary AND csm.effective_to IS NULL "
+        "LEFT JOIN pool p ON p.symbol = csm.symbol WHERE sm.active GROUP BY sm.sector_code, sm.name ORDER BY sm.sector_code", factors.SECTOR_POOL)
+        if SECTOR_CODE.match(r["sector_code"])}
+    if not days or not sectors:
+        return sectors
+    index = {d: i for i, d in enumerate(days)}
+    for r in await conn.fetch(SECTOR_SQL, list(days), factors.SECTOR_POOL, factors.CA_GUARD / 100.0, factors.SECTOR_MIN_STOCKS):
+        s, i = sectors.get(r["sector_code"]), index.get(r["day"])
+        if s is not None and i is not None and r["r"] is not None and math.isfinite(r["r"]):
+            s["ret"][i] = round(float(r["r"]), 8)
+    return sectors
+
+
+async def export_factor_betas(conn: Any, limit: Optional[int] = None, meta: Optional[Dict[str, Any]] = None,
+                              as_of: Optional[date] = None) -> Tuple[bytes, Dict[str, Any]]:
+    """The inputs of factor-betas as one gzip JSON file: the last 751 Indian sessions up to `as_of` (default today, IST), the factor series as
+    known on the last session (known_series), the 35 sectors' daily returns, and the closes of the largest companies by market value (500, or the
+    first `limit` for the reduced fallback), null where a company did not trade. Companies are written a chunk at a time."""
+    cap = as_of or ist_today()
+    since = cap - timedelta(days=FB_HISTORY_DAYS)
+    rows = await conn.fetch("WITH c AS (SELECT day, count(*) AS n FROM daily_candles WHERE day >= $1 AND day <= $2 AND close > 0 GROUP BY day) "
+                            "SELECT day FROM c WHERE n >= 0.5 * (SELECT max(n) FROM c) ORDER BY day DESC LIMIT $3", since, cap, factors.DAYS_NEEDED)
+    days = sorted(r["day"] for r in rows)
+    fseries = await known_series(conn, days[-1], days[0] - timedelta(days=15)) if days else {}
+    sectors = await sector_returns(conn, days)
+    syms: List[str] = []
+    if days:
+        syms = [r["symbol"] for r in await conn.fetch(
+            "WITH s AS (SELECT DISTINCT symbol FROM daily_candles WHERE day >= $1 AND day <= $2 AND close > 0) "
+            "SELECT s.symbol FROM s JOIN listing_quotes l USING (symbol) WHERE l.market_cap > 0 ORDER BY l.market_cap DESC, s.symbol LIMIT $3",
+            days[0], days[-1], (limit or factors.STOCKS_FULL) * 2)]
+        syms = [s for s in syms if SYMBOL.match(s)][:limit or factors.STOCKS_FULL]
+    dstr = [d.isoformat() for d in days]
+    for f in fseries.values():
+        f["points"] = [[str(d), v] for d, v in f["points"]]
+    out = io.BytesIO()
+    gz = gzip.GzipFile(fileobj=out, mode="wb", compresslevel=6, mtime=0)
+    head = {"task": factors.TASK, "version": factors.VERSION, "scope": "reduced" if limit else "full", "asOf": dstr[-1] if dstr else None,
+            "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "windows": list(factors.WINDOWS), "days": dstr,
+            "factors": fseries, "sectors": sectors, "symbols": len(syms) + len(sectors), **(meta or {})}
+    gz.write(json.dumps(head, separators=(",", ":"), default=str)[:-1].encode() + b',"closes":{')
+    index = {d: i for i, d in enumerate(days)}
+    first_sym = True
+    for i in range(0, len(syms), CHUNK):
+        part = syms[i:i + CHUNK]
+        got: Dict[str, List[Optional[float]]] = {s: [None] * len(days) for s in part}
+        for r in await conn.fetch("SELECT symbol, day, close FROM daily_candles WHERE symbol = ANY($1) AND day >= $2 AND day <= $3",
+                                  part, days[0], days[-1]):
+            j = index.get(r["day"])
+            if j is not None and r["close"] is not None and r["close"] > 0:
+                got[r["symbol"]][j] = round(float(r["close"]), 4)
+        for s in part:
+            gz.write((b"" if first_sym else b",") + json.dumps(s).encode() + b":")
+            _w(gz, got[s])
+            first_sym = False
+    gz.write(b"}}")
+    gz.close()
+    return out.getvalue(), {"symbols": len(syms) + len(sectors), "days": len(days), "sectors": len(sectors), "stocks": len(syms)}
+
+
+# ------------------------------------------------------------------------------------------------ factor betas: the results
+class Snapshot(list):
+    """The validated rows of one snapshot, with its id, inputs hash, factor notes and counts (what write_factor_betas stores beside them)."""
+    snapshot_id: str = ""
+    inputs_hash: str = ""
+    factor_meta: Dict[str, Any] = {}
+    sectors: int = 0
+    stocks: int = 0
+
+
+_SNAP = re.compile(r"^fb-[0-9]{8}-[0-9a-f]{12}$")
+_HASH = re.compile(r"^[0-9a-f]{64}$")
+
+
+def _day(x: Any, i: int, what: str) -> Optional[date]:
+    if x is None:
+        return None
+    try:
+        return date.fromisoformat(str(x))
+    except ValueError:
+        raise Rejected(f"row {i}: {what} must be a date") from None
+
+
+def _meta_text(x: Any, n: int = 120) -> Optional[str]:
+    return x[:n] if isinstance(x, str) else None
+
+
+def validate_factor_betas(p: Dict[str, Any], inputs_n: Optional[int]) -> Tuple[list, Optional[date], str]:
+    if p.get("task") != factors.TASK or p.get("version") != factors.VERSION:
+        raise Rejected("task or version does not match")
+    if list(p.get("columns") or []) != list(factors.COLUMNS):
+        raise Rejected(f"columns must be {', '.join(factors.COLUMNS)}")
+    scope = p.get("scope")
+    if scope not in ("full", "reduced"):
+        raise Rejected("scope must be full or reduced")
+    try:
+        as_of = date.fromisoformat(str(p.get("asOf")))
+    except ValueError:
+        raise Rejected("asOf must be a date") from None
+    if as_of > ist_today() + timedelta(days=1):
+        raise Rejected("asOf is in the future")
+    sid, digest = p.get("snapshotId"), p.get("inputsHash")
+    if not (isinstance(digest, str) and _HASH.match(digest)):
+        raise Rejected("inputsHash must be a SHA-256 in hex")
+    if not (isinstance(sid, str) and _SNAP.match(sid) and sid == factors.snapshot_id(as_of.isoformat(), digest)):
+        raise Rejected("snapshotId must be fb-<as of>-<the first 12 of inputsHash>")
+    rows = p.get("rows")
+    if not isinstance(rows, list) or not rows:
+        raise Rejected("no rows")
+    if len(rows) > FB_MAX_ROWS:
+        raise Rejected(f"more than {FB_MAX_ROWS} rows")
+    out, seen, ents = Snapshot(), set(), {"sector": set(), "stock": set()}
+    for i, r in enumerate(rows):
+        if not (isinstance(r, list) and len(r) == len(factors.COLUMNS)):
+            raise Rejected(f"row {i}: {len(factors.COLUMNS)} values expected")
+        et, ent, fac, w, st, beta, se, t, r2, stab, subw, lag, n, start, end = r
+        if et == "sector":
+            if not (isinstance(ent, str) and SECTOR_CODE.match(ent)):
+                raise Rejected(f"row {i}: bad sector code")
+        elif et == "stock":
+            if not (isinstance(ent, str) and SYMBOL.match(ent)):
+                raise Rejected(f"row {i}: bad symbol")
+        else:
+            raise Rejected(f"row {i}: entity type must be sector or stock")
+        if fac not in factors.FACTORS:
+            raise Rejected(f"row {i}: unknown factor")
+        if isinstance(w, bool) or w not in factors.WINDOWS:
+            raise Rejected(f"row {i}: unknown window")
+        if not (isinstance(n, int) and not isinstance(n, bool) and 0 <= n <= w):
+            raise Rejected(f"row {i}: n out of range")
+        d0, d1 = _day(start, i, "sample start"), _day(end, i, "sample end")
+        if (d0 is None) != (d1 is None) or (d0 and (d0 > d1 or d1 > as_of)) or (n > 0 and d0 is None):
+            raise Rejected(f"row {i}: the sample period must run from start to end, on or before asOf")
+        if st == "ok":
+            if n < factors.MIN_N[w]:
+                raise Rejected(f"row {i}: n below {factors.MIN_N[w]} must be n_too_small")
+            if not (_num(beta) and abs(beta) <= 1000):
+                raise Rejected(f"row {i}: beta is not a finite number")
+            if not (_num(se) and 0 <= se <= 1000) or not _num(t):
+                raise Rejected(f"row {i}: the standard error and t must be finite")
+            if not (_num(r2) and 0 <= r2 <= 1):
+                raise Rejected(f"row {i}: r2 must be between 0 and 1")
+            if stab is not None and not (_num(stab) and 0 <= stab <= 1):
+                raise Rejected(f"row {i}: sign stability must be between 0 and 1")
+            for v, what in ((subw, "sub-windows"), (lag, "lag")):
+                if not (isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 100):
+                    raise Rejected(f"row {i}: {what} out of range")
+        elif st == "n_too_small":
+            if n >= factors.MIN_N[w]:
+                raise Rejected(f"row {i}: n_too_small with n of {n}")
+            if any(v is not None for v in (beta, se, t, r2, stab, subw, lag)):
+                raise Rejected(f"row {i}: an n_too_small row carries no figure")
+        else:
+            raise Rejected(f"row {i}: status must be ok or n_too_small")
+        k = (et, ent, fac, w)
+        if k in seen:
+            raise Rejected(f"row {i}: duplicate entity, factor and window")
+        seen.add(k)
+        ents[et].add(ent)
+        out.append((et, ent, fac, int(w), st, beta, se, t, r2, stab, subw, lag, int(n), d0, d1))
+    if scope == "full" and inputs_n and len(ents["sector"]) + len(ents["stock"]) < p_min(inputs_n, factors.TASK):
+        raise Rejected(f"partial: {len(ents['sector']) + len(ents['stock'])} of {inputs_n} sectors and companies "
+                       f"(at least {p_min(inputs_n, factors.TASK)} expected)")
+    fm = p.get("factors") if isinstance(p.get("factors"), dict) else {}
+    out.factor_meta = {k: {"label": factors.FACTORS[k].label, "unit": factors.FACTORS[k].unit, "kind": factors.FACTORS[k].kind,
+                           "lag": factors.FACTORS[k].lag, "pubLag": factors.FACTORS[k].pub_lag, "rhythm": factors.FACTORS[k].rhythm,
+                           "source": _meta_text((fm.get(k) or {}).get("source"), 60) if isinstance(fm.get(k), dict) else None,
+                           "observations": (fm.get(k) or {}).get("observations") if isinstance(fm.get(k), dict) and isinstance((fm.get(k) or {}).get("observations"), int) else None,
+                           "first": _meta_text((fm.get(k) or {}).get("first"), 10) if isinstance(fm.get(k), dict) else None,
+                           "last": _meta_text((fm.get(k) or {}).get("last"), 10) if isinstance(fm.get(k), dict) else None}
+                       for k in factors.FACTORS}
+    out.snapshot_id, out.inputs_hash = sid, digest
+    out.sectors, out.stocks = len(ents["sector"]), len(ents["stock"])
+    return out, as_of, scope
+
+
+async def write_factor_betas(conn: Any, rows: Sequence[tuple], as_of: date, run_id: str, scope: str) -> int:
+    """Called inside the results transaction. A new snapshot, never a change to an old one: its rows, then the snapshot marked complete. The same
+    inputs give the same snapshot id, so a second run on the same inputs writes nothing new (its rows are the ones already held). Then the oldest
+    snapshots beyond KEEP_SNAPSHOTS are removed whole, never the newest full one."""
+    sid = getattr(rows, "snapshot_id", "")
+    held = await conn.fetchrow("SELECT status, rows FROM factor_beta_snapshots WHERE snapshot_id = $1", sid)
+    if held and held["status"] == "complete":
+        return int(held["rows"])
+    if held:   # a snapshot left half-written (cannot happen inside one transaction; removed rather than trusted)
+        await conn.execute("DELETE FROM factor_beta_snapshots WHERE snapshot_id = $1", sid)
+    await conn.execute("INSERT INTO factor_beta_snapshots (snapshot_id, as_of, method_version, scope, status, run_id, inputs_hash, factors) "
+                       "VALUES ($1, $2, $3, $4, 'writing', $5, $6, $7::jsonb)", sid, as_of, factors.VERSION, scope, run_id,
+                       getattr(rows, "inputs_hash", ""), json.dumps(getattr(rows, "factor_meta", {})))
+    await conn.copy_records_to_table("factor_betas", columns=["snapshot_id", "entity_type", "entity", "factor", "win", "status", "beta", "nw_se", "t_stat",
+                                                              "r2", "sign_stability", "sub_windows", "nw_lag", "n", "sample_start", "sample_end", "as_of"],
+                                     records=[(sid, *r, as_of) for r in rows])
+    await conn.execute("UPDATE factor_beta_snapshots SET status = 'complete', completed_at = clock_timestamp(), rows = $2, sectors = $3, stocks = $4 "
+                       "WHERE snapshot_id = $1", sid, len(rows), getattr(rows, "sectors", 0), getattr(rows, "stocks", 0))
+    await conn.execute("DELETE FROM factor_beta_snapshots WHERE status = 'complete' AND snapshot_id IN ("
+                       "SELECT snapshot_id FROM factor_beta_snapshots WHERE status = 'complete' ORDER BY as_of DESC, completed_at DESC OFFSET $1) "
+                       "AND snapshot_id <> COALESCE((SELECT snapshot_id FROM factor_beta_snapshots WHERE status = 'complete' AND scope = 'full' "
+                       "ORDER BY as_of DESC, completed_at DESC LIMIT 1), '')", KEEP_SNAPSHOTS)
+    return len(rows)
+
+
+async def summary_factor_betas(conn: Any) -> Dict[str, Any]:
+    """What Console > Data health > Offloaded work shows: the newest complete snapshot, and a look at the sectors that moved most and least with
+    Brent, the rupee, the US 10-year yield and the S&P 500 over 250 sessions (the same shape as world-betas' summary)."""
+    s = await conn.fetchrow("SELECT * FROM factor_beta_snapshots WHERE status = 'complete' ORDER BY as_of DESC, completed_at DESC LIMIT 1")
+    full_n = await conn.fetchval("SELECT stocks FROM factor_beta_snapshots WHERE status = 'complete' AND scope = 'full' "
+                                 "ORDER BY as_of DESC, completed_at DESC LIMIT 1")
+    base = {"factors": {k: f.label for k, f in factors.FACTORS.items()}, "windows": list(factors.WINDOWS), "note": factors.NOTE}
+    if s is None:
+        return {"rows": 0, "companies": 0, "asOf": None, "computedAt": None, "fullCompanies": 0, "reducedCompanies": 0, "examples": [], **base}
+    small = await conn.fetchval("SELECT count(*) FROM factor_betas WHERE snapshot_id = $1 AND status = 'n_too_small'", s["snapshot_id"])
+    examples = []
+    for k in ("brent", "usdinr", "us10y", "sp500"):
+        got = [dict(r) for r in await conn.fetch("SELECT entity, beta, r2 FROM factor_betas WHERE snapshot_id = $1 AND entity_type = 'sector' "
+                                                 "AND factor = $2 AND win = 250 AND status = 'ok' ORDER BY entity", s["snapshot_id"], k)]
+        pair = lambda r: {"symbol": r["entity"], "beta": r["beta"], "corr": round(math.copysign(math.sqrt(r["r2"]), r["beta"]), 4)}   # noqa: E731
+        got.sort(key=lambda r: -pair(r)["corr"])       # the Console's heading names correlation: highest and lowest by it
+        examples.append({"factor": k, "label": factors.FACTORS[k].label, "highest": [pair(r) for r in got[:3]],
+                         "lowest": [pair(r) for r in got[::-1][:3]] if len(got) > 3 else []})
+    return {"rows": s["rows"], "companies": s["stocks"], "asOf": s["as_of"].isoformat(),
+            "computedAt": s["completed_at"].isoformat() if s["completed_at"] else None, "fullCompanies": full_n or 0,
+            "reducedCompanies": s["stocks"] if s["scope"] == "reduced" else 0, "snapshotId": s["snapshot_id"], "scope": s["scope"],
+            "nTooSmall": small, "examples": examples, **base,
+            "note": factors.NOTE + f" Snapshot {s['snapshot_id']}: {s['sectors']} sectors and {s['stocks']} companies; {small} figures show "
+                                   "N too small (fewer sessions than half the window)."}
+
+
 TASKS: Dict[str, OffloadTask] = {t.name: t for t in (
     OffloadTask(name=betas.TASK, title="World betas of Indian companies",
                 what="how each listed company's daily price moved with the US 10-year yield, the dollar index, Brent crude and the rupee "
@@ -208,4 +521,16 @@ TASKS: Dict[str, OffloadTask] = {t.name: t for t in (
                 runner="github", workflow="offload-world-betas.yml",
                 export=export_betas, validate=validate_betas, write=write_betas, summary=summary_betas, compute=betas.compute,
                 fallback_text="the betas of the 100 largest companies by market value"),
+    # Part 14a (docs/WORLD.md D65-D68): dispatched by its own job, impact-stats, on weekday nights only (the sector job has the mornings and the
+    # weekend nights, docs/JOBS.md 4b); its freshness counts weekday hours, its promise is one snapshot after each trading day.
+    OffloadTask(name=factors.TASK, title="Factor statistics of sectors and companies",
+                what="how the 35 FinLit sectors and the 500 largest companies moved with 15 world series (beta with its Newey-West standard "
+                     "error, t, R squared, sign stability, N and sample period over 250 and 750 sessions), as immutable snapshots",
+                runner="github", workflow="offload-factor-betas.yml",
+                export=export_factor_betas, validate=validate_factor_betas, write=write_factor_betas, summary=summary_factor_betas,
+                compute=factors.compute, deadline_min=150, fresh_h=30.0, stale_h=54.0, fallback_limit=100,
+                fallback_text="the statistics of the 35 sectors and the 100 largest companies", part=14, job="impact-stats",
+                sla_kind="session", sla_h=16.0, weekday_age=True,
+                when="Sent on weekday nights (Monday to Friday, from 23:00 IST; the sector job has the mornings and the weekend nights) by the "
+                     "impact-stats job"),
 )}

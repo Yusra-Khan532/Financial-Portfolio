@@ -3,7 +3,7 @@
 /* developer file 45: the box is the brand gold and its figures ink (green means only up; the CAGR chips keep it) */
 .fcst { width: 100%; padding: 14px 16px 12px; border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--border)); border-radius: var(--r-ctl); background: color-mix(in srgb, var(--gold) 6%, var(--s1)); text-align: left; }
 .fcst .fcst-t { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font: 700 var(--fs-14, 14px) var(--sans); color: var(--text); }
-.fcst .fcst-t svg { width: 16px; height: 16px; color: var(--gold); }   /* developer file 45: a heading's icon is gold */
+.fcst .fcst-t svg { width: 16px; height: 16px; --flic-w: 1.5px; color: var(--gold); }   /* developer file 45: a heading's icon is gold */
 .fcst .fcst-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .fcst .fcst-h { min-width: 0; padding: 0 14px; } .fcst .fcst-h:first-child { padding-left: 0; } .fcst .fcst-h + .fcst-h { border-left: 1px solid var(--border); padding-right: 0; }
 .fcst .fcst-l { margin: 0; font: 500 var(--fs-12, 12px) var(--sans); color: var(--muted); }

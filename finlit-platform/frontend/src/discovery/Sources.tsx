@@ -17,7 +17,7 @@ import { MyNames } from "./CompanyTable";
 import { BKEYS, BUCKET_SORTS, BUCKET_VIEWS, FILED, NAMED, bucketRows, filterBucket, freshB, sortBucket, type BRow, type BState } from "./bucket";
 import { SIZES, SOURCES, VIEW_PATH, bucketPath, codeOf, fmtDate, readT, short, useSources, writeT, type Source, type SrcBucket, type TState } from "./model";
 import { dateFormat } from "../lib/format";
-import { ExtMark } from "../lib/icons";
+import { ExtMark, Icon } from "../lib/icons";
 import { afterDot, capFirst } from "../lib/dots";
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString("en-IN")} ${n === 1 ? one : many}`;
 
@@ -184,7 +184,7 @@ export function BucketPage({ src, slug }: { src: Source; slug: string }) {
             <td className="dbx-c4"><time title={fmtDate(r.document?.date) || undefined}>{dshort(r.document?.date)}</time></td>
             <td className="dbx-c5">{r.tone?.label ? <span className="dbx-tone" data-t={toneKey(r.tone.label)}>{r.tone.label}</span> : <span className="dsc-na" title="The document has too few finance words to read its tone">Not read</span>}</td>
             <td className="dbx-c6"><button type="button" className="dbx-exp" aria-expanded={open} aria-label={`${open ? "Hide" : "Show"} details for ${short(r.company)}`} onClick={() => toggle(r.s)}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></td>
+              <Icon name="chevronDown" size={16} /></button></td>
           </tr>
           {open && <tr className="dbx-d"><td colSpan={6}><Details r={r} said={said} doc={S0.doc} kw={B.kw} /></td></tr>}
         </Fragment>; })}</tbody></table></div>

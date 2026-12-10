@@ -90,10 +90,10 @@ a.mkt-card:focus-visible, .mkt-ix:focus-visible, .mkt-row:focus-visible { outlin
 .mkt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 4px; }
 .mkt-tool { display: grid; justify-items: center; gap: 6px; padding: 4px 2px; color: var(--text); font: 500 var(--fs-12)/1.2 var(--font-sans); text-align: center; text-decoration: none; }
 .mkt-tool span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: var(--r-ctl); background: var(--s1); border: 1px solid var(--border); color: var(--gold); }
-.mkt-tool svg { width: 18px; height: 18px; }
+.mkt-tool svg { width: 20px; height: 20px; --flic-w: 1.6px; }
 .mkt-join { display: flex; align-items: center; gap: 12px; margin-top: 26px; }
 .mkt-ji { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--r-ctl); background: var(--gold-soft); color: var(--gold); }
-.mkt-ji svg { width: 18px; height: 18px; }
+.mkt-ji svg { width: 20px; height: 20px; --flic-w: 1.6px; }
 .mkt-join > span:nth-child(2) { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .mkt-join b { font: 600 var(--fs-14)/1.3 var(--font-sans); }
 .mkt-join small { font-size: var(--fs-12); color: var(--muted); line-height: 1.4; }

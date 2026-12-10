@@ -47,7 +47,7 @@
 /* a narrow chart (a 2 x 2 grid, a phone): the same tools, smaller and without dividers, so the toolbar covers as little of the chart as possible */
 .dlm-narrow { padding: 4px; gap: 2px; border-radius: var(--r-ctl); }
 .dlm-narrow .dlm-row { gap: 0; }
-.dlm-narrow .dlm-b { width: 30px; height: 30px; border-radius: var(--r-ctl); } .dlm-narrow .dlm-b svg { width: 16px; height: 16px; }
+.dlm-narrow .dlm-b { width: 30px; height: 30px; border-radius: var(--r-ctl); } .dlm-narrow .dlm-b svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .dlm-narrow .dlm-grip { width: 20px; height: 30px; }
 .dlm-narrow .dlm-sep { display: none; }
 .dlm-narrow .dlm-sw { width: 28px; height: 28px; }

@@ -17,6 +17,7 @@ import { I } from "./parts";
 import "../styles/mi7.css";
 import "../styles/mi391.css";
 import { capFirst } from "../lib/dots";
+import { Icon } from "../lib/icons";
 
 export const VIEW_ORDER: Tab[] = ["all", "equity", "mf", "etf"];
 export const VIEW_NAME: Record<Tab, string> = { all: "All together", equity: "Equity", mf: "Mutual funds", etf: "ETFs" };
@@ -147,7 +148,7 @@ export function NextView({ d, view, onView }: { d: AllInvestments; view: Tab; on
     <div className="mi7-next">
       <button type="button" className={"mi7-nextb v-" + next} onClick={() => onView(next)}>
         <span className="mi7-k">Next view</span><b>{VIEW_NAME[next]}</b><small>Inside: {insideOf(next, d)}</small>
-        <span className="mi7-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+        <span className="mi7-go" aria-hidden="true"><Icon name="arrow" size={16} /></span>
       </button>
     </div>);
 }

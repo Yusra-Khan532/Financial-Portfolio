@@ -82,7 +82,7 @@ describe("Stories in the news (task #587)", () => {
     expect(items[0].textContent).toContain("1 tip or brokerage-call headline held back under FinLit's no-advice rule.");
     expect(items[1].textContent).toContain("Reported by 1 outlet since 07:50 IST. Names: Federal Reserve.");
     expect(items[1].textContent).not.toContain("AI-assisted");
-    expect(within(items[1]).queryByRole("button")).toBeNull();                       // a story of one report has nothing more to show
+    expect(within(items[1]).queryByRole("button", { name: /reports/ })).toBeNull();  // a story of one report has no more reports to show (task #592's card button stays)
     expect(sec.textContent).toContain("431 reports from 73 outlets in the last day");
   });
 

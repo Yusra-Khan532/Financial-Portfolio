@@ -61,7 +61,7 @@ export function OpenCard({ open, onToggle }: { open: boolean; onToggle: () => vo
   return (
     <button type="button" className={buttonClass("secondary", "sm", "pzs-open")} aria-controls="prism" aria-expanded={open} onClick={onToggle}>
       <span>{open ? "Hide the Prism card" : "Show the Prism card"}</span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+      <Icon name="chevronDown" size={16} />
     </button>
   );
 }

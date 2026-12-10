@@ -20,6 +20,7 @@ import { offerPriceText, planOffers, rupees } from "../lib/planOffer";
 import { plansDescription } from "../pages/Plans";
 import { priceText } from "./__fixtures__/priceText553";
 import { MENU } from "../lib/nav";
+import { ICONS } from "../lib/icons";
 
 const FE = join(__dirname, "../..");
 const read = (p: string) => readFileSync(join(FE, p), "utf8");
@@ -343,7 +344,8 @@ describe("task #553 points 39-40, 74: the hero fills the first screen; Scroll to
     const { container, stop } = landing();
     const wrap = container.querySelector(".hh-top > .wrap")!;
     const cue = wrap.lastElementChild as HTMLButtonElement;
-    expect(cue.outerHTML).toBe('<button type="button" class="fl-cue" aria-label="Scroll down to the platform"><span>Scroll to explore</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>');
+    // task #626 (icons v2): the arrow is the shared set's chevronDown at 16 px (lib/icons), hidden from screen readers
+    expect(cue.outerHTML).toBe('<button type="button" class="fl-cue" aria-label="Scroll down to the platform"><span>Scroll to explore</span><svg class="ico flic flic-16" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONS.chevronDown.replace(/\/>/g, "></path>") + '</svg></button>');
     act(() => { cue.click(); });
     expect(scrolled).toEqual([["platform", { behavior: "smooth", block: "start" }]]);
     stop();
