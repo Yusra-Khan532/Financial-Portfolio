@@ -8,7 +8,11 @@
 .mg-head > .cs-panel { grid-column: 1 / -1; }
 .mg-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
 .mg-note { margin: 8px 0 0; }
-.mg-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 20px 0 16px; padding: 10px 14px; border: 1px solid var(--border-strong); border-left: 5px solid var(--text); border-radius: var(--r-ctl); background: var(--s1); box-shadow: 0 6px 18px -12px color-mix(in srgb, var(--text) 35%, transparent); position: sticky; top: 70px; z-index: 30; }
+/* task #625: the wrapper is what sticks under the site header; once it is stuck (lib/stuckBand.ts adds .mg-stuck) its ::before paints a band in the header's
+   own colour from the header's bottom edge to the bar's bottom, so the calendar no longer shows in the 5 px above the bar or at its rounded corners */
+.mg-tabsw { position: sticky; top: 70px; z-index: 30; margin: 20px 0 16px; }
+.mg-tabsw.mg-stuck::before { content: ""; position: absolute; z-index: -1; pointer-events: none; top: calc(-1 * var(--stuck-t, 5px) - 1px); bottom: 0; left: calc(-1 * var(--stuck-l, 0px)); right: calc(-1 * var(--stuck-r, 0px)); background: var(--stuck-bg, var(--bg)); box-shadow: var(--stuck-sh, none); }
+.mg-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; padding: 10px 14px; border: 1px solid var(--border-strong); border-left: 5px solid var(--text); border-radius: var(--r-ctl); background: var(--s1); box-shadow: 0 6px 18px -12px color-mix(in srgb, var(--text) 35%, transparent); }
 .mg-tabs-ic { flex: none; width: 34px; height: 34px; border-radius: var(--r-ctl); background: var(--s2); border: 1px solid var(--border); display: grid; place-items: center; color: var(--text); }
 .mg-tabs-ic svg { width: 16px; height: 16px; }
 .mg-tabs-k { font: 700 var(--fs-14)/1.2 var(--sans); color: var(--text); margin-right: 6px; white-space: nowrap; }
@@ -38,6 +42,6 @@
 @media (max-width: 760px) {
   .mg-head { grid-template-columns: 1fr; } .mg-head .mg-side { align-items: flex-start; }
   .mg-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  .mg-tabs { position: static; padding: 10px; } .mg-tabs-d { flex: 0 0 100%; margin: 0; } .mg-tabs button { flex: 1 1 100%; }
+  .mg-tabsw { position: static; } .mg-tabs { padding: 10px; } .mg-tabs-d { flex: 0 0 100%; margin: 0; } .mg-tabs button { flex: 1 1 100%; }
   .mg-more-g { grid-template-columns: 1fr; }
 }
