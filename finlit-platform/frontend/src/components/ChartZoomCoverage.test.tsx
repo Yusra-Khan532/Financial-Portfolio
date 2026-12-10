@@ -149,6 +149,7 @@ EXEMPT["pages/WorldCalendar.tsx"] = "the small line (100 x 28) inside each world
 // task #548: the compare page as the team's design pack "FinLit-MF-Compare" draws it: the Growth of ₹100 chart has the pack's own zoom (+, −, Reset, keys
 // + and −) and every panel chart sits in the chart panel beside the table, whose rows write every figure; the pack has no enlarge arrow
 for (const f of ["mf/compare548/charts.tsx", "mf/compare548/ui.tsx", "mf/compare548/Matrix.tsx", "mf/compare548/Page.tsx", "mf/compare548/Panel.tsx"]) EXEMPT[f] = "the compare page as the design pack FinLit-MF-Compare draws it (task #548): its own zoom on the ₹100 chart, the panel charts beside a table that writes every figure; no enlarge arrow in the pack";
+EXEMPT["components/p2/breadth/BreadthBand.tsx"] = "Sector Pulse's market breadth band as Phase 2 pack 01 draws it (task #632): the year chart has its own Chart, Average and Period switches and a tooltip on every day, the five figures and the size table write every number beside it; no enlarge arrow in the pack";
 
 const files = (() => {
   const out: string[] = [];
