@@ -8,7 +8,7 @@ import { adminMonitoring } from "../lib/account";
 import { useAuthMaybe } from "../lib/auth";
 import { useDocTitle } from "../lib/title";
 import { Chip } from "../components/ui";
-import { recordLine, stateTone, stateWord, when } from "../lib/monitorText";
+import { GOOD_PCT, healthTone, healthWord, isDegraded, recordLine, when } from "../lib/monitorText";
 
 type Check = { name: string; up: boolean | null; goodPct: number | null; checks: number; checkedAt: string | null };
 export type PublicStatus = { checks: Check[]; allUp: boolean; note: string | null; asOf: string };
@@ -21,7 +21,7 @@ function CheckList({ checks }: { checks: Check[] }) {
           <b>{c.name}</b>
           <span style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
             <span className="muted">{recordLine(c.goodPct, c.checks)} · Last checked {when(c.checkedAt)}</span>
-            <Chip tone={stateTone(c.up)}>{stateWord(c.up)}</Chip>
+            <Chip tone={healthTone(c.up, c.goodPct, c.checks)}>{healthWord(c.up, c.goodPct, c.checks)}</Chip>
           </span>
         </li>))}
     </ul>);
@@ -41,6 +41,13 @@ function InternalChecks() {
     </section>);
 }
 
+/** The headline (task #631 SS1): "Everything is up" only when every service answers and at least 99% of its recent checks were good. */
+export function headline(s: PublicStatus): string {
+  if (s.note) return "Status not available right now";
+  if (!s.allUp) return "Something is down";
+  return s.checks.some((c) => isDegraded(c.up, c.goodPct, c.checks)) ? "Some services are degraded" : "Everything is up";
+}
+
 export function StatusPage() {
   const auth = useAuthMaybe();
   const isAdmin = auth?.isAdmin === true && auth.seesAll;   // an admin previewing a plan sees the page as that plan's members do
@@ -55,7 +62,9 @@ export function StatusPage() {
       {!s && !q.isError && <div className="skeleton" style={{ height: 160 }} role="status" aria-label="Loading the status" />}
       {s && (
         <section className="card acct-c" aria-live="polite">
-          <h2>{s.note ? "Status not available right now" : s.allUp ? "Everything is up" : "Something is down"}</h2>
+          <h2>{headline(s)}</h2>
+          {!s.note && s.allUp && s.checks.some((c) => isDegraded(c.up, c.goodPct, c.checks)) &&
+            <p className="muted">Degraded: the service answers now, but fewer than {GOOD_PCT}% of its recent checks were good.</p>}
           {s.note && <p className="muted">{s.note} The website itself may still be working normally.</p>}
           {s.checks.length > 0 && <CheckList checks={s.checks} />}
           <p className="muted" style={{ marginTop: 12 }}>Read {when(s.asOf)}.</p>

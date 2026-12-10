@@ -203,7 +203,7 @@ export function SharesTable(p: Props) {
     // task #388 (developer file 38, T3): in the holding groups, Latest price and Today carry their group's classes like Value now, so the blue line and
     // tint of WHAT IT IS WORTH NOW run from the heading to the last row (and the Columns menu hides them with their headings)
     const inWorth = ov && !!p.lots;
-    if (c.id === "price") return <td key={c.id} className={inWorth ? "r x-c2 x-gs cg-h" : "r"}>{h.price == null ? <Dash why="No price in the stored report." /> : priceText(h.price)}</td>;
+    if (c.id === "price") return <td key={c.id} className={inWorth ? "r x-c2 x-gs cg-h" : "r"} data-p1-keep="">{h.price == null ? <Dash why="No price in the stored report." /> : priceText(h.price)}</td>;
     if (c.id === "change") return <td key={c.id} className={inWorth ? "r x-c2 cg-h" : "r"}>{h.changePct == null ? <Dash why="No change in the stored report." /> : <span className={h.changePct > 0 ? "pfx-up" : h.changePct < 0 ? "pfx-down" : ""}>{changeText(h.changePct)}</span>}</td>;
     if (c.id === "cap") return <td key={c.id} className="r">{h.marketCapCr == null ? <Dash why="No market cap in the stored report." /> : `₹${money(h.marketCapCr)} Cr`}</td>;
     if (c.id === "score") { const v = scoreOf(h, model).value; return <td key={c.id} className={("c " + groupCls(c.id)).trim()}><span className="eq-ps"><Chip v={v} big why={scoreWhy(h, model) || undefined} />{v != null && <small className={"eq-pw " + (v >= 70 ? "hi" : v >= 50 ? "mid" : "lo")}>{prismBandWord(v, h.prism?.label)}</small>}</span></td>; }
