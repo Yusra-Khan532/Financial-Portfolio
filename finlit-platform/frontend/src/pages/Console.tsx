@@ -37,6 +37,7 @@ import { OffloadAdmin } from "../components/admin/OffloadAdmin";   // Global Des
 import { fundJobLine, fundPollMs } from "../lib/fundJobs";
 import { codeText } from "../lib/companyLabel";
 import { dateFormat } from "../lib/format";
+import { afterDot, capFirst } from "../lib/dots";
 
 const day = (iso: string | null) => (iso ? dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso)) : "—");
 const stamp = (iso: string) => dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
@@ -77,7 +78,7 @@ function Features() {
       {!q.data ? <div className="skeleton" style={{ height: 50 }} /> : q.data.features.map((f) => (
         <div key={f.name} style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", padding: "8px 0" }}>
           <b>{LABEL[f.name] || f.name}</b>
-          <span className="muted">{f.enabled ? "On for everyone" : "Administrators only"}{f.updatedBy ? ` · changed by ${f.updatedBy}, ${stamp(f.updatedAt)}` : ""}</span>
+          <span className="muted">{f.enabled ? "On for everyone" : "Administrators only"}{f.updatedBy ? ` · Changed by ${f.updatedBy}, ${stamp(f.updatedAt)}` : ""}</span>
           <button className={"btn" + (f.enabled ? "" : " primary")} disabled={set.isPending} onClick={() => set.mutate({ name: f.name, enabled: !f.enabled })}>{f.enabled ? "Switch off" : "Switch on for everyone"}</button>
         </div>))}
     </section>
@@ -160,7 +161,7 @@ function Users() {
       {list.isError && <div className="formerr">{msg(list.error)}</div>}
       <div className="tw"><table className="qtt"><thead><tr><th>Member</th><th>Plan</th><th>Until</th><th>Status</th><th>2-step</th><th>Joined</th><th>Last sign-in</th></tr></thead>
         <tbody>{list.data?.users.map((u) => (
-          <tr key={u.id}><td><b>{u.email}</b>{u.name ? <small className="muted"> · {u.name}</small> : null}{u.role === "admin" && <span className="chip gold" style={{ marginLeft: 6 }}>Admin</span>}{!u.verified && <><span className="chip" style={{ marginLeft: 6 }}>Unverified</span> <button className="btn" style={{ marginLeft: 6, padding: "2px 10px" }} onClick={() => patch.mutate({ id: u.id, b: { verify_email: true } })}>Confirm email</button></>}</td>
+          <tr key={u.id}><td><b>{u.email}</b>{u.name ? <small className="muted"> · {capFirst(u.name)}</small> : null}{u.role === "admin" && <span className="chip gold" style={{ marginLeft: 6 }}>Admin</span>}{!u.verified && <><span className="chip" style={{ marginLeft: 6 }}>Unverified</span> <button className="btn" style={{ marginLeft: 6, padding: "2px 10px" }} onClick={() => patch.mutate({ id: u.id, b: { verify_email: true } })}>Confirm email</button></>}</td>
             <td><select aria-label={`Plan for ${u.email}`} value={keyOf(u.plan)} onChange={(e) => patch.mutate({ id: u.id, b: { plan: e.target.value as acct.AdminUser["plan"], plan_days: e.target.value === "free" ? undefined : 365 } })}>{PLAN_KEYS.map((p) => <option key={p} value={p}>{planName(p)}</option>)}</select></td>
             <td>{day(u.planUntil)}</td>
             <td><button className="btn" onClick={() => patch.mutate({ id: u.id, b: { status: u.status === "active" ? "disabled" : "active" } })}>{u.status === "active" ? "Disable" : "Enable"}</button>{" "}<button className="btn" onClick={() => { const up = u.role !== "admin"; if (window.confirm(up ? `Make ${u.email} an administrator? They will set up their own authenticator app at their next sign-in.` : `Remove administrator access from ${u.email}?`)) patch.mutate({ id: u.id, b: { role: up ? "admin" : "investor" } }); }}>{u.role === "admin" ? "Remove admin" : "Make admin"}</button></td>
@@ -201,7 +202,7 @@ function Health() {
           <p className="muted">
             <b>Database wake budget:</b>{" "}
             {h.dbWake.available
-              ? <>about {h.dbWake.wakesToday} wake{h.dbWake.wakesToday === 1 ? "" : "s"} today ({h.dbWake.awakeMinutesToday} min awake) · this month about {h.dbWake.monthAwakeHours} awake hours = {h.dbWake.monthCuHours} of {h.dbWake.budgetCuHours} compute-hours ({h.dbWake.pct}%). </>
+              ? <>about {h.dbWake.wakesToday} wake{h.dbWake.wakesToday === 1 ? "" : "s"} today ({h.dbWake.awakeMinutesToday} min awake) · This month about {h.dbWake.monthAwakeHours} awake hours = {h.dbWake.monthCuHours} of {h.dbWake.budgetCuHours} compute-hours ({h.dbWake.pct}%). </>
               : <>not available (the counter in Redis could not be read). </>}
             <span title={h.dbWake.assumption}>An estimate from this server's own timers and visitors; Neon's Usage page is the authority.</span>
           </p>
@@ -222,12 +223,12 @@ function Health() {
           if it is a Cloudflare or hosting address, add that range to <code>TRUSTED_PROXIES</code>.
         </p>
       )}
-      <p className="muted">Last load: {h.lastLoad ? stamp(h.lastLoad) : "never"} · last 24 hours: {Object.entries(h.runs24h).map(([k, v]) => `${v} ${k}`).join(", ") || "no runs"}.</p>
+      <p className="muted">Last load: {h.lastLoad ? stamp(h.lastLoad) : "never"} · Last 24 hours: {Object.entries(h.runs24h).map(([k, v]) => `${v} ${k}`).join(", ") || "no runs"}.</p>
       {h.universe === 0 && <div className="formerr">The company list is empty. Run <code>python -m finlit.worker refresh-universe</code>, then <code>probe</code> and <code>ingest-all</code>.</div>}
       {h.coverage && <div style={{ marginTop: 14 }}>
         <h3 style={{ margin: "0 0 6px", font: "600 16px var(--sans)" }}>What the provider sent against what the reports show</h3>
-        <p className="muted">{Object.entries(h.coverage.byState).map(([k, v]) => `${v} ${k}`).join(" · ") || "No company checked yet"}. "Provider sent it, report lacks it" must always be zero: any line below is a fault to fix, not a data gap.</p>
-        {h.coverage.mismatches.length > 0 ? <div className="formerr" role="alert"><b>{h.coverage.mismatches.length} companies where the provider sent data the report lacks:</b> {h.coverage.mismatches.map((m) => `${m.symbol} (${m.lines.join("; ")})`).join(" · ")}</div> : <p className="pos">None: every figure the provider sent is shown.</p>}
+        <p className="muted">{Object.entries(h.coverage.byState).map(([k, v]) => `${v} ${k}`).map(afterDot).join(" · ") || "No company checked yet"}. "Provider sent it, report lacks it" must always be zero: any line below is a fault to fix, not a data gap.</p>
+        {h.coverage.mismatches.length > 0 ? <div className="formerr" role="alert"><b>{h.coverage.mismatches.length} companies where the provider sent data the report lacks:</b> {h.coverage.mismatches.map((m) => `${m.symbol} (${m.lines.join("; ")})`).map(afterDot).join(" · ")}</div> : <p className="pos">None: every figure the provider sent is shown.</p>}
         {h.coverage.providerEmpty.length > 0 && <p className="muted">The provider sent nothing for: {h.coverage.providerEmpty.map((c) => `${c.symbol}${c.name ? " " + c.name : ""}`).join(", ")}.</p>}
       </div>}
       <div style={{ marginTop: 14 }}>
@@ -236,7 +237,7 @@ function Health() {
         {!h.integrity ? <p className="muted">The nightly audit has not run yet. It samples up to 40 companies a night and checks prices, latest quarter, profit and loss sums, declared results and risk figures.</p> : (
           <>
             <p className="muted">Last audit {stamp(h.integrity.at)}, {h.integrity.sampled} companies sampled.</p>
-            <ul style={{ paddingLeft: 18 }}>{h.integrity.checks.map((c) => <li key={c.key}><b style={{ color: c.level === "green" ? "var(--gain)" : c.level === "amber" ? "var(--warn, #b7791f)" : "var(--loss)" }}>{c.level === "green" ? "Green" : c.level === "amber" ? "Amber" : "Red"}</b> · {c.label}: {c.message}{c.examples.length > 0 && <span className="muted mono"> e.g. {c.examples.join(" | ")}</span>}</li>)}</ul>
+            <ul style={{ paddingLeft: 18 }}>{h.integrity.checks.map((c) => <li key={c.key}><b style={{ color: c.level === "green" ? "var(--gain)" : c.level === "amber" ? "var(--warn, #b7791f)" : "var(--loss)" }}>{c.level === "green" ? "Green" : c.level === "amber" ? "Amber" : "Red"}</b> · {capFirst(c.label)}: {c.message}{c.examples.length > 0 && <span className="muted mono"> e.g. {c.examples.join(" | ")}</span>}</li>)}</ul>
           </>
         )}
       </div>

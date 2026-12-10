@@ -9,6 +9,7 @@ import type { Table } from "./api";
 import { shareDefined } from "./dupont";
 import { MINUS, nf } from "./format";
 import { DRIVER_NAME, DUPONT_LIMITS as L, INSIGHT_RULES, MEASURE_FORMAT, QUALITY_SCORE, type InsightRule, type Measure } from "./dupontRules";
+import { capFirst } from "./dots";
 
 export type Basis = "year-end" | "average";
 export type View = "reported" | "normalized";
@@ -191,7 +192,7 @@ export function driverRows(m: Move | null): DriverRow[] {
   }).sort((a, b) => b.size - a.size);
   return rows.map(({ size: _s, ...x }, i) => {
     const top = i === 0 && x.dir !== 0;
-    const effect = x.dir === 0 ? "• no change" : `${x.dir > 0 ? "▲ pushed ROE up" : "▼ pulled ROE down"}${top ? " most" : ""}${x.share != null ? (x.share < 0 ? ` · offset ${nf(-x.share, 0)}% of the move` : ` · ${nf(x.share, 0)}% of the move`) : ""}`;
+    const effect = x.dir === 0 ? "• no change" : `${x.dir > 0 ? "▲ pushed ROE up" : "▼ pulled ROE down"}${top ? " most" : ""}${x.share != null ? (x.share < 0 ? ` · Offset ${nf(-x.share, 0)}% of the move` : ` · ${capFirst(nf(x.share, 0))}% of the move`) : ""}`;
     return { ...x, top, effect };
   });
 }

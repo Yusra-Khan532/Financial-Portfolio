@@ -73,6 +73,7 @@ import { planName } from "../lib/planNames";
 import { AiSummaryCard } from "../swot/AiSummaryCard";   // task #551: the AI summary (SWOT) of the member's own funds
 
 const errText = (e: unknown) => ((e as { body?: { detail?: string } })?.body?.detail) || (e instanceof Error ? e.message : "Something went wrong. Please try again.");
+import { afterDot, capFirst } from "../lib/dots";
 
 /* --------------------------------------------------------------- fund search */
 function FundSearch({ onPick, placeholder = "Search a fund by name or ISIN…" }: { onPick: (f: Fund) => void; placeholder?: string }) {
@@ -90,7 +91,7 @@ function FundSearch({ onPick, placeholder = "Search a fund by name or ISIN…" }
         <ul role="listbox" aria-label="Funds found" aria-busy={busy}>
           {err && <li className="none">{err}</li>}
           {!err && !busy && !items.length && <li className="none">No fund matches “{q}”.</li>}
-          {items.map((f) => <li key={f.code} role="option" aria-selected="false"><button type="button" onClick={() => { onPick(f); setQ(""); setItems([]); }}><b>{f.name}</b><small>{f.amc} · {f.plan} · {f.option}{f.navDate ? ` · NAV ${dateIN(f.navDate)}` : ""}</small></button></li>)}
+          {items.map((f) => <li key={f.code} role="option" aria-selected="false"><button type="button" onClick={() => { onPick(f); setQ(""); setItems([]); }}><b>{f.name}</b><small>{f.amc} · {capFirst(f.plan)} · {capFirst(f.option)}{f.navDate ? ` · NAV ${dateIN(f.navDate)}` : ""}</small></button></li>)}
         </ul>)}
     </div>
   );
@@ -103,7 +104,7 @@ function Review({ st, pv, pf, pfName, pdf, onClose, onDone }: { st: Statement; p
   const [skip, setSkip] = useState<Set<number>>(() => initialSkips(pv.rows)), [move, setMove] = useState<Set<number>>(new Set()), [existing, setExisting] = useState<"skip" | "replace">("skip"), [err, setErr] = useState(""), [changing, setChanging] = useState<number | null>(null);
   const c = reviewCounts(pv.rows, dec, skip), room = pv.capacity.room;
   const items = commitItems(pv.rows, dec, skip, move);
-  const hdr = Object.entries(st.headers).map(([k, v]) => `${v} → ${FIELD_LABEL[k as keyof typeof FIELD_LABEL]}`).join(" · ");
+  const hdr = Object.entries(st.headers).map(([k, v]) => `${v} → ${FIELD_LABEL[k as keyof typeof FIELD_LABEL]}`).map(afterDot).join(" · ");
   const pick = (r: ReviewRow, code: number | null, fund: Fund | null) => setDec((d) => ({ ...d, [r.i]: { code, fund } }));
   const go = async () => {
     setErr("");
@@ -124,10 +125,10 @@ function Review({ st, pv, pf, pfName, pdf, onClose, onDone }: { st: Statement; p
           return (
             <tr key={r.i} className={"st-" + r.status}>
               <td data-label="Line">{r.row || r.i + 1}</td>
-              <td data-label="In your file"><b>{r.name || r.isin || "(no name)"}</b><small>{r.units != null ? `${r.units} units` : ""}{r.invested != null ? ` · ${rupees(r.invested)}` : ""}{r.boughtOn ? ` · ${dateIN(r.boughtOn)}` : ""}{r.folio ? ` · folio ${r.folio}` : ""}</small></td>
+              <td data-label="In your file"><b>{r.name || r.isin || "(no name)"}</b><small>{r.units != null ? `${r.units} units` : ""}{r.invested != null ? ` · ${capFirst(rupees(r.invested))}` : ""}{r.boughtOn ? ` · ${capFirst(dateIN(r.boughtOn))}` : ""}{r.folio ? ` · Folio ${r.folio}` : ""}</small></td>
               <td data-label="Status"><span className={"mp-chip st-" + r.status}>{STATUS_WORD[r.status]}</span></td>
               <td data-label="Fund in FinLit">
-                {can && d?.fund && changing !== r.i && <div><b>{d.fund.name}</b><small>{d.fund.amc} · {d.fund.plan} · {d.fund.option}</small> <button className="mp-link" onClick={() => setChanging(r.i)}>Change</button></div>}
+                {can && d?.fund && changing !== r.i && <div><b>{d.fund.name}</b><small>{d.fund.amc} · {capFirst(d.fund.plan)} · {capFirst(d.fund.option)}</small> <button className="mp-link" onClick={() => setChanging(r.i)}>Change</button></div>}
                 {can && (!d?.fund || changing === r.i) && (<>
                   {r.candidates.length > 0 && <select aria-label={`Choose the fund for line ${r.row || r.i + 1}`} value={d?.code ?? ""} onChange={(e) => { const f = r.candidates.find((x) => x.code === Number(e.target.value)) || null; pick(r, f ? f.code : null, f); setChanging(null); }}>
                     <option value="">Choose a fund…</option>{r.candidates.map((f) => <option key={f.code} value={f.code}>{f.name} ({f.plan}, {f.option}{f.active ? "" : ", stopped"})</option>)}</select>}
@@ -341,11 +342,11 @@ export function MfPortfolioPage() {
     ["NAVs", `close of ${navDates(all).length ? andList(navDates(all)) : "the last trading day"}`],
     ...(view === "funds" ? [["Filings", `the last ${wc.q.data?.days ?? 90} days`] as [string, ReactNode]] : []),
     ...(view !== "risk" && holdDates.length ? [["Holdings", holdDates.length === 1 ? `each fund’s ${holdDates[0]} file` : `each fund’s latest file (${holdDates.join(", ")})`] as [string, ReactNode]] : []),
-    ...(view === "risk" ? [["Risk figures", "weekly NAVs, past year · swings and falls over 3 years"] as [string, ReactNode]] : []),
+    ...(view === "risk" ? [["Risk figures", "weekly NAVs, past year · Swings and falls over 3 years"] as [string, ReactNode]] : []),
   ];
   // task #389 (Phone): What changed folds to "N companies filed in the last 90 days · N new since D"
   const wcFiled = new Set(wc.rows.map((r) => r.s)).size;
-  const wcLine = !wc.q.data ? "Reading what the companies inside your funds filed…" : `${countOf(wcFiled, "company", "companies")} filed in the last ${wc.q.data.days ?? 90} days${wc.lastVisit ? ` · ${wc.newN} new since ${dayMonth(wc.lastVisit)}` : ""}`;
+  const wcLine = !wc.q.data ? "Reading what the companies inside your funds filed…" : `${countOf(wcFiled, "company", "companies")} filed in the last ${wc.q.data.days ?? 90} days${wc.lastVisit ? ` · ${capFirst(wc.newN)} new since ${dayMonth(wc.lastVisit)}` : ""}`;
   // the reading of a stock inside the funds (COMMON-RULES 3): FinLit Prism, on a plan that has it (task #283); none otherwise; the words are the server's
   const readingOf = (sym: string | null): Reading => { const u = sym ? byU.get(sym) : undefined; if (!u || !has(PLAN_FOR_PRISM)) return null;
     return u.prism_final != null ? { word: u.prism_label ? u.prism_label.charAt(0) + u.prism_label.slice(1).toLowerCase() : null, score: u.prism_final } : null; };
@@ -364,7 +365,7 @@ export function MfPortfolioPage() {
           <div className="ptk-t1">
             <div className="ptk-ht"><h1 className="ui-title">MF portfolio</h1>{/* task #542 item 16: the plan tag only for a reader whose plan does not include the page, with a lock */}{!has(PLAN_FOR_FUND_PORTFOLIO) && <p className="ptk-plan mfp-plan"><span><Icon name="lock" />{planName(PLAN_FOR_FUND_PORTFOLIO)}</span></p>}
               <Tip text="How healthy your mutual funds are, what sits inside them, how alike they are, and how risky they are together." how="Start with names; add units when you want the figures to follow your money. Each fund is read by its ISIN, which names the exact plan and option." label="About the MF portfolio" />
-              {d?.dataDate && <span className="ptk-asof">NAVs at close · {dm(d.dataDate)}</span>}</div>
+              {d?.dataDate && <span className="ptk-asof">NAVs at close · {capFirst(dm(d.dataDate))}</span>}</div>
             <AddBox placeholder="Add a fund by name or ISIN" noun={["fund", "funds"]} useResults={useFundGroupResults} full={full} fullWhy={`Your plan holds ${limit} funds. Remove one to add another.`}
               resolve={async () => null} onSeveral={async () => undefined} onSeveralOpen={() => setSeveral(true)}
               onAdd={(sg) => { const g = groupOf(sg.id); if (g) setPicked(g); }}
@@ -379,7 +380,7 @@ export function MfPortfolioPage() {
                   <ClearPortfolio count={d?.count ?? 0} noun="fund" kind="MF" className="btn" goes={["each fund's units, purchases and folio", "the figures worked out from them: health, mix, overlap and risk"]}
                     onClear={async () => { await w.clear.mutateAsync(); }}
                     onUndo={async () => { try { await w.undoClear.mutateAsync(); } catch (x) { if ((x as { status?: number }).status === 410) throw new Error("The clear is final: Undo is only possible for 10 seconds."); throw x; } }} />
-                  <p>{d ? `${d.count} ${d.count === 1 ? "fund" : "funds"} · ${limit} on your plan` : `${limit} on your plan`}</p></>}</MenuButton>
+                  <p>{d ? `${d.count} ${d.count === 1 ? "fund" : "funds"} · ${capFirst(limit)} on your plan` : `${limit} on your plan`}</p></>}</MenuButton>
                 {/* task #389 (developer file 32, Top 1): "Add to [select]" in the add row, after Import and ⋯ (the full-width "Funds you add or upload go to" bar goes) */}
                 {pfList.length > 1 && <label className="px-addto"><span>Add to</span><select aria-label="Funds you add go to" value={goTo} onChange={(e) => (cur === "all" ? setGoTo(e.target.value) : setCur(e.target.value))}>
                   {pfList.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>}</>} />

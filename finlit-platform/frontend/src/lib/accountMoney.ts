@@ -9,6 +9,7 @@
 import { aggOf, moneyOf } from "./ledger";
 import type { AllInvestments } from "./myInvest";
 import { DEFAULT_PF, type Holding } from "./portfolio";
+import { afterDot } from "./dots";
 
 /** One account: its Equity portfolios (one or more of the same name), its MF platform and its ETF account (null: none on that page). */
 export type AccountRef = { eq: string[]; mf: string | null; etf: string | null };
@@ -57,5 +58,5 @@ export function accountFigs(a: AccountRef, b: AccountBooks): AccountFigs {
 /** The line under an account's name: "71 shares · 2 ETFs"; a kind not read yet is named as such ("ETFs not read yet"). */
 export function accountSub(f: AccountFigs): string {
   const one = (n: number | null, w: [string, string], k: "funds" | "etfs" | null) => (n == null ? (k && f.unread.includes(k) ? `${w[1]} not read yet` : "") : n ? `${n} ${n === 1 ? w[0] : w[1]}` : "");
-  return [one(f.shares, ["share", "shares"], null), one(f.funds, ["fund", "funds"], "funds"), one(f.etfs, ["ETF", "ETFs"], "etfs")].filter(Boolean).join(" · ") || "nothing yet";
+  return [one(f.shares, ["share", "shares"], null), one(f.funds, ["fund", "funds"], "funds"), one(f.etfs, ["ETF", "ETFs"], "etfs")].filter(Boolean).map(afterDot).join(" · ") || "nothing yet";
 }

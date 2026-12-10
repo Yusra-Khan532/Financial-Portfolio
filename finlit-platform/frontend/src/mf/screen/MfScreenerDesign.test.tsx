@@ -80,7 +80,7 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
     const heads = [...panel().querySelectorAll(".fgx-g .fgx-t")].map((x) => x.textContent);
     expect(heads).toEqual(GROUPS.map((g) => g.title)); expect(heads).toHaveLength(17);
-    expect([...panel().querySelectorAll(".mfs-sec")].map((x) => x.textContent)).toEqual(["Quick shortlist", "Start here · what and how", "Risk, returns and cost", "Narrow down"])   // task #372: the score first
+    expect([...panel().querySelectorAll(".mfs-sec")].map((x) => x.textContent)).toEqual(["Quick shortlist", "Start here · What and how", "Risk, returns and cost", "Narrow down"])   // task #372: the score first
     const first = panel().querySelector("#mfs-groups .fgx-g")!; expect(first.getAttribute("data-fgx")).toBe("score");   // task #372: the topmost filter, with a crown
     expect(first.querySelector(".fgx-gi")).not.toBeNull();
     expect(heads.slice(0, 4)).toEqual(["FinLit Mutual Fund Score", "Type and category", "Sub-category", "Plan, option and status"]);   // task #372
@@ -204,7 +204,7 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
     expect((p.querySelector("#mfs-groups") as HTMLElement).hidden).toBe(false);
     expect(screen.queryByRole("dialog")).toBeNull();                     // in place, not a sheet
   });
-  it("the table's columns carry the pack's names, and each fund reads 'house · plan · option' then its category (task #453: the NAV has its own column)", async () => {
+  it("the table's columns carry the pack's names, and each fund reads 'house · Plan · Option' then its category (task #453: the NAV has its own column)", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
     const heads = [...document.querySelectorAll(".mfs-table thead th")].map((th) => th.textContent!.replace(/[▲▼]/g, "").trim());
     expect(heads.slice(1)).toEqual(["Mutual Fund Score", "NAV", "1 year", "3 yrs a year", "5 yrs a year", "Expense", "Size", "Volatility 3 yrs", "Biggest fall", "Rank 3 yrs"]);   // task #530: no SIP XIRR columns (task #484 had added them)

@@ -155,7 +155,7 @@ describe("screener", () => {
   it("task #542 (items 13, 58, 138): the date the scores were worked out reads 23 Oct 2026 in all three places, never 2026-10-23", async () => {
     setup(); wrap(<FundScoreScreenerPage />);
     await screen.findByText("Fund 1");
-    expect(document.querySelector(".mf-count")!.textContent).toMatch(/scores worked out 23 Oct 2026/);
+    expect(document.querySelector(".mf-count")!.textContent).toMatch(/Scores worked out 23 Oct 2026/);
     expect(document.body.textContent).toContain("23 Oct 2026");
     expect(document.body.textContent).not.toMatch(/\b20\d\d-\d\d-\d\d\b/);
   });

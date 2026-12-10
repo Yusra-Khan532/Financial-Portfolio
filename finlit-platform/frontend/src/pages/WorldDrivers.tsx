@@ -15,6 +15,7 @@ import {
   type CompanyNote, type Driver, type DriverSummary, type Effect, type Rule, type Source,
 } from "../lib/worldDrivers";
 import "../styles/world-drivers.css";
+import { afterDot, capFirst } from "../lib/dots";
 
 export const DRIVERS_LINE = "How world and India drivers reach Indian sectors: the channel each works through, the direction it tends to push and why.";
 const DEFAULT = "crude-oil";
@@ -34,14 +35,14 @@ function Sources({ list, title = "Sources" }: { list: Source[]; title?: string }
       <h3>{title}</h3>
       <ul>{list.map((s) => (
         <li key={s.url + s.title}><a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.title}</a>
-          <span>{[s.publisher, s.date ? `read ${day(s.date)}` : ""].filter(Boolean).join(" · ")}</span></li>))}</ul>
+          <span>{[s.publisher, s.date ? `read ${day(s.date)}` : ""].filter(Boolean).map(afterDot).join(" · ")}</span></li>))}</ul>
     </div>
   );
 }
 
 function TargetCard({ r }: { r: Rule }) {
   const href = pulseHref(r.pulse);
-  const where = r.level === "sector" ? r.macroSector : r.level === "industry" || r.industry === r.sector ? r.sector : `${r.industry} · ${r.sector}`;   // one name when NSE uses it twice
+  const where = r.level === "sector" ? r.macroSector : r.level === "industry" || r.industry === r.sector ? r.sector : `${r.industry} · ${capFirst(r.sector)}`;   // one name when NSE uses it twice
   return (
     <li className={`wdl-t wdl-t-${r.effect}`}>
       <div className="wdl-t-head">
@@ -66,7 +67,7 @@ function CompanyCard({ c }: { c: CompanyNote }) {
     <li className={`wdl-t wdl-co wdl-t-${c.effect}`}>
       <div className="wdl-t-head">
         <EffectTag e={c.effect} />
-        <div className="wdl-t-name"><b><Link to={`/stocks/${encodeURIComponent(c.symbol)}`}>{c.name}</Link></b><span>Company note · {c.basisLabel}{c.industry ? ` · ${c.industry}` : ""}</span></div>
+        <div className="wdl-t-name"><b><Link to={`/stocks/${encodeURIComponent(c.symbol)}`}>{c.name}</Link></b><span>Company note · {capFirst(c.basisLabel)}{c.industry ? ` · ${capFirst(c.industry)}` : ""}</span></div>
       </div>
       <p className="wdl-t-tends">Tends to {c.tends}.</p>
       <p className="wdl-t-why"><span>Why</span> {c.why}</p>
@@ -85,7 +86,7 @@ function Reading({ d }: { d: Driver }) {
   return (
     <p className="wdl-read"><span className="wdl-read-l">{r.label}</span><b className="wdl-read-v">{readingValue(r)}</b>
       {ch && <span className={`wdl-read-c ${r.change! > 0 ? "up" : r.change! < 0 ? "down" : ""}`}>{ch}</span>}
-      <span className="wdl-read-s">{[r.source, r.delay, r.asOf ? `as of ${day(r.asOf)}` : ""].filter(Boolean).join(" · ")}</span></p>
+      <span className="wdl-read-s">{[r.source, r.delay, r.asOf ? `as of ${day(r.asOf)}` : ""].filter(Boolean).map(afterDot).join(" · ")}</span></p>
   );
 }
 
@@ -116,7 +117,7 @@ function DriverFlow({ d, effect, setEffect }: { d: Driver; effect: Effect | ""; 
   return (
     <>
       <section className="card wdl-head" aria-labelledby="wdl-d-h">
-        <div className="wdl-eyebrow">{d.familyLabel} · {d.cadence}</div>
+        <div className="wdl-eyebrow">{d.familyLabel} · {capFirst(d.cadence)}</div>
         <h2 id="wdl-d-h">{d.name}</h2>
         <p className="wdl-what">{d.what}</p>
         <Reading d={d} />
@@ -181,7 +182,7 @@ function BySector() {
             {s.rules.map((r, i) => (
               <li key={`${r.driver}-${r.channel}-${r.name}-${i}`}>
                 <EffectTag e={r.effect} />
-                <div><Link to={`/world/drivers/${r.driver}`}><b>{r.driverName}</b></Link><span> · {r.channelName} · {r.name}</span><p>{r.line}</p></div>
+                <div><Link to={`/world/drivers/${r.driver}`}><b>{r.driverName}</b></Link><span> · {capFirst(r.channelName)} · {capFirst(r.name)}</span><p>{r.line}</p></div>
               </li>))}
           </ul>
         </>}

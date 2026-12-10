@@ -11,6 +11,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { CAP_DEFAULT, Info, ShowAll, SortHead, cap1, capRows, corrBand, corrWord, countOf, inCommon, pairChart, pairLine, slotLine, useSort, CORR_CUTS, CORR_WORDS, corr2, togetherWindow, type Pair } from "../shared";
 import { setBlockHidden, usePrefs } from "../../lib/prefs";
 import "./div385.css";
+import { capFirst } from "../../lib/dots";
 
 // ------------------------------------------------------------------------------------------------ a grid behind a button
 /** "Hide the grid" / "Show the grid · every pair of your 13 shares, 78 in all". Open by default up to `openUpTo` rows.
@@ -124,7 +125,7 @@ export function ReadPanel({ order, corrOf, rest, sectorOf, label, pick, onPick, 
       <CorrScale v={v} typical={typical} />{typical != null && <p className="eqv-rx2">Line: your typical pair, {typical.toFixed(2)}</p>}</>;
   } else if (p && rest[p.a] != null) {
     const mine = order.filter((s) => s !== p.a).map((s) => ({ s, v: corrOf(p.a, s) })).filter((x) => Number.isFinite(x.v)).sort((x, y) => y.v - x.v), v = rest[p.a];
-    body = <><p className="eqv-rn">{label(p.a)} <span>· {sectorOf(p.a)}</span></p>
+    body = <><p className="eqv-rn">{label(p.a)} <span>· {capFirst(sectorOf(p.a))}</span></p>
       <p className="eqv-rv"><b>{v.toFixed(2)}</b><span className={"eqv-rw eqv-t" + corrBand(v)}>{cap1(corrWord(v))} linked with the rest</span></p>
       {mine.length > 0 && <p className="eqv-rx">Moves most with <b>{label(mine[0].s)}</b> ({mine[0].v.toFixed(2)}), least with <b>{label(mine[mine.length - 1].s)}</b> ({mine[mine.length - 1].v.toFixed(2)}).</p>}
       <CorrScale v={v} typical={typical} />{typical != null && <p className="eqv-rx2">Line: your typical pair, {typical.toFixed(2)}</p>}</>;
@@ -137,9 +138,9 @@ export function ReadPanel({ order, corrOf, rest, sectorOf, label, pick, onPick, 
         {p && <p className="eqv-rx2">Tap a cell or a name in the grid, a dot above, or a line here.</p>}</div>
       <div className="eqv-rc"><p className="eqv-rk">Pairs that move most alike<Info about="Pairs that move most alike" text={`The four pairs of your shares whose weekly prices moved most alike over ${togetherWindow(weeks)}. Across sectors: the two sit in different macro sectors, so the sector labels alone would not show the link.`} /></p>
         <ol className="eqv-pl">{pairs.slice(0, 4).map((x) => <li key={x.a + x.b}><button type="button" className={isPair(x) ? "on" : undefined} aria-pressed={isPair(x)} onClick={() => onPick({ a: x.a, b: x.b })}>
-          <span className="n">{label(x.a)} · {label(x.b)}{sectorOf(x.a) !== sectorOf(x.b) && <em>across sectors</em>}</span><span className="v"><small>{corrWord(x.corr)}</small>{x.corr.toFixed(2)}</span></button></li>)}</ol>
+          <span className="n">{label(x.a)} · {capFirst(label(x.b))}{sectorOf(x.a) !== sectorOf(x.b) && <em>across sectors</em>}</span><span className="v"><small>{corrWord(x.corr)}</small>{x.corr.toFixed(2)}</span></button></li>)}</ol>
         {secRows.length > 0 && <>
-          <p className="eqv-rk eqv-rk2">Sectors in the grid<Info about="Sectors in the grid" text="Each macro sector's shares with each other (inside) and with every share outside it (others), as average correlations." how="Inside well above others: that macro sector's shares move as one bet. Close together: the macro sector adds little spread. A dash: one share, nothing to compare inside it." /><span>inside · with others</span></p>
+          <p className="eqv-rk eqv-rk2">Sectors in the grid<Info about="Sectors in the grid" text="Each macro sector's shares with each other (inside) and with every share outside it (others), as average correlations." how="Inside well above others: that macro sector's shares move as one bet. Close together: the macro sector adds little spread. A dash: one share, nothing to compare inside it." /><span>inside · With others</span></p>
           <table className="eqv-mst" id="eqv-mst"><thead><tr><SortHead id="name" label="Macro sector" sort={sec} /><SortHead id="inside" label="Inside" sort={sec} num /><SortHead id="others" label="Others" sort={sec} num /></tr></thead>
             <tbody>{secShown.shown.map((r) => <tr key={r.name}><th scope="row"><i style={{ background: dot(r.name) }} aria-hidden="true" />{r.name} · {r.n}</th><td className="r">{r.inside == null ? "–" : r.inside.toFixed(2)}</td><td className="r">{r.others == null ? "–" : r.others.toFixed(2)}</td></tr>)}</tbody></table>
           {secShown.capped && <ShowAll n={secRows.length} noun="macro sector" open={allSec} onToggle={() => setAllSec(!allSec)} controls="eqv-mst" />}</>}

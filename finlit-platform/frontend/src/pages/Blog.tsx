@@ -11,6 +11,7 @@ import { assetUrl, getContent, getContentItem, type ContentItem } from "../lib/s
 import { dateIN } from "../lib/format";
 import { Reveal } from "../components/Reveal";
 import { useDocTitle } from "../lib/title";
+import { capFirst } from "../lib/dots";
 
 const KINDS = [["all", "Everything"], ["articles", "Articles"], ["files", "Reports & data"]] as const;
 const TYPE_WORD: Record<string, string> = { ARTICLE: "Article", PDF: "Report", SPREADSHEET: "Data", IMAGE: "Visual", FILE: "File" };
@@ -27,7 +28,7 @@ const Ico = ({ k }: { k: string }) => <svg viewBox="0 0 24 24" width="16" height
 const cover = (c: ContentItem) => (c.coverImageKey ? <img src={assetUrl(c.coverImageKey)} alt="" loading="lazy" /> : c.coverImageUrl && /^https:\/\//.test(c.coverImageUrl) ? <img src={c.coverImageUrl} alt="" loading="lazy" /> : <CoverArt seed={c.title} type={c.contentType} />);
 function Meta({ c }: { c: ContentItem }) {
   const m = readMinutes(c);
-  return <p className="bl-meta">{c.publishedAt ? <time dateTime={c.publishedAt}>{dateIN(c.publishedAt)}</time> : null}{m != null && <span> · {m} min read</span>}{m == null && <span> · {TYPE_WORD[c.contentType] || c.contentType}</span>}</p>;
+  return <p className="bl-meta">{c.publishedAt ? <time dateTime={c.publishedAt}>{dateIN(c.publishedAt)}</time> : null}{m != null && <span> · {m} min read</span>}{m == null && <span> · {capFirst(TYPE_WORD[c.contentType] || c.contentType)}</span>}</p>;
 }
 const Tag = ({ c }: { c: ContentItem }) => <span className="bl-tag">{c.contentType === "ARTICLE" ? c.category || "Article" : TYPE_WORD[c.contentType] || c.contentType}</span>;
 
@@ -97,7 +98,7 @@ export function BlogPost() {
   const file = c.fileUrl && (c.fileUrl.startsWith("/api/content/assets/") || /^https:\/\//.test(c.fileUrl)) ? apiUrl(c.fileUrl) : null;
   return (
     <>
-      <section className="pagehead"><div className="wrap" style={{ maxWidth: 760 }}><Link className="chip gold" to="/blog">← Blog</Link><h1 className="ui-title ui-title--read" style={{ maxWidth: "none" }}>{c.title}</h1><p>{c.excerpt}</p><p className="faint" style={{ marginTop: 12, fontSize: "var(--fs-13)" }}>{c.author} · {c.publishedAt ? dateIN(c.publishedAt) : ""}</p></div></section>
+      <section className="pagehead"><div className="wrap" style={{ maxWidth: 760 }}><Link className="chip gold" to="/blog">← Blog</Link><h1 className="ui-title ui-title--read" style={{ maxWidth: "none" }}>{c.title}</h1><p>{c.excerpt}</p><p className="faint" style={{ marginTop: 12, fontSize: "var(--fs-13)" }}>{c.author} · {capFirst(c.publishedAt ? dateIN(c.publishedAt) : "")}</p></div></section>
       <section className="sec" style={{ paddingTop: 0 }}><div className="wrap">
         {c.contentType === "ARTICLE" && <article className="article" dangerouslySetInnerHTML={{ __html: DOMPurifyless(c.articleHtml || "") }} />}
         {c.contentType === "PDF" && file && <><iframe title={c.title} src={file} style={{ width: "100%", height: "78vh", border: "1px solid var(--border)", borderRadius: "var(--r-card)", background: "#fff" }} /></>}

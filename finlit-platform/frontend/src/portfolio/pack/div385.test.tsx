@@ -103,7 +103,7 @@ describe("Share by share (rows 154–163)", () => {
     const dots = document.querySelectorAll(".eqv-pc circle");
     expect(dots).toHaveLength(78);
     fireEvent.click(dots[0]);
-    expect(document.querySelector(".eqv-pcr")!.textContent).toMatch(/^Sample Company \d+ · Sample Company \d+ · \d\.\d\d · (barely|loosely|partly|closely) linked, about \d+% of their weekly moves in common$/);
+    expect(document.querySelector(".eqv-pcr")!.textContent).toMatch(/^Sample Company \d+ · Sample Company \d+ · \d\.\d\d · (Barely|Loosely|Partly|Closely) linked, about \d+% of their weekly moves in common$/);
     expect(screen.getByRole("button", { name: "Grouped by sector" })).toBeTruthy(); expect(screen.getByRole("button", { name: "Alike shares side by side" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Hide the grid" })).toBeTruthy();
     expect(document.querySelectorAll(".eqv-rp > .eqv-rc")).toHaveLength(3);
@@ -118,7 +118,7 @@ describe("Share by share (rows 154–163)", () => {
     expect(document.querySelector(".eqv-gx")!.textContent).toBe("Expand ⤢");
     expect(document.querySelectorAll(".eqv-pc rect").length).toBeGreaterThan(5); expect(document.querySelectorAll(".eqv-pc circle")).toHaveLength(0);
     fireEvent.click(document.querySelector(".eqv-pc rect")!);
-    expect(document.querySelector(".eqv-pcr")!.textContent).toMatch(/^\d+ pairs? between \d\.\d\d and \d\.\d\d · the (closest of them|pair): /);
+    expect(document.querySelector(".eqv-pcr")!.textContent).toMatch(/^\d+ pairs? between \d\.\d\d and \d\.\d\d · The (closest of them|pair): /);
   }, 60_000);   // 9,900 grid cells: slow in jsdom on a busy machine
   it("Hide the grid is remembered with the member's settings, across views and visits; Show brings it back (task #388, change 9)", () => {
     const first = view(<ShareGrid d={sample(13)} />);
@@ -136,7 +136,7 @@ describe("Share by share (rows 154–163)", () => {
     view(<ShareGrid d={sample(13)} />);
     fireEvent.click(screen.getByRole("button", { name: "Expand" }));
     const dlg = screen.getByRole("dialog", { name: "Share by share" });
-    expect(dlg.textContent).toMatch(/^Share by shareEvery pair of your 13 shares · darker cells move together moreClose ×/);
+    expect(dlg.textContent).toMatch(/^Share by shareEvery pair of your 13 shares · Darker cells move together moreClose ×/);
     expect(document.documentElement.classList.contains("eqv-noscroll")).toBe(true);
     expect(dlg.querySelector("table.eqd-sheat.eqd-sheat-big")).toBeTruthy();
     expect(document.activeElement?.className).toBe("eqv-ovlx");

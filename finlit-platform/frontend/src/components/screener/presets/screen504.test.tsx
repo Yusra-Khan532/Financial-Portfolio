@@ -40,7 +40,7 @@ describe("S13: the rank in List + chart", () => {
     expect(document.querySelector(".rms-shine")).toBeNull();
     expect(lis.slice(0, 10).every((li) => li.classList.contains("is-top"))).toBe(true);
     expect(lis.map((li) => li.classList.contains("psx-lc-rest"))).toEqual([...Array(10).fill(false), true, false, false]);
-    expect(lis[10].getAttribute("data-sep")).toBe("Top 10 above · the other 24 that pass");
+    expect(lis[10].getAttribute("data-sep")).toBe("Top 10 above · The other 24 that pass");
     expect(lis.filter((li) => li.hasAttribute("data-sep"))).toHaveLength(1);
     expect(ranks()[9]).toBe("Rank 10");   // task #542 R3: no crown, so no stray space before the number
   });
@@ -93,7 +93,7 @@ describe("S14: 'List as on' under the title", () => {
     const { container } = render(<DateBar sessions={SESSIONS} asOn="2026-12-01" setAsOn={() => undefined} list={{ ...LIST2, date: "2026-12-01", count: 33, prev: null }} eyebrow={<span className="psx-eyebrow">Advanced · Top rated</span>} />);
     expect(container.querySelector(".psx3-date")!.className).toBe("psx3-date psx3-meta is-past");
     expect(container.querySelector(".psx3-pill")!.className).toBe("psx3-pill is-past");
-    expect(container.querySelector(".psx3-pill")!.textContent).toBe("Past list · as it stood after the 1 Dec close");
+    expect(container.querySelector(".psx3-pill")!.textContent).toBe("Past list · As it stood after the 1 Dec close");
   });
 });
 
@@ -154,7 +154,7 @@ describe("S14 and S15 on an open screen", () => {
     expect(body[11].querySelector("td.fl-trc")!.getAttribute("title")).toMatch(/\(reading 0 on a scale/);
     expect(body[10].querySelector(".fl-tl")!.className).toBe("fl-tl flat");
   });
-  it("Top gainers: '2 companies · as of the 2 Dec close', the plain note, Joined as '1 Dec', and no 'as they stood' line", async () => {
+  it("Top gainers: '2 companies · As of the 2 Dec close', the plain note, Joined as '1 Dec', and no 'as they stood' line", async () => {
     mount("?preset=gainers-day");
     const table = await screen.findByRole("table");
     const meta = document.querySelector(".psx-meta")!;

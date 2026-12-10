@@ -70,7 +70,7 @@ export function figureText(figure: string | undefined, v: number | null): { t: s
 }
 
 /** A Top 10 screen: the API names it so ("Top 10 of 40 that pass"), or flags it. */
-export const isTop10 = (p: Preset) => !!p.top10 || /^Top \d+ of |the top \d+ first/.test(p.listText ?? "");
+export const isTop10 = (p: Preset) => !!p.top10 || /^Top \d+ of |[Tt]he top \d+ first/.test(p.listText ?? "");
 
 /** S5: how many to a row so the rows come out even and the last one never leaves a gap: ceil(n / ceil(n / fit)), where fit is how many items of the
  *  minimum width fit in the box (12 tabs: 6 + 6 at 1,100 px, 4 + 4 + 4 at 860 px; 2 cards halves, 3 thirds, 6 three and three, 12 four a row). */
@@ -144,7 +144,7 @@ const useInvite = () => useSyncExternalStore((f) => { inviteSubs.add(f); return 
 export const MARKET_GROUPS = ["sectors", "trend"];
 export function marketText(m: MarketLine): { strong: boolean; text: string; second: string } {
   const v = m.median63, value = `${v > 0 ? "+" : v < 0 ? MINUS : ""}${nf(Math.abs(v), 1)}%`, strong = typeof m.strong === "boolean" ? m.strong : v > m.line;   // the server's rule (median above the line), worked out once
-  return { strong, text: `Broad market: ${strong ? "strong" : "weak"} · the middle stock is ${value} over 3 months (reads strong above +${nf(m.line, 0)}%)`,
+  return { strong, text: `Broad market: ${strong ? "strong" : "weak"} · The middle stock is ${value} over 3 months (reads strong above +${nf(m.line, 0)}%)`,
     second: "How the typical NSE stock is doing, beside the index. The lists below read each industry and company; this line reads the whole market." };
 }
 function MarketNote({ m }: { m: MarketLine }) {

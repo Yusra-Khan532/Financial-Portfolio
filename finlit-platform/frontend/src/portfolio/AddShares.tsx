@@ -13,6 +13,7 @@ import { Icon } from "../lib/icons";
 import { rankCompanies, type CompanyHit, type CompanyRow } from "../lib/companySearch";
 import { DEFAULT_PF, type Holding } from "../lib/portfolio";
 import "./add-shares.css";
+import { capFirst } from "../lib/dots";
 
 export type CoInfo = { size: string | null; close: number | null };
 const isBse = (s: string) => /^\d+$/.test(s);
@@ -70,7 +71,7 @@ export function CompanyCombo({ index, isin, held, info, onPick, label, placehold
         return <div key={h.symbol} id={`${id}-o${i}`} role="option" aria-selected={i === k} className="pfa-opt" onMouseDown={(e) => { e.preventDefault(); pick(h); }} onMouseEnter={() => setK(i)}>
           <CoLogo symbol={h.symbol} name={h.name} size={28} />
           <b><Marked name={h.name} q={q} />{held.has(h.symbol) && <span className="pfa-held">In your list</span>}</b>
-          <small>{codeLabel(h.symbol)}{inf.size ? ` · ${inf.size}` : ""}{h.rank < 400 ? " · close match" : ""}</small>
+          <small>{codeLabel(h.symbol)}{inf.size ? ` · ${capFirst(inf.size)}` : ""}{h.rank < 400 ? " · Close match" : ""}</small>
           <span className="pfa-px">{inf.close != null ? inr(inf.close) : ""}{inf.close != null && <small>latest</small>}</span></div>; })}
         <div className="pfa-hint">↑ ↓ to move · Enter to add · Esc to close</div></>
         : <div className="pfa-empty">No listed company matches “{q.trim()}”. Check the spelling, or try the NSE symbol, BSE code or ISIN.</div>}
@@ -158,7 +159,7 @@ export function AddSharesDialog({ tab: tab0, pre, index, isin, held, info, pfs, 
       {tab === "paste" && <>
         <label className="pfa-lab" htmlFor="pfa-paste">Paste names, symbols or ISINs, one a line or separated by commas</label>
         <textarea id="pfa-paste" className="pfa-in pfa-ta" rows={7} value={paste} onChange={(e) => setPaste(e.target.value)} placeholder={"aarti pharma\nrelaince\n526433, TCS"} />
-        {found && <div className="pfa-pout" role="status">{found.map((o, i) => <p key={i} className="pfx-note">“{o.line}” → {o.hit ? <><b>{o.hit.name}</b> {codeLabel(o.hit.symbol)}{o.hit.rank < 400 ? " · close match, please check" : ""}</> : <span className="pfa-no">no match</span>}</p>)}
+        {found && <div className="pfa-pout" role="status">{found.map((o, i) => <p key={i} className="pfx-note">“{o.line}” → {o.hit ? <><b>{o.hit.name}</b> {codeLabel(o.hit.symbol)}{o.hit.rank < 400 ? " · Close match, please check" : ""}</> : <span className="pfa-no">no match</span>}</p>)}
           {found.some((o) => o.hit) && <button type="button" className="pfx-btn" onClick={() => setTab("search")}>Review {plural(found.filter((o) => o.hit).length, "share")} in the table</button>}</div>}
         <div className="acc-dlg-b pfa-df"><span className="pfx-note">Each line is matched with the same search as the box; a close match is shown for you to confirm.</span>
           <span className="pfa-btns"><button type="button" onClick={onClose}>Cancel</button><button type="button" className="go" disabled={!paste.trim()} onClick={findPaste}>Find the shares</button></span></div>

@@ -38,6 +38,7 @@ import "../styles/task458.css";   // task #458: the no-fund state's chips and th
 import "../styles/tools.css";
 import "../styles/task533.css";   // task #533: Result at a glance closed on arrival, with a line saying what Show opens
 import { SIDE, SplitDivider, useSideWidth } from "../components/SplitDivider";
+import { capFirst } from "../lib/dots";
 
 const NARROW = "(max-width: 900px)";
 const narrow = () => typeof window !== "undefined" && !!window.matchMedia && window.matchMedia(NARROW).matches;
@@ -156,7 +157,7 @@ export function MfScreenerPage() {
         <aside className={"card mfs-side" + (shut ? " is-shut" : "")} aria-label="Filters">
           {shut ? <button type="button" className="mfs-showf" onClick={showPanel} aria-expanded="false" aria-controls="mfs-side-body"><Icon name="panel" /><span>Show filters</span>{shown > 0 && <b aria-label={`${shown} on`}>{shown}</b>}</button> : <div id="mfs-side-body" className="mfs-side-body">
           <div className="mfs-sh-top">
-            <span className="mfs-sh-t">Filters{shown > 0 ? ` · ${shown} on` : ""}</span>
+            <span className="mfs-sh-t">Filters{shown > 0 ? ` · ${capFirst(shown)} on` : ""}</span>
             <span className="fgx-tl">{!isDefault(q) && <button type="button" className="btn sm" onClick={reset}>Clear</button>}
               {!small && <button type="button" className="btn sm mfs-hidef" aria-expanded="true" aria-controls="mfs-side-body" onClick={togglePanel}>Hide filters</button>}</span>
           </div>
@@ -168,7 +169,7 @@ export function MfScreenerPage() {
 
         <section className="card mfs-main" id="mfs-results" aria-label="Results">
           <div className="mfs-rbar">
-            <p className="mf-count" role="status" aria-live="polite">{list.isLoading ? "Loading funds…" : list.isError ? "Could not load the funds." : <><b>{nf(total, 0)}</b> fund{total === 1 ? "" : "s"}{split ? <span className="mfs-split"> ({split})</span> : null}{list.data?.dataDate ? <> · NAV data of {dateIN(list.data.dataDate)}</> : null}{loadingNow && !list.isLoading ? <span className="mfs-busy"> · updating…</span> : null}</>}</p>
+            <p className="mf-count" role="status" aria-live="polite">{list.isLoading ? "Loading funds…" : list.isError ? "Could not load the funds." : <><b>{nf(total, 0)}</b> fund{total === 1 ? "" : "s"}{split ? <span className="mfs-split"> ({split})</span> : null}{list.data?.dataDate ? <> · NAV data of {dateIN(list.data.dataDate)}</> : null}{loadingNow && !list.isLoading ? <span className="mfs-busy"> · Updating…</span> : null}</>}</p>
           </div>
 
           <div className="mfs-active" aria-label="Active filters">

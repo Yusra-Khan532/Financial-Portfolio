@@ -371,7 +371,7 @@ describe("Sector Rotation's full table", () => {
     expect(l.querySelector(".spx-indl-k")!.textContent).toMatch(new RegExp(`^${want.length} industries in Financial Services.*box on the Industries ranking`));
     const items = [...l.querySelectorAll("li")];
     expect(items.map((li) => li.querySelector("a")!.getAttribute("href"))).toEqual(want.map((r) => `/sectors/rotation?show=industries&view=full&open=${r.slug}`));
-    expect(items[0].querySelector("small")!.textContent).toBe(`${want[0].stocks_counted} stocks · rank ${want[0].rank}`);
+    expect(items[0].querySelector("small")!.textContent).toBe(`${want[0].stocks_counted} stocks · Rank ${want[0].rank}`);
     expect(items[0].querySelector(".sp-chip")).toBeTruthy();
   });
   it("Sector Pulse column in the new words", () => {
@@ -391,7 +391,7 @@ describe("Sector Rotation's full table", () => {
     const top = [...M.rows].filter((r) => r.rank != null).sort((a, c) => d(c) - d(a))[0];
     expect(first()).toBe(`${top.rank}. ${short(top.name)}`);
     expect(screen.getByRole("button", { name: "Sort by 12 weeks" }).closest("th")!.getAttribute("aria-sort")).toBe("descending");
-    fireEvent.click(screen.getByRole("button", { name: /^Sort by Industry · rank now$/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Sort by Industry · Rank now$/ }));
     expect(first()).toMatch(/^1\. /);
   });
 });

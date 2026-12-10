@@ -89,7 +89,7 @@ describe("Needs a look (04-needs-a-look.md)", () => {
 describe("Column sets, figures and sorting (02-columns.md)", () => {
   it("each set starts with Company and ends with the bell and Details", () => {
     const heads = (v: Parameters<typeof colsOf>[0]) => colsOf(v).map((c) => c.t);
-    expect(heads("price")).toEqual(["Company", "Price · today", "Since added", "Your target", "1 month", "52-week range", "Trend", ""]);
+    expect(heads("price")).toEqual(["Company", "Price · Today", "Since added", "Your target", "1 month", "52-week range", "Trend", ""]);
     expect(heads("prism")).toEqual(["Company", "Prism", "G&P", "Val.", "Qual.", "Risk", "Short term", "Long term", "Vs its peers", ""]);
     expect(heads("biz")).toEqual(["Company", "Size", "P/E", "P/B", "Div. yield", "ROE", "Revenue", "Net profit", "Results", "Theme", ""]);
     expect(heads("sec")).toEqual(["Company", "Industry", "Reading", "Where it stands", "Rank", "Stock vs index", ""]);

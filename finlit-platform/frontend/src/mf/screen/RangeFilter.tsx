@@ -6,6 +6,7 @@ import { nf } from "../../lib/format";
 import type { Hist } from "../../lib/mfScreen";
 import { cleanNum } from "../../lib/mfScreen";
 import { unitText, type NumDef } from "../../lib/mfScreenDefs";
+import { capFirst } from "../../lib/dots";
 
 export const STEPS = 1000;
 
@@ -104,7 +105,7 @@ export function RangeFilter({ def, hist, lo, hi, nodata, onRange, onNodata, wait
       <p className="mfs-cover" id={`${uid}-c`} aria-live="polite">
         {hist ? (m === 0 ? <><b>No fund</b> passes the other filters you chose, so there are no bars to draw.</>
           : n === 0 ? <><b>No fund</b> among the {nf(m, 0)} here has this figure{builtRows === 0 ? " yet: the nightly job has not run" : ""}, so there are no bars to draw.</>
-          : <><b>{nf(n, 0)}</b> of <b>{nf(m, 0)}</b> funds have this figure{missing > 0 && active && !nodata ? <span className="mfs-hid"> · {nf(missing, 0)} without it {missing === 1 ? "is" : "are"} left out</span> : null}</>) : "…"}
+          : <><b>{nf(n, 0)}</b> of <b>{nf(m, 0)}</b> funds have this figure{missing > 0 && active && !nodata ? <span className="mfs-hid"> · {capFirst(nf(missing, 0))} without it {missing === 1 ? "is" : "are"} left out</span> : null}</>) : "…"}
       </p>
       {missing > 0 && (
         <label className={"fgx-row mfs-nd" + (!active ? " is-off" : "")} title={active ? undefined : "Set a range first: with none set, funds with no figure are already shown."}>

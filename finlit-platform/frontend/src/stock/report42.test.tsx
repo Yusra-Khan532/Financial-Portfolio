@@ -14,7 +14,7 @@ afterEach(cleanup);
 const read = (p: string) => readFileSync(resolve(__dirname, "..", p), "utf8");
 const items = (n: number) => Array.from({ length: n }, (_, i) => ({ key: "k" + i, title: "Finding " + (i + 1), text: "Text " + (i + 1), to: "ratios" }));
 
-describe("1 · each findings column shows three, the rest behind a drop-down", () => {
+describe("1 · Each findings column shows three, the rest behind a drop-down", () => {
   it("three findings and a \"Show 4 more\" button; pressing it shows all seven, pressing again shows three", () => {
     render(<FindingsColumn kind="w" tag="Watch" icon="info" items={items(7)} empty="Nothing to watch right now." />);
     expect(KF_FIRST).toBe(3);
@@ -67,7 +67,7 @@ describe("5 · Revenue by business segment: one ranked row a segment", () => {
   });
 });
 
-describe("27 Nov · the header strip has no half-empty cells", () => {
+describe("27 Nov · The header strip has no half-empty cells", () => {
   it("Against peers takes the top row beside the rating; Market cap and Listed as share the row under it (desktop), and stack under the rating on a phone", () => {
     const css = read("styles/report216.css"), hero = read("stock/Hero.tsx");
     expect(css).toContain('grid-template-areas: "rate peer peer" "rate cap list";');

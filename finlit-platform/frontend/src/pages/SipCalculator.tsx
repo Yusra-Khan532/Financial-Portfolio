@@ -19,6 +19,7 @@ import "../styles/sip.css";
 import { ChartZoom, useZoomHeight } from "../components/ChartZoom";
 import { useOpenPref } from "../components/DcfIntro";
 import { useAuthMaybe } from "../lib/auth";
+import { capFirst } from "../lib/dots";
 
 const reduced = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
@@ -174,7 +175,7 @@ function GrowthChart({ s, band }: { s: SipState; band: Band }) {
         <path d={area(invLine)} fill="url(#sipI)" />
         <path d={invLine} className="sip-l-inv" />
         <path d={valueLine} className="sip-l-val" />
-        {over != null && over < n && W >= 520 && <g className="sip-over"><line x1={X(over)} x2={X(over)} y1={T} y2={H - B} /><text x={X(over) + (over > n * 0.6 ? -6 : 6)} y={T + 12} textAnchor={over > n * 0.6 ? "end" : "start"}>Gains pass what you put in · {duration(over)}</text></g>}
+        {over != null && over < n && W >= 520 && <g className="sip-over"><line x1={X(over)} x2={X(over)} y1={T} y2={H - B} /><text x={X(over) + (over > n * 0.6 ? -6 : 6)} y={T + 12} textAnchor={over > n * 0.6 ? "end" : "start"}>Gains pass what you put in · {capFirst(duration(over))}</text></g>}
         {ms.map((x) => <g key={x.amount} className="sip-ms"><circle cx={X(x.m)} cy={Y(pts[x.m].value)} r="4.5" /><text x={X(x.m)} y={Y(pts[x.m].value) - 10} textAnchor="middle">{short(x.amount)}</text></g>)}
         {hv && (
           <g className="sip-hover">
@@ -520,7 +521,7 @@ function TaxPane({ s }: { s: SipState }) {
         <div className="sip-gc hi"><span>After tax</span><b>{rupees(t.afterTax)}</b><small>{nf(r.value ? (t.tax / r.value) * 100 : 0, 1)}% of the value goes in tax</small></div>
       </div>
       <details className="sip-rules">
-        <summary>Tax rules used (equity funds, from 23 July 2024) · change them</summary>
+        <summary>Tax rules used (equity funds, from 23 July 2024) · Change them</summary>
         <div className="sip-rule-in">
           <label>Long-term rate <input type="number" step="0.5" value={rules.ltcgPct} onChange={(e) => setR("ltcgPct", e.target.value)} />%</label>
           <label>Yearly long-term exemption ₹<input type="number" step="5000" value={rules.exemption} onChange={(e) => setR("exemption", e.target.value)} /></label>
@@ -553,7 +554,7 @@ function FundPicker({ onPick }: { onPick: (rate: number, label: string) => void 
             const rate = f.r5y ?? f.r1y!, basis = f.r5y != null ? "5 years, per year" : "1 year";
             return (
               <li key={f.code}><button type="button" onClick={() => { onPick(Math.max(0, Math.min(LIMITS.returnMax, rate)), `${f.name.replace(/\s*-\s*Direct.*$/i, "")}: ${nf(rate, 2)}% over ${basis}`); setOpen(false); setQ(""); }}>
-                <span>{f.name.replace(/\s*-\s*Direct.*$/i, "")}<small>{f.amc.replace(/ Mutual Fund$/i, "")}{f.retDate ? ` · to ${dateIN(f.retDate, { day: "numeric", month: "short", year: "numeric" })}` : ""}</small></span>
+                <span>{f.name.replace(/\s*-\s*Direct.*$/i, "")}<small>{f.amc.replace(/ Mutual Fund$/i, "")}{f.retDate ? ` · To ${dateIN(f.retDate, { day: "numeric", month: "short", year: "numeric" })}` : ""}</small></span>
                 <b>{nf(rate, 2)}%<small>{basis}</small></b>
               </button></li>
             );

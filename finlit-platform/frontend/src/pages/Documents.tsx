@@ -8,6 +8,7 @@ import { useDocTitle } from "../lib/title";
 import { dayLabel, docType, useFeed } from "../lib/feed";
 import { useWatchlist } from "../lib/watchlist";
 import { coTitle, subLine, titleOf } from "../lib/companyLabel";
+import { capFirst } from "../lib/dots";
 
 /** Task #542, item 22 (M22): the page opens on what its name promises, annual reports and investor presentations; the routine filings (call transcripts,
  *  offer documents, results filings and the rest) are behind the type filter, and "All filings" shows every one. Cards come 24 at a time (221 cards made the
@@ -45,7 +46,7 @@ export function DocumentsPage() {
       <div className="doc-grid">{shown.map((i) => { const t = docType(i); return (
         <article key={i.id} className="card ui-card ui-card--sm doc-c" style={{ "--tc": COLOUR[t] } as React.CSSProperties}>
           <span className="doc-th"><span className="doc-t"><i />{t}</span><SentimentChip s={i.sentiment} /></span><h3>{i.link ? <a href={i.link} target="_blank" rel="noopener noreferrer">{i.title}</a> : i.title}</h3>
-          <p>{i.symbol ? <Link to={`/stocks/${i.symbol}`}><CoLogo symbol={i.symbol} name={i.company} size={20} inline /><b title={coTitle({ symbol: i.symbol, name: i.company })}>{titleOf({ symbol: i.symbol, name: i.company })}</b></Link> : null}{i.symbol && i.company ? ((s) => (s ? ` ${s}` : ""))(subLine({ symbol: i.symbol, name: i.company }, i.company)) : i.company ? ` ${i.company}` : ""} · {dayLabel(i.date)}</p></article>); })}</div>
+          <p>{i.symbol ? <Link to={`/stocks/${i.symbol}`}><CoLogo symbol={i.symbol} name={i.company} size={20} inline /><b title={coTitle({ symbol: i.symbol, name: i.company })}>{titleOf({ symbol: i.symbol, name: i.company })}</b></Link> : null}{i.symbol && i.company ? ((s) => (s ? ` ${s}` : ""))(subLine({ symbol: i.symbol, name: i.company }, i.company)) : i.company ? ` ${i.company}` : ""} · {capFirst(dayLabel(i.date))}</p></article>); })}</div>
       {!loading && matching.length > 0 && <div className="doc-more">
         <p className="muted" aria-live="polite">Showing {shown.length} of {matching.length}{type === MAIN ? " annual reports and presentations" : ""}{type === MAIN && all.length > matching.length ? `; ${all.length - matching.length} routine filings are under the type filter` : ""}.</p>
         {matching.length > shown.length && <button type="button" className="btn" onClick={() => setN((x) => x + PAGE)}>Show {Math.min(PAGE, matching.length - shown.length)} more</button>}

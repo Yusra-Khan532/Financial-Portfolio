@@ -11,6 +11,7 @@ import { HOW, LIST_ORDER, NOTE, dmy, equity, pc, pctOf, resultOf, rr, sortRules,
 import { useTip } from "./FlowTips";
 import { ChartZoom, useZoomHeight } from "../ChartZoom";
 import "../../styles/backtest.css";
+import { capFirst } from "../../lib/dots";
 
 const getUnderlyings = () => apiGet<Underlyings>("/api/options/lab/underlyings");
 const getBacktest = (s: string, exit: string) => apiGet<Backtest>(`/api/lab/backtest/${encodeURIComponent(s)}?exit=${encodeURIComponent(exit)}`);
@@ -74,7 +75,7 @@ function RulePop({ r, b, i }: { r: Rule; b: Basis; i: number }) {
   const f = r[b];
   return (
     <>
-      <header className="oflow-pop-h"><div><b>{r.name}</b><small>Rule {i + 1} of 23 · {r.kind}</small></div>
+      <header className="oflow-pop-h"><div><b>{r.name}</b><small>Rule {i + 1} of 23 · {capFirst(r.kind)}</small></div>
         <div className="r"><small>trades</small><b>{f.trades}</b></div></header>
       <p className="oflow-pop-what"><b>Trigger:</b> {r.trigger}</p>
       <p className="oflow-pop-what"><b>Entry:</b> {r.entry} <b>Lower exit level:</b> {r.lower}</p>
@@ -330,7 +331,7 @@ function Chosen({ d, r, b, phone }: { d: Backtest; r: Rule; b: Basis; phone: boo
   const f = r[b];
   return (
     <section className="bt-chosen" aria-labelledby="bt-chosen-h">
-      <h3 id="bt-chosen-h">{r.name} <small className="muted">rule {d.rules.indexOf(r) + 1} of 23 · {r.kind}</small></h3>
+      <h3 id="bt-chosen-h">{r.name} <small className="muted">rule {d.rules.indexOf(r) + 1} of 23 · {capFirst(r.kind)}</small></h3>
       <dl className="bt-def">
         <div><dt>Trigger (at a session's close)</dt><dd>{r.trigger}</dd></div>
         <div><dt>Entry</dt><dd>{r.entry}</dd></div>
@@ -343,7 +344,7 @@ function Chosen({ d, r, b, phone }: { d: Backtest; r: Rule; b: Basis; phone: boo
         <div><h4 className="bt-h4">Running total in R</h4><ChartZoom label={`${r.name}: running total in R`}><EquityChart d={d} r={r} b={b} phone={phone} /></ChartZoom>
           <p className="muted bt-small"><i className="sw dot gain" /> a trade with a gain · <i className="sw dot loss" /> with a loss{r.trades.some((t) => !tone(resultOf(t, b))) ? <> · <i className="sw dot flat" /> at 0.00 R</> : null} · <i className="sw dd" /> shaded: the deepest drawdown{f.drawdown.r > 0 ? `, ${rr(-f.drawdown.r)} from ${dmy(f.drawdown.from)} to ${dmy(f.drawdown.to)}` : ""}.</p></div>
         <div><h4 className="bt-h4">Past triggers on the daily chart</h4><ChartZoom label={`${d.symbol}: past ${r.name} triggers`}><PriceChart d={d} r={r} b={b} phone={phone} /></ChartZoom>
-          <p className="muted bt-small"><i className="sw tri" /> entry · <i className="sw dot gain" /> exit with a gain · <i className="sw dot loss" /> exit with a loss{r.trades.some((t) => !tone(resultOf(t, b))) ? <> · <i className="sw dot flat" /> exit at 0.00 R</> : null} · shaded at the start: the warm-up sessions, not tested.</p></div>
+          <p className="muted bt-small"><i className="sw tri" /> entry · <i className="sw dot gain" /> exit with a gain · <i className="sw dot loss" /> exit with a loss{r.trades.some((t) => !tone(resultOf(t, b))) ? <> · <i className="sw dot flat" /> exit at 0.00 R</> : null} · Shaded at the start: the warm-up sessions, not tested.</p></div>
       </div>}
       {r.available && r.exitApplies && <Triggers r={r} b={b} />}
     </section>
@@ -373,7 +374,7 @@ export function StrategyBacktest() {
   return (
     <section className="card oflow-board lab-bt" aria-labelledby="bt-h">
       <div className="oflow-hero-h"><div><h2 id="bt-h">Strategy backtest</h2>
-        <p className="oflow-money-line">{d ? `${d.symbol} · ${d.coverage.text}` : "market-lab's 23 fixed swing rules on one stock's daily prices"}</p></div></div>
+        <p className="oflow-money-line">{d ? `${d.symbol} · ${capFirst(d.coverage.text)}` : "market-lab's 23 fixed swing rules on one stock's daily prices"}</p></div></div>
       <p className="bt-note" role="note">{NOTE}</p>
       <div className="opul-pick">
         <div className="oflow-bchips" role="group" aria-label="Stocks">{QUICK.map((s) => (

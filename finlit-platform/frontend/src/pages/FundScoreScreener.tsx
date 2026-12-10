@@ -25,6 +25,7 @@ import "../styles/fgx.css";
 import "../styles/scorescreen.css";
 import "../styles/mf.css";
 import "../styles/mfup.css";
+import { capFirst } from "../lib/dots";
 
 const POINTS = ["The Mutual Fund Score of every scored fund, with its four parts", "Filters by category, plan, score, each part, cost, size and age", "Category leaderboards, compare and a CSV download"];
 const MAX_COMPARE = 4;
@@ -162,7 +163,7 @@ function Screener() {
           <aside className="card mf-card sx-side fgx-side" aria-label="Filters" hidden={collapsed && !drawer}>
             <button type="button" className="sx-close btn" onClick={() => setDrawer(false)}>Close filters</button>
             <FgxFocus.Provider value={want}>
-              <div className="fgx-top"><span>Filters{filterCount > 0 ? ` · ${filterCount} active` : ""}</span><span className="fgx-tl">{filterCount > 0 && <button type="button" className="fgx-link" onClick={clearAll}>Clear all</button>}<Link className="fgx-link" to={MF_METHOD_URL}>How scores work</Link></span></div>
+              <div className="fgx-top"><span>Filters{filterCount > 0 ? ` · ${capFirst(filterCount)} active` : ""}</span><span className="fgx-tl">{filterCount > 0 && <button type="button" className="fgx-link" onClick={clearAll}>Clear all</button>}<Link className="fgx-link" to={MF_METHOD_URL}>How scores work</Link></span></div>
               <FilterGroup id="quick" title="Quick views" defaultOpen active={view ? 1 : 0} hint="Ready-made combinations of the four parts only.">
                 {VIEWS.map((v) => <QuickRow key={v.id} label={v.label} title={v.say} on={view === v.id} onClick={() => setSp(queryToParams(view === v.id ? { ...emptyQuery(), plan: q.plan } : { ...emptyQuery(), plan: q.plan, ...v.set, view: v.id }))} />)}
               </FilterGroup>
@@ -198,7 +199,7 @@ function Screener() {
           <section className="mfu-main card scr-main" aria-label="Results">
             <div className="sx-top"><button type="button" className="btn sx-fbtn" onClick={() => setDrawer(true)} aria-haspopup="dialog">Filters{filterCount > 0 && <span className="dotn">{filterCount}</span>}</button></div>
             <div className="sx-bulk">
-              <p className="mf-count" role="status" aria-live="polite">{list.isLoading ? "Loading funds…" : list.isError ? "Could not load the funds." : <><b>{total.toLocaleString("en-IN")}</b> fund{total === 1 ? "" : "s"}{list.data?.runDate ? ` · scores worked out ${fmtDate(list.data.runDate)}` : ""}</>}</p>
+              <p className="mf-count" role="status" aria-live="polite">{list.isLoading ? "Loading funds…" : list.isError ? "Could not load the funds." : <><b>{total.toLocaleString("en-IN")}</b> fund{total === 1 ? "" : "s"}{list.data?.runDate ? ` · Scores worked out ${fmtDate(list.data.runDate)}` : ""}</>}</p>
               <span className="sx-bulkb">
                 <button type="button" className="btn sm" disabled={busy || !total} onClick={download}><Icon name="download" /> Download CSV</button>
                 <button type="button" className="btn sm" disabled={compareCodes.length < 2} onClick={() => nav(`/funds/compare?ids=${compareCodes.join(",")}`)}>Compare {compareCodes.length || ""} selected</button>

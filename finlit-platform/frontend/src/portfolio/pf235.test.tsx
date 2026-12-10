@@ -133,7 +133,7 @@ describe("money row, Sold and the score box (B7, B11, B13, B14)", () => {
     const rm = vi.fn();
     render(<SoldList items={soldOf(H, "all")} all pfName={(id) => (id === "upstox" ? "Upstox" : "Dhan")} onRemoveSale={rm} />);
     const bar = screen.getByRole("button", { name: /1 share sold in full/ });
-    expect(bar.textContent).toBe("Sold1 share sold in full+₹471 booked · first in, first out▾"); expect(bar.getAttribute("aria-expanded")).toBe("false");
+    expect(bar.textContent).toBe("Sold1 share sold in full+₹471 booked · First in, first out▾"); expect(bar.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(bar);
     const row = screen.getByText("ITC").closest("tr")!;
     expect([...row.querySelectorAll("td")].slice(1, 6).map((c) => c.textContent)).toEqual(["Upstox", "₹25,25460 bought", "₹25,72560 sold", "+₹471", "+1.9%"]);

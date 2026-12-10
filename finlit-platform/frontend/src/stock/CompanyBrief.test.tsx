@@ -93,7 +93,7 @@ describe("company brief section", () => {
     serve(published({ publishMode: "auto", reviewedAt: null }));
     mount();
     await screen.findByText(/About Reliance/);
-    expect(screen.getByText(/^Checked automatically · written/)).toBeTruthy();
+    expect(screen.getByText(/^Checked automatically · Written/)).toBeTruthy();
     expect(screen.queryByText(/^Reviewed/)).toBeNull();
   });
 

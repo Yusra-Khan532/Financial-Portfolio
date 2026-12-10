@@ -152,6 +152,6 @@ describe("the words", () => {
     expect(w[0]).toEqual({ kind: "insight", title: "Your stocks have all reported", text: "All 14 shares in your portfolio and the 3 you follow have already declared. Nothing of yours is due this week." });
     expect(w[1]).toEqual({ kind: "watch", title: "The heaviest days are Friday and Saturday", text: "428 companies on Thursday, 604 companies on Friday and 445 companies on Saturday, including HAL." });
     expect(soFar(undefined)).toBe("No industry figures to compare");
-    expect(soFar({ name: "Power", companies: 35, declared: 23, medianProfitYoY: 38.7 })).toBe("23 of 35 have reported · typical profit +38.7%");
+    expect(soFar({ name: "Power", companies: 35, declared: 23, medianProfitYoY: 38.7 })).toBe("23 of 35 have reported · Typical profit +38.7%");
   });
 });

@@ -39,7 +39,7 @@ describe("company report order: from the company out to its industry, its sector
     // developer file 47: one plain heading per section, so News & filings and Discussions are the heads' own names (they were a name plus a second title)
     expect([name.get("business"), name.get("macro"), name.get("news"), name.get("community"), name.get("sector")]).toEqual(["Company overview", "Economy and sector", "News & filings", "Discussions", "Industry"]);
   });
-  it("the separators of the section bar: price · results · ratios · shareholders · industry, sector and economy · filings and discussions", () => {
+  it("the separators of the section bar: price · Results · Ratios · Shareholders · Industry, sector and economy · Filings and discussions", () => {
     expect([...GROUP_START]).toEqual(["price", "quarter", "ratios", "dividends", "peers", "news"]);
   });
   it("text that names a section number takes it from the order: Dividends' pointer to News and filings, the earnings checks, the filing scores", () => {

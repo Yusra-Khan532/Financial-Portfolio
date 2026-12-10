@@ -9,6 +9,7 @@ import { basisNote, fmtCr, fmtPct, isLenderLike, revenueCash, type Basis, type R
 import "../styles/revenue-cash.css";
 import { ChartZoom, useZoomHeight } from "../components/ChartZoom";
 import { InfoButton } from "../components/InfoButton";
+import { capFirst } from "../lib/dots";
 
 export const DISCLAIMER = "Describes cash conversion from the company's filings; not a recommendation. Information only, not investment advice.";
 const SEV_MARK: Record<Severity, string> = { Critical: "■", High: "◆", Moderate: "◇", Positive: "●" };
@@ -76,7 +77,7 @@ function Body({ m, head }: { m: Model; head: React.ReactNode }) {
         <div className="rcx-health">
           <div>
             <div className={"rcx-big" + (L.ocfMargin != null && L.ocfMargin < 0 ? " neg" : "")}>{L.ocfMargin == null ? "n/a" : fmtPct(L.ocfMargin)}</div>
-            <div className="rcx-cap">Operating cash flow / Revenue · {L.period}</div>
+            <div className="rcx-cap">Operating cash flow / Revenue · {capFirst(L.period)}</div>
           </div>
           {m.status && <span className={"rcx-pill s-" + m.status.replace(/\s/g, "").toLowerCase()}><span aria-hidden="true">{STATUS_MARK[m.status]}</span>{m.status}</span>}
         </div>
@@ -89,7 +90,7 @@ function Body({ m, head }: { m: Model; head: React.ReactNode }) {
       </section>
 
       <section className="rcx-sec" aria-labelledby="rcx-ind">
-        <h4 id="rcx-ind" className="rcx-k">Key indicators <span className="rcx-faint">· {L.period}</span></h4>
+        <h4 id="rcx-ind" className="rcx-k">Key indicators <span className="rcx-faint">· {capFirst(L.period)}</span></h4>
         <div className="rcx-ind">
           <Tile label="Revenue growth" v={L.revenueGrowth} tone={L.revenueGrowth == null ? "" : L.revenueGrowth < 0 ? "bad" : "good"} sub={`${L.period} against the year before`} tip="Revenue from the annual profit and loss, this year against last year." />
           <Tile label="OCF margin" v={L.ocfMargin} tone={L.ocfMargin == null ? "" : L.ocfMargin < 0 ? "bad" : "good"} sub={L.ocf == null ? "Operating cash flow not reported" : `Operating cash flow ${fmtCr(L.ocf)}`} tip="Operating cash flow divided by revenue, from the annual cash flow statement and profit and loss." plain />
@@ -127,7 +128,7 @@ export function Tile({ label, v, tone, sub, tip, basis, plain }: { label: string
         <span role="tooltip" id={id} className="rcx-tt">{tip}</span>
       </div>
       <b className="rcx-tv"><span aria-hidden="true">{arrow(v)}</span>{fmtPct(v, 1, !plain)}</b>
-      <small>{sub}{basis ? ` · ${basis} balances` : ""}</small>
+      <small>{sub}{basis ? ` · ${capFirst(basis)} balances` : ""}</small>
     </div>
   );
 }

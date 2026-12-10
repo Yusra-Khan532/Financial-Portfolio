@@ -4,6 +4,7 @@ import { apiGet, apiSend, type ApiError } from "./api";
 import { MINUS, cr, dateIN, nf } from "./format";
 import type { Plan } from "./ui";
 import { migrateSmall } from "./sizeMigration";
+import { afterDot } from "./dots";
 
 export type MetricInfo = { key: string; label: string; unit: string; better: "higher" | "lower" | "none"; tier: Plan; say: string; digits: number; locked: boolean;
   /** A score's fixed scale (task #144): 0 to 100, or -100 to +100 for the two technical views; the From and To boxes stay inside it. */ scale?: [number, number] | null;
@@ -267,7 +268,7 @@ export function screenerDateLine(prismAsOf?: string | null, pricesAt?: string | 
     const closed = p.mins >= 15 * 60 + 30 || p.y !== today.y || p.m !== today.m || p.d !== today.d;
     parts.push(closed ? `prices of the ${p.d} ${MON[p.m]} close` : `prices of ${p.d} ${MON[p.m]}, ${p.h % 12 || 12}:${String(p.mi).padStart(2, "0")} ${p.h < 12 ? "am" : "pm"} IST`);
   }
-  const line = parts.join(" · ");
+  const line = parts.map(afterDot).join(" · ");
   return line ? line.charAt(0).toUpperCase() + line.slice(1) : null;
 }
 

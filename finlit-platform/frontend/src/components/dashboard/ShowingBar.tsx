@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router";
 import { KIND_WORD, PAGE_OF, choiceLabel, toggle, type Account, type DashPick, type PickKind, type Resolved } from "../../lib/dashPick";
 import "../../styles/dash248.css";
+import { capFirst } from "../../lib/dots";
 
 function Picker({ kind, accs, r, set }: { kind: PickKind; accs: Account[]; r: Resolved; set: (c: "all" | string[]) => void }) {
   const [open, setOpen] = useState(false);
@@ -28,7 +29,7 @@ function Picker({ kind, accs, r, set }: { kind: PickKind; accs: Account[]; r: Re
         <p className="ds-pop-h">{KIND_WORD[kind]} portfolios</p>
         <label className="ds-opt ds-opt-all"><input type="checkbox" checked={r === "all"} onChange={() => set("all")} /><span className="ds-opt-t"><b>All accounts</b><small>{accs.length} {accs.length === 1 ? "portfolio" : "portfolios"}</small></span></label>
         {accs.map((a) => <div key={a.id} className="ds-opt">
-          <label><input type="checkbox" checked={on(a)} onChange={() => set(toggle(r, a.id, accs))} /><span className="ds-opt-t"><b>{a.name}</b><small>{a.n} {a.noun} · {a.from}</small></span></label>
+          <label><input type="checkbox" checked={on(a)} onChange={() => set(toggle(r, a.id, accs))} /><span className="ds-opt-t"><b>{a.name}</b><small>{a.n} {a.noun} · {capFirst(a.from)}</small></span></label>
           {accs.length > 1 && <button type="button" className="ds-opt-only" onClick={() => set([a.id])} aria-label={`Only ${a.name}`}>Only</button>}
         </div>)}
         <div className="ds-pop-f"><Link to={PAGE_OF[kind]}>+ Add a portfolio</Link><button type="button" className="ds-pop-done" onClick={() => close()}>Done</button></div>

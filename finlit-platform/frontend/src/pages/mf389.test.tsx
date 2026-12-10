@@ -109,7 +109,7 @@ describe("Top of the page (T1–T5, S1–S2)", () => {
     render(<MfCards score={{ value: 59, label: "AVERAGE", valued: true, n: 2 }} tiles={mfTiles(hs, undefined, undefined)} colors={{ funds: "x", mix: "y", risk: "z" }} view="funds" onView={() => {}} partsOpen={false} onParts={() => {}} hasParts />);
     expect(screen.getByRole("button", { name: /See the four parts/ }).getAttribute("aria-expanded")).toBe("false");
     expect(document.querySelector(".px-vw .px-v")!.textContent).toBe("Average · 65");
-    expect(document.querySelector(".px-vw .px-x")!.textContent).toMatch(/· each fund counted equally$/);
+    expect(document.querySelector(".px-vw .px-x")!.textContent).toMatch(/· Each fund counted equally$/);
   });
 });
 

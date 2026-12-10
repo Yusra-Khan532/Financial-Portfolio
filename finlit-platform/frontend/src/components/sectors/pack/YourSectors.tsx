@@ -23,6 +23,7 @@ import { allValued, bothPages, byPeer, forYou, pct, shares, stayWords, timeInSta
 import { shortName } from "../../../lib/companyLabel";
 import { BoxChip, StateChip, Tip, Wallet } from "./Common";
 import { useBarTips } from "./TodayBrief";
+import { afterDot, capFirst } from "../../../lib/dots";
 
 // ------------------------------------------------------------------------------------------------ the drawn bell (07 M8: one bell icon everywhere)
 export const BellIcon = () => <svg className="sx-bell" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>;
@@ -100,7 +101,7 @@ export function PeerPills({ syms, labels, groupName, names }: { syms: { symbol: 
   const [open, setOpen] = useState(false), phone = useIsPhone(), first = phone ? 3 : 4;
   const list = byPeer(syms.map((s) => ({ ...s, label: labels.get(s.symbol) ?? null })));
   const shown = open ? list : list.slice(0, first);
-  const hover = (s: { symbol: string; label: PeerWord; wl?: boolean }) => [names?.get(s.symbol) ?? s.symbol, s.label ? `${s.label} in its ${tw("industry")}` : "no label", s.wl ? "watchlist" : ""].filter(Boolean).join(" · ");
+  const hover = (s: { symbol: string; label: PeerWord; wl?: boolean }) => [names?.get(s.symbol) ?? s.symbol, s.label ? `${s.label} in its ${tw("industry")}` : "no label", s.wl ? "watchlist" : ""].filter(Boolean).map(afterDot).join(" · ");
   return (
     <span className="sx-peerpills">{shown.map((s) => <Link key={s.symbol} to={`/stocks/${s.symbol}`} className={"sx-pl sx-pl-" + (s.label ? PEER_CLASS[s.label] : "none") + (s.wl ? " sx-wl" : "")}
       title={hover(s)} aria-label={`${s.symbol}, ${s.label ?? "no label"}`} data-sym={s.symbol}><i aria-hidden="true" />{s.symbol}</Link>)}
@@ -134,7 +135,7 @@ export function ForYouCard({ b, h, held, labelOf }: { b: Board; h: SectorHistory
         {s && <figcaption><b>{s.p}%</b> in {s.phrase} <small>{cmp}</small></figcaption>}
         <div className={"spx-pfb" + tips.hov("pf")}>{states.map((x) => (
           <i key={x.k} style={{ flex: `${Math.max(1, Math.round(x.p))} 1 0`, background: COLOUR[x.k], color: INK_ON[x.k] }} {...tips.part(`pf:${x.k}`, `${labelOf(x.k)} ${pct(x.p)} ${of}`,
-            <><b>{labelOf(x.k)} · {pct(x.p)} {of}</b><span className="spx-tt-l">{x.gs.map((g, i) => <span key={g.row.slug}>{i > 0 && <br />}{short(g.row.name)} <em>{pct(share(g.value))}</em></span>)}</span></>)}>{x.p >= 8 ? pct(x.p) : ""}</i>))}</div>
+            <><b>{labelOf(x.k)} · {capFirst(pct(x.p))} {of}</b><span className="spx-tt-l">{x.gs.map((g, i) => <span key={g.row.slug}>{i > 0 && <br />}{short(g.row.name)} <em>{pct(share(g.value))}</em></span>)}</span></>)}>{x.p >= 8 ? pct(x.p) : ""}</i>))}</div>
         <ul className="spx-legend spx-legend-l spx-legend-pf" aria-hidden="true">{states.map((x) => <li key={x.k}><i className="spx-sw" style={{ background: COLOUR[x.k] }} />{labelOf(x.k)} <b>{pct(x.p)}</b></li>)}</ul>
       </figure>}
       {f.changed.length > 0 && <ul className="spx-rows" aria-label={`Your ${ns} that changed this week`}>{f.changed.map((g) => {
@@ -218,7 +219,7 @@ export function YourShort({ b, h, held, by, labels, labelOf, wlSet, names }: { b
       <div className={"sx-vbar spx-pbar" + tips.hov("yb")} role="group" aria-label={by === "value" ? (whole ? "Your portfolio by state" : "The value counted, by state") : "Your shares by state"}>
         {segs.map((x) => { const gs = x.k === "none" ? [] : groups.filter((g) => g.key === x.k).sort((a, c) => c.value - a.value); return (
           <i key={x.k} style={{ flex: `${x.p} 1 0`, background: x.k === "none" ? undefined : COLOUR[x.k], color: x.k === "none" ? undefined : INK_ON[x.k] }}
-            {...tips.part(`yb:${x.k}`, `${segName(x.k)} ${pct(x.p)} ${barOf}`, <><b>{segName(x.k)} · {pct(x.p)} {barOf}</b>{gs.length > 0 && <span className="spx-tt-l">{gs.map((g, i) => <span key={g.row.slug}>{i > 0 && <br />}{short(g.row.name)}{by === "value" && total > 0 && <em> {pct((g.value / total) * 100)}</em>}</span>)}</span>}</>, x.k === "none" ? "sx-vbar-none" : "")}>{x.p >= 8 ? pct(x.p) : ""}</i>); })}</div>
+            {...tips.part(`yb:${x.k}`, `${segName(x.k)} ${pct(x.p)} ${barOf}`, <><b>{segName(x.k)} · {capFirst(pct(x.p))} {barOf}</b>{gs.length > 0 && <span className="spx-tt-l">{gs.map((g, i) => <span key={g.row.slug}>{i > 0 && <br />}{short(g.row.name)}{by === "value" && total > 0 && <em> {pct((g.value / total) * 100)}</em>}</span>)}</span>}</>, x.k === "none" ? "sx-vbar-none" : "")}>{x.p >= 8 ? pct(x.p) : ""}</i>); })}</div>
       <p className="sx-peerline">Your shares vs their {noun}<Tip label={`About “Your shares against their own ${noun}”`} text={`Each share is compared with the other stocks in its own ${noun} over 6 months. Leader: ahead of most of them. In line: in the middle. Laggard: behind most of them. No label: too few comparable stocks.${peer.note ? " " + peer.note : ""}`} />{" "}
         {peer.lead + peer.line + peer.lag > 0 && <span className="spx-peerbar" aria-hidden="true">{peer.lead > 0 && <i className="spx-pb-lead" style={{ flex: `${peer.lead} 1 0` }} />}{peer.line > 0 && <i className="spx-pb-line" style={{ flex: `${peer.line} 1 0` }} />}{peer.lag > 0 && <i className="spx-pb-lag" style={{ flex: `${peer.lag} 1 0` }} />}</span>}
         <span className="sx-pl sx-pl-lead"><i aria-hidden="true" />{peer.lead} {peer.lead === 1 ? "Leader" : "Leaders"}</span><span className="sx-pl sx-pl-line"><i aria-hidden="true" />{peer.line} In line</span>
@@ -240,7 +241,7 @@ export function YourShort({ b, h, held, by, labels, labelOf, wlSet, names }: { b
         const cut = gs.length > 6 && !more.has(k), rows = cut ? gs.slice(0, 5) : gs;
         const means = new Map<string, YourGroup[]>();   // the rows keep the order they had under each meaning's line (which is now the name's hover)
         for (const g of rows) { const m = meansForYou(g.row).text; means.set(m, [...(means.get(m) ?? []), g]); }
-        const facts = `${gs.length} ${gs.length === 1 ? noun : ns} · ${nSh} ${nSh === 1 ? "share" : "shares"}${by === "value" && total > 0 ? ` · ${pct((v / total) * 100)} ${ofP}` : ""}`;
+        const facts = `${gs.length} ${gs.length === 1 ? noun : ns} · ${capFirst(nSh)} ${nSh === 1 ? "share" : "shares"}${by === "value" && total > 0 ? ` · ${capFirst(pct((v / total) * 100))} ${ofP}` : ""}`;
         return (
           <section key={k} className="sx-yr-card" aria-label={`${labelOf(k)}: ${facts}`} data-state={k}>
             {[...means.entries()].flatMap(([m, list]) => list.map((g) => {

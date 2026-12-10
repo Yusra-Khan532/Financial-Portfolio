@@ -43,7 +43,7 @@ describe("Console > World sources (Part 22)", () => {
     expect(await screen.findByRole("heading", { level: 2, name: "World sources" })).toBeTruthy();
     expect(screen.getByText(/1 group\(s\) are\s+served by the world-sources job every 15 minutes; 2 of 4 sources have an adapter; 0 switched off/)).toBeTruthy();
     const box = screen.getByRole("region", { name: "US 2-year and 10-year yields rates-us" }), g = within(box);
-    expect(box.querySelector(".wd-adm-serving")!.textContent).toMatch(/^In use: US Treasury daily par yield curve since .+ · last checked 15 min ago · US Treasury daily par yield curve took over from fed-h15$/);
+    expect(box.querySelector(".wd-adm-serving")!.textContent).toMatch(/^In use: US Treasury daily par yield curve since .+ · Last checked 15 min ago · US Treasury daily par yield curve took over from fed-h15$/);
     expect(g.getByText("fed-h15: failed").getAttribute("title")).toBe("answered HTTP 500");
     expect(g.getByText("treasury-yield-curve: answered")).toBeTruthy();
     expect(g.getByText(/US 10-year Treasury yield: 4.94% \(previous 4.85%\)/)).toBeTruthy();
@@ -51,7 +51,7 @@ describe("Console > World sources (Part 22)", () => {
     const primary = g.getByText("Federal Reserve H.15 data download").closest("tr")!;
     expect(within(primary).getByText("Not answering")).toBeTruthy();
     expect(within(primary).getByText("answered HTTP 500")).toBeTruthy();
-    expect(within(primary).getByText(/1 in a row · next try in 10 min/)).toBeTruthy();
+    expect(within(primary).getByText(/1 in a row · Next try in 10 min/)).toBeTruthy();
     const second = g.getByText("US Treasury daily par yield curve", { selector: "td b" }).closest("tr")!;
     expect(second.getAttribute("class")).toBe("wd-adm-in");
     expect(within(second).getByText("In use now")).toBeTruthy();

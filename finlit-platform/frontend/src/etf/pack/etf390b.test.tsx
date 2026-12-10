@@ -100,7 +100,7 @@ describe("What's inside (file 34, I1 to I8, Update row 6, fault 9 on the page)",
     expect(document.querySelectorAll(".mfm-pair .mfm-cg tbody tr")).toHaveLength(n);
     fireEvent.click(screen.getByRole("button", { name: /Expand/ }));
     const dlg = screen.getByRole("dialog", { name: "How your ETFs move together" });
-    expect(dlg.textContent).toMatch(new RegExp(`Every pair of your ${n} ETFs · darker cells move together more`));
+    expect(dlg.textContent).toMatch(new RegExp(`Every pair of your ${n} ETFs · Darker cells move together more`));
     fireEvent.click(within(dlg).getByRole("button", { name: /Close/ }));
     expect(screen.queryByRole("dialog")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /Expand/ }));

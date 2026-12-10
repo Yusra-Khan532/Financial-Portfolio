@@ -14,7 +14,7 @@ const SRC = resolve(__dirname, "..");
 const read = (p: string) => readFileSync(join(SRC, p), "utf8");
 const files = (d: string): string[] => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? files(p) : /\.tsx$/.test(n) && !/\.test\./.test(n) ? [p] : []; });
 
-describe("1 · less white space", () => {
+describe("1 · Less white space", () => {
   it("the report's notes and descriptions take the card's width (the site's .card p { max-width: 68ch } left 400 to 570 px empty beside them)", () => {
     expect(read("styles/report48.css")).toContain("section.block .card p, section.block .sh p, section.block .dp-head p, section.block p.faint, section.block p.cl-note { max-width: none; }");
     expect(read("stock/StockPage.tsx").indexOf("report48.css")).toBeGreaterThan(read("stock/StockPage.tsx").indexOf("report47.css"));
@@ -30,7 +30,7 @@ describe("1 · less white space", () => {
   });
 });
 
-describe("2 · each section's heading says what it shows", () => {
+describe("2 · Each section's heading says what it shows", () => {
   it("every report section has one plain heading, without the company's name", () => {
     for (const [id] of NAV) if (id !== "prism") expect(HEADING[id], id).toMatch(/^[A-Z][^.]+$/);
     expect(Object.values(HEADING).join(" ")).not.toMatch(/Reliance|\{name\}|company's name/);
@@ -50,7 +50,7 @@ describe("2 · each section's heading says what it shows", () => {
   });
 });
 
-describe("3 · the overlap: the report no longer uses class names other pages style", () => {
+describe("3 · The overlap: the report no longer uses class names other pages style", () => {
   it("04's ticks and key are tk-ind and tk-mkt (Markets today owns .mkt: 24 px top padding grew the tick and dropped its label onto the key line)", () => {
     const c = read("stock/IndustryCard.tsx"), css = read("styles/industry-card.css");
     expect(c).toContain('<span className={"tk tk-mkt " + edge(pos(mktV))}');

@@ -3,6 +3,7 @@
 // (GET /api/results/quarter: `totals`, and `summary` with &cap=); this file only words them. Describes, never advises.
 import type { VSummary } from "./resultsPack";
 import { sp, VERDICTS } from "./resultsPack";
+import { afterDot, capFirst } from "./dots";
 
 /** good = green, bad = red, mid = gold (mixed), info = blue (a count, not a judgement), plain = no colour (a figure the plan does not open). */
 export type KitTone = "good" | "bad" | "mid" | "info" | "plain";
@@ -75,7 +76,7 @@ export function quarterTiles(t: VSummary, prev: Prev, by: BySize, locked = false
     return [declared, shut("rev", "Typical revenue growth"), shut("profit", "Typical profit growth"), shut("profitUp", "Profit up"), shut("margin", "Net margin up"), shut("beat", "Beat their industry")];
   }
   const median = (key: "medianRevenueYoY" | "medianProfitYoY", label: string, n: number | null, help: string): KitTileData => ({
-    key, label, value: sp(t[key]), tone: growthTone(t[key]), pill: pv ? pillOf(t[key], pv[key], pf) : null, sub: `vs a year ago · ${n == null ? "–" : n0(n)} companies`, help,
+    key, label, value: sp(t[key]), tone: growthTone(t[key]), pill: pv ? pillOf(t[key], pv[key], pf) : null, sub: `vs a year ago · ${capFirst(n == null ? "–" : n0(n))} companies`, help,
     detailLabel: "By size", detail: { head: ["Size", label], rows: sizeTable(key, by, prev, (v) => sp(v)), note: join(sizesIn ? medianNote(by.Large?.[key], by.Micro?.[key], "Micro") : "", guide) },
   });
   const share = (key: "profitUpShare" | "marginUpShare" | "beatShare", k: string, label: string, sub: string, help?: string, extra = ""): KitTileData => ({
@@ -83,7 +84,7 @@ export function quarterTiles(t: VSummary, prev: Prev, by: BySize, locked = false
     detailLabel: "By size", detail: { head: ["Size", label], rows: sizeTable(key, by, prev, pct), note: join(extra, guide) || undefined },
   });
   const half = (v: number | null | undefined) => (v != null && v < 50 ? "of companies: fewer than half" : "of companies, vs a year ago");
-  const vd = t.verdicts, verdictLine = vd ? VERDICTS.map((v) => `${v} ${n0(vd[v] ?? 0)}`).join(" · ") + "." : "";
+  const vd = t.verdicts, verdictLine = vd ? VERDICTS.map((v) => `${v} ${n0(vd[v] ?? 0)}`).map(afterDot).join(" · ") + "." : "";
   const MEDIAN = "The middle company when all declared results are lined up from best to worst (the median), so one extreme result cannot distort it.";
   return [
     declared,

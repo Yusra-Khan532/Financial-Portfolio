@@ -61,7 +61,7 @@ def _list_text(p: Preset, cached: dict | None) -> str | None:
     if p.kind == "themes":
         return cached.get("listText")
     n = cached["count"]
-    return f"{n} pass · the top {p.limit} first" if p.top10 else None      # the other screens page through everything that passes: the count says it all
+    return f"{n} pass · The top {p.limit} first" if p.top10 else None      # the other screens page through everything that passes: the count says it all
 
 
 NEW_DAYS = 14      # task #243: a new screen's card carries the NEW tag ("new screen") for two weeks after its first run

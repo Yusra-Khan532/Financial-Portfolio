@@ -2,6 +2,7 @@
 // the member's colour palette. Each takes plain arrays; none fetches anything.
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { MINUS, nf, dateFormat } from "../lib/format";
+import { capFirst } from "../lib/dots";
 
 type N = number | null;
 const GRID = "var(--border)", AX = "var(--faint)";
@@ -71,7 +72,7 @@ export function Histo({ counts, from, binWidth }: { counts: number[]; from: numb
   const label = (i: number) => { const a = from + i * binWidth; return `${i === 0 ? "≤ " : i === n - 1 ? "≥ " : ""}${sgn(i === n - 1 ? a : i === 0 ? a + binWidth : a, 2)}%`; };
   return (
     <div className="mb">
-      <Readout>{hv == null ? <span>Each bar is how many sessions ended in that range.</span> : <><b>{label(hv)}</b> <span>{counts[hv]} sessions · {nf((counts[hv] / total) * 100, 1)}%</span></>}</Readout>
+      <Readout>{hv == null ? <span>Each bar is how many sessions ended in that range.</span> : <><b>{label(hv)}</b> <span>{counts[hv]} sessions · {capFirst(nf((counts[hv] / total) * 100, 1))}%</span></>}</Readout>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Distribution of daily price moves" onMouseLeave={() => setHv(null)}>
         {[0, 0.5, 1].map((k) => <g key={k}><line x1={pl} x2={W - pr} y1={Y(max * k)} y2={Y(max * k)} stroke={GRID} /><text x={pl - 6} y={Y(max * k) + 3.5} textAnchor="end" fontSize="11" fill={AX} fontFamily="var(--mono)">{Math.round(max * k)}</text></g>)}
         {counts.map((x, i) => { const mid = from + (i + 0.5) * binWidth; return <rect key={i} x={X(i) + 0.5} y={Y(x)} width={Math.max(1, bw - 1)} height={H - pb - Y(x)} fill={mid < 0 ? "var(--loss)" : "var(--gain)"} opacity={hv == null || hv === i ? 0.9 : 0.45} onMouseEnter={() => setHv(i)} />; })}

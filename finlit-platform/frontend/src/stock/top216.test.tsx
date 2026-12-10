@@ -18,7 +18,7 @@ const css = (f: string) => readFileSync(join(__dirname, "../styles", f), "utf8")
 const S = { profile: { symbol: "RELIANCE" }, score: { overall: 71.4, band: { label: "Healthy" } } } as unknown as Summary;
 
 describe("2.1 header option D", () => {
-  it("four rows in order: identity (logo, name, dots, price, buttons) · strip (Rating, Against peers, Market cap, Listed as) · classification · trading details; no Download", () => {
+  it("four rows in order: identity (logo, name, dots, price, buttons) · Strip (Rating, Against peers, Market cap, Listed as) · Classification · Trading details; no Download", () => {
     const h = src("Hero.tsx");
     const order = ['className="hxd-top"', 'className="hxd-strip"', "<ClassPath", '<details className="hxd-more xdd">'].map((x) => h.indexOf(x));
     expect(order.every((x, i) => x > 0 && (i === 0 || x > order[i - 1]))).toBe(true);

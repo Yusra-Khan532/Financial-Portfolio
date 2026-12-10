@@ -142,7 +142,7 @@ describe("Watchlists (task #408): the page as the pack draws it", () => {
   it("shows the four column sets with the pack's columns; Price is pressed first", async () => {
     await open();
     expect($('[data-view="price"]').getAttribute("aria-pressed")).toBe("true");
-    expect(heads()).toEqual(["Company", "Price · today", "Since added", "Your target", "1 month", "52-week range", "Trend", "Actions"]);
+    expect(heads()).toEqual(["Company", "Price · Today", "Since added", "Your target", "1 month", "52-week range", "Trend", "Actions"]);
     const r = $('tr.wl-r[data-s="SBIN"]').textContent!;
     for (const t of ["₹1,136.65", "−0.13%", "+0.35%", "from 23 Nov", "+18.7%", "3 months +8.6%", "7.9% below high", "Flat, turning up", "Short ↗ · Long →", "4 screens"]) expect(r).toContain(t);
     expect($('tr.wl-r[data-s="RELIANCE"]').textContent).toContain("Falling but bouncing");
@@ -196,12 +196,12 @@ describe("Watchlists (task #408): the page as the pack draws it", () => {
     click($('[data-x="SBIN"]'));
     await act(async () => { await new Promise((x) => setTimeout(x, 30)); });
     expect($('[data-x="SBIN"]').getAttribute("aria-expanded")).toBe("true");
-    expect($$("#wlx-SBIN .wl-xc h3").map((h) => h.textContent)).toEqual(["Price · last 3 months", "Yours", "Latest filings", "Prism and peers", "Industry and theme", "Advanced screener · 4 screens"]);
+    expect($$("#wlx-SBIN .wl-xc h3").map((h) => h.textContent)).toEqual(["Price · Last 3 months", "Yours", "Latest filings", "Prism and peers", "Industry and theme", "Advanced screener · 4 screens"]);
     const x = $("#wlx-SBIN").textContent!;
     for (const t of ["Since added+0.35%", "1 month+18.7%", "Why you are watching", "Tell me when the price is within 5% of my target", "Keep on My watchlist", "Open the report ", "Remove",
       "23 NovInvestor meet notice ", "Last results: 3 Nov (Sep quarter)", "In line 4 of 9 PSU bank", "In line since 25 Sep", "Vs Nifty PSU Bank+1.9 pts over 12 months", "Bank Of Maharashtra, +51.5 pts vs Nifty PSU Bank",
-      "Banks · Financial Services", "86% of its 36 stocks rising", "1 of 37 · up 2 this week", "+12.6 pts over 6 months", "+6.6 pts last month", "Not placed yet",
-      "Fresh close above a base Chart patterns · on it since 20 Nov · 6 of 15", "Setups with the sector behind them Sectors · joined 20 Nov · 8 of 125", "Screens as of 23 Nov. A screen narrows a list; it is not a recommendation."]) expect(x).toContain(t);
+      "Banks · Financial Services", "86% of its 36 stocks rising", "1 of 37 · Up 2 this week", "+12.6 pts over 6 months", "+6.6 pts last month", "Not placed yet",
+      "Fresh close above a base Chart patterns · On it since 20 Nov · 6 of 15", "Setups with the sector behind them Sectors · Joined 20 Nov · 8 of 125", "Screens as of 23 Nov. A screen narrows a list; it is not a recommendation."]) expect(x).toContain(t);
     expect(($("#wlx-SBIN input[data-al]") as HTMLInputElement).checked).toBe(true);
     typeTarget("SBIN", "1180");
     expect($('[data-dist="SBIN"]').textContent).toBe("3.8% below target");
@@ -227,7 +227,7 @@ describe("Watchlists (task #408): the page as the pack draws it", () => {
     click($('[data-x="RELIANCE"]'));
     await act(async () => { await new Promise((x) => setTimeout(x, 30)); });
     expect($("#wlx-RELIANCE .wl-pend").textContent).toBe("This week’s reading says In line. The label changes if next week’s reading agrees.");
-    expect($("#wls-RELIANCE").textContent).toContain("Advanced screener · no screens");
+    expect($("#wls-RELIANCE").textContent).toContain("Advanced screener · No screens");
     expect($("#wls-RELIANCE").textContent).toContain("Not in any of the screener’s 53 screens today.");
     expect($('[data-scr="RELIANCE"]')).toBeNull();
   });

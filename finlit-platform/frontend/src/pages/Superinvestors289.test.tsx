@@ -85,7 +85,7 @@ describe("task #289: Tracked investors tab", () => {
     const sec = (await screen.findByRole("heading", { name: "Latest moves" })).closest("section")!;
     const rows = () => within(sec).getAllByRole("row").slice(1);
     expect(rows()).toHaveLength(15);
-    expect(rows()[0].textContent).toMatch(/Radhakishan Damani.*New stake.*NSE.*filing Sep 2026.*not named → 1\.58%.*₹6,697 cr.*Not rated.*Large/);
+    expect(rows()[0].textContent).toMatch(/Radhakishan Damani.*New stake.*NSE.*Filing Sep 2026.*not named → 1\.58%.*₹6,697 cr.*Not rated.*Large/);
     expect(rows()[2].textContent).toMatch(/No longer named.*1\.67% → under 1%.*about ₹199 cr/);
     fireEvent.click(within(sec).getByRole("button", { name: /Show 8 more/ }));
     expect(rows()).toHaveLength(23);
@@ -136,14 +136,14 @@ describe("task #289: a tracked investor's page", () => {
     PLAN = "gold"; open("/superinvestors/ashish-kacholia");
     await screen.findByRole("heading", { name: "Names grouped here" });
     expect(text()).toMatch(/Named with 1% or more in 39 listed companies under 3 names, worth ₹2,920 cr at today's prices/);
-    expect(document.querySelector(".sx-names")!.textContent).toMatch(/Ashish Kacholia · person · 30 companies.*Bengal Finance & Investment Pvt\. Ltd · company · 14 companies.*Suryavanshi.*4 companies/);
+    expect(document.querySelector(".sx-names")!.textContent).toMatch(/Ashish Kacholia · Person · 30 companies.*Bengal Finance & Investment Pvt\. Ltd · Company · 14 companies.*Suryavanshi.*4 companies/);
     const tiles = [...document.querySelectorAll(".sx-stats .si-stat")].map((t) => t.textContent);
     expect(tiles[2]).toMatch(/Moves since a year ago40.*13 new · 4 up · 13 cut · 10 no longer named/);
     expect(tiles[3]).toMatch(/Named stakes, 1 year\+24\.0%same-size market −12\.8%/);
     const sec = screen.getByRole("heading", { name: "Stock picks and weightings" }).closest("section")!;
     const rows = () => within(sec).getAllByRole("row").slice(1).map((r) => r.textContent!);
     expect(rows()).toHaveLength(3);                                          // QPOWER is no longer named: not a holding today
-    expect(rows()[0]).toMatch(/SHAILY.*SHAILY · Micro · filing Sep 2026 · 2 names.*4\.94%.*−0\.27 pts in the year.*₹706 cr.*24\.2% of the value.*50Average.*Short Sideways.*Long Uptrend.*In line.*\+30\.0%/);
+    expect(rows()[0]).toMatch(/SHAILY.*SHAILY · Micro · Filing Sep 2026 · 2 names.*4\.94%.*−0\.27 pts in the year.*₹706 cr.*24\.2% of the value.*50Average.*Short Sideways.*Long Uptrend.*In line.*\+30\.0%/);
     expect(rows()[1]).toMatch(/ESDS.*new this year.*80Strong.*Leader.*Mukul Agrawal|ESDS.*new this year.*80Strong.*Leader/);
     expect(rows()[2]).toMatch(/TIRUMALCHM.*year-ago figure: source error/);
     fireEvent.click(within(sec).getByRole("button", { name: /Prism Strong or Healthy 1/ }));

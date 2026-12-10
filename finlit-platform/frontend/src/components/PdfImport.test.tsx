@@ -43,7 +43,7 @@ afterEach(cleanup);
 describe("PdfImport with a depository statement", () => {
   it("says where the quantities come from and shows each one, with the demat accounts when there are several", async () => {
     await open(CAS);
-    expect(screen.getByText("NSDL statement of 31 Oct 2026: quantities from its Current Bal column · no buy prices in it")).toBeTruthy();
+    expect(screen.getByText("NSDL statement of 31 Oct 2026: quantities from its Current Bal column · No buy prices in it")).toBeTruthy();
     expect(screen.getByText("25 shares in 2 demat accounts")).toBeTruthy();
     expect(screen.getByText("5 shares")).toBeTruthy();
     expect(screen.getByText(/Each share comes in with the number of shares the statement shows on 31 Oct 2026/)).toBeTruthy();
@@ -95,7 +95,7 @@ const UPSTOX: PdfFinds = {
 describe("PdfImport: the statement's Rate as the buy price, and the ETFs", () => {
   it("offers the Rate option ticked, names the Rate on each row, says the lines were added up, and passes the choice on", async () => {
     const onAdd = await open(UPSTOX);
-    expect(screen.getByText("Upstox statement of 21 Nov 2026: quantities from its Current Qty column · no buy prices in it")).toBeTruthy();
+    expect(screen.getByText("Upstox statement of 21 Nov 2026: quantities from its Current Qty column · No buy prices in it")).toBeTruthy();
     const opt = screen.getByRole("checkbox", { name: "Use the statement's Rate as the buy price" }) as HTMLInputElement;
     expect(opt.checked).toBe(true);
     expect(screen.getByText(/Its Rate is each share's price on 20 Nov 2026, not what you paid/)).toBeTruthy();

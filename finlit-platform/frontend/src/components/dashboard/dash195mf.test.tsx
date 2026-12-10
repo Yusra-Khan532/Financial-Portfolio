@@ -61,13 +61,13 @@ describe("Your ETFs at a glance (task #223, D2)", () => {
     const card = c.querySelector("section.dsh-eg")!;
     expect(card).toBeTruthy(); expect(c.querySelector(".dsh-strip1")).toBeNull(); expect(card.querySelector(".srg")).toBeNull();
     expect(card.textContent).not.toMatch(/have no score of their own yet|No ETFs added yet/);
-    expect(card.querySelector(".dsh-sub")?.textContent ?? card.textContent).toContain("4 ETFs · NSE closes of 17 Nov · from your ETF portfolio");
+    expect(card.querySelector(".dsh-sub")?.textContent ?? card.textContent).toContain("4 ETFs · NSE closes of 17 Nov · From your ETF portfolio");
     expect(card.querySelector(".dsh-pg-ringw")!.getAttribute("aria-label")).toBe("What your 4 ETFs track: 2 Indian shares · 1 gold · 1 silver");
     expect([...card.querySelectorAll(".dsh-pg-legend span")].map((x) => x.textContent)).toEqual(["2 Indian shares", "1 gold", "1 silver"]);
     expect(card.querySelector(".eg-risk .eg-hi")!.textContent).toBe("Higher");
     expect(card.querySelector(".eg-risk")!.textContent).toBe("Higher than the Nifty 500, because three of your four ETFs swing more than it");
     const kv = Object.fromEntries([...card.querySelectorAll(".eg-kv div")].map((d) => [d.querySelector("dt")!.textContent, d.querySelector("dd")!.textContent]));
-    expect(kv).toEqual({ "Yearly cost": "0.50% a year · about ₹500 on ₹1 lakh", "Price against NAV": "Close to NAV · 4 of 4 closed within 0.2%", "Swing a year": "25.3% · Nifty 500 14.3%", "What they follow": "4 indexes" });
+    expect(kv).toEqual({ "Yearly cost": "0.50% a year · About ₹500 on ₹1 lakh", "Price against NAV": "Close to NAV · 4 of 4 closed within 0.2%", "Swing a year": "25.3% · Nifty 500 14.3%", "What they follow": "4 indexes" });
     expect([...card.querySelectorAll("a")].pop()!.getAttribute("href")).toBe("/etf-portfolio");
   });
 });
