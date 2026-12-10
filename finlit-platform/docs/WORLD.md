@@ -598,8 +598,8 @@ sample; none is a forecast or a cause. 14b (analogs and event studies) is next.
 - **The job**, `impact-stats` (`worker.py impact-stats --max-minutes 3`, every 30 minutes on weekday nights only, Monday to Friday 23:00 to
   03:30 IST, limit 8, SLA one snapshot per trading session; docs/JOBS.md): it runs Part 24's dispatch for this one task (`dispatch.run(...,
   job="impact-stats")`; offload-dispatch now dispatches only its own tasks). Workflow `.github/workflows/offload-factor-betas.yml`
-  (workflow_dispatch with the run id; backup schedule 02:41 IST Tuesday to Saturday; the same lint, sparse checkout and read-only
-  permissions). When the runner does not deliver by its 150-minute deadline, or no dispatch key is set, the server computes the reduced
+  (workflow_dispatch with the run id; backup schedule 02:41 IST Tuesday to Saturday; the same lint, sparse checkout and a
+  read-only token). When the runner does not deliver by its 150-minute deadline, or no dispatch key is set, the server computes the reduced
   version (the 35 sectors and the 100 largest companies); the job is then partial (degraded) and the last full snapshot stays readable for
   every other company. Measured on 7 Dec 2026 with a production-sized store (1,200 companies over 1,150 sessions): the reduced run 7.2 s and
   a 164 MB peak for the whole job process (registry weight 200 MB); the full compute 4.6 s and 118 MB on the runner, its export 3.5 s.
