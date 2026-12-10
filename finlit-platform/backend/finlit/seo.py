@@ -108,6 +108,9 @@ PUBLIC: Dict[str, Page] = {
     # (a method figure, never a market claim) and the corrections log. Public and indexed.
     "world/methodology": Page("Global Desk Methodology and Corrections | FinLit", "How FinLit's Global Desk forms stories, tags world drivers and links them to India; each lane with its delay and as-of time; the gold set's scores; corrections.",
                               "Methodology and corrections", "How the Global Desk forms stories, tags them and links them to India, how fresh each lane is, how accurately its tags match a labelled gold set, and every correction made. Information only, not investment advice.", "Methodology and corrections"),
+    # task #621 part D (pack 03): Seasonality and cycles under Markets, public index figures with their source (behind p1_season, on from migration 210)
+    "markets/seasonality": Page("Seasonality and Cycles: Indian Indices by Month | FinLit", "How each Indian index, sector and theme has done month by month, which sectors tend to lead in which months, and how leadership turned. Not a forecast.",
+                                "Seasonality and cycles", "Month-by-month returns of Indian indices, sectors and themes, which sectors led in which months, and how leadership turned year to year. It describes the past; it is not a forecast.", "Seasonality and cycles"),
     "documents": Page("Company Documents: Annual Reports and Filings | FinLit", "Annual reports, presentations and filings of listed Indian companies, collected in one place.", "Company documents", "Annual reports, presentations and filings.", "Documents"),
     # task #470 (28 Nov 2026): the filings, news and presentations with their filters and the Sentiment analysis, moved out of the company report;
     # /timeline/<SYMBOL> is one company's timeline (PARAM_PREFIXES)

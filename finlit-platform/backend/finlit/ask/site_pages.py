@@ -77,6 +77,12 @@ PAGES: Tuple[Page, ...] = (
          "FinLit's world figures from its own store, each with its source, delay and time: US, European and Asian indices, bond yields, crude, gold, "
          "the dollar index and currencies", (R("/api/global-markets"),),
          r"\b(global|world|us|american|european|china|japan) (?:markets?|stocks|indices|yields?)\b|\b(crude|brent|dollar index|dxy|us 10[- ]year)\b"),
+    Page("seasonality", "Seasonality and cycles", "/markets/seasonality",
+         "how each Indian index, sector and theme has done month by month (the average and median month, how often it rose, best and worst years), "
+         "which sectors led the NIFTY 500 in a chosen month, and the leading and lagging turns of each sector over the years; it describes the past and is not a forecast",
+         (R("/api/markets/seasonality", rows=40), R("/api/markets/cycles", rows=40)),
+         r"\b(seasonality|seasonal(?:ly)?|month(?:ly)? pattern|best months?|worst months?|sector cycles?|sector rotation (?:by|over the) (?:month|years?)|which sectors? (?:lead|led) in)\b",
+         (r"^/markets/seasonality/?$",)),
     Page("world_markets", "World markets screen", "/world/markets",
          "every world market on one screen, each tile with its source, delay, time and whether its market is open: world indices, US index futures, "
          "India funds and ADRs abroad, currencies, rates, commodities, crypto and volatility, GIFT Nifty (with the overnight India proxies when its "

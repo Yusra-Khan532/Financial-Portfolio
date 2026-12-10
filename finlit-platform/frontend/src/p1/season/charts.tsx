@@ -113,14 +113,14 @@ export function CycleLine({ name, rel }: { name: string; rel: { month: string; p
           </defs>
           {ticks.map((t) => <g key={t}>
             <line x1={L} x2={W - 12} y1={Y(t)} y2={Y(t)} className={t === 0 ? "p1sn-zero" : "p1sn-grid"} />
-            <text x={L - 6} y={Y(t) + 4} fontSize="12" textAnchor="end" className="p1sn-axis">{pc(t, 0).replace("%", " pt")}</text></g>)}
+            <text x={L - 6} y={Y(t) + 4} fontSize="12" textAnchor="end" className="p1sn-axis">{pc(t, 0).replace(/%/g, " pt")}</text></g>)}
           <path d={area} className="p1sn-lead" clipPath={`url(#a${id})`} />
           <path d={area} className="p1sn-lag" clipPath={`url(#b${id})`} />
           <path d={d} className="p1sn-line" />
           <text x={L + 6} y={CT + 12} fontSize="12" fontWeight="700" className="p1sn-gtext">LEADING THE MARKET</text>
           <text x={L + 6} y={CH - CB - 6} fontSize="12" fontWeight="700" className="p1sn-rtext">LAGGING THE MARKET</text>
           {marks.map(({ r, i }) => <text key={r.month} x={X(i)} y={CH - 8} fontSize="12" textAnchor={i === 0 ? "start" : i === N - 1 ? "end" : "middle"} className="p1sn-axis">{lab(r.month)}</text>)}
-          {rel.map((r, i) => <circle key={r.month} cx={X(i)} cy={Y(r.pts)} r="6" fill="transparent"><title>{`${lab(r.month)}: ${pc(r.pts).replace("%", " pts")} against the NIFTY 500 over 12 months`}</title></circle>)}
+          {rel.map((r, i) => <circle key={r.month} cx={X(i)} cy={Y(r.pts)} r="6" fill="transparent"><title>{`${lab(r.month)}: ${pc(r.pts).replace(/%/g, " pts")} against the NIFTY 500 over 12 months`}</title></circle>)}
         </svg>
       </div>
     </>
