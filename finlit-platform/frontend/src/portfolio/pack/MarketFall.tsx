@@ -70,7 +70,7 @@ export function MarketFall(p: FallProps) {
           <p className="fx-k">{ls.label} would fall about</p>
           <p className="fx-big"><b>{x.big == null ? "—" : f1(x.big)}</b></p>
           {x.chip && <p className="fx-vs"><span className={"fx-chip " + x.chip.cls}>{x.chip.text}</span></p>}
-          {x.rs && !p.noRupees && <div className="fx-rs"><span className="fx-rs-k">In rupees</span><b>{x.rs.v}</b><small>{x.rs.x}</small></div>}
+          {x.rs && !p.noRupees && <div className="fx-rs" data-p1-keep={p.value && p.value.now > 0 ? undefined : ""}>{/* task #621: "on ₹10 lakh" is an illustration, left by Hide amounts */}<span className="fx-rs-k">In rupees</span><b>{x.rs.v}</b><small>{x.rs.x}</small></div>}
           <p className="fx-src">{x.d.beta == null ? "Not enough prices for a beta yet." : x.d.src}</p>
         </div>
         <div className="fx-r"><p className="fx-k">How deep each part would fall</p>
