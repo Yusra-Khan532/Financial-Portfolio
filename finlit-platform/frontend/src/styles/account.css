@@ -204,6 +204,8 @@ div.dn { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items
 /* ---------------- Alerts & notifications (prefix alx- / nt-) ---------------- */
 .alx .dash-h p { display: block; max-width: 70ch; }
 .alx-link { background: none; border: 0; padding: 0; color: var(--gold); font: 600 var(--fs-13) var(--sans); cursor: pointer; display: inline-flex; gap: 5px; align-items: center; } .alx-link:hover { text-decoration: underline; } .alx-link svg { width: 16px; height: 16px; --flic-w: 1.5px; }
+/* task #631 M4: "Open my alerts" in the alert toast and the notice card was a 16px-tall target; 32px, the text centred (the row has room: "Got it" is 44px) */
+.alx-tf .alx-link, .acct-notice-f .alx-link { min-height: 32px; }
 .alx-grow { flex: 1; }
 .alx-k { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; } .alx-k .card { padding: 16px 18px; display: flex; gap: 14px; align-items: center; } .alx-k .card > div { display: grid; gap: 4px; } .alx-k b { font: 400 var(--fs-32)/1 var(--serif); } .alx-k b.gold { color: var(--gain); } .alx-k span { font-size: var(--fs-13); color: var(--faint); }
 .alx-ki { flex: none; width: 44px; height: 44px; border-radius: var(--r-ctl); display: grid; place-items: center; background: var(--gain-soft); color: var(--gain); } .alx-ki svg { width: 20px; height: 20px; --flic-w: 1.6px; }
