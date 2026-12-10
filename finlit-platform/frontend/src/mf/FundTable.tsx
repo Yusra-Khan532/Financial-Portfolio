@@ -9,7 +9,7 @@ import {
   type ColDef, type ColId, type FundRow, type ListQuery, type PeerStats, type SortKey,
 } from "../lib/mf";
 import { dateIN } from "../lib/format";
-import { Fig, PlanChip, planWords } from "./Bits";
+import { Fig, MetaLine, planWords } from "./Bits";
 import { tintOf } from "../lib/mfSummary";
 import { useUI } from "../lib/ui";
 import { useScores, type ScoreItem } from "../lib/mfScore";
@@ -230,7 +230,7 @@ export function FundTable({ rows, cols, q, onSort, picked, onPick, peers, wish, 
                 <span className="mf-nm">
                   {/* task #304 (the team, 22 Nov 2026): no score chip beside the name: the Mutual Fund Score column already gives it ("2 times score") */}
                   <Link to={`/funds/${r.code}`} title={displayName(r.name)}>{displayName(r.name)}</Link>
-                  <small><span className="mf-house">{shortAmc(r.amc)}</span><PlanChip plan={r.plan} option={r.option} category={r.category} />{!r.active && <span className="chip ghost">Stopped publishing</span>}</small>
+                  <MetaLine house={shortAmc(r.amc)} plan={r.plan} option={r.option} category={r.category} extra={!r.active && <span className="chip ghost">Stopped publishing</span>} />
                   {r.nav != null && <small className="mf-navm">NAV <span className="mono" title={navFull(r.nav)}>{navText(r.nav)}</span></small>}
                 </span>
                 </span>

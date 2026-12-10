@@ -11,13 +11,13 @@ const MINUS = "−";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const inr = (n, d = 0) => Number(n).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
 const nm = (n) => n == null;
-const cr = (n, d = 0) => (n < 0 ? MINUS : "") + "₹" + inr(Math.abs(n), d) + " cr";
+const cr = (n, d = 0) => (n < 0 ? MINUS : "") + "₹" + inr(Math.abs(n), d) + " Cr";
 const sg = (n, d = 0, u = "") => (n > 0 ? "+" : n < 0 ? MINUS : "") + inr(Math.abs(n), d) + u;
 const pc = (n, d = 1) => sg(n, d, "%");
-const kcr = (n) => (n < 0 ? MINUS : "") + "₹" + (Math.abs(n) >= 1000 ? (Math.abs(n) / 1000).toFixed(1) + "k" : Math.round(Math.abs(n))) + " cr";
-const lcr = (n, d = 2) => (n < 0 ? MINUS : "") + "₹" + inr(Math.abs(n), d) + " lakh cr";
+const kcr = (n) => (n < 0 ? MINUS : "") + "₹" + (Math.abs(n) >= 1000 ? (Math.abs(n) / 1000).toFixed(1) + "k" : Math.round(Math.abs(n))) + " Cr";
+const lcr = (n, d = 2) => (n < 0 ? MINUS : "") + "₹" + inr(Math.abs(n), d) + " lakh Cr";
 const sum = (a) => a.reduce((x, y) => x + y, 0);
-const NA = "n/a";
+const NA = "—";   // task #624 MF-36: the site's one mark for a missing figure (was "n/a")
 const SHAPE = ["circle", "square", "triangle"];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const monthOf = (iso) => MONTHS[Number(String(iso).slice(5, 7)) - 1] + " " + String(iso).slice(0, 4);
@@ -251,7 +251,7 @@ export function mountSipPulse(host, data, opts = {}) {
     const w = W(el), lw = Math.min(150, w * 0.34), m = { l: lw, r: 64, t: 22, b: 22 }, iw = w - m.l - m.r, h = m.t + m.b + cats.length * rowH;
     const all = cats.flatMap((c) => [c.s, c.o]); const tk = niceTicks(Math.min(0, ...all), Math.max(...all), iw < 420 ? 2 : 4); const x0 = tk[0], x1 = tk[tk.length - 1], x = (v) => m.l + ((v - x0) / (x1 - x0)) * iw;
     let s = `<svg width="${w}" height="${h}" role="img" aria-label="Net inflow by category, ${esc(pmoFull)} against ${esc(moFull)}">`;
-    tk.forEach((t) => (s += `<line x1="${x(t)}" x2="${x(t)}" y1="${m.t - 6}" y2="${h - m.b}" stroke="${t === 0 ? C.bd : C.grid}" ${t ? 'stroke-dasharray="2 4"' : ""}/><text x="${x(t)}" y="${h - 6}" text-anchor="middle">${kcr(t).replace(" cr", "")}</text>`));
+    tk.forEach((t) => (s += `<line x1="${x(t)}" x2="${x(t)}" y1="${m.t - 6}" y2="${h - m.b}" stroke="${t === 0 ? C.bd : C.grid}" ${t ? 'stroke-dasharray="2 4"' : ""}/><text x="${x(t)}" y="${h - 6}" text-anchor="middle">${kcr(t).replace(" Cr", "")}</text>`));
     s += `<g transform="translate(${m.l},10)"><circle cx="0" cy="0" r="4" fill="none" stroke="${C.t2}" stroke-width="2"/><text x="8" y="4">${esc(pmoFull)}</text><circle cx="${pmoFull.length * 6.6 + 24}" cy="0" r="5" fill="${C.mint}"/><text x="${pmoFull.length * 6.6 + 33}" y="4">${esc(moFull)}</text></g>`;
     cats.forEach((c, i) => {
       const yy = m.t + i * rowH + rowH / 2, d = c.o - c.s, col = d >= 0 ? C.pos : C.weak;
@@ -292,7 +292,7 @@ export function mountSipPulse(host, data, opts = {}) {
   const dir = (d, inv) => { const t = Math.abs(d) < 0.5 ? "steady" : d > 0 ? "up" : "down"; const good = t === "steady" ? "" : (t === "up") !== !!inv ? "spl-g" : "spl-b"; return `<span class="spl-dir spl-d${t} ${good}">${t === "up" ? "Rising" : t === "down" ? "Falling" : "Steady"}</span>`; };
   const chg = (v, txt) => (v == null ? "" : `<span class="${v < 0 ? "spl-down" : "spl-up"}">${txt}</span>`);
   const tail = (k) => (F ? F[k].slice(-7) : []);
-  const crore = (v) => (v == null ? NA : inr(v / 1e7, 2) + " crore");
+  const crore = (v) => (v == null ? NA : inr(v / 1e7, 2) + " Cr");
   const lakhs = (v) => (v == null ? NA : sg(v / 1e5, 2) + " lakh");
   const name = (id) => (byId[id] ? byId[id].n : id);
   const monthEnd = F ? `${M.days} ${mo}` : "";
@@ -301,7 +301,7 @@ export function mountSipPulse(host, data, opts = {}) {
   const folioShare = M.equityFolios && M.folios ? (M.equityFolios / M.folios) * 100 : null;
   const GROUPS = !F ? [] : [
     ["Money coming in (equity funds)", "in", [
-      { l: `Equity fund net inflow, ${mo}`, v: nm(M.equity) ? NA : cr(M.equity), c: M.equity != null && [M.equity, 0, "₹", " cr"], s: `${chg(M.equityChg, pc(M.equityChg))} on ${esc(pmoFull)}`, g: "eqnet", sp: tail("equity"), d: M.equityChg },
+      { l: `Equity fund net inflow, ${mo}`, v: nm(M.equity) ? NA : cr(M.equity), c: M.equity != null && [M.equity, 0, "₹", " Cr"], s: `${chg(M.equityChg, pc(M.equityChg))} on ${esc(pmoFull)}`, g: "eqnet", sp: tail("equity"), d: M.equityChg },
       { l: "Change on a year ago", v: nm(M.equityYoy) ? NA : pc(M.equityYoy), s: M.yagoMonth ? `${esc(monthOf(M.yagoMonth).replace(/^(\w{3})\w*/, "$1"))}: ${cr(M.equityYago)}` : "a year of data is not stored yet", g: "yoy", d: M.equityYoy },
       { l: "Yearly run-rate", v: nm(M.runRate) ? NA : lcr(M.runRate), s: `at ${esc(moFull)}'s pace`, g: "run" },
       { l: "3-month momentum", v: nm(M.momentum) ? NA : pc(M.momentum), s: esc(M.momentumSpan || "needs six months of data"), g: "mom", d: M.momentum },
@@ -472,7 +472,7 @@ export function mountSipPulse(host, data, opts = {}) {
       const fit = (t) => t.length * 6.6 <= r.w - 14; const nmT = fit(s.s) ? s.s : fit(shortS(s.s)) ? shortS(s.s) : "";
       return `<clipPath id="spl-tc${i}"><rect x="${r.x + 1}" y="${r.y + 1}" width="${Math.max(0, r.w - 10)}" height="${Math.max(0, r.h - 2)}"/></clipPath><g class="spl-tm${sel ? " spl-sel" : ""}" data-act="spick" data-v="${esc(s.s)}" data-tip="${esc(`<b>${esc(s.s)}</b><div>${esc(s.plain)}</div><div class="spl-tnote"><b>What moves it:</b> ${esc(s.drivers)}</div>`)}" style="--d:${i * 35}ms" role="button" tabindex="0" aria-label="${esc(s.s)}: ${esc(m.l)} ${v == null ? NA : esc(m.f(v))}"><rect x="${r.x + 1}" y="${r.y + 1}" width="${Math.max(0, r.w - 2)}" height="${Math.max(0, r.h - 2)}" rx="4" fill="${tmColor(v)}"/>
   <g clip-path="url(#spl-tc${i})">${r.h > 24 && nmT ? `<text x="${r.x + 8}" y="${r.y + 18}" class="spl-tmn">${esc(nmT)}</text>` : ""}${big && r.w > 78 ? `<text x="${r.x + 8}" y="${r.y + 36}" class="spl-tmv">${v == null ? NA : m.f(v)}</text>` : mid && r.h > 44 && r.w > 54 ? `<text x="${r.x + 8}" y="${r.y + 34}" class="spl-tmv spl-sm">${v == null ? NA : m.f(v)}</text>` : ""}
-  ${big && r.h > 70 ? `<text x="${r.x + 8}" y="${r.y + r.h - 10}" class="spl-tmz">₹${inr(s.aum / 1000, 1)}k cr</text>` : ""}</g></g>`;
+  ${big && r.h > 70 ? `<text x="${r.x + 8}" y="${r.y + r.h - 10}" class="spl-tmz">₹${inr(s.aum / 1000, 1)}k Cr</text>` : ""}</g></g>`;
     }).join("")}</svg>`;
     const lo = m.lo, hi = m.hi;
     $("#spl-tmleg").innerHTML = `<span>${m.f(m.inv ? hi : lo)}</span><i style="background:linear-gradient(90deg,${m.inv ? tmColor(hi) : tmColor(lo)},${tmColor(m.mid)},${m.inv ? tmColor(lo) : tmColor(hi)})"></i><span>${m.f(m.inv ? lo : hi)}</span><span class="spl-tiny">${m.inv ? "Orange: costlier" : S.tm === "f3" ? "Orange: deeper fall" : "Orange: lower return"}. Box size: money managed.</span>`;
@@ -506,7 +506,7 @@ export function mountSipPulse(host, data, opts = {}) {
     const hm = { r1: 0, r3: 0, s3: 0, f3: 0, rpf: 0, ter: 1 };
     return `<div class="spl-tablewrap"><table class="spl-rt"><thead><tr>${cols.map(([k, l, r]) => `<th class="${r ? "spl-r" : ""}" aria-sort="${S.sort === k ? (S.dir < 0 ? "descending" : "ascending") : "none"}"><button type="button" class="spl-sorth" data-act="sort" data-v="${k}">${l}${S.sort === k ? `<span class="spl-ar">${S.dir < 0 ? "▼" : "▲"}</span>` : ""}</button></th>`).join("")}</tr></thead>
  <tbody>${rows.map((s) => `<tr data-act="spick" data-v="${esc(s.s)}" class="${S.pick === s.s ? "spl-sel" : ""}" tabindex="0"><td>${esc(s.s)}</td>${cols.slice(1).map(([k]) => `<td class="spl-r" ${k in hm ? heat(k, s[k], hm[k]) : ""}>${f[k](s[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
- <p class="spl-tiny" style="margin-top:8px">Size in ₹ crore. Returns are yearly for 3 years and size-weighted, Direct plans. Shading: greener is higher return, smaller fall or lower cost within each column. n/a: no fund in the group has that figure yet (too young). Data: ${esc(fundsAsOf)}.</p>`;
+ <p class="spl-tiny" style="margin-top:8px">Size in ₹ crore. Returns are yearly for 3 years and size-weighted, Direct plans. Shading: greener is higher return, smaller fall or lower cost within each column. A dash (—) means no fund in the group has that figure yet (too young). Data: ${esc(fundsAsOf)}.</p>`;
   }
   function hbars(el, { rows, fmt, cols, rowH = 22 }) {
     if (!rows.length) { el.innerHTML = `<p class="spl-tiny">No group has this figure yet.</p>`; return; }
@@ -558,7 +558,7 @@ export function mountSipPulse(host, data, opts = {}) {
   function sectorCharts() {
     rrChart($("#spl-ch-rr")); rankChart($("#spl-ch-rk"));
     const by = (k) => SECT.filter((s) => s[k] != null).slice().sort((a, b) => b[k] - a[k]);
-    hbars($("#spl-ch-size"), { rows: SECT.filter((s) => s.aum).map((s) => ({ l: s.s, short: shortS(s.s), v: [s.aum - (s.aumPas || 0), s.aumPas || 0], tip: `<b>${esc(s.s)}</b><div class="spl-trow"><span>Active funds</span><b>${cr(s.aum - (s.aumPas || 0))}</b></div><div class="spl-trow"><span>Index funds</span><b>${cr(s.aumPas || 0)}</b></div>` })), cols: [C.mint, C.s[0]], fmt: (r) => kcr(sum(r.v)).replace(" cr", "") });
+    hbars($("#spl-ch-size"), { rows: SECT.filter((s) => s.aum).map((s) => ({ l: s.s, short: shortS(s.s), v: [s.aum - (s.aumPas || 0), s.aumPas || 0], tip: `<b>${esc(s.s)}</b><div class="spl-trow"><span>Active funds</span><b>${cr(s.aum - (s.aumPas || 0))}</b></div><div class="spl-trow"><span>Index funds</span><b>${cr(s.aumPas || 0)}</b></div>` })), cols: [C.mint, C.s[0]], fmt: (r) => kcr(sum(r.v)).replace(" Cr", "") });
     hbars($("#spl-ch-sip3"), { rows: by("s3").map((s) => ({ l: s.s, short: shortS(s.s), v: [s.s3], c: [s.s3 < 5 ? C.weak : s.s3 >= 12 ? C.pos : C.mint], tip: `<b>${esc(s.s)}</b><div class="spl-trow"><span>SIP return, 3 years</span><b>${pc(s.s3)} a year</b></div>` })), cols: [C.mint], fmt: (r) => pc(r.v[0]) });
     const tmed = med(SECT.map((s) => s.ter));
     hbars($("#spl-ch-cost"), { rows: by("ter").reverse().map((s) => ({ l: s.s, short: shortS(s.s), v: [s.ter], c: [s.ter > tmed + 0.2 ? C.weak : s.ter < tmed - 0.2 ? C.pos : C.mint], tip: `<b>${esc(s.s)}</b><div class="spl-trow"><span>Typical Direct cost</span><b>${inr(s.ter, 2)}% a year</b></div>` })), cols: [C.mint], fmt: (r) => inr(r.v[0], 2) + "%" });
@@ -569,7 +569,7 @@ export function mountSipPulse(host, data, opts = {}) {
   function drawFlows() {
     if (!F) return;
     barChart($("#spl-ch-eq"), { labels: F.short, vals: F.equity, ref: F.equity[0], tip: (i) => `<b>${esc(F.long[i])}</b><div class="spl-trow"><span>Equity fund net inflow</span><b>${F.equity[i] == null ? NA : cr(F.equity[i])}</b></div>${i && F.equity[i] != null && F.equity[i - 1] ? `<div class="spl-trow"><span>Change on previous month</span><b>${pc((F.equity[i] / F.equity[i - 1] - 1) * 100)}</b></div>` : ""}` });
-    lineChart($("#spl-ch-fol"), { labels: F.short, long: F.long, series: [{ n: "All funds", short: "All", v: F.folios.map((v) => (v == null ? null : v / 1e7)) }, { n: "Equity funds", short: "Equity", v: F.equityFolios.map((v) => (v == null ? null : v / 1e7)) }], fmt: (v) => inr(v, 0) + " cr", tipFmt: (v) => inr(v, 2) + " crore" });
+    lineChart($("#spl-ch-fol"), { labels: F.short, long: F.long, series: [{ n: "All funds", short: "All", v: F.folios.map((v) => (v == null ? null : v / 1e7)) }, { n: "Equity funds", short: "Equity", v: F.equityFolios.map((v) => (v == null ? null : v / 1e7)) }], fmt: (v) => inr(v, 0) + " Cr", tipFmt: (v) => inr(v, 2) + " Cr" });
     const both = EQ.filter((c) => c.v[I] != null && P >= 0 && c.v[P] != null).map((c) => ({ id: c.id, n: c.n, t: c.t, s: c.v[P], o: c.v[I] }));
     const miss = EQ.filter((c) => !both.find((b) => b.id === c.id));
     dumbbell($("#spl-ch-db"), both.slice().sort((a, b) => b.o - b.s - (a.o - a.s)));

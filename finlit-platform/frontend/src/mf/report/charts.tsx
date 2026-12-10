@@ -16,8 +16,9 @@ function niceTicks(a: number, b: number, n = 4): number[] {
 }
 const axisNum = (v: number) => nf(v, Math.abs(v) >= 1000 ? 0 : Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : 2);
 
-/** NAV over a range. `hero`: the header's version (no grid, the start and end NAV written at the ends, drawn in once). */
-export function AreaChart({ t, v, height, hero = false, aria }: { t: string[]; v: number[]; height: number; hero?: boolean; aria: string }) {
+/** NAV over a range. `hero`: the header's version (no grid, the start and end NAV written at the ends, drawn in once). `zero`: the scale starts at ₹0 (the
+ *  hero's whole history; task #624 MF-19: a shorter range picked on the hero is scaled to its own low and high, as section 03's chart is). */
+export function AreaChart({ t, v, height, hero = false, zero = hero, aria }: { t: string[]; v: number[]; height: number; hero?: boolean; zero?: boolean; aria: string }) {
   const [ref, W] = useWidth<HTMLDivElement>();
   const [hi, setHi] = useState<number | null>(null);
   const drawn = useRef(false);
@@ -27,7 +28,7 @@ export function AreaChart({ t, v, height, hero = false, aria }: { t: string[]; v
     const L = hero ? 2 : 44, R = hero ? 2 : 8, T = hero ? 26 : 14, B = hero ? 20 : 26, HT = height;
     let lo = Math.min(...v), top = Math.max(...v);
     const pad = (top - lo) * 0.12 || 1;
-    lo = hero ? 0 : Math.max(0, lo - pad); top += pad;
+    lo = zero ? 0 : Math.max(0, lo - pad); top += pad;
     const t0 = day(t[0]), t1 = day(t[n]);
     const X = (i: number) => L + ((W - L - R) * (day(t[i]) - t0)) / (t1 - t0 || 1), Y = (y: number) => T + (HT - T - B) * (1 - (y - lo) / (top - lo || 1));
     const line = v.map((y, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(y).toFixed(1)).join("");
@@ -35,7 +36,7 @@ export function AreaChart({ t, v, height, hero = false, aria }: { t: string[]; v
     const lab = (i: number) => dateIN(t[i], short ? { day: "numeric", month: "short" } : { month: "short", year: "numeric" });
     const xs = (W < 430 ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1]).map((f) => { const ti = t0 + (t1 - t0) * f; let k = 0; while (k < n && day(t[k]) < ti) k++; return k; });
     return { L, R, T, B, HT, X, Y, line, lab, xs, ticks: hero ? [] : niceTicks(lo, top) };
-  }, [W, t, v, n, height, hero]);
+  }, [W, t, v, n, height, hero, zero]);
   const gid = useMemo(() => "msr-g" + Math.random().toString(36).slice(2, 8), []);
   const pick = (clientX: number) => {
     if (!g || !ref.current) return;
@@ -58,7 +59,7 @@ export function AreaChart({ t, v, height, hero = false, aria }: { t: string[]; v
           {hero && <>
             <circle cx={g.X(0) + 3} cy={g.Y(v[0])} r="4" fill="var(--msr-card)" stroke="var(--msr-mint)" strokeWidth="2" />
             <text x="2" y={g.Y(v[0]) - 10} className="msr-el">₹{nf(v[0], 2)}</text>
-            <text x={W - 2} y={g.Y(v[n]) - 12} textAnchor="end" className="msr-el">₹{nf(v[n], 2)}</text>
+            {hi == null && <text x={W - 2} y={g.Y(v[n]) - 12} textAnchor="end" className="msr-el">₹{nf(v[n], 2)}</text>}{/* task #624 MF-19: hidden while the tip is up, so the tip never covers it */}
             <text x="2" y={g.HT - 4}>{dateIN(t[0], { month: "short", year: "numeric" })}</text><text x={W - 2} y={g.HT - 4} textAnchor="end">{dateIN(t[n], { month: "short", year: "numeric" })}</text>
           </>}
           {!hero && g.xs.map((k, j) => <text key={j} x={g.X(k)} y={g.HT - 6} textAnchor={j === 0 ? "start" : j === g.xs.length - 1 ? "end" : "middle"}>{g.lab(k)}</text>)}
@@ -66,7 +67,10 @@ export function AreaChart({ t, v, height, hero = false, aria }: { t: string[]; v
           {hi != null && <><line x1={g.X(hi)} x2={g.X(hi)} y1={g.T} y2={g.HT - g.B} stroke="var(--msr-t3)" strokeDasharray="3 3" />
             <circle cx={g.X(hi)} cy={g.Y(v[hi])} r="5" fill="var(--msr-t1)" stroke="var(--msr-card)" strokeWidth="2" /></>}
         </svg>)}
-      {g && hi != null && <div className="msr-ctip center" style={{ left: Math.max(70, Math.min(W - 70, g.X(hi))), top: g.Y(v[hi]) }}>{dateIN(t[hi])}<br /><b>NAV ₹{nf(v[hi], 4)}</b></div>}
+      {/* task #624 MF-19: past 70% of the width the tip flips to the left of the point, so it never runs off the right edge or over the end label */}
+      {g && hi != null && (g.X(hi) > W * 0.7
+        ? <div className="msr-ctip flip" style={{ left: g.X(hi), top: g.Y(v[hi]) }}>{dateIN(t[hi])}<br /><b>NAV ₹{nf(v[hi], 4)}</b></div>
+        : <div className="msr-ctip center" style={{ left: Math.max(70, g.X(hi)), top: g.Y(v[hi]) }}>{dateIN(t[hi])}<br /><b>NAV ₹{nf(v[hi], 4)}</b></div>)}
     </div>
   );
 }
