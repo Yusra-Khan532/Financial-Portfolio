@@ -33,6 +33,8 @@ export interface WireItem {
   id: number; title: string; url: string; kind: string; kindLabel: string;
   source: { id: string; name: string; credit: string; region: string };
   publishedAt: string; dateOnly: boolean; when: string;
+  /** Part 6 (task #591): the story the item leads or joins, so the desk's breaking strip opens it in the reading pane. */
+  storyId?: number | null;
   summary: { text: string; label: string } | null; facts: string;
   entities: { id: string; name: string; kind: string }[];
 }
@@ -40,7 +42,7 @@ export interface WireLatest {
   items: WireItem[]; count: number; filters: { region: string | null; kind: string; source: string | null; limit: number };
   sources: { inUse: number; answered24h: number; lastRead: string | null }; note: string; asOf: string;
 }
-/** The newest items of the official wire; asked only while the desk is open to this reader (the route answers 404 otherwise). */
+/** The newest items of the official wire; asked only while the desk is open to this reader (the route answers 403 desk_closed otherwise, Part 6). */
 export const useWorldWire = (enabled: boolean, limit = 8) => useQuery<WireLatest, ApiError>({
   queryKey: ["world", "wire", limit], queryFn: () => apiGet<WireLatest>(`/api/world/wire?limit=${limit}`), staleTime: 60_000, enabled,
 });
@@ -64,7 +66,7 @@ export interface StoriesLatest {
   stories: Story[]; count: number; filters: { region: string | null; hours: number; minOutlets: number; limit: number };
   totals: { open: number; mediaItems24h: number; outlets24h: number; heldBack24h: number; updated: string | null }; note: string; asOf: string;
 }
-/** The desk's stories, most important first; asked only while the desk is open to this reader (the route answers 404 otherwise). */
+/** The desk's stories, most important first; asked only while the desk is open to this reader (the route answers 403 desk_closed otherwise, Part 6). */
 export const useWorldStories = (enabled: boolean, limit = 6) => useQuery<StoriesLatest, ApiError>({
   queryKey: ["world", "stories", limit], queryFn: () => apiGet<StoriesLatest>(`/api/world/stories?limit=${limit}`), staleTime: 60_000, enabled,
 });

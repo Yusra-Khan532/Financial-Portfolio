@@ -110,12 +110,13 @@ def test_a_world_holiday_is_left_out_not_counted_as_no_change():
 # ------------------------------------------------------------------------------------------------ the public-logs lint
 def test_every_offload_workflow_passes_the_lint_and_one_exists():
     flows = sorted((ROOT / ".github" / "workflows").glob("offload-*.yml"))
-    assert [f.name for f in flows] == ["offload-factor-betas.yml", "offload-world-betas.yml"]     # Part 14a added the second
+    assert [f.name for f in flows] == ["offload-analog-stats.yml", "offload-factor-betas.yml", "offload-world-betas.yml"]   # Part 14a added factor-betas, 14b analog-stats
     assert lint.check_all(ROOT) == []
     for f in flows:
         text = f.read_text()
         assert "python -m finlit.world.offload.lint" in text and "workflow_dispatch" in text and "OFFLOAD_SECRET: ${{ secrets.OFFLOAD_SECRET }}" in text
-    assert tasks.TASKS["world-betas"].workflow == flows[1].name and tasks.TASKS["factor-betas"].workflow == flows[0].name
+    assert tasks.TASKS["world-betas"].workflow == flows[2].name and tasks.TASKS["factor-betas"].workflow == flows[1].name
+    assert tasks.TASKS["analog-stats"].workflow == flows[0].name
 
 
 GOOD = (ROOT / ".github" / "workflows" / "offload-world-betas.yml").read_text()
@@ -484,6 +485,33 @@ async def test_no_key_is_reported_cleanly_and_the_server_runs_the_reduced_versio
 
 
 @pytest.mark.asyncio
+async def test_nights_without_the_key_stay_degraded_and_never_count_as_failing(store, monkeypatch):  # noqa: F811
+    # found live on 10 Dec 2026: world-betas was listed under "failing" after four nights without the GitHub key, although every night's reduced
+    # results were stored; a missing key is an owner step (the reason and the admin alert name it), not a runner failing
+    await seed(store)
+    monkeypatch.setitem(tasks.TASKS, "world-betas", replace(tasks.TASKS["world-betas"], fallback_limit=2))
+    for night in range(4):                                   # Tuesday to Friday, 02:30 IST
+        res = await dispatch.run(store, now=NIGHT + timedelta(days=night), env={"OFFLOAD_SECRET": KEY}, job="offload-dispatch")
+        assert res["status"] == "partial" and res["tasks"]["world-betas"]["why"].startswith("no-key")
+    async with store.pool.acquire() as conn:
+        sent = await conn.fetch("SELECT status FROM offload_runs WHERE task = 'world-betas' AND runner = 'github'")
+    assert [r["status"] for r in sent] == ["not-sent"] * 4
+    when = NIGHT + timedelta(days=3, minutes=5)
+    body = await jobs_status.build(store, store.redis, when, {})
+    row = {j["name"]: j for j in body["jobs"]}["world-betas"]
+    assert row["state"] == "degraded" and row["consecutiveFailures"] == 0 and "world-betas" not in body["failing"]
+    assert row["reason"].startswith("no-key: a key is not set on the server")
+    # a runner that was asked and failed still counts: three GitHub refusals in a row make it failing
+    async with store.pool.acquire() as conn:
+        for k in range(3):
+            await conn.execute("INSERT INTO offload_runs (run_id, task, runner, status, created_at, error) VALUES ($1, 'world-betas', 'github', "
+                               "'not-sent', $2, 'GitHub answered 401')", f"github-{9000000 + k}-1", when + timedelta(hours=k + 1))
+    body = await jobs_status.build(store, store.redis, when + timedelta(hours=4), {})
+    row = {j["name"]: j for j in body["jobs"]}["world-betas"]
+    assert row["consecutiveFailures"] == 3 and "world-betas" in body["failing"]
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("now", [
     datetime(2026, 12, 7, 17, 40, tzinfo=timezone.utc),    # 23:10 IST (the clock CI ran this with, at 00:00 UTC)
     datetime(2026, 12, 7, 18, 29, tzinfo=timezone.utc),    # 23:59 IST
@@ -534,7 +562,7 @@ async def test_offloaded_tasks_appear_in_jobs_status_with_freshness_and_alerts(o
     now = datetime.now(timezone.utc)
     body = await jobs_status.build(store, store.redis, now, {})
     row = {j["name"]: j for j in body["jobs"]}["world-betas"]
-    assert row["class"] == "offload" and row["runner"] == "github" and row["offloaded"] and body["offloaded"] == ["world-betas", "factor-betas"]
+    assert row["class"] == "offload" and row["runner"] == "github" and row["offloaded"] and body["offloaded"] == ["world-betas", "factor-betas", "analog-stats"]
     assert row["state"] == "idle" and "first run" in row["reason"] and not row["overdue"] and "world-betas" not in body["overdue"]
     assert {j["name"] for j in body["jobs"]} >= {"offload-dispatch", "world-sources"}
     async with http(oapp) as c:

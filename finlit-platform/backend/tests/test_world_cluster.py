@@ -277,8 +277,8 @@ async def test_the_stories_route_behind_the_desk_switch(app, anon):  # noqa: F81
             sid = await conn.fetchval("SELECT id FROM news_stories WHERE first_seen BETWEEN '2031-04-01' AND '2031-05-31' ORDER BY id LIMIT 1")
             await conn.execute("UPDATE feature_flags SET enabled = false WHERE name = 'world_desk'")
         wapi._flag["at"] = 0.0
-        assert (await anon.get("/api/world/stories")).status_code == 404
-        assert (await anon.get(f"/api/world/stories/{sid}")).status_code == 404
+        assert (await anon.get("/api/world/stories")).json()["detail"]["status"] == "desk_closed"      # Part 6 (D71): like Part 9
+        assert (await anon.get(f"/api/world/stories/{sid}")).status_code == 403
         admin = await make_admin(app, "stories-admin@example.com")
         r = await admin.get(f"/api/world/stories/{sid}")
         assert r.status_code == 200 and r.headers["cache-control"] == "private, no-store"
@@ -291,7 +291,7 @@ async def test_the_stories_route_behind_the_desk_switch(app, anon):  # noqa: F81
             await conn.execute("UPDATE feature_flags SET enabled = true WHERE name = 'world_desk'")
         wapi._flag["at"] = 0.0
         r = await anon.get(f"/api/world/stories/{sid}")
-        assert r.status_code == 200 and r.headers["cache-control"] == "private, max-age=60"
+        assert r.status_code == 200 and r.headers["cache-control"] == "public, max-age=60"          # Part 6 (D71): one answer for everyone
     finally:
         async with store.pool.acquire() as conn:
             await conn.execute("UPDATE feature_flags SET enabled = false WHERE name = 'world_desk'")
