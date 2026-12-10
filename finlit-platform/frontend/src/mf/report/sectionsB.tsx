@@ -10,6 +10,7 @@ import { Donut, Treemap } from "./charts";
 import { fact, type Report } from "./data";
 import { figures } from "./FundReport";
 import { Dd, GoldLock, HBar, Lead, Fig, Seg, labelCls, tip } from "./ui";
+import { DiscDrop } from "../../components/DiscDrop";
 
 /** The fund house as the disclosure names it ("PPFAS Mutual Fund, monthly portfolio disclosure" → "PPFAS Mutual Fund"). */
 const house = (p: { source?: string | null }) => (p.source || "Fund house").replace(/,?\s*monthly portfolio disclosure\s*$/i, "").trim() || "Fund house";
@@ -378,13 +379,14 @@ export function FactsSec({ r }: { r: Report }) {
 export function Disclaimer({ r }: { r: Report }) {
   const p = r.portfolio;
   return (
-    <aside className="msr-disc" aria-labelledby="msr-disc-h">
-      <div className="msr-dh"><span className="msr-ic w" aria-hidden="true">!</span><h2 id="msr-disc-h">Disclaimer</h2></div>
+    // tasks #593 / #627: the Disclaimer drop-down of every page (it was an open box): the statutory line stays in view in the closed row, the three
+    // notes open below, word for word; printing opens it
+    <DiscDrop className="msr-disc" tag="h2" lead="Mutual fund investments are subject to market risks; read all scheme-related documents carefully.">
       <div className="msr-dg">
         <div><h3>Market risk</h3><p>Mutual fund investments are subject to market risks. Read all scheme-related documents carefully. Past returns do not guarantee future returns.</p></div>
         <div><h3>Information only</h3><p>This page gives information, not investment advice. The Mutual Fund Score describes a fund’s past NAVs, costs and holdings. It is not a forecast and not a recommendation.</p></div>
         <div><h3>Sources and dates</h3><p>AMFI official NAV files{p ? ` and the ${house(p)} monthly portfolio disclosure, as of ${p.asOf ? dateIN(p.asOf) : "the latest month"}` : ""}.{r.d.dataDate ? ` Data date ${dateIN(r.d.dataDate)}.` : ""} Check the fund house’s own documents before you decide.</p></div>
       </div>
-    </aside>
+    </DiscDrop>
   );
 }

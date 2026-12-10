@@ -10,8 +10,10 @@ import { labAccess } from "../lib/lab";
 import { useDocTitle } from "../lib/title";
 import "../styles/portfolio-disc.css";
 import "../styles/tradinglab.css";
+import { DiscDrop } from "../components/DiscDrop";
 
 const DISCLAIMER = "The Trading Lab describes how NSE F&O stocks are moving from exchange prices and futures open interest. It does not tell anyone to buy, sell or hold, and it never places an order. Intraday and F&O trading carry a high risk of loss; most people who trade them lose money. Information only, not investment advice.";
+const FNO_RISK = "Intraday and F&O trading carry a high risk of loss; most people who trade them lose money.";
 
 /** The message for a visitor (sign in, then come back to `next`) or a member without a grant. Shared by every Lab page. */
 export function LabGate({ reason, next = "/lab" }: { reason: "sign_in" | "not_granted"; next?: string }) {
@@ -44,7 +46,8 @@ export function TradingLabPage() {
         {(!ready || q.isPending) && <div className="skeleton" style={{ height: 160 }} aria-label="Checking your access" />}
         {q.isError && <div className="formerr" role="alert">Your access could not be checked right now. Reload the page in a moment.</div>}
         {a && !a.access && <LabGate reason={a.reason === "sign_in" ? "sign_in" : "not_granted"} />}
-        <div className="pdisc tlab-disc" role="note" aria-labelledby="tlab-disc-h"><h2 id="tlab-disc-h">Disclaimer</h2><p>{DISCLAIMER}</p></div>
+        {/* tasks #593 / #627: the Disclaimer drop-down of every page; the F&O risk line stays in view in its closed row */}
+        <DiscDrop className="tlab-disc" tag="h2" lead={FNO_RISK}><p>{DISCLAIMER}</p></DiscDrop>
       </div></section>
     </>
   );

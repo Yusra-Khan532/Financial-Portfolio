@@ -149,7 +149,7 @@ export function EtfDetailPage() {
       </div>
 
 
-      <DataNote asOf={d.asOf} updatedAt={d.updatedAt} source={d.source} />
+      <DataNote asOf={d.asOf} updatedAt={d.updatedAt} source={d.source} fold />   {/* tasks #593 / #627: the Disclaimer drop-down, as on every page */}
     </div>
   );
 }

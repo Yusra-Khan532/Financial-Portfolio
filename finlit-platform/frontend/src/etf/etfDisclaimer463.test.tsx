@@ -27,17 +27,18 @@ describe("task #463: the Disclaimer drop-down under the ETF list", () => {
     for (const t of ["— means the figure is not available.", "Prices are NSE closing prices as of 27 Nov 2026", "Every return here is a price return", "glossary"]) expect(d.textContent).toContain(t);
     expect(d.querySelector('a[href="/glossary"]')).not.toBeNull();
   });
-  it("without fold (an ETF's page, compare) the note stays open as before", () => {
+  it("without fold the note is open (no ETF page uses it since tasks #593 / #627)", () => {
     const c = note(false);
     expect(c.querySelector("details")).toBeNull();
     expect(c.querySelector(".etf-note")!.textContent).toContain(DISCLAIMER);
   });
-  it("only the ETF list folds it, with both notes moved inside, and the box uses the Mutual fund drop-down's styles", () => {
+  // tasks #593 / #627 (team, 7-8 Dec 2026: a Disclaimer drop-down on every page): the ETF page and ETF compare fold it too
+  it("the ETF list folds it, with both notes moved inside, and the box uses the Mutual fund drop-down's styles", () => {
     const list = readFileSync(join(process.cwd(), "src/etf/List.tsx"), "utf8");
     expect(list.match(/<DataNote [^>]*\bfold\b/g)?.length).toBe(1);
     expect(list).not.toMatch(/className="etf-foot faint">— means/);
     expect(list).not.toMatch(/className="etf-foot faint">Categories are read/);
-    for (const f of ["Detail.tsx", "Compare.tsx"]) expect(readFileSync(join(process.cwd(), "src/etf", f), "utf8")).not.toMatch(/<DataNote [^>]*\bfold\b/);
+    for (const f of ["Detail.tsx", "Compare.tsx"]) expect(readFileSync(join(process.cwd(), "src/etf", f), "utf8")).toMatch(/<DataNote [^>]*\bfold\b/);
     const common = readFileSync(join(process.cwd(), "src/etf/common.tsx"), "utf8");
     expect(common).toContain('import "../styles/task373.css";');
     expect(readFileSync(join(process.cwd(), "src/styles/task463.css"), "utf8")).toMatch(/^\.etf-disc463 \{/m);

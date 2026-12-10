@@ -45,14 +45,14 @@ export function Foot({ facts, history, fold = false, nav }: { facts?: Facts | nu
   </>);
   if (fold) return (
     <footer className="mf-foot mf-foot-fold" aria-label="Source and disclaimer">
-      <details className="mfs-disc">
+      <details className="mfs-disc" data-own-disc="">
         <summary><span className="mfs-disc-k">Disclaimer</span><b className="mfs-disc-l">{AMFI_RISK_LINE}</b>
           <span className="mfs-disc-more" aria-hidden="true">Details<i className="mfs-disc-chev" /></span></summary>
         {rest}
       </details>
     </footer>);
   return (
-    <footer className="mf-foot" aria-label="Source and disclaimer">
+    <footer className="mf-foot" data-own-disc="" aria-label="Source and disclaimer">
       <p className="mf-amfi">{AMFI_RISK_LINE}</p>
       {rest}
     </footer>
