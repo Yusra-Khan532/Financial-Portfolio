@@ -1,6 +1,6 @@
 """Phase 2 switches for packs 05 (`p2_checks`, the accounting checks) and 04 (`p2_compare`, Compare two figures in Query builder).
 
-Each is a row of the feature_flags table (migration 060; seeded on by migrations 200 and 201), read at most every 20 seconds, as leadership_api.py
+Each is a row of the feature_flags table (migration 060; seeded on by migrations 202 and 203), read at most every 20 seconds, as leadership_api.py
 reads its own. A switch that is off shows its feature to administrators only (the table's rule); everyone else gets today's page and today's API.
 """
 
