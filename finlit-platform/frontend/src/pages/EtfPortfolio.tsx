@@ -69,6 +69,7 @@ import { PLAN_FOR_FUND_PORTFOLIO } from "../lib/planGates";
 import { PageTabs } from "../components/PageTabs";
 import { planName } from "../lib/planNames";
 import { afterDot, capFirst } from "../lib/dots";
+import { HiddenAmountsBar, HideAmountsButton } from "../p1/hide/HideAmounts";   // task #621 (pack 04): the eye switch and its bar
 
 const errText = (e: unknown) => ((e as { body?: { detail?: string } })?.body?.detail) || (e instanceof Error ? e.message : "Something went wrong. Please try again.");
 
@@ -292,13 +293,15 @@ export function EtfPortfolioPage() {
   return (
     // task #390 (developer file 39 v4, A2 / E1): VisitFolds keeps Key figures and the bottom's two folds open for the rest of the visit once opened,
     // closed on every new visit; the shared bottom (Questions fold, Disclaimer fold, sources line) as on the Equity and MF pages
-    <KnowPop.Provider value={true}><VisitFolds><div className="wrap ipo mp sp mfp efp pfx">
+    <KnowPop.Provider value={true}><VisitFolds><div className="wrap ipo mp sp mfp efp pfx" data-p1-hide="">
       <Gate tier={PLAN_FOR_FUND_PORTFOLIO} title="Track your ETFs" points={["What each ETF tracks and costs, and how close it trades to its NAV", "What sits inside them: asset mix, overlap and the largest stocks", "Each ETF against the Nifty 500, and the list together", "Import a broker file, read by ISIN, then symbol"]}>
+        <HiddenAmountsBar />
         <header className="ptk-head card" id="etp-top">
           <div className="ptk-t1">
             <div className="ptk-ht"><h1 className="ui-title">ETF portfolio</h1>{/* task #542 item 16: the plan tag only for a reader whose plan does not include the page, with a lock */}{!has(PLAN_FOR_FUND_PORTFOLIO) && <p className="ptk-plan mfp-plan"><span><Icon name="lock" inline />{planName(PLAN_FOR_FUND_PORTFOLIO)}</span></p>}
               <Tip text="What your ETFs track, what they cost, how close they trade to their value, what sits inside them and how risky they are together." how="Start with names; add quantities when you want the figures to follow your money. Each ETF is read by its ISIN; a row without one is matched on the NSE symbol." label="About “ETF portfolio”" />
               {lastDay && <span className="ptk-asof">Prices at close · {capFirst(lastDay)}</span>}</div>
+            <HideAmountsButton />{/* task #621 (pack 04): the eye switch, first in the header's buttons (before the add box, as on the Equity page) */}
             <AddBox placeholder="Add an ETF by name, symbol or ISIN" noun={["ETF", "ETFs"]} useResults={useResults} full={full} fullWhy={`Your plan holds ${limit} ETFs. Remove one to add another.`}
               resolve={resolveEtf}
               onAdd={async (s) => { const r = await w.add.mutateAsync({ symbol: s.id }).catch((x) => { throw new Error(errText(x)); }); toast(r.merged ? `${s.id} is already in your list.` : `${s.id} added.`); }}
