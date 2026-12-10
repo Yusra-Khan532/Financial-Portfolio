@@ -35,6 +35,7 @@ router = APIRouter(prefix="/api/world")
 CACHE_S = 60
 MAX_DRIVERS = 3
 MAX_COMPANIES = 8
+MAX_SHOWN = 6           # what matched: at most this many phrases, names, themes or publishers a line
 TITLE = "How this reaches India"
 NO_LINK = "No India link found"
 NO_LINK_WHY = ("FinLit's rules did not match this story to any of the world drivers in the library, by its headlines, the names in its reports, "
@@ -73,8 +74,9 @@ def because(row: Mapping[str, Any], names: Mapping[str, str], sources: Mapping[s
             items = [sources.get(p) or p for p in row["providers"]]
         else:
             continue
-        out.append({"method": m, "label": T.METHOD_LABEL[m], "items": list(dict.fromkeys(items)),
-                    "line": f"{T.METHOD_LABEL[m]}: {_quote(items) if m == 'keyword' else ', '.join(dict.fromkeys(items))}"})
+        items = list(dict.fromkeys(items))[:MAX_SHOWN]
+        out.append({"method": m, "label": T.METHOD_LABEL[m], "items": items,
+                    "line": f"{T.METHOD_LABEL[m]}: {_quote(items) if m == 'keyword' else ', '.join(items)}"})
     return out
 
 
