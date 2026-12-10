@@ -202,3 +202,10 @@ button.fgx-kpi { cursor: pointer; } button.fgx-kpi:hover { border-color: var(--g
    Mutual Fund Score group, the topmost filter, has a gold crown */
 .mfs-panel .fgx-g .fgx-t { font-size: var(--fs-14); }
 .mfs-panel [data-fgx="score"] .fgx-gi { width: 22px; color: var(--gold); }
+
+/* Task #624 MF-25: the Mutual Fund Score screener's stat cards fill their row whatever their number (four cards left a fifth column empty, about 200px), and the
+   last card's chevron carries its words. A phone keeps its two columns (the 640px rule above). */
+@media (min-width: 641px) { .fgx-kpis { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
+.fgx-kshow { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; flex: none; color: var(--muted); font-size: var(--fs-13); font-weight: 600; white-space: nowrap; }
+button.fgx-kpi:hover .fgx-kshow { color: var(--text); }
+@media (max-width: 640px) { .fgx-kpis > :last-child:nth-child(odd) { grid-column: 1 / -1; } }   /* an odd last card takes the whole row on a phone */

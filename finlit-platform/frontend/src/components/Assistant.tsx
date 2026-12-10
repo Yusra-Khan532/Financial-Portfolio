@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { AiFeedback } from "./AiFeedback";   // task #366
 import { askRef, engineOf, type AiEngine } from "../lib/aiFeedback";
 import { useLocation } from "react-router";
@@ -27,7 +27,7 @@ import { SHOWN_STARTERS } from "../lib/questionBank";
 import "../styles/ask-ai.css";
 import { CoLogo } from "./CoLogo";
 import { AskSuggest, suggestCount, useSuggestKeys } from "./AskSuggest";
-import { AnswerText } from "./AnswerText";
+import { AnswerText, disclaimerOf } from "./AnswerText";
 import { Button } from "./ui";
 import { QUICK_PICKS } from "../lib/outlookPick";
 import type { FundCtx } from "../lib/askFunds";
@@ -41,6 +41,15 @@ const FUNDS_CARD = { id: "funds", title: "Mutual funds & ETFs", sub: "Mutual fun
 export const WHATS_NEW_Q = "What's new in my holdings?";
 /** Task #551: the member's AI portfolio summary (SWOT) in the chat, the same cached summary the portfolio pages show (no new figures). */
 export const SWOT_Q = "Summarise my portfolio (SWOT)";
+/** Task #628 (the team's UI issues PDF, 8 Dec 2026): a question may run to 1,000 characters (the server takes as many), in a box that grows with it;
+ *  the count shows from 800, so nothing is ever cut without a word. */
+export const MAX_Q = 1000, COUNT_FROM = 800;
+/** Task #628: the start of the server's refusal of an answer that read like advice (ask/service.py WITHDRAWN): drawn as plain text, never with
+ *  "Go deeper", and followed by the company's key figures from FinLit's data (listed answers: no written answer used). */
+export const WITHDRAWN_START = "This answer was withdrawn because it read like investment advice";
+const KEY_FIGURE_QS = ["C.6.Q22", "C.5.Q18"];   // valuation ratios, then ROE / ROCE / ROA over five years
+/** Task #628: the conversation follows a new answer only while the reader is within this many pixels of the bottom. */
+const NEAR_END = 80;
 
 import { OPEN_AI } from "./assistantEvents";
 import { coTitle, subLine, titleOf } from "../lib/companyLabel";
@@ -48,7 +57,8 @@ import { dateFormat } from "../lib/format";
 export { OPEN_AI };
 /** `ai`: a written answer from FinLit AI (task #211): what it is reading while the words have not come yet, the disclaimer once done, a refusal, or the note
  *  that written answers are part of Silver and Gold (Basic and visitors keep the listed questions: founder, 17 Nov 2026). */
-type Msg = { role: "user" | "assistant"; content: string; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; disclaimer?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string };
+type Msg = { role: "user" | "assistant"; content: string; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; disclaimer?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string;
+    /** task #628: the answer was withdrawn as advice (no "Go deeper") */ refusal?: boolean };
   /** task #349 PR 3: "since you last asked" for this answer, and the question it answers (re-sent with `fresh` by "Full answer") */
   since?: AskSinceData; sinceQ?: string;
   /** task #349 PR 5: the figures this answer read, with their dates (the server's summary), sent back with it on a follow-up */
@@ -109,7 +119,15 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const [depthPref, setDepthPref] = useState<AnswerDepth>(() => { try { const v = localStorage.getItem("finlit-ai-depth"); if (isDepth(v)) return v; } catch { /* private window */ } return "auto"; });
   const pickDepth = (d: AnswerDepth) => { setDepthPref(d); try { localStorage.setItem("finlit-ai-depth", d); } catch { /* private window */ } };
   const end = useRef<HTMLDivElement>(null);
-  const field = useRef<HTMLInputElement>(null);
+  const field = useRef<HTMLTextAreaElement>(null), topField = useRef<HTMLTextAreaElement>(null);
+  // Task #628 (issue 1, 8): the conversation follows a new answer only while the reader is at its end (within NEAR_END px); scrolled up to read,
+  // they keep their place and a "New answer" button takes them down. A change of window (full <-> docked) or of size keeps the place too: the end,
+  // or the same point of the message that was at the top.
+  const body = useRef<HTMLDivElement>(null);
+  const stick = useRef(true), anchor = useRef<{ i: number; frac: number } | null>(null);
+  const [behind, setBehind] = useState(false);              // new words arrived below while the reader was up
+  const seen = useRef({ users: 0, view: "home" as string });
+  const [footOpen, setFootOpen] = useState(false);          // task #628: the footer's ⓘ (the full disclaimer, the 180-day note, the renewal date)
   const [pick, setPick] = useState(0);                      // bumps when the input must select XYZ
   const [fundCtx, setFundCtx] = useState<FundCtx>({});   // task #203: the fund or ETF in context for the next fund question   // the question explorer of the full window
   const [recent, setRecent] = useState<string[]>(() => loadRecent()), [saved, setSaved] = useState<string[]>(() => loadSaved());
@@ -127,10 +145,48 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   useEffect(() => { if (!busy) saveChat(chatId.current, msgs as SavedMsg[]); }, [msgs, busy]);
   useEffect(() => {   // the conversation keeps its newest message in view; every other screen opens at its top (task #201: the start screen used to open scrolled down, its top cut off)
     const at = focusMsg.current;
-    if (view === "chat" && at !== null) { focusMsg.current = null; (end.current?.closest(".ai-body")?.querySelector(`[data-msg="${at}"]`) as HTMLElement | null)?.scrollIntoView?.({ block: "start" }); return; }
-    if (view === "chat") end.current?.scrollIntoView?.({ block: "end" });
-    else end.current?.closest(".ai-body")?.scrollTo?.({ top: 0 });
+    const users = msgs.filter((m) => m.role === "user").length, was = seen.current;
+    // task #628: a question just sent, or the conversation just opened, follows the answer; otherwise only a reader already at the end is moved
+    if (users > was.users || (view === "chat" && was.view !== "chat")) { stick.current = true; setBehind(false); }
+    seen.current = { users, view };
+    if (view === "chat" && at !== null) { focusMsg.current = null; stick.current = false; (body.current?.querySelector(`[data-msg="${at}"]`) as HTMLElement | null)?.scrollIntoView?.({ block: "start" }); return; }
+    if (view === "chat") { if (stick.current) end.current?.scrollIntoView?.({ block: "end" }); else if (msgs.length) setBehind(true); }
+    else body.current?.scrollTo?.({ top: 0 });
   }, [msgs, view, tab, open, busy, found]);
+  /** Task #628: the message at the top of the view and how far into it the reader is, so a resize can put them back at the same point. */
+  const onBodyScroll = () => {
+    const b = body.current;
+    if (!b || view !== "chat") return;
+    const near = b.scrollHeight - b.scrollTop - b.clientHeight <= NEAR_END;
+    stick.current = near;
+    if (near) setBehind(false);
+    const top = b.getBoundingClientRect().top;
+    const el = [...b.querySelectorAll<HTMLElement>("[data-msg]")].find((x) => x.getBoundingClientRect().bottom > top + 1);
+    if (el) { const r = el.getBoundingClientRect(); anchor.current = { i: Number(el.dataset.msg), frac: r.height ? (top - r.top) / r.height : 0 }; }
+  };
+  const keepPlace = () => {
+    const b = body.current;
+    if (!b || view !== "chat") return;
+    if (stick.current) { b.scrollTop = b.scrollHeight; return; }
+    const a = anchor.current, el = a && b.querySelector<HTMLElement>(`[data-msg="${a.i}"]`);
+    if (!a || !el) return;
+    const r = el.getBoundingClientRect();
+    b.scrollTop += r.top - b.getBoundingClientRect().top + a.frac * r.height;
+  };
+  const keepRef = useRef(keepPlace);
+  keepRef.current = keepPlace;
+  useLayoutEffect(() => { keepRef.current(); }, [big]);   // task #628 (issue 8): full -> docked keeps the latest answer (or the reader's place)
+  useEffect(() => {   // task #628: so does any change of the panel's size (the window, a phone turned, the suggestions opening)
+    const b = body.current;
+    if (!b || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => keepRef.current());
+    ro.observe(b);
+    return () => ro.disconnect();
+  }, [open]);
+  const toEnd = () => { stick.current = true; setBehind(false); const b = body.current; if (b) b.scrollTo?.({ top: b.scrollHeight, behavior: "smooth" }); };
+  useEffect(() => {   // task #628 (issue 2): the boxes grow with the question, up to about six lines, then scroll
+    for (const el of [field.current, topField.current]) { if (!el) continue; el.style.height = "auto"; if (el.scrollHeight) el.style.height = `${Math.min(el.scrollHeight, 160)}px`; }
+  }, [text, view, big]);
   useEffect(() => {   // Esc closes the panel (a dialog must)
     if (!open) return;
     const k = (e: KeyboardEvent) => {
@@ -231,9 +287,11 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     setBusy(true);
     const ctl = new AbortController();
     run.current = ctl; setStreaming(true);
+    let words = "", about: AskSubject | null = null, done = false;   // task #628: what was written, about what, to follow a refusal with key figures
     try {
       await askAi(q, pairs, company, (e) => {
-        if (e.type === "meta") { const s = safeSubject(e.subject); if (s) patch((m) => ({ ...m, subject: s })); }   // task #349 fix C
+        if (e.type === "text") words += e.text; else if (e.type === "replace") words = e.text; else if (e.type === "done") done = true;
+        if (e.type === "meta") { const s = safeSubject(e.subject); about = s; if (s) patch((m) => ({ ...m, subject: s })); }   // task #349 fix C
         else if (e.type === "status") patch((m) => ({ ...m, ai: { ...m.ai, status: e.text } }));
         // task #349 PR 3: what changed since the member last asked, shown above the words (it arrives before them)
         else if (e.type === "since") { const s = safeSince(e); if (s) patch((m) => ({ ...m, since: s, sinceQ: q })); }
@@ -242,10 +300,15 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
         else if (e.type === "text") patch((m) => ({ ...m, content: m.content + e.text, ai: { ...m.ai, status: undefined } }));
         // "" clears the words written before FinLit AI read more data (task #349): the bubble goes back to "Reading…"
         else if (e.type === "replace") patch((m) => ({ ...m, content: e.text, ai: { ...m.ai, status: e.text ? undefined : m.ai?.status || "Reading FinLit's data" } }));
-        else if (e.type === "done") patch((m) => { const pages = pagesFor(m.subject, safePages(e.pages)), figures = safeFigures(e.figures); return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(e.level ? { level: e.level } : {}) }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}) }; });   // task #218: the FinLit pages the answer read; task #349 fix C: by subject
+        else if (e.type === "done") patch((m) => {
+          const pages = pagesFor(m.subject, safePages(e.pages)), figures = safeFigures(e.figures), refusal = m.content.startsWith(WITHDRAWN_START);
+          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}) }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}) };
+        });   // task #218: the FinLit pages the answer read; task #349 fix C: by subject
         else if (e.type === "error") patch((m) => ({ ...m, content: m.content ? `${m.content}\n\n${e.text}` : e.text,
           ai: { error: true, ...(e.code === INTERRUPTED || e.code === TIMED_OUT ? { retry: q } : {}) } }));   // task #349: an interrupted answer can be asked again
       }, ctl.signal, undefined, { fresh, depth: level ?? depthPref, page: loc.pathname });   // task #614: the page asked from
+      const subj = about as AskSubject | null, sym = subj?.kind === "company" && subj.id ? subj.id : !subj ? company : null;
+      if (done && words.startsWith(WITHDRAWN_START) && sym) void keyFigures(sym, mine);
     } catch (err) {
       if (ctl.signal.aborted) patch((m) => ({ ...m, content: m.content ? `${m.content}\n\nYou stopped this answer.` : "You stopped this answer.", ai: { error: true, retry: q } }));
       else {
@@ -257,6 +320,15 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
       setBusy(false);
       void qc.invalidateQueries({ queryKey: ["ask-quota"] });
     }
+  };
+  /** Task #628 (issue 12): after an answer withdrawn as advice, the company's key figures from FinLit's own data (the listed valuation and returns
+   *  answers: no written answer used, nothing advised), so the member still gets the facts to judge for themselves. */
+  const keyFigures = async (sym: string, mine: number) => {
+    const got = await Promise.all(KEY_FIGURE_QS.map((id) => answerCompany(id, sym).catch(() => null)));
+    const parts = got.filter((a): a is Answer => !!a && !!a.text && !/^(?:FinLit (?:has|does) not|[^\n]*could not)/i.test(a.text));
+    if (thread.current !== mine || !parts.length) return;
+    const text = [`${sym}'s key figures from FinLit's data:`, ...parts.map((a) => a.text)].join("\n");
+    setMsgs((m) => [...m, { role: "assistant", content: text, link: { to: `/stocks/${encodeURIComponent(sym)}`, label: `Open the ${sym} company report` } }]);
   };
   /** Task #349: the failed answer at `i` is asked again in its place (its question stays, the bubble is written anew). */
   const retry = (i: number, q: string) => {
@@ -345,6 +417,14 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     if (view === "company") { setView(pageCompany ? "home" : "segments"); return; }
     setView("home");
   };
+  // task #628: the footer's disclaimer is the latest answer's own (a written answer's from the server, a listed answer's from its text), once
+  const lastBot = view === "chat" ? [...msgs].reverse().find((m) => m.role === "assistant" && !m.ai?.status && m.content) : undefined;
+  // (issue 12: a refusal describes no company, so it keeps the general line, not the company one)
+  const footDisc = [...new Set((lastBot && !lastBot.ai?.refusal ? lastBot.ai?.disclaimer || disclaimerOf(lastBot.content) : "").split(/(?<=\.)\s+/).filter(Boolean))].join(" ")
+    || "General information, not investment advice.";
+  const footShort = /Information only, not investment advice\.$/.test(footDisc) ? "Information only, not investment advice." : footDisc;
+  const quotaOn = aiOn && !!user && !!qd && (qd.limit ?? 0) > 0;
+  const renews = qd?.resets ? `; they renew on ${dateFormat({ day: "numeric", month: "short" }).format(new Date(qd.resets))}` : "";
   const pageFaq = faqForPath(loc.pathname);
   const sub = view === "company" || (view === "chat" && company) ? company : null;
   const row = (q: Q) => <li key={q.id}><button type="button" className="aif-q" onClick={() => tapQ(q)} title={q.needsSecondCompany ? `Replace ${SECOND} with the second company, then send` : undefined}><Icon name="chat" /><span>{q.text}</span><Icon name="arrow" /></button></li>;
@@ -354,9 +434,19 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const send = (e: React.FormEvent) => { e.preventDefault(); sendNow(); };
   // task #268: the suggestions show beside the box being typed in (above the bottom box, under the start screen's): the listed questions, then the words as typed
   pickRef.current = (i: number) => { setSgOpen(false); if (i < typed.length) tapQ(typed[i]); else sendNow(); };
+  // task #628 (issue 2): the boxes are text areas that grow; Enter asks, Shift+Enter starts a new line, the arrow keys still move through the suggestions
+  const onBoxKey = (e: ReactKeyboardEvent<HTMLTextAreaElement>) => {
+    keys.onKeyDown(e);
+    if (e.defaultPrevented || e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
+    e.preventDefault();
+    if (!busy) sendNow();
+  };
   const comboProps = (listId: string) => ({ role: "combobox" as const, "aria-autocomplete": "list" as const, "aria-expanded": sgShow, "aria-controls": sgShow ? listId : undefined,
-    "aria-activedescendant": sgShow && keys.active >= 0 ? `${listId}-${keys.active}` : undefined, onKeyDown: keys.onKeyDown,
+    "aria-activedescendant": sgShow && keys.active >= 0 ? `${listId}-${keys.active}` : undefined, onKeyDown: onBoxKey, rows: 1, maxLength: MAX_Q,
     onFocus: () => setSgOpen(true), onBlur: () => setSgOpen(false) });
+  /** Task #628: how much of the 1,000 characters is used, once a question is long (never a silent cut). */
+  const counter = text.length >= COUNT_FROM ? <span className={"aif-count" + (text.length >= MAX_Q ? " full" : "")} role="status" aria-live="polite">
+    {text.length >= MAX_Q ? `${MAX_Q} of ${MAX_Q} characters: the limit` : `${text.length} / ${MAX_Q}`}</span> : null;
   const suggest = (listId: string, place: "up" | "down") => sgShow && <AskSuggest id={listId} text={text} qs={typed} company={company} aiReady={aiReady} aiPlan={aiPlan} left={qd?.left ?? null}
     active={keys.active} place={place} onPick={(q) => { setSgOpen(false); tapQ(q); }} onAsk={sendNow} />;
   /** Task #201: the start screen's search, above the cards: ask anything at once, with a few things to try. On the start screen it is the one box (the box at the
@@ -373,8 +463,9 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     <div className="aif-askw">
       <form className="aif-ask" onSubmit={send} role="search">
         <Icon name="search" />
-        <input value={text} onChange={(e) => { setText(e.target.value); setSgOpen(true); }} maxLength={300} aria-label="Ask FinLit AI anything"
+        <textarea ref={topField} className="aif-in" value={text} onChange={(e) => { setText(e.target.value); setSgOpen(true); }} aria-label="Ask FinLit AI anything"
           placeholder="Ask anything about a company, sector or investment concept…" autoComplete="off" {...comboProps("aif-sg-top")} />
+        {counter}
         <kbd className="aif-enter" aria-hidden="true">Enter</kbd>
         <button disabled={busy || !text.trim()} aria-label="Ask"><Icon name="arrow" /></button>
       </form>
@@ -415,15 +506,19 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
             <p className="aif-sl"><Icon name="spark" /> Popular Questions</p>
             <ul className="aif-pop">{SHOWN_STARTERS.slice(0, 4).map((x) => <li key={x.q}><button type="button" title={x.q} onClick={() => void ask(x.q, "home")}><Icon name="chat" /><span>{x.q}</span></button></li>)}</ul>
             <button type="button" className="aif-va" onClick={() => setView("home")}>View all <Icon name="arrow" /></button>
+            {/* task #628 (issue 11): the meter and the plan card are pinned to the menu's bottom edge, whole, however long the lists above */}
+            <div className="aif-side-ft">
             {aiOn && user && qd && (qd.limit ?? 0) > 0 && <div className={"aif-quota" + ((qd.left ?? 0) <= Math.max(3, Math.round((qd.limit ?? 0) / 10)) ? " low" : "")} aria-label="Written answers left this month">
               <span>Answers left <b>{qd.left} of {qd.limit}</b></span>
               <i aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, Math.round(((qd.left ?? 0) / (qd.limit || 1)) * 100)))}%` }} /></i>
               {qd.resets && <small>Renews on {dateFormat({ day: "numeric", month: "short" }).format(new Date(qd.resets))}</small>}</div>}
             {plan !== "gold" && <Link className="aif-pro" to="/plans" onClick={() => setOpen(false)}><Icon name="lock" /><span><b>FinLit AI <em>Pro</em></b><small>Deeper analysis · More questions</small></span><Icon name="arrow" /></Link>}
+            </div>
           </aside>}
           <header className={big ? "aif-hd" : undefined}>
             {view !== "home" && <button type="button" className="aif-back" onClick={goBack} aria-label="Back"><Icon name="arrow" /></button>}
-            <div className="aif-title"><b>FinLit AI</b><span>{sub ?? "Your investing & market research assistant"}</span></div>
+            {/* task #628 (issue 8): no tagline under the name in the small panel (it was cut to "Your investing & m…"); a company in context still shows */}
+            <div className="aif-title"><b>FinLit AI</b>{sub && <span>{sub}</span>}</div>
             {company && view !== "home" && <button type="button" className="aif-change" onClick={() => { setCompany(null); setView("segments"); }}>Change company</button>}
             {msgs.length > 0 && <button type="button" className="aif-new" onClick={newChat} aria-label="New chat" title="Start a new chat (earlier questions stay in Chat History)"><Icon name="pencil" /><span className="aif-new-l">New chat</span></button>}
             {view !== "history" && <AskHistoryButton onOpen={() => setView("history")} />}
@@ -432,7 +527,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
             <button type="button" onClick={() => setOpen(false)} aria-label="Close">×</button>
           </header>
           {/* task #321: the full window's start screen sits in the middle of the window (aif-homebody), not stuck to the top over empty space */}
-          <div className={"ai-body" + (view === "home" && big ? " aif-homebody" : "")}>
+          <div ref={body} onScroll={onBodyScroll} className={"ai-body" + (view === "home" && big ? " aif-homebody" : "")}>
             {view === "home" && big && <>
               <div className="aif-hero"><svg className="aif-bot" viewBox="0 0 120 110" width="132" height="120" aria-hidden="true">
                 <defs><radialGradient id="aifbg" cx="50%" cy="55%" r="60%"><stop offset="0" stopColor="currentColor" stopOpacity=".35" /><stop offset="1" stopColor="currentColor" stopOpacity="0" /></radialGradient>
@@ -562,19 +657,21 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
             </>}
 
             {view === "chat" && <>
-              {msgs.map((m, i) => <div key={i} data-msg={i} className={"bub " + (m.role === "user" ? "me" : "bot") + (m.ai?.error ? " aif-bub-err" : "") + (big && m.role === "assistant" ? " aif-lab" : "")} style={m.role === "user" ? { whiteSpace: "pre-wrap" } : undefined} aria-busy={!!m.ai?.status || undefined}>{m.relation && <AskRelation tags={m.relation} signedIn={!!user} />}{m.since &&<AskSince data={m.since} busy={busy} onFull={m.sinceQ ? () => fullAnswer(m.sinceQ!) : undefined} onLeave={() => { if (!big) setOpen(false); }} />}{m.ai?.status && !m.content ? <span className="aif-reading" role="status"><i />{m.ai.status}…</span> : m.role === "assistant" ? <AnswerText text={m.content} /> : m.content}
-                {m.ai?.disclaimer && <small className="aif-disc">{m.ai.disclaimer}</small>}
+              {msgs.map((m, i) => <div key={i} data-msg={i} className={"bub " + (m.role === "user" ? "me" : "bot") + (m.ai?.error ? " aif-bub-err" : "") + (big && m.role === "assistant" ? " aif-lab" : "")} style={m.role === "user" ? { whiteSpace: "pre-wrap" } : undefined} aria-busy={!!m.ai?.status || undefined}>{m.relation && <AskRelation tags={m.relation} signedIn={!!user} />}{m.since &&<AskSince data={m.since} busy={busy} onFull={m.sinceQ ? () => fullAnswer(m.sinceQ!) : undefined} onLeave={() => { if (!big) setOpen(false); }} />}{m.ai?.status && !m.content ? <span className="aif-reading" role="status"><i />{m.ai.status}…</span> : m.role === "assistant" ? <AnswerText text={m.content} streaming={streaming && i === msgs.length - 1 && !!m.ai} /> : m.content}
+                {/* task #628 (issue 3): the disclaimer stands once, in the footer under the box (by what the latest answer is about), not in every bubble */}
                 {m.role === "assistant" && m.ai && !m.ai.status && !m.ai.error && m.content && !(streaming && i === msgs.length - 1) && (() => {
                   const q = msgs.slice(0, i).reverse().find((x) => x.role === "user")?.content ?? "";   // task #366: copy and rate this answer
-                  return <>{m.ai.level && m.ai.level !== "deep" && !busy && <p className="aif-deeper"><button type="button" onClick={() => goDeeper(q)}
+                  return <>{m.ai.level && m.ai.level !== "deep" && !m.ai.refusal && !busy && <p className="aif-deeper"><button type="button" onClick={() => goDeeper(q)}
                     title="Ask the same question again for a full analysis (uses one written answer)">Go deeper <Icon name="arrow" /></button></p>}
-                    <AiFeedback surface="ask" refKey={askRef(company, q)} text={m.content} question={q} engine={m.ai.engine} /></>; })()}
+                    <AiFeedback surface="ask" refKey={askRef(company, q)} text={m.content} question={q} engine={m.ai.engine} reasons /></>; })()}
                 {m.ai?.retry && i === msgs.length - 1 && !busy && <p className="aif-retry"><Button size="sm" onClick={() => retry(i, m.ai!.retry!)}>Ask again</Button></p>}
                 {m.ai?.plans && <Link className="aif-ans-link" to="/plans" onClick={() => { if (!big) setOpen(false); }}>See the plans <Icon name="arrow" /></Link>}{m.role === "user" && <button type="button" className={"aif-save" + (saved.includes(m.content) ? " on" : "")} aria-pressed={saved.includes(m.content)} aria-label={saved.includes(m.content) ? "Remove this question from saved" : "Save this question"} title={saved.includes(m.content) ? "Saved" : "Save this question"} onClick={() => setSaved((l) => toggleSaved(l, m.content))}><Icon name="star" /></button>}
                 {m.link && <Link className="aif-ans-link" to={m.link.to} onClick={() => { if (!big) setOpen(false); }}>{m.link.label} <Icon name="arrow" /></Link>}
                 {m.actions && <p className="aif-acts">{m.ai && <span className="aif-acts-l">Read on FinLit</span>}{m.actions.map((a) => <Link key={a.to} to={a.to} onClick={() => { if (!big) setOpen(false); }}>{a.label} <Icon name="arrow" /></Link>)}</p>}
                 {m.suggest && m.suggest.length > 0 && <ul className="aif-qs aif-sugq" aria-label="Closest listed questions">{m.suggest.map((q) => row(q))}</ul>}</div>)}
               {streaming && <p className="aif-stopw"><Button size="sm" onClick={() => run.current?.abort()} aria-label="Stop this answer">Stop</Button></p>}
+              {/* task #628 (issue 1): scrolled up while an answer arrives, the reader keeps their place; this takes them to the end */}
+              {behind && <button type="button" className="aif-newpill" onClick={toEnd}><Icon name="arrow" />New answer</button>}
               {busy && !msgs[msgs.length - 1]?.ai && <div className="bub bot typing" role="status" aria-label="Putting the answer together from FinLit's figures"><i /><i /><i /></div>}
               {!busy && msgs.length > 0 && relatedQs.length > 0 && <div className="aif-rel"><p className="aif-label">Related questions</p>
                 <ul className="aif-qs" aria-label="Related questions">{relatedQs.map((q) => row(q))}</ul></div>}
@@ -592,15 +689,30 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
               className={depthPref === d.id ? "on" : ""} onClick={() => pickDepth(d.id)}>{d.label}</button>)}
           </div>}
           <form onSubmit={send}>
-            <input ref={field} value={text} onChange={(e) => { setText(e.target.value); setSgOpen(true); }} maxLength={300} autoComplete="off" {...comboProps("aif-sg-bottom")}
+            <textarea ref={field} className="aif-in" value={text} onChange={(e) => { setText(e.target.value); setSgOpen(true); }} autoComplete="off" {...comboProps("aif-sg-bottom")}
               placeholder={aiReady ? (company && view !== "home" ? `Ask anything, not just ${company}` : "Ask about a company, a fund or the market") : company && view !== "home" ? `Search ${company}'s questions (e.g. debt, dividend, P/E)` : "Search the questions (e.g. P/E, cash flow, debt)"}
               aria-label={aiReady ? "Your question for FinLit AI" : "Search the listed questions"} />
+            {counter}
             <kbd className="aif-enter" aria-hidden="true">Enter</kbd>
             <button disabled={busy || !text.trim()} aria-label="Send"><Icon name="arrow" /></button>
           </form>
-          {remembered && <AskMemoryNotice onLeave={() => setOpen(false)} />}
+          {remembered && big && <AskMemoryNotice onLeave={() => setOpen(false)} />}
           </div>
-          <p className="ai-fine">General information, not investment advice.{aiOn && user && qd && (qd.limit ?? 0) > 0 && <> <span className="aif-left">FinLit AI: {qd.left} of {qd.limit} written answers left this month{qd.left === 0 && qd.resets ? `; they renew on ${dateFormat({ day: "numeric", month: "short" }).format(new Date(qd.resets))}` : ""}.</span></>}</p>
+          {/* Task #628 (issues 3, 6, 8, 10): one footer line in every mode: the disclaimer of the latest answer (by what it is about: a company, the
+              market, a fund, a concept), the written answers left, and ⓘ for the rest (the full disclaimer, the 180-day note in the small panel,
+              the renewal date). */}
+          <div className="ai-fine aif-foot">
+            <p className="aif-foot-l"><span className="aif-fdisc" title={footDisc}>{big ? footDisc : footShort}</span>
+              {quotaOn && qd && <span className="aif-left" title={`FinLit AI: ${qd.left} of ${qd.limit} written answers left this month${renews}`}>{big
+                ? `FinLit AI: ${qd.left} of ${qd.limit} written answers left this month${qd.left === 0 ? renews : ""}.` : `${qd.left} of ${qd.limit} answers left${qd.left === 0 ? renews : ""}`}</span>}
+              <button type="button" className="aif-finfo" aria-expanded={footOpen} aria-controls="aif-fpop" aria-label="About FinLit AI's answers" title="About these answers"
+                onClick={() => setFootOpen((o) => !o)}><Icon name="info" /></button></p>
+            {footOpen && <div id="aif-fpop" className="aif-fpop" role="note">
+              <p>{footDisc}</p>
+              {quotaOn && qd && <p>FinLit AI: {qd.left} of {qd.limit} written answers left this month{qd.resets ? `; they renew on ${dateFormat({ day: "numeric", month: "short" }).format(new Date(qd.resets))}` : ""}.</p>}
+              {remembered && !big && <AskMemoryNotice onLeave={() => setOpen(false)} />}
+            </div>}
+          </div>
         </section>
       )}
     </>
