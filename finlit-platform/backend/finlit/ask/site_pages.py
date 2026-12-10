@@ -147,6 +147,12 @@ PAGES: Tuple[Page, ...] = (
          "the night's top stories with how each reaches India and the day's calendar; the evening: the Nifty 50 close, breadth and sector medians",
          (R("/api/world/brief", rows=30),),
          r"\b(pre[- ]?open brief|morning brief|evening wrap|market wrap|before the open|overnight brief)\b", (r"^/world/brief/?$",)),
+    Page("world_methodology", "Global Desk methodology and corrections", "/world/methodology",
+         "how the Global Desk forms stories, tags their drivers and links them to India; the sources and their lanes with delays and as-of times; "
+         "the gold set's size, versions and scores for tagging and linking; and the corrections log",
+         (R("/api/world/methodology", rows=40),),
+         r"\b(methodology|how (?:does|do) (?:finlit|the (?:global )?desk) (?:tag|link|check|form|cluster)\w*|gold set|corrections? log)\b",
+         (r"^/world/methodology/?$",)),
     Page("news_journal", "News journal", "/news/journal/{id}",
          "FinLit's written news journal: the day's stories explained, newest first; with id, one story in full",
          (R("/api/news-journal", limit="15", rows=15), R("/api/news-journal/{id}", needs="id")),

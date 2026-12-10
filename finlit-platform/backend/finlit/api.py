@@ -555,6 +555,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_world_analogs.router)   # /api/world/analogs and /api/world/events: Part 14b, analogs and event studies (gated like /api/world/betas)
     from .world.offload import api as _offload
     app.include_router(_offload.router)   # /api/world/offload/* and /api/world/admin/offload: Part 24, offloaded compute (signed export, guarded results)
+    from .world import quality_api as _world_quality
+    app.include_router(_world_quality.router)   # /api/world/methodology (public) and /api/world/admin/health, gold*, corrections*: Part 12's quality harness
     from .macro_outlook import api as _mo
     app.include_router(_mo.router)   # /api/stocks/{symbol}/macro-outlook: before the generic section route too
 
