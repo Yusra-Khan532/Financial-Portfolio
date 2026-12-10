@@ -32,7 +32,11 @@ section.ph.card { padding: 14px 18px 16px; }
 .ph-lk svg, .ph-learn svg, .ph-qbtn svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 /* Task #310: the quick links ("Fund Screener →") are the shared second button, ui-btn ui-btn--secondary ui-btn--sm (components/ui), all alike; the gold pill for the
    "primary" one is gone (gold means Prism and the Gold plan). */
-.ph-learn { background: transparent; color: var(--muted); } .ph-learn:hover { color: var(--text); }
+/* Task #624 (MF-18): "Learn more" is the same button as the quick links beside it (ui-btn--secondary ui-btn--sm: 12px corners, the card fill, full-strength
+   text, the small height), with its (i) kept; it was a muted pill, a third style in one row. */
+.ph-learn { min-height: var(--ui-ctl-h-sm); border-radius: var(--r-ctl); font-size: var(--fs-13); background: var(--s1); color: var(--text); }
+.ph-learn:hover { color: var(--text); background: var(--s2); border-color: var(--border-strong); }
+@media (max-width: 860px) { :root .ph-learn { min-height: var(--ui-ctl-h); } }   /* the same 44px tap height as the quick links (ui.css) */
 /* "Raise a Query" (components/PageFeedback.tsx): the same button as the others, with a gold edge so it is easy to find */
 .ph-qbtn { border-color: var(--gold); }
 .ph-side { display: flex; flex-direction: column; align-items: stretch; gap: 14px; width: min(340px, 36vw); min-width: 0; }
