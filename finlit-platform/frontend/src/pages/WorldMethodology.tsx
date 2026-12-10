@@ -78,7 +78,7 @@ function Gold({ g }: { g: GoldSummary }) {
         })}
       </div>
       <h3 className="wq-h3">Who labelled it</h3>
-      <p>Every first label was written by a Claude session working on the desk's tasks, not by a person, using the written rules in the file: drivers{" "}
+      <p>Every first label was machine-written by an AI coding session working on the desk's build tasks, not by a person, using the written rules in the file: drivers{" "}
         {labellerLine(g.labellers.drivers)}; names {labellerLine(g.labellers.entities)}; India {labellerLine(g.labellers.india)}. The name labels began from
         the desk's own matcher and were corrected by the rules, so their score checks the matcher against its rules rather than measuring it independently.</p>
       <p>{second && second.rows > 0

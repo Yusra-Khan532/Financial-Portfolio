@@ -20,6 +20,9 @@ import { pushRecent, takeaways } from "../lib/outlookPick";
 import { Info } from "../components/Info";
 import "../styles/outlook.css";
 import { capFirst } from "../lib/dots";
+import { useFeature } from "../lib/features";
+import { AssumePanel } from "../p1/assume/AssumePanel";
+import { outlookRows } from "../p1/assume/rows";
 
 const TABS: { kind: Kind; label: string }[] = [{ kind: "profit", label: "Profit" }, { kind: "revenue", label: "Revenue" }];
 const NOTE = "Estimates from the company's own history and its sector, not a prediction or advice. The weights are starting values and have not yet been validated.";
@@ -224,6 +227,8 @@ export function OutlookPage() {
   const [kind, setKind] = useState<Kind>("profit");
   const [horizon, setHorizon] = useState<Horizon>("short");
   const [mode, setMode] = useState<"model" | "custom">("model");
+  const assumeOn = useFeature("p1_assume");   // task #621, pack 05: "What this number assumes" beside the result (off: the page exactly as before)
+  const buildRef = useRef<HTMLDetailsElement>(null);
   const [asOpen, setAsOpen] = useState(true);   // the assumptions card folds away (task #395), the rates stay as typed
   // The user's own growth rates (task #146), per estimate (not per horizon: a growth expectation does not change with the horizon; the weights do). They are kept when
   // "Our model" is chosen and come back with "Build your own growth model" (task #395: switching models never overwrites what was typed).
@@ -323,8 +328,9 @@ export function OutlookPage() {
             ) : d ? (
               <div className={"ol-out" + (q.isFetching ? " is-busy" : "")} aria-busy={q.isFetching}>
                 <div className="ol-pair"><YearTable d={d} /><Takeaways d={d} model={d.mode === "custom" ? modelQ.data ?? null : null} /></div>
+                {assumeOn && (() => { const rows = outlookRows(d); return rows && <AssumePanel rows={rows} tool="outlook" target={() => buildRef.current} before={() => { if (buildRef.current) buildRef.current.open = true; }} />; })()}
                 <div className="ol-accs">
-                  <details className="ol-acc"><summary><span>How this estimate is built</span><em>{d.mode === "custom" ? MINE : "FinLit model"}</em><Icon name="chevronDown" size={16} /></summary><BuildTable d={d} /></details>
+                  <details className="ol-acc" ref={buildRef}><summary><span>How this estimate is built</span><em>{d.mode === "custom" ? MINE : "FinLit model"}</em><Icon name="chevronDown" size={16} /></summary><BuildTable d={d} /></details>
                   <details className="ol-acc"><summary><span>Why these inputs and weights</span><em>{d.mode === "custom" ? MINE : "FinLit model"}</em><Icon name="chevronDown" size={16} /></summary><p className="ol-disc">Each year's figure is the year before, grown by one weighted yearly growth rate, made from the company's own growth and its sector's. The weights are the team's starting values and have not yet been validated against later results.</p></details>
                   <details className="ol-acc"><summary><span>Important notes</span><Icon name="chevronDown" size={16} /></summary><p className="ol-disc">{d.disclaimer} Information only, not investment advice.</p>{d.isLender && <p className="ol-note" role="note"><Icon name="info" />This is a bank or lender: total income is used as its revenue.</p>}</details>
                 </div>
