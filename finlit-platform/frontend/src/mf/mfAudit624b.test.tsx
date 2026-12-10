@@ -37,8 +37,11 @@ describe("MF-37 / MF-38: the plan and option words", () => {
   it("the row's compare and wishlist buttons name the plan and option", () => {
     expect(planWords("Regular", "IDCW")).toBe("Regular · IDCW");
     const t = src("mf/FundTable.tsx");
-    expect(t).toContain("aria-label={`Compare ${displayName(r.name)}, ${planWords(r.plan, r.option, r.category)}`}");
-    expect(t).toContain('aria-label={`${wish.has(r.code) ? "Remove" : "Add"} ${displayName(r.name)}, ${planWords(r.plan, r.option, r.category)}, ${wish.has(r.code) ? "from" : "to"} your wishlist`}');
+    expect(t).toContain("const baseLabel = (r: FundRow) => `${displayName(r.name)}, ${planWords(r.plan, r.option, r.category)}`;");
+    // two rows that still read the same (SBI Liquid Fund's two Regular · Growth schemes) get the scheme code, so no two labels on a page match
+    expect(t).toContain("const rowLabel = (r: FundRow) => (seen.get(baseLabel(r))! > 1 ? `${baseLabel(r)}, scheme ${r.code}` : baseLabel(r));");
+    expect(t).toContain("aria-label={`Compare ${rowLabel(r)}`}");
+    expect(t).toContain('aria-label={`${wish.has(r.code) ? "Remove" : "Add"} ${rowLabel(r)}, ${wish.has(r.code) ? "from" : "to"} your wishlist`}');
   });
 });
 
