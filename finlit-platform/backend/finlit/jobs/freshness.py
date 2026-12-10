@@ -378,6 +378,8 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
         f["world_news_read"] = await _one(conn, "SELECT max(last_success_at) FROM world_sources WHERE grp IN ('news-india-media', 'news-global-media', "
                                                 "'news-discovery') AND status = 'active'")
         f["world_stories_placed"] = await _one(conn, "SELECT max(clustered_at) FROM news_items WHERE clustered_at IS NOT NULL")
+        # Global Desk Part 10: the last run of the story tagger (world/impact.py, job world-tag), kept in world_meta
+        f["world_tags_run"] = await _one(conn, "SELECT updated_at FROM world_meta WHERE key = 'world_tag_run'")
         f["macro_outlook_run"] = await _one(conn, "SELECT max(finished_at) FROM macro_run_log WHERE status IN ('ok', 'partial')")
         f["flows_newest"] = await _one(conn, "SELECT max(d) FROM flows_daily")
         f["mf_nav"] = await _one(conn, "SELECT max(nav_date) FROM mf_schemes WHERE active")
@@ -528,6 +530,8 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
                         now, 1.0, 3.0, "the last time a media source answered (world_sources)"))
     ds.append(judge_age("world_stories", "Global Desk: stories (clustering)", ["world-cluster"], f.get("world_stories_placed"),
                         now, 1.0, 3.0, "the last item placed in a story or checked by the clusterer (news_items)"))
+    ds.append(judge_age("world_tags", "Global Desk: story impact tags", ["world-tag"], f.get("world_tags_run"),
+                        now, 1.0, 3.0, "the last run of the story tagger (world_meta)"))
     ds.append(judge_nav(f.get("mf_nav"), now))
     ds.append(judge_age("fund_scores", "Fund scores", ["score-mf"], datetime.combine(_d(f["mf_score_run"]), time(12, 0), IST) if f.get("mf_score_run") else None, now, 40.0, 80.0))
     ds.append(judge_session("etf_prices", "ETF prices", ["etf"], f.get("etf_price"), exp, now, 3.0, 16.0))
