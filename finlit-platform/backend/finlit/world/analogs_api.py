@@ -11,6 +11,10 @@ administrators always), cached in Redis for 10 minutes under the newest snapshot
                                                         test, placebo share with its draws and seed) and the events (day 0, the item, its source)
 Every figure carries N, its sample period, the snapshot and its as-of date and the method; below 8 episodes or events it is "N too small" with
 N and the sample, never a number. The words describe what happened after past episodes and around past events: never a forecast, never a cause.
+
+Part 17 (task #642), for its analog explorer on /world/sectors: each analog row carries `order` (its sector's place in sector_master, so the table
+follows the taxonomy, never a figure), and ?trigger= adds `coverage`: GDELT's daily article counts for the trigger's world driver (Part 5,
+world_coverage_daily) over each episode's dates where FinLit holds those days, or why not.
 """
 from __future__ import annotations
 
@@ -127,6 +131,40 @@ async def _names(conn) -> Dict[str, str]:
     return {r["sector_code"]: r["name"] for r in await conn.fetch("SELECT sector_code, name FROM sector_master")}
 
 
+async def _order(conn) -> Dict[str, int]:
+    """Part 17 (task #642): each FinLit sector's place in sector_master, so the analog explorer lists sectors in the taxonomy's order, never by a figure."""
+    return {r["sector_code"]: int(r["sort_order"]) for r in await conn.fetch("SELECT sector_code, sort_order FROM sector_master")}
+
+
+# Part 17 (task #642, D96): the world driver whose GDELT coverage (Part 5, world_coverage_daily) is shown beside a trigger's episodes.
+TRIGGER_DRIVER = {"brent": "crude-oil", "us10y": "us-yields", "usdinr": "rupee", "dxy": "broad-dollar"}
+
+
+async def coverage_beside(conn, trigger: str, episodes: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """GDELT's daily article counts (Part 5) for the trigger's driver over each episode's dates, where FinLit holds those days; else why not."""
+    driver = TRIGGER_DRIVER.get(A.TRIGGERS[trigger].factor)
+    if not driver:
+        return {"driver": None, "episodes": [], "why": "No world driver's coverage is counted for this series."}
+    span = await conn.fetchrow("SELECT min(day) AS first, max(day) AS last FROM world_coverage_daily WHERE kind = 'driver' AND key = $1", driver)
+    first, last = (span["first"], span["last"]) if span else (None, None)
+    out = []
+    for e in episodes:
+        if not e.get("start") or not e.get("end"):
+            continue
+        s, t = date.fromisoformat(e["start"]), date.fromisoformat(e["end"])
+        r = await conn.fetchrow("SELECT count(*) AS days, COALESCE(sum(articles), 0) AS articles FROM world_coverage_daily "
+                                "WHERE kind = 'driver' AND key = $1 AND day BETWEEN $2 AND $3", driver, s, t)
+        days = int(r["days"] or 0)
+        out.append({"episode": e["episode"], "start": e["start"], "end": e["end"], "days": days, "articles": int(r["articles"] or 0),
+                    "perDay": round(int(r["articles"]) / days, 1) if days else None,
+                    "why": None if days else (f"GDELT coverage is held from {_fmt_day(first)}; this episode is earlier." if first and s < first
+                                              else "No GDELT coverage counted on these days.")})
+    why = None if first else "No GDELT coverage of this driver is stored yet (Part 5 counts it every 15 minutes from the day it started)."
+    return {"driver": driver, "first": _d(first), "last": _d(last), "episodes": out, "why": why,
+            "line": ("Articles a day in GDELT's English and translated files that FinLit linked to this driver over each episode's dates "
+                     "(Part 5's coverage counts), where FinLit holds those days.")}
+
+
 async def analogs_view(conn, trigger: Optional[str], sector: Optional[str], horizon: Optional[int]) -> Dict[str, Any]:
     s = await conn.fetchrow(NEWEST)
     base = {"caption": CAPTION, "disclaimer": ANALOG_DISCLAIMER, "method": list(ANALOG_METHOD), "horizons": list(A.HORIZONS), "minN": A.MIN_N,
@@ -150,8 +188,15 @@ async def analogs_view(conn, trigger: Optional[str], sector: Optional[str], hori
                       "spanDays": t.span_days, "threshold": t.threshold, "episodes": eps.get(k, []),
                       "closed": sum(1 for e in eps.get(k, []) if e["status"] == "closed"), "open": sum(1 for e in eps.get(k, []) if e["status"] == "open")})
     rows: List[Dict[str, Any]] = []
+    extra: Dict[str, Any] = {}
+    if trigger:
+        try:
+            extra["coverage"] = await coverage_beside(conn, trigger, eps.get(trigger, []))
+        except Exception:   # the coverage beside the episodes is an addition: the figures stand without it
+            extra["coverage"] = {"driver": None, "episodes": [], "why": "GDELT coverage could not be read just now."}
     if trigger or sector:
         names = await _names(conn)
+        order = await _order(conn)
         for r in await conn.fetch(
                 "SELECT * FROM analog_stats WHERE snapshot_id = $1 AND ($2::text IS NULL OR trigger = $2) AND ($3::text IS NULL OR "
                 "(entity_type = 'sector' AND entity = $3) OR entity_type = 'index') AND ($4::int IS NULL OR horizon = $4) "
@@ -162,8 +207,9 @@ async def analogs_view(conn, trigger: Optional[str], sector: Optional[str], hori
                          "measure": r["measure"], "status": r["status"], "n": r["n"], "nNeeded": A.MIN_N, "median": r["median"], "q1": r["q1"],
                          "q3": r["q3"], "iqr": round(r["q3"] - r["q1"], 4) if r["status"] == "ok" else None, "hitRate": r["hit_rate"],
                          "mean": r["mean"], "sampleStart": _d(r["sample_start"]), "sampleEnd": _d(r["sample_end"]),
-                         "snapshotId": s["snapshot_id"], "asOf": snap["asOf"], "line": analog_line(r, name)})
-    return {**base, "snapshot": snap, "triggers": trigs, "rows": rows}
+                         "snapshotId": s["snapshot_id"], "asOf": snap["asOf"], "line": analog_line(r, name),
+                         "order": order.get(r["entity"], 9999) if r["entity_type"] == "sector" else 0})
+    return {**base, "snapshot": snap, "triggers": trigs, "rows": rows, **extra}
 
 
 async def events_view(conn, kind: Optional[str], sector: Optional[str]) -> Dict[str, Any]:
@@ -213,7 +259,7 @@ async def _cached(request: Request, key_tail: str, build) -> Response:
     store = request.app.state.store
     async with store.pool.acquire() as conn:
         newest = await conn.fetchval("SELECT snapshot_id FROM analog_snapshots WHERE status = 'complete' ORDER BY as_of DESC, completed_at DESC LIMIT 1")
-        key = f"world:analogs:v1:{newest or 'none'}:{key_tail}"
+        key = f"world:analogs:v2:{newest or 'none'}:{key_tail}"     # v2 (Part 17): rows carry their taxonomy order; a trigger its coverage
         try:
             raw = await store.redis.get(key)
         except Exception:

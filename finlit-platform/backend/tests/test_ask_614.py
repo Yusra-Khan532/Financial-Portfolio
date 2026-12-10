@@ -222,7 +222,7 @@ async def test_a_question_on_the_results_page_reads_the_page_first_and_links_it(
 
 
 SAMPLE_ARGS = {"symbol": "RELIANCE", "id": "x", "query": "tata", "date": "2026-12-07"}
-ID_FOR = {"indices": "NIF50", "commodities": "GOLD", "ipo": "1", "options": "NIFTY", "sector": "banks", "macro_outlook": "Banking", "world": "oil", "world_desk": "1",
+ID_FOR = {"indices": "NIF50", "commodities": "GOLD", "ipo": "1", "options": "NIFTY", "sector": "banks", "macro_outlook": "Banking", "world": "oil", "world_desk": "1", "world_sectors": "brent_up_5pct_week",
           "news_journal": "a-story", "superinvestors_tracked": "ashish-kacholia", "screens": "1", "funds": "119551", "fund_scores": "Flexi Cap",
           "fund_compare": "119551,120503", "results_quarter": "2026-09", "deals": "some client"}
 
