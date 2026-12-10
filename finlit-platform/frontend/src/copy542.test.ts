@@ -127,7 +127,7 @@ describe("task #542 lines 115-134: page wording in sentence case, from the page 
     const site = src("./content/site.ts");
     for (const n of ["Wealth planning", "Family financial planning", "Global investing", "Portfolio review & stock selection", "0 → 1 investing"]) expect(site, n).toContain(`name: "${n}"`);
     expect(site).not.toMatch(/name: "(Wealth Planning|Family Financial Planning|Global Investing)"/);
-    const blog = src("./pages/Blog.tsx");
+    const blog = src("./pages/Blog594.tsx");   // task #594: the blog home is the handoff's, in Blog594
     expect(blog).toContain(">Long-form articles on investing, finance and markets</h1>");
     expect(blog).not.toContain("Long-Form Articles");
   });

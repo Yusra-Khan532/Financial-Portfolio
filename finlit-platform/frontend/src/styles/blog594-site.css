@@ -1,0 +1,55 @@
+/* Task #594: the blog (content/blog594/blog594.css, the handoff's own rules) fitted into the site. Only what the site needs: the article's reading bar under
+   the site's sticky header, the word dialog placed inside the article, the newsletter's error line, and the site's dark theme for the cream reading
+   page (the blog home is dark in both themes, as the handoff draws it). Everything is under .blg, so no other page changes. */
+
+/* The page reaches the footer with its own colour (the handoff's body background), whatever the site's page colour is. */
+main:has(> .blg), main:has(> * > .blg) { background: transparent; }
+.blg { position: relative; min-width: 0; }
+.blg.blg-article { background: var(--bg); }
+
+/* The reading bar: the handoff's 3 px gold bar under the header (64 px + its 1 px line), kept in view while the article scrolls. */
+.blg .blg-progress { position: sticky; top: calc(65px + env(safe-area-inset-top, 0px)); z-index: 30; }
+
+/* The word dialog is placed against the article (lib/blog594Page measures from .blg-holder). */
+.blg .blg-holder { position: relative; }
+
+/* The newsletter's error line (the handoff set its colour inline). */
+.blg .blg-msg.blg-bad { color: var(--loss); }
+.blg.blg-home .blg-msg.blg-bad {   /* on the home's dark band: the dark article's red */
+  --loss: #f4a49c;
+}
+
+/* While an article's content loads: its title and dek in the article's own type, so the page does not jump. */
+.blg .blg-wait { padding-bottom: var(--s-8); }
+
+/* Dark theme (the site's switch): the cream reading surfaces turn to the blog's own night greens; the dark panels, the feature block, the
+   "Keep reading" band and the blog home are already dark and stay as they are. Every pair keeps WCAG AA contrast. */
+:root[data-theme="dark"] .blg.blg-article {
+  --bg: #0f1d17; --surface: #13241c; --surface-2: #1b3328; --border: #2c4337; --border-strong: #3d5a4b;
+  --text: #f3eee2; --text-body: #e4dfd2; --text-2: #c3d0c7; --text-3: #a6b8ad;
+  --green: #7fd8a6; --green-hover: #a6e6c2; --green-soft: #1c3128;
+  --gold-ink: #e3c47e; --gold-soft: #2b2616; --highlight: #3b331d; --highlight-hover: #4c4224; --highlight-line: #d4b26a;
+  --loss: #f4a49c;
+}
+:root[data-theme="dark"] .blg.blg-article .blg-btn-green { color: var(--mint-ink); }
+:root[data-theme="dark"] .blg.blg-article .blg-player .blg-track { background: var(--border); }
+:root[data-theme="dark"] .blg.blg-article .blg-words button { color: var(--gold-ink); }
+:root[data-theme="dark"] .blg.blg-article .blg-cover.blg-cream svg, :root[data-theme="dark"] .blg.blg-article .blg-cover.blg-mint svg { stroke: var(--green); }
+
+/* Site-wide rules that reach into any page by element or by part of a class name, put back to the handoff's values inside the blog:
+   [class*="chip"] rounds every chip to the site's mark radius; inputs take the site's control radius; headings take the site's letter-spacing.
+   (--ui-r-pill and --r-ctl are the site's names for the handoff's 999px and 12px.) */
+/* The drawings on the blog home take their colour from the blog's tokens (stroke="currentColor" in Blog594.tsx). */
+.blg .blg-cover svg { color: var(--green); }
+.blg .blg-cover.blg-dark svg, .blg .blg-big svg { color: var(--gold-on-dark); }
+.blg .blg-stack svg { color: var(--mint); }
+:root:root .blg .blg-chip { border-radius: var(--ui-r-pill); }
+:root:root .blg input.blg-search, :root:root .blg .blg-news input { border-radius: var(--r-ctl); }
+.blg :is(h1, h2, h3, h4) { letter-spacing: normal; }
+
+/* The site's phone title rule (mobile-app.css: every page title but a marketing one 24px !important, for the tool pages' title cards) is put
+   back to the handoff's article title inside the blog: 56px, 36px on a phone (the handoff's --t-56). */
+.blg { --fs-blg-title: var(--t-56); }
+@media (max-width: 860px) {
+  :root:root main .blg .blg-a-head h1 { font-size: var(--fs-blg-title) !important; line-height: 1.1 !important; }
+}
