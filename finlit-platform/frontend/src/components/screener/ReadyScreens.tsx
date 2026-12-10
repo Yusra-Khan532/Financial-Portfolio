@@ -11,6 +11,7 @@ import { activeCount, norm, useReady, type PState, type ReadyScreen } from "../.
 import type { SavedScreen } from "../../lib/screens";
 import { TIER, type Plan } from "../../lib/ui";
 import { Icon } from "../../lib/icons";
+import { capFirst } from "../../lib/dots";
 
 const ORDER: Plan[] = ["basic", "silver", "gold"];
 const GROUPS: { id: "everyday" | "silver" | "model" | "mine"; label: string }[] = [
@@ -33,7 +34,7 @@ export function ReadyScreens({ plan, prism = false, on, total, onToggle, onAllOf
   return (
     <div className="xsp-ready" aria-label="Ready-made screens">
       <p className="xsp-intro">{READY_INTRO}</p>
-      {nOn > 0 && <div className="xsp-allon" role="status"><b>{nOn} on</b>{total != null && <span> · {nf(total, 0)} {total === 1 ? "company passes" : "companies pass"} all of them</span>}
+      {nOn > 0 && <div className="xsp-allon" role="status"><b>{nOn} on</b>{total != null && <span> · {capFirst(nf(total, 0))} {total === 1 ? "company passes" : "companies pass"} all of them</span>}
         <button type="button" className="lnk" onClick={onAllOff}>Turn all off</button></div>}
       <div className="xsp-gsel" role="tablist" aria-label="Groups of ready-made screens">
         {groups.map((g) => {

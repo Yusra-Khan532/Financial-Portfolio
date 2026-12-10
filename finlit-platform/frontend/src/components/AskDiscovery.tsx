@@ -6,6 +6,7 @@ import { apiGet } from "../lib/api";
 import { Icon } from "../lib/icons";
 import { codeText } from "../lib/companyLabel";
 import { dateFormat } from "../lib/format";
+import { capFirst } from "../lib/dots";
 
 /** Discovery (task #221): companies grouped by the themes their newest investor presentation talks about (backend finlit/discovery, GET /api/discovery),
  *  bucketed as the Investor Presentation Keyword Directory (each keyword with its related terms and what to verify). Upgrade (owner, 18 Nov 2026):
@@ -70,7 +71,7 @@ export function AskDiscovery({ onLeave }: { onLeave?: () => void }) {
           {themes.map((t) => (
             <li key={t.name}><button type="button" onClick={() => open(t.name)} disabled={!t.primary && !t.secondary && !t.news?.filings}>
               <b>{t.name}</b>
-              <span className="aid-n">{t.primary ? plural(t.primary, "company", "companies") : "None yet"}{t.secondary ? ` · ${alsoWords(t.secondary)}` : ""}</span>
+              <span className="aid-n">{t.primary ? plural(t.primary, "company", "companies") : "None yet"}{t.secondary ? ` · ${capFirst(alsoWords(t.secondary))}` : ""}</span>
               {t.preview && t.preview.length > 0 && <small>{t.preview.join(", ")}</small>}
               {t.news && <small className="aid-tn"><FilingsLine f={t.news} /></small>}
               <Icon name="arrow" /></button></li>))}

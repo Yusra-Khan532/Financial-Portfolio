@@ -59,7 +59,7 @@ export function skeleton(plan: "silver" | "gold", disclaimer: string, model: str
 <div class="two" id="grid2" data-v="both">
 <section class="card" data-v="single" id="sx-tbl" data-sub="The numbers, before and after"><div id="tbl"></div></section>
 <section class="card" id="sx-drv" data-sub="What drives it"><div id="drv"></div></section>
-<section class="card senscard" id="sx-sens" data-sub="What moves it most · breaking points"><div id="sens"></div></section>
+<section class="card senscard" id="sx-sens" data-sub="What moves it most · Breaking points"><div id="sens"></div></section>
 </div>
 <div class="step" id="st-5" data-v="both" data-step="Every scenario"><span class="sn" aria-hidden="true">5</span><div><h2 class="stt">Every scenario</h2><p>All ready scenarios side by side.</p></div></div>
 <section class="card" data-v="both" id="sx-every" data-sub="Every scenario at a glance"><div id="every"></div></section>
@@ -69,6 +69,6 @@ export function skeleton(plan: "silver" | "gold", disclaimer: string, model: str
 <div class="step" id="st-7" data-v="both" data-step="Assumptions"><span class="sn" aria-hidden="true">7</span><div><h2 class="stt">Assumptions</h2><p>Every number the model uses; change the ones in boxes.</p></div></div>
 <section class="card" data-v="single" id="sx-asm" data-sub="The assumptions behind it"><div id="asm"></div></section>
 <section class="card" data-v="both" id="sx-how" data-sub="How the model works">${HOW(fxSourceWords(more.fxSource), String(more.statement || "consolidated").toLowerCase())}</section>
-<section class="disc" data-v="both" role="note"><span aria-hidden="true" style="flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--muted);color:var(--card);font:italic 700 14px/1 Georgia,serif">i</span><div><b>${esc(disclaimer)}</b> Stress Lab describes what happens to the numbers under the assumptions shown; it does not say what to do with any security.<div class="src">Model ${esc(model)} · data to ${esc(sayDate(asOf))} · Brent: U.S. Energy Information Administration</div></div></section>
+<section class="disc" data-v="both" role="note"><span aria-hidden="true" style="flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--muted);color:var(--card);font:italic 700 14px/1 Georgia,serif">i</span><div><b>${esc(disclaimer)}</b> Stress Lab describes what happens to the numbers under the assumptions shown; it does not say what to do with any security.<div class="src">Model ${esc(model)} · Data to ${esc(sayDate(asOf))} · Brent: U.S. Energy Information Administration</div></div></section>
 </main></div>`;
 }

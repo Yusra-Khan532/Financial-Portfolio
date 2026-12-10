@@ -6,6 +6,7 @@ import { Tip } from "../../components/sectors/pack/Common";
 import "../../styles/hideable.css";
 import { useVisitFold } from "../shared/VisitFold";
 import "./kit.css";
+import { capFirst } from "../../lib/dots";
 
 const key = (id: string) => `finlit.hide.pack.${id}`;
 export const isHidden = (id: string) => { try { return localStorage.getItem(key(id)) === "1"; } catch { return false; } };
@@ -39,7 +40,7 @@ export function Section({ id, title, help, how, sub, subText, hide, visit = fals
   const sw = typeof sub === "string" ? sub : subText ?? "";
   if (hide && hidden) return (
     <section className="ptk-hz" aria-labelledby={id}>
-      <div className="ptk-hz-t"><h2 id={id}>{title}</h2><p>Hidden{sw ? ` · ${sw}` : ""}</p></div>
+      <div className="ptk-hz-t"><h2 id={id}>{title}</h2><p>Hidden{sw ? ` · ${capFirst(sw)}` : ""}</p></div>
       <button type="button" className="ptk-hz-b" aria-expanded="false" aria-label={`Show: ${title}`} onClick={() => setH(false)}>Show ▾</button>
     </section>);
   const body = (

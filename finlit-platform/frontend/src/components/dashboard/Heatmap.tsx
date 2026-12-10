@@ -18,6 +18,7 @@ import {
   GROUPS, MOVE_COLOURS, PINNED, PREF_KEY, breadth, byId, mapItems, mapLabel, moveColour, priceDay, readPrefs, resolve, sortCells,
   type Cell, type HPrefs, type HSort, type HView, type MapItem,
 } from "./heatmapLogic";
+import { capFirst } from "../../lib/dots";
 
 const sgn = (v: number | null | undefined, d = 2) => (v == null ? MINUS : (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(Math.abs(v), d) + "%");
 const crore = (v: number) => "₹" + Math.round(v).toLocaleString("en-IN") + " Cr";
@@ -194,9 +195,9 @@ export function IndexHeatmap({ rows, loading, asOf }: { rows: Row[]; loading: bo
       {tip && <TipCard tip={tip} onClose={() => setTip(null)} />}
       <div className="dsh-hfoot">
         {res.cells.length > 0 ? (
-          <span><b className="up">{b.up} up</b> · <b className="down">{b.down} down</b>{b.none ? ` · ${b.none} not readable` : ""}
-            {b.weighted != null && <> · move weighted by market value <b className={tone(b.weighted)}>{sgn(b.weighted)}</b></>}{day ? ` · ${day}` : ""}
-            {pref.view !== "list" ? " · hover or tap a tile for price and market value" : ""}{basis ? <span className="hmx-basis"> {basis}</span> : null}</span>
+          <span><b className="up">{b.up} up</b> · <b className="down">{b.down} down</b>{b.none ? ` · ${capFirst(b.none)} not readable` : ""}
+            {b.weighted != null && <> · Move weighted by market value <b className={tone(b.weighted)}>{sgn(b.weighted)}</b></>}{day ? ` · ${capFirst(day)}` : ""}
+            {pref.view !== "list" ? " · Hover or tap a tile for price and market value" : ""}{basis ? <span className="hmx-basis"> {basis}</span> : null}</span>
         ) : <span />}
         <span className="dsh-legend" aria-hidden="true">−2% {MOVE_COLOURS.map((c) => <i key={c} style={{ background: c }} />)} +2%</span>
       </div>

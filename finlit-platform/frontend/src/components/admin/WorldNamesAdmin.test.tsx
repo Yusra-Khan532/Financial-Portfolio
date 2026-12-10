@@ -51,8 +51,8 @@ describe("Console > World names (Part 2)", () => {
     expect(screen.getByRole("tab", { name: "Candidates (12)" })).toBeTruthy();
     expect(screen.getByRole("tab", { name: "Unmatched names (2)" })).toBeTruthy();
     const card = screen.getByRole("heading", { level: 3, name: "Titan Company Ltd" }).closest("li")!;
-    expect(within(card).getByText("needs: jewellery, tanishq · capitals matter")).toBeTruthy();
-    expect(within(card).getByText(/NSE TITAN · ISIN INE280A01028 · no Wikidata id yet/)).toBeTruthy();
+    expect(within(card).getByText("needs: jewellery, tanishq · Capitals matter")).toBeTruthy();
+    expect(within(card).getByText(/NSE TITAN · ISIN INE280A01028 · No Wikidata id yet/)).toBeTruthy();
     expect(within(card).getByText("hi")).toBeTruthy();
     expect(within(card).getByText("candidate")).toBeTruthy();
   });
@@ -72,7 +72,7 @@ describe("Console > World names (Part 2)", () => {
     fireEvent.change(await screen.findByLabelText("Headline or sentence"), { target: { value: "L&T bags order; Tata plans push; NHAI" } });
     fireEvent.click(screen.getByRole("button", { name: "Match" }));
     const out = await screen.findByRole("status");
-    expect(out.textContent).toContain("L&T → Larsen & Toubro Ltd co:LT · exact, with a context word · 0.95");
+    expect(out.textContent).toContain("L&T → Larsen & Toubro Ltd co:LT · Exact, with a context word · 0.95");
     expect(out.textContent).toContain("“Tata” not linked (needs a context word): co:TCS, co:TATASTEEL");
     expect(out.textContent).toContain("Names nothing matched: NHAI");
   });
@@ -109,6 +109,6 @@ describe("Console > World names (Part 2)", () => {
 
   it("puts an alias's rules in words", () => {
     expect(aliasRules({ context: [], avoid: [], caseSensitive: false })).toBe("");
-    expect(aliasRules({ context: ["order"], avoid: ["olympic"], caseSensitive: true })).toBe("needs: order · not with: olympic · capitals matter");
+    expect(aliasRules({ context: ["order"], avoid: ["olympic"], caseSensitive: true })).toBe("needs: order · Not with: olympic · Capitals matter");
   });
 });

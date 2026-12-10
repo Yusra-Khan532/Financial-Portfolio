@@ -47,7 +47,7 @@ describe("the rule (companyLabel)", () => {
 
 describe("<CoName>", () => {
   const html = (el: ReactElement) => { const { container } = render(<MemoryRouter>{el}</MemoryRouter>); const h = container.innerHTML; cleanup(); return h; };
-  it("BSE with a name: <b title>name</b><small>BSE 526433 · what the line showed</small>, linked to /stocks/526433", () => {
+  it("BSE with a name: <b title>name</b><small>BSE 526433 · What the line showed</small>, linked to /stocks/526433", () => {
     render(<MemoryRouter><CoName symbol="526433" name="Asm Technologies Ltd" sub="IT - Software" to /></MemoryRouter>);
     const b = screen.getByText("Asm Technologies Ltd");
     expect(b.tagName).toBe("B"); expect(b.getAttribute("title")).toBe("Asm Technologies Ltd · BSE 526433");

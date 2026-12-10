@@ -19,7 +19,7 @@ const files = (d: string): string[] => readdirSync(d).flatMap((n) => { const p =
 const report = files(__dirname).map((f) => [f.slice(SRC.length + 1), readFileSync(f, "utf8")] as const);
 const GREEN_RED = /var\(--(k3|k6|k8|gain|loss|p-growth)\)/;
 
-describe("1 · one gold for the page's structure", () => {
+describe("1 · One gold for the page's structure", () => {
   it("a section head takes no colour: its number, name and icon are the brand gold", () => {
     const { container } = render(<SectionHead id="ratios" no="Ratios" icon="gauge" />);
     expect((container.querySelector(".sh") as HTMLElement).style.getPropertyValue("--sc")).toBe("var(--gold)");
@@ -44,7 +44,7 @@ describe("1 · one gold for the page's structure", () => {
   });
 });
 
-describe("2 · green and red mean only up and down", () => {
+describe("2 · Green and red mean only up and down", () => {
   it("the quarter's key rows and tiles are marked in gold, not green", () => {
     const css = read("styles/stock2.css");
     expect(css).toMatch(/\.qtt tr\.hl td, \.qtt tr\.sub\.hl td \{ background: color-mix\(in srgb, var\(--gold\) 14%/);
@@ -62,7 +62,7 @@ describe("2 · green and red mean only up and down", () => {
   });
 });
 
-describe("3 · blue is this company, grey is context", () => {
+describe("3 · Blue is this company, grey is context", () => {
   it("revenue and net profit are blue (the latest period full), the margin line the palette's second colour", () => {
     const fin = read("charts/FinChart.tsx");
     expect(fin).toContain('const gRev = vgrad(s, css("--c1"), 0.45, 0.18), gGold = vgrad(s, css("--c1"), 1, 0.55), gNp = gRev');
@@ -86,7 +86,7 @@ describe("3 · blue is this company, grey is context", () => {
   });
 });
 
-describe("4 · a palette of five, then grey", () => {
+describe("4 · A palette of five, then grey", () => {
   it("segments take --c1 to --c5; a single sixth keeps its name in grey; more are grouped", () => {
     const { color, grouped } = segmentColors(["A", "B", "C", "D", "E", "F"]);
     expect(["A", "B", "C", "D", "E"].map((n) => color[n])).toEqual(["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)"]);

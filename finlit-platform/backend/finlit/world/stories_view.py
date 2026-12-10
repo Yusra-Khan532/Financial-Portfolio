@@ -24,7 +24,7 @@ from .wire_view import BANDS, IST, KIND_LABEL
 MAX_LIMIT = 50
 MAX_HOURS = 72
 CACHE_S = 60
-AI_LABEL = "AI-assisted · not reviewed"
+AI_LABEL = "AI-assisted · Not reviewed"
 FACTS_LABEL = "Facts only"
 EPOCH = datetime(2000, 1, 1, tzinfo=timezone.utc)     # one story by its id: whenever it was seen
 KIND_LABEL = {**KIND_LABEL, "media": "News report"}
@@ -55,7 +55,7 @@ def facts_line(outlets: int, first: datetime, names: List[str], official: Option
 
 
 def outlets_text(outlets: int, first: datetime) -> str:
-    return f"{outlets} outlet{'s' if outlets != 1 else ''} · first reported {hhmm(first)}"
+    return f"{outlets} outlet{'s' if outlets != 1 else ''} · First reported {hhmm(first)}"
 
 
 def credit(attribution: str, outlet: str) -> str:

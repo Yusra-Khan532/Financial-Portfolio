@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../../lib/api";
 import { dateFormat } from "../../lib/format";
+import { afterDot } from "../../lib/dots";
 
 type Health = { indicator_code: string; name: string; source_name: string; frequency: string; value: number | null; unit: string; observation_date: string | null; publication_date: string | null; pub_date_basis: string | null; status: string; detail: string | null; rows: number; invalid: number; revised: number };
 type Overview = { config: { version: number; k: number; signalScale: number; minCoverage: number; staleAfterHours: number; note: string }; health: Health[]; versions: { model_version: number; active: boolean; k: number; min_coverage: number; change_note: string; created_by: string; effective_from: string }[];
@@ -34,7 +35,7 @@ export function MacroAdmin() {
   return (
     <>
       <section className="card acct-c"><h2>Macro outlook: model v{o.config.version}</h2>
-        <p className="muted">K {o.config.k} · signal scale {o.config.signalScale} · minimum coverage {Math.round(o.config.minCoverage * 100)}% · {o.counts.mapped} companies mapped, {o.counts.unmapped} with a stated reason · {o.counts.snapshots} snapshots. Initial assumptions, not validated. {o.stale.isStale ? <b>Stale: {o.stale.message}</b> : null}</p>
+        <p className="muted">K {o.config.k} · Signal scale {o.config.signalScale} · Minimum coverage {Math.round(o.config.minCoverage * 100)}% · {o.counts.mapped} companies mapped, {o.counts.unmapped} with a stated reason · {o.counts.snapshots} snapshots. Initial assumptions, not validated. {o.stale.isStale ? <b>Stale: {o.stale.message}</b> : null}</p>
         <div className="row-gap"><button className="btn" disabled={recalc.isPending} onClick={() => recalc.mutate()}>{recalc.isPending ? "Recalculating…" : "Recalculate now"}</button>{recalc.isSuccess && <span className="muted">Done.</span>}</div>
         {err && <div className="formerr" role="alert">{msg(err)}</div>}
         <label className="fld"><span>Reason for the change (kept in the audit trail)</span><input value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder="e.g. calibration trial" /></label>
@@ -59,7 +60,7 @@ export function MacroAdmin() {
       <section className="card acct-c"><h2>Versions and runs</h2>
         <div className="tw"><table className="qtt"><thead><tr><th>Version</th><th>K</th><th>Coverage</th><th>Change</th><th>By</th><th>Active</th></tr></thead>
           <tbody>{o.versions.map((v) => <tr key={v.model_version}><td>v{v.model_version}</td><td>{v.k}</td><td>{Math.round(v.min_coverage * 100)}%</td><td>{v.change_note}</td><td>{v.created_by}</td><td>{v.active ? "yes" : <button className="btn" onClick={() => apiSend("POST", "/api/admin/macro/activate-version", { version: v.model_version, note: note || "rollback from the Console" }).then(() => qc.invalidateQueries())}>Activate</button>}</td></tr>)}</tbody></table></div>
-        <p className="muted">{o.runs.slice(0, 5).map((r) => `${ts(r.started_at)} ${r.trigger} ${r.status}${r.error ? " (" + r.error + ")" : ""}`).join(" · ")}</p></section>
+        <p className="muted">{o.runs.slice(0, 5).map((r) => `${ts(r.started_at)} ${r.trigger} ${r.status}${r.error ? " (" + r.error + ")" : ""}`).map(afterDot).join(" · ")}</p></section>
       <section className="card acct-c"><h2>Audit trail</h2>
         <div className="tw"><table className="qtt"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Item</th><th>Old</th><th>New</th></tr></thead>
           <tbody>{audit.data?.events.map((e) => <tr key={e.id}><td>{ts(e.at)}</td><td>{e.actor}</td><td>{e.action.replace(/_/g, " ")} v{e.model_version ?? "—"}</td><td className="mono">{e.entity_key}</td><td className="mono">{short(e.old_value)}</td><td className="mono">{short(e.new_value)}</td></tr>)}</tbody></table></div></section>

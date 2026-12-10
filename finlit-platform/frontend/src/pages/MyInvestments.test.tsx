@@ -51,7 +51,7 @@ describe("task #137: All my investments (15 Nov pack)", () => {
   });
   it("B6: ETFs are counted, never \"coming\"", async () => {
     mount(); await screen.findByText("Where your money sits");
-    expect(text()).not.toMatch(/ETF portfolio · coming|ETFs join once/);
+    expect(text()).not.toMatch(/ETF portfolio · Coming|ETFs join once/);
     expect(screen.getAllByText("ETFs").length).toBeGreaterThan(0);
   });
   it("D2: with quantities, the dark box gives the total, the 1-year change and each kind's share and ₹", async () => {

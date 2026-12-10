@@ -26,6 +26,7 @@ import "../styles/sectors-pack.css";
 import "../styles/industry-pack.css";
 import "../styles/rotation-pack.css";
 import "../styles/results-pack.css";
+import { capFirst } from "../lib/dots";
 
 const SORTS: [string, string, boolean][] = [   // value, label, needs Silver
   ["date", "Date declared", false], ["marketCap", "Market cap", false], ["revenueYoY", "Revenue growth (YoY)", true], ["profitYoY", "Profit growth (YoY)", true],
@@ -336,7 +337,7 @@ export function CompaniesView() {
           <div className="sp-filters" role="group" aria-label="Against its industry">
             <button type="button" className={"sp-fbtn" + (!f.verdict ? " on" : "")} aria-pressed={!f.verdict} onClick={() => set({ verdict: undefined })}>All {nf(vAll, 0)}</button>
             {VERDICTS.map((v) => <button key={v} type="button" className={"sp-fbtn rs-fv-" + v.toLowerCase().replace(" ", "") + (f.verdict === v ? " on" : "")} aria-pressed={f.verdict === v}
-              disabled={!!vc && !vc[v] && f.verdict !== v} onClick={() => (silver ? set({ verdict: f.verdict === v ? undefined : v }) : need("Each company's verdict against its industry is part of every paid plan."))}>{v}{vc ? ` · ${nf(vc[v] ?? 0, 0)}` : ""}</button>)}
+              disabled={!!vc && !vc[v] && f.verdict !== v} onClick={() => (silver ? set({ verdict: f.verdict === v ? undefined : v }) : need("Each company's verdict against its industry is part of every paid plan."))}>{v}{vc ? ` · ${capFirst(nf(vc[v] ?? 0, 0))}` : ""}</button>)}
           </div>
           <div className="cx-sets" role="group" aria-label="Columns">{COL_SETS.map(([k, l]) => <button key={k} type="button" aria-pressed={colSet === k} onClick={() => setColSet(k)}>{l}</button>)}</div>
         </div>
@@ -350,7 +351,7 @@ export function CompaniesView() {
           <p className="rs-legend"><span><b className="rs-ck up">▲</b> better than typical</span><span><b className="rs-ck flat">●</b> close to typical</span><span><b className="rs-ck down">▼</b> worse than typical</span><span><b className="rs-ck loss">✕</b> loss</span></p>
         </details>
         <section className="card qr-card cx-sec">
-          <div className="card-h"><h3><span className="ci"><Icon name="notes" /></span>{q ? `${q.label}` : "Results"}<span className="muted qr-count"> · {nf(total, 0)} {total === 1 ? "company" : "companies"}</span></h3>
+          <div className="card-h"><h3><span className="ci"><Icon name="notes" /></span>{q ? `${q.label}` : "Results"}<span className="muted qr-count"> · {capFirst(nf(total, 0))} {total === 1 ? "company" : "companies"}</span></h3>
             <span className="muted qr-unit">₹ crore, except EPS (₹) and per cent</span></div>
           {hasDate && !off.has("date") && d && !dateErr && (
             <p className="qr-active" role="status">

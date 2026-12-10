@@ -5,6 +5,7 @@
 import { useState } from "react";
 import { compareText, dayText, pickDriver, toneText, useWorldTone } from "../../lib/world";
 import { Sparkline } from "./Sparkline";
+import { capFirst } from "../../lib/dots";
 
 const nf = (n: number) => n.toLocaleString("en-IN");
 const IST = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" });
@@ -41,7 +42,7 @@ export function CoverageStrip() {
         <div><dt>Tone spread</dt><dd>{fig.spread == null ? "–" : `±${fig.spread.toFixed(1)}`}</dd></div>
       </dl>
       <p className="wd-cv-cmp">{compareText(s)}{pct != null ? ` Its tone is above that of ${pct}% of its earlier complete days.` : ""}</p>
-      {!isToday && <p className="wd-cv-today">Today so far: <b>{nf(s.today.articles)}</b> article{s.today.articles === 1 ? "" : "s"} from <b>{nf(s.today.sources)}</b> outlet{s.today.sources === 1 ? "" : "s"}, tone {toneText(s.today.tone)} · {filesLine}.</p>}
+      {!isToday && <p className="wd-cv-today">Today so far: <b>{nf(s.today.articles)}</b> article{s.today.articles === 1 ? "" : "s"} from <b>{nf(s.today.sources)}</b> outlet{s.today.sources === 1 ? "" : "s"}, tone {toneText(s.today.tone)} · {capFirst(filesLine)}.</p>}
       {isToday && <p className="wd-cv-today">{filesLine}.</p>}
       <Sparkline points={s.spark} unit="articles" label={s.basis === "doc" ? "Articles a day (GDELT DOC API)" : "Articles a day"} />
       <details className="wd-cv-about"><summary>What these figures mean</summary><p>{d.about}</p></details>

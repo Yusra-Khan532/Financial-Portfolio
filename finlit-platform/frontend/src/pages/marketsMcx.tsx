@@ -12,6 +12,7 @@ import { MINUS, fmtDate } from "../lib/format";
 import type { PriceRange } from "../lib/api";
 import { HISTORY_RANGES, direction, grouped, inr, istStamp, signedPct, useCommodities, useCommodityHistory, type CommodityCandle, type CommodityItem, type HistoryRange } from "../lib/commodities";
 import "../styles/mcx-commodities.css";
+import { capFirst } from "../lib/dots";
 
 /** "2026-11-27" -> "27 Nov 26" (the chart's axis and read-out). */
 export const dayLabel = (iso: string) => fmtDate(iso.slice(0, 10));   // task #542: "27 Nov 2026", the house date (it wrote "27 Nov 26")
@@ -89,8 +90,8 @@ export function McxCommodities() {
         : <>
           {/* task #460 re-check (founder's check, 29 Nov): .pm-meta is a flex row, so the label and the line are two items with a gap between them;
               a "·" between them started the second line with a stray "· " when it wrapped */}
-          <p className="pm-meta"><b>{d.sources.mcx.label}</b><span>nearest contract, or the next one when it trades more · {mk?.open ? `MCX open until ${mk.closes} IST` : `MCX closed${mk?.why === "weekend" ? " for the weekend" : mk?.why === "holiday" ? " for a holiday" : ""}, opens ${mk?.opens} IST`}
-            {!mk?.hoursConfirmed ? " (hours not yet confirmed by an MCX circular)" : ""} · as of {istStamp(d.asOf)} IST</span></p>
+          <p className="pm-meta"><b>{d.sources.mcx.label}</b><span>nearest contract, or the next one when it trades more · {capFirst(mk?.open ? `MCX open until ${mk.closes} IST` : `MCX closed${mk?.why === "weekend" ? " for the weekend" : mk?.why === "holiday" ? " for a holiday" : ""}, opens ${mk?.opens} IST`)}
+            {!mk?.hoursConfirmed ? " (hours not yet confirmed by an MCX circular)" : ""} · As of {istStamp(d.asOf)} IST</span></p>
           {!d.sources.mcx.connected ? <div className="pm-empty">MCX prices are not connected yet.</div>
             : !groups.length ? <div className="pm-empty">Waiting for the first MCX prices.</div>
             : groups.map((g) => (

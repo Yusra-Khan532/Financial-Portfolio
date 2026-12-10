@@ -152,7 +152,7 @@ def _parse(text: str) -> Optional[Dict[str, Any]]:
 
 def grader_for(answered_by: str, keys: Dict[str, bool]) -> str:
     """The PDF: "a rubric graded by a different model from the one being tested". Claude's answers are graded by ChatGPT and the other way
-    round; when the other key is missing, by the same family (the grade records which)."""
+    round; Perplexity's by Claude (else ChatGPT); when the other key is missing, by the same family (the grade records which)."""
     other = "openai" if answered_by == "claude" else "claude"
     return other if keys.get(other) else ("claude" if keys.get("claude") else "openai")
 

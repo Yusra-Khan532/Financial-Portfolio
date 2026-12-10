@@ -70,13 +70,13 @@ export function radarAxes(s: FlowStock): RadarAxis[] {
     if (a.key === "newPositions") {
       out.push({ ...base, value: flat || oi == null ? null : clamp(FACT_RING + oi / (2 * OI_SPAN)),
         number: oi == null ? "Open interest change not known" : `Open interest ${pct(oi)} against the previous close`,
-        scale: `Centre: open interest down ${OI_SPAN}% or more · dashed ring: no change · rim: up ${OI_SPAN}% or more`,
+        scale: `Centre: open interest down ${OI_SPAN}% or more · Dashed ring: no change · Rim: up ${OI_SPAN}% or more`,
         note: flat ?? (oi == null ? noteOf(s, "oi:") ?? "The open interest change is not known yet." : null) });
     } else if (a.key === "vwapSide") {
       const g = s.vwapGapPct;
       out.push({ ...base, value: flat || g == null ? null : clamp(FACT_RING + (d * g) / (2 * VWAP_SPAN)),
         number: g == null || s.vwap == null ? "VWAP not known" : `Price ${inr(s.price)} is ${pct(g)} from VWAP ${inr(s.vwap)}`,
-        scale: `Centre: ${VWAP_SPAN}% or more on the other side of VWAP · dashed ring: at VWAP · rim: ${VWAP_SPAN}% or more ${up ? "above" : "below"} it`,
+        scale: `Centre: ${VWAP_SPAN}% or more on the other side of VWAP · Dashed ring: at VWAP · Rim: ${VWAP_SPAN}% or more ${up ? "above" : "below"} it`,
         note: flat ?? (g == null ? noteOf(s, "vwap:") ?? "VWAP is not known." : null) });
     } else if (a.key === "pastLevel") {
       const lvl = pv ? (up ? pv.r1 : pv.s1) : null;
@@ -85,18 +85,18 @@ export function radarAxes(s: FlowStock): RadarAxis[] {
         : piecewise(s.price, [[pv.s2, 1], [pv.s1, FACT_RING], [pv.p, 0.25], [pv.r1, 0]]);
       out.push({ ...base, value: v == null ? null : clamp(v),
         number: lvl == null ? "Pivot levels not known" : `Price ${inr(s.price)} is ${pct(((s.price - lvl) / lvl) * 100)} from ${up ? "R1" : "S1"} ${inr(lvl)}`,
-        scale: up ? "Centre: at or below S1 · a quarter: the pivot · dashed ring: R1 · rim: R2 or above" : "Centre: at or above R1 · a quarter: the pivot · dashed ring: S1 · rim: S2 or below",
+        scale: up ? "Centre: at or below S1 · A quarter: the pivot · Dashed ring: R1 · Rim: R2 or above" : "Centre: at or above R1 · A quarter: the pivot · Dashed ring: S1 · Rim: S2 or below",
         note: flat ?? (!pv ? noteOf(s, "pivots:") ?? "Pivot levels are not available for this stock." : null) });
     } else if (a.key === "strongOi") {
       out.push({ ...base, value: flat || oi == null ? null : clamp(Math.abs(oi) / OI_FULL),
         number: oi == null ? "Open interest change not known" : `Open interest changed ${n2(Math.abs(oi))}% (${oi >= 0 ? "up" : "down"})`,
-        scale: `Centre: no change · dashed ring: 5% · rim: ${OI_FULL}% or more, up or down`,
+        scale: `Centre: no change · Dashed ring: 5% · Rim: ${OI_FULL}% or more, up or down`,
         note: flat ?? (oi == null ? noteOf(s, "oi:") ?? "The open interest change is not known yet." : null) });
     } else {
       const along = pos == null ? null : up ? pos : 1 - pos;
       out.push({ ...base, value: flat || along == null ? null : piecewise(along, [[0, 0], [0.75, FACT_RING], [1, 1]]),
         number: pos == null ? "The day's range not known" : `Price at ${Math.round(pos * 100)}% of the day's range (low ${inr(s.low)}, high ${inr(s.high)})`,
-        scale: up ? "Centre: the day's low · dashed ring: three quarters of the way up · rim: the day's high" : "Centre: the day's high · dashed ring: three quarters of the way down · rim: the day's low",
+        scale: up ? "Centre: the day's low · Dashed ring: three quarters of the way up · Rim: the day's high" : "Centre: the day's high · Dashed ring: three quarters of the way down · Rim: the day's low",
         note: flat ?? (pos == null ? "The day's high and low are not both known yet." : null) });
     }
   }

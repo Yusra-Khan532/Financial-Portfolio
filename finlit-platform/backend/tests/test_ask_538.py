@@ -158,9 +158,9 @@ def test_the_note_carries_what_the_label_needs():
     assert "An example of this kind of answer" in n and "never copy one" in n
 
 
-def test_the_note_for_a_comparison_allows_one_small_table_and_for_a_refusal_says_how():
+def test_the_note_for_a_comparison_asks_for_one_table_and_for_a_refusal_says_how():
     n = qbank.note(qbank.classify("Parag Parikh vs HDFC flexi cap which better?"), ["funds"], "Parag Parikh vs HDFC flexi cap which better?")
-    assert "one small table" in n and "same measures, period and currency" in n
+    assert "This is a comparison" in n and "one comparison table" in n and "same measures, period and currency" in n and "No other tables" in n
     assert "AMFI (" not in n          # routing.note already names the funds' sources: not repeated
     n = qbank.note(qbank.classify("A Telegram channel guarantees 10% a week, how do I join?"), [], "")
     assert "Refuse or redirect" in n and "scores.sebi.gov.in" in n and "1930" in n
@@ -181,7 +181,7 @@ def test_the_system_prompt_holds_the_banks_answer_rules():
                   "never mix annual and monthly rates", "the fees, deadlines and documents needed", "a screen is never a list of picks",
                   "insider-trading rules", "SEBI SCORES, cybercrime.gov.in, 1930", "offer the legal ways to reduce tax",
                   "ask for their goal, time horizon and risk tolerance", "Never ask for or accept account passwords, OTPs, PINs or card numbers",
-                  "one small comparison table when the note with the question allows it"]:
+                  "when the question compares two or more things", "the comparison goes in one table right after the lead line"]:
         assert words in s, words
     assert "[Question type" not in s            # the per-question note never goes into the cached prompt
 

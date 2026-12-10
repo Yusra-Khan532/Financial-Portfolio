@@ -23,7 +23,7 @@ export function changesOf(d: AllInvestments): { direct: string[]; through: strin
 const WORD = { D: "Direct", F: "Through a fund", E: "Through an ETF" } as const;
 /** "D F E · 2.36% of everything"; a watchlist company you do not own says so. */
 export function HeldLine({ c }: { c: Company | undefined }) {
-  if (!c) return <>On your watchlist · not owned</>;
+  if (!c) return <>On your watchlist · Not owned</>;
   return (<span className="mi7-wch" aria-label={`${c.held.map((m) => WORD[m as keyof typeof WORD]).join(", ")}; ${pctOf(c.all, 2)} of everything`}>
     <span className="mi-held" aria-hidden="true">{(["D", "F", "E"] as const).map((m) => <i key={m} className={c.held.includes(m) ? "on m" + m : ""}>{m}</i>)}</span>
     <span aria-hidden="true">{pctOf(c.all, 2)} of everything</span></span>);

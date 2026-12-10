@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { mountStage, type Palette, type Scene } from "./stage";
+import { capFirst } from "../lib/dots";
 
 export type Plot3DSpec = { kind: "surface"; grid: (number | null)[][]; rowTicks: string[]; colTicks: string[]; rowTitle: string; colTitle: string; valueTitle: string; fmt: (v: number) => string; level?: number; levelName?: string; base?: [number, number] };
 
@@ -93,8 +94,8 @@ export default function Plot3D({ spec, label }: { spec: Plot3DSpec; label: strin
         label(spec.colTitle + " →", 0, 0, D / 2 + 1.0, { bold: true }); label(spec.rowTitle + " →", W / 2 + 1.9, 0, 0, { bold: true, ax: 0 });
         camera.position.set(0, 7.2, 13.5); camera.lookAt(0, 1.2, 0);
         onHit = (h) => { if (!h) return null; const q = mesh.worldToLocal(h.point.clone()), c = Math.round((q.x / W + 0.5) * (C - 1)), r = Math.round((q.z / D + 0.5) * (R - 1)), v = spec.grid[r]?.[c];
-          if (v == null) return null; const above = spec.level != null ? (v >= spec.level ? " · above today's price" : " · below today's price") : "";
-          return `${spec.rowTitle} ${spec.rowTicks[r]} · ${spec.colTitle} ${spec.colTicks[c]} → ${fmt(v)}${above}`; };
+          if (v == null) return null; const above = spec.level != null ? (v >= spec.level ? " · Above today's price" : " · Below today's price") : "";
+          return `${spec.rowTitle} ${spec.rowTicks[r]} · ${capFirst(spec.colTitle)} ${spec.colTicks[c]} → ${fmt(v)}${above}`; };
       }
 
       return {

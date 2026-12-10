@@ -23,6 +23,6 @@ describe("the fund pages' data date", () => {
     const report = readFileSync(join(process.cwd(), "src/mf/report/sectionsB.tsx"), "utf8");
     expect(report).toContain('<Row k="Data date" v={(d.navDate || d.dataDate) ? `${dateIN((d.navDate || d.dataDate)!)} (the NAV in use)` : null} />');
     expect(report).not.toContain("dateIN(d.dataDate)");
-    expect(readFileSync(join(process.cwd(), "src/pages/FundSimilar.tsx"), "utf8")).toContain("<Foot facts={d} nav={d?.navDate} />");
+    expect(readFileSync(join(process.cwd(), "src/pages/FundSimilar.tsx"), "utf8")).toContain("<Foot facts={d} nav={d?.navDate} fold />")   // tasks #593 / #627: the drop-down form;
   });
 });

@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "./api";
 import { dayText, partTone, type PartTone } from "./prismShowcase";
 import { scoreSentence, scoreText, type ScorePillar } from "./mfScore";
+import { afterDot } from "./dots";
 
 export type MfPartKey = "performance" | "risk" | "cost" | "quality";
 /** What /api/mf/score-showcase sends (backend/finlit/mfscore/api.py, score_showcase). */
@@ -27,7 +28,7 @@ export const mfPartTone = (word: string): PartTone => (word === "Strong" ? "gree
 export const fundName = (n: string) => n.replace(/\s*[-–]\s*(Direct|Regular)\b.*$/i, "").trim();
 /** The pill on the card: the category in the page's words and the plan, e.g. "Flexi Cap · Direct plan". */
 export const fundTag = (r: Pick<MfShowcaseReading, "categoryLabel" | "plan">) =>
-  [r.categoryLabel?.replace(/\s+funds?$/i, ""), r.plan ? `${r.plan} plan` : null].filter(Boolean).join(" · ");
+  [r.categoryLabel?.replace(/\s+funds?$/i, ""), r.plan ? `${r.plan} plan` : null].filter(Boolean).map(afterDot).join(" · ");
 
 /** The reading as the card draws it, or null when it lacks any figure the card shows (then the card says it cannot be shown, never a half-filled card). */
 export function mfShowcaseView(r: MfShowcaseReading | null | undefined): MfShowcaseView | null {

@@ -86,10 +86,10 @@ describe("the pairs chart", () => {
     expect(pairChart(P(12, () => 0.3)).bars).toBe(false); expect(pairChart(P(13, () => 0.3)).bars).toBe(true);
   });
   it("reads a dot and a bar in words", () => {
-    expect(pairLine("Alpha", "Beta", 0.62)).toBe("Alpha · Beta · 0.62 · closely linked, about 38% of their weekly moves in common");
+    expect(pairLine("Alpha", "Beta", 0.62)).toBe("Alpha · Beta · 0.62 · Closely linked, about 38% of their weekly moves in common");
     const c = pairChart(P(40, (i) => 0.27 + (i % 2) * 0.009));
     const s = c.slots.find((x) => x.pairs.length === 40)!;
-    expect(slotLine(s, (x) => x)).toBe("40 pairs between 0.27 and 0.29 · the closest of them: A1 · B1, 0.28");
+    expect(slotLine(s, (x) => x)).toBe("40 pairs between 0.27 and 0.29 · The closest of them: A1 · B1, 0.28");
   });
   it("bands follow file 33's cut-offs", () => { expect([0.19, 0.2, 0.39, 0.4, 0.59, 0.6].map(corrBand)).toEqual([0, 1, 1, 2, 2, 3]); });
 });

@@ -4,6 +4,7 @@
 import { Icon } from "../lib/icons";
 import { dateIN } from "../lib/format";
 import { FACT_LABELS, factKeys, factValueText, type FundFacts } from "../lib/mf";
+import { afterDot } from "../lib/dots";
 
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const listOf = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
@@ -29,7 +30,7 @@ export function FactsCard({ facts, loading, failed }: { facts?: FundFacts; loadi
                 <dd>
                   {text ? <b>{text}</b> : <span className="mf-bigna" aria-label={`No figure. ${why}`}>—</span>}
                   <small className={text ? "faint" : "mf-why"}>
-                    {text && !("unavailable" in f) ? [f.asOf ? `As of ${dateIN(f.asOf)}` : "", f.source || ""].filter(Boolean).join(" · ") : why}
+                    {text && !("unavailable" in f) ? [f.asOf ? `As of ${dateIN(f.asOf)}` : "", f.source || ""].filter(Boolean).map(afterDot).join(" · ") : why}
                   </small>
                   {text && !("unavailable" in f) && f.note ? <small className="faint">{f.note}</small> : null}
                 </dd>

@@ -3,6 +3,7 @@
 import { COMBINED, PLANS } from "../landing/goliveData.js";
 import type { PlanKey } from "./auth";
 import { SHOW_PRICES } from "./config";
+import { capFirst } from "./dots";
 
 export type PlanOffer = { key: PlanKey; name: string; yearly: number; monthly: number };
 
@@ -33,5 +34,5 @@ export const rupees = (n: number): string => "₹" + Math.round(n).toLocaleStrin
  *  while it is off, the yearly and monthly price (as before) when it is on. Free is always free. */
 export function offerPriceText(o: PlanOffer): string {
   if (!o.yearly) return "Free, no card needed";
-  return SHOW_PRICES ? `${rupees(o.yearly)} a year · ${rupees(o.monthly)} a month` : "Launching soon";
+  return SHOW_PRICES ? `${rupees(o.yearly)} a year · ${capFirst(rupees(o.monthly))} a month` : "Launching soon";
 }

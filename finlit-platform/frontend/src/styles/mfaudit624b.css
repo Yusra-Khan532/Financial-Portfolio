@@ -1,0 +1,25 @@
+/* Task #624 (the Mutual funds QA audit, part 2). */
+/* MF-15: an inverted return range is marked and explained under its boxes; the filters' "Clear" link keeps its place while nothing is set */
+.mf-range.is-bad input { border-color: var(--loss); }
+.mf-range .mf-range-err { flex-basis: 100%; margin: 2px 0 0; color: var(--loss); font-size: var(--fs-12); text-transform: none; letter-spacing: 0; }
+.mf-linkbtn[data-idle] { visibility: hidden; }
+/* MF-35: SIP Pulse's first loading box carries the loader and "Loading SIP data…" in its middle */
+.skeleton.spl-wait { display: grid; place-items: center; color: var(--muted); font-size: var(--fs-14); }
+/* MF-21: the "At a glance" points fill their row: a point alone, or the last one or two, takes the row's whole width instead of a third of it */
+@media (min-width: 721px) {   /* the report's phone layout (one point a row) starts at 720px */
+  .msr .msr-glance { display: flex; flex-wrap: wrap; }
+  .msr .msr-glance > button { flex: 1 1 calc((100% - 24px) / 3); min-width: 0; }
+}
+/* MF-13: a score part's note (P, R, C or Q) opens beside the four letters, inside its own row, instead of under them over the next fund's score; the
+   site's popover look at 13px (it was 12px bold). On a phone, where there is no room beside the letters, it stays under them. */
+@media (min-width: 561px) {
+  :root .mfs-cell .mfs-tip-below .mfs-part[data-tip]:hover::after, :root .mfs-cell .mfs-tip-below .mfs-part[data-tip]:focus::after {
+    left: calc(100% + 8px); top: 50%; transform: translateY(-50%); max-width: 220px; text-align: left; padding: 8px 12px;
+    font: 500 var(--fs-13)/1.4 var(--sans);
+  }
+}
+/* MF-17: each chip in the compare bar has its own remove button */
+.mf-cmpbar .mf-cmpbar-n li { display: inline-flex; align-items: center; gap: 6px; }
+.mf-cmpbar .mf-cmpbar-x { display: inline-grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: var(--r-ctl); background: none; color: inherit; font-size: var(--fs-16); line-height: 1; cursor: pointer; opacity: .75; }
+.mf-cmpbar .mf-cmpbar-x:hover, .mf-cmpbar .mf-cmpbar-x:focus-visible { opacity: 1; background: color-mix(in srgb, currentColor 14%, transparent); }
+.mf-cmpbar .mf-cmpbar-n a { color: inherit; }

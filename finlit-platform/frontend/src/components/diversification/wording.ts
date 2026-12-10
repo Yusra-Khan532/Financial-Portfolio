@@ -1,6 +1,7 @@
 // Every sentence of the Diversification card is built here, so one test can scan them all. The card DESCRIBES how a list of stocks has moved; it never
 // advises and never refers to anyone's money. Every weighted figure carries its basis ("if equal amounts" or "if sized by company value").
 import type { AsOf, Diversification, Excluded, Horizon, Pair, TiltPart } from "./types";
+import { afterDot, capFirst } from "../../lib/dots";
 
 export const MINUS = "−";
 export const ARROW = "→";
@@ -11,7 +12,7 @@ export const SCORE_FORMULA = "Score = 60% co-movement + 40% sector spread.";
 export const NEEDS_THREE = "The score needs at least 3 stocks with a year of prices";
 export const NEEDS_THREE_NOTE = "Co-movement needs at least 3 stocks with a year of prices, so only the spread by count is shown.";
 export const SCORE_ALWAYS_WEEKLY = "The score always uses weekly returns.";
-export const HORIZONS: { id: Horizon; label: string }[] = [{ id: "weekly", label: "Weekly · 3 years" }, { id: "monthly", label: "Monthly · 5 years" }, { id: "yearly", label: "Yearly · indicative" }];
+export const HORIZONS: { id: Horizon; label: string }[] = [{ id: "weekly", label: "Weekly · 3 years" }, { id: "monthly", label: "Monthly · 5 years" }, { id: "yearly", label: "Yearly · Indicative" }];
 export const BANDS = [{ from: 0, to: 39, label: "Concentrated" }, { from: 40, to: 59, label: "Somewhat concentrated" }, { from: 60, to: 79, label: "Fairly spread" }, { from: 80, to: 100, label: "Widely spread" }];
 export const SIDE_NOTE = "Based only on the names in your list. FinLit does not ask for amounts, so figures that need amounts show two neutral cases: equal amounts, or amounts sized by company value.";
 
@@ -69,13 +70,13 @@ export function spreadSentence(d: Diversification): string {
 }
 export function sizeLine(d: Diversification): string {
   const z = d.spread.size;
-  const base = `Size: ${z.Large} large ${z.Large === 1 ? "cap" : "caps"} · ${z.Mid} mid · ${z.Small} small · ${z.Micro ?? 0} micro`;
-  return d.spread.sizeUnknown.length ? `${base} · ${d.spread.sizeUnknown.length} size not known yet` : base;
+  const base = `Size: ${z.Large} large ${z.Large === 1 ? "cap" : "caps"} · ${capFirst(z.Mid)} mid · ${capFirst(z.Small)} small · ${capFirst(z.Micro ?? 0)} micro`;
+  return d.spread.sizeUnknown.length ? `${base} · ${capFirst(d.spread.sizeUnknown.length)} size not known yet` : base;
 }
 export function groupLine(d: Diversification): string {
   const g = d.spread.groups;
   if (!g.length) return "Business groups: no business group has more than one of these stocks.";
-  return "Business groups: " + g.map((x) => `${x.name} ${x.symbols.length} (${x.symbols.map((s) => nameOf(d, s)).join(", ")})`).join(" · ");
+  return "Business groups: " + g.map((x) => `${x.name} ${x.symbols.length} (${x.symbols.map((s) => nameOf(d, s)).join(", ")})`).map(afterDot).join(" · ");
 }
 export const unclassifiedNote = (d: Diversification) => (d.spread.unclassified.length ? `${plural(d.spread.unclassified.length, "stock has", "stocks have")} no sector label yet (${d.spread.unclassified.join(", ")}); they are counted together as one group named "Not classified".` : "");
 export const clusterIntro = "Stocks whose weekly returns have an average correlation of 0.5 or more with each other.";
@@ -132,7 +133,7 @@ export function excludedNotes(d: Diversification): string[] {
 /** A plain-text summary a reader can copy. Built only from the sentences above. */
 export function summaryText(d: Diversification, h: Horizon): string {
   if (!d.score || !d.headline) return `${NEEDS_THREE_NOTE}\n${spreadSentence(d)}`;
-  const lines = [`Diversification score ${d.score.value} · ${d.score.band}. Co-movement ${d.score.coMovement} · Sector spread ${d.score.sectorSpread}.`, NOT_SAFETY, headlineSentence(d), `Average correlation between pairs: ${corr(d.headline.avgCorrelation)}.`];
+  const lines = [`Diversification score ${d.score.value} · ${capFirst(d.score.band)}. Co-movement ${d.score.coMovement} · Sector spread ${d.score.sectorSpread}.`, NOT_SAFETY, headlineSentence(d), `Average correlation between pairs: ${corr(d.headline.avgCorrelation)}.`];
   if (d.market) lines.push(`Market sensitivity (beta to NIFTY 50): ${num(d.market.betaEqual)} (${BASIS_EQUAL}).`);
   lines.push(spreadSentence(d), ...(d.clusters || []).map((c) => `${listNames(c.symbols.map((s) => nameOf(d, s)))} tend to move together (average correlation ${corr(c.avgCorrelation)}).`), methodLine(d.asOf, h));
   return lines.filter(Boolean).join("\n");

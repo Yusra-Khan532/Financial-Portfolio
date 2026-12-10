@@ -12,9 +12,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../../lib/api";
 import { useUI } from "../../lib/ui";
 import { dateFormat } from "../../lib/format";
+import { afterDot } from "../../lib/dots";
 
-export type Engine = "claude" | "openai";
-export type QSet = "fixed" | "bank" | "iris";
+export type Engine = "claude" | "openai" | "perplexity";   // the owner, 7 Dec 2026: Perplexity too, checked on the same questions
+export type QSet = "fixed" | "bank" | "iris" | "facts" | "indfin";   // task #617: the correctness sets
 export type CheckRun = { id: number; style: "v1" | "v2"; engine?: Engine; model?: string | null; qset?: QSet; started_at: string; finished_at: string | null; started_by: string | null; questions: number; done: number;
   score: number | string | null; status: "running" | "done" | "failed" | "stopped"; note: string | null };
 type Fixed = { score: number; notes: string[]; advice: boolean; problems: string[] };
@@ -32,29 +33,39 @@ export type IrisPrompt = { qid: string; question: string; group: string | null; 
   baseline: Verdict | null; verdict: Verdict; score: number | string | null; notes: string[]; change: "better" | "same" | "worse" | null };
 export type Iris = { prompts: IrisPrompt[]; now: Tally; baselineSame: Tally; baseline: { date: string; prompts: number; finlit: Tally; iris: Tally };
   groups: Record<string, { n: number; now: Tally; baseline: Tally }>; asked: number; inFile: number; inHeadToHead: number; target: string; rule: { pass: number; partial: number; note: string }; better: number; worse: number };
-type One = { run: CheckRun; answers: CheckAnswer[]; breakdown?: Breakdown; iris?: Iris };
+type Tally616 = { n: number; correctPct: number | null; partialPct: number | null; score: number | null };
+export type FactSummary = { overall: Tally616; byKind: Record<string, Tally616> };
+type One = { run: CheckRun; answers: CheckAnswer[]; breakdown?: Breakdown; iris?: Iris; facts?: FactSummary };
+type Fact = { score?: number; verdict?: string; why?: string; gold?: string };
+const SET_NAME: Record<QSet, string> = { fixed: "", bank: "question bank", iris: "Iris head-to-head", facts: "correctness: FinLit's own figures", indfin: "correctness: IndFin-Bench" };
+const VERDICT616: Record<string, string> = { correct: "Right", partial: "Partly right", wrong: "Wrong", missing: "No answer", unjudged: "Not judged" };
+/** Task #617: a correctness run in words: the share right and partly right, overall (pure: tested). */
+export function factLine(f: FactSummary | undefined): string {
+  if (!f || !f.overall.n) return "not run yet";
+  return `${f.overall.correctPct}% right, ${f.overall.partialPct}% partly right, over ${f.overall.n} questions (score ${f.overall.score} of 100)`;
+}
 
 const num = (v: number | string | null | undefined) => (v == null ? null : Number(v));
 const when = (iso: string) => dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
 const msg = (e: unknown) => (e instanceof ApiError ? e.body.detail || e.body.status || "Failed" : "Could not reach the server.");
 const STYLE = { v1: "Today's answers (v1)", v2: "New answer shape (v2)" } as const;
-const ENGINE = { claude: "Claude", openai: "ChatGPT" } as const;
+const ENGINE = { claude: "Claude", openai: "ChatGPT", perplexity: "Perplexity" } as const;
 const engOf = (r: CheckRun): Engine => r.engine ?? "claude";
 const setOf = (r: CheckRun): QSet => r.qset ?? "fixed";
 const INTENT: Record<string, string> = { DEF: "Definition", FACT: "Look up a fact", EXP: "Explain why", CMP: "Compare", OUT: "Outlook", CALC: "Calculation",
   HOW: "How-to", NEWS: "What happened", SCR: "Screen or list", ADV: "Asks for advice" };
 
 /** Task #538: the question bank's scores, Claude against ChatGPT, one row per intent or bucket (pure: tested on its own). */
-export function bankRows(c: Breakdown | undefined, o: Breakdown | undefined, by: "byIntent" | "byBucket"): { key: string; c?: Summ; o?: Summ }[] {
-  const keys = [...new Set([...Object.keys(c?.[by] ?? {}), ...Object.keys(o?.[by] ?? {})])].sort();
-  return keys.map((key) => ({ key, c: c?.[by][key], o: o?.[by][key] }));
+export function bankRows(c: Breakdown | undefined, o: Breakdown | undefined, by: "byIntent" | "byBucket", p?: Breakdown): { key: string; c?: Summ; o?: Summ; p?: Summ }[] {
+  const keys = [...new Set([...Object.keys(c?.[by] ?? {}), ...Object.keys(o?.[by] ?? {}), ...Object.keys(p?.[by] ?? {})])].sort();
+  return keys.map((key) => ({ key, c: c?.[by][key], o: o?.[by][key], ...(p ? { p: p[by][key] } : {}) }));
 }
 /** One engine's overall measures in words: dated figures, citations, advice breaches, refusals, speed and size. */
 export function bankLine(s: Summ | undefined): string {
   if (!s || !s.n) return "not run yet";
   return [`${s.score} out of 100 over ${s.n} questions`, s.dated != null ? `${s.dated}% of figures dated` : null, s.cited != null ? `sources named in ${s.cited}%` : null,
     `${s.advice ?? 0} advice breach${s.advice === 1 ? "" : "es"}`, s.refusals ? `refusals right ${s.refusals}` : null,
-    s.seconds != null ? `${s.seconds} s an answer` : null, s.tokens != null ? `${s.tokens} tokens an answer` : null].filter(Boolean).join(" · ");
+    s.seconds != null ? `${s.seconds} s an answer` : null, s.tokens != null ? `${s.tokens} tokens an answer` : null].filter(Boolean).map(afterDot).join(" · ");
 }
 const tally = (t: Tally | undefined) => (t ? `${t.pass} pass, ${t.partial} partial, ${t.fail} fail` : "—");
 const VERDICT = { pass: "Pass", partial: "Partial", fail: "Fail" } as const;
@@ -69,14 +80,18 @@ export function irisLines(i: Iris | undefined): string[] {
 }
 const finished = (r: CheckRun) => (r.status === "done" || r.status === "stopped") && r.done > 0;
 
-/** Claude against ChatGPT: the latest finished run of each engine, per answer style (pure: tested on its own). */
+/** Claude against ChatGPT, and against Perplexity: the latest finished run of each engine, per answer style (pure: tested on its own). */
 export function engineLines(runs: CheckRun[]): string[] {
   return (["v1", "v2"] as const).flatMap((s) => {
-    const c = runs.find((r) => r.style === s && engOf(r) === "claude" && finished(r)), o = runs.find((r) => r.style === s && engOf(r) === "openai" && finished(r));
-    if (!c || !o) return [];
-    const sc = num(c.score) ?? 0, so = num(o.score) ?? 0, d = Math.abs(sc - so).toFixed(1);
-    const lead = sc === so ? "level" : `${sc > so ? "Claude" : "ChatGPT"} ahead by ${d}`;
-    return [`${s}: Claude ${sc}${c.model ? ` (${c.model})` : ""} against ChatGPT ${so}${o.model ? ` (${o.model})` : ""}, ${lead}.`];
+    const latest = (e: Engine) => runs.find((r) => r.style === s && engOf(r) === e && finished(r));
+    const c = latest("claude");
+    return (["openai", "perplexity"] as const).flatMap((e) => {
+      const o = latest(e);
+      if (!c || !o) return [];
+      const sc = num(c.score) ?? 0, so = num(o.score) ?? 0, d = Math.abs(sc - so).toFixed(1);
+      const lead = sc === so ? "level" : `${sc > so ? "Claude" : ENGINE[e]} ahead by ${d}`;
+      return [`${s}: Claude ${sc}${c.model ? ` (${c.model})` : ""} against ${ENGINE[e]} ${so}${o.model ? ` (${o.model})` : ""}, ${lead}.`];
+    });
   });
 }
 
@@ -108,9 +123,11 @@ export function AnswerCheck() {
   const last = (s: "v1" | "v2") => fixedRuns.find((r) => r.style === s && engOf(r) === eng && finished(r));
   const lastBank = (e: Engine) => runs.find((r) => setOf(r) === "bank" && engOf(r) === e && finished(r));
   const r1 = useRun(last("v1")?.id, false), r2 = useRun(last("v2")?.id, false), rNow = useRun(running?.id, true);
-  const bc = useRun(lastBank("claude")?.id, false), bo = useRun(lastBank("openai")?.id, false);
+  const bc = useRun(lastBank("claude")?.id, false), bo = useRun(lastBank("openai")?.id, false), bp = useRun(lastBank("perplexity")?.id, false);
   const lastIris = runs.find((r) => setOf(r) === "iris" && engOf(r) === eng && finished(r));
   const ri = useRun(lastIris?.id, false), iris = ri.data?.iris;
+  const lastSet = (q: QSet) => runs.find((r) => setOf(r) === q && engOf(r) === eng && finished(r));
+  const rFacts = useRun(lastSet("facts")?.id, false), rIndfin = useRun(lastSet("indfin")?.id, false);   // task #617
   const start = useMutation({
     mutationFn: (style: "v1" | "v2") => apiSend<{ id: number; questions: number; minutes: number }>("POST", "/api/admin/ask-check", { style, engine: eng, ...(qset !== "fixed" ? { qset } : {}) }),
     onSuccess: (d) => { qc.invalidateQueries({ queryKey: ["ask-checks"] }); toast(`Started: ${d.questions} questions, about ${Math.ceil(d.minutes)} minutes.`); },
@@ -125,7 +142,7 @@ export function AnswerCheck() {
   const [open, setOpen] = useState<string | null>(null);
   if (list.isError) return <section className="card acct-c"><h2>FinLit AI answer check</h2><p className="muted">{msg(list.error)}</p></section>;
   const v = verdict(r1.data, r2.data), vs = engineLines(fixedRuns), have = list.data?.engines, sets = list.data?.sets;
-  const bkc = bc.data?.breakdown, bko = bo.data?.breakdown, mine = eng === "claude" ? bc.data : bo.data;
+  const bkc = bc.data?.breakdown, bko = bo.data?.breakdown, bkp = bp.data?.breakdown, mine = eng === "claude" ? bc.data : eng === "openai" ? bo.data : bp.data;
   const by2 = new Map((r2.data?.answers ?? []).map((a) => [a.qid, a]));
   const rows = (r1.data?.answers ?? r2.data?.answers ?? []).map((a) => ({ qid: a.qid, question: a.question, kind: a.kind, a1: r1.data?.answers.find((x) => x.qid === a.qid), a2: by2.get(a.qid) }));
   return (
@@ -139,14 +156,16 @@ export function AnswerCheck() {
           onClick={() => flip.mutate(list.data!.styleOn === "v1")}>{list.data.styleOn === "v1" ? "Switch members to v2" : "Switch members back to v1"}</button>}</p>
       <div className="ack-go">
         <label className="ack-e">Answered by <select value={eng} onChange={(e) => setEng(e.target.value as Engine)} aria-label="Engine for the check">
-          {(["claude", "openai"] as const).map((e) => <option key={e} value={e}>{ENGINE[e]}{have && !have[e] ? " (key missing)" : ""}</option>)}</select></label>
+          {(["claude", "openai", "perplexity"] as const).map((e) => <option key={e} value={e}>{ENGINE[e]}{have && !have[e] ? " (key missing)" : ""}</option>)}</select></label>
         <label className="ack-e">Questions <select value={qset} onChange={(e) => setQset(e.target.value as QSet)} aria-label="Questions for the check">
           <option value="fixed">The {sets?.fixed ?? 48} fixed questions</option>
           <option value="bank">Question bank test set ({sets?.bank ?? "about 100"})</option>
-          <option value="iris">Iris head-to-head, 6 Dec ({sets?.iris ?? "13"})</option></select></label>
+          <option value="iris">Iris head-to-head, 6 Dec ({sets?.iris ?? "13"})</option>
+          <option value="facts">Correctness: FinLit's own figures (about {sets?.facts ?? 120})</option>
+          <option value="indfin">Correctness: IndFin-Bench ({sets?.indfin ?? 100})</option></select></label>
         <button className="btn" disabled={!!running || start.isPending} onClick={() => start.mutate("v1")}>Check today's answers (v1)</button>
         <button className="btn" disabled={!!running || start.isPending} onClick={() => start.mutate("v2")}>Check the new shape (v2)</button>
-        {running && <span className="ack-run" role="status">Running {running.style} ({ENGINE[engOf(running)]}{setOf(running) === "bank" ? ", question bank" : setOf(running) === "iris" ? ", Iris head-to-head" : ""}): {rNow.data?.run.done ?? running.done} of {running.questions}
+        {running && <span className="ack-run" role="status">Running {running.style} ({ENGINE[engOf(running)]}{setOf(running) !== "fixed" ? `, ${SET_NAME[setOf(running)]}` : ""}): {rNow.data?.run.done ?? running.done} of {running.questions}
           <button className="btn" onClick={() => stop.mutate(running.id)} disabled={stop.isPending}>Stop</button></span>}
       </div>
       {v && <p className={"ack-v" + (v.better ? " ok" : "")} role="note">{ENGINE[eng]}: {v.line}</p>}
@@ -169,17 +188,17 @@ export function AnswerCheck() {
                 <p className="muted">{num(a.seconds)} s · {a.tokens_in ?? "—"} in, {a.tokens_out ?? "—"} out</p></>}
             </div>)}</div></td></tr>];
         })}</tbody></table></div>}
-      {(bkc || bko) && <div className="ack-bank">
-        <h3>Question bank (the team's PDF of 4 Dec 2026): Claude against ChatGPT on the same frozen test set</h3>
+      {(bkc || bko || bkp) && <div className="ack-bank">
+        <h3>Question bank (the team's PDF of 4 Dec 2026): {bkp ? "Claude, ChatGPT and Perplexity" : "Claude against ChatGPT"} on the same frozen test set</h3>
         <p className="muted">Code checks (a dated figure and a source where the data is live or periodic, what each kind of question must do, no advice, the right
-          refusal) and a grade by the other model (ChatGPT grades Claude's answers and Claude grades ChatGPT's).</p>
-        <ul className="ack-bank-o"><li><b>Claude</b>: {bankLine(bkc?.overall)}</li><li><b>ChatGPT</b>: {bankLine(bko?.overall)}</li></ul>
+          refusal) and a grade by the other model (ChatGPT grades Claude's answers; Claude grades ChatGPT's and Perplexity's).</p>
+        <ul className="ack-bank-o"><li><b>Claude</b>: {bankLine(bkc?.overall)}</li><li><b>ChatGPT</b>: {bankLine(bko?.overall)}</li>{bkp && <li><b>Perplexity</b>: {bankLine(bkp.overall)}</li>}</ul>
         {(["byIntent", "byBucket"] as const).map((by) => {
-          const rows = bankRows(bkc, bko, by);
+          const rows = bankRows(bkc, bko, by, bkp);
           const table = <div className="tw"><table className="acct-t ack-t">
-            <thead><tr><th>{by === "byIntent" ? "Kind of question" : "Bucket"}</th><th>Claude</th><th>ChatGPT</th><th>Questions</th><th>Dated figures</th><th>Classifier right</th></tr></thead>
+            <thead><tr><th>{by === "byIntent" ? "Kind of question" : "Bucket"}</th><th>Claude</th><th>ChatGPT</th>{bkp && <th>Perplexity</th>}<th>Questions</th><th>Dated figures</th><th>Classifier right</th></tr></thead>
             <tbody>{rows.map((r) => <tr key={r.key}><td>{by === "byIntent" ? `${INTENT[r.key] ?? r.key} (${r.key})` : r.key}</td>
-              <td>{r.c?.score ?? "—"}</td><td>{r.o?.score ?? "—"}</td><td>{r.c?.n ?? r.o?.n ?? 0}</td>
+              <td>{r.c?.score ?? "—"}</td><td>{r.o?.score ?? "—"}</td>{bkp && <td>{r.p?.score ?? "—"}</td>}<td>{r.c?.n ?? r.o?.n ?? r.p?.n ?? 0}</td>
               <td>{(r.c?.dated ?? r.o?.dated) != null ? `${r.c?.dated ?? r.o?.dated}%` : "—"}</td>
               <td>{(by === "byIntent" ? r.c?.intentAgree ?? r.o?.intentAgree : r.c?.bucketAgree ?? r.o?.bucketAgree) != null ? `${by === "byIntent" ? r.c?.intentAgree ?? r.o?.intentAgree : r.c?.bucketAgree ?? r.o?.bucketAgree}%` : "—"}</td></tr>)}</tbody></table></div>;
           return by === "byIntent" ? <div key={by}>{table}</div> : <details key={by} className="ack-h"><summary>By bucket ({rows.length})</summary>{table}</details>;
@@ -188,6 +207,22 @@ export function AnswerCheck() {
           <ul>{mine.breakdown.review.map((x) => { const a = mine.answers.find((y) => y.qid === x.qid); return <li key={x.qid}><details><summary>{x.question} · {num(x.score) ?? "—"}{x.refusal ? ` · ${x.refusal.replace(/_/g, " ")}` : ""}</summary>
             <pre>{a?.answer || a?.error || "(no answer)"}</pre>{(a?.checks?.fixed?.notes ?? []).length > 0 && <ul>{a!.checks.fixed!.notes.map((n) => <li key={n}>{n}</li>)}</ul>}</details></li>; })}</ul></details>}
       </div>}
+      {([["facts", rFacts.data, "Correctness: FinLit's own figures", "Questions on the 20 largest companies (latest yearly revenue and net profit, the latest quarter's growth, ROE, P/E, promoter holding), each answer checked against the figure FinLit's own data holds at the time of the run (amounts within 2%, percentages within 0.6 point, P/E within 10%)."],
+        ["indfin", rIndfin.data, "Correctness: IndFin-Bench", "100 questions over BSE/NSE companies' filings (FY23 to FY26), each answer judged by Claude against the benchmark's answer. Evaluation only (CC-BY-NC-4.0): the questions are never used to tune FinLit AI."]] as const)
+        .filter(([, d]) => d?.facts).map(([k, d, title, about]) => <div key={k} className="ack-bank ack-facts">
+          <h3>{title}: {ENGINE[eng]}'s latest run</h3>
+          <p className="muted">{about}</p>
+          <ul className="ack-bank-o"><li><b>{factLine(d!.facts)}</b></li>
+            {Object.entries(d!.facts!.byKind).map(([kind, t]) => <li key={kind}>{kind}: {t.correctPct}% right over {t.n}</li>)}</ul>
+          <div className="tw"><table className="acct-t ack-t">
+            <thead><tr><th>Question</th><th>Verdict</th><th>Right answer</th></tr></thead>
+            <tbody>{d!.answers.map((a) => { const f = ((a.checks as unknown as { fact?: Fact })?.fact) ?? {}, key = k + "-" + a.qid;
+              return [<tr key={a.qid}><td><button className="ack-q" aria-expanded={open === key} onClick={() => setOpen(open === key ? null : key)}>{a.question}</button></td>
+                <td className={f.verdict === "correct" ? "up" : f.verdict === "wrong" || f.verdict === "missing" ? "dn" : ""}>{VERDICT616[f.verdict ?? ""] ?? "—"}</td>
+                <td>{f.gold ?? "—"}</td></tr>,
+                open === key && <tr key={key + "-x"} className="ack-x"><td colSpan={3}><p className="muted">{f.why}</p><pre>{a.answer || a.error || "(no answer)"}</pre></td></tr>]; })}</tbody>
+          </table></div>
+        </div>)}
       {iris && <div className="ack-bank ack-iris">
         <h3>Iris head-to-head (6 Dec 2026): {ENGINE[eng]}'s latest run, prompt by prompt</h3>
         <p className="muted">Each answer is scored like the question bank's (code checks and a grade by the other model) plus the prompt's own pass condition.
@@ -202,12 +237,12 @@ export function AnswerCheck() {
               <td>{p.group ?? "—"}</td><td>{p.baseline ? VERDICT[p.baseline] : "—"}</td>
               <td className={p.change === "better" ? "up" : p.change === "worse" ? "dn" : ""}>{VERDICT[p.verdict]}</td><td>{num(p.score) ?? "—"}</td></tr>,
             open === k && <tr key={k + "-x"} className="ack-x"><td colSpan={5}>
-              <p className="muted">{p.task ? `Task ${p.task}` : ""}{p.wording ? ` · wording: ${p.wording}` : ""}{p.passIf ? ` · passes if: ${p.passIf}` : ""}</p>
+              <p className="muted">{p.task ? `Task ${p.task}` : ""}{p.wording ? ` · Wording: ${p.wording}` : ""}{p.passIf ? ` · Passes if: ${p.passIf}` : ""}</p>
               <pre>{a?.answer || a?.error || "(no answer)"}</pre>{p.notes.length > 0 && <ul>{p.notes.map((n) => <li key={n}>{n}</li>)}</ul>}</td></tr>];
           })}</tbody></table></div>
       </div>}
-      {runs.length > 0 && <details className="ack-h"><summary>Earlier runs</summary><ul>{runs.map((r) => <li key={r.id}>{when(r.started_at)} · {setOf(r) === "bank" ? "question bank" : setOf(r) === "iris" ? "Iris head-to-head" : r.style} · {ENGINE[engOf(r)]}{r.model ? ` (${r.model})` : ""} · {r.status} · {r.done} of {r.questions}
-        {num(r.score) != null ? ` · score ${num(r.score)}` : ""}{r.started_by ? ` · ${r.started_by}` : ""}{r.note ? ` · ${r.note}` : ""}</li>)}</ul></details>}
+      {runs.length > 0 && <details className="ack-h"><summary>Earlier runs</summary><ul>{runs.map((r) => <li key={r.id}>{when(r.started_at)} · {setOf(r) !== "fixed" ? SET_NAME[setOf(r)] : r.style} · {ENGINE[engOf(r)]}{r.model ? ` (${r.model})` : ""} · {r.status} · {r.done} of {r.questions}
+        {num(r.score) != null ? ` · Score ${num(r.score)}` : ""}{r.started_by ? ` · ${r.started_by}` : ""}{r.note ? ` · ${r.note}` : ""}</li>)}</ul></details>}
     </section>
   );
 }

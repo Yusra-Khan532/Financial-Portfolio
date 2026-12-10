@@ -1,6 +1,6 @@
 import { AdminViewStrip } from "./AdminViewSwitch";
 import { ExtensionBanner } from "./ExtensionBanner";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";   // task #624 (MF-04): Suspense, so a page that is still loading waits inside the header and menus
 import { initDepth } from "../lib/depth";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { Link, Outlet, useLocation } from "react-router";
@@ -12,6 +12,8 @@ import { useWarmMyCompanies } from "../lib/mycompanies";
 import { AccountNotice, AlertToasts } from "./Notifications";
 import { AssistantLauncher } from "./AssistantLauncher";
 import { PageFaqs } from "./PageFaqs";
+import { PageLoading } from "./LogoLoader";
+import { PageDisclaimer } from "./PageDisclaimer";   // tasks #593 / #627: the Disclaimer drop-down under every feature page
 import { LogoCredit } from "./CoLogo";
 import { EnquiryProvider, useEnquiry } from "./Enquiry";
 import { InfoProvider } from "./Info";
@@ -54,7 +56,7 @@ function SlimFooter() {
     <footer className="band foot-slim">
       <div className="wrap">
         <div className="fslim">
-          <div><FootLogo small /><h2>Follow the numbers, not the noise.</h2></div>
+          <div><FootLogo small /><h2>Follow the numbers, not the noise</h2></div>
           <SocialFollow />
         </div>
         <div className="fslim-nav">
@@ -78,7 +80,7 @@ function Footer() {
     <footer className="band">
       <div className="wrap">
         <div className="fcta">
-          <div><FootLogo /><h2>Follow the numbers, not the noise.</h2>{!user && <p>Open a free account to follow stocks, set alerts and read the research reports we have built so far.</p>}</div>
+          <div><FootLogo /><h2>Follow the numbers, not the noise</h2>{!user && <p>Open a free account to follow stocks, set alerts and read the research reports we have built so far.</p>}</div>
           <div className="cta-row">{!user && <Link className="btn primary" to="/login?mode=signup">Create free account</Link>}<button className="btn" onClick={() => enquire()}>Talk to the team</button><HelpActions className="btn foot-help" /></div>
         </div>
         <div className="fcols fcols5">
@@ -137,12 +139,12 @@ export function Layout() {
     <InfoProvider>
       <EnquiryProvider>
         <a className="skip" href="#main">Skip to content</a>
-        {DEMO && <div className="demo-bar" role="note"><b>Demo preview</b> · saved sample data, no servers. Forms are not sent. The live site loads every stock.</div>}
+        {DEMO && <div className="demo-bar" role="note"><b>Demo preview</b> · Saved sample data, no servers. Forms are not sent. The live site loads every stock.</div>}
         {showsTape(loc.pathname) && <Tape />}
         <SiteHeader onSearch={() => openSearch("all")} />
         {!bare && <ExtensionBanner />}
         <AdminViewStrip />
-        <main id="main">{!bare && <HubChips />}{!onAuth && <AccountNotice />}<ErrorBoundary key={loc.pathname}><Outlet /></ErrorBoundary><PageFaqs /></main>
+        <main id="main">{!bare && <HubChips />}{!onAuth && <AccountNotice />}<ErrorBoundary key={loc.pathname}><Suspense fallback={<PageLoading label="Loading the page" />}><Outlet /></Suspense></ErrorBoundary><PageDisclaimer /><PageFaqs /></main>
         {!bare && <Footer />}
         <SearchPalette open={search} onClose={() => setSearch(false)} tab={searchTab.tab} req={searchTab.n} />
         <AlertToasts />

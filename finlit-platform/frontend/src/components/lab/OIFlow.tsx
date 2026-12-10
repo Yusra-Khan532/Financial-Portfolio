@@ -8,6 +8,7 @@ import { WINDOW_NAME, flowLine, getOIFlow, heatMax, windowNote, type FlowStrike,
 import { useTip } from "./FlowTips";
 import { ChartZoom } from "../ChartZoom";
 import { dateFormat } from "../../lib/format";
+import { capFirst } from "../../lib/dots";
 
 const shortDay = (iso?: string) => (iso ? dateFormat({ day: "numeric", month: "short" }).format(new Date(iso.slice(0, 10) + "T00:00:00")) : "—");
 const signed = (v: number | null | undefined) => (v == null ? "—" : `${v > 0 ? "+" : ""}${compact(v)}`);
@@ -18,7 +19,7 @@ function StrikeFlowPop({ r, f }: { r: FlowStrike; f: Flow }) {
   const line = (name: string, v: number | null) => <div><dt>{name}</dt><dd className={tone(v)}>{signed(v)}</dd></div>;
   return (
     <>
-      <header className="oflow-pop-h"><div><b>{f.underlying} {strikeText(r.strike)}</b><small>{r.atm ? "At the money · " : ""}expiry {shortDay(f.expiry)} · {f.asOf} IST</small></div></header>
+      <header className="oflow-pop-h"><div><b>{f.underlying} {strikeText(r.strike)}</b><small>{r.atm ? "At the money · " : ""}expiry {shortDay(f.expiry)} · {capFirst(f.asOf)} IST</small></div></header>
       <div className="opul-pop2">
         {(["pe", "ce"] as const).map((s) => (
           <div key={s}><b>{s === "pe" ? "Put" : "Call"} OI {compact(r[s].oi)}</b>
@@ -125,10 +126,10 @@ export function OIFlow({ u }: { u: string }) {
       {q.isError && <div className="formerr" role="alert">OI Flow could not be read right now. It refreshes by itself; try again in a minute.</div>}
       {f && !f.available && <p className="muted oflow-note">{f.detail}</p>}
       {f?.available && <>
-        <p className="muted oiflw-meta">{f.today ? (f.marketOpen ? "Live" : "Today") : `Last session (${f.session})`} · expiry {f.expiry} · {f.snapshots} snapshots from {f.firstAt} to {f.asOf} IST · {windowNote(f, w)}</p>
+        <p className="muted oiflw-meta">{f.today ? (f.marketOpen ? "Live" : "Today") : `Last session (${f.session})`} · Expiry {f.expiry} · {f.snapshots} snapshots from {f.firstAt} to {f.asOf} IST · {capFirst(windowNote(f, w))}</p>
         <div className="oiflw-grid">
           <div className="oiflw-main"><ChartZoom label={`${f.underlying} OI Flow by strike`}><FlowBars f={f} w={w} /></ChartZoom>
-            <p className="muted opul-legend"><i className="sw pe" /> put · <i className="sw ce" /> call · solid: OI added · outlined: OI closed</p></div>
+            <p className="muted opul-legend"><i className="sw pe" /> put · <i className="sw ce" /> call · Solid: OI added · Outlined: OI closed</p></div>
           <aside className="oiflw-side">
             {(["ce", "pe"] as const).map((s) => (
               <div key={s} className="opul-movers">

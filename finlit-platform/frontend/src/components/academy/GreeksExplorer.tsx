@@ -6,6 +6,7 @@ import { ChartZoom, useZoomHeight } from "../ChartZoom";
 import { useTip } from "../lab/FlowTips";
 import { greeks, impliedVol, priceBounds, years, type Greeks, type OptKind } from "../../lib/blackScholes";
 import { NumField, Readout, Switch, num, ticks, useBoxWidth } from "./chart";
+import { afterDot } from "../../lib/dots";
 
 type GreekKey = keyof Greeks;
 const GREEKS: { key: Exclude<GreekKey, "rho">; name: string; unit: string; d: number }[] = [
@@ -37,7 +38,7 @@ function Pop({ i, mode, at, series }: { i: Inputs; mode: "price" | "days"; at: n
       <table className="fa-pop-t"><thead><tr><th scope="col"></th>{GREEKS.map((k) => <th key={k.key} scope="col">{k.name}</th>)}</tr></thead>
         <tbody>{series.map((s, n) => { const v = mode === "price" ? g(i, at, s.days!) : g(i, s.spot!, at); return <tr key={s.label}><th scope="row"><i className={`fa-dot fa-s${n}`} aria-hidden="true" />{s.label}</th>{GREEKS.map((k) => <td key={k.key}>{fmtG(k.key, v[k.key])}</td>)}</tr>; })}</tbody>
       </table>
-      <ul className="fa-pop-l">{series.map((s, n) => { const v = mode === "price" ? g(i, at, s.days!) : g(i, s.spot!, at); return <li key={s.label}><b><i className={`fa-dot fa-s${n}`} aria-hidden="true" />{s.label}</b><span>{GREEKS.map((k) => `${k.name} ${fmtG(k.key, v[k.key])}`).join(" · ")}</span></li>; })}</ul>
+      <ul className="fa-pop-l">{series.map((s, n) => { const v = mode === "price" ? g(i, at, s.days!) : g(i, s.spot!, at); return <li key={s.label}><b><i className={`fa-dot fa-s${n}`} aria-hidden="true" />{s.label}</b><span>{GREEKS.map((k) => `${k.name} ${fmtG(k.key, v[k.key])}`).map(afterDot).join(" · ")}</span></li>; })}</ul>
       <small>Black-Scholes model; IV {num(i.iv)}%, rate {num(i.rate)}%, dividend yield {num(i.div)}%.</small>
     </div>
   );

@@ -66,6 +66,7 @@ describe("H2 and H3 (task #310)", () => {
     const bad: string[] = [];
     for (const f of walk(SRC, /\.css$/)) {
       if (/stress\/stresslab\.css$/.test(f)) continue;   // the Stress Lab's own document styles (scoped to its frame)
+      if (/content\/blog594\/blog594\.css$/.test(f)) continue;   // the blog's own sheet from the 7 Dec handoff (task #594, scoped under .blg): its print sheet keeps pt sizes
       const t = noComments(readFileSync(f, "utf8"));
       for (const m of t.matchAll(/([^{};]+)\{([^{}]*)\}/g)) {
         const sels = m[1].trim().split(/,(?![^()]*\))/).map((s) => s.trim()).filter(Boolean);

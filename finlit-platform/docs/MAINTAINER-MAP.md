@@ -15,6 +15,7 @@ Written 17 Nov 2026 from a full read of the repository, the team workspace and t
   - Background jobs never stop or get weaker. The sector job runs only on weekend nights (owner, 18 Nov 2026: Saturday 23:00 to Sunday 08:00 IST, Sunday night as a catch-up, after every other job of the night; docs/JOBS.md); `SECTORS_JOB=off` in `/opt/finlit/.env.aws` switches it off.
   - Numbers are correct and current, and every blank says why.
   - Describe, never advise, and keep the disclaimer.
+  - Every feature page ends with one Disclaimer drop-down, the Mutual fund screener's box (tasks #593 / #627, 10 Dec 2026). The layout draws it (`components/PageDisclaimer.tsx`, wording by section in `lib/pageDisclaimer.ts`, placed by `styles/pagedisc593.css`); a page with its own disclaimer uses `components/DiscDrop.tsx` or marks its box `data-own-disc`, and the layout's copy hides. A new page that is not a feature (company, plans, help, legal, sign-in) goes in `NOT_FEATURE`; `components/pageDisclaimer593.test.tsx` checks every route.
   - Plans: Free, Mutual Fund + ETF, Equity Portfolio, the combined plan, Gold and Platinum (owner, 27 Nov 2026, task #410); prices only in `frontend/src/landing/goliveData.js`; payments not live yet.
   - Secrets live only in `/opt/finlit/.env.aws`.
   - No model names in commits or code.

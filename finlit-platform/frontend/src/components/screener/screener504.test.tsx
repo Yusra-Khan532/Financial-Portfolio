@@ -120,15 +120,15 @@ describe("#504 S17 / #555 A3: FinLit Prism is one group over 7 columns, in one g
 describe("#504 S9/S10: one status line; the count line says when no filter is applied", () => {
   it("each date once, with what it is", () => {
     // task #542 (item 18): the family's line first; a close is named only when it differs from the prices' close
-    const fam = "Prism scores 1 Dec 2026 · prices of the 1 Dec close", px = "2026-12-01T10:30:00Z";
-    expect(headerDateLine(fam, px, "2026-12-02", "2026-12-02")).toBe(fam + " · trend views and ready-made lists from the 2 Dec close");
-    expect(headerDateLine(fam, px, "2026-12-02", "2026-12-01")).toBe(fam + " · trend views from the 2 Dec close");
+    const fam = "Prism scores 1 Dec 2026 · Prices of the 1 Dec close", px = "2026-12-01T10:30:00Z";
+    expect(headerDateLine(fam, px, "2026-12-02", "2026-12-02")).toBe(fam + " · Trend views and ready-made lists from the 2 Dec close");
+    expect(headerDateLine(fam, px, "2026-12-02", "2026-12-01")).toBe(fam + " · Trend views from the 2 Dec close");
     expect(headerDateLine(fam, px, "2026-12-01", "2026-12-01")).toBe(fam);
     expect(headerDateLine(null, null, null, null)).toBeNull();
   });
   it("count line", () => {
     open();
-    expect(document.querySelector(".hf-count")!.textContent).toBe("3 companies · no filters applied");
+    expect(document.querySelector(".hf-count")!.textContent).toBe("3 companies · No filters applied");
     expect(document.querySelector(".hf-empty")).toBeNull();
   });
 });

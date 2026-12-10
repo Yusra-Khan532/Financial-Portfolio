@@ -9,7 +9,7 @@ const block = src.slice(src.indexOf('<footer className="mfs-fine'), src.indexOf(
 
 describe("task #373: the screener disclaimer drop-down", () => {
   it("the notes sit in a closed-by-default details box under the table", () => {
-    expect(block).toMatch(/<details className="mfs-disc">/);
+    expect(block).toMatch(/<details className="mfs-disc"( data-own-disc="")?>/);   // tasks #593 / #627: marked as the page's own
     expect(block).not.toMatch(/<details[^>]*\bopen\b/);
     expect(src).toMatch(/import "\.\.\/styles\/task373\.css";/);
   });

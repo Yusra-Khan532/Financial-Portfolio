@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { PageLoading } from "./LogoLoader";   // task #624 (MF-04): the page loads inside the side menu, not over the whole screen
 import { Outlet, useLocation } from "react-router";
 import { useNotices } from "../lib/alerts";
 import { isCompanyReport } from "../lib/nav";
@@ -31,7 +32,7 @@ export function AppShell() {
       {side && <SideNav unread={unread} />}
       {/* task #502 (dev pack 44): "co-report" scopes the company report's surface, edge and contrast rules (styles/task502a.css) to
           /stocks/{symbol}; it goes when the member moves to another page, so the still-loaded rules change nothing elsewhere */}
-      <div className={"shell-main" + (isCompanyReport(pathname) ? " co-report" : "")}><Outlet /></div>
+      <div className={"shell-main" + (isCompanyReport(pathname) ? " co-report" : "")}><Suspense fallback={<PageLoading label="Loading the page" />}><Outlet /></Suspense></div>
     </div>
   );
 }

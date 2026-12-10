@@ -71,6 +71,10 @@ class TimeRule:
     ok: Callable[[datetime], bool]
     next_start: Callable[[datetime], datetime]
     text: str
+    # 10 Dec 2026: the CONTINUATION of a resumable run that started in these hours today and was cut by its time cap or a restart (status timeout or
+    # killed) may still start until this IST time the same day (due.continues_after_hours). New runs, retries after a failure, freshness forces and
+    # breached SLAs still wait for the hours. None: continuations wait too.
+    continue_until: Optional[tuple[int, int]] = None
 
 
 # The sector job (owner, 18 Nov 2026): market data changes only on weekdays and the job is heavy (about 2.5 h of one core), so it runs once a week on the
@@ -116,9 +120,14 @@ def _sector_hours_next(t: datetime) -> datetime:
     return min(morning, _weekend_nights_next(t))
 
 
+# 10 Dec 2026 (owner, 8 Dec: "it should be updated daily"): a run takes 77 to 95 minutes, so one that started after about 06:00 reached its 90-minute cap
+# after 07:30 and its continuation could not start: on 8 and 10 Dec the board stayed on the older session all day. The run that started in its hours may
+# now continue until the 15:30 close (SECTOR_CONTINUE_UNTIL); a new build still starts only from 03:30 to 07:30 (or on the weekend nights).
+SECTOR_CONTINUE_UNTIL = (15, 30)
 SECTOR_HOURS = TimeRule(_sector_hours, _sector_hours_next,
-                        "runs every morning from 03:30 IST, after the night's daily jobs, with the last start at 07:30 so it ends before the market opens; "
-                        "also on weekend nights (Saturday 23:00 to Sunday 08:00, Sunday 23:00 to Monday 03:30)")
+                        "runs every morning from 03:30 IST, after the night's daily jobs, with the last start at 07:30 so it ends before the market opens "
+                        "(a run that reached its time limit continues until 15:30); also on weekend nights (Saturday 23:00 to Sunday 08:00, Sunday 23:00 to Monday 03:30)",
+                        continue_until=SECTOR_CONTINUE_UNTIL)
 
 
 # Task #560 (6 Dec 2026): the filing history's downloads start only off-peak: every night from 21:30 IST (after the evening's results) to 08:30 (before
@@ -247,6 +256,7 @@ FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: se
 #   database   works on tables already held, no provider calls
 #   measured   no hard bound known: the typical run is far below the limit, and the early warning (status.near_limit) tells the admin before it nears it
 LIMIT_POLICY: Dict[str, str] = {
+    "doc-search-test": "deadline: tests no new question after --max-minutes 25 (limit 35); a question is four searches of the kept passages (one Perplexity call for the question's meaning, one reader call of at most 10 s), a new question one short model call; about 60 questions in 5 to 10 minutes, and a run cut short records what it tested",
     "eod-candles": "fixed: two downloads and two inserts, done in a minute; a run stopped at its limit stored nothing half-way (each exchange's file is one statement) and the probe asks again 10 minutes later",
     "ath": "deadline: stops itself after --max-minutes 8 (limit 12)",
     "coverage": "deadline: stops itself after --max-minutes 13 and records what it checked (limit 22)",
@@ -427,9 +437,15 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             prerequisites=("eod-candles", "candles"), probe="lab-scanner", min_gap_min=60, day_rule=_weekdays,
             windows=(W("AFTER_CLOSE", 0, (19, 40)), W("MORNING", 0)), sla=Sla("session", 14), catchup=False,
             what="Trading Lab Setup scanner: the NSE stocks whose latest daily bar matches each of the 23 fixed rules, with each rule's past results on the stock (stored candles only; docs/TRADING-LAB.md)"),
-        # every morning on the previous session's close, at the lowest bulk priority (5 Dec 2026; docs/JOBS.md "The sector job"): it reads FinLit's own price
-        # store (finlit/sector_feed.py), so it no longer waits for NSE's archive; every daily job of the night goes first (SECTOR_HOURS). Weekend nights as before
-        Job("sectors", ("refresh-sectors",), cls="bulk", priority=95, max_runtime_min=90, weight_mb=SECTORS_WEIGHT_MB, stall_min=45, prerequisites=("technicals",), resumable=True,
+        # every morning on the previous session's close (5 Dec 2026; docs/JOBS.md "The sector job"): it reads FinLit's own price store (finlit/sector_feed.py),
+        # so it no longer waits for NSE's archive; every daily job of the night goes first (SECTOR_HOURS). Weekend nights as before.
+        # Priority 13 (owner, 8 Dec 2026: "it should be updated daily"): in its morning hours it is the one long job with a hard deadline (last start 07:30, done
+        # before the 09:15 open), so it goes right after the session chain it reads (candles, technicals, price-sections, lab-scanner: 9 to 12) and before
+        # every job that can still start later in the day (ingest, score, prism, the fund jobs: 26 to 30 hours; the back-fills: a week or more). At 95 (the
+        # lowest) it waited behind them all: on the first weekday morning, 8 Dec, a deploy hold had pushed the night's jobs back, nine long jobs were queued
+        # ahead of it at 05:00 and its 07:30 last start would have passed, leaving the board on Friday's close all day. Weekday nights are untouched (it may
+        # start only from 03:30) and on weekend nights it has the lane first anyway (first_in).
+        Job("sectors", ("refresh-sectors",), cls="bulk", priority=13, max_runtime_min=90, weight_mb=SECTORS_WEIGHT_MB, stall_min=45, prerequisites=("technicals",), resumable=True,
             windows=(W("NIGHT", 0), W("MORNING", 0)), time_rule=SECTOR_HOURS, first_in=WEEKEND_NIGHTS, sla=Sla("session", 16), owns=("sectors",), catchup=False,
             probe="sectors-view", min_gap_min=60,   # task #192: a live set without the Sectors view gets it added (minutes, same files), in these hours only
             gate=Gate("SECTORS_JOB", "The sector job is switched off by SECTORS_JOB=off in /opt/finlit/.env.aws: Sector Pulse and Rotation keep the last published data. Remove the line (or set it to on) and restart the jobs container to bring back the daily build (docs/JOBS.md section 4b)", wants="on", default="on"),   # on since the owner's decision of 18 Nov 2026; daily since 5 Dec 2026; SECTORS_JOB=off still switches it off
@@ -490,6 +506,24 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "quarters) and read once each from the exchange archive, new filings first, then the largest companies; one request at a time with a "
                  "pause, robots.txt obeyed; starts only 21:30 to 08:30 IST and at weekends; ends its run at once when another job or a deploy waits for "
                  "it; stops downloading at 78% disk; resumable (progress: /api/jobs/doc-history)"),
+        # task #615: FinLit AI's document search (finlit/ask/passages.py). Light: database work and short calls to Perplexity's embeddings; runs
+        # round the clock in short runs, so a document kept by FinLit AI, the Concall Monitor, Discovery or doc-history is searchable by meaning soon
+        Job("doc-index", ("index-documents", "--max-minutes", "20", "--limit", "400"), cls="light", priority=60, max_runtime_min=30, weight_mb=200,
+            stall_min=15, interval_min=60, sla=Sla("hours", 12), resumable=True, catchup=True, max_attempts=5, probe="doc-index", min_gap_min=30,
+            what="FinLit AI's document search (task #615): every kept document (results filings, presentations, call transcripts, annual reports) "
+                 "split into page passages searchable by keyword, then each passage's meaning from Perplexity's contextual embeddings "
+                 "(pplx-embed-v2-context-0.6b, about $0.02 per million words of text; skipped until the Perplexity key is set); newest documents first; resumable"),
+        Job("doc-search-test", ("eval-doc-search", "--sample", "60", "--max-minutes", "25"), cls="light", priority=70, max_runtime_min=35, weight_mb=150,
+            stall_min=20, daily_at=(13, 10), day_rule=_sunday, sla=Sla("hours", 192), catchup=True, max_attempts=3,
+            what="FinLit AI's document search tested every week (task #623): a frozen set of 60 questions, each written once for one sampled page, searched "
+                 "by keywords, keywords and meaning, the funnel and the funnel re-ranked; how often that page comes first and within six, by kind of "
+                 "document, at /api/mf/status (run:eval-doc-search) with the last 26 runs' summaries; skipped without the Anthropic key"),
+        Job("doc-articles", ("write-doc-articles", "--max-minutes", "20", "--limit", "60"), cls="light", priority=61, max_runtime_min=30, weight_mb=150,
+            stall_min=15, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="doc-articles", min_gap_min=30,
+            what="FinLit AI's document articles (task #620, Multibagg's articles from long documents): a page-cited article for each kept document "
+                 "(results filings, presentations, call transcripts, annual reports) in fixed sections by kind, every point's quote checked on its page "
+                 "and every figure found there; newest documents first, within a daily cap (DOC_ARTICLES_PER_DAY, DOC_ARTICLES_USD_PER_DAY); skipped until "
+                 "the Anthropic key is set; resumable"),
         Job("news-sentiment", ("score-sentiment", "--max-minutes", "30", "--limit", "40000"), cls="bulk", priority=44, max_runtime_min=40, weight_mb=350,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5,
             what="News sentiment (task #365): scores every news item and exchange filing not scored yet with the financial-news language model "

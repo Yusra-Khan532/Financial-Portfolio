@@ -16,6 +16,7 @@ import { andList, betaRangeWord, times } from "../portfolio/shared";
 import { Step, StepCtx, type StepDef } from "../portfolio/pack/EqSteps385";
 import { KeyFiguresSection } from "./KeyFigures277";
 import { SortBar, SortHead, sortedCol, useTableSort, type Col } from "./sort438";
+import { afterDot, capFirst } from "../lib/dots";
 
 /** Task #391 PR B: the optional fields PR B's server adds (the page works with or without them). */
 type Opt391 = { bandKey?: string | null; noQuantity?: boolean };
@@ -116,7 +117,7 @@ export function EquityTab({ d }: { d: AllInvestments }) {
   return (
     <>
       <KStep id="mi-eq-list" title="Your shares" line=""><section className="sp-sec mi-step">
-        <SecHead id="mi-eq-list" n={1} title="Your shares" line={(scored ? `${s.length} shares from your Equity portfolio, read with ${model}.` : `${s.length} shares from your Equity portfolio. ${model} · see plans.`) + noQtyLine(nNo, s.length, "share")} info={["Each share on your Equity portfolio with its score, peers, moves and part of everything.", "Of everything is the share's direct part only; step 4 of All together adds what your funds and ETFs hold."]} />
+        <SecHead id="mi-eq-list" n={1} title="Your shares" line={(scored ? `${s.length} shares from your Equity portfolio, read with ${model}.` : `${s.length} shares from your Equity portfolio. ${model} · See plans.`) + noQtyLine(nNo, s.length, "share")} info={["Each share on your Equity portfolio with its score, peers, moves and part of everything.", "Of everything is the share's direct part only; step 4 of All together adds what your funds and ETFs hold."]} />
         <SortBar s={sort} />
         <HScroll label="Your shares" className="mi-freeze">
           <table className="mi-tb" {...sortedCol(sort)}>
@@ -141,7 +142,7 @@ export function EquityTab({ d }: { d: AllInvestments }) {
       </section></KStep>
       <KStep id="mi-eq-risk" title="How risky your shares are" line=""><KindRisk d={d} kind="shares" id="mi-eq-risk" n={3} extra={risky.length > 0 && <>
         <p className="mi-cap">The 5 largest parts of the shares' market risk</p>
-        <ul className="mi-pills">{risky.map((x) => <li key={x.symbol}>{coName(x)} · {movesTxt(x.beta)} · {pctOf(x.of, 1)} of everything</li>)}</ul>
+        <ul className="mi-pills">{risky.map((x) => <li key={x.symbol}>{coName(x)} · {capFirst(movesTxt(x.beta))} · {capFirst(pctOf(x.of, 1))} of everything</li>)}</ul>
         <p className="mi-small"><Link to="/holdings?view=risk">Open Risk analytics on the Equity portfolio →</Link></p></>} /></KStep>
       <KStep id="mi-eq-also" title="Also inside your funds and ETFs" line=""><section className="sp-sec mi-step">
         <SecHead id="mi-eq-also" n={4} title="Also inside your funds and ETFs" line="Shares you hold directly that a fund or ETF holds too: your real part of each, all ways added." info={["Each share you hold directly that also sits inside one of your funds or ETFs.", "All together adds the direct part and what comes through funds and ETFs."]} />
@@ -215,7 +216,7 @@ function Inside({ d, kind, id, title }: { d: AllInvestments; kind: "funds" | "et
         <article className="mi-hc"><p className="mi-cap">Stocks inside</p><p className="mi-hv"><b>{inside.length}</b></p><p className="mi-small">{shared.length} held by two or more of your {kind === "funds" ? "funds" : "ETFs"}.</p></article>
         {kind === "funds" ? <article className="mi-hc"><p className="mi-cap">Most overlapping pair</p><p className="mi-hv"><b>{d.cards.funds.overlap ? pctOf(d.cards.funds.overlap.pct, 0) : "—"}</b></p><p className="mi-small">{d.cards.funds.overlap ? `${d.cards.funds.overlap.a} and ${d.cards.funds.overlap.b}` : "Needs two funds with files."}</p></article>
           : <article className="mi-hc"><p className="mi-cap">Same index twice</p><p className="mi-hv"><b>{d.cards.etfs.repeats?.length ?? 0}</b></p><p className="mi-small">{d.cards.etfs.repeats?.length ? d.cards.etfs.repeats.map((r) => `${r.label}: ${andList(r.symbols)}`).join("; ") : "Each ETF follows a different index."}</p></article>}
-        <article className="mi-hc"><p className="mi-cap">Largest inside</p><p className="mi-small">{inside.slice(0, 3).map((c) => `${coName(c)} ${pctOf(kind === "funds" ? c.funds : c.etfs, 2)}`).join(" · ") || "—"}</p></article>
+        <article className="mi-hc"><p className="mi-cap">Largest inside</p><p className="mi-small">{inside.slice(0, 3).map((c) => `${coName(c)} ${pctOf(kind === "funds" ? c.funds : c.etfs, 2)}`).map(afterDot).join(" · ") || "—"}</p></article>
       </div>
     </section>
   );

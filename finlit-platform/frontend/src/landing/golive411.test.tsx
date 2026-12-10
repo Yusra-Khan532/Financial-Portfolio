@@ -98,10 +98,10 @@ describe("task #411: the markup", () => {
     expect(fund.querySelector(".nx-total-n b")!.textContent).toBe("58");
     expect([...fund.querySelectorAll(".nx-part")].map((p) => [p.querySelector(".nx-pn")!.textContent, p.querySelector("b")!.textContent, p.querySelector("em")!.textContent]))
       .toEqual([["Growth & Profitability", "58", "Average"], ["Valuation", "36", "Weak"], ["Quality", "77", "Healthy"], ["Risk", "86", "Strong"]]);
-    expect(fund.textContent).toMatch(/higher = lower risk/);
+    expect(fund.textContent).toMatch(/Higher = lower risk/);
     expect([...tech.querySelectorAll(".nx-th b")].map((b) => b.textContent)).toEqual(["+46", "−32"]);
     expect(tech.querySelector(".nx-al-b")!.textContent).toBe("Bounce in a downtrend");
-    expect(pz.querySelector(".lp-sh-cap")!.textContent).toBe("From the report of 22 Nov 2026 · Reliance Industries · an example, not a recommendation");   // task #542 line 149
+    expect(pz.querySelector(".lp-sh-cap")!.textContent).toBe("From the report of 22 Nov 2026 · Reliance Industries · An example, not a recommendation");   // task #542 line 149
   });
   it("the Mutual Fund Score is built on the page: ring 59 (a whole number), rank, four rows to light up, four facts and the caption", () => {
     const { container } = render(<GoLiveMarkup tour={TOUR} />);
@@ -112,7 +112,7 @@ describe("task #411: the markup", () => {
     expect([...mf.querySelectorAll(".nx-mbar")].map((r) => [r.getAttribute("data-hl"), r.querySelector("b")!.textContent, r.querySelector("em")!.textContent]))
       .toEqual([["performance", "40.2", "Weak"], ["risk", "86.6", "Strong"], ["cost", "71.5", "Strong"], ["quality", "41.0", "Weak"]]);
     expect([...mf.querySelectorAll(".nx-facts dd")].map((d) => d.textContent)).toEqual(["63% of the group", "53.1", "35 funds, same category and plan", "63 months"]);
-    expect(mf.querySelector(".lp-sh-cap")!.textContent).toMatch(/^From the fund page of \d{1,2} [A-Z][a-z]{2} \d{4} · .* · an example, not a recommendation$/);   // task #542 line 149: the date first, then the name
+    expect(mf.querySelector(".lp-sh-cap")!.textContent).toMatch(/^From the fund page of \d{1,2} [A-Z][a-z]{2} \d{4} · .* · An example, not a recommendation$/);   // task #542 line 149: the date first, then the name
   });
   it("no picture of the old shots/ folder is named anywhere, and the folder is gone", () => {
     for (const f of ["GoLiveMarkup.tsx", "golive.js", "golive.css", "goliveData.js"]) expect(src(f), f).not.toMatch(/golive\/shots|shots\/(x\/)?(p|mfs)-/);

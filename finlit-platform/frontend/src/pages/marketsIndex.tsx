@@ -23,6 +23,7 @@ import { RowSkeleton } from "../components/ui";
 import { MkDd, MkSeg, type MkOption } from "../components/MkDd";
 import { nice } from "../lib/marketEvents";
 import { subOf, titleOf } from "../lib/companyLabel";
+import { capFirst } from "../lib/dots";
 
 /* ---------------------------------------------------------------- shared bits */
 
@@ -100,7 +101,7 @@ export function IndexPrices({ open, big }: { open: (code: string) => void; big: 
     rows.map((r) => { const b = by.get(r.code); return [nice(r.name), r.code, r.exchange, r.group, r.close, r.changePct, r.pe, b?.pe?.median, b?.pe?.pctile, b?.pe ? BAND[b.pe.band] : "", b?.ret.w1, b?.ret.m1, b?.ret.m3, b?.ret.y1, b?.lo1y, b?.hi1y, r.pb, r.divYield]; }));
   return (
     <section aria-label="Indices">
-      <p className="pm-meta"><span className={"pm-live" + (data.marketOpen ? " on" : "")} />{data.marketOpen ? (data.live ? "Market open · live levels, refreshed every minute" : "Market open · showing the last close") : "Market closed · last prices"}{data.asOf ? ` · as of ${dateIN(data.asOf)}` : ""} · updated {dateFormat({ hour: "2-digit", minute: "2-digit" }).format(new Date(dataUpdatedAt))} <ChartHelp id="idx-tiles" /></p>
+      <p className="pm-meta"><span className={"pm-live" + (data.marketOpen ? " on" : "")} />{data.marketOpen ? (data.live ? "Market open · Live levels, refreshed every minute" : "Market open · Showing the last close") : "Market closed · Last prices"}{data.asOf ? ` · As of ${dateIN(data.asOf)}` : ""} · Updated {dateFormat({ hour: "2-digit", minute: "2-digit" }).format(new Date(dataUpdatedAt))} <ChartHelp id="idx-tiles" /></p>
       <div className="pm-heat" aria-label="Key indices">{key.map((r) => {
         const c = r.changePct;
         return <button key={r.code} type="button" className="pm-tile" onClick={() => r.code !== "INDVIX" && open(r.code)} title={r.code === "INDVIX" ? nice(r.name) : `Open ${nice(r.name)} in detail`}
@@ -188,19 +189,19 @@ export function IndexDetail({ code, setCode }: { code: string; setCode: (c: stri
         const b = bandOf(st.pctile);
         return <>
           <div className="pm-verdict"><span className={"chip " + (m === "dy" ? "" : b === "low" ? "up" : b === "high" ? "down" : "")}>{MEASURES[m].label} is {b === "usual" ? "in its usual range" : b} against its own {y} year{y > 1 ? "s" : ""}</span>
-            <span><b>{name} {MEASURES[m].label} {f(st.now)}</b> <span className="faint">against a {y}-year median of {f(st.median)} · higher than on {Math.round(st.pctile)}% of days</span></span></div>
+            <span><b>{name} {MEASURES[m].label} {f(st.now)}</b> <span className="faint">against a {y}-year median of {f(st.median)} · Higher than on {Math.round(st.pctile)}% of days</span></span></div>
           <div className="pm-cards mk-four" aria-label="Range over the period">
             <div className="pm-kpi"><small>Now</small><b>{f(st.now)}</b><i>{main.data.to ? dateIN(main.data.to) : ""}</i></div>
             <div className="pm-kpi"><small>{y}-year median</small><b>{f(st.median)}</b><i>Average {f(st.mean)}</i></div>
             <div className="pm-kpi"><small>Usual range</small><b>{f(Math.max(0, st.mean - st.sd))} – {f(st.mean + st.sd)}</b><i>Two days in three fall here</i></div>
-            <div className="pm-kpi"><small>Low · High</small><b>{f(st.min)} · {f(st.max)}</b><i>{nf(st.n, 0)} trading days</i></div>
+            <div className="pm-kpi"><small>Low · High</small><b>{f(st.min)} · {capFirst(f(st.max))}</b><i>{nf(st.n, 0)} trading days</i></div>
           </div>
           <ChartZoom label={`${name} ${MEASURES[m].label}${cname ? ` and ${cname}` : ""}`} className="cz-top"><div className="pm-chart card"><div className="pm-chart-h"><div><small>{MEASURES[m].say}</small><b>{name} {MEASURES[m].label}{cname ? ` and ${cname}` : ""}, last {y} year{y > 1 ? "s" : ""} <ChartHelp id="idx-valuation" /></b></div><span className="faint">Dashed: median</span></div>
             <LineChart periods={rows.map((r) => dateIN(r.d, { day: "numeric", month: "short", year: "numeric" }))} fmt={(x) => nf(x, MEASURES[m].d)} height={280} avg={st.median} avgLabel="Median"
               series={[{ key: m, label: name, color: "var(--gold)", values: rows.map((r) => r[m]) }, ...(second ? [{ key: "cmp", label: cname, color: "var(--info, #4f8fd8)", values: second }] : [])]} /></div></ChartZoom>
           {ct && ratio && <div className="mk-cmp">
-            <div className="pm-kpi"><small>{cname} {MEASURES[m].label}</small><b>{f(ct.now)}</b><i>median {f(ct.median)} · higher than on {Math.round(ct.pctile)}% of days</i></div>
-            <div className="pm-kpi"><small>{name} ÷ {cname}</small><b>{nf(ratio.now, 2)} times</b><i>{y}-year median {nf(ratio.median, 2)} times · {ratio.now > ratio.median * 1.03 ? "higher than usual" : ratio.now < ratio.median * 0.97 ? "lower than usual" : "about usual"}</i></div>
+            <div className="pm-kpi"><small>{cname} {MEASURES[m].label}</small><b>{f(ct.now)}</b><i>median {f(ct.median)} · Higher than on {Math.round(ct.pctile)}% of days</i></div>
+            <div className="pm-kpi"><small>{name} ÷ {cname}</small><b>{nf(ratio.now, 2)} times</b><i>{y}-year median {nf(ratio.median, 2)} times · {ratio.now > ratio.median * 1.03 ? "Higher than usual" : ratio.now < ratio.median * 0.97 ? "Lower than usual" : "About usual"}</i></div>
           </div>}
           {cmp && other.isError && <p className="pm-meta">No {MEASURES[m].label} history is on file for {cname}.</p>}
           <div className="pm-tools"><button className="alx-link" type="button" onClick={() => downloadCsv(`finlit-${code}-valuation-${y}y`, ["Date", "P/E", "P/B", "Dividend yield %"], rows.map((r) => [r.d, r.pe, r.pb, r.dy]))}><Icon name="table" /> Export CSV ({nf(rows.length, 0)} days)</button></div>
@@ -222,7 +223,7 @@ function Moved({ code, now }: { code: string; now: number | null }) {
       <div className="mk-ret">
         {(["w1", "m1", "m3", "y1"] as const).map((k) => <div key={k} className="pm-kpi"><small>{{ w1: "1 week", m1: "1 month", m3: "3 months", y1: "1 year" }[k]}</small><b><Ret v={b?.ret[k]} /></b></div>)}
         <div className="pm-kpi mk-rng"><small>Between its 1-year low and high</small>{b?.pos1y != null ? <Meter p={b.pos1y * 100} cls="plain wide" label={`${Math.round(b.pos1y * 100)}% of the way from its 1-year low to its high`} /> : <span className="faint">{MINUS}</span>}
-          <i>{b?.lo1y != null ? `${nf(b.lo1y, 0)} low · ${now != null ? nf(now, 0) + " now · " : ""}${nf(b.hi1y ?? 0, 0)} high` : ""}</i></div>
+          <i>{b?.lo1y != null ? `${nf(b.lo1y, 0)} low · ${capFirst(now != null ? nf(now, 0) + " now · " : "")}${nf(b.hi1y ?? 0, 0)} high` : ""}</i></div>
       </div>
       {pts.length > 1 && <ChartZoom label="Closing level, 1 year" className="cz-top"><div className="pm-chart card"><div className="pm-chart-h"><div><small>Closing level</small><b>Last 1 year</b></div><span className="faint">Points</span></div>
         <LineChart periods={pts.map((p) => dateIN(p.d, { day: "numeric", month: "short", year: "numeric" }))} series={[{ key: "c", label: "Close", color: "var(--gain)", values: pts.map((p) => p.c) }]} fmt={(x) => nf(x, 0)} height={200} /></div></ChartZoom>}
@@ -244,7 +245,7 @@ function Inside({ idx }: { idx?: IndexRow }) {
   const li = (c: (typeof cs)[number], right: React.ReactNode) => <li key={c.symbol}><Link to={`/stocks/${encodeURIComponent(c.symbol)}`}><b>{titleOf(c)}</b><small className="faint">{subOf(c)}</small></Link>{right}</li>;
   return (
     <div className="mk-block"><h3 className="mk-h">What is inside</h3>
-      <p className="pm-meta">{list.length} companies · on the last trading day <b style={{ color: "var(--gain)" }}>{up} rose</b> and <b style={{ color: "var(--loss)" }}>{dn} fell</b></p>
+      <p className="pm-meta">{list.length} companies · On the last trading day <b style={{ color: "var(--gain)" }}>{up} rose</b> and <b style={{ color: "var(--loss)" }}>{dn} fell</b></p>
       <div className="mk-in">
         <div><h4>Largest by market value</h4><ul className="mk-list">{top.map((c) => li(c, <><span className="n">{crore(c.market_cap as number)}</span><Chg v={c.change_pct} /></>))}</ul><p className="faint mk-fine">By each company’s total market value, not its weight in the index.</p></div>
         <div><h4>Biggest rises</h4>{rises.length ? <ul className="mk-list">{rises.map((c) => li(c, <Chg v={c.change_pct} />))}</ul> : <p className="faint">None rose.</p>}</div>

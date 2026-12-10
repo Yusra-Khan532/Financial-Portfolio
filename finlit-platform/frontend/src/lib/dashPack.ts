@@ -4,6 +4,7 @@
 import type { Card, CardChip, CardGroup } from "./pulsePack";
 import type { Flows } from "./flows";
 import type { Board } from "./sectors";
+import { capFirst } from "./dots";
 
 const MINUS = "−";
 const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
@@ -49,14 +50,14 @@ export function myStockSignals(items: MyStock[], day: string, quarterEnd: string
     out.push({ kind: down ? "warning" : "good", title: `${big.length} of your stocks ${down ? "fell" : "rose"} 10% or more ${on}`,
       line: `A move of 10% or more in one session${same ? `; ${big.length === 1 ? "it is a" : "all are"} ${same} ${big.length === 1 ? "company" : "companies"}` : ""}. News and filings often explain such moves.`,
       meter: [{ n: big.length, word: down ? "fell 10% or more" : "rose 10% or more", tone: down ? "down" : "up" }, { n: Math.max(0, priced - big.length), word: "moved less", tone: "none" }],
-      more: `See the ${big.length}`, groups: [{ label: `${down ? "Fell" : "Rose"} 10% or more · ${big.length}`, tone: down ? "down" : "up", chips: big.map((s) => chip(s, sp(s.chg!))) }] });
+      more: `See the ${big.length}`, groups: [{ label: `${down ? "Fell" : "Rose"} 10% or more · ${capFirst(big.length)}`, tone: down ? "down" : "up", chips: big.map((s) => chip(s, sp(s.chg!))) }] });
   }
   const rep = items.filter((s) => s.reported), up = rep.filter((s) => (s.profit != null && s.profit > 0) || s.profitText === "Turned profit" || s.profitText === "Loss narrowed");
   if (rep.length) {
     const dn = rep.filter((s) => !up.includes(s)), q = quarterEnd ? `the ${MONTH[+quarterEnd.slice(5, 7) - 1]} quarter` : "the latest quarter";
     const fig = (s: MyStock) => (s.profit != null ? sp(s.profit) : s.profitText ?? undefined);
-    const fellG: CardGroup = { label: `Profit fell, against a year ago · ${dn.length}`, tone: "down", chips: dn.map((s) => chip(s, fig(s))) };
-    const grewG: CardGroup = { label: `Profit grew, against a year ago · ${up.length}`, tone: "up", chips: up.map((s) => chip(s, fig(s))) };
+    const fellG: CardGroup = { label: `Profit fell, against a year ago · ${capFirst(dn.length)}`, tone: "down", chips: dn.map((s) => chip(s, fig(s))) };
+    const grewG: CardGroup = { label: `Profit grew, against a year ago · ${capFirst(up.length)}`, tone: "up", chips: up.map((s) => chip(s, fig(s))) };
     const goodNews = up.length * 2 >= rep.length;
     out.push({ kind: goodNews ? "good" : "watch", title: goodNews ? `Profit grew at ${up.length} of ${rep.length}` : `Profit fell at ${dn.length} of ${rep.length}`,
       line: `of your shares that have reported ${q}, against a year ago.`,
@@ -68,7 +69,7 @@ export function myStockSignals(items: MyStock[], day: string, quarterEnd: string
     line: "Price strength against companies in the same peer group, over the last 12 months.",
     meter: [{ n: leadS.length, word: "lead", tone: "up" }, { n: lagS.length, word: "lag", tone: "down" }, ...(none ? [{ n: none, word: "not ranked", tone: "none" as const }] : [])],
     more: "See the names",
-    groups: [...(leadS.length ? [{ label: `Lead · ${leadS.length}`, tone: "up" as const, chips: leadS.map((s) => chip(s)) }] : []), ...(lagS.length ? [{ label: `Lag · ${lagS.length}`, tone: "down" as const, chips: lagS.map((s) => chip(s)) }] : [])],
+    groups: [...(leadS.length ? [{ label: `Lead · ${capFirst(leadS.length)}`, tone: "up" as const, chips: leadS.map((s) => chip(s)) }] : []), ...(lagS.length ? [{ label: `Lag · ${capFirst(lagS.length)}`, tone: "down" as const, chips: lagS.map((s) => chip(s)) }] : [])],
     note: none ? `${none} ${none === 1 ? "is" : "are"} not ranked: too new, or too thinly traded to compare fairly.` : undefined });
   return out;
 }

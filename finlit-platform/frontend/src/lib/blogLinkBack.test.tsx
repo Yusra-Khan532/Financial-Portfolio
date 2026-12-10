@@ -39,7 +39,8 @@ describe("Insights & blog is always listed", () => {
     expect(src("pages/Glossary.tsx")).toMatch(/<Link to="\/blog">Insights &amp; blog →<\/Link>/);
   });
 
-  it("the Blog page explains an empty blog instead of showing nothing", () => {
-    expect(src("pages/Blog.tsx")).toMatch(/Nothing published yet\./);
+  it("the Blog page explains an empty search instead of showing nothing", () => {
+    // task #594: the blog home is the handoff's, with its four articles always there; a search or a filter that finds nothing says so
+    expect(src("pages/Blog594.tsx")).toMatch(/Nothing matches that yet/);
   });
 });

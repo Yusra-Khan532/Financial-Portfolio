@@ -2,6 +2,7 @@
 // answer (POST /api/portfolio/page: the share-by-share correlation matrix of a year of weekly prices, its order, the groups found by average linkage on
 // 1 − ρ cut at 0.5) and each share's NSE levels (meta.nse, task #192). Pure functions, so every figure is tested. Describes how shares moved; never advice.
 import type { Card } from "./pulsePack";
+import { capFirst } from "./dots";
 
 export type Level = "macro" | "sector";
 // FinLit's company sizes (lib/capBuckets.ts). The names Size3 / SIZES3 are kept for their importers; there are four sizes since task #262.
@@ -118,7 +119,7 @@ export function whereGrid(symbols: string[], sectorOf: (s: string) => string, si
 /** Key figures of the Diversification analytics tab: Concentration, Hidden packs, Moves like (the pack). */
 export function divKeyCards(a: { top: { name: string; n: number; pct: number; sectorNames: string[] } | null; N: number; groups: number; cross: number; eff: number; counted: number; small: { n: number; avg: number | null; k?: Size3 } | null; sameAvg: number | null }) {
   const out: { tone: "good" | "info" | "watch" | "warn"; k: string; v: string; text: string; go: string; to: string }[] = [];
-  if (a.top) out.push({ tone: a.top.pct >= 30 ? "watch" : "good", k: "Concentration", v: `${a.top.name} · ${pc(a.top.pct)}`, go: "See sectors", to: "eq-sectors",
+  if (a.top) out.push({ tone: a.top.pct >= 30 ? "watch" : "good", k: "Concentration", v: `${a.top.name} · ${capFirst(pc(a.top.pct))}`, go: "See sectors", to: "eq-sectors",
     text: `${a.top.n} of ${a.N} shares by count${a.top.sectorNames.length === 1 ? `, all of them ${a.top.sectorNames[0]} at sector level` : a.top.sectorNames.length ? `, across ${num(a.top.sectorNames.length)} sectors` : ""}.` });
   if (a.groups) out.push({ tone: a.cross ? "warn" : "good", k: "Hidden packs", v: `${a.cross} of ${a.groups} ${a.groups === 1 ? "group" : "groups"}`, go: "See the groups", to: "eq-groups",
     text: a.cross ? "Groups that move together cross sector lines, so the labels make the list look more spread than it is." : "Every group that moves together sits inside one sector, so the sector labels tell the story." });

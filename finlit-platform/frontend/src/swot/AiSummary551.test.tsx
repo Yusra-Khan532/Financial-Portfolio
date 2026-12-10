@@ -32,7 +32,7 @@ const pt = (id: string, quadrant: Point["quadrant"], text: string, ref: Point["r
 });
 const SUMMARY: Summary = {
   id: "abc123", kind: "mf", status: "ok", headline: "A well-performing flexi-cap core, but two of your funds hold mostly the same stocks.",
-  snapshot: { text: "₹12.4 lakh in 6 funds · XIRR 13.8% a year · 88% equity · weighted cost 0.82%", value: 1240000, xirr: 13.8, equityShare: 88, cost: 0.82, count: 6 },
+  snapshot: { text: "₹12.4 lakh in 6 funds · XIRR 13.8% a year · 88% equity · Weighted cost 0.82%", value: 1240000, xirr: 13.8, equityShare: 88, cost: 0.82, count: 6 },
   points: {
     S: [pt("mf.S.category.top", "S", "**HDFC Flexi Cap** is in the top quartile of its category over 3 and 5 years.", { kind: "fund", code: 118955 }, { holding: "HDFC Flexi Cap" }),
       pt("mf.S.cost.low", "S", "92% of your money is in Direct plans.")],
@@ -68,7 +68,7 @@ describe("AI summary card (task #551)", () => {
     wrap(<AiSummaryCard start="mf" />);
     await screen.findByText(SUMMARY.headline!);
     expect(st.gets[0]).toBe("/api/me/portfolio-summary?kind=mf");
-    expect(card().textContent).toContain("₹12.4 lakh in 6 funds · XIRR 13.8% a year · 88% equity · weighted cost 0.82%");
+    expect(card().textContent).toContain("₹12.4 lakh in 6 funds · XIRR 13.8% a year · 88% equity · Weighted cost 0.82%");
     for (const [q, name] of [["S", "Strengths"], ["W", "Weaknesses"], ["O", "Opportunities"], ["T", "Threats"]]) {
       const box = card().querySelector(`.aisw-q-${q}`) as HTMLElement;
       expect(box.querySelector("h3")!.textContent).toContain(name);

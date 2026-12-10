@@ -80,8 +80,8 @@ describe("task #542 line 149: the examples name the report's date first", () => 
   it("Reliance and the fund example", () => {
     const { container } = render(<GoLiveMarkup tour={TOUR} />);
     const caps = [...container.querySelectorAll(".lp-sh-cap")].map((p) => p.textContent);
-    expect(caps).toContain("From the report of 22 Nov 2026 · Reliance Industries · an example, not a recommendation");
-    expect(caps).toContain("From the fund page of 23 Nov 2026 · Parag Parikh Flexi Cap Fund, Direct plan · an example, not a recommendation");
+    expect(caps).toContain("From the report of 22 Nov 2026 · Reliance Industries · An example, not a recommendation");
+    expect(caps).toContain("From the fund page of 23 Nov 2026 · Parag Parikh Flexi Cap Fund, Direct plan · An example, not a recommendation");
     expect(caps.join(" ")).not.toContain("From the live");
   });
 });

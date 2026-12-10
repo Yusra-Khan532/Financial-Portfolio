@@ -10,6 +10,7 @@ import { DEFAULT_PF, usePortfolio, type Holding, type Portfolio } from "./portfo
 import { aggOf } from "./ledger";
 import { useMfPortfolio, type MfPortfolio } from "./mfPortfolio";
 import { toRow, type Book } from "./etfBook";
+import { afterDot } from "./dots";
 
 export type PickKind = "equity" | "mf" | "etf";
 export const PICK_KINDS: PickKind[] = ["equity", "mf", "etf"];
@@ -122,7 +123,7 @@ export function useDashPick(silver: boolean): DashPick {
     const choice = { equity: resolve(p.dashPortfolios.equity, accounts.equity), mf: resolve(p.dashPortfolios.mf, accounts.mf), etf: resolve(p.dashPortfolios.etf, accounts.etf) };
     const eq = choice.equity;
     const holdings = eq === "all" ? pf.holdings : pf.holdings.filter((h) => eq.includes(h.pf ?? DEFAULT_PF));
-    const showing = PICK_KINDS.filter((k) => choice[k] !== "all").map((k) => `${KIND_WORD[k]}: ${choiceLabel(choice[k], accounts[k])}`).join(" · ") || null;
+    const showing = PICK_KINDS.filter((k) => choice[k] !== "all").map((k) => `${KIND_WORD[k]}: ${choiceLabel(choice[k], accounts[k])}`).map(afterDot).join(" · ") || null;
     return {
       accounts, choice, param: { equity: pfParam(choice.equity), mf: pfParam(choice.mf), etf: pfParam(choice.etf) }, holdings, showing,
       heldIn: { equity: heldIn(eqM, accounts.equity, choice.equity), mf: heldIn(mfM, accounts.mf, choice.mf), etf: heldIn(etfM, accounts.etf, choice.etf) },

@@ -40,7 +40,7 @@ export function InvestorBody({ p, names }: { p: TrackedPage; names: Record<strin
       <section className="card si-sec sx-sec" aria-labelledby="sx-h-names">
         <h2 id="sx-h-names">Names grouped here</h2>
         <p className="si-lead">The filings name the investor in different ways. FinLit's editors group the names that file for {p.name}; each company row says how many of them are named in it.</p>
-        <ul className="sx-names">{p.names.map((n) => <li key={n.key}>{n.name} <small>· {n.kind === "firm" ? "company" : "person"} · {n.companies} {n.companies === 1 ? "company" : "companies"}</small></li>)}</ul>
+        <ul className="sx-names">{p.names.map((n) => <li key={n.key}>{n.name} <small>· {n.kind === "firm" ? "Company" : "Person"} · {n.companies} {n.companies === 1 ? "company" : "companies"}</small></li>)}</ul>
       </section>
 
       <div className="si-stats sx-stats">

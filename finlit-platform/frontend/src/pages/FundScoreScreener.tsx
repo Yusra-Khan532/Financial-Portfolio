@@ -25,6 +25,14 @@ import "../styles/fgx.css";
 import "../styles/scorescreen.css";
 import "../styles/mf.css";
 import "../styles/mfup.css";
+import { capFirst } from "../lib/dots";
+import { displayName } from "../lib/displayName";   // task #624 (MF-28): names from data in capitals, in title case as on /funds
+import { planLabel } from "../mf/Bits";
+
+/** Task #624 (the Mutual funds QA audit, MF-28): a fund's Direct and Regular plans read as two different rows (the plan under the name, beside the fund
+ *  house, as on /funds); an ETF has no plan. */
+const planOf = (it: { kind: string; plan: string }): string => (it.kind === "etf" ? "ETF" : planLabel(it.plan));
+
 
 const POINTS = ["The Mutual Fund Score of every scored fund, with its four parts", "Filters by category, plan, score, each part, cost, size and age", "Category leaderboards, compare and a CSV download"];
 const MAX_COMPARE = 4;
@@ -162,7 +170,7 @@ function Screener() {
           <aside className="card mf-card sx-side fgx-side" aria-label="Filters" hidden={collapsed && !drawer}>
             <button type="button" className="sx-close btn" onClick={() => setDrawer(false)}>Close filters</button>
             <FgxFocus.Provider value={want}>
-              <div className="fgx-top"><span>Filters{filterCount > 0 ? ` · ${filterCount} active` : ""}</span><span className="fgx-tl">{filterCount > 0 && <button type="button" className="fgx-link" onClick={clearAll}>Clear all</button>}<Link className="fgx-link" to={MF_METHOD_URL}>How scores work</Link></span></div>
+              <div className="fgx-top"><span>Filters{filterCount > 0 ? ` · ${capFirst(filterCount)} active` : ""}</span><span className="fgx-tl">{filterCount > 0 && <button type="button" className="fgx-link" onClick={clearAll}>Clear all</button>}<Link className="fgx-link" to={MF_METHOD_URL}>How scores work</Link></span></div>
               <FilterGroup id="quick" title="Quick views" defaultOpen active={view ? 1 : 0} hint="Ready-made combinations of the four parts only.">
                 {VIEWS.map((v) => <QuickRow key={v.id} label={v.label} title={v.say} on={view === v.id} onClick={() => setSp(queryToParams(view === v.id ? { ...emptyQuery(), plan: q.plan } : { ...emptyQuery(), plan: q.plan, ...v.set, view: v.id }))} />)}
               </FilterGroup>
@@ -198,7 +206,7 @@ function Screener() {
           <section className="mfu-main card scr-main" aria-label="Results">
             <div className="sx-top"><button type="button" className="btn sx-fbtn" onClick={() => setDrawer(true)} aria-haspopup="dialog">Filters{filterCount > 0 && <span className="dotn">{filterCount}</span>}</button></div>
             <div className="sx-bulk">
-              <p className="mf-count" role="status" aria-live="polite">{list.isLoading ? "Loading funds…" : list.isError ? "Could not load the funds." : <><b>{total.toLocaleString("en-IN")}</b> fund{total === 1 ? "" : "s"}{list.data?.runDate ? ` · scores worked out ${fmtDate(list.data.runDate)}` : ""}</>}</p>
+              <p className="mf-count" role="status" aria-live="polite">{list.isLoading ? "Loading funds…" : list.isError ? "Could not load the funds." : <><b>{total.toLocaleString("en-IN")}</b> fund{total === 1 ? "" : "s"}{list.data?.runDate ? ` · Scores worked out ${fmtDate(list.data.runDate)}` : ""}</>}</p>
               <span className="sx-bulkb">
                 <button type="button" className="btn sm" disabled={busy || !total} onClick={download}><Icon name="download" /> Download CSV</button>
                 <button type="button" className="btn sm" disabled={compareCodes.length < 2} onClick={() => nav(`/funds/compare?ids=${compareCodes.join(",")}`)}>Compare {compareCodes.length || ""} selected</button>
@@ -210,9 +218,9 @@ function Screener() {
               <thead><tr><th scope="col"><span className="sr-only">Compare</span></th><th scope="col" className="sx-n">#</th>{th("name", "Fund", false, "fp-l")}{th("final", "Score")}{th("perf", "Performance")}{th("risk", "Risk")}{th("cost", "Cost")}{th("quality", "Quality")}{th("category", "Category", false)}{th("plan", "Plan", false)}{th("aum", "AUM ₹ Cr")}{th("age", "Age")}{th("ter", "Expense %")}{th("r1y", "1Y %")}{th("r3y", "3Y %")}{th("r5y", "5Y %")}<th scope="col"><span className="sr-only">Open</span></th></tr></thead>
               <tbody>{(list.data?.items || []).map((it, i) => (
                 <tr key={it.key} className={picked.includes(it.key) ? "sx-sel" : ""}>
-                  <td><input type="checkbox" checked={picked.includes(it.key)} disabled={it.kind !== "mf" || (!picked.includes(it.key) && picked.length >= MAX_COMPARE)} onChange={() => tick(it)} aria-label={`Compare ${it.name}`} /></td>
+                  <td><input type="checkbox" checked={picked.includes(it.key)} disabled={it.kind !== "mf" || (!picked.includes(it.key) && picked.length >= MAX_COMPARE)} onChange={() => tick(it)} aria-label={`Compare ${displayName(it.name)}, ${planOf(it)}`} /></td>
                   <td className="sx-n">{(q.page - 1) * PAGE + i + 1}</td>
-                  <th scope="row" className="mf-name stick fp-l"><Link to={link(it)}>{it.name}</Link><small>{it.amc?.replace(/\s*mutual fund\s*$/i, "")}</small></th>
+                  <th scope="row" className="mf-name stick fp-l"><Link to={link(it)} title={displayName(it.name)}>{displayName(it.name)}</Link><small>{[it.amc?.replace(/\s*mutual fund\s*$/i, ""), planOf(it)].filter(Boolean).join(" · ")}</small></th>
                   <td className="num">{it.final != null ? <FundScoreBadge score={it.final} label={it.label} provisional={it.status === "PROVISIONAL"} size="sm" /> : <b className="mfs-pv b-na">{scoreText(it.final)}</b>}</td>
                   {PILLARS.map(([k]) => <td className="num" key={k}><b className={"mfs-pv b-" + wordBand(it.pillars[k])}>{it.pillars[k] || "—"}</b></td>)}
                   <td>{it.categoryLabel}</td><td>{it.plan}</td>

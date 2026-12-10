@@ -3,6 +3,7 @@
 import { ordinal } from "../components/diversification/wording";
 import type { Meta, Mode, PageObject, Reading, SizeCode } from "./types";
 import { dateFormat } from "../lib/format";
+import { capFirst } from "../lib/dots";
 
 export { ordinal };
 export const MINUS = "−";
@@ -50,7 +51,7 @@ export function sizeLine(page: PageObject, metas: Meta[], compact = false): stri
   const absent = compact ? [] : (["L", "M", "S", "X"] as const).filter((k) => !c[k]).map((k) => `no ${SIZE_PLURAL[k]}`);
   const bits = [...present, ...absent];
   if (c.U) bits.push(`${c.U} of unknown size`);
-  return `${plural(sectors, "sector")} · ${bits.join(", ")}`;
+  return `${plural(sectors, "sector")} · ${capFirst(bits.join(", "))}`;
 }
 
 /** Share of the list (percent) held by one cell of the sector and size table. */

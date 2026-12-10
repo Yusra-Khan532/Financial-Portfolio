@@ -1,0 +1,9 @@
+/* Task #624 (the Mutual funds QA audit, MF-10): the /funds table's column names follow the page under the site's top bar (HScroll pinBelow +
+   pinCells, as the portfolio tables, portfolio/shared/shared.css) instead of a 712px inner scroll box. Each header cell moves (a moved header group
+   lets the rows show through in Chromium, task #274); the frozen Scheme cell (finlit.css th:first-child) keeps its sideways stickiness, the others are lifted above the rows. */
+.mf-tw thead.is-pinned > tr > :is(th, td) { transform: translateY(var(--pin, 0px)); z-index: 5; }
+.mf-tw thead.is-pinned > tr > :is(th, td):not(:first-child) { position: relative; }
+.mf-tw thead.is-pinned > tr > :first-child { z-index: 6; }
+.mf-tw thead > tr > :is(th, td) { background: var(--s1); }
+/* MF-10: the right edge fades while more columns are off to the side, as the score screener (.mfs-tw) and the ETF list do */
+.mf-tw.has-more { -webkit-mask-image: linear-gradient(to right, black calc(100% - 46px), transparent calc(100% - 10px), black calc(100% - 10px)); mask-image: linear-gradient(to right, black calc(100% - 46px), transparent calc(100% - 10px), black calc(100% - 10px)); }

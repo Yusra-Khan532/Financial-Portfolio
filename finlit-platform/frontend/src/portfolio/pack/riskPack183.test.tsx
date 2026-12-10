@@ -38,14 +38,14 @@ describe("risk at a glance (E72)", () => {
     expect(g[0].sub).toBe("About 1.7 times as bumpy as the index.");
     expect(g[0].win).toBe("List: 3 yrs, weekly · Nifty 50: 3 yrs, daily");
     expect(g[0].help).toMatch(/weekly returns/);
-    expect(g[3].win).toMatch(/^vs each share's size index · weekly · past year, to /);
+    expect(g[3].win).toMatch(/^vs each share's size index · Weekly · Past year, to /);
     expect(glanceTiles(R).map((t) => [t.k, t.v, t.nifty, t.sub])).toEqual([
       ["Typical swing in a year · 3 yrs", "25.9%", "13.1%", "About 2.0 times as bumpy as the index."], ["Worst fall from a high · 3 yrs", "−24.6%", "−14.9%", "Deeper than the index."],
-      ["In the 10 worst weeks · past year", "−3.9%", "−2.7%", "Falls more when the market falls."], ["Beta, size-weighted", "1.82", "1.13", "More sensitive than its market (its own benchmarks)."]]);   // task #274: under it, the whole list's beta against the index compared with (Nifty 50 here)
+      ["In the 10 worst weeks · Past year", "−3.9%", "−2.7%", "Falls more when the market falls."], ["Beta, size-weighted", "1.82", "1.13", "More sensitive than its market (its own benchmarks)."]]);   // task #274: under it, the whole list's beta against the index compared with (Nifty 50 here)
     view(<RiskGlancePack r={R} split={split} />);
     // task #385 (open item 3): the shares left out of the beta and the swing are named, with why; the measuring notes are one small line
     expect(document.querySelector(".eqr-cover")!.textContent).toBe("FRACTAL has under a year of prices: left out of the beta and the list's swing; its own swing shows in Each share's risk.");
-    expect(document.querySelector(".eqr-meas")!.textContent).toMatch(/all to 13 Nov 2026 · 10 shares counted$/);
+    expect(document.querySelector(".eqr-meas")!.textContent).toMatch(/All to 13 Nov 2026 · 10 shares counted$/);
   });
   it("names the key figures: how the list moves, which size carries the risk, the highest beta", () => {
     // task #385: the shared Key figures, beta in plain words
@@ -64,7 +64,7 @@ describe("how the beta is built, and reading a beta (E73–E78)", () => {
     // task #388 (file 36, change 10): "How it is worked out" goes; three tabs fill the row, "3 ways to look · tap one"
     expect(screen.getAllByRole("tab").map((t) => `${t.querySelector("b")!.textContent}${t.getAttribute("aria-selected") === "true" ? "*" : ""}`)).toEqual(["By size*", "Where your shares sit", "Three ways to measure"]);
     expect(document.querySelector(".xtabs")!.classList.contains("eqb-tabs3")).toBe(true);
-    expect(document.querySelector(".x2-k")!.textContent).toBe("How it is built 3 ways to look · tap one");
+    expect(document.querySelector(".x2-k")!.textContent).toBe("How it is built 3 ways to look · Tap one");
     // audit of 26 Nov (file 38, Part D): the caption is the bar's first line, so the bar sits 18 px under the boxes above (was 37, the caption between)
     expect(document.querySelector(".xtabs.eqb-tabs3 > .x2-k")).toBeTruthy();
     expect(document.querySelector(".eqb-sum + .xtabs.eqb-tabs3")).toBeTruthy();

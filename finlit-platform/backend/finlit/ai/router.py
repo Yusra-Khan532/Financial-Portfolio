@@ -33,7 +33,7 @@ from .quota import Quota
 
 log = logging.getLogger("finlit.ai.router")
 
-AI_LABEL = "AI-assisted · not reviewed"
+AI_LABEL = "AI-assisted · Not reviewed"
 FACTS_ONLY_NOTE = "Summary unavailable right now; the facts below are complete"
 MAX_INVALID = 2                 # the first answer that fails a check, and the one retry on the next provider
 DEADLINE_S = 90.0               # no new provider is asked after this long

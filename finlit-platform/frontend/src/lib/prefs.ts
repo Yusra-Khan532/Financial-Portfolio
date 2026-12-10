@@ -75,7 +75,7 @@ export const WIDGETS: { id: string; label: string; nav?: string; blurb: string; 
   { id: "flows", label: "FII / DII flows", blurb: "Net buying and selling by foreign and domestic institutions.", min: "basic", size: "full", step: 3 },
   { id: "heatmap", label: "Index heatmap", blurb: "Stocks of an index as a map or a list, coloured by today's move.", min: "basic", size: "full", step: 3 },
   { id: "resultstoday", label: "Results today", blurb: "Companies that have filed, or are due to report, results.", min: "basic", size: "half", step: 4 },
-  { id: "filings", label: "Filings and news", blurb: "The latest exchange filings, tagged and shortened to one line.", min: "basic", size: "half", step: 4 },
+  { id: "filings", label: "Filings and news", blurb: "The latest exchange filings, tagged and shortened to one line.", min: "basic", size: "full", step: 4 },   // task #609: the full row, a table
   { id: "results", label: "Latest quarter results", blurb: "Newest quarter for your stocks: year-on-year and quarter-on-quarter, with a chart.", min: "basic", size: "full", step: 4 },
   { id: "ipos", label: "IPO open now", nav: "IPO", blurb: "Issues open now or opening soon, with price band and close date.", min: "basic", size: "full", step: 4 },
   { id: "alerts", label: "Alerts and saved screens", blurb: "Your active and triggered alerts, and your saved screens.", min: "basic", size: "quarter", step: 5 },
@@ -85,7 +85,12 @@ export const WIDGETS: { id: string; label: string; nav?: string; blurb: string; 
   { id: "commodities", label: "Gold & silver today", blurb: "MCX gold, silver and crude oil with the day change. Off until a licensed price source is connected.", min: "basic", size: "half", step: 3, off: true },
 ];
 /** The layout version this build draws (task #195). A layout saved under an older version is moved to it once (`migrateLayout`). */
-export const DASH_V = 2;
+export const DASH_V = 3;
+/** Task #609, once per member whose layout was saved under version 2: "Filings and news" saved at its old default width (half) takes the full row,
+ *  where it is drawn as a table. Nothing else changes: the order, the other widths and what is on or off stay as the member left them. */
+export function to609(dash: WidgetPref[]): WidgetPref[] {
+  return dash.map((w) => (w.id === "filings" && w.size === "half" ? { ...w, size: "full" } : w));
+}
 const defaultLayout = (): WidgetPref[] => WIDGETS.map((w) => ({ id: w.id, on: !w.off, size: w.size }));
 const DEFAULTS: Prefs = { palette: "gold", density: "comfortable", alerts: true, screenAlerts: true, profitGap: true, rotationCorner: true, rotationRank: false, digest: false, dashboard: defaultLayout(), sectorWatch: [], sectorAlerts: [], dashV: DASH_V, dashPortfolios: { equity: "all", mf: "all", etf: "all" }, followThemes: [], viewsSeen: [], wordBookmarks: [], wordSeen: "", dashUi: DASH_UI_DEFAULT, aiMemory: true, hiddenBlocks: [], academyDone: [], academyQuiz: [], academyLast: "", navPosition: "side" };
 
@@ -129,7 +134,7 @@ export const LESSON_ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
 export const QUIZ_SCORE = /^[a-z0-9][a-z0-9-]{0,47}:[0-9]:[1-9]$/;
 export const SECTOR_ALERT = /^(state|box|top5):(sectors|industries):[a-z0-9][a-z0-9-]{0,79}$/;
 function normalise(raw: Partial<Prefs> | null | undefined): Prefs {
-  return { palette: isPalette(raw?.palette) ? raw!.palette! : "gold", density: raw?.density === "compact" ? "compact" : "comfortable", alerts: raw?.alerts !== false, screenAlerts: raw?.screenAlerts !== false, profitGap: raw?.profitGap !== false, rotationCorner: raw?.rotationCorner !== false, rotationRank: raw?.rotationRank === true, digest: raw?.digest === true, dashboard: (raw?.dashV ?? 0) >= DASH_V ? normaliseLayout(raw?.dashboard) : migrateLayout(raw?.dashboard), dashV: DASH_V, sectorWatch: [...new Set((Array.isArray(raw?.sectorWatch) ? raw!.sectorWatch : []).filter((x): x is string => typeof x === "string" && /^[a-z0-9][a-z0-9-]{0,79}$/.test(x)))].slice(0, 60),
+  return { palette: isPalette(raw?.palette) ? raw!.palette! : "gold", density: raw?.density === "compact" ? "compact" : "comfortable", alerts: raw?.alerts !== false, screenAlerts: raw?.screenAlerts !== false, profitGap: raw?.profitGap !== false, rotationCorner: raw?.rotationCorner !== false, rotationRank: raw?.rotationRank === true, digest: raw?.digest === true, dashboard: (raw?.dashV ?? 0) >= DASH_V ? normaliseLayout(raw?.dashboard) : (raw?.dashV ?? 0) >= 2 ? to609(normaliseLayout(raw?.dashboard)) : migrateLayout(raw?.dashboard), dashV: DASH_V, sectorWatch: [...new Set((Array.isArray(raw?.sectorWatch) ? raw!.sectorWatch : []).filter((x): x is string => typeof x === "string" && /^[a-z0-9][a-z0-9-]{0,79}$/.test(x)))].slice(0, 60),
     dashPortfolios: { equity: pfChoice(raw?.dashPortfolios?.equity), mf: pfChoice(raw?.dashPortfolios?.mf), etf: pfChoice(raw?.dashPortfolios?.etf) } , followThemes: [...new Set((Array.isArray(raw?.followThemes) ? raw!.followThemes : []).filter((x): x is string => typeof x === "string" && /^[a-z0-9][a-z0-9-]{0,79}$/.test(x)))].slice(0, 40),
     sectorAlerts: [...new Set((Array.isArray(raw?.sectorAlerts) ? raw!.sectorAlerts : []).filter((x): x is string => typeof x === "string" && SECTOR_ALERT.test(x)))].slice(0, 180),
     viewsSeen: [...new Set((Array.isArray(raw?.viewsSeen) ? raw!.viewsSeen : []).filter((x): x is string => typeof x === "string" && /^[a-z0-9]{1,12}:[a-z0-9-]{1,24}$/.test(x)))].slice(0, 60),

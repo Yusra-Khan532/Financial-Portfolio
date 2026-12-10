@@ -27,9 +27,9 @@ describe("MF portfolio top (M4)", () => {
   });
   it("has one tile per tab, as the pack writes them", () => {
     expect(mfTiles(HS, SP, RK).map((t) => [t.id, t.k, t.v, t.sub])).toEqual([
-      ["funds", "Your funds", "Average · 62", "2 healthy · 3 average · each fund counted equally"],
+      ["funds", "Your funds", "Average · 62", "2 healthy · 3 average · Each fund counted equally"],
       ["mix", "Mix & overlap", "Moves like 1.3 of 4", "Equity-type funds move almost as one; the closest pair shares 10%"],
-      ["risk", "Risk analytics", "Lower · moves 0.71×", "Each fund against its own benchmark; swings 9.6% a year vs 14.3%"]]);
+      ["risk", "Risk analytics", "Lower · Moves 0.71×", "Each fund against its own benchmark; swings 9.6% a year vs 14.3%"]]);
     expect(mfTiles(HS, SP, RK).every((t) => t.help && t.how)).toBe(true);
   });
   it("has three Key figures cards on each tab, each jumping to its section", () => {

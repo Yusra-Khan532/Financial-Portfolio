@@ -19,6 +19,7 @@ import { ChartZoom } from "../ChartZoom";
 import { dateFormat } from "../../lib/format";
 import "../../styles/backtest.css";
 import "../../styles/scanner.css";
+import { capFirst } from "../../lib/dots";
 
 const getScan = () => apiGet<Scan>("/api/lab/scanner");
 const FIRST = 15;
@@ -48,7 +49,7 @@ export function Spark({ m, w = 104, h = 30, big = false }: { m: Match; w?: numbe
 function PastText({ m, few }: { m: Match; few: number }) {
   const p = m.past;
   if (!p.trades) return <span className="muted">No closed trades in the backtest{p.running ? " (one still running)" : ""}</span>;
-  return <><span className="lsc-pl">{p.trades} trades · {p.winRate == null ? "—" : `${p.winRate.toFixed(1)}%`} win rate</span> <span className="lsc-pl"><span className={tone(p.avgR)}>{rr(p.avgR)}</span> average</span>{p.trades < few ? <small className="bt-few">fewer than {few} trades</small> : null}</>;
+  return <><span className="lsc-pl">{p.trades} trades · {capFirst(p.winRate == null ? "—" : `${p.winRate.toFixed(1)}%`)} win rate</span> <span className="lsc-pl"><span className={tone(p.avgR)}>{rr(p.avgR)}</span> average</span>{p.trades < few ? <small className="bt-few">fewer than {few} trades</small> : null}</>;
 }
 
 function MatchPop({ r, s }: { r: Row; s: Scan }) {
@@ -78,7 +79,7 @@ function MatchPop({ r, s }: { r: Row; s: Scan }) {
 function RulePop({ rule, i, n, fresh, previous }: { rule: ScanRule; i: number; n: number; fresh: number; previous?: string | null }) {
   return (
     <>
-      <header className="oflow-pop-h"><div><b>{rule.name}</b><small>Rule {i + 1} of 23 · {rule.kind}</small></div>
+      <header className="oflow-pop-h"><div><b>{rule.name}</b><small>Rule {i + 1} of 23 · {capFirst(rule.kind)}</small></div>
         <div className="r"><small>matches</small><b>{n}</b></div></header>
       <p className="oflow-pop-what"><b>Trigger:</b> {rule.trigger}</p>
       <p className="oflow-pop-what"><b>Lower exit level:</b> {rule.lowerRule}</p>
@@ -96,7 +97,7 @@ function Summary({ s, rows, chosen, choose }: { s: Scan; rows: Row[]; chosen: st
   return (
     <ChartZoom label="Matches per rule">
       <div className="lsc-sum">
-        <h3 className="lsc-h3">Matches per rule <small className="muted">all 23 rules, in their list order · {dmy(s.barsDate)} close</small></h3>
+        <h3 className="lsc-h3">Matches per rule <small className="muted">all 23 rules, in their list order · {capFirst(dmy(s.barsDate))} close</small></h3>
         <ol className="lsc-bars" aria-label="Matches per rule" data-chart="lsc-rules">{per.map(({ rule, count: n, fresh }, i) => (
           <li key={rule.id}>
             <button type="button" className="lsc-bar" aria-pressed={chosen === rule.id} aria-label={`${rule.name}: ${n} ${n === 1 ? "stock" : "stocks"}${rule.available ? "" : " (not checked)"}`}
@@ -133,7 +134,7 @@ function Table({ rows, s }: { rows: Row[]; s: Scan }) {
         <table className="bt-table lsc-table">
           <caption className="sr-only">Stocks whose latest daily bar matches a rule's conditions, in the rules' list order and then by symbol</caption>
           <thead><tr>
-            <th scope="col">Stock</th><th scope="col">Rule · trigger</th><th scope="col" className="num">Close</th>
+            <th scope="col">Stock</th><th scope="col">Rule · Trigger</th><th scope="col" className="num">Close</th>
             <th scope="col" className="num">Lower exit level</th><th scope="col" className="num">Volume vs avg</th><th scope="col">Sector</th>
             <th scope="col">Past results (this stock)</th><th scope="col">Today</th><th scope="col">Last 40 closes</th>
           </tr></thead>
@@ -141,7 +142,7 @@ function Table({ rows, s }: { rows: Row[]; s: Scan }) {
             <tr key={r.rule.id + r.symbol} onPointerMove={(e) => tip.show(e, <MatchPop r={r} s={s} />)} onPointerLeave={() => tip.hide()}>
               <th scope="row"><Link className="lsc-stock" to={backtestLink(r.symbol, r.rule.id)} aria-label={`${r.symbol}: ${r.rule.name} in the Strategy backtest`}>{r.symbol}</Link>
                 <small className="muted">{r.name}{r.fno ? <span className="lsc-fno">F&O</span> : null}</small></th>
-              <td className="lsc-rule">{r.rule.name}<small className="muted">rule {r.order + 1} · trigger {dmy(r.day)}</small></td>
+              <td className="lsc-rule">{r.rule.name}<small className="muted">rule {r.order + 1} · Trigger {dmy(r.day)}</small></td>
               <td className="num">{inr(r.close)}</td>
               <td className="num">{inr(r.lower)}<small>{r.distPct == null ? "—" : `${r.distPct.toFixed(2)}% under`}</small><Flags r={r} s={s} /></td>
               <td className="num">{times(r.volRatio)}<small>{count(r.volume)} shares</small></td>
@@ -163,7 +164,7 @@ function Cards({ rows, s }: { rows: Row[]; s: Scan }) {
       <ol className="lsc-cards" aria-label="Stocks matching the rules">{rows.map((r) => (
         <li key={r.rule.id + r.symbol}><article className="lsc-card" aria-label={`${r.symbol}, ${r.rule.name}`}>
           <header><div><h3>{r.symbol}{r.fno ? <span className="lsc-fno">F&O</span> : null}</h3><small className="muted">{r.name}</small></div><Since r={r} s={s} /></header>
-          <p className="lsc-card-rule">{r.rule.name} <small className="muted">rule {r.order + 1} · trigger {dmy(r.day)}</small></p>
+          <p className="lsc-card-rule">{r.rule.name} <small className="muted">rule {r.order + 1} · Trigger {dmy(r.day)}</small></p>
           <Spark m={r} w={300} h={44} />
           <dl className="bt-card-g">
             <div><dt>Close</dt><dd>{inr(r.close)}</dd></div>
@@ -208,7 +209,7 @@ export function SetupScanner() {
   return (
     <section className="card oflow-board lab-bt lab-sc" aria-labelledby="lsc-h">
       <div className="oflow-hero-h"><div><h2 id="lsc-h">Setup scanner</h2>
-        <p className="oflow-money-line">{s?.ready ? `${dmy(s.barsDate)} close · ${count(s.universe)} NSE stocks · ${rows.length} matches across the 23 rules` : "Each weekday evening: the NSE stocks whose latest daily bar matches each of the 23 fixed rules"}</p></div></div>
+        <p className="oflow-money-line">{s?.ready ? `${dmy(s.barsDate)} close · ${capFirst(count(s.universe))} NSE stocks · ${capFirst(rows.length)} matches across the 23 rules` : "Each weekday evening: the NSE stocks whose latest daily bar matches each of the 23 fixed rules"}</p></div></div>
       <p className="bt-note" role="note">{NOTE}</p>
       {q.isPending && <div className="skeleton" style={{ height: 420 }} aria-label="Loading the latest scan" />}
       {q.isError && <div className="formerr" role="alert">The latest scan could not be loaded right now. Try again in a minute.</div>}

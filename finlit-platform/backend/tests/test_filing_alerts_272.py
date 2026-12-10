@@ -54,7 +54,7 @@ def test_lists_resolve_equity_accounts_watchlists_and_mine():
 def test_bell_words_for_one_filing_and_one_summary_a_day():
     t, b, link = fa.bell_one({"symbol": "WELCORP", "name": "Welspun Corp", "event": "order", "title": "Order worth Rs 1,200 crore", "item_date": date(2026, 11, 19)},
                              "On your watchlist · my watchlist")
-    assert t == "Order win · Welspun Corp" and "Order worth Rs 1,200 crore (19 Nov)" in b and b.endswith("sent on the evening of the day it is filed")
+    assert t == "Order win · Welspun Corp" and "Order worth Rs 1,200 crore (19 Nov)" in b and b.endswith("Sent on the evening of the day it is filed")
     assert link == "/discover/changes/order?q=Welspun%20Corp"
     t, b, link = fa.bell_summary([{"symbol": "TECHM", "name": "Tech Mahindra", "event": "fundraise", "item_date": date(2026, 11, 19)},
                                   {"symbol": "ZENSARTECH", "name": "Zensar Technologies", "event": "management", "item_date": date(2026, 11, 15)}],
@@ -85,7 +85,7 @@ async def test_a_list_alert_is_one_alert_fires_per_filing_and_skips_a_tax_order(
     assert await run(app) == 1
     n = (await c.get("/api/notifications")).json()["notifications"]
     assert len(n) == 1 and n[0]["title"] == "Order win · Reliance Industries" and "NHAI" in n[0]["body"] and "GST" not in n[0]["body"]
-    assert n[0]["link"] == "/discover/changes/order?q=Reliance%20Industries" and n[0]["body"].startswith("On your watchlist · my watchlist")
+    assert n[0]["link"] == "/discover/changes/order?q=Reliance%20Industries" and n[0]["body"].startswith("On your watchlist · My watchlist")
     assert await run(app) == 0                                                          # nothing new
     await c.aclose()
 
@@ -169,9 +169,9 @@ async def test_276_the_etf_list_is_the_companies_inside_the_members_etfs_and_its
             await conn.execute("INSERT INTO disclosure_isin (isin, symbol) VALUES ($1, $2) ON CONFLICT DO NOTHING", isin, sym)
         lst = await fa.etf_list(conn, uid)
     # equal weights (no units): Welspun 0.72% x 1/2 = 0.36% stays; Tiny 0.5% x 1/2 = 0.25% is under 0.3%
-    assert lst == {"ref": "etf", "label": "ETF portfolio · companies inside your ETFs", "symbols": ["WELCORP"]}
+    assert lst == {"ref": "etf", "label": "ETF portfolio · Companies inside your ETFs", "symbols": ["WELCORP"]}
     lists = (await c.get("/api/alerts/lists")).json()["lists"]
-    assert {"ref": "etf", "label": "ETF portfolio · companies inside your ETFs", "count": 1} in lists and lists[-1]["ref"] == "mine"
+    assert {"ref": "etf", "label": "ETF portfolio · Companies inside your ETFs", "count": 1} in lists and lists[-1]["ref"] == "mine"
     r = await c.post("/api/alerts", json={"metric": "discover_filing", "op": "event", "list": "etf", "kinds": ["order"], "channels": ["app"]})
     assert r.status_code == 201, r.text
     assert fa.list_page("etf") == "/etf-portfolio#what-changed"
@@ -181,7 +181,7 @@ async def test_276_the_etf_list_is_the_companies_inside_the_members_etfs_and_its
     await add_signal(app, top + 2, "TINYCO", "order", "Order worth Rs 5 crore")                                   # under 0.3% of the ETFs
     assert await run(app) == 1
     n = (await c.get("/api/notifications")).json()["notifications"]
-    assert len(n) == 1 and "line pipes" in n[0]["body"] and n[0]["body"].startswith("On your etf portfolio · companies inside your etfs")
+    assert len(n) == 1 and "line pipes" in n[0]["body"] and n[0]["body"].startswith("On your ETF portfolio · Companies inside your ETFs")
     await c.aclose()
 
 
@@ -206,9 +206,9 @@ async def test_275_the_mf_list_is_the_companies_inside_the_members_funds_and_its
             await conn.execute("INSERT INTO disclosure_isin (isin, symbol) VALUES ($1, $2) ON CONFLICT DO NOTHING", isin, sym)
         lst = await fa.mf_list(conn, uid)
     # two funds, each counting the same: ITC 19.2% x 1/2 = 9.6% stays; Small 0.4% x 1/2 = 0.2% is under 0.3%; the liquid fund holds no company
-    assert lst == {"ref": "mf", "label": "MF portfolio · companies inside your funds", "symbols": ["ITCX"]}
+    assert lst == {"ref": "mf", "label": "MF portfolio · Companies inside your funds", "symbols": ["ITCX"]}
     lists = (await c.get("/api/alerts/lists")).json()["lists"]
-    assert {"ref": "mf", "label": "MF portfolio · companies inside your funds", "count": 1} in lists and lists[-1]["ref"] == "mine"
+    assert {"ref": "mf", "label": "MF portfolio · Companies inside your funds", "count": 1} in lists and lists[-1]["ref"] == "mine"
     r = await c.post("/api/alerts", json={"metric": "discover_filing", "op": "event", "list": "mf", "kinds": ["order", "fundraise"], "channels": ["app"]})
     assert r.status_code == 201, r.text
     assert fa.list_page("mf") == "/mf-portfolio#what-changed"
@@ -218,5 +218,5 @@ async def test_275_the_mf_list_is_the_companies_inside_the_members_funds_and_its
     await add_signal(app, top + 2, "SMALLX", "order", "Order worth Rs 2 crore")                                    # under 0.3% of the funds
     assert await run(app) == 1
     n = (await c.get("/api/notifications")).json()["notifications"]
-    assert len(n) == 1 and "Rs 120 crore" in n[0]["body"] and n[0]["body"].startswith("On your mf portfolio · companies inside your funds")
+    assert len(n) == 1 and "Rs 120 crore" in n[0]["body"] and n[0]["body"].startswith("On your MF portfolio · Companies inside your funds")
     await c.aclose()

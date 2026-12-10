@@ -7,6 +7,7 @@ import type { KfCard, KfGo } from "../portfolio/kit/keyFigs";
 import { pickCards } from "../portfolio/kit/keyFigs";
 import { andList } from "../portfolio/shared/words";
 import { num as fmtNum } from "./format";
+import { capFirst } from "./dots";
 
 export type EtfKfCtx = { d: EtfPortfolio; ins?: Inside; rk?: EtfRisk };
 type Cand = (c: EtfKfCtx) => KfCard | null;
@@ -33,7 +34,7 @@ const WINDOW: Record<string, string> = { "1y": "past year", "2y": "past 2 years"
 type BetaWindow = { index?: string | null; grain?: string | null; window?: string | null; from?: string | null; to?: string | null } | null | undefined;
 /** "vs Nifty 500 · weekly · past year": printed under every beta. Without the server's window, the page's own contract (betaPast is weekly, past year). */
 export function betaWindowText(w: BetaWindow): string {
-  return `vs ${w?.index || "Nifty 500"} · ${GRAIN[w?.grain ?? ""] ?? "weekly"} · ${WINDOW[w?.window ?? ""] ?? "past year"}`;
+  return `vs ${w?.index || "Nifty 500"} · ${capFirst(GRAIN[w?.grain ?? ""] ?? "Weekly")} · ${capFirst(WINDOW[w?.window ?? ""] ?? "Past year")}`;
 }
 /** "3 yrs, daily": the window of the index figure beside the list's swing. Years from the server, else from the dates it sent. */
 export function benchWindow(b: EtfRisk["bench"] | undefined): string {
@@ -223,7 +224,7 @@ export const howMuchItSwings: Cand = ({ rk }) => {
   return { id: "swing", tone: "info", k: "How much it swings", q: "How much does it swing in a year?", big: `${l.swing.toFixed(1)}%`, ans: `in a typical year, against ${b.swing.toFixed(1)}% for the Nifty 500`, lead: `${l.swing.toFixed(1)}% in a typical year`, rest: `, against ${b.swing.toFixed(1)}% for the Nifty 500.`,
     rows: [{ label: "Your list", value: l.swing, max, text: `${l.swing.toFixed(1)}%`, neg: l.swing > b.swing }, { label: "Nifty 500", value: b.swing, max, text: `${b.swing.toFixed(1)}%`, muted: true }],
     note: `${l.worstFall != null && b.worstFall != null ? `Its worst fall from a high was ${signed(l.worstFall, 1)}, against ${signed(b.worstFall, 1)} for the Nifty 500.` : ""}${chk.over ? ` Data to check: the list's swing is above the ${chk.cap!.toFixed(1)}% average of its ETFs, which a mix cannot be.` : ""}`.trim(),
-    from: `Nifty 500 ${b.swing.toFixed(1)}% · ${benchWindow(b)}`, go: go("See each ETF's risk", "jump", "etp-each") };
+    from: `Nifty 500 ${b.swing.toFixed(1)}% · ${capFirst(benchWindow(b))}`, go: go("See each ETF's risk", "jump", "etp-each") };
 };
 
 /** Each view's ordered list. */
@@ -254,4 +255,4 @@ export function insideCompanies(d: EtfPortfolio, ins: Inside | undefined, min = 
   return [...m.values()].filter((x) => x.w >= min - 1e-9).sort((a, b) => b.w - a.w);
 }
 /** "0.36% of your ETFs · SMALL250". */
-export const insideLine = (c: InsideCo) => `${c.w.toFixed(2)}% of your ETFs${c.etfs.length ? ` · ${c.etfs.join(", ")}` : ""}`;
+export const insideLine = (c: InsideCo) => `${c.w.toFixed(2)}% of your ETFs${c.etfs.length ? ` · ${capFirst(c.etfs.join(", "))}` : ""}`;

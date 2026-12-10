@@ -47,7 +47,7 @@ const point = (el: Element) => { const e = new MouseEvent("pointermove", { bubbl
 
 describe("Stock zones, the words", () => {
   it("puts the stock's day in one plain line", () => {
-    expect(zonesLine(Z)).toBe("RELIANCE at ₹1,421.50 (+0.85%) · above VWAP · above the opening range · between VWAP ₹1,412.00 and Pivot R1 ₹1,430.00");
+    expect(zonesLine(Z)).toBe("RELIANCE at ₹1,421.50 (+0.85%) · Above VWAP · Above the opening range · Between VWAP ₹1,412.00 and Pivot R1 ₹1,430.00");
   });
   it("names the nearest level above and below, and leaves filled or broken zones out of the open list", () => {
     expect(between(Z.levels, 1421.5)).toMatchObject({ above: { key: "R1" }, below: { key: "VWAP" } });

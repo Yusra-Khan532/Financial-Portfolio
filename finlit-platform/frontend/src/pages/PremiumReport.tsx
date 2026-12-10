@@ -14,6 +14,7 @@ import { useDocTitle } from "../lib/title";
 import { GoldLock, PremiumHead } from "./Premium";
 import { ChartHelp } from "../components/ChartHelp";
 import { coTitle, subLine, titleOf } from "../lib/companyLabel";
+import { capFirst } from "../lib/dots";
 
 const KEYS = ["pe", "pb", "roe", "roce", "operating_margin", "net_margin", "debt_to_equity", "current_ratio", "dividend_yield"];
 
@@ -33,9 +34,9 @@ function Report({ symbol }: { symbol: string }) {
     <article className="pm-rep" aria-label={`Premium report for ${d.profile.name}`}>
       <p className="pm-noprint" style={{ textAlign: "right" }}><button className="btn primary" onClick={() => window.print()}><Icon name="notes" /> Print or save as PDF</button></p>
       <header className="pm-cover">
-        <div><p className="faint" style={{ margin: 0, letterSpacing: ".14em", textTransform: "uppercase", fontSize: "var(--fs-12)", fontWeight: 700, color: "var(--gold)" }}>FinLit Ventures · Premium report · {dateIN(new Date().toISOString())}</p>
+        <div><p className="faint" style={{ margin: 0, letterSpacing: ".14em", textTransform: "uppercase", fontSize: "var(--fs-12)", fontWeight: 700, color: "var(--gold)" }}>FinLit Ventures · Premium report · {capFirst(dateIN(new Date().toISOString()))}</p>
           <h1 className="ui-title" style={{ margin: "8px 0 4px" }}>{d.profile.name}</h1>
-          <p className="muted" style={{ margin: 0 }}>{d.profile.symbol} · {d.profile.sector || MINUS}{d.profile.industry ? ` · ${d.profile.industry}` : ""} · {d.meta.statement === "standalone" ? "Standalone" : "Consolidated"} figures</p></div>
+          <p className="muted" style={{ margin: 0 }}>{d.profile.symbol} · {capFirst(d.profile.sector || MINUS)}{d.profile.industry ? ` · ${capFirst(d.profile.industry)}` : ""} · {d.meta.statement === "standalone" ? "Standalone" : "Consolidated"} figures</p></div>
         {d.sparkline.c.length > 1 && <div className="spk" aria-label="Price over the last year"><Spark values={d.sparkline.c} color={d.sparkline.c[d.sparkline.c.length - 1] >= d.sparkline.c[0] ? "var(--gain)" : "var(--loss)"} w={220} h={70} /><p className="faint" style={{ margin: 0, fontSize: "var(--fs-12)", textAlign: "right" }}>Price, last 12 months <ChartHelp id="report-spark" /></p></div>}
       </header>
       <div className="pm-cards" style={{ marginTop: 18 }}>

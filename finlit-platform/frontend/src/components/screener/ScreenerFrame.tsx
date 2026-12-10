@@ -27,6 +27,7 @@ import type { Screener } from "./useScreener";
 import { CoLogo } from "../CoLogo";
 import { ChartPanel, type PanelRow } from "./ChartPanel";
 import { HeadStrip } from "./HeadStrip";
+import { afterDot, capFirst } from "../../lib/dots";
 
 export type Tile = [label: string, value: string, why?: string];
 
@@ -117,7 +118,7 @@ export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, s
    *  screen readers. The size bucket is in the Market cap column. A company with no short symbol has its name on line 1 already. */
   const coSub = (r: Screener["pg"]["view"][number]) => {
     const c = coLine ? coLine(r) : { industry: r.lv?.industry ?? r.sector ?? "Sector not listed", path: r.lv ? `${r.lv.macro} › ${r.lv.sector} › ${r.lv.industry}` : null };
-    const text = [subOf(r), c.industry].filter(Boolean).join(" · ");
+    const text = [subOf(r), c.industry].filter(Boolean).map(afterDot).join(" · ");
     return <small className="sxp-sub" title={text + (c.path ? ` (${c.path})` : "")}>{text}{c.path && <span className="sr"> ({c.path})</span>}</small>;
   };
   const sortVal = `${sort.key}:${sort.dir}`;
@@ -159,7 +160,7 @@ export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, s
             <button type="button" className="sx-close btn" onClick={() => setDrawer(false)}>Close filters</button>
             <form onSubmit={(e) => { e.preventDefault(); s.apply(s.draft, true); }} onBlurCapture={(e) => { if ((e.target as HTMLElement).matches?.('input[type="number"]') && dirty && !bad) s.apply(); }} noValidate>
               <FgxFocus.Provider value={want}>
-              <div className="fgx-top"><span>Filters{filterCount > 0 ? ` · ${filterCount} active` : ""}</span><span className="fgx-tl"><button type="button" className="fgx-link" onClick={() => s.setHow(true)}><Icon name="info" /> {howTitle}</button></span></div>
+              <div className="fgx-top"><span>Filters{filterCount > 0 ? ` · ${capFirst(filterCount)} active` : ""}</span><span className="fgx-tl"><button type="button" className="fgx-link" onClick={() => s.setHow(true)}><Icon name="info" /> {howTitle}</button></span></div>
               {presets && <FilterGroup id="quick" title="Quick views" defaultOpen hint={<>Ready-made score combinations. <ChartHelp id="score-filter" /></>}>{presets}</FilterGroup>}
               <FilterGroup id="cap" title="Market cap" defaultOpen active={draft.caps.length}>
                 <div role="group" aria-label="Market cap size">{CAPS.map((c) => <CheckRow key={c} label={`${c} cap`} count={facets.caps[c]} checked={draft.caps.includes(c)} onChange={() => setDraft((d) => ({ ...d, caps: s.toggle(d.caps, c) }))} />)}</div>
@@ -180,7 +181,7 @@ export function ScreenerFrame({ s, splitKey, title, intro, sideLabel, presets, s
           </>}
 
           <section className="scr-main card" aria-label="Results">
-            {headerFilters ? <div className="hf-top"><p className="hf-count" aria-live="polite">{isLoading ? "Loading companies…" : <>{nf(rows.length, 0)} {rows.length === 1 ? "company" : "companies"}{chips.length || qTrim ? " match these filters" : <span className="hf-none"> · no filters applied</span>}</>}</p>
+            {headerFilters ? <div className="hf-top"><p className="hf-count" aria-live="polite">{isLoading ? "Loading companies…" : <>{nf(rows.length, 0)} {rows.length === 1 ? "company" : "companies"}{chips.length || qTrim ? " match these filters" : <span className="hf-none"> · No filters applied</span>}</>}</p>
               <div className="hf-tools">{columnsMenu}<SortMenu value={sortVal} options={sortOpts.map(([k, d, l]) => ({ v: `${k}:${d}`, label: l }))} onPick={(v) => { const [k, d] = v.split(":"); s.go({ sort: { key: k as SortKey, dir: Number(d) as 1 | -1 }, page: 0 }); }} /></div></div> :
             <div className="sx-top">
               <button type="button" className="btn sx-fbtn" onClick={() => setDrawer(true)} aria-haspopup="dialog">Filters{filterCount > 0 && <span className="dotn">{filterCount}</span>}{dirty && <span className="sr"> (unsaved changes)</span>}</button>

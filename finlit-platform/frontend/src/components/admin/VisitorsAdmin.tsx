@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "../../lib/api";
 import { dateFormat } from "../../lib/format";
 import "../../styles/visitors-admin.css";
+import { afterDot } from "../../lib/dots";
 
 export type VisitorsReport = {
   from: string; to: string; days: number; countingSince: string | null;
@@ -66,7 +67,7 @@ export function VisitorsAdmin() {
           <thead><tr><th>Page</th><th className="n">Opened</th><th className="n">Visits started here</th></tr></thead>
           <tbody>{r.pages.map((p) => <tr key={p.path}><td className="vis-path">{p.path}</td><td className="n">{num(p.views)}</td><td className="n">{num(p.visits)}</td></tr>)}</tbody>
         </table></div> : <p className="muted">No pages opened in this period yet.</p>}
-        {r.devices.length > 0 && <p className="muted">{r.devices.map((d) => `${d.device === "mobile" ? "Phone" : "Desktop"}: ${share(d.views, r.totals.views)} of pages opened`).join(" · ")}</p>}
+        {r.devices.length > 0 && <p className="muted">{r.devices.map((d) => `${d.device === "mobile" ? "Phone" : "Desktop"}: ${share(d.views, r.totals.views)} of pages opened`).map(afterDot).join(" · ")}</p>}
       </section>
 
       <section className="card acct-c vis">

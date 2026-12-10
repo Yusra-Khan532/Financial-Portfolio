@@ -133,7 +133,7 @@ export function AiQuotasAdmin() {
           {keys.map(([k, ok]) => <li key={k} className={ok ? "aqp-ok" : "aqp-idle"}><code>{k}</code> {ok ? "set" : "not set"}</li>)}
         </ul>
         <div className="aqp-go"><button className="btn" disabled={canary.isPending} onClick={() => canary.mutate()}>{canary.isPending ? "Running the canary…" : "Run the canary now"}</button>
-          <span className="muted">As of {s.nowIst} IST · refreshes every minute</span></div>
+          <span className="muted">As of {s.nowIst} IST · Refreshes every minute</span></div>
       </section>
 
       <section className="card acct-c" aria-labelledby="aqp-calls">
@@ -142,7 +142,7 @@ export function AiQuotasAdmin() {
           <thead><tr><th>Provider</th><th>State</th><th>Used</th><th>Left</th><th>This minute</th><th>Day resets (IST)</th><th>Canary</th></tr></thead>
           <tbody>{s.providers.map((p) => (
             <tr key={p.id} className={p.demoted ? "aqp-dem" : undefined}>
-              <td><b>{p.label}</b><div className="muted mono">{p.id} · {p.modelId || (p.provider === "anthropic" ? "FinLit AI's model" : "no model id")} · {p.dataClass === "member" ? "member data too" : "public text only"}</div></td>
+              <td><b>{p.label}</b><div className="muted mono">{p.id} · {p.modelId || (p.provider === "anthropic" ? "FinLit AI's model" : "No model id")} · {p.dataClass === "member" ? "Member data too" : "Public text only"}</div></td>
               <td><State s={p.state} detail={p.stateDetail} />{p.stateDetail && p.state !== "ready" && <div className="muted aqp-why">{p.stateDetail}</div>}</td>
               <td>{usedText(p.usage)}{p.usage.outcomes && (p.usage.outcomes.quota || p.usage.outcomes.error || p.usage.outcomes.invalid)
                 ? <div className="muted aqp-why">{p.usage.outcomes.quota} quota · {p.usage.outcomes.error} failed · {p.usage.outcomes.invalid} failed a check</div> : null}</td>
@@ -160,7 +160,7 @@ export function AiQuotasAdmin() {
         <ul className="aqp-tasks">{s.tasks.map((t) => (
           <li key={t.task}>
             <div className="aqp-task"><b>{t.label}</b>{t.memberData && <span className="aqp-tag">member data</span>}
-              <span className="muted"> · {t.inUse ? <>in use now: <b>{t.order.find((o) => o.id === t.inUse)?.label}</b></> : "no provider ready: facts only"}</span></div>
+              <span className="muted"> · {t.inUse ? <>in use now: <b>{t.order.find((o) => o.id === t.inUse)?.label}</b></> : "No provider ready: facts only"}</span></div>
             <ol className="aqp-chain">{t.order.map((o) => (
               <li key={o.id} className={o.id === t.inUse ? "aqp-now" : undefined}><span className="aqp-n">{o.priority}</span> {o.label} <State s={o.state} />{o.demoted && <span className="aqp-demtxt"> demoted</span>}</li>))}
             </ol>

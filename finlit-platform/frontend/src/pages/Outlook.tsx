@@ -19,6 +19,7 @@ import { OutlookPicker } from "../components/OutlookPicker";
 import { pushRecent, takeaways } from "../lib/outlookPick";
 import { Info } from "../components/Info";
 import "../styles/outlook.css";
+import { capFirst } from "../lib/dots";
 
 const TABS: { kind: Kind; label: string }[] = [{ kind: "profit", label: "Profit" }, { kind: "revenue", label: "Revenue" }];
 const NOTE = "Estimates from the company's own history and its sector, not a prediction or advice. The weights are starting values and have not yet been validated.";
@@ -87,13 +88,13 @@ function AssumptionGroup({ kind, letter, horizon, names, base, mine, rate, rows,
           const w = DEFAULT_WEIGHTS[kind][horizon][l];
           return (
             <div className="ol-sl" key={l}>
-              <span className="ol-sl-l"><label htmlFor={`ol-${kind}-${l}`}>{name}</label><Info g={inputHelp(kind, l, name, w, hz.label)} /><small className="faint ol-sl-ref">{ref} · counts {w}%</small></span>
+              <span className="ol-sl-l"><label htmlFor={`ol-${kind}-${l}`}>{name}</label><Info g={inputHelp(kind, l, name, w, hz.label)} /><small className="faint ol-sl-ref">{ref} · Counts {w}%</small></span>
               <RateBox id={`ol-${kind}-${l}`} value={v} set={set} label={name} mine={mine[l] != null && (!has || Math.abs(base[l] - v) >= VALUE_STEP / 2)} onCommit={(n) => onChange(l, n)} />
             </div>);
         })}
       </fieldset>
       <div className="ol-calc" aria-live="polite">
-        <p className="ol-calc-l">Calculated · not editable <Info g={{ key: `ol-calc-${kind}`, label: `Combined yearly rate, ${KIND_LABEL[kind].toLowerCase()}`, what: `Each rate above is multiplied by its ${hz.label.toLowerCase()} weight (the “counts” figure) and the results are added. An input with no figure drops out and its weight is shared across the others in proportion. The weights are FinLit's and do not change.` }} /></p>
+        <p className="ol-calc-l">Calculated · Not editable <Info g={{ key: `ol-calc-${kind}`, label: `Combined yearly rate, ${KIND_LABEL[kind].toLowerCase()}`, what: `Each rate above is multiplied by its ${hz.label.toLowerCase()} weight (the “counts” figure) and the results are added. An input with no figure drops out and its weight is shared across the others in proportion. The weights are FinLit's and do not change.` }} /></p>
         <p className="ol-calc-v"><b className="mono">{rate == null ? "—" : signedPct(rate, 2)}</b> <span>a year</span></p>
         <p className="ol-calc-d">Combined yearly rate: each rate is set on its own; FinLit's {hz.label.toLowerCase()} weights (the “counts” figures) combine them into one.</p>
         {rows.some((r) => r.contributionPts != null) && (
@@ -127,14 +128,14 @@ function ChartCard({ sym, kind, horizon, own, gold }: { sym: string; kind: Kind;
   const who = own ? MINE : "FinLit model";
   const hid = `ol-ch-${kind}`;
   const title = <>{KIND_LABEL[kind]}: reported and estimate <Info g={{ key: hid, label: `${KIND_LABEL[kind]}: reported and estimate`, what: `The solid line and filled dots are the ${kind === "profit" ? "net profit" : "revenue"} the company reported each financial year; the dashed line and hollow dots after the divider are estimates, from ${own ? "your growth rates" : "the FinLit model"}. Estimates are not results.` }} /></>;
-  const sub = <><b>{KIND_LABEL[kind]}</b> · ₹ crore · reported and estimated</>;
+  const sub = <><b>{KIND_LABEL[kind]}</b> · ₹ crore · Reported and estimated</>;
   return (
     <section className={"card ol-chartcard ol-cc-" + kind + (mine.isFetching ? " is-busy" : "")} aria-labelledby={hid} aria-busy={mine.isFetching}>
       {mine.isLoading && !d ? <><h2 id={hid} className="ol-cc-h">{title}</h2><Skeleton /></> : mine.error && !d ? <><h2 id={hid} className="ol-cc-h">{title}</h2><p className="formerr" role="alert">{(mine.error.body?.detail as string) || "Could not load this chart."}</p></> : d && series ? (
         <>
           <OutlookChart kind={kind} symbol={sym} series={series} who={who} horizonLabel={d.horizon.label.toLowerCase()} title={title} sub={sub} titleId={hid} />
           {!d.forecast.available && <p className="ol-empty" role="note"><b>No estimate drawn.</b> {d.forecast.reason}</p>}
-          {d.forecast.available && <p className="faint ol-chart-note">Estimate from {who === MINE ? "your growth rates" : "the FinLit model"} · {d.horizon.label.toLowerCase()} ({d.horizon.span}){d.adjustedYears.length ? ` · reported years ${d.adjustedYears.join(", ")} adjusted for one-off items` : ""}</p>}
+          {d.forecast.available && <p className="faint ol-chart-note">Estimate from {who === MINE ? "your growth rates" : "the FinLit model"} · {capFirst(d.horizon.label.toLowerCase())} ({d.horizon.span}){d.adjustedYears.length ? ` · Reported years ${d.adjustedYears.join(", ")} adjusted for one-off items` : ""}</p>}
         </>) : <h2 id={hid} className="ol-cc-h">{title}</h2>}
     </section>
   );
@@ -158,7 +159,7 @@ export function BuildTable({ d }: { d: Outlook }) {
         <tbody>
           {d.rate.rows.map((r) => (
             <tr key={r.key} className={r.status === "unavailable" ? "is-na" : ""}>
-              <th scope="row">{r.label}<small className="faint">{r.status === "ok" ? r.method + (r.detail && !r.method?.includes("peers") ? ` · ${r.detail}` : "") : r.reason}</small></th>
+              <th scope="row">{r.label}<small className="faint">{r.status === "ok" ? r.method + (r.detail && !r.method?.includes("peers") ? ` · ${capFirst(r.detail)}` : "") : r.reason}</small></th>
               <td className="num mono">{r.valuePct == null ? "—" : signedPct(r.valuePct, 2)}{r.capped && r.rawPct != null && <small className="faint">limited from {signedPct(r.rawPct, 1)}</small>}</td>
               <td className="num mono">{nf(r.weightPct, 1)}%</td>
               <td className="num mono">{r.status === "ok" ? `${nf(r.effectiveWeightPct, 1)}%` : "—"}</td>
@@ -314,7 +315,7 @@ export function OutlookPage() {
             {TABS.map((t, i) => (
               <button key={t.kind} ref={(el) => { tabRefs.current[i] = el; }} role="tab" id={`ol-tab-${t.kind}`} aria-selected={kind === t.kind} aria-controls="ol-panel" tabIndex={kind === t.kind ? 0 : -1}
                 className={kind === t.kind ? "on" : ""} onClick={() => setKind(t.kind)} onKeyDown={(e) => onTabKey(e, i)}>{t.label} estimate</button>))}
-            <span className="ol-tabs-hz">{hz.label} · {hz.span}</span>
+            <span className="ol-tabs-hz">{hz.label} · {capFirst(hz.span)}</span>
           </div>
           <div id="ol-panel" role="tabpanel" aria-labelledby={`ol-tab-${kind}`} className="ol-panel">
             {!gold ? null : q.isLoading && !d ? <Skeleton /> : err && !d ? (
@@ -327,7 +328,7 @@ export function OutlookPage() {
                   <details className="ol-acc"><summary><span>Why these inputs and weights</span><em>{d.mode === "custom" ? MINE : "FinLit model"}</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></summary><p className="ol-disc">Each year's figure is the year before, grown by one weighted yearly growth rate, made from the company's own growth and its sector's. The weights are the team's starting values and have not yet been validated against later results.</p></details>
                   <details className="ol-acc"><summary><span>Important notes</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></summary><p className="ol-disc">{d.disclaimer} Information only, not investment advice.</p>{d.isLender && <p className="ol-note" role="note"><Icon name="info" />This is a bank or lender: total income is used as its revenue.</p>}</details>
                 </div>
-                <p className="faint ol-foot">Latest reported year {d.asOf.yearly ?? "—"} · {d.statement} statements · {d.mode === "custom" ? "your growth rates" : "FinLit model"}.</p>
+                <p className="faint ol-foot">Latest reported year {d.asOf.yearly ?? "—"} · {capFirst(d.statement)} statements · {d.mode === "custom" ? "Your growth rates" : "FinLit model"}.</p>
               </div>
             ) : null}
           </div>
