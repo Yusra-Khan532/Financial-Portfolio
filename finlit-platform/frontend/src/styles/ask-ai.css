@@ -534,7 +534,7 @@
 .aif-newpill { position: sticky; bottom: 8px; z-index: 2; align-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px;
   border: 1px solid var(--aif-g, var(--gold)); border-radius: var(--ui-r-pill); background: var(--s1); color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer;
   box-shadow: var(--ui-pop-shadow); }
-.aif-newpill svg { width: 14px; height: 14px; transform: rotate(90deg); color: var(--aif-g, var(--gold)); }
+.aif-newpill svg { width: 16px; height: 16px; transform: rotate(90deg); color: var(--aif-g, var(--gold)); }
 .aif-newpill:focus-visible { outline: 2px solid var(--aif-g, var(--gold)); outline-offset: 2px; }
 /* issue 2: the boxes are text areas that grow with the question (Shift+Enter for a new line), up to about six lines, then scroll */
 .aif .aif-in { flex: 1; min-width: 0; box-sizing: border-box; resize: none; overflow-y: auto; max-height: 160px; margin: 0; padding: 10px 12px; border: 1px solid var(--ui-field-line);
@@ -561,7 +561,7 @@
 .aif.full .aif-foot-l .aif-fdisc { flex-basis: 100%; text-align: center; white-space: normal; }   /* the full window: the disclaimer, then the answers left and ⓘ */
 .aif.full .aif-foot-l .aif-left::before { content: none; }
 .aif-finfo { all: unset; box-sizing: border-box; flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--muted); cursor: pointer; }
-.aif-finfo svg { width: 14px; height: 14px; }
+.aif-finfo svg { width: 16px; height: 16px; }
 .aif-finfo:hover, .aif-finfo[aria-expanded="true"] { color: var(--text); background: var(--s2); }
 .aif-finfo:focus-visible { outline: 2px solid var(--aif-g, var(--gold)); outline-offset: 1px; }
 .aif-fpop { margin: 6px 0 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); color: var(--muted); font-size: var(--fs-12);
