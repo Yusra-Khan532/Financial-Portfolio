@@ -22,7 +22,8 @@ Part 3 (the official wire, task #578) adds, public once the desk is open (the wo
                                              time, linked names, FinLit's own one-line summary only where the AI router gave one, otherwise the
                                              facts-only line. ?region=in|us|eu|asia|global&kind=official|filing|press-release|all&source=&limit=.
                                              Cached in Redis for a minute (the wire job moves the copy's generation on when it stores items), and
-                                             only privately in the browser, never at Cloudflare. 404 while the desk is closed to the caller.
+                                             only privately in the browser, never at Cloudflare. 403 desk_closed while the desk is closed to the
+                                             caller (Part 6, D71; it was 404).
 Part 4 (the media lane and stories, task #587) adds, on the same terms:
     GET  /api/world/stories                  one story per event, most important first (world/stories_view.py): the lead headline, link and
                                              outlet, FinLit's own summary where the AI router gave one (labelled) or the facts line, outlets and
@@ -30,6 +31,19 @@ Part 4 (the media lane and stories, task #587) adds, on the same terms:
                                              ?region=&hours=1-72&min_outlets=&limit=. Cached in Redis for a minute under the clusterer's and the
                                              wire's generations.
     GET  /api/world/stories/{id}             one story with its reports (headline, outlet, link, time; never an article's text)
+Part 6 (the desk itself, task #591, D69-D72) turns these into the desk's feed, on the same terms; all four desk routes answer 403 desk_closed
+while the desk is closed to the caller, like the driver library (Part 9):
+    GET  /api/world/stories                  ranked by importance v1 (world/desk.py, D69: official anchor, coverage, India relevance, recency; each
+                                             story carries its score, level and parts), with the desk's filters: tab=world|us|europe|china|japan|
+                                             middle-east|em|india, market=, corporate=, country= (ISO codes or TOP20), outlet=, driver=, sector=,
+                                             importance=high|medium, official=1, lang=, q= (words in the headlines and names), symbols= (NSE symbols,
+                                             at most 60: the member's watchlist or one instrument), hours=, offset=. A shared view is sent with
+                                             Cache-Control public, max-age=60; one with symbols privately; an administrator's is never stored (D71).
+                                             The base it filters is one Redis copy for a minute under the clusterer's and the wire's generations.
+    GET  /api/world/counts                   the chip counts for the same filters (each group counted with its own filter left out), the region
+                                             tabs' counts, "Updated HH:MM IST" and the held-back counter; cached like the list
+    GET  /api/world/stories/{id}             adds the importance parts, every report's stored details (an official release's agency, form and
+                                             items) and the story's timeline; 404 for a story that is not on the desk
 Describes; never advises. Information only, not investment advice.
 """
 from __future__ import annotations
@@ -45,7 +59,7 @@ from pydantic import BaseModel, Field
 
 from ..auth.routes import Ctx, admin_ctx, fail, ip_of
 from ..auth.service import audit, current
-from . import cluster, media, register, resolver, stories_view, topics, widgets, wire, wire_view
+from . import cluster, desk, media, register, resolver, stories_view, topics, widgets, wire, wire_view
 from .adapters import adapter_for
 from .adapters.http import Http
 
@@ -184,11 +198,21 @@ async def desk_for(request: Request) -> Optional[str]:
         return None
 
 
-@router.get("/wire")
-async def wire_route(request: Request, region: str = "", kind: str = "official", source: str = "", limit: int = 20) -> Response:
+CLOSED = "The Global Desk is being prepared and is not open to members yet."
+
+
+async def desk_gate(request: Request) -> str:
+    """Part 6 (D71): the desk's routes answer like the driver library (Part 9, D44): "everyone" once the switch is on, "admin" for an
+    administrator while it is off, and 403 desk_closed for anyone else."""
     who = await desk_for(request)
     if who is None:
-        raise fail(404, "not_found", "The Global Desk is not open yet.")
+        raise fail(403, "desk_closed", CLOSED)
+    return who
+
+
+@router.get("/wire")
+async def wire_route(request: Request, region: str = "", kind: str = "official", source: str = "", limit: int = 20) -> Response:
+    who = await desk_gate(request)
     region = region if region in wire_view.BANDS else ""
     kind = kind if kind in wire_view.KINDS else "official"
     source = source if register._ID.match(source or "") else ""
@@ -215,52 +239,103 @@ async def wire_route(request: Request, region: str = "", kind: str = "official",
                     headers={"Cache-Control": "private, max-age=60" if who == "everyone" else "private, no-store", "Vary": "Cookie"})
 
 
-# ---------------------------------------------------------------- Part 4: stories (public once the desk is open)
-async def _stories_body(request: Request, key: str, **kw: Any) -> bytes:
+# ---------------------------------------------------------------- Part 4: stories; Part 6: the desk (open once the desk is open)
+def clock() -> datetime:
+    """The desk routes' time (importance's recency and the hours filter move with it); the tests set it."""
+    return datetime.now(timezone.utc)
+
+
+def desk_headers(who: str, personal: bool = False) -> Dict[str, str]:
+    """Part 6 (D71): one answer for everyone while the desk is open, so any cache may keep it a minute; a member's own list (a watchlist filter)
+    only in that member's browser; an administrator's view while the desk is closed is never kept."""
+    if who == "everyone" and not personal:
+        return {"Cache-Control": "public, max-age=60"}
+    if who == "everyone":
+        return {"Cache-Control": "private, max-age=60", "Vary": "Cookie"}
+    return {"Cache-Control": "private, no-store", "Vary": "Cookie"}
+
+
+async def desk_base(request: Request, now: Optional[datetime] = None) -> Dict[str, Any]:
+    """The desk's shared copy (world/desk.py via stories_view.build_base): Redis, a minute, under the clusterer's and the wire's generations."""
     store = request.app.state.store
     try:
         gen = f"{int(await store.redis.get(cluster.GEN_KEY) or 0)}.{int(await store.redis.get(wire.GEN_KEY) or 0)}"
     except Exception:
         gen = "0"
-    full = f"world:stories:v1:{gen}:{key}"
+    now = now or clock()
+    key = f"{desk.BASE_KEY}{gen}:{now:%Y%m%d%H}"          # the window moves with the hour as well
     try:
-        cached = await store.redis.get(full)
+        cached = await store.redis.get(key)
     except Exception:
         cached = None
     if cached:
-        return cached if isinstance(cached, bytes) else str(cached).encode()
-    body = orjson.dumps(await stories_view.latest(store, **kw))
+        return orjson.loads(cached)
+    base = await stories_view.build_base(store, now)
     try:
-        await store.redis.set(full, body, ex=stories_view.CACHE_S)
-    except Exception:
+        await store.redis.set(key, orjson.dumps(base), ex=desk.BASE_S)
+    except Exception:   # nosec B110 - the copy is a convenience; the next request builds it again
         pass
-    return body
+    return base
+
+
+def _filters(tab: str, region: str, hours: int, min_outlets: int, market: str, corporate: str, country: str, outlet: str, driver: str, sector: str,
+             importance: str, official: str, lang: str, symbols: str, q: str) -> desk.Filters:
+    return desk.parse(tab=tab, region=region, hours=hours, min_outlets=min_outlets, market=market, corporate=corporate, country=country,
+                      outlet=outlet, driver=driver, sector=sector, importance=importance, official=official, lang=lang, symbols=symbols, q=q,
+                      bands=tuple(wire_view.BANDS))
 
 
 @router.get("/stories")
-async def stories_route(request: Request, region: str = "", hours: int = 48, min_outlets: int = 1, limit: int = 20) -> Response:
-    who = await desk_for(request)
-    if who is None:
-        raise fail(404, "not_found", "The Global Desk is not open yet.")
-    region = region if region in wire_view.BANDS else ""
-    hours = max(1, min(stories_view.MAX_HOURS, hours))
-    min_outlets = max(1, min(20, min_outlets))
-    limit = max(1, min(stories_view.MAX_LIMIT, limit))
-    body = await _stories_body(request, f"list:{region}:{hours}:{min_outlets}:{limit}", region=region, hours=hours, min_outlets=min_outlets, limit=limit)
-    return Response(content=body, media_type="application/json",
-                    headers={"Cache-Control": "private, max-age=60" if who == "everyone" else "private, no-store", "Vary": "Cookie"})
+async def stories_route(request: Request, region: str = "", hours: int = 48, min_outlets: int = 1, limit: int = 20, offset: int = 0, tab: str = "",
+                        market: str = "", corporate: str = "", country: str = "", outlet: str = "", driver: str = "", sector: str = "",
+                        importance: str = "", official: str = "", lang: str = "", symbols: str = "", q: str = "") -> Response:
+    who = await desk_gate(request)
+    f = _filters(tab, region, hours, min_outlets, market, corporate, country, outlet, driver, sector, importance, official, lang, symbols, q)
+    now = clock()
+    base = await desk_base(request, now)
+    body = await stories_view.latest(request.app.state.store, filters=f, limit=max(1, min(stories_view.MAX_LIMIT, limit)), now=now,
+                                     offset=max(0, min(2000, offset)), base=base)
+    return Response(content=orjson.dumps(body), media_type="application/json", headers=desk_headers(who, f.personal))
+
+
+@router.get("/counts")
+async def counts_route(request: Request, hours: int = 48, tab: str = "", market: str = "", corporate: str = "", country: str = "", outlet: str = "",
+                       driver: str = "", sector: str = "", importance: str = "", official: str = "", lang: str = "", symbols: str = "",
+                       q: str = "") -> Response:
+    """Part 6: the numbers on the desk's region tabs and filter chips, the held-back counter and "Updated HH:MM IST"."""
+    who = await desk_gate(request)
+    f = _filters(tab, "", hours, 1, market, corporate, country, outlet, driver, sector, importance, official, lang, symbols, q)
+    now = clock()
+    body = await stories_view.counts(request.app.state.store, f, now=now, base=await desk_base(request, now))
+    return Response(content=orjson.dumps(body), media_type="application/json", headers=desk_headers(who, f.personal))
 
 
 @router.get("/stories/{story_id}")
 async def story_route(story_id: int, request: Request) -> Response:
-    who = await desk_for(request)
-    if who is None or story_id <= 0:
-        raise fail(404, "not_found", "The Global Desk is not open yet." if who is None else "No such story.")
-    body = await _stories_body(request, f"one:{story_id}", story_id=story_id, limit=1, members=30)
+    who = await desk_gate(request)
+    if story_id <= 0:
+        raise fail(404, "not_found", "No such story.")
+    store = request.app.state.store
+    try:
+        gen = f"{int(await store.redis.get(cluster.GEN_KEY) or 0)}.{int(await store.redis.get(wire.GEN_KEY) or 0)}"
+    except Exception:
+        gen = "0"
+    key = f"world:stories:v2:{gen}:one:{story_id}"
+    try:
+        cached = await store.redis.get(key)
+    except Exception:
+        cached = None
+    if cached:
+        body = cached if isinstance(cached, bytes) else str(cached).encode()
+    else:
+        body = orjson.dumps(await stories_view.latest(store, story_id=story_id, limit=1, members=30, now=clock()))
+        try:
+            await store.redis.set(key, body, ex=stories_view.CACHE_S)
+        except Exception:   # nosec B110 - the copy is a convenience
+            pass
     if not orjson.loads(body).get("stories"):
         raise fail(404, "not_found", "No such story.")
-    return Response(content=body, media_type="application/json",
-                    headers={"Cache-Control": "private, max-age=60" if who == "everyone" else "private, no-store", "Vary": "Cookie"})
+    return Response(content=body, media_type="application/json", headers=desk_headers(who))
 
 
 # ---------------------------------------------------------------- Part 25: the widget layer's configuration (public)

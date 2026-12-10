@@ -72,7 +72,7 @@ def item_json(r: Dict[str, Any]) -> Dict[str, Any]:
             "source": {"id": r["source_id"], "name": r["source_name"], "credit": r["attribution"], "region": r["source_region"]},
             "publishedAt": r["published_at"].astimezone(timezone.utc).isoformat(), "dateOnly": day,
             "when": when_text(r["published_at"] if not day else r["published_at"].astimezone(_zone(r)), day),
-            "summary": summary, "facts": facts_line(r["source_name"], r["kind"], names),
+            "summary": summary, "facts": facts_line(r["source_name"], r["kind"], names), "storyId": r.get("story_id"),
             "entities": [{"id": e["id"], "name": e["name"], "kind": e["kind"]} for e in ents[:6]]}
 
 

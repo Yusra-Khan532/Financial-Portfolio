@@ -225,6 +225,7 @@ button.wd-cell[aria-pressed="true"] { border-color: var(--text); box-shadow: ins
 .wd-story-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .wd-story-head h2 { margin: 0; }
 .wd-story-line { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); }
+.wd-story-more { margin: 10px 0 0; font-size: var(--fs-14); }
 .wd-story-list, .wd-story-reps { list-style: none; margin: 0; padding: 0; display: grid; min-width: 0; }
 .wd-story-item { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--border); min-width: 0; }
 .wd-story-item:first-child { border-top: 0; padding-top: 4px; }
@@ -328,6 +329,10 @@ button.wd-cell[aria-pressed="true"] { border-color: var(--text); box-shadow: ins
 .wd-off-runs td.wd-off-why { min-width: 200px; }
 .wd-off-runs .muted { margin-top: 2px; font-size: var(--fs-12); line-height: var(--lh-12); }
 .wd-off-note { margin: 6px 0 0; font-size: var(--fs-12); line-height: var(--lh-12); }
+/* Part 14b's analog-stats tables: wide enough that a phone scrolls them inside their box rather than breaking words letter by letter. */
+.wd-off-analogs, .wd-off-events { min-width: 600px; }
+.wd-off-analogs td, .wd-off-events td { overflow-wrap: normal; }
+.wd-off-analogs td:nth-child(3), .wd-off-events td:nth-child(4) { white-space: nowrap; }
 @media (max-width: 860px) {
   .wd-off-facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .wd-off-actions .btn { flex: 1 1 100%; }
