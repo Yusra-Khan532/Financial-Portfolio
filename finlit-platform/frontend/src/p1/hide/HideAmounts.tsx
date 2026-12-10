@@ -4,6 +4,7 @@ import { Icon } from "../../lib/icons";   // the site's one icon set (task #626)
 import { useEffect, useSyncExternalStore } from "react";
 import { useFeature } from "../../lib/features";
 import { holdMask, readHidden, setHidden, subscribe } from "./mask";
+import "../p1.css";
 import "./hide.css";
 
 /** Whether amounts are hidden on this device (false while the p1_hide switch is off for this reader), kept in step across the page's parts and tabs. */
