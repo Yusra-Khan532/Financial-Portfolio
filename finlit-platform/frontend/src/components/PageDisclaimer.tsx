@@ -6,12 +6,14 @@ import { disclaimerFor } from "../lib/pageDisclaimer";
 import "../styles/task373.css";
 import "../styles/pagedisc593.css";
 
-export function PageDisclaimer() {
+/** `inline` (task #607): drawn by the page itself, straight under its questions (the dashboard, as the Mutual fund and portfolio pages' bottom: questions,
+ *  disclaimer, sources line). Marked data-own-disc, so the layout's copy below the page does not show as well. */
+export function PageDisclaimer({ inline = false }: { inline?: boolean }) {
   const { pathname } = useLocation();
   const d = disclaimerFor(pathname);
   if (!d) return null;
   return (
-    <section className="pgd593" aria-label="Disclaimer" data-section={d.id} key={pathname}>
+    <section className={"pgd593" + (inline ? " is-in" : "")} aria-label="Disclaimer" data-section={d.id} key={pathname} data-own-disc={inline ? "" : undefined}>
       <div className="pgd593-in">
         <details className="mfs-disc">
           <summary><span className="mfs-disc-k">Disclaimer</span><b className="mfs-disc-l">{d.lead}</b>
