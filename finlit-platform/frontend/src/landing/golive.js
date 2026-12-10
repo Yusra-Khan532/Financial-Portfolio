@@ -17,12 +17,12 @@ import { SHOW_PRICES } from "../lib/config";
 /** @param {{ navigate: (to: string) => void, searchIndex: () => Promise<{ rows: [string, string][], sectors?: string[], sec?: number[], mc?: number[] }>, quote: (symbol: string) => Promise<{ price: number | null, changePct: number | null, priceDate: string | null } | null> }} opts
  *  @returns {() => void} */
 export function initGoLive(opts) {
-var listeners=[],observers=[],added=[],ends=[],vmShut=-Infinity;   /* vmShut: when the video player last closed (task #553, see vmClose) */
+var listeners=[],observers=[],added=[],ends=[],vmShut=-Infinity,dead=false;   /* dead: set by the cleanup, so a late answer (task #631 H11) draws nothing */   /* vmShut: when the video player last closed (task #553, see vmClose) */
 function on(t,ty,fn,o){t.addEventListener(ty,fn,o);listeners.push([t,ty,fn,o])}
 function track(o){observers.push(o);return o}
 var G='/landing/golive/',TOUR='/landing/finlit-tour-light-720p.mp4';   /* the pack's tour files are the site's existing recordings (byte for byte) */
 /* links to the site go through the app's router, so the page does not reload */
-on(document,'click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a||a.target||!(a.closest('.hh')||a.closest('.lp-rec')||a.closest('.fl-vm')))return;e.preventDefault();opts.navigate(a.getAttribute('href'))});
+on(document,'click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a||a.target||(a.dataset.notify!=null&&opts.notify)||!(a.closest('.hh')||a.closest('.lp-rec')||a.closest('.fl-vm')))return;e.preventDefault();opts.navigate(a.getAttribute('href'))});
 (function(){
 var B=AREAS,TP={'Free':'f','Gold':'g','Platinum':'p','MF + ETF':'m'};
 var CHK='<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
@@ -61,6 +61,17 @@ ex();
 var LIVE=SHOW_PRICES;
 /* task #542 (item 15): a signed-in member is sent to the dashboard, not to sign-up */
 var START=opts.signedIn?{to:'/dashboard',label:'Go to dashboard'}:{to:'/login?mode=signup',label:'Start free'};
+/* Task #631 H11 (UI/UX audit, 9 Dec 2026: "'Notify me' for a signed-in user goes to /login?mode=signup ('You are signed in · Continue'), then to the
+   dashboard, with no confirmation. Fix: register in place, 'We'll email you when Gold opens'"): signed in, the button registers the member's interest
+   where it is (opts.notify, the account's plan request: the FinLit team emails when the plan opens for them) and then reads "We'll email you when Gold
+   opens"; a plan the member already has reads "Already in your plan". Without the page's script, or if the request fails, the link opens the account's
+   Plan tab with that plan picked (/account/plan?want=…). A visitor still creates a free account first. k is the plan's place in CQ.P: Free, Mutual
+   Fund + ETF, Equity Portfolio, Gold, Platinum, then the combined plan. SENT keeps each plan's answer, so redrawing the table keeps it. */
+var PLAN_KEYS=['free','mfetf','equity','gold','platinum','combined'],SENT={};
+function notifyTo(k){return opts.signedIn&&PLAN_KEYS[k]?'/account/plan?want='+PLAN_KEYS[k]:'/login?mode=signup'}
+function notifyA(k,cls,label){var mine=opts.signedIn&&PLAN_KEYS[k]&&opts.notify,st=SENT[k];
+ var t=st==='busy'?'Sending…':st==='ok'?'We’ll email you when '+esc(CQ.P[k][0])+' opens':st==='have'?'Already in your plan':label;
+ return '<a class="'+cls+(st&&st!=='busy'?' lq-sent':'')+'" href="'+notifyTo(k)+'"'+(mine?' data-notify="'+k+'"':'')+(st?' aria-disabled="true"':'')+'>'+t+'</a>'}
 var CMB=!opts.combinedCard,CQ={P:PLANS.P.concat([[COMBINED.head[0],'',COMBINED.head[1],'',{y:COMBINED.y}]]),G:PLANS.G,n:PLANS.n,AP:LIVE?PLANS.AP:{},cnt:PLANS.cnt.slice()};
 CQ.cnt[5]=0;CQ.G.forEach(function(g){g.rows.forEach(function(r){if(r.v[5]!=='N'&&r.v[5]!=='A')CQ.cnt[5]++})});
 var CS={open:{},det:{},plan:null,hl:null},COLS=CMB?[0,3,4,1,2,5]:[0,3,4,1,2];
@@ -102,12 +113,12 @@ function cqTable(cols){var wd=innerWidth>=1100,gut=CMB&&cols.indexOf(1)===3,tpl=
     if(d)r.subs.forEach(function(s){h+='<div class="lq-r lq-row lq-sub"'+st+'><div class="lq-f"><span class="lq-n"><b>'+esc(s.n)+'</b><small>'+esc(s.line)+'</small></span></div>'+each(function(k,c){return '<div class="lq-c'+c+'">'+cqVal(s.v[k],s.ao)+'</div>'})+'</div>'})});
    if(g.addon)h+='<p class="lq-aon">If your add-ons would cost more than the next plan, we offer you the plan instead.</p>'}
   h+='</div>'});
- h+='<div class="lq-r lq-cta"'+st+'><div class="lq-f">Payments open soon. Start on Free today.</div>'+each(function(k,c){return '<div class="lq-c'+c+'"><a class="btn '+(k===0?'hh-go':'hh-ghost')+'" href="'+(k===0?START.to:'/login?mode=signup')+'">'+(k===0?START.label:'Notify me')+'</a></div>'})+'</div>';
+ h+='<div class="lq-r lq-cta"'+st+'><div class="lq-f">Payments open soon. Start on Free today.</div>'+each(function(k,c){return '<div class="lq-c'+c+'">'+(k===0?'<a class="btn hh-go" href="'+START.to+'">'+START.label+'</a>':notifyA(k,'btn hh-ghost','Notify me'))+'</div>'})+'</div>';
  return h+'</div>'}
 /* phone: one plan at a time, picked from a row that stays in view; the same groups underneath */
 function cqPhone(){var k=CS.plan==null?0:CS.plan,p=CQ.P[k],base=k===4?3:0,d=CQ.cnt[k]-CQ.cnt[base];
  var h='<div class="lp-pp" role="tablist" aria-label="Choose a plan to see">'+COLS.map(function(x){return '<button type="button" role="tab" class="lp-pp-b" data-cqp="'+x+'" aria-selected="'+(x===k)+'">'+esc(SHORT[x]||CQ.P[x][0])+'</button>'}).join('')+'</div>';
- h+='<div class="lq-pv'+(CS.hl===k?' lq-pv-hl':'')+'" style="--pc:'+p[2]+'">'+(CS.hl===k?'<em class="lq-fit">Fits you</em>':'')+'<div class="lq-pv-t"><b><i></i>'+esc(p[0])+'</b>'+cqPrice(k,' lq-pr-ph')+'</div><p class="lq-pv-w">'+CQ_WHO[k]+'</p><span class="lq-m" role="img" aria-label="'+CQ.cnt[k]+' of '+CQ.n+' tools"><i style="width:'+Math.round(CQ.cnt[k]/CQ.n*100)+'%"></i></span><p><b>'+CQ.cnt[k]+' of '+CQ.n+' tools.</b> '+CQ_SAY[k].replace('{n}',CQ.cnt[k]).replace('{d}',d)+'</p><a class="btn lg '+(k===0?'hh-go':'hh-ghost')+'" href="'+(k===0?START.to:'/login?mode=signup')+'">'+(k===0?START.label:'Tell me when '+esc(p[0])+' opens')+'</a></div><div class="lq-pa">';
+ h+='<div class="lq-pv'+(CS.hl===k?' lq-pv-hl':'')+'" style="--pc:'+p[2]+'">'+(CS.hl===k?'<em class="lq-fit">Fits you</em>':'')+'<div class="lq-pv-t"><b><i></i>'+esc(p[0])+'</b>'+cqPrice(k,' lq-pr-ph')+'</div><p class="lq-pv-w">'+CQ_WHO[k]+'</p><span class="lq-m" role="img" aria-label="'+CQ.cnt[k]+' of '+CQ.n+' tools"><i style="width:'+Math.round(CQ.cnt[k]/CQ.n*100)+'%"></i></span><p><b>'+CQ.cnt[k]+' of '+CQ.n+' tools.</b> '+CQ_SAY[k].replace('{n}',CQ.cnt[k]).replace('{d}',d)+'</p>'+(k===0?'<a class="btn lg hh-go" href="'+START.to+'">'+START.label+'</a>':notifyA(k,'btn lg hh-ghost','Tell me when '+esc(p[0])+' opens'))+'</div><div class="lq-pa">';
  CQ.G.forEach(function(g){var open=!!CS.open[g.id],n=cqN(g,k),t=g.rows.length;
   h+='<section class="lq-g'+(open?' on':'')+(g.addon?' lq-ao':'')+'"><button type="button" class="lq-pb" data-cqg="'+g.id+'" aria-expanded="'+open+'"><span class="lq-ch">'+CHEV+'</span><span class="lq-pb-n"><b>'+esc(g.name)+'</b>'+(g.addon?'<small>'+(t-n?(t-n)+' you can add to '+esc(p[0]):'All in '+esc(p[0]))+'</small>':'<span class="lq-m" aria-hidden="true"><i style="width:'+Math.round(n/t*100)+'%"></i></span>')+'</span>'+(g.addon?'':'<em><b>'+n+'</b> of '+t+'</em>')+'</button>';
   if(open){h+='<ul class="lq-pl">'+g.rows.map(function(r){var v=r.v[k],dd=!!CS.det[r.n];return '<li class="'+(v==='N'?'no':'')+(dd?' on':'')+'"><button type="button" data-cqd="'+esc(r.n)+'" aria-expanded="'+dd+'"><span class="lq-n"><b>'+esc(r.n)+(r.usp?CROWN:'')+(newSince(r.added)?'<em class="lq-new">New</em>':'')+'</b></span>'+(v==='N'?(r.ao?cqVal(v,r.ao):'<small>in '+esc(cqLow(r))+'</small>'):cqVal(v))+'</button>'+(dd?'<div class="lq-pd"><p>'+esc(r.line)+'</p>'+(r.subs.length?'<ul>'+r.subs.map(function(s){return '<li class="'+(s.v[k]==='N'?'no':'')+'"><span>'+esc(s.n)+'</span>'+cqVal(s.v[k],s.ao)+'</li>'}).join('')+'</ul>':'')+'</div>':'')+'</li>'}).join('')+'</ul>'+(g.addon?'<p class="lq-aon">If your add-ons would cost more than the next plan, we offer you the plan instead.</p>':'')}
@@ -127,7 +138,7 @@ function cqBundle(){var a=CQ.P[2],b=CQ.P[1],g=CQ.P[3],names=CQ_BUN.extras.map(fu
   +'<p class="lq-bun-l">Plus, from Gold</p><ul>'+CQ_BUN.extras.map(function(x){return '<li>'+ok+'<span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></span></li>'}).join('')+'</ul></div>'
   +'<div class="lq-bun-p">'+(LIVE?'<div class="lq-pr lq-bun-pr"><span class="lq-pm"><strong>'+inr(CQ_BUN.y/12)+'</strong><i>/month</i></span><em class="lq-py"><span class="lq-y1">'+inr(CQ_BUN.y)+' + GST</span> <span class="lq-y2">billed yearly</span></em></div>':'<div class="lq-pr lq-pr-soon lq-bun-pr"><em>Launching soon</em></div>')
   +'<span class="lq-bun-m" role="img" aria-label="'+n+' of '+CQ.n+' tools"><i style="width:'+Math.round(n/CQ.n*100)+'%"></i></span><small class="lq-bun-n">'+n+' of '+CQ.n+' tools</small>'
-  +'<a class="btn lg hh-ghost" href="/login?mode=signup">Notify me</a></div>'
+  +notifyA(5,'btn lg hh-ghost','Notify me')+'</div>'
   +'<p class="lq-bun-up">Need Discover, the chart builder, DCF or Results? '+esc(g[0])+' has '+CQ.cnt[3]+' of '+CQ.n+' tools'+(LIVE?' for '+inr(g[4].y)+' a year':'')+'.</p>'
   +'</section>'}
 function cq(){var el=document.getElementById('lp-cq');if(!el)return;var m=cqMode(),allG=CQ.G.every(function(g){return CS.open[g.id]});
@@ -148,13 +159,18 @@ cq();var cqM=cqMode();
  var keep=null,saved=false,tm=null,QS={3:'See the Gold plan',4:'See the Platinum plan',1:'See the MF + ETF plan',2:'See the Equity Portfolio plan'};
  gos.forEach(function(b){var k=+b.dataset.goplan,p=CQ.P[k],q=p&&p[4],lb=b.querySelector('b');if(!lb||!p)return;
   b.style.setProperty('--pc',p[2]);if(QS[k])b.title=QS[k];
+  /* task #631 H1 (UI/UX audit, 9 Dec 2026: "the cards print the plan name twice (Gold / Gold, Platinum / Platinum …)"): this runs again when the page
+     learns the visitor is signed in, and the first run's plan line stayed, so a signed-in visitor saw two. The cleanup now takes the line away and
+     puts the card back as it was, and the card's listeners are tracked like every other, so each run leaves exactly one. The audit's second line now
+     says what the plan opens, from the same counts as the plan table ("41 of 45 tools"). */
   var x=document.createElement('span');x.className='lp-go-x';lb.parentNode.insertBefore(x,lb);x.appendChild(lb);
-  x.insertAdjacentHTML('beforeend','<span class="lp-go-s"><span class="lp-go-q" aria-hidden="true">'+(QS[k]||'See the plan that fits')+'</span><span class="lp-go-p"><i></i><span>'+esc(p[0])+'</span>'+(LIVE&&q?'<em>'+inr(q.y/12)+'/month</em>':'')+'</span></span>');
-  function on(){clearTimeout(tm);if(!saved){keep=CS.hl;saved=true}if(CS.hl!==k){CS.hl=k;cq()}}
-  function off(){clearTimeout(tm);tm=setTimeout(function(){if(saved){saved=false;if(CS.hl!==keep){CS.hl=keep;cq()}}},90)}
-  b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')on()});b.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')off()});
-  b.addEventListener('focus',function(){try{if(b.matches(':focus-visible'))on()}catch(e){}});b.addEventListener('blur',off);
-  b.addEventListener('click',function(){saved=false},true)});
+  x.insertAdjacentHTML('beforeend','<span class="lp-go-s"><span class="lp-go-q" aria-hidden="true">'+(QS[k]||'See the plan that fits')+'</span><span class="lp-go-p"><i></i><span>'+esc(p[0])+'</span>'+(LIVE&&q?'<em>'+inr(q.y/12)+'/month</em>':'')+'<small class="lp-go-n">'+CQ.cnt[k]+' of '+CQ.n+' tools</small></span></span>');
+  ends.push(function(){clearTimeout(tm);if(x.parentNode){x.parentNode.insertBefore(lb,x);x.parentNode.removeChild(x)}b.style.removeProperty('--pc');if(!b.getAttribute('style'))b.removeAttribute('style');b.removeAttribute('title')});
+  function hlOn(){clearTimeout(tm);if(!saved){keep=CS.hl;saved=true}if(CS.hl!==k){CS.hl=k;cq()}}
+  function hlOff(){clearTimeout(tm);tm=setTimeout(function(){if(saved){saved=false;if(CS.hl!==keep){CS.hl=keep;cq()}}},90)}
+  on(b,'pointerenter',function(e){if(e.pointerType==='mouse')hlOn()});on(b,'pointerleave',function(e){if(e.pointerType==='mouse')hlOff()});
+  on(b,'focus',function(){try{if(b.matches(':focus-visible'))hlOn()}catch(e){}});on(b,'blur',hlOff);
+  on(b,'click',function(){saved=false},true)});
 })();
 on(window,'resize',function(){var m=cqMode();if(m!==cqM){cqM=m;cq();ex()}});
 function tourTheme(){var v=document.querySelector('video.lp-tour');if(!v||!v.dataset.dark)return;var dk=document.documentElement.getAttribute('data-theme')==='dark',src=dk?v.dataset.light:v.dataset.dark,po=dk?v.dataset.lightPoster:v.dataset.darkPoster;if(v.getAttribute('src')===src)return;var t=v.currentTime||0,pl=!v.paused;v.poster=po;v.src=src;v.addEventListener('loadedmetadata',function f(){v.removeEventListener('loadedmetadata',f);try{v.currentTime=t}catch(e){}if(pl){var p=v.play();if(p&&p.catch)p.catch(function(){})}});v.load()}
@@ -170,6 +186,11 @@ on(document,'click',function(e){var b=e.target.closest('button,a');if(!b)return;
  if(b.dataset.plc){var li=b.closest('.lp-plan'),o=li.classList.toggle('open');b.setAttribute('aria-expanded',o);b.firstChild.nodeValue=o?'Hide the list ':'See what is in it ';return}
  if(b.dataset.aomore){var ao=b.closest('.lp-ao'),o2=ao.classList.toggle('open');b.setAttribute('aria-expanded',o2);b.firstChild.nodeValue=o2?'Show fewer add-ons ':'Show 6 more add-ons ';return}
  /* task #553 (LANDING-SPEC 5): a box marks its plan Fits you in the table, picks it in the phone's plan tabs and scrolls smoothly to the plans (#compare) */
+ /* task #631 H11: a signed-in member's Notify me registers in place (see notifyA) */
+ if(b.dataset.notify!=null&&opts.notify){e.preventDefault();var nk=+b.dataset.notify;if(SENT[nk])return;SENT[nk]='busy';cq();
+  function back(){var f=document.querySelector('#lp-cq [data-notify="'+nk+'"]');if(f&&f.focus)f.focus()}   /* the redrawn button keeps the focus, so its new words are read out */
+  Promise.resolve().then(function(){return opts.notify(PLAN_KEYS[nk])}).then(function(r){if(dead)return;if(r==='failed'){delete SENT[nk];cq();opts.navigate(notifyTo(nk));return}SENT[nk]=r==='included'?'have':'ok';cq();back()},
+   function(){if(dead)return;delete SENT[nk];cq();opts.navigate(notifyTo(nk))});back();return}
  if(b.dataset.goplan!=null){e.preventDefault();var gk=+b.dataset.goplan;CS.hl=gk;CS.plan=gk;cq();document.querySelectorAll('[data-goplan]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var cmp=document.getElementById('compare');if(cmp&&cmp.scrollIntoView)cmp.scrollIntoView({behavior:'smooth',block:'start'});return}
  /* task #553 (LANDING-SPEC 2): Scroll to explore, at the bottom of the hero on computers */
  if(b.classList.contains('fl-cue')){var pf=document.getElementById('platform');if(pf&&pf.scrollIntoView)pf.scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -298,7 +319,7 @@ function vmClose(quiet){if(!vm)return;if(vmV)vmV.pause();if(vm.parentNode)vm.par
  if(f&&!f.isConnected)f=[].filter.call(document.querySelectorAll('#lp-ex [data-rec]'),function(b){return b.dataset.rec===vmName})[0];
  if(f&&f.focus)f.focus()}
 var dlg=document.createElement('div');dlg.className='lp-rec';dlg.hidden=true;dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-label','Recording from the live site');
-dlg.innerHTML='<div class="lp-rec-b"><header><div><p class="lp-rec-k">On the live site</p><h3>Short video</h3><p class="lp-rec-l"></p></div><button type="button" class="lp-rec-x" aria-label="Close">×</button></header><div class="lp-rec-v"></div><button type="button" class="lp-rec-fs" hidden>See it full screen</button><footer><a class="btn hh-go" href="/login?mode=signup">Start free →</a><span></span></footer></div>';
+dlg.innerHTML='<div class="lp-rec-b"><header><div><p class="lp-rec-k">On the live site</p><h3>Short video</h3><p class="lp-rec-l"></p></div><button type="button" class="lp-rec-x" aria-label="Close">×</button></header><div class="lp-rec-v"></div><button type="button" class="lp-rec-fs" hidden>See it full screen</button><footer><a class="btn hh-go" href="'+START.to+'">'+START.label+' →</a><span></span></footer></div>';
 document.body.appendChild(dlg);added.push(dlg);var rv=null,last=null;
 /* the window below now plays only the product tour (the phone's "Watch FinLit in 40 seconds"); a tool's video opens the player above (task #553) */
 function openTour(){popHide();last=document.activeElement;dlg.querySelector('h3').textContent='FinLit in 40 seconds';dlg.querySelector('.lp-rec-l').textContent='Screener, company report, FinLit Prism, sector pages, Mutual Fund Score and portfolio.';
@@ -415,6 +436,7 @@ v.addEventListener('webkitendfullscreen',function(){v.controls=false});
 })();
 
 return function cleanup(){
+ dead=true;
  listeners.forEach(function(l){l[0].removeEventListener(l[1],l[2],l[3])});observers.forEach(function(o){o.disconnect()});
  added.forEach(function(el){if(el.parentNode)el.parentNode.removeChild(el)});
  ends.forEach(function(f){f()});
