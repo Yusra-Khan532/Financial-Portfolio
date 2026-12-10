@@ -4,7 +4,7 @@
    controls 32/36, 44 on phones); type and radii use the site's tokens (task #310): the pack's 11/15/17px text is --fs-12/16/18, headings use
    --ui-fs-h2 / --ui-fs-h3, radii --ui-r-mark / --r-ctl / --ui-r-pill. */
 .spl {
-  --spl-card: #FCFAF5; --spl-side: #F4EFE3; --spl-elev: #F7F3EA; --spl-tile: #EFE9DB; --spl-th: #EFE9DB; --spl-glass: rgba(247,243,234,.94);
+  --spl-card: #FCFAF5; --spl-side: #F4EFE3; --spl-elev: #F7F3EA; --spl-tile: #EFE9DB; --spl-th: #EFE9DB; --spl-glass: rgb(247,243,234);
   --spl-mint: #1F7A52; --spl-mintt: #1F6B49; --spl-tint: rgba(31,122,82,.10); --spl-ink: #FFFFFF;
   --spl-pos: #1F7A52; --spl-post: #1F6B49; --spl-warn: #8A6A25; --spl-warnf: #C9A24E; --spl-neg: #A12E26; --spl-negt: #A12E26; --spl-weak: #B4552A; --spl-weakt: #9A4420;
   --spl-t1: #1C1A15; --spl-t2: #4A463B; --spl-t3: #5F584A; --spl-bd: #DBD2BE; --spl-bds: #E5DDCA; --spl-bdh: #B9AE95; --spl-grid: #E2DACA; --spl-rowh: #F1EBDD; --spl-sel: #E3EFE5;
@@ -15,7 +15,7 @@
   color: var(--spl-t1); font-size: var(--fs-13); line-height: 1.5; font-variant-numeric: tabular-nums;
 }
 :root[data-theme="dark"] .spl {
-  --spl-card: #142820; --spl-side: #0C1B16; --spl-elev: #193329; --spl-tile: #1E3B30; --spl-th: #1B362B; --spl-glass: rgba(16,37,30,.94);
+  --spl-card: #142820; --spl-side: #0C1B16; --spl-elev: #193329; --spl-tile: #1E3B30; --spl-th: #1B362B; --spl-glass: rgb(16,37,30);
   --spl-mint: #8FD9B5; --spl-mintt: #8FD9B5; --spl-tint: rgba(143,217,181,.14); --spl-ink: #0B2A1D;
   --spl-pos: #39B77C; --spl-post: #6FD3A0; --spl-warn: #E8B65C; --spl-warnf: #E8B65C; --spl-neg: #E46C6C; --spl-negt: #F08C8C; --spl-weak: #DB7D4F; --spl-weakt: #F2A37C;
   --spl-t1: #E8F0EA; --spl-t2: #A1B5A9; --spl-t3: #93AA9D; --spl-bd: #30483B; --spl-bds: #23382D; --spl-bdh: #44634F; --spl-grid: #27402F; --spl-rowh: #1A3328; --spl-sel: #1D3D30;
@@ -105,7 +105,8 @@
 .spl-i-warn::after { content: "!"; position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--fs-12); font-weight: 700; color: var(--spl-warn); }
 .spl-i-move { background: var(--spl-tint); }
 .spl-i-move::after { content: ""; position: absolute; left: 5px; top: 9px; width: 10px; height: 2px; background: var(--spl-mint); }
-.spl-bar0 { position: sticky; top: var(--spl-top); z-index: 20; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 12px; background: var(--spl-glass); backdrop-filter: blur(6px); border: 1px solid var(--spl-bds); border-radius: var(--r-ctl); box-shadow: 0 6px 16px -8px var(--spl-shadow); }
+/* task #625: the bar is solid (--spl-glass was 94 % opaque with a blur, so figures showed faintly through it while it was stuck) */
+.spl-bar0 { position: sticky; top: var(--spl-top); z-index: 20; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 12px; background: var(--spl-glass); border: 1px solid var(--spl-bds); border-radius: var(--r-ctl); box-shadow: 0 6px 16px -8px var(--spl-shadow); }
 .spl-snav { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; min-width: 0; }
 .spl-snav a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border-radius: var(--ui-r-pill); font-size: var(--fs-12); font-weight: 500; color: var(--spl-t2); text-decoration: none; border: 1px solid transparent; }
 .spl-snav a:hover { color: var(--spl-t1); border-color: var(--spl-bd); }

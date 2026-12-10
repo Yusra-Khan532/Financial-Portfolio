@@ -372,6 +372,12 @@ a.sx-pl:hover { text-decoration: underline; }
 .sx-new .sx-ft thead.sx-pinned, .sx-new .sx-ft thead.sx-pinned th { position: relative; z-index: 6; }
 .sx-new .sx-ft thead.sx-pinned th { background: var(--s2) !important; box-shadow: 0 1px 0 var(--border-strong); }
 .sx-new .sx-ft .sp-xrow thead.sx-pinned th { z-index: 7; }
+/* task #625: the Sector and Alert headings stay pinned left and right with their columns while the header is pinned too (made relative above, they slid
+   away when the table scrolls sideways and the sector names sat under the State heading); one layer above the other headings */
+.sx-new table.sx-ft > thead.sx-pinned > tr > th:is(:first-child, .sx-alh) { position: sticky; z-index: 8; }
+.sx-new table.sx-ft > thead.sx-pinned > tr > th:first-child { left: 0; }
+.sx-new table.sx-ft > thead.sx-pinned > tr > th.sx-alh { right: 0; }
+@media (max-width: 900px) { .sx-new table.sx-ft > thead.sx-pinned > tr > th.sx-alh { position: relative; } }   /* the Alert column is not pinned here (sector-pages.css) */
 /* 03 §6 lines: one 1 px line under each row at 85% of --border-strong; label chips never break */
 .sx-new .sp-tb tbody td { border-bottom: 1px solid color-mix(in srgb, var(--border-strong) 85%, transparent); }
 .sx-new .sp-peer, .sx-new .sx-peer, .sx-new .sx-vs, .sx-new .sp-chip, .sx-new .sx-prism, .sx-new .sx-tech { white-space: nowrap; }
