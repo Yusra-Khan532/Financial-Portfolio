@@ -47,6 +47,7 @@ class OffloadTask:
     sla_h: Optional[float] = None    # overdue sla_h hours after the first session missed); sla_h defaults to fresh_h
     weekday_age: bool = False        # freshness counts Monday-to-Friday hours only (a task that runs on weekday nights only)
     when: str = "Sent in the NIGHT window (from 23:00 IST) by the offload-dispatch job"
+    needs_store: bool = False        # the export also reads Redis (Part 14b: the Nifty 500 from the index store), so it is given store=
 
 
 # ------------------------------------------------------------------------------------------------ world betas: the export
@@ -534,3 +535,9 @@ TASKS: Dict[str, OffloadTask] = {t.name: t for t in (
                 when="Sent on weekday nights (Monday to Friday, from 23:00 IST; the sector job has the mornings and the weekend nights) by the "
                      "impact-stats job"),
 )}
+
+# Part 14b (docs/WORLD.md D85-D88): analogs and event studies (analog-stats), dispatched by the same weekday-night job as factor-betas
+# (impact-stats), after it. analog_tasks.py imports this module's helpers and adds its task to TASKS itself; importing it here makes sure it is
+# registered whichever of the two modules is imported first.
+from . import analog_tasks as _an  # noqa: E402,F401
+

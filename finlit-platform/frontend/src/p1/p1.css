@@ -1,0 +1,2 @@
+/* Task #621 (phase 1 packs): what every pack shares, inside .p1-root only (the packs' COMMON-RULES): the NEW tag in the site's gold tag style. */
+.p1-root .p1-new { display: inline-block; font-weight: 700; font-size: var(--fs-12, 12px); line-height: 1; letter-spacing: .06em; color: var(--gold); background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: var(--ui-r-mark); padding: 3px 6px; margin-left: 2px; text-transform: uppercase; }
