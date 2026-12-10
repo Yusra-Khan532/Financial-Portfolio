@@ -4,6 +4,7 @@ import { Icon } from "../lib/icons";
 import { day, useEtfFacts, type FactCell } from "../lib/etf";
 import { Blank, GlossInfo } from "./common";
 import type { GlossName } from "../lib/etf";
+import { afterDot } from "../lib/dots";
 
 type Field = { key: string[]; label: string; term?: GlossName; fallback?: string };
 const FIELDS: Field[] = [
@@ -43,7 +44,7 @@ export function EtfFacts({ symbol }: { symbol: string }) {
               <div key={f.label}>
                 <dt>{f.label}{f.term && <GlossInfo name={f.term} fallback={f.fallback ?? ""} />}</dt>
                 <dd>
-                  {ok ? <>{show(hit!, f.label)}<small className="faint">{[hit!.asOf ? `as of ${day(hit!.asOf)}` : "", hit!.source || ""].filter(Boolean).join(" · ")}</small>
+                  {ok ? <>{show(hit!, f.label)}<small className="faint">{[hit!.asOf ? `as of ${day(hit!.asOf)}` : "", hit!.source || ""].filter(Boolean).map(afterDot).join(" · ")}</small>
                     {hit!.note ? <small className="faint">{hit!.note}</small> : null}</>
                     : <Blank why={hit?.unavailable ?? why ?? NOT_IN} />}
                   {!ok && <small className="faint">{hit?.unavailable ?? why ?? NOT_IN}</small>}

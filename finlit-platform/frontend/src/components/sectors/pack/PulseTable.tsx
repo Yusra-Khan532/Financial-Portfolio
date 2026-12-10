@@ -21,6 +21,7 @@ import { AlertBell } from "./SectorAlert";
 import { StandoutTable } from "./StandoutTable";
 import { gl, sq, tw, wordsShow } from "../../../lib/groupWords";
 import { Icon } from "../../../lib/icons";
+import { capFirst } from "../../../lib/dots";
 
 const pct0 = (v: number | null | undefined) => (v == null ? "–" : `${Math.round(v)}%`);
 const signed = (v: number | null | undefined) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`);
@@ -190,7 +191,7 @@ function SmallRow({ g, inside }: { g: { name: string; slug: string; kind?: strin
     <li><details onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
       <summary><span className="sp-chev" aria-hidden="true"><Icon name={open ? "chevronDown" : "chevronRight"} inline /></span><b>{g.name === "Diversified" ? "Diversified (conglomerates)" : short(g.name)}</b>
         {g.kind === "sector" && <InsideLine list={inside} />}
-        <small>{g.stocks_counted} counted{q.data?.note && q.data.stocks?.length ? ` · ${q.data.stocks.length} largest shown` : listed != null ? ` · ${listed} listed` : ""}</small></summary>
+        <small>{g.stocks_counted} counted{q.data?.note && q.data.stocks?.length ? ` · ${capFirst(q.data.stocks.length)} largest shown` : listed != null ? ` · ${capFirst(listed)} listed` : ""}</small></summary>
       {open && g.name === "Diversified" && <p className="sp-nil sx-divnote">Diversified is NSE's name for conglomerates, companies that run several unrelated businesses. It has nothing to do with diversifying your portfolio.</p>}{/* task #448 (07): no button inside a <summary> */}
       {open && (q.isLoading ? <span className="sp-nil">Loading…</span> : q.data?.locked ? <span className="sp-nil">The stocks are part of the Platinum plan.</span>
         : !q.data?.stocks?.length ? <span className="sp-nil">No listed stock carries this group's name in the screener today.</span>

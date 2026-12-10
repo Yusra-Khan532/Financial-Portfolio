@@ -25,7 +25,7 @@ const ITEMS = [
   { id: 2, title: "RBI keeps the policy repo rate at 5.50%", url: "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61234", kind: "official",
     kindLabel: "Official release", source: { id: "rbi-press", name: "Reserve Bank of India", credit: "Source: Reserve Bank of India", region: "IN" },
     publishedAt: "2026-12-05T06:30:00+00:00", dateOnly: false, when: "5 Dec 2026, 12:00 IST",
-    summary: { text: "The RBI left its policy rate unchanged at 5.50%.", label: "AI-assisted · not reviewed" },
+    summary: { text: "The RBI left its policy rate unchanged at 5.50%.", label: "AI-assisted · Not reviewed" },
     facts: "Official release from Reserve Bank of India. Names: Reserve Bank of India.", entities: [{ id: "cb:rbi", name: "Reserve Bank of India", kind: "central-bank" }] },
   { id: 1, title: "Commerce: Antidumping duty order on steel nails", url: "https://www.federalregister.gov/d/2026-24001", kind: "official",
     kindLabel: "Official release", source: { id: "fedreg-documents", name: "Federal Register", credit: "Source: Federal Register", region: "US" },
@@ -65,7 +65,7 @@ describe("Latest from official sources (task #578)", () => {
     expect(items[0].textContent).toContain("5 Dec 2026, 12:00 IST");
     expect(items[0].textContent).toContain("Official release");
     expect(items[0].textContent).toContain("The RBI left its policy rate unchanged at 5.50%.");
-    expect(items[0].textContent).toContain("AI-assisted · not reviewed");
+    expect(items[0].textContent).toContain("AI-assisted · Not reviewed");
     expect(items[1].textContent).toContain("4 Dec 2026");                                   // a date-only item: no time is invented
     expect(items[1].textContent).toContain("Official release from Federal Register. Names: US Department of Commerce.");
     expect(items[1].textContent).not.toContain("AI-assisted");

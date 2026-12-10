@@ -227,6 +227,17 @@ def need(job: Job, st: JobState, ctx: Ctx) -> Tuple[bool, str, bool]:
     return False, "", False
 
 
+def continues_after_hours(job: Job, st: JobState, now: datetime) -> bool:
+    """True when a resumable job may continue outside its time rule's hours: its last run today (IST) was cut by its time cap or a restart (timeout or
+    killed), and it is still before the rule's continue_until. Every run of the day started in the hours (a continuation only follows one), so this
+    finishes the run that began there; it never starts a new one (10 Dec 2026: the sector job, TimeRule.continue_until)."""
+    tr = job.time_rule
+    if tr is None or tr.continue_until is None or not job.resumable or st.last_status not in ("timeout", "killed") or st.last_attempt_at is None:
+        return False
+    t = ist(now)
+    return ist(st.last_attempt_at).date() == t.date() and (t.hour, t.minute) < tr.continue_until
+
+
 def evaluate(job: Job, st: JobState, ctx: Ctx) -> Verdict:
     now = ctx.now
     off = disabled_reason(job, ctx.env)
@@ -236,9 +247,9 @@ def evaluate(job: Job, st: JobState, ctx: Ctx) -> Verdict:
         return Verdict("idle", "kept alive by deploy/scheduler.sh")
     if st.running:
         return Verdict("running", "running")
-    # Hours of the week the job may start in (the sector job: weekend nights). Checked first: a retry, the continuation of a resumable run, a freshness
-    # force and a breached SLA all wait for the next allowed moment.
-    if job.time_rule and not job.time_rule.ok(ist(now)):
+    # Hours of the week the job may start in (the sector job: its mornings and weekend nights). Checked first: a retry, a freshness force and a breached
+    # SLA all wait for the next allowed moment; the continuation of today's resumable run waits only when the rule has no continue_until.
+    if job.time_rule and not job.time_rule.ok(ist(now)) and not continues_after_hours(job, st, now):
         nxt = job.time_rule.next_start(ist(now))
         return Verdict("idle", f"{job.time_rule.text}; next from {fmt_ist(nxt)}", False, nxt)
     retry_at = effective_retry_at(st, now)

@@ -12,16 +12,22 @@ Differences from the Claude engine, each on purpose:
 - The model's reasoning items and web-search items are not sent back between rounds (they would need storing at OpenAI); its tool calls and their
   results are. The tool rounds are also written into `messages` in Claude's shape, so the question memory (ask/memory.py) reads them as before.
 - A model that refuses the reasoning setting or the web search is asked again once without it (the Claude engine does the same for the web search).
-Provider errors (openai.*Error) reach the caller, as anthropic.*Error do from service.answer."""
+Provider errors (openai.*Error) reach the caller, as anthropic.*Error do from service.answer.
+
+The same loop also runs Perplexity (ask/perplexity_engine.py; the owner, 7 Dec 2026: "that should also work on our rules which are set over
+others"): Perplexity's Agent API takes the Responses format, so its answers get the same instructions, tools, limits, checks and markers; only
+its `Flavour` differs (its address, its web search, the settings it may refuse, the exact cost it reports)."""
 from __future__ import annotations
 
 import asyncio
+import dataclasses
 import json
 import logging
 import re
 import time
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
+import httpx
 import openai
 
 from . import service as S
@@ -33,6 +39,7 @@ CACHE_KEY = "finlit-ask"          # one prompt-cache bucket for every FinLit que
 WEB_SEARCHES = 2                  # as the Claude engine's web search (tools.WEB_SEARCH max_uses)
 REASONING_REFUSAL = re.compile(r"reasoning|effort", re.I)
 WEB_REFUSAL = re.compile(r"web[_ ]?search|max_tool_calls|user_location", re.I)
+FUNC_REFUSAL = re.compile(r"function|custom tools?|tools? (?:is|are) not supported|does not support tools", re.I)
 
 
 def definitions() -> List[Dict[str, Any]]:
@@ -44,6 +51,32 @@ def definitions() -> List[Dict[str, Any]]:
             out.append({"type": "function", "name": d["name"], "description": d["description"], "parameters": d["input_schema"], "strict": False})
     out.append({"type": "web_search", "user_location": {"type": "approximate", "country": "IN", "timezone": "Asia/Kolkata"}})
     return out
+
+
+@dataclasses.dataclass(frozen=True)
+class Flavour:
+    """What differs between providers that speak the Responses format; everything else (the rules) is the same loop."""
+    name: str = "openai"
+    definitions: Callable[[], List[Dict[str, Any]]] = definitions
+    raw_stream: bool = False                  # events read from responses.create(stream=True) (the SDK's stream helper expects OpenAI's own events)
+    extra_body: Tuple[Tuple[str, Any], ...] = ()
+    optional: Tuple[str, ...] = ()            # settings a provider may refuse (400): asked again once without each, in turn
+    cache_key: bool = True
+
+
+OPENAI = Flavour()
+
+
+def _cost_micro(u: Any) -> int:
+    """The provider's own price for one request, in millionths of a dollar (Perplexity reports usage.cost.total_cost); 0 when not reported."""
+    c = getattr(u, "cost", None)
+    if c is None and isinstance(getattr(u, "model_extra", None), dict):
+        c = u.model_extra.get("cost")
+    total = c.get("total_cost") if isinstance(c, dict) else getattr(c, "total_cost", None)
+    try:
+        return max(0, int(round(float(total) * 1e6))) if total is not None else 0
+    except (TypeError, ValueError):
+        return 0
 
 
 def _result_text(content: Any) -> str:
@@ -87,8 +120,12 @@ def _args(raw: Optional[str]) -> Tuple[Dict[str, Any], bool]:
         return {}, False
 
 
-async def _stream_round(client: openai.AsyncOpenAI, params: Dict[str, Any], sink: List[str], emit: S.Emit) -> Any:
+async def _stream_round(client: openai.AsyncOpenAI, params: Dict[str, Any], sink: List[str], emit: S.Emit, flavour: Flavour = OPENAI) -> Any:
     """One request, streamed: its words go to `sink` and to the member as they are written."""
+    if flavour.extra_body:
+        params = {**params, "extra_body": {**dict(flavour.extra_body), **(params.get("extra_body") or {})}}
+    if flavour.raw_stream:
+        return await _raw_round(client, params, sink, emit)
     async with client.responses.stream(**params) as stream:
         async for ev in stream:
             kind = getattr(ev, "type", "")
@@ -98,6 +135,32 @@ async def _stream_round(client: openai.AsyncOpenAI, params: Dict[str, Any], sink
             elif kind == "response.web_search_call.in_progress":
                 await emit("status", {"text": "Searching the web"})
         return await stream.get_final_response()
+
+
+async def _raw_round(client: openai.AsyncOpenAI, params: Dict[str, Any], sink: List[str], emit: S.Emit) -> Any:
+    """The same round from the raw event stream: the words as they come, the finished response from `response.completed` (Perplexity's Agent
+    API; its pause and resume events are only waited through)."""
+    final = None
+    stream = await client.responses.create(**params, stream=True)
+    async for ev in stream:
+        kind = getattr(ev, "type", "")
+        if kind == "response.output_text.delta" and getattr(ev, "delta", ""):
+            sink.append(ev.delta)
+            await emit("text", {"text": ev.delta})
+        elif kind in ("response.web_search_call.in_progress", "response.search_results.in_progress") or kind.startswith("response.web_search"):
+            await emit("status", {"text": "Searching the web"})
+        elif kind in ("response.completed", "response.incomplete"):
+            final = getattr(ev, "response", None)
+        elif kind == "response.failed":
+            r = getattr(ev, "response", None)
+            why = getattr(getattr(r, "error", None), "message", None) or "the provider could not finish the answer"
+            raise openai.APIError(str(why)[:300], request=_REQ, body=None)
+    if final is None:
+        raise openai.APIError("the stream ended without a finished response", request=_REQ, body=None)
+    return final
+
+
+_REQ = httpx.Request("POST", "https://api.perplexity.ai/v1/responses")      # for an error raised from a stream that failed or did not finish
 
 
 def _refused(resp: Any) -> bool:
@@ -110,7 +173,8 @@ def _refused(resp: Any) -> bool:
 
 
 async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict[str, Any]], emit: S.Emit,
-                 prefetched: Optional[List[Any]] = None, max_tokens: int = S.MAX_TOKENS, effort: str = "low", budget: Optional[S.Budget] = None) -> Dict[str, Any]:
+                 prefetched: Optional[List[Any]] = None, max_tokens: int = S.MAX_TOKENS, effort: str = "low", budget: Optional[S.Budget] = None,
+                 flavour: Flavour = OPENAI) -> Dict[str, Any]:
     """Runs the conversation until the model has written its answer; the contract of service.answer (see there), with the same limits, budget
     (task #558: HEAVY for a heavy question) and markers, and the same last request that writes from what was read when the time runs out."""
     budget = budget or S.normal()
@@ -118,12 +182,14 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
     current: List[str] = []
     used_tools: List[str] = [n for n, _ in (prefetched or [])]
     calls_made: List[Any] = list(prefetched or [])
-    usage = {"input": 0, "output": 0, "cache_read": 0, "cache_write": 0, "web_searches": 0}
+    usage = {"input": 0, "output": 0, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_micro": 0}
     stop = "end_turn"
     marker = ""
     rounds = requests = 0
     rescue = rescued = False
-    defs = definitions()
+    defs = flavour.definitions()
+    dropped: set = set()                     # settings this provider refused, left out of every later request of this answer
+    who = f"ask ({flavour.name})"
     inp = to_input(messages)
     reasoning: Optional[Dict[str, Any]] = {"effort": effort}
 
@@ -139,45 +205,67 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
             stop = "deadline"
             break
         params: Dict[str, Any] = dict(model=model, instructions=S.SYSTEM, input=inp, tools=defs, max_output_tokens=max_tokens, store=False,
-                                      prompt_cache_key=CACHE_KEY, parallel_tool_calls=True)
+                                      parallel_tool_calls=True)
+        if flavour.cache_key:
+            params["prompt_cache_key"] = CACHE_KEY
         if any(d.get("type") == "web_search" for d in defs):
             params["max_tool_calls"] = WEB_SEARCHES
         if reasoning:
             params["reasoning"] = reasoning
         if rescue or rounds >= budget.rounds or elapsed >= budget.tools_until:
             params["tool_choice"] = "none"          # out of rounds, time or room: write the answer from what has been read
+        for k in dropped:
+            params.pop(k, None)
         resp = None
         timed_out = False
-        for attempt in range(3):
+        for attempt in range(4 + len(flavour.optional)):
             had = len(current)
             try:
-                resp = await asyncio.wait_for(_stream_round(client, params, current, emit), timeout=left)
+                resp = await S.bounded(_stream_round(client, params, current, emit, flavour), current, had, left,
+                                       max(0.0, budget.write_until - (time.monotonic() - started)))
                 break
             except asyncio.TimeoutError:
                 timed_out = True
                 break
             except openai.BadRequestError as e:
                 why = str(getattr(e, "message", e))[:300]
-                if len(current) != had or attempt == 2:
-                    log.warning("ask (openai): the provider refused the request: %s", why)
+                if len(current) != had or attempt == 3 + len(flavour.optional):
+                    log.warning("%s: the provider refused the request: %s", who, why)
                     raise
                 if reasoning and REASONING_REFUSAL.search(why):
-                    log.warning("ask (openai): %s refused the reasoning setting (%s); asking again without it", model, why)
+                    log.warning("%s: %s refused the reasoning setting (%s); asking again without it", who, model, why)
                     reasoning = None
                     params.pop("reasoning", None)
                     continue
-                if any(d.get("type") == "web_search" for d in defs) and WEB_REFUSAL.search(why):
-                    log.warning("ask (openai): the web search was refused (%s); asking again without the web", why)
+                if any(d.get("type") == "web_search" for d in defs) and WEB_REFUSAL.search(why) and not any(
+                        o in why for o in flavour.optional if o != "max_tool_calls"):
+                    log.warning("%s: the web search was refused (%s); asking again without the web", who, why)
                     defs = [d for d in defs if d.get("type") != "web_search"]
                     params["tools"] = defs
                     params.pop("max_tool_calls", None)
                     continue
-                log.warning("ask (openai): the provider refused the request: %s", why)
+                named = next((o for o in flavour.optional if o in why and o not in dropped), None)
+                if named:
+                    log.warning("%s: %s refused the setting %s (%s); asking again without it", who, model, named, why)
+                    dropped.add(named)
+                    params.pop(named, None)
+                    if isinstance(params.get("extra_body"), dict):
+                        params["extra_body"] = {k: v for k, v in params["extra_body"].items() if k != named}
+                    flavour = dataclasses.replace(flavour, extra_body=tuple((k, v) for k, v in flavour.extra_body if k != named))
+                    continue
+                if flavour.name != "openai" and FUNC_REFUSAL.search(why) and any(d.get("type") == "function" for d in defs):
+                    # a model that takes no custom tools: it answers from what FinLit read before the model (the cards, the documents) and the web
+                    log.warning("%s: %s takes no FinLit tools (%s); answering from what was read and the web", who, model, why)
+                    defs = [d for d in defs if d.get("type") != "function"]
+                    params["tools"] = defs
+                    params.pop("parallel_tool_calls", None)
+                    continue
+                log.warning("%s: the provider refused the request: %s", who, why)
                 raise
         requests += 1
         if timed_out:
             stop = "deadline"
-            log.info("ask (openai): request %d stopped by the %ss deadline", requests, int(budget.deadline))
+            log.info("%s: request %d stopped by the %ss deadline", who, requests, int(budget.deadline))
             break
         assert resp is not None  # nosec B101 - set by the loop above whenever it did not time out or raise
         rescue = False
@@ -186,11 +274,12 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
         usage["input"] += max(0, (getattr(u, "input_tokens", 0) or 0) - cached)      # as Claude counts it: fresh input apart from cache reads
         usage["cache_read"] += cached
         usage["output"] += getattr(u, "output_tokens", 0) or 0
+        usage["cost_micro"] += _cost_micro(u)
         output = list(getattr(resp, "output", None) or [])
-        usage["web_searches"] += sum(1 for i in output if getattr(i, "type", "") == "web_search_call")
+        usage["web_searches"] += sum(1 for i in output if getattr(i, "type", "") in ("web_search_call", "search_results"))
         calls = [i for i in output if getattr(i, "type", "") == "function_call"]
         incomplete = getattr(getattr(resp, "incomplete_details", None), "reason", None) if getattr(resp, "status", "") == "incomplete" else None
-        log.info("ask (openai): request %d status=%s output tokens=%s tool calls=%d", requests, getattr(resp, "status", "?"),
+        log.info("%s: request %d status=%s output tokens=%s tool calls=%d", who, requests, getattr(resp, "status", "?"),
                  getattr(u, "output_tokens", None), len(calls))
         if incomplete == "max_output_tokens":
             stop = "max_tokens"
@@ -198,7 +287,7 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
                 await clear_lead_in()
                 if not rescued:
                     rescued = rescue = True
-                    log.warning("ask (openai): request %d ran out of room before the answer; writing from what was read", requests)
+                    log.warning("%s: request %d ran out of room before the answer; writing from what was read", who, requests)
                     continue
                 break
             marker = S.CUT_SHORT
@@ -242,15 +331,18 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
         await clear_lead_in()
         await emit("status", {"text": "Writing the answer from what was read"})
         last = dict(model=model, instructions=S.SYSTEM, input=[*inp, {"role": "user", "content": S.WRITE_NOW}], tools=defs, max_output_tokens=max_tokens,
-                    store=False, prompt_cache_key=CACHE_KEY, tool_choice="none")
+                    store=False, tool_choice="none", **({"prompt_cache_key": CACHE_KEY} if flavour.cache_key else {}))
+        for k in dropped:
+            last.pop(k, None)
         try:
-            resp = await asyncio.wait_for(_stream_round(client, last, current, emit), timeout=S.WRITE_RESERVE)
+            resp = await asyncio.wait_for(_stream_round(client, last, current, emit, flavour), timeout=S.WRITE_RESERVE)
             requests += 1
             usage["output"] += getattr(getattr(resp, "usage", None), "output_tokens", 0) or 0
+            usage["cost_micro"] += _cost_micro(getattr(resp, "usage", None))
         except asyncio.TimeoutError:
-            log.warning("ask (openai): the answer from what was read did not finish in %ss either", int(S.WRITE_RESERVE))
+            log.warning("%s: the answer from what was read did not finish in %ss either", who, int(S.WRITE_RESERVE))
         except openai.APIError as e:
-            log.warning("ask (openai): the answer from what was read failed: %s", str(getattr(e, "message", e))[:200])
+            log.warning("%s: the answer from what was read failed: %s", who, str(getattr(e, "message", e))[:200])
         if "".join(current).strip():
             marker = S.INCOMPLETE
         else:
@@ -260,7 +352,7 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
     if text and stop == "deadline" and not marker and not text.startswith("FinLit AI ran out of time"):
         marker = S.CUT_SHORT
     if text and S.reads_like_advice(text):
-        log.warning("ask (openai): an answer was withdrawn as advice-like")
+        log.warning("%s: an answer was withdrawn as advice-like", who)
         await emit("replace", {"text": S.WITHDRAWN})
         text = S.WITHDRAWN
         stop = "withdrawn"
@@ -268,5 +360,5 @@ async def answer(client: openai.AsyncOpenAI, model: str, gw, messages: List[Dict
         await emit("text", {"text": "\n\n" + marker})
         text = f"{text}\n\n{marker}"
     if not text:
-        log.warning("ask (openai): no answer text (stop=%s, requests=%d, tool rounds=%d, output tokens=%d)", stop, requests, rounds, usage["output"])
+        log.warning("%s: no answer text (stop=%s, requests=%d, tool rounds=%d, output tokens=%d)", who, stop, requests, rounds, usage["output"])
     return {"text": text, "tools": used_tools, "calls": calls_made, "usage": usage, "stop": stop}

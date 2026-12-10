@@ -137,7 +137,7 @@ export function PeerBoxes({ self, selfName, short, me, peers, data, showScores }
         {showScores && <><span>Prism</span><span>Short term</span><span>Long term</span><span className="pc54-sep" /></>}
         {PEER_MEASURES.map((m) => <span key={m.key}>{m.col === "Debt/equity" ? "Debt/ equity" : m.col}</span>)}<span /></div>
       <ul className={grid} aria-label={`${short} and its ${n - 1} peers`}>
-        <li className="pc54-li me"><div className="pc54-row me"><CoLogo symbol={self} name={selfName} size={32} /><span className="pc54-nm"><b>{selfName}</b><span className="tk">{codeText(self)} · this company</span></span>
+        <li className="pc54-li me"><div className="pc54-row me"><CoLogo symbol={self} name={selfName} size={32} /><span className="pc54-nm"><b>{selfName}</b><span className="tk">{codeText(self)} · This company</span></span>
           {showScores && <Scores e={pz(self)} loading={scoresLoading} err={err} />}{cols(mine)}<span aria-hidden="true" /></div></li>
         {others.map((c) => {
           const line = againstLine(cos, c.symbol, self, short, codeText(c.symbol)), id = `pc54-vs-${c.symbol}`, isOpen = !!open[c.symbol];
@@ -146,7 +146,7 @@ export function PeerBoxes({ self, selfName, short, me, peers, data, showScores }
               <div className="pc54-row">
                 <CoLogo symbol={c.symbol} name={c.name} size={32} />
                 <span className="pc54-nm"><a className="pc54-go" href={`/stocks/${c.symbol}`} onClick={go(c.symbol)} onMouseEnter={() => prefetchStock(qc, c.symbol, 150)} onFocus={() => prefetchStock(qc, c.symbol, 150)}>
-                  <b title={coTitle({ symbol: c.symbol, name: c.name })}>{c.name}</b></a><span className="tk">{codeText(c.symbol)} · open its report</span></span>
+                  <b title={coTitle({ symbol: c.symbol, name: c.name })}>{c.name}</b></a><span className="tk">{codeText(c.symbol)} · Open its report</span></span>
                 {showScores && <Scores e={pz(c.symbol)} loading={scoresLoading} err={err} />}{cols(c)}
                 {line ? <button type="button" className="pc54-x" aria-expanded={isOpen} aria-controls={id} title={`Compare with ${short}`} aria-label={`Compare ${c.name} with ${short}`}
                     onClick={() => setOpen((o) => ({ ...o, [c.symbol]: !o[c.symbol] }))}>

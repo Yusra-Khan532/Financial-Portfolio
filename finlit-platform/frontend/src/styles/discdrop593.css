@@ -1,0 +1,13 @@
+/* Tasks #593 / #627: a page's own disclaimer as the Mutual fund screener's drop-down (components/DiscDrop.tsx; the box is .mfs-disc, styles/task373.css).
+   The Prism report's foot, the Mutual fund report and the Lab pages had open boxes with their own frame and padding; the drop-down keeps only the
+   .mfs-disc frame, so it looks the same as on every other page. */
+.mfs-disc.pzr-disc, .msr .mfs-disc.msr-disc, .mfs-disc.tlab-disc { margin: 0; padding: 0; border: 1px solid var(--border); border-radius: var(--r-card, var(--r-ctl)); background: var(--s1); }
+.msr .mfs-disc.msr-disc { margin-top: 32px; }
+.mfs-disc.tlab-disc { margin-top: 20px; }
+.mfs-disc.pzr-disc > p { font-size: var(--fs-14); }
+.mfs-disc.pzr-disc > p.pzr-disc-n { margin-top: 0; padding-top: 0; }
+.msr .mfs-disc.msr-disc > .msr-dg { padding: 12px 16px 14px; }
+/* the tag as a heading (DiscDrop `tag`) keeps the screener tag's look exactly, whatever the page sets for its headings (the Mutual fund report's
+   `:root main .msr h2` resets padding, font and weight) */
+:root main .mfs-disc > summary > .mfs-disc-k:is(h2, h4) { margin: 0; padding: 2px 8px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill);
+  font: 700 var(--fs-12)/1.4 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--text); }

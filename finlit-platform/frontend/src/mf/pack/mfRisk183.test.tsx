@@ -28,7 +28,7 @@ describe("Risk at a glance (M7, step 1)", () => {
     expect(riskLede(RK)).toEqual({ lead: "Your list moves less than its markets.", rest: "Each fund against its own benchmark, the list has moved 0.71% for every 1% move in them, and it swings 9.6% in a typical year against 14.3% for the Nifty 500 (3 yrs, daily)." });
     expect(glanceTiles(RK).map((t) => [t.k, t.v, t.vs, t.sub])).toEqual([
       ["Typical swing in a year · 3 yrs", "9.6%", "Nifty 500: 14.3% (3 yrs, daily)", "A calmer ride than the index."], ["Worst fall from a high · 3 yrs", "−8.2%", "Nifty 500: −18.8% (3 yrs, daily)", "Less than half as deep."],
-      ["In the 10 worst weeks · past year", "−1.8%", "Nifty 500: −2.5% (past year, weekly)", "Falls less when the market falls."], ["Moves with its markets", "0.71×", "its markets: 1.00×", "Moves less than its markets."]]);
+      ["In the 10 worst weeks · Past year", "−1.8%", "Nifty 500: −2.5% (past year, weekly)", "Falls less when the market falls."], ["Moves with its markets", "0.71×", "its markets: 1.00×", "Moves less than its markets."]]);
     view(<GlanceSection rk={RK} />);
     expect(screen.getByText(/beta and weekly figures from the past year, to 13 Nov 2026/)).toBeTruthy();
   });

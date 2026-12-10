@@ -32,6 +32,7 @@ import "../../styles/search.css";
 import "../../styles/mfup.css";   // task #287: the score chip's band colours (the chip was drawn unstyled in the search box)
 
 type News = { id: number; title: string; symbol: string | null; company: string | null; source: string | null; link: string | null; date: string; category: string | null; sentiment?: Sentiment | null };
+import { afterDot, capFirst } from "../../lib/dots";
 const PLACEHOLDER: Record<Tab, string> = {
   all: "Search stocks, mutual funds, ETFs, news and pages", stocks: "Company name, NSE symbol or BSE code", mf: "Fund name or fund house, e.g. flexi cap, SBI",
   pages: "Find a page: screener, XIRR, results…",   // task #499 (developer file 43, Part I)
@@ -82,20 +83,20 @@ function fundItems(rows: FundRow[] | undefined, logos: Quotes["amcLogos"] | unde
     const stem = fundStem(r.name);
     if (seen.has(stem) && r.plan !== "Direct") continue;
     seen.set(stem, {
-      kind: "mf", key: "mf:" + r.code, title: stem, sub: [r.amc?.replace(/ Mutual Fund$/i, ""), r.category?.replace(/^.*?-\s*/, "")].filter(Boolean).join(" · "),
-      href: `/funds/${r.code}`, price: r.nav, chg: r.change, date: r.navDate, logo: amcLogo(r.amc, logos), tag: "Fund", meta: `${r.plan} · ${r.option || r.optionClass}`,
+      kind: "mf", key: "mf:" + r.code, title: stem, sub: [r.amc?.replace(/ Mutual Fund$/i, ""), r.category?.replace(/^.*?-\s*/, "")].filter(Boolean).map(afterDot).join(" · "),
+      href: `/funds/${r.code}`, price: r.nav, chg: r.change, date: r.navDate, logo: amcLogo(r.amc, logos), tag: "Fund", meta: `${r.plan} · ${capFirst(r.option || r.optionClass)}`,
       metrics: [{ label: "1Y return", value: r.r1y }, { label: "5Y a year", value: r.r5y }],
     });
   }
   return [...seen.values()];
 }
 const etfItems = (rows: EtfItem[] | undefined, logos: Quotes["amcLogos"] | undefined): Item[] => (rows || []).map((r) => ({
-  kind: "etf", key: "etf:" + r.symbol, title: r.name, sub: [r.symbol, r.categoryLabel].filter(Boolean).join(" · "), href: `/etfs/${encodeURIComponent(r.symbol)}`,
+  kind: "etf", key: "etf:" + r.symbol, title: r.name, sub: [r.symbol, r.categoryLabel].filter(Boolean).map(afterDot).join(" · "), href: `/etfs/${encodeURIComponent(r.symbol)}`,
   price: r.price, chg: r.changePct, date: r.priceDate, logo: amcLogo(r.fundHouse, logos), tag: "ETF", meta: r.fundHouse || undefined,
   metrics: [{ label: "1Y return", value: r.ret1y }, { label: "From 52W high", value: r.from52 }],
 }));
 const newsItems = (rows: News[] | undefined): Item[] => (rows || []).map((n) => ({
-  kind: "news", key: "news:" + n.id, title: n.title, sub: [n.company, dateIN(n.date, { day: "numeric", month: "short" }), n.sentiment ? (isReading(n.sentiment) ? `Sentiment ${fmtScore(n.sentiment.score)} ${SENT_WORD[n.sentiment.band]}` : ROUTINE_WORD) : null].filter(Boolean).join(" · "),   // task #365
+  kind: "news", key: "news:" + n.id, title: n.title, sub: [n.company, dateIN(n.date, { day: "numeric", month: "short" }), n.sentiment ? (isReading(n.sentiment) ? `Sentiment ${fmtScore(n.sentiment.score)} ${SENT_WORD[n.sentiment.band]}` : ROUTINE_WORD) : null].filter(Boolean).map(afterDot).join(" · "),   // task #365
   href: n.link || (n.symbol ? `/stocks/${encodeURIComponent(n.symbol)}` : "/news"), external: !!n.link, tag: n.category || "News", meta: n.source || undefined,
 }));
 
@@ -172,7 +173,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
     const stockHits = (n: number) => searchStocks(rows, s, n, mineSet, keep, idx.data?.isin);
     if (!s && fOn) {          // a filter replaces recent visits and movers: the list is the filtered companies, largest market value first
       const got = filterStocks(idx.data, "", filter, cap, mineSet);
-      return got.rows.length ? [{ id: "filtered", title: `${filterNoun(filter)} · largest first`, items: got.rows.map((r) => stockItem(r, qmap, mineSet)) }] : [];
+      return got.rows.length ? [{ id: "filtered", title: `${filterNoun(filter)} · Largest first`, items: got.rows.map((r) => stockItem(r, qmap, mineSet)) }] : [];
     }
     if (!s) {
       const vs = (JSON.parse(recent) as Visit[]).filter((v) => tab === "all" || (tab === "stocks" && v.k === "stock") || v.k === tab).map((v): Item | null => {
@@ -183,10 +184,10 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
       if (vs.length) out.push({ id: "recent", title: "Recently visited", items: vs });
       if (tab === "all" || tab === "stocks") {
         const movers = moversToday(rows, qmap, today, 6).map((r) => stockItem(r, qmap, mineSet));
-        if (movers.length) out.push({ id: "movers", title: "Moving most today · largest 200 companies", items: movers });
+        if (movers.length) out.push({ id: "movers", title: "Moving most today · Largest 200 companies", items: movers });
         if (tab === "all") out.push({ id: "pages", title: "Pages", items: SUGGESTED_PAGES.map((pg) => pageItem(pg)), more: { tab: "pages", label: "All pages" } });   // task #499: four suggested pages
         const every = allStocks(rows, qmap);
-        out.push({ id: "largest", title: `All listed companies · largest first`, items: every.slice(0, cap).map((r) => stockItem(r, qmap, mineSet)) });
+        out.push({ id: "largest", title: `All listed companies · Largest first`, items: every.slice(0, cap).map((r) => stockItem(r, qmap, mineSet)) });
       }
       if (tab === "mf") out.push({ id: "hot", title: "Largest funds by assets", items: fundItems(hotMf.data?.items, logos).slice(0, 8) });
       if (tab === "etf") out.push({ id: "hot", title: "Most traded ETFs", items: etfItems(hotEtf.data?.items, logos) });
@@ -257,9 +258,9 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
   const n = items.length;
   const phrase = filterPhrase(filter), noun = filterNoun(filter, total), asked = q.trim() ? ` matching “${q.trim()}”` : "";
   const filteredList = fOn && (tab === "stocks" || !q.trim());
-  const status = fOn && filteredList && total > 0 && !waiting ? (more ? `Showing ${Math.min(cap, total).toLocaleString("en-IN")} of ${total.toLocaleString("en-IN")} ${noun}${asked} · keep scrolling` : `Showing all ${total.toLocaleString("en-IN")} ${noun}${asked}`)
-    : fOn && !filteredList && n && !waiting && !busy ? `${n} result${n === 1 ? "" : "s"} · stocks limited to ${phrase}`
-    : tab === "global" ? "Global markets are coming soon." : tab === "pages" ? `${n} page${n === 1 ? "" : "s"}` : more ? `Showing ${Math.min(cap, total).toLocaleString("en-IN")} of ${total.toLocaleString("en-IN")} companies · keep scrolling` : !q ? "" : waiting || busy ? "Searching…" : n ? `${n} result${n === 1 ? "" : "s"}` : "No matches";
+  const status = fOn && filteredList && total > 0 && !waiting ? (more ? `Showing ${Math.min(cap, total).toLocaleString("en-IN")} of ${total.toLocaleString("en-IN")} ${noun}${asked} · Keep scrolling` : `Showing all ${total.toLocaleString("en-IN")} ${noun}${asked}`)
+    : fOn && !filteredList && n && !waiting && !busy ? `${n} result${n === 1 ? "" : "s"} · Stocks limited to ${phrase}`
+    : tab === "global" ? "Global markets are coming soon." : tab === "pages" ? `${n} page${n === 1 ? "" : "s"}` : more ? `Showing ${Math.min(cap, total).toLocaleString("en-IN")} of ${total.toLocaleString("en-IN")} companies · Keep scrolling` : !q ? "" : waiting || busy ? "Searching…" : n ? `${n} result${n === 1 ? "" : "s"}` : "No matches";
   let i = -1;
   return (
     <>
@@ -312,7 +313,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
         </div>
         <div className="gs-foot">
           <span className="gs-keys"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open <kbd>Tab</kbd> switch filter <kbd>Esc</kbd> {q ? "clear" : "close"}</span>
-          <span className="gs-src" role="status" aria-live="polite">{status || (tab === "pages" ? "" : idx.data ? `${idx.data.rows.length.toLocaleString("en-IN")} listed companies · information only, not advice` : "")}</span>
+          <span className="gs-src" role="status" aria-live="polite">{status || (tab === "pages" ? "" : idx.data ? `${idx.data.rows.length.toLocaleString("en-IN")} listed companies · Information only, not advice` : "")}</span>
         </div>
       </div>
     </>
@@ -376,7 +377,7 @@ function Preview({ it, gold, prism, today, onOpen, onClose }: { it: Item; gold: 
     <aside className="gs-pre" aria-label="Preview">
       <div className="gs-pre-h">
         <Logo src={it.logo} name={it.title} kind={it.kind} size={56} />
-        <div><b>{it.title}</b><small>{it.kind === "stock" ? [it.sub, sum?.profile.sector].filter(Boolean).join(" · ") : it.sub}</small></div>
+        <div><b>{it.title}</b><small>{it.kind === "stock" ? [it.sub, sum?.profile.sector].filter(Boolean).map(afterDot).join(" · ") : it.sub}</small></div>
       </div>
       {it.kind !== "news" && <div className="gs-pre-px"><PriceChange price={sum?.quote.price ?? it.price} chg={sum?.quote.changePct ?? it.chg} date={it.date} today={today} unit={it.kind === "mf" ? "NAV ₹" : "₹"} /></div>}
       {sum && <Spark values={sum.sparkline.c} up={up} />}

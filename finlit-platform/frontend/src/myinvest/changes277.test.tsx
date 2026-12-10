@@ -71,6 +71,6 @@ describe("the section", () => {
     const d = D(); d.companies = d.companies.filter((c) => c.symbol !== "HDFCBANK"); d.changes = { direct: [], through: [] };
     mount(d);
     fireEvent.click(screen.getByRole("button", { name: /Watchlists/ }));
-    expect((await screen.findByRole("link", { name: "HDFC Bank" })).closest("li")!.querySelector(".wc-cs")!.textContent).toBe("On your watchlist · not owned");
+    expect((await screen.findByRole("link", { name: "HDFC Bank" })).closest("li")!.querySelector(".wc-cs")!.textContent).toBe("On your watchlist · Not owned");
   });
 });

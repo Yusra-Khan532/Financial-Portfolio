@@ -7,6 +7,7 @@ import { ledgerOf, pfOf } from "../../lib/ledger";
 import { dfmt, inr, qf, sinr, tone } from "../money";
 import "../holdings-kit.css";
 import "./kit.css";
+import { capFirst } from "../../lib/dots";
 
 export type Ops = { add: (h: Omit<Holding, "id">) => void; update: (id: string, h: Partial<Holding>) => void; remove: (id: string) => void };
 export type PfOpt = { id: string; name: string };
@@ -68,7 +69,7 @@ export function EditDialog({ symbol, holdings, pfs, pf0, ops, onRemove, onClose,
           </div>)}
         </div>
         <button type="button" className="ptk-link" onClick={() => setRows((rs) => [...rs, { qty: "", price: "", date: "" }])}>+ Add a buy</button>
-        {sales.length > 0 && <div className="ptk-sales"><p className="ptk-k">Sales</p><ul>{sales.map((s) => <li key={s.id}>{s.date ? dfmt(s.date) : "No date"} · {qf(s.qty)} at {s.price > 0 ? inr(s.price, 2) : "—"}
+        {sales.length > 0 && <div className="ptk-sales"><p className="ptk-k">Sales</p><ul>{sales.map((s) => <li key={s.id}>{s.date ? dfmt(s.date) : "No date"} · {capFirst(qf(s.qty))} at {s.price > 0 ? inr(s.price, 2) : "—"}
           <button type="button" className="ptk-x" aria-label={`Remove this sale of ${nm}`} onClick={() => ops.remove(s.id)}>×</button></li>)}</ul></div>}
         {err && <p className="ptk-err" role="alert">{err}</p>}
         {rm ? <div className="acc-confirm" role="alertdialog" aria-label={`Remove ${nm}`}><span>Remove {nm} and its buys and sales from {pfs.find((p) => p.id === pf)?.name ?? "this portfolio"}? Nothing changes at your broker.</span>

@@ -11,6 +11,7 @@
 import type { KeyFig } from "./KeyFigures";
 import { rupeesShort, shareText } from "./numbers";
 import { countOf, corrText, corrWord, numWord, type CorrWord } from "./words";
+import { afterDot, capFirst } from "../../lib/dots";
 
 /** NSE's 12 macro sectors, each with a one-line note on what it covers (file 33, Names: written out, never "Cons. Disc."). */
 export const MACRO_NOTE: Record<string, string> = {
@@ -53,7 +54,7 @@ export function moneyGrid(g: GridIn, symbols: string[], worth: (s: string) => nu
   };
 }
 /** "5 shares · ₹8.43 L": a row's count and its value now. */
-export const rowMoneyLine = (n: number, v: number) => `${countOf(n, "share")} · ${rupeesShort(v)}`;
+export const rowMoneyLine = (n: number, v: number) => `${countOf(n, "share")} · ${capFirst(rupeesShort(v))}`;
 
 // ------------------------------------------------------------------------------------------------ Key figures
 /** The Key figures bar's colours for the macro sectors (the site's chart series), then grey for the rest. */
@@ -82,7 +83,7 @@ export function divKeyFigs(d: DivKeyIn): KeyFig[] {
   const bar = secs.length <= SERIES.length ? secs.map((s, i) => ({ label: s.name, n: s.n, c: SERIES[i] }))
     : [...secs.slice(0, SERIES.length - 1).map((s, i) => ({ label: s.name, n: s.n, c: SERIES[i] })), { label: "Others", n: secs.slice(SERIES.length - 1).reduce((a, s) => a + s.n, 0), c: GREY }];
   out.push({ q: "Where is most of your list?", big: `${Math.round((100 * top.n) / N)}%`, ans: `in ${top.name}`,
-    sub: [N === 1 ? "your only share" : top.n === N ? (N === 2 ? "both your shares" : `all ${N} of your shares`) : `${top.n} of your ${countOf(N, "share")}`, money != null && N > 1 ? `${shareText(money)} of your money` : ""].filter(Boolean).join(" · "),
+    sub: [N === 1 ? "your only share" : top.n === N ? (N === 2 ? "both your shares" : `all ${N} of your shares`) : `${top.n} of your ${countOf(N, "share")}`, money != null && N > 1 ? `${shareText(money)} of your money` : ""].filter(Boolean).map(afterDot).join(" · "),
     tip: "Each macro sector's share of your list, counting each share once. The line under it adds that macro sector's share of your money: what its shares are worth now over what the whole list is worth.",
     bar, go: "See where it sits", to: "eq-where" });
   const C = d.counted.length;
@@ -127,10 +128,10 @@ export function pairChart(pairs: Pair[], slot = 0.02): PairChart {
   return { pairs, counts, median, max: Math.min(1, max), bars: slots.some((s) => s.pairs.length > 12), slot, slots };
 }
 /** "Samvardhana Motherson · Larsen & Toubro · 0.62 · closely linked, about 38% of their weekly moves in common". */
-export const pairLine = (a: string, b: string, v: number) => `${a} · ${b} · ${v.toFixed(2)} · ${corrWord(v)} linked, about ${Math.round(v * v * 100)}% of their weekly moves in common`;
+export const pairLine = (a: string, b: string, v: number) => `${a} · ${capFirst(b)} · ${capFirst(v.toFixed(2))} · ${capFirst(corrWord(v))} linked, about ${Math.round(v * v * 100)}% of their weekly moves in common`;
 /** "40 pairs between 0.27 and 0.29 · the closest of them: A · B, 0.29". */
 export const slotLine = (s: { lo: number; hi: number; pairs: Pair[] }, label: (x: string) => string) =>
-  `${countOf(s.pairs.length, "pair")} between ${s.lo.toFixed(2)} and ${s.hi.toFixed(2)} · ${s.pairs.length === 1 ? "the pair" : "the closest of them"}: ${label(s.pairs[0].a)} · ${label(s.pairs[0].b)}, ${s.pairs[0].corr.toFixed(2)}`;
+  `${countOf(s.pairs.length, "pair")} between ${s.lo.toFixed(2)} and ${s.hi.toFixed(2)} · ${s.pairs.length === 1 ? "The pair" : "The closest of them"}: ${label(s.pairs[0].a)} · ${capFirst(label(s.pairs[0].b))}, ${s.pairs[0].corr.toFixed(2)}`;
 
 // ------------------------------------------------------------------------------------------------ How spread out is the list?
 export type SpreadFigs = { score: number; band: string; comovement: number; sector_spread: number; effective_stocks: number; effective_sectors: number };

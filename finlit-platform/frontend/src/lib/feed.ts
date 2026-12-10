@@ -2,6 +2,7 @@ import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { apiGet } from "./api";
 import type { Sentiment } from "./sentiment";
 import { dateFormat, unwrapQuotes } from "./format";
+import { capFirst } from "./dots";
 
 export type FeedItem = { id: number; kind: "news" | "result" | "document"; title: string; symbol: string | null; company: string | null; source: string | null; link: string | null; date: string; category: string | null; period: string | null; summary: string | null; auto: boolean; topic?: FeedTopic;
   /** task #365: the sentiment of its wording (-1 .. +1 and its band), null while not scored yet */ sentiment?: Sentiment | null };
@@ -50,7 +51,7 @@ export const dayLabel = (iso: string) => {
   const d = new Date(iso + "T00:00:00"), t = new Date(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }) + "T00:00:00");   // "today" is the Indian market day, whatever the browser clock says
   const diff = Math.round((d.getTime() - t.getTime()) / 86_400_000);
   const base = dateFormat({ weekday: "short", day: "numeric", month: "short", year: d.getFullYear() === t.getFullYear() ? undefined : "numeric" }).format(d);
-  return diff === 0 ? `Today · ${base}` : diff === 1 ? `Tomorrow · ${base}` : diff === -1 ? `Yesterday · ${base}` : base;
+  return diff === 0 ? `Today · ${capFirst(base)}` : diff === 1 ? `Tomorrow · ${capFirst(base)}` : diff === -1 ? `Yesterday · ${capFirst(base)}` : base;
 };
 /** What the Documents page calls a filing. Task #218: NSE files meeting notices as "Analysts/Institutional Investor Meet/Con. Call Updates", so "investor" or
  *  "analyst" alone no longer makes an investor presentation (8 of Reliance's 9 "presentations" were such notices); a transcript is checked before a

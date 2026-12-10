@@ -11,6 +11,7 @@ import { short } from "../../../lib/pulsePack";
 import { Tip } from "./Common";
 import type { Board, Show } from "../../../lib/sectors";
 import { gl, tw } from "../../../lib/groupWords";
+import { afterDot } from "../../../lib/dots";
 
 export type View = "simple" | "full";
 
@@ -76,7 +77,7 @@ export function findHits(q: string, groups: FindGroup[], stocks: FindStock[]): F
     .sort((a, b) => Number(b.symbol.toLowerCase() === t) - Number(a.symbol.toLowerCase() === t) || a.symbol.length - b.symbol.length || (a.symbol < b.symbol ? -1 : a.symbol > b.symbol ? 1 : 0));
   tick.forEach((s) => seen.add(s.symbol));
   const named = stocks.map((s, i) => ({ s, i, m: seen.has(s.symbol) ? -1 : nameMatch(s.name, t) })).filter((o) => o.m >= 0).sort((a, b) => Number(a.m === 2) - Number(b.m === 2) || a.i - b.i).map((o) => o.s);
-  const st = [...tick, ...named].slice(0, Math.max(0, room)).map((s): FindHit => ({ key: "stk:" + s.symbol, k: "stk", label: s.symbol, sub: [s.name || "Stock", s.sector].filter(Boolean).join(" · "), to: `/stocks/${encodeURIComponent(s.symbol)}` }));
+  const st = [...tick, ...named].slice(0, Math.max(0, room)).map((s): FindHit => ({ key: "stk:" + s.symbol, k: "stk", label: s.symbol, sub: [s.name || "Stock", s.sector].filter(Boolean).map(afterDot).join(" · "), to: `/stocks/${encodeURIComponent(s.symbol)}` }));
   return [...g, ...st];
 }
 
@@ -94,7 +95,7 @@ const countText = (n: number | null | undefined) => (n == null ? null : `${n.toL
 const rankOf = (r: PageRow) => (r.rank !== undefined ? { rank: r.rank, ranked: r.ranked ?? null } : { rank: r.rotation?.rank ?? null, ranked: r.rotation?.ranked ?? null });
 function sectorSub(r: PageRow): string {
   const { rank, ranked } = rankOf(r);
-  return ["Sector", countText(r.stocks_counted), rank != null ? `rank ${rank}${ranked ? ` of ${ranked}` : ""}` : r.few ? "too few stocks for a rank" : "no rank yet"].filter(Boolean).join(" · ");
+  return ["Sector", countText(r.stocks_counted), rank != null ? `rank ${rank}${ranked ? ` of ${ranked}` : ""}` : r.few ? "too few stocks for a rank" : "no rank yet"].filter(Boolean).map(afterDot).join(" · ");
 }
 
 /** Find (task #537, dev-47 4.4 L2): every sector and every stock, not only what is on the page, and on the Industries view every industry on it too. The lists come
@@ -114,7 +115,7 @@ function Find({ industries, hint = tw("An industry or a stock, e.g. INFY"), show
     if (sectorsView) industries.forEach(add);
     (board.data?.rows ?? []).forEach(add);
     (board.data?.too_few_stocks ?? []).forEach((r) => add({ ...r, rank: null, few: true }));
-    const ind: FindGroup[] = sectorsView ? [] : industries.map((r) => ({ k: "ind", name: r.name, slug: r.slug, sub: `${r.kind === "sector" ? "Sector group" : "Industry"}${full ? " on this page · go to its row" : " · go to it"}` }));
+    const ind: FindGroup[] = sectorsView ? [] : industries.map((r) => ({ k: "ind", name: r.name, slug: r.slug, sub: `${r.kind === "sector" ? "Sector group" : "Industry"}${full ? " on this page · Go to its row" : " · Go to it"}` }));
     return [...ind, ...sec];
   }, [industries, sectorsView, board.data, full]);
   const stocks = useMemo((): FindStock[] => {

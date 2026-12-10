@@ -34,7 +34,7 @@ describe("Global cues, the words", () => {
     expect(changeText(c({ change: null }))).toBe("—");
   });
   it("says the day in one line of facts", () => {
-    expect(cuesLine(A)).toBe("US 10-year 4.33% (−0.08 pts) · dollar index 121.4 (+0.20%) · Brent $91.80 (+0.66%) · Nasdaq 100 ETF ₹231.50 (+1.09%) · India VIX 13.20 (−2.94%)");
+    expect(cuesLine(A)).toBe("US 10-year 4.33% (−0.08 pts) · Dollar index 121.4 (+0.20%) · Brent $91.80 (+0.66%) · Nasdaq 100 ETF ₹231.50 (+1.09%) · India VIX 13.20 (−2.94%)");
   });
 });
 

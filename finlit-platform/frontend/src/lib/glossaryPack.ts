@@ -41,6 +41,6 @@ export function letterCounts(terms: Term[], letters: string[], o: { topic?: stri
 /** The first letter that has any term, so the page never opens on an empty letter. */
 export const firstLetter = (n: Record<string, number>, letters: string[]) => letters.find((l) => n[l] > 0) ?? letters[0];
 /** "21 terms · select a term to open it". */
-export const countLine = (n: number) => `${fmtCount(n)} term${n === 1 ? "" : "s"} · select a term to open it`;
+export const countLine = (n: number) => `${fmtCount(n)} term${n === 1 ? "" : "s"} · Select a term to open it`;
 /** The badge beside a changed term. */
 export const badge = (t: Term): string | null => (t.change === "new" ? "New" : t.change === "updated" ? "Updated" : null);

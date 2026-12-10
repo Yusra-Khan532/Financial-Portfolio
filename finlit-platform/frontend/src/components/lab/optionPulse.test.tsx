@@ -41,7 +41,7 @@ describe("Option Pulse", () => {
   });
   it("says in one plain line where OI is largest, PCR and max pain", async () => {
     wrap(); await settle();
-    expect(document.querySelector(".oflow-money-line")?.textContent).toBe("NIFTY at 24,352.40 · most put OI at 24,300 · most call OI at 24,500 · PCR 1.04 · max pain 24,350");
+    expect(document.querySelector(".oflow-money-line")?.textContent).toBe("NIFTY at 24,352.40 · Most put OI at 24,300 · Most call OI at 24,500 · PCR 1.04 · Max pain 24,350");
     expect(screen.getByRole("img", { name: /most put OI at 24,300; most call OI at 24,500/ })).toBeTruthy();
   });
   it("lists the largest OI changes each side with their build-up", async () => {
@@ -67,7 +67,7 @@ describe("Option Pulse", () => {
   });
   it("pure helpers: the largest OI on each side and the line", () => {
     expect(largest(rows, "pe")?.strike).toBe(24300); expect(largest(rows, "ce")?.strike).toBe(24500); expect(largest([], "ce")).toBeNull();
-    expect(pulseLine({ ...CHAIN, spot: null, summary: { ...CHAIN.summary, pcrOi: null, maxPain: null } })).toBe("NIFTY · most put OI at 24,300 · most call OI at 24,500");
+    expect(pulseLine({ ...CHAIN, spot: null, summary: { ...CHAIN.summary, pcrOi: null, maxPain: null } })).toBe("NIFTY · Most put OI at 24,300 · Most call OI at 24,500");
   });
   it("never uses an advice word", async () => {
     wrap(); await settle();

@@ -42,7 +42,7 @@ PAGE_98 = "Raw materials consumed: imported 32% (FY25: 30%), indigenous 68% (FY2
 def test_the_eight_types_and_their_words():
     assert list(X.TYPES) == ["revenue_geo", "export_share", "customer_concentration", "input_import_share", "fx_hedge", "usfda_sites", "debt_fx",
                              "pricing_regime"]
-    sql = (Path(X.__file__).parents[1] / "migrations" / "195_company_exposure.sql").read_text()
+    sql = (Path(X.__file__).parents[1] / "migrations" / "200_company_exposure.sql").read_text()
     for t in X.TYPES:
         assert f"'{t}'" in sql
     for col in ("symbol", "fy", "type", "metric", "value", "unit", "basis", "source_doc_url", "page", "cited_text", "extracted_by", "extracted_at",

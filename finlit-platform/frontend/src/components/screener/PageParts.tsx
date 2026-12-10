@@ -51,7 +51,7 @@ export function SectorBars({ title, rows, action }: { title: string; rows: { lab
 export function Toolbar({ q, setQ, searchLabel, buttons, sort }: { q: string; setQ: (v: string) => void; searchLabel: string; buttons: { id: string; label: string; active: number; onClick: () => void }[]; sort?: ReactNode }) {
   return (
     <div className="fgx-tool" role="search">
-      <SearchBox value={q} onChange={setQ} placeholder={searchLabel} label={searchLabel} />
+      <SearchBox value={q} onChange={setQ} placeholder={searchLabel} label={searchLabel} delay={250} />   {/* task #624 (MF-26): the address follows the typing */}
       {buttons.map((b) => <button key={b.id} type="button" className="fgx-pb" onClick={b.onClick} aria-label={b.active > 0 ? `${b.label}, ${b.active} active` : b.label}>{b.label}{b.active > 0 && <span className="fgx-badge">{b.active}</span>}</button>)}
       {sort}
     </div>);

@@ -19,6 +19,7 @@ import {
   type CalEvent, type CalFilter, type CalendarView, type MacroTile, type PmiItem, type PolicyItem,
 } from "../lib/worldCalendar";
 import "../styles/world-calendar.css";
+import { afterDot, capFirst } from "../lib/dots";
 
 export const CALENDAR_LINE = "What is released or decided in India and the world this fortnight, in IST, with the figure, what was expected, and how it can reach India.";
 const dayLong = (iso: string) => dateFormat({ weekday: "long", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z")).replace(",", "");
@@ -114,7 +115,7 @@ function WeekView({ monday, list, today }: { monday: string; list: CalEvent[]; t
                 <li key={e.id} className={`wdc-chip wdc-chip-${e.importance}`}>
                   <span className="wdc-chip-h"><Imp e={e} /><b>{e.allDay ? "Day" : e.time}</b><abbr title={e.countryName}>{e.country === "OT" ? "Other" : e.country}</abbr></span>
                   <span className="wdc-chip-t">{e.title}</span>
-                  {e.actual ? <span className="wdc-chip-v">Actual {e.actual}{e.forecast ? ` · ${e.forecast.kind === "consensus" ? "consensus" : e.forecast.label.toLowerCase()} ${e.forecast.value}` : ""}</span>
+                  {e.actual ? <span className="wdc-chip-v">Actual {e.actual}{e.forecast ? ` · ${capFirst(e.forecast.kind === "consensus" ? "Consensus" : e.forecast.label.toLowerCase())} ${e.forecast.value}` : ""}</span>
                     : e.forecast ? <span className="wdc-chip-v">{e.forecast.kind === "consensus" ? "Consensus" : e.forecast.label} {e.forecast.value}</span> : null}
                   {e.driverHref && <Link to={e.driverHref} className="wdc-chip-d">{e.driverName || e.driver}</Link>}
                 </li>))}</ul>
@@ -131,9 +132,9 @@ function PolicyTile({ items, odds }: { items: PolicyItem[]; odds: CalendarView["
       <h2 id="wdc-pol-h">Policy meetings</h2>
       <ul>{items.map((p) => (
         <li key={p.code}>
-          <div className="wdc-pol-n"><b>{p.title}</b><span>{p.country} · dates from the {p.source}</span></div>
+          <div className="wdc-pol-n"><b>{p.title}</b><span>{p.country} · Dates from the {p.source}</span></div>
           <div className="wdc-pol-r"><span className="wdc-k">Next</span>{p.next ? <span>{p.next.ist}{p.next.note && <small>{p.next.note}</small>}</span> : <Val v={null} why={p.nextWhy} />}</div>
-          <div className="wdc-pol-r"><span className="wdc-k">Last</span>{p.last ? <span><b>{p.last.value}</b>{p.last.prior ? ` (before: ${p.last.prior})` : ""} · {p.last.ist}<small>Figure from {p.last.source}</small></span> : <Val v={null} why={p.lastWhy} />}</div>
+          <div className="wdc-pol-r"><span className="wdc-k">Last</span>{p.last ? <span><b>{p.last.value}</b>{p.last.prior ? ` (before: ${p.last.prior})` : ""} · {capFirst(p.last.ist)}<small>Figure from {p.last.source}</small></span> : <Val v={null} why={p.lastWhy} />}</div>
         </li>))}</ul>
       <p className="wdc-odds"><a href={odds.url} target="_blank" rel="noopener noreferrer nofollow">{odds.label}: {odds.source}</a><small>{odds.note}</small></p>
     </section>
@@ -174,7 +175,7 @@ function MacroTiles({ tiles }: { tiles: MacroTile[] }) {
               <div className="wdc-m-v"><span>{levelText(t.value, t.unit)}</span>
                 {t.d1 != null && <small className={t.d1 > 0 ? "up" : t.d1 < 0 ? "down" : ""}>{moveText(t.d1, t.unit)} on the day</small>}</div>
               <Spark pts={t.line} label={`${t.label}, the last month`} />
-              <small className="wdc-m-s">{[t.source, t.delay, t.asOf ? `as of ${dayOnly(t.asOf)}` : ""].filter(Boolean).join(" · ")}</small>
+              <small className="wdc-m-s">{[t.source, t.delay, t.asOf ? `as of ${dayOnly(t.asOf)}` : ""].filter(Boolean).map(afterDot).join(" · ")}</small>
             </>
           ) : <Val v={null} why={t.why} />}
           <p className="wdc-m-a">{t.angle}</p>
@@ -273,7 +274,7 @@ export function WorldCalendarPage() {
                 </div>
               </div>
               <Filters v={v} f={f} set={set} />
-              <p className="wdc-count" aria-live="polite">{shown.length} of {v.events.length} events · {v.timeNote}</p>
+              <p className="wdc-count" aria-live="polite">{shown.length} of {v.events.length} events · {capFirst(v.timeNote)}</p>
               {f.view === "week" ? <WeekView monday={monday} list={shown} today={v.today} />
                 : days.length ? <ListView days={days} today={v.today} />
                 : <section className="card wdc-closed"><h2>No event in this filter</h2><p>{v.events.length ? "Widen the country, importance or category filter to see more." : "No release is stored for these dates yet; the calendar is read twice a day."}</p></section>}
@@ -284,7 +285,7 @@ export function WorldCalendarPage() {
             <h2 id="wdc-src-h">Where the calendar comes from</h2>
             <ul>{v.sources.map((s) => (
               <li key={s.id}><span className={`wdc-st wdc-st-${s.state}`}><i aria-hidden="true" />{STATE_WORD[s.state]}</span>
-                <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.name}</a><small>{s.credit}{s.lastSuccess ? ` · last read ${stamp(s.lastSuccess)}` : ""}</small></li>))}</ul>
+                <a href={s.url} target="_blank" rel="noopener noreferrer nofollow">{s.name}</a><small>{s.credit}{s.lastSuccess ? ` · Last read ${stamp(s.lastSuccess)}` : ""}</small></li>))}</ul>
             <p className="wdc-tile-note">Importance for India, the category, the driver and the India angle are FinLit's own. RBI, MoSPI and BLS dates and global companies' results dates are entered by FinLit's editors from each official page. {v.fullAt ? `Last full read ${stamp(v.fullAt)}.` : "The calendar has not been read in full yet."}</p>
             <p className="wdc-disc">{v.disclaimer}</p>
           </section>

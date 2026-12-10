@@ -18,6 +18,7 @@ import { Matrix } from "./Matrix";
 import { Panel } from "./Panel";
 import { Chev, Dd, Dot, FName, Info, quickTip, tip, useOverlays } from "./ui";
 import "../../styles/fundcompare548.css";
+import { capFirst } from "../../lib/dots";
 
 const ICON: Record<string, React.ReactNode> = {
   up: <path d="M3 13l5-5 3 3 6-6M12 5h5v5" />, wave: <path d="M2 10c2.5-4 4.5-4 7 0s4.5 4 7 0" />, shield: <path d="M10 2l6 2.5v5c0 4-2.7 6.6-6 8-3.3-1.4-6-4-6-8v-5z" />,
@@ -39,7 +40,7 @@ function AddBox({ list, onAdd, onClose }: { list: number[]; onAdd: (code: number
         <input type="search" autoFocus value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") onClose(); }} placeholder="Type a fund name, e.g. axis large cap direct" autoComplete="off" /></label>
       <ul className="mfc-addl">
         {q.length < 2 && <li className="mfc-muted mfc-small">Type at least two letters. Growth options only, as returns are compared for Growth options.</li>}
-        {items.map((r) => <li key={r.code}><button type="button" onClick={() => { rememberName(r.code, r.name); onAdd(r.code, r.name); }}>{shortName(r.name)}<small>{r.amc.replace(/\s*mutual fund\s*$/i, "")} · {categoryShort(r.category)} · {planWord(r.plan, r.category)} · Growth</small></button></li>)}
+        {items.map((r) => <li key={r.code}><button type="button" onClick={() => { rememberName(r.code, r.name); onAdd(r.code, r.name); }}>{shortName(r.name)}<small>{r.amc.replace(/\s*mutual fund\s*$/i, "")} · {capFirst(categoryShort(r.category))} · {capFirst(planWord(r.plan, r.category))} · Growth</small></button></li>)}
         {q.length >= 2 && !res.isFetching && !items.length && <li className="mfc-muted mfc-small">No Growth-option scheme matches “{q}”. Try another name.</li>}
         {q.length >= 2 && res.isFetching && !items.length && <li className="mfc-muted mfc-small">Searching…</li>}
       </ul>
@@ -108,7 +109,7 @@ const METHOD: [string, React.ReactNode][] = [
 
 function Disclaimer({ dates }: { dates: string }) {
   return (
-    <details className="mfc-disc">
+    <details className="mfc-disc" data-own-disc="">
       <summary><span className="mfc-ic mfc-w" aria-hidden="true">!</span><span className="mfc-dsum"><b>Disclaimer</b><span>Mutual fund investments are subject to market risks. Read all scheme-related documents carefully. Information only, not advice.</span></span><Chev /></summary>
       <div className="mfc-dg">
         <div><h3>Market risk</h3><p>{AMFI_RISK_LINE} Past returns do not guarantee future returns.</p></div>
@@ -288,7 +289,7 @@ export function FundCompare548() {
 
         {ready && inListOrder && model && (<>
           <section className="mfc-quick" aria-label="Quick take">
-            <div className="mfc-hd"><h2>Quick take</h2><span className="mfc-hr"><span className="mfc-tiny">past figures, in plain words · tap a card to see its chart</span></span></div>
+            <div className="mfc-hd"><h2>Quick take</h2><span className="mfc-hr"><span className="mfc-tiny">past figures, in plain words · Tap a card to see its chart</span></span></div>
             <div className="mfc-qcards">{qt.map((q) => { const w = q.leaders[0]; return (
               <button type="button" key={q.key} className="mfc-qcard" style={{ ["--fc" as string]: w?.color ?? "var(--mfc-t3)" }} onClick={() => { openRow(q.row); }}
                 {...quickTip(q)}>

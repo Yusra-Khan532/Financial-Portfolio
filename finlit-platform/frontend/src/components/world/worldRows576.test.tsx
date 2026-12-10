@@ -46,9 +46,9 @@ afterEach(cleanup);
 const qc = () => new QueryClient({ defaultOptions: { queries: { retry: false } } });
 const shown = DATA.rows.filter((r) => r.last != null) as unknown as WorldRow[];
 const LINES: Record<string, string> = {
-  sp500: "FRED · End of day · as of 4 Dec", dow: "FRED · End of day · as of 4 Dec", ftse: "EODHD · End of day · as of 4 Dec", gold: "EODHD · End of day · as of 4 Dec",
-  brent: "U.S. EIA · End of day · as of 1 Dec", usdinr: "FBIL · Daily reference rate, 13:30 IST · as of 4 Dec",
-  eurusd: "Federal Reserve (H.10) · End of day · as of 4 Dec", us10y: "Federal Reserve (H.15) · End of day · as of 4 Dec",
+  sp500: "FRED · End of day · As of 4 Dec", dow: "FRED · End of day · As of 4 Dec", ftse: "EODHD · End of day · As of 4 Dec", gold: "EODHD · End of day · As of 4 Dec",
+  brent: "U.S. EIA · End of day · As of 1 Dec", usdinr: "FBIL · Daily reference rate, 13:30 IST · As of 4 Dec",
+  eurusd: "Federal Reserve (H.10) · End of day · As of 4 Dec", us10y: "Federal Reserve (H.15) · End of day · As of 4 Dec",
 };
 const esc = (s: string) => new RegExp(s.replace(/[()$€&]/g, "."));
 
@@ -81,7 +81,7 @@ describe("task #576 (Part 1): the Dashboard's Global markets card", () => {
     open();
     const tr = (await screen.findByText("FTSE 100", { selector: "th" })).closest("tr")!;
     expect(within(tr).getByText("via ISF fund").getAttribute("title")).toBe(TRK_NOTE);
-    expect(tr.textContent).toMatch(/EODHD · End of day · as of 4 Dec921\.40p/);
+    expect(tr.textContent).toMatch(/EODHD · End of day · As of 4 Dec921\.40p/);
     expect(document.querySelector('tbody[data-group="Europe"] .gm-why')!.textContent).toBe("FTSE 100: " + TRK_NOTE.replace(/^S/, "s"));
   });
   it("a row whose data is missing has a dash and its reason, with the way to the live strip", async () => {
@@ -91,7 +91,7 @@ describe("task #576 (Part 1): the Dashboard's Global markets card", () => {
     const asia = document.querySelector('tbody[data-group="Asia"] .gm-why')!;
     expect(asia.textContent).toBe("No figures for these markets yet: this series needs a market-data key on the server (EODHD or Twelve Data). Open Markets today →");
     expect(within(asia as HTMLElement).getByRole("link", { name: "Open Markets today →" }).getAttribute("href")).toBe("/markets");
-    expect(document.querySelector('.gm-rg[data-group="Asia"] small')!.textContent).toBe("1 index, live on Markets today · closed");
+    expect(document.querySelector('.gm-rg[data-group="Asia"] small')!.textContent).toBe("1 index, live on Markets today · Closed");
     expect(document.querySelector('.gm-rg[data-group="US"] .gm-rv')!.textContent).toBe("−0.36%");
   });
 });

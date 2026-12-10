@@ -96,7 +96,7 @@ function cqTable(cols){var wd=innerWidth>=1100,gut=CMB&&cols.indexOf(1)===3,tpl=
  var KEY='<span>'+TICK+'In the plan</span><span><b>20 a week</b>With a limit</span><span>'+NO+'Not in the plan</span><span><em class="lq-add">Add-on</em>Buy just that tool</span>';
  h+='<div class="lq-r lq-head"'+st+'>'+(CMB?'<div class="lq-lead lq-lead2"><p class="lq-lt">What each plan gives you</p><p class="lq-ls">'+(LIVE?'Yearly plans, shown per month. Prices before GST.':'Prices are announced when paid plans launch.')+'</p><p class="lq-key lq-key-in">'+KEY+'</p><span class="lq-lc">Tools by area <i aria-hidden="true">↓</i></span></div>':'<div class="lq-lead">'+CQ.n+' tools in '+CQ.G.length+' areas</div>')+each(function(k,c){var p=CQ.P[k];return '<div class="lq-p'+c+'">'+(CS.hl===k?'<em class="lq-fit">Fits you</em>':'')+'<b><i style="background:'+p[2]+'"></i>'+esc(p[0])+'</b>'+cqPrice(k)+(k===5?'<span class="lq-sub" title="Equity portfolio + mutual funds + ETFs, plus five tools from Gold"><em>'+(LIVE?inr(CQ.P[1][4].y+CQ.P[2][4].y-COMBINED.y)+' less than both':'Both plans in one')+'</em></span>':'')+'<small>'+CQ.cnt[k]+' of '+CQ.n+' tools</small></div>'})+'</div>';
  CQ.G.forEach(function(g){var open=!!CS.open[g.id];
-  h+='<div class="lq-g'+(open?' on':'')+(g.addon?' lq-ao':'')+'"><button type="button" class="lq-r lq-gh"'+st+' data-cqg="'+g.id+'" aria-expanded="'+open+'"><span class="lq-gl"><span class="lq-ch">'+CHEV+'</span><span><b>'+esc(g.name)+'</b><small>'+(g.addon?g.rows.length+' add-ons · a yearly price each':g.rows.length+' tools · '+esc(g.line))+'</small></span></span>'+each(function(k,c){return '<span class="lq-s'+c+'">'+cqSum(g,k)+'</span>'})+'</button>';
+  h+='<div class="lq-g'+(open?' on':'')+(g.addon?' lq-ao':'')+'"><button type="button" class="lq-r lq-gh"'+st+' data-cqg="'+g.id+'" aria-expanded="'+open+'"><span class="lq-gl"><span class="lq-ch">'+CHEV+'</span><span><b>'+esc(g.name)+'</b><small>'+(g.addon?g.rows.length+' add-ons · A yearly price each':g.rows.length+' tools · '+esc(g.line))+'</small></span></span>'+each(function(k,c){return '<span class="lq-s'+c+'">'+cqSum(g,k)+'</span>'})+'</button>';
   if(open){g.rows.forEach(function(r){var d=!!CS.det[r.n],has=r.subs.length>0,lab='<span class="lq-n"><b>'+esc(r.n)+(r.usp?CROWN:'')+(newSince(r.added)?'<em class="lq-new">New</em>':'')+'</b><small>'+esc(r.k||r.line)+'</small></span>';
     h+='<div class="lq-r lq-row'+(d?' on':'')+'"'+st+'>'+(has?'<button type="button" class="lq-f lq-fb" data-cqd="'+esc(r.n)+'" aria-expanded="'+d+'">'+lab+'<span class="lq-more">'+(d?'Hide':'Details')+CHEV+'</span></button>':'<div class="lq-f">'+lab+'</div>')+each(function(k,c){return '<div class="lq-c'+c+'">'+cqVal(r.v[k],r.ao)+'</div>'})+'</div>';
     if(d)r.subs.forEach(function(s){h+='<div class="lq-r lq-row lq-sub"'+st+'><div class="lq-f"><span class="lq-n"><b>'+esc(s.n)+'</b><small>'+esc(s.line)+'</small></span></div>'+each(function(k,c){return '<div class="lq-c'+c+'">'+cqVal(s.v[k],s.ao)+'</div>'})+'</div>'})});
@@ -163,6 +163,9 @@ track(new MutationObserver(tourTheme)).observe(document.documentElement,{attribu
 var hd=document.querySelector('header.top');if(hd&&getComputedStyle(hd).position==='sticky')document.documentElement.style.setProperty('--lp-top',hd.offsetHeight+'px');else document.documentElement.style.setProperty('--lp-top','0px');
 function spy(){var cur=null;document.querySelectorAll('.lp-nav a[href^="#"]').forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.getBoundingClientRect().top<180)cur=a});document.querySelectorAll('.lp-nav a[href^="#"]').forEach(function(a){a.classList.toggle('on',a===cur)})}
 on(window,'scroll',spy,{passive:true});
+/* task #595: Scroll to explore fades out once the page is scrolled a little (more than 24px) and comes back at the top (landing-overrides.css) */
+function cueFade(){var c=document.querySelector('.hh-top .fl-cue');if(c)c.classList.toggle('fl-cue-off',(window.scrollY||document.documentElement.scrollTop||0)>24)}
+on(window,'scroll',cueFade,{passive:true});cueFade();
 on(document,'click',function(e){var b=e.target.closest('button,a');if(!b)return;
  if(b.dataset.plc){var li=b.closest('.lp-plan'),o=li.classList.toggle('open');b.setAttribute('aria-expanded',o);b.firstChild.nodeValue=o?'Hide the list ':'See what is in it ';return}
  if(b.dataset.aomore){var ao=b.closest('.lp-ao'),o2=ao.classList.toggle('open');b.setAttribute('aria-expanded',o2);b.firstChild.nodeValue=o2?'Show fewer add-ons ':'Show 6 more add-ons ';return}
@@ -276,7 +279,7 @@ var plat=document.getElementById('platform');if(plat){var warmOnce=function(){wi
 var vm=null,vmFrom=null,vmName='',vmV=null;
 var XSVG='<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
 function vmOpen(n,from){var t=tool(n),r=recOf(n);if(!t||!r)return;vmClose(true);popHide();vmFrom=from||document.activeElement;vmName=n;var free=t[2]==='Free';
- var kick=r.src===TOUR?'From the FinLit tour':newSince(t[7])?'New clip · about 7 seconds':'Short video · about 7 seconds';
+ var kick=r.src===TOUR?'From the FinLit tour':newSince(t[7])?'New clip · About 7 seconds':'Short video · About 7 seconds';
  vm=document.createElement('div');vm.className='fl-vm';vm.setAttribute('role','dialog');vm.setAttribute('aria-modal','true');vm.setAttribute('aria-label',n+': a short video');
  vm.innerHTML='<div class="fl-vm-c"><div class="fl-vm-h"><div class="fl-vm-t"><p class="fl-vm-k"><span class="fl-vm-dot" aria-hidden="true"></span>'+esc(kick)+'</p><h3>'+esc(n)+'</h3></div><button type="button" class="fl-vm-x" aria-label="Close the video">'+XSVG+'</button></div>'
   +'<div class="fl-vm-v"><video src="'+r.src+'" poster="'+r.p+'" autoplay muted'+(r.e==null?' loop':'')+' playsinline controls preload="auto" aria-label="'+esc(n)+' on the live site"></video></div>'
@@ -367,7 +370,11 @@ var root=document.documentElement,home=fig.parentNode,next=fig.nextSibling,mq=ma
     still=matchMedia('(prefers-reduced-motion: reduce)').matches,
     slow=!!(navigator.connection&&navigator.connection.saveData);
 if(still){v.removeAttribute('autoplay');v.pause()}
-function go(){if(still||fig.hidden||root.classList.contains('lp-rec-on')||root.hasAttribute('data-fl-player'))return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+/* 9 Dec 2026 (site speed): the 3 MB tour is fetched only once the page itself has loaded (preload="none", no autoplay attribute), so it never competes
+   with the page's code, fonts and figures; on a 2G line it waits for a tap like Data Saver. The poster shows meanwhile, exactly as before. */
+var poor=slow||!!(navigator.connection&&/(^|-)2g$/.test(navigator.connection.effectiveType||'')),ready=document.readyState==='complete'&&!poor;
+if(!ready&&!poor)on(window,'load',function(){setTimeout(function(){ready=true;go()},300)});
+function go(){if(!ready||still||fig.hidden||root.classList.contains('lp-rec-on')||root.hasAttribute('data-fl-player'))return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
 function place(){
  if(mq.matches&&!slow){var aft=document.querySelector('.hh-top .cta-row')||lede;if(fig.previousElementSibling!==aft){aft.parentNode.insertBefore(fig,aft.nextSibling)}root.classList.add('lp-vph')}
  else{if(fig.parentNode!==home){home.insertBefore(fig,next)}root.classList.remove('lp-vph')}
@@ -382,7 +389,7 @@ if('IntersectionObserver' in window){track(new IntersectionObserver(function(es)
 var vc=fig.querySelector('.lp-vc'),pb=vc&&vc.querySelector('.lp-vc-p'),fb=vc&&vc.querySelector('.lp-vc-f');
 function sync(){var on=!v.paused;if(pb){pb.setAttribute('aria-label',on?'Pause the tour':'Play the tour');pb.classList.toggle('is-on',on)}fig.classList.toggle('is-paused',!on)}
 ['play','playing','pause'].forEach(function(e){v.addEventListener(e,sync)});sync();
-function toggle(){ours=false;if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
+function toggle(){ours=false;ready=true;if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
 if(pb)pb.addEventListener('click',function(e){e.stopPropagation();toggle()});
 v.addEventListener('click',toggle);
 if(fb)fb.addEventListener('click',function(e){e.stopPropagation();var r=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(!r)return;v.controls=true;try{var x=r.call(v);if(x&&x.catch)x.catch(function(){v.controls=false})}catch(_){v.controls=false}});

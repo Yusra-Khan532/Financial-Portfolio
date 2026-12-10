@@ -2,6 +2,7 @@
 // a "Hidden" tag and a Show button, and it stays hidden on the next visit until Show is clicked. The choice is kept per panel in this browser (the dashboard does the same, dashboard/parts.tsx).
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import "../styles/hideable.css";
+import { capFirst } from "../lib/dots";
 
 const key = (id: string) => `finlit.hide.${id}`;
 /** Task #323 (developer file 21, part 9; file 22, W1): panels that start closed until the member opens them once (Show stores "0", so it stays open):
@@ -34,7 +35,7 @@ export function Hideable({ id, title, children, className = "", sub }: { id: str
   if (hidden) {
     return (
       <section className={"hz hz-off " + (slim ? "hz-slim " : "") + className} aria-label={title} data-hz={id}>
-        <span className="hz-t">{title}</span>{slim ? <span className="hz-sub"><span className="hz-tag">Hidden</span>{sub ? ` · ${sub}` : ""}</span> : <span className="hz-tag">Hidden</span>}
+        <span className="hz-t">{title}</span>{slim ? <span className="hz-sub"><span className="hz-tag">Hidden</span>{sub ? ` · ${capFirst(sub)}` : ""}</span> : <span className="hz-tag">Hidden</span>}
         <button type="button" className="hz-btn" aria-expanded="false" aria-label={`Show: ${title}`} onClick={() => { refocus.current = slim; setHidden(false); }}>{slim ? "Show ▾" : "Show"}</button>
       </section>);
   }

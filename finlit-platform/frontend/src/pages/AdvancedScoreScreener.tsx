@@ -26,6 +26,7 @@ function coLine(r: Item): { industry: string; path?: string | null } {
 import { EXPLAIN, PRISM_PARTS, coverageLine } from "../lib/scorePrism";
 import "../styles/scorescreen.css";
 import "../styles/sx45.css";
+import { afterDot } from "../lib/dots";
 
 /** Advanced stock screener (Gold only): the whole company universe with the FinLit Prism rating, its four parts and its two technical views.
  *  Informational; not a recommendation. Plans below Gold get the upgrade page and never request the universe. */
@@ -38,7 +39,7 @@ export function headerDateLine(family: string | null, pricesAt: string | null | 
   const later = (d: string | null) => (d && d !== price ? d : null);
   const closes = later(tech) && tech === lists ? [`trend views and ready-made lists from the ${tech} close`]
     : [later(tech) && `trend views from the ${tech} close`, later(lists) && `ready-made lists from the ${lists} close`];
-  return [family, ...closes].filter(Boolean).join(" · ") || null;
+  return [family, ...closes].filter(Boolean).map(afterDot).join(" · ") || null;
 }
 
 export function AdvancedScoreScreener() {

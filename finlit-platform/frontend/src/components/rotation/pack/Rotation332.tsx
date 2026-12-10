@@ -31,6 +31,7 @@ import { Rb, maxAbs, useSort, type XTab } from "../../sectors/pack/FullParts";
 import { Ticker } from "../../sectors/pack/Stock537";
 import { usePinnedHead } from "../../../lib/pinnedHead";
 import { newSince } from "../../../lib/nav";
+import { capFirst } from "../../../lib/dots";
 
 const READ_TONE: Record<ReadKey, string> = { weak_ahead: "sx-rd-info", strong_ahead: "sx-rd-good", weak_behind: "sx-rd-bad", strong_behind: "sx-rd-watch", mixed: "", inline: "", none: "" };
 
@@ -98,7 +99,7 @@ export function TodayNew({ m, mine, pulse, you, sectors = true, noShares = false
   const d = m.date ? new Date(m.date + "T00:00:00Z") : null;
   const weekTo = d ? `Week to ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getUTCDay()]} ${dayMon(m.date)}` : null;
   const pts = (v: number | null) => (v == null ? <em>–</em> : <em className={v > 0 ? "up" : v < 0 ? "dn" : undefined}>{v > 0 ? "+" : v < 0 ? "−" : ""}{Math.abs(v).toFixed(1)}</em>);
-  const mvb = (v: number | null) => (v == null ? <em>–</em> : <em className={v > 0 ? "up" : v < 0 ? "dn" : undefined}>{v > 0 ? `▲${v}` : v < 0 ? `▼${-v}` : "same"}</em>);
+  const mvb = (v: number | null, cap = false) => (v == null ? <em>–</em> : <em className={v > 0 ? "up" : v < 0 ? "dn" : undefined}>{v > 0 ? `▲${v}` : v < 0 ? `▼${-v}` : cap ? "Same" : "same"}</em>);   // cap: after a " · " (task #599)
   const market = (
     <article className="spx-mkt" aria-labelledby="spx-mkt-h">
       <p className="spx-k" id="spx-mkt-h">The market this week<Tip label="About “The market this week”" text={rw(`${h.lead} ${h.rest}`.trim())} /></p>
@@ -115,9 +116,9 @@ export function TodayNew({ m, mine, pulse, you, sectors = true, noShares = false
         <div className={"spx-lad" + tips.hov("lad")} role="group" aria-label={`Ranking this week: ${ranked.map((r) => `${r.rank} ${short(r.name)} (${BOX[r.corner as Box].word})`).join(", ")}`}>
           {ranked.map((r) => {
             const sh = share?.get(r.slug), b = r.corner as Box;
-            const body = <><b>{r.rank} · {short(r.name)}</b><span className="spx-tt-n">{BOX[b].word}, for {r.weeks_in_corner} {r.weeks_in_corner === 1 ? "week" : "weeks"}</span>
+            const body = <><b>{r.rank} · {capFirst(short(r.name))}</b><span className="spx-tt-n">{BOX[b].word}, for {r.weeks_in_corner} {r.weeks_in_corner === 1 ? "week" : "weeks"}</span>
               <span className="spx-tt-l">Against the average {noun1}: {pts(sixMonths(r))} pts over 6 months, {pts(lastMonth(r))} last month</span>
-              <span className="spx-tt-l">Rank {mvb(r.rank_change_1w)} on the week · {mvb(r.rank_change_4w)} in 4 weeks</span>
+              <span className="spx-tt-l">Rank {mvb(r.rank_change_1w)} on the week · {mvb(r.rank_change_4w, true)} in 4 weeks</span>
               {sh != null && sh > 0 && <span className="spx-tt-me">In your portfolio: {pctText(sh)}</span>}<span className="spx-tt-go">Opens the {noun1} page →</span></>;
             const p = tips.part(`lad:${r.slug}`, `${r.rank}, ${short(r.name)}, ${BOX[b].word}`, body, mine.has(r.slug) ? "is-mine" : "");
             return <i key={r.slug} {...p} role="link" style={{ background: `var(--ui-r49-${BOX[b].tone})`, cursor: "pointer" }}
@@ -269,7 +270,7 @@ export function PriceResults({ m, mine, sectors, wal = mine }: { m: RotationMap;
               <tr key={r.slug} className={mine.has(r.slug) ? "sx-mine" : undefined}>
                 <td><Link to={gl(r.slug)} className="sp-ind" title={short(r.name)}>{short(r.name)}</Link>{wal.has(r.slug) && <Wallet />}</td>
                 <td data-l="Price: its box today"><BoxChip corner={r.corner} /><span className="sx-sm">{r.rank != null ? `rank ${r.rank} of ${r.ranked}` : "not ranked yet"}</span></td>
-                <td className="r49-div" data-l="Results">{lines.length ? <ul className="sx-inds">{lines.slice(0, 3).map((l) => <li key={l.label}><b>{l.label}</b> <span>revenue {sig(l.g.medianRevenueYoY)} · profit {sig(l.g.medianProfitYoY)}</span> {l.g.vsMarket ? <i className={"sx-vs sx-vs-" + l.g.vsMarket.toLowerCase().replace(" ", "")}>{l.g.vsMarket}</i> : <i className="sx-vs">Too few results</i>}</li>)}
+                <td className="r49-div" data-l="Results">{lines.length ? <ul className="sx-inds">{lines.slice(0, 3).map((l) => <li key={l.label}><b>{l.label}</b> <span>revenue {sig(l.g.medianRevenueYoY)} · Profit {sig(l.g.medianProfitYoY)}</span> {l.g.vsMarket ? <i className={"sx-vs sx-vs-" + l.g.vsMarket.toLowerCase().replace(" ", "")}>{l.g.vsMarket}</i> : <i className="sx-vs">Too few results</i>}</li>)}
                   {lines.length > 3 && <li className="sx-more">and {lines.length - 3} more</li>}</ul> : <span className="sp-nil">No results group with enough results this quarter</span>}</td>
                 <td className="r49-div" data-l="Read together"><span className={"sx-rd " + READ_TONE[key]} title={READ_SENTENCE[key]}>{READ_SHORT[key]}</span></td>
               </tr>))}</tbody>

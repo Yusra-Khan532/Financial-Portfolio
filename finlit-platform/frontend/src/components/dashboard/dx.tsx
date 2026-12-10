@@ -8,6 +8,7 @@
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { prefs, usePrefs, type DashUi } from "../../lib/prefs";
+import { capFirst } from "../../lib/dots";
 
 /* ------------------------------------------------------------------ the dashboard's saved choices */
 export function useDashUi(): [DashUi, (patch: Partial<DashUi>) => void] {
@@ -199,7 +200,7 @@ export function useExpand(title: string, ownSlot = true): { open: boolean; expan
     document.addEventListener("keydown", key);
     return () => { document.body.style.overflow = prev; lifted.forEach(([el, z]) => { el.style.zIndex = z; }); document.removeEventListener("keydown", key); };
   }, [open, close]);
-  const bar = open ? <div className="dx-x-bar"><span>Expanded view · {title}</span><button ref={closeRef} type="button" className="dx-x-c" onClick={close}>Close <span aria-hidden="true">✕</span></button></div> : null;
+  const bar = open ? <div className="dx-x-bar"><span>Expanded view · {capFirst(title)}</span><button ref={closeRef} type="button" className="dx-x-c" onClick={close}>Close <span aria-hidden="true">✕</span></button></div> : null;
   const backdrop = open ? <div className="dx-x" aria-hidden="true" onClick={close} /> : null;   // beside the card, so both share one stacking context
   return { open, expand, close, hold, panelRef, btnRef, bar, backdrop };
 }

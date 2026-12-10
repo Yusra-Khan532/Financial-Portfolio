@@ -22,6 +22,7 @@ import "../styles/eps.css";
 import { ChartZoom } from "../components/ChartZoom";
 import { growthTells, type Tells } from "../lib/epsGrowthTells";
 import { codeText } from "../lib/companyLabel";
+import { capFirst } from "../lib/dots";
 
 // ------------------------------------------------------------------------------------------------------------- form state
 type Form = { np: string; pd: string; sh: string; ds: string; px: string; m: "b" | "d"; g: string; pe: string; n: string; bg: string; bp: string; ug: string; up: string; sym: string };
@@ -124,7 +125,7 @@ function CompanyLoader({ initial, loaded, onLoad, onClear }: { initial: string |
       {failed && !busy && <p className="formerr" role="alert">Could not load this company's figures. Enter them by hand.</p>}
       {loaded && !busy && (
         <div className="dcf-src">
-          <p><b>{loaded.name}</b> <span className="mono faint">{codeText(loaded.symbol)}</span> · {loaded.statement} statements</p>
+          <p><b>{loaded.name}</b> <span className="mono faint">{codeText(loaded.symbol)}</span> · {capFirst(loaded.statement)} statements</p>
           <ul>
             <li>Net profit and shares: {loaded.period ? `annual report for ${loaded.period}${loaded.periodEnd ? ` (year ended ${dateIN(loaded.periodEnd.slice(0, 10))})` : ""}` : "not available"}. Source: FinLit stored financial statements; net profit is profit attributable to the owners of the company, as EPS is.</li>
             <li>Price: latest stored quote{loaded.priceAsOf ? ` (${dateIN(loaded.priceAsOf.slice(0, 10))})` : ""}.</li>
@@ -417,7 +418,7 @@ export function EpsCalculatorPage() {
             <h2 id="eps-r-h"><span className="eps-ico" aria-hidden="true"><Icon name="bars" /></span>Calculated results</h2>
             <div className="eps-res" aria-live="polite">
               <div className="eps-tile"><span className="eps-ti" aria-hidden="true"><Icon name="coins" /></span><div><span>EPS (₹) <Info g={HELP.eps} /></span><b className={a.e != null && a.e < 0 ? "down" : ""}>{a.e == null ? "—" : rs(a.e)}</b>
-                <small>{a.e == null ? "Complete the inputs" : <>({nf(a.np, 2)} − {nf(a.pd, 2)}) ÷ {nf(a.sh, 2)} · {diluted ? "diluted" : "basic"}{a.e < 0 ? ", a loss per share" : ""}</>}</small></div></div>
+                <small>{a.e == null ? "Complete the inputs" : <>({nf(a.np, 2)} − {nf(a.pd, 2)}) ÷ {nf(a.sh, 2)} · {diluted ? "Diluted" : "Basic"}{a.e < 0 ? ", a loss per share" : ""}</>}</small></div></div>
               <div className="eps-tile"><span className="eps-ti" aria-hidden="true"><Icon name="bars" /></span><div><span>P/E ratio <Info g={HELP.pe} /></span><b>{a.pe.value == null ? "Not meaningful" : mult(a.pe.value)}</b>
                 <small>{a.pe.value == null ? a.pe.reason : <>Price ÷ EPS ({nf(a.px, 2)} ÷ {fix2(a.e as number)})</>}</small></div></div>
               <div className="eps-tile"><span className="eps-ti" aria-hidden="true"><Icon name="growth" /></span><div><span>PEG ratio <Info g={HELP.peg} /></span><b>{peg.value == null ? "Not meaningful" : fix2(peg.value)}</b>
@@ -504,7 +505,7 @@ export function EpsCalculatorPage() {
                 <Chart title="Projected EPS" unitLabel="₹ per share" kind="bar" pts={pts.map((p) => p.eps)} sel={selYear} setSel={setSel} fmt={(v) => nf(v, v < 100 ? 1 : 0)} years={n} />
                 <Chart title="Implied price path" unitLabel={`₹, at a ${nf(base.targetPe, 1)}x P/E each year`} kind="line" pts={pts.map((p) => p.price)} sel={selYear} setSel={setSel} fmt={(v) => nf(v, 0)} years={n} />
               </div>
-              <p className="eps-read" aria-live="polite">Year {selYear}{selYear === 0 ? " (today)" : ""}: EPS <b>{rs(pts[selYear].eps)}</b> · implied price <b>{rs(pts[selYear].price)}</b>{selYear > 0 && <> · {pctText(((pts[selYear].price / a.px) - 1) * 100)} on today's price</>}</p>
+              <p className="eps-read" aria-live="polite">Year {selYear}{selYear === 0 ? " (today)" : ""}: EPS <b>{rs(pts[selYear].eps)}</b> · Implied price <b>{rs(pts[selYear].price)}</b>{selYear > 0 && <> · {capFirst(pctText(((pts[selYear].price / a.px) - 1) * 100))} on today's price</>}</p>
               <p className="faint">Hover, touch or use the arrow keys on a chart to read a year. The price path applies the same target P/E to every year's EPS, so it is not a forecast of where the price will be along the way.</p>
             </section>
 

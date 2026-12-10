@@ -1,4 +1,4 @@
-"""The company exposure data layer (Global Desk Part 13a, docs/WORLD.md D61-D64, task #589; migration 195).
+"""The company exposure data layer (Global Desk Part 13a, docs/WORLD.md D61-D64, task #589; migration 200).
 
 What a listed company discloses about where its revenue, inputs, customers, debt and plants are, one figure per row of `company_exposure`, each with
 the report it came from, the page and the quoted text. The rules (D61, D63):

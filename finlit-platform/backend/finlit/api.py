@@ -297,6 +297,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.store = store or await Store.connect(settings, acquire_timeout=5)
+        from .hotcache import CACHE
+        CACHE.clear()   # answers kept by an earlier start (another database in the tests) are never served
         from . import dataplatform
         dataplatform.set_pool(app.state.store.pool)   # Part 13: the stored copy (frozen) and the shadow results use the API's pool
         app.state.limiter = RateLimiter(app.state.store.redis)

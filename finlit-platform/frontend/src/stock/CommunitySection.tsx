@@ -9,6 +9,7 @@ import { apiGet } from "../lib/api";
 import { BOARD_NAME, useForumMe, useStats, ago, type Page, type Post } from "../lib/forum";
 import { Disclaimer, JoinHead, ThreadList, ThreadView } from "../components/forum/ForumParts";
 import { SectionHead } from "./Sections";
+import { capFirst } from "../lib/dots";
 
 const plural = (n: number, one: string, many = one + "s") => `${n.toLocaleString("en-IN")} ${n === 1 ? one : many}`;
 const shortName = (name: string) => name.replace(/\s+(Ltd|Limited)\.?$/i, "");
@@ -78,7 +79,7 @@ export function CommunitySection({ symbol, name }: { symbol: string; name: strin
             {open == null && <div className="fo-side">
               {n != null && n > 1 && <Trending symbol={symbol} onOpen={show} />}
               <div className="fo-notes">
-                {me?.board && <p className="fo-board fo-board-sm" role="note"><b>{BOARD_NAME[me.board]} board</b>{count ? ` · ${count}` : ""} · seen by {BOARD_NAME[me.board]} members only</p>}
+                {me?.board && <p className="fo-board fo-board-sm" role="note"><b>{BOARD_NAME[me.board]} board</b>{count ? ` · ${capFirst(count)}` : ""} · Seen by {BOARD_NAME[me.board]} members only</p>}
                 <Disclaimer compact />
               </div>
             </div>}

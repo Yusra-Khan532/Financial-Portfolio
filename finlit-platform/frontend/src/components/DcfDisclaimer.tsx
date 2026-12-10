@@ -28,7 +28,7 @@ export function DcfDisclaimer({ member }: { member: string | null }) {
     return () => { window.removeEventListener("beforeprint", before); window.removeEventListener("afterprint", after); };
   }, []);
   return (
-    <details ref={box} className="card dcx-dsc" open={open} onToggle={(e) => { const v = (e.currentTarget as HTMLDetailsElement).open; if (!printing.current && v !== open) set(v); }}>
+    <details ref={box} className="card dcx-dsc" data-own-disc="" open={open} onToggle={(e) => { const v = (e.currentTarget as HTMLDetailsElement).open; if (!printing.current && v !== open) set(v); }}>
       <summary>
         <h2>Disclaimer</h2>
         <span className="dcx-dsc-l">{DCF_DISCLAIMER_LEAD}</span>

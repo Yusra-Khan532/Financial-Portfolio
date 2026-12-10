@@ -6,6 +6,7 @@ import { dateIN, dateFormat } from "../lib/format";
 import { AMFI_RISK_LINE, DISCLAIMER, MIRROR_LABEL, pctText, tone, type Facts, type FundDetail } from "../lib/mf";
 import "../styles/task373.css";   // task #377: the Disclaimer drop-down shares the screener's look (task #373)
 import "../styles/task377.css";   // task #377: the folded footer box on the Mutual funds list
+import { capFirst } from "../lib/dots";
 
 const termById = (id: string): Term | undefined => TERMS.find((t) => t.id === id);
 
@@ -45,14 +46,14 @@ export function Foot({ facts, history, fold = false, nav }: { facts?: Facts | nu
   </>);
   if (fold) return (
     <footer className="mf-foot mf-foot-fold" aria-label="Source and disclaimer">
-      <details className="mfs-disc">
+      <details className="mfs-disc" data-own-disc="">
         <summary><span className="mfs-disc-k">Disclaimer</span><b className="mfs-disc-l">{AMFI_RISK_LINE}</b>
           <span className="mfs-disc-more" aria-hidden="true">Details<i className="mfs-disc-chev" /></span></summary>
         {rest}
       </details>
     </footer>);
   return (
-    <footer className="mf-foot" aria-label="Source and disclaimer">
+    <footer className="mf-foot" data-own-disc="" aria-label="Source and disclaimer">
       <p className="mf-amfi">{AMFI_RISK_LINE}</p>
       {rest}
     </footer>
@@ -76,4 +77,17 @@ const ETF_CATEGORY = /\bETFs?\b|exchange\s+traded/i;
 export const isEtfCategory = (category?: string | null): boolean => ETF_CATEGORY.test(category ?? "");
 export const planLabel = (plan: string, category?: string | null): string =>
   plan === "Unspecified" ? (isEtfCategory(category) ? "ETF" : "Plan not stated") : plan;
-export const PlanChip = ({ plan, option, category }: { plan: string; option: string; category?: string | null }) => <span className="mf-plan">{planLabel(plan, category)}{option && option !== "Not stated" ? ` · ${option.replace(/\s*option$/i, "")}` : ""}</span>;
+/** The plan and option words a row shows ("Regular · IDCW"); task #624 (MF-37) gives the same words to the row's compare and wishlist buttons. */
+export const planWords = (plan: string, option: string, category?: string | null): string =>
+  planLabel(plan, category) + (option && option !== "Not stated" ? ` · ${optionWords(option)}` : "");
+/** Task #624 (the Mutual funds QA audit, MF-38): AMFI's long IDCW wording as short parts, the payout frequency kept: "Monthly IDCW Payout" reads
+ *  "IDCW · Monthly · Payout", and "IDCW - Payout & Re-investment of Income Distribution cum capital withdrawal optio" (AMFI's own text, cut at 80
+ *  letters) reads "IDCW · Payout & Reinvestment". Any other option reads as before, without a trailing "option". */
+const FREQ = /\b(daily|weekly|fortnightly|monthly|quarterly|half[- ]?yearly|annual|annually|yearly)\b/i;
+export function optionWords(option: string): string {
+  if (!/idcw|idwc|income distribution|dividend/i.test(option)) return capFirst(option.replace(/\s*option$/i, ""));
+  const f = option.match(FREQ)?.[1], pay = /payout/i.test(option), re = /re-?invest/i.test(option);
+  return ["IDCW", f && capFirst(f.toLowerCase().replace(/^half[- ]?yearly$/, "half-yearly")), pay && re ? "Payout & Reinvestment" : pay ? "Payout" : re ? "Reinvestment" : null]
+    .filter(Boolean).join(" · ");
+}
+export const PlanChip = ({ plan, option, category }: { plan: string; option: string; category?: string | null }) => <span className="mf-plan">{planWords(plan, option, category)}</span>;

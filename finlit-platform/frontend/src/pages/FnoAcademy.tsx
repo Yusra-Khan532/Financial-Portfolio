@@ -22,6 +22,7 @@ import { usePrefs } from "../lib/prefs";
 import { useDocTitle } from "../lib/title";
 import "../styles/orderflow.css";
 import "../styles/academy.css";
+import { capFirst } from "../lib/dots";
 
 export const BASE = "/learn/fno-academy";
 const TITLE = "F&O Academy";
@@ -148,7 +149,7 @@ function LessonView({ id }: { id: string }) {
   const found = findLesson(id)!;
   const { lesson: l, module: m, index } = found;
   const k = m.lessons.indexOf(l) + 1;
-  useDocTitle(`${l.title} · ${TITLE}`, l.summary);
+  useDocTitle(`${l.title} · ${capFirst(TITLE)}`, l.summary);
   const p = usePrefs();
   const auth = useAuthMaybe();
   const lab = hasLab(auth?.features);
@@ -196,7 +197,7 @@ function LessonView({ id }: { id: string }) {
 
 function ToolView({ id }: { id: string }) {
   const t = findTool(id)!;
-  useDocTitle(`${t.title} · ${TITLE}`, t.line);
+  useDocTitle(`${t.title} · ${capFirst(TITLE)}`, t.line);
   const [s, setS] = useState<StructureId>("covered-call");
   const lesson = findLesson(t.lesson);
   return (

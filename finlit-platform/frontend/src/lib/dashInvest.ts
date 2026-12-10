@@ -2,6 +2,7 @@
 // under All / Watchlist / Shares / Mutual funds / ETFs. Held first, then the watchlist; within a type the largest first when every quantity is known,
 // otherwise A to Z. Pure functions, so the order and the readings are tested. Descriptive only.
 
+import { afterDot } from "./dots";
 export type InvKind = "share" | "mf" | "etf" | "watch";
 export const KIND_TAG: Record<InvKind, string> = { share: "Equity", mf: "Mutual fund", etf: "ETF", watch: "Watchlist" };
 
@@ -54,7 +55,7 @@ export const heldWord = (qty: number | null | undefined): "held" | "in portfolio
 export function etfRows(items: { symbol: string; name: string | null; gone: boolean; price?: number | null; changePct?: number | null; ret1y?: number | null; ret1yWhy?: string | null;
   premium?: number | null; premiumWhy?: string | null; priceDate?: string | null; value?: number | null; qty?: number | null }[]): InvRow[] {
   return items.filter((e) => !e.gone).map((e) => ({
-    key: "etf:" + e.symbol, kind: "etf" as const, symbol: e.symbol, name: e.name || e.symbol, sub: [e.name || "", heldWord(e.qty)].filter(Boolean).join(" · "),
+    key: "etf:" + e.symbol, kind: "etf" as const, symbol: e.symbol, name: e.name || e.symbol, sub: [e.name || "", heldWord(e.qty)].filter(Boolean).map(afterDot).join(" · "),
     href: `/etfs/${encodeURIComponent(e.symbol)}`, alertHref: "/alerts",
     price: e.price ?? null, priceWhy: e.price == null ? "No traded price held yet" : undefined,
     day: e.changePct ?? null, y1: e.ret1y ?? null, y1Why: e.ret1y == null ? e.ret1yWhy ?? "Listed less than a year, or no price a year ago" : undefined,
@@ -86,7 +87,7 @@ export function sortInv<T extends { day: number | null; name?: string | null; sy
 export function investLine(n: number, noun: [string, string], day: string, when: string | null, navs: boolean): string {
   const parts = [`${n} ${n === 1 ? noun[0] : noun[1]}`, `biggest moves ${day === "Today" ? "today" : `on ${day}`} first`];
   if (when) parts.push(navs ? `prices and NAVs of ${when}` : `prices of ${when}`);
-  return parts.join(" · ");
+  return parts.map(afterDot).join(" · ");
 }
 
 // ------------------------------------------------------------------------------------------------ Your mutual funds at a glance (pack 06, panel 2)
@@ -115,4 +116,4 @@ export function mfGlance(funds: FundForGlance[], avg: { value: number | null; la
     parts: Object.entries(low.parts ?? {}).filter((e): e is [string, number] => e[1] != null).sort((a, b) => a[1] - b[1]).slice(0, 2).map(([k]) => PART_WORD[k] ?? k) } : null;
   return { count: funds.length, locked: avg.locked, avg: avg.value == null ? null : Math.round(avg.value), avgLabel: avg.label, bands, r1y, weakest };
 }
-export const fundBandLine = (b: MfGlance["bands"]) => [b.g ? `${b.g} healthy` : null, b.o ? `${b.o} average` : null, b.r ? `${b.r} poor` : null, b.n ? `${b.n} not scored` : null].filter(Boolean).join(" · ");
+export const fundBandLine = (b: MfGlance["bands"]) => [b.g ? `${b.g} healthy` : null, b.o ? `${b.o} average` : null, b.r ? `${b.r} poor` : null, b.n ? `${b.n} not scored` : null].filter(Boolean).map(afterDot).join(" · ");

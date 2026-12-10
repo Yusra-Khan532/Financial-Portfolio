@@ -27,6 +27,7 @@ import { type PrismLatest, type PrismReviewItem } from "./PrismCard";
 import { figure, OVERALL, OVERALL_DETAIL, PARTS, partDetail, trendAlignment, trendDetail, trendMeaning, type Tone } from "./prismMeaning";
 import { InfoButton } from "../components/InfoButton";
 import { dateFormat } from "../lib/format";
+import { capFirst } from "../lib/dots";
 
 const DISCLAIMER = "Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice.";
 
@@ -206,7 +207,7 @@ export function PrismAiSummary({ symbol, name, r, parts, a, scoredAt, review }: 
     void quota.refetch();
   };
   const writing = state.kind === "writing";
-  const left = canAi && sq ? ` · ${sq.left} of ${sq.limit} left this month` : "";
+  const left = canAi && sq ? ` · ${capFirst(sq.left)} of ${sq.limit} left this month` : "";
   const own = (note: string, warn: boolean) => (
     <>
       <p className={warn ? "pai2-msg" : "pai2-note"} role={warn ? "alert" : undefined}>{note}{!warn && (!user || !paid) ? <> <Link to="/plans">Compare plans</Link></> : null}</p>
@@ -232,7 +233,7 @@ export function PrismAiSummary({ symbol, name, r, parts, a, scoredAt, review }: 
           {state.kind === "writing" && (state.text ? <AnswerText text={state.text} plain /> : null)}
           {state.kind === "done" && <>
             <AnswerText text={state.text} plain />
-            <p className="pai2-meta"><span>Written by FinLit AI from this card{day ? ` (scores of ${day})` : ""} · {stamp(state.at)}{state.cached ? " · written earlier today, opened free" : ""} · {DISCLAIMER}</span>
+            <p className="pai2-meta"><span>Written by FinLit AI from this card{day ? ` (scores of ${day})` : ""} · {capFirst(stamp(state.at))}{state.cached ? " · Written earlier today, opened free" : ""} · {DISCLAIMER}</span>
               <button type="button" className="pai2-x" onClick={() => setHidden(true)}>Hide</button></p>
             <AiFeedback surface="prism_summary" refKey={`${symbol}|${scoredAt?.slice(0, 10) || "-"}`} text={state.text} label="this summary" /></>}
           {state.kind === "empty" && own(state.reason, true)}

@@ -27,6 +27,7 @@ import type { Glossary } from "../lib/api";
 import { band, BAND_WORD, freqOf, FREQS, NOISY_BELOW, NOTE_EXAMPLE, parseSeries, returnsFromPrices, sharpeRatio, sortinoRatio, type Freq, type RatioOk, type RatioResult } from "../lib/riskRatios";
 import "../styles/sip.css";          // the disclaimer drop-down is the SIP calculator's (task #424), the same pattern on every calculator
 import "../styles/risk-ratios.css";
+import { capFirst } from "../lib/dots";
 
 export type Kind = "sharpe" | "sortino";
 type Input = "r" | "p";
@@ -128,7 +129,7 @@ export function conventions(kind: Kind, r: RatioOk, s: State, rateAnnual: number
   const f = freqOf(r.m);
   const rate = `${COPY[kind].rateShort} ${num(rateAnnual * 100, 2)}% a year (${pc(r.rate)} a ${f.period})`;
   const conv = kind === "sharpe" ? (s.ddof === 1 ? "sample standard deviation (n − 1)" : "population standard deviation (n)") : (s.denom === "all" ? "downside deviation over all n periods" : "downside deviation over the periods below the MAR only");
-  return `${r.n} ${f.label.toLowerCase()} returns (m = ${r.m}) · ${rate} · ${conv} · simple returns`;
+  return `${r.n} ${f.label.toLowerCase()} returns (m = ${r.m}) · ${capFirst(rate)} · ${capFirst(conv)} · Simple returns`;
 }
 
 /** Task #487 ("Add a short dynamic explanation that tells users what the calculated result means"): the result in words, from the figures already worked
@@ -354,7 +355,7 @@ function ResultCard({ kind, s, w, query }: { kind: Kind; s: State; w: Worked; qu
       {r && r.n < NOISY_BELOW && <p className="rrc-caution"><Icon name="alert" /><span>Based on {r.n} returns. A ratio from fewer than about {NOISY_BELOW} returns is very noisy, so small differences between two funds say little.</span></p>}
       <dl className="rrc-sum">
         <Metric wide label={`${c.risk} a ${f.period}`} g={kind === "sharpe" ? TIPS.sd : TIPS.dd} value={r ? pc(r.risk) : "—"}
-          sub={r ? (kind === "sharpe" ? `The key risk figure · ${s.ddof === 1 ? "sample, n − 1" : "population, n"}` : `The key risk figure · over ${s.denom === "all" ? `all ${r.n} periods` : `the ${r.below} periods below the MAR`}`) : "The key risk figure"} />
+          sub={r ? (kind === "sharpe" ? `The key risk figure · ${s.ddof === 1 ? "Sample, n − 1" : "Population, n"}` : `The key risk figure · Over ${s.denom === "all" ? `all ${r.n} periods` : `the ${r.below} periods below the MAR`}`) : "The key risk figure"} />
         <Metric label={`Mean return a ${f.period}`} g={TIPS.mean} value={r ? pc(r.meanReturn) : "—"} tone={r ? sign(r.meanReturn) : ""} />
         <Metric label={`${kind === "sharpe" ? "Risk-free rate" : "MAR"} a ${f.period}`} g={kind === "sharpe" ? TIPS.rf : TIPS.minAcc} value={r ? pc(r.rate) : "—"} sub={r && w.rateAnnual != null ? `${num(w.rateAnnual * 100, 2)}% a year` : undefined} />
         <Metric label="Mean excess" g={kind === "sharpe" ? TIPS.excessRf : TIPS.excess} value={r ? pc(r.mean) : "—"} tone={r ? sign(r.mean) : ""} sub={r ? `a ${f.period}` : undefined} />
@@ -515,7 +516,7 @@ function Disclaimer() {
   const member = useAuthMaybe()?.user?.id ?? null;
   const { open, set } = useOpenPref("finlit.ratios.disc", member);
   return (
-    <details className="sip-dsc" open={open} onToggle={(e) => { const v = (e.currentTarget as HTMLDetailsElement).open; if (v !== open) set(v); }}>
+    <details className="sip-dsc" data-own-disc="" open={open} onToggle={(e) => { const v = (e.currentTarget as HTMLDetailsElement).open; if (v !== open) set(v); }}>
       <summary>
         <h2 className="sip-dsc-t">Disclaimer</h2>
         <span className="sip-dsc-l">{RATIO_DISCLAIMER_LEAD}</span>

@@ -33,7 +33,7 @@ const point = (el: Element) => { const e = new MouseEvent("pointermove", { bubbl
 describe("Market mood, the words", () => {
   it("writes a tally and the day in one line", () => {
     expect(tallyText(t(54, 31, 125))).toBe("+11 (54 positive, 31 negative of 210)");
-    expect(moodLine(M)).toBe("India's news this week +14 (90 positive, 47 negative of 300) · world headlines today −15 (6 positive, 9 negative of 20)");
+    expect(moodLine(M)).toBe("India's news this week +14 (90 positive, 47 negative of 300) · World headlines today −15 (6 positive, 9 negative of 20)");
   });
 });
 

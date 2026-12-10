@@ -13,6 +13,7 @@ import { portfolioCard } from "../../lib/dashPack";
 import { Tip } from "../sectors/pack/Common";
 import { DashCards } from "./DashCards";
 import { ScoreRing, bandWord } from "../ScoreRing";
+import { afterDot, capFirst } from "../../lib/dots";
 
 const PARTS: [keyof Row, string, string][] = [["prism_fundamental", "Growth & Profitability", "growth"], ["prism_valuation", "Valuation", "valuation"], ["prism_quality", "Quality", "quality"], ["prism_risk", "Risk (higher is safer)", "risk"]];
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -22,7 +23,7 @@ export const colourOf = (v: number | null) => { const b = bandWord(v).band; retu
 
 /** FinLit's size of each listed company, from its market value. */
 /** The score bar in band words (task #135: the model's cut-offs stay on the server): "6 strong or healthy · 6 average · 2 weak or poor". */
-export const bandLine = (c: Glance["colours"]) => [`${c.g} strong or healthy`, `${c.o} average`, `${c.r} weak or poor`, ...(c.n ? [`${c.n} without a score`] : [])].join(" · ");
+export const bandLine = (c: Glance["colours"]) => [`${c.g} strong or healthy`, `${c.o} average`, `${c.r} weak or poor`, ...(c.n ? [`${c.n} without a score`] : [])].map(afterDot).join(" · ");
 
 export function finlitSizes(rows: Row[]): Map<string, SizeShort> {
   return new Map(rows.filter((r) => capBucket(r.market_cap)).map((r) => [r.symbol, capBucket(r.market_cap)!.short] as const));
@@ -66,7 +67,7 @@ export function PortfolioGlance({ held, rows, loading }: { held: string[]; rows:
   const sizeLine = g.sizes.map((s) => `${s.count} ${s.label.toLowerCase()}`).join(", ");
   return (
     <Card id="portfolio" title={<>Your equity at a glance<Tip text="Average Prism score. FinLit Prism rates each company's financial health from 0 to 100. This is the average across your shares." label="About “Your equity at a glance”" /></>} className="dsh-pg"
-      sub={`${g.count} ${g.count === 1 ? "share" : "shares"} · read with FinLit Prism, like the Equity portfolio page`}>
+      sub={`${g.count} ${g.count === 1 ? "share" : "shares"} · Read with FinLit Prism, like the Equity portfolio page`}>
       {loading ? <Rows n={3} h={40} /> : <>
         {g.scored === 0 ? (has("gold")
           ? <p className="dsh-note">No Prism score is stored yet for these shares. A share's score appears here once its Prism score has been calculated; <Link to="/prism">open FinLit Prism</Link>.</p>
@@ -87,7 +88,7 @@ export function PortfolioGlance({ held, rows, loading }: { held: string[]; rows:
           <div className="dsh-pg-parts">{g.parts.map((p) => (
             <div className="dsh-pg-part" key={p.label}><span>{p.label}</span><span className="t" aria-hidden="true"><i className={colourOf(p.value)} style={{ width: `${p.value ?? 0}%` }} /></span><b>{p.value ?? "—"}</b></div>))}</div></div>
         </>}
-        <div className="dx-gl-c"><p className="dsh-note dsh-pg-spread">{g.industries} {g.industries === 1 ? "industry" : "industries"}{g.largest && g.industries > 1 ? `, the largest holds ${g.largest.count} of ${g.count}` : ""}{sizeLine ? ` · ${sizeLine} ${g.sizes.reduce((a, b) => a + b.count, 0) === 1 ? "company" : "companies"}` : ""}</p>
+        <div className="dx-gl-c"><p className="dsh-note dsh-pg-spread">{g.industries} {g.industries === 1 ? "industry" : "industries"}{g.largest && g.industries > 1 ? `, the largest holds ${g.largest.count} of ${g.count}` : ""}{sizeLine ? ` · ${capFirst(sizeLine)} ${g.sizes.reduce((a, b) => a + b.count, 0) === 1 ? "company" : "companies"}` : ""}</p>
         <Link className="dsh-link foot" to="/holdings">Open Equity portfolio →</Link></div>
         {g.scored > 0 && (() => { const v = (l: string) => g.parts.find((p) => p.label.startsWith(l))?.value ?? null; const c = portfolioCard({ growth: v("Growth"), valuation: v("Valuation"), quality: v("Quality"), risk: v("Risk") }); return c ? <div className="dx-gl-d"><div className="sp dsh-cards dsh-cards-after"><DashCards items={[c]} scope="portfolio" /></div></div> : null; })()}
       </>}

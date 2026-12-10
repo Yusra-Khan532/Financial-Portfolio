@@ -63,7 +63,7 @@ describe("Equity tab", () => {
     expect(text()).toContain("Less sensitive");
     expect(own()).not.toMatch(/Defensive|Beta \d|Beta vs/);
     expect(text()).toContain("Swing and worst fall: weekly prices, 2 years");
-    expect(text()).toMatch(/· moves \d\.\d\d× ·/);                                      // the 5 largest parts of the shares' market risk
+    expect(text()).toMatch(/· Moves \d\.\d\d× ·/);                                      // the 5 largest parts of the shares' market risk
   });
   it("a share without a quantity weighs 0: said in the list, never 0.00%", () => {
     const d = D();

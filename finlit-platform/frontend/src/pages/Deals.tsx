@@ -21,6 +21,7 @@ import "../discovery/discover.css";
 import "../styles/ipo-all.css";
 import "../styles/ipo-all-compact.css";
 import "../styles/deals.css";
+import { afterDot, capFirst } from "../lib/dots";
 
 const stampIn = (iso: string | null | undefined) => (iso ? dateFormat({ day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date(iso)) + " IST" : MINUS);
 const signedCr = (v: number) => (v > 0 ? "+" : v < 0 ? MINUS : "") + crIn(Math.abs(v));
@@ -78,15 +79,15 @@ function ClientLink({ d, onClient }: { d: Deal; onClient: (k: string) => void })
 function Largest({ s, label, onClient }: { s: DealSummary; label: string; onClient: (k: string) => void }) {
   if (!s.largest.length) return null;
   return <section className="bbd-sec" aria-label="Largest deals">
-    <h3 className="bbd-h">Largest deals <small>each trade once · {label}</small></h3>
+    <h3 className="bbd-h">Largest deals <small>each trade once · {capFirst(label)}</small></h3>
     <div className="bbd-lg">{s.largest.map((d) => (
       <article key={d.id} className="card ui-card ui-card--sm bbd-lc">
         <div className="bbd-lh"><Link to={`/stocks/${encodeURIComponent(d.symbol)}`} className="bbd-ls">{d.symbol}</Link><SideBadge d={d} /></div>
         <p className="bbd-ln">{d.name}</p>
         <p className="bbd-lv">{crIn(d.valueCr)}</p>
-        <p className="bbd-lm">{KIND_LABEL[d.kind]} · {d.exchange} · {dayIn(d.day)}{d.alsoBulk ? " · also in bulk list" : ""}</p>
+        <p className="bbd-lm">{KIND_LABEL[d.kind]} · {capFirst(d.exchange)} · {capFirst(dayIn(d.day))}{d.alsoBulk ? " · Also in bulk list" : ""}</p>
         <p className="bbd-lcl"><ClientLink d={d} onClient={onClient} /></p>
-        <p className="bbd-lm">{qtyIn(d.qty)} shares at {rupee(d.price)}{d.pctEquity != null ? ` · ${nf(d.pctEquity, 2)}% of equity` : ""}</p>
+        <p className="bbd-lm">{qtyIn(d.qty)} shares at {rupee(d.price)}{d.pctEquity != null ? ` · ${capFirst(nf(d.pctEquity, 2))}% of equity` : ""}</p>
         <p className="bbd-lm"><Since d={d} long /></p>
       </article>))}</div>
   </section>;
@@ -121,7 +122,7 @@ function ClientPanel({ k, onClose }: { k: string; onClose: () => void }) {
     {d.bothSides.length > 0 && <p className="bbd-both"><b>Both bought and sold:</b> {d.bothSides.join(", ")}</p>}
     <div className="bbd-cpt"><table className="ia-t"><caption className="sr-only">Net value per share for this client</caption>
       <thead><tr><th scope="col">Share</th><th scope="col" className="r">Deals</th><th scope="col" className="r">Bought</th><th scope="col" className="r">Sold</th><th scope="col" className="r">Net</th><th scope="col">Dates</th></tr></thead>
-      <tbody>{d.shares.map((s) => <tr key={s.symbol}><th scope="row"><Link to={`/stocks/${encodeURIComponent(s.symbol)}`}>{s.symbol}</Link><small>{s.name}{s.bothSides ? " · both sides" : ""}</small></th>
+      <tbody>{d.shares.map((s) => <tr key={s.symbol}><th scope="row"><Link to={`/stocks/${encodeURIComponent(s.symbol)}`}>{s.symbol}</Link><small>{s.name}{s.bothSides ? " · Both sides" : ""}</small></th>
         <td className="r">{s.deals}</td><td className="r">{crIn(s.buyCr)}</td><td className="r">{crIn(s.sellCr)}</td><td className={"r " + tone(s.netCr)}>{signedCr(s.netCr)}</td>
         <td>{s.first === s.last ? dayIn(s.first) : `${dayIn(s.first)} – ${dayIn(s.last)}`}</td></tr>)}</tbody></table></div>
   </section>;
@@ -165,7 +166,7 @@ export function DealsView({ active = true }: { active?: boolean }) {
   if (f.min) chips.push(["min", MINS.find(([v]) => v === f.min)![1]]);
   if (f.client) chips.push(["client", "One client"]);
   const unset = (k: string) => set(k === "all" ? { q: "", min: "", client: "" } : { [k]: "" } as Partial<DealFilters>);
-  const exchanges = cov?.exchanges?.length ? cov.exchanges.join(" · ") : "NSE";
+  const exchanges = cov?.exchanges?.length ? cov.exchanges.map(afterDot).join(" · ") : "NSE";
   const sortName = cols.find((c) => c.k === f.sort)?.l ?? "Value ₹ Cr";
   const order = f.sort === "day" ? (f.dir === "desc" ? "newest first" : "oldest first") : f.sort === "symbol" || f.sort === "client" ? (f.dir === "asc" ? "A to Z" : "Z to A") : f.dir === "desc" ? "highest first" : "lowest first";
 
@@ -174,7 +175,7 @@ export function DealsView({ active = true }: { active?: boolean }) {
       <header className="card bbd-head">
         <div className="bbd-meta"><span>Last updated <b>{stampIn(cov?.lastUpdated)}</b></span><span>Exchanges: <b>{exchanges}</b></span>
           {cov?.first_day && <span>History from <b>{dayIn(cov.first_day)}</b></span>}</div>
-        <p className="bbd-line">{data ? <>{periodLabel(f, data.period)} · {exchanges} · {f.kind === "short" ? `${nf(t!.byKind.short.deals, 0)} short-selling reports` : countLine(t!)}</> : " "}</p>
+        <p className="bbd-line">{data ? <>{periodLabel(f, data.period)} · {capFirst(exchanges)} · {capFirst(f.kind === "short" ? `${nf(t!.byKind.short.deals, 0)} short-selling reports` : countLine(t!))}</> : " "}</p>
         <details className="bbd-ex"><summary>What bulk and block deals are</summary>
           <dl>{EXPLAIN.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></details>
       </header>
@@ -204,7 +205,7 @@ export function DealsView({ active = true }: { active?: boolean }) {
       {list.isError && <p className="formerr">The deals could not be loaded. Please try again shortly.</p>}
       {list.isLoading && <div className="skeleton" style={{ height: 420 }} role="status" aria-label="Loading the deals" />}
       {data && <>
-        <div className="dbx-rbar"><span className="dbx-cnt" aria-live="polite"><b>{nf(data.total, 0)}</b> {short ? (data.total === 1 ? "report" : "reports") : data.total === 1 ? "deal" : "deals"}{f.kind === "all" ? " (each trade once)" : ""} · sorted by {sortName}, {order}</span>
+        <div className="dbx-rbar"><span className="dbx-cnt" aria-live="polite"><b>{nf(data.total, 0)}</b> {short ? (data.total === 1 ? "report" : "reports") : data.total === 1 ? "deal" : "deals"}{f.kind === "all" ? " (each trade once)" : ""} · Sorted by {sortName}, {order}</span>
           <span className="p4-hint">Select a stock for its report, or a client for every deal by it</span></div>
         {!data.total ? <div className="card ia-none bbd-empty"><p>{f.period === "1d" && cov?.last_day ? "No deals are held for today yet." : "No deals match these filters."}</p>
           {f.period === "1d" && cov?.last_day ? <button type="button" className="ia-btn" onClick={() => set({ period: "custom", from: cov.last_day!, to: cov.last_day! })}>Show {dayIn(cov.last_day)}, the latest day held</button>
@@ -219,7 +220,7 @@ export function DealsView({ active = true }: { active?: boolean }) {
               ) : (
                 <tr key={d.id}>
                   <th scope="row" className="fp-l"><StockCell d={d} /></th>
-                  <td>{dayIn(d.day)}<small>{KIND_LABEL[d.kind]} · {d.exchange}</small></td>
+                  <td>{dayIn(d.day)}<small>{KIND_LABEL[d.kind]} · {capFirst(d.exchange)}</small></td>
                   <td className="bbd-ct fp-l"><ClientLink d={d} onClient={onClient} /><Tags d={d} /></td>
                   <td><SideBadge d={d} /></td>
                   <td className="r">{qtyIn(d.qty)}</td>
@@ -242,11 +243,11 @@ export function DealsView({ active = true }: { active?: boolean }) {
                 <div><dt>% of equity</dt><dd>{d.pctEquity != null ? nf(d.pctEquity, 2) + "%" : MINUS}</dd></div>
                 {!short && <div><dt>Since deal</dt><dd className={tone(d.sinceDealPct)}>{pctIn(d.sinceDealPct)}</dd></div>}
               </dl>
-              <small className="muted">{KIND_LABEL[d.kind]} · {d.exchange}</small>
+              <small className="muted">{KIND_LABEL[d.kind]} · {capFirst(d.exchange)}</small>
             </div></li>))}</ul>
           {data.pages > 1 && <nav className="ia-more" aria-label="Pages">
             <button type="button" className="ia-btn" disabled={f.page <= 1} onClick={() => setParams(paramsFromFilters({ ...f, page: f.page - 1 }), { replace: true })}>← Previous</button>
-            <span className="muted">Page {nf(f.page, 0)} of {nf(data.pages, 0)} · {nf(data.total, 0)} rows</span>
+            <span className="muted">Page {nf(f.page, 0)} of {nf(data.pages, 0)} · {capFirst(nf(data.total, 0))} rows</span>
             <button type="button" className="ia-btn" disabled={f.page >= data.pages} onClick={() => setParams(paramsFromFilters({ ...f, page: f.page + 1 }), { replace: true })}>Next →</button></nav>}
         </>}
         <p className="muted ia-foot">

@@ -11,6 +11,7 @@ import { useDocTitle } from "../lib/title";
 import { Link } from "react-router";
 import { ChartHelp } from "../components/ChartHelp";
 import { ChartZoom } from "../components/ChartZoom";
+import { capFirst } from "../lib/dots";
 
 const inr = (n: number) => (n < 0 ? MINUS : "") + "₹" + nf(Math.abs(n), 0);
 
@@ -48,7 +49,7 @@ export function Portfolio() {
   const c = data.charts, per = 15, pages = Math.ceil(rows.length / per);
   return (
     <>
-      <section className="pagehead"><div className="aurora" style={{ opacity: 0.6 }} /><div className="wrap"><PageArt kind="portfolio" /><div className="eyebrow">Portfolio report</div><h1 className="ui-title">Realised results, in the open.</h1><p>{data.profile.reportPeriod} · {data.profile.financialYear} · Capital deployed {data.profile.deployedCapital}. Realised profit and loss from the broker's statement, after all charges.</p></div></section>
+      <section className="pagehead"><div className="aurora" style={{ opacity: 0.6 }} /><div className="wrap"><PageArt kind="portfolio" /><div className="eyebrow">Portfolio report</div><h1 className="ui-title">Realised results, in the open.</h1><p>{data.profile.reportPeriod} · {capFirst(data.profile.financialYear)} · Capital deployed {data.profile.deployedCapital}. Realised profit and loss from the broker's statement, after all charges.</p></div></section>
       <section className="sec" style={{ paddingTop: 16 }}><div className="wrap"><p className="faint" role="note" style={{ margin: "0 0 14px", maxWidth: "80ch", fontSize: "var(--fs-14)" }}><b>Please read:</b> this is one personal account of the founder, unaudited, shown only to explain how we think. It is not a track record of any FinLit service or product, it does not predict future returns, and it is not investment advice. FinLit Ventures is not registered with SEBI or AMFI.</p>
         <Reveal><div className="kpis-p">{[["Gross P&L", data.headline.grossPnl], ["Net P&L", data.headline.netPnl], ["Gross ROI", data.headline.grossRoi], ["Net ROI", data.headline.netRoi]].map(([k, v]) => <div className="kp" key={k}><div className="k">{k}</div><div className="v">{v}</div></div>)}</div></Reveal>
         <Reveal delay={60}><div className="kpis-p" style={{ marginTop: 14 }}>{[["Trades", String(data.summary.tradeCount)], ["Win rate", ((data.summary.winningTrades / data.summary.tradeCount) * 100).toFixed(1) + "%"], ["Winners / losers", `${data.summary.winningTrades} / ${data.summary.losingTrades}`], ["Charges", data.charges.totalFormatted]].map(([k, v]) => <div className="kp" key={k}><div className="k">{k}</div><div className="v">{v}</div></div>)}</div></Reveal>
@@ -65,7 +66,7 @@ export function Portfolio() {
           <div className="card-h"><h3>Every trade</h3><input className="sbox" placeholder="Search a stock" value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} aria-label="Search trades" /></div>
           <HScroll className="" label="table"><table className="tbl"><thead><tr><th>Security</th><th>Qty</th><th>Bought</th><th>Sold</th><th>Days</th><th>Realised P&L</th></tr></thead>
             <tbody>{rows.slice(page * per, page * per + per).map((t, i) => <tr key={i}><td>{t.security}</td><td>{t.quantity}</td><td>{dateIN(t.buyDate, { day: "numeric", month: "short" })}</td><td>{dateIN(t.sellDate, { day: "numeric", month: "short" })}</td><td>{t.holdingDays}</td><td className={t.realizedPnl >= 0 ? "pos" : "neg"}>{signed(t.realizedPnl, 2, "").replace("▲ ", "").replace("▼ ", "")}</td></tr>)}</tbody></table></HScroll>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 12 }}><span className="faint">{rows.length} trades · page {page + 1} of {Math.max(1, pages)}</span><div className="seg"><button disabled={page === 0} onClick={() => setPage((p) => p - 1)}>Prev</button><button disabled={page + 1 >= pages} onClick={() => setPage((p) => p + 1)}>Next</button></div></div>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 12 }}><span className="faint">{rows.length} trades · Page {page + 1} of {Math.max(1, pages)}</span><div className="seg"><button disabled={page === 0} onClick={() => setPage((p) => p - 1)}>Prev</button><button disabled={page + 1 >= pages} onClick={() => setPage((p) => p + 1)}>Next</button></div></div>
         </div></Reveal>
         <p className="faint" style={{ fontSize: "var(--fs-13)", marginTop: 18 }}>Source: broker realised P&L statement ({data.sourceFileName}), generated {dateIN(data.generatedAt)}. Past performance does not indicate future results. <Link to="/legal/disclosures">Research disclosures</Link>.</p>
       </div></section>

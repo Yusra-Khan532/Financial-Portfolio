@@ -207,8 +207,8 @@ export function IndList({ sector, items, rot, to, few }: { sector: string; items
   if (items.length < 2) return null;
   return (
     <div className="spx-indl">
-      <p className="spx-indl-k">{items.length} industries in {sector}<small>{rot ? "each industry's box on the Industries ranking" : "each industry's own state this week"} · select one to open it in the Industries table</small></p>
-      <ul>{items.map((x) => <li key={x.slug}><Link to={to(x.slug)} data-ind={x.slug}><b>{x.name}</b><small>{x.stocks} stocks{x.rank != null ? ` · rank ${x.rank}` : ""}</small></Link>{x.chip}</li>)}</ul>
+      <p className="spx-indl-k">{items.length} industries in {sector}<small>{rot ? "each industry's box on the Industries ranking" : "each industry's own state this week"} · Select one to open it in the Industries table</small></p>
+      <ul>{items.map((x) => <li key={x.slug}><Link to={to(x.slug)} data-ind={x.slug}><b>{x.name}</b><small>{x.stocks} stocks{x.rank != null ? ` · Rank ${x.rank}` : ""}</small></Link>{x.chip}</li>)}</ul>
       <FewInds few={few} />
     </div>
   );

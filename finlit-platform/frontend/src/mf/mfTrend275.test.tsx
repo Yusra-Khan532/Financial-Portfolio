@@ -22,7 +22,7 @@ describe("MF trend matrix (changes 4, 6, 7, 13)", () => {
   it("puts Up first on both axes, with the plain names and the line under each", () => {
     view(true);
     const t = document.querySelector(".mft-t")!;
-    expect(Array.from(t.querySelectorAll("thead th")).map((x) => x.textContent)).toEqual(["Long ↓ · short →", "↑ Up", "→ Sideways", "↓ Down"]);
+    expect(Array.from(t.querySelectorAll("thead th")).map((x) => x.textContent)).toEqual(["Long ↓ · Short →", "↑ Up", "→ Sideways", "↓ Down"]);
     expect(Array.from(t.querySelectorAll("tbody th")).map((x) => x.textContent)).toEqual(["↑ Up", "→ Sideways", "↓ Down"]);
     expect(Array.from(t.querySelectorAll(".mft-n")).map((x) => x.textContent)).toEqual(["Rising", "Rising but resting", "Rising but dipping", "Flat, turning up", "Flat", "Flat, turning down", "Falling but bouncing", "Falling but resting", "Falling"]);
     expect(Object.keys(MATRIX)).toHaveLength(9);

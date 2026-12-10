@@ -27,7 +27,7 @@ def test_the_two_new_lists_and_every_watchlist_together():
     inv = {"at": "2026-11-20T10:00:00+00:00", "direct": ["hdfcbank", "TCS"], "through": ["RELIANCE", "TCS"]}
     w = {"lists": [{"id": "main", "name": "My watchlist", "symbols": ["WHEELS", "TCS"]}, {"id": "b2", "name": "Banks", "symbols": ["SBIN", "WHEELS"]}]}
     ls = {x["ref"]: x for x in fa.lists_of(w, {"holdings": []}, inv)}
-    assert ls["invest"]["symbols"] == ["HDFCBANK", "TCS", "RELIANCE"] and ls["invest"]["label"] == "All my investments · the companies you own"
+    assert ls["invest"]["symbols"] == ["HDFCBANK", "TCS", "RELIANCE"] and ls["invest"]["label"] == "All my investments · The companies you own"
     assert ls["invest:through"]["symbols"] == ["RELIANCE", "TCS"]
     assert ls["watch"]["symbols"] == ["WHEELS", "TCS", "SBIN"] and ls["watch"]["label"] == "Watchlists · All lists"
     assert "invest" not in {x["ref"] for x in fa.lists_of(w, {}, None)}            # not offered before the page has been opened

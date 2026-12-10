@@ -7,6 +7,7 @@ import { MINUS, nf } from "../lib/format";
 import { DecodeRoe } from "./DecodeRoe";
 import "../styles/dupont.css";
 import { DropChev } from "../components/DropChev";
+import { capFirst } from "../lib/dots";
 
 const fy = (p: string) => (/^FY\d{2}$/.test(p) ? `Mar 20${p.slice(2)}` : p);
 const arrow = (v: "up" | "down" | "flat") => (v === "up" ? "▲" : v === "down" ? "▼" : "▬");
@@ -92,7 +93,7 @@ export function DuPont({ symbol, lender, head }: { symbol: string; lender: boole
                 <div className={"dp-tile " + x.verdict} role="listitem" key={x.key}>
                   <span className="k">{NAME[x.key]}</span><small>{lender && x.key !== "multiplier" ? x.label.replace("revenue", "total income").replace("Revenue", "Total income") : x.label}</small>
                   <b>{nf(x.first ?? 0, dig)}{unit} → {nf(x.last ?? 0, dig)}{unit}</b>
-                  <span className={"dp-pill " + x.verdict} tabIndex={0} title={shareTitle(x, d.roeFirst, d.roeLast)} aria-label={`${NAME[x.key]} ${x.verdict === "flat" ? "about the same" : x.verdict === "up" ? "rose" : "fell"}${x.changePct == null ? "" : " " + nf(Math.abs(x.changePct), 1) + " per cent"}. ${sh || roeMoveText(d.roeFirst, d.roeLast)}. ${shareTitle(x, d.roeFirst, d.roeLast)}`}>{arrow(x.verdict)} {x.changePct == null ? "" : nf(Math.abs(x.changePct), 1) + "%"}{(sh || roeMoveText(d.roeFirst, d.roeLast)) ? ` · ${sh || roeMoveText(d.roeFirst, d.roeLast)}` : ""}</span>
+                  <span className={"dp-pill " + x.verdict} tabIndex={0} title={shareTitle(x, d.roeFirst, d.roeLast)} aria-label={`${NAME[x.key]} ${x.verdict === "flat" ? "about the same" : x.verdict === "up" ? "rose" : "fell"}${x.changePct == null ? "" : " " + nf(Math.abs(x.changePct), 1) + " per cent"}. ${sh || roeMoveText(d.roeFirst, d.roeLast)}. ${shareTitle(x, d.roeFirst, d.roeLast)}`}>{arrow(x.verdict)} {x.changePct == null ? "" : nf(Math.abs(x.changePct), 1) + "%"}{(sh || roeMoveText(d.roeFirst, d.roeLast)) ? ` · ${capFirst(sh || roeMoveText(d.roeFirst, d.roeLast))}` : ""}</span>
                   <div className="dp-bars" aria-label={`${NAME[x.key]} by year: ${spark.map((y) => `${fy(y.period)} ${nf(y[x.key] as number, 2)}${unit}`).join(", ")}`} role="img">
                     {spark.map((y, i) => { const v = y[x.key] as number; return (
                       <span className={"dp-bar1" + (i === spark.length - 1 ? " last" : "")} key={y.period}><i style={{ height: top ? `${Math.max(4, (Math.abs(v) / top) * 100)}%` : "4%" }} /><em>{nf(v, dig)}</em><u>{y.period}</u></span>); })}

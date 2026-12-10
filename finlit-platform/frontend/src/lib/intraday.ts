@@ -1,6 +1,7 @@
 // Intraday chart helpers: Indian time whatever the visitor's own time zone, the 1D time axis, session breaks, and the status line.
 import type { Intraday } from "./api";
 import { dateFormat } from "./format";
+import { capFirst } from "./dots";
 
 const TZ = "Asia/Kolkata";
 export const OPEN_MIN = 9 * 60 + 15, CLOSE_MIN = 15 * 60 + 30;   // the continuous session, minutes after midnight IST
@@ -61,12 +62,12 @@ const BAR = (n: number) => (n === 60 ? "hourly" : `${n}-minute`);
 
 /** What the chart shows and how fresh it is, in words. Never claims a holiday: only what the data and the clock say. */
 export function status(d: Intraday): { title: string; note: string | null; asOf: string } {
-  const asOf = `${d.source} (${d.exchange}) · ${BAR(d.interval)} bars · as of ${istTime(d.asOf)} IST${istDate(d.asOf) !== d.session ? ", " + istDay(d.asOf) : ""}`;
+  const asOf = `${d.source} (${d.exchange}) · ${capFirst(BAR(d.interval))} bars · As of ${istTime(d.asOf)} IST${istDate(d.asOf) !== d.session ? ", " + istDay(d.asOf) : ""}`;
   if (!d.session) return { title: "No recent trades", note: d.detail ?? null, asOf };
   const span = d.sessions.length > 1 ? `${istDay(d.sessions[0])} to ${istDay(d.session)}` : istDay(d.session, true);
   if (d.range !== "1D") return { title: span, note: d.stale ? d.detail ?? null : null, asOf };
   const today = d.session === d.today && !d.stale;
-  const title = today ? (d.phase === "closed" ? `Today's session, closed · ${istDay(d.session)}` : d.phase === "pre_open" ? `Pre-open · ${istDay(d.session)}` : `Live · ${istDay(d.session)}`) : `Last session · ${istDay(d.session, true)}`;
+  const title = today ? (d.phase === "closed" ? `Today's session, closed · ${capFirst(istDay(d.session))}` : d.phase === "pre_open" ? `Pre-open · ${capFirst(istDay(d.session))}` : `Live · ${capFirst(istDay(d.session))}`) : `Last session · ${capFirst(istDay(d.session, true))}`;
   const note = d.stale ? d.detail ?? null
     : today ? null
       : d.phase === "open" ? "No trade in this stock today so far."

@@ -2,6 +2,7 @@
 // The price beside the chart and its day (C1), the single pattern mark (C2), rupee figures and the price axis (C3), the level line's name (C4),
 // the volume line against the 50-day average (C5), averages named by their unit (W3), the week in progress (W4), a weekly candle dated by its last
 // regular trading day (W5), and the words for a chart that ends before the list's close (F6, C11). Nothing here advises; it describes the chart.
+import { capFirst } from "../../lib/dots";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export type Bar = { t: string; o: number | null; h: number | null; l: number | null; c: number; v: number | null; e: Record<string, number | null>;
@@ -85,7 +86,7 @@ export function singleMark(swings: { date: string | null; price: number; kind: s
   if (d < bars[0].t) return null;
   const at = bars.find((b) => b.t >= d)?.t;
   if (!at) return null;
-  if (/close above/i.test(x.kind)) return { time: at, position: "aboveBar", shape: "arrowDown", color: color.level, text: narrow ? "Closed above" : `Closed above · ${dayShort(d)}` };
+  if (/close above/i.test(x.kind)) return { time: at, position: "aboveBar", shape: "arrowDown", color: color.level, text: narrow ? "Closed above" : `Closed above · ${capFirst(dayShort(d))}` };
   return { time: at, position: "belowBar", shape: "arrowUp", color: color.base, text: narrow ? x.kind : `${x.kind} ${rupees(x.price)}` };
 }
 
@@ -132,7 +133,7 @@ export const isPartWeek = (b: Bar, isLast: boolean, today: string): boolean =>
 export function legendHead(bars: Bar[], i: number, weekly: boolean, today: string, n: (v: number | null | undefined, d?: number) => string): string {
   const b = bars[i], prev = i > 0 ? bars[i - 1].c : null, ch = prev ? (b.c / prev - 1) * 100 : null;
   const part = weekly && isPartWeek(b, i === bars.length - 1, today);
-  const when = weekly ? `Week to ${dayShort(b.t)}${part ? ` · ${b.n} session${b.n === 1 ? "" : "s"} so far` : ""}` : dayLong(b.t);
+  const when = weekly ? `Week to ${dayShort(b.t)}${part ? ` · ${capFirst(b.n)} session${b.n === 1 ? "" : "s"} so far` : ""}` : dayLong(b.t);
   return `${when} · ${b.o != null ? `O ${n(b.o)} H ${n(b.h)} L ${n(b.l)} ` : ""}C ${n(b.c)}${ch != null ? ` · ${ch >= 0 ? "+" : ""}${n(ch)}%` : ""}`;
 }
 
@@ -147,12 +148,12 @@ export function volumeLine(bars: Bar[], i: number, weekly: boolean, today: strin
     const prev = i >= 50 ? bars.slice(i - 50, i).map((x) => x.v).filter((x): x is number => x != null)
       : at >= 50 ? (longer?.v ?? []).slice(at - 50, at).filter((x): x is number => x != null) : [];
     const avg = prev.length === 50 ? prev.reduce((a, x) => a + x, 0) / 50 : null;
-    return `Volume ${v}${avg ? ` · ${fig(b.v / avg, 1)}× its 50-day average` : ""}`;
+    return `Volume ${v}${avg ? ` · ${capFirst(fig(b.v / avg, 1))}× its 50-day average` : ""}`;
   }
   if (isPartWeek(b, i === bars.length - 1, today)) return `Volume so far this week ${v}`;
   const full = bars.slice(Math.max(0, i - 20), i).filter((x) => (x.n ?? 5) >= 4 && x.v != null).map((x) => x.v as number);
   const avg = full.length >= 10 ? full.reduce((a, x) => a + x, 0) / full.length : null;
-  return `Volume that week ${v}${avg ? ` · ${fig(b.v / avg, 1)}× its average of the last ${full.length} full weeks` : ""}`;
+  return `Volume that week ${v}${avg ? ` · ${capFirst(fig(b.v / avg, 1))}× its average of the last ${full.length} full weeks` : ""}`;
 }
 
 /** C1: the price beside the chart is the list's official close of its day (the row's price_on, dated by the list's day) when the row has it. Never dated with
@@ -192,4 +193,4 @@ export function behindNote(lastDaily: string | null | undefined, listDay: string
 
 /** C8: the heading of "What the chart shows", with the day its figures are from when the server sends it (factsAsOf). */
 export const factsHeading = (factsAsOf?: string | null): string =>
-  factsAsOf && /^\d{4}-\d{2}-\d{2}/.test(factsAsOf) ? `What the chart shows · ${dayShort(factsAsOf)} close` : "What the chart shows";
+  factsAsOf && /^\d{4}-\d{2}-\d{2}/.test(factsAsOf) ? `What the chart shows · ${capFirst(dayShort(factsAsOf))} close` : "What the chart shows";

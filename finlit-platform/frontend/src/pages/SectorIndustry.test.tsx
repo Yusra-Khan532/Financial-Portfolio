@@ -45,7 +45,7 @@ describe("an industry page (task #537, L7)", () => {
     expect(document.querySelector("[data-testid=sector-industry]")?.getAttribute("data-kind")).toBe("industry");
     const head = document.querySelector("header.spx-sh")!.textContent!;
     expect(head).toContain("Bouncing back after a deep fall"); expect(head).toContain("since 5 Nov"); expect(head).toContain("Behind and slowing"); expect(head).toContain("rank 27 of 37");
-    expect(document.querySelector(".spx-sh-k")?.textContent).toBe("NSE industry · in Financial Services · 67 counted stocks · data to Fri 6 Nov 2026");
+    expect(document.querySelector(".spx-sh-k")?.textContent).toBe("NSE industry · In Financial Services · 67 counted stocks · Data to Fri 6 Nov 2026");
   });
   it("its breadcrumb leads to Sector Pulse · Industries", () => {
     at();
@@ -93,7 +93,7 @@ describe("a sector's page in the Sectors view (task #192, S1: ?show=sectors; tas
     at("/sectors/financial-services?show=sectors");
     expect(screen.getByRole("heading", { level: 1, name: "Financial Services" })).toBeTruthy();
     expect(document.querySelector("[data-testid=sector-industry]")?.getAttribute("data-kind")).toBe("sector");
-    expect(document.querySelector(".spx-sh-k")?.textContent).toMatch(/^NSE sector · 4 industries · 67 counted stocks · data to/);
+    expect(document.querySelector(".spx-sh-k")?.textContent).toMatch(/^NSE sector · 4 industries · 67 counted stocks · Data to/);
     expect(within(screen.getByRole("navigation", { name: "Breadcrumb" })).getByRole("link", { name: "Sector Pulse" }).getAttribute("href")).toBe("/sectors?show=sectors");
     expect(screen.queryByRole("button", { name: /Add to watch|Watching/ })).toBeNull();            // the weekly alerts follow industry groups
     await waitFor(() => expect(document.querySelectorAll(".spx-indl-page li").length).toBe(4));   // its industries are named on purpose (L3 up)

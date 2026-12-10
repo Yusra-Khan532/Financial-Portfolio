@@ -64,7 +64,7 @@ describe("How closely it follows the index (task #134 C-1 to C-3)", () => {
     expect(document.body.textContent).toContain("13 Nov 2025 to 13 Nov 2026");
     expect(document.body.textContent).toContain("reads higher than one worked out from the NAV");          // measured on closing prices: said plainly
     const rows = within(screen.getByRole("table")).getAllByRole("row").slice(1);
-    expect(rows.map((r) => r.querySelector("th")!.textContent)).toEqual([expect.stringContaining("this ETF"), expect.stringContaining("SBI Nifty 50 ETF"), expect.stringContaining("Direct plan, index fund")]);
+    expect(rows.map((r) => r.querySelector("th")!.textContent)).toEqual([expect.stringContaining("This ETF"), expect.stringContaining("SBI Nifty 50 ETF"), expect.stringContaining("Direct plan, index fund")]);
     expect(rows[0].getAttribute("aria-current")).toBe("true");
     expect(rows[1].innerHTML).toContain("Not published in the sources loaded for this scheme.");          // a blank says why
     expect(rows[2].innerHTML).toContain("not traded on the exchange");
@@ -88,6 +88,6 @@ describe("the expense ratio's source is named shortly (live check, 15 Nov)", () 
   it("a fund house's own TER page reads as such, never its long name and address", () => {
     view(<Glance d={D} t={{ ...T, ter: { value: "0.05%", source: "Nippon India Mutual Fund, scheme-wise TER (mf.nipponindiaim.com)" } }} />);
     const c = screen.getAllByRole("listitem")[1].textContent!;
-    expect(c).toContain("a year · the fund house's TER page"); expect(c).not.toContain("mf.nipponindiaim.com");
+    expect(c).toContain("a year · The fund house's TER page"); expect(c).not.toContain("mf.nipponindiaim.com");
   });
 });

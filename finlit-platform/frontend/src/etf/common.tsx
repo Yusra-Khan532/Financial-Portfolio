@@ -30,11 +30,11 @@ export function Tone({ v, children }: { v: number | null | undefined; children: 
 /** Disclaimer, source and data date: on every ETF page.
  *  Task #463 (team, 28 Nov 2026), the ETF list: "we need to add it in disclamer box as we made in mutual fund pages". With `fold`, the notes under the
  *  table (`notes`) and this note go into the same Disclaimer drop-down as the Mutual fund pages (closed at first, the disclaimer line in its closed row).
- *  The other ETF pages keep the open note. */
+ *  Tasks #593 / #627 (team, 7-8 Dec 2026: a Disclaimer drop-down on every page): the ETF page and ETF compare use the drop-down too. */
 export function DataNote({ asOf, updatedAt, source, fold = false, notes }: { asOf: string | null | undefined; updatedAt: string | null | undefined; source?: string; fold?: boolean; notes?: ReactNode }) {
   if (fold) return (
     <aside className="etf-disc463" aria-label="About this data">
-      <details className="mfs-disc">
+      <details className="mfs-disc" data-own-disc="">
         <summary><span className="mfs-disc-k">Disclaimer</span><b className="mfs-disc-l">{DISCLAIMER}</b>
           <span className="mfs-disc-more" aria-hidden="true">Details<i className="mfs-disc-chev" /></span></summary>
         {notes}

@@ -38,7 +38,7 @@ describe("6 · ROE driven by: the three drivers", () => {
       ["Net profit margin", "6.81% → 7.51%", "▲ pushed ROE up"],
       ["Equity multiplier", "2.59× → 2.41×", "▼ pulled ROE down"]]);
     expect(rows[0].effect).toMatch(/· \d+% of the move$/);
-    expect(rows[1].effect).toMatch(/· offset \d+% of the move$/);   // it pushed against the fall
+    expect(rows[1].effect).toMatch(/· Offset \d+% of the move$/);   // it pushed against the fall
     expect(driverRows(null)).toEqual([]);
   });
 });
@@ -67,7 +67,7 @@ describe("4 · Key takeaways and risks: closed rows with the count and first lin
   });
 });
 
-describe("C · the overbought trigger and the style scale", () => {
+describe("C · The overbought trigger and the style scale", () => {
   it("went with Gold insights, the section that drew them (developer file 41: the founder removed section 15)", () => {
     const s3 = src("./Sections3.tsx");
     expect(s3).not.toMatch(/rsi14_high:/);
@@ -76,7 +76,7 @@ describe("C · the overbought trigger and the style scale", () => {
   });
 });
 
-describe("C · the lazy sections' placeholders have their section's usual height", () => {
+describe("C · The lazy sections' placeholders have their section's usual height", () => {
   it("every deferred section passes its own height, wide and narrow", async () => {
     const { usualHeight, USUAL_HEIGHT } = await import("./Defer");
     const page = src("./StockPage.tsx");
@@ -99,7 +99,7 @@ describe("the pack's rules are on the page", () => {
     expect(src("../styles/filing-scores.css")).toContain(".fs-kp>summary");
     expect(css).not.toContain(".nf-card .nf-r{");
   });
-  it("1 · the date and the report button close the technical panel", () => {
+  it("1 · The date and the report button close the technical panel", () => {
     const pc = src("./PrismCompare.tsx");
     expect(pc).toContain('foot={<div className="dk-cta"><span className="pcx-upd"');   // QA of 23 Nov: the label now says "Prism report calculated …" (prismCalcLabel)
     expect(pc.match(/className="dk-cta"/g)!.length).toBe(1);   // no second row of its own under both panels

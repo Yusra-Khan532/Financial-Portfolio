@@ -12,6 +12,7 @@ import { ApiError, apiGet, apiSend, apiUrl } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { dateFormat } from "../../lib/format";
 import "../../styles/mailadmin.css";
+import { afterDot } from "../../lib/dots";
 
 type Campaign = { id: number; subject: string; body: string; why: string; button_text: string | null; button_url: string | null; format?: Format | null; from_name?: string | null; from_address?: string | null; created_at: string;
   queued: number; sent: number; failed: number; skipped: number; remaining: number };
@@ -118,7 +119,7 @@ function Status({ d, onChange }: { d: Summary; onChange: () => void }) {
       <b>{!d.ready ? "Not set up" : d.halted ? "Sending stopped" : a?.sendingEnabled === false ? "Sending is paused by Amazon" : sandbox ? "Test mode" : "Ready to send"}</b>
       <span>{!d.ready ? "The Amazon SES key is missing on the server (SES_REGION, SES_ACCESS_KEY_ID and SES_SECRET_ACCESS_KEY in .env.aws). Nothing can be sent until it is added."
         : `From ${d.from} through Amazon SES.`}</span>
-      {d.ready && a?.read && <span className="mla-quota">Daily limit: <b>{nf(a.max24h)}</b> mails · sent in the last 24 hours: <b>{nf(a.sent24h)}</b></span>}
+      {d.ready && a?.read && <span className="mla-quota">Daily limit: <b>{nf(a.max24h)}</b> mails · Sent in the last 24 hours: <b>{nf(a.sent24h)}</b></span>}
       {d.ready && a && !a.read && <span className="faint">The Amazon SES account could not be read, so the daily limit is not shown; sending works as usual.</span>}
       {sandbox && !d.halted && <p className="mla-why">Amazon SES is in test mode (the sandbox): mail only reaches addresses verified in SES, so a test to yourself can arrive while a send to everyone stops at the first address. To send to everyone, open the AWS console, SES, Account dashboard, and press <b>Request production access</b>; Amazon usually answers within a day.</p>}
       {d.halted && <div className="mla-halt"><p>{d.halted.reason}</p>{d.halted.error && <p className="faint">Amazon SES said: {d.halted.error}</p>}
@@ -226,7 +227,7 @@ function Composer({ d, me, onSent, start, onClose }: { d: Summary; me: string; o
     mutationFn: async (to: string) => { const cid = await save(); return apiSend<TestResult>("POST", `/api/admin/mail/campaigns/${cid}/test`, { to }); },
     onSuccess: (r, to) => {
       const ok = r.sent?.length ? r.sent : [to];
-      setErr(r.failed?.length ? r.failed.map((x) => `${x.to}: ${x.detail}`).join(" · ") : "");
+      setErr(r.failed?.length ? r.failed.map((x) => `${x.to}: ${x.detail}`).map(afterDot).join(" · ") : "");
       setNote(`Test sent to ${ok.join(", ")}. Look in ${ok.length === 1 ? "that inbox" : "those inboxes"} (and Spam) in a minute.`);
     },
     onError: (e) => { setErr(msg(e)); setNote(""); } });
@@ -258,7 +259,7 @@ function Composer({ d, me, onSent, start, onClose }: { d: Summary; me: string; o
             <legend>To</legend>
             <label className="mla-check"><input type="checkbox" checked={members} onChange={(e) => setMembers(e.target.checked)} />
               <span><span className="mla-who"><b>All FinLit members</b> <span className="mla-n">{nf(d.members?.mailable ?? 0)}</span></span>
-                {d.members && (d.members.unconfirmed > 0 || d.members.optedout > 0) && <small className="faint">{[d.members.unconfirmed ? `${nf(d.members.unconfirmed)} have not confirmed their address yet` : "", d.members.optedout ? `${nf(d.members.optedout)} unsubscribed and are left out` : ""].filter(Boolean).join(" · ")}</small>}</span></label>
+                {d.members && (d.members.unconfirmed > 0 || d.members.optedout > 0) && <small className="faint">{[d.members.unconfirmed ? `${nf(d.members.unconfirmed)} have not confirmed their address yet` : "", d.members.optedout ? `${nf(d.members.optedout)} unsubscribed and are left out` : ""].filter(Boolean).map(afterDot).join(" · ")}</small>}</span></label>
             {lists.map((l) => <label key={l.source} className="mla-check"><input type="checkbox" checked={sources.includes(l.source)} onChange={() => toggle(l.source)} />
               <span><span className="mla-who"><b>{l.source}</b> <span className="mla-n">{nf(l.n)}</span></span></span></label>)}
             <label className="mla-check"><input type="checkbox" checked={hand} onChange={(e) => setHand(e.target.checked)} />
@@ -313,7 +314,7 @@ function Composer({ d, me, onSent, start, onClose }: { d: Summary; me: string; o
             <button type="button" className="btn" disabled={test.isPending || send.isPending || missing(f, 1, true, []).length > 0 || !tests.ok} onClick={() => test.mutate(tests.list.join(", "))}>Send test</button>
           </div>
           {!tests.ok && testTo.trim() !== "" && <p className="faint mla-todo">{tests.why}</p>}
-          {todo.length > 0 && <p className="faint mla-todo">Still needed: {todo.join(" · ")}.</p>}
+          {todo.length > 0 && <p className="faint mla-todo">Still needed: {todo.map(afterDot).join(" · ")}.</p>}
           {note && <p className="mla-ok" role="status">{note}</p>}{err && <p className="mla-err" role="alert">{err}</p>}
           {leftOut && <LeftOutNote l={leftOut} />}
         </form>

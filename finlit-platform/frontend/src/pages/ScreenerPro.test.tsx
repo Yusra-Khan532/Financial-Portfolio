@@ -148,7 +148,7 @@ describe("the head and the ready-made screens (file 04 §2, §8)", () => {
     expect(within(panel).getByRole("group", { name: "P/E" })).toBeTruthy();
     expect((within(panel).getByLabelText("P/E to") as HTMLInputElement).value).toBe("15");
     expect(screen.getByText("Screen: Value picks")).toBeTruthy();
-    expect(screen.getByText(/match all 2 rules · of 5,813 listed · 1 ready-made screen on/)).toBeTruthy();
+    expect(screen.getByText(/match all 2 rules · Of 5,813 listed · 1 ready-made screen on/)).toBeTruthy();
     fireEvent.click(within(panel).getByRole("button", { name: "Turn off the Value picks screen" }));   // the × on its pill: only its own rules go
     await waitFor(() => expect(screen.queryByText("Screen: Value picks")).toBeNull());
     expect((within(rulesPanel()).getByLabelText("P/E to") as HTMLInputElement).value).toBe("");   // (an earlier answer for no rules is served from the cache)
@@ -212,7 +212,7 @@ describe("the head and the ready-made screens (file 04 §2, §8)", () => {
     openTab(/^Ready-made/);
     fireEvent.click(within(screen.getByText("My ROE").closest("li") as HTMLElement).getByRole("button", { name: "Open" }));   // the card is open again: no rules are left
     await waitFor(() => expect((within(rulesPanel()).getByLabelText("Return on equity from") as HTMLInputElement).value).toBe("40"));
-    expect(screen.getByText(/started from My ROE/)).toBeTruthy();
+    expect(screen.getByText(/Started from My ROE/)).toBeTruthy();
     openTab(/^Ready-made/);                                                                       // opening it moved to Your rules (task #243)
     fireEvent.click(screen.getByRole("button", { name: "Delete My ROE" }));                // still open: the visitor opened the card themselves
     expect(screen.queryByText("My ROE")).toBeNull();
@@ -303,7 +303,7 @@ describe("task #64 Part 4: the panel and the header", () => {
   it("S-9 / task #542 item 18: the header's date chip is the screener family's one line, from /api/screener/dates", async () => {
     st.cat = { ...catalog(), pricesAt: "2026-12-05T21:02:01Z", scoresAt: "2026-12-05T21:17:51Z" };   // when rows were written: no longer the line's source
     mount(); await ready();
-    await waitFor(() => expect(document.querySelector(".xsh-date")?.textContent).toBe("Prism scores 5 Dec 2026 · prices of the 4 Dec close"));   // task #243 (H): the date chip in the head bar
+    await waitFor(() => expect(document.querySelector(".xsh-date")?.textContent).toBe("Prism scores 5 Dec 2026 · Prices of the 4 Dec close"));   // task #243 (H): the date chip in the head bar
   });
   it("S-5: the results table has no First column / Last column slider", async () => {
     mount(); await ready();
@@ -316,14 +316,14 @@ describe("task #64, from task #192: each list is named by the level of its value
   const withLists = () => ({ ...catalog(), sectors: [{ name: "Financial Services", n: 708 }, { name: "Commodities", n: 573 }],
     industries: [{ name: "Banks", sector: "Financial Services", n: 41 }, { name: "Ferrous Metals", sector: "Commodities", n: 77 }],
     indices: [{ code: "NIFTY50", label: "NIFTY 50", n: 50 }] });
-  it("the box is Sector, industry and index (task #259), the filter Industry: All 2, and the results say Name · size, as each row shows", async () => {
+  it("the box is Sector, industry and index (task #259), the filter Industry: All 2, and the results say Name · Size, as each row shows", async () => {
     st.cat = withLists();
     mount(); await ready();
     expect(screen.getByRole("heading", { name: "Sector, industry and index" })).toBeTruthy();
     expect(screen.queryByRole("heading", { name: "Industry and index" })).toBeNull();
     expect(screen.getByRole("button", { name: "Industry: All 2" })).toBeTruthy();
     expect(screen.queryByText("All sectors")).toBeNull();
-    expect(table().querySelector("thead tr.ssw-hd th.stick small")?.textContent).toBe("Name · size");
+    expect(table().querySelector("thead tr.ssw-hd th.stick small")?.textContent).toBe("Name · Size");
     expect(table().querySelector("tbody tr td.stick small")?.textContent).toBe("Alpha · Large");      // the row: the company's name and size
   });
   it("a picked industry is counted as an industry, and no box title is read twice by a screen reader", async () => {
@@ -559,7 +559,7 @@ describe("Your rules (file 04 §3, §4; task #75)", () => {
   it("each card says what it keeps, how many have no figure, and the middle of all companies; the funnel lists what is left after each rule", async () => {
     st.funnel = [{ key: "roe", before: 5813, after: 1612, missing: 1448 }];
     mount("?s=" + encodeState(norm({ ranges: { roe: { min: 40 } } }), "market_cap", "desc")); await ready();
-    await waitFor(() => expect(within(rulesPanel()).getByText(/Keeps/).textContent).toMatch(/Keeps 1,612 of 5,813 · 1,448 have no figure · middle of all companies 20\.0%/));
+    await waitFor(() => expect(within(rulesPanel()).getByText(/Keeps/).textContent).toMatch(/Keeps 1,612 of 5,813 · 1,448 have no figure · Middle of all companies 20\.0%/));
     expect(within(rulesPanel()).getByRole("list", { name: "What is left after each rule" }).textContent).toMatch(/5,813.*1,612/);
   });
 
