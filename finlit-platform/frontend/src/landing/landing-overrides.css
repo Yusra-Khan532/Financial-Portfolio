@@ -51,10 +51,14 @@ main .hh>#platform,main .hh>#compare{scroll-margin-top:0}
 .lq-gut{position:absolute;z-index:3;top:-1px;bottom:-1px;width:16px;left:max(calc((100% - 16px) * 2 / 3),calc(180px + (100% - 16px) / 2));box-sizing:border-box;background:var(--bg);border-left:1px solid var(--border-strong);border-right:1px solid var(--border-strong);pointer-events:none}
 /* 761-1099px: the same gap on the narrower grid (minmax(220px,2.2fr) and minmax(78px,1fr) columns, golive.js cqTable) */
 @media (max-width:1099px){.lq-gut{left:max(calc((100% - 16px) * 5.2 / 8.2),calc(110px + (100% - 16px) / 2))}}
-.lq-gut{--gr:calc(var(--r-card) - 4px);--gl:var(--border-strong)}
+.lq-gut{--gr:calc(var(--r-card) - 4px);--gl:var(--border-strong);--gut-bg:var(--bg)}
+/* task #600 (Chinmay, 7 Dec 2026: "normal background here between these two boxes"): the gap shows the page itself. In dark the page is the
+   site green with its glow (site-green.css paints the body with --page-fill, whatever palette is saved), so the gap paints the same fill, fixed
+   like the body's, and its rounded corners use the page green; a saved palette's darker --bg no longer shows there as a black strip. */
+:root[data-theme="dark"] .lq-gut{--gut-bg:var(--bg-page,var(--bg));background:var(--page-fill,var(--gut-bg))}
 .lq-gut::before,.lq-gut::after{content:"";position:absolute;left:calc(1px - var(--gr));right:calc(1px - var(--gr));height:var(--gr);background-repeat:no-repeat;background-size:var(--gr) var(--gr)}
-.lq-gut::before{top:0;background-image:radial-gradient(circle at 0 100%,transparent calc(var(--gr) - 1px),var(--gl) calc(var(--gr) - 1px),var(--gl) var(--gr),var(--bg) calc(var(--gr) + .5px)),radial-gradient(circle at 100% 100%,transparent calc(var(--gr) - 1px),var(--gl) calc(var(--gr) - 1px),var(--gl) var(--gr),var(--bg) calc(var(--gr) + .5px));background-position:left top,right top}
-.lq-gut::after{bottom:0;background-image:radial-gradient(circle at 0 0,transparent calc(var(--gr) - 1px),var(--gl) calc(var(--gr) - 1px),var(--gl) var(--gr),var(--bg) calc(var(--gr) + .5px)),radial-gradient(circle at 100% 0,transparent calc(var(--gr) - 1px),var(--gl) calc(var(--gr) - 1px),var(--gl) var(--gr),var(--bg) calc(var(--gr) + .5px));background-position:left bottom,right bottom}
+.lq-gut::before{top:0;background-image:radial-gradient(circle at 0 100%,transparent calc(var(--gr) - 1px),var(--gl) calc(var(--gr) - 1px),var(--gl) var(--gr),var(--gut-bg) calc(var(--gr) + .5px)),radial-gradient(circle at 100% 100%,transparent calc(var(--gr) - 1px),var(--gl) calc(var(--gr) - 1px),var(--gl) var(--gr),var(--gut-bg) calc(var(--gr) + .5px));background-position:left top,right top}
+.lq-gut::after{bottom:0;background-image:radial-gradient(circle at 0 0,transparent calc(var(--gr) - 1px),var(--gl) calc(var(--gr) - 1px),var(--gl) var(--gr),var(--gut-bg) calc(var(--gr) + .5px)),radial-gradient(circle at 100% 0,transparent calc(var(--gr) - 1px),var(--gl) calc(var(--gr) - 1px),var(--gl) var(--gr),var(--gut-bg) calc(var(--gr) + .5px));background-position:left bottom,right bottom}
 .lq-t .lq-band>span.lq-band-a,.lq-t .lq-band>span.lq-band-b{border-left:0!important;position:relative;padding:14px 8px 16px}
 .lq-t .lq-band>span.lq-band-a::after,.lq-t .lq-band>span.lq-band-b::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:2px;border-radius:var(--ui-r-pill);background:color-mix(in srgb,var(--text) 30%,transparent)}
 .lq-t .lq-band{border-bottom-color:transparent}
