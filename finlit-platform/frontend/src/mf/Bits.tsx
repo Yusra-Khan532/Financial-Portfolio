@@ -77,4 +77,17 @@ const ETF_CATEGORY = /\bETFs?\b|exchange\s+traded/i;
 export const isEtfCategory = (category?: string | null): boolean => ETF_CATEGORY.test(category ?? "");
 export const planLabel = (plan: string, category?: string | null): string =>
   plan === "Unspecified" ? (isEtfCategory(category) ? "ETF" : "Plan not stated") : plan;
-export const PlanChip = ({ plan, option, category }: { plan: string; option: string; category?: string | null }) => <span className="mf-plan">{planLabel(plan, category)}{option && option !== "Not stated" ? ` · ${capFirst(option.replace(/\s*option$/i, ""))}` : ""}</span>;
+/** The plan and option words a row shows ("Regular · IDCW"); task #624 (MF-37) gives the same words to the row's compare and wishlist buttons. */
+export const planWords = (plan: string, option: string, category?: string | null): string =>
+  planLabel(plan, category) + (option && option !== "Not stated" ? ` · ${optionWords(option)}` : "");
+/** Task #624 (the Mutual funds QA audit, MF-38): AMFI's long IDCW wording as short parts, the payout frequency kept: "Monthly IDCW Payout" reads
+ *  "IDCW · Monthly · Payout", and "IDCW - Payout & Re-investment of Income Distribution cum capital withdrawal optio" (AMFI's own text, cut at 80
+ *  letters) reads "IDCW · Payout & Reinvestment". Any other option reads as before, without a trailing "option". */
+const FREQ = /\b(daily|weekly|fortnightly|monthly|quarterly|half[- ]?yearly|annual|annually|yearly)\b/i;
+export function optionWords(option: string): string {
+  if (!/idcw|idwc|income distribution|dividend/i.test(option)) return capFirst(option.replace(/\s*option$/i, ""));
+  const f = option.match(FREQ)?.[1], pay = /payout/i.test(option), re = /re-?invest/i.test(option);
+  return ["IDCW", f && capFirst(f.toLowerCase().replace(/^half[- ]?yearly$/, "half-yearly")), pay && re ? "Payout & Reinvestment" : pay ? "Payout" : re ? "Reinvestment" : null]
+    .filter(Boolean).join(" · ");
+}
+export const PlanChip = ({ plan, option, category }: { plan: string; option: string; category?: string | null }) => <span className="mf-plan">{planWords(plan, option, category)}</span>;

@@ -183,7 +183,7 @@ describe("screener", () => {
     expect(screen.getByRole("button", { name: /Download CSV/ })).toBeTruthy();
     const compare = screen.getByRole("button", { name: /Compare/ }) as HTMLButtonElement;
     expect(compare.disabled).toBe(true);
-    fireEvent.click(screen.getByLabelText("Compare Fund 1")); fireEvent.click(screen.getByLabelText("Compare Fund 2"));
+    fireEvent.click(screen.getByLabelText(/^Compare Fund 1, /)); fireEvent.click(screen.getByLabelText(/^Compare Fund 2, /));   // task #624 (MF-28): the plan is named
     expect(compare.disabled).toBe(false);
   });
   it("groups the filters: collapse, active badge, Min and Max enabled by the tick, same address as before", async () => {
@@ -218,7 +218,7 @@ describe("screener", () => {
   it("task #542 item 37: the fund house is under the fund name in small text, not in a column beside it", async () => {
     setup(); wrap(<FundScoreScreenerPage />);
     const name = (await screen.findByText("Fund 1")).closest("th.mf-name")!;
-    expect([...name.children].map((e) => e.tagName + ":" + e.textContent)).toEqual(["A:Fund 1", "SMALL:Test"]);   // " Mutual Fund" is dropped
+    expect([...name.children].map((e) => e.tagName + ":" + e.textContent)).toEqual(["A:Fund 1", "SMALL:Test · Direct"]);   // " Mutual Fund" is dropped; task #624 (MF-28): the plan beside it
     const css = readFileSync(resolve(process.cwd(), "src/styles/fgx.css"), "utf8");
     expect(css).toMatch(/\.mf-table\.mfu-table tbody th\.mf-name \{ display: table-cell;/);                       // outranks mf.css's flex row (loaded after fgx.css)
     expect(css).toMatch(/\.mfu-table \.mf-name small \{ display: block; margin-top: 2px; font-size: var\(--fs-12\);[^}]*color: var\(--muted\); \}/);
