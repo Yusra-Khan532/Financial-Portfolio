@@ -94,8 +94,9 @@ describe("customise layout (task #195: five numbered steps)", () => {
   });
   it("gives each block the pack's width: glance halves, strips and FII / DII full, four quarter tools", () => {
     const size = Object.fromEntries(normaliseLayout(null).map((w) => [w.id, w.size]));
-    expect([size.portfolio, size.mfglance, size.movers, size.second, size.snapshot, size.sectors, size.resultstoday, size.filings]).toEqual(Array(8).fill("half"));
-    expect([size.etfglance, size.ipos, size.flows, size.buckets, size.say, size.marketread]).toEqual(Array(6).fill("full"));
+    expect([size.portfolio, size.mfglance, size.movers, size.second, size.snapshot, size.sectors, size.resultstoday]).toEqual(Array(7).fill("half"));
+    // task #609: Filings and news takes the full row (a table, as the team's picture)
+    expect([size.etfglance, size.ipos, size.flows, size.buckets, size.say, size.marketread, size.filings]).toEqual(Array(7).fill("full"));
     expect([size.alerts, size.stress, size.dcf, size.learn]).toEqual(Array(4).fill("quarter"));
   });
   it("groups blocks into the five steps in the flow's order, leaves out an empty step and keeps the member's order inside a step", () => {
