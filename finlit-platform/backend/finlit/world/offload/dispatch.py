@@ -103,7 +103,7 @@ async def fallback(store: Any, spec: OffloadTask, now: datetime, why: str) -> Di
     import json
     t0 = time.monotonic()
     async with store.pool.acquire() as conn:
-        raw, meta = await spec.export(conn, limit=spec.fallback_limit)
+        raw, meta = await spec.export(conn, limit=spec.fallback_limit, **({"store": store} if spec.needs_store else {}))
     export = json.loads(gzip.decompress(raw))
     t1 = time.monotonic()
     payload = spec.compute(export)

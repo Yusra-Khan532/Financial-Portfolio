@@ -5,6 +5,9 @@
 // its quote is found on the stored page: the server refuses anything else. A figure can also be added by hand from a stored report; it waits for
 // review like any other. The Stress Lab's industry defaults are listed, labelled as the team's judgement. The server checks role, sign-in code,
 // Origin and CSRF and keeps every change (finlit/world/exposure_api.py). Styles: styles/world-exposure.css (wex- classes).
+// Part 13b (D81-D84, task #638): figures read from the stored annual reports by the exposure-extract job arrive here as waiting figures, each with the
+// provider that read it, its run and why its page was chosen; the Extraction block shows the last run, the totals, the queue of reports and the free
+// calls each provider has left (key names only, never a value).
 import { useState, type ChangeEvent, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../../lib/api";
@@ -12,20 +15,32 @@ import { dateFormat } from "../../lib/format";
 import "../../styles/world-exposure.css";
 
 type Status = "pending" | "verified" | "rejected" | "superseded";
-type Unit = "pct" | "inr_cr" | "usd_mn" | "count" | "text";
+type Unit = "pct" | "inr_cr" | "inr_mn" | "inr_lakh" | "usd_mn" | "count" | "text";
 type QuoteState = "found" | "not_found" | "no_document" | "no_page" | "no_quote" | "not_checked";
 type Context = { before: string; quote: string; after: string } | null;
 export interface Figure { id: number; symbol: string; name: string; fy: number; fyLabel: string; type: string; typeLabel: string; metric: string; label: string;
   value: number | null; valueText: string | null; unit: Unit; shown: string; line: string;
   source: { url: string | null; title: string | null; page: number | null; pages: number | null; quote: string | null };
   quoteCheck: QuoteState; quoteLabel: string; context: Context; figureInQuote: boolean | null; note: string; extractedBy: string; extractedAt: string | null;
-  confidence: number | null; verifiedBy: string | null; verifiedAt: string | null; status: Status | "default"; statusLabel: string; reason: string; version: number; changes: number }
+  confidence: number | null; verifiedBy: string | null; verifiedAt: string | null; status: Status | "default"; statusLabel: string; reason: string; version: number; changes: number;
+  extraction?: { provider: string; providerLabel: string; run: number | null; held: boolean; why: string | null } | null }
 interface Catalogue { types: { type: string; label: string; line: string; open: boolean; openUnits: Unit[]; metrics: { metric: string; label: string; units: Unit[] }[] }[];
   units: Record<Unit, string>; statuses: Record<string, string>; quote: Record<QuoteState, string> }
 export interface QueueView { status: Status; symbol: string; rows: Figure[]; limit: number; counts: Record<string, number>; companies: number;
   defaults: { level: string; levelLabel: string; name: string; note: string; values: { label: string; shown: string }[] }[]; catalogue: Catalogue; labels: { fact: string; default: string } }
 interface Doc { link: string; kind: string; title: string | null; filed: string | null; pages: number }
 interface Check { quoteCheck: QuoteState; quoteLabel: string; context: Context; pages: number | null; symbol: string | null; figureInQuote: boolean | null }
+export interface Run { id: number; startedAt: string; finishedAt: string | null; status: "running" | "ok" | "waiting" | "failed"; waiting: string; reportsRead: number;
+  reportsSent: number; noPages: number; calls: number; tokensIn: number; tokensOut: number; proposed: number; held: number; rejected: number; duplicates: number;
+  providers: Record<string, number>; note: string | null }
+export interface Provider { id: string; label: string; priority: number; state: string; detail: string; keys: { name: string; set: boolean }[]; used: number | null;
+  cap: number | null; leftNow: number | null; nextReset: string | null; spareFloor: number; extractCallsToday: number; demoted: boolean }
+export interface ExtractionView { lastRun: Run | null; runs: Run[];
+  totals: { reportsDone: number; reportsNoPages: number; reportsFailed: number; calls: number; tokensIn: number; tokensOut: number; proposed: number; held: number;
+    rejected: number; duplicates: number; accepted: number; waitingReview: number; rejectedByReviewer: number };
+  rejectReasons: { reason: string; n: number }[]; queue: { waiting: number; newWaiting: number; late: number; newDays: number; oldestNew: string | null };
+  providers: Provider[]; window: { text: string; nextStart: string; openNow: boolean }; rules: { promptVersion: string; ruleVersion: string; maxPages: number; spareShare: number; storedPages: number };
+  offload: string }
 interface Change { id: number; action: string; reason: string; actor: string; at: string; old: Record<string, unknown> | null; new: Record<string, unknown> | null }
 
 const KEY = "world-exposure-admin";
@@ -39,6 +54,63 @@ const msg = (e: unknown) => {
 };
 const when = (s: string | null) => (s ? dateFormat({ day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date(s)) : "—");
 const num = (v: string) => (v.trim() === "" ? null : Number(v.replace(/,/g, "")));
+const n0 = (n: number | null | undefined) => (n == null ? "—" : n.toLocaleString("en-IN"));
+const plural = (n: number, one: string, many: string) => `${n0(n)} ${n === 1 ? one : many}`;
+const STATE: Record<string, string> = { ready: "Ready", off: "Switched off", "not-built": "Not built", "no-key": "No key", "no-model": "No model id" };
+
+function Extraction() {
+  const q = useQuery({ queryKey: [KEY, "extraction"], queryFn: () => apiGet<ExtractionView>("/api/world/admin/exposure/extraction"), retry: false });
+  if (q.isError) return <section className="card acct-c"><h3>Extraction from annual reports</h3><div className="formerr">{msg(q.error)}</div></section>;
+  if (!q.data) return <section className="card acct-c"><h3>Extraction from annual reports</h3><p className="wex-empty">Loading the extraction status…</p></section>;
+  const x = q.data, r = x.lastRun, t = x.totals;
+  return (
+    <section className="card acct-c wex-x" aria-labelledby="wex-x-h">
+      <h3 id="wex-x-h">Extraction from annual reports</h3>
+      <p className="muted">The exposure-extract job reads the annual reports FinLit stores (the first {x.rules.storedPages} pages of each), picks at most {x.rules.maxPages} pages
+        by keyword and table cues, and asks the AI router for each figure with the exact quote and page. Only a figure whose quote is on the page it names arrives in
+        the queue; a figure not written in its quote is held with a note. {x.window.text}; {x.window.openNow ? "the window is open now" : `next window from ${when(x.window.nextStart)} IST`}.</p>
+      <div className="wex-last" role="status">
+        {r ? <>
+          <p className="wex-note"><b>Last run</b> {when(r.startedAt)} IST{r.status === "waiting" ? " (waiting for the next window)" : r.status === "running" ? " (running)" : ""}:
+            {" "}{plural(r.reportsRead, "report", "reports")} read ({n0(r.reportsSent)} sent, {n0(r.noPages)} with no page to send), {plural(r.proposed, "figure", "figures")} proposed,
+            {" "}{n0(r.held)} held, {n0(r.rejected)} rejected by the quote check; {plural(r.calls, "call", "calls")}, {n0(r.tokensIn)} tokens in and {n0(r.tokensOut)} out.</p>
+          {r.waiting && <p className="wex-wait">{r.waiting}</p>}
+        </> : <p className="wex-empty">No run yet: the job runs on weekday nights.</p>}
+      </div>
+      <dl className="wex-stats" aria-label="All runs of the current prompt and rules">
+        <div><dt>Reports read</dt><dd>{n0(t.reportsDone)}</dd></div>
+        <div><dt>Figures proposed</dt><dd>{n0(t.proposed)}</dd></div>
+        <div><dt>Held</dt><dd>{n0(t.held)}</dd></div>
+        <div><dt>Rejected by the quote check</dt><dd>{n0(t.rejected)}</dd></div>
+        <div><dt>Accepted by a reviewer</dt><dd>{n0(t.accepted)}</dd></div>
+        <div><dt>Waiting for review</dt><dd>{n0(t.waitingReview)}</dd></div>
+      </dl>
+      <p className="wex-note">Reports to read: {n0(x.queue.waiting)}, of which {n0(x.queue.newWaiting)} stored in the last {x.queue.newDays} days
+        {x.queue.oldestNew ? ` (the oldest stored ${when(x.queue.oldestNew)} IST)` : ""}{x.queue.late ? `; ${plural(x.queue.late, "report", "reports")} stored more than ${x.queue.newDays} days ago not read yet` : ""}.
+        {" "}{n0(t.reportsNoPages)} with no page to send, {n0(t.reportsFailed)} whose answers failed the checks (asked again after a day, three times in all).</p>
+      <h4 className="wex-sub">Free calls of the providers serving extraction</h4>
+      <ul className="wex-provs">
+        {x.providers.map((p) => (
+          <li key={p.id}>
+            <span className="wex-pname"><b>{p.label}</b> · {STATE[p.state] || p.state}{p.demoted ? " · demoted by the canary" : ""}</span>
+            <span>{p.cap ? `${n0(p.used)} of ${n0(p.cap)} calls used today, ${n0(p.leftNow)} left now; the last ${n0(p.spareFloor)} are kept for classification and cards` : "No daily count kept"}
+              {"; "}{plural(p.extractCallsToday, "extraction call", "extraction calls")} today{p.nextReset ? `; resets ${when(p.nextReset)} IST` : ""}</span>
+            {p.detail && p.state !== "no-key" && <span className="wex-detail">{p.detail}</span>}
+            <span className="wex-keys">Keys on the server: {p.keys.length ? p.keys.map((k) => `${k.name} (${k.set ? "set" : "not set"})`).join(", ") : "none needed"}</span>
+          </li>
+        ))}
+      </ul>
+      {x.rejectReasons.length > 0 && (
+        <details className="wex-why">
+          <summary>Why figures were rejected ({n0(t.rejected)})</summary>
+          <ul className="wex-deflist">{x.rejectReasons.map((w) => <li key={w.reason}>{w.reason} ({n0(w.n)})</li>)}</ul>
+        </details>
+      )}
+      <p className="wex-note">{x.offload} Prompt version {x.rules.promptVersion}, rule version {x.rules.ruleVersion}: the same pages are never sent twice for the same
+        versions.</p>
+    </section>
+  );
+}
 
 function Field({ label, children, wide }: { label: string; children: ReactNode; wide?: boolean }) {
   return <label className={`wex-f${wide ? " wex-wide" : ""}`}><span>{label}</span>{children}</label>;
@@ -170,9 +242,11 @@ function Item({ f, cat, done }: { f: Figure; cat: Catalogue; done: () => void })
         {f.source.page && <span>Page {f.source.page}{f.source.pages ? ` of ${f.source.pages}` : ""}</span>}
         {f.source.url && <a href={f.source.url} target="_blank" rel="noopener noreferrer">{f.source.title ? `The ${f.source.title}` : "The report"} (opens the filing)</a>}
         <span>Added {when(f.extractedAt)} IST by {f.extractedBy}</span>
+        {f.extraction && <span>{f.extraction.run ? `Extraction run ${f.extraction.run}` : "Extraction"}{f.extraction.held ? "; held: the figure is not written in the quote" : ""}</span>}
         {f.confidence != null && <span>Extraction confidence {Math.round(f.confidence * 100)}%</span>}
         {f.verifiedBy && <span>Accepted {when(f.verifiedAt)} IST by {f.verifiedBy}</span>}
       </div>
+      {f.extraction?.why && <p className="wex-chosen">Page {f.source.page}: {f.extraction.why}</p>}
       {f.note && <p className="wex-note">Note: {f.note}</p>}
       {f.reason && <p className="wex-note">Reason: {f.reason}</p>}
       {act.error && <div className="formerr" role="alert">{msg(act.error)}</div>}
@@ -260,10 +334,11 @@ export function ExposureAdmin() {
         </div>
         {v.rows.length === 0
           ? <p className="wex-empty">{status === "pending" ? "Nothing is waiting for review." : "No figures here yet."} Figures arrive from the annual-report
-              extraction (Part 13b, next) and from “Add a figure” below.</p>
+              extraction (see “Extraction from annual reports” below) and from “Add a figure”.</p>
           : <ul className="wex-list">{v.rows.map((f) => <Item key={f.id} f={f} cat={v.catalogue} done={done} />)}</ul>}
         {v.rows.length >= v.limit && <p className="muted">The oldest {v.limit} are shown; review them to see the rest.</p>}
       </section>
+      <Extraction />
       <Add cat={v.catalogue} done={done} />
       <section className="card acct-c wex-defs">
         <details>

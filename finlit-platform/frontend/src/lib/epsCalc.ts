@@ -4,7 +4,31 @@
  *  Every result is a scenario from the inputs given, not a forecast. */
 
 export const MINUS = "−";
-export const LIMITS = { growthMin: -50, growthMax: 100, peMax: 200, yearsMin: 1, yearsMax: 30, peMin: 0 } as const;
+export const LIMITS = { growthMin: -50, growthMax: 100, peMax: 200, yearsMin: 1, yearsMax: 30, peMin: 0,
+  // task #630 (point 7): the largest figure each company field takes, so a result never runs past its card: profit and preference dividends in ₹ crore,
+  // shares in crore, the price in ₹
+  profitMax: 1_000_000, prefMax: 1_000_000, sharesMax: 10_000, priceMax: 1_000_000 } as const;
+
+/** Task #630 (point 2): the one growth check every result uses (PEG, Implied 5Y EPS, the scenarios, the explainer): a number from −50% to 100% a year. */
+export const isGrowthValid = (g: number): boolean => Number.isFinite(g) && g >= LIMITS.growthMin && g <= LIMITS.growthMax;
+export const GROWTH_ERROR = `Growth must be between ${MINUS}${Math.abs(LIMITS.growthMin)}% and ${LIMITS.growthMax}% a year.`;
+
+export type InputErrors = Partial<Record<"np" | "pd" | "sh" | "px", string>>;
+/** Task #630 (points 7 and 12): the company fields' checks, one message per rule; the field and the result card show the same words. */
+export function checkInputs(np: number, pd: number, sh: number, px: number, diluted: boolean): InputErrors {
+  const errs: InputErrors = {};
+  if (!Number.isFinite(np)) errs.np = "Enter net profit as a number (negative for a loss).";
+  else if (Math.abs(np) > LIMITS.profitMax) errs.np = "Net profit must be within ±₹10,00,000 crore.";
+  if (!Number.isFinite(pd) || pd < 0) errs.pd = "Enter preference dividends as 0 or more.";
+  else if (pd > LIMITS.prefMax) errs.pd = "Preference dividends can be at most ₹10,00,000 crore.";
+  if (!Number.isFinite(sh)) errs.sh = `Enter the ${diluted ? "diluted " : ""}weighted average shares in crore.`;
+  else if (sh <= 0) errs.sh = "Shares must be above zero.";
+  else if (sh > LIMITS.sharesMax) errs.sh = "Shares can be at most 10,000 crore.";
+  if (!Number.isFinite(px)) errs.px = "Enter the current share price.";
+  else if (px <= 0) errs.px = "The share price must be above zero.";
+  else if (px > LIMITS.priceMax) errs.px = "The share price can be at most ₹10,00,000.";
+  return errs;
+}
 
 /** "1,23,456.5" or "₹ 2,000" -> number; empty or junk -> NaN. */
 export const parseNum = (s: string) => { const t = s.replace(/[,\s₹%x×]/g, ""); return t === "" || !/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(t) ? NaN : Number(t); };
@@ -50,7 +74,7 @@ export function project(epsNow: number | null, price: number, c: Case, years: nu
 export function checkCase(c: Case, years: number): { ok: boolean; growth?: string; targetPe?: string; years?: string } {
   const r: { ok: boolean; growth?: string; targetPe?: string; years?: string } = { ok: true };
   if (!Number.isFinite(c.growth)) r.growth = "Enter the yearly EPS growth as a number.";
-  else if (c.growth < LIMITS.growthMin || c.growth > LIMITS.growthMax) r.growth = `Growth must be between ${LIMITS.growthMin}% and ${LIMITS.growthMax}% a year.`;
+  else if (!isGrowthValid(c.growth)) r.growth = GROWTH_ERROR;
   if (!Number.isFinite(c.targetPe)) r.targetPe = "Enter the target P/E as a number.";
   else if (c.targetPe <= LIMITS.peMin || c.targetPe > LIMITS.peMax) r.targetPe = `Target P/E must be above 0 and at most ${LIMITS.peMax}.`;
   if (!Number.isInteger(years) || years < LIMITS.yearsMin || years > LIMITS.yearsMax) r.years = `Use a whole number of years from ${LIMITS.yearsMin} to ${LIMITS.yearsMax}.`;
@@ -66,7 +90,8 @@ export function path(epsNow: number, c: Case, years: number): { year: number; ep
 /** PEG = P/E ÷ growth (%). Needs a positive P/E and positive growth; the growth is the one assumed here, not a history. */
 export function peg(peValue: number | null, growthPct: number): { value: number | null; reason?: string } {
   if (peValue == null) return { value: null, reason: "Needs a meaningful P/E." };
-  if (!Number.isFinite(growthPct) || growthPct <= 0) return { value: null, reason: "Needs growth above zero." };
+  if (!isGrowthValid(growthPct)) return { value: null, reason: Number.isFinite(growthPct) ? GROWTH_ERROR : "Enter the yearly EPS growth as a number." };   // task #630: no PEG for 500%
+  if (growthPct <= 0) return { value: null, reason: "Not meaningful: growth is zero or negative." };
   return { value: peValue / growthPct };
 }
 

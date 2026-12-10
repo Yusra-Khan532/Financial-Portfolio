@@ -220,7 +220,7 @@ function WorldSec() {
   const id = (k: string) => `mkt-world-${k}`;
   return (
     <section className="mkt-sec" aria-label="World markets">
-      <div className="mkt-sh"><h2>World markets</h2><Link to="/world/sources">Sources</Link></div>
+      <div className="mkt-sh"><h2>World markets</h2><span className="mkt-sh-links"><Link to="/world/markets">All world markets</Link><Link to="/world/sources">Sources</Link></span></div>
       <div className="lw-tabs" role="tablist" aria-label="World markets views">
         {WTABS.map(([k, l]) => <button key={k} type="button" role="tab" id={id(k) + "-tab"} aria-selected={tab === k} aria-controls={id(k)} tabIndex={tab === k ? 0 : -1}
           onClick={() => setTab(k)}
