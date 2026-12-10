@@ -65,11 +65,39 @@ other feeds, which the local copy does not run). Each file is under 200 KB.
 ## Tests
 
 - Backend: `tests/test_world_screen.py` 19 passed; every `tests/test_world_*.py`, `test_jobs*`, `tests/test_seo.py` and
-  `test_worker_commands_static`: TESTCOUNT_BACKEND; `test_etf -k migration_numbering` passed after merging origin/main.
+  `test_worker_commands_static`: 861 passed, 1 skipped; `test_etf -k migration_numbering` passed after merging origin/main.
 - bandit `-ll -r finlit`: no Medium or High findings.
-- Frontend: `WorldMarkets.test.tsx` 12 passed; vitest over `src/components` (with `ChartZoomCoverage.test.tsx`), `src/pages`, `src/lib` and
-  `src/styles`: TESTCOUNT_FRONTEND; `tsc -b` clean; lint 0 errors, no warnings in the new or changed files; `vite build` passes.
+- Frontend: `WorldMarkets.test.tsx` 13 passed; vitest over `src/components` (with `ChartZoomCoverage.test.tsx`), `src/pages`, `src/lib` and
+  `src/styles`: 639 files, 5830 tests passed; `tsc -b` clean; lint 0 errors, no warnings in the new or changed files; `vite build` passes.
 
 ## Shots
 
-SHOTLIST
+- `crypto-desktop-dark.jpg` (29 KB): the Crypto tab (Coinbase, 24 h, week and month from Yahoo's closes)
+- `crypto-desktop-light.jpg` (30 KB): the Crypto tab (Coinbase, 24 h, week and month from Yahoo's closes)
+- `crypto-phone-dark.jpg` (29 KB): the Crypto tab (Coinbase, 24 h, week and month from Yahoo's closes)
+- `crypto-phone-light.jpg` (30 KB): the Crypto tab (Coinbase, 24 h, week and month from Yahoo's closes)
+- `em-desktop-dark.jpg` (52 KB): the Emerging markets tab (India beside sixteen economies)
+- `em-desktop-light.jpg` (55 KB): the Emerging markets tab (India beside sixteen economies)
+- `em-phone-dark.jpg` (33 KB): the Emerging markets tab (India beside sixteen economies)
+- `em-phone-light.jpg` (34 KB): the Emerging markets tab (India beside sixteen economies)
+- `funds-desktop-dark.jpg` (170 KB): the Funds and ADRs tab and, below it, the ADR table's place
+- `funds-desktop-light.jpg` (172 KB): the Funds and ADRs tab and, below it, the ADR table's place
+- `funds-phone-dark.jpg` (99 KB): the Funds and ADRs tab and, below it, the ADR table's place
+- `funds-phone-light.jpg` (101 KB): the Funds and ADRs tab and, below it, the ADR table's place
+- `gauges-desktop-dark.jpg` (65 KB): the FinLit gauges tab (compact gauge tiles)
+- `gauges-desktop-light.jpg` (66 KB): the FinLit gauges tab (compact gauge tiles)
+- `gauges-phone-dark.jpg` (66 KB): the FinLit gauges tab (compact gauge tiles)
+- `gauges-phone-light.jpg` (66 KB): the FinLit gauges tab (compact gauge tiles)
+- `markets-today-link-desktop.jpg` (104 KB): Markets today's World markets section with "All world markets"
+- `markets-today-link-phone.jpg` (39 KB): Markets today's World markets section with "All world markets"
+- `rates-desktop-dark.jpg` (85 KB): the Rates tab (US, India's 10-year from CCIL, the central banks; the ECB rate's dash with its reason)
+- `rates-desktop-light.jpg` (86 KB): the Rates tab (US, India's 10-year from CCIL, the central banks; the ECB rate's dash with its reason)
+- `rates-phone-dark.jpg` (83 KB): the Rates tab (US, India's 10-year from CCIL, the central banks; the ECB rate's dash with its reason)
+- `rates-phone-light.jpg` (84 KB): the Rates tab (US, India's 10-year from CCIL, the central banks; the ECB rate's dash with its reason)
+- `top-desktop-dark.jpg` (121 KB): the page top: the count line, GIFT Nifty, the Live strip, the tabs, the side column with the globe
+- `top-desktop-light.jpg` (123 KB): the page top: the count line, GIFT Nifty, the Live strip, the tabs, the side column with the globe
+- `top-phone-dark.jpg` (49 KB): the page top: the count line, GIFT Nifty, the Live strip, the tabs, the side column with the globe
+- `top-phone-light.jpg` (49 KB): the page top: the count line, GIFT Nifty, the Live strip, the tabs, the side column with the globe
+
+On 10 Dec 2026 Yahoo Finance answered HTTP 429 to the machine that took the shots, so the local copy's Yahoo tiles show the closes stored on 7 Dec, each with its day, and the Nifty 50 and NSE closes stop at 4 Dec: the GIFT Nifty box therefore shows "No gap to the Nifty 50" with its reason, and the ADR table gives the ADR premium gauge's reason (more than 5 days old) instead of rows. Both are the rules working; the rows themselves are proven by `test_each_adr_beside_its_nse_close_in_rupees` and the page test. GIFT Nifty (NSE IX), bitcoin and ether (Coinbase), the US VIX close (Cboe) and India's 10-year (CCIL) were read live for the shots.
+
