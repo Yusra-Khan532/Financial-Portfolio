@@ -128,9 +128,9 @@ async def entity_view(conn, etype: str, entity: str, factor: Optional[str], wind
         why = ("No snapshot holds this sector yet." if etype == "sector" else
                "No snapshot holds this company: the statistics cover the 35 sectors and the 500 largest companies by market value.")
         return {**base, "snapshot": None, "rows": [], "why": why}
-    q = ("SELECT * FROM factor_betas WHERE snapshot_id = $1 AND entity_type = $2 AND entity = $3"
-         + (" AND factor = $4" if factor else " AND $4::text IS NULL") + (" AND win = $5" if window else " AND $5::int IS NULL") + " ORDER BY win, factor")
-    rows: List[Dict[str, Any]] = [dict(r) for r in await conn.fetch(q, s["snapshot_id"], etype, entity, factor, window)]
+    rows: List[Dict[str, Any]] = [dict(r) for r in await conn.fetch(
+        "SELECT * FROM factor_betas WHERE snapshot_id = $1 AND entity_type = $2 AND entity = $3 AND ($4::text IS NULL OR factor = $4) "
+        "AND ($5::int IS NULL OR win = $5) ORDER BY win, factor", s["snapshot_id"], etype, entity, factor, window)]
     order = {k: i for i, k in enumerate(F.FACTORS)}
     rows.sort(key=lambda r: (r["win"], order.get(r["factor"], 99)))
     return {**base, "snapshot": _snap_json(dict(s)), "rows": [row_json(r, name) for r in rows]}
