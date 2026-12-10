@@ -90,8 +90,11 @@ const NewsJournalPostPage = lazy(() => import("./pages/NewsJournal").then((m) =>
 const WorldSourcesPage = lazy(() => import("./pages/WorldSources").then((m) => ({ default: m.WorldSourcesPage })));   // Global Desk Part 0 (docs/WORLD.md)
 const WorldDriversPage = lazy(() => import("./pages/WorldDrivers").then((m) => ({ default: m.WorldDriversPage })));   // Global Desk Part 9 (docs/WORLD.md, task #580)
 const WorldGaugesPage = lazy(() => import("./pages/WorldGauges").then((m) => ({ default: m.WorldGaugesPage })));   // Global Desk Part 26 (task #581)
+const WorldMarketsPage = lazy(() => import("./pages/WorldMarkets").then((m) => ({ default: m.WorldMarketsPage })));   // Global Desk Part 7 (task #588)
 const WorldMethodologyPage = lazy(() => import("./pages/WorldMethodology").then((m) => ({ default: m.WorldMethodologyPage })));   // Global Desk Part 12 (task #637)
 const WorldCalendarPage = lazy(() => import("./pages/WorldCalendar").then((m) => ({ default: m.WorldCalendarPage })));   // Global Desk Part 8 (docs/WORLD.md, task #582)
+const WorldDeskPage = lazy(() => import("./pages/WorldDesk").then((m) => ({ default: m.WorldDeskPage })));   // Global Desk Part 6 (docs/WORLD.md, task #591)
+const WorldStoryPage = lazy(() => import("./pages/WorldStory").then((m) => ({ default: m.WorldStoryPage })));
 const DocumentsPage = lazy(() => import("./pages/Documents").then((m) => ({ default: m.DocumentsPage })));
 const CompanyTimelinePage = lazy(() => import("./pages/CompanyTimeline").then((m) => ({ default: m.CompanyTimelinePage })));   // task #470
 const AlertsPage = lazy(() => import("./pages/Alerts").then((m) => ({ default: m.AlertsPage })));
@@ -211,11 +214,14 @@ export default function App() {
             <Route path="news" element={<NewsPage />} />
             <Route path="news/journal" element={<NewsJournalPage />} />
             <Route path="news/journal/:slug" element={<NewsJournalPostPage />} />
+            <Route path="world" element={<WorldDeskPage />} />{/* Global Desk Part 6: the desk itself (behind world_desk for members) */}
+            <Route path="world/story/:id" element={<WorldStoryPage />} />{/* Global Desk Part 6: one story (behind world_desk for members) */}
             <Route path="world/sources" element={<WorldSourcesPage />} />{/* Global Desk Part 0: every source the desk reads, the AI note and Report a problem */}
             <Route path="world/drivers" element={<WorldDriversPage />} />{/* Global Desk Part 9: the driver library (behind world_desk for members) */}
             <Route path="world/drivers/:code" element={<WorldDriversPage />} />
             <Route path="world/methodology" element={<WorldMethodologyPage />} />{/* Global Desk Part 12: methodology, lane freshness, the gold set's scores and the corrections log */}
             <Route path="world/gauges" element={<WorldGaugesPage />} />{/* Global Desk Part 26: the gauges FinLit works out, each with its inputs */}
+            <Route path="world/markets" element={<WorldMarketsPage />} />{/* Global Desk Part 7: the world markets screen, public */}
             <Route path="world/calendar" element={<WorldCalendarPage />} />{/* Global Desk Part 8: the economic calendar and world macro tiles (behind world_desk for members) */}
             <Route path="documents" element={<DocumentsPage />} />
             {/* task #470: the Company timeline (filings, news, presentations, their filters and the Sentiment analysis), under Analyse a company */}

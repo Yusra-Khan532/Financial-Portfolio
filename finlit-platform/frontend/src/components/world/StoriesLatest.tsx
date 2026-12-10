@@ -1,7 +1,7 @@
 // Global Desk Part 4 (task #587, docs/WORLD.md): "Stories in the news", the desk's stories on the sources page: one story per event, grouped by
 // FinLit from the official wire and the press (backend finlit/world/cluster.py; data finlit/world/stories_view.py through lib/world.ts). Small on
-// purpose, like WireLatest: Part 6 builds the real desk. Shown only while the desk is open to the reader (the world_desk switch; administrators
-// always, marked "Administrators only" while the switch is off); the route answers 404 to anyone else, so nothing is asked for them.
+// purpose, like WireLatest: the real desk is /world (Part 6, task #591), linked below. Shown only while the desk is open to the reader (the world_desk switch; administrators
+// always, marked "Administrators only" while the switch is off); the route answers 403 desk_closed to anyone else (Part 6), so nothing is asked for them.
 // Each story: the lead headline linked to its publisher (the official release where one anchors the story), the lead's outlet, how many outlets carry
 // it and when it was first reported, FinLit's one-line summary with its label where the AI router gave one, otherwise the line of facts, and how many
 // tip or brokerage-call headlines in it were held back. "Show the reports" lists each outlet's headline, link and time (never an article's text); a
@@ -10,6 +10,7 @@
 // opened; one card open at a time.
 import { useState } from "react";
 import { safeUrl } from "../../lib/safe";
+import { Link } from "react-router";
 import { ImpactCard } from "./ImpactCard";
 import { useWorldStatus, useWorldStories, useWorldStory, type Story, type StoryReport } from "../../lib/world";
 
@@ -92,7 +93,7 @@ export function StoriesLatest() {
         {st.data?.adminOnly && <span className="wd-wire-admin">Administrators only</span>}
       </div>
       <p className="wd-story-line">
-        One story per event, from the official wire and the press, the most widely reported first.
+        One story per event, from the official wire and the press, the most important for India first.
         {d ? ` ${d.totals.mediaItems24h} reports from ${d.totals.outlets24h} outlets in the last day.` : ""}
       </p>
       {q.isLoading ? <div className="skeleton" style={{ height: 200 }} />
@@ -101,6 +102,7 @@ export function StoriesLatest() {
         : <ol className="wd-story-list">{d.stories.map((s) => (
             <StoryRow key={s.id} s={s} open={open === s.id} onToggle={() => setOpen(open === s.id ? null : s.id)}
               impact={impact === s.id} onImpact={() => setImpact(impact === s.id ? null : s.id)} />))}</ol>}
+      <p className="wd-story-more"><Link to="/world">Open the Global Desk</Link> to filter every story by region, market, driver and sector.</p>
       {d?.note && <p className="wd-disc">{d.note}</p>}
     </section>
   );

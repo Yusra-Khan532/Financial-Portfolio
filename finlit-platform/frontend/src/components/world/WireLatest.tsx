@@ -1,6 +1,6 @@
 // Global Desk Part 3 (task #578, docs/WORLD.md): "Latest from official sources", the newest items of the official wire on the sources page. Small on
 // purpose: Part 6 builds the real desk. Shown only while the desk is open to the reader (the world_desk switch; administrators always, marked
-// "Administrators only" while the switch is off); the route answers 404 to anyone else, so nothing is asked for them. Each item: the headline linked to
+// "Administrators only" while the switch is off); the route answers 403 desk_closed to anyone else (Part 6), so nothing is asked for them. Each item: the headline linked to
 // the publisher's own page, the source's name, the time (or the date alone when the publisher gives no time), its kind, and FinLit's one-line summary
 // with its label where the AI router gave one, otherwise the line of facts. Data: lib/world.ts (backend finlit/world/wire_view.py). Styles: wd-wire-*.
 import { safeUrl } from "../../lib/safe";
