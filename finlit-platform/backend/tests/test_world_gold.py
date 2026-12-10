@@ -55,8 +55,8 @@ def test_the_gold_set_has_300_labelled_stories_and_says_who_labelled_them():
         if s.drivers:
             assert s.india, f"{s.id}: a driver applies, so the story is India-relevant by the labelling rules"
     who = gold.labellers(stories)
-    assert set(who["drivers"]) == {"claude-592", "claude-637"} and who["drivers"]["claude-592"] == 188
-    assert who["entities"] == {"claude-637": 217, "claude-569": 83}
+    assert set(who["drivers"]) == {"auto-592", "auto-637"} and who["drivers"]["auto-592"] == 188
+    assert who["entities"] == {"auto-637": 217, "auto-569": 83}
     assert sum(who["india"].values()) == 300
     # every driver of the taxonomy is in the set at least once, and the set reaches well past India-only stories
     assert {x for s in stories for x in s.drivers} == codes

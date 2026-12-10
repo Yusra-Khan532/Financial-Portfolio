@@ -18,7 +18,7 @@ const H: Health = {
     { key: "world_calendar", lane: "Economic calendar", label: "", promise: "daily", freshH: 24, staleH: 30, basis: "", jobs: ["world-calendar"], status: "stale",
       actual: "10 Dec 05:00 IST", lag: null, lagUnit: null, detail: "Nasdaq economic calendar has not given a good read yet (HTTP 403)" }] },
   gold: { version: "2026-12-10.1", taxonomyVersion: "27:c25da8d5", rulesVersion: "2026-12-07.1:48735aa798", stories: 300, drivers: 27, india: 253, withDriver: 188,
-    labellers: { drivers: { "claude-592": 188, "claude-637": 112 }, entities: { "claude-637": 217, "claude-569": 83 }, india: { "claude-637": 300 } },
+    labellers: { drivers: { "auto-592": 188, "auto-637": 112 }, entities: { "auto-637": 217, "auto-569": 83 }, india: { "auto-637": 300 } },
     floors: { drivers: { precision: 0.93, recall: 0.86 }, entities: { precision: 0.93, recall: 0.95 }, india: { precision: 0.96, recall: 0.87 } },
     measured: { on: "2026-12-10", rules: "2026-12-07.1:48735aa798", how: "", drivers: S(173, 9, 22, 0.951, 0.887), entities: S(439, 22, 9, 0.952, 0.98), india: S(227, 4, 26, 0.983, 0.897) },
     live: RUN, runs: [RUN, { ...RUN, id: 1, runAt: "2026-12-09T16:10:00+00:00", below: [] }],
@@ -54,7 +54,7 @@ vi.mock("../../lib/api", async (orig) => {
       if (calls.reject) throw new real.ApiError(422, { status: "invalid", detail: "What changed reads as advice (should buy); describe what happened instead." } as never);
       if (url.includes("/label")) {
         const b = body as { field: string; value: string[] };
-        return { story: { ...BOARD.stories[0], mine: { [b.field]: b.value }, first: { [b.field]: ["us-fed", "broad-dollar"] }, firstBy: { [b.field]: "claude-592" } },
+        return { story: { ...BOARD.stories[0], mine: { [b.field]: b.value }, first: { [b.field]: ["us-fed", "broad-dollar"] }, firstBy: { [b.field]: "auto-592" } },
           done: 0, agreement: H.gold.agreement };
       }
       return H;
@@ -96,7 +96,7 @@ describe("Console > World health (Part 12)", () => {
     expect(within(lab).getByRole("button", { name: "US Federal Reserve" }).getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(within(lab).getByRole("button", { name: "Save drivers" }));
     await waitFor(() => expect(calls.sent).toContainEqual(["POST", "/api/world/admin/gold/g001/label", { field: "drivers", value: ["us-fed"] }]));
-    expect(await within(lab).findByText(/First label \(claude-592\)/)).toBeTruthy();
+    expect(await within(lab).findByText(/First label \(task #592\)/)).toBeTruthy();
     fireEvent.click(within(lab).getByRole("button", { name: "Next not labelled" }));
     expect(within(lab).getByText("Monsoon arrives over Kerala")).toBeTruthy();
   });

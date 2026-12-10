@@ -267,6 +267,8 @@ class JobsConfig:
 
 
 SECTORS_WEIGHT_MB = 450         # measured on a synthetic folder of the real size (docs/SECTORS.md, section 8): the staged job's largest moment was 364 MB (job process + the stage working), 450 leaves a margin for real NSE files having more securities
+BREADTH_WEIGHT_MB = 400        # the sector job's prepare stage (panel memory-mapped + the universe: 268 MB measured, docs/SECTORS.md section 8) plus the counted stocks' prices for two years
+ROTATION_SETS_WEIGHT_MB = 600   # measured on big_fixture.py's real-size folder (2,820 stocks): 459 MB at its peak and 98 s on a busy machine (the industry rotation as the sector job builds it, the four size groups, then 300 one-stock groups at a time); 600 leaves a margin
 FUNDS_GATE = Gate("FUND_LOADS_ENABLED", "ETF and fund loads are switched off: set FUND_LOADS_ENABLED=1 in /opt/finlit/.env.aws and restart", wants="1", default="1", forced=True)
 
 
@@ -293,6 +295,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "world-gdelt": "deadline: no new file and no DOC API call after --max-minutes 5 (limit 10); each request has 15 s, one at a time to a host, at least 1 s apart; per lane (English, translingual) one manifest and at most 4 files a run, newest first, only files from the last 12 hours not counted yet and never one newer than GDELT's manifest names (about 2.5 MB and 4 to 8 MB zipped, streamed to a temporary file and read line by line; measured 0.2 s and 0.3 s of counting a file on 7 Dec 2026); then at most 2 drivers' DOC API timelines (2 calls each, 7 s apart, one 30 s pause after a 429, then the rest wait for the next run); with each new file, the media lane's GDELT articles picked in the same pass (at most 60 English and 30 translingual a file) written as media items (Part 4)",
     "world-gold": "deadline: --max-minutes 2 (limit 5); 300 headlines through the dictionary and the rules held in memory (measured on 10 Dec 2026 with the offline dictionary: 0.1 s to score, plus loading the dictionary), one insert; no outside request at all",
     "ai-canary": "deadline: no new provider after --max-minutes 4 (limit 8); one call per enabled provider with its key and model id (8 rows in the table, so at most 8 calls), each with 30 s; with no key set it records 'no provider configured' in a second",
+    "world-brief": "deadline: the whole run stops after --max-minutes 3 (limit 8; the AI summary is given what is left, less 30 s); no outside request except at most one call per AI provider through the router's brief task; reads FinLit's own tables only (the screen's store, the gauges, flows, the index store, one day's candles, the calendar, the desk's stories and their impact cards); one row upserted; measured peak 161 MB for the whole worker process, 7.1 s (0.34 s for the brief itself)",
     "world-calendar": "deadline: nothing more is asked after --max-minutes 3 (limit 6); each request has 15 s, at least 1 s apart to a host, at most 20 to a host a run, and a Nasdaq day that does not answer ends the Nasdaq step for that run; a release-window run asks one Nasdaq day (one small JSON); the full read asks 15 Nasdaq days, the three meeting pages once a week and the Cleveland Fed file (about 8 MB, of which only the last three months are decoded) once a day",
     "world-news": "deadline: no new source after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host and at least 1 s apart, at most 20 to a host a run; 12 media sources, each only when its own interval has passed (10 minutes for the ten publisher feeds, 30 for Google News, whose 16 searches go one at a time, 6 for Currents when its key is set; at least 15 minutes from 00:00 to 06:00 IST), so a run asks about 10 small feeds (an unchanged one answers 304); then linking (at most 400 items against the in-memory dictionary) and, once a day, the 30-day prune of media items in batches of 5,000",
     "world-cluster": "deadline: no summary is asked after --max-minutes 4 (limit 9); one pass over at most 3,000 unclustered items of the last 72 hours against the open stories' members, in memory (measured on 7 Dec 2026 feeds: about 600 items a day; the headline model embeds 14 headlines in 0.04 s and holds about 130 MB), then at most 6 story summaries through the AI router, each call under the router's own time limit",
@@ -310,6 +313,8 @@ LIMIT_POLICY: Dict[str, str] = {
     "lab-rsi": "deadline: stops starting Dhan calls after --max-minutes 6 (limit 9: the contract wants 3 minutes of room) and builds the grid from what is stored; stocks not reached keep their candles. Budget: about 27 runs a weekday x 210 F&O stocks, about 5,700 candle calls a day (about 6% of the 90,000 daily cap), at most 1 a second through the shared pacer (intraday.slot share=True); the 09:00 run and the runs after the closing pass make no call",
     "lab-candles": "deadline: stops starting Dhan calls after --max-minutes 6 (limit 10) and keeps what it stored; shares not reached go first next run (the fewest stored sessions, then the oldest last bar). Budget: about 210 calls for the first fill (one 89-day call per F&O share), then about 210 a weekday (one per share, the 19:30 run only for shares the 15:55 run missed), at most 1 a second through the shared pacer (intraday.slot share=True), well inside the 90,000 daily cap",
     "lab-oi-flow": "fixed: at most five option-chain calls (one per index), each in the site-wide chain turn of 3.1 s, an index whose turn is more than 15 s away skipped until the next run; about 20 s (limit 4)",
+    "rotation-sets": "fixed: one pass of the rotation engine on the sector job's cached price panel: the industry rotation (the yardstick), four size groups and every stock with a close as its own group, 300 at a time; no provider calls; an unchanged board ends at once",
+    "breadth": "fixed: one pass over the stocks Sector Pulse scans (about 1,300) on the sector job's cached price panel, two years of sessions each, then only the sessions not stored yet are written; no provider calls; an unchanged board ends at once",
     "listing": "fixed: two provider calls for the whole market list; measured about 13 s",
     "lab-scanner": "deadline: no new batch of stocks after --max-minutes 12 (limit 16); what it checked is stored with a 'stopped early after N of M stocks' note; stored candles only; measured 26 s and 229 MB at its peak for 2,300 stocks on one core",
     "alerts-flag": "fixed: one flag in Redis; measured about 4 s",
@@ -476,6 +481,18 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             probe="sectors-view", min_gap_min=60,   # task #192: a live set without the Sectors view gets it added (minutes, same files), in these hours only
             gate=Gate("SECTORS_JOB", "The sector job is switched off by SECTORS_JOB=off in /opt/finlit/.env.aws: Sector Pulse and Rotation keep the last published data. Remove the line (or set it to on) and restart the jobs container to bring back the daily build (docs/JOBS.md section 4b)", wants="on", default="on"),   # on since the owner's decision of 18 Nov 2026; daily since 5 Dec 2026; SECTORS_JOB=off still switches it off
             what="Sector Pulse: the day's prices from FinLit's own store (NSE's end-of-day file and Dhan), then every industry's breadth state, leader flags and ranked stocks, swapped in whole (docs/SECTORS.md)"),
+        # Phase 2 pack 01 (task #632): market breadth for Sector Pulse, counted from the panel the sector job has just cached and the live board's groups, right
+        # after each sector build (probe: the board holds a session the breadth tables do not; prerequisite: never beside a running sector build). A new job:
+        # no existing job's schedule, limit or retries changed. Bulk, so it never runs beside another heavy job; about the sector job's prepare stage in memory.
+        Job("breadth", ("refresh-breadth",), cls="bulk", priority=16, max_runtime_min=30, weight_mb=BREADTH_WEIGHT_MB, stall_min=20, prerequisites=("sectors",),
+            probe="breadth", min_gap_min=30, windows=(W("MORNING", 20),),
+            what="Market breadth on Sector Pulse: how many of the stocks the page scans closed above their simple 20/50/200-day averages, rose or fell, made a new 52-week high or low, each session of the past year and by company size (finlit/breadth_job.py; new sessions only, a stored one is never recounted)"),
+        # Phase 2 pack 02 (task #632): Company size and My stocks on the rotation map. The rotation engine run on four size groups and on every stock as a group
+        # of one, against the Industries view's average group, right after each sector build (probe: the board holds a session the tables do not; prerequisite:
+        # never beside a running sector build). A new job: no existing job's schedule, limit or retries changed.
+        Job("rotation-sets", ("refresh-rotation-sets",), cls="bulk", priority=17, max_runtime_min=45, weight_mb=ROTATION_SETS_WEIGHT_MB, stall_min=30,
+            prerequisites=("sectors",), probe="rotation-sets", min_gap_min=30, windows=(W("MORNING", 25),),
+            what="Sector Rotation map, Company size and My stocks: the rotation engine on four company-size groups and on every NSE stock as its own group, against the average group (finlit/rotation_sets_job.py); the website draws a person's portfolio, watchlist or basket from the stored rows"),
         Job("ingest-flagship", ("ingest", "RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK", "SBIN", "ITC", "LT", "BHARTIARTL", "HINDUNILVR"), cls="bulk",
             priority=15, max_runtime_min=30, weight_mb=300, windows=(W("NIGHT", 144),), sla=Sla("hours", 400), boot=True, resumable=True,
             what="the ten flagship companies first (first start: visitors see them before the long load)"),
@@ -728,6 +745,19 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="Global Desk economic calendar (Part 8): Nasdaq's economic calendar (yesterday and the next 14 days, actual, consensus and prior), the "
                  "Fed, ECB and Bank of Japan meeting dates from their own pages, and the Cleveland Fed's inflation nowcast, into econ_events; "
                  "release-day reads for the figures as they come (world/calendar.py)"),
+        # Global Desk Part 11 (docs/WORLD.md D89-D92, task #641): the India pre-open brief and the evening wrap. Light: FinLit's own tables only and at
+        # most one AI call per provider. Two editions a day, every day (weekends and holidays too, marked as such): from 07:50 IST, after the sector
+        # job's last start (07:30) and before NSE's 09:00 pre-open, and from 20:30 IST, after the flows job's evening run. The probe owes a morning
+        # edition until 15:30 (a busy or restarted server) and an evening one until midnight; an edition already stored is kept.
+        # weight_mb 170: the whole worker process peaked at 161 MB (7.1 s, most of it imports; the brief itself 0.34 s) on a local copy (LIMIT_POLICY).
+        Job("world-brief", ("refresh-world-brief", "--max-minutes", "3"), priority=24, max_runtime_min=8, weight_mb=170,
+            windows=(W("MORNING", 6, not_before=(7, 50)), W("AFTER_CLOSE", 6, not_before=(20, 30))), probe="world-brief", min_gap_min=10,
+            sla=Sla("hours", 14), catchup=False, owns=("world_brief",),
+            what="Global Desk India pre-open brief and evening wrap (Part 11): GIFT Nifty or the overnight India signal, the US close and India's funds "
+                 "and ADRs in New York, Asia, Brent, the FBIL rupee and the US 10-year, the prior session's FPI and DII flows, the night's top stories "
+                 "with how each reaches India and the day's calendar (evening: the Nifty 50 close, breadth and sector medians from FinLit's own "
+                 "stores, what the world did and the next day's calendar), each figure with its source and as-of, into world_briefs; an optional "
+                 "AI-assisted summary through the router's brief task, checked, the template its floor (world/brief.py)"),
         Job("world-entities", ("refresh-world-entities", "--max-minutes", "12"), priority=27, max_runtime_min=18, weight_mb=250, windows=(W("NIGHT", 20),),
             sla=Sla("hours", 30),
             what="Global Desk entity dictionary (Part 2): NSE's company rename files, the entities and aliases rebuilt from FinLit's tables and the curated "

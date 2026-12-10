@@ -262,6 +262,7 @@ export function WorldDeskPage() {
             <p className="wdk-upd">
               {totals?.updatedText && <span className="wdk-upd-t">{totals.updatedText}</span>}
               {totals && <span className="wdk-held-n" title={totals.heldBackText}><b>{totals.heldBack24h}</b> {totals.heldBack24h === 1 ? "tip headline" : "tip headlines"} held back in 24 hours</span>}
+              <Link className="wdk-brief" to="/world/brief">India pre-open brief <span aria-hidden="true">→</span></Link>{/* task #641: Part 11 */}
             </p>
             <div className="wdk-tools">
               <label className="wdk-search"><span className="sr-only">Search the stories</span>

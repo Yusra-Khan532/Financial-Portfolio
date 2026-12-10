@@ -17,6 +17,9 @@ import StressEngine from "../stress/engine";
 import { mountStressLab } from "../stress/stressLab";
 import { skeleton } from "../stress/skeleton";
 import css from "../stress/stresslab.css?inline";
+import p1Css from "../p1/p1.css?inline";
+import assumeCss from "../p1/assume/assume.css?inline";
+import { useFeature } from "../lib/features";
 import { PLAN_FOR_STRESS_LAB } from "../lib/planGates";
 
 const BASE = "/research/stress-lab";
@@ -53,6 +56,7 @@ export function StressLabPage() {
   const withRaw = (sp.get("with") || "").toUpperCase().replace(/[^A-Z0-9&._-]/g, "").slice(0, 24) || null;   // "Stress test" in Peer Compare opens with the two companies picked there
   const withSym = withRaw && withRaw !== sym ? withRaw : null;   // ?with= the same company would set it against itself
   const silver = has(PLAN_FOR_STRESS_LAB), gold = has("gold");
+  const assumeOn = useFeature("p1_assume");   // task #621, pack 05: "What this number assumes" under the result (off: the page exactly as before)
   // "Being prepared" (503) means the server is building this company's page right now: check again by itself every 20 seconds for about five minutes, so it appears without a reload
   const q = useQuery<any, ApiError>({ queryKey: ["stress", sym], queryFn: () => page(sym), enabled: silver && !!sym, retry: false, staleTime: 300_000,
     refetchInterval: (query) => (query.state.error?.status === 503 && query.state.errorUpdateCount < PREPARE_CHECKS ? 20_000 : false) });
@@ -96,7 +100,7 @@ export function StressLabPage() {
     let h: { destroy: () => void } | null = null;
     const root = el.shadowRoot ?? el.attachShadow({ mode: "open" });
     try {
-      root.innerHTML = `<style>${css}</style>` + skeleton(data.plan === "gold" ? "gold" : "silver", data.disclaimer, data.model, data.as_of, { fxSource: data.today_inputs?.usdinr_source, statement: data.company?.statement });
+      root.innerHTML = `<style>${css}${assumeOn ? p1Css + assumeCss : ""}</style>` + skeleton(data.plan === "gold" ? "gold" : "silver", data.disclaimer, data.model, data.as_of, { fxSource: data.today_inputs?.usdinr_source, statement: data.company?.statement });
       const d = JSON.parse(JSON.stringify(data));                          // the page script adds fields to its data: keep the cached copy clean
       const peer = peerData && gold ? { company: JSON.parse(JSON.stringify(peerData.company)), scenarios: peerData.scenarios, history: peerData.history, same_quarter: peerData.company.base_end === data.company.base_end, picked: !picked } : null;
       if (peer && Array.isArray(d.history)) {   // the second company's falls, matched to the same episode (not to the row's position)
@@ -106,6 +110,7 @@ export function StressLabPage() {
       h = mountStressLab(root, StressEngine, d, {
         view: peer && wantPeer ? "compare" : "single", peer, peerStatus, peerReason, logoUrl: (s: string) => logoRef.current?.get(String(s).toUpperCase()) ?? "",
         search: (t: string) => searchCovered(t, [sym, ...(peerSym ? [peerSym] : [])]), onCompany: (s: string) => nav(`${BASE}/${s}`), onClose: () => nav(BASE), onPeer: (s: string) => pickRef.current(s), requestPeer: () => setWantPeer(true),
+        assume: assumeOn,
         onUpgrade: () => upgradeRef.current("gold", "Stress Lab's other scenarios, your own shocks and Compare two are part of Gold."), upgradeUrl: "/plans",
       });
     } catch (e) {   // the data arrived but the page could not be drawn from it: say so in words (never "being prepared", never a blank body) and log it
@@ -116,7 +121,7 @@ export function StressLabPage() {
       return;
     }
     return () => { h?.destroy(); root.innerHTML = ""; };
-  }, [data, peerData, wantPeer, picked, gold, sym, nav, !!logos, peerStatus, peerReason, peerSym]);
+  }, [data, peerData, wantPeer, picked, gold, sym, nav, !!logos, peerStatus, peerReason, peerSym, assumeOn]);
 
   // What the reader sees comes only from the status and fixed words: a not-covered company says why in the server's own plain words; every other server fault is "being prepared"
   // (the real reason is in the server log, never on the page). A page whose data arrived but could not be drawn says exactly that, with a reload: the body is never blank.

@@ -20,7 +20,7 @@ vi.mock("../components/SearchFilters", () => ({
 }));
 vi.mock("../lib/api", async (orig) => ({
   ...(await orig<typeof import("../lib/api")>()),
-  apiGet: async (path: string) => { const s = decodeURIComponent(path.split("/").pop()!); st.asked.push(s); return { symbol: s, name: s === "RELIANCE" ? "Reliance Industries Ltd" : s + " Ltd", sector: "Oil & Gas", price: 1380, priceAsOf: "2026-12-03", marketCap: 1867000, shares: { diluted: 1353, implied: 1353 }, netDebt: { value: 117000, period: "FY26" } }; },
+  apiGet: async (path: string) => { const s = decodeURIComponent(path.split("/").pop()!); if (path.startsWith("/api/dcf/company/")) st.asked.push(s); /* the company requests only, not the page's switches (task #621) */ return { symbol: s, name: s === "RELIANCE" ? "Reliance Industries Ltd" : s + " Ltd", sector: "Oil & Gas", price: 1380, priceAsOf: "2026-12-03", marketCap: 1867000, shares: { diluted: 1353, implied: 1353 }, netDebt: { value: 117000, period: "FY26" } }; },
   useSection: () => ({ data: null, isFetching: false }),
 }));
 import { ReverseValuationPage } from "./ReverseValuation";
