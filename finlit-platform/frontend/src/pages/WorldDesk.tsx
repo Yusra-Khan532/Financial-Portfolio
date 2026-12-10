@@ -16,7 +16,7 @@ import { useDocTitle } from "../lib/title";
 import { watch } from "../lib/watchlist";
 import { useWorldStatus, useWorldWire, type WireItem } from "../lib/world";
 import {
-  AI_NOTE, DESK_LINE, DISCLAIMER, HOURS, LIST_KEYS, MEDIA_NOTE, activeCount, ago, apiQuery, deskKey, listOf, toggle, useDeskCounts, useDeskStories,
+  AI_NOTE, DESK_HEAD, DESK_LINE, DISCLAIMER, HOURS, LIST_KEYS, MEDIA_NOTE, activeCount, ago, apiQuery, deskKey, listOf, toggle, useDeskCounts, useDeskStories,
   type DeskCounts, type DeskStory, type ListKey,
 } from "../lib/worldDesk";
 import "../styles/world-desk.css";
@@ -246,7 +246,7 @@ export function WorldDeskPage() {
 
   return (
     <div className={`wrap wdk${sheet ? " wdk-sheet-on" : ""}`}>
-      <PageHeader plan="free" title="Global Desk" eyebrow="World news, ranked for India" description={DESK_LINE}
+      <PageHeader plan="free" title="Global Desk" eyebrow="World news, ranked for India" description={DESK_HEAD}
         links={["/world/sources", "/world/drivers", "/world/calendar"]} learn={false} />
       {status.data?.adminOnly && <p className="wdk-admin" role="note">Administrators only: members see the desk once the Global Desk switch is on (Console › Data health › Feature switches).</p>}
       {status.isLoading || (open && list.isLoading && !closed) ? <div className="skeleton" style={{ height: 420 }} />

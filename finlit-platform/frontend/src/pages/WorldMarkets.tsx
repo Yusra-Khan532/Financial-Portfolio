@@ -25,6 +25,7 @@ import "../styles/world.css";
 import "../styles/world-markets.css";
 
 export const MARKETS_LINE = "World indices, US futures, GIFT Nifty, currencies, rates, commodities, crypto and the US VIX on one screen. Each figure names its source, its delay and the time it is for, with a line on how that market reaches India.";
+export const MARKETS_HEAD = "World indices, US futures, currencies, rates, commodities and crypto, sourced.";   // task #631: the header's line, two lines on a phone; the full sentence above stays the page's search description
 const EXTRA_TABS = [{ id: "gauges", label: "FinLit gauges", line: "Gauges FinLit works out itself from the prices on this screen and other public sources" },
   { id: "em", label: "Emerging markets", line: "India beside sixteen other emerging economies: their main index and the World Bank's yearly figures" }];
 const WORD = { up: "Up", down: "Down", flat: "Flat" } as const;
@@ -43,7 +44,7 @@ export function WorldMarketsPage() {
   const d = q.data;
   return (
     <div className="wrap wd wmk">
-      <PageHeader plan="free" title="World markets" art="macro" description={MARKETS_LINE} links={["/markets", "/world/gauges", "/world/sources"]} learn={false} />
+      <PageHeader plan="free" title="World markets" art="macro" description={MARKETS_HEAD} links={["/markets", "/world/gauges", "/world/sources"]} learn={false} />
       {q.isLoading ? <div className="skeleton" style={{ height: 420 }} />
         : q.isError || !d ? <div className="formerr" role="alert">The world markets could not be loaded. Please try again shortly.</div>
         : (
