@@ -61,6 +61,7 @@ type Cell = { key: string; ids: string[]; size: string };
 export function cellsOf(blocks: readonly WidgetPref[]): Cell[] {
   const on = new Set(blocks.map((b) => b.id)), out: Cell[] = [], done = new Set<string>();
   const has = (set: readonly string[]) => set.filter((id) => on.has(id));
+  const filingsFull = blocks.some((b) => b.id === "filings" && b.size === "full");
   for (const b of blocks) {
     if (done.has(b.id)) continue;
     const set = ([GLANCE, WATCH, STACK, PAIR] as readonly (readonly string[])[]).find((x) => x.includes(b.id));
@@ -68,7 +69,10 @@ export function cellsOf(blocks: readonly WidgetPref[]): Cell[] {
     const ids = has(set); ids.forEach((id) => done.add(id));
     if (set === GLANCE) out.push({ key: "glance", ids, size: "full" });
     else if (set === WATCH) out.push({ key: "watch", ids, size: "full" });
-    else if (set === STACK) out.push({ key: ids.length > 1 ? "stack" : ids[0], ids, size: on.has("filings") ? "half" : "full" });
+    // task #609: with "Filings and news" on the full row (its default since), Results today and IPO open now sit side by side, two halves of one row,
+    // instead of one stack beside nothing; beside a half-width Filings (a member's own choice) they stay the stack, as before
+    else if (set === STACK && ids.length > 1 && filingsFull) ids.forEach((id) => out.push({ key: id, ids: [id], size: "half" }));
+    else if (set === STACK) out.push({ key: ids.length > 1 ? "stack" : ids[0], ids, size: on.has("filings") && !filingsFull ? "half" : "full" });
     else ids.forEach((id) => out.push({ key: id, ids: [id], size: ids.length > 1 ? "half" : "full" }));   // FII / DII flows beside Global markets
   }
   return out;
