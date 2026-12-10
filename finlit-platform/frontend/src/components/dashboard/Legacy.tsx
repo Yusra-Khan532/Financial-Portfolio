@@ -13,6 +13,8 @@ import { DEMO } from "../../lib/demo";
 import { Icon } from "../../lib/icons";
 import { MINUS, cr, nf } from "../../lib/format";
 import { CoLogo } from "../CoLogo";
+import { useExpanded } from "./dx";
+import { QuarterWide } from "./QuarterWide604";
 
 const sgn = (v: number | null | undefined, d = 1) => (v == null ? "—" : (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(v, d) + "%");
 const tone = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "up" : "down");
@@ -59,7 +61,9 @@ function ResultRow({ symbol, name }: { symbol: string; name: string | null }) {
   );
 }
 export function Results({ symbols, names }: { symbols: string[]; names: Map<string, string | null> }) {
+  const expanded = useExpanded();
   if (!symbols.length) return <><Empty icon="notes" title="Pick stocks to follow" text="Your watchlist's newest quarterly results appear here, compared with last quarter and last year." to="/watchlist" cta="Build a watchlist" /><p className="rcs-all"><Link to="/results?view=companies">See all quarter results <Icon name="arrow" /></Link></p></>;
+  if (expanded) return <QuarterWide symbols={symbols} names={names} />;   // task #604: the expanded view as the team's picture
   return <>
     <div className="dx-tw"><table className="dx-t dx-rt">
       <caption className="dx-sr">The newest quarter of the companies you follow</caption>
