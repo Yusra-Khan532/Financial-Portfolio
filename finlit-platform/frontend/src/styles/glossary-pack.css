@@ -15,7 +15,7 @@
 .gp-links a:hover { border-color: var(--sp-info); }
 .gp-search { display: flex; align-items: center; gap: 10px; margin: 18px 0 14px; height: 48px; padding: 0 12px 0 16px; border: 1px solid var(--sp-line); border-radius: var(--r-ctl); background: var(--gp-row); }
 .gp-search:focus-within { border-color: var(--sp-info); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sp-info) 18%, transparent); }
-.gp-search svg { width: 16px; height: 16px; color: var(--sp-faint); flex: none; }
+.gp-search svg { width: 16px; height: 16px; --flic-w: 1.5px; color: var(--sp-faint); flex: none; }
 .gp-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--sp-ink); font: 400 var(--fs-16) var(--sans); }
 .gp-search input::-webkit-search-cancel-button { cursor: pointer; }
 .gp-search kbd { flex: none; padding: 2px 8px; border: 1px solid var(--sp-line); border-radius: var(--r-ctl); font: 600 var(--fs-12) var(--sans); color: var(--sp-mute); background: var(--sp-panel); }

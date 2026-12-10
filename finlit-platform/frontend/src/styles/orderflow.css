@@ -91,7 +91,7 @@
 
 .oflow-top-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .oflow-side { display: flex; align-items: center; gap: 6px; margin: 14px 0 8px; font: var(--ui-fw-medium) var(--ui-fs-h3)/1.3 var(--font-serif); }
-.oflow-side svg { width: 18px; height: 18px; }
+.oflow-side svg { width: 20px; height: 20px; --flic-w: 1.6px; }
 .oflow-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .oflow-card { display: flex; flex-direction: column; gap: 8px; padding: 14px; transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .oflow-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px color-mix(in srgb, var(--text) 10%, transparent); }
@@ -307,7 +307,7 @@ a.oflow-tab:hover:not([aria-current]) { background: color-mix(in srgb, var(--gol
 .oflow-bu-top { display: flex; justify-content: space-between; align-items: center; }
 .oflow-bu-ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--r-ctl); }
 .oflow-bu-t.gain .oflow-bu-ic { color: var(--gain); background: var(--gain-soft); } .oflow-bu-t.loss .oflow-bu-ic { color: var(--loss); background: var(--loss-soft); }
-.oflow-bu-ic svg { width: 20px; height: 20px; }
+.oflow-bu-ic svg { width: 20px; height: 20px; --flic-w: 1.6px; }
 .oflow-bu-n { font-size: var(--fs-40); }
 .oflow-ring { width: 56px; height: 56px; }
 .oflow-ring-bg { fill: none; stroke: color-mix(in srgb, var(--text) 10%, transparent); stroke-width: 6; }

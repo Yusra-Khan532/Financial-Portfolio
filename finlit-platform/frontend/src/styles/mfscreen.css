@@ -7,7 +7,7 @@
 .mfs-pl { display: block; margin: 0 0 8px; font: 600 var(--fs-13) var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .mfs-prow { display: flex; flex-wrap: wrap; gap: 8px; }
 .mfs-preset { min-height: 36px; padding: 0 14px; font: 600 var(--fs-13) var(--sans); }
-.mfs-preset:disabled { opacity: .5; cursor: not-allowed; } .mfs-preset .ico { width: 13px; height: 13px; margin-left: 2px; }
+.mfs-preset:disabled { opacity: .5; cursor: not-allowed; } .mfs-preset .ico { width: 16px; height: 16px; --flic-w: 1.5px; margin-left: 2px; }
 .mfs-saved { display: inline-flex; align-items: center; gap: 2px; } .mfs-x { border: 0; background: none; color: var(--faint); font-size: var(--fs-18); line-height: 1; padding: 0 6px; cursor: pointer; } .mfs-x:hover { color: var(--text); }
 .mfs-presets > p:last-child { margin: 8px 0 0; }
 
@@ -18,7 +18,7 @@
 .mfs-side.is-shut { padding: 10px; overflow: visible; max-height: none; background: transparent; border-style: dashed; box-shadow: none; }
 .mfs-showf { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 38px; padding: 0 12px; border-radius: var(--r-ctl); border: 1px solid var(--gold); background: var(--gold-soft); color: var(--text); font: 600 var(--fs-13) var(--sans); cursor: pointer; transition: background-color .16s ease, border-color .16s ease; }
 .mfs-showf:hover { background: var(--s2); } .mfs-showf:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.mfs-showf .ico { width: 16px; height: 16px; color: var(--gold); }
+.mfs-showf .ico { width: 16px; height: 16px; --flic-w: 1.5px; color: var(--gold); }
 .mfs-showf b { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--ui-r-pill); background: var(--gold); color: var(--on-gold); font: var(--ui-fw-medium) var(--fs-12)/20px var(--sans); text-align: center; }
 .mfs-side-body { animation: mfs-in .16s ease; }
 @keyframes mfs-in { from { opacity: 0; } to { opacity: 1; } }
@@ -69,7 +69,7 @@
 .mfs-soon li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 10px 12px; border: 1px dashed var(--border-strong); border-radius: var(--r-ctl); color: var(--muted); }
 .mfs-soon b { color: var(--text); font-size: var(--fs-14); font-weight: 600; } .mfs-soon small { display: block; font-size: var(--fs-13); line-height: 1.45; margin-top: 2px; }
 .mfs-route { color: var(--faint); }
-.mfs-lock { color: var(--faint); } .mfs-lock .ico { width: 18px; height: 18px; }
+.mfs-lock { color: var(--faint); } .mfs-lock .ico { width: 20px; height: 20px; --flic-w: 1.6px; }
 .mfs-soon-n { font: 600 var(--fs-12) var(--mono); color: var(--faint); }
 
 /* ---- the numeric filter: histogram, slider, boxes, chips, coverage */
@@ -124,7 +124,7 @@
 /* ---- graphics */
 .mfs-glance-h { margin: 0 0 8px; }
 .mfs-gl-t { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 0; color: var(--text); font: 600 var(--fs-16) var(--serif, Georgia, serif); cursor: pointer; }
-.mfs-gl-t .ico { width: 17px; height: 17px; color: var(--gold); } .mfs-gl-t .mfs-chev { color: var(--muted); font: 600 var(--fs-16) var(--mono); }
+.mfs-gl-t .ico { width: 16px; height: 16px; --flic-w: 1.5px; color: var(--gold); } .mfs-gl-t .mfs-chev { color: var(--muted); font: 600 var(--fs-16) var(--mono); }
 .mfs-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; margin: 0 0 18px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); }
 .mfs-glance h3 { margin: 0 0 6px; font: var(--ui-fw-semibold) var(--ui-fs-h3)/var(--lh-16) var(--font-sans); } .mfs-glance p { margin: 0 0 8px; font-size: var(--fs-13); }
 @media (max-width: 900px) { .mfs-glance { grid-template-columns: minmax(0, 1fr); } }
@@ -140,7 +140,7 @@
 .mfs-side .mfs-flows { margin-top: 4px; }
 
 .mfs-demo { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 10px 14px; border: 1px dashed var(--gold); border-radius: var(--r-ctl); background: var(--gold-soft); font-size: var(--fs-13); line-height: 1.45; }
-.mfs-demo .ico { width: 16px; height: 16px; flex: none; margin-top: 2px; }
+.mfs-demo .ico { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; margin-top: 2px; }
 
 @media (max-width: 640px) {
   .mfs-presets { padding: 12px; }
@@ -233,7 +233,7 @@
 .mfs-sc-row.is-set .mfs-sc-say b { color: var(--text); }
 .mfs-sc-err { margin: 0; color: var(--dn); font-size: var(--fs-13); }
 .mfs-sc .mfs-box[aria-invalid="true"], .mfs-sc-sel[aria-invalid="true"] { border-color: var(--dn); }
-.mfs-sc-lock svg { width: 14px; height: 14px; vertical-align: -2px; color: var(--gold); }
+.mfs-sc-lock svg { width: 16px; height: 16px; --flic-w: 1.5px; vertical-align: -2px; color: var(--gold); }
 
 /* task #350: the results table: numbers centred under their headings, a line between columns, the Fund column 290px and pinned on the left, the table
    never squeezed below 1080px (it scrolls sideways instead), at most 680px tall with its header pinned, a 10px scrollbar and a 36px fade at the right edge

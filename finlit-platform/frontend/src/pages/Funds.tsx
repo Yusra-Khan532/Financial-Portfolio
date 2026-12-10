@@ -35,6 +35,7 @@ import "../styles/task376.css";   // task #376: How to read this table as a drop
 import { useFundWishlist, useWishRows, WISH_MAX } from "../lib/fundWishlist";   // task #375: the Wishlist tab and the star on each scheme
 import "../styles/task375.css";
 import "../styles/task468.css";   // task #468: the six figures as one Fund Market Overview panel
+import "../styles/mfaudit624c.css";   // task #624 part 3: the audit's P3 items (after task468.css, whose rules it adjusts)
 import "../styles/task481.css";   // task #481: an empty list keeps its card and column names
 import { capFirst } from "../lib/dots";
 import { scrollToUnderBars } from "../lib/keepPlace";   // task #624 (MF-16): a new page of the list opens at the table, not the page top
@@ -275,7 +276,7 @@ export function FundListPage() {
           <div className="seg" role="group" aria-label="Which schemes to show">
             <button aria-pressed={!ready && !wishing} onClick={() => set({ view: "" })}>Chosen categories</button>
             <button aria-pressed={ready} onClick={() => set({ view: "ready" })}>Ready list ({hot.data?.items.length ?? 100})</button>
-            <button aria-pressed={wishing} onClick={() => set({ view: "wish" })}><svg className="mf-wish-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" /></svg>Wishlist{wish.signedIn ? ` (${wish.codes.length})` : ""}</button>
+            <button aria-pressed={wishing} onClick={() => set({ view: "wish" })}><Icon name="star" inline className="mf-wish-ic" />Wishlist{wish.signedIn ? ` (${wish.codes.length})` : ""}</button>
           </div>
           <p className={"mf-count" + (overview ? " mf-count468" : "")} role="status" aria-live="polite">{/* task #468: while the overview panel shows, its header carries this line; it stays here for screen readers */}
             {wishing ? (!wish.signedIn ? "Your wishlist: the mutual funds and ETFs you keep, for a signed-in member." : wish.loading ? "Loading your wishlist…"

@@ -13,7 +13,7 @@ section.ph.card { padding: 14px 18px 16px; }
 .ph-back { font: 600 var(--fs-13) var(--sans); color: var(--muted); } .ph-back a { color: var(--gold); text-underline-offset: 3px; }
 .ph-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .ph-plan { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px 0 8px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong); background: var(--s2); color: var(--muted); font: 700 var(--fs-12) var(--sans); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
-.ph-plan svg { width: 13px; height: 13px; flex: none; }
+.ph-plan svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 .ph-plan.gold { background: var(--gold-soft); border-color: color-mix(in srgb, var(--gold) 55%, transparent); color: var(--gold); }
 .ph-eyebrow { font: 700 var(--fs-12) var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .ph-titlerow { align-self: stretch; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 14px; } .ph-titlerow > :is(.ph-title, .ph-tline) { flex: 1 1 260px; min-width: 0; }
@@ -29,17 +29,21 @@ section.ph.card { padding: 14px 18px 16px; }
 .ph-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 2px; }
 .ph-learn, .ph-qbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: var(--ui-r-pill); border: 1px solid var(--border-strong); background: var(--s1); color: var(--text); font: 600 var(--fs-14) var(--sans); text-decoration: none; cursor: pointer; transition: border-color .15s, background .15s; }
 .ph-learn:hover, .ph-qbtn:hover { border-color: var(--gold); background: var(--s2); }
-.ph-lk svg, .ph-learn svg, .ph-qbtn svg { width: 15px; height: 15px; flex: none; }
+.ph-lk svg, .ph-learn svg, .ph-qbtn svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; }
 /* Task #310: the quick links ("Fund Screener →") are the shared second button, ui-btn ui-btn--secondary ui-btn--sm (components/ui), all alike; the gold pill for the
    "primary" one is gone (gold means Prism and the Gold plan). */
-.ph-learn { background: transparent; color: var(--muted); } .ph-learn:hover { color: var(--text); }
+/* Task #624 (MF-18): "Learn more" is the same button as the quick links beside it (ui-btn--secondary ui-btn--sm: 12px corners, the card fill, full-strength
+   text, the small height), with its (i) kept; it was a muted pill, a third style in one row. */
+.ph-learn { min-height: var(--ui-ctl-h-sm); border-radius: var(--r-ctl); font-size: var(--fs-13); background: var(--s1); color: var(--text); }
+.ph-learn:hover { color: var(--text); background: var(--s2); border-color: var(--border-strong); }
+@media (max-width: 860px) { :root .ph-learn { min-height: var(--ui-ctl-h); } }   /* the same 44px tap height as the quick links (ui.css) */
 /* "Raise a Query" (components/PageFeedback.tsx): the same button as the others, with a gold edge so it is easy to find */
 .ph-qbtn { border-color: var(--gold); }
 .ph-side { display: flex; flex-direction: column; align-items: stretch; gap: 14px; width: min(340px, 36vw); min-width: 0; }
 .ph-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
 .ph-stat { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px; border-radius: var(--r-ctl); border: 1px solid var(--border); background: var(--s2); }
 .ph-si { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); color: var(--gold); }
-.ph-si svg { width: 16px; height: 16px; }
+.ph-si svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .ph-sv { min-width: 0; display: grid; } .ph-sv b { font: 600 var(--fs-18)/1.15 var(--sans); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .ph-sv small { color: var(--muted); font-size: var(--fs-12); }
 .ph-art-box { color: var(--faint); display: flex; justify-content: center; }
 .ph-art { width: 100%; max-width: 250px; height: auto; max-height: 140px; }

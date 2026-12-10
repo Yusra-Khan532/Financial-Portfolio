@@ -7,6 +7,7 @@ import { useAuth } from "../lib/auth";
 import { PrismTag, Ret } from "./parts";
 import type { Move, Prism } from "./types";
 import { dateFormat } from "../lib/format";
+import { Icon } from "../lib/icons";
 
 type Prefs = Record<"new" | "added" | "reduced" | "exited", boolean>;
 export type FollowState = { follows: string[]; prefs: Prefs; feed: { title: string; body: string; link: string; at: string }[]; note: string };
@@ -27,7 +28,7 @@ export function useFollows() {
   return { state: q.data, signedIn: !!user, following: (k: string) => !!q.data?.follows.includes(k), toggle: (key: string, on: boolean) => toggle.mutate({ key, on }), setPrefs: (p: Prefs) => prefs.mutate(p) };
 }
 
-const bell = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>;
+const bell = <Icon name="bell" size={16} />;
 
 export function FollowButton({ k, name, f }: { k: string; name: string; f: ReturnType<typeof useFollows> }) {
   if (!f.signedIn) return null;

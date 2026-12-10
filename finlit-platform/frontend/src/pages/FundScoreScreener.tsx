@@ -19,7 +19,7 @@ import {
 } from "../lib/mfScoreUp";
 import { HScroll } from "../components/HScroll";
 import { CheckRow, ChipRow, FgxFocus, FilterGroup, QuickRow, RangeRow, SearchBox } from "../components/screener/FilterGroup";
-import { KpiStrip, TitleCard, Toolbar } from "../components/screener/PageParts";
+import { KpiStrip, SortMenu, TitleCard, Toolbar } from "../components/screener/PageParts";
 import { PageHeader } from "../components/PageHeader";
 import "../styles/fgx.css";
 import "../styles/scorescreen.css";
@@ -156,15 +156,15 @@ function Screener() {
         <KpiStrip items={[
           { icon: "layers", label: "Mutual funds found", value: list.data ? total.toLocaleString("en-IN") : "…", why: "Every scored fund that matches the filters" },
           ...(facets.data ? [{ icon: "building" as const, label: "Categories", value: String(cats.length), why: "Categories that have a scored fund in the chosen plan" }] : []),
-          ...(list.data?.runDate ? [{ icon: "layers" as const, label: "Scores worked out", value: fmtDate(list.data.runDate) }] : []),
+          ...(list.data?.runDate ? [{ icon: "calendar" as const, label: "Scores worked out", value: fmtDate(list.data.runDate) }] : []),   // task #624 MF-25: its own icon (was the "funds found" one)
         ]} active={filterCount} filtersOpen={filtersOpen} onFilters={() => (narrow() ? setDrawer(true) : setCollapsed((c) => !c))} />
         <Toolbar q={q.q} setQ={(v) => set({ q: v })} searchLabel="Search in results by fund name" buttons={[
           { id: "category", label: "Category", active: q.subs.length, onClick: () => showPanel("category") },
           { id: "plan", label: "Plan", active: q.plan !== "all" ? 1 : 0, onClick: () => showPanel("plan") },
           { id: "scores", label: "Score filters", active: nz(q.min, q.max) + PARTS.reduce((n, k) => n + nz(q[k][0], q[k][1]), 0), onClick: () => showPanel("score") }]}
-          sort={<label className="fgx-sort"><span className="sr-only">Sort by</span><select aria-label="Sort by" value={sortVal} onChange={(e) => { const [k, d] = e.target.value.split(":"); set({ sort: k, dir: d as "asc" | "desc" }); }}>
-            {!SORTS.some(([k, d]) => `${k}:${d}` === sortVal) && <option value={sortVal}>Sorted by column</option>}
-            {SORTS.map(([k, d, l]) => <option key={k + d} value={`${k}:${d}`}>Sort by {l}</option>)}</select></label>} />
+          // task #624 MF-31: the screeners' one Sort control (SortMenu, as /funds/screener), not a native select; a column heading's own order shows
+          // as "the column picked in the table"
+          sort={<SortMenu value={sortVal} options={SORTS.map(([k, d, l]) => ({ v: `${k}:${d}`, label: l }))} onPick={(v) => { const [k, d] = v.split(":"); set({ sort: k, dir: d as "asc" | "desc" }); }} />} />
         <div className={"fgx-fl sx" + (drawer ? " sx-open" : "") + (collapsed ? " fgx-collapsed" : "")}>
           {drawer && <div className="sx-back" onClick={() => setDrawer(false)} aria-hidden="true" />}
           <aside className="card mf-card sx-side fgx-side" aria-label="Filters" hidden={collapsed && !drawer}>
@@ -174,9 +174,8 @@ function Screener() {
               <FilterGroup id="quick" title="Quick views" defaultOpen active={view ? 1 : 0} hint="Ready-made combinations of the four parts only.">
                 {VIEWS.map((v) => <QuickRow key={v.id} label={v.label} title={v.say} on={view === v.id} onClick={() => setSp(queryToParams(view === v.id ? { ...emptyQuery(), plan: q.plan } : { ...emptyQuery(), plan: q.plan, ...v.set, view: v.id }))} />)}
               </FilterGroup>
-              <FilterGroup id="search" title="Search fund" defaultOpen active={nz(q.q)}>
-                <SearchBox value={q.q} onChange={(v) => set({ q: v })} placeholder="Part of a fund name" label="Fund name" />
-              </FilterGroup>
+              {/* task #624 MF-27: no second "Search fund" box here; the toolbar's search above the table is the one search, and its Category and Plan
+                  buttons open those groups of this panel */}
               <FilterGroup id="plan" title="Plan" defaultOpen active={q.plan !== "all" ? 1 : 0}>
                 <div role="group" aria-label="Plan" style={{ display: "grid", gap: 8 }}>{PLANS.map(([v, l]) => <QuickRow key={v} label={l} on={q.plan === v} onClick={() => set({ plan: v })} />)}</div>
               </FilterGroup>
@@ -226,7 +225,7 @@ function Screener() {
                   <td>{it.categoryLabel}</td><td>{it.plan}</td>
                   <td className="num">{it.aumCr == null ? "—" : nf(it.aumCr, 0)}</td><td className="num">{it.ageYears == null ? "—" : it.ageYears.toFixed(1)}</td><td className="num">{it.ter == null ? "—" : it.ter.toFixed(2)}</td>
                   <td className="num">{it.r1y == null ? "—" : nf(it.r1y, 1)}</td><td className="num">{it.r3y == null ? "—" : nf(it.r3y, 1)}</td><td className="num">{it.r5y == null ? "—" : nf(it.r5y, 1)}</td>
-                  <td className="fgx-go"><Link to={link(it)} aria-label={`Open ${it.name}`} tabIndex={-1}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></Link></td>
+                  <td className="fgx-go"><Link to={link(it)} aria-label={`Open ${it.name}`} tabIndex={-1}><Icon name="chevronRight" size={16} /></Link></td>
                 </tr>))}
                 {list.data && list.data.items.length === 0 && <tr><td colSpan={17} className="faint">No scored fund matches these filters.</td></tr>}
               </tbody></table></HScroll>

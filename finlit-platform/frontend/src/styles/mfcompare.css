@@ -45,12 +45,12 @@
 .h2h-card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 2px; align-items: center; text-align: left; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); color: var(--text); font: inherit; cursor: pointer; min-width: 0; transition: border-color .15s, background-color .15s, box-shadow .15s, transform .15s; }
 .h2h-card:hover { border-color: var(--gold); transform: translateY(-1px); }
 .h2h-ico { grid-row: 1 / span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-ctl); background: var(--s3); color: var(--muted); transition: background-color .15s, color .15s; }
-.h2h-ico svg { width: 20px; height: 20px; }
+.h2h-ico svg { width: 20px; height: 20px; --flic-w: 1.6px; }
 .h2h-ct { font-weight: 700; font-size: var(--fs-16); align-self: end; }
 .h2h-card small { color: var(--muted); font-size: var(--fs-13); align-self: start; }
 .h2h-card em { grid-column: 1 / -1; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-style: normal; font-size: var(--fs-13); color: var(--muted); font-variant-numeric: tabular-nums; }
 .h2h-tick { position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; border-radius: 50%; display: none; place-items: center; background: var(--gold); color: var(--on-gold); }
-.h2h-tick svg { width: 12px; height: 12px; }
+.h2h-tick svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .h2h-card[aria-pressed="true"] { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 9%, var(--s1)); box-shadow: inset 0 0 0 1px var(--gold), 0 10px 26px -16px color-mix(in srgb, var(--gold) 70%, transparent); }
 .h2h-card[aria-pressed="true"] .h2h-ico { background: var(--gold); color: var(--on-gold); }
 .h2h-card[aria-pressed="true"] .h2h-tick { display: grid; }
@@ -61,7 +61,7 @@
 
 /* ---- the plain-English line, notes ---- */
 .h2h-verdict { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 16px; padding: 14px 16px; border-radius: var(--r-ctl); background: color-mix(in srgb, var(--gold) 8%, var(--s2)); border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--border)); font-size: var(--fs-16); line-height: 1.5; }
-.h2h-verdict svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--gold); }
+.h2h-verdict svg { width: 20px; height: 20px; --flic-w: 1.6px; flex: none; margin-top: 3px; color: var(--gold); }
 .h2h-keynote { display: flex; gap: 8px; align-items: center; margin: 8px 0 0; font-size: var(--fs-13); }
 .h2h-keysw { flex: none; width: 14px; height: 14px; border-radius: var(--ui-r-mark); background: color-mix(in srgb, var(--gold) 22%, transparent); box-shadow: inset 3px 0 0 var(--gold); }
 .h2h-whys { margin: 10px 0 0; padding-left: 18px; font-size: var(--fs-13); } .h2h-whys li { margin: 2px 0; }

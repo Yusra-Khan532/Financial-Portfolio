@@ -13,6 +13,7 @@ import "../styles/forum.css";
 import { codeText, coTitle, subLine, titleOf } from "../lib/companyLabel";
 import { PLAN_FOR_FORUM } from "../lib/planGates";
 import { capFirst } from "../lib/dots";
+import { Icon } from "../lib/icons";
 
 export { Body } from "../components/forum/ForumParts";
 
@@ -31,7 +32,7 @@ function Companies({ active, board }: { active?: string; board: string }) {
   const quotes = useCompanyQuotes(shown.slice(0, 60).map((c) => c.symbol));
   return (
     <aside className="fo-co-col" aria-label="Companies">
-      <div className="fo-co-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <div className="fo-co-search"><Icon name="search" size={16} />
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search company (e.g. Reliance, TCS…)" aria-label="Search companies" maxLength={60} /></div>
       <div className="fo-filters" role="group" aria-label="Show">{FILTERS.map(([k, l]) => <button type="button" key={k} className={"chip" + (filter === k ? " on" : "")} aria-pressed={filter === k} onClick={() => setFilter(k)}>{l}</button>)}</div>
       {me && !me.signedIn ? null : !me && meQ.isError ? <MeFailed q={meQ} /> : list.isPending ? <ul className="fo-co-list" aria-busy="true">{[0, 1, 2, 3].map((i) => <li key={i} className="skeleton" style={{ height: 62, borderRadius: "var(--r-ctl)" }} />)}</ul>
@@ -43,7 +44,7 @@ function Companies({ active, board }: { active?: string; board: string }) {
               <CompanyLogo symbol={c.symbol} name={c.name} logo={quotes.get(c.symbol)?.logo} size={38} />
               <span className="fo-co-name"><b>{c.name}</b><small>{c.symbol}{c.recent > 0 && filter !== "trending" ? ` · ${capFirst(c.recent)} active this week` : ""}</small></span>
               <span className="fo-co-n">{count(c.threads)}</span>
-              <svg className="fo-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+              <Icon name="chevronRight" size={16} className="fo-chev" />
             </Link></li>))}</ul>}
     </aside>
   );
@@ -72,7 +73,7 @@ function CompanyPanel({ symbol, board }: { symbol: string; board: string }) {
   const up = (qt?.chg ?? 0) >= 0;
   return (
     <section className="fo-cp" aria-label={`${name || symbol} discussions`}>
-      <nav className="fo-crumb" aria-label="Breadcrumb"><Link to="/forum" className="fo-crumb-back" aria-label="Back to the discussion forums"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></Link><Link to="/forum">Discussion forums</Link><span aria-hidden="true">›</span><span aria-current="page">{name || symbol}</span></nav>
+      <nav className="fo-crumb" aria-label="Breadcrumb"><Link to="/forum" className="fo-crumb-back" aria-label="Back to the discussion forums"><Icon name="chevronLeft" size={16} /></Link><Link to="/forum">Discussion forums</Link><span aria-hidden="true">›</span><span aria-current="page">{name || symbol}</span></nav>
       <header className="fo-cp-head card">
         <CompanyLogo symbol={symbol} name={name || symbol} logo={qt?.logo} size={64} />
         <div className="fo-cp-id">
@@ -82,7 +83,7 @@ function CompanyPanel({ symbol, board }: { symbol: string; board: string }) {
         </div>
         <div className="fo-cp-act"><FollowButton symbol={symbol} />
           <button type="button" className="btn icon-only" aria-label="Share this page" title="Share" onClick={() => { const url = location.href; if (navigator.share) navigator.share({ title: `${name || symbol} discussions`, url }).catch(() => undefined); else navigator.clipboard?.writeText(url); }}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0-4 4m4-4 4 4M5 13v6h14v-6" /></svg></button></div>
+            <Icon name="upload" size={20} /></button></div>
       </header>
       <div className="fo-tabs" role="tablist" aria-label="Company">
         <button type="button" role="tab" aria-selected="true" className="on">Discussions{n != null ? ` (${n.toLocaleString("en-IN")})` : ""}</button>

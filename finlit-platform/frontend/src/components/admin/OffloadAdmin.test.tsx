@@ -66,6 +66,24 @@ describe("Console > Data health > Offloaded work (Part 24)", () => {
     await waitFor(() => expect(calls).toEqual([["POST", "/api/world/admin/offload/world-betas/dispatch"], ["POST", "/api/world/admin/offload/world-betas/fallback"]]));
   });
 
+  it("says when each task is sent and by which job (Part 14a's factor statistics: weekday nights, the impact-stats job)", async () => {
+    const factor = { ...VIEW.tasks[0], name: "factor-betas", title: "Factor statistics of sectors and companies", workflow: "offload-factor-betas.yml", deadlineMin: 150,
+      fallback: "the statistics of the 35 sectors and the 100 largest companies", dispatchJob: "impact-stats",
+      when: "Sent on weekday nights (Monday to Friday, from 23:00 IST; the sector job has the mornings and the weekend nights) by the impact-stats job",
+      job: { ...VIEW.tasks[0].job, name: "factor-betas", state: "idle", reason: "" }, runs: [] };
+    VIEW.tasks.push(factor);
+    try {
+      show();
+      const fb = await screen.findByRole("region", { name: "Factor statistics of sectors and companies" });
+      expect(within(fb).getByText(/^Sent on weekday nights \(Monday to Friday, from 23:00 IST; .*\) by the impact-stats job; results due within 2.5 h, or the server computes the statistics of the 35 sectors and the 100 largest companies\.$/)).toBeTruthy();
+      expect(within(fb).getByText("offload-factor-betas.yml")).toBeTruthy();
+      const wb = screen.getByRole("region", { name: "World betas of Indian companies" });
+      expect(within(wb).getByText(/^Sent in the NIGHT window \(from 23:00 IST\) by the offload-dispatch job; results due within 3 h/)).toBeTruthy();   // no `when`: the Part 24 default
+    } finally {
+      VIEW.tasks.pop();
+    }
+  });
+
   it("words states and actions plainly", () => {
     expect(stateText({ state: "idle", late: false, overdue: false })).toEqual({ label: "Up to date", tone: "ok" });
     expect(stateText({ state: "degraded", late: false, overdue: false }).label).toBe("Reduced (on the server)");

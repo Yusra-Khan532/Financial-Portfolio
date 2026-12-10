@@ -65,7 +65,7 @@ def test_the_page_carries_each_figure_with_its_date_and_the_answer_comes_first()
     assert body.index("How healthy is Example Industries financially?") < body.index('<nav aria-label="Main pages">') < body.index("What you can do on FinLit")
     assert ("Over the last twelve months Example Industries reported a debt to equity ratio of 0.00, a return on capital employed of 21.5% and an operating margin of 15.0% "
             "(consolidated figures to FY26). Over five years its sales grew 12.0% a year and its net profit 14.5% a year.") in text
-    for row in ("Share price ₹1,234.50 26 Nov 2026", "52-week range ₹900.25 to ₹1,500.00", "Market capitalisation ₹1,23,457 crore today", "Price to earnings (P/E) 25.40 26 Nov 2026",
+    for row in ("Share price ₹1,234.50 26 Nov 2026", "52-week range ₹900.25 to ₹1,500.00", "Market capitalisation ₹1,23,457 crore 26 Nov 2026", "Price to earnings (P/E) 25.40 26 Nov 2026",
                 "Return on capital employed (ROCE) 21.50% last twelve months", "Dividend yield 1.25% last twelve months"):
         assert row in text, row
     assert ("In the quarter to Sep 2026, revenue was ₹1,200 crore, up 20.0% from ₹1,000 crore and net profit was ₹80 crore, down 20.0% from ₹100 crore "
