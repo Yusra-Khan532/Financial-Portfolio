@@ -16,7 +16,7 @@ describe("task #371: a bigger score and parts that name themselves", () => {
   it("each letter carries its part's name and word for hover, focus and screen readers (task #378: no figure sent, so none is shown)", () => {
     render(<ScoreCell locked={false} why="" item={item} />);
     const chips = [...document.querySelectorAll(".mfs-cell .mfs-part")];
-    const say = ["Performance · Strong · figure not available", "Risk · Fair · figure not available", "Cost · Weak · figure not available", "Quality · Not scored"];
+    const say = ["Performance · Strong · Figure not available", "Risk · Fair · Figure not available", "Cost · Weak · Figure not available", "Quality · Not scored"];
     expect(chips.map((c) => c.getAttribute("data-tip"))).toEqual(say);
     expect(chips.map((c) => c.getAttribute("aria-label"))).toEqual(say);
     chips.forEach((c) => { expect(c.getAttribute("tabindex")).toBe("0"); expect(c.getAttribute("title")).toBe(""); expect(c.getAttribute("aria-hidden")).toBeNull(); });

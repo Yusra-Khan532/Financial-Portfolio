@@ -22,6 +22,7 @@ import { PrismBadge } from "../components/ScoreBadge";
 import { PLAN_FOR_COMPARE, PLAN_FOR_PRISM } from "../lib/planGates";
 import { useHoverTip } from "../components/HoverTip";
 import { useClassification } from "../lib/taxonomy";
+import { afterDot, capFirst } from "../lib/dots";
 
 type TabDef = { id: string; label: string; model?: boolean; blurb: string; groups: { title: string; keys: NumKey[] }[] };
 const TABS: TabDef[] = [
@@ -155,7 +156,7 @@ export function Compare() {
         <p className="cmp-blurb">{T.blurb}</p>
 
         {picked.length >= 2 && !locked && tab !== "overview" && tab !== "custom" && scored > 0 && (
-          <Plain tone="info">{picked.map((r, i) => `${r.name} leads on ${tally[i]}`).join(" · ")} of {scored} measures. “Leads” means the better value: lower for P/E and debt, higher for returns and growth.</Plain>
+          <Plain tone="info">{picked.map((r, i) => `${r.name} leads on ${tally[i]}`).map(afterDot).join(" · ")} of {scored} measures. “Leads” means the better value: lower for P/E and debt, higher for returns and growth.</Plain>
         )}
 
         {picked.length < 2 && !isLoading && <div className="pm-empty" style={{ margin: "18px 0" }}><b>Pick at least two companies to compare.</b><p>Use the search box above: open it to browse every company, or try a popular comparison.</p></div>}
@@ -187,7 +188,7 @@ export function Compare() {
                   <div>{PRISM_PARTS.map((x) => { const v = picked.map((r) => r[x.col]), top = Math.max(...v.map((n) => n ?? -1)); return (
                     <div className="pil-r" key={x.col}><span className="pil-l">{x.label}</span>
                       <div className="pil-bars">{picked.map((r, i) => <div key={r.symbol} className={"pb k" + i + (picked.filter((q) => q[x.col] === top).length === 1 && r[x.col] === top ? " win" : "")} tabIndex={0} {...tip.bind(r[x.col] == null ? `${r.name || r.symbol}\n${x.label}: no score` : `${r.name || r.symbol}\n${x.label}: ${r[x.col]} / 100`)}><i style={{ width: `${r[x.col] ?? 0}%` }} /><b>{r[x.col] ?? "—"}</b></div>)}</div></div>); })}
-                    <p className="cmp-trend-h">Price trend <span>from -100 to +100 · not part of the Prism score</span></p>
+                    <p className="cmp-trend-h">Price trend <span>from -100 to +100 · Not part of the Prism score</span></p>
                     {PRISM_TREND.map((t) => { const v = picked.map((r) => r[t.col]), top = Math.max(...v.map((n) => n ?? -101)); return (
                     <div className="pil-r cmp-trend" key={t.col}><span className="pil-l">{t.label}</span>
                       <div className="pil-bars">{picked.map((r, i) => { const n = r[t.col], why = n == null ? prismReason(r, true, t.key) : null; return (
@@ -260,7 +261,7 @@ export function Compare() {
                     </div>))}
                   <div className="mt-key"><span><i className="dt good" />Better than most companies</span><span><i className="dt mid" />Around the middle</span><span><i className="dt poor" />Weaker than most</span><span><i className="st-sw" />Range most companies fall in</span></div>
                 </div>)}
-              {picked.length === 2 && keys.length > 0 && <p className="faint cmp-foot">Gap shown as A minus B: {keys.slice(0, 3).map((k) => { const a = picked[0][k], b = picked[1][k]; return a != null && b != null ? `${METRICS[k].short} ${a - b >= 0 ? "+" : "−"}${nf(Math.abs(a - b), METRICS[k].digits ?? 2)}` : null; }).filter(Boolean).join(" · ")}</p>}
+              {picked.length === 2 && keys.length > 0 && <p className="faint cmp-foot">Gap shown as A minus B: {keys.slice(0, 3).map((k) => { const a = picked[0][k], b = picked[1][k]; return a != null && b != null ? `${METRICS[k].short} ${a - b >= 0 ? "+" : "−"}${nf(Math.abs(a - b), METRICS[k].digits ?? 2)}` : null; }).filter(Boolean).map(afterDot).join(" · ")}</p>}
             </div>
           </Gate>
         )}
@@ -277,5 +278,5 @@ export function Compare() {
 function CardLevel({ symbol }: { symbol: string }) {
   const c = useClassification(symbol).data;
   if (!c?.industry) return null;
-  return <small title={c.basic_industry ? `Basic industry: ${c.basic_industry}` : undefined}>Industry · {c.industry}</small>;
+  return <small title={c.basic_industry ? `Basic industry: ${c.basic_industry}` : undefined}>Industry · {capFirst(c.industry)}</small>;
 }

@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiGet, type ApiError } from "../lib/api";
 import type { AdminHealth, Calibration } from "../lib/mfScoreUp";
 import "../styles/mfup.css";
+import { capFirst } from "../lib/dots";
 
 const bin = (h: number[]) => { const m = Math.max(1, ...h); return h.map((n, i) => <i key={i} title={`${i * 10} to ${i * 10 + 10}: ${n}`} style={{ height: `${Math.max(2, (n / m) * 100)}%` }} />); };
 
@@ -19,7 +20,7 @@ export function ScoreAdminPanel() {
   return (
     <section className="card acct-c mfu-admin" aria-label="Mutual Fund Score health">
       <h2>Mutual Fund Score</h2>
-      <p className="muted">Last run: {lr ? <>{String(lr.at ?? "")} · {String(lr.status ?? "")} · {String(lr.written ?? 0)} written in {String(lr.seconds ?? "?")} s</> : "never recorded"}. {d.total.toLocaleString("en-IN")} funds stored; {d.history.rows.toLocaleString("en-IN")} weekly history rows{d.history.first ? ` from ${d.history.first}` : ""}.</p>
+      <p className="muted">Last run: {lr ? <>{String(lr.at ?? "")} · {capFirst(String(lr.status ?? ""))} · {capFirst(String(lr.written ?? 0))} written in {String(lr.seconds ?? "?")} s</> : "never recorded"}. {d.total.toLocaleString("en-IN")} funds stored; {d.history.rows.toLocaleString("en-IN")} weekly history rows{d.history.first ? ` from ${d.history.first}` : ""}.</p>
       <div className="hstat">{Object.entries(d.status).map(([k, n]) => <div key={k}><b>{n.toLocaleString("en-IN")}</b><span>{k.toLowerCase()}</span></div>)}</div>
       <h3 className="mf-h4">Score distribution by group</h3>
       <div className="mfu-dist">{Object.entries(d.distribution.byGroup).map(([g, hh]) => <div key={g}><span className="mfu-spark" aria-label={`${g}: ${hh.join(", ")} funds per ten-point band`}>{bin(hh)}</span><small>{g}</small></div>)}</div>

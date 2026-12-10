@@ -21,6 +21,7 @@ import { keyOf } from "../../lib/mfBook";
 import { betaRangeWord } from "../../portfolio/shared/words";   // task #389: the range names by their key (file 32, Risk 1)
 import { partLine } from "../../lib/mfScore";   // task #403: one wording for the Score parts everywhere
 import "./task403.css";
+import { afterDot } from "../../lib/dots";
 
 export type FundsView = "overview" | "returns" | "risk" | "type";
 type Col = { k: string; label: string; help?: [string, string]; num?: boolean; get: (h: Holding, f?: FundRisk) => number | string | null; /** a line under the heading */ hint?: string; /** task #403: the line wraps inside the column (the Score parts' "Higher is better: …") */ wrapHint?: boolean };
@@ -110,17 +111,17 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
   const by = useMemo(() => new Map((rk?.funds ?? []).map((f) => [f.code, f])), [rk]);
   const theme = sp?.readings.theme, inTheme = themeCodes(sp), themeTag = (h: Holding) => (theme?.theme && theme.funds.length > 1 && inTheme.has(h.code) ? `${theme.theme} ×${theme.funds.length}` : null);
   const COLS: Record<FundsView, Col[]> = {
-    overview: [{ k: "name", label: "Fund", get: (h) => fundName(h.name) }, { k: "type", label: "Category · type", get: (h) => catName(h.categoryLabel) },
+    overview: [{ k: "name", label: "Fund", get: (h) => fundName(h.name) }, { k: "type", label: "Category · Type", get: (h) => catName(h.categoryLabel) },
       { k: "nav", label: "NAV", num: true, get: (h) => h.nav }, { k: "score", label: "Score", num: true, get: (h) => rankKey(h.score.label, h.score.final) },
       ...PARTS.map(([k, l]) => ({ k, label: l, num: true, hint: partLine(k) ?? undefined, wrapHint: true, get: (h: Holding) => rankKey(h.score.words?.[k], h.score.parts?.[k]) })),
       { k: "status", label: "Status", num: true, get: (h) => (h.score.rank ? 1 - h.score.rank.rank / h.score.rank.of : null) }],
-    returns: [{ k: "name", label: "Fund", get: (h) => fundName(h.name) }, { k: "type", label: "Category · type", get: (h) => catName(h.categoryLabel) },
+    returns: [{ k: "name", label: "Fund", get: (h) => fundName(h.name) }, { k: "type", label: "Category · Type", get: (h) => catName(h.categoryLabel) },
       { k: "r1y", label: "1 year", num: true, get: (h) => h.returns.r1y }, { k: "r3y", label: "3 years, a year", num: true, get: (h) => h.returns.r3y }, { k: "r5y", label: "5 years, a year", num: true, get: (h) => h.returns.r5y },
       { k: "ter", label: "Expense ratio", num: true, help: ["What the fund charges a year, as a share of the money in it (AMFI's TER file).", "Lower keeps more of the fund's return for you."], get: (h) => h.ter },
       { k: "aum", label: "Fund size", num: true, get: (h) => h.aum }],
     risk: [{ k: "name", label: "Fund", get: (h) => fundName(h.name) }, { k: "swing", label: "Swing a year · 3 yrs", num: true, get: (_h, f) => f?.swing ?? null },
       { k: "fall", label: "Worst fall · 3 yrs", num: true, get: (_h, f) => f?.worstFall ?? null },
-      { k: "beta", label: "Beta against its benchmark · past year", num: true, help: ["How much the fund moved for every 1% its own category's benchmark moved, from weekly NAVs over the past year.", "1 moves with its benchmark, above 1 more, below 1 less; the tag names its range."], get: (_h, f) => (f?.compared === false ? null : betaKey(f?.band?.key, f?.betaOwn)) },
+      { k: "beta", label: "Beta against its benchmark · Past year", num: true, help: ["How much the fund moved for every 1% its own category's benchmark moved, from weekly NAVs over the past year.", "1 moves with its benchmark, above 1 more, below 1 less; the tag names its range."], get: (_h, f) => (f?.compared === false ? null : betaKey(f?.band?.key, f?.betaOwn)) },
       { k: "bench", label: "Benchmark", get: (_h, f) => f?.benchmark ?? null },
       { k: "risk", label: "Share of the risk", num: true, help: ["The fund's share of the list's weekly ups and downs over the past year; the shares add to 100%.", "Above its share of the list: it adds more than its size to how the list moves."], get: (_h, f) => f?.riskShare ?? null }],
     type: [{ k: "name", label: "Fund", get: (h) => fundName(h.name) }, { k: "type", label: "Category", get: (h) => catName(h.categoryLabel) },
@@ -151,7 +152,7 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
   const more = capped.capped ? <ShowAll n={rows.length} noun="fund" open={capOpen} onToggle={() => setCapOpen(!capOpen)} className="mff-more" /> : null;
   const fundCell = (h: Holding, buys = false) => (
     <th scope="row" className="fp-l"><Link to={`/funds/${h.code}`} className="mfp-fund">{fundName(h.name) || `Scheme ${h.code}`}</Link>
-      <small className="mfp-sub">{[shortHouse(h.amc), h.plan, optShort(h.option)].filter(Boolean).join(" · ")}{h.folio ? ` · folio ${h.folio}` : ""}{h.firstBought ? ` · first bought ${dateIN(h.firstBought)}` : ""}</small>
+      <small className="mfp-sub">{[shortHouse(h.amc), h.plan, optShort(h.option)].filter(Boolean).map(afterDot).join(" · ")}{h.folio ? ` · Folio ${h.folio}` : ""}{h.firstBought ? ` · First bought ${dateIN(h.firstBought)}` : ""}</small>
       <small className="mfp-isin" title={h.isin ? "ISIN: names the exact plan and option" : h.isinWhy ?? undefined}>{h.isin ?? "No ISIN"}{buys && lots && <LotToggle p={lots} symbol={keyOf(h.id)} />}</small>{view === "overview" && actions(h)}</th>);
   // task #275 (change 8): "Category · type": the category, then the fund type under it ("Sectoral / Thematic", "Equity")
   const catCell = (h: Holding, tag = false) => <td className="fp-l">{catName(h.categoryLabel) || "–"}{tag && themeTag(h) && <span className="mff-tag">{themeTag(h)}</span>}{h.category && <small className="mfp-sub mff-type">{typeOf(h.category)}</small>}</td>;
@@ -174,7 +175,7 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
     <Section id="mfp-funds" title="Your funds" help="Each fund in your list with its Mutual Fund Score and four Score parts, its returns and costs, and its risk against its own benchmark." how="Pick a view on the right; click a heading to sort, again to reverse. A tinted row reads Weak."
       sub={`${hs.length} ${hs.length === 1 ? "fund" : "funds"}. Click a column heading to sort.`}
 >
-      <div className="mff-strip">{strip.map((g) => <div key={g.type} className={"mff-g mff-" + g.type.toLowerCase().split(" ")[0]}><b>{g.type}</b> {g.n} · {g.share}%<small>{g.cats.join(" · ")}</small></div>)}</div>
+      <div className="mff-strip">{strip.map((g) => <div key={g.type} className={"mff-g mff-" + g.type.toLowerCase().split(" ")[0]}><b>{g.type}</b> {g.n} · {g.share}%<small>{g.cats.map(afterDot).join(" · ")}</small></div>)}</div>
       <Insights items={fundsInsights(hs, sp)} scope="mf.funds" />
       <div id="mfp-zone">
       <FilterRow rows={hs} facets={FACETS} picks={picks} setPicks={setPicks} q={fq} setQ={setFq} text={fundText} find="Find a fund" noun={["fund", "funds"]} cols={TABLE_VIEWS} col={view}
@@ -207,7 +208,7 @@ export function FundsTable({ hs, rk, sp, actions, listLabel, lots, stuck, lead, 
         <Frame label="funds by type"><table className="sp-tb mff-t kit-grid"><thead><tr>{cols.map((c) => th(c))}</tr></thead>
           {stripShown.map((g) => { const its = rows.filter((h) => typeOf(h.category) === g.type), a = avg(its.map((h) => h.score.final)), sw = avg(its.map((h) => by.get(h.code)?.swing)), on = open.has(g.type);
             return <tbody key={g.type}><tr className="mff-grow"><th scope="rowgroup" colSpan={4}><button type="button" aria-expanded={on} onClick={() => setOpen((o) => { const n = new Set(o); if (n.has(g.type)) n.delete(g.type); else n.add(g.type); return n; })}>
-              <b>{g.type}</b> · {g.n} {g.n === 1 ? "fund" : "funds"} · {g.share}% of the list · average score {a == null ? "–" : Math.round(a)} · average swing {sw == null ? "–" : `${sw.toFixed(1)}%`} <span aria-hidden="true">{on ? "▴" : "▾"}</span></button></th></tr>
+              <b>{g.type}</b> · {g.n} {g.n === 1 ? "fund" : "funds"} · {g.share}% of the list · Average score {a == null ? "–" : Math.round(a)} · Average swing {sw == null ? "–" : `${sw.toFixed(1)}%`} <span aria-hidden="true">{on ? "▴" : "▾"}</span></button></th></tr>
               {on && its.map((h) => { const f = by.get(h.code); return <tr key={h.id}>{fundCell(h)}<td>{catName(h.categoryLabel)}</td><td className="r">{h.score.final == null ? "–" : Math.round(h.score.final)}</td><td className="r">{f?.swing == null ? "–" : `${f.swing.toFixed(1)}%`}</td></tr>; })}</tbody>; })}
         </table></Frame></div>}
       {view !== "type" && more}

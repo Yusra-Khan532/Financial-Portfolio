@@ -61,7 +61,7 @@ function TaskCard({ t }: { t: OffloadTask }) {
         <div><dt>Runs on</dt><dd>{t.runnerLabel}{t.workflow ? <> · <span className="mono">{t.workflow}</span></> : null}</dd></div>
         <div><dt>When</dt><dd>Sent in the NIGHT window (from 23:00 IST) by the offload-dispatch job; results due within {Math.round(t.deadlineMin / 60)} h, or the server computes {t.fallback}.</dd></div>
         <div><dt>Now</dt><dd>{t.job.reason || "—"}</dd></div>
-        <div><dt>Results held</dt><dd>{r.error ? `could not be read (${r.error})` : r.rows ? <>{num(r.companies)} companies · {num(r.rows)} figures · data to {r.asOf ?? "—"} · stored {ago(r.computedAt)}{r.reducedCompanies ? ` · ${num(r.reducedCompanies)} from the server's reduced run` : ""}</> : "none yet"}</dd></div>
+        <div><dt>Results held</dt><dd>{r.error ? `could not be read (${r.error})` : r.rows ? <>{num(r.companies)} companies · {num(r.rows)} figures · Data to {r.asOf ?? "—"} · Stored {ago(r.computedAt)}{r.reducedCompanies ? ` · ${num(r.reducedCompanies)} from the server's reduced run` : ""}</> : "none yet"}</dd></div>
       </dl>
       <div className="wd-off-actions">
         <button className="btn" disabled={act.isPending} onClick={() => act.mutate("dispatch")}>{act.isPending && act.variables === "dispatch" ? "Sending…" : `Send to ${t.runnerLabel} now`}</button>

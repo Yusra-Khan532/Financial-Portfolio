@@ -13,6 +13,7 @@ import {
 import { useTip } from "./FlowTips";
 import { ChartZoom, useZoomHeight } from "../ChartZoom";
 import { dateFormat } from "../../lib/format";
+import { capFirst } from "../../lib/dots";
 
 const getUnderlyings = () => apiGet<Underlyings>("/api/options/lab/underlyings");
 const getRisk = (s: string) => apiGet<Risk>(`/api/lab/risk/${encodeURIComponent(s)}`);
@@ -73,7 +74,7 @@ function fallRows(d: Drawdown): Row[] {
     ["High", `${day(f.peak.d)} · ₹${f.peak.close.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`],
     ["Low", `${day(f.trough.d)} · ₹${f.trough.close.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`],
     ["High to low", `${f.fallSessions} sessions (${f.fallDays} days)`],
-    f.recovered ? ["Back at the high", `${day(f.recovered.d)} · ${f.recoverySessions} sessions after the low`] : ["Back at the high", `not yet: ${f.sessionsSincePeak} sessions (${f.daysSincePeak} days) since the high, ${pctU(f.belowPeakPct)} below it`],
+    f.recovered ? ["Back at the high", `${day(f.recovered.d)} · ${capFirst(f.recoverySessions)} sessions after the low`] : ["Back at the high", `not yet: ${f.sessionsSincePeak} sessions (${f.daysSincePeak} days) since the high, ${pctU(f.belowPeakPct)} below it`],
   ];
 }
 
@@ -92,9 +93,9 @@ function Tiles({ r }: { r: Risk }) {
   const tails = ([0.95, 0.99] as const).flatMap((lv) => {
     const t = tailAt(s, lv), tn = tailAt(n, lv), p = Math.round(lv * 100), worst = `${100 - p}%`;
     const rows = (kind: "var" | "es"): Row[] => t ? [
-      ["Loss", `${pctU(kind === "var" ? t.varPct : t.esPct, 2)} · ${rs(kind === "var" ? t.varRs : t.esRs)} per ₹1 lakh held`],
+      ["Loss", `${pctU(kind === "var" ? t.varPct : t.esPct, 2)} · ${capFirst(rs(kind === "var" ? t.varRs : t.esRs))} per ₹1 lakh held`],
       [kind === "var" ? "Rank" : "Days averaged", kind === "var" ? `the ${ordinal(t.k)} worst of ${t.n} days` : `the worst ${t.k} of ${t.n} days`],
-      ["Nifty 50", tn ? `${pctU(kind === "var" ? tn.varPct : tn.esPct, 2)} · ${rs(kind === "var" ? tn.varRs : tn.esRs)}` : "—"], ...winRows(s.tail.window)] : [["Window", "no returns"]];
+      ["Nifty 50", tn ? `${pctU(kind === "var" ? tn.varPct : tn.esPct, 2)} · ${capFirst(rs(kind === "var" ? tn.varRs : tn.esRs))}` : "—"], ...winRows(s.tail.window)] : [["Window", "no returns"]];
     return [
       <Tile key={`var${p}`} label={`One-day VaR ${p}%`} value={t ? `−${t.varPct.toFixed(2)}%` : "—"} tone="loss" nifty={tn ? `−${tn.varPct.toFixed(2)}%` : null}
         extra={t ? `${rs(t.varRs)} per ₹1 lakh held` : undefined} w={s.tail.window} what={e.var.replace("5% (or 1%)", worst)}
@@ -319,7 +320,7 @@ export function RiskReadout() {
   return (
     <section className="card oflow-board rsk" aria-labelledby="rsk-h">
       <div className="oflow-hero-h"><div><h2 id="rsk-h">Risk read-out</h2>
-        <p className="oflow-money-line">{ok ? `${r!.name} (${r!.symbol}) · daily closes to ${day(r!.asOf)}` : "How a stock's price moved in the past, from its stored daily closes, beside the Nifty 50."}</p></div></div>
+        <p className="oflow-money-line">{ok ? `${r!.name} (${r!.symbol}) · Daily closes to ${day(r!.asOf)}` : "How a stock's price moved in the past, from its stored daily closes, beside the Nifty 50."}</p></div></div>
       <div className="opul-pick">
         <div className="oflow-bchips" role="group" aria-label="Stocks">{QUICK.map((s) => (
           <button key={s} type="button" className="oflow-bchip" aria-pressed={sym === s} onClick={() => pick(s)}>{s}</button>))}</div>
@@ -332,20 +333,20 @@ export function RiskReadout() {
       {q.isPending && <div className="skeleton" style={{ height: 440 }} aria-label="Working out the figures" />}
       {q.isError && <div className="formerr" role="alert">{err?.body.detail || (err?.status === 429 ? "Too many requests. Please wait a minute and try again." : `The figures for ${sym} could not be read right now. Try again in a minute.`)}</div>}
       {ok && <>
-        <p className="muted rsk-src">{r!.source.label}: {r!.source.closes} daily closes, {day(r!.source.from)} to {day(r!.source.to)} · {r!.index.label}: {r!.index.closes ? `${r!.index.closes} closes to ${day(r!.index.to)}` : "not stored"}</p>
+        <p className="muted rsk-src">{r!.source.label}: {r!.source.closes} daily closes, {day(r!.source.from)} to {day(r!.source.to)} · {capFirst(r!.index.label)}: {r!.index.closes ? `${r!.index.closes} closes to ${day(r!.index.to)}` : "not stored"}</p>
         {r!.notes.map((t) => <p key={t} className="oflow-note muted rsk-flag">{t}</p>)}
         <Tiles r={r!} />
         <div className="rsk-charts">
-          <Panel title="Deepest fall, underwater" sub={`Below the running closing high each day · ${windowLine(r!.stock.drawdown3y?.window ?? r!.stock.drawdown1y.window)}`} zoom={`${r!.symbol} deepest fall`} base={260}
+          <Panel title="Deepest fall, underwater" sub={`Below the running closing high each day · ${capFirst(windowLine(r!.stock.drawdown3y?.window ?? r!.stock.drawdown1y.window))}`} zoom={`${r!.symbol} deepest fall`} base={260}
             legend={<><span><i className="sw rsk-sw-under" /> below the high</span><span><i className="sw rsk-sw-span" /> the deepest fall, high to back at the high (or to today)</span><span>dashed: start of the last year</span></>}>
             {(w, h) => <UnderwaterChart r={r!} w={w} h={h} />}</Panel>
-          <Panel title="20-session volatility, last year" sub={`Annualised, each day's last 20 sessions · against the 1-year level ${pctU(r!.stock.vol1y.pct)}`} zoom={`${r!.symbol} 20-session volatility`} base={260}
+          <Panel title="20-session volatility, last year" sub={`Annualised, each day's last 20 sessions · Against the 1-year level ${pctU(r!.stock.vol1y.pct)}`} zoom={`${r!.symbol} 20-session volatility`} base={260}
             legend={<><span><i className="sw rsk-sw-roll" /> 20 sessions</span><span><i className="sw rsk-sw-level" /> 1-year level</span></>}>
             {(w, h) => <RollingChart r={r!} w={w} h={h} />}</Panel>
           <Panel title="One-day returns, last year" sub={windowLine(r!.stock.tail.window)} zoom={`${r!.symbol} one-day returns`} base={260}
-            legend={<><span><i className="sw rsk-sw-tail" /> the worst 5% of days</span><span>red dashed: VaR · dotted: expected shortfall, at 95% and 99%</span></>}>
+            legend={<><span><i className="sw rsk-sw-tail" /> the worst 5% of days</span><span>red dashed: VaR · Dotted: expected shortfall, at 95% and 99%</span></>}>
             {(w, h) => <ReturnHistogram r={r!} w={w} h={h} />}</Panel>
-          {r!.beta && r!.pairs ? <Panel title="Against the Nifty 50" sub={`Each day: Nifty 50 across, ${r!.symbol} up · ${windowLine(r!.beta.window)}`} zoom={`${r!.symbol} against the Nifty 50`} base={300}
+          {r!.beta && r!.pairs ? <Panel title="Against the Nifty 50" sub={`Each day: Nifty 50 across, ${r!.symbol} up · ${capFirst(windowLine(r!.beta.window))}`} zoom={`${r!.symbol} against the Nifty 50`} base={300}
             legend={<><span><i className="sw rsk-sw-dot" /> one day</span><span><i className="sw rsk-sw-fit" /> fitted line, slope = beta {num(r!.beta.value)}</span></>}>
             {(w, h) => <BetaScatter r={r!} w={w} h={h} />}</Panel>
             : <div className="rsk-panel"><div className="rsk-ph"><h3>Against the Nifty 50</h3></div><p className="muted">Nifty 50 closes are not stored, so the days cannot be compared.</p></div>}

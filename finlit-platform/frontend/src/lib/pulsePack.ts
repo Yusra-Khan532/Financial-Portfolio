@@ -115,7 +115,7 @@ export const bouncedAgo = (r: GroupRow): string | null => {
   return t.sessions_ago === 0 ? "today" : `${t.sessions_ago} ${t.sessions_ago === 1 ? "day" : "days"} ago`;
 };
 /** Full table: "1d · deep fall", "3d · fall" (dev-47 G7). */
-export const bouncedShort = (r: GroupRow): string | null => (r.last_thrust ? `${r.last_thrust.sessions_ago}d · ${r.last_thrust.type === "CAP" ? "deep fall" : "fall"}` : null);
+export const bouncedShort = (r: GroupRow): string | null => (r.last_thrust ? `${r.last_thrust.sessions_ago}d · ${r.last_thrust.type === "CAP" ? "Deep fall" : "Fall"}` : null);
 export const belowHigh = (v: number | null | undefined): string | null => (v == null ? null : v >= 0 ? "at its high" : `${trim(Math.abs(v))}% below`);
 const trim = (v: number) => (Math.round(v * 10) / 10).toString();
 

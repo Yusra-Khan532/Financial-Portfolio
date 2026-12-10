@@ -130,7 +130,7 @@ export function MapRot({ m, mine, pulse, watched, cards = 99, hover }: { m: Rota
                   <text className="spx-mt" x={g.L - 8} y={f1(g.sy(v) + 4)} textAnchor="end">{sgnPc(v)}</text></g>)}
                 <line className="spx-rmx" x1={g.L} x2={g.L + g.pw} y1={f1(g.y0)} y2={f1(g.y0)} /><line className="spx-rmx" x1={f1(g.x0)} x2={f1(g.x0)} y1={g.T} y2={g.T + g.ph} />
                 <text className="spx-mat" x={g.L - 8} y={g.T - 12}>{g.w < 480 ? "Last month: ↑ gaining · ↓ slowing" : "Last month against the average: ↑ gaining · ↓ slowing"}</text>
-                <text className="spx-mat" x={f1(g.L + g.pw / 2)} y={g.H - 6} textAnchor="middle">{g.w < 480 ? "← Behind · over 6 months · Ahead →" : "← Behind the average · over 6 months · Ahead of the average →"}</text>
+                <text className="spx-mat" x={f1(g.L + g.pw / 2)} y={g.H - 6} textAnchor="middle">{g.w < 480 ? "← Behind · Over 6 months · Ahead →" : "← Behind the average · Over 6 months · Ahead of the average →"}</text>
                 {g.ql.map((q) => <text key={q.box} className={"rp-ql rp-ql-" + q.box + " spx-rql"} x={q.x} y={q.y} textAnchor={q.anchor} aria-label={q.lines.length > 1 ? q.text : undefined}>{q.lines.length > 1 ? q.lines.map((l, i) => <tspan key={i} x={q.x} dy={i ? 14 : 0}>{l}</tspan>) : q.text}</text>)}
                 {g.dots.filter((d) => d.path.length > 1).map((d) => <path key={"p" + d.slug} className="spx-rpath" d={d.path.map((q, i) => `${i ? "L" : "M"}${f1(g.sx(q[0]))} ${f1(g.sy(q[1]))}`).join("")} style={{ stroke: BOX_COLOUR[d.box] }} />)}
                 {g.labels.map((l) => <text key={"l" + l.id} className={"spx-ml" + (l.strong ? " is-mine" : "") + (tip === l.id ? " is-on" : "")} x={f1(l.x)} y={f1(l.y)} textAnchor={l.anchor}>{l.text}</text>)}
@@ -145,7 +145,7 @@ export function MapRot({ m, mine, pulse, watched, cards = 99, hover }: { m: Rota
               </svg>
             </div>
             {cur && tipAt && <div className="spx-map9-tip" role="tooltip" style={tipAt}>
-              <b>{short(cur.name)}</b><span className="spx-mtip-st"><i className="spx-sw" style={{ background: BOX_COLOUR[cur.box] }} aria-hidden="true" />{BOX[cur.box].word} · rank {cur.rank ?? "–"} of {cur.of}</span>
+              <b>{short(cur.name)}</b><span className="spx-mtip-st"><i className="spx-sw" style={{ background: BOX_COLOUR[cur.box] }} aria-hidden="true" />{BOX[cur.box].word} · Rank {cur.rank ?? "–"} of {cur.of}</span>
               <span>{sgnPc(cur.x)} against the average over 6 months</span><span>{sgnPc(cur.y)} over the last month</span>
               {mine.has(cur.slug) && <span className="spx-mtip-me">In your portfolio</span>}</div>}
             {g.hidden > 0 && <p className="spx-map9-note">{leftOff(g.hidden)}</p>}
@@ -306,7 +306,7 @@ export function RankMovesRot({ m, mine, cards = 99, wal = mine }: { m: RotationM
       <div className="rp-moves spx-rmv-host">
         {up.rows.length || dn.rows.length ? <div className="spx-rmv">
           <div className="spx-rmv-cols">{col(up, true)}{col(dn, false)}</div>
-          <p className="spx-rmv-key"><span><i className="from" /> 4 weeks ago{since ? ` (${since})` : ""}</span><span><i className="to" /> now ({nowD || "this week"}) · rank 1 is the strongest, on the right</span></p>
+          <p className="spx-rmv-key"><span><i className="from" /> 4 weeks ago{since ? ` (${since})` : ""}</span><span><i className="to" /> now ({nowD || "this week"}) · Rank 1 is the strongest, on the right</span></p>
         </div> : <p className="sp-empty">{rw("No industry moved in the ranking over the last 4 weeks.")}</p>}
         <div className="rp-mvcards">{rwCards(rankMoveCards(m).slice(0, cards)).map((c) => <InsightCard key={c.title} c={c} />)}</div>
       </div>

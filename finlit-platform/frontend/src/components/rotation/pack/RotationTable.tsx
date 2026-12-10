@@ -135,7 +135,7 @@ export function RankingRot({ m, mine, pulse, bell, wal = mine }: { m: RotationMa
                   <td className={"r " + cls(lastMonth(r))}>{pc(lastMonth(r))}</td><td className={"r sx-cx " + cls(threeMonths(r))}>{pc(threeMonths(r))}</td><td className={"r spx-rbc " + cls(sixMonths(r))}>{pc(sixMonths(r))}<Rb v={sixMonths(r)} max={max6} /></td>
                   <td>{bw.w ? <span className="rp-bw"><b className={"rp-bw-" + bw.w.toLowerCase()}>{bw.w}</b> · {bw.pct}%</span> : "–"}</td>
                   <td>{pg?.state_code ? <span className="rp-pulse"><i className={"rp-pd rp-pd-" + keyOf(pg)} aria-hidden="true" />{stateWord(keyOf(pg))}</span> : "–"}</td>
-                  <td className="sx-cx"><span className="rp-rl26">{r.rank != null ? <RankLine r={r} w={70} h={24} /> : <span className="sp-nil">too new</span>}<small>{r.rank_best_26w != null ? <>best {r.rank_best_26w} · worst {r.rank_worst_26w}</> : null}</small></span></td>
+                  <td className="sx-cx"><span className="rp-rl26">{r.rank != null ? <RankLine r={r} w={70} h={24} /> : <span className="sp-nil">too new</span>}<small>{r.rank_best_26w != null ? <>best {r.rank_best_26w} · Worst {r.rank_worst_26w}</> : null}</small></span></td>
                   {bell && <td className="sx-alc">{bell(r)}</td>}
                 </tr>
                 {on && <OpenRow r={r} span={span} scroll={asked === r.slug} />}
@@ -202,7 +202,7 @@ export function TwelveWeeks({ m, mine, wal = mine }: { m: RotationMap; mine: Set
   const shown = every.filter((r) => f === "all" || (f === "mine" ? wal.has(r.slug) : r.corner === f));
   const change = (r: RotationRow) => { const v = r.rank_history.find((p) => p.date === weeks[0])?.rank; return v == null || r.rank == null ? null : v - r.rank; };
   // K8: rank now (1 first) and the 12-week change (the biggest climb first) sort; first press the best first, second the reverse, third the table's order
-  const srt = useSort(shown, [{ key: "rank", label: rw("Industry · rank now"), get: (r) => r.rank, best: "asc" }, { key: "d", label: "12 weeks", get: change, best: "desc" }]);
+  const srt = useSort(shown, [{ key: "rank", label: rw("Industry · Rank now"), get: (r) => r.rank, best: "asc" }, { key: "d", label: "12 weeks", get: change, best: "desc" }]);
   const rows = srt.rows;
   return (
     <Section id="rp-twelve" title="How the ranking changed over 12 weeks" help={rw("How the ranking changed. Each industry's rank at the last 12 weekly closes, in today's order. The last column is the places gained or lost over the 12 weeks.")}

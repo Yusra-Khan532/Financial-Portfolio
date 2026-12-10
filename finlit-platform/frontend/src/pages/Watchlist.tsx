@@ -35,6 +35,7 @@ import "../styles/watchlist-pack.css";
 import "../styles/watchlist-408.css";
 import { ExtMark } from "../lib/icons";
 import { showToast } from "../components/nav/parts";
+import { capFirst } from "../lib/dots";
 
 const chev = <svg aria-hidden="true" className="wl-chev" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>;
 
@@ -48,7 +49,7 @@ function Add({ rows, taken, onAdd, full }: { rows: Row[]; taken: string[]; onAdd
     <div className="wp-add" ref={box}>
       <input type="text" value={q} disabled={!!full} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={(e) => { if (e.key === "Enter" && list[0]) { onAdd(list[0]); setQ(""); setOpen(false); } if (e.key === "Escape") setOpen(false); }}
         placeholder={full ?? "Add a stock to this list"} aria-label="Add a stock" aria-expanded={open && list.length > 0} aria-controls="wp-add-list" role="combobox" aria-autocomplete="list" />
-      {open && list.length > 0 && <ul id="wp-add-list" role="listbox" aria-label="Matching stocks">{list.map((r) => <li key={r.symbol}><button type="button" role="option" aria-selected="false" onClick={() => { onAdd(r); setQ(""); setOpen(false); }}>{titleOf(r)}<small>{isBseCode(r.symbol) && r.name ? subLine(r, r.sector) : <>{r.name} · {r.sector}</>}</small></button></li>)}</ul>}
+      {open && list.length > 0 && <ul id="wp-add-list" role="listbox" aria-label="Matching stocks">{list.map((r) => <li key={r.symbol}><button type="button" role="option" aria-selected="false" onClick={() => { onAdd(r); setQ(""); setOpen(false); }}>{titleOf(r)}<small>{isBseCode(r.symbol) && r.name ? subLine(r, r.sector) : <>{r.name} · {capFirst(r.sector)}</>}</small></button></li>)}</ul>}
     </div>
   );
 }

@@ -80,7 +80,7 @@ function NextByState({ d, r, onPick }: { d: NextData; r: NextRow | undefined; on
       <div className="sx-fl sx-stabs" role="group" aria-label="State">{d.rows.map((x) => { const kk = OF_CODE[x.state] ?? "no_signal"; return (
         <button key={x.state} type="button" aria-pressed={x.state === r.state} onClick={() => onPick(x.state)}><i className="sx-dot" style={{ background: COLOUR[kk] }} aria-hidden="true" />{WORD[kk]} <small>{x.now} now</small></button>); })}</div>
       {/* the sentence as a short line of figures; the whole sentence is in the title's i */}
-      <p className="sx-nx-sent"><b>{t.head}</b> · entered <b>{r.entered}</b> {r.entered === 1 ? "time" : "times"}{t.stay && <> · usually stayed <b>{t.stay}</b></>}{r.ended > 0 && r.next.length > 0 && <> · <b>{r.ended}</b> left, to:</>}</p>
+      <p className="sx-nx-sent"><b>{t.head}</b> · Entered <b>{r.entered}</b> {r.entered === 1 ? "time" : "times"}{t.stay && <> · Usually stayed <b>{t.stay}</b></>}{r.ended > 0 && r.next.length > 0 && <> · <b>{r.ended}</b> left, to:</>}</p>
       <p className="sx-nxk">Where it went next</p>
       {r.next.length ? <ul className="sx-nxl sx-nxl2">{[...r.next].sort((a, c) => c.n - a.n).map((x) => (
         <li key={x.state}><span className="sx-nxw"><span className="sx-nx-ar" aria-hidden="true">→</span><StateChip k={OF_CODE[x.state] ?? "no_signal"} /></span><span className="sx-nb" aria-hidden="true"><i className={"spx-s-" + LETTER[OF_CODE[x.state] ?? "no_signal"]} style={{ width: `${(x.n / most) * 100}%` }} /></span><b>{x.n}</b></li>))}</ul>
@@ -149,7 +149,7 @@ export function PriceVsResults({ b, mine }: { b: Board; mine: Set<string> }) {
                 <td data-label="Price"><StateChip k={keyOf(r)} /><span className="sx-sm">{Math.round(r.breadth?.above_20 ?? 0)} of 100 stocks rising</span></td>
                 <td className="sx-div" data-label="Results this quarter">{g.every.length >= 2 ? <ResultsSummary list={g.every} more={0} />
                   : g.shown.length ? <ul className="sx-inds">{g.shown.map(({ g: x, label }) => <li key={x.name}>{label} {x.vsMarket ? <i className={"sx-vs sx-vs-" + x.vsMarket.toLowerCase().replace(" ", "")}>{x.vsMarket}</i> : <span>no reading yet</span>}
-                  {x.medianRevenueYoY != null && <span> · revenue {pct(x.medianRevenueYoY)}, profit {pct(x.medianProfitYoY)}</span>}</li>)}
+                  {x.medianRevenueYoY != null && <span> · Revenue {pct(x.medianRevenueYoY)}, profit {pct(x.medianProfitYoY)}</span>}</li>)}
                   {g.more > 0 && <li className="sx-more">and {g.more} more</li>}</ul> : <span className="sp-nil">No results group</span>}</td>
                 <td className="sx-div" data-label="Read together">{read ? <span className={"sx-rd sx-rd-" + read.tone} title={read.text}>{read.short}</span> : <span className="sp-nil">Results not in yet</span>}</td>
               </tr>))}
@@ -174,7 +174,7 @@ function ResultsSummary({ list, more }: { list: { g: ResultsGroup; label: string
         {list.every((x) => !x.g.vsMarket) && <span className="sp-nil">no reading yet</span>}</span>
       <button type="button" className="sx-tlink" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>{list.length} {word} {open ? "▴" : "▾"}</button>
       {open && <ul className="sx-inds" id={id}>{list.map(({ g: x, label }) => <li key={x.name}>{label} {x.vsMarket ? <i className={"sx-vs sx-vs-" + x.vsMarket.toLowerCase().replace(" ", "")}>{x.vsMarket}</i> : <span>no reading yet</span>}
-        {x.medianRevenueYoY != null && <span> · revenue {pct(x.medianRevenueYoY)}, profit {pct(x.medianProfitYoY)}</span>}</li>)}
+        {x.medianRevenueYoY != null && <span> · Revenue {pct(x.medianRevenueYoY)}, profit {pct(x.medianProfitYoY)}</span>}</li>)}
         {more > 0 && <li className="sx-more">and {more} more</li>}</ul>}
     </div>
   );

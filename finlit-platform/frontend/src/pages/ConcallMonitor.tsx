@@ -29,6 +29,7 @@ import "../styles/concall.css";
 import "../discovery/discover.css";
 import "../styles/concall-compact.css";
 import { ExtMark } from "../lib/icons";
+import { capFirst } from "../lib/dots";
 
 const SUBTITLE = "Earnings call investor presentations and AI summaries, and upcoming result meets.";   // task #339: no recordings or transcripts   // the page's search description
 const HEAD_DESC = "Earnings call investor presentations, AI summaries and upcoming result meets.";   // the header's one line (founder, 22 Nov 2026)
@@ -128,7 +129,7 @@ function SummaryPanel({ c, mine = false, onHide }: { c: Call; mine?: boolean; on
         <button type="button" className="btn primary ccm-dl-btn" disabled={pdf === "busy"} onClick={download}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
           {pdf === "busy" ? "Preparing the PDF…" : "Download AI summary"}</button>
-        <span className="ccm-dl-note">{pdf === "failed" ? "The PDF could not be made just now; try again." : "PDF · the whole summary with its page references"}</span>
+        <span className="ccm-dl-note">{pdf === "failed" ? "The PDF could not be made just now; try again." : "PDF · The whole summary with its page references"}</span>
       </div>
       {/* Task #552: "Not satisfied with it?" is its own clear row right under the download, with a real button (it was 12px faint text with an underlined link) */}
       {link && <div className={"ccm-redo" + (redo === "ask" ? " is-ask" : "")} role="group" aria-label="Write this summary again">{redo === "busy" ? <span className="ccm-redo-q" role="status">Writing a new summary…</span>
@@ -138,9 +139,9 @@ function SummaryPanel({ c, mine = false, onHide }: { c: Call; mine?: boolean; on
         : redo ? <span className="ccm-redo-q" role="note">{redo}</span>
         : <><span className="ccm-redo-q">Not satisfied with it?</span><button type="button" className="ui-btn ui-btn--secondary ui-btn--sm ccm-rb" onClick={() => setRedo("ask")}><Redo />Write it again</button></>}</div>}
       <p className="ccm-src">Written by FinLit AI from the {s.source === "transcript" ? "call's transcript" : "investor presentation (no transcript filed yet)"}
-        {s.rewritten ? " · rewritten in the new, fuller form; none of your summaries was used"
-          : s.again ? ` · written again at your request · ${s.used} of ${s.limit} AI summaries used this month`
-          : s.cached ? " · opened free (written earlier)" : ` · ${s.used} of ${s.limit} AI summaries used this month`}</p>
+        {s.rewritten ? " · Rewritten in the new, fuller form; none of your summaries was used"
+          : s.again ? ` · Written again at your request · ${capFirst(s.used)} of ${s.limit} AI summaries used this month`
+          : s.cached ? " · Opened free (written earlier)" : ` · ${capFirst(s.used)} of ${s.limit} AI summaries used this month`}</p>
       <p className="ccm-disc">{s.disclaimer}</p>
       {link && <AiFeedback surface="concall_summary" refKey={link} text={s.text} label="this summary" />}
     </div>);
@@ -186,7 +187,7 @@ export function CallCard({ c, az = false }: { c: Call; az?: boolean }) {
           <CoLogo symbol={c.symbol} name={c.name} size={34} />
           <div className="ccm-names">
             <Link id={`${id}-n`} className="ccm-name" to={`/stocks/${encodeURIComponent(c.symbol)}`}>{c.name}</Link>
-            <span className="ccm-tick">{c.symbol}<span className="ccm-kind"> · {c.kind}{c.quarter ? ` · ${c.quarter}` : ""}</span>
+            <span className="ccm-tick">{c.symbol}<span className="ccm-kind"> · {c.kind}{c.quarter ? ` · ${capFirst(c.quarter)}` : ""}</span>
               {c.mine === "portfolio" ? <span className="p4-tag pf">Portfolio</span> : c.mine === "watchlist" ? <span className="p4-tag wl">Watchlist</span> : null}</span>
           </div>
         </div>
@@ -310,8 +311,8 @@ export function ConcallMonitorPage() {
       {d && !d.signIn && total ? (
         <div className="dbx-rbar p4-rbar">
           <span className="dbx-cnt"><b>{nf(total)}</b> {tab === "upcoming" ? (total === 1 ? "upcoming call" : "upcoming calls") : (total === 1 ? "call" : "calls")}{filtered ? " match" : ""}
-            {shown < total ? ` · showing the ${sort === "new" ? (tab === "upcoming" ? "soonest" : "newest") : sort === "old" ? (tab === "upcoming" ? "furthest" : "oldest") : "first"} ${nf(shown)}` : ""}
-            {have ? <span className="p4-have">{nf(have.ppt)} {have.ppt === 1 ? "presentation" : "presentations"} · {nf(have.summary)} with an AI summary possible</span> : null}</span>
+            {shown < total ? ` · Showing the ${sort === "new" ? (tab === "upcoming" ? "soonest" : "newest") : sort === "old" ? (tab === "upcoming" ? "furthest" : "oldest") : "first"} ${nf(shown)}` : ""}
+            {have ? <span className="p4-have">{nf(have.ppt)} {have.ppt === 1 ? "presentation" : "presentations"} · {capFirst(nf(have.summary))} with an AI summary possible</span> : null}</span>
           <div className="p4-sort"><span className="dbx-sl">Sort</span>
             <Dd label={SORTS.find(([k]) => k === sort)![1]} title="Sort by" right>
               {(close) => <OptList title="Sort by" items={SORTS.map(([v, t]) => ({ v, t, sel: sort === v }))} onPick={(v) => { set({ sort: v === "new" ? null : v }); close(); }} />}

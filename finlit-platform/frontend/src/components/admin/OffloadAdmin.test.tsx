@@ -46,7 +46,7 @@ describe("Console > Data health > Offloaded work (Part 24)", () => {
     const box = screen.getByRole("region", { name: "World betas of Indian companies" }), g = within(box);
     expect(g.getByText("Last run failed")).toBeTruthy();
     expect(g.getByText(/the previous results stay in place/)).toBeTruthy();
-    expect(g.getByText(/2,140 companies · 17,096 figures · data to 2026-12-04/)).toBeTruthy();
+    expect(g.getByText(/2,140 companies · 17,096 figures · Data to 2026-12-04/)).toBeTruthy();
     expect(g.getByText(/100 from the server's reduced run/)).toBeTruthy();
     expect(g.getByText("offload-world-betas.yml")).toBeTruthy();
     const rows = box.querySelectorAll(".wd-off-runs tbody tr");

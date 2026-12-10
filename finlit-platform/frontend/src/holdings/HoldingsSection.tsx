@@ -8,6 +8,7 @@ import { arcPath, assetRows, classifyChanges, groupHoldings, SMALL_BELOW_PCT, in
 import { isPortfolio, type Holding, type PortfolioResult } from "./types";
 import "./holdings.css";
 import { ChartZoom } from "../components/ChartZoom";
+import { capFirst } from "../lib/dots";
 
 const pct = (v: number | null | undefined, d = 2) => (v == null ? "—" : nf(v, d) + "%");
 const pp = (v: number | null | undefined) => (v == null ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + nf(Math.abs(v), 2) + " pp");
@@ -59,7 +60,7 @@ function Donut({ slices }: { slices: ReturnType<typeof sliceList> }) {
         <text x="110" y="124" textAnchor="middle" className="hd-ct2">{cur ? "of the portfolio" : slices.length === 1 ? "slice" : "slices"}</text>
       </svg>
       <div className="hd-tip" role="status" aria-live="polite">
-        {cur ? <><b>{cur.label}</b><span>{nf(cur.pct, 2)}%{cur.industry ? ` · ${cur.industry}` : ""}</span></> : <span className="hd-hint">Hover or focus a slice for its name, share and industry.</span>}
+        {cur ? <><b>{cur.label}</b><span>{nf(cur.pct, 2)}%{cur.industry ? ` · ${capFirst(cur.industry)}` : ""}</span></> : <span className="hd-hint">Hover or focus a slice for its name, share and industry.</span>}
       </div>
     </div>
   );

@@ -48,7 +48,7 @@ describe("Console > World calendar (Part 8)", () => {
     expect(screen.getByText("Nasdaq 2026-12-07: no answer within 15 s")).toBeTruthy();
     const t = screen.getByRole("table");
     expect(within(t).getByText("FOMC rate decision")).toBeTruthy();
-    expect(within(t).getByText(/editor's row/)).toBeTruthy();
+    expect(within(t).getByText(/Editor's row/)).toBeTruthy();
     expect(within(t).getByRole("button", { name: "Remove" })).toBeTruthy();     // an editor's row goes
     expect(within(t).getByRole("button", { name: "Cancel" })).toBeTruthy();     // a fetched row is kept as cancelled
   });

@@ -61,7 +61,7 @@ describe("Console > AI quotas (Part 23)", () => {
     expect(within(gem).getByText("+ 4 held for the brief")).toBeTruthy();
     expect(within(gem).getByText(/Demoted: Canary score fell from 100% to 20%/)).toBeTruthy();
     expect(gem.className).toBe("aqp-dem");
-    expect(within(gem).getByText(/no model id · public text only/)).toBeTruthy();
+    expect(within(gem).getByText(/No model id · Public text only/)).toBeTruthy();
     const cf = t.getByText("Cloudflare Workers AI", { selector: "b" }).closest("tr")!;
     expect(within(cf).getByText("12 of 300")).toBeTruthy();
     expect(within(cf).getByText("Midnight UTC (05:30 IST)")).toBeTruthy();

@@ -7,10 +7,10 @@ import { closeDayOf, screenerDateLine } from "./proscreen";
 describe("screenerDateLine", () => {
   const now = new Date("2026-12-05T06:00:00Z");      // 5 Dec, 11:30 am IST
   it("the pack's own example: Prism scores of 5 Dec, prices traded at the 4 Dec close", () => {
-    expect(screenerDateLine("2026-12-05", "2026-12-04T10:31:38+00:00", now)).toBe("Prism scores 5 Dec 2026 · prices of the 4 Dec close");
+    expect(screenerDateLine("2026-12-05", "2026-12-04T10:31:38+00:00", now)).toBe("Prism scores 5 Dec 2026 · Prices of the 4 Dec close");
   });
   it("a price traded during today's session shows its time, as 3:59 pm IST", () => {
-    expect(screenerDateLine("2026-12-05", "2026-12-05T05:45:00Z", now)).toBe("Prism scores 5 Dec 2026 · prices of 5 Dec, 11:15 am IST");
+    expect(screenerDateLine("2026-12-05", "2026-12-05T05:45:00Z", now)).toBe("Prism scores 5 Dec 2026 · Prices of 5 Dec, 11:15 am IST");
     expect(screenerDateLine(null, "2026-12-05T06:00:00Z", new Date("2026-12-05T09:00:00Z"))).toBe("Prices of 5 Dec, 11:30 am IST");
     expect(screenerDateLine(null, "2026-12-05T09:59:00Z", new Date("2026-12-05T10:05:00Z"))).toBe("Prices of 5 Dec, 3:29 pm IST");   // before the 3:30 pm close
     expect(screenerDateLine(null, "2026-12-05T10:00:00Z", new Date("2026-12-05T10:05:00Z"))).toBe("Prices of the 5 Dec close");     // at or after it

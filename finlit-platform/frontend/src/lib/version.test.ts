@@ -27,5 +27,5 @@ describe("fetchServerVersion", () => {
 });
 describe("footer line", () => {
   it("formats the build date", () => { expect(builtOn("2026-10-31T08:00:00Z")).toBe("31 Oct 2026"); expect(builtOn("nope")).toBe(""); });
-  it("reads like the support line", () => { expect(versionLine("abc1234", "2026-10-31T08:00:00Z")).toBe("Version abc1234 · built 31 Oct 2026"); expect(versionLine("dev", "")).toBe("Version dev"); });
+  it("reads like the support line", () => { expect(versionLine("abc1234", "2026-10-31T08:00:00Z")).toBe("Version abc1234 · Built 31 Oct 2026"); expect(versionLine("dev", "")).toBe("Version dev"); });
 });

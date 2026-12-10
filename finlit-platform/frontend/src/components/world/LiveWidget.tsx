@@ -12,6 +12,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LOAD_TIMEOUT_MS, loadWidgetScript, scriptUrl, useConsent, useLiveWidgets, usePhone, useSiteTheme, whenDefined, widgetAttributes,
   type LiveWidgetConfig, type LoadFailure, type WidgetSlot } from "../../lib/liveWidgets";
 import "../../styles/live-widgets.css";
+import { capFirst } from "../../lib/dots";
 
 type Phase = "wait" | "loading" | "ready" | "failed";
 const TAP_TEXT: Record<WidgetSlot, string> = { strip: "Show live prices", board: "Show the live board", calendar: "Show the live calendar" };
@@ -83,7 +84,7 @@ export function LiveWidget({ slot, height, fallback, title, timeoutMs = LOAD_TIM
     <div className="lw-head">
       {live ? <span className="lw-live"><i aria-hidden="true" />Live</span> : <span className="lw-own">FinLit data</span>}
       <b>{live ? (title ?? w?.what ?? "Live prices") : slot === "calendar" ? "India's latest releases" : "World markets, daily closes"}</b>
-      {live && w && <span className="lw-src">{w.delay} · {w.attribution}</span>}
+      {live && w && <span className="lw-src">{w.delay} · {capFirst(w.attribution)}</span>}
     </div>
   );
 

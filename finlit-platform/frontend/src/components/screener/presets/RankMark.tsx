@@ -8,5 +8,5 @@ export function RankMark({ rank, top = false }: { rank: number; top?: boolean })
 /** The words of the line between the top rows and the rest: "Top 10 above · the other 24 that pass". */
 export function restLine(top: number, count: number): string {
   const rest = Math.max(0, count - top);
-  return `Top ${top} above · the other ${rest} ${rest === 1 ? "that passes" : "that pass"}`;
+  return `Top ${top} above · The other ${rest} ${rest === 1 ? "that passes" : "that pass"}`;
 }

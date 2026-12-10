@@ -26,7 +26,7 @@ function Preview() {
       <div className="ext-demo" role="img" aria-label={`Example of the FinLit card: Reliance Industries, ${label}, and key figures`}>
         <div className="eh"><Icon name="bars" />FinLit Ventures</div>
         <div className="eb">
-          <h4>Reliance Industries Ltd</h4><small>RELIANCE · Oil &amp; Gas · example</small>
+          <h4>Reliance Industries Ltd</h4><small>RELIANCE · Oil &amp; Gas · Example</small>
           <div className="ep">
             <div className="ephd"><b>FinLit Prism</b><span><strong>78</strong> <small>/100</small><i>Healthy</i></span></div>
             <div className="eb2">
@@ -60,7 +60,7 @@ export function BrowserExtensionPage() {
           <section className="ext-card" aria-labelledby="ext-get">
             {installed ? (
               <>
-                <span className="ext-badge ok"><Icon name="check" /> Installed · version {installed}</span>
+                <span className="ext-badge ok"><Icon name="check" /> Installed · Version {installed}</span>
                 <h2 id="ext-get">You're all set</h2>
                 <p>Select a word or a company name below, or on any page you read, then press the small green FinLit button that appears beside your selection. You can also right-click and choose <b>Look up on FinLit</b>, or press <b>Alt+Shift+F</b>.</p>
                 <WhatYouGet />
@@ -74,7 +74,7 @@ export function BrowserExtensionPage() {
               </>
             ) : (
               <>
-                <span className="ext-badge">Free · one click from the Chrome Web Store</span>
+                <span className="ext-badge">Free · One click from the Chrome Web Store</span>
                 <h2 id="ext-get">Add FinLit to your browser</h2>
                 <p>Understand any term and see any company's FinLit score wherever you read: news sites, research notes, blogs. No copying and pasting, no switching tabs.</p>
                 <WhatYouGet />

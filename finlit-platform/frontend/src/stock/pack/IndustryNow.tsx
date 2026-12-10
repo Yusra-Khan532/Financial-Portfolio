@@ -59,12 +59,12 @@ export function PulseView({ g, page, ind }: { g: GroupRow; page: IndustryPage | 
   const seen = six ? new Set(six.bands.map((b) => OF_CODE[b.state_code])) : new Set<StateKey>(), present = STATE_LEGEND.filter((s) => seen.has(s));
   // task #542 (item 59c, d): the stage it is on (the deep fall is a kind of Bouncing back; No clear signal is between stages), on the date of the reading
   const here = cycleStep(k), notes = page ? cycleNotes(page) : {}, on = f.date ? dm(f.date) : null;
-  const hereNote = (on ? `here on ${on}` : "here") + (k === "crash" ? " · after a deep fall" : "");
+  const hereNote = (on ? `here on ${on}` : "here") + (k === "crash" ? " · After a deep fall" : "");
   const row = (lab: string, help: string, v: string) => <div className="ws-row"><span>{lab}<Tip text={help} label={`About “${lab}”`} /></span><b>{v}</b></div>;
   return (
     <div className="ws54" id="ws-now">
       <div className="sp-sec ws-box ws54-read">
-        <p className="ws-cap">Sector Pulse · the last few days</p>
+        <p className="ws-cap">Sector Pulse · The last few days</p>
         <p className="ws-chiprow"><StateChip k={k} /><Tip text={STATE_HELP[k]} label="About the industry's state" />{page?.since_label && <span className="ws54-since">since {page.since_label}</span>}</p>
         {page?.summary && <p className="ws-txt">{page.summary}</p>}
         {page ? <div className="ws54-tiles">{tiles(page).map((t) => <Tile key={t.k} k={t.k} help={t.help} v={t.v} sub={t.sub} />)}</div>
@@ -121,7 +121,7 @@ export function RotationView({ rot, ind }: { rot: RotationCard | undefined; ind:
   return (
     <div className="ws54" id="ws-rot">
       <div className="sp-sec ws-box ws54-read">
-        <p className="ws-cap">Sector Rotation · the last few months</p>
+        <p className="ws-cap">Sector Rotation · The last few months</p>
         {rot && corner ? <>
           <p className="ws-chiprow"><BoxChip corner={corner} /><Tip text={BOX_HELP[corner]} label={`About “${BOX[corner].word}”`} />{rot.weeks_in_corner != null && <span className="ws54-since">{rot.weeks_in_corner} {rot.weeks_in_corner === 1 ? "week" : "weeks"} in this box{rot.previous_corner_name ? `, after ${rot.previous_corner_name}` : ""}</span>}</p>
           <p className="ws-txt">{rotationLine(ind, rot)}</p>

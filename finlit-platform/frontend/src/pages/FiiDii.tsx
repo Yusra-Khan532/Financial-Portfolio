@@ -18,6 +18,7 @@ import {
 import { BarChart, CAL_LEGEND, CalendarHeat, LineChart } from "../components/FlowsCharts";
 import "../styles/flows.css";
 import { ExtMark } from "../lib/icons";
+import { capFirst } from "../lib/dots";
 
 const tone = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "gain" : "loss");
 const arrow = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "▲ " : "▼ ");
@@ -47,7 +48,7 @@ function Latest({ f, st }: Pick<Ctx, "f" | "st">) {
   const sp = splitOf(l), comb = l.dii?.net != null && l.fii.net != null ? l.fii.net + l.dii.net : null;
   return (
     <section className="fl-panel fl-latest" aria-labelledby="flLatest">
-      <div className="fl-ph"><h2 id="flLatest">Latest session</h2><span className="fl-date">{longDate(l.d)} · {ageLabel(l.d, f.today)}</span></div>
+      <div className="fl-ph"><h2 id="flLatest">Latest session</h2><span className="fl-date">{longDate(l.d)} · {capFirst(ageLabel(l.d, f.today))}</span></div>
       <div className="fl-two">
         <SideFig name="FII / FPI" s={l.fii} word="Foreign portfolio investors, cash market" />
         {l.dii ? <SideFig name="DII" s={l.dii} word="Domestic institutions, cash market" /> : <div className="fl-fig"><div className="l"><span>DII</span></div><b className="big">—</b><div className="w" style={{ color: "var(--muted)" }}>{st === "none" ? "Not published to us" : "No figure for this session"}</div></div>}
@@ -71,8 +72,8 @@ function StreakCard({ title, s, avail, days, k }: { title: string; s: Streak | n
       <h2>{title}</h2>
       {!avail ? <p className="fl-na">Not published to us.</p> : !s || s.side === "flat" || !s.days ? <div className="v">—</div> : <>
         <div className="v"><span className={s.side === "buying" ? "gain" : "loss"}>{s.side === "buying" ? "▲" : "▼"} {s.days} {s.days === 1 ? "day" : "days"}</span>{" "}<small className={s.side === "buying" ? "gain" : "loss"}>{s.side}</small></div>
-        <p>{s.since ? <>Since {dateIN(s.since, { day: "numeric", month: "short" })} · </> : null}<b>{inr(s.sum, { sign: true })}</b> in total{s.velocity != null && <> · velocity <b>{inr(s.velocity, { d: 0, sign: true })}/day</b></>}</p>
-        {from && <p className="fl-srcl" title={s.basis}>Sum of {k.toUpperCase()} net, cash market · {from}</p>}</>}
+        <p>{s.since ? <>Since {dateIN(s.since, { day: "numeric", month: "short" })} · </> : null}<b>{inr(s.sum, { sign: true })}</b> in total{s.velocity != null && <> · Velocity <b>{inr(s.velocity, { d: 0, sign: true })}/day</b></>}</p>
+        {from && <p className="fl-srcl" title={s.basis}>Sum of {k.toUpperCase()} net, cash market · {capFirst(from)}</p>}</>}
     </div>
   );
 }
@@ -96,7 +97,7 @@ function Activities({ f, st, range, setRange, view, setView }: Ctx) {
   const short = (d: string) => dateIN(d, { day: "numeric", month: "short", year: "numeric" });
   return (
     <section className="fl-panel" aria-labelledby="flAct" id="chart">
-      <div className="fl-ph"><h2 id="flAct">FII/DII activities {view === "cum" ? "· cumulative net flows (₹ crore)" : "· daily net flows (₹ crore)"}</h2>
+      <div className="fl-ph"><h2 id="flAct">FII/DII activities {view === "cum" ? "· Cumulative net flows (₹ crore)" : "· Daily net flows (₹ crore)"}</h2>
         <div className="fl-seg" role="radiogroup" aria-label="Range">{RANGES.map(([k]) => <button key={k} type="button" role="radio" aria-checked={range === k} className={range === k ? "on" : ""} onClick={() => setRange(k)}>{k}</button>)}</div></div>
       <div className="fl-ctrl">
         <div className="fl-seg" role="radiogroup" aria-label="Chart type"><button type="button" role="radio" aria-checked={view === "cum"} className={view === "cum" ? "on" : ""} onClick={() => setView("cum")}>Cumulative lines</button><button type="button" role="radio" aria-checked={view === "bars"} className={view === "bars" ? "on" : ""} onClick={() => setView("bars")}>Daily net bars</button></div>
@@ -114,7 +115,7 @@ function Activities({ f, st, range, setRange, view, setView }: Ctx) {
         <span><i style={{ background: "var(--gold)" }} />Overall (FII + DII, only sessions with both): {windowText(av.both)}</span></> : <span>{side === "fii" ? "FII" : "DII"}: {windowText(side === "fii" ? av.fii : av.dii)}</span>}
         {st === "partial" && av.dii && av.dii.n < rows.length && <b>{diiFeedText(feedFrom)}</b>}</p>}
       <p className="fl-sum" aria-label="Totals for the range">
-        <span>{rows.length} sessions · {rows.length ? `${dateIN(rows[0].d, { day: "numeric", month: "short", year: "numeric" })} to ${dateIN(rows[rows.length - 1].d, { day: "numeric", month: "short", year: "numeric" })}` : ""}{mixText(mixOf(rows)) ? ` · sums of the daily nets; ${mixText(mixOf(rows))}` : ""}</span>
+        <span>{rows.length} sessions · {capFirst(rows.length ? `${dateIN(rows[0].d, { day: "numeric", month: "short", year: "numeric" })} to ${dateIN(rows[rows.length - 1].d, { day: "numeric", month: "short", year: "numeric" })}` : "")}{mixText(mixOf(rows)) ? ` · Sums of the daily nets; ${mixText(mixOf(rows))}` : ""}</span>
         <span>FII{st !== "none" && gapDays > 0 ? " (whole range)" : ""} <b className={tone(tot("fii"))}>{inr(tot("fii"), { sign: true })}</b></span>
         {st !== "none" && !gapDays && <><span>DII <b className={tone(tot("dii"))}>{inr(tot("dii"), { sign: true })}</b></span><span>Overall <b className={tone(both?.overall)}>{inr(both?.overall, { sign: true })}</b></span></>}
         {st !== "none" && gapDays > 0 && both && <span className="fl-sum-b"><em>Where DII exists, {short(both.from)} to {short(both.to)} ({both.n} sessions{both.gaps.length ? `; ${gapText(both.gaps)}` : ""}):</em> FII <b className={tone(both.fii)}>{inr(both.fii, { sign: true })}</b> · DII <b className={tone(both.dii)}>{inr(both.dii, { sign: true })}</b> · Overall <b className={tone(both.overall)}>{inr(both.overall, { sign: true })}</b></span>}
@@ -183,7 +184,7 @@ function Calendars({ f, st, day, setDay }: Ctx) {
   const partYear = yr.length > 0 && yr[0].d === f.coverage.from;      // the data starts inside the last 12 months, so the window is "since the first day", not "1Y"
   return (
     <section className="fl-panel" aria-labelledby="flCal" id="calendar">
-      <div className="fl-ph"><h2 id="flCal">Daily flow calendar · {yr.length ? (partYear ? "since " : "from ") + short(yr[0].d) : "last year"}</h2></div>
+      <div className="fl-ph"><h2 id="flCal">Daily flow calendar · {capFirst(yr.length ? (partYear ? "since " : "from ") + short(yr[0].d) : "Last year")}</h2></div>
       {from && <p className="fl-note">Both are shown from {longDay(from)}.</p>}
       {st === "partial" && <p className="fl-note" id="flCalFeed"><b>{diiFeedText(f.coverage.diiFrom ?? availability(yr).dii?.from)}</b></p>}
       <p className="fl-note">One square per trading day. Deeper green is bigger net buying, deeper red bigger net selling; the scale is set by that side's own 92nd-percentile day, so a few extreme days do not wash out the rest. Select any day to read its figures.</p>
@@ -208,7 +209,7 @@ function Context({ f, st }: Ctx) {
     const v = s === "fii" ? l.fii.net : l.dii?.net ?? null, p = percentileOf(f.days, s, v);
     return (
       <div className="fl-card" key={s}>
-        <span className="k">{name} · latest session</span>
+        <span className="k">{name} · Latest session</span>
         {p && v != null ? <><b className={"n " + tone(v)}>{p.pct.toFixed(0)}%</b>
           <p>The latest {name} net {v < 0 ? "selling" : "buying"} of <b>{inr(Math.abs(v))}</b> is bigger than <b>{p.pct.toFixed(0)}%</b> of all {p.n.toLocaleString("en-IN")} sessions in our data.</p>
           <div className="fl-meter" aria-hidden="true"><i style={{ width: `${p.pct}%`, background: v < 0 ? "var(--loss)" : "var(--gain)" }} /></div></>
@@ -251,10 +252,10 @@ function Records({ f, st }: Ctx) {
   const list = (s: SideKey, name: string) => (["buying", "selling"] as const).map((side) => {
     const r = topRuns(f.days, s, side, 5);
     return (
-      <div key={s + side}><h4 className={side === "buying" ? "gain" : "loss"}>{side === "buying" ? "▲ Longest buying streaks" : "▼ Longest selling streaks"} · {name}</h4>
+      <div key={s + side}><h4 className={side === "buying" ? "gain" : "loss"}>{side === "buying" ? "▲ Longest buying streaks" : "▼ Longest selling streaks"} · {capFirst(name)}</h4>
         {r.length ? <ol>{r.map((x, i) => (
           <li key={x.from}><span className="r">{i + 1}</span>
-            <span className="d"><b>{x.days} sessions</b> · {dateIN(x.from, { day: "numeric", month: "short", year: "numeric" })} to {dateIN(x.to, { day: "numeric", month: "short", year: "numeric" })}{x.current && <em>ongoing</em>}{x.touchesStart && <em>began before our data</em>}</span>
+            <span className="d"><b>{x.days} sessions</b> · {capFirst(dateIN(x.from, { day: "numeric", month: "short", year: "numeric" }))} to {dateIN(x.to, { day: "numeric", month: "short", year: "numeric" })}{x.current && <em>ongoing</em>}{x.touchesStart && <em>began before our data</em>}</span>
             <span className={"s " + tone(x.sum)}>{inr(x.sum, { sign: true })}</span></li>))}</ol> : <p className="fl-na">None in the data.</p>}
       </div>);
   });
@@ -295,7 +296,7 @@ function Periods({ f, st }: Ctx) {
   const pa = ps.find((p) => p.key === a) || ps[0], pb = ps.find((p) => p.key === b) || ps[0];
   const mx = Math.max(1, ...ps.flatMap((p) => [Math.abs(perDay(p, "fii") ?? 0), Math.abs(perDay(p, "dii") ?? 0)]));
   const card = (p: Period) => (
-    <div><h3>{p.label}</h3><small>{dateIN(p.from, { day: "numeric", month: "short" })} to {dateIN(p.to, { day: "numeric", month: "short", year: "numeric" })} · {p.days} sessions{mixText(p.mix) ? ` · ${mixText(p.mix)}` : ""}</small>
+    <div><h3>{p.label}</h3><small>{dateIN(p.from, { day: "numeric", month: "short" })} to {dateIN(p.to, { day: "numeric", month: "short", year: "numeric" })} · {p.days} sessions{mixText(p.mix) ? ` · ${capFirst(mixText(p.mix))}` : ""}</small>
       <dl><div><dt>FII net</dt><dd className={tone(p.fii)}>{inr(p.fii, { sign: true })}</dd></div><div><dt>FII per session</dt><dd>{inr(perDay(p, "fii"), { sign: true })}</dd></div>
         {st !== "none" && <><div><dt>DII net</dt><dd className={tone(p.diiNet)}>{inr(p.diiNet, { sign: true })}</dd></div><div><dt>DII per session</dt><dd>{inr(perDay(p, "dii"), { sign: true })}</dd></div></>}
         {st !== "none" && p.diiNet == null && p.common && <div><dt>Where DII exists ({dateIN(p.common.from, { day: "numeric", month: "short" })} to {dateIN(p.common.to, { day: "numeric", month: "short", year: "numeric" })}, {p.common.days} sessions)</dt><dd>FII {inr(p.common.fii, { sign: true })} · DII {inr(p.common.dii, { sign: true })} · Overall {inr(p.common.overall, { sign: true })}</dd></div>}
@@ -323,7 +324,7 @@ function Derivatives({ f }: Ctx) {
   const rows = d?.rows.filter((r) => r.participant === p) || [];
   return (
     <section className="fl-panel" aria-labelledby="flDer">
-      <div className="fl-ph"><h2 id="flDer">Derivatives positioning (F&amp;O) · participant-wise open interest</h2>
+      <div className="fl-ph"><h2 id="flDer">Derivatives positioning (F&amp;O) · Participant-wise open interest</h2>
         {d && <div className="fl-seg" role="radiogroup" aria-label="Participant">{PARTS.map((x) => <button key={x} type="button" role="radio" aria-checked={p === x} className={p === x ? "on" : ""} onClick={() => setP(x)}>{x}</button>)}</div>}</div>
       {!d ? <p className="fl-na">The exchanges' participant-wise open-interest file is not available to us right now, so there is no positioning to show.</p> : <>
         <p className="fl-note">Contracts outstanding at the close of {dateIN(d.asOf)}, split into long (bought) and short (sold). Net long means more bought than sold. This is positioning, not a view on direction.</p>
@@ -342,7 +343,7 @@ function Fpi({ f }: Ctx) {
   const p = f.fpi;
   return (
     <section className="fl-panel" aria-labelledby="flFpi">
-      <div className="fl-ph"><h2 id="flFpi">FPI flows across asset classes</h2>{p && <span className="fl-chip">NSDL · {dateIN(p.asOf)}</span>}</div>
+      <div className="fl-ph"><h2 id="flFpi">FPI flows across asset classes</h2>{p && <span className="fl-chip">NSDL · {capFirst(dateIN(p.asOf))}</span>}</div>
       {!p ? <p className="fl-na">NSDL's all-asset FPI figures are not available to us right now.</p> : <>
         <p className="fl-note">The cash-market figures above are equity only. NSDL's reporting adds what foreign portfolio investors did in debt and hybrid instruments on the latest reporting day (₹ crore).</p>
         <div className="fl-fpi">{([["Equity", p.equityNet], ["Debt", p.debtNet], ["Hybrid", p.hybridNet], ["Total", p.totalNet]] as const).map(([k, v]) => <div key={k}><span>{k}</span><b className={tone(v)}>{v == null ? "—" : <>{arrow(v)}{inr(v, { sign: true })}</>}</b><small>{v == null ? "not published" : v > 0 ? "net inflow" : v < 0 ? "net outflow" : "flat"}</small></div>)}
@@ -389,7 +390,7 @@ function Sources({ f, st }: Ctx) {
       <div className="fl-ph"><h2 id="flSrc">Sources and method</h2>{f.updatedAt && <span className="fl-chip">Refreshed {dateIN(f.updatedAt)}</span>}</div>
       <p className="fl-note">{c.sessions.toLocaleString("en-IN")} sessions{c.from && c.to ? ` from ${dateIN(c.from)} to ${dateIN(c.to)}` : ""}. {st === "full" ? "DII figures are present for every session." : st === "partial" ? `DII figures exist for ${c.diiSessions.toLocaleString("en-IN")} of them${c.diiFrom ? `, from ${dateIN(c.diiFrom)}` : ""}. ${c.diiReason ?? "The rest are shown as gaps, never as zero."}` : "No DII figures could be obtained from the sources we are allowed to use, so every DII view says so instead of showing a number."}</p>
       <ul>{f.sources.map((s) => (
-        <li key={s.id}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a><span><b className={`fl-badge ${s.status}`}>{STATUS[s.status]}</b>{s.lastDate ? ` · latest ${dateIN(s.lastDate)}` : ""}</span><span>{s.covers}{s.note ? `${/[.!?]$/.test(s.covers ?? "") ? "" : "."} ${s.note}` : ""}</span></li>))}</ul>
+        <li key={s.id}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a><span><b className={`fl-badge ${s.status}`}>{STATUS[s.status]}</b>{s.lastDate ? ` · Latest ${dateIN(s.lastDate)}` : ""}</span><span>{s.covers}{s.note ? `${/[.!?]$/.test(s.covers ?? "") ? "" : "."} ${s.note}` : ""}</span></li>))}</ul>
       {f.method && <p className="fl-note"><b>How each figure and total is made.</b> {f.method}</p>}
       {f.bases && <div className="fl-bases" role="group" aria-label="What each source label means">{(["nse", "nsdl", "manual"] as const).map((k) => f.bases?.[k] && <p key={k}><b>{f.bases[k].label}</b>: {f.bases[k].basis}</p>)}</div>}
       <Reconcile f={f} />
@@ -453,7 +454,7 @@ export function FiiDiiPage() {
         description="Net buying (bought minus sold) by FIIs and DIIs on the latest day, with streaks and history.">
         <div className="fl-chips">
           {mood && <span className={"fl-chip " + (out ? "out" : inn ? "in" : "")}>{out ? "▼" : inn ? "▲" : "●"} {mood}</span>}
-          {f?.latest && <span className="fl-chip">Last updated {ageLabel(f.latest.d, f.today)} · {dateIN(f.latest.d)}</span>}
+          {f?.latest && <span className="fl-chip">Last updated {ageLabel(f.latest.d, f.today)} · {capFirst(dateIN(f.latest.d))}</span>}
           {f && st === "none" && <span className="fl-chip">FII only: DII not available</span>}
           <button type="button" className="fl-chip" onClick={share} aria-label="Share or copy the link to this page, with the current range and chart type">Share<ExtMark /></button>
         </div>
@@ -464,10 +465,10 @@ export function FiiDiiPage() {
         {f && ctx && <>
           <div className="fl-top"><Latest f={f} st={st} />
             <div className="fl-side"><StreakCard title="FII streak" s={f.streaks.fii} avail days={f.days} k="fii" /><StreakCard title="DII streak" s={f.streaks.dii} avail={st !== "none"} days={f.days} k="dii" />
-              <div className="fl-panel fl-st"><h2>Last {f.last30.days} sessions · net flows</h2>
+              <div className="fl-panel fl-st"><h2>Last {f.last30.days} sessions · Net flows</h2>
                 <div className="fl-30"><div><span>FII</span><b className={tone(f.last30.fii)}>{f.last30.fii == null ? "—" : <>{arrow(f.last30.fii)}{inr(f.last30.fii, { sign: true })}</>}</b></div><div><span>DII</span>{f.last30.dii == null ? <b>—</b> : <b className={tone(f.last30.dii)}>{arrow(f.last30.dii)}{inr(f.last30.dii, { sign: true })}</b>}</div></div>
                 <p className="fl-srcl" title={f.last30.basis}>{sumText(f.days.slice(-f.last30.days))}{f.last30.fii == null && f.days.slice(-f.last30.days).some((d) => d.gap) ? ". No total while a session has no figure yet." : ""}</p></div></div></div>
-          {summary.length > 0 && <section className="fl-panel fl-say" aria-labelledby="flSay"><div className="fl-ph"><h2 id="flSay">What the numbers say</h2><span className="fl-chip">Automatic reading · describes the past only</span></div><ul>{summary.map((s) => <li key={s}>{s}</li>)}</ul></section>}
+          {summary.length > 0 && <section className="fl-panel fl-say" aria-labelledby="flSay"><div className="fl-ph"><h2 id="flSay">What the numbers say</h2><span className="fl-chip">Automatic reading · Describes the past only</span></div><ul>{summary.map((s) => <li key={s}>{s}</li>)}</ul></section>}
           <Activities {...ctx} />
           <Calendars {...ctx} />
           <Context {...ctx} />

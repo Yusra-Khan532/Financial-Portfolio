@@ -76,7 +76,7 @@ describe("the Add shares window", () => {
     fireEvent.click(screen.getByRole("button", { name: "Find the shares" }));
     const out = screen.getByRole("status").textContent!;
     expect(out).toMatch(/“aarti pharma” → Aarti Pharmalabs Ltd NSE AARTIPHARM/);
-    expect(out).toMatch(/“relaince” → Reliance Industries Ltd NSE RELIANCE · close match, please check/);
+    expect(out).toMatch(/“relaince” → Reliance Industries Ltd NSE RELIANCE · Close match, please check/);
     expect(out).toMatch(/“526433” → Asm Technologies Ltd BSE 526433/);
     expect(out).toMatch(/“zzzqq” → no match/);
     fireEvent.click(screen.getByRole("button", { name: "Review 4 shares in the table" }));

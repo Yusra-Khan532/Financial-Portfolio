@@ -177,7 +177,7 @@ describe("the DCF page (task #396)", () => {
   });
   it("the page reads: intrinsic value first with its 'not a forecast' line, the breakdown with its signs, then the methodology card", () => {
     openPage();
-    expect(document.querySelector(".dcx-ivs")?.textContent).toBe("Estimated from your assumptions · not a forecast of the share price");
+    expect(document.querySelector(".dcx-ivs")?.textContent).toBe("Estimated from your assumptions · Not a forecast of the share price");
     expect([...document.querySelectorAll(".dcx-bridge .op")].map((e) => e.textContent)).toEqual(["", "+", "", "=", "−", "=", "÷", "="]);
     expect(screen.getByRole("heading", { name: "Methodology and important notes" })).toBeTruthy();
     expect(document.querySelector("details.dcx-dsc")?.textContent).toMatch(/not a forecast of the future share price/);

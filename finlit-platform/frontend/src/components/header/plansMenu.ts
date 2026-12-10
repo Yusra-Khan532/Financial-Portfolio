@@ -4,6 +4,7 @@
 // While SHOW_PRICES (lib/config.ts) is false every paid plan reads "Launching soon · N of <total> tools" (the total is PLANS.n, never typed); with it true, "₹… + GST billed yearly" and "₹…/mo".
 import type { PlanKey } from "../../lib/auth";
 import { SHOW_PRICES } from "../../lib/config";
+import { capFirst } from "../../lib/dots";
 
 type GoLive = typeof import("../../landing/goliveData.js");
 export type PlanRow = { key: PlanKey; name: string; tools: number; yearly: number };
@@ -42,12 +43,12 @@ const toolsText = (r: PlanRow, total: number) => (r.tools >= total ? `all ${tota
 /** The row's line, shown in the menu's footer line while the row is hovered or focused (header-menus.json `sub`). */
 export function planLine(r: PlanRow, info: PlansInfo, prices: boolean = SHOW_PRICES): string {
   const tools = toolsText(r, info.total);
-  if (r.key === "free") return `Free for good · ${tools}`;
+  if (r.key === "free") return `Free for good · ${capFirst(tools)}`;
   if (r.key === "combined") {
     const apart = info.oneNeed.filter((x) => x.key !== "combined").reduce((n, x) => n + x.yearly, 0);
-    return (prices ? `${inr(r.yearly)} + GST billed yearly, ${inr(apart - r.yearly)} less than the two apart` : "Launching soon; both one-area plans for less") + ` · ${tools}`;
+    return (prices ? `${inr(r.yearly)} + GST billed yearly, ${inr(apart - r.yearly)} less than the two apart` : "Launching soon; both one-area plans for less") + ` · ${capFirst(tools)}`;
   }
-  return (prices ? `${inr(r.yearly)} + GST billed yearly` : "Launching soon") + ` · ${tools}`;
+  return (prices ? `${inr(r.yearly)} + GST billed yearly` : "Launching soon") + ` · ${capFirst(tools)}`;
 }
 /** The price at the row's right edge with prices on ("₹458/mo", Free "₹0"); nothing while prices are hidden. */
 export const planMeta = (r: PlanRow, prices: boolean = SHOW_PRICES): string => (!prices ? "" : r.key === "free" ? "₹0" : `${inr(r.yearly / 12)}/mo`);

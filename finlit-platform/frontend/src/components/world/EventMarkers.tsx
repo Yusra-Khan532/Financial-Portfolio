@@ -6,6 +6,7 @@ import { Link } from "react-router";
 import { useWorldStatus } from "../../lib/world";
 import { useMarkers, type Marker } from "../../lib/worldCalendar";
 import "../../styles/world-calendar.css";
+import { capFirst } from "../../lib/dots";
 
 const DAY = 86_400_000;
 const t = (iso: string) => Date.parse(iso + "T00:00:00Z");
@@ -24,8 +25,8 @@ export function EventMarkers({ from, to, limit = 8 }: { from: string; to: string
   return (
     <div className="wdc-mk" aria-label="Economic calendar events in this chart's range">
       <span className="wdc-mk-h">High-importance releases for India in this range (IST)</span>
-      <div className="wdc-mk-track">{pts.map((m) => <span key={m.id} className="wdc-mk-dot" style={{ left: `${m.x}%` }} title={`${m.ist} · ${m.country} · ${m.title}`} />)}</div>
-      <ul>{pts.slice(0, limit).map((m) => <li key={m.id}><b>{m.ist}</b> {m.country} · {m.title}{m.actual ? ` · ${m.actual}` : ""}</li>)}
+      <div className="wdc-mk-track">{pts.map((m) => <span key={m.id} className="wdc-mk-dot" style={{ left: `${m.x}%` }} title={`${m.ist} · ${capFirst(m.country)} · ${capFirst(m.title)}`} />)}</div>
+      <ul>{pts.slice(0, limit).map((m) => <li key={m.id}><b>{m.ist}</b> {m.country} · {capFirst(m.title)}{m.actual ? ` · ${capFirst(m.actual)}` : ""}</li>)}
         <li><Link to="/world/calendar">Open the economic calendar</Link></li></ul>
     </div>
   );

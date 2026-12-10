@@ -148,7 +148,7 @@ export const GROUP_BTNS: { id: Exclude<GroupBy, "none">; label: string }[] = [{ 
 export const PEERS_I = "The share price over the last 12 months against similar companies and the sector index, with its place among them.";
 export const COLS: Col[] = [
   { k: "co", t: "Company", c: "c-co", s: "s", v: "all" },
-  { k: "px", t: "Price · today", c: "c-px r", s: "chgp", v: "price", title: "Sort by today's move" },
+  { k: "px", t: "Price · Today", c: "c-px r", s: "chgp", v: "price", title: "Sort by today's move" },
   { k: "since", t: "Since added", c: "r", s: "since", v: "price" },
   { k: "tg", t: "Your target", c: "c-tg", s: "dist", v: "price" },
   { k: "m1", t: "1 month", c: "r", s: "m1", v: "price" },

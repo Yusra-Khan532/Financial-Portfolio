@@ -97,7 +97,7 @@ function RecentCard({ symbol }: { symbol: string }) {
       <span className="pzr-rc-s">{symbol}</span>
       {s.isLoading ? <span className="skeleton pzr-rc-sk" /> : d ? <>
         <span className="pzr-rc-n">{rated ? score1(d.final) : "—"}</span>
-        <span className="pzr-rc-l"><i aria-hidden="true" />{rated ? tone!.word : "Not rated"}{d.status === "PROVISIONAL" ? " · provisional" : ""}</span>
+        <span className="pzr-rc-l"><i aria-hidden="true" />{rated ? tone!.word : "Not rated"}{d.status === "PROVISIONAL" ? " · Provisional" : ""}</span>
         {parts.length > 0 && <span className="pzr-rc-b" aria-hidden="true">{parts.map((k, i) => <i key={k} style={{ "--c": partVar(k, i), flex: 1 } as React.CSSProperties} title={partInfo(k).name}><b style={{ height: `${Math.max(4, d.parts![k] ?? 0)}%` }} /></i>)}</span>}
         <small>{d.confidence != null ? `${pctWhole(d.confidence)} of inputs · ` : ""}{dateFormat({ day: "numeric", month: "short" }).format(new Date(d.generatedAt))}</small>
       </> : <span className="pzr-rc-l none">No stored rating yet</span>}

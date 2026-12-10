@@ -18,7 +18,7 @@ export function ReturnsBlock({ head, asOf }: { head: Headline[]; asOf: string | 
       <ul className="etf-r3">
         {head.map((h) => (
           <li key={h.key} className="etf-rc">
-            <span className="label">{h.label}{h.key === "5y" && <small> · total</small>}</span>
+            <span className="label">{h.label}{h.key === "5y" && <small> · Total</small>}</span>
             {h.value == null ? (
               <>
                 <b className="etf-rbig etf-blank-big" aria-label="Not available">—</b>

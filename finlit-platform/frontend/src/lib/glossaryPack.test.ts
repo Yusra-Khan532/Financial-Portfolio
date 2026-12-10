@@ -19,7 +19,7 @@ describe("the pack's figures", () => {
     const n = letterCounts(TERMS, LETTERS, {});
     expect(n.A).toBe(66);                                              // task #381: the 1,000-term glossary added 45 terms under A
     expect({ "0–9": n["0–9"], B: n.B, C: n.C, D: n.D, S: n.S, Z: n.Z }).toEqual({ "0–9": 1, B: 69, C: 139, D: 92, S: 120, Z: 3 });
-    expect(countLine(pick(TERMS, { letter: "A" }).length)).toBe("66 terms · select a term to open it");
+    expect(countLine(pick(TERMS, { letter: "A" }).length)).toBe("66 terms · Select a term to open it");
     expect(pick(TERMS, { letter: "A" })[0].term).toBe("Absolute and annualised return");
     expect(badge(T("Average true range (ATR)"))).toBe("Updated");
     const topic = (x: string) => TERMS.filter((t) => t.topic === x).length;

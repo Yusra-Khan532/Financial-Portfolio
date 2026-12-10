@@ -8,6 +8,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../../lib/api";
 import { dateFormat } from "../../lib/format";
 import "../../styles/world.css";
+import { afterDot, capFirst } from "../../lib/dots";
 
 export type Alias = { id: number; entityId: string; entityName?: string; alias: string; lang: string; source: string; confidence: number; caseSensitive: boolean;
   context: string[]; avoid: string[]; status: "active" | "candidate" | "rejected"; note: string; reviewedAt: string | null };
@@ -36,7 +37,7 @@ export function aliasRules(a: Pick<Alias, "context" | "avoid" | "caseSensitive">
   if (a.context.length) out.push(`needs: ${a.context.join(", ")}`);
   if (a.avoid.length) out.push(`not with: ${a.avoid.join(", ")}`);
   if (a.caseSensitive) out.push("capitals matter");
-  return out.join(" · ");
+  return out.map(afterDot).join(" · ");
 }
 
 function useDebounced<T>(v: T, ms = 300): T {
@@ -88,7 +89,7 @@ function EntityCard({ e }: { e: Entity }) {
         <span className="muted mono">{e.id}</span>
         <button className="btn" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Close" : "Add alias"}</button>
       </div>
-      <p className="wd-nm-codes muted">{[...codes, e.qid ? `Wikidata ${e.qid}` : "no Wikidata id yet", e.drivers.length ? `drivers: ${e.drivers.join(", ")}` : ""].filter(Boolean).join(" · ")}</p>
+      <p className="wd-nm-codes muted">{[...codes, e.qid ? `Wikidata ${e.qid}` : "no Wikidata id yet", e.drivers.length ? `drivers: ${e.drivers.join(", ")}` : ""].filter(Boolean).map(afterDot).join(" · ")}</p>
       <ul className="wd-nm-chips">{e.aliases.map((a) => <AliasChip key={a.id} a={a} />)}</ul>
       {open && <AddAlias e={e} onDone={() => qc.invalidateQueries({ queryKey: ["world-names"] })} />}
     </li>
@@ -212,7 +213,7 @@ function TryMatch() {
         <div className="wd-nm-res" role="status">
           {r.links.length === 0 && r.ambiguous.length === 0 && r.unresolved.length === 0 && <p className="muted">Nothing in the dictionary is named here.</p>}
           {r.links.length > 0 && <ul className="wd-nm-links">{r.links.map((l, n) => (
-            <li key={l.entityId + n}><b>{l.text}</b> → {l.name} <span className="muted mono">{l.entityId}</span> <span className="muted">· {METHOD[l.method] ?? l.method}{l.context ? ", with a context word" : ""} · {l.confidence.toFixed(2)}</span></li>))}</ul>}
+            <li key={l.entityId + n}><b>{l.text}</b> → {l.name} <span className="muted mono">{l.entityId}</span> <span className="muted">· {capFirst(METHOD[l.method] ?? l.method)}{l.context ? ", with a context word" : ""} · {l.confidence.toFixed(2)}</span></li>))}</ul>}
           {r.ambiguous.map((a, n) => <p key={a.text + n} className="wd-nm-amb">“{a.text}” not linked ({a.reason}): {a.candidates.join(", ")}</p>)}
           {r.unresolved.length > 0 && <p className="muted">Names nothing matched: {r.unresolved.join(", ")}</p>}
         </div>

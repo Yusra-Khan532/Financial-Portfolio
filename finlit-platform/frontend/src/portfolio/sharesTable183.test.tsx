@@ -35,7 +35,7 @@ describe("columns by plan", () => {
   it("Gold: Prism, then four parts, then Short term and Long term under Technical view (task #388, file 38, A3); a band names the groups and a thick divider follows the score", () => {
     open("prism");
     expect(heads()).toEqual(["Share", "Size", "Qty", "Value", "Latest price", "Today", "Prism", "G&P", "Val.", "Qual.", "Risk", "Short term", "Long term", "Moves with rest"]);
-    expect([...document.querySelectorAll(".eq-band th")].map((t) => t.textContent).filter(Boolean)).toEqual(["FinLit Prism · fundamental scorei", "Technical viewi", "Against peers"]);   // each with its i (task #385)
+    expect([...document.querySelectorAll(".eq-band th")].map((t) => t.textContent).filter(Boolean)).toEqual(["FinLit Prism · Fundamental scorei", "Technical viewi", "Against peers"]);   // each with its i (task #385)
     expect(document.querySelector("thead tr:last-child th.eq-div")?.textContent).toMatch(/^G&P/);
     expect(document.body.textContent).not.toMatch(/FinLit IQ/);
   });
@@ -78,18 +78,18 @@ describe("views", () => {
     const sw = screen.getByRole("group", { name: "Group by" });
     expect(within(sw).getAllByRole("button").map((b) => b.textContent)).toEqual(["Macro sector · 2", "Sector · 2", "Industry · 3"]);
     const rows = () => [...document.querySelectorAll(".pfx-secrow button")].map((b) => b.textContent?.replace(/\s+/g, " ").trim());
-    expect(rows()).toEqual([expect.stringMatching(/^▸Capital Goods 3 shares75% of the list · move together 0\.43 \(partly\)/), expect.stringMatching(/^▸Financial Services 1 share25% of the list/)]);
+    expect(rows()).toEqual([expect.stringMatching(/^▸Capital Goods 3 shares75% of the list · Move together 0\.43 \(partly\)/), expect.stringMatching(/^▸Financial Services 1 share25% of the list/)]);
     expect(order()).toEqual([]);                                                                         // folded at first
     fireEvent.click(screen.getByRole("button", { name: "Open all" })); expect(order()).toHaveLength(4);
     fireEvent.click(screen.getByRole("button", { name: "Close all" })); expect(order()).toHaveLength(0);
     fireEvent.click(within(sw).getByRole("button", { name: /^Macro sector/ }));
     expect(rows().map((r) => r?.replace(/^▸/, "").split(" ")[0])).toEqual(["Industrials", "Financial"]);
     fireEvent.click(within(sw).getByRole("button", { name: /^Industry/ }));
-    expect(rows().some((r) => r?.includes("Electrical Equipment") && r.includes("move together 0.80 (closely)"))).toBe(true);
+    expect(rows().some((r) => r?.includes("Electrical Equipment") && r.includes("Move together 0.80 (closely)"))).toBe(true);
   });
   it("By company size: group rows plus four size cards (task #262), adding up to the list", () => {
     open("prism", "size");
-    expect([...document.querySelectorAll(".eq-sizecard")].map((c) => c.textContent)).toEqual(["Large cap3 shares75% of the list · average Prism 62", "Mid cap0 shares0% of the list", "Small cap0 shares0% of the list", "Micro cap1 share25% of the list · average Prism 50"]);
+    expect([...document.querySelectorAll(".eq-sizecard")].map((c) => c.textContent)).toEqual(["Large cap3 shares75% of the list · Average Prism 62", "Mid cap0 shares0% of the list", "Small cap0 shares0% of the list", "Micro cap1 share25% of the list · Average Prism 50"]);
     expect([...document.querySelectorAll(".pfx-secrow b")].map((b) => b.textContent)).toEqual(["Large", "Micro"]);
   });
 });

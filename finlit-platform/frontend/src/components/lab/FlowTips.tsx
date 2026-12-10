@@ -5,6 +5,7 @@ import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRe
 import { BUILDUP, FACTS, ZONE, inr, pct, tone, type FlowLines, type FlowStock } from "../../lib/flow";
 import type { Bucket } from "../../lib/flowboard";
 import { bars } from "../../lib/flowmap";
+import { capFirst } from "../../lib/dots";
 
 type Tip = { x: number; y: number; body: ReactNode } | null;
 const Ctx = createContext<{ show: (e: { clientX: number; clientY: number; pointerType?: string }, body: ReactNode) => void; hide: () => void }>({ show: () => {}, hide: () => {} });
@@ -92,7 +93,7 @@ export function StockPop({ s, lines, rank }: { s: FlowStock; lines: FlowLines; r
   const up = s.direction >= 0, pv = s.pivots, n2 = (v: number) => v.toLocaleString("en-IN", { maximumFractionDigits: v >= 1000 ? 0 : 1 });
   const rows: [string, React.ReactNode][] = [
     ["Rank", rank ?? "—"],
-    ["OI", <>{pct(s.oiChangePct, 1)} · {b ? b.name : "no build-up"}</>],
+    ["OI", <>{pct(s.oiChangePct, 1)} · {capFirst(b ? b.name : "No build-up")}</>],
     ["OI change", s.oiChange == null ? "—" : `${s.oiChange > 0 ? "+" : ""}${big(s.oiChange)}`],
     ["VWAP", s.vwap == null ? "—" : <>{n2(s.vwap)} · <span className={tone(s.vwapGapPct)}>{(s.vwapGapPct ?? 0) >= 0 ? "above" : "below"}</span></>],
     ["S1 / S2", pv ? `${n2(pv.s1)} / ${n2(pv.s2)}` : "—"],
@@ -105,12 +106,12 @@ export function StockPop({ s, lines, rank }: { s: FlowStock; lines: FlowLines; r
   return (
     <>
       <header className="oflow-pop-h">
-        <div><b>{s.symbol}</b><small>{s.name}{s.sector ? ` · ${s.sector}` : ""}</small></div>
-        <div className="r"><b>{inr(s.price)}</b><span className={tone(s.changePct)}>{pct(s.changePct)} · {s.change == null ? "" : `${s.change > 0 ? "+" : ""}${s.change.toFixed(2)}`}</span></div>
+        <div><b>{s.symbol}</b><small>{s.name}{s.sector ? ` · ${capFirst(s.sector)}` : ""}</small></div>
+        <div className="r"><b>{inr(s.price)}</b><span className={tone(s.changePct)}>{pct(s.changePct)} · {capFirst(s.change == null ? "" : `${s.change > 0 ? "+" : ""}${s.change.toFixed(2)}`)}</span></div>
       </header>
       <dl className="oflow-pop-t">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <Candles s={s} lines={lines} h={170} />
-      <p className="oflow-pop-na">15-minute bars from the 3-minute snapshots · dashed: pivot levels · shaded: the zone the price is in · gold: VWAP{pv ? ` · pivots from ${s.pivotsFrom}` : ""}</p>
+      <p className="oflow-pop-na">15-minute bars from the 3-minute snapshots · Dashed: pivot levels · Shaded: the zone the price is in · Gold: VWAP{pv ? ` · Pivots from ${s.pivotsFrom}` : ""}</p>
       <div className="oflow-pop-facts">
         <ul>{FACTS.map((f) => { const v = s.agreement.facts[f.key]; return <li key={f.key} className={v ? (up ? "y gain" : "y loss") : v == null ? "u" : "n"}><i aria-hidden="true">{v ? "✓" : v == null ? "?" : "✕"}</i>{up ? f.up : f.down}</li>; })}</ul>
       </div>

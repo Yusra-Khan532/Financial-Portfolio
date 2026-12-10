@@ -19,6 +19,7 @@ import { Avatar, ViewAs, initialOf } from "../nav/Account";
 import { HIcon, ModelMark } from "./icons";
 import { chooseRows, usePlans } from "./Menus";
 import { useMenuReader, useSearchAction } from "./shared";
+import { capFirst } from "../../lib/dots";
 
 export const OPEN_PHONE_MENU = "finlit:open-phone-menu";
 const TOOLS_KEY = "finlit.tools.button";
@@ -116,7 +117,7 @@ export function PhoneMenu() {
           <button type="button" className="flh-b flh-pm-wod" onClick={then(() => dispatchEvent(new Event(OPEN_WOD)))} aria-haspopup="dialog"><HIcon name="book" size={16} sw={1.9} />Word of the Day</button>
         </div>
         {user ? <Link to="/account/plan" className="flh-pm-acct" onClick={close}><Avatar letter={initialOf(user.name, user.email)} />
-          <span><b>{user.name || "Your account"}</b><small>Your account · {planName(planKey)} plan</small></span></Link>
+          <span><b>{user.name || "Your account"}</b><small>Your account · {capFirst(planName(planKey))} plan</small></span></Link>
           : (ready || DEMO) && <div className="flh-pm-two">
             <Link to="/login" className="flh-pm-in" onClick={close}>Sign in</Link>
             <Link to="/login?mode=signup" className="flh-pm-free" onClick={close}>Start free</Link>

@@ -3,6 +3,7 @@
 // short note on the right), and the last line that says where a question no listed one covers goes.
 import { MARKET_QUESTIONS, TABS, type Q } from "./askFlow";
 import { TOPICS } from "./askExplorer";
+import { capFirst } from "./dots";
 
 export type SuggestGroup = { title: string; items: Q[] };
 
@@ -37,7 +38,7 @@ export type Fallback = { label: string; note: string };
  *  switched off: the closest listed questions. */
 export function fallbackLine(text: string, aiReady: boolean, aiPlan: boolean, left?: number | null): Fallback {
   const t = text.trim();
-  if (aiReady) return { label: `Ask FinLit AI: “${t}”`, note: `A written answer${left != null ? ` · ${left} left this month` : ""}` };
+  if (aiReady) return { label: `Ask FinLit AI: “${t}”`, note: `A written answer${left != null ? ` · ${capFirst(left)} left this month` : ""}` };
   if (aiPlan) return { label: `Ask “${t}”`, note: "Written answers are part of the combined, Gold and Platinum plans" };
   return { label: `Search the listed questions for “${t}”`, note: "The closest ones answer at once" };
 }

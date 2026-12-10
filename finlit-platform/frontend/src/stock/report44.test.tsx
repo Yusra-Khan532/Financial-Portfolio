@@ -30,7 +30,7 @@ import { TabGroup } from "../components/TabGroup";
 afterEach(cleanup);
 const read = (p: string) => readFileSync(resolve(__dirname, "..", p), "utf8");
 
-describe("1 · the Company brief is not in the report", () => {
+describe("1 · The Company brief is not in the report", () => {
   it("the report draws no Company brief section and asks for no brief; the component, its server answer and Discover's use of it stay", () => {
     const page = read("stock/StockPage.tsx");
     expect(page).not.toContain('foldOf("company-brief")');

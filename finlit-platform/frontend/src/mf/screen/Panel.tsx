@@ -178,7 +178,7 @@ export function Panel({ q, set, fac, waiting, canScore, fold = false }: PanelPro
       <FilterGroup id="score" icon="crown" title="FinLit Mutual Fund Score" active={scoreOn(q.sc)} meta={canScore ? undefined : <span className="mfs-soon-n"><Icon name="lock" /> Gold</span>} {...og("score")}>
         <ScoreFilters sc={q.sc} canScore={canScore} onSet={(f, lo, hi) => set((s) => withScore(s, f, lo, hi))} />
       </FilterGroup>
-      <p className="mfs-sec" id="mfs-sec-start">Start here · what and how</p>
+      <p className="mfs-sec" id="mfs-sec-start">Start here · What and how</p>
       <FilterGroup id="type" title="Type and category" active={q.group ? 1 : 0} {...og("type")}>
         <Tabs label="Type" value={q.group} onPick={(v) => upd({ group: v === q.group ? "" : v, subs: v === q.group ? q.subs : [] })}
           items={[{ v: "", label: "All" }, ...TYPE_OPTS.map((t) => ({ v: t.v, label: `${t.label}${fac ? ` ${nf(typeCounts[t.v] ?? 0, 0)}` : ""}`, off: (typeCounts[t.v] ?? 1) === 0 && q.group !== t.v }))]} />

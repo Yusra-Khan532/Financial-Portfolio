@@ -15,7 +15,7 @@ afterEach(cleanup);
 const SRC = resolve(__dirname, "..");
 const read = (p: string) => readFileSync(join(SRC, p), "utf8");
 
-describe("1 · the sections' names", () => {
+describe("1 · The sections' names", () => {
   it("are the founder's list, 01 to 15 (04 to 07, 16 and 17 kept); 10 and 15 named for him", () => {
     const want: Record<string, string> = {
       business: "Company description", notes: "Strengths and weaknesses", price: "Price, technicals and returns", quarter: "Latest quarterly results",
@@ -35,7 +35,7 @@ describe("1 · the sections' names", () => {
   });
 });
 
-describe("2 · the ratio key keeps inside its card, above the table", () => {
+describe("2 · The ratio key keeps inside its card, above the table", () => {
   it("a table's scroll box bleeds exactly the card's padding (it bled 24 px, then 16 on a phone, into 18 and 14 px)", () => {
     const l = read("styles/company-report-layout.css"), c47 = read("styles/report47.css");
     expect(c47).toContain("section.block .card { padding: 16px 18px; }");
@@ -67,7 +67,7 @@ describe("2 · the ratio key keeps inside its card, above the table", () => {
   });
 });
 
-describe("2b · an enlarged chart or table keeps its report section's styles", () => {
+describe("2b · An enlarged chart or table keeps its report section's styles", () => {
   it("the view holds it inside empty copies of its ancestors up to the section: same tags and classes, no ids, drawn as nothing", () => {
     document.body.innerHTML = '<section class="block ow" id="own" aria-label="x"><div class="card ow-card"><div class="cz cz-table"><div class="cz-slot"></div></div></div></section><div class="cz"><div class="cz-slot" id="out"></div></div>';
     const c = scopeChain(document.querySelector<HTMLElement>("section .cz-slot"))!;
@@ -83,7 +83,7 @@ describe("2b · an enlarged chart or table keeps its report section's styles", (
   });
 });
 
-describe("3 · bigger section headings", () => {
+describe("3 · Bigger section headings", () => {
   it("24 px (20 on a phone) with a 28 px number (24), set on the report's section head and not on :root", () => {
     const c = read("styles/report47.css");
     expect(c).toContain("section.block .sh { --ui-fs-h2: var(--fs-24); --fs-num: var(--fs-28); }");

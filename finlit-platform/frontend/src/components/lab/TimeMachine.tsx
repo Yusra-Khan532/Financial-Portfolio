@@ -12,6 +12,7 @@ import {
 import { useTip } from "./FlowTips";
 import { usePhone } from "./RsiHeatmap";
 import { ChartZoom } from "../ChartZoom";
+import { capFirst } from "../../lib/dots";
 
 const FIELDS: { k: Field; label: string; type: string; step?: string; hint?: string }[] = [
   { k: "symbol", label: "Stock", type: "text" },
@@ -67,7 +68,7 @@ function PlanFormView({ onRun, busy, serverField, serverText }: { onRun: (f: Pla
       <div className="tm-go">
         <button type="submit" className="ui-btn ui-btn--primary tm-run" disabled={busy}>{busy ? "Replaying…" : "Replay 10,000 times"}</button>
         {f.price && Number(f.price) > 0 && !errs.lower && !errs.upper && f.lower && f.upper &&
-          <span className="muted tm-gaps">Lower {pc((tick(Number(f.lower)) / tick(Number(f.price)) - 1) * 100)} · upper {pc((tick(Number(f.upper)) / tick(Number(f.price)) - 1) * 100)} from the start price</span>}
+          <span className="muted tm-gaps">Lower {pc((tick(Number(f.lower)) / tick(Number(f.price)) - 1) * 100)} · Upper {pc((tick(Number(f.upper)) / tick(Number(f.price)) - 1) * 100)} from the start price</span>}
       </div>
     </form>
   );
@@ -79,7 +80,7 @@ function OutcomePop({ r, k }: { r: TmResult; k: Outcome }) {
   const n = r.outcomes[k], med = k === "upper" ? r.medianBars.upper : k === "lower" ? r.medianBars.lower : null;
   return (
     <>
-      <header className="oflow-pop-h"><div><b>{r.text.labels[k]}</b><small>{r.plan.symbol} · {r.plan.start} to {r.plan.flatBy}</small></div>
+      <header className="oflow-pop-h"><div><b>{r.text.labels[k]}</b><small>{r.plan.symbol} · {capFirst(r.plan.start)} to {r.plan.flatBy}</small></div>
         <div className="r"><small>replays</small><b>{n0(n)}</b></div></header>
       <p className="tm-pop-p">{((n / r.sample.replays) * 100).toFixed(1)}% of {n0(r.sample.replays)} replays{med != null ? `; the middle replay reached it after ${med} bars (${med * r.sample.barMinutes} minutes)` : ""}.</p>
       <p className="muted tm-pop-p">Past sessions: {pastLine(r, k)}.</p>
@@ -219,7 +220,7 @@ export function Histogram({ r }: { r: TmResult }) {
 function RowPop({ row, r }: { row: PastRow; r: TmResult }) {
   return (
     <>
-      <header className="oflow-pop-h"><div><b>{day(row.date)}</b><small>{r.plan.symbol} · {r.plan.start} to {r.plan.flatBy}</small></div>
+      <header className="oflow-pop-h"><div><b>{day(row.date)}</b><small>{r.plan.symbol} · {capFirst(r.plan.start)} to {r.plan.flatBy}</small></div>
         <div className="r"><small>at {r.plan.flatBy}</small><b className={row.changePct > 0 ? "gain" : row.changePct < 0 ? "loss" : ""}>{pc(row.changePct)}</b></div></header>
       <dl className="oflow-pop-t one">
         <div><dt>Open at {r.plan.start}</dt><dd>{px(row.start)}</dd></div>
@@ -248,7 +249,7 @@ function Past({ r, phone }: { r: TmResult; phone: boolean }) {
         ? <ul className="tm-cards" aria-label="Every past session">{rows.map((row) => (
           <li key={row.date} className="tm-card" {...hover(row)}>
             <div className="tm-card-h"><b>{day(row.date)}</b><span className={`tm-tag o-${row.outcome}`}>{OUTCOME_SHORT[row.outcome]}</span></div>
-            <p className="muted">{row.touchAt ? `at ${row.touchAt} · ` : ""}open {px(row.start)} · at {r.plan.flatBy} <b className={row.changePct > 0 ? "gain" : row.changePct < 0 ? "loss" : ""}>{pc(row.changePct)}</b></p>
+            <p className="muted">{row.touchAt ? `at ${row.touchAt} · ` : ""}open {px(row.start)} · At {r.plan.flatBy} <b className={row.changePct > 0 ? "gain" : row.changePct < 0 ? "loss" : ""}>{pc(row.changePct)}</b></p>
           </li>))}</ul>
         : <table className="tm-table" aria-label="Every past session">
           <thead><tr><th scope="col">Session</th><th scope="col">Open at {r.plan.start}</th><th scope="col">Lower</th><th scope="col">Upper</th><th scope="col">First reached</th><th scope="col">At</th><th scope="col">Change at {r.plan.flatBy}</th></tr></thead>
@@ -269,9 +270,9 @@ function Past({ r, phone }: { r: TmResult; phone: boolean }) {
 function Result({ r, phone }: { r: TmResult; phone: boolean }) {
   return (
     <div className="tm-result" aria-labelledby="tm-res-h">
-      <h3 id="tm-res-h" className="tm-h3">{r.plan.symbol}{r.name && r.name !== r.plan.symbol ? ` · ${r.name}` : ""}: {day(r.plan.date)}, {r.plan.start} to {r.plan.flatBy}</h3>
-      <p className="muted tm-sample" role="status">{sampleLine(r)}{r.cached ? " · the same answer as an earlier run of this plan" : ""}</p>
-      <p className="muted tm-plan">Start {px(r.plan.price)} · lower {px(r.plan.lower)} ({pc(r.plan.lowerPct)}) · upper {px(r.plan.upper)} ({pc(r.plan.upperPct)})</p>
+      <h3 id="tm-res-h" className="tm-h3">{r.plan.symbol}{r.name && r.name !== r.plan.symbol ? ` · ${capFirst(r.name)}` : ""}: {day(r.plan.date)}, {r.plan.start} to {r.plan.flatBy}</h3>
+      <p className="muted tm-sample" role="status">{sampleLine(r)}{r.cached ? " · The same answer as an earlier run of this plan" : ""}</p>
+      <p className="muted tm-plan">Start {px(r.plan.price)} · Lower {px(r.plan.lower)} ({pc(r.plan.lowerPct)}) · Upper {px(r.plan.upper)} ({pc(r.plan.upperPct)})</p>
       <OutcomeBar r={r} />
       <div className="tm-block"><div className="tm-block-h"><h3 className="tm-h3">Replays bar by bar</h3><p className="muted">The price after each 5-minute bar, across {n0(r.sample.replays)} replays.</p></div>
         <ChartZoom label="Time Machine replays"><Fan r={r} /></ChartZoom></div>

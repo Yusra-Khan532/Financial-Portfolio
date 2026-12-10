@@ -40,7 +40,7 @@ describe("the question bank's scores (pure)", () => {
     expect(bankRows(undefined, undefined, "byIntent")).toEqual([]);
   });
   it("says each engine's overall measures in words", () => {
-    expect(bankLine(bd(84, 78).overall)).toBe("84 out of 100 over 102 questions · 88% of figures dated · sources named in 91% · 0 advice breaches · refusals right 20 of 20 · 9.1 s an answer · 640 tokens an answer");
+    expect(bankLine(bd(84, 78).overall)).toBe("84 out of 100 over 102 questions · 88% of figures dated · Sources named in 91% · 0 advice breaches · Refusals right 20 of 20 · 9.1 s an answer · 640 tokens an answer");
     expect(bankLine({ n: 3, score: 70, advice: 1 })).toBe("70 out of 100 over 3 questions · 1 advice breach");
     expect(bankLine(undefined)).toBe("not run yet");
   });

@@ -12,6 +12,7 @@ import { BoardNote, CompanyLogo, Disclaimer, MeFailed, ThreadList, ThreadView, m
 import "../styles/forum.css";
 import { codeText, coTitle, subLine, titleOf } from "../lib/companyLabel";
 import { PLAN_FOR_FORUM } from "../lib/planGates";
+import { capFirst } from "../lib/dots";
 
 export { Body } from "../components/forum/ForumParts";
 
@@ -40,7 +41,7 @@ function Companies({ active, board }: { active?: string; board: string }) {
         : <ul className="fo-co-list">{shown.map((c) => (
             <li key={c.symbol}><Link className={"fo-co" + (c.symbol === active ? " on" : "")} to={`/forum/c/${c.symbol}`} aria-current={c.symbol === active ? "page" : undefined}>
               <CompanyLogo symbol={c.symbol} name={c.name} logo={quotes.get(c.symbol)?.logo} size={38} />
-              <span className="fo-co-name"><b>{c.name}</b><small>{c.symbol}{c.recent > 0 && filter !== "trending" ? ` · ${c.recent} active this week` : ""}</small></span>
+              <span className="fo-co-name"><b>{c.name}</b><small>{c.symbol}{c.recent > 0 && filter !== "trending" ? ` · ${capFirst(c.recent)} active this week` : ""}</small></span>
               <span className="fo-co-n">{count(c.threads)}</span>
               <svg className="fo-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
             </Link></li>))}</ul>}
@@ -172,7 +173,7 @@ function Moderation() {
       {q.data && !q.data.items.length && <p className="muted">Nothing waiting.</p>}
       {q.data?.items.map((i) => (
         <div className="fo-q" key={i.id}>
-          <div className="fo-meta"><b>{i.status}</b><span>{BOARD_NAME[i.plan]} board</span><span>{codeText(i.symbol)}</span><span>{i.author.handle} ({i.author.email}){i.author.banned && " · paused"}</span><Link to={`/forum/t/${i.threadId}`}>open</Link></div>
+          <div className="fo-meta"><b>{i.status}</b><span>{BOARD_NAME[i.plan]} board</span><span>{codeText(i.symbol)}</span><span>{i.author.handle} ({i.author.email}){i.author.banned && " · Paused"}</span><Link to={`/forum/t/${i.threadId}`}>open</Link></div>
           {i.title && <h3>{i.title}</h3>}<pre>{i.body}</pre>
           {i.flagReasons.length > 0 && <div className="fo-note">Held: {i.flagReasons.join("; ")}</div>}
           {i.reports.map((r, n) => <div key={n} className="fo-meta">Report by {r.by}: {r.reason}{r.note ? ` – ${r.note}` : ""}</div>)}

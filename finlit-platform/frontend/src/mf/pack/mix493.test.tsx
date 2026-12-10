@@ -74,7 +74,7 @@ describe("C3: a fund with no units is left out of every reading and the page say
     const hs = [H(1, 10, 1000, sc(80, "Strong", 80)), H(2, 5, 500, sc(60, "Average", 60)), H(3, null, null, sc(20, "Poor", 20))];
     expect(countedFunds(hs)).toEqual({ hs: hs.slice(0, 2), left: 1 });
     expect(listBox(hs, SP)).toMatchObject({ valued: true, left: 1, weights: "Each fund counts by the value of your units. 1 fund with no units is left out." });
-    expect(mfTiles(hs, SP, undefined)[0]).toMatchObject({ v: "Average · 70", sub: "1 strong · 1 average · 1 with no units left out · each fund counted equally" });
+    expect(mfTiles(hs, SP, undefined)[0]).toMatchObject({ v: "Average · 70", sub: "1 strong · 1 average · 1 with no units left out · Each fund counted equally" });
     expect(mfTiles(hs, SP, undefined)[1].v).toBe("Moves like 1.6 of 2");
     expect(partsAverage(hs)[0].v).toBe(70);
     const none = hs.map((h) => ({ ...h, units: null, current: null })) as Holding[];          // no fund has units: every fund counts, the same

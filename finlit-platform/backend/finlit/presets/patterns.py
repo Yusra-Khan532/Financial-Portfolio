@@ -329,7 +329,7 @@ def plain_facts(pattern: Optional[str], facts: Dict[str, Any], draw: Dict[str, A
                 n = (b - a) if a is not None and b is not None else int(number_of(k, v) or 0)
                 out.append(["Level set on", f"{_day_words(lvl_day, list_iso)} · {n} session{'s' if n != 1 else ''} before the close above"])
             elif pattern == "weekly_base":
-                out.append(["Level set on", f"the week to {_day_words(lvl_day, list_iso)} · {_before_list(int(number_of(k, v) or 0), 'week')}"])
+                out.append(["Level set on", f"The week to {_day_words(lvl_day, list_iso)} · {_before_list(int(number_of(k, v) or 0), 'week')}"])
             else:
                 a = _index_of(days, lvl_day)
                 out.append(["Level set on", f"{_day_words(lvl_day, list_iso)} · {_before_list(len(days) - 1 - a if a is not None else int(number_of(k, v) or 0))}"])

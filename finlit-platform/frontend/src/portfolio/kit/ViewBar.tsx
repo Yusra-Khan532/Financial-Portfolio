@@ -12,6 +12,7 @@ import { isHidden, setHidden } from "./KitSection";
 import "../view-kit.css";
 import "./kit.css";
 import { Icon } from "../../lib/icons";
+import { capFirst } from "../../lib/dots";
 
 export type Step = { id: string; label: string; badge?: string };
 export type ViewSteps<T extends string> = Record<T, { label: string; steps: Step[] }>;
@@ -45,7 +46,7 @@ export function AccountPicker({ p, compact }: { p: Pick; compact?: boolean }) {
       {all.map((x) => { const f = p.figs(x.id), a = pfAvatar(p.list, x.id); return (
         <button key={x.id} type="button" role="menuitemradio" aria-checked={x.id === p.cur} onClick={() => { setAt(null); p.onPick(x.id); }}>
           <span className="acc-av" style={{ ["--av" as string]: a.av }} aria-hidden="true">{a.ini}</span>
-          <span className="ptk-pop-t"><b>{x.name}</b><small>{f.n} {f.n === 1 ? p.noun[0] : p.noun[1]}{f.withQty ? ` · ${lk(f.now)}` : " · no buys yet"}{f.gainPct != null && <> · <span className={tone(f.gainPct)}>{pct(f.gainPct)}</span></>}</small></span></button>); })}
+          <span className="ptk-pop-t"><b>{x.name}</b><small>{f.n} {f.n === 1 ? p.noun[0] : p.noun[1]}{f.withQty ? ` · ${capFirst(lk(f.now))}` : " · No buys yet"}{f.gainPct != null && <> · <span className={tone(f.gainPct)}>{pct(f.gainPct)}</span></>}</small></span></button>); })}
     </Pop>}
   </>;
 }
@@ -64,7 +65,7 @@ export function SectionsMenu<T extends string>({ all, view, onSec, here, label, 
   const go = (v: T, id: string) => { setAt(null); if (isHidden(id)) setHidden(id, false); onSec(v, id); };
   const list = (v: T, mark: boolean) => all[v].steps.map((s, i) => { const hid = isHidden(s.id), cur = mark && here === s.id;
     return <button key={s.id} type="button" role="menuitem" aria-current={cur ? "true" : undefined} onClick={() => go(v, s.id)}><span className="eqt-n">{i + 1}</span><span className="ptk-pop-t"><b>{s.label}</b>
-      {cur ? <small>You are here</small> : hid ? <small>Hidden · opens it</small> : null}</span></button>; });
+      {cur ? <small>You are here</small> : hid ? <small>Hidden · Opens it</small> : null}</span></button>; });
   const views = Object.keys(all) as T[];
   return <>
     <button type="button" className={btnClass} aria-haspopup="menu" aria-expanded={!!at} onClick={(e) => { setMore(false); setAt(at ? null : place(e.currentTarget, 320)); }}>{label}</button>

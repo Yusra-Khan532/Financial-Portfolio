@@ -32,6 +32,7 @@ import { HEADING, sectionNo } from "../lib/sectionNav";
  *  The number comes from the report's one order (lib/sectionNav); a heading without one keeps its icon tile. */
 import "../styles/insights.css";
 import { PLAN_FOR_REPORT_EXTRAS } from "../lib/planGates";
+import { capFirst } from "../lib/dots";
 export type HeadCount = { n: number; label: string; tone: "red" | "amb" | "pos" };
 /** Task #312 (developer file 20, the check): "above its 200-day average, which suggests the longer trend is healthy" sat beside FinLit's long-term view
  *  of a downtrend (Reliance, 22 Nov: −32, "Bounce in a downtrend"). Above the 200-day average while the 50-day average is still below it is a rise after a
@@ -273,7 +274,7 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
       <div className="fin-top"><ForecastCard f={f} />
         <div className="fstrip" role="list" aria-label="Key figures, latest year">{tiles.map((t) => (
           <div className="fs-c" role="listitem" key={t.k}>
-            <p className="fs-k"><Icon name={t.icon} />{t.k} · {t.fy}</p>
+            <p className="fs-k"><Icon name={t.icon} />{t.k} · {capFirst(t.fy)}</p>
             <p className="fs-v"><b>{t.value == null ? "—" : t.unit === "cr" ? "₹" + cr(t.value) + " Cr" : nf(t.value) + "%"}</b><span className={"chip " + ((t.delta ?? 0) >= 0 ? "up" : "down")}>{t.delta == null ? "—" : signed(t.delta, 1, t.suffix)} YoY</span></p>
             <Spark values={t.series} color="var(--c1)" w={84} h={28} />
           </div>))}

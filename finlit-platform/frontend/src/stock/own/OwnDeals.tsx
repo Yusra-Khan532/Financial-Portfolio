@@ -10,6 +10,7 @@ import { crIn, dayIn, useStockDeals, type Deal } from "../../lib/deals";
 import { DealFollow } from "../../components/DealFollow";
 import { ChartZoom } from "../../components/ChartZoom";
 import "../../styles/deals.css";
+import { capFirst } from "../../lib/dots";
 
 const W = 720, H = 220, PAD = { l: 48, r: 12, t: 12, b: 26 };
 
@@ -62,12 +63,12 @@ export function OwnDeals({ symbol }: { symbol: string }) {
         </ChartZoom>
         {h && <div className="bbd-tip" role="status" style={{ left: `${(chart.x(h.day) / W) * 100}%` }}>
           <b>{dayIn(h.day)} · {h.kind === "block" ? "Block" : "Bulk"}</b><span>{h.client}</span>
-          <span className={h.side === "buy" ? "up" : "down"}>{h.side === "buy" ? "Bought" : "Sold"} {nf(h.qty, 0)} at ₹{nf(h.price as number, 2)}</span><span>{crIn(h.valueCr)}{h.pctEquity != null ? ` · ${nf(h.pctEquity, 2)}% of equity` : ""}</span></div>}
+          <span className={h.side === "buy" ? "up" : "down"}>{h.side === "buy" ? "Bought" : "Sold"} {nf(h.qty, 0)} at ₹{nf(h.price as number, 2)}</span><span>{crIn(h.valueCr)}{h.pctEquity != null ? ` · ${capFirst(nf(h.pctEquity, 2))}% of equity` : ""}</span></div>}
         <figcaption className="faint"><span className="bbd-key buy" /> bought <span className="bbd-key sell" /> sold, at the deal price. {chart.off.length ? `${chart.off.length} older ${chart.off.length === 1 ? "deal is" : "deals are"} not drawn: a split or bonus since, or no close held for the day.` : ""}</figcaption>
       </figure>}
       {once.length > 0 && <div className="bbd-cpt"><table className="ia-t"><caption className="sr-only">The latest bulk and block deals in {symbol}</caption>
         <thead><tr><th scope="col">Date</th><th scope="col">Client</th><th scope="col">Action</th><th scope="col" className="r">Qty</th><th scope="col" className="r">Price</th><th scope="col" className="r">Value</th></tr></thead>
-        <tbody>{once.slice(0, 12).map((r) => <tr key={r.id}><td>{dayIn(r.day)}<small>{r.kind === "block" ? "Block" : "Bulk"}{r.alsoBulk ? " · also in bulk list" : ""}</small></td>
+        <tbody>{once.slice(0, 12).map((r) => <tr key={r.id}><td>{dayIn(r.day)}<small>{r.kind === "block" ? "Block" : "Bulk"}{r.alsoBulk ? " · Also in bulk list" : ""}</small></td>
           <td className="bbd-ct">{r.clientKey ? <Link to={`/ipo?view=deals&client=${encodeURIComponent(r.clientKey)}`}>{r.client}</Link> : MINUS}</td>
           <td><span className={"bbd-b " + (r.side ?? "")}>{r.side === "buy" ? "Buy" : "Sell"}</span></td><td className="r">{nf(r.qty, 0)}</td>
           <td className="r">{r.price != null ? "₹" + nf(r.price, 2) : MINUS}</td><td className="r">{crIn(r.valueCr)}</td></tr>)}</tbody></table></div>}

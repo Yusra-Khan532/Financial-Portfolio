@@ -4,6 +4,7 @@
 import type { SectorHistory, StateKey } from "./sectorHistory";
 import type { GroupRow, StateCode } from "./sectors";
 import { OF_CODE, WORD, keyOf } from "./pulsePack";
+import { capFirst } from "./dots";
 
 /** A held share, once per symbol: quantity across lots, its last close, and its group (null: no NSE sector / industry). */
 export type HeldShare = { symbol: string; qty: number; price: number | null; slug: string | null };
@@ -154,7 +155,7 @@ export function stayWords(t: { weeks: number; whole: boolean } | null, usual: nu
   if (usual == null || !(usual > 0)) return { now, usual: null, vs: null, label: now, tint: false };
   const w = t.whole ? t.weeks + 1 : t.weeks;
   const vs: StayVs = w >= 2 * usual ? "twice" : w > usual ? "longer" : w === usual ? "about" : "shorter";
-  return { now, usual: `usually about ${usual} · ${STAY_VS[vs]}`, vs, label: `${now}; usually about ${weeksWord(usual)}`, tint: vs === "twice" };
+  return { now, usual: `usually about ${usual} · ${capFirst(STAY_VS[vs])}`, vs, label: `${now}; usually about ${weeksWord(usual)}`, tint: vs === "twice" };
 }
 
 /** H2 "Both pages, read together": the grouping of Momentum and strength. Turning up now (bouncing back, after a deep fall too, or rising together) and ahead

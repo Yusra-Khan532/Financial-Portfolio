@@ -19,6 +19,7 @@ import { useClassification } from "../../../lib/taxonomy";
 import { wordsShow } from "../../../lib/groupWords";
 import { shortName, titleOf } from "../../../lib/companyLabel";
 import { ExtMark } from "../../../lib/icons";
+import { capFirst } from "../../../lib/dots";
 
 /** What a stock cell knows of its stock (a RankedStock, a standout flag, a share). */
 export type TickStock = { symbol: string; name?: string | null; return_6m_pct?: number | null; quarter?: number | null; quarter_name?: string | null; peer_label?: string | null };
@@ -80,7 +81,7 @@ function TickerCard({ id, s, anchor, slug, sector: sectorIn }: { id: string; s: 
     return () => removeEventListener("scroll", place, { capture: true });
   }, [anchor, r6, sub, sector, name]);
   const figs = r6 != null
-    ? <span className="spx-hc-f"><em className={r6 >= 0 ? "up" : "dn"}>{signedPct(r6)}</em> in 6 months{quarter ? ` · ${quarter}` : ""}{peer ? ` · ${peer}` : ""}</span>
+    ? <span className="spx-hc-f"><em className={r6 >= 0 ? "up" : "dn"}>{signedPct(r6)}</em> in 6 months{quarter ? ` · ${capFirst(quarter)}` : ""}{peer ? ` · ${capFirst(peer)}` : ""}</span>
     : <span className="spx-hc-f spx-hc-why">{need && page.isLoading ? "Loading its 6-month figures…" : need && page.isError ? "Its 6-month figures could not be loaded just now."
       : need && page.data && page.data.stocks == null ? "Its 6-month figures come with the plans that list each sector's stocks." : "No 6-month figure yet: too recently listed or too thinly traded."}</span>;
   const host = (anchor.closest(".sx-new") as HTMLElement | null) ?? document.body;
@@ -88,7 +89,7 @@ function TickerCard({ id, s, anchor, slug, sector: sectorIn }: { id: string; s: 
     <div ref={card} id={id} className="spx-hc" role="tooltip" style={pos ? { left: pos.left, top: pos.top } : { left: -9999, top: 0 }}>
       <b>{titleOf(s)}</b>
       {name && name !== s.symbol ? <span className="spx-hc-n">{name}</span> : null}
-      <span className="spx-hc-r">{sector ?? "Sector not on file"}{" · "}{sub === undefined ? "…" : sub ?? "no NSE sub-industry yet"}</span>
+      <span className="spx-hc-r">{sector ?? "Sector not on file"}{" · "}{sub === undefined ? "…" : sub ?? "No NSE sub-industry yet"}</span>
       {figs}
       <span className="spx-hc-go">Opens the company report<ExtMark /></span>
     </div>, host);

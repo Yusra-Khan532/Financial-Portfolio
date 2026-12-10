@@ -70,7 +70,7 @@ describe("task #407: the markup", () => {
     const tops = [...container.querySelectorAll("section")].filter((s) => !s.parentElement!.closest("section")).map((s) => s.id || [...s.classList].pop());
     expect(tops).toEqual(["hh-top", "platform", "scores", "begin", "compare", "lp-cta"]);
     expect([...container.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(expect.arrayContaining([`Six areas. ${roundedCount(TOOL_COUNT)} tools. One score underneath.`, "Where would you like to begin?", "Start free. Add Prism when you need it."]));
-    expect(container.textContent).toMatch(/Information only, not investment advice\./);
+    expect(container.textContent).toMatch(/Information only · Not investment advice/);
     const v = container.querySelector("video.lp-tour") as HTMLVideoElement;
     expect(v.getAttribute("preload")).toBe("none"); expect(v.hasAttribute("autoplay")).toBe(false);   // 9 Dec 2026: fetched after the page has loaded expect(v.getAttribute("poster")).toBe(TOUR.poster); expect(v.getAttribute("aria-label")).toMatch(/A tour of FinLit/);
     for (const img of container.querySelectorAll("img")) expect(img.hasAttribute("alt"), img.getAttribute("src") ?? "").toBe(true);

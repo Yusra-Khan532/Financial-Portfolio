@@ -28,7 +28,7 @@ const Group = ({ k, n, note, children }: { k: string; n: number; note?: string; 
 function Peers({ shares }: { shares: Share[] }) {
   const by = (l: string) => shares.filter((s) => s.peer?.label === l);
   const L = by("leader").sort((a, b) => place(a) - place(b)), N = by("in_line").sort((a, b) => place(a) - place(b)), G = by("laggard").sort((a, b) => place(b) - place(a)), X = shares.filter((s) => !s.peer);
-  const r = (s: Share) => (s.peer ? `${s.peer.rank} of ${s.peer.of}${s.peer.raw && s.peer.raw !== s.peer.label ? ` · may ${s.peer.raw === "leader" ? "lead" : s.peer.raw === "in_line" ? "be in line" : "lag"} next week` : ""}` : "");
+  const r = (s: Share) => (s.peer ? `${s.peer.rank} of ${s.peer.of}${s.peer.raw && s.peer.raw !== s.peer.label ? ` · May ${s.peer.raw === "leader" ? "lead" : s.peer.raw === "in_line" ? "be in line" : "lag"} next week` : ""}` : "");
   return <>
     <Group k="Lead" n={L.length}>{L.map((s) => <Chip key={s.symbol} s={s} extra={r(s)} tone="up" />)}</Group>
     <Group k="In line" n={N.length}>{N.map((s) => <Chip key={s.symbol} s={s} extra={r(s)} />)}</Group>
@@ -43,7 +43,7 @@ function Trend({ shares }: { shares: Share[] }) {
   const row = (s: Share) => { const behind = s.st != null && s.lt != null && s.st < s.lt, b = trendBand(s.lt); return (
     <tr key={s.symbol}><td><Chip s={s} tone={b === "positive" ? "up" : b === "negative" ? "dn" : undefined} /></td>
       <td className="r"><b className={tn(s.lt)}>{sg(s.lt)}</b><small>{s.ltWord ?? ""}</small></td>
-      <td className="r"><b className={tn(s.st)}>{sg(s.st)}</b><small>{s.stWord ?? ""}{behind && <>{s.stWord ? " · " : ""}<i>behind</i></>}</small></td></tr>); };
+      <td className="r"><b className={tn(s.st)}>{sg(s.st)}</b><small>{s.stWord ?? ""}{behind && <>{s.stWord ? " · " : ""}<i>{s.stWord ? "Behind" : "behind"}</i></>}</small></td></tr>); };
   const sec = (k: string, l: Share[]) => (l.length ? <tbody key={k}><tr className="x-kd-th"><th colSpan={3} scope="colgroup">{k} <span>{l.length}</span></th></tr>{[...l].sort((a, b) => (b.lt ?? -999) - (a.lt ?? -999)).map(row)}</tbody> : null);
   return <>
     <table className="x-kd-t"><thead><tr><th scope="col">Share</th><th scope="col" className="r">Long term</th><th scope="col" className="r">Short term</th></tr></thead>

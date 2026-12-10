@@ -8,6 +8,7 @@ import type { AskSinceData } from "../lib/askAi";
 import { Button, Card } from "./ui";
 import { dateFormat } from "../lib/format";
 import "../styles/ask-since.css";
+import { capFirst } from "../lib/dots";
 
 const IST = "Asia/Kolkata";
 /** "20 Nov 2026, 3:52 pm" in India time. */
@@ -28,7 +29,7 @@ export function AskSince({ data, onFull, busy, onLeave }: Props) {
   const when = sinceWhen(data.askedAt);
   return (
     <Card as="section" size="sm" className="ais" aria-label={`Since you last asked, ${when}`}>
-      <h3 className="ais-h">Since you last asked · {when}</h3>
+      <h3 className="ais-h">Since you last asked · {capFirst(when)}</h3>
       {data.question && <p className="ais-q">You asked: “{data.question}”{data.match === "weak" ? " (a related question)" : ""}</p>}
       {data.changes.length > 0 && <ul className="ais-rows" aria-label="What changed">{data.changes.map((c) => <li key={c}>{c}</li>)}</ul>}
       {data.newItems.length > 0 && <>

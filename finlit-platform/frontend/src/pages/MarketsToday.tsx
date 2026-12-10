@@ -27,6 +27,7 @@ import { COMPANY } from "../content/site";
 import { useDocTitle } from "../lib/title";
 import "../styles/sectors.css";
 import "../styles/markets-today.css";
+import { capFirst } from "../lib/dots";
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const dm = (iso: string | null | undefined) => (iso ? `${+iso.slice(8, 10)} ${MON[+iso.slice(5, 7) - 1]}` : "");
@@ -123,7 +124,7 @@ function FlowsCard() {
         <div><small>Domestic (DII) net</small><b className={"num" + tone(l.dii?.net)}>{l.dii ? crore(l.dii.net) : "Not published yet"}</b></div>
       </div>
       {(s.fii || s.dii) && <p className="mkt-note">{s.fii && `FII ${s.fii.side} ${s.fii.days} session${s.fii.days === 1 ? "" : "s"} in a row`}{s.fii && s.dii && " · "}{s.dii && `DII ${s.dii.side} ${s.dii.days}`}</p>}
-      {srcText(l.fii) && <p className="mkt-note">₹ crore, cash market · {srcText(l.fii) === srcText(l.dii) || !l.dii ? srcText(l.fii) : `FII ${srcText(l.fii)}, DII ${srcText(l.dii)}`}</p>}
+      {srcText(l.fii) && <p className="mkt-note">₹ crore, cash market · {capFirst(srcText(l.fii) === srcText(l.dii) || !l.dii ? srcText(l.fii) : `FII ${srcText(l.fii)}, DII ${srcText(l.dii)}`)}</p>}
     </Link>
   );
 }
@@ -139,7 +140,7 @@ function IpoCards() {
       {list.map((i) => <Link role="listitem" key={i.id} to={`/ipo/${i.id}`} className="mkt-card mkt-ipo">
         <span className="mkt-st"><i style={{ background: ST[i.status]?.[1] }} />{ST[i.status]?.[0]}</span>
         <b>{i.name.replace(/\s+(Limited|Ltd\.?)$/i, "")}</b>
-        <small>{i.kind === "sme" ? "SME" : "Mainboard"} · {dm(i.openDate)} – {dm(i.closeDate)}</small>
+        <small>{i.kind === "sme" ? "SME" : "Mainboard"} · {capFirst(dm(i.openDate))} – {dm(i.closeDate)}</small>
         <span className="mkt-kv"><span><small>Price band</small><b className="num">{i.priceLow != null && i.priceHigh != null ? `₹${nf(i.priceLow, 0)}–${nf(i.priceHigh, 0)}` : "Not announced"}</b></span>
           <span><small>Issue size</small><b className="num">{i.issueSizeCr != null ? `₹${nf(i.issueSizeCr, 0)} Cr` : "Not announced"}</b></span></span>
       </Link>)}

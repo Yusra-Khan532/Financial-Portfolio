@@ -22,6 +22,7 @@ import { CoLogo } from "../components/CoLogo";
 import { QUICK_PICKS, pushRvRecent, readRvRecent, type Recent } from "../lib/rvPick";
 import { codeText } from "../lib/companyLabel";
 import { activeSection } from "../lib/scrollSpy";
+import { capFirst } from "../lib/dots";
 
 type Company = { symbol: string; name: string | null; sector: string | null; price: number | null; priceAsOf: string | null; marketCap: number | null; shares: { diluted: number | null; implied: number | null }; netDebt: { value: number | null; period: string | null } };
 const MODES: { id: SolveMode; label: string; field: keyof RvInputs }[] = [
@@ -313,7 +314,7 @@ export function ReverseValuationPage() {
                 and enterprise value); it was a one-line strip under the quick picks */}
             {c && <aside className="rv-cc" aria-label={`${c.name ?? c.symbol}: price and value`}>
               <div className="rv-cc-n"><CoLogo symbol={c.symbol} name={c.name ?? c.symbol} size={28} inline /><div><b>{c.name ?? c.symbol}</b> <span className="mono faint">{codeText(c.symbol)}</span>{c.sector && <small>{c.sector}</small>}</div></div>
-              <p className="rv-cc-p"><b>{rs(c.price, 2)}</b><small>Share price{c.priceAsOf ? ` · ${dayText(c.priceAsOf)}` : ""}</small></p>
+              <p className="rv-cc-p"><b>{rs(c.price, 2)}</b><small>Share price{c.priceAsOf ? ` · ${capFirst(dayText(c.priceAsOf))}` : ""}</small></p>
               <dl className="rv-cc-d"><div><dt>Market cap</dt><dd>{rs(c.marketCap)} Cr</dd></div><div><dt>Enterprise value<Tip k="ev" /></dt><dd>{rs(inputs ? marketEv(inputs) : null)} Cr</dd></div></dl>
             </aside>}
           </section>
@@ -451,8 +452,8 @@ export function ReverseValuationPage() {
                     <tr><th scope="row">Shares</th><td className="r">{f1(inputs.shares, 2)} crore</td><td>Diluted where reported</td></tr>
                     <tr><th scope="row">Revenue today</th><td className="r">{rs(inputs.rev0)} Cr</td><td>Reported, {hist.period}</td></tr>
                     <tr><th scope="row">EBITDA margin today</th><td className="r">{f1(inputs.margin0)}%</td><td>Operating profit over revenue, {hist.period}; before stock-based pay</td></tr>
-                    <tr><th scope="row">Tax, depreciation, capex, working capital</th><td className="r">{f1(inputs.taxPct, 0)}% · {f1(inputs.depPct, 0)}% · {f1(inputs.capexPct, 0)}% · {f1(inputs.nwcPct, 0)}%</td><td>Defaults, editable above</td></tr>
-                    <tr><th scope="row">Growth, margin, value after the last year</th><td className="r">{opt.growthPath === "fade" ? "fading" : "steady"} · {opt.marginPath === "scurve" ? "S-curve" : "straight"} · {opt.terminal === "multiple" ? "exit multiple" : `perpetuity ${termG}%`}</td><td>Your choice</td></tr></tbody></table></div></details>
+                    <tr><th scope="row">Tax, depreciation, capex, working capital</th><td className="r">{f1(inputs.taxPct, 0)}% · {capFirst(f1(inputs.depPct, 0))}% · {capFirst(f1(inputs.capexPct, 0))}% · {capFirst(f1(inputs.nwcPct, 0))}%</td><td>Defaults, editable above</td></tr>
+                    <tr><th scope="row">Growth, margin, value after the last year</th><td className="r">{opt.growthPath === "fade" ? "fading" : "steady"} · {opt.marginPath === "scurve" ? "S-curve" : "Straight"} · {capFirst(opt.terminal === "multiple" ? "Exit multiple" : `Perpetuity ${termG}%`)}</td><td>Your choice</td></tr></tbody></table></div></details>
               </section>
               <p className="faint rv-foot">Reverse valuation shows what a price assumes from the company's reported figures and the assumptions on this page. It is not a forecast, a target price or a recommendation. Information only, not investment advice. Check: the projected value at the solved inputs (intrinsic value<Tip k="intrinsic" />) is {solvedInputs ? `${rs(fairValue(solvedInputs), 2)} per share, equal to today's ${rs(price, 2)}` : "shown when a solution exists"}; enterprise value<Tip k="ev" /> {solvedInputs ? `${rs(enterpriseValue(solvedInputs))} Cr` : "—"}.</p>
             </>

@@ -128,7 +128,7 @@ describe("Bulk & Block Deals view", () => {
     const { container } = page();
     fireEvent.click(within(container.querySelector(".bbd-t thead") as HTMLElement).getByRole("button", { name: "Date" }));
     expect(where()).toBe("/ipo?view=deals&sort=day");
-    expect(container.querySelector(".dbx-cnt")?.textContent).toContain("sorted by Date, newest first");
+    expect(container.querySelector(".dbx-cnt")?.textContent).toContain("Sorted by Date, newest first");
     fireEvent.click(within(container.querySelector(".bbd-t thead") as HTMLElement).getByRole("button", { name: /Date/ }));
     expect(where()).toBe("/ipo?view=deals&sort=day&dir=asc");
   });

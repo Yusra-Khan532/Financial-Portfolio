@@ -138,7 +138,7 @@ describe("Stock radar, the tab", () => {
     expect(within(pop).getByText("Price ₹106.00 is +0.50% from VWAP ₹104.00")).toBeTruthy();
     expect(within(pop).getByText("Price ₹92.00 is −0.80% from VWAP ₹92.74")).toBeTruthy();
     expect(pop.textContent).toMatch(/Strength on this axis: 75%/);
-    expect(pop.textContent).toMatch(/Centre: 1% or more on the other side of VWAP · dashed ring: at VWAP/);
+    expect(pop.textContent).toMatch(/Centre: 1% or more on the other side of VWAP · Dashed ring: at VWAP/);
     point(document.querySelector('.srad-main .srad-lbl[data-axis="strongOi"]')!);
     expect(screen.getByRole("tooltip").textContent).toMatch(/Open interest changed 5\.50% \(up\)/);
     expect(document.querySelector('.srad-main .srad-lbl[data-axis="strongOi"]')!.className).toMatch(/hot/);

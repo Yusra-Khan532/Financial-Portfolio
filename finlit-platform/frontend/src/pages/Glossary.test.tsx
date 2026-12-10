@@ -32,7 +32,7 @@ describe("Glossary, as the pack draws it", () => {
     open();
     expect(screen.getByRole("button", { name: /Browse A to Z/, pressed: true })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "A" })).toBeTruthy();
-    expect(screen.getByText("66 terms · select a term to open it")).toBeTruthy();
+    expect(screen.getByText("66 terms · Select a term to open it")).toBeTruthy();
     const first = screen.getByRole("button", { name: /Absolute and annualised return/ });
     expect(first.getAttribute("aria-expanded")).toBe("true");
     expect(screen.getByText("50% over five years is about 8.4% a year.")).toBeTruthy();
@@ -44,7 +44,7 @@ describe("Glossary, as the pack draws it", () => {
     const other = screen.getByText("Other letters").parentElement as HTMLElement;
     expect(within(other).getByRole("button", { name: "B 69" })).toBeTruthy();
     fireEvent.click(within(other).getByRole("button", { name: "S 120" }));
-    expect(screen.getByText("120 terms · select a term to open it")).toBeTruthy();
+    expect(screen.getByText("120 terms · Select a term to open it")).toBeTruthy();
   });
   it("lists the topics with their counts, and a topic narrows the letters", () => {
     open();
@@ -57,9 +57,9 @@ describe("Glossary, as the pack draws it", () => {
   it("FinLit words and New and updated show their own lists", () => {
     open();
     fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^FinLit words/ }));
-    expect(screen.getByText("35 terms · select a term to open it")).toBeTruthy();
+    expect(screen.getByText("35 terms · Select a term to open it")).toBeTruthy();
     fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^New and updated/ }));
-    expect(screen.getByText("874 terms · select a term to open it")).toBeTruthy();   // task #381: 812 new and 20 updated join board 03's 7 and 34
+    expect(screen.getByText("874 terms · Select a term to open it")).toBeTruthy();   // task #381: 812 new and 20 updated join board 03's 7 and 34
     const names = screen.getAllByRole("listitem").filter((li) => li.classList.contains("gp-row")).map((li) => li.querySelector(".gp-badge")?.textContent);
     expect(names.slice(0, 820).every((b) => b === undefined)).toBe(true);   // task #542 item 17: no New tag on a row; this view lists them
     expect(names.slice(820).every((b) => b === "Updated")).toBe(true);

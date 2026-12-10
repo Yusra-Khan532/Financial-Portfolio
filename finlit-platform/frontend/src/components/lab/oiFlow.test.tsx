@@ -37,7 +37,7 @@ describe("OI Flow", () => {
     expect(windowNote(FLOW, "m15")).toBe("over the last 15 minutes");
     expect(windowNote({ ...FLOW, gapMinutes: { m15: null, m60: null } }, "m60")).toBe("needs an hour of snapshots");
     expect(windowNote(FLOW, "day")).toBe("against the previous close");
-    expect(flowLine(FLOW, "m15", compact)).toMatch(/^NIFTY 15 minutes: call OI \+2\.10 L · put OI \+1\.70 L across the 3 strikes around ATM$/);
+    expect(flowLine(FLOW, "m15", compact)).toMatch(/^NIFTY 15 minutes: call OI \+2\.10 L · Put OI \+1\.70 L across the 3 strikes around ATM$/);
     expect(heatMax(FLOW.heat!.ce)).toBe(80_000);
   });
   it("reads the Lab route, draws the bars, the movers and the heat map, with a card on every strike and cell", async () => {

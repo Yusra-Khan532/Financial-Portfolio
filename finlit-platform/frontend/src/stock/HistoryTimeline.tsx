@@ -8,6 +8,7 @@ import { useFocusTrap } from "../lib/focusTrap";
 import { dateLine, safeUrl, useMilestone, useMilestones, type MilestoneCard, type MilestoneSection } from "../lib/milestones";
 import "../styles/history-496.css";
 import { ExtMark } from "../lib/icons";
+import { capFirst } from "../lib/dots";
 
 /** "Reliance Industries Limited" -> "Reliance Industries": the heading names the company (the page is FinLit's, not the company's, so not "Our"). */
 const shortName = (name: string) => name.replace(/\s+(limited|ltd\.?)$/i, "").trim() || name;
@@ -114,7 +115,7 @@ function Panel({ symbol, co, items, id, all, onPick, onClose }: { symbol: string
             </>
           ) : (
             <>
-              <span className="cht-kicker">{card?.category ?? d?.category}{(card ?? d) && <> · {dateLine((card ?? d)!.date) ?? (card ?? d)!.year}</>}</span>
+              <span className="cht-kicker">{card?.category ?? d?.category}{(card ?? d) && <> · {capFirst(dateLine((card ?? d)!.date) ?? (card ?? d)!.year)}</>}</span>
               <h2 id="cht-p-title">{card?.title ?? d?.title ?? "Milestone"}</h2>
               {card && <p className="cht-p-sum">{card.summary}</p>}
               {r.isLoading && <div className="cht-wait" aria-busy="true">Loading the full story…</div>}
@@ -124,8 +125,8 @@ function Panel({ symbol, co, items, id, all, onPick, onClose }: { symbol: string
               {d && <p className="cht-disc">{d.disclaimer || "History drawn from the sources listed with each milestone; not investment advice."}</p>}
               {(prev || next) && (
                 <div className="cht-nav">
-                  {prev ? <button type="button" onClick={() => onPick(prev.id)}><span aria-hidden="true">←</span> {prev.year} · {prev.title}</button> : <span />}
-                  {next && <button type="button" onClick={() => onPick(next.id)}>{next.year} · {next.title} <span aria-hidden="true">→</span></button>}
+                  {prev ? <button type="button" onClick={() => onPick(prev.id)}><span aria-hidden="true">←</span> {prev.year} · {capFirst(prev.title)}</button> : <span />}
+                  {next && <button type="button" onClick={() => onPick(next.id)}>{next.year} · {capFirst(next.title)} <span aria-hidden="true">→</span></button>}
                 </div>)}
             </>)}
         </div>
@@ -144,7 +145,7 @@ function Part({ s, no }: { s: MilestoneSection; no: number }) {
       {s.key === "media" && <>
         {s.images.some((im) => safeUrl(im.url)) && <div className="cht-imgs">{s.images.filter((im) => safeUrl(im.url)).map((im, i) => (
           <figure key={i}><img src={safeUrl(im.url)!} alt={im.caption || "Archival image"} loading="lazy" referrerPolicy="no-referrer" />
-            {(im.caption || im.credit) && <figcaption>{im.caption}{im.credit && <span> · {im.credit}</span>}</figcaption>}</figure>))}</div>}
+            {(im.caption || im.credit) && <figcaption>{im.caption}{im.credit && <span> · {capFirst(im.credit)}</span>}</figcaption>}</figure>))}</div>}
         {s.documents.some((dc) => safeUrl(dc.url)) && <ul className="cht-docs">{s.documents.filter((dc) => safeUrl(dc.url)).map((dc, i) => (
           <li key={i}><a href={safeUrl(dc.url)!} target="_blank" rel="noopener noreferrer">{dc.title || hostOf(dc.url)}<ExtMark /></a></li>))}</ul>}
       </>}

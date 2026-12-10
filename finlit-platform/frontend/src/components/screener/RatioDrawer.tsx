@@ -10,6 +10,7 @@ import { MAX_RATIOS, type CustomRatio, type GroupInfo, type MetricInfo } from ".
 import { EXAMPLES, chartStep, closeFilter, convert, countPass, defaultShow, presets, roundNice, suggestName, unitCheck, unitTag, valueText, type Stats } from "../../lib/customRatio";
 import { useFocusTrap } from "../../lib/focusTrap";
 import "../../styles/ratiodrawer.css";
+import { capFirst } from "../../lib/dots";
 
 export type Draft = Omit<CustomRatio, "id"> & { id?: string };
 type Props = {
@@ -152,7 +153,7 @@ export function RatioDrawer({ groups, byKey, start, ratiosOn, firstSymbols, coun
           </>}
         </div>
         <div className="rd-foot">
-          <span className="rd-foot-n">{offReason ?? <>Adds a chip and a column{withOthers != null && op !== "none" ? <> · the list would show {nf(withOthers, 0)} {withOthers === 1 ? "company" : "companies"}</> : null}</>}</span>
+          <span className="rd-foot-n">{offReason ?? <>Adds a chip and a column{withOthers != null && op !== "none" ? <> · The list would show {nf(withOthers, 0)} {withOthers === 1 ? "company" : "companies"}</> : null}</>}</span>
           <button type="button" className="btn" disabled={!top || !bottom || num === den} onClick={() => onSave(draft)}>Save to My ratios</button>
           <button type="button" className="btn primary" disabled={!!offReason} title={offReason ?? undefined} onClick={() => onAdd(draft)}>{editing ? "Save changes" : op === "none" ? "Add the column" : "Add to filters"}</button>
         </div>
@@ -198,7 +199,7 @@ export function FigureList({ groups, q, setQ, other, onPick, which }: { groups: 
         : <><b>All {nf(nA + nO, 0)} figures</b> are listed: {nf(nA, 0)} amounts first, then {nf(nO, 0)} ratios, percentages and counts. Scroll, or search.</>}</p>
       <div className="rd-opts">{shown.map((p) => p.lists.length > 0 && (
         <section key={p.id} className="rd-part" aria-label={`${p.title}, ${count(p)}`}>
-          <div className="rd-ph"><b>{p.title} · {nf(count(p), 0)}</b><small>{p.say}</small></div>
+          <div className="rd-ph"><b>{p.title} · {capFirst(nf(count(p), 0))}</b><small>{p.say}</small></div>
           {p.lists.map(({ g, ms }) => (
             <div key={g.id}><div className="rd-g">{g.label}</div>{ms.map((m) => (
               <button key={m.key} type="button" className="rd-opt" disabled={m.key === other} onClick={() => onPick(m.key)}><span>{m.label}</span><span className="rd-tag">{unitTag(m)}</span></button>))}</div>))}

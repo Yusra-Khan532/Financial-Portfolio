@@ -20,7 +20,7 @@ function CheckList({ checks }: { checks: Check[] }) {
         <li key={c.name} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 12px", justifyContent: "space-between", borderTop: "1px solid var(--border)", paddingTop: 10 }}>
           <b>{c.name}</b>
           <span style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-            <span className="muted">{recordLine(c.goodPct, c.checks)} · last checked {when(c.checkedAt)}</span>
+            <span className="muted">{recordLine(c.goodPct, c.checks)} · Last checked {when(c.checkedAt)}</span>
             <Chip tone={stateTone(c.up)}>{stateWord(c.up)}</Chip>
           </span>
         </li>))}

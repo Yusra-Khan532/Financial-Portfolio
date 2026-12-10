@@ -6,6 +6,7 @@ import type { EtfPortfolio, EtfRisk, EtfRow, Inside } from "./etfPortfolio";
 import type { Sec } from "../portfolio/pack/PageTop";
 import { andList, countOf } from "../portfolio/shared/words";
 import { num as fmtNum } from "./format";
+import { afterDot, capFirst } from "./dots";
 
 export type EtfTab = "etfs" | "inside" | "risk";
 export type EtfTile = { id: EtfTab; k: string; v: string; sub: string; link: string; tone: "good" | "info" | "watch"; help: string; how: string; tag?: string };
@@ -54,7 +55,7 @@ export function movesLike(rk: EtfRisk | undefined) {
 export function listBox(d: EtfPortfolio | undefined) {
   const xs = live(d), types = byType(d);
   const valued = xs.length > 0 && d?.basis === "value";
-  return { n: xs.length, line: `${types.map((g) => `${g.n} ${TYPE_LOWER[g.key] ?? g.word.toLowerCase()}`).join(" · ")}.`,
+  return { n: xs.length, line: `${types.map((g) => `${g.n} ${TYPE_LOWER[g.key] ?? g.word.toLowerCase()}`).map(afterDot).join(" · ")}.`,
     weights: valued ? "Each ETF counts by the value of your quantity." : "Every ETF counts the same until you add quantities.", valued };
 }
 
@@ -96,7 +97,7 @@ export function insideCards(d: EtfPortfolio | undefined, ins: Inside | undefined
   const mv = movesLike(rk);
   if (mv) out.push({ tone: "info", k: "Moves like", v: `${mv.independent.toFixed(1)} of ${mv.of}`, text: `independent ETFs, from weekly prices over the past year; the liquid ETF is left out.`, go: "See how they move", to: "etp-move" });
   const miss = (ins?.files ?? []).filter((f) => f.why && live(d).find((e) => e.symbol === f.symbol)?.type?.key === "indian");
-  if (miss.length) out.push({ tone: "watch", k: miss.length === 1 ? "One file missing" : `${Num(miss.length)} files missing`, v: miss.map((f) => f.symbol).join(" · "), text: `${miss.length === 1 ? "Its holdings are" : "Their holdings are"} not loaded, so ${miss.length === 1 ? "it is" : "they are"} left out of the sector and size readings.`, go: "See company sizes", to: "etp-sizes" });
+  if (miss.length) out.push({ tone: "watch", k: miss.length === 1 ? "One file missing" : `${Num(miss.length)} files missing`, v: miss.map((f) => f.symbol).map(afterDot).join(" · "), text: `${miss.length === 1 ? "Its holdings are" : "Their holdings are"} not loaded, so ${miss.length === 1 ? "it is" : "they are"} left out of the sector and size readings.`, go: "See company sizes", to: "etp-sizes" });
   else if (ins?.size) out.push({ tone: "info", k: "Large companies lead", v: `${Math.round(ins.size.Large)}% large`, text: `Of the Indian shares inside your ETFs, by FinLit's ₹ sizes.`, go: "See company sizes", to: "etp-sizes" });
   return out;
 }
@@ -135,8 +136,8 @@ export function etfCards(d: EtfPortfolio | undefined, u: { companies: number; si
   return [
     { id: "etfs", k: "Your ETFs", v: countOf(xs.length, "ETF"), sub: far ?? "What each tracks, costs and earned, and how it trades" },
     { id: "inside", k: "What's inside", v: u && u.companies ? `${about(u.companies)} companies` : o.insidePending ? "Reading the files…" : countOf(idx, "index", "indexes"),
-      sub: u && u.companies ? `Through ${countOf(u.shareEtfs.length, "share ETF")} · ${u.sizes} sizes · ${u.macros} macro sectors` : o.insideError ? "What sits inside could not be read right now" : "What your ETFs hold, and how alike they are" },
-    { id: "risk", k: "Risk analytics", v: b == null ? (o.riskPending ? "Working it out…" : "–") : `${word} · moves ${fmtNum(b)}×`,
+      sub: u && u.companies ? `Through ${countOf(u.shareEtfs.length, "share ETF")} · ${capFirst(u.sizes)} sizes · ${capFirst(u.macros)} macro sectors` : o.insideError ? "What sits inside could not be read right now" : "What your ETFs hold, and how alike they are" },
+    { id: "risk", k: "Risk analytics", v: b == null ? (o.riskPending ? "Working it out…" : "–") : `${word} · Moves ${fmtNum(b)}×`,
       sub: rk?.list.swing != null && rk.bench.swing != null ? `Swings ${rk.list.swing.toFixed(1)}% a year; the Nifty 500 ${rk.bench.swing.toFixed(1)}%` : rk?.list.why ?? o.riskError ?? "Against the Nifty 500" },
   ];
 }

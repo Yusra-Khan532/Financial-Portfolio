@@ -57,7 +57,7 @@ describe("Your funds (M5)", () => {
     expect(names()).toEqual(["JioBlackRock Liquid Fund", "Quant Small Cap Fund", "ICICI Prudential MNC Fund"]);
     expect(screen.getByRole("button", { name: "Score ▼" }).closest("th")!.getAttribute("aria-sort")).toBe("descending");
   });
-  it("task #275 (change 8): the fund cell gives house · plan · option and the ISIN; Category · type names the type under the category", () => {
+  it("task #275 (change 8): the fund cell gives house · Plan · Option and the ISIN; Category · Type names the type under the category", () => {
     view();
     const row = Array.from(document.querySelectorAll(".mff-t tbody tr")).find((r) => r.textContent!.includes("ICICI Prudential MNC Fund"))!;
     expect(row.querySelector("th .mfp-isin")!.textContent).toBe("INF2");
@@ -66,7 +66,7 @@ describe("Your funds (M5)", () => {
     expect(cat.querySelector(".mff-type")!.textContent).toBe("Equity");
     const liquid = Array.from(document.querySelectorAll(".mff-t tbody tr")).find((r) => r.textContent!.includes("JioBlackRock"))!;
     expect(liquid.querySelector("td .mff-type")!.textContent).toBe("Debt");
-    expect(document.querySelector(".mff-t thead")!.textContent).toContain("Category · type");
+    expect(document.querySelector(".mff-t thead")!.textContent).toContain("Category · Type");
   });
   it("task #275 (change 18): one filter row: Find a fund, Type and Health with counts, chips, Showing n of N, and Columns", () => {
     view();
@@ -94,7 +94,7 @@ describe("Your funds (M5)", () => {
   it("Returns & costs, Risk against each fund's own benchmark, and By fund type", () => {
     view();
     fireEvent.click(screen.getByRole("button", { name: "Returns & costs" }));
-    expect(Array.from(document.querySelectorAll(".mff-t thead th")).map((t) => t.textContent)).toEqual(["Fund ▲", "Category · type", "1 year", "3 years, a year", "5 years, a year", "Expense ratioi", "Fund size"]);
+    expect(Array.from(document.querySelectorAll(".mff-t thead th")).map((t) => t.textContent)).toEqual(["Fund ▲", "Category · Type", "1 year", "3 years, a year", "5 years, a year", "Expense ratioi", "Fund size"]);
     expect(screen.getByRole("note").textContent).toMatch(/IDCW options show no 1, 3 or 5 year return/);
     fireEvent.click(screen.getByRole("button", { name: "Risk" }));
     const mnc = screen.getByText("ICICI Prudential MNC Fund").closest("tr")!;
@@ -102,7 +102,7 @@ describe("Your funds (M5)", () => {
     expect(screen.getByText("JioBlackRock Liquid Fund").closest("tr")!.textContent).toMatch(/Not compared/);
     expect(Array.from(document.querySelectorAll(".mff-t tfoot th")).map((t) => t.textContent)).toEqual(["Your list", "Nifty 500"]);
     fireEvent.click(screen.getByRole("button", { name: "By fund type" }));
-    const g = screen.getByRole("button", { name: /Equity · 2 funds · 67% of the list · average score 54 · average swing 14\.6%/ });
+    const g = screen.getByRole("button", { name: /Equity · 2 funds · 67% of the list · Average score 54 · Average swing 14\.6%/ });
     expect(names()).toHaveLength(3);
     fireEvent.click(g);
     expect(g.getAttribute("aria-expanded")).toBe("false");
