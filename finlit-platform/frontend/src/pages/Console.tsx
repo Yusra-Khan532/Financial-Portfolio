@@ -29,6 +29,7 @@ import { AskEngine } from "../components/admin/AskEngine";
 import { AskCost } from "../components/admin/AskCost";
 import { LabAccess } from "../components/admin/LabAccess";
 import { WorldSourcesAdmin } from "../components/admin/WorldSourcesAdmin";   // Global Desk Part 22
+import { WorldGateAdmin } from "../components/admin/WorldGateAdmin";   // task #646: Not market-moving (last 48 h)
 import { WorldNamesAdmin } from "../components/admin/WorldNamesAdmin";   // Global Desk Part 2
 import { DriverRulesAdmin } from "../components/admin/DriverRulesAdmin";   // Global Desk Part 9
 import { WorldCalendarAdmin } from "../components/admin/WorldCalendarAdmin";   // Global Desk Part 8 (task #582)
@@ -120,7 +121,7 @@ export function Console() {
       {tab === "journal" && <NewsJournalAdmin />}
       {tab === "mail" && <MailAdmin />}
       {tab === "source" && <DataSourceAdmin />}
-      {tab === "world" && <WorldSourcesAdmin />}
+      {tab === "world" && <><WorldSourcesAdmin /><WorldGateAdmin /></>}
       {tab === "names" && <WorldNamesAdmin />}
       {tab === "rules" && <DriverRulesAdmin />}
       {tab === "wcal" && <WorldCalendarAdmin />}

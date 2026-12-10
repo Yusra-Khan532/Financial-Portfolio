@@ -363,8 +363,9 @@ def _story_how(card: Optional[Mapping[str, Any]]) -> Dict[str, Any]:
 
 
 async def stories(store, now: datetime, edition: str) -> Dict[str, Any]:
-    """The desk's top stories (importance v1, India-first, Part 6) seen in the hours since the other edition, each with its "how it reaches
-    India" lines from the impact card (Part 10)."""
+    """The desk's top stories seen in the hours since the other edition: only those the market gate keeps (task #646, D109), ranked as the
+    desk's World tab ranks them (importance v2, global first, D111-D112), each with the Indian sectors and shares it reaches and its "how it
+    reaches India" lines from the impact card (Part 10)."""
     from . import channels, desk, impact_api, stories_view, wire_view
     hours = STORY_HOURS[edition]
     f = desk.parse(hours=hours, bands=tuple(wire_view.BANDS))
@@ -386,14 +387,27 @@ async def stories(store, now: datetime, edition: str) -> Dict[str, Any]:
                       "outlets": s.get("outlets"), "official": s.get("official"), "officialSource": s.get("officialSource"),
                       "importance": {"score": s["importance"]["score"], "level": s["importance"].get("level")},
                       "summary": summary, "summaryLabel": (s.get("summary") or {}).get("label") if summary else None,
-                      "facts": s.get("facts"), "how": _story_how(card)})
+                      "facts": s.get("facts"), "how": _story_how(card), "reaches": _reaches(s.get("market"))})
     why = None
     if not items:
-        why = f"No story was seen on the Global Desk in the last {hours} hours."
+        why = f"No market-moving story was seen on the Global Desk in the last {hours} hours."
     elif len(items) < STORIES_MIN:
-        why = f"Only {len(items)} {'story was' if len(items) == 1 else 'stories were'} seen on the Global Desk in the last {hours} hours."
-    return {"items": items, "hours": hours, "why": why, "href": "/world",
-            "note": "Ranked by FinLit's importance for India (official release, coverage, India names, recency); headlines are the outlets' own."}
+        why = (f"Only {len(items)} market-moving {'story was' if len(items) == 1 else 'stories were'} seen on the Global Desk in the last "
+               f"{hours} hours.")
+    return {"items": items, "hours": hours, "why": why, "href": "/world", "note": STORIES_NOTE}
+
+
+STORIES_NOTE = ("Only world news that moves a market and reaches an Indian sector or listed share. Ranked by FinLit's importance for India "
+                "(the sectors and shares it reaches, the market move, coverage, recency); headlines are the outlets' own.")
+
+
+def _reaches(market: Any) -> Optional[Dict[str, Any]]:
+    """The Indian sectors (with their Sector Pulse pages) and listed shares a story reaches, from the market gate's decision."""
+    m = market or {}
+    if not m.get("kept"):
+        return None
+    return {"sectors": [{"code": x["code"], "name": x["name"], "href": x.get("href") or f"/world?reach={x['code']}"} for x in (m.get("sectors") or ())[:4]],
+            "shares": [{"symbol": x["symbol"], "name": x["name"], "href": x.get("href") or f"/stocks/{x['symbol']}"} for x in (m.get("shares") or ())[:4]]}
 
 
 async def calendar(conn, a: date, b: date, now: datetime) -> Dict[str, Any]:

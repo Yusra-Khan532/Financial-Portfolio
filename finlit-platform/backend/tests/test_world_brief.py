@@ -276,7 +276,7 @@ async def test_a_weekend_brief_says_so_and_shows_the_overnight_signal_in_place_o
     assert heads[0] == {"id": "day", "title": "Today", "text": "Saturday: India's market is closed.", "source": None, "href": None}
     assert heads[1]["text"] == "GIFT Nifty has no current trade; FinLit's overnight India signal stands in: +0.42% for the US session of 11 Dec."
     st = body["stories"]
-    assert st["why"] == "Only 1 story was seen on the Global Desk in the last 12 hours." and st["items"][0]["how"]["state"] == "none"
+    assert st["why"] == "Only 1 market-moving story was seen on the Global Desk in the last 12 hours." and st["items"][0]["how"]["state"] == "none"
     assert st["items"][0]["how"]["why"] == "No driver matched this story."
     assert body["calendar"]["items"] == [] and body["calendar"]["why"] == "No medium- or high-importance release or decision is in the calendar for 12 Dec."
     _assert_every_figure_has_its_source_or_reason(body)
@@ -301,7 +301,7 @@ async def test_after_a_us_holiday_the_brief_says_the_us_figures_are_a_day_older(
     r = await _row(store, date(2026, 11, 27), "morning")
     assert r["body"]["overnight"]["usNote"].startswith("US markets were shut on Thursday 26 Nov (Thanksgiving Day - market holiday, from the economic calendar)")
     assert "the US figures are from 25 Nov." in [h for h in r["headlines"] if h["id"] == "us"][0]["text"]
-    assert r["body"]["stories"]["why"] == "No story was seen on the Global Desk in the last 12 hours."
+    assert r["body"]["stories"]["why"] == "No market-moving story was seen on the Global Desk in the last 12 hours."
 
 
 # ------------------------------------------------------------------------------------------------ the evening wrap, and an NSE holiday

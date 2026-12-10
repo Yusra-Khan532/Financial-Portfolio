@@ -11,7 +11,7 @@ company_sector_mapping), named in the cell.
 A cell exists where Part 9 has at least one active rule from the driver to the sector (an industry's or basic industry's rule counts for the
 sector above it); its intensity, 0 to 100 (D94), has two parts, each shown:
   coverage  up to COVERAGE_MAX: the stories Part 10's tagger matched to the driver in the window (story_drivers at the card's SHOW_MIN), each
-            weighted by its importance on the desk (Part 6's importance v1, out of 100) times its match score times the strongest rule's link
+            weighted by its importance on the desk (importance v2 since task #646, out of 100) times its match score times the strongest rule's link
             (direct 1, clear 0.75, indirect 0.5), times NAMED_BONUS when the story itself names a company or sector of that NSE sector;
             COVERAGE_MAX x (1 - exp(-sum / K)), K per window, so a few strong stories fill it and more add less
   factor    up to FACTOR_MAX: the size of the driver's market move in the window (Part 14a's series for it, the latest observation against the
@@ -20,6 +20,8 @@ sector above it); its intensity, 0 to 100 (D94), has two parts, each shown:
             sector and that series with |t| of 2 or more, 0.5 below that, 0 without a figure. A series whose newest figure is older than the
             window gives no factor part, and the cell says why.
 Intensity is attention and movement, never direction: the same channels tend to work the other way when the driver moves the other way.
+
+Task #646 (D109): only stories the market gate keeps count (world/market_gate.py); a routine notice Part 10 matched to a driver adds nothing.
 
 Active drivers: a driver with at least one matched story in the window, or a factor move at least ACTIVE_SIZE times its usual move.
 Cached by the route (sector_heat_api.py) under the tag job's and the clusterer's generations, the library and the hour. Describes; never advises.
@@ -402,6 +404,7 @@ async def load(conn, window: str, now: datetime) -> Dict[str, Any]:
     ids = [int(r["story_id"]) for r in await conn.fetch(_STORY_IDS, SHOW_MIN, since)]
     stories = await stories_view.collect(conn, now, cap=MAX_STORIES, hours=w["hours"], ids=ids) if ids else []
     from . import desk
+    stories = [s for s in stories if desk.kept(s)]      # task #646 (D109): only the stories the market gate keeps count towards a cell
     for s in stories:
         s["importance"] = desk.score(s, now)
     today = now.astimezone(IST).date()
