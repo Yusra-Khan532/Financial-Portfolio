@@ -23,7 +23,8 @@ describe("page titles (task #310)", () => {
     for (const f of walk(SRC, /\.tsx$/)) {
       const t = readFileSync(f, "utf8");
       for (const m of t.matchAll(/<h1\b[^>]*>/g)) {
-        if (/sr-only|ui-title|titleCls/.test(m[0])) continue;
+        // p1-h1: a Phase 1 page's title (task #621), the same page-title size and serif from the tokens (p1/*/*.css); Phase 1 parts carry only p1 classes
+        if (/sr-only|ui-title|titleCls|"p1-h1"/.test(m[0])) continue;
         bad.push(`${relative(SRC, f)}: ${m[0].slice(0, 80)}`);
       }
       // a title never sets its own size inline again
