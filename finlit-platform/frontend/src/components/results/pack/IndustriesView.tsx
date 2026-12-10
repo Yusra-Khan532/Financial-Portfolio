@@ -24,6 +24,7 @@ import { VerdictCell } from "./ResultsPack";
 import { useNseName } from "../../../lib/taxonomy";
 import "../../../styles/table-grid.css";
 import { coTitle, shortLabel, sortLabel } from "../../../lib/companyLabel";
+import { Icon } from "../../../lib/icons";
 
 export type Ind = { name: string; companies: number; declared: number; withNumbers?: number; medianRevenueYoY?: number | null; medianProfitYoY?: number | null; medianNpmChange?: number | null;
   revenueUpShare?: number | null; profitUpShare?: number | null; marginUpShare?: number | null; beat?: number; judged?: number; beatShare?: number | null; vsMarket?: "Ahead" | "In line" | "Behind" | null;
@@ -147,7 +148,7 @@ export function IndustriesView({ inds }: { inds: Ind[] }) {
         <DashCards items={cards} scope="results.groups" cols={4} />
       </DashCardsProvider>}
       {/* task #224 (A2): say that every row opens */}
-      <p className="rs-openhint"><span className="rs-chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg></span><span><b>Every row opens.</b> Click an industry to see how its companies did, the typical company against the market, and its biggest results. Click a heading to sort.</span></p>
+      <p className="rs-openhint"><span className="rs-chev" aria-hidden="true"><Icon name="chevronDown" size={16} /></span><span><b>Every row opens.</b> Click an industry to see how its companies did, the typical company against the market, and its biggest results. Click a heading to sort.</span></p>
       <Scroll label="groups"><table className="sp-tb rs-it kit-grid">
         <thead>
           <tr className="kit-bands"><th aria-hidden="true" /><th colSpan={4} scope="colgroup" className="kit-band kit-b-green">Results this quarter</th><th colSpan={2} scope="colgroup" className="kit-band kit-b-blue">Share prices now</th><th scope="colgroup" className="kit-band kit-b-dark">Together</th></tr>
@@ -162,7 +163,7 @@ export function IndustriesView({ inds }: { inds: Ind[] }) {
           <Fragment key={i.name}>
             <tr className={"rs-ir" + (on ? " on" : "")} tabIndex={0} aria-expanded={on} aria-controls={on ? id : undefined} aria-label={`${nse(i.name)}: ${on ? "close" : "open"} its details`}
               onClick={(e) => { if (!(e.target as HTMLElement).closest("button, a")) flip(i.name); }} onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); flip(i.name); } }}>
-              <td className="fp-l"><span className="rs-iname"><span className="rs-chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg></span><b>{nse(i.name)}</b>{yours.has(nameKey(i.name)) && <em className="rs-yours" title="You hold or follow a company in this group">Yours</em>}</span><small>{i.declared} of {i.companies} declared</small></td>
+              <td className="fp-l"><span className="rs-iname"><span className="rs-chev" aria-hidden="true"><Icon name="chevronDown" size={16} /></span><b>{nse(i.name)}</b>{yours.has(nameKey(i.name)) && <em className="rs-yours" title="You hold or follow a company in this group">Yours</em>}</span><small>{i.declared} of {i.companies} declared</small></td>
               <td>{i.vsMarket === undefined ? "Silver" : i.vsMarket ? <span className={"rs-vm rs-vm-" + i.vsMarket.toLowerCase().replace(" ", "")}>{i.vsMarket}</span> : <span className="rs-na">Too few figures</span>}</td>
               <td className={"r " + signTone(i.medianRevenueYoY)}>{i.medianRevenueYoY === undefined ? "Silver" : sp(i.medianRevenueYoY)}</td><td className={"r " + signTone(i.medianProfitYoY)}>{i.medianProfitYoY === undefined ? "Silver" : sp(i.medianProfitYoY)}</td>
               <td>{i.beatShare === undefined ? "Silver" : i.beatShare == null ? <span className="rs-na">Too few figures</span> : <span className="rs-dw"><span className="t" aria-hidden="true"><i style={{ width: `${Math.min(100, i.beatShare)}%` }} /></span><b>{Math.round(i.beatShare)}%</b></span>}</td>

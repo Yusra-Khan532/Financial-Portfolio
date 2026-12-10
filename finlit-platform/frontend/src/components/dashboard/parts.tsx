@@ -2,6 +2,7 @@
 import { useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { CARD_NAME, CardMenu, ExpandButton, InCardCtx, XCtx, useDashUi, useDx, useExpand, useExpanded, usePane } from "./dx";
+import { Icon } from "../../lib/icons";
 
 /** The one card every block uses: serif title, 13px subtitle, optional right-hand control. Placeholders (not "no data" text) belong in `children` while a call is pending.
  *  Task #316: every card has the expand button (its expanded view) and the ⋯ menu (open the full page, hide this card). Hidden cards are kept on the account
@@ -97,7 +98,7 @@ export function ShowMoreButton({ more, noun, plural, controls, total }: { more: 
   return (
     <button type="button" className="dsh-more" aria-expanded={more.open} aria-controls={controls} onClick={more.toggle}>
       <span>{label}</span>
-      <svg className={more.open ? "up" : ""} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+      <Icon name="chevronDown" size={16} className={more.open ? "up" : ""} />
     </button>
   );
 }

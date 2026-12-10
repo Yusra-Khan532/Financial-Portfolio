@@ -29,7 +29,7 @@
 .afx .fx-ph .fx-narrow { margin-top: 6px; font: 600 var(--fs-13)/1.4 var(--sans); color: var(--text); background: var(--s2); border-radius: var(--r-ctl); padding: 5px 8px; }
 .afx .fx-ph .fx-narrow button { all: unset; cursor: pointer; color: var(--text); text-decoration: underline; text-underline-offset: 2px; margin-left: 4px; }
 .afx .fx-q { margin: 8px 0 0; display: flex; align-items: center; gap: 6px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); padding: 0 9px; height: 36px; background: var(--bg); }
-.afx .fx-q svg { width: 14px; height: 14px; color: var(--faint); flex: none; }
+.afx .fx-q svg { width: 16px; height: 16px; --flic-w: 1.5px; color: var(--faint); flex: none; }
 .afx .fx-q input { all: unset; flex: 1; min-width: 0; font: var(--fs-14) var(--sans); color: var(--text); height: 100%; }
 .afx .fx-list { overflow: auto; padding: 6px 6px 8px; overscroll-behavior: contain; }
 .afx .fx-o { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 7px 8px; border-radius: var(--r-ctl); cursor: pointer; font: var(--fs-14)/1.3 var(--sans); color: var(--text); }

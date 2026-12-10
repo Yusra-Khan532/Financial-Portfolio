@@ -18,4 +18,4 @@
 /* Task #542 (item 56): the "FinLit's own model" mark after a model's name (components/OwnModelMark): the portfolio score cards' gold disc, inline. */
 .px-crown.pxc-in { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 6px; border-radius: 50%; vertical-align: -3px; flex: none;
   background: var(--ui-crown); color: var(--ui-crown-ink); }
-.px-crown.pxc-in svg { width: 11px; height: 11px; }
+.px-crown.pxc-in svg { width: 16px; height: 16px; --flic-w: 1.5px; }

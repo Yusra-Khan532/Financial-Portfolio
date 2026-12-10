@@ -14,13 +14,13 @@
 .wod-panel:focus { outline: none; }
 .wod-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 14px 20px; background: var(--gain-soft); border-bottom: 1px solid var(--border); }
 .wod-cal { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: var(--r-ctl); background: var(--gain-soft); color: var(--gain); }
-.wod-cal svg { width: 22px; height: 22px; }
+.wod-cal svg { width: 24px; height: 24px; --flic-w: 1.75px; }
 .wod-kicker { flex: 1; min-width: 0; margin: 0; font: var(--ui-fw-bold) var(--fs-18)/var(--lh-18) var(--font-sans); color: var(--text); }
 .wod-kicker::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 6px; border-radius: var(--ui-r-pill); background: var(--gain); }
 :root .wod-panel .wod-x { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; margin: -6px -6px -6px 0; border: 0; border-radius: var(--r-ctl); background: transparent; color: var(--muted); cursor: pointer; }
 :root .wod-panel .wod-x:hover { background: var(--s2); color: var(--text); }
 .wod-x:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.wod-x svg { width: 20px; height: 20px; }
+.wod-x svg { width: 20px; height: 20px; --flic-w: 1.6px; }
 .wod-body { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 18px; }
 .wod-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .wod-term { margin: 0; min-width: 0; font: var(--ui-fw-bold) var(--fs-page-title)/var(--lh-32) var(--font-serif); color: var(--text); overflow-wrap: anywhere; }
@@ -50,7 +50,7 @@
 .wod-why b { font-weight: var(--ui-fw-bold); }
 .wod-bulb { flex: none; width: 20px; height: 20px; margin-top: 0; color: var(--gold-2); }
 .wod-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.wod-bm svg { width: 16px; height: 16px; flex: none; }
+.wod-bm svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; } .wod-bm-i.on { fill: currentColor; }
 .wod-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
 :root .wod-note a { color: var(--gain); font-weight: var(--ui-fw-semibold); }
 

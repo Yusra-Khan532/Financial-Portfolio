@@ -225,7 +225,7 @@ function Screener() {
                   <td>{it.categoryLabel}</td><td>{it.plan}</td>
                   <td className="num">{it.aumCr == null ? "—" : nf(it.aumCr, 0)}</td><td className="num">{it.ageYears == null ? "—" : it.ageYears.toFixed(1)}</td><td className="num">{it.ter == null ? "—" : it.ter.toFixed(2)}</td>
                   <td className="num">{it.r1y == null ? "—" : nf(it.r1y, 1)}</td><td className="num">{it.r3y == null ? "—" : nf(it.r3y, 1)}</td><td className="num">{it.r5y == null ? "—" : nf(it.r5y, 1)}</td>
-                  <td className="fgx-go"><Link to={link(it)} aria-label={`Open ${it.name}`} tabIndex={-1}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></Link></td>
+                  <td className="fgx-go"><Link to={link(it)} aria-label={`Open ${it.name}`} tabIndex={-1}><Icon name="chevronRight" size={16} /></Link></td>
                 </tr>))}
                 {list.data && list.data.items.length === 0 && <tr><td colSpan={17} className="faint">No scored fund matches these filters.</td></tr>}
               </tbody></table></HScroll>

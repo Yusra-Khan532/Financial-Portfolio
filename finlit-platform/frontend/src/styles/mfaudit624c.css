@@ -64,7 +64,7 @@
 .mf-cols-i { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-right: 2px; border: 0; border-radius: var(--r-ctl); background: none; color: var(--faint); cursor: pointer; }
 .mf-cols-i:hover, .mf-cols-i[aria-expanded="true"] { color: var(--gold); }
 .mf-cols-i:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-.mf-cols-i .ico, .mf-cols-i svg { width: 15px; height: 15px; }
+.mf-cols-i .ico, .mf-cols-i svg { width: 16px; height: 16px; }   /* task #626: icon sizes are 16, 20 or 24 */
 :root .mf-cols-pop small.mf-cols-w { grid-column: 1 / -1; padding: 0 10px 8px 35px; line-height: 1.4; }
 @media (max-width: 760px) { .mf-cols-i { width: 40px; height: 40px; } }
 

@@ -81,7 +81,7 @@
 .sw-host .x-sw-v:hover { background: color-mix(in srgb, var(--va) 10%, transparent); }
 .sw-host .x-sw-v[aria-pressed="true"] { background: var(--ui-on-bg); color: var(--ui-on-fg); box-shadow: none; }
 .x-sw-ic { display: inline-grid; place-items: center; width: 18px; height: 18px; }
-.x-sw-ic svg { width: 16px; height: 16px; }
+.x-sw-ic svg { width: 16px; height: 16px; --flic-w: 1.5px; }
 .sw-host .x-sw-vm { display: none; background: var(--va); border-color: var(--va); color: #fff; padding: 0 10px; }
 .x-sw-b:focus-visible, .x-sw-v:focus-visible, .x-swm button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 :root[data-theme="dark"] .sw-host .x-sw-v:not([aria-pressed="true"]) { color: color-mix(in srgb, var(--va) 45%, #fff); }

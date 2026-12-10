@@ -8,7 +8,7 @@
 .dsh .q6-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .dsh .q6-fig { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 1px solid var(--d-line, var(--border)); border-radius: var(--r-card); background: var(--d-card, var(--s1)); }
 .dsh .q6-ic { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: var(--r-ctl); background: color-mix(in srgb, var(--gain) 14%, transparent); color: var(--gain); }
-.dsh .q6-ic .ico { width: 22px; height: 22px; }
+.dsh .q6-ic .ico { width: 24px; height: 24px; --flic-w: 1.75px; }
 .dsh .q6-fig > div { flex: 1; display: grid; gap: 2px; min-width: 0; }
 .dsh .q6-fig span { font-size: var(--fs-14); color: var(--muted); }
 .dsh .q6-fig b { font-size: var(--fs-24, 1.5rem); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--d-ink, var(--text)); }
@@ -43,14 +43,14 @@
 .dsh .q6-note { margin: -6px 0 0; font-size: var(--fs-12); color: var(--muted); }
 .dsh .q6-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .dsh .q6-all { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--gold); text-decoration: none; }
-.dsh .q6-all .ico { width: 16px; height: 16px; transition: transform .2s ease; } .dsh .q6-all:hover .ico { transform: translateX(3px); }
+.dsh .q6-all .ico { width: 16px; height: 16px; --flic-w: 1.5px; transition: transform .2s ease; } .dsh .q6-all:hover .ico { transform: translateX(3px); }
 .dsh .q6-btns { display: flex; gap: 10px; flex-wrap: wrap; } .dsh .q6-btns .btn { display: inline-flex; align-items: center; gap: 8px; }
-.dsh .q6-btns .ico { width: 16px; height: 16px; }
+.dsh .q6-btns .ico { width: 16px; height: 16px; --flic-w: 1.5px; }
 @media (prefers-reduced-motion: reduce) { .dsh .q6-all .ico { transition: none; } }
 @media (max-width: 760px) {
   .dsh .q6-figs { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .dsh .q6-fig { gap: 12px; padding: 10px 14px; }
-  .dsh .q6-ic { width: 36px; height: 36px; } .dsh .q6-ic .ico { width: 18px; height: 18px; }
+  .dsh .q6-ic { width: 36px; height: 36px; } .dsh .q6-ic .ico { width: 20px; height: 20px; --flic-w: 1.6px; }
   .dsh .q6-fig > div { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 10px; }
   .dsh .q6-fig > div > span { grid-column: 1; } .dsh .q6-fig b { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: var(--fs-20, 1.25rem); }
   .dsh .q6-fig small { grid-column: 1; }

@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+// Task #626 (icons v2): the sort marks are the redrawn set paths (sort, sortDown, sortUp in lib/icons).
 // Task #224 (results update pack of 18 Nov): A1 sorting by any heading, A2 Industries rows that show they open, A3 the three view cards.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -35,10 +36,10 @@ describe("A1: sort by any heading", () => {
     const seen: string[] = [];
     const { rerender } = render(<table><thead><tr><SortTh k="rev" label="Revenue" sort={null} onSort={(k) => seen.push(k)} /></tr></thead></table>);
     const th = screen.getByRole("columnheader");
-    expect(th.getAttribute("aria-sort")).toBe("none"); expect(th.textContent).toBe("Revenue"); expect(mark()).toBe("M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4");
+    expect(th.getAttribute("aria-sort")).toBe("none"); expect(th.textContent).toBe("Revenue"); expect(mark()).toBe("M12 4.5v15M8.25 8.25 12 4.5l3.75 3.75M8.25 15.75 12 19.5l3.75-3.75");
     fireEvent.click(screen.getByRole("button", { name: /Revenue/ })); expect(seen).toEqual(["rev"]);
     rerender(<table><thead><tr><SortTh k="rev" label="Revenue" sort={{ key: "rev", dir: "desc" }} onSort={() => undefined} /></tr></thead></table>);
-    expect(screen.getByRole("columnheader").getAttribute("aria-sort")).toBe("descending"); expect(screen.getByRole("columnheader").textContent).toBe("Revenue"); expect(mark()).toBe("M12 4v16M6 14l6 6 6-6");
+    expect(screen.getByRole("columnheader").getAttribute("aria-sort")).toBe("descending"); expect(screen.getByRole("columnheader").textContent).toBe("Revenue"); expect(mark()).toBe("M12 4.5v15M7 14.5l5 5 5-5");
   });
   it("every table on the three views sorts: calendar lists, the week, Industries and its drawer tables, Companies on the server", () => {
     const rp = src("components/results/pack/ResultsPack.tsx"), iv = src("components/results/pack/IndustriesView.tsx"), qr = src("pages/QuarterResults.tsx");

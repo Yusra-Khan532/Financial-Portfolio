@@ -4,18 +4,25 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router";
-import { SECTION_ICON, UI_ICON, showsNew, type MenuPage } from "../../lib/navMenu";
+import { showsNew, type MenuPage } from "../../lib/navMenu";
 import { panel } from "../../lib/pageFeedback";
 import { prefs, usePrefs, type NavPosition } from "../../lib/prefs";
 import { useAuthMaybe } from "../../lib/auth";
 import { useUIMaybe } from "../../lib/ui";
+import { Icon, snapSize } from "../../lib/icons";
 import { InfoButton as SiteInfoButton } from "../InfoButton";   // task #542 (M28): the one info button, under the menu's own wrapper below
 
-/** A 24px-grid stroke icon (the pack's paths). */
-export function Svg({ d, size = 18, sw = 1.6, className }: { d: string; size?: number; sw?: number; className?: string }) {
-  return <svg className={className} aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
+/** A 24px-grid stroke icon for a drawing the shared set does not have (the menu's panel moves). Task #626: drawn by the set's rules (styles/icons.css):
+ *  16 or 20 px, the stroke in screen pixels; `sw` is kept for old calls and no longer changes the weight. */
+export function Svg({ d, size = 20, className }: { d: string; size?: number; sw?: number; className?: string }) {
+  const s = snapSize(size);
+  return <svg className={`flic flic-${s}${className ? " " + className : ""}`} aria-hidden="true" focusable="false" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>;
 }
-export const SectionIcon = ({ id, size = 18 }: { id: string; size?: number }) => <Svg d={SECTION_ICON[id] ?? SECTION_ICON.help} size={size} />;
+/** Task #626 (SIDE-MENU-AND-HEADER.md): each section's icon from the shared set. Company is a building and Sectors a split block (they were both bar
+ *  charts), Compare two opposing arrows, News a news page. The current page's icon shows its soft fill (styles/icons.css, [aria-current]). */
+export const NAV_ICON: Record<string, string> = { dash: "navDash", mine: "navPortfolio", find: "navFind", company: "navCompany", sectors: "navSectors",
+  compare: "navCompare", calc: "navCalc", markets: "navMarkets", news: "navNews", funds: "navFunds", learn: "navLearn", apps: "navApps", help: "navHelp" };
+export const SectionIcon = ({ id, size = 20, active = false }: { id: string; size?: number; active?: boolean }) => <Icon name={NAV_ICON[id] ?? "navHelp"} size={size} active={active} />;
 
 /* ---- open the search box (Ctrl K: All; Ctrl / and "Find a page": Pages). Layout listens; every open menu closes. ---- */
 export const OPEN_SEARCH = "finlit:open-search";
@@ -105,7 +112,7 @@ export function PageRow({ p, current, ctx, counts, onPick }: { p: MenuPage; curr
 /** A flyout's or a mega-menu column's head: the section's tile, its name in the serif, and (flyouts) its one line under it. */
 export function MenuHead({ id, title, line, small, hid }: { id: string; title: string; line?: string; small?: boolean; hid?: string }) {
   return <div className={"nv-head" + (small ? " is-small" : "")}>
-    <span className="nv-head-tile"><SectionIcon id={id} size={small ? 14 : 16} /></span>
+    <span className="nv-head-tile"><SectionIcon id={id} size={16} /></span>
     <span className="nv-head-t"><b id={hid}>{title}</b>{line && <small>{line}</small>}</span>
   </div>;
 }
@@ -139,7 +146,7 @@ export function NavToast() {
   if (!t) return null;
   const undo = <button type="button" onClick={() => { window.clearTimeout(toastTimer); const u = t.undo; setToast(null); u?.(); }}>Undo</button>;
   return <div className="nv-toast" role="status" key={t.n}>
-    <Svg d={UI_ICON.tick} size={16} sw={2} className="nv-toast-tick" />
+    <Icon name="check" size={16} className="nv-toast-tick" />
     {t.undo && t.dot ? <span>{t.text} · {undo}</span> : <><span>{t.text}</span>{t.undo && undo}</>}
   </div>;
 }

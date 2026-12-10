@@ -5,7 +5,7 @@
 .cx > * { min-width: 0; }
 .cx-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); padding: 10px 12px; }
 .cx-q { flex: 1 1 220px; min-width: 180px; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s2); margin: 0; }
-.cx-q svg { width: 15px; height: 15px; flex: none; color: var(--muted); }
+.cx-q svg { width: 16px; height: 16px; --flic-w: 1.5px; flex: none; color: var(--muted); }
 .cx .cx-q input { flex: 1; min-width: 0; border: 0 !important; background: none !important; font: 400 var(--fs-14)/1 var(--sans) !important; color: var(--text); outline: 0 !important; box-shadow: none !important; height: 36px !important; padding: 0 !important; }
 .cx-q:focus-within { border-color: var(--text); }
 .cx-f { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 4px 0 12px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--s1); font: 600 var(--fs-13)/1 var(--sans); color: var(--muted); margin: 0; }
