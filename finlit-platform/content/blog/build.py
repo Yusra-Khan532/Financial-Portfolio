@@ -496,7 +496,7 @@ def build_article(a):
 <div class="act-group">
 <button type="button" class="act primary" id="listen" aria-pressed="false"><span class="dot"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="#1f6b49"/></svg></span><span class="label">Listen free · {a['read']} min</span></button>
 <button type="button" class="act" id="rate" aria-label="Reading speed">1×</button>
-<span class="free">Free · reads aloud with your device's voice</span>
+<span class="free">Free · Reads aloud with your device's voice</span>
 </div>
 <div class="act-group">
 <a class="act outline" id="pdf" href="/assets/pdf/{a['slug']}.pdf" download="FinLit-{a['slug']}.pdf" type="application/pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download PDF</a>
