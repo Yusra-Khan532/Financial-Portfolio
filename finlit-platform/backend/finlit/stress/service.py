@@ -381,8 +381,10 @@ def size_word(market_cap: Optional[float], rank_bucket: Optional[str]) -> str:
 async def company_and_today(app, sym: str, statement: str = "consolidated", pack: Optional[dict] = None):
     """The company (from a stored pack, or built from the statements when none is given) and today's scenario."""
     pack = pack if pack is not None else await build_pack(app, sym, statement)
+    from ..world import exposure as world_exposure
+    company = await world_exposure.stress_company(getattr(getattr(app.state, "store", None), "pool", None), sym)     # Global Desk Part 13a: the company's verified figures first (never raises)
     try:
-        co = S.company_from_pack(pack)
+        co = S.company_from_pack(pack, company=company)
     except ValueError as exc:
         log.info("stress %s not covered: %s", sym, exc)       # the engine's own words stay in the log; the reader gets plain ones
         raise NotCovered(SHORT_HISTORY if "year" in str(exc).lower() or "cost split" in str(exc) or "missing" in str(exc) else NOT_COVERED_PLAIN) from exc
