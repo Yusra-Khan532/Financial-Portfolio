@@ -92,7 +92,7 @@ def priorities(row: Mapping[str, Any]) -> Dict[str, int]:
             p = {}
     out = {k: int(v) for k, v in dict(p).items() if k in TASKS and isinstance(v, (int, float)) and not isinstance(v, bool)}
     if "impact_card" not in out and "card" in out:      # Part 15: a row that writes story cards serves the gated impact cards in the same place
-        out["impact_card"] = out["card"]                # until Console gives it its own (migration 213 writes it into the table too)
+        out["impact_card"] = out["card"]                # until Console gives it its own (migration 216 writes it into the table too)
     return out
 
 
