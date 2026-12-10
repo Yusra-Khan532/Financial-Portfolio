@@ -80,6 +80,27 @@ describe("the doc page (spec 6, 6.6)", () => {
     const src = readFileSync(join(SRC, "lib/pageDisclaimer.ts"), "utf8");
     expect(src).not.toMatch(/\/learn/);                                      // /learn is not taken off the site disclaimer's pages
   });
+  it("Full report, Read as (T1-D): a reader folds the sections not tagged for them, each keeps its title and answer, and opens again on a tap", () => {
+    const full = doc({ view: "full", plan: "gold", signed_in: true, sections: [
+      sec(1, { lenses: ["all", "long", "active", "analyst", "fund", "new"] }), sec(2, { lenses: ["analyst", "fund"] }), sec(3, { lenses: ["long", "new"] }),
+      sec(4, { access: "paid", locked: true, opens_on: "Platinum", body_html: undefined, lenses: ["fund"] })] });
+    const { container } = wrap(<DocView doc={full} />);
+    const row = screen.getByRole("group", { name: "Read as" });
+    expect([...row.querySelectorAll("button")].map((b) => b.textContent)).toEqual(["Everyone", "Long-term investor", "Active investor", "Research analyst", "Fund manager", "New to the industry"]);
+    expect(container.querySelectorAll(".lk-sec.is-fold")).toHaveLength(0);                 // Everyone: nothing folded
+    fireEvent.click(within(row).getByText("Long-term investor"));
+    expect(container.querySelector("#s2")!.classList.contains("is-fold")).toBe(true);
+    expect(container.querySelector("#s2 .lk-no")!.textContent).toBe("2 of 4 · folded for long-term investor");
+    expect(container.querySelector("#s2 .lk-lead")!.textContent).toBe("Answer 2");
+    expect(container.querySelector("#s2 .lk-html")).toBeNull();
+    expect(container.querySelector("#s3 .lk-html")!.textContent).toBe("Body 3");
+    expect(container.querySelector("#s4")!.classList.contains("is-fold")).toBe(false);    // a locked section is never folded: it already shows only its answer
+    expect(row.textContent).toContain("Long-term investor: 2 sections open, the other 1 folded.");
+    fireEvent.click(within(container.querySelector("#s2") as HTMLElement).getByText("Show this section"));
+    expect(container.querySelector("#s2 .lk-html")!.textContent).toBe("Body 2");
+    cleanup();
+    expect(wrap(<DocView doc={doc({ sections: [sec(1, { lenses: ["long"] })] })} />).container.querySelector(".lk-lens")).toBeNull();   // the Quick view has no Read as row
+  });
 });
 
 describe("helpers", () => {

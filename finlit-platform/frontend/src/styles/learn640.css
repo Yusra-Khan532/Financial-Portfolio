@@ -286,3 +286,10 @@ a.lk-etile:hover { border-color: var(--text); }
   .kh-fam { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kh-cols3, .kh-dir { grid-template-columns: 1fr; }
 }
+
+/* the Full report's "Read as" row (spec 4, T1-D): a reader folds the sections the doc does not tag for them */
+.lk-lens { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.lk-lens > span { font-size: var(--fs-13); font-weight: 700; color: var(--muted); margin-right: 4px; }
+.lk-lens > p { flex-basis: 100%; margin: 4px 0 0; }
+.lk-sec.is-fold { background: var(--s2); }
+.lk-unf { margin-top: 10px; }

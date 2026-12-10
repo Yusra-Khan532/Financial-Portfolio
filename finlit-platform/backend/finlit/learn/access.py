@@ -58,7 +58,8 @@ def payload(doc: Dict[str, Any], plan: str, last_visit: Optional[str] = None, ai
     for i, s in enumerate(doc["sections"], 1):
         need = NEED[s["access"]]
         lead = signin_lead(doc) if (s["key"] == "you" and plan == "out") else s.get("lead") or ""
-        base = {"no": i, "key": s["key"], "title": s["title"], "short": s.get("short"), "access": s["access"], "lead": lead}
+        base = {"no": i, "key": s["key"], "title": s["title"], "short": s.get("short"), "access": s["access"], "lead": lead,
+                "lenses": list(s.get("lenses") or [])}       # the Full report's "Read as" readers (T1-D): tags only, no text
         if s.get("writing"):
             out["sections"].append(dict(base, lead="", locked=r < need, writing=True, **({"opens_on": PLAN_NAME[need]} if r < need else {})))
             continue

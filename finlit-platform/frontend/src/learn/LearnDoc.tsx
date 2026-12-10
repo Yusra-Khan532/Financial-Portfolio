@@ -14,6 +14,9 @@ import "../styles/learn640.css";
 
 const HELD = "This section is being checked before it is shown.";
 const WRITING = "This section is being written. It appears here once it has been written and checked; nothing is shown in its place until then.";
+// The Full report's "Read as" row (spec 4, T1-D): a reader folds the sections the doc does not tag for them (doc_section.lenses).
+export const LENSES: [string, string][] = [["all", "Everyone"], ["long", "Long-term investor"], ["active", "Active investor"], ["analyst", "Research analyst"], ["fund", "Fund manager"], ["new", "New to the industry"]];
+export const folds = (s: DocSection, lens: string) => lens !== "all" && !s.locked && (s.lenses?.length ?? 0) > 0 && !s.lenses!.includes(lens);
 
 function Access({ s }: { s: DocSection }) {
   return s.access === "free" ? <span className="lk-acc lk-acc-free">Free</span> : <span className="lk-acc lk-acc-gold">Gold</span>;
@@ -57,18 +60,18 @@ function Body({ s, doc }: { s: DocSection; doc: DocPayload }) {
   );
 }
 
-function Section({ s, n, doc, skim, open }: { s: DocSection; n: number; doc: DocPayload; skim: boolean; open: (key: string) => void }) {
+function Section({ s, n, doc, skim, open, fold, unfold }: { s: DocSection; n: number; doc: DocPayload; skim: boolean; open: (key: string) => void; fold?: string; unfold?: () => void }) {
   return (
-    <section id={s.key} className={"lk-sec" + (skim ? " is-skim" : "")} aria-labelledby={`lk-h-${s.key}`}>
+    <section id={s.key} className={"lk-sec" + (skim ? " is-skim" : "") + (fold ? " is-fold" : "")} aria-labelledby={`lk-h-${s.key}`}>
       <header className="lk-sh">
-        <span className="lk-no">{s.no} of {n}</span>
+        <span className="lk-no">{s.no} of {n}{fold && !skim ? ` · folded for ${fold}` : ""}</span>
         <h2 id={`lk-h-${s.key}`}>{skim ? <button type="button" className="lk-open" onClick={() => open(s.key)}>{s.title}</button> : s.title}</h2>
         <Access s={s} />
         {s.ask && doc.ai_on && !skim && <button type="button" className="lk-ask" onClick={() => askAi(`Explain '${s.title}' in plain words`)} title={`Ask FinLit AI about "${s.title}"`}><Icon name="sparkle" size={16} />Ask</button>}
       </header>
       {s.lead && (skim ? <button type="button" className="lk-lead lk-open" onClick={() => open(s.key)}>{s.lead}</button>
         : <p className="lk-lead" dangerouslySetInnerHTML={{ __html: cleanHtml(s.lead) }} />)}
-      {!skim && <Body s={s} doc={doc} />}
+      {!skim && (fold ? <button type="button" className="lk-btn lk-btn-2 lk-unf" onClick={unfold}><Icon name="chevronDown" size={16} />Show this section</button> : <Body s={s} doc={doc} />)}
     </section>
   );
 }
@@ -90,6 +93,12 @@ export function DocView({ doc }: { doc: DocPayload }) {
   const nav = useNavigate();
   const qc = useQueryClient();
   const [skim, setSkim] = useState(false);
+  const [lens, setLens] = useState("all");
+  const [unf, setUnf] = useState<Record<string, true>>({});
+  const lensed = doc.view === "full" && doc.sections.some((s) => (s.lenses?.length ?? 0) > 0);
+  const reader = LENSES.find((l) => l[0] === lens)?.[1] ?? "";
+  const folded = (s: DocSection) => lensed && !unf[s.key] && folds(s, lens);
+  const mine = doc.sections.filter((s) => !s.locked && !folds(s, lens));
   const [following, setFollowing] = useState(doc.following);
   const [busy, setBusy] = useState(false);
   useEffect(() => setFollowing(doc.following), [doc.following]);
@@ -97,7 +106,7 @@ export function DocView({ doc }: { doc: DocPayload }) {
   const group = doc.plan === "out" || doc.plan === "free";
   const parts = runs(doc.sections, group);
   const open = (key: string) => { setSkim(false); window.setTimeout(() => document.getElementById(key)?.scrollIntoView({ block: "start" }), 30); };
-  const jump = (key: string) => { const el = document.getElementById(key); if (el) { el.scrollIntoView({ block: "start" }); history.replaceState(null, "", `#${key}`); } };
+  const jump = (key: string) => { setUnf((u) => ({ ...u, [key]: true })); const el = document.getElementById(key); if (el) { el.scrollIntoView({ block: "start" }); history.replaceState(null, "", `#${key}`); } };
   const toggleFollow = async () => {
     if (!doc.signed_in) { nav("/login"); return; }
     setBusy(true);
@@ -128,12 +137,16 @@ export function DocView({ doc }: { doc: DocPayload }) {
       </div>
       <p className="lk-legend"><span className="lk-acc lk-acc-free">Free</span> for everyone <span className="lk-acc lk-acc-gold">Gold</span> detail on Gold and up
         <span className="lk-acc lk-acc-plat">Platinum</span> Sector Pulse and Rotation detail <span className="lk-viewas">Viewing as: <b>{PLAN_NAME[doc.plan]}</b></span></p>
+      {lensed && <div className="lk-lens" role="group" aria-label="Read as"><span>Read as</span>
+        {LENSES.map(([k, name]) => <button key={k} type="button" className="lk-chip" aria-pressed={lens === k} onClick={() => { setLens(k); setUnf({}); }}>{name}</button>)}
+        {lens !== "all" && <p className="lk-sm">{reader}: {mine.length} sections open, the other {doc.sections.filter((s) => folds(s, lens)).length} folded. Each folded one keeps its title and one-line answer.</p>}</div>}
       <nav className="lk-bar" aria-label="Sections"><div className="lk-bar-in">{doc.sections.map((s) => (
         <button key={s.key} type="button" onClick={() => jump(s.key)}>{s.no} {s.short || s.title}{s.locked && <Icon name="lock" size={16} />}</button>))}</div></nav>
       <label className="lk-jump"><span>Jump to a section</span>
         <select value="" onChange={(e) => e.target.value && jump(e.target.value)}><option value="">Choose…</option>{doc.sections.map((s) => <option key={s.key} value={s.key}>{s.no}. {s.title}{s.locked ? " (locked)" : ""}</option>)}</select></label>
       <div className={"lk-secs" + (skim ? " is-skim" : "")}>
-        {parts.map((p, i) => (p.locked ? <LockGroup key={"g" + i} items={p.items} n={n} signedIn={doc.signed_in} skim={skim} /> : <Section key={p.s.key} s={p.s} n={n} doc={doc} skim={skim} open={open} />))}
+        {parts.map((p, i) => (p.locked ? <LockGroup key={"g" + i} items={p.items} n={n} signedIn={doc.signed_in} skim={skim} /> : <Section key={p.s.key} s={p.s} n={n} doc={doc} skim={skim} open={open}
+          fold={folded(p.s) ? reader.toLowerCase() : undefined} unfold={() => setUnf((u) => ({ ...u, [p.s.key]: true }))} />))}
       </div>
       <aside className="lk-askbox" aria-label="Ask FinLit AI">
         <h2>Ask FinLit AI about {doc.title}</h2>

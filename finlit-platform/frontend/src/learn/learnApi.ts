@@ -10,7 +10,7 @@ export type DocBlock = { id: string; title: string; access: string; html?: strin
 export type ChangeRow = { doc_id: string; doc: string; to: string; family: "A" | "B"; date: string; html: string; importance: number; new: boolean };
 export type DocSection = {
   no: number; key: string; title: string; short?: string | null; access: "free" | "paid"; lead: string; locked: boolean; opens_on?: string;
-  writing?: boolean; held?: boolean; body_html?: string; ask?: boolean; blocks?: DocBlock[]; kind?: string; data?: unknown; loading?: boolean;
+  writing?: boolean; held?: boolean; lenses?: string[]; body_html?: string; ask?: boolean; blocks?: DocBlock[]; kind?: string; data?: unknown; loading?: boolean;
 };
 export type Crumb = { name: string; to: string | null };
 export type Related = { doc_id: string; name: string; to: string; why: string };

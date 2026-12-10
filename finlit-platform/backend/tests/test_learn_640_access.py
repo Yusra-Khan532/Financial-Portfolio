@@ -114,3 +114,14 @@ def test_held_sections_send_nothing_of_their_body_to_any_plan():
         for s in p["sections"]:
             if s["key"] in held:
                 assert s.get("held") and "body_html" not in s and s["lead"] == access.HELD_LEAD
+
+
+def test_the_full_report_sends_its_read_as_readers_on_every_plan_as_tags_only():
+    """T1-D "Read as": each section's readers (doc_section.lenses) reach every plan, so the row can fold sections; they are tags, never text."""
+    d = checked(PSB, "full")
+    assert any(s.get("lenses") for s in d["sections"])
+    for plan in PLANS:
+        p = access.payload(d, plan)
+        assert [s["lenses"] for s in p["sections"]] == [list(s.get("lenses") or []) for s in d["sections"]]
+        assert {x for s in p["sections"] for x in s["lenses"]} <= {"all", "long", "active", "analyst", "fund", "new"}
+        assert access.leaked(d, p) == []
