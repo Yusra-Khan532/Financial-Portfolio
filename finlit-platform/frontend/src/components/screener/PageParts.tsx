@@ -13,7 +13,7 @@ export function TitleCard({ tier, title, sub, onLearn, learnTo, learnLabel = "Le
 }
 
 export type Kpi = { icon: Parameters<typeof Icon>[0]["name"]; label: string; value: string; why?: string };
-const Funnel = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z" /></svg>;
+const Funnel = () => <Icon name="filter" size={20} />;
 export function KpiStrip({ items, active, filtersOpen, onFilters }: { items: Kpi[]; active: number; filtersOpen: boolean; onFilters: () => void }) {
   return (
     <div className="fgx-kpis" aria-label="Summary">

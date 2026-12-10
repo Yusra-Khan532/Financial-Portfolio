@@ -17,6 +17,7 @@ import { WORD, dayMon } from "../../../lib/pulsePack";
 import { tw } from "../../../lib/groupWords";
 import { Tip } from "./Common";
 import { BARS_MOVED, usePinnedHead } from "../../../lib/pinnedHead";
+import { useStuckBand } from "../../../lib/stuckBand";
 import { titleOf } from "../../../lib/companyLabel";
 import { Ticker, signedPct } from "./Stock537";
 
@@ -123,7 +124,8 @@ export type FullView = { key: string; label: string; count?: number | null };
 /** "On this page" for a full table: one pill per view; pressing one shows that view (the view tabs leave the section header; `spx-fullbar-on` on the page). */
 export function FullBar({ views, cur, onPick, rot, target }: { views: FullView[]; cur: string; onPick: (k: string) => void; rot?: boolean; target?: string }) {
   const i = Math.max(0, views.findIndex((v) => v.key === cur));
-  const ol = useRef<HTMLOListElement>(null);
+  const ol = useRef<HTMLOListElement>(null), band = useRef<HTMLDivElement>(null);
+  useStuckBand(band);   // task #625: once stuck under the site header, a solid band fills the gap above the bar and round the pill
   /** a press shows the view and brings the box's top into view under the bars, as the pack's bar does (a key press keeps the place) */
   const press = (k: string) => {
     onPick(k);
@@ -144,8 +146,8 @@ export function FullBar({ views, cur, onPick, rot, target }: { views: FullView[]
         </button></li>); })}</ol>
   );
   return rot
-    ? <div className="r49-barslot spx-fullbar"><div className="r49-bar-w"><nav className="r49-bar" aria-label="Views on this page">{list}</nav></div></div>
-    : <div className="sx-stepbar spx-fullbar"><nav className="sx-stepnav" aria-label="Views on this page">{list}</nav></div>;
+    ? <div ref={band} className="r49-barslot spx-fullbar"><div className="r49-bar-w"><nav className="r49-bar" aria-label="Views on this page">{list}</nav></div></div>
+    : <div ref={band} className="sx-stepbar spx-fullbar"><nav className="sx-stepnav" aria-label="Views on this page">{list}</nav></div>;
 }
 
 // ------------------------------------------------------------------------------------------------ K4: the opened row's floating bar

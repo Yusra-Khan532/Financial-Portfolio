@@ -81,6 +81,7 @@ class Exposure:
     excluded: bool = False
     notes: List[str] = field(default_factory=list)
     source: List[str] = field(default_factory=list)
+    cited: Dict[str, str] = field(default_factory=dict)     # setting -> where a company's own verified figure came from (Global Desk Part 13a)
 
     def check(self) -> "Exposure":
         rm = self.crude_rm + self.import_rm + self.metal_rm + self.agri_rm
@@ -100,7 +101,7 @@ class Exposure:
         return max(0.0, 1.0 - self.export_rev - self.crude_rev)
 
 
-_EXPOSURE_KEYS = {f.name for f in fields(Exposure)} - {"notes", "source"}
+_EXPOSURE_KEYS = {f.name for f in fields(Exposure)} - {"notes", "source", "cited"}
 # Shares that must add up to 1 or less. Each level describes the whole mix it knows about (2.1.1: before, a sector's
 # metal share could be added to an industry's crude and farm shares, e.g. tyres at 140% of raw materials).
 _SHARE_GROUPS = (("crude_rm", "import_rm", "metal_rm", "agri_rm"), ("export_rev", "crude_rev"))
@@ -119,7 +120,7 @@ class ExposureTable:
                         for lvl in ("sectors", "industries", "basic_industries", "companies")}
 
     def lookup(self, *, symbol: str = "", basic: str = "", industry: str = "", sector: str = "",
-               override: Optional[dict] = None) -> Exposure:
+               override: Optional[dict] = None, company: Optional[dict] = None) -> Exposure:
         e = Exposure(**{k: v for k, v in self.table.get("defaults", {}).items() if k in _EXPOSURE_KEYS})
         e.source = ["defaults"]
         for lvl, name in (("sectors", sector), ("industries", industry), ("basic_industries", basic),
@@ -137,6 +138,8 @@ class ExposureTable:
                 if vals.get("note"):
                     e.notes.append(vals["note"])
                 e.source.append(f"{_LEVEL_NAMES[lvl]}: {key}")
+        if company:
+            _apply_company(e, company)
         for k, v in (override or {}).items():
             if k in _EXPOSURE_KEYS:
                 setattr(e, k, v)
@@ -147,6 +150,39 @@ class ExposureTable:
     def unmatched(self, names: Iterable[str], level: str = "basic_industries") -> List[str]:
         """Names (e.g. every profile.sector on the site) with no row at this level: fill these in first."""
         return sorted({n for n in names if n and _norm(n) not in self._levels[level]})
+
+
+def _apply_company(e: Exposure, company: dict) -> None:
+    """A company's own verified figures (Global Desk Part 13a: company_exposure rows an administrator accepted, each quoted from a page of its report),
+    applied after every level of the table: {"values": {setting: share}, "labels": {setting: where it came from}}. Unlike a level of the table, a
+    figure replaces only its own setting: the other shares of its mix keep the industry's value, scaled down together when the company's figure leaves
+    less room than they take (a company that imports 60% of its materials cannot also keep the industry's 50% crude-linked share). Figures of one mix
+    that add up to more than 1 are not used; the industry's values stand and a note says why."""
+    vals = {k: float(v) for k, v in (company.get("values") or {}).items()
+            if k in _EXPOSURE_KEYS and k != "excluded" and isinstance(v, (int, float)) and 0.0 <= float(v) <= 1.0}
+    labels = company.get("labels") or {}
+    for group in _SHARE_GROUPS:
+        given = {k: v for k, v in vals.items() if k in group}
+        if not given:
+            continue
+        if sum(given.values()) > 1.0 + 1e-9:
+            e.notes.append("The company's figures for " + ", ".join(sorted(given)) + " add up to more than 1; the industry values are used.")
+            for k in given:
+                vals.pop(k)
+            continue
+        rest = [k for k in group if k not in given]
+        room = 1.0 - sum(given.values())
+        held = sum(getattr(e, k) for k in rest)
+        if held > room + 1e-9:
+            f = room / held if held else 0.0
+            for k in rest:
+                setattr(e, k, getattr(e, k) * f)
+            e.notes.append("The other shares of " + ", ".join(sorted(given)) + "'s mix were scaled down to fit beside the company's own figure.")
+    for k, v in vals.items():
+        setattr(e, k, v)
+        e.cited[k] = str(labels.get(k) or "This company (from its reports)")
+    if vals:
+        e.source.append("company: verified figures from its reports")
 
 
 _TABLE: Dict[str, ExposureTable] = {}
@@ -277,7 +313,7 @@ def _cost_split(tbl: dict, idx: Sequence[int]) -> Tuple[Optional[float], Optiona
 
 def company_from_pack(pack: dict, *, table: Optional[ExposureTable] = None, override: Optional[dict] = None,
                       base: str = "ttm", beta: Optional[float] = None, growth: Optional[float] = None,
-                      macro_fy: Optional[dict] = None, calibrate_history: bool = True) -> Company:
+                      macro_fy: Optional[dict] = None, calibrate_history: bool = True, company: Optional[dict] = None) -> Company:
     """Build the TTM base from a pack (see pack_from_site). base='ttm' (last four quarters) or 'fy' (latest year).
     Costs come from the quarterly detail lines when present, else the latest year's split applied to TTM costs."""
     prof = pack.get("profile", {}) or {}
@@ -343,7 +379,8 @@ def company_from_pack(pack: dict, *, table: Optional[ExposureTable] = None, over
     basic = prof.get("sector") or prof.get("subIndustry") or ""
     industry = prof.get("industry") or ""
     sector = nse_sector_of(industry) or industry
-    exp = (table or exposures()).lookup(symbol=sym, basic=basic, industry=industry, sector=sector, override=override)
+    exp = (table or exposures()).lookup(symbol=sym, basic=basic, industry=industry, sector=sector, override=override,
+                                          company=company)
     if exp.excluded:
         raise ValueError(f"{sym}: {' '.join(exp.notes) or 'not covered by Stress Lab v1'}")
 
@@ -369,7 +406,8 @@ def company_from_pack(pack: dict, *, table: Optional[ExposureTable] = None, over
         cal = calibrate(pack, exp, macro_fy=macro_fy)
         co.calibration = cal
         co.exposure = replace(exp, pass_through=cal["pass_through"]["value"], var_opex=cal["var_opex"]["value"],
-                              demand_beta=cal["demand_beta"]["value"], notes=list(exp.notes), source=list(exp.source))
+                              demand_beta=cal["demand_beta"]["value"], notes=list(exp.notes), source=list(exp.source),
+                              cited=dict(exp.cited))
     return co
 
 

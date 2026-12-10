@@ -170,7 +170,7 @@ hr { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var
   /* cards, buttons, fields */
   .card { padding: 14px 14px !important; border-radius: var(--r-card); }
   .card-h { margin-bottom: 12px; padding-bottom: 10px; } .card-h .ci { width: 28px; height: 28px; }
-  .btn { height: 38px; padding: 0 13px; font-size: var(--fs-14); border-radius: var(--r-ctl); gap: 6px; } .btn svg { width: 15px; height: 15px; }
+  .btn { height: 38px; padding: 0 13px; font-size: var(--fs-14); border-radius: var(--r-ctl); gap: 6px; } .btn svg { width: 16px; height: 16px; --flic-w: 1.5px; }
   .btn.lg { height: 44px; padding: 0 18px; font-size: var(--fs-14); border-radius: var(--r-ctl); }
   .cta-row { gap: 8px; } .hh .cta-row .btn { flex: 1 1 auto; }
   .chip { height: 22px; font-size: var(--fs-12); padding: 0 8px; }
@@ -196,7 +196,7 @@ hr { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var
 
 /* ---- navigation: the Gold tag, the group heading inside menus, a solo menu and the page you are on ---- */
 .gtag { font: 700 var(--fs-12)/1 var(--sans); font-style: normal; letter-spacing: .06em; text-transform: uppercase; margin-left: 7px; padding: 2px 6px; border-radius: var(--ui-r-pill); color: var(--gold); background: var(--gold-soft); vertical-align: 1px; }
-.gtag .ico { width: 11px; height: 11px; margin-right: 3px; vertical-align: -1px; }   /* task #542 item 16: a plan tag shows only where locked, with a lock */
+.gtag .ico { width: 16px; height: 16px; --flic-w: 1.5px; margin-right: 3px; vertical-align: -1px; }   /* task #542 item 16: a plan tag shows only where locked, with a lock */
 .ddm .here { background: var(--gold-soft); } .ddm .here b { color: var(--text); }
 .ddm.solo { width: 340px; }
 .ddm.wide { width: min(980px, calc(100vw - 48px)); }

@@ -1317,6 +1317,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_od.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
     p_od.add_argument("--task", default=None, help="only this offloaded task")
     p_od.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the NIGHT window too), or run the reduced version on the server now")
+    p_is = sub.add_parser("impact-stats", help="every 30 minutes on weekday nights: Global Desk factor statistics (Part 14a); sends the factor-betas task to GitHub Actions (workflow_dispatch), expires a run past its deadline and, when the runner did not deliver, computes the 35 sectors and the 100 largest companies on the server (world/offload/factors.py; docs/WORLD.md Part 14)")
+    p_is.add_argument("--max-minutes", type=float, default=3.0, help="no new task after this long")
+    p_is.add_argument("--force", choices=("dispatch", "fallback"), default=None, help="send it now (outside the night too), or run the reduced version on the server now")
     p_gc = sub.add_parser("refresh-global-cues", help="twice a day: the Trading Lab's Global cues series from their publishers' own free files (Federal Reserve Board H.15 US yields, the US Treasury's file only when the Board does not give them, New York Fed EFFR, Federal Reserve Board H.10 dollar index and EUR/JPY/CNY, EIA WTI and Brent; FRED only as the last fallback; lab/global_cues.py)")
     p_gc.add_argument("--max-minutes", type=float, default=2.0, help="the whole run's deadline: nothing more is asked after this long, what came is saved (each request has 15 s)")
     p_wm = sub.add_parser("refresh-world-markets", help="every hour: the Global Desk's world data store (world_quotes_daily): the official series not fetched in the last 3 hours (world/series.py), the FBIL rupee and the market feeds (FRED index series, Twelve Data, EODHD; world/quotes.py) not fetched in the last 45 minutes, each day under its register source (world/markets.py; docs/WORLD.md Part 1)")
@@ -1761,7 +1764,20 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .mf import record_run
             from .jobs.reasons import PARTIAL_EXIT
             try:
-                result = await offload_dispatch.run(store, max_minutes=args.max_minutes, only=args.task, force=args.force)
+                result = await offload_dispatch.run(store, max_minutes=args.max_minutes, only=args.task, force=args.force, job="offload-dispatch")
+            except Exception as e:      # the database itself: a runner failing is recorded in the ledger, never a failed run
+                result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
+            await record_run(store, args.cmd, result)
+            print({k: v for k, v in result.items() if k != "tasks"}, {n: t.get("action") for n, t in (result.get("tasks") or {}).items()})
+            return 0 if result["status"] == "ok" else PARTIAL_EXIT if result["status"] == "partial" else 1
+        if args.cmd == "impact-stats":
+            from .world.offload import dispatch as offload_dispatch
+            from .world.offload.factors import TASK as FACTOR_TASK
+            from .mf import record_run
+            from .jobs.reasons import PARTIAL_EXIT
+            try:
+                result = await offload_dispatch.run(store, max_minutes=args.max_minutes, only=FACTOR_TASK if args.force else None, force=args.force,
+                                                    job="impact-stats")
             except Exception as e:      # the database itself: a runner failing is recorded in the ledger, never a failed run
                 result = {"status": "failed", "error": f"{type(e).__name__}: {e}"[:300]}
             await record_run(store, args.cmd, result)

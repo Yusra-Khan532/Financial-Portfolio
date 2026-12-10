@@ -24,6 +24,7 @@ import {
 import "../styles/ipo-all.css";
 import "../styles/ipo-all-compact.css";
 import { afterDot, capFirst } from "../lib/dots";
+import { Icon } from "../lib/icons";
 
 const PAGE = 50;
 const SORTS: SortKey[] = ["date", "name", "issuePrice", "issueSizeCr", "subscription", "gmpPct", "listingPct", "listingClosePct", "lastClose", "sinceIpoPct"];
@@ -62,11 +63,11 @@ function SubCell({ r }: { r: IpoRow }) {
 
 
 // ------------------------------------------------------------------------------------------------ the toolbar's dropdowns (task #308)
-const Chev = () => <svg className="dbx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
-const Cross = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>;
-const Tick = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>;
-const Lens = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>;
-const Tune = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg>;
+const Chev = () => <Icon name="chevronDown" size={16} className="dbx-chev" />;
+const Cross = () => <Icon name="close" size={16} />;
+const Tick = () => <Icon name="check" size={16} />;
+const Lens = () => <Icon name="search" size={16} />;
+const Tune = () => <Icon name="sliders" size={16} />;
 
 type Opt = { v: string; t: string; c: number };
 /** A dropdown button (its label, the value chosen, a count badge) and, while open, its panel. Escape or a click outside closes it and the focus goes

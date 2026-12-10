@@ -90,7 +90,7 @@ table tfoot .x-tot th { text-align: left; text-transform: none; letter-spacing: 
 .x-namecv::after { content: ""; position: absolute; inset: -7px; }
 .x-namecv.x-none { border-color: var(--border); color: var(--muted); }
 .x-namecv.bad { border-color: var(--loss); }
-.x-namecv svg { width: 11px; height: 11px; transition: transform .15s; }
+.x-namecv svg { width: 16px; height: 16px; --flic-w: 1.5px; transition: transform .15s; }
 .x-namecv:hover { border-color: #a16207; color: #a16207; }
 .x-namecv[aria-expanded="true"] { background: #a16207; border-color: #a16207; color: #fff; }
 .x-namecv[aria-expanded="true"] svg { transform: rotate(180deg); }

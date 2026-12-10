@@ -5,7 +5,7 @@
 .cz-btn::after { content: ""; position: absolute; inset: -4px; }
 .cz-btn:hover { color: var(--text-primary); border-color: var(--border-control); }
 .cz-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.cz-btn svg { flex: none; width: 15px; height: 15px; }
+.cz-btn svg { flex: none; width: 16px; height: 16px; --flic-w: 1.5px; }
 @media (pointer: coarse), (max-width: 640px) { .cz-btn { --cz-in: 2px; width: 44px; height: 44px; } .cz-btn::after { inset: 0; } }
 /* the arrow in the corner of the card that holds the chart (measured in ChartZoom.tsx): the same 10px in from the card's top-right edge on every card */
 .cz-btn.cz-at-box { --cz-in: 10px; }

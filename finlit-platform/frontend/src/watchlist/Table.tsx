@@ -18,9 +18,9 @@ import { PriceChart } from "./Chart";
 import { ExtMark, Icon } from "../lib/icons";
 import { capFirst } from "../lib/dots";
 
-const chev = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
+const chev = <Icon name="chevronDown" size={16} />;
 const sortI = <svg aria-hidden="true" fill="none" height="10" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" viewBox="0 0 12 12" width="10"><path d="m3 4.5 3-3 3 3M3 7.5l3 3 3-3" /></svg>;
-const noteI = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" /><path d="m13.5 6.5 4 4" /></svg>;
+const noteI = <Icon name="pencil" size={16} />;
 const PRISM_GOLD = `FinLit Prism comes with ${plansFromText("gold")}.`;   // the plans whose tier opens it (lib/planNames.ts)
 
 export type TableProps = {
